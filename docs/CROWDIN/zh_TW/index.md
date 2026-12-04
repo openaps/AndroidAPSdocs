@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-2026 年 10 月 31 日：4.0.0 版已發布。請參閱 [版本公告](#latestrelease) 以瞭解最新變更，並依照 [更新手冊](./Maintenance/UpdateToNewVersion.md) 的指示進行更新。
+30 November 2026: Version 4.0.1 is out. 請參閱 [版本公告](#latestrelease) 以瞭解最新變更，並依照 [更新手冊](./Maintenance/UpdateToNewVersion.md) 的指示進行更新。
 
 ```
 
@@ -69,154 +69,155 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 
 ## AAPS文件索引
 
+### Using this documentation
+
 ```{toctree}
-:caption: 使用本文件
 :titlesonly:
 
-變更語系和版本 <./NavigateDoc/ChangeLanguageVersion.md>
-搜尋文件 <./NavigateDoc/SearchDoc.md>
-文件更新 <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) 開始使用
-
-AAPS 簡介 <./Getting-Started/Introduction.md>
-使用 AAPS 前的準備 <./Getting-Started/PreparingForAaps.md>
-元件總覽 <./Getting-Started/ComponentOverview.md>
-- 相容的幫浦 <./Getting-Started/CompatiblePumps.md>
-- 相容的 CGM <./Getting-Started/CompatiblesCgms.md>
-- 相容的手機  <./Getting-Started/Phones.md>
-- 相容的手錶  <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) 建置應用程式
+### 1) Getting started
 
-AAPS 專用 Google 帳號（選用） <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-建置 AAPS <./SettingUpAaps/BuildingAaps.md>
-- 瀏覽器建置 <./SettingUpAaps/BrowserBuild.md>
-- Android Studio 建置 <./SettingUpAaps/ComputerBuild.md>
-- CLI 建置 <./SettingUpAaps/CLIBuild.md>
-傳送並安裝 AAPS <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) 設定報表伺服器
-
-設定報表伺服器 <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) 設定 AAPS
-
-設定嚮導 <./SettingUpAaps/SetupWizard.md>
-您的 AAPS 設定檔 <./SettingUpAaps/YourAapsProfile.md>
-變更 AAPS 組態 <./SettingUpAaps/ChangeAapsConfiguration.md>
-- 組態（組態建置工具） <./SettingUpAaps/ConfigBuilder.md>
-- 偏好設定 <./SettingUpAaps/Preferences.md>
-完成目標 <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) AAPS 的日常使用
-
-AAPS 畫面 <./DailyLifeWithAaps/AapsScreens.md>
-AAPS 重要功能 <./DailyLifeWithAaps/KeyAapsFeatures.md>
-COB 計算 <./DailyLifeWithAaps/CobCalculation.md>
-敏感度偵測 <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-Dynamic ISF <./DailyLifeWithAaps/DynamicISF.md>
-設定檔切換與設定檔百分比 <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-臨時目標 <./DailyLifeWithAaps/TempTargets.md>
-延長碳水化合物 <./DailyLifeWithAaps/ExtendedCarbs.md>
-QuickWizards <./DailyLifeWithAaps/QuickWizards.md>
-場景 <./DailyLifeWithAaps/Scenes.md>
-自動化 <./DailyLifeWithAaps/Automations.md>
-快速啟動工具列 <./DailyLifeWithAaps/QuickLaunch.md>
-主畫面小工具 <./DailyLifeWithAaps/Widgets.md>
-食物資料庫 <./DailyLifeWithAaps/Food.md>
-全域搜尋 <./DailyLifeWithAaps/GlobalSearch.md>
-查看資料 <./Maintenance/Reviewing.md>
-兒童使用 AAPS <./DailyLifeWithAaps/AapsForChildren.md>
-幫浦與套管 <./DailyLifeWithAaps/PumpsAndCannulas.md>
-時區旅行與日光節約時間 <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) AAPS 遠端功能
-
-遠端監控 <./RemoteFeatures/RemoteMonitoring.md>
-僅追蹤 <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-遠端控制 <./RemoteFeatures/RemoteControl.md>
-AAPSClient 應用程式 <./RemoteFeatures/AapsClient.md>
-主控端 ↔ 用戶端控制 <./RemoteFeatures/ClientMasterControl.md>
-簡訊指令 <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) Wear OS 智慧型手錶
-
-Wear OS 版 AAPS <./WearOS/BuildingAapsWearOS.md>
-使用智慧型手錶 <./WearOS/WearOsSmartwatch.md>
-遠端控制 <./RemoteFeatures/RemoteControlWearOS.md>
-自訂錶盤參考資料 <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Exchange 網站上的自訂錶盤 <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) 維護 AAPS
-
-匯出／匯入設定 <./Maintenance/ExportImportSettings.md>
-AAPS 版本資訊 <./Maintenance/ReleaseNotes.md>
-AAPS v4 的變更內容 <./Maintenance/V4Changes.md>
-更新至新版 AAPS <./Maintenance/UpdateToNewVersion.md>
-- 瀏覽器更新（fork、AAPS-CI） <./Maintenance/UpdateBrowserBuild.md>
-- Android Studio 更新 <./Maintenance/UpdateComputerBuild.md>
-停止支援 <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) 協助與疑難排解
+### 5) Daily Life with AAPS
 
-哪裡可以取得 AAPS 協助 <./GettingHelp/WhereCanIGetHelp.md>
-疑難排解（從這裡開始） <./GettingHelp/GeneralTroubleshooting.md>
-- 藍牙疑難排解 <./GettingHelp/BluetoothTroubleshooting.md>
-- NSClient 疑難排解 <./GettingHelp/TroubleshootingNsClient.md>
-- Android Studio 疑難排解 <./GettingHelp/TroubleshootingAndroidStudio.md>
-- 瀏覽器建置疑難排解 <./GettingHelp/BrowserBuildTroubleshooting.md>
-- 重新安裝 AAPS（使用新的金鑰庫） <./GettingHelp/ReinstallAaps.md>
-- 查看記錄檔 <./GettingHelp/AccessingLogFiles.md>
-常見問題 <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) AAPS 進階選項
-
-全閉環 <./AdvancedOptions/FullClosedLoop.md>
-設定檔調整指南 <./GettingHelp/ProfileTuning.md>
-Autotune <./AdvancedOptions/Autotune.md>
-胰島素濃度 <./AdvancedOptions/InsulinConcentration.md>
-開發分支 <./AdvancedOptions/DevBranch.md>
-瀏覽器建置：挑選特定提交 <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) 如何支援 AAPS
-
-如何協助 <./SupportingAaps/HowCanIHelp.md>
-編輯文件 <./SupportingAaps/HowToEditTheDocs.md>
-翻譯應用程式和文件 <./SupportingAaps/Translations.md>
-翻譯狀態 <./SupportingAaps/StateOfTranslations.md>
-Open Humans 上傳工具 <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) 資源
 
-詞彙表 <./UsefulLinks/Glossary.md>
-糖尿病與循環治療的一般參考資源 <./UsefulLinks/BackgroundReading.md>
-提供臨床醫療人員 <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```
