@@ -73,10 +73,10 @@
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. 브랜치는 master로 두십시오. **Select AAPS Version**에서 목록 맨 위에 있는 최신 버전 **4.0.0**이 선택되어 있는지 확인하십시오. 포크가 최신 상태가 아니면 미리 선택된 버전이 이전 버전입니다: 열린 양식 그대로 워크플로를 실행하면 그 이전 버전을 다시 빌드하게 되고 앱은 업데이트되지 않습니다. [변형](#browserbuild-variant)(fullRelease)을 선택한 다음 Run workflow를 누르십시오.
+5. 브랜치는 master로 두십시오. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. 포크가 최신 상태가 아니면 미리 선택된 버전이 이전 버전입니다: 열린 양식 그대로 워크플로를 실행하면 그 이전 버전을 다시 빌드하게 되고 앱은 업데이트되지 않습니다. [변형](#browserbuild-variant)(fullRelease)을 선택한 다음 Run workflow를 누르십시오.
 
    ```{note}
-   버전 목록은 포크에 있는 워크플로의 일부입니다. **4.0.0**이 없으면 포크가 아직 동기화되지 않은 것입니다: [GitHub 저장소 업데이트](#Update-to-new-version-update-your-repo)로 돌아가십시오.
+   버전 목록은 포크에 있는 워크플로의 일부입니다. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 
