@@ -72,10 +72,10 @@
 
 ![運行工作流程](../images/update/CI/GitHubActions2.png)
 
-5. 請將分支維持在 master。在 **選取 AAPS 版本**中，確認已選取清單最上方的最新版本 **4.0.0**。如果您的複刻版本不是最新版本，預先選取的版本就會是較舊的版本。如果您直接使用表單開啟時的預設設定執行工作流程，就會重新建置舊版本，應用程式也不會更新。選擇[版本類型](#browserbuild-variant)（fullRelease），然後點選「Run workflow」。
+5. 請將分支維持在 master。 In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. 如果您的複刻版本不是最新版本，預先選取的版本就會是較舊的版本。如果您直接使用表單開啟時的預設設定執行工作流程，就會重新建置舊版本，應用程式也不會更新。選擇[版本類型](#browserbuild-variant)（fullRelease），然後點選「Run workflow」。
 
    ```{note}
-   版本清單是您複刻版本中工作流程的一部分。如果找不到 **4.0.0**，表示您的複刻版本尚未同步：請返回[更新您的 GitHub 存放庫](#Update-to-new-version-update-your-repo)。
+   版本清單是您複刻版本中工作流程的一部分。 If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 
