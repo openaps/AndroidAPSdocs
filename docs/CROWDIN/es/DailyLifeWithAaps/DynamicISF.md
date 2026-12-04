@@ -121,7 +121,7 @@ Valor de **glucosa** por debajo del cual se suspende la insulina (suspensión po
 
 ### Ajustar sensibilidad de ISF dinámico
 
-Este ajuste (*«Ajustar los cálculos de sensibilidad al usar ISF dinámico»*) sustituye a Autosens y usa la relación **TDD** de las últimas 24 h / **TDD** de 7 días como base para subir y bajar la dosis basal, igual que lo hace Autosens estándar. Este valor calculado también se usa para ajustar el objetivo, si están activadas las opciones para ajustar el objetivo con la sensibilidad. A diferencia de Autosens, esta opción no ajusta los valores de **ISF**.
+Este ajuste (*«Ajustar los cálculos de sensibilidad al usar ISF dinámico»*) sustituye a Autosens y usa la relación **TDD** de las últimas 24 h / **TDD** de 7 días como base para subir y bajar la dosis basal, igual que lo hace Autosens estándar. Este valor calculado también se usa para ajustar el objetivo, si están activadas las opciones para ajustar el objetivo con la sensibilidad. A diferencia de Autosens, esta opción no ajusta los valores de **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Qué tener en cuenta al activar ISF Dinámico
