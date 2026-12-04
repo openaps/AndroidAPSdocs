@@ -73,10 +73,10 @@ Teraz ste synchronizovali (aktualizovali) svoju vlastnú kópiu s najnovším vy
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Vetvu nechajte nastavenú na master. V časti **Select AAPS Version** skontrolujte, či je vybraná verzia **4.0.0**, teda najnovšia verzia na začiatku zoznamu. Ak váš fork nie je aktuálny, predvolene je vybraná staršia verzia: ak spustíte workflow s formulárom tak, ako sa otvorí, znova zostavíte túto staršiu verziu a vaša aplikácia sa neaktualizuje. Zvoľte [variant](#browserbuild-variant) (fullRelease) a potom ťuknite na Run workflow.
+5. Vetvu nechajte nastavenú na master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Ak váš fork nie je aktuálny, predvolene je vybraná staršia verzia: ak spustíte workflow s formulárom tak, ako sa otvorí, znova zostavíte túto staršiu verziu a vaša aplikácia sa neaktualizuje. Zvoľte [variant](#browserbuild-variant) (fullRelease) a potom ťuknite na Run workflow.
 
    ```{note}
-   Zoznam verzií je súčasťou workflowu vo vašom forku. Ak verzia **4.0.0** v zozname chýba, váš fork ešte nie je synchronizovaný: vráťte sa na časť [Aktualizujte svoj repozitár na GitHube](#Update-to-new-version-update-your-repo).
+   Zoznam verzií je súčasťou workflowu vo vašom forku. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 
