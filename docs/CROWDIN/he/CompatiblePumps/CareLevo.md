@@ -76,7 +76,7 @@ CareLevo היא משאבת פאץ' ללא צינורית מתוצרת CareMedi. 
 
 ### מילוי הפאץ' באינסולין
 
-יש למלא את הפאץ' ב-50 עד 300 U, בהתאם למשך הזמן שבו הוא ייענד. אם צריך את הוראות המילוי, יש ללחוץ על **מדריך מילוי אינסולין**. לאחר מכן יש ללחוץ על כמות המילוי ולבחור את הכמות שמולאה. **AAPS** משתמש בה כדי להציג את האינסולין שנותר.
+יש למלא את הפאץ' ב-50 עד 300 U, בהתאם למשך הזמן שבו הוא ייענד. אם צריך את הוראות המילוי, יש ללחוץ על **מדריך מילוי אינסולין**. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### חיבור הפאץ'
 
