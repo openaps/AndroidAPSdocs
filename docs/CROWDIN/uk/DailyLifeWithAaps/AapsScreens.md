@@ -19,6 +19,16 @@
 * **Рядок пошуку** знаходить налаштування, діалоги і документацію — просто почніть вводити текст (дивіться [Глобальний пошук](../DailyLifeWithAaps/GlobalSearch.md)).
 * Значок **Налаштування** (шестерня) справа відкриває всі [налаштування](../SettingUpAaps/Preferences.md).
 
+On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+
+* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
+* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
+* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+
+On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+
+In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+
 (aaps-screens-profile--target)=
 
 ### Розділ B — Блок статусу
@@ -26,6 +36,10 @@
 #### Поточна глюкоза крові
 
 Останнє значення глюкози крові з вашого CGM показано у великому колі зліва, разом з різницею від попереднього значення (дельта) і віком значення.
+
+When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+
+The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
 
 Колір значення ГК показує його стан відносно заданого [діапазону](#Preferences-range-for-visualization).
 
@@ -49,6 +63,8 @@
 4. Червоне коло з хрестиком = петлю вимкнено (не працює постійно)
 5. Червоний значок паузи = петлю призупинено (тимчасово, але базальний інсулін вводиться) — залишок часу показано поруч зі значком
 6. Сіре коло з вилкою = помпу від’єднано (тимчасово інсулін зовсім не вводиться) — залишок часу показано поруч зі значком
+
+When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
 
 Натисніть значок, щоб відкрити діалог петлі. Вміст діалогу залежить від поточного стану:
 
@@ -169,7 +185,7 @@
 ![Профіль з активним перемиканням профілю](../images/main/main_profile_switch.png)
 
 1. Звичайний вигляд при стандартній активації профілю.
-2. Перемикання профілю з відсотком 90 % і залишком тривалості 9 хвилин — назва профілю стає жовтою, поки діє тимчасове перемикання профілю.
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
 3. Перемикання профілю зі зсувом часу на 1 годину і залишком тривалості 9 хвилин.
 
 #### Ціль
@@ -181,7 +197,7 @@
 Коротко натисніть на ціль, щоб відкрити екран **[Тимчасова ціль](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. Звичайний вигляд: цільовий діапазон, заданий у вашому профілі.
-2. Якщо встановлено тимчасову ціль, ціль стає жовтою/помаранчевою зі значком використаного шаблону, а залишок часу в хвилинах показано в дужках.
+2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -207,14 +223,14 @@
     * IOB може бути від’ємним, якщо нещодавно були періоди зниженого базалу.
     * Натисніть на чип, щоб побачити розподіл на болюсний і базальний інсулін (перший діалог на малюнку — тут з від’ємним IOB після періоду зниженого базалу)
 2. **Зерно**: [активні вуглеводи (COB)](../DailyLifeWithAaps/CobCalculation.md) — ще не засвоєні вуглеводи, які ви з’їли раніше
-3. Бірюзова кнопка справа показує **поточну подачу базалу**: пряма лінія, коли діє базал профілю, і змінений значок, коли діє тимчасовий базал
+3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
 4. **Рядок відсотка** показує поточну чутливість ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Коли петля змінює ваш ISF, рядок також показує ISF профілю, стрілку і ISF, який петля використовує зараз, наприклад "80% 2.0 ↗ 2.5". Натисніть на нього, щоб побачити значення Autosens і ефективний ISF (другий діалог на малюнку). Якщо петля працює з іншим значенням, ніж останній результат Autosens (наприклад, тому що тимчасова ціль змінює вашу чутливість), діалог також показує це значення як **Autosens в алгоритмі**. Коли Autosens вимкнено, петля залишає ISF вашого профілю, і ефективний ISF не показується.
 
 Діалог IOB, який відкривається натисканням на чип IOB:
 
 ![Діалог IOB з болюсним IOB і базальним IOB](../images/main/main_chip_iob.png)
 
-Натисніть бірюзову кнопку, щоб побачити тимчасовий базал, який діє зараз, коли він почався і скільки часу вже діє:
+Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![Діалог тимчасового базалу](../images/main/main_chip_temp_basal.png)
 
@@ -231,6 +247,8 @@
 Сповіщення про вуглеводи значно складніші, ніж сповіщення калькулятора болюса. Ви можете побачити пропозицію вуглеводів, навіть коли калькулятор болюса не показує відсутніх вуглеводів.
 
 Сповіщення про потрібні вуглеводи за бажанням можна надсилати в Nightscout. Тоді буде показано й розіслано оголошення.
+
+(aaps-screens-status-lights)=
 
 ### Розділ C — Рядок статусу
 
@@ -275,18 +293,24 @@
 
 Використовуйте прокручування і масштабування двома пальцями на графіку, щоб змінити видимий проміжок часу.
 
-Зелена зона показує ваш цільовий діапазон.
+The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
 
 Ця інформація також показана на цьому графіку:
 
+* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
 * Ручні болюси: синій трикутник трохи вище кривої ГК, що вказує вниз на значення в цей момент, з кількістю інсуліну
 * Записи вуглеводів: помаранчевий трикутник трохи нижче кривої ГК, що вказує вгору на значення, з кількістю вуглеводів. Прийом їжі, введений разом з болюсом, виглядає як одна позначка, розділена значенням ГК.
 * Трикутники бувають трьох розмірів (малий, середній, великий) залежно від кількості порівняно з найбільшою за день. Якщо в цей час немає значення ГК (пропуск сенсора), трикутник малюється внизу графіка.
-* Перевірки ГК і калібрування: малюються на рівні власного виміряного значення, тож ви можете порівняти їх з кривою сенсора
-* Ціль, задана в профілі або змінена тимчасовою ціллю: зелена лінія
+* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
+* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
+* Target as defined in the profile or modified by temporary target: soft grey band
 * Перемикання профілю: значки зірок угорі графіка
-* Статус петлі: кольорова смуга вгорі графіка, коли [робочий режим](#AapsScreens-loop-status) відрізняється від закритої петлі: синя = відкрита петля, фіолетова = LGS, червона = петлю вимкнено, жовта = петлю призупинено, сіра = помпу від’єднано, помаранчева = суперболюс (на знімку екрана: фіолетова, потім жовта). Історія цих змін наведена в розділі [Робочий режим](#AapsScreens-running-mode)
-* [SMB](#Open-APS-features-super-micro-bolus-smb) не малюються на графіку ГК (там був би один кожні кілька хвилин): вони показані на [графіку IOB](#aaps-screens-iob).
+
+A thin strip above the BG graph shows:
+
+* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled or suspended, grey = pump disconnected, orange = superbolus. Історія цих змін наведена в розділі [Робочий режим](#AapsScreens-running-mode)
+* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
+* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
 
 Торкніться **перевірки ГК** на графіку, щоб побачити її значення і примітку, якщо ви її написали.
 
@@ -384,13 +408,15 @@ AAPS дозує інсулін не лише за вашою поточною Г
 
 *Повний технічний опис того, як розраховуються ці прогнози і рішення про дозування, дивіться в [документації OpenAPS про determine-basal](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html).*
 
+(aaps-screens-basals)=
+
 #### Базали
 
-**Суцільна синя** лінія показує подачу базалу вашою помпою і відображає фактичне введення з часом.
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
 
-**Пунктирна синя** лінія показує, яким був би базал без тимчасових змін базалу (TBR).
+**Суцільна синя** лінія показує подачу базалу вашою помпою і відображає фактичне введення з часом. The area under it is lightly filled.
 
-Коли подається стандартний базал, площа під кривою показана темно-синім. Коли базал тимчасово змінено (збільшено або зменшено), площа під кривою показана світло-синім.
+The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
 
 #### Активність
 
@@ -411,6 +437,8 @@ AAPS дозує інсулін не лише за вашою поточною Г
 ![Додаткові налаштування графіків](../images/main/main_additional_graph_settings.png)
 
 Виберіть чипи, які відповідають даним, що ви хочете бачити на цьому графіку; кнопка **Видалити** видаляє графік.
+
+A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
 
 Щоб створити ще один графік, натисніть **Додати графік** під останнім графіком і так само виберіть його чипи:
 
@@ -438,7 +466,7 @@ AAPS дозує інсулін не лише за вашою поточною Г
 
 Якби протягом часу DIA не було [SMB](#Open-APS-features-super-micro-bolus-smb), болюсів і TBR, це значення дорівнювало б нулю.
 
-SMB показані на цьому графіку синіми трикутниками трьох розмірів залежно від кількості порівняно з найбільшим SMB за день.
+SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
 
 IOB може бути від’ємним, якщо у вас немає залишку болюса і довгий час діє нульовий або низький тимчасовий базал.
 
