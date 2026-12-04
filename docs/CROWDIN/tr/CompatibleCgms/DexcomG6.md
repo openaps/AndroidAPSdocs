@@ -65,7 +65,8 @@ Dexcom G6 ve ONE uygulamalarından gelen ölçümler [güvenilir bir KŞ veri ka
 
 BYODA veya xDrip ile karşılaştırıldığında Bildirim okuyucunun sınırları vardır:
 
-- **Eğilim oku yoktur** ve **eksik verileri doldurma (backfill) yoktur**: Telefon kapalıyken veya menzil dışındayken kaçırılan ölçümler kaybolur.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Her ölçüm, sensör ölçümünün tam zamanını değil, bildirimin göründüğü zamanı alır.
 - Yalnızca 40 ile 405 mg/dL (2,2 ile 22,5 mmol/L) arasındaki değerler okunur. "LOW" ve "HIGH" okunmaz.
 
