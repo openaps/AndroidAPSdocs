@@ -14,7 +14,12 @@ A **AAPS** v4, toqueu el **menú** (☰) a la cantonada **de dalt a l'esquerra**
 
 ![El menú de dalt a l'esquerra amb l'entrada Configurador](../images/v4/Configuration/configuration_menu.png)
 
-Els plugins s'agrupen per **categoria**, per exemple _Suavitzat_, _Calibració_, _Detecció de sensibilitat_, _APS_, _Comunicació_ i _General_. Cada fila mostra el nom de la categoria i el plugin **actiu actualment** (p. ex. _APS → OpenAPS SMB_). Toqueu una fila per obrir una categoria.
+Els plugins s'agrupen per **categoria**, per exemple _Suavitzat_, _Calibració_, _Detecció de sensibilitat_, _APS_, _Comunicació_ i _General_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![La pantalla Configurador, amb la llista de categories de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Els elements **sense** la icona es configuren **a cada dispositiu**. L'exemple m
 
 Cada pantalla de plugin s'obre d'una d'aquestes maneres (les pestanyes i la casella de l'ull d'**AAPS** v3 ja no hi són, vegeu [Què ha canviat a AAPS v4](#v4-changes)):
 
-- **Configurador** → la categoria del plugin → **Obrir plugin**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - el full **Gestionar** de la navegació inferior, per a les pantalles que feu servir més (Perfil, Configuració d'insulina, Bomba, Automatització, Aliments...),
 - un botó d'[Accés ràpid](../DailyLifeWithAaps/QuickLaunch.md) que afegiu vosaltres mateixos,
 - la **barra de cerca** de la pantalla principal.
