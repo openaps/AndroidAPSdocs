@@ -14,7 +14,12 @@ V **AAPS** v4 klepněte na **nabídku** (☰) v **levém horním** rohu hlavní 
 
 ![Nabídka vlevo nahoře s položkou Konfigurace](../images/v4/Configuration/configuration_menu.png)
 
-Pluginy jsou seskupené podle **kategorií** – například _Vyhlazování_, _Kalibrace_, _Detekce citlivosti_, _APS_, _Komunikace_ a _Obecné_. Každý řádek ukazuje název kategorie a **aktuálně aktivní** plugin (např. _APS → OpenAPS SMB_). Klepnutím na řádek otevřete kategorii.
+Pluginy jsou seskupené podle **kategorií** – například _Vyhlazování_, _Kalibrace_, _Detekce citlivosti_, _APS_, _Komunikace_ a _Obecné_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Obrazovka Konfigurace se seznamem kategorií pluginů](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Položky **bez** ikony se nastavují **zvlášť v každém zařízení**. Nejd�
 
 Obrazovku každého pluginu otevřete jedním z těchto způsobů (karty a zaškrtávací políčko s okem z **AAPS** v3 už nejsou, viz [Co se změnilo v AAPS v4](#v4-changes)):
 
-- **Konfigurace** → kategorie pluginu → **Otevřít plugin**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - panel **Spravovat** ve spodní navigaci, pro obrazovky, které používáte nejčastěji (Profil, Nastavení inzulínu, Pumpa, Automatizace, Potraviny...),
 - tlačítko [Rychlého spuštění](../DailyLifeWithAaps/QuickLaunch.md), které si sami přidáte,
 - **vyhledávací pole** na hlavní obrazovce.
