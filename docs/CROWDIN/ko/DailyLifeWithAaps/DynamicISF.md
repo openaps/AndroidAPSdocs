@@ -121,7 +121,7 @@ TDD는 다음 값들을 조합하여 사용합니다:
 
 ### DynamicISF 민감도 조정
 
-이 설정(*"DynamicISF를 사용할 때 민감도 계산을 조정합니다."*)은 Autosens를 대신하며, 표준 Autosens와 같은 방식으로 최근 24시간 **TDD**/7일 **TDD**를 기준으로 기저 주입량을 높이거나 낮춥니다. 민감도로 목표를 조정하는 옵션이 켜져 있으면, 이 계산된 값은 목표를 조정하는 데에도 사용됩니다. Autosens와 달리, 이 옵션은 **ISF** 값을 조정하지 않습니다.
+이 설정(*"DynamicISF를 사용할 때 민감도 계산을 조정합니다."*)은 Autosens를 대신하며, 표준 Autosens와 같은 방식으로 최근 24시간 **TDD**/7일 **TDD**를 기준으로 기저 주입량을 높이거나 낮춥니다. 민감도로 목표를 조정하는 옵션이 켜져 있으면, 이 계산된 값은 목표를 조정하는 데에도 사용됩니다. Autosens와 달리, 이 옵션은 **ISF** 값을 조정하지 않습니다. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## 동적 ISF를 활성화할 때 고려할 점
