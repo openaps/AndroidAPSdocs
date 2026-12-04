@@ -511,7 +511,7 @@
 
 Επιπλέον σημείωση:
   * **SMS** - Επιστρέφει την τιμή, ή 50+U όταν είναι πάνω από 50 μονάδες, στις απαντήσεις SMS.
-  * **Nightscout** - Ανεβάζει στο Nightscout τιμή 50 όταν είναι πάνω από 50 μονάδες (έκδοση 14.07 και παλαιότερες). Οι νεότερες εκδόσεις αναφέρουν τιμή 50+ όταν είναι πάνω από 50 μονάδες.
+  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
 
 (omnipod-dash-troubleshooting)=
 
