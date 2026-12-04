@@ -14,7 +14,12 @@ Napauta **AAPS** v4:ssä päänäkymän **vasemmassa yläkulmassa** olevaa **val
 
 ![Vasemman yläkulman valikko ja sen Kokoonpano-kohta](../images/v4/Configuration/configuration_menu.png)
 
-Lisäosat on ryhmitelty **luokkiin** — esimerkiksi _Tasoitus_, _Kalibrointi_, _Herkkyyden tunnistus_, _APS_, _Viestintä_ ja _Yleiset_. Jokaisella rivillä näkyy luokan nimi ja **parhaillaan käytössä oleva** lisäosa (esim. _APS → OpenAPS SMB_). Avaa luokka napauttamalla riviä.
+Lisäosat on ryhmitelty **luokkiin** — esimerkiksi _Tasoitus_, _Kalibrointi_, _Herkkyyden tunnistus_, _APS_, _Viestintä_ ja _Yleiset_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Kokoonpano-näkymä, jossa näkyvät lisäosien luokat](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Kohteet, joissa **ei** ole kuvaketta, määritetään **laitekohtaisesti**. Tär
 
 Kunkin lisäosan näkymän voi avata jollakin seuraavista tavoista (**AAPS** v3:n välilehdet ja silmä-valintaruutu on poistettu, katso [Mitä AAPS v4:ssä muuttui](#v4-changes)):
 
-- **Kokoonpano** → lisäosan luokka → **Avaa lisäosa**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - alanavigoinnin **Hallinta**-paneeli useimmin käyttämillesi näkymille (Profiili, Insuliiniasetukset, Pumppu, Automaatio, Ruoka...),
 - itse lisäämäsi [pikatoimintopalkin](../DailyLifeWithAaps/QuickLaunch.md) painike,
 - päänäkymän **hakupalkki**.
