@@ -14,7 +14,12 @@ Dans **AAPS** v4, touchez le **menu** (☰) en **haut à gauche** de l'écran pr
 
 ![Le menu en haut à gauche avec l'entrée Configuration](../images/v4/Configuration/configuration_menu.png)
 
-Les plugins sont regroupés par **catégorie**, par exemple _Lissage_, _Calibration_, _Calcul de Sensibilité_, _APS_, _Communication_ et _Général_. Chaque ligne affiche le nom de la catégorie et le plugin **actuellement actif** (par ex. _APS → OpenAPS SMB_). Touchez une ligne pour ouvrir une catégorie.
+Les plugins sont regroupés par **catégorie**, par exemple _Lissage_, _Calibration_, _Calcul de Sensibilité_, _APS_, _Communication_ et _Général_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![L'écran Configuration, avec la liste des catégories de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Les éléments **sans** icône sont configurés **sur chaque appareil**. L'exemp
 
 Chaque écran de plugin s'ouvre de l'une de ces façons (les onglets et la case à cocher en forme d'œil d'**AAPS** v3 n'existent plus, voir [Ce qui a changé dans AAPS v4](#v4-changes)) :
 
-- **Configuration** → la catégorie du plugin → **Ouvrir le plugin**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - le panneau **Gestion** de la barre de navigation du bas, pour les écrans que vous utilisez le plus (Profil, Paramètres Insuline, Pompe, Automatisation, Aliments...),
 - un bouton [QuickLaunch (lancement rapide)](../DailyLifeWithAaps/QuickLaunch.md) que vous ajoutez vous-même,
 - la **barre de recherche** de l'écran principal.
