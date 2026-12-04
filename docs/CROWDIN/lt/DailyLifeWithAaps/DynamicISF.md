@@ -121,7 +121,7 @@ Tai reiškia, kad naudodami **DynISF**, galite **profilio procentu** laikinai ra
 
 ### DynamicISF jautrumo koregavimas
 
-Šis nustatymas (*„Atsižvelgti į DynamicISF skaičiuojant jautrumą insulinui.“*) pakeičia Autosens ir, kaip ir įprastas Autosens, naudoja paskutinių 24 val. **BPD** / 7 dienų **BPD** santykį valandinei bazei didinti ar mažinti. Ši apskaičiuota reikšmė taip pat naudojama tikslui koreguoti, jei įjungtos parinktys, kurios koreguoja tikslą pagal jautrumą. Kitaip nei Autosens, ši parinktis nekeičia **JIF** reikšmių.
+Šis nustatymas (*„Atsižvelgti į DynamicISF skaičiuojant jautrumą insulinui.“*) pakeičia Autosens ir, kaip ir įprastas Autosens, naudoja paskutinių 24 val. **BPD** / 7 dienų **BPD** santykį valandinei bazei didinti ar mažinti. Ši apskaičiuota reikšmė taip pat naudojama tikslui koreguoti, jei įjungtos parinktys, kurios koreguoja tikslą pagal jautrumą. Kitaip nei Autosens, ši parinktis nekeičia **JIF** reikšmių. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Į ką atsižvelgti įjungiant dinaminį JIF
