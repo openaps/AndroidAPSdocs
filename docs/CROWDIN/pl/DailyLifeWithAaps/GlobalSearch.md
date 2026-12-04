@@ -38,7 +38,7 @@ Dzięki temu poradnik lub wpis na forum napisany po angielsku nadal doprowadzi C
 
 Wyniki są pogrupowane w te kategorie:
 
-- **Wtyczki** — każda wtyczka widoczna w Twojej wersji aplikacji (te same, które są wymienione w [Konfiguracji](../SettingUpAaps/ConfigBuilder.md)). Każdy wiersz wtyczki ma swój **przełącznik włączania**, więc możesz włączyć lub wyłączyć wtyczkę prosto z wyników — naciśnięcie wiersza wyłączonej (przełączalnej) wtyczki włącza ją.
+- **Wtyczki** — każda wtyczka widoczna w Twojej wersji aplikacji (te same, które są wymienione w [Konfiguracji](../SettingUpAaps/ConfigBuilder.md)). Każdy wiersz wtyczki ma swój **przełącznik włączania**, więc możesz włączyć lub wyłączyć wtyczkę prosto z wyników — naciśnięcie wiersza wyłączonej (przełączalnej) wtyczki włącza ją. If your settings are [protected](#Preferences-settings-protection), switching a plugin asks for your settings password.
 - **Dialogi** — ekrany leczenia/akcji i zarządzania (Kalkulator bolusa, Insulina, Bolus Przedłużony, Kalibracja, Cel tymczasowy, Profil, …). Ekrany, które nie dotyczą Twojej wersji aplikacji, są pomijane (na przykład *Sparuj z telefonem pacjenta* na urządzeniu pacjenta, *Autoryzowani opiekunowie* na urządzeniu opiekuna).
 - **Kategorie ustawień** — **ekrany** ustawień i ich podekrany, zarówno wbudowane (Ogólne, Wygląd, Ochrona aplikacji, Alarmy, Konserwacja, …), jak i z wtyczek, oraz małe grupy ustawień otwierane z dialogów (przyciski Wypełnij, kroki przycisków Insulina/Węglowodany, progi wskaźników stanu, ustawienia kalkulatora, …).
 - **Ustawienia** — każde **pojedyncze ustawienie**, które ma tytuł. Są one filtrowane według Twojej wersji/trybu, więc widzisz tylko ustawienia, które naprawdę mają zastosowanie (APS / NSClient / sterowanie pompą).
