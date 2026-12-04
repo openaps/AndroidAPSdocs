@@ -19,6 +19,16 @@ Acesta este primul ecran peste care veți da când deschideți **AAPS**, și con
 * The **search bar** finds settings, dialogs and documentation — just start typing (see [Global search](../DailyLifeWithAaps/GlobalSearch.md)).
 * The **Settings** (gear) icon on the right opens all [settings](../SettingUpAaps/Preferences.md).
 
+On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+
+* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
+* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
+* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+
+On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+
+In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+
 (aaps-screens-profile--target)=
 
 ### Secțiunea B - Blocul de stare
@@ -26,6 +36,10 @@ Acesta este primul ecran peste care veți da când deschideți **AAPS**, și con
 #### Valoarea actuală a glicemiei
 
 Ultima citire a glicemiei de la CGM este afișată în cercul mare din stânga, împreună cu diferența față de citirea anterioară (delta) și vechimea citirii.
+
+When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+
+The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
 
 Culoarea valorii glicemiei indică starea curentă în raport cu [intervalul](#Preferences-range-for-visualization) definit.
 
@@ -49,6 +63,8 @@ Lângă cercul glicemiei, o pictogramă arată modul de funcționare al buclei (
 4. Red circle with cross = loop disabled (not working permanently)
 5. Red pause icon = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown next to the icon
 6. Cerc gri cu ștecher = pompă deconectată (temporar nu se administrează deloc insulină) - timpul rămas este afișat lângă pictogramă
+
+When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
 
 Apăsați pictograma pentru a deschide dialogul Buclă. Conținutul dialogului depinde de starea curentă:
 
@@ -169,7 +185,7 @@ To **change the profile percentage** (and its duration), tap the profile name, t
 ![Profil cu o schimbare de profil activă](../images/main/main_profile_switch.png)
 
 1. Afișaj normal cu activare standard a profilului.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the profile name turns yellow while a temporary profile switch is running.
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
 3. Profile switch with a time shift of 1 hour and a remaining duration of 9 minutes.
 
 #### Țintă
@@ -181,7 +197,7 @@ The current target blood glucose level is displayed below the profile name.
 Short press the target to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen.
 
 1. Afișare normală: intervalul țintă definit în profilul dumneavoastră.
-2. If a temp target is set, the target turns yellow/orange with the icon of the used preset, and the remaining time in minutes is shown in brackets.
+2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -207,14 +223,14 @@ If **AAPS** detects resistance or sensitivity, the target will change from what 
     * IOB poate fi negativ dacă s-au înregistrat recent perioade de bazală redusă.
     * Press the chip to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
 2. **Grain**: [carbs on board (COB)](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before
-3. The teal button on the right reflects the **current basal delivery**: a flat line when the profile basal is running, a changed icon while a temporary basal rate is active
+3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
 4. The **percentage row** shows the current sensitivity ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). When the loop changes your ISF, the row also shows the profile ISF, an arrow and the ISF the loop uses now, for example "80% 2.0 ↗ 2.5". Press it to see the Autosens value and the effective ISF (second dialog in the picture). If the loop works with a different value than the last Autosens result (for example because a temp target changes your sensitivity), the dialog also shows that value as **Autosens in algorithm**. When Autosens is off, the loop keeps your profile ISF and no effective ISF is shown.
 
 Dialogul IOB, deschis prin apăsarea etichetei IOB:
 
 ![IOB dialog with bolus IOB and basal IOB](../images/main/main_chip_iob.png)
 
-Press the teal button to see the temporary basal rate that is running, when it started and how long it has been running:
+Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![Temp basal dialog](../images/main/main_chip_temp_basal.png)
 
@@ -231,6 +247,8 @@ Acesta este momentul în care algoritmul oref crede că nu te poate salva cu o b
 Notificările pentru carbohidrați sunt mult mai sofisticate decât cele ale calculatorului pentru bolus. You might see a carbs suggestion while the bolus calculator does not show missing carbs.
 
 Notificările „Carbohidrați necesari” pot fi trimise către Nightscout, dacă doriți; în acest caz va fi afișat și difuzat un anunț.
+
+(aaps-screens-status-lights)=
 
 ### Secțiunea C - Rândul de stare
 
@@ -275,18 +293,24 @@ Graficul indică glicemia dumneavoastră așa cum este citită de la senzorul du
 
 Use scroll and pinch-zoom gestures on the graph to change the visible time frame.
 
-Zona verde reflectă intervalul dumneavoastră țintă.
+The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
 
 Aceste informații sunt, de asemenea, prezentate în acest grafic:
 
+* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
 * Bolusuri manuale: triunghi albastru chiar deasupra curbei glicemiei, cu vârful în jos spre citirea din acel moment, cu cantitatea de insulină
 * Carbs entries: orange triangle just below the BG curve, pointing up at the reading, with the carb amount. A meal entered with its bolus looks like one marker, split by the reading.
 * The triangles come in three sizes (small, medium, large), following the amount compared with the largest of the day. If there is no BG reading at that time (sensor gap), the triangle is drawn at the bottom of the graph.
-* BG checks and calibrations: drawn at their own measured value, so you can compare them with the sensor curve
-* Ținta așa cum este definită în profil sau modificată de ținta temporară: linie verde
+* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
+* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
+* Target as defined in the profile or modified by temporary target: soft grey band
 * Schimbări de profil: pictograme stea în partea de sus a graficului
-* Loop status: color band at the top of the graph when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus (in the screenshot: purple, then yellow). The history of these changes is listed in [Running mode](#AapsScreens-running-mode)
-* [SMBs](#Open-APS-features-super-micro-bolus-smb) are not drawn on the BG graph (there would be one every few minutes): they are shown on the [IOB graph](#aaps-screens-iob).
+
+A thin strip above the BG graph shows:
+
+* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled or suspended, grey = pump disconnected, orange = superbolus. The history of these changes is listed in [Running mode](#AapsScreens-running-mode)
+* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
+* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
 
 Tap a **BG check** in the graph to see its value, and its note if you wrote one.
 
@@ -384,13 +408,15 @@ For worked examples of this decision logic with real screenshots, see the [dosin
 
 *For the full technical treatment of how these predictions and the resulting dosing decision are calculated, see [OpenAPS's determine-basal documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html).*
 
+(aaps-screens-basals)=
+
 #### Bazale
 
-Linia **albastră continuă** afișează administrarea bazală a pompei și reflectă administrarea efectivă de-a lungul timpului.
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
 
-Linia **albastră punctată** afișează cum ar fi rata bazală dacă nu ar exista ajustări temporare ale bazalei (RBT).
+Linia **albastră continuă** afișează administrarea bazală a pompei și reflectă administrarea efectivă de-a lungul timpului. The area under it is lightly filled.
 
-Când este dată rata bazală standard, zona de sub curbă este afișată cu albastru închis. Când rata bazală este ajustată temporar (mărită sau scăzută), aria de sub curbă este afișată cu albastru deschis.
+The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
 
 #### Activitatea insulinei
 
@@ -411,6 +437,8 @@ Pentru a configura un grafic suplimentar, apăsați pictograma **creion** din co
 ![Setări grafice suplimentare](../images/main/main_additional_graph_settings.png)
 
 Select the chips corresponding to the data you want to see on this graph; the **Remove** button deletes the graph.
+
+A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
 
 To create one more graph, press **Add graph** below the last graph and select its chips in the same way:
 
@@ -438,7 +466,7 @@ Arată insulina pe care o aveți la bord (= insulină activă în corpul dumneav
 
 Dacă nu ar exista [SMB](#Open-APS-features-super-micro-bolus-smb), fără bolusuri și fără RBT în timpul DIA acesta ar fi zero.
 
-SMBs are shown on this graph as blue triangles, in three sizes following the amount compared with the largest SMB of the day.
+SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
 
 IOB poate fi negativ dacă nu mai aveți insulină din bolusuri și bazală temporară zero sau scăzută de o perioadă mai lungă de timp.
 
