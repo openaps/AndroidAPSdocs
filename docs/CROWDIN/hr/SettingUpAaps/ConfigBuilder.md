@@ -14,7 +14,12 @@ U **AAPS-u** v4 dodirnite **izbornik** (☰) u **gornjem lijevom** kutu glavnog 
 
 ![Gornji lijevi izbornik sa stavkom Konfiguracija](../images/v4/Configuration/configuration_menu.png)
 
-Dodaci su grupirani po **kategorijama** – na primjer _Zaglađivanje_, _Kalibracija_, _Detekcija osjetljivosti_, _APS_, _Komunikacija_ i _Općenito_. Svaki redak prikazuje naziv kategorije i **trenutno aktivni** dodatak (npr. _APS → OpenAPS SMB_). Dodirnite redak da otvorite kategoriju.
+Dodaci su grupirani po **kategorijama** – na primjer _Zaglađivanje_, _Kalibracija_, _Detekcija osjetljivosti_, _APS_, _Komunikacija_ i _Općenito_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Zaslon Konfiguracija s popisom kategorija dodataka](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Stavke **bez** ikone postavljaju se **na svakom uređaju zasebno**. Najvažniji 
 
 Svaki zaslon dodatka otvara se na jedan od ovih načina (kartice i potvrdni okvir s okom iz **AAPS-a** v3 više ne postoje, pogledajte [Što se promijenilo u AAPS-u v4](#v4-changes)):
 
-- **Konfiguracija** → kategorija dodatka → **Otvori dodatak**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - izbornik **Upravljanje** u donjoj navigaciji, za zaslone koje najčešće koristite (Profil, Postavke inzulina, Pumpa, Automatizacija, Hrana...),
 - gumb [Brzog pokretanja](../DailyLifeWithAaps/QuickLaunch.md) koji sami dodate,
 - **traka za pretraživanje** na glavnom zaslonu.
