@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-31. lokakuuta 2026: Versio 4.0.0 on julkaistu. Katso [julkaisutiedoista](#latestrelease), mitä uutta on, ja päivitä noudattamalla [päivitysohjeen](./Maintenance/UpdateToNewVersion.md) ohjeita.
+30 November 2026: Version 4.0.1 is out. Katso [julkaisutiedoista](#latestrelease), mitä uutta on, ja päivitä noudattamalla [päivitysohjeen](./Maintenance/UpdateToNewVersion.md) ohjeita.
 
 ```
 
@@ -69,154 +69,155 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 
 ## AAPS-dokumentaation hakemisto
 
+### Using this documentation
+
 ```{toctree}
-:caption: Tämän dokumentaation käyttö
 :titlesonly:
 
-Kielen ja version vaihtaminen <./NavigateDoc/ChangeLanguageVersion.md>
-Dokumentaation hakeminen <./NavigateDoc/SearchDoc.md>
-Dokumentaation päivitykset <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) Aloittaminen
-
-Johdanto AAPS:ään <./Getting-Started/Introduction.md>
-Valmistautuminen AAPS:n käyttöön <./Getting-Started/PreparingForAaps.md>
-Järjestelmän osat <./Getting-Started/ComponentOverview.md>
-- Yhteensopivat pumput <./Getting-Started/CompatiblePumps.md>
-- Yhteensopivat CGM-järjestelmät <./Getting-Started/CompatiblesCgms.md>
-- Yhteensopivat puhelimet <./Getting-Started/Phones.md>
-- Yhteensopivat älykellot <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) Sovelluksen rakentaminen
+### 1) Getting started
 
-Erillinen Google-tili AAPS:lle (valinnainen) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-AAPS:n rakentaminen <./SettingUpAaps/BuildingAaps.md>
-- Selainrakennus <./SettingUpAaps/BrowserBuild.md>
-- Rakentaminen Android Studiolla <./SettingUpAaps/ComputerBuild.md>
-- Rakentaminen komentorivillä (CLI) <./SettingUpAaps/CLIBuild.md>
-AAPS:n siirtäminen ja asentaminen <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) Raportointipalvelimen käyttöönotto
-
-Raportointipalvelimen käyttöönotto <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) AAPS:n määrittäminen
-
-Ohjattu käyttöönotto <./SettingUpAaps/SetupWizard.md>
-AAPS-profiilisi <./SettingUpAaps/YourAapsProfile.md>
-AAPS:n kokoonpanon muuttaminen <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Kokoonpano (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Asetukset <./SettingUpAaps/Preferences.md>
-Tehtävien suorittaminen <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) Arki AAPS:n kanssa
-
-AAPS:n näkymät <./DailyLifeWithAaps/AapsScreens.md>
-AAPS:n tärkeimmät ominaisuudet <./DailyLifeWithAaps/KeyAapsFeatures.md>
-COB-laskenta <./DailyLifeWithAaps/CobCalculation.md>
-Herkkyyden tunnistus <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-Dynamic ISF <./DailyLifeWithAaps/DynamicISF.md>
-Profiilin vaihto ja profiilin prosenttiosuus <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-Tilapäiset tavoitteet <./DailyLifeWithAaps/TempTargets.md>
-Jatketut hiilihydraatit (eCarbs) <./DailyLifeWithAaps/ExtendedCarbs.md>
-Pikalaskurit <./DailyLifeWithAaps/QuickWizards.md>
-Tilanteet <./DailyLifeWithAaps/Scenes.md>
-Automaatiot <./DailyLifeWithAaps/Automations.md>
-Pikatoimintopalkki <./DailyLifeWithAaps/QuickLaunch.md>
-Aloitusnäytön widgetit <./DailyLifeWithAaps/Widgets.md>
-Ruokatietokanta <./DailyLifeWithAaps/Food.md>
-Yleinen haku <./DailyLifeWithAaps/GlobalSearch.md>
-Tietojesi tarkastelu <./Maintenance/Reviewing.md>
-AAPS lapsille <./DailyLifeWithAaps/AapsForChildren.md>
-Pumput ja kanyylit <./DailyLifeWithAaps/PumpsAndCannulas.md>
-Aikavyöhykkeet matkoilla ja kesäaika <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) AAPS:n etäominaisuudet
-
-Etäseuranta <./RemoteFeatures/RemoteMonitoring.md>
-Pelkkä seuranta <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-Etäohjaus <./RemoteFeatures/RemoteControl.md>
-AAPSClient-sovellus <./RemoteFeatures/AapsClient.md>
-Master ↔ Client -ohjaus <./RemoteFeatures/ClientMasterControl.md>
-SMS-komennot <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) Wear OS -älykellot
-
-AAPS Wear OS -kelloille <./WearOS/BuildingAapsWearOS.md>
-Älykellon käyttö <./WearOS/WearOsSmartwatch.md>
-Etäohjaus <./RemoteFeatures/RemoteControlWearOS.md>
-Mukautettujen kellotaulujen viiteopas <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Mukautettujen kellotaulujen vaihtosivusto <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) AAPS:n ylläpito
-
-Asetusten vienti ja tuonti <./Maintenance/ExportImportSettings.md>
-AAPS:n julkaisutiedot <./Maintenance/ReleaseNotes.md>
-Mitä AAPS v4:ssä muuttui <./Maintenance/V4Changes.md>
-AAPS:n päivittäminen uuteen versioon <./Maintenance/UpdateToNewVersion.md>
-- Päivitys selaimessa (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Päivitys Android Studiolla <./Maintenance/UpdateComputerBuild.md>
-Tuen päättyminen (End of life) <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) Apu ja vianmääritys
+### 5) Daily Life with AAPS
 
-Mistä saan apua AAPS:n kanssa <./GettingHelp/WhereCanIGetHelp.md>
-Vianmääritys (aloita tästä) <./GettingHelp/GeneralTroubleshooting.md>
-- Bluetooth-vianmääritys <./GettingHelp/BluetoothTroubleshooting.md>
-- NSClientin vianmääritys <./GettingHelp/TroubleshootingNsClient.md>
-- Android Studion vianmääritys <./GettingHelp/TroubleshootingAndroidStudio.md>
-- Selaimessa rakentamisen vianmääritys <./GettingHelp/BrowserBuildTroubleshooting.md>
-- AAPS:n uudelleenasennus (uusi keystore) <./GettingHelp/ReinstallAaps.md>
-- Lokitiedostojen hakeminen <./GettingHelp/AccessingLogFiles.md>
-UKK <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) AAPS:n lisäasetukset
-
-Full Closed Loop <./AdvancedOptions/FullClosedLoop.md>
-Profiilin hienosäätöopas <./GettingHelp/ProfileTuning.md>
-Autotune <./AdvancedOptions/Autotune.md>
-Insuliinin pitoisuus <./AdvancedOptions/InsulinConcentration.md>
-Dev-haara <./AdvancedOptions/DevBranch.md>
-Selainrakennus: commitin poiminta (cherry-pick) <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) Miten tukea AAPS:ää
-
-Miten voin auttaa <./SupportingAaps/HowCanIHelp.md>
-Dokumentaation muokkaaminen <./SupportingAaps/HowToEditTheDocs.md>
-Sovelluksen ja dokumentaation kääntäminen <./SupportingAaps/Translations.md>
-Käännösten tila <./SupportingAaps/StateOfTranslations.md>
-Open Humans Uploader <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) Lisämateriaalit
 
-Sanasto <./UsefulLinks/Glossary.md>
-Yleistä tietoa diabeteksesta ja loopista <./UsefulLinks/BackgroundReading.md>
-Terveydenhuollon ammattilaisille <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```
