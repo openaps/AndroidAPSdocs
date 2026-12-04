@@ -65,7 +65,8 @@ Dexcom BYODA вече е много стара версия на приложе�
 
 В сравнение с BYODA или xDrip, Четецът на Нотификации има ограничения:
 
-- **Няма стрелка за тенденцията** и **няма попълване на пропуските (backfill)**: стойностите, пропуснати докато телефонът е бил изключен или извън обхват, се губят.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Всяка стойност получава времето, в което се е появило известието, а не точното време на измерването от сензора.
 - Четат се само стойности между 40 и 405 mg/dl (2,2 и 22,5 mmol/l). „LOW“ и „HIGH“ не се четат.
 
