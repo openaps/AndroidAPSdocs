@@ -29,7 +29,8 @@ Lisätietoja on [UKK-sivulla](../UsefulLinks/FAQ.md).
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                    | testattu versioon Quail 4 asti                            | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                    | testattu versioon Quail 4 asti                            | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                    | testattu versioon Quail 4 asti                            | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                   | Uusin                                                     | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                   | Rabbit 2 (2026.2.2)                                       | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                   | Uusin                                                     | 9.9    | 21  |
 
 ”Suositellun version” mukana tulee sopiva JVM-versio. Suositeltu versio on myös vanhin versio, jolla voit rakentaa **AAPS**:n. Et **VOI** rakentaa versiolla, joka on vanhempi kuin ”suositeltu” versio. Jos käytät eri versiota, voit kohdata JVM-versioon liittyviä ongelmia. Katso [Android Studion vianmääritys](#troubleshooting_androidstudio-uncommitted-changes) -sivulta apua näiden ongelmien ratkaisemiseen. Jos nykyistä Android Studio -versiotasi ei ole taulukossa, sinun on ensin päivitettävä se.
 
