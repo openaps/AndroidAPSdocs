@@ -29,7 +29,8 @@ Veja a página [FAQ para loopers](../UsefulLinks/FAQ.md) para mais detalhes.
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                     | testado até o Quail 4                                    | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                     | testado até o Quail 4                                    | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                     | testado até o Quail 4                                    | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                    | Mais recente                                             | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                    | Rabbit 2 (2026.2.2)                                      | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                    | Mais recente                                             | 9.9    | 21  |
 
 A "versão preferida" já vem com a versão correta da JVM. A versão preferida é também a versão mínima que você pode usar para compilar o **AAPS**. Você **NÃO** conseguirá compilar com uma versão mais antiga que a "preferida". Se você usar outra versão, poderá ter problemas com a versão da JVM. Veja a página [Resolução de problemas do Android Studio](#troubleshooting_androidstudio-uncommitted-changes) para ajudar a resolver esses problemas. Se a sua versão atual do Android Studio não estiver na tabela, você precisa atualizá-la primeiro.
 
