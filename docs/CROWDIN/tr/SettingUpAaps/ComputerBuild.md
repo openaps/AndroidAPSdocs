@@ -29,7 +29,8 @@ Ayrıntılar için [SSS sayfasına](../UsefulLinks/FAQ.md) bakın.
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                 | Quail 4'e kadar test edildi                          | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                 | Quail 4'e kadar test edildi                          | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                 | Quail 4'e kadar test edildi                          | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                | En son                                               | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                | Rabbit 2 (2026.2.2)                                  | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                | En son                                               | 9.9    | 21  |
 
 "Önerilen sürüm" uygun JVM sürümüyle birlikte gelir. Önerilen sürüm, **AAPS**'i oluşturmak için kullanabileceğiniz en düşük sürümdür. "Önerilen" sürümden daha eski bir sürümle oluşturma **YAPAMAZSINIZ**. Farklı bir sürüm kullanırsanız JVM sürümüyle ilgili sorunlarla karşılaşabilirsiniz. Bu sorunları çözmenize yardım etmesi için [Android Studio'da Sorun Giderme](#troubleshooting_androidstudio-uncommitted-changes) sayfasına bakın. Mevcut Android Studio sürümünüz tabloda yoksa önce onu güncellemelisiniz.
 
