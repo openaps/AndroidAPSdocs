@@ -117,7 +117,8 @@ Version 9.0+ required
 
 与本页的其他方法相比，通知读取器有以下限制：
 
-- **没有趋势箭头**，并且**没有回填**：手机关机或超出范围时错过的读数会丢失。
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - 每个读数使用的是通知出现的时间，而不是传感器读数的准确时间。
 - 只读取 40 至 405 mg/dL（2.2 至 22.5 mmol/L）之间的数值。不读取“LOW”和“HIGH”。
 - Stelo 每 15 分钟提供一个读数。
