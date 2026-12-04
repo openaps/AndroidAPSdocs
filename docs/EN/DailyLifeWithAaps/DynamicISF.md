@@ -126,7 +126,7 @@ This means that, when using **DynISF**, you can use **Profile Percentage** to te
 
 ### DynamicISF adjust sensitivity
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens, and uses the last 24h **TDD**/7D **TDD** as the basis for increasing and decreasing basal rate, in the same way that standard Autosens does. This calculated value is also used to adjust target, if the options to adjust target with sensitivity are enabled. Unlike Autosens, this option does not adjust **ISF** values. 
+This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens, and uses the last 24h **TDD**/7D **TDD** as the basis for increasing and decreasing basal rate, in the same way that standard Autosens does. This calculated value is also used to adjust target, if the options to adjust target with sensitivity are enabled. Unlike Autosens, this option does not adjust **ISF** values. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running. 
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Things to consider when activating Dynamic ISF

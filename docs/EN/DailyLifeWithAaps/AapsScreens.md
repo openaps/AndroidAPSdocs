@@ -19,12 +19,25 @@ This is the first screen you will come across when you open **AAPS**, and it con
 * The **search bar** finds settings, dialogs and documentation — just start typing (see [Global search](../DailyLifeWithAaps/GlobalSearch.md)).
 * The **Settings** (gear) icon on the right opens all [settings](../SettingUpAaps/Preferences.md).
 
+On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
+* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
+* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+
+On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+
+In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+
 (aaps-screens-profile--target)=
 ### Section B - Status block
 
 #### Current blood glucose
 
 The latest blood glucose reading from your CGM is shown in the big circle on the left, together with the difference to the previous reading (delta) and the age of the reading.
+
+When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+
+The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
 
 The color of the BG value reflects the status to the defined [range](#Preferences-range-for-visualization).
    * green = in range
@@ -46,6 +59,8 @@ Next to the BG circle, an icon shows the running mode of the loop (from top to b
 4. Red circle with cross = loop disabled (not working permanently)
 5. Red pause icon = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown next to the icon
 6. Grey circle with plug = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown next to the icon
+
+When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
 
 Press the icon to open the Loop dialog. The dialog's content depends on the current state:
 
@@ -168,7 +183,7 @@ To **change the profile percentage** (and its duration), tap the profile name, t
 ![Profile with an active profile switch](../images/main/main_profile_switch.png)
 
 1. Regular display with a standard profile activation.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the profile name turns yellow while a temporary profile switch is running.
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
 3. Profile switch with a time shift of 1 hour and a remaining duration of 9 minutes.
 
 #### Target
@@ -180,7 +195,7 @@ The current target blood glucose level is displayed below the profile name.
 Short press the target to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen.
 
 1. Regular display: the target range defined in your profile.
-2. If a temp target is set, the target turns yellow/orange with the icon of the used preset, and the remaining time in minutes is shown in brackets.
+2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 #### Visualization of Dynamic target adjustment
@@ -203,14 +218,14 @@ The insulin on board figure would be zero if just your standard basal was runnin
    - IOB may be negative if there have recently been periods of reduced basal.
    - Press the chip to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
 2. **Grain**: [carbs on board (COB)](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before
-3. The teal button on the right reflects the **current basal delivery**: a flat line when the profile basal is running, a changed icon while a temporary basal rate is active
+3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
 4. The **percentage row** shows the current sensitivity ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). When the loop changes your ISF, the row also shows the profile ISF, an arrow and the ISF the loop uses now, for example "80% 2.0 ↗ 2.5". Press it to see the Autosens value and the effective ISF (second dialog in the picture). If the loop works with a different value than the last Autosens result (for example because a temp target changes your sensitivity), the dialog also shows that value as **Autosens in algorithm**. When Autosens is off, the loop keeps your profile ISF and no effective ISF is shown.
 
 The IOB dialog, opened by pressing the IOB chip:
 
 ![IOB dialog with bolus IOB and basal IOB](../images/main/main_chip_iob.png)
 
-Press the teal button to see the temporary basal rate that is running, when it started and how long it has been running:
+Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![Temp basal dialog](../images/main/main_chip_temp_basal.png)
 
@@ -227,6 +242,7 @@ The carb notifications are much more sophisticated than the bolus calculator one
 
 Carb required notifications can be pushed to Nightscout if wished, in which case an announcement will be shown and broadcast.
 
+(aaps-screens-status-lights)=
 ### Section C - Status row
 
 ![Status row](../images/main/main_status_row.png)
@@ -267,17 +283,22 @@ The graph shows your blood glucose (BG) as read from your glucose monitor (CGM).
 
 Use scroll and pinch-zoom gestures on the graph to change the visible time frame.
 
-The green area reflects your target range.
+The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
 
 This information is also shown on this graph :
+* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
 * Manual boluses: blue triangle just above the BG curve, pointing down at the reading of that moment, with the insulin amount
 * Carbs entries: orange triangle just below the BG curve, pointing up at the reading, with the carb amount. A meal entered with its bolus looks like one marker, split by the reading.
 * The triangles come in three sizes (small, medium, large), following the amount compared with the largest of the day. If there is no BG reading at that time (sensor gap), the triangle is drawn at the bottom of the graph.
-* BG checks and calibrations: drawn at their own measured value, so you can compare them with the sensor curve
-* Target as defined in the profile or modified by temporary target: green line
+* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
+* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
+* Target as defined in the profile or modified by temporary target: soft grey band
 * Profile switches: star icons at the top of the graph
-* Loop status: color band at the top of the graph when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus (in the screenshot: purple, then yellow). The history of these changes is listed in [Running mode](#AapsScreens-running-mode)
-* [SMBs](#Open-APS-features-super-micro-bolus-smb) are not drawn on the BG graph (there would be one every few minutes): they are shown on the [IOB graph](#aaps-screens-iob).
+
+A thin strip above the BG graph shows:
+* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled or suspended, grey = pump disconnected, orange = superbolus. The history of these changes is listed in [Running mode](#AapsScreens-running-mode)
+* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
+* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
 
 Tap a **BG check** in the graph to see its value, and its note if you wrote one.
 
@@ -367,13 +388,14 @@ For worked examples of this decision logic with real screenshots, see the [dosin
 
 *For the full technical treatment of how these predictions and the resulting dosing decision are calculated, see [OpenAPS's determine-basal documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html).*
 
+(aaps-screens-basals)=
 #### Basals
 
-A **solid blue** line shows the basal delivery of your pump and reflects the actual delivery over time.
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
 
-The **dotted blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+A **solid blue** line shows the basal delivery of your pump and reflects the actual delivery over time. The area under it is lightly filled.
 
-When the standard basal rate is given, the area under the curve is shown in dark blue. When the basal rate is temporarily adjusted (increased or decreased), the area under the curve is shown in light blue.
+The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
 
 #### Activity
 
@@ -394,6 +416,8 @@ To configure an additional graph, press the **pencil** icon in its top-right cor
 ![Additional graph settings](../images/main/main_additional_graph_settings.png)
 
 Select the chips corresponding to the data you want to see on this graph; the **Remove** button deletes the graph.
+
+A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
 
 To create one more graph, press **Add graph** below the last graph and select its chips in the same way:
 
@@ -419,7 +443,7 @@ Shows the insulin you have on board (= active insulin in your body). It includes
 
 If there were no [SMBs](#Open-APS-features-super-micro-bolus-smb), no boluses and no TBR during DIA time this would be zero.
 
-SMBs are shown on this graph as blue triangles, in three sizes following the amount compared with the largest SMB of the day.
+SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
 
 IOB can be negative if you have no remaining bolus and zero/low temp for a longer time.
 

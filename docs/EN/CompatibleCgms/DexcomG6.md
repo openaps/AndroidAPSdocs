@@ -66,7 +66,8 @@ Readings from the Dexcom G6 and ONE apps are a [trusted BG data source](#Getting
 
 Compared to BYODA or xDrip, the Notification Reader has limits:
 
-- **No trend arrow** and **no backfill**: readings missed while the phone was off or out of range are lost.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Each reading gets the time the notification appeared, not the exact time of the sensor reading.
 - Only values between 40 and 405 mg/dL (2.2 and 22.5 mmol/L) are read. "LOW" and "HIGH" are not read.
 

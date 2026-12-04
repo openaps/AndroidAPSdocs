@@ -56,9 +56,77 @@ Versions with a heading are the latest release for each Android version (see the
 
 (latestrelease)=
 
+(version401)=
+
+## Version 4.0.1
+
+Release date: 30-11-2026
+
+4.0.1 is mostly a fix release for 4.0.0. Please update.
+
+**New**
+
+- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
+- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
+- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
+- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
+- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
+- Pumps: a pump that does not answer any more can be removed @MilosKozak
+- DanaR: low reservoir option @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
+- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
+- Language: Hebrew added @MilosKozak
+
+**Fixes**
+
+- Pumps @MilosKozak:
+  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
+  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
+  - Omnipod DASH: a bolus of 16.15 U is no longer refused
+  - Profile write: a write the pump did not do is not reported as done
+  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
+  - Combo: every pump error lockout ends after its timeout
+- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
+- Loop and calculation @MilosKozak:
+  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
+  - An error in a graph step or in the AMA log no longer skips the loop run
+  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
+  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
+- Nightscout and clients @MilosKozak:
+  - One bad treatment no longer stops the sync, and "no end" durations stay
+  - A space in the Nightscout address no longer crashes the app
+  - An upgraded AAPSClient keeps the DIA of its records
+  - A client that stopped uploading no longer shows its last battery level
+  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
+- Protection and settings @MilosKozak:
+  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
+  - Settings store: safer writes and Keystore handling
+  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
+  - SMS Communicator stays enabled after an upgrade from 3.x
+  - Import: the insulin of a 3.x backup is added to the insulin list
+- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
+- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
+- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
+- Site picker: the location names are translated @olorinmaia
+- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
+- No white flash between screens @mcnelson
+- NS food: a decimal value no longer loses the whole food list @Philoul
+- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
+- BG values are rounded, not truncated @MilosKozak
+- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
+- Translations: thanks to all translators on Crowdin
+
+**Contributors**
+
+@MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
+
+Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+
+---
+
 (version400)=
 
-## Version 4.0.0
+**Version 4.0.0**
 
 Release date: 31-10-2026
 
