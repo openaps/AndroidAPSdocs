@@ -14,7 +14,12 @@
 
 ![Konfigürasyon girişi olan sol üst menü](../images/v4/Configuration/configuration_menu.png)
 
-Eklentiler **kategorilere** göre gruplanmıştır — örneğin _Yumuşatma_, _Kalibrasyon_, _Duyarlılık algılaması_, _APS (YPS)_, _İletişim_ ve _Genel_. Her satır kategori adını ve **şu anda etkin** olan eklentiyi gösterir (ör. _APS → OpenAPS SMB_). Bir kategoriyi açmak için satıra dokunun.
+Eklentiler **kategorilere** göre gruplanmıştır — örneğin _Yumuşatma_, _Kalibrasyon_, _Duyarlılık algılaması_, _APS (YPS)_, _İletişim_ ve _Genel_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Eklenti kategorilerini listeleyen Konfigürasyon ekranı](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Simgesi **olmayan** öğeler **her cihazda ayrı** yapılandırılır. En öneml
 
 Her eklenti ekranı şu yollardan biriyle açılır (**AAPS** v3'teki sekmeler ve göz onay kutusu artık yok, bkz. [AAPS v4'te neler değişti](#v4-changes)):
 
-- **Konfigürasyon** → eklentinin kategorisi → **Eklentiyi aç**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - en sık kullandığınız ekranlar (Profil, İnsülin ayarları, Pompa, Otomasyon, Yiyecek...) için alt gezinme çubuğundaki **Yönet** paneli,
 - kendiniz eklediğiniz bir [Hızlı Başlatma](../DailyLifeWithAaps/QuickLaunch.md) düğmesi,
 - ana ekrandaki **arama çubuğu**.
