@@ -14,7 +14,12 @@ V **AAPS** v4 ťuknite na **ponuku** (☰) v **ľavom hornom** rohu hlavnej obra
 
 ![Ponuka vľavo hore s položkou Konfigurácia](../images/v4/Configuration/configuration_menu.png)
 
-Pluginy sú zoskupené podľa **kategórie** – napríklad _Vyhladzovanie_, _Kalibrácia_, _Detekcia citlivosti_, _APS_, _Komunikácia_ a _Všeobecné_. Každý riadok ukazuje názov kategórie a **práve aktívny** plugin (napr. _APS → OpenAPS SMB_). Ťuknutím na riadok otvoríte kategóriu.
+Pluginy sú zoskupené podľa **kategórie** – napríklad _Vyhladzovanie_, _Kalibrácia_, _Detekcia citlivosti_, _APS_, _Komunikácia_ a _Všeobecné_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Obrazovka Konfigurácia so zoznamom kategórií pluginov](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Položky **bez** ikony sa nastavujú **na každom zariadení zvlášť**. Najdô
 
 Obrazovku pluginu otvoríte jedným z týchto spôsobov (karty a zaškrtávacie políčko s okom z **AAPS** v3 už nie sú, pozrite [Čo sa zmenilo v AAPS v4](#v4-changes)):
 
-- **Konfigurácia** → kategória pluginu → **Otvoriť plugin**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - panel **Spravovať** v dolnej navigácii, pre obrazovky, ktoré používate najčastejšie (Profil, Nastavenia inzulínu, Pumpa, Automatizácia, Jedlo...),
 - tlačidlo [Rýchleho spustenia](../DailyLifeWithAaps/QuickLaunch.md), ktoré si pridáte sami,
 - **vyhľadávacie pole** na hlavnej obrazovke.
