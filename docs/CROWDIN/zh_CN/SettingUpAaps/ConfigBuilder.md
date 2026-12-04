@@ -14,7 +14,12 @@
 
 ![左上角菜单中的“配置”项](../images/v4/Configuration/configuration_menu.png)
 
-插件按 **类别** 分组，例如 _平滑_、_校准_、_灵敏度检测_、_APS_、_通讯_ 和 _一般_。每一行显示类别名称和**当前启用的**插件（例如 _APS → OpenAPS SMB_）。点击一行可打开一个类别。
+插件按 **类别** 分组，例如 _平滑_、_校准_、_灵敏度检测_、_APS_、_通讯_ 和 _一般_。 Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![“配置”界面，列出插件类别](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@
 
 每个插件界面可以用以下方式之一打开（**AAPS** v3 的标签页和眼睛复选框已经取消，请参阅 [AAPS v4 中的变化](#v4-changes)）：
 
-- **配置** → 插件的类别 → **打开插件**，
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - 底部导航栏中的 **管理** 面板，用于您最常用的界面（配置文件、胰岛素设置、泵、自动化、食物……），
 - 您自己添加的 [快速启动器](../DailyLifeWithAaps/QuickLaunch.md) 按钮，
 - 主界面上的 **搜索栏**。
