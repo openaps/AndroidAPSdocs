@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-31 Οκτωβρίου 2026: Κυκλοφόρησε η έκδοση 4.0.0. Δείτε τις [Σημειώσεις έκδοσης](#latestrelease) για να μάθετε τι νέο υπάρχει και ακολουθήστε τις οδηγίες του [οδηγού ενημέρωσης](./Maintenance/UpdateToNewVersion.md) για να κάνετε την ενημέρωση.
+30 November 2026: Version 4.0.1 is out. Δείτε τις [Σημειώσεις έκδοσης](#latestrelease) για να μάθετε τι νέο υπάρχει και ακολουθήστε τις οδηγίες του [οδηγού ενημέρωσης](./Maintenance/UpdateToNewVersion.md) για να κάνετε την ενημέρωση.
 
 ```
 
@@ -69,154 +69,155 @@
 
 ## Ευρετήριο της τεκμηρίωσης του AAPS
 
+### Using this documentation
+
 ```{toctree}
-:caption: Χρήση αυτής της τεκμηρίωσης
 :titlesonly:
 
-Αλλαγή γλώσσας και έκδοσης <./NavigateDoc/ChangeLanguageVersion.md>
-Αναζήτηση στην τεκμηρίωση <./NavigateDoc/SearchDoc.md>
-Ενημερώσεις και αλλαγές της τεκμηρίωσης <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) Ξεκινώντας
-
-Εισαγωγή στα APS και AAPS <./Getting-Started/Introduction.md>
-Προετοιμασία για την έναρξη με το AAPS <./Getting-Started/PreparingForAaps.md>
-Επισκόπηση των εξαρτημάτων <./Getting-Started/ComponentOverview.md>
-- Συμβατές αντλίες <./Getting-Started/CompatiblePumps.md>
-- Συμβατά CGM <./Getting-Started/CompatiblesCgms.md>
-- Τηλέφωνα <./Getting-Started/Phones.md>
-- Έξυπνα ρολόγια και AAPS <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) Δημιουργία της εφαρμογής
+### 1) Getting started
 
-Ξεχωριστός λογαριασμός Google για το AAPS (προαιρετικό) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-Δημιουργία του AAPS <./SettingUpAaps/BuildingAaps.md>
-- Δημιουργία μέσω browser <./SettingUpAaps/BrowserBuild.md>
-- Δημιουργία με το Android Studio <./SettingUpAaps/ComputerBuild.md>
-- Οδηγίες δημιουργίας από τη γραμμή εντολών <./SettingUpAaps/CLIBuild.md>
-Μεταφορά και εγκατάσταση του AAPS στο τηλέφωνό σας <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) Ρύθμιση του διακομιστή αναφορών
-
-Ρύθμιση του διακομιστή αναφορών <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) Διαμόρφωση του AAPS
-
-Οδηγός εγκατάστασης του AAPS <./SettingUpAaps/SetupWizard.md>
-Το προφίλ σας στο AAPS <./SettingUpAaps/YourAapsProfile.md>
-Αλλαγές στη διαμόρφωση του AAPS <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Διαμόρφωση (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Ρυθμίσεις <./SettingUpAaps/Preferences.md>
-Βήματα <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) Η καθημερινή ζωή με το AAPS
-
-Οθόνες του AAPS <./DailyLifeWithAaps/AapsScreens.md>
-Βασικές λειτουργίες του AAPS <./DailyLifeWithAaps/KeyAapsFeatures.md>
-Υπολογισμός COB (ενεργοί υδατάνθρακες) <./DailyLifeWithAaps/CobCalculation.md>
-Ανίχνευση ευαισθησίας <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-Δυναμική ISF (DynISF) <./DailyLifeWithAaps/DynamicISF.md>
-Αλλαγή προφίλ και ποσοστό προφίλ <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-Προσωρινοί στόχοι <./DailyLifeWithAaps/TempTargets.md>
-Εκτεταμένοι υδατάνθρακες / "eCarbs" <./DailyLifeWithAaps/ExtendedCarbs.md>
-Γρήγορος Οδηγός (bolus με ένα πάτημα) <./DailyLifeWithAaps/QuickWizards.md>
-Σενάρια (έτοιμες ρυθμίσεις για καταστάσεις) <./DailyLifeWithAaps/Scenes.md>
-Αυτοματισμός <./DailyLifeWithAaps/Automations.md>
-QuickLaunch (γραμμή γρήγορων ενεργειών στην επισκόπηση) <./DailyLifeWithAaps/QuickLaunch.md>
-Widgets αρχικής οθόνης <./DailyLifeWithAaps/Widgets.md>
-Τρόφιμα (η βάση τροφίμων σας) <./DailyLifeWithAaps/Food.md>
-Καθολική αναζήτηση <./DailyLifeWithAaps/GlobalSearch.md>
-Έλεγχος των δεδομένων σας <./Maintenance/Reviewing.md>
-Το AAPS για παιδιά <./DailyLifeWithAaps/AapsForChildren.md>
-Αντλίες και καθετήρες <./DailyLifeWithAaps/PumpsAndCannulas.md>
-Αλλαγή ζώνης ώρας και θερινή ώρα <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) Απομακρυσμένες λειτουργίες του AAPS
-
-Απομακρυσμένη παρακολούθηση <./RemoteFeatures/RemoteMonitoring.md>
-Παρακολούθηση του AAPS (χωρίς αλληλεπίδραση με το σύστημα AAPS) <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-Απομακρυσμένος έλεγχος του AAPS <./RemoteFeatures/RemoteControl.md>
-Η εφαρμογή AAPSClient <./RemoteFeatures/AapsClient.md>
-Έλεγχος κύριας συσκευής ↔ πελάτη (υπογεγραμμένος απομακρυσμένος έλεγχος) <./RemoteFeatures/ClientMasterControl.md>
-Εντολές SMS <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) Έξυπνα ρολόγια Wear OS
-
-Δημιουργία της εφαρμογής AAPS για Wear <./WearOS/BuildingAapsWearOS.md>
-Ρύθμιση του AAPS στο ρολόι Wear OS σας <./WearOS/WearOsSmartwatch.md>
-Χειρισμός του AAPS από το έξυπνο ρολόι Wear OS <./RemoteFeatures/RemoteControlWearOS.md>
-Έγγραφο αναφοράς για το Custom Watchface <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Ιστότοπος ανταλλαγής προσαρμοσμένων watchface <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) Συντήρηση του AAPS
-
-Δημιουργία και επαναφορά αντιγράφων ασφαλείας <./Maintenance/ExportImportSettings.md>
-Σημειώσεις έκδοσης <./Maintenance/ReleaseNotes.md>
-Τι άλλαξε στο AAPS v4 <./Maintenance/V4Changes.md>
-Ενημέρωση σε νέα έκδοση ή κλάδο <./Maintenance/UpdateToNewVersion.md>
-- Ενημέρωση μέσω browser (fork) <./Maintenance/UpdateBrowserBuild.md>
-- Ενημέρωση με το Android Studio <./Maintenance/UpdateComputerBuild.md>
-Τέλος υποστήριξης <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) Βοήθεια και αντιμετώπιση προβλημάτων
+### 5) Daily Life with AAPS
 
-Πού μπορώ να βρω βοήθεια; <./GettingHelp/WhereCanIGetHelp.md>
-Αντιμετώπιση προβλημάτων <./GettingHelp/GeneralTroubleshooting.md>
-- Προβλήματα σχετικά με το Bluetooth <./GettingHelp/BluetoothTroubleshooting.md>
-- Αντιμετώπιση προβλημάτων του NSClient <./GettingHelp/TroubleshootingNsClient.md>
-- Αντιμετώπιση προβλημάτων του Android Studio <./GettingHelp/TroubleshootingAndroidStudio.md>
-- Δημιουργία μέσω browser: αντιμετώπιση προβλημάτων <./GettingHelp/BrowserBuildTroubleshooting.md>
-- Επανεγκατάσταση του AAPS με νέο keystore <./GettingHelp/ReinstallAaps.md>
-- Πρόσβαση σε αρχεία καταγραφής <./GettingHelp/AccessingLogFiles.md>
-Συχνές Ερωτήσεις <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) Προχωρημένες επιλογές του AAPS
-
-Πλήρως κλειστό κύκλωμα <./AdvancedOptions/FullClosedLoop.md>
-Βελτίωση του προφίλ του AAPS <./GettingHelp/ProfileTuning.md>
-Autotune <./AdvancedOptions/Autotune.md>
-Συγκέντρωση ινσουλίνης <./AdvancedOptions/InsulinConcentration.md>
-Κλάδος ανάπτυξης (dev) <./AdvancedOptions/DevBranch.md>
-Δημιουργία μέσω browser: cherry-pick ενός commit <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) Πώς να υποστηρίξετε το AAPS
-
-Πώς να βοηθήσετε το AAPS <./SupportingAaps/HowCanIHelp.md>
-Πώς να επεξεργαστείτε την τεκμηρίωση <./SupportingAaps/HowToEditTheDocs.md>
-Πώς να μεταφράσετε κείμενα της εφαρμογής AAPS ή της τεκμηρίωσης <./SupportingAaps/Translations.md>
-Κατάσταση μετάφρασης της εφαρμογής και της τεκμηρίωσης <./SupportingAaps/StateOfTranslations.md>
-Ανέβασμα δεδομένων στο Open Humans <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) Πηγές
 
-Γλωσσάριο <./UsefulLinks/Glossary.md>
-Χρήσιμοι πόροι για ανάγνωση πριν ξεκινήσετε <./UsefulLinks/BackgroundReading.md>
-Για γιατρούς – Γενική εισαγωγή και οδηγός για το AAPS <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```
