@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-31 de outubro de 2026: saiu a versão 4.0.0. Veja as [Notas das Versões](#latestrelease) para saber o que há de novo e siga as instruções do [manual de atualização](./Maintenance/UpdateToNewVersion.md) para atualizar.
+30 November 2026: Version 4.0.1 is out. Veja as [Notas das Versões](#latestrelease) para saber o que há de novo e siga as instruções do [manual de atualização](./Maintenance/UpdateToNewVersion.md) para atualizar.
 
 ```
 
@@ -69,154 +69,155 @@ O **AAPS** não tem qualquer ligação com, nem é apoiado por: [SOOIL](http://w
 
 ## Índice da documentação do AAPS
 
+### Using this documentation
+
 ```{toctree}
-:caption: Utilizar esta documentação
 :titlesonly:
 
-Alterar o idioma e a versão <./NavigateDoc/ChangeLanguageVersion.md>
-Pesquisar na documentação <./NavigateDoc/SearchDoc.md>
-Atualizações e alterações da documentação <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) Primeiros passos
-
-Introdução ao APS e ao AAPS <./Getting-Started/Introduction.md>
-Preparar-se para começar com o AAPS <./Getting-Started/PreparingForAaps.md>
-Visão geral dos componentes <./Getting-Started/ComponentOverview.md>
-- Bombas compatíveis <./Getting-Started/CompatiblePumps.md>
-- CGM compatíveis <./Getting-Started/CompatiblesCgms.md>
-- Telefones <./Getting-Started/Phones.md>
-- Smartwatches e o AAPS <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) Compilar a aplicação
+### 1) Getting started
 
-Uma conta Google dedicada ao AAPS (opcional) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-Compilar o AAPS <./SettingUpAaps/BuildingAaps.md>
-- Compilação no navegador <./SettingUpAaps/BrowserBuild.md>
-- Compilação com o Android Studio <./SettingUpAaps/ComputerBuild.md>
-- Instruções de compilação na linha de comandos <./SettingUpAaps/CLIBuild.md>
-Transferir e instalar o AAPS no seu smartphone <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) Configurar o servidor de relatórios
-
-Configurar o servidor de relatórios <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) Configurar o AAPS
-
-Assistente de Configuração do AAPS <./SettingUpAaps/SetupWizard.md>
-O seu perfil AAPS <./SettingUpAaps/YourAapsProfile.md>
-Alterar a configuração do AAPS <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Configuração (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Definições <./SettingUpAaps/Preferences.md>
-Concluir os objetivos <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) O dia a dia com o AAPS
-
-Ecrãs do AAPS <./DailyLifeWithAaps/AapsScreens.md>
-Principais funcionalidades do AAPS <./DailyLifeWithAaps/KeyAapsFeatures.md>
-Cálculo de HCA <./DailyLifeWithAaps/CobCalculation.md>
-Deteção de sensibilidade <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-FSI Dinâmico (DynISF) <./DailyLifeWithAaps/DynamicISF.md>
-Troca de Perfil e Percentagem do Perfil <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-Alvos temporários <./DailyLifeWithAaps/TempTargets.md>
-Hidratos de carbono prolongados / «eCarbs» <./DailyLifeWithAaps/ExtendedCarbs.md>
-Assistente Rápido (bólus com um toque) <./DailyLifeWithAaps/QuickWizards.md>
-Cenas (predefinições para situações) <./DailyLifeWithAaps/Scenes.md>
-Automatização <./DailyLifeWithAaps/Automations.md>
-QuickLaunch (barra de ações rápidas da visão geral) <./DailyLifeWithAaps/QuickLaunch.md>
-Widgets do ecrã principal <./DailyLifeWithAaps/Widgets.md>
-Alimentos (a sua base de dados de alimentos) <./DailyLifeWithAaps/Food.md>
-Pesquisa global <./DailyLifeWithAaps/GlobalSearch.md>
-Rever os seus dados <./Maintenance/Reviewing.md>
-O AAPS para crianças <./DailyLifeWithAaps/AapsForChildren.md>
-Bombas e cânulas <./DailyLifeWithAaps/PumpsAndCannulas.md>
-Mudança de fuso horário e hora de verão <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) Funções remotas do AAPS
-
-Monitorização remota <./RemoteFeatures/RemoteMonitoring.md>
-Seguir o AAPS (sem interação com o sistema AAPS) <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-Controlo remoto do AAPS <./RemoteFeatures/RemoteControl.md>
-A aplicação AAPSClient <./RemoteFeatures/AapsClient.md>
-Controlo principal ↔ cliente (controlo remoto assinado) <./RemoteFeatures/ClientMasterControl.md>
-Comandos SMS <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) Smartwatches Wear OS
-
-Compilar a app AAPS Wear <./WearOS/BuildingAapsWearOS.md>
-Configurar o AAPS no seu relógio Wear OS <./WearOS/WearOsSmartwatch.md>
-Usar o AAPS com o seu smartwatch Wear OS <./RemoteFeatures/RemoteControlWearOS.md>
-Documento de referência das watchfaces personalizadas <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Site de partilha de watchfaces personalizadas <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) Manutenção do AAPS
-
-Criar e restaurar cópias de segurança <./Maintenance/ExportImportSettings.md>
-Notas das Versões <./Maintenance/ReleaseNotes.md>
-O que mudou no AAPS v4 <./Maintenance/V4Changes.md>
-Atualizar para uma nova versão ou branch <./Maintenance/UpdateToNewVersion.md>
-- Atualização com um navegador (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Atualização com o Android Studio <./Maintenance/UpdateComputerBuild.md>
-Fim de vida <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) Ajuda e resolução de problemas
+### 5) Daily Life with AAPS
 
-Onde posso obter ajuda? <./GettingHelp/WhereCanIGetHelp.md>
-Resolução de Problemas <./GettingHelp/GeneralTroubleshooting.md>
-- Problemas relacionados com o Bluetooth <./GettingHelp/BluetoothTroubleshooting.md>
-- Resolução de problemas do NSClient <./GettingHelp/TroubleshootingNsClient.md>
-- Resolução de problemas do Android Studio <./GettingHelp/TroubleshootingAndroidStudio.md>
-- Compilação no navegador: resolução de problemas <./GettingHelp/BrowserBuildTroubleshooting.md>
-- Reinstalar o AAPS com uma nova keystore <./GettingHelp/ReinstallAaps.md>
-- Aceder aos ficheiros de registo <./GettingHelp/AccessingLogFiles.md>
-FAQ para loopers <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) Opções avançadas do AAPS
-
-Loop totalmente fechado <./AdvancedOptions/FullClosedLoop.md>
-Ajustar o perfil do AAPS <./GettingHelp/ProfileTuning.md>
-Como usar o plugin Autoajuste <./AdvancedOptions/Autotune.md>
-Concentração da insulina <./AdvancedOptions/InsulinConcentration.md>
-Branch de desenvolvimento <./AdvancedOptions/DevBranch.md>
-Compilação no navegador: aplicar (cherry-pick) um commit <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) Como apoiar o AAPS
-
-Como ajudar o AAPS <./SupportingAaps/HowCanIHelp.md>
-Como editar a documentação <./SupportingAaps/HowToEditTheDocs.md>
-Como traduzir textos da aplicação AAPS ou da documentação <./SupportingAaps/Translations.md>
-Estado da tradução da aplicação e da documentação <./SupportingAaps/StateOfTranslations.md>
-Upload para o Open Humans <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) Recursos
 
-Glossário <./UsefulLinks/Glossary.md>
-Recursos úteis para ler antes de começar <./UsefulLinks/BackgroundReading.md>
-Para médicos – Introdução geral e guia do AAPS <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```
