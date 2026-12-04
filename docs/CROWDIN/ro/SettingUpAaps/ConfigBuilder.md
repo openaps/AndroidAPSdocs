@@ -14,7 +14,12 @@
 
 ![Meniul din stânga sus cu intrarea Configurație](../images/v4/Configuration/configuration_menu.png)
 
-Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Each row shows the category name and the **currently active** plugin (e.g. _APS → OpenAPS SMB_). Apăsați un rând pentru a deschide o categorie.
+Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Ecranul Configurație, cu lista categoriilor de module](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. Th
 
 Ecranul fiecărui modul se deschide în unul dintre aceste moduri (filele și căsuța cu ochi din **AAPS** v3 nu mai există, vedeți [Ce s-a schimbat în AAPS v4](#v4-changes)):
 
-- **Configurație** → categoria modulului → **Deschideți modulul**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - panoul **Gestionați** din bara de navigare de jos, pentru ecranele pe care le folosiți cel mai des (Profil, Setări insulină, Pompă, Automatizare, Mâncare...),
 - un buton [Lansare rapidă](../DailyLifeWithAaps/QuickLaunch.md) pe care îl adăugați singur,
 - **bara de căutare** de pe ecranul principal.
