@@ -76,7 +76,7 @@ Confirme a insulina que você usa. O patch exige insulina de ação rápida U-10
 
 ### Preencher o patch com insulina
 
-Preencha o patch com 50 a 300 U, levando em conta por quanto tempo você vai usá-lo. Toque em **Guia de insulina** se precisar das instruções de preenchimento. Depois, toque na quantidade de preenchimento e selecione a quantidade que você colocou; o **AAPS** usa esse valor para mostrar a insulina restante.
+Preencha o patch com 50 a 300 U, levando em conta por quanto tempo você vai usá-lo. Toque em **Guia de insulina** se precisar das instruções de preenchimento. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### Conectar o patch
 
