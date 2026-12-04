@@ -73,10 +73,10 @@ Olet nyt synkronoinut (päivittänyt) oman kopiosi **AAPS**:n uusimpaan julkaisu
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Pidä haaraksi valittuna master. Tarkista kohdassa **Select AAPS Version**, että **4.0.0**, luettelon ylimpänä oleva uusin versio, on valittuna. Jos forkisi ei ole ajan tasalla, valmiiksi valittu versio on vanhempi: jos suoritat työnkulun lomakkeella sellaisenaan, rakennat uudelleen sen vanhemman version, eikä sovelluksesi päivity. Valitse [variantti](#browserbuild-variant) (fullRelease) ja napauta sitten Run workflow.
+5. Pidä haaraksi valittuna master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Jos forkisi ei ole ajan tasalla, valmiiksi valittu versio on vanhempi: jos suoritat työnkulun lomakkeella sellaisenaan, rakennat uudelleen sen vanhemman version, eikä sovelluksesi päivity. Valitse [variantti](#browserbuild-variant) (fullRelease) ja napauta sitten Run workflow.
 
    ```{note}
-   Versioluettelo on osa forkisi työnkulkua. Jos **4.0.0** puuttuu, forkiasi ei ole vielä synkronoitu: palaa kohtaan [Päivitä GitHub-repositoriosi](#Update-to-new-version-update-your-repo).
+   Versioluettelo on osa forkisi työnkulkua. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 
