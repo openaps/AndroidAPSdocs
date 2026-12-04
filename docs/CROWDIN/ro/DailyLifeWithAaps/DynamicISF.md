@@ -121,7 +121,7 @@ Valoarea **glicemiei** sub care insulina este suspendată (suspendare la glicemi
 
 ### DynamicISF ajustează sensibilitatea
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens, and uses the last 24h **TDD**/7D **TDD** as the basis for increasing and decreasing basal rate, in the same way that standard Autosens does. This calculated value is also used to adjust target, if the options to adjust target with sensitivity are enabled. Spre deosebire de Autosens, această opțiune nu ajustează valorile **ISF**.
+This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens, and uses the last 24h **TDD**/7D **TDD** as the basis for increasing and decreasing basal rate, in the same way that standard Autosens does. This calculated value is also used to adjust target, if the options to adjust target with sensitivity are enabled. Spre deosebire de Autosens, această opțiune nu ajustează valorile **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Lucruri de luat în considerare la activarea ISF dinamic
