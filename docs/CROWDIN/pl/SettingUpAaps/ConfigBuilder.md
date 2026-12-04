@@ -14,7 +14,12 @@ W **AAPS** v4 dotknij **menu** (☰) w **lewym górnym** rogu ekranu głównego 
 
 ![Menu w lewym górnym rogu z pozycją Konfiguracja](../images/v4/Configuration/configuration_menu.png)
 
-Wtyczki są pogrupowane według **kategorii** – na przykład _Wygładzanie_, _Kalibracja_, _Detekcja wrażliwości (sensitivity)_, _APS_, _Komunikacja_ i _Ogólne_. Każdy wiersz pokazuje nazwę kategorii i **obecnie aktywną** wtyczkę (np. _APS → OpenAPS SMB_). Dotknij wiersza, aby otworzyć kategorię.
+Wtyczki są pogrupowane według **kategorii** – na przykład _Wygładzanie_, _Kalibracja_, _Detekcja wrażliwości (sensitivity)_, _APS_, _Komunikacja_ i _Ogólne_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Ekran Konfiguracja z listą kategorii wtyczek](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Elementy **bez** ikony konfiguruje się **osobno na każdym urządzeniu**. Najwa
 
 Każdy ekran wtyczki możesz otworzyć na jeden z tych sposobów (karty i pole wyboru z okiem z **AAPS** v3 już nie istnieją, zobacz [Co zmieniło się w AAPS v4](#v4-changes)):
 
-- **Konfiguracja** → kategoria wtyczki → **Otwórz wtyczkę**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - panel **Zarządzaj** w dolnym pasku nawigacji, dla ekranów, których używasz najczęściej (Profil, Ustawienia insuliny, Pompa, Automatyzacja, Żywność...),
 - przycisk [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md), który dodajesz sam,
 - **pasek wyszukiwania** na ekranie głównym.
