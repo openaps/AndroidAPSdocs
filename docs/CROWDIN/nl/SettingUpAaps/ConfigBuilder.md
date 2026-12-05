@@ -14,7 +14,12 @@ Tik in **AAPS** v4 op het **menu** (☰) in de **linkerbovenhoek** van het hoofd
 
 ![Het menu linksboven met de optie Configuratie](../images/v4/Configuration/configuration_menu.png)
 
-Plugins zijn gegroepeerd per **categorie**, bijvoorbeeld _Vloeiend maken_, _Kalibratie_, _Gevoeligheid detectie_, _APS_, _Communicatie_ en _Algemeen_. Elke rij toont de naam van de categorie en de plugin die **nu actief** is (bijv. _APS → OpenAPS SMB_). Tik op een rij om een categorie te openen.
+Plugins zijn gegroepeerd per **categorie**, bijvoorbeeld _Vloeiend maken_, _Kalibratie_, _Gevoeligheid detectie_, _APS_, _Communicatie_ en _Algemeen_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Het scherm Configuratie, met de lijst van plugincategorieën](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Onderdelen **zonder** het icoon worden **per apparaat** ingesteld. Het belangrij
 
 Je opent een pluginscherm op een van deze manieren (de tabbladen en het oog-vinkje van **AAPS** v3 zijn weg, zie [Wat is er veranderd in AAPS v4](#v4-changes)):
 
-- **Configuratie** → de categorie van de plugin → **Plug-in openen**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - het paneel **Beheren** in de navigatiebalk onderaan, voor de schermen die je het meest gebruikt (Profiel, Insuline instellingen, Pomp, Automatisering, Voeding...),
 - een [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md)-knop die je zelf toevoegt,
 - de **zoekbalk** op het hoofdscherm.

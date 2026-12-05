@@ -19,6 +19,16 @@ Bu, **AAPS**'i açtığınızda karşılaşacağınız ilk ekrandır ve günlük
 * **Arama çubuğu** ayarları, iletişim kutularını ve dokümantasyonu bulur; yazmaya başlamanız yeterlidir (bkz. [Genel arama](../DailyLifeWithAaps/GlobalSearch.md)).
 * Sağdaki **Ayarlar** (dişli) simgesi tüm [ayarları](../SettingUpAaps/Preferences.md) açar.
 
+On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+
+* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
+* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
+* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+
+On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+
+In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+
 (aaps-screens-profile--target)=
 
 ### Bölüm B - Durum bloğu
@@ -26,6 +36,10 @@ Bu, **AAPS**'i açtığınızda karşılaşacağınız ilk ekrandır ve günlük
 #### Current blood glucose
 
 CGM'nizden gelen son kan şekeri ölçümü, soldaki büyük dairede gösterilir; yanında önceki ölçüme göre fark (delta) ve ölçümün yaşı yer alır.
+
+When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+
+The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
 
 KŞ değerinin rengi, tanımlanan [aralığa](#Preferences-range-for-visualization) göre durumu yansıtır.
 
@@ -49,6 +63,8 @@ KŞ dairesinin yanındaki bir simge, döngünün çalışma modunu gösterir (re
 4. Çarpılı kırmızı daire = döngü devre dışı (kalıcı olarak çalışmıyor)
 5. Kırmızı duraklatma simgesi = döngü askıya alındı (geçici olarak durdu ama bazal insülin verilir) - kalan süre simgenin yanında gösterilir
 6. Fişli gri daire = pompa bağlantısı kesildi (geçici olarak hiç insülin verilmez) - kalan süre simgenin yanında gösterilir
+
+When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
 
 Döngü iletişim kutusunu açmak için simgeye basın. İletişim kutusunun içeriği mevcut duruma bağlıdır:
 
@@ -169,7 +185,7 @@ Profil ayrıntılarını görebileceğiniz ve [farklı profiller arasında geçi
 ![Etkin profil değişimi olan profil](../images/main/main_profile_switch.png)
 
 1. Standart profil etkinleştirmesiyle normal görünüm.
-2. %90 yüzdeli ve 9 dakika kalan süreli profil değişimi — geçici bir profil değişimi çalışırken profil adı sarıya döner.
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
 3. 1 saatlik zaman kaydırmalı ve 9 dakika kalan süreli profil değişimi.
 
 #### Target
@@ -181,7 +197,7 @@ Geçerli hedef kan şekeri seviyesi profil adının altında gösterilir.
 **[Geçici Hedef](../DailyLifeWithAaps/TempTargets.md)** ekranını açmak için hedefe kısa basın.
 
 1. Normal görünüm: profilinizde tanımlanan hedef aralığı.
-2. Geçici hedef ayarlıysa hedef, kullanılan ön ayarın simgesiyle birlikte sarı/turuncu olur ve kalan süre dakika olarak parantez içinde gösterilir.
+2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -207,14 +223,14 @@ Geçerli hedef kan şekeri seviyesi profil adının altında gösterilir.
     * Yakın zamanda bazalınız düşürülmüşse, (AİNS) aktif insülin negatif olabilir.
     * Bolus ve bazal insülinin dağılımını görmek için çipe basın (resimdeki ilk iletişim kutusu — burada azaltılmış bazal döneminden sonra negatif AİNS ile)
 2. **Başak**: [aktif karbonhidrat (AKRB)](../DailyLifeWithAaps/CobCalculation.md) - daha önce yediğiniz, henüz emilmemiş karbonhidratlar
-3. Sağdaki camgöbeği düğme **mevcut bazal iletimini** yansıtır: profil bazalı çalışırken düz bir çizgi, geçici bazal oranı etkinken değişen bir simge
+3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
 4. **Yüzde satırı** mevcut duyarlılığı gösterir ([Otoduyarlılık](#Open-APS-features-autosens) / [Dinamik İDF](../DailyLifeWithAaps/DynamicISF.md)). Döngü İDF'nizi değiştirdiğinde satır, profil İDF'sini, bir oku ve döngünün şu anda kullandığı İDF'yi de gösterir, örneğin "80% 2,0 ↗ 2,5". Otoduyarlılık değerini ve etkin İDF'yi görmek için ona basın (resimdeki ikinci iletişim kutusu). Döngü son Otoduyarlılık sonucundan farklı bir değerle çalışıyorsa (örneğin geçici bir hedef duyarlılığınızı değiştirdiği için), iletişim kutusu bu değeri **Algoritmadaki otoduyarlılık** olarak da gösterir. Otoduyarlılık kapalıyken döngü profil İDF'nizi korur ve etkin İDF gösterilmez.
 
 AİNS çipine basılarak açılan AİNS iletişim kutusu:
 
 ![Bolus AİNS'i ve bazal AİNS'i ile AİNS iletişim kutusu](../images/main/main_chip_iob.png)
 
-Çalışan geçici bazal oranını, ne zaman başladığını ve ne kadar süredir çalıştığını görmek için camgöbeği düğmeye basın:
+Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![Geçici bazal iletişim kutusu](../images/main/main_chip_temp_basal.png)
 
@@ -231,6 +247,8 @@ Bu durumda oref algoritması sizi sıfır geçici bazal ile kurtaramayacağını
 Karbonhidrat bildirimleri, bolus hesaplayıcısının bildirimlerinden çok daha gelişmiştir. Bolus hesaplayıcısı eksik karbonhidrat göstermezken bir karbonhidrat önerisi görebilirsiniz.
 
 İstenirse karbonhidrat ihtiyacı bildirimleri Nightscout'a gönderilebilir; bu durumda bir duyuru gösterilir ve yayınlanır.
+
+(aaps-screens-status-lights)=
 
 ### Bölüm C - Durum satırı
 
@@ -275,18 +293,24 @@ Grafik, glikoz monitörünüzden (CGM) okunan kan şekerinizi (KŞ) gösterir.
 
 Görünen zaman aralığını değiştirmek için grafikte kaydırma ve iki parmakla yakınlaştırma hareketlerini kullanın.
 
-Yeşil alan hedef aralığınızı yansıtmaktadır.
+The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
 
 Bu bilgiler de bu grafikte gösterilir:
 
+* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
 * Manuel boluslar: KŞ eğrisinin hemen üstünde, o anki ölçümü aşağı doğru gösteren, insülin miktarıyla birlikte mavi üçgen
 * Karbonhidrat girişleri: KŞ eğrisinin hemen altında, ölçümü yukarı doğru gösteren, karbonhidrat miktarıyla birlikte turuncu üçgen. Bolusuyla birlikte girilen bir öğün, ölçümle ikiye ayrılmış tek bir işaret gibi görünür.
 * Üçgenler, günün en büyük miktarına göre üç boyutta (küçük, orta, büyük) gösterilir. O anda KŞ ölçümü yoksa (sensör boşluğu), üçgen grafiğin altına çizilir.
-* KŞ kontrolleri ve kalibrasyonlar: sensör eğrisiyle karşılaştırabilmeniz için kendi ölçülen değerlerinde çizilir
-* Profilde tanımlanan veya geçici hedefle değiştirilen hedef: yeşil çizgi
+* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
+* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
+* Target as defined in the profile or modified by temporary target: soft grey band
 * Profil değişimleri: grafiğin üstünde yıldız simgeleri
-* Döngü durumu: [çalışma modu](#AapsScreens-loop-status) kapalı döngüden farklı olduğunda grafiğin üstünde renk şeridi: mavi = açık döngü, mor = LGS, kırmızı = döngü devre dışı, sarı = döngü askıya alındı, gri = pompa bağlantısı kesildi, turuncu = süperbolus (ekran görüntüsünde: önce mor, sonra sarı). Bu değişikliklerin geçmişi [Çalışma modu](#AapsScreens-running-mode) bölümünde listelenir
-* [SMB'ler](#Open-APS-features-super-micro-bolus-smb) KŞ grafiğine çizilmez (birkaç dakikada bir tane olurdu): [AİNS grafiğinde](#aaps-screens-iob) gösterilir.
+
+A thin strip above the BG graph shows:
+
+* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled or suspended, grey = pump disconnected, orange = superbolus. Bu değişikliklerin geçmişi [Çalışma modu](#AapsScreens-running-mode) bölümünde listelenir
+* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
+* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
 
 Değerini ve yazdıysanız notunu görmek için grafikteki bir **KŞ kontrolüne** dokunun.
 
@@ -384,13 +408,15 @@ Bu karar mantığının gerçek ekran görüntüleriyle çalışılmış örnekl
 
 *Bu tahminlerin ve sonuçtaki doz kararının nasıl hesaplandığına dair tam teknik açıklama için [OpenAPS determine-basal dokümantasyonuna](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html) bakın.*
 
+(aaps-screens-basals)=
+
 #### Bazallar
 
-**Sürekli mavi** çizgi, pompanızın bazal iletimini gösterir ve zaman içindeki gerçek iletimi yansıtır.
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
 
-**noktalı mavi** çizgi, geçici bazal ayarlamalar (GBO'lar) olmasaydı bazal oranın ne olacağıdır.
+**Sürekli mavi** çizgi, pompanızın bazal iletimini gösterir ve zaman içindeki gerçek iletimi yansıtır. The area under it is lightly filled.
 
-Standart bazal oran verildiğinde, eğrinin altındaki alan koyu mavi gösterilir. Bazal oran geçici olarak değiştirildiğinde (artırıldığında veya azaltıldığında), eğrinin altındaki alan açık mavi gösterilir.
+The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
 
 #### Aktivite
 
@@ -411,6 +437,8 @@ Bir ek grafiği yapılandırmak için sağ üst köşesindeki **kalem** simgesin
 ![Ek grafik ayarları](../images/main/main_additional_graph_settings.png)
 
 Bu grafikte görmek istediğiniz verilere karşılık gelen çipleri seçin; **Kaldır** düğmesi grafiği siler.
+
+A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
 
 Bir grafik daha oluşturmak için son grafiğin altındaki **Grafik ekle**'ye basın ve çiplerini aynı şekilde seçin:
 
@@ -438,7 +466,7 @@ Aktif insülini gösterir (= vücudunuzdaki aktif insülin). Bolus ve geçici ba
 
 İES süresi boyunca hiç [SMB](#Open-APS-features-super-micro-bolus-smb), bolus ve GBO olmasaydı bu değer sıfır olurdu.
 
-SMB'ler bu grafikte, günün en büyük SMB'sine göre üç boyutta mavi üçgenler olarak gösterilir.
+SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
 
 Daha uzun bir süre boyunca bolus kalmazsa ve sıfır/düşük geçici bazal devam ederse AİNS negatif olabilir.
 

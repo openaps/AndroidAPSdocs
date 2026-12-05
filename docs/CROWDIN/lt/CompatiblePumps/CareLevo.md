@@ -76,7 +76,7 @@ Patvirtinkite insuliną, kurį naudojate. Pompai reikia greito veikimo U-100 ins
 
 ### Pompos pripildymas insulinu
 
-Pripildykite pompą 50–300 V insulino, atsižvelgdami į tai, kiek laiko ją nešiosite. Jei reikia pildymo instrukcijų, paspauskite **Insulino pildymo vedlys**. Tada spauskite pripildyto kiekio laukelį ir pasirinkite, kiek insulino pripildėte; **AAPS** pagal tai rodo likusį insulino kiekį.
+Pripildykite pompą 50–300 V insulino, atsižvelgdami į tai, kiek laiko ją nešiosite. Jei reikia pildymo instrukcijų, paspauskite **Insulino pildymo vedlys**. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### Pompos prijungimas
 

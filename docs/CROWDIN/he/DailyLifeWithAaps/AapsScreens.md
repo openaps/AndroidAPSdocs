@@ -19,6 +19,16 @@
 * **שורת החיפוש** מוצאת הגדרות, חלונות ותיעוד - פשוט מתחילים להקליד (ראו [חיפוש כללי](../DailyLifeWithAaps/GlobalSearch.md)).
 * סמל **הגדרות** (גלגל שיניים) בסוף הסרגל העליון פותח את כל [ההגדרות](../SettingUpAaps/Preferences.md).
 
+On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+
+* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
+* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
+* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+
+On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+
+In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+
 (aaps-screens-profile--target)=
 
 ### חלק B - אזור המצב
@@ -26,6 +36,10 @@
 #### ערך הסוכר הנוכחי בדם
 
 ערך הסוכר האחרון מה-CGM מוצג בעיגול הגדול, יחד עם ההפרש מהערך הקודם (דלתא) והזמן שעבר מאז הקריאה.
+
+When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+
+The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
 
 צבע ערך הסוכר משקף את מצבו ביחס ל[טווח](#Preferences-range-for-visualization) שהוגדר.
 
@@ -49,6 +63,8 @@
 4. עיגול אדום עם איקס = הלולאה מושבתת (לא פועלת באופן קבוע)
 5. סמל השהיה אדום = הלולאה מושהית (עצירה זמנית, אבל אינסולין בזאלי ממשיך להינתן) - הזמן שנותר מוצג ליד הסמל
 6. עיגול אפור עם תקע = המשאבה מנותקת (באופן זמני אין מתן אינסולין בכלל) - הזמן שנותר מוצג ליד הסמל
+
+When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
 
 לחיצה על הסמל פותחת את חלון הלולאה. תוכן החלון תלוי במצב הנוכחי:
 
@@ -169,7 +185,7 @@
 ![פרופיל עם החלפת פרופיל פעילה](../images/main/main_profile_switch.png)
 
 1. תצוגה רגילה עם הפעלת פרופיל רגילה.
-2. החלפת פרופיל עם אחוז של 90% וזמן שנותר של 9 דקות - שם הפרופיל הופך לצהוב כל עוד החלפת פרופיל זמנית פועלת.
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
 3. החלפת פרופיל עם היסט זמן של שעה אחת וזמן שנותר של 9 דקות.
 
 #### יעד
@@ -181,7 +197,7 @@
 לחיצה קצרה על היעד פותחת את מסך **[יעד זמני](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. תצוגה רגילה: טווח היעד שהוגדר בפרופיל.
-2. אם מוגדר יעד זמני, היעד הופך לצהוב/כתום עם הסמל של התבנית שנבחרה, והזמן שנותר בדקות מוצג בסוגריים.
+2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -207,14 +223,14 @@
     * האינסולין הפעיל עשוי להיות שלילי אם היו לאחרונה תקופות של ירידה בקצב הבזאלי.
     * לחיצה על השבב מציגה את החלוקה בין אינסולין מבולוס לאינסולין בזאלי (החלון הראשון בתמונה - כאן עם IOB שלילי אחרי תקופה של בזאלי מופחת)
 2. **גרגר**: [פחמימות פעילות (COB)](../DailyLifeWithAaps/CobCalculation.md) - פחמימות שנאכלו ועדיין לא נספגו
-3. הלחצן בצבע טורקיז מראה את **מתן הבזאלי הנוכחי**: קו ישר כאשר הבזאלי של הפרופיל פועל, וסמל אחר כאשר בזאלי זמני פעיל
+3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
 4. **שורת האחוזים** מציגה את הרגישות הנוכחית ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). כאשר הלולאה משנה את ה-ISF, השורה מציגה גם את ה-ISF של הפרופיל, חץ ואת ה-ISF שהלולאה משתמשת בו עכשיו, למשל "80% 2.0 ↗ 2.5". לחיצה עליה מציגה את ערך Autosens ואת ה-ISF בפועל (החלון השני בתמונה). אם הלולאה עובדת עם ערך שונה מתוצאת Autosens האחרונה (למשל כי יעד זמני משנה את הרגישות), החלון מציג את הערך הזה גם בתור **ערך Autosens באלגוריתם**. כאשר Autosens כבוי, הלולאה שומרת על ה-ISF של הפרופיל, ולא מוצג ISF בפועל.
 
 חלון ה-IOB, שנפתח בלחיצה על שבב ה-IOB:
 
 ![חלון IOB עם IOB מבולוס ו-IOB בזאלי](../images/main/main_chip_iob.png)
 
-לחיצה על הלחצן בצבע טורקיז מציגה את הבזאלי הזמני שפועל, מתי הוא התחיל וכמה זמן הוא כבר פועל:
+Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![חלון הבזאלי הזמני](../images/main/main_chip_temp_basal.png)
 
@@ -231,6 +247,8 @@
 הבקשות לפחמימות מתוחכמות בהרבה מאלה שמופיעות במחשבון הבולוס. ייתכן שתופיע הצעה לפחמימות גם כאשר מחשבון הבולוס לא מציג פחמימות חסרות.
 
 הודעות של דרישה לפחמימות יכולות להישלח ל-Nightscout אם תרצו, ובמקרה זה תוצג ותשודר הודעה.
+
+(aaps-screens-status-lights)=
 
 ### חלק C - שורת המצב
 
@@ -275,18 +293,24 @@
 
 אפשר לגלול ולצבוט לזום בגרף כדי לשנות את טווח הזמן המוצג.
 
-האזור הירוק משקף את טווח היעד.
+The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
 
 גם המידע הבא מוצג בגרף זה:
 
+* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
 * בולוסים ידניים: משולש כחול ממש מעל עקומת הסוכר, שמצביע למטה אל הקריאה של אותו רגע, עם כמות האינסולין
 * רשומות פחמימות: משולש כתום ממש מתחת לעקומת הסוכר, שמצביע למעלה אל הקריאה, עם כמות הפחמימות. ארוחה שהוזנה יחד עם הבולוס שלה נראית כמו סימון אחד, שהקריאה מחלקת לשניים.
 * למשולשים יש שלושה גדלים (קטן, בינוני, גדול), לפי הכמות ביחס לכמות הגדולה ביותר של היום. אם אין קריאת סוכר באותו זמן (פער בנתוני החיישן), המשולש מצויר בתחתית הגרף.
-* בדיקות סוכר וכיולים: מצוירים בערך שנמדד, כך שאפשר להשוות אותם לעקומת החיישן
-* היעד כפי שהוגדר בפרופיל או כפי ששונה על ידי יעד זמני: קו ירוק
+* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
+* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
+* Target as defined in the profile or modified by temporary target: soft grey band
 * החלפות פרופיל: סמלי כוכב בחלק העליון של הגרף
-* מצב הלולאה: פס צבע בחלק העליון של הגרף כאשר [מצב ההפעלה](#AapsScreens-loop-status) הוא לא לולאה סגורה: כחול = לולאה פתוחה, סגול = LGS, אדום = הלולאה מושבתת, צהוב = הלולאה מושהית, אפור = המשאבה מנותקת, כתום = סופר בולוס (בצילום המסך: סגול, ואחר כך צהוב). ההיסטוריה של השינויים האלה מופיעה ב[מצב הפעלה](#AapsScreens-running-mode)
-* [SMB](#Open-APS-features-super-micro-bolus-smb) לא מצוירים בגרף הסוכר (היה אחד כל כמה דקות): הם מוצגים ב[גרף ה-IOB](#aaps-screens-iob).
+
+A thin strip above the BG graph shows:
+
+* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled or suspended, grey = pump disconnected, orange = superbolus. ההיסטוריה של השינויים האלה מופיעה ב[מצב הפעלה](#AapsScreens-running-mode)
+* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
+* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
 
 הקשה על **בדיקת רמת סוכר בדם** בגרף מציגה את הערך שלה, ואת ההערה שלה אם נכתבה.
 
@@ -384,13 +408,15 @@ AAPS לא נותן אינסולין לפי ערך הסוכר הנוכחי בלב
 
 *להסבר הטכני המלא על אופן החישוב של התחזיות ושל החלטת המינון, ראו את [התיעוד של OpenAPS על determine-basal](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html).*
 
+(aaps-screens-basals)=
+
 #### בזאלי
 
-הקו ה**כחול המקווקו** הוא הקצב הבזאלי אם לא היה בזאלי זמני (TBR).
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
 
-הקו ה**כחול המקווקו** הוא הקצב הבזאלי אם לא היה בזאלי זמני (TBR).
+הקו ה**כחול המקווקו** הוא הקצב הבזאלי אם לא היה בזאלי זמני (TBR). The area under it is lightly filled.
 
-כאשר ניתן הקצב הבזאלי הרגיל, השטח שמתחת לעקומה מוצג בכחול כהה. כאשר הקצב הבזאלי מותאם זמנית (מוגדל או מוקטן), השטח שמתחת לעקומה מוצג בכחול בהיר.
+The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
 
 #### פעילות
 
@@ -411,6 +437,8 @@ AAPS לא נותן אינסולין לפי ערך הסוכר הנוכחי בלב
 ![הגדרות גרפים נוספים](../images/main/main_additional_graph_settings.png)
 
 יש לבחור את השבבים של הנתונים שרוצים לראות בגרף הזה; הלחצן **הסרה** מוחק את הגרף.
+
+A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
 
 כדי ליצור גרף נוסף, יש ללחוץ על **הוספת גרף** מתחת לגרף האחרון ולבחור את השבבים שלו באותה דרך:
 
@@ -438,7 +466,7 @@ AAPS לא נותן אינסולין לפי ערך הסוכר הנוכחי בלב
 
 אם לא היו [SMBs](#Open-APS-features-super-micro-bolus-smb), בולוסים או בזאלי זמני במהלך זמן ה-DIA, ערך זה יהיה אפס.
 
-SMB מוצגים בגרף הזה כמשולשים כחולים, בשלושה גדלים לפי הכמות ביחס ל-SMB הגדול ביותר של היום.
+SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
 
 אינסולין פעיל יכול להיות שלילי אם אין בולוס או בזאלי זמני אפס/נמוך למשך זמן רב יותר.
 

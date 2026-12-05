@@ -121,7 +121,7 @@ Valeur de **glycémie** sous laquelle l'insuline est arrêtée (arrêt glycémie
 
 ### DynamicISF ajuste la sensibilité
 
-Ce paramètre (*« Ajuster les calculs de sensibilité avec DynamicISF »*) remplace Autosens et utilise le rapport **DTQ** des dernières 24 h / **DTQ** sur 7 jours comme base pour augmenter ou diminuer le débit basal, de la même manière qu'Autosens standard. Cette valeur calculée sert aussi à ajuster la cible, si les options d'ajustement de la cible selon la sensibilité sont activées. Contrairement à Autosens, cette option n'ajuste pas les valeurs de **SI**.
+Ce paramètre (*« Ajuster les calculs de sensibilité avec DynamicISF »*) remplace Autosens et utilise le rapport **DTQ** des dernières 24 h / **DTQ** sur 7 jours comme base pour augmenter ou diminuer le débit basal, de la même manière qu'Autosens standard. Cette valeur calculée sert aussi à ajuster la cible, si les options d'ajustement de la cible selon la sensibilité sont activées. Contrairement à Autosens, cette option n'ajuste pas les valeurs de **SI**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Points à prendre en compte avant d'activer la SI dynamique

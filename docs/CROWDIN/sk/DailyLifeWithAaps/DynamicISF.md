@@ -121,7 +121,7 @@ Hodnota **glykémie**, pod ktorou sa podávanie inzulínu zastaví (ochrana pred
 
 ### DynamicISF upravuje citlivosť
 
-Toto nastavenie (*„Upraviť výpočty citlivosti pri použití DynamicISF“*) nahrádza Autosens a ako základ na zvyšovanie a znižovanie bazálnej dávky používa pomer **TDD** za posledných 24 h / **TDD** za 7 dní, rovnako ako štandardný Autosens. Táto vypočítaná hodnota sa používa aj na úpravu cieľa, ak sú povolené možnosti úpravy cieľa podľa citlivosti. Na rozdiel od funkcie Autosens táto možnosť neupravuje hodnoty **ISF**.
+Toto nastavenie (*„Upraviť výpočty citlivosti pri použití DynamicISF“*) nahrádza Autosens a ako základ na zvyšovanie a znižovanie bazálnej dávky používa pomer **TDD** za posledných 24 h / **TDD** za 7 dní, rovnako ako štandardný Autosens. Táto vypočítaná hodnota sa používa aj na úpravu cieľa, ak sú povolené možnosti úpravy cieľa podľa citlivosti. Na rozdiel od funkcie Autosens táto možnosť neupravuje hodnoty **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Na čo dbať pri aktivácii dynamickej ISF

@@ -14,7 +14,12 @@ No **AAPS** v4, toque no **menu** (☰) no canto **superior esquerdo** da tela p
 
 ![O menu do canto superior esquerdo com a entrada Configuração](../images/v4/Configuration/configuration_menu.png)
 
-Os plugins são agrupados por **categoria** — por exemplo _Suavização_, _Calibração_, _Detecção de sensibilidade_, _APS_, _Comunicação_ e _Geral_. Cada linha mostra o nome da categoria e o plugin **atualmente ativo** (por exemplo _APS → SMB OpenAPS_). Toque em uma linha para abrir uma categoria.
+Os plugins são agrupados por **categoria** — por exemplo _Suavização_, _Calibração_, _Detecção de sensibilidade_, _APS_, _Comunicação_ e _Geral_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![A tela Configuração, com a lista das categorias de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Os itens **sem** o ícone são configurados **em cada dispositivo**. O exemplo m
 
 A tela de cada plugin é aberta de uma destas formas (as abas e a caixa de seleção do olho do **AAPS** v3 não existem mais, veja [O que mudou no AAPS v4](#v4-changes)):
 
-- **Configuração** → a categoria do plugin → **Abrir plugin**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - o painel **Gerenciar** da navegação inferior, para as telas que você usa mais (Perfil, Configurações de insulina, Bomba, Automação, Alimentos...),
 - um botão de [Acesso rápido](../DailyLifeWithAaps/QuickLaunch.md) que você mesmo adiciona,
 - a **barra de pesquisa** na tela principal.

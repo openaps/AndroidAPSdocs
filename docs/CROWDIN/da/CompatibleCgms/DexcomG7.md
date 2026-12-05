@@ -117,7 +117,8 @@ Målinger fra Dexcom G7-, ONE+- og Stelo-apps er en [pålidelig BS-kilde](#Getti
 
 Sammenlignet med de andre metoder på denne side har Notifikationslæser nogle begrænsninger:
 
-- **Ingen trendpil** og **ingen udfyldning af manglende data (backfill)**: værdier, der mangler, mens telefonen var slukket eller uden for rækkevidde, går tabt.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Hver værdi får det tidspunkt, hvor notifikationen kom, ikke det præcise tidspunkt for sensormålingen.
 - Kun værdier mellem 40 og 405 mg/dl (2,2 og 22,5 mmol/l) bliver læst. "LOW" og "HIGH" bliver ikke læst.
 - Stelo giver en måling hvert 15. minut.

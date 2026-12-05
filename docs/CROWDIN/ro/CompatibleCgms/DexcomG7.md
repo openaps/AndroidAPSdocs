@@ -117,7 +117,8 @@ Valorile din aplicațiile Dexcom G7, ONE+ și Stelo sunt o [sursă de date de gl
 
 Față de celelalte metode de pe această pagină, Cititor notificări are limite:
 
-- **Fără săgeată de tendință** și **fără completarea datelor lipsă (backfill)**: valorile pierdute cât timp telefonul a fost oprit sau în afara razei se pierd.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Fiecare valoare primește ora la care a apărut notificarea, nu ora exactă a citirii senzorului.
 - Sunt citite doar valorile între 40 și 405 mg/dL (2,2 și 22,5 mmol/L). "LOW" și "HIGH" nu sunt citite.
 - Stelo oferă o valoare la fiecare 15 minute.

@@ -65,7 +65,8 @@ Dexcom BYODA — це вже дуже стара версія застосунк
 
 Порівняно з BYODA або xDrip, Читач сповіщень має обмеження:
 
-- **Немає стрілки тренду** і **немає заповнення пропусків (backfill)**: значення, пропущені, поки телефон був вимкнений або поза зоною досяжності, втрачаються.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Кожне значення отримує час появи сповіщення, а не точний час вимірювання сенсором.
 - Зчитуються лише значення від 40 до 405 мг/дл (від 2,2 до 22,5 ммоль/л). «LOW» і «HIGH» не зчитуються.
 

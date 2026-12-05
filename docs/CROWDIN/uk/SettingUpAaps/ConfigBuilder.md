@@ -14,7 +14,12 @@
 
 ![Меню вгорі ліворуч з пунктом «Конфігурація»](../images/v4/Configuration/configuration_menu.png)
 
-Плагіни згруповані за **категоріями** — наприклад, _Згладжування_, _Калібрування_, _Визначення чутливості_, _APS_, _Звʼязок_ і _Загальне_. У кожному рядку показано назву категорії та **поточний активний** плагін (наприклад, _APS → OpenAPS SMB_). Торкніться рядка, щоб відкрити категорію.
+Плагіни згруповані за **категоріями** — наприклад, _Згладжування_, _Калібрування_, _Визначення чутливості_, _APS_, _Звʼязок_ і _Загальне_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Екран «Конфігурація» зі списком категорій плагінів](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@
 
 Кожен екран плагіна можна відкрити одним із цих способів (вкладок і прапорця з оком з **AAPS** v3 більше немає, див. [Що змінилося в AAPS v4](#v4-changes)):
 
-- **Конфігурація** → категорія плагіна → **Відкрити плагін**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - панель **Керувати** в нижній навігації, для екранів, якими ви користуєтеся найчастіше (Профіль, Налаштування інсуліну, Помпа, Автоматизація, Їжа...),
 - кнопка [швидкого запуску](../DailyLifeWithAaps/QuickLaunch.md), яку ви додаєте самі,
 - **рядок пошуку** на головному екрані.

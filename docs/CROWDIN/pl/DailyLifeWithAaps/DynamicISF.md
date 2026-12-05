@@ -121,7 +121,7 @@ Wartość **BG**, poniżej której insulina jest wstrzymywana (zawieszenie przy 
 
 ### DynamicISF zmienia wrażliwość
 
-To ustawienie (*„Dostosuj obliczenia wrażliwości podczas korzystania z DynamicISF”*) zastępuje Autosens i używa **TDD** z ostatnich 24 godz./**TDD** z 7 dni jako podstawy do zwiększania i zmniejszania dawki bazowej, tak samo jak standardowy Autosens. Ta obliczona wartość służy też do dostosowania celu, jeśli opcje dostosowania celu na podstawie wrażliwości są włączone. W przeciwieństwie do Autosens ta opcja nie zmienia wartości **ISF**.
+To ustawienie (*„Dostosuj obliczenia wrażliwości podczas korzystania z DynamicISF”*) zastępuje Autosens i używa **TDD** z ostatnich 24 godz./**TDD** z 7 dni jako podstawy do zwiększania i zmniejszania dawki bazowej, tak samo jak standardowy Autosens. Ta obliczona wartość służy też do dostosowania celu, jeśli opcje dostosowania celu na podstawie wrażliwości są włączone. W przeciwieństwie do Autosens ta opcja nie zmienia wartości **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Co wziąć pod uwagę przed włączeniem dynamicznego ISF

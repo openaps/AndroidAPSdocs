@@ -511,7 +511,7 @@ DASH 泵界面按以下方式显示余量：
 
 补充说明：
   * **SMS** - 在短信回复中返回该值，超过 50 单位时返回 50+U。
-  * **Nightscout** - 超过 50 单位时，向 Nightscout 上传数值 50（14.07 及更早版本）。较新的版本在超过 50 单位时报告数值 50+。
+  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
 
 (omnipod-dash-troubleshooting)=
 

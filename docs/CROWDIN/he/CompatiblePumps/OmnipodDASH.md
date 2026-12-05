@@ -511,7 +511,7 @@
 
 הערה נוספת:
   * **SMS** - בתשובות SMS מוחזר הערך, או 50+U כשיש יותר מ-50 יחידות.
-  * **Nightscout** - מעלה ל-Nightscout ערך של 50 כשיש יותר מ-50 יחידות (גרסה 14.07 וישנות יותר). גרסאות חדשות יותר מדווחות ערך של 50+ כשיש יותר מ-50 יחידות.
+  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
 
 (omnipod-dash-troubleshooting)=
 

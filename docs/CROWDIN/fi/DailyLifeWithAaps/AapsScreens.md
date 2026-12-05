@@ -19,6 +19,16 @@ Tämä on ensimmäinen näkymä, jonka näet avatessasi **AAPS**:n, ja siinä on
 * **Hakupalkki** löytää asetukset, valintaikkunat ja dokumentaation — ala vain kirjoittaa (katso [Yleinen haku](../DailyLifeWithAaps/GlobalSearch.md)).
 * Oikealla oleva **Asetukset**-kuvake (ratas) avaa kaikki [asetukset](../SettingUpAaps/Preferences.md).
 
+On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+
+* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
+* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
+* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+
+On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+
+In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+
 (aaps-screens-profile--target)=
 
 ### Osio B - Tilalohko
@@ -26,6 +36,10 @@ Tämä on ensimmäinen näkymä, jonka näet avatessasi **AAPS**:n, ja siinä on
 #### Nykyinen verensokeri
 
 CGM:n viimeisin verensokerilukema näkyy vasemmalla suuressa ympyrässä. Sen yhteydessä näkyvät myös ero edelliseen lukemaan (delta) ja lukeman ikä.
+
+When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+
+The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
 
 Verensokeriarvon väri kertoo, missä arvo on suhteessa määritettyyn [alueeseen](#Preferences-range-for-visualization).
 
@@ -49,6 +63,8 @@ Verensokeriympyrän vieressä oleva kuvake näyttää loopin käyttötilan (kuva
 4. Punainen ympyrä, jossa risti = loop poistettu käytöstä (ei toimi pysyvästi)
 5. Punainen taukokuvake = loop keskeytetty (tilapäisesti tauolla, mutta basaali-insuliinia annetaan) - jäljellä oleva aika näkyy kuvakkeen vieressä
 6. Harmaa ympyrä, jossa pistoke = pumppu irrotettu (tilapäisesti ei lainkaan insuliinin annostelua) - jäljellä oleva aika näkyy kuvakkeen vieressä
+
+When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
 
 Avaa Loop-valintaikkuna painamalla kuvaketta. Valintaikkunan sisältö riippuu nykyisestä tilasta:
 
@@ -169,7 +185,7 @@ Jos haluat **muuttaa profiilin prosenttiosuutta** (ja sen kestoa), napauta profi
 ![Profiili, jossa on aktiivinen profiilin vaihto](../images/main/main_profile_switch.png)
 
 1. Tavallinen näkymä, kun profiili on aktivoitu normaalisti.
-2. Profiilin vaihto, jonka prosenttiosuus on 90 % ja jäljellä oleva kesto 9 minuuttia — profiilin nimi muuttuu keltaiseksi, kun tilapäinen profiilin vaihto on käynnissä.
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
 3. Profiilin vaihto, jossa on 1 tunnin ajansiirto ja jäljellä oleva kesto 9 minuuttia.
 
 #### Tavoite
@@ -181,7 +197,7 @@ Nykyinen verensokerin tavoitetaso näkyy profiilin nimen alapuolella.
 Avaa **[Tilapäinen tavoite](../DailyLifeWithAaps/TempTargets.md)** -näkymä painamalla tavoitetta lyhyesti.
 
 1. Tavallinen näkymä: profiilissasi määritetty tavoitealue.
-2. Jos tilapäinen tavoite on asetettu, tavoite muuttuu keltaiseksi/oranssiksi ja siinä näkyy käytetyn esiasetuksen kuvake. Jäljellä oleva aika minuutteina näkyy suluissa.
+2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -207,14 +223,14 @@ Jos **AAPS** havaitsee resistenssiä tai herkkyyttä, tavoite muuttuu profiiliss
     * IOB voi olla negatiivinen, jos basaalia on äskettäin annosteltu tavallista vähemmän.
     * Paina painiketta nähdäksesi bolus- ja basaali-insuliinin jaon (kuvan ensimmäinen valintaikkuna — tässä negatiivinen IOB jakson jälkeen, jolloin basaalia annettiin vähemmän)
 2. **Vilja**: [aktiiviset hiilihydraatit (COB)](../DailyLifeWithAaps/CobCalculation.md) – aiemmin syömäsi hiilihydraatit, jotka eivät ole vielä imeytyneet
-3. Oikealla oleva turkoosi painike näyttää **nykyisen basaalin annostelun**: tasainen viiva, kun profiilin basaali on käynnissä, ja muuttunut kuvake, kun tilapäinen basaali on käytössä
+3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
 4. **Prosenttirivi** näyttää nykyisen herkkyyden ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Kun loop muuttaa ISF:ääsi, rivillä näkyvät myös profiilin ISF, nuoli ja loopin nyt käyttämä ISF, esimerkiksi ”80% 2.0 ↗ 2.5”. Paina sitä nähdäksesi Autosens-arvon ja tehollisen ISF:n (kuvan toinen valintaikkuna). Jos loop käyttää eri arvoa kuin viimeisin Autosens-tulos (esimerkiksi koska tilapäinen tavoite muuttaa herkkyyttäsi), valintaikkuna näyttää myös tämän arvon nimellä **Autosens algoritmissa**. Kun Autosens on pois käytöstä, loop käyttää profiilisi ISF:ää, eikä tehollista ISF:ää näytetä.
 
 IOB-valintaikkuna, joka avautuu IOB-painiketta painamalla:
 
 ![IOB-valintaikkuna, jossa bolusten IOB ja basaalin IOB](../images/main/main_chip_iob.png)
 
-Paina turkoosia painiketta nähdäksesi käynnissä olevan tilapäisen basaalin, sen alkamisajan ja sen, kuinka kauan se on ollut käynnissä:
+Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![Tilapäisen basaalin valintaikkuna](../images/main/main_chip_temp_basal.png)
 
@@ -231,6 +247,8 @@ Näin käy, kun oref-algoritmi arvioi, ettei se pysty estämään matalaa verens
 Hiilihydraatti-ilmoitukset ovat paljon kehittyneempiä kuin boluslaskurin ilmoitukset. Voit nähdä hiilihydraattiehdotuksen, vaikka boluslaskuri ei näytä puuttuvia hiilihydraatteja.
 
 Hiilihydraattitarpeen ilmoitukset voidaan haluttaessa lähettää Nightscoutiin. Silloin näytetään ja jaetaan tiedote (announcement).
+
+(aaps-screens-status-lights)=
 
 ### Osio C - Tilarivi
 
@@ -275,18 +293,24 @@ Kuvaaja näyttää verensokerisi (VS) sellaisena kuin glukoosisensorisi (CGM) se
 
 Voit muuttaa näkyvää aikaväliä vierittämällä kuvaajaa ja zoomaamalla nipistyseleellä.
 
-Vihreä alue kuvaa tavoitealuettasi.
+The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
 
 Kuvaajassa näytetään myös nämä tiedot:
 
+* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
 * Käsin annetut bolukset: sininen kolmio heti verensokerikäyrän yläpuolella, kärki alaspäin kohti sen hetken lukemaa, ja insuliinimäärä
 * Hiilihydraattimerkinnät: oranssi kolmio heti verensokerikäyrän alapuolella, kärki ylöspäin kohti lukemaa, ja hiilihydraattimäärä. Ateria, joka on syötetty boluksen kanssa, näyttää yhdeltä merkiltä, jonka lukema jakaa kahtia.
 * Kolmioita on kolmea kokoa (pieni, keskikokoinen, suuri) sen mukaan, miten suuri määrä on verrattuna päivän suurimpaan. Jos sillä hetkellä ei ole verensokerilukemaa (sensorikatko), kolmio piirretään kuvaajan alareunaan.
-* Verensokerin mittaukset ja kalibroinnit: piirretään omaan mitattuun arvoonsa, joten voit verrata niitä sensorikäyrään
-* Profiilissa määritetty tai tilapäisellä tavoitteella muutettu tavoite: vihreä viiva
+* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
+* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
+* Target as defined in the profile or modified by temporary target: soft grey band
 * Profiilin vaihdot: tähtikuvakkeet kuvaajan yläreunassa
-* Loopin tila: väripalkki kuvaajan yläreunassa, kun [käyttötila](#AapsScreens-loop-status) on jokin muu kuin closed loop: sininen = open loop, violetti = LGS, punainen = loop poistettu käytöstä, keltainen = loop keskeytetty, harmaa = pumppu irrotettu, oranssi = superbolus (kuvakaappauksessa ensin violetti, sitten keltainen). Näiden muutosten historia on luettelossa [Käyttötila](#AapsScreens-running-mode)
-* [SMB:itä](#Open-APS-features-super-micro-bolus-smb) ei piirretä verensokerikuvaajaan (niitä olisi muutaman minuutin välein): ne näytetään [IOB-kuvaajassa](#aaps-screens-iob).
+
+A thin strip above the BG graph shows:
+
+* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled or suspended, grey = pump disconnected, orange = superbolus. Näiden muutosten historia on luettelossa [Käyttötila](#AapsScreens-running-mode)
+* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
+* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
 
 Napauta kuvaajassa **Verensokerin mittaus** -merkintää nähdäksesi sen arvon ja muistiinpanon, jos kirjoitit sellaisen.
 
@@ -384,13 +408,15 @@ Esimerkkejä tästä päätöslogiikasta oikeiden kuvakaappausten kera on [Terve
 
 *Tarkka tekninen kuvaus siitä, miten nämä ennusteet ja niistä seuraava annostelupäätös lasketaan, on [OpenAPS:n determine-basal-dokumentaatiossa](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html).*
 
+(aaps-screens-basals)=
+
 #### Basaalit
 
-**Yhtenäinen sininen** viiva näyttää pumpun basaalin annostelun ja kuvaa todellista annostelua ajan kuluessa.
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
 
-**Pisteviivalla piirretty sininen** viiva näyttää, mikä basaalitaso olisi ilman tilapäisiä basaalimuutoksia (TBR).
+**Yhtenäinen sininen** viiva näyttää pumpun basaalin annostelun ja kuvaa todellista annostelua ajan kuluessa. The area under it is lightly filled.
 
-Kun annostellaan tavallista basaalitasoa, käyrän alla oleva alue näytetään tummansinisenä. Kun basaalitasoa on tilapäisesti muutettu (suurennettu tai pienennetty), käyrän alla oleva alue näytetään vaaleansinisenä.
+The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
 
 #### Aktiivisuus
 
@@ -411,6 +437,8 @@ Voit määrittää lisäkuvaajan painamalla sen oikeassa yläkulmassa olevaa **k
 ![Lisäkuvaajien asetukset](../images/main/main_additional_graph_settings.png)
 
 Valitse painikkeet (chips), jotka vastaavat tietoja, jotka haluat nähdä tässä kuvaajassa. **Poista**-painike poistaa kuvaajan.
+
+A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
 
 Voit luoda uuden kuvaajan painamalla viimeisen kuvaajan alla olevaa **Lisää kuvaaja** -painiketta ja valitsemalla sen painikkeet samalla tavalla:
 
@@ -438,7 +466,7 @@ Näyttää aktiivisen insuliinisi (IOB) (= elimistössäsi vaikuttava insuliini)
 
 Jos insuliinin vaikutusajan (DIA) aikana ei olisi ollut [SMB:itä](#Open-APS-features-super-micro-bolus-smb), boluksia eikä tilapäisiä basaaleja (TBR), tämä olisi nolla.
 
-SMB:t näytetään tässä kuvaajassa sinisinä kolmioina kolmessa koossa sen mukaan, miten suuri määrä on verrattuna päivän suurimpaan SMB:hen.
+SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
 
 IOB voi olla negatiivinen, jos sinulla ei ole jäljellä bolusinsuliinia ja tilapäinen basaali on ollut pitkään nolla tai matala.
 

@@ -29,7 +29,8 @@ Vegeu la [pàgina de preguntes freqüents](../UsefulLinks/FAQ.md) per a més det
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                    | provat fins a Quail 4                                   | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                    | provat fins a Quail 4                                   | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                    | provat fins a Quail 4                                   | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                   | La més recent                                           | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                   | Rabbit 2 (2026.2.2)                                     | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                   | La més recent                                           | 9.9    | 21  |
 
 La «versió preferida» inclou la versió de JVM adequada. La versió preferida també és la versió mínima que podeu fer servir per compilar **AAPS**. **NO** podreu compilar amb una versió més antiga que la «preferida». Si feu servir una altra versió, pot ser que tingueu problemes amb la versió de JVM. Consulteu la pàgina [Resolució de problemes d'Android Studio](#troubleshooting_androidstudio-uncommitted-changes) per resoldre aquests problemes. Si la vostra versió actual d'Android Studio no és a la taula, primer l'heu d'actualitzar.
 

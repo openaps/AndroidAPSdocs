@@ -117,7 +117,8 @@ Les lectures de les aplicacions Dexcom G7, ONE+ i Stelo són una [font de glucè
 
 En comparació amb els altres mètodes d'aquesta pàgina, el Lector de notificacions té límits:
 
-- **No hi ha fletxa de tendència** ni **recuperació de dades (backfill)**: les lectures perdudes mentre el telèfon estava apagat o fora d'abast es perden.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Cada lectura rep l'hora en què va aparèixer la notificació, no l'hora exacta de la lectura del sensor.
 - Només es llegeixen valors entre 40 i 405 mg/dl (2,2 i 22,5 mmol/l). "LOW" i "HIGH" no es llegeixen.
 - Stelo dona una lectura cada 15 minuts.

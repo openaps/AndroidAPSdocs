@@ -511,7 +511,7 @@ DASH pompos ekrane lygis rodomas taip:
 
 Papildoma pastaba:
   * **SMS** – SMS atsakymuose grąžina reikšmę arba 50+U, kai liko daugiau nei 50 vienetų.
-  * **Nightscout** – kai liko daugiau nei 50 vienetų, į Nightscout siunčia reikšmę 50 (14.07 ir senesnėse versijose). Naujesnės versijos, kai liko daugiau nei 50 vienetų, rodo reikšmę 50+.
+  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
 
 (omnipod-dash-troubleshooting)=
 

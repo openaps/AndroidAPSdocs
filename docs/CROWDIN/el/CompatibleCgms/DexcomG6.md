@@ -65,7 +65,8 @@
 
 Σε σύγκριση με το BYODA ή το xDrip, η Ανάγνωση ειδοποιήσεων έχει όρια:
 
-- **Χωρίς βέλος τάσης** και **χωρίς συμπλήρωση κενών (backfill)**: οι μετρήσεις που δεν λήφθηκαν όσο το τηλέφωνο ήταν κλειστό ή εκτός εμβέλειας χάνονται.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Κάθε μέτρηση παίρνει την ώρα που εμφανίστηκε η ειδοποίηση, όχι την ακριβή ώρα της μέτρησης του αισθητήρα.
 - Διαβάζονται μόνο τιμές από 40 έως 405 mg/dl (2,2 έως 22,5 mmol/l). Τα "LOW" και "HIGH" δεν διαβάζονται.
 

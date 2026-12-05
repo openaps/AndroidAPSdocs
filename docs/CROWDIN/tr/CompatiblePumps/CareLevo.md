@@ -76,7 +76,7 @@ Kullandığınız insülini onaylayın. Patch, hızlı etkili U-100 insülin ger
 
 ### Patch'i insülinle doldurun
 
-Ne kadar süre takacağınızı göz önünde bulundurarak Patch'i 50 ile 300 Ü arasında insülinle doldurun. Doldurma talimatlarına ihtiyacınız varsa **İnsülin Rehberi** düğmesine basın. Ardından doldurma miktarına dokunun ve doldurduğunuz miktarı seçin; **AAPS** bunu kalan insülini göstermek için kullanır.
+Ne kadar süre takacağınızı göz önünde bulundurarak Patch'i 50 ile 300 Ü arasında insülinle doldurun. Doldurma talimatlarına ihtiyacınız varsa **İnsülin Rehberi** düğmesine basın. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### Patch'i bağlayın
 

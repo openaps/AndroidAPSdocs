@@ -121,7 +121,7 @@ Als je **DynISF** gebruikt, kun je dus met het **Profiel percentage** je gevoeli
 
 ### DynamicISF pas gevoeligheid aan
 
-Deze instelling (*"Pas gevoeligheid berekeningen aan bij gebruik van DynamicISF."*) vervangt Autosens. Ze gebruikt de verhouding **TDD** van de laatste 24 uur / **TDD** van 7 dagen als basis om de basaalstand te verhogen of te verlagen, op dezelfde manier als de gewone Autosens. Deze berekende waarde wordt ook gebruikt om de streefwaarde aan te passen, als de opties om de streefwaarde aan te passen aan de gevoeligheid zijn ingeschakeld. Anders dan Autosens past deze optie de **ISF**-waarden niet aan.
+Deze instelling (*"Pas gevoeligheid berekeningen aan bij gebruik van DynamicISF."*) vervangt Autosens. Ze gebruikt de verhouding **TDD** van de laatste 24 uur / **TDD** van 7 dagen als basis om de basaalstand te verhogen of te verlagen, op dezelfde manier als de gewone Autosens. Deze berekende waarde wordt ook gebruikt om de streefwaarde aan te passen, als de opties om de streefwaarde aan te passen aan de gevoeligheid zijn ingeschakeld. Anders dan Autosens past deze optie de **ISF**-waarden niet aan. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Waar je op moet letten als je Dynamische ISF inschakelt

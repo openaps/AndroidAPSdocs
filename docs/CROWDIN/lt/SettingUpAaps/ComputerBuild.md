@@ -29,7 +29,8 @@ Daugiau informacijos rasite [DUK puslapyje](../UsefulLinks/FAQ.md).
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                        | išbandyta iki Quail 4                                  | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                        | išbandyta iki Quail 4                                  | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                        | išbandyta iki Quail 4                                  | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                       | Naujausia                                              | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                       | Rabbit 2 (2026.2.2)                                    | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                       | Naujausia                                              | 9.9    | 21  |
 
 „Rekomenduojamoje versijoje“ jau yra tinkama JVM versija. Rekomenduojama versija kartu yra ir mažiausia versija, kurią galite naudoti **AAPS** kūrimui. Su senesne nei „rekomenduojama“ versija kurti **NEGALĖSITE**. Jei naudojate kitą versiją, gali kilti problemų dėl JVM versijos. Kaip išspręsti šias problemas, žr. puslapį [Android Studio trikčių šalinimas](#troubleshooting_androidstudio-uncommitted-changes). Jei jūsų dabartinės Android Studio versijos lentelėje nėra, pirmiausia ją atnaujinkite.
 

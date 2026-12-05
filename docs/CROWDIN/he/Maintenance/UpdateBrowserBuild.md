@@ -73,10 +73,10 @@
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. השאירו את הענף מוגדר ל-master. ב-**Select AAPS Version**, בדקו שנבחרה **4.0.0**, הגרסה החדשה ביותר בראש הרשימה. אם ה-fork שלכם לא מעודכן, הגרסה שנבחרה מראש היא גרסה ישנה יותר: אם מריצים את תהליך העבודה עם הטופס כפי שהוא נפתח, בונים מחדש את הגרסה הישנה, והאפליקציה לא מתעדכנת. בחרו את ה-[וריאנט](#browserbuild-variant) (fullRelease) ולאחר מכן לחצו על Run workflow.
+5. השאירו את הענף מוגדר ל-master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. אם ה-fork שלכם לא מעודכן, הגרסה שנבחרה מראש היא גרסה ישנה יותר: אם מריצים את תהליך העבודה עם הטופס כפי שהוא נפתח, בונים מחדש את הגרסה הישנה, והאפליקציה לא מתעדכנת. בחרו את ה-[וריאנט](#browserbuild-variant) (fullRelease) ולאחר מכן לחצו על Run workflow.
 
    ```{note}
-   רשימת הגרסאות היא חלק מתהליך העבודה ב-fork שלכם. אם **4.0.0** חסרה, ה-fork שלכם עדיין לא מסונכרן: חזרו אל [עדכון מאגר GitHub שלכם](#Update-to-new-version-update-your-repo).
+   רשימת הגרסאות היא חלק מתהליך העבודה ב-fork שלכם. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 

@@ -511,7 +511,7 @@ DASH поддерживает нулевую базальную скорость
 
 Additional note:
   * **SMS** — в ответах SMS возвращает значение или 50+U, если больше 50 единиц.
-  * **Nightscout** — загружает в Nightscout значение 50, если больше 50 единиц (версия 14.07 и старше). Более новые версии сообщают значение 50+, если больше 50 единиц.
+  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
 
 (omnipod-dash-troubleshooting)=
 

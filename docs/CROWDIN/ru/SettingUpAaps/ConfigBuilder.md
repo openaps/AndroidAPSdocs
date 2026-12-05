@@ -14,7 +14,12 @@
 
 ![Меню слева вверху с пунктом «Конфигурация»](../images/v4/Configuration/configuration_menu.png)
 
-Модули разделены на **категории** — например, _Сглаживание_, _Калибровка_, _Модули чувствительности_, _APS_, _Связь_ и _Общее_. В каждой строке показаны название категории и **активный сейчас** модуль (например, _APS → OpenAPS SMB_). Нажмите на строку, чтобы открыть категорию.
+Модули разделены на **категории** — например, _Сглаживание_, _Калибровка_, _Модули чувствительности_, _APS_, _Связь_ и _Общее_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Экран «Конфигурация» со списком категорий модулей](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@
 
 Экран каждого модуля открывается одним из этих способов (вкладок и флажка с глазом из **AAPS** v3 больше нет, см. [Что изменилось в AAPS v4](#v4-changes)):
 
-- **Конфигурация** → категория модуля → **Открыть модуль**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - панель **Управление** в нижней навигации, для экранов, которые вы используете чаще всего (Профиль, Настройки инсулина, Помпа, Автоматизация, Еда...),
 - кнопка [Быстрый запуск](../DailyLifeWithAaps/QuickLaunch.md), которую вы добавляете сами,
 - **строка поиска** на главном экране.

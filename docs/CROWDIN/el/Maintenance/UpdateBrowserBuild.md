@@ -73,10 +73,10 @@
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Αφήστε τον κλάδο (branch) στο master. Στο **Select AAPS Version** (επιλογή έκδοσης AAPS), ελέγξτε ότι είναι επιλεγμένη η **4.0.0**, η πιο νέα έκδοση, στην κορυφή της λίστας. Αν το fork σας δεν είναι ενημερωμένο, η προεπιλεγμένη έκδοση είναι μια παλιότερη: αν τρέξετε το workflow με τη φόρμα όπως ανοίγει, θα κάνετε ξανά build αυτής της παλιότερης έκδοσης και η εφαρμογή σας δεν θα ενημερωθεί. Επιλέξτε την [παραλλαγή (variant)](#browserbuild-variant) (fullRelease) και μετά πατήστε Run workflow.
+5. Αφήστε τον κλάδο (branch) στο master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Αν το fork σας δεν είναι ενημερωμένο, η προεπιλεγμένη έκδοση είναι μια παλιότερη: αν τρέξετε το workflow με τη φόρμα όπως ανοίγει, θα κάνετε ξανά build αυτής της παλιότερης έκδοσης και η εφαρμογή σας δεν θα ενημερωθεί. Επιλέξτε την [παραλλαγή (variant)](#browserbuild-variant) (fullRelease) και μετά πατήστε Run workflow.
 
    ```{note}
-   Η λίστα των εκδόσεων είναι μέρος του workflow στο fork σας. Αν λείπει η **4.0.0**, το fork σας δεν έχει συγχρονιστεί ακόμα: γυρίστε πίσω στην [Ενημέρωση του αποθετηρίου σας στο GitHub](#Update-to-new-version-update-your-repo).
+   Η λίστα των εκδόσεων είναι μέρος του workflow στο fork σας. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 

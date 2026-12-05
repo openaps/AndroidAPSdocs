@@ -121,7 +121,7 @@ TDD将使用以下值的组合：
 
 ### 动态 ISF 调整灵敏度
 
-此设置（*“使用动态 ISF 时，调整灵敏度计算方式。”*）代替 Autosens，并以过去 24 小时 **TDD** / 7 天 **TDD** 为依据来增加或降低基础率，方式与标准 Autosens 相同。如果启用了根据敏感性调整目标的选项，则此计算值也用于调整目标。与Autosens不同，此选项不会调整**ISF**值。
+此设置（*“使用动态 ISF 时，调整灵敏度计算方式。”*）代替 Autosens，并以过去 24 小时 **TDD** / 7 天 **TDD** 为依据来增加或降低基础率，方式与标准 Autosens 相同。如果启用了根据敏感性调整目标的选项，则此计算值也用于调整目标。与Autosens不同，此选项不会调整**ISF**值。 If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## 启用动态 ISF 的注意事项

@@ -117,7 +117,8 @@ Očitanja iz aplikacija Dexcom G7, ONE+ i Stelo su [pouzdan izvor podataka GUK-a
 
 U usporedbi s drugim metodama na ovoj stranici, Čitač obavijesti ima ograničenja:
 
-- **Nema strelice trenda** i **nema naknadnog popunjavanja (backfill)**: očitanja propuštena dok je telefon bio isključen ili izvan dometa su izgubljena.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Svako očitanje dobiva vrijeme kada se obavijest pojavila, a ne točno vrijeme očitanja senzora.
 - Čitaju se samo vrijednosti između 40 i 405 mg/dL (2,2 i 22,5 mmol/L). "LOW" i "HIGH" se ne čitaju.
 - Stelo daje očitanje svakih 15 minuta.

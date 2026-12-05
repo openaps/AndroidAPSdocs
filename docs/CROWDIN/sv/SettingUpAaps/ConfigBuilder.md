@@ -14,7 +14,12 @@ I **AAPS** v4 trycker du på **menyn** (☰) i det **övre vänstra** hörnet av
 
 ![Menyn uppe till vänster med posten Konfiguration](../images/v4/Configuration/configuration_menu.png)
 
-Plugins är grupperade i **kategorier** – till exempel _Utjämning_, _Kalibrering_, _Känslighetsdetektering_, _APS_, _Kommunikation_ och _Generellt_. Varje rad visar kategorins namn och det plugin som är **aktivt just nu** (t.ex. _APS → OpenAPS SMB_). Tryck på en rad för att öppna en kategori.
+Plugins är grupperade i **kategorier** – till exempel _Utjämning_, _Kalibrering_, _Känslighetsdetektering_, _APS_, _Kommunikation_ och _Generellt_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Skärmen Konfiguration med en lista över kategorier av plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Poster **utan** ikonen ställs in **på varje enhet för sig**. Det viktigaste e
 
 Skärmen för varje plugin öppnas på något av dessa sätt (flikarna och ögonkryssrutan från **AAPS** v3 finns inte längre, se [Vad har ändrats i AAPS v4](#v4-changes)):
 
-- **Konfiguration** → pluginets kategori → **Öppna plugin**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - panelen **Hantera** i den nedre navigeringen, för de skärmar som du använder mest (Profil, Insulininställningar, Pump, Automation, Matdatabas ...),
 - en knapp i [Snabbstart](../DailyLifeWithAaps/QuickLaunch.md) som du lägger till själv,
 - **sökfältet** på huvudskärmen.

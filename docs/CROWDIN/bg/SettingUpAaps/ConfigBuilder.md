@@ -14,7 +14,12 @@
 
 ![Менюто горе вляво с елемента Конфигурация](../images/v4/Configuration/configuration_menu.png)
 
-Плъгините са групирани по **категории** – например _Изглаждане_, _Калибрация_, _Определяне на чувствителност_, _APS_, _Комуникация_ и _Основни_. Всеки ред показва името на категорията и **активния в момента** плъгин (напр. _APS → OpenAPS SMB_). Докоснете ред, за да отворите категорията.
+Плъгините са групирани по **категории** – например _Изглаждане_, _Калибрация_, _Определяне на чувствителност_, _APS_, _Комуникация_ и _Основни_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Екранът Конфигурация със списъка на категориите плъгини](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@
 
 Всеки екран на плъгин се отваря по един от тези начини (разделите и отметката с око от **AAPS** v3 вече ги няма, вижте [Какво се промени в AAPS v4](#v4-changes)):
 
-- **Конфигурация** → категорията на плъгина → **Отвори плъгин**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - листът **Управление** в долната навигация – за екраните, които използвате най-често (Профил, Настройки на инсулина, Помпа, Автоматизация, Храна...),
 - бутон [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md), който добавяте сами,
 - **лентата за търсене** на главния екран.

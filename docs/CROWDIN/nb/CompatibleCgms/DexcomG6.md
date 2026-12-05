@@ -65,7 +65,8 @@ Målinger fra Dexcom G6- og ONE-appene er en [pålitelig BS-datakilde](#GettingS
 
 Sammenlignet med BYODA eller xDrip har Varslingsleser noen begrensninger:
 
-- **Ingen trendpil** og **ingen utfylling av hull (backfill)**: målinger som ble tapt mens telefonen var av eller utenfor rekkevidde, er borte.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Hver måling får tidspunktet da varslingen kom, ikke det nøyaktige tidspunktet for sensormålingen.
 - Bare verdier mellom 40 og 405 mg/dL (2,2 og 22,5 mmol/L) blir lest. «LOW» og «HIGH» blir ikke lest.
 

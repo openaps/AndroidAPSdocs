@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-2026 m. spalio 31 d.: išleista 4.0.0 versija. Peržiūrėkite [versijų pastabas](#latestrelease), kad sužinotumėte, kas naujo, ir atnaujinkite pagal [atnaujinimo instrukcijas](./Maintenance/UpdateToNewVersion.md).
+30 November 2026: Version 4.0.1 is out. Peržiūrėkite [versijų pastabas](#latestrelease), kad sužinotumėte, kas naujo, ir atnaujinkite pagal [atnaujinimo instrukcijas](./Maintenance/UpdateToNewVersion.md).
 
 ```
 
@@ -69,154 +69,155 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 
 ## AAPS dokumentacijos turinys
 
+### Using this documentation
+
 ```{toctree}
-:caption: Kaip naudotis šia dokumentacija
 :titlesonly:
 
-Kalbos ir versijos keitimas <./NavigateDoc/ChangeLanguageVersion.md>
-Paieška dokumentacijoje <./NavigateDoc/SearchDoc.md>
-Dokumentacijos atnaujinimai <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) Pradžia
-
-Įvadas į APS ir AAPS <./Getting-Started/Introduction.md>
-Pasirengimas pradėti naudoti AAPS <./Getting-Started/PreparingForAaps.md>
-Komponentų apžvalga <./Getting-Started/ComponentOverview.md>
-- Suderinamos pompos <./Getting-Started/CompatiblePumps.md>
-- Suderinami NGJ <./Getting-Started/CompatiblesCgms.md>
-- Suderinami telefonai  <./Getting-Started/Phones.md>
-- Suderinami išmanieji laikrodžiai  <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) Programėlės kūrimas
+### 1) Getting started
 
-Atskira Google paskyra AAPS (nebūtina) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-AAPS kūrimas <./SettingUpAaps/BuildingAaps.md>
-- Kūrimas naršyklėje <./SettingUpAaps/BrowserBuild.md>
-- Kūrimas su Android Studio <./SettingUpAaps/ComputerBuild.md>
-- Kūrimas komandine eilute (CLI) <./SettingUpAaps/CLIBuild.md>
-AAPS perkėlimas ir įdiegimas <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) Ataskaitų serverio nustatymas
-
-Ataskaitų serverio nustatymas <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) AAPS konfigūravimas
-
-Sąrankos vedlys <./SettingUpAaps/SetupWizard.md>
-Jūsų AAPS profilis <./SettingUpAaps/YourAapsProfile.md>
-AAPS konfigūracijos keitimas <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Konfigūracija (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Nustatymai <./SettingUpAaps/Preferences.md>
-Mokymo etapų atlikimas <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) Kasdienis gyvenimas su AAPS
-
-AAPS ekranai <./DailyLifeWithAaps/AapsScreens.md>
-Pagrindinės AAPS funkcijos <./DailyLifeWithAaps/KeyAapsFeatures.md>
-AAO apskaičiavimas <./DailyLifeWithAaps/CobCalculation.md>
-Jautrumo nustatymas <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-Dinaminis JIF <./DailyLifeWithAaps/DynamicISF.md>
-Profilio keitimas ir profilio procentas <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-Laikini tikslai <./DailyLifeWithAaps/TempTargets.md>
-Ištęsti angliavandeniai <./DailyLifeWithAaps/ExtendedCarbs.md>
-Greitasis vedlys <./DailyLifeWithAaps/QuickWizards.md>
-Scenarijai <./DailyLifeWithAaps/Scenes.md>
-Automatizacija <./DailyLifeWithAaps/Automations.md>
-QuickLaunch įrankių juosta <./DailyLifeWithAaps/QuickLaunch.md>
-Pagrindinio ekrano valdikliai <./DailyLifeWithAaps/Widgets.md>
-Maisto duomenų bazė <./DailyLifeWithAaps/Food.md>
-Visuotinė paieška <./DailyLifeWithAaps/GlobalSearch.md>
-Duomenų peržiūra <./Maintenance/Reviewing.md>
-AAPS vaikams <./DailyLifeWithAaps/AapsForChildren.md>
-Pompos ir kaniulės <./DailyLifeWithAaps/PumpsAndCannulas.md>
-Laiko juostos keitimas ir vasaros laikas <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) AAPS nuotolinės funkcijos
-
-Nuotolinis stebėjimas <./RemoteFeatures/RemoteMonitoring.md>
-Tik sekimas <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-Nuotolinis valdymas <./RemoteFeatures/RemoteControl.md>
-Programėlė AAPSClient <./RemoteFeatures/AapsClient.md>
-Pagrindinio įrenginio ↔ kliento valdymas <./RemoteFeatures/ClientMasterControl.md>
-SMS komandos <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) Wear OS išmanieji laikrodžiai
-
-AAPS Wear OS laikrodžiams <./WearOS/BuildingAapsWearOS.md>
-Išmaniojo laikrodžio naudojimas <./WearOS/WearOsSmartwatch.md>
-Nuotolinis valdymas <./RemoteFeatures/RemoteControlWearOS.md>
-Pasirinktinio ciferblato žinynas <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Pasirinktinių ciferblatų mainų svetainė <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) AAPS priežiūra
-
-Nustatymų eksportavimas / importavimas <./Maintenance/ExportImportSettings.md>
-AAPS versijų pastabos <./Maintenance/ReleaseNotes.md>
-Kas pasikeitė AAPS v4 <./Maintenance/V4Changes.md>
-Atnaujinimas į naują AAPS versiją <./Maintenance/UpdateToNewVersion.md>
-- Atnaujinimas naršyklėje (fork, AAPS-CI) <./Maintenance/UpdateBrowserBuild.md>
-- Atnaujinimas su Android Studio <./Maintenance/UpdateComputerBuild.md>
-Versijų galiojimo pabaiga <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) Pagalba ir trikčių šalinimas
+### 5) Daily Life with AAPS
 
-Kur gauti pagalbos dėl AAPS <./GettingHelp/WhereCanIGetHelp.md>
-Bendrasis trikčių šalinimas (pradėkite čia) <./GettingHelp/GeneralTroubleshooting.md>
-- Bluetooth trikčių šalinimas <./GettingHelp/BluetoothTroubleshooting.md>
-- NSClient trikčių šalinimas <./GettingHelp/TroubleshootingNsClient.md>
-- Android Studio trikčių šalinimas <./GettingHelp/TroubleshootingAndroidStudio.md>
-- Kūrimas naršyklėje: trikčių šalinimas <./GettingHelp/BrowserBuildTroubleshooting.md>
-- AAPS įdiegimas iš naujo (nauja raktų saugykla) <./GettingHelp/ReinstallAaps.md>
-- Žurnalų failų gavimas <./GettingHelp/AccessingLogFiles.md>
-DUK <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) Išplėstinės AAPS parinktys
-
-Visiškai uždaras ciklas <./AdvancedOptions/FullClosedLoop.md>
-Profilio derinimo vadovas <./GettingHelp/ProfileTuning.md>
-Autotune <./AdvancedOptions/Autotune.md>
-Insulino koncentracija <./AdvancedOptions/InsulinConcentration.md>
-Kūrimo atšaka (dev) <./AdvancedOptions/DevBranch.md>
-Kūrimas naršyklėje: vieno pakeitimo įtraukimas (cherry-pick) <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) Kaip prisidėti prie AAPS
-
-Kaip padėti <./SupportingAaps/HowCanIHelp.md>
-Kaip redaguoti dokumentaciją <./SupportingAaps/HowToEditTheDocs.md>
-Programėlės ir dokumentacijos vertimas <./SupportingAaps/Translations.md>
-Vertimų būsena <./SupportingAaps/StateOfTranslations.md>
-Open Humans duomenų įkėlimas <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) Ištekliai
 
-Terminų žodynas <./UsefulLinks/Glossary.md>
-Bendri diabeto ir ciklo ištekliai <./UsefulLinks/BackgroundReading.md>
-Gydytojams <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```

@@ -38,7 +38,7 @@ Det betyder att en guide eller ett foruminlägg på engelska ändå leder dig ti
 
 Resultaten grupperas i dessa kategorier:
 
-- **Insticksprogram** - alla plugins som finns i din version (samma som visas under [Konfiguration](../SettingUpAaps/ConfigBuilder.md)). Varje rad med en plugin har sin **på/av-knapp**, så du kan aktivera eller inaktivera en plugin direkt från resultaten. Om du trycker på raden för en inaktiverad plugin (som går att slå på) aktiveras den.
+- **Insticksprogram** - alla plugins som finns i din version (samma som visas under [Konfiguration](../SettingUpAaps/ConfigBuilder.md)). Varje rad med en plugin har sin **på/av-knapp**, så du kan aktivera eller inaktivera en plugin direkt från resultaten. Om du trycker på raden för en inaktiverad plugin (som går att slå på) aktiveras den. If your settings are [protected](#Preferences-settings-protection), switching a plugin asks for your settings password.
 - **Dialoger** - skärmarna för behandlingar/åtgärder och hantering (Kalkylator, Insulin, Förlängd bolus, Kalibrering, Tillfälligt målvärde, Profil, …). Skärmar som inte gäller för din version visas inte (till exempel *Parkoppla med huvudenheten* på en huvudenhet, *Auktoriserade klienter* på en klient).
 - **Inställningskategorier** - inställningarnas **skärmar** och underskärmar, både inbyggda (Generellt, Utseende, Skydd, Larm, Underhåll, …) och från plugins, och även de små grupperna av inställningar som du når från dialoger (Fyll-knappar, steg för knapparna Insulin/Kolhydrater, gränser för statuslampor, inställningar för kalkylatorn, …).
 - **Inställningar** - varje **enskild inställning** som har en titel. De filtreras efter din version/ditt läge, så du ser bara inställningar som faktiskt gäller (APS / NSClient / styrning av pump).

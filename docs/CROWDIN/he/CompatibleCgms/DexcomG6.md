@@ -65,7 +65,8 @@ Dexcom BYODA היא כעת גרסה ישנה מאוד של האפליקציה ו
 
 בהשוואה ל-BYODA או ל-xDrip, לקורא ההתראות יש מגבלות:
 
-- **אין חץ מגמה** ו**אין השלמת נתונים בדיעבד (backfill)**: ערכים שלא התקבלו כשהטלפון היה כבוי או מחוץ לטווח הולכים לאיבוד.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - כל ערך מקבל את הזמן שבו ההתראה הופיעה, ולא את הזמן המדויק של מדידת החיישן.
 - נקראים רק ערכים בין 40 ל-405 mg/dL (בין 2.2 ל-22.5 mmol/L). "LOW" ו-"HIGH" אינם נקראים.
 

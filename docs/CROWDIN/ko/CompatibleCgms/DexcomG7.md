@@ -117,7 +117,8 @@ Dexcom G7, ONE+ 및 Stelo 앱의 측정값은 [신뢰할 수 있는 혈당 데�
 
 이 페이지의 다른 방법과 비교하면 알림 읽기에는 다음과 같은 제한이 있습니다:
 
-- **추세 화살표 없음**, **백필 없음**: 휴대폰이 꺼져 있거나 범위 밖에 있던 동안 놓친 측정값은 사라집니다.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - 각 측정값에는 센서가 실제로 측정한 정확한 시간이 아니라 알림이 나타난 시간이 붙습니다.
 - 40 - 405 mg/dL(2.2 - 22.5 mmol/L) 사이의 값만 읽습니다. "LOW"와 "HIGH"는 읽지 않습니다.
 - Stelo는 15분마다 측정값을 보냅니다.

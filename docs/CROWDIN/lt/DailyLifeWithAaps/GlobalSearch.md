@@ -38,7 +38,7 @@ Tai reiškia, kad angliškai parašytas vadovas ar forumo įrašas vis tiek nuve
 
 Rezultatai sugrupuoti į šias kategorijas:
 
-- **Įskiepiai** – visi jūsų versijoje matomi įskiepiai (tie patys, kurie išvardyti skiltyje [Konfigūracija](../SettingUpAaps/ConfigBuilder.md)). Kiekvienoje įskiepio eilutėje yra **įjungimo jungiklis**, todėl įskiepį galite įjungti ar išjungti tiesiai iš rezultatų – paspaudus išjungto (perjungiamo) įskiepio eilutę, jis įjungiamas.
+- **Įskiepiai** – visi jūsų versijoje matomi įskiepiai (tie patys, kurie išvardyti skiltyje [Konfigūracija](../SettingUpAaps/ConfigBuilder.md)). Kiekvienoje įskiepio eilutėje yra **įjungimo jungiklis**, todėl įskiepį galite įjungti ar išjungti tiesiai iš rezultatų – paspaudus išjungto (perjungiamo) įskiepio eilutę, jis įjungiamas. If your settings are [protected](#Preferences-settings-protection), switching a plugin asks for your settings password.
 - **Dialogai** – terapijos / veiksmų ir valdymo ekranai (Boluso patarėjas, Insulinas, Ištęstas bolusas, Kalibravimas, Laikinas tikslas, Profilis, …). Jūsų versijai netinkami ekranai nerodomi (pavyzdžiui, *Susieti su pagrindiniu įrenginiu* pagrindiniame įrenginyje, *Autorizuoti klientai* kliento įrenginyje).
 - **Nustatymų kategorijos** – nustatymų **ekranai** ir jų poekraniai, tiek įtaisytieji (Bendrieji, Išvaizda, Apsauga, Perspėjimai, Servisas, …), tiek įskiepių, taip pat nedidelės nustatymų grupės, pasiekiamos iš langų (užpildymo mygtukai, insulino / angliavandenių mygtukų žingsniai, būsenos indikatorių ribos, patarėjo nustatymai, …).
 - **Nustatymai** – kiekvienas **atskiras nustatymas**, turintis pavadinimą. Jie filtruojami pagal jūsų versiją / režimą, todėl matote tik tuos nustatymus, kurie iš tikrųjų taikomi (APS / NSClient / pompos valdymas).

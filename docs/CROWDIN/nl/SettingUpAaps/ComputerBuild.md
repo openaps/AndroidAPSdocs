@@ -29,7 +29,8 @@ Zie de [FAQ-pagina](../UsefulLinks/FAQ.md) voor meer informatie.
 | [3.3.2](#version3300)   | Meerkat (2024.3.1)                                   | getest tot en met Quail 4                        | 8.11.1 | 21  |
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                   | getest tot en met Quail 4                        | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                   | getest tot en met Quail 4                        | 9      | 21  |
-| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                  | Nieuwste                                         | 9.8    | 21  |
+| [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                  | Rabbit 2 (2026.2.2)                              | 9.8    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                  | Nieuwste                                         | 9.9    | 21  |
 
 De "aanbevolen versie" heeft al de juiste JVM-versie aan boord. De aanbevolen versie is ook de laagste versie waarmee je **AAPS** kunt bouwen. Met een versie die ouder is dan de "aanbevolen" versie kun je **NIET** bouwen. Met een andere versie kun je problemen krijgen met de JVM-versie. Zie de pagina [Problemen met Android Studio oplossen](#troubleshooting_androidstudio-uncommitted-changes) voor hulp bij deze problemen. Staat je huidige versie van Android Studio niet in de tabel? Werk Android Studio dan eerst bij.
 

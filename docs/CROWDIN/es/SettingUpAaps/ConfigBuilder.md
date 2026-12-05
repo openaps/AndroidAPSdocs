@@ -14,7 +14,12 @@ En **AAPS** v4, toca el **menú** (☰) en la esquina **superior izquierda** de 
 
 ![El menú superior izquierdo con la entrada Configuración](../images/v4/Configuration/configuration_menu.png)
 
-Los complementos están agrupados por **categoría**, por ejemplo _Suavizado_, _Calibración_, _Detección de sensibilidad_, _APS_, _Comunicación_ y _General_. Cada fila muestra el nombre de la categoría y el complemento **activo en ese momento** (p. ej. _APS → OpenAPS SMB_). Toca una fila para abrir una categoría.
+Los complementos están agrupados por **categoría**, por ejemplo _Suavizado_, _Calibración_, _Detección de sensibilidad_, _APS_, _Comunicación_ y _General_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![La pantalla Configuración, con la lista de categorías de complementos](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@ Los elementos **sin** el icono se configuran **en cada dispositivo**. El ejemplo
 
 Cada pantalla de complemento se abre de una de estas formas (las pestañas y la casilla del ojo de **AAPS** v3 ya no existen, consulta [Qué cambió en AAPS v4](#v4-changes)):
 
-- **Configuración** → la categoría del complemento → **Abrir complemento**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - el panel **Administrar** de la barra de navegación inferior, para las pantallas que más usas (Perfil, Configuración de insulina, Bomba, Automatización, Comida...),
 - un botón de [Lanzamiento rápido](../DailyLifeWithAaps/QuickLaunch.md) que añades tú,
 - la **barra de búsqueda** de la pantalla principal.

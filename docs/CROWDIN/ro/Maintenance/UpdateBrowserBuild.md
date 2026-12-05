@@ -73,10 +73,10 @@ You have now synchronized (updated) your own copy with the latest release of **A
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Lăsați ramura setată pe master. În **Select AAPS Version**, verificați că este selectată **4.0.0**, cea mai nouă versiune, din partea de sus a listei. Dacă fork-ul dumneavoastră nu este actualizat, versiunea preselectată este una mai veche: dacă rulați fluxul de lucru cu formularul așa cum se deschide, construiți din nou acea versiune veche și aplicația nu este actualizată. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
+5. Lăsați ramura setată pe master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Dacă fork-ul dumneavoastră nu este actualizat, versiunea preselectată este una mai veche: dacă rulați fluxul de lucru cu formularul așa cum se deschide, construiți din nou acea versiune veche și aplicația nu este actualizată. Choose the [variant](#browserbuild-variant) (fullRelease), and then tap Run workflow.
 
    ```{note}
-   Lista de versiuni face parte din fluxul de lucru din fork-ul dumneavoastră. Dacă **4.0.0** lipsește, fork-ul dumneavoastră nu este încă sincronizat: reveniți la [Actualizați depozitul GitHub](#Update-to-new-version-update-your-repo).
+   Lista de versiuni face parte din fluxul de lucru din fork-ul dumneavoastră. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 

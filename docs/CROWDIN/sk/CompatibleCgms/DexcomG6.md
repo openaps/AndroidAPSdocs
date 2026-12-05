@@ -65,7 +65,8 @@ Hodnoty z aplikácií Dexcom G6 a ONE sú [dôveryhodný zdroj údajov glykémie
 
 V porovnaní s BYODA alebo xDrip má Čítačka notifikácií obmedzenia:
 
-- **Žiadna šípka trendu** a **žiadne dopĺňanie chýbajúcich dát (backfill)**: hodnoty, ktoré prišli, keď bol telefón vypnutý alebo mimo dosahu, sa stratia.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Každá hodnota dostane čas, keď sa objavila notifikácia, nie presný čas merania senzora.
 - Čítajú sa iba hodnoty medzi 40 a 405 mg/dl (2,2 a 22,5 mmol/l). „LOW“ a „HIGH“ sa nečítajú.
 

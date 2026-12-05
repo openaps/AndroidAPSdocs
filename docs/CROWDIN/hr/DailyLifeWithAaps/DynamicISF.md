@@ -121,7 +121,7 @@ Vrijednost **GUK-a** ispod koje se inzulin obustavlja (zaštita od niske razine 
 
 ### DynamicISF prilagođava osjetljivost
 
-Ova postavka (*„Prilagođava izračune osjetljivosti kada se koristi DynamicISF.“*) zamjenjuje Autosens i koristi omjer **TDD-a** zadnja 24 sata / **TDD-a** za 7 dana kao osnovu za povećanje i smanjenje bazalne stope, na isti način kao standardni Autosens. Ova izračunata vrijednost koristi se i za prilagodbu cilja, ako su omogućene opcije za prilagodbu cilja prema osjetljivosti. Za razliku od Autosensa, ova opcija ne prilagođava vrijednosti **ISF-a**.
+Ova postavka (*„Prilagođava izračune osjetljivosti kada se koristi DynamicISF.“*) zamjenjuje Autosens i koristi omjer **TDD-a** zadnja 24 sata / **TDD-a** za 7 dana kao osnovu za povećanje i smanjenje bazalne stope, na isti način kao standardni Autosens. Ova izračunata vrijednost koristi se i za prilagodbu cilja, ako su omogućene opcije za prilagodbu cilja prema osjetljivosti. Za razliku od Autosensa, ova opcija ne prilagođava vrijednosti **ISF-a**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Što uzeti u obzir pri aktivaciji dinamičkog ISF-a

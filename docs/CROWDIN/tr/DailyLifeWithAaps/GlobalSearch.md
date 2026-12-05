@@ -38,7 +38,7 @@ Bu sayede telefonunuz her şeyi çevrilmiş olarak gösterse bile, İngilizce ya
 
 Sonuçlar şu kategorilere göre gruplanır:
 
-- **Eklentiler** — sürümünüzde görünen her eklenti ([Konfigürasyon](../SettingUpAaps/ConfigBuilder.md) altında listelenenlerin aynısı). Her eklenti satırında **etkinleştirme anahtarı** bulunur, böylece bir eklentiyi doğrudan sonuçlardan etkinleştirebilir veya devre dışı bırakabilirsiniz — devre dışı (açılıp kapatılabilen) bir eklentinin satırına dokunmak onu etkinleştirir.
+- **Eklentiler** — sürümünüzde görünen her eklenti ([Konfigürasyon](../SettingUpAaps/ConfigBuilder.md) altında listelenenlerin aynısı). Her eklenti satırında **etkinleştirme anahtarı** bulunur, böylece bir eklentiyi doğrudan sonuçlardan etkinleştirebilir veya devre dışı bırakabilirsiniz — devre dışı (açılıp kapatılabilen) bir eklentinin satırına dokunmak onu etkinleştirir. If your settings are [protected](#Preferences-settings-protection), switching a plugin asks for your settings password.
 - **Diyaloglar** — tedavi/eylem ve yönetim ekranları (Bolus sihirbazı, İnsülin, Yayma Bolus, Kalibrasyon, Geçici Hedef, Profil, …). Sürümünüze uymayan ekranlar gösterilmez (örneğin ana birimde *Ana birimle eşleştir*, istemcide *Yetkili istemciler*).
 - **Tercih kategorileri** — hem yerleşik (Genel, Görünüm, Koruma, Alarmlar, Bakım, …) hem de eklentilerden gelen ayar **ekranları** ve alt ekranları, ayrıca iletişim kutularından açılan küçük ayar grupları (Doldur düğmeleri, İnsülin/Karbonhidrat düğmesi adımları, durum ışığı eşikleri, sihirbaz ayarları, …).
 - **Tercihler** — başlığı olan her **tek tek ayar**. Bunlar sürümünüze/modunuza göre filtrelenir, böylece yalnızca gerçekten geçerli olan ayarları görürsünüz (APS / NSClient / pompa kontrolü).

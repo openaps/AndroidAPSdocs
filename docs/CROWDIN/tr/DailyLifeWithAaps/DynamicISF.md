@@ -121,7 +121,7 @@ Altına inildiğinde insülinin askıya alındığı **KŞ** değeri (düşük g
 
 ### Dinamik İDF hassasiyet ayarı
 
-Bu ayar (*"Dinamik İDF kullanırken hassasiyet hesaplamalarını ayarlayın"*) Otoduyarlılık'ın yerini alır ve standart Otoduyarlılık'ın yaptığı gibi, bazal oranı artırmak ve azaltmak için son 24 saatlik **GTD**/7 günlük **GTD** oranını temel alır. Hedefi duyarlılığa göre ayarlama seçenekleri etkinse, bu hesaplanan değer hedefi ayarlamak için de kullanılır. Otoduyarlılık'tan farklı olarak, bu seçenek **İDF** değerlerini ayarlamaz.
+Bu ayar (*"Dinamik İDF kullanırken hassasiyet hesaplamalarını ayarlayın"*) Otoduyarlılık'ın yerini alır ve standart Otoduyarlılık'ın yaptığı gibi, bazal oranı artırmak ve azaltmak için son 24 saatlik **GTD**/7 günlük **GTD** oranını temel alır. Hedefi duyarlılığa göre ayarlama seçenekleri etkinse, bu hesaplanan değer hedefi ayarlamak için de kullanılır. Otoduyarlılık'tan farklı olarak, bu seçenek **İDF** değerlerini ayarlamaz. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Dinamik İDF'yi etkinleştirirken dikkat edilmesi gerekenler

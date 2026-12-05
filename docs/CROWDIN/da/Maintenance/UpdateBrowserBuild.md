@@ -73,10 +73,10 @@ Du har nu synkroniseret (opdateret) din egen kopi med den nyeste udgivelse af **
 
 ![Kør workflow](../images/update/CI/GitHubActions2.png)
 
-5. Lad grenen stå på master. Kontroller i **Select AAPS Version**, at **4.0.0**, den nyeste version øverst på listen, er valgt. Hvis din fork ikke er opdateret, er den forvalgte version en ældre version: Hvis du kører workflowet med formularen, som den åbner, bygger du den ældre version igen, og din app bliver ikke opdateret. Vælg [variant](#browserbuild-variant) (fullRelease), og tryk derefter på Run workflow.
+5. Lad grenen stå på master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Hvis din fork ikke er opdateret, er den forvalgte version en ældre version: Hvis du kører workflowet med formularen, som den åbner, bygger du den ældre version igen, og din app bliver ikke opdateret. Vælg [variant](#browserbuild-variant) (fullRelease), og tryk derefter på Run workflow.
 
    ```{note}
-   Listen over versioner er en del af workflowet i din fork. Hvis **4.0.0** mangler, er din fork ikke synkroniseret endnu: gå tilbage til [Opdater dit GitHub-repository](#Update-to-new-version-update-your-repo).
+   Listen over versioner er en del af workflowet i din fork. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 

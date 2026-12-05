@@ -73,10 +73,10 @@ Sada ste sinkronizirali (ažurirali) svoju kopiju s najnovijim izdanjem **AAPS-a
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Ostavite granu postavljenu na master. U **Select AAPS Version** provjerite je li odabrana verzija **4.0.0**, najnovija verzija na vrhu popisa. Ako vaš fork nije ažuran, unaprijed odabrana verzija je starija: ako pokrenete workflow s obrascem kakav se otvori, ponovno ćete izraditi tu stariju verziju i vaša aplikacija neće biti ažurirana. Odaberite [varijantu](#browserbuild-variant) (fullRelease), a zatim dodirnite Run workflow.
+5. Ostavite granu postavljenu na master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Ako vaš fork nije ažuran, unaprijed odabrana verzija je starija: ako pokrenete workflow s obrascem kakav se otvori, ponovno ćete izraditi tu stariju verziju i vaša aplikacija neće biti ažurirana. Odaberite [varijantu](#browserbuild-variant) (fullRelease), a zatim dodirnite Run workflow.
 
    ```{note}
-   Popis verzija dio je workflowa u vašem forku. Ako **4.0.0** nedostaje, vaš fork još nije sinkroniziran: vratite se na [Ažurirajte svoj GitHub repozitorij](#Update-to-new-version-update-your-repo).
+   Popis verzija dio je workflowa u vašem forku. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 

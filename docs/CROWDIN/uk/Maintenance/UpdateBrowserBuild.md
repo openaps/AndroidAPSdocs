@@ -73,10 +73,10 @@
 
 ![Run workflow](../images/update/CI/GitHubActions2.png)
 
-5. Залиште гілку master. У полі **Select AAPS Version** (вибір версії AAPS) перевірте, що вибрано **4.0.0** — найновішу версію вгорі списку. Якщо ваш fork не оновлено, заздалегідь вибрано старішу версію: якщо ви запустите workflow з формою в тому вигляді, як вона відкрилася, ви знову зберете цю старішу версію, і ваш застосунок не оновиться. Виберіть [варіант](#browserbuild-variant) (fullRelease), а потім натисніть Run workflow.
+5. Залиште гілку master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Якщо ваш fork не оновлено, заздалегідь вибрано старішу версію: якщо ви запустите workflow з формою в тому вигляді, як вона відкрилася, ви знову зберете цю старішу версію, і ваш застосунок не оновиться. Виберіть [варіант](#browserbuild-variant) (fullRelease), а потім натисніть Run workflow.
 
    ```{note}
-   Список версій є частиною workflow у вашому fork. Якщо **4.0.0** немає, ваш fork ще не синхронізовано: поверніться до розділу [Оновіть ваш репозиторій GitHub](#Update-to-new-version-update-your-repo).
+   Список версій є частиною workflow у вашому fork. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 

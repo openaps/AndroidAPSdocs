@@ -121,7 +121,7 @@ TDD ישתמש בשילוב של הערכים הבאים:
 
 ### התאמת רגישות באמצעות DynamicISF
 
-הגדרה זו (*"התאמת חישובי הרגישות בעת שימוש ב־DynamicISF"*) מחליפה את Autosens, ומשתמשת ביחס בין **TDD** של 24 השעות האחרונות ל-**TDD** של 7 ימים כבסיס להגדלה ולהקטנה של הקצב הבזאלי, באותו אופן ש-Autosens הרגיל עושה זאת. ערך מחושב זה משמש גם להתאמת היעד, אם האפשרויות להתאמת היעד לפי הרגישות מופעלות. בניגוד ל-Autosens, אפשרות זו אינה מתאימה את ערכי **ISF**.
+הגדרה זו (*"התאמת חישובי הרגישות בעת שימוש ב־DynamicISF"*) מחליפה את Autosens, ומשתמשת ביחס בין **TDD** של 24 השעות האחרונות ל-**TDD** של 7 ימים כבסיס להגדלה ולהקטנה של הקצב הבזאלי, באותו אופן ש-Autosens הרגיל עושה זאת. ערך מחושב זה משמש גם להתאמת היעד, אם האפשרויות להתאמת היעד לפי הרגישות מופעלות. בניגוד ל-Autosens, אפשרות זו אינה מתאימה את ערכי **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## שיקולים בעת הפעלת Dynamic ISF

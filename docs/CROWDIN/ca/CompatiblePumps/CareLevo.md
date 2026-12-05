@@ -76,7 +76,7 @@ Confirmeu la insulina que feu servir. El patch necessita insulina d'acció ràpi
 
 ### Ompliu el patch amb insulina
 
-Ompliu el patch amb 50 a 300 U, tenint en compte quant de temps el portareu. Premeu **Guia de la insulina** si necessiteu les instruccions per omplir-lo. Després toqueu la quantitat omplerta i seleccioneu la quantitat que hi heu posat; **AAPS** la fa servir per mostrar la insulina restant.
+Ompliu el patch amb 50 a 300 U, tenint en compte quant de temps el portareu. Premeu **Guia de la insulina** si necessiteu les instruccions per omplir-lo. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
 
 ### Connecteu el patch
 

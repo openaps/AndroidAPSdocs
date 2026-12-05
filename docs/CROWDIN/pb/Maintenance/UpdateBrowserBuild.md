@@ -73,10 +73,10 @@ Agora você sincronizou (atualizou) a sua própria cópia com a versão mais rec
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Deixe o branch como master. Em **Select AAPS Version**, verifique se a **4.0.0**, a versão mais nova no topo da lista, está selecionada. Se o seu fork não estiver atualizado, a versão já selecionada será uma versão mais antiga: se você executar o workflow com o formulário do jeito que ele abre, você compila de novo essa versão antiga e o seu app não é atualizado. Escolha a [variante](#browserbuild-variant) (fullRelease) e depois toque em Run workflow.
+5. Deixe o branch como master. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Se o seu fork não estiver atualizado, a versão já selecionada será uma versão mais antiga: se você executar o workflow com o formulário do jeito que ele abre, você compila de novo essa versão antiga e o seu app não é atualizado. Escolha a [variante](#browserbuild-variant) (fullRelease) e depois toque em Run workflow.
 
    ```{note}
-   A lista de versões faz parte do workflow no seu fork. Se a **4.0.0** não estiver na lista, o seu fork ainda não está sincronizado: volte para [Atualize seu repositório no GitHub](#Update-to-new-version-update-your-repo).
+   A lista de versões faz parte do workflow no seu fork. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
    ```
 
 

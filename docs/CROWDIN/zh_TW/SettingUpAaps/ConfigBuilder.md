@@ -14,7 +14,12 @@
 
 ![左上角的選單，其中有「設定」項目](../images/v4/Configuration/configuration_menu.png)
 
-外掛會依**類別**分組，例&#x5982;_&#x5E73;滑處理_、_校正_、_敏感度偵測_、_APS_、_通&#x8A0A;_&#x548C;_一般_。每個項目都會顯示類別名稱及**目前啟用**的外掛（例如 _APS → OpenAPS SMB_）。點選項目即可開啟該類別。
+外掛會依**類別**分組，例&#x5982;_&#x5E73;滑處理_、_校正_、_敏感度偵測_、_APS_、_通&#x8A0A;_&#x548C;_一般_。 Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![列出外掛類別的設定畫面](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@
 
 外掛畫面可透過以下其中一種方式開啟（**AAPS** v3 的分頁和眼睛核取方塊已移除，請參閱[ AAPS v4 的變更](#v4-changes)）：
 
-- **設定** → 外掛類別 → **開啟外掛**，
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - 底部導覽列的**管理**面板，可開啟您最常使用的畫面（設定檔、胰島素設定、幫浦、自動化、食物等），
 - 您自行新增的 [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) 按鈕，
 - 主畫面上的**搜尋列**。

@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-31 Ekim 2026: 4.0.0 sürümü yayınlandı. Yenilikleri görmek için [Sürüm notları](#latestrelease) sayfasına bakın ve güncellemek için [güncelleme kılavuzundaki](./Maintenance/UpdateToNewVersion.md) talimatları izleyin.
+30 November 2026: Version 4.0.1 is out. Yenilikleri görmek için [Sürüm notları](#latestrelease) sayfasına bakın ve güncellemek için [güncelleme kılavuzundaki](./Maintenance/UpdateToNewVersion.md) talimatları izleyin.
 
 ```
 
@@ -69,154 +69,155 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 
 ## AAPS dokümantasyon dizini
 
+### Using this documentation
+
 ```{toctree}
-:caption: Bu dokümantasyonu kullanma
 :titlesonly:
 
-Dili ve sürümü değiştirme <./NavigateDoc/ChangeLanguageVersion.md>
-Dokümantasyonda arama <./NavigateDoc/SearchDoc.md>
-Doküman güncellemeleri <./Maintenance/DocumentationUpdate.md>
-```
-```{toctree}
-:caption: 1) Başlarken
-
-APS ve AAPS'e giriş <./Getting-Started/Introduction.md>
-AAPS ile başlamaya hazırlık <./Getting-Started/PreparingForAaps.md>
-Bileşenlere Genel Bakış <./Getting-Started/ComponentOverview.md>
-- Uyumlu pompalar <./Getting-Started/CompatiblePumps.md>
-- Uyumlu CGM'ler <./Getting-Started/CompatiblesCgms.md>
-- Telefonlar  <./Getting-Started/Phones.md>
-- Akıllı saatler ve AAPS  <./Getting-Started/Watches.md>
+./NavigateDoc/ChangeLanguageVersion.md
+./NavigateDoc/SearchDoc.md
+./Maintenance/DocumentationUpdate.md
 ```
 
-```{toctree}
-:caption: 2) Uygulamayı oluşturma
+### 1) Getting started
 
-AAPS için ayrı bir Google hesabı (isteğe bağlı) <./UsefulLinks/DedicatedGoogleAccountForAaps.md>
-AAPS'i oluşturma <./SettingUpAaps/BuildingAaps.md>
-- Tarayıcı ile oluşturma <./SettingUpAaps/BrowserBuild.md>
-- Android Studio ile oluşturma <./SettingUpAaps/ComputerBuild.md>
-- Komut satırı ile oluşturma talimatları <./SettingUpAaps/CLIBuild.md>
-AAPS'i akıllı telefonunuza aktarma ve yükleme <./SettingUpAaps/TransferringAndInstallingAaps.md>
-```
 ```{toctree}
-:caption: 3) Raporlama sunucusunu kurma
-
-Raporlama sunucusunu kurma <./SettingUpAaps/SettingUpTheReportingServer.md>
-- Nightscout <./SettingUpAaps/Nightscout.md>
-- Tidepool <./SettingUpAaps/Tidepool.md>
-```
-```{toctree}
-:caption: 4) AAPS'i yapılandırma
-
-AAPS Kurulum Sihirbazı <./SettingUpAaps/SetupWizard.md>
-AAPS profiliniz <./SettingUpAaps/YourAapsProfile.md>
-AAPS yapılandırmanızda değişiklik yapma <./SettingUpAaps/ChangeAapsConfiguration.md>
-- Konfigürasyon (Config Builder) <./SettingUpAaps/ConfigBuilder.md>
-- Ayarlar <./SettingUpAaps/Preferences.md>
-Görevleri tamamlama <./SettingUpAaps/CompletingTheObjectives.md>
+./Getting-Started/Introduction.md
+./Getting-Started/PreparingForAaps.md
+./Getting-Started/ComponentOverview.md
+- <./Getting-Started/CompatiblePumps.md>
+- <./Getting-Started/CompatiblesCgms.md>
+- <./Getting-Started/Phones.md>
+- <./Getting-Started/Watches.md>
 ```
 
+### 2) Build the app
+
 ```{toctree}
-:caption: 5) AAPS ile günlük yaşam
-
-AAPS ekranları <./DailyLifeWithAaps/AapsScreens.md>
-AAPS'in temel özellikleri <./DailyLifeWithAaps/KeyAapsFeatures.md>
-AKRB hesaplaması <./DailyLifeWithAaps/CobCalculation.md>
-Duyarlılık algılama <./DailyLifeWithAaps/SensitivityDetectionAndCob.md>
-Dinamik İDF (DynISF) <./DailyLifeWithAaps/DynamicISF.md>
-Profil değişimi ve profil yüzdesi <./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md>
-Geçici-Hedefler <./DailyLifeWithAaps/TempTargets.md>
-Yayma karbonhidratlar / "yKarb" <./DailyLifeWithAaps/ExtendedCarbs.md>
-Hızlı Asistanlar (tek dokunuşla bolus) <./DailyLifeWithAaps/QuickWizards.md>
-Senaryolar (duruma göre ön ayarlar) <./DailyLifeWithAaps/Scenes.md>
-Otomasyon <./DailyLifeWithAaps/Automations.md>
-Hızlı Başlatma (genel bakış ekranındaki hızlı işlem araç çubuğu) <./DailyLifeWithAaps/QuickLaunch.md>
-Ana ekran widget'ları <./DailyLifeWithAaps/Widgets.md>
-Yiyecek (yiyecek veritabanınız) <./DailyLifeWithAaps/Food.md>
-Genel arama <./DailyLifeWithAaps/GlobalSearch.md>
-Verilerinizi inceleme <./Maintenance/Reviewing.md>
-Çocuklar için AAPS <./DailyLifeWithAaps/AapsForChildren.md>
-Pompalar ve kanüller <./DailyLifeWithAaps/PumpsAndCannulas.md>
-Saat dilimi değişikliği ve yaz saati uygulaması <./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md>
-
+./UsefulLinks/DedicatedGoogleAccountForAaps.md
+./SettingUpAaps/BuildingAaps.md
+- <./SettingUpAaps/BrowserBuild.md>
+- <./SettingUpAaps/ComputerBuild.md>
+- <./SettingUpAaps/CLIBuild.md>
+./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
+### 3) Setting up the reporting server
+
 ```{toctree}
-:caption: 6) AAPS'in uzaktan özellikleri
-
-Uzaktan İzleme <./RemoteFeatures/RemoteMonitoring.md>
-AAPS'i takip etme (AAPS sistemiyle etkileşim olmadan) <./RemoteFeatures/FollowingOnly.md>
-Android Auto <./RemoteFeatures/AndroidAuto.md>
-AAPS'in uzaktan kontrolü <./RemoteFeatures/RemoteControl.md>
-AAPSClient uygulaması <./RemoteFeatures/AapsClient.md>
-Ana birim ↔ İstemci kontrolü (imzalı uzaktan kumanda) <./RemoteFeatures/ClientMasterControl.md>
-SMS Komutları <./RemoteFeatures/SMSCommands.md>
-
-```
-```{toctree}
-:caption: 7) Wear OS akıllı saatler
-
-Wear AAPS uygulamasını oluşturma <./WearOS/BuildingAapsWearOS.md>
-Wear OS saatinizde AAPS kurulumu <./WearOS/WearOsSmartwatch.md>
-Wear OS akıllı saatiniz üzerinden AAPS'in kullanımı <./RemoteFeatures/RemoteControlWearOS.md>
-Özel Saat Arayüzü Başvuru Belgesi <./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md>
-Özel saat arayüzleri için paylaşım sayfası <./ExchangeSiteCustomWatchfaces/index.md>
-
+./SettingUpAaps/SettingUpTheReportingServer.md
+- <./SettingUpAaps/Nightscout.md>
+- <./SettingUpAaps/Tidepool.md>
 ```
 
+### 4) Configure AAPS
+
 ```{toctree}
-:caption: 8) AAPS'in bakımı
-
-Yedek oluşturma ve geri yükleme <./Maintenance/ExportImportSettings.md>
-Sürüm notları <./Maintenance/ReleaseNotes.md>
-AAPS v4'te neler değişti <./Maintenance/V4Changes.md>
-Yeni bir sürüme veya dala güncelleme <./Maintenance/UpdateToNewVersion.md>
-- Tarayıcı ile güncelleme (fork) <./Maintenance/UpdateBrowserBuild.md>
-- Android Studio ile güncelleme <./Maintenance/UpdateComputerBuild.md>
-Kullanım ömrünün sonu <./Maintenance/EndOfLife.md>
-
+./SettingUpAaps/SetupWizard.md
+./SettingUpAaps/YourAapsProfile.md
+./SettingUpAaps/ChangeAapsConfiguration.md
+- <./SettingUpAaps/ConfigBuilder.md>
+- <./SettingUpAaps/Preferences.md>
+./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-```{toctree}
-:caption: 9) Yardım ve sorun giderme
+### 5) Daily Life with AAPS
 
-Nereden yardım alabilirim? <./GettingHelp/WhereCanIGetHelp.md>
-Sorun giderme <./GettingHelp/GeneralTroubleshooting.md>
-- Bluetooth ile ilgili sorunlar <./GettingHelp/BluetoothTroubleshooting.md>
-- NSClient'te Sorun Giderme <./GettingHelp/TroubleshootingNsClient.md>
-- Android Studio'da Sorun Giderme <./GettingHelp/TroubleshootingAndroidStudio.md>
-- Tarayıcı ile oluşturma: sorun giderme <./GettingHelp/BrowserBuildTroubleshooting.md>
-- Yeni bir anahtar deposuyla AAPS'i yeniden yükleme <./GettingHelp/ReinstallAaps.md>
-- Günlük dosyalarına erişim <./GettingHelp/AccessingLogFiles.md>
-Döngü kullanıcıları için SSS <./UsefulLinks/FAQ.md>
+```{toctree}
+./DailyLifeWithAaps/AapsScreens.md
+./DailyLifeWithAaps/KeyAapsFeatures.md
+./DailyLifeWithAaps/CobCalculation.md
+./DailyLifeWithAaps/SensitivityDetectionAndCob.md
+./DailyLifeWithAaps/DynamicISF.md
+./DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md
+./DailyLifeWithAaps/TempTargets.md
+./DailyLifeWithAaps/ExtendedCarbs.md
+./DailyLifeWithAaps/QuickWizards.md
+./DailyLifeWithAaps/Scenes.md
+./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/QuickLaunch.md
+./DailyLifeWithAaps/Widgets.md
+./DailyLifeWithAaps/Food.md
+./DailyLifeWithAaps/GlobalSearch.md
+./Maintenance/Reviewing.md
+./DailyLifeWithAaps/AapsForChildren.md
+./DailyLifeWithAaps/PumpsAndCannulas.md
+./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
+### 6) Remote AAPS features
+
 ```{toctree}
-:caption: 10) AAPS'in gelişmiş seçenekleri
-
-Tam Kapalı Döngü <./AdvancedOptions/FullClosedLoop.md>
-AAPS profilinde ince ayar <./GettingHelp/ProfileTuning.md>
-OtoAyar eklentisi nasıl kullanılır? <./AdvancedOptions/Autotune.md>
-İnsülin Konsantrasyonu <./AdvancedOptions/InsulinConcentration.md>
-Geliştirme dalı <./AdvancedOptions/DevBranch.md>
-Tarayıcı ile oluşturma: bir commit'i cherry-pick ile ekleme <./AdvancedOptions/BrowserBuildCherryPick.md>
-
+./RemoteFeatures/RemoteMonitoring.md
+./RemoteFeatures/FollowingOnly.md
+./RemoteFeatures/AndroidAuto.md
+./RemoteFeatures/RemoteControl.md
+./RemoteFeatures/AapsClient.md
+./RemoteFeatures/ClientMasterControl.md
+./RemoteFeatures/SMSCommands.md
 ```
+
+### 7) Wear OS Smartwatches
+
 ```{toctree}
-:caption: 11) AAPS'i nasıl destekleyebilirsiniz
-
-AAPS'e nasıl katkıda bulunurum? <./SupportingAaps/HowCanIHelp.md>
-Dokümanlar nasıl düzenlenir <./SupportingAaps/HowToEditTheDocs.md>
-AAPS uygulaması veya dokümantasyon için dizeler nasıl çevrilir <./SupportingAaps/Translations.md>
-uygulama ve dokümantasyonun çeviri durumu <./SupportingAaps/StateOfTranslations.md>
-Open Humans Uploader <./SupportingAaps/OpenHumans.md>
-
+./WearOS/BuildingAapsWearOS.md
+./WearOS/WearOsSmartwatch.md
+./RemoteFeatures/RemoteControlWearOS.md
+./ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md
+./ExchangeSiteCustomWatchfaces/index.md
 ```
-```{toctree}
-:caption: 12) Kaynaklar
 
-Sözlük <./UsefulLinks/Glossary.md>
-Başlamadan önce okumak için faydalı kaynaklar <./UsefulLinks/BackgroundReading.md>
-Klinisyenler İçin – AAPS'e Genel Giriş ve Kılavuz <./UsefulLinks/ClinicianGuideToAaps.md>
+### 8) Maintenance of AAPS
+
+```{toctree}
+./Maintenance/ExportImportSettings.md
+./Maintenance/ReleaseNotes.md
+./Maintenance/V4Changes.md
+./Maintenance/UpdateToNewVersion.md
+- <./Maintenance/UpdateBrowserBuild.md>
+- <./Maintenance/UpdateComputerBuild.md>
+./Maintenance/EndOfLife.md
+```
+
+### 9) Help & Troubleshooting
+
+```{toctree}
+./GettingHelp/WhereCanIGetHelp.md
+./GettingHelp/GeneralTroubleshooting.md
+- <./GettingHelp/BluetoothTroubleshooting.md>
+- <./GettingHelp/TroubleshootingNsClient.md>
+- <./GettingHelp/TroubleshootingAndroidStudio.md>
+- <./GettingHelp/BrowserBuildTroubleshooting.md>
+- <./GettingHelp/ReinstallAaps.md>
+- <./GettingHelp/AccessingLogFiles.md>
+./UsefulLinks/FAQ.md
+```
+
+### 10) Advanced AAPS options
+
+```{toctree}
+./AdvancedOptions/FullClosedLoop.md
+./GettingHelp/ProfileTuning.md
+./AdvancedOptions/Autotune.md
+./AdvancedOptions/InsulinConcentration.md
+./AdvancedOptions/DevBranch.md
+./AdvancedOptions/BrowserBuildCherryPick.md
+```
+
+### 11) How to support AAPS
+
+```{toctree}
+./SupportingAaps/HowCanIHelp.md
+./SupportingAaps/HowToEditTheDocs.md
+./SupportingAaps/Translations.md
+./SupportingAaps/StateOfTranslations.md
+./SupportingAaps/OpenHumans.md
+```
+
+### 12) Resources
+
+```{toctree}
+./UsefulLinks/Glossary.md
+./UsefulLinks/BackgroundReading.md
+./UsefulLinks/ClinicianGuideToAaps.md
 ```

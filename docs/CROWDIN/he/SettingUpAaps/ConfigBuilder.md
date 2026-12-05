@@ -14,7 +14,12 @@
 
 ![התפריט שבפינה העליונה, עם הפריט הגדרות תצורה](../images/v4/Configuration/configuration_menu.png)
 
-התוספים מקובצים לפי **קטגוריה** — למשל _החלקה_, _כיול_, _זיהוי רגישות_, _APS_, _תקשורת_ ו-_כללי_. כל שורה מציגה את שם הקטגוריה ואת התוסף **הפעיל כרגע** (למשל _APS ← OpenAPS SMB_). יש להקיש על שורה כדי לפתוח קטגוריה.
+התוספים מקובצים לפי **קטגוריה** — למשל _החלקה_, _כיול_, _זיהוי רגישות_, _APS_, _תקשורת_ ו-_כללי_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![מסך הגדרות תצורה עם רשימת קטגוריות התוספים](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@
 
 אפשר לפתוח כל מסך של תוסף באחת מהדרכים האלה (הלשוניות ותיבת הסימון עם העין של **AAPS** v3 כבר לא קיימות, ראו [מה השתנה ב-AAPS v4](#v4-changes)):
 
-- **הגדרות תצורה** ← הקטגוריה של התוסף ← **פתיחת תוסף**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - חלון **ניהול** בסרגל הניווט התחתון, עבור המסכים שבהם משתמשים הכי הרבה (פרופיל, הגדרות אינסולין, משאבה, אוטומציה, מזון...),
 - לחצן [הפעלה מהירה](../DailyLifeWithAaps/QuickLaunch.md) שמוסיפים בעצמכם,
 - **שורת החיפוש** במסך הראשי.

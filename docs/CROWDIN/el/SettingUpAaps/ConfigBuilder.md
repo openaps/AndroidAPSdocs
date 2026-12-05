@@ -14,7 +14,12 @@
 
 ![Το μενού πάνω αριστερά με την επιλογή Διαμόρφωση](../images/v4/Configuration/configuration_menu.png)
 
-Τα πρόσθετα είναι ομαδοποιημένα σε **κατηγορίες** — για παράδειγμα _Εξομάλυνση_, _Βαθμονόμηση_, _Ανίχνευση ευαισθησίας_, _APS_, _Επικοινωνία_ και _Γενικά_. Κάθε γραμμή δείχνει το όνομα της κατηγορίας και το **ενεργό τώρα** πρόσθετο (π.χ. _APS → OpenAPS SMB_). Πατήστε μια γραμμή για να ανοίξετε μια κατηγορία.
+Τα πρόσθετα είναι ομαδοποιημένα σε **κατηγορίες** — για παράδειγμα _Εξομάλυνση_, _Βαθμονόμηση_, _Ανίχνευση ευαισθησίας_, _APS_, _Επικοινωνία_ και _Γενικά_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![Η οθόνη Διαμόρφωση με τη λίστα των κατηγοριών πρόσθετων](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@
 
 Η οθόνη κάθε πρόσθετου ανοίγει με έναν από τους εξής τρόπους (οι καρτέλες και το κουτάκι με το μάτι του **AAPS** v3 δεν υπάρχουν πια, δείτε [Τι άλλαξε στο AAPS v4](#v4-changes)):
 
-- **Διαμόρφωση** → η κατηγορία του πρόσθετου → **Άνοιγμα πρόσθετου**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - το φύλλο **Διαχείριση** της κάτω γραμμής πλοήγησης, για τις οθόνες που χρησιμοποιείτε πιο συχνά (Προφίλ, Ρυθμίσεις ινσουλίνης, Αντλία, Αυτοματισμός, Τρόφιμα...),
 - ένα κουμπί [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) που προσθέτετε μόνοι σας,
 - τη **γραμμή αναζήτησης** στην κύρια οθόνη.

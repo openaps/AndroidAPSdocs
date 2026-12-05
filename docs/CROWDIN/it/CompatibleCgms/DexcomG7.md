@@ -117,7 +117,8 @@ Le letture delle app Dexcom G7, ONE+ e Stelo sono una [origine dati di glicemia 
 
 Rispetto agli altri metodi di questa pagina, il Lettore Notifiche ha dei limiti:
 
-- **Nessuna freccia di tendenza** e **nessun backfill**: le letture mancate mentre il telefono era spento o fuori portata vanno perse.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Ogni lettura riceve l'ora in cui è comparsa la notifica, non l'ora esatta della lettura del sensore.
 - Vengono letti solo i valori tra 40 e 405 mg/dL (tra 2,2 e 22,5 mmol/L). "LOW" e "HIGH" non vengono letti.
 - Stelo dà una lettura ogni 15 minuti.

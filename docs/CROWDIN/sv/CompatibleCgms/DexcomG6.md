@@ -65,7 +65,8 @@ Värden från apparna för Dexcom G6 och ONE är en [pålitlig BG-källa](#Getti
 
 Jämfört med BYODA eller xDrip har Läsare för aviseringar begränsningar:
 
-- **Ingen trendpil** och **ingen ifyllning av saknade data (backfill)**: värden som missas när telefonen var avstängd eller utom räckvidd går förlorade.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Varje värde får tiden då aviseringen visades, inte den exakta tiden för sensorns mätning.
 - Bara värden mellan 40 och 405 mg/dl (2,2 och 22,5 mmol/l) läses. "LOW" och "HIGH" läses inte.
 

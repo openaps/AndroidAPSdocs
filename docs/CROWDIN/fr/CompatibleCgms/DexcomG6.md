@@ -65,7 +65,8 @@ Les valeurs des applications Dexcom G6 et ONE sont une [source de glycémie fiab
 
 Par rapport à BYODA ou xDrip, le Lecteur de notifications a des limites :
 
-- **Pas de flèche de tendance** et **pas de complément des données manquantes (backfill)** : les valeurs manquées pendant que le téléphone était éteint ou hors de portée sont perdues.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Chaque valeur reçoit l'heure d'apparition de la notification, et non l'heure exacte de la mesure du capteur.
 - Seules les valeurs entre 40 et 405 mg/dl (2,2 et 22,5 mmol/l) sont lues. « LOW » et « HIGH » ne sont pas lus.
 

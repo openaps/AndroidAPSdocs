@@ -14,7 +14,12 @@
 
 ![왼쪽 위 메뉴와 구성 항목](../images/v4/Configuration/configuration_menu.png)
 
-플러그인은 **분류**별로 묶여 있습니다. 예: _평활화_, _보정_, _민감도 감지_, _APS_, _통신_, _일반_. 각 행에는 범주 이름과 **현재 활성화된** 플러그인이 표시됩니다(예: _APS → OpenAPS SMB_). 행을 누르면 범주가 열립니다.
+플러그인은 **분류**별로 묶여 있습니다. 예: _평활화_, _보정_, _민감도 감지_, _APS_, _통신_, _일반_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+
+- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+
+The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
 
 ![플러그인 분류 목록이 있는 구성 화면](../images/v4/Configuration/configuration_plugins.png)
 
@@ -45,7 +50,7 @@
 
 각 플러그인 화면은 다음 방법 중 하나로 엽니다(**AAPS** v3의 탭과 눈 모양 체크박스는 없어졌습니다. [AAPS v4의 변경 사항](#v4-changes) 참조):
 
-- **구성** → 플러그인의 분류 → **플러그인 열기**,
+- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
 - 자주 사용하는 화면(프로파일, 인슐린 설정, 펌프, 자동화, 음식 등)은 하단 내비게이션의 **관리** 시트,
 - 직접 추가하는 [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) 버튼,
 - 메인 화면의 **검색 창**.

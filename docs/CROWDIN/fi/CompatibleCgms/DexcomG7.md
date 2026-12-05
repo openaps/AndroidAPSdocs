@@ -117,7 +117,8 @@ Dexcom G7-, ONE+- ja Stelo-sovellusten lukemat ovat [luotettu verensokeritietoje
 
 Muihin tällä sivulla kuvattuihin tapoihin verrattuna Ilmoitusten lukijalla on rajoituksia:
 
-- **Ei trendinuolta** eikä **puuttuvien lukemien täydennystä (backfill)**: lukemat, jotka jäivät saamatta puhelimen ollessa pois päältä tai kantaman ulkopuolella, menetetään.
+- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
+- **No backfill**: readings missed while the phone was off or out of range are lost.
 - Jokainen lukema saa ajan, jolloin ilmoitus ilmestyi, eikä sensorilukeman tarkkaa aikaa.
 - Vain arvot välillä 40–405 mg/dL (2,2–22,5 mmol/L) luetaan. ”LOW”- ja ”HIGH”-arvoja ei lueta.
 - Stelo antaa lukeman 15 minuutin välein.

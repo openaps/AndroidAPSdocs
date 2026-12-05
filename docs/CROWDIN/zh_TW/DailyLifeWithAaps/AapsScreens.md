@@ -19,6 +19,16 @@
 * **搜尋列**可搜尋設定、對話方塊及說明文件，只要開始輸入即可（請參閱[全域搜尋](../DailyLifeWithAaps/GlobalSearch.md)）。
 * 點選右側的**設定**（齒輪）圖示，即可開啟所有[設定](../SettingUpAaps/Preferences.md)。
 
+On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+
+* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
+* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
+* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+
+On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+
+In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+
 (aaps-screens-profile--target)=
 
 ### 區塊 B－狀態區
@@ -26,6 +36,10 @@
 #### 目前血糖值
 
 左側的大圓圈會顯示 CGM 最近一次的血糖讀取值，以及與前一次讀取值的差異（變化量）和讀取值的時間。
+
+When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+
+The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
 
 血糖值的顏色反映了對定義的[範圍](#Preferences-range-for-visualization)的狀態。
 
@@ -49,6 +63,8 @@
 4. 紅色圓圈內有叉號＝循環已停用（持續無法運作）
 5. 紅色暫停圖示＝循環已暫停（暫時停止，但仍會注射基礎胰島素）；圖示旁會顯示剩餘時間
 6. 灰色圓圈內有插頭＝幫浦已中斷連線（暫時完全不注射胰島素）；圖示旁會顯示剩餘時間
+
+When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
 
 點選圖示即可開啟循環對話方塊。對話方塊的內容會依目前狀態而有所不同：
 
@@ -169,7 +185,7 @@
 ![目前有設定檔切換正在執行的設定檔](../images/main/main_profile_switch.png)
 
 1. 平時顯示已啟用的標準設定檔。
-2. 設定檔切換：指定百分比為 90%，剩餘時間為 9 分鐘。臨時設定檔切換執行期間，設定檔名稱會變成黃色。
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
 3. 設定檔切換：時間偏移 1 小時，剩餘時間為 9 分鐘。
 
 #### 目標
@@ -181,7 +197,7 @@
 短按目標值即可開啟**[臨時目標](../DailyLifeWithAaps/TempTargets.md)**畫面。
 
 1. 一般顯示：設定檔中定義的目標範圍。
-2. 設定臨時目標後，目標值會變成黃色或橘色，並顯示所用預設值的圖示；括號內則會顯示剩餘分鐘數。
+2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -207,14 +223,14 @@
     * 如果最近有減少的基礎率，IOB 可能為負值。
     * 按下此標籤即可查看注射胰島素與基礎胰島素的細分數值（圖片中的第一個對話方塊；此處顯示基礎胰島素減少一段時間後的負 IOB）。
 2. **穀物**：[體內碳水化合物（COB）](../DailyLifeWithAaps/CobCalculation.md)－先前用餐後尚未吸收的碳水化合物
-3. 右側的青綠色按鈕會顯示**目前的基礎胰島素輸注狀態**：執行設定檔的基礎率時會顯示平直線條；啟用臨時基礎率時，圖示則會改變
+3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
 4. **百分比列**會顯示目前的敏感度（[自動敏感度調整](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)）。當循環調整 ISF 時，這一列也會顯示設定檔的 ISF、箭頭，以及循環目前使用的 ISF，例如「80% 2.0 ↗ 2.5」。按下按鈕即可查看自動敏感度調整的數值和有效 ISF（圖片中的第二個對話方塊）。如果循環使用的數值與最近一次自動敏感度調整結果不同（例如臨時目標改變了你的敏感度），對話方塊也會顯示該數值，標示為**演算法中的自動敏感度調整**。關閉自動敏感度調整時，循環會沿用設定檔的 ISF，且不會顯示有效 ISF。
 
 按下 IOB 標籤後開啟的 IOB 對話方塊：
 
 ![顯示注射 IOB 和基礎胰島素 IOB 的 IOB 對話方塊](../images/main/main_chip_iob.png)
 
-按下青綠色按鈕，即可查看目前執行中的臨時基礎率、開始時間，以及已執行多久：
+Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![臨時基礎率對話方塊](../images/main/main_chip_temp_basal.png)
 
@@ -231,6 +247,8 @@
 碳水化合物的通知會比注射計算機的通知更為精準。你可能會看到碳水化合物建議，但注射計算機卻沒有顯示缺少碳水化合物。
 
 如果有需要，碳水化合物需求通知可以推送到 Nightscout，屆時會顯示並廣播公告。
+
+(aaps-screens-status-lights)=
 
 ### 區段 C - 狀態列
 
@@ -275,18 +293,24 @@
 
 在圖表上使用捲動和捏合縮放手勢，即可變更顯示的時間範圍。
 
-綠色區域反應你的目標範圍。
+The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
 
 此資訊也會顯示在此圖表上：
 
+* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
 * 手動注射：藍色三角形，位於血糖曲線上方並向下指向該時間點的讀取值，旁邊標示胰島素量
 * 碳水化合物紀錄：橘色三角形，位於血糖曲線下方並向上指向該時間點的讀取值，旁邊標示碳水化合物量。若餐點和注射一併輸入，會顯示為一個標記，並由讀取值分隔。
 * 三角形分為小、中、大三種尺寸，依照當天輸入量相較於最大值的大小顯示。如果該時間沒有血糖讀取值（感測器資料中斷），三角形會顯示在圖表底部。
-* 血糖檢查和校正：依照實際測量值繪製，方便你與感測器曲線比較
-* 目標（依設定檔定義，或被臨時目標調整）：綠色線
+* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
+* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
+* Target as defined in the profile or modified by temporary target: soft grey band
 * 設定檔切換：以星形圖示顯示在圖表頂端
-* 循環狀態：當[執行模式](#AapsScreens-loop-status)不是閉環時，圖表頂端會顯示色帶：藍色 = 開環、紫色 = LGS、紅色 = 循環停用、黃色 = 循環暫停、灰色 = 幫浦中斷連線、橘色 = 超級注射（截圖中依序為紫色、黃色）。這些狀態變更的紀錄列在[執行模式](#AapsScreens-running-mode)中。
-* [微量注射](#Open-APS-features-super-micro-bolus-smb)不會顯示在血糖圖表上（否則每隔幾分鐘就會出現一個），而是顯示在[IOB 圖表](#aaps-screens-iob)中。
+
+A thin strip above the BG graph shows:
+
+* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled or suspended, grey = pump disconnected, orange = superbolus. 這些狀態變更的紀錄列在[執行模式](#AapsScreens-running-mode)中。
+* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
+* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
 
 點按圖表中的**血糖檢查**，即可查看讀取值和你輸入的備註。
 
@@ -384,13 +408,15 @@ AAPS 不會只根據目前的血糖值決定胰島素劑量；每次循環（約
 
 *如需完整了解這些預測及其後續劑量決策的計算方式，請參閱 [OpenAPS 的 determine-basal 說明文件](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/Understand-determine-basal.html)。*
 
+(aaps-screens-basals)=
+
 #### 基礎率
 
-一條**實心藍色**線顯示你的幫浦基礎胰島素輸送，並反應實際的輸送時間。
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
 
-一條**虛線藍色**線顯示如果沒有暫時的基礎率調整（TBR），基礎率會是什麼。
+一條**實心藍色**線顯示你的幫浦基礎胰島素輸送，並反應實際的輸送時間。 The area under it is lightly filled.
 
-當提供標準基礎率時，曲線下方的區域以深藍色顯示。當基礎率臨時調整（增加或減少）時，曲線下方的區域會以淺藍色顯示。
+The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
 
 #### 活動
 
@@ -411,6 +437,8 @@ AAPS 不會只根據目前的血糖值決定胰島素劑量；每次循環（約
 ![其他圖表設置](../images/main/main_additional_graph_settings.png)
 
 選取要在圖表中顯示的資料項目；按一下**移除**按鈕即可刪除圖表。
+
+A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
 
 如要再新增一張圖表，請按一下最後一張圖表下方的**新增圖表**，再以相同方式選取要顯示的資料項目：
 
@@ -438,7 +466,7 @@ AAPS 不會只根據目前的血糖值決定胰島素劑量；每次循環（約
 
 如果在DIA期間沒有任何[SMB](#Open-APS-features-super-micro-bolus-smb)、沒有額外注射並且沒有臨時基礎率(TBR)的情況下，這個值會為零。
 
-SMB 會以藍色三角形顯示在此圖表上，並依照與當天最大 SMB 相比的劑量，分為三種大小。
+SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
 
 如果沒有剩餘的劑量，且長時間處於零或低臨時基礎速率，則體內胰島素活性（IOB）可能會變為負值
 
