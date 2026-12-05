@@ -587,9 +587,7 @@ A **notification bubble** may appear above the bottom bar, on the right. It coll
 
 Tap the bubble to open the **Notification** panel. Each message shows the time it was raised. Press **Dismiss** below a message to remove it; some messages have another button instead, to take you to the setting that needs your attention.
 
-![Notification panel with one message and its Dismiss button](../images/main/notification_panel.png)
-
-![Notification panel](../images/main/main_notification_panel.png)
+![Notification panel with one message and its Dismiss button](../images/main/main_notification_panel.png)
 
 (bolus-wizard)=
 (aaps-screens-bolus-wizard)=
