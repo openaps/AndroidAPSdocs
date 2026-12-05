@@ -308,7 +308,7 @@ The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-ra
 
 A thin strip above the BG graph shows:
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled or suspended, grey = pump disconnected, orange = superbolus. Історія цих змін наведена в розділі [Робочий режим](#AapsScreens-running-mode)
+* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. Історія цих змін наведена в розділі [Робочий режим](#AapsScreens-running-mode)
 * Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
 * Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
 
