@@ -139,6 +139,7 @@ When the duration runs out on its own, the changes are reverted straight away an
 A scene does not have to be started by hand — **Automation** can run it for you. When you add an action to an automation rule (**Manage → Automation**), the action picker has a **Scenes** category:
 
 - **Run scene** — activate a scene when the rule's triggers fire (for example at a set time, when you arrive somewhere, or when glucose crosses a threshold).
+- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
 - **Enable scene** / **Disable scene** — make a scene available (or unavailable) without activating it.
 
 ![The “Scenes” actions in the Automation action picker](../images/v4/Scenes/automation_scene_action.png)

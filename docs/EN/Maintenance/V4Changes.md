@@ -150,7 +150,7 @@ In **AAPS** v4 the change is visible. A closed loop is switched to **Low Glucose
 :class: important
 Find and remove the duplicate readings — see [BG warning sign](#aaps-screens-bg-warning-sign).
 
-Once they are gone, **AAPS** stays in **Low Glucose Suspend**. It does not go back to **Closed Loop** on its own: press and hold the loop icon and select **Closed Loop** again.
+Once they are gone, **AAPS** stays in **Low Glucose Suspend**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
