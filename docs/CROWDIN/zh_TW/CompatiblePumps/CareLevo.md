@@ -76,7 +76,7 @@ CareLevo 驅動程式是 <strong x-id="1">AAPS</strong> 的新功能。首次啟
 
 ### 將胰島素注入貼片
 
-請考量預計佩戴貼片的時間，注入 50 至 300 U 的胰島素。如需填充說明，請點選**胰島素填充指南**。 Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+請考量預計佩戴貼片的時間，注入 50 至 300 U 的胰島素。如需填充說明，請點選**胰島素填充指南**。接著點選 **下一步**，設定您裝入的胰島素量；**AAPS** 會用這個數值顯示剩餘胰島素量。**胰島素指南**會使用約 1 mL 的空氣和 1 mL 的胰島素來準備注射器，與官方應用程式相同。
 
 ### 連線貼片
 
