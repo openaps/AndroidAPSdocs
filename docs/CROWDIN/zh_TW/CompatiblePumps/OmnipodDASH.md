@@ -511,7 +511,7 @@ DASH 幫浦畫面會以下列方式顯示胰島素量：
 
 附加說明：
   * **SMS** - 在簡訊回覆中傳回數值；若超過 50 單位，則傳回 50+U。
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout**：超過 50 單位時，會以 *50+ U* 標籤上傳 50 單位；Nightscout 會顯示 *50+ U*。只讀取數字的應用程式會顯示 50。
 
 (omnipod-dash-troubleshooting)=
 
