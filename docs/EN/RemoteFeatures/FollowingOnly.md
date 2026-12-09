@@ -67,7 +67,7 @@ Pros (as reported by users):
 
 * Smart snooze so doesn't alert if levels are moving in right direction
 
-* There is a Care tab which appears to enable you to set a new temp target for a certain duration, delete the temp target or enter carbs.
+* There is a Care tab which appears to enable you to set a new temp target for a certain duration, delete the temp target or enter carbs. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 Cons (as reported by users) 
 

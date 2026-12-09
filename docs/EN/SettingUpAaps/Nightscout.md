@@ -5,7 +5,7 @@
 
 Nightscout is the reporting and monitoring server of **AAPS**: **AAPS** uploads your data to it, and you or your caregivers look at it on the Nightscout website or in follower apps. It holds your medical data, profiles and treatments, so it is worth thinking about securing your Nightscout website.
 
-In **AAPS** 4, remote control does not go through the Nightscout website. While client control is on ([hardened mode](#client-master-control-hardened-mode)), treatments or targets typed directly into Nightscout are **not applied** by **AAPS**. Remote commands come from a paired **AAPSClient** instead — see [Master ↔ Client control](#client-master-control).
+In **AAPS** 4, remote control does not go through the Nightscout website. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Remote commands come from a paired **AAPSClient** instead — see [Master ↔ Client control](#client-master-control).
 
 Exercise maximum caution if using Nightscout as your AAPS BG data source.
 
@@ -18,28 +18,12 @@ Nightscout `API_SECRET` is your site main password: don't share it publicly.
 (Nightscout-aaps-settings)=
 ### AAPS settings
 
-Accepting data from Nightscout (profile changes, treatments, ...) is optional and turned off by default. The switches described below are hidden while client control is on (hardened mode) and in [simple mode](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Access the **Synchronization** settings of the NSClientV3 plugin with either
-  1) **Settings** (gear icon on the main screen) -> **NSClientV3** -> **Synchronization**, or
-  2) **Configuration** (☰ menu) -> **Communication** -> "**Settings**" under NSClientV3.
-* Enable "Upload data to NS".
-* "Upload BG data to NS" is in the settings of your BG source (**Configuration → BG Source → Settings**). Enable it, unless your AAPS BG data source is Nightscout: in that case **do not** enable it.
-* Do not enable "Receive CGM data from NS" unless Nightscout is your BG data source.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Do not sync from Nightscout
-
-Keeping all the "Receive … from NS" options disabled makes sure no Nightscout change will be used by AAPS:
-
-![Nightscout upload only](../images/preferences/settings_nsclient_sync.png)
-
-#### Accept changes from Nightscout
-
-Enabling these options allows you to change AAPS settings through Nightscout, like profiles modifications and switch, temporary targets and adding carbs that will be taken into account by AAPS. They are only shown when client control and simple mode are off.  
-Note that insulin treatments will only be used for calculations like "Do not bolus, record only".
-
-![Nightscout receive options enabled](../images/NSsafety3.png)
-
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 
 ### Further security settings
