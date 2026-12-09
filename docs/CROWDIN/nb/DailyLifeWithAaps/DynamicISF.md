@@ -121,7 +121,7 @@ Det betyr at når du bruker **DynISF**, kan du bruke **profilprosent** til å fi
 
 ### DynamiskISF justerer sensitivitet
 
-Denne innstillingen (*«Juster sensitivitetsberegninger ved bruk av DynamiskISF»*) erstatter Autosens, og bruker **TDD** for de siste 24 timene / **TDD** for 7 dager som grunnlag for å øke og senke basaldosen, på samme måte som vanlig Autosens gjør. Denne beregnede verdien brukes også til å justere målet, hvis valgene for å justere mål etter sensitivitet er aktivert. I motsetning til Autosens justerer ikke dette valget **ISF**-verdiene. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Denne innstillingen (*«Juster sensitivitetsberegninger ved bruk av DynamiskISF»*) erstatter Autosens, og bruker **TDD** for de siste 24 timene / **TDD** for 7 dager som grunnlag for å øke og senke basaldosen, på samme måte som vanlig Autosens gjør. Denne beregnede verdien brukes også til å justere målet, hvis valgene for å justere mål etter sensitivitet er aktivert. I motsetning til Autosens justerer ikke dette valget **ISF**-verdiene. Hvis det ikke ble gitt noe insulin de siste 24 timene (for eksempel fordi pumpen var av eller hadde en midlertidig basal på null en hel dag), er **TDD** 0: da gjøres ingen justering, og loopen fortsetter å kjøre.
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Ting å tenke på når du aktiverer Dynamisk ISF
