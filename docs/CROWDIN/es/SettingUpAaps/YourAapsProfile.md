@@ -329,13 +329,7 @@ Como son un ajuste central de tu sistema de lazo, tus **Perfiles** son muy impor
 
 ### Editar perfiles desde Nightscout
 
-Si está activado, **AAPS** puede recibir los cambios de **Perfil** hechos directamente en Nightscout. El ajuste se llama «**Recibir perfiles almacenados desde NS**» y forma parte de las opciones de **Aceptación de datos de Nightscout** (aceptar datos de Nightscout está desactivado por defecto; mira el [paso Control de clientes del Asistente de configuración](../SettingUpAaps/SetupWizard.md)). Puedes encontrarlo rápido con la **barra de búsqueda** de la pantalla principal. Mientras el control de clientes está activado, el ajuste está oculto y **AAPS** no acepta cambios de perfil desde Nightscout ([Modo reforzado](#client-master-control-hardened-mode)). En su lugar, edita el perfil en un cliente emparejado, o cárgalo una vez con **Sincronización completa**.
-
-Esto puede ser útil antes de hacer cambios grandes en un **Perfil** más completo. Se pueden introducir más fácilmente desde la interfaz web, _p. ej._ para copiar a mano datos de una hoja de cálculo.
-
-Pero para hacerlo es importante duplicar todo el **registro de la base de datos**, que contiene varios perfiles, en el editor de Nightscout (flecha azul en la captura de pantalla de abajo). Los nuevos registros de la base de datos llevan entonces la fecha actual. Después de guardar, el **Perfil** cambiado o nuevo se puede activar en **AAPS** con un [cambio de perfil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) normal.
-
-![Duplicar registros de la base de datos](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Comparar dos perfiles
