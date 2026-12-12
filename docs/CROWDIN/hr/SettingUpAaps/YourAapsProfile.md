@@ -329,13 +329,7 @@ Budući da su osnovna postavka vašeg sustava petlje, vaši su **Profili** vrlo 
 
 ### Uređivanje profila iz Nightscouta
 
-Ako je omogućeno, promjene **Profila** napravljene izravno u Nightscoutu mogu se primiti u **AAPS-u**. Postavka se zove „**Primaj spremište profila iz NS-a**“ i dio je opcija **Prihvaćanje podataka iz Nightscouta** (prihvaćanje podataka iz Nightscouta prema zadanim je postavkama isključeno, pogledajte [korak Upravljanje s klijenta u čarobnjaku za postavljanje](../SettingUpAaps/SetupWizard.md)); brzo je možete pronaći pomoću **trake za pretraživanje** na glavnom zaslonu. Dok je upravljanje s klijenta uključeno, ta je postavka skrivena i **AAPS** ne prima promjene profila iz Nightscouta ([zaštićeni način rada](#client-master-control-hardened-mode)); umjesto toga uredite profil na uparenom klijentu ili ga jednom učitajte pomoću **Potpuna sinkronizacija**.
-
-To može biti korisno kada namjeravate napraviti velike promjene opsežnijeg **Profila**. Lakše ih je unijeti putem web sučelja, _npr._ za ručno kopiranje podataka iz tablice.
-
-Za to je, međutim, važno u uređivaču Nightscouta klonirati cijeli **zapis u bazi podataka** koji se sastoji od nekoliko profila (plava strelica na snimci zaslona ispod). Novi zapisi u bazi podataka tada nose trenutni datum. Nakon spremanja promijenjeni/novi **Profil** može se aktivirati u **AAPS-u** uobičajenom [zamjenom profila](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Kloniranje zapisa u bazi podataka](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Usporedba dvaju profila
