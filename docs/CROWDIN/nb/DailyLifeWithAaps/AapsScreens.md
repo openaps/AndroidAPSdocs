@@ -148,7 +148,7 @@ Du må bekrefte etter hvert valg.
 Du må finne ut hvorfor du får dupliserte BS-verdier:
 
 * Er Dexcom bridge aktivert på Nightscout-siden din? Deaktiver bridge ved å gå til administrasjonspanelet for Nightscout-instansen din, redigere variabelen «enable» og fjerne delen «bridge» der. (For Heroku [finner du detaljer her](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Laster flere kilder opp BS-verdiene dine til Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* Laster flere kilder opp BS-verdiene dine til Nightscout? **AAPS** laster alltid opp BS-verdiene dine, så ikke aktiver opplastingen i xDrip eller i andre apper.
 * Har du følgere som mottar BS-verdiene dine, men som også laster dem opp igjen til Nightscout-siden din?
 
 For å fjerne varselet med en gang og få loopen til å korrigere igjen, slett de dupliserte oppføringene fra BS-kildeskjermen: trykk på snarveien i linjen nederst. Den dupliserte målingen er uthevet i rødt. Trykk og hold på en måling for å begynne å velge, kryss av duplikatene og trykk på søppelbøtte-ikonet øverst til høyre.
