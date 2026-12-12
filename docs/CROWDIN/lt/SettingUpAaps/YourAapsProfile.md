@@ -329,13 +329,7 @@ Kadangi **profiliai** yra pagrindinis jūsų ciklo sistemos nustatymas, jie laba
 
 ### Profilių redagavimas Nightscout
 
-Jei įjungta, **profilio** pakeitimus, padarytus tiesiogiai Nightscout, **AAPS** gali gauti. Nustatymas vadinasi „**Gauti profilius iš NS**“ ir yra **Nightscout duomenų priėmimas** parinkčių dalis (duomenų priėmimas iš Nightscout pagal numatymą išjungtas, žr. [Sąrankos vedlio žingsnį Kliento valdymas](../SettingUpAaps/SetupWizard.md)); jį greitai rasite pagrindinio ekrano **paieškos juostoje**. Kai įjungtas kliento valdymas, šis nustatymas paslėptas, ir **AAPS** nepriima jokių profilio pakeitimų iš Nightscout ([sustiprintos apsaugos režimas](#client-master-control-hardened-mode)). Vietoj to redaguokite profilį susietame kliente arba įkelkite jį vieną kartą su **Pilna sinchronizacija**.
-
-Tai gali būti naudinga, kai ketinate daryti didelius pakeitimus sudėtingesniame **profilyje**. Juos lengviau įvesti per žiniatinklio sąsają, _pvz._ rankiniu būdu nukopijuojant duomenis iš skaičiuoklės.
-
-Tačiau tam svarbu Nightscout redaktoriuje klonuoti visą **duomenų bazės įrašą**, kurį sudaro keli profiliai (mėlyna rodyklė ekrano kopijoje žemiau). Tada naujiems duomenų bazės įrašams priskiriama dabartinė data. Išsaugojus pakeistą / naują **profilį** galima aktyvuoti **AAPS** įprastu [profilio keitimu](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Duomenų bazės įrašų klonavimas](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Dviejų profilių palyginimas
