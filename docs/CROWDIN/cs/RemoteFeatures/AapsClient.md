@@ -75,11 +75,11 @@ Při prvním spuštění **AAPSClient** projde stejným **Průvodcem nastavením
 
 1. **Vítejte**, **licenční smlouva**, **oprávnění** a **hlavní heslo** – stejné jako v hlavní aplikaci, viz [Průvodce nastavením AAPS](../SettingUpAaps/SetupWizard.md).
 2. Klient se **neptá** na **jednotky** ani na **dolní/horní značku**: převezme je z hlavního telefonu, jakmile se připojí k Nightscoutu. Později je uvidíte v **Nastavení**, kde malá **ikona telefonu** ukazuje, že jsou [synchronizované s hlavním telefonem](#client-master-config-prefs). Upravit je lze jen tehdy, když je hlavní zařízení dostupné.
-3. **Nastavit z hlavního zařízení** – na hlavním zařízení otevřete **Spravovat → Autorizovaní klienti**, přidejte tento telefon pomocí **QR kódu** a zde klepněte na **Naskenujte QR kód**. Jedno naskenování nastaví Nightscout s vlastním tokenem tohoto telefonu a pokud jde o kód pro párování, telefon také spáruje. Telefon také převezme jméno, pod kterým byl přidán na hlavním zařízení, jako název své instance (písmena s diakritikou se změní na písmena bez diakritiky, „Miloš“ se změní na „Milos“). **Po naskenování je nastavení hotové**: průvodce se zavře, protože další kroky by jen ukazovaly, co kód nastavil. Bez QR kódu tento krok přeskočte. (Na počítači ne: nemá fotoaparát, viz [Jak aplikaci získat](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Jedno naskenování nastaví Nightscout s vlastním tokenem tohoto telefonu a pokud jde o kód pro párování, telefon také spáruje. Telefon také převezme jméno, pod kterým byl přidán na hlavním zařízení, jako název své instance (písmena s diakritikou se změní na písmena bez diakritiky, „Miloš“ se změní na „Milos“). **Po naskenování je nastavení hotové**: průvodce se zavře, protože další kroky by jen ukazovaly, co kód nastavil. Bez QR kódu tento krok přeskočte. (Na počítači ne: nemá fotoaparát, viz [Jak aplikaci získat](#aapsclient-platforms).)
 
    ![Krok Nastavit z hlavního zařízení s tlačítkem Naskenujte QR kód](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Komunikace** – seznam pluginů nabízí jen to, co sledující potřebuje (NSClientV3, xDrip+, Wear, Externí aplikace, Garmin). Pokud jste nenaskenovali QR kód, povolte **NSClientV3** a zadejte **stejnou URL Nightscoutu** jako na hlavním telefonu a přístupový token, se zapnutými **websockety** – přesně jak je popsáno v části [Synchronizace](#RemoteControl_aapsclient). Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, na obou telefonech.
+4. **Komunikace** – seznam pluginů nabízí jen to, co sledující potřebuje (NSClientV3, xDrip+, Wear, Externí aplikace, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Krok Komunikace na klientovi](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Při prvním spuštění **AAPSClient** projde stejným **Průvodcem nastavením
 
 ## Párování s hlavním zařízením
 
-Na **hlavním zařízení** otevřete **Spravovat → Autorizovaní klienti** a přidejte klienta. Spárovat lze dvěma způsoby:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Spárovat lze dvěma způsoby:
 
 - **Pomocí QR kódu** (nejrychlejší, pokud má telefon fotoaparát): naskenujte kód v kroku průvodce „**Nastavit z hlavního zařízení**“ nebo v **Spravovat → Párovat s hlavním zařízením → Naskenovat QR kód** a potvrďte tlačítkem „**Použít**“. Nastaví i Nightscout.
 - **Pomocí PIN**: na **klientovi** otevřete výše uvedený krok průvodce (nebo **Spravovat → Párovat s hlavním zařízením**), zadejte jednorázový PIN zobrazený na hlavním zařízení a stiskněte „**Spárovat**“. Klient pak ukáže, komu bude důvěřovat – potvrďte tlačítkem „**Spárovat**“:
 
 ![Potvrzení na klientovi před dokončením párování](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Pokud párujete z průvodce, úspěšné spárování dokončí nastavení a otevře hlavní obrazovku. Na hlavním zařízení se klient zobrazí jako **Aktivní** v seznamu [Autorizovaní klienti](#client_master_master_setup). Poté **Spravovat → Párovat s hlavním zařízením** zobrazí „*Již spárováno*“, roli telefonu a to, zda je zapnutý zabezpečený režim:
+Pokud párujete z průvodce, úspěšné spárování dokončí nastavení a otevře hlavní obrazovku. Na hlavním zařízení se klient zobrazí jako **Aktivní** v seznamu [Autorizovaní klienti](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Spravovat → Párovat s hlavním zařízením na spárovaném klientovi: Již spárováno, Role: Pečovatel, Zabezpečený režim zapnutý](../images/v4/ClientMaster/pair_with_master_client.png) Celý postup párování, podrobnosti o zabezpečení a řešení problémů najdete na stránce [Ovládání master ↔ klient](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Celý postup párování, podrobnosti o zabezpečení a řešení problémů najdete na stránce [Ovládání master ↔ klient](#client_master_client_setup).
 
 Po spárování dostane klient od hlavního zařízení vlastní token pro Nightscout (pokud má hlavní zařízení token správce), jen s právy, která klient potřebuje, a přestane používat token, který jste případně zadali. **AAPSClient** nikdy sám nezapisuje do Nightscoutu ošetření ani glykémie: vše, co udělá, posílá hlavnímu zařízení, které to zapíše. Viz [Vlastní Nightscout token klienta](#client-master-control-own-token).
 
