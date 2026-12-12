@@ -1,5 +1,5 @@
-(client-master-control)=
-# Controlul dispozitiv principal ↔ client (control de la distanță semnat)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 From **AAPS** version 4, a follower phone running **AAPSClient** can do much more than *announce* treatments through Nightscout: once it has been **paired** with the main phone, it can send **signed commands** that the main phone (the **master**) checks, confirms and executes — including delivering an **insulin bolus** on the master's pump.
 
@@ -41,7 +41,7 @@ Ce înseamnă acest lucru pentru dumneavoastră:
 - **A role for each client**: you decide what each client may do, from *Read-only* to *Admin* — see [Client roles](#client-master-control-roles).
 - **Insulin bolus from a client**: the master delivers it on its pump, and the client shows the delivery progress.
 - **The master decides**: it caps every action against its own constraints and writes the confirmation shown on the client.
-- **Only paired clients change therapy**: while client control is on, the master no longer takes treatments or changes typed directly into Nightscout — see [Hardened mode](#client-master-control-hardened-mode).
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **Each client gets its own Nightscout token** with only the rights a client needs — see [The client's own Nightscout token](#client-master-control-own-token).
 - **Master offline**: actions are blocked with a clear message.
 - **Revoking a client** takes one tap (per client), or use the master's switch to stop all clients.
@@ -57,7 +57,7 @@ Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **te
 - **Dispozitivul principal** rulează versiunea normală `full` a **AAPS** și este conectat la pompa dumneavoastră.
 - The **master** uses **NSClientV3** with your Nightscout and is showing *connected*. Give it an **admin token** of your Nightscout: with it the master can make a token of its own for each client and show it to the client as a QR code.
 - The **client** runs **[AAPSClient](AapsClient.md)** (or **AAPSClient2** / **AAPSClient3** for further patients — see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). Trebuie să folosească **același** Nightscout. If you set it up with the master's QR code, the client gets its Nightscout address and token from the master; otherwise set up **NSClientV3** on it yourself first.
-- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. O comandă este validă doar câteva secunde: fără websockets, eșuează în loc să ajungă cu întârziere. While client control is on, **AAPS** keeps websockets on, on the master and on paired clients. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
+- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. O comandă este validă doar câteva secunde: fără websockets, eșuează în loc să ajungă cu întârziere. A client always uses a websocket. The master uses one while **Allow client control** is on. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
 ```
 
 Asocierea și sincronizarea sunt două lucruri diferite:
@@ -74,7 +74,7 @@ Asocierea și sincronizarea sunt două lucruri diferite:
 
 Pe dispozitivul principal, deschideți ecranul **Gestionați** și alegeți **Clienți autorizați**.
 
-Turn on **Allow client control** (it is **off** by default). This is the master kill-switch: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. Activarea lui pornește și [Modul securizat](#client-master-control-hardened-mode), afișat ca „*Mod securizat activ*”, cu un **(i)** care îl explică. In [Simple Mode](#preferences-simple-mode) client control is always on, so the switch is not shown.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). This is the master kill-switch: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![Authorized clients screen on the master](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Puteți scana codul QR al dispozitivului principal în două locuri:
 
 Prima dată, **AAPSClient** cere permisiunea pentru **cameră**. If you refuse it, the screen says that the camera is needed, and you can allow it with **Try again** or pair with the PIN instead.
 
-Îndreptați camera spre cod. The client shows what the code does — the Nightscout address and, for a code that pairs, the master it pairs with — and asks "**Use this code?**". Tap **Use**: the client turns on **NSClientV3**, replaces its Nightscout address and token with the ones from the code and turns on websockets. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
+Îndreptați camera spre cod. The client shows what the code does — the Nightscout address and, for a code that pairs, the master it pairs with — and asks "**Use this code?**". Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
 
 ![The client's Set up from the master wizard step](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@ The **(i)** at the top of the **Authorized clients** screen shows the same expla
 ---
 
 (client-master-control-hardened-mode)=
-## Mod securizat
+## What the master takes from Nightscout
 
-When **Allow client control** is on, the master is in **hardened mode**: it takes changes only from paired clients. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps.
+The master takes changes only from paired clients. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- The settings for accepting data from Nightscout (**NSClientV3 → Synchronization**) are hidden while hardened mode is on; **AAPS** uses them as if they were off.
-- The master still **uploads** all its data to Nightscout, BG included, and keeps **websockets** on.
-- If the master gets its **BG from Nightscout**, it still takes BG from there.
-- Pentru a încărca istoricul pe un dispozitiv principal **nou**, folosiți **Sincronizare completă** în **NSClientV3**: aceasta preia tot ce este în Nightscout, inclusiv profilurile.
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - [SMS commands](SMSCommands.md) are not affected.
 
-A paired client follows the master's hardened mode: it keeps websockets on, and the same Nightscout settings are hidden on it. Un client neasociat își păstrează propriile setări.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-[Simple Mode](#preferences-simple-mode) always turns hardened mode on. To turn it off, leave Simple Mode and turn off **Allow client control** on the master.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Tot ce trimite un client asociat este semnat, verificat și confirmat de dispozitivul principal. Un tratament introdus pe site-ul Nightscout nu este: oricine are drept de scriere în Nightscout-ul dumneavoastră l-ar putea adăuga. În modul securizat, doar comenzile semnate pot schimba ce face dispozitivul principal.
+Tot ce trimite un client asociat este semnat, verificat și confirmat de dispozitivul principal. Un tratament introdus pe site-ul Nightscout nu este: oricine are drept de scriere în Nightscout-ul dumneavoastră l-ar putea adăuga. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@ Because the master is the authority for the stored value, editing a master-contr
 - **Fiecare comandă este semnată** (HMAC). The master rejects anything whose signature does not match a paired client.
 - **Replay is prevented** by a per-client monotonic counter, and every command **expires** after a short time-to-live.
 - **Drepturi minime în Nightscout**: fiecare client are [propriul cod de acces Nightscout](#client-master-control-own-token), care poate doar să citească și să scrie în canalul de control al clientului. Once it has used it, the master takes its commands only with that token. Removing the client deletes it.
-- **Doar modificări semnate**: în [modul securizat](#client-master-control-hardened-mode), dispozitivul principal ignoră modificările de terapie introduse direct în Nightscout.
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **The master signs what it shares**: the settings, the client list and the "master is alive" sign that the master puts in Nightscout for its clients carry the master's signature. A client takes them only when the signature is the master's, so another client's token cannot change them. The client learns the master's key when it pairs, or from the QR code for a phone that only reads Nightscout. Un document refuzat apare în jurnalul NSClient ca „*✕ SETTINGS … refused*”.
 - **You stay in control**: give each client the [role](#client-master-control-roles) it needs, revoke a client with one tap, or disable everything with **Allow client control**.
 ```
@@ -385,7 +385,7 @@ Verificați dacă:
 
 - telefonul principal nu este în repaus și **AAPS** rulează,
 - ambele telefoane sunt conectate în **NSClientV3** la același site Nightscout,
-- **websockets** sunt pornite pe ambele telefoane.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Vedeți [Depanare NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Dispozitivul principal verifică din nou fiecare comandă față de starea sa ac
 
 **Tratamentele introduse pe site-ul Nightscout nu sunt aplicate**
 
-Acest lucru este normal în [modul securizat](#client-master-control-hardened-mode). Introduceți-le în schimb pe un client asociat.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Introduceți-le în schimb pe un client asociat.
 
 ### Coduri de acces și setări Nightscout
 
@@ -422,7 +422,7 @@ Its token was deleted, for example because the client was removed on the master.
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)
