@@ -1,5 +1,5 @@
-(client-master-control)=
-# Controllo Master ↔ Client (controllo remoto firmato)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 Da **AAPS** versione 4, un telefono che segue, con **AAPSClient**, può fare molto più che *annunciare* i trattamenti tramite Nightscout: dopo essere stato **accoppiato** con il telefono principale, può inviare **comandi firmati** che il telefono principale (il **master**) controlla, conferma ed esegue, compresa l'erogazione di un **bolo di insulina** con il micro del master.
 
@@ -41,7 +41,7 @@ Cosa significa per te:
 - **Un ruolo per ogni client**: decidi tu cosa può fare ogni client, da *Sola lettura* ad *Amministratore*. Vedi [Ruoli dei client](#client-master-control-roles).
 - **Bolo di insulina da un client**: il master lo eroga con il suo micro e il client mostra l'avanzamento dell'erogazione.
 - **Decide il master**: limita ogni azione in base ai propri limiti e scrive la conferma mostrata sul client.
-- **Solo i client accoppiati cambiano la terapia**: quando il controllo client è attivo, il master non accetta più trattamenti o modifiche inseriti direttamente in Nightscout. Vedi [Modalità protetta](#client-master-control-hardened-mode).
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **Ogni client ha il suo token Nightscout**, con solo i diritti di cui un client ha bisogno. Vedi [Il token Nightscout del client](#client-master-control-own-token).
 - **Master offline**: le azioni vengono bloccate con un messaggio chiaro.
 - **Revocare un client** richiede un solo tocco (per ogni client), oppure usa l'interruttore del master per fermare tutti i client.
@@ -57,7 +57,7 @@ Azioni che si possono avviare da un client: **bolo**, **carboidrati / CHO estesi
 - Il **master** usa la normale versione `full` di **AAPS** ed è collegato al tuo micro.
 - Il **master** usa **NSClientV3** con il tuo Nightscout e mostra *connesso*. Dagli un **token admin** del tuo Nightscout: così il master può creare un token proprio per ogni client e mostrarlo al client come codice QR.
 - Il **client** usa **[AAPSClient](AapsClient.md)** (o **AAPSClient2** / **AAPSClient3** per altri pazienti, vedi [Informazioni su AAPSClient, AAPSClient2 e AAPSClient3](#remotecontrol-aapsclient-versions)). Deve usare lo **stesso** Nightscout. Se lo configuri con il codice QR del master, il client riceve dal master l'indirizzo di Nightscout e il token. Altrimenti configura prima tu **NSClientV3** sul client.
-- I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni. Un comando è valido solo per pochi secondi: senza websocket non riesce invece di arrivare in ritardo. Quando il controllo client è attivo, **AAPS** tiene attivi i websockets sul master e sui client accoppiati. Il tuo host di Nightscout deve supportare i websocket.
+- I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni. Un comando è valido solo per pochi secondi: senza websocket non riesce invece di arrivare in ritardo. A client always uses a websocket. The master uses one while **Allow client control** is on. Il tuo host di Nightscout deve supportare i websocket.
 ```
 
 Accoppiamento e sincronizzazione sono due cose diverse:
@@ -74,7 +74,7 @@ Accoppiamento e sincronizzazione sono due cose diverse:
 
 Sul master apri la schermata **Gestisci** e scegli **Client autorizzati**.
 
-Attiva **Consenti controllo client** (di default è **disattivato**). È l'interruttore generale del master: se è disattivato, nessun client può inviare comandi, ma i client accoppiati restano salvati, così puoi riattivarlo più tardi. Attivandolo si attiva anche la [Modalità protetta](#client-master-control-hardened-mode), mostrata come "*Modalità protetta attiva*" con una **(i)** che la spiega. Nella [Modalità semplice](#preferences-simple-mode) il controllo client è sempre attivo, quindi l'interruttore non c'è.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). È l'interruttore generale del master: se è disattivato, nessun client può inviare comandi, ma i client accoppiati restano salvati, così puoi riattivarlo più tardi. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![La schermata Client autorizzati sul master](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Puoi scansionare il codice QR del master in due punti:
 
 La prima volta, **AAPSClient** chiede il permesso per la **fotocamera**. Se lo rifiuti, la schermata dice che serve la fotocamera, e puoi consentirla con **Riprova** oppure accoppiarti con il PIN.
 
-Inquadra il codice con la fotocamera. Il client mostra cosa fa il codice (l'indirizzo di Nightscout e, per un codice che accoppia, il master con cui si accoppia) e chiede "**Utilizzare questo codice?**". Tocca **Usa**: il client attiva **NSClientV3**, sostituisce il suo indirizzo e il suo token Nightscout con quelli del codice e attiva i websockets. Un codice che accoppia accoppia anche il telefono, che saluta il master appena si collega a Nightscout.
+Inquadra il codice con la fotocamera. Il client mostra cosa fa il codice (l'indirizzo di Nightscout e, per un codice che accoppia, il master con cui si accoppia) e chiede "**Utilizzare questo codice?**". Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. Un codice che accoppia accoppia anche il telefono, che saluta il master appena si collega a Nightscout.
 
 ![Il passaggio Configura dal master nella procedura guidata del client](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@ La **(i)** in alto nella schermata **Client autorizzati** mostra la stessa spieg
 ---
 
 (client-master-control-hardened-mode)=
-## Modalità protetta
+## What the master takes from Nightscout
 
-Quando **Consenti controllo client** è attivo, il master è in **modalità protetta**: accetta modifiche solo dai client accoppiati. **Non** accetta trattamenti, Target Temporanei, cambi di profilo, cambi della modalità di esecuzione o cancellazioni fatti direttamente in Nightscout, per esempio sul sito di Nightscout o in altre app.
+The master takes changes only from paired clients. **Non** accetta trattamenti, Target Temporanei, cambi di profilo, cambi della modalità di esecuzione o cancellazioni fatti direttamente in Nightscout, per esempio sul sito di Nightscout o in altre app. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- Le impostazioni per accettare i dati da Nightscout (**NSClientV3 → Sincronizzazione**) sono nascoste quando la modalità protetta è attiva; **AAPS** le usa come se fossero disattivate.
-- Il master **carica** comunque tutti i suoi dati su Nightscout, glicemia compresa, e tiene attivi i **websockets**.
-- Se il master prende la **glicemia da Nightscout**, continua a prenderla da lì.
-- Per caricare lo storico su un master **nuovo**, usa **Sincronizzazione completa** in **NSClientV3**: prende tutto quello che c'è in Nightscout, profili compresi.
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - I [comandi SMS](SMSCommands.md) non sono interessati.
 
-Un client accoppiato segue la modalità protetta del master: tiene attivi i websockets e le stesse impostazioni di Nightscout sono nascoste anche su di lui. Un client non accoppiato mantiene le proprie impostazioni.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-La [Modalità semplice](#preferences-simple-mode) attiva sempre la modalità protetta. Per disattivarla, esci dalla Modalità semplice e disattiva **Consenti controllo client** sul master.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Tutto quello che invia un client accoppiato viene firmato, controllato e confermato dal master. Un trattamento scritto sul sito di Nightscout no: chiunque abbia accesso in scrittura al tuo Nightscout potrebbe aggiungerlo. In modalità protetta solo i comandi firmati possono cambiare ciò che fa il master.
+Tutto quello che invia un client accoppiato viene firmato, controllato e confermato dal master. Un trattamento scritto sul sito di Nightscout no: chiunque abbia accesso in scrittura al tuo Nightscout potrebbe aggiungerlo. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@ Poiché il master è l'autorità per il valore salvato, modificare da un client 
 - **Ogni comando è firmato** (HMAC). Il master rifiuta tutto ciò che ha una firma che non corrisponde a un client accoppiato.
 - **I comandi ripetuti vengono bloccati** da un contatore crescente per ogni client, e ogni comando **scade** dopo un breve tempo di validità.
 - **Diritti minimi in Nightscout**: ogni client ha il suo [token Nightscout proprio](#client-master-control-own-token), che può solo leggere e scrivere nel canale del controllo client. Dopo che l'ha usato, il master accetta i suoi comandi solo con quel token. Rimuovere il client lo elimina.
-- **Solo modifiche firmate**: in [modalità protetta](#client-master-control-hardened-mode) il master ignora le modifiche alla terapia scritte direttamente in Nightscout.
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **Il master firma ciò che condivide**: le impostazioni, l'elenco dei client e il segnale "il master è attivo" che il master mette in Nightscout per i suoi client portano la firma del master. Un client li accetta solo se la firma è quella del master, quindi il token di un altro client non può modificarli. Il client impara la chiave del master quando si accoppia, oppure dal codice QR per un telefono che legge soltanto Nightscout. Un documento rifiutato compare nel log di NSClient come "*✕ SETTINGS … refused*".
 - **Il controllo resta a te**: dai a ogni client il [ruolo](#client-master-control-roles) che gli serve, revoca un client con un tocco, oppure disattiva tutto con **Consenti controllo client**.
 ```
@@ -385,7 +385,7 @@ Controlla che:
 
 - il telefono master sia attivo (non in sospensione) e **AAPS** sia in esecuzione,
 - entrambi i telefoni siano collegati in **NSClientV3** allo stesso sito Nightscout,
-- i **websockets** siano attivi su entrambi i telefoni.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 I websockets sono **obbligatori** per il controllo remoto da **AAPSClient**. Se la connessione websocket cade spesso, il controllo remoto non funziona. Vedi [Risoluzione problemi di NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Il master controlla di nuovo ogni comando in base al suo stato attuale: per esem
 
 **I trattamenti inseriti sul sito di Nightscout non vengono applicati**
 
-Questo è normale in [modalità protetta](#client-master-control-hardened-mode). Inseriscili invece su un client accoppiato.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Inseriscili invece su un client accoppiato.
 
 ### Token e impostazioni di Nightscout
 
@@ -422,7 +422,7 @@ Il suo token è stato eliminato, per esempio perché il client è stato rimosso 
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)
