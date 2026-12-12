@@ -1,5 +1,5 @@
-(client-master-control)=
-# Керування «основний телефон ↔ клієнт» (підписане віддалене керування)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 Починаючи з версії 4 **AAPS**, телефон-послідовник з **AAPSClient** може набагато більше, ніж просто *повідомляти* про терапію через Nightscout: після **спарювання** з основним телефоном він може надсилати **підписані команди**, які основний телефон (**master**) перевіряє, підтверджує та виконує, зокрема подає **болюс інсуліну** помпою основного телефону.
 
@@ -41,7 +41,7 @@
 - **Роль для кожного клієнта**: ви вирішуєте, що може робити кожен клієнт, від *Лише читання* до *Адмін* — див. [Ролі клієнтів](#client-master-control-roles).
 - **Болюс інсуліну з клієнта**: основний телефон подає його своєю помпою, а клієнт показує хід подачі.
 - **Рішення ухвалює основний телефон**: він обмежує кожну дію своїми власними обмеженнями і пише текст підтвердження, який показує клієнт.
-- **Терапію змінюють лише спарені клієнти**: поки керування з клієнтів увімкнене, основний телефон більше не приймає терапію чи зміни, введені прямо в Nightscout — див. [Захищений режим](#client-master-control-hardened-mode).
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **Кожен клієнт отримує власний токен Nightscout** лише з тими правами, які потрібні клієнту — див. [Власний токен Nightscout клієнта](#client-master-control-own-token).
 - **Основний телефон не в мережі**: дії блокуються, і ви бачите зрозуміле повідомлення.
 - **Відкликати доступ клієнта** можна одним натисканням (для кожного клієнта окремо), або вимикачем на основному телефоні можна зупинити всіх клієнтів.
@@ -57,7 +57,7 @@
 - На **основному телефоні** працює звичайна збірка `full` **AAPS**, і він підключений до вашої помпи.
 - **Основний телефон** використовує **NSClientV3** з вашим Nightscout і показує *підключено*. Дайте йому **токен адміністратора** вашого Nightscout: з ним основний телефон може створити окремий токен для кожного клієнта і показати його клієнту як QR-код.
 - На **клієнті** працює **[AAPSClient](AapsClient.md)** (або **AAPSClient2** / **AAPSClient3** для інших пацієнтів — див. [Про AAPSClient, AAPSClient2 і AAPSClient3](#remotecontrol-aapsclient-versions)). Він має використовувати **той самий** Nightscout. Якщо ви налаштовуєте клієнт за QR-кодом основного телефону, клієнт отримує адресу Nightscout і токен від основного телефону; інакше спочатку самі налаштуйте на ньому **NSClientV3**.
-- Для віддаленого керування з **AAPSClient** websockets **обов’язкові** на обох телефонах. Команда дійсна лише кілька секунд: без websockets вона не виконується, а не надходить із запізненням. Поки керування з клієнтів увімкнене, **AAPS** тримає websockets увімкненими на основному телефоні та на спарених клієнтах. Ваш хостинг Nightscout має підтримувати websockets.
+- Для віддаленого керування з **AAPSClient** websockets **обов’язкові** на обох телефонах. Команда дійсна лише кілька секунд: без websockets вона не виконується, а не надходить із запізненням. A client always uses a websocket. The master uses one while **Allow client control** is on. Ваш хостинг Nightscout має підтримувати websockets.
 ```
 
 Спарювання і синхронізація — це дві різні речі:
@@ -74,7 +74,7 @@
 
 На основному телефоні відкрийте екран **Керувати** і виберіть **Авторизовані клієнти**.
 
-Увімкніть **Дозволити керування з клієнтів** (типово цей параметр **вимкнено**). Це головний вимикач: коли він вимкнений, жоден клієнт не може надсилати команди, але ваші спарені клієнти зберігаються, тож пізніше ви можете знову його увімкнути. Його ввімкнення також вмикає [Захищений режим](#client-master-control-hardened-mode), що показано як «*Захищений режим увімкнено*» зі значком **(i)**, який його пояснює. У [Простому режимі](#preferences-simple-mode) керування з клієнтів завжди увімкнене, тому вимикач не показується.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). Це головний вимикач: коли він вимкнений, жоден клієнт не може надсилати команди, але ваші спарені клієнти зберігаються, тож пізніше ви можете знову його увімкнути. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![Екран «Авторизовані клієнти» на основному телефоні](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ QR-код основного телефону можна відскануват�
 
 Першого разу **AAPSClient** запитує дозвіл на **камеру**. Якщо ви його не дасте, на екрані буде сказано, що потрібна камера, і ви можете дозволити її кнопкою **Спробувати ще раз** або натомість спарувати за допомогою PIN.
 
-Наведіть камеру на код. Клієнт показує, що робить код — адресу Nightscout і, для коду, що спарює, основний телефон, з яким відбудеться спарювання, — і запитує «**Використати цей код?**». Натисніть **Використати**: клієнт вмикає **NSClientV3**, замінює свою адресу Nightscout і токен на ті, що з коду, і вмикає websockets. Код, що спарює, також спарює телефон; телефон вітається з основним телефоном, щойно підключиться до Nightscout.
+Наведіть камеру на код. Клієнт показує, що робить код — адресу Nightscout і, для коду, що спарює, основний телефон, з яким відбудеться спарювання, — і запитує «**Використати цей код?**». Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. Код, що спарює, також спарює телефон; телефон вітається з основним телефоном, щойно підключиться до Nightscout.
 
 ![Крок майстра «Налаштувати з основного телефону» на клієнті](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@ QR-код основного телефону можна відскануват�
 ---
 
 (client-master-control-hardened-mode)=
-## Захищений режим
+## What the master takes from Nightscout
 
-Коли параметр **Дозволити керування з клієнтів** увімкнено, основний телефон працює в **захищеному режимі**: він приймає зміни лише від спарених клієнтів. Він **не** приймає записи терапії, тимчасові цілі, зміни профілю, зміни робочого режиму чи видалення, зроблені прямо в Nightscout, наприклад на сайті Nightscout або в інших застосунках.
+The master takes changes only from paired clients. Він **не** приймає записи терапії, тимчасові цілі, зміни профілю, зміни робочого режиму чи видалення, зроблені прямо в Nightscout, наприклад на сайті Nightscout або в інших застосунках. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- Налаштування прийому даних із Nightscout (**NSClientV3 → Синхронізація**) приховані, поки захищений режим увімкнено; **AAPS** працює так, ніби вони вимкнені.
-- Основний телефон і далі **вивантажує** всі свої дані в Nightscout, включно з ГК, і тримає **websockets** увімкненими.
-- Якщо основний телефон отримує **ГК з Nightscout**, він і далі бере ГК звідти.
-- Щоб завантажити історію на **новий** основний телефон, використайте **Повна синхронізація** в **NSClientV3**: так він отримає все, що є в Nightscout, включно з профілями.
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - На [SMS-команди](SMSCommands.md) це не впливає.
 
-Спарений клієнт дотримується захищеного режиму основного телефону: він тримає websockets увімкненими, і на ньому приховано ті самі налаштування Nightscout. Неспарений клієнт зберігає власні налаштування.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-[Простий режим](#preferences-simple-mode) завжди вмикає захищений режим. Щоб вимкнути його, вийдіть із Простого режиму та вимкніть **Дозволити керування з клієнтів** на основному телефоні.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Усе, що надсилає спарений клієнт, підписане, перевірене та підтверджене основним телефоном. Запис терапії, введений на сайті Nightscout, — ні: його міг би додати будь-хто з правом запису у ваш Nightscout. У захищеному режимі змінити дії основного телефону можуть лише підписані команди.
+Усе, що надсилає спарений клієнт, підписане, перевірене та підтверджене основним телефоном. Запис терапії, введений на сайті Nightscout, — ні: його міг би додати будь-хто з правом запису у ваш Nightscout. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@ QR-код основного телефону можна відскануват�
 - **Кожна команда підписана** (HMAC). Основний телефон відхиляє все, чий підпис не відповідає спареному клієнту.
 - **Повторне надсилання команд заблоковано** монотонним лічильником для кожного клієнта, а кожна команда **закінчується** після короткого часу дії.
 - **Мінімальні права в Nightscout**: кожен клієнт має [власний токен Nightscout](#client-master-control-own-token), який може лише читати та записувати в канал керування з клієнта. Щойно клієнт його використав, основний телефон приймає його команди лише з цим токеном. Видалення клієнта видаляє й токен.
-- **Лише підписані зміни**: у [захищеному режимі](#client-master-control-hardened-mode) основний телефон ігнорує зміни терапії, введені прямо в Nightscout.
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **Основний телефон підписує те, чим ділиться**: налаштування, список клієнтів і знак «основний телефон працює», які основний телефон записує в Nightscout для своїх клієнтів, мають підпис основного телефону. Клієнт приймає їх, лише коли підпис належить основному телефону, тому токен іншого клієнта не може їх змінити. Клієнт дізнається ключ основного телефону під час спарювання, а телефон, який лише читає Nightscout, — з QR-коду. Відхилений документ показується в журналі NSClient як «*✕ SETTINGS … refused*».
 - **Керування залишається за вами**: дайте кожному клієнту потрібну йому [роль](#client-master-control-roles), відкличте доступ клієнта одним натисканням або вимкніть усе параметром **Дозволити керування з клієнтів**.
 ```
@@ -385,7 +385,7 @@ QR-код основного телефону можна відскануват�
 
 - основний телефон не в режимі сну і **AAPS** працює,
 - обидва телефони підключені в **NSClientV3** до того самого сайту Nightscout,
-- **websockets** увімкнені на обох телефонах.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 Websockets **обов'язкові** для віддаленого керування з **AAPSClient**. Якщо з'єднання websocket постійно розривається, віддалене керування не працює. Див. [Усунення проблем з NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Websockets **обов'язкові** для віддаленого керува�
 
 **Записи терапії, введені на сайті Nightscout, не застосовуються**
 
-Це очікувано в [захищеному режимі](#client-master-control-hardened-mode). Натомість вводьте їх на спареному клієнті.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Натомість вводьте їх на спареному клієнті.
 
 ### Токени та налаштування Nightscout
 
@@ -422,7 +422,7 @@ Websockets **обов'язкові** для віддаленого керува�
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)
