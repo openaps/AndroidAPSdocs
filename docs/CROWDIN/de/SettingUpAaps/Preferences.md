@@ -166,7 +166,6 @@ Die Einstellungen der ausgewählten [BZ-Quelle](#Config-Builder-bg-source) ersch
 
 ![Settings > xDrip+ BG](../images/preferences/settings_xdrip.png)
 
-- **Glukosewerte zu Nightscout hochladen**: **AAPS** lädt die empfangenen Glukosewerte zu Nightscout hoch. Aktiviere das nur, wenn die CGM-App sie nicht schon selbst hochlädt.
 - **Sensorwechsel dokumentieren**: legt beim Setzen des Sensors automatisch ein Therapieereignis „Sensorwechsel“ an.
 
 ## Der Startbildschirm
@@ -377,20 +376,14 @@ Wenn Du NSClientV3 verwendest, müssen alle Uploader die Nightscout-API v3 verwe
 - Lege Deine *Nightscout-URL* fest (z. B. [https://deineseite.deinprovider.com](https://yoursitename.yourplatform.dom)).
 - **Stelle sicher, dass die URL NICHT mit /api/v1/ endet.**
 - Erzeuge in Nightscout ein *[Admin-Token](https://nightscout.github.io/nightscout/security/#create-a-token)* (die V3-API setzt [Nightscout 15](https://nightscout.github.io/update/update/) voraus) und gib es als **Nightscout Zugriffstoken** ein (nicht Dein API Secret!). Auf dem **AAPSClient** kannst Du stattdessen den QR-Code des Haupt-Smartphones scannen; damit wird ein eigenes Token für den Client eingerichtet. Ein Client, der mit der PIN gekoppelt wurde, erhält nach der Kopplung ein eigenes Token vom Haupt-Smartphone. Siehe [Das eigene Nightscout-Token des Clients](#client-master-control-own-token).
-- Dadurch kann **AAPS** Daten von Nightscout lesen und auch schreiben.
 - Überprüfe die Eingaben auf Tippfehler, wenn du bei Ziel 1 hängen bleibst.
-- Lass „Websockets verwenden“ eingeschaltet (empfohlen). Websockets sind für die Remote-Steuerung des **AAPSClient** auf beiden Smartphones **zwingend**.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronisierung
 
-![Synchronization options](../images/preferences/settings_nsclient_sync.png)
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-Die Art der Synchronisierung hängt davon ab, wie Du **AAPS** nutzen möchtest.
-
-Du kannst festlegen welche Informationen [von und zu Nightscout hoch- bzw. heruntergeladen werden sollen](#Nightscout-aaps-settings).
-
-Solange die Client-Steuerung eingeschaltet ist (im Einfachen Modus immer), sind diese Einstellungen ausgeblendet: **AAPS** ist dann im [Geschützten Modus](#client-master-control-hardened-mode), übernimmt keine Änderungen, die direkt in Nightscout gemacht werden, und lädt alle seine Daten hoch.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Alarm-Optionen
 
@@ -399,13 +392,14 @@ Solange die Client-Steuerung eingeschaltet ist (im Einfachen Modus immer), sind 
 - In den Alarm-Optionen legst Du fest, welche Standard-Nightscout-Alarme in AAPS genutzt werden sollen. **AAPS** wird dann alarmieren, wenn Nightscout einen Alarm auslöst.
 - Damit die Alarme ausgelöst werden können, musst Du in den [Nightscout-Variablen](https://nightscout.github.io/nightscout/setup_variables/#alarms) Werte für Urgent High, High, Low und Urgent Low Alarme setzen.
 - Sie funktionieren nur, solange Du eine Verbindung zu Nightscout hast, und sind für Eltern und Betreuende gedacht.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - Wenn Du die **CGM**-Quelle auf Deinem Smartphone hast (z. B. xDrip oder BYODA), verwende deren Alarme statt der Nightscout-Alarme.
 - NS Ankündigungen zeigt [Ankündigungen](https://nightscout.github.io/nightscout/discover/#announcement) aus Nightscout als Benachrichtigungen in **AAPS** an.
 - Du kannst die Schwellenwerte für veraltete Daten und stark veraltete Alarme ändern, wenn nach einer bestimmten Zeit keine Daten von Nightscout empfangen werden.
 
 ### Remote-Steuerung
 
-Der Schalter „**Client-Steuerung erlauben**“ befindet sich nicht mehr in diesen Einstellungen: Er steht oben unter **Verwalten → Autorisierte Clients**, wo die gekoppelten Clients verwaltet werden. Siehe die eigene Seite [Client-/Master-Steuerung](../RemoteFeatures/ClientMasterControl.md), auch zum [Geschützten Modus](#client-master-control-hardened-mode), den dieser Schalter einschaltet.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Verbindungseinstellungen
 
