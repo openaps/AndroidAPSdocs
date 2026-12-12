@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![ההגדרות של תוסף — סמל הטלפון הנייד מסמן את ההעדפות המסונכרנות](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-פריטים **בלי** הסמל מוגדרים **בכל מכשיר בנפרד**. הדוגמה החשובה ביותר היא החיבור **NSClientV3 (תקשורת)** עצמו — **כתובת Nightscout**, **אסימון הגישה** ו-**WebSockets** מוגדרים בכל טלפון בנפרד, ולכן **לא** מופיע לידם סמל הטלפון הנייד.
+פריטים **בלי** הסמל מוגדרים **בכל מכשיר בנפרד**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
