@@ -1,4 +1,5 @@
-# Urmărirea AAPS (fără interacțiune cu sistemul AAPS)
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Following only (no remote control)
 
 În plus față de gama de posibilități disponibile pentru controlul de la distanță _și_ urmărire a **AAPS** care sunt descrise în [Controlul de la distanță al AAPS](../RemoteFeatures/RemoteControl.md), există mai multe aplicații și dispozitive suplimentare pe care comunitatea le-a dezvoltat, să urmărească pur și simplu numerele (nivelul de glicemie și alte informații), fără a interacționa cu **AAPS**.
 
@@ -61,7 +62,7 @@ Avantaje (așa cum au fost raportate de utilizatori):
 
 * Amânare inteligentă așa că nu alertează dacă nivelurile se îndreaptă în direcția corectă
 
-* Există o filă Îngrijire care pare să vă permită setarea unei noi ținte temporare pentru o anumită durată, să ștergeți ținta temporară sau să introduceți carbohidrați.
+* Există o filă Îngrijire care pare să vă permită setarea unei noi ținte temporare pentru o anumită durată, să ștergeți ținta temporară sau să introduceți carbohidrați. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 Dezavantaje (așa cum au fost raportate de utilizatori)
 
