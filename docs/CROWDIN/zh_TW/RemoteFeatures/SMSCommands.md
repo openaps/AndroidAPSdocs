@@ -4,7 +4,7 @@
 :depth: 2
 ```
 
-大多數遠端調整（臨時目標、碳水化合物、設定檔切換，以及用戶端配對後的注射）都可以透過連上網際網路的 Android 手機上的 [**AAPSClient** 應用程式](../RemoteFeatures/RemoteMonitoring.md)進行。請參閱[主控端 ↔ 用戶端控制](#client-master-control)（**AAPSClient** 的 iPhone 版本正在開發中，請參閱 [AAPSClient](AapsClient.md)）。簡訊指令是不需連上網際網路也能使用的替代方式；如果您使用 iPhone 作為追隨者，且尚未使用 **AAPSClient**，這也是唯一可用的遠端操作方式。
+Once the client is paired, most remote adjustments (temp targets, carbs, profile switches and boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). 簡訊指令是不需連上網際網路也能使用的替代方式；如果您使用 iPhone 作為追隨者，且尚未使用 **AAPSClient**，這也是唯一可用的遠端操作方式。
 
 **SMS 指令非常有用於：**
 1. 日常遠端控制
@@ -170,7 +170,7 @@ PIN 碼要求如下：
 
 為了避免低血糖，最好保守起見，注射 **少於** 按照你的碳水比率所需的胰島素，因為你沒有考慮目前的血糖數值或血糖趨勢。
 
-**發送這些指令的順序很重要**。如果你透過任何方式報告大量碳水化合物，並啟用了 SMB（超小注射），**AAPS** 可能會立即透過部分胰島素注射作出回應。因此，如果你在報告碳水化合物後嘗試發送胰島素注射指令，你可能會遇到延遲並顯示「注射進行中」的訊息，你需要檢查已經執行的 SMB 注射。或者，如果你沒有意識到正在進行 SMB 注射，並且你後續的注射也成功，則可能會為這頓飯過多注射胰島素。因此，如果遠端控制餐時注射，請務必在報告碳水化合物 _之前_ 發送胰島素注射指令。如果您願意，也可以將 **AAPSClient** 與簡訊指令搭配使用：透過配對的 **AAPSClient** 輸入碳水化合物時不需要驗證碼，因此比使用簡訊指令更快速。用戶端控制啟用時，透過 Nightscout 網站輸入的碳水化合物或其他治療**不會**套用；此時 **AAPS** 處於[強化模式](#client-master-control-hardened-mode)。
+**發送這些指令的順序很重要**。如果你透過任何方式報告大量碳水化合物，並啟用了 SMB（超小注射），**AAPS** 可能會立即透過部分胰島素注射作出回應。因此，如果你在報告碳水化合物後嘗試發送胰島素注射指令，你可能會遇到延遲並顯示「注射進行中」的訊息，你需要檢查已經執行的 SMB 注射。或者，如果你沒有意識到正在進行 SMB 注射，並且你後續的注射也成功，則可能會為這頓飯過多注射胰島素。因此，如果遠端控制餐時注射，請務必在報告碳水化合物 _之前_ 發送胰島素注射指令。如果您願意，也可以將 **AAPSClient** 與簡訊指令搭配使用：透過配對的 **AAPSClient** 輸入碳水化合物時不需要驗證碼，因此比使用簡訊指令更快速。 Carbs or other treatments entered on the Nightscout website are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 (SMSCommands-commands)=
 ## 指令
