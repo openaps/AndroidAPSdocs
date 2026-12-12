@@ -108,7 +108,7 @@
 
 **תחזיות** (Predictions) = תחזיות לרמת הסוכר (**BG**) בעתיד, לפי חישובים שונים. מידע נוסף → [ויקי - 'קווי תחזית'](#aaps-screens-prediction-lines).
 
-**פרופיל** (Profile) = הגדרות הטיפול הבסיסיות של המשתמש (קצב בזאלי, **DIA**, **IC**, **ISF**, יעד הסוכר (**BG**)). **AAPS** משתמש רק בפרופילים שנוצרו ב-**AAPS** (**ניהול** ← **פרופיל**), אבל אפשר להעתיק (לסנכרן) **פרופילים** של **Nightscout** אל **AAPS**. מידע נוסף → [ויקי - 'פרופיל AAPS שלכם'](../SettingUpAaps/YourAapsProfile.md).
+**פרופיל** (Profile) = הגדרות הטיפול הבסיסיות של המשתמש (קצב בזאלי, **DIA**, **IC**, **ISF**, יעד הסוכר (**BG**)). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. מידע נוסף → [ויקי - 'פרופיל AAPS שלכם'](../SettingUpAaps/YourAapsProfile.md).
 
 **החלפת פרופיל** (Profile switch) = החלפה (זמנית) של ה**פרופיל** של המשתמש ל**פרופיל** אחר ששמור ב-**AAPS**.
 
