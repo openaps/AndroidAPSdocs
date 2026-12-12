@@ -140,6 +140,8 @@ Trykk på knappen **Full synkronisering** nederst på skjermen og på **OK**. Da
 
 **AAPS** laster inn dataene dine fra Nightscout. Loggen viser **Full sync finished** når den er ferdig.
 
+Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+
 ![NSClientV3-loggen med Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=
