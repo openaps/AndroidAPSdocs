@@ -862,7 +862,7 @@ Pod'lar, Pod'un kendi donanım sorunları da dahil olmak üzere çeşitli nedenl
 
 ### Preventing error 49 pod failures
 
-Bu hata, bir komut için yanlış Pod durumu veya bir insülin iletim komutu sırasında oluşan bir hata ile ilgilidir. Olası hataları önlemek için Nightscout senkronizasyonunu *yalnızca yükleme* olarak ayarlamanızı öneririz: Nightscout istemcisinin senkronizasyon ayarlarındaki tüm "NS'den ... al" seçeneklerini kapalı tutun (bkz. [Nightscout](../SettingUpAaps/Nightscout.md)).
+Bu hata, bir komut için yanlış Pod durumu veya bir insülin iletim komutu sırasında oluşan bir hata ile ilgilidir. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Pump Unreachable Alerts
 
