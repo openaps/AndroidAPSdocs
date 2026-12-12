@@ -243,8 +243,6 @@ Burada Nightscout raporlama sunucusunu ayarlarsınız. NSClientV3 ayarları kayd
 
 "**Nightscout erişim belirteci**" seçeneğine basın ve Nightscout sunucunuzun erişim belirtecini girin. Bu belirteç olmadan erişim çalışmaz. Henüz yoksa lütfen raporlama sunucusunun kurulumuyla ilgili dokümantasyona bakın.
 
-Nightscout ile gerçek zamanlı iletişim için "**Websocket'leri kullan**" seçeneğini açık bırakın. **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**.
-
 Diğer bölümleri şimdilik varsayılan değerlerinde bırakabilirsiniz. Daha sonra nerede bulacağınızı bilmeniz için burada açıklanmıştır:
 
 **Alarm seçenekleri** — Nightscout alarmları, duyuruları ve eski veri eşikleri. Anahtarları şimdilik kapalı bırakın; bu seçenekleri yalnızca var olduklarını bilmeniz için açıyoruz.
@@ -263,18 +261,13 @@ Eklenti listesine geri dönün ve bir sonraki ekrana geçmek için "**İLERİ**"
 
 **AAPS** 4 sürümünden itibaren, **AAPSClient** çalıştıran istemci cihazlar bu telefonla (**ana birim**) **eşleştirilebilir** ve Nightscout üzerinden gönderilen imzalı komutlarla onu kontrol edebilir. Bu, **AAPS**'i uzaktan kontrol etmenin önerilen yeni yoludur — ayrıntılı açıklama ve kurulum için [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md) sayfasına bakın.
 
-Bu ekranda şimdi ayarlamanız gereken bir şey yoktur; istemcileri daha sonra istediğiniz zaman **Yönet → Yetkili istemciler** bölümünden eşleştirebilirsiniz. Orada bir istemciyi **QR kodu** ile (bu, istemcide Nightscout'u da kurar) veya **PIN** ile ekler ve ona bir **rol** verirsiniz.
+Bu ekranda şimdi ayarlamanız gereken bir şey yoktur; istemcileri daha sonra istediğiniz zaman **Yönet → Yetkili istemciler** bölümünden eşleştirebilirsiniz. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - "**Yetkili istemciler**" — bu ana birimi kontrol etmesine izin verilen eşleştirilmiş istemci cihazları yönetin.
-- "**Nightscout veri kabulü**" — doğrudan Nightscout'ta girilen tedavilerin ve verilerin kabul edilmesi (eski ve daha az güvenli yol) artık varsayılan olarak kapalıdır. Bu ayarları yalnızca hâlâ buna ihtiyacınız varsa açın, _örneğin_ verileri Nightscout veya üçüncü taraf uygulamalar üzerinden girmek için.
 
-İstemci kontrolü zaten açıksa — [Basit mod](#preferences-simple-mode)'da her zaman açıktır — bu telefon [güçlendirilmiş mod](#client-master-control-hardened-mode)'dadır: değişiklikleri yalnızca eşleştirilmiş istemcilerden alır. Bu yüzden ekran "**Nightscout veri kabulü**" ayarlarını sunmak yerine güçlendirilmiş modu açıklar.
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![İstemci kontrolü](../images/setup-wizard/Wizard-ClientControl.png)
-
-"**Nightscout veri kabulü**", "**Senkronizasyon**" ayarlarını açar. Burada Nightscout'tan alınan her veri türünün kendi anahtarı vardır:
-
-![Nightscout veri kabulü ayarları](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Bir sonraki ekrana geçmek için "**İLERİ**" düğmesine basın.
 
@@ -341,7 +334,7 @@ Birçok kaynak vardır — listeyi kaydırın ve kullandığınız kaynağı se�
 
 ![KŞ kaynağı](../images/setup-wizard/Wizard-BGSource.png)
 
-Bir kaynak seçtiğinizde kartı genişler ve iki düğme gösterir: verilerin nasıl alınacağını ayarlamak için "**Ayarlar**" ve kaynağın kendi ekranını açmak için "**Eklentiyi aç**". Aşağıdaki örnekte **BYODA** seçilmiştir. Bazı kaynaklarda bu aşamada ayarlanacak bir şey yoktur, bu yüzden genellikle doğrudan bir sonraki ekrana geçebilirsiniz:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Aşağıdaki örnekte **BYODA** seçilmiştir. Bazı kaynaklarda bu aşamada ayarlanacak bir şey yoktur, bu yüzden genellikle doğrudan bir sonraki ekrana geçebilirsiniz:
 
 ![KŞ kaynağı ayarları](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
