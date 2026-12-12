@@ -329,13 +329,7 @@ Vos **Profils** sont un réglage central de votre système de boucle. Ils sont t
 
 ### Modifier les profils depuis Nightscout
 
-Si c'est activé, les changements de **Profil** faits directement dans Nightscout peuvent être reçus dans **AAPS**. Ce paramètre s'appelle « **Recevoir les profils sauvegardés depuis NS** » et fait partie des options **Acceptation des données Nightscout** (l'acceptation des données de Nightscout est désactivée par défaut, voir l'[étape Contrôle par le client de l'Assistant de configuration](../SettingUpAaps/SetupWizard.md)). Vous pouvez le trouver vite avec la **barre de recherche** de l'écran principal. Quand le contrôle par le client est activé, ce paramètre est caché et **AAPS** n'accepte aucun changement de profil depuis Nightscout ([mode renforcé](#client-master-control-hardened-mode)). Modifiez plutôt le profil sur un client associé, ou chargez-le une fois avec **Synchronisation complète**.
-
-Cela peut être utile avant de faire de grosses modifications sur un **Profil** assez complexe. Ils peuvent être saisis plus facilement via l'interface web, _par ex._ pour copier à la main des données depuis un tableur.
-
-Mais pour cela, il est important de dupliquer tout l'**enregistrement de la base de données**, qui contient plusieurs profils, dans l'éditeur Nightscout (flèche bleue sur la capture d'écran ci-dessous). Les nouveaux enregistrements de la base de données portent alors la date du jour. Après l'enregistrement, le **Profil** modifié ou nouveau peut être activé dans **AAPS** avec un [changement de profil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) normal.
-
-![Cloner les enregistrements de la base de données](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Comparer deux profils
