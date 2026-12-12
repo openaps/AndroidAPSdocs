@@ -329,13 +329,7 @@
 
 ### עריכת פרופילים מ-Nightscout
 
-אם האפשרות מופעלת, **AAPS** יכול לקבל שינויי **פרופיל** שנעשו ישירות ב-Nightscout. ההגדרה נקראת "**קבלת מאגר פרופילים מ־Nightscout**" והיא חלק מהאפשרויות של **קבלת נתונים מ־Nightscout** (קבלת נתונים מ-Nightscout כבויה כברירת מחדל, ראו [שלב השליטה ממכשיר לקוח באשף ההתקנה](../SettingUpAaps/SetupWizard.md)). אפשר למצוא אותה מהר בעזרת **שורת החיפוש** במסך הראשי. כשהשליטה ממכשיר לקוח מופעלת, ההגדרה מוסתרת ו-**AAPS** לא מקבל שינויי פרופיל מ-Nightscout ([מצב מוקשח](#client-master-control-hardened-mode)). במקום זאת ערכו את הפרופיל במכשיר לקוח מצומד, או טענו אותו פעם אחת בעזרת **סנכרון מלא**.
-
-הדבר יכול לעזור כאשר עומדים לבצע שינויים גדולים ב**פרופיל** נרחב יותר. קל יותר להזין אותם דרך ממשק האינטרנט, _למשל_ כדי להעתיק נתונים ידנית מגיליון.
-
-אך לשם כך חשוב לשכפל את כל **רשומת מסד הנתונים**, המכילה כמה פרופילים, בעורך Nightscout (החץ הכחול בצילום המסך להלן). רשומות מסד הנתונים החדשות יקבלו את התאריך הנוכחי. לאחר השמירה, ניתן להפעיל ב-**AAPS** את ה**פרופיל** שהשתנה או נוצר באמצעות [החלפת פרופיל](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) רגילה.
-
-![שכפול רשומות מסד נתונים](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### השוואת שני פרופילים
