@@ -166,7 +166,6 @@
 
 ![설정 > xDrip+ 혈당](../images/preferences/settings_xdrip.png)
 
-- **혈당 데이터를 NS에 업로드**: **AAPS**가 받은 혈당 값을 Nightscout에 업로드하게 합니다. CGM 앱이 이미 업로드하고 있지 않을 때만 켜십시오.
 - **센서 교체 기록**: 센서를 삽입하면 센서 교체 치료 이벤트를 자동으로 만듭니다.
 
 ## 메인 화면
@@ -377,20 +376,14 @@ NSClientV3를 사용할 때는 모든 업로더가 Nightscout API v3를 사용�
 - *Nightscout URL*을 설정하십시오(예: <https://yoursitename.yourplatform.dom>).
 - **URL 끝에 /api/v1/이 없어야 합니다.**
 - Nightscout에서 *[관리자 토큰(Admin token)](https://nightscout.github.io/nightscout/security/#create-a-token)*을 만들고(V3 API를 사용하려면 [Nightscout 15](https://nightscout.github.io/update/update/)가 필요합니다) **Nightscout 액세스 토큰**에 입력하십시오(API Secret이 아닙니다!). **AAPSClient**에서는 대신 메인 휴대폰의 QR 코드를 스캔할 수 있으며, 그러면 클라이언트 자신의 토큰이 설정됩니다. PIN으로 페어링한 클라이언트는 페어링 후 메인 휴대폰에서 자신의 토큰을 받습니다. [클라이언트의 자기 Nightscout 토큰](#client-master-control-own-token)을 참조하십시오.
-- 이 기능으로 Nightscout 웹사이트와 **AAPS** 사이에서 데이터를 읽고 쓸 수 있습니다.
 - 목표 1에서 더 진행되지 않으면 여기에 오타가 없는지 다시 확인하십시오.
-- "웹소켓 사용"은 켜진 상태로 두십시오(권장). **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronization
 
-![동기화 옵션](../images/preferences/settings_nsclient_sync.png)
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-동기화 선택은 **AAPS**를 어떻게 사용할지에 따라 달라집니다.
-
-[Nightscout에 업로드하고 Nightscout에서 다운로드할](#Nightscout-aaps-settings) 데이터를 선택할 수 있습니다.
-
-클라이언트 제어가 켜져 있는 동안(간단 모드에서는 항상) 이 설정들은 숨겨집니다: 이때 **AAPS**는 [강화 모드](#client-master-control-hardened-mode)이며, Nightscout에서 직접 한 변경은 받아들이지 않고 모든 데이터를 업로드합니다.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Alarm options
 
@@ -399,13 +392,14 @@ NSClientV3를 사용할 때는 모든 업로더가 Nightscout API v3를 사용�
 - 알람 옵션에서는 앱에서 사용할 Nightscout 알람을 선택할 수 있습니다. Nightscout 알람이 발생하면 **AAPS**가 알람을 울립니다.
 - 알람이 울리게 하려면 [Nightscout 변수](https://nightscout.github.io/nightscout/setup_variables/#alarms)에 긴급 고혈당, 고혈당, 저혈당, 긴급 저혈당 알람 값을 설정해야 합니다.
 - 이 알람은 Nightscout에 연결되어 있을 때만 작동하며, 부모/보호자를 위한 것입니다.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - 휴대폰에 **CGM** 출처(예: xDrip 또는 BYODA)가 있다면 Nightscout 알람 대신 그 앱의 알람을 사용하십시오.
 - NS 공지는 Nightscout [공지](https://nightscout.github.io/nightscout/discover/#announcement)를 **AAPS** 알림으로 보여 줍니다.
 - 일정 시간 동안 Nightscout에서 데이터를 받지 못할 때 울리는 오래된 데이터 알람과 긴급 오래된 데이터 알람의 기준값을 바꿀 수 있습니다.
 
 ### 원격 제어
 
-"**클라이언트 제어 허용**" 스위치는 더 이상 이 설정에 없습니다: 페어링된 클라이언트를 관리하는 **관리 → 허가된 클라이언트**의 맨 위에 있습니다. [마스터 ↔ 클라이언트 제어](../RemoteFeatures/ClientMasterControl.md) 페이지를 참조하십시오. 이 스위치가 켜는 [강화 모드](#client-master-control-hardened-mode)도 설명되어 있습니다.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Connection settings
 
