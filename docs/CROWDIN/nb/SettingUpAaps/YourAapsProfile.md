@@ -329,7 +329,7 @@ Nå kan du gå til [Profil-skjermen](#your-aaps-profile-create-and-edit-profiles
 
 ### Redigere profiler fra Nightscout
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Fra **AAPS** 4.0.2 tar ikke **AAPS** imot **profil**-endringer som gjøres i profileditoren i Nightscout (se [Hva hovedenheten tar imot fra Nightscout](#client-master-control-hardened-mode)). Rediger **profilen** i **AAPS**, eller på en sammenkoblet **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Sammenligne to profiler
