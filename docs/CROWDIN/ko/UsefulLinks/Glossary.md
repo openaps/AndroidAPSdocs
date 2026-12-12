@@ -108,7 +108,7 @@
 
 **예측 (Predictions)** = 여러 계산을 바탕으로 한 미래 **BG** 예측입니다. 자세한 정보 → [위키 - '예측선'](#aaps-screens-prediction-lines).
 
-**프로파일 (Profile)** = 사용자의 기본 치료 설정입니다(기저 주입량, **DIA**, **IC**, **ISF**, **BG** 목표). **AAPS**는 **AAPS**에서 만든 프로파일만 사용합니다(**관리** → **프로파일**). 하지만 **Nightscout** **프로파일**을 **AAPS**로 복사(동기화)할 수 있습니다. 자세한 정보 → [위키 - 'AAPS 프로파일'](../SettingUpAaps/YourAapsProfile.md).
+**프로파일 (Profile)** = 사용자의 기본 치료 설정입니다(기저 주입량, **DIA**, **IC**, **ISF**, **BG** 목표). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. 자세한 정보 → [위키 - 'AAPS 프로파일'](../SettingUpAaps/YourAapsProfile.md).
 
 **프로파일 전환 (Profile switch)** = 사용자의 **프로파일**을 **AAPS**에 저장된 다른 **프로파일**로 (일시적으로) 바꾸는 것입니다.
 
