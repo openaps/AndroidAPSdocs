@@ -173,7 +173,7 @@ Mygtuku **Klonuoti**, rodomu **2** eilutėje, galite sukurti **Profilio keitimas
 
 ![Terapija](../images/Maintenance/TreatmentsView5.png)
 
-Šiame skirtuke rodomos visos Nightscout įrašytos pastabos ir terapijos įrašai.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Veikimo režimas
