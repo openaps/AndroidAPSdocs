@@ -243,8 +243,6 @@ Spauskite „**Nightscout URL**“ ir įveskite savo asmeninio Nightscout server
 
 Spauskite „**Nightscout prieigos raktas**“ ir įveskite savo Nightscout serverio prieigos raktą. Be šio prieigos rakto prieiga neveiks. Jei jo dar neturite, perskaitykite ataskaitų serverio nustatymo dokumentaciją.
 
-Palikite įjungtą „**Naudoti WebSocket**“, kad ryšys su Nightscout vyktų realiuoju laiku. Nuotoliniam valdymui iš **AAPSClient** WebSocket yra **privalomi** abiejuose telefonuose.
-
 Kitas skiltis kol kas galite palikti su numatytosiomis reikšmėmis. Jos aprašytos čia, kad vėliau žinotumėte, kur jų ieškoti:
 
 **Įspėjimų nustatymai** – Nightscout aliarmai, pranešimai ir pasenusių duomenų ribos. Kol kas palikite jungiklius išjungtus. Atidarome juos tik tam, kad žinotumėte apie šias parinktis.
@@ -263,18 +261,13 @@ Grįžkite į įskiepių sąrašą ir spauskite „**TOLIAU**“, kad pereitumė
 
 Nuo **AAPS** 4 versijos klientų įrenginiai su **AAPSClient** gali būti **susieti** su šiuo telefonu (**pagrindiniu įrenginiu**) ir jį valdyti pasirašytomis komandomis, siunčiamomis per Nightscout. Tai naujas rekomenduojamas nuotolinio **AAPS** valdymo būdas – išsamų paaiškinimą ir nustatymą rasite [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md).
 
-Šiame ekrane dabar nieko nustatyti nereikia. Klientus galėsite susieti bet kada vėliau per **Valdymas → Autorizuoti klientai**. Ten klientą pridedate su **QR kodu** (jis kliente nustato ir Nightscout) arba su **PIN** ir priskiriate jam **vaidmenį**.
+Šiame ekrane dabar nieko nustatyti nereikia. Klientus galėsite susieti bet kada vėliau per **Valdymas → Autorizuoti klientai**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - „**Autorizuoti klientai**“ – susietų klientų įrenginių, kuriems leidžiama valdyti šį pagrindinį įrenginį, tvarkymas.
-- „**Nightscout duomenų priėmimas**“ – tiesiogiai Nightscout įvestų terapijos įrašų ir duomenų priėmimas (senas, mažiau saugus būdas) dabar pagal numatymą išjungtas. Atidarykite šiuos nustatymus tik jei to vis dar reikia, _pvz._, kad įvestumėte duomenis per Nightscout ar trečiųjų šalių programėles.
 
-Kai kliento valdymas jau įjungtas ([Paprastajame režime](#preferences-simple-mode) visada), šis telefonas veikia [sustiprintos apsaugos režimu](#client-master-control-hardened-mode): jis priima pakeitimus tik iš susietų klientų, todėl ekrane vietoj „**Nightscout duomenų priėmimas**“ nustatymų paaiškinamas sustiprintos apsaugos režimas.
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![Kliento valdymas](../images/setup-wizard/Wizard-ClientControl.png)
-
-„**Nightscout duomenų priėmimas**“ atidaro nustatymus „**Sinchronizacija**“, kur kiekviena iš Nightscout gaunamų duomenų rūšis turi savo jungiklį:
-
-![Nightscout duomenų priėmimo nustatymai](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
@@ -341,7 +334,7 @@ Galimų šaltinių yra daug – slinkite sąrašą ir pasirinkite tą, kurį nau
 
 ![Glikemijos šaltinis](../images/setup-wizard/Wizard-BGSource.png)
 
-Pasirinkus šaltinį, jo kortelė išsiskleidžia ir rodo du mygtukus: „**Parametrai**“ – nustatyti, kaip gaunami duomenys, ir „**Atidaryti įskiepį**“ – atidaryti paties šaltinio ekraną. Toliau pateiktame pavyzdyje pasirinktas **BYODA**. Kai kurių šaltinių šiame etape nustatyti nereikia, todėl paprastai galite iškart pereiti į kitą ekraną:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Toliau pateiktame pavyzdyje pasirinktas **BYODA**. Kai kurių šaltinių šiame etape nustatyti nereikia, todėl paprastai galite iškart pereiti į kitą ekraną:
 
 ![Glikemijos šaltinio nustatymai](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
