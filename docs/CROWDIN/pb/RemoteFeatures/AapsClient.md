@@ -75,11 +75,11 @@ Na primeira inicialização, o **AAPSClient** executa o mesmo **Assistente de Co
 
 1. **Bem-vindo(a)**, **contrato de licença**, **permissões** e **senha mestra** — iguais ao app principal, veja o [Assistente de configuração do AAPS](../SettingUpAaps/SetupWizard.md).
 2. O cliente **não** pergunta as **unidades** nem as **marcas baixa/alta**: ele as recebe do telefone principal assim que se conecta ao Nightscout. Você pode vê-las depois em **Configurações**, onde um pequeno **ícone de telefone** mostra que elas estão [sincronizadas com o telefone principal](#client-master-config-prefs). Elas só podem ser editadas enquanto o dispositivo principal estiver acessível.
-3. **Configurar a partir do dispositivo principal** — no dispositivo principal, abra **Gerenciar → Clientes autorizados**, adicione este telefone com um **código QR** e toque aqui em **Escaneie o código QR**. Uma única leitura configura o Nightscout com um token próprio deste telefone e, com um código que pareia, também pareia o telefone. O telefone também usa como nome da instância o nome com que foi adicionado no dispositivo principal (letras com acento viram letras simples, "Miloš" vira "Milos"). **Depois da leitura, a configuração está concluída**: o assistente fecha, porque os próximos passos só mostrariam o que o código já fez. Sem um código QR, pule este passo. (Não em um computador: ele não tem câmera, veja [Como obter o app](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Uma única leitura configura o Nightscout com um token próprio deste telefone e, com um código que pareia, também pareia o telefone. O telefone também usa como nome da instância o nome com que foi adicionado no dispositivo principal (letras com acento viram letras simples, "Miloš" vira "Milos"). **Depois da leitura, a configuração está concluída**: o assistente fecha, porque os próximos passos só mostrariam o que o código já fez. Sem um código QR, pule este passo. (Não em um computador: ele não tem câmera, veja [Como obter o app](#aapsclient-platforms).)
 
    ![O passo Configurar a partir do dispositivo principal com o botão Escaneie o código QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Comunicação** — a lista de plugins oferece apenas o que um seguidor precisa (NSClientV3, xDrip+, Wear, Apps companheiros externos, Garmin). Se você não leu um código QR, ative o **NSClientV3** e digite a **mesma URL do Nightscout** do telefone principal e um token de acesso, com os **websockets** ativados — exatamente como descrito em [Sincronização](#RemoteControl_aapsclient). Os websockets são **obrigatórios** para o controle remoto pelo **AAPSClient**, nos dois telefones.
+4. **Comunicação** — a lista de plugins oferece apenas o que um seguidor precisa (NSClientV3, xDrip+, Wear, Apps companheiros externos, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Passo Comunicação no cliente](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Na primeira inicialização, o **AAPSClient** executa o mesmo **Assistente de Co
 
 ## Pareamento com o dispositivo principal
 
-No **dispositivo principal**, abra **Gerenciar → Clientes autorizados** e adicione um cliente. Há duas formas de parear:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Há duas formas de parear:
 
 - **Com um código QR** (a mais rápida, se o telefone tiver câmera): escaneie o código no passo do assistente "**Configurar a partir do dispositivo principal**" ou em **Gerenciar → Parear com o dispositivo principal → Escanear código QR** e confirme com "**Usar**". Ele também configura o Nightscout.
 - **Com o PIN**: no **cliente**, abra o passo do assistente acima (ou **Gerenciar → Parear com o dispositivo principal**), digite o PIN de uso único mostrado no dispositivo principal e toque em "**Parear**". O cliente então mostra em quem ele vai confiar — confirme com "**Parear**":
 
 ![Confirmação no cliente antes de concluir o pareamento](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-A partir do assistente, um pareamento bem-sucedido conclui a configuração e abre a tela inicial. No dispositivo principal, o cliente aparece como **Ativo** na lista de [Clientes autorizados](#client_master_master_setup). Depois disso, **Gerenciar → Parear com o dispositivo principal** mostra "*Já pareado*", a função do telefone e se o modo reforçado está ativado:
+A partir do assistente, um pareamento bem-sucedido conclui a configuração e abre a tela inicial. No dispositivo principal, o cliente aparece como **Ativo** na lista de [Clientes autorizados](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Gerenciar → Parear com o dispositivo principal em um cliente pareado: Já pareado, Função: Cuidador, Modo reforçado ativado](../images/v4/ClientMaster/pair_with_master_client.png) O procedimento completo de pareamento, os detalhes de segurança e a resolução de problemas estão em [Controle dispositivo principal ↔ cliente](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) O procedimento completo de pareamento, os detalhes de segurança e a resolução de problemas estão em [Controle dispositivo principal ↔ cliente](#client_master_client_setup).
 
 Depois do pareamento, o cliente recebe do dispositivo principal um token próprio do Nightscout (se o dispositivo principal tiver um token de administrador), apenas com os direitos de que um cliente precisa, e para de usar o token que você talvez tenha digitado. O **AAPSClient** nunca grava tratamentos ou glicose no Nightscout por conta própria: tudo o que ele faz é enviado ao dispositivo principal, que grava os dados. Veja [O token próprio do Nightscout do cliente](#client-master-control-own-token).
 
