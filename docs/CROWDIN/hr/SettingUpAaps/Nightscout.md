@@ -6,7 +6,7 @@
 
 Nightscout je poslužitelj za izvješća i nadzor za **AAPS**: **AAPS** u njega prenosi vaše podatke, a vi ili osobe koje se brinu o vama gledate ih na web stranici Nightscouta ili u aplikacijama za praćenje. Na njemu su vaši medicinski podaci, profili i tretmani, zato je dobro razmisliti o zaštiti vaše Nightscout stranice.
 
-U **AAPS**-u 4 daljinsko upravljanje ne ide preko web stranice Nightscouta. Dok je upravljanje s klijenta uključeno ([zaštićeni način rada](#client-master-control-hardened-mode)), **AAPS** **ne primjenjuje** tretmane ni ciljeve koji su upisani izravno u Nightscout. Daljinske naredbe umjesto toga dolaze s uparenog **AAPSClienta** – pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control).
+U **AAPS**-u 4 daljinsko upravljanje ne ide preko web stranice Nightscouta. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Daljinske naredbe umjesto toga dolaze s uparenog **AAPSClienta** – pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control).
 
 Budite iznimno oprezni ako Nightscout koristite kao izvor podataka o GUK-u za AAPS.
 
@@ -20,25 +20,12 @@ Nightscout `API_SECRET` je glavna lozinka vaše stranice: nemojte je javno dijel
 
 ### Postavke AAPS-a
 
-Prihvaćanje podataka iz Nightscouta (promjene profila, tretmani, ...) nije obavezno i zadano je isključeno. Dolje opisani prekidači skriveni su dok je uključeno upravljanje s klijenta (zaštićeni način rada) i u [jednostavnom načinu rada](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Postavkama **Sinkronizacija** dodatka NSClientV3 pristupate na jedan od ovih načina: 1) **Postavke** (ikona zupčanika na glavnom zaslonu) -> **NSClientV3** -> **Sinkronizacija**, ili 2) **Konfiguracija** (izbornik ☰) -> **Komunikacija** -> „**Postavke**“ ispod NSClientV3.
-* Uključite „Prenesi podatke u NS“.
-* „Prenesi podatke o GUK-u u NS“ nalazi se u postavkama vašeg izvora GUK-a (**Konfiguracija → Izvor GUK-a → Postavke**). Uključite tu opciju, osim ako je vaš izvor podataka o GUK-u za AAPS Nightscout: u tom slučaju je **nemojte** uključiti.
-* Nemojte uključiti „Primaj CGM podatke iz NS-a“, osim ako je Nightscout vaš izvor podataka o GUK-u.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Bez sinkronizacije iz Nightscouta
-
-Ako sve opcije „Primaj … iz NS-a“ ostanu isključene, AAPS sigurno neće koristiti nijednu promjenu iz Nightscouta:
-
-![Samo prijenos u Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Prihvaćanje promjena iz Nightscouta
-
-Ako uključite ove opcije, možete mijenjati postavke AAPS-a putem Nightscouta, npr. mijenjati i zamijeniti profile, postavljati privremene ciljeve i dodavati ugljikohidrate koje će AAPS uzeti u obzir. Prikazuju se samo kada su upravljanje s klijenta i jednostavni način rada isključeni.  
-Imajte na umu da će se tretmani inzulinom koristiti samo za izračune, kao „Ne daj bolus, samo zabilježi“.
-
-![Uključene opcije primanja iz Nightscouta](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Dodatne sigurnosne postavke
 
