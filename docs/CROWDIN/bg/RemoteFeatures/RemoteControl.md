@@ -7,8 +7,8 @@
 
 Има четири много ефективни инструмента за дистанционно управление на **AAPS**:
 
-1) [SMS команди](#RemoteControl_SMS-Commands) (телефонът на последователя може да е с Android или iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (устройството на последователя е телефон или таблет с Android, или компютър с Windows, Mac или Linux; на iPhone [компилирате приложението сами](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS или друг компютър/устройство), главно за следене: вижте бележката за [контрол от клиентско приложение](#client-master-control) в този раздел.  
-4) [Смарт часовници](#RemoteControl_smartwatches) (Android)
+1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
+4) [Smartwatches](#RemoteControl_smartwatches) (Android)
 
 Първите три са подходящи главно за болногледачи/родители, но смарт часовниците са много полезни за болногледачи/родители **и** за самите възрастни с диабет.
 
@@ -74,11 +74,11 @@ APK файлът на **AAPSClient** вече може да бъде:
 
 - Въведете **Токен за достъп до Nightscout** в същите настройки. Моля, следвайте указанията [тук](https://nightscout.github.io/nightscout/security/#create-a-token). На телефона с **AAPS** използвайте **администраторски токен** (admin token): с него **AAPS** създава отделен токен за всеки телефон на последовател.
 
-- Включете **Използвай websockets** на **двата** телефона. Websockets са **задължителни** за отдалечен контрол от **AAPSClient** и на двата телефона. Без тях **AAPSClient** може да следи **AAPS**, но не може да го управлява. И на двата телефона те ускоряват синхронизацията, но батерията се изразходва малко повече.
+- Websockets са **задължителни** за отдалечен контрол от **AAPSClient**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
 
   Хостингът на вашия Nightscout трябва да поддържа websockets. Ако връзката през websocket постоянно прекъсва, отдалеченият контрол не работи. Вижте [Отстраняване на неизправности с NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-![Настройки > NSClientV3 с Nightscout адрес, Токен за достъп до Nightscout и Използвай websockets](../images/preferences/settings_nsclient.png)
+![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
 
 
 Потребителят трябва да се увери, че и __AAPSClient__, и __AAPS__ показват „Свързана“ (connected) на екрана **NSClientV3** на всеки телефон. На този етап **AAPSClient** следи **AAPS** (КЗ, лечения, профил), но все още не може да го управлява: свържете двата телефона, както е описано по-долу.
@@ -88,7 +88,7 @@ APK файлът на **AAPSClient** вече може да бъде:
 
 От версия 4 на **AAPS** **AAPSClient** управлява **AAPS** чрез сигурна, **свързана** (paired) връзка. Само синхронизацията не е достатъчна: докато телефоните не са свързани, **AAPSClient** показва само **Управление** с **Профил** само за преглед и **Свържи се с главния телефон**.
 
-1. На телефона с **AAPS** отворете **Управление → Оторизирани клиенти** и включете **Позволи контрол от клиенти** (по подразбиране е изключено, а в Опростен режим винаги е включено).
+1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
 2. Докоснете **+**, въведете име за телефона на последователя, изберете как да се настрои и изберете неговата **роля**:
    - **QR код: Nightscout и свързване** — **AAPS** показва QR код, който настройва Nightscout на телефона на последователя и го свързва с едно сканиране. За това трябва администраторски токен в настройките на NSClientV3 на телефона с **AAPS**.
    - **PIN** — за телефон на последовател без камера, който вече е свързан с Nightscout: запишете еднократния **PIN** (валиден около две минути).
@@ -119,9 +119,7 @@ APK файлът на **AAPSClient** вече може да бъде:
 
 **AAPSClient** позволява на болногледача да прави повечето настройки, разрешени директно в **AAPS**, **включително болуси с инсулин**, дистанционно през мобилната мрежа или интернет. Всяка команда е подписана и се изпраща през Nightscout до телефона с **AAPS**. Той я проверява спрямо собствените си данни, ограничава я, показва ви собствено потвърждение и едва тогава я изпълнява. **AAPSClient** _може_ да е много по-бърз от [SMS командите](../RemoteFeatures/SMSCommands.md), особено за команди, които изискват удостоверяване.
 
-Лечения, въведени в Nightscout по друг начин (например през уебсайта на Nightscout), не се прилагат, докато контролът от клиентско приложение е включен: тогава **AAPS** е в [режим на засилена защита](#client-master-control-hardened-mode) и приема промени само от свързани клиенти. При изключен контрол от клиентско приложение те се прилагат само ако съответните опции за **получаване** (Receive) са включени в [раздела „Синхронизация“ в опциите на NSClient](#Preferences-nsclient-synchronization).
-
-Дистанционното управление чрез **AAPSClient** се препоръчва само ако синхронизацията ви работи добре (_т.е._ не виждате нежелани промени в данните, като самопромяна на временна цел (TT), временен базал (TBR) и т.н.).
+Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 ### AAPSClient с опции за смарт часовник
 
@@ -165,7 +163,7 @@ APK файлът на **AAPSClient** вече може да бъде:
 3. Последната крива на КЗ с показани лечения (въглехидрати, болуси)
 4. Крива на КЗ за по-дълъг период
 5. Меню „хамбургер“ за опции за показване, създаване на отчети, редактиране на профили и инструменти за администриране на Nightscout
-6. Меню „**+**“ за въвеждане на лечения (вижте [по-долу](#RemoteControl_nightscout-treatments) кога **AAPS** ги прилага).
+6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
 7. Изберете друг период за показване
 8. Базален профил
 9. Зелена линия = КЗ досега Сини линии = прогнозна КЗ
@@ -177,7 +175,7 @@ APK файлът на **AAPSClient** вече може да бъде:
 1. Портал за лечения – редактиране на минали записи
 2. Включване/изключване на алармите
 3. Хамбургер – за настройка на предпочитанията
-4. Портал за лечения – запис на лечение (вижте [по-долу](#RemoteControl_nightscout-treatments) кога **AAPS** ги прилага)
+4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
 
 ![Горната лента на Nightscout](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ APK файлът на **AAPSClient** вече може да бъде:
 Натиснете „refresh“ (опресни) в долната част на страницата, за да затворите изскачащия прозорец.
 
 (RemoteControl_nightscout-treatments)=
-### Изпращане на лечения от приложението Nightscout към AAPS
+### Treatments entered in the Nightscout app are not sent to AAPS
 
-В **AAPS** 4 поддържаният начин за дистанционно управление на **AAPS** е **свързан AAPSClient**, вижте [Контрол главен ↔ клиент](#client-master-control): всеки клиент има [роля](#client-master-control-roles), която ограничава какво може да прави, а всяка команда се подписва от клиента и после се проверява и потвърждава от телефона с **AAPS**. Докато контролът от клиентско приложение е включен, телефонът с **AAPS** е в [режим на засилена защита](#client-master-control-hardened-mode): лечения, временни цели и смени на профил, въведени в уебсайта или в приложението Nightscout, **не** се прилагат. Тогава приложението Nightscout е инструмент само за следене.
-
-```{admonition} Only when client control is off
-:class: warning
-Ако **Позволи контрол от клиенти** е изключено в **Управление → Оторизирани клиенти** (и Опростен режим е изключен), **AAPS** прилага записите от портала за лечения от Nightscout само за типовете данни, които сте включили в опциите за **получаване** (Receive) в [раздела „Синхронизация“ в настройките на NSClientV3](#Preferences-nsclient-synchronization): въглехидрати, временни цели, смени на профил и другите записи от портала за лечения. Инсулинът никога не се подава по този начин: „Корекционен болус“ (Correction bolus), въведен в Nightscout, само се *отбелязва* и **AAPS** го отчита като активен инсулин (IOB), без да го подава. Тази настройка не се препоръчва за дистанционно управление. Вместо това използвайте свързан **AAPSClient**.
-```
+В **AAPS** 4 поддържаният начин за дистанционно управление на **AAPS** е **свързан AAPSClient**, вижте [Контрол главен ↔ клиент](#client-master-control): всеки клиент има [роля](#client-master-control-roles), която ограничава какво може да прави, а всяка команда се подписва от клиента и после се проверява и потвърждава от телефона с **AAPS**. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
 
 Прочетете повече за опциите на **Nightscout** [тук](https://nightscout.github.io/)
 
@@ -225,7 +218,7 @@ APK файлът на **AAPSClient** вече може да бъде:
 
 Повече за това [тук](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-Въпреки че това може да е полезно за изтриване на въведени въглехидрати (за които не е пуснат болус), на практика в момента не работи добре с **AAPS** и препоръчваме да правите такива промени директно в приложението **AAPS**.
+**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 
