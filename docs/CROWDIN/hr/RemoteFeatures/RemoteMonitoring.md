@@ -14,7 +14,7 @@ __AAPS__ nudi nekoliko značajki za daljinski nadzor djece s dijabetesom tipa 1,
 
 ## Alati i aplikacije za daljinski nadzor
 
-- [Nightscout](https://nightscout.github.io/) u web pregledniku (uglavnom prikaz podataka).
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md) je smanjena verzija __AAPS-a__ koja može pratiti glavni __AAPS__ i, kada je **uparena**, slati daljinske naredbe: ugljikohidrate, __privremene ciljeve__, __zamjene profila__, pa čak i boluse (vidi [Upravljanje glavni uređaj ↔ klijent](#client-master-control)). Postoje 3 aplikacije: [AAPSClient, AAPSClient2 i AAPSClient3 za preuzimanje](https://github.com/nightscout/AndroidAPS/releases/), tako da njegovatelj s istog telefona može pratiti do tri različite osobe (npr. dvoje djece s tipom 1, svako sa svojim Nightscout računom i glavnim __AAPS-om__).
 - Dexcom Follow ako koristite originalnu aplikaciju Dexcom (samo vrijednosti GUK-a).
 - [xDrip](../CompatibleCgms/xDrip.md) u načinu pratitelja (uglavnom vrijednosti GUK-a i **alarmi**).
@@ -25,7 +25,7 @@ __AAPS__ nudi nekoliko značajki za daljinski nadzor djece s dijabetesom tipa 1,
 
 Pametni sat može biti vrlo koristan alat za upravljanje __AAPS-om__ kod djece s dijabetesom tipa 1. Moguće je nekoliko različitih opcija:
 
-- Opcija 1 – Ako je __AAPSClient__ instaliran na telefonu njegovatelja, [aplikacija AAPSClient za WearOS](https://github.com/nightscout/AndroidAPS/releases/) može se instalirati na kompatibilni pametni sat spojen s telefonom njegovatelja. Sat će prikazati trenutni __GUK__, status petlje i povijest bolusa te omogućiti unos ugljikohidrata, __privremene ciljeve__ i promjene __profila__. Ako je klijent **uparen** s glavnim uređajem, sat može pokrenuti i **bolus**: naredba ide preko klijenta do glavnog uređaja, koji je potvrđuje i isporučuje (vidi [Upravljanje glavni uređaj ↔ klijent](#client-master-control)).
+- Opcija 1 – Ako je __AAPSClient__ instaliran na telefonu njegovatelja, [aplikacija AAPSClient za WearOS](https://github.com/nightscout/AndroidAPS/releases/) može se instalirati na kompatibilni pametni sat spojen s telefonom njegovatelja. This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - Opcija 2 – [Aplikacija AAPS za WearOS](../WearOS/WearOsSmartwatch.md) također se može izraditi i instalirati na kompatibilni pametni sat koji je spojen s djetetovim telefonom, ali ga nosi njegovatelj. To uključuje sve gore navedene funkcije, a uz to i mogućnost izravnog davanja bolusa inzulina, bez potrebe da se djetetu uzme telefon.
 - Opcija 3 – Samo prikaz: sat koji **AAPS** ne podržava izravno (Xiaomi, Amazfit ili Wear OS sat koji prikazuje komplikaciju) može prikazivati glukozu, aktivni inzulin (IOB), aktivne ugljikohidrate (COB) i status petlje putem prateće aplikacije kao što su WatchDrip+ ili GlucoDataHandler, koja dobiva podatke od dodatka **Vanjske prateće aplikacije** na telefonu s **AAPS-om** ili **AAPSClientom** s kojim je sat povezan. Vidi [Vanjske prateće aplikacije](#watches-external-companion-apps).
 
