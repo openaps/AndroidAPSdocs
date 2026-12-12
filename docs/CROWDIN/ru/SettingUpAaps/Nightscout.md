@@ -6,7 +6,7 @@
 
 Nightscout – это сервер отчетности и мониторинга для **AAPS**: **AAPS** загружает туда ваши данные, а вы или ваши опекуны смотрите их на сайте Nightscout или в приложениях для фолловеров. На нем хранятся ваши медицинские данные, профили и терапия, поэтому стоит подумать о защите вашего сайта Nightscout.
 
-В **AAPS** 4 удаленное управление не идет через сайт Nightscout. Пока включено управление с клиента ([защищенный режим](#client-master-control-hardened-mode)), терапия или цели, введенные прямо в Nightscout, **не применяются** в **AAPS**. Вместо этого удаленные команды приходят из сопряженного **AAPSClient** – смотрите [Управление «основной телефон ↔ клиент»](#client-master-control).
+В **AAPS** 4 удаленное управление не идет через сайт Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Вместо этого удаленные команды приходят из сопряженного **AAPSClient** – смотрите [Управление «основной телефон ↔ клиент»](#client-master-control).
 
 Будьте предельно осторожны, если используете Nightscout как источник данных ГК для AAPS.
 
@@ -20,25 +20,12 @@ Nightscout – это сервер отчетности и мониторинг�
 
 ### Настройки AAPS
 
-Прием данных из Nightscout (изменения профиля, терапия, ...) не обязателен и по умолчанию выключен. Переключатели, описанные ниже, скрыты, пока включено управление с клиента (защищенный режим), а также в [простом режиме](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Откройте настройки **Синхронизация** модуля NSClientV3 одним из способов: 1) **Настройки** (значок шестеренки на главном экране) -> **NSClientV3** -> **Синхронизация**, или 2) **Конфигурация** (меню ☰) -> **Связь** -> «**Настройки**» под NSClientV3.
-* Включите «Загружать данные в NS».
-* «Загрузить данные ГК в Nightscout» находится в настройках вашего источника ГК (**Конфигурация → Источник ГК → Настройки**). Включите его, если только источник данных ГК для AAPS не Nightscout: в этом случае **не** включайте его.
-* Не включайте «Получать данные CGM из NS», если только Nightscout не является вашим источником данных ГК.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Не синхронизировать с Nightscout
-
-Если все параметры «Получать … из NS» выключены, AAPS не будет использовать никакие изменения из Nightscout:
-
-![Только выгрузка в Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Принимать изменения Nightscout
-
-Если включить эти параметры, можно менять настройки AAPS через Nightscout: изменять и переключать профили, задавать временные цели и добавлять углеводы, которые AAPS будет учитывать. Они показаны, только когда управление с клиента и простой режим выключены.  
-Учтите, что инсулин будет использоваться только для расчетов, как при «Не вводить болюс, только записать».
-
-![Параметры приема из Nightscout включены](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Дополнительные параметры защиты
 
