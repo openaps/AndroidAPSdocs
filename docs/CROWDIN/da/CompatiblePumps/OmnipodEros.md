@@ -862,7 +862,7 @@ Pods fejler af og til af forskellige grunde, også på grund af fejl i selve pod
 
 ### Undgå pod-fejl 49
 
-Denne fejl skyldes, at poden er i en forkert tilstand til en kommando, eller en fejl under en kommando til insulintilførsel. Vi anbefaler, at du indstiller Nightscout-synkronisering til *kun upload*: hold alle indstillinger »Modtag ... fra NS« deaktiveret i synkroniseringsindstillingerne for Nightscout-klienten (se [Nightscout](../SettingUpAaps/Nightscout.md)) for at undgå mulige fejl.
+Denne fejl skyldes, at poden er i en forkert tilstand til en kommando, eller en fejl under en kommando til insulintilførsel. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Advarsler om utilgængelig pumpe
 
