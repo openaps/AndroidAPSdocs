@@ -75,11 +75,11 @@ En el primer inicio, **AAPSClient** ejecuta el mismo **Asistente de configuraci�
 
 1. **Bienvenido**, **acuerdo de licencia**, **permisos** y **contraseña maestra**: igual que en la app principal, consulta el [Asistente de configuración](../SettingUpAaps/SetupWizard.md).
 2. El cliente **no** pregunta las **unidades** ni los **límites bajo/alto**: los toma del teléfono principal en cuanto se conecta a Nightscout. Puedes verlos más tarde en **Ajustes**, donde un pequeño **icono de teléfono** indica que están [sincronizados con el teléfono principal](#client-master-config-prefs). Solo se pueden editar mientras el máster está accesible.
-3. **Configurar desde el máster**: en el máster, abre **Administrar → Clientes autorizados**, añade este teléfono con un **código QR** y toca aquí **Escanea el código QR**. Un solo escaneo configura Nightscout con un token propio de este teléfono y, si el código incluye el emparejamiento, también empareja el teléfono. El teléfono también toma como nombre de instancia el nombre con el que se añadió en el máster (las letras con acento pasan a letras sin acento: «Miloš» pasa a ser «Milos»). **Después del escaneo, la configuración ha terminado**: el asistente se cierra, porque los pasos siguientes solo mostrarían lo que ya hizo el código. Si no tienes un código QR, sáltate este paso. (En un ordenador no: no tiene cámara, consulta [Obtener la app](#aapsclient-platforms)).
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Un solo escaneo configura Nightscout con un token propio de este teléfono y, si el código incluye el emparejamiento, también empareja el teléfono. El teléfono también toma como nombre de instancia el nombre con el que se añadió en el máster (las letras con acento pasan a letras sin acento: «Miloš» pasa a ser «Milos»). **Después del escaneo, la configuración ha terminado**: el asistente se cierra, porque los pasos siguientes solo mostrarían lo que ya hizo el código. Si no tienes un código QR, sáltate este paso. (En un ordenador no: no tiene cámara, consulta [Obtener la app](#aapsclient-platforms)).
 
    ![El paso Configurar desde el máster con el botón Escanea el código QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Comunicación**: la lista de complementos solo ofrece lo que necesita un seguidor (NSClientV3, xDrip+, Reloj, Aplicaciones complementarias externas, Garmin). Si no escaneaste un código QR, activa **NSClientV3** e introduce la **misma URL de Nightscout** que en el teléfono principal y un token de acceso, con los **websockets** activados, tal como se describe en [Sincronización](#RemoteControl_aapsclient). Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos.
+4. **Comunicación**: la lista de complementos solo ofrece lo que necesita un seguidor (NSClientV3, xDrip+, Reloj, Aplicaciones complementarias externas, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![El paso Comunicación en el cliente](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ En el primer inicio, **AAPSClient** ejecuta el mismo **Asistente de configuraci�
 
 ## Emparejar con el máster
 
-En el **máster**, abre **Administrar → Clientes autorizados** y añade un cliente. Hay dos formas de emparejar:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Hay dos formas de emparejar:
 
 - **Con un código QR** (la más rápida, si el teléfono tiene cámara): escanea el código en el paso del asistente «**Configurar desde el máster**» o desde **Administrar → Emparejar con el máster → Escanear código QR**, y confirma con «**Usar**». También configura Nightscout.
 - **Con el PIN**: en el **cliente**, abre el paso del asistente de arriba (o **Administrar → Emparejar con el máster**), escribe el PIN de un solo uso que muestra el máster y pulsa «**Vincular**». Después, el cliente muestra en quién va a confiar; confirma con «**Vincular**»:
 
 ![Confirmación en el cliente antes de completar el emparejamiento](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Desde el asistente, un emparejamiento correcto termina la configuración y abre la pantalla principal. En el máster, el cliente aparece como **Activo** en la lista de [Clientes autorizados](#client_master_master_setup). Después, **Administrar → Emparejar con el máster** muestra «*Ya está emparejado*», el rol del teléfono y si el modo reforzado está activado:
+Desde el asistente, un emparejamiento correcto termina la configuración y abre la pantalla principal. En el máster, el cliente aparece como **Activo** en la lista de [Clientes autorizados](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Administrar → Emparejar con el máster en un cliente emparejado: Ya está emparejado, Rol: Cuidador, Modo reforzado activado](../images/v4/ClientMaster/pair_with_master_client.png) El procedimiento completo de emparejamiento, los detalles de seguridad y la solución de problemas están en [Control máster ↔ cliente](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) El procedimiento completo de emparejamiento, los detalles de seguridad y la solución de problemas están en [Control máster ↔ cliente](#client_master_client_setup).
 
 Después de emparejar, el cliente recibe del máster un token de Nightscout propio (si el máster tiene un token de administrador), con solo los permisos que necesita un cliente, y deja de usar el token que hayas introducido. **AAPSClient** nunca escribe tratamientos ni glucosa en Nightscout por sí mismo: todo lo que hace se envía al máster, que es quien lo escribe. Consulta [El token de Nightscout propio del cliente](#client-master-control-own-token).
 
