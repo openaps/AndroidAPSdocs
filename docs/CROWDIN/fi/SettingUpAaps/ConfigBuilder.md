@@ -41,7 +41,7 @@ Sama kuvake näkyy myös **asetusten sisällä**, yksittäisten synkronoitujen a
 
 ![Lisäosan asetukset — puhelinkuvake merkitsee synkronoidut asetukset](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Kohteet, joissa **ei** ole kuvaketta, määritetään **laitekohtaisesti**. Tärkein esimerkki on itse **NSClientV3 (Communication)** -yhteys — **Nightscout URL**, **käyttötunniste** (access token) ja **websockets** asetetaan jokaisessa puhelimessa erikseen, joten niissä **ei** näy puhelinkuvaketta.
+Kohteet, joissa **ei** ole kuvaketta, määritetään **laitekohtaisesti**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
