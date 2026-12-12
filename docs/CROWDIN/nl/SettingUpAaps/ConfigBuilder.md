@@ -41,7 +41,7 @@ Hetzelfde icoon staat ook **in de instellingen**, naast de afzonderlijke instell
 
 ![De instellingen van een plugin: het mobiele icoon markeert de gesynchroniseerde instellingen](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Onderdelen **zonder** het icoon worden **per apparaat** ingesteld. Het belangrijkste voorbeeld is de verbinding **NSClientV3 (Communicatie)** zelf: de **Nightscout URL**, het **Nightscout toegangstoken** en **websockets** stel je op elke telefoon apart in, dus die tonen het mobiele icoon **niet**.
+Onderdelen **zonder** het icoon worden **per apparaat** ingesteld. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
