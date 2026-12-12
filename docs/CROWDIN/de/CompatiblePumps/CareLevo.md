@@ -76,7 +76,7 @@ Bestätige das Insulin, das Du verwendest. Der Patch braucht schnell wirkendes U
 
 ### Patch mit Insulin füllen
 
-Fülle den Patch mit 50 bis 300 IE, je nachdem, wie lange Du ihn tragen wirst. Tippe auf **Insulin-Anleitung**, wenn Du die Anleitung zum Füllen brauchst. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Fülle den Patch mit 50 bis 300 IE, je nachdem, wie lange Du ihn tragen wirst. Tippe auf **Insulin-Anleitung**, wenn Du die Anleitung zum Füllen brauchst. Tippe dann auf **Weiter** und gib die Insulinmenge ein, die Du befüllt hast; **AAPS** nutzt den Wert zur Anzeige des verbleibenden Insulins. Die **Insulin-Anleitung** berücksichtigt, genau wie in der offiziellen App, etwa 1 ml Luft und 1 ml Insulin zur Vorbereitung der Nadel.
 
 ### Patch verbinden
 

@@ -14,12 +14,12 @@ I **AAPS** v4 trykker du på **menyen** (☰) **øverst til venstre** på hoveds
 
 ![Menyen øverst til venstre med valget Konfigurasjon](../images/v4/Configuration/configuration_menu.png)
 
-Plugins er gruppert etter **kategori** – for eksempel _Utjevning_, _Kalibrering_, _Sensitivitetsdeteksjon_, _APS_, _Kommunikasjon_ og _Generelt_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Plugins er gruppert etter **kategori** – for eksempel _Utjevning_, _Kalibrering_, _Sensitivitetsdeteksjon_, _APS_, _Kommunikasjon_ og _Generelt_. Hver rad viser kategorinavnet og, under det, de **aktiverte** pluginene som små brikker (f.eks. _APS → OpenAPS SMB_). Når mer enn tre plugins er aktivert, viser en **+N**-brikke hvor mange flere det er.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Trykk på en **plugin-brikke** for å åpne den pluginen direkte: dens egen skjerm, eller innstillingene hvis den ikke har noen skjerm.
+- Trykk på **resten av raden** for å åpne kategorien, der du slår plugins på eller av.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Skjermen **Konfigurasjon** åpnes uten innstillingspassordet ditt. Hvis innstillingene dine er [beskyttet](#Preferences-settings-protection), spørres det om passordet når du åpner en kategori, fordi det er der plugins byttes.
 
 ![Konfigurasjonsskjermen med listen over plugin-kategorier](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Elementer **uten** ikonet settes **per enhet**. Det viktigste eksempelet er selv
 
 Hver plugin-skjerm kan åpnes på en av disse måtene (fanene og øye-avkrysningsboksen fra **AAPS** v3 er borte, se [Hva er endret i AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Konfigurasjon** → trykk på pluginens brikke under kategorien, eller åpne kategorien og trykk **Åpne plugin**,
 - **Administrer**-arket i navigasjonslinjen nederst, for skjermene du bruker mest (Profil, Insulininnstillinger, Pumpe, Automasjon, Mat …),
 - en [Hurtigstart](../DailyLifeWithAaps/QuickLaunch.md)-knapp som du legger til selv,
 - **søkefeltet** på hovedskjermen.

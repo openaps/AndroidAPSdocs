@@ -58,69 +58,69 @@ Versjonene med overskrift er den nyeste utgivelsen for hver Android-versjon (se 
 
 (version401)=
 
-## Version 4.0.1
+## Versjon 4.0.1
 
-Release date: 30-11-2026
+Utgivelsesdato: 30-11-2026
 
-4.0.1 is mostly a fix release for 4.0.0. Please update.
+4.0.1 er for det meste en rettelsesversjon for 4.0.0. Vi anbefaler at du oppdaterer.
 
-**New**
+**Nytt**
 
-- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
-- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
-- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
-- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
-- Pumps: a pump that does not answer any more can be removed @MilosKozak
-- DanaR: low reservoir option @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
-- Language: Hebrew added @MilosKozak
+- [Hovedskjermen](#the-homescreen): et roligere design. BS blir stående øverst, basal, SMB-er og behandlinger tegnes i BS-grafen, roligere linjer og et prikket rutenett @MilosKozak
+- [Globalt søk](../DailyLifeWithAaps/GlobalSearch.md): nylige søk, hvert av dem kan slettes @olorinmaia
+- [Eversense 365](../CompatibleCgms/Eversense.md) (utenfor USA) gjennom Varslingsleser @BernhardRo
+- xDrip: Libre 3-kilden gjenkjennes som Libre 3 @ahaarrestad
+- [Statistikk](../Maintenance/Reviewing.md): eA1c og GMI også i mmol/mol; PGR bruker formelen fra artikkelen @MilosKozak
+- Pumper: en pumpe som ikke svarer lenger, kan fjernes @MilosKozak
+- DanaR: alternativ for lavt reservoarnivå @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): Prime/fylling er tilbake @MilosKozak
+- [Scener](../DailyLifeWithAaps/Scenes.md): midlertidig mål i malen Søvn @MilosKozak
+- Språk: hebraisk lagt til @MilosKozak
 
-**Fixes**
+**Rettelser**
 
-- Pumps @MilosKozak:
-  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
-  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
-  - Omnipod DASH: a bolus of 16.15 U is no longer refused
-  - Profile write: a write the pump did not do is not reported as done
-  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
-  - Combo: every pump error lockout ends after its timeout
-- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
-- Loop and calculation @MilosKozak:
-  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
-  - An error in a graph step or in the AMA log no longer skips the loop run
-  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
-  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
-- Nightscout and clients @MilosKozak:
-  - One bad treatment no longer stops the sync, and "no end" durations stay
-  - A space in the Nightscout address no longer crashes the app
-  - An upgraded AAPSClient keeps the DIA of its records
-  - A client that stopped uploading no longer shows its last battery level
-  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
-- Protection and settings @MilosKozak:
-  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
-  - Settings store: safer writes and Keystore handling
-  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
-  - SMS Communicator stays enabled after an upgrade from 3.x
-  - Import: the insulin of a 3.x backup is added to the insulin list
-- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
-- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
-- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
-- Site picker: the location names are translated @olorinmaia
-- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
-- No white flash between screens @mcnelson
-- NS food: a decimal value no longer loses the whole food list @Philoul
-- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
-- BG values are rounded, not truncated @MilosKozak
-- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
-- Translations: thanks to all translators on Crowdin
+- Pumper @MilosKozak:
+  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: en bolus, midlertidig basal eller forlenget bolus der svaret gikk tapt, kontrolleres på pumpen, og en stoppet bolus teller bare det som ble gitt
+  - Dana RS/i: sammenkoblingen feiler ikke lenger på grunn av en gammel binding eller et ekstra svar på pumpekontrollen
+  - Omnipod DASH: en bolus på 16,15 E avvises ikke lenger
+  - Profilskriving: en skriving som pumpen ikke utførte, rapporteres ikke som utført
+  - [Insulinbytte](../AdvancedOptions/InsulinConcentration.md): alarm, og ingen doser, til pumpen har den nye konsentrasjonen
+  - Combo: hver sperre etter en pumpefeil slutter etter tidsavbruddet sitt
+- [Carelevo](../CompatiblePumps/CareLevo.md): veiledningen for insulinfylling bruker 1 mL, som i den offisielle appen @Kisu-Choi
+- Loop og beregning @MilosKozak:
+  - [Dynamisk ISF](../DailyLifeWithAaps/DynamicISF.md): en TDD på 0 stopper ikke lenger loopen
+  - En feil i et grafsteg eller i AMA-loggen fører ikke lenger til at loop-kjøringen hoppes over
+  - AutoISF: BS-området for SMB leveringsratio vises i profilens enhet
+  - Autotune: rettelser for forlengede boluser, dager uten glukose og ISF-punkter uten virkende insulin
+- Nightscout og klienter @MilosKozak:
+  - Én dårlig behandling stopper ikke lenger synkroniseringen, og varigheter «uten slutt» beholdes
+  - Et mellomrom i Nightscout-adressen krasjer ikke lenger appen
+  - En oppgradert AAPSClient beholder DIA for oppføringene sine
+  - En klient som har sluttet å laste opp, viser ikke lenger det siste batterinivået sitt
+  - Reservoaret kan være «ukjent», i stedet for 0, i Nightscout, på klokken og i automasjon
+- Beskyttelse og innstillinger @MilosKozak:
+  - Ett spørsmål for alle forespørsler, hovedpassordet virker alltid, og det spørres om fingeravtrykk på nytt når systemet stoppet det
+  - Innstillingslageret: tryggere skriving og håndtering av Keystore
+  - Bytte av plugin spør etter innstillingspassordet, også fra søk (se [Konfigurasjon](../SettingUpAaps/ConfigBuilder.md))
+  - SMS-kommunikasjon forblir aktivert etter en oppgradering fra 3.x
+  - Import: insulinet i en 3.x-sikkerhetskopi legges til i insulinlisten
+- Varsler: lyden stopper når et viktig varsel uten handlinger sveipes bort @jbr7rr
+- Automasjon: en ny glukosebetingelse starter på den laveste verdien, og et valg i utløserredigeringen vises med en gang @sashasochka @olorinmaia
+- Grafer: grafene under BS følger BS-zoomen også med lite historikk @olorinmaia; den nyeste målingen mangler ikke lenger @MilosKozak
+- Stedvelger: stedsnavnene er oversatt @olorinmaia
+- Hovedskjermen: farger for statusnivå, inndataknapper med rulling, tekst i Samsung Now bar @premnirmal
+- Ikke noe hvitt blink mellom skjermene @mcnelson
+- NS-mat: en desimalverdi fører ikke lenger til at hele matlisten går tapt @Philoul
+- Språk som skrives fra høyre mot venstre: grafene går fortsatt fra venstre mot høyre, og delta beholder fortegnet foran @MilosKozak
+- BS-verdier avrundes, de avkortes ikke @MilosKozak
+- Mange mindre rettelser på skjermene: korte vinduer, lange navn, liggende format, lyst tema @MilosKozak
+- Oversettelser: takk til alle oversettere på Crowdin
 
 **Bidragsytere**
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Full endringslogg: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
