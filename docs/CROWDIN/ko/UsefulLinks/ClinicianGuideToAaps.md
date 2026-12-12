@@ -1,4 +1,6 @@
-# 임상의를 위한 AAPS 일반 소개와 가이드
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 이 페이지는 임상의를 위한 개략적인 소개입니다. 마지막으로 검토한 시점은 2026년 6월입니다. AAPS는 계속 개발되고 있으므로, 가장 정확한 최신 내용은 항상 [AAPS 기본 문서](../index.md)를 참조하십시오.
@@ -20,7 +22,7 @@ AAPS를 사용하기 시작하려면 다음 단계를 거쳐야 합니다:
 
 폐쇄 루프 시스템이 없으면 당뇨병 환자는 펌프와 CGM에서 데이터를 모으고, 무엇을 할지 결정하고, 직접 조치를 취합니다.
 
-자동 인슐린 주입(AID)에서도 시스템이 같은 일을 합니다. 펌프, CGM, 그리고 정보가 기록되는 다른 곳(예: Nightscout)에서 데이터를 모으고, 이 정보로 계산을 해서 인슐린이 얼마나 더 또는 덜 필요한지(기본 기저 주입량보다 많게 또는 적게) 결정합니다. 그리고 임시 기저 주입량을 사용해 필요한 조정을 해서 혈당을 목표 범위 안에 유지하거나 결국 목표 범위로 되돌립니다.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 AAPS를 실행하는 기기가 고장 나거나 펌프의 통신 범위를 벗어나면, 마지막 임시 기저가 끝난 후 펌프는 미리 프로그래밍된 기저 주입량으로 작동하는 일반 펌프로 돌아갑니다.
 
@@ -35,7 +37,7 @@ Android 기기는 다음을 할 수 있어야 합니다:
 
 기기가 이 데이터를 모으면 알고리즘이 실행되고, 설정(ISF, 탄수화물 비율, DIA, 목표 등)에 따라 결정을 내립니다. 필요하면 펌프에 명령을 보내 인슐린 주입 속도를 바꿉니다.
 
-또한 인슐린 주입 속도를 계산하는 데 쓰기 위해 볼러스, 탄수화물 섭취, 임시 목표 조정에 관한 정보를 펌프나 Nightscout에서 모읍니다.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## 무엇을 할지 어떻게 알까요?
 
