@@ -75,11 +75,11 @@ Przy pierwszym uruchomieniu **AAPSClient** uruchamia ten sam **Kreator konfigura
 
 1. **Witaj**, **umowa licencyjna**, **uprawnienia** i **hasło główne** – tak samo jak w głównej aplikacji, zobacz [Kreator konfiguracji AAPS](../SettingUpAaps/SetupWizard.md).
 2. Urządzenie opiekuna **nie** pyta o **jednostki** ani **dolny/górny próg**: pobiera je z głównego telefonu, gdy tylko połączy się z Nightscout. Możesz je zobaczyć później w **Ustawieniach**, gdzie mała **ikona telefonu** pokazuje, że są [synchronizowane z głównym telefonem](#client-master-config-prefs). Można je edytować tylko wtedy, gdy urządzenie pacjenta jest dostępne.
-3. **Konfiguracja z telefonu pacjenta** – na urządzeniu pacjenta otwórz **Zarządzaj → Autoryzowani opiekunowie**, dodaj ten telefon z **kodem QR** i dotknij tutaj **Zeskanuj kod QR**. Jedno skanowanie konfiguruje Nightscout z własnym tokenem tego telefonu, a jeśli kod zawiera parowanie, także paruje telefon. Telefon przyjmuje też jako nazwę instancji nazwę, pod którą został dodany na urządzeniu pacjenta (litery z akcentami stają się zwykłymi literami, „Miloš” zmienia się w „Milos”). **Po skanowaniu konfiguracja jest zakończona**: kreator się zamyka, bo kolejne kroki pokazałyby tylko to, co zrobił kod. Bez kodu QR pomiń ten krok. (Nie na komputerze: nie ma on kamery, zobacz [Jak zdobyć aplikację](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Jedno skanowanie konfiguruje Nightscout z własnym tokenem tego telefonu, a jeśli kod zawiera parowanie, także paruje telefon. Telefon przyjmuje też jako nazwę instancji nazwę, pod którą został dodany na urządzeniu pacjenta (litery z akcentami stają się zwykłymi literami, „Miloš” zmienia się w „Milos”). **Po skanowaniu konfiguracja jest zakończona**: kreator się zamyka, bo kolejne kroki pokazałyby tylko to, co zrobił kod. Bez kodu QR pomiń ten krok. (Nie na komputerze: nie ma on kamery, zobacz [Jak zdobyć aplikację](#aapsclient-platforms).)
 
    ![Krok Konfiguracja z telefonu pacjenta z przyciskiem Zeskanuj kod QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Komunikacja** – lista wtyczek pokazuje tylko to, czego potrzebuje obserwujący (NSClientV3, xDrip+, Wear, Zewnętrzne aplikacje towarzyszące, Garmin). Jeśli nie zeskanowałeś kodu QR, włącz **NSClientV3** i wpisz **ten sam adres URL strony Nightscout** co na głównym telefonie oraz token dostępu, z włączonymi **websockets** – dokładnie tak, jak opisano w [Synchronizacja](#RemoteControl_aapsclient). Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach.
+4. **Komunikacja** – lista wtyczek pokazuje tylko to, czego potrzebuje obserwujący (NSClientV3, xDrip+, Wear, Zewnętrzne aplikacje towarzyszące, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Krok Komunikacja na urządzeniu opiekuna](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Przy pierwszym uruchomieniu **AAPSClient** uruchamia ten sam **Kreator konfigura
 
 ## Parowanie z urządzeniem pacjenta
 
-Na **urządzeniu pacjenta** otwórz **Zarządzaj → Autoryzowani opiekunowie** i dodaj urządzenie opiekuna. Są dwa sposoby parowania:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Są dwa sposoby parowania:
 
 - **Kodem QR** (najszybciej, jeśli telefon ma aparat): zeskanuj kod w kroku kreatora „**Konfiguracja z telefonu pacjenta**” albo w **Zarządzaj → Sparuj z telefonem pacjenta → Skanuj kod QR** i potwierdź przyciskiem „**Użyj**”. To konfiguruje też Nightscout.
 - **Kodem PIN**: na **urządzeniu opiekuna** otwórz powyższy krok kreatora (lub **Zarządzaj → Sparuj z telefonem pacjenta**), wpisz jednorazowy PIN pokazany na urządzeniu pacjenta i naciśnij „**Paruj**”. Urządzenie opiekuna pokaże wtedy, komu zamierza zaufać – potwierdź przyciskiem „**Sparuj**”:
 
 ![Potwierdzenie na urządzeniu opiekuna przed zakończeniem parowania](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Jeśli parujesz z kreatora, udane parowanie kończy konfigurację i otwiera ekran główny. Na urządzeniu pacjenta urządzenie opiekuna pojawia się jako **Aktywny** na liście [Autoryzowani opiekunowie](#client_master_master_setup). Potem **Zarządzaj → Sparuj z telefonem pacjenta** pokazuje „*Już sparowano*”, rolę telefonu i to, czy tryb silniejszych zabezpieczeń jest włączony:
+Jeśli parujesz z kreatora, udane parowanie kończy konfigurację i otwiera ekran główny. Na urządzeniu pacjenta urządzenie opiekuna pojawia się jako **Aktywny** na liście [Autoryzowani opiekunowie](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Zarządzaj → Sparuj z telefonem pacjenta na sparowanym urządzeniu opiekuna: Już sparowano, Rola: Opiekun, Włączono tryb silniejszych zabezpieczeń](../images/v4/ClientMaster/pair_with_master_client.png) Pełna procedura parowania, szczegóły bezpieczeństwa i rozwiązywanie problemów są na stronie [Sterowanie Master ↔ Client](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Pełna procedura parowania, szczegóły bezpieczeństwa i rozwiązywanie problemów są na stronie [Sterowanie Master ↔ Client](#client_master_client_setup).
 
 Po sparowaniu urządzenie opiekuna dostaje od urządzenia pacjenta własny token Nightscout (jeśli urządzenie pacjenta ma token administratora) tylko z uprawnieniami potrzebnymi urządzeniu opiekuna i przestaje używać tokena, który mogłeś wpisać. **AAPSClient** nigdy sam nie zapisuje leczenia ani BG w Nightscout: wszystko, co robi, jest wysyłane do urządzenia pacjenta, które to zapisuje. Zobacz [Własny token Nightscout klienta](#client-master-control-own-token).
 
