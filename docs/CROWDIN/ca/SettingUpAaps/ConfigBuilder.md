@@ -41,7 +41,7 @@ La mateixa icona també apareix **dins de la configuració**, al costat de cada 
 
 ![La configuració d'un plugin: la icona del mòbil marca les opcions sincronitzades](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Els elements **sense** la icona es configuren **a cada dispositiu**. L'exemple més important és la mateixa connexió **NSClientV3 (Comunicació)**: l'**URL de Nightscout**, el **token d'accés** i els **websockets** es configuren a cada telèfon per separat, per això **no** mostren la icona del mòbil.
+Els elements **sense** la icona es configuren **a cada dispositiu**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
