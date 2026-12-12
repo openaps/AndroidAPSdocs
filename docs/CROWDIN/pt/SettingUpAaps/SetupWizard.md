@@ -243,8 +243,6 @@ Toque em "**URL do Nightscout**" e introduza o endereço do seu servidor Nightsc
 
 Toque em "**Token de acesso do Nightscout**" e introduza o token de acesso do seu servidor Nightscout. Sem este token, o acesso não funciona. Se ainda não o tiver, consulte a documentação sobre a configuração do servidor de relatórios.
 
-Deixe "**Usar websockets**" ativado para a comunicação em tempo real com o Nightscout. Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**, nos dois telefones.
-
 As restantes secções podem ficar com os valores predefinidos por agora. São descritas aqui para saber onde as encontrar mais tarde:
 
 **Opções de alarme** — alarmes do Nightscout, anúncios e limiares para dados desatualizados. Deixe os interruptores desligados por agora; só as abrimos para que conheça as opções.
@@ -263,18 +261,13 @@ Volte à lista de plugins e toque em "**SEGUINTE**" para ir para o ecrã seguint
 
 A partir da versão 4 do **AAPS**, os dispositivos cliente com o **AAPSClient** podem ser **emparelhados** com este telefone (o telefone **principal**) e controlá-lo com comandos assinados enviados através do Nightscout. Esta é a nova forma recomendada de controlar o **AAPS** à distância — consulte [Controlo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para a explicação e a configuração completas.
 
-Não tem de configurar nada neste ecrã agora; pode emparelhar clientes em qualquer momento mais tarde, em **Gerir → Clientes autorizados**. Aí adiciona um cliente com um **código QR** (que também configura o Nightscout no cliente) ou com um **PIN**, e atribui-lhe uma **função**.
+Não tem de configurar nada neste ecrã agora; pode emparelhar clientes em qualquer momento mais tarde, em **Gerir → Clientes autorizados**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - "**Clientes autorizados**" — gerir os dispositivos cliente emparelhados que podem controlar este telefone principal.
-- "**Aceitação de dados do Nightscout**" — aceitar tratamentos e dados introduzidos diretamente no Nightscout (a forma antiga e menos segura) está agora desativado por predefinição. Só abra estas definições se ainda precisar disso, _por exemplo_ para introduzir dados através do Nightscout ou de apps de terceiros.
 
-Quando o controlo pelos clientes já está ativo — sempre no [Modo simples](#preferences-simple-mode) — este telefone está em [modo reforçado](#client-master-control-hardened-mode): só aceita alterações de clientes emparelhados, por isso o ecrã explica o modo reforçado em vez de oferecer as definições "**Aceitação de dados do Nightscout**".
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![Controlo pelos clientes](../images/setup-wizard/Wizard-ClientControl.png)
-
-"**Aceitação de dados do Nightscout**" abre as definições de "**Sincronização**", onde cada tipo de dados recebidos do Nightscout tem o seu próprio interruptor:
-
-![Definições de aceitação de dados do Nightscout](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Toque em "**SEGUINTE**" para ir para o ecrã seguinte.
 
@@ -341,7 +334,7 @@ Há muitas fontes disponíveis — percorra a lista e selecione a que usa:
 
 ![Fonte da Glicose](../images/setup-wizard/Wizard-BGSource.png)
 
-Quando seleciona uma fonte, o seu cartão expande-se e mostra dois botões: "**Definições**" para ajustar a forma como os dados são recebidos, e "**Abrir plugin**" para abrir o ecrã da própria fonte. No exemplo abaixo, está selecionado o **BYODA**. Algumas fontes não têm nada para configurar nesta fase, por isso normalmente pode passar logo para o ecrã seguinte:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". No exemplo abaixo, está selecionado o **BYODA**. Algumas fontes não têm nada para configurar nesta fase, por isso normalmente pode passar logo para o ecrã seguinte:
 
 ![Definições da Fonte da Glicose](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
