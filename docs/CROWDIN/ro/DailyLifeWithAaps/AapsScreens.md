@@ -148,9 +148,8 @@ A validation is required after each selection.
 Trebuie să aflați de ce primiți glicemii duplicat:
 
 * Este activată puntea Dexcom pe site-ul Nightscout? Dezactivați puntea în panoul de administrare al instanței Nightscout, editați variabila "enable" și eliminați partea "bridge" de acolo. (Pentru Heroku [detaliile pot fi găsite aici](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Sunt multiple surse care încarcă glicemia în Nightscout? If you use the BYODA app, enable the upload in **AAPS** but do not enable it in xDrip, if you use that.
+* Sunt multiple surse care încarcă glicemia în Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Aveți vreo persoană care ar putea primi glicemia, dar care o încarcă din nou pe site-ul dumneavoastră Nightscout?
-* Last resort: In [NSClient settings](#Preferences-nsclient), select the Synchronization settings and disable the "Receive CGM data from NS" option.
 
 To remove the warning immediately and get your loop correcting again, delete the duplicate entries from the BG source screen: tap the shortcut in the bottom bar. Citirea duplicată este evidențiată cu roșu. Long press a reading to start selecting, tick the duplicates and tap the trash icon at the top right.
 
