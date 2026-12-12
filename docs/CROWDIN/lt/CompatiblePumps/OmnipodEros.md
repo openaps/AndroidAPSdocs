@@ -862,7 +862,7 @@ Pod kartais sugenda dėl įvairių priežasčių, taip pat ir dėl paties Pod ap
 
 ### Kaip išvengti 49 Pod klaidos
 
-Ši klaida susijusi su netinkama Pod būsena komandai arba su klaida vykdant insulino suleidimo komandą. Rekomenduojame Nightscout sinchronizavimą nustatyti į režimą *tik siųsti*: Nightscout kliento sinchronizavimo nustatymuose visos parinktys „Gauti ... iš NS“ turi likti išjungtos (žr. [Nightscout](../SettingUpAaps/Nightscout.md)), kad būtų išvengta galimų klaidų.
+Ši klaida susijusi su netinkama Pod būsena komandai arba su klaida vykdant insulino suleidimo komandą. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Perspėjimai „Pompa nepasiekiama“
 
