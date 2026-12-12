@@ -108,7 +108,7 @@
 
 **Previsioni** = previsioni della **glicemia** futura, basate su calcoli diversi. Maggiori informazioni → [Wiki - 'linee di previsione'](#aaps-screens-prediction-lines).
 
-**Profilo** = le impostazioni di base della terapia dell'utente (velocità basale, **DIA**, **IC**, **ISF**, target di **glicemia**). **AAPS** usa solo i profili creati in **AAPS** (**Gestisci** → **Profilo**), ma i **Profili** di **Nightscout** possono essere copiati (sincronizzati) in **AAPS**. Maggiori informazioni → [Wiki - 'Il tuo profilo AAPS'](../SettingUpAaps/YourAapsProfile.md).
+**Profilo** = le impostazioni di base della terapia dell'utente (velocità basale, **DIA**, **IC**, **ISF**, target di **glicemia**). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Maggiori informazioni → [Wiki - 'Il tuo profilo AAPS'](../SettingUpAaps/YourAapsProfile.md).
 
 **Cambio profilo** = passaggio (temporaneo) del **Profilo** dell'utente a un altro **Profilo** salvato in **AAPS**.
 
