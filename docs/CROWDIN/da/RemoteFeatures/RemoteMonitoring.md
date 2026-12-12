@@ -14,7 +14,7 @@ __AAPS__ har flere funktioner til fjernovervågning af børn med type 1-diabetes
 
 ## Værktøjer og apps til fjernovervågning
 
-- [Nightscout](https://nightscout.github.io/) i en webbrowser (mest visning af data).
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md) er en forenklet version af __AAPS__, som kan følge __AAPS__ på hovedenheden og, når den er **parret**, sende fjernkommandoer: kulhydrater, __midlertidige mål__, __profilskift__ og endda boluser (se [Styring mellem hovedenhed ↔ klient](#client-master-control)). Der er 3 apps: [AAPSClient, AAPSClient2 og AAPSClient3 til download](https://github.com/nightscout/AndroidAPS/releases/), så en omsorgsperson kan følge op til tre forskellige personer fra den samme telefon (f.eks. to børn med type 1-diabetes, hver med deres egen Nightscout-konto og deres egen __AAPS__-hovedenhed).
 - Dexcom Follow, hvis du bruger den originale Dexcom-app (kun BS-værdier).
 - [xDrip](../CompatibleCgms/xDrip.md) i følgertilstand (mest BS-værdier og **alarmer**).
@@ -25,7 +25,7 @@ __AAPS__ har flere funktioner til fjernovervågning af børn med type 1-diabetes
 
 Et smartur kan være et meget nyttigt værktøj til at hjælpe med at styre __AAPS__ hos børn med type 1-diabetes. Der er et par forskellige muligheder:
 
-- Mulighed 1 - Hvis __AAPSClient__ er installeret på omsorgspersonens telefon, kan [AAPSClient-appen til Wear OS](https://github.com/nightscout/AndroidAPS/releases/) installeres på et kompatibelt smartur, der er forbundet til omsorgspersonens telefon. Det viser aktuelt __BS__, loop-status og bolushistorik og gør det muligt at indtaste kulhydrater og ændre __midlertidige mål__ og __profil__. Hvis klienten er **parret** med hovedenheden, kan uret også starte en **bolus**: kommandoen sendes via klienten til hovedenheden, som bekræfter og leverer den (se [Styring mellem hovedenhed ↔ klient](#client-master-control)).
+- Mulighed 1 - Hvis __AAPSClient__ er installeret på omsorgspersonens telefon, kan [AAPSClient-appen til Wear OS](https://github.com/nightscout/AndroidAPS/releases/) installeres på et kompatibelt smartur, der er forbundet til omsorgspersonens telefon. This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - Mulighed 2 - [AAPS-appen til Wear OS](../WearOS/WearOsSmartwatch.md) kan også bygges og installeres på et kompatibelt smartur, der er forbundet til barnets telefon, men bæres af omsorgspersonen. Det omfatter alle funktionerne ovenfor og desuden muligheden for at give en insulinbolus direkte, uden at skulle tage telefonen fra barnet.
 - Mulighed 3 - Kun visning: et ur, som **AAPS** ikke understøtter direkte (Xiaomi, Amazfit eller et Wear OS-ur, der viser en komplikation), kan vise glukose, IOB, COB og loop-status via en ledsagerapp som WatchDrip+ eller GlucoDataHandler. Appen får data fra pluginet **Eksterne ledsagerapps** på den telefon med **AAPS** eller **AAPSClient**, som uret er forbundet til. Se [Eksterne ledsagerapps](#watches-external-companion-apps).
 
