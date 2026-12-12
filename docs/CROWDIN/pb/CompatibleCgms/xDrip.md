@@ -22,9 +22,9 @@ Verifique se `Automatic Calibration` (7) está desativado. Se a caixa de `Automa
 
 Toque em `Extra Options`(8)
 
-    {admonition} Aviso de segurança
+    {admonition} Safety warning
     :class: warning
-    Você deve desativar "Upload treatments" no xDrip; caso contrário, os tratamentos podem ser duplicados no AAPS, o que leva a valores errados de COB e IOB.
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 Desative `Upload treatments`(9) e garanta que você **NÃO** vai usar `Back-fill data` (11).
 
