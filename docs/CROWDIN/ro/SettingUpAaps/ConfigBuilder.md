@@ -41,7 +41,7 @@ The same icon also appears **inside the settings**, next to the individual prefe
 
 ![Setările unui modul — pictograma telefon marchează preferințele sincronizate](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL**, **access token** and **websockets** are set on each phone individually, so they do **not** show the mobile icon.
+Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
