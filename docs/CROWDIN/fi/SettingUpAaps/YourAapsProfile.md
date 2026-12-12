@@ -329,13 +329,7 @@ Nyt voit siirtyä [Profiili-näkymään](#your-aaps-profile-create-and-edit-prof
 
 ### Profiilien muokkaaminen Nightscoutista
 
-Jos asetus on käytössä, suoraan Nightscoutissa tehdyt **profiilin** muutokset voidaan vastaanottaa **AAPS**:ään. Asetuksen nimi on ”**Vastaanota profiilivarasto NS:stä**”, ja se kuuluu **Tietojen vastaanotto Nightscoutista** -asetuksiin (tietojen vastaanotto Nightscoutista on oletuksena pois päältä, katso [ohjatun käyttöönoton Client-ohjaus -vaihe](../SettingUpAaps/SetupWizard.md)). Löydät asetuksen nopeasti päänäkymän **hakupalkilla** (search bar). Kun client-ohjaus on käytössä, asetus on piilotettu eikä **AAPS** ota vastaan profiilin muutoksia Nightscoutista ([kovennettu tila](#client-master-control-hardened-mode)). Muokkaa profiilia sen sijaan yhdistetyllä client-laitteella tai lataa se kerran **Täysi synkronointi** -toiminnolla.
-
-Tästä voi olla apua, kun aiot tehdä suuria muutoksia laajempaan **profiiliin**. Ne on helpompi syöttää verkkokäyttöliittymän kautta, _esim._ kun kopioit tietoja käsin laskentataulukosta.
-
-Tätä varten on kuitenkin tärkeää kloonata Nightscout-editorissa koko **tietue** (database record), joka sisältää useita profiileja (sininen nuoli alla olevassa kuvakaappauksessa). Uusissa tietueissa on silloin nykyinen päivämäärä. Tallennuksen jälkeen muutetun tai uuden **profiilin** voi aktivoida **AAPS**:ssä tavallisella [profiilin vaihdolla](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Tietueiden kloonaus](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Kahden profiilin vertailu
