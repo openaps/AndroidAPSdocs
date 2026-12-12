@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Bare følge (uten fjernstyring)
 
 I tillegg til de mange mulighetene for å fjernstyre _og_ følge **AAPS** som er beskrevet under [Fjernstyring av AAPS](../RemoteFeatures/RemoteControl.md), finnes det flere apper og enheter som fellesskapet har utviklet, for bare å følge tallene (glukoseverdier og annen informasjon), uten å styre **AAPS**.
 
@@ -62,7 +62,7 @@ Fordeler (rapportert av brukere):
 
 * Smart utsettelse, så den varsler ikke hvis verdiene beveger seg i riktig retning
 
-* Det finnes en Care-fane som ser ut til å la deg sette et nytt midlertidig mål for en viss varighet, slette det midlertidige målet eller registrere karbohydrater. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Det finnes en Care-fane som ser ut til å la deg sette et nytt midlertidig mål for en viss varighet, slette det midlertidige målet eller registrere karbohydrater. **AAPS** tar ikke imot disse endringene fra Nightscout, så de endrer ikke det **AAPS** gjør.
 
 Ulemper (rapportert av brukere)
 
