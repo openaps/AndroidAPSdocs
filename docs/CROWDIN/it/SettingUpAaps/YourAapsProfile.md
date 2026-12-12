@@ -329,13 +329,7 @@ Essendo un'impostazione fondamentale del tuo sistema di loop, i tuoi **Profili**
 
 ### Modificare i profili da Nightscout
 
-Se è attivo, le modifiche al **Profilo** fatte direttamente in Nightscout possono essere ricevute in **AAPS**. L'impostazione si chiama "**Ricevi il profilo da NS**" e fa parte delle opzioni di **Accettazione dati Nightscout** (l'accettazione dei dati da Nightscout è disattivata per impostazione predefinita, vedi il [passo Controllo client della Configurazione guidata](../SettingUpAaps/SetupWizard.md)); la trovi subito con la **barra di ricerca** nella schermata principale. Se il controllo client è attivo, l'impostazione è nascosta e **AAPS** non prende nessuna modifica al profilo da Nightscout ([modalità protetta](#client-master-control-hardened-mode)); modifica invece il profilo su un client accoppiato, oppure caricalo una volta con **Sincronizzazione completa**.
-
-Può essere utile prima di fare grandi modifiche a un **Profilo** più esteso. Possono essere inseriti più facilmente tramite l'interfaccia web, _ad es._ per copiare a mano i dati da un foglio di calcolo.
-
-Per farlo, però, è importante clonare l'intero **record del database**, che contiene diversi profili, nell'editor di Nightscout (freccia blu nello screenshot qui sotto). Il nuovo record del database avrà quindi la data attuale. Dopo il salvataggio, il **Profilo** modificato/nuovo può essere attivato in **AAPS** con un normale [Cambio profilo](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Clonare i record del database](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Confrontare due profili
