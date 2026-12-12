@@ -173,7 +173,7 @@ Met de knop **Dupliceren** in regel **2** kun je een kopie maken van een **Profi
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-Dit tabblad toont alle notities en careportal-invoer die in Nightscout zijn opgeslagen.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Bedrijfsmodus
