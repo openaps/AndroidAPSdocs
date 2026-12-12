@@ -108,7 +108,7 @@
 
 **Prognoser** (Predictions) = prognoser för framtida **BG** utifrån olika beräkningar. Mer info → [Wiki - 'prognoslinjer'](#aaps-screens-prediction-lines).
 
-**Profil** (Profile) = dina grundläggande behandlingsinställningar (basaldos, **DIA**, **IC**, **ISF**, **BG**-målvärde). **AAPS** använder bara profiler som har skapats i **AAPS** (**Hantera** → **Profil**), men **profiler** från **Nightscout** kan kopieras (synkroniseras) till **AAPS**. Mer info → [Wiki - 'Din AAPS-profil'](../SettingUpAaps/YourAapsProfile.md).
+**Profil** (Profile) = dina grundläggande behandlingsinställningar (basaldos, **DIA**, **IC**, **ISF**, **BG**-målvärde). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Mer info → [Wiki - 'Din AAPS-profil'](../SettingUpAaps/YourAapsProfile.md).
 
 **Profilbyte** (Profile switch) = (tillfälligt) byte från din **profil** till en annan **profil** som är sparad i **AAPS**.
 
