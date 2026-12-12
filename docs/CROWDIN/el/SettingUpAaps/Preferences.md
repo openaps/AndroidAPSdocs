@@ -166,7 +166,6 @@
 
 ![Ρυθμίσεις > xDrip+ BG](../images/preferences/settings_xdrip.png)
 
-- **Αποστολή δεδομένων γλυκόζης στο NS**: το **AAPS** στέλνει στο Nightscout τις τιμές γλυκόζης που λαμβάνει. Ενεργοποιήστε το μόνο αν η ίδια η εφαρμογή του CGM δεν τις στέλνει ήδη.
 - **Καταγραφή αλλαγής αισθητήρα**: δημιουργεί αυτόματα ένα συμβάν θεραπείας «αλλαγή αισθητήρα» όταν τοποθετείται ο αισθητήρας.
 
 ## Η κύρια οθόνη
@@ -377,20 +376,14 @@
 - Ορίστε τη *Διεύθυνση Nightscout* σας (π.χ. <https://yoursitename.yourplatform.dom>).
 - **Βεβαιωθείτε ότι η διεύθυνση URL είναι ΧΩΡΙΣ /api/v1/ στο τέλος.**
 - Στο Nightscout, δημιουργήστε ένα *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (χρειάζεται [Nightscout 15](https://nightscout.github.io/update/update/) για να χρησιμοποιηθεί το V3 API) και γράψτε το στο **Διακριτικό πρόσβασης Nightscout** (όχι το API Secret σας!). Στο **AAPSClient** μπορείτε αντί γι' αυτό να σαρώσετε τον κωδικό QR του κύριου τηλεφώνου, που ρυθμίζει ένα δικό του διακριτικό (token) για τον πελάτη. Ένας πελάτης που έκανε σύζευξη με το PIN παίρνει το δικό του διακριτικό από το κύριο τηλέφωνο μετά τη σύζευξη. Δείτε [Το δικό του διακριτικό Nightscout του πελάτη](#client-master-control-own-token).
-- Αυτό επιτρέπει την ανάγνωση και την εγγραφή δεδομένων ανάμεσα στον ιστότοπο Nightscout και το **AAPS**.
 - Ελέγξτε προσεκτικά για τυπογραφικά λάθη εδώ, αν έχετε κολλήσει στο Βήμα 1.
-- Αφήστε ενεργό το «Χρήση websockets» (συνιστάται). Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα.
 
 (Preferences-nsclient-synchronization)=
 ### Συγχρονισμός
 
-![Επιλογές συγχρονισμού](../images/preferences/settings_nsclient_sync.png)
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-Οι επιλογές συγχρονισμού εξαρτώνται από τον τρόπο που θέλετε να χρησιμοποιείτε το **AAPS**.
-
-Μπορείτε να επιλέξετε ποια δεδομένα θέλετε να [στέλνετε στο Nightscout και να λαμβάνετε από αυτό](#Nightscout-aaps-settings).
-
-Όσο είναι ενεργός ο έλεγχος από πελάτες (πάντα στην απλή λειτουργία), αυτές οι ρυθμίσεις είναι κρυμμένες: το **AAPS** είναι τότε σε [ενισχυμένη λειτουργία](#client-master-control-hardened-mode), δεν δέχεται αλλαγές που γίνονται απευθείας στο Nightscout και στέλνει όλα τα δεδομένα του.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Επιλογές συναγερμού
 
@@ -399,13 +392,14 @@
 - Οι επιλογές συναγερμού σας επιτρέπουν να επιλέξετε ποιους συναγερμούς του Nightscout θα χρησιμοποιεί η εφαρμογή. Το **AAPS** θα ηχήσει συναγερμό όταν ενεργοποιηθεί ένας συναγερμός του Nightscout.
 - Για να ηχήσουν οι συναγερμοί, πρέπει να ορίσετε τις τιμές συναγερμού Urgent High, High, Low και Urgent Low στις [μεταβλητές του Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Λειτουργούν μόνο όσο έχετε σύνδεση με το Nightscout και προορίζονται για γονείς/φροντιστές.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - Αν η πηγή **CGM** είναι στο τηλέφωνό σας (π.χ. xDrip ή BYODA), τότε χρησιμοποιήστε τους συναγερμούς της αντί για τους συναγερμούς του Nightscout.
 - Οι Ανακοινώσεις NS εμφανίζουν τις [ανακοινώσεις](https://nightscout.github.io/nightscout/discover/#announcement) του Nightscout στις ειδοποιήσεις του **AAPS**.
 - Μπορείτε να αλλάξετε τα όρια των συναγερμών για παλιά δεδομένα και για επείγοντα παλιά δεδομένα, όταν δεν λαμβάνονται δεδομένα από το Nightscout για ορισμένο χρόνο.
 
 ### Απομακρυσμένος έλεγχος
 
-Ο διακόπτης «**Να επιτρέπεται ο έλεγχος από πελάτες**» δεν βρίσκεται πια σε αυτές τις ρυθμίσεις: είναι στο πάνω μέρος του **Διαχείριση → Εξουσιοδοτημένοι πελάτες**, όπου διαχειρίζεστε τους συζευγμένους πελάτες. Δείτε τη σχετική σελίδα [Έλεγχος κύριας συσκευής ↔ πελάτη](../RemoteFeatures/ClientMasterControl.md), μαζί με την [ενισχυμένη λειτουργία](#client-master-control-hardened-mode), που ενεργοποιεί αυτός ο διακόπτης.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Ρυθμίσεις σύνδεσης
 
