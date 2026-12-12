@@ -148,9 +148,8 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 你需要找出为什么会收到重复的BG：
 
 * 你的Nightscout站点是否启用了Dexcom桥接？通过访问你的Nightscout实例的管理面板，编辑“enable”变量并删除“bridge”部分来禁用桥接。（有关 Heroku，[可在此处找到详细信息](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku)。）
-* 是否有多个源将你的BG上传到Nightscout？如果您使用 BYODA 应用，请在 **AAPS** 中启用上传；如果您也使用 xDrip，请不要在 xDrip 中启用上传。
+* 是否有多个源将你的BG上传到Nightscout？ **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * 是否有关注者可能收到你的BG但又将其再次上传到你的Nightscout站点？
-* 最后的办法：在 [NSClient 设置](#Preferences-nsclient)中，选择同步设置，并禁用“从 NS 接收 CGM 数据”选项。
 
 要立即消除警告并让闭环重新开始矫正，请在血糖来源界面中删除重复的条目：点击底部栏中的快捷方式。重复的读数以红色突出显示。长按一个读数开始选择，勾选重复的读数，然后点击右上角的垃圾桶图标。
 
