@@ -329,13 +329,7 @@ Je **Profielen** zijn een kerninstelling van je loopsysteem. Ze zijn erg gevoeli
 
 ### Profielen bewerken vanuit Nightscout
 
-Als dit is ingeschakeld, kan **AAPS** wijzigingen in het **Profiel** ontvangen die direct in Nightscout zijn gemaakt. De instelling heet "**Ontvang profielgegevens van NS**" en hoort bij de opties voor **Nightscout-gegevensacceptatie** (het accepteren van gegevens uit Nightscout staat standaard uit, zie de [stap Client besturing van de Installatiewizard](../SettingUpAaps/SetupWizard.md)). Je vindt de instelling snel met de **zoekbalk** op het hoofdscherm. Zolang client besturing aan staat, is deze instelling verborgen en neemt **AAPS** geen profielwijzigingen uit Nightscout over ([beveiligde modus](#client-master-control-hardened-mode)). Bewerk het profiel dan op een gekoppelde client, of laad het één keer met **Volledige synchronisatie**.
-
-Dit kan handig zijn als je grote wijzigingen gaat maken in een uitgebreider **Profiel**. Ze zijn makkelijker in te voeren via de webinterface, _bijv._ om gegevens met de hand uit een spreadsheet over te nemen.
-
-Hiervoor is het wel belangrijk om in de Nightscout-editor het hele **databaserecord** met meerdere profielen te klonen (blauwe pijl op de screenshot hieronder). De nieuwe databaserecords krijgen dan de huidige datum. Na het opslaan kun je het gewijzigde/nieuwe **Profiel** in **AAPS** activeren met een gewone [Profiel wissel](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Databaserecords klonen](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Twee profielen vergelijken
