@@ -1,4 +1,5 @@
-# AAPS 팔로우하기 (AAPS 시스템과 상호 작용 없음)
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Following only (no remote control)
 
 [AAPS 원격 제어](../RemoteFeatures/RemoteControl.md)에 설명된 **AAPS**를 원격으로 제어_하고_ 팔로우하는 여러 방법 외에도, 커뮤니티가 개발한 앱과 장치가 몇 가지 더 있습니다. 이것들은 **AAPS**와 상호 작용하지 않고 숫자(혈당 값과 기타 정보)만 팔로우합니다.
 
@@ -61,7 +62,7 @@ Dexcom Follow를 사용하려면, 사용하는 앱에 따라 BYODA에서 직접 
 
 * 스마트 일시 중지: 혈당이 올바른 방향으로 움직이고 있으면 알리지 않음
 
-* Care 탭이 있으며, 이 탭에서 일정 시간 동안 새 임시 목표를 설정하거나, 임시 목표를 삭제하거나, 탄수화물을 입력할 수 있는 것으로 보입니다.
+* Care 탭이 있으며, 이 탭에서 일정 시간 동안 새 임시 목표를 설정하거나, 임시 목표를 삭제하거나, 탄수화물을 입력할 수 있는 것으로 보입니다. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 단점 (사용자 보고)
 
