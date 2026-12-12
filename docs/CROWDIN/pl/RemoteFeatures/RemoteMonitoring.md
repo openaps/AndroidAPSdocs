@@ -14,7 +14,7 @@ __AAPS__ oferuje kilka funkcji do zdalnego monitorowania dzieci z cukrzycą typu
 
 ## Narzędzia i aplikacje do zdalnego monitorowania
 
-- [Nightscout](https://nightscout.github.io/) w przeglądarce internetowej (głównie wyświetlanie danych).
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md) to uproszczona wersja __AAPS__, która może obserwować główny __AAPS__ (master), a po **sparowaniu** wysyłać zdalne polecenia: węglowodany, __Cele tymczasowe__, __Zmiany Profilu__, a nawet bolusy (zobacz [Sterowanie Master ↔ Client](#client-master-control)). Są 3 aplikacje: [AAPSClient, AAPSClient2 i AAPSClient3 do pobrania](https://github.com/nightscout/AndroidAPS/releases/), więc opiekun może obserwować do trzech różnych osób z jednego telefonu (np. dwoje dzieci z cukrzycą typu 1, każde z własnym kontem Nightscout i własnym głównym __AAPS__).
 - Dexcom Follow, jeśli używasz oryginalnej aplikacji Dexcom (tylko wartości BG).
 - [xDrip](../CompatibleCgms/xDrip.md) w trybie obserwującego (follower) (głównie wartości BG i **alarmy**).
@@ -25,7 +25,7 @@ __AAPS__ oferuje kilka funkcji do zdalnego monitorowania dzieci z cukrzycą typu
 
 Smartwatch może być bardzo przydatnym narzędziem do zarządzania __AAPS__ u dzieci z cukrzycą typu 1. Możliwych jest kilka różnych opcji:
 
-- Opcja 1 - Jeśli __AAPSClient__ jest zainstalowany na telefonie opiekuna, na kompatybilnym smartwatchu połączonym z telefonem opiekuna można zainstalować [aplikację AAPSClient WearOS](https://github.com/nightscout/AndroidAPS/releases/). Pokazuje aktualną __BG__, stan pętli i historię bolusów oraz pozwala wprowadzać węglowodany, __Cele tymczasowe__ i zmiany __Profilu__. Jeśli urządzenie opiekuna jest **sparowane** z urządzeniem pacjenta, zegarek może też podać **bolus**: polecenie idzie przez urządzenie opiekuna do urządzenia pacjenta, które je potwierdza i podaje bolus (zobacz [Sterowanie Master ↔ Client](#client-master-control)).
+- Opcja 1 - Jeśli __AAPSClient__ jest zainstalowany na telefonie opiekuna, na kompatybilnym smartwatchu połączonym z telefonem opiekuna można zainstalować [aplikację AAPSClient WearOS](https://github.com/nightscout/AndroidAPS/releases/). This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - Opcja 2 - Można też zbudować [aplikację AAPS WearOS](../WearOS/WearOsSmartwatch.md) i zainstalować ją na kompatybilnym smartwatchu, który jest połączony z telefonem dziecka, ale noszony przez opiekuna. Obejmuje to wszystkie funkcje wymienione powyżej, a także możliwość podania bolusa insuliny bezpośrednio, bez potrzeby zabierania telefonu dziecku.
 - Opcja 3 - Tylko wyświetlanie: zegarek, którego **AAPS** nie obsługuje bezpośrednio (Xiaomi, Amazfit lub zegarek z Wear OS z komplikacją), może wyświetlać glukozę, IOB, COB i stan pętli przez aplikację towarzyszącą, np. WatchDrip+ lub GlucoDataHandler. Dane dostarcza wtyczka **Zewnętrzne aplikacje towarzyszące** w telefonie z **AAPS** lub **AAPSClient**, z którym zegarek jest połączony. Zobacz [Zewnętrzne aplikacje towarzyszące](#watches-external-companion-apps).
 
