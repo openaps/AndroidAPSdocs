@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![Настройките на плъгин – иконата на телефон отбелязва синхронизираните настройки](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Елементите **без** иконата се задават **поотделно на всяко устройство**. Най-важният пример е самата връзка **NSClientV3 (Комуникация)** – **Nightscout адрес**, **токенът за достъп** и **websockets** се задават на всеки телефон поотделно, затова **не** показват иконата на телефон.
+Елементите **без** иконата се задават **поотделно на всяко устройство**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
