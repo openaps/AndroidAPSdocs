@@ -7,8 +7,8 @@
 
 Существует 4 наиболее эффективных инструмента для удаленного управления **AAPS**:
 
-1) [SMS команды](#RemoteControl_SMS-Commands) (телефон фолловера может быть на Android или iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (устройство фолловера — телефон или планшет на Android либо компьютер с Windows, Mac или Linux; на iPhone [приложение нужно собрать самостоятельно](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS или другой компьютер/устройство), в основном для слежения: см. примечание об [управлении с клиентов](#client-master-control) в этом разделе.  
-4) [Смарт-часы](#RemoteControl_smartwatches) (Android)
+1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
+4) [Smartwatches](#RemoteControl_smartwatches) (Android)
 
 Первые три подходят в основном для опекунов/родителей, а смарт-часы очень полезны и для опекунов/родителей, **и** для самих взрослых с диабетом.
 
@@ -74,11 +74,11 @@ APK **AAPSClient** теперь можно:
 
 - Введите **код доступа Nightscout** в тех же настройках. Следуйте указаниям [здесь](https://nightscout.github.io/nightscout/security/#create-a-token). На телефоне с **AAPS** используйте **токен администратора**: с ним **AAPS** создает собственный токен для каждого телефона фолловера.
 
-- Включите **Использовать websockets** на **обоих** телефонах. Websockets **обязательны** для удаленного управления из **AAPSClient** на обоих телефонах. Без них **AAPSClient** может следить за **AAPS**, но не может им управлять. На обоих телефонах они также ускоряют синхронизацию за счет немного большего расхода батареи.
+- Websockets **обязательны** для удаленного управления из **AAPSClient**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
 
   Ваш хостинг Nightscout должен поддерживать websockets. Если соединение websocket постоянно обрывается, удаленное управление не работает. См. [Устранение неполадок NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-![Настройки > NSClientV3 с URL-адресом Nightscout, кодом доступа Nightscout и параметром «Использовать websockets»](../images/preferences/settings_nsclient.png)
+![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
 
 
 Пользователь должен убедиться, что и __AAPSClient__, и __AAPS__ показывают «подключено» на экране **NSClientV3** каждого телефона. Теперь **AAPSClient** следит за **AAPS** (ГК, терапия, профиль), но еще не может им управлять: выполните сопряжение двух телефонов, как описано ниже.
@@ -88,7 +88,7 @@ APK **AAPSClient** теперь можно:
 
 Начиная с версии 4 **AAPS**, **AAPSClient** управляет **AAPS** через защищенное **сопряженное** соединение. Одной синхронизации недостаточно: пока телефоны не сопряжены, **AAPSClient** показывает только **Управление** с **Профилем** только для просмотра и **Сопряжение с мастером**.
 
-1. На телефоне с **AAPS** откройте **Управление → Авторизованные клиенты** и включите **Разрешить управление с клиентов** (по умолчанию выключено, а в Простом режиме всегда включено).
+1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
 2. Нажмите **+**, введите имя телефона фолловера, выберите способ настройки и его **роль**:
    - **QR-код: Nightscout и сопряжение** — **AAPS** показывает QR-код, который одним сканированием настраивает Nightscout на телефоне фолловера и выполняет сопряжение. Для этого в настройках NSClientV3 телефона с **AAPS** нужен токен администратора.
    - **PIN-код** — для телефона фолловера без камеры, уже подключенного к Nightscout: запишите одноразовый **PIN-код** (действует около двух минут).
@@ -119,9 +119,7 @@ APK **AAPSClient** теперь можно:
 
 **AAPSClient** позволяет опекуну удаленно, через мобильную сеть или интернет, делать большинство настроек, доступных прямо в **AAPS**, **включая болюсы инсулина**. Каждая команда подписывается и отправляется через Nightscout на телефон с **AAPS**, который проверяет ее по своим данным, ограничивает, показывает вам свое подтверждение и только потом выполняет. **AAPSClient** _может_ быть гораздо быстрее, чем [SMS команды](../RemoteFeatures/SMSCommands.md), особенно для команд, которым нужна аутентификация.
 
-События терапии, введенные в Nightscout другим способом (например, на сайте Nightscout), не применяются, пока включено управление с клиентов: тогда **AAPS** находится в [защищенном режиме](#client-master-control-hardened-mode) и принимает изменения только от сопряженных клиентов. Когда управление с клиентов выключено, они применяются, только если включены соответствующие параметры **Получать** в [разделе «Синхронизация» настроек NSClient](#Preferences-nsclient-synchronization).
-
-Удаленное управление через **AAPSClient** рекомендуется, только если синхронизация работает хорошо (_т. е._ вы не видите нежелательных изменений данных, например самопроизвольного изменения ВЦ, временного базала и т. д.).
+Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 ### AAPSClient с функциями для смарт-часов
 
@@ -165,7 +163,7 @@ APK **AAPSClient** теперь можно:
 3. Недавний график глюкозы с событиями терапии (углеводы, болюсы)
 4. Долгосрочный график глюкозы
 5. Меню «гамбургер» для настройки отображения, создания отчетов, редактирования профилей и инструментов администратора Nightscout
-6. Меню «**+**» для ввода событий терапии (см. [ниже](#RemoteControl_nightscout-treatments), когда **AAPS** их применяет).
+6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
 7. Выбор другого периода времени для отображения
 8. Профиль базального инсулина
 9. Зеленая линия = прошлые значения глюкозы Синие линии = прогноз глюкозы
@@ -177,7 +175,7 @@ APK **AAPSClient** теперь можно:
 1. Ретроспективное редактирование в портале терапии
 2. Включение/выключение сигналов тревоги
 3. «Гамбургер» — для настройки параметров
-4. Портал терапии — записать событие терапии (см. [ниже](#RemoteControl_nightscout-treatments), когда **AAPS** их применяет)
+4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
 
 ![Верхняя панель Nightscout](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ APK **AAPSClient** теперь можно:
 Нажмите «обновить» (refresh) внизу страницы, чтобы закрыть всплывающее окно.
 
 (RemoteControl_nightscout-treatments)=
-### Отправка событий терапии через приложение Nightscout в AAPS
+### Treatments entered in the Nightscout app are not sent to AAPS
 
-В **AAPS** 4 поддерживаемый способ удаленного управления **AAPS** — **сопряженный AAPSClient**, см. [Управление «основной телефон ↔ клиент»](#client-master-control): у каждого клиента есть [роль](#client-master-control-roles), которая ограничивает его возможности, и каждая команда подписывается клиентом, а затем проверяется и подтверждается телефоном с **AAPS**. Пока включено управление с клиентов, телефон с **AAPS** находится в [защищенном режиме](#client-master-control-hardened-mode): события терапии, временные цели и переключения профиля, введенные на сайте Nightscout или в приложении Nightscout, **не** применяются. Тогда приложение Nightscout служит только для слежения.
-
-```{admonition} Only when client control is off
-:class: warning
-Если **Разрешить управление с клиентов** выключено в **Управление → Авторизованные клиенты** (и Простой режим выключен), **AAPS** применяет записи портала терапии из Nightscout только для тех типов данных, которые вы включили в **Получать** в [разделе «Синхронизация» настроек NSClientV3](#Preferences-nsclient-synchronization): углеводы, временные цели, переключения профиля и другие записи портала терапии. Инсулин так никогда не вводится: «Correction bolus», введенный в Nightscout, только *объявляется*, и **AAPS** учитывает его как активный инсулин, не вводя его. Такая настройка не рекомендуется для удаленного управления; используйте сопряженный **AAPSClient**.
-```
+В **AAPS** 4 поддерживаемый способ удаленного управления **AAPS** — **сопряженный AAPSClient**, см. [Управление «основной телефон ↔ клиент»](#client-master-control): у каждого клиента есть [роль](#client-master-control-roles), которая ограничивает его возможности, и каждая команда подписывается клиентом, а затем проверяется и подтверждается телефоном с **AAPS**. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
 
 Подробнее о возможностях **Nightscout** [здесь](https://nightscout.github.io/)
 
@@ -225,7 +218,7 @@ APK **AAPSClient** теперь можно:
 
 Подробнее [здесь](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-Хотя это может пригодиться для удаления внесенных (но не получивших болюса) углеводов, на практике эта функция плохо работает с **AAPS** и мы рекомендуем вносить такие изменения непосредственно через приложение **AAPS**.
+**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 
