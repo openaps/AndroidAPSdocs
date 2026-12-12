@@ -6,7 +6,7 @@
 
 Nightscout 是 **AAPS** 的報告與監控伺服器：**AAPS** 會將您的資料上傳至 Nightscout，而您或照護者可以透過 Nightscout 網站或追蹤者應用程式查看資料。 Nightscout 會儲存您的醫療資料、設定檔和治療紀錄，因此建議您留意 Nightscout 網站的安全性。
 
-在 **AAPS** 4 中，遠端控制不會透過 Nightscout 網站進行。啟用客戶端控制時（[強化模式](#client-master-control-hardened-mode)），直接輸入 Nightscout 的治療紀錄或目標值**不會由****AAPS** 套用。遠端指令會改由已配對的 **AAPSClient** 傳送；請參閱 [主端 ↔ 客戶端控制](#client-master-control)。
+在 **AAPS** 4 中，遠端控制不會透過 Nightscout 網站進行。 Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 遠端指令會改由已配對的 **AAPSClient** 傳送；請參閱 [主端 ↔ 客戶端控制](#client-master-control)。
 
 如果使用 Nightscout 作為 AAPS 的血糖資料來源，請務必格外謹慎。
 
@@ -20,25 +20,12 @@ Nightscout 的 `API_SECRET` 是你網站的主要密碼：切勿公開分享他�
 
 ### AAPS 設置
 
-是否接受來自 Nightscout 的資料（設定檔變更、治療紀錄等）由您自行決定，且預設為關閉。啟用客戶端控制（強化模式）或[簡易模式](#preferences-simple-mode)時，下方所述的切換選項會隱藏。
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* 您可以透過以下任一方式開啟 NSClientV3 外掛的**同步**設定： 1) **設定**（主畫面上的齒輪圖示）-> **NSClientV3** -> **同步**，或 2) **組態**（☰ 選單）-> **通訊** -> NSClientV3 下方的「**設定**」。
-* 啟用「上傳資料至 NS」。
-* 「將血糖資料上傳至 NS」位於血糖來源的設定中（**組態 → 血糖來源 → 設定**）。除非您的 AAPS 血糖資料來源是 Nightscout，否則請啟用此選項；如果是 Nightscout，則**不要**啟用。
-* 除非 Nightscout 是您的血糖資料來源，否則請勿啟用「從 NS 接收 CGM 資料」。
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### 不要從 Nightscout 同步
-
-停用所有「從 NS 接收……」選項，可確保 AAPS 不會套用任何 Nightscout 變更：
-
-![僅限 Nightscout 上傳](../images/preferences/settings_nsclient_sync.png)
-
-#### 接受來自 Nightscout 的變更
-
-啟用這些選項後，您便可透過 Nightscout 變更 AAPS 設定，例如修改或切換設定檔、設定臨時目標，以及新增會由 AAPS 納入計算的碳水化合物。只有在客戶端控制和簡易模式都關閉時，才會顯示這些選項。  
-請注意，胰島素治療紀錄只會用於「不要注射，只記錄」等計算。
-
-![已啟用 Nightscout 接收選項](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### 進一步的安全設置
 
