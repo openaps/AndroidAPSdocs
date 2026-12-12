@@ -148,9 +148,8 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 중복 혈당 값이 왜 생기는지 원인을 찾아야 합니다.
 
 * Nightscout 사이트에서 Dexcom bridge가 활성화되어 있습니까? Nightscout 인스턴스의 관리 패널로 가서 "enable" 변수를 편집하고 그곳에서 "bridge" 부분을 지워 bridge를 끄십시오. (Heroku의 경우 [자세한 내용은 여기에 있습니다](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* 여러 소스가 혈당을 Nightscout에 업로드하고 있습니까? BYODA 앱을 사용한다면 **AAPS**에서 업로드를 켜고, xDrip을 함께 사용한다면 xDrip에서는 켜지 마십시오.
+* 여러 소스가 혈당을 Nightscout에 업로드하고 있습니까? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * 혈당을 받은 다음 다시 Nightscout 사이트에 업로드하는 팔로워가 있습니까?
-* 마지막 방법: [NSClient 설정](#Preferences-nsclient)에서 동기화 설정을 선택하고 "NS에서 CGM 데이터 받기" 옵션을 끄십시오.
 
 경고를 바로 없애고 루프가 다시 교정하게 하려면, 혈당 출처 화면에서 중복 항목을 삭제하십시오. 하단 바의 바로가기를 누르면 됩니다. 중복된 측정값은 빨간색으로 강조 표시됩니다. 측정값을 길게 눌러 선택을 시작하고, 중복 항목에 체크한 다음 오른쪽 위의 휴지통 아이콘을 누르십시오.
 
