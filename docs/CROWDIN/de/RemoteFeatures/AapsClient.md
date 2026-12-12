@@ -75,11 +75,11 @@ Beim ersten Start führt **AAPSClient** denselben **Einrichtungsassistenten** au
 
 1. **Willkommen**, **Lizenzvereinbarung**, **Berechtigungen** und **Master-Passwort** – genau wie in der Haupt-App, siehe [AAPS Einrichtungsassistent](../SettingUpAaps/SetupWizard.md).
 2. Der Client fragt **nicht** nach den **Einheiten** oder den **unteren/oberen Grenzen**: Er übernimmt sie vom Haupt-Smartphone, sobald er mit Nightscout verbunden ist. Du siehst sie später in den **Einstellungen**. Dort zeigt ein kleines **Smartphone-Symbol**, dass sie [mit dem Haupt-Smartphone abgeglichen](#client-master-config-prefs) werden. Ändern kannst Du sie nur, wenn der Master erreichbar ist.
-3. **Vom Master aus einrichten** – öffne auf dem Master **Verwalten → Autorisierte Clients**, füge dieses Smartphone mit einem **QR-Code** hinzu und tippe hier auf **QR-Code scannen**. Ein einziger Scan richtet Nightscout mit einem eigenen Token für dieses Smartphone ein und koppelt es auch gleich, wenn es ein Code zum Koppeln ist. Das Smartphone übernimmt außerdem den Namen, mit dem es auf dem Master hinzugefügt wurde, als Namen dieser Instanz (Buchstaben mit Akzent werden zu einfachen Buchstaben, aus „Miloš“ wird „Milos“). **Nach dem Scan ist die Einrichtung abgeschlossen**: Der Assistent schließt sich, weil die nächsten Schritte nur noch zeigen würden, was der Code schon erledigt hat. Ohne QR-Code überspringst Du diesen Schritt. (Nicht auf einem Computer: Er hat keine Kamera, siehe [Die App bekommen](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Ein einziger Scan richtet Nightscout mit einem eigenen Token für dieses Smartphone ein und koppelt es auch gleich, wenn es ein Code zum Koppeln ist. Das Smartphone übernimmt außerdem den Namen, mit dem es auf dem Master hinzugefügt wurde, als Namen dieser Instanz (Buchstaben mit Akzent werden zu einfachen Buchstaben, aus „Miloš“ wird „Milos“). **Nach dem Scan ist die Einrichtung abgeschlossen**: Der Assistent schließt sich, weil die nächsten Schritte nur noch zeigen würden, was der Code schon erledigt hat. Ohne QR-Code überspringst Du diesen Schritt. (Nicht auf einem Computer: Er hat keine Kamera, siehe [Die App bekommen](#aapsclient-platforms).)
 
    ![The Set up from the master step with the Scan the QR code button](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Kommunikation** – die Liste bietet nur die Module an, die ein Follower braucht (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). Wenn Du keinen QR-Code gescannt hast, aktiviere **NSClientV3** und trage **dieselbe Nightscout-URL** wie auf dem Haupt-Smartphone sowie ein Zugriffstoken ein, mit eingeschalteten **Websockets** – genau wie unter [Synchronisation](#RemoteControl_aapsclient) beschrieben. Websockets sind für die Remote-Steuerung des **AAPSClient** auf beiden Smartphones **zwingend**.
+4. **Kommunikation** – die Liste bietet nur die Module an, die ein Follower braucht (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Communication step on the client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Beim ersten Start führt **AAPSClient** denselben **Einrichtungsassistenten** au
 
 ## Mit dem Master koppeln
 
-Öffne auf dem **Master** **Verwalten → Autorisierte Clients** und füge einen Client hinzu. Es gibt zwei Wege zu koppeln:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Es gibt zwei Wege zu koppeln:
 
 - **Mit einem QR-Code** (am schnellsten, wenn das Smartphone eine Kamera hat): Scanne den Code im Schritt „**Vom Master aus einrichten**“ des Assistenten oder über **Verwalten → Mit Master koppeln → QR-Code scannen** und bestätige mit „**Verwenden**“. Damit wird auch Nightscout eingerichtet.
 - **Mit der PIN**: Öffne auf dem **Client** den oben beschriebenen Schritt des Assistenten (oder **Verwalten → Mit Master koppeln**), gib die Einmal-PIN ein, die der Master anzeigt, und tippe auf „**Koppeln**“. Der Client zeigt dann an, wem er vertrauen wird. Bestätige mit „**Koppeln**“:
 
 ![Confirmation on the client before completing the pairing](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Im Assistenten schließt eine erfolgreiche Kopplung die Einrichtung ab und öffnet den Startbildschirm. Auf dem Master erscheint der Client in der Liste [Autorisierte Clients](#client_master_master_setup) als **Aktiv**. Danach zeigt **Verwalten → Mit Master koppeln** „*Bereits gekoppelt*“, die Rolle des Smartphones und ob der geschützte Modus eingeschaltet ist:
+Im Assistenten schließt eine erfolgreiche Kopplung die Einrichtung ab und öffnet den Startbildschirm. Auf dem Master erscheint der Client in der Liste [Autorisierte Clients](#client_master_master_setup) als **Aktiv**. Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Manage → Pair with master on a paired client: Already paired, Role: Caregiver, Hardened mode on](../images/v4/ClientMaster/pair_with_master_client.png) Den vollständigen Ablauf der Kopplung, Hinweise zur Sicherheit und die Fehlerbehebung findest Du unter [Master ↔ Client-Steuerung](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Den vollständigen Ablauf der Kopplung, Hinweise zur Sicherheit und die Fehlerbehebung findest Du unter [Master ↔ Client-Steuerung](#client_master_client_setup).
 
 Nach der Kopplung bekommt der Client vom Master ein eigenes Nightscout-Token (wenn der Master ein Admin-Token hat), das nur die Rechte hat, die ein Client braucht. Ein Token, das Du vielleicht eingetragen hast, verwendet er dann nicht mehr. **AAPSClient** schreibt selbst nie Behandlungen oder BZ-Werte in Nightscout: Alles, was die App tut, wird an den Master gesendet, und der schreibt es. Siehe [Das eigene Nightscout-Token des Clients](#client-master-control-own-token).
 
