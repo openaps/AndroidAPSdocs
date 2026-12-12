@@ -243,8 +243,6 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
 יש ללחוץ על "**אסימון גישה של Nightscout**" ולהזין את אסימון הגישה של שרת ה-Nightscout שלכם. ללא אסימון זה, הגישה לא תפעל. אם עדיין אין לכם אסימון, יש לעיין בתיעוד על הגדרת שרת הדיווח.
 
-יש להשאיר את "**שימוש ב־WebSockets**" מופעל, לתקשורת בזמן אמת עם Nightscout. Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים.
-
 את שאר החלקים אפשר להשאיר בינתיים עם ערכי ברירת המחדל. הם מתוארים כאן כדי שתדעו איפה למצוא אותם בהמשך:
 
 **אפשרויות התראה** — התראות Nightscout, הכרזות וספים לנתונים ישנים. יש להשאיר את המתגים כבויים בינתיים; פותחים אותם רק כדי להכיר את האפשרויות.
@@ -263,18 +261,13 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
 החל מגרסה 4 של **AAPS**, מכשירי לקוח שמריצים את **AAPSClient** יכולים להיות **מצומדים** לטלפון הזה (**המכשיר הראשי**) ולשלוט בו בעזרת פקודות חתומות שנשלחות דרך Nightscout. זו הדרך החדשה והמומלצת לשלוט ב-**AAPS** מרחוק — ההסבר המלא וההגדרה נמצאים ב-[שליטה בין מכשיר ראשי ↔ מכשיר לקוח](../RemoteFeatures/ClientMasterControl.md).
 
-אין צורך להגדיר דבר במסך הזה עכשיו; אפשר לצמד מכשירי לקוח בכל זמן מאוחר יותר דרך **ניהול ← לקוחות מורשים**. שם מוסיפים מכשיר לקוח בעזרת **קוד QR** (הוא גם מגדיר את Nightscout במכשיר הלקוח) או בעזרת **PIN**, ונותנים לו **תפקיד**.
+אין צורך להגדיר דבר במסך הזה עכשיו; אפשר לצמד מכשירי לקוח בכל זמן מאוחר יותר דרך **ניהול ← לקוחות מורשים**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - "**לקוחות מורשים**" — ניהול מכשירי הלקוח המצומדים שמורשים לשלוט במכשיר הראשי הזה.
-- "**קבלת נתונים מ־Nightscout**" — קבלה של טיפולים ונתונים שהוזנו ישירות ב-Nightscout (הדרך הישנה והפחות בטוחה) כבויה עכשיו כברירת מחדל. יש לפתוח את ההגדרות האלה רק אם עדיין צריך אותן, _למשל_ כדי להזין נתונים דרך Nightscout או דרך אפליקציות של צד שלישי.
 
-כאשר השליטה ממכשיר לקוח כבר מופעלת — תמיד ב[מצב פשוט](#preferences-simple-mode) — הטלפון הזה נמצא ב[מצב מוקשח](#client-master-control-hardened-mode): הוא מקבל שינויים רק ממכשירי לקוח מצומדים, ולכן המסך מסביר על המצב המוקשח במקום להציג את ההגדרות "**קבלת נתונים מ־Nightscout**".
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![שליטה ממכשיר לקוח](../images/setup-wizard/Wizard-ClientControl.png)
-
-"**קבלת נתונים מ־Nightscout**" פותח את ההגדרות "**סנכרון**", ושם לכל סוג של נתונים שמתקבלים מ-Nightscout יש מתג משלו:
-
-![הגדרות קבלת נתונים מ-Nightscout](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 יש ללחוץ על "**הבא**" כדי לעבור למסך הבא.
 
@@ -341,7 +334,7 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
 ![מקור ערכי הסוכר](../images/setup-wizard/Wizard-BGSource.png)
 
-אחרי בחירת מקור, הכרטיס שלו נפתח ומציג שני לחצנים: "**הגדרות**" כדי לשנות את אופן קבלת הנתונים, ו"**פתיחת תוסף**" כדי לפתוח את המסך של המקור. בדוגמה שלמטה נבחר **BYODA**. בחלק מהמקורות אין מה להגדיר בשלב הזה, ולכן בדרך כלל אפשר לעבור ישר למסך הבא:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". בדוגמה שלמטה נבחר **BYODA**. בחלק מהמקורות אין מה להגדיר בשלב הזה, ולכן בדרך כלל אפשר לעבור ישר למסך הבא:
 
 ![הגדרות מקור ערכי הסוכר](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
