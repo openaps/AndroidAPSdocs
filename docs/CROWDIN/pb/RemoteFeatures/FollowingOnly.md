@@ -1,4 +1,5 @@
-# Acompanhar o AAPS (sem interação com o sistema AAPS)
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Following only (no remote control)
 
 Além das muitas possibilidades para controlar _e_ acompanhar o **AAPS** a distância, descritas em [Controle remoto do AAPS](../RemoteFeatures/RemoteControl.md), a comunidade desenvolveu vários outros apps e dispositivos para simplesmente acompanhar números (níveis de glicose e outras informações), sem interagir com o **AAPS**.
 
@@ -61,7 +62,7 @@ Prós (segundo os usuários):
 
 * Soneca inteligente: não alerta se os níveis estão indo na direção certa
 
-* Há uma aba Care que parece permitir definir um novo alvo temporário por um certo tempo, excluir o alvo temporário ou inserir carboidratos.
+* Há uma aba Care que parece permitir definir um novo alvo temporário por um certo tempo, excluir o alvo temporário ou inserir carboidratos. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 Contras (segundo os usuários)
 
