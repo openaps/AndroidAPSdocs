@@ -1,4 +1,5 @@
-# AAPS'i takip etme (AAPS sistemiyle etkileşim olmadan)
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Following only (no remote control)
 
 [Uzaktan kontrol](../RemoteFeatures/RemoteControl.md) sayfasında anlatılan, **AAPS**'i uzaktan kontrol etme _ve_ takip etme olanaklarına ek olarak, topluluğun geliştirdiği birkaç uygulama ve cihaz daha vardır. Bunlarla **AAPS** ile etkileşime girmeden yalnızca sayıları (glikoz değerleri ve diğer bilgiler) takip edebilirsiniz.
 
@@ -61,7 +62,7 @@ Artıları (kullanıcıların bildirdiği):
 
 * Akıllı erteleme: değerler doğru yönde ilerliyorsa uyarı vermez
 
-* Belirli bir süre için yeni geçici hedef ayarlamayı, geçici hedefi silmeyi veya karbonhidrat girmeyi sağlıyor gibi görünen bir Care sekmesi vardır.
+* Belirli bir süre için yeni geçici hedef ayarlamayı, geçici hedefi silmeyi veya karbonhidrat girmeyi sağlıyor gibi görünen bir Care sekmesi vardır. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 Eksileri (kullanıcıların bildirdiği)
 
