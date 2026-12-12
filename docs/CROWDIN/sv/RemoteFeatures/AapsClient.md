@@ -75,11 +75,11 @@ Vid första starten kör **AAPSClient** samma **Installationsguide** som du kän
 
 1. **Välkommen**, **licensavtal**, **behörigheter** och **huvudlösenord** – samma som i huvudappen, se [Installationsguiden i AAPS](../SettingUpAaps/SetupWizard.md).
 2. Klienten frågar **inte** efter **enheter** eller **LÅG-/HÖG-markeringar**: den hämtar dem från huvudtelefonen så snart den är ansluten till Nightscout. Du kan se dem senare i **Inställningar**, där en liten **telefonikon** visar att de är [synkroniserade med huvudtelefonen](#client-master-config-prefs). De kan bara redigeras när huvudenheten går att nå.
-3. **Ställ in från huvudenheten** – öppna **Hantera → Auktoriserade klienter** på huvudenheten, lägg till den här telefonen med en **QR-kod** och tryck på **Skanna QR-kod** här. En enda skanning ställer in Nightscout med en egen token för den här telefonen och, om koden även parkopplar, parkopplas också telefonen. Telefonen tar också det namn som den lades till med på huvudenheten som sitt instansnamn (bokstäver med accenter blir vanliga bokstäver, ”Miloš” blir ”Milos”). **När koden har skannats är installationen klar**: guiden stängs, eftersom nästa steg bara skulle visa vad koden har gjort. Hoppa över detta steg om du inte har någon QR-kod. (Inte på en dator: den har ingen kamera, se [Skaffa appen](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. En enda skanning ställer in Nightscout med en egen token för den här telefonen och, om koden även parkopplar, parkopplas också telefonen. Telefonen tar också det namn som den lades till med på huvudenheten som sitt instansnamn (bokstäver med accenter blir vanliga bokstäver, ”Miloš” blir ”Milos”). **När koden har skannats är installationen klar**: guiden stängs, eftersom nästa steg bara skulle visa vad koden har gjort. Hoppa över detta steg om du inte har någon QR-kod. (Inte på en dator: den har ingen kamera, se [Skaffa appen](#aapsclient-platforms).)
 
    ![Steget Ställ in från huvudenheten med knappen Skanna QR-kod](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Kommunikation** – listan med plugins visar bara det som en följare behöver (NSClientV3, xDrip+, Klocka (Wear), Externa hjälpappar, Garmin). Om du inte skannade någon QR-kod, aktivera **NSClientV3** och ange **samma Nightscout-URL** som på huvudtelefonen och en åtkomsttoken, med **websockets** aktiverade – precis som beskrivs i [Synkronisering](#RemoteControl_aapsclient). Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**, på båda telefonerna.
+4. **Kommunikation** – listan med plugins visar bara det som en följare behöver (NSClientV3, xDrip+, Klocka (Wear), Externa hjälpappar, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Steget Kommunikation på klienten](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Vid första starten kör **AAPSClient** samma **Installationsguide** som du kän
 
 ## Parkoppla med huvudenheten
 
-Öppna **Hantera → Auktoriserade klienter** på **huvudenheten** och lägg till en klient. Det finns två sätt att parkoppla:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Det finns två sätt att parkoppla:
 
 - **Med en QR-kod** (snabbast, om telefonen har en kamera): skanna koden i guidesteget ”**Ställ in från huvudenheten**” eller via **Hantera → Parkoppla med huvudenheten → Skanna QR-kod**, och bekräfta med ”**Använd**”. Det ställer också in Nightscout.
 - **Med PIN-koden**: öppna guidesteget ovan på **klienten** (eller **Hantera → Parkoppla med huvudenheten**), skriv in engångs-PIN-koden som visas på huvudenheten och tryck på ”**Parkoppla**”. Klienten visar sedan vem den kommer att lita på – bekräfta med ”**Parkoppla**”:
 
 ![Bekräftelse på klienten innan parkopplingen slutförs](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Om du parkopplar från guiden avslutas installationen när parkopplingen har lyckats, och huvudskärmen öppnas. På huvudenheten visas klienten som **Aktiv** i listan [Auktoriserade klienter](#client_master_master_setup). Efteråt visar **Hantera → Parkoppla med huvudenheten** ”*Redan parkopplad*”, telefonens roll och om härdat läge är på:
+Om du parkopplar från guiden avslutas installationen när parkopplingen har lyckats, och huvudskärmen öppnas. På huvudenheten visas klienten som **Aktiv** i listan [Auktoriserade klienter](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Hantera → Parkoppla med huvudenheten på en parkopplad klient: Redan parkopplad, Roll: Vårdgivare, Härdat läge på](../images/v4/ClientMaster/pair_with_master_client.png) Hela parkopplingen, säkerhetsdetaljer och felsökning finns på [Styrning huvudenhet ↔ klient](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Hela parkopplingen, säkerhetsdetaljer och felsökning finns på [Styrning huvudenhet ↔ klient](#client_master_client_setup).
 
 Efter parkopplingen får klienten en egen Nightscout-token från huvudenheten (om huvudenheten har en administratörstoken), med bara de rättigheter som en klient behöver, och slutar använda den token som du kanske har angett. **AAPSClient** skriver aldrig själv behandlingar eller BG till Nightscout: allt den gör skickas till huvudenheten, som skriver det. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
 
