@@ -329,13 +329,7 @@ Dine **profiler** er en central indstilling i dit loop-system. De er meget føls
 
 ### Redigering af profiler fra Nightscout
 
-Hvis det er slået til, kan ændringer i **profilen**, som er lavet direkte i Nightscout, modtages i **AAPS**. Indstillingen hedder »**Modtag profillager fra NS**« og er en del af indstillingerne for **Modtagelse af data fra Nightscout** (modtagelse af data fra Nightscout er slået fra som standard, se [trinnet Klientstyring i opsætningsguiden](../SettingUpAaps/SetupWizard.md)); du kan hurtigt finde den med **søgefeltet** på hovedskærmen. Mens klientstyring er slået til, er indstillingen skjult, og **AAPS** tager ikke imod profilændringer fra Nightscout ([hærdet tilstand](#client-master-control-hardened-mode)); rediger i stedet profilen på en parret klient, eller indlæs den én gang med **Fuld synkronisering**.
-
-Det kan være nyttigt, før du laver store ændringer i en mere omfattende **profil**. De kan nemmere indtastes via webgrænsefladen, _f.eks._ for at kopiere data manuelt fra et regneark.
-
-For at gøre det er det dog vigtigt at klone hele **databaseposten**, som består af flere profiler, i Nightscout-editoren (den blå pil på skærmbilledet nedenfor). De nye databaseposter får så den aktuelle dato. Når du har gemt, kan den ændrede/nye **profil** aktiveres i **AAPS** med et almindeligt [profilskift](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Klon databaseposter](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Sammenlign to profiler
