@@ -1,4 +1,6 @@
-# For behandlere – en generell introduksjon og veiledning til AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Denne siden er en overordnet introduksjon for behandlere. Den ble sist gjennomgått i juni 2026. AAPS utvikles hele tiden, så for de mest nøyaktige og oppdaterte detaljene bør du alltid se i [hoveddokumentasjonen for AAPS](../index.md).
@@ -20,7 +22,7 @@ For å begynne å bruke AAPS må disse stegene gjøres:
 
 Uten et lukket loop-system samler en person med diabetes inn data fra pumpen og CGM-en, bestemmer hva som skal gjøres, og handler.
 
-Med automatisk insulintilførsel gjør systemet det samme: det samler inn data fra pumpen, CGM-en og alle andre steder der informasjon logges (for eksempel Nightscout), bruker denne informasjonen til å regne ut og bestemme hvor mye mer eller mindre insulin som trengs (over eller under den underliggende basaldosen), og bruker midlertidige basaldoser til å gjøre de nødvendige justeringene for å holde BS i målområdet, eller etter hvert få BS dit.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Hvis enheten som kjører AAPS går i stykker eller kommer utenfor rekkevidde av pumpen, går pumpen tilbake til å være en vanlig pumpe med de forhåndsprogrammerte basaldosene så snart den siste midlertidige basaldosen er over.
 
@@ -35,7 +37,7 @@ Android-enheten må:
 
 Når enheten har samlet inn disse dataene, kjører algoritmen og tar beslutningene ut fra innstillingene (ISF, IK (insulin-til-karbohydratforholdet), DIA, mål osv.). Hvis det trengs, sender den så kommandoer til pumpen for å endre insulintilførselen.
 
-Den henter også inn informasjon om boluser, inntak av karbohydrater og midlertidige mål fra pumpen eller fra Nightscout, og bruker dette i beregningen av insulintilførselen.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Hvordan vet den hva den skal gjøre?
 
