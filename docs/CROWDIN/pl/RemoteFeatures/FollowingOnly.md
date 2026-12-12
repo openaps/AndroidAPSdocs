@@ -1,4 +1,5 @@
-# Obserwowanie AAPS (bez interakcji z systemem AAPS)
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Following only (no remote control)
 
 Oprócz wielu możliwości zdalnego sterowania _i_ obserwowania **AAPS**, opisanych na stronie [Zdalne sterowanie AAPS](../RemoteFeatures/RemoteControl.md), społeczność stworzyła kilka dodatkowych aplikacji i urządzeń do prostego obserwowania wartości (poziomu glukozy i innych informacji) bez interakcji z **AAPS**.
 
@@ -61,7 +62,7 @@ Zalety (według użytkowników):
 
 * Inteligentne wyciszanie: brak alarmu, gdy poziom zmienia się we właściwym kierunku
 
-* Jest zakładka Care, która pozwala ustawić nowy cel tymczasowy na określony czas, usunąć cel tymczasowy lub wpisać węglowodany.
+* Jest zakładka Care, która pozwala ustawić nowy cel tymczasowy na określony czas, usunąć cel tymczasowy lub wpisać węglowodany. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 Wady (według użytkowników)
 
