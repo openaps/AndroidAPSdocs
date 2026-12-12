@@ -75,11 +75,11 @@ iPhone 버전도 다른 버전과 같은 방법으로 마스터와 페어링합�
 
 1. **환영합니다**, **최종 사용자 라이선스 계약**, **권한**, **마스터 비밀번호** — 메인 앱과 같습니다. [AAPS 설정 마법사](../SettingUpAaps/SetupWizard.md)를 참조하십시오.
 2. 클라이언트는 **단위**나 **저혈당/고혈당 선**을 묻지 **않습니다**. Nightscout에 연결되는 즉시 메인 휴대폰에서 가져옵니다. 나중에 **설정**에서 볼 수 있으며, 작은 **휴대폰 아이콘**이 그 값이 [메인 휴대폰과 동기화됨](#client-master-config-prefs)을 보여 줍니다. 이 값은 마스터에 연결할 수 있을 때만 편집할 수 있습니다.
-3. **마스터에서 설정** — 마스터에서 **관리 → 허가된 클라이언트**를 열고 **QR 코드**로 이 휴대폰을 추가한 다음, 여기에서 **QR 코드 스캔**을 누르십시오. 한 번 스캔하면 이 휴대폰 전용 토큰으로 Nightscout가 설정되고, 페어링 코드인 경우 휴대폰 페어링도 함께 됩니다. 휴대폰은 마스터에서 추가할 때 사용한 이름을 인스턴스 이름으로 가져옵니다(악센트가 있는 글자는 일반 글자로 바뀝니다. "Miloš"는 "Milos"가 됩니다). **스캔이 끝나면 설정이 완료됩니다**. 다음 단계는 코드가 한 일을 보여 주기만 하므로 마법사가 닫힙니다. QR 코드가 없으면 이 단계를 건너뛰십시오. (컴퓨터에서는 안 됩니다. 컴퓨터에는 카메라가 없습니다. [앱 받기](#aapsclient-platforms)를 참조하십시오.)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. 한 번 스캔하면 이 휴대폰 전용 토큰으로 Nightscout가 설정되고, 페어링 코드인 경우 휴대폰 페어링도 함께 됩니다. 휴대폰은 마스터에서 추가할 때 사용한 이름을 인스턴스 이름으로 가져옵니다(악센트가 있는 글자는 일반 글자로 바뀝니다. "Miloš"는 "Milos"가 됩니다). **스캔이 끝나면 설정이 완료됩니다**. 다음 단계는 코드가 한 일을 보여 주기만 하므로 마법사가 닫힙니다. QR 코드가 없으면 이 단계를 건너뛰십시오. (컴퓨터에서는 안 됩니다. 컴퓨터에는 카메라가 없습니다. [앱 받기](#aapsclient-platforms)를 참조하십시오.)
 
    ![QR 코드 스캔 버튼이 있는 마스터에서 설정 단계](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **통신** — 플러그인 목록에는 팔로워에게 필요한 것만 있습니다(NSClientV3, xDrip+, 워치, 외부 연동 앱, Garmin). QR 코드를 스캔하지 않았다면 **NSClientV3**를 켜고, 메인 휴대폰과 **같은 Nightscout URL**과 액세스 토큰을 입력하고, **웹소켓**을 켜십시오. [동기화](#RemoteControl_aapsclient)에 설명된 그대로 하십시오. **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다.
+4. **통신** — 플러그인 목록에는 팔로워에게 필요한 것만 있습니다(NSClientV3, xDrip+, 워치, 외부 연동 앱, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![클라이언트의 통신 단계](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ iPhone 버전도 다른 버전과 같은 방법으로 마스터와 페어링합�
 
 ## 마스터와 페어링하기
 
-**마스터**에서 **관리 → 허가된 클라이언트**를 열고 클라이언트를 추가하십시오. 페어링하는 방법은 두 가지입니다:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. 페어링하는 방법은 두 가지입니다:
 
 - **QR 코드로**(휴대폰에 카메라가 있으면 가장 빠름): 마법사 단계 "**마스터에서 설정**" 또는 **관리 → 마스터와 페어링 → QR 코드 스캔**에서 코드를 스캔하고 "**사용**"으로 확인하십시오. Nightscout도 함께 설정됩니다.
 - **PIN으로**: **클라이언트**에서 위의 마법사 단계(또는 **관리 → 마스터와 페어링**)를 열고, 마스터에 표시된 일회용 PIN을 입력한 다음 "**페어링**"을 누르십시오. 그러면 클라이언트가 신뢰하려는 대상을 보여 줍니다. "**페어링**"으로 확인하십시오:
 
 ![페어링을 완료하기 전 클라이언트의 확인 화면](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-마법사에서 페어링에 성공하면 설정이 끝나고 홈 화면이 열립니다. 마스터에서는 [허가된 클라이언트](#client_master_master_setup) 목록에 클라이언트가 **활성**으로 표시됩니다. 그 후 **관리 → 마스터와 페어링**에는 "*이미 페어링됨*", 휴대폰의 역할, 강화 모드가 켜져 있는지가 표시됩니다:
+마법사에서 페어링에 성공하면 설정이 끝나고 홈 화면이 열립니다. 마스터에서는 [허가된 클라이언트](#client_master_master_setup) 목록에 클라이언트가 **활성**으로 표시됩니다. Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![페어링된 클라이언트의 관리 → 마스터와 페어링: 이미 페어링됨, 역할: 보호자, 강화 모드 켜짐](../images/v4/ClientMaster/pair_with_master_client.png) 전체 페어링 절차, 보안 세부 사항, 문제 해결은 [마스터 ↔ 클라이언트 제어](#client_master_client_setup)에 있습니다.
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) 전체 페어링 절차, 보안 세부 사항, 문제 해결은 [마스터 ↔ 클라이언트 제어](#client_master_client_setup)에 있습니다.
 
 페어링 후 클라이언트는 마스터로부터 자체 Nightscout 토큰을 받고(마스터에 관리자 토큰이 있는 경우), 이 토큰에는 클라이언트에 필요한 권한만 있습니다. 이후 클라이언트는 직접 입력했던 토큰을 더 이상 사용하지 않습니다. **AAPSClient**는 처치나 혈당을 Nightscout에 직접 기록하지 않습니다. 하는 모든 일은 마스터로 보내지고, 마스터가 기록합니다. [클라이언트의 자기 Nightscout 토큰](#client-master-control-own-token)을 참조하십시오.
 
