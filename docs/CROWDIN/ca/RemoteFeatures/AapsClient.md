@@ -75,11 +75,11 @@ En el primer inici, **AAPSClient** executa el mateix **Assistent de configuraci�
 
 1. **Benvinguts**, **acord de llicència**, **permisos** i **clau mestra**: igual que a l'aplicació principal, vegeu l'[Assistent de configuració d'AAPS](../SettingUpAaps/SetupWizard.md).
 2. El client **no** demana les **unitats** ni els **límits baix/alt**: els agafa del telèfon principal tan aviat com està connectat a Nightscout. Els podeu veure més tard a **Configuració**, on una petita **icona de telèfon** indica que estan [sincronitzats amb el telèfon principal](#client-master-config-prefs). Només es poden editar mentre el dispositiu principal és accessible.
-3. **Configurar des del dispositiu principal**: al dispositiu principal, obriu **Gestionar → Clients autoritzats**, afegiu aquest telèfon amb un **codi QR** i toqueu **Escanejar el codi QR** aquí. Un sol escaneig configura Nightscout amb un token propi d'aquest telèfon i, amb un codi d'emparellament, també emparella el telèfon. El telèfon també agafa com a nom d'instància el nom amb què es va afegir al dispositiu principal (les lletres amb accent es converteixen en lletres simples: «Miloš» es converteix en «Milos»). **Després de l'escaneig, la configuració s'ha acabat**: l'assistent es tanca, perquè els passos següents només mostrarien el que el codi ja ha fet. Sense codi QR, ometeu aquest pas. (No en un ordinador: no té càmera, vegeu [Obtenir l'aplicació](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Un sol escaneig configura Nightscout amb un token propi d'aquest telèfon i, amb un codi d'emparellament, també emparella el telèfon. El telèfon també agafa com a nom d'instància el nom amb què es va afegir al dispositiu principal (les lletres amb accent es converteixen en lletres simples: «Miloš» es converteix en «Milos»). **Després de l'escaneig, la configuració s'ha acabat**: l'assistent es tanca, perquè els passos següents només mostrarien el que el codi ja ha fet. Sense codi QR, ometeu aquest pas. (No en un ordinador: no té càmera, vegeu [Obtenir l'aplicació](#aapsclient-platforms).)
 
    ![El pas Configurar des del dispositiu principal amb el botó Escanejar el codi QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Comunicació**: la llista de plugins només ofereix el que necessita un seguidor (NSClientV3, xDrip+, Wear, Apps complementàries externes, Garmin). Si no heu escanejat cap codi QR, activeu **NSClientV3** i introduïu la **mateixa URL de Nightscout** que al telèfon principal i un token d'accés, amb els **websockets** activats, exactament com es descriu a [Sincronització](#RemoteControl_aapsclient). Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons.
+4. **Comunicació**: la llista de plugins només ofereix el que necessita un seguidor (NSClientV3, xDrip+, Wear, Apps complementàries externes, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![El pas Comunicació al client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ En el primer inici, **AAPSClient** executa el mateix **Assistent de configuraci�
 
 ## Emparellament amb el dispositiu principal
 
-Al **dispositiu principal**, obriu **Gestionar → Clients autoritzats** i afegiu un client. Hi ha dues maneres d'emparellar:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Hi ha dues maneres d'emparellar:
 
 - **Amb un codi QR** (la més ràpida, si el telèfon té càmera): escanegeu el codi al pas de l'assistent «**Configurar des del dispositiu principal**» o des de **Gestionar → Emparellar amb el dispositiu principal → Escanejar codi QR**, i confirmeu amb «**Utilitzar**». També configura Nightscout.
 - **Amb el PIN**: al **client**, obriu el pas de l'assistent d'abans (o **Gestionar → Emparellar amb el dispositiu principal**), escriviu el PIN d'un sol ús que es mostra al dispositiu principal i premeu «**Emparellar**». Després el client mostra en qui confiarà; confirmeu amb «**Emparellar**»:
 
 ![Confirmació al client abans de completar l'emparellament](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Des de l'assistent, un emparellament correcte acaba la configuració i obre la pantalla d'inici. Al dispositiu principal, el client apareix com a **Actiu** a la llista [Clients autoritzats](#client_master_master_setup). Després, **Gestionar → Emparellar amb el dispositiu principal** mostra «*Ja emparellat*», el rol del telèfon i si el mode reforçat està activat:
+Des de l'assistent, un emparellament correcte acaba la configuració i obre la pantalla d'inici. Al dispositiu principal, el client apareix com a **Actiu** a la llista [Clients autoritzats](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Gestionar → Emparellar amb el dispositiu principal en un client emparellat: Ja emparellat, Rol: Cuidador, Mode reforçat activat](../images/v4/ClientMaster/pair_with_master_client.png) El procediment complet d'emparellament, els detalls de seguretat i la resolució de problemes són a [Control principal ↔ client (control remot signat)](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) El procediment complet d'emparellament, els detalls de seguretat i la resolució de problemes són a [Control principal ↔ client (control remot signat)](#client_master_client_setup).
 
 Després de l'emparellament, el client rep del dispositiu principal un token de Nightscout propi (si el dispositiu principal té un token d'administrador), només amb els drets que necessita un client, i deixa de fer servir el token que potser heu introduït. **AAPSClient** mai no escriu tractaments ni glucèmies a Nightscout directament: tot el que fa s'envia al dispositiu principal, que ho escriu. Vegeu [El token de Nightscout propi del client](#client-master-control-own-token).
 
