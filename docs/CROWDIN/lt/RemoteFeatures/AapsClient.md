@@ -75,11 +75,11 @@ Pirmą kartą paleista **AAPSClient** vykdo tą patį **Sąrankos vedlį**, kur�
 
 1. **Sveiki**, **Licencinė sutartis su naudotoju**, **Leidimai** ir **Pagrindinis slaptažodis** – taip pat kaip pagrindinėje programėlėje, žr. [AAPS sąrankos vedlys](../SettingUpAaps/SetupWizard.md).
 2. Klientas **neklausia** **vienetų** ar **žemosios / aukštosios ribos**: jis jas paima iš pagrindinio telefono, kai tik prisijungia prie Nightscout. Vėliau juos galite matyti skiltyje **Nustatymai**, kur maža **telefono piktograma** rodo, kad jie [sinchronizuojami su pagrindiniu telefonu](#client-master-config-prefs). Juos redaguoti galima tik tada, kai pagrindinis įrenginys pasiekiamas.
-3. **Nustatyti iš pagrindinio įrenginio** – pagrindiniame įrenginyje atidarykite **Valdymas → Autorizuoti klientai**, pridėkite šį telefoną su **QR kodu** ir čia bakstelėkite **Nuskaityti QR kodą**. Vienas nuskaitymas nustato Nightscout su paties šio telefono prieigos raktu, o jei kodas skirtas susiejimui, taip pat susieja telefoną. Telefonas taip pat perima pavadinimą, kuriuo buvo pridėtas pagrindiniame įrenginyje, kaip savo egzemplioriaus pavadinimą (raidės su diakritiniais ženklais tampa paprastomis raidėmis, „Miloš“ tampa „Milos“). **Po nuskaitymo sąranka baigta**: vedlys užsidaro, nes tolesni žingsniai tik parodytų, ką padarė kodas. Jei QR kodo neturite, praleiskite šį žingsnį. (Kompiuteryje to padaryti negalima: jis neturi kameros, žr. [Kaip gauti programėlę](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Vienas nuskaitymas nustato Nightscout su paties šio telefono prieigos raktu, o jei kodas skirtas susiejimui, taip pat susieja telefoną. Telefonas taip pat perima pavadinimą, kuriuo buvo pridėtas pagrindiniame įrenginyje, kaip savo egzemplioriaus pavadinimą (raidės su diakritiniais ženklais tampa paprastomis raidėmis, „Miloš“ tampa „Milos“). **Po nuskaitymo sąranka baigta**: vedlys užsidaro, nes tolesni žingsniai tik parodytų, ką padarė kodas. Jei QR kodo neturite, praleiskite šį žingsnį. (Kompiuteryje to padaryti negalima: jis neturi kameros, žr. [Kaip gauti programėlę](#aapsclient-platforms).)
 
    ![Žingsnis Nustatyti iš pagrindinio įrenginio su mygtuku Nuskaityti QR kodą](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Ryšys** – įskiepių sąraše yra tik tai, ko reikia sekėjui (NSClientV3, xDrip+, Wear, Išorinės susietos programėlės, Garmin). Jei QR kodo nenuskaitėte, įjunkite **NSClientV3** ir įveskite **tą patį Nightscout URL** kaip pagrindiniame telefone bei prieigos raktą, įjungę **WebSocket** – tiksliai taip, kaip aprašyta skyriuje [Sinchronizacija](#RemoteControl_aapsclient). Nuotoliniam valdymui iš **AAPSClient** WebSocket yra **privalomi** abiejuose telefonuose.
+4. **Ryšys** – įskiepių sąraše yra tik tai, ko reikia sekėjui (NSClientV3, xDrip+, Wear, Išorinės susietos programėlės, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Žingsnis Ryšys kliento įrenginyje](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Pirmą kartą paleista **AAPSClient** vykdo tą patį **Sąrankos vedlį**, kur�
 
 ## Susiejimas su pagrindiniu įrenginiu
 
-**Pagrindiniame įrenginyje** atidarykite **Valdymas → Autorizuoti klientai** ir pridėkite klientą. Susieti galima dviem būdais:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Susieti galima dviem būdais:
 
 - **QR kodu** (greičiausias būdas, jei telefonas turi kamerą): nuskaitykite kodą vedlio žingsnyje „**Nustatyti iš pagrindinio įrenginio**“ arba per **Valdymas → Susieti su pagrindiniu įrenginiu → Nuskaityti QR kodą** ir patvirtinkite mygtuku „**Naudoti**“. Taip taip pat nustatomas Nightscout.
 - **PIN kodu**: **kliento įrenginyje** atidarykite aukščiau aprašytą vedlio žingsnį (arba **Valdymas → Susieti su pagrindiniu įrenginiu**), įveskite vienkartinį PIN kodą, rodomą pagrindiniame įrenginyje, ir paspauskite „**Susieti**“. Tada klientas parodo, kuo jis ketina pasitikėti – patvirtinkite mygtuku „**Susieti**“:
 
 ![Patvirtinimas kliento įrenginyje prieš baigiant susiejimą](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Jei susiejama vedlyje, sėkmingas susiejimas baigia sąranką ir atidaro pagrindinį ekraną. Pagrindiniame įrenginyje klientas rodomas kaip **Aktyvus** sąraše [Autorizuoti klientai](#client_master_master_setup). Vėliau **Valdymas → Susieti su pagrindiniu įrenginiu** rodo „*Jau susieta*“, telefono vaidmenį ir ar įjungtas sustiprintos apsaugos režimas:
+Jei susiejama vedlyje, sėkmingas susiejimas baigia sąranką ir atidaro pagrindinį ekraną. Pagrindiniame įrenginyje klientas rodomas kaip **Aktyvus** sąraše [Autorizuoti klientai](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Valdymas → Susieti su pagrindiniu įrenginiu susietame kliente: Jau susieta, Vaidmuo: Prižiūrintis asmuo, Sustiprintos apsaugos režimas įjungtas](../images/v4/ClientMaster/pair_with_master_client.png) Visa susiejimo procedūra, saugumo informacija ir trikčių šalinimas aprašyti puslapyje [Pagrindinio įrenginio ↔ kliento valdymas](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Visa susiejimo procedūra, saugumo informacija ir trikčių šalinimas aprašyti puslapyje [Pagrindinio įrenginio ↔ kliento valdymas](#client_master_client_setup).
 
 Po susiejimo klientas iš pagrindinio įrenginio gauna savo Nightscout prieigos raktą (jei pagrindinis įrenginys turi administratoriaus prieigos raktą) tik su tomis teisėmis, kurių reikia klientui, ir nustoja naudoti prieigos raktą, kurį galbūt buvote įvedę. **AAPSClient** pati niekada nerašo terapijos ar KG į Nightscout: viskas, ką ji daro, siunčiama pagrindiniam įrenginiui, kuris tai ir įrašo. Žr. [Kliento nuosavas Nightscout prieigos raktas](#client-master-control-own-token).
 
