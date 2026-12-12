@@ -862,7 +862,7 @@ Pody občas selžou z různých důvodů, včetně hardwarových problémů samo
 
 ### Prevence selhání podu s chybou 49
 
-Toto selhání souvisí s nesprávným stavem podu pro daný příkaz nebo s chybou během příkazu pro výdej inzulínu. Doporučujeme nastavit synchronizaci s Nightscoutem na *pouze nahrávání*: v nastavení synchronizace klienta Nightscoutu nechte všechny možnosti „Přijímat … z NS“ vypnuté (viz [Nightscout](../SettingUpAaps/Nightscout.md)), abyste předešli možným chybám.
+Toto selhání souvisí s nesprávným stavem podu pro daný příkaz nebo s chybou během příkazu pro výdej inzulínu. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Výstrahy „Pumpa nedostupná“
 
