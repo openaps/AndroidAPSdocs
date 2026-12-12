@@ -397,7 +397,7 @@ First try the **Reset RileyLink** button on the pump screen (see your pump's pag
 
 #### Tratamentele pe care le introduc pe site-ul Nightscout nu sunt aplicate
 
-Acesta este [modul securizat](#client-master-control-hardened-mode). While client control is on — always in Simple Mode — **AAPS** takes changes only from paired clients, not from the Nightscout website or other apps. Enter them on a paired **AAPSClient** instead.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Enter them on a paired **AAPSClient** instead.
 
 ### Alerts and warnings
 
