@@ -148,9 +148,8 @@ Nakon svakog odabira potrebna je potvrda.
 Morate otkriti zašto dobivate dvostruke vrijednosti GUK-a:
 
 * Je li Dexcom bridge omogućen na vašoj Nightscout stranici? Onemogućite bridge: otvorite administracijsku ploču svoje Nightscout instance, uredite varijablu "enable" i uklonite iz nje dio "bridge". (Za Heroku [detalji se mogu naći ovdje](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Šalje li više izvora vaš GUK u Nightscout? Ako koristite aplikaciju BYODA, omogućite slanje podataka u **AAPS**, ali ga ne omogućujte u xDripu, ako ga koristite.
+* Šalje li više izvora vaš GUK u Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Imate li pratitelje koji primaju vaš GUK, ali ga ponovno šalju na vašu Nightscout stranicu?
-* Posljednja mogućnost: u [postavkama NSClienta](#Preferences-nsclient) odaberite postavke sinkronizacije i onemogućite opciju „Primaj CGM podatke iz NS-a“.
 
 Da odmah uklonite upozorenje i da petlja ponovno radi korekcije, izbrišite dvostruke unose na zaslonu izvora GUK-a: dodirnite prečac na donjoj traci. Dvostruko očitanje označeno je crvenom bojom. Dugo pritisnite očitanje da započnete odabir, označite duplikate i dodirnite ikonu koša za smeće gore desno.
 
