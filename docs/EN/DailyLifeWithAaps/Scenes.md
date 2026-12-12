@@ -16,7 +16,7 @@ Instead of changing several things by hand every time a recurring situation come
 
 - **Profile switch** — switch profile and/or scale it by percentage (e.g. 70 %).
 - **Temporary target** — set a temp target (e.g. *Activity*, *Eating soon*, or a custom value).
-- **SMB on/off** — enable or disable super-micro-boluses while the scene is active.
+- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
 - **Loop mode** — change the running mode (e.g. to a more conservative mode).
 - **Care-portal note** — log an event (e.g. *Exercise*, *Sickness*) so it shows on the graph and in Nightscout.
 
@@ -126,11 +126,45 @@ A scene without follow-up only asks you to confirm:
 
 Ending a scene **reverts** the changes it made (for example the profile switch and temp target it started). The **End Scene** dialog lists what will be undone, for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Careportal entries made by the scene stay: the dialog then says *CarePortal entries will not be reverted*. The confirmation asks *End scene "..." and revert changes?* and lists what will be undone, one line per change: for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Care-portal notes stay: the list then ends with *CarePortal entries will not be reverted*. You get the same confirmation whether you end the scene from the banner on the main screen or from the Scenes screen.
 
-While a scene is active, the profile and the target on the main screen carry a small scene icon when the scene set them. The **Scenes** sheet of the bottom navigation stays available to start another scene:
+While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
 
 ![The Scenes sheet while a scene is active](../images/v4/Scenes/scenes_sheet_active.png)
 
 When the duration runs out on its own, the changes are reverted straight away and the banner changes to **Scene ended** with a **Dismiss** button. Dismissing only clears the banner from the screen — the scene itself is already over, so automation rules and a chained scene carry on without waiting for it.
+
+(scenes-change-running)=
+### Changing the running scene
+
+You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+
+- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
+- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
+- **End** ends the scene.
+
+A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+
+(scenes-ongoing)=
+### The Ongoing scene
+
+When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+
+- It is not saved in your list of scenes.
+- It always has an end. The card proposes one hour from now; move it as you need.
+- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+
+Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+
+(scenes-locks)=
+### What you cannot change while a scene runs
+
+A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+
+- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
+- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
+- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
+- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
+- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
+- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
 
 ---
 
@@ -146,13 +180,15 @@ A scene does not have to be started by hand — **Automation** can run it for yo
 
 Automation can also **react to** a scene: the trigger list includes a **Scene** trigger, so a rule can run only while a particular scene is active. Combined with a scene's **end action** (revert, notify, or chain into another scene), this lets scenes start, follow on and finish automatically.
 
+While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+
 ---
 
 ## Scenes with Master/Client and a watch
 
 The **currently active scene is synchronized** across all of your paired devices — activate it on one phone and the others show it too.
 
-A paired **client** (**AAPSClient**) can also activate or end a scene: the request is sent to the **master**, which authors the confirmation and applies the scene on its own state. See [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for how that works.
+A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. See [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for how that works.
 
 (scenes-from-watch)=
 ### From a Wear OS watch

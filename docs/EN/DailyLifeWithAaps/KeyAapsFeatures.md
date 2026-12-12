@@ -167,7 +167,7 @@ If this option is enabled, the sensitivity detection (autosens) can lower the ta
 This setting is available when one of "Use dynamic sensitivity" or "Use Autosens" are enabled.
 
 ### Enable SMB
-Enable this to use SMB functionality. If disabled, no **SMBs** will be given. 
+Enable this to use SMB functionality. If disabled, no **SMBs** will be given. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 When enabled, new settings become available.
 

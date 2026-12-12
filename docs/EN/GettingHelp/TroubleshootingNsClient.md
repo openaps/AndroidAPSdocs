@@ -7,7 +7,7 @@ If nobody is following you on Nightscout you can choose to pause NSClient to sav
 
 * How to detect an unstable connection?
 
-Open the NSClient screen (**Configuration** > **Communication** > **NSClientV3** > **Open plugin**) and watch the **Status** and the log. With websockets enabled, the status should stay "connected", with almost no reconnection messages in the log. If you see many reconnections, then there is a problem.
+Open the NSClient screen (**Configuration** > **Communication** > **NSClientV3** > **Open plugin**) and watch the **Status** and the log. While the websocket connection is in use (always on **AAPSClient**; on the main phone while client control is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. If you see many reconnections, then there is a problem.
 
 * Restart
 
@@ -38,7 +38,15 @@ Websockets are **mandatory** for remote control from **AAPSClient**, on both pho
 
 * No BG reading from Nightscout
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: in the [NSClientV3 settings](#Preferences-nsclient), open **Synchronization** and turn on **Receive CGM data from NS**. This option is hidden while client control is on ([hardened mode](#client-master-control-hardened-mode)); in that case check that **NSClient BG** is selected in **Configuration** → **BG Source**.
+If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. The main phone only takes BG from Nightscout when it is. The switch "Receive CGM data from NS" no longer exists.
+
+* Treatments entered in Nightscout do not arrive in **AAPS**
+
+This is intended: the main phone only uploads to Nightscout. See [What the main phone takes from Nightscout](#client-master-control-hardened-mode).
+
+* Full synchronization does not load my history
+
+On the main phone, **Full synchronization** only takes what a main **AAPS** phone wrote. See [Full synchronization](#Preferences-nsclient-full-sync) for how to take everything once.
 
 * If you still get an error...
 

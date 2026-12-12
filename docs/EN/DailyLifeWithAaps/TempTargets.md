@@ -142,6 +142,8 @@ A temporary target can also be set without opening this screen:
 - as part of a **[scene](Scenes.md)** (the *Temporary target* action), or
 - from an **Automation** rule (*Start temp target* / *Stop temp target*).
 
+While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+
 ---
 
 (TempTargets-where-can-i-select-a-temp-target)=

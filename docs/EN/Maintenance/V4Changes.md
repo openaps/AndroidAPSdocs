@@ -128,7 +128,7 @@ In **AAPS** v3, **AAPSClient** controlled **AAPS** by writing care-portal treatm
 In **AAPS** v4, the client and the main phone are **paired** once, and every command is signed. The main phone checks and confirms each command, and a client can now also deliver a bolus.
 
 - Each client has a **[role](#client-master-control-roles)** that limits what it may do.
-- While client control is on, the main phone is in **[hardened mode](#client-master-control-hardened-mode)**: treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied.
+- The main phone only uploads to Nightscout: treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, and the settings that chose what to upload and receive are gone. See [What the main phone takes from Nightscout](#client-master-control-hardened-mode).
 - Each client gets a **[Nightscout token of its own](#client-master-control-own-token)** with only the rights it needs.
 
 ```{admonition} What you need to do

@@ -167,7 +167,7 @@ The settings of your selected [BG source](#Config-Builder-bg-source) appear as t
 
 ![Settings > xDrip+ BG](../images/preferences/settings_xdrip.png)
 
-- **Upload BG data to NS**: let **AAPS** upload the received BG values to Nightscout. Only enable this if the CGM app itself is not already uploading them.
+- **AAPS** always uploads the BG values it receives to Nightscout: the switch "Upload BG data to NS" is gone. Make sure your CGM app does not upload them to Nightscout too, or you get duplicate readings. A BG source that only had this switch has no settings section any more.
 - **Log sensor change**: create a sensor change therapy event automatically when the sensor is inserted.
 
 ## The main screen
@@ -382,20 +382,34 @@ When using NSClientV3, all uploaders must use the Nightscout API v3. If another 
 - Set your *Nightscout URL* (i.e. <https://yoursitename.yourplatform.dom>).
 - **Make sure that the URL is WITHOUT /api/v1/ at the end.**
 - In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API) and enter it in the **Nightscout access token** (not your API Secret!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
-- This enables data to be read and written between both the Nightscout website and **AAPS**.
+- **AAPS** uses this token to upload your data to Nightscout.
 - Double check for typos here if you are stuck in Objective 1.
-- Leave "Use websockets" enabled (recommended). Websockets are **mandatory** for remote control from **AAPSClient**, on both phones.
+- There is no "Use websockets" switch any more. **AAPS** opens the websocket connection by itself when it is needed: always on **AAPSClient**, and on the main phone while **Allow client control** is on or while Nightscout is the BG source. Otherwise the main phone checks Nightscout every 5 minutes, which saves battery.
 
 (Preferences-nsclient-synchronization)=
-### Synchronization
+### What AAPS uploads and takes
 
-![Synchronization options](../images/preferences/settings_nsclient_sync.png)
+The **Synchronization** settings are gone: you can no longer choose what **AAPS** uploads to Nightscout or receives from it.
 
-Synchronization choices will depend on the way you will want to use **AAPS**.
+- The **main phone** uploads all its data to Nightscout, BG included. It takes nothing from Nightscout: no treatments, no temp targets, no profile changes and no deletes. It only takes BG when **NSClient BG** is its [BG source](#Config-Builder-bg-source).
+- **AAPSClient** takes everything from Nightscout, as before.
+- To change something on the main phone from another phone, use a paired **AAPSClient** — see [What the main phone takes from Nightscout](#client-master-control-hardened-mode).
 
-You can select which data you want to [upload and download to or from Nightscout](#Nightscout-aaps-settings).
+(Preferences-nsclient-full-sync)=
+### Full synchronization
 
-While client control is on (always in Simple Mode), these settings are hidden: **AAPS** is then in [hardened mode](#client-master-control-hardened-mode), takes no changes made directly in Nightscout and uploads all its data.
+The **Full synchronization** button of the **NSClientV3** screen loads your history from Nightscout, for example on a new phone (see [Reinstalling AAPS](#reinstall-aaps-nightscout-after)).
+
+On the main phone it takes only what a main **AAPS** phone wrote to Nightscout with its own token:
+
+- BG, calibrations, treatments and profiles written by something else are left out, for example entries made on the Nightscout website (the profile editor included) or data from an uploader that uses the old Nightscout API v1.
+- Food is always taken.
+- When **NSClient BG** is the BG source, all BG readings are taken.
+- If **AAPS** finds no data written by a main phone, it only takes food, and the NSClient log says so.
+
+If you need everything that is in Nightscout (for example a history written by an old **AAPS** version through API v1), create an empty file named `full_sync_all` in the `AAPS/extra` folder of the phone, then run **Full synchronization**. This one synchronization takes every record. The file is deleted when it is found, so it works only once; no restart is needed. The NSClient log says when the file was found.
+
+On **AAPSClient**, **Full synchronization** takes everything, as before.
 
 ### Alarm options
 
@@ -406,11 +420,12 @@ While client control is on (always in Simple Mode), these settings are hidden: *
 - They will only work while you have a connection to Nightscout and are intended for parent/caregivers.
 - If you have the **CGM** source on your phone (i.e. xDrip or BYODA) then use those alarms instead of Nightscout Alarms.
 - NS announcements will echo Nightscout [announcements](https://nightscout.github.io/nightscout/discover/#announcement) in the **AAPS** notifications.
+- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
 - You can change stale data and urgent stale data alarms threshold when no data is received from Nightscout after a certain time.
 
 ### Remote control
 
-The switch "**Allow client control**" is no longer in these settings: it is at the top of **Manage → Authorized clients**, where the paired clients are managed. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page, including [hardened mode](#client-master-control-hardened-mode), which this switch turns on.
+On the main phone, this section holds the switch "**Allow client control**". It is off by default. Turn it on to let paired clients send signed commands over Nightscout; turn it off to stop them without removing them. While it is on, the phone keeps a websocket connection to Nightscout open, which uses more battery. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page. The section is not shown on **AAPSClient**.
 
 ### Connection settings
 

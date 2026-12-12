@@ -140,6 +140,8 @@ Tap the **Full synchronization** button at the bottom of the screen and **OK**. 
 
 **AAPS** loads your data from Nightscout. The log shows **Full sync finished** when it is done.
 
+**Full synchronization** takes what your **AAPS** phone wrote to Nightscout. Entries made by something else, for example on the Nightscout website, are left out. If part of your history is missing, see [Full synchronization](#Preferences-nsclient-full-sync).
+
 ![NSClientV3 log with Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=
