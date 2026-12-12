@@ -173,7 +173,7 @@ Mit dem Knopf **Klonen** in Zeile **2** kannst Du eine Kopie eines **Profilwechs
 
 ![Care portal](../images/Maintenance/TreatmentsView5.png)
 
-Dieser Reiter zeigt alle Notizen und Careportal-Einträge, die in Nightscout erfasst wurden.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### AAPS-Modus
