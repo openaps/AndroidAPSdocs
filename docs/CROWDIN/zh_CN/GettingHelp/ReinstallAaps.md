@@ -140,6 +140,8 @@
 
 **AAPS** 会从 Nightscout 加载您的数据。完成后，日志会显示 **Full sync finished**。
 
+Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+
 ![NSClientV3 日志，显示 Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=
