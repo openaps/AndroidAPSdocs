@@ -173,7 +173,7 @@ HbA1c: אומדן ההמוגלובין המסוכרר המתקבל, על סמך 
 
 ![פורטל הטיפולים](../images/Maintenance/TreatmentsView5.png)
 
-לשונית זו מציגה את כל ההערות ורשומות פורטל הטיפולים שנרשמו ב-Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### מצב הפעלה
