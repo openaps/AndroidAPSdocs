@@ -108,7 +108,7 @@
 
 **Predictions** (прогнози) = прогнози **BG** на майбутнє на основі різних розрахунків. Докладніше → [Wiki – «Лінії прогнозу»](#aaps-screens-prediction-lines).
 
-**Profile** (профіль) = основні налаштування терапії користувача (базальна швидкість, **DIA**, **IC**, **ISF**, ціль **BG**). **AAPS** використовує лише профілі, створені в **AAPS** (**Керувати** → **Профіль**), але **профілі** з **Nightscout** можна скопіювати (синхронізувати) в **AAPS**. Докладніше → [Wiki – «Ваш профіль AAPS»](../SettingUpAaps/YourAapsProfile.md).
+**Profile** (профіль) = основні налаштування терапії користувача (базальна швидкість, **DIA**, **IC**, **ISF**, ціль **BG**). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Докладніше → [Wiki – «Ваш профіль AAPS»](../SettingUpAaps/YourAapsProfile.md).
 
 **Profile switch** (перемикання профілю) = (тимчасове) перемикання **профілю** користувача на інший **профіль**, збережений в **AAPS**.
 
