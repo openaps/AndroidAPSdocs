@@ -58,33 +58,33 @@ Versjonene med overskrift er den nyeste utgivelsen for hver Android-versjon (se 
 
 (version402)=
 
-## Version 4.0.2
+## Versjon 4.0.2
 
-Release date: XX-12-2026
+Utgivelsesdato: XX-12-2026
 
-4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+4.0.2 endrer hvordan hovedtelefonen bruker Nightscout. Les [Hovedtelefonen laster bare opp til Nightscout](#v4changes-nightscout-upload-only) før du oppdaterer.
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+Hovedtelefonen tar ikke lenger imot behandlinger, midlertidige mål, profilendringer eller endringer i kjøremodus som er lagt inn på Nightscout-nettsiden eller i andre apper. For å gjøre endringer fra en annen telefon bruker du en sammenkoblet [AAPSClient](../RemoteFeatures/ClientMasterControl.md) og slår på **Tillat klientstyring** på hovedtelefonen.
 ```
 
-**Changed**
+**Endret**
 
 - Nightscout @MilosKozak:
-  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
-  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
-  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
-  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
-  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
-  - A notification explains the change once after the update, on the main phone and on AAPSClient
-- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+  - Hovedtelefonen laster alltid opp alle dataene sine, også BS. Innstillingene for opplasting, for mottak av data fra Nightscout og for websockets er fjernet ([Innstillinger](#Preferences-nsclient-synchronization))
+  - Hovedtelefonen henter bare BS (når Nightscout er BS-kilden), matlisten og dataene fra en Full synkronisering fra Nightscout. Det som ble kalt herdet modus, er nå alltid på ([Hva hovedenheten tar imot fra Nightscout](#client-master-control-hardened-mode))
+  - **Tillat klientstyring** er av som standard, også i Enkelmodus. Den ligger i **Administrer → Autoriserte klienter** og i NSClient-innstillingene. En hovedtelefon med sammenkoblede klienter beholder den på
+  - Hovedtelefonen holder en websocket åpen bare mens klientstyring er på eller Nightscout er BS-kilden; ellers sjekker den Nightscout hvert 5. minutt
+  - Full synkronisering henter bare dataene som en AAPS-hovedenhet har skrevet. Filen `full_sync_all` i `AAPS/extra` gjør at én Full synkronisering henter alt ([Feilsøking av NSClient](#troubleshooting-nsclient-full-sync-nothing))
+  - Et varsel forklarer endringen én gang etter oppdateringen, på hovedtelefonen og på AAPSClient
+- [Scener](../DailyLifeWithAaps/Scenes.md): profilprosenten for en scene som kjører, endres i trinn på 5 @MilosKozak
 
 **Bidragsytere**
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Full endringslogg: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
