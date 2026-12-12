@@ -14,7 +14,7 @@ __AAPS__ ofereix diverses funcions per al monitoratge remot de nens amb diabetis
 
 ## Eines i aplicacions per al monitoratge remot
 
-- [Nightscout](https://nightscout.github.io/) al navegador web (sobretot per mostrar dades).
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md) és una versió reduïda d'__AAPS__ que pot seguir l'__AAPS__ principal i, un cop **emparellada**, enviar ordres remotes: carbohidrats, __objectius temporals__, __canvis de perfil__ i fins i tot bolus (vegeu [Control principal ↔ client](#client-master-control)). Hi ha 3 aplicacions: [AAPSClient, AAPSClient2 i AAPSClient3 per descarregar](https://github.com/nightscout/AndroidAPS/releases/), de manera que un cuidador pot seguir fins a tres persones diferents des del mateix telèfon (p. ex. dos nens amb diabetis tipus 1, cadascun amb el seu compte de Nightscout i el seu __AAPS__ principal).
 - Dexcom Follow, si feu servir l'aplicació original de Dexcom (només valors de glucèmia).
 - [xDrip](../CompatibleCgms/xDrip.md) en mode seguidor (sobretot valors de glucèmia i **alarmes**).
@@ -25,7 +25,7 @@ __AAPS__ ofereix diverses funcions per al monitoratge remot de nens amb diabetis
 
 Un rellotge intel·ligent pot ser una eina molt útil per ajudar a gestionar __AAPS__ amb nens amb DT1. Hi ha algunes opcions possibles:
 
-- Opció 1 - Si __AAPSClient__ està instal·lat al telèfon del cuidador, l'[aplicació AAPSClient per a WearOS](https://github.com/nightscout/AndroidAPS/releases/) es pot instal·lar en un rellotge intel·ligent compatible connectat al telèfon del cuidador. Mostra la __glucèmia__ actual, l'estat del llaç i l'historial de bolus, i permet introduir carbohidrats, __objectius temporals__ i canvis de __perfil__. Si el client està **emparellat** amb el dispositiu principal, el rellotge també pot iniciar un **bolus**: l'ordre passa pel client fins al dispositiu principal, que la confirma i la lliura (vegeu [Control principal ↔ client](#client-master-control)).
+- Opció 1 - Si __AAPSClient__ està instal·lat al telèfon del cuidador, l'[aplicació AAPSClient per a WearOS](https://github.com/nightscout/AndroidAPS/releases/) es pot instal·lar en un rellotge intel·ligent compatible connectat al telèfon del cuidador. This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - Opció 2 - També es pot compilar l'[aplicació AAPS per a WearOS](../WearOS/WearOsSmartwatch.md) i instal·lar-la en un rellotge intel·ligent compatible, connectat al telèfon del nen però portat pel cuidador. Això inclou totes les funcions de dalt i, a més, permet fer un bolus d'insulina directament, sense haver de treure el telèfon al nen.
 - Opció 3 - Només visualització: un rellotge que **AAPS** no admet directament (Xiaomi, Amazfit o un rellotge Wear OS que mostra una complicació) pot mostrar la glucèmia, l'IOB, el COB i l'estat del llaç amb una aplicació complementària com WatchDrip+ o GlucoDataHandler, que rep les dades del plugin **Apps complementàries externes** del telèfon amb **AAPS** o **AAPSClient** al qual està connectat. Vegeu [Apps complementàries externes](#watches-external-companion-apps).
 
