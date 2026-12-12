@@ -8,9 +8,9 @@
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**自動化** 應始終小心使用。這在使用 **Dynamic ISF** 時尤其如此。
+**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
 
-使用 **Dynamic ISF** 時，請停用任何臨時 **設定檔** 更改作為 **自動化** 規則，因為這將導致 **Dynamic ISF** 在注射修正時過於激進，導致低血糖。這正是 **Dynamic ISF** 的目的，因此在高 **血糖** 的情況下無需通過自動化告訴 **AAPS** 提供額外的胰島素。
+When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
 
 ```
 
@@ -121,7 +121,20 @@ TDD 將使用以下數值的組合：
 
 ### DynamicISF 調整敏感度
 
-此設定（*「使用 DynamicISF 時調整敏感度計算」*）會取代 Autosens，並以過去 24 小時的 **TDD**／過去 7 天的 **TDD** 為依據，增加或減少基礎率，方式與標準 Autosens 相同。若選項中啟用根據敏感性調整目標，則此計算值也會用來調整目標值。與 Autosens 不同，此選項不調整**ISF**值。如果過去 24 小時內沒有給予胰島素（例如幫浦關閉，或一整天都使用零劑量臨時基礎率），**TDD** 就是 0：此時不會進行任何調整，循環仍會持續運作。
+With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+
+This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+
+The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+
+When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+
+If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+
+```{admonition} High-carb days
+:class: note
+A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## 啟用動態 ISF 時需考慮的事項
