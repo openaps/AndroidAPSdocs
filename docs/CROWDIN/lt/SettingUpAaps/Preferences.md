@@ -166,7 +166,6 @@ Pasirinkto [glikemijos šaltinio](#Config-Builder-bg-source) nustatymai rodomi a
 
 ![Nustatymai > xDrip+](../images/preferences/settings_xdrip.png)
 
-- **Įkelti glikemijos duomenis į NS**: leidžia **AAPS** įkelti gautas KG reikšmes į Nightscout. Įjunkite tai tik tada, jei pati NGJ programėlė jų dar neįkelia.
 - **Įrašyti jutiklio pakeitimą**: įvedus jutiklį, automatiškai sukuriamas terapijos įrašas apie jutiklio keitimą.
 
 ## Pagrindinis ekranas
@@ -377,20 +376,14 @@ Naudojant NSClientV3, visi duomenų įkėlėjai turi naudoti Nightscout API v3. 
 - Nustatykite savo *Nightscout URL* (pvz., <https://yoursitename.yourplatform.dom>).
 - **Make sure that the URL is WITHOUT /api/v1/ at the end.**
 - Nightscout sukurkite *[administratoriaus prieigos raktą](https://nightscout.github.io/nightscout/security/#create-a-token)* (V3 API reikia [Nightscout 15](https://nightscout.github.io/update/update/)) ir įveskite jį lauke **Nightscout prieigos raktas** (ne savo API slaptažodį!). **AAPSClient** programėlėje vietoj to galite nuskaityti pagrindinio telefono QR kodą, kuris nustato kliento nuosavą prieigos raktą. Klientas, susietas PIN kodu, po susiejimo gauna savo prieigos raktą iš pagrindinio telefono. Žr. [Kliento nuosavas Nightscout prieigos raktas](#client-master-control-own-token).
-- Tai leidžia skaityti ir rašyti duomenis tarp Nightscout svetainės ir **AAPS**.
 - Jei įstrigote 1 mokymo etape, dar kartą patikrinkite, ar čia nėra rašybos klaidų.
-- Palikite įjungtą „Naudoti WebSocket“ (rekomenduojama). Nuotoliniam valdymui iš **AAPSClient** WebSocket yra **privalomi** abiejuose telefonuose.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronization
 
-![Sinchronizacijos parinktys](../images/preferences/settings_nsclient_sync.png)
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-Sinchronizacijos pasirinkimai priklauso nuo to, kaip norėsite naudoti **AAPS**.
-
-Galite pasirinkti, kuriuos duomenis norite [įkelti į Nightscout ir atsisiųsti iš jo](#Nightscout-aaps-settings).
-
-Kol kliento valdymas įjungtas (paprastajame režime – visada), šie nustatymai paslėpti: tada **AAPS** veikia [sustiprintos apsaugos režimu](#client-master-control-hardened-mode), nepriima tiesiogiai Nightscout atliktų pakeitimų ir įkelia visus savo duomenis.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Įspėjimų nustatymai
 
@@ -399,13 +392,14 @@ Kol kliento valdymas įjungtas (paprastajame režime – visada), šie nustatyma
 - Įspėjimų nustatymuose galite pasirinkti, kuriuos Nightscout įspėjimus naudoti programėlėje. **AAPS** įspės, kai suveiks Nightscout įspėjimas.
 - Kad įspėjimai skambėtų, savo [Nightscout kintamuosiuose](https://nightscout.github.io/nightscout/setup_variables/#alarms) turite nustatyti Urgent High, High, Low ir Urgent Low įspėjimų reikšmes.
 - Jie veikia tik tada, kai yra ryšys su Nightscout, ir yra skirti tėvams / prižiūrintiems asmenims.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - Jei **NGJ** šaltinis yra jūsų telefone (pvz., xDrip ar BYODA), naudokite jo įspėjimus, o ne Nightscout įspėjimus.
 - NS pranešimai pakartos Nightscout [pranešimus](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS** pranešimuose.
 - Galite pakeisti pasenusių duomenų ir skubaus įspėjimo apie pasenusius duomenis ribas, kai iš Nightscout tam tikrą laiką negaunama duomenų.
 
 ### Nuotolinis valdymas
 
-Jungiklio „**Leisti valdyti iš kliento**“ šiuose nustatymuose nebėra: jis yra ekrano **Valdymas → Autorizuoti klientai** viršuje, kur tvarkomi susieti klientai. Žr. atskirą puslapį [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md), įskaitant [sustiprintos apsaugos režimą](#client-master-control-hardened-mode), kurį šis jungiklis įjungia.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Connection settings
 
