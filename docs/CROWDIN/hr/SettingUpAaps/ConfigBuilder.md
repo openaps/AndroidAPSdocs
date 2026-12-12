@@ -41,7 +41,7 @@ Ista se ikona pojavljuje i **unutar postavki**, pokraj pojedinih postavki koje s
 
 ![Postavke dodatka – ikona mobitela označava sinkronizirane postavke](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Stavke **bez** ikone postavljaju se **na svakom uređaju zasebno**. Najvažniji primjer je sama veza **NSClientV3 (Komunikacija)** — **Nightscout URL**, **pristupni token** i **WebSockets** postavljaju se na svakom telefonu zasebno, pa **nemaju** ikonu mobitela.
+Stavke **bez** ikone postavljaju se **na svakom uređaju zasebno**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

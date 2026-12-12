@@ -6,7 +6,7 @@
 
 Nightscout ist der Reporting- und Überwachungsserver von **AAPS**: **AAPS** lädt Deine Daten dorthin hoch, und Du oder Deine Betreuenden sehen sie sich auf der Nightscout-Webseite oder in Follower-Apps an. Dort liegen Deine medizinischen Daten, Profile und Behandlungen, deshalb lohnt es sich, über die Absicherung Deiner Nightscout-Webseite nachzudenken.
 
-In **AAPS** 4 läuft die Remote-Steuerung nicht über die Nightscout-Webseite. Solange die Client-Steuerung eingeschaltet ist ([Geschützter Modus](#client-master-control-hardened-mode)), werden Behandlungen oder Zielwerte, die direkt in Nightscout eingegeben werden, von **AAPS** **nicht übernommen**. Remote-Befehle kommen stattdessen von einem gekoppelten **AAPSClient** – siehe [Master ↔ Client-Steuerung](#client-master-control).
+In **AAPS** 4 läuft die Remote-Steuerung nicht über die Nightscout-Webseite. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Remote-Befehle kommen stattdessen von einem gekoppelten **AAPSClient** – siehe [Master ↔ Client-Steuerung](#client-master-control).
 
 Sei äußerst vorsichtig, wenn Du Nightscout als Glukosequelle für AAPS verwendest.
 
@@ -20,25 +20,12 @@ Das Nightscout `API_SECRET` ist das Hauptpasswort für Deinen Nightscout-Server,
 
 ### AAPS-Einstellungen
 
-Das Annehmen von Daten aus Nightscout (Profiländerungen, Behandlungen …) ist optional und standardmäßig ausgeschaltet. Die unten beschriebenen Schalter sind ausgeblendet, solange die Client-Steuerung eingeschaltet ist (Geschützter Modus), und im [Einfachen Modus](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Die Einstellungen **Synchronisierung** des Moduls NSClientV3 erreichst Du entweder über 1) **Einstellungen** (Zahnrad-Symbol auf dem Startbildschirm) -> **NSClientV3** -> **Synchronisierung** oder 2) **Konfiguration** (Menü ☰) -> **Kommunikation** -> „**Einstellungen**“ unter NSClientV3.
-* Aktiviere „Daten zu NS hochladen“.
-* „Glukosewerte zu Nightscout hochladen“ findest Du in den Einstellungen Deiner BZ-Quelle (**Konfiguration → BZ-Quelle → Einstellungen**). Aktiviere es, es sei denn, Deine Glukosequelle für AAPS ist Nightscout: In diesem Fall aktiviere es **nicht**.
-* Aktiviere „CGM Daten von NS empfangen“ nur, wenn Nightscout Deine Glukosequelle ist.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Do not sync from Nightscout (Nicht von Nightscout synchronisieren)
-
-Sind alle Optionen „… von NS empfangen“ ausgeschaltet, stellt das sicher, dass AAPS keine Änderung aus Nightscout verwendet:
-
-![Nightscout upload only](../images/preferences/settings_nsclient_sync.png)
-
-#### Accept changes from Nightscout (Änderungen von Nightscout übernehmen)
-
-Mit diesen Optionen kannst Du AAPS-Einstellungen über Nightscout ändern, zum Beispiel Profile bearbeiten und wechseln, temporäre Ziele setzen und Kohlenhydrate eingeben, die AAPS dann berücksichtigt. Sie werden nur angezeigt, wenn Client-Steuerung und einfacher Modus ausgeschaltet sind.  
-Beachte, dass Insulin-Behandlungen nur für Berechnungen wie „Bolus wird nur aufgezeichnet (Die Pumpe gibt kein Insulin ab!)“ verwendet werden.
-
-![Nightscout receive options enabled](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Weitere Sicherheitseinstellungen
 

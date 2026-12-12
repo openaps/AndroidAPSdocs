@@ -8,7 +8,7 @@ Pokud vás v Nightscoutu nikdo nesleduje, můžete NSClient pozastavit a šetři
 
 * Jak zjistit, že je spojení nestabilní?
 
-Otevřete obrazovku NSClient (**Konfigurace** > **Komunikace** > **NSClientV3** > **Otevřít plugin**) a sledujte **Stav** a log. Se zapnutými websockety by měl stav zůstávat „Připojeno“ a v logu by neměly být skoro žádné zprávy o opětovném připojení. Pokud vidíte hodně opětovných připojení, je se spojením problém.
+Otevřete obrazovku NSClient (**Konfigurace** > **Komunikace** > **NSClientV3** > **Otevřít plugin**) a sledujte **Stav** a log. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Pokud vidíte hodně opětovných připojení, je se spojením problém.
 
 * Restart
 
@@ -34,11 +34,17 @@ Problémy s připojením do Azure lze také vyřešit nastavením HTTP protokolu
 
     {admonition} Vzdálené ovládání potřebuje websockety
     :class: important
-    Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, a to na obou telefonech. Pokud se spojení přes websockety stále přerušuje, vzdálené ovládání nefunguje. Synchronizace dat funguje dál, ale pomaleji. Váš hosting Nightscoutu musí websockety podporovat.
+    Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, a to na obou telefonech. The main phone uses one only while **Allow client control** is on. Pokud se spojení přes websockety stále přerušuje, vzdálené ovládání nefunguje. Synchronizace dat funguje dál, ale pomaleji. Váš hosting Nightscoutu musí websockety podporovat.
 
 * Žádné hodnoty glykémie z Nightscoutu
 
-Pokud se **AAPS** k Nightscoutu připojuje správně, ale glykémie se zobrazuje jako N/A: v [nastavení NSClientV3](#Preferences-nsclient) otevřete **Synchronizace** a zapněte **Přijímat data CGM z NS**. Tato možnost je skrytá, když je zapnuté ovládání klienta ([zabezpečený režim](#client-master-control-hardened-mode)); v takovém případě zkontrolujte, že je v **Konfigurace** → **Zdroj glykémie** vybrána **Glykémie z NS**.
+If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Full sync loads nothing, or only food
+
+**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
 
 * Pokud se vám stále zobrazuje chyba...
 

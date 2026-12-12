@@ -108,7 +108,7 @@
 
 **Predictions** = predictions for **BG** in the future based on different calculations. Further info → [Wiki - 'prediction lines'](#aaps-screens-prediction-lines).
 
-**Profile** = the user’s basic treatment settings (basal rate, **DIA**, **IC**, **ISF**, **BG** target). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**), but **Nightscout** **Profiles** can be copied (synchronised) to **AAPS**. Mai multe informații → [Wiki – „Profilul dumneavoastră AAPS”](../SettingUpAaps/YourAapsProfile.md).
+**Profile** = the user’s basic treatment settings (basal rate, **DIA**, **IC**, **ISF**, **BG** target). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Mai multe informații → [Wiki – „Profilul dumneavoastră AAPS”](../SettingUpAaps/YourAapsProfile.md).
 
 **Schimbare de profil** (Profile switch) = schimbarea (temporară) a **profilului** utilizatorului cu un alt **profil** salvat în **AAPS**.
 

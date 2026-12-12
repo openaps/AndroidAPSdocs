@@ -1,4 +1,6 @@
-# Für Mediziner und Fachpersonal - Eine allgemeine Einführung in und eine Anleitung für AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Diese Seite ist eine sehr grobe Einführung für medizinisches Fachpersonal. Sie wurde zuletzt im Juni 2026 überprüft. AAPS wird ständig weiterentwickelt. Die genauesten und aktuellsten Informationen finden Sie daher immer in der [AAPS-Hauptdokumentation](../index.md).
@@ -20,7 +22,7 @@ Um mit AAPS zu beginnen, sollten folgende Schritte unternommen werden:
 
 Ohne ein Closed Loop System sammelt der Patient mit Diabetes Daten von seiner Pumpe und seinem CGM, entscheidet, was zu tun ist, und ergreift entsprechende Maßnahmen.
 
-Bei der automatisierten Insulinverabreichung macht das System das Gleiche: Es sammelt Daten von der Pumpe, dem CGM und andere Informationen, die protokolliert werden (z.B. über Nightscout). Diese Informationen verwendet es als Basis seiner Berechnungen und entscheidet, wie viel mehr oder weniger Insulin benötigt wird (über oder unter der zugrunde liegenden Basalrate). Mittels temporärer Basalraten werden die notwendigen Anpassungen vorgenommen, um den BZ stabil zu halten oder in den Zielbereich zu bringen.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Fällt das Gerät mit AAPS aus oder ist es außer Reichweite der Pumpe, wird die Pumpe nach dem Ende der letzten temporären Basalrate wieder zu einer normalen Pumpe, die die vorprogrammierten Basalraten abgibt.
 
@@ -35,7 +37,7 @@ Das Android-Gerät muss:
 
 Sobald das Gerät die Daten gesammelt hat, analysiert der Algorithmus sie und führt die Entscheidungsfindung auf Basis der Einstellungen (Korrektur- und BE-Faktoren, DIA, Zielwert/-bereich, etc.) durch. Bei Bedarf gibt es dann Kommadnos an die Pumpe, um die Insulinabgabe zu verändern.
 
-Es sammelt zudem alle Informationen über Boli, Kohlenhydrataufnahme und temporäre Änderungen des Zielwerts/-bereichs von der Pumpe oder von Nightscout, um sie in die Berechnung der Insulinabgabe einzubeziehen.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Woher weiß es, was es zu tun hat?
 

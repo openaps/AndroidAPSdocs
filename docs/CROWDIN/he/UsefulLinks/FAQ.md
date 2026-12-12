@@ -397,7 +397,7 @@ AAPS שולט במשאבה ונותן אינסולין. בהתאם לרגולצ�
 
 #### טיפולים שאני מזין/ה באתר Nightscout לא מוחלים
 
-זהו [מצב מוקשח](#client-master-control-hardened-mode). כל עוד השליטה ממכשיר לקוח מופעלת — ובמצב פשוט היא תמיד מופעלת — **AAPS** מקבל שינויים רק ממכשירי לקוח מצומדים, ולא מאתר Nightscout או מאפליקציות אחרות. במקום זאת, יש להזין אותם ב-**AAPSClient** מצומד.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). במקום זאת, יש להזין אותם ב-**AAPSClient** מצומד.
 
 ### התראות ואזהרות
 

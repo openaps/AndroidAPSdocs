@@ -1,4 +1,5 @@
-# Seguire AAPS (senza interazione con il sistema AAPS)
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Following only (no remote control)
 
 Oltre alle possibilità per controllare da remoto _e_ seguire **AAPS** descritte in [controllo remoto](../RemoteFeatures/RemoteControl.md), ci sono altre app e dispositivi sviluppati dalla comunità per seguire semplicemente i numeri (glicemia e altre informazioni), senza interagire con **AAPS**.
 
@@ -61,7 +62,7 @@ Pro (secondo gli utenti):
 
 * Posticipo intelligente: non avvisa se i valori si stanno muovendo nella direzione giusta
 
-* C'è una scheda Care che sembra permettere di impostare un nuovo Target Temporaneo per una certa durata, di eliminarlo o di inserire carboidrati.
+* C'è una scheda Care che sembra permettere di impostare un nuovo Target Temporaneo per una certa durata, di eliminarlo o di inserire carboidrati. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 Contro (secondo gli utenti)
 

@@ -329,13 +329,7 @@
 
 ### 从Nightscout编辑Profile
 
-如果启用，直接在 Nightscout 中对 **配置文件** 所做的修改可以被 **AAPS** 接收。这个设置叫做“**从 Nightscout（NS）接收配置文件存储**”，属于 **Nightscout 数据接收** 选项（接收 Nightscout 数据默认是关闭的，请参阅[设置向导中的客户端控制步骤](../SettingUpAaps/SetupWizard.md)）；您可以用主界面上的 **搜索栏** 快速找到它。客户端控制开启时，这个设置会被隐藏，**AAPS** 不接收来自 Nightscout 的配置文件修改（[强化模式](#client-master-control-hardened-mode)）；请改为在已配对的客户端上编辑配置文件，或者用 **完全同步** 加载一次。
-
-当您要对一个更广泛的**配置文件**进行重大更改时，这可能会很有帮助。它们可以更容易地通过网页界面输入，_例如_手动从电子表格复制数据。
-
-然而，要执行此操作，重要的是在Nightscout编辑器中克隆由多个配置文件组成的整个**数据库记录**（见下方截图中的蓝色箭头）。新的数据库记录将包含当前日期。保存后，可以在 **AAPS** 中通过普通的[配置文件切换](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)激活修改后的/新的 **配置文件**。
-
-![克隆数据库记录](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### 比较两个Profile

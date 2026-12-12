@@ -108,7 +108,7 @@
 
 **Predviđanja** = predviđanja budućeg **GUK-a** na temelju različitih izračuna. Više informacija → [Wiki – „Linije predviđanja“](#aaps-screens-prediction-lines).
 
-**Profil** = osnovne postavke liječenja korisnika (bazalna stopa, **DIA**, **IC**, **ISF**, ciljni **GUK**). **AAPS** koristi samo profile izrađene u **AAPS-u** (**Upravljanje** → **Profil**), ali **profili** iz **Nightscouta** mogu se kopirati (sinkronizirati) u **AAPS**. Više informacija → [Wiki – „Vaš AAPS profil“](../SettingUpAaps/YourAapsProfile.md).
+**Profil** = osnovne postavke liječenja korisnika (bazalna stopa, **DIA**, **IC**, **ISF**, ciljni **GUK**). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Više informacija → [Wiki – „Vaš AAPS profil“](../SettingUpAaps/YourAapsProfile.md).
 
 **Zamjena profila** = (privremena) zamjena korisnikovog **profila** drugim **profilom** spremljenim u **AAPS-u**.
 

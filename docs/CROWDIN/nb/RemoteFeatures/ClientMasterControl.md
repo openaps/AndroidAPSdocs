@@ -1,5 +1,5 @@
-(client-master-control)=
-# Hovedenhet ↔ klientstyring (signert fjernstyring)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 Fra **AAPS** versjon 4 kan en følgertelefon med **AAPSClient** gjøre mye mer enn å *melde fra om* behandlinger gjennom Nightscout: når den er **sammenkoblet** med hovedtelefonen, kan den sende **signerte kommandoer** som hovedtelefonen (**hovedenheten**) kontrollerer, bekrefter og utfører — også å gi en **insulinbolus** på hovedenhetens pumpe.
 
@@ -41,7 +41,7 @@ Hva dette betyr for deg:
 - **En rolle for hver klient**: du bestemmer hva hver klient får gjøre, fra *Kun lesing* til *Administrator* — se [Klientroller](#client-master-control-roles).
 - **Insulinbolus fra en klient**: hovedenheten gir den på sin pumpe, og klienten viser fremdriften.
 - **Hovedenheten bestemmer**: den begrenser hver handling mot sine egne begrensninger og skriver bekreftelsen som vises på klienten.
-- **Bare sammenkoblede klienter endrer behandlingen**: når klientstyring er på, tar hovedenheten ikke lenger imot behandlinger eller endringer som skrives rett inn i Nightscout — se [Herdet modus](#client-master-control-hardened-mode).
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **Hver klient får sitt eget Nightscout-token** med bare de rettighetene en klient trenger — se [Klientens eget Nightscout-token](#client-master-control-own-token).
 - **Hovedenheten frakoblet**: handlinger blokkeres med en tydelig melding.
 - **Å fjerne tilgangen for en klient** tar ett trykk (per klient), eller bruk bryteren på hovedenheten for å stoppe alle klienter.
@@ -57,7 +57,7 @@ Handlinger som kan utløses fra en klient: **bolus**, **karbohydrater / eKarbo**
 - **Hovedenheten** kjører det vanlige `full`-bygget av **AAPS** og er koblet til pumpen din.
 - **Hovedenheten** bruker **NSClientV3** med din Nightscout og viser *tilkoblet*. Gi den et **admin-token** for din Nightscout: med det kan hovedenheten lage et eget token for hver klient og vise det til klienten som en QR-kode.
 - **Klienten** kjører **[AAPSClient](AapsClient.md)** (eller **AAPSClient2** / **AAPSClient3** for flere pasienter — se [Om AAPSClient, AAPSClient2 og AAPSClient3](#remotecontrol-aapsclient-versions)). Den må bruke den **samme** Nightscout. Hvis du setter den opp med hovedenhetens QR-kode, får klienten Nightscout-adressen og tokenet fra hovedenheten; ellers må du først sette opp **NSClientV3** på den selv.
-- Websockets er **påkrevd** for fjernstyring fra **AAPSClient**, på begge telefonene. En kommando gjelder bare i noen få sekunder: uten websockets mislykkes den i stedet for å komme fram for sent. Når klientstyring er på, holder **AAPS** websockets på, både på hovedenheten og på sammenkoblede klienter. Nightscout-verten din må støtte websockets.
+- Websockets er **påkrevd** for fjernstyring fra **AAPSClient**, på begge telefonene. En kommando gjelder bare i noen få sekunder: uten websockets mislykkes den i stedet for å komme fram for sent. A client always uses a websocket. The master uses one while **Allow client control** is on. Nightscout-verten din må støtte websockets.
 ```
 
 Sammenkobling og synkronisering er to forskjellige ting:
@@ -74,7 +74,7 @@ Sammenkobling og synkronisering er to forskjellige ting:
 
 På hovedenheten åpner du skjermen **Administrer** og velger **Autoriserte klienter**.
 
-Slå på **Tillat klientstyring** (den er **av** som standard). Dette er hovedbryteren på hovedenheten: når den er av, kan ingen klient sende kommandoer, men de sammenkoblede klientene dine beholdes, så du kan slå den på igjen senere. Når du slår den på, slås også [herdet modus](#client-master-control-hardened-mode) på, vist som «*Herdet modus aktivert*» med en **(i)** som forklarer den. I [Enkelmodus](#preferences-simple-mode) er klientstyring alltid på, så bryteren vises ikke.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). Dette er hovedbryteren på hovedenheten: når den er av, kan ingen klient sende kommandoer, men de sammenkoblede klientene dine beholdes, så du kan slå den på igjen senere. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![Skjermen Autoriserte klienter på hovedenheten](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Du kan skanne hovedenhetens QR-kode to steder:
 
 Første gang ber **AAPSClient** om tillatelse til å bruke **kameraet**. Hvis du avslår, sier skjermen at kameraet kreves, og du kan tillate det med **Prøv igjen** eller pare med PIN-koden i stedet.
 
-Rett kameraet mot koden. Klienten viser hva koden gjør — Nightscout-adressen og, for en kode som parer, hovedenheten den parer med — og spør «**Vil du bruke denne koden?**». Trykk på **Bruk**: klienten slår på **NSClientV3**, erstatter Nightscout-adressen og tokenet sitt med dem fra koden, og slår på websockets. En kode som parer, parer også telefonen; den hilser på hovedenheten så snart den er koblet til Nightscout.
+Rett kameraet mot koden. Klienten viser hva koden gjør — Nightscout-adressen og, for en kode som parer, hovedenheten den parer med — og spør «**Vil du bruke denne koden?**». Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. En kode som parer, parer også telefonen; den hilser på hovedenheten så snart den er koblet til Nightscout.
 
 ![Klientens veiviser-steg Sett opp fra hovedenheten](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@ Hver sammenkoblet klient har en **rolle**. Hovedenheten kontrollerer den for hve
 ---
 
 (client-master-control-hardened-mode)=
-## Herdet modus
+## What the master takes from Nightscout
 
-Når **Tillat klientstyring** er på, er hovedenheten i **herdet modus**: den tar bare imot endringer fra sammenkoblede klienter. Den tar **ikke** imot behandlinger, midlertidige mål, profilendringer, endringer av kjøremodus eller slettinger som gjøres direkte i Nightscout, for eksempel på Nightscout-nettstedet eller i andre apper.
+The master takes changes only from paired clients. Den tar **ikke** imot behandlinger, midlertidige mål, profilendringer, endringer av kjøremodus eller slettinger som gjøres direkte i Nightscout, for eksempel på Nightscout-nettstedet eller i andre apper. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- Innstillingene for å ta imot data fra Nightscout (**NSClientV3 → Synkronisering**) er skjult mens herdet modus er på; **AAPS** behandler dem som om de var av.
-- Hovedenheten **laster fortsatt opp** alle dataene sine til Nightscout, også BS, og holder **websockets** på.
-- Hvis hovedenheten får **BS fra Nightscout**, henter den fortsatt BS derfra.
-- For å hente historikken på en **ny** hovedenhet bruker du **Full synkronisering** i **NSClientV3**: den henter alt som ligger i Nightscout, også profiler.
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - [SMS-kommandoer](SMSCommands.md) påvirkes ikke.
 
-En sammenkoblet klient følger hovedenhetens herdede modus: den holder websockets på, og de samme Nightscout-innstillingene er skjult på den. En klient som ikke er sammenkoblet, beholder sine egne innstillinger.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-[Enkelmodus](#preferences-simple-mode) slår alltid på herdet modus. For å slå den av, gå ut av Enkelmodus og slå av **Tillat klientstyring** på hovedenheten.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Alt en sammenkoblet klient sender, er signert, kontrollert og bekreftet av hovedenheten. En behandling som skrives inn på Nightscout-nettstedet, er ikke det: hvem som helst med skrivetilgang til din Nightscout kan legge den inn. I herdet modus kan bare signerte kommandoer endre det hovedenheten gjør.
+Alt en sammenkoblet klient sender, er signert, kontrollert og bekreftet av hovedenheten. En behandling som skrives inn på Nightscout-nettstedet, er ikke det: hvem som helst med skrivetilgang til din Nightscout kan legge den inn. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@ Siden hovedenheten eier den lagrede verdien, må hovedenheten **kunne nås** nå
 - **Hver kommando er signert** (HMAC). Hovedenheten avviser alt der signaturen ikke stemmer med en sammenkoblet klient.
 - **Gjentatte kommandoer hindres** av en teller per klient som bare øker, og hver kommando **utløper** etter kort tid.
 - **Minst mulig rettigheter i Nightscout**: hver klient har sitt [eget Nightscout-token](#client-master-control-own-token), som bare kan lese og skrive til klientstyringskanalen. Når den én gang har brukt det, tar hovedenheten bare imot kommandoene dens med det tokenet. Når du fjerner klienten, slettes det.
-- **Bare signerte endringer**: i [herdet modus](#client-master-control-hardened-mode) ignorerer hovedenheten behandlingsendringer som skrives rett inn i Nightscout.
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **Hovedenheten signerer det den deler**: innstillingene, klientlisten og «hovedenheten lever»-signalet som hovedenheten legger i Nightscout for klientene sine, har hovedenhetens signatur. En klient tar bare imot dem når signaturen er hovedenhetens, så en annen klients token kan ikke endre dem. Klienten lærer hovedenhetens nøkkel når den parer, eller fra QR-koden for en telefon som bare leser Nightscout. Et avvist dokument vises i NSClient-loggen som «*✕ SETTINGS … refused*».
 - **Du beholder kontrollen**: gi hver klient den [rollen](#client-master-control-roles) den trenger, fjern tilgangen for en klient med ett trykk, eller slå av alt med **Tillat klientstyring**.
 ```
@@ -385,7 +385,7 @@ Sjekk at:
 
 - hovedenhetstelefonen er våken og **AAPS** kjører,
 - begge telefonene er tilkoblet i **NSClientV3**, til det samme Nightscout-nettstedet,
-- **websockets** er slått på på begge telefonene.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 Websockets er **påkrevd** for fjernstyring fra **AAPSClient**. Hvis websocket-tilkoblingen stadig faller ut, virker ikke fjernstyringen. Se [Feilsøking av NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Hovedenheten kontrollerer hver kommando på nytt mot sin nåværende tilstand: f
 
 **Behandlinger som registreres på Nightscout-nettstedet, blir ikke brukt**
 
-Dette er forventet i [herdet modus](#client-master-control-hardened-mode). Registrer dem heller på en sammenkoblet klient.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Registrer dem heller på en sammenkoblet klient.
 
 ### Nightscout-token og innstillinger
 
@@ -422,7 +422,7 @@ Tokenet dens ble slettet, for eksempel fordi klienten ble fjernet på hovedenhet
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

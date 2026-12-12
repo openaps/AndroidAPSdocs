@@ -22,9 +22,9 @@ Varmista, että `Automatic Calibration` (7) on poistettu käytöstä. Jos `Autom
 
 Napauta `Extra Options`(8)
 
-    {admonition} Turvallisuusvaroitus
+    {admonition} Safety warning
     :class: warning
-    Sinun on poistettava xDripistä käytöstä ”Upload treatments”, muuten hoitotiedot voivat kahdentua AAPS:ssä, mikä johtaa vääriin COB- ja IOB-arvoihin.
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 Poista `Upload treatments`(9) käytöstä ja varmista, että **ET** käytä asetusta `Back-fill data` (11).
 

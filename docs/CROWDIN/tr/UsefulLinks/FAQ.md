@@ -397,7 +397,7 @@ Bazı cihazların da yanıt vermeyen bağlantıları da vardır (AAPS, bağlı o
 
 #### Nightscout web sitesinde girdiğim tedaviler uygulanmıyor
 
-Bunun nedeni [güçlendirilmiş mod](#client-master-control-hardened-mode). İstemci kontrolü açıkken (Basit modda her zaman açıktır) **AAPS** değişiklikleri yalnızca eşleştirilmiş istemcilerden alır; Nightscout web sitesinden veya diğer uygulamalardan almaz. Bunun yerine tedavileri eşleştirilmiş bir **AAPSClient**'ta girin.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Bunun yerine tedavileri eşleştirilmiş bir **AAPSClient**'ta girin.
 
 ### Alarmlar ve uyarılar
 

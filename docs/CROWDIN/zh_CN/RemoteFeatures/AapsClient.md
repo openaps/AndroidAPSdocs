@@ -75,11 +75,11 @@ iPhone 版本与其他版本一样与主机配对。与电脑版本不同，iPho
 
 1. **欢迎**、**许可协议**、**权限**和**主密码**——与主应用相同，请参阅 [AAPS 设置向导](../SettingUpAaps/SetupWizard.md)。
 2. 客户端**不会**询问**单位**或**低值/高值标记**：一旦连接到 Nightscout，它就会从主手机获取这些设置。之后您可以在**设置**中看到它们，一个小的**手机图标**表示它们[与主手机同步](#client-master-config-prefs)。只有在能连接到主机时，才能编辑这些设置。
-3. **从主机进行设置**——在主机上打开**管理 → 已授权的客户端**，用**二维码**添加这部手机，然后在这里点击**扫描该二维码**。扫描一次即可用这部手机自己的令牌设置好 Nightscout；如果二维码带有配对功能，还会同时完成手机配对。手机还会把在主机上添加它时使用的名称作为它的实例名称（带重音的字母会变成普通字母，“Miloš”会变成“Milos”）。**扫描后，设置即完成**：向导会关闭，因为后面的步骤只会显示二维码已经完成的设置。如果没有二维码，请跳过这一步。（电脑上不行：电脑没有摄像头，请参阅[获取应用](#aapsclient-platforms)。）
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. 扫描一次即可用这部手机自己的令牌设置好 Nightscout；如果二维码带有配对功能，还会同时完成手机配对。手机还会把在主机上添加它时使用的名称作为它的实例名称（带重音的字母会变成普通字母，“Miloš”会变成“Milos”）。**扫描后，设置即完成**：向导会关闭，因为后面的步骤只会显示二维码已经完成的设置。如果没有二维码，请跳过这一步。（电脑上不行：电脑没有摄像头，请参阅[获取应用](#aapsclient-platforms)。）
 
    ![带有“扫描该二维码”按钮的“从主机进行设置”步骤](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **通讯**——插件列表只提供关注者需要的插件（NSClientV3、xDrip+、Wear、外部配套应用、Garmin）。如果您没有扫描二维码，请启用 **NSClientV3**，输入与主手机**相同的 Nightscout URL** 和一个访问令牌，并启用 **websockets**——完全按照[同步](#RemoteControl_aapsclient)中的说明操作。在 **AAPSClient** 中使用远程控制时，两部手机都**必须**启用 websockets。
+4. **通讯**——插件列表只提供关注者需要的插件（NSClientV3、xDrip+、Wear、外部配套应用、Garmin）。 If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![客户端上的“通讯”步骤](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ iPhone 版本与其他版本一样与主机配对。与电脑版本不同，iPho
 
 ## 与主机配对
 
-在**主机**上打开**管理 → 已授权的客户端**，然后添加一个客户端。配对有两种方式：
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. 配对有两种方式：
 
 - **使用二维码**（如果手机有摄像头，这是最快的方式）：在向导步骤“**从主机进行设置**”中，或在**管理 → 与主机配对 → 扫描二维码**中扫描二维码，然后点击“**使用**”确认。它也会设置好 Nightscout。
 - **使用 PIN 码**：在**客户端**上打开上述向导步骤（或**管理 → 与主机配对**），输入主机上显示的一次性 PIN 码，然后点击“**配对**”。然后客户端会显示它将要信任的设备——请点击“**配对**”确认：
 
 ![完成配对前客户端上的确认界面](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-在向导中，配对成功后设置即完成，并打开主界面。在主机上，该客户端会在[已授权的客户端](#client_master_master_setup)列表中显示为**已激活**。之后，**管理 → 与主机配对**会显示“*已配对*”、手机的角色以及强化模式是否开启：
+在向导中，配对成功后设置即完成，并打开主界面。在主机上，该客户端会在[已授权的客户端](#client_master_master_setup)列表中显示为**已激活**。 Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![已配对客户端上的“管理 → 与主机配对”：已配对，角色：照护者，强化模式开启](../images/v4/ClientMaster/pair_with_master_client.png) 完整的配对步骤、安全细节和故障排除请参阅[主机 ↔ 客户端控制](#client_master_client_setup)。
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) 完整的配对步骤、安全细节和故障排除请参阅[主机 ↔ 客户端控制](#client_master_client_setup)。
 
 配对后，客户端会从主机获得它自己的 Nightscout 令牌（如果主机有管理员令牌），这个令牌只有客户端需要的权限；之后客户端不再使用您之前可能输入的令牌。 **AAPSClient** 从不自己向 Nightscout 写入治疗或血糖数据：它所做的一切都会发送给主机，由主机写入。请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
 

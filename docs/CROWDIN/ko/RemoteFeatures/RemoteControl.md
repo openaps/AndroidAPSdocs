@@ -7,8 +7,8 @@
 
 **AAPS**를 원격으로 관리하는 매우 효과적인 도구가 네 가지 있습니다:
 
-1) [SMS 명령](#RemoteControl_SMS-Commands) (팔로워 휴대폰은 Android 또는 iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (팔로워 장치는 Android 휴대폰이나 태블릿, 또는 Windows, Mac, Linux 컴퓨터; iPhone에서는 [앱을 직접 빌드](#aapsclient-iphone)합니다) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS 또는 다른 컴퓨터/장치), 주로 팔로우용: 그 섹션의 [클라이언트 제어](#client-master-control)에 대한 참고를 확인하십시오.  
-4) [스마트워치](#RemoteControl_smartwatches) (Android)
+1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
+4) [Smartwatches](#RemoteControl_smartwatches) (Android)
 
 처음 세 가지는 주로 보호자/부모에게 맞지만, 스마트워치는 보호자/부모**와** 당뇨병이 있는 성인 본인 모두에게 매우 유용합니다.
 
@@ -74,11 +74,11 @@ __AAPSClient__ apk를 팔로워 휴대폰에 설치했으면, Nightscout 15를 �
 
 - 같은 설정에 **Nightscout 액세스 토큰**을 입력하십시오. [여기](https://nightscout.github.io/nightscout/security/#create-a-token)의 안내를 따르십시오. **AAPS** 휴대폰에서는 **admin 토큰**을 사용하십시오: 이 토큰으로 **AAPS**가 팔로워 휴대폰마다 자체 토큰을 만듭니다.
 
-- **두 휴대폰 모두**에서 **웹소켓 사용**을 켜십시오. **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. 웹소켓이 없으면 **AAPSClient**는 **AAPS**를 팔로우할 수는 있지만 제어할 수는 없습니다. 두 휴대폰 모두에서 웹소켓은 동기화도 빠르게 하지만, 배터리를 조금 더 사용합니다.
+- **AAPSClient**에서 원격 제어를 하려면 웹소켓이 **필수**입니다. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
 
   Nightscout 호스트가 웹소켓을 지원해야 합니다. 웹소켓 연결이 계속 끊기면 원격 제어가 작동하지 않습니다. [NSClient 문제 해결](../GettingHelp/TroubleshootingNsClient.md)을 참조하십시오.
 
-![설정 > Nightscout URL, Nightscout 액세스 토큰, 웹소켓 사용이 있는 NSClientV3](../images/preferences/settings_nsclient.png)
+![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
 
 
 사용자는 각 휴대폰의 **NSClientV3** 화면에서 __AAPSClient__와 __AAPS__ 모두 ‘연결됨’으로 표시되는지 확인해야 합니다. 이 단계에서 **AAPSClient**는 **AAPS**를 팔로우하지만(혈당, 처치, 프로파일) 아직 제어할 수는 없습니다: 아래 설명대로 두 휴대폰을 페어링하십시오.
@@ -88,7 +88,7 @@ __AAPSClient__ apk를 팔로워 휴대폰에 설치했으면, Nightscout 15를 �
 
 **AAPS** 버전 4부터 **AAPSClient**는 안전한 **페어링된** 연결을 통해 **AAPS**를 제어합니다. 동기화만으로는 충분하지 않습니다: 휴대폰을 페어링하기 전까지 **AAPSClient**에는 보기 전용 **프로파일**과 **마스터와 페어링**이 있는 **관리**만 표시됩니다.
 
-1. **AAPS** 휴대폰에서 **관리 → 허가된 클라이언트**를 열고 **클라이언트 제어 허용**을 켜십시오(기본값은 꺼짐이며, 간단 모드에서는 항상 켜짐).
+1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
 2. **+**를 누르고, 팔로워 휴대폰의 이름을 입력하고, 설정 방법을 고른 다음 **역할**을 선택하십시오:
    - **QR 코드: Nightscout 및 페어링** — **AAPS**가 QR 코드를 보여 줍니다. 한 번 스캔하면 팔로워 휴대폰에 Nightscout가 설정되고 페어링도 됩니다. 이 방법을 사용하려면 **AAPS** 휴대폰의 NSClientV3 설정에 admin 토큰이 있어야 합니다.
    - **PIN** — 카메라가 없고 이미 Nightscout에 연결된 팔로워 휴대폰용: 일회용 **PIN**을 적어 두십시오(약 2분 동안 유효).
@@ -119,9 +119,7 @@ __AAPSClient__ apk를 팔로워 휴대폰에 설치했으면, Nightscout 15를 �
 
 **AAPSClient**로 보호자는 **AAPS**에서 직접 할 수 있는 조정 대부분을 모바일 또는 인터넷 네트워크를 통해 원격으로 할 수 있으며, **인슐린 볼러스도 포함됩니다**. 모든 명령은 서명되어 Nightscout를 통해 **AAPS** 휴대폰으로 보내집니다. 이 휴대폰은 명령을 자체 데이터와 비교하여 확인하고, 한도를 적용하고, 자체 확인 화면을 보여 준 다음에야 실행합니다. **AAPSClient**는 [SMS 명령](../RemoteFeatures/SMSCommands.md)보다 훨씬 빠를 _수 있습니다_. 특히 인증이 필요한 명령에서 그렇습니다.
 
-다른 방법(예: Nightscout 웹사이트)으로 Nightscout에 입력한 처치는 클라이언트 제어가 켜져 있는 동안 적용되지 않습니다: 이때 **AAPS**는 [강화 모드](#client-master-control-hardened-mode)이며 페어링된 클라이언트의 변경만 받습니다. 클라이언트 제어가 꺼져 있으면, [NSClient 설정의 동기화 섹션](#Preferences-nsclient-synchronization)에서 해당하는 **받기** 옵션을 켠 경우에만 적용됩니다.
-
-**AAPSClient**를 통한 원격 제어는 동기화가 잘 작동하는 경우에만 권장합니다(_즉_ 임시 목표, 임시 기저 등이 저절로 바뀌는 것 같은 원하지 않는 데이터 변경이 보이지 않는 경우).
+Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 ### 스마트워치 옵션이 있는 AAPSClient
 
@@ -165,7 +163,7 @@ iPhone에 **Nightscout** 앱을 설치했으면 앱을 열고 설정 안내에 �
 3. 처치(탄수화물, 볼러스)가 함께 표시된 최근 혈당 곡선
 4. 장기간 혈당 곡선
 5. 표시 옵션 설정, 보고서 생성, 프로파일 편집, Nightscout 관리 도구를 위한 "햄버거" 메뉴
-6. 처치를 입력하는 "**+**" 메뉴(**AAPS**가 언제 처치를 적용하는지는 [아래](#RemoteControl_nightscout-treatments) 참조).
+6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
 7. 표시할 기간 선택
 8. 기저 인슐린 프로파일
 9. 초록색 선 = 과거 혈당 파란색 선 = 예측 혈당
@@ -177,7 +175,7 @@ Nightscout 앱의 왼쪽 위 메뉴를 자세히 보면:
 1. 케어포털 사후 편집
 2. 알람 켜기/끄기
 3. 햄버거 - 설정용
-4. Careportal - Log treatment(처치 기록) (**AAPS**가 언제 이것을 적용하는지는 [아래](#RemoteControl_nightscout-treatments) 참조)
+4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
 
 ![Nightscout 상단 바](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ Nightscout 앱의 왼쪽 위 메뉴를 자세히 보면:
 팝업을 닫으려면 페이지 아래쪽의 "refresh"를 누르십시오.
 
 (RemoteControl_nightscout-treatments)=
-### Nightscout 앱으로 AAPS에 처치 보내기
+### Treatments entered in the Nightscout app are not sent to AAPS
 
-**AAPS** 4에서 **AAPS**를 원격으로 제어하는 지원 방법은 **페어링된 AAPSClient**입니다. [마스터 ↔ 클라이언트 제어](#client-master-control)를 참조하십시오: 각 클라이언트에는 할 수 있는 일을 제한하는 [역할](#client-master-control-roles)이 있으며, 모든 명령은 클라이언트가 서명한 후 **AAPS** 휴대폰이 확인하고 승인합니다. 클라이언트 제어가 켜져 있는 동안 **AAPS** 휴대폰은 [강화 모드](#client-master-control-hardened-mode)입니다: Nightscout 웹사이트나 Nightscout 앱에서 입력한 처치, 임시 목표, 프로파일 전환은 적용되지 **않습니다**. 이때 Nightscout 앱은 팔로우만 하는 도구입니다.
-
-```{admonition} Only when client control is off
-:class: warning
-**관리 → 허가된 클라이언트**에서 **클라이언트 제어 허용**이 꺼져 있으면(그리고 간단 모드도 꺼져 있으면), **AAPS**는 [NSClientV3 설정의 동기화 섹션](#Preferences-nsclient-synchronization)의 **받기** 아래에서 켠 데이터 유형에 대해서만 Nightscout의 케어포털 항목을 적용합니다: 탄수화물, 임시 목표, 프로파일 전환, 기타 케어포털 항목. 이 방법으로는 인슐린이 절대 주입되지 않습니다: Nightscout에 입력한 "교정 볼러스"는 *알림*으로만 기록되며, **AAPS**는 주입하지 않고 활성 인슐린(IOB)으로만 계산합니다. 이 설정은 원격 제어에 권장하지 않습니다. 대신 페어링된 **AAPSClient**를 사용하십시오.
-```
+**AAPS** 4에서 **AAPS**를 원격으로 제어하는 지원 방법은 **페어링된 AAPSClient**입니다. [마스터 ↔ 클라이언트 제어](#client-master-control)를 참조하십시오: 각 클라이언트에는 할 수 있는 일을 제한하는 [역할](#client-master-control-roles)이 있으며, 모든 명령은 클라이언트가 서명한 후 **AAPS** 휴대폰이 확인하고 승인합니다. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
 
 **Nightscout** 옵션에 대해서는 [여기](https://nightscout.github.io/)에서 더 읽어 보십시오
 
@@ -225,7 +218,7 @@ Nightscout 앱의 왼쪽 위 메뉴를 자세히 보면:
 
 자세한 내용은 [여기](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)를 참조하십시오
 
-이 기능은 입력했지만 볼러스를 주입하지 않은 탄수화물을 삭제하는 데 쓸모가 있을 수도 있지만, 실제로는 현재 **AAPS**와 잘 작동하지 않습니다. 이런 변경은 **AAPS** 앱에서 직접 하는 것을 권장합니다.
+**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 

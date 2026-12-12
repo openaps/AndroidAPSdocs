@@ -6,7 +6,7 @@
 
 Nightscout on **AAPS**:n raportointi- ja seurantapalvelin: **AAPS** lataa tietosi sinne, ja sinä tai omaisesi katsotte niitä Nightscout-verkkosivustolla tai seuraajasovelluksissa. Sivustolla ovat terveystietosi, profiilisi ja hoitotapahtumasi, joten Nightscout-sivustosi suojaamista kannattaa miettiä.
 
-**AAPS** 4:ssä etäohjaus ei kulje Nightscout-verkkosivuston kautta. Kun client-ohjaus on käytössä ([kovennettu tila](#client-master-control-hardened-mode)), **AAPS** **ei käytä** hoitotapahtumia tai tavoitteita, jotka on syötetty suoraan Nightscoutiin. Etäkomennot tulevat sen sijaan pariksi yhdistetystä **AAPSClient**-sovelluksesta — katso [Master ↔ Client -ohjaus](#client-master-control).
+**AAPS** 4:ssä etäohjaus ei kulje Nightscout-verkkosivuston kautta. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Etäkomennot tulevat sen sijaan pariksi yhdistetystä **AAPSClient**-sovelluksesta — katso [Master ↔ Client -ohjaus](#client-master-control).
 
 Ole erittäin varovainen, jos käytät Nightscoutia AAPS:n verensokerilähteenä.
 
@@ -20,25 +20,12 @@ Nightscoutin `API_SECRET` on sivustosi pääsalasana: älä jaa sitä julkisesti
 
 ### AAPS-asetukset
 
-Tietojen vastaanottaminen Nightscoutista (profiilimuutokset, hoitotapahtumat, ...) on valinnaista, ja oletuksena se ei ole käytössä. Alla kuvatut kytkimet ovat piilossa, kun client-ohjaus on käytössä (kovennettu tila), sekä [yksinkertaisessa tilassa](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Avaa NSClientV3-lisäosan **Synkronointi**-asetukset jommallakummalla tavalla: 1) **Asetukset** (päänäkymän rataskuvake) -> **NSClientV3** -> **Synkronointi**, tai 2) **Kokoonpano** (☰-valikko) -> **Viestintä** -> NSClientV3:n alla oleva ”**Asetukset**”.
-* Ota käyttöön ”Lähetä tiedot NS:ään”.
-* ”Lähetä verensokeritiedot NS:ään” löytyy verensokerilähteesi asetuksista (**Kokoonpano → Verensokerilähde → Asetukset**). Ota se käyttöön, paitsi jos AAPS:n verensokerilähde on Nightscout: siinä tapauksessa **älä** ota sitä käyttöön.
-* Älä ota käyttöön ”Vastaanota CGM-tiedot NS:stä” -asetusta, ellei Nightscout ole verensokerilähteesi.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Älä synkronoi Nightscoutista
-
-Kun kaikki ”Vastaanota … NS:stä” -asetukset pidetään poissa käytöstä, AAPS ei käytä mitään Nightscoutissa tehtyä muutosta:
-
-![Pelkkä lähetys Nightscoutiin](../images/preferences/settings_nsclient_sync.png)
-
-#### Hyväksy muutokset Nightscoutista
-
-Kun otat nämä asetukset käyttöön, voit muuttaa AAPS:n asetuksia Nightscoutin kautta: esimerkiksi muokata ja vaihtaa profiileja, asettaa tilapäisiä tavoitteita ja lisätä hiilihydraatteja, jotka AAPS ottaa huomioon. Ne näkyvät vain, kun client-ohjaus ja yksinkertainen tila ovat pois käytöstä.  
-Huomaa, että insuliinihoitoja käytetään vain laskelmissa, kuten ”Do not bolus, record only” -merkinnöissä.
-
-![Nightscoutin vastaanottoasetukset käytössä](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Muut tietoturva-asetukset
 

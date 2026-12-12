@@ -148,9 +148,8 @@ Bomba desconectada — o tempo restante aparece ao lado do ícone. Os botões de
 Você precisa descobrir por que recebe glicemias duplicadas:
 
 * A ponte Dexcom (bridge) está ativada no seu site do Nightscout? Desative a ponte no painel de administração da sua instância do Nightscout: edite a variável "enable" e remova dela a parte "bridge". (Para o Heroku, [os detalhes estão aqui](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Várias fontes enviam sua glicose ao Nightscout? Se você usa o app BYODA, ative o envio no **AAPS**, mas não ative no xDrip, se você o usar.
+* Várias fontes enviam sua glicose ao Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Você tem seguidores que recebem sua glicose, mas também a enviam de novo ao seu site do Nightscout?
-* Último recurso: nas [configurações do NSClient](#Preferences-nsclient), abra as configurações de Sincronização e desative a opção "Receber dados de CGM do NS".
 
 Para remover o aviso imediatamente e fazer seu loop voltar a corrigir, apague as entradas duplicadas na tela da fonte de BG: toque no atalho na barra inferior. A leitura duplicada aparece destacada em vermelho. Toque e segure uma leitura para começar a selecionar, marque as duplicadas e toque no ícone de lixeira no canto superior direito.
 

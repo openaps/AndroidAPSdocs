@@ -243,8 +243,6 @@ TIR(범위 내 시간)을 분석하는 범위는 리포팅 서버에서 따로 �
 
 "**Nightscout 액세스 토큰**"을 누르고 Nightscout 서버의 액세스 토큰을 입력하십시오. 이 토큰이 없으면 접근할 수 없습니다. 아직 토큰이 없다면 리포팅 서버 설정 문서를 확인하십시오.
 
-Nightscout와 실시간으로 통신하도록 "**웹소켓 사용**"은 켜 둔 채로 두십시오. **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다.
-
 나머지 섹션은 지금은 기본값으로 두어도 됩니다. 나중에 어디에서 찾을 수 있는지 알 수 있도록 여기에서 설명합니다:
 
 **알람 옵션** — Nightscout 알람, 공지, 오래된 데이터 기준값. 지금은 스위치를 꺼 두십시오. 이런 옵션이 있다는 것을 알 수 있도록 열어 보기만 합니다.
@@ -263,18 +261,13 @@ Nightscout와 실시간으로 통신하도록 "**웹소켓 사용**"은 켜 둔 
 
 **AAPS** 버전 4부터 **AAPSClient**를 실행하는 클라이언트 기기를 이 휴대폰(**마스터**)과 **페어링**하여, Nightscout를 통해 보내는 서명된 명령으로 이 휴대폰을 제어할 수 있습니다. 이것이 **AAPS**를 원격으로 제어하는 새로운 권장 방법입니다. 자세한 설명과 설정은 [마스터 ↔ 클라이언트 제어](../RemoteFeatures/ClientMasterControl.md)를 참조하십시오.
 
-지금 이 화면에서 구성할 것은 없습니다. 나중에 언제든지 **관리 → 허가된 클라이언트**에서 클라이언트를 페어링할 수 있습니다. 그곳에서 **QR 코드**(클라이언트의 Nightscout도 함께 설정됨) 또는 **PIN**으로 클라이언트를 추가하고 **역할**을 지정합니다.
+지금 이 화면에서 구성할 것은 없습니다. 나중에 언제든지 **관리 → 허가된 클라이언트**에서 클라이언트를 페어링할 수 있습니다. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - "**허가된 클라이언트**" — 이 마스터를 제어할 수 있는 페어링된 클라이언트 기기를 관리합니다.
-- "**Nightscout 데이터 수신**" — Nightscout에 직접 입력한 처치와 데이터를 받는 기능(예전의 보안이 낮은 방법)은 이제 기본으로 꺼져 있습니다. _예를 들어_ Nightscout나 타사 앱으로 데이터를 입력해야 하는 등, 아직 이 기능이 필요한 경우에만 이 설정을 여십시오.
 
-클라이언트 제어가 이미 켜져 있으면([간단 모드](#preferences-simple-mode)에서는 항상 켜짐) 이 휴대폰은 [강화 모드](#client-master-control-hardened-mode)입니다. 이 모드에서는 페어링된 클라이언트의 변경만 받으므로, 화면에 "**Nightscout 데이터 수신**" 설정 대신 강화 모드에 대한 설명이 표시됩니다.
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![클라이언트 제어](../images/setup-wizard/Wizard-ClientControl.png)
-
-"**Nightscout 데이터 수신**"을 누르면 "**동기화**" 설정이 열립니다. 여기에서는 Nightscout에서 받는 데이터 종류마다 스위치가 있습니다:
-
-![Nightscout 데이터 수신 설정](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 "**다음**"을 눌러 다음 화면으로 가십시오.
 
@@ -341,7 +334,7 @@ Nightscout와 실시간으로 통신하도록 "**웹소켓 사용**"은 켜 둔 
 
 ![혈당 출처](../images/setup-wizard/Wizard-BGSource.png)
 
-출처를 선택하면 카드가 펼쳐지고 버튼 두 개가 표시됩니다. 데이터를 받는 방법을 조정하는 "**설정**"과 출처 자체의 화면을 여는 "**플러그인 열기**"입니다. 아래 예에서는 **BYODA**가 선택되어 있습니다. 어떤 출처는 이 단계에서 구성할 것이 없으므로, 보통 바로 다음 화면으로 갈 수 있습니다:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". 아래 예에서는 **BYODA**가 선택되어 있습니다. 어떤 출처는 이 단계에서 구성할 것이 없으므로, 보통 바로 다음 화면으로 갈 수 있습니다:
 
 ![혈당 출처 설정](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

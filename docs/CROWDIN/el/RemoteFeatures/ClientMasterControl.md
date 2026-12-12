@@ -1,5 +1,5 @@
-(client-master-control)=
-# Έλεγχος κύριας συσκευής ↔ πελάτη (υπογεγραμμένος απομακρυσμένος έλεγχος)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 Από την έκδοση 4 του **AAPS**, ένα τηλέφωνο παρακολούθησης με το **AAPSClient** μπορεί να κάνει πολύ περισσότερα από το να *ανακοινώνει* θεραπείες μέσω του Nightscout: αφού γίνει **σύζευξη** με το κύριο τηλέφωνο, μπορεί να στέλνει **υπογεγραμμένες εντολές** που το κύριο τηλέφωνο (η **κύρια συσκευή**) ελέγχει, επιβεβαιώνει και εκτελεί — ακόμα και τη χορήγηση ενός **bolus ινσουλίνης** από την αντλία της κύριας συσκευής.
 
@@ -41,7 +41,7 @@
 - **Ένας ρόλος για κάθε πελάτη**: εσείς αποφασίζετε τι μπορεί να κάνει κάθε πελάτης, από *Μόνο ανάγνωση* έως *Διαχειριστής* — δείτε [Ρόλοι πελατών](#client-master-control-roles).
 - **Bolus ινσουλίνης από πελάτη**: η κύρια συσκευή το χορηγεί από την αντλία της και ο πελάτης δείχνει την πρόοδο της χορήγησης.
 - **Αποφασίζει η κύρια συσκευή**: βάζει όρια σε κάθε ενέργεια με βάση τους δικούς της περιορισμούς και γράφει την επιβεβαίωση που εμφανίζεται στον πελάτη.
-- **Μόνο οι πελάτες με σύζευξη αλλάζουν τη θεραπεία**: όσο ο έλεγχος από πελάτες είναι ενεργός, η κύρια συσκευή δεν δέχεται πια θεραπείες ή αλλαγές που γράφονται απευθείας στο Nightscout — δείτε [Ενισχυμένη λειτουργία](#client-master-control-hardened-mode).
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **Κάθε πελάτης παίρνει το δικό του διακριτικό Nightscout**, μόνο με τα δικαιώματα που χρειάζεται ένας πελάτης — δείτε [Το δικό του διακριτικό Nightscout του πελάτη](#client-master-control-own-token).
 - **Κύρια συσκευή εκτός σύνδεσης**: οι ενέργειες μπλοκάρονται με σαφές μήνυμα.
 - Η **ανάκληση ενός πελάτη** γίνεται με ένα πάτημα (για κάθε πελάτη), ή χρησιμοποιήστε τον διακόπτη της κύριας συσκευής για να σταματήσετε όλους τους πελάτες.
@@ -57,7 +57,7 @@
 - Η **κύρια συσκευή** τρέχει το κανονικό build `full` του **AAPS** και είναι συνδεδεμένη με την αντλία σας.
 - Η **κύρια συσκευή** χρησιμοποιεί το **NSClientV3** με το Nightscout σας και δείχνει *συνδεδεμένο*. Δώστε της ένα **admin token** (διακριτικό διαχειριστή) του Nightscout σας: με αυτό η κύρια συσκευή μπορεί να φτιάξει ένα δικό του διακριτικό για κάθε πελάτη και να το δείξει στον πελάτη ως κωδικό QR.
 - Ο **πελάτης** τρέχει το **[AAPSClient](AapsClient.md)** (ή το **AAPSClient2** / **AAPSClient3** για άλλους ασθενείς — δείτε [Σχετικά με τα AAPSClient, AAPSClient2 και AAPSClient3](#remotecontrol-aapsclient-versions)). Πρέπει να χρησιμοποιεί το **ίδιο** Nightscout. Αν τον ρυθμίσετε με τον κωδικό QR της κύριας συσκευής, ο πελάτης παίρνει τη διεύθυνση Nightscout και το διακριτικό από την κύρια συσκευή· αλλιώς ρυθμίστε πρώτα μόνοι σας το **NSClientV3** σε αυτόν.
-- Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. Μια εντολή ισχύει μόνο για λίγα δευτερόλεπτα: χωρίς websockets αποτυγχάνει, αντί να φτάσει αργά. Όσο ο έλεγχος από πελάτες είναι ενεργός, το **AAPS** κρατά τα websockets ενεργά, στην κύρια συσκευή και στους πελάτες με σύζευξη. Ο διακομιστής (host) του Nightscout σας πρέπει να υποστηρίζει websockets.
+- Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. Μια εντολή ισχύει μόνο για λίγα δευτερόλεπτα: χωρίς websockets αποτυγχάνει, αντί να φτάσει αργά. A client always uses a websocket. The master uses one while **Allow client control** is on. Ο διακομιστής (host) του Nightscout σας πρέπει να υποστηρίζει websockets.
 ```
 
 Η σύζευξη και ο συγχρονισμός είναι δύο διαφορετικά πράγματα:
@@ -74,7 +74,7 @@
 
 Στην κύρια συσκευή, ανοίξτε την οθόνη **Διαχείριση** και επιλέξτε **Εξουσιοδοτημένοι πελάτες**.
 
-Ενεργοποιήστε το **Να επιτρέπεται ο έλεγχος από πελάτες** (από προεπιλογή είναι **ανενεργό**). Αυτός είναι ο γενικός διακόπτης διακοπής: όταν είναι ανενεργός, κανένας πελάτης δεν μπορεί να στείλει εντολές, αλλά οι πελάτες με σύζευξη διατηρούνται, ώστε να μπορείτε να τον ενεργοποιήσετε ξανά αργότερα. Η ενεργοποίησή του ενεργοποιεί επίσης την [Ενισχυμένη λειτουργία](#client-master-control-hardened-mode), που εμφανίζεται ως «*Ενισχυμένη λειτουργία ενεργή*» με ένα **(i)** που την εξηγεί. Στην [Απλή λειτουργία](#preferences-simple-mode) ο έλεγχος από πελάτες είναι πάντα ενεργός, γι' αυτό ο διακόπτης δεν εμφανίζεται.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). Αυτός είναι ο γενικός διακόπτης διακοπής: όταν είναι ανενεργός, κανένας πελάτης δεν μπορεί να στείλει εντολές, αλλά οι πελάτες με σύζευξη διατηρούνται, ώστε να μπορείτε να τον ενεργοποιήσετε ξανά αργότερα. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![Η οθόνη Εξουσιοδοτημένοι πελάτες στην κύρια συσκευή](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@
 
 Την πρώτη φορά, το **AAPSClient** ζητά την άδεια για την **κάμερα**. Αν την αρνηθείτε, η οθόνη λέει ότι χρειάζεται η κάμερα, και μπορείτε να την επιτρέψετε με **Δοκιμάστε ξανά** ή να κάνετε σύζευξη με το PIN.
 
-Στρέψτε την κάμερα στον κωδικό. Ο πελάτης δείχνει τι κάνει ο κωδικός — τη διεύθυνση Nightscout και, για κωδικό που κάνει σύζευξη, την κύρια συσκευή με την οποία γίνεται η σύζευξη — και ρωτά «**Χρήση αυτού του κωδικού;**». Πατήστε **Χρήση**: ο πελάτης ενεργοποιεί το **NSClientV3**, αντικαθιστά τη διεύθυνση Nightscout και το διακριτικό του με αυτά του κωδικού και ενεργοποιεί τα websockets. Ένας κωδικός που κάνει σύζευξη κάνει και τη σύζευξη του τηλεφώνου· το τηλέφωνο χαιρετά την κύρια συσκευή μόλις συνδεθεί στο Nightscout.
+Στρέψτε την κάμερα στον κωδικό. Ο πελάτης δείχνει τι κάνει ο κωδικός — τη διεύθυνση Nightscout και, για κωδικό που κάνει σύζευξη, την κύρια συσκευή με την οποία γίνεται η σύζευξη — και ρωτά «**Χρήση αυτού του κωδικού;**». Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. Ένας κωδικός που κάνει σύζευξη κάνει και τη σύζευξη του τηλεφώνου· το τηλέφωνο χαιρετά την κύρια συσκευή μόλις συνδεθεί στο Nightscout.
 
 ![Το βήμα Ρύθμιση από την κύρια συσκευή στον οδηγό του πελάτη](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@
 ---
 
 (client-master-control-hardened-mode)=
-## Ενισχυμένη λειτουργία
+## What the master takes from Nightscout
 
-Όταν το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ενεργό, η κύρια συσκευή είναι σε **ενισχυμένη λειτουργία**: δέχεται αλλαγές μόνο από πελάτες με σύζευξη. **Δεν** δέχεται θεραπείες, προσωρινούς στόχους, αλλαγές προφίλ, αλλαγές τρόπου λειτουργίας ή διαγραφές που γίνονται απευθείας στο Nightscout, για παράδειγμα στον ιστότοπο του Nightscout ή σε άλλες εφαρμογές.
+The master takes changes only from paired clients. **Δεν** δέχεται θεραπείες, προσωρινούς στόχους, αλλαγές προφίλ, αλλαγές τρόπου λειτουργίας ή διαγραφές που γίνονται απευθείας στο Nightscout, για παράδειγμα στον ιστότοπο του Nightscout ή σε άλλες εφαρμογές. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- Οι ρυθμίσεις για την αποδοχή δεδομένων από το Nightscout (**NSClientV3 → Συγχρονισμός**) είναι κρυμμένες όσο η ενισχυμένη λειτουργία είναι ενεργή· το **AAPS** τις χρησιμοποιεί σαν να ήταν ανενεργές.
-- Η κύρια συσκευή εξακολουθεί να **ανεβάζει** όλα τα δεδομένα της στο Nightscout, μαζί και τη γλυκόζη αίματος, και κρατά τα **websockets** ενεργά.
-- Αν η κύρια συσκευή παίρνει τη **γλυκόζη αίματος από το Nightscout**, συνεχίζει να την παίρνει από εκεί.
-- Για να φορτώσετε το ιστορικό σε μια **νέα** κύρια συσκευή, χρησιμοποιήστε τον **Πλήρη συγχρονισμό** στο **NSClientV3**: παίρνει όλα όσα υπάρχουν στο Nightscout, μαζί και τα προφίλ.
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - Οι [Εντολές SMS](SMSCommands.md) δεν επηρεάζονται.
 
-Ένας πελάτης με σύζευξη ακολουθεί την ενισχυμένη λειτουργία της κύριας συσκευής: κρατά τα websockets ενεργά, και οι ίδιες ρυθμίσεις Nightscout είναι κρυμμένες και σε αυτόν. Ένας πελάτης χωρίς σύζευξη κρατά τις δικές του ρυθμίσεις.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-Η [Απλή λειτουργία](#preferences-simple-mode) ενεργοποιεί πάντα την ενισχυμένη λειτουργία. Για να την απενεργοποιήσετε, βγείτε από την Απλή λειτουργία και απενεργοποιήστε το **Να επιτρέπεται ο έλεγχος από πελάτες** στην κύρια συσκευή.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Ό,τι στέλνει ένας πελάτης με σύζευξη είναι υπογεγραμμένο, ελεγμένο και επιβεβαιωμένο από την κύρια συσκευή. Μια θεραπεία που γράφεται στον ιστότοπο του Nightscout δεν είναι: οποιοσδήποτε έχει δικαίωμα εγγραφής στο Nightscout σας θα μπορούσε να την προσθέσει. Στην ενισχυμένη λειτουργία μόνο υπογεγραμμένες εντολές μπορούν να αλλάξουν ό,τι κάνει η κύρια συσκευή.
+Ό,τι στέλνει ένας πελάτης με σύζευξη είναι υπογεγραμμένο, ελεγμένο και επιβεβαιωμένο από την κύρια συσκευή. Μια θεραπεία που γράφεται στον ιστότοπο του Nightscout δεν είναι: οποιοσδήποτε έχει δικαίωμα εγγραφής στο Nightscout σας θα μπορούσε να την προσθέσει. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@
 - **Κάθε εντολή είναι υπογεγραμμένη** (HMAC). Η κύρια συσκευή απορρίπτει οτιδήποτε έχει υπογραφή που δεν ταιριάζει με πελάτη με σύζευξη.
 - **Η επανάληψη (replay) αποτρέπεται** με έναν μετρητή που μόνο αυξάνεται, ξεχωριστό για κάθε πελάτη, και κάθε εντολή **λήγει** μετά από σύντομο χρόνο ζωής.
 - **Ελάχιστα δικαιώματα στο Nightscout**: κάθε πελάτης έχει το [δικό του διακριτικό Nightscout](#client-master-control-own-token), που μπορεί μόνο να διαβάζει και να γράφει στο κανάλι ελέγχου από πελάτη. Μόλις ο πελάτης το χρησιμοποιήσει, η κύρια συσκευή δέχεται τις εντολές του μόνο με αυτό το διακριτικό. Η αφαίρεση του πελάτη το διαγράφει.
-- **Μόνο υπογεγραμμένες αλλαγές**: στην [ενισχυμένη λειτουργία](#client-master-control-hardened-mode) η κύρια συσκευή αγνοεί αλλαγές θεραπείας που γράφονται απευθείας στο Nightscout.
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **Η κύρια συσκευή υπογράφει ό,τι μοιράζεται**: οι ρυθμίσεις, η λίστα πελατών και το σήμα «η κύρια συσκευή λειτουργεί» που βάζει η κύρια συσκευή στο Nightscout για τους πελάτες της φέρουν την υπογραφή της κύριας συσκευής. Ένας πελάτης τα δέχεται μόνο όταν η υπογραφή είναι της κύριας συσκευής, οπότε το διακριτικό ενός άλλου πελάτη δεν μπορεί να τα αλλάξει. Ο πελάτης μαθαίνει το κλειδί της κύριας συσκευής κατά τη σύζευξη, ή από τον κωδικό QR για ένα τηλέφωνο που μόνο διαβάζει το Nightscout. Ένα έγγραφο που απορρίφθηκε εμφανίζεται στο αρχείο καταγραφής του NSClient ως «*✕ SETTINGS … refused*».
 - **Ο έλεγχος μένει σε εσάς**: δώστε σε κάθε πελάτη τον [ρόλο](#client-master-control-roles) που χρειάζεται, ανακαλέστε έναν πελάτη με ένα πάτημα, ή απενεργοποιήστε τα πάντα με το **Να επιτρέπεται ο έλεγχος από πελάτες**.
 ```
@@ -385,7 +385,7 @@
 
 - το κύριο τηλέφωνο είναι ενεργό (όχι σε αδράνεια) και το **AAPS** τρέχει,
 - και τα δύο τηλέφωνα είναι συνδεδεμένα στο **NSClientV3**, στον ίδιο ιστότοπο Nightscout,
-- τα **websockets** είναι ενεργοποιημένα και στα δύο τηλέφωνα.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**. Αν η σύνδεση websocket διακόπτεται συνέχεια, ο απομακρυσμένος έλεγχος δεν λειτουργεί. Δείτε την [Αντιμετώπιση προβλημάτων του NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@
 
 **Οι θεραπείες που καταχωρούνται στον ιστότοπο του Nightscout δεν εφαρμόζονται**
 
-Αυτό είναι αναμενόμενο στην [ενισχυμένη λειτουργία](#client-master-control-hardened-mode). Καταχωρήστε τες αντί γι' αυτό σε έναν πελάτη με σύζευξη.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Καταχωρήστε τες αντί γι' αυτό σε έναν πελάτη με σύζευξη.
 
 ### Διακριτικά Nightscout και ρυθμίσεις
 
@@ -422,7 +422,7 @@
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

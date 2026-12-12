@@ -397,7 +397,7 @@ Prøv først knappen **Nulstil RileyLink** på pumpeskærmen (se siden for din p
 
 #### Behandlinger, som jeg indtaster på Nightscout-hjemmesiden, bliver ikke brugt
 
-Det skyldes [hærdet tilstand](#client-master-control-hardened-mode). Mens klientstyring er slået til — altid i Simpel tilstand — tager **AAPS** kun imod ændringer fra parrede klienter, ikke fra Nightscout-hjemmesiden eller andre apps. Indtast dem i stedet på en parret **AAPSClient**.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Indtast dem i stedet på en parret **AAPSClient**.
 
 ### Alarmer og advarsler
 

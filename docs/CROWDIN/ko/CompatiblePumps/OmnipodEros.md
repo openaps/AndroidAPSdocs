@@ -862,7 +862,7 @@ Pod는 Pod 자체의 하드웨어 문제를 포함한 여러 가지 이유로 �
 
 ### 오류 49 Pod 고장 예방
 
-이 고장은 명령에 맞지 않는 Pod 상태나 인슐린 주입 명령 중의 오류와 관련이 있습니다. Nightscout 동기화는 *업로드만* 하도록 설정할 것을 권장합니다: 생길 수 있는 오류를 막기 위해 Nightscout 클라이언트의 동기화 설정에서 "NS에서 ... 받기" 옵션을 모두 끄십시오 ([Nightscout](../SettingUpAaps/Nightscout.md) 참조).
+이 고장은 명령에 맞지 않는 Pod 상태나 인슐린 주입 명령 중의 오류와 관련이 있습니다. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### 펌프에 연결할 수 없음 경고
 

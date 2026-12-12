@@ -329,13 +329,7 @@ Vaše **profily** sú základným nastavením vášho okruhu. Sú to veľmi citl
 
 ### Úprava profilov v Nightscoute
 
-Ak je to povolené, **AAPS** môže prijímať zmeny **profilu** urobené priamo v Nightscoute. Nastavenie sa volá „**Prijímať úložisko profilov z NS**“ a je súčasťou možností **Prijímanie dát z Nightscoutu** (prijímanie dát z Nightscoutu je predvolene vypnuté, pozrite [krok Ovládanie z klienta v Sprievodcovi nastavením](../SettingUpAaps/SetupWizard.md)); rýchlo ho nájdete cez **vyhľadávacie pole** na hlavnej obrazovke. Kým je ovládanie z klienta zapnuté, nastavenie je skryté a **AAPS** neprijíma z Nightscoutu žiadne zmeny profilu ([režim zvýšeného zabezpečenia](#client-master-control-hardened-mode)). Profil namiesto toho upravte v spárovanom klientovi alebo ho raz načítajte pomocou **Úplná synchronizácia**.
-
-To môže pomôcť, keď sa chystáte urobiť veľké zmeny v rozsiahlejšom **profile**. Cez webové rozhranie sa dajú zadať jednoduchšie, _napr._ keď ich ručne kopírujete z tabuľky.
-
-Na to je však dôležité klonovať celý **záznam databázy**, ktorý obsahuje viac profilov, v editore Nightscoutu (modrá šípka na snímke obrazovky nižšie). Nové záznamy databázy potom majú aktuálny dátum. Po uložení môžete zmenený/nový **profil** aktivovať v **AAPS** bežným [prepnutím profilu](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Klonovanie záznamov databázy](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Porovnanie dvoch profilov

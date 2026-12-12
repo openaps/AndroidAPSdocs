@@ -108,7 +108,7 @@
 
 **Tahminler** (predictions) = farklı hesaplamalara dayanarak gelecekteki **KŞ** tahminleri. Daha fazla bilgi → [Wiki - 'tahmin çizgileri'](#aaps-screens-prediction-lines).
 
-**Profil** (profile) = kullanıcının temel tedavi ayarları (bazal oran, **İES**, **IC**, **İDF**, **KŞ** hedefi). **AAPS** yalnızca **AAPS** içinde oluşturulan profilleri kullanır (**Yönet** → **Profil**), ancak **Nightscout** **profilleri** **AAPS**'e kopyalanabilir (senkronize edilebilir). Daha fazla bilgi → [Wiki - 'AAPS profiliniz'](../SettingUpAaps/YourAapsProfile.md).
+**Profil** (profile) = kullanıcının temel tedavi ayarları (bazal oran, **İES**, **IC**, **İDF**, **KŞ** hedefi). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Daha fazla bilgi → [Wiki - 'AAPS profiliniz'](../SettingUpAaps/YourAapsProfile.md).
 
 **Profil değişimi** (profile switch) = kullanıcının **Profilinin**, **AAPS** içinde kayıtlı başka bir **Profile** (geçici olarak) değiştirilmesi.
 

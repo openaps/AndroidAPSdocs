@@ -397,7 +397,7 @@ O **AAPSClient** é uma app separada que permite a um cuidador seguir e controla
 
 #### Os tratamentos que introduzo no site do Nightscout não são aplicados
 
-Isso é o [modo reforçado](#client-master-control-hardened-mode). Enquanto o controlo pelos clientes está ligado — sempre no Modo simples — o **AAPS** só aceita alterações de clientes emparelhados, não do site do Nightscout nem de outras apps. Introduza-os antes num **AAPSClient** emparelhado.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Introduza-os antes num **AAPSClient** emparelhado.
 
 ### Alertas e avisos
 

@@ -6,7 +6,7 @@
 
 Nightscout je reportovací a monitorovací server **AAPS**: **AAPS** doň nahráva vaše údaje a vy alebo vaši opatrovatelia si ich pozeráte na webovej stránke Nightscoutu alebo v aplikáciách pre sledujúcich. Obsahuje vaše zdravotné údaje, profily a ošetrenia, preto sa oplatí premyslieť zabezpečenie vašej stránky Nightscout.
 
-V **AAPS** 4 vzdialené ovládanie neprebieha cez webovú stránku Nightscoutu. Kým je zapnuté ovládanie z klienta ([režim zvýšeného zabezpečenia](#client-master-control-hardened-mode)), ošetrenia alebo ciele zadané priamo do Nightscoutu **AAPS** **nepoužije**. Vzdialené príkazy namiesto toho prichádzajú zo spárovaného **AAPSClient** – pozrite [Ovládanie Master ↔ Client](#client-master-control).
+V **AAPS** 4 vzdialené ovládanie neprebieha cez webovú stránku Nightscoutu. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Vzdialené príkazy namiesto toho prichádzajú zo spárovaného **AAPSClient** – pozrite [Ovládanie Master ↔ Client](#client-master-control).
 
 Ak používate Nightscout ako zdroj glykémie pre AAPS, buďte maximálne opatrní.
 
@@ -20,25 +20,12 @@ Verejný prístup k vášmu Nightscoutu môžete zakázať pomocou [autentizačn
 
 ### Nastavenia AAPS
 
-Prijímanie údajov z Nightscoutu (zmeny profilu, ošetrenia, ...) je voliteľné a predvolene vypnuté. Prepínače opísané nižšie sú skryté, keď je zapnuté ovládanie z klienta (režim zvýšeného zabezpečenia), a v [Jednoduchom móde](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Nastavenia **Synchronizácia** pluginu NSClientV3 otvoríte buď cez 1) **Nastavenia** (ikona ozubeného kolieska na hlavnej obrazovke) -> **NSClientV3** -> **Synchronizácia**, alebo 2) **Konfigurácia** (menu ☰) -> **Komunikácia** -> „**Nastavenia**“ pod NSClientV3.
-* Zapnite „Nahrávať dáta na NS“.
-* „Nahrávať glykémie do NS“ nájdete v nastaveniach vášho zdroja glykémie (**Konfigurácia → Zdroj glykémie → Nastavenia**). Zapnite ho, okrem prípadu, keď je zdrojom glykémie pre AAPS Nightscout: vtedy ho **nezapínajte**.
-* Nezapínajte „Prijímať CGM dáta z NS“, pokiaľ Nightscout nie je vaším zdrojom glykémie.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Nesynchronizovať z Nightscoutu
-
-Ak necháte všetky možnosti „Prijímať … z NS“ vypnuté, AAPS nepoužije žiadnu zmenu z Nightscoutu:
-
-![Iba nahrávanie do Nightscoutu](../images/preferences/settings_nsclient_sync.png)
-
-#### Prevziať zmeny z Nightscoutu
-
-Ak tieto možnosti zapnete, môžete meniť nastavenia AAPS cez Nightscout, napríklad upravovať a prepínať profily, nastavovať dočasné ciele a pridávať sacharidy, ktoré AAPS zoberie do úvahy. Zobrazujú sa iba vtedy, keď je ovládanie z klienta aj Jednoduchý mód vypnuté.  
-Pozor: ošetrenia inzulínom sa použijú iba na výpočty, ako pri „Nepodávať bolus, iba zaznamenať“.
-
-![Zapnuté možnosti prijímania z Nightscoutu](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Ďalšie nastavenia zabezpečenia
 

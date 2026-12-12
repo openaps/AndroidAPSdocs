@@ -329,13 +329,7 @@ Die Profile sind die wichtigste Einstellung Deines Loop-Systems. Die **Profile**
 
 ### Profile über Nightscout bearbeiten
 
-Wenn aktiviert, können **Profil**änderungen, die direkt in Nightscout vorgenommen wurden, in **AAPS** empfangen werden. Die Einstellung heißt „**Profil-Speicher von NS empfangen**“ und gehört zu den Optionen **Annahme von Nightscout-Daten** (das Annehmen von Daten aus Nightscout ist standardmäßig ausgeschaltet, siehe [Schritt Client-Steuerung im Einrichtungsassistenten](../SettingUpAaps/SetupWizard.md)); Du findest sie schnell über das **Suchfeld** auf dem Startbildschirm. Solange die Client-Steuerung eingeschaltet ist, ist die Einstellung ausgeblendet, und **AAPS** übernimmt keine Profiländerungen aus Nightscout ([Geschützter Modus](#client-master-control-hardened-mode)); bearbeite das Profil dann auf einem gekoppelten Client oder lade es einmalig mit **Vollständige Synchronisierung**.
-
-Wenn Du gravierende Änderungen an einem umfangreichen **Profil** vorgenommen hast, kann diese Funktion hilfreich sein. Es ist in der Regel deutlich einfacher diese Änderungen, _z.B._ Daten aus einem Arbeitsblatt zu kopieren, über das Web-Interface zu machen.
-
-Es ist dabei wichtig, den gesamten **-Datenbank-Datensatz**, der aus mehreren Profilen im Nightscout-Editor besteht (blauer Pfeil auf dem Screenshot unten), zu klonen. Der neue Datensatz enthält dann das aktuelle Datum. Nach dem Speichern kann das geänderte/neue **Profil** in **AAPS** mit einem regulären [Profilwechsel](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) aktiviert werden.
-
-![Clone database records](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Vergleiche zwei Profile

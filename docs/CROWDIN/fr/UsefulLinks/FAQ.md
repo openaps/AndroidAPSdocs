@@ -397,7 +397,7 @@ Essayez d'abord le bouton **Réinitialiser le RileyLink** sur l'écran de la pom
 
 #### Les traitements que je saisis sur le site Nightscout ne sont pas appliqués
 
-C'est le [mode renforcé](#client-master-control-hardened-mode). Tant que le contrôle par le client est activé (toujours en mode simple), **AAPS** accepte les modifications seulement des clients appairés, pas du site Nightscout ni d'autres applications. Saisissez-les plutôt sur un **AAPSClient** appairé.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Saisissez-les plutôt sur un **AAPSClient** appairé.
 
 ### Alertes et avertissements
 

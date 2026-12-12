@@ -8,7 +8,7 @@ Si personne ne vous suit sur Nightscout, vous pouvez choisir de mettre en pause 
 
 * Comment détecter une connexion instable ?
 
-Ouvrez l'écran NSClient (**Configuration** > **Communication** > **NSClientV3** > **Ouvrir le plugin**) et observez l'**État** et le journal. Avec les websockets activés, l'état doit rester « connected » (connecté), avec presque aucun message de reconnexion dans le journal. Si vous voyez beaucoup de reconnexions, alors il y a un problème.
+Ouvrez l'écran NSClient (**Configuration** > **Communication** > **NSClientV3** > **Ouvrir le plugin**) et observez l'**État** et le journal. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Si vous voyez beaucoup de reconnexions, alors il y a un problème.
 
 * Redémarrer
 
@@ -34,11 +34,17 @@ Une solution aux problèmes de connexion dans Azure est de définir dans les par
 
     {admonition} Le contrôle à distance nécessite les websockets
     :class: important
-    Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. La synchronisation des données fonctionne toujours, mais plus lentement. Votre hébergeur Nightscout doit prendre en charge les websockets.
+    Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. The main phone uses one only while **Allow client control** is on. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. La synchronisation des données fonctionne toujours, mais plus lentement. Votre hébergeur Nightscout doit prendre en charge les websockets.
 
 * Pas de lecture de glycémie depuis Nightscout
 
-Si **AAPS** se connecte correctement à Nightscout mais que la glycémie s'affiche comme N/A : dans les [paramètres NSClientV3](#Preferences-nsclient), ouvrez **Synchronisation** et activez **Recevoir les données MGC depuis NS**. Cette option est masquée quand le contrôle client est activé ([mode renforcé](#client-master-control-hardened-mode)) ; dans ce cas, vérifiez que **Glycémie NSClient** est sélectionné dans **Configuration** → **Source GLY**.
+If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Full sync loads nothing, or only food
+
+**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
 
 * Si vous avez toujours une erreur...
 

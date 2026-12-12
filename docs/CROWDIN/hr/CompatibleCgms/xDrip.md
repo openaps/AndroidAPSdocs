@@ -22,9 +22,9 @@ Provjerite je li `Automatic Calibration` (7) isključeno. Ako je kućica `Automa
 
 Dodirnite `Extra Options`(8)
 
-    {admonition} Sigurnosno upozorenje
+    {admonition} Safety warning
     :class: warning
-    Morate isključiti „Upload treatments“ u xDripu, inače se tretmani u AAPS-u mogu udvostručiti, što dovodi do netočnih vrijednosti aktivnih ugljikohidrata (COB) i aktivnog inzulina (IOB).
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 Isključite `Upload treatments`(9) i pazite da **NE** koristite `Back-fill data` (11).
 

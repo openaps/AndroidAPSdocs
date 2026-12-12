@@ -41,7 +41,7 @@ Det samme ikonet vises også **inne i innstillingene**, ved siden av de enkelte 
 
 ![Innstillingene til en plugin – mobilikonet markerer de synkroniserte innstillingene](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Elementer **uten** ikonet settes **per enhet**. Det viktigste eksempelet er selve **NSClientV3-tilkoblingen (Kommunikasjon)** – **Nightscout URL**, **tilgangstoken** og **websockets** settes på hver telefon for seg, så de viser **ikke** mobilikonet.
+Elementer **uten** ikonet settes **per enhet**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

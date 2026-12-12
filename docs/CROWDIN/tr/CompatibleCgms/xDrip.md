@@ -22,9 +22,9 @@ Başka hiçbir uygulamanın Nightscout'a veri (kan şekeri ve tedaviler) yüklem
 
 `Extra Options` öğesine dokunun (8)
 
-    {admonition} Güvenlik uyarısı
+    {admonition} Safety warning
     :class: warning
-    xDrip'te "Upload treatments" seçeneğini devre dışı bırakmalısınız. Aksi halde tedaviler AAPS'te iki kez kaydedilebilir ve AKRB ile AİNS yanlış olur.
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 `Upload treatments` (9) seçeneğini devre dışı bırakın ve `Back-fill data` (11) seçeneğini **KULLANMAYACAĞINIZDAN** emin olun.
 

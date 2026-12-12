@@ -108,7 +108,7 @@
 
 **Ennusteet** = eri laskelmiin perustuvat ennusteet tulevasta **verensokerista**. Lisätietoja → [Wiki – ”ennusteviivat”](#aaps-screens-prediction-lines).
 
-**Profiili** = käyttäjän perushoitoasetukset (basaalitaso, **DIA**, **IC**, **ISF**, **verensokerin** tavoite). **AAPS** käyttää vain **AAPS**:ssä luotuja profiileja (**Hallinta** → **Profiili**), mutta **Nightscoutin** **profiileja** voi kopioida (synkronoida) **AAPS**:ään. Lisätietoja → [Wiki – ”AAPS-profiilisi”](../SettingUpAaps/YourAapsProfile.md).
+**Profiili** = käyttäjän perushoitoasetukset (basaalitaso, **DIA**, **IC**, **ISF**, **verensokerin** tavoite). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Lisätietoja → [Wiki – ”AAPS-profiilisi”](../SettingUpAaps/YourAapsProfile.md).
 
 **Profiilin vaihto** = käyttäjän **profiilin** (tilapäinen) vaihtaminen toiseen **AAPS**:ään tallennettuun **profiiliin**.
 

@@ -173,7 +173,7 @@ Você pode usar o botão **Clonar** mostrado na linha **2** para fazer uma cópi
 
 ![CarePortal](../images/Maintenance/TreatmentsView5.png)
 
-Esta aba mostra todas as anotações e registros do CarePortal salvos no Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Modo de operação

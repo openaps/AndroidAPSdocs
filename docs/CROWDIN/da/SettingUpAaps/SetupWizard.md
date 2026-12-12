@@ -243,8 +243,6 @@ Tryk på »**Nightscout URL**«, og indtast adressen på din personlige Nightsco
 
 Tryk på »**Nightscout-adgangstoken**«, og indtast adgangstokenet til din Nightscout-server. Uden dette token virker adgangen ikke. Hvis du ikke har det endnu, så se dokumentationen om opsætning af rapporteringsserveren.
 
-Lad »**Brug websockets**« være aktiveret for kommunikation med Nightscout i realtid. Websockets er **påkrævet** for fjernstyring fra **AAPSClient** på begge telefoner.
-
 De øvrige afsnit kan have standardværdierne indtil videre. De bliver beskrevet her, så du ved, hvor du kan finde dem senere:
 
 **Indstillinger for alarm** — Nightscout-alarmer, meddelelser og grænser for forældede data. Lad kontakterne være slået fra indtil videre. Vi åbner dem kun, så du kender mulighederne.
@@ -263,18 +261,13 @@ Gå tilbage til listen over plugins, og tryk på »**NÆSTE**« for at gå til n
 
 Fra **AAPS** version 4 kan klientenheder med **AAPSClient** **parres** med denne telefon (**hovedenheden**) og styre den med signerede kommandoer, der sendes via Nightscout. Det er den nye anbefalede måde at fjernstyre **AAPS** på — se [Styring mellem hovedenhed ↔ klient (signeret fjernstyring)](../RemoteFeatures/ClientMasterControl.md) for den fulde forklaring og opsætning.
 
-Du skal ikke indstille noget på denne skærm nu. Du kan parre klienter når som helst senere fra **Administrer → Godkendte klienter**. Der tilføjer du en klient med en **QR-kode** (den opsætter også Nightscout på klienten) eller med en **PIN**, og giver den en **rolle**.
+Du skal ikke indstille noget på denne skærm nu. Du kan parre klienter når som helst senere fra **Administrer → Godkendte klienter**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - »**Godkendte klienter**« — administrer de parrede klientenheder, der må styre denne hovedenhed.
-- »**Modtagelse af data fra Nightscout**« — modtagelse af behandlinger og data, der er indtastet direkte i Nightscout (den gamle, mindre sikre metode), er nu slået fra som standard. Åbn kun disse indstillinger, hvis du stadig har brug for det, _f.eks._ for at indtaste data via Nightscout eller apps fra tredjepart.
 
-Når klientstyring allerede er slået til — altid i [Simpel tilstand](#preferences-simple-mode) — er denne telefon i [hærdet tilstand](#client-master-control-hardened-mode): den tager kun imod ændringer fra parrede klienter, så skærmen forklarer hærdet tilstand i stedet for at vise indstillingerne for »**Modtagelse af data fra Nightscout**«.
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![Klientstyring](../images/setup-wizard/Wizard-ClientControl.png)
-
-»**Modtagelse af data fra Nightscout**« åbner indstillingerne for »**Synkronisering**«, hvor hver type data, der modtages fra Nightscout, har sin egen kontakt:
-
-![Indstillinger for modtagelse af data fra Nightscout](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Tryk på »**NÆSTE**« for at gå til næste skærm.
 
@@ -341,7 +334,7 @@ Der er mange kilder at vælge imellem — rul gennem listen, og vælg den, du br
 
 ![BS-kilde](../images/setup-wizard/Wizard-BGSource.png)
 
-Når du vælger en kilde, udvides dens kort og viser to knapper: »**Indstillinger**« til at justere, hvordan data modtages, og »**Åbn plugin**« til at åbne kildens egen skærm. I eksemplet nedenfor er **BYODA** valgt. Nogle kilder har intet at indstille på dette trin, så du kan normalt gå direkte til næste skærm:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". I eksemplet nedenfor er **BYODA** valgt. Nogle kilder har intet at indstille på dette trin, så du kan normalt gå direkte til næste skærm:
 
 ![Indstillinger for BS-kilde](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

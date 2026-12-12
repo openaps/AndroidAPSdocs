@@ -1,4 +1,5 @@
-# 仅跟踪AAPS（不与AAPS系统交互）
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Following only (no remote control)
 
 除了[远程控制](../RemoteFeatures/RemoteControl.md)中介绍的远程控制_和_跟踪 **AAPS** 的各种方式之外，社区还开发了多种应用和设备，只用来跟踪数值（血糖水平和其他信息），而不与 **AAPS** 交互。
 
@@ -60,7 +61,7 @@
 
 * 智能延后，如果水平朝正确方向移动则不会发出警报。
 
-* 有一个“Care”选项卡，似乎允许您为特定持续时间设置新的临时目标、删除临时目标或输入碳水化合物。
+* 有一个“Care”选项卡，似乎允许您为特定持续时间设置新的临时目标、删除临时目标或输入碳水化合物。 **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 缺点（用户报告）：
 

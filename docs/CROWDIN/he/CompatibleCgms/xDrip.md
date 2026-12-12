@@ -22,9 +22,9 @@
 
 הקישו על `Extra Options`(8)
 
-    {admonition} אזהרת בטיחות
+    {admonition} Safety warning
     :class: warning
-    חובה לכבות את "Upload treatments" ב־xDrip. אחרת טיפולים עלולים להופיע פעמיים ב־AAPS, וכך יתקבלו ערכי COB ו־IOB שגויים.
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 כבו את `Upload treatments`(9) וודאו ש**לא** תשתמשו ב־`Back-fill data` (11).
 

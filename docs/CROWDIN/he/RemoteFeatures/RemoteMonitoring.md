@@ -14,7 +14,7 @@ __AAPS__ מציע כמה תכונות לניטור מרחוק של ילדים ע
 
 ## כלים ואפליקציות לניטור מרחוק
 
-- [Nightscout](https://nightscout.github.io/) בדפדפן אינטרנט (בעיקר להצגת נתונים).
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md) היא גרסה מצומצמת של __AAPS__, שיכולה לעקוב אחר ה-__AAPS__ במכשיר הראשי, ואחרי **צימוד** גם לשלוח פקודות מרחוק: פחמימות, __יעדים זמניים__, __החלפות פרופיל__ ואפילו בולוסים (ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control)). יש 3 אפליקציות: [AAPSClient, AAPSClient2 ו-AAPSClient3 להורדה](https://github.com/nightscout/AndroidAPS/releases/), כך שמטפל יכול לעקוב אחר עד שלושה אנשים שונים מאותו טלפון (למשל שני ילדים עם סוכרת סוג 1, לכל אחד חשבון Nightscout משלו ו-__AAPS__ משלו במכשיר ראשי).
 - Dexcom Follow, אם משתמשים באפליקציית Dexcom המקורית (ערכי סוכר בלבד).
 - [xDrip](../CompatibleCgms/xDrip.md) במצב עוקב (בעיקר ערכי סוכר ו**התראות**).
@@ -25,7 +25,7 @@ __AAPS__ מציע כמה תכונות לניטור מרחוק של ילדים ע
 
 שעון חכם יכול להיות כלי שימושי מאוד בניהול __AAPS__ עם ילדים עם סוכרת סוג 1. יש כמה אפשרויות שונות:
 
-- אפשרות 1 - אם __AAPSClient__ מותקן בטלפון המטפל, ניתן להתקין את [אפליקציית AAPSClient WearOS](https://github.com/nightscout/AndroidAPS/releases/) בשעון חכם תואם המחובר לטלפון המטפל. השעון יציג את __רמת הסוכר בדם (BG)__ הנוכחית, את מצב הלולאה ואת היסטוריית הבולוסים, ויאפשר להזין פחמימות ולשנות __יעדים זמניים__ ו__פרופיל__. אם מכשיר הלקוח **מצומד** למכשיר הראשי, השעון יכול גם להתחיל **בולוס**: הפקודה עוברת דרך מכשיר הלקוח אל המכשיר הראשי, שמאשר אותה ומזריק (ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control)).
+- אפשרות 1 - אם __AAPSClient__ מותקן בטלפון המטפל, ניתן להתקין את [אפליקציית AAPSClient WearOS](https://github.com/nightscout/AndroidAPS/releases/) בשעון חכם תואם המחובר לטלפון המטפל. This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - אפשרות 2 - אפשר גם לבנות ולהתקין את [אפליקציית AAPS ל-WearOS](../WearOS/WearOsSmartwatch.md) בשעון חכם תואם, שמחובר לטלפון של הילד אבל המטפל עונד אותו. זה כולל את כל הפונקציות שלמעלה, וגם אפשרות לתת בולוס אינסולין ישירות, בלי לקחת מהילד את הטלפון שלו.
 - אפשרות 3 - הצגה בלבד: שעון ש-**AAPS** לא תומך בו ישירות (Xiaomi, Amazfit, או שעון Wear OS שמציג complication) יכול להציג רמת סוכר, IOB, COB ומצב הלולאה דרך אפליקציה נלווית כמו WatchDrip+ או GlucoDataHandler. האפליקציה מקבלת את הנתונים מהתוסף **אפליקציות נלוות חיצוניות** בטלפון **AAPS** או **AAPSClient** שהשעון מחובר אליו. ראו [אפליקציות נלוות חיצוניות](#watches-external-companion-apps).
 

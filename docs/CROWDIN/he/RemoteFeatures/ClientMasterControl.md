@@ -1,5 +1,5 @@
-(client-master-control)=
-# שליטה בין מכשיר ראשי ↔ מכשיר לקוח (שליטה מרחוק חתומה)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 מגרסה 4 של **AAPS**, טלפון עוקב שמריץ את **AAPSClient** יכול לעשות הרבה יותר מאשר *להכריז* על טיפולים דרך Nightscout: אחרי שהוא **צומד** לטלפון הראשי, הוא יכול לשלוח **פקודות חתומות** שהטלפון הראשי (**המכשיר הראשי**) בודק, מאשר ומבצע — כולל מתן **בולוס אינסולין** במשאבה של המכשיר הראשי.
 
@@ -41,7 +41,7 @@
 - **תפקיד לכל מכשיר לקוח**: אתם מחליטים מה כל מכשיר לקוח רשאי לעשות, מ*קריאה בלבד* ועד *ניהול* — ראו [תפקידי לקוח](#client-master-control-roles).
 - **בולוס אינסולין ממכשיר לקוח**: המכשיר הראשי נותן אותו במשאבה שלו, ומכשיר הלקוח מציג את התקדמות ההזרקה.
 - **המכשיר הראשי מחליט**: הוא מגביל כל פעולה לפי המגבלות שלו וכותב את נוסח האישור שמוצג במכשיר הלקוח.
-- **רק מכשירי לקוח מצומדים משנים את הטיפול**: כל עוד השליטה ממכשירי לקוח מופעלת, המכשיר הראשי כבר לא מקבל טיפולים או שינויים שהוקלדו ישירות ב-Nightscout — ראו [מצב מוקשח](#client-master-control-hardened-mode).
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **כל מכשיר לקוח מקבל אסימון Nightscout משלו**, רק עם ההרשאות שמכשיר לקוח צריך — ראו [אסימון ה-Nightscout הנפרד של מכשיר הלקוח](#client-master-control-own-token).
 - **המכשיר הראשי לא מקוון**: הפעולות נחסמות עם הודעה ברורה.
 - **ביטול הרשאה של מכשיר לקוח** דורש לחיצה אחת (לכל מכשיר לקוח), או שאפשר להשתמש במתג במכשיר הראשי כדי לעצור את כל מכשירי הלקוח.
@@ -57,7 +57,7 @@
 - **המכשיר הראשי** מריץ את בניית ה-`full` הרגילה של **AAPS** ומחובר למשאבה שלכם.
 - **המכשיר הראשי** משתמש ב-**NSClientV3** עם ה-Nightscout שלכם ומציג *מחובר*. יש לתת לו **אסימון מנהל (admin)** של ה-Nightscout שלכם: בעזרתו המכשיר הראשי יכול ליצור אסימון נפרד לכל מכשיר לקוח ולהציג אותו למכשיר הלקוח כקוד QR.
 - **מכשיר הלקוח** מריץ את **[AAPSClient](AapsClient.md)** (או **AAPSClient2** / **AAPSClient3** למטופלים נוספים — ראו [על AAPSClient, AAPSClient2 ו-AAPSClient3](#remotecontrol-aapsclient-versions)). הוא חייב להשתמש **באותו** Nightscout. אם מגדירים אותו עם קוד ה-QR של המכשיר הראשי, מכשיר הלקוח מקבל את כתובת ה-Nightscout ואת האסימון מהמכשיר הראשי; אחרת יש להגדיר בו קודם את **NSClientV3** בעצמכם.
-- Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. פקודה תקפה רק למשך כמה שניות: בלי websockets היא נכשלת, במקום להגיע באיחור. כל עוד השליטה ממכשירי לקוח מופעלת, **AAPS** משאיר את ה-websockets מופעלים, במכשיר הראשי ובמכשירי הלקוח המצומדים. השרת המארח של Nightscout חייב לתמוך ב-websockets.
+- Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. פקודה תקפה רק למשך כמה שניות: בלי websockets היא נכשלת, במקום להגיע באיחור. A client always uses a websocket. The master uses one while **Allow client control** is on. השרת המארח של Nightscout חייב לתמוך ב-websockets.
 ```
 
 צימוד וסנכרון הם שני דברים שונים:
@@ -74,7 +74,7 @@
 
 במכשיר הראשי, יש לפתוח את מסך **ניהול** ולבחור **לקוחות מורשים**.
 
-יש להפעיל את **מתן אפשרות לשליטה ממכשיר לקוח** (כברירת מחדל היא **כבויה**). זה המתג הראשי להשבתה: כשהוא כבוי, אף מכשיר לקוח לא יכול לשלוח פקודות, אבל מכשירי הלקוח המצומדים נשמרים, כך שאפשר להפעיל אותו שוב מאוחר יותר. ההפעלה שלו מפעילה גם את [מצב מוקשח](#client-master-control-hardened-mode), שמוצג כ-"*מצב מוקשח מופעל*" עם **(i)** שמסביר אותו. ב[מצב פשוט](#preferences-simple-mode) השליטה ממכשירי לקוח תמיד מופעלת, ולכן המתג לא מוצג.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). זה המתג הראשי להשבתה: כשהוא כבוי, אף מכשיר לקוח לא יכול לשלוח פקודות, אבל מכשירי הלקוח המצומדים נשמרים, כך שאפשר להפעיל אותו שוב מאוחר יותר. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![מסך הלקוחות המורשים במכשיר הראשי](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@
 
 בפעם הראשונה, **AAPSClient** מבקש הרשאה ל**מצלמה**. אם מסרבים, המסך אומר שהמצלמה נדרשת, ואפשר לאשר אותה עם **ניסיון חוזר** או לבצע צימוד עם PIN במקום זאת.
 
-יש לכוון את המצלמה אל הקוד. מכשיר הלקוח מציג מה הקוד עושה — את כתובת ה-Nightscout, ובקוד שמצמד גם את המכשיר הראשי שאליו הוא מצמד — ושואל "**להשתמש בקוד הזה?**". יש ללחוץ על **שימוש**: מכשיר הלקוח מפעיל את **NSClientV3**, מחליף את כתובת ה-Nightscout ואת האסימון שלו בנתונים מהקוד ומפעיל websockets. קוד שמצמד גם מצמד את הטלפון; הטלפון שולח הודעת Hello למכשיר הראשי מיד כשהוא מתחבר ל-Nightscout.
+יש לכוון את המצלמה אל הקוד. מכשיר הלקוח מציג מה הקוד עושה — את כתובת ה-Nightscout, ובקוד שמצמד גם את המכשיר הראשי שאליו הוא מצמד — ושואל "**להשתמש בקוד הזה?**". Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. קוד שמצמד גם מצמד את הטלפון; הטלפון שולח הודעת Hello למכשיר הראשי מיד כשהוא מתחבר ל-Nightscout.
 
 ![שלב האשף "הגדרה מהמכשיר הראשי" במכשיר הלקוח](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@
 ---
 
 (client-master-control-hardened-mode)=
-## מצב מוקשח
+## What the master takes from Nightscout
 
-כאשר **מתן אפשרות לשליטה ממכשיר לקוח** מופעל, המכשיר הראשי נמצא ב**מצב מוקשח**: הוא מקבל שינויים רק ממכשירי לקוח מצומדים. הוא **לא** מקבל טיפולים, יעדים זמניים, שינויי פרופיל, שינויים במצב ההפעלה או מחיקות שנעשים ישירות ב-Nightscout, למשל באתר Nightscout או באפליקציות אחרות.
+The master takes changes only from paired clients. הוא **לא** מקבל טיפולים, יעדים זמניים, שינויי פרופיל, שינויים במצב ההפעלה או מחיקות שנעשים ישירות ב-Nightscout, למשל באתר Nightscout או באפליקציות אחרות. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- ההגדרות לקבלת נתונים מ-Nightscout (**NSClientV3 ← סנכרון**) מוסתרות כל עוד המצב המוקשח מופעל; **AAPS** מתייחס אליהן כאילו הן כבויות.
-- המכשיר הראשי עדיין **מעלה** את כל הנתונים שלו ל-Nightscout, כולל ערכי הסוכר, ומשאיר את ה-**websockets** מופעלים.
-- אם המכשיר הראשי מקבל את **ערכי הסוכר מ-Nightscout**, הוא ממשיך לקבל אותם משם.
-- כדי לטעון את ההיסטוריה במכשיר ראשי **חדש**, יש להשתמש ב**סנכרון מלא** ב-**NSClientV3**: הוא לוקח את כל מה שיש ב-Nightscout, כולל פרופילים.
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - [פקודות SMS](SMSCommands.md) לא מושפעות.
 
-מכשיר לקוח מצומד פועל לפי המצב המוקשח של המכשיר הראשי: הוא משאיר את ה-websockets מופעלים, ואותן הגדרות Nightscout מוסתרות גם בו. מכשיר לקוח לא מצומד שומר על ההגדרות שלו.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-[מצב פשוט](#preferences-simple-mode) תמיד מפעיל את המצב המוקשח. כדי לכבות אותו, יש לצאת ממצב פשוט ולכבות את **מתן אפשרות לשליטה ממכשיר לקוח** במכשיר הראשי.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-כל מה שמכשיר לקוח מצומד שולח חתום, נבדק ומאושר על ידי המכשיר הראשי. טיפול שהוקלד באתר Nightscout אינו כזה: כל מי שיש לו הרשאת כתיבה ל-Nightscout שלכם יכול להוסיף אותו. במצב מוקשח רק פקודות חתומות יכולות לשנות את מה שהמכשיר הראשי עושה.
+כל מה שמכשיר לקוח מצומד שולח חתום, נבדק ומאושר על ידי המכשיר הראשי. טיפול שהוקלד באתר Nightscout אינו כזה: כל מי שיש לו הרשאת כתיבה ל-Nightscout שלכם יכול להוסיף אותו. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@
 - **כל פקודה חתומה** (HMAC). המכשיר הראשי דוחה כל דבר שהחתימה שלו לא תואמת למכשיר לקוח מצומד.
 - **שליחה חוזרת של פקודות נמנעת** בעזרת מונה עולה נפרד לכל מכשיר לקוח, ו**פג תוקפה** של כל פקודה אחרי זמן חיים קצר.
 - **מינימום הרשאות ב-Nightscout**: לכל מכשיר לקוח יש [אסימון Nightscout משלו](#client-master-control-own-token), שיכול רק לקרוא ולכתוב לערוץ השליטה של מכשירי הלקוח. אחרי שמכשיר הלקוח השתמש בו, המכשיר הראשי מקבל את הפקודות שלו רק עם האסימון הזה. הסרת מכשיר הלקוח מוחקת אותו.
-- **רק שינויים חתומים**: ב[מצב מוקשח](#client-master-control-hardened-mode) המכשיר הראשי מתעלם משינויי טיפול שהוקלדו ישירות ב-Nightscout.
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **המכשיר הראשי חותם על מה שהוא משתף**: ההגדרות, רשימת מכשירי הלקוח וסימן "המכשיר הראשי פעיל" שהמכשיר הראשי שם ב-Nightscout עבור מכשירי הלקוח שלו נושאים את החתימה של המכשיר הראשי. מכשיר לקוח מקבל אותם רק כשהחתימה היא של המכשיר הראשי, כך שאסימון של מכשיר לקוח אחר לא יכול לשנות אותם. מכשיר הלקוח לומד את המפתח של המכשיר הראשי בזמן הצימוד, או מקוד ה-QR בטלפון שרק קורא את Nightscout. מסמך שנדחה מופיע ביומן NSClient כ-"*✕ SETTINGS … refused*".
 - **השליטה נשארת בידיים שלכם**: אפשר לתת לכל מכשיר לקוח את ה[תפקיד](#client-master-control-roles) שהוא צריך, לבטל הרשאה של מכשיר לקוח בלחיצה אחת, או להשבית הכול עם **מתן אפשרות לשליטה ממכשיר לקוח**.
 ```
@@ -385,7 +385,7 @@
 
 - הטלפון הראשי ער ו-**AAPS** פועל בו,
 - שני הטלפונים מחוברים ב-**NSClientV3** לאותו אתר Nightscout,
-- **websockets** מופעלים בשני הטלפונים.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**. אם חיבור ה-websocket מתנתק שוב ושוב, השליטה מרחוק לא עובדת. ראו [פתרון תקלות ב-NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**. אם ח�
 
 **טיפולים שהוזנו באתר Nightscout לא מוחלים**
 
-זה צפוי ב[מצב מוקשח](#client-master-control-hardened-mode). במקום זאת, יש להזין אותם במכשיר לקוח מצומד.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). במקום זאת, יש להזין אותם במכשיר לקוח מצומד.
 
 ### אסימונים והגדרות של Nightscout
 
@@ -422,7 +422,7 @@ Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**. אם ח�
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

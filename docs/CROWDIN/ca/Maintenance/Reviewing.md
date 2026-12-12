@@ -173,7 +173,7 @@ Podeu fer servir el botó **Duplicar** que es mostra a la línia **2** per fer u
 
 ![Portal de cures](../images/Maintenance/TreatmentsView5.png)
 
-Aquesta pestanya mostra totes les notes i entrades del portal de cures registrades a Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Mode de funcionament

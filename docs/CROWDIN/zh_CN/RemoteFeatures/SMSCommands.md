@@ -4,7 +4,7 @@
 :depth: 2
 ```
 
-大多数远程调整（临时目标、碳水化合物、配置文件切换，以及客户端配对后的大剂量）都可以在联网的 Android 手机上使用 [**AAPSClient** 应用](../RemoteFeatures/RemoteMonitoring.md)完成，参见[主机 ↔ 客户端控制](#client-master-control)（iPhone 版的 **AAPSClient** 正在开发中，参见 [AAPSClient](AapsClient.md)）。短信指令仍然是一种不需要网络的替代方式；如果您用 iPhone 作为关注者手机，并且还没有 **AAPSClient**，它也是唯一的远程方式。
+Once the client is paired, most remote adjustments (temp targets, carbs, profile switches and boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). 短信指令仍然是一种不需要网络的替代方式；如果您用 iPhone 作为关注者手机，并且还没有 **AAPSClient**，它也是唯一的远程方式。
 
 **SMS命令真的很有用：**
 1. 用于日常远程控制
@@ -170,7 +170,7 @@ PIN码要求：
 
 为了避免低血糖，开始时最好保守一些：输注比按碳水系数计算**更少的胰岛素**，因为这样没有考虑当前的血糖水平和血糖趋势。
 
-**您发送这些指令的顺序很重要**。如果您通过任何方式录入了大量碳水化合物，并且启用了 SMB，**AAPS** 可能会立即输注一部分胰岛素。因此，如果您在录入碳水化合物_之后_再尝试发送胰岛素大剂量，可能会遇到令人烦恼的延迟和“大剂量正在输注”的消息，然后您还需要检查已经以 SMB 形式输注了多少。或者，如果您没有意识到正在输注 SMB，而您自己随后发送的大剂量也成功了，那么这一餐总共可能会输注过多的胰岛素。因此，如果远程为进餐输注大剂量，请始终在录入碳水化合物_之前_发送胰岛素大剂量。如果您愿意，可以把 **AAPSClient** 和短信指令一起使用：在已配对的 **AAPSClient** 上录入碳水化合物不需要验证码，所以比短信指令更快。当客户端控制开启时，在 Nightscout 网站上录入的碳水化合物或其他治疗**不会**被应用；此时 **AAPS** 处于[强化模式](#client-master-control-hardened-mode)。
+**您发送这些指令的顺序很重要**。如果您通过任何方式录入了大量碳水化合物，并且启用了 SMB，**AAPS** 可能会立即输注一部分胰岛素。因此，如果您在录入碳水化合物_之后_再尝试发送胰岛素大剂量，可能会遇到令人烦恼的延迟和“大剂量正在输注”的消息，然后您还需要检查已经以 SMB 形式输注了多少。或者，如果您没有意识到正在输注 SMB，而您自己随后发送的大剂量也成功了，那么这一餐总共可能会输注过多的胰岛素。因此，如果远程为进餐输注大剂量，请始终在录入碳水化合物_之前_发送胰岛素大剂量。如果您愿意，可以把 **AAPSClient** 和短信指令一起使用：在已配对的 **AAPSClient** 上录入碳水化合物不需要验证码，所以比短信指令更快。 Carbs or other treatments entered on the Nightscout website are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 (SMSCommands-commands)=
 ## 指令

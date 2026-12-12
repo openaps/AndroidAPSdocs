@@ -166,7 +166,6 @@
 
 ![Настройки > ГК с xDrip+](../images/preferences/settings_xdrip.png)
 
-- **Загружать данные ГК в Nightscout**: **AAPS** загружает полученные значения ГК в Nightscout. Включайте это, только если само приложение CGM их еще не загружает.
 - **Записывать замену сенсора**: автоматически создавать событие терапии «замена сенсора», когда сенсор установлен.
 
 ## Главный экран
@@ -377,20 +376,14 @@ Status lights give a visual warning for:
 - Введите ваш *URL Nightscout* (например, <https://yoursitename.yourplatform.dom>).
 - **Убедитесь, что URL-адрес БЕЗ /api/v1/ в конце.**
 - В Nightscout создайте *[токен администратора (Admin token)](https://nightscout.github.io/nightscout/security/#create-a-token)* (для V3 API нужен [Nightscout 15](https://nightscout.github.io/update/update/)) и введите его в поле **Код доступа Nightscout** (не ваш API Secret!). В **AAPSClient** вместо этого можно отсканировать QR-код основного телефона: так клиент получит свой собственный токен. Клиент, сопряженный по ПИН-коду, получает свой токен от основного телефона после сопряжения. См. [Собственный токен Nightscout у клиента](#client-master-control-own-token).
-- Это позволяет читать и записывать данные между сайтом Nightscout и **AAPS**.
 - Если вы застряли на Цели 1, еще раз проверьте поля с адресом и паролем на наличие опечаток.
-- Оставьте параметр «Использовать websockets» включенным (рекомендуется). Websockets **обязательны** для удаленного управления из **AAPSClient** на обоих телефонах.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronization
 
-![Параметры синхронизации](../images/preferences/settings_nsclient_sync.png)
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-Выбор синхронизации зависит от того, как вы хотите использовать **AAPS**.
-
-Вы можете выбрать, какие данные [загружать в Nightscout и скачивать из него](#Nightscout-aaps-settings).
-
-Пока управление с клиента включено (в простом режиме всегда), эти настройки скрыты: **AAPS** тогда работает в [защищенном режиме](#client-master-control-hardened-mode), не принимает изменения, сделанные напрямую в Nightscout, и загружает все свои данные.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Alarm options
 
@@ -399,13 +392,14 @@ Status lights give a visual warning for:
 - Опции звуковых оповещений позволяют выбрать оповещения Nightscout по умолчанию для использования через приложение. **AAPS** подаст сигнал тревоги, когда срабатывает сигнал тревоги Nightscout.
 - Для того, чтобы работали оповещения, следует настроить значения переменных для Чрезвычайно Высокой, Высокой, Низкой и Чрезвычайно Низкой ГК в переменных [Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Они работают, только пока есть связь с Nightscout, и предназначены для родителей и опекунов.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - Если источник **CGM** находится у вас на телефоне (например, xDrip или BYODA), используйте его сигналы тревоги вместо сигналов Nightscout.
 - Оповещения NS будут повторять [оповещения](https://nightscout.github.io/nightscout/discover/#announcement) Nightscout в уведомлениях **AAPS**.
 - Вы можете изменять порог срабатывания оповещений при отсутствии данных от Nightscout в течение определенного времени.
 
 ### Удаленное управление
 
-Переключателя «**Разрешить управление с клиентов**» больше нет в этих настройках: он находится вверху экрана **Управление → Авторизованные клиенты**, где управляются сопряженные клиенты. См. отдельную страницу [Управление «основной телефон ↔ клиент» (подписанное удаленное управление)](../RemoteFeatures/ClientMasterControl.md), в том числе о [защищенном режиме](#client-master-control-hardened-mode), который включает этот переключатель.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Connection settings
 

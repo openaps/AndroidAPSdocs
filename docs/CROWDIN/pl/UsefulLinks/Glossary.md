@@ -108,7 +108,7 @@
 
 **Prognozy** (Predictions) = prognozy przyszłej **BG** na podstawie różnych obliczeń. Więcej informacji → [Wiki - „Linie prognozy”](#aaps-screens-prediction-lines).
 
-**Profil** (Profile) = podstawowe ustawienia leczenia użytkownika (dawka bazowa, **DIA**, **IC**, **ISF**, cel **BG**). **AAPS** używa tylko profili utworzonych w **AAPS** (**Zarządzaj** → **Profil**), ale **profile** z **Nightscout** można skopiować (zsynchronizować) do **AAPS**. Więcej informacji → [Wiki - „Twój profil AAPS”](../SettingUpAaps/YourAapsProfile.md).
+**Profil** (Profile) = podstawowe ustawienia leczenia użytkownika (dawka bazowa, **DIA**, **IC**, **ISF**, cel **BG**). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Więcej informacji → [Wiki - „Twój profil AAPS”](../SettingUpAaps/YourAapsProfile.md).
 
 **Zmiana profilu** (Profile switch) = (tymczasowa) zmiana **profilu** użytkownika na inny **profil** zapisany w **AAPS**.
 

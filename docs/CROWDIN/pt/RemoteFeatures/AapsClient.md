@@ -75,11 +75,11 @@ No primeiro arranque, o **AAPSClient** executa o mesmo **Assistente de Configura
 
 1. **Bem-vindo**, **Condições de Utilização**, **Permissões** e **Senha Mestre** — iguais aos da aplicação principal, consulte o [Assistente de Configuração do AAPS](../SettingUpAaps/SetupWizard.md).
 2. O cliente **não** pede as **Unidades** nem as **marcas baixa/alta**: recebe-os do telefone principal assim que estiver ligado ao Nightscout. Pode vê-los mais tarde nas **Definições**, onde um pequeno **ícone de telefone** mostra que estão [sincronizados com o telefone principal](#client-master-config-prefs). Só podem ser editados enquanto o telefone principal estiver acessível.
-3. **Configurar a partir do telefone principal** — no telefone principal, abra **Gerir → Clientes autorizados**, adicione este telefone com um **código QR** e toque aqui em **Ler o código QR**. Uma única leitura configura o Nightscout com um token próprio deste telefone e, se o código incluir o emparelhamento, também emparelha o telefone. O telefone também usa como nome da instância o nome com que foi adicionado no telefone principal (as letras com acentos passam a letras simples: «Miloš» fica «Milos»). **Depois da leitura, a configuração fica concluída**: o assistente fecha, porque os passos seguintes só mostrariam o que o código já fez. Sem código QR, salte este passo. (Num computador não: não tem câmara, veja [Obter a aplicação](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Uma única leitura configura o Nightscout com um token próprio deste telefone e, se o código incluir o emparelhamento, também emparelha o telefone. O telefone também usa como nome da instância o nome com que foi adicionado no telefone principal (as letras com acentos passam a letras simples: «Miloš» fica «Milos»). **Depois da leitura, a configuração fica concluída**: o assistente fecha, porque os passos seguintes só mostrariam o que o código já fez. Sem código QR, salte este passo. (Num computador não: não tem câmara, veja [Obter a aplicação](#aapsclient-platforms).)
 
    ![O passo Configurar a partir do telefone principal com o botão Ler o código QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Comunicação** — a lista de plugins só oferece o que um seguidor precisa (NSClientV3, xDrip+, Wear, Aplicações externas complementares, Garmin). Se não leu um código QR, ative o **NSClientV3** e introduza o **mesmo URL do Nightscout** que no telefone principal e um token de acesso, com os **websockets** ativados — exatamente como descrito em [Sincronização](#RemoteControl_aapsclient). Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**, nos dois telefones.
+4. **Comunicação** — a lista de plugins só oferece o que um seguidor precisa (NSClientV3, xDrip+, Wear, Aplicações externas complementares, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![O passo Comunicação no cliente](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ No primeiro arranque, o **AAPSClient** executa o mesmo **Assistente de Configura
 
 ## Emparelhar com o telefone principal
 
-No **telefone principal**, abra **Gerir → Clientes autorizados** e adicione um cliente. Há duas formas de emparelhar:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Há duas formas de emparelhar:
 
 - **Com um código QR** (a mais rápida, se o telefone tiver câmara): leia o código no passo do assistente «**Configurar a partir do telefone principal**» ou em **Gerir → Emparelhar com o telefone principal → Ler código QR** e confirme com «**Usar**». Também configura o Nightscout.
 - **Com o PIN**: no **cliente**, abra o passo do assistente acima (ou **Gerir → Emparelhar com o telefone principal**), escreva o PIN de utilização única mostrado no telefone principal e prima «**Emparelhar**». O cliente mostra então em quem vai confiar — confirme com «**Emparelhar**»:
 
 ![Confirmação no cliente antes de concluir o emparelhamento](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-A partir do assistente, um emparelhamento bem-sucedido conclui a configuração e abre o ecrã principal. No telefone principal, o cliente aparece como **Ativo** na lista [Clientes autorizados](#client_master_master_setup). Depois disso, **Gerir → Emparelhar com o telefone principal** mostra «*Já emparelhado*», a função do telefone e se o modo reforçado está ligado:
+A partir do assistente, um emparelhamento bem-sucedido conclui a configuração e abre o ecrã principal. No telefone principal, o cliente aparece como **Ativo** na lista [Clientes autorizados](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Gerir → Emparelhar com o telefone principal num cliente emparelhado: Já emparelhado, Função: Cuidador, Modo reforçado ligado](../images/v4/ClientMaster/pair_with_master_client.png) O procedimento completo de emparelhamento, os detalhes de segurança e a resolução de problemas estão em [Controlo principal ↔ cliente](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) O procedimento completo de emparelhamento, os detalhes de segurança e a resolução de problemas estão em [Controlo principal ↔ cliente](#client_master_client_setup).
 
 Depois do emparelhamento, o cliente recebe do telefone principal um token do Nightscout próprio (se o telefone principal tiver um token de administrador), só com os direitos de que um cliente precisa, e deixa de usar o token que possa ter introduzido. O **AAPSClient** nunca escreve tratamentos nem valores de glicose no Nightscout: tudo o que faz é enviado para o telefone principal, que o escreve. Veja [O token próprio do cliente no Nightscout](#client-master-control-own-token).
 

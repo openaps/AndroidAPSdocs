@@ -166,7 +166,6 @@ Seçtiğiniz [KŞ kaynağının](#Config-Builder-bg-source) ayarları ayrı bir 
 
 ![Ayarlar > xDrip+ KŞ](../images/preferences/settings_xdrip.png)
 
-- **KŞ verilerini Nightscout'a yükle**: **AAPS**'in aldığı KŞ değerlerini Nightscout'a yüklemesini sağlar. Bunu yalnızca CGM uygulamasının kendisi bu değerleri zaten yüklemiyorsa etkinleştirin.
 - **Sensör değişimini kaydet**: sensör takıldığında otomatik olarak bir sensör değişimi tedavi olayı oluşturur.
 
 ## Ana ekran
@@ -377,20 +376,14 @@ NSClientV3 kullanırken tüm yükleyiciler Nightscout API v3'ü kullanmalıdır.
 - *Nightscout URL*'nizi ayarlayın (örneğin <https://yoursitename.yourplatform.dom>).
 - **URL'nin sonunda /api/v1/ OLMADAN olduğundan emin olun.**
 - Nightscout'ta bir *[Admin belirteci](https://nightscout.github.io/nightscout/security/#create-a-token)* oluşturun (V3 API'yi kullanmak için [Nightscout 15](https://nightscout.github.io/update/update/) gerekir) ve bunu **Nightscout erişim belirteci** alanına girin (API Secret'ınızı değil!). **AAPSClient**'ta bunun yerine ana telefonun QR kodunu tarayabilirsiniz. Bu, istemcinin kendi belirtecini ayarlar. PIN ile eşleştirilen bir istemci, eşleştirmeden sonra kendi belirtecini ana telefondan alır. Bkz. [İstemcinin kendi Nightscout belirteci](#client-master-control-own-token).
-- Bu, verilerin hem Nightscout web sitesi hem de **AAPS** arasında okunmasını ve yazılmasını sağlar.
 - 1. Görevde takılıp kalırsanız, burada yazım hatası olup olmadığını iki kez kontrol edin.
-- "Websocket'leri kullan" seçeneğini etkin bırakın (önerilir). **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**.
 
 (Preferences-nsclient-synchronization)=
 ### Senkronizasyon
 
-![Senkronizasyon seçenekleri](../images/preferences/settings_nsclient_sync.png)
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-Senkronizasyon seçenekleri, **AAPS**'i nasıl kullanmak istediğinize bağlıdır.
-
-Hangi verileri [Nightscout'a yüklemek veya Nightscout'tan indirmek](#Nightscout-aaps-settings) istediğinizi seçebilirsiniz.
-
-İstemci kontrolü açıkken (Basit modda her zaman açıktır) bu ayarlar gizlenir: **AAPS** bu durumda [güçlendirilmiş moddadır](#client-master-control-hardened-mode), doğrudan Nightscout'ta yapılan değişiklikleri almaz ve tüm verilerini yükler.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Alarm seçenekleri
 
@@ -399,13 +392,14 @@ Hangi verileri [Nightscout'a yüklemek veya Nightscout'tan indirmek](#Nightscout
 - Alarm seçenekleri, uygulama üzerinden hangi Nightscout alarmlarının kullanılacağını seçmenizi sağlar. Bir Nightscout alarmı tetiklendiğinde **AAPS** alarm verir.
 - Alarmların çalması için [Nightscout değişkenlerinizde](https://nightscout.github.io/nightscout/setup_variables/#alarms) Acil Yüksek, Yüksek, Düşük ve Acil Düşük alarm değerlerini ayarlamanız gerekir.
 - Yalnızca Nightscout bağlantınız varken çalışırlar ve ebeveynler/bakım verenler için tasarlanmıştır.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - **CGM** kaynağı telefonunuzdaysa (örneğin xDrip veya BYODA), Nightscout alarmları yerine o uygulamanın alarmlarını kullanın.
 - NS duyuruları, Nightscout [duyurularını](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS** bildirimlerinde gösterir.
 - Belirli bir süre Nightscout'tan veri gelmediğinde çalan eski veri ve acil eski veri alarmlarının eşiğini değiştirebilirsiniz.
 
 ### Uzaktan kontrol
 
-"**İstemci kontrolüne izin ver**" anahtarı artık bu ayarlarda değildir: eşleştirilmiş istemcilerin yönetildiği **Yönet → Yetkili istemciler** ekranının en üstündedir. Bu anahtarın açtığı [güçlendirilmiş mod](#client-master-control-hardened-mode) dahil olmak üzere ayrıntılar için özel [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md) sayfasına bakın.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Connection settings
 

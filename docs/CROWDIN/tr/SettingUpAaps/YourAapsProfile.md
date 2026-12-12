@@ -329,13 +329,7 @@ Döngü sisteminizin temel ayarı olan **Profilleriniz** çok hassastır ve kesi
 
 ### Profilleri Nightscout'tan düzenleme
 
-Etkinleştirilmişse, doğrudan Nightscout'ta yapılan **Profil** değişiklikleri **AAPS**'e alınabilir. Bu ayarın adı "**NS'den profil deposunu al**" olup **Nightscout veri kabulü** seçeneklerinin bir parçasıdır (Nightscout'tan veri kabul etme varsayılan olarak kapalıdır, bkz. [Kurulum Sihirbazının İstemci kontrolü adımı](../SettingUpAaps/SetupWizard.md)); ana ekrandaki **arama çubuğu** ile bu ayarı hızlıca bulabilirsiniz. İstemci kontrolü açıkken bu ayar gizlidir ve **AAPS** Nightscout'tan hiçbir profil değişikliği almaz ([güçlendirilmiş mod](#client-master-control-hardened-mode)); bunun yerine profili eşleştirilmiş bir istemcide düzenleyin veya bir kez **Tam senkronizasyon** ile yükleyin.
-
-Bu, daha kapsamlı bir **Profil**'de büyük değişiklikler yapmak üzereyken faydalı olabilir. Profiller web arayüzü üzerinden daha kolay girilebilir, _örneğin_ verileri bir hesap tablosundan elle kopyalamak için.
-
-Ancak bunu yapmak için, Nightscout düzenleyicisinde birkaç profilden oluşan **veritabanı kaydının** tamamını klonlamak önemlidir (aşağıdaki ekran görüntüsündeki mavi ok). Yeni veritabanı kayıtları bu durumda güncel tarihi taşır. Kaydettikten sonra, değiştirilen/yeni **Profil** **AAPS**'te normal bir [Profil değişimi](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) ile etkinleştirilebilir.
-
-![Clone database records](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### İki Profili karşılaştırma

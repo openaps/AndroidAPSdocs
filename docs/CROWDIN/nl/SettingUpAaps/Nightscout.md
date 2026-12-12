@@ -6,7 +6,7 @@
 
 Nightscout is de server van **AAPS** voor rapporten en volgen op afstand: **AAPS** uploadt je gegevens ernaar, en jij of je verzorgers bekijken ze op de Nightscout-website of in volg-apps. Er staan je medische gegevens, profielen en behandelingen op. Het is dus verstandig om je Nightscout-website goed te beveiligen.
 
-In **AAPS** 4 gaat bediening op afstand niet via de Nightscout-website. Zolang client besturing aan staat ([beveiligde modus](#client-master-control-hardened-mode)), worden behandelingen of streefdoelen die je direct in Nightscout invoert **niet toegepast** door **AAPS**. Commando's op afstand komen in plaats daarvan van een gekoppelde **AAPSClient** — zie [Master ↔ Client besturing](#client-master-control).
+In **AAPS** 4 gaat bediening op afstand niet via de Nightscout-website. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Commando's op afstand komen in plaats daarvan van een gekoppelde **AAPSClient** — zie [Master ↔ Client besturing](#client-master-control).
 
 Wees uiterst voorzichtig als je Nightscout gebruikt als BG-bron voor AAPS.
 
@@ -20,25 +20,12 @@ De Nightscout `API_SECRET` is het hoofdwachtwoord van je site: deel het niet ope
 
 ### AAPS-instellingen
 
-Gegevens uit Nightscout accepteren (profielwijzigingen, behandelingen, ...) is optioneel en staat standaard uit. De schakelaars hieronder zijn verborgen zolang client besturing aan staat (beveiligde modus) en in [eenvoudige modus](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Open de instellingen voor **Synchronisatie** van de NSClientV3-plugin via 1) **Instellingen** (tandwielicoon op het hoofdscherm) -> **NSClientV3** -> **Synchronisatie**, of 2) **Configuratie** (☰ menu) -> **Communicatie** -> "**Instellingen**" onder NSClientV3.
-* Zet "Upload data naar NS" aan.
-* "Upload BG-gegevens naar NS" staat in de instellingen van je BG-bron (**Configuratie → BG bron → Instellingen**). Zet het aan, behalve als Nightscout je BG-bron voor AAPS is: zet het in dat geval **niet** aan.
-* Zet "Ontvang CGM gegevens van NS" niet aan, behalve als Nightscout je BG-bron is.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Niet synchroniseren vanuit Nightscout
-
-Als je alle opties "Ontvang … van NS" uitgeschakeld laat, gebruikt AAPS geen enkele wijziging uit Nightscout:
-
-![Alleen uploaden naar Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Wijzigingen uit Nightscout accepteren
-
-Als je deze opties aanzet, kun je AAPS-instellingen via Nightscout wijzigen, zoals profielen aanpassen en wisselen, tijdelijke streefdoelen en koolhydraten toevoegen. AAPS houdt daar dan rekening mee. Ze worden alleen getoond als client besturing en eenvoudige modus uit staan.  
-Let op: insulinebehandelingen worden alleen gebruikt voor berekeningen, zoals bij "Geen bolus geven, alleen registreren".
-
-![Ontvangstopties van Nightscout aangezet](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Aanvullende veiligheidsmaatregelen
 

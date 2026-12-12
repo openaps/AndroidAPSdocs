@@ -41,7 +41,7 @@ El mismo icono también aparece **dentro de los ajustes**, junto a cada preferen
 
 ![Los ajustes de un complemento: el icono del móvil marca las preferencias sincronizadas](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Los elementos **sin** el icono se configuran **en cada dispositivo**. El ejemplo más importante es la propia conexión **NSClientV3 (Comunicación)**: la **URL de Nightscout**, el **token de acceso** y los **websockets** se configuran en cada teléfono por separado, por eso **no** muestran el icono del móvil.
+Los elementos **sin** el icono se configuran **en cada dispositivo**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

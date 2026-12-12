@@ -148,9 +148,8 @@ Jokainen valinta on vahvistettava.
 Sinun on selvitettävä, miksi saat kaksinkertaisia verensokeriarvoja:
 
 * Onko Dexcom bridge käytössä Nightscout-sivustollasi? Poista bridge käytöstä: avaa Nightscout-palvelusi hallintapaneeli, muokkaa ”enable”-muuttujaa ja poista siitä ”bridge”-osa. (Heroku: [lisätietoja on täällä](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Lähettääkö useampi lähde verensokeriarvojasi Nightscoutiin? Jos käytät BYODA-sovellusta, ota lähetys käyttöön **AAPS**:ssä, mutta älä ota sitä käyttöön xDripissä, jos käytät sitä.
+* Lähettääkö useampi lähde verensokeriarvojasi Nightscoutiin? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Onko sinulla seuraajia, jotka vastaanottavat verensokeriarvosi mutta lähettävät ne myös uudelleen Nightscout-sivustollesi?
-* Viimeinen keino: valitse [NSClient-asetuksissa](#Preferences-nsclient) synkronointiasetukset ja poista käytöstä asetus ”Vastaanota CGM-tiedot NS:stä”.
 
 Jos haluat poistaa varoituksen heti ja saada loopin taas korjaamaan, poista kaksinkertaiset merkinnät verensokerilähteen näkymästä: napauta alapalkin pikakuvaketta. Kaksinkertainen lukema on korostettu punaisella. Aloita valinta painamalla lukemaa pitkään, valitse kaksinkertaiset lukemat ja napauta oikeassa yläkulmassa olevaa roskakorikuvaketta.
 

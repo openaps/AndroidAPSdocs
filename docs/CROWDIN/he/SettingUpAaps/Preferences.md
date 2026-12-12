@@ -166,7 +166,6 @@
 
 ![הגדרות > נתוני סוכר מ-xDrip+](../images/preferences/settings_xdrip.png)
 
-- **העלאת נתוני סוכר ל־Nightscout**: מאפשר ל-**AAPS** להעלות ל-Nightscout את ערכי הסוכר שהתקבלו. הפעילו זאת רק אם אפליקציית ה-CGM עצמה עוד לא מעלה אותם.
 - **רישום החלפת חיישן**: יצירה אוטומטית של אירוע טיפול מסוג החלפת חיישן כאשר מכניסים את החיישן.
 
 ## המסך הראשי
@@ -377,20 +376,14 @@ min_5m_carbimpact מגדיר את השפעת ברירת המחדל של ספיג
 - הגדירו את *כתובת Nightscout* (למשל <https://yoursitename.yourplatform.dom>).
 - **ודאו שכתובת ה־URL אינה כוללת /api/v1/ בסופה.**
 - ב-Nightscout, צרו *[אסימון מנהל (admin)](https://nightscout.github.io/nightscout/security/#create-a-token)* (נדרש [Nightscout 15](https://nightscout.github.io/update/update/) כדי להשתמש ב-API V3) והזינו אותו ב**אסימון גישה של Nightscout** (לא ה-API Secret שלכם!). ב-**AAPSClient** ניתן במקום זאת לסרוק את קוד ה-QR של הטלפון הראשי, וכך מוגדר אסימון נפרד למכשיר הלקוח. מכשיר לקוח שצומד עם PIN מקבל אסימון משלו מהטלפון הראשי אחרי הצימוד. ראו [אסימון ה-Nightscout הנפרד של מכשיר הלקוח](#client-master-control-own-token).
-- כך ניתן לקרוא ולכתוב נתונים בין אתר Nightscout לבין **AAPS**.
 - בדקו שוב שאין כאן שגיאות הקלדה אם אתם תקועים במשימה 1.
-- השאירו את "שימוש ב־WebSockets" מופעל (מומלץ). Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים.
 
 (Preferences-nsclient-synchronization)=
 ### סנכרון
 
-![אפשרויות סנכרון](../images/preferences/settings_nsclient_sync.png)
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-בחירות הסנכרון תלויות בדרך שבה תרצו להשתמש ב־**AAPS**.
-
-ניתן לבחור אילו נתונים ברצונכם [להעלות ל־Nightscout ולהוריד ממנו](#Nightscout-aaps-settings).
-
-כאשר השליטה ממכשיר לקוח מופעלת (תמיד במצב פשוט), ההגדרות האלה מוסתרות: **AAPS** נמצא אז ב[מצב מוקשח](#client-master-control-hardened-mode), אינו מקבל שינויים שנעשו ישירות ב-Nightscout ומעלה את כל הנתונים שלו.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Alarm options
 
@@ -399,13 +392,14 @@ min_5m_carbimpact מגדיר את השפעת ברירת המחדל של ספיג
 - אפשרויות ההתראה מאפשרות לבחור באילו התראות Nightscout להשתמש דרך האפליקציה. **AAPS** יתריע כאשר מופעלת התראה ב־Nightscout.
 - כדי שההתראות יישמעו, יש להגדיר את ערכי ההתראות Urgent High, High, Low ו־Urgent Low ב[משתני Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms) שלכם.
 - הן יפעלו רק כאשר יש חיבור ל-Nightscout, והן מיועדות להורים/מטפלים.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - אם מקור ה-**CGM** נמצא בטלפון שלכם (למשל xDrip או BYODA), השתמשו בהתראות שלו במקום בהתראות Nightscout.
 - האפשרות הכרזות Nightscout מציגה את [ההכרזות](https://nightscout.github.io/nightscout/discover/#announcement) של Nightscout בהודעות של **AAPS**.
 - ניתן לשנות את ספי ההתראות על נתונים ישנים ועל נתונים ישנים בדחיפות, כאשר לא מתקבלים נתונים מ־Nightscout לאחר פרק זמן מסוים.
 
 ### Remote control
 
-המתג "**מתן אפשרות לשליטה ממכשיר לקוח**" כבר לא נמצא בהגדרות האלה: הוא נמצא בחלק העליון של **ניהול ← לקוחות מורשים**, שבו מנהלים את מכשירי הלקוח המצומדים. ראו את הדף הייעודי [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](../RemoteFeatures/ClientMasterControl.md), כולל [מצב מוקשח](#client-master-control-hardened-mode), שהמתג הזה מפעיל.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Connection settings
 

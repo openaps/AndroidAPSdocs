@@ -173,7 +173,7 @@ Bir **Profil değişimi**'nin kopyasını oluşturmak için satır **2**'de gös
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-Bu sekme, Nightscout'a kaydedilen tüm notları ve careportal kayıtlarını gösterir.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Running mode

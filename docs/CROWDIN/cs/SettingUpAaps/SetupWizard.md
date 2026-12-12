@@ -243,8 +243,6 @@ Stiskněte „**URL Nightscoutu**“ a zadejte adresu svého osobního serveru N
 
 Stiskněte „**Přístupový token Nightscoutu**“ a zadejte přístupový token k vašemu serveru Nightscout. Bez tohoto tokenu nebude přístup fungovat. Pokud ho ještě nemáte, podívejte se do dokumentace k nastavení reportovacího serveru.
 
-Nechte zapnuté „**Použít websockety**“ pro komunikaci s Nightscoutem v reálném čase. Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, na obou telefonech.
-
 Ostatní části můžete zatím nechat ve výchozím nastavení. Popisujeme je zde, abyste později věděli, kde je najdete:
 
 **Nastavení alarmů** – alarmy Nightscoutu, oznámení a limity pro zastaralá data. Přepínače zatím nechte vypnuté. Otevíráme je jen proto, abyste o těchto možnostech věděli.
@@ -263,18 +261,13 @@ Vraťte se na seznam pluginů a stiskněte „**DALŠÍ**“ pro přechod na dal
 
 Od verze 4 aplikace **AAPS** lze klientská zařízení s aplikací **AAPSClient** **spárovat** s tímto telefonem (**hlavním zařízením**) a ovládat ho podepsanými příkazy posílanými přes Nightscout. Toto je nový doporučený způsob, jak **AAPS** ovládat na dálku – úplné vysvětlení a nastavení najdete na stránce [Ovládání master ↔ klient](../RemoteFeatures/ClientMasterControl.md).
 
-Na této obrazovce teď nemusíte nic nastavovat. Klienty můžete kdykoli později spárovat v **Spravovat → Autorizovaní klienti**. Tam přidáte klienta pomocí **QR kódu** (ten nastaví Nightscout i na klientovi) nebo pomocí **PINu** a přidělíte mu **roli**.
+Na této obrazovce teď nemusíte nic nastavovat. Klienty můžete kdykoli později spárovat v **Spravovat → Autorizovaní klienti**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - „**Autorizovaní klienti**“ – správa spárovaných klientských zařízení, která smí ovládat toto hlavní zařízení.
-- „**Přijímání dat z Nightscoutu**“ – přijímání ošetření a dat zadaných přímo v Nightscoutu (starý, méně bezpečný způsob) je teď ve výchozím stavu vypnuté. Tato nastavení otevírejte, jen pokud to stále potřebujete, _např._ pro zadávání dat přes Nightscout nebo aplikace třetích stran.
 
-Když je ovládání z klienta už zapnuté – v [Zjednodušeném režimu](#preferences-simple-mode) vždy – je tento telefon v [zabezpečeném režimu](#client-master-control-hardened-mode): přijímá změny jen od spárovaných klientů, a proto obrazovka místo nastavení „**Přijímání dat z Nightscoutu**“ vysvětluje zabezpečený režim.
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![Ovládání z klienta](../images/setup-wizard/Wizard-ClientControl.png)
-
-„**Přijímání dat z Nightscoutu**“ otevře nastavení „**Synchronizace**“, kde má každý druh dat přijímaných z Nightscoutu vlastní přepínač:
-
-![Nastavení přijímání dat z Nightscoutu](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Stiskněte „**DALŠÍ**“ pro přechod na další obrazovku.
 
@@ -341,7 +334,7 @@ K dispozici je mnoho zdrojů – projděte seznam a vyberte ten, který použív
 
 ![Zdroj glykémie](../images/setup-wizard/Wizard-BGSource.png)
 
-Jakmile zdroj vyberete, jeho karta se rozbalí a zobrazí dvě tlačítka: „**Nastavení**“ pro úpravu příjmu dat a „**Otevřít plugin**“ pro otevření vlastní obrazovky zdroje. V příkladu níže je vybraný **BYODA**. Některé zdroje v tomto kroku nemají co nastavit, takže obvykle můžete rovnou přejít na další obrazovku:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". V příkladu níže je vybraný **BYODA**. Některé zdroje v tomto kroku nemají co nastavit, takže obvykle můžete rovnou přejít na další obrazovku:
 
 ![Nastavení zdroje glykémie](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

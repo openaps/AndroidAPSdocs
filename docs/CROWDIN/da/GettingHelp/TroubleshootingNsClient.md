@@ -8,7 +8,7 @@ Hvis ingen følger dig på Nightscout, kan du sætte NSClient på pause for at s
 
 * Hvordan finder du en ustabil forbindelse?
 
-Åbn NSClient-skærmen (**Konfiguration** > **Kommunikation** > **NSClientV3** > **Åbn plugin**), og hold øje med **Status** og loggen. Når websockets er aktiveret, bør status blive ved med at være »connected« (forbundet), næsten uden beskeder om genforbindelse i loggen. Hvis du ser mange genforbindelser, er der et problem.
+Åbn NSClient-skærmen (**Konfiguration** > **Kommunikation** > **NSClientV3** > **Åbn plugin**), og hold øje med **Status** og loggen. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Hvis du ser mange genforbindelser, er der et problem.
 
 * Genstart
 
@@ -34,11 +34,17 @@ En løsning på forbindelsesproblemer i Azure er at sætte HTTP protocol til 2.0
 
     {admonition} Fjernstyring kræver websockets
     :class: important
-    Websockets er **påkrævet** for fjernstyring fra **AAPSClient**, på begge telefoner. Hvis websocket-forbindelsen bliver ved med at falde ud, virker fjernstyring ikke. Datasynkronisering virker stadig, men langsommere. Din Nightscout-host skal understøtte websockets.
+    Websockets er **påkrævet** for fjernstyring fra **AAPSClient**, på begge telefoner. The main phone uses one only while **Allow client control** is on. Hvis websocket-forbindelsen bliver ved med at falde ud, virker fjernstyring ikke. Datasynkronisering virker stadig, men langsommere. Din Nightscout-host skal understøtte websockets.
 
 * Ingen BS-værdier fra Nightscout
 
-Hvis **AAPS** forbinder korrekt til Nightscout, men BS vises som N/A: åbn **Synkronisering** i [NSClientV3-indstillingerne](#Preferences-nsclient), og slå **Modtag CGM-data fra NS** til. Denne mulighed er skjult, mens klientstyring er slået til ([hærdet tilstand](#client-master-control-hardened-mode)); kontroller i så fald, at **NSClient BS** er valgt i **Konfiguration** → **BS-kilde**.
+If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Full sync loads nothing, or only food
+
+**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
 
 * Hvis du stadig får en fejl ...
 

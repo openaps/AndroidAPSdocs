@@ -6,7 +6,7 @@
 
 Nightscout הוא שרת הדיווח והניטור של **AAPS**: **AAPS** מעלה אליו את הנתונים שלכם, ואתם או המטפלים שלכם צופים בהם באתר Nightscout או באפליקציות מעקב. האתר שומר את הנתונים הרפואיים, הפרופילים והטיפולים שלכם, ולכן כדאי לחשוב על אבטחת אתר ה-Nightscout שלכם.
 
-ב-**AAPS** 4, שליטה מרחוק לא עוברת דרך אתר Nightscout. כאשר השליטה ממכשיר לקוח מופעלת ([מצב מוקשח](#client-master-control-hardened-mode)), טיפולים או יעדים שמוזנים ישירות ב-Nightscout **לא מוחלים** על ידי **AAPS**. במקום זאת, פקודות מרחוק מגיעות מ-**AAPSClient** מצומד - ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control).
+ב-**AAPS** 4, שליטה מרחוק לא עוברת דרך אתר Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). במקום זאת, פקודות מרחוק מגיעות מ-**AAPSClient** מצומד - ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control).
 
 יש לנקוט זהירות מרבית אם Nightscout משמש כמקור ערכי הסוכר של AAPS.
 
@@ -20,25 +20,12 @@ Nightscout הוא שרת הדיווח והניטור של **AAPS**: **AAPS** מ�
 
 ### AAPS settings
 
-קבלת נתונים מ-Nightscout (שינויי פרופיל, טיפולים, ...) היא אופציונלית וכבויה כברירת מחדל. המתגים שמתוארים למטה מוסתרים כאשר השליטה ממכשיר לקוח מופעלת (מצב מוקשח) וב[מצב פשוט](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* ניתן להגיע להגדרות **סנכרון** של התוסף NSClientV3 באחת משתי הדרכים: 1) **הגדרות** (סמל גלגל השיניים במסך הראשי) -> **NSClientV3** -> **סנכרון**, או 2) **הגדרות תצורה** (תפריט ☰) -> **תקשורת** -> "**הגדרות**" תחת NSClientV3.
-* יש להפעיל את "העלאת נתונים ל־Nightscout".
-* "העלאת נתוני סוכר ל־Nightscout" נמצא בהגדרות של מקור ערכי הסוכר שלכם (**הגדרות תצורה ← מקור ערכי הסוכר ← הגדרות**). יש להפעיל אותו, אלא אם Nightscout הוא מקור ערכי הסוכר של AAPS: במקרה כזה **אין** להפעיל אותו.
-* אין להפעיל את "קבלת נתוני CGM מ־Nightscout" אלא אם Nightscout הוא מקור ערכי הסוכר שלכם.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### אין לסנכרן מ־Nightscout
-
-השארת כל האפשרויות "קבלת … מ-Nightscout" כבויות מבטיחה ש-AAPS לא ישתמש באף שינוי שמגיע מ-Nightscout:
-
-![העלאה ל־Nightscout בלבד](../images/preferences/settings_nsclient_sync.png)
-
-#### קבלת שינויים מ־Nightscout
-
-הפעלת האפשרויות האלה מאפשרת לשנות הגדרות של AAPS דרך Nightscout, למשל שינויים בפרופילים והחלפת פרופיל, יעדים זמניים והוספת פחמימות, ש-AAPS יביא בחשבון. הן מוצגות רק כאשר השליטה ממכשיר לקוח והמצב הפשוט כבויים.  
-שימו לב שטיפולי אינסולין ישמשו רק לחישובים, כמו "לא לתת בולוס, רק לרשום".
-
-![אפשרויות הקבלה מ-Nightscout מופעלות](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### הגדרות אבטחה נוספות
 

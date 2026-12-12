@@ -14,7 +14,7 @@ __AAPS__ nabízí několik funkcí pro vzdálený dohled nad dětmi s diabetem 1
 
 ## Nástroje a aplikace pro vzdálené monitorování
 
-- [Nightscout](https://nightscout.github.io/) ve webovém prohlížeči (hlavně zobrazení dat).
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md) je zjednodušená verze __AAPS__, která umí sledovat hlavní __AAPS__ a po **spárování** posílat vzdálené příkazy: sacharidy, __Dočasné cíle__, __Přepnutí profilu__ a dokonce i bolusy (viz [Ovládání master ↔ klient](#client-master-control)). Jsou 3 aplikace: [AAPSClient, AAPSClient2 a AAPSClient3 ke stažení](https://github.com/nightscout/AndroidAPS/releases/), takže pečovatel může z jednoho telefonu sledovat až tři různé osoby (např. dvě děti s diabetem 1. typu, každé s vlastním účtem Nightscout a vlastním hlavním __AAPS__).
 - Dexcom follow, pokud používáte originální aplikaci Dexcom (pouze hodnoty glykémie).
 - [xDrip](../CompatibleCgms/xDrip.md) v režimu sledování (hlavně hodnoty glykémie a **alarmy**).
@@ -25,7 +25,7 @@ __AAPS__ nabízí několik funkcí pro vzdálený dohled nad dětmi s diabetem 1
 
 Chytré hodinky mohou být velmi užitečným pomocníkem při používání __AAPS__ u dětí s diabetem 1. typu. Je několik možností:
 
-- Možnost 1 – Pokud je __AAPSClient__ nainstalovaný na telefonu pečovatele, můžete na kompatibilní chytré hodinky spojené s telefonem pečovatele nainstalovat [aplikaci AAPSClient pro WearOS](https://github.com/nightscout/AndroidAPS/releases/). Zobrazí aktuální __glykémii__, stav smyčky a historii bolusů a umožní zadat sacharidy a měnit __Dočasné cíle__ a __Profil__. Pokud je klient **spárovaný** s hlavním zařízením, mohou hodinky spustit i **bolus**: příkaz se předá přes klienta hlavnímu zařízení, které ho potvrdí a vydá (viz [Ovládání master ↔ klient](#client-master-control)).
+- Možnost 1 – Pokud je __AAPSClient__ nainstalovaný na telefonu pečovatele, můžete na kompatibilní chytré hodinky spojené s telefonem pečovatele nainstalovat [aplikaci AAPSClient pro WearOS](https://github.com/nightscout/AndroidAPS/releases/). This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - Možnost 2 – [Aplikaci AAPS pro WearOS](../WearOS/WearOsSmartwatch.md) můžete také sestavit a nainstalovat na kompatibilní chytré hodinky, které jsou spojené s telefonem dítěte, ale nosí je pečovatel. To zahrnuje všechny výše uvedené funkce a navíc možnost vydat bolus inzulínu přímo, aniž byste museli dítěti brát telefon.
 - Možnost 3 – Jen zobrazení: hodinky, které **AAPS** přímo nepodporuje (Xiaomi, Amazfit nebo hodinky s Wear OS zobrazující komplikaci), mohou zobrazovat glykémii, IOB, COB a stav smyčky přes doprovodnou aplikaci, jako je WatchDrip+ nebo GlucoDataHandler, kterou zásobuje daty plugin **Externí aplikace** v telefonu s **AAPS** nebo **AAPSClient**, ke kterému jsou hodinky připojené. Viz [Externí aplikace](#watches-external-companion-apps).
 

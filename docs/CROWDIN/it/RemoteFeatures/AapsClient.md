@@ -75,11 +75,11 @@ Al primo avvio **AAPSClient** mostra la stessa **Configurazione guidata** che co
 
 1. **Benvenuto**, **accordo di licenza**, **autorizzazioni** e **password master**: identici all'app principale, vedi [Configurazione guidata di AAPS](../SettingUpAaps/SetupWizard.md).
 2. Il client **non** chiede le **unità di misura** né i **limiti bassi e alti**: li prende dal telefono principale appena è connesso a Nightscout. Puoi vederli più tardi in **Impostazioni**, dove una piccola **icona del telefono** indica che sono [sincronizzati con il telefono principale](#client-master-config-prefs). Puoi modificarli solo quando il master è raggiungibile.
-3. **Configura dal master**: sul master apri **Gestisci → Client autorizzati**, aggiungi questo telefono con un **codice QR** e qui tocca **Scansiona il codice QR**. Una sola scansione configura Nightscout con un token proprio di questo telefono e, se il codice prevede l'accoppiamento, accoppia anche il telefono. Il telefono prende anche come nome di istanza il nome con cui è stato aggiunto sul master (le lettere con gli accenti diventano lettere semplici, "Miloš" diventa "Milos"). **Dopo la scansione la configurazione è finita**: la procedura guidata si chiude, perché i passaggi successivi mostrerebbero soltanto quello che ha già fatto il codice. Se non hai un codice QR, salta questo passaggio. (Non su un computer: non ha una fotocamera, vedi [Come ottenere l'app](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Una sola scansione configura Nightscout con un token proprio di questo telefono e, se il codice prevede l'accoppiamento, accoppia anche il telefono. Il telefono prende anche come nome di istanza il nome con cui è stato aggiunto sul master (le lettere con gli accenti diventano lettere semplici, "Miloš" diventa "Milos"). **Dopo la scansione la configurazione è finita**: la procedura guidata si chiude, perché i passaggi successivi mostrerebbero soltanto quello che ha già fatto il codice. Se non hai un codice QR, salta questo passaggio. (Non su un computer: non ha una fotocamera, vedi [Come ottenere l'app](#aapsclient-platforms).)
 
    ![Il passaggio Configura dal master con il pulsante Scansiona il codice QR](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Comunicazione**: l'elenco dei plugin offre solo quello che serve a chi segue (NSClientV3, xDrip+, Smartwatch, App companion esterne, Garmin). Se non hai scansionato un codice QR, attiva **NSClientV3** e inserisci lo **stesso URL di Nightscout** del telefono principale e un token di accesso, con i **websocket** attivi, esattamente come descritto in [Sincronizzazione](#RemoteControl_aapsclient). I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni.
+4. **Comunicazione**: l'elenco dei plugin offre solo quello che serve a chi segue (NSClientV3, xDrip+, Smartwatch, App companion esterne, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Passaggio Comunicazione sul client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Al primo avvio **AAPSClient** mostra la stessa **Configurazione guidata** che co
 
 ## Accoppiamento con il master
 
-Sul **master** apri **Gestisci → Client autorizzati** e aggiungi un client. Ci sono due modi per accoppiare:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Ci sono due modi per accoppiare:
 
 - **Con un codice QR** (il più veloce, se il telefono ha una fotocamera): scansiona il codice nel passaggio "**Configura dal master**" della procedura guidata oppure da **Gestisci → Accoppia con master → Scansiona il codice QR**, e conferma con "**Usa**". Configura anche Nightscout.
 - **Con il PIN**: sul **client** apri il passaggio della procedura guidata indicato sopra (oppure **Gestisci → Accoppia con master**), digita il PIN monouso mostrato sul master e premi "**Accoppia**". Il client mostra poi di chi sta per fidarsi: conferma con "**Accoppia**":
 
 ![Conferma sul client prima di completare l'accoppiamento](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Se parti dalla procedura guidata, un accoppiamento riuscito termina la configurazione e apre la schermata principale. Sul master il client compare come **Attivo** nell'elenco [Client autorizzati](#client_master_master_setup). Da quel momento **Gestisci → Accoppia con master** mostra "*Già accoppiato*", il ruolo del telefono e se la modalità protetta è attiva:
+Se parti dalla procedura guidata, un accoppiamento riuscito termina la configurazione e apre la schermata principale. Sul master il client compare come **Attivo** nell'elenco [Client autorizzati](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Gestisci → Accoppia con master su un client accoppiato: Già accoppiato, Ruolo: Caregiver, Modalità protetta attiva](../images/v4/ClientMaster/pair_with_master_client.png) La procedura completa di accoppiamento, i dettagli sulla sicurezza e la risoluzione dei problemi sono in [Controllo Master ↔ Client](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) La procedura completa di accoppiamento, i dettagli sulla sicurezza e la risoluzione dei problemi sono in [Controllo Master ↔ Client](#client_master_client_setup).
 
 Dopo l'accoppiamento il client riceve dal master un token Nightscout proprio (se il master ha un token amministratore), con i soli diritti che servono a un client, e smette di usare il token che potresti aver inserito. **AAPSClient** non scrive mai trattamenti o glicemia su Nightscout da solo: tutto quello che fa viene inviato al master, che lo scrive. Vedi [Il token Nightscout del client](#client-master-control-own-token).
 

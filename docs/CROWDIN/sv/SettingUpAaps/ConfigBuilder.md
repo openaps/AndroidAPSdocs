@@ -41,7 +41,7 @@ Samma ikon visas också **inne i inställningarna**, bredvid de enskilda instäl
 
 ![Inställningar för ett plugin – mobilikonen markerar de synkroniserade inställningarna](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Poster **utan** ikonen ställs in **på varje enhet för sig**. Det viktigaste exemplet är själva anslutningen **NSClientV3 (Kommunikation)** – **Nightscout-URL**, **åtkomsttoken** och **websockets** ställs in på varje telefon för sig, så de visar **inte** mobilikonen.
+Poster **utan** ikonen ställs in **på varje enhet för sig**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

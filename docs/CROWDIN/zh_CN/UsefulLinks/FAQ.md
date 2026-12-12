@@ -397,7 +397,7 @@ NSClient 状态会显示没有发送数据的原因：
 
 #### 我在 Nightscout 网站上输入的治疗没有被执行
 
-这是[强化模式](#client-master-control-hardened-mode)。当客户端控制开启时（在简单模式下始终如此），**AAPS** 只接受已配对客户端的更改，不接受来自 Nightscout 网站或其他应用的更改。请改为在已配对的 **AAPSClient** 上输入。
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 请改为在已配对的 **AAPSClient** 上输入。
 
 ### 警报和警告
 

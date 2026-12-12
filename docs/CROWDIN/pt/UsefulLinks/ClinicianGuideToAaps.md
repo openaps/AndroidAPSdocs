@@ -1,4 +1,6 @@
-# Para médicos – Introdução geral e guia do AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Esta página é uma introdução geral para médicos. Foi revista pela última vez em junho de 2026. O AAPS está em desenvolvimento contínuo; por isso, para a informação mais exata e atualizada, consulte sempre a [documentação principal do AAPS](../index.md).
@@ -20,7 +22,7 @@ Para começar a usar o AAPS, devem ser dados os seguintes passos:
 
 Sem um sistema de loop fechado, a pessoa com diabetes recolhe os dados da bomba e do CGM, decide o que fazer e age.
 
-Com a administração automática de insulina, o sistema faz o mesmo: recolhe os dados da bomba, do CGM e de qualquer outro sítio onde haja informação registada (como o Nightscout), usa esta informação para fazer os cálculos e decidir quanto mais ou menos insulina é necessária (acima ou abaixo da taxa basal programada) e usa taxas basais temporárias para fazer os ajustes necessários, de forma a manter a glicose no intervalo alvo ou a trazê-la de volta para esse intervalo.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Se o dispositivo onde o AAPS está a funcionar avariar ou ficar fora do alcance da bomba, quando terminar a última basal temporária a bomba volta a funcionar como uma bomba normal, com as taxas basais programadas.
 
@@ -35,7 +37,7 @@ O dispositivo Android tem de:
 
 Depois de o dispositivo recolher estes dados, o algoritmo é executado e toma as decisões com base nas definições (FSI, IHC, DAI, alvo, etc.). Se for necessário, envia então comandos à bomba para alterar o débito de administração de insulina.
 
-Recolhe também qualquer informação sobre bólus, ingestão de hidratos de carbono e ajustes de alvos temporários, a partir da bomba ou do Nightscout, para a usar no cálculo dos débitos de administração de insulina.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Como sabe o que fazer?
 

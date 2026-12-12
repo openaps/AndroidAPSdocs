@@ -148,9 +148,8 @@ Dopo ogni selezione serve una conferma.
 Devi capire perché ricevi glicemie duplicate:
 
 * Il bridge Dexcom è attivo sul tuo sito Nightscout? Disattiva il bridge: vai nel pannello di amministrazione della tua istanza Nightscout, modifica la variabile "enable" e togli la parte "bridge". (Per Heroku [trovi i dettagli qui](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Più sorgenti caricano la tua glicemia su Nightscout? Se usi l'app BYODA, attiva il caricamento in **AAPS** ma non attivarlo in xDrip, se lo usi.
+* Più sorgenti caricano la tua glicemia su Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Hai dei follower che possono ricevere la tua glicemia ma poi la caricano di nuovo sul tuo sito Nightscout?
-* Ultima risorsa: nelle [impostazioni di NSClient](#Preferences-nsclient), seleziona le impostazioni di Sincronizzazione e disattiva l'opzione "Ricevi dati CGM da NS".
 
 Per eliminare subito l'avviso e far tornare a correggere il loop, cancella le letture duplicate dalla schermata della Sorgente Glicemia: tocca la scorciatoia nella barra in basso. La lettura duplicata è evidenziata in rosso. Premi a lungo una lettura per iniziare la selezione, spunta i duplicati e tocca l'icona del cestino in alto a destra.
 

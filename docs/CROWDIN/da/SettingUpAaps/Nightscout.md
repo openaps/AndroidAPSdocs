@@ -6,7 +6,7 @@
 
 Nightscout er rapporterings- og overvågningsserveren for **AAPS**: **AAPS** uploader dine data til den, og du eller dine omsorgspersoner ser dem på Nightscout-hjemmesiden eller i følger-apps. Den indeholder dine medicinske data, profiler og behandlinger, så det er en god idé at tænke over, hvordan du beskytter din Nightscout-hjemmeside.
 
-I **AAPS** 4 går fjernstyring ikke gennem Nightscout-hjemmesiden. Mens klientstyring er slået til ([hærdet tilstand](#client-master-control-hardened-mode)), bliver behandlinger eller mål, der indtastes direkte i Nightscout, **ikke udført** af **AAPS**. Fjernkommandoer kommer i stedet fra en parret **AAPSClient** - se [Styring mellem hovedenhed ↔ klient](#client-master-control).
+I **AAPS** 4 går fjernstyring ikke gennem Nightscout-hjemmesiden. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Fjernkommandoer kommer i stedet fra en parret **AAPSClient** - se [Styring mellem hovedenhed ↔ klient](#client-master-control).
 
 Vær meget forsigtig, hvis du bruger Nightscout som BS-kilde i AAPS.
 
@@ -20,25 +20,12 @@ Nightscout `API_SECRET` er hovedadgangskoden til din side: del den ikke offentli
 
 ### AAPS-indstillinger
 
-At modtage data fra Nightscout (profilændringer, behandlinger, ...) er valgfrit og slået fra som standard. Kontakterne, der er beskrevet nedenfor, er skjult, mens klientstyring er slået til (hærdet tilstand), og i [simpel tilstand](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Du åbner indstillingerne for **Synkronisering** i NSClientV3-pluginet enten via 1) **Indstillinger** (tandhjulsikonet på hovedskærmen) -> **NSClientV3** -> **Synkronisering**, eller 2) **Konfiguration** (menuen ☰) -> **Kommunikation** -> »**Indstillinger**« under NSClientV3.
-* Aktiver »Upload data til NS«.
-* »Upload BS-data til NS« findes i indstillingerne for din BS-kilde (**Konfiguration → BS-kilde → Indstillinger**). Aktiver den, medmindre din BS-kilde i AAPS er Nightscout: i så fald må du **ikke** aktivere den.
-* Aktiver ikke »Modtag CGM-data fra NS«, medmindre Nightscout er din BS-kilde.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Synkroniser ikke fra Nightscout
-
-Når alle mulighederne »Modtag … fra NS« er deaktiveret, er du sikker på, at AAPS ikke bruger nogen ændringer fra Nightscout:
-
-![Kun upload til Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Accepter ændringer fra Nightscout
-
-Når du aktiverer disse muligheder, kan du ændre indstillinger i AAPS gennem Nightscout, f.eks. ændre og skifte profiler, indstille midlertidige mål og tilføje kulhydrater, som AAPS så tager med i beregningen. De vises kun, når klientstyring og simpel tilstand er slået fra.  
-Bemærk, at insulinbehandlinger kun bruges til beregninger ligesom »Giv ikke bolus, registrer kun«.
-
-![Nightscout-muligheder for modtagelse er aktiveret](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Flere sikkerhedsindstillinger
 
