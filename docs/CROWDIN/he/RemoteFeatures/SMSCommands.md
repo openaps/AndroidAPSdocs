@@ -4,7 +4,7 @@
 :depth: 2
 ```
 
-את רוב השינויים מרחוק (יעדים זמניים, פחמימות, החלפות פרופיל, ואחרי צימוד של מכשיר הלקוח גם בולוסים) אפשר לבצע עם [האפליקציה **AAPSClient**](../RemoteFeatures/RemoteMonitoring.md) בטלפון Android עם חיבור לאינטרנט, ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control) (גרסת iPhone של **AAPSClient** נמצאת בפיתוח, ראו [AAPSClient](AapsClient.md)). פקודות SMS נשארות חלופה שעובדת בלי אינטרנט, והן האפשרות היחידה לשליטה מרחוק אם משתמשים ב-iPhone כטלפון עוקב ועדיין אין **AAPSClient**.
+Once the client is paired, most remote adjustments (temp targets, carbs, profile switches and boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). פקודות SMS נשארות חלופה שעובדת בלי אינטרנט, והן האפשרות היחידה לשליטה מרחוק אם משתמשים ב-iPhone כטלפון עוקב ועדיין אין **AAPSClient**.
 
 **פקודות SMS שימושיות מאוד:**
 1. לשליטה מרחוק בשגרה
@@ -170,7 +170,7 @@ Android יכולה לחסום את ההרשאה **SMS** לאפליקציות ש�
 
 כדי למנוע היפוגליקמיה, כדאי להתחיל בזהירות ולתת בולוס עם **פחות אינסולין** ממה שנדרש לפי יחס הפחמימות שלכם, כי החישוב לא לוקח בחשבון את רמת הסוכר הנוכחית או את המגמה שלה.
 
-**הסדר שבו שולחים את הפקודות האלה חשוב**. אם מזינים כמות גדולה של פחמימות בכל דרך שהיא, ו-SMB מופעל, **AAPS** עלול להגיב מיד ולתת בולוס חלקי של אינסולין. לכן, אם מנסים לשלוח בולוס אינסולין _אחרי_ הזנת הפחמימות, ייתכן עיכוב מתסכל והודעה "bolus in progress" (בולוס בביצוע), ואז יש לבדוק מה כבר ניתן כ-SMB. או, אם לא שמים לב ש-SMB ניתן, והבולוס ששולחים אחר כך גם מצליח, ייתכן שבסך הכול יינתן יותר מדי אינסולין לארוחה. לכן, כשנותנים בולוס לארוחה מרחוק, תמיד יש לשלוח את בולוס האינסולין _לפני_ הזנת הפחמימות. אם רוצים, אפשר לשלב **AAPSClient** עם פקודות SMS: פחמימות שמזינים ב-**AAPSClient** מצומד לא צריכות קוד אימות, ולכן זה מהיר יותר מפקודות SMS. פחמימות או טיפולים אחרים שמזינים באתר Nightscout **לא** מוחלים כשהשליטה ממכשיר לקוח מופעלת; אז **AAPS** נמצא ב[מצב מוקשח](#client-master-control-hardened-mode).
+**הסדר שבו שולחים את הפקודות האלה חשוב**. אם מזינים כמות גדולה של פחמימות בכל דרך שהיא, ו-SMB מופעל, **AAPS** עלול להגיב מיד ולתת בולוס חלקי של אינסולין. לכן, אם מנסים לשלוח בולוס אינסולין _אחרי_ הזנת הפחמימות, ייתכן עיכוב מתסכל והודעה "bolus in progress" (בולוס בביצוע), ואז יש לבדוק מה כבר ניתן כ-SMB. או, אם לא שמים לב ש-SMB ניתן, והבולוס ששולחים אחר כך גם מצליח, ייתכן שבסך הכול יינתן יותר מדי אינסולין לארוחה. לכן, כשנותנים בולוס לארוחה מרחוק, תמיד יש לשלוח את בולוס האינסולין _לפני_ הזנת הפחמימות. אם רוצים, אפשר לשלב **AAPSClient** עם פקודות SMS: פחמימות שמזינים ב-**AAPSClient** מצומד לא צריכות קוד אימות, ולכן זה מהיר יותר מפקודות SMS. Carbs or other treatments entered on the Nightscout website are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 (SMSCommands-commands)=
 ## Commands
