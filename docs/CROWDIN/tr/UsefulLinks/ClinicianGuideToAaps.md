@@ -1,4 +1,6 @@
-# Klinisyenler İçin – AAPS'e Genel Giriş ve Kılavuz
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Bu sayfa, klinisyenler için genel bir giriş niteliğindedir. En son Haziran 2026'da gözden geçirilmiştir. AAPS sürekli gelişir; bu yüzden en doğru ve güncel ayrıntılar için her zaman [ana AAPS dokümantasyonuna](../index.md) bakın.
@@ -20,7 +22,7 @@ AAPS'i kullanmaya başlamak için şu adımlar izlenmelidir:
 
 Kapalı döngü sistemi olmadan, diyabetli bir kişi pompasından ve CGM'sinden veri toplar, ne yapacağına karar verir ve harekete geçer.
 
-Otomatik insülin iletiminde sistem aynı şeyi yapar: pompadan, CGM'den ve bilgilerin kaydedildiği diğer yerlerden (örneğin Nightscout) verileri toplar. Bu bilgilerle hesaplama yapar ve ne kadar daha fazla veya daha az insüline ihtiyaç olduğuna karar verir (temel bazal oranın üstünde veya altında). KŞ'yi hedef aralıkta tutmak veya zamanla hedef aralığa getirmek için gerekli ayarlamaları geçici bazal oranlarla yapar.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 AAPS'i çalıştıran cihaz bozulursa veya pompanın menzilinden çıkarsa, son geçici bazal oran bittiğinde pompa, önceden programlanmış bazal oranlarla çalışan standart bir pompaya geri döner.
 
@@ -35,7 +37,7 @@ Android cihazın şunları yapması gerekir:
 
 Cihaz bu verileri topladıktan sonra algoritma çalışır ve ayarlara (İDF, karbonhidrat oranı, İES, hedef vb.) göre karar verir. Gerekirse, insülin iletim oranını değiştirmek için pompaya komutlar verir.
 
-Ayrıca, insülin iletim oranlarının hesaplanmasında kullanmak üzere pompadan veya Nightscout'tan boluslar, karbonhidrat tüketimi ve geçici hedef ayarlamaları hakkında her türlü bilgiyi toplayacaktır.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Ne yapacağını nasıl biliyor?
 
