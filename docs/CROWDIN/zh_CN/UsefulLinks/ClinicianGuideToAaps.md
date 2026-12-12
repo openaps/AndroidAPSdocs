@@ -1,4 +1,6 @@
-# 致临床医生——AAPS的一般介绍和使用指南
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 本页面是写给临床医生的概括性介绍。本页面最后一次审阅是在 2026 年 6 月。 AAPS 一直在持续开发，所以要了解最准确、最新的细节，请始终参考 [AAPS 主文档](../index.md)。
@@ -20,7 +22,7 @@
 
 在没有闭环系统的情况下，糖尿病患者需要从泵和CGM收集数据，决定该怎么做，并采取行动。
 
-通过自动胰岛素输送，系统执行相同的操作：它从泵、CGM以及记录信息的任何地方（如Nightscout）收集数据，使用这些信息进行计算，并决定需要多少胰岛素（高于或低于基础速率），并使用临时基础速率进行必要的调整，以保持或将血糖水平带入目标范围内。
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 如果运行 AAPS 的设备损坏或离开泵的通讯范围，在最近一次临时基础率结束后，泵会回到普通泵的状态，按预先设定的基础率运行。
 
@@ -35,7 +37,7 @@ Android设备需要：
 
 当设备收集到这些数据后，算法会运行并根据设置（ISF、碳水化合物比例、DIA、目标等）做出决策。如果需要，它会向泵发出命令以修改胰岛素输送速率。
 
-它还会从泵或Nightscout收集有关大剂量、碳水化合物摄入和临时目标调整的任何信息，以用于计算胰岛素输送速率。
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## 该系统如何确定执行何种操作？
 
