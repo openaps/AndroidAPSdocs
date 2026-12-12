@@ -329,13 +329,7 @@ Como são uma configuração central do seu sistema de loop, os seus **Perfis** 
 
 ### Editar perfis pelo Nightscout
 
-Se ativado, as mudanças de **Perfil** feitas diretamente no Nightscout podem ser recebidas no **AAPS**. A configuração se chama "**Receber armazenamento de perfis do NS**" e faz parte das opções de **Aceitação de dados do Nightscout** (aceitar dados do Nightscout vem desativado por padrão, veja a [etapa Controle do cliente do Assistente de configuração do AAPS](../SettingUpAaps/SetupWizard.md)); você pode encontrá-la rapidamente com a **barra de pesquisa** na tela principal. Enquanto o controle do cliente está ligado, a configuração fica oculta e o **AAPS** não aceita mudanças de perfil vindas do Nightscout ([modo reforçado](#client-master-control-hardened-mode)); edite o perfil em um cliente pareado, ou carregue-o uma vez com **Sincronização completa**.
-
-Isso pode ser útil antes de fazer grandes mudanças em um **Perfil** mais extenso. Eles podem ser inseridos com mais facilidade pela interface web, _por exemplo_ para copiar dados manualmente de uma planilha.
-
-Para isso, porém, é importante clonar todo o **registro do banco de dados**, que contém vários perfis, no editor do Nightscout (seta azul na captura de tela abaixo). Os novos registros do banco de dados recebem então a data atual. Depois de salvar, o **Perfil** alterado/novo pode ser ativado no **AAPS** com uma [troca de perfil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) normal.
-
-![Clonar registros de banco de dados](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Comparar dois perfis
