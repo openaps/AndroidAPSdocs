@@ -148,9 +148,8 @@ Cal una confirmació després de cada selecció.
 Heu de trobar per què rebeu glucèmies duplicades:
 
 * Teniu activat el pont de Dexcom (Dexcom bridge) al vostre lloc Nightscout? Desactiveu el pont al tauler d'administració de la vostra instància de Nightscout: editeu la variable "enable" i traieu-ne la part "bridge". (Per a Heroku, [trobareu els detalls aquí](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Hi ha diverses fonts que envien la vostra glucèmia a Nightscout? Si feu servir l'aplicació BYODA, activeu l'enviament a **AAPS**, però no l'activeu a xDrip, si el feu servir.
+* Hi ha diverses fonts que envien la vostra glucèmia a Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Teniu seguidors que reben la vostra glucèmia però que també la tornen a enviar al vostre lloc Nightscout?
-* Últim recurs: a la [configuració de NSClient](#Preferences-nsclient), obriu la configuració de sincronització i desactiveu l'opció «Rebre dades de CGM de NS».
 
 Per treure l'avís immediatament i que el llaç torni a corregir, elimineu les entrades duplicades a la pantalla de l'origen de glucèmia: toqueu la drecera de la barra inferior. La lectura duplicada es ressalta en vermell. Manteniu premuda una lectura per començar a seleccionar, marqueu els duplicats i toqueu la icona de la paperera a dalt a la dreta.
 
