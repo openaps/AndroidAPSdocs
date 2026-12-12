@@ -108,7 +108,7 @@
 
 **Predictions** (previsões) = previsões da **BG** (glicose) no futuro, com base em vários cálculos. Mais informações → [Wiki - «linhas de previsão»](#aaps-screens-prediction-lines).
 
-**Profile** (perfil) = as definições básicas de tratamento do utilizador (taxa basal, **DIA** (DAI), **IC** (IHC), **ISF** (FSI), alvo de **BG** (glicose)). O **AAPS** só usa perfis criados no **AAPS** (**Gerir** → **Perfil**), mas os **Profiles** (perfis) do **Nightscout** podem ser copiados (sincronizados) para o **AAPS**. Mais informações → [Wiki - «O seu perfil AAPS»](../SettingUpAaps/YourAapsProfile.md).
+**Profile** (perfil) = as definições básicas de tratamento do utilizador (taxa basal, **DIA** (DAI), **IC** (IHC), **ISF** (FSI), alvo de **BG** (glicose)). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Mais informações → [Wiki - «O seu perfil AAPS»](../SettingUpAaps/YourAapsProfile.md).
 
 **Profile switch** (Troca de Perfil) = troca (temporária) do **Profile** (perfil) do utilizador para outro **Profile** guardado no **AAPS**.
 
