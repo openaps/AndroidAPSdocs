@@ -329,13 +329,7 @@ Dina **Profiler** är en grundinställning i ditt loopsystem. De är mycket kän
 
 ### Redigera profiler från Nightscout
 
-Om det är aktiverat kan ändringar i **Profil** som görs direkt i Nightscout tas emot i **AAPS**. Inställningen heter "**Ta emot profiler från NS**" och hör till alternativen under **Godkännande av Nightscout-data** (att ta emot data från Nightscout är avstängt som standard, se [steget Klientkontroll i installationsguiden](../SettingUpAaps/SetupWizard.md)). Du hittar den snabbt med **sökfältet** på huvudskärmen. Medan klientstyrning är på är inställningen dold och **AAPS** tar inte emot några profiländringar från Nightscout ([härdat läge](#client-master-control-hardened-mode)). Redigera i stället profilen på en parkopplad klient, eller ladda den en gång med **Full synkronisering**.
-
-Det kan vara bra när du ska göra stora ändringar i en mer omfattande **Profil**. De kan lättare matas in via webbgränssnittet, _t.ex._ för att kopiera data för hand från ett kalkylblad.
-
-För att göra det är det dock viktigt att klona hela **databasposten**, som består av flera profiler, i Nightscouts redigerare (blå pil på skärmbilden nedan). De nya databasposterna får då dagens datum. När du har sparat kan den ändrade/nya **Profilen** aktiveras i **AAPS** med ett vanligt [Profilbyte](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Klona databasposter](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Jämför två profiler
