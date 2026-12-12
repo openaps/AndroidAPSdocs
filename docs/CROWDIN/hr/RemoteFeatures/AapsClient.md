@@ -75,11 +75,11 @@ Pri prvom pokretanju **AAPSClient** pokreće isti **Čarobnjak za postavljanje**
 
 1. **Dobrodošli**, **licencni ugovor**, **dopuštenja** i **glavna lozinka** – isto kao u glavnoj aplikaciji, pogledajte [Čarobnjak za postavljanje AAPS-a](../SettingUpAaps/SetupWizard.md).
 2. Klijent **ne** traži **jedinice** ni **donju/gornju granicu**: preuzima ih s glavnog telefona čim se spoji na Nightscout. Kasnije ih možete vidjeti u **Postavkama**, gdje mala **ikona telefona** pokazuje da su [sinkronizirane s glavnim telefonom](#client-master-config-prefs). Mogu se uređivati samo dok je glavni uređaj dostupan.
-3. **Postavljanje s glavnog uređaja** – na glavnom uređaju otvorite **Upravljanje → Ovlašteni klijenti**, dodajte ovaj telefon s **QR kodom** i ovdje dodirnite **Skeniraj QR kod**. Jedno skeniranje postavlja Nightscout s vlastitim tokenom ovog telefona i, ako kod služi za uparivanje, ujedno uparuje telefon. Telefon kao naziv svoje instance preuzima i ime s kojim je dodan na glavnom uređaju (slova s dijakritičkim znakovima postaju obična slova, „Miloš“ postaje „Milos“). **Nakon skeniranja postavljanje je završeno**: čarobnjak se zatvara, jer bi sljedeći koraci samo prikazali ono što je kod već napravio. Bez QR koda preskočite ovaj korak. (Ne na računalu: ono nema kameru, pogledajte [Preuzimanje aplikacije](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Jedno skeniranje postavlja Nightscout s vlastitim tokenom ovog telefona i, ako kod služi za uparivanje, ujedno uparuje telefon. Telefon kao naziv svoje instance preuzima i ime s kojim je dodan na glavnom uređaju (slova s dijakritičkim znakovima postaju obična slova, „Miloš“ postaje „Milos“). **Nakon skeniranja postavljanje je završeno**: čarobnjak se zatvara, jer bi sljedeći koraci samo prikazali ono što je kod već napravio. Bez QR koda preskočite ovaj korak. (Ne na računalu: ono nema kameru, pogledajte [Preuzimanje aplikacije](#aapsclient-platforms).)
 
    ![Korak Postavljanje s glavnog uređaja s gumbom Skeniraj QR kod](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Komunikacija** – popis dodataka nudi samo ono što treba pratitelju (NSClientV3, xDrip+, Wear, Vanjske prateće aplikacije, Garmin). Ako niste skenirali QR kod, omogućite **NSClientV3** i unesite **isti Nightscout URL** kao na glavnom telefonu te pristupni token, s omogućenim **websocketima** – točno kako je opisano u odjeljku [Sinkronizacija](#RemoteControl_aapsclient). Websocketi su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona.
+4. **Komunikacija** – popis dodataka nudi samo ono što treba pratitelju (NSClientV3, xDrip+, Wear, Vanjske prateće aplikacije, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Korak Komunikacija na klijentu](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Pri prvom pokretanju **AAPSClient** pokreće isti **Čarobnjak za postavljanje**
 
 ## Uparivanje s glavnim uređajem
 
-Na **glavnom uređaju** otvorite **Upravljanje → Ovlašteni klijenti** i dodajte klijenta. Postoje dva načina uparivanja:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Postoje dva načina uparivanja:
 
 - **S QR kodom** (najbrže, ako telefon ima kameru): skenirajte kod u koraku čarobnjaka „**Postavljanje s glavnog uređaja**“ ili putem **Upravljanje → Upari s glavnim uređajem → Skeniraj QR kod** i potvrdite s „**Koristi**“. Time se postavlja i Nightscout.
 - **S PIN-om**: na **klijentu** otvorite gore opisani korak čarobnjaka (ili **Upravljanje → Upari s glavnim uređajem**), upišite jednokratni PIN prikazan na glavnom uređaju i pritisnite „**Upari**“. Klijent zatim pokazuje kojem će uređaju vjerovati – potvrdite s „**Upari**“:
 
 ![Potvrda na klijentu prije završetka uparivanja](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Ako uparivanje uspije iz čarobnjaka, postavljanje se završava i otvara se početni zaslon. Na glavnom uređaju klijent se prikazuje kao **Aktivan** na popisu [Ovlašteni klijenti](#client_master_master_setup). Nakon toga **Upravljanje → Upari s glavnim uređajem** prikazuje „*Već upareno*“, ulogu telefona i je li uključen zaštićeni način rada:
+Ako uparivanje uspije iz čarobnjaka, postavljanje se završava i otvara se početni zaslon. Na glavnom uređaju klijent se prikazuje kao **Aktivan** na popisu [Ovlašteni klijenti](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Upravljanje → Upari s glavnim uređajem na uparenom klijentu: Već upareno, Uloga: Njegovatelj, zaštićeni način rada uključen](../images/v4/ClientMaster/pair_with_master_client.png) Cijeli postupak uparivanja, sigurnosni detalji i rješavanje problema nalaze se na stranici [Upravljanje glavni uređaj ↔ klijent](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Cijeli postupak uparivanja, sigurnosni detalji i rješavanje problema nalaze se na stranici [Upravljanje glavni uređaj ↔ klijent](#client_master_client_setup).
 
 Nakon uparivanja klijent od glavnog uređaja dobiva vlastiti Nightscout token (ako glavni uređaj ima administratorski token), samo s pravima koja klijentu trebaju, i prestaje koristiti token koji ste možda unijeli. **AAPSClient** nikada sam ne zapisuje tretmane ni GUK u Nightscout: sve što radi šalje se glavnom uređaju, koji to zapisuje. Pogledajte [Vlastiti Nightscout token klijenta](#client-master-control-own-token).
 
