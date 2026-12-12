@@ -148,9 +148,8 @@ Po każdym wyborze trzeba potwierdzić.
 Musisz sprawdzić, skąd biorą się zduplikowane BG:
 
 * Czy w Twojej stronie Nightscout jest włączony Dexcom bridge? Wyłącz bridge: przejdź do panelu administracyjnego Twojej instancji Nightscout, edytuj zmienną "enable" i usuń z niej część "bridge". (Dla Heroku [szczegóły znajdziesz tutaj](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Czy kilka źródeł wysyła Twoje BG do Nightscout? Jeśli używasz aplikacji BYODA, włącz wysyłanie w **AAPS**, ale nie włączaj go w xDrip, jeśli go używasz.
+* Czy kilka źródeł wysyła Twoje BG do Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Czy masz obserwujących, którzy odbierają Twoje BG, ale też wysyłają je ponownie do Twojej strony Nightscout?
-* Ostatnia możliwość: w [ustawieniach NSClient](#Preferences-nsclient) wybierz ustawienia synchronizacji i wyłącz opcję "Odbieraj dane CGM z NS".
 
 Aby od razu usunąć ostrzeżenie i znowu włączyć korekty pętli, usuń zduplikowane wpisy na ekranie źródła BG: dotknij skrótu na dolnym pasku. Zduplikowany odczyt jest zaznaczony na czerwono. Przytrzymaj odczyt, aby zacząć zaznaczanie, zaznacz duplikaty i dotknij ikony kosza w prawym górnym rogu.
 
