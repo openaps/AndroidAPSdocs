@@ -862,7 +862,7 @@
 
 ### מניעת תקלות פוד עם שגיאה 49
 
-תקלה זו קשורה למצב פוד שאינו מתאים לפקודה, או לשגיאה במהלך פקודת מתן אינסולין. מומלץ להגדיר את הסנכרון עם Nightscout ל*העלאה בלבד*: יש להשאיר כבויות את כל האפשרויות "Receive ... from NS" בהגדרות הסנכרון של לקוח Nightscout (ראו [Nightscout](../SettingUpAaps/Nightscout.md)), כדי למנוע תקלות אפשריות.
+תקלה זו קשורה למצב פוד שאינו מתאים לפקודה, או לשגיאה במהלך פקודת מתן אינסולין. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### התראות על משאבה לא זמינה
 
