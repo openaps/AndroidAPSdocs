@@ -1,4 +1,6 @@
-# Для врачей – общее введение и руководство по AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Эта страница – общее введение для врачей. Последний раз она проверялась в июне 2026 года. AAPS постоянно развивается, поэтому самые точные и актуальные сведения всегда смотрите в [основной документации AAPS](../index.md).
@@ -20,7 +22,7 @@
 
 Без системы замкнутого цикла человек с диабетом собирает данные своей помпы и мониторинга ГК, решает, что делать, и принимает меры.
 
-С помощью автоматизированной подачи инсулина система делает то же самое: собирает данные с помпы и мониторинга, передает их куда-либо (например, на Nightscout), использует эту информацию для расчетов и принятия решений о необходимом количестве инсулина, повышении или снижении базальной скорости использует временные изменения базы для внесения необходимых корректировок, чтобы в конечном итоге привести ГК в целевой диапазон.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Если устройство с AAPS сломается или окажется вне зоны связи с помпой, то после окончания последнего временного базала помпа снова работает как обычная помпа с заранее запрограммированной базальной скоростью.
 
@@ -35,7 +37,7 @@
 
 Когда устройство собрало эти данные, алгоритм принимает решения на основе внесенных в программу параметров (ISF, CR, DIA, целевых значений ГК и т. д.). При необходимости он выдает команды помпе для изменения скорости доставки инсулина.
 
-Она также соберет информацию о болюсах, потреблении углеводов и временных целевых корректировках от помпы или от Nightscout, чтобы использовать их в расчетах.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Откуда он знает, что делать?
 
