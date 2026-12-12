@@ -75,11 +75,11 @@ iPhone 版本和其他版本一樣，會與主控端配對。與電腦版本不�
 
 1. **歡迎**、**授權合約**、**權限**和**主控端密碼**——與主要 App 相同，請參閱 [AAPS 設定嚮導](../SettingUpAaps/SetupWizard.md)。
 2. 用戶端**不會**詢問**單位**或**低／高標記**：連線至 Nightscout 後，便會從主要手機取得這些設定。之後可在**設定**中查看，旁邊的小型**手機圖示**表示這些設定已[與主要手機同步](#client-master-config-prefs)。只有在主控端可連線時，才能編輯這些設定。
-3. **從主控端設定**——在主控端開啟**管理 → 已授權的用戶端**，使用**QR Code**新增這支手機，然後在此處點選**掃描 QR Code**。掃描一次即可使用這支手機專屬的權杖設定 Nightscout，並透過配對碼配對手機。手機也會將它在主控端新增時使用的名稱設為執行個體名稱（帶重音符號的字母會轉成一般字母，例如「Miloš」會變成「Milos」）。**掃描後即完成設定**：嚮導會關閉，因為接下來的步驟只會顯示掃描配對碼所完成的設定。如果沒有 QR Code，請略過此步驟。（電腦不行，因為沒有相機；請參閱 [取得 app](#aapsclient-platforms)。）
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. 掃描一次即可使用這支手機專屬的權杖設定 Nightscout，並透過配對碼配對手機。手機也會將它在主控端新增時使用的名稱設為執行個體名稱（帶重音符號的字母會轉成一般字母，例如「Miloš」會變成「Milos」）。**掃描後即完成設定**：嚮導會關閉，因為接下來的步驟只會顯示掃描配對碼所完成的設定。如果沒有 QR Code，請略過此步驟。（電腦不行，因為沒有相機；請參閱 [取得 app](#aapsclient-platforms)。）
 
    ![「從主控端設定」步驟中的「掃描 QR Code」按鈕](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **通訊**——外掛清單只會顯示追蹤者需要的項目（NSClientV3、xDrip+、Wear、外部伴隨 App、Garmin）。如果您沒有掃描 QR Code，請啟用 **NSClientV3**，並輸入與主要手機相同的 **Nightscout 網址**和存取權杖，並啟用 **WebSocket**，設定方式詳見[同步](#RemoteControl_aapsclient)。從**AAPSClient**進行遠端控制時，兩支手機都**必須**使用 WebSocket。
+4. **通訊**——外掛清單只會顯示追蹤者需要的項目（NSClientV3、xDrip+、Wear、外部伴隨 App、Garmin）。 If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![用戶端的通訊步驟](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ iPhone 版本和其他版本一樣，會與主控端配對。與電腦版本不�
 
 ## 與主控端配對
 
-在**主控端**開啟**管理 → 已授權的用戶端**，然後新增用戶端。有兩種配對方式：
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. 有兩種配對方式：
 
 - **使用 QR Code**（最快的方式，前提是手機有相機）：掃描嚮導步驟「**從主裝置設定**」中的 QR Code，或前往 **管理 → 與主裝置配對 → 掃描 QR Code**，再按下「**使用**」確認。這也會一併設定 Nightscout。
 - **使用 PIN 碼**：在**用戶端**開啟上述嚮導步驟（或前往 **管理 → 與主裝置配對**），輸入主裝置上顯示的一次性 PIN 碼，然後按下「**配對**」。接著，用戶端會顯示即將信任的裝置，請按下「**配對**」確認：
 
 ![完成配對前，請在用戶端確認](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-透過嚮導成功配對後，設定即告完成，並會開啟首頁。在主裝置的[已授權用戶端](#client_master_master_setup)清單中，該用戶端會顯示為**啟動**。配對後，前往**管理 → 與主裝置配對**會顯示「*已配對*」、手機的角色，以及強化模式是否已啟用：
+透過嚮導成功配對後，設定即告完成，並會開啟首頁。在主裝置的[已授權用戶端](#client_master_master_setup)清單中，該用戶端會顯示為**啟動**。 Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![已配對的用戶端中「管理 → 與主裝置配對」畫面：已配對，角色：照護者，強化模式已啟用](../images/v4/ClientMaster/pair_with_master_client.png) 完整的配對流程、安全性詳細資訊及疑難排解，請參閱[主裝置 ↔ 用戶端控制](#client_master_client_setup)。
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) 完整的配對流程、安全性詳細資訊及疑難排解，請參閱[主裝置 ↔ 用戶端控制](#client_master_client_setup)。
 
 配對後，主裝置會提供用戶端專屬的 Nightscout 權杖（如果主裝置有管理員權杖），且權限僅限用戶端所需。用戶端也會停止使用您可能曾輸入的權杖。 **AAPSClient** 不會自行將治療或血糖寫入 Nightscout：用戶端執行的所有操作都會傳送至主裝置，再由主裝置寫入。請參閱[用戶端專屬的 Nightscout 權杖](#client-master-control-own-token)。
 
