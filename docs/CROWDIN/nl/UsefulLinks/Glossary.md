@@ -108,7 +108,7 @@
 
 **Voorspellingen** (Predictions) = voorspellingen van de **BG** in de toekomst, op basis van verschillende berekeningen. Meer info → [Wiki - 'voorspellingslijnen'](#aaps-screens-prediction-lines).
 
-**Profiel** (Profile) = de basisinstellingen voor de behandeling van de gebruiker (basaalstand, **DIA**, **IC**, **ISF**, **BG**-streefwaarde). **AAPS** gebruikt alleen profielen die in **AAPS** gemaakt zijn (**Beheren** → **Profiel**), maar **Profielen** uit **Nightscout** kunnen naar **AAPS** gekopieerd (gesynchroniseerd) worden. Meer info → [Wiki - 'Je AAPS-profiel'](../SettingUpAaps/YourAapsProfile.md).
+**Profiel** (Profile) = de basisinstellingen voor de behandeling van de gebruiker (basaalstand, **DIA**, **IC**, **ISF**, **BG**-streefwaarde). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Meer info → [Wiki - 'Je AAPS-profiel'](../SettingUpAaps/YourAapsProfile.md).
 
 **Profiel wissel** (Profile switch) = (tijdelijke) wissel van het **Profiel** van de gebruiker naar een ander **Profiel** dat in **AAPS** opgeslagen is.
 
