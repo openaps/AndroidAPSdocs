@@ -1,4 +1,6 @@
-# За лекари – общо въведение и ръководство за AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Тази страница е общо въведение за лекари. Последно е прегледана през юни 2026 г. AAPS се развива постоянно, затова за най-точната и актуална информация винаги вижте [основната документация на AAPS](../index.md).
@@ -20,7 +22,7 @@
 
 Без система със затворен кръг човекът с диабет събира данни от помпата и от CGM, решава какво да направи и предприема действие.
 
-При автоматизираното подаване на инсулин системата прави същото: събира данни от помпата, от CGM и от всяко друго място, където се записва информация (например Nightscout). С тази информация тя прави изчисленията и решава колко повече или по-малко инсулин е нужен (над или под основната базална доза). След това използва временни базални дози, за да направи нужните корекции, така че КЗ да остане в целевия диапазон или постепенно да се върне в него.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Ако устройството с AAPS се повреди или излезе извън обхвата на помпата, след като приключи последният временен базал, помпата отново работи като обикновена помпа с предварително програмираните базални дози.
 
@@ -35,7 +37,7 @@
 
 Когато устройството събере тези данни, алгоритъмът се изпълнява и взема решенията въз основа на настройките (ISF, коефициент за въглехидрати, DIA, цел и др.). Ако е нужно, след това той изпраща команди към помпата, за да промени скоростта на подаване на инсулин.
 
-Той също така събира от помпата или от Nightscout всяка информация за болусите, приетите въглехидрати и временните цели и я използва при изчисляването на скоростта на подаване на инсулин.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Как системата знае какво да направи?
 
