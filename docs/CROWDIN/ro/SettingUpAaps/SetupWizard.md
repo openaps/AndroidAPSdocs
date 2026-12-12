@@ -243,8 +243,6 @@ Press "**Nightscout URL**" and enter your personal Nightscout server address (th
 
 Press "**Nightscout access token**" and enter the access token for your Nightscout server. Fără acest jeton, accesul nu va funcționa. Dacă nu îl aveți încă, consultați documentația pentru configurarea serverului de raportare.
 
-Lăsați „**Utilizați websockets**” activat, pentru comunicarea în timp real cu Nightscout. Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane.
-
 Celelalte secțiuni pot rămâne deocamdată la valorile implicite. They are described here so you know where to find them later:
 
 **Alarm options** — Nightscout alarms, announcements and stale-data thresholds. Leave the switches off for now; we only open them so you are aware of the options.
@@ -263,18 +261,13 @@ Reveniți la lista de module și apăsați „**URMĂTOR**” pentru a trece la 
 
 From **AAPS** version 4, client devices running **AAPSClient** can be **paired** with this phone (the **master**) and control it with signed commands sent over Nightscout. This is the new recommended way to control **AAPS** remotely — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for the full explanation and setup.
 
-There is nothing you have to configure on this screen now; you can pair clients at any time later from **Manage → Authorized clients**. There you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+There is nothing you have to configure on this screen now; you can pair clients at any time later from **Manage → Authorized clients**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - "**Authorized clients**" — manage the paired client devices allowed to control this master.
-- „**Acceptarea datelor Nightscout**” — acceptarea tratamentelor și a datelor introduse direct în Nightscout (metoda veche, mai puțin sigură) este acum dezactivată implicit. Only open these settings if you still need it, _e.g._ to enter data through Nightscout or third-party apps.
 
-When client control is already on — always in [Simple Mode](#preferences-simple-mode) — this phone is in [hardened mode](#client-master-control-hardened-mode): it takes changes only from paired clients, so the screen explains hardened mode instead of offering the "**Nightscout data acceptance**" settings.
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![Control client](../images/setup-wizard/Wizard-ClientControl.png)
-
-"**Nightscout data acceptance**" opens the "**Synchronization**" settings, where each kind of data received from Nightscout has its own switch:
-
-![Setările pentru acceptarea datelor Nightscout](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 
@@ -341,7 +334,7 @@ Many sources are available — scroll through the list and select the one you us
 
 ![Sursă valoare glicemie](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows two buttons: "**Settings**" to adjust how the data is received, and "**Open plugin**" to open the source's own screen. În exemplul de mai jos este selectat **BYODA**. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". În exemplul de mai jos este selectat **BYODA**. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
 
 ![BG Source settings](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
