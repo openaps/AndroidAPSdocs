@@ -41,7 +41,7 @@ Ta sama ikona pojawia się też **w ustawieniach**, obok poszczególnych synchro
 
 ![Ustawienia wtyczki – ikona telefonu oznacza synchronizowane ustawienia](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Elementy **bez** ikony konfiguruje się **osobno na każdym urządzeniu**. Najważniejszym przykładem jest samo połączenie **NSClientV3 (Komunikacja)** — **Adres URL strony Nightscout**, **token dostępu** i **websockets** ustawia się osobno na każdym telefonie, więc **nie** mają one ikony telefonu.
+Elementy **bez** ikony konfiguruje się **osobno na każdym urządzeniu**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 
