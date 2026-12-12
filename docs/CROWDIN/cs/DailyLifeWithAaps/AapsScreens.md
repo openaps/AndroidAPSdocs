@@ -148,9 +148,8 @@ Po každém výběru je potřeba potvrzení.
 Musíte zjistit, proč dostáváte duplicitní hodnoty glykémie:
 
 * Máte na svém webu Nightscout zapnutý Dexcom bridge? Vypněte bridge v administraci své instance Nightscout: upravte proměnnou "enable" a odstraňte z ní část "bridge". (Pro Heroku [najdete podrobnosti zde](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Nahrává vaši glykémii do Nightscoutu více zdrojů? Pokud používáte aplikaci BYODA, povolte nahrávání v **AAPS**, ale nepovolujte ho v xDripu, pokud ho používáte.
+* Nahrává vaši glykémii do Nightscoutu více zdrojů? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Máte sledující, kteří vaši glykémii přijímají, ale zároveň ji znovu nahrávají do vašeho Nightscoutu?
-* Poslední možnost: v [nastavení NSClient](#Preferences-nsclient) vyberte nastavení Synchronizace a vypněte volbu „Přijímat data CGM z NS“.
 
 Chcete-li varování hned odstranit a znovu umožnit smyčce provádět korekce, smažte duplicitní záznamy na obrazovce zdroje glykémie: klepněte na zkratku ve spodní liště. Duplicitní hodnota je zvýrazněna červeně. Dlouhým stiskem hodnoty začnete výběr, označte duplicity a klepněte na ikonu koše vpravo nahoře.
 
