@@ -173,7 +173,7 @@ Du kan bruke knappen **Dupliser** på linje **2** for å lage en kopi av et **Pr
 
 ![Helseportal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Denne fanen viser alle merknader og helseportal-oppføringer som er registrert i **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Kjøremodus
