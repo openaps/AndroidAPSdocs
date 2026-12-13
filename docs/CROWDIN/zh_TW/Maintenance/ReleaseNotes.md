@@ -58,33 +58,33 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 
 (version402)=
 
-## Version 4.0.2
+## 4.0.2 版
 
-Release date: XX-12-2026
+發布日期：XX-12-2026
 
-4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+4.0.2 版變更了主要手機使用 Nightscout 的方式。更新前，請先閱讀[主要手機只會上傳至 Nightscout](#v4changes-nightscout-upload-only)。
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+主要手機不再從 Nightscout 網站或其他應用程式取得已輸入的治療項目、臨時目標、設定檔變更或運作模式變更。若要透過另一支手機進行變更，請使用已配對的 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)，並在主要手機上啟用 **允許用戶端控制**。
 ```
 
-**Changed**
+**變更內容**
 
-- Nightscout @MilosKozak:
-  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
-  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
-  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
-  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
-  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
-  - A notification explains the change once after the update, on the main phone and on AAPSClient
-- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+- Nightscout @MilosKozak：
+  - 主手機一律會上傳所有資料，包括血糖。已移除上傳、接收 Nightscout 資料及 WebSocket 的設定（[偏好設定](#Preferences-nsclient-synchronization)）
+  - 主要手機只會從 Nightscout 取得血糖（當 Nightscout 是血糖來源時）、食物清單，以及完整同步的資料。原先稱為強化模式的設定現在一律啟用（[主控端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)）
+  - **允許用戶端控制**預設為關閉，簡易模式中也一樣。此設定位於**管理 → 已授權的用戶端**和 NSClient 設定中。已配對用戶端的主要手機會保持此設定為開啟
+  - 主手機只會在用戶端控制已開啟，或 Nightscout 是血糖來源時，保持 WebSocket 連線；否則每 5 分鐘檢查一次 Nightscout
+  - 完整同步只會取得由 AAPS 主端寫入的資料。在 `AAPS/extra` 中放入 `full_sync_all` 檔案，就能讓一次完整同步取得所有資料（[NSClient 完整同步疑難排解](#troubleshooting-nsclient-full-sync-nothing)）
+  - 更新後，主手機和 AAPSClient 各會顯示一次通知，說明這項變更。
+- [情境](../DailyLifeWithAaps/Scenes.md)：執行情境的個人設定檔百分比以 5 為級距調整 @MilosKozak
 
 **貢獻者**
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+完整變更記錄：<https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
