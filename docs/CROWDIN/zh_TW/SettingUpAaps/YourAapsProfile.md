@@ -329,7 +329,7 @@
 
 ### 從 Nightscout 編輯個人設定
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+從 **AAPS** 4.0.2 起，**AAPS** 不會採用在 Nightscout 設定檔編輯器中所做的**設定檔**變更（請參閱[主機從 Nightscout 取得的資料](#client-master-control-hardened-mode)）。請在 **AAPS** 或配對的 **AAPSClient** 中編輯**設定檔**。
 
 (your-aaps-profile-compare-profiles)=
 ### 比較兩個設定檔
