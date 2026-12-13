@@ -6,7 +6,7 @@
 
 Nightscout 是 **AAPS** 的報告與監控伺服器：**AAPS** 會將您的資料上傳至 Nightscout，而您或照護者可以透過 Nightscout 網站或追蹤者應用程式查看資料。 Nightscout 會儲存您的醫療資料、設定檔和治療紀錄，因此建議您留意 Nightscout 網站的安全性。
 
-在 **AAPS** 4 中，遠端控制不會透過 Nightscout 網站進行。 Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 遠端指令會改由已配對的 **AAPSClient** 傳送；請參閱 [主端 ↔ 客戶端控制](#client-master-control)。
+在 **AAPS** 4 中，遠端控制不會透過 Nightscout 網站進行。直接在 Nightscout 中輸入的治療項目或目標，**不會套用**至 **AAPS**（請參閱[主控端從 Nightscout 取得的資料](#client-master-control-hardened-mode)）。遠端指令會改由已配對的 **AAPSClient** 傳送；請參閱 [主端 ↔ 客戶端控制](#client-master-control)。
 
 如果使用 Nightscout 作為 AAPS 的血糖資料來源，請務必格外謹慎。
 
@@ -20,12 +20,12 @@ Nightscout 的 `API_SECRET` 是你網站的主要密碼：切勿公開分享他�
 
 ### AAPS 設置
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+從 **AAPS** 4.0.2 起，**AAPS** 要傳送至 Nightscout 或從中取得哪些資料都沒有相關設定：
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** 會將所有資料上傳至 Nightscout，包括血糖。如果 Nightscout 是您的血糖來源，就不會再次上傳血糖。
+* **AAPS** 只會從 Nightscout 取得血糖（當 Nightscout 是您的血糖來源時）、食物清單，以及**完整同步**的資料（僅限由**AAPS** 主機寫入的資料）。在 Nightscout 中輸入的設定檔變更、治療資料和臨時目標都不會使用。
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+詳細資訊請參閱[主機從 Nightscout 取得的資料](#client-master-control-hardened-mode)。
 
 ### 進一步的安全設置
 
