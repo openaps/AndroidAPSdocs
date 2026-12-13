@@ -381,9 +381,9 @@ NSClient 外掛（在組態選單中顯示為 **NSClientV3**）會與 Nightscout
 (Preferences-nsclient-synchronization)=
 ### 同步選項
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+從 **AAPS** 4.0.2 起，不再有同步設定。 **AAPS** 會將所有資料上傳至 Nightscout，並且只會從中取得血糖（當 Nightscout 是您的血糖來源時）、食物清單，以及**完整同步**的資料。請參閱[主端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)。
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+WebSocket 會讓 Nightscout 連線保持開啟，因此資料和指令都能立即送達。 **AAPSClient** 一律會使用 WebSocket。主手機只有在**允許用戶端控制**已開啟，或 Nightscout 是其血糖來源時，才會使用 WebSocket；否則每 5 分鐘檢查一次 Nightscout。
 
 ### 警報選項
 
@@ -392,14 +392,14 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - 警報選項允許你選擇透過應用程式使用哪些 Nightscout 警報。 **AAPS** 將在觸發Nightscout警報時發出警告。
 - 要使警報發出聲音，你需要在[Nightscout 變數](https://nightscout.github.io/nightscout/setup_variables/#alarms)中設置緊急高、高、低和緊急低的警報值。
 - 只有在連線至 Nightscout 時才能使用這些功能，且這些功能是提供給家長／照護者使用的。
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- 在主手機上，只有在**允許用戶端控制**已開啟，或 Nightscout 是血糖來源時，這些功能才會運作，因為只有在這種情況下，手機才會保持 WebSocket 連線開啟。
 - 如果您的手機上有 **CGM** 資料來源（例如 xDrip 或 BYODA），請使用那些應用程式的警示，而不要使用 Nightscout 警示。
 - NS 公告會將 Nightscout 的[公告](https://nightscout.github.io/nightscout/discover/#announcement)轉傳至 **AAPS** 通知。
 - 當在一定時間內未從 Nightscout 收到資料時，你可以更改過時資料和緊急過時資料警報的門檻值。
 
 ### 遠端控制
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. 預設為關閉，在簡易模式中也一樣。相同的開關位於**管理 → 已授權的用戶端**頁面頂端，可在該處管理配對的用戶端。開啟時，手機會保持與 Nightscout 的 WebSocket 連線開啟，因此會多耗一些電量。 **AAPSClient** 上不會顯示這個開關。請參閱專屬的[用戶端／主機控制](../RemoteFeatures/ClientMasterControl.md)頁面。
 
 ### 連線設定
 
