@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# 臨床人員：AAPS 簡介與使用指南
 
 ```{note}
 本頁為臨床醫療人員提供概要介紹。本頁最後審閱日期為 2026 年 6 月。 AAPS 持續更新，因此如需最準確且最新的資訊，請一律參閱 [AAPS 主要說明文件](../index.md)。
@@ -22,7 +22,7 @@
 
 在沒有閉環系統的情況下，糖尿病患者需要從幫浦和 CGM 獲取資料，決定應該採取的措施，並執行這些措施。
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+在自動胰島素輸送中，系統也會執行相同的工作：從幫浦、CGM 和使用者輸入的內容收集資料，利用這些資訊進行計算，判斷需要增加或減少多少胰島素（高於或低於基礎率），並透過臨時基礎率進行必要調整，以維持血糖在目標範圍內，或最終讓血糖回到目標範圍內。
 
 如果執行 AAPS 的裝置故障，或超出幫浦的訊號範圍，最新的臨時基礎率結束後，幫浦就會恢復為標準幫浦，並依照預先設定的基礎率運作。
 
@@ -37,7 +37,7 @@ Android 設備需要：
 
 當設備收集到這些資料後，演算法將根據設定（ISF、碳水比例、DIA、目標等）進行決策。如果需要，他會向幫浦發出指令以修改胰島素輸送速率。
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+系統也會從幫浦和使用者輸入的內容（在 AAPS 中，或在配對的追隨者手機上），收集注射、碳水化合物攝取量和臨時目標調整的相關資訊，並用於計算胰島素輸送速率。
 
 ## 系統如何知道該做什麼？
 
