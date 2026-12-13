@@ -25,8 +25,8 @@
 
 - 開啟 **[組態設定工具](../SettingUpAaps/ConfigBuilder.md) → 通訊 → NSClientV3**。
 - 輸入你的 **Nightscout 網址**和**存取權杖**（NSClientV3 使用存取權杖，*而非*舊版 API 密鑰；請參閱[建立權杖](https://nightscout.github.io/nightscout/security/#create-a-token)）。你的 Nightscout 網站必須支援 **API v3**（Nightscout 15 或更新版本）。
-- 要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。 From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- 要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。從 **AAPS** 4.0.2 起，不再提供這些設定，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
+- **NSClient (v1)** 寫入 Nightscout 的資料不會納入**完整同步**，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
 ```
 
 這只會影響應用程式與 Nightscout 的通訊方式，不會變更 Nightscout 上的資料。
@@ -110,7 +110,7 @@
 
 升級時，**AAPS** 會保留 v3 個人設定檔切換中已儲存的胰島素和 DIA。如果系統找到較舊的紀錄，其中已知胰島素種類，但沒有 DIA，便會為這些紀錄套用預設 DIA，並顯示一次訊息，例如：*較舊的紀錄未提供胰島素作用時間，因此 Lyumjev 使用了 9.0 小時。請檢查胰島素設定 — 已轉移的紀錄之後不會再更新。*看到這則訊息時，請檢查您的胰島素設定。
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+**AAPS** 3.x 匯出的[設定](#ExportImportSettings-import-from-aaps-3)匯入時，不會匯入該備份中的胰島素。匯入後，請確認 **管理 → 胰島素設定** 中標示為 **啟用** 的胰島素。
 
 ```{admonition} What you need to do
 :class: important
@@ -127,37 +127,37 @@ When you [import settings](#ExportImportSettings-import-from-aaps-3) exported fr
 在 **AAPS** v4 中，Client 和主手機只需**配對**一次，之後每個指令都會經過簽章。主手機會檢查並確認每個指令，Client 現在也可以注射胰島素。
 
 - 每個 Client 都有一個**[角色](#client-master-control-roles)**，用來限制它可以執行的操作。
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- 直接在 Nightscout 網站或其他應用程式中輸入的治療紀錄和變更將不再套用，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
 - 每個 Client 都會取得一組**[專屬的 Nightscout 權杖](#client-master-control-own-token)**，且僅具備所需的權限。
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). 主手機使用管理員權杖時，會顯示 QR Code；掃描一次即可設定並配對 Client。如果您過去會在 Nightscout 網站輸入治療資料，請改用已配對的 Client 輸入。
+在主手機上，請開啟 **允許用戶端控制**（預設為關閉）。將每台 **AAPSClient** 與主手機配對：請參閱[主端 ↔ 用戶端控制](#client-master-control)。主手機使用管理員權杖時，會顯示 QR Code；掃描一次即可設定並配對 Client。如果您過去會在 Nightscout 網站輸入治療資料，請改用已配對的 Client 輸入。
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## 主手機只會上傳資料至 Nightscout
 
-*From **AAPS** 4.0.2.*
+*從 **AAPS** 4.0.2 起。*
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+在 **AAPS** 4.0.1 及更早版本中，你可以在 NSClient 設定中選擇 **AAPS** 要上傳至 Nightscout 的內容，以及要從 Nightscout 取得的內容。用戶端控制開啟時，主手機會處於*強化模式*，不會從 Nightscout 接收任何變更。
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+從 **AAPS** 4.0.2 起，主手機只有以下這種運作方式：
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- 主手機會將所有資料**上傳**至 Nightscout，包括血糖。「**上傳資料至 NS**」、「**上傳血糖資料至 NS**」（位於血糖來源設定中）、所有「**從 NS 接收 ...**」設定，以及「**使用 WebSocket**」設定都已移除。
+- 它只會從 Nightscout 取得血糖（當 **NSClient 血糖**是其血糖來源時）、食物清單，以及**完整同步**的資料。在 Nightscout 網站或其他應用程式中所做的治療紀錄、臨時目標、個人設定檔變更、執行模式變更和刪除，都不會套用。
+- **允許用戶端控制**預設為**關閉**，簡易模式中也是如此。此設定位於**管理 → 已授權的用戶端**，以及 NSClient 設定中的**遠端控制**下。已配對用戶端的主手機會讓此設定保持開啟。
+- 只有在**允許用戶端控制**已開啟，或 Nightscout 是其血糖來源時，主手機才會保持 WebSocket 連線。否則，它每 5 分鐘檢查一次 Nightscout，而且不會顯示 Nightscout 的警報和公告。
+- **完整同步**只會取得由 **AAPS** 主端寫入 Nightscout 的資料。其他應用程式的資料，以及透過舊版 Nightscout API v1 寫入的資料（例如由 **NSClient (v1)** 或 Nightscout 個人設定檔編輯器寫入的資料），都不會納入。若要一次取得所有資料，請在開始**完整同步**前，先將名為 `full_sync_all` 的空白檔案放入 `AAPS/extra`。請參閱[主端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)。
+- **AAPSClient** 和之前一樣，會從 Nightscout 取得所有資料。
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+更新後，**AAPS** 和 **AAPSClient** 會各顯示一次通知，說明這項變更。新安裝不會顯示此通知。
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+如果你過去會在 Nightscout 網站或其他應用程式中輸入治療紀錄、臨時目標或個人設定檔變更，請改用已配對的 **AAPSClient**：在主手機上開啟 **允許用戶端控制**，並配對用戶端，請參閱[主端 ↔ 用戶端控制](#client-master-control)。
 ```
 
 ---
