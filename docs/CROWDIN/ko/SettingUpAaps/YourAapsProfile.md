@@ -329,13 +329,7 @@ IOB가 음수가 되는 이유와 해야 할 조치는 다음과 같습니다:
 
 ### Nightscout에서 프로파일 편집하기
 
-활성화되어 있으면, Nightscout에서 직접 바꾼 **프로파일**을 **AAPS**에서 받을 수 있습니다. 이 설정의 이름은 "**NS에서 프로파일 저장소 받기**"이며 **Nightscout 데이터 수신** 옵션의 일부입니다(Nightscout에서 데이터를 받는 것은 기본적으로 꺼져 있습니다. [설정 마법사의 클라이언트 제어 단계](../SettingUpAaps/SetupWizard.md)를 보십시오). 메인 화면의 **검색 창**으로 빠르게 찾을 수 있습니다. 클라이언트 제어가 켜져 있는 동안에는 이 설정이 숨겨지고 **AAPS**는 Nightscout에서 프로파일 변경을 받지 않습니다([강화 모드](#client-master-control-hardened-mode)). 대신 페어링된 클라이언트에서 프로파일을 편집하거나, **전체 동기화**로 한 번 불러오십시오.
-
-이것은 큰 **프로파일**을 크게 바꾸려고 할 때 도움이 될 수 있습니다. 웹 인터페이스에서는 프로파일을 더 쉽게 입력할 수 있습니다. _예를 들어_ 스프레드시트의 데이터를 직접 복사할 수 있습니다.
-
-그러려면 Nightscout 편집기에서 여러 프로파일로 이루어진 **데이터베이스 레코드** 전체를 복사하는 것이 중요합니다(아래 스크린샷의 파란 화살표). 그러면 새 데이터베이스 레코드에는 현재 날짜가 붙습니다. 저장한 후, 바뀐/새 **프로파일**은 **AAPS**에서 일반적인 [프로파일 전환](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)으로 활성화할 수 있습니다.
-
-![데이터베이스 레코드 복사](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### 두 프로파일 비교하기

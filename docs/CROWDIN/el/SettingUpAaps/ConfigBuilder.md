@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![Οι ρυθμίσεις ενός πρόσθετου — το εικονίδιο κινητού δείχνει τις επιλογές που συγχρονίζονται](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Τα στοιχεία **χωρίς** το εικονίδιο ορίζονται **ξεχωριστά σε κάθε συσκευή**. Το πιο σημαντικό παράδειγμα είναι η ίδια η σύνδεση **NSClientV3 (Επικοινωνία)** — η **Διεύθυνση Nightscout**, το **διακριτικό πρόσβασης (access token)** και τα **websockets** ορίζονται χωριστά σε κάθε τηλέφωνο. Γι' αυτό **δεν** έχουν το εικονίδιο κινητού.
+Τα στοιχεία **χωρίς** το εικονίδιο ορίζονται **ξεχωριστά σε κάθε συσκευή**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

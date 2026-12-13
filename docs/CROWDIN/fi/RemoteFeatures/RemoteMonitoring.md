@@ -14,7 +14,7 @@ __AAPS__ tarjoaa useita toimintoja tyypin 1 diabetesta sairastavien lasten etäs
 
 ## Työkalut ja sovellukset etäseurantaan
 
-- [Nightscout](https://nightscout.github.io/) verkkoselaimessa (lähinnä tietojen näyttämiseen).
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md) on riisuttu versio __AAPS__:stä. Sillä voi seurata master-__AAPS__:ää ja, kun se on **yhdistetty pariksi**, lähettää etäkomentoja: hiilihydraatit, __tilapäiset tavoitteet__, __profiilin vaihdot__ ja jopa bolukset (katso [Master ↔ Client -ohjaus](#client-master-control)). Sovelluksia on 3: [AAPSClient, AAPSClient2 & AAPSClient3 ladattavaksi](https://github.com/nightscout/AndroidAPS/releases/), joten omainen voi seurata samalla puhelimella jopa kolmea eri henkilöä (esim. kahta tyypin 1 diabetesta sairastavaa lasta, joilla kummallakin on oma Nightscout-tili ja oma master-__AAPS__).
 - Dexcom Follow, jos käytät alkuperäistä Dexcom-sovellusta (vain verensokeriarvot).
 - [xDrip](../CompatibleCgms/xDrip.md) seuraajatilassa (follower mode) (lähinnä verensokeriarvot ja **hälytykset**).
@@ -25,7 +25,7 @@ __AAPS__ tarjoaa useita toimintoja tyypin 1 diabetesta sairastavien lasten etäs
 
 Älykello voi olla erittäin hyödyllinen apuväline, kun hoidat tyypin 1 diabetesta sairastavan lapsen diabetesta __AAPS__:llä. Vaihtoehtoja on muutama:
 
-- Vaihtoehto 1 – Jos __AAPSClient__ on asennettu omaisen puhelimeen, [AAPSClient WearOS -sovelluksen](https://github.com/nightscout/AndroidAPS/releases/) voi asentaa yhteensopivaan älykelloon, joka on yhdistetty omaisen puhelimeen. Kellossa näkyvät nykyinen __verensokeri__, loopin tila ja bolushistoria, ja sillä voi syöttää hiilihydraatteja sekä muuttaa __tilapäisiä tavoitteita__ ja __profiilia__. Jos client on **yhdistetty pariksi** masterin kanssa, kellolla voi myös aloittaa **boluksen**: komento välitetään clientin kautta masterille, joka vahvistaa ja annostelee sen (katso [Master ↔ Client -ohjaus](#client-master-control)).
+- Vaihtoehto 1 – Jos __AAPSClient__ on asennettu omaisen puhelimeen, [AAPSClient WearOS -sovelluksen](https://github.com/nightscout/AndroidAPS/releases/) voi asentaa yhteensopivaan älykelloon, joka on yhdistetty omaisen puhelimeen. This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - Vaihtoehto 2 – Myös [AAPS WearOS -sovelluksen](../WearOS/WearOsSmartwatch.md) voi rakentaa ja asentaa yhteensopivaan älykelloon, joka on yhdistetty lapsen puhelimeen mutta jota omainen pitää ranteessaan. Tähän kuuluvat kaikki yllä luetellut toiminnot sekä mahdollisuus antaa insuliinibolus suoraan ilman, että lapsen puhelinta tarvitsee ottaa lapselta pois.
 - Vaihtoehto 3 – vain näyttö: kello, jota **AAPS** ei tue suoraan (Xiaomi, Amazfit tai komplikaatiota näyttävä Wear OS -kello), voi näyttää glukoosin, IOB:n, COB:n ja loopin tilan kumppanisovelluksen, kuten WatchDrip+:n tai GlucoDataHandlerin, kautta. Tiedot sille lähettää sen **AAPS**- tai **AAPSClient**-puhelimen lisäosa **Ulkoiset kumppanisovellukset**, johon kello on yhdistetty. Katso [Ulkoiset kumppanisovellukset](#watches-external-companion-apps).
 

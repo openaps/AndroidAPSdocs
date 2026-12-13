@@ -862,7 +862,7 @@ Ogni tanto i pod si guastano per vari motivi, compresi problemi hardware del pod
 
 ### Prevenire i guasti 49 del pod
 
-Questo guasto è legato a uno stato del pod non corretto per un comando, oppure a un errore durante un comando di erogazione dell'insulina. Ti consigliamo di impostare la sincronizzazione con Nightscout su *solo caricamento*: lascia disabilitate tutte le opzioni "Ricevi ... da NS" nelle impostazioni di sincronizzazione del client Nightscout (vedi [Nightscout](../SettingUpAaps/Nightscout.md)) per evitare possibili errori.
+Questo guasto è legato a uno stato del pod non corretto per un comando, oppure a un errore durante un comando di erogazione dell'insulina. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Avvisi di micro irraggiungibile
 

@@ -173,7 +173,7 @@ HbA1c: оценка гликированного гемоглобина, рас�
 
 ![Портал терапии](../images/Maintenance/TreatmentsView5.png)
 
-На этой вкладке показаны все примечания и записи портала терапии, сохраненные в Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Режим работы

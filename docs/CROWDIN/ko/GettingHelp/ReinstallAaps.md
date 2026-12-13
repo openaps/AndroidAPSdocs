@@ -140,6 +140,8 @@
 
 **AAPS**가 Nightscout에서 데이터를 불러옵니다. 완료되면 로그에 **Full sync finished**가 표시됩니다.
 
+Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+
 ![Full sync finished가 표시된 NSClientV3 로그](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

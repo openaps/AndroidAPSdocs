@@ -173,7 +173,7 @@ AGP 下方的**血糖五角圖（CGP）**卡片會將過去 14 天的五項血�
 
 ![照護入口](../images/Maintenance/TreatmentsView5.png)
 
-此分頁會顯示所有記錄在 Nightscout 中的備註和照護入口項目。
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### 運行模式

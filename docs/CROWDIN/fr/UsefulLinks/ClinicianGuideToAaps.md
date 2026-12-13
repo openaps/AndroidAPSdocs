@@ -1,4 +1,6 @@
-# Pour les médecins – Introduction générale et guide d'AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Cette page est une introduction générale pour les médecins. Elle a été relue pour la dernière fois en juin 2026. AAPS évolue en permanence. Pour des informations exactes et à jour, consultez toujours la [documentation principale d'AAPS](../index.md).
@@ -20,7 +22,7 @@ Pour commencer à utiliser AAPS, les étapes suivantes doivent être faites :
 
 En l'absence d'un système à boucle fermée, une personne diabétique recueille les données de sa pompe et de sa MGC, décide de ce qu'il faut faire et agit.
 
-Avec l'administration automatisée d'insuline, le système fait la même chose : il recueille les données de la pompe, de la MGC et de tout autre endroit où des informations sont enregistrées (comme Nightscout). Il utilise ces informations pour faire les calculs et décider de combien d'insuline en plus ou en moins il faut (au-dessus ou en dessous du débit basal de base). Il utilise des débits de basal temporaires pour faire les ajustements nécessaires, afin de garder la glycémie dans la plage cible ou de l'y ramener.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Si l'appareil qui fait tourner AAPS tombe en panne ou est hors de portée de la pompe, une fois le dernier débit basal temporaire terminé, la pompe redevient une pompe standard avec les débits basaux préprogrammés.
 
@@ -35,7 +37,7 @@ Le périphérique Android doit :
 
 Lorsque l'appareil a collecté ces données, l'algorithme s'exécute et prend les décisions en fonction des paramètres (SI, ratio G/I, DAI, cible, etc.). Si nécessaire, il émet alors des commandes à la pompe pour modifier le débit d'insuline.
 
-Il recueille aussi toutes les informations sur les bolus, les glucides consommés et les cibles temporaires, depuis la pompe ou depuis Nightscout, et les utilise pour calculer les débits d'administration d'insuline.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Comment le système sait-il quoi faire ?
 

@@ -397,7 +397,7 @@ Pirmiausia pompos ekrane pabandykite mygtuką **Nustatyti RileyLink iš naujo** 
 
 #### Terapijos įrašai, kuriuos įvedu Nightscout svetainėje, nepritaikomi
 
-Tai [sustiprintos apsaugos režimas](#client-master-control-hardened-mode). Kol įjungtas kliento valdymas — Paprastajame režime visada — **AAPS** priima pakeitimus tik iš susietų klientų, o ne iš Nightscout svetainės ar kitų programėlių. Vietoj to įveskite juos susietoje **AAPSClient** programėlėje.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Vietoj to įveskite juos susietoje **AAPSClient** programėlėje.
 
 ### Perspėjimai ir įspėjimai
 

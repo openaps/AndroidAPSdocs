@@ -140,6 +140,8 @@
 
 Το **AAPS** φορτώνει τα δεδομένα σας από το Nightscout. Όταν τελειώσει, το αρχείο καταγραφής δείχνει **Full sync finished** (ο πλήρης συγχρονισμός ολοκληρώθηκε).
 
+Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+
 ![Αρχείο καταγραφής NSClientV3 με το Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

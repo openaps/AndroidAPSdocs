@@ -140,6 +140,8 @@ Otvorte ponuku (☰) > [**Konfigurácia**](../SettingUpAaps/ChangeAapsConfigurat
 
 **AAPS** načíta vaše dáta z Nightscoutu. Keď je hotovo, v logu sa zobrazí **Full sync finished**.
 
+Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+
 ![Log NSClientV3 s Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

@@ -22,9 +22,9 @@ Controlla che `Automatic Calibration` (7) sia disattivata. Se la casella `Automa
 
 Tocca `Extra Options`(8)
 
-    {admonition} Avvertenza di sicurezza
+    {admonition} Safety warning
     :class: warning
-    Devi disattivare "Upload treatments" in xDrip. Altrimenti i trattamenti possono risultare doppi in AAPS e dare CHO attivi (COB) e insulina attiva (IOB) sbagliati.
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 Disattiva `Upload treatments`(9) e assicurati di **NON** usare `Back-fill data` (11).
 

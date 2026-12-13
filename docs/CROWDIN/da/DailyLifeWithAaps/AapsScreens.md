@@ -148,9 +148,8 @@ Hvert valg skal bekræftes.
 Du skal finde ud af, hvorfor du får dobbelte BS-værdier:
 
 * Er Dexcom bridge slået til på dit Nightscout-site? Slå bridge fra: gå til administrationspanelet for din Nightscout-instans, rediger variablen "enable" og fjern delen "bridge" der. (For Heroku [kan du finde detaljer her](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Uploader flere kilder dit BS til Nightscout? Hvis du bruger BYODA-appen, så slå upload til i **AAPS**, men slå det ikke til i xDrip, hvis du bruger den.
+* Uploader flere kilder dit BS til Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Har du følgere, som modtager dit BS, men som også uploader det igen til dit Nightscout-site?
-* Sidste udvej: I [NSClient-indstillinger](#Preferences-nsclient) vælger du indstillingerne for Synkronisering og slår »Modtag CGM-data fra NS« fra.
 
 For at fjerne advarslen med det samme og få dit loop til at korrigere igen skal du slette de dobbelte målinger på skærmen for BS-kilden: tryk på genvejen i den nederste bjælke. Den dobbelte måling er markeret med rødt. Tryk længe på en måling for at begynde at vælge, sæt flueben ved dubletterne, og tryk på skraldespandsikonet øverst til højre.
 

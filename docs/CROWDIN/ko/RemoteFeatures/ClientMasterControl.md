@@ -1,5 +1,5 @@
-(client-master-control)=
-# 마스터 ↔ 클라이언트 제어 (서명된 원격 제어)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 **AAPS** 버전 4부터 **AAPSClient**를 실행하는 팔로워 휴대폰은 Nightscout를 통해 처치를 *알리는* 것보다 훨씬 많은 일을 할 수 있습니다. 메인 휴대폰과 **페어링**하면 **서명된 명령**을 보낼 수 있습니다. 메인 휴대폰(**마스터**)은 이 명령을 검사하고, 확인하고, 실행합니다. 마스터의 펌프로 **인슐린 볼러스**를 주입하는 것도 포함됩니다.
 
@@ -41,7 +41,7 @@
 - **클라이언트마다 역할**: 각 클라이언트가 무엇을 할 수 있는지 *읽기 전용*부터 *관리자*까지 직접 정합니다. [클라이언트 역할](#client-master-control-roles)을 참조하십시오.
 - **클라이언트에서 인슐린 볼러스**: 마스터가 자기 펌프로 주입하고, 클라이언트는 주입 진행 상황을 표시합니다.
 - **마스터가 결정합니다**: 마스터는 모든 동작을 자신의 제한에 맞춰 제한하고, 클라이언트에 표시되는 확인 내용을 작성합니다.
-- **페어링된 클라이언트만 치료를 변경합니다**: 클라이언트 제어가 켜져 있는 동안 마스터는 Nightscout에 직접 입력된 처치나 변경을 더 이상 받지 않습니다. [강화 모드](#client-master-control-hardened-mode)를 참조하십시오.
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **각 클라이언트는 자기 Nightscout 토큰을 받습니다**. 이 토큰에는 클라이언트에 필요한 권한만 있습니다. [클라이언트의 자기 Nightscout 토큰](#client-master-control-own-token)을 참조하십시오.
 - **마스터 오프라인**: 동작이 차단되고 명확한 메시지가 표시됩니다.
 - **클라이언트 접근 취소**는 (클라이언트마다) 한 번 탭으로 됩니다. 또는 마스터의 스위치로 모든 클라이언트를 멈출 수 있습니다.
@@ -57,7 +57,7 @@
 - **마스터**는 일반 `full` **AAPS** 빌드를 실행하며 펌프에 연결되어 있습니다.
 - **마스터**는 Nightscout와 함께 **NSClientV3**를 사용하며 *연결됨*으로 표시됩니다. 마스터에 Nightscout의 **관리자 토큰**을 주십시오. 그러면 마스터가 각 클라이언트용 토큰을 직접 만들어 QR 코드로 클라이언트에 보여 줄 수 있습니다.
 - **클라이언트**는 **[AAPSClient](AapsClient.md)**를 실행합니다(다른 환자용으로 **AAPSClient2** / **AAPSClient3**도 가능합니다. [AAPSClient, AAPSClient2, AAPSClient3 정보](#remotecontrol-aapsclient-versions)를 참조하십시오). 클라이언트는 **같은** Nightscout를 사용해야 합니다. 마스터의 QR 코드로 설정하면 클라이언트는 Nightscout 주소와 토큰을 마스터에서 받습니다. 그렇지 않으면 먼저 클라이언트에서 **NSClientV3**를 직접 설정하십시오.
-- **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. 명령은 몇 초 동안만 유효합니다. 웹소켓이 없으면 명령은 늦게 도착하는 대신 실패합니다. 클라이언트 제어가 켜져 있는 동안 **AAPS**는 마스터와 페어링된 클라이언트에서 웹소켓을 켜 둡니다. Nightscout 호스트가 웹소켓을 지원해야 합니다.
+- **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. 명령은 몇 초 동안만 유효합니다. 웹소켓이 없으면 명령은 늦게 도착하는 대신 실패합니다. A client always uses a websocket. The master uses one while **Allow client control** is on. Nightscout 호스트가 웹소켓을 지원해야 합니다.
 ```
 
 페어링과 동기화는 서로 다른 것입니다:
@@ -74,7 +74,7 @@
 
 마스터에서 **관리** 화면을 열고 **허가된 클라이언트**를 선택하십시오.
 
-**클라이언트 제어 허용**을 켜십시오(기본값은 **꺼짐**입니다). 이것이 마스터의 비상 스위치입니다. 이 스위치가 꺼져 있으면 어떤 클라이언트도 명령을 보낼 수 없습니다. 하지만 페어링된 클라이언트는 유지되므로 나중에 다시 켤 수 있습니다. 이 스위치를 켜면 [강화 모드](#client-master-control-hardened-mode)도 켜집니다. "*강화 모드 켜짐*"으로 표시되며, **(i)**를 누르면 설명이 나옵니다. [간단 모드](#preferences-simple-mode)에서는 클라이언트 제어가 항상 켜져 있으므로 스위치가 표시되지 않습니다.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). 이것이 마스터의 비상 스위치입니다. 이 스위치가 꺼져 있으면 어떤 클라이언트도 명령을 보낼 수 없습니다. 하지만 페어링된 클라이언트는 유지되므로 나중에 다시 켤 수 있습니다. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![마스터의 허가된 클라이언트 화면](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ PIN은 Nightscout를 통해 교환되는 페어링 비밀 키를 보호합니다
 
 처음에는 **AAPSClient**가 **카메라** 권한을 요청합니다. 거부하면 카메라가 필요하다는 안내가 화면에 나옵니다. **다시 시도**로 허용하거나, 대신 PIN으로 페어링할 수 있습니다.
 
-카메라를 코드에 맞추십시오. 클라이언트는 코드가 무엇을 하는지 보여 줍니다. Nightscout 주소와, 페어링하는 코드라면 페어링할 마스터를 표시하고 "**이 코드를 사용하시겠습니까?**"라고 묻습니다. **사용**을 누르십시오. 클라이언트는 **NSClientV3**를 켜고, Nightscout 주소와 토큰을 코드의 값으로 바꾸고, 웹소켓을 켭니다. 페어링하는 코드는 휴대폰도 페어링합니다. 휴대폰은 Nightscout에 연결되면 곧바로 마스터에 인사(Hello)를 보냅니다.
+카메라를 코드에 맞추십시오. 클라이언트는 코드가 무엇을 하는지 보여 줍니다. Nightscout 주소와, 페어링하는 코드라면 페어링할 마스터를 표시하고 "**이 코드를 사용하시겠습니까?**"라고 묻습니다. Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. 페어링하는 코드는 휴대폰도 페어링합니다. 휴대폰은 Nightscout에 연결되면 곧바로 마스터에 인사(Hello)를 보냅니다.
 
 ![클라이언트의 "마스터에서 설정" 마법사 단계](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@ PIN은 Nightscout를 통해 교환되는 페어링 비밀 키를 보호합니다
 ---
 
 (client-master-control-hardened-mode)=
-## 강화 모드
+## What the master takes from Nightscout
 
-**클라이언트 제어 허용**이 켜져 있으면 마스터는 **강화 모드**입니다. 마스터는 페어링된 클라이언트의 변경만 받습니다. Nightscout에서 직접 만든 처치, 임시 목표, 프로파일 변경, 실행 모드 변경, 삭제는 받지 **않습니다**. 예를 들어 Nightscout 웹사이트나 다른 앱에서 만든 것입니다.
+The master takes changes only from paired clients. Nightscout에서 직접 만든 처치, 임시 목표, 프로파일 변경, 실행 모드 변경, 삭제는 받지 **않습니다**. 예를 들어 Nightscout 웹사이트나 다른 앱에서 만든 것입니다. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- 강화 모드가 켜져 있는 동안 Nightscout에서 데이터를 받는 설정(**NSClientV3 → 동기화**)은 숨겨집니다. **AAPS**는 이 설정이 꺼져 있는 것처럼 동작합니다.
-- 마스터는 혈당을 포함한 모든 데이터를 계속 Nightscout에 **업로드**하고, **웹소켓**을 켜 둡니다.
-- 마스터가 **혈당을 Nightscout에서** 받는 경우, 혈당은 계속 그곳에서 받습니다.
-- **새** 마스터에 이력을 불러오려면 **NSClientV3**의 **전체 동기화**를 사용하십시오. 프로파일을 포함하여 Nightscout에 있는 모든 것을 가져옵니다.
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - [SMS 명령](SMSCommands.md)에는 영향이 없습니다.
 
-페어링된 클라이언트는 마스터의 강화 모드를 따릅니다. 웹소켓을 켜 두고, 같은 Nightscout 설정이 클라이언트에서도 숨겨집니다. 페어링되지 않은 클라이언트는 자기 설정을 유지합니다.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-[간단 모드](#preferences-simple-mode)에서는 강화 모드가 항상 켜집니다. 강화 모드를 끄려면 간단 모드를 끝내고 마스터에서 **클라이언트 제어 허용**을 끄십시오.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-페어링된 클라이언트가 보내는 모든 것은 마스터가 서명을 검사하고 확인합니다. Nightscout 웹사이트에 입력한 처치는 그렇지 않습니다. Nightscout에 쓰기 권한이 있는 사람은 누구나 처치를 추가할 수 있습니다. 강화 모드에서는 서명된 명령만 마스터의 동작을 바꿀 수 있습니다.
+페어링된 클라이언트가 보내는 모든 것은 마스터가 서명을 검사하고 확인합니다. Nightscout 웹사이트에 입력한 처치는 그렇지 않습니다. Nightscout에 쓰기 권한이 있는 사람은 누구나 처치를 추가할 수 있습니다. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@ PIN은 Nightscout를 통해 교환되는 페어링 비밀 키를 보호합니다
 - **모든 명령은 서명됩니다**(HMAC). 마스터는 서명이 페어링된 클라이언트와 맞지 않는 것은 모두 거부합니다.
 - **재전송 방지**: 클라이언트별로 계속 증가하는 카운터로 재전송을 막고, 모든 명령은 짧은 유효 시간이 지나면 **만료됩니다**.
 - **Nightscout에서 최소 권한**: 각 클라이언트는 [자기 Nightscout 토큰](#client-master-control-own-token)을 가지며, 이 토큰은 읽기와 클라이언트 제어 채널에 쓰기만 할 수 있습니다. 클라이언트가 이 토큰을 한 번 사용하면, 마스터는 그 토큰으로 온 명령만 받습니다. 클라이언트를 삭제하면 토큰도 삭제됩니다.
-- **서명된 변경만**: [강화 모드](#client-master-control-hardened-mode)에서 마스터는 Nightscout에 직접 입력된 치료 변경을 무시합니다.
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **마스터는 공유하는 것에 서명합니다**: 마스터가 클라이언트를 위해 Nightscout에 올리는 설정, 클라이언트 목록, "마스터 작동 중" 신호에는 마스터의 서명이 있습니다. 클라이언트는 서명이 마스터의 것일 때만 이것을 받아들입니다. 따라서 다른 클라이언트의 토큰으로는 이것을 바꿀 수 없습니다. 클라이언트는 페어링할 때, 또는 Nightscout를 읽기만 하는 휴대폰은 QR 코드에서 마스터의 키를 알게 됩니다. 거부된 문서는 NSClient 로그에 "*✕ SETTINGS … refused*"로 표시됩니다.
 - **사용자가 계속 통제합니다**: 각 클라이언트에 필요한 [역할](#client-master-control-roles)을 주고, 한 번 탭으로 클라이언트의 접근 권한을 취소하거나, **클라이언트 제어 허용**으로 모든 것을 비활성화할 수 있습니다.
 ```
@@ -385,7 +385,7 @@ Nightscout / 동기화 문제는 먼저 [NSClient 문제 해결](../GettingHelp/
 
 - 마스터 휴대폰이 깨어 있고 **AAPS**가 실행 중인지,
 - 두 휴대폰 모두 **NSClientV3**에서 같은 Nightscout 사이트에 연결되어 있는지,
-- 두 휴대폰 모두 **웹소켓**이 켜져 있는지.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 **AAPSClient**에서 원격 제어를 하려면 웹소켓이 **필수**입니다. 웹소켓 연결이 계속 끊기면 원격 제어가 작동하지 않습니다. [NSClient 문제 해결](../GettingHelp/TroubleshootingNsClient.md)을 참조하십시오.
 
@@ -395,7 +395,7 @@ Nightscout / 동기화 문제는 먼저 [NSClient 문제 해결](../GettingHelp/
 
 **Nightscout 웹사이트에서 입력한 처치가 적용되지 않음**
 
-[강화 모드](#client-master-control-hardened-mode)에서는 정상적인 동작입니다. 대신 페어링된 클라이언트에서 입력하십시오.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 대신 페어링된 클라이언트에서 입력하십시오.
 
 ### Nightscout 토큰과 설정
 
@@ -422,7 +422,7 @@ Nightscout / 동기화 문제는 먼저 [NSClient 문제 해결](../GettingHelp/
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

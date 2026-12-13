@@ -108,7 +108,7 @@
 
 **Predictions** = 基於不同計算方法對血糖的趨勢預測。更多資訊 → [Wiki -「預測線」](#aaps-screens-prediction-lines)。
 
-**Profile** = 使用者的基本治療設定（基礎率、**DIA**、**IC**、**ISF**、**BG** 目標） **AAPS** 只會使用在 **AAPS** 中建立的設定檔（**管理** → **設定檔**），但可以將 **Nightscout** 的**設定檔**複製（同步）到 **AAPS**。更多資訊 → [Wiki -「您的 AAPS 設定檔」](../SettingUpAaps/YourAapsProfile.md)。
+**Profile** = 使用者的基本治療設定（基礎率、**DIA**、**IC**、**ISF**、**BG** 目標） **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. 更多資訊 → [Wiki -「您的 AAPS 設定檔」](../SettingUpAaps/YourAapsProfile.md)。
 
 **設定檔切換** = 將使用者的**設定檔**暫時切換為 **AAPS** 中儲存的另一個**設定檔**。
 

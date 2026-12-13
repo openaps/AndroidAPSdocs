@@ -397,7 +397,7 @@ AAPS керує вашою помпою та вводить інсулін. Зг
 
 #### Записи терапії, які я вводжу на сайті Nightscout, не застосовуються
 
-Це [захищений режим](#client-master-control-hardened-mode). Поки керування з клієнтів увімкнено (у простому режимі — завжди), **AAPS** приймає зміни лише від спарених клієнтів, а не із сайту Nightscout чи інших застосунків. Натомість вводьте їх на спареному **AAPSClient**.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Натомість вводьте їх на спареному **AAPSClient**.
 
 ### Сповіщення та попередження
 

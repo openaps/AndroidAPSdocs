@@ -148,9 +148,8 @@ Nach jeder Auswahl ist eine Bestätigung nötig.
 Du musst herausfinden, warum Du doppelte Glukosewert-Daten erhältst:
 
 * Ist die Dexcom-Bridge auf Deiner Nightscout-Seite aktiviert? Deaktiviere die Bridge, indem Du in das Administrations-Menü Deiner Nightscout-Instanz gehst, bearbeite die „enable“-Variable und entferne dort den „bridge“-Teil. (Für Heroku [findest Du die Details hier](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Laden mehrere Quellen Deine Glukosewerte zu Nightscout hoch? Wenn Du die BYODA-App verwendest, aktiviere den Upload in **AAPS**, aber nicht in xDrip+, falls Du xDrip+ nutzt.
+* Laden mehrere Quellen Deine Glukosewerte zu Nightscout hoch? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Hast Du Follower, die Deine Glukosewerte erhalten und sie erneut auf Deine Nightscout-Seite hochladen?
-* Letzter Ausweg: Wähle in den [NSClient-Einstellungen](#Preferences-nsclient) die Synchronisierungseinstellungen und schalte die Option „CGM Daten von NS empfangen“ aus.
 
 Um die Warnung sofort zu entfernen und Deinen Loop wieder korrigieren zu lassen, lösche die doppelten Einträge im Bildschirm der BZ-Quelle: Tippe auf die Verknüpfung in der unteren Leiste. Der doppelte Wert ist rot hervorgehoben. Drücke lange auf einen Wert, um die Auswahl zu starten, hake die doppelten Werte an und tippe oben rechts auf das Papierkorb-Symbol.
 

@@ -8,7 +8,7 @@ NSClient תלוי בתקשורת יציבה עם Nightscout. חיבור לא י�
 
 * כיצד לזהות חיבור לא יציב?
 
-יש לפתוח את מסך NSClient (**הגדרות תצורה** > **תקשורת** > **NSClientV3** > **פתיחת תוסף**) ולעקוב אחרי **מצב** ואחרי היומן. כאשר websockets מופעלים, המצב אמור להישאר "connected" (מחובר), וביומן כמעט לא אמורות להופיע הודעות על התחברות מחדש. אם אתם רואים התחברויות חוזרות רבות, קיימת בעיה.
+יש לפתוח את מסך NSClient (**הגדרות תצורה** > **תקשורת** > **NSClientV3** > **פתיחת תוסף**) ולעקוב אחרי **מצב** ואחרי היומן. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. אם אתם רואים התחברויות חוזרות רבות, קיימת בעיה.
 
 * הפעלה מחדש
 
@@ -34,11 +34,17 @@ Android עשוי להעביר את הטלפון למצב שינה. בדקו אם
 
     {admonition} שליטה מרחוק צריכה websockets
     :class: important
-    Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. אם חיבור ה-websocket מתנתק שוב ושוב, השליטה מרחוק לא עובדת. סנכרון הנתונים עדיין עובד, אבל לאט יותר. השרת המארח של Nightscout חייב לתמוך ב-websockets.
+    Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. The main phone uses one only while **Allow client control** is on. אם חיבור ה-websocket מתנתק שוב ושוב, השליטה מרחוק לא עובדת. סנכרון הנתונים עדיין עובד, אבל לאט יותר. השרת המארח של Nightscout חייב לתמוך ב-websockets.
 
 * אין קריאות סוכר בדם מ־Nightscout
 
-אם **AAPS** מתחבר ל-Nightscout כראוי, אבל ערך הסוכר מוצג כ-N/A: ב[הגדרות NSClientV3](#Preferences-nsclient) יש לפתוח את **סנכרון** ולהפעיל את **קבלת נתוני CGM מ־Nightscout**. אפשרות זו מוסתרת כאשר השליטה ממכשיר לקוח מופעלת ([מצב מוקשח](#client-master-control-hardened-mode)); במקרה זה יש לוודא ש**נתוני סוכר מ-NSClient** נבחר ב**הגדרות תצורה** ← **מקור ערכי הסוכר**.
+If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Full sync loads nothing, or only food
+
+**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
 
 * אם עדיין מתקבלת שגיאה...
 

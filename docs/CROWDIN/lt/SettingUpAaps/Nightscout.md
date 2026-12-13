@@ -6,7 +6,7 @@
 
 Nightscout yra **AAPS** ataskaitų ir stebėjimo serveris: **AAPS** į jį įkelia jūsų duomenis, o jūs arba jus prižiūrintys asmenys juos peržiūrite Nightscout svetainėje arba sekėjo programėlėse. Jame saugomi jūsų medicininiai duomenys, profiliai ir terapijos įrašai, todėl verta pagalvoti, kaip apsaugoti savo Nightscout svetainę.
 
-**AAPS** 4 versijoje nuotolinis valdymas nevyksta per Nightscout svetainę. Kol įjungtas kliento valdymas ([sustiprintos apsaugos režimas](#client-master-control-hardened-mode)), terapijos įrašų ar tikslų, įvestų tiesiogiai Nightscout, **AAPS** **netaiko**. Vietoj to nuotolinės komandos ateina iš susietos **AAPSClient** programėlės – žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control).
+**AAPS** 4 versijoje nuotolinis valdymas nevyksta per Nightscout svetainę. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Vietoj to nuotolinės komandos ateina iš susietos **AAPSClient** programėlės – žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control).
 
 Būkite itin atsargūs, jei Nightscout naudojate kaip AAPS glikemijos duomenų šaltinį.
 
@@ -20,25 +20,12 @@ Nightscout `API_SECRET` yra pagrindinis jūsų svetainės slaptažodis: niekam j
 
 ### AAPS nustatymai
 
-Duomenų iš Nightscout priėmimas (profilio pakeitimai, terapijos įrašai, ...) yra pasirenkamas ir pagal numatymą išjungtas. Toliau aprašyti jungikliai paslėpti, kol įjungtas kliento valdymas (sustiprintos apsaugos režimas), ir [paprastajame režime](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* NSClientV3 įskiepio **Sinchronizacija** nustatymus atidarykite vienu iš būdų: 1) **Nustatymai** (krumpliaračio piktograma pagrindiniame ekrane) -> **NSClientV3** -> **Sinchronizacija** arba 2) **Konfigūracija** (meniu ☰) -> **Ryšys** -> „**Parametrai**“ prie NSClientV3.
-* Įjunkite „Įkelti duomenis į NS“.
-* „Įkelti glikemijos duomenis į NS“ yra jūsų glikemijos šaltinio nustatymuose (**Konfigūracija → Glikemijos šaltinis → Parametrai**). Įjunkite šią parinktį, nebent jūsų AAPS glikemijos duomenų šaltinis yra Nightscout: tokiu atveju jos **neįjunkite**.
-* Neįjunkite „Gauti NGJ duomenis iš NS“, nebent Nightscout yra jūsų glikemijos duomenų šaltinis.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Nesinchronizuoti iš Nightscout
-
-Kai visos parinktys „Gauti … iš NS“ lieka išjungtos, AAPS tikrai nenaudos jokių Nightscout pakeitimų:
-
-![Tik įkėlimas į Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Priimti pakeitimus iš Nightscout
-
-Įjungę šias parinktis, AAPS nustatymus galite keisti per Nightscout, pvz., keisti ir perjungti profilius, nustatyti laikinus tikslus ir pridėti angliavandenius, kuriuos AAPS įtrauks į skaičiavimus. Jos rodomos tik tada, kai kliento valdymas ir paprastasis režimas išjungti.  
-Atminkite, kad insulino įrašai bus naudojami tik skaičiavimams, kaip „Neleisti boluso, tik įrašyti“.
-
-![Įjungtos Nightscout duomenų gavimo parinktys](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Tolimesni saugumo nustatymai
 

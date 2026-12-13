@@ -4,7 +4,7 @@
 :depth: 2
 ```
 
-Většinu vzdálených úprav (dočasné cíle, sacharidy, přepnutí profilu a po spárování klienta i bolusy) můžete provést v [aplikaci **AAPSClient**](../RemoteFeatures/RemoteMonitoring.md) na telefonu s Androidem s připojením k internetu, viz [Ovládání master ↔ klient](#client-master-control) (verze **AAPSClient** pro iPhone se vyvíjí, viz [AAPSClient](AapsClient.md)). SMS příkazy zůstávají alternativou, která funguje bez internetu, a jedinou možností vzdáleného ovládání, pokud jako sledující používáte iPhone a **AAPSClient** zatím nemáte.
+Once the client is paired, most remote adjustments (temp targets, carbs, profile switches and boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). SMS příkazy zůstávají alternativou, která funguje bez internetu, a jedinou možností vzdáleného ovládání, pokud jako sledující používáte iPhone a **AAPSClient** zatím nemáte.
 
 **SMS příkazy jsou opravdu užitečné:**
 1. Pro běžné vzdálené ovládání
@@ -170,7 +170,7 @@ Vzdálený bolus inzulínu lze podat přes **SMS příkazy** nebo přes spárova
 
 Abyste se vyhnuli hypoglykémii, je dobré začít opatrně a podat **méně inzulínu**, než by odpovídalo vašemu sacharidovému poměru, protože neberete v úvahu aktuální glykémii ani její trend.
 
-**Pořadí, ve kterém odesíláte tyto příkazy, je důležité**. Pokud oznamujete velké množství sacharidů libovolnou cestou a máte povoleno SMB, **AAPS** může okamžitě reagovat podáním částečného bolusu inzulínu. Pokud se pak pokusíte poslat bolus inzulínu _až po_ oznámení sacharidů, můžete narazit na nepříjemné zpoždění a zprávu „probíhá bolus“ a pak musíte zkontrolovat, co už bylo podáno jako SMB. Nebo pokud si nevšimnete, že se právě podává SMB, a váš následný bolus také projde, může být na jídlo celkem podáno příliš mnoho inzulínu. Z tohoto důvodu, pokud potřebujete posílat bolusy vzdáleně, je nutné vždy odeslat bolus _před_ oznámením sacharidů. Pokud chcete, můžete **AAPSClient** kombinovat s SMS příkazy: sacharidy zadané ve spárovaném **AAPSClient** nepotřebují ověřovací kód, a proto je to rychlejší než SMS příkazy. Sacharidy ani jiná ošetření zadaná na webové stránce Nightscoutu se **nepoužijí**, dokud je zapnuté ovládání z klienta; **AAPS** je pak v [zabezpečeném režimu](#client-master-control-hardened-mode).
+**Pořadí, ve kterém odesíláte tyto příkazy, je důležité**. Pokud oznamujete velké množství sacharidů libovolnou cestou a máte povoleno SMB, **AAPS** může okamžitě reagovat podáním částečného bolusu inzulínu. Pokud se pak pokusíte poslat bolus inzulínu _až po_ oznámení sacharidů, můžete narazit na nepříjemné zpoždění a zprávu „probíhá bolus“ a pak musíte zkontrolovat, co už bylo podáno jako SMB. Nebo pokud si nevšimnete, že se právě podává SMB, a váš následný bolus také projde, může být na jídlo celkem podáno příliš mnoho inzulínu. Z tohoto důvodu, pokud potřebujete posílat bolusy vzdáleně, je nutné vždy odeslat bolus _před_ oznámením sacharidů. Pokud chcete, můžete **AAPSClient** kombinovat s SMS příkazy: sacharidy zadané ve spárovaném **AAPSClient** nepotřebují ověřovací kód, a proto je to rychlejší než SMS příkazy. Carbs or other treatments entered on the Nightscout website are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 (SMSCommands-commands)=
 ## Příkazy

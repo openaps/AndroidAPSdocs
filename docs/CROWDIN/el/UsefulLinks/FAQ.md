@@ -397,7 +397,7 @@
 
 #### Οι θεραπείες που εισάγω στον ιστότοπο του Nightscout δεν εφαρμόζονται
 
-Αυτή είναι η [ενισχυμένη λειτουργία](#client-master-control-hardened-mode). Όσο ο έλεγχος από πελάτες είναι ενεργός — πάντα στην Απλή λειτουργία — το **AAPS** δέχεται αλλαγές μόνο από συζευγμένους πελάτες, όχι από τον ιστότοπο του Nightscout ή άλλες εφαρμογές. Εισάγετέ τις σε ένα συζευγμένο **AAPSClient**.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Εισάγετέ τις σε ένα συζευγμένο **AAPSClient**.
 
 ### Ειδοποιήσεις και προειδοποιήσεις
 

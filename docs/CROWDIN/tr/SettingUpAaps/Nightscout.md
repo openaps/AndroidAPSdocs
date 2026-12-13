@@ -6,7 +6,7 @@
 
 Nightscout, **AAPS**'in raporlama ve izleme sunucusudur: **AAPS** verilerinizi buraya yükler, siz veya bakım verenleriniz de bu verilere Nightscout web sitesinden veya takipçi uygulamalarından bakarsınız. Nightscout tıbbi verilerinizi, profillerinizi ve tedavilerinizi içerir. Bu yüzden Nightscout web sitenizi güvenli hale getirmeyi düşünmeniz önemlidir.
 
-**AAPS** 4'te uzaktan kontrol Nightscout web sitesi üzerinden yapılmaz. İstemci kontrolü açıkken ([güçlendirilmiş mod](#client-master-control-hardened-mode)), doğrudan Nightscout'a girilen tedaviler veya hedefler **AAPS** tarafından **uygulanmaz**. Uzaktan komutlar bunun yerine eşleştirilmiş bir **AAPSClient**'tan gelir — bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control).
+**AAPS** 4'te uzaktan kontrol Nightscout web sitesi üzerinden yapılmaz. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Uzaktan komutlar bunun yerine eşleştirilmiş bir **AAPSClient**'tan gelir — bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control).
 
 Nightscout'u AAPS KŞ veri kaynağınız olarak kullanıyorsanız son derece dikkatli olun.
 
@@ -20,25 +20,12 @@ Nightscout `API_SECRET`, sitenizin ana parolasıdır: bunu herkesle paylaşmayı
 
 ### AAPS settings
 
-Nightscout'tan veri kabul etmek (profil değişiklikleri, tedaviler, ...) isteğe bağlıdır ve varsayılan olarak kapalıdır. Aşağıda anlatılan anahtarlar, istemci kontrolü açıkken (güçlendirilmiş mod) ve [basit modda](#preferences-simple-mode) gizlenir.
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* NSClientV3 eklentisinin **Senkronizasyon** ayarlarına şu yollardan biriyle ulaşın: 1) **Ayarlar** (ana ekrandaki dişli simgesi) -> **NSClientV3** -> **Senkronizasyon** veya 2) **Konfigürasyon** (☰ menüsü) -> **İletişim** -> NSClientV3 altındaki "**Ayarlar**".
-* "Verileri NS'ye yükle" seçeneğini etkinleştirin.
-* "KŞ verilerini Nightscout'a yükle" seçeneği KŞ kaynağınızın ayarlarındadır (**Konfigürasyon → KŞ kaynağı → Ayarlar**). AAPS KŞ veri kaynağınız Nightscout değilse bu seçeneği etkinleştirin. KŞ veri kaynağınız Nightscout ise bu seçeneği **etkinleştirmeyin**.
-* Nightscout KŞ veri kaynağınız değilse "NS'den CGM verilerini al" seçeneğini etkinleştirmeyin.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Nightscout'tan senkronizasyon yapmayın
-
-Tüm "NS'den … al" seçeneklerini kapalı tutmak, hiçbir Nightscout değişikliğinin AAPS tarafından kullanılmamasını sağlar:
-
-![Nightscout upload only](../images/preferences/settings_nsclient_sync.png)
-
-#### Nightscout'tan gelen değişiklikleri kabul edin
-
-Bu seçenekleri etkinleştirmek, AAPS ayarlarını Nightscout üzerinden değiştirmenize olanak tanır. Örneğin profil düzenlemeleri ve profil değişimi, geçici hedefler ve karbonhidrat ekleme AAPS tarafından dikkate alınır. Bu seçenekler yalnızca istemci kontrolü ve basit mod kapalıyken gösterilir.  
-İnsülin tedavilerinin yalnızca "Bolus yalnızca kaydedilecektir (pompa ile iletilmez)" gibi hesaplamalar için kullanılacağını unutmayın.
-
-![Nightscout alma seçenekleri etkin](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Diğer güvenlik ayarları
 

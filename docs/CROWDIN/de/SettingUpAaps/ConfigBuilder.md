@@ -41,7 +41,7 @@ Dasselbe Symbol erscheint auch **in den Einstellungen**, neben den einzelnen Ein
 
 ![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Einträge **ohne** das Symbol werden **pro Gerät** festgelegt. Das wichtigste Beispiel ist die Verbindung **NSClientV3 (Kommunikation)** selbst – **Nightscout-URL**, **Zugriffstoken** und **Websockets** werden auf jedem Smartphone einzeln eingestellt und zeigen deshalb **kein** Smartphone-Symbol.
+Einträge **ohne** das Symbol werden **pro Gerät** festgelegt. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

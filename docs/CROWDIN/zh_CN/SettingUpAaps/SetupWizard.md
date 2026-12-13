@@ -243,8 +243,6 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 点击“**Nightscout 访问令牌**”，输入您的 Nightscout 服务器的访问令牌。没有这个令牌，将无法访问。如果您还没有访问令牌，请查看设置报告服务器的文档。
 
-请保持“**使用 websockets**”启用，以便与 Nightscout 进行实时通讯。在 **AAPSClient** 中使用远程控制时，两部手机都**必须**启用 websockets。
-
 其余部分暂时可以保留默认值。这里介绍它们，是为了让您以后知道在哪里找到它们：
 
 **警报选项** — Nightscout 警报、通告和失效数据的阈值。暂时请让开关保持关闭；我们打开这些设置只是为了让您了解这些选项。
@@ -263,18 +261,13 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 从 **AAPS** 版本 4 开始，运行 **AAPSClient** 的客户端设备可以与这部手机（**主机**）**配对**，并通过 Nightscout 发送签名指令来控制它。这是远程控制 **AAPS** 的新推荐方式——完整说明和设置方法请参见 [主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
 
-您现在无需在此界面上进行任何配置；以后您可以随时在 **管理 → 已授权的客户端** 中配对客户端。在那里，您可以用 **二维码**（它也会在客户端上设置 Nightscout）或 **PIN** 添加客户端，并为它分配一个 **角色**。
+您现在无需在此界面上进行任何配置；以后您可以随时在 **管理 → 已授权的客户端** 中配对客户端。 Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - “**已授权的客户端**”— 管理允许控制这部主机的已配对客户端设备。
-- “**Nightscout 数据接收**”— 接受直接在 Nightscout 中输入的治疗和数据（旧的、安全性较低的方式）现在默认是关闭的。只有在您仍然需要时才打开这些设置，_例如_通过 Nightscout 或第三方应用输入数据。
 
-当客户端控制已经开启时（在 [简单模式](#preferences-simple-mode) 中总是开启），这部手机处于 [强化模式](#client-master-control-hardened-mode)：它只接受已配对客户端的更改，因此界面上会说明强化模式，而不是提供“**Nightscout 数据接收**”设置。
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![客户端控制](../images/setup-wizard/Wizard-ClientControl.png)
-
-“**Nightscout 数据接收**”会打开“**同步**”设置，在那里，从 Nightscout 接收的每种数据都有自己的开关：
-
-![Nightscout 数据接收设置](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 点击“**下一步**”进入下一个界面。
 
@@ -341,7 +334,7 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 ![血糖数据源](../images/setup-wizard/Wizard-BGSource.png)
 
-选择一个来源后，它的卡片会展开，并显示两个按钮：“**设置**”用于调整数据的接收方式，“**打开插件**”用于打开该来源自己的界面。在下面的例子中，选择的是 **BYODA**。有些来源在这一步无需配置，所以您通常可以直接进入下一个界面：
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". 在下面的例子中，选择的是 **BYODA**。有些来源在这一步无需配置，所以您通常可以直接进入下一个界面：
 
 ![血糖来源设置](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

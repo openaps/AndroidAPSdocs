@@ -862,7 +862,7 @@ Pod иногда выходят из строя по разным причина
 
 ### Предотвращение сбоев Pod с ошибкой 49
 
-Этот сбой связан с неверным состоянием Pod для команды или с ошибкой во время команды подачи инсулина. Мы рекомендуем настроить синхронизацию с Nightscout *только на загрузку*: держите все параметры «Получать ... из NS» выключенными в настройках синхронизации клиента Nightscout (см. [Nightscout](../SettingUpAaps/Nightscout.md)), чтобы избежать возможных сбоев.
+Этот сбой связан с неверным состоянием Pod для команды или с ошибкой во время команды подачи инсулина. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Pump Unreachable Alerts
 

@@ -148,9 +148,8 @@ Po kiekvieno pasirinkimo reikia patvirtinimo.
 Turite išsiaiškinti, kodėl gaunate pasikartojančias KG reikšmes:
 
 * Ar jūsų Nightscout svetainėje įjungtas Dexcom bridge? Išjunkite bridge: atidarykite savo Nightscout administravimo skydelį, redaguokite kintamąjį „enable“ ir pašalinkite iš jo dalį „bridge“. (Apie Heroku [išsamiau skaitykite čia](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Ar jūsų KG į Nightscout siunčia keli šaltiniai? Jei naudojate BYODA programėlę, įjunkite duomenų siuntimą **AAPS**, bet neįjunkite jo xDrip, jei jį naudojate.
+* Ar jūsų KG į Nightscout siunčia keli šaltiniai? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Ar turite sekėjų, kurie gauna jūsų KG, bet patys vėl ją siunčia į jūsų Nightscout svetainę?
-* Kraštutinė priemonė: [NSClient nustatymuose](#Preferences-nsclient) pasirinkite sinchronizacijos nustatymus ir išjunkite parinktį „Gauti NGJ duomenis iš NS“.
 
 Kad įspėjimas iškart dingtų ir ciklas vėl koreguotų, ištrinkite pasikartojančius įrašus glikemijos šaltinio ekrane: bakstelėkite nuorodą apatinėje juostoje. Pasikartojantis rodmuo paryškintas raudonai. Ilgai paspauskite rodmenį, kad pradėtumėte žymėti, pažymėkite dublikatus ir bakstelėkite šiukšliadėžės piktogramą viršuje dešinėje.
 

@@ -22,9 +22,9 @@
 
 点击 `额外选项`(8)
 
-    {admonition} 安全警告
+    {admonition} Safety warning
     :class: warning
-    您必须在 xDrip 中停用“上传治疗”，否则治疗记录可能在 AAPS 中重复，导致 COB 和 IOB 错误。
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 停用 `上传治疗`(9)，并确保**不要**使用 `数据回填`(11)。
 

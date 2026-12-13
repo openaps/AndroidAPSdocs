@@ -56,6 +56,38 @@ Versjonene med overskrift er den nyeste utgivelsen for hver Android-versjon (se 
 
 (latestrelease)=
 
+(version402)=
+
+## Versjon 4.0.2
+
+Utgivelsesdato: XX-12-2026
+
+4.0.2 endrer hvordan hovedtelefonen bruker Nightscout. Les [Hovedtelefonen laster bare opp til Nightscout](#v4changes-nightscout-upload-only) før du oppdaterer.
+
+```{admonition} The main phone only uploads to Nightscout
+:class: important
+Hovedtelefonen tar ikke lenger imot behandlinger, midlertidige mål, profilendringer eller endringer i kjøremodus som er lagt inn på Nightscout-nettsiden eller i andre apper. For å gjøre endringer fra en annen telefon bruker du en sammenkoblet [AAPSClient](../RemoteFeatures/ClientMasterControl.md) og slår på **Tillat klientstyring** på hovedtelefonen.
+```
+
+**Endret**
+
+- Nightscout @MilosKozak:
+  - Hovedtelefonen laster alltid opp alle dataene sine, også BS. Innstillingene for opplasting, for mottak av data fra Nightscout og for websockets er fjernet ([Innstillinger](#Preferences-nsclient-synchronization))
+  - Hovedtelefonen henter bare BS (når Nightscout er BS-kilden), matlisten og dataene fra en Full synkronisering fra Nightscout. Det som ble kalt herdet modus, er nå alltid på ([Hva hovedenheten tar imot fra Nightscout](#client-master-control-hardened-mode))
+  - **Tillat klientstyring** er av som standard, også i Enkelmodus. Den ligger i **Administrer → Autoriserte klienter** og i NSClient-innstillingene. En hovedtelefon med sammenkoblede klienter beholder den på
+  - Hovedtelefonen holder en websocket åpen bare mens klientstyring er på eller Nightscout er BS-kilden; ellers sjekker den Nightscout hvert 5. minutt
+  - Full synkronisering henter bare dataene som en AAPS-hovedenhet har skrevet. Filen `full_sync_all` i `AAPS/extra` gjør at én Full synkronisering henter alt ([Feilsøking av NSClient](#troubleshooting-nsclient-full-sync-nothing))
+  - Et varsel forklarer endringen én gang etter oppdateringen, på hovedtelefonen og på AAPSClient
+- [Scener](../DailyLifeWithAaps/Scenes.md): profilprosenten for en scene som kjører, endres i trinn på 5 @MilosKozak
+
+**Bidragsytere**
+
+@MilosKozak
+
+Full endringslogg: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+
+---
+
 (version401)=
 
 ## Versjon 4.0.1

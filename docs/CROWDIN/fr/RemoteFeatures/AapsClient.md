@@ -75,11 +75,11 @@ Au premier démarrage, **AAPSClient** lance le même **Assistant de configuratio
 
 1. **Bienvenue**, **accord de licence**, **autorisations** et **mot de passe principal** : identiques à l'application principale, voir l'[Assistant de configuration](../SettingUpAaps/SetupWizard.md).
 2. Le client ne demande **pas** les **unités** ni les **lignes basse/haute** : il les reprend du téléphone principal dès qu'il est connecté à Nightscout. Vous pouvez les voir plus tard dans les **Paramètres**, où une petite **icône de téléphone** indique qu'ils sont [synchronisés avec le téléphone principal](#client-master-config-prefs). Ils ne peuvent être modifiés que lorsque le maître est joignable.
-3. **Configurer depuis le maître** : sur le maître, ouvrez **Gestion → Clients autorisés**, ajoutez ce téléphone avec un **QR code** et appuyez ici sur **Scanner le QR code**. Un seul scan configure Nightscout avec un jeton propre à ce téléphone et, si le code permet l'appairage, appaire aussi le téléphone. Le téléphone prend aussi comme nom d'instance le nom sous lequel il a été ajouté sur le maître (les lettres accentuées deviennent des lettres simples, « Miloš » devient « Milos »). **Après le scan, la configuration est terminée** : l'assistant se ferme, car les étapes suivantes ne feraient que montrer ce que le code a fait. Sans QR code, passez cette étape. (Pas sur un ordinateur : il n'a pas d'appareil photo, voir [Obtenir l'application](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Un seul scan configure Nightscout avec un jeton propre à ce téléphone et, si le code permet l'appairage, appaire aussi le téléphone. Le téléphone prend aussi comme nom d'instance le nom sous lequel il a été ajouté sur le maître (les lettres accentuées deviennent des lettres simples, « Miloš » devient « Milos »). **Après le scan, la configuration est terminée** : l'assistant se ferme, car les étapes suivantes ne feraient que montrer ce que le code a fait. Sans QR code, passez cette étape. (Pas sur un ordinateur : il n'a pas d'appareil photo, voir [Obtenir l'application](#aapsclient-platforms).)
 
    ![L'étape Configurer depuis le maître avec le bouton Scanner le QR code](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Communication** : la liste des plugins propose seulement ce dont un suiveur a besoin (NSClientV3, xDrip+, Montre, Applications compagnon externes, Garmin). Si vous n'avez pas scanné de QR code, activez **NSClientV3** et saisissez la **même URL Nightscout** que sur le téléphone principal ainsi qu'un jeton d'accès, avec les **websockets** activés, exactement comme décrit dans [Synchronisation](#RemoteControl_aapsclient). Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones.
+4. **Communication** : la liste des plugins propose seulement ce dont un suiveur a besoin (NSClientV3, xDrip+, Montre, Applications compagnon externes, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![L'étape Communication sur le client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Au premier démarrage, **AAPSClient** lance le même **Assistant de configuratio
 
 ## Appairage avec le maître
 
-Sur le **maître**, ouvrez **Gestion → Clients autorisés** et ajoutez un client. Il y a deux façons d'appairer :
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Il y a deux façons d'appairer :
 
 - **Avec un QR code** (le plus rapide, si le téléphone a un appareil photo) : scannez le code à l'étape « **Configurer depuis le maître** » de l'assistant ou depuis **Gestion → Associer au maître → Scanner le QR code**, et confirmez avec « **Utiliser** ». Cela configure aussi Nightscout.
 - **Avec le code PIN** : sur le **client**, ouvrez l'étape de l'assistant ci-dessus (ou **Gestion → Associer au maître**), saisissez le code PIN à usage unique affiché sur le maître et appuyez sur « **Appairer** ». Le client montre alors à qui il va faire confiance ; confirmez avec « **Appairer** » :
 
 ![Confirmation sur le client avant de terminer l'appairage](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Depuis l'assistant, un appairage réussi termine la configuration et ouvre l'écran d'accueil. Sur le maître, le client apparaît comme **Actif** dans la liste [Clients autorisés](#client_master_master_setup). Ensuite, **Gestion → Associer au maître** affiche « *Déjà appairé* », le rôle du téléphone et si le mode renforcé est activé :
+Depuis l'assistant, un appairage réussi termine la configuration et ouvre l'écran d'accueil. Sur le maître, le client apparaît comme **Actif** dans la liste [Clients autorisés](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Gestion → Associer au maître sur un client appairé : Déjà appairé, Rôle : Aidant, Mode renforcé activé](../images/v4/ClientMaster/pair_with_master_client.png) La procédure complète d'appairage, les détails de sécurité et le dépannage se trouvent sur [Contrôle maître ↔ client](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) La procédure complète d'appairage, les détails de sécurité et le dépannage se trouvent sur [Contrôle maître ↔ client](#client_master_client_setup).
 
 Après l'appairage, le client reçoit du maître son propre jeton Nightscout (si le maître a un jeton admin), avec seulement les droits dont un client a besoin, et n'utilise plus le jeton que vous avez peut-être saisi. **AAPSClient** n'écrit jamais lui-même de traitements ou de glycémies dans Nightscout : tout ce qu'il fait est envoyé au maître, qui l'écrit. Voir [Le jeton Nightscout propre au client](#client-master-control-own-token).
 

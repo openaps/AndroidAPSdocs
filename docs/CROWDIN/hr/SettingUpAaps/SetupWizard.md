@@ -243,8 +243,6 @@ Pritisnite „**Nightscout URL**“ i unesite adresu svog osobnog Nightscout pos
 
 Pritisnite „**Nightscout pristupni token**“ i unesite pristupni token za svoj Nightscout poslužitelj. Bez ovog tokena pristup neće raditi. Ako ga još nemate, pogledajte dokumentaciju za postavljanje poslužitelja za izvješća.
 
-Ostavite „**Koristi WebSockets**“ omogućeno za komunikaciju s Nightscoutom u stvarnom vremenu. Websocketi su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona.
-
 Ostale odjeljke zasad možete ostaviti na zadanim vrijednostima. Ovdje su opisani kako biste kasnije znali gdje ih pronaći:
 
 **Mogućnosti alarma** — Nightscout alarmi, najave i pragovi za zastarjele podatke. Zasad ostavite prekidače isključene. Otvaramo ih samo da biste znali za te opcije.
@@ -263,18 +261,13 @@ Vratite se na popis dodataka i pritisnite „**SLJEDEĆI**“ za prijelaz na slj
 
 Od verzije 4 **AAPS-a** klijentski uređaji s aplikacijom **AAPSClient** mogu se **upariti** s ovim telefonom (**glavni uređaj**) i upravljati njime potpisanim naredbama koje se šalju putem Nightscouta. To je novi preporučeni način daljinskog upravljanja **AAPS-om** — za potpuno objašnjenje i postavljanje pogledajte [Upravljanje glavni uređaj ↔ klijent](../RemoteFeatures/ClientMasterControl.md).
 
-Na ovom zaslonu sada ne morate ništa konfigurirati. Klijente možete upariti bilo kada kasnije u **Upravljanje → Ovlašteni klijenti**. Tamo dodajete klijenta pomoću **QR koda** (on na klijentu postavlja i Nightscout) ili pomoću **PIN-a** i dodjeljujete mu **ulogu**.
+Na ovom zaslonu sada ne morate ništa konfigurirati. Klijente možete upariti bilo kada kasnije u **Upravljanje → Ovlašteni klijenti**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - „**Ovlašteni klijenti**“ — upravljanje uparenim klijentskim uređajima kojima je dopušteno upravljati ovim glavnim uređajem.
-- „**Prihvaćanje podataka iz Nightscouta**“ — prihvaćanje tretmana i podataka unesenih izravno u Nightscout (stari, manje siguran način) sada je prema zadanim postavkama isključeno. Ove postavke otvorite samo ako vam to još uvijek treba, _npr._ za unos podataka putem Nightscouta ili aplikacija trećih strana.
 
-Kada je upravljanje s klijenta već uključeno — što je uvijek slučaj u [jednostavnom načinu rada](#preferences-simple-mode) — ovaj je telefon u [zaštićenom načinu rada](#client-master-control-hardened-mode): prihvaća promjene samo od uparenih klijenata, pa zaslon objašnjava zaštićeni način rada umjesto da nudi postavke „**Prihvaćanje podataka iz Nightscouta**“.
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![Upravljanje s klijenta](../images/setup-wizard/Wizard-ClientControl.png)
-
-„**Prihvaćanje podataka iz Nightscouta**“ otvara postavke „**Sinkronizacija**“, gdje svaka vrsta podataka primljenih iz Nightscouta ima vlastiti prekidač:
-
-![Postavke prihvaćanja podataka iz Nightscouta](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Pritisnite „**SLJEDEĆI**“ za prijelaz na sljedeći zaslon.
 
@@ -341,7 +334,7 @@ Dostupni su mnogi izvori — pomičite se kroz popis i odaberite onaj koji koris
 
 ![Izvor GUK-a](../images/setup-wizard/Wizard-BGSource.png)
 
-Kada odaberete izvor, njegova se kartica proširi i prikaže dva gumba: „**Postavke**“ za prilagodbu načina primanja podataka i „**Otvori dodatak**“ za otvaranje vlastitog zaslona izvora. U primjeru ispod odabran je **BYODA**. Neki izvori u ovoj fazi nemaju ništa za konfigurirati, pa obično možete odmah prijeći na sljedeći zaslon:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". U primjeru ispod odabran je **BYODA**. Neki izvori u ovoj fazi nemaju ništa za konfigurirati, pa obično možete odmah prijeći na sljedeći zaslon:
 
 ![Postavke izvora GUK-a](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

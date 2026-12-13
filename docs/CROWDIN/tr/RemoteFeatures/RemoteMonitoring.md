@@ -14,7 +14,7 @@ __AAPS__, tip 1 diyabetli çocukların uzaktan izlenmesi için birçok özellik 
 
 ## Uzaktan izleme için araçlar ve uygulamalar
 
-- Web tarayıcısında [Nightscout](https://nightscout.github.io/) (çoğunlukla veri gösterimi).
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md), __AAPS__'in sadeleştirilmiş bir sürümüdür. Ana birim __AAPS__'i takip edebilir ve **eşleştirildikten** sonra uzaktan komut gönderebilir: karbonhidrat, __Geçici Hedefler__, __Profil değişimleri__ ve hatta bolus (bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control)). 3 uygulama vardır: [indirilebilir AAPSClient, AAPSClient2 & AAPSClient3](https://github.com/nightscout/AndroidAPS/releases/). Böylece bir bakım veren aynı telefondan en fazla üç farklı kişiyi takip edebilir (örneğin her birinin kendi Nightscout hesabı ve ana birim __AAPS__'i olan, tip 1 diyabetli iki çocuk).
 - Orijinal Dexcom uygulamasını kullanıyorsanız Dexcom Follow (yalnızca KŞ değerleri).
 - Takipçi modunda [xDrip](../CompatibleCgms/xDrip.md) (çoğunlukla KŞ değerleri ve **alarmlar**).
@@ -25,7 +25,7 @@ __AAPS__, tip 1 diyabetli çocukların uzaktan izlenmesi için birçok özellik 
 
 Akıllı saat, tip 1 diyabetli çocuklarda __AAPS__'i yönetmeye yardımcı olan çok kullanışlı bir araç olabilir. Birkaç farklı seçenek vardır:
 
-- Seçenek 1 - __AAPSClient__ bakım verenin telefonunda yüklüyse, [AAPSClient WearOS uygulaması](https://github.com/nightscout/AndroidAPS/releases/), bakım verenin telefonuna bağlı uyumlu bir akıllı saate yüklenebilir. Saat; güncel __KŞ__ değerini, döngü durumunu ve bolus geçmişini gösterir. Karbonhidrat girişine, __Geçici Hedeflere__ ve __Profil__ değişikliklerine izin verir. İstemci ana birimle **eşleştirilmişse**, saat bir **bolus** da başlatabilir: komut istemci üzerinden ana birime iletilir, ana birim de onaylar ve uygular (bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control)).
+- Seçenek 1 - __AAPSClient__ bakım verenin telefonunda yüklüyse, [AAPSClient WearOS uygulaması](https://github.com/nightscout/AndroidAPS/releases/), bakım verenin telefonuna bağlı uyumlu bir akıllı saate yüklenebilir. This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - Seçenek 2 - [AAPS WearOS uygulaması](../WearOS/WearOsSmartwatch.md) da oluşturulup uyumlu bir akıllı saate yüklenebilir. Saat çocuğun telefonuna bağlıdır ama bakım veren tarafından takılır. Bu seçenek, yukarıdaki tüm işlevlerin yanı sıra, çocuğun telefonunu üzerinden almaya gerek kalmadan doğrudan insülin bolusu verme imkânı sunar.
 - Seçenek 3 - Yalnızca gösterim: **AAPS**'in doğrudan desteklemediği bir saat (Xiaomi, Amazfit veya komplikasyon gösteren bir Wear OS saati), WatchDrip+ veya GlucoDataHandler gibi bir yardımcı uygulama ile glikoz, AİNS, AKRB ve döngü durumunu gösterebilir. Bu uygulamaya veriyi, saatin bağlı olduğu **AAPS** veya **AAPSClient** telefonundaki **Harici yardımcı uygulamalar** eklentisi sağlar. Bkz. [Harici yardımcı uygulamalar](#watches-external-companion-apps).
 

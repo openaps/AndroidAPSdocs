@@ -243,8 +243,6 @@ Druk op "**Nightscout URL**" en vul het adres van je eigen Nightscout-server in 
 
 Druk op "**Nightscout toegangstoken**" en vul het toegangstoken voor je Nightscout-server in. Zonder dit token werkt de toegang niet. Heb je het nog niet, lees dan de documentatie over het instellen van de rapportageserver.
 
-Laat "**Websockets gebruiken**" aan staan voor realtime communicatie met Nightscout. Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons.
-
 De overige delen kun je voorlopig op hun standaardwaarden laten staan. Ze worden hier beschreven, zodat je weet waar je ze later kunt vinden:
 
 **Alarm opties** — Nightscout-alarmen, aankondigingen en drempels voor verouderde gegevens. Laat de schakelaars voorlopig uit; we openen ze alleen zodat je de opties kent.
@@ -263,18 +261,13 @@ Ga terug naar de lijst met plugins en druk op "**VOLGENDE**" om naar het volgend
 
 Vanaf **AAPS** versie 4 kunnen client-apparaten met **AAPSClient** worden **gekoppeld** aan deze telefoon (de **master**) en deze bedienen met ondertekende commando's die via Nightscout worden verstuurd. Dit is de nieuwe aanbevolen manier om **AAPS** op afstand te bedienen — zie [Master ↔ Client besturing](../RemoteFeatures/ClientMasterControl.md) voor de volledige uitleg en het instellen.
 
-Op dit scherm hoef je nu niets in te stellen; je kunt clients later op elk moment koppelen via **Beheren → Geautoriseerde clients**. Daar voeg je een client toe met een **QR-code** (die stelt ook Nightscout in op de client) of met een **PIN**, en geef je hem een **rol**.
+Op dit scherm hoef je nu niets in te stellen; je kunt clients later op elk moment koppelen via **Beheren → Geautoriseerde clients**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - "**Geautoriseerde clients**" — beheer de gekoppelde client-apparaten die deze master mogen bedienen.
-- "**Nightscout-gegevensacceptatie**" — het accepteren van behandelingen en gegevens die direct in Nightscout zijn ingevoerd (de oude, minder veilige manier) staat nu standaard uit. Open deze instellingen alleen als je dit nog nodig hebt, _bijv._ om gegevens in te voeren via Nightscout of apps van derden.
 
-Als client-besturing al aan staat — altijd in [Eenvoudige modus](#preferences-simple-mode) — staat deze telefoon in [beveiligde modus](#client-master-control-hardened-mode): hij accepteert alleen wijzigingen van gekoppelde clients. Het scherm legt dan de beveiligde modus uit in plaats van de instellingen voor "**Nightscout-gegevensacceptatie**" aan te bieden.
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![Client besturing](../images/setup-wizard/Wizard-ClientControl.png)
-
-"**Nightscout-gegevensacceptatie**" opent de instellingen voor "**Synchronisatie**". Daar heeft elk soort gegevens dat van Nightscout wordt ontvangen een eigen schakelaar:
-
-![Instellingen voor Nightscout-gegevensacceptatie](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Druk op "**VOLGENDE**" om naar het volgende scherm te gaan.
 
@@ -341,7 +334,7 @@ Er zijn veel bronnen beschikbaar — scroll door de lijst en kies de bron die je
 
 ![BG bron](../images/setup-wizard/Wizard-BGSource.png)
 
-Als je een bron kiest, klapt de kaart uit en toont twee knoppen: "**Instellingen**" om aan te passen hoe de gegevens worden ontvangen, en "**Plug-in openen**" om het eigen scherm van de bron te openen. In het voorbeeld hieronder is **BYODA** gekozen. Bij sommige bronnen valt in deze stap niets in te stellen, dus meestal kun je direct naar het volgende scherm gaan:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". In het voorbeeld hieronder is **BYODA** gekozen. Bij sommige bronnen valt in deze stap niets in te stellen, dus meestal kun je direct naar het volgende scherm gaan:
 
 ![Instellingen van de BG bron](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

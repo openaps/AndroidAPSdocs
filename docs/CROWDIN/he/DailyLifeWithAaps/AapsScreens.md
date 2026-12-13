@@ -148,9 +148,8 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 עליכם לברר מדוע יש כפילות:
 
 * האם Dexcom bridge מופעל באתר Nightscout שלכם? השביתו את הגשר: עברו ללוח הניהול של מופע Nightscout שלכם, ערכו את המשתנה "enable" והסירו ממנו את החלק "bridge". (עבור Heroku [אפשר למצוא פרטים כאן](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* האם כמה מקורות מעלים את ערכי הסוכר שלכם ל-Nightscout? אם משתמשים באפליקציית BYODA, יש להפעיל את ההעלאה ב-**AAPS**, אבל לא להפעיל אותה ב-xDrip (אם משתמשים בו).
+* האם כמה מקורות מעלים את ערכי הסוכר שלכם ל-Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * האם יש לכם עוקבים שעשויים לקבל את ערכי הסוכר שלכם אך גם להעלות אותם שוב לאתר Nightscout שלכם?
-* פתרון אחרון: ב[הגדרות NSClient](#Preferences-nsclient), לבחור את הגדרות הסנכרון ולכבות את האפשרות "קבלת נתוני CGM מ־Nightscout".
 
 כדי להסיר את האזהרה מיד ולאפשר ללולאה לתקן שוב, יש למחוק את הרשומות הכפולות ממסך מקור ערכי הסוכר: להקיש על קיצור הדרך בסרגל התחתון. הקריאה הכפולה מסומנת באדום. לחיצה ארוכה על קריאה מתחילה את הבחירה. יש לסמן את הקריאות הכפולות ולהקיש על סמל הפח בחלק העליון של המסך.
 

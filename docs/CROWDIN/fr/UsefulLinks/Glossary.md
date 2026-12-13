@@ -108,7 +108,7 @@
 
 **Predictions** (prédictions) = prédictions de la glycémie (**BG**) future, selon différents calculs. Plus d'infos → [Wiki - « courbes de prédiction »](#aaps-screens-prediction-lines).
 
-**Profile** (Profil) = les réglages de traitement de base de l'utilisateur (débit basal, **DIA**, **IC**, **ISF**, cible de glycémie (**BG**)). **AAPS** utilise seulement les profils créés dans **AAPS** (**Gestion** → **Profil**), mais les **Profils** **Nightscout** peuvent être copiés (synchronisés) dans **AAPS**. Plus d'infos → [Wiki - « Votre profil AAPS »](../SettingUpAaps/YourAapsProfile.md).
+**Profile** (Profil) = les réglages de traitement de base de l'utilisateur (débit basal, **DIA**, **IC**, **ISF**, cible de glycémie (**BG**)). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Plus d'infos → [Wiki - « Votre profil AAPS »](../SettingUpAaps/YourAapsProfile.md).
 
 **Profile switch** (Changement de profil) = passage (temporaire) du **Profil** de l'utilisateur à un autre **Profil** enregistré dans **AAPS**.
 

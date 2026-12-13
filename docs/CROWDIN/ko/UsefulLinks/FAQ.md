@@ -397,7 +397,7 @@ dev 버전은 실제 루프용이 아니라 테스트용입니다: 계속하기 
 
 #### Nightscout 웹사이트에서 입력한 처치가 적용되지 않습니다
 
-그것은 [강화 모드](#client-master-control-hardened-mode)입니다. 클라이언트 제어가 켜져 있는 동안 — 간단 모드에서는 항상 — **AAPS**는 페어링된 클라이언트에서 온 변경만 받고, Nightscout 웹사이트나 다른 앱에서 온 변경은 받지 않습니다. 대신 페어링된 **AAPSClient**에서 입력하십시오.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 대신 페어링된 **AAPSClient**에서 입력하십시오.
 
 ### 알림과 경고
 

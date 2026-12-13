@@ -1,4 +1,6 @@
-# Gydytojams – bendras AAPS įvadas ir vadovas
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Šis puslapis yra bendras įvadas gydytojams. Paskutinį kartą jis peržiūrėtas 2026 m. birželio mėn. AAPS nuolat tobulinama, todėl tiksliausios ir naujausios informacijos visada ieškokite [pagrindinėje AAPS dokumentacijoje](../index.md).
@@ -20,7 +22,7 @@ Norint pradėti naudoti AAPS, reikia atlikti šiuos veiksmus:
 
 Be uždaro ciklo sistemos, pacientas, sergantis cukriniu diabetu, gauna duomenis iš savo pompos ir NGJ, nusprendžia, ką daryti, ir imasi atitinkamų veiksmų.
 
-Su automatiniu insulino tiekimu sistema daro tą patį: renka duomenis iš pompos, NGJ ir kitų vietų, kur registruojama informacija (pvz., Nightscout). Šią informaciją ji naudoja skaičiavimams ir nusprendžia, kiek daugiau ar mažiau insulino reikia (daugiau ar mažiau nei profilio valandinė bazė). Reikiamus pakeitimus ji atlieka laikinomis valandinėmis bazėmis, kad KG išliktų tiksliniame intervale arba ilgainiui į jį sugrįžtų.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Jei įrenginys, kuriame veikia AAPS, sugenda arba atsiduria per toli nuo pompos, pasibaigus paskutinei laikinai valandinei bazei pompa vėl veikia kaip įprasta pompa su iš anksto užprogramuota valandine baze.
 
@@ -35,7 +37,7 @@ Android įrenginys turi:
 
 Kai tik įrenginys surenka duomenis, algoritmas juos analizuoja ir priima sprendimus remdamasis nustatymais (insulino jautrumo faktorius, insulino ir angliavandenių santykis, insulino veikimo trukmė, tikslinė glikemija ir kt.). Jei reikia, duoda komandą pompai, kad koreguotų insulino leidimą.
 
-Čia taip pat kaupiama visa informacija apie bolusus, angliavandenių suvartojimą ir laikinus tikslo / diapazono pokyčius, iš pompos ar Nightscout, ir ji naudojama apskaičiuoti insulino suleidimo kiekį.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## How does it know what to do?
 

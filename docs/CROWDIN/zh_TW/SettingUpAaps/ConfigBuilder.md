@@ -41,7 +41,7 @@
 
 ![外掛的設定——手機圖示表示偏好設定已同步](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-**沒有**圖示的項目會**依裝置個別設定**。最重要的例子是 **NSClientV3（通訊）**連線本身 — **Nightscout URL**、**存取權杖**和 **WebSocket** 都是在各支手機上分別設定，因此旁邊**不會**顯示手機圖示。
+**沒有**圖示的項目會**依裝置個別設定**。 The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

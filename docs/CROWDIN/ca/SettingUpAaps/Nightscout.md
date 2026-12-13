@@ -6,7 +6,7 @@
 
 Nightscout és el servidor d'informes i de monitoratge d'**AAPS**: **AAPS** hi envia les vostres dades, i vosaltres o els vostres cuidadors les mireu al lloc web de Nightscout o en aplicacions de seguiment. Conté les vostres dades mèdiques, els perfils i els tractaments, per això val la pena pensar com protegir el vostre lloc web de Nightscout.
 
-A **AAPS** 4, el control remot no passa pel lloc web de Nightscout. Mentre el control des del client està activat ([mode reforçat](#client-master-control-hardened-mode)), **AAPS** **no aplica** els tractaments ni els objectius escrits directament a Nightscout. Les ordres remotes arriben en canvi des d'un **AAPSClient** emparellat; vegeu [Control principal ↔ client (control remot signat)](#client-master-control).
+A **AAPS** 4, el control remot no passa pel lloc web de Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Les ordres remotes arriben en canvi des d'un **AAPSClient** emparellat; vegeu [Control principal ↔ client (control remot signat)](#client-master-control).
 
 Aneu amb molt de compte si feu servir Nightscout com a font de glucèmia d'AAPS.
 
@@ -20,25 +20,12 @@ L'`API_SECRET` de Nightscout és la contrasenya principal del vostre lloc: no la
 
 ### Configuració d'AAPS
 
-Acceptar dades de Nightscout (canvis de perfil, tractaments, ...) és opcional i està desactivat per defecte. Els interruptors que es descriuen a continuació estan amagats mentre el control des del client està activat (mode reforçat) i en [mode simple](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Obriu la configuració de **Sincronització** del plugin NSClientV3 d'una d'aquestes maneres: 1) **Configuració** (icona de l'engranatge a la pantalla principal) -> **NSClientV3** -> **Sincronització**, o 2) **Configurador** (menú ☰) -> **Comunicació** -> «**Configuració**» sota NSClientV3.
-* Activeu «Enviar dades a NS».
-* «Enviar dades de glucèmia a NS» és a la configuració del vostre origen de glucèmia (**Configurador → Origen glucèmia → Configuració**). Activeu-ho, tret que la font de glucèmia d'AAPS sigui Nightscout: en aquest cas **no** ho activeu.
-* No activeu «Rebre dades de CGM de NS» tret que Nightscout sigui la vostra font de glucèmia.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### No sincronitzar des de Nightscout
-
-Si manteniu desactivades totes les opcions «Rebre … de NS», AAPS no farà servir cap canvi de Nightscout:
-
-![Només enviar a Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Acceptar canvis de Nightscout
-
-Si activeu aquestes opcions, podeu canviar la configuració d'AAPS des de Nightscout, per exemple modificar i canviar perfils, objectius temporals i afegir carbohidrats que AAPS tindrà en compte. Només es mostren quan el control des del client i el mode simple estan desactivats.  
-Tingueu en compte que els tractaments d'insulina només s'utilitzaran per als càlculs, com «No fer bolus, només registrar».
-
-![Opcions de recepció de Nightscout activades](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Altres opcions de seguretat
 

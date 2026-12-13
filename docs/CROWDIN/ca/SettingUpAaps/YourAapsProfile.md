@@ -329,13 +329,7 @@ Com que són un paràmetre bàsic del vostre sistema de llaç, els vostres **Per
 
 ### Editar perfils des de Nightscout
 
-Si ho activeu, **AAPS** pot rebre els canvis de **Perfil** fets directament a Nightscout. L'opció es diu «**Rebre el magatzem de perfils de NS**» i forma part de les opcions d'**Acceptació de dades de Nightscout** (acceptar dades de Nightscout està desactivat per defecte, vegeu el [pas Control des de clients de l'Assistent de configuració](../SettingUpAaps/SetupWizard.md)); la podeu trobar ràpidament amb la **barra de cerca** de la pantalla principal. Mentre el control des de clients està activat, l'opció està amagada i **AAPS** no accepta canvis de perfil de Nightscout ([mode reforçat](#client-master-control-hardened-mode)); en lloc d'això, editeu el perfil en un client emparellat, o carregueu-lo una vegada amb **Sincronització completa**.
-
-Això pot ser útil quan aneu a fer canvis grans en un **Perfil** més complex. Es poden introduir més fàcilment des de la interfície web, _per exemple_ per copiar a mà dades d'un full de càlcul.
-
-Per fer-ho, però, és important duplicar tot el **registre de la base de dades**, que conté diversos perfils, a l'editor de Nightscout (fletxa blava a la captura de pantalla de sota). Els registres nous de la base de dades porten llavors la data actual. Després de desar, el **Perfil** canviat o nou es pot activar a **AAPS** amb un [canvi de perfil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) normal.
-
-![Duplicar registres de la base de dades](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Comparar dos perfils

@@ -173,7 +173,7 @@ HbA1c: оценка на очаквания гликиран хемоглоби�
 
 ![Портал за лечения](../images/Maintenance/TreatmentsView5.png)
 
-Този раздел показва всички бележки и записи от портала за лечения, записани в Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Текущ режим

@@ -173,7 +173,7 @@ Vous pouvez utiliser le bouton **Dupliquer** affiché sur la ligne **2** pour fa
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-Cet onglet montre toutes les notes et saisies du careportal enregistrées dans Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Mode de fonctionnement

@@ -14,7 +14,7 @@ __AAPS__ 提供了多种功能，用于远程监控患 1 型糖尿病的孩子�
 
 ## 远程监控的工具和应用程序
 
-- 在网页浏览器中使用 [Nightscout](https://nightscout.github.io/)（主要用于显示数据）。
+- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
 - [__AAPSClient__](AapsClient.md) 是 __AAPS__ 的精简版本，可以跟踪主机上的 __AAPS__，并且在**配对**后可以发送远程指令：碳水化合物、__临时目标__、__配置文件切换__，甚至大剂量（请参阅 [主机 ↔ 客户端控制](#client-master-control)）。共有 3 个应用：[可下载 AAPSClient、AAPSClient2 和 AAPSClient3](https://github.com/nightscout/AndroidAPS/releases/)，因此一名照护者可以在同一部手机上跟踪最多三个不同的人（例如两个患 1 型糖尿病的孩子，每人都有自己的 Nightscout 账户和主机 __AAPS__）。
 - 如果您使用原版 Dexcom 应用，可以使用 Dexcom Follow（仅血糖值）。
 - 关注者模式下的 [xDrip](../CompatibleCgms/xDrip.md)（主要是血糖值和**警报**）。
@@ -25,7 +25,7 @@ __AAPS__ 提供了多种功能，用于远程监控患 1 型糖尿病的孩子�
 
 对于有 1 型糖尿病孩子的家庭，智能手表可以是帮助管理 __AAPS__ 的非常有用的工具。有几种不同的选项：
 
-- 选项 1 - 如果照护者的手机上安装了 __AAPSClient__，可以在与照护者手机连接的兼容智能手表上安装 [AAPSClient Wear OS 应用](https://github.com/nightscout/AndroidAPS/releases/)。它会显示当前__血糖__、闭环状态和大剂量历史，并可以输入碳水化合物、设置__临时目标__和更改__配置文件__。如果客户端已与主机**配对**，手表也可以发起**大剂量**：指令会通过客户端转发给主机，由主机确认并输注（请参阅 [主机 ↔ 客户端控制](#client-master-control)）。
+- 选项 1 - 如果照护者的手机上安装了 __AAPSClient__，可以在与照护者手机连接的兼容智能手表上安装 [AAPSClient Wear OS 应用](https://github.com/nightscout/AndroidAPS/releases/)。 This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
 - 选项 2 - 也可以构建 [AAPS Wear OS 应用](../WearOS/WearOsSmartwatch.md)，并安装在兼容的智能手表上。手表与孩子的手机连接，但由照护者佩戴。它包括上面列出的所有功能，还可以直接输注大剂量胰岛素，无需从孩子身上取出手机。
 - 选项 3 - 仅显示：**AAPS** 不直接支持的手表（小米、Amazfit，或显示小工具的 Wear OS 手表）可以通过 WatchDrip+ 或 GlucoDataHandler 等配套应用显示血糖、IOB、COB 和闭环状态。数据来自与手表连接的 **AAPS** 或 **AAPSClient** 手机上的**外部配套应用**插件。请参阅 [外部配套应用](#watches-external-companion-apps)。
 

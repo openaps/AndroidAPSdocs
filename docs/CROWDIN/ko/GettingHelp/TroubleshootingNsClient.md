@@ -8,7 +8,7 @@ Nightscout에서 아무도 사용자를 팔로우하지 않는다면 배터리�
 
 * 불안정한 연결은 어떻게 알 수 있습니까?
 
-NSClient 화면(**구성** > **통신** > **NSClientV3** > **플러그인 열기**)을 열고 **상태**와 로그를 확인하십시오. 웹소켓이 활성화되어 있으면 상태는 "connected"로 계속 유지되어야 하며, 로그에 재연결 메시지가 거의 없어야 합니다. 재연결이 많이 보이면 문제가 있는 것입니다.
+NSClient 화면(**구성** > **통신** > **NSClientV3** > **플러그인 열기**)을 열고 **상태**와 로그를 확인하십시오. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. 재연결이 많이 보이면 문제가 있는 것입니다.
 
 * 재시작
 
@@ -34,11 +34,17 @@ Azure에서 연결 문제를 피하는 방법은 Application settings에서 HTTP
 
     {admonition} 원격 제어에는 웹소켓이 필요합니다
     :class: important
-    **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. 웹소켓 연결이 계속 끊기면 원격 제어가 작동하지 않습니다. 데이터 동기화는 계속 작동하지만 더 느려집니다. Nightscout 호스트가 웹소켓을 지원해야 합니다.
+    **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. The main phone uses one only while **Allow client control** is on. 웹소켓 연결이 계속 끊기면 원격 제어가 작동하지 않습니다. 데이터 동기화는 계속 작동하지만 더 느려집니다. Nightscout 호스트가 웹소켓을 지원해야 합니다.
 
 * Nightscout에서 혈당 측정값을 받지 못함
 
-**AAPS**가 Nightscout에 올바르게 연결되지만 혈당이 N/A로 표시되면: [NSClientV3 설정](#Preferences-nsclient)에서 **동기화**를 열고 **NS에서 CGM 데이터 받기**를 켜십시오. 클라이언트 제어가 켜져 있는 동안([강화 모드](#client-master-control-hardened-mode))에는 이 옵션이 숨겨집니다. 이 경우 **구성** → **혈당 출처**에서 **NSClient 혈당**이 선택되어 있는지 확인하십시오.
+If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Full sync loads nothing, or only food
+
+**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
 
 * 그래도 오류가 계속 발생한다면...
 

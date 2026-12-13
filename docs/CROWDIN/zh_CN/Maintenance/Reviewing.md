@@ -173,7 +173,7 @@ HbA1c: 基于 CGM 测量平均值估算的糖化血红蛋白值。此为指示�
 
 ![护理记录](../images/Maintenance/TreatmentsView5.png)
 
-此选项卡显示记录在 Nightscout 中的所有备注和护理记录条目。
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Running mode

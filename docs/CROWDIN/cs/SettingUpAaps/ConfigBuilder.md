@@ -41,7 +41,7 @@ Stejná ikona se zobrazuje také **uvnitř nastavení**, vedle jednotlivých př
 
 ![Nastavení pluginu – ikona mobilu označuje synchronizované předvolby](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Položky **bez** ikony se nastavují **zvlášť v každém zařízení**. Nejdůležitějším příkladem je samotné připojení **NSClientV3 (Komunikace)** – **URL Nightscoutu**, **přístupový token** a **websockety** se nastavují na každém telefonu zvlášť, proto u nich ikona mobilu **není**.
+Položky **bez** ikony se nastavují **zvlášť v každém zařízení**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

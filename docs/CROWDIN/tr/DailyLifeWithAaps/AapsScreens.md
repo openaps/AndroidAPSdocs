@@ -148,9 +148,8 @@ Her seçimden sonra bir onay gerekir.
 Neden yinelenen KŞ verileri aldığınızı bulmanız gerekiyor:
 
 * Nightscout sitenizde Dexcom bridge etkin mi? Nightscout kurulumunuzun yönetim panelinde "enable" değişkenini düzenleyin ve oradaki "bridge" kısmını silerek bridge'i devre dışı bırakın. (Heroku için [ayrıntıları burada bulabilirsiniz](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* KŞ'nizi Nightscout'a birden fazla kaynak mı yüklüyor? BYODA uygulamasını kullanıyorsanız, yüklemeyi **AAPS**'te etkinleştirin, ancak xDrip kullanıyorsanız orada etkinleştirmeyin.
+* KŞ'nizi Nightscout'a birden fazla kaynak mı yüklüyor? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * KŞ'nizi alan ama onu Nightscout sitenize tekrar yükleyen takipçileriniz var mı?
-* Son çare: [NSClient ayarlarında](#Preferences-nsclient) Senkronizasyon ayarlarını seçin ve "NS'den CGM verilerini al" seçeneğini devre dışı bırakın.
 
 Uyarıyı hemen kaldırmak ve döngünün yeniden düzeltme yapmasını sağlamak için yinelenen kayıtları KŞ kaynağı ekranından silin: alt çubuktaki kısayola dokunun. Yinelenen ölçüm kırmızı ile vurgulanır. Seçmeye başlamak için bir ölçüme uzun basın, yinelenenleri işaretleyin ve sağ üstteki çöp kutusu simgesine dokunun.
 

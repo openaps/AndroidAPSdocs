@@ -41,7 +41,7 @@ La stessa icona compare anche **dentro le impostazioni**, accanto alle singole p
 
 ![Le impostazioni di un plugin: l'icona del telefono indica le preferenze sincronizzate](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Le voci **senza** l'icona sono configurate **su ogni dispositivo**. L'esempio più importante è la connessione **NSClientV3 (Comunicazione)**: l'**URL di Nightscout**, il **token di accesso** e i **websocket** si impostano su ogni telefono separatamente, quindi **non** mostrano l'icona del telefono.
+Le voci **senza** l'icona sono configurate **su ogni dispositivo**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

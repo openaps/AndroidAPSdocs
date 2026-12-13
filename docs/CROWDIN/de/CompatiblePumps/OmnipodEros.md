@@ -862,7 +862,7 @@ Pods fallen gelegentlich aus unterschiedlichen Gründen aus, u. a. wegen Hardwar
 
 ### Verhindere Pod Fehler 49
 
-Dieser Fehler hängt mit einem fehlerhaften Pod-Status für einen Befehl oder einem Fehler während der Insulinabgabe zusammen. Wir empfehlen, die Nightscout-Synchronisierung auf *nur hochladen* zu stellen: Lass in den Synchronisierungseinstellungen des Nightscout-Clients alle Optionen „… von NS empfangen“ deaktiviert (siehe [Nightscout](../SettingUpAaps/Nightscout.md)), um mögliche Fehler zu vermeiden.
+Dieser Fehler hängt mit einem fehlerhaften Pod-Status für einen Befehl oder einem Fehler während der Insulinabgabe zusammen. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Pumpe nicht erreichbar Alarme
 

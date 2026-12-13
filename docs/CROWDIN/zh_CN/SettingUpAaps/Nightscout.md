@@ -6,7 +6,7 @@
 
 Nightscout 是 **AAPS** 的报告和监控服务器：**AAPS** 把您的数据上传到 Nightscout，您或您的照护者可以在 Nightscout 网站或关注者应用中查看这些数据。它保存着您的医疗数据、配置文件和治疗记录，所以值得考虑如何保护您的 Nightscout 网站。
 
-在 **AAPS** 4 中，远程控制不经过 Nightscout 网站。当客户端控制开启时（[强化模式](#client-master-control-hardened-mode)），直接在 Nightscout 中输入的治疗或目标**不会被** **AAPS** 采用。远程命令改为来自已配对的 **AAPSClient**，请参见[主机 ↔ 客户端控制](#client-master-control)。
+在 **AAPS** 4 中，远程控制不经过 Nightscout 网站。 Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 远程命令改为来自已配对的 **AAPSClient**，请参见[主机 ↔ 客户端控制](#client-master-control)。
 
 如果使用 Nightscout 作为 AAPS 的血糖数据来源，请务必非常小心。
 
@@ -20,25 +20,12 @@ Nightscout的`API_SECRET`是您的站点主密码：请勿公开分享。
 
 ### AAPS设置
 
-接受来自 Nightscout 的数据（配置文件更改、治疗等）是可选的，默认关闭。当客户端控制开启时（强化模式）以及在[简单模式](#preferences-simple-mode)下，下面介绍的开关会被隐藏。
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* 打开 NSClientV3 插件的 **同步** 设置，有两种方法： 1) **设置**（主界面上的齿轮图标）-> **NSClientV3** -> **同步**，或 2) **配置**（☰ 菜单）-> **通讯** -> NSClientV3 下的 "**设置**"。
-* 启用 "上传数据到 NS"。
-* "上传血糖数据到 NS" 在您的血糖来源的设置中（**配置 → 血糖来源 → 设置**）。请启用它，除非您的 AAPS 血糖数据来源是 Nightscout：这种情况下**不要**启用它。
-* 除非 Nightscout 是您的血糖数据来源，否则不要启用 "从 NS 接收 CGM 数据"。
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### 不要从Nightscout同步
-
-关闭所有 "从 NS 接收……" 选项，可以确保 AAPS 不会使用 Nightscout 中的任何更改：
-
-![Nightscout仅上传](../images/preferences/settings_nsclient_sync.png)
-
-#### 接受来自Nightscout的更改
-
-启用这些选项后，您可以通过 Nightscout 更改 AAPS 的设置，例如修改和切换配置文件、临时目标以及添加碳水化合物，AAPS 会考虑这些数据。只有当客户端控制和简单模式都关闭时，这些选项才会显示。  
-请注意，胰岛素治疗只会像 "不输注大剂量，仅记录" 那样用于计算。
-
-![已启用的 Nightscout 接收选项](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### 其他安全设置
 

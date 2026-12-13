@@ -75,11 +75,11 @@ Ensimmäisellä käynnistyskerralla **AAPSClient** suorittaa saman **Ohjattu kä
 
 1. **Tervetuloa**, **käyttöoikeussopimus**, **käyttöoikeudet** ja **pääsalasana** – samat kuin pääsovelluksessa, katso [AAPS:n ohjattu käyttöönotto](../SettingUpAaps/SetupWizard.md).
 2. Client **ei** kysy **yksiköitä** eikä **ala- ja ylärajaa**: se hakee ne pääpuhelimesta heti, kun se on yhdistetty Nightscoutiin. Näet ne myöhemmin kohdassa **Asetukset**, jossa pieni **puhelinkuvake** näyttää, että ne on [synkronoitu pääpuhelimen kanssa](#client-master-config-prefs). Niitä voi muokata vain, kun master on tavoitettavissa.
-3. **Määritä masterista** – avaa masterissa **Hallinta → Valtuutetut clientit**, lisää tämä puhelin **QR-koodilla** ja napauta tässä **Skannaa QR-koodi**. Yksi skannaus määrittää Nightscoutin tämän puhelimen omalla käyttötunnisteella ja, jos koodi sisältää pariksi yhdistämisen, yhdistää myös puhelimen pariksi. Puhelin ottaa myös instanssinimekseen nimen, jolla se lisättiin masterissa (aksentilliset kirjaimet muuttuvat tavallisiksi kirjaimiksi, ”Miloš” muuttuu muotoon ”Milos”). **Skannauksen jälkeen käyttöönotto on valmis**: ohjattu toiminto sulkeutuu, koska seuraavat vaiheet näyttäisivät vain sen, mitä koodi jo teki. Jos sinulla ei ole QR-koodia, ohita tämä vaihe. (Ei tietokoneella: siinä ei ole kameraa, katso [Sovelluksen hankkiminen](#aapsclient-platforms).)
+3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Yksi skannaus määrittää Nightscoutin tämän puhelimen omalla käyttötunnisteella ja, jos koodi sisältää pariksi yhdistämisen, yhdistää myös puhelimen pariksi. Puhelin ottaa myös instanssinimekseen nimen, jolla se lisättiin masterissa (aksentilliset kirjaimet muuttuvat tavallisiksi kirjaimiksi, ”Miloš” muuttuu muotoon ”Milos”). **Skannauksen jälkeen käyttöönotto on valmis**: ohjattu toiminto sulkeutuu, koska seuraavat vaiheet näyttäisivät vain sen, mitä koodi jo teki. Jos sinulla ei ole QR-koodia, ohita tämä vaihe. (Ei tietokoneella: siinä ei ole kameraa, katso [Sovelluksen hankkiminen](#aapsclient-platforms).)
 
    ![Määritä masterista -vaihe ja Skannaa QR-koodi -painike](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Viestintä** – lisäosaluettelossa on vain se, mitä seuraaja tarvitsee (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). Jos et skannannut QR-koodia, ota käyttöön **NSClientV3** ja syötä **sama Nightscout URL** kuin pääpuhelimessa sekä käyttötunniste (access token), ja ota **websocketit** käyttöön – täsmälleen kuten kohdassa [Synkronointi](#RemoteControl_aapsclient) kuvataan. Websocket-yhteys on **pakollinen** etäohjauksessa **AAPSClient**-sovelluksesta, molemmissa puhelimissa.
+4. **Viestintä** – lisäosaluettelossa on vain se, mitä seuraaja tarvitsee (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
 
    ![Viestintä-vaihe clientissa](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Ensimmäisellä käynnistyskerralla **AAPSClient** suorittaa saman **Ohjattu kä
 
 ## Pariksi yhdistäminen masterin kanssa
 
-Avaa **masterissa** **Hallinta → Valtuutetut clientit** ja lisää client. Pariksi voi yhdistää kahdella tavalla:
+On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Pariksi voi yhdistää kahdella tavalla:
 
 - **QR-koodilla** (nopein, jos puhelimessa on kamera): skannaa koodi ohjatun toiminnon vaiheessa ”**Määritä masterista**” tai kohdasta **Hallinta → Yhdistä pariksi masterin kanssa → Skannaa QR-koodi** ja vahvista valitsemalla ”**Käytä**”. Se määrittää myös Nightscoutin.
 - **PIN-koodilla**: avaa **clientissa** yllä mainittu ohjatun toiminnon vaihe (tai **Hallinta → Yhdistä pariksi masterin kanssa**), kirjoita masterissa näkyvä kertakäyttöinen PIN-koodi ja paina ”**Yhdistä pariksi**”. Client näyttää sitten, keneen se on luottamassa – vahvista valitsemalla ”**Yhdistä pariksi**”:
 
 ![Vahvistus clientissa ennen pariksi yhdistämisen viimeistelyä](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Kun pariksi yhdistäminen onnistuu ohjatussa toiminnossa, käyttöönotto päättyy ja aloitusnäyttö avautuu. Masterissa client näkyy tilassa **Aktiivinen** [Valtuutetut clientit](#client_master_master_setup) -luettelossa. Sen jälkeen **Hallinta → Yhdistä pariksi masterin kanssa** näyttää tekstin ”*Jo yhdistetty pariksi*”, puhelimen roolin ja sen, onko kovennettu tila päällä:
+Kun pariksi yhdistäminen onnistuu ohjatussa toiminnossa, käyttöönotto päättyy ja aloitusnäyttö avautuu. Masterissa client näkyy tilassa **Aktiivinen** [Valtuutetut clientit](#client_master_master_setup) -luettelossa. Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
 
-![Hallinta → Yhdistä pariksi masterin kanssa pariksi yhdistetyssä clientissa: Jo yhdistetty pariksi, Rooli: Omainen, kovennettu tila päällä](../images/v4/ClientMaster/pair_with_master_client.png) Koko pariksi yhdistämisen menettely, tietoturvatiedot ja vianmääritys ovat sivulla [Master ↔ Client -ohjaus](#client_master_client_setup).
+![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Koko pariksi yhdistämisen menettely, tietoturvatiedot ja vianmääritys ovat sivulla [Master ↔ Client -ohjaus](#client_master_client_setup).
 
 Pariksi yhdistämisen jälkeen client saa masterilta oman Nightscout-käyttötunnisteen (jos masterissa on admin-käyttötunniste), jossa on vain clientin tarvitsemat oikeudet, ja lopettaa mahdollisesti syöttämäsi käyttötunnisteen käytön. **AAPSClient** ei koskaan itse kirjoita hoitoja tai verensokeriarvoja Nightscoutiin: kaikki, mitä se tekee, lähetetään masterille, joka kirjoittaa ne. Katso [Clientin oma Nightscout-käyttötunniste](#client-master-control-own-token).
 

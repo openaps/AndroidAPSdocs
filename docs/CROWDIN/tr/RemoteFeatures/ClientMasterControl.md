@@ -1,5 +1,5 @@
-(client-master-control)=
-# Ana birim ↔ İstemci kontrolü (imzalı uzaktan kumanda)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 **AAPS** sürüm 4'ten itibaren, **AAPSClient** çalıştıran bir takipçi telefon, Nightscout üzerinden tedavileri yalnızca *bildirmekten* çok daha fazlasını yapabilir: ana telefonla **eşleştirildikten** sonra, ana telefonun (**ana birim**) kontrol ettiği, onayladığı ve uyguladığı **imzalı komutlar** gönderebilir. Buna ana birimin pompasıyla bir **insülin bolusu** vermek de dahildir.
 
@@ -41,7 +41,7 @@ Bunun sizin için anlamı:
 - **Her istemci için bir rol**: her istemcinin ne yapabileceğine siz karar verirsiniz, *Salt okunur* rolünden *Yönetici* rolüne kadar. Bkz. [İstemci rolleri](#client-master-control-roles).
 - **İstemciden insülin bolusu**: ana birim bolusu kendi pompasıyla verir ve istemci iletimin ilerlemesini gösterir.
 - **Karar ana birimindir**: ana birim her eylemi kendi kısıtlamalarına göre sınırlar ve istemcide gösterilen onay metnini yazar.
-- **Tedaviyi yalnızca eşleştirilmiş istemciler değiştirir**: istemci kontrolü açıkken ana birim, doğrudan Nightscout'a yazılan tedavileri veya değişiklikleri artık kabul etmez. Bkz. [Güçlendirilmiş mod](#client-master-control-hardened-mode).
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **Her istemci kendi Nightscout belirtecini alır**. Bu belirteçte yalnızca bir istemcinin ihtiyaç duyduğu yetkiler vardır. Bkz. [İstemcinin kendi Nightscout belirteci](#client-master-control-own-token).
 - **Ana birim çevrimdışı**: eylemler açık bir mesajla engellenir.
 - **Bir istemcinin erişimini kaldırmak** tek dokunuş gerektirir (her istemci için). Tüm istemcileri durdurmak için ana birimdeki anahtarı da kullanabilirsiniz.
@@ -57,7 +57,7 @@ Bir istemciden başlatılabilecek eylemler: **bolus**, **karbonhidrat / yKarb**,
 - **Ana birim**, normal `full` **AAPS** sürümünü çalıştırır ve pompanıza bağlıdır.
 - **Ana birim**, Nightscout'unuzla **NSClientV3** kullanır ve *bağlı* durumunu gösterir. Ana birime Nightscout'unuzun bir **yönetici (admin) belirtecini** verin: bununla ana birim her istemci için ayrı bir belirteç oluşturabilir ve bunu istemciye QR kodu olarak gösterebilir.
 - **İstemci**, **[AAPSClient](AapsClient.md)** çalıştırır (veya başka hastalar için **AAPSClient2** / **AAPSClient3**. Bkz. [AAPSClient, AAPSClient2 ve AAPSClient3 hakkında](#remotecontrol-aapsclient-versions)). **Aynı** Nightscout'u kullanmalıdır. İstemciyi ana birimin QR kodu ile kurarsanız, istemci Nightscout adresini ve belirtecini ana birimden alır. Aksi halde önce istemcide **NSClientV3**'ü kendiniz kurun.
-- **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. Bir komut yalnızca birkaç saniye geçerlidir: websocket'ler olmadan geç ulaşmak yerine başarısız olur. İstemci kontrolü açıkken **AAPS**, ana birimde ve eşleştirilmiş istemcilerde websocket'leri açık tutar. Nightscout sunucunuz websockets desteklemelidir.
+- **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. Bir komut yalnızca birkaç saniye geçerlidir: websocket'ler olmadan geç ulaşmak yerine başarısız olur. A client always uses a websocket. The master uses one while **Allow client control** is on. Nightscout sunucunuz websockets desteklemelidir.
 ```
 
 Eşleştirme ve senkronizasyon iki farklı şeydir:
@@ -74,7 +74,7 @@ Eşleştirme ve senkronizasyon iki farklı şeydir:
 
 Ana birimde **Yönet** ekranını açın ve **Yetkili istemciler** öğesini seçin.
 
-**İstemci kontrolüne izin ver** seçeneğini açın (varsayılan olarak **kapalıdır**). Bu, ana kapatma anahtarıdır: kapalıyken hiçbir istemci komut gönderemez, ancak eşleştirilmiş istemcileriniz silinmez. Böylece anahtarı daha sonra tekrar açabilirsiniz. Anahtarı açmak [Güçlendirilmiş mod](#client-master-control-hardened-mode) özelliğini de açar. Bu, "*Güçlendirilmiş mod açık*" olarak ve açıklama veren bir **(i)** ile gösterilir. [Basit mod](#preferences-simple-mode) içinde istemci kontrolü her zaman açıktır, bu yüzden anahtar gösterilmez.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). Bu, ana kapatma anahtarıdır: kapalıyken hiçbir istemci komut gönderemez, ancak eşleştirilmiş istemcileriniz silinmez. Böylece anahtarı daha sonra tekrar açabilirsiniz. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![Ana birimdeki Yetkili istemciler ekranı](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Ana birimin QR kodunu iki yerde taratabilirsiniz:
 
 İlk seferde **AAPSClient**, **kamera** izni ister. İzni reddederseniz, ekran kameranın gerekli olduğunu söyler. İzni **Tekrar dene** ile verebilir veya bunun yerine PIN ile eşleştirebilirsiniz.
 
-Kamerayı koda doğrultun. İstemci, kodun ne yaptığını gösterir (Nightscout adresi ve eşleştirme yapan bir kod için eşleşeceği ana birim) ve "**Bu kod kullanılsın mı?**" diye sorar. **Kullan** düğmesine dokunun: istemci **NSClientV3**'ü açar, Nightscout adresini ve belirtecini koddakilerle değiştirir ve websocket'leri açar. Eşleştirme yapan bir kod telefonu da eşleştirir. Telefon Nightscout'a bağlanır bağlanmaz ana birime "merhaba" (Hello) mesajı gönderir.
+Kamerayı koda doğrultun. İstemci, kodun ne yaptığını gösterir (Nightscout adresi ve eşleştirme yapan bir kod için eşleşeceği ana birim) ve "**Bu kod kullanılsın mı?**" diye sorar. Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. Eşleştirme yapan bir kod telefonu da eşleştirir. Telefon Nightscout'a bağlanır bağlanmaz ana birime "merhaba" (Hello) mesajı gönderir.
 
 ![İstemcinin Ana birimden kurulumu yapın sihirbaz adımı](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@ Eşleştirilmiş her istemcinin bir **rolü** vardır. Ana birim her komut için
 ---
 
 (client-master-control-hardened-mode)=
-## Güçlendirilmiş mod
+## What the master takes from Nightscout
 
-**İstemci kontrolüne izin ver** açıkken ana birim **güçlendirilmiş moddadır**: değişiklikleri yalnızca eşleştirilmiş istemcilerden kabul eder. Doğrudan Nightscout'ta (örneğin Nightscout web sitesinde veya diğer uygulamalarda) yapılan tedavileri, geçici hedefleri, profil değişikliklerini, çalışma modu değişikliklerini veya silme işlemlerini kabul **etmez**.
+The master takes changes only from paired clients. Doğrudan Nightscout'ta (örneğin Nightscout web sitesinde veya diğer uygulamalarda) yapılan tedavileri, geçici hedefleri, profil değişikliklerini, çalışma modu değişikliklerini veya silme işlemlerini kabul **etmez**. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- Nightscout'tan veri kabul etme ayarları (**NSClientV3 → Senkronizasyon**) güçlendirilmiş mod açıkken gizlenir. **AAPS** bu ayarları kapalıymış gibi kullanır.
-- Ana birim, KŞ dahil tüm verilerini Nightscout'a hâlâ **yükler** ve **websocket**'leri açık tutar.
-- Ana birim **KŞ değerlerini Nightscout'tan** alıyorsa, KŞ'yi hâlâ oradan alır.
-- **Yeni** bir ana birime geçmiş verileri yüklemek için **NSClientV3** içinde **Tam senkronizasyon** kullanın: profiller dahil Nightscout'taki her şeyi alır.
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - [SMS komutları](SMSCommands.md) bundan etkilenmez.
 
-Eşleştirilmiş bir istemci, ana birimin güçlendirilmiş modunu izler: websocket'leri açık tutar ve aynı Nightscout ayarları istemcide de gizlenir. Eşleştirilmemiş bir istemci kendi ayarlarını korur.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-[Basit mod](#preferences-simple-mode) güçlendirilmiş modu her zaman açar. Kapatmak için Basit moddan çıkın ve ana birimde **İstemci kontrolüne izin ver** seçeneğini kapatın.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Eşleştirilmiş bir istemcinin gönderdiği her şey ana birim tarafından imzalanır, kontrol edilir ve onaylanır. Nightscout web sitesine yazılan bir tedavi ise öyle değildir: Nightscout'unuza yazma erişimi olan herkes onu ekleyebilir. Güçlendirilmiş modda ana birimin yaptıklarını yalnızca imzalı komutlar değiştirebilir.
+Eşleştirilmiş bir istemcinin gönderdiği her şey ana birim tarafından imzalanır, kontrol edilir ve onaylanır. Nightscout web sitesine yazılan bir tedavi ise öyle değildir: Nightscout'unuza yazma erişimi olan herkes onu ekleyebilir. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@ Kaydedilen değerde yetki ana birimde olduğu için, ana birimin kontrol ettiği
 - **Her komut imzalanır** (HMAC). Ana birim, imzası eşleştirilmiş bir istemciyle eşleşmeyen her şeyi reddeder.
 - **Tekrar gönderme engellenir**: her istemci için ayrı, yalnızca artan bir sayaç kullanılır ve her komutun kısa bir geçerlilik süresi vardır, sonra **süresi dolar**.
 - **Nightscout'ta en az yetki**: her istemcinin [kendi Nightscout belirteci](#client-master-control-own-token) vardır. Bu belirteç yalnızca okuyabilir ve istemci kontrolü kanalına yazabilir. İstemci belirteci bir kez kullandıktan sonra, ana birim onun komutlarını yalnızca bu belirteçle kabul eder. İstemciyi kaldırmak belirteci siler.
-- **Yalnızca imzalı değişiklikler**: [güçlendirilmiş modda](#client-master-control-hardened-mode) ana birim, doğrudan Nightscout'a yazılan tedavi değişikliklerini yok sayar.
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **Ana birim paylaştığını imzalar**: ana birimin istemcileri için Nightscout'a koyduğu ayarlar, istemci listesi ve "ana birim çalışıyor" işareti, ana birimin imzasını taşır. Bir istemci bunları yalnızca imza ana birime aitse kabul eder. Bu yüzden başka bir istemcinin belirteci bunları değiştiremez. İstemci, ana birimin anahtarını eşleştirme sırasında öğrenir. Yalnızca Nightscout okuyan bir telefon ise bunu QR kodundan öğrenir. Reddedilen bir belge NSClient günlüğünde "*✕ SETTINGS … refused*" olarak görünür.
 - **Kontrol sizde kalır**: her istemciye ihtiyaç duyduğu [rolü](#client-master-control-roles) verin, bir istemcinin erişimini tek dokunuşla kaldırın veya **İstemci kontrolüne izin ver** ile her şeyi devre dışı bırakın.
 ```
@@ -385,7 +385,7 @@ Ana birimde **İstemci kontrolüne izin ver** seçeneğinin AÇIK olduğundan ve
 
 - ana birim telefonu uyanık ve **AAPS** çalışıyor,
 - iki telefon da **NSClientV3** içinde aynı Nightscout sitesine bağlı,
-- iki telefonda da **websocket**'ler açık.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 **AAPSClient** ile uzaktan kumanda için websocket'ler **zorunludur**. Websocket bağlantısı sürekli koparsa uzaktan kontrol çalışmaz. [NSClient'te Sorun Giderme](../GettingHelp/TroubleshootingNsClient.md) sayfasına bakın.
 
@@ -395,7 +395,7 @@ Ana birim her komutu kendi güncel durumuna göre yeniden kontrol eder: örneği
 
 **Nightscout web sitesinde girilen tedaviler uygulanmıyor**
 
-Bu, [güçlendirilmiş mod](#client-master-control-hardened-mode) açıkken beklenen bir durumdur. Tedavileri bunun yerine eşleştirilmiş bir istemcide girin.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Tedavileri bunun yerine eşleştirilmiş bir istemcide girin.
 
 ### Nightscout belirteçleri ve ayarları
 
@@ -422,7 +422,7 @@ Ana birimin ayarlar belgesini başka biri yazdı veya ana birimin yeni bir anaht
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

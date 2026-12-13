@@ -108,7 +108,7 @@
 
 **Predpovede** (Predictions) = predpovede **glykémie** do budúcnosti na základe rôznych výpočtov. Ďalšie informácie → [Wiki – „predikčné čiary“](#aaps-screens-prediction-lines).
 
-**Profil** (Profile) = základné nastavenia liečby používateľa (bazálna dávka, **DIA**, **IC**, **ISF**, cieľová **glykémia**). **AAPS** používa iba profily vytvorené v **AAPS** (**Spravovať** → **Profil**), ale **profily** z **Nightscoutu** sa dajú skopírovať (synchronizovať) do **AAPS**. Ďalšie informácie → [Wiki – „Váš profil AAPS“](../SettingUpAaps/YourAapsProfile.md).
+**Profil** (Profile) = základné nastavenia liečby používateľa (bazálna dávka, **DIA**, **IC**, **ISF**, cieľová **glykémia**). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Ďalšie informácie → [Wiki – „Váš profil AAPS“](../SettingUpAaps/YourAapsProfile.md).
 
 **Prepnutie profilu** (Profile switch) = (dočasné) prepnutie **profilu** používateľa na iný **profil** uložený v **AAPS**.
 

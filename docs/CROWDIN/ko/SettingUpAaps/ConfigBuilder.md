@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![플러그인 설정 — 휴대폰 아이콘은 동기화되는 설정을 표시합니다](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-아이콘이 **없는** 항목은 **기기마다** 따로 설정합니다. 가장 중요한 예는 **NSClientV3(통신)** 연결 자체입니다. **Nightscout URL**, **액세스 토큰**, **웹소켓**은 각 휴대폰에서 따로 설정하므로 휴대폰 아이콘이 **표시되지 않습니다**.
+아이콘이 **없는** 항목은 **기기마다** 따로 설정합니다. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

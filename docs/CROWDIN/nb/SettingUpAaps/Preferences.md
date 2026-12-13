@@ -166,7 +166,6 @@ Innstillingene for den valgte [BS-kilden](#Config-Builder-bg-source) vises som e
 
 ![Innstillinger > xDrip+ BS](../images/preferences/settings_xdrip.png)
 
-- **Last opp BS-data til NS**: la **AAPS** laste opp de mottatte BS-verdiene til Nightscout. Slå dette på bare hvis CGM-appen ikke allerede laster dem opp selv.
 - **Logg sensorbytte**: opprett automatisk en behandlingshendelse for sensorbytte når sensoren settes inn.
 
 ## Hovedskjermen
@@ -377,20 +376,14 @@ Når du bruker NSClientV3, må alle opplastere bruke Nightscout API v3. Hvis en 
 - Angi *Nightscout URL* (f.eks. <https://yoursitename.yourplatform.dom>).
 - **Pass på at URL-en er UTEN /api/v1/ på slutten.**
 - I Nightscout oppretter du et *[Admin-token](https://nightscout.github.io/nightscout/security/#create-a-token)* (krever [Nightscout 15](https://nightscout.github.io/update/update/) for å bruke V3-API-et) og skriver det inn i **Nightscout tilgangstoken** (ikke API Secret!). På **AAPSClient** kan du i stedet skanne QR-koden fra hovedtelefonen, som setter opp et eget token for klienten. En klient som er sammenkoblet med PIN, får sitt eget token fra hovedtelefonen etter sammenkoblingen. Se [Klientens eget Nightscout-token](#client-master-control-own-token).
-- Dette gjør at data kan leses og skrives mellom Nightscout-nettstedet og **AAPS**.
 - Dobbeltsjekk for skrivefeil her hvis du står fast i opplæringsmål 1.
-- La «Bruk websockets» være på (anbefalt). Websockets er **påkrevd** for fjernstyring fra **AAPSClient**, på begge telefonene.
 
 (Preferences-nsclient-synchronization)=
 ### Synkronisering
 
-![Synkroniseringsvalg](../images/preferences/settings_nsclient_sync.png)
+Fra **AAPS** 4.0.2 finnes det ingen synkroniseringsinnstillinger. **AAPS** laster opp alle dataene sine til Nightscout og henter derfra bare BS (når Nightscout er BS-kilden din), matlisten og dataene fra en **Full synkronisering**. Se [Hva hovedenheten tar imot fra Nightscout](#client-master-control-hardened-mode).
 
-Valgene for synkronisering avhenger av hvordan du vil bruke **AAPS**.
-
-Du kan velge hvilke data du vil [laste opp til og ned fra Nightscout](#Nightscout-aaps-settings).
-
-Mens klientstyring er på (alltid i Enkelmodus), er disse innstillingene skjult: **AAPS** er da i [herdet modus](#client-master-control-hardened-mode), tar ikke imot endringer gjort direkte i Nightscout og laster opp alle dataene sine.
+En websocket holder forbindelsen til Nightscout åpen, slik at data og kommandoer kommer frem med en gang. **AAPSClient** bruker alltid en. Hovedtelefonen bruker en bare mens **Tillat klientstyring** er på eller Nightscout er BS-kilden; ellers sjekker den Nightscout hvert 5. minutt.
 
 ### Alarmvalg
 
@@ -399,13 +392,14 @@ Mens klientstyring er på (alltid i Enkelmodus), er disse innstillingene skjult:
 - Alarmvalg lar deg velge hvilke Nightscout-alarmer appen skal bruke. **AAPS** alarmerer når en Nightscout-alarm utløses.
 - For at alarmene skal lyde, må du sette alarmverdiene Urgent High, High, Low og Urgent Low i [Nightscout-variablene](https://nightscout.github.io/nightscout/setup_variables/#alarms) dine.
 - De virker bare mens du har forbindelse til Nightscout, og er ment for foreldre/omsorgspersoner.
+- På hovedtelefonen virker de bare mens **Tillat klientstyring** er på eller Nightscout er BS-kilden, for bare da holder telefonen en websocket åpen.
 - Hvis du har **CGM**-kilden på telefonen din (f.eks. xDrip eller BYODA), bruk heller alarmene der i stedet for Nightscout-alarmer.
 - NS-kunngjøringer gjentar [kunngjøringer](https://nightscout.github.io/nightscout/discover/#announcement) fra Nightscout i **AAPS**-varslene.
 - Du kan endre terskelen for alarmene «gamle data» og «svært gamle data», som gis når det ikke er mottatt data fra Nightscout på en viss tid.
 
 ### Fjernstyring
 
-Bryteren «**Tillat klientstyring**» finnes ikke lenger i disse innstillingene: den ligger øverst i **Administrer → Autoriserte klienter**, der de sammenkoblede klientene administreres. Se den egne siden [Hovedenhet ↔ klientstyring](../RemoteFeatures/ClientMasterControl.md), inkludert [herdet modus](#client-master-control-hardened-mode), som denne bryteren slår på.
+**Tillat klientstyring** lar sammenkoblede **AAPSClient**-telefoner sende kommandoer til denne telefonen. Den er av som standard, også i Enkelmodus. Den samme bryteren ligger øverst i **Administrer → Autoriserte klienter**, der de sammenkoblede klientene administreres. Mens den er på, holder telefonen en websocket åpen mot Nightscout, og det bruker litt mer batteri. Bryteren vises ikke på **AAPSClient**. Se den egne siden [Hovedenhet ↔ klientstyring](../RemoteFeatures/ClientMasterControl.md).
 
 ### Tilkoblingsinnstillinger
 

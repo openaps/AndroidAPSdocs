@@ -1,5 +1,5 @@
-(client-master-control)=
-# 主机 ↔ 客户端控制（已签名的远程控制）
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client control
 
 从 **AAPS** 第 4 版起，运行 **AAPSClient** 的关注者手机不仅能通过 Nightscout *通告*治疗，还能做更多事情：与主手机**配对**后，它可以发送**已签名的命令**，由主手机（**主机**）检查、确认并执行，包括在主机的泵上输注**胰岛素大剂量**。
 
@@ -41,7 +41,7 @@
 - **每个客户端有一个角色**：您决定每个客户端可以做什么，从*只读*到*管理员*，请参阅[客户端角色](#client-master-control-roles)。
 - **来自客户端的胰岛素大剂量**：主机在自己的泵上输注，客户端显示输注进度。
 - **由主机决定**：主机根据自己的限制条件限制每个操作，并编写在客户端上显示的确认内容。
-- **只有已配对的客户端能更改治疗**：客户端控制开启时，主机不再接受直接在 Nightscout 中输入的治疗或更改，请参阅[强化模式](#client-master-control-hardened-mode)。
+- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
 - **每个客户端都有自己的 Nightscout 令牌**，只有客户端需要的权限，请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
 - **主机离线**：操作会被阻止，并显示清楚的消息。
 - **撤销客户端**只需点击一下（每个客户端单独操作），也可以用主机上的开关停止所有客户端。
@@ -57,7 +57,7 @@
 - **主机**运行普通的 `full` **AAPS** 构建版本，并连接到您的泵。
 - **主机**通过 **NSClientV3** 连接您的 Nightscout，并显示*已连接*。请给它一个您的 Nightscout 的**管理员令牌**：有了它，主机可以为每个客户端制作一个自己的令牌，并以二维码的形式显示给客户端。
 - **客户端**运行 **[AAPSClient](AapsClient.md)**（或用于更多患者的 **AAPSClient2** / **AAPSClient3**，请参阅[关于 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)）。它必须使用**同一个** Nightscout。如果您用主机的二维码来设置它，客户端会从主机获得 Nightscout 地址和令牌；否则请先自己在客户端上设置 **NSClientV3**。
-- 在两部手机上，websockets 对于通过 **AAPSClient** 进行远程控制都是**必需的**。命令只在几秒钟内有效：没有 websockets 时，命令会失败，而不会延迟到达。客户端控制开启时，**AAPS** 会在主机和已配对的客户端上保持 websockets 开启。您的 Nightscout 主机服务必须支持 websockets。
+- 在两部手机上，websockets 对于通过 **AAPSClient** 进行远程控制都是**必需的**。命令只在几秒钟内有效：没有 websockets 时，命令会失败，而不会延迟到达。 A client always uses a websocket. The master uses one while **Allow client control** is on. 您的 Nightscout 主机服务必须支持 websockets。
 ```
 
 配对和同步是两件不同的事：
@@ -74,7 +74,7 @@
 
 在主机上，打开**管理**界面，选择**已授权的客户端**。
 
-打开**允许客户端控制**（默认为**关闭**）。这是主机的总开关：关闭时，任何客户端都不能发送命令，但您已配对的客户端会保留，以后可以再次打开。打开它的同时也会打开[强化模式](#client-master-control-hardened-mode)，显示为“*强化模式开启*”，旁边有一个 **(i)** 按钮用于说明。在[简单模式](#preferences-simple-mode)下，客户端控制始终开启，因此不显示该开关。
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). 这是主机的总开关：关闭时，任何客户端都不能发送命令，但您已配对的客户端会保留，以后可以再次打开。 The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![主机上的“已授权的客户端”界面](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
 
 第一次扫描时，**AAPSClient** 会请求**摄像头**权限。如果您拒绝，界面会提示需要摄像头，您可以通过**重试**允许使用摄像头，或改用 PIN 码配对。
 
-将摄像头对准二维码。客户端会显示该二维码的作用（Nightscout 地址，如果是用于配对的二维码，还会显示要配对的主机），并询问“**使用此代码吗？**”。点击**使用**：客户端会开启 **NSClientV3**，用二维码中的 Nightscout 地址和令牌替换原有的地址和令牌，并开启 websockets。用于配对的二维码还会完成手机配对；手机一连接到 Nightscout，就会向主机发送问候消息。
+将摄像头对准二维码。客户端会显示该二维码的作用（Nightscout 地址，如果是用于配对的二维码，还会显示要配对的主机），并询问“**使用此代码吗？**”。 Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. 用于配对的二维码还会完成手机配对；手机一连接到 Nightscout，就会向主机发送问候消息。
 
 ![客户端上的“从主机进行设置”向导步骤](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -181,23 +181,23 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
 ---
 
 (client-master-control-hardened-mode)=
-## 强化模式
+## What the master takes from Nightscout
 
-当**允许客户端控制**开启时，主机处于**强化模式**：它只接受来自已配对客户端的更改。它**不**接受直接在 Nightscout 中（例如在 Nightscout 网站或其他应用中）做出的治疗、临时目标、配置文件更改、运行模式更改或删除操作。
+The master takes changes only from paired clients. 它**不**接受直接在 Nightscout 中（例如在 Nightscout 网站或其他应用中）做出的治疗、临时目标、配置文件更改、运行模式更改或删除操作。 Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-- 强化模式开启期间，接受来自 Nightscout 数据的设置（**NSClientV3 → 同步**）会被隐藏；**AAPS** 会把它们当作已关闭来处理。
-- 主机仍会把它的所有数据（包括血糖）**上传**到 Nightscout，并保持 **websockets** 开启。
-- 如果主机**从 Nightscout 获取血糖**，它仍然会从那里获取血糖。
-- 要在**新的**主机上加载历史记录，请使用 **NSClientV3** 中的**完全同步**：它会获取 Nightscout 中的所有内容，包括配置文件。
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout.
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - [短信指令](SMSCommands.md)不受影响。
 
-已配对的客户端跟随主机的强化模式：它保持 websockets 开启，同样的 Nightscout 设置在它上面也会被隐藏。未配对的客户端保留它自己的设置。
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-[简单模式](#preferences-simple-mode)总是会开启强化模式。要关闭强化模式，请退出简单模式，并在主机上关闭**允许客户端控制**。
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-已配对的客户端发送的所有内容都经过签名，并由主机检查和确认。在 Nightscout 网站上输入的治疗则不是这样：任何对您的 Nightscout 有写入权限的人都可以添加治疗。在强化模式下，只有已签名的命令才能改变主机的行为。
+已配对的客户端发送的所有内容都经过签名，并由主机检查和确认。在 Nightscout 网站上输入的治疗则不是这样：任何对您的 Nightscout 有写入权限的人都可以添加治疗。 This way only signed commands can change what the master does.
 ```
 
 ---
@@ -318,7 +318,7 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
 - **每条命令都经过签名**（HMAC）。主机会拒绝任何签名与已配对客户端不匹配的内容。
 - **防止重放**：每个客户端有一个只增不减的计数器，而且每条命令在短暂的有效时间后会**过期**。
 - **Nightscout 中的最小权限**：每个客户端都有[自己的 Nightscout 令牌](#client-master-control-own-token)，它只能读取，并且只能写入客户端控制通道。客户端用过该令牌后，主机就只接受用这个令牌发出的命令。移除客户端时会删除该令牌。
-- **只接受已签名的更改**：在[强化模式](#client-master-control-hardened-mode)下，主机会忽略直接在 Nightscout 中输入的治疗更改。
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **主机对它共享的内容签名**：主机为客户端放在 Nightscout 中的设置、客户端列表和“主机在线”标志都带有主机的签名。客户端只在签名属于主机时才接受它们，因此其他客户端的令牌无法更改它们。客户端在配对时获得主机的密钥；对于只读取 Nightscout 的手机，则从二维码获得。被拒绝的文档会在 NSClient 日志中显示为“*✕ SETTINGS … refused*”。
 - **控制权在您手中**：给每个客户端分配它需要的[角色](#client-master-control-roles)，点击一下即可撤销客户端，或用**允许客户端控制**关闭全部功能。
 ```
@@ -385,7 +385,7 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
 
 - 主机手机处于唤醒状态，并且 **AAPS** 正在运行，
 - 两部手机都在 **NSClientV3** 中连接到同一个 Nightscout 网站，
-- 两部手机都已启用 **websockets**。
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 从 **AAPSClient** 进行远程控制时，websockets 是**必需的**。如果 websocket 连接不断断开，远程控制就无法工作。请参阅 [NSClient 故障排除](../GettingHelp/TroubleshootingNsClient.md)。
 
@@ -395,7 +395,7 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
 
 **在 Nightscout 网站上输入的治疗没有被应用**
 
-这在[强化模式](#client-master-control-hardened-mode)下是正常的。请改为在已配对的客户端上输入。
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 请改为在已配对的客户端上输入。
 
 ### Nightscout 令牌和设置
 
@@ -422,7 +422,7 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

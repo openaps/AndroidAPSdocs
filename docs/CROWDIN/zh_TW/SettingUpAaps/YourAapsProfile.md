@@ -329,13 +329,7 @@
 
 ### 從 Nightscout 編輯個人設定
 
-如果已啟用，您可以在 Nightscout 直接變更**設定檔**，並將變更接收至 **AAPS**。此設定稱為「**從 NS 接收設定檔儲存庫**」，位於**Nightscout 資料接收**選項中（預設會關閉接收 Nightscout 資料的功能；請參閱[設定精靈的用戶端控制步驟](../SettingUpAaps/SetupWizard.md)）。您也可以使用主畫面的**搜尋列**快速找到此設定。啟用用戶端控制時，這項設定會隱藏，**AAPS** 也不會從 Nightscout 套用任何設定檔變更（[強化模式](#client-master-control-hardened-mode)）；請改在已配對的用戶端編輯設定檔，或使用 **完整同步** 載入一次。
-
-這在對更廣泛的 **設定檔** 進行重大更改之前可能會很有幫助。透過網頁介面輸入這些設定會更加方便，例如，手動從電子表格複製資料。
-
-不過，為此重要的是在 Nightscout 編輯器中複製整個 **數據庫記錄**，其中包含多個設定檔（見下方截圖中的藍色箭頭）。新的資料庫記錄將標示當前日期。保存後，更改/新增的 **設定檔** 可以通過常規的 [設定檔切換](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) 在 **AAPS** 中啟用。
-
-![複製資料庫紀錄](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### 比較兩個設定檔

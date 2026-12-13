@@ -8,7 +8,7 @@
 
 * Πώς να εντοπίσετε μια ασταθή σύνδεση;
 
-Ανοίξτε την οθόνη του NSClient (**Διαμόρφωση** > **Επικοινωνία** > **NSClientV3** > **Άνοιγμα πρόσθετου**) και παρακολουθήστε την **Κατάσταση** και το αρχείο καταγραφής. Με ενεργά τα websockets, η κατάσταση πρέπει να μένει "connected" (συνδεδεμένο), με σχεδόν καθόλου μηνύματα επανασύνδεσης στο αρχείο καταγραφής. Αν βλέπετε πολλές επανασυνδέσεις, τότε υπάρχει πρόβλημα.
+Ανοίξτε την οθόνη του NSClient (**Διαμόρφωση** > **Επικοινωνία** > **NSClientV3** > **Άνοιγμα πρόσθετου**) και παρακολουθήστε την **Κατάσταση** και το αρχείο καταγραφής. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Αν βλέπετε πολλές επανασυνδέσεις, τότε υπάρχει πρόβλημα.
 
 * Επανεκκίνηση
 
@@ -34,11 +34,17 @@
 
     {admonition} Ο απομακρυσμένος έλεγχος χρειάζεται websockets
     :class: important
-    Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. Αν η σύνδεση websocket διακόπτεται συνέχεια, ο απομακρυσμένος έλεγχος δεν λειτουργεί. Ο συγχρονισμός των δεδομένων λειτουργεί ακόμα, αλλά πιο αργά. Ο διακομιστής (host) του Nightscout σας πρέπει να υποστηρίζει websockets.
+    Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. The main phone uses one only while **Allow client control** is on. Αν η σύνδεση websocket διακόπτεται συνέχεια, ο απομακρυσμένος έλεγχος δεν λειτουργεί. Ο συγχρονισμός των δεδομένων λειτουργεί ακόμα, αλλά πιο αργά. Ο διακομιστής (host) του Nightscout σας πρέπει να υποστηρίζει websockets.
 
 * Δεν υπάρχει μέτρηση BG από το Nightscout
 
-Αν το **AAPS** συνδέεται σωστά στο Nightscout αλλά η BG εμφανίζεται ως N/A: στις [ρυθμίσεις του NSClientV3](#Preferences-nsclient), ανοίξτε το **Συγχρονισμός** και ενεργοποιήστε το **Λήψη δεδομένων CGM από το NS**. Αυτή η επιλογή είναι κρυμμένη όσο ο έλεγχος από πελάτες είναι ενεργός ([ενισχυμένη λειτουργία](#client-master-control-hardened-mode)). Σε αυτή την περίπτωση, ελέγξτε ότι το **NSClient BG** είναι επιλεγμένο στο **Διαμόρφωση** → **Πηγή BG**.
+If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Full sync loads nothing, or only food
+
+**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
 
 * Εάν εξακολουθείτε να έχετε κάποιο σφάλμα...
 

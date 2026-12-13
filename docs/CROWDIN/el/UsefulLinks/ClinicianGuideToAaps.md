@@ -1,4 +1,6 @@
-# Για γιατρούς – Γενική εισαγωγή και οδηγός για το AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Η σελίδα αυτή είναι μια γενική εισαγωγή για γιατρούς. Ελέγχθηκε τελευταία φορά τον Ιούνιο του 2026. Το AAPS εξελίσσεται συνεχώς. Για τις πιο ακριβείς και ενημερωμένες λεπτομέρειες, ανατρέχετε πάντα στην [κύρια τεκμηρίωση του AAPS](../index.md).
@@ -20,7 +22,7 @@
 
 Χωρίς σύστημα κλειστού κυκλώματος, ένα άτομο με διαβήτη συλλέγει δεδομένα από την αντλία και το CGM, αποφασίζει τι πρέπει να κάνει και αναλαμβάνει δράση.
 
-Με την αυτοματοποιημένη χορήγηση ινσουλίνης, το σύστημα κάνει το ίδιο πράγμα: συλλέγει δεδομένα από την αντλία, το CGM και κάθε άλλο σημείο όπου καταγράφονται πληροφορίες (όπως το Nightscout). Με αυτές τις πληροφορίες κάνει τους υπολογισμούς και αποφασίζει πόση περισσότερη ή λιγότερη ινσουλίνη χρειάζεται (πάνω ή κάτω από τον βασικό ρυθμό του προφίλ). Για τις απαραίτητες προσαρμογές χρησιμοποιεί προσωρινούς βασικούς ρυθμούς, ώστε να κρατήσει ή τελικά να φέρει τη γλυκόζη αίματος (BG) μέσα στο εύρος στόχου.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Αν η συσκευή που εκτελεί το AAPS χαλάσει ή βγει εκτός εμβέλειας της αντλίας, μόλις λήξει ο τελευταίος προσωρινός βασικός ρυθμός, η αντλία επιστρέφει σε κανονική λειτουργία με τους προγραμματισμένους βασικούς ρυθμούς.
 
@@ -35,7 +37,7 @@
 
 Όταν η συσκευή έχει συλλέξει αυτά τα δεδομένα, εκτελείται ο αλγόριθμος και παίρνει τις αποφάσεις με βάση τις ρυθμίσεις (ISF, αναλογία υδατανθράκων, DIA, στόχος κ.λπ.). Αν χρειάζεται, στέλνει εντολές στην αντλία για να αλλάξει τον ρυθμό χορήγησης ινσουλίνης.
 
-Θα συλλέξει επίσης κάθε πληροφορία για bolus, κατανάλωση υδατανθράκων και προσωρινούς στόχους από την αντλία ή από το Nightscout και θα τη χρησιμοποιήσει για τον υπολογισμό των ρυθμών χορήγησης ινσουλίνης.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Πώς ξέρει τι να κάνει;
 

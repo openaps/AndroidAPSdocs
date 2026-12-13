@@ -7,8 +7,8 @@
 
 有四種非常有效的工具可以遠端管理 **AAPS**：
 
-1) [SMS 指令](#RemoteControl_SMS-Commands)（追蹤端手機可以是 Android 或 iOS）， 2) [AAPSClient](#RemoteControl_aapsclient)（追蹤端裝置可以是 Android 手機或平板，也可以是 Windows、Mac 或 Linux 電腦；若使用 iPhone，則需要[自行建置 App](#aapsclient-iphone)） 3) [Nightscout](#RemoteControl_nightscout)（Android、iOS 或其他電腦／裝置），主要用於追蹤：請參閱該章節中關於[用戶端控制](#client-master-control)的注意事項。  
-4) [智慧型手錶](#RemoteControl_smartwatches)（Android）
+1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
+4) [Smartwatches](#RemoteControl_smartwatches) (Android)
 
 前三個主要適合於照護者/父母，但智慧型手錶對照護者/父母**和**糖尿病患者本身都非常有用。
 
@@ -74,11 +74,11 @@
 
 - 在相同的設定中輸入您的 **Nightscout 存取權杖**。請遵循[此處](https://nightscout.github.io/nightscout/security/#create-a-token)的說明. 在 **AAPS** 手機上使用**管理員權杖**：**AAPS** 會以此權杖為每支追蹤端手機建立專屬權杖。
 
-- 在**兩支**手機上啟用**使用 WebSocket**。從**AAPSClient**進行遠端控制時，兩支手機都**必須**使用 WebSocket。若未使用 WebSocket，**AAPSClient** 可以追蹤 **AAPS**，但無法控制它。在兩支手機上啟用 WebSocket 也能加快同步速度，但會稍微增加電池耗電量。
+- **AAPSClient** 必須啟用 **WebSocket**，才能進行遠端控制。 There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
 
   您的 Nightscout 主機必須支援 WebSocket。如果 WebSocket 連線持續中斷，遠端控制就無法運作。請參閱 [NSClient 疑難排解](../GettingHelp/TroubleshootingNsClient.md)。
 
-![「設定 &gt; NSClientV3」畫面，包含 Nightscout 網址、Nightscout 存取權杖和「使用 WebSocket」](../images/preferences/settings_nsclient.png)
+![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
 
 
 使用者應確認 __AAPSClient__ 和 __AAPS__ 都在各自手機的 **NSClientV3** 畫面中顯示「已連線」。此時 **AAPSClient** 已能追蹤 **AAPS**（血糖、治療資料、設定檔），但還無法控制 AAPS：請依照下方說明將兩支手機配對。
@@ -88,7 +88,7 @@
 
 從 **AAPS** 第 4 版開始，**AAPSClient** 會透過安全的**配對**連線控制 **AAPS**。光靠同步還不夠：在手機完成配對之前，**AAPSClient** 只會顯示**管理**，其中的**設定檔**只能檢視，並提供**與主端配對**選項。
 
-1. 在**AAPS** 手機上，開啟**管理 → 已授權的用戶端**，然後開啟**允許用戶端控制**（預設為關閉；簡易模式中則一律開啟）。
+1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
 2. 點選**+**，輸入追蹤端手機的名稱，選擇設定方式，並選擇其**角色**：
    - **QR Code：Nightscout 與配對** — **AAPS** 會顯示 QR Code；掃描一次即可在追蹤端手機設定 Nightscout 並完成配對。這需要在**AAPS** 手機的 NSClientV3 設定中提供管理員權杖。
    - **PIN** — 適用於沒有相機、且已連線至 Nightscout 的追蹤端手機：記下這組一次性**PIN**（約兩分鐘後失效）。
@@ -119,9 +119,7 @@
 
 **AAPSClient** 讓照護者能透過行動網路或網際網路，遠端調整**AAPS** 中大多數可直接調整的項目，**包括胰島素注射**。每個指令都會經過簽章，並透過 Nightscout 傳送至**AAPS** 手機。手機會依據本機資料檢查指令、限制劑量、顯示確認畫面，確認後才會執行。 **AAPSClient** 的速度_可能_比[簡訊指令](../RemoteFeatures/SMSCommands.md)快得多，尤其是需要驗證的指令。
 
-透過其他方式（例如 Nightscout 網站）輸入至 Nightscout 的治療紀錄，在用戶端控制開啟時不會套用：此時**AAPS** 處於[強化模式](#client-master-control-hardened-mode)，只會接受已配對用戶端傳來的變更。關閉用戶端控制時，只有在[NSClient 偏好設定中的同步區段](#Preferences-nsclient-synchronization)啟用了對應的**接收**選項，這些紀錄才會套用。
-
-只有在同步運作正常時，才建議透過**AAPSClient**進行遠端控制（_也就是說_，沒有看到 TT、TBR 等資料自行變更等非預期情況）。
+Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 ### AAPSClient 與智慧型手錶的選項
 
@@ -165,7 +163,7 @@ Nightscout 不僅是雲端中的伺服器，還有一個專用的 **Nightscout**
 3. 顯示最近的血糖趨勢以及處理（碳水化合物、注射）
 4. 長期的血糖趨勢
 5. 設定顯示選項、產生報告、編輯設定檔和 Nightscout 管理工具的「漢堡選單」
-6. 用來輸入治療紀錄的「**+**」選單（關於**AAPS** 何時套用這些紀錄，請參閱[下方](#RemoteControl_nightscout-treatments)）。
+6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
 7. 選擇不同的時間範圍來顯示
 8. 基礎胰島素設定檔
 9. 綠線 = 歷史血糖 藍線 = 預測血糖
@@ -177,7 +175,7 @@ Nightscout 不僅是雲端中的伺服器，還有一個專用的 **Nightscout**
 1. Careportal 回溯編輯
 2. 開啟/關閉警報
 3. 漢堡選單 - 用於設定偏好設定
-4. Careportal - 記錄治療（關於**AAPS** 何時套用這些紀錄，請參閱[下方](#RemoteControl_nightscout-treatments)）
+4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
 
 ![Nightscout 頂端列](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ Nightscout 不僅是雲端中的伺服器，還有一個專用的 **Nightscout**
 按下頁面底部的「重新整理」以關閉彈出視窗。
 
 (RemoteControl_nightscout-treatments)=
-### 透過 Nightscout 應用程式向 AAPS 發送治療資料
+### Treatments entered in the Nightscout app are not sent to AAPS
 
-在 **AAPS** 4 中，控制 **AAPS** 的支援方式是使用**已配對的 AAPSClient**，請參閱[主端 ↔ 用戶端控制](#client-master-control)：每個用戶端都有一個[角色](#client-master-control-roles)，用來限制可執行的操作；每項指令都會由用戶端簽章，再由 **AAPS** 手機檢查並確認。用戶端控制開啟時，**AAPS** 手機會進入[強化模式](#client-master-control-hardened-mode)：在 Nightscout 網站或 Nightscout 應用程式中輸入的治療紀錄、臨時目標及設定檔切換**都不會**套用。此時，Nightscout 應用程式只能用來查看資料。
-
-```{admonition} Only when client control is off
-:class: warning
-如果<strong>管理 → 已授權的用戶端</strong>中的<strong>允許用戶端控制</strong>已關閉（且簡易模式也已關閉），<strong>AAPS</strong> 只會套用 Nightscout 中您在 [NSClientV3 設定的同步區段](#Preferences-nsclient-synchronization)內<strong>接收</strong>項目中啟用的照護入口紀錄類型：碳水化合物、臨時目標、設定檔切換及其他照護入口紀錄。絕不會透過這種方式輸注胰島素：在 Nightscout 中輸入的「校正注射」只會作為通知，<strong>AAPS</strong> 會將其計入活性胰島素，但不會實際注射。不建議使用這種設定進行遠端控制；請改用已配對的<strong>AAPSClient</strong>。
-```
+在 **AAPS** 4 中，控制 **AAPS** 的支援方式是使用**已配對的 AAPSClient**，請參閱[主端 ↔ 用戶端控制](#client-master-control)：每個用戶端都有一個[角色](#client-master-control-roles)，用來限制可執行的操作；每項指令都會由用戶端簽章，再由 **AAPS** 手機檢查並確認。 Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
 
 閱讀更多關於 **Nightscout** 的選項[此處](https://nightscout.github.io/)
 
@@ -225,7 +218,7 @@ Nightscout 不僅是雲端中的伺服器，還有一個專用的 **Nightscout**
 
 更多相關資訊請參閱 [這裡](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-雖然這可能對刪除已宣佈（但未實際注射）的碳水化合物有幫助，但在實際操作中，這在 **AAPS** 中並不運作良好，因此我們建議直接透過 **AAPS** 應用程式進行此類更改。
+**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 

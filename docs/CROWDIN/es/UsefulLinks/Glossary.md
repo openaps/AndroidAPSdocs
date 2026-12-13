@@ -108,7 +108,7 @@
 
 **Predicciones** = predicciones de la **BG** futura basadas en distintos cálculos. Más información → [Wiki - «líneas de predicción»](#aaps-screens-prediction-lines).
 
-**Perfil** = los ajustes básicos de tratamiento del usuario (tasa basal, **DIA**, **IC**, **ISF**, objetivo de **BG**). **AAPS** solo usa perfiles creados en **AAPS** (**Administrar** → **Perfil**), pero los **Perfiles** de **Nightscout** se pueden copiar (sincronizar) a **AAPS**. Más información → [Wiki - «Tu perfil de AAPS»](../SettingUpAaps/YourAapsProfile.md).
+**Perfil** = los ajustes básicos de tratamiento del usuario (tasa basal, **DIA**, **IC**, **ISF**, objetivo de **BG**). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Más información → [Wiki - «Tu perfil de AAPS»](../SettingUpAaps/YourAapsProfile.md).
 
 **Cambio de perfil** = cambio (temporal) del **Perfil** del usuario a otro **Perfil** guardado en **AAPS**.
 

@@ -329,13 +329,7 @@ Twoje **Profile** to podstawowe ustawienie Twojego systemu pętli, więc są bar
 
 ### Edycja profili w Nightscout
 
-Jeśli to włączysz, zmiany **Profilu** zrobione bezpośrednio w Nightscout mogą trafiać do **AAPS**. To ustawienie nazywa się „**Odbieraj zbiór profili z NS**” i należy do opcji **Przyjmowanie danych z Nightscout** (przyjmowanie danych z Nightscout jest domyślnie wyłączone, zobacz [krok Kontrola z urządzenia opiekuna w Kreatorze konfiguracji](../SettingUpAaps/SetupWizard.md)). Szybko znajdziesz je **paskiem wyszukiwania** na ekranie głównym. Gdy sterowanie z urządzenia opiekuna jest włączone, to ustawienie jest ukryte, a **AAPS** nie przyjmuje zmian profilu z Nightscout ([tryb silniejszych zabezpieczeń](#client-master-control-hardened-mode)). Zamiast tego edytuj profil na sparowanym urządzeniu opiekuna albo wczytaj go raz przez **Pełna synchronizacja**.
-
-To może się przydać przed dużymi zmianami w bardziej rozbudowanym **Profilu**. Można je łatwiej wpisać przez interfejs strony, _np._ aby ręcznie skopiować dane z arkusza kalkulacyjnego.
-
-Aby to zrobić, trzeba jednak sklonować w edytorze Nightscout cały **rekord bazy danych**, który zawiera kilka profili (niebieska strzałka na zrzucie ekranu poniżej). Nowy rekord bazy danych ma wtedy aktualną datę. Po zapisaniu zmieniony/nowy **Profil** można aktywować w **AAPS** zwykłą [zmianą profilu](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
-
-![Sklonuj rekordy bazy danych](../images/v4/Profiles/Nightscout_Profile_Editor.PNG)
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Porównanie dwóch profili

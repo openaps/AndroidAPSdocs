@@ -7,8 +7,8 @@
 
 **AAPS**'i uzaktan yönetmek için dört çok etkili araç vardır:
 
-1) [SMS komutları](#RemoteControl_SMS-Commands) (takipçi telefon Android veya iOS olabilir), 2) [AAPSClient](#RemoteControl_aapsclient) (takipçi cihaz bir Android telefon veya tablet ya da bir Windows, Mac veya Linux bilgisayardır; iPhone'da [uygulamayı kendiniz oluşturursunuz](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS veya başka bir bilgisayar/cihaz), çoğunlukla takip için: o bölümdeki [istemci denetimi](#client-master-control) notuna bakın.  
-4) [Akıllı saatler](#RemoteControl_smartwatches) (Android)
+1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
+4) [Smartwatches](#RemoteControl_smartwatches) (Android)
 
 İlk üçü çoğunlukla bakım verenler/ebeveynler için uygundur. Akıllı saatler ise hem bakım verenler/ebeveynler **hem de** diyabetli yetişkinlerin kendileri için çok faydalıdır.
 
@@ -74,11 +74,11 @@ Kullanıcı, her birinde NSClientV3'ü kurarak AAPS ve AAPSClient telefonların�
 
 - Aynı ayarlarda **Nightscout erişim belirteci** alanına belirtecinizi girin. Lütfen [buradaki](https://nightscout.github.io/nightscout/security/#create-a-token) notları izleyin. **AAPS** telefonunda bir **yönetici belirteci** (admin token) kullanın: **AAPS** bununla her takipçi telefon için ayrı bir belirteç oluşturur.
 
-- **Her iki** telefonda da **Websocket'leri kullan** seçeneğini etkinleştirin. **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. Websockets olmadan **AAPSClient**, **AAPS**'i takip edebilir ama kontrol edemez. Her iki telefonda da senkronizasyonu hızlandırırlar, ancak pil kullanımı biraz artar.
+- **AAPSClient** ile uzaktan kumanda için websocket'ler **zorunludur**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
 
   Nightscout sunucunuz websockets desteklemelidir. Websocket bağlantısı sürekli koparsa uzaktan kontrol çalışmaz. [NSClient'te Sorun Giderme](../GettingHelp/TroubleshootingNsClient.md) sayfasına bakın.
 
-![Nightscout URL, Nightscout erişim belirteci ve Websocket'leri kullan ile Ayarlar > NSClientV3](../images/preferences/settings_nsclient.png)
+![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
 
 
 Kullanıcı, her iki telefonun **NSClientV3** ekranında hem __AAPSClient__ hem de __AAPS__ için ‘Bağlandı’ göründüğünden emin olmalıdır. Bu noktada **AAPSClient**, **AAPS**'i takip eder (KŞ, tedaviler, profil), ancak henüz kontrol edemez: iki telefonu aşağıda anlatıldığı gibi eşleştirin.
@@ -88,7 +88,7 @@ Kullanıcı, her iki telefonun **NSClientV3** ekranında hem __AAPSClient__ hem 
 
 **AAPS** sürüm 4'ten itibaren **AAPSClient**, **AAPS**'i güvenli ve **eşleştirilmiş** bir bağlantı üzerinden kontrol eder. Yalnızca senkronizasyon yeterli değildir: telefonlar eşleştirilene kadar **AAPSClient** yalnızca **Yönet** ekranını gösterir; burada yalnızca görüntülenebilen **Profil** ve **Ana birimle eşleştir** vardır.
 
-1. **AAPS** telefonunda **Yönet → Yetkili istemciler** bölümünü açın ve **İstemci kontrolüne izin ver** seçeneğini açın (varsayılan olarak kapalıdır, Basit modda her zaman açıktır).
+1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
 2. **+** düğmesine dokunun, takipçi telefon için bir ad girin, nasıl kurulacağını seçin ve **rolünü** seçin:
    - **QR kodu: Nightscout ve eşleştirme** — **AAPS**, takipçi telefonda Nightscout'u kuran ve telefonu tek taramada eşleştiren bir QR kodu gösterir. Bunun için **AAPS** telefonunun NSClientV3 ayarlarında bir yönetici belirteci gerekir.
    - **PIN** — kamerası olmayan ve zaten Nightscout'a bağlı bir takipçi telefon için: tek kullanımlık **PIN**'i not edin (yaklaşık iki dakika geçerlidir).
@@ -119,9 +119,7 @@ Eşleştirildikten sonra **AAPSClient**, bakım verene **AAPS**'in kendisiyle ne
 
 **AAPSClient**, bakım verenin **AAPS**'te doğrudan yapılabilen ayarlamaların çoğunu, **insülin bolusları dahil**, mobil ağ veya internet üzerinden uzaktan yapmasını sağlar. Her komut imzalanır ve Nightscout üzerinden **AAPS** telefonuna gönderilir. Telefon komutu kendi verileriyle karşılaştırır, sınırlar, size kendi onay ekranını gösterir ve ancak ondan sonra uygular. **AAPSClient**, özellikle kimlik doğrulama gerektiren komutlarda [SMS Komutları](../RemoteFeatures/SMSCommands.md)'ndan çok daha hızlı _olabilir_.
 
-Başka yollarla (örneğin Nightscout web sitesinden) Nightscout'a girilen tedaviler, istemci kontrolü açıkken uygulanmaz: **AAPS** bu durumda [güçlendirilmiş moddadır](#client-master-control-hardened-mode) ve değişiklikleri yalnızca eşleştirilmiş istemcilerden alır. İstemci kontrolü kapalıyken bunlar yalnızca [NSClient tercihlerinin Senkronizasyon bölümünde](#Preferences-nsclient-synchronization) ilgili **NS'den … al** seçenekleri etkinse uygulanır.
-
-**AAPSClient** ile uzaktan kontrol yalnızca senkronizasyonunuz iyi çalışıyorsa önerilir (_yani_ GH, GBO vb. kendiliğinden değişmesi gibi istenmeyen veri değişiklikleri görmüyorsanız).
+Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 ### Akıllı saat seçenekleriyle AAPSClient
 
@@ -165,7 +163,7 @@ Kurulum hakkında daha fazla bilgi doğrudan [Nightscout](https://nightscout.git
 3. Tedavilerle (karbonhidrat, bolus) birlikte son glikoz eğrisi
 4. Daha uzun süreli glikoz eğrisi
 5. Görüntüleme seçeneklerini ayarlamak, rapor oluşturmak, profilleri düzenlemek ve Nightscout yönetici araçları için "hamburger" menüsü
-6. Tedavi girmek için "**+**" menüsü (**AAPS**'in bunları ne zaman uyguladığı için [aşağıya](#RemoteControl_nightscout-treatments) bakın).
+6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
 7. Gösterilecek farklı bir zaman aralığı seçin
 8. Bazal insülin profili
 9. Yeşil çizgi = geçmiş glikoz Mavi çizgiler = tahmin edilen glikoz
@@ -177,7 +175,7 @@ Nightscout uygulamasının sol üst menüsüne daha ayrıntılı bakalım:
 1. Careportal ile geriye dönük düzenleme
 2. Alarmları aç/kapat
 3. Hamburger - tercihleri ayarlamak için
-4. Careportal - Tedavi kaydı (**AAPS**'in bunları ne zaman uyguladığı için [aşağıya](#RemoteControl_nightscout-treatments) bakın)
+4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
 
 ![Nightscout üst çubuğu](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ Bu ekrandaki gri sekmelerde **AAPS** sisteminin durumu hakkında çok fazla bilg
 Açılır pencereyi kapatmak için sayfanın altındaki "refresh" düğmesine basın.
 
 (RemoteControl_nightscout-treatments)=
-### Nightscout uygulaması üzerinden AAPS'e tedavi gönderme
+### Treatments entered in the Nightscout app are not sent to AAPS
 
-**AAPS** 4'te **AAPS**'i uzaktan kontrol etmenin desteklenen yolu **eşleştirilmiş bir AAPSClient**'tır, bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control): her istemcinin ne yapabileceğini sınırlayan bir [rolü](#client-master-control-roles) vardır ve her komut istemci tarafından imzalanır, ardından **AAPS** telefonu tarafından kontrol edilir ve onaylanır. İstemci kontrolü açıkken **AAPS** telefonu [güçlendirilmiş moddadır](#client-master-control-hardened-mode): Nightscout web sitesinde veya Nightscout uygulamasında girilen tedaviler, geçici hedefler ve profil değişimleri **uygulanmaz**. Nightscout uygulaması bu durumda yalnızca takip için bir araçtır.
-
-```{admonition} Only when client control is off
-:class: warning
-**Yönet → Yetkili istemciler** içinde **İstemci kontrolüne izin ver** kapalıysa (ve Basit mod da kapalıysa), **AAPS** Nightscout'tan gelen careportal girişlerini yalnızca [NSClientV3 ayarlarının Senkronizasyon bölümünde](#Preferences-nsclient-synchronization) **NS'den … al** seçenekleriyle açtığınız veri türleri için uygular: karbonhidratlar, geçici hedefler, profil değişimleri ve diğer careportal girişleri. İnsülin bu yolla asla verilmez: Nightscout'ta girilen bir "Correction bolus" (düzeltme bolusu) yalnızca *bildirilir*; **AAPS** bunu vermeden aktif insülin (AİNS) olarak sayar. Bu kurulum uzaktan kontrol için önerilmez; bunun yerine eşleştirilmiş bir **AAPSClient** kullanın.
-```
+**AAPS** 4'te **AAPS**'i uzaktan kontrol etmenin desteklenen yolu **eşleştirilmiş bir AAPSClient**'tır, bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control): her istemcinin ne yapabileceğini sınırlayan bir [rolü](#client-master-control-roles) vardır ve her komut istemci tarafından imzalanır, ardından **AAPS** telefonu tarafından kontrol edilir ve onaylanır. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
 
 **Nightscout** seçenekleri hakkında daha fazlasını [burada](https://nightscout.github.io/) okuyun
 
@@ -225,7 +218,7 @@ Düzenleme kalemini (teknik olarak) son 48 saatteki bolus veya düzeltme tedavil
 
 Bu konuda daha fazlası [burada](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-Bu, bildirilmiş (ama bolusu yapılmamış) karbonhidratları silmek için faydalı olabilir. Ancak pratikte şu anda **AAPS** ile iyi çalışmıyor. Bu tür değişiklikleri doğrudan **AAPS** uygulamasında yapmanızı öneririz.
+**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 

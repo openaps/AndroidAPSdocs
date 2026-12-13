@@ -173,7 +173,7 @@ Przyciskiem **Sklonuj** w wierszu **2** możesz utworzyć kopię **Zmiany profil
 
 ![Portal opieki](../images/Maintenance/TreatmentsView5.png)
 
-Ta karta pokazuje wszystkie notatki i wpisy portalu opieki zapisane w Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Tryb pracy

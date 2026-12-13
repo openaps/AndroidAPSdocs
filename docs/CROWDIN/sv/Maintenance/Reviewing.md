@@ -173,7 +173,7 @@ Du kan använda knappen **Klona** på rad **2** för att göra en kopia av ett *
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-Den här fliken visar alla anteckningar och Careportal-poster som har sparats i Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Körläge

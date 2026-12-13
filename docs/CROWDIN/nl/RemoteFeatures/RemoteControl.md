@@ -7,7 +7,7 @@
 
 Er zijn vier zeer effectieve hulpmiddelen om **AAPS** op afstand te beheren:
 
-1) [SMS-commando's](#RemoteControl_SMS-Commands) (de volgtelefoon kan Android of iOS zijn), 2) [AAPSClient](#RemoteControl_aapsclient) (het volgapparaat is een Android-telefoon of -tablet, of een Windows-, Mac- of Linux-computer; op een iPhone [bouw je de app zelf](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS of een andere computer/ander apparaat), vooral om te volgen: zie de opmerking over [client besturing](#client-master-control) in dat deel.  
+1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
 4) [Smartwatches](#RemoteControl_smartwatches) (Android)
 
 De eerste drie zijn vooral geschikt voor verzorgers/ouders, maar smartwatches zijn erg handig voor verzorgers/ouders **en** voor volwassenen met diabetes zelf.
@@ -74,11 +74,11 @@ De gebruiker moet ervoor zorgen dat __beide__ telefoons, AAPS en AAPS Client, me
 
 - Voer je **Nightscout toegangstoken** in bij dezelfde instellingen. Volg de notities [hier](https://nightscout.github.io/nightscout/security/#create-a-token). Gebruik op de **AAPS**-telefoon een **admin-token**: daarmee maakt **AAPS** voor elke volgtelefoon een eigen token.
 
-- Zet **Websockets gebruiken** aan op **beide** telefoons. Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. Zonder websockets kan **AAPSClient** **AAPS** wel volgen, maar niet bedienen. Op beide telefoons maken ze de synchronisatie ook sneller, maar de batterij raakt iets sneller leeg.
+- Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
 
   Je Nightscout-host moet websockets ondersteunen. Als de websocket-verbinding steeds wegvalt, werkt bediening op afstand niet. Zie [Problemen met NSClient oplossen](../GettingHelp/TroubleshootingNsClient.md).
 
-![Instellingen > NSClientV3 met Nightscout URL, Nightscout toegangstoken en Websockets gebruiken](../images/preferences/settings_nsclient.png)
+![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
 
 
 De gebruiker moet controleren dat zowel __AAPSClient__ als __AAPS__ ‘verbonden’ tonen in het scherm **NSClientV3** van elke telefoon. Nu volgt **AAPSClient** **AAPS** (BG, behandelingen, profiel), maar kan het nog niet bedienen: koppel de twee telefoons zoals hieronder beschreven.
@@ -88,7 +88,7 @@ De gebruiker moet controleren dat zowel __AAPSClient__ als __AAPS__ ‘verbonden
 
 Vanaf **AAPS** versie 4 bedient **AAPSClient** **AAPS** via een veilige, **gekoppelde** verbinding. Alleen synchronisatie is niet genoeg: zolang de telefoons niet gekoppeld zijn, toont **AAPSClient** alleen **Beheren** met een **Profiel** om alleen te bekijken en **Koppel met master**.
 
-1. Open op de **AAPS**-telefoon **Beheren → Geautoriseerde clients** en zet **Client controle toestaan** aan (dit staat standaard uit, en in Eenvoudige modus altijd aan).
+1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
 2. Tik op **+**, voer een naam in voor de volgtelefoon, kies hoe die wordt ingesteld en kies de **rol**:
    - **QR-code: Nightscout en koppelen** — **AAPS** toont een QR-code die Nightscout op de volgtelefoon instelt en de telefoon koppelt, met één scan. Hiervoor is een admin-token nodig in de NSClientV3-instellingen van de **AAPS**-telefoon.
    - **PIN** — voor een volgtelefoon zonder camera die al met Nightscout verbonden is: noteer de eenmalige **PIN** (ongeveer twee minuten geldig).
@@ -119,9 +119,7 @@ Op **AAPSClient** is er geen pomp en zijn er geen leerdoelen. Zie [De app AAPSCl
 
 Met **AAPSClient** kan de verzorger op afstand, via het mobiele netwerk of internet, de meeste aanpassingen doen die ook direct in **AAPS** kunnen, **ook insulinebolussen**. Elke opdracht wordt ondertekend en via Nightscout naar de **AAPS**-telefoon gestuurd. Die controleert de opdracht met zijn eigen gegevens, begrenst hem, toont zijn eigen bevestiging en voert hem pas daarna uit. **AAPSClient** _kan_ veel sneller zijn dan [SMS-commando's](../RemoteFeatures/SMSCommands.md), vooral voor opdrachten die authenticatie nodig hebben.
 
-Behandelingen die op een andere manier in Nightscout zijn ingevoerd (bijvoorbeeld op de Nightscout-website), worden niet toegepast zolang client besturing aan staat: **AAPS** staat dan in [beveiligde modus](#client-master-control-hardened-mode) en neemt alleen wijzigingen van gekoppelde clients aan. Met client besturing uit worden ze alleen toegepast als de bijbehorende **Ontvang**-opties aan staan in het [deel Synchronisatie van de NSClient-instellingen](#Preferences-nsclient-synchronization).
-
-Bediening op afstand via **AAPSClient** wordt alleen aangeraden als je synchronisatie goed werkt (_d.w.z._ je ziet geen ongewenste wijzigingen in gegevens, zoals tijdelijke streefdoelen of TBR's die vanzelf veranderen).
+Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 ### AAPSClient met smartwatch-opties
 
@@ -165,7 +163,7 @@ Na het tikken op “save” gaat de app terug naar je Nightscout-hoofdscherm. Da
 3. Recente glucosecurve met behandelingen (koolhydraten, bolussen)
 4. Glucosecurve over een langere periode
 5. "Hamburgermenu" voor weergaveopties, rapporten maken, profielen bewerken en Nightscout-beheertools
-6. "**+**"-menu om behandelingen in te voeren (zie [hieronder](#RemoteControl_nightscout-treatments) wanneer **AAPS** ze toepast).
+6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
 7. Kies een andere periode om te tonen
 8. Basaal insulineprofiel
 9. Groene lijn = glucose in het verleden Blauwe lijnen = voorspelde glucose
@@ -177,7 +175,7 @@ Het menu linksboven in de Nightscout-app in meer detail:
 1. Careportal: achteraf bewerken
 2. Alarmen aan/uit
 3. Hamburgermenu - voor het instellen van voorkeuren
-4. Careportal - behandeling vastleggen (zie [hieronder](#RemoteControl_nightscout-treatments) wanneer **AAPS** deze toepast)
+4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
 
 ![Nightscout bovenbalk](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ In de grijze tabbladen op dit scherm staat heel veel informatie over de status v
 Tik onderaan de pagina op "refresh" om de pop-up te sluiten.
 
 (RemoteControl_nightscout-treatments)=
-### Behandelingen via de Nightscout-app naar AAPS sturen
+### Treatments entered in the Nightscout app are not sent to AAPS
 
-In **AAPS** 4 is een **gekoppelde AAPSClient** de ondersteunde manier om **AAPS** op afstand te bedienen, zie [Master ↔ Client besturing](#client-master-control): elke client heeft een [rol](#client-master-control-roles) die beperkt wat hij mag doen. Elke opdracht wordt door de client ondertekend en daarna door de **AAPS**-telefoon gecontroleerd en bevestigd. Zolang client besturing aan staat, is de **AAPS**-telefoon in [beveiligde modus](#client-master-control-hardened-mode): behandelingen, tijdelijke streefdoelen en profielwissels die op de Nightscout-website of in de Nightscout-app worden ingevoerd, worden **niet** toegepast. De Nightscout-app is dan alleen een hulpmiddel om te volgen.
-
-```{admonition} Only when client control is off
-:class: warning
-Als **Client controle toestaan** uit staat in **Beheren → Geautoriseerde clients** (en Eenvoudige modus uit staat), past **AAPS** careportal-invoer uit Nightscout alleen toe voor de soorten gegevens die je onder **Ontvang** hebt aangezet in het [deel Synchronisatie van de NSClientV3-instellingen](#Preferences-nsclient-synchronization): koolhydraten, tijdelijke streefdoelen, profielwissels en de andere careportal-invoer. Insuline wordt op deze manier nooit toegediend: een "Correctie bolus" die in Nightscout is ingevoerd, wordt alleen *aangekondigd*. **AAPS** telt die mee als actieve insuline (IOB), zonder hem toe te dienen. Deze instelling wordt niet aangeraden voor bediening op afstand; gebruik in plaats daarvan een gekoppelde **AAPSClient**.
-```
+In **AAPS** 4 is een **gekoppelde AAPSClient** de ondersteunde manier om **AAPS** op afstand te bedienen, zie [Master ↔ Client besturing](#client-master-control): elke client heeft een [rol](#client-master-control-roles) die beperkt wat hij mag doen. Elke opdracht wordt door de client ondertekend en daarna door de **AAPS**-telefoon gecontroleerd en bevestigd. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
 
 Lees [hier](https://nightscout.github.io/) meer over de opties van **Nightscout**
 
@@ -225,7 +218,7 @@ Met het potlood kun je (technisch gezien) bolus- of correctiebehandelingen van d
 
 Meer hierover [hier](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-Dit kan handig lijken om aangekondigde koolhydraten (waarvoor geen bolus is gegeven) te verwijderen. In de praktijk werkt het nu niet goed met **AAPS**. We raden aan zulke wijzigingen direct in de **AAPS**-app te doen.
+**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 

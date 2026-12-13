@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![Настройки модуля — значок телефона отмечает синхронизируемые настройки](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Пункты **без** значка настраиваются **на каждом устройстве отдельно**. Самый важный пример — само подключение **NSClientV3 (Связь)**: **адрес Nightscout**, **токен доступа** и **websockets** задаются на каждом телефоне отдельно, поэтому у них **нет** значка телефона.
+Пункты **без** значка настраиваются **на каждом устройстве отдельно**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

@@ -41,7 +41,7 @@ Ta pati piktograma rodoma ir **nustatymuose**, šalia atskirų sinchronizuojamų
 
 ![Įskiepio nustatymai – telefono piktograma žymi sinchronizuojamus nustatymus](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. Svarbiausias pavyzdys – pats **NSClientV3 (Ryšys)** ryšys: **Nightscout URL**, **prieigos raktas** ir **websockets** nustatomi kiekviename telefone atskirai, todėl prie jų telefono piktograma **nerodoma**.
+Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

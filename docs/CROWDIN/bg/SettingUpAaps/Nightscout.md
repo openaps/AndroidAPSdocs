@@ -6,7 +6,7 @@
 
 Nightscout е сървърът за отчети и наблюдение на **AAPS**: **AAPS** качва данните ви в него, а вие или вашите болногледачи ги разглеждате на уебсайта на Nightscout или в приложения за последователи. В него се пазят вашите медицински данни, профили и лечения, затова си струва да помислите как да защитите уебсайта си на Nightscout.
 
-В **AAPS** 4 дистанционното управление не минава през уебсайта на Nightscout. Докато е включен контролът от клиентско приложение ([режим на засилена защита](#client-master-control-hardened-mode)), лечения или цели, въведени директно в Nightscout, **не се прилагат** от **AAPS**. Вместо това дистанционните команди идват от сдвоено приложение **AAPSClient** – вижте [Контрол Master ↔ Client](#client-master-control).
+В **AAPS** 4 дистанционното управление не минава през уебсайта на Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Вместо това дистанционните команди идват от сдвоено приложение **AAPSClient** – вижте [Контрол Master ↔ Client](#client-master-control).
 
 Бъдете изключително внимателни, ако използвате Nightscout като източник на данни за КЗ в AAPS.
 
@@ -20,25 +20,12 @@ Nightscout е сървърът за отчети и наблюдение на **
 
 ### Настройки на AAPS
 
-Приемането на данни от Nightscout (промени в профила, лечения, ...) не е задължително и по подразбиране е изключено. Превключвателите, описани по-долу, са скрити, докато е включен контролът от клиентско приложение (режим на засилена защита), и в [опростен режим](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Отворете настройките за **Синхронизация** на плъгина NSClientV3 по един от двата начина: 1) **Настройки** (иконата със зъбно колело на главния екран) -> **NSClientV3** -> **Синхронизация**, или 2) **Конфигурация** (меню ☰) -> **Комуникация** -> „**Настройки**“ под NSClientV3.
-* Включете „Качвай данни в NS“.
-* „Качвай данните за КЗ в NS“ е в настройките на вашия източник на КЗ (**Конфигурация → Източник на КЗ → Настройки**). Включете я, освен ако източникът на данни за КЗ в AAPS е Nightscout: в този случай **не** я включвайте.
-* Не включвайте „Получаване на КЗ от Nightscout“, освен ако Nightscout е вашият източник на данни за КЗ.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Без синхронизиране от Nightscout
-
-Когато всички опции „Получаване … от NS“ са изключени, AAPS няма да използва никакви промени от Nightscout:
-
-![Nightscout само за качване](../images/preferences/settings_nsclient_sync.png)
-
-#### Приемане на промени от Nightscout
-
-Ако включите тези опции, можете да променяте настройки на AAPS чрез Nightscout, например да променяте и сменяте профили, да задавате временни цели и да добавяте въглехидрати, които AAPS ще вземе предвид. Те се показват само когато контролът от клиентско приложение и опростеният режим са изключени.  
-Обърнете внимание, че инсулиновите лечения ще се използват само за изчисления, както при „Не подавай болус, само запиши“ („Do not bolus, record only“).
-
-![Включени опции за получаване от Nightscout](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Допълнителни настройки за сигурност
 

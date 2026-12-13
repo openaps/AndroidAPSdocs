@@ -8,7 +8,7 @@ NSClient 依賴於與 Nightscout 的穩定連線。不穩定的連線會導致�
 
 * 如何偵測不穩定的連線？
 
-開啟 NSClient 畫面（**組態** > **通訊** > **NSClientV3** > **開啟外掛**），並留意**狀態**和記錄檔。啟用 WebSocket 後，狀態應維持為「已連線」，而且記錄檔中幾乎不會出現重新連線訊息。如果看到很多重新連線訊息，則表示有問題。
+開啟 NSClient 畫面（**組態** > **通訊** > **NSClientV3** > **開啟外掛**），並留意**狀態**和記錄檔。 While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. 如果看到很多重新連線訊息，則表示有問題。
 
 * 重新啟動
 
@@ -34,11 +34,17 @@ Azure 連線問題的解決方法是在應用程式設定中將 HTTP 協議設�
 
     {admonition} 遠端控制需要 WebSocket
     :class: important
-    要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。如果 WebSocket 連線持續中斷，遠端控制就無法運作。資料同步仍可運作，但速度會較慢。您的 Nightscout 主機必須支援 WebSocket。
+    要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。 The main phone uses one only while **Allow client control** is on. 如果 WebSocket 連線持續中斷，遠端控制就無法運作。資料同步仍可運作，但速度會較慢。您的 Nightscout 主機必須支援 WebSocket。
 
 * Nightscout 沒有血糖讀取值
 
-如果 **AAPS** 能正常連線至 Nightscout，但血糖顯示為 N/A，請在 [NSClientV3 設定](#Preferences-nsclient)中開啟**同步**，並啟用**從 NS 接收 CGM 資料**。啟用用戶端控制時，此選項會隱藏（[強化模式](#client-master-control-hardened-mode)）；在這種情況下，請確認已在**組態** → **血糖來源**中選取 **NSClient 血糖**。
+If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Full sync loads nothing, or only food
+
+**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
 
 * 如果仍然出現錯誤…
 

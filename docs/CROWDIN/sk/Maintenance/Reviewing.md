@@ -173,7 +173,7 @@ Tlačidlom **Klonovať** v riadku **2** môžete vytvoriť kópiu **Prepnutia pr
 
 ![Starostlivosť](../images/Maintenance/TreatmentsView5.png)
 
-Táto karta zobrazuje všetky poznámky a záznamy v Starostlivosti zaznamenané v Nightscoute.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Režim prevádzky

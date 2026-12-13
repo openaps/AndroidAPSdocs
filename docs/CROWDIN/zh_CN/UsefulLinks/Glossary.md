@@ -108,7 +108,7 @@
 
 **预测** = 基于不同计算方法，对未来 **BG** 值的预测。更多信息 → [Wiki - “预测线”](#aaps-screens-prediction-lines)。
 
-**配置文件** = 用户的基本治疗设置（基础率、**DIA**、**IC**、**ISF**、**BG** 目标）。 **AAPS** 只使用在 **AAPS** 中创建的配置文件（**管理** → **配置文件**），但 **Nightscout** 中的**配置文件**可以复制（同步）到 **AAPS**。更多信息 → [Wiki - “您的 AAPS 配置文件”](../SettingUpAaps/YourAapsProfile.md)。
+**配置文件** = 用户的基本治疗设置（基础率、**DIA**、**IC**、**ISF**、**BG** 目标）。 **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. 更多信息 → [Wiki - “您的 AAPS 配置文件”](../SettingUpAaps/YourAapsProfile.md)。
 
 **配置文件切换** =（临时）把用户的**配置文件**切换为 **AAPS** 中保存的另一个**配置文件**。
 

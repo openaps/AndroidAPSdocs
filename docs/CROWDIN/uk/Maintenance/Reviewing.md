@@ -173,7 +173,7 @@ HbA1c: оцінка глікованого гемоглобіну, розрах�
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-Ця вкладка показує всі нотатки і записи Careportal, записані в Nightscout.
+This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Робочий режим

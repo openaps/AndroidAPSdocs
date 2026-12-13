@@ -166,7 +166,6 @@ De instellingen van je gekozen [BG bron](#Config-Builder-bg-source) staan in een
 
 ![Instellingen > xDrip+ BG](../images/preferences/settings_xdrip.png)
 
-- **Upload data naar NS**: laat **AAPS** de ontvangen BG-waarden naar Nightscout uploaden. Zet dit alleen aan als de CGM-app ze zelf nog niet uploadt.
 - **Log plaatsen nieuwe sensor**: maak automatisch een therapiegebeurtenis 'sensor gewisseld' aan als de sensor wordt geplaatst.
 
 ## Het hoofdscherm
@@ -377,20 +376,14 @@ Bij gebruik van NSClientV3 moeten alle uploaders de Nightscout API v3 gebruiken.
 - Stel je *Nightscout URL* in (bijv. <https://yoursitename.yourplatform.dom>).
 - **Zorg ervoor dat de URL is ingevuld ZONDER /api/v1/ aan het eind.**
 - Maak in Nightscout een *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* aan (hiervoor heb je [Nightscout 15](https://nightscout.github.io/update/update/) nodig om de V3 API te gebruiken) en vul het in bij **Nightscout toegangstoken** (niet je API Secret!). Op **AAPSClient** kun je in plaats daarvan de QR-code van de AAPS-telefoon scannen. Daarmee krijgt de client een eigen token. Een client die met de pincode is gekoppeld, krijgt na het koppelen een eigen token van de AAPS-telefoon. Zie [Het eigen Nightscout-token van de client](#client-master-control-own-token).
-- Hiermee kunnen gegevens worden gelezen en geschreven tussen de Nightscout-website en **AAPS**.
 - Als je vastzit in Leerdoel 1, controleer dan goed of je hier geen typfouten hebt gemaakt.
-- Laat "Websockets gebruiken" aan staan (aanbevolen). Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronisatie
 
-![Synchronisatie-opties](../images/preferences/settings_nsclient_sync.png)
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-Welke synchronisatie je kiest, hangt af van hoe je **AAPS** wilt gebruiken.
-
-Je kunt kiezen welke gegevens je wilt [uploaden naar of downloaden van Nightscout](#Nightscout-aaps-settings).
-
-Zolang client besturing aan staat (altijd in Eenvoudige modus), zijn deze instellingen verborgen: **AAPS** staat dan in [beveiligde modus](#client-master-control-hardened-mode), neemt geen wijzigingen over die direct in Nightscout zijn gedaan en uploadt al zijn gegevens.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Alarm opties
 
@@ -399,13 +392,14 @@ Zolang client besturing aan staat (altijd in Eenvoudige modus), zijn deze instel
 - Met Alarm opties kies je welke Nightscout-alarmen je via de app wilt gebruiken. **AAPS** geeft een alarm als er een Nightscout-alarm afgaat.
 - Om de alarmen te laten klinken, moet je de alarmwaarden Urgent High, High, Low en Urgent Low instellen in je [Nightscout-variabelen](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Ze werken alleen als je verbinding hebt met Nightscout en zijn bedoeld voor ouders/verzorgers.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - Heb je de **CGM**-bron op je telefoon (bijv. xDrip of BYODA)? Gebruik dan die alarmen in plaats van de Nightscout-alarmen.
 - NS meldingen toont Nightscout-[aankondigingen](https://nightscout.github.io/nightscout/discover/#announcement) als meldingen in **AAPS**.
 - Je kunt de drempels voor de alarmen voor oude gegevens en dringend oude gegevens aanpassen. Deze alarmen gaan af als er na een bepaalde tijd geen gegevens van Nightscout zijn ontvangen.
 
 ### Afstandsbediening
 
-De schakelaar "**Client controle toestaan**" staat niet meer in deze instellingen: je vindt hem bovenaan **Beheren → Geautoriseerde clients**, waar de gekoppelde clients worden beheerd. Zie de pagina [Master ↔ Client besturing](../RemoteFeatures/ClientMasterControl.md), ook over de [beveiligde modus](#client-master-control-hardened-mode), die deze schakelaar aanzet.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Verbindings instellingen
 

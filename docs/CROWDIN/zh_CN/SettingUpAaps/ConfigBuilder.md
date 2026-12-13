@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![插件的设置：手机图标标出同步的首选项](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-**没有** 图标的项目在 **每台设备上单独** 配置。最重要的例子是 **NSClientV3（通讯）** 连接本身：**Nightscout URL**、**访问令牌**和 **websockets** 在每部手机上分别设置，因此它们**不**显示手机图标。
+**没有** 图标的项目在 **每台设备上单独** 配置。 The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

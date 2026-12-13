@@ -7,8 +7,8 @@
 
 Postoje četiri vrlo učinkovita alata za daljinsko upravljanje **AAPS**-om:
 
-1) [SMS naredbe](#RemoteControl_SMS-Commands) (telefon pratitelja može biti Android ili iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (uređaj pratitelja je Android telefon ili tablet ili računalo sa sustavom Windows, Mac ili Linux; na iPhoneu [aplikaciju izrađujete sami](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS ili drugo računalo/uređaj), uglavnom za praćenje: pogledajte napomenu o [upravljanju s klijenta](#client-master-control) u tom odjeljku.  
-4) [Pametni satovi](#RemoteControl_smartwatches) (Android)
+1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
+4) [Smartwatches](#RemoteControl_smartwatches) (Android)
 
 Prva tri alata uglavnom su prikladna za njegovatelje/roditelje, a pametni satovi vrlo su korisni za njegovatelje/roditelje **i** za odrasle osobe s dijabetesom.
 
@@ -74,11 +74,11 @@ Korisnik mora osigurati da su telefoni s AAPS-om i s AAPS Clientom __oba__ sinkr
 
 - U istim postavkama upišite svoj **Nightscout pristupni token**. Slijedite upute [ovdje](https://nightscout.github.io/nightscout/security/#create-a-token). Na telefonu s **AAPS**-om koristite **administratorski token**: pomoću njega **AAPS** izrađuje zaseban token za svaki telefon pratitelja.
 
-- Uključite **Koristi WebSockets** na **oba** telefona. Websocketi su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona. Bez njih **AAPSClient** može pratiti **AAPS**, ali njime ne može upravljati. Na oba telefona WebSockets također ubrzavaju sinkronizaciju, uz malo veću potrošnju baterije.
+- WebSockets su **obavezni** za daljinsko upravljanje iz **AAPSClienta**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
 
   Vaš Nightscout poslužitelj mora podržavati WebSockets. Ako se WebSocket veza stalno prekida, daljinsko upravljanje ne radi. Pogledajte [Rješavanje problema s NSClientom](../GettingHelp/TroubleshootingNsClient.md).
 
-![Postavke > NSClientV3 s Nightscout URL, Nightscout pristupni token i Koristi WebSockets](../images/preferences/settings_nsclient.png)
+![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
 
 
 Korisnik treba provjeriti da i __AAPSClient__ i __AAPS__ prikazuju „Povezano“ na zaslonu **NSClientV3** na svakom telefonu. U ovom trenutku **AAPSClient** prati **AAPS** (GUK, tretmane, profil), ali njime još ne može upravljati: uparite dva telefona kako je opisano u nastavku.
@@ -88,7 +88,7 @@ Korisnik treba provjeriti da i __AAPSClient__ i __AAPS__ prikazuju „Povezano�
 
 Od **AAPS** verzije 4 **AAPSClient** upravlja **AAPS**-om putem sigurne, **uparene** veze. Sama sinkronizacija nije dovoljna: dok telefoni nisu upareni, **AAPSClient** prikazuje samo **Upravljanje** s **Profilom** samo za pregled i **Upari s glavnim uređajem**.
 
-1. Na telefonu s **AAPS**-om otvorite **Upravljanje → Ovlašteni klijenti** i uključite **Dopusti upravljanje s klijenta** (zadano je isključeno, a u jednostavnom načinu rada uvijek je uključeno).
+1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
 2. Dodirnite **+**, upišite naziv telefona pratitelja, odaberite kako se postavlja i odaberite njegovu **ulogu**:
    - **QR kod: Nightscout i uparivanje** — **AAPS** prikazuje QR kod koji jednim skeniranjem postavlja Nightscout na telefonu pratitelja i uparuje ga. Za to je potreban administratorski token u postavkama NSClientV3 na telefonu s **AAPS**-om.
    - **PIN** — za telefon pratitelja bez kamere koji je već spojen na Nightscout: zapišite jednokratni **PIN** (vrijedi oko dvije minute).
@@ -119,9 +119,7 @@ U **AAPSClientu** nema pumpe ni ciljeva. Detaljan opis pogledajte na stranici [A
 
 **AAPSClient** omogućuje njegovatelju da daljinski, putem mobilne ili internetske mreže, napravi većinu promjena koje su dopuštene izravno u **AAPS**-u, **uključujući boluse inzulina**. Svaka naredba je potpisana i šalje se putem Nightscouta na telefon s **AAPS**-om, koji je provjerava prema vlastitim podacima, ograničava, prikazuje vam vlastitu potvrdu i tek je tada izvršava. **AAPSClient** _može_ biti mnogo brži od [SMS naredbi](../RemoteFeatures/SMSCommands.md), posebno za naredbe koje bi trebale provjeru autentičnosti.
 
-Tretmani uneseni u Nightscout na drugi način (na primjer putem web stranice Nightscouta) ne primjenjuju se dok je upravljanje s klijenta uključeno: **AAPS** je tada u [zaštićenom načinu rada](#client-master-control-hardened-mode) i prihvaća promjene samo od uparenih klijenata. Kada je upravljanje s klijenta isključeno, primjenjuju se samo ako su uključene odgovarajuće opcije **Primaj** u [odjeljku Sinkronizacija u postavkama NSClienta](#Preferences-nsclient-synchronization).
-
-Daljinsko upravljanje putem **AAPSClienta** preporučuje se samo ako vaša sinkronizacija dobro radi (_tj._ ne vidite neželjene promjene podataka, npr. same od sebe promijenjene TT, TBR itd.).
+Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 ### AAPSClient s opcijama za pametni sat
 
@@ -165,7 +163,7 @@ Nakon što pritisnete „save“, aplikacija će se vratiti na glavni zaslon Nig
 3. Nedavni tijek glukoze s prikazanim tretmanima (ugljikohidrati, bolusi)
 4. Dugoročni tijek glukoze
 5. „Hamburger“ izbornik za postavljanje opcija prikaza, izradu izvješća, uređivanje profila i administratorske alate Nightscouta
-6. Izbornik „**+**“ za unos tretmana (pogledajte [u nastavku](#RemoteControl_nightscout-treatments) kada ih **AAPS** primjenjuje).
+6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
 7. Odaberite drugo razdoblje za prikaz
 8. Bazalni profil inzulina
 9. Zelena linija = prošle vrijednosti glukoze Plave linije = predviđena glukoza
@@ -177,7 +175,7 @@ Detaljnije o izborniku gore lijevo u aplikaciji Nightscout:
 1. Careportal – naknadno uređivanje
 2. Uključivanje/isključivanje alarma
 3. Hamburger – za postavke
-4. Careportal – zabilježi tretman (pogledajte [u nastavku](#RemoteControl_nightscout-treatments) kada ih **AAPS** primjenjuje)
+4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
 
 ![Gornja traka Nightscouta](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ U sivim karticama na ovom zaslonu nalazi se mnogo informacija o statusu sustava 
 Pritisnite „refresh“ na dnu stranice da zatvorite skočni prozor.
 
 (RemoteControl_nightscout-treatments)=
-### Slanje tretmana u AAPS putem aplikacije Nightscout
+### Treatments entered in the Nightscout app are not sent to AAPS
 
-U **AAPS**-u 4 podržani način daljinskog upravljanja **AAPS**-om je **upareni AAPSClient**, pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control): svaki klijent ima [ulogu](#client-master-control-roles) koja ograničava što smije raditi, a svaku naredbu klijent potpisuje, a zatim je telefon s **AAPS**-om provjerava i potvrđuje. Dok je upravljanje s klijenta uključeno, telefon s **AAPS**-om je u [zaštićenom načinu rada](#client-master-control-hardened-mode): tretmani, privremeni ciljevi i zamjene profila uneseni na web stranici Nightscouta ili u aplikaciji Nightscout **ne** primjenjuju se. Aplikacija Nightscout tada služi samo za praćenje.
-
-```{admonition} Only when client control is off
-:class: warning
-Ako je **Dopusti upravljanje s klijenta** isključeno u **Upravljanje → Ovlašteni klijenti** (i jednostavni način rada je isključen), **AAPS** primjenjuje careportal unose iz Nightscouta samo za vrste podataka koje ste uključili pod **Primaj** u [odjeljku Sinkronizacija u postavkama NSClientV3](#Preferences-nsclient-synchronization): ugljikohidrati, privremeni ciljevi, zamjene profila i ostali careportal unosi. Inzulin se nikada ne isporučuje na ovaj način: „Correction bolus“ (korekcijski bolus) unesen u Nightscout samo se *bilježi*, a **AAPS** ga ubraja u aktivni inzulin, ali ga ne isporučuje. Ova postavka ne preporučuje se za daljinsko upravljanje; umjesto toga koristite upareni **AAPSClient**.
-```
+U **AAPS**-u 4 podržani način daljinskog upravljanja **AAPS**-om je **upareni AAPSClient**, pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control): svaki klijent ima [ulogu](#client-master-control-roles) koja ograničava što smije raditi, a svaku naredbu klijent potpisuje, a zatim je telefon s **AAPS**-om provjerava i potvrđuje. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
 
 Više o opcijama **Nightscouta** pročitajte [ovdje](https://nightscout.github.io/)
 
@@ -225,7 +218,7 @@ Olovkom za uređivanje (tehnički) možete pomaknuti ili izbrisati tretmane bolu
 
 Više o tome [ovdje](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-To bi moglo biti korisno za brisanje zabilježenih ugljikohidrata (za koje nije dan bolus), ali u praksi to trenutno ne radi dobro s **AAPS**-om. Preporučujemo da takve promjene radite izravno u aplikaciji **AAPS**.
+**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 

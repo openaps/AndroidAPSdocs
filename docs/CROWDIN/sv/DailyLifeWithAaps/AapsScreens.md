@@ -148,9 +148,8 @@ Efter varje val måste du bekräfta.
 Du måste ta reda på varför du får dubbla BG-värden:
 
 * Är Dexcom bridge aktiverat på din Nightscout-webbplats? Stäng av bridge i administrationspanelen för din Nightscout-instans: redigera variabeln "enable" och ta bort delen "bridge" där. (För Heroku [finns mer information här](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Laddar flera källor upp ditt BG till Nightscout? Om du använder BYODA-appen, aktivera uppladdningen i **AAPS**, men aktivera den inte i xDrip, om du använder den.
+* Laddar flera källor upp ditt BG till Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
 * Har du följare som tar emot ditt BG men som också laddar upp det igen till din Nightscout-webbplats?
-* Sista utväg: I [NSClient-inställningar](#Preferences-nsclient), välj inställningarna för Synkronisering och stäng av alternativet "Ta emot CGM-data från NS".
 
 För att ta bort varningen direkt och få loopen att korrigera igen, radera de dubbla värdena på skärmen för BG-källan: tryck på genvägen i det nedre fältet. Det dubbla värdet är markerat i rött. Tryck länge på ett värde för att börja markera, kryssa i dubbletterna och tryck på papperskorgsikonen uppe till höger.
 

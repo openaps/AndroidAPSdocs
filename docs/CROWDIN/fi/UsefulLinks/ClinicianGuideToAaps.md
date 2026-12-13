@@ -1,4 +1,6 @@
-# Terveydenhuollon ammattilaisille – yleinen johdanto ja opas AAPS:ään
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Tämä sivu on yleistason johdanto terveydenhuollon ammattilaisille. Sivu tarkistettiin viimeksi kesäkuussa 2026. AAPS kehittyy jatkuvasti, joten tarkimmat ja ajantasaisimmat tiedot löydät aina [AAPS:n päädokumentaatiosta](../index.md).
@@ -20,7 +22,7 @@ AAPS:n käytön aloittamiseen tarvitaan seuraavat vaiheet:
 
 Ilman closed loop -järjestelmää diabetesta sairastava henkilö kerää tiedot pumpusta ja CGM:stä, päättää mitä tehdä ja toimii itse.
 
-Automatisoidussa insuliinin annostelussa järjestelmä tekee saman: se kerää tiedot pumpusta, CGM:stä ja kaikista muista paikoista, joihin tietoja kirjataan (kuten Nightscout), laskee näiden tietojen avulla, kuinka paljon enemmän tai vähemmän insuliinia tarvitaan (perusbasaalitason ylä- tai alapuolella), ja tekee tarvittavat muutokset tilapäisillä basaalitasoilla, jotta verensokeri pysyy tavoitealueella tai palaa sinne.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Jos AAPS:ää käyttävä laite hajoaa tai joutuu pumpun kantaman ulkopuolelle, pumppu palaa viimeisimmän tilapäisen basaalin päätyttyä tavalliseksi pumpuksi, jossa ennalta ohjelmoidut basaalitasot ovat käytössä.
 
@@ -35,7 +37,7 @@ Android-laitteen on:
 
 Kun laite on kerännyt nämä tiedot, algoritmi suoritetaan ja se tekee päätökset asetusten perusteella (ISF, hiilihydraattisuhde, DIA, tavoite jne.). Tarvittaessa se antaa sitten pumpulle komentoja insuliinin annostelunopeuden muuttamiseksi.
 
-Se kerää myös pumpusta tai Nightscoutista kaikki tiedot boluksista, syödyistä hiilihydraateista ja tilapäisistä tavoitteista ja käyttää niitä insuliinin annostelunopeuden laskemiseen.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Mistä se tietää, mitä tehdä?
 

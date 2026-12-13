@@ -6,7 +6,7 @@
 
 O Nightscout é o servidor de relatórios e de monitorização do **AAPS**: o **AAPS** envia os seus dados para ele, e o utilizador ou os seus cuidadores consultam-nos no site do Nightscout ou em apps de seguidor. O Nightscout guarda os seus dados médicos, perfis e tratamentos, por isso vale a pena pensar em proteger o seu site Nightscout.
 
-No **AAPS** 4, o controlo remoto não passa pelo site do Nightscout. Enquanto o controlo pelos clientes estiver ligado ([modo reforçado](#client-master-control-hardened-mode)), os tratamentos ou alvos introduzidos diretamente no Nightscout **não são aplicados** pelo **AAPS**. Em vez disso, os comandos remotos vêm de um **AAPSClient** emparelhado — veja [Controlo principal ↔ cliente](#client-master-control).
+No **AAPS** 4, o controlo remoto não passa pelo site do Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Em vez disso, os comandos remotos vêm de um **AAPSClient** emparelhado — veja [Controlo principal ↔ cliente](#client-master-control).
 
 Tenha o máximo cuidado se usar o Nightscout como fonte de dados de glicose do AAPS.
 
@@ -20,25 +20,12 @@ O `API_SECRET` do Nightscout é a senha principal do seu site: não a partilhe p
 
 ### Definições do AAPS
 
-Aceitar dados do Nightscout (alterações de perfil, tratamentos, ...) é opcional e está desligado por defeito. Os interruptores descritos abaixo ficam ocultos enquanto o controlo pelos clientes estiver ligado (modo reforçado) e no [modo simples](#preferences-simple-mode).
+From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
-* Aceda às definições de **Sincronização** do plugin NSClientV3 de uma destas formas: 1) **Definições** (ícone de engrenagem no ecrã principal) -> **NSClientV3** -> **Sincronização**, ou 2) **Configuração** (menu ☰) -> **Comunicação** -> "**Definições**" em NSClientV3.
-* Ative "Enviar dados para o NS".
-* "Enviar dados de glicose para o NS" está nas definições da sua fonte de glicose (**Configuração → Fonte da Glicose → Definições**). Ative esta opção, exceto se a fonte de dados de glicose do AAPS for o Nightscout: nesse caso, **não** a ative.
-* Não ative "Receber dados CGM do NS", exceto se o Nightscout for a sua fonte de dados de glicose.
+* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
+* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
 
-#### Não sincronizar a partir do Nightscout
-
-Se mantiver desativadas todas as opções «Receber … do NS», o AAPS não usa nenhuma alteração feita no Nightscout:
-
-![Nightscout: apenas envio](../images/preferences/settings_nsclient_sync.png)
-
-#### Aceitar alterações do Nightscout
-
-Ativar estas opções permite alterar definições do AAPS através do Nightscout, como modificar e trocar perfis, alvos temporários e adicionar hidratos de carbono que serão tidos em conta pelo AAPS. Só aparecem quando o controlo pelos clientes e o modo simples estão desligados.  
-Note que os tratamentos de insulina só serão usados para cálculos, como "Não administrar bólus, apenas registar".
-
-![Opções de receção do Nightscout ligadas](../images/NSsafety3.png)
+See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
 
 ### Outras definições de segurança
 

@@ -1,4 +1,6 @@
-# Pre lekárov – všeobecný úvod a príručka k AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# For clinicians: an introduction and guide to AAPS
 
 ```{note}
 Táto stránka je základný úvod pre lekárov. Naposledy bola skontrolovaná v júni 2026. AAPS sa neustále vyvíja, preto najpresnejšie a najaktuálnejšie podrobnosti vždy hľadajte v [hlavnej dokumentácii AAPS](../index.md).
@@ -20,7 +22,7 @@ Ak chcete začať používať AAPS, treba urobiť tieto kroky:
 
 Bez uzavretého okruhu človek s diabetom zbiera údaje z pumpy a CGM, rozhodne, čo urobiť, a koná.
 
-Pri automatizovanom podávaní inzulínu systém robí to isté: zbiera údaje z pumpy, z CGM a z ďalších miest, kde sa zaznamenávajú informácie (napríklad z Nightscoutu), z týchto informácií vypočíta a rozhodne, o koľko viac alebo menej inzulínu je potrebné (nad alebo pod nastavenou bazálnou dávkou), a pomocou dočasných bazálnych dávok urobí potrebné úpravy, aby glykémiu udržal v cieľovom rozsahu alebo ju do neho postupne vrátil.
+With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
 
 Ak sa zariadenie, na ktorom beží AAPS, pokazí alebo sa dostane mimo dosahu pumpy, po skončení posledného dočasného bazálu sa pumpa vráti k fungovaniu ako bežná pumpa s vopred naprogramovanými bazálnymi dávkami.
 
@@ -35,7 +37,7 @@ Zariadenie s Androidom musí:
 
 Keď zariadenie tieto údaje zozbiera, spustí sa algoritmus a rozhodne na základe nastavení (ISF, sacharidový pomer, DIA, cieľ atď.). Ak je to potrebné, potom pošle pumpe príkazy na zmenu rýchlosti podávania inzulínu.
 
-Z pumpy alebo z Nightscoutu tiež zbiera všetky informácie o bolusoch, zjedených sacharidoch a dočasných cieľoch a používa ich pri výpočte rýchlosti podávania inzulínu.
+It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
 
 ## Ako systém vie, čo má urobiť?
 

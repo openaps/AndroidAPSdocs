@@ -1,4 +1,5 @@
-# AAPS sekimas (be sąveikos su AAPS sistema)
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Following only (no remote control)
 
 Be daugybės **AAPS** nuotolinio valdymo _ir_ sekimo galimybių, aprašytų puslapyje [AAPS nuotolinis valdymas](../RemoteFeatures/RemoteControl.md), bendruomenė sukūrė ir keletą kitų programėlių bei įrenginių, kuriais galima tiesiog sekti skaičius (glikemijos reikšmes ir kitą informaciją), nesikišant į **AAPS** veikimą.
 
@@ -61,7 +62,7 @@ KEEP
 
 * Išmanusis nutildymas: neįspėja, jei reikšmės kinta tinkama kryptimi
 
-* Yra skirtukas Care, kuriame, atrodo, galima nustatyti naują laikiną tikslą tam tikram laikui, ištrinti laikiną tikslą arba įvesti angliavandenius.
+* Yra skirtukas Care, kuriame, atrodo, galima nustatyti naują laikiną tikslą tam tikram laikui, ištrinti laikiną tikslą arba įvesti angliavandenius. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
 
 KEEP
 

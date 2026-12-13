@@ -41,7 +41,7 @@ Aynı simge **ayarların içinde** de, senkronize edilen tek tek tercihlerin yan
 
 ![Bir eklentinin ayarları — mobil simgesi senkronize edilen tercihleri işaretler](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Simgesi **olmayan** öğeler **her cihazda ayrı** yapılandırılır. En önemli örnek **NSClientV3 (İletişim)** bağlantısının kendisidir — **Nightscout URL**'si, **erişim belirteci** ve **websocket'ler** her telefonda ayrı ayrı ayarlanır, bu yüzden bunlarda telefon simgesi **görünmez**.
+Simgesi **olmayan** öğeler **her cihazda ayrı** yapılandırılır. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
 
 ---
 

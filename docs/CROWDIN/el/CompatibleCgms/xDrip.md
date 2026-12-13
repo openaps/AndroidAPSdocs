@@ -22,9 +22,9 @@
 
 Πατήστε `Extra Options`(8)
 
-    {admonition} Προειδοποίηση ασφαλείας
+    {admonition} Safety warning
     :class: warning
-    Πρέπει να απενεργοποιήσετε το "Upload treatments" στο xDrip. Αλλιώς οι θεραπείες μπορεί να μετρηθούν διπλά στο AAPS και να δώσουν λάθος COB και IOB.
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 Απενεργοποιήστε το `Upload treatments`(9) και βεβαιωθείτε ότι **ΔΕΝ** θα χρησιμοποιήσετε το `Back-fill data` (11).
 

@@ -56,6 +56,38 @@ Versioner med en rubrik är den senaste versionen för varje Android-version (se
 
 (latestrelease)=
 
+(version402)=
+
+## Version 4.0.2
+
+Release date: XX-12-2026
+
+4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+
+```{admonition} The main phone only uploads to Nightscout
+:class: important
+The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+```
+
+**Changed**
+
+- Nightscout @MilosKozak:
+  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
+  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
+  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
+  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
+  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
+  - A notification explains the change once after the update, on the main phone and on AAPSClient
+- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+
+**Bidragsgivare**
+
+@MilosKozak
+
+Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+
+---
+
 (version401)=
 
 ## Version 4.0.1

@@ -397,7 +397,7 @@ Prova prima il pulsante **Reset RileyLink** nella schermata del micro (vedi la p
 
 #### I trattamenti che inserisco sul sito Nightscout non vengono applicati
 
-È la [modalità protetta](#client-master-control-hardened-mode). Quando il controllo client è attivo (sempre, in Modalità Semplice), **AAPS** accetta modifiche solo dai client accoppiati, non dal sito Nightscout né da altre app. Inseriscili invece su un **AAPSClient** accoppiato.
+**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Inseriscili invece su un **AAPSClient** accoppiato.
 
 ### Avvisi e segnalazioni
 

@@ -4,7 +4,7 @@
 :depth: 2
 ```
 
-대부분의 원격 조정(임시 목표, 탄수화물, 프로파일 전환, 그리고 클라이언트가 페어링된 후에는 볼러스)은 인터넷에 연결된 Android 휴대폰의 [**AAPSClient** 앱](../RemoteFeatures/RemoteMonitoring.md)으로 할 수 있습니다. [마스터 ↔ 클라이언트 제어](#client-master-control)를 참조하십시오(**AAPSClient**의 iPhone 버전은 개발 중입니다. [AAPSClient](AapsClient.md) 참조). SMS 명령은 인터넷 없이도 작동하는 대안으로 남아 있으며, iPhone을 팔로워로 사용하고 아직 **AAPSClient**가 없는 경우에는 유일한 원격 옵션입니다.
+Once the client is paired, most remote adjustments (temp targets, carbs, profile switches and boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). SMS 명령은 인터넷 없이도 작동하는 대안으로 남아 있으며, iPhone을 팔로워로 사용하고 아직 **AAPSClient**가 없는 경우에는 유일한 원격 옵션입니다.
 
 **SMS 명령은 매우 유용합니다:**
 1. 일상적인 원격 제어에
@@ -170,7 +170,7 @@ SMS 명령을 처음 보낼 때는 **AAPS** 휴대폰이 있는 곳에서 시도
 
 현재 혈당이나 혈당 추세를 고려하지 않기 때문에, 저혈당을 피하려면 탄수화물 비율에 따라 필요한 양보다 **적은 인슐린**으로 볼러스하여 보수적으로 시작하는 것이 좋습니다.
 
-**이 명령들을 보내는 순서가 중요합니다**. 어떤 방법으로든 많은 탄수화물을 입력하고 SMB가 활성화되어 있으면, **AAPS**가 즉시 인슐린의 일부를 볼러스로 주입할 수 있습니다. 따라서 탄수화물을 입력한 _후_에 인슐린 볼러스를 보내려고 하면, 답답한 지연과 “bolus in progress”(볼러스 진행 중) 메시지를 받을 수 있으며, SMB로 무엇이 주입되었는지 확인해야 합니다. 또는 SMB가 주입되고 있다는 것을 모르고 이후에 보낸 볼러스도 성공하면, 식사 전체에 대해 너무 많은 인슐린이 주입될 수 있습니다. 따라서 원격으로 식사 볼러스를 할 때는 항상 탄수화물 입력 _전_에 인슐린 볼러스를 보내십시오. 원하면 **AAPSClient**와 SMS 명령을 함께 사용할 수 있습니다: 페어링된 **AAPSClient**에서 입력한 탄수화물은 인증 코드가 필요 없으므로 SMS 명령보다 빠릅니다. 클라이언트 제어가 켜져 있는 동안에는 Nightscout 웹사이트에서 입력한 탄수화물이나 다른 처치가 적용되지 **않습니다**. 이때 **AAPS**는 [강화 모드](#client-master-control-hardened-mode)에 있습니다.
+**이 명령들을 보내는 순서가 중요합니다**. 어떤 방법으로든 많은 탄수화물을 입력하고 SMB가 활성화되어 있으면, **AAPS**가 즉시 인슐린의 일부를 볼러스로 주입할 수 있습니다. 따라서 탄수화물을 입력한 _후_에 인슐린 볼러스를 보내려고 하면, 답답한 지연과 “bolus in progress”(볼러스 진행 중) 메시지를 받을 수 있으며, SMB로 무엇이 주입되었는지 확인해야 합니다. 또는 SMB가 주입되고 있다는 것을 모르고 이후에 보낸 볼러스도 성공하면, 식사 전체에 대해 너무 많은 인슐린이 주입될 수 있습니다. 따라서 원격으로 식사 볼러스를 할 때는 항상 탄수화물 입력 _전_에 인슐린 볼러스를 보내십시오. 원하면 **AAPSClient**와 SMS 명령을 함께 사용할 수 있습니다: 페어링된 **AAPSClient**에서 입력한 탄수화물은 인증 코드가 필요 없으므로 SMS 명령보다 빠릅니다. Carbs or other treatments entered on the Nightscout website are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 (SMSCommands-commands)=
 ## 명령

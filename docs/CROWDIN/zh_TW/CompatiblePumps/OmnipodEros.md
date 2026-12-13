@@ -862,7 +862,7 @@ Pod 會因多種問題偶爾發生故障，包括 Pod 本身的硬體問題。�
 
 ### 防止 49 號錯誤 Pod 故障
 
-此故障與指令的 Pod 狀態不正確或胰島素輸送指令中的錯誤有關。建議將 Nightscout 同步設定為*僅上傳*：在 Nightscout 用戶端的同步設定中，停用所有「從 NS 接收……」選項（請參閱 [Nightscout](../SettingUpAaps/Nightscout.md)），以避免可能發生的問題。
+此故障與指令的 Pod 狀態不正確或胰島素輸送指令中的錯誤有關。 We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### 幫浦無法連線警報
 

@@ -108,7 +108,7 @@
 
 **Predictions** (předpovědi) = předpovědi budoucí **BG** podle různých výpočtů. Další informace → [Wiki - „Predikční křivky“](#aaps-screens-prediction-lines).
 
-**Profile** (profil) = základní nastavení léčby uživatele (bazální dávka, **DIA**, **IC**, **ISF**, cílová **BG**). **AAPS** používá jen profily vytvořené v **AAPS** (**Spravovat** → **Profil**), ale **profily** z **Nightscoutu** lze do **AAPS** zkopírovat (synchronizovat). Další informace → [Wiki - „Váš profil AAPS“](../SettingUpAaps/YourAapsProfile.md).
+**Profile** (profil) = základní nastavení léčby uživatele (bazální dávka, **DIA**, **IC**, **ISF**, cílová **BG**). **AAPS** only uses profiles created within **AAPS** (**Manage** → **Profile**). **Profiles** edited in **Nightscout** are not used. Další informace → [Wiki - „Váš profil AAPS“](../SettingUpAaps/YourAapsProfile.md).
 
 **Profile switch** (přepnutí profilu) = (dočasné) přepnutí **profilu** uživatele na jiný **profil** uložený v **AAPS**.
 

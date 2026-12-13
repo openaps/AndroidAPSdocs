@@ -22,9 +22,9 @@ xDrip 앱의 배터리 최적화를 끄고 백그라운드 활동을 허용하�
 
 `Extra Options`(8)를 누르십시오
 
-    {admonition} 안전 경고
+    {admonition} Safety warning
     :class: warning
-    xDrip에서 "Upload treatments"를 반드시 꺼야 합니다. 그렇지 않으면 AAPS에서 처치가 두 번 기록되어 COB와 IOB가 잘못 계산될 수 있습니다.
+    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
 
 `Upload treatments`(9)를 끄고 `Back-fill data` (11)를 **사용하지 않도록** 하십시오.
 

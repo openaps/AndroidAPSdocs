@@ -7,8 +7,8 @@
 
 Yra keturi labai veiksmingi įrankiai **AAPS** valdyti nuotoliniu būdu:
 
-1) [SMS komandos](#RemoteControl_SMS-Commands) (sekėjo telefonas gali būti Android arba iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (sekėjo įrenginys – Android telefonas ar planšetė arba Windows, Mac ar Linux kompiuteris; iPhone telefonui [programėlę susikuriate patys](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS arba kitas kompiuteris / įrenginys), daugiausia sekimui: žr. pastabą apie [kliento valdymą](#client-master-control) tame skyriuje.  
-4) [Išmanieji laikrodžiai](#RemoteControl_smartwatches) (Android)
+1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
+4) [Smartwatches](#RemoteControl_smartwatches) (Android)
 
 Pirmieji trys labiau tinka prižiūrintiems asmenims / tėvams, o išmanieji laikrodžiai labai naudingi prižiūrintiems asmenims / tėvams **ir** patiems suaugusiems, sergantiems diabetu.
 
@@ -74,11 +74,11 @@ Naudotojas turi užtikrinti, kad __abu__ telefonai – AAPS ir AAPS Client – b
 
 - Tuose pačiuose nustatymuose laukelyje **Nightscout prieigos raktas** įveskite savo prieigos raktą. Vadovaukitės [šiais](https://nightscout.github.io/nightscout/security/#create-a-token) nurodymais. **AAPS** telefone naudokite **admin prieigos raktą**: su juo **AAPS** kiekvienam sekėjo telefonui sukuria atskirą prieigos raktą.
 
-- **Abiejuose** telefonuose įjunkite **Naudoti WebSocket**. Nuotoliniam valdymui iš **AAPSClient** WebSocket yra **privalomi** abiejuose telefonuose. Be jų **AAPSClient** gali sekti **AAPS**, bet negali jo valdyti. Abiejuose telefonuose jie taip pat pagreitina sinchronizaciją, bet šiek tiek daugiau naudoja bateriją.
+- Nuotoliniam valdymui iš **AAPSClient** websockets yra **būtini**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
 
   Jūsų Nightscout talpinimo paslauga turi palaikyti websockets. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Žr. [NSClient trikčių šalinimas](../GettingHelp/TroubleshootingNsClient.md).
 
-![Parametrai > NSClientV3 su Nightscout URL, Nightscout prieigos raktu ir Naudoti WebSocket](../images/preferences/settings_nsclient.png)
+![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
 
 
 Naudotojas turi įsitikinti, kad ir __AAPSClient__, ir __AAPS__ kiekvieno telefono **NSClientV3** ekrane rodo  „Prisijungta“. Dabar **AAPSClient** seka **AAPS** (KG, terapiją, profilį), bet dar negali jos valdyti: susiekite abu telefonus, kaip aprašyta toliau.
@@ -88,7 +88,7 @@ Naudotojas turi įsitikinti, kad ir __AAPSClient__, ir __AAPS__ kiekvieno telefo
 
 Nuo **AAPS** 4 versijos **AAPSClient** valdo **AAPS** per saugų, **susietą** ryšį. Vien sinchronizacijos neužtenka: kol telefonai nesusieti, **AAPSClient** rodo tik meniu **Valdymas** su **Profilis** (tik peržiūrai) ir **Susieti su pagrindiniu įrenginiu**.
 
-1. **AAPS** telefone atidarykite **Valdymas → Autorizuoti klientai** ir įjunkite **Leisti valdyti iš kliento** (pagal numatymą išjungta, o Paprastajame režime visada įjungta).
+1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
 2. Paspauskite **+**, įveskite sekėjo telefono pavadinimą, pasirinkite, kaip jis nustatomas, ir pasirinkite jo **vaidmenį**:
    - **QR kodas: Nightscout ir susiejimas** – **AAPS** parodo QR kodą, kuris vienu nuskaitymu nustato Nightscout sekėjo telefone ir jį susieja. Tam reikia admin prieigos rakto **AAPS** telefono NSClientV3 nustatymuose.
    - **PIN** – sekėjo telefonui be kameros, kuris jau prijungtas prie Nightscout: užsirašykite vienkartinį **PIN** (galioja apie dvi minutes).
@@ -119,9 +119,7 @@ Susieta **AAPSClient** prižiūrinčiam asmeniui siūlo beveik tuos pačius ekra
 
 **AAPSClient** leidžia prižiūrinčiam asmeniui nuotoliniu būdu per mobilųjį ryšį ar internetą atlikti daugumą pakeitimų, kuriuos galima atlikti tiesiai **AAPS**, **įskaitant insulino bolusus**. Kiekviena komanda pasirašoma ir per Nightscout siunčiama į **AAPS** telefoną. Šis ją patikrina pagal savo duomenis, apriboja, parodo savo patvirtinimą ir tik tada įvykdo. **AAPSClient** _gali_ būti daug greitesnė nei [SMS komandos](../RemoteFeatures/SMSCommands.md), ypač komandoms, kurioms reikėtų autentifikacijos.
 
-Kitais būdais (pvz., per Nightscout svetainę) Nightscout įvesta terapija netaikoma, kol įjungtas kliento valdymas: tada **AAPS** veikia [Sustiprintos apsaugos režimu](#client-master-control-hardened-mode) ir priima pakeitimus tik iš susietų klientų. Kai kliento valdymas išjungtas, ji taikoma tik tada, jei įjungtos atitinkamos **Gauti** parinktys [NSClient nustatymų skiltyje Sinchronizacija](#Preferences-nsclient-synchronization).
-
-Nuotolinį valdymą per **AAPSClient** rekomenduojama naudoti tik tada, kai jūsų sinchronizacija veikia gerai (_t. y._ nematote nepageidaujamų duomenų pakeitimų, pvz., savaime besikeičiančių LT, laikinų bazių ir kt.).
+Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 
 ### AAPSClient su išmaniojo laikrodžio galimybėmis
 
@@ -165,7 +163,7 @@ Paspaudus „save“, programėlė grįš į pagrindinį Nightscout ekraną, kur
 3. Naujausia glikemijos kreivė su terapija (angliavandeniais, bolusais)
 4. Ilgesnio laikotarpio glikemijos kreivė
 5. Meniu (☰) rodymo parinktims nustatyti, ataskaitoms kurti, profiliams redaguoti ir Nightscout administravimo įrankiams
-6. „**+**“ meniu terapijai įvesti (kada **AAPS** ją taiko, žr. [toliau](#RemoteControl_nightscout-treatments)).
+6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
 7. Pasirinkite kitą rodomą laikotarpį
 8. Valandinės bazės profilis
 9. Žalia linija = ankstesnė glikemija Mėlynos linijos = prognozuojama glikemija
@@ -177,7 +175,7 @@ Išsamiau apie Nightscout programėlės meniu viršuje kairėje:
 1. Careportal įrašų redagavimas atgaline data
 2. Įjungti / išjungti aliarmus
 3. Meniu (☰) – nustatymams keisti
-4. Careportal – terapijos įrašas (kada **AAPS** juos taiko, žr. [toliau](#RemoteControl_nightscout-treatments))
+4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
 
 ![Nightscout viršutinė juosta](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ Išsamiau apie Nightscout programėlės meniu viršuje kairėje:
 Paspauskite „refresh“ (atnaujinti) puslapio apačioje, kad uždarytumėte iškylantį langą.
 
 (RemoteControl_nightscout-treatments)=
-### Terapijos siuntimas į AAPS per Nightscout programėlę
+### Treatments entered in the Nightscout app are not sent to AAPS
 
-**AAPS** 4 versijoje palaikomas **AAPS** nuotolinio valdymo būdas yra **susieta AAPSClient**, žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control): kiekvienas klientas turi [vaidmenį](#client-master-control-roles), kuris riboja, ką jis gali daryti, o kiekvieną komandą pasirašo klientas, tada **AAPS** telefonas ją patikrina ir patvirtina. Kol įjungtas kliento valdymas, **AAPS** telefonas veikia [Sustiprintos apsaugos režimu](#client-master-control-hardened-mode): Nightscout svetainėje ar Nightscout programėlėje įvesta terapija, laikini tikslai ir profilio keitimai **netaikomi**. Tada Nightscout programėlė tinka tik sekimui.
-
-```{admonition} Only when client control is off
-:class: warning
-Jei **Leisti valdyti iš kliento** išjungta skiltyje **Valdymas → Autorizuoti klientai** (ir Paprastasis režimas išjungtas), **AAPS** taiko Nightscout terapijos įrašus tik tiems duomenų tipams, kuriuos įjungėte ties **Gauti** [NSClientV3 nustatymų skiltyje Sinchronizacija](#Preferences-nsclient-synchronization): angliavandeniams, laikiniems tikslams, profilio keitimams ir kitiems terapijos įrašams. Insulinas šiuo būdu niekada nesuleidžiamas: Nightscout įvestas „Korekcinis bolusas“ tik *įrašomas*, ir **AAPS** jį skaičiuoja kaip aktyvų insuliną organizme (AIO), bet jo nesuleidžia. Tokia sąranka nuotoliniam valdymui nerekomenduojama; vietoj jos naudokite susietą **AAPSClient**.
-```
+**AAPS** 4 versijoje palaikomas **AAPS** nuotolinio valdymo būdas yra **susieta AAPSClient**, žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control): kiekvienas klientas turi [vaidmenį](#client-master-control-roles), kuris riboja, ką jis gali daryti, o kiekvieną komandą pasirašo klientas, tada **AAPS** telefonas ją patikrina ir patvirtina. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
 
 Daugiau apie **Nightscout** galimybes skaitykite [čia](https://nightscout.github.io/)
 
@@ -225,7 +218,7 @@ Redagavimo pieštuku (techniškai) galima perkelti arba ištrinti paskutinių 48
 
 Daugiau apie tai [čia](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-Tai galėtų būti naudinga ištrinant įvestus angliavandenius, kuriems bolusas nebuvo suleistas, bet praktikoje tai šiuo metu prastai veikia su **AAPS**. Tokius pakeitimus rekomenduojame daryti tiesiai **AAPS** programėlėje.
+**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 
