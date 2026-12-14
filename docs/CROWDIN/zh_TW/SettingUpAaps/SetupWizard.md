@@ -261,11 +261,11 @@
 
 從 **AAPS** 第 4 版起，執行 **AAPSClient** 的用戶端裝置可以與這支手機（**主控端**）**配對**，並透過 Nightscout 傳送已簽章的指令來控制主控端。這是目前建議用來遠端控制 **AAPS** 的新方式。完整說明與設定方式請參閱[主控端 ↔ 用戶端控制](../RemoteFeatures/ClientMasterControl.md)。
 
-目前不需要在此畫面進行任何設定；您之後隨時可以前往「**管理 → 已授權的用戶端**」配對用戶端。 Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+目前不需要在此畫面進行任何設定；您之後隨時可以前往「**管理 → 已授權的用戶端**」配對用戶端。在該處開啟**允許用戶端控制**之前，用戶端控制會保持關閉。接著，您可以使用**QR Code**（也會在用戶端設定 Nightscout）或**PIN**新增用戶端，並為其指定**角色**。
 
 - 「**已授權的用戶端**」— 管理已配對且可控制此主控端的用戶端裝置。
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+此畫面也會說明這支手機如何處理 Nightscout：它只會透過用戶端控制接收其他手機的變更，不會接收來自 Nightscout 網站或其他應用程式的變更，並會將所有資料上傳至 Nightscout。若要在新手機載入歷史資料，請在 NSClient 中使用**完整同步**。請參閱[主端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)。
 
 ![用戶端控制](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![血糖來源](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". 以下範例選擇的是 **BYODA**。有些來源在這個階段不需要設定，因此通常可以直接前往下一個畫面：
+選取來源後，該來源的卡片會展開，並顯示「**開啟外掛**」，以開啟該來源的專屬畫面。具有設定的來源（例如 **xDrip+** 或 **BYODA**）也會顯示「**設定**」。以下範例選擇的是 **BYODA**。有些來源在這個階段不需要設定，因此通常可以直接前往下一個畫面：
 
 ![血糖來源設定](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

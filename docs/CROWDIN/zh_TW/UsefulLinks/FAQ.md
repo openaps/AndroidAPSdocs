@@ -398,7 +398,7 @@ AAPS 用來控制你的幫浦並提供胰島素。根據歐洲現行法規，所
     
     #### 我在 Nightscout 網站輸入的治療項目沒有生效
     
-    **AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 請改用已配對的 **AAPSClient** 輸入治療項目。
+    **AAPS** 只會採用配對用戶端的變更，不會採用來自 Nightscout 網站或其他應用程式的變更（請參閱[主機從 Nightscout 取得的資料](#client-master-control-hardened-mode)）。請改用已配對的 **AAPSClient** 輸入治療項目。
     
     ### 警示與警告
     

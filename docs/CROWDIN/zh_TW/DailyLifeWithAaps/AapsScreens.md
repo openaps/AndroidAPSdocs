@@ -148,7 +148,7 @@
 你需要找出為什麼會收到重複的血糖資料：
 
 * 你的 Nightscout 網站上是否啟用了 Dexcom 橋接？通過進入 Nightscout 實例的管理面板，編輯 "enable" 變數並刪除其中的 "bridge" 來停用橋接。 （Heroku 的[詳細資訊請參閱此處](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku)。）
-* 是否有多個來源將你的血糖上傳到 Nightscout？ **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* 是否有多個來源將你的血糖上傳到 Nightscout？ **AAPS** 一律會上傳你的血糖，因此請勿在 xDrip 或其他應用程式中啟用上傳功能。
 * 你是否有任何會接收你的血糖，並再次上傳到你的 Nightscout 網站的追蹤者？
 
 若要立即移除警示並讓循環恢復修正功能，請從血糖來源畫面刪除重複項目：點選底部列中的捷徑。重複的讀取值會以紅色標示。長按讀取值即可開始選取，勾選重複項目後，點選右上角的垃圾桶圖示。

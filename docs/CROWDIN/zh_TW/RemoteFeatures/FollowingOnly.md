@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# 僅供追蹤（無遠端控制）
 
 除了可用於遠端控制_及_追蹤**AAPS**的各種可能性外，社群還開發了幾個其他應用和裝置，可以簡單地追蹤數據（血糖水平和其他資訊），而無需與**AAPS**進行互動。
 
@@ -62,7 +62,7 @@
 
 * 智慧延遲，當數值朝正確方向移動時，不會發出警報。
 
-* 有一個照護標籤，可以讓你設定特定時間內的新臨時目標，刪除臨時目標或輸入碳水化合物。 **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* 有一個照護標籤，可以讓你設定特定時間內的新臨時目標，刪除臨時目標或輸入碳水化合物。 **AAPS** 不會接收這些來自 Nightscout 的變更，因此這些變更不會影響 **AAPS** 的運作。
 
 缺點（用戶報告）
 
