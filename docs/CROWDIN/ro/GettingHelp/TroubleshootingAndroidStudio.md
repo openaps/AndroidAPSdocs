@@ -164,7 +164,7 @@ Dacă primiți mesajul de eroare de mai sus, trebuie să descărcați versiunea 
 
   Dacă primiți următorul mesaj de eroare
 
-`The project is using an incompatible version (AGP x.x.x) of the Android Gradle plugin. Latest supported version is AGP x.x.x`
+`The project is using an incompatible version (AGP x.x.x) of the Android Gradle plugin. Ultima versiune acceptată este AGP x.x.x`
 
   ![Incompatible version of Android Gradle plugin](../images/studioTroubleshooting/15_InkompatibelAndroidGradlePlugin.png)
 
@@ -175,7 +175,7 @@ Dacă primiți mesajul de eroare de mai sus, trebuie să descărcați versiunea 
 
   You might get this error message:
 
-![Could not resolve... No cached version](../images/studioTroubleshooting/08_NoCachedVersion.png)
+![Nu s-a putut rezolva... No cached version](../images/studioTroubleshooting/08_NoCachedVersion.png)
 
   * În partea dreaptă, deschideți fila Gradle (1).
 
