@@ -51,7 +51,7 @@ Pentru a citi notificările aplicației Dexcom fără xDrip, ca sursă de date d
 - Descărcați și instalați [xDrip](https://github.com/NightscoutFoundation/xDrip). Folosiți în xDrip aceleași unități de glicemie ca în aplicația Dexcom.
 - În xDrip, mergeți la **Settings** > **Hardware Data Source** și selectați **Companion App**.
 
-  ![xDrip Hardware Data Source: Companion App](../images/xDrip_Companion_DataSource.png)
+  ![Sursa datelor Hardware xDrip: Companion App](../images/xDrip_Companion_DataSource.png)
 
 - xDrip cere permisiunea de a citi notificările. Tap **OK**, then select **xDrip** in the list and turn on **Allow notification access**.
 
