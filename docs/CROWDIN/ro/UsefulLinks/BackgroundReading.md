@@ -18,7 +18,7 @@ Before you build your rig, you're going to have to do a lot of reading in order 
 
 [Diabet și Tehnologie - Where Diabetes meets Tech - https://www.diabettech.com/](https://www.diabettech.com/)
 
-[OpenAPS Reference Design - https://openaps.org/reference-design/](https://openaps.org/reference-design/)
+[Referință design OpenAPS - https://openaps.org/reference-design/](https://openaps.org/reference-design/)
 
 [Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters](https://www.diabettech.com/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/)
 
