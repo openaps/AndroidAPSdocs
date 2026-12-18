@@ -1,4 +1,6 @@
-# Телефони
+(phones)=
+
+# Compatible phones
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -22,7 +24,7 @@
 
 ## Списък с тествани телефони
 
-Поддържаме списък с [тествани хардуерни конфигурации](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), който можете да [разгледате в удобен интерфейс](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Помогнете, като попълните [формуляра в Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) и добавите своята конфигурация!
+We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Помогнете, като попълните [формуляра в Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) и добавите своята конфигурация!
 
 Този списък съдържа отзиви от потребители за използването на даден телефон заедно с **AAPS** и определена помпа и CGM. Той може да ви помогне да проверите дали вашият телефон / помпа / CGM вече са използвани успешно от други потребители.
 
