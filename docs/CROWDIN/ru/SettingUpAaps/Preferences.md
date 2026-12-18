@@ -375,7 +375,7 @@ Status lights give a visual warning for:
 
 - Введите ваш *URL Nightscout* (например, <https://yoursitename.yourplatform.dom>).
 - **Убедитесь, что URL-адрес БЕЗ /api/v1/ в конце.**
-- В Nightscout создайте *[токен администратора (Admin token)](https://nightscout.github.io/nightscout/security/#create-a-token)* (для V3 API нужен [Nightscout 15](https://nightscout.github.io/update/update/)) и введите его в поле **Код доступа Nightscout** (не ваш API Secret!). В **AAPSClient** вместо этого можно отсканировать QR-код основного телефона: так клиент получит свой собственный токен. Клиент, сопряженный по ПИН-коду, получает свой токен от основного телефона после сопряжения. См. [Собственный токен Nightscout у клиента](#client-master-control-own-token).
+- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). В **AAPSClient** вместо этого можно отсканировать QR-код основного телефона: так клиент получит свой собственный токен. Клиент, сопряженный по ПИН-коду, получает свой токен от основного телефона после сопряжения. См. [Собственный токен Nightscout у клиента](#client-master-control-own-token).
 - Если вы застряли на Цели 1, еще раз проверьте поля с адресом и паролем на наличие опечаток.
 
 (Preferences-nsclient-synchronization)=
