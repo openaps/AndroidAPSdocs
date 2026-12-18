@@ -35,7 +35,7 @@ See [What the master takes from Nightscout](#client-master-control-hardened-mode
 
 ## Установка Nightscout вручную
 
-Предполагается, что у вас уже есть сайт Nightscout. Если нет, полные инструкции по настройке смотрите на странице [Nightscout](http://nightscout.github.io/nightscout/new_user/). Ниже приведены настройки, которые вам также нужно добавить на ваш сайт Nightscout. Ваш сайт Nightscout должен быть версии 15 или выше. Проверьте, что у вас установлена [последняя версия](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), иначе приложение AAPS покажет сообщение об ошибке.
+Предполагается, что у вас уже есть сайт Nightscout. Если нет, полные инструкции по настройке смотрите на странице [Nightscout](http://nightscout.github.io/nightscout/new_user/). Ниже приведены настройки, которые вам также нужно добавить на ваш сайт Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
 
 * [Редактирование переменных](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
