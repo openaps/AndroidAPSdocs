@@ -35,7 +35,7 @@ See [What the master takes from Nightscout](#client-master-control-hardened-mode
 
 ## Nightscout 수동 설정
 
-이미 Nightscout 사이트가 있다고 가정합니다. 없다면 설정 방법 전체는 [Nightscout](http://nightscout.github.io/nightscout/new_user/) 페이지를 참조하십시오. 아래 안내는 Nightscout 사이트에도 추가해야 하는 설정입니다. Nightscout 사이트는 최소 버전 15여야 합니다. [최신 버전](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)을 사용하는지 확인하십시오. 그렇지 않으면 AAPS 앱에 오류 메시지가 표시됩니다.
+이미 Nightscout 사이트가 있다고 가정합니다. 없다면 설정 방법 전체는 [Nightscout](http://nightscout.github.io/nightscout/new_user/) 페이지를 참조하십시오. 아래 안내는 Nightscout 사이트에도 추가해야 하는 설정입니다. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
 
 * [변수 편집](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
