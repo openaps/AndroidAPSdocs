@@ -1,4 +1,6 @@
-# Telefonai
+(phones)=
+
+# Compatible phones
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -22,7 +24,7 @@ Saugumo sumetimais naudotojams primygtinai rekomenduojama nuolat atnaujinti savo
 
 ## Išbandytų telefonų sąrašas
 
-Prižiūrime [išbandytų įrangos derinių sąrašą](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), kurį galite [naršyti patogioje sąsajoje](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Prisidėkite: užpildykite [Google formą](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) ir pridėkite savo įrangos derinį!
+We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Prisidėkite: užpildykite [Google formą](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) ir pridėkite savo įrangos derinį!
 
 Šiame sąraše naudotojai dalijasi patirtimi apie telefono naudojimą su **AAPS**, konkrečia pompa ir NGJ. Jis padės patikrinti, ar kiti naudotojai sėkmingai naudojo jūsų telefono, pompos ir NGJ derinį.
 
