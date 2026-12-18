@@ -24,7 +24,7 @@
 如果你（或追蹤你的 **AAPSClient** 使用者）仍使用舊版 **NSClient (v1)** 外掛同步，請在更新前或更新後切換至 **NSClientV3**：
 
 - 開啟 **[組態設定工具](../SettingUpAaps/ConfigBuilder.md) → 通訊 → NSClientV3**。
-- 輸入你的 **Nightscout 網址**和**存取權杖**（NSClientV3 使用存取權杖，*而非*舊版 API 密鑰；請參閱[建立權杖](https://nightscout.github.io/nightscout/security/#create-a-token)）。你的 Nightscout 網站必須支援 **API v3**（Nightscout 15 或更新版本）。
+- 輸入你的 **Nightscout 網址**和**存取權杖**（NSClientV3 使用存取權杖，*而非*舊版 API 密鑰；請參閱[建立權杖](https://nightscout.github.io/nightscout/security/#create-a-token)）。你的 Nightscout 網站必須支援 **API v3**（Nightscout 15 或更新版本）。 From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
 - 要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。從 **AAPS** 4.0.2 起，不再提供這些設定，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
 - **NSClient (v1)** 寫入 Nightscout 的資料不會納入**完整同步**，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
 ```
@@ -158,6 +158,28 @@
 ```{admonition} What you need to do
 :class: important
 如果你過去會在 Nightscout 網站或其他應用程式中輸入治療紀錄、臨時目標或個人設定檔變更，請改用已配對的 **AAPSClient**：在主手機上開啟 **允許用戶端控制**，並配對用戶端，請參閱[主端 ↔ 用戶端控制](#client-master-control)。
+```
+
+---
+
+(v4changes-food-sync)=
+## Food is shared through Nightscout
+
+*從 **AAPS** 4.0.2 起。*
+
+Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+
+From **AAPS** 4.0.2:
+
+- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
+- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
+- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
+- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
+- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+
+```{admonition} What you need to do
+:class: important
+Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
