@@ -375,7 +375,7 @@ Kun käytät NSClientV3:a, kaikkien tietoja lähettävien sovellusten on käytet
 
 - Aseta *Nightscout URL* (esim. <https://yoursitename.yourplatform.dom>).
 - **Varmista, että URL-osoitteen lopussa EI ole /api/v1/.**
-- Luo Nightscoutissa *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (V3 API:n käyttö vaatii [Nightscout 15](https://nightscout.github.io/update/update/) -version) ja syötä se kenttään **Nightscoutin käyttötunniste** (ei API Secretiä!). **AAPSClient**-sovelluksessa voit sen sijaan skannata pääpuhelimen QR-koodin, jolloin clientille määritetään oma käyttötunniste. PIN-koodilla pariksi yhdistetty client saa pariksi yhdistämisen jälkeen pääpuhelimelta oman käyttötunnisteensa. Katso [Clientin oma Nightscout-käyttötunniste](#client-master-control-own-token).
+- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). **AAPSClient**-sovelluksessa voit sen sijaan skannata pääpuhelimen QR-koodin, jolloin clientille määritetään oma käyttötunniste. PIN-koodilla pariksi yhdistetty client saa pariksi yhdistämisen jälkeen pääpuhelimelta oman käyttötunnisteensa. Katso [Clientin oma Nightscout-käyttötunniste](#client-master-control-own-token).
 - Tarkista kirjoitusvirheet tästä, jos jumitut tehtävässä 1.
 
 (Preferences-nsclient-synchronization)=
