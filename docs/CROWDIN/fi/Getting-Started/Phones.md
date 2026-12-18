@@ -1,4 +1,6 @@
-# Puhelimet
+(phones)=
+
+# Compatible phones
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -22,7 +24,7 @@ Käyttäjiä kehotetaan painokkaasti pitämään **AAPS**-versionsa ajan tasalla
 
 ## Testattujen puhelinten luettelo
 
-Ylläpidämme luetteloa [testatuista laitteistoyhdistelmistä](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), jota voit [selata helppokäyttöisellä käyttöliittymällä](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Osallistu täyttämällä [Google-lomake](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) ja lisäämällä oma laitteistoyhdistelmäsi!
+We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Osallistu täyttämällä [Google-lomake](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) ja lisäämällä oma laitteistoyhdistelmäsi!
 
 Tähän luetteloon on koottu käyttäjien kokemuksia puhelimen käytöstä **AAPS**:n sekä tietyn pumpun ja CGM-järjestelmän kanssa. Sen avulla voit tarkistaa, ovatko muut käyttäjät käyttäneet puhelintasi / pumppuasi / CGM-järjestelmääsi onnistuneesti.
 
