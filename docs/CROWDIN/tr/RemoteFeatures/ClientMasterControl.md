@@ -169,12 +169,12 @@ Ana birimin **Yetkili istemciler** ekranından istediğiniz zaman şunları yapa
 
 Eşleştirilmiş her istemcinin bir **rolü** vardır. Ana birim her komut için rolü kontrol eder ve istemci yalnızca rolünün izin verdiği şeyleri gösterir. Yeni bir rol, yeniden eşleştirme gerekmeden hemen geçerli olur. Roller birbirinin üzerine kurulur: her rol, kendinden önceki rolün yapabildiği her şeyi yapabilir.
 
-| Rol             | İstemci şunları yapabilir                                                                                                                                                                                                                                 |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Salt okunur** | yalnızca verileri göstermek. Eşleştirilmiş kalır, bu yüzden ona daha yüksek bir rol verdiğinizde hazırdır.                                                                                                                                                |
-| **Yemekler**    | bolus vermek, bolus sihirbazını ve Hızlı Asistan'ı kullanmak, karbonhidrat girmek ve çalışan bir bolusu durdurmak. Burada girilen karbonhidratlar, döngünün daha fazla insülin vermesine neden olabilir.                                                  |
-| **Bakıcı**      | bir kullanıcının **AAPS** içinde yaptığı her şeyi yapmak: geçici hedefler, profil ve insülin değişimleri, döngü modu, geçici bazal, yayma bolus, senaryolar, careportal kayıtları, kalibrasyonlar ve kayıt silme. Ayarları veya ön ayarları değiştiremez. |
-| **Yönetici**    | ayarlar ve ön ayarlar dahil her şeyi yapmak (Hızlı Asistan, geçici hedef ön ayarları, senaryolar, profiller, otomasyon, insülin).                                                                                                                         |
+| Rol             | İstemci şunları yapabilir                                                                                                                                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Salt okunur** | yalnızca verileri göstermek. Eşleştirilmiş kalır, bu yüzden ona daha yüksek bir rol verdiğinizde hazırdır.                                                                                                                                     |
+| **Yemekler**    | bolus vermek, bolus sihirbazını ve Hızlı Asistan'ı kullanmak, karbonhidrat girmek ve çalışan bir bolusu durdurmak. Burada girilen karbonhidratlar, döngünün daha fazla insülin vermesine neden olabilir.                                       |
+| **Bakıcı**      | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. Ayarları veya ön ayarları değiştiremez. |
+| **Yönetici**    | ayarlar ve ön ayarlar dahil her şeyi yapmak (Hızlı Asistan, geçici hedef ön ayarları, senaryolar, profiller, otomasyon, insülin).                                                                                                              |
 
 **Yetkili istemciler** ekranının üstündeki **(i)** aynı açıklamayı gösterir. İstemcide **Yönet → Ana birimle eşleştir** ekranı telefonun kendi rolünü gösterir.
 
@@ -187,7 +187,7 @@ The master takes changes only from paired clients. Doğrudan Nightscout'ta (örn
 
 - The master always **uploads** all its data to Nightscout, BG included.
 - If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout.
+- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
 - If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
 - The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
