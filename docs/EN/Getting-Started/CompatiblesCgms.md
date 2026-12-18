@@ -25,6 +25,7 @@ This section provides a brief overview of all compatible **CGMs/FGMs** with **AA
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ This section provides a brief overview of all compatible **CGMs/FGMs** with **AA
 | Sibionics CGM                                                | [Juggluco](../CompatibleCgms/Juggluco.md) or SI App (with the patched SI App or the Sibionics App) |
 | Sinocare                                                     | Sino App (with the patched Sino App)                        |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2) | MicroTech CGM App                                      |
-| Instara                                                      | Instara (with the Instara App)                               |
+| [Instara](../CompatibleCgms/Instara.md)                      | Instara (with the Instara App)                               |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide | xDrip Companion App or [Juggluco](../CompatibleCgms/Juggluco.md) |
 | Any CGM whose official app shows the glucose value in a notification (Dexcom, Medtronic, Eversense, …) | Notification Reader |
 
