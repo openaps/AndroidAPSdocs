@@ -35,7 +35,7 @@ See [What the master takes from Nightscout](#client-master-control-hardened-mode
 
 ## 手动Nightscout设置
 
-这里假设您已经有一个 Nightscout 网站；如果没有，请访问 [Nightscout](http://nightscout.github.io/nightscout/new_user/) 页面，查看完整的设置说明。下面的说明是您还需要添加到 Nightscout 网站的设置。您的 Nightscout 网站至少需要版本 15，所以请检查您使用的是[最新版本](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)，否则 AAPS 应用中会出现错误信息。
+这里假设您已经有一个 Nightscout 网站；如果没有，请访问 [Nightscout](http://nightscout.github.io/nightscout/new_user/) 页面，查看完整的设置说明。下面的说明是您还需要添加到 Nightscout 网站的设置。 Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
 
 * [编辑您的变量](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
