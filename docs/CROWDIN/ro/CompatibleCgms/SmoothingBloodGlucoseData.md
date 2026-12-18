@@ -40,5 +40,5 @@ Senzorii Libre sunt zgomotoși și pot necesita netezire. When using xDrip direc
 | Senzor / sursă de date | Juggluco | xDrip direct | xDrip bridge | xDrip patched app |
 | ---------------------- |:--------:|:------------:|:------------:|:-----------------:|
 | Libre 1/14 zile/Pro    |   N.A.   |     N.A.     |    Medie     |       N.A.        |
-| Libre 2/2+ (EU)        |  Medie   |    Nimic     |    Medie     |       Nimic       |
-| Libre 2/2+/3/3+        |  Medie   |     N.A.     |     N.A.     |       Nimic       |
+| Libre 2/2+ (EU)        |  Medie   |     None     |    Medie     |       None        |
+| Libre 2/2+/3/3+        |  Medie   |     N.A.     |     N.A.     |       None        |

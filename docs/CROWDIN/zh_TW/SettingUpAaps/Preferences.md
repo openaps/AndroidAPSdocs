@@ -399,7 +399,7 @@ WebSocket 會讓 Nightscout 連線保持開啟，因此資料和指令都能立�
 
 ### 遠端控制
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. 預設為關閉，在簡易模式中也一樣。相同的開關位於**管理 → 已授權的用戶端**頁面頂端，可在該處管理配對的用戶端。開啟時，手機會保持與 Nightscout 的 WebSocket 連線開啟，因此會多耗一些電量。 **AAPSClient** 上不會顯示這個開關。請參閱專屬的[用戶端／主機控制](../RemoteFeatures/ClientMasterControl.md)頁面。
+**允許用戶端控制** 可讓已配對的 **AAPSClient** 手機向這支手機傳送指令。預設為關閉，在簡易模式中也一樣。相同的開關位於**管理 → 已授權的用戶端**頁面頂端，可在該處管理配對的用戶端。開啟時，手機會保持與 Nightscout 的 WebSocket 連線開啟，因此會多耗一些電量。 **AAPSClient** 上不會顯示這個開關。請參閱專屬的[用戶端／主機控制](../RemoteFeatures/ClientMasterControl.md)頁面。
 
 ### 連線設定
 

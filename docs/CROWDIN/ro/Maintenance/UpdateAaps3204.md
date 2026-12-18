@@ -184,11 +184,11 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 Use the elephant icon and Sync Project with Gradle Files (or follow [this](#gradle-resync)) for the new UI.
 
-![Sync Project with Gradle Files](../images/studioTroubleshooting/06_GradleResyncElephant.png)
+![Sincronizați proiectul cu fișiere Gradle](../images/studioTroubleshooting/06_GradleResyncElephant.png)
 
 Or ([this](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync)) for the classic UI.
 
-![Sync Project with Gradle Files](../images/studioTroubleshooting/06_GradleResyncElephantOld.png)
+![Sincronizați proiectul cu fișiere Gradle](../images/studioTroubleshooting/06_GradleResyncElephantOld.png)
 
 ### Construiți APK-ul semnat 3.2.0.4
 

@@ -31,9 +31,9 @@ Dacă primiți un mesaj de eroare ca acesta:
 ![Gradle Uncommitted Changes](../images/studioTroubleshooting/02_GradleUncommitedChanges.png)
 
 ```
-Build file 'C:\Data\50-Android\AndroidAPS\app\build.gradle.kts' line: 243
+Construiți fișierul 'C:\Data\50-Android\AndroidAPS\app\build.gradle.ktss: 243
 
-There are uncommitted changes.
+Există modificări neangajate.
 Clonați din nou sursele, așa cum este descris în wiki, și nu permiteți actualizarea gradle
 ```
 
@@ -51,7 +51,7 @@ Clonați din nou sursele, așa cum este descris în wiki, și nu permiteți actu
 
   * Dacă primiți un mesaj care spune
     ```
-    Git: command not found
+    Git: comanda nu a fost găsită
     ```
     your Git installation is not right.
 
@@ -98,7 +98,7 @@ Clonați din nou sursele, așa cum este descris în wiki, și nu permiteți actu
 
 Urmați instrucțiunile de la [Resincronizare Gradle](#gradle-resync).
 
-### Git Pull Failed - Please tell me who you are
+### Git Pull Eșuat - Spuneți-mi cine sunteți
 
 Dacă vedeți acest mesaj, Git are nevoie să vă identificați.
 
@@ -107,7 +107,7 @@ Dacă vedeți acest mesaj, Git are nevoie să vă identificați.
 Open the terminal and type the following two commands, one after the other.
 
 ```
-git config --global user.name "Your name here"
+git config --global user.name "Numele tău aici"
 git config --global user.email your.email@here.com
 ```
 
@@ -123,20 +123,20 @@ Your name needs to be written between quotation marks.
 ![Gradle JVM incompatibil](../images/studioTroubleshooting/160_InkompatibelAndroidGradleJVM.png)
 
 ```
-Your build is currently configured to use incompatible Java 21.0.3 and Gradle 8.2.
-Cannot sync the project.
+Construcția dumneavoastră este configurată să folosească Java 21.0.3 și Gradle 8.2 incompatibile.
+Nu se poate sincroniza proiectul.
 
 We recommend upgrading to Gradle version 8.9.
 
-The minimum compatible Gradle version is 8.5.
+Versiunea minimă compatibilă Gradle este 8.5.
 
-The maximum compatible Gradle JVM version is 19.
+Versiunea maximă compatibilă de Gradle JVM este 19.
 ```
 
 Sau:
 
 ```
-Cause: error: invalid source release: 21
+Cauză: eroare: lansare sursă nevalidă: 21
 ```
 
 Dacă primiți mesajul de eroare de mai sus, trebuie să descărcați versiunea JVM corectă înainte să încercați din nou construirea:
@@ -164,7 +164,7 @@ Dacă primiți mesajul de eroare de mai sus, trebuie să descărcați versiunea 
 
   Dacă primiți următorul mesaj de eroare
 
-`The project is using an incompatible version (AGP x.x.x) of the Android Gradle plugin. Latest supported version is AGP x.x.x`
+`Proiectul folosește o versiune incompatibilă (AGP x.x.x) a modulului Android Gradle. Ultima versiune acceptată este AGP x.x.x`
 
   ![Incompatible version of Android Gradle plugin](../images/studioTroubleshooting/15_InkompatibelAndroidGradlePlugin.png)
 
@@ -175,7 +175,7 @@ Dacă primiți mesajul de eroare de mai sus, trebuie să descărcați versiunea 
 
   You might get this error message:
 
-![Could not resolve... No cached version](../images/studioTroubleshooting/08_NoCachedVersion.png)
+![Nu s-a putut rezolva... No cached version](../images/studioTroubleshooting/08_NoCachedVersion.png)
 
   * În partea dreaptă, deschideți fila Gradle (1).
 

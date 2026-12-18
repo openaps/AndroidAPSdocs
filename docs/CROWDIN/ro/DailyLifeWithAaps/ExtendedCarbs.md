@@ -28,7 +28,7 @@ In the [Bolus wizard](#aaps-screens-bolus-wizard), three buttons below the **Car
 
 | Tip                  | Alimente tipice (exemple din aplicație)                                                              | Carbohidrați acum, folosiți pentru bolus | eCarbs added                                         |
 | -------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------- |
-| **Pâine** (implicit) | Bread, savory pastries, yogurt, fruit, potatoes, rice, oatmeal, vegetables                           | 100 %                                    | Nimic                                                |
+| **Pâine** (implicit) | Bread, savory pastries, yogurt, fruit, potatoes, rice, oatmeal, vegetables                           | 100 %                                    | None                                                 |
 | **Prăjitură**        | Dumplings, pasta, Asian dishes rich in carbs and fats, sweet and yeast pastries, cereals, honey, jam | 90 %                                     | 20 %, starting 60 minutes later, spread over 2 hours |
 | **Pizza**            | Lasagna, pizza, hamburgeri, cartofi prăjiți, cartofi copți, chipsuri                                 | 80 %                                     | 35 %, starting 60 minutes later, spread over 3 hours |
 
