@@ -169,12 +169,12 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
 
 每个已配对的客户端都有一个**角色**。主机对每条命令都会检查该角色，客户端只显示其角色允许的内容。新角色立即生效，无需重新配对。角色是逐级叠加的：每个角色都能做前一个角色能做的所有事情。
 
-| 角色      | 客户端可以                                                                                  |
-| ------- | -------------------------------------------------------------------------------------- |
-| **只读**  | 只显示数据。它保持配对状态，因此当您给它更高的角色时，它可以马上使用。                                                    |
-| **餐食**  | 输注大剂量，使用大剂量向导和快速向导，输入碳水化合物，以及停止正在进行的大剂量。在这里输入的碳水化合物可能使闭环输注更多胰岛素。                       |
-| **照护者** | 执行用户在 **AAPS** 中做的所有操作：临时目标、配置文件和胰岛素切换、闭环模式、临时基础率、扩展大剂量、情景、护理记录事件、校准以及删除记录。它不能更改设置或预设。 |
-| **管理员** | 执行所有操作，包括设置和预设（快速向导、临时目标预设、情景、配置文件、自动化、胰岛素）。                                           |
+| 角色      | 客户端可以                                                                                                                                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **只读**  | 只显示数据。它保持配对状态，因此当您给它更高的角色时，它可以马上使用。                                                                                                                                                                                |
+| **餐食**  | 输注大剂量，使用大剂量向导和快速向导，输入碳水化合物，以及停止正在进行的大剂量。在这里输入的碳水化合物可能使闭环输注更多胰岛素。                                                                                                                                                   |
+| **照护者** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. 它不能更改设置或预设。 |
+| **管理员** | 执行所有操作，包括设置和预设（快速向导、临时目标预设、情景、配置文件、自动化、胰岛素）。                                                                                                                                                                       |
 
 **已授权的客户端**界面顶部的 **(i)** 显示相同的说明。在客户端上，**管理 → 与主机配对**显示这部手机自己的角色。
 
@@ -187,7 +187,7 @@ The master takes changes only from paired clients. 它**不**接受直接在 Nig
 
 - The master always **uploads** all its data to Nightscout, BG included.
 - If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout.
+- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
 - If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
 - The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
