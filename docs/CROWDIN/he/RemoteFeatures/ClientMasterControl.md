@@ -169,12 +169,12 @@ Turn on **Allow client control** (it is **off** by default, also in [Simple Mode
 
 לכל מכשיר לקוח מצומד יש **תפקיד**. המכשיר הראשי בודק אותו בכל פקודה, ומכשיר הלקוח מציג רק את מה שהתפקיד שלו מאפשר. תפקיד חדש חל מיד, בלי צימוד מחדש. התפקידים בנויים זה על זה: כל תפקיד יכול לעשות כל מה שהתפקיד שלפניו יכול.
 
-| תפקיד          | מכשיר הלקוח רשאי                                                                                                                                                                                                 |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **קריאה בלבד** | רק להציג נתונים. הוא נשאר מצומד, כך שהוא מוכן כשתתנו לו תפקיד גבוה יותר.                                                                                                                                         |
-| **ארוחות**     | לתת בולוס, להשתמש באשף הבולוס ובאשף המהיר, להזין פחמימות ולעצור בולוס שרץ. פחמימות שמוזנות כאן יכולות לגרום ללולאה לתת יותר אינסולין.                                                                            |
-| **טיפול**      | לעשות כל מה שמשתמש עושה ב-**AAPS**: יעדים זמניים, החלפות פרופיל ואינסולין, מצב הלולאה, בזאלי זמני, בולוס ממושך, תרחישים, אירועי פורטל הטיפולים, כיולים ומחיקת רשומות. הוא לא יכול לשנות הגדרות או הגדרות מוכנות. |
-| **ניהול**      | לעשות הכול, כולל הגדרות והגדרות מוכנות (אשף מהיר, יעדים זמניים מוגדרים מראש, תרחישים, פרופילים, אוטומציה, אינסולין).                                                                                             |
+| תפקיד          | מכשיר הלקוח רשאי                                                                                                                                                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **קריאה בלבד** | רק להציג נתונים. הוא נשאר מצומד, כך שהוא מוכן כשתתנו לו תפקיד גבוה יותר.                                                                                                                                                                          |
+| **ארוחות**     | לתת בולוס, להשתמש באשף הבולוס ובאשף המהיר, להזין פחמימות ולעצור בולוס שרץ. פחמימות שמוזנות כאן יכולות לגרום ללולאה לתת יותר אינסולין.                                                                                                             |
+| **טיפול**      | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. הוא לא יכול לשנות הגדרות או הגדרות מוכנות. |
+| **ניהול**      | לעשות הכול, כולל הגדרות והגדרות מוכנות (אשף מהיר, יעדים זמניים מוגדרים מראש, תרחישים, פרופילים, אוטומציה, אינסולין).                                                                                                                              |
 
 ה-**(i)** בחלק העליון של מסך **לקוחות מורשים** מציג את אותו הסבר. במכשיר הלקוח, **ניהול ← צימוד למכשיר ראשי** מציג את התפקיד של הטלפון עצמו.
 
@@ -187,7 +187,7 @@ The master takes changes only from paired clients. הוא **לא** מקבל טי
 
 - The master always **uploads** all its data to Nightscout, BG included.
 - If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout.
+- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
 - If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
 - The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
