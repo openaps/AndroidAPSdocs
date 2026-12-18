@@ -375,7 +375,7 @@ NSClient 插件（在配置菜单中显示为 **NSClientV3**）把您的数据�
 
 - 设置您的*Nightscout网址*（例如<https://yoursitename.yourplatform.dom>）。
 - **确保网址末尾没有 /api/v1/。**
-- 在 Nightscout 中创建一个 *[Admin 令牌](https://nightscout.github.io/nightscout/security/#create-a-token)*（使用 V3 API 需要 [Nightscout 15](https://nightscout.github.io/update/update/)），并把它填入 **Nightscout 访问令牌**（不是您的 API 密钥！）。在 **AAPSClient** 上，您也可以扫描主手机的二维码，这样会为客户端设置一个它自己的令牌。用 PIN 码配对的客户端，在配对后会从主手机获得自己的令牌。请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
+- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). 在 **AAPSClient** 上，您也可以扫描主手机的二维码，这样会为客户端设置一个它自己的令牌。用 PIN 码配对的客户端，在配对后会从主手机获得自己的令牌。请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
 - 如果您在目标1中遇到了问题，请仔细检查此处是否有拼写错误。
 
 (Preferences-nsclient-synchronization)=
