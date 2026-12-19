@@ -1,16 +1,34 @@
 # Juggluco 設定
 
+Juggluco is alternative app to BYODA, xDrip etc that can read **BG** data from your sensor via bluetooth which is sent to **AAPS**.
+
+Juggluco can be used with the following sensors:
+
+- FreeStyle Libre: 2, 2+, 3 and 3+
+- Dexcom: G7 and ONE+
+- Accu-Chek: SmartGuide
+- CareSens: Air
+- Sibionics: GS1Sb, GS2 and GS3
+- Linx / Lumiflex / Aidex X
+
+Dexcom G6, the original Dexcom ONE and Medtronic sensors aren't on Juggluco’s compatible list.
+
 如果尚未設置，請下載 [Juggluco](https://www.juggluco.nl/Juggluco/download.html)。
 
-遵循 [指示](https://www.juggluco.nl/Jugglucohelp/introhelp.html) 來連接您的傳感器。
+Follow the [instructions](https://www.juggluco.nl/Jugglucohelp/introhelp.html) to connect your sensor to Juggluco.
+
+There are 2 ways to connect Juggluco with **AAPS**
+
+1. Juggluco > **AAPS** - turn on xDrip broadcast in Juggluco. Despite the name of this feature, this setting allows **BG** data to be fed into **AAPS** rather than xDrip+ app
+2. Juggluco > xDrip > **AAPS** - turn on ‘patched libre’ (which can be used for other sensors like G7). The advantage of this feature is with Libre Sensors, one-minute readings get averaged and smoothed into five-minute readings.
 
 ## 所有 CGM 系統的基本設定
 
 ### 停用 Nightscout 上傳器
 
-請勿讓其他應用程式將資料（血糖和治療紀錄）上傳至 Nightscout。
+AVOID other app uploading **BG** data (blood glucose and treatments) to Nightscout.
 
-在 Juggluco 中停用任何活動的 Nightscout 上傳器。
+Disable any active uploader to Nightscout in Juggluco to avoid duplication.
 
 ![停用 Nightscout 上傳](../images/juggluco/DisableNightscoutUpload.png)
 
@@ -18,13 +36,13 @@
 
 ## Juggluco 到 AAPS
 
-Juggluco 可以將血糖直接傳送到 AAPS，當您使用 [可信任的傳感器](#GettingStarted-TrustedBGSource) 時，讓 SMB 始終啟用。
+Juggluco can send **BG** data directly to **AAPS**, enabling **SMBs** in **AAPS** always if you are using a [trusted sensor](#GettingStarted-TrustedBGSource) and wish to close loop.
 
-使用 Libre 2/2+/3/3+ 傳感器時，會將每分鐘的讀數傳送到 AAPS，但不會觸發 AAPS 中的每分鐘計算。
+When using a Libre 2/2+/3/3+ sensor, minute-by-minute readings will be sent to **AAPS** but will not trigger minute-by-minute calculations in **AAPS**.
 
-在 Juggluco 中啟用 xDrip 廣播（不啟用 Patched Libre），確認並儲存 AAPS 套件資訊。在 AAPS 中選取 xDrip 血糖資料來源。
+Enable xDrip broadcast in Juggluco (do not enable Patched Libre), confirm and save the **AAPS** package information. Select the xDrip **BG** data source under ‘Configuration’ in **AAPS**.
 
-在 AAPS 中應用足夠的 [平滑處理](./SmoothingBloodGlucoseData.md)。
+Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in **AAPS** under **AAPS’** “Configuration’.
 
 ![Juggluco 到 AAPS](../images/juggluco/Juggluco-AAPS.png)
 
@@ -32,10 +50,10 @@ Juggluco 可以將血糖直接傳送到 AAPS，當您使用 [可信任的傳感�
 
 ## Juggluco 到 xDrip
 
-Juggluco 可以將血糖資料傳送至 xDrip，再由 xDrip 傳送至 AAPS。
+Juggluco can send **BG** data to **xDrip** which will then send this data to **AAPS**.
 
-在 Juggluco 中啟用 Patched Libre（不啟用 xDrip 廣播），確認並儲存 dexdrip 套件資訊。在 AAPS 中選取 xDrip 血糖資料來源。
+在 Juggluco 中啟用 Patched Libre（不啟用 xDrip 廣播），確認並儲存 dexdrip 套件資訊。 Select the xDrip BG data source in **AAPS**.
 
-如有需要，請在 AAPS 中套用適當的[平滑處理](./SmoothingBloodGlucoseData.md)。使用 Libre 2/2+/3/3+ 感測器時，xDrip 會將每分鐘的讀取值平均為 5 分鐘的讀取值，並[一併進行平滑處理](#libre2-value-smoothing-raw-values)。
+Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in **AAPS** if necessary. When using a Libre 2/2+/3/3+ sensor, xDrip will average the minute-by-minute and smooth the values to 5-minute readings [see here](#libre2-value-smoothing-raw-values).
 
 ![Juggluco 到 xDrip](../images/juggluco/Juggluco-xDrip+.png)
