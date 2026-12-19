@@ -37,9 +37,11 @@ Jelly 自带很强的优化功能，必须为 AAPS（以及 BYODA、xDrip、OOP2
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play 保护机制
+### Google Play Protect & App blocker
 
-记得关闭 Google Play 保护机制。
+Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+
+These can features can interfere with the performance of both **AAPS** and **CGM** apks.
 
 ### Wear apk 的远程连接
 
