@@ -37,9 +37,11 @@ Jelly 配備了強大的最佳化功能，使用 AAPS（以及 BYODA、xDrip、O
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play 保護
+### Google Play Protect & App blocker
 
-請記得關閉 Google Play 保護。
+Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+
+These can features can interfere with the performance of both **AAPS** and **CGM** apks.
 
 ### Wear APK 的遠端連線
 
