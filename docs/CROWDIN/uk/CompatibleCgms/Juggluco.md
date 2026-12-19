@@ -1,16 +1,34 @@
 # Налаштування Juggluco
 
+Juggluco is alternative app to BYODA, xDrip etc that can read **BG** data from your sensor via bluetooth which is sent to **AAPS**.
+
+Juggluco can be used with the following sensors:
+
+- FreeStyle Libre: 2, 2+, 3 and 3+
+- Dexcom: G7 and ONE+
+- Accu-Chek: SmartGuide
+- CareSens: Air
+- Sibionics: GS1Sb, GS2 and GS3
+- Linx / Lumiflex / Aidex X
+
+Dexcom G6, the original Dexcom ONE and Medtronic sensors aren't on Juggluco’s compatible list.
+
 Якщо ще не налаштовано, завантажте [Juggluco](https://www.juggluco.nl/Juggluco/download.html).
 
-Дотримуйтеся [інструкцій](https://www.juggluco.nl/Jugglucohelp/introhelp.html), щоб підключити сенсор.
+Follow the [instructions](https://www.juggluco.nl/Jugglucohelp/introhelp.html) to connect your sensor to Juggluco.
+
+There are 2 ways to connect Juggluco with **AAPS**
+
+1. Juggluco > **AAPS** - turn on xDrip broadcast in Juggluco. Despite the name of this feature, this setting allows **BG** data to be fed into **AAPS** rather than xDrip+ app
+2. Juggluco > xDrip > **AAPS** - turn on ‘patched libre’ (which can be used for other sensors like G7). The advantage of this feature is with Libre Sensors, one-minute readings get averaged and smoothed into five-minute readings.
 
 ## Базові налаштування для всіх систем CGM
 
 ### Вимкніть вивантаження в Nightscout
 
-Не дозволяйте жодному іншому застосунку вивантажувати дані (глюкозу крові та терапію) в Nightscout.
+AVOID other app uploading **BG** data (blood glucose and treatments) to Nightscout.
 
-Вимкніть у Juggluco будь-яке активне вивантаження в Nightscout.
+Disable any active uploader to Nightscout in Juggluco to avoid duplication.
 
 ![Вимкнення вивантаження в Nightscout](../images/juggluco/DisableNightscoutUpload.png)
 
@@ -18,13 +36,13 @@
 
 ## Juggluco → AAPS
 
-Juggluco може надсилати значення глюкози крові прямо в AAPS. Якщо ви використовуєте [довірений сенсор](#GettingStarted-TrustedBGSource), SMB будуть дозволені завжди.
+Juggluco can send **BG** data directly to **AAPS**, enabling **SMBs** in **AAPS** always if you are using a [trusted sensor](#GettingStarted-TrustedBGSource) and wish to close loop.
 
-З сенсором Libre 2/2+/3/3+ значення щохвилини надсилаються в AAPS, але AAPS не робить розрахунки щохвилини.
+When using a Libre 2/2+/3/3+ sensor, minute-by-minute readings will be sent to **AAPS** but will not trigger minute-by-minute calculations in **AAPS**.
 
-Увімкніть xDrip broadcast у Juggluco (не вмикайте Patched Libre), підтвердьте та збережіть інформацію про пакет AAPS. Виберіть в AAPS джерело даних ГК xDrip.
+Enable xDrip broadcast in Juggluco (do not enable Patched Libre), confirm and save the **AAPS** package information. Select the xDrip **BG** data source under ‘Configuration’ in **AAPS**.
 
-Застосуйте достатнє [згладжування](./SmoothingBloodGlucoseData.md) в AAPS.
+Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in **AAPS** under **AAPS’** “Configuration’.
 
 ![Juggluco → AAPS](../images/juggluco/Juggluco-AAPS.png)
 
@@ -32,10 +50,10 @@ Juggluco може надсилати значення глюкози крові 
 
 ## Juggluco → xDrip
 
-Juggluco може надсилати значення глюкози крові в xDrip, а xDrip потім надсилає їх в AAPS.
+Juggluco can send **BG** data to **xDrip** which will then send this data to **AAPS**.
 
-Увімкніть Patched Libre у Juggluco (не вмикайте xDrip broadcast), підтвердьте та збережіть інформацію про пакет dexdrip. Виберіть в AAPS джерело даних ГК xDrip.
+Увімкніть Patched Libre у Juggluco (не вмикайте xDrip broadcast), підтвердьте та збережіть інформацію про пакет dexdrip. Select the xDrip BG data source in **AAPS**.
 
-За потреби застосуйте в AAPS достатнє [згладжування](./SmoothingBloodGlucoseData.md). Якщо ви використовуєте сенсор Libre 2/2+/3/3+, xDrip усереднює щохвилинні показники до 5-хвилинних і [також згладжує](#libre2-value-smoothing-raw-values) їх.
+Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in **AAPS** if necessary. When using a Libre 2/2+/3/3+ sensor, xDrip will average the minute-by-minute and smooth the values to 5-minute readings [see here](#libre2-value-smoothing-raw-values).
 
 ![Juggluco → xDrip](../images/juggluco/Juggluco-xDrip+.png)
