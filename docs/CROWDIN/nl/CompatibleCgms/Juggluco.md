@@ -1,16 +1,34 @@
 # Juggluco-instellingen
 
+Juggluco is alternative app to BYODA, xDrip etc that can read **BG** data from your sensor via bluetooth which is sent to **AAPS**.
+
+Juggluco can be used with the following sensors:
+
+- FreeStyle Libre: 2, 2+, 3 and 3+
+- Dexcom: G7 and ONE+
+- Accu-Chek: SmartGuide
+- CareSens: Air
+- Sibionics: GS1Sb, GS2 and GS3
+- Linx / Lumiflex / Aidex X
+
+Dexcom G6, the original Dexcom ONE and Medtronic sensors aren't on Juggluco’s compatible list.
+
 Als het nog niet geïnstalleerd is, download dan [Juggluco](https://www.juggluco.nl/Juggluco/download.html).
 
-Volg de [instructies](https://www.juggluco.nl/Jugglucohelp/introhelp.html) om je sensor te verbinden.
+Follow the [instructions](https://www.juggluco.nl/Jugglucohelp/introhelp.html) to connect your sensor to Juggluco.
+
+There are 2 ways to connect Juggluco with **AAPS**
+
+1. Juggluco > **AAPS** - turn on xDrip broadcast in Juggluco. Despite the name of this feature, this setting allows **BG** data to be fed into **AAPS** rather than xDrip+ app
+2. Juggluco > xDrip > **AAPS** - turn on ‘patched libre’ (which can be used for other sensors like G7). The advantage of this feature is with Libre Sensors, one-minute readings get averaged and smoothed into five-minute readings.
 
 ## Basisinstellingen voor alle CGM systemen
 
 ### Nightscout upload uitschakelen
 
-Laat geen andere app gegevens (bloedglucose en behandelingen) naar Nightscout uploaden.
+AVOID other app uploading **BG** data (blood glucose and treatments) to Nightscout.
 
-Schakel alle actieve uploaders naar Nightscout uit in Juggluco.
+Disable any active uploader to Nightscout in Juggluco to avoid duplication.
 
 ![Nightscout-upload uitschakelen](../images/juggluco/DisableNightscoutUpload.png)
 
@@ -18,13 +36,13 @@ Schakel alle actieve uploaders naar Nightscout uit in Juggluco.
 
 ## Juggluco naar AAPS
 
-Juggluco kan bloedglucose rechtstreeks naar AAPS sturen, waardoor SMBs altijd worden ingeschakeld als je een [vertrouwde sensor](#GettingStarted-TrustedBGSource) gebruikt.
+Juggluco can send **BG** data directly to **AAPS**, enabling **SMBs** in **AAPS** always if you are using a [trusted sensor](#GettingStarted-TrustedBGSource) and wish to close loop.
 
-Wanneer je een Libre 2/2+/3/3+ sensor gebruikt, zullen minuut voor minuut metingen naar AAPS worden gestuurd, maar dit zal geen minuut voor minuut berekeningen in AAPS activeren.
+When using a Libre 2/2+/3/3+ sensor, minute-by-minute readings will be sent to **AAPS** but will not trigger minute-by-minute calculations in **AAPS**.
 
-Zet in Juggluco 'xDrip broadcast' aan (zet 'Patched Libre' niet aan), bevestig en sla de pakketinformatie van AAPS op. Selecteer in AAPS de BG-bron xDrip.
+Enable xDrip broadcast in Juggluco (do not enable Patched Libre), confirm and save the **AAPS** package information. Select the xDrip **BG** data source under ‘Configuration’ in **AAPS**.
 
-Zorg in AAPS dat de waarden voldoende [vloeiend gemaakt](./SmoothingBloodGlucoseData.md) worden.
+Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in **AAPS** under **AAPS’** “Configuration’.
 
 ![Juggluco naar AAPS](../images/juggluco/Juggluco-AAPS.png)
 
@@ -32,10 +50,10 @@ Zorg in AAPS dat de waarden voldoende [vloeiend gemaakt](./SmoothingBloodGlucose
 
 ## Juggluco naar xDrip
 
-Juggluco kan bloedglucose naar xDrip sturen, en xDrip stuurt die dan naar AAPS.
+Juggluco can send **BG** data to **xDrip** which will then send this data to **AAPS**.
 
-Zet in Juggluco 'Patched Libre' aan (zet 'xDrip broadcast' niet aan), bevestig en sla de pakketinformatie van dexdrip op. Selecteer in AAPS de BG-bron xDrip.
+Zet in Juggluco 'Patched Libre' aan (zet 'xDrip broadcast' niet aan), bevestig en sla de pakketinformatie van dexdrip op. Select the xDrip BG data source in **AAPS**.
 
-Zorg in AAPS zo nodig dat de waarden voldoende [vloeiend gemaakt](./SmoothingBloodGlucoseData.md) worden. Bij een Libre 2/2+/3/3+ sensor maakt xDrip van de metingen per minuut een gemiddelde per 5 minuten en maakt ze [ook vloeiend](#libre2-value-smoothing-raw-values).
+Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in **AAPS** if necessary. When using a Libre 2/2+/3/3+ sensor, xDrip will average the minute-by-minute and smooth the values to 5-minute readings [see here](#libre2-value-smoothing-raw-values).
 
 ![Juggluco naar xDrip](../images/juggluco/Juggluco-xDrip+.png)
