@@ -37,9 +37,11 @@ Libre 센서를 위해 NFC를 켤 수 있습니다.
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect & App blocker
 
-Google Play Protect를 끄는 것을 잊지 마십시오.
+Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+
+These can features can interfere with the performance of both **AAPS** and **CGM** apks.
 
 ### Wear apk를 위한 Remote Connection
 

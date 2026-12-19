@@ -37,9 +37,11 @@ Damit es keine Konflikte mit **AAPS** gibt, solltest Du die Akku-Optimierung des
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect & App blocker
 
-Denk daran, Google Play Protect zu deaktivieren.
+Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+
+These can features can interfere with the performance of both **AAPS** and **CGM** apks.
 
 ### Remote-Verbindung für die Wear-APK
 

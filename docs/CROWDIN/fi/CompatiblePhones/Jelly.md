@@ -37,9 +37,11 @@ Jotta Jelly Star ei häiritse **AAPS**:ää, sen ”battery usage” -asetus on 
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect & App blocker
 
-Muista poistaa Google Play Protect käytöstä.
+Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+
+These can features can interfere with the performance of both **AAPS** and **CGM** apks.
 
 ### Remote Connection Wear-apk:lle
 
