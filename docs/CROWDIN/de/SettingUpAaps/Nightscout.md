@@ -35,7 +35,7 @@ Halte Dein Smartphone, wie in den [Sicherheitshinweisen](#preparing-safety-first
 
 ## Manuelles Nightscout-Setup
 
-Es wird vorausgesetzt, dass Du schon eine Nightscout-Seite hast; falls nicht, findest Du auf der Seite [Nightscout](http://nightscout.github.io/nightscout/new_user/) eine vollständige Anleitung zur Einrichtung. Die folgenden Anweisungen sind dann Einstellungen, die Du zusätzlich in Deiner Nightscout-Seite vornehmen musst. Deine Nightscout-Seite muss mindestens Version 15 haben. Prüfe deshalb, ob Du die [neueste Version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) verwendest, sonst erhältst Du in der AAPS-App eine Fehlermeldung.
+Es wird vorausgesetzt, dass Du schon eine Nightscout-Seite hast; falls nicht, findest Du auf der Seite [Nightscout](http://nightscout.github.io/nightscout/new_user/) eine vollständige Anleitung zur Einrichtung. Die folgenden Anweisungen sind dann Einstellungen, die Du zusätzlich in Deiner Nightscout-Seite vornehmen musst. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
 
 * [Deine Variablen bearbeiten](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

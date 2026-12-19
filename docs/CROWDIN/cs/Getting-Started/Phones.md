@@ -1,4 +1,6 @@
-# Telefony
+(phones)=
+
+# Compatible phones
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -22,7 +24,7 @@ Z bezpečnostních důvodů uživatelům důrazně doporučujeme udržovat své 
 
 ## Seznam testovaných telefonů
 
-Vedeme seznam [testovaných sestav hardwaru](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), který si můžete [prohlédnout v přehledném rozhraní](https://vnniyb.github.io/androidAPS_testedHardwareEasyBrowser/). Přispějte vyplněním [formuláře Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) a přidejte svou sestavu!
+We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Přispějte vyplněním [formuláře Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) a přidejte svou sestavu!
 
 Tento seznam obsahuje zpětnou vazbu od uživatelů k používání telefonu s **AAPS** a s danou pumpou a CGM. Může vám pomoci ověřit, zda váš telefon / pumpu / CGM už jiní uživatelé úspěšně používali.
 

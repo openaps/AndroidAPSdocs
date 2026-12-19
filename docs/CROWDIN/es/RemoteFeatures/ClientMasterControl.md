@@ -169,12 +169,12 @@ Los teléfonos configurados con **Código QR: solo Nightscout** aparecen debajo 
 
 Cada cliente emparejado tiene un **rol**. El máster lo comprueba en cada comando, y el cliente muestra solo lo que su rol permite. Un nuevo rol se aplica enseguida, sin volver a emparejar. Los roles se suman: cada uno puede hacer todo lo que puede el anterior.
 
-| Rol               | El cliente puede                                                                                                                                                                                                                                                  |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Solo lectura**  | solo mostrar datos. Sigue emparejado, así que está listo cuando le des un rol más alto.                                                                                                                                                                           |
-| **Comidas**       | dar un bolo, usar el asistente de bolo y el Asistente rápido, introducir carbohidratos y detener un bolo en curso. Los carbohidratos introducidos aquí pueden hacer que el lazo administre más insulina.                                                          |
-| **Cuidador**      | hacer todo lo que hace un usuario en **AAPS**: objetivos temporales, cambios de perfil y de insulina, modo del lazo, basal temporal, bolo extendido, escenas, eventos del careportal, calibraciones y eliminar registros. No puede cambiar ajustes ni preajustes. |
-| **Administrador** | hacerlo todo, también ajustes y preajustes (Asistente rápido, preajustes de objetivos temporales, escenas, perfiles, automatización, insulina).                                                                                                                   |
+| Rol               | El cliente puede                                                                                                                                                                                                                               |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Solo lectura**  | solo mostrar datos. Sigue emparejado, así que está listo cuando le des un rol más alto.                                                                                                                                                        |
+| **Comidas**       | dar un bolo, usar el asistente de bolo y el Asistente rápido, introducir carbohidratos y detener un bolo en curso. Los carbohidratos introducidos aquí pueden hacer que el lazo administre más insulina.                                       |
+| **Cuidador**      | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. No puede cambiar ajustes ni preajustes. |
+| **Administrador** | hacerlo todo, también ajustes y preajustes (Asistente rápido, preajustes de objetivos temporales, escenas, perfiles, automatización, insulina).                                                                                                |
 
 El **(i)** de la parte superior de la pantalla **Clientes autorizados** muestra la misma explicación. En el cliente, **Administrar → Emparejar con el máster** muestra el rol del propio teléfono.
 
@@ -187,7 +187,7 @@ The master takes changes only from paired clients. **No** acepta tratamientos, o
 
 - The master always **uploads** all its data to Nightscout, BG included.
 - If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout.
+- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
 - If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
 - The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.

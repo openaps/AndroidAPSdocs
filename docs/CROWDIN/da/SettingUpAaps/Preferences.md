@@ -375,7 +375,7 @@ Når du bruger NSClientV3, skal alle uploadere bruge Nightscout API v3. Hvis en 
 
 - Indstil din *Nightscout URL* (f.eks. <https://yoursitename.yourplatform.dom>).
 - **Sørg for, at URL'en er UDEN /api/v1/ til sidst.**
-- Opret en *[Admin-token](https://nightscout.github.io/nightscout/security/#create-a-token)* i Nightscout (kræver [Nightscout 15](https://nightscout.github.io/update/update/) for at bruge V3 API), og skriv den i **Nightscout-adgangstoken** (ikke din API Secret!). På **AAPSClient** kan du i stedet scanne hovedenhedens QR-kode, som opretter en token, der kun hører til klienten. En klient, der er parret med PIN, får sin egen token fra hovedenheden efter parringen. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
+- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). På **AAPSClient** kan du i stedet scanne hovedenhedens QR-kode, som opretter en token, der kun hører til klienten. En klient, der er parret med PIN, får sin egen token fra hovedenheden efter parringen. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
 - Tjek grundigt for stavefejl her, hvis du sidder fast i læringsmål 1.
 
 (Preferences-nsclient-synchronization)=

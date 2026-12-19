@@ -64,6 +64,8 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 
 4.0.2 版變更了主要手機使用 Nightscout 的方式。更新前，請先閱讀[主要手機只會上傳至 Nightscout](#v4changes-nightscout-upload-only)。
 
+4.0.2 needs **Nightscout 15.0.9** or newer. Please update Nightscout first, see [Food is shared through Nightscout](#v4changes-food-sync).
+
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
 主要手機不再從 Nightscout 網站或其他應用程式取得已輸入的治療項目、臨時目標、設定檔變更或運作模式變更。若要透過另一支手機進行變更，請使用已配對的 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)，並在主要手機上啟用 **允許用戶端控制**。
@@ -78,6 +80,10 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
   - 主手機只會在用戶端控制已開啟，或 Nightscout 是血糖來源時，保持 WebSocket 連線；否則每 5 分鐘檢查一次 Nightscout
   - 完整同步只會取得由 AAPS 主端寫入的資料。在 `AAPS/extra` 中放入 `full_sync_all` 檔案，就能讓一次完整同步取得所有資料（[NSClient 完整同步疑難排解](#troubleshooting-nsclient-full-sync-nothing)）
   - 更新後，主手機和 AAPSClient 各會顯示一次通知，說明這項變更。
+  - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
+- Food @MilosKozak:
+  - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
+  - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
 - [情境](../DailyLifeWithAaps/Scenes.md)：執行情境的個人設定檔百分比以 5 為級距調整 @MilosKozak
 
 **貢獻者**

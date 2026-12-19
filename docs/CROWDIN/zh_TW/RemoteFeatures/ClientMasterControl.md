@@ -169,12 +169,12 @@ PIN 碼可保護透過 Nightscout 傳送的配對密鑰。只將 PIN 碼分享�
 
 每個已配對的用戶端都有一個**角色**。主控端會檢查每個指令的角色權限，而用戶端只會顯示該角色允許使用的功能。新角色會立即生效，不必重新配對。各角色的權限逐步增加：每個角色都能執行前一個角色可執行的所有操作。
 
-| 角色      | 用戶端可以                                                                                            |
-| ------- | ------------------------------------------------------------------------------------------------ |
-| **唯讀**  | 僅顯示資料。用戶端會維持配對狀態，因此提高角色後即可使用更多功能。                                                                |
-| **餐點**  | 注射、使用注射嚮導和 QuickWizard、輸入碳水化合物，以及停止正在進行的注射。在此輸入的碳水化合物可能會使循環系統增加胰島素注射量。                           |
-| **照護者** | 執行使用者在 **AAPS** 中可執行的所有操作：設定臨時目標、切換設定檔和胰島素、切換循環模式、設定臨時基礎率、延長注射、管理情境、照護入口事件、校正，以及移除紀錄。無法變更設定或預設值。 |
-| **管理員** | 執行所有操作，包括變更設定和預設值（QuickWizard、臨時目標預設值、情境、設定檔、自動化、胰島素）。                                           |
+| 角色      | 用戶端可以                                                                                                                                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **唯讀**  | 僅顯示資料。用戶端會維持配對狀態，因此提高角色後即可使用更多功能。                                                                                                                                                                                  |
+| **餐點**  | 注射、使用注射嚮導和 QuickWizard、輸入碳水化合物，以及停止正在進行的注射。在此輸入的碳水化合物可能會使循環系統增加胰島素注射量。                                                                                                                                             |
+| **照護者** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. 無法變更設定或預設值。 |
+| **管理員** | 執行所有操作，包括變更設定和預設值（QuickWizard、臨時目標預設值、情境、設定檔、自動化、胰島素）。                                                                                                                                                             |
 
 **已授權的用戶端**畫面上方的 **(i)** 會顯示相同的說明。在用戶端上，前往**管理 → 與主控端配對**，即可查看這支手機的角色。
 
@@ -187,7 +187,7 @@ PIN 碼可保護透過 Nightscout 傳送的配對密鑰。只將 PIN 碼分享�
 
 - 主控端一律會將所有資料**上傳**至 Nightscout，包括血糖。
 - 如果主控端的**血糖來自 Nightscout**（血糖來源為 **NSClient**），就會從 Nightscout 取得血糖，但不會取得校正資料。
-- 它會從 Nightscout 取得**食物**清單。
+- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
 - 若要在**新的**主控端載入歷史資料，請在 **NSClientV3** 中使用**完整同步**。它只會取得由 **AAPS** 主控端寫入的資料：血糖、治療項目和設定檔。 Nightscout 知道每筆資料是由哪個權杖寫入，而主控端會尋找寫入幫浦資料的權杖。不會接收來自其他應用程式的資料，也不會接收透過舊版 Nightscout API v1 儲存的資料（例如在 Nightscout 設定檔編輯器中儲存的設定檔）。
 - 如果您需要 Nightscout 中的所有資料，請在 AAPS 目錄的 `extra` 子資料夾中放入一個名為 `full_sync_all` 的空白檔案（不含副檔名；通常位於 `AAPS/extra`），然後啟動**完整同步**。這次完整同步會取得所有資料，而 **AAPS** 會刪除該檔案。您不需要重新啟動 **AAPS**。
 - 只有在**允許客戶端控制**開啟，或主控端從 Nightscout 取得血糖時，主控端才會保持 **WebSocket** 連線開啟。否則，主控端每 5 分鐘檢查一次 Nightscout，而 Nightscout 的警報和公告不會顯示在 **AAPS** 中。

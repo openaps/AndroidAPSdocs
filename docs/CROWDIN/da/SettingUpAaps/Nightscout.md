@@ -35,7 +35,7 @@ Hold din telefon opdateret som beskrevet under [sikkerhed først](#preparing-saf
 
 ## Manuel opsætning af Nightscout
 
-Det forudsættes, at du allerede har en Nightscout-side. Hvis ikke, så besøg siden [Nightscout](http://nightscout.github.io/nightscout/new_user/) for en komplet vejledning i opsætningen. Vejledningen nedenfor beskriver de indstillinger, du også skal tilføje på din Nightscout-side. Din Nightscout-side skal mindst have version 15, så tjek, at du kører den [nyeste version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), ellers får du en fejlmeddelelse i AAPS-appen.
+Det forudsættes, at du allerede har en Nightscout-side. Hvis ikke, så besøg siden [Nightscout](http://nightscout.github.io/nightscout/new_user/) for en komplet vejledning i opsætningen. Vejledningen nedenfor beskriver de indstillinger, du også skal tilføje på din Nightscout-side. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
 
 * [Rediger dine variabler](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

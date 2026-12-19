@@ -35,7 +35,7 @@ Pidä puhelimesi ajan tasalla, kuten kohdassa [turvallisuus ensin](#preparing-sa
 
 ## Nightscoutin manuaalinen käyttöönotto
 
-Oletuksena on, että sinulla on jo Nightscout-sivusto. Jos ei ole, katso täydelliset käyttöönotto-ohjeet [Nightscout](http://nightscout.github.io/nightscout/new_user/)-sivulta. Alla olevat ohjeet ovat asetuksia, jotka sinun on myös lisättävä Nightscout-sivustollesi. Nightscout-sivustosi on oltava vähintään versio 15, joten tarkista, että käytössä on [uusin versio](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version). Muuten AAPS-sovellus näyttää virheilmoituksen.
+Oletuksena on, että sinulla on jo Nightscout-sivusto. Jos ei ole, katso täydelliset käyttöönotto-ohjeet [Nightscout](http://nightscout.github.io/nightscout/new_user/)-sivulta. Alla olevat ohjeet ovat asetuksia, jotka sinun on myös lisättävä Nightscout-sivustollesi. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
 
 * [Muokkaa muuttujiasi](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

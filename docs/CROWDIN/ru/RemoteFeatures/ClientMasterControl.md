@@ -169,12 +169,12 @@ QR-код основного телефона можно отсканирова�
 
 У каждого сопряженного клиента есть **роль**. Основной телефон проверяет ее для каждой команды, а клиент показывает только то, что разрешает его роль. Новая роль действует сразу, повторное сопряжение не нужно. Роли строятся друг на друге: каждая может все, что может предыдущая.
 
-| Роль              | Клиент может                                                                                                                                                                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Только чтение** | только показывать данные. Он остается сопряженным, поэтому готов к работе, когда вы дадите ему более высокую роль.                                                                                                                                                       |
-| **Питание**       | подавать болюс, пользоваться Мастером болюса и Мастером быстрых настроек, вводить углеводы и останавливать текущий болюс. Углеводы, введенные здесь, могут заставить цикл подать больше инсулина.                                                                        |
-| **Опекун**        | делать все, что пользователь делает в **AAPS**: временные цели, переключение профиля и инсулина, режим цикла, временный базал, пролонгированный болюс, сценарии, события портала терапии, калибровки и удаление записей. Он не может менять настройки или предустановки. |
-| **Администратор** | делать все, включая настройки и предустановки (Мастер быстрых настроек, предустановки временных целей, сценарии, профили, автоматизация, инсулин).                                                                                                                       |
+| Роль              | Клиент может                                                                                                                                                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Только чтение** | только показывать данные. Он остается сопряженным, поэтому готов к работе, когда вы дадите ему более высокую роль.                                                                                                                                     |
+| **Питание**       | подавать болюс, пользоваться Мастером болюса и Мастером быстрых настроек, вводить углеводы и останавливать текущий болюс. Углеводы, введенные здесь, могут заставить цикл подать больше инсулина.                                                      |
+| **Опекун**        | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. Он не может менять настройки или предустановки. |
+| **Администратор** | делать все, включая настройки и предустановки (Мастер быстрых настроек, предустановки временных целей, сценарии, профили, автоматизация, инсулин).                                                                                                     |
 
 Значок **(i)** вверху экрана **Авторизованные клиенты** показывает это же объяснение. На клиенте **Управление → Сопряжение с мастером** показывает роль этого телефона.
 
@@ -187,7 +187,7 @@ The master takes changes only from paired clients. Он **не** принима�
 
 - The master always **uploads** all its data to Nightscout, BG included.
 - If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout.
+- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
 - If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
 - The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.

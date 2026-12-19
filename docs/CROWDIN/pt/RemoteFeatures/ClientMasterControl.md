@@ -169,12 +169,12 @@ Os telefones configurados com **Código QR: só Nightscout** aparecem abaixo dos
 
 Cada cliente emparelhado tem uma **função**. O telefone principal verifica-a em cada comando, e o cliente mostra apenas o que a sua função permite. Uma nova função tem efeito imediato, sem emparelhar outra vez. As funções acumulam-se: cada uma pode fazer tudo o que a anterior pode.
 
-| Função         | O cliente pode                                                                                                                                                                                                                                                       |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Só leitura** | apenas mostrar dados. Continua emparelhado, por isso está pronto quando lhe der uma função superior.                                                                                                                                                                 |
-| **Refeições**  | dar um bólus, usar o assistente de bólus e o Assistente Rápido, introduzir hidratos de carbono e parar um bólus em curso. Os hidratos de carbono introduzidos aqui podem fazer o loop dar mais insulina.                                                             |
-| **Cuidador**   | fazer tudo o que um utilizador faz no **AAPS**: alvos temporários, trocas de perfil e de insulina, modo do loop, basal temporária, bólus prolongado, cenas, eventos do careportal, calibrações e remoção de registos. Não pode alterar definições nem predefinições. |
-| **Admin**      | fazer tudo, incluindo definições e predefinições (Assistente Rápido, predefinições de alvos temporários, cenas, perfis, automatização, insulina).                                                                                                                    |
+| Função         | O cliente pode                                                                                                                                                                                                                                        |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Só leitura** | apenas mostrar dados. Continua emparelhado, por isso está pronto quando lhe der uma função superior.                                                                                                                                                  |
+| **Refeições**  | dar um bólus, usar o assistente de bólus e o Assistente Rápido, introduzir hidratos de carbono e parar um bólus em curso. Os hidratos de carbono introduzidos aqui podem fazer o loop dar mais insulina.                                              |
+| **Cuidador**   | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. Não pode alterar definições nem predefinições. |
+| **Admin**      | fazer tudo, incluindo definições e predefinições (Assistente Rápido, predefinições de alvos temporários, cenas, perfis, automatização, insulina).                                                                                                     |
 
 O **(i)** no topo do ecrã **Clientes autorizados** mostra a mesma explicação. No cliente, **Gerir → Emparelhar com o telefone principal** mostra a função do próprio telefone.
 
@@ -187,7 +187,7 @@ The master takes changes only from paired clients. **Não** aceita tratamentos, 
 
 - The master always **uploads** all its data to Nightscout, BG included.
 - If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout.
+- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
 - If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
 - The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.

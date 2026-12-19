@@ -35,7 +35,7 @@ Aktualizuj swój telefon, jak opisano w części [Najpierw bezpieczeństwo](#pre
 
 ## Ręczna konfiguracja Nightscout
 
-Zakładamy, że masz już stronę Nightscout. Jeśli nie, zobacz stronę [Nightscout](http://nightscout.github.io/nightscout/new_user/) z pełną instrukcją konfiguracji. Poniższe instrukcje to ustawienia, które musisz też dodać do swojej strony Nightscout. Twoja strona Nightscout musi mieć co najmniej wersję 15, więc sprawdź, czy używasz [najnowszej wersji](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version). W przeciwnym razie aplikacja AAPS pokaże komunikat o błędzie.
+Zakładamy, że masz już stronę Nightscout. Jeśli nie, zobacz stronę [Nightscout](http://nightscout.github.io/nightscout/new_user/) z pełną instrukcją konfiguracji. Poniższe instrukcje to ustawienia, które musisz też dodać do swojej strony Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
 
 * [Edytuj swoje zmienne](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
