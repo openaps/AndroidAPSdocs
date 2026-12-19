@@ -1,16 +1,34 @@
 # הגדרות Juggluco
 
+Juggluco is alternative app to BYODA, xDrip etc that can read **BG** data from your sensor via bluetooth which is sent to **AAPS**.
+
+Juggluco can be used with the following sensors:
+
+- FreeStyle Libre: 2, 2+, 3 and 3+
+- Dexcom: G7 and ONE+
+- Accu-Chek: SmartGuide
+- CareSens: Air
+- Sibionics: GS1Sb, GS2 and GS3
+- Linx / Lumiflex / Aidex X
+
+Dexcom G6, the original Dexcom ONE and Medtronic sensors aren't on Juggluco’s compatible list.
+
 אם טרם הגדרתם אותו, הורידו את [Juggluco](https://www.juggluco.nl/Juggluco/download.html).
 
-פעלו לפי [ההוראות](https://www.juggluco.nl/Jugglucohelp/introhelp.html) לחיבור החיישן שלכם.
+Follow the [instructions](https://www.juggluco.nl/Jugglucohelp/introhelp.html) to connect your sensor to Juggluco.
+
+There are 2 ways to connect Juggluco with **AAPS**
+
+1. Juggluco > **AAPS** - turn on xDrip broadcast in Juggluco. Despite the name of this feature, this setting allows **BG** data to be fed into **AAPS** rather than xDrip+ app
+2. Juggluco > xDrip > **AAPS** - turn on ‘patched libre’ (which can be used for other sensors like G7). The advantage of this feature is with Libre Sensors, one-minute readings get averaged and smoothed into five-minute readings.
 
 ## הגדרות בסיסיות לכל מערכות CGM
 
 ### השבתת ההעלאה ל־Nightscout
 
-אין לאפשר לאף אפליקציה אחרת להעלות נתונים (ערכי סוכר וטיפולים) ל־Nightscout.
+AVOID other app uploading **BG** data (blood glucose and treatments) to Nightscout.
 
-השביתו ב־Juggluco כל רכיב פעיל להעלאה ל־Nightscout.
+Disable any active uploader to Nightscout in Juggluco to avoid duplication.
 
 ![השבתת ההעלאה ל־Nightscout](../images/juggluco/DisableNightscoutUpload.png)
 
@@ -18,13 +36,13 @@
 
 ## מ־Juggluco ל־AAPS
 
-Juggluco יכול לשלוח ערכי סוכר ישירות ל־AAPS, וכך לאפשר SMB בכל עת אם אתם משתמשים ב[חיישן מהימן](#GettingStarted-TrustedBGSource).
+Juggluco can send **BG** data directly to **AAPS**, enabling **SMBs** in **AAPS** always if you are using a [trusted sensor](#GettingStarted-TrustedBGSource) and wish to close loop.
 
-בשימוש בחיישן Libre 2/2+/3/3+, קריאות יישלחו ל־AAPS מדי דקה, אך לא יפעילו חישובים ב־AAPS מדי דקה.
+When using a Libre 2/2+/3/3+ sensor, minute-by-minute readings will be sent to **AAPS** but will not trigger minute-by-minute calculations in **AAPS**.
 
-הפעילו xDrip broadcast ב־Juggluco (אל תפעילו Patched Libre), אשרו ושמרו את פרטי החבילה של AAPS. בחרו ב־AAPS את xDrip כמקור ערכי הסוכר.
+Enable xDrip broadcast in Juggluco (do not enable Patched Libre), confirm and save the **AAPS** package information. Select the xDrip **BG** data source under ‘Configuration’ in **AAPS**.
 
-החילו [החלקה](./SmoothingBloodGlucoseData.md) מספקת ב־AAPS.
+Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in **AAPS** under **AAPS’** “Configuration’.
 
 ![מ־Juggluco ל־AAPS](../images/juggluco/Juggluco-AAPS.png)
 
@@ -32,10 +50,10 @@ Juggluco יכול לשלוח ערכי סוכר ישירות ל־AAPS, וכך ל�
 
 ## מ־Juggluco ל־xDrip
 
-Juggluco יכול לשלוח ערכי סוכר ל־xDrip, ו־xDrip ישלח אותם ל־AAPS.
+Juggluco can send **BG** data to **xDrip** which will then send this data to **AAPS**.
 
-הפעילו Patched Libre ב־Juggluco (אל תפעילו xDrip broadcast), אשרו ושמרו את פרטי החבילה של dexdrip. בחרו ב־AAPS את xDrip כמקור ערכי הסוכר.
+הפעילו Patched Libre ב־Juggluco (אל תפעילו xDrip broadcast), אשרו ושמרו את פרטי החבילה של dexdrip. Select the xDrip BG data source in **AAPS**.
 
-במידת הצורך, החילו [החלקה](./SmoothingBloodGlucoseData.md) מספקת ב־AAPS. בשימוש בחיישן Libre 2/2+/3/3+, xDrip ממצע את הקריאות מדי דקה לקריאות של 5 דקות ו[גם מחליק](#libre2-value-smoothing-raw-values) אותן.
+Apply sufficient [smoothing](./SmoothingBloodGlucoseData.md) in **AAPS** if necessary. When using a Libre 2/2+/3/3+ sensor, xDrip will average the minute-by-minute and smooth the values to 5-minute readings [see here](#libre2-value-smoothing-raw-values).
 
 ![מ־Juggluco ל־xDrip](../images/juggluco/Juggluco-xDrip+.png)
