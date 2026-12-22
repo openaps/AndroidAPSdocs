@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                 | [Juggluco](../CompatibleCgms/Juggluco.md) 또는 SI 앱 (패치된 SI 앱 또는 Sibionics 앱 사용)                                                  |
 | Sinocare                                                                      | Sino 앱 (패치된 Sino 앱 사용)                                                                                                          |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)            | MicroTech CGM 앱                                                                                                                 |
-| Instara                                                                       | Instara (Instara 앱 사용)                                                                                                          |
+| [Instara](../CompatibleCgms/Instara.md)                                       | Instara (Instara 앱 사용)                                                                                                          |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide   | xDrip 동반 앱(Companion App) 또는 [Juggluco](../CompatibleCgms/Juggluco.md)                                                          |
 | 공식 앱이 알림에 혈당 값을 표시하는 모든 CGM (Dexcom, Medtronic, Eversense, …)                 | 알림 읽기                                                                                                                           |
 
