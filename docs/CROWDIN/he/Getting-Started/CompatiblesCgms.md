@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                            | [Juggluco](../CompatibleCgms/Juggluco.md) או SI App (עם SI App מתוקנת או עם אפליקציית Sibionics)                                      |
 | Sinocare                                                                                 | Sino App (עם Sino App מתוקנת)                                                                                                         |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                       | אפליקציית MicroTech CGM                                                                                                               |
-| Instara                                                                                  | Instara (עם אפליקציית Instara)                                                                                                        |
+| [Instara](../CompatibleCgms/Instara.md)                                                  | Instara (עם אפליקציית Instara)                                                                                                        |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide              | xDrip Companion App או [Juggluco](../CompatibleCgms/Juggluco.md)                                                                      |
 | כל CGM שהאפליקציה הרשמית שלו מציגה את ערך הסוכר בהתראה (Dexcom, Medtronic, Eversense, …) | קורא התראות                                                                                                                           |
 
