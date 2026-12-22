@@ -25,6 +25,7 @@ Cette section donne un bref aperçu de tous les **MGC/MGF** compatibles avec **A
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Cette section donne un bref aperçu de tous les **MGC/MGF** compatibles avec **A
 | MGC Sibionics                                                                                                      | [Juggluco](../CompatibleCgms/Juggluco.md) ou Application SI (avec l'application SI patchée ou l'application Sibionics)                             |
 | Sinocare                                                                                                           | Application Sino (avec l'application Sino patchée)                                                                                                 |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                 | Application MGC MicroTech                                                                                                                          |
-| Instara                                                                                                            | Instara (avec l'application Instara)                                                                                                               |
+| [Instara](../CompatibleCgms/Instara.md)                                                                            | Instara (avec l'application Instara)                                                                                                               |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                        | Application xDrip Companion ou [Juggluco](../CompatibleCgms/Juggluco.md)                                                                           |
 | Tout MGC dont l'application officielle affiche la glycémie dans une notification (Dexcom, Medtronic, Eversense, …) | Lecteur de notifications                                                                                                                           |
 
