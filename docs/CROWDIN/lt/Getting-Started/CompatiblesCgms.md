@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@
 | Sibionics NGJ                                                                                               | [Juggluco](../CompatibleCgms/Juggluco.md) arba SI App (su pataisyta SI App arba Sibionics programėle)                                             |
 | Sinocare                                                                                                    | Sino App (su pataisyta Sino App)                                                                                                                  |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                          | MicroTech CGM App                                                                                                                                 |
-| Instara                                                                                                     | Instara (su programėle Instara)                                                                                                                   |
+| [Instara](../CompatibleCgms/Instara.md)                                                                     | Instara (su programėle Instara)                                                                                                                   |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                 | xDrip Companion App arba [Juggluco](../CompatibleCgms/Juggluco.md)                                                                                |
 | Bet kuris NGJ, kurio oficiali programėlė gliukozės reikšmę rodo pranešime (Dexcom, Medtronic, Eversense, …) | Pranešimų skaitytuvas                                                                                                                             |
 
