@@ -25,6 +25,7 @@ Ta sekcja daje krótki przegląd wszystkich systemów **CGM/FGM** zgodnych z **A
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Ta sekcja daje krótki przegląd wszystkich systemów **CGM/FGM** zgodnych z **A
 | Sibionics CGM                                                                                                     | [Juggluco](../CompatibleCgms/Juggluco.md) lub SI App (ze zmodyfikowaną aplikacją SI App (patched) lub aplikacją Sibionics)                    |
 | Sinocare                                                                                                          | Sino App (ze zmodyfikowaną aplikacją Sino App (patched))                                                                                      |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                | Aplikacja MicroTech CGM                                                                                                                       |
-| Instara                                                                                                           | Instara (z aplikacją Instara)                                                                                                                 |
+| [Instara](../CompatibleCgms/Instara.md)                                                                           | Instara (z aplikacją Instara)                                                                                                                 |
 | [CareSens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                       | Aplikacja xDrip Companion lub [Juggluco](../CompatibleCgms/Juggluco.md)                                                                       |
 | Każdy CGM, którego oficjalna aplikacja pokazuje wartość glukozy w powiadomieniu (Dexcom, Medtronic, Eversense, …) | Odczyt powiadomień                                                                                                                            |
 
