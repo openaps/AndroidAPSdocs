@@ -35,7 +35,7 @@ Nightscout 的 `API_SECRET` 是你網站的主要密碼：切勿公開分享他�
 
 ## 手動 Nightscout 設置
 
-假設您已經有 Nightscout 網站；如果還沒有，請前往 [Nightscout](http://nightscout.github.io/nightscout/new_user/) 頁面查看完整的設定說明。接著，您也需要將以下設定新增至 Nightscout 網站。 Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+假設您已經有 Nightscout 網站；如果還沒有，請前往 [Nightscout](http://nightscout.github.io/nightscout/new_user/) 頁面查看完整的設定說明。接著，您也需要將以下設定新增至 Nightscout 網站。你的 Nightscout 網站至少需要 15.0.9 版（適用於 **AAPS** 4.0.2 及更新版本），請確認目前使用的是[最新版本](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)，否則 AAPS 應用程式會顯示錯誤訊息。
 
 * [編輯你的變數](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
