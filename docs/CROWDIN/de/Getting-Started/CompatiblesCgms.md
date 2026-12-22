@@ -25,6 +25,7 @@ Dieser Abschnitt gibt einen kurzen Überblick über alle mit **AAPS** kompatible
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Dieser Abschnitt gibt einen kurzen Überblick über alle mit **AAPS** kompatible
 | Sibionics CGM                                                                                                        | [Juggluco](../CompatibleCgms/Juggluco.md) oder SI-App (mit der gepatchten SI-App oder der Sibionics-App)                                        |
 | Sinocare                                                                                                             | Sino-App (mit der gepatchten Sino-App)                                                                                                          |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                   | MicroTech-CGM-App                                                                                                                               |
-| Instara                                                                                                              | Instara (mit der Instara-App)                                                                                                                   |
+| [Instara](../CompatibleCgms/Instara.md)                                                                              | Instara (mit der Instara-App)                                                                                                                   |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                          | xDrip Companion App oder [Juggluco](../CompatibleCgms/Juggluco.md)                                                                              |
 | Jedes CGM, dessen offizielle App den Glukosewert in einer Benachrichtigung anzeigt (Dexcom, Medtronic, Eversense, …) | Benachrichtigungsleser                                                                                                                          |
 
