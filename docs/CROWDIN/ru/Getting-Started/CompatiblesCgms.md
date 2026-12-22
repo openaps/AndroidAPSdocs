@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                                                          | [Juggluco](../CompatibleCgms/Juggluco.md) или SI App (с пропатченным SI App или приложением Sibionics)                                        |
 | Sinocare                                                                                                               | Sino App (с пропатченным Sino App)                                                                                                            |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                     | Приложение MicroTech CGM                                                                                                                      |
-| Instara                                                                                                                | Instara (с приложением Instara)                                                                                                               |
+| [Instara](../CompatibleCgms/Instara.md)                                                                                | Instara (с приложением Instara)                                                                                                               |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                            | Приложение xDrip Companion или [Juggluco](../CompatibleCgms/Juggluco.md)                                                                      |
 | Любой CGM, официальное приложение которого показывает значение глюкозы в уведомлении (Dexcom, Medtronic, Eversense, …) | Чтение уведомлений                                                                                                                            |
 
