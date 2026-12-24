@@ -1,11 +1,11 @@
 # Instara™-G1
 
-The Instara™-G1 is a continuous glucose monitoring (CGM) system developed by Teljane Medical. The factory-calibrated sensor can be worn for up to 21 days. After a 15-minute warm-up, it provides a glucose reading every 5 minutes. Teljane Medical reports a mean absolute relative difference (MARD) of 8.2%.
+Instara™-G1 er et system for kontinuerlig glukosemåling (CGM) utviklet av Teljane Medical. Den fabrikkalibrerte sensoren kan brukes i opptil 21 dager. Etter 15 minutters oppvarming gir den en glukosemåling hvert 5. minutt. Teljane Medical oppgir en gjennomsnittlig absolutt relativ differanse (MARD) på 8,2 %.
 
-## Using Instara with AAPS
+## Bruke Instara med AAPS
 
-Starting with version 4.0, **AAPS** on Android can receive glucose readings directly from the Instara app.
+Fra versjon 4.0 kan **AAPS** på Android motta glukosemålinger direkte fra Instara-appen.
 
-In **AAPS**, open **Configuration** → [BG Source](#Config-Builder-bg-source) and select **Instara**.
+I **AAPS** åpner du **Konfigurasjon** → [BS-kilde](#Config-Builder-bg-source) og velger **Instara**.
 
-For more information, visit the [official Instara website](https://teljane-instara.com/).
+Du finner mer informasjon på [den offisielle nettsiden til Instara](https://teljane-instara.com/).
