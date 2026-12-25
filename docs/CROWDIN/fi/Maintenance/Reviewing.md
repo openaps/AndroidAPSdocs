@@ -173,7 +173,7 @@ Voit kopioida **profiilin vaihdon** rivillä **2** näkyvällä **Kloonaa**-pain
 
 ![Care portal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Tämä välilehti näyttää kaikki **AAPS**:ään tallennetut muistiinpanot ja Careportal-merkinnät.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Käyttötila
