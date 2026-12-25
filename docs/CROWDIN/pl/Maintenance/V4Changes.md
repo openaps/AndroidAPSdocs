@@ -25,7 +25,7 @@ Jeśli dane były nadal synchronizowane przez starą wtyczkę **NSClient (v1)** 
 
 - Otwórz **[Konfiguracja](../SettingUpAaps/ConfigBuilder.md) → Komunikacja → NSClientV3**.
 - Wpisz **Adres URL strony Nightscout** i **token dostępu** (NSClientV3 używa tokena dostępu, *nie* starego API secret – zobacz [tworzenie tokena](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Twoja strona Nightscout musi obsługiwać **API v3** (Nightscout 15 lub nowszy). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Twoja strona Nightscout musi obsługiwać **API v3** (Nightscout 15 lub nowszy). Od **AAPS** 4.0.2 musi to być Nightscout **15.0.9** lub nowszy, zobacz [Żywność jest udostępniana przez Nightscout](#v4changes-food-sync).
 - Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Żywność jest udostępniana przez Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Do wersji **AAPS** 4.0.1 lista produktów była pobierana z Nightscout tylko przez funkcję **Pełna synchronizacja**, a zmiana produktu w **AAPS** nie trafiała do Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Produkt dodany lub zmieniony w Nightscout trafia do **AAPS** bez użycia funkcji **Pełna synchronizacja**.
+- Główny telefon wysyła swoje zmiany żywności do Nightscout. To jedyny telefon, który zapisuje żywność w Nightscout.
+- Sparowany **AAPSClient** z rolą **Opiekun** lub wyższą zmienia żywność przez główny telefon, tak samo jak inne wpisy. Gdy urządzenie opiekuna nie jest sparowane, nie może połączyć się z głównym telefonem lub ma niższą rolę, jego lista produktów jest tylko do odczytu.
+- Produkt usunięty w Nightscout (a nie w **AAPS**) może pozostać na głównym telefonie. Usuwaj produkty w **AAPS**.
+- **AAPS** wymaga Nightscout **15.0.9** lub nowszego. Przy starszym Nightscout zmiana z **AAPS** może się nie udać dla produktu utworzonego w edytorze żywności Nightscout, a edytor żywności nadal pokazuje produkty, które **AAPS** usunął. **AAPS** pokazuje wtedy powiadomienie *„Nightscout … nie jest obsługiwany”*. Synchronizacja działa dalej.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Zaktualizuj swoją stronę Nightscout do wersji 15.0.9 lub nowszej, zanim zaktualizujesz **AAPS**, zobacz [aktualizacja twojej strony](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
