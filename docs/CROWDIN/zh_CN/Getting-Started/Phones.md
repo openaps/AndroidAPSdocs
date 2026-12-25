@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# 兼容的手机
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
