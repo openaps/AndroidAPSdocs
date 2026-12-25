@@ -375,7 +375,7 @@ When using NSClientV3, all uploaders must use the Nightscout API v3. If another 
 
 - Set your *Nightscout URL* (i.e. <https://yoursitename.yourplatform.dom>).
 - **Make sure that the URL is WITHOUT /api/v1/ at the end.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
+- În Nightscout, creați un *[cod de administrator](https://nightscout.github.io/nightscout/security/#create-a-token)* (necesită [Nightscout 15](https://nightscout.github.io/update/update/) pentru a folosi API V3, iar **AAPS** 4.0.2 are nevoie de Nightscout 15.0.9 sau mai nou) și introduceți-l în **Cod de acces Nightscout** (nu API Secret!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
 - Verificați temeinic să nu existe greșeli de scriere în aceste setări, în cazul în care nu puteți îndeplini Obiectivul 1.
 
 (Preferences-nsclient-synchronization)=
