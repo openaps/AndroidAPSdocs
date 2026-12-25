@@ -37,11 +37,11 @@ Para evitar interferências com o **AAPS**, a «utilização da bateria» do Jel
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect & App blocker
+### Google Play Protect e bloqueador de apps
 
-Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+Lembre-se de desativar o «Play Protect» da Google (normalmente está no seu perfil do Google Play) e o «bloqueador de apps» (app blocker), que está nas definições.
 
-These can features can interfere with the performance of both **AAPS** and **CGM** apks.
+Estas funções podem interferir com o funcionamento das apps **AAPS** e **CGM**.
 
 ### Ligação remota para a apk Wear
 
