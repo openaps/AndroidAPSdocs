@@ -1,5 +1,5 @@
-(food)=
-# Yiyecek (yiyecek veritabanınız)
+(food)= (food-your-food-database)=
+# Food database
 
 **Yiyecek** veritabanı, kaydettiğiniz yiyeceklerin kişisel listesidir. Her girdi bir yiyeceğin **karbonhidratını** (ve isterseniz yağını, proteinini, enerjisini ve bir kategorisini) saklar. Böylece sık yediğiniz şeyleri tek bir yerde tutabilir ve karbonhidratı önceden doldurulmuş kayıtlı bir yiyecekten bolus başlatabilirsiniz.
 
@@ -47,10 +47,7 @@ Alanlar şunlardır:
 
 Kaydetmek için **Kaydet**'e, değişiklikleri atmak için **Vazgeç**'e dokunun. Mevcut bir yiyeceği düzenlerken düzenleyicide bir **Sil** düğmesi de vardır.
 
-```{admonition} Deleting is undoable
-:class: note
-Bir yiyeceği sildiğinizde **“Yiyecek silindi”** mesajı ve **Geri al** eylemi gösterilir. Böylece yanlışlıkla yapılan bir silme işlemi kolayca geri alınabilir.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
 
 ---
 
@@ -67,16 +64,24 @@ Yiyeceğin kayıtlı **karbonhidrat** değeri doğrudan sihirbaza aktarılır. *
 
 ## Yiyecekler nereden gelir (Nightscout senkronizasyonu)
 
-Yiyecek veritabanı **Nightscout** üzerinden paylaşılır, ancak **yalnızca tek yönde**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **İndirme:** **AAPS**, Nightscout sitenizin **yiyecek veritabanından** yiyecekleri **okur** ve yerel listeyi onunla senkronize tutar. Bu işlem NSClient senkronizasyonunun bir parçası olarak çalışır. Böylece eşleştirilmiş bir **istemci/takipçi** de aynı yiyeceklere sahip olur.
-- **Yükleme:** **AAPS**, yiyecekleri **Nightscout'a** **göndermez** — NSClient yiyecek girdilerini yüklemeyi desteklemez. Bu nedenle **AAPS içinde** oluşturduğunuz veya düzenlediğiniz yiyecekler **o cihazda** kalır ve Nightscout'a ya da diğer cihazlarınıza aktarılmaz.
+The food list is shared through **Nightscout**, in **both directions**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
+- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
+- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Yiyecekler **yalnızca indirildiği** için, tek bir yiyecek listesini telefonunuz, takipçiniz/[istemciniz](../RemoteFeatures/ClientMasterControl.md) ve kurulumunuzun geri kalanı arasında paylaşmanın yolu, listeyi **Nightscout**'ta (yerleşik yiyecek düzenleyicisi ile) tutmaktır. **AAPS** bu girdileri indirir. Yalnızca **AAPS**'te eklenen bir yiyecek o cihaza özeldir ve orada kalır: indirme, Nightscout girdilerini Nightscout kimliklerine göre eşleştirir. Bu yüzden bu girdileri ekler ve günceller, ancak yerel olarak oluşturduğunuz bir yiyeceğin üzerine asla yazmaz veya onu silmez (bir yiyecek yalnızca Nightscout'taki kopyası Nightscout'ta silindiğinde kaldırılır).
+A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+```
 
-Yiyecek veritabanının ana birim ↔ istemci imzalı kontrol kanalının da bir parçası **olmadığını** unutmayın — yalnızca Nightscout verisi olarak aktarılır.
+This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
 ```
 
 ---
@@ -93,7 +98,7 @@ Yiyecek veritabanı bir **telefon** özelliğidir — bir **Wear OS saatte** yiy
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->
