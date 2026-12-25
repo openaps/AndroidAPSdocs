@@ -58,7 +58,7 @@ Otsikolla merkityt versiot ovat kunkin Android-version uusin julkaisu (katso yll
 
 (version402)=
 
-## Version 4.0.2
+## Versio 4.0.2
 
 Julkaisupäivä: XX-12-2026
 
@@ -90,15 +90,15 @@ Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimu
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Täydellinen muutosloki: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Versio 4.0.1
 
-Release date: 30-11-2026
+Julkaisupäivä: 30-11-2026
 
 4.0.1 on lähinnä version 4.0.0 korjausjulkaisu. Päivitä.
 
@@ -158,7 +158,7 @@ Release date: 30-11-2026
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Täydellinen muutosloki: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
