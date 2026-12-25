@@ -25,7 +25,7 @@ Siz (veya **AAPSClient** takipçiniz) hâlâ eski **NSClient (v1)** eklentisiyle
 
 - **[Konfigürasyon](../SettingUpAaps/ConfigBuilder.md) → İletişim → NSClientV3** bölümünü açın.
 - **Nightscout URL**'nizi ve bir **erişim belirteci** girin (NSClientV3 eski API secret'ı *değil*, bir erişim belirteci kullanır; bkz. [belirteç oluşturma](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Nightscout sitenizin **API v3**'ü desteklemesi gerekir (Nightscout 15 veya daha yeni). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Nightscout sitenizin **API v3**'ü desteklemesi gerekir (Nightscout 15 veya daha yeni). **AAPS** 4.0.2'den itibaren Nightscout **15.0.9** veya daha yenisi olmalıdır, bkz. [Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync).
 - **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Yiyecekler Nightscout üzerinden paylaşılır
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+**AAPS** 4.0.1'e kadar (4.0.1 dahil) yiyecek listesi Nightscout'tan yalnızca **Tam senkronizasyon** ile geliyordu ve **AAPS**'te yapılan bir yiyecek değişikliği Nightscout'a gitmiyordu.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Nightscout'ta eklenen veya değiştirilen bir yiyecek, **Tam senkronizasyon** olmadan **AAPS**'e gelir.
+- Ana telefon, yiyecek değişikliklerini Nightscout'a yükler. Nightscout'a yiyecek yazan tek telefon odur.
+- **Bakıcı** veya daha yüksek bir role sahip eşleştirilmiş bir **AAPSClient**, diğer kayıtlarda olduğu gibi yiyecekleri de ana telefon üzerinden değiştirir. İstemci eşleştirilmemişse, ana telefona ulaşamıyorsa veya daha düşük bir role sahipse yiyecek listesi salt okunurdur.
+- Nightscout'ta (**AAPS**'te değil) silinen bir yiyecek ana telefonda kalabilir. Yiyecekleri **AAPS**'te kaldırın.
+- **AAPS** için Nightscout **15.0.9** veya daha yenisi gerekir. Daha eski bir Nightscout ile, Nightscout yiyecek düzenleyicisinde oluşturulmuş bir yiyecek için **AAPS**'ten yapılan bir değişiklik başarısız olabilir. Ayrıca yiyecek düzenleyicisi, **AAPS**'in kaldırdığı yiyecekleri göstermeye devam eder. **AAPS** bu durumda *"Nightscout … sürümü desteklenmemektedir"* bildirimini gösterir. Senkronizasyon devam eder.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+**AAPS**'i güncellemeden önce Nightscout sitenizi 15.0.9 veya daha yeni bir sürüme güncelleyin, bkz. [sitenizi güncelleme](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
