@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# Maddatabase
 
 Databasen **Mad** er din personlige liste over gemte madvarer. Hver post gemmer en madvares **kulhydrater** (og, hvis du vil, dens fedt, protein, energi og en kategori). Så kan du have det, du ofte spiser, samlet ét sted og starte en bolus fra en gemt madvare, hvor kulhydraterne allerede er udfyldt.
 
@@ -47,7 +47,7 @@ Felterne er:
 
 Tryk på **Gem** for at gemme, eller på **Annuller** for at kassere. Når du redigerer en eksisterende madvare, har editoren også en knap **Slet**.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` **AAPS** beder dig bekræfte, før en madvare bliver slettet. Du kan ikke fortryde det. (**AAPS** 4.0.1 og ældre sletter madvaren med det samme og viser handlingen **Fortryd**.)
 
 ---
 
@@ -66,22 +66,22 @@ Madvarens gemte tal for **kulhydrater** sendes direkte til beregneren — **AAPS
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+Madlisten deles via **Nightscout** i **begge retninger**:
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **Fra Nightscout:** en madvare, der bliver tilføjet eller ændret i Nightscout, kommer automatisk til **AAPS**. Du behøver ikke en **Fuld synkronisering**.
+- **Til Nightscout:** den primære telefon uploader de madvarer, du tilføjer, ændrer eller sletter i **AAPS**. Det er den eneste telefon, der skriver mad til Nightscout.
+- **På en parret AAPSClient:** en klient med rollen **Omsorgsperson** eller højere ændrer mad via den primære telefon. Hvis klienten ikke er parret, ikke kan nå den primære telefon eller har en lavere rolle, er dens madliste skrivebeskyttet, og skærmen viser årsagen. Du kan stadig søge i listen og bruge knappen til beregneren.
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+En madvare, som du sletter i Nightscout, kan blive på den primære telefon. Slet den i **AAPS**, så bliver den også fjernet fra Nightscout.
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+Det kræver Nightscout **15.0.9** eller nyere, se [Mad deles via Nightscout](#v4changes-food-sync).
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+Madlisten kommer kun fra Nightscout med en **Fuld synkronisering**. Madvarer, som du tilføjer eller ændrer i **AAPS**, bliver på den telefon. Hvis du vil dele én liste mellem dine telefoner, skal du redigere den i Nightscouts madeditor.
 ```
 
 ---
