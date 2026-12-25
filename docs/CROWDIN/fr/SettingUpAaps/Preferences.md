@@ -375,7 +375,7 @@ Avec NSClientV3, tous les outils qui envoient des données (uploaders) doivent u
 
 - Saisissez votre *URL Nightscout* (de type <https://yoursitename.yourplatform.dom>).
 - **Vérifiez bien que l'URL est SANS /api/v1/ à la fin.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). Sur **AAPSClient**, vous pouvez à la place scanner le QR code du téléphone principal, ce qui configure un jeton propre au client. Un client appairé avec le code PIN reçoit son propre jeton du téléphone principal après l'appairage. Voir [Le jeton Nightscout propre au client](#client-master-control-own-token).
+- Dans Nightscout, créez un *[jeton administrateur](https://nightscout.github.io/nightscout/security/#create-a-token)* ([Nightscout 15](https://nightscout.github.io/update/update/) est nécessaire pour utiliser l'API V3, et **AAPS** 4.0.2 a besoin de Nightscout 15.0.9 ou plus récent) et saisissez-le dans **Jeton d'accès Nightscout** (pas votre API Secret !). Sur **AAPSClient**, vous pouvez à la place scanner le QR code du téléphone principal, ce qui configure un jeton propre au client. Un client appairé avec le code PIN reçoit son propre jeton du téléphone principal après l'appairage. Voir [Le jeton Nightscout propre au client](#client-master-control-own-token).
 - Vérifiez deux fois les fautes de frappe ici si vous êtes coincé dans l'objectif 1.
 
 (Preferences-nsclient-synchronization)=
