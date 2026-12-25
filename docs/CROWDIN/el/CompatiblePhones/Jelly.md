@@ -37,11 +37,11 @@
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect & App blocker
+### Google Play Protect & App blocker (αποκλεισμός εφαρμογών)
 
-Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+Θυμηθείτε να απενεργοποιήσετε και το 'Play Protect' της Google (συνήθως βρίσκεται στο προφίλ σας στο Google Play) και το 'app blocker' (αποκλεισμός εφαρμογών), που βρίσκεται στις ρυθμίσεις.
 
-These can features can interfere with the performance of both **AAPS** and **CGM** apks.
+Αυτές οι λειτουργίες μπορεί να εμποδίζουν τη σωστή λειτουργία των apk του **AAPS** και του **CGM**.
 
 ### Remote Connection (απομακρυσμένη σύνδεση) για το Wear apk
 
