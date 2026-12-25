@@ -25,7 +25,7 @@
 
 - Отворете **[Конфигурация](../SettingUpAaps/ConfigBuilder.md) → Комуникация → NSClientV3**.
 - Въведете своя **Nightscout адрес** и **токен за достъп** (NSClientV3 използва токен за достъп, *а не* стария API secret – вижте [създаване на токен](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Вашият сайт Nightscout трябва да поддържа **API v3** (Nightscout 15 или по-нов). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Вашият сайт Nightscout трябва да поддържа **API v3** (Nightscout 15 или по-нов). От **AAPS** 4.0.2 трябва да е Nightscout **15.0.9** или по-нова версия, вижте [Храните се споделят чрез Nightscout](#v4changes-food-sync).
 - Websockets са **задължителни** за отдалечен контрол от **AAPSClient** и на двата телефона. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -141,7 +141,7 @@ On the main phone, turn on **Allow client control** (it is off by default). Pair
 (v4changes-nightscout-upload-only)=
 ## The main phone only uploads to Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
 Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
 
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Храните се споделят чрез Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+До **AAPS** 4.0.1 включително списъкът с храни идваше от Nightscout само с **Пълна синхронизация**, а промяна на храна, направена в **AAPS**, не отиваше в Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Храна, която е добавена или променена в Nightscout, идва в **AAPS** без **Пълна синхронизация**.
+- Главният телефон качва своите промени в храните в Nightscout. Това е единственият телефон, който записва храни в Nightscout.
+- Свързан **AAPSClient** с роля **Болногледач** или по-висока променя храните чрез главния телефон, както променя и другите записи. Когато клиентът не е свързан, не може да достигне главния телефон или има по-ниска роля, списъкът му с храни е само за четене.
+- Храна, която е изтрита в Nightscout (а не в **AAPS**), може да остане на главния телефон. Изтривайте храните в **AAPS**.
+- **AAPS** изисква Nightscout **15.0.9** или по-нова версия. При по-стар Nightscout промяна от **AAPS** може да е неуспешна за храна, създадена в редактора на храни на Nightscout, а редакторът на храни продължава да показва храни, които **AAPS** е изтрил. Тогава **AAPS** показва известието *„Nightscout … не се поддържа“*. Синхронизацията продължава.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Обновете вашия Nightscout сайт до версия 15.0.9 или по-нова, преди да обновите **AAPS**, вижте [обновяване на вашия сайт](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
