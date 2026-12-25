@@ -90,7 +90,7 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Fuld ændringslog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
@@ -98,7 +98,7 @@ Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ## Version 4.0.1
 
-Release date: 30-11-2026
+Udgivelsesdato: 30-11-2026
 
 4.0.1 is mostly a fix release for 4.0.0. Please update.
 
@@ -158,7 +158,7 @@ Release date: 30-11-2026
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Fuld ændringslog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
