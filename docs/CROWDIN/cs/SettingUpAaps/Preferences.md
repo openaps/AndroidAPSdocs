@@ -375,7 +375,7 @@ Když používáte NSClientV3, musí všechny uploadery používat Nightscout AP
 
 - Nastavte *URL Nightscoutu* (např. <https://yoursitename.yourplatform.dom>).
 - **Ujistěte se, že adresa URL na konci NEOBSAHUJE /api/v1/.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). V **AAPSClient** můžete místo toho naskenovat QR kód z hlavního telefonu, který nastaví vlastní token klienta. Klient spárovaný pomocí PINu dostane po spárování vlastní token z hlavního telefonu. Viz [Vlastní Nightscout token klienta](#client-master-control-own-token).
+- V Nightscoutu vytvořte *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (pro API V3 je potřeba [Nightscout 15](https://nightscout.github.io/update/update/) a **AAPS** 4.0.2 potřebuje Nightscout 15.0.9 nebo novější) a zadejte ho do pole **Přístupový token Nightscoutu** (ne váš API Secret!). V **AAPSClient** můžete místo toho naskenovat QR kód z hlavního telefonu, který nastaví vlastní token klienta. Klient spárovaný pomocí PINu dostane po spárování vlastní token z hlavního telefonu. Viz [Vlastní Nightscout token klienta](#client-master-control-own-token).
 - Pokud se nemůžete dostat přes Cíl 1, zkontrolujte, zda zde nemáte překlep.
 
 (Preferences-nsclient-synchronization)=
