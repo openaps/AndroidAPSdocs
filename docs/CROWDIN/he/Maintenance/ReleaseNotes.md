@@ -58,7 +58,7 @@ UpdateAaps3204.md
 
 (version402)=
 
-## Version 4.0.2
+## גרסה 4.0.2
 
 Release date: XX-12-2026
 
@@ -90,15 +90,15 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+רשימת השינויים המלאה: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## גרסה 4.0.1
 
-Release date: 30-11-2026
+תאריך פרסום: 30-11-2026
 
 4.0.1 is mostly a fix release for 4.0.0. Please update.
 
@@ -158,7 +158,7 @@ Release date: 30-11-2026
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+רשימת השינויים המלאה: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
