@@ -261,11 +261,11 @@ Palaa lisäosien luetteloon ja siirry seuraavaan näkymään painamalla ”**Seu
 
 **AAPS**-versiosta 4 alkaen **AAPSClient**-sovellusta käyttävät client-laitteet voidaan **yhdistää pariksi** tämän puhelimen (**master**) kanssa, ja ne voivat ohjata sitä Nightscoutin kautta lähetetyillä allekirjoitetuilla komennoilla. Tämä on uusi suositeltu tapa ohjata **AAPS**:ää etänä – katso täydellinen selitys ja käyttöönotto kohdasta [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
 
-Tässä näytössä sinun ei tarvitse nyt määrittää mitään; voit yhdistää client-laitteita milloin tahansa myöhemmin kohdasta **Hallinta → Valtuutetut clientit**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Tässä näytössä sinun ei tarvitse nyt määrittää mitään; voit yhdistää client-laitteita milloin tahansa myöhemmin kohdasta **Hallinta → Valtuutetut clientit**. Client-ohjaus on pois, kunnes kytket siellä päälle **Salli client-ohjaus**. Sitten lisäät clientin **QR-koodilla** (se määrittää Nightscoutin myös clientiin) tai **PIN-koodilla** ja annat sille **roolin**.
 
 - ”**Valtuutetut clientit**” – hallitse yhdistettyjä client-laitteita, joilla on lupa ohjata tätä master-puhelinta.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Näkymä kertoo myös, miten tämä puhelin käyttää Nightscoutia: se ottaa muutoksia muista puhelimista vain client-ohjauksen kautta, ei Nightscout-verkkosivustolta eikä muista sovelluksista, ja se lähettää kaikki tietonsa Nightscoutiin. Jos haluat ladata historian uuteen puhelimeen, käytä NSClientin toimintoa **Täysi synkronointi**. Katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode).
 
 ![Client-ohjaus](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Lähteitä on monia – vieritä luetteloa ja valitse käyttämäsi lähde:
 
 ![Verensokerilähde](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Alla olevassa esimerkissä on valittu **BYODA**. Joissakin lähteissä ei ole tässä vaiheessa mitään määritettävää, joten voit yleensä siirtyä suoraan seuraavaan näkymään:
+Kun valitset lähteen, sen kortti laajenee ja näyttää painikkeen ”**Avaa lisäosa**”, joka avaa lähteen oman näkymän. Jos lähteellä on asetuksia (esimerkiksi **xDrip+** tai **BYODA**), siinä näkyy myös ”**Asetukset**”. Alla olevassa esimerkissä on valittu **BYODA**. Joissakin lähteissä ei ole tässä vaiheessa mitään määritettävää, joten voit yleensä siirtyä suoraan seuraavaan näkymään:
 
 ![Verensokerilähteen asetukset](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
