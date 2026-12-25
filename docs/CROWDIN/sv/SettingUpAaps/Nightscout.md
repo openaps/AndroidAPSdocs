@@ -35,7 +35,7 @@ Håll din telefon uppdaterad så som det beskrivs i [Säkerheten först](#prepar
 
 ## Manuell inställning av Nightscout
 
-Vi utgår från att du redan har en Nightscout-webbplats. Om inte, gå till sidan om [Nightscout](http://nightscout.github.io/nightscout/new_user/) för fullständiga instruktioner om hur du ställer in den. Instruktionerna nedan är inställningar som du också behöver lägga till på din Nightscout-webbplats. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Vi utgår från att du redan har en Nightscout-webbplats. Om inte, gå till sidan om [Nightscout](http://nightscout.github.io/nightscout/new_user/) för fullständiga instruktioner om hur du ställer in den. Instruktionerna nedan är inställningar som du också behöver lägga till på din Nightscout-webbplats. Din Nightscout-webbplats måste ha minst version 15.0.9 (för **AAPS** 4.0.2 och senare), så kontrollera att du kör den [senaste versionen](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), annars får du ett felmeddelande i AAPS-appen.
 
 * [Ändra dina variabler](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
