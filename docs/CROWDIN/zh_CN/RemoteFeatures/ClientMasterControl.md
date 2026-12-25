@@ -1,5 +1,5 @@
 (client-master-control)= (master-client-control-signed-remote-control)=
-# Master ↔ Client control
+# 主机 ↔ 客户端控制
 
 从 **AAPS** 第 4 版起，运行 **AAPSClient** 的关注者手机不仅能通过 Nightscout *通告*治疗，还能做更多事情：与主手机**配对**后，它可以发送**已签名的命令**，由主手机（**主机**）检查、确认并执行，包括在主机的泵上输注**胰岛素大剂量**。
 
@@ -41,7 +41,7 @@
 - **每个客户端有一个角色**：您决定每个客户端可以做什么，从*只读*到*管理员*，请参阅[客户端角色](#client-master-control-roles)。
 - **来自客户端的胰岛素大剂量**：主机在自己的泵上输注，客户端显示输注进度。
 - **由主机决定**：主机根据自己的限制条件限制每个操作，并编写在客户端上显示的确认内容。
-- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
+- **只有已配对的客户端能更改治疗**：主机不接收直接在 Nightscout 中输入的治疗或更改，请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)。
 - **每个客户端都有自己的 Nightscout 令牌**，只有客户端需要的权限，请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
 - **主机离线**：操作会被阻止，并显示清楚的消息。
 - **撤销客户端**只需点击一下（每个客户端单独操作），也可以用主机上的开关停止所有客户端。
@@ -57,7 +57,7 @@
 - **主机**运行普通的 `full` **AAPS** 构建版本，并连接到您的泵。
 - **主机**通过 **NSClientV3** 连接您的 Nightscout，并显示*已连接*。请给它一个您的 Nightscout 的**管理员令牌**：有了它，主机可以为每个客户端制作一个自己的令牌，并以二维码的形式显示给客户端。
 - **客户端**运行 **[AAPSClient](AapsClient.md)**（或用于更多患者的 **AAPSClient2** / **AAPSClient3**，请参阅[关于 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)）。它必须使用**同一个** Nightscout。如果您用主机的二维码来设置它，客户端会从主机获得 Nightscout 地址和令牌；否则请先自己在客户端上设置 **NSClientV3**。
-- 在两部手机上，websockets 对于通过 **AAPSClient** 进行远程控制都是**必需的**。命令只在几秒钟内有效：没有 websockets 时，命令会失败，而不会延迟到达。 A client always uses a websocket. The master uses one while **Allow client control** is on. 您的 Nightscout 主机服务必须支持 websockets。
+- 在两部手机上，websockets 对于通过 **AAPSClient** 进行远程控制都是**必需的**。命令只在几秒钟内有效：没有 websockets 时，命令会失败，而不会延迟到达。客户端始终使用 websocket。主机在**允许客户端控制**开启时使用 websocket。您的 Nightscout 主机服务必须支持 websockets。
 ```
 
 配对和同步是两件不同的事：
@@ -74,7 +74,7 @@
 
 在主机上，打开**管理**界面，选择**已授权的客户端**。
 
-Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). 这是主机的总开关：关闭时，任何客户端都不能发送命令，但您已配对的客户端会保留，以后可以再次打开。 The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
+开启**允许客户端控制**（默认**关闭**，在[简单模式](#preferences-simple-mode)下也是如此）。这是主机的总开关：关闭时，任何客户端都不能发送命令，但您已配对的客户端会保留，以后可以再次打开。 NSClient 设置的**远程控制**下也有同一个开关。只有该开关开启时，才会显示 **+** 按钮。
 
 ![主机上的“已授权的客户端”界面](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
 
 第一次扫描时，**AAPSClient** 会请求**摄像头**权限。如果您拒绝，界面会提示需要摄像头，您可以通过**重试**允许使用摄像头，或改用 PIN 码配对。
 
-将摄像头对准二维码。客户端会显示该二维码的作用（Nightscout 地址，如果是用于配对的二维码，还会显示要配对的主机），并询问“**使用此代码吗？**”。 Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. 用于配对的二维码还会完成手机配对；手机一连接到 Nightscout，就会向主机发送问候消息。
+将摄像头对准二维码。客户端会显示该二维码的作用（Nightscout 地址，如果是用于配对的二维码，还会显示要配对的主机），并询问“**使用此代码吗？**”。点击**使用**：客户端会开启 **NSClientV3**，并用二维码中的 Nightscout 地址和令牌替换原有的地址和令牌。用于配对的二维码还会完成手机配对；手机一连接到 Nightscout，就会向主机发送问候消息。
 
 ![客户端上的“从主机进行设置”向导步骤](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ PIN 码保护通过 Nightscout 交换的配对密钥。只把它告诉您正在�
 
 每个已配对的客户端都有一个**角色**。主机对每条命令都会检查该角色，客户端只显示其角色允许的内容。新角色立即生效，无需重新配对。角色是逐级叠加的：每个角色都能做前一个角色能做的所有事情。
 
-| 角色      | 客户端可以                                                                                                                                                                                                              |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **只读**  | 只显示数据。它保持配对状态，因此当您给它更高的角色时，它可以马上使用。                                                                                                                                                                                |
-| **餐食**  | 输注大剂量，使用大剂量向导和快速向导，输入碳水化合物，以及停止正在进行的大剂量。在这里输入的碳水化合物可能使闭环输注更多胰岛素。                                                                                                                                                   |
-| **照护者** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. 它不能更改设置或预设。 |
-| **管理员** | 执行所有操作，包括设置和预设（快速向导、临时目标预设、情景、配置文件、自动化、胰岛素）。                                                                                                                                                                       |
+| 角色      | 客户端可以                                                                                            |
+| ------- | ------------------------------------------------------------------------------------------------ |
+| **只读**  | 只显示数据。它保持配对状态，因此当您给它更高的角色时，它可以马上使用。                                                              |
+| **餐食**  | 输注大剂量，使用大剂量向导和快速向导，输入碳水化合物，以及停止正在进行的大剂量。在这里输入的碳水化合物可能使闭环输注更多胰岛素。                                 |
+| **照护者** | 执行用户在 **AAPS** 中可以执行的所有操作：临时目标、配置文件切换和胰岛素切换、闭环模式、临时基础率、扩展大剂量、情景、护理记录事件、校准、食物列表以及删除记录。它不能更改设置或预设。 |
+| **管理员** | 执行所有操作，包括设置和预设（快速向导、临时目标预设、情景、配置文件、自动化、胰岛素）。                                                     |
 
 **已授权的客户端**界面顶部的 **(i)** 显示相同的说明。在客户端上，**管理 → 与主机配对**显示这部手机自己的角色。
 
 ---
 
 (client-master-control-hardened-mode)=
-## What the master takes from Nightscout
+## 主机从 Nightscout 接收什么
 
-The master takes changes only from paired clients. 它**不**接受直接在 Nightscout 中（例如在 Nightscout 网站或其他应用中）做出的治疗、临时目标、配置文件更改、运行模式更改或删除操作。 Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
+主机只接收来自已配对客户端的更改。它**不**接受直接在 Nightscout 中（例如在 Nightscout 网站或其他应用中）做出的治疗、临时目标、配置文件更改、运行模式更改或删除操作。在 **AAPS** 4.0.1 及更早版本中，这称为**强化模式**，并且只在**允许客户端控制**开启时启用。从 **AAPS** 4.0.2 起，这是主机唯一的工作方式，因此没有相关设置。
 
-- The master always **uploads** all its data to Nightscout, BG included.
-- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
-- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
-- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
-- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
+- 主机始终把所有数据**上传**到 Nightscout，包括血糖。
+- 如果主机**从 Nightscout 获取血糖**（血糖来源为 **NSClient**），它会从那里接收血糖，但不接收校准。
+- 它从 Nightscout 接收**食物**列表，并上传自己的食物更改。它是唯一向 Nightscout 写入食物的手机：已配对的客户端通过主机更改食物。直接在 Nightscout 中删除的食物可能会留在主机上，因此请在 **AAPS** 中删除食物。请参阅[食物通过 Nightscout 共享](#v4changes-food-sync)。
+- 要在**新**主机上加载历史数据，请使用 **NSClientV3** 中的**完全同步**。它只接收由 **AAPS** 主机写入的数据：血糖、治疗和配置文件。 Nightscout 知道每条记录由哪个令牌写入，主机会查找写入过泵数据的令牌。不会接收来自其他应用的数据，也不会接收通过旧的 Nightscout API v1 保存的数据（例如在 Nightscout 配置文件编辑器中保存的配置文件）。
+- 如果您需要 Nightscout 中的所有数据，请在 AAPS 目录的 `extra` 子文件夹（通常为 `AAPS/extra`）中放入一个名为 `full_sync_all` 的空文件（没有文件扩展名），然后启动**完全同步**。这一次完全同步会接收所有数据，随后 **AAPS** 会删除该文件。您不需要重新启动 **AAPS**。
+- 只有在**允许客户端控制**开启或主机从 Nightscout 获取血糖时，主机才会保持 **websocket** 连接。否则它每 5 分钟检查一次 Nightscout，并且 **AAPS** 中不显示 Nightscout 警报和通告。
 - [短信指令](SMSCommands.md)不受影响。
 
-A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
+客户端和以前一样，从 Nightscout 接收所有数据。未配对的客户端只显示数据。已配对的客户端只能通过已签名的命令在主机上进行更改。
 
 ```{admonition} Why
 :class: note
-已配对的客户端发送的所有内容都经过签名，并由主机检查和确认。在 Nightscout 网站上输入的治疗则不是这样：任何对您的 Nightscout 有写入权限的人都可以添加治疗。 This way only signed commands can change what the master does.
+已配对的客户端发送的所有内容都经过签名，并由主机检查和确认。在 Nightscout 网站上输入的治疗则不是这样：任何对您的 Nightscout 有写入权限的人都可以添加治疗。这样，只有已签名的命令才能改变主机的行为。
 ```
 
 ---
@@ -318,7 +318,7 @@ A client takes everything from Nightscout, as before. An unpaired client only sh
 - **每条命令都经过签名**（HMAC）。主机会拒绝任何签名与已配对客户端不匹配的内容。
 - **防止重放**：每个客户端有一个只增不减的计数器，而且每条命令在短暂的有效时间后会**过期**。
 - **Nightscout 中的最小权限**：每个客户端都有[自己的 Nightscout 令牌](#client-master-control-own-token)，它只能读取，并且只能写入客户端控制通道。客户端用过该令牌后，主机就只接受用这个令牌发出的命令。移除客户端时会删除该令牌。
-- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+- **只接受已签名的更改**：主机会忽略直接在 Nightscout 中输入的治疗更改（请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)）。
 - **主机对它共享的内容签名**：主机为客户端放在 Nightscout 中的设置、客户端列表和“主机在线”标志都带有主机的签名。客户端只在签名属于主机时才接受它们，因此其他客户端的令牌无法更改它们。客户端在配对时获得主机的密钥；对于只读取 Nightscout 的手机，则从二维码获得。被拒绝的文档会在 NSClient 日志中显示为“*✕ SETTINGS … refused*”。
 - **控制权在您手中**：给每个客户端分配它需要的[角色](#client-master-control-roles)，点击一下即可撤销客户端，或用**允许客户端控制**关闭全部功能。
 ```
@@ -385,7 +385,7 @@ A client takes everything from Nightscout, as before. An unpaired client only sh
 
 - 主机手机处于唤醒状态，并且 **AAPS** 正在运行，
 - 两部手机都在 **NSClientV3** 中连接到同一个 Nightscout 网站，
-- **Allow client control** is on, on the master: only then does the master keep a websocket open.
+- 主机上的**允许客户端控制**已开启：只有这样，主机才会保持 websocket 连接。
 
 从 **AAPSClient** 进行远程控制时，websockets 是**必需的**。如果 websocket 连接不断断开，远程控制就无法工作。请参阅 [NSClient 故障排除](../GettingHelp/TroubleshootingNsClient.md)。
 
@@ -395,7 +395,7 @@ A client takes everything from Nightscout, as before. An unpaired client only sh
 
 **在 Nightscout 网站上输入的治疗没有被应用**
 
-This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 请改为在已配对的客户端上输入。
+这是正常现象：主机不接收来自 Nightscout 的更改（请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)）。请改为在已配对的客户端上输入。
 
 ### Nightscout 令牌和设置
 
