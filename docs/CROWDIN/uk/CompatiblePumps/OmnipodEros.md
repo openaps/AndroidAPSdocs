@@ -862,7 +862,7 @@ Pod іноді виходять з ладу з різних причин, зок
 
 ### Як запобігти збоям Pod з помилкою 49
 
-Цей збій пов’язаний з неправильним станом Pod для команди або з помилкою під час команди введення інсуліну. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Цей збій пов’язаний з неправильним станом Pod для команди або з помилкою під час команди введення інсуліну. Раніше ми радили налаштувати синхронізацію з Nightscout *лише на вивантаження*, щоб уникнути можливих збоїв. Починаючи з **AAPS** 4.0.2, це завжди так, і налаштовувати нічого не потрібно (див. [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Попередження «Помпа недоступна»
 
