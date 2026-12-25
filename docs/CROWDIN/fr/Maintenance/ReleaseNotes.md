@@ -64,7 +64,7 @@ Release date: XX-12-2026
 
 4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
 
-4.0.2 needs **Nightscout 15.0.9** or newer. Please update Nightscout first, see [Food is shared through Nightscout](#v4changes-food-sync).
+La version 4.0.2 a besoin de **Nightscout 15.0.9** ou plus récent. Mettez d'abord à jour Nightscout, voir [Les aliments sont partagés via Nightscout](#v4changes-food-sync).
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
@@ -80,10 +80,10 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
   - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
   - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
   - A notification explains the change once after the update, on the main phone and on AAPSClient
-  - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
-- Food @MilosKozak:
-  - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
-  - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
+  - Nightscout 15.0.9 ou plus récent est nécessaire. Avec un Nightscout plus ancien, AAPS affiche un avis ([Les aliments sont partagés via Nightscout](#v4changes-food-sync))
+- Aliments @MilosKozak :
+  - Un aliment ajouté ou modifié dans Nightscout arrive dans AAPS sans Synchronisation complète (#5675)
+  - Le téléphone principal envoie ses modifications d'aliments vers Nightscout. Un AAPSClient appairé avec le rôle Aidant modifie les aliments par le téléphone principal ([Les aliments sont partagés via Nightscout](#v4changes-food-sync))
 - [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
 
 **Contributeurs**
