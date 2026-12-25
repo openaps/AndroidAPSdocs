@@ -862,7 +862,7 @@ Pod 偶尔会因各种问题而失效，包括 Pod 本身的硬件问题。最�
 
 ### 预防 49 号 Pod 故障
 
-该故障与某条指令执行时 Pod 状态不正确，或与胰岛素输注指令执行出错有关。 We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+该故障与某条指令执行时 Pod 状态不正确，或与胰岛素输注指令执行出错有关。我们以前建议将 Nightscout 同步设置为*仅上传*，以防止可能出现的故障。从 **AAPS** 4.0.2 起始终如此，无需进行任何设置（请参阅 [Nightscout](../SettingUpAaps/Nightscout.md)）。
 
 ### 泵无法连接警报
 
