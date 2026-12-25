@@ -58,7 +58,7 @@ Verzie s nadpisom sú posledné vydania pre každú verziu Androidu (pozrite tab
 
 (version402)=
 
-## Version 4.0.2
+## Verzia 4.0.2
 
 Release date: XX-12-2026
 
@@ -71,7 +71,7 @@ Verzia 4.0.2 potrebuje **Nightscout 15.0.9** alebo novší. Najprv aktualizujte 
 The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
 ```
 
-**Changed**
+**Zmenené**
 
 - Nightscout @MilosKozak:
   - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
@@ -90,13 +90,13 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Úplný zoznam zmien: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Verzia 4.0.1
 
 Release date: 30-11-2026
 
@@ -158,7 +158,7 @@ Release date: 30-11-2026
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Úplný zoznam zmien: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
