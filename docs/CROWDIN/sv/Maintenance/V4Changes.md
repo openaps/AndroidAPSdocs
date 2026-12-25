@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Till och med **AAPS** 4.0.1 kom matlistan från Nightscout bara med en **Full synkronisering**, och en ändring av ett livsmedel i **AAPS** skickades inte till Nightscout.
 
-From **AAPS** 4.0.2:
+Från och med **AAPS** 4.0.2:
 
 - Ett livsmedel som läggs till eller ändras i Nightscout kommer till **AAPS** utan en **Full synkronisering**.
 - Huvudtelefonen laddar upp sina ändringar av livsmedel till Nightscout. Det är den enda telefonen som skriver livsmedel till Nightscout.
