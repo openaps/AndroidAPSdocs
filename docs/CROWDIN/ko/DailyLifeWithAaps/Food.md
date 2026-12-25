@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# 음식 데이터베이스
 
 **음식** 데이터베이스는 저장된 음식의 개인 목록입니다. 각 항목에는 음식의 **탄수화물**(그리고 선택적으로 지방, 단백질, 에너지, 분류)이 저장됩니다. 그래서 자주 먹는 음식을 한곳에 모아 두고, 저장된 음식에서 탄수화물이 이미 입력된 상태로 볼러스를 시작할 수 있습니다.
 
@@ -47,7 +47,7 @@
 
 저장하려면 **저장**을, 버리려면 **취소**를 누르십시오. 기존 음식을 편집할 때는 편집기에 **삭제** 버튼도 있습니다.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` **AAPS**는 음식을 삭제하기 전에 확인을 요청합니다. 삭제는 되돌릴 수 없습니다. (**AAPS** 4.0.1 이하 버전은 음식을 바로 삭제하고 **실행 취소** 동작을 표시합니다.)
 
 ---
 
@@ -66,22 +66,22 @@
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+음식 목록은 **Nightscout**를 통해 **양방향**으로 공유됩니다:
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **Nightscout에서:** Nightscout에서 추가하거나 변경한 음식은 자동으로 **AAPS**로 들어옵니다. **전체 동기화**는 필요하지 않습니다.
+- **Nightscout로:** 메인 휴대폰은 **AAPS**에서 추가, 변경 또는 삭제한 음식을 업로드합니다. Nightscout에 음식을 기록하는 유일한 휴대폰입니다.
+- **페어링된 AAPSClient에서:** **보호자** 이상의 역할을 가진 클라이언트는 메인 휴대폰을 통해 음식을 변경합니다. 클라이언트가 페어링되지 않았거나, 메인 휴대폰에 연결할 수 없거나, 역할이 더 낮으면 클라이언트의 음식 목록은 읽기 전용이며 화면에 그 이유가 표시됩니다. 이때도 목록을 검색하고 계산기 버튼을 사용할 수 있습니다.
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+Nightscout에서 삭제한 음식은 메인 휴대폰에 남아 있을 수 있습니다. **AAPS**에서 삭제하면 Nightscout에서도 제거됩니다.
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+이 기능에는 Nightscout **15.0.9** 이상이 필요합니다. [음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync)를 참조하십시오.
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+음식 목록은 **전체 동기화**를 할 때만 Nightscout에서 들어옵니다. **AAPS**에서 추가하거나 변경한 음식은 그 휴대폰에만 남습니다. 여러 휴대폰에서 하나의 목록을 공유하려면 Nightscout 음식 편집기에서 목록을 편집하십시오.
 ```
 
 ---
