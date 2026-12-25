@@ -58,7 +58,7 @@ As versões com título são a versão mais recente para cada versão do Android
 
 (version402)=
 
-## Version 4.0.2
+## Versão 4.0.2
 
 Data de lançamento: XX-12-2026
 
@@ -90,15 +90,15 @@ O telefone principal não aceita mais tratamentos, alvos temporários, mudanças
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Lista completa de mudanças: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Versão 4.0.1
 
-Release date: 30-11-2026
+Data de lançamento: 30-11-2026
 
 A versão 4.0.1 traz principalmente correções para a 4.0.0. Atualize, por favor.
 
@@ -158,7 +158,7 @@ A versão 4.0.1 traz principalmente correções para a 4.0.0. Atualize, por favo
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Lista completa de mudanças: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
