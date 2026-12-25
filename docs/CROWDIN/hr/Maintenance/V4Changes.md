@@ -25,7 +25,7 @@ Ako ste vi (ili vaš pratitelj s **AAPSClientom**) još sinkronizirali sa starim
 
 - Otvorite **[Konfiguracija](../SettingUpAaps/ConfigBuilder.md) → Komunikacija → NSClientV3**.
 - Unesite svoj **Nightscout URL** i **pristupni token** (NSClientV3 koristi pristupni token, *ne* staru API tajnu – pogledajte [izrada tokena](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Vaša Nightscout stranica mora podržavati **API v3** (Nightscout 15 ili noviji). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Vaša Nightscout stranica mora podržavati **API v3** (Nightscout 15 ili noviji). Od **AAPS-a** 4.0.2 mora biti Nightscout **15.0.9** ili noviji, pogledajte [Hrana se dijeli putem Nightscouta](#v4changes-food-sync).
 - Websockets su **obavezni** za daljinsko upravljanje s **AAPSClienta**, na oba telefona. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Hrana se dijeli putem Nightscouta
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Do **AAPS-a** 4.0.1 popis hrane dolazio je iz Nightscouta samo uz **potpunu sinkronizaciju**, a promjena hrane napravljena u **AAPS-u** nije se slala u Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Hrana koja je dodana ili promijenjena u Nightscoutu dolazi u **AAPS** bez **potpune sinkronizacije**.
+- Glavni telefon prenosi svoje promjene hrane u Nightscout. To je jedini telefon koji zapisuje hranu u Nightscout.
+- Upareni **AAPSClient** s ulogom **Njegovatelj** ili višom mijenja hranu putem glavnog telefona, kao što mijenja i druge zapise. Kada klijent nije uparen, ne može doći do glavnog telefona ili ima nižu ulogu, njegov je popis hrane samo za čitanje.
+- Hrana koja je izbrisana u Nightscoutu (a ne u **AAPS-u**) može ostati na glavnom telefonu. Hranu uklanjajte u **AAPS-u**.
+- **AAPS** treba Nightscout **15.0.9** ili noviji. Ako je Nightscout stariji, promjena iz **AAPS-a** možda neće uspjeti za hranu koja je napravljena u uređivaču hrane u Nightscoutu, a uređivač hrane i dalje prikazuje hranu koju je **AAPS** uklonio. **AAPS** tada prikazuje obavijest *„Nightscout … nije podržan“*. Sinkronizacija se nastavlja.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Ažurirajte svoju Nightscout stranicu na verziju 15.0.9 ili noviju prije nego što ažurirate **AAPS**, pogledajte [ažuriranje vaše stranice](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
