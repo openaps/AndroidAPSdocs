@@ -64,7 +64,7 @@ Release date: XX-12-2026
 
 4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
 
-4.0.2 needs **Nightscout 15.0.9** or newer. Please update Nightscout first, see [Food is shared through Nightscout](#v4changes-food-sync).
+4.0.2에는 **Nightscout 15.0.9** 이상이 필요합니다. 먼저 Nightscout를 업데이트하십시오. [음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync)를 참조하십시오.
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
@@ -80,10 +80,10 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
   - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
   - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
   - A notification explains the change once after the update, on the main phone and on AAPSClient
-  - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
-- Food @MilosKozak:
-  - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
-  - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
+  - Nightscout 15.0.9 이상이 필요합니다. 이전 버전의 Nightscout에서는 AAPS가 알림을 표시합니다([음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync))
+- 음식 @MilosKozak:
+  - Nightscout에서 추가하거나 변경한 음식은 전체 동기화 없이 AAPS로 들어옵니다 (#5675)
+  - 메인 휴대폰은 음식 변경 사항을 Nightscout에 업로드합니다. 보호자 역할로 페어링된 AAPSClient는 메인 휴대폰을 통해 음식을 변경합니다([음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync))
 - [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
 
 **기여자**
