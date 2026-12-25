@@ -58,7 +58,7 @@ Las versiones con título son la última versión publicada para cada versión d
 
 (version402)=
 
-## Version 4.0.2
+## Versión 4.0.2
 
 Release date: XX-12-2026
 
@@ -71,7 +71,7 @@ La versión 4.0.2 necesita **Nightscout 15.0.9** o posterior. Actualiza primero 
 The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
 ```
 
-**Changed**
+**Modificado**
 
 - Nightscout @MilosKozak:
   - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
@@ -90,15 +90,15 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Registro completo de cambios: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Versión 4.0.1
 
-Release date: 30-11-2026
+Fecha de lanzamiento: 30-11-2026
 
 4.0.1 is mostly a fix release for 4.0.0. Please update.
 
@@ -158,7 +158,7 @@ Release date: 30-11-2026
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Registro completo de cambios: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
