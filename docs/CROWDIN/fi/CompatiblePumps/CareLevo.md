@@ -76,7 +76,7 @@ Vahvista käyttämäsi insuliini. Patch vaatii nopeavaikutteista U-100-insuliini
 
 ### Täytä patch insuliinilla
 
-Täytä patchiin 50–300 U sen mukaan, kuinka kauan aiot käyttää sitä. Paina **Insuliiniopas**, jos tarvitset täyttöohjeet. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Täytä patchiin 50–300 U sen mukaan, kuinka kauan aiot käyttää sitä. Paina **Insuliiniopas**, jos tarvitset täyttöohjeet. Napauta sitten **Seuraava** ja aseta täyttämäsi insuliinin määrä; **AAPS** näyttää sen avulla jäljellä olevan insuliinin. **Insuliiniopas** käyttää ruiskun valmisteluun noin 1 mL ilmaa ja 1 mL insuliinia, kuten virallinen sovellus.
 
 ### Yhdistä patch
 
