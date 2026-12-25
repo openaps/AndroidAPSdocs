@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 עד **AAPS** 4.0.1, רשימת המזון הגיעה מ-Nightscout רק עם **סנכרון מלא**, ושינוי מזון שנעשה ב-**AAPS** לא הגיע ל-Nightscout.
 
-From **AAPS** 4.0.2:
+החל מ-**AAPS** 4.0.2:
 
 - מזון שנוסף או השתנה ב-Nightscout מגיע ל-**AAPS** בלי **סנכרון מלא**.
 - הטלפון הראשי מעלה את שינויי המזון שלו ל-Nightscout. זהו הטלפון היחיד שכותב מזון ל-Nightscout.
