@@ -8,9 +8,9 @@ Hasta ahora, con **AMA** y **SMB**, el **ISF** se definía en el **perfil** y er
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+Las **automatizaciones** se deben usar siempre con cuidado. Esto es especialmente importante con **ISF Dinámico**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Cuando uses **ISF Dinámico**, desactiva cualquier cambio temporal de **perfil** que esté en una regla de **Automatización**, porque haría que **ISF Dinámico** fuera demasiado agresivo con los bolos de corrección y provocaría hipoglucemias. Este es precisamente el objetivo de **ISF Dinámico**, así que no hace falta pedir a **AAPS** con una automatización que administre más insulina cuando la **glucosa** está alta.
 
 ```
 
