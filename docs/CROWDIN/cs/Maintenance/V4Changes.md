@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Do verze **AAPS** 4.0.1 se seznam potravin načetl z Nightscoutu jen při **plné synchronizaci** a změna potraviny provedená v **AAPS** se do Nightscoutu neposlala.
 
-From **AAPS** 4.0.2:
+Od **AAPS** 4.0.2:
 
 - Potravina přidaná nebo změněná v Nightscoutu se dostane do **AAPS** bez **plné synchronizace**.
 - Hlavní telefon nahrává své změny potravin do Nightscoutu. Je to jediný telefon, který zapisuje potraviny do Nightscoutu.
