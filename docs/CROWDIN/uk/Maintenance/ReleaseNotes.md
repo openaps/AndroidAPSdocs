@@ -58,7 +58,7 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
 
 (version402)=
 
-## Version 4.0.2
+## Версія 4.0.2
 
 Дата випуску: XX-12-2026
 
@@ -90,15 +90,15 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Повний список змін: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Версія 4.0.1
 
-Release date: 30-11-2026
+Дата випуску: 30-11-2026
 
 4.0.1 — це переважно випуск з виправленнями для 4.0.0. Будь ласка, оновіться.
 
@@ -158,7 +158,7 @@ Release date: 30-11-2026
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Повний список змін: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
