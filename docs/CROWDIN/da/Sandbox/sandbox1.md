@@ -16,7 +16,7 @@ Her er der fare på vejen.
 
 Test af opsætning
 
-"The number 42 is, in The Hitchhiker's Guide to the Galaxy by Douglas Adams, the "Answer to the Ultimate Question of Life, the Universe, and Everything," calculated by an enormous supercomputer named Deep Thought over a period of 7.5 million years." - [Wikipedia](https://en.wikipedia.org/wiki/42_(number)).
+»Tallet 42 er i Douglas Adams' Håndbog for vakse galaksefarere ›svaret på det ultimative spørgsmål om livet, universet og alting‹, beregnet af en enorm supercomputer ved navn Deep Thought over en periode på 7,5 millioner år.« - [Wikipedia](https://en.wikipedia.org/wiki/42_(number)).
 
 Dette er en intern testfil (sandbox), som dokumentationsteamet bruger til at teste
 
@@ -54,7 +54,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 
 Etiket midt i [ingenting](#sandbox1-in-the-middle-of-nowhere) Dette er derimod etiketten til [](#sandbox1-this-is-another-test), og den skal vise sit navn
 
-Links with anchor:
+Links med anker:
 - [hvor lang tid tager det?](#preparing-how-long-will-it-take)
 - [NSClient-indstillinger under »Indstillinger«](#Preferences-nsclient).
 - [prognoselinjer på AAPS-skærmen OVERSIGT](#aaps-screens-prediction-lines) til overskrift på niveau 4
