@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# Ruokatietokanta
 
 **Ruoka**-tietokanta on henkilökohtainen luettelosi tallennetuista ruoista. Jokaiseen merkintään tallennetaan ruoan **hiilihydraatit** (ja halutessasi sen rasva, proteiini, energia ja luokka). Näin voit pitää usein syömäsi ruoat yhdessä paikassa ja aloittaa boluksen tallennetusta ruoasta niin, että sen hiilihydraatit on jo täytetty valmiiksi.
 
@@ -47,7 +47,7 @@ Kentät ovat:
 
 Tallenna napauttamalla **Tallenna** tai hylkää napauttamalla **Peruuta**. Kun muokkaat olemassa olevaa ruokaa, editorissa on myös **Poista**-painike.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` **AAPS** pyytää vahvistuksen ennen kuin se poistaa ruoan. Poistoa ei voi perua. (**AAPS** 4.0.1 ja vanhemmat poistavat ruoan heti ja näyttävät **Kumoa**-toiminnon.)
 
 ---
 
@@ -66,22 +66,22 @@ Ruoalle tallennettu **hiilihydraattimäärä** siirtyy suoraan boluslaskuriin �
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+Ruokaluettelo jaetaan **Nightscoutin** kautta **molempiin suuntiin**:
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **Nightscoutista:** Nightscoutissa lisätty tai muutettu ruoka tulee **AAPS**:ään itsestään. **Täyttä synkronointia** ei tarvita.
+- **Nightscoutiin:** pääpuhelin lähettää ruoat, jotka lisäät, muutat tai poistat **AAPS**:ssä. Se on ainoa puhelin, joka kirjoittaa ruokia Nightscoutiin.
+- **Pariksi yhdistetyssä AAPSClientissa:** client, jonka rooli on **Omainen** tai korkeampi, muuttaa ruokia pääpuhelimen kautta. Jos clientia ei ole yhdistetty pariksi, se ei saa yhteyttä pääpuhelimeen tai sillä on alempi rooli, sen ruokaluettelo on vain luku -tilassa ja näyttö kertoo syyn. Voit silti hakea luettelosta ja käyttää laskuri-painiketta.
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+Ruoka, jonka poistat Nightscoutissa, voi jäädä pääpuhelimeen. Poista se **AAPS**:ssä, niin se poistuu myös Nightscoutista.
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+Tähän tarvitaan Nightscout **15.0.9** tai uudempi, katso [Ruoka jaetaan Nightscoutin kautta](#v4changes-food-sync).
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+Ruokaluettelo tulee Nightscoutista vain toiminnolla **Täysi synkronointi**. Ruoat, jotka lisäät tai muutat **AAPS**:ssä, jäävät siihen puhelimeen. Jos haluat saman luettelon kaikkiin puhelimiisi, muokkaa sitä Nightscoutin ruokaeditorissa.
 ```
 
 ---
