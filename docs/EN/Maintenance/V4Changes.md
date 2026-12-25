@@ -141,7 +141,7 @@ On the main phone, turn on **Allow client control** (it is off by default). Pair
 (v4changes-nightscout-upload-only)=
 ## The main phone only uploads to Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
 Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
 
@@ -166,7 +166,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 (v4changes-food-sync)=
 ## Food is shared through Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
 Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
 
