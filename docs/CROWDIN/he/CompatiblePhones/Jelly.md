@@ -39,9 +39,9 @@
 
 ### Google Play Protect & App blocker
 
-Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+זכרו להשבית גם את 'Play Protect' של Google (בדרך כלל נמצא תחת הפרופיל שלכם ב-Google Play) וגם את 'app blocker' שנמצא תחת ההגדרות.
 
-These can features can interfere with the performance of both **AAPS** and **CGM** apks.
+תכונות אלה עלולות להפריע לפעולה של קובצי ה-APK של **AAPS** ושל ה-**CGM**.
 
 ### Remote Connection עבור Wear apk
 
