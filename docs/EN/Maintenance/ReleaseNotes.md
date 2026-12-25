@@ -71,6 +71,13 @@ Release date: XX-12-2026
 The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
 ```
 
+**New**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Changed**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 
 **Contributors**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
