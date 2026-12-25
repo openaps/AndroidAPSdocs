@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Сумісні телефони
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
