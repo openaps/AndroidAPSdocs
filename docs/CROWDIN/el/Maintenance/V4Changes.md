@@ -25,7 +25,7 @@
 
 - Ανοίξτε **[Διαμόρφωση](../SettingUpAaps/ConfigBuilder.md) → Επικοινωνία → NSClientV3**.
 - Εισάγετε τη **Διεύθυνση Nightscout** και ένα **διακριτικό πρόσβασης (access token)** (το NSClientV3 χρησιμοποιεί access token, *όχι* το παλιό API secret — δείτε [δημιουργία token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Ο ιστότοπος Nightscout σας πρέπει να υποστηρίζει το **API v3** (Nightscout 15 ή νεότερο). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Ο ιστότοπος Nightscout σας πρέπει να υποστηρίζει το **API v3** (Nightscout 15 ή νεότερο). Από το **AAPS** 4.0.2 πρέπει να είναι Nightscout **15.0.9** ή νεότερο, δείτε [Τα τρόφιμα μοιράζονται μέσω του Nightscout](#v4changes-food-sync).
 - Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Τα τρόφιμα μοιράζονται μέσω του Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Μέχρι το **AAPS** 4.0.1, η λίστα τροφίμων ερχόταν από το Nightscout μόνο με **Πλήρη συγχρονισμό**, και μια αλλαγή τροφίμου που γινόταν στο **AAPS** δεν πήγαινε στο Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Ένα τρόφιμο που προστίθεται ή αλλάζει στο Nightscout έρχεται στο **AAPS** χωρίς **Πλήρη συγχρονισμό**.
+- Το κύριο τηλέφωνο ανεβάζει τις δικές του αλλαγές τροφίμων στο Nightscout. Είναι το μόνο τηλέφωνο που γράφει τρόφιμα στο Nightscout.
+- Ένα συζευγμένο **AAPSClient** με τον ρόλο **Φροντιστής** ή υψηλότερο αλλάζει τα τρόφιμα μέσω του κύριου τηλεφώνου, όπως αλλάζει και τις άλλες εγγραφές. Όταν ο πελάτης δεν έχει σύζευξη, δεν μπορεί να φτάσει το κύριο τηλέφωνο ή έχει χαμηλότερο ρόλο, η λίστα τροφίμων του είναι μόνο για ανάγνωση.
+- Ένα τρόφιμο που διαγράφεται στο Nightscout (και όχι στο **AAPS**) μπορεί να μείνει στο κύριο τηλέφωνο. Να αφαιρείτε τα τρόφιμα στο **AAPS**.
+- Το **AAPS** χρειάζεται Nightscout **15.0.9** ή νεότερο. Με παλαιότερο Nightscout, μια αλλαγή από το **AAPS** μπορεί να αποτύχει για ένα τρόφιμο που δημιουργήθηκε στον επεξεργαστή τροφίμων του Nightscout, και ο επεξεργαστής τροφίμων δείχνει ακόμα τρόφιμα που αφαίρεσε το **AAPS**. Το **AAPS** εμφανίζει τότε την ειδοποίηση *«Το Nightscout … δεν υποστηρίζεται»*. Ο συγχρονισμός συνεχίζεται.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Ενημερώστε τον ιστότοπο Nightscout σας στην έκδοση 15.0.9 ή νεότερη πριν ενημερώσετε το **AAPS**, δείτε [ενημέρωση του ιστότοπού σας](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
