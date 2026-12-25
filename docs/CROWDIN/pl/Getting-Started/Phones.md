@@ -24,7 +24,7 @@ Ze względów bezpieczeństwa zdecydowanie zalecamy, aby zawsze używać aktualn
 
 ## Lista przetestowanych telefonów
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Pomóż nam: wypełnij [formularz Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) i dodaj swoją konfigurację!
+Prowadzimy listę [przetestowanych konfiguracji sprzętowych](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), którą możesz [przeglądać w wygodnym interfejsie](https://aaps-tested-hardware.ezebetes.com/). Pomóż nam: wypełnij [formularz Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) i dodaj swoją konfigurację!
 
 Ta lista zawiera opinie użytkowników o używaniu telefonu z **AAPS** razem z daną pompą i systemem CGM. Pomoże Ci sprawdzić, czy Twój telefon / pompa / CGM były już z powodzeniem używane przez innych użytkowników.
 
