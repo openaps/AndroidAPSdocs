@@ -37,11 +37,11 @@ Om storing van **AAPS** te voorkomen, moet je 'batterijgebruik' van de Jelly Sta
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect & App blocker
+### Google Play Protect & app-blocker
 
-Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+Vergeet niet om zowel ‘Play Protect’ van Google (meestal te vinden onder je profiel in Google Play) als de ‘app-blocker’ (te vinden onder instellingen) uit te schakelen.
 
-These can features can interfere with the performance of both **AAPS** and **CGM** apks.
+Deze functies kunnen de werking van zowel de **AAPS**- als de **CGM**-apk verstoren.
 
 ### Remote Connection voor de Wear-apk
 
