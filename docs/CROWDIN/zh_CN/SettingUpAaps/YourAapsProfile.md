@@ -329,7 +329,7 @@
 
 ### 从Nightscout编辑Profile
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+从 **AAPS** 4.0.2 起，**AAPS** 不接收在 Nightscout 配置文件编辑器中进行的**配置文件**更改（请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)）。请在 **AAPS** 中或在已配对的 **AAPSClient** 上编辑**配置文件**。
 
 (your-aaps-profile-compare-profiles)=
 ### 比较两个Profile
