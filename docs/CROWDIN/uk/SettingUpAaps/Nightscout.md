@@ -6,7 +6,7 @@
 
 Nightscout – це сервер звітів і моніторингу для **AAPS**: **AAPS** вивантажує туди ваші дані, а ви або ваші доглядачі переглядаєте їх на сайті Nightscout або в застосунках для стеження. Там зберігаються ваші медичні дані, профілі та записи терапії, тому варто подумати про захист вашого сайту Nightscout.
 
-В **AAPS** 4 віддалене керування не проходить через сайт Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Натомість віддалені команди надходять зі спареного **AAPSClient** — див. [Керування «основний телефон ↔ клієнт»](#client-master-control).
+В **AAPS** 4 віддалене керування не проходить через сайт Nightscout. Записи терапії або цілі, введені прямо в Nightscout, **не застосовуються** в **AAPS** (див. [Що основний телефон бере з Nightscout](#client-master-control-hardened-mode)). Натомість віддалені команди надходять зі спареного **AAPSClient** — див. [Керування «основний телефон ↔ клієнт»](#client-master-control).
 
 Будьте дуже обережні, якщо використовуєте Nightscout як джерело даних ГК для AAPS.
 
@@ -20,12 +20,12 @@ Nightscout – це сервер звітів і моніторингу для *
 
 ### Налаштування AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Починаючи з **AAPS** 4.0.2, немає налаштувань того, що **AAPS** надсилає в Nightscout або бере звідти:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** вивантажує всі свої дані в Nightscout, включно з ГК. Якщо Nightscout є вашим джерелом ГК, ГК не вивантажується повторно.
+* **AAPS** бере з Nightscout лише ГК (коли Nightscout є вашим джерелом ГК), список їжі та дані **повної синхронізації** (лише те, що записав основний телефон з **AAPS**). Зміни профілю, терапія і тимчасові цілі, введені в Nightscout, не використовуються.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Докладніше див. [Що основний телефон бере з Nightscout](#client-master-control-hardened-mode).
 
 ### Інші налаштування безпеки
 
@@ -35,7 +35,7 @@ See [What the master takes from Nightscout](#client-master-control-hardened-mode
 
 ## Ручне налаштування Nightscout
 
-Тут вважається, що у вас уже є сайт Nightscout. Якщо ні, відкрийте сторінку [Nightscout](http://nightscout.github.io/nightscout/new_user/) з повними інструкціями з налаштування. Нижче наведено налаштування, які вам також потрібно додати на ваш сайт Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Тут вважається, що у вас уже є сайт Nightscout. Якщо ні, відкрийте сторінку [Nightscout](http://nightscout.github.io/nightscout/new_user/) з повними інструкціями з налаштування. Нижче наведено налаштування, які вам також потрібно додати на ваш сайт Nightscout. Ваш сайт Nightscout має бути щонайменше версії 15.0.9 (для **AAPS** 4.0.2 і новіших), тому перевірте, що у вас [остання версія](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), інакше в застосунку AAPS з’явиться повідомлення про помилку.
 
 * [Змініть свої змінні](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
