@@ -64,7 +64,7 @@ Release date: XX-12-2026
 
 4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
 
-4.0.2 needs **Nightscout 15.0.9** or newer. Please update Nightscout first, see [Food is shared through Nightscout](#v4changes-food-sync).
+4.0.2 heeft **Nightscout 15.0.9** of nieuwer nodig. Werk eerst Nightscout bij, zie [Voeding wordt gedeeld via Nightscout](#v4changes-food-sync).
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
@@ -80,10 +80,10 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
   - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
   - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
   - A notification explains the change once after the update, on the main phone and on AAPSClient
-  - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
-- Food @MilosKozak:
-  - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
-  - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
+  - Nightscout 15.0.9 of nieuwer is nodig. Bij een oudere Nightscout toont AAPS een melding ([Voeding wordt gedeeld via Nightscout](#v4changes-food-sync))
+- Voeding @MilosKozak:
+  - Een voedingsmiddel dat in Nightscout wordt toegevoegd of gewijzigd, komt zonder volledige synchronisatie in AAPS (#5675)
+  - De mastertelefoon uploadt zijn wijzigingen in voedingsmiddelen naar Nightscout. Een gekoppelde AAPSClient met de rol Verzorger wijzigt voedingsmiddelen via de mastertelefoon ([Voeding wordt gedeeld via Nightscout](#v4changes-food-sync))
 - [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
 
 **Bijdragers**
