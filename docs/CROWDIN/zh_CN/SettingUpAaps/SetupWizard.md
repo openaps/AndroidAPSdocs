@@ -261,11 +261,11 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 从 **AAPS** 版本 4 开始，运行 **AAPSClient** 的客户端设备可以与这部手机（**主机**）**配对**，并通过 Nightscout 发送签名指令来控制它。这是远程控制 **AAPS** 的新推荐方式——完整说明和设置方法请参见 [主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
 
-您现在无需在此界面上进行任何配置；以后您可以随时在 **管理 → 已授权的客户端** 中配对客户端。 Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+您现在无需在此界面上进行任何配置；以后您可以随时在 **管理 → 已授权的客户端** 中配对客户端。在您于那里开启**允许客户端控制**之前，客户端控制处于关闭状态。然后，您可以用**二维码**（它也会在客户端上设置 Nightscout）或 **PIN 码**添加客户端，并为它分配一个**角色**。
 
 - “**已授权的客户端**”— 管理允许控制这部主机的已配对客户端设备。
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+该界面还会说明此手机如何使用 Nightscout：它只通过客户端控制接收来自其他手机的更改，不接收来自 Nightscout 网站或其他应用的更改，并且会把所有数据上传到 Nightscout。要在新手机上加载历史数据，请使用 NSClient 中的**完全同步**。请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)。
 
 ![客户端控制](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![血糖数据源](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". 在下面的例子中，选择的是 **BYODA**。有些来源在这一步无需配置，所以您通常可以直接进入下一个界面：
+选择一个来源后，它的卡片会展开，并显示“**打开插件**”，用于打开该来源自己的界面。有设置的来源（例如 **xDrip+** 或 **BYODA**）还会显示“**设置**”。在下面的例子中，选择的是 **BYODA**。有些来源在这一步无需配置，所以您通常可以直接进入下一个界面：
 
 ![血糖来源设置](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
