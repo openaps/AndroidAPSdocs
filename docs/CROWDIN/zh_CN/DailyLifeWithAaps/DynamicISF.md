@@ -121,19 +121,19 @@ TDD将使用以下值的组合：
 
 ### 动态 ISF 调整灵敏度
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+使用动态 ISF 时，无论此设置是开启还是关闭，**ISF** 始终根据 **TDD** 和当前血糖动态计算。
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+此设置（*“使用动态 ISF 时，调整灵敏度计算方式”*）只在基础率和目标方面代替 Autosens。它使用过去 24 小时的 **TDD** 与 7 天平均 **TDD** 的比率来提高或降低基础率，方式与 Autosens 相同。如果启用了根据灵敏度调整目标的选项，此比率也会调整目标。
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+此比率不会应用于 **ISF**，因为动态 ISF 公式已经使用了 **TDD**。再次应用会把同一灵敏度变化计算两次。
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+此设置关闭时，基础率和目标都不会根据灵敏度调整。动态 ISF 启用期间，Autosens 保持禁用。
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+如果过去 24 小时内没有输注胰岛素（例如泵关闭或一整天处于零临时基础率），24 小时 **TDD** 为 0。在这种情况下不会进行调整，闭环会继续运行。
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+碳水化合物比平时多的一天会提高 24 小时 **TDD**。此时该比率会把这种情况视为胰岛素抵抗并提高基础率，即使您的灵敏度实际上没有变化。
 ```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
