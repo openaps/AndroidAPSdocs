@@ -35,7 +35,7 @@ Telefón udržujte aktualizovaný, ako je opísané v časti [Bezpečnosť na pr
 
 ## Manuálne nastavenie Nightscoutu
 
-Predpokladáme, že stránku Nightscout už máte. Ak nie, úplný návod na nastavenie nájdete na stránke [Nightscout](http://nightscout.github.io/nightscout/new_user/). Nasledujúce pokyny sú nastavenia, ktoré budete musieť pridať aj na svoju stránku Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Predpokladáme, že stránku Nightscout už máte. Ak nie, úplný návod na nastavenie nájdete na stránke [Nightscout](http://nightscout.github.io/nightscout/new_user/). Nasledujúce pokyny sú nastavenia, ktoré budete musieť pridať aj na svoju stránku Nightscout. Vaša stránka Nightscout musí mať aspoň verziu 15.0.9 (pre **AAPS** 4.0.2 a novšie), preto skontrolujte, že používate [najnovšiu verziu](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), inak sa v aplikácii AAPS zobrazí chybové hlásenie.
 
 * [Upravte svoje premenné](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
