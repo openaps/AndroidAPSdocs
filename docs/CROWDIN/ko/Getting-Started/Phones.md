@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# 호환 휴대폰
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
