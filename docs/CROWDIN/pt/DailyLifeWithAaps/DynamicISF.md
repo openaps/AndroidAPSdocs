@@ -8,9 +8,9 @@ O **FSI Dinâmico** (também chamado **DynISF**) tem o mesmo objetivo, mas é ma
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+As **Automatizações** devem ser sempre usadas com cuidado. Isto é ainda mais importante com o **FSI Dinâmico**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Ao usar o **FSI Dinâmico**, desative qualquer regra de **Automatização** que altere temporariamente o **Perfil**, porque isso tornaria o **FSI Dinâmico** demasiado agressivo nos bólus de correção e causaria hipoglicemia. É exatamente para isto que serve o **FSI Dinâmico**, por isso não é preciso dizer ao **AAPS**, através da Automatização, para dar insulina adicional quando a **glicose** está alta.
 
 ```
 
