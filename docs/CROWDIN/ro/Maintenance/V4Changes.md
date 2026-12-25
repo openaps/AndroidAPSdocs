@@ -25,7 +25,7 @@ If you (or your **AAPSClient** follower) were still synchronizing with the old *
 
 - Open **[Configuration](../SettingUpAaps/ConfigBuilder.md) → Communication → NSClientV3**.
 - Enter your **Nightscout URL** and an **access token** (NSClientV3 uses an access token, *not* the old API secret — see [creating a token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Site-ul dumneavoastră Nightscout trebuie să accepte **API v3** (Nightscout 15 sau mai nou). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Site-ul dumneavoastră Nightscout trebuie să accepte **API v3** (Nightscout 15 sau mai nou). Începând cu **AAPS** 4.0.2, trebuie să fie Nightscout **15.0.9** sau mai nou, vedeți [Alimentele sunt partajate prin Nightscout](#v4changes-food-sync).
 - Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Alimentele sunt partajate prin Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Până la **AAPS** 4.0.1, lista de alimente venea din Nightscout doar cu **Sincronizare completă**, iar o modificare a alimentelor făcută în **AAPS** nu ajungea în Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Un aliment adăugat sau modificat în Nightscout ajunge în **AAPS** fără **Sincronizare completă**.
+- Telefonul principal încarcă în Nightscout modificările sale de alimente. Este singurul telefon care scrie alimente în Nightscout.
+- Un **AAPSClient** asociat, cu rolul **Îngrijitor** sau mai mare, modifică alimentele prin telefonul principal, la fel cum modifică celelalte înregistrări. Când clientul nu este asociat, nu poate contacta telefonul principal sau are un rol mai mic, lista sa de alimente este doar pentru citire.
+- Un aliment șters în Nightscout (nu în **AAPS**) poate rămâne pe telefonul principal. Eliminați alimentele în **AAPS**.
+- **AAPS** are nevoie de Nightscout **15.0.9** sau mai nou. Cu un Nightscout mai vechi, o modificare din **AAPS** poate eșua pentru un aliment creat în editorul de alimente Nightscout, iar editorul de alimente afișează în continuare alimentele pe care **AAPS** le-a eliminat. În acest caz, **AAPS** afișează avertismentul *„Nightscout … nu este acceptat”*. Sincronizarea continuă.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Actualizați site-ul Nightscout la versiunea 15.0.9 sau mai nouă înainte de a actualiza **AAPS**, vedeți [actualizarea site-ului](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
