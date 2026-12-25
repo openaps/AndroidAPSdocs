@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Iki **AAPS** 4.0.1 imtinai maisto sąrašas iš Nightscout buvo gaunamas tik per **pilną sinchronizaciją**, o **AAPS** atlikti maisto pakeitimai į Nightscout nepatekdavo.
 
-From **AAPS** 4.0.2:
+Nuo **AAPS** 4.0.2:
 
 - Maisto produktas, pridėtas arba pakeistas Nightscout, patenka į **AAPS** be **pilnos sinchronizacijos**.
 - Pagrindinis telefonas įkelia savo maisto pakeitimus į Nightscout. Tai vienintelis telefonas, kuris įrašo maistą į Nightscout.
