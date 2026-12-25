@@ -375,15 +375,15 @@ min_5m_carbimpact задає типовий вплив засвоєння вуг
 
 - Задайте свою *URL Nightscout* (наприклад, <https://yoursitename.yourplatform.dom>).
 - **Переконайтеся, що URL-адреса НЕ закінчується на /api/v1/.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). В **AAPSClient** замість цього можна відсканувати QR-код основного телефону. Так клієнт отримає власний токен. Клієнт, спарений за допомогою PIN, отримує власний токен від основного телефону після спарювання. Див. [Власний токен Nightscout клієнта](#client-master-control-own-token).
+- У Nightscout створіть *[токен адміністратора (Admin token)](https://nightscout.github.io/nightscout/security/#create-a-token)* (для API V3 потрібен [Nightscout 15](https://nightscout.github.io/update/update/), а для **AAPS** 4.0.2 — Nightscout 15.0.9 або новіший) і введіть його в **Токен доступу Nightscout** (не ваш API Secret!). В **AAPSClient** замість цього можна відсканувати QR-код основного телефону. Так клієнт отримає власний токен. Клієнт, спарений за допомогою PIN, отримує власний токен від основного телефону після спарювання. Див. [Власний токен Nightscout клієнта](#client-master-control-own-token).
 - Якщо ви застрягли на Завданні 1, ще раз перевірте, чи немає тут помилок.
 
 (Preferences-nsclient-synchronization)=
 ### Синхронізація
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Починаючи з **AAPS** 4.0.2, налаштувань синхронізації немає. **AAPS** вивантажує всі свої дані в Nightscout і бере звідти лише ГК (коли Nightscout є вашим джерелом ГК), список їжі та дані **повної синхронізації**. Див. [Що основний телефон бере з Nightscout](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Websocket тримає з’єднання з Nightscout відкритим, тому дані та команди надходять одразу. **AAPSClient** завжди його використовує. Основний телефон використовує його, лише поки ввімкнено **Дозволити керування з клієнтів** або Nightscout є його джерелом ГК; інакше він перевіряє Nightscout кожні 5 хвилин.
 
 ### Параметри сповіщень
 
@@ -392,14 +392,14 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - Параметри сповіщень дозволяють вибрати, які сповіщення Nightscout використовувати в застосунку. **AAPS** подаватиме сигнал, коли спрацьовує сповіщення Nightscout.
 - Щоб сповіщення звучали, потрібно задати значення сповіщень Urgent High, High, Low і Urgent Low у [змінних Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Вони працюють лише тоді, коли є підключення до Nightscout, і призначені для батьків/доглядачів.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- На основному телефоні вони працюють, лише поки ввімкнено **Дозволити керування з клієнтів** або Nightscout є джерелом ГК, бо лише тоді телефон тримає websocket відкритим.
 - Якщо джерело **CGM** є на вашому телефоні (наприклад, xDrip або BYODA), використовуйте його сповіщення замість сповіщень Nightscout.
 - Оголошення NS повторюють [оголошення](https://nightscout.github.io/nightscout/discover/#announcement) Nightscout у сповіщеннях **AAPS**.
 - Ви можете змінити поріг сповіщень про застарілі дані та термінових сповіщень про застарілі дані, коли з Nightscout певний час не надходять дані.
 
 ### Віддалене керування
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**Дозволити керування з клієнтів** дає змогу спареним телефонам з **AAPSClient** надсилати команди на цей телефон. За замовчуванням вимкнено, також у простому режимі. Той самий перемикач є вгорі екрана **Керувати → Авторизовані клієнти**, де керують спареними клієнтами. Поки його ввімкнено, телефон тримає websocket з Nightscout відкритим, що трохи більше витрачає батарею. На **AAPSClient** цей перемикач не показується. Дивіться окрему сторінку [Керування «основний телефон ↔ клієнт»](../RemoteFeatures/ClientMasterControl.md).
 
 ### Налаштування підключення
 
