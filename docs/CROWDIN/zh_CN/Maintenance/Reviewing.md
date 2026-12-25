@@ -173,7 +173,7 @@ HbA1c: 基于 CGM 测量平均值估算的糖化血红蛋白值。此为指示�
 
 ![护理记录](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+此标签页显示记录在 **AAPS** 中的所有备注和护理记录条目。
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Running mode
