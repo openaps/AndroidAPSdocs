@@ -35,7 +35,7 @@ Redovito ažurirajte telefon, kako je opisano u odjeljku [Sigurnost na prvom mje
 
 ## Ručno postavljanje Nightscouta
 
-Pretpostavlja se da već imate Nightscout stranicu. Ako nemate, posjetite stranicu [Nightscout](http://nightscout.github.io/nightscout/new_user/) za potpune upute o postavljanju. Upute u nastavku su postavke koje također morate dodati na svoju Nightscout stranicu. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Pretpostavlja se da već imate Nightscout stranicu. Ako nemate, posjetite stranicu [Nightscout](http://nightscout.github.io/nightscout/new_user/) za potpune upute o postavljanju. Upute u nastavku su postavke koje također morate dodati na svoju Nightscout stranicu. Vaša Nightscout stranica mora biti barem verzije 15.0.9 (za **AAPS** 4.0.2 i noviji), zato provjerite koristite li [najnoviju verziju](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), inače ćete dobiti poruku o pogrešci u aplikaciji AAPS.
 
 * [Uredite svoje varijable](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
