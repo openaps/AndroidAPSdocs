@@ -25,7 +25,7 @@
 
 - יש לפתוח את **[הגדרות תצורה](../SettingUpAaps/ConfigBuilder.md) ← תקשורת ← NSClientV3**.
 - יש להזין את **כתובת ה-URL של Nightscout** ואת **אסימון הגישה** (NSClientV3 משתמש באסימון גישה, *לא* ב-API secret הישן — ראו [יצירת אסימון](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- אתר ה-Nightscout שלכם חייב לתמוך ב-**API v3** (Nightscout 15 ומעלה). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- אתר ה-Nightscout שלכם חייב לתמוך ב-**API v3** (Nightscout 15 ומעלה). החל מ-**AAPS** 4.0.2 נדרש Nightscout **15.0.9** ומעלה, ראו [המזון משותף דרך Nightscout](#v4changes-food-sync).
 - Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## המזון משותף דרך Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+עד **AAPS** 4.0.1, רשימת המזון הגיעה מ-Nightscout רק עם **סנכרון מלא**, ושינוי מזון שנעשה ב-**AAPS** לא הגיע ל-Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- מזון שנוסף או השתנה ב-Nightscout מגיע ל-**AAPS** בלי **סנכרון מלא**.
+- הטלפון הראשי מעלה את שינויי המזון שלו ל-Nightscout. זהו הטלפון היחיד שכותב מזון ל-Nightscout.
+- **AAPSClient** מצומד עם התפקיד **טיפול** או תפקיד גבוה יותר משנה מזון דרך הטלפון הראשי, כמו שהוא משנה את שאר הרשומות. כאשר מכשיר הלקוח לא מצומד, לא יכול להגיע לטלפון הראשי או שיש לו תפקיד נמוך יותר, רשימת המזון שלו היא לקריאה בלבד.
+- מזון שנמחק ב-Nightscout (ולא ב-**AAPS**) עלול להישאר בטלפון הראשי. יש למחוק מזון ב-**AAPS**.
+- **AAPS** דורש Nightscout **15.0.9** ומעלה. עם Nightscout ישן יותר, שינוי מ-**AAPS** עלול להיכשל עבור מזון שנוצר בעורך המזון של Nightscout, ועורך המזון עדיין מציג מזון ש-**AAPS** מחק. במקרה כזה **AAPS** מציג את ההודעה *"Nightscout … לא נתמך"*. הסנכרון ממשיך.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+יש לעדכן את אתר ה-Nightscout שלכם לגרסה 15.0.9 ומעלה לפני עדכון **AAPS**, ראו [עדכון האתר שלכם](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
