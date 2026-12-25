@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 **AAPS** 4.0.1'e kadar (4.0.1 dahil) yiyecek listesi Nightscout'tan yalnızca **Tam senkronizasyon** ile geliyordu ve **AAPS**'te yapılan bir yiyecek değişikliği Nightscout'a gitmiyordu.
 
-From **AAPS** 4.0.2:
+**AAPS** 4.0.2'den itibaren:
 
 - Nightscout'ta eklenen veya değiştirilen bir yiyecek, **Tam senkronizasyon** olmadan **AAPS**'e gelir.
 - Ana telefon, yiyecek değişikliklerini Nightscout'a yükler. Nightscout'a yiyecek yazan tek telefon odur.
