@@ -375,15 +375,15 @@ Quando usa o NSClientV3, todos os programas de envio (uploaders) têm de usar a 
 
 - Defina o seu *URL do Nightscout* (p. ex. <https://yoursitename.yourplatform.dom>).
 - **Confirme que o URL NÃO tem /api/v1/ no fim.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). No **AAPSClient**, pode em vez disso ler o código QR do telefone principal, o que configura um token próprio do cliente. Um cliente emparelhado com o PIN recebe o seu próprio token do telefone principal depois do emparelhamento. Veja [O token próprio do cliente no Nightscout](#client-master-control-own-token).
+- No Nightscout, crie um *[token Admin](https://nightscout.github.io/nightscout/security/#create-a-token)* (precisa do [Nightscout 15](https://nightscout.github.io/update/update/) para usar a API V3, e o **AAPS** 4.0.2 precisa do Nightscout 15.0.9 ou mais recente) e introduza-o em **Token de acesso do Nightscout** (não o seu API Secret!). No **AAPSClient**, pode em vez disso ler o código QR do telefone principal, o que configura um token próprio do cliente. Um cliente emparelhado com o PIN recebe o seu próprio token do telefone principal depois do emparelhamento. Veja [O token próprio do cliente no Nightscout](#client-master-control-own-token).
 - Se estiver bloqueado no Objetivo 1, verifique bem se há erros de escrita aqui.
 
 (Preferences-nsclient-synchronization)=
 ### Sincronização
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+A partir do **AAPS** 4.0.2, não há definições de sincronização. O **AAPS** envia todos os seus dados para o Nightscout e só recebe de lá a glicose (quando o Nightscout é a sua fonte da glicose), a lista de alimentos e os dados de uma **Sincronização completa**. Veja [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Um websocket mantém aberta a ligação ao Nightscout, por isso os dados e os comandos chegam de imediato. O **AAPSClient** usa sempre um. O telefone principal só usa um enquanto **Permitir controlo pelos clientes** está ligado ou o Nightscout é a sua fonte da glicose; caso contrário, consulta o Nightscout a cada 5 minutos.
 
 ### Opções de alarme
 
@@ -392,14 +392,14 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - As Opções de alarme permitem escolher que alarmes do Nightscout quer usar através da app. O **AAPS** dá um alarme quando um alarme do Nightscout dispara.
 - Para os alarmes tocarem, tem de definir os valores dos alarmes Urgent High, High, Low e Urgent Low nas suas [variáveis do Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Só funcionam enquanto tiver ligação ao Nightscout e destinam-se aos pais/cuidadores.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- No telefone principal, só funcionam enquanto **Permitir controlo pelos clientes** está ligado ou o Nightscout é a fonte da glicose, porque só então o telefone mantém um websocket aberto.
 - Se tiver a fonte do **CGM** no seu telefone (p. ex. xDrip ou BYODA), use os alarmes dessa app em vez dos alarmes do Nightscout.
 - Os Anúncios NS repetem os [anúncios](https://nightscout.github.io/nightscout/discover/#announcement) do Nightscout nas notificações do **AAPS**.
 - Pode alterar o limiar dos alarmes de dados desatualizados e de dados desatualizados urgentes, que tocam quando não são recebidos dados do Nightscout durante um certo tempo.
 
 ### Controlo remoto
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**Permitir controlo pelos clientes** deixa os telefones **AAPSClient** emparelhados enviar comandos para este telefone. Está desligado por predefinição, também no Modo simples. O mesmo interruptor está no topo de **Gerir → Clientes autorizados**, onde se gerem os clientes emparelhados. Enquanto está ligado, o telefone mantém um websocket aberto para o Nightscout, o que gasta um pouco mais de bateria. O interruptor não aparece no **AAPSClient**. Veja a página dedicada [Controlo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md).
 
 ### Definições de ligação
 
