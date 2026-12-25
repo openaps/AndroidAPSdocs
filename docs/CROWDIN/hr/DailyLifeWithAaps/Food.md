@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# Baza podataka o hrani
 
 Baza podataka **Hrana** vaš je osobni popis spremljenih namirnica. Svaki unos sprema **ugljikohidrate** namirnice (i po želji masti, proteine, energiju i kategoriju). Tako namirnice koje često jedete možete držati na jednom mjestu i pokrenuti bolus iz spremljene namirnice s već upisanim ugljikohidratima.
 
@@ -47,7 +47,7 @@ Polja su:
 
 Dodirnite **Spremi** za spremanje ili **Otkaži** za odbacivanje. Kod uređivanja postojeće namirnice uređivač ima i gumb **Izbriši**.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` **AAPS** traži potvrdu prije nego što izbriše namirnicu. Brisanje ne možete poništiti. (**AAPS** 4.0.1 i starije verzije odmah brišu namirnicu i prikazuju radnju **Poništi**.)
 
 ---
 
@@ -66,22 +66,22 @@ Spremljeni broj **ugljikohidrata** namirnice prenosi se izravno u kalkulator —
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+Popis hrane dijeli se putem **Nightscouta** u **oba smjera**:
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **Iz Nightscouta:** hrana koja je dodana ili promijenjena u Nightscoutu sama dolazi u **AAPS**. **Potpuna sinkronizacija** nije potrebna.
+- **U Nightscout:** glavni telefon prenosi hranu koju dodate, promijenite ili izbrišete u **AAPS-u**. To je jedini telefon koji zapisuje hranu u Nightscout.
+- **Na uparenom AAPSClientu:** klijent s ulogom **Njegovatelj** ili višom mijenja hranu putem glavnog telefona. Ako klijent nije uparen, ne može doći do glavnog telefona ili ima nižu ulogu, njegov je popis hrane samo za čitanje, a zaslon prikazuje razlog. I dalje možete pretraživati popis i koristiti gumb kalkulatora.
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+Hrana koju izbrišete u Nightscoutu može ostati na glavnom telefonu. Izbrišite je u **AAPS-u**, pa će se ukloniti i iz Nightscouta.
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+Za to je potreban Nightscout **15.0.9** ili noviji, pogledajte [Hrana se dijeli putem Nightscouta](#v4changes-food-sync).
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+Popis hrane dolazi iz Nightscouta samo uz **potpunu sinkronizaciju**. Hrana koju dodate ili promijenite u **AAPS-u** ostaje na tom telefonu. Ako želite dijeliti jedan popis između svojih telefona, uređujte ga u Nightscoutovu uređivaču hrane.
 ```
 
 ---
