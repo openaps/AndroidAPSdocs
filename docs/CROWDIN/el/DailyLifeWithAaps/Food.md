@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# Βάση δεδομένων τροφίμων
 
 Η βάση **Τρόφιμα** είναι η προσωπική σας λίστα με αποθηκευμένα τρόφιμα. Κάθε εγγραφή αποθηκεύει τους **υδατάνθρακες** ενός τροφίμου (και, αν θέλετε, τα λιπαρά, την πρωτεΐνη, την ενέργεια και μια κατηγορία). Έτσι κρατάτε σε ένα σημείο ό,τι τρώτε συχνά και μπορείτε να ξεκινήσετε ένα bolus από ένα αποθηκευμένο τρόφιμο με τους υδατάνθρακες ήδη συμπληρωμένους.
 
@@ -47,7 +47,7 @@
 
 Πατήστε **Αποθήκευση** για να το αποθηκεύσετε ή **Ακύρωση** για να το απορρίψετε. Όταν επεξεργάζεστε ένα υπάρχον τρόφιμο, ο επεξεργαστής έχει επίσης κουμπί **Διαγραφή**.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` Το **AAPS** σας ζητά επιβεβαίωση πριν διαγράψει ένα τρόφιμο. Δεν μπορείτε να το αναιρέσετε. (Το **AAPS** 4.0.1 και οι παλαιότερες εκδόσεις διαγράφουν το τρόφιμο αμέσως και εμφανίζουν την ενέργεια **Αναίρεση**.)
 
 ---
 
@@ -66,22 +66,22 @@
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+Η λίστα τροφίμων μοιράζεται μέσω του **Nightscout** και προς **τις δύο κατευθύνσεις**:
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **Από το Nightscout:** ένα τρόφιμο που προστίθεται ή αλλάζει στο Nightscout έρχεται στο **AAPS** αυτόματα. Δεν χρειάζεστε **Πλήρη συγχρονισμό**.
+- **Προς το Nightscout:** το κύριο τηλέφωνο ανεβάζει τα τρόφιμα που προσθέτετε, αλλάζετε ή διαγράφετε στο **AAPS**. Είναι το μόνο τηλέφωνο που γράφει τρόφιμα στο Nightscout.
+- **Σε ένα συζευγμένο AAPSClient:** ένας πελάτης με τον ρόλο **Φροντιστής** ή υψηλότερο αλλάζει τα τρόφιμα μέσω του κύριου τηλεφώνου. Αν ο πελάτης δεν έχει σύζευξη, δεν μπορεί να φτάσει το κύριο τηλέφωνο ή έχει χαμηλότερο ρόλο, η λίστα τροφίμων του είναι μόνο για ανάγνωση και η οθόνη δείχνει τον λόγο. Μπορείτε και πάλι να κάνετε αναζήτηση στη λίστα και να χρησιμοποιείτε το κουμπί υπολογιστή.
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+Ένα τρόφιμο που διαγράφετε στο Nightscout μπορεί να μείνει στο κύριο τηλέφωνο. Διαγράψτε το στο **AAPS** και τότε αφαιρείται και από το Nightscout.
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+Για αυτό χρειάζεται Nightscout **15.0.9** ή νεότερο, δείτε [Τα τρόφιμα μοιράζονται μέσω του Nightscout](#v4changes-food-sync).
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+Η λίστα τροφίμων έρχεται από το Nightscout μόνο με **Πλήρη συγχρονισμό**. Τα τρόφιμα που προσθέτετε ή αλλάζετε στο **AAPS** μένουν σε εκείνο το τηλέφωνο. Για να μοιράζεστε μία λίστα ανάμεσα στα τηλέφωνά σας, επεξεργαστείτε την στον επεξεργαστή τροφίμων του Nightscout.
 ```
 
 ---
