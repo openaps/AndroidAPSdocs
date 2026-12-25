@@ -25,7 +25,7 @@ Si vosaltres (o el vostre seguidor amb **AAPSClient**) encara sincronitzàveu am
 
 - Obriu **[Configurador](../SettingUpAaps/ConfigBuilder.md) → Comunicació → NSClientV3**.
 - Introduïu la vostra **URL de Nightscout** i un **token d'accés** (NSClientV3 fa servir un token d'accés, *no* l'antic API secret; vegeu [com crear un token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- El vostre lloc de Nightscout ha de ser compatible amb l'**API v3** (Nightscout 15 o posterior). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- El vostre lloc de Nightscout ha de ser compatible amb l'**API v3** (Nightscout 15 o posterior). A partir d'**AAPS** 4.0.2 cal Nightscout **15.0.9** o posterior, vegeu [Els aliments es comparteixen a través de Nightscout](#v4changes-food-sync).
 - Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -141,7 +141,7 @@ On the main phone, turn on **Allow client control** (it is off by default). Pair
 (v4changes-nightscout-upload-only)=
 ## The main phone only uploads to Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
 Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
 
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Els aliments es comparteixen a través de Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Fins a **AAPS** 4.0.1, la llista d'aliments només arribava de Nightscout amb una **Sincronització completa**, i un canvi d'aliment fet a **AAPS** no anava a Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Un aliment que s'afegeix o es canvia a Nightscout arriba a **AAPS** sense una **Sincronització completa**.
+- El telèfon principal envia els seus canvis d'aliments a Nightscout. És l'únic telèfon que escriu aliments a Nightscout.
+- Un **AAPSClient** emparellat amb el rol **Cuidador** o superior canvia els aliments a través del telèfon principal, tal com canvia els altres registres. Quan el client no està emparellat, no pot contactar amb el telèfon principal o té un rol inferior, la seva llista d'aliments és només de lectura.
+- Un aliment que s'elimina a Nightscout (no a **AAPS**) pot quedar al telèfon principal. Elimineu els aliments a **AAPS**.
+- **AAPS** necessita Nightscout **15.0.9** o posterior. Amb un Nightscout més antic, un canvi des d'**AAPS** pot fallar per a un aliment creat a l'editor d'aliments de Nightscout, i l'editor d'aliments encara mostra els aliments que **AAPS** ha eliminat. Llavors **AAPS** mostra l'avís *«Nightscout … no és compatible»*. La sincronització continua.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Actualitzeu el vostre lloc Nightscout a la versió 15.0.9 o posterior abans d'actualitzar **AAPS**, vegeu [actualitzar el vostre lloc](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
