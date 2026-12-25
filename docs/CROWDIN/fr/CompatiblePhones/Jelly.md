@@ -37,11 +37,11 @@ Pour éviter les interférences avec **AAPS**, l'option « Utilisation de la ba
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect & App blocker
+### Google Play Protect et App blocker
 
-Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+N'oubliez pas de désactiver à la fois « Play Protect » de Google (qui se trouve en général sous votre profil dans Google Play) et « app blocker », qui se trouve dans les paramètres.
 
-These can features can interfere with the performance of both **AAPS** and **CGM** apks.
+Ces fonctions peuvent gêner le bon fonctionnement des APK **AAPS** et **MGC**.
 
 ### Connexion à distance pour l'apk Wear
 
