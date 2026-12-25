@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Kompatible Smartphones
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
