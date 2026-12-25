@@ -25,7 +25,7 @@ Se tu (o il tuo follower **AAPSClient**) sincronizzavate ancora con il vecchio p
 
 - Apri **[Configurazione](../SettingUpAaps/ConfigBuilder.md) → Comunicazione → NSClientV3**.
 - Inserisci il tuo **URL di Nightscout** e un **token di accesso** (NSClientV3 usa un token di accesso, *non* il vecchio API secret: vedi [come creare un token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Il tuo sito Nightscout deve supportare l'**API v3** (Nightscout 15 o successivo). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Il tuo sito Nightscout deve supportare l'**API v3** (Nightscout 15 o successivo). Da **AAPS** 4.0.2 serve Nightscout **15.0.9** o successivo, vedi [I cibi sono condivisi tramite Nightscout](#v4changes-food-sync).
 - I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## I cibi sono condivisi tramite Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Fino ad **AAPS** 4.0.1 l'elenco dei cibi arrivava da Nightscout solo con una **Sincronizzazione completa**, e una modifica ai cibi fatta in **AAPS** non arrivava a Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Un cibo aggiunto o modificato in Nightscout arriva ad **AAPS** senza una **Sincronizzazione completa**.
+- Il telefono principale carica su Nightscout le sue modifiche ai cibi. È l'unico telefono che scrive i cibi in Nightscout.
+- Un **AAPSClient** associato con il ruolo **Caregiver** o superiore modifica i cibi tramite il telefono principale, come fa per gli altri record. Se il client non è associato, non riesce a raggiungere il telefono principale o ha un ruolo inferiore, il suo elenco dei cibi è in sola lettura.
+- Un cibo eliminato in Nightscout (non in **AAPS**) può restare sul telefono principale. Rimuovi i cibi in **AAPS**.
+- **AAPS** richiede Nightscout **15.0.9** o successivo. Con un Nightscout più vecchio, una modifica fatta in **AAPS** può fallire se il cibo è stato creato nell'editor dei cibi di Nightscout. Inoltre l'editor dei cibi mostra ancora i cibi che **AAPS** ha rimosso. In questo caso **AAPS** mostra l'avviso *"Nightscout … non è supportato"*. La sincronizzazione continua.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Aggiorna il tuo sito Nightscout alla versione 15.0.9 o successiva prima di aggiornare **AAPS**, vedi [come aggiornare il tuo sito](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
