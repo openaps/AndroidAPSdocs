@@ -25,7 +25,7 @@
 
 - Откройте **[Конфигурация](../SettingUpAaps/ConfigBuilder.md) → Связь → NSClientV3**.
 - Введите **URL Nightscout** и **токен доступа** (NSClientV3 использует токен доступа, *а не* старый API secret — см. [создание токена](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Ваш сайт Nightscout должен поддерживать **API v3** (Nightscout 15 или новее). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Ваш сайт Nightscout должен поддерживать **API v3** (Nightscout 15 или новее). Начиная с **AAPS** 4.0.2 нужен Nightscout **15.0.9** или новее, см. [Продукты синхронизируются через Nightscout](#v4changes-food-sync).
 - Websockets **обязательны** для удаленного управления из **AAPSClient**, на обоих телефонах. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -141,7 +141,7 @@ On the main phone, turn on **Allow client control** (it is off by default). Pair
 (v4changes-nightscout-upload-only)=
 ## The main phone only uploads to Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
 Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
 
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Продукты синхронизируются через Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+До версии **AAPS** 4.0.1 включительно список продуктов приходил из Nightscout только при **полной синхронизации**, а изменения продуктов, сделанные в **AAPS**, не попадали в Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Продукт, добавленный или измененный в Nightscout, попадает в **AAPS** без **полной синхронизации**.
+- Основной телефон загружает свои изменения продуктов в Nightscout. Это единственный телефон, который записывает продукты в Nightscout.
+- Сопряженный **AAPSClient** с ролью **Опекун** или выше изменяет продукты через основной телефон, как и другие записи. Если клиент не сопряжен, не может связаться с основным телефоном или имеет более низкую роль, его список продуктов доступен только для чтения.
+- Продукт, удаленный в Nightscout (а не в **AAPS**), может остаться на основном телефоне. Удаляйте продукты в **AAPS**.
+- Для **AAPS** нужен Nightscout **15.0.9** или новее. При более старой версии Nightscout изменение из **AAPS** может не сохраниться для продукта, созданного в редакторе продуктов Nightscout, а редактор продуктов по-прежнему показывает продукты, которые удалил **AAPS**. Тогда **AAPS** показывает уведомление *«Nightscout … не поддерживается»*. Синхронизация продолжается.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Обновите свой сайт Nightscout до версии 15.0.9 или новее, прежде чем обновлять **AAPS**, см. [обновление вашего сайта](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
