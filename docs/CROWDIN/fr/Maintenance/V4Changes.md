@@ -25,7 +25,7 @@ Si vous (ou votre suiveur **AAPSClient**) synchronisiez encore avec l'ancien plu
 
 - Ouvrez **[Configuration](../SettingUpAaps/ConfigBuilder.md) → Communication → NSClientV3**.
 - Saisissez votre **URL Nightscout** et un **jeton d'accès** (NSClientV3 utilise un jeton d'accès, *pas* l'ancien API secret ; voir [créer un jeton](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Votre site Nightscout doit prendre en charge l'**API v3** (Nightscout 15 ou plus récent). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Votre site Nightscout doit prendre en charge l'**API v3** (Nightscout 15 ou plus récent). À partir d'**AAPS** 4.0.2, il faut Nightscout **15.0.9** ou plus récent, voir [Les aliments sont partagés via Nightscout](#v4changes-food-sync).
 - Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Les aliments sont partagés via Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Jusqu'à **AAPS** 4.0.1, la liste des aliments venait de Nightscout uniquement avec une **Synchronisation complète**, et une modification d'aliment faite dans **AAPS** n'allait pas vers Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Un aliment ajouté ou modifié dans Nightscout arrive dans **AAPS** sans **Synchronisation complète**.
+- Le téléphone principal envoie ses modifications d'aliments vers Nightscout. C'est le seul téléphone qui écrit les aliments dans Nightscout.
+- Un **AAPSClient** appairé avec le rôle **Aidant** ou supérieur modifie les aliments par le téléphone principal, comme il modifie les autres enregistrements. Quand le client n'est pas appairé, ne peut pas joindre le téléphone principal ou a un rôle inférieur, sa liste d'aliments est en lecture seule.
+- Un aliment supprimé dans Nightscout (et non dans **AAPS**) peut rester sur le téléphone principal. Supprimez les aliments dans **AAPS**.
+- **AAPS** a besoin de Nightscout **15.0.9** ou plus récent. Avec un Nightscout plus ancien, une modification depuis **AAPS** peut échouer pour un aliment créé dans l'éditeur d'aliments de Nightscout, et l'éditeur d'aliments affiche encore les aliments supprimés par **AAPS**. **AAPS** affiche alors l'avis *« Nightscout … n'est pas pris en charge »*. La synchronisation continue.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Mettez à jour votre site Nightscout vers la version 15.0.9 ou plus récente avant de mettre à jour **AAPS**, voir [mettre à jour votre site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
