@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Tot en met **AAPS** 4.0.1 kwam de lijst met voedingsmiddelen alleen met een **volledige synchronisatie** uit Nightscout, en een wijziging van een voedingsmiddel in **AAPS** ging niet naar Nightscout.
 
-From **AAPS** 4.0.2:
+Vanaf **AAPS** 4.0.2:
 
 - Een voedingsmiddel dat in Nightscout wordt toegevoegd of gewijzigd, komt zonder **volledige synchronisatie** in **AAPS**.
 - De mastertelefoon uploadt zijn wijzigingen in voedingsmiddelen naar Nightscout. Het is de enige telefoon die voedingsmiddelen naar Nightscout schrijft.
