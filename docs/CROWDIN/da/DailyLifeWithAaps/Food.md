@@ -1,5 +1,5 @@
-(food)=
-# Mad (din maddatabase)
+(food)= (food-your-food-database)=
+# Food database
 
 Databasen **Mad** er din personlige liste over gemte madvarer. Hver post gemmer en madvares **kulhydrater** (og, hvis du vil, dens fedt, protein, energi og en kategori). Så kan du have det, du ofte spiser, samlet ét sted og starte en bolus fra en gemt madvare, hvor kulhydraterne allerede er udfyldt.
 
@@ -47,10 +47,7 @@ Felterne er:
 
 Tryk på **Gem** for at gemme, eller på **Annuller** for at kassere. Når du redigerer en eksisterende madvare, har editoren også en knap **Slet**.
 
-```{admonition} Deleting is undoable
-:class: note
-Når du sletter en madvare, vises beskeden **»Mad slettet«** med handlingen **Fortryd**, så det er nemt at fortryde en sletning ved en fejl.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
 
 ---
 
@@ -67,16 +64,24 @@ Madvarens gemte tal for **kulhydrater** sendes direkte til beregneren — **AAPS
 
 ## Hvor madvarerne kommer fra (synkronisering med Nightscout)
 
-Maddatabasen deles via **Nightscout**, men **kun i én retning**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Download:** **AAPS** **læser** madvarer fra din Nightscout-sides **maddatabase** og holder den lokale liste synkroniseret med den. Det sker som en del af NSClient-synkroniseringen, så en parret **klient/følger** får også de samme madvarer.
-- **Upload:** **AAPS** sender **ikke** madvarer **til** Nightscout — NSClient understøtter ikke upload af madposter. Madvarer, som du opretter eller redigerer **i AAPS**, bliver derfor **på den enhed** og bliver ikke overført til Nightscout eller til dine andre enheder.
+The food list is shared through **Nightscout**, in **both directions**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
+- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
+- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Fordi mad **kun downloades**, er måden at dele én madliste mellem din telefon, din følger/[klient](../RemoteFeatures/ClientMasterControl.md) og resten af din opsætning at vedligeholde den i **Nightscout** (dens indbyggede madeditor). **AAPS** henter så disse poster ned. En madvare, der kun er tilføjet i **AAPS**, er lokal på den enhed — og bliver der: en download matcher Nightscout-poster efter deres Nightscout-ID, så den tilføjer og opdaterer dem, men overskriver eller fjerner aldrig en madvare, du har oprettet lokalt (en madvare bliver kun fjernet, når dens kopi i Nightscout bliver slettet i Nightscout).
+A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+```
 
-Bemærk, at maddatabasen heller **ikke** er en del af den signerede styringskanal mellem hovedenhed ↔ klient — den sendes kun som Nightscout-data.
+This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
 ```
 
 ---
@@ -93,7 +98,7 @@ Maddatabasen er en funktion på **telefonen** — der er ingen madbrowser, intet
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->
