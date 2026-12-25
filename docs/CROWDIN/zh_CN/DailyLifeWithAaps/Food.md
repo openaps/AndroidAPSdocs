@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# 食物数据库
 
 **食物**数据库是您个人保存的食物列表。每个条目保存一种食物的**碳水化合物**（以及可选的脂肪、蛋白质、能量和类别），这样您可以把经常吃的食物放在一个地方，并从已保存的食物开始输注大剂量，碳水化合物已经填好。
 
@@ -47,7 +47,7 @@
 
 点击**保存**进行保存，或点击**取消**放弃。编辑已有的食物时，编辑器中还有一个**删除**按钮。
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` **AAPS** 在删除食物之前会请您确认。删除后无法撤销。 （**AAPS** 4.0.1 及更早版本会立即删除食物，并显示 **撤销** 操作。）
 
 ---
 
@@ -66,22 +66,22 @@
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+食物列表通过 **Nightscout** **双向**共享：
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **从 Nightscout：** 在 Nightscout 中添加或更改的食物会自动传到 **AAPS**。您不需要**完全同步**。
+- **到 Nightscout：** 主手机会上传您在 **AAPS** 中添加、更改或删除的食物。它是唯一向 Nightscout 写入食物的手机。
+- **在已配对的 AAPSClient 上：** 角色为**照护者**或更高的客户端通过主手机更改食物。如果客户端未配对、无法连接到主手机或角色较低，其食物列表为只读，屏幕会显示原因。您仍然可以搜索列表并使用计算器按钮。
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+您在 Nightscout 中删除的食物可能会留在主手机上。请在 **AAPS** 中删除它，这样它也会从 Nightscout 中移除。
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+这需要 Nightscout **15.0.9** 或更高版本，请参阅[食物通过 Nightscout 共享](#v4changes-food-sync)。
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+食物列表只能通过**完全同步**从 Nightscout 获取。您在 **AAPS** 中添加或更改的食物只保留在该手机上。要在您的多部手机之间共享同一个列表，请在 Nightscout 食物编辑器中编辑它。
 ```
 
 ---
