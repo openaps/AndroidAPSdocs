@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Bis **AAPS** 4.0.1 kam die Liste der Lebensmittel nur mit einer **vollständigen Synchronisierung** aus Nightscout, und eine Änderung an Lebensmitteln in **AAPS** ging nicht zu Nightscout.
 
-From **AAPS** 4.0.2:
+Ab **AAPS** 4.0.2:
 
 - Ein Lebensmittel, das in Nightscout hinzugefügt oder geändert wird, kommt ohne **vollständige Synchronisierung** zu **AAPS**.
 - Das Haupt-Smartphone lädt seine Änderungen an Lebensmitteln zu Nightscout hoch. Es ist das einzige Smartphone, das Lebensmittel in Nightscout schreibt.
