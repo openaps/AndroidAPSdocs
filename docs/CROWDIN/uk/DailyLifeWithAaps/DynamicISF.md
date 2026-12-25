@@ -8,9 +8,9 @@
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+**Автоматизацію** завжди потрібно використовувати обережно. Особливо це стосується **Dynamic ISF**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Якщо ви використовуєте **Dynamic ISF**, вимкніть усі правила **автоматизації**, які тимчасово змінюють **профіль**, бо через них **Dynamic ISF** стане надто агресивним під час болюсів на корекцію, і це призведе до гіпоглікемії. Саме це і є завданням **Dynamic ISF**, тому не потрібно через автоматизацію вказувати **AAPS** давати додатковий інсулін у разі високої **ГК**.
 
 ```
 
