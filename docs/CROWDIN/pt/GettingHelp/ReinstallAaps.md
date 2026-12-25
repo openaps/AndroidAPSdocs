@@ -140,7 +140,7 @@ Toque no botão **Sincronização completa** na parte de baixo do ecrã e em **O
 
 O **AAPS** carrega os seus dados do Nightscout. O registo mostra **Full sync finished** quando terminar.
 
-Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+A sincronização completa só recebe os dados que um telefone principal com o **AAPS** escreveu no Nightscout. Se o registo mostrar «*No records of an AAPS master found, only food is taken*» (não foram encontrados registos de um telefone principal, só são recebidos os alimentos), veja [A sincronização completa não carrega nada, ou só carrega os alimentos](#troubleshooting-nsclient-full-sync-nothing).
 
 ![Registo do NSClientV3 com Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
