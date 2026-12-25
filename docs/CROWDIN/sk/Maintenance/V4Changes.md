@@ -25,7 +25,7 @@ Ak ste vy (alebo váš sledujúci v **AAPSClient**) ešte synchronizovali so sta
 
 - Otvorte **[Konfigurácia](../SettingUpAaps/ConfigBuilder.md) → Komunikácia → NSClientV3**.
 - Zadajte **Adresu Nightscoutu** a **prístupový token** (NSClientV3 používa prístupový token, *nie* starý API secret – pozrite [vytvorenie tokenu](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Vaša stránka Nightscout musí podporovať **API v3** (Nightscout 15 alebo novší). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Vaša stránka Nightscout musí podporovať **API v3** (Nightscout 15 alebo novší). Od **AAPS** 4.0.2 to musí byť Nightscout **15.0.9** alebo novší, pozrite [Jedlá sa zdieľajú cez Nightscout](#v4changes-food-sync).
 - Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Jedlá sa zdieľajú cez Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Do verzie **AAPS** 4.0.1 sa zoznam jedál načítal z Nightscoutu iba pri **úplnej synchronizácii** a zmena jedla urobená v **AAPS** sa do Nightscoutu neposlala.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Jedlo pridané alebo zmenené v Nightscoute sa dostane do **AAPS** bez **úplnej synchronizácie**.
+- Hlavný telefón nahráva svoje zmeny jedál do Nightscoutu. Je to jediný telefón, ktorý zapisuje jedlá do Nightscoutu.
+- Spárovaný **AAPSClient** s rolou **Opatrovateľ** alebo vyššou mení jedlá cez hlavný telefón, rovnako ako ostatné záznamy. Keď klient nie je spárovaný, nemôže sa spojiť s hlavným telefónom alebo má nižšiu rolu, jeho zoznam jedál je iba na čítanie.
+- Jedlo vymazané v Nightscoute (nie v **AAPS**) môže v hlavnom telefóne zostať. Jedlá odstraňujte v **AAPS**.
+- **AAPS** potrebuje Nightscout **15.0.9** alebo novší. Pri staršom Nightscoute môže zmena z **AAPS** zlyhať pri jedle, ktoré bolo vytvorené v editore jedál Nightscoutu, a editor jedál stále zobrazuje jedlá, ktoré **AAPS** odstránil. **AAPS** potom zobrazí oznámenie *„Nightscout … nie je podporovaný“*. Synchronizácia pokračuje.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Skôr ako aktualizujete **AAPS**, aktualizujte svoju stránku Nightscout na verziu 15.0.9 alebo novšiu, pozrite [aktualizácia vašej stránky](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
