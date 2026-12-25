@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 **AAPS** 4.0.1까지는 **전체 동기화**를 할 때만 음식 목록을 Nightscout에서 받았고, **AAPS**에서 변경한 음식은 Nightscout로 전송되지 않았습니다.
 
-From **AAPS** 4.0.2:
+**AAPS** 4.0.2부터:
 
 - Nightscout에서 추가하거나 변경한 음식은 **전체 동기화** 없이 **AAPS**로 들어옵니다.
 - 메인 휴대폰은 음식 변경 사항을 Nightscout에 업로드합니다. Nightscout에 음식을 기록하는 유일한 휴대폰입니다.
