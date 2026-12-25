@@ -169,12 +169,12 @@ PIN은 Nightscout를 통해 교환되는 페어링 비밀 키를 보호합니다
 
 페어링된 각 클라이언트에는 **역할**이 있습니다. 마스터는 모든 명령에서 역할을 검사하고, 클라이언트는 역할이 허용하는 것만 표시합니다. 새 역할은 다시 페어링하지 않아도 바로 적용됩니다. 역할은 단계적으로 쌓입니다. 각 역할은 앞의 역할이 할 수 있는 모든 것을 할 수 있습니다.
 
-| 역할        | 클라이언트가 할 수 있는 것                                                                                                                                                                                                              |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **읽기 전용** | 데이터 표시만. 페어링 상태는 유지되므로 더 높은 역할을 주면 바로 사용할 수 있습니다.                                                                                                                                                                            |
-| **식사**    | 볼러스 주입, 볼러스 마법사와 빠른 마법사 사용, 탄수화물 입력, 진행 중인 볼러스 중지. 여기에서 입력한 탄수화물 때문에 루프가 인슐린을 더 줄 수 있습니다.                                                                                                                                    |
-| **보호자**   | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. 설정이나 프리셋은 변경할 수 없습니다. |
-| **관리자**   | 설정과 프리셋을 포함한 모든 것(빠른 마법사, 임시 목표 프리셋, 장면, 프로파일, 자동화, 인슐린).                                                                                                                                                                    |
+| 역할        | 클라이언트가 할 수 있는 것                                                                                                            |
+| --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **읽기 전용** | 데이터 표시만. 페어링 상태는 유지되므로 더 높은 역할을 주면 바로 사용할 수 있습니다.                                                                          |
+| **식사**    | 볼러스 주입, 볼러스 마법사와 빠른 마법사 사용, 탄수화물 입력, 진행 중인 볼러스 중지. 여기에서 입력한 탄수화물 때문에 루프가 인슐린을 더 줄 수 있습니다.                                  |
+| **보호자**   | 사용자가 **AAPS**에서 하는 모든 것: 임시 목표, 프로파일 및 인슐린 전환, 루프 모드, 임시 기저, 확장 볼러스, 장면, 케어포털 이벤트, 보정, 음식 목록, 기록 삭제. 설정이나 프리셋은 변경할 수 없습니다. |
+| **관리자**   | 설정과 프리셋을 포함한 모든 것(빠른 마법사, 임시 목표 프리셋, 장면, 프로파일, 자동화, 인슐린).                                                                  |
 
 **허가된 클라이언트** 화면 위쪽의 **(i)**에도 같은 설명이 나옵니다. 클라이언트에서 **관리 → 마스터와 페어링**에 휴대폰 자신의 역할이 표시됩니다.
 
@@ -187,7 +187,7 @@ The master takes changes only from paired clients. Nightscout에서 직접 만�
 
 - The master always **uploads** all its data to Nightscout, BG included.
 - If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
+- Nightscout에서 **음식** 목록을 받고, 자체 음식 변경 사항을 업로드합니다. Nightscout에 음식을 기록하는 유일한 휴대폰입니다. 페어링된 클라이언트는 마스터를 통해 음식을 변경합니다. Nightscout에서 직접 삭제한 음식은 마스터에 남아 있을 수 있으므로, 음식은 **AAPS**에서 삭제하십시오. [음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync)를 참조하십시오.
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
 - If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
 - The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
