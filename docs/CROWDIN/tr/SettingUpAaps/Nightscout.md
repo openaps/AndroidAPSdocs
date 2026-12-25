@@ -35,7 +35,7 @@ Telefonunuzu [önce güvenlik](#preparing-safety-first) bölümünde anlatıldı
 
 ## Manuel Nightscout kurulumu
 
-Zaten bir Nightscout siteniz olduğu varsayılır. Yoksa, kurulumla ilgili tüm talimatlar için [Nightscout](http://nightscout.github.io/nightscout/new_user/) sayfasını ziyaret edin. Aşağıdaki talimatlar, Nightscout sitenize ayrıca eklemeniz gereken ayarlardır. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Zaten bir Nightscout siteniz olduğu varsayılır. Yoksa, kurulumla ilgili tüm talimatlar için [Nightscout](http://nightscout.github.io/nightscout/new_user/) sayfasını ziyaret edin. Aşağıdaki talimatlar, Nightscout sitenize ayrıca eklemeniz gereken ayarlardır. Nightscout sitenizin sürümü en az 15.0.9 olmalıdır (**AAPS** 4.0.2 ve daha yenisi için). Bu yüzden lütfen [en son sürümü](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) kullandığınızı kontrol edin, aksi takdirde AAPS uygulamanızda bir hata mesajı alırsınız.
 
 * [Değişkenlerinizi düzenleyin](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
