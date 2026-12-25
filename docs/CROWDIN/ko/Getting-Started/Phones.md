@@ -24,7 +24,7 @@
 
 ## 테스트된 휴대폰 목록
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). [Google 양식](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform)을 작성하여 여러분의 구성을 추가해 주십시오!
+우리는 [테스트된 하드웨어 구성](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) 목록을 관리하며, 이 목록은 [사용하기 쉬운 화면에서 살펴볼](https://aaps-tested-hardware.ezebetes.com/) 수 있습니다. [Google 양식](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform)을 작성하여 여러분의 구성을 추가해 주십시오!
 
 이 목록은 **AAPS**와 특정 펌프 및 CGM과 함께 휴대폰을 사용한 사용자들의 의견을 보여 줍니다. 여러분의 휴대폰 / 펌프 / CGM을 다른 사용자가 성공적으로 사용했는지 확인하는 데 도움이 됩니다.
 
