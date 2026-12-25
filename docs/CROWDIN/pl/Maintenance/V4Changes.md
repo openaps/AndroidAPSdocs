@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Do wersji **AAPS** 4.0.1 lista produktów była pobierana z Nightscout tylko przez funkcję **Pełna synchronizacja**, a zmiana produktu w **AAPS** nie trafiała do Nightscout.
 
-From **AAPS** 4.0.2:
+Od **AAPS** 4.0.2:
 
 - Produkt dodany lub zmieniony w Nightscout trafia do **AAPS** bez użycia funkcji **Pełna synchronizacja**.
 - Główny telefon wysyła swoje zmiany żywności do Nightscout. To jedyny telefon, który zapisuje żywność w Nightscout.
