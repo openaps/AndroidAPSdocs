@@ -375,7 +375,7 @@ När du använder NSClientV3 måste alla uppladdare använda Nightscout API v3. 
 
 - Ange din *Nightscout-URL* (t.ex. <https://yoursitename.yourplatform.dom>).
 - **Se till att URL:en INTE har /api/v1/ i slutet.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). I **AAPSClient** kan du i stället skanna huvudtelefonens QR-kod, vilket ger klienten en egen token. En klient som parkopplas med PIN-kod får sin egen token från huvudtelefonen efter parkopplingen. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
+- Skapa en *[administratörstoken](https://nightscout.github.io/nightscout/security/#create-a-token)* i Nightscout (kräver [Nightscout 15](https://nightscout.github.io/update/update/) för att använda V3 API, och **AAPS** 4.0.2 kräver Nightscout 15.0.9 eller senare) och ange den i **Nightscout åtkomsttoken** (inte din API-hemlighet!). I **AAPSClient** kan du i stället skanna huvudtelefonens QR-kod, vilket ger klienten en egen token. En klient som parkopplas med PIN-kod får sin egen token från huvudtelefonen efter parkopplingen. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
 - Kontrollera noga att det inte finns några skrivfel här om du har fastnat på Mål 1.
 
 (Preferences-nsclient-synchronization)=
