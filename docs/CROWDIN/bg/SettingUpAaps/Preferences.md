@@ -375,7 +375,7 @@ min_5m_carbimpact определя стандартното въздействи
 
 - Задайте своя *Nightscout адрес* (напр. <https://yoursitename.yourplatform.dom>).
 - **Уверете се, че адресът е БЕЗ /api/v1/ в края.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). В **AAPSClient** вместо това можете да сканирате QR кода на главния телефон – така се настройва собствен токен на клиента. Клиент, свързан с PIN, получава собствен токен от главния телефон след свързването. Вижте [Собственият токен за Nightscout на клиента](#client-master-control-own-token).
+- В Nightscout създайте *[Admin токен](https://nightscout.github.io/nightscout/security/#create-a-token)* (за V3 API е нужен [Nightscout 15](https://nightscout.github.io/update/update/), а **AAPS** 4.0.2 изисква Nightscout 15.0.9 или по-нова версия) и го въведете в **Токен за достъп до Nightscout** (не вашия API Secret!). В **AAPSClient** вместо това можете да сканирате QR кода на главния телефон – така се настройва собствен токен на клиента. Клиент, свързан с PIN, получава собствен токен от главния телефон след свързването. Вижте [Собственият токен за Nightscout на клиента](#client-master-control-own-token).
 - Ако не можете да преминете цел 1, проверете тук внимателно за грешки при писане.
 
 (Preferences-nsclient-synchronization)=
