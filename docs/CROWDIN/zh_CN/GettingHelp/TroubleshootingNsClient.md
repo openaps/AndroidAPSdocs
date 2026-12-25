@@ -8,7 +8,7 @@ NSClient依赖与Nightscout的稳定通讯。不稳定的连接会导致同步�
 
 * 如何检测连接不稳定？
 
-打开 NSClient 界面（**配置** > **通讯** > **NSClientV3** > **打开插件**），观察**状态**和日志。 While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. 如果看到多次重连，则存在问题。
+打开 NSClient 界面（**配置** > **通讯** > **NSClientV3** > **打开插件**），观察**状态**和日志。使用 websocket 时（在 **AAPSClient** 上始终使用；在主手机上，仅当**允许客户端控制**开启或 Nightscout 是血糖来源时使用），状态应一直保持“connected”（已连接），日志中几乎没有重新连接的消息。不使用 websocket 时，主手机每 5 分钟检查一次 Nightscout。如果看到多次重连，则存在问题。
 
 * 重新启动
 
@@ -34,17 +34,17 @@ Android可能会将手机置于睡眠模式。检查你的手机电源选项中�
 
     {admonition} 远程控制需要 websockets
     :class: important
-    在两部手机上，websockets 都是 **AAPSClient** 远程控制的**必要条件**。 The main phone uses one only while **Allow client control** is on. 如果 websocket 连接不断断开，远程控制就无法工作。数据同步仍然可以进行，但会更慢。您的 Nightscout 主机服务必须支持 websockets。
+    在两部手机上，websockets 都是 **AAPSClient** 远程控制的**必要条件**。主手机仅在**允许客户端控制**开启时使用 websocket。如果 websocket 连接不断断开，远程控制就无法工作。数据同步仍然可以进行，但会更慢。您的 Nightscout 主机服务必须支持 websockets。
 
 * Nightscout中无血糖读数
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+如果 **AAPS** 能正确连接到 Nightscout，但血糖显示为 N/A：请检查是否在**配置** → **血糖来源**中选择了 **NSClient 血糖**。只有这样，**AAPS** 才会从 Nightscout 接收血糖。
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* 完全同步没有加载任何数据，或只加载了食物
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+**完全同步**只接收由 **AAPS** 主机写入 Nightscout 的数据（请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)）。如果没有找到此类数据，NSClient 日志会显示“*No records of an AAPS master found, only food is taken*”（未找到 AAPS 主机的记录，只接收食物）。当您的数据由其他应用写入，或通过旧的 Nightscout API v1 写入时，就会出现这种情况。要接收 Nightscout 中的所有数据，请在 AAPS 目录的 `extra` 子文件夹（通常为 `AAPS/extra`）中放入一个名为 `full_sync_all` 的空文件（没有文件扩展名），然后再次启动**完全同步**。 **AAPS** 只在这一次完全同步中使用该文件，然后将其删除。
 
 * 如果仍然出现错误...
 
