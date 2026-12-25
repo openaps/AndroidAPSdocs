@@ -24,7 +24,7 @@ We raden gebruikers sterk aan om hun build van **AAPS** om veiligheidsredenen up
 
 ## Lijst van geteste telefoons
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Help mee: vul het [Google-formulier](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) in en voeg jouw opstelling toe!
+We houden een lijst bij van de [geteste hardware-opstellingen](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true). Je kunt deze lijst ook [bekijken in een gebruiksvriendelijke weergave](https://aaps-tested-hardware.ezebetes.com/). Help mee: vul het [Google-formulier](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) in en voeg jouw opstelling toe!
 
 Deze lijst geeft gebruikersfeedback over het gebruik van een telefoon in combinatie met **AAPS** en een bepaalde pomp en CGM. Hiermee kun je controleren of jouw telefoon / pomp / CGM al met succes door andere gebruikers is gebruikt.
 
