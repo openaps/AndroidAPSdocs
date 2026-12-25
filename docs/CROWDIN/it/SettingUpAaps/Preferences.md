@@ -375,7 +375,7 @@ Quando usi NSClientV3, tutti gli uploader devono usare l'API v3 di Nightscout. S
 
 - Imposta il tuo *URL di Nightscout* (ad esempio <https://yoursitename.yourplatform.dom>).
 - **Assicurati che l'URL NON finisca con /api/v1/.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). Su **AAPSClient** puoi invece scansionare il QR code del telefono principale, che imposta un token proprio del client. Un client accoppiato con il PIN riceve dal telefono principale un token proprio, dopo l'accoppiamento. Vedi [Il token Nightscout del client](#client-master-control-own-token).
+- In Nightscout crea un *[token Admin](https://nightscout.github.io/nightscout/security/#create-a-token)* (serve [Nightscout 15](https://nightscout.github.io/update/update/) per usare l'API V3, e **AAPS** 4.0.2 richiede Nightscout 15.0.9 o successivo) e inseriscilo in **Token di accesso Nightscout** (non la tua API Secret!). Su **AAPSClient** puoi invece scansionare il QR code del telefono principale, che imposta un token proprio del client. Un client accoppiato con il PIN riceve dal telefono principale un token proprio, dopo l'accoppiamento. Vedi [Il token Nightscout del client](#client-master-control-own-token).
 - Se sei bloccato nell'Obiettivo 1, ricontrolla se ci sono errori di battitura qui.
 
 (Preferences-nsclient-synchronization)=
