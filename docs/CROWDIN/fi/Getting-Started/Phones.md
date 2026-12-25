@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Yhteensopivat puhelimet
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
