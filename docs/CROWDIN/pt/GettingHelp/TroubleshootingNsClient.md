@@ -8,7 +8,7 @@ Se ninguém o segue no Nightscout, pode pausar o NSClient para poupar bateria, o
 
 * Como detetar uma ligação instável?
 
-Abra o ecrã do NSClient (**Configuração** > **Comunicação** > **NSClientV3** > **Abrir plugin**) e observe o **Estado** e o registo. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Se vir muitas religações, há um problema.
+Abra o ecrã do NSClient (**Configuração** > **Comunicação** > **NSClientV3** > **Abrir plugin**) e observe o **Estado** e o registo. Enquanto é usado um websocket (sempre no **AAPSClient**; no telefone principal, enquanto **Permitir controlo pelos clientes** está ligado ou o Nightscout é a fonte da glicose), o estado deve ficar "connected" (ligado), quase sem mensagens de religação no registo. Sem websocket, o telefone principal consulta o Nightscout a cada 5 minutos. Se vir muitas religações, há um problema.
 
 * Reiniciar
 
@@ -34,17 +34,17 @@ Uma solução alternativa para problemas de ligação no Azure é definir, em Ap
 
     {admonition} O controlo remoto precisa de websockets
     :class: important
-    Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**, nos dois telefones. The main phone uses one only while **Allow client control** is on. Se a ligação websocket cair repetidamente, o controlo remoto não funciona. A sincronização dos dados continua a funcionar, mas mais devagar. O seu servidor (host) do Nightscout tem de suportar websockets.
+    Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**, nos dois telefones. O telefone principal só usa um enquanto **Permitir controlo pelos clientes** está ligado. Se a ligação websocket cair repetidamente, o controlo remoto não funciona. A sincronização dos dados continua a funcionar, mas mais devagar. O seu servidor (host) do Nightscout tem de suportar websockets.
 
 * Sem valores de glicose do Nightscout
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+Se o **AAPS** se liga corretamente ao Nightscout mas a glicose aparece como N/D: verifique se **Glicose NSClient** está selecionada em **Configuração** → **Fonte da Glicose**. Só nesse caso o **AAPS** recebe a glicose do Nightscout.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* A sincronização completa não carrega nada, ou só carrega os alimentos
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+A **Sincronização completa** só recebe os dados que um telefone principal com o **AAPS** escreveu no Nightscout (veja [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode)). Se não encontrar esses dados, o registo do NSClient mostra «*No records of an AAPS master found, only food is taken*» (não foram encontrados registos de um telefone principal, só são recebidos os alimentos). Isto acontece quando os seus dados foram escritos por outras apps ou através da antiga API v1 do Nightscout. Para receber tudo o que está no Nightscout, coloque um ficheiro vazio chamado `full_sync_all` (sem extensão) na subpasta `extra` da pasta do AAPS (normalmente `AAPS/extra`) e inicie de novo a **Sincronização completa**. O **AAPS** usa o ficheiro só para esta sincronização completa e depois elimina-o.
 
 * Se continuar a ter um erro...
 
