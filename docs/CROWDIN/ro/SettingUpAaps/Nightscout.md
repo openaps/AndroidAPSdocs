@@ -35,7 +35,7 @@ Keep your phone up to date as described in [safety first](#preparing-safety-firs
 
 ## Configurarea manuală a Nightscout
 
-It is assumed you already have a Nightscout site, if not visit the [Nightscout](http://nightscout.github.io/nightscout/new_user/) page for full instructions on setup. The instructions below are then settings you will also need to add to your Nightscout site. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+It is assumed you already have a Nightscout site, if not visit the [Nightscout](http://nightscout.github.io/nightscout/new_user/) page for full instructions on setup. The instructions below are then settings you will also need to add to your Nightscout site. Site-ul Nightscout trebuie să aibă cel puțin versiunea 15.0.9 (pentru **AAPS** 4.0.2 și mai nou), deci verificați că folosiți [cea mai recentă versiune](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), altfel veți primi un mesaj de eroare în aplicația AAPS.
 
 * [Edit your variables](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
