@@ -16,7 +16,7 @@ Aquí hi ha perill a la carretera.
 
 Prova per a la configuració
 
-"The number 42 is, in The Hitchhiker's Guide to the Galaxy by Douglas Adams, the "Answer to the Ultimate Question of Life, the Universe, and Everything," calculated by an enormous supercomputer named Deep Thought over a period of 7.5 million years." - [Viquipèdia](https://en.wikipedia.org/wiki/42_(number)).
+«El número 42 és, a la Guia galàctica per a autoestopistes de Douglas Adams, la “resposta a la pregunta fonamental sobre la vida, l'univers i tot plegat”, calculada per un superordinador enorme anomenat Deep Thought durant 7,5 milions d'anys.» - [Viquipèdia](https://en.wikipedia.org/wiki/42_(number)).
 
 Aquest és un fitxer intern de proves (sandbox) perquè l'equip de documentació provi
 
@@ -54,7 +54,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 
 Etiqueta al mig del [no-res](#sandbox1-in-the-middle-of-nowhere) En canvi, aquesta és l'etiqueta cap a [](#sandbox1-this-is-another-test) i hauria de mostrar el seu nom
 
-Links with anchor:
+Enllaços amb àncora:
 - [quant temps trigarà?](#preparing-how-long-will-it-take)
 - [Configuració de NSClient a «Configuració»](#Preferences-nsclient).
 - [línies de predicció al RESUM d'AAPS](#aaps-screens-prediction-lines) a un encapçalament de nivell 4
