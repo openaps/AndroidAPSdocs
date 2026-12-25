@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Telèfons compatibles
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
