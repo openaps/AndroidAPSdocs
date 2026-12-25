@@ -14,12 +14,12 @@
 
 ![Меню вгорі ліворуч з пунктом «Конфігурація»](../images/v4/Configuration/configuration_menu.png)
 
-Плагіни згруповані за **категоріями** — наприклад, _Згладжування_, _Калібрування_, _Визначення чутливості_, _APS_, _Звʼязок_ і _Загальне_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Плагіни згруповані за **категоріями** — наприклад, _Згладжування_, _Калібрування_, _Визначення чутливості_, _APS_, _Звʼязок_ і _Загальне_. У кожному рядку показано назву категорії, а під нею — **увімкнені** плагіни у вигляді маленьких чипів (наприклад, _APS → OpenAPS SMB_). Коли ввімкнено більше трьох плагінів, чип **+N** показує, скільки їх ще є.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Торкніться **чипа плагіна**, щоб відкрити цей плагін напряму: його власний екран або, якщо екрана немає, його налаштування.
+- Торкніться **решти рядка**, щоб відкрити категорію, де ви вмикаєте або вимикаєте плагіни.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Екран **Конфігурація** відкривається без пароля налаштувань. Якщо ваші налаштування [захищено](#Preferences-settings-protection), пароль запитується, коли ви відкриваєте категорію, бо саме там перемикають плагіни.
 
 ![Екран «Конфігурація» зі списком категорій плагінів](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![Налаштування плагіна — іконка телефону позначає синхронізовані налаштування](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Пункти **без** іконки задаються **окремо на кожному пристрої**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Пункти **без** іконки задаються **окремо на кожному пристрої**. Найважливіший приклад — саме з’єднання **NSClientV3 (Звʼязок)**: **URL Nightscout** і **токен доступу** задаються на кожному телефоні окремо, тому іконки телефону біля них **немає**.
 
 ---
 
@@ -50,7 +50,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 Кожен екран плагіна можна відкрити одним із цих способів (вкладок і прапорця з оком з **AAPS** v3 більше немає, див. [Що змінилося в AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Конфігурація** → торкніться чипа плагіна під його категорією або відкрийте категорію і торкніться **Відкрити плагін**,
 - панель **Керувати** в нижній навігації, для екранів, якими ви користуєтеся найчастіше (Профіль, Налаштування інсуліну, Помпа, Автоматизація, Їжа...),
 - кнопка [швидкого запуску](../DailyLifeWithAaps/QuickLaunch.md), яку ви додаєте самі,
 - **рядок пошуку** на головному екрані.
