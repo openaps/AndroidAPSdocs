@@ -397,7 +397,7 @@ AAPS керує вашою помпою та вводить інсулін. Зг
 
 #### Записи терапії, які я вводжу на сайті Nightscout, не застосовуються
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Натомість вводьте їх на спареному **AAPSClient**.
+**AAPS** приймає зміни лише від спарених клієнтів, а не із сайту Nightscout чи інших застосунків (див. [Що основний телефон бере з Nightscout](#client-master-control-hardened-mode)). Натомість вводьте їх на спареному **AAPSClient**.
 
 ### Сповіщення та попередження
 
