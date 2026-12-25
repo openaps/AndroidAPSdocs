@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Перегляньте [Примітки до випуску](#latestrelease), щоб дізнатися, що нового, і для оновлення виконайте вказівки з [посібника з оновлення](./Maintenance/UpdateToNewVersion.md).
+30 листопада 2026 року: вийшла версія 4.0.1. Перегляньте [Примітки до випуску](#latestrelease), щоб дізнатися, що нового, і для оновлення виконайте вказівки з [посібника з оновлення](./Maintenance/UpdateToNewVersion.md).
 
 ```
 
@@ -69,7 +69,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 
 ## Зміст документації AAPS
 
-### Using this documentation
+### Користування документацією
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Початок роботи
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Збірка застосунку
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Налаштування сервера звітів
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Налаштування AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Щоденне життя з AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Віддалені функції AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Розумні годинники з Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Обслуговування AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Допомога та усунення несправностей
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Додаткові можливості AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Як підтримати AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Android APS (**AAPS**) — це застосунок з відкритим ко�
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Ресурси
 
 ```{toctree}
 ./UsefulLinks/Glossary.md
