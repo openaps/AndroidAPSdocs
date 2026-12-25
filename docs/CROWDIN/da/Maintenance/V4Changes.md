@@ -25,7 +25,7 @@ Hvis du (eller din **AAPSClient**-følger) stadig synkroniserede med det gamle *
 
 - Åbn **[Konfiguration](../SettingUpAaps/ConfigBuilder.md) → Kommunikation → NSClientV3**.
 - Indtast din **Nightscout URL** og et **adgangstoken** (NSClientV3 bruger et adgangstoken, *ikke* den gamle API secret – se [oprettelse af et token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Din Nightscout-side skal understøtte **API v3** (Nightscout 15 eller nyere). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Din Nightscout-side skal understøtte **API v3** (Nightscout 15 eller nyere). Fra **AAPS** 4.0.2 skal det være Nightscout **15.0.9** eller nyere, se [Mad deles via Nightscout](#v4changes-food-sync).
 - Websockets er **påkrævet** for fjernstyring fra **AAPSClient**, på begge telefoner. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Mad deles via Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Til og med **AAPS** 4.0.1 kom madlisten kun fra Nightscout med en **Fuld synkronisering**, og en ændring af mad i **AAPS** kom ikke til Nightscout.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- En madvare, der bliver tilføjet eller ændret i Nightscout, kommer til **AAPS** uden en **Fuld synkronisering**.
+- Den primære telefon uploader sine ændringer af mad til Nightscout. Det er den eneste telefon, der skriver mad til Nightscout.
+- En parret **AAPSClient** med rollen **Omsorgsperson** eller højere ændrer mad via den primære telefon, ligesom den ændrer de andre registreringer. Når klienten ikke er parret, ikke kan nå den primære telefon eller har en lavere rolle, er dens madliste skrivebeskyttet.
+- En madvare, der bliver slettet i Nightscout (ikke i **AAPS**), kan blive på den primære telefon. Fjern madvarer i **AAPS**.
+- **AAPS** kræver Nightscout **15.0.9** eller nyere. Med en ældre Nightscout kan en ændring fra **AAPS** mislykkes for en madvare, der er lavet i Nightscouts madeditor, og madeditoren viser stadig madvarer, som **AAPS** har fjernet. **AAPS** viser så meddelelsen *»Nightscout … understøttes ikke«*. Synkroniseringen fortsætter.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Opdater din Nightscout-side til version 15.0.9 eller nyere, før du opdaterer **AAPS**, se [opdatering af din side](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
