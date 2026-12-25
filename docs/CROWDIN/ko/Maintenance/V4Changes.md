@@ -25,7 +25,7 @@
 
 - **[구성](../SettingUpAaps/ConfigBuilder.md) → 통신 → NSClientV3**을 여십시오.
 - **Nightscout URL**과 **액세스 토큰**을 입력하십시오(NSClientV3는 이전 API secret이 *아니라* 액세스 토큰을 사용합니다. [토큰 만들기](https://nightscout.github.io/nightscout/security/#create-a-token) 참조).
-- Nightscout 사이트가 **API v3**를 지원해야 합니다(Nightscout 15 이상). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Nightscout 사이트가 **API v3**를 지원해야 합니다(Nightscout 15 이상). **AAPS** 4.0.2부터는 Nightscout **15.0.9** 이상이어야 합니다. [음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync)를 참조하십시오.
 - **AAPSClient**에서 원격 제어를 하려면 두 휴대폰 모두에서 웹소켓이 **반드시** 필요합니다. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## 음식은 Nightscout를 통해 공유됩니다
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+**AAPS** 4.0.1까지는 **전체 동기화**를 할 때만 음식 목록을 Nightscout에서 받았고, **AAPS**에서 변경한 음식은 Nightscout로 전송되지 않았습니다.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Nightscout에서 추가하거나 변경한 음식은 **전체 동기화** 없이 **AAPS**로 들어옵니다.
+- 메인 휴대폰은 음식 변경 사항을 Nightscout에 업로드합니다. Nightscout에 음식을 기록하는 유일한 휴대폰입니다.
+- **보호자** 이상의 역할로 페어링된 **AAPSClient**는 다른 기록을 변경할 때와 같이 메인 휴대폰을 통해 음식을 변경합니다. 클라이언트가 페어링되지 않았거나, 메인 휴대폰에 연결할 수 없거나, 역할이 더 낮으면 클라이언트의 음식 목록은 읽기 전용입니다.
+- (**AAPS**가 아니라) Nightscout에서 삭제한 음식은 메인 휴대폰에 남아 있을 수 있습니다. 음식은 **AAPS**에서 삭제하십시오.
+- **AAPS**에는 Nightscout **15.0.9** 이상이 필요합니다. 이전 버전의 Nightscout에서는 Nightscout 음식 편집기에서 만든 음식을 **AAPS**에서 변경하면 실패할 수 있습니다. 또한 **AAPS**에서 삭제한 음식이 음식 편집기에 계속 표시됩니다. 이때 **AAPS**는 *"Nightscout … 버전은 지원되지 않습니다"*라는 알림을 표시합니다. 동기화는 계속됩니다.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+**AAPS**를 업데이트하기 전에 Nightscout 사이트를 버전 15.0.9 이상으로 업데이트하십시오. [사이트 업데이트](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)를 참조하십시오.
 ```
 
 ---
