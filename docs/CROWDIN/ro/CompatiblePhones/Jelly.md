@@ -37,11 +37,11 @@ To avoid interference with **AAPS**, the Jelly Star 'battery usage' should be di
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect & App blocker
+### Google Play Protect și blocarea aplicațiilor
 
-Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+Nu uitați să dezactivați atât „Play Protect” de la Google (de obicei se află în profilul dumneavoastră Google Play), cât și „blocarea aplicațiilor” (app blocker), care se află în setări.
 
-These can features can interfere with the performance of both **AAPS** and **CGM** apks.
+Aceste funcții pot afecta funcționarea fișierelor apk **AAPS** și **CGM**.
 
 ### Remote Connection for Wear apk
 
