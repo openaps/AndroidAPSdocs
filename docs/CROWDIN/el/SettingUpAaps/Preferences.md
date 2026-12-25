@@ -375,7 +375,7 @@
 
 - Ορίστε τη *Διεύθυνση Nightscout* σας (π.χ. <https://yoursitename.yourplatform.dom>).
 - **Βεβαιωθείτε ότι η διεύθυνση URL είναι ΧΩΡΙΣ /api/v1/ στο τέλος.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). Στο **AAPSClient** μπορείτε αντί γι' αυτό να σαρώσετε τον κωδικό QR του κύριου τηλεφώνου, που ρυθμίζει ένα δικό του διακριτικό (token) για τον πελάτη. Ένας πελάτης που έκανε σύζευξη με το PIN παίρνει το δικό του διακριτικό από το κύριο τηλέφωνο μετά τη σύζευξη. Δείτε [Το δικό του διακριτικό Nightscout του πελάτη](#client-master-control-own-token).
+- Στο Nightscout, δημιουργήστε ένα *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (χρειάζεται [Nightscout 15](https://nightscout.github.io/update/update/) για να χρησιμοποιηθεί το V3 API, και το **AAPS** 4.0.2 χρειάζεται Nightscout 15.0.9 ή νεότερο) και γράψτε το στο **Διακριτικό πρόσβασης Nightscout** (όχι το API Secret σας!). Στο **AAPSClient** μπορείτε αντί γι' αυτό να σαρώσετε τον κωδικό QR του κύριου τηλεφώνου, που ρυθμίζει ένα δικό του διακριτικό (token) για τον πελάτη. Ένας πελάτης που έκανε σύζευξη με το PIN παίρνει το δικό του διακριτικό από το κύριο τηλέφωνο μετά τη σύζευξη. Δείτε [Το δικό του διακριτικό Nightscout του πελάτη](#client-master-control-own-token).
 - Ελέγξτε προσεκτικά για τυπογραφικά λάθη εδώ, αν έχετε κολλήσει στο Βήμα 1.
 
 (Preferences-nsclient-synchronization)=
