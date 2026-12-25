@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 До **AAPS** 4.0.1 включително списъкът с храни идваше от Nightscout само с **Пълна синхронизация**, а промяна на храна, направена в **AAPS**, не отиваше в Nightscout.
 
-From **AAPS** 4.0.2:
+От **AAPS** 4.0.2:
 
 - Храна, която е добавена или променена в Nightscout, идва в **AAPS** без **Пълна синхронизация**.
 - Главният телефон качва своите промени в храните в Nightscout. Това е единственият телефон, който записва храни в Nightscout.
