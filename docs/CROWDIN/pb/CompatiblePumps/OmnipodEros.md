@@ -862,7 +862,7 @@ O nível da bateria é uma configuração que pode ser ativada para mostrar o n�
 
 ### Evitar falhas do pod com erro 49
 
-Esta falha está ligada a um estado errado do pod para um comando ou a um erro durante um comando de administração de insulina. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Esta falha está ligada a um estado errado do pod para um comando ou a um erro durante um comando de administração de insulina. Antes recomendávamos configurar a sincronização com o Nightscout como *somente envio* para evitar possíveis falhas. A partir do **AAPS** 4.0.2 é sempre assim, e não há nada para configurar (veja [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Alertas de bomba inacessível
 
