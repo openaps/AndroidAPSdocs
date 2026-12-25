@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Suderinami telefonai
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
