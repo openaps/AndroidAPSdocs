@@ -140,7 +140,7 @@
 (v4changes-nightscout-upload-only)=
 ## 主手機只會上傳資料至 Nightscout
 
-*從 **AAPS** 4.0.2 起。*
+{bdg-info}`AAPS 4.0.2+`
 
 在 **AAPS** 4.0.1 及更早版本中，你可以在 NSClient 設定中選擇 **AAPS** 要上傳至 Nightscout 的內容，以及要從 Nightscout 取得的內容。用戶端控制開啟時，主手機會處於*強化模式*，不會從 Nightscout 接收任何變更。
 
@@ -165,7 +165,7 @@
 (v4changes-food-sync)=
 ## 食物透過 Nightscout 共用
 
-*從 **AAPS** 4.0.2 起。*
+{bdg-info}`AAPS 4.0.2+`
 
 在 **AAPS** 4.0.1 及更早版本中，食物清單只有在進行**完整同步**時才會從 Nightscout 載入，而在 **AAPS** 中變更的食物不會同步至 Nightscout。
 
