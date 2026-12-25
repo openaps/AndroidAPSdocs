@@ -58,7 +58,7 @@ As versões com título são a última versão para cada versão do Android (vej
 
 (version402)=
 
-## Version 4.0.2
+## Versão 4.0.2
 
 Data de lançamento: XX-12-2026
 
@@ -71,7 +71,7 @@ A 4.0.2 precisa do **Nightscout 15.0.9** ou mais recente. Atualize primeiro o Ni
 O telefone principal já não aceita tratamentos, alvos temporários, alterações de perfil nem alterações do modo de funcionamento introduzidos no site do Nightscout ou noutras apps. Para fazer alterações a partir de outro telefone, use um [AAPSClient](../RemoteFeatures/ClientMasterControl.md) emparelhado e ligue **Permitir controlo pelos clientes** no telefone principal.
 ```
 
-**Changed**
+**Alterado**
 
 - Nightscout @MilosKozak:
   - O telefone principal envia sempre todos os seus dados, incluindo a glicose. As definições de envio, de receção de dados do Nightscout e de websockets foram removidas ([Preferências](#Preferences-nsclient-synchronization))
@@ -90,15 +90,15 @@ O telefone principal já não aceita tratamentos, alvos temporários, alteraçõ
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Lista completa de alterações: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Versão 4.0.1
 
-Release date: 30-11-2026
+Data de lançamento: 30-11-2026
 
 A 4.0.1 é sobretudo uma versão de correções da 4.0.0. Atualize, por favor.
 
@@ -158,7 +158,7 @@ A 4.0.1 é sobretudo uma versão de correções da 4.0.0. Atualize, por favor.
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Lista completa de alterações: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
