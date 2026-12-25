@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# מסד נתוני מזון
 
 מסד הנתונים **מזון** הוא הרשימה האישית שלכם של מזונות שמורים. כל רשומה שומרת את ה**פחמימות** של המזון (ואם רוצים, גם שומן, חלבון, אנרגיה וקטגוריה). כך אפשר לשמור במקום אחד את מה שאוכלים לעיתים קרובות, ולהתחיל בולוס ממזון שמור שהפחמימות שלו כבר מולאו.
 
@@ -47,7 +47,7 @@
 
 יש ללחוץ על **שמירה** כדי לשמור, או על **ביטול** כדי לבטל את השינויים. בעריכה של מזון קיים יש בעורך גם לחצן **מחיקה**.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` **AAPS** מבקש מכם אישור לפני מחיקת מזון. אי אפשר לבטל את המחיקה. (**AAPS** 4.0.1 וגרסאות ישנות יותר מוחקות את המזון מיד ומציגות את הפעולה **ביטול פעולה**.)
 
 ---
 
@@ -66,22 +66,22 @@
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+רשימת המזון משותפת דרך **Nightscout**, **בשני הכיוונים**:
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **מ-Nightscout:** מזון שנוסף או השתנה ב-Nightscout מגיע ל-**AAPS** מעצמו. אין צורך ב**סנכרון מלא**.
+- **אל Nightscout:** הטלפון הראשי מעלה את המזונות שאתם מוסיפים, משנים או מוחקים ב-**AAPS**. זהו הטלפון היחיד שכותב מזון ל-Nightscout.
+- **ב-AAPSClient מצומד:** מכשיר לקוח עם התפקיד **טיפול** או תפקיד גבוה יותר משנה מזון דרך הטלפון הראשי. אם מכשיר הלקוח לא מצומד, לא יכול להגיע לטלפון הראשי או שיש לו תפקיד נמוך יותר, רשימת המזון שלו היא לקריאה בלבד והמסך מציג את הסיבה. עדיין אפשר לחפש ברשימה ולהשתמש בלחצן המחשבון.
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+מזון שאתם מוחקים ב-Nightscout עלול להישאר בטלפון הראשי. מחקו אותו ב-**AAPS**, ואז הוא יוסר גם מ-Nightscout.
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+לשם כך נדרש Nightscout **15.0.9** ומעלה, ראו [המזון משותף דרך Nightscout](#v4changes-food-sync).
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+רשימת המזון מגיעה מ-Nightscout רק עם **סנכרון מלא**. מזונות שאתם מוסיפים או משנים ב-**AAPS** נשארים באותו טלפון. כדי לשתף רשימה אחת בין הטלפונים שלכם, ערכו אותה בעורך המזון של Nightscout.
 ```
 
 ---
