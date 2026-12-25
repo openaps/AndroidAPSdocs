@@ -8,9 +8,9 @@ Iki šiol, naudojant **AMA** ir **SMB**, **JIF** buvo nustatomas **profilyje** i
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+**Automatizacijas** visada naudokite atsargiai. Ypač tai svarbu naudojant **dinaminį JIF**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Naudodami **dinaminį JIF**, išjunkite visas **automatizacijos** taisykles, kurios laikinai keičia **profilį**, nes dėl jų **dinaminis JIF** taptų per daug agresyvus skiriant korekcinius bolusus ir sukeltų hipoglikemiją. Būtent tam ir skirtas **dinaminis JIF**, todėl nereikia automatizacija nurodyti **AAPS** suleisti daugiau insulino, kai **KG** aukšta.
 
 ```
 
