@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Til og med **AAPS** 4.0.1 kom madlisten kun fra Nightscout med en **Fuld synkronisering**, og en ændring af mad i **AAPS** kom ikke til Nightscout.
 
-From **AAPS** 4.0.2:
+Fra **AAPS** 4.0.2:
 
 - En madvare, der bliver tilføjet eller ændret i Nightscout, kommer til **AAPS** uden en **Fuld synkronisering**.
 - Den primære telefon uploader sine ændringer af mad til Nightscout. Det er den eneste telefon, der skriver mad til Nightscout.
