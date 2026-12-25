@@ -1,5 +1,5 @@
-(food)=
-# Cibo (il tuo database di alimenti)
+(food)= (food-your-food-database)=
+# Food database
 
 Il database **Cibo** è il tuo elenco personale di alimenti salvati. Ogni voce memorizza i **carboidrati** di un alimento (e, se vuoi, grassi, proteine, energia e una categoria). Così puoi tenere in un posto solo gli alimenti che mangi spesso e avviare un bolo da un alimento salvato, con i carboidrati già inseriti.
 
@@ -47,10 +47,7 @@ I campi sono:
 
 Tocca **Salva** per memorizzare l'alimento, oppure **Annulla** per scartarlo. Quando modifichi un alimento esistente, l'editor ha anche un pulsante **Cancella**.
 
-```{admonition} Deleting is undoable
-:class: note
-Quando cancelli un alimento compare il messaggio **“Cibo eliminato”** con l'azione **Annulla**, così puoi rimediare facilmente a una cancellazione per errore.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
 
 ---
 
@@ -67,16 +64,24 @@ Il numero di **carboidrati** salvato per l'alimento viene passato così com'è a
 
 ## Da dove arrivano gli alimenti (sincronizzazione con Nightscout)
 
-Il database degli alimenti è condiviso tramite **Nightscout**, ma **in una sola direzione**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Download:** **AAPS** **legge** gli alimenti dal **database degli alimenti** del tuo sito Nightscout e tiene l'elenco locale sincronizzato. Succede durante la sincronizzazione di NSClient, quindi anche un **client/follower** accoppiato avrà gli stessi alimenti.
-- **Upload:** **AAPS** **non** invia gli alimenti **a** Nightscout: NSClient non supporta l'upload delle voci degli alimenti. Gli alimenti che crei o modifichi **in AAPS** restano quindi **su quel dispositivo** e non passano a Nightscout né ai tuoi altri dispositivi.
+The food list is shared through **Nightscout**, in **both directions**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
+- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
+- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Poiché il database degli alimenti è **solo in download**, per condividere un unico elenco tra il tuo telefono, il follower/[client](../RemoteFeatures/ClientMasterControl.md) e il resto del sistema devi gestirlo in **Nightscout** (con il suo editor di alimenti integrato). **AAPS** scaricherà quelle voci. Un alimento aggiunto solo in **AAPS** resta locale su quel dispositivo e non viene toccato: il download abbina le voci di Nightscout tramite il loro ID di Nightscout, quindi aggiunge e aggiorna quelle, ma non sovrascrive né rimuove mai un alimento creato in locale (un alimento viene rimosso solo quando la sua copia su Nightscout viene eliminata in Nightscout).
+A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+```
 
-Nota che il database degli alimenti **non** fa parte nemmeno del canale di controllo firmato master ↔ client: viaggia solo come dato di Nightscout.
+This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
 ```
 
 ---
@@ -93,7 +98,7 @@ Il database degli alimenti è una funzione del **telefono**: sullo **smartwatch 
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->
