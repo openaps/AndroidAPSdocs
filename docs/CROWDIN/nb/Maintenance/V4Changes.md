@@ -141,7 +141,7 @@ På hovedtelefonen slår du på **Tillat klientstyring** (den er av som standard
 (v4changes-nightscout-upload-only)=
 ## Hovedtelefonen laster bare opp til Nightscout
 
-*Fra **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
 Til og med **AAPS** 4.0.1 kunne du velge i NSClient-innstillingene hva **AAPS** laster opp til Nightscout, og hva den henter derfra. Mens klientstyring var på, var hovedtelefonen i *herdet modus* og tok ikke imot endringer fra Nightscout.
 
@@ -166,7 +166,7 @@ Hvis du pleide å legge inn behandlinger, midlertidige mål eller profilendringe
 (v4changes-food-sync)=
 ## Mat deles gjennom Nightscout
 
-*Fra **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
 Til og med **AAPS** 4.0.1 kom matlisten fra Nightscout bare med **Full synkronisering**, og en matendring gjort i **AAPS** ble ikke sendt til Nightscout.
 
