@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# Databáze potravin
 
 Databáze **potravin** je váš osobní seznam uložených potravin. Každý záznam ukládá **sacharidy** potraviny (a volitelně také tuky, bílkoviny, energii a kategorii). Věci, které často jíte, tak máte na jednom místě a můžete z uložené potraviny spustit bolus s již vyplněnými sacharidy.
 
@@ -47,7 +47,7 @@ Pole jsou:
 
 Klepnutím na **Uložit** ji uložíte, klepnutím na **Zrušit** změny zahodíte. Při úpravě existující potraviny má editor také tlačítko **Smazat**.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` **AAPS** před smazáním potraviny požádá o potvrzení. Smazání nelze vrátit zpět. (**AAPS** 4.0.1 a starší smaže potravinu hned a zobrazí akci **Vrátit zpět**.)
 
 ---
 
@@ -66,22 +66,22 @@ Uložené množství **sacharidů** potraviny se předá přímo do kalkulačky 
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+Seznam potravin se sdílí přes **Nightscout**, a to **oběma směry**:
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **Z Nightscoutu:** potravina přidaná nebo změněná v Nightscoutu se do **AAPS** dostane sama. **Plná synchronizace** není potřeba.
+- **Do Nightscoutu:** hlavní telefon nahrává potraviny, které v **AAPS** přidáte, změníte nebo smažete. Je to jediný telefon, který zapisuje potraviny do Nightscoutu.
+- **Na spárovaném AAPSClient:** klient s rolí **Pečovatel** nebo vyšší mění potraviny přes hlavní telefon. Když klient není spárovaný, nemůže se spojit s hlavním telefonem nebo má nižší roli, je jeho seznam potravin jen pro čtení a obrazovka ukáže důvod. V seznamu můžete dál hledat a používat tlačítko kalkulačky.
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+Potravina, kterou smažete v Nightscoutu, může v hlavním telefonu zůstat. Smažte ji v **AAPS**, tím se odstraní i z Nightscoutu.
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+K tomu je potřeba Nightscout **15.0.9** nebo novější, viz [Potraviny se sdílejí přes Nightscout](#v4changes-food-sync).
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+Seznam potravin se načte z Nightscoutu jen při **plné synchronizaci**. Potraviny, které přidáte nebo změníte v **AAPS**, zůstanou jen v tomto telefonu. Pokud chcete mít ve všech telefonech stejný seznam, upravujte ho v editoru potravin v Nightscoutu.
 ```
 
 ---
