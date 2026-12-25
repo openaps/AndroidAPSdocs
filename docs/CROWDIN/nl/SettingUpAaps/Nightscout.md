@@ -35,7 +35,7 @@ Houd je telefoon up-to-date, zoals beschreven in [Veiligheid eerst](#preparing-s
 
 ## Nightscout handmatig instellen
 
-We gaan ervan uit dat je al een Nightscout-site hebt. Zo niet, ga dan naar de [Nightscout](http://nightscout.github.io/nightscout/new_user/)-pagina voor de volledige instructies om die op te zetten. De instructies hieronder zijn instellingen die je ook aan je Nightscout-site moet toevoegen. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+We gaan ervan uit dat je al een Nightscout-site hebt. Zo niet, ga dan naar de [Nightscout](http://nightscout.github.io/nightscout/new_user/)-pagina voor de volledige instructies om die op te zetten. De instructies hieronder zijn instellingen die je ook aan je Nightscout-site moet toevoegen. Je Nightscout-site moet minstens versie 15.0.9 zijn (voor **AAPS** 4.0.2 en nieuwer). Controleer dus of je de [nieuwste versie](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) gebruikt, anders krijg je een foutmelding in je AAPS-app.
 
 * [Pas je variabelen aan](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
