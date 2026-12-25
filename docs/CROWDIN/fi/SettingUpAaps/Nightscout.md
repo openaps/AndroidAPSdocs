@@ -6,7 +6,7 @@
 
 Nightscout on **AAPS**:n raportointi- ja seurantapalvelin: **AAPS** lataa tietosi sinne, ja sinä tai omaisesi katsotte niitä Nightscout-verkkosivustolla tai seuraajasovelluksissa. Sivustolla ovat terveystietosi, profiilisi ja hoitotapahtumasi, joten Nightscout-sivustosi suojaamista kannattaa miettiä.
 
-**AAPS** 4:ssä etäohjaus ei kulje Nightscout-verkkosivuston kautta. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Etäkomennot tulevat sen sijaan pariksi yhdistetystä **AAPSClient**-sovelluksesta — katso [Master ↔ Client -ohjaus](#client-master-control).
+**AAPS** 4:ssä etäohjaus ei kulje Nightscout-verkkosivuston kautta. **AAPS** **ei ota käyttöön** hoitoja tai tavoitteita, jotka on kirjoitettu suoraan Nightscoutiin (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)). Etäkomennot tulevat sen sijaan pariksi yhdistetystä **AAPSClient**-sovelluksesta — katso [Master ↔ Client -ohjaus](#client-master-control).
 
 Ole erittäin varovainen, jos käytät Nightscoutia AAPS:n verensokerilähteenä.
 
@@ -20,12 +20,12 @@ Nightscoutin `API_SECRET` on sivustosi pääsalasana: älä jaa sitä julkisesti
 
 ### AAPS-asetukset
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+**AAPS** 4.0.2:sta alkaen ei ole asetuksia sille, mitä **AAPS** lähettää Nightscoutiin tai ottaa sieltä:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** lähettää kaikki tietonsa Nightscoutiin, myös verensokerin. Jos verensokerilähteesi on Nightscout, verensokeria ei lähetetä uudelleen.
+* **AAPS** ottaa Nightscoutista vain verensokerin (kun verensokerilähteesi on Nightscout), ruokaluettelon ja **täyden synkronoinnin** tiedot (vain ne, jotka **AAPS**-master on kirjoittanut). Nightscoutissa syötettyjä profiilimuutoksia, hoitoja ja tilapäisiä tavoitteita ei käytetä.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Lisätietoja on kohdassa [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode).
 
 ### Muut tietoturva-asetukset
 
@@ -35,7 +35,7 @@ Pidä puhelimesi ajan tasalla, kuten kohdassa [turvallisuus ensin](#preparing-sa
 
 ## Nightscoutin manuaalinen käyttöönotto
 
-Oletuksena on, että sinulla on jo Nightscout-sivusto. Jos ei ole, katso täydelliset käyttöönotto-ohjeet [Nightscout](http://nightscout.github.io/nightscout/new_user/)-sivulta. Alla olevat ohjeet ovat asetuksia, jotka sinun on myös lisättävä Nightscout-sivustollesi. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Oletuksena on, että sinulla on jo Nightscout-sivusto. Jos ei ole, katso täydelliset käyttöönotto-ohjeet [Nightscout](http://nightscout.github.io/nightscout/new_user/)-sivulta. Alla olevat ohjeet ovat asetuksia, jotka sinun on myös lisättävä Nightscout-sivustollesi. Nightscout-sivustosi on oltava vähintään versio 15.0.9 (**AAPS** 4.0.2 ja uudemmat), joten tarkista, että käytössä on [uusin versio](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version). Muuten AAPS-sovellus näyttää virheilmoituksen.
 
 * [Muokkaa muuttujiasi](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 
