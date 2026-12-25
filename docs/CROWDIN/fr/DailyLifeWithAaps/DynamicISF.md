@@ -8,9 +8,9 @@ La **SI dynamique** (aussi appelée **DynISF**) a le même but, mais elle est pl
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+Les **Automatisations** doivent toujours être utilisées avec prudence. C'est particulièrement vrai avec la **SI dynamique**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Quand vous utilisez la **SI dynamique**, désactivez toute règle d'**Automatisation** qui change temporairement le **Profil**, car la **SI dynamique** deviendrait trop agressive dans ses bolus de correction et provoquerait une hypoglycémie. C'est exactement le rôle de la **SI dynamique** : il n'est donc pas nécessaire de demander à **AAPS**, par une Automatisation, de donner plus d'insuline en cas de **glycémie** élevée.
 
 ```
 
