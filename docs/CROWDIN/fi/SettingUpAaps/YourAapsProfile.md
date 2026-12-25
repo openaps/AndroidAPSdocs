@@ -329,7 +329,7 @@ Nyt voit siirtyä [Profiili-näkymään](#your-aaps-profile-create-and-edit-prof
 
 ### Profiilien muokkaaminen Nightscoutista
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+**AAPS** 4.0.2:sta alkaen **AAPS** ei ota vastaan Nightscoutin profiilieditorissa tehtyjä **profiilin** muutoksia (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)). Muokkaa **profiilia** **AAPS**:ssä tai pariksi yhdistetyssä **AAPSClientissa**.
 
 (your-aaps-profile-compare-profiles)=
 ### Kahden profiilin vertailu
