@@ -25,7 +25,7 @@ Jei jūs (arba jūsų **AAPSClient** sekėjas) vis dar sinchronizavote su senuoj
 
 - Atidarykite **[Konfigūracija](../SettingUpAaps/ConfigBuilder.md) → Ryšys → NSClientV3**.
 - Įveskite savo **Nightscout URL** ir **prieigos raktą** (NSClientV3 naudoja prieigos raktą (access token), *ne* senąjį API slaptažodį (API secret) – žr. [prieigos rakto sukūrimas](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Jūsų Nightscout svetainė turi palaikyti **API v3** (Nightscout 15 arba naujesnė versija). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Jūsų Nightscout svetainė turi palaikyti **API v3** (Nightscout 15 arba naujesnė versija). Nuo **AAPS** 4.0.2 reikia Nightscout **15.0.9** arba naujesnės versijos, žr. [Maistas bendrinamas per Nightscout](#v4changes-food-sync).
 - Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 - Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -164,23 +164,23 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Maistas bendrinamas per Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Iki **AAPS** 4.0.1 imtinai maisto sąrašas iš Nightscout buvo gaunamas tik per **pilną sinchronizaciją**, o **AAPS** atlikti maisto pakeitimai į Nightscout nepatekdavo.
 
 From **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Maisto produktas, pridėtas arba pakeistas Nightscout, patenka į **AAPS** be **pilnos sinchronizacijos**.
+- Pagrindinis telefonas įkelia savo maisto pakeitimus į Nightscout. Tai vienintelis telefonas, kuris įrašo maistą į Nightscout.
+- Susietas **AAPSClient**, kurio vaidmuo **Prižiūrintis asmuo** arba aukštesnis, keičia maistą per pagrindinį telefoną, kaip ir kitus įrašus. Kai klientas nesusietas, negali pasiekti pagrindinio telefono arba jo vaidmuo žemesnis, jo maisto sąrašas skirtas tik peržiūrai.
+- Maisto produktas, ištrintas Nightscout (ne **AAPS**), gali likti pagrindiniame telefone. Maisto produktus šalinkite **AAPS**.
+- **AAPS** reikia Nightscout **15.0.9** arba naujesnės versijos. Jei Nightscout versija senesnė, pakeitimas iš **AAPS** gali nepavykti, kai maisto produktas sukurtas Nightscout maisto redaktoriuje, o maisto redaktorius vis dar rodo produktus, kuriuos **AAPS** pašalino. Tada **AAPS** rodo pranešimą *„Nightscout … nepalaikoma“*. Sinchronizacija tęsiama.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Prieš atnaujindami **AAPS**, atnaujinkite savo Nightscout svetainę į 15.0.9 arba naujesnę versiją, žr. [svetainės atnaujinimas](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
