@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Fins a **AAPS** 4.0.1, la llista d'aliments només arribava de Nightscout amb una **Sincronització completa**, i un canvi d'aliment fet a **AAPS** no anava a Nightscout.
 
-From **AAPS** 4.0.2:
+A partir d'**AAPS** 4.0.2:
 
 - Un aliment que s'afegeix o es canvia a Nightscout arriba a **AAPS** sense una **Sincronització completa**.
 - El telèfon principal envia els seus canvis d'aliments a Nightscout. És l'únic telèfon que escriu aliments a Nightscout.
