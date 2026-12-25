@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Συμβατά τηλέφωνα
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
