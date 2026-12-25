@@ -375,7 +375,7 @@ Con NSClientV3, todos los programas que suben datos deben usar la API v3 de Nigh
 
 - Pon tu *URL de Nightscout* (p. ej., <https://yoursitename.yourplatform.dom>).
 - **Asegúrate de que la URL NO tiene /api/v1/ al final.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). En **AAPSClient** puedes escanear en su lugar el código QR del teléfono principal, que crea un token propio para el cliente. Un cliente emparejado con el PIN recibe su propio token del teléfono principal después del emparejamiento. Consulta [El token de Nightscout propio del cliente](#client-master-control-own-token).
+- En Nightscout, crea un *[token de administrador (Admin)](https://nightscout.github.io/nightscout/security/#create-a-token)* (necesitas [Nightscout 15](https://nightscout.github.io/update/update/) para usar la API V3, y **AAPS** 4.0.2 necesita Nightscout 15.0.9 o posterior) e introdúcelo en **Token de acceso de Nightscout** (¡no tu API Secret!). En **AAPSClient** puedes escanear en su lugar el código QR del teléfono principal, que crea un token propio para el cliente. Un cliente emparejado con el PIN recibe su propio token del teléfono principal después del emparejamiento. Consulta [El token de Nightscout propio del cliente](#client-master-control-own-token).
 - Si te quedas atascado en el Objetivo 1, revisa bien que no haya errores de escritura aquí.
 
 (Preferences-nsclient-synchronization)=
