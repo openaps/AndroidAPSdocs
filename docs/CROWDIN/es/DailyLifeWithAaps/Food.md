@@ -1,5 +1,5 @@
 (food)= (food-your-food-database)=
-# Food database
+# Base de datos de alimentos
 
 La base de datos **Comida** es tu lista personal de alimentos guardados. Cada entrada guarda los **carbohidratos** de un alimento (y, si quieres, sus grasas, proteínas, energía y una categoría). Así puedes tener en un solo lugar lo que comes a menudo y empezar un bolo desde un alimento guardado con sus carbohidratos ya rellenados.
 
@@ -47,7 +47,7 @@ Los campos son:
 
 Toca **Guardar** para guardarlo, o **Cancelar** para descartarlo. Al editar un alimento existente, el editor también tiene un botón **Borrar**.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{bdg-info}`AAPS 4.0.2+` **AAPS** te pide confirmación antes de eliminar un alimento. No puedes deshacerlo. (**AAPS** 4.0.1 y anteriores eliminan el alimento enseguida y muestran la acción **Deshacer**.)
 
 ---
 
@@ -66,22 +66,22 @@ El número de **carbohidratos** guardado del alimento pasa directamente al asist
 
 {bdg-info}`AAPS 4.0.2+`
 
-The food list is shared through **Nightscout**, in **both directions**:
+La lista de alimentos se comparte a través de **Nightscout**, en **ambas direcciones**:
 
-- **From Nightscout:** a food that is added or changed in Nightscout comes to **AAPS** by itself. You do not need a **Full sync**.
-- **To Nightscout:** the main phone uploads the foods that you add, change or delete in **AAPS**. It is the only phone that writes food to Nightscout.
-- **On a paired AAPSClient:** a client with the role **Caregiver** or higher changes food through the main phone. If the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only and the screen shows the reason. You can still search the list and use the calculator button.
+- **Desde Nightscout:** un alimento que se añade o se cambia en Nightscout llega a **AAPS** automáticamente. No necesitas una **Sincronización completa**.
+- **Hacia Nightscout:** el teléfono principal sube los alimentos que añades, cambias o eliminas en **AAPS**. Es el único teléfono que escribe alimentos en Nightscout.
+- **En un AAPSClient emparejado:** un cliente con el rol **Cuidador** o superior cambia los alimentos a través del teléfono principal. Si el cliente no está emparejado, no puede conectar con el teléfono principal o tiene un rol inferior, su lista de alimentos es de solo lectura y la pantalla muestra el motivo. Aun así puedes buscar en la lista y usar el botón de calculadora.
 
 ```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-A food that you delete in Nightscout can stay on the main phone. Delete it in **AAPS**, then it is also removed from Nightscout.
+Un alimento que eliminas en Nightscout puede seguir en el teléfono principal. Elimínalo en **AAPS** y así también se elimina de Nightscout.
 ```
 
-This needs Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+Para esto hace falta Nightscout **15.0.9** o posterior, consulta [Los alimentos se comparten a través de Nightscout](#v4changes-food-sync).
 
 ```{admonition} AAPS 4.0.1 and older
 :class: note
-The food list comes from Nightscout only with a **Full sync**. Foods that you add or change in **AAPS** stay on that phone. To share one list between your phones, edit it in the Nightscout food editor.
+La lista de alimentos solo llega de Nightscout con una **Sincronización completa**. Los alimentos que añades o cambias en **AAPS** se quedan en ese teléfono. Para compartir una misma lista entre tus teléfonos, edítala en el editor de alimentos de Nightscout.
 ```
 
 ---
