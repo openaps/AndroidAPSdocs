@@ -1,4 +1,6 @@
-# Upravljanje AAPS-om putem pametnog sata s Wear OS-om
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Ako je **AAPS** morao ograničiti dozu, na primjer zato što je izračunati bolu
     **Petlja i telefon**
     
     * **Način rada** (`SMALL IMAGE` / `ICON`, otvara _izbornik Način rada_): trenutni način rada petlje kao ikona: zatvorena petlja, otvorena petlja, zaštita od niske razine glukoze, suspendirano, odspojeno ili onemogućeno. Dodir otvara izbornik s promjenama načina rada koje su trenutno dopuštene, na primjer **Suspendiraj petlju**, **Odspoji pumpu**, **Nastavi petlju** ili **Ponovno spoji pumpu**. Isti izbornik nalazi se u glavnom izborniku **AAPS-a** pod **Način rada**.
-    * **Baterija uploadera/telefona** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, otvara _Status_): baterija telefona s **AAPS-om**, kao pokazivač s ikonom baterije, kao broj ili samo kao ikona. Osvježava se zajedno s ostalim podacima **AAPS-a**, obično svakih 5 minuta s novim očitanjem.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Osvježava se zajedno s ostalim podacima **AAPS-a**, obično svakih 5 minuta s novim očitanjem.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     Izbornik **Način rada**, otvoren iz komplikacije, glavnog izbornika ili pločice Način rada:
     
