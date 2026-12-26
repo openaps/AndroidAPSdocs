@@ -5,13 +5,13 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Check the [Release Notes](#latestrelease) to see what's new and follow the instructions in the [update manual](./Maintenance/UpdateToNewVersion.md) to update.
+30 noiembrie 2026: Versiunea 4.0.1 este disponibilă. Consultați [Notele de lansare](#latestrelease) pentru a vedea ce este nou și urmați instrucțiunile din [ghidul de actualizare](./Maintenance/UpdateToNewVersion.md) pentru a actualiza.
 
 ```
 
-Android APS (**AAPS**) este un program cu sursă deschisă pentru persoanele care trăiesc cu diabet de tip insulino-dependent. Este un sistem de tip pancreas artificial (APS) care rulează pe telefoanele inteligente cu Android. **AAPS** folosește algoritmul software OpenAPS și are ca scop preluarea sarcinilor unui pancreas adevărat; menținerea nivelului de zahăr din sânge în limite sănătoase prin utilizarea de doze automate de insulină. To use **AAPS** you need **three** compatible devices: **(1)** an Android phone, **(2)** a continuous glucose monitor (CGM), and **(3)** an FDA/CE approved insulin pump. You can also add **(4)** cloud services to remotely control **AAPS**, share your data, and store it on a reporting server, and **(5)** a smartwatch.
+Android APS (**AAPS**) este un program cu sursă deschisă pentru persoanele care trăiesc cu diabet de tip insulino-dependent. Este un sistem de tip pancreas artificial (APS) care rulează pe telefoanele inteligente cu Android. **AAPS** folosește algoritmul software OpenAPS și are ca scop preluarea sarcinilor unui pancreas adevărat; menținerea nivelului de zahăr din sânge în limite sănătoase prin utilizarea de doze automate de insulină. Pentru a folosi **AAPS**, aveți nevoie de **trei** dispozitive compatibile: **(1)** un telefon Android, **(2)** un monitor continuu al glicemiei (CGM) și **(3)** o pompă de insulină aprobată FDA/CE. Puteți adăuga și **(4)** servicii cloud pentru a controla **AAPS** de la distanță, pentru a vă partaja datele și a le stoca pe un server de raportare, precum și **(5)** un ceas inteligent.
 
-This documentation explains how to set up and use **AAPS**. You can navigate through the **AAPS** documentation either through the menu on the left (and the handy **Search docs** function), or by using the [index](#index-aaps-documentation-index) at the bottom of this page.
+Această documentație explică cum se configurează și se folosește **AAPS**. Puteți naviga prin documentația **AAPS** fie din meniul din stânga (și cu ajutorul funcției **Căutare în documentație**), fie folosind [indexul](#index-aaps-documentation-index) de la finalul acestei pagini.
 
 ## Prezentare generală a documentației AAPS
 
@@ -21,28 +21,28 @@ Secțiunea **1) Primii pași**: pagina [Introducere în APS și AAPS](Getting-St
 
 Acum că aveți o înțelegere solidă a procesului, puteți începe să faceți sistemul de buclă închisă **AAPS**.
 
-Section **2) Build the app** explains why you need to build the **AAPS** app yourself rather than just downloading it, and takes you step-by-step through [building it](./SettingUpAaps/BuildingAaps.md) (using a browser, Android Studio, or the command line) and then transferring and installing it on your phone. It starts with an optional step, setting up a [dedicated Google account](./UsefulLinks/DedicatedGoogleAccountForAaps.md) to hold your builds and backups. It also explains [Android developer verification](#android-developer-verification), a change Google is rolling out from September 2026 that affects how self-built apps are installed.
+Secțiunea **2) Construirea aplicației** explică de ce trebuie să construiți singur aplicația **AAPS**, în loc să o descărcați pur și simplu, și vă ghidează pas cu pas prin [construirea ei](./SettingUpAaps/BuildingAaps.md) (într-un browser, cu Android Studio sau din linia de comandă), apoi prin transferul și instalarea ei pe telefon. Începe cu un pas opțional: configurarea unui [cont Google special](./UsefulLinks/DedicatedGoogleAccountForAaps.md) pentru păstrarea versiunilor construite și a copiilor de rezervă. Explică și [verificarea dezvoltatorilor Android](#android-developer-verification), o schimbare pe care Google o introduce din septembrie 2026 și care afectează modul de instalare a aplicațiilor construite chiar de utilizator.
 
-Section **3) Setting up the reporting server** covers choosing and [setting up your reporting server](./SettingUpAaps/SettingUpTheReportingServer.md) (Nightscout or Tidepool) so you can review and share your data.
+Secțiunea **3) Configurarea serverului de raportare** prezintă alegerea și [configurarea serverului de raportare](./SettingUpAaps/SettingUpTheReportingServer.md) (Nightscout sau Tidepool), astfel încât să vă puteți examina și partaja datele.
 
-Section **4) [Configure AAPS](./SettingUpAaps/SetupWizard.md)** covers setting up the **AAPS** app using the setup Wizard, linking it with your CGM app and either a real or virtual insulin pump, as well as linking **AAPS** to your reporting server. You are then introduced to everything **AAPS** can do, through a safe, carefully paced, step-by-step process. This makes sure that you (or your child) are thoroughly familiar and comfortable navigating all the different levels and menu configurations before moving on to the next phase, commonly called the next "Objective". You keep progressing this way until you have enough experience to begin using the more advanced options in the app. Aceste Obiective sunt special concepute astfel încât să deblocheze treptat mai multe posibilități din cadrul **AAPS** și să treacă de la Bucla Deschisă la Bucla Închisă.
+Secțiunea **4) [Configurarea AAPS](./SettingUpAaps/SetupWizard.md)** prezintă configurarea aplicației **AAPS** cu ajutorul asistentului de configurare, conectarea ei la aplicația CGM și la o pompă de insulină reală sau virtuală, precum și conectarea **AAPS** la serverul de raportare. Apoi vi se prezintă tot ce poate face **AAPS**, printr-un proces sigur, atent dozat, pas cu pas. Astfel vă asigurați că dumneavoastră (sau copilul dumneavoastră) vă familiarizați bine și vă simțiți confortabil cu toate nivelurile și configurațiile de meniu, înainte de a trece la faza următoare, numită de obicei următorul „obiectiv”. Continuați astfel până când aveți destulă experiență pentru a începe să folosiți opțiunile mai avansate ale aplicației. Aceste Obiective sunt special concepute astfel încât să deblocheze treptat mai multe posibilități din cadrul **AAPS** și să treacă de la Bucla Deschisă la Bucla Închisă.
 
-Section **5) [Daily life with AAPS](./DailyLifeWithAaps/AapsScreens.md)** covers key **AAPS** features, to help you use (and customize) **AAPS**. This includes understanding the screens, carbs-on-board, sensitivity, DynamicISF, profile switching, temp targets, extended carbs (or eCarbs), automations, and [reviewing your data](./Maintenance/Reviewing.md) in the history browser and statistics. It also covers frequent topics like how to manage different types of meals, how to deal with cannula and sensor changes, smartphone updates, daylight saving changes, [traveling with AAPS](DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md), and sports. Întrebările obișnuite și răspunsurile sunt localizate în secțiunea de depanare.
+Secțiunea **5) [Viața zilnică cu AAPS](./DailyLifeWithAaps/AapsScreens.md)** prezintă funcțiile principale ale **AAPS**, pentru a vă ajuta să folosiți (și să personalizați) **AAPS**. Aceasta include înțelegerea ecranelor, a carbohidraților activi (COB), a sensibilității, ISF dinamic, schimbarea de profil, ținte temporare, carbohidrați extinși (sau eCarbs), automatizări și [revizuirea datelor dumneavoastră](./Maintenance/Reviewing.md) în istoric și în statistici. Tratează și subiecte frecvente, precum gestionarea diferitelor tipuri de mese, schimbarea canulei și a senzorului, actualizările telefonului, trecerea la ora de vară sau de iarnă, [călătoriile cu AAPS](DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) și sportul. Întrebările obișnuite și răspunsurile sunt localizate în secțiunea de depanare.
 
 Secțiunea **6) [Funcțiile AAPS de la distanță](./RemoteFeatures/RemoteControl.md)** prezintă unul dintre marile puncte forte ale **AAPS**. Există o gamă largă de posibilități pentru trimiterea de la distanță a comenzilor către sau pur și simplu urmărirea datelor din **AAPS**. Acest lucru este la fel de util pentru îngrijitorii care doresc să folosească **AAPS** pentru minori, și pentru adulții cu diabet, care fie doresc să își monitorizeze mai ușor nivelurile de zahăr (și alte metrice) și pe alte dispozitive (pe ceas, în mașină _șamd_) decât pe telefon, sau care au persoane apropiate care doresc să-i monitorizeze. Acestă secțiune oferă, de asemenea, ghidaj pentru utilizarea Android Auto astfel încât să puteți vedea nivelurile glicemiei în autoturism.
 
-Section **7) [Wear OS smartwatches](./WearOS/BuildingAapsWearOS.md)** gives information and procedures to use an Android **Wear OS** smartwatch with the dedicated **AAPS** watchfaces or custom watchfaces, either as a remote control of your phone or just a display indicator.
+Secțiunea **7) [Ceasuri inteligente Wear OS](./WearOS/BuildingAapsWearOS.md)** oferă informații și proceduri pentru a folosi un ceas inteligent Android **Wear OS** cu fețele de ceas dedicate **AAPS** sau cu fețe de ceas personalizate, fie ca telecomandă pentru telefon, fie doar ca indicator de afișare.
 
 
-Section **8) [Maintenance of AAPS](./Maintenance/ExportImportSettings.md)** covers how to export and back up your settings (which is very important in case you lose/break your phone), gives the latest version notes, details how to update **AAPS** and explains what happens when a version reaches its end of life. Te poți aștepta la o nouă versiune și 2-3 actualizări necesare pe an. Este necesar să faci aceste actualizări ca în cazul tuturor aplicațiilor software, deoarece erorile minore sunt eliminate, și apar îmbunătățiri ale **AAPS**. Există o secțiune dedicată depanării aspectelor ce țin de "actualizare" cu întrebările comune.
+Secțiunea **8) [Mentenanța AAPS](./Maintenance/ExportImportSettings.md)** explică cum se exportă și se salvează setările (foarte important în cazul în care vă pierdeți sau vă stricați telefonul), prezintă notele ultimei versiuni, detaliază cum se actualizează **AAPS** și explică ce se întâmplă când o versiune ajunge la sfârșitul duratei de viață. Te poți aștepta la o nouă versiune și 2-3 actualizări necesare pe an. Este necesar să faci aceste actualizări ca în cazul tuturor aplicațiilor software, deoarece erorile minore sunt eliminate, și apar îmbunătățiri ale **AAPS**. Există o secțiune dedicată depanării aspectelor ce țin de "actualizare" cu întrebările comune.
 
-Section **9) [Help & Troubleshooting](GettingHelp/WhereCanIGetHelp.md)** should help direct you to the best places to go to find general help with **AAPS**. It is the single place to go when something is not working: the [Troubleshooting](GettingHelp/GeneralTroubleshooting.md) hub collects, by topic, the solutions to the most common problems, and the [FAQ](UsefulLinks/FAQ.md) answers frequent questions. Acest lucru e foarte important pentru a putea intra în contact cu ceilalți cât mai repede posibil, pentru a clarifica întrebările și a rezolva capcanele obișnuite. O mulțime de persoane deja folosesc **AAPS** cu succes, dar cu toții avem la un moment dat o întrebare pe care nu o putem rezolva singuri. Datorită numărului mare de utilizatori, timpii de răspuns ai întrebărilor sunt de obicei foarte rapizi, de obicei doar câteva ore. Nu-ți face griji în legătură cu cerutul de ajutor, nu există nicio întrebare care să fie proastă! Încurajăm utilizatorii de orice/toate nivelurile de experiență să pună cât de multe întrebări sunt de părere că este necesar pentru a-i ajuta să pună în funcțiune sistemul în condiții de siguranță. Această secțiune include depanarea generală pentru **AAPS** și **AAPSClient** (o aplicație companion de urmărire) precum și explicarea felului în care se trimit datele **AAPS** (jurnalele) către dezvoltatori pentru investigații, dacă crezi că există o problemă tehnică cu **AAPS** ce necesită inspecție.
+Secțiunea **9) [Ajutor și depanare](GettingHelp/WhereCanIGetHelp.md)** vă îndrumă către cele mai bune locuri unde puteți găsi ajutor general pentru **AAPS**. Este locul unde mergeți când ceva nu funcționează: centrul [Depanare](GettingHelp/GeneralTroubleshooting.md) adună, pe teme, soluțiile pentru cele mai frecvente probleme, iar pagina [FAQ](UsefulLinks/FAQ.md) răspunde la întrebările frecvente. Acest lucru e foarte important pentru a putea intra în contact cu ceilalți cât mai repede posibil, pentru a clarifica întrebările și a rezolva capcanele obișnuite. O mulțime de persoane deja folosesc **AAPS** cu succes, dar cu toții avem la un moment dat o întrebare pe care nu o putem rezolva singuri. Datorită numărului mare de utilizatori, timpii de răspuns ai întrebărilor sunt de obicei foarte rapizi, de obicei doar câteva ore. Nu-ți face griji în legătură cu cerutul de ajutor, nu există nicio întrebare care să fie proastă! Încurajăm utilizatorii de orice/toate nivelurile de experiență să pună cât de multe întrebări sunt de părere că este necesar pentru a-i ajuta să pună în funcțiune sistemul în condiții de siguranță. Această secțiune include depanarea generală pentru **AAPS** și **AAPSClient** (o aplicație companion de urmărire) precum și explicarea felului în care se trimit datele **AAPS** (jurnalele) către dezvoltatori pentru investigații, dacă crezi că există o problemă tehnică cu **AAPS** ce necesită inspecție.
 
-Section **10)** covers **[Advanced AAPS options](./AdvancedOptions/FullClosedLoop.md)** such as how to progress from using **AAPS** for hybrid-closed looping (bolusing for meals _etc._) to full closed looping (no bolusing), how to [tune your profile](./GettingHelp/ProfileTuning.md) and use Autotune, and details development and engineering modes. Majoritatea utilizatorilor se descurcă bine cu versiunea principală sau "Master" de **AAPS** fără să se mai uite la aceste opțiuni, această secțiune este pentru utilizatorii care au deja un control bun și caută să își îmbunătățească în continuare configurarea.
+Secțiunea **10)** tratează **[Opțiuni avansate AAPS](./AdvancedOptions/FullClosedLoop.md)**, cum ar fi trecerea de la utilizarea **AAPS** în buclă hibrid-închisă (bolusare pentru mese _etc._) la bucla complet închisă (fără bolusare), cum să [ajustați profilul](./GettingHelp/ProfileTuning.md) și să folosiți Autotune, precum și detalii despre modurile de dezvoltare și de inginerie. Majoritatea utilizatorilor se descurcă bine cu versiunea principală sau "Master" de **AAPS** fără să se mai uite la aceste opțiuni, această secțiune este pentru utilizatorii care au deja un control bun și caută să își îmbunătățească în continuare configurarea.
 
 În secțiunea **11) [Cum să susțineți AAPS](SupportingAaps/HowCanIHelp.md)** găsiți informații despre cum puteți sprijini acest proiect. Puteți dona bani, echipamente sau expertiză. Puteți sugera sau face chiar dumneavoastră modificări în documentație, puteți ajuta la [traducerea documentației](SupportingAaps/Translations.md) și vă puteți dona datele prin proiectul Open Humans.
 
-Secțiunea **12) Resurse** conține documentație arhivată sau suplimentară, inclusiv o subsecțiune pentru [medici](UsefulLinks/ClinicianGuideToAaps.md) interesați de tehnologia de pancreas artificial cu sursă deschisă, cum este **AAPS**, sau pentru pacienții care doresc să împărtășească astfel de informații cu medicii lor; acest subiect este tratat și în introducere. Mai multe referințe și resurse pentru diabet și sisteme buclă închisă sunt conținute, de asemenea, în această secțiune. It includes the [Glossary](./UsefulLinks/Glossary.md), a list of the acronyms (or short-term names) used throughout **AAPS**. Aici trebuie venit pentru a afla ce înseamnă termenii ISF sau TT, spre exemplu.
+Secțiunea **12) Resurse** conține documentație arhivată sau suplimentară, inclusiv o subsecțiune pentru [medici](UsefulLinks/ClinicianGuideToAaps.md) interesați de tehnologia de pancreas artificial cu sursă deschisă, cum este **AAPS**, sau pentru pacienții care doresc să împărtășească astfel de informații cu medicii lor; acest subiect este tratat și în introducere. Mai multe referințe și resurse pentru diabet și sisteme buclă închisă sunt conținute, de asemenea, în această secțiune. Include [Glosarul](./UsefulLinks/Glossary.md), o listă cu acronimele (sau denumirile scurte) folosite în **AAPS**. Aici trebuie venit pentru a afla ce înseamnă termenii ISF sau TT, spre exemplu.
 
 
  ### Doriți să începeți cu **AAPS**? Citiți mai multe despre **AAPS** în [Introducere](Getting-Started/Introduction.md).
@@ -51,7 +51,7 @@ Secțiunea **12) Resurse** conține documentație arhivată sau suplimentară, i
 :class: pericol
 Siguranța **AAPS** se bazează pe caracteristicile de siguranță ale hardware-ului dumneavoastră (telefon, pompă, CGM). Utilizați numai o pompă de insulină și un senzor de monitorizare continuă a glicemiei (CGM) care sunt complet funcționale și aprobate de către FDA/CE. Nu utilizați echipamente, pompe de insulină și CGM, stricate, modificate sau auto-construite. Utilizați doar materialele consumabile originale (inseratoare, canule și rezervoare de insulină) aprobate de către producător pentru a fi utilizate cu pompa și cu senzorul dumneavoastră. Utilizarea unor materiale netestate sau modificate poate cauza inexactitate și erori în dozarea insulinei, ceea ce duce la riscuri semnificative pentru utilizator. 
 
-Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece aceștia scad concentrația de zahăr din sânge. You increase the risk of diabetic ketoacidosis (DKA) due to reduced insulin delivery and hypoglycemia due to lowered blood sugar levels. 
+Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece aceștia scad concentrația de zahăr din sânge. Creșteți riscul de cetoacidoză diabetică (DKA) din cauza administrării reduse de insulină și riscul de hipoglicemie din cauza scăderii nivelului de zahăr din sânge. 
 ```
 
 ```{admonition} Disclaimer
@@ -61,7 +61,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 - Folosirea codului de pe github.com este fără garanție sau suport formal de orice fel. Vă rugăm să examinați fișierul LICENSE al acestui depozit pentru mai multe detalii.
 - Toate numele produselor și firmelor, mărcile comerciale, mărcile de serviciu, mărcile înregistrate și mărcile de serviciu înregistrate sunt proprietatea titularilor lor. Utilizarea lor este în scop informativ și nu implică nicio afiliere sau aprobare din partea acestora.
 
-**AAPS** has no association with, and is not endorsed by: [SOOIL](http://www.sooil.com/eng/), [Dexcom](https://www.dexcom.com/), [Accu-Chek, Roche Diabetes Care](https://www.accu-chek.com/), [Insulet](https://www.insulet.com/), [Medtronic](https://www.medtronic.com/), [Diaconn](https://www.diaconn.com/en/index.html), [EOFlow](http://www.eoflow.com/), [MicroTech Medical (Equil)](https://www.microtechmd.com/), [Medtrum](https://www.medtrum.com/), [Senseonics (Eversense)](https://www.senseonics.com/), [i-SENS (CareSens)](https://i-sens.com/), [POCTech](https://poctechcorp.com/en/), [Ottai](https://ottai.com/) or [Syai](https://www.syai.com/).
+**AAPS** nu are nicio legătură cu și nu este susținut de: [SOOIL](http://www.sooil.com/eng/), [Dexcom](https://www.dexcom.com/), [Accu-Chek, Roche Diabetes Care](https://www.accu-chek.com/), [Insulet](https://www.insulet.com/), [Medtronic](https://www.medtronic.com/), [Diaconn](https://www.diaconn.com/en/index.html), [EOFlow](http://www.eoflow.com/), [MicroTech Medical (Equil)](https://www.microtechmd.com/), [Medtrum](https://www.medtrum.com/), [Senseonics (Eversense)](https://www.senseonics.com/), [i-SENS (CareSens)](https://i-sens.com/), [POCTech](https://poctechcorp.com/en/), [Ottai](https://ottai.com/) sau [Syai](https://www.syai.com/).
 
 ```
 
@@ -69,7 +69,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 
 ## Indexul documentației AAPS
 
-### Using this documentation
+### Utilizarea acestei documentații
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Primii pași
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Construirea aplicației
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Configurarea serverului de raportare
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Configurarea AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Viața de zi cu zi cu AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Funcțiile AAPS de la distanță
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Ceasuri inteligente Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Mentenanța AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Ajutor & depanare
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Opțiuni avansate AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Cum să susțineți AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Nu utilizați **AAPS** dacă iei inhibitori SGLT-2 (glifozine), deoarece acești
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Resurse
 
 ```{toctree}
 ./UsefulLinks/Glossary.md
