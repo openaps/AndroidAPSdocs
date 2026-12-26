@@ -46,7 +46,7 @@ Si feu servir l'aplicació d'AAPS per al rellotge per fer un bolus o canviar la 
 
 Si us traieu la bomba per dutxar-vos, banyar-vos, nedar, fer esport o altres activitats, heu de dir a AAPS que no es lliura insulina, perquè l'IOB sigui correcte.
 
-Podeu desconnectar la bomba amb la [icona del llaç](#AapsScreens-loop-status) a la pantalla principal d'AAPS: premeu-la i seleccioneu **Desconnectar bomba** amb la durada que necessiteu. Si l'activitat dura més del previst, torneu a prémer la icona i trieu una durada nova: no cal reconnectar primer. Vegeu [Desconnectar la bomba per dutxar-se o fer activitat](#pumps-cannulas-disconnecting) per saber com evitar la falta d'insulina durant desconnexions llargues.
+The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Vegeu [Desconnectar la bomba per dutxar-se o fer activitat](#pumps-cannulas-disconnecting) per saber com evitar la falta d'insulina durant desconnexions llargues.
 
 #### Recomanacions que no es basen en una sola lectura del CGM
 
@@ -407,7 +407,7 @@ La marca d'avís vermella a la drecera de l'origen de glucèmia és una funció 
 
 Una marca d'avís vermella a la drecera de l'origen de glucèmia a la barra inferior (el triangle vermell de les versions antigues) vol dir que teniu glucèmies duplicades i AAPS no pot calcular les deltes amb precisió. El llaç tancat passa al mode **Suspensió per glucèmia baixa (LGS)**: continua reduint o suspenent la basal per protegir-vos de les hipoglucèmies, però no dona insulina de correcció. Per fer desaparèixer l'avís, heu d'eliminar una glucèmia de cada valor duplicat. Toqueu la drecera per obrir la [pantalla de l'origen de glucèmia](#aaps-screens-bg-source): el duplicat apareix marcat en vermell. Manteniu premuda una línia que vulgueu eliminar, marqueu una de cada parella de línies duplicades i toqueu la icona de la paperera. Potser haureu de restablir les bases de dades d'AAPS si hi ha massa glucèmies duplicades. En aquest cas, també perdreu les estadístiques, l'IOB, el COB i el perfil seleccionat.
 
-Quan l'avís desapareix, AAPS no torna sol al **Llaç tancat**. Premeu la icona del llaç a la pantalla principal i torneu a seleccionar **Llaç tancat**.
+Quan l'avís desapareix, AAPS no torna sol al **Llaç tancat**. Tap the BG circle on the main screen and select **Closed Loop** again.
 
 Possible origen del problema: xDrip i/o NS que omplen glucèmies antigues (backfilling).
 
