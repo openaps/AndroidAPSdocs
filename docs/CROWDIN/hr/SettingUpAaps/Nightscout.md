@@ -6,7 +6,7 @@
 
 Nightscout je poslužitelj za izvješća i nadzor za **AAPS**: **AAPS** u njega prenosi vaše podatke, a vi ili osobe koje se brinu o vama gledate ih na web stranici Nightscouta ili u aplikacijama za praćenje. Na njemu su vaši medicinski podaci, profili i tretmani, zato je dobro razmisliti o zaštiti vaše Nightscout stranice.
 
-U **AAPS**-u 4 daljinsko upravljanje ne ide preko web stranice Nightscouta. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Daljinske naredbe umjesto toga dolaze s uparenog **AAPSClienta** – pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control).
+U **AAPS**-u 4 daljinsko upravljanje ne ide preko web stranice Nightscouta. Tretmane ili ciljeve upisane izravno u Nightscout **AAPS** **ne primjenjuje** (pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode)). Daljinske naredbe umjesto toga dolaze s uparenog **AAPSClienta** – pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control).
 
 Budite iznimno oprezni ako Nightscout koristite kao izvor podataka o GUK-u za AAPS.
 
@@ -20,12 +20,12 @@ Nightscout `API_SECRET` je glavna lozinka vaše stranice: nemojte je javno dijel
 
 ### Postavke AAPS-a
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Od verzije **AAPS** 4.0.2 nema postavki za ono što **AAPS** šalje u Nightscout ili preuzima iz njega:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** šalje sve svoje podatke u Nightscout, uključujući GUK. Ako je Nightscout vaš izvor GUK-a, GUK se ne šalje ponovno.
+* **AAPS** iz Nightscouta preuzima samo GUK (kada je Nightscout vaš izvor GUK-a), popis hrane i podatke **Potpune sinkronizacije** (samo ono što je zapisao glavni uređaj s **AAPS-om**). Promjene profila, tretmani i privremeni ciljevi uneseni u Nightscout ne koriste se.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Pojedinosti potražite u odjeljku [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode).
 
 ### Dodatne sigurnosne postavke
 
