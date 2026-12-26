@@ -189,7 +189,7 @@ Els botons de la part inferior de la pantalla de la bomba canvien segons l'estat
 - **Silenciar alertes:** Atura els bips d'alerta del pod (per exemple, de caducitat del pod o de reservori baix). Només es mostra mentre el pod té una alerta activa. Vegeu [Silenciar les alertes del pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Reprendre lliurament:** Reprèn el lliurament d'insulina d'un pod suspès. Només es mostra quan el lliurament està suspès. Vegeu [Reprendre el lliurament d'insulina](#omnipod-dash-resuming-insulin-delivery).
-  - *No hi ha cap botó **Suspendre**. Per aturar el lliurament d'insulina una estona, feu servir **Desconnectar bomba** des de la [icona del llaç](#AapsScreens-loop-status) a la pantalla principal: vegeu [Desconnectar la bomba](#pumps-cannulas-disconnecting).*
+  - *No hi ha cap botó **Suspendre**. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
 
 - **Configurar hora:** Posa el pod a la zona horària del telèfon tornant a enviar el vostre **perfil** basal. Només es mostra quan la zona horària del pod és diferent de la del telèfon.
 
@@ -533,7 +533,7 @@ Per a problemes coneguts amb connexions Bluetooth, talls de connexió amb bombes
 
 ### Lliurament suspès
 
-  - La pantalla de la bomba DASH no té cap botó **Suspendre**. Per aturar el lliurament d'insulina una estona, premeu la [icona del llaç](#AapsScreens-loop-status) a la pantalla principal i seleccioneu **Desconnectar bomba** amb la durada que necessiteu. **AAPS** posa una **TBR** de zero al pod i manté correcte el vostre **IOB**. Vegeu [Desconnectar la bomba](#pumps-cannulas-disconnecting).
+  - La pantalla de la bomba DASH no té cap botó **Suspendre**. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** posa una **TBR** de zero al pod i manté correcte el vostre **IOB**. Vegeu [Desconnectar la bomba](#pumps-cannulas-disconnecting).
   - Durant els **canvis de perfil**, DASH ha de suspendre el lliurament abans d'establir el nou **perfil** basal. Si la comunicació falla entre les dues ordres, el lliurament pot quedar suspès. Quan passa això:
      - No hi haurà lliurament d'insulina, això inclou la basal, els SMB, els bolus manuals, etc.
      - Pot aparèixer un avís que una de les ordres no està confirmada: depèn de quan s'ha produït l'error.
