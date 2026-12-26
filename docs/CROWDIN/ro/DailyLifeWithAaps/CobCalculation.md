@@ -65,13 +65,14 @@ Dacă se folosește absorbția minimă de carbohidrați (min_5m_carbimpact) în 
 - Aveți grijă să nu supradozați și să nu acumulați insulină (insulin stacking)!
 
 
+(cob-calculation-why-not-detected)=
 ### De ce algoritmul nu detectează corect COB?
 
 Acest lucru se poate datora faptului că:
 - Este posibil ca utilizatorul să fi supraestimat carbohidrații la introducere.
 - Activitate / exerciții fizice după masa anterioară.
 - Raportul carbohidrați insulină necesită ajustare.
-- Valoarea pentru min_5m_carbimpact este greșită (recomandată este de 8 cu SMB, 3 cu AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Corecție manuală a carbohidraților introduși
