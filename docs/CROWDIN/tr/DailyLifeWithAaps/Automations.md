@@ -155,8 +155,8 @@ Kullanıcının seçebileceği çeşitli ‘Tetikleyiciler’ vardır. Tetikleyi
 **Seçenekler:**
 
 Birkaç koşul şunlarla bağlanabilir:
-* “And”
-* “Or”
+* “Ve”
+* “Veya”
 * “Özel veya” (koşullardan biri, ve yalnızca biri geçerliyse eylem(ler) gerçekleşir)
 
 **Tetikleyici:** zaman ve yinelenen zaman
@@ -177,7 +177,7 @@ Birkaç koşul şunlarla bağlanabilir:
 **Seçenekler:**
 
 * Pasif konumu kullan: **AAPS** konumu yalnızca başka uygulamalar istediğinde alır.
-* Use network location: Location of your Wi-Fi.
+* Ağ konumunu kullan: Wi-Fi'nizin konumu.
 * GPS konumunu kullan (Dikkat! Bu, pilin çok hızlı bitmesine neden olabilir!)
 
 **Tetikleyiciler**: pompa ve sensör verileri
@@ -213,7 +213,7 @@ Listenin geri kalanını görmek için aşağı kaydırın:
 
 **Seçenekler:**
 
-none
+yok
 
 **Eylemler:** **Profil yüzdesi**
 
@@ -389,7 +389,7 @@ Aşağıdaki örnekte **Düşük glikoz geçici hedefi** kuralı (1) (yukarıdak
 
 (automations-troubleshooting)=
 
-## Troubleshooting
+## Sorun giderme
 
 * Sorun: __Otomasyonlarım AAPS tarafından tetiklenmiyor mu?__
 
@@ -407,4 +407,4 @@ Kural, **AAPS**'in bu sürümünün okuyamadığı bir tetikleyici içeriyor; ö
 
 ## Otomasyonlara alternatifler
 
-For advanced users, there are other possibilities to automate tasks using IFTTT or a third party Android app called Automate. 
+İleri düzey kullanıcılar için, IFTTT veya Automate adlı üçüncü taraf Android uygulamasını kullanarak görevleri otomatikleştirmenin başka olanakları da vardır. 
