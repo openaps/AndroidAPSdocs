@@ -14,12 +14,12 @@
 
 ![Το μενού πάνω αριστερά με την επιλογή Διαμόρφωση](../images/v4/Configuration/configuration_menu.png)
 
-Τα πρόσθετα είναι ομαδοποιημένα σε **κατηγορίες** — για παράδειγμα _Εξομάλυνση_, _Βαθμονόμηση_, _Ανίχνευση ευαισθησίας_, _APS_, _Επικοινωνία_ και _Γενικά_. Κάθε γραμμή δείχνει το όνομα της κατηγορίας και, κάτω από αυτό, τα **ενεργοποιημένα** πρόσθετα ως μικρά chips (π.χ. _APS → OpenAPS SMB_). Όταν είναι ενεργοποιημένα πάνω από τρία πρόσθετα, ένα chip **+N** δείχνει πόσα ακόμα υπάρχουν.
+Τα πρόσθετα είναι ομαδοποιημένα σε **κατηγορίες** — για παράδειγμα _Εξομάλυνση_, _Βαθμονόμηση_, _Ανίχνευση ευαισθησίας_, _APS_, _Επικοινωνία_ και _Γενικά_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- Πατήστε το **chip ενός πρόσθετου** για να ανοίξετε απευθείας αυτό το πρόσθετο: τη δική του οθόνη, ή τις ρυθμίσεις του αν δεν έχει οθόνη.
-- Πατήστε την **υπόλοιπη γραμμή** για να ανοίξετε την κατηγορία, όπου ενεργοποιείτε ή απενεργοποιείτε πρόσθετα.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-Η οθόνη **Διαμόρφωση** ανοίγει χωρίς τον κωδικό ρυθμίσεών σας. Αν οι ρυθμίσεις σας είναι [προστατευμένες](#Preferences-settings-protection), ο κωδικός ζητείται όταν ανοίγετε μια κατηγορία, επειδή εκεί γίνεται η εναλλαγή των πρόσθετων.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![Η οθόνη Διαμόρφωση με τη λίστα των κατηγοριών πρόσθετων](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@
 
 Η οθόνη κάθε πρόσθετου ανοίγει με έναν από τους εξής τρόπους (οι καρτέλες και το κουτάκι με το μάτι του **AAPS** v3 δεν υπάρχουν πια, δείτε [Τι άλλαξε στο AAPS v4](#v4-changes)):
 
-- **Διαμόρφωση** → πατήστε το chip του πρόσθετου κάτω από την κατηγορία του, ή ανοίξτε την κατηγορία και πατήστε **Άνοιγμα πρόσθετου**,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - το φύλλο **Διαχείριση** της κάτω γραμμής πλοήγησης, για τις οθόνες που χρησιμοποιείτε πιο συχνά (Προφίλ, Ρυθμίσεις ινσουλίνης, Αντλία, Αυτοματισμός, Τρόφιμα...),
 - ένα κουμπί [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) που προσθέτετε μόνοι σας,
 - τη **γραμμή αναζήτησης** στην κύρια οθόνη.
@@ -343,7 +343,7 @@
 Μπορείτε να δείτε την ευαισθησία σας στην κύρια οθόνη σε ένα [πρόσθετο γράφημα](#AapsScreens-section-g-additional-graphs), αν επιλέξετε SENS% και κοιτάξετε τη λευκή γραμμή. Σημείωση: πρέπει να βρίσκεστε στο [Βήμα 8](#objectives-objective8), ώστε η Ανίχνευση ευαισθησίας/το [Autosens](#Open-APS-features-autosens) να προσαρμόζει αυτόματα την ποσότητα ινσουλίνης που χορηγείται. Πριν φτάσετε σε αυτό το βήμα, το ποσοστό Autosens / η γραμμή στο γράφημά σας εμφανίζεται μόνο για πληροφόρηση.
 
 ### Ρύθμιση απορρόφησης
-Αν χρησιμοποιείτε το Oref1 με **SMB**, πρέπει να αλλάξετε το **min_5m_carbimpact** σε 8. Η τιμή χρησιμοποιείται μόνο όταν λείπουν μετρήσεις **CGM** ή όταν η σωματική άσκηση «καταναλώνει» όλη την άνοδο της γλυκόζης αίματος που αλλιώς θα έκανε το **AAPS** να μειώνει τους COB. Όταν η [απορρόφηση υδατανθράκων](../DailyLifeWithAaps/CobCalculation.md) δεν μπορεί να υπολογιστεί δυναμικά από τις αντιδράσεις του αίματός σας, εφαρμόζει μια προεπιλεγμένη μείωση στους υδατάνθρακές σας. Ουσιαστικά είναι μια βαλβίδα ασφαλείας.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Η τιμή χρησιμοποιείται μόνο όταν λείπουν μετρήσεις **CGM** ή όταν η σωματική άσκηση «καταναλώνει» όλη την άνοδο της γλυκόζης αίματος που αλλιώς θα έκανε το **AAPS** να μειώνει τους COB. Όταν η [απορρόφηση υδατανθράκων](../DailyLifeWithAaps/CobCalculation.md) δεν μπορεί να υπολογιστεί δυναμικά από τις αντιδράσεις του αίματός σας, εφαρμόζει μια προεπιλεγμένη μείωση στους υδατάνθρακές σας. Ουσιαστικά είναι μια βαλβίδα ασφαλείας.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@
 - [Αυτόματο ISF](#Open-APS-features-auto-isf)
   - Πειραματικός αλγόριθμος για προχωρημένους χρήστες. Εμφανίζεται στη λίστα μόνο αφού ολοκληρωθούν τα Βήματα.
 
-Αν αλλάζετε από τον αλγόριθμο AMA στον SMB, το _min_5m_carbimpact_ πρέπει να αλλάξει χειροκίνητα σε **8** (προεπιλεγμένη τιμή για το SMB) στις [Ρυθμίσεις → Ρύθμιση απορρόφησης](#Preferences-min_5m_carbimpact).
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## Κύκλωμα
 
