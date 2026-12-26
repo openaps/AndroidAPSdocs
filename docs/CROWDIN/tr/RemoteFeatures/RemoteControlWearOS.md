@@ -1,4 +1,6 @@
-# Wear OS akıllı saatiniz üzerinden AAPS'in kullanımı
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Güncel toplam sonuç sayfasında gösterilir; böylece onaylamak üzere olduğu
     **Döngü ve telefon**
     
     * **Çalışma modu** (`SMALL IMAGE` / `ICON`, _Çalışma modu seçicisini_ açar): geçerli döngü modu simge olarak: kapalı döngü, açık döngü, düşük glikozda askıya alma, askıya alındı, bağlantı kesildi veya devre dışı. Dokunma, o anda izin verilen mod değişikliklerini içeren bir seçici açar, örneğin **Döngüyü askıya al**, **Pompa bağlantısını kes**, **Döngüyü devam ettir** veya **Pompayı tekrar bağla**. Aynı seçici **AAPS** ana menüsünde **Çalışma modu** altında da bulunur.
-    * **Yükleyici/Telefon Pili** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, _Durum_ açar): **AAPS** telefonunun pili; pil simgeli bir gösterge, bir sayı veya yalnızca simge olarak. Diğer **AAPS** verileriyle birlikte, genellikle her 5 dakikada bir yeni okumayla güncellenir.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Diğer **AAPS** verileriyle birlikte, genellikle her 5 dakikada bir yeni okumayla güncellenir.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     Komplikasyondan, ana menüden veya Çalışma modu panelinden açılan **Çalışma modu** seçicisi:
     
