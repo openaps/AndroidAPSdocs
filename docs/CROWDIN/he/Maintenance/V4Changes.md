@@ -26,8 +26,8 @@
 - יש לפתוח את **[הגדרות תצורה](../SettingUpAaps/ConfigBuilder.md) ← תקשורת ← NSClientV3**.
 - יש להזין את **כתובת ה-URL של Nightscout** ואת **אסימון הגישה** (NSClientV3 משתמש באסימון גישה, *לא* ב-API secret הישן — ראו [יצירת אסימון](https://nightscout.github.io/nightscout/security/#create-a-token)).
 - אתר ה-Nightscout שלכם חייב לתמוך ב-**API v3** (Nightscout 15 ומעלה). החל מ-**AAPS** 4.0.2 נדרש Nightscout **15.0.9** ומעלה, ראו [המזון משותף דרך Nightscout](#v4changes-food-sync).
-- Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים. החל מ-**AAPS** 4.0.2 אין להן הגדרה, ראו [הטלפון הראשי רק מעלה נתונים ל-Nightscout](#v4changes-nightscout-upload-only).
+- נתונים ש-**NSClient (v1)** כתב ל-Nightscout לא נלקחים ב**סנכרון מלא**, ראו [הטלפון הראשי רק מעלה נתונים ל-Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 השינוי משפיע רק על האופן שבו האפליקציה מתקשרת עם Nightscout; הנתונים שלכם ב-Nightscout לא משתנים.
@@ -111,7 +111,7 @@
 
 בשדרוג, **AAPS** שומר את האינסולין ואת ה-DIA שכבר נשמרו בהחלפות הפרופיל שלכם מ-v3. אם הוא מוצא רשומות ישנות יותר שבהן האינסולין ידוע אבל ה-DIA לא ידוע, הוא משתמש עבורן ב-DIA ברירת מחדל ומציג הודעה פעם אחת, למשל *בנתונים ישנים יותר לא נרשם משך פעולת אינסולין, לכן נרשמו 9.0 שעות עבור ליומג'ב. יש לבדוק את הגדרות האינסולין שלכם — נתונים שכבר הועברו לא מתעדכנים לאחר מכן.* כשההודעה מופיעה, יש לבדוק את הגדרות האינסולין.
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+כאשר [מייבאים הגדרות](#ExportImportSettings-import-from-aaps-3) שיוצאו מ-**AAPS** 3.x, האינסולין של הגיבוי הזה לא מיובא. אחרי הייבוא, יש לבדוק איזה אינסולין מסומן כ**פעיל** ב**ניהול → הגדרות אינסולין**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,37 +128,37 @@ When you [import settings](#ExportImportSettings-import-from-aaps-3) exported fr
 ב-**AAPS** v4, מכשיר הלקוח והטלפון הראשי **מצומדים** פעם אחת, וכל פקודה חתומה. הטלפון הראשי בודק ומאשר כל פקודה, ומכשיר לקוח יכול עכשיו גם לתת בולוס.
 
 - לכל מכשיר לקוח יש **[תפקיד](#client-master-control-roles)** שמגביל מה מותר לו לעשות.
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- טיפולים ושינויים שהוקלדו ישירות ב-Nightscout (באתר, באפליקציות אחרות) כבר לא מוחלים, ראו [הטלפון הראשי רק מעלה נתונים ל-Nightscout](#v4changes-nightscout-upload-only).
 - כל מכשיר לקוח מקבל **[אסימון Nightscout משלו](#client-master-control-own-token)**, רק עם ההרשאות שהוא צריך.
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). כאשר בטלפון הראשי יש אסימון מנהל (admin), הטלפון הראשי מציג קוד QR שמגדיר את מכשיר הלקוח ומצמד אותו בסריקה אחת. אם הזנתם בעבר טיפולים באתר של Nightscout, יש להזין אותם מעכשיו במכשיר לקוח מצומד.
+בטלפון הראשי, יש להפעיל את **מתן אפשרות לשליטה ממכשיר לקוח** (ההגדרה כבויה כברירת מחדל). יש לצמד כל **AAPSClient** לטלפון הראשי: ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control). כאשר בטלפון הראשי יש אסימון מנהל (admin), הטלפון הראשי מציג קוד QR שמגדיר את מכשיר הלקוח ומצמד אותו בסריקה אחת. אם הזנתם בעבר טיפולים באתר של Nightscout, יש להזין אותם מעכשיו במכשיר לקוח מצומד.
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## הטלפון הראשי רק מעלה נתונים ל-Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+עד **AAPS** 4.0.1 אפשר היה לבחור בהגדרות NSClient מה **AAPS** מעלה ל-Nightscout ומה הוא לוקח ממנו. כאשר השליטה ממכשיר לקוח הייתה מופעלת, הטלפון הראשי היה ב*מצב מוקשח* ולא קיבל שינויים מ-Nightscout.
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+החל מ-**AAPS** 4.0.2 זו הדרך היחידה שבה הטלפון הראשי פועל:
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- הטלפון הראשי **מעלה** את כל הנתונים שלו ל-Nightscout, כולל ערכי הסוכר. ההגדרות "**העלאת נתונים ל־Nightscout**", "**העלאת נתוני סוכר ל־Nightscout**" (במקור ערכי הסוכר), כל ההגדרות "**קבלת ... מ־Nightscout**" ו-"**שימוש ב־WebSockets**" הוסרו.
+- הוא לוקח מ-Nightscout רק ערכי סוכר (כאשר **נתוני סוכר מ-NSClient** הוא מקור ערכי הסוכר שלו), את רשימת המזון ואת הנתונים של **סנכרון מלא**. טיפולים, יעדים זמניים, שינויי פרופיל, שינויים במצב ההפעלה ומחיקות שנעשו באתר Nightscout או באפליקציות אחרות לא מוחלים.
+- **מתן אפשרות לשליטה ממכשיר לקוח** **כבוי** כברירת מחדל, גם במצב פשוט. ההגדרה נמצאת ב**ניהול → לקוחות מורשים** ובהגדרות NSClient תחת **שליטה מרחוק**. בטלפון ראשי שכבר יש לו מכשירי לקוח מצומדים ההגדרה נשארת מופעלת.
+- הטלפון הראשי משאיר websocket פתוח רק כאשר **מתן אפשרות לשליטה ממכשיר לקוח** מופעל או כאשר Nightscout הוא מקור ערכי הסוכר שלו. אחרת הוא בודק את Nightscout כל 5 דקות, והתראות והכרזות של Nightscout לא מוצגות.
+- **סנכרון מלא** לוקח רק את הנתונים שמכשיר **AAPS** ראשי כתב ל-Nightscout. נתונים מאפליקציות אחרות, ונתונים שנכתבו דרך ה-API הישן v1 של Nightscout (לדוגמה על ידי **NSClient (v1)** או עורך הפרופילים של Nightscout), לא נלקחים. כדי לקחת הכול פעם אחת, יש לשים קובץ ריק בשם `full_sync_all` בתיקייה `AAPS/extra` לפני שמפעילים את **סנכרון מלא**. ראו [מה המכשיר הראשי לוקח מ-Nightscout](#client-master-control-hardened-mode).
+- **AAPSClient** לוקח הכול מ-Nightscout, כמו קודם.
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+אחרי העדכון, **AAPS** ו-**AAPSClient** מציגים פעם אחת הודעה שמסבירה את השינוי. התקנה חדשה לא מציגה אותה.
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+אם נהגתם להזין טיפולים, יעדים זמניים או שינויי פרופיל באתר Nightscout או באפליקציות אחרות, יש להשתמש במקום זאת ב-**AAPSClient** מצומד: להפעיל את **מתן אפשרות לשליטה ממכשיר לקוח** בטלפון הראשי ולצמד את מכשיר הלקוח, ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control).
 ```
 
 ---
