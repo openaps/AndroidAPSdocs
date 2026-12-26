@@ -65,13 +65,14 @@ På skærmbilledet ovenfor blev kulhydratabsorptionen 66% af tiden beregnet med 
 - Pas på, at du ikke overdoserer eller stabler insulin!
 
 
+(cob-calculation-why-not-detected)=
 ### Hvorfor registrerer algoritmen ikke COB korrekt?
 
 Det kan skyldes:
 - Måske har brugeren overvurderet kulhydraterne, da de blev indtastet.
 - Aktivitet / motion efter dit forrige måltid.
 - I:C skal justeres.
-- Værdien for min_5m_carbimpact er forkert (anbefalet er 8 med SMB, 3 med AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Manuel rettelse af indtastede kulhydrater
