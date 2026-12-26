@@ -180,7 +180,7 @@ Autosens观察血糖偏差（正/负/中性）。它将尝试根据这些偏差�
 
 ### 启用 SMB
 
-启用此功能以使用SMB功能。如果禁用此功能，将不会给予任何**SMB**。
+启用此功能以使用SMB功能。如果禁用此功能，将不会给予任何**SMB**。 While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 启用后会出现新的设置。
 
