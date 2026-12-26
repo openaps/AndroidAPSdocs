@@ -65,13 +65,14 @@ En la captura de pantalla de arriba, el 66 % del tiempo la absorción de carbohi
 - ¡Ten cuidado de no ponerte demasiada insulina ni acumular dosis!
 
 
+(cob-calculation-why-not-detected)=
 ### ¿Por qué el algoritmo no detecta correctamente los carbohidratos (COB)?
 
 Las causas pueden ser:
 - Puede que hayas sobrestimado los carbohidratos al introducirlos.
 - Actividad o ejercicio después de tu comida anterior.
 - El I:C necesita un ajuste.
-- El valor de min_5m_carbimpact es incorrecto (el recomendado es 8 con SMB, 3 con AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Corrección manual de los carbohidratos introducidos
