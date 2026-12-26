@@ -189,7 +189,7 @@
 - **將警示靜音：**停止 Pod 警示嗶聲（例如 Pod 即將到期或儲液槽容量不足時的警示）。僅在 Pod 有啟動中的警示時顯示。請參閱[將 Pod 警示靜音](#omnipod-dash-silencing-pod-alerts)。
 
 - **恢復輸注：**恢復已暫停的 Pod 輸注胰島素。僅在輸注暫停時顯示。請參閱[恢復胰島素輸注](#omnipod-dash-resuming-insulin-delivery)。
-  - *沒有 **暫停**按鈕。若要暫停胰島素輸注一段時間，請在主畫面點選[循環圖示](#AapsScreens-loop-status)中的 **中斷幫浦連線**：請參閱[中斷幫浦連線](#pumps-cannulas-disconnecting)。*
+  - *沒有 **暫停**按鈕。 To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
 
 - **設定時間：**再次傳送您的基礎設定檔，將 Pod 的時區更新為與手機相同的時區。僅在 Pod 的時區與手機的時區不同時顯示。
 
@@ -533,7 +533,7 @@ DASH 幫浦畫面會以下列方式顯示胰島素量：
 
 ### 暫停輸送
 
-  - DASH 幫浦畫面沒有 **暫停**按鈕。若要暫停胰島素輸注一段時間，請點選主畫面上的[循環圖示](#AapsScreens-loop-status)，並選取 **中斷幫浦連線**，再設定所需的持續時間。 **AAPS** 會在 Pod 上設定為零的 **臨時基礎率**，並確保您的 **活性胰島素**數值正確。請參閱[中斷幫浦連線](#pumps-cannulas-disconnecting)。
+  - DASH 幫浦畫面沒有 **暫停**按鈕。 To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** 會在 Pod 上設定為零的 **臨時基礎率**，並確保您的 **活性胰島素**數值正確。請參閱[中斷幫浦連線](#pumps-cannulas-disconnecting)。
   - 在**設定檔切換**期間，DASH 必須在設置新的基礎**設定檔**之前暫停送藥。如果兩個指令之間的通訊失敗，則輸送可能會保持暫停。當這種情況發生時：
      - 將不會有胰島素輸送，包括基礎率、SMB、手動注射等。
      - 可能會通知某個指令未確認：這取決於失敗發生的時間。
