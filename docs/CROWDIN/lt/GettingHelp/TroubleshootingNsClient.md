@@ -8,7 +8,7 @@ Jei niekas jūsų neseka per Nightscout, galite pristabdyti NSClient ir taip tau
 
 * Kaip atpažinti nestabilų ryšį?
 
-Atidarykite NSClient ekraną (**Konfigūracija** > **Ryšys** > **NSClientV3** > **Atidaryti įskiepį**) ir stebėkite lauką **Būsena** ir žurnalą. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Jei matote daug pakartotinių prisijungimų, yra problema.
+Atidarykite NSClient ekraną (**Konfigūracija** > **Ryšys** > **NSClientV3** > **Atidaryti įskiepį**) ir stebėkite lauką **Būsena** ir žurnalą. Kol naudojamas websocket (programėlėje **AAPSClient** – visada; pagrindiniame telefone – kol įjungta **Leisti valdyti iš kliento** arba Nightscout yra glikemijos šaltinis), būsena turi likti "connected" (prisijungta), o žurnale beveik neturi būti pranešimų apie pakartotinį prisijungimą. Be websocket pagrindinis telefonas tikrina Nightscout kas 5 minutes. Jei matote daug pakartotinių prisijungimų, yra problema.
 
 * Paleisti iš naujo
 
@@ -24,7 +24,7 @@ Android gali perjungti jūsų telefoną į miego režimą. Patikrinkite, ar tele
 
 Dar kartą patikrinkite NSClient ten, kur stiprus tinklo signalas.
 
-Try another phone.
+Pabandykite kitą telefoną.
 
 * Nightscout
 
@@ -34,17 +34,17 @@ Ryšio problemas Azure galima apeiti taip: Application settings nustatykite HTTP
 
     {admonition} Nuotoliniam valdymui reikia websockets
     :class: important
-    Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. The main phone uses one only while **Allow client control** is on. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Duomenų sinchronizacija vis tiek veikia, bet lėčiau. Jūsų Nightscout talpinimo paslauga turi palaikyti websockets.
+    Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. Pagrindinis telefonas jį naudoja tik tol, kol įjungta **Leisti valdyti iš kliento**. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Duomenų sinchronizacija vis tiek veikia, bet lėčiau. Jūsų Nightscout talpinimo paslauga turi palaikyti websockets.
 
 * Iš Nightscout negaunama KG rodmenų
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+Jei **AAPS** prie Nightscout prisijungia teisingai, bet KG rodoma kaip N/A: patikrinkite, ar **Konfigūracija** → **Glikemijos šaltinis** pasirinkta **NSClient glikemija**. **AAPS** ima KG iš Nightscout tik tada.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* Pilna sinchronizacija nieko neįkelia arba įkelia tik maistą
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+**Pilna sinchronizacija** paima tik tuos duomenis, kuriuos į Nightscout įrašė pagrindinis **AAPS** įrenginys (žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode)). Jei tokių duomenų nerandama, NSClient žurnale rašoma "*No records of an AAPS master found, only food is taken*" (nerasta pagrindinio AAPS įrenginio įrašų, paimamas tik maistas). Taip nutinka, kai jūsų duomenis įrašė kitos programėlės arba jie buvo įrašyti per senąją Nightscout API v1. Norėdami paimti viską, kas yra Nightscout, į savo AAPS katalogo poaplankį `extra` (paprastai `AAPS/extra`) įdėkite tuščią failą pavadinimu `full_sync_all` (be failo plėtinio) ir vėl paleiskite **Pilna sinchronizacija**. **AAPS** panaudoja šį failą šiai vienai pilnai sinchronizacijai ir tada jį ištrina.
 
 * Jei vis dar gaunate klaidą...
 
