@@ -26,8 +26,8 @@ Si tú (o tu seguidor **AAPSClient**) aún sincronizabas con el antiguo compleme
 - Abre **[Configuración](../SettingUpAaps/ConfigBuilder.md) → Comunicación → NSClientV3**.
 - Introduce tu **URL de Nightscout** y un **token de acceso** (NSClientV3 usa un token de acceso, *no* el antiguo API secret; consulta [crear un token](https://nightscout.github.io/nightscout/security/#create-a-token)).
 - Tu sitio de Nightscout debe admitir la **API v3** (Nightscout 15 o posterior). Desde **AAPS** 4.0.2 tiene que ser Nightscout **15.0.9** o posterior, consulta [Los alimentos se comparten a través de Nightscout](#v4changes-food-sync).
-- Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos. Desde **AAPS** 4.0.2 no hay ningún ajuste para ellos, consulta [El teléfono principal solo sube datos a Nightscout](#v4changes-nightscout-upload-only).
+- Los datos que **NSClient (v1)** escribió en Nightscout no los toma la **Sincronización completa**, consulta [El teléfono principal solo sube datos a Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 Esto solo afecta a cómo la app se comunica con Nightscout; tus datos en Nightscout no cambian.
@@ -111,7 +111,7 @@ En **AAPS** v4, la insulina marcada como **ACTIVO** en **Administrar → Configu
 
 Al actualizar, **AAPS** conserva la insulina y la DIA que ya guardaron tus cambios de perfil de v3. Si encuentra registros antiguos con una insulina conocida pero sin DIA, usa una DIA predeterminada para ellos y muestra un mensaje una sola vez, por ejemplo *Los registros antiguos no tenían duración de la insulina, por lo que se utilizaron 9,0 horas para Lyumjev. Comprueba tus ajustes de insulina: los registros ya migrados no se actualizan a posteriori* Cuando lo veas, revisa tus ajustes de insulina.
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+Cuando [importas ajustes](#ExportImportSettings-import-from-aaps-3) exportados de **AAPS** 3.x, la insulina de esa copia de seguridad no se importa. Después de importar, comprueba la insulina marcada como **ACTIVO** en **Administrar → Configuración de insulina**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,37 +128,37 @@ En **AAPS** v3, **AAPSClient** controlaba **AAPS** escribiendo tratamientos del 
 En **AAPS** v4, el cliente y el teléfono principal se **emparejan** una vez, y cada comando va firmado. El teléfono principal comprueba y confirma cada comando, y ahora un cliente también puede administrar un bolo.
 
 - Cada cliente tiene un **[rol](#client-master-control-roles)** que limita lo que puede hacer.
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Los tratamientos y cambios escritos directamente en Nightscout (la web, otras apps) ya no se aplican, consulta [El teléfono principal solo sube datos a Nightscout](#v4changes-nightscout-upload-only).
 - Cada cliente recibe un **[token de Nightscout propio](#client-master-control-own-token)** con solo los permisos que necesita.
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). Con un token de administrador en el teléfono principal, este muestra un código QR que configura y empareja el cliente con un solo escaneo. Si antes introducías tratamientos en la web de Nightscout, ahora introdúcelos en un cliente emparejado.
+En el teléfono principal, activa **Permitir control del cliente** (está desactivado por defecto). Empareja cada **AAPSClient** con el teléfono principal: consulta [Control máster ↔ cliente](#client-master-control). Con un token de administrador en el teléfono principal, este muestra un código QR que configura y empareja el cliente con un solo escaneo. Si antes introducías tratamientos en la web de Nightscout, ahora introdúcelos en un cliente emparejado.
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## El teléfono principal solo sube datos a Nightscout
 
 {bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+Hasta **AAPS** 4.0.1 podías elegir en los ajustes de NSClient qué sube **AAPS** a Nightscout y qué toma de él. Mientras el control de clientes estaba activado, el teléfono principal estaba en *modo reforzado* y no tomaba ningún cambio de Nightscout.
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+Desde **AAPS** 4.0.2 esta es la única forma en que funciona el teléfono principal:
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- El teléfono principal **sube** todos sus datos a Nightscout, incluida la glucosa. Los ajustes «**Subir datos a NS**», «**Subir datos de glucemia a Nightscout**» (en la fuente de glucosa), todos los ajustes «**Recibir ... desde NS**» y «**Usar WebSockets**» se han eliminado.
+- De Nightscout solo toma la glucosa (cuando **NSClient BG** es su fuente de glucosa), la lista de alimentos y los datos de una **Sincronización completa**. Los tratamientos, objetivos temporales, cambios de perfil, cambios del modo de funcionamiento y borrados hechos en la web de Nightscout o en otras apps no se aplican.
+- **Permitir control del cliente** está **desactivado** por defecto, también en Modo sencillo. Está en **Administrar → Clientes autorizados** y en los ajustes de NSClient, en **Control remoto**. Un teléfono principal que ya tiene clientes emparejados lo mantiene activado.
+- El teléfono principal solo mantiene un websocket abierto mientras **Permitir control del cliente** está activado o Nightscout es su fuente de glucosa. Si no, consulta Nightscout cada 5 minutos, y las alarmas y los avisos de Nightscout no se muestran.
+- La **Sincronización completa** solo toma los datos que un máster de **AAPS** escribió en Nightscout. Los datos de otras apps, y los datos escritos con la antigua API v1 de Nightscout (por ejemplo por **NSClient (v1)** o por el editor de perfiles de Nightscout), no se toman. Para tomarlo todo una vez, pon un archivo vacío llamado `full_sync_all` en `AAPS/extra` antes de iniciar la **Sincronización completa**. Consulta [Qué toma el máster de Nightscout](#client-master-control-hardened-mode).
+- **AAPSClient** toma todo de Nightscout, como antes.
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+Después de la actualización, **AAPS** y **AAPSClient** muestran una vez una notificación que explica el cambio. Una instalación nueva no la muestra.
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+Si antes introducías tratamientos, objetivos temporales o cambios de perfil en la web de Nightscout o en otras apps, usa en su lugar un **AAPSClient** emparejado: activa **Permitir control del cliente** en el teléfono principal y empareja el cliente, consulta [Control máster ↔ cliente](#client-master-control).
 ```
 
 ---
