@@ -290,7 +290,7 @@ Jei keičiate savo **profilį**, įsitikinkite, kad redaguojate tinkamą **profi
 
 **Profilio pagalbininkas skirtas padėti jums rasti pradinį profilį vaikui. Nors jis pagrįstas dviejų skirtingų ligoninių duomenų rinkiniais, prieš naudodami naują profilį visada pasitarkite su savo gydymo komanda!**
 
-Profilio pagalbininkas siūlo dviejų skirtingų vaikų ligoninių duomenų rinkinius. Tai yra pagalba jums kuriant pradinį profilį jūsų vaikui (iki 18 metų).
+Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
 
 ![Profilio pagalbininkas vaikams 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
