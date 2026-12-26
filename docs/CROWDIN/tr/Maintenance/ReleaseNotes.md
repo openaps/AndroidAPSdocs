@@ -71,6 +71,13 @@ Yayınlanma tarihi: XX-12-2026
 Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavileri, geçici hedefleri, profil değişikliklerini veya çalışma modu değişikliklerini artık almaz. Başka bir telefondan değişiklik yapmak için eşleştirilmiş bir [AAPSClient](../RemoteFeatures/ClientMasterControl.md) kullanın ve ana telefonda **İstemci kontrolüne izin ver** seçeneğini açın.
 ```
 
+**Yeni**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Değiştir**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
 
 **Katkıda bulunanlar**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Tam değişiklik listesi: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
