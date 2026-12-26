@@ -65,13 +65,14 @@
 - 請小心，避免胰島素過量或重複注射！
 
 
+(cob-calculation-why-not-detected)=
 ### 為什麼演算法無法正確偵測 COB？
 
 可能的原因如下：
 - 使用者在輸入碳水化合物時，可能預估量過高，或輸入了碳水化合物，但剩下過多餐點沒有吃完。
 - 先前餐點後的活動/運動.
 - I:C 需要調整.
-- min_5m_carbimpact 的數值不正確（建議使用 SMB 時是 8，使用 AMA 時是3）。
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## 手動修正輸入的碳水化合物
