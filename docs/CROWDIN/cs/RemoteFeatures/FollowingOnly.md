@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Pouze sledování (bez vzdáleného ovládání)
 
 Kromě řady možností pro vzdálené ovládání _a_ sledování **AAPS**, které jsou popsány na stránce [Vzdálené ovládání AAPS](../RemoteFeatures/RemoteControl.md), existuje několik dalších aplikací a zařízení vyvinutých komunitou, které slouží jen ke sledování hodnot (glykémie a dalších informací) bez interakce s **AAPS**.
 
@@ -62,7 +62,7 @@ Výhody (podle zkušeností uživatelů):
 
 * Chytré odložení – neupozorní, pokud se glykémie mění správným směrem
 
-* Je zde záložka Care, která zřejmě umožňuje nastavit nový dočasný cíl na určitou dobu, dočasný cíl smazat nebo zadat sacharidy. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Je zde záložka Care, která zřejmě umožňuje nastavit nový dočasný cíl na určitou dobu, dočasný cíl smazat nebo zadat sacharidy. **AAPS** tyto změny z Nightscoutu nepřebírá, takže nezmění to, co **AAPS** dělá.
 
 Nevýhody (podle zkušeností uživatelů)
 
