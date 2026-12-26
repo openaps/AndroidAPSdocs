@@ -76,7 +76,7 @@ Confirma la insulina que usas. El parche necesita insulina de acción rápida U-
 
 ### Llena el parche con insulina
 
-Llena el parche con 50 a 300 U, según el tiempo que lo vayas a llevar. Pulsa **Guía de insulina** si necesitas las instrucciones de llenado. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Llena el parche con 50 a 300 U, según el tiempo que lo vayas a llevar. Pulsa **Guía de insulina** si necesitas las instrucciones de llenado. Después pulsa **Siguiente** y fija la cantidad de insulina que has cargado; **AAPS** la usa para mostrar la insulina restante. La **Guía de insulina** usa aproximadamente 1 mL de aire y 1 mL de insulina para preparar la jeringa, como en la app oficial.
 
 ### Conecta el parche
 
