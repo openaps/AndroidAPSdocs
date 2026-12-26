@@ -140,6 +140,8 @@ AAPS 會以 160 mg/dL 或 8.9 mmol/L 為目標，持續 1 小時。
 - 將其設為**[情境](Scenes.md)**的一部分（「*臨時目標*」動作），或
 - 使用**自動化**規則（「*開始臨時目標*」／「*停止臨時目標*」）。
 
+While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=
