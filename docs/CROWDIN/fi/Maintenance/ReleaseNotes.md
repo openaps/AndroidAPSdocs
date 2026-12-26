@@ -71,6 +71,13 @@ Julkaisupäivä: XX-12-2026
 Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimuutoksia tai käyttötilan muutoksia, jotka on syötetty Nightscout-verkkosivustolla tai muissa sovelluksissa. Jos haluat tehdä muutoksia toisesta puhelimesta, käytä pariksi yhdistettyä [AAPSClientia](../RemoteFeatures/ClientMasterControl.md) ja kytke pääpuhelimessa päälle **Salli client-ohjaus**.
 ```
 
+**Uutta**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Muutettu**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimu
 
 **Tekijät**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Täydellinen muutosloki: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
