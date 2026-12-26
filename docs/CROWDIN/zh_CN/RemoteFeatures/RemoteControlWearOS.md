@@ -1,4 +1,6 @@
-# 通过您的Wear OS智能手表操作AAPS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@
     **闭环和手机**
     
     * **运行模式**（`SMALL IMAGE` / `ICON`，打开 _运行模式选择器_）：用图标显示当前的闭环模式：闭环、开环、低血糖暂停、已暂停、已断开或已禁用。点击后会打开一个选择器，列出当前允许的模式更改，例如 **暂停闭环**、**断开泵连接**、**恢复闭环** 或 **重新连接泵**。 **AAPS** 主菜单中的 **运行模式** 下也有同样的选择器。
-    * **上传器/手机电池**（`RANGED VALUE` / `SHORT TEXT` / `ICON`，打开 _状态_）：运行 **AAPS** 的手机的电量，可显示为带电池图标的仪表、数字，或只显示图标。它与其他 **AAPS** 数据一起更新，通常每 5 分钟随新的读数更新一次。
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. 它与其他 **AAPS** 数据一起更新，通常每 5 分钟随新的读数更新一次。
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     从小工具、主菜单或运行模式卡片打开的 **运行模式** 选择器：
     
