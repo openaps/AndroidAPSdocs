@@ -22,9 +22,9 @@ Neleiskite jokiai kitai programėlei siųsti duomenų (gliukozės ir terapijos �
 
 Spauskite `Extra Options`(8)
 
-    {admonition} Safety warning
+    {admonition} Saugumo įspėjimas
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
+    Programėlėje xDrip privalote išjungti "Upload treatments", kitaip terapijos įrašai Nightscout ir AAPSClient gali būti dubliuojami, o AAO ir AIO ten bus rodomi klaidingai.
 
 Išjunkite `Upload treatments`(9) ir įsitikinkite, kad **NENAUDOSITE** `Back-fill data` (11).
 
