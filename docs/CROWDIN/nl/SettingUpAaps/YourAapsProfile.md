@@ -329,7 +329,7 @@ Je **Profielen** zijn een kerninstelling van je loopsysteem. Ze zijn erg gevoeli
 
 ### Profielen bewerken vanuit Nightscout
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Vanaf **AAPS** 4.0.2 neemt **AAPS** geen wijzigingen van het **Profiel** meer over die in de Nightscout-profieleditor zijn gemaakt (zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode)). Bewerk het **Profiel** in **AAPS**, of op een gekoppelde **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Twee profielen vergelijken
