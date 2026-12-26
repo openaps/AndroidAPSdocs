@@ -65,13 +65,14 @@ Na captura de tela acima, em 66% do tempo a absorção de carboidratos foi calcu
 - Tenha cuidado para não dar insulina demais nem acumular insulina!
 
 
+(cob-calculation-why-not-detected)=
 ### Por que o algoritmo não detecta o COB corretamente?
 
 Isso pode acontecer porque:
 - Talvez o usuário tenha superestimado os carboidratos ao inseri-los.
 - Atividade / exercício depois da refeição anterior.
 - O I:C precisa de ajuste.
-- O valor de min_5m_carbimpact está errado (o recomendado é 8 com SMB, 3 com AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Correção manual dos carboidratos inseridos
