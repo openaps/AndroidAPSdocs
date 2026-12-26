@@ -121,19 +121,19 @@ Hodnota **glykémie**, pod kterou se podávání inzulínu pozastaví (pozastave
 
 ### DynamicISF upravuje citlivost
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+S DynamicISF se **ISF** vždy počítá dynamicky z **CDD** a aktuální glykémie, ať je toto nastavení zapnuté, nebo vypnuté.
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+Toto nastavení (*„Upravit výpočty citlivosti při použití DynamicISF“*) nahrazuje Autosens jen pro bazál a cíl. Používá poměr **CDD** za posledních 24 h k průměrné **CDD** za 7 dní a podle něj zvyšuje nebo snižuje bazální dávku, stejně jako to dělá Autosens. Pokud jsou zapnuté možnosti úpravy cíle podle citlivosti, upravuje tento poměr také cíl.
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+Na **ISF** se poměr nepoužije, protože vzorec DynamicISF už **CDD** používá. Kdyby se použil znovu, stejná změna citlivosti by se započítala dvakrát.
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+Když je toto nastavení vypnuté, bazál ani cíl se podle citlivosti neupravují. Autosens zůstává vypnutý, dokud je DynamicISF aktivní.
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+Pokud za posledních 24 hodin nebyl podán žádný inzulín (například pumpa byla celý den vypnutá nebo na nulovém dočasném bazálu), je **CDD** za 24 h rovna 0. V takovém případě se žádná úprava neprovede a smyčka běží dál.
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+Den s větším množstvím sacharidů než obvykle zvýší **CDD** za 24 h. Poměr to pak vyhodnotí jako rezistenci a zvýší bazál, i když se vaše citlivost ve skutečnosti nezměnila.
 ```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
