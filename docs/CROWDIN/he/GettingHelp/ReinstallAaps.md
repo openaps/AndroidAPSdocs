@@ -140,7 +140,7 @@
 
 **AAPS** טוען את הנתונים שלכם מ-Nightscout. ביומן מופיע **Full sync finished** כשהטעינה מסתיימת.
 
-Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+סנכרון מלא לוקח רק את הנתונים שמכשיר **AAPS** ראשי כתב ל-Nightscout. אם ביומן כתוב "*No records of an AAPS master found, only food is taken*", ראו [סנכרון מלא לא טוען דבר, או רק מזון](#troubleshooting-nsclient-full-sync-nothing).
 
 ![היומן של NSClientV3 עם Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
