@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Suivi uniquement (sans contrôle à distance)
 
 En plus des nombreuses possibilités pour contrôler _et_ suivre **AAPS** à distance, décrites dans [Contrôle à distance d'AAPS](../RemoteFeatures/RemoteControl.md), la communauté a développé plusieurs autres applications et appareils pour simplement suivre les valeurs (glycémie et autres informations), sans interagir avec **AAPS**.
 
@@ -62,7 +62,7 @@ Avantages (selon les utilisateurs) :
 
 * Pause intelligente : pas d'alerte si la glycémie évolue dans la bonne direction
 
-* Il y a un onglet Care (soins) qui semble permettre de définir une nouvelle cible temporaire pour une durée donnée, de supprimer la cible temporaire ou de saisir des glucides. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Il y a un onglet Care (soins) qui semble permettre de définir une nouvelle cible temporaire pour une durée donnée, de supprimer la cible temporaire ou de saisir des glucides. **AAPS** ne prend pas ces modifications dans Nightscout, elles ne changent donc pas ce que fait **AAPS**.
 
 Inconvénients (selon les utilisateurs)
 
