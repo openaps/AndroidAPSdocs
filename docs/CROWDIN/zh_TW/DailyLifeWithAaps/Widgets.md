@@ -16,13 +16,13 @@
 
 ![Android 小工具選擇器中的 AAPS 小工具](../images/widgets/widget_picker_aaps.png)
 
-| 小工具                          | 預設大小  | 顯示內容                                                                                         |
-| ---------------------------- | ----- | -------------------------------------------------------------------------------------------- |
-| **AAPS 小工具**                 | 5 × 2 | 主畫面的狀態區塊會顯示：血糖及趨勢與變化量、個人檔案名稱旁的循環模式圖示、目標、敏感度（與主畫面上的顯示方式相同）、IOB 和 COB。文字會縮小以符合您設定的小工具大小，不會被截斷。 |
-| **AAPS 血糖圓圈**                | 2 × 2 | 主畫面的血糖圓圈：血糖顏色的圓環、趨勢弧線、變化量、血糖值，以及距離上次讀取值的時間。                                                  |
-| **AAPS 小型**                  | 2 × 2 | 設定檔名稱、血糖及趨勢箭頭、距離上次讀取值的時間、變化量、IOB 和 COB。                                                      |
-| **AAPS 血糖 + IOB + COB （精簡）** | 4 × 1 | 單行顯示血糖及趨勢箭頭、IOB 和 COB。                                                                       |
-| **AAPS 血糖圖表**                | 3 × 1 | 血糖值及近期讀取值的小型圖表。                                                                              |
+| 小工具                          | 預設大小  | 顯示內容                                                                                                                                                                                                                                                            |
+| ---------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AAPS 小工具**                 | 5 × 2 | The [status block](#aaps-screens-profile--target) of the main screen: the profile pill, the BG circle with the running mode drawn around it, IOB and COB as big numbers, and the chips under them. Icons, colours and words are the same as on the main screen. |
+| **AAPS 血糖圓圈**                | 2 × 2 | The BG circle of the main screen: a ring in the BG colour, the trend, the delta, the BG value and the time since the last reading, with the running mode drawn around the circle.                                                                               |
+| **AAPS 小型**                  | 2 × 2 | 設定檔名稱、血糖及趨勢箭頭、距離上次讀取值的時間、變化量、IOB 和 COB。                                                                                                                                                                                                                         |
+| **AAPS 血糖 + IOB + COB （精簡）** | 4 × 1 | 單行顯示血糖及趨勢箭頭、IOB 和 COB。                                                                                                                                                                                                                                          |
+| **AAPS 血糖圖表**                | 3 × 1 | 血糖值及近期讀取值的小型圖表。                                                                                                                                                                                                                                                 |
 
 主畫面上的 **AAPS 小工具**、**血糖圓圈**和**小型**小工具：
 
