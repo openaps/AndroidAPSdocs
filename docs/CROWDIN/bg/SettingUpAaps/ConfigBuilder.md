@@ -14,12 +14,12 @@
 
 ![Менюто горе вляво с елемента Конфигурация](../images/v4/Configuration/configuration_menu.png)
 
-Плъгините са групирани по **категории** – например _Изглаждане_, _Калибрация_, _Определяне на чувствителност_, _APS_, _Комуникация_ и _Основни_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Плъгините са групирани по **категории** – например _Изглаждане_, _Калибрация_, _Определяне на чувствителност_, _APS_, _Комуникация_ и _Основни_. Всеки ред показва името на категорията и под него **включените** плъгини като малки елементи (напр. _APS → OpenAPS SMB_). Когато са включени повече от три плъгина, елемент **+N** показва колко още има.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Докоснете **елемента на плъгин**, за да отворите директно този плъгин: неговия собствен екран или настройките му, ако няма екран.
+- Докоснете **останалата част от реда**, за да отворите категорията, където включвате или изключвате плъгини.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Екранът **Конфигурация** се отваря без паролата за настройките. Ако настройките ви са [защитени](#Preferences-settings-protection), паролата се иска, когато отворите категория, защото там се включват и изключват плъгините.
 
 ![Екранът Конфигурация със списъка на категориите плъгини](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![Настройките на плъгин – иконата на телефон отбелязва синхронизираните настройки](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Елементите **без** иконата се задават **поотделно на всяко устройство**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Елементите **без** иконата се задават **поотделно на всяко устройство**. Най-важният пример е самата връзка **NSClientV3 (Комуникация)** — **Nightscout адресът** и **токенът за достъп** се задават на всеки телефон поотделно, затова **не** показват иконата на мобилен телефон.
 
 ---
 
@@ -50,7 +50,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 Всеки екран на плъгин се отваря по един от тези начини (разделите и отметката с око от **AAPS** v3 вече ги няма, вижте [Какво се промени в AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Конфигурация** → докоснете елемента на плъгина под неговата категория или отворете категорията и докоснете **Отвори плъгин**,
 - листът **Управление** в долната навигация – за екраните, които използвате най-често (Профил, Настройки на инсулина, Помпа, Автоматизация, Храна...),
 - бутон [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md), който добавяте сами,
 - **лентата за търсене** на главния екран.
