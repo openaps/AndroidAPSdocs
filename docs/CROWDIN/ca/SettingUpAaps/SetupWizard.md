@@ -261,11 +261,11 @@ Torneu a la llista de plugins i premeu «**SEGÜENT**» per anar a la pantalla s
 
 Des de la versió 4 d'**AAPS**, els dispositius client amb **AAPSClient** es poden **emparellar** amb aquest telèfon (el **principal**) i controlar-lo amb ordres signades enviades a través de Nightscout. Aquesta és la nova manera recomanada de controlar **AAPS** a distància. Vegeu [Control principal ↔ client (control remot signat)](../RemoteFeatures/ClientMasterControl.md) per a l'explicació completa i la configuració.
 
-En aquesta pantalla ara no cal configurar res. Podeu emparellar clients en qualsevol moment més tard des de **Gestionar → Clients autoritzats**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+En aquesta pantalla ara no cal configurar res. Podeu emparellar clients en qualsevol moment més tard des de **Gestionar → Clients autoritzats**. El control des dels clients està desactivat fins que hi activeu **Permetre el control des dels clients**. Després afegiu un client amb un **codi QR** (també configura Nightscout al client) o amb un **PIN**, i li doneu un **rol**.
 
 - «**Clients autoritzats**»: gestioneu els dispositius client emparellats que poden controlar aquest telèfon principal.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+La pantalla també explica què fa aquest telèfon amb Nightscout: només agafa canvis d'altres telèfons a través del control des dels clients, no del lloc web de Nightscout ni d'altres aplicacions, i envia totes les seves dades a Nightscout. Per carregar l'historial en un telèfon nou, feu servir la **Sincronització completa** a NSClient. Vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode).
 
 ![Control des de clients](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Hi ha moltes fonts disponibles. Desplaceu-vos per la llista i seleccioneu la que
 
 ![Origen glucèmia](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". A l'exemple de sota hi ha seleccionat **BYODA**. Algunes fonts no tenen res a configurar en aquest pas, així que normalment podeu anar directament a la pantalla següent:
+Quan seleccioneu un origen, la seva targeta es desplega i mostra «**Obrir plugin**» per obrir la pantalla pròpia de l'origen. Un origen que té configuració (per exemple **xDrip+** o **BYODA**) també mostra «**Configuració**». A l'exemple de sota hi ha seleccionat **BYODA**. Algunes fonts no tenen res a configurar en aquest pas, així que normalment podeu anar directament a la pantalla següent:
 
 ![Configuració de l'origen de glucèmia](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
