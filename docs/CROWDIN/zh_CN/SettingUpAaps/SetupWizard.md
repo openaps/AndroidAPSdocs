@@ -37,7 +37,7 @@
 
 **AAPS** 需要一些权限才能正常运行。向导把这些权限集中在一个“**需要权限**”面板上，每一项都有自己的“**允许**”按钮。请逐项授予权限——完成后，每一项旁边的图标会变成对勾。
 
-![Permissions](../images/setup-wizard/Wizard-Permissions.png)
+![权限](../images/setup-wizard/Wizard-Permissions.png)
 
 ### 电池优化
 
@@ -51,7 +51,7 @@
 
 (SetupWizard-StoragePermission)=
 
-### AAPS Directory
+### AAPS目录
 
 **AAPS** 需要将其设置和日志信息保存在智能手机的永久存储中。永久存储意味着即使在重新启动智能手机后，信息仍然可用。其他信息只是丢失了，因为它们没有被保存到永久存储中。
 
@@ -70,7 +70,7 @@
 
 ![允许访问该文件夹](../images/setup-wizard/Wizard-Permissions-Directory-Allow.png)
 
-### Notifications
+### 通知
 
 如果应用程序想要向您发送通知，Android 需要特殊权限。
 
@@ -292,7 +292,7 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 设置好这些值后，点击“**下一步**”进入下一个界面：
 
-![Patient](../images/setup-wizard/Wizard-PatientType.png)
+![患者](../images/setup-wizard/Wizard-PatientType.png)
 
 ## 胰岛素
 
@@ -385,7 +385,7 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 点击“**ISF**”，输入您的 [ISF 值](#your-aaps-profile-insulin-sensitivity-factor)：
 
-![ISF](../images/setup-wizard/Wizard-Profile-ISF.png)
+![ISF胰岛素敏感系数](../images/setup-wizard/Wizard-Profile-ISF.png)
 
 点击“**BAS**”，输入您的 [基础率值](#your-aaps-profile-basal-rates)：
 
@@ -405,7 +405,7 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 点击左上角的“**X**”关闭编辑器。然后，配置文件摘要会显示它的名称、每日基础率总量（∑）、单位，以及 IC 和 ISF 值及其图表：
 
-![Save](../images/setup-wizard/Wizard-Profile-Save.png)
+![保存](../images/setup-wizard/Wizard-Profile-Save.png)
 
 ```{admonition} Several defined but only one active profile
 :class: note
@@ -480,7 +480,7 @@ OpenAPS AMA 是最基本的算法，它不支持用微型大剂量来纠正高�
 
 请保持选择“**灵敏度 Oref1**”作为标准灵敏度插件：
 
-![Sensitivity](../images/setup-wizard/Wizard-Sensitivity.png)
+![灵敏度](../images/setup-wizard/Wizard-Sensitivity.png)
 
 如果点击“**设置**”，您可以查看吸收设置；默认值（_例如_ 6 小时的吸收截止时间）暂时就可以。
 
