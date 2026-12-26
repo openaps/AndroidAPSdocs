@@ -62,7 +62,7 @@
 
 הלחצנים בתחתית פועלים על הפרופיל **שנבחר**: **➕ הוספה**, **✏️ עריכה**, **⧉ שכפול** ו-**מחיקה**, והלחצן העגול **▶ הפעלה** בצד. איך ממלאים את ארבעת לוחות הזמנים בעורך (IC / ISF / בזאלי / יעד) - ראו [יצירה ועריכה של פרופילים](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ שכפול** משתמש בסמל של שני ריבועים, שמשמש בדרך כלל ל*העתקה*, אבל אין מה להדביק: הוא יוצר את העותק בשלב אחד. יש לאשר את *לשכפל את הפרופיל "Normal"?*, ופרופיל חדש בשם *Normal (עותק)* נוסף בסוף הקרוסלה ונבחר, מוכן ל**✏️ עריכה** (שבה אפשר גם לשנות את השם שלו). זה לא אותו דבר כמו שכפול של **החלפת פרופיל** קודמת מהיסטוריית הטיפולים, שיוצר פרופיל חדש *עם האחוז והיסט הזמן שהוחלו*. ראו [שמירת החלפת פרופיל לשימוש מאוחר יותר](#ProfileSwitch-keep-for-later).
+**⧉ שכפול** משתמש בסמל של שני ריבועים, שמשמש בדרך כלל ל*העתקה*, אבל אין מה להדביק: הוא יוצר את העותק בשלב אחד. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). זה לא אותו דבר כמו שכפול של **החלפת פרופיל** קודמת מהיסטוריית הטיפולים, שיוצר פרופיל חדש *עם האחוז והיסט הזמן שהוחלו*. ראו [שמירת החלפת פרופיל לשימוש מאוחר יותר](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **רק הלחצן ▶ הפעלה?** ההגדרות שלכם מוגנות, ולכן המסך נפתח לקריאה בלבד. יש ללחוץ על **✏️ העיפרון** בסרגל העליון ולהזין את סיסמת ההגדרות. ראו [ההגנה על הגדרות נועלת עכשיו גם את מסכי הניהול](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@
     
 
 החלפת פרופיל לא מוגבלת למסך הזה. אפשר להפעיל את אותה החלפה גם מ**שעון Wear OS**, ממכשיר **לקוח** מצומד (ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](../RemoteFeatures/ClientMasterControl.md)), מ**[תרחיש](Scenes.md)**, או מכלל **אוטומציה**.
+
+While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
