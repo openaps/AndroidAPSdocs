@@ -135,7 +135,7 @@ _이 안내는 uAP 550S를 사용할 때 AAPS와 펌프를 설정하는 방법�
 
 <table>
   <tr>
-    <th>Alarm</th>
+    <th>알람</th>
     <th>의미 / 해야 할 일</th>
   </tr>
   <tr>
