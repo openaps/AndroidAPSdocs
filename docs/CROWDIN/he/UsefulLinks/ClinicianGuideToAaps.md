@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# לאנשי צוות רפואי: מבוא ומדריך ל-AAPS
 
 ```{note}
 דף זה הוא מבוא כללי לצוותים רפואיים. הדף נבדק לאחרונה ביוני 2026. AAPS מתפתח כל הזמן, ולכן לפרטים המדויקים והעדכניים ביותר יש לעיין תמיד ב[תיעוד הראשי של AAPS](../index.md).
@@ -22,7 +22,7 @@
 
 ללא מערכת לולאה סגורה, אדם עם סוכרת אוסף נתונים מהמשאבה ומה־CGM, מחליט מה לעשות ופועל בהתאם.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+במתן אינסולין אוטומטי, המערכת עושה את אותו הדבר: היא אוספת נתונים מהמשאבה, מה-CGM וממה שהמשתמש מזין, משתמשת במידע הזה כדי לבצע את החישובים ולהחליט כמה אינסולין נוסף או פחות נדרש (מעל או מתחת למינון הבזאלי הבסיסי), ומשתמשת במינונים בזאליים זמניים כדי לבצע את ההתאמות הנדרשות לשמירה על ערכי הסוכר בטווח היעד או להחזרתם אליו בסופו של דבר.
 
 אם המכשיר שמפעיל את AAPS מתקלקל או יוצא מטווח המשאבה, לאחר סיום הבזאלי הזמני האחרון המשאבה חוזרת לפעול כמשאבה רגילה עם הקצבים הבזאליים שתוכנתו מראש.
 
@@ -37,7 +37,7 @@ With automated insulin delivery, the system does the same thing: it gathers data
 
 לאחר שהמכשיר אסף את הנתונים, האלגוריתם פועל ומקבל החלטות על סמך ההגדרות (ISF, יחס פחמימות, DIA, יעד וכו'). במידת הצורך, הוא שולח למשאבה פקודות לשינוי קצב מתן האינסולין.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+היא גם אוספת כל מידע על בולוסים, צריכת פחמימות והתאמות של יעד זמני מהמשאבה וממה שהמשתמש מזין (ב-AAPS, או בטלפון עוקב מצומד) כדי להשתמש בו לחישוב קצבי מתן האינסולין.
 
 ## כיצד הוא יודע מה לעשות?
 
