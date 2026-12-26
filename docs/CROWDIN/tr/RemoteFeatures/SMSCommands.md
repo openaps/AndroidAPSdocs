@@ -251,7 +251,7 @@ Son bolus komutundan veya uzaktan komutlardan sonraki 15 dakika içinde uzaktan 
 | EXTENDED 2 120       | Evet      | 120 dk boyunca 2Ü yayma bolus başlatmak için.<br/>Yalnızca [uyumlu pompalar](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) için. |
 | EXTENDED STOP/CANCEL | Evet      | Yayma bolusu durdurmak için                                                                                                                                                 |
 
-### Profile
+### Profil
 
 | Komut          | Doğrulama | İşlev & *Yanıt*                                                                                                                        |
 | -------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
