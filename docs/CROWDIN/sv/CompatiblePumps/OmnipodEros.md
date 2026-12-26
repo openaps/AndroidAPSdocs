@@ -862,7 +862,7 @@ Poddar går ibland sönder av olika skäl, bland annat på grund av hårdvarufel
 
 ### Förebygga podfel 49
 
-Detta fel beror på att podden är i fel tillstånd för ett kommando, eller på ett fel under ett kommando för insulinleverans. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Detta fel beror på att podden är i fel tillstånd för ett kommando, eller på ett fel under ett kommando för insulinleverans. Tidigare rekommenderade vi att ställa in synkroniseringen med Nightscout på *endast uppladdning* för att undvika möjliga fel. Från och med **AAPS** 4.0.2 är det alltid så, och det finns inget att ställa in (se [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Larm om att pumpen inte kan nås
 
