@@ -983,7 +983,7 @@ DynData是最强大的功能，可根据内部数值（如血糖值、血糖水�
 - 1（闭环目标）或
 - 2（用户临时目标）
 
-Note that this view is also available for external data (see [below](#cwf-reference-show-external-datas)) with `"tempTarget_Ext1"` and  `"tempTarget_Ext2"` keys (View and DynData)
+请注意，该视图也适用于外部数据（参见[下方](#cwf-reference-show-external-datas)），使用`"tempTarget_Ext1"`和`"tempTarget_Ext2"`键（视图及动态数据）。
 
 (cwf-reference-new-reservoir-level-feature)=
 
@@ -1005,7 +1005,7 @@ Note that this view is also available for external data (see [below](#cwf-refere
   - 1（警告余量，默认黄色显示）
   - 2（紧急余量，默认红色显示）
 
-Note that this view is also available for external data (see [below](#cwf-reference-show-external-datas)) with `"reservoir_Ext1"`, `"reservoir_Ext2"`, `"reservoirLevel_Ext1"` and  `"reservoirLevel_Ext2"` keys (View and DynData).
+请注意，该视图也支持外部数据（参见[下方](#cwf-reference-show-external-datas)），可通过`"reservoir_Ext1"`、`"reservoir_Ext2"`、`"reservoirLevel_Ext1"`和`"reservoirLevel_Ext2"`键（视图及动态数据）实现。
 
 (cwf-reference-new-formating-feature)=
 
@@ -1161,7 +1161,7 @@ Note that this view is also available for external data (see [below](#cwf-refere
 
 - 手机上需安装以下3个应用中的至少2个（AAPS、AAPSCLIENT、AAPSCLIENT2）
 - 在AAPSCLIENT和/或AAPSCLIENT2中启用数据广播功能，将数据广播至用于与CustomWatchface同步的主应用（AAPS或AAPSCLIENT）
-- Use a CustomWatchface that implement Views with Key including `_Ext1` or `_Ext2` (see [Key and KeyValue reference](#cwf-reference-key-and-keyvalue-reference) below)
+- 使用支持`_Ext1`或`_Ext2`键视图的CustomWatchface（参见下文[键与键值对照表](#cwf-reference-key-and-keyvalue-reference)）
 
 请注意：若手机主应用为AAPSCLIENT且广播数据的次级应用为AAPSCLIENT2，当使用含标准视图及Ext1附加视图（Ext1关联AAPSCLIENT，Ext2关联AAPSCLIENT2）的表盘时，需在CustomWatchface专属参数中启用`切换表盘外部数据`选项。
 
