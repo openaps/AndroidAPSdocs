@@ -58,7 +58,7 @@ Verzije s naslovom su najnovije izdanje za svaku verziju Androida (pogledajte ta
 
 (version402)=
 
-## Version 4.0.2
+## Verzija 4.0.2
 
 Release date: XX-12-2026
 
@@ -90,15 +90,15 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Potpuni popis promjena: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Verzija 4.0.1
 
-Release date: 30-11-2026
+Datum izdanja: 30-11-2026
 
 4.0.1 is mostly a fix release for 4.0.0. Please update.
 
@@ -158,7 +158,7 @@ Release date: 30-11-2026
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Potpuni popis promjena: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
