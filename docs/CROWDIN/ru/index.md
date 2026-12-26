@@ -157,7 +157,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Смарт-часы Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
