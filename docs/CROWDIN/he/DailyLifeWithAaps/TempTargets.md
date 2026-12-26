@@ -140,6 +140,8 @@ AAPS ינסה להגיע ל-160 mg/dL או 8.9 mmol/L למשך שעה אחת
 - כחלק מ**[תרחיש](Scenes.md)** (הפעולה *יעד זמני*), או
 - מכלל **אוטומציה** (*הפעלת יעד זמני* / *הפסקת יעד זמני*).
 
+While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=
