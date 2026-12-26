@@ -282,7 +282,7 @@ Toque em "**Avançar**" para ir para a próxima tela.
 
 ![Nome](../images/setup-wizard/Wizard-Name.png)
 
-## Patient type
+## Tipo de paciente
 
 Aqui você seleciona o seu "Tipo de paciente", o que é importante, porque o software **AAPS** tem limites diferentes conforme a idade do paciente. Isso é importante por motivos de segurança.
 
