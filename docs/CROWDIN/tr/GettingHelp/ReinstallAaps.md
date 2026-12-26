@@ -31,7 +31,7 @@ Anahtar deponuz hâlâ duruyorsa bu sayfaya ihtiyacınız yok: onu yeniden kulla
 Resimler, **AAPS** 3.4'ten (1-3. adımlar) **AAPS** 4'e (6-8. adımlar) geçişi gösterir. Diğer sürümler biraz farklı görünür.
 
 (reinstall-aaps-export)=
-### 1. Export your settings
+### 1. Ayarlarınızı dışa aktarın
 
 Ayarlarınızı, telefonunuzda şu anda yüklü olan **AAPS** ile dışa aktarın. Ayrıntılar için [Ayarları dışa aktarma](#ExportImportSettings-Settings-Export) bölümüne bakın.
 
@@ -140,7 +140,7 @@ Ekranın altındaki **Tam senkronizasyon** düğmesine ve **Tamam**'a dokunun. V
 
 **AAPS**, verilerinizi Nightscout'tan yükler. İşlem bittiğinde günlükte **Full sync finished** görünür.
 
-Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+Tam senkronizasyon yalnızca bir **AAPS** ana biriminin Nightscout'a yazdığı verileri alır. Günlükte "*No records of an AAPS master found, only food is taken*" (AAPS ana birimine ait kayıt bulunamadı, yalnızca yiyecekler alındı) yazıyorsa [Tam senkronizasyon hiçbir şey yüklemiyor veya yalnızca yiyecekleri yüklüyor](#troubleshooting-nsclient-full-sync-nothing) bölümüne bakın.
 
 ![Full sync finished içeren NSClientV3 günlüğü](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
