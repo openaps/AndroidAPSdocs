@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Alleen volgen (geen bediening op afstand)
 
 Naast de vele mogelijkheden om **AAPS** op afstand te bedienen _en_ te volgen, die beschreven staan bij [bediening op afstand](../RemoteFeatures/RemoteControl.md), heeft de community nog meer apps en apparaten ontwikkeld om alleen waarden te volgen (glucosewaarden en andere informatie), zonder interactie met **AAPS**.
 
@@ -62,7 +62,7 @@ Voordelen (volgens gebruikers):
 
 * Slimme snooze: geen alarm als de waarden de goede kant op gaan
 
-* Er is een tabblad Care waarmee je blijkbaar een nieuw tijdelijk streefdoel voor een bepaalde duur kunt instellen, het tijdelijk streefdoel kunt verwijderen of koolhydraten kunt invoeren. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Er is een tabblad Care waarmee je blijkbaar een nieuw tijdelijk streefdoel voor een bepaalde duur kunt instellen, het tijdelijk streefdoel kunt verwijderen of koolhydraten kunt invoeren. **AAPS** neemt deze wijzigingen niet over van Nightscout. Ze veranderen dus niet wat **AAPS** doet.
 
 Nadelen (volgens gebruikers)
 
