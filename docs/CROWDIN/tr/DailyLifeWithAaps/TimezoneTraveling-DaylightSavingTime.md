@@ -131,4 +131,4 @@ Pompanıza ve CGM kurulumunuza bağlı olarak, saatteki ani değişiklikler **AA
 
 4. **AAPS**'in **AİNS** ve **AKRB** değerlerini kontrol edin. Doğru değilse **Döngü**'yü en az bir İES süresi veya en uzun karbonhidrat emilim süresi (**Emilim max süre**) boyunca devre dışı bırakın; hangisi daha uzunsa onu esas alın.
 
-5. Actions to take after the clock change. Yerel saat dilimine geri dönmek için iyi bir zaman, **AİNS** değerinin düşük olduğu zamandır. Örneğin kahvaltı gibi bir öğünden bir saat önce. İdeal olarak **AKRB** ve **AİNS** değerlerinin ikisi de sıfıra yakın olmalıdır.
+5. Saat değişikliğinden sonra yapılacak işlemler. Yerel saat dilimine geri dönmek için iyi bir zaman, **AİNS** değerinin düşük olduğu zamandır. Örneğin kahvaltı gibi bir öğünden bir saat önce. İdeal olarak **AKRB** ve **AİNS** değerlerinin ikisi de sıfıra yakın olmalıdır.
