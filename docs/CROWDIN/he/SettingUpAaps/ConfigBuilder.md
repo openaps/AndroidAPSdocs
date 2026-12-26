@@ -14,12 +14,12 @@
 
 ![התפריט שבפינה העליונה, עם הפריט הגדרות תצורה](../images/v4/Configuration/configuration_menu.png)
 
-התוספים מקובצים לפי **קטגוריה** — למשל _החלקה_, _כיול_, _זיהוי רגישות_, _APS_, _תקשורת_ ו-_כללי_. כל שורה מציגה את שם הקטגוריה, ומתחתיו את התוספים ה**מופעלים** כשבבים קטנים (למשל _APS → OpenAPS SMB_). כשמופעלים יותר משלושה תוספים, שבב **+N** מציג כמה תוספים נוספים יש.
+התוספים מקובצים לפי **קטגוריה** — למשל _החלקה_, _כיול_, _זיהוי רגישות_, _APS_, _תקשורת_ ו-_כללי_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- יש להקיש על **שבב של תוסף** כדי לפתוח את התוסף ישירות: המסך שלו, או ההגדרות שלו אם אין לו מסך.
-- יש להקיש על **שאר השורה** כדי לפתוח את הקטגוריה, שבה מפעילים או מכבים תוספים.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-המסך **הגדרות תצורה** נפתח בלי סיסמת ההגדרות. אם ההגדרות שלכם [מוגנות](#Preferences-settings-protection), הסיסמה מתבקשת כשפותחים קטגוריה, כי שם מפעילים ומכבים תוספים.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![מסך הגדרות תצורה עם רשימת קטגוריות התוספים](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@
 
 אפשר לפתוח כל מסך של תוסף באחת מהדרכים האלה (הלשוניות ותיבת הסימון עם העין של **AAPS** v3 כבר לא קיימות, ראו [מה השתנה ב-AAPS v4](#v4-changes)):
 
-- **הגדרות תצורה** → להקיש על השבב של התוסף מתחת לקטגוריה שלו, או לפתוח את הקטגוריה ולהקיש על **פתיחת תוסף**,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - חלון **ניהול** בסרגל הניווט התחתון, עבור המסכים שבהם משתמשים הכי הרבה (פרופיל, הגדרות אינסולין, משאבה, אוטומציה, מזון...),
 - לחצן [הפעלה מהירה](../DailyLifeWithAaps/QuickLaunch.md) שמוסיפים בעצמכם,
 - **שורת החיפוש** במסך הראשי.
@@ -343,7 +343,7 @@ AAPS מתאר את ציר הזמן של פעולת האינסולין בנוסח
 אפשר לראות את הרגישות שלכם במסך הראשי ב[גרף נוסף](#AapsScreens-section-g-additional-graphs), על ידי בחירת SENS% וצפייה בקו הלבן. שימו לב שעליכם להיות ב[משימה 8](#objectives-objective8) כדי לאפשר לזיהוי הרגישות/[Autosens](#Open-APS-features-autosens) להתאים אוטומטית את כמות האינסולין הניתנת. לפני ההגעה למשימה זו, אחוז Autosens / הקו בגרף שלכם מוצגים למידע בלבד.
 
 ### הגדרות ספיגה
-אם אתם משתמשים ב־Oref1 עם **SMB**, חובה לשנות את **min_5m_carbimpact** ל־8. הערך משמש רק במהלך פערים בקריאות **CGM**, או כאשר פעילות גופנית "מנצלת" את כל העלייה בסוכר שהייתה גורמת ל־**AAPS** להפחית את ה-COB. כאשר לא ניתן לחשב באופן דינמי את [ספיגת הפחמימות](../DailyLifeWithAaps/CobCalculation.md) לפי תגובות הסוכר בדם, הוא מחיל הפחתת ברירת מחדל בפחמימות שלכם. בעיקרון, זהו מנגנון בטיחות.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). הערך משמש רק במהלך פערים בקריאות **CGM**, או כאשר פעילות גופנית "מנצלת" את כל העלייה בסוכר שהייתה גורמת ל־**AAPS** להפחית את ה-COB. כאשר לא ניתן לחשב באופן דינמי את [ספיגת הפחמימות](../DailyLifeWithAaps/CobCalculation.md) לפי תגובות הסוכר בדם, הוא מחיל הפחתת ברירת מחדל בפחמימות שלכם. בעיקרון, זהו מנגנון בטיחות.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ AAPS מתאר את ציר הזמן של פעולת האינסולין בנוסח
 - [רגישות אוטומטית](#Open-APS-features-auto-isf)
   - אלגוריתם ניסיוני למשתמשים מתקדמים. הוא מופיע ברשימה רק אחרי שהמשימות הושלמו.
 
-במעבר מאלגוריתם AMA לאלגוריתם SMB, יש לשנות ידנית את _min_5m_carbimpact_ ל-**8** (ערך ברירת המחדל עבור SMB) ב[הגדרות ← הגדרות ספיגה](#Preferences-min_5m_carbimpact).
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## לולאה
 
