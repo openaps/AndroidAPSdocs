@@ -1,6 +1,6 @@
 # Resurse utile de citit înainte de a începe
 
-Before you build your rig, you're going to have to do a lot of reading in order to understand how everything works and to get the best out of it. We've put together a list of places you can go to get you started and hopefully answer a lot of your questions.
+Înainte de a construi sistemul, va trebui să citiți mult pentru a înțelege cum funcționează totul și pentru a obține cele mai bune rezultate. Am pregătit o listă de locuri unde puteți găsi informații pentru început și, sperăm, răspunsuri la multe dintre întrebările dumneavoastră.
 
 ## Lecturi suplimentare
 
@@ -20,9 +20,9 @@ Before you build your rig, you're going to have to do a lot of reading in order 
 
 [Referință design OpenAPS - https://openaps.org/reference-design/](https://openaps.org/reference-design/)
 
-[Why we are regularly wrong in the duration of insulin action (DIA) times we use, and why it matters](https://www.diabettech.com/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/)
+[De ce greșim în mod regulat durata de acțiune a insulinei (DIA) pe care o folosim și de ce contează acest lucru](https://www.diabettech.com/why-we-are-regularly-wrong-in-the-duration-of-insulin-action-dia-times-we-use-and-why-it-matters/)
 
-[What conclusions can we draw when investigating Insulin Sensitivity using the Autosens function within #OpenAPS?](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/)
+[Ce concluzii putem trage când investigăm sensibilitatea la insulină folosind funcția Autosens din #OpenAPS?](https://www.diabettech.com/what-conclusions-can-we-draw-when-investigating-insulin-sensitivity-using-the-autosens-function-within-openaps-an-n1-study/)
 
 [https://seemycgm.com/2017/10/29/fine-tuning-settings/](https://web.archive.org/web/20231130035337/https://seemycgm.com/2017/10/29/fine-tuning-settings/)
 
@@ -30,9 +30,9 @@ Before you build your rig, you're going to have to do a lot of reading in order 
 
 [„Think like a Pancreas”](https://amzn.eu/d/iVU0RGe) de Gary Scheiner
 
-["Pumping insulin"](https://amzn.eu/d/iaCsFa2) by John Walsh & Ruth Roberts
+[„Pumping insulin”](https://amzn.eu/d/iaCsFa2) de John Walsh & Ruth Roberts
 
-## Background reading and articles about DIY closed looping
+## Lecturi de fond și articole despre bucla închisă făcută de utilizatori (DIY)
 
 <https://hackaday.com/2016/12/19/closing-the-loop-on-an-artificial-pancreas/>
 
