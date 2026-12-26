@@ -272,11 +272,25 @@ niciunul
 
 * niciunul. Cât timp condițiile unei reguli cu această acțiune sunt adevărate, **AAPS** nu verifică regulile aflate sub ea în listă. Imediat ce condițiile ei sunt din nou false, regulile de dedesubt sunt verificate ca de obicei. Adăugați-o la o regulă care trebuie să aibă prioritate față de regulile de sub ea (vedeți [ordinea Automatizărilor](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Acțiuni:** **Rulați scenariul**, **Activați scenariul**, **Dezactivați scenariul** (în grupul **Scenarii**)
+**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
 **Opțiuni:**
 
-* selectați [scenariul](Scenes.md) de rulat, de activat sau de dezactivat.
+* select the [scene](Scenes.md) to run, stop, enable or disable.
+* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+
+(Automations-order-of-actions)=
+### The order of the actions in a rule
+
+The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+
+The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+
+* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
+* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+
+The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
 
 După adăugarea „Acțiunii”, valorile implicite trebuie schimbate la numărul dorit, apăsând pe ele și ajustându-le.
 
@@ -366,6 +380,8 @@ Capturi de ecran care detaliază declanșatoarele automatizării:
 
 Notă: execuția exportului va fi înregistrată în Careportal
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### Exporturi fără intervenție: activarea pompei (doar pompe de tip patch)
 
 Capturi de ecran care detaliază declanșatoarele automatizării:
@@ -377,6 +393,7 @@ Capturi de ecran care detaliază declanșatoarele automatizării:
 Notă: execuția exportului va fi înregistrată în Careportal. Notă: Automatizarea nu se va declanșa **deloc** dacă nu ați făcut mai întâi un export manual al setărilor. Vedeți [Setări → Mentenanță](#preferences-maintenance-settings) pentru activarea corectă a exportului setărilor fără intervenție.
 
 
+(Automations-automation-logs)=
 ## Jurnalele Automatizării
 
 **AAPS** afișează un jurnal al celor mai recente evenimente **Automatizare** în partea de jos a ecranului **Automatizare**, sub reguli. Folosiți-l pentru a verifica dacă regulile dumneavoastră s-au declanșat când v-ați așteptat.
