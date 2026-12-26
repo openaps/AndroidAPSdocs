@@ -62,7 +62,7 @@ Gdy działa tymczasowa zmiana, karta **AKTYWNY** pokazuje jej procent i przesuni
 
 Przyciski na dole działają na **wybrany** profil: **➕ Dodaj**, **✏️ Edytuj**, **⧉ Sklonuj** i **Usuń**, a po prawej okrągły przycisk **▶ Aktywuj**. Jak wypełnić cztery harmonogramy w edytorze (IC / ISF / BAS / CEL), opisuje część [Tworzenie i edycja profili](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Sklonuj** ma ikonę dwóch kwadratów, często używaną do *kopiowania*, ale niczego nie trzeba wklejać: duplikat powstaje w jednym kroku. Potwierdź *Sklonować profil „Normal”?*, a nowy profil o nazwie *Normal copy* zostanie dodany na końcu karuzeli i wybrany. Możesz go od razu zmienić przez **✏️ Edytuj** (tam możesz też zmienić jego nazwę). To nie to samo co klonowanie dawnej **zmiany profilu** z Historii leczenia. Tamto tworzy nowy profil *z już uwzględnionym procentem i przesunięciem czasu*. Zobacz [Zachowaj zmianę profilu na później](#ProfileSwitch-keep-for-later).
+**⧉ Sklonuj** ma ikonę dwóch kwadratów, często używaną do *kopiowania*, ale niczego nie trzeba wklejać: duplikat powstaje w jednym kroku. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). To nie to samo co klonowanie dawnej **zmiany profilu** z Historii leczenia. Tamto tworzy nowy profil *z już uwzględnionym procentem i przesunięciem czasu*. Zobacz [Zachowaj zmianę profilu na później](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Widzisz tylko przycisk ▶ Aktywuj?** Twoje ustawienia są chronione, więc ekran otwiera się tylko do odczytu. Dotknij **✏️ ołówka** na górnym pasku i wpisz hasło ustawień. Zobacz [Ochrona ustawień blokuje teraz także ekrany zarządzania](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Jeśli pompa zgłasza dawkę bazową, która bardzo różni się od Twojego **pr
     
 
 Zmianę profilu możesz wykonać nie tylko z tego ekranu. Tę samą zmianę można też uruchomić z **zegarka z Wear OS**, ze sparowanego **urządzenia opiekuna** (zobacz [Sterowanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md)), ze **[sceny](Scenes.md)** albo z reguły **Automatyzacji**.
+
+While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
