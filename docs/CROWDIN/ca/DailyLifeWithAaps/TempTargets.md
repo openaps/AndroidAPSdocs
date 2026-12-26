@@ -140,6 +140,8 @@ També es pot establir un objectiu temporal sense obrir aquesta pantalla:
 - com a part d'una **[escena](Scenes.md)** (l'acció *Objectiu temporal*), o
 - des d'una regla d'**Automatització** (*Iniciar objectiu temporal* / *Aturar objectiu temporal*).
 
+While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=
