@@ -153,8 +153,8 @@ Daugkartinės kasdienės injekcijos (MDI, (a) toliau esančiame **2 paveiksle**)
 
 | Įrenginio tipas | Pavadinimas                                                                     | [AAPS](https://wiki.aaps.app)             | [Ciklas](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)              |
 | --------------- | ------------------------------------------------------------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- | ----------------------------------------- |
-| Phone           | Android                                                                         | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
-| Phone           | iPhone                                                                          | ![neprieinama](../images/unavailable.png) | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
+| Telefonas       | Android                                                                         | ![prieinama](../images/available.png)     | ![neprieinama](../images/unavailable.png)     | ![neprieinama](../images/unavailable.png)             | ![neprieinama](../images/unavailable.png) |
+| Telefonas       | iPhone                                                                          | ![neprieinama](../images/unavailable.png) | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
 | Rig             | mažas kompiuteris (1)                                                           | ![neprieinama](../images/unavailable.png) | ![neprieinama](../images/unavailable.png)     | ![prieinama](../images/available.png)                 | ![neprieinama](../images/unavailable.png) |
 | PUMP            | [Dana I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                             | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
 | PUMP            | [Dana RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)                            | ![prieinama](../images/available.png)     | ![prieinama](../images/available.png)         | ![neprieinama](../images/unavailable.png)             | ![prieinama](../images/available.png)     |
@@ -376,7 +376,7 @@ Tada paspaudę Enter atidarykite „Use computer without a display“ (Naudoti k
 
 Skiltyje **Hear text read aloud** (Klausytis garsiai skaitomo teksto) pasirinkite **turn on narrator** (įjungti diktorių) ir **turn on audio display** (įjungti garsinį rodinį), tada spustelėkite **apply** (taikyti).
 
-or:
+arba:
 
 2) Paspauskite Windows klavišą, paieškos lauke įveskite „Control Panel“ (Valdymo skydas) ir atidarykite paspaudę Enter. Atsidaro langas „All Control Panel Items“ (Visi valdymo skydo elementai).
 
