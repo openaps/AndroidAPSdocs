@@ -9,32 +9,32 @@ Update3_0.md
 UpdateAaps3204.md
 ```
 
-Please follow the instructions in the [update manual](UpdateToNewVersion.md) to update to a new version. The troubleshooting section also addresses the most common difficulties encountered when updating **AAPS** on the update manual page.
+Urmați instrucțiunile din [manualul de actualizare](UpdateToNewVersion.md) pentru a actualiza la o versiune nouă. Secțiunea de depanare tratează și cele mai frecvente dificultăți întâlnite la actualizarea **AAPS**, din pagina manualului de actualizare.
 
 ```{admonition} Upgrading from AAPS v3?
 :class: tip
-See [What changed in AAPS v4](V4Changes.md) for the notable behavioral changes — features that have moved, been renamed, or been removed.
+Consultați [Ce s-a schimbat în AAPS v4](V4Changes.md) pentru modificările importante de comportament: funcții care au fost mutate, redenumite sau eliminate.
 ```
 
 Veți primi o notificare ca aceasta când este disponibilă o actualizare nouă:
 
 ![Informații despre actualizare](../images/AAPS_LoopDisable90days.png)
 
-If you do not update until expiration date **AAPS** will switch to Open Loop.
+Dacă nu actualizați până la data expirării, **AAPS** va trece în buclă deschisă.
 
-See [End of life](EndOfLife.md) for AAPS version end dates.
+Consultați [Sfârșitul duratei de viață](EndOfLife.md) pentru datele de încheiere a versiunilor AAPS.
 
-**Nu ignorați notificarea.** Versiunile noi de **AAPS** aduc corecturi importante de siguranță. Therefore, every **AAPS** user must update to the latest version as soon as possible. This is an effort to try to improve the safety for each **AAPS** user and the DIY community. Vă mulțumim pentru înțelegere.
+**Nu ignorați notificarea.** Versiunile noi de **AAPS** aduc corecturi importante de siguranță. De aceea, fiecare utilizator **AAPS** trebuie să actualizeze cât mai curând la ultima versiune. Acesta este un efort de a îmbunătăți siguranța fiecărui utilizator **AAPS** și a comunității DIY. Vă mulțumim pentru înțelegere.
 
 (maintenance-android-version-aaps-version)=
 
 ## Versiunea Android și versiunea AAPS
 
-If your smartphone uses an Android Version older than Android 12 you will not be able to use AAPS v3.4 and up as it requires at least Android 12.
+Dacă telefonul dumneavoastră folosește o versiune Android mai veche decât Android 12, nu veți putea folosi AAPS v3.4 și versiunile ulterioare, deoarece acestea necesită cel puțin Android 12.
 
-In order to allow users with older Android to use older version of AAPS new versions were pushed which only change version verification. Nu sunt incluse alte îmbunătățiri.
+Pentru a permite utilizatorilor cu Android mai vechi să folosească o versiune mai veche de AAPS, au fost publicate versiuni noi care schimbă doar verificarea versiunii. Nu sunt incluse alte îmbunătățiri.
 
-Find your Android version in the table below and use the matching **AAPS** version. The code is downloaded from <https://github.com/nightscout/AndroidAPS> using the branch shown.
+Găsiți versiunea dumneavoastră de Android în tabelul de mai jos și folosiți versiunea **AAPS** corespunzătoare. Codul este descărcat de la <https://github.com/nightscout/AndroidAPS> folosind ramura indicată.
 
 | Versiunea dumneavoastră de Android | Versiunea AAPS de folosit | Ramura de descărcat                                              |
 | ---------------------------------- | ------------------------- | ---------------------------------------------------------------- |
@@ -46,10 +46,10 @@ Find your Android version in the table below and use the matching **AAPS** versi
 
 ## Versiunea WearOS
 
-- AAPS requires WearOS 3.0, 3.2 or 3.5 (Android 11, API level 30) or newer. WearOS 2 watches are not supported.
+- AAPS necesită WearOS 3.0, 3.2 sau 3.5 (Android 11, API level 30) sau mai nou. Ceasurile WearOS 2 nu sunt acceptate.
 
 ```{tip}
-WearOS 5, API level 34 (Android 14) has [limitations](#BuildingAapsWearOs-WearOS5).
+WearOS 5, API level 34 (Android 14) are [limitări](#BuildingAapsWearOs-WearOS5).
 ```
 
 Versiunile cu titlu sunt ultima lansare pentru fiecare versiune de Android (vedeți tabelul de mai sus). Celelalte lansări urmează între ele, cu notele lor sau cu un link către acestea pe GitHub.
@@ -58,107 +58,107 @@ Versiunile cu titlu sunt ultima lansare pentru fiecare versiune de Android (vede
 
 (version402)=
 
-## Version 4.0.2
+## Versiunea 4.0.2
 
-Release date: XX-12-2026
+Data lansării: XX-12-2026
 
-4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+4.0.2 schimbă modul în care telefonul principal folosește Nightscout. Vă rugăm să citiți [Telefonul principal doar încarcă în Nightscout](#v4changes-nightscout-upload-only) înainte de a actualiza.
 
 Versiunea 4.0.2 are nevoie de **Nightscout 15.0.9** sau mai nou. Actualizați mai întâi Nightscout, vedeți [Alimentele sunt partajate prin Nightscout](#v4changes-food-sync).
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de profil sau schimbări ale modului de funcționare care au fost introduse pe site-ul Nightscout sau în alte aplicații. Pentru a face modificări de pe alt telefon, folosiți un [AAPSClient](../RemoteFeatures/ClientMasterControl.md) asociat și activați **Permiteți controlul clientului** pe telefonul principal.
 ```
 
-**Changed**
+**Schimbat**
 
 - Nightscout @MilosKozak:
-  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
-  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
-  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
-  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
-  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
-  - A notification explains the change once after the update, on the main phone and on AAPSClient
+  - Telefonul principal încarcă întotdeauna toate datele sale, inclusiv glicemia. Setările pentru încărcare, pentru primirea datelor din Nightscout și pentru websockets sunt eliminate ([Preferințe](#Preferences-nsclient-synchronization))
+  - Telefonul principal preia din Nightscout numai glicemia (când Nightscout este sursa de glicemie), lista de mâncare și datele unei sincronizări complete. Ceea ce se numea mod securizat este acum întotdeauna activ ([Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode))
+  - **Permiteți controlul clientului** este dezactivat în mod implicit, și în Modul simplu. Se află în **Gestionați → Clienți autorizați** și în setările NSClient. Un telefon principal cu clienți asociați îl păstrează activat
+  - Telefonul principal păstrează un websocket deschis numai cât timp controlul clientului este activat sau Nightscout este sursa de glicemie; altfel verifică Nightscout la fiecare 5 minute
+  - Sincronizarea completă preia numai datele pe care le-a scris un dispozitiv principal AAPS. Fișierul `full_sync_all` din `AAPS/extra` face ca o singură sincronizare completă să preia totul ([Depanare NSClient](#troubleshooting-nsclient-full-sync-nothing))
+  - O notificare explică schimbarea o singură dată după actualizare, pe telefonul principal și în AAPSClient
   - Este necesar Nightscout 15.0.9 sau mai nou. Cu un Nightscout mai vechi, AAPS afișează un avertisment ([Alimentele sunt partajate prin Nightscout](#v4changes-food-sync))
 - Alimente @MilosKozak:
   - Un aliment adăugat sau modificat în Nightscout ajunge în AAPS fără Sincronizare completă (#5675)
   - Telefonul principal încarcă în Nightscout modificările sale de alimente. Un AAPSClient asociat, cu rolul Îngrijitor, modifică alimentele prin telefonul principal ([Alimentele sunt partajate prin Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+- [Scenarii](../DailyLifeWithAaps/Scenes.md): procentajul de profil al unui scenariu care rulează se modifică în pași de 5 @MilosKozak
 
 **Contribuitori**
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Lista completă a modificărilor: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Versiunea 4.0.1
 
-Release date: 30-11-2026
+Data lansării: 30-11-2026
 
-4.0.1 is mostly a fix release for 4.0.0. Please update.
+4.0.1 este în principal o versiune de corecții pentru 4.0.0. Vă rugăm să actualizați.
 
-**New**
+**Noutăți**
 
-- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
-- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
-- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
-- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
-- Pumps: a pump that does not answer any more can be removed @MilosKozak
-- DanaR: low reservoir option @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
-- Language: Hebrew added @MilosKozak
+- [Ecranul principal](#the-homescreen): un design mai liniștit. Glicemia rămâne sus, bazala, SMB-urile și tratamentele sunt desenate pe graficul glicemiei, linii mai discrete și o grilă punctată @MilosKozak
+- [Căutare globală](../DailyLifeWithAaps/GlobalSearch.md): căutări recente, fiecare poate fi ștearsă @olorinmaia
+- [Eversense 365](../CompatibleCgms/Eversense.md) (în afara SUA) prin Cititor notificări @BernhardRo
+- xDrip: sursa Libre 3 este recunoscută ca Libre 3 @ahaarrestad
+- [Statistici](../Maintenance/Reviewing.md): eA1c și GMI și în mmol/mol; PGR folosește formula din articolul științific @MilosKozak
+- Pompe: o pompă care nu mai răspunde poate fi eliminată @MilosKozak
+- DanaR: opțiune pentru rezervor aproape gol @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): Amorsare/Umplere a revenit @MilosKozak
+- [Scenarii](../DailyLifeWithAaps/Scenes.md): țintă temporară în șablonul Somn @MilosKozak
+- Limba: a fost adăugată ebraica @MilosKozak
 
-**Fixes**
+**Corecții**
 
-- Pumps @MilosKozak:
-  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
-  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
-  - Omnipod DASH: a bolus of 16.15 U is no longer refused
-  - Profile write: a write the pump did not do is not reported as done
-  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
-  - Combo: every pump error lockout ends after its timeout
-- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
-- Loop and calculation @MilosKozak:
-  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
-  - An error in a graph step or in the AMA log no longer skips the loop run
-  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
-  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
-- Nightscout and clients @MilosKozak:
-  - One bad treatment no longer stops the sync, and "no end" durations stay
-  - A space in the Nightscout address no longer crashes the app
-  - An upgraded AAPSClient keeps the DIA of its records
-  - A client that stopped uploading no longer shows its last battery level
-  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
-- Protection and settings @MilosKozak:
-  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
-  - Settings store: safer writes and Keystore handling
-  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
-  - SMS Communicator stays enabled after an upgrade from 3.x
-  - Import: the insulin of a 3.x backup is added to the insulin list
-- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
-- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
-- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
-- Site picker: the location names are translated @olorinmaia
-- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
-- No white flash between screens @mcnelson
-- NS food: a decimal value no longer loses the whole food list @Philoul
-- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
-- BG values are rounded, not truncated @MilosKozak
-- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
-- Translations: thanks to all translators on Crowdin
+- Pompe @MilosKozak:
+  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: un bolus, o bazală temporară sau un bolus extins al cărui răspuns s-a pierdut este verificat pe pompă, iar un bolus oprit numără doar ce a fost administrat
+  - Dana RS/i: asocierea nu mai eșuează din cauza unei asocieri vechi sau a unui al doilea răspuns la verificarea pompei
+  - Omnipod DASH: un bolus de 16,15 U nu mai este refuzat
+  - Scrierea profilului: o scriere pe care pompa nu a făcut-o nu este raportată ca făcută
+  - [Schimbarea insulinei](../AdvancedOptions/InsulinConcentration.md): alarmă și nicio doză până când pompa are noua concentrație
+  - Combo: fiecare blocare după o eroare a pompei se termină după expirarea timpului ei
+- [Carelevo](../CompatiblePumps/CareLevo.md): ghidul de umplere cu insulină folosește 1 mL, ca în aplicația oficială @Kisu-Choi
+- Buclă și calcul @MilosKozak:
+  - [ISF dinamic](../DailyLifeWithAaps/DynamicISF.md): un TDD de 0 nu mai oprește bucla
+  - O eroare într-un pas al graficului sau în jurnalul AMA nu mai face să fie sărită rularea buclei
+  - AutoISF: Raportul de administrare SMB în funcție de intervalul glicemic este afișat în unitatea profilului
+  - Autotune: corecții pentru bolusuri extinse, zile fără glicemie și puncte ISF fără insulină activă
+- Nightscout și clienți @MilosKozak:
+  - Un tratament greșit nu mai oprește sincronizarea, iar duratele „fără sfârșit” se păstrează
+  - Un spațiu în adresa Nightscout nu mai blochează aplicația
+  - Un AAPSClient actualizat păstrează DIA al înregistrărilor sale
+  - Un client care a încetat să încarce date nu mai afișează ultimul său nivel al bateriei
+  - Rezervorul poate fi „necunoscut”, în loc de 0, în Nightscout, pe ceas și în automatizare
+- Protecție și setări @MilosKozak:
+  - O singură solicitare pentru toate cererile, parola principală funcționează întotdeauna, amprenta este cerută din nou când sistemul a oprit-o
+  - Stocarea setărilor: scrieri mai sigure și gestionare mai sigură a Keystore
+  - Comutarea unui modul cere parola pentru setări, și din căutare (vedeți [Configurație](../SettingUpAaps/ConfigBuilder.md))
+  - Comunicator SMS rămâne activat după o actualizare de la 3.x
+  - Import: insulina dintr-o copie de rezervă 3.x este adăugată în lista de insuline
+- Notificări: sunetul se oprește când o alarmă urgentă fără acțiuni este îndepărtată prin glisare @jbr7rr
+- Automatizare: o condiție nouă de glicemie pornește de la cea mai mică valoare, iar o alegere în editorul de declanșatoare este afișată imediat @sashasochka @olorinmaia
+- Grafice: graficele de sub glicemie urmează zoomul graficului glicemiei și când istoricul este scurt @olorinmaia; cea mai nouă citire nu mai lipsește @MilosKozak
+- Selectorul de loc: numele locurilor sunt traduse @olorinmaia
+- Ecranul principal: culorile nivelurilor de stare, butoane de introducere cu derulare, textul din Samsung Now bar @premnirmal
+- Fără clipire albă între ecrane @mcnelson
+- Mâncare NS: o valoare zecimală nu mai face să se piardă toată lista de mâncare @Philoul
+- Limbi scrise de la dreapta la stânga: graficele rămân de la stânga la dreapta, delta își păstrează semnul în față @MilosKozak
+- Valorile glicemiei sunt rotunjite, nu trunchiate @MilosKozak
+- Multe corecții mai mici pe ecrane: ferestre scunde, nume lungi, mod peisaj, temă luminoasă @MilosKozak
+- Traduceri: mulțumiri tuturor traducătorilor de pe Crowdin
 
 **Contribuitori**
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Lista completă a modificărilor: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
@@ -170,29 +170,29 @@ Data lansării: 31-10-2026
 
 **Funcții noi**
 
-- New user interface: phone app rebuilt in Jetpack Compose @MilosKozak
+- Interfață nouă: aplicația de pe telefon a fost reconstruită în Jetpack Compose @MilosKozak
 - [Căutare globală](../DailyLifeWithAaps/GlobalSearch.md) @MilosKozak
-- Kotlin Multiplatform migration, client for Windows, Mac, Linux desktop and iOS @MilosKozak
+- Migrare la Kotlin Multiplatform, client pentru desktop Windows, Mac, Linux și pentru iOS @MilosKozak
 - [Scenarii](../DailyLifeWithAaps/Scenes.md): salvați un set de acțiuni și rulați-le împreună @MilosKozak
 - [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md): trimiteți comenzi de pe un telefon client către dispozitivul principal @MilosKozak
   - [Roluri pentru clienți](#client-master-control-roles): Doar citire, Mese, Îngrijitor sau Administrator pentru fiecare client @MilosKozak
-  - [Hardened mode](#client-master-control-hardened-mode): with client control on, the master takes changes only from paired clients @MilosKozak
-  - Pairing with a QR code that also sets up Nightscout on the client, or with a PIN; the pairing secret is replaced right after pairing @MilosKozak
-  - [Own Nightscout token](#client-master-control-own-token) for each client, with only the rights a client needs @MilosKozak
-- [Insulin concentration](../AdvancedOptions/InsulinConcentration.md) support (U200, U500) across pumps, wizard and profiles @Philoul @MilosKozak
-- Insulin management: insulin catalogue, nicknames, selection in profile and wizard @Philoul
-- Calibration plugin @MilosKozak
+  - [Mod securizat](#client-master-control-hardened-mode): cu controlul clientului activat, dispozitivul principal acceptă modificări doar de la clienții asociați @MilosKozak
+  - Asociere cu un cod QR care configurează și Nightscout pe client, sau cu un PIN; secretul de asociere este înlocuit imediat după asociere @MilosKozak
+  - [Cod de acces Nightscout propriu](#client-master-control-own-token) pentru fiecare client, cu doar drepturile de care are nevoie clientul @MilosKozak
+- Suport pentru [concentrația insulinei](../AdvancedOptions/InsulinConcentration.md) (U200, U500) în pompe, asistent și profiluri @Philoul @MilosKozak
+- Gestionarea insulinei: catalog de insuline, nume personalizate, selecție în profil și în asistent @Philoul
+- Modul de calibrare @MilosKozak
 - [Netezire](../CompatibleCgms/SmoothingBloodGlucoseData.md): Filtru Kalman Nescentrat (UKF) @piecycle
 - [Acțiuni noi de automatizare](#automations-automation-action): **Schimbați netezirea** @olorinmaia, precum și **Rulați**, **Activați** sau **Dezactivați scenariul** @MilosKozak
-- [Site rotation](#Aapsscreens-site-rotation): track and rotate infusion sites @Philoul @MilosKozak
-- [Autotune](../AdvancedOptions/Autotune.md) rework @Philoul
+- [Rotație loc](#Aapsscreens-site-rotation): urmăriți și rotiți locurile de perfuzie @Philoul @MilosKozak
+- Rescrierea [Autotune](../AdvancedOptions/Autotune.md) @Philoul
 - [Widgeturi](../DailyLifeWithAaps/Widgets.md) noi @MilosKozak @t1dude
-- Accessibility: the phone app works with a screen reader - named controls, spoken status, graph descriptions and headings to skim @MilosKozak
+- Accesibilitate: aplicația de pe telefon funcționează cu un cititor de ecran - controale cu nume, stare citită cu voce tare, descrieri ale graficelor și titluri pentru parcurgere rapidă @MilosKozak
 - [Importul setărilor](../Maintenance/ExportImportSettings.md): poate păstra setările pompei @MilosKozak
-- Persistent notification uses Android live updates, with Samsung Now bar support and the delta @premnirmal
-- BG graph: [press and hold](#aaps-screens-graph-press-and-hold) to see the values at a reading, on every graph of the overview @t1dude @olorinmaia
+- Notificarea persistentă folosește Android live updates, cu suport pentru Samsung Now bar și pentru delta @premnirmal
+- Grafic glicemie: [apăsați lung](#aaps-screens-graph-press-and-hold) pentru a vedea valorile la o citire, pe fiecare grafic de pe ecranul principal @t1dude @olorinmaia
 - Îmbunătățiri de performanță @MilosKozak
-- Automatic e-carbs in Bolus wizard @MilosKozak
+- eCarbs automați în Asistentul bolusare @MilosKozak
 
 **Dispozitive noi**
 
@@ -202,27 +202,27 @@ Data lansării: 31-10-2026
 
 **Îmbunătățiri ale driverelor de pompă**
 
-- Pump overview screens rebuilt for Insight, Medtronic, Medtrum, Omnipod, Dana, Diaconn and Equil @MilosKozak
+- Ecranele de prezentare a pompei au fost reconstruite pentru Insight, Medtronic, Medtrum, Omnipod, Dana, Diaconn și Equil @MilosKozak
 - **Omnipod DASH**: coduri Ref ca pe PDM și descrieri ușor de citit ale erorilor, compensarea abaterii orei mereu activă, raportare mai bună a tipului de bolus @nl-ruud
-- **Omnipod**: hard-end date for Dash & Eros @mcnelson
+- **Omnipod**: dată limită fermă pentru Dash și Eros @mcnelson
 - **DanaR, RS**: emulator de pompă pentru testare @MilosKozak
 - **Equil**: emulator de pompă pentru testare @MilosKozak
 - Multe corecturi pentru pompe și buclă @MilosKozak și alții
 
 **Wear OS**
 
-- [Watch app](../WearOS/WearOsSmartwatch.md) rebuilt in Compose, new tiles and complications, automatic watch face install (Watch Face Push) on Wear OS 6+ @olorinmaia @Philoul
-- CustomWatchface available for WearOS 6.0 (GW7, GW8, GW9...) with a WFF dedicated watchface @Philoul @olorinmaia
-- CustomWatchface can now include 5 Complication slots you can customize (new feature only available for older watches) @Philoul
-- New [WFF watchface based on AAPS complications](#wearos-complications-watchface-setup) @olorinmaia
-- Corrections in Bolus wizard and Quick wizard result @olorinmaia
-- New BG graph and Running mode activity in main menu @olorinmaia
-- Bolus wizard: [meal type](#WearOsSmartwatch-wizard-meal-type) page that splits the carbs like the phone wizard, and [carb time](#WearOsSmartwatch-wizard-carb-time) with the *time to eat* reminder on the watch @olorinmaia
-- [Phone alarms on the watch](#WearOsSmartwatch-phone-alarms): the watch shows the alarm and offers Silence and Mute 5 min @olorinmaia
+- [Aplicația pentru ceas](../WearOS/WearOsSmartwatch.md) reconstruită în Compose, tile-uri și complicații noi, instalare automată a cadranului (Watch Face Push) pe Wear OS 6+ @olorinmaia @Philoul
+- CustomWatchface este disponibil pentru WearOS 6.0 (GW7, GW8, GW9...) cu un cadran dedicat WFF @Philoul @olorinmaia
+- CustomWatchface poate include acum 5 sloturi de complicații pe care le puteți personaliza (funcție nouă disponibilă doar pentru ceasurile mai vechi) @Philoul
+- [Cadran WFF nou, bazat pe complicațiile AAPS](#wearos-complications-watchface-setup) @olorinmaia
+- Corecturi în rezultatul Asistentului bolusare și al Asistentului Rapid @olorinmaia
+- Grafic glicemie nou și activitatea Mod de funcționare în meniul principal @olorinmaia
+- Asistent bolusare: pagina [tipul mesei](#WearOsSmartwatch-wizard-meal-type), care împarte carbohidrații ca asistentul de pe telefon, și [ora carbohidraților](#WearOsSmartwatch-wizard-carb-time), cu memento-ul *timp pentru a mânca* pe ceas @olorinmaia
+- [Alarmele telefonului pe ceas](#WearOsSmartwatch-phone-alarms): ceasul afișează alarma și oferă Opriți sunetul și Amuțiți 5 minute @olorinmaia
 
 **Construire**
 
-- CI workflows for tag/branch builds, JDK version mapping @Angus-repo
+- Fluxuri de lucru CI pentru construiri pe etichete/ramuri (tag/branch), mapare a versiunii JDK @Angus-repo
 
 **Contribuitori**
 
@@ -268,7 +268,7 @@ Lista completă a modificărilor: <https://github.com/nightscout/AndroidAPS/comp
 - Curățarea fluxului de lucru @vanelsberg
 - Equil: recuperare îmbunătățită după erori @MilosKozak
 - DanaRS: corectarea comunicării cu pompele domestice @MilosKozak
-- Insight: Fix TBR sync @MilosKozak
+- Insight: corectarea sincronizării TBR @MilosKozak
 - Dash: corectarea unei erori la activare @nl-ruud
 
 ---
@@ -327,7 +327,7 @@ Data lansării: 08-03-2026
 - **Equil**: extinderea compatibilității cu pompele de insulină după prefixul numărului de serie (#4510) @hhfcvmars
 - **Equil**: adăugarea jurnalizării @MilosKozak
 - **Diaconn G8**: corectarea unei erori de sincronizare a jurnalului și suport pentru firmware 3.58+ @miyeongkim
-- **Diaconn**: fix TBR duration unit conversion @miyeongkim
+- **Diaconn**: corectarea conversiei unității pentru durata TBR @miyeongkim
 - **Diaconn**: folosirea commandQueue.loadEvents() pentru sincronizarea istoricului @miyeongkim
 - Se permite administrarea insulinei când bucla este suspendată, dar pompa este disponibilă @cschuijt
 
@@ -433,12 +433,12 @@ Data lansării: 31-12-2025
 
 Data lansării: 13-08-2025
 
-- Fixed Omnipod Bluetooth connection on Android 16
-- CI process (Browser build)
+- Corectarea conexiunii Bluetooth Omnipod pe Android 16
+- Procesul CI (construire în browser)
 - Corectarea conversiei mmol-mgdl
-- Fix wrong time selection in dialogs in some timezones
+- Corectarea selectării greșite a orei în dialoguri, în unele fusuri orare
 - Corectarea citirii cheilor în modul simplu
-- Fix missed predictions on wear
+- Corectarea predicțiilor ratate pe ceas
 - ConfigBuilder îmbunătățit
 - Sincronizare completă NSCv3 îmbunătățită
 
@@ -450,7 +450,7 @@ Data lansării: 13-08-2025
 
 Data lansării: 27-03-2025
 
-**How to upgrade**
+**Cum actualizați**
 
 * Pentru a construi această versiune este necesară [versiunea Android Studio numită „Meerkat”](#Building-APK-recommended-specification-of-computer-for-building-apk-file) sau una mai nouă. Dacă ați construit deja o versiune 3.3.x, trebuie să actualizați din nou Android Studio.
 
@@ -458,28 +458,28 @@ Data lansării: 27-03-2025
 
 **Începând cu această versiune, notificarea și impunerea versiunii au fost simplificate și relaxate și funcționează astfel:**
 
-*  No expiration when device is offline (if no connection to the internet). It means no 60 and 90 days grace periods anymore.
-*  After expiration LGS mode is enforced
+*  Fără expirare când dispozitivul este offline (dacă nu există conexiune la internet). Aceasta înseamnă că nu mai există perioadele de grație de 60 și 90 de zile.
+*  După expirare este impus modul LGS
 *  Veți primi avertismente/notificări mai rar:
    - 28+ zile rămase: la fiecare 7 zile
    - 27-14 zile rămase: la fiecare 3 zile
    - apoi o dată pe zi
-   - Notification will be generated after noon to not bother you during nights
+   - Notificarea va fi generată după-amiaza, ca să nu vă deranjeze noaptea
 * Există doar 2 tipuri de notificări
-   - New version available (has no effect on AAPS)
-   - Application is expiring on some date in the future (still no effect on AAPS) / has expired (AAPS will turn into LGS mode)
+   - Versiune nouă disponibilă (nu are efect asupra AAPS)
+   - Aplicația expiră la o dată viitoare (încă fără efect asupra AAPS) / a expirat (AAPS va trece în modul LGS)
 
 **Noutăți**
 
 * Comanda SMS RESTART @MilosKozak
-* Watch Profile switch parameters @olorinmaia
+* Parametrii pentru schimbarea de profil de pe ceas @olorinmaia
 * Mod întunecat pentru cadranul AAPS V2 @olorinmaia
 * Îmbunătățiri ale schimbului de date G7 @olorinmaia
 * Configurare widget @MilosKozak
 * Îmbunătățiri ale interfeței pentru RadioButtons @olorinmaia
 * Automatizare: alegerea poziției de pe hartă @MilosKozak
 * Versiunea este vizibilă pe ecranele principale @MilosKozak
-* Compilation with existing git system is enforced (no zip downloads)
+* Construirea cu sistemul git existent este obligatorie (fără descărcări zip)
 * Afișarea versiunii pe ecranul principal @MilosKozak
 * Îmbunătățiri ale încărcării în Tidepool @ConstantinMatheis
 
@@ -489,14 +489,14 @@ Data lansării: 27-03-2025
 * Corecturi Garmin @robertbuessow @suside
 * Corectarea afișării IOB în dialoguri @olorinmaia
 * Îmbunătățiri ale ortografiei și validării pentru obiective @MilosKozak
-* Fixed rendering of emulated TBRs @MilosKozak
+* A fost corectată afișarea TBR emulate @MilosKozak
 * A fost corectată ocolirea securității @tdrkDev
 
 ---
 
 **Versiunea 3.3.1.3**
 
-Release date: 21-01-2025
+Data lansării: 21-01-2025
 
 **Corecturi de erori**
 
@@ -513,9 +513,9 @@ Release date: 21-01-2025
 
 **Versiunea 3.3.1.2**
 
-Release date: 15-01-2025
+Data lansării: 15-01-2025
 
-**How to upgrade**
+**Cum actualizați**
 
 * Pentru a construi această versiune este necesară [versiunea Android Studio numită „Ladybug Feature Drop”](#Building-APK-recommended-specification-of-computer-for-building-apk-file) sau una mai nouă. **Aceasta nu este același lucru cu „Ladybug” simplu.** Dacă ați construit deja o versiune 3.3.x, trebuie să actualizați din nou Android Studio.
 
@@ -535,7 +535,7 @@ Release date: 15-01-2025
 
 **Versiunea 3.3.1.0**
 
-Release date: 06-01-2025
+Data lansării: 06-01-2025
 
 **Modificări ale interfeței**
 
@@ -545,7 +545,7 @@ Release date: 06-01-2025
 **Alte funcții**
 
 * Declanșator nou pentru automatizare: [numărul de pași](#screen-heart-rate-steps) @Roman Rihter
-* Allow to receive everything on NSCv3 full sync (including data previously not synced such as TBR) @MilosKozak
+* Se poate primi tot la sincronizarea completă NSCv3 (inclusiv date care nu erau sincronizate înainte, cum ar fi TBR) @MilosKozak
 * NSClient v3: funcționarea anunțurilor (_de exemplu_, de la AAPSClient la AAPS) @MilosKozak
 
 **Modificări tehnice și corecturi de erori**
@@ -575,7 +575,7 @@ Data lansării: 29-12-2024
 * Declanșatori noi pentru **Automatizare**
 * Export automat al setărilor
 
-**How to upgrade**
+**Cum actualizați**
 
 * Înainte de actualizare:
   * **<span style="color:red">Această versiune necesită Google Android 11.0 sau mai nou</span>**. Verificați versiunea telefonului înainte de a încerca actualizarea.
@@ -608,7 +608,7 @@ Data lansării: 29-12-2024
 
 * [Mod simplu](#preferences-simple-mode) este activat implicit la o instalare nouă @MilosKozak
 * Opțiuni noi pentru [Asistent Rapid](#Preferences-quick-wizard) @radicalb
-  * The QuickWizard now uses the same logic for bolus calculation and display as the calculator. You can now use the “carb time” field in QuickWizard to pre-bolus.
+  * Asistentul Rapid folosește acum aceeași logică pentru calculul și afișarea bolusului ca și calculatorul. Acum puteți folosi câmpul „timp carbohidrați” din Asistent Rapid pentru a face un prebolus.
 * [Meniu nou pentru scala graficului](#aaps-screens-main-graph); îmbunătățiri ale interfeței pentru [meniul de grafice suplimentare](#AapsScreens-activate-optional-information) @Philoul
 * [Îmbunătățirea aspectului ConfigBuilder](../SettingUpAaps/ConfigBuilder.md) @MilosKozak
   * Secțiunile sunt acum închise implicit. Folosiți săgeata pentru a le deschide.
@@ -622,12 +622,12 @@ Data lansării: 29-12-2024
 * [Declanșator nou pentru automatizare](#automations-automation-triggers) @vanelsberg
   * Activarea pompei (doar pentru pompe plasture)
 * [Declanșatori noi pentru automatizare](#automations-automation-triggers) @jbr77rr
-  * Cannula age, Insulin age, Battery age, Sensor age, Reservoir level, Pump battery level
+  * Vechimea canulei, Vechimea insulinei, Vechimea bateriei, Vechimea senzorului, Nivel rezervor, Nivel baterie pompă
 * Se pot introduce carbohidrați negativi @MilosKozak
 * Parametru nou [„Dosar AAPS”](#preferences-maintenance-settings) pentru a alege un dosar de stocare diferit de cel implicit.
 * Se permit [înregistrări de insulină când pompa este suspendată](#aaps-screens-buttons-insulin) @jbr77rr
 * [Obiectivul 2](#objectives-objective2) a fost actualizat @MilosKozak
-  * Check that master password is set and known
+  * Verificarea faptului că parola principală este setată și cunoscută
 * Carbohidrați aleatorii în modul de test @MilosKozak
 * A fost corectată o eroare în calculul DZT @MilosKozak
 * Comenzi SMS: se poate alege să [**nu** se trimită SMS pentru schimbările de profil](#sms-commands-too-many-messages) venite din NS @MilosKozak
@@ -667,8 +667,8 @@ Această versiune este ultima care acceptă Android 10. Dacă nu puteți trece l
 
 - Suport pentru xDrip G7
 - Corecturi Medtrum
-- Automation icon fix
-- Passing objective 1 fix
+- Corectarea pictogramei Automatizare
+- Corectarea trecerii obiectivului 1
 
 ---
 
@@ -676,9 +676,9 @@ Această versiune este ultima care acceptă Android 10. Dacă nu puteți trece l
 
 **Versiunea 3.2.0.0, dedicată lui @Philoul**
 
-Release date: 23-10-2023
+Data lansării: 23-10-2023
 
-**Important hints**
+**Indicii importante**
 
 - Este necesar NS 15
 - Când folosiți websockets în modulul NS v3, tratamentele introduse prin interfața NS (butonul plus) și prin alte aplicații care folosesc API v1 nu sunt trimise la AAPS. Acest lucru va fi corectat într-o versiune viitoare a NS. Folosiți întotdeauna același client (v1 sau v3) în AAPS și în AAPSClient, până când NS trece complet la v3 intern. Același lucru este valabil și pentru AAPS și AAPSClient.
@@ -712,7 +712,7 @@ Release date: 23-10-2023
 - comunicarea cu xdrip a fost mutată într-un modul separat @MilosKozak
 - modificări interne: versiuni actualizate ale bibliotecilor, migrare la rx3, structură nouă a modulelor @MilosKozak
 - Corecturi pentru driverul Diaconn @miyeongkim
-- more database maintenance options @MilosKozak
+- mai multe opțiuni de mentenanță a bazei de date @MilosKozak
 - AAPSClient arată dacă telefonul principal este conectat la priză @MilosKozak
 - Modificare în asistentul de bolusare. Dacă CGM nu este disponibil, procentajul este ignorat (adică se folosește 100%)
 - migrare la sistemul de construire kts @MilosKozak
@@ -771,7 +771,7 @@ Data lansării: 31-01-2022
 
 ## Versiunea 2.8.2.1
 
-Release date: 05-10-2021
+Data lansării: 05-10-2021
 
 Această versiune este ultima care acceptă Android 8. [Note de lansare](https://github.com/nightscout/AndroidAPS/releases/tag/2.8.2.1)
 
@@ -827,7 +827,7 @@ Data lansării: 04-05-2020
 
 **Versiunea 2.6.1.3**
 
-Release date: 03-05-2020
+Data lansării: 03-05-2020
 
 [Note de lansare](https://github.com/openaps/AndroidAPSdocs/blob/e7e2e73cae3dd16af3391ce770fb48b3b3388c1b/docs/EN/Maintenance/ReleaseNotes.md#version-2613)
 
@@ -930,9 +930,9 @@ Data lansării: 03-11-2018
 ```{admonition} First version of **AAPS**
 :class: note
 
-The first test version started in 2015 and the first release was in 2016.
+Prima versiune de test a început în 2015, iar prima lansare a avut loc în 2016.
 
-The exact chronology of these releases is not available at the moment but as this question has been asked several times we document it here.
+Cronologia exactă a acestor lansări nu este disponibilă în prezent, dar, deoarece această întrebare a fost pusă de mai multe ori, o documentăm aici.
 
 ```
 ![AAPS 1.0](../images/update/AAPS1.0.png)
