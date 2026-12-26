@@ -65,13 +65,14 @@
 - 请注意不要过量用药或叠加胰岛素！
 
 
+(cob-calculation-why-not-detected)=
 ### 为什么算法不能正确检测COB？
 
 这可能是因为：
 - 用户可能在输入时高估了碳水化合物量。
 - 上一餐后进行了活动/锻炼。
 - 碳水系数需要调整了
-- min_5m_carbimpact的值设置错误（建议使用SMB时为8，使用AMA时为3）。
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## 手动校正输入的碳水化合物
