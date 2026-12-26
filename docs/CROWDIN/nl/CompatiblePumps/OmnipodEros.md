@@ -862,7 +862,7 @@ Pods falen soms door allerlei problemen, ook door hardwareproblemen met de Pod z
 
 ### Podstoringen met fout 49 voorkomen
 
-Deze fout heeft te maken met een verkeerde Pod-status voor een opdracht, of met een fout tijdens een opdracht voor insulinetoediening. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Deze fout heeft te maken met een verkeerde Pod-status voor een opdracht, of met een fout tijdens een opdracht voor insulinetoediening. Vroeger raadden we aan om de Nightscout-synchronisatie op *alleen uploaden* te zetten om mogelijke fouten te voorkomen. Vanaf **AAPS** 4.0.2 is dit altijd zo en is er niets in te stellen (zie [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Waarschuwingen ‘Pomp niet beschikbaar’
 
