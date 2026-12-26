@@ -16,9 +16,17 @@ Tento návod popisuje nastavenie inzulínovej pumpy Equil.
 * Zmeny letného času a časového pásma musíte riešiť ručne.
 
 ## Hardvérové a softvérové požiadavky
-* **Kompatibilný hardvér Equil**
+* **Compatible Equil hardware**
 
-  Momentálne sú podporované Equil 5.3 a 5.4.
+  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+
+  | Serial number starts with | Firmware      |
+  | ------------------------- | ------------- |
+  | A, D, 0, 1 or 3           | 5.3 or higher |
+  | A                         | 2.x           |
+  | 6, 7, 8 or 9              | 1.0 or higher |
+
+  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
 
 * **AAPS** zostavená a nainštalovaná podľa návodu [Zostavenie AAPS](../SettingUpAaps/BuildingAaps.md)
 
