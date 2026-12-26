@@ -290,7 +290,7 @@ Om du ändrar något i din **Profil**, se till att du redigerar rätt **Profil**
 
 **Profilguiden är tänkt att hjälpa dig att hitta en första profil för ditt barn. Även om den bygger på data från två olika sjukhus ska du alltid prata med ditt vårdteam innan du använder en ny profil!**
 
-Profilguiden har data från två olika sjukhus som hjälper dig att hitta en första profil för ditt barn upp till 18 år.
+Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
 
 ![Profilguide barn 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
