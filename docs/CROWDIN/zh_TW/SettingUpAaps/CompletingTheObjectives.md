@@ -53,7 +53,7 @@
   - _提示_：點選主畫面上的設定檔名稱，開啟**設定檔**畫面，接著使用**註冊**（▶）按鈕，並設定百分比和時間長度。更多資訊請參閱[設定檔切換與設定檔百分比](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)。
   - _注意_：**AAPS**不接受低於0.05U/hr的基礎率。如果你的**設定檔**包含 0.05 U/hr 或更低的輸注速率，則必須先建立一個基礎胰島素輸注速率較高的臨時**設定檔**，才能完成這項任務。完成此任務後，切換回你的正常**設定檔**。
 - 透過[中斷連線幫浦](#AapsScreens-loop-status)，模擬「洗澡」情境，持續1小時，並在**AAPS**中操作。
-  - _提示_：按下主畫面上的循環圖示，開啟循環對話框，接著在**中斷幫浦連線**下方選擇時間長度。
+  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
 - 通過重新連接你的幫浦結束「洗澡」。
   - _提示_：按下「已中斷連線」圖示，再次開啟循環對話框，然後選擇**重新連線幫浦**。
 - 設置一個自訂的[**臨時目標**](../DailyLifeWithAaps/TempTargets.md)，持續10分鐘。
@@ -89,7 +89,7 @@
 
 完成此目標的最短時間為：**7天**。這是一個強制的等待時間。即使所有基礎率變更都已應用，也無法繼續到下一個**目標**。
 
-- 按下主畫面上的[循環圖示](#AapsScreens-loop-status)，並選擇**開放循環**作為執行模式，即可選取開放循環。
+- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
 - 在 7 天內手動執行至少 20 次臨時基礎率建議；將他們輸入到你的（實體）幫浦中，並在 AAPS 中確認你已接受他們。確保這些基礎率調整顯示在**AAPS**和**Nightscout**中。
 - 在必要時使用[**臨時目標**](../DailyLifeWithAaps/TempTargets.md)。在治療低血糖後，使用預定的「低血糖臨時目標」以防止系統過度修正回升。
 - 如果你此時仍處於 [簡單模式](#preferences-simple-mode)，現在可能是關閉它的好時機。
@@ -154,7 +154,7 @@
 ![例子：負IOB](../images/objectives/Objective6_negIOB.png)
 
 - 將你的目標範圍設置得比平常略高，以增加安全緩衝。
-- 按下主畫面上的循環圖示，並選擇**低血糖停幫浦**作為執行模式，即可啟用「低血糖停幫浦」模式。
+- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
 - 檢視啟動的臨時基礎率，觀察 「首頁總覽」螢幕上的藍綠色基礎文本或 「首頁總覽」圖表中的藍綠色基礎呈現。
 - 在處理低血糖後，你可能會暫時經歷血糖反彈，但無法提高基礎率來應對反彈。
 
@@ -165,7 +165,7 @@
 
 完成這個目標的最短時間為**1天**。這是一個強制的等待時間。在這段時間內，無法進入下一個**目標**。
 
-- 在主畫面按下 [循環圖示](#AapsScreens-loop-status)，選擇 **循環模式**，再選擇 **閉環** 作為運作模式。保持在**閉合循環**中至少持續1天。
+- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. 保持在**閉合循環**中至少持續1天。
 
 - 慢慢提高「SMB 最大 IOB」（OpenAPS 中稱為「max-iob」）至 0 以上，直到找到最適合你的設定。
 
