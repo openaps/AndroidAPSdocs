@@ -19,15 +19,15 @@
 * **Лентата за търсене** намира настройки, диалози и документация – просто започнете да пишете (вижте [Глобално търсене](../DailyLifeWithAaps/GlobalSearch.md)).
 * Иконата **Настройки** (зъбно колело) вдясно отваря всички [настройки](../SettingUpAaps/Preferences.md).
 
-On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+На телефон, държан изправен, горната лента се показва при стартиране на **AAPS**, после се скрива, за да остави повече място за вашата КЗ и графиките:
 
-* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
-* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
-* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+* **Дръпнете надолу** в горната част на екрана, за да я покажете отново, и **плъзнете нагоре**, за да я скриете. Тя остава видима, докато е отворено търсене.
+* Докато е скрита, малък бутон за **меню** (☰) остава вляво на реда с версията, над кръга на КЗ. Докоснете го, за да отворите менюто: горната лента се връща зад менюто, така че търсенето и настройките са там, когато го затворите.
+* Менюто се отваря само с бутона за меню. Плъзгането от левия край на екрана не го отваря, затова можете да местите графиката назад във времето, без да отворите менюто по погрешка.
 
-On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+На телефон, държан изправен, вашата КЗ, елементите до нея, картата за статус на [AAPSClient](../RemoteFeatures/AapsClient.md) и [индикаторите](#aaps-screens-status-lights) остават в горната част на екрана. Под тях се превъртат само графиките.
 
-In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+В хоризонтално положение или в малък прозорец (разделен екран) лентите се скриват сами след известно време. Дръпнете надолу в горната част, за да ги покажете, или докоснете малкия бутон за меню горе вляво в колоната на КЗ.
 
 (aaps-screens-profile--target)=
 
@@ -37,9 +37,9 @@ In landscape or in a small window (split screen), the bars hide by themselves af
 
 Последната стойност на КЗ от вашия CGM се показва в големия кръг вляво, заедно с разликата спрямо предишната стойност (делта) и колко време е минало от получаването ѝ.
 
-When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+Когато пристигне нова стойност, тънък сив пръстен вътре в кръга на КЗ расте по часовниковата стрелка от горе, докато **AAPS** изчислява. Когато се затвори, IOB, COB и прогнозите са актуални за тази стойност.
 
-The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
+Елементите до кръга на КЗ нямат цветен фон: състоянието се показва с иконата и текста. Елемент с краен час (временен текущ режим, смяна на профил, временна цел, временен базал) получава бледа лента, а по-тъмен нюанс расте върху нея с времето, като лента за напредък. На цветен фон се показва само проблем: липсващ профил, спрян кръг или разкачена помпа.
 
 Цветът на стойността на КЗ показва къде е тя спрямо зададения [диапазон](#Preferences-range-for-visualization).
 
@@ -64,7 +64,7 @@ The chips beside the BG circle have no colored background: the state is shown by
 5. Червена икона за пауза = кръгът е спрян (временно на пауза, но базалният инсулин се подава) – оставащото време се показва до иконата
 6. Сив кръг с щепсел = помпата е разкачена (временно няма никакво подаване на инсулин) – оставащото време се показва до иконата
 
-When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
+Когато [SMB](#Open-APS-features-super-micro-bolus-smb) е включен, в ъгъла на иконата за текущия режим се рисува малък син триъгълник.
 
 Натиснете иконата, за да отворите диалога на кръга. Съдържанието на диалога зависи от текущото състояние:
 
@@ -148,7 +148,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 Трябва да откриете защо получавате дублирани стойности на КЗ:
 
 * Включен ли е Dexcom bridge във вашия сайт Nightscout? Изключете bridge: отворете административния панел на вашия Nightscout, редактирайте променливата „enable“ и премахнете от нея частта „bridge“. (За Heroku [подробности има тук](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Качват ли няколко източника вашата КЗ в Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* Качват ли няколко източника вашата КЗ в Nightscout? **AAPS** винаги качва вашата КЗ, затова не включвайте качването в xDrip или в други приложения.
 * Имате ли последователи, които получават вашата КЗ, но и я качват отново във вашия сайт Nightscout?
 
 За да премахнете предупреждението веднага и кръгът отново да прави корекции, изтрийте дублираните записи от екрана на източника на КЗ: докоснете бутона за бърз достъп в долната лента. Дублираната стойност е оцветена в червено. Натиснете продължително една стойност, за да започнете избирането, отметнете дубликатите и докоснете иконата с кошче горе вдясно.
@@ -184,7 +184,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 ![Профил с активна смяна на профил](../images/main/main_profile_switch.png)
 
 1. Обикновен изглед при активиране на стандартен профил.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
+2. Смяна на профил с конкретен процент 90 % и оставащо време 9 минути – иконата звезда става жълта, докато тече временна смяна на профил, а по-тъмен нюанс расте върху елемента с изтичането на времето.
 3. Смяна на профил с изместване на времето с 1 час и оставащо време 9 минути.
 
 #### Цел
@@ -196,7 +196,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 Натиснете кратко целта, за да отворите екрана **[Временна цел](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. Обикновен изглед: целевият диапазон, зададен в профила ви.
-2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
+2. Ако е зададена временна цел, елементът показва иконата на използваната предварителна настройка в нейния цвят и оставащото време в минути в скоби.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -222,14 +222,14 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
     * IOB може да е отрицателен, ако наскоро е имало периоди с намален базал.
     * Натиснете елемента, за да видите разделението на болусен и базален инсулин (първият диалог на картинката – тук с отрицателен IOB след период с намален базал)
 2. **Зърно**: [активни въглехидрати (COB)](../DailyLifeWithAaps/CobCalculation.md) – още неусвоени въглехидрати, които сте изяли преди това
-3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
+3. Елементът **временен базал** показва базала, който **AAPS** подава сега: само иконата си, когато тече базалът от профила, или процент от базала на вашия профил (например **140 %**), докато е активен временен базал
 4. **Редът с процента** показва текущата чувствителност ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Когато кръгът промени вашия ISF, редът показва и ISF от профила, стрелка и ISF, който кръгът използва в момента, например „80% 2,0 ↗ 2,5“. Натиснете го, за да видите стойността на Autosens и ефективния ISF (вторият диалог на картинката). Ако кръгът работи с различна стойност от последния резултат на Autosens (например защото временна цел променя чувствителността ви), диалогът показва и тази стойност като **Аутосенс в алгоритъма**. Когато Autosens е изключен, кръгът запазва ISF от профила ви и не се показва ефективен ISF.
 
 Диалогът IOB, отворен с натискане на елемента IOB:
 
 ![Диалог IOB с болусен IOB и базален IOB](../images/main/main_chip_iob.png)
 
-Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Натиснете елемента за временен базал, за да видите текущия временен базал, кога е започнал и от колко време тече:
 
 ![Диалог за временния базал](../images/main/main_chip_temp_basal.png)
 
@@ -292,24 +292,24 @@ Press the temporary basal chip to see the temporary basal rate that is running, 
 
 Използвайте жестовете за превъртане и за мащабиране с два пръста върху графиката, за да промените видимия период.
 
-The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
+Границите **Ниска КЗ под** и **Висока КЗ над** на вашия [диапазон за визуализация](#Preferences-range-for-visualization) са меки червена и жълта ивица. Мрежата е нарисувана с бледи точки.
 
 Тази информация се показва и на тази графика:
 
-* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
+* Базал: рисува се в долната част на графиката, под ивицата за ниска КЗ (вижте [Базали](#aaps-screens-basals) по-долу)
 * Ръчни болуси: син триъгълник точно над кривата на КЗ, сочещ надолу към стойността в този момент, с количеството инсулин
 * Въведени въглехидрати: оранжев триъгълник точно под кривата на КЗ, сочещ нагоре към стойността, с количеството въглехидрати. Хранене, въведено заедно с болуса си, изглежда като един маркер, разделен от стойността.
 * Триъгълниците са в три размера (малък, среден, голям) според количеството в сравнение с най-голямото за деня. Ако в този момент няма стойност на КЗ (прекъсване на сензора), триъгълникът се рисува в долната част на графиката.
-* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
-* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
-* Target as defined in the profile or modified by temporary target: soft grey band
+* [SMB](#Open-APS-features-super-micro-bolus-smb): малки, по-бледи сини триъгълници, стъпили на долния ръб на графиката и сочещи нагоре
+* Проверки на КЗ и калибрации: рисуват се на собствената си измерена стойност, със стойността си и пунктирана линия до кривата на сензора, за да можете да ги сравните
+* Цел, както е зададена в профила или променена от временна цел: мека сива ивица
 * Смени на профил: икони със звезда в горната част на графиката
 
-A thin strip above the BG graph shows:
+Тънка лента над графиката на КЗ показва:
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. Историята на тези промени е в [Текущ режим](#AapsScreens-running-mode)
-* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
-* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
+* Статус на кръга: светъл цвят, когато [текущият режим](#AapsScreens-loop-status) е нещо различно от затворен кръг: синьо = отворен кръг, лилаво = LGS, червено = кръг изключен, жълто = кръг спрян, сиво = помпата е разкачена, оранжево = суперболус. Историята на тези промени е в [Текущ режим](#AapsScreens-running-mode)
+* Събития като известия, физическа активност или бележки – като сиви икони. Иконите, които биха се припокрили, стават една икона с броя на събитията. Докоснете икона или цвят, за да видите какво означава.
+* Точки по долния край на лентата там, където **AAPS** е трябвало да предположи абсорбцията на въглехидратите (COB failover, вижте [Калкулиране на COB](../DailyLifeWithAaps/CobCalculation.md))
 
 Докоснете **Проверка на КЗ** на графиката, за да видите стойността ѝ и бележката, ако сте написали такава.
 
@@ -411,11 +411,11 @@ AAPS не дозира инсулин само на базата на текущ
 
 #### Базали
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
+Базалът се рисува в долната част на графиката на КЗ, в по-бледо синьо, така че да остане под ивицата за ниска КЗ: най-високият видим базал стига малко над половината от границата за ниска КЗ.
 
-**Плътната синя** линия показва базала, подаден от помпата, и отразява реалното подаване във времето. The area under it is lightly filled.
+**Плътната синя** линия показва базала, подаден от помпата, и отразява реалното подаване във времето. Площта под него е леко запълнена.
 
-The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+**Прекъснатата синя** линия показва каква би била базалната доза, ако нямаше временни промени на базала (TBR).
 
 #### Активност
 
@@ -437,7 +437,7 @@ The **dashed blue** line is what the basal rate would be if there were no tempor
 
 Изберете бутоните за данните, които искате да виждате на тази графика; бутонът **Изтрий** премахва графиката.
 
-A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
+Нова инсталация на **AAPS** започва без графика под графиката на КЗ, тъй като графиката на КЗ вече показва базал, болуси, SMB и въглехидрати. Ако сте използвали **AAPS** преди, вашите графики се запазват: IOB (с Активност) и COB продължават да се показват под графиката на КЗ след актуализацията.
 
 За да създадете още една графика, натиснете **Добави графика** под последната графика и изберете бутоните ѝ по същия начин:
 
@@ -465,7 +465,7 @@ A new installation of **AAPS** starts with no graph below the BG graph, as the B
 
 Ако нямаше [SMB](#Open-APS-features-super-micro-bolus-smb), болуси и TBR по време на DIA, това щеше да е нула.
 
-SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
+SMB се показват на [графиката на КЗ](#aaps-screens-main-graph) като малки сини триъгълници на долния ѝ ръб, в три размера според количеството спрямо най-големия SMB за деня.
 
 IOB може да е отрицателен, ако нямате оставащ болус и дълго време имате нулев или нисък временен базал.
 
