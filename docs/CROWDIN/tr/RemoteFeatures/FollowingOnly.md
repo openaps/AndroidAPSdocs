@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Yalnızca takip (uzaktan kontrol yok)
 
 [Uzaktan kontrol](../RemoteFeatures/RemoteControl.md) sayfasında anlatılan, **AAPS**'i uzaktan kontrol etme _ve_ takip etme olanaklarına ek olarak, topluluğun geliştirdiği birkaç uygulama ve cihaz daha vardır. Bunlarla **AAPS** ile etkileşime girmeden yalnızca sayıları (glikoz değerleri ve diğer bilgiler) takip edebilirsiniz.
 
@@ -21,7 +21,7 @@
 
 ### Dexcom Follow ([Android](https://play.google.com/store/apps/details?id=com.dexcom.follow.region2.mgdl) ve [iOS](https://apps.apple.com/fr/app/dexcom-follow-mg-dl-dxcm2/id1032203080))
 
-![image](../images/remote_control_and_following/following_dexcom_follow.png)
+![görsel](../images/remote_control_and_following/following_dexcom_follow.png)
 
 * Dexcom Follow çok çeşitli telefonlarla uyumludur (hem Android hem de iPhone). Dexcom Follow, sensör verilerini almak için resmi Dexcom uygulamasını kullanmasanız bile kullanılabilir.
 
@@ -48,7 +48,7 @@ Dexcom Follow için sensör verileri, hangi uygulamayı kullandığınıza göre
 
 ### [Nightguard](https://apps.apple.com/fr/app/nightguard/id1116430352) (iOS)
 
-![image](../images/remote_control_and_following/following_nightguard.png)
+![görsel](../images/remote_control_and_following/following_nightguard.png)
 
 Artıları (kullanıcıların bildirdiği):
 
@@ -62,7 +62,7 @@ Artıları (kullanıcıların bildirdiği):
 
 * Akıllı erteleme: değerler doğru yönde ilerliyorsa uyarı vermez
 
-* Belirli bir süre için yeni geçici hedef ayarlamayı, geçici hedefi silmeyi veya karbonhidrat girmeyi sağlıyor gibi görünen bir Care sekmesi vardır. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Belirli bir süre için yeni geçici hedef ayarlamayı, geçici hedefi silmeyi veya karbonhidrat girmeyi sağlıyor gibi görünen bir Care sekmesi vardır. **AAPS** bu değişiklikleri Nightscout'tan almaz, bu yüzden bunlar **AAPS**'in yaptığını değiştirmez.
 
 Eksileri (kullanıcıların bildirdiği)
 
@@ -74,7 +74,7 @@ Eksileri (kullanıcıların bildirdiği)
 
 ### [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) (Android)
 
-![image](../images/remote_control_and_following/following_nightwatch.png)
+![görsel](../images/remote_control_and_following/following_nightwatch.png)
 
 
 * Nightwatch kendini bir Nightscout istemcisi olarak tanıtır ve kullanıcının Nightscout glikoz değerlerini Android telefon veya tablette izler.
@@ -97,23 +97,23 @@ xDrip'i takipçi olarak kullanabilirsiniz.
 
 xDrip'i Nightscout takipçisi (Nightscout Follower) olarak ayarlayın. KŞ ve tedavileri alırsınız, bazalı almazsınız.
 
-![image](../images/remote_control_and_following/xDrip+_Nightscout_Follower.png)
+![görsel](../images/remote_control_and_following/xDrip+_Nightscout_Follower.png)
 
 #### Nightscout olmadan - xDrip KŞ veri kaynağı
 
 **AAPS** veri kaynağınız xDrip ise (veya xDrip KŞ'yi BYODA, Juggluco gibi başka bir uygulamadan da alabiliyorsa), KŞ, tedaviler ve bazal oranlarını göstererek xDrip takipçileriyle veri paylaşmak için bunu ana birim telefondan kullanabilirsiniz.
 
-![image](../images/remote_control_and_following/xDrip+_Master_Sync.png)
+![görsel](../images/remote_control_and_following/xDrip+_Master_Sync.png)
 
 #### Nightscout olmadan - xDrip KŞ yardımcı uygulaması
 
 **AAPS** veri kaynağınız xDrip değilse ama KŞ verilerini Companion App veri kaynağından gösterebiliyorsanız, KŞ, tedaviler ve bazal oranlarını göstererek xDrip takipçileriyle veri paylaşmak için bunu ana birim telefondan kullanabilirsiniz.
 
-![image](../images/remote_control_and_following/xDrip+_Companion_Sync.png)
+![görsel](../images/remote_control_and_following/xDrip+_Companion_Sync.png)
 
 ### xDrip4iOS (iOS)
 
-![image](../images/remote_control_and_following/xdrip4ios.jpg)
+![görsel](../images/remote_control_and_following/xdrip4ios.jpg)
 
 xDripSwift, orijinal xDrip uygulamasının iOS'a aktarılmasıyla oluşturuldu ve **xDrip4iOS** olarak yazılan "xDrip for iOS" haline geldi.
 
@@ -133,7 +133,7 @@ xDripSwift, orijinal xDrip uygulamasının iOS'a aktarılmasıyla oluşturuldu v
 
 
 
-![image](../images/remote_control_and_following/following_xdrip4ios.png)
+![görsel](../images/remote_control_and_following/following_xdrip4ios.png)
 
 "**Shuggah** nedir?" Ukraynalı bir geliştirici grubu, xDrip4iOS proje kodunu (GitHub'da herkese açık olarak paylaşılır) kopyaladı ve bir şirket hesabı altında App Store'da yayınladı. Shuggah sürümü hiçbir şekilde xDrip4iOS geliştiricileri tarafından yönetilmez.
 
@@ -141,9 +141,9 @@ xDripSwift, orijinal xDrip uygulamasının iOS'a aktarılmasıyla oluşturuldu v
 
 ### [Sugarmate](https://apps.apple.com/fr/app/sugarmate/id1111093108) (iOS)
 
-![image](../images/remote_control_and_following/following_sugarmate.png)
+![görsel](../images/remote_control_and_following/following_sugarmate.png)
 
-![image](../images/remote_control_and_following/following_sugarmate_graph.png)
+![görsel](../images/remote_control_and_following/following_sugarmate_graph.png)
 
 
 [Sugarmate](https://sugarmate.io/), App Store'dan iPhone'lara indirilebilir. Sugarmate şunlarla uyumludur:
@@ -156,7 +156,7 @@ Sugarmate kullanıcıları, ABD'de araç kullanırken glikoz değerlerini göste
 
 ### [Spike](https://spike-app.com/) (iOS)
 
-![image](../images/remote_control_and_following/following_spike.png)
+![görsel](../images/remote_control_and_following/following_spike.png)
 
 Spike, birincil alıcı veya takipçi uygulaması olarak kullanılabilir; KŞ, alarmlar, AİNS ve daha fazlasını sağlar.
 
@@ -176,7 +176,7 @@ Web sitesi ve uygulama artık geliştirilmiyor. Destek [Facebook](https://www.fa
 
 ### M5Stack
 
-![image](../images/remote_control_and_following/following_m5stack.png)
+![görsel](../images/remote_control_and_following/following_m5stack.png)
 
 M5Stack, birçok uygulama için programlanabilen küçük bir kutudur. Martin'in projesi [M5Stack NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon/wiki), sensör glikoz değerlerini ve eğilimlerini, AİNS ve AKRB'yi gösterir. Renkli ekranı, micro SD kart yuvası, 3 düğmesi, hoparlörü ve dahili pili olan plastik bir kutu içindedir. Çok iyi bir kan şekeri monitörüdür ve Nightscout hesabınız varsa kurulumu nispeten kolaydır. Kullanıcılar genellikle evdeki Wi-Fi ağında çalıştırır. Bazı kullanıcılar ise telefonun Wi-Fi erişim noktasıyla çalıştırarak motosiklet sürerken ekran olarak kullandığını bildiriyor.
 
@@ -184,9 +184,9 @@ M5Stack, birçok uygulama için programlanabilen küçük bir kutudur. Martin'in
 
 SugarPixel, sürekli glikoz izleme için ikincil bir glikoz gösterge ve uyarı cihazıdır. Kullanıcının akıllı telefonundaki Dexcom uygulamasına veya Nightscout uygulamasına bağlanır. Cihaz, kan şekeri değerlerini gerçek zamanlı gösterir. Bu CGM donanım monitörünün avantajları: rastgele ton üreten sesli uyarılar (çok yüksek sesli), işitme engelliler için titreşimli uyarılar, özelleştirilebilir ekran seçenekleri ve yerleşik çok kullanıcılı takip.
 
-![image](../images/remote_control_and_following/following_sugarpixel.png)
+![görsel](../images/remote_control_and_following/following_sugarpixel.png)
 
-![image](../images/remote_control_and_following/following_sugarpixel_led_display.png)
+![görsel](../images/remote_control_and_following/following_sugarpixel_led_display.png)
 
 * SugarPixel, kullanıcının ihtiyaçlarına uygun olarak mg/dL ve mmol/L cinsinden birden fazla ekran seçeneği ve renk kodlu glikoz değerleri sunar.
 * Standart arayüz KŞ, eğilim oku ve Delta'yı gösterir. Delta, son ölçümden bu yana olan + veya - değişimdir.

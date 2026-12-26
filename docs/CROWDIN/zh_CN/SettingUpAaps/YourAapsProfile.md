@@ -1,7 +1,7 @@
 # 您的 AAPS 配置文件
 
 您的 **AAPS 配置文件** 是一组四个关键参数，它们决定 **AAPS** 应如何根据传感器血糖值输注胰岛素。这些是 **AAPS** 运行的基础参数。随着你完成各个**目标**，你将解锁额外的可修改参数（如SMB设置），但这些功能的性能依赖于你的底层**配置文件**是否正确。**配置文件** 包括：
-* [glucose targets](#profile-glucose-targets),
+* [目标血糖](#profile-glucose-targets)，
 * [基础率](#your-aaps-profile-basal-rates)（BR），
 * [胰岛素敏感系数](#your-aaps-profile-insulin-sensitivity-factor)（ISF）和
 * [碳水系数](#your-aaps-profile-insulin-to-carbs-ratio)（IC 或 ICR）。
@@ -69,7 +69,7 @@
 
 你的基础胰岛素率（单位/小时）提供背景胰岛素，在没有食物或运动的情况下保持你的血糖水平稳定。
 
-胰岛素泵每隔几分钟就会输送少量的速效胰岛素，以防止肝脏释放过多的葡萄糖，并将葡萄糖转移到体细胞中。基础胰岛素通常占您每日总剂量（total daily dose，TDD）的40%至50%，具体取决于您的饮食，并且通常遵循昼夜节律，在24小时内胰岛素需求有一个高峰和一个低谷。 For more information, chapter 6 of [“Think like a Pancreas”](https://amzn.eu/d/iVU0RGe) by Gary Scheiner is very useful.
+胰岛素泵每隔几分钟就会输送少量的速效胰岛素，以防止肝脏释放过多的葡萄糖，并将葡萄糖转移到体细胞中。基础胰岛素通常占您每日总剂量（total daily dose，TDD）的40%至50%，具体取决于您的饮食，并且通常遵循昼夜节律，在24小时内胰岛素需求有一个高峰和一个低谷。有关更多信息，Gary Scheiner的[“像胰腺一样思考（Think like a Pancreas）”](https://amzn.eu/d/iVU0RGe)第6章非常有用。
 
 大多数 1 型糖尿病教育者（以及 1 型糖尿病患者！）都认为，应先把基础率调整正确，再去优化 ISF 和 ICR。
 
@@ -329,7 +329,7 @@
 
 ### 从Nightscout编辑Profile
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+从 **AAPS** 4.0.2 起，**AAPS** 不接收在 Nightscout 配置文件编辑器中进行的**配置文件**更改（请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)）。请在 **AAPS** 中或在已配对的 **AAPSClient** 上编辑**配置文件**。
 
 (your-aaps-profile-compare-profiles)=
 ### 比较两个Profile

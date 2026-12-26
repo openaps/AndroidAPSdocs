@@ -261,11 +261,11 @@ Gehe zurück zur Liste der Module und tippe auf „**WEITER**“, um zum nächst
 
 Ab **AAPS** Version 4 können Client-Geräte mit **AAPSClient** mit diesem Smartphone (dem **Master**) **gekoppelt** werden und es über signierte Befehle steuern, die über Nightscout gesendet werden. Das ist der neue empfohlene Weg, **AAPS** fernzusteuern – die vollständige Erklärung und Einrichtung findest Du unter [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md).
 
-Auf diesem Bildschirm musst Du jetzt nichts einstellen; Clients kannst Du jederzeit später unter **Verwalten → Autorisierte Clients** koppeln. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Auf diesem Bildschirm musst Du jetzt nichts einstellen; Clients kannst Du jederzeit später unter **Verwalten → Autorisierte Clients** koppeln. Die Client-Steuerung ist aus, bis Du dort **Client-Steuerung erlauben** einschaltest. Dann fügst Du einen Client mit einem **QR-Code** (er richtet auch Nightscout auf dem Client ein) oder mit einer **PIN** hinzu und gibst ihm eine **Rolle**.
 
 - „**Autorisierte Clients**“ – verwaltet die gekoppelten Client-Geräte, die diesen Master steuern dürfen.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Der Bildschirm erklärt auch, was dieses Smartphone mit Nightscout macht: Es übernimmt Änderungen von anderen Smartphones nur über die Client-Steuerung, nicht von der Nightscout-Website oder aus anderen Apps, und es lädt alle seine Daten zu Nightscout hoch. Um den Verlauf auf ein neues Smartphone zu laden, nutze **Vollständige Synchronisierung** im NSClient. Siehe [Was der Master aus Nightscout übernimmt](#client-master-control-hardened-mode).
 
 ![Client-Steuerung](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Es gibt viele Quellen – scrolle durch die Liste und wähle die aus, die Du ver
 
 ![BZ-Quelle](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Im Beispiel unten ist **BYODA** ausgewählt. Bei manchen Quellen gibt es an dieser Stelle nichts einzustellen, Du kannst also meist direkt zum nächsten Bildschirm gehen:
+Sobald Du eine Quelle auswählst, klappt ihre Karte auf und zeigt „**Plugin öffnen**“, um den eigenen Bildschirm der Quelle zu öffnen. Eine Quelle, die Einstellungen hat (zum Beispiel **xDrip+** oder **BYODA**), zeigt außerdem „**Einstellungen**“. Im Beispiel unten ist **BYODA** ausgewählt. Bei manchen Quellen gibt es an dieser Stelle nichts einzustellen, Du kannst also meist direkt zum nächsten Bildschirm gehen:
 
 ![BG Source settings](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

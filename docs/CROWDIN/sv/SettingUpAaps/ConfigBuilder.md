@@ -14,12 +14,12 @@ I **AAPS** v4 trycker du på **menyn** (☰) i det **övre vänstra** hörnet av
 
 ![Menyn uppe till vänster med posten Konfiguration](../images/v4/Configuration/configuration_menu.png)
 
-Plugins är grupperade i **kategorier** – till exempel _Utjämning_, _Kalibrering_, _Känslighetsdetektering_, _APS_, _Kommunikation_ och _Generellt_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Plugins är grupperade i **kategorier** – till exempel _Utjämning_, _Kalibrering_, _Känslighetsdetektering_, _APS_, _Kommunikation_ och _Generellt_. Varje rad visar kategorins namn och, under det, de **aktiverade** pluginen som små chip (t.ex. _APS → OpenAPS SMB_). När fler än tre plugin är aktiverade visar ett **+N**-chip hur många fler det finns.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Tryck på ett **pluginchip** för att öppna det pluginet direkt: dess egen skärm, eller dess inställningar om det inte har någon skärm.
+- Tryck på **resten av raden** för att öppna kategorin, där du slår på eller av plugin.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Skärmen **Konfiguration** öppnas utan ditt lösenord för inställningar. Om dina inställningar är [skyddade](#Preferences-settings-protection) efterfrågas lösenordet när du öppnar en kategori, eftersom det är där plugin slås på och av.
 
 ![Skärmen Konfiguration med en lista över kategorier av plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Samma ikon visas också **inne i inställningarna**, bredvid de enskilda instäl
 
 ![Inställningar för ett plugin – mobilikonen markerar de synkroniserade inställningarna](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Poster **utan** ikonen ställs in **på varje enhet för sig**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Poster **utan** ikonen ställs in **på varje enhet för sig**. Det viktigaste exemplet är själva anslutningen **NSClientV3 (Kommunikation)** — **Nightscout-URL** och **åtkomsttoken** ställs in på varje telefon för sig, så de visar **inte** mobilikonen.
 
 ---
 
@@ -50,7 +50,7 @@ Poster **utan** ikonen ställs in **på varje enhet för sig**. The most importa
 
 Skärmen för varje plugin öppnas på något av dessa sätt (flikarna och ögonkryssrutan från **AAPS** v3 finns inte längre, se [Vad har ändrats i AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Konfiguration** → tryck på pluginets chip under dess kategori, eller öppna kategorin och tryck på **Öppna plugin**,
 - panelen **Hantera** i den nedre navigeringen, för de skärmar som du använder mest (Profil, Insulininställningar, Pump, Automation, Matdatabas ...),
 - en knapp i [Snabbstart](../DailyLifeWithAaps/QuickLaunch.md) som du lägger till själv,
 - **sökfältet** på huvudskärmen.

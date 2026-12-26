@@ -6,7 +6,7 @@
 
 O Nightscout é o servidor de relatórios e de monitorização do **AAPS**: o **AAPS** envia os seus dados para ele, e o utilizador ou os seus cuidadores consultam-nos no site do Nightscout ou em apps de seguidor. O Nightscout guarda os seus dados médicos, perfis e tratamentos, por isso vale a pena pensar em proteger o seu site Nightscout.
 
-No **AAPS** 4, o controlo remoto não passa pelo site do Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Em vez disso, os comandos remotos vêm de um **AAPSClient** emparelhado — veja [Controlo principal ↔ cliente](#client-master-control).
+No **AAPS** 4, o controlo remoto não passa pelo site do Nightscout. Os tratamentos ou alvos introduzidos diretamente no Nightscout **não são aplicados** pelo **AAPS** (veja [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode)). Em vez disso, os comandos remotos vêm de um **AAPSClient** emparelhado — veja [Controlo principal ↔ cliente](#client-master-control).
 
 Tenha o máximo cuidado se usar o Nightscout como fonte de dados de glicose do AAPS.
 
@@ -20,12 +20,12 @@ O `API_SECRET` do Nightscout é a senha principal do seu site: não a partilhe p
 
 ### Definições do AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+A partir do **AAPS** 4.0.2, não há definições para o que o **AAPS** envia para o Nightscout ou recebe de lá:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* O **AAPS** envia todos os seus dados para o Nightscout, incluindo a glicose. Se o Nightscout é a sua fonte da glicose, a glicose não é enviada de novo.
+* O **AAPS** só recebe do Nightscout a glicose (quando o Nightscout é a sua fonte da glicose), a lista de alimentos e os dados de uma **Sincronização completa** (só o que um telefone principal com o **AAPS** escreveu). As alterações de perfil, os tratamentos e os alvos temporários introduzidos no Nightscout não são usados.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Veja os detalhes em [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode).
 
 ### Outras definições de segurança
 
@@ -35,7 +35,7 @@ Mantenha o seu telefone atualizado, como descrito em [segurança em primeiro lug
 
 ## Configuração manual do Nightscout
 
-Parte-se do princípio de que já tem um site Nightscout; se não tiver, visite a página do [Nightscout](http://nightscout.github.io/nightscout/new_user/) para ver as instruções completas de configuração. As instruções abaixo são definições que também terá de adicionar ao seu site Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Parte-se do princípio de que já tem um site Nightscout; se não tiver, visite a página do [Nightscout](http://nightscout.github.io/nightscout/new_user/) para ver as instruções completas de configuração. As instruções abaixo são definições que também terá de adicionar ao seu site Nightscout. O seu site Nightscout tem de ter pelo menos a versão 15.0.9 (para o **AAPS** 4.0.2 e mais recentes); verifique se está a usar a [versão mais recente](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), caso contrário receberá uma mensagem de erro na app AAPS.
 
 * [Edite as suas variáveis](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

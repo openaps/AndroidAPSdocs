@@ -1,16 +1,16 @@
 # Setări
 
-În **AAPS** v4, preferințele se găsesc pe ecranul **Setări**. There are three routes to reach them — see [Making changes to your AAPS' configuration](../SettingUpAaps/ChangeAapsConfiguration.md) for details:
+În **AAPS** v4, preferințele se găsesc pe ecranul **Setări**. Există trei căi de a ajunge la ele — consultați [Modificarea configurației AAPS](../SettingUpAaps/ChangeAapsConfiguration.md) pentru detalii:
 
-1. Tap the **Settings** (gear) icon in the top-right corner of the main screen: all settings, grouped into expandable sections.
+1. Apăsați pictograma **Setări** (roată) din colțul din dreapta sus al ecranului principal: toate setările, grupate în secțiuni care se extind.
 2. În **Configurație**, apăsați „**Setări**” sub un modul activ: doar setările acelui modul.
-3. Use the **search bar** on top of the main screen: just start typing part of the text you are looking for. This finds individual settings (even those not visible in the Settings screen), dialogs and documentation.
+3. Folosiți **bara de căutare** din partea de sus a ecranului principal: începeți pur și simplu să scrieți o parte din textul căutat. Aceasta găsește setări individuale (chiar și pe cele care nu sunt vizibile pe ecranul Setări), dialoguri și documentație.
 
-![Search results for "target"](../images/preferences/settings_search.png)
+![Rezultatele căutării pentru "țintă"](../images/preferences/settings_search.png)
 
-- **Sections** are opened and closed by tapping them. Secțiunile pe care le vedeți depind de modulele activate și de [Modul simplu](#preferences-simple-mode).
+- **Secțiunile** se deschid și se închid apăsându-le. Secțiunile pe care le vedeți depind de modulele activate și de [Modul simplu](#preferences-simple-mode).
 
-![The Settings screen with its expandable sections](../images/v4/Configuration/settings_overview.png)
+![Ecranul Setări, cu secțiunile sale extensibile](../images/v4/Configuration/settings_overview.png)
 
 ```{contents}
 :backlinks: entry
@@ -24,22 +24,22 @@
 
 **Unități**
 
-- Set units to mmol/L or mg/dL depending on your preferences.
+- Setați unitățile la mmol/L sau mg/dL, în funcție de preferința dumneavoastră.
 
 **Limbă**
 
-- By default **AAPS** follows the language of the phone (recommended).
+- Implicit, **AAPS** urmează limba telefonului (recomandat).
 
-- If you want **AAPS** in another language than the phone, choose it here. On Android 13 and newer, **AAPS** registers it as its own app language in Android, so all its screens, the main screen, the widgets and the way numbers are written follow it.
-- The setting is always called **Language**, and each language is listed in its own name (for example *Deutsch*, *Français* or *Polski*). So you can find your language again, even when **AAPS** is set to a language you cannot read.
+- Dacă doriți **AAPS** într-o altă limbă decât cea a telefonului, alegeți-o aici. Pe Android 13 și versiuni mai noi, **AAPS** o înregistrează în Android ca limbă proprie a aplicației, astfel încât toate ecranele lui, ecranul principal, widgeturile și modul de scriere a numerelor o urmează.
+- Setarea se numește întotdeauna **Language**, iar fiecare limbă este afișată cu numele ei în limba respectivă (de exemplu *Deutsch*, *Français* sau *Polski*). Astfel vă puteți găsi din nou limba, chiar și când **AAPS** este setat pe o limbă pe care nu o puteți citi.
 
-- When you change the language, the texts of **AAPS** switch to the new language straight away. If some texts still show the old language, restart **AAPS**.
+- Când schimbați limba, textele **AAPS** trec imediat în noua limbă. Dacă unele texte arată în continuare limba veche, reporniți **AAPS**.
 - Pe Android 12 această setare nu este afișată: **AAPS** folosește întotdeauna limba telefonului.
 - Setare ascunsă în [modul simplu](#preferences-simple-mode).
 
 (preferences-simple-mode)= **Mod simplu**
 
-The **simple mode** is activated by default when you first install **AAPS**. In **simple mode**, a significant amount of settings is hidden and preferences are replaced by predefined values. You should switch off Simple mode once you become familiar with **AAPS** user interface and settings.
+**Modul simplu** este activat implicit când instalați prima dată **AAPS**. În **modul simplu**, o parte importantă a setărilor este ascunsă, iar preferințele sunt înlocuite cu valori predefinite. Ar trebui să dezactivați modul simplu după ce vă familiarizați cu interfața și setările **AAPS**.
 
 **Suport pentru concentrația insulinei**
 
@@ -48,18 +48,18 @@ The **simple mode** is activated by default when you first install **AAPS**. In 
 
 **Păstrați ecranul aprins**
 
-- Forces Android to keep the screen on at all times. Acest lucru este folositor pentru prezentări șamd. Dar consumă repede bateria. Ca urmare e recomandabil sa conectați telefonul inteligent la un încărcător.
+- Forțează Android să țină ecranul aprins tot timpul. Acest lucru este folositor pentru prezentări șamd. Dar consumă repede bateria. Ca urmare e recomandabil sa conectați telefonul inteligent la un încărcător.
 
 **Nume instanță**
 
-- Numele persoanei care folosește acest telefon. It tells this **AAPS** instance apart in reports and synchronization, for example if two children with type 1 diabetes in your family use **AAPS**.
+- Numele persoanei care folosește acest telefon. Distinge această instanță **AAPS** în rapoarte și în sincronizare, de exemplu dacă doi copii cu diabet de tip 1 din familia dumneavoastră folosesc **AAPS**.
 - Este folosit în numele fișierelor de setări exportate.
-- Displayed in the [Dual Watchface](../WearOS/WearOsSmartwatch.md).
+- Afișat în [Dual Watchface](../WearOS/WearOsSmartwatch.md).
 
 (Preferences-skin)=
 ### Piele
 
-The skin selection from **AAPS** 3.x (Original, Low resolution, Large display...) no longer exists in **AAPS** 4. The new interface adapts to your screen automatically, and the color scheme can be changed in [Appearance](#preferences-appearance).
+Selecția de teme (skin) din **AAPS** 3.x (Original, Rezoluție joasă, Afișaj mare...) nu mai există în **AAPS** 4. Noua interfață se adaptează automat ecranului dumneavoastră, iar schema de culori poate fi schimbată în [Aspect](#preferences-appearance).
 
 (preferences-appearance)=
 ## Aspect
@@ -69,7 +69,7 @@ The skin selection from **AAPS** 3.x (Original, Low resolution, Large display...
 (Preferences-range-for-visualization)=
 ### Intervalul pentru vizualizare
 
-Choose the high and low marks for the BG-graph on **AAPS** main screen and smartwatch. Este doar pentru vizualizare, nu este intervalul țintă al glicemiei. Exemplu: 70 - 180 mg/dL sau 3,9 - 10 mmol/L
+Alegeți limitele superioară și inferioară pentru graficul glicemiei de pe ecranul principal al **AAPS** și de pe ceasul inteligent. Este doar pentru vizualizare, nu este intervalul țintă al glicemiei. Exemplu: 70 - 180 mg/dL sau 3,9 - 10 mmol/L
 
 (Preferences-show-notes-field-in-treatments-dialogs)=
 ### Afișați notele în dialoguri
@@ -80,59 +80,59 @@ Setare ascunsă în [modul simplu](#preferences-simple-mode).
 
 ### Schema de culori a aplicației
 
-Choose between the light theme, the dark theme, or following the phone's system setting.
+Alegeți între tema luminoasă, tema întunecată sau urmărirea setării sistemului telefonului.
 
 (Preferences-protection)=
 ## Protecție
 
 ![Setări > Protecție](../images/preferences/settings_protection.png)
 
-Whatever protection you choose (custom password, PIN or biometric), the prompt also accepts your **master password**. If you forget a custom password or PIN, enter the master password instead.
+Indiferent de protecția aleasă (parolă personalizată, PIN sau biometrică), solicitarea acceptă și **parola principală**. Dacă uitați o parolă personalizată sau un PIN, introduceți în schimb parola principală.
 
-A custom password or PIN that you never entered counts as no protection: **AAPS** does not ask for it.
+O parolă personalizată sau un PIN pe care nu le-ați setat niciodată contează ca lipsă de protecție: **AAPS** nu le cere.
 
 (Preferences-master-password)=
 ### Parola principală
 
 Obligatorie pentru a putea [exporta setările](../Maintenance/ExportImportSettings.md), deoarece acestea sunt criptate începând cu versiunea 2.7.
 
-If you forgot your master password, see [How to reset the master password?](#FAQ-reset-master-password)
+Dacă ați uitat parola principală, consultați [Cum resetez parola principală?](#FAQ-reset-master-password)
 
-**Biometric protection may not work on OnePlus phones. Aceasta este o problemă cunoscută a OnePlus pe unele telefoane.**
+**Protecția biometrică poate să nu funcționeze pe telefoanele OnePlus. Aceasta este o problemă cunoscută a OnePlus pe unele telefoane.**
 
 ![Setați parola principală](../images/preferences/master_password_dialog.png)
 
 (Preferences-settings-protection)=
 ### Protecție setări
 
-- Protect your settings with a password or phone's biometric authentication (i.e. [child is using **AAPS**](../RemoteFeatures/RemoteMonitoring.md)). If you enable this feature, you will be prompted for authentication each time you want to access any Settings related view.
+- Protejați-vă setările cu o parolă sau cu autentificarea biometrică a telefonului (de exemplu [copilul folosește **AAPS**](../RemoteFeatures/RemoteMonitoring.md)). Dacă activați această funcție, vi se va cere autentificarea de fiecare dată când doriți să accesați orice vizualizare legată de Setări.
 
-- The management screens (**Profile**, **Insulin settings**, **Temp Target**, **QuickWizard**) then open **read-only**. You can still activate or use an entry, but adding, editing, cloning and deleting are hidden until you unlock your settings. Consultați [Protecția setărilor blochează acum și ecranele de gestionare](#v4changes-read-only-management).
+- Ecranele de gestionare (**Profil**, **Setări insulină**, **Țintă temporară**, **Asistent Rapid**) se deschid apoi **doar pentru citire**. Puteți totuși activa sau folosi o înregistrare, dar adăugarea, editarea, clonarea și ștergerea sunt ascunse până când vă deblocați setările. Consultați [Protecția setărilor blochează acum și ecranele de gestionare](#v4changes-read-only-management).
 
-- Custom password should be used if you want to use master password just for securing [exported settings](../Maintenance/ExportImportSettings.md), and use a different one for editing the settings.
+- Parola personalizată trebuie folosită dacă doriți să folosiți parola principală doar pentru securizarea [setărilor exportate](../Maintenance/ExportImportSettings.md) și să folosiți una diferită pentru editarea setărilor.
 
-- If you are using a custom password click on line "Settings password" to set password as described [above](#Preferences-master-password).
+- Dacă folosiți o parolă personalizată, apăsați pe rândul „Parolă setări” pentru a seta parola, așa cum este descris [mai sus](#Preferences-master-password).
 
 ### Protecție aplicație
 
-If the app is protected, you must enter the password or use the phone's biometric authentication to open **AAPS**, and again when you come back to it after the [protection timeout](#Preferences-password-and-pin-retention). Until you do, the screen stays covered: your BG, IOB and graphs cannot be read behind the prompt.
+Dacă aplicația este protejată, trebuie să introduceți parola sau să folosiți autentificarea biometrică a telefonului pentru a deschide **AAPS**, și din nou când reveniți la ea după [timpul de expirare a protecției](#Preferences-password-and-pin-retention). Până când faceți acest lucru, ecranul rămâne acoperit: glicemia, IOB și graficele nu pot fi citite în spatele solicitării.
 
-If you cancel the prompt or the authentication fails, **AAPS** shows *Authorization failed* and closes its screen. It still runs in the background if it was opened successfully before.
+Dacă anulați solicitarea sau autentificarea eșuează, **AAPS** afișează *Autorizarea a eșuat* și își închide ecranul. Aplicația rulează în continuare în fundal, dacă a fost deschisă cu succes înainte.
 
 ### Protecție bolus
 
-- Bolus protection might be useful if **AAPS** is used by a small child and you [bolus via SMS](../RemoteFeatures/SMSCommands.md).
+- Protecția bolusului poate fi utilă dacă **AAPS** este folosit de un copil mic și [bolusați prin SMS](../RemoteFeatures/SMSCommands.md).
 
-- **Bolus protection** can only be selected once **Settings protection** (Level 2) is set.
+- **Protecția bolusului** poate fi selectată doar după ce este setată **Protecția setărilor** (nivelul 2).
 
 - În exemplul de mai jos, protecția bolusului folosește **Parola principală**: **AAPS** o cere înainte de a deschide un dialog de tratament, cum ar fi **Insulină**. Cu **Biometric**, dacă autentificarea biometrică nu funcționează, puteți introduce în schimb parola principală.
 
-![Authentication required prompt asking for the master password](../images/preferences/bolus_protection_prompt.png)
+![Mesajul Autentificarea este obligatorie, care cere parola principală](../images/preferences/bolus_protection_prompt.png)
 
 (Preferences-password-and-pin-retention)=
 ### Păstrarea parolei și a PIN-ului
 
-**Protection timeout** defines how long (in seconds) the settings or bolus functionalities remain unlocked after you successfully enter the password.
+**Timpul de expirare a protecției** definește cât timp (în secunde) rămân deblocate funcțiile de setări sau de bolus după ce ați introdus cu succes parola.
 
 ## Siguranța tratamentului
 
@@ -144,66 +144,66 @@ If you cancel the prompt or the authentication fails, **AAPS** shows *Authorizat
 - Limitele de siguranță sunt stabilite în baza vârstei selectate în această setare.
 - Dacă începeți să vă loviți de aceste limite dure (cum ar fi bolusul maxim) este timpul să vă mutați cu un pas mai sus.
 - Nu este o idee bună să alegeți o vârstă mai mare decât cea reală, deoarece poate duce la supradozare dacă introduceți o valoare greșită în dialogul de insulină (de exemplu, dacă omiteți separatorul zecimal).
-- If you want to know the actual numbers for these hard-coded safety limits, scroll to the algorithm feature you are using on [this page](../DailyLifeWithAaps/KeyAapsFeatures.md).
+- Dacă doriți să cunoașteți valorile reale ale acestor limite de siguranță codate dur, derulați până la funcția de algoritm pe care o folosiți, pe [această pagină](../DailyLifeWithAaps/KeyAapsFeatures.md).
 
 (Preferences-maximum-bolus)=
 ### Bolus maxim
 
-- Defines the maximum amount of bolus insulin, in insulin units, that **AAPS** is allowed to deliver at once.
+- Definește cantitatea maximă de insulină bolus, în unități de insulină, pe care **AAPS** are voie să o administreze deodată.
 - Această setare are rațiunea de a fi o limită de siguranță pentru a preveni administrarea unor bolusuri masive, datorită unor greșeli de introducere sau din eroarea utilizatorului.
 - Se recomandă să setați o valoare rezonabilă, care corespunde aproximativ cantității maxime de insulină bolus de care ați putea avea vreodată nevoie pentru o masă sau pentru o doză de corecție.
 - Restricția este, de asemenea, aplicată și rezultatele calculatorului de bolus.
 
 ### Maximul de carbohidrați permis
 
-- Defines the maximum amount of carbs, in grams, that **AAPS** bolus calculator is allowed to dose for.
+- Definește cantitatea maximă de carbohidrați, în grame, pentru care calculatorul de bolus **AAPS** are voie să dozeze.
 - Această setare are rațiunea de a fi o limită de siguranță pentru a preveni administrarea unor bolusuri masive, datorită unor greșeli de introducere sau din eroarea utilizatorului.
 - Se recomandă să stabiliți această setare la o valoare de bun simț, care să corespundă, în linii mari, cantității maxime de carbohidrați pe care ați putea-o ingera la o masă.
 
 ## Sursă glicemie
 
-The settings of your selected [BG source](#Config-Builder-bg-source) appear as their own section. De exemplu, cu **Glicemie xDrip+**:
+Setările [sursei de glicemie](#Config-Builder-bg-source) selectate apar ca o secțiune separată. De exemplu, cu **Glicemie xDrip+**:
 
 ![Setări > Glicemie xDrip+](../images/preferences/settings_xdrip.png)
 
-- **Log sensor change**: create a sensor change therapy event automatically when the sensor is inserted.
+- **Înregistrați schimbarea senzorului**: creează automat un eveniment de terapie de schimbare a senzorului când senzorul este introdus.
 
 ## Ecranul principal
 
-In **AAPS** 3.x these settings were grouped in an "Overview" section. In **AAPS** 4 they are configured directly from the main screen elements they belong to.
+În **AAPS** 3.x aceste setări erau grupate într-o secțiune „Overview”. În **AAPS** 4 ele se configurează direct din elementele ecranului principal cărora le aparțin.
 
 (Preferences-buttons)=
 ### Butoanele Lansare rapidă
 
-Define which action buttons are visible on the main screen: tap the small **gear** at the bottom center of the main screen ("Configure QuickLaunch") and **Add** the actions you want quick access to (treatments, CGM actions, careportal entries...).
+Definiți ce butoane de acțiune sunt vizibile pe ecranul principal: apăsați mica **roată** din centrul de jos al ecranului principal („Configurați Lansarea Rapidă”) și **adăugați** acțiunile la care doriți acces rapid (tratamente, acțiuni CGM, înregistrări în careportal...).
 
 ![Configurați Lansarea Rapidă](../images/preferences/quicklaunch_config.png)
 
 (Preferences-quick-wizard)=
 ### Asistent Rapid
 
-Create customized buttons for certain standard meals or snacks which will be displayed on the main screen. Useful for standard meals frequently eaten.
+Creați butoane personalizate pentru anumite mese sau gustări standard, care vor fi afișate pe ecranul principal. Util pentru mesele standard consumate frecvent.
 
-Pentru fiecare buton definiți carbohidrații și metoda de calcul pentru bolus. Then, you define during which time period the button will be visible on your main screen - just one button per period. The button will not be visible if outside the specified time range or if you have enough IOB to cover the carbs defined in the QuickWizard button. If different times are specified for the different meals you will always have the appropriate standard meal button on the main screen, depending on the time of day.
+Pentru fiecare buton definiți carbohidrații și metoda de calcul pentru bolus. Apoi definiți în ce interval de timp va fi vizibil butonul pe ecranul principal - doar un buton pe interval. Butonul nu va fi vizibil în afara intervalului de timp specificat sau dacă aveți suficient IOB pentru a acoperi carbohidrații definiți în butonul Asistent Rapid. Dacă specificați ore diferite pentru mesele diferite, veți avea întotdeauna pe ecranul principal butonul potrivit pentru masa standard, în funcție de ora din zi.
 
-To manage your Quick Wizard presets, type "QuickWizard" in the main screen search bar and open **QuickWizard - Manage quick wizard presets**.
+Pentru a gestiona presetările Asistentului Rapid, scrieți „Asistent Rapid” în bara de căutare a ecranului principal și deschideți **Asistent Rapid - Gestionați presetările asistentului rapid**.
 
-If you click the quick wizard button **AAPS** will calculate and propose a bolus for those carbs based on your current ratios (considering blood glucose value or insulin on board if set up).
+Dacă apăsați butonul Asistent Rapid, **AAPS** va calcula și va propune un bolus pentru acei carbohidrați, pe baza raporturilor dumneavoastră actuale (ținând cont de glicemie sau de insulina activă, dacă sunt configurate).
 
 Propunerea trebuie confirmată înainte de a se administra insulină.
 
 (Preferences-default-temp-targets)=
 ### Ținte temporare implicite
 
-[Temporary targets (TT)](../DailyLifeWithAaps/TempTargets.md) allow you to change your blood glucose target for a certain time period. When setting a default TT, you can easily change your target for activity, eating soon etc.
+[Țintele temporare (TT)](../DailyLifeWithAaps/TempTargets.md) vă permit să schimbați ținta glicemiei pentru o anumită perioadă de timp. Când setați o TT implicită, vă puteți schimba ușor ținta pentru activitate fizică, mănânc în curând etc.
 
-Apăsați **intervalul țintă** de pe ecranul principal pentru a deschide ecranul **Țintă temporară**. Swipe through the preset cards (Eating Soon, Activity, Hypo) and change the target and the duration of each preset under **Preset Settings**. Valorile prestabilite sunt:
+Apăsați **intervalul țintă** de pe ecranul principal pentru a deschide ecranul **Țintă temporară**. Glisați printre cardurile presetate (Mănânc în curând, Exercițiu fizic, Hipo) și schimbați ținta și durata fiecărei presetări în **Setări presetare**. Valorile prestabilite sunt:
 
 * Mănânc în curând: țintă 90 mg/dL / 5,0 mmol/L, durată 45 min
 * Exercițiu fizic: țintă 140 mg/dL / 7,8 mmol/L, durată 90 min
-* Hypo: target 160 mg/dL / 8.9 mmol/L, duration 60 min
+* Hipo: țintă 160 mg/dL / 8,9 mmol/L, durată 60 min
 
-![Temp Target presets](../images/preferences/temp_target_presets.png)
+![Presetări de țintă temporară](../images/preferences/temp_target_presets.png)
 
 Aflați cum să [activați țintele temporare aici](#TempTargets-where-can-i-select-a-temp-target).
 
@@ -211,9 +211,9 @@ Aflați cum să [activați țintele temporare aici](#TempTargets-where-can-i-sel
 
 Dacă doriți să umpleți tubul sau să amorsați canula prin **AAPS**, puteți face acest lucru cu butoanele **Amorsare/Umplere** din panoul de stare extins al ecranului principal.
 
-The default amounts of the three fill buttons can be defined in the **Prime/Fill** settings, depending on the length of your catheter. Type "prime" in the main screen search bar to open them.
+Cantitățile implicite ale celor trei butoane de umplere pot fi definite în setările **Amorsare/Umplere**, în funcție de lungimea cateterului dumneavoastră. Scrieți „amorsare” în bara de căutare a ecranului principal pentru a le deschide.
 
-![Prime/Fill standard amounts](../images/preferences/settings_prime_fill.png)
+![Cantități standard Amorsare/Umplere](../images/preferences/settings_prime_fill.png)
 
 (Preferences-status-lights)=
 ### Lumini de stare
@@ -227,13 +227,13 @@ Luminile de stare oferă un avertisment vizual pentru:
 - Vechime baterie pompă
 - Nivel baterie pompă (%)
 
-If the warning threshold is exceeded, values will be shown in yellow. If the critical threshold is exceeded, values will be shown in red.
+Dacă pragul de avertizare este depășit, valorile vor fi afișate în galben. Dacă pragul critic este depășit, valorile vor fi afișate în roșu.
 
-To change the thresholds, expand the status panel on the main screen (chevron on the right of the status row) and tap the small **Settings** icon next to "Status":
+Pentru a schimba pragurile, extindeți panoul de stare de pe ecranul principal (săgeata din dreapta rândului de stare) și apăsați mica pictogramă **Setări** de lângă „Stare”:
 
 ![Lumini de stare](../images/preferences/status_lights.png)
 
-Tap an item (**Cannula**, **Insulin**, **Sensor** or **Pump battery**) to open its warning and critical thresholds:
+Apăsați un element (**Canulă**, **Insulină**, **Senzor** sau **Baterie pompă**) pentru a deschide pragurile lui de avertizare și critice:
 
 ![Pragurile luminilor de stare pentru canulă](../images/preferences/status_lights_cannula.png)
 
@@ -242,26 +242,26 @@ Ultima opțiune vă permite să importați aceste setări din Nightscout, dacă 
 (Preferences-deliver-this-part-of-bolus-wizard-result)=
 ### Setările asistentului de bolusare
 
-Type "bolus" in the main screen search bar to open the **Bolus wizard** settings:
+Scrieți „bolus” în bara de căutare a ecranului principal pentru a deschide setările **Asistent bolusare**:
 
 ![Setările asistentului de bolusare](../images/preferences/settings_bolus_wizard.png)
 
-**Bolus percentage** sets the [default percentage](#AapsScreens-section-j) of the bolus calculated when using the bolus wizard.
+**Procentaj bolus** setează [procentul implicit](#AapsScreens-section-j) din bolusul calculat când folosiți asistentul de bolusare.
 
-Default is 100%: no correction. Even when setting a different value here, you can still change each time you use the bolus wizard. If this setting is 75 % and you had to bolus 10U, the bolus wizard will propose a meal bolus of only 7.5 units.
+Valoarea implicită este 100%: fără corecție. Chiar dacă setați aici o altă valoare, o puteți schimba de fiecare dată când folosiți asistentul de bolusare. Dacă această setare este 75 % și ar fi trebuit să faceți un bolus de 10 U, asistentul de bolusare va propune un bolus pentru masă de numai 7,5 unități.
 
-When using [SMB](#objectives-objective9), many people do not meal-bolus 100% of needed insulin, but only a part of it (e.g. 75 %) and let the SMB with UAM (Unattended Meal Detection) do the rest. Using a value lower than 100% here can be useful:
-* for people with slow digestion: sending all the bolus upfront can cause hypo because the insulin action is faster than the digestion.
-* to leave more room to **AAPS** to deal by itself with **BG rise**. In both cases, **AAPS** will compensate for the missing part of the bolus with SMBs, if/when deemed adequate.
+Când folosiți [SMB](#objectives-objective9), mulți oameni nu fac bolus pentru masă cu 100% din insulina necesară, ci doar cu o parte din ea (de exemplu 75 %) și lasă SMB cu UAM (detectarea meselor nedeclarate) să facă restul. Folosirea aici a unei valori sub 100% poate fi utilă:
+* pentru persoanele cu digestie lentă: administrarea întregului bolus dintr-o dată poate provoca hipoglicemie, deoarece insulina acționează mai repede decât digestia.
+* pentru a lăsa mai mult loc ca **AAPS** să gestioneze singur **creșterea glicemiei**. În ambele cazuri, **AAPS** va compensa partea lipsă a bolusului cu SMB-uri, dacă și când consideră că este adecvat.
 
 **Utilizați calculatorul de bolus**
 
-When enabled, if you use the bolus wizard while you are in hyperglycemia, you will get a warning, prompting you if you wish to pre-bolus and eat later, when your **BG** gets back in range.
+Când este activat, dacă folosiți asistentul de bolusare în hiperglicemie, veți primi un avertisment care vă întreabă dacă doriți să faceți un pre-bolus și să mâncați mai târziu, când **glicemia** revine în țintă.
 
 (Preferences-advanced-settings-overview)=
 ### Superbolus
 
-The Superbolus option of **AAPS** 3.x is not available as a setting in **AAPS** 4.
+Opțiunea Superbolus din **AAPS** 3.x nu este disponibilă ca setare în **AAPS** 4.
 
 ## Buclă
 
@@ -270,7 +270,7 @@ Consultați [Ecranele AAPS > Ecranul principal > Stare buclă](#AapsScreens-loop
 (Preferences-minimal-request-change)=
 ### Schimbare minimă în modul deschis
 
-Când folosiți **Buclă deschisă**, veți primi notificări de fiecare dată când **AAPS** recomandă ajustarea ratei bazale. To reduce the number of notifications you can either use a [wider bg target range](#profile-glucose-targets) or increase the percentage of the "**Open mode minimum change**" setting. Aceasta definește modificarea relativă necesară pentru a declanșa o notificare.
+Când folosiți **Buclă deschisă**, veți primi notificări de fiecare dată când **AAPS** recomandă ajustarea ratei bazale. Pentru a reduce numărul de notificări, puteți fie să folosiți un [interval țintă al glicemiei mai larg](#profile-glucose-targets), fie să măriți procentul setării „**Schimbare minimă în modul deschis**”. Aceasta definește modificarea relativă necesară pentru a declanșa o notificare.
 
 ![Setări > Buclă](../images/preferences/settings_loop.png)
 
@@ -278,21 +278,21 @@ Când folosiți **Buclă deschisă**, veți primi notificări de fiecare dată c
 
 În funcție de setările din [Configurație > APS](../SettingUpAaps/ConfigBuilder.md), puteți alege între doi algoritmi:
 
-- [Advanced meal assist (OpenAPS AMA)](#Open-APS-features-advanced-meal-assist-ama) - state of the algorithm in 2017
-- [Super Micro Bolus (OpenAPS SMB)](#Open-APS-features-super-micro-bolus-smb) - most recent algorithm recommended for beginners
+- [Asistent avansat la masă (OpenAPS AMA)](#Open-APS-features-advanced-meal-assist-ama) - starea algoritmului în 2017
+- [Super Micro Bolus (OpenAPS SMB)](#Open-APS-features-super-micro-bolus-smb) - cel mai recent algoritm, recomandat începătorilor
 
 Începând cu [**AAPS** versiunea 3.3](#version3300), funcția [ISF dinamic](../DailyLifeWithAaps/DynamicISF.md) a fost mutată în OpenAPS SMB.
 
 ### OpenAPS AMA
 
-All the settings for OpenAPS AMA are described in the dedicated section in [Key AAPS Features > Advanced Meal Assist (AMA)](#Open-APS-features-advanced-meal-assist-ama).
+Toate setările pentru OpenAPS AMA sunt descrise în secțiunea dedicată din [Funcții cheie AAPS > Asistent avansat la masă (AMA)](#Open-APS-features-advanced-meal-assist-ama).
 
 (Preferences-openaps-smb-settings)=
 ### OpenAPS SMB
 
-All the settings for OpenAPS SMB are described in the dedicated section in [Key AAPS Features > Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb).
+Toate setările pentru OpenAPS SMB sunt descrise în secțiunea dedicată din [Funcții cheie AAPS > Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb).
 
-The list of settings you see depends on your progress in the [Objectives](../SettingUpAaps/CompletingTheObjectives.md) and on [Simple mode](#preferences-simple-mode). On a new installation only **Use dynamic sensitivity** is shown. După ce obiectivele sunt îndeplinite, secțiunea arată astfel:
+Lista setărilor pe care le vedeți depinde de progresul dumneavoastră în [Obiective](../SettingUpAaps/CompletingTheObjectives.md) și de [Modul simplu](#preferences-simple-mode). La o instalare nouă este afișat doar **Utilizați sensibilitatea dinamică**. După ce obiectivele sunt îndeplinite, secțiunea arată astfel:
 
 ![Setări > OpenAPS SMB, prima parte](../images/preferences/settings_openaps_smb_1.png)
 
@@ -300,7 +300,7 @@ The list of settings you see depends on your progress in the [Objectives](../Set
 
 ![Setări > OpenAPS SMB, UAM și carbohidrați necesari](../images/preferences/settings_openaps_smb_3.png)
 
-**Advanced Settings** at the bottom of the section holds values that you normally do not have to change:
+**Setări avansate**, din partea de jos a secțiunii, conține valori pe care în mod normal nu trebuie să le schimbați:
 
 ![Setări > OpenAPS SMB > Setări avansate](../images/preferences/settings_openaps_smb_advanced.png)
 
@@ -315,30 +315,30 @@ The list of settings you see depends on your progress in the [Objectives](../Set
 
 Setare ascunsă în [modul simplu](#preferences-simple-mode).
 
-The algorithm uses BGI (blood glucose impact) to determine when [carbs are absorbed](../DailyLifeWithAaps/CobCalculation.md).
+Algoritmul folosește BGI (impactul asupra glicemiei) pentru a determina când sunt [absorbiți carbohidrații](../DailyLifeWithAaps/CobCalculation.md).
 
-At times when carb absorption can’t be dynamically worked out based on your blood's reactions, **AAPS** inserts a default decay to your carbs. Practic, este un sistem de siguranță. This value is only used during gaps in **CGM** readings or when physical activity “uses up” all the blood glucose rise that would otherwise cause **AAPS** to decay COB.
+În momentele în care absorbția carbohidraților nu poate fi stabilită dinamic pe baza reacțiilor glicemiei dumneavoastră, **AAPS** introduce o degradare implicită a carbohidraților. Practic, este un sistem de siguranță. Această valoare este folosită doar în timpul întreruperilor citirilor **CGM** sau când activitatea fizică „consumă” toată creșterea glicemiei care altfel ar determina **AAPS** să reducă COB.
 
-Pentru a spune mai simplu: Algoritmul "știe" cum *ar trebui* să se comporte glicemia ta atunci când este afectată de doza actuală de insulină șamd. Whenever there is a positive deviation from the expected behavior, some carbs are absorbed/decayed. Schimbare mare=mulți carbohidrați etc.
+Pentru a spune mai simplu: Algoritmul "știe" cum *ar trebui* să se comporte glicemia ta atunci când este afectată de doza actuală de insulină șamd. Ori de câte ori există o abatere pozitivă față de comportamentul așteptat, o parte din carbohidrați este absorbită/degradată. Schimbare mare=mulți carbohidrați etc.
 
-Algoritmul min_5m_carbimpact definește impactul implicit al absorbției carbohidraților per 5 minute. For the full parameter reference see [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Algoritmul min_5m_carbimpact definește impactul implicit al absorbției carbohidraților per 5 minute. Pentru referința completă a parametrilor consultați [documentația OpenAPS despre preferințe și setări de siguranță](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
 Valoarea standard pentru AMA este 3, pentru SMB este 8.
 
-The COB graph on the main screen indicates when min_5m_carbimpact is being used by putting orange dots along the top of the COB curve.
+Graficul COB de pe ecranul principal indică momentele în care se folosește min_5m_carbimpact prin puncte portocalii de-a lungul părții de sus a curbei COB.
 
-![COB graph](../images/main/cob_graph_min_5m_carbimpact.png)
+![Grafic COB](../images/main/cob_graph_min_5m_carbimpact.png)
 
 ### Limită de absorbție
 
-Time at which any meal is considered absorbed; remaining carbs will be cut off. Dacă mâncați în mod obișnuit mâncăruri grase sau cu proteine multe, va trebui să creșteți timpul de absorbție.
+Momentul în care orice masă este considerată absorbită; carbohidrații rămași vor fi eliminați. Dacă mâncați în mod obișnuit mâncăruri grase sau cu proteine multe, va trebui să creșteți timpul de absorbție.
 
 ### Setări avansate - raport autosens
 
 ![Setări avansate de absorbție](../images/preferences/settings_absorption_advanced.png)
 
 - Definiți raportul minim și maxim [autosens](#Open-APS-features-autosens).
-- Normally standard values (max. 1.2 and min. 0.7) should not be changed.
+- În mod normal, valorile standard (max. 1,2 și min. 0,7) nu trebuie schimbate.
 
 ## Pompă
 
@@ -346,13 +346,13 @@ Time at which any meal is considered absorbed; remaining carbs will be cut off. 
 
 ### BT Watchdog
 
-Activate BT watchdog if necessary (e.g. for Dana pumps). It switches off Bluetooth for one second if no connection to the pump is possible. Acest lucru poate ajuta pe unele telefoane la care stiva Bluetooth se blochează.
+Activați BT watchdog dacă este necesar (de exemplu pentru pompele Dana). Oprește Bluetooth-ul timp de o secundă dacă nu este posibilă nicio conexiune la pompă. Acest lucru poate ajuta pe unele telefoane la care stiva Bluetooth se blochează.
 
 ## Setări pompă
 
-The options here will vary depending on which pump driver you have selected in [Configuration > Pump](#Config-Builder-pump). Pair and set up your pump according to the [pump-related instructions](../Getting-Started/CompatiblePumps.md).
+Opțiunile de aici vor varia în funcție de driverul de pompă pe care l-ați selectat în [Configurație > Pompă](#Config-Builder-pump). Asociați și configurați pompa conform [instrucțiunilor legate de pompă](../Getting-Started/CompatiblePumps.md).
 
-For example with the **Virtual Pump**, the section is called **Virtual pump settings**. You choose the **Pump type** the virtual pump imitates, and whether its status is uploaded to Nightscout:
+De exemplu, cu **Pompa virtuală**, secțiunea se numește **Setări pompă virtuală**. Alegeți **Tip pompă** pe care o imită pompa virtuală și dacă starea ei este încărcată în Nightscout:
 
 ![Setări > Setări pompă virtuală](../images/preferences/settings_virtual_pump.png)
 
@@ -365,49 +365,49 @@ Mai multe informații pe pagina dedicată [Tidepool](../SettingUpAaps/Tidepool.m
 
 ![Setări > NSClientV3](../images/preferences/settings_nsclient.png)
 
-The NSClient plugin (shown as **NSClientV3** in the configuration menu) synchronizes your data with Nightscout. It uses the Nightscout API v3.
+Modulul NSClient (afișat ca **NSClientV3** în meniul de configurare) sincronizează datele dumneavoastră cu Nightscout. Folosește API-ul Nightscout v3.
 
 ```{admonition} Data uploaders
 :class: warning
 
-When using NSClientV3, all uploaders must use the Nightscout API v3. If another uploader (for example your CGM app) is not API v3 compliant, **let AAPS upload all data** (BG, treatments, ...) to Nightscout and disable that uploader.
+Când folosiți NSClientV3, toate programele de încărcare trebuie să folosească API-ul Nightscout v3. Dacă un alt program de încărcare (de exemplu aplicația CGM) nu este compatibil cu API v3, **lăsați AAPS să încarce toate datele** (glicemie, tratamente, ...) în Nightscout și dezactivați acel program de încărcare.
 ```
 
-- Set your *Nightscout URL* (i.e. <https://yoursitename.yourplatform.dom>).
-- **Make sure that the URL is WITHOUT /api/v1/ at the end.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
+- Setați *Adresa Nightscout* (de exemplu <https://yoursitename.yourplatform.dom>).
+- **Aveți grijă ca adresa URL să fie FĂRĂ /api/v1/ la sfârșit.**
+- În Nightscout, creați un *[cod de administrator](https://nightscout.github.io/nightscout/security/#create-a-token)* (necesită [Nightscout 15](https://nightscout.github.io/update/update/) pentru a folosi API V3, iar **AAPS** 4.0.2 are nevoie de Nightscout 15.0.9 sau mai nou) și introduceți-l în **Cod de acces Nightscout** (nu API Secret!). Pe **AAPSClient** puteți scana în schimb codul QR al telefonului principal, care configurează un token propriu al clientului. Un client asociat cu PIN primește un token propriu de la telefonul principal după asociere. Consultați [Tokenul Nightscout propriu al clientului](#client-master-control-own-token).
 - Verificați temeinic să nu existe greșeli de scriere în aceste setări, în cazul în care nu puteți îndeplini Obiectivul 1.
 
 (Preferences-nsclient-synchronization)=
 ### Sincronizare
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+De la **AAPS** 4.0.2 nu există setări de sincronizare. **AAPS** încarcă toate datele sale în Nightscout și preia din el numai glicemia (când Nightscout este sursa dumneavoastră de glicemie), lista de mâncare și datele unei **Sincronizări complete**. Vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Un websocket păstrează deschisă conexiunea cu Nightscout, astfel încât datele și comenzile sosesc imediat. **AAPSClient** folosește întotdeauna unul. Telefonul principal folosește unul numai cât timp **Permiteți controlul clientului** este activat sau Nightscout este sursa lui de glicemie; altfel verifică Nightscout la fiecare 5 minute.
 
 ### Opțiuni alarme
 
 ![Opțiuni alarme](../images/preferences/settings_nsclient_alarms.png)
 
-- Alarm options allows you to select which Nightscout alarms to use through the app. **AAPS** will alarm when a Nightscout alarm triggers.
+- Opțiunile de alarmare vă permit să alegeți ce alarme Nightscout se folosesc prin aplicație. **AAPS** va suna alarma când se declanșează o alarmă Nightscout.
 - Pentru ca alarmele să sune, trebuie să setați valorile alarmelor Urgent High, High, Low și Urgent Low în [variabilele Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms).
-- They will only work while you have a connection to Nightscout and are intended for parent/caregivers.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
-- If you have the **CGM** source on your phone (i.e. xDrip or BYODA) then use those alarms instead of Nightscout Alarms.
-- NS announcements will echo Nightscout [announcements](https://nightscout.github.io/nightscout/discover/#announcement) in the **AAPS** notifications.
-- You can change stale data and urgent stale data alarms threshold when no data is received from Nightscout after a certain time.
+- Vor funcționa doar cât timp aveți o conexiune la Nightscout și sunt destinate părinților/îngrijitorilor.
+- Pe telefonul principal ele funcționează numai cât timp **Permiteți controlul clientului** este activat sau Nightscout este sursa de glicemie, deoarece numai atunci telefonul păstrează un websocket deschis.
+- Dacă aveți sursa **CGM** pe telefon (de exemplu xDrip sau BYODA), folosiți acele alarme în loc de alarmele Nightscout.
+- Anunțuri NS va repeta [anunțurile](https://nightscout.github.io/nightscout/discover/#announcement) Nightscout în notificările **AAPS**.
+- Puteți schimba pragurile alarmelor pentru date vechi și date vechi urgente, atunci când nu se primesc date de la Nightscout după un anumit timp.
 
 ### Control de la distanță
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**Permiteți controlul clientului** permite telefoanelor **AAPSClient** asociate să trimită comenzi către acest telefon. Este dezactivat în mod implicit, și în Modul simplu. Același comutator se află în partea de sus a ecranului **Gestionați → Clienți autorizați**, unde sunt gestionați clienții asociați. Cât timp este activat, telefonul păstrează un websocket deschis către Nightscout, ceea ce consumă puțin mai multă baterie. Comutatorul nu este afișat în **AAPSClient**. Vedeți pagina dedicată [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md).
 
 ### Setări conexiune
 
 ![NSClient setări de conexiune](../images/preferences/settings_nsclient_connection.png)
 
-- Connection settings define when Nightscout connection will be enabled.
+- Setările de conexiune definesc când este activată conexiunea la Nightscout.
 - Restricționați încărcarea Nightscout doar prin Wi-Fi sau doar prin anumite rețele Wi-Fi.
-- If you want to use only a specific Wi-Fi network you can enter its Wi-Fi SSID.
+- Dacă doriți să folosiți doar o anumită rețea Wi-Fi, puteți introduce SSID-ul ei Wi-Fi.
 - Rețele SSID multiple pot fi separate prin punct și virgulă.
 - Pentru a șterge toate rețelele SSID introduceți un spațiu gol în câmp.
 
@@ -425,23 +425,23 @@ Mai multe informații pe pagina dedicată [Comenzi prin mesaje SMS](../RemoteFea
 (preferences-wear)=
 ## Ceas
 
-Această secțiune este afișată când modulul **Ceas** este activat în [Configurație > Comunicare](#Config-Builder-wear). More information on the dedicated [Wear OS smartwatch](../WearOS/WearOsSmartwatch.md) and [Operation of AAPS via your Wear OS smartwatch](../RemoteFeatures/RemoteControlWearOS.md) pages.
+Această secțiune este afișată când modulul **Ceas** este activat în [Configurație > Comunicare](#Config-Builder-wear). Mai multe informații pe paginile dedicate [Configurarea AAPS pe ceasul dumneavoastră Wear OS](../WearOS/WearOsSmartwatch.md) și [Operarea AAPS prin intermediul ceasului inteligent Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
 
 ![Setări > Ceas](../images/preferences/settings_wear.png)
 
-- **Control Wear**: permite trimiterea tratamentelor și a altor acțiuni de pe ceas. Without it, the watch only displays data: the phone refuses any command from the watch, and tapping a complication that would open a control screen opens the **AAPS** menu on the watch instead.
+- **Control Wear**: permite trimiterea tratamentelor și a altor acțiuni de pe ceas. Fără el, ceasul afișează doar date: telefonul refuză orice comandă de la ceas, iar apăsarea unei complicații care ar deschide un ecran de control deschide în schimb meniul **AAPS** de pe ceas.
 
 **Setări Asistent Wear** definește ce calcule sunt incluse în rezultatul asistentului de bolusare de pe ceas. Pe ceas introduceți doar carbohidrații; aceste comutatoare înlocuiesc alegerile pe care le-ați face în asistentul de bolusare de pe telefon:
 
-- **Include BG in wizard**: add a correction for the difference between your current glucose and your target.
-- **Include temp target in wizard**: use the running temp target instead of the profile target for this correction.
-- **Include trend in wizard**: take the current glucose trend into account.
-- **Include COB in wizard**: add insulin for the carbs that are still on board.
-- **Include IOB in wizard**: subtract the insulin that is still on board.
+- **Includeți glicemia în asistent**: adaugă o corecție pentru diferența dintre glicemia curentă și ținta dumneavoastră.
+- **Includeți ținta temporară în asistent**: folosește ținta temporară activă în loc de ținta din profil pentru această corecție.
+- **Includeți tendința în asistent**: ia în considerare tendința curentă a glicemiei.
+- **Includeți COB în asistent**: adaugă insulină pentru carbohidrații care sunt încă activi.
+- **Includeți IOB în asistent**: scade insulina care este încă activă.
 
 ![Setări > Ceas > Setări Asistent Wear](../images/preferences/settings_wear_wear_wizard.png)
 
-**Setări cadran personalizat** conține **Autorizați cadrane de ceas personalizate**. A custom watchface file can include values for some watch settings. When this switch is on, loading such a watchface is allowed to change those settings on the watch; when it is off, the watchface is loaded but the settings stay as they are:
+**Setări cadran personalizat** conține **Autorizați cadrane de ceas personalizate**. Un fișier de cadran personalizat poate include valori pentru unele setări ale ceasului. Când acest comutator este activat, încărcarea unui astfel de cadran poate schimba acele setări pe ceas; când este dezactivat, cadranul este încărcat, dar setările rămân neschimbate:
 
 ![Setări > Ceas > Setări cadran personalizat](../images/preferences/settings_wear_custom_watchface.png)
 
@@ -461,7 +461,7 @@ Această secțiune este afișată când modulul **Autotune** este activat în [C
 
 Selectați ce serviciu de localizare va fi folosit:
 
-- Use passive location: **AAPS** only takes locations if other apps are requesting it
+- Utilizați localizarea pasivă: **AAPS** preia locații doar dacă alte aplicații le solicită
 - Folosiți locația de rețea: Locația Wi-Fi
 - Utilizați localizarea GPS (Atenție! Poate cauza un consum excesiv de baterie!)
 
@@ -471,9 +471,9 @@ Selectați ce serviciu de localizare va fi folosit:
 
 Setările ar trebui să fie de la sine înțelese.
 
-**Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
+**Suprascrieți modul Nu Deranjați** (activat implicit): alarmele **AAPS** sună chiar și când telefonul este în modul silențios sau Nu Deranjați. Dezactivați-l dacă **AAPS** trebuie să respecte aceste moduri: atunci alarmele nu sună, iar în modul Nu Deranjați doar vibrează, pe telefon și pe ceas. Sugestiile buclei care sosesc în timpul modului Nu Deranjați sunt afișate fără sunet.
 
-Când sună o alarmă, ecranul alarmei oferă **Amuțiți pentru 5 minute**, **Opriți sunetul** (ecranul rămâne deschis, ca să puteți citi mesajul) și **Opriți sunetul și închideți**. Swiping the alarm notification away in the notification tray mutes the alarm. Când deschideți **AAPS** mai târziu, o alarmă la care nu ați răspuns este afișată din nou.
+Când sună o alarmă, ecranul alarmei oferă **Amuțiți pentru 5 minute**, **Opriți sunetul** (ecranul rămâne deschis, ca să puteți citi mesajul) și **Opriți sunetul și închideți**. Dacă ștergeți notificarea alarmei din panoul de notificări, alarma este oprită. Când deschideți **AAPS** mai târziu, o alarmă la care nu ați răspuns este afișată din nou.
 
 (preferences-alarm-sound-volume-vibration)=
 ### Sunetul, volumul și vibrația alarmei
@@ -494,49 +494,49 @@ Când sună o alarmă, ecranul alarmei oferă **Amuțiți pentru 5 minute**, **O
 
 **Destinatar email**: destinatarul standard al jurnalelor este <logs@aaps.app>.
 
-**Number of logs to send**: how many of the most recent log files are attached when you send logs.
+**Numărul de jurnale de trimis**: câte dintre cele mai recente fișiere de jurnal sunt atașate când trimiteți jurnale.
 
 **Opțiuni de date**
 
 ![Opțiuni de date](../images/preferences/settings_data_choices.png)
 
-You can help develop **AAPS** further by sending crash reports to the developers.
+Puteți ajuta la dezvoltarea în continuare a **AAPS** trimițând rapoarte de eroare dezvoltatorilor.
 
-**Unattended Settings Export**<br/> By enabling this feature, you allow **AAPS** to execute settings exports without user intervention. Pentru aceasta, parola principală este salvată în siguranță pe telefon (doar acolo) la următorul export manual. The stored password will be used for up to 4 weeks. After 4 weeks you will be notified the password is about to expire. During a grace period of 1 week, the password can then be refreshed by manually exporting settings from the maintenance menu.
+**Exportare nesupravegheată a setărilor**<br/> Activând această funcție, permiteți **AAPS** să execute exporturi de setări fără intervenția utilizatorului. Pentru aceasta, parola principală este salvată în siguranță pe telefon (doar acolo) la următorul export manual. Parola stocată va fi folosită timp de până la 4 săptămâni. După 4 săptămâni veți fi notificat că parola este pe punctul de a expira. Pe durata unei perioade de grație de 1 săptămână, parola poate fi reîmprospătată prin exportarea manuală a setărilor din meniul de mentenanță.
 
-After the grace period of 1 week has passed the stored password expires and any automated settings export will abort while notifying the user, asking to reenter the password. [(**Automated settings exports**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) will be logged to the **AAPS** 'Careportal' and 'User entry' lists under Treatments.
+După trecerea perioadei de grație de 1 săptămână, parola stocată expiră, iar orice export automat al setărilor se va opri, notificându-vă și cerându-vă să introduceți din nou parola. [(**Exporturile automate de setări**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) vor fi înregistrate în listele „Careportal” și „Înregistrare utilizator” din **AAPS**, sub Tratamente.
 
-After enabling this option, make sure to perform a manual settings export, where you will be requested for your password, so that **AAPS** can store it.
+După activarea acestei opțiuni, aveți grijă să faceți un export manual al setărilor, în care vi se va cere parola, astfel încât **AAPS** să o poată stoca.
 
 ### Fișiere jurnal
 
 AAPS va salva jurnale pentru depanare.
 
-Do not disable this feature: it will help understanding the reasons if something goes wrong.
+Nu dezactivați această funcție: vă va ajuta să înțelegeți motivele dacă ceva nu merge bine.
 
-If you need to send the logs to the developers, make sure you accurately describe the issue in the email. It is preferable to send logs only after being requested to do so, following an [issue report in GitHub](https://github.com/nightscout/AndroidAPS/issues).
+Dacă trebuie să trimiteți jurnalele dezvoltatorilor, aveți grijă să descrieți exact problema în email. Este preferabil să trimiteți jurnalele doar la cerere, în urma unui [raport de problemă pe GitHub](https://github.com/nightscout/AndroidAPS/issues).
 
-You can find AAPS logs in your phone memory -> Android -> data -> info.nightscout.androidaps -> files.
+Puteți găsi jurnalele AAPS în memoria telefonului -> Android -> data -> info.nightscout.androidaps -> files.
 
-Log handling (log settings, sending and deleting logs) and file management are found on the **Maintenance** screen, opened from the **menu** (☰) in the top-left corner of the main screen:
+Gestionarea jurnalelor (setările jurnalelor, trimiterea și ștergerea lor) și gestionarea fișierelor se găsesc pe ecranul **Mentenanță**, deschis din **meniul** (☰) din colțul din stânga sus al ecranului principal:
 
 ![Ecranul Mentenanță](../images/preferences/maintenance_file_management.png)
 
 (preferences-maintenance-logdirectory)=
 
-### Setting the local AAPS directory
+### Setarea dosarului local AAPS
 
-Ecranul **Mentenanță** include și **Dosar AAPS**. This setting allows the user to choose a directory on their phone where **AAPS** will store preferences, logs, and other files. Once a directory is chosen, its path (for example `Documents/AAPS`) is shown below **AAPS directory**, so you can always see where your files are saved.
+Ecranul **Mentenanță** include și **Dosar AAPS**. Această setare permite utilizatorului să aleagă un dosar din telefon în care **AAPS** va stoca preferințele, jurnalele și alte fișiere. După ce este ales un dosar, calea lui (de exemplu `Documents/AAPS`) este afișată sub **Dosar AAPS**, astfel încât să puteți vedea oricând unde sunt salvate fișierele.
 
-It is strongly recommended to use a directory directly in the main entry of your phone memory. Default is AAPS.
+Se recomandă insistent să folosiți un dosar direct în rădăcina memoriei telefonului. Implicit este AAPS.
 
 ![Locația dosarului local](../images/preferences/maintenance_settings_directory.png)
 
-If you select a subdirectory of AAPS, you will see an error message. Tap "OK" and retry, selecting the correct directory (one above). Do not select "DISMISS" unless you clearly know what you are doing.
+Dacă selectați un subdosar al AAPS, veți vedea un mesaj de eroare. Apăsați „OK” și încercați din nou, selectând dosarul corect (cel de deasupra). Nu selectați „DISMISS” decât dacă știți clar ce faceți.
 
 ![Locația dosarului local](../images/preferences/maintenance_settings_wrongdirectory.png)
 
-Android can silently take the directory permission away, for example after you reinstall **AAPS** or clear its storage. When that happens, **AAPS** shows a persistent **Access to the AAPS directory was lost** notification and local settings export stops working until you come back here and select the directory again. Do this promptly, otherwise your backups on the phone are no longer refreshed.
+Android poate retrage discret permisiunea pentru dosar, de exemplu după ce reinstalați **AAPS** sau îi ștergeți spațiul de stocare. Când se întâmplă acest lucru, **AAPS** afișează o notificare persistentă **Access to the AAPS directory was lost** (Accesul la dosarul AAPS a fost pierdut), iar exportul local al setărilor nu mai funcționează până când reveniți aici și selectați din nou dosarul. Faceți acest lucru cât mai repede, altfel copiile de rezervă de pe telefon nu mai sunt reîmprospătate.
 
 (preferences-maintenance-cloud)=
 
@@ -552,28 +552,28 @@ Puteți exporta setările, jurnalele și datele CSV într-un serviciu cloud.
 
    ![Dialogul Alegeți tipul de stocare](../images/preferences/maintenance_cloud_select_storage.png)
 
-3. A Google sign-in page opens. Choose the Google account that will hold your backups (you can use a [dedicated Google account](../UsefulLinks/DedicatedGoogleAccountForAaps.md)).
+3. Se deschide o pagină de conectare Google. Alegeți contul Google care va păstra copiile dumneavoastră de rezervă (puteți folosi un [cont Google special](../UsefulLinks/DedicatedGoogleAccountForAaps.md)).
 
-   ![Google sign-in page: choose an account](../images/preferences/maintenance_cloud_google_account.png)
+   ![Pagina de conectare Google: alegerea unui cont](../images/preferences/maintenance_cloud_google_account.png)
 
-4. Check that the account is the right one and tap **Continue** to give **AAPS** access. If you set up the cloud directory before, the page says that **AAPS** already has some access.
+4. Verificați că este contul potrivit și apăsați **Continuați** pentru a da acces la **AAPS**. Dacă ați configurat anterior dosarul cloud, pagina spune că **AAPS** are deja un anumit acces.
 
-   ![Google page asking to give AAPS access, with the Continue button](../images/preferences/maintenance_cloud_google_access.png)
+   ![Pagina Google care cere acordarea accesului pentru AAPS, cu butonul Continuați](../images/preferences/maintenance_cloud_google_access.png)
 
 5. Înapoi în **AAPS**, mesajul **Autentificare reușită în stocarea din cloud** apare în partea de jos a ecranului principal:
 
    ![Mesajul Autentificare reușită în stocarea din cloud](../images/preferences/maintenance_cloud_auth_success.png)
 
-   In the **Maintenance** menu, **Cloud Directory** now has a green dot, and the **Cloud** buttons next to **Send logs**, **Export settings**, **Import settings** and **Export User Entries to Excel (csv)** are available.
+   În meniul **Mentenanță**, **Dosar Cloud** are acum un punct verde, iar butoanele **Cloud** de lângă **Trimiteți jurnale**, **Exportați setările**, **Importați setări** și **Exportați înregistrările utilizatorului în Excel (csv)** sunt disponibile.
 
-   ![Maintenance menu with cloud storage set up: Cloud buttons available and the clear icon on Cloud Directory](../images/preferences/maintenance_settings_cloud_ready.png)
+   ![Meniul Mentenanță cu stocarea în cloud configurată: butoanele Cloud disponibile și pictograma de ștergere la Dosar Cloud](../images/preferences/maintenance_settings_cloud_ready.png)
 
-To stop exporting to the cloud, tap the **✕** (**Clear Settings**) icon at the end of the **Cloud Directory** row in the **Maintenance** menu (it is shown once a cloud service is set up) and confirm **Clear Cloud Settings**. This switches back to local storage and clears the authorization.
+Pentru a opri exportul în cloud, apăsați pictograma **✕** (**Ștergeți setările**) de la sfârșitul rândului **Dosar Cloud** din meniul **Mentenanță** (apare după ce un serviciu cloud este configurat) și confirmați **Ștergeți setările Cloud**. Aceasta revine la stocarea locală și șterge autorizarea.
 
 ## Open Humans
 
-Poți ajuta comunitatea prin donarea datelor tale către proiecte de cercetare! Details are described on the [Open Humans page](../SupportingAaps/OpenHumans.md).
+Poți ajuta comunitatea prin donarea datelor tale către proiecte de cercetare! Detaliile sunt descrise pe pagina [Încărcător Open Humans](../SupportingAaps/OpenHumans.md).
 
-In **Settings → Open Humans**, you can define when data shall be uploaded
+În **Setări → Open Humans** puteți defini când se încarcă datele
 - doar dacă este conectat la Wi-Fi
 - doar când se încarcă

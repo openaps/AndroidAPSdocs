@@ -56,7 +56,7 @@ Laikas tikslo intervale (**TIR**): 70-180 mg/dL arba 3,9-10 mmol/l.
 
 Jūsų diabetas gali skirtis. Visus siūlomus tikslus aptarkite su savo endokrinologu arba gydymo komanda. Teisingai naudojama AAPS statistika gali būti veiksminga priemonė __KG__ tendencijoms sekti ir pažangai stebėti.
 
-![Statistics](../images/Maintenance/statistics3.png)
+![Statistika](../images/Maintenance/statistics3.png)
 
 Dar žemiau kortelėje **Dexcom TIR** rodoma išsami 14 dienų **TIR** statistika.
 
@@ -64,7 +64,7 @@ Dar žemiau kortelėje **Dexcom TIR** rodoma išsami 14 dienų **TIR** statistik
 
 HbA1c: apskaičiuotas glikuoto hemoglobino įvertis pagal NGJ matavimų vidurkį. Tai tik orientacinė reikšmė, ji gali nesutapti su HbA1c kraujo tyrimo rezultatais.
 
-![Statistics](../images/Maintenance/statistics4.png)
+![Statistika](../images/Maintenance/statistics4.png)
 
 (reviewing-statistics-agp)=
 ### Skirtukas Glikemija: ambulatorinis gliukozės profilis (AGP)
@@ -102,7 +102,7 @@ Pagrindinio ekrano viršutiniame kairiajame kampe atverkite **meniu** (☰) ir p
 * AV ir bolusai
 * [Ištęstas bolusas](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
 * Laikina bazė
-* [Temporary target](../DailyLifeWithAaps/TempTargets.md)
+* [Laikinas tikslas](../DailyLifeWithAaps/TempTargets.md)
 * [Profilio keitimas](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
 * Terapija: pastabos ir terapijos įrašai
 * Veikimo režimas: ciklo būsenos istorija
@@ -153,15 +153,15 @@ Terapijos istoriją galima naudoti klaidingiems angliavandenių įrašams taisyt
 
 Raudona S raidė eilutės kairėje reiškia „Suspend“ (sustabdyta): taip būna, kai valandinė bazė šiuo metu netiekiama. Tai įprasta situacija, pavyzdžiui, keičiant Pod.
 
-### Temporary target
+### Laikinas tikslas
 
-![Temporary target](../images/Maintenance/TreatmentsView3.png)
+![Laikinas tikslas](../images/Maintenance/TreatmentsView3.png)
 
 Čia matoma laikinų tikslų istorija.
 
 ### Profilio keitimas
 
-![Profile Switch](../images/Maintenance/TreatmentsView4.png)
+![Profilio keitimas](../images/Maintenance/TreatmentsView4.png)
 
 Čia matoma profilio keitimų istorija. Kiekvieną kartą keičiant profilį galite matyti kelis įrašus: **1** eilutė, įrašyta ir NS, ir pompos istorijoje, atitinka faktinį keitimą. **2** eilutė, įrašyta Nightscout, bet ne pompos istorijoje, atitinka naudotojo pateiktą profilio keitimo užklausą.
 
@@ -173,7 +173,7 @@ Mygtuku **Klonuoti**, rodomu **2** eilutėje, galite sukurti **Profilio keitimas
 
 ![Terapija](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Šiame skirtuke rodomos visos pastabos ir terapijos įrašai, užregistruoti **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Veikimo režimas

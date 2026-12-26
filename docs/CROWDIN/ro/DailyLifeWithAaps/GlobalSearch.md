@@ -1,7 +1,7 @@
 (global-search)=
 # Căutare globală
 
-**AAPS** v4 are o casetă de **căutare globală** în partea de sus a ecranului principal. Type a word and it looks across the whole app at once — plugins, dialogs, settings screens, individual preferences — and, if you are online, the **AndroidAPS documentation** too. It is the fastest way to jump to a setting or screen without remembering where it lives.
+**AAPS** v4 are o casetă de **căutare globală** în partea de sus a ecranului principal. Tastați un cuvânt și căutarea se face în toată aplicația deodată: module, dialoguri, ecrane de setări, preferințe individuale și, dacă sunteți online, și în **documentația AndroidAPS**. Este cea mai rapidă metodă de a ajunge la o setare sau la un ecran fără să vă amintiți unde se află.
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,85 +12,85 @@
 
 ## Deschiderea căutării
 
-Tap the **🔍 Search** field at the top of the **Overview** (next to the ☰ menu). Start typing and results appear as you type (after a short pause), grouped by category:
+Apăsați câmpul **🔍 Căutați** din partea de sus a ecranului **Prezentare generală** (lângă meniul ☰). Începeți să tastați și rezultatele apar pe măsură ce scrieți (după o scurtă pauză), grupate pe categorii:
 
 ![Rezultatele căutării globale, grupate pe categorii](../images/v4/Search/search_results.png)
 
-While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+Cât timp caseta este goală, **AAPS** afișează **Căutări recente**, cele mai noi primele (până la zece). Atingeți una pentru a relua căutarea respectivă sau atingeți **✕** de la capătul unui rând pentru a elimina din listă doar acea căutare. O căutare este adăugată în listă când deschideți unul dintre rezultatele ei, așa că nu se păstrează cuvintele scrise pe jumătate. Lista este salvată doar pe acest telefon: nu este inclusă într-un export al setărilor și nu este trimisă către **AAPSClient**.
 
-Clear the box with the **✕**, or close search with the device **Back** button.
-
----
-
-## Search in English *or* your own language
-
-This is the part worth knowing: search matches against **both** the text in your **selected language** **and** the original **English** text.
-
-- If your app is in, say, German or Czech, you can type the **localized** word **or** the **English** word — either finds the setting.
-- A match on the **localized** title ranks highest, then the **English** title, then the localized and English **descriptions**.
-- Matching ignores **accents/diacritics** (so *ů* matches *u*, *é* matches *e*) and is **case-insensitive**.
-
-This means a guide or forum post written in English still leads you to the right setting even when your phone shows everything translated.
+Ștergeți caseta cu **✕** sau închideți căutarea cu butonul **Înapoi** al dispozitivului.
 
 ---
 
-## What search covers
+## Căutare în engleză *sau* în limba dumneavoastră
+
+Acesta este lucrul important de știut: căutarea se face în **ambele** texte: cel din **limba selectată** **și** cel original în **engleză**.
+
+- Dacă aplicația dumneavoastră este, de exemplu, în germană sau cehă, puteți tasta cuvântul **tradus** **sau** cuvântul în **engleză**: ambele găsesc setarea.
+- O potrivire cu titlul **tradus** are cel mai bun loc în listă, apoi titlul în **engleză**, apoi **descrierile** traduse și cele în engleză.
+- Căutarea ignoră **accentele/semnele diacritice** (astfel *ů* se potrivește cu *u*, iar *é* cu *e*) și **nu face diferența între majuscule și minuscule**.
+
+Aceasta înseamnă că un ghid sau o postare de forum scrise în engleză vă duc la setarea potrivită chiar dacă telefonul dumneavoastră afișează totul tradus.
+
+---
+
+## Ce cuprinde căutarea
 
 Rezultatele sunt grupate în aceste categorii:
 
-- **Plugins** — every plugin visible in your build (the same ones listed under [Configuration](../SettingUpAaps/ConfigBuilder.md)). Each plugin row carries its **enable switch**, so you can enable or disable a plugin right from the results — tapping the row of a disabled (toggleable) plugin enables it. If your settings are [protected](#Preferences-settings-protection), switching a plugin asks for your settings password.
-- **Dialogs** — the treatment/action and management screens (Bolus wizard, Insulin, Extended bolus, Calibration, Temp Target, Profile, …). Ecranele care nu se aplică versiunii dumneavoastră sunt omise (de exemplu *Asociați cu dispozitivul principal* pe un dispozitiv principal, *Clienți autorizați* pe un client).
-- **Preference categories** — the settings **screens** and sub-screens, both built-in (General, Appearance, Protection, Alerts, Maintenance, …) and from plugins, plus the small settings groups reached from dialogs (Fill buttons, Insulin/Carbs button steps, status-light thresholds, wizard settings, …).
-- **Preferences** — every **individual setting** that has a title. These are filtered to your build/mode, so you only see settings that actually apply (APS / NSClient / pump-control).
-- **Documentation** — pages from the online **AndroidAPS docs** (see below).
+- **Module**: toate modulele vizibile în versiunea dumneavoastră (aceleași care sunt listate la [Configurație](../SettingUpAaps/ConfigBuilder.md)). Fiecare rând de modul are propriul **comutator de activare**, deci puteți activa sau dezactiva un modul direct din rezultate. Apăsarea rândului unui modul dezactivat (care poate fi comutat) îl activează. Dacă setările dumneavoastră sunt [protejate](#Preferences-settings-protection), comutarea unui modul cere parola pentru setări.
+- **Dialoguri**: ecranele de tratamente/acțiuni și de administrare (Asistent bolusare, Insulină, Bolus extins, Calibrare, Țintă temporară, Profil, …). Ecranele care nu se aplică versiunii dumneavoastră sunt omise (de exemplu *Asociați cu dispozitivul principal* pe un dispozitiv principal, *Clienți autorizați* pe un client).
+- **Categorii de preferințe**: **ecranele** și subecranele de setări, atât cele încorporate (General, Aspect, Protecție, Alerte, Mentenanță, …), cât și cele ale modulelor, plus micile grupuri de setări la care se ajunge din dialoguri (butoanele Umplere, pașii butoanelor Insulină/Carbohidrați, pragurile luminilor de stare, setările asistentului, …).
+- **Preferințe**: fiecare **setare individuală** care are un titlu. Acestea sunt filtrate în funcție de versiunea/modul dumneavoastră, deci vedeți doar setările care se aplică efectiv (APS / NSClient / controlul pompei).
+- **Documentație**: pagini din **documentația online AndroidAPS** (vezi mai jos).
 
 ```{admonition} Settings that belong to a disabled plugin
 :class: note
-A preference whose plugin is currently **disabled** still shows up — **greyed out** and not tappable — with a *“Plugin … disabled”* note, so you can tell the setting exists and which plugin to enable to reach it.
+O preferință al cărei modul este în prezent **dezactivat** apare totuși în listă, **estompată** și neapăsabilă, cu o notă *„Modul … dezactivat”*. Astfel știți că setarea există și ce modul trebuie să activați pentru a ajunge la ea.
 
-![A greyed-out setting from a disabled plugin](../images/v4/Search/search_disabled_plugin.png)
+![O setare estompată a unui modul dezactivat](../images/v4/Search/search_disabled_plugin.png)
 ```
 
 ---
 
 ## Rezultate din documentație (online)
 
-While the local search runs, **AAPS** also queries the official **AndroidAPS documentation** (hosted on ReadTheDocs) in parallel. Matching pages appear in a **Documentation** group at the bottom, each with a 📖 icon, the section title and a short snippet:
+În timp ce se execută căutarea locală, **AAPS** interoghează în paralel și **documentația oficială AndroidAPS** (găzduită pe ReadTheDocs). Paginile potrivite apar într-un grup **Documentație** la final, fiecare cu o pictogramă 📖, titlul secțiunii și un scurt fragment:
 
-![Documentation (wiki) results with snippets](../images/v4/Search/search_documentation.png)
+![Rezultate din documentație (wiki), cu fragmente](../images/v4/Search/search_documentation.png)
 
-- If the documentation is translated into your app language, **AAPS** searches the translated pages and the English pages at the same time. Paginile în limba dumneavoastră apar primele, apoi paginile în engleză care nu au fost deja găsite.
-- Tapping a documentation result opens that page in your **browser**.
-- Documentation search needs **internet** — when you are offline you get a *“Documentation search requires internet connection”* note instead, and the local (in-app) results still work normally.
+- Dacă documentația este tradusă în limba aplicației dumneavoastră, **AAPS** caută în același timp în paginile traduse și în cele în engleză. Paginile în limba dumneavoastră apar primele, apoi paginile în engleză care nu au fost deja găsite.
+- Apăsarea unui rezultat din documentație deschide pagina respectivă în **browser**.
+- Căutarea în documentație necesită **internet**. Când sunteți offline, primiți în schimb nota *„Căutarea în documentație necesită o conexiune la internet”*, iar rezultatele locale (din aplicație) funcționează normal.
 
 ---
 
 ## Deschiderea unui rezultat
 
-Tap a result to go straight to it:
+Apăsați un rezultat pentru a ajunge direct la el:
 
-- **Plugin** → opens that plugin.
-- **Dialog** → opens that screen or dialog.
-- **Preference category** → opens that settings screen.
-- **Preference** → opens the setting **in place** (jumps to it within its screen).
+- **Modul** → deschide modulul respectiv.
+- **Dialog** → deschide ecranul sau dialogul respectiv.
+- **Categorie de preferințe** → deschide ecranul de setări respectiv.
+- **Preferință** → deschide setarea **pe loc** (sare direct la ea în ecranul ei).
 - **Documentație** → deschide pagina în browser.
 
-Opening settings and protected actions still respects your **[protection](#Preferences-protection)** (PIN/password), exactly as it would if you had navigated there by hand. After you act on a result you can press **Back** to return to your search results.
+Deschiderea setărilor și a acțiunilor protejate respectă în continuare **[protecția](#Preferences-protection)** (PIN/parolă), exact ca atunci când ați fi ajuns acolo manual. După ce ați acționat asupra unui rezultat, puteți apăsa **Înapoi** pentru a reveni la rezultatele căutării.
 
 ---
 
-## Power-user shortcuts
+## Comenzi rapide pentru utilizatori avansați
 
-Two special queries list a whole category at once:
+Două interogări speciale listează o întreagă categorie deodată:
 
-- `%PLUGINS%` — list **all** plugins.
-- `%DIALOGS%` — list **all** dialogs/action screens.
+- `%PLUGINS%`: listează **toate** modulele.
+- `%DIALOGS%`: listează **toate** dialogurile/ecranele de acțiune.
 
 ---
 
 ```{admonition} The index stays current
 :class: note
-The search index is built the first time you search and kept ready after that. It is rebuilt automatically when you **enable/disable a plugin** or **change the app language**, so results always reflect your current setup.
+Indexul de căutare este creat la prima căutare și rămâne apoi pregătit. Este reconstruit automat când **activați/dezactivați un modul** sau **schimbați limba aplicației**, astfel încât rezultatele reflectă întotdeauna configurația dumneavoastră actuală.
 ```
 
 ---

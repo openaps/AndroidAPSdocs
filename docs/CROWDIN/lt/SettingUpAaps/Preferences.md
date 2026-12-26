@@ -22,11 +22,11 @@
 
 ![Nustatymai > Bendrieji](../images/preferences/settings_general.png)
 
-**Units**
+**Vienetai**
 
 - Pagal savo pageidavimą nustatykite vienetus mmol/l arba mg/dL.
 
-**Language**
+**Kalba**
 
 - Pagal numatytuosius nustatymus **AAPS** naudoja telefono kalbą (rekomenduojama).
 
@@ -48,7 +48,7 @@
 
 **Neleisti ekranui išsijungti**
 
-- Priverčia Android visą laiką laikyti ekraną įjungtą. This is useful for presentations etc. But it consumes a lot of battery power. Therefore, it is recommended to connect the smartphone to a charger cable.
+- Priverčia Android visą laiką laikyti ekraną įjungtą. Tai naudinga pristatymams ir kt. Bet sunaudoja daug baterijos energijos. Todėl rekomenduojama išmanųjį telefoną prijungti prie įkroviklio laido.
 
 **Egzemplioriaus pavadinimas**
 
@@ -67,9 +67,9 @@
 ![Nustatymai > Išvaizda](../images/preferences/settings_appearance.png)
 
 (Preferences-range-for-visualization)=
-### Range for visualization
+### Vizualizacijos diapazonas
 
-Pasirinkite viršutinę ir apatinę KG grafiko ribas **AAPS** pagrindiniame ekrane ir išmaniajame laikrodyje. It is only the visualization, not the target range for your BG. Pavyzdys: 70 - 180 mg/dL arba 3,9 - 10 mmol/l
+Pasirinkite viršutinę ir apatinę KG grafiko ribas **AAPS** pagrindiniame ekrane ir išmaniajame laikrodyje. Tai tik vizualizacija, o ne tikslinės jūsų glikemijos ribos. Pavyzdys: 70 - 180 mg/dL arba 3,9 - 10 mmol/l
 
 (Preferences-show-notes-field-in-treatments-dialogs)=
 ### Dialoguose rodyti pastabas
@@ -92,7 +92,7 @@ Kad ir kokią apsaugą pasirinktumėte (pasirinktinį slaptažodį, PIN ar biome
 Pasirinktinis slaptažodis ar PIN, kurio niekada neįvedėte, reiškia, kad apsaugos nėra: **AAPS** jo neprašo.
 
 (Preferences-master-password)=
-### Master password
+### Pagrindinis slaptažodis
 
 Būtinas norint [eksportuoti nustatymus](../Maintenance/ExportImportSettings.md), nes nuo 2.7 versijos jie yra užšifruoti.
 
@@ -103,7 +103,7 @@ Jei pamiršote pagrindinį slaptažodį, žr. [Kaip iš naujo nustatyti pagrindi
 ![Pagrindinio slaptažodžio nustatymas](../images/preferences/master_password_dialog.png)
 
 (Preferences-settings-protection)=
-### Settings protection
+### Nustatymų apsauga
 
 - Apsaugokite savo nustatymus slaptažodžiu arba telefono biometrine autentifikacija (pvz., kai [vaikas naudoja **AAPS**](../RemoteFeatures/RemoteMonitoring.md)). Įjungus šią funkciją, kiekvieną kartą atidarant bet kurį su nustatymais susijusį langą reikės patvirtinti tapatybę.
 
@@ -113,13 +113,13 @@ Jei pamiršote pagrindinį slaptažodį, žr. [Kaip iš naujo nustatyti pagrindi
 
 - Jei naudojate pasirinktinį slaptažodį, spustelėkite eilutę „Nustatymų slaptažodis“ ir nustatykite slaptažodį, kaip aprašyta [aukščiau](#Preferences-master-password).
 
-### Application protection
+### Programos apsauga
 
 Jei programa apsaugota, norėdami atidaryti **AAPS**, turite įvesti slaptažodį arba naudoti telefono biometrinę autentifikaciją; tą patį reikės padaryti grįžus į ją praėjus [laikui iki pakartotinio užrakinimo](#Preferences-password-and-pin-retention). Kol to nepadarysite, ekranas lieka uždengtas: už užklausos lango jūsų KG, AIO ir grafikų matyti negalima.
 
 Jei atšauksite užklausą arba autentifikacija nepavyks, **AAPS** parodys *Autorizacija nepavyko* ir uždarys savo ekraną. Jei programa anksčiau buvo sėkmingai atidaryta, ji toliau veikia fone.
 
-### Bolus protection
+### Bolusų apsauga
 
 - Bolusų apsauga gali būti naudinga, jei **AAPS** naudoja mažas vaikas, o jūs [bolusą leidžiate SMS žinute](../RemoteFeatures/SMSCommands.md).
 
@@ -190,14 +190,14 @@ Norėdami tvarkyti Greitojo vedlio ruošinius, pagrindinio ekrano paieškos juos
 
 Paspaudus Greitojo vedlio mygtuką, **AAPS** apskaičiuos ir pasiūlys bolusą šiems angliavandeniams pagal jūsų dabartinius santykius (atsižvelgdama į gliukozės kraujyje reikšmę arba aktyvų insuliną, jei taip nustatyta).
 
-The proposal has to be confirmed before insulin is delivered.
+Pasiūlymas turi būti patvirtintas prieš suleidžiant insuliną.
 
 (Preferences-default-temp-targets)=
 ### Numatytieji laikini tikslai
 
 [Laikini tikslai (LT)](../DailyLifeWithAaps/TempTargets.md) leidžia tam tikram laikui pakeisti jūsų gliukozės tikslą. Nustatę numatytuosius LT, galite lengvai pakeisti tikslą sportui, prieš valgį ir pan.
 
-Bakstelėkite **tikslo intervalą** pagrindiniame ekrane, kad atidarytumėte ekraną **Laikinas tikslas**. Perbraukite ruošinių korteles (Netrukus valgysiu, Sportas, Hipo) ir kiekvieno ruošinio tikslą bei trukmę pakeiskite skiltyje **Ruošinių nustatymai**. Preset values are:
+Bakstelėkite **tikslo intervalą** pagrindiniame ekrane, kad atidarytumėte ekraną **Laikinas tikslas**. Perbraukite ruošinių korteles (Netrukus valgysiu, Sportas, Hipo) ir kiekvieno ruošinio tikslą bei trukmę pakeiskite skiltyje **Ruošinių nustatymai**. Iš anksto nustatytos reikšmės:
 
 * Netrukus valgysiu: tikslas 90 mg/dL / 5,0 mmol/l, trukmė 45 min.
 * Sportas: tikslas 140 mg/dL / 7,8 mmol/l, trukmė 90 min.
@@ -207,7 +207,7 @@ Bakstelėkite **tikslo intervalą** pagrindiniame ekrane, kad atidarytumėte ekr
 
 Sužinokite, kaip [čia įjungti laikinus tikslus](#TempTargets-where-can-i-select-a-temp-target).
 
-### Fill/Prime standard insulin amounts
+### Standartiniai insulino kiekiai kateterio/kaniulės užpildymui
 
 Jei norite užpildyti vamzdelį arba kaniulę per **AAPS**, tai galite padaryti mygtukais **Užpildymas** išskleistame pagrindinio ekrano būsenos skydelyje.
 
@@ -221,8 +221,8 @@ Trijų užpildymo mygtukų numatytuosius kiekius galima nustatyti **Užpildymas*
 Būklės indikatoriai vizualiai įspėja apie:
 
 - Jutiklio amžius
-- Insulin age (days reservoir is used)
-- Reservoir level (units)
+- Insulino amžius (kiek dienų yra naudojamas rezervuaras)
+- Rezervuaro lygis (vienetais)
 - Kaniulės amžius
 - Pompos baterijos amžius
 - Pompos baterijos lygis (%)
@@ -259,7 +259,7 @@ Naudodami [SMB](#objectives-objective9), daugelis žmonių valgiui suleidžia ne
 Kai ši parinktis įjungta ir naudojate boluso patarėją esant hiperglikemijai, gausite įspėjimą, kuriame bus paklausta, ar norite suleisti išankstinį bolusą ir valgyti vėliau, kai jūsų **KG** grįš į tikslo intervalą.
 
 (Preferences-advanced-settings-overview)=
-### Superbolus
+### Superbolusas
 
 **AAPS** 3.x superboluso parinkties **AAPS** 4 nustatymuose nebėra.
 
@@ -317,7 +317,7 @@ Nustatymas paslėptas [paprastajame režime](#preferences-simple-mode).
 
 Algoritmas naudoja KGĮ (glikemijos įtaką), kad nustatytų, kada [angliavandeniai įsisavinami](../DailyLifeWithAaps/CobCalculation.md).
 
-Kai angliavandenių įsisavinimo negalima dinamiškai apskaičiuoti pagal jūsų kraujo reakcijas, **AAPS** jūsų angliavandeniams taiko numatytąjį mažėjimą. Basically, it is a failsafe. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą gliukozės kilimą, dėl kurio kitu atveju **AAPS** mažintų AAO.
+Kai angliavandenių įsisavinimo negalima dinamiškai apskaičiuoti pagal jūsų kraujo reakcijas, **AAPS** jūsų angliavandeniams taiko numatytąjį mažėjimą. Iš esmės tai yra atsarginis saugiklis. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą gliukozės kilimą, dėl kurio kitu atveju **AAPS** mažintų AAO.
 
 Paprastai tariant: algoritmas „žino“, kaip jūsų KG *turėtų* kisti veikiant dabartinei insulino dozei ir pan. Kai tik atsiranda teigiamas nuokrypis nuo tikėtinos eigos, laikoma, kad dalis angliavandenių įsisavinta. Didelis pokytis = daug angliavandenių ir pan.
 
@@ -340,7 +340,7 @@ Laikas, po kurio bet koks maistas laikomas įsisavintu; likę angliavandeniai at
 - Nustatykite mažiausią ir didžiausią [Autosens](#Open-APS-features-autosens) santykį.
 - Paprastai standartinių reikšmių (maks. 1,2 ir min. 0,7) keisti nereikėtų.
 
-## Pump
+## Pompa
 
 ![Nustatymai > Pompa](../images/preferences/settings_pump.png)
 
@@ -374,16 +374,16 @@ Naudojant NSClientV3, visi duomenų įkėlėjai turi naudoti Nightscout API v3. 
 ```
 
 - Nustatykite savo *Nightscout URL* (pvz., <https://yoursitename.yourplatform.dom>).
-- **Make sure that the URL is WITHOUT /api/v1/ at the end.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). **AAPSClient** programėlėje vietoj to galite nuskaityti pagrindinio telefono QR kodą, kuris nustato kliento nuosavą prieigos raktą. Klientas, susietas PIN kodu, po susiejimo gauna savo prieigos raktą iš pagrindinio telefono. Žr. [Kliento nuosavas Nightscout prieigos raktas](#client-master-control-own-token).
+- **Įsitikinkite, kad URL yra be /api/v1/ pabaigoje.**
+- Nightscout sukurkite *[administratoriaus prieigos raktą](https://nightscout.github.io/nightscout/security/#create-a-token)* (V3 API naudoti reikia [Nightscout 15](https://nightscout.github.io/update/update/), o **AAPS** 4.0.2 reikia Nightscout 15.0.9 arba naujesnės versijos) ir įveskite jį lauke **Nightscout prieigos raktas** (ne API Secret!). **AAPSClient** programėlėje vietoj to galite nuskaityti pagrindinio telefono QR kodą, kuris nustato kliento nuosavą prieigos raktą. Klientas, susietas PIN kodu, po susiejimo gauna savo prieigos raktą iš pagrindinio telefono. Žr. [Kliento nuosavas Nightscout prieigos raktas](#client-master-control-own-token).
 - Jei įstrigote 1 mokymo etape, dar kartą patikrinkite, ar čia nėra rašybos klaidų.
 
 (Preferences-nsclient-synchronization)=
-### Synchronization
+### Sinchronizacija
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Nuo **AAPS** 4.0.2 sinchronizavimo nustatymų nebėra. **AAPS** įkelia visus savo duomenis į Nightscout, o iš jo ima tik KG (kai Nightscout yra jūsų glikemijos šaltinis), maisto sąrašą ir **Pilnos sinchronizacijos** duomenis. Žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Websocket laiko ryšį su Nightscout atvirą, todėl duomenys ir komandos gaunami iš karto. **AAPSClient** visada jį naudoja. Pagrindinis telefonas jį naudoja tik tol, kol įjungta **Leisti valdyti iš kliento** arba Nightscout yra jo glikemijos šaltinis; kitu atveju jis tikrina Nightscout kas 5 minutes.
 
 ### Įspėjimų nustatymai
 
@@ -392,16 +392,16 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - Įspėjimų nustatymuose galite pasirinkti, kuriuos Nightscout įspėjimus naudoti programėlėje. **AAPS** įspės, kai suveiks Nightscout įspėjimas.
 - Kad įspėjimai skambėtų, savo [Nightscout kintamuosiuose](https://nightscout.github.io/nightscout/setup_variables/#alarms) turite nustatyti Urgent High, High, Low ir Urgent Low įspėjimų reikšmes.
 - Jie veikia tik tada, kai yra ryšys su Nightscout, ir yra skirti tėvams / prižiūrintiems asmenims.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- Pagrindiniame telefone jie veikia tik tol, kol įjungta **Leisti valdyti iš kliento** arba Nightscout yra glikemijos šaltinis, nes tik tada telefonas laiko websocket atvirą.
 - Jei **NGJ** šaltinis yra jūsų telefone (pvz., xDrip ar BYODA), naudokite jo įspėjimus, o ne Nightscout įspėjimus.
 - NS pranešimai pakartos Nightscout [pranešimus](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS** pranešimuose.
 - Galite pakeisti pasenusių duomenų ir skubaus įspėjimo apie pasenusius duomenis ribas, kai iš Nightscout tam tikrą laiką negaunama duomenų.
 
 ### Nuotolinis valdymas
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**Leisti valdyti iš kliento** leidžia susietiems **AAPSClient** telefonams siųsti komandas į šį telefoną. Pagal numatytuosius nustatymus tai išjungta, taip pat ir paprastajame režime. Tas pats jungiklis yra **Valdymas → Autorizuoti klientai** viršuje, kur tvarkomi susieti klientai. Kol jis įjungtas, telefonas laiko atvirą websocket ryšį su Nightscout, o tai naudoja šiek tiek daugiau baterijos. Programėlėje **AAPSClient** šis jungiklis nerodomas. Žr. atskirą puslapį [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md).
 
-### Connection settings
+### Ryšio nustatymai
 
 ![NSClient ryšio nustatymai](../images/preferences/settings_nsclient_connection.png)
 
@@ -409,7 +409,7 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - Apribokite įkėlimą į Nightscout tik per Wi-Fi arba net tik per tam tikrus Wi-Fi SSID.
 - Jei norite naudoti tik konkretų Wi-Fi tinklą, galite įvesti jo Wi-Fi SSID.
 - Kelis SSID galima atskirti kabliataškiu.
-- To delete all SSIDs enter a blank space in the field.
+- Laukelyje įveskite tarpą, jei norite ištrinti visus SSID.
 
 (Preferences-advanced-settings-nsclient)=
 ### Papildomi nustatymai (NSClientV3)
@@ -423,7 +423,7 @@ Papildomi nustatymai turėtų būti aiškūs be paaiškinimų.
 Daugiau informacijos rasite tam skirtame [SMS komandų](../RemoteFeatures/SMSCommands.md) puslapyje.
 
 (preferences-wear)=
-## Wear
+## Išmanieji laikrodžiai
 
 Ši skiltis rodoma, kai įskiepis **Išmanieji laikrodžiai** įjungtas skiltyje [Konfigūracija > Ryšys](#Config-Builder-wear). Daugiau informacijos rasite tam skirtuose puslapiuose [Wear AAPS naudojimas išmaniajame laikrodyje](../WearOS/WearOsSmartwatch.md) ir [AAPS valdymas Wear OS išmaniuoju laikrodžiu](../RemoteFeatures/RemoteControlWearOS.md).
 
@@ -496,7 +496,7 @@ Kai skamba signalas, signalo ekrane galima pasirinkti **Nutildyti 5 min**, **Nut
 
 **Siunčiamų žurnalų skaičius**: kiek naujausių žurnalų failų pridedama, kai siunčiate žurnalus.
 
-**Data Choices**
+**Duomenų pasirinkimas**
 
 ![Duomenų pasirinkimas](../images/preferences/settings_data_choices.png)
 
@@ -508,7 +508,7 @@ Praėjus 1 savaitės papildomam laikui, išsaugoto slaptažodžio galiojimas bai
 
 Įjungę šią parinktį, būtinai atlikite rankinį nustatymų eksportavimą, kurio metu bus paprašyta slaptažodžio, kad **AAPS** galėtų jį išsaugoti.
 
-### Log files
+### Žurnalo failai
 
 AAPS saugo žurnalus trikčių šalinimui.
 
@@ -576,4 +576,4 @@ Galite padėti bendruomenei, paaukodami savo duomenis moksliniams tyrimams! Išs
 
 Skiltyje **Nustatymai → Open Humans** galite nustatyti, kada duomenys bus įkeliami
 - tik prisijungus prie Wi-Fi
-- only if charging
+- tik įkraunant

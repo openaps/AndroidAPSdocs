@@ -19,27 +19,27 @@ Tai pirmasis ekranas, kurį matote atidarę **AAPS**. Jame yra didžioji dalis i
 * **Paieškos juosta** randa nustatymus, langus ir dokumentaciją – tiesiog pradėkite rašyti (žr. [Visuotinė paieška](../DailyLifeWithAaps/GlobalSearch.md)).
 * Dešinėje esanti **Nustatymų** (krumpliaračio) piktograma atidaro visus [nustatymus](../SettingUpAaps/Preferences.md).
 
-On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Kai telefonas laikomas vertikaliai, viršutinė juosta rodoma paleidžiant **AAPS**, o tada pasislepia, kad liktų daugiau vietos jūsų KG ir grafikams:
 
-* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
-* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
-* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+* **Patraukite žemyn** ekrano viršuje, kad ji vėl būtų rodoma, **pastumkite aukštyn**, kad ją paslėptumėte. Ji lieka matoma, kol atidaryta paieška.
+* Kol ji paslėpta, versijos eilutės kairėje, virš KG apskritimo, lieka mažas **meniu** mygtukas (☰). Bakstelėkite jį, kad atidarytumėte meniu: viršutinė juosta vėl atsiranda už meniu, todėl uždarę meniu rasite paiešką ir nustatymus.
+* Meniu atidaromas tik meniu mygtuku. Braukiant nuo kairiojo ekrano krašto meniu neatidaromas, todėl galite slinkti grafiką atgal laike per klaidą neatidarydami meniu.
 
-On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+Kai telefonas laikomas vertikaliai, jūsų KG, šalia esantys ženkleliai, [AAPSClient](../RemoteFeatures/AapsClient.md) būsenos kortelė ir [būklės indikatoriai](#aaps-screens-status-lights) lieka ekrano viršuje. Po jais slenka tik grafikai.
 
-In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+Gulsčioje padėtyje arba mažame lange (padalytas ekranas) juostos po kurio laiko pasislepia pačios. Patraukite žemyn ekrano viršuje, kad jos būtų rodomos, arba bakstelėkite mažą meniu mygtuką KG stulpelio viršuje kairėje.
 
 (aaps-screens-profile--target)=
 
 ### Skiltis B – būsenos blokas
 
-#### Current blood glucose
+#### Dabartinis gliukozės kiekis kraujyje
 
 Paskutinis NGJ glikemijos rodmuo rodomas dideliame apskritime kairėje kartu su skirtumu nuo ankstesnio rodmens (pokytis) ir rodmens amžiumi.
 
-When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+Gavus naują rodmenį, KG žiedo viduje plonas pilkas žiedas auga pagal laikrodžio rodyklę nuo viršaus, kol **AAPS** skaičiuoja. Kai jis užsipildo, AIO, AAO ir prognozės yra atnaujinti pagal šį rodmenį.
 
-The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
+Ženkleliai šalia KG apskritimo neturi spalvoto fono: būseną rodo piktograma ir tekstas. Ženklelis, turintis pabaigos laiką (laikinas veikimo režimas, profilio keitimas, laikinas tikslas, laikina bazė), gauna blankų takelį, o laikui bėgant jį dengia vis didesnis tamsesnis atspalvis, kaip eigos juostoje. Spalvotame fone rodoma tik problema: nėra profilio, ciklas sustabdytas arba pompa atjungta.
 
 KG reikšmės spalva rodo, ar ji yra nustatytame [intervale](#Preferences-range-for-visualization).
 
@@ -64,7 +64,7 @@ KG reikšmės spalva rodo, ar ji yra nustatytame [intervale](#Preferences-range-
 5. Raudona pauzės piktograma = ciklas sustabdytas (laikinai pristabdytas, bet valandinė bazė tiekiama) – likęs laikas rodomas šalia piktogramos
 6. Pilkas apskritimas su kištuku = pompa atjungta (laikinai insulinas visai netiekiamas) – likęs laikas rodomas šalia piktogramos
 
-When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
+Kai [SMB](#Open-APS-features-super-micro-bolus-smb) įjungtas, veikimo režimo piktogramos kampe nupiešiamas mažas mėlynas trikampis.
 
 Paspauskite piktogramą, kad atidarytumėte ciklo langą. Lango turinys priklauso nuo dabartinės būsenos:
 
@@ -148,7 +148,7 @@ Po kiekvieno pasirinkimo reikia patvirtinimo.
 Turite išsiaiškinti, kodėl gaunate pasikartojančias KG reikšmes:
 
 * Ar jūsų Nightscout svetainėje įjungtas Dexcom bridge? Išjunkite bridge: atidarykite savo Nightscout administravimo skydelį, redaguokite kintamąjį „enable“ ir pašalinkite iš jo dalį „bridge“. (Apie Heroku [išsamiau skaitykite čia](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Ar jūsų KG į Nightscout siunčia keli šaltiniai? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* Ar jūsų KG į Nightscout siunčia keli šaltiniai? **AAPS** visada įkelia jūsų KG, todėl neįjunkite įkėlimo xDrip ar kitose programėlėse.
 * Ar turite sekėjų, kurie gauna jūsų KG, bet patys vėl ją siunčia į jūsų Nightscout svetainę?
 
 Kad įspėjimas iškart dingtų ir ciklas vėl koreguotų, ištrinkite pasikartojančius įrašus glikemijos šaltinio ekrane: bakstelėkite nuorodą apatinėje juostoje. Pasikartojantis rodmuo paryškintas raudonai. Ilgai paspauskite rodmenį, kad pradėtumėte žymėti, pažymėkite dublikatus ir bakstelėkite šiukšliadėžės piktogramą viršuje dešinėje.
@@ -173,7 +173,7 @@ Su kai kuriais glikemijos šaltiniais (Libre 1, AiDEX, Glutec, Medtronic ir šal
 
 Kai rodmenys gaunami nereguliariais intervalais arba kai kurių trūksta, **AAPS** iš turimų rodmenų perskaičiuoja 5 minučių reikšmes. Taip būna, pavyzdžiui, pakeitus jutiklį arba su Libre jutikliais, kurių laikas kas kelias valandas pasislenka minute ar dviem. Ciklas toliau veikia, ir jums nieko daryti nereikia. **AAPS** 4 dėl to neberodo geltono įspėjamojo ženklo.
 
-#### Current Profile
+#### Dabartinis profilis
 
 Dabartinis profilis rodomas šalia žvaigždutės piktogramos.
 
@@ -184,10 +184,10 @@ Norėdami **pakeisti profilio procentą** (ir jo trukmę), bakstelėkite profili
 ![Profilis su aktyviu profilio keitimu](../images/main/main_profile_switch.png)
 
 1. Įprastas rodinys, kai aktyvuotas standartinis profilis.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
+2. Profilio keitimas su konkrečiu 90% procentu ir likusia 9 minučių trukme – kol veikia laikinas profilio keitimas, žvaigždutės piktograma tampa geltona, o laikui bėgant ženklelį dengia vis didesnis tamsesnis atspalvis.
 3. Profilio keitimas su 1 valandos laiko perstūmimu ir likusia 9 minučių trukme.
 
-#### Target
+#### Tikslas
 
 ![Likęs laikino tikslo laikas](../images/main/main_temp_target.png)
 
@@ -196,11 +196,11 @@ Dabartinis tikslinis glikemijos lygis rodomas po profilio pavadinimu.
 Trumpai paspauskite tikslą, kad atidarytumėte ekraną **[Laikinas tikslas](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. Įprastas rodinys: jūsų profilyje nustatytas tikslinis intervalas.
-2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
+2. Jei nustatytas laikinas tikslas, ženklelyje rodoma naudojamo ruošinio piktograma jo spalva, o skliaustuose – likęs laikas minutėmis.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
-#### Visualization of Dynamic target adjustment
+#### Dinaminio tikslo koregavimo vizualizavimas
 
 Kai naudojate [SMB algoritmą](#Config-Builder-aps) ir funkciją [Autosens](#Open-APS-features-autosens), **AAPS** gali dinamiškai keisti jūsų tikslą pagal jautrumą.
 
@@ -222,14 +222,14 @@ Jei **AAPS** aptinka rezistenciją ar jautrumą, tikslas skirsis nuo nustatyto p
     * AIO gali būti neigiamas, jei pastaruoju metu valandinė bazė buvo sumažinta.
     * Paspauskite šį ženklelį, kad pamatytumėte, kiek yra boluso ir valandinės bazės insulino (pirmasis langas paveikslėlyje – čia AIO neigiamas po sumažintos valandinės bazės laikotarpio)
 2. **Grūdas**: [aktyvūs angliavandeniai organizme (AAO)](../DailyLifeWithAaps/CobCalculation.md) – anksčiau suvalgyti, dar neįsisavinti angliavandeniai
-3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
+3. **Laikinos bazės** ženklelis rodo valandinę bazę, kurią **AAPS** tiekia dabar: tik piktogramą, kai veikia profilio valandinė bazė, arba jūsų profilio valandinės bazės procentą (pavyzdžiui, **140%**), kol aktyvi laikina bazė
 4. **Procentų eilutė** rodo dabartinį jautrumą ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Kai ciklas keičia jūsų JIF, eilutėje taip pat rodomas profilio JIF, rodyklė ir JIF, kurį ciklas naudoja dabar, pavyzdžiui, „80% 2,0 ↗ 2,5“. Paspauskite ją, kad pamatytumėte Autosens reikšmę ir faktinį JIF (antrasis langas paveikslėlyje). Jei ciklas naudoja kitą reikšmę nei paskutinis Autosens rezultatas (pavyzdžiui, nes laikinas tikslas keičia jūsų jautrumą), lange ši reikšmė taip pat rodoma kaip **Autosens algoritme**. Kai Autosens išjungtas, ciklas naudoja jūsų profilio JIF ir faktinis JIF nerodomas.
 
 AIO langas, atidaromas paspaudus AIO ženklelį:
 
 ![AIO langas su boluso AIO ir valandinės bazės AIO](../images/main/main_chip_iob.png)
 
-Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Paspauskite laikinos bazės ženklelį, kad pamatytumėte veikiančią laikiną bazę, kada ji pradėta ir kiek laiko veikia:
 
 ![Laikinos bazės langas](../images/main/main_chip_temp_basal.png)
 
@@ -239,7 +239,7 @@ Press the temporary basal chip to see the temporary basal rate that is running, 
 
 ![Reikalingi angliavandeniai, rodomi AAO ženklelyje](../images/main/main_screen_carbs_required.png)
 
-Carbs suggestions are given when the reference design detects that it requires carbs.
+Angliavandenių pasiūlymai pateikiami, kai algoritmas nustato, kad reikia papildomų angliavandenių.
 
 Taip būna, kai oref algoritmas mano, kad negali jūsų apsaugoti nuline laikina baze ir jums reikia suvalgyti angliavandenių.
 
@@ -292,24 +292,24 @@ Grafike rodoma jūsų glikemija (KG), gauta iš gliukozės matuoklio (NGJ).
 
 Naudokite slinkimo ir suspaudimo (priartinimo) gestus grafike, kad pakeistumėte matomą laikotarpį.
 
-The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
+Jūsų [vizualizacijos diapazono](#Preferences-range-for-visualization) **Žemoji** ir **Aukštoji** ribos rodomos kaip švelniai raudona ir geltona juostos. Tinklelis piešiamas blankiais taškais.
 
 Šiame grafike taip pat rodoma:
 
-* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
+* Valandinė bazė: piešiama grafiko apačioje, po žemosios ribos juosta (žr. [Bazė](#aaps-screens-basals) toliau)
 * Rankiniai bolusai: mėlynas trikampis tiesiai virš KG kreivės, smaigaliu žemyn į to momento rodmenį, su insulino kiekiu
 * Angliavandenių įrašai: oranžinis trikampis tiesiai po KG kreive, smaigaliu aukštyn į rodmenį, su angliavandenių kiekiu. Valgis, įvestas kartu su bolusu, atrodo kaip vienas žymeklis, kurį perskiria rodmuo.
 * Trikampiai būna trijų dydžių (maži, vidutiniai, dideli), priklausomai nuo kiekio, palyginti su didžiausiu tos dienos kiekiu. Jei tuo metu nėra KG rodmens (jutiklio duomenų spraga), trikampis piešiamas grafiko apačioje.
-* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
-* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
-* Target as defined in the profile or modified by temporary target: soft grey band
+* [SMB](#Open-APS-features-super-micro-bolus-smb): maži, blankesni mėlyni trikampiai, stovintys ant apatinio grafiko krašto ir nukreipti aukštyn
+* KG matavimai ir kalibravimai: piešiami ties savo išmatuota reikšme, su reikšme ir punktyrine linija iki jutiklio kreivės, kad galėtumėte juos palyginti
+* Tikslas, nustatytas profilyje arba pakeistas laikinu tikslu: švelniai pilka juosta
 * Profilio keitimai: žvaigždutės piktogramos grafiko viršuje
 
-A thin strip above the BG graph shows:
+Siaura juostelė virš KG grafiko rodo:
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. Šių pakeitimų istorija pateikiama skiltyje [Veikimo režimas](#AapsScreens-running-mode)
-* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
-* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
+* Ciklo būsena: šviesi spalva, kai [veikimo režimas](#AapsScreens-loop-status) yra bet kuris kitas, o ne uždaras ciklas: mėlyna = atviras ciklas, violetinė = LGS, raudona = ciklas išjungtas, geltona = ciklas sustabdytas, pilka = pompa atjungta, oranžinė = superbolusas. Šių pakeitimų istorija pateikiama skiltyje [Veikimo režimas](#AapsScreens-running-mode)
+* Įvykius, pavyzdžiui, pranešimus, sportą ar pastabas, kaip pilkas piktogramas. Piktogramos, kurios persidengtų, tampa viena piktograma su įvykių skaičiumi. Bakstelėkite piktogramą arba spalvą, kad pamatytumėte, kas tai.
+* Taškus juostelės apačioje ten, kur **AAPS** turėjo spėti angliavandenių įsisavinimą (atsarginis AAO skaičiavimas, žr. [AAO apskaičiavimas](../DailyLifeWithAaps/CobCalculation.md))
 
 Bakstelėkite **KG matavimą** grafike, kad pamatytumėte jo reikšmę ir pastabą, jei ją parašėte.
 
@@ -339,7 +339,7 @@ Kai telefono laikrodis peršoka (pereinant prie vasaros ar žiemos laiko arba at
 
 (AapsScreens-activate-optional-information)=
 
-#### Activate optional information
+#### Papildomos informacijos aktyvavimas
 
 Paspauskite **pieštuko** piktogramą grafiko viršutiniame dešiniajame kampe, kad atidarytumėte grafiko nustatymus:
 
@@ -409,17 +409,17 @@ Kai saugu leisti daugiau insulino, AAPS žiūri, kur galiausiai turėtų atsidur
 
 (aaps-screens-basals)=
 
-#### Basals
+#### Bazė
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
+Valandinė bazė piešiama KG grafiko apačioje blankesne mėlyna spalva, kad liktų po žemosios ribos juosta: didžiausia matoma valandinė bazė siekia šiek tiek daugiau nei pusę žemosios ribos aukščio.
 
-**Vientisa mėlyna** linija rodo pompos tiekiamą valandinę bazę ir atspindi faktinį insulino tiekimą per laiką. The area under it is lightly filled.
+**Vientisa mėlyna** linija rodo pompos tiekiamą valandinę bazę ir atspindi faktinį insulino tiekimą per laiką. Plotas po ja lengvai užpildytas.
 
-The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+**Mėlyna brūkšninė** linija rodo, kokia būtų valandinė bazė, jei nebūtų laikinų bazės pakeitimų (laikinų bazių, TBR).
 
 #### Insulino aktyvumas
 
-The **thin yellow** line shows the activity of Insulin.
+**Plona geltona** linija rodo insulino aktyvumą.
 
 Ji pagrįsta tikėtinu glikemijos sumažėjimu dėl jūsų organizme esančio insulino, jei nebūtų kitų veiksnių (pvz., angliavandenių).
 
@@ -433,11 +433,11 @@ Papildomi grafikai seka pagrindinį grafiką: kai slenkate ar priartinate KG gra
 
 Norėdami nustatyti papildomą grafiką, paspauskite **pieštuko** piktogramą jo viršutiniame dešiniajame kampe:
 
-![Additional graph settings](../images/main/main_additional_graph_settings.png)
+![Papildomi grafiko nustatymai](../images/main/main_additional_graph_settings.png)
 
 Pasirinkite ženklelius, atitinkančius duomenis, kuriuos norite matyti šiame grafike; mygtukas **Pašalinti** ištrina grafiką.
 
-A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
+Naujai įdiegta **AAPS** pradeda be grafiko po KG grafiku, nes KG grafikas jau rodo valandinę bazę, bolusus, SMB ir angliavandenius. Jei **AAPS** naudojote anksčiau, jūsų grafikai išsaugomi: po atnaujinimo AIO (su insulino aktyvumu) ir AAO vis dar rodomi po KG grafiku.
 
 Norėdami sukurti dar vieną grafiką, paspauskite **Pridėti grafiką** po paskutiniu grafiku ir tokiu pat būdu pasirinkite jo ženklelius:
 
@@ -455,7 +455,7 @@ Daugumai naudotojų pakanka tokios papildomų grafikų konfigūracijos:
 
 #### Visas insulinas (ABS)
 
-Active insulin including boluses **and basal**.
+Aktyvus insulinas, įskaitant bolusus **ir bazę**.
 
 (aaps-screens-iob)=
 
@@ -465,9 +465,9 @@ Rodo aktyvų insuliną organizme (= insulinas, kuris dar veikia jūsų kūne). �
 
 Jei per IVT laikotarpį nebūtų buvę [SMB](#Open-APS-features-super-micro-bolus-smb), bolusų ir TBR, ši reikšmė būtų nulis.
 
-SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
+SMB rodomi [KG grafike](#aaps-screens-main-graph) kaip maži mėlyni trikampiai ties jo apatiniu kraštu, trijų dydžių pagal kiekį, palyginti su didžiausiu tos dienos SMB.
 
-IOB can be negative if you have no remaining bolus and zero/low temp for a longer time.
+AIO gali būti neigiamas, jei nebėra aktyvių bolusų ir ilgesnį laiką buvo nustatyta nulinė/žema laikina bazė.
 
 Mažėjimas priklauso nuo jūsų [IVT ir insulino tipo nustatymų](#Config-Builder-insulin-dia).
 
@@ -549,7 +549,7 @@ Insulino langą galima naudoti ir tada, kai pompa sustabdyta ar atjungta, pvz., 
 
 ![Angliavandenių langas](../images/v4/Screens/carbs_dialog.png)
 
-To record carbs without bolusing.
+Naudojama angliavandenių įvedimui be boluso suleidimo.
 
 Kai kuriuos [iš anksto nustatytus laikinus tikslus](#TempTargets-hypo-temp-target) (Hipo, Netrukus valgysiu, Sportas) galima pradėti tiesiai jungikliais viršuje.
 
@@ -585,7 +585,7 @@ Apatinė navigacijos juosta suteikia prieigą prie:
 
 (aaps-screens-notifications)=
 
-#### Notifications
+#### Pranešimai
 
 Virš apatinės juostos dešinėje gali atsirasti **pranešimų burbulas**. Jame surenkami aktyvūs **AAPS** pranešimai; mažas skaičius rodo, kiek jų yra. Jo spalva atitinka svarbiausią pranešimą: raudona – skubus pranešimas, žalia – paprasta informacija.
 
@@ -601,7 +601,7 @@ Bakstelėkite burbulą, kad atidarytumėte skydelį **Pranešimas**. Prie kiekvi
 
 ## Boluso patarėjas
 
-![Bolus wizard](../images/v4/Screens/bolus_wizard.png)
+![Boluso patarėjas](../images/v4/Screens/bolus_wizard.png)
 
 Valgio bolusą paprastai leisite iš čia.
 
@@ -613,7 +613,7 @@ Boluso patarėją galima naudoti, kokia bebūtų jūsų dabartinė **KG**, net j
 
 Piktogramų eilutė po antrašte rodo, kurie duomenys įtraukiami į skaičiavimą (KG, tendencija, AIO, laikinas tikslas, AAO). Paspaudus piktogramą, šie duomenys įtraukiami į skaičiavimą arba iš jo pašalinami; piktograma **(i)** rodo išsamius skaičiavimo skaičius.
 
-#### Combinations of COB and IOB and what they mean
+#### AAO ir AIO kombinacijos ir jų reikšmė
 
 * Saugumo sumetimais AIO negalima išjungti, kai įjungti AAO, nes rizikuotumėte gauti per daug insulino, jei **AAPS** neatsižvelgtų į jau suleistą insuliną.
 * Jei įjungiate AAO ir AIO, bus atsižvelgiama į neįsisavintus angliavandenius, kurie dar nepadengti insulinu, ir į visą insuliną, suleistą kaip TBR ar SMB.
@@ -665,9 +665,9 @@ Naudinga žinoti:
 
 (AapsScreens-wrong-cob-detection)=
 
-#### Wrong COB detection
+#### Neteisingo AAO kiekio nustatymas
 
-![Slow carb absorption](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
+![Lėtas angliavandenių įsisavinimas](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
 Jei pasinaudoję boluso patarėju matote aukščiau pateiktą įspėjimą, **AAPS** aptiko, kad apskaičiuota AAO reikšmė gali būti neteisinga. Todėl, jei po ankstesnio valgio, kai dar yra AAO, norite vėl leisti bolusą, saugokitės perdozavimo!
 
@@ -731,7 +731,7 @@ Visuose šiuose languose (**Užpildymas**, **Jutiklio įvedimas**, **Baterijos k
 
 **Valdymas → Pompa** (arba **Konfigūracija → Pompa → Atidaryti įskiepį**) rodo jūsų pompos būseną: paskutinį prisijungimą, pagrindinį bazės dydį, bateriją, rezervuarą...
 
-* Displayed information depends on your pump model.
+* Rodoma informacija priklauso nuo jūsų pompos modelio.
 * Daugiau informacijos rasite [pompų puslapyje](../Getting-Started/CompatiblePumps.md).
 
 ## Ciklas, AMA / SMB
@@ -744,9 +744,9 @@ Daugiau informacijos rasite [Konfigūracijos puslapio APS skyriuje](#Config-Buil
 
 (aaps-screens-profile)=
 
-## Profile
+## Profilis
 
-![Profile](../images/screens/Screenshots_Profile.png)
+![Profilis](../images/screens/Screenshots_Profile.png)
 
 **Valdymas → Profilis** (arba bakstelėjimas ant profilio pavadinimo pagrindiniame ekrane) atidaro Profilio ekraną: jūsų profiliai rodomi kaip slenkamų kortelių karuselė su mygtukais profiliui pridėti, redaguoti, klonuoti, ištrinti ir **aktyvuoti**.
 
@@ -790,9 +790,9 @@ Leidžia grįžti atgal **AAPS** istorijoje. Žr. atskirą puslapį [Duomenų pe
 
 (aaps-screens-statistics)=
 
-## Statistics
+## Statistika
 
-![Statistics](../images/v4/Screens/statistics.png)
+![Statistika](../images/v4/Screens/statistics.png)
 
 Atidarykite **meniu** (☰) ir pasirinkite **Statistika**.
 

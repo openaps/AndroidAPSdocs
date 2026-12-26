@@ -1,6 +1,6 @@
 # AAPS ile başlamaya hazırlık
 
-Welcome. Bu dokümantasyon, Android Yapay Pankreas Sistemini (**AAPS**) kurmaya ve kullanmaya hazırlanan kullanıcılara yol göstermeyi amaçlar.
+Hoş geldiniz. Bu dokümantasyon, Android Yapay Pankreas Sistemini (**AAPS**) kurmaya ve kullanmaya hazırlanan kullanıcılara yol göstermeyi amaçlar.
 
 ## Dokümantasyonda yolunuzu bulma
 
@@ -111,7 +111,7 @@ Bu sayede, **AAPS**'in her yeni sürümünü oluştururken tam olarak aynı anah
 
 Ayrıca **AAPS**, [tüm yapılandırma ayarlarınızı dışa aktarma](../Maintenance/ExportImportSettings.md) olanağı sunar. Bu sayede telefon değiştirirken veya uygulamayı güncellerken/yeniden kurarken sisteminizi en az kesintiyle güvenli bir şekilde geri yükleyebilirsiniz. 
 
-#### Troubleshooting
+#### Sorun giderme
 
 Emin olmadığınız bir şey varsa AAPS topluluğuna danışmaktan çekinmeyin - aptalca soru diye bir şey yoktur! Her deneyim düzeyindeki tüm kullanıcılar soru sormaya teşvik edilir. **AAPS** kullanıcılarının sayısı fazla olduğu için sorulara genellikle hızlı yanıt verilir.
 
@@ -171,13 +171,13 @@ Yaklaşık bir zaman çizelgesi:
 | ----------------------------------------------------------------------- |:----------------------------:|
 | Dokümantasyonun ilk okunması                                            |           1-2 gün            |
 | GitHub'ı tarayıcıda oluşturmaya izin verecek şekilde yapılandırma       |           1-4 saat           |
-| Bir raporlama sunucusu kurma                                            |            1 hour            |
-| Bir CGM uygulaması kurma (xDrip, BYODA, …)                              |            1 hour            |
-| CGM → xDrip → AAPS ilk yapılandırması                                   |            1 hour            |
-| AAPS → pompa ilk yapılandırması                                         |            1 hour            |
-| AAPS → Nightscout/Tidepool yapılandırması (yalnızca raporlama)          |            1 hour            |
-| İsteğe bağlı: Nightscout ↔ **AAPS** & NSFollowers yapılandırması        |            1 hour            |
-| 1. Görev: Görselleştirme ve izlemeyi kurma                              |            1 hour            |
+| Bir raporlama sunucusu kurma                                            |            1 saat            |
+| Bir CGM uygulaması kurma (xDrip, BYODA, …)                              |            1 saat            |
+| CGM → xDrip → AAPS ilk yapılandırması                                   |            1 saat            |
+| AAPS → pompa ilk yapılandırması                                         |            1 saat            |
+| AAPS → Nightscout/Tidepool yapılandırması (yalnızca raporlama)          |            1 saat            |
+| İsteğe bağlı: Nightscout ↔ **AAPS** & NSFollowers yapılandırması        |            1 saat            |
+| 1. Görev: Görselleştirme ve izlemeyi kurma                              |            1 saat            |
 | 2. Görev: AAPS'i kontrol etmeyi öğrenme                                 |            2 saat            |
 | Görev 3: Bilginizi kanıtlayın                                           |       En fazla 14 gün        |
 | 4. Görev: Açık döngüye başlama                                          |         En az 7 gün          |

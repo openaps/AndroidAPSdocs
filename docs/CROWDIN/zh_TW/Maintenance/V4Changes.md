@@ -24,7 +24,7 @@
 如果你（或追蹤你的 **AAPSClient** 使用者）仍使用舊版 **NSClient (v1)** 外掛同步，請在更新前或更新後切換至 **NSClientV3**：
 
 - 開啟 **[組態設定工具](../SettingUpAaps/ConfigBuilder.md) → 通訊 → NSClientV3**。
-- 輸入你的 **Nightscout 網址**和**存取權杖**（NSClientV3 使用存取權杖，*而非*舊版 API 密鑰；請參閱[建立權杖](https://nightscout.github.io/nightscout/security/#create-a-token)）。你的 Nightscout 網站必須支援 **API v3**（Nightscout 15 或更新版本）。 From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- 輸入你的 **Nightscout 網址**和**存取權杖**（NSClientV3 使用存取權杖，*而非*舊版 API 密鑰；請參閱[建立權杖](https://nightscout.github.io/nightscout/security/#create-a-token)）。你的 Nightscout 網站必須支援 **API v3**（Nightscout 15 或更新版本）。從 **AAPS** 4.0.2 起，Nightscout 必須是 **15.0.9** 或更新版本，請參閱[食物透過 Nightscout 共用](#v4changes-food-sync)。
 - 要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。從 **AAPS** 4.0.2 起，不再提供這些設定，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
 - **NSClient (v1)** 寫入 Nightscout 的資料不會納入**完整同步**，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
 ```
@@ -140,7 +140,7 @@
 (v4changes-nightscout-upload-only)=
 ## 主手機只會上傳資料至 Nightscout
 
-*從 **AAPS** 4.0.2 起。*
+{bdg-info}`AAPS 4.0.2+`
 
 在 **AAPS** 4.0.1 及更早版本中，你可以在 NSClient 設定中選擇 **AAPS** 要上傳至 Nightscout 的內容，以及要從 Nightscout 取得的內容。用戶端控制開啟時，主手機會處於*強化模式*，不會從 Nightscout 接收任何變更。
 
@@ -163,23 +163,23 @@
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## 食物透過 Nightscout 共用
 
-*從 **AAPS** 4.0.2 起。*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+在 **AAPS** 4.0.1 及更早版本中，食物清單只有在進行**完整同步**時才會從 Nightscout 載入，而在 **AAPS** 中變更的食物不會同步至 Nightscout。
 
-From **AAPS** 4.0.2:
+從 **AAPS** 4.0.2 起：
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- 在 Nightscout 新增或變更的食物，不必進行**完整同步**就會傳到 **AAPS**。
+- 主手機會將食物變更上傳至 Nightscout。只有這支手機會將食物寫入 Nightscout。
+- 已配對且角色為 **Caregiver** 或更高權限的 **AAPSClient**，會透過主手機變更食物，就像變更其他記錄一樣。若用戶端未配對、無法連線至主手機，或角色權限較低，其食物清單便是唯讀。
+- 在 Nightscout 中刪除（而非在 **AAPS** 中刪除）的食物，可能仍會留在主手機上。請在 **AAPS** 中移除食物。
+- **AAPS** 需要 Nightscout **15.0.9** 或更新版本。如果 Nightscout 版本較舊，對於在 Nightscout 食物編輯器中建立的食物，從 **AAPS** 進行的變更可能會失敗，而且食物編輯器仍會顯示已由 **AAPS** 移除的食物。 **AAPS** 隨後會顯示通知 *「Nightscout … 不受支援」*。同步作業會繼續進行。
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+請先將 Nightscout 網站更新至 15.0.9 或更新版本，再更新 **AAPS**；請參閱[更新網站](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)。
 ```
 
 ---

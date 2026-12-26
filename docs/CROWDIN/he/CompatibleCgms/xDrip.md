@@ -22,9 +22,9 @@
 
 הקישו על `Extra Options`(8)
 
-    {admonition} Safety warning
+    {admonition} אזהרת בטיחות
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
+    חובה לכבות את "Upload treatments" ב-xDrip, אחרת טיפולים עלולים להופיע פעמיים ב-Nightscout וב-AAPSClient, ולגרום שם לערכי COB ו-IOB שגויים.
 
 כבו את `Upload treatments`(9) וודאו ש**לא** תשתמשו ב־`Back-fill data` (11).
 
@@ -66,7 +66,7 @@
 - אם רוצים לכייל דרך AAPS, יש לעבור ב־xDrip אל Settings ← Interapp Compatibility ← Accept Calibrations ולבחור ON. 
 - כדאי לעבור גם על האפשרויות ב־Settings ← Less Common Settings ← Advanced Calibration Settings.
 
-## Dexcom sensors
+## חיישני Dexcom
 
 כל מה שקשור לחיישן ולמשדר של Dexcom עצמם (הפעלה, עצירה, החלפה, כיול, פתרון תקלות) מתועד ומעודכן ב[תיעוד Dexcom של xDrip](https://navid200.github.io/xDrip/docs/Dexcom_page.html). פעלו לפי ההוראות האלה עבור החיישן. ההגדרות שמחברות את xDrip ל־**AAPS** (מתוארות למעלה בדף זה) הן החלק היחיד שקשור במיוחד ל־AAPS.
 

@@ -4,7 +4,7 @@
 :depth: 2
 ```
 
-Once the client is paired, most remote adjustments (temp targets, carbs, profile switches and boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). SMS komutları internet olmadan çalışan bir alternatif olarak kalır. Takipçi olarak iPhone kullanıyorsanız ve henüz **AAPSClient** yoksa tek uzaktan kontrol seçeneğidir.
+İstemci eşleştirildikten sonra çoğu uzaktan ayarlama (geçici hedefler, karbonhidratlar, profil değişimleri ve boluslar), internet bağlantısı olan bir Android telefondaki [**AAPSClient** uygulaması](../RemoteFeatures/RemoteMonitoring.md) ile yapılabilir, bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control) (**AAPSClient**'ın bir iPhone sürümü geliştirilmektedir, bkz. [AAPSClient](AapsClient.md)). SMS komutları internet olmadan çalışan bir alternatif olarak kalır. Takipçi olarak iPhone kullanıyorsanız ve henüz **AAPSClient** yoksa tek uzaktan kontrol seçeneğidir.
 
 **SMS komutları çok kullanışlıdır:**
 1. Rutin uzaktan kontrol için
@@ -29,7 +29,7 @@ AAPS ayrıca bolus veya profil değişikliği gibi uzak komutlarınızın gerçe
 
 Hassas komutlar için, güvenliği artırmak amacıyla zamana dayalı tek kullanımlık parola üreten bir Authenticator (kimlik doğrulama) uygulaması kullanılmalıdır.
 
-Bir bakım veren telefonunun SMS komutu gönderme yetkisini kaldırmak istiyorsanız, **AAPS**'teki “[Kimlik Doğrulayıcıları (OTP) Sıfırla](#sms-commands-authenticator-setup)” acil durum düğmesini kullanın veya “[SMS stop](#SMSCommands-other)” SMS komutunu gönderin. Kimlik doğrulayıcıları sıfırlayarak bakım verenlerin TÜM telefonlarını geçersiz kılarsınız. You will need to set them up again.
+Bir bakım veren telefonunun SMS komutu gönderme yetkisini kaldırmak istiyorsanız, **AAPS**'teki “[Kimlik Doğrulayıcıları (OTP) Sıfırla](#sms-commands-authenticator-setup)” acil durum düğmesini kullanın veya “[SMS stop](#SMSCommands-other)” SMS komutunu gönderin. Kimlik doğrulayıcıları sıfırlayarak bakım verenlerin TÜM telefonlarını geçersiz kılarsınız. Onları tekrar tanımlamanız gerekir.
 
 ## SMS Komutları kurulumu
 
@@ -55,7 +55,7 @@ Bu Authenticator uygulamaları, mobil bankacılık veya alışverişte olduğu g
 
 Telefonunuzda **Uygulamalar > AAPS > İzinler** bölümüne gidin. **SMS** ve **Telefon** izinlerinin verildiğinden emin olun.
 
-![image](../images/remote_control_and_following/remote-control-08.png)
+![görsel](../images/remote_control_and_following/remote-control-08.png)
 
 ```{admonition} "App was denied access to SMS"
 :class: tip
@@ -74,7 +74,7 @@ Hem **AAPS** telefonunda hem de bakım veren telefonunda tarih ve saatin senkron
 
 Telefon bir çocuk hesabı olarak kurulduysa, bazı seçenekler gri görünebilir; çünkü bunlar için aile hesabı üzerinden yönetici yetkisi gerekir. Bu tarih ve saat ayarı, bakım verenin/ebeveynin iPhone'unda “Otomatik olarak ayarla” olarak adlandırılır. Telefonları senkronize edip etmediğinizden emin değilseniz endişelenmeyin; SMS komutlarını kurabilir, sorun çıkarsa sonra giderebilirsiniz (gerekirse yardım isteyin).
 
-### AAPS settings
+### AAPS Ayarları
 
 Telefon ayarlarını kontrol ettikten sonra, **AAPS** uygulamasında [**Konfigürasyon** → **İletişim**](../SettingUpAaps/ConfigBuilder.md) bölümüne gidin ve **SMS Komünikatör** eklentisini etkinleştirin.
 
@@ -129,7 +129,7 @@ Daha güvenli bir PIN için aynı rakamı birçok kez (_örn._ 111111) veya bir 
 
 Örnek:
 * Authenticator uygulamasındaki kod: 457051
-* Your mandatory PIN is 2401
+* Zorunlu PIN'iniz 2401
 * Kontrol edilecek kod: 4570512401
 
 Giriş doğruysa, kırmızı “HATALI PIN” yazısı otomatik olarak yeşil “Tamam” yazısına dönüşür. **Basmanız gereken bir düğme yoktur!** İşlem artık tamamlanmıştır; kodu girdikten sonra basmanız gereken bir “Tamam” düğmesi yoktur:
@@ -146,7 +146,7 @@ Tanımlanmış kimlik doğrulayıcıları kaldırmak istiyorsanız **Authenticat
 
 1)  Her şeyi doğru kurduğunuzu kontrol etmek için, bakım veren telefonundan **AAPS** telefonuna SMS olarak “bg” yazıp göndererek bağlantıyı test edin. Burada gösterilene benzer bir yanıt almalısınız:
 
-![image](../images/remote_control_and_following/remote-control-06.png)
+![görsel](../images/remote_control_and_following/remote-control-06.png)
 
 Hiç yanıt almazsanız aşağıdaki [Sorun giderme](#SMSCommands-troubleshooting) bölümüne bakın.
 
@@ -154,7 +154,7 @@ Hiç yanıt almazsanız aşağıdaki [Sorun giderme](#SMSCommands-troubleshootin
 
 Bir SMS komutunu ilk kez gönderirken, nasıl çalıştığını görmek için bunu **AAPS** telefonunun yanında deneyin:
 
-![image](../images/remote_control_and_following/remote-control-16.png)
+![görsel](../images/remote_control_and_following/remote-control-16.png)
 
 Bakım verenin telefonu, uzaktan gönderilen SMS komutunun başarıyla uygulanıp uygulanmadığını bildiren bir yanıt SMS'ini **AAPS**'ten alır.
 
@@ -170,7 +170,7 @@ Uzaktan insülin bolusu **SMS Komutları** ile veya eşleştirilmiş bir **AAPSC
 
 Hipoglisemiden kaçınmak için temkinli başlamak iyi bir fikirdir: karbonhidrat oranınıza göre gerekenden **daha az insülin** bolusu verin, çünkü mevcut glikoz değerini veya glikoz eğilimini hesaba katmıyorsunuz.
 
-**Bu komutları gönderme sıranız önemlidir**. Herhangi bir yolla büyük miktarda karbonhidrat bildirirseniz ve SMB'ler etkinse, **AAPS** hemen kısmi bir insülin bolusu vererek yanıt verebilir. Bu nedenle karbonhidratları bildirdikten _sonra_ insülin bolusu göndermeye çalışırsanız, can sıkıcı bir gecikme ve “bolus devam ediyor” mesajı ile karşılaşabilirsiniz. Ardından SMB olarak ne verildiğini kontrol etmeniz gerekir. Ya da bir SMB'nin verildiğini fark etmezseniz ve sizin sonraki bolusunuz da başarılı olursa, öğün için toplamda çok fazla insülin verilebilir. Bu yüzden yemek bolusunu uzaktan veriyorsanız insülin bolusunu her zaman karbonhidrat bildiriminden _önce_ gönderin. İsterseniz **AAPSClient**'i SMS komutlarıyla birlikte kullanabilirsiniz: eşleştirilmiş bir **AAPSClient**'te girilen karbonhidratlar için doğrulama kodu gerekmez, bu yüzden SMS komutlarından daha hızlıdır. Carbs or other treatments entered on the Nightscout website are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+**Bu komutları gönderme sıranız önemlidir**. Herhangi bir yolla büyük miktarda karbonhidrat bildirirseniz ve SMB'ler etkinse, **AAPS** hemen kısmi bir insülin bolusu vererek yanıt verebilir. Bu nedenle karbonhidratları bildirdikten _sonra_ insülin bolusu göndermeye çalışırsanız, can sıkıcı bir gecikme ve “bolus devam ediyor” mesajı ile karşılaşabilirsiniz. Ardından SMB olarak ne verildiğini kontrol etmeniz gerekir. Ya da bir SMB'nin verildiğini fark etmezseniz ve sizin sonraki bolusunuz da başarılı olursa, öğün için toplamda çok fazla insülin verilebilir. Bu yüzden yemek bolusunu uzaktan veriyorsanız insülin bolusunu her zaman karbonhidrat bildiriminden _önce_ gönderin. İsterseniz **AAPSClient**'i SMS komutlarıyla birlikte kullanabilirsiniz: eşleştirilmiş bir **AAPSClient**'te girilen karbonhidratlar için doğrulama kodu gerekmez, bu yüzden SMS komutlarından daha hızlıdır. Nightscout web sitesinde girilen karbonhidratlar veya diğer tedaviler **AAPS** tarafından **uygulanmaz** (bkz. [Ana birimin Nightscout'tan aldıkları](#client-master-control-hardened-mode)).
 
 (SMSCommands-commands)=
 ## Komutlar
@@ -191,7 +191,7 @@ Aşağıdaki **SMS Komutları Tabloları** tüm olası SMS komutlarını göster
 
 Bazı SMS komutları hemen yanıt verir, bazı SMS komutları ise Authenticator uygulaması ile güçlü **kimlik doğrulama** gerektirir. “**BG**” (güncel glikoz değerini isteyen) gibi basit bir sorgu hızlıca yazılır, kimlik doğrulama gerektirmez ve aşağıda gösterilen **AAPS** durum bilgisini döndürür:
 
-![image](../images/remote_control_and_following/remote-control-06.png)
+![görsel](../images/remote_control_and_following/remote-control-06.png)
 
 Daha fazla güvenlik gerektiren komutlar için bir kod girilmesi gerekir, örneğin:
 
@@ -203,26 +203,26 @@ Aşağıdaki tablolardaki *Doğrulama* sütunu, her komut için böyle güçlü 
 
 | Komut      | Doğrulama | İşlev & *Yanıt*                                                                                                                                                                                                                       |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | No        | Döndürür: son KŞ, delta, AİNS (bolus ve bazal), AKRB<br/>*Son KŞ: 5,6 4 dk önce, Delta: -0,2 mmol, AİNS: 0,20Ü (Bolus: 0,10Ü Bazal: 0,10Ü)*                                                                                     |
-| CAL 5.6/90 | Yes       | CGM'i 5.6/90 değeriyle kalibre eder<br/>(glikoz biriminize uygun değeri kullanın)<br/>Yalnızca **AAPS**'te doğru kurulduysa çalışır.<br/>*Kalibrasyon gönderildi. xDrip+'ta kalibrasyon alma etkinleştirilmelidir.* |
+| KŞ         | Hayır     | Döndürür: son KŞ, delta, AİNS (bolus ve bazal), AKRB<br/>*Son KŞ: 5,6 4 dk önce, Delta: -0,2 mmol, AİNS: 0,20Ü (Bolus: 0,10Ü Bazal: 0,10Ü)*                                                                                     |
+| CAL 5.6/90 | Evet      | CGM'i 5.6/90 değeriyle kalibre eder<br/>(glikoz biriminize uygun değeri kullanın)<br/>Yalnızca **AAPS**'te doğru kurulduysa çalışır.<br/>*Kalibrasyon gönderildi. xDrip+'ta kalibrasyon alma etkinleştirilmelidir.* |
 
-### Pump
+### Pompa
 
 | Komut                | Doğrulama | İşlev & *Yanıt*                                                                                      |
 | -------------------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| PUMP                 | No        | LastConn: 1 min ago<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
-| PUMP DISCONNECT *30* | Yes       | Pompanın bağlantısını *30* dakika kesmek için                                                        |
-| PUMP CONNECT         | Yes       | Pump reconnected                                                                                     |
+| PUMP                 | Hayır     | LastConn: 1 min ago<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
+| PUMP DISCONNECT *30* | Evet      | Pompanın bağlantısını *30* dakika kesmek için                                                        |
+| PUMP CONNECT         | Evet      | Pompa yeniden bağlandı                                                                               |
 
 ### Bazal
 
 | Komut             | Doğrulama | İşlev & *Yanıt*                             |
 | ----------------- | --------- | ------------------------------------------- |
-| BASAL 0.3         | Yes       | 30 dk boyunca 0,3 Ü/sa bazal başlatmak için |
-| BASAL 0.3 20      | Yes       | 20 dk boyunca 0,3 Ü/sa bazal başlatmak için |
-| BASAL 30%         | Yes       | 30 dk boyunca %30 bazal başlatmak için      |
-| BASAL 30% 50      | Yes       | 50 dk boyunca %30 bazal başlatmak için      |
-| BASAL STOP/CANCEL | Yes       | Geçici bazalı durdurmak için                |
+| BASAL 0.3         | Evet      | 30 dk boyunca 0,3 Ü/sa bazal başlatmak için |
+| BASAL 0.3 20      | Evet      | 20 dk boyunca 0,3 Ü/sa bazal başlatmak için |
+| BASAL 30%         | Evet      | 30 dk boyunca %30 bazal başlatmak için      |
+| BASAL 30% 50      | Evet      | 50 dk boyunca %30 bazal başlatmak için      |
+| BASAL STOP/CANCEL | Evet      | Geçici bazalı durdurmak için                |
 
 Bazı pompalar geçici bazalı yalnızca yüzde olarak, bazıları ise yalnızca Ü/sa olarak kabul eder. Diğer biçimi kullanırsanız **AAPS** *"Bu pompa geçici bazalı Ü/sa olarak değil, yalnızca yüzde olarak kabul eder."* (veya tersi) yanıtını verir ve hiçbir şey ayarlamaz. Süre, pompanızın geçici bazal süre adımının katı olmalıdır.
 
@@ -231,12 +231,12 @@ Bazı pompalar geçici bazalı yalnızca yüzde olarak, bazıları ise yalnızca
 
 | Komut             | Doğrulama | İşlev & *Yanıt*                                                                                                                                                                                                                                                                        |
 | ----------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LOOP STATUS       | No        | Yanıt mevcut duruma bağlıdır:<br/> - Döngü devre dışıysa *Döngü devre dışı*<br/> - Döngü kapalı, açık veya LGS modundaysa *Döngü etkin*<br/> - Pompanın bağlantısı kesildiyse *Pompa bağlantısı kesildi*<br/> - Döngü askıya alındıysa *Askıya alındı (10 dk)* |
-| LOOP STOP/DISABLE | Yes       | Pompa önceden programlanmış bazal orana geri döner.<br/>*Döngü devre dışı bırakıldı*                                                                                                                                                                                             |
-| LOOP SUSPEND 20   | Yes       | *Döngü askıya alındı*                                                                                                                                                                                                                                                                  |
-| LOOP RESUME       | Yes       | *Loop resumed*                                                                                                                                                                                                                                                                         |
-| LOOP CLOSED       | Yes       | *Geçerli çalışma modu: Kapalı Döngü*                                                                                                                                                                                                                                                   |
-| LOOP LGS          | Yes       | *Geçerli çalışma modu: Düşük Glikoz Duraklatma (LGS)*                                                                                                                                                                                                                                  |
+| LOOP STATUS       | Hayır     | Yanıt mevcut duruma bağlıdır:<br/> - Döngü devre dışıysa *Döngü devre dışı*<br/> - Döngü kapalı, açık veya LGS modundaysa *Döngü etkin*<br/> - Pompanın bağlantısı kesildiyse *Pompa bağlantısı kesildi*<br/> - Döngü askıya alındıysa *Askıya alındı (10 dk)* |
+| LOOP STOP/DISABLE | Evet      | Pompa önceden programlanmış bazal orana geri döner.<br/>*Döngü devre dışı bırakıldı*                                                                                                                                                                                             |
+| LOOP SUSPEND 20   | Evet      | *Döngü askıya alındı*                                                                                                                                                                                                                                                                  |
+| LOOP RESUME       | Evet      | *Döngü devam ettirildi*                                                                                                                                                                                                                                                                |
+| LOOP CLOSED       | Evet      | *Geçerli çalışma modu: Kapalı Döngü*                                                                                                                                                                                                                                                   |
+| LOOP LGS          | Evet      | *Geçerli çalışma modu: Düşük Glikoz Duraklatma (LGS)*                                                                                                                                                                                                                                  |
 
 ### Bolus
 
@@ -244,30 +244,30 @@ Son bolus komutundan veya uzaktan komutlardan sonraki 15 dakika içinde uzaktan 
 
 | Komut                | Doğrulama | İşlev & *Yanıt*                                                                                                                                                             |
 | -------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BOLUS 1.2            | Yes       |                                                                                                                                                                             |
-| BOLUS 0.60 MEAL      | Yes       | Belirtilen 0,60Ü bolusu verir<br/>**ve** [Yakında Yenecek Geçici Hedefi](#TempTargets-eating-soon-temp-target) ayarlar                                                |
-| CARBS 5              | Yes       | Bolus olmadan 5 g girmek için                                                                                                                                               |
-| CARBS 5 17:35/5:35PM | Yes       | Saat 17:35'te 5 g girmek için.<br/>Kabul edilen saat biçimi, telefondaki<br/> saat ayarına (12 sa/24 sa) bağlıdır.                                              |
-| EXTENDED 2 120       | Yes       | 120 dk boyunca 2Ü yayma bolus başlatmak için.<br/>Yalnızca [uyumlu pompalar](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) için. |
-| EXTENDED STOP/CANCEL | Yes       | Yayma bolusu durdurmak için                                                                                                                                                 |
+| BOLUS 1.2            | Evet      |                                                                                                                                                                             |
+| BOLUS 0.60 MEAL      | Evet      | Belirtilen 0,60Ü bolusu verir<br/>**ve** [Yakında Yenecek Geçici Hedefi](#TempTargets-eating-soon-temp-target) ayarlar                                                |
+| CARBS 5              | Evet      | Bolus olmadan 5 g girmek için                                                                                                                                               |
+| CARBS 5 17:35/5:35PM | Evet      | Saat 17:35'te 5 g girmek için.<br/>Kabul edilen saat biçimi, telefondaki<br/> saat ayarına (12 sa/24 sa) bağlıdır.                                              |
+| EXTENDED 2 120       | Evet      | 120 dk boyunca 2Ü yayma bolus başlatmak için.<br/>Yalnızca [uyumlu pompalar](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only) için. |
+| EXTENDED STOP/CANCEL | Evet      | Yayma bolusu durdurmak için                                                                                                                                                 |
 
-### Profile
+### Profil
 
 | Komut          | Doğrulama | İşlev & *Yanıt*                                                                                                                        |
 | -------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| PROFILE STATUS | No        | Geçerli profil ve yüzdesi                                                                                                              |
-| PROFILE LIST   | No        | **AAPS**'teki güncel profil listesi, örn.:<br/>1. Profile1<br/> 2. Profile2                                                |
-| PROFILE 1      | Yes       | Listedeki 1. profile geçmek için.<br/>Profil adlarını değil, **PROFILE LIST** komutunun<br/>döndürdüğü numaraları kullanın |
-| PROFILE 2 30   | Yes       | Profile2 %30'a geçmek için                                                                                                             |
+| PROFILE STATUS | Hayır     | Geçerli profil ve yüzdesi                                                                                                              |
+| PROFILE LIST   | Hayır     | **AAPS**'teki güncel profil listesi, örn.:<br/>1. Profile1<br/> 2. Profile2                                                |
+| PROFILE 1      | Evet      | Listedeki 1. profile geçmek için.<br/>Profil adlarını değil, **PROFILE LIST** komutunun<br/>döndürdüğü numaraları kullanın |
+| PROFILE 2 30   | Evet      | Profile2 %30'a geçmek için                                                                                                             |
 
 Yüzde, uygulamada olduğu gibi %30 ile %250 arasında olmalıdır. Bu aralığın dışındaki bir değer, sizden doğrulama kodu istenmeden önce reddedilir.
 
-### Temporary Targets
+### Geçici Hedefler
 
 | Komut                     | Doğrulama | İşlev & *Yanıt*                                   |
 | ------------------------- | --------- | ------------------------------------------------- |
-| TARGET MEAL/ACTIVITY/HYPO | Yes       | MEAL/ACTIVITY/HYPO Geçici Hedefini ayarlamak için |
-| TARGET STOP/CANCEL        | Yes       | Geçici Hedefi iptal etmek için                    |
+| TARGET MEAL/ACTIVITY/HYPO | Evet      | MEAL/ACTIVITY/HYPO Geçici Hedefini ayarlamak için |
+| TARGET STOP/CANCEL        | Evet      | Geçici Hedefi iptal etmek için                    |
 
 
 (SMSCommands-other)=
@@ -275,9 +275,9 @@ Yüzde, uygulamada olduğu gibi %30 ile %250 arasında olmalıdır. Bu aralığ�
 
 | Komut            | Doğrulama | İşlev & *Yanıt*                                                                                                                                                                                                                                                |
 | ---------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RESTART          | Yes       | AAPS'i yeniden başlatır. Normalde yeniden başlatmayla çözülen sorunlar yaşıyorsanız faydalıdır.                                                                                                                                                                |
-| SMS DISABLE/STOP | Yes       | SMS Uzak Hizmet desteğini devre dışı bırakmak için kodla yanıt verin.<br/>Bu hizmeti yalnızca **AAPS** yüklü ana telefondan<br/>yeniden etkinleştirebileceğinizi unutmayın.                                                                        |
-| HELP             | No        | Sorgulanabilen tüm işlevleri döndürür:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Bir bölümdeki tüm seçenekleri listelemek için<br/>ayrıca ***HELP ***FUNCTION****** komutunu gönderin. |
+| RESTART          | Evet      | AAPS'i yeniden başlatır. Normalde yeniden başlatmayla çözülen sorunlar yaşıyorsanız faydalıdır.                                                                                                                                                                |
+| SMS DISABLE/STOP | Evet      | SMS Uzak Hizmet desteğini devre dışı bırakmak için kodla yanıt verin.<br/>Bu hizmeti yalnızca **AAPS** yüklü ana telefondan<br/>yeniden etkinleştirebileceğinizi unutmayın.                                                                        |
+| HELP             | Hayır     | Sorgulanabilen tüm işlevleri döndürür:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Bir bölümdeki tüm seçenekleri listelemek için<br/>ayrıca ***HELP ***FUNCTION****** komutunu gönderin. |
 | HELP BOLUS       |           | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                           |
 
 (SMSCommands-troubleshooting)=
@@ -331,7 +331,7 @@ Komutun başarılı olmamasının birkaç olası nedeni vardır:
 
 Sık görülen hatalar aşağıdaki örneklerde gösterilmiştir:
 
-![image](../images/remote_control_and_following/remote-control-17.png)
+![görsel](../images/remote_control_and_following/remote-control-17.png)
 
 ### Kimliği doğrulanmış bir komutu nasıl durdurabilirim?
 

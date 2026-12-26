@@ -1,10 +1,10 @@
 # Ținte temporare
 
-## What are Temp-Targets and where can I set and configure them?
+## Ce sunt țintele temporare și unde le pot stabili și configura?
 
-A **Temp-Target** (or short **TT**) is an **AAPS** feature that allows the user to alter their [**BG** target range](#profile-glucose-targets) for planned activities. This is achieved by **AAPS** manipulating the user’s insulin usage.
+O **țintă temporară** (pe scurt **TT**) este o funcție **AAPS** care permite utilizatorului să modifice [intervalul țintă de **glicemie**](#profile-glucose-targets) pentru activități planificate. Acest lucru se realizează prin modificarea de către **AAPS** a administrării de insulină a utilizatorului.
 
-A glucose target, particularly if it is only short-term (less than 4 hours in duration), does not need to be the *actual value* you expect or want your glucose level to get to, rather, it is a good way to tell **AAPS** to be more or less aggressive, while still keeping your glucose levels in range.
+O țintă de glicemie, în special dacă este doar pe termen scurt (sub 4 ore), nu trebuie să fie *valoarea reală* pe care vă așteptați sau pe care doriți să o atingă glicemia; este mai degrabă o modalitate bună de a indica **AAPS** să fie mai mult sau mai puțin agresiv, păstrând în același timp glicemia în interval.
 
 Țintele temporare pot fi definite în aceste limite:
 
@@ -13,224 +13,224 @@ A glucose target, particularly if it is only short-term (less than 4 hours in du
 | Minim | 4 mmol/L sau 72 mg/dL   |
 | Maxim | 10 mmol/L sau 180 mg/dL |
 
-**AAPS** provides three built-in **Temp-Target** presets suitable for exercise (**Activity**), meals (**Eating Soon**) and predicted hypoglycemia (**Hypo**). They live on the **Temp Target** screen (**Manage** → **Temp Target**), which you can also open by simply tapping the **target chip** on the main screen.
+**AAPS** oferă trei presetări integrate de **țintă temporară**, potrivite pentru exercițiu fizic (**Exercițiu fizic**), mese (**Mănânc în curând**) și hipoglicemie estimată (**Hipoglicemie**). Acestea se găsesc pe ecranul **Țintă temporară** (**Gestionați** → **Țintă temporară**), pe care îl puteți deschide și apăsând pur și simplu **indicatorul de țintă** de pe ecranul principal.
 
-Users should have realistic expectations on the results that can be achieved when selecting a **Temp-Target** in **AAPS**. The success of attaining a desired **BG** target will vary depending on a multiple factors ranging from: the reliability of the user’s **AAPS** settings, overall **BG** control, **IOB**, insulin sensitivity, insulin resistance, level of exertion undertaken during the exercise and so forth.
+Utilizatorii ar trebui să aibă așteptări realiste privind rezultatele care pot fi obținute atunci când aleg o **țintă temporară** în **AAPS**. Succesul atingerii țintei dorite de **glicemie** variază în funcție de mai mulți factori, de exemplu: fiabilitatea setărilor **AAPS** ale utilizatorului, controlul general al **glicemiei**, **IOB**, sensibilitatea la insulină, rezistența la insulină, nivelul efortului depus în timpul exercițiului fizic și așa mai departe.
 
-A **Temp-Target** can take approximately 30 minutes or longer in order to attain a desired **BG** target. It is impossible for **AAPS** to achieve a **BG** target with immediate effect and users should be mindful of this when selecting a **Temp-Target**.
+O **țintă temporară** poate necesita aproximativ 30 de minute sau mai mult pentru a atinge ținta dorită de **glicemie**. **AAPS** nu poate atinge o țintă de **glicemie** cu efect imediat, iar utilizatorii trebuie să țină cont de acest lucru când aleg o **țintă temporară**.
 
-The sections below summarize the features of **Temp-Target Activity**, **Temp-Target Eating soon** and **Temp-Target Hypo**. The values shown are the shipped defaults — you can [adjust each preset](#TempTargets-change-preset-defaults) to your own needs.
+Secțiunile de mai jos rezumă funcțiile **Țintei temporare - Exercițiu fizic**, **Țintei temporare - Mănânc în curând** și **Țintei temporare - Hipoglicemie**. Valorile afișate sunt cele implicite din fabrică — puteți [ajusta fiecare presetare](#TempTargets-change-preset-defaults) după nevoile dumneavoastră.
 
 ### TT - Exercițiu fizic
 
 ![TT Exercițiu fizic](../images/v4/TempTarget/TempTarget2.png)
 
-**BG Target (default preset, adjustable)**
+**Ținta de glicemie (presetare implicită, ajustabilă)**
 
 AAPS va încerca să atingă 140 mg/dL sau 7,8 mmol/L timp de 1 h 30 min
 
-**Other considerations users may wish to factor in when selecting**:
+**Alte aspecte pe care utilizatorii ar putea dori să le ia în calcul la alegere**:
 
-În funcție de nivelul **glicemiei**, **AAPS** va „reduce” insulina administrată pentru a atinge ținta de **glicemie**. If **BG** target is not within range (i.e. above the users **Profile's** selected **BG** target), then **AAPS** may keep the basal on.
+În funcție de nivelul **glicemiei**, **AAPS** va „reduce” insulina administrată pentru a atinge ținta de **glicemie**. Dacă ținta de **glicemie** nu este în interval (adică se află peste ținta de **glicemie** aleasă în **Profilul** utilizatorului), atunci **AAPS** poate menține bazala activă.
 
 În modul buclă închisă, **SMB**:
 
-- *may be* deactivated (discussed further below); and/or
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- *poate fi* dezactivat (detalii mai jos); și/sau
+- bazala poate fi activată dacă **AAPS** are **IOB** negativ sau < 0.
 
-Users may also wish to consider:
+Utilizatorii pot dori să ia în considerare și:
 
-- *selecting* this **TT** 1-2 hours before the planned exercise to ensure reduced IOB (the correct timing for this TT will vary person to person); and
-- *selecting* a temporary Profile (decrease) for the duration of the planned activity to ensure reduced **IOB**;
-- *ensuring* **TT** is timed to be *deactivated* shortly before the exercise, because **IOB** is already reduced and some users experience a rapid rise in **BG** post exercise.
+- *alegerea* acestei **TT** cu 1-2 ore înainte de exercițiul fizic planificat, pentru a asigura un IOB redus (momentul potrivit pentru această TT diferă de la o persoană la alta); și
+- *alegerea* unui profil temporar (redus) pe durata activității planificate, pentru a asigura un **IOB** redus;
+- *asigurarea* că **TT** este programată să fie *dezactivată* puțin înainte de exercițiul fizic, deoarece **IOB** este deja redus, iar unii utilizatori au o creștere rapidă a **glicemiei** după exercițiu; și
 
 ### TT - Mănânc în curând
 
 ![TT Mănânc în curând](../images/v4/TempTarget/TempTarget1.png)
 
-**BG Target (default preset, adjustable)**
+**Ținta de glicemie (presetare implicită, ajustabilă)**
 
 AAPS va încerca să atingă 90 mg/dL sau 5,0 mmol/L timp de 45 de minute
 
-**Other considerations users may wish to factor in when selecting**:
+**Alte aspecte pe care utilizatorii ar putea dori să le ia în calcul la alegere**:
 
 În modul buclă închisă, **SMB**:
 
-- will remain activated; and/or
-- basal may be also activated depending on the user's **Profile's** settings.
+- va rămâne activat; și/sau
+- bazala poate fi activată și în funcție de setările **Profilului** utilizatorului.
 
-Depending on **BG** level, **AAPS** will "increase" insulin usage within the user's **AAPS** setting parameters in order to achieve the desired **BG** target.
+În funcție de nivelul **glicemiei**, **AAPS** va „crește” insulina administrată, în limitele parametrilor setărilor **AAPS** ale utilizatorului, pentru a atinge ținta dorită de **glicemie**.
 
 ### TT - Hipoglicemie
 
 ![TT Hipoglicemie](../images/v4/TempTarget/TempTarget3.png)
 
-**BG Target (default preset, adjustable)**
+**Ținta de glicemie (presetare implicită, ajustabilă)**
 
 AAPS va încerca să atingă 160 mg/dL sau 8,9 mmol/L timp de 1 oră
 
-**Other considerations users may wish to factor in when selecting**:
+**Alte aspecte pe care utilizatorii ar putea dori să le ia în calcul la alegere**:
 
 În modul buclă închisă, **SMB**:
 
-- *may be* deactivated (discussed further below); and/or
-- basal may be activated if **AAPS** is in negative **IOB** or < 0.
+- *poate fi* dezactivat (detalii mai jos); și/sau
+- bazala poate fi activată dacă **AAPS** are **IOB** negativ sau < 0.
 
 (TempTargets-manage-v4)=
 
-## Setting and managing temporary targets (Manage → Temp Target)
+## Stabilirea și gestionarea țintelor temporare (Gestionați → Țintă temporară)
 
-In **AAPS** v4 you manage your TT **presets** and start a temporary target from the **Manage** screen (bottom navigation) → **Temp Target** (*“Manage and set temporary targets”*).
+În **AAPS** v4, gestionați **presetările** TT și porniți o țintă temporară din ecranul **Gestionați** (navigarea de jos) → **Țintă temporară** (*„Gestionați și stabiliți ținte temporare”*).
 
 ![Ecranul Țintă temporară — caruselul de presetări, editorul și bara de acțiuni](../images/v4/TempTarget/tt_management.png)
 
 Ecranul are trei părți:
 
-1. **Preset carousel** (top) — swipe through your TT presets. Each card shows the preset's **name**, **target** and **duration**; the currently running TT is highlighted.
+1. **Caruselul de presetări** (sus) — glisați printre presetările TT. Fiecare card arată **numele**, **ținta** și **durata** presetării; TT-ul care rulează în prezent este evidențiat.
 2. **Editorul** (la mijloc) — **Ținta temporară** și **Durata** care vor fi aplicate efectiv, plus data/ora de **Activare**.
-3. **Action bar** (bottom) — **➕ add**, **delete** and the **▶ activate** button.
+3. **Bara de acțiuni** (jos) — **➕ adăugare**, **ștergere** și butonul **▶ activare**.
 
-Selecting a preset card loads its **target** and **duration** into the editor.
+Selectarea unui card de presetare încarcă **ținta** și **durata** acesteia în editor.
 
-```{admonition} Built-in vs custom presets :class: note The built-in presets — **Eating Soon**, **Activity** and **Hypo** — always exist and **cannot be deleted** (you can change their values and save, though). Any presets you create yourself are **custom** and can be edited or deleted freely.
+```{admonition} Presetări integrate și personalizate :class: note Presetările integrate — **Mănânc în curând**, **Exercițiu fizic** și **Hipoglicemie** — există întotdeauna și **nu pot fi șterse** (le puteți totuși modifica valorile și le puteți salva). Presetările create de dumneavoastră sunt **personalizate** și pot fi editate sau șterse liber.
 
-    <br />### Activating a temporary target
+    <br />### Activarea unei ținte temporare
     
-    Swipe to the preset you want (its values load into the editor), optionally adjust the **target**/**duration** in the editor, then tap **▶ Activate**. O confirmare arată exact ținta, durata și motivul, înainte de pornirea oricărei acțiuni:
+    Glisați la presetarea dorită (valorile ei se încarcă în editor), ajustați opțional **ținta**/**durata** în editor, apoi apăsați **▶ Activați**. O confirmare arată exact ținta, durata și motivul, înainte de pornirea oricărei acțiuni:
     
     ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
     
     După ce confirmați, ținta temporară pornește imediat (sau la ora de **Activare** aleasă) și rulează pe **durata** stabilită.
     
-    ```{admonition} Editing the numbers is a one-off — it does not change the preset
+    ```{admonition} Editarea valorilor este o modificare unică — nu schimbă presetarea
     :class: important
-    The **target** and **duration** in the editor are the values **Activate** will use *right now*. If you change them, that change is **temporary**: it applies only to this activation and **does not modify the saved preset**. This lets you "tweak and activate" a one-off TT (for example activate *Activity* at a slightly different target today) without permanently altering the preset.
+    **Ținta** și **durata** din editor sunt valorile pe care **Activați** le va folosi *chiar acum*. Dacă le modificați, modificarea este **temporară**: se aplică doar acestei activări și **nu modifică presetarea salvată**. Astfel puteți „ajusta și activa” o TT unică (de exemplu, activați *Exercițiu fizic* cu o țintă puțin diferită astăzi) fără a modifica permanent presetarea.
     
 
-### Saving changes to a preset
+### Salvarea modificărilor unei presetări
 
-If you *do* want to keep an edited value, **Save** it: when the editor differs from the selected preset, a **Save** icon appears in the top toolbar. Tapping it stores the current **target** and **duration** (and name, for custom presets) back into the selected preset. For the built-in presets, a **Revert to defaults** button (↺) also appears in the action bar: it brings back the preset's default values.
+Dacă *doriți* să păstrați o valoare editată, **Salvați**-o: când editorul diferă de presetarea selectată, în bara de instrumente de sus apare o pictogramă **Salvați**. Apăsarea ei salvează **ținta** și **durata** curente (și numele, pentru presetările personalizate) în presetarea selectată. Pentru presetările integrate apare în bara de acțiuni și un buton **Reveniți la valorile implicite** (↺): acesta restabilește valorile implicite ale presetării.
 
 ![Ecranul Țintă temporară cu pictograma Salvați și butonul Reveniți la valorile implicite](../images/v4/TempTarget/tt_preset_save_revert.png)
 
-So the rule of thumb is:
+Deci regula practică este:
 
-- **Activate** → use the numbers **once** (preset unchanged).
+- **Activați** → folosiți valorile **o singură dată** (presetarea rămâne neschimbată).
 - **Salvați** → valorile devin **noile valori implicite** ale presetării.
 
-To put a built-in preset back the way it shipped, select it and tap the **↺ Revert** button — it appears in the action bar only for a **built-in** preset whose values currently differ from its factory defaults, and it restores that preset's original **target** and **duration**.
+Pentru a readuce o presetare integrată la forma din fabrică, selectați-o și apăsați butonul **↺ Reveniți** — apare în bara de acțiuni doar pentru o presetare **integrată** ale cărei valori diferă în prezent de cele din fabrică și restabilește **ținta** și **durata** originale ale presetării.
 
-### Adding and removing presets
+### Adăugarea și eliminarea presetărilor
 
-- **➕ Add** — create a **new custom preset** from the current editor values. The new card appears in the carousel.
-- **Delete** — remove the selected **custom** preset. Presetările integrate (*Mănânc în curând*, *Exercițiu fizic*, *Hipoglicemie*) nu pot fi șterse.
+- **➕ Adăugare** — creează o **presetare personalizată nouă** din valorile curente ale editorului. Noul card apare în carusel.
+- **Ștergere** — elimină presetarea **personalizată** selectată. Presetările integrate (*Mănânc în curând*, *Exercițiu fizic*, *Hipoglicemie*) nu pot fi șterse.
 
-Once you have at least two **custom** presets, you can also change their order in the carousel: tap the **Reorder** icon (⇅) in the top bar, step the centred card with the **◀ / ▶ move buttons**, then confirm with **✓**. The built-in presets keep their places — only custom presets can be moved. (Comenzile arată la fel ca la [reordonarea profilurilor](ProfileSwitch-ProfilePercentage.md).)
+Dacă aveți cel puțin două presetări **personalizate**, le puteți schimba și ordinea în carusel: apăsați pictograma **Reordonați** (⇅) din bara de sus, deplasați cardul din centru cu **butoanele de mutare ◀ / ▶**, apoi confirmați cu **✓**. Presetările integrate își păstrează locul — pot fi mutate doar cele personalizate. (Comenzile arată la fel ca la [reordonarea profilurilor](ProfileSwitch-ProfilePercentage.md).)
 
-Your presets are part of the synced configuration, so they are shared across your master and paired clients.
+Presetările dumneavoastră fac parte din configurația sincronizată, deci sunt partajate între dispozitivul principal și clienții asociați.
 
-### Other ways to set a temporary target
+### Alte moduri de a stabili o țintă temporară
 
-A temporary target can also be set without opening this screen:
+O țintă temporară poate fi stabilită și fără a deschide acest ecran:
 
-- with the **TT toggles in the Carbs dialog** — see [below](#TempTargets-carbs-dialog),
-- with a **preset button on the [QuickLaunch toolbar](QuickLaunch.md)** — the *Temp Target Presets* category in *Configure QuickLaunch* offers a one-tap button for each of your presets,
-- from a **Wear OS watch** (the **Temp Target** menu item / tile),
+- cu **comutatoarele TT din dialogul Carbohidrați** — vedeți [mai jos](#TempTargets-carbs-dialog),
+- cu un **buton de presetare din [bara de instrumente Lansare rapidă](QuickLaunch.md)** — categoria *Ținte Temporare Presetate* din *Configurați Lansarea Rapidă* oferă un buton cu o singură apăsare pentru fiecare dintre presetările dumneavoastră,
+- de pe un **ceas Wear OS** (elementul de meniu / tile-ul **Țintă temporară**),
 - de pe un **client** asociat — vedeți [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md),
-- as part of a **[scene](Scenes.md)** (the *Temporary target* action), or
+- ca parte a unui **[scenariu](Scenes.md)** (acțiunea *Țintă temporară*), sau
 - dintr-o regulă de **Automatizare** (*Porniți o țintă temporară* / *Opriți ținta temporară*).
 
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=
 
-## Where can I select a Temp-Target?
+## Unde pot alege o țintă temporară?
 
-The quickest way is to tap the **target chip** on the main screen (it shows your current target range):
+Cea mai rapidă metodă este să apăsați **indicatorul de țintă** de pe ecranul principal (acesta arată intervalul țintă curent):
 
-![Target chip on the main screen](../images/v4/TempTarget/TempTarget6.png)
+![Indicatorul de țintă de pe ecranul principal](../images/v4/TempTarget/TempTarget6.png)
 
-This opens the **Temp Target** screen described above — swipe to a preset and tap **▶ Activate**. The same screen is also reachable via **Manage** → **Temp Target**.
+Se deschide ecranul **Țintă temporară** descris mai sus — glisați la o presetare și apăsați **▶ Activați**. Același ecran poate fi deschis și prin **Gestionați** → **Țintă temporară**.
 
-(TempTargets-carbs-dialog)= When entering carbs, you don't need to open the **Temp Target** screen at all: the **Carbs dialog** (**Treatments** → **Carbs**) has **Start Hypo TT**, **Start Eating soon TT** and **Start Activity TT** toggles at the top. Switch one on and the corresponding preset is activated together with the carb entry:
+(TempTargets-carbs-dialog)= Când introduceți carbohidrați, nu este nevoie să deschideți deloc ecranul **Țintă temporară**: **dialogul Carbohidrați** (**Tratamente** → **Carbohidrați**) are în partea de sus comutatoarele **Porniți ținta temporară pentru hipoglicemie**, **Porniți ținta temporară pentru mâncare în curând** și **Porniți ținta temporară pentru activitate**. Activați unul și presetarea corespunzătoare este activată odată cu introducerea carbohidraților:
 
-![TT toggles in the Carbs dialog](../images/v4/TempTarget/TempTarget5.png)
+![Comutatoarele TT din dialogul Carbohidrați](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatic Hypo TT
+    {admonition} TT Hipoglicemie automată
     :class: note
-    If you open the **Carbs dialog** while your glucose is below 72 mg/dL (4 mmol/L), **AAPS** pre-selects the **Start Hypo TT** toggle for you (unless a higher temporary target with a longer remaining duration is already running).
+    Dacă deschideți **dialogul Carbohidrați** în timp ce glicemia este sub 72 mg/dL (4 mmol/L), **AAPS** preselectează pentru dumneavoastră comutatorul **Porniți ținta temporară pentru hipoglicemie** (cu excepția cazului în care rulează deja o țintă temporară mai ridicată, cu o durată rămasă mai lungă).
 
 (TempTargets-change-preset-defaults)=
 
-## Where can I change the default Temp-Target and override with my own preferences?
+## Unde pot schimba ținta temporară implicită și o pot înlocui cu preferințele mele?
 
-Each preset's **target** and **duration** are edited directly on the **Temp Target** screen — there is no separate preferences entry for this anymore:
+**Ținta** și **durata** fiecărei presetări se editează direct pe ecranul **Țintă temporară** — nu mai există o intrare separată în preferințe pentru aceasta:
 
-1. Open the **Temp Target** screen (tap the target chip, or **Manage** → **Temp Target**).
-2. Swipe to the preset you want to change.
-3. Adjust **Temporary target** and/or **Duration** in the editor.
+1. Deschideți ecranul **Țintă temporară** (apăsați indicatorul de țintă sau **Gestionați** → **Țintă temporară**).
+2. Glisați la presetarea pe care doriți să o schimbați.
+3. Ajustați **Ținta temporară** și/sau **Durata** în editor.
 4. Apăsați pictograma **Salvați** care apare în bara de instrumente de sus.
 
 ![Editarea unei presetări — pictograma Salvați în bara de instrumente, Reveniți în bara de acțiuni](../images/v4/TempTarget/TempTarget7.png)
 
-While the editor differs from a built-in preset's factory values, a **↺ Revert** button also appears in the action bar — tap it to restore the preset's original target and duration.
+Cât timp editorul diferă de valorile din fabrică ale unei presetări integrate, în bara de acțiuni apare și un buton **↺ Reveniți** — apăsați-l pentru a restabili ținta și durata originale ale presetării.
 
 ## Cum anulez o țintă temporară?
 
-While a temporary target is running, the target chip on the main screen shows the target and its remaining time. Tap it — on the **Temp Target** screen the running preset is highlighted as **ACTIVE**, and a red **✗ Cancel** button appears at the end of the toolbar at the bottom, just left of the **▶ Activate** button. Apăsați-l și confirmați:
+Cât timp rulează o țintă temporară, indicatorul de țintă de pe ecranul principal arată ținta și timpul rămas. Apăsați-l — pe ecranul **Țintă temporară**, presetarea care rulează este evidențiată ca **ACTIV**, iar un buton roșu **✗ Renunțați** apare la capătul barei de instrumente de jos, imediat în stânga butonului **▶ Activați**. Apăsați-l și confirmați:
 
-![Cancelling a running temp target](../images/v4/TempTarget/TempTarget9.png)
+![Anularea unei ținte temporare în curs](../images/v4/TempTarget/TempTarget9.png)
 
-A running temporary target can also be stopped from a **Wear OS watch**, from a paired **client**, or by an **Automation** rule (*Stop temp target*).
+O țintă temporară în curs poate fi oprită și de pe un **ceas Wear OS**, de pe un **client** asociat sau printr-o regulă de **Automatizare** (*Opriți ținta temporară*).
 
 (TempTargets-hypo-temp-target)=
 
 ## Țintă temporară - Hipoglicemie
 
-**Temp-Target Hypo** enables **AAPS** to prevent the user from experiencing low blood sugar by reducing insulin intake. If the user predicts their **BG** will go low: usually, **AAPS** should handle it, but much will depend on the stability of the user’s **AAPS'** settings. A **Temp-Target Hypo** enables the user to get ahead of the predicted low and update **AAPS** to reduce insulin.
+**Ținta temporară - Hipoglicemie** permite **AAPS** să prevină hipoglicemia utilizatorului prin reducerea administrării de insulină. Dacă utilizatorul estimează că **glicemia** sa va scădea prea mult: de obicei, **AAPS** ar trebui să gestioneze situația, dar mult depinde de stabilitatea setărilor **AAPS** ale utilizatorului. O **Țintă temporară - Hipoglicemie** permite utilizatorului să anticipeze scăderea estimată și să indice **AAPS** să reducă insulina.
 
-Sometimes when hypo-treated carbs are eaten, the user's **BG** can rapidly rise, and **AAPS** will correct against the fast rising **BG** by enabling **SMBs**.
+Uneori, după ce se consumă carbohidrați pentru tratarea hipoglicemiei, **glicemia** utilizatorului poate crește rapid, iar **AAPS** va corecta creșterea rapidă a **glicemiei** prin activarea **SMB**-urilor.
 
-Some users wish to avoid **SMBs** being given during **Temp-Target Hypo**. This is achieved by deactivating *'Enable SMB with high temp target'* in **Settings** → **OpenAPS SMB** (see further below):
+Unii utilizatori doresc să evite administrarea de **SMB**-uri în timpul **Țintei temporare - Hipoglicemie**. Acest lucru se realizează dezactivând *„Activați SMB cu ținte temporare ridicate”* în **Setări** → **OpenAPS SMB** (vedeți mai jos):
 
-- Advanced, objective 9: the user can enable *“High temp target raises sensitivity”* for **Temp-Targets** of 100 mg/dL (5.6 mmol/L) or higher in OpenAPS SMB, **AAPS** will be more sensitive.
+- Avansat, obiectivul 9: utilizatorul poate activa *„Ținta temporară ridicată crește sensibilitatea”* pentru **ținte temporare** de 100 mg/dL (5,6 mmol/L) sau mai mari în OpenAPS SMB, iar **AAPS** va fi mai sensibil.
 
 - Avansat, obiectivul 9: utilizatorul poate dezactiva *„Activați SMB cu ținte temporare ridicate”*, astfel încât, chiar dacă **AAPS** are COB > 0, „Activați SMB cu ținte temporare joase” sau „Activați SMB întotdeauna” sunt activate și OpenAPS SMB este activ, **AAPS** nu va administra SMB cât timp sunt active ținte temporare ridicate.
 
-Note: if you open the **Carbs dialog** while your blood glucose is less than 72 mg/dL or 4 mmol/L, **AAPS** pre-selects the **Start Hypo TT** toggle automatically.
+Notă: dacă deschideți **dialogul Carbohidrați** în timp ce glicemia este sub 72 mg/dL sau 4 mmol/L, **AAPS** preselectează automat comutatorul **Porniți ținta temporară pentru hipoglicemie**.
 
 (TempTargets-activity-temp-target)=
 
 ## Țintă temporară - Exercițiu fizic
 
-Before and during exercise, the user may require a higher target to prevent hypoglycemia during the activity.
+Înainte și în timpul exercițiului fizic, utilizatorul poate avea nevoie de o țintă mai ridicată pentru a preveni hipoglicemia în timpul activității.
 
-To simplify **Temp-Target Activity**, the user can configure a default **Temp-Target - Activity** to raise **BG** levels by reducing insulin usage in order to slow down **BG** fall and avoid hypoglycemia.
+Pentru a simplifica **Ținta temporară - Exercițiu fizic**, utilizatorul poate configura o **Țintă temporară - Exercițiu fizic** implicită, care crește nivelurile **glicemiei** prin reducerea insulinei administrate, pentru a încetini scăderea **glicemiei** și a evita hipoglicemia.
 
-New users to **AAPS** may need to experiment and personalize their **Temp-Target Activity** default settings in order to optimize this feature to work best for them. Everyone is different when it comes to attaining stable BG control during exercise. See also the [sports section in FAQ](#FAQ-sports).
+Utilizatorii noi **AAPS** pot avea nevoie să experimenteze și să personalizeze setările implicite ale **Țintei temporare - Exercițiu fizic**, pentru a optimiza această funcție în funcție de nevoile lor. Fiecare persoană este diferită când vine vorba de obținerea unui control stabil al glicemiei în timpul exercițiului fizic. Consultați și [secțiunea despre sport din FAQ](#FAQ-sports).
 
-Some users also prefer to activate a **Profile switch** (being a Profile decrease < 100% to reduce insulin delivery by **AAPS**) before and while **Temp-Target Activity** is on. You can start both in one step: tap the profile name on the main screen, tap the round **▶** button, set a **Percentage** below 100 % and a **Duration**, then switch on **Temporary target / Activity**. Vedeți [Schimbarea procentajului profilului](#ProfileSwitch-change-percentage).
+Unii utilizatori preferă să activeze și o **schimbare de profil** (adică un profil sub 100 % pentru a reduce insulina administrată de **AAPS**) înainte și în timpul **Țintei temporare - Exercițiu fizic**. Puteți porni ambele într-un singur pas: apăsați numele profilului de pe ecranul principal, apăsați butonul rotund **▶**, stabiliți un **Procentaj** sub 100 % și o **Durată**, apoi activați **Țintă temporară / Exercițiu fizic**. Vedeți [Schimbarea procentajului profilului](#ProfileSwitch-change-percentage).
 
-Advanced, objective 9: users can enable *'High temp target raises sensitivity'* for **Temp-Targets** of 100 mg/dL (5.6 mmol/L) or higher in OpenAPS **SMB**. O țintă de 99 mg/dL (5,5 mmol/L) este o țintă normală, nici ridicată, nici scăzută. Atunci **AAPS** este mai sensibil.
+Avansat, obiectivul 9: utilizatorii pot activa *„Ținta temporară ridicată crește sensibilitatea”* pentru **ținte temporare** de 100 mg/dL (5,6 mmol/L) sau mai mari în OpenAPS **SMB**. O țintă de 99 mg/dL (5,5 mmol/L) este o țintă normală, nici ridicată, nici scăzută. Atunci **AAPS** este mai sensibil.
 
-Additionally, if *'Enable SMB with high temp target'* is deactivated, **AAPS** will not deliver **SMBs**, even with COB > 0, *'Enable SMB with low temp target'* or *'Enable SMB always'* enabled and OpenAPS **SMB** active.
+În plus, dacă *„Activați SMB cu ținte temporare ridicate”* este dezactivat, **AAPS** nu va administra **SMB**-uri, chiar dacă COB > 0, *„Activați SMB cu ținte temporare joase”* sau *„Activați SMB întotdeauna”* sunt activate și OpenAPS **SMB** este activ.
 
 (TempTargets-eating-soon-temp-target)=
 
 ## Țintă temporară - Mănânc în curând
 
-**Temp-Target Eating soon** can help accomplish a gentle drive down of **BG** and ensure there is ample **IOB** before eating.
+**Ținta temporară - Mănânc în curând** poate ajuta la o scădere ușoară a **glicemiei** și asigură suficient **IOB** înainte de masă.
 
 Acesta poate fi un instrument important pentru utilizatorii care nu fac prebolus; totuși, eficiența **Țintei temporare - Mănânc în curând** depinde de mai mulți factori, printre care: setările utilizatorului, dacă urmează o dietă săracă în carbohidrați și dacă folosesc o insulină cu acțiune rapidă (de exemplu Fiasp sau Lyumjev) pentru a nu mai avea nevoie de prebolus. De regulă, până când capătă experiență cu **AAPS**, utilizatorii ar trebui să se aștepte să facă un prebolus când folosesc **Ținta temporară - Mănânc în curând**, mai ales dacă mănâncă o dietă bogată în carbohidrați.
 
-You can read more about the “Eating soon mode” in the article ['How to do “eating soon” mode'](https://diyps.org/2015/03/26/how-to-do-eating-soon-mode-diyps-lessons-learned/) or [here](https://diyps.org/tag/eating-soon-mode/).
+Puteți citi mai multe despre „modul Mănânc în curând” în articolul ['How to do “eating soon” mode'](https://diyps.org/2015/03/26/how-to-do-eating-soon-mode-diyps-lessons-learned/) (în engleză) sau [aici](https://diyps.org/tag/eating-soon-mode/).
 
-Advanced, [objective 9](#objectives-objective9): If you use OpenAPS SMB and have *'Low temp target lowers sensitivity'*, **AAPS** works a little bit more aggressively. For this option there is a requirement for **Temp-Target** to be 98 mg/dL (5.4 mmol/L) or lower.
+Avansat, [obiectivul 9](#objectives-objective9): dacă folosiți OpenAPS SMB și ați activat *„Ținta temporară scăzută scade sensibilitatea”*, **AAPS** funcționează puțin mai agresiv. Pentru această opțiune, **ținta temporară** trebuie să fie de 98 mg/dL (5,4 mmol/L) sau mai mică.
 
-## How do I turn off SMB during Temp-Targets?
+## Cum dezactivez SMB în timpul țintelor temporare?
 
-To action this open **Settings** → **OpenAPS SMB** and deactivate *'Enable SMB with high temp target'*.
+Pentru a face acest lucru, deschideți **Setări** → **OpenAPS SMB** și dezactivați *„Activați SMB cu ținte temporare ridicate”*.
 
 ![Preferința Activați SMB cu ținte temporare ridicate](../images/v4/TempTarget/TempTargetSMB.png)
 
-This will ensure **AAPS** will not give **SMBs**, even with COB > 0, *'Enable SMB with low temp target'* or *'Enable SMB always'* enabled and OpenAPS SMB active.
+Astfel, **AAPS** nu va administra **SMB**-uri, chiar dacă COB > 0, *„Activați SMB cu ținte temporare joase”* sau *„Activați SMB întotdeauna”* sunt activate și OpenAPS SMB este activ.

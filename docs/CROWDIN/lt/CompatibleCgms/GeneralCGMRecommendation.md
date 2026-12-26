@@ -18,7 +18,7 @@ Kad ir kokią NGJ sistemą naudojate, jei kalibruojate pagal kraujo mėginį, la
 Įvedę jutiklį, siųstuvą galite įspausti į jutiklio laikiklį. Įspėjimas! Pirmiausia įspauskite kvadratinę pusę, tada paspauskite apvalią pusę.
 
 (general-cgm-troubleshooting)=
-## Troubleshooting
+## Trikčių šalinimas
 
 ### Ryšio problemos
 

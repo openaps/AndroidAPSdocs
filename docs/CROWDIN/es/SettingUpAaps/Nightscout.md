@@ -6,7 +6,7 @@
 
 Nightscout es el servidor de informes y de seguimiento de **AAPS**: **AAPS** sube tus datos a él, y tú o tus cuidadores pueden verlos en el sitio web de Nightscout o en apps de seguimiento. Contiene tus datos médicos, perfiles y tratamientos, así que vale la pena pensar en cómo proteger tu sitio web de Nightscout.
 
-En **AAPS** 4, el control remoto no pasa por el sitio web de Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). En su lugar, las órdenes remotas llegan desde un **AAPSClient** emparejado; consulta [Control máster ↔ cliente](#client-master-control).
+En **AAPS** 4, el control remoto no pasa por el sitio web de Nightscout. Los tratamientos u objetivos escritos directamente en Nightscout **no los aplica** **AAPS** (consulta [Qué toma el máster de Nightscout](#client-master-control-hardened-mode)). En su lugar, las órdenes remotas llegan desde un **AAPSClient** emparejado; consulta [Control máster ↔ cliente](#client-master-control).
 
 Ten muchísimo cuidado si usas Nightscout como fuente de datos de glucosa de AAPS.
 
@@ -20,12 +20,12 @@ El `API_SECRET` de Nightscout es la contraseña principal de tu sitio: no la com
 
 ### Ajustes de AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Desde **AAPS** 4.0.2 no hay ajustes para lo que **AAPS** envía a Nightscout o toma de él:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** sube todos sus datos a Nightscout, incluida la glucosa. Si Nightscout es tu fuente de glucosa, la glucosa no se sube otra vez.
+* De Nightscout, **AAPS** solo toma la glucosa (cuando Nightscout es tu fuente de glucosa), la lista de alimentos y los datos de una **Sincronización completa** (solo lo que escribió un máster de **AAPS**). Los cambios de perfil, tratamientos y objetivos temporales introducidos en Nightscout no se usan.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Consulta [Qué toma el máster de Nightscout](#client-master-control-hardened-mode) para ver los detalles.
 
 ### Configuraciones de seguridad adicionales
 
@@ -35,7 +35,7 @@ Mantén tu teléfono actualizado como se describe en [la seguridad es lo primero
 
 ## Configuración manual de Nightscout
 
-Se supone que ya tienes un sitio de Nightscout; si no, visita la página de [Nightscout](http://nightscout.github.io/nightscout/new_user/) para ver las instrucciones completas de instalación. Las instrucciones de abajo son ajustes que también tendrás que añadir a tu sitio de Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Se supone que ya tienes un sitio de Nightscout; si no, visita la página de [Nightscout](http://nightscout.github.io/nightscout/new_user/) para ver las instrucciones completas de instalación. Las instrucciones de abajo son ajustes que también tendrás que añadir a tu sitio de Nightscout. Tu sitio de Nightscout debe tener al menos la versión 15.0.9 (para **AAPS** 4.0.2 y posteriores), así que comprueba que usas la [última versión](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version); si no, recibirás un mensaje de error en tu app de AAPS.
 
 * [Edita tus variables](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

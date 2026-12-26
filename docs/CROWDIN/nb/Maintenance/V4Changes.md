@@ -25,7 +25,7 @@ Hvis du (eller **AAPSClient**-følgeren din) fortsatt synkroniserte med den gaml
 
 - Åpne **[Konfigurasjon](../SettingUpAaps/ConfigBuilder.md) → Kommunikasjon → NSClientV3**.
 - Skriv inn **Nightscout-URL-en** din og et **tilgangstoken** (NSClientV3 bruker et tilgangstoken, *ikke* den gamle API-nøkkelen — se [lage et token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Nightscout-siden din må støtte **API v3** (Nightscout 15 eller nyere). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
+- Nightscout-siden din må støtte **API v3** (Nightscout 15 eller nyere). Fra **AAPS** 4.0.2 må det være Nightscout **15.0.9** eller nyere, se [Mat deles gjennom Nightscout](#v4changes-food-sync).
 - Websockets er **påkrevd** for fjernstyring fra **AAPSClient**, på begge telefonene. Fra **AAPS** 4.0.2 finnes det ingen innstilling for dem, se [Hovedtelefonen laster bare opp til Nightscout](#v4changes-nightscout-upload-only).
 - Data som **NSClient (v1)** har skrevet til Nightscout, hentes ikke av **Full synkronisering**, se [Hovedtelefonen laster bare opp til Nightscout](#v4changes-nightscout-upload-only).
 ```
@@ -141,7 +141,7 @@ På hovedtelefonen slår du på **Tillat klientstyring** (den er av som standard
 (v4changes-nightscout-upload-only)=
 ## Hovedtelefonen laster bare opp til Nightscout
 
-*Fra **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
 Til og med **AAPS** 4.0.1 kunne du velge i NSClient-innstillingene hva **AAPS** laster opp til Nightscout, og hva den henter derfra. Mens klientstyring var på, var hovedtelefonen i *herdet modus* og tok ikke imot endringer fra Nightscout.
 
@@ -164,23 +164,23 @@ Hvis du pleide å legge inn behandlinger, midlertidige mål eller profilendringe
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Mat deles gjennom Nightscout
 
-*Fra **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Til og med **AAPS** 4.0.1 kom matlisten fra Nightscout bare med **Full synkronisering**, og en matendring gjort i **AAPS** ble ikke sendt til Nightscout.
 
-From **AAPS** 4.0.2:
+Fra **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Mat som legges til eller endres i Nightscout, kommer til **AAPS** uten **Full synkronisering**.
+- Hovedtelefonen laster opp sine egne matendringer til Nightscout. Den er den eneste telefonen som skriver mat til Nightscout.
+- En sammenkoblet **AAPSClient** med rollen **Omsorgsperson** eller høyere endrer mat gjennom hovedtelefonen, på samme måte som den endrer de andre oppføringene. Når klienten ikke er sammenkoblet, ikke når hovedtelefonen eller har en lavere rolle, kan matlisten bare leses.
+- Mat som slettes i Nightscout (ikke i **AAPS**), kan bli liggende på hovedtelefonen. Fjern mat i **AAPS**.
+- **AAPS** krever Nightscout **15.0.9** eller nyere. Med en eldre Nightscout kan en endring fra **AAPS** mislykkes for mat som ble laget i matredigeringen i Nightscout, og matredigeringen viser fortsatt mat som **AAPS** har fjernet. **AAPS** viser da varselet *"Nightscout … støttes ikke"*. Synkroniseringen fortsetter.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Oppdater Nightscout-nettstedet ditt til versjon 15.0.9 eller nyere før du oppdaterer **AAPS**, se [oppdatere nettstedet ditt](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

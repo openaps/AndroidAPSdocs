@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Per a professionals sanitaris: introducció i guia d'AAPS
 
 ```{note}
 Aquesta pàgina és una introducció general per a professionals sanitaris. Es va revisar per última vegada el juny del 2026. AAPS es desenvolupa contínuament; per tenir la informació més exacta i actual, consulteu sempre la [documentació principal d'AAPS](../index.md).
@@ -22,7 +22,7 @@ Per començar a fer servir AAPS, cal seguir aquests passos:
 
 Sense un sistema de llaç tancat, una persona amb diabetis recull les dades de la bomba i del CGM, decideix què ha de fer i actua.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+Amb l'administració automàtica d'insulina, el sistema fa el mateix: recull dades de la bomba, del CGM i del que introdueix l'usuari, fa servir aquesta informació per fer els càlculs i decidir quanta insulina de més o de menys cal (per sobre o per sota de la taxa basal de base), i fa servir taxes basals temporals per fer els ajustos necessaris per mantenir la glucèmia dins del rang objectiu o portar-la-hi amb el temps.
 
 Si el dispositiu que executa AAPS s'espatlla o queda fora de l'abast de la bomba, quan acaba l'última basal temporal, la bomba torna a funcionar com una bomba estàndard amb les taxes basals preprogramades.
 
@@ -37,7 +37,7 @@ El dispositiu Android ha de:
 
 Quan el dispositiu ha recollit aquestes dades, l'algoritme s'executa i pren decisions segons la configuració (ISF, ràtio de carbohidrats, DIA, objectiu, etc.). Si cal, després envia ordres a la bomba per modificar la taxa de lliurament d'insulina.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+També recull la informació sobre bolus, consum de carbohidrats i ajustos d'objectius temporals de la bomba i del que introdueix l'usuari (a AAPS, o en un telèfon seguidor emparellat) per fer-la servir en el càlcul de les taxes de lliurament d'insulina.
 
 ## Com sap què ha de fer?
 

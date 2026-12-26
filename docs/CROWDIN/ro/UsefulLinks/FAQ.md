@@ -1,6 +1,6 @@
 # FAQ pentru cei care folosesc bucla
 
-How to add questions to the FAQ: Follow these [instructions](../SupportingAaps/HowToEditTheDocs.md)
+Cum să adăugați întrebări la FAQ: urmați aceste [instrucțiuni](../SupportingAaps/HowToEditTheDocs.md)
 
 ## General
 
@@ -18,7 +18,7 @@ De aceea fișierele apk nu sunt disponibile.
 
 ### Cum se pornește?
 
-Start with [Preparing to start with AAPS](../Getting-Started/PreparingForAaps.md): it walks you through everything below in more detail.
+Începeți cu [Pregătirea pentru începerea cu AAPS](../Getting-Started/PreparingForAaps.md): vă ghidează pas cu pas prin tot ce urmează, mai în detaliu.
 
 În primul rând, trebuie să **aveți componentele fizice compatibile pentru buclă**:
 
@@ -34,11 +34,11 @@ Start with [Preparing to start with AAPS](../Getting-Started/PreparingForAaps.md
 
 #### Protecția prin parolă
 
-If you don't want your settings to be easily changed, you can protect them with a password, a PIN or your phone's biometric authentication (fingerprint, face). Deschideți **Setări** > **Protecție** > **Protecție setări** și alegeți tipul de protecție. You can also protect the whole app or only boluses in the same place. See [Settings protection](#Preferences-settings-protection) for details.
+Dacă nu doriți ca setările dumneavoastră să fie schimbate cu ușurință, le puteți proteja cu o parolă, un cod PIN sau cu autentificarea biometrică a telefonului (amprentă, față). Deschideți **Setări** > **Protecție** > **Protecție setări** și alegeți tipul de protecție. În același loc puteți proteja și întreaga aplicație sau doar bolusurile. Pentru detalii, vedeți [Protecție setări](#Preferences-settings-protection).
 
 #### Ceasuri inteligente cu Android Wear
 
-If you use the AAPS watch app to bolus or change settings, every request has to be confirmed on the watch: after you send it, the watch shows a summary with a **CONFIRM** button. Vedeți [Operarea AAPS prin intermediul ceasului inteligent Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
+Dacă folosiți aplicația AAPS de pe ceas pentru a face un bolus sau a schimba setări, fiecare cerere trebuie confirmată pe ceas: după ce o trimiteți, ceasul afișează un rezumat cu un buton **CONFIRMAȚI**. Vedeți [Operarea AAPS prin intermediul ceasului inteligent Wear OS](../RemoteFeatures/RemoteControlWearOS.md).
 
 (FAQ-disconnect-pump)=
 
@@ -46,7 +46,7 @@ If you use the AAPS watch app to bolus or change settings, every request has to 
 
 Dacă vă scoateți pompa pentru duș, băi, înot, sporturi sau alte activități, trebuie să aduceți la cunoștință programului AAPS că nu s-a administrat insulină, pentru a menține IOB corect.
 
-The pump can be disconnected using the [loop icon](#AapsScreens-loop-status) on the AAPS main screen: press it and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, press the icon again and pick a new duration: you don't need to reconnect first. See [Disconnecting the pump for showering or activity](#pumps-cannulas-disconnecting) for how to avoid a lack of insulin during long disconnections.
+Pompa poate fi deconectată folosind [pictograma buclei](#AapsScreens-loop-status) de pe ecranul principal AAPS: apăsați-o și selectați **Deconectați pompa** cu durata de care aveți nevoie. Dacă activitatea durează mai mult decât ați planificat, apăsați din nou pictograma și alegeți o durată nouă: nu trebuie să reconectați mai întâi pompa. Vedeți [Deconectarea pompei pentru duș sau activitate](#pumps-cannulas-disconnecting) pentru a evita lipsa de insulină în timpul deconectărilor lungi.
 
 #### Recomandări care se bazează nu doar pe o singură citire CGM
 
@@ -70,19 +70,19 @@ Trebuie să aveți cu dumneavoastră același echipament de urgență ca oricare
 
 * Un pachet de baterii și cabluri pentru a încărca telefonul inteligent, ceasul și (dacă este necesar) cititorul Bluetooth sau dispozitivul de tip RileyLink
 * Baterii pentru pompă
-* Access to your backups, both on the phone and in the cloud (e.g. Google Drive, Dropbox), so that you can set up AAPS again on another phone (see [Creating and restoring back-ups](../Maintenance/ExportImportSettings.md)): 
-  * the current [apk](../SettingUpAaps/BuildingAaps.md) of AAPS and of any other apps you use (e.g. xDrip, Juggluco, BYODA).
-  * your keystore file (from building the apk) and its password,
+* Acces la copiile dumneavoastră de rezervă, atât pe telefon, cât și în cloud (de exemplu Google Drive, Dropbox), pentru a putea configura din nou AAPS pe un alt telefon (vedeți [Crearea și restaurarea copiilor de rezervă](../Maintenance/ExportImportSettings.md)): 
+  * [apk-ul](../SettingUpAaps/BuildingAaps.md) curent al AAPS și al oricăror alte aplicații pe care le folosiți (de exemplu xDrip, Juggluco, BYODA).
+  * fișierul dumneavoastră keystore (de la construirea apk-ului) și parola acestuia,
   * cele mai recente fișiere de export al setărilor din AAPS și din celelalte aplicații,
-  * parola principală **AAPS**: fără ea nu puteți importa fișierul de setări. If you forgot it, see [How to reset the master password?](#FAQ-reset-master-password)
+  * parola principală **AAPS**: fără ea nu puteți importa fișierul de setări. Dacă ați uitat-o, consultați [Cum resetez parola principală?](#FAQ-reset-master-password)
 
 (FAQ-organize-backups)=
 
-#### How to organize my backups?
+#### Cum îmi organizez copiile de rezervă?
 
-Export settings very regularly: after each pod or reservoir change, after modifying your profile, when you have validated an objective, if you change your pump… Even if nothing changes, export once a month. Păstrați câteva fișiere vechi de export.
+Exportați setările foarte regulat: după fiecare schimbare de pod sau de rezervor, după modificarea profilului, când ați validat un obiectiv, dacă schimbați pompa… Chiar dacă nu se schimbă nimic, exportați o dată pe lună. Păstrați câteva fișiere vechi de export.
 
-**AAPS** can do this for you: it can export your settings automatically (for example with an [Automation](#ExportImportSettings-Automating-Settings-Export) after each pod change) and save the export directly to a cloud folder (Google Drive). Vedeți [Crearea și restaurarea copiilor de rezervă](../Maintenance/ExportImportSettings.md).
+**AAPS** poate face acest lucru pentru dumneavoastră: poate exporta automat setările (de exemplu cu o [Automatizare](#ExportImportSettings-Automating-Settings-Export) după fiecare schimbare de pod) și poate salva exportul direct într-un dosar din cloud (Google Drive). Vedeți [Crearea și restaurarea copiilor de rezervă](../Maintenance/ExportImportSettings.md).
 
 ### Cum pot atașa în siguranță și în mod securizat dispozitivul CGM/FGM?
 
@@ -92,11 +92,11 @@ Puteți să-l lipiți cu o bandă. Există mai mulți plasturi de fixare pre-per
 
 ## Algoritm APS
 
-### Why does OpenAPS AMA show "dia: 3" even though I have a different DIA in my profile?
+### De ce arată OpenAPS AMA „dia: 3”, deși în profilul meu am un alt DIA?
 
-With **OpenAPS AMA** selected in **Configuration** > **APS**, **Open plugin** shows the data sent to the algorithm. In its **Profile** section, `dia` is always 3.0 or less:
+Cu **OpenAPS AMA** selectat în **Configurație** > **APS**, **Deschideți modulul** afișează datele trimise către algoritm. În secțiunea sa **Profil**, `dia` este întotdeauna 3,0 sau mai puțin:
 
-![OpenAPS AMA plugin screen with dia 3.0 in the profile data](../images/screens/openaps_ama_plugin.png)
+![Ecranul modulului OpenAPS AMA cu dia 3,0 în datele profilului](../images/screens/openaps_ama_plugin.png)
 
 În AMA, DIA nu înseamnă de fapt "durata de acțiune a insulinei". Este un parametru care era anterior conectat la DIA. Acum, înseamnă "în care timp ar trebui să se termine corecția". Nu are nicio legătură cu calcularea IOB. În OpenAPS SMB, acest parametru nu mai este necesar.
 
@@ -110,38 +110,38 @@ With **OpenAPS AMA** selected in **Configuration** > **APS**, **Open plugin** sh
 
 Starea NSClient arată de ce nu se trimit date:
 
-* **Blocked by connectivity options**: the connection settings do not allow the current connection. For example, you are on cellular data but only Wi-Fi is allowed, or you are not on one of the allowed Wi-Fi networks (SSIDs).
-* **Blocked by charging options**: the connection settings only allow syncing while the phone is charging (or only on battery), and this is not the case right now.
+* **Blocat de opțiunile de conectivitate**: setările de conexiune nu permit conexiunea curentă. De exemplu, folosiți datele mobile, dar este permis doar Wi-Fi, sau nu sunteți conectat la una dintre rețelele Wi-Fi permise (SSID-uri).
+* **Blocat de opțiunile de încărcare**: setările de conexiune permit sincronizarea doar în timpul încărcării telefonului (sau doar pe baterie), iar în acest moment nu este cazul.
 * **Fără conexiune**: telefonul nu are conexiune la internet.
 
-Check the [NSClient connection settings](#Preferences-nsclient): **Use cellular data**, **Use roaming**, **Use WiFi**, **WiFi SSID**, **Sync on battery** and **Sync while charging**.
+Verificați [setările de conexiune NSClient](#Preferences-nsclient): **Utilizați datele mobile**, **Utilizați roaming**, **Utilizați WiFi**, **SSID WiFi**, **Sincronizați la baterie** și **Sincronizați în timpul încărcării**.
 
 ### Setări CGM
 
 (FAQ-advanced-filtering)=
 
-#### Why does AAPS say 'SMB always and after carbs disabled because active BG source doesn't support advanced filtering'?
+#### De ce spune AAPS „SMB întotdeauna și după carbohidrați sunt dezactivate, deoarece sursa activă de glicemie nu acceptă filtrarea avansată”?
 
-**Enable SMB always** and **Enable SMB after carbs** can only be used with a [trusted BG data source](#GettingStarted-TrustedBGSource): a sensor and CGM app that can tell **AAPS** which sensor the readings come from. Cu orice altă sursă de glicemie, **AAPS** dezactivează aceste două opțiuni și afișează acest mesaj. Verificați lista surselor de încredere și, dacă senzorul dumneavoastră este în listă, asigurați-vă că folosiți una dintre aplicațiile CGM indicate pentru el. Vedeți și [Netezirea datelor de glicemie](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+**Activați SMB întotdeauna** și **Activați SMB după carbohidrați** pot fi folosite doar cu o [sursă de date de glicemie de încredere](#GettingStarted-TrustedBGSource): un senzor și o aplicație CGM care pot spune **AAPS** de la ce senzor provin citirile. Cu orice altă sursă de glicemie, **AAPS** dezactivează aceste două opțiuni și afișează acest mesaj. Verificați lista surselor de încredere și, dacă senzorul dumneavoastră este în listă, asigurați-vă că folosiți una dintre aplicațiile CGM indicate pentru el. Vedeți și [Netezirea datelor de glicemie](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ### Pompă
 
 #### Baterii
 
-Looping can reduce the pump battery faster than normal use because the system interacts through Bluetooth far more than a manual user does. Se recomandă să schimbați bateriile la 25%, deoarece comunicația devine problematică sub această valoare. Puteți seta alarme de avertizare pentru bateria pompei folosind variabila PUMP_WARN_BATT_P în site-ul dumneavoastră Nightscout. Sfaturi pentru îmbunătățirea vieții bateriilor:
+Funcționarea în buclă poate consuma bateria pompei mai repede decât utilizarea normală, deoarece sistemul comunică prin Bluetooth mult mai mult decât un utilizator care folosește pompa manual. Se recomandă să schimbați bateriile la 25%, deoarece comunicația devine problematică sub această valoare. Puteți seta alarme de avertizare pentru bateria pompei folosind variabila PUMP_WARN_BATT_P în site-ul dumneavoastră Nightscout. Sfaturi pentru îmbunătățirea vieții bateriilor:
 
 * reduceți perioada de timp cât ecranul pompei stă aprins (din setările pompei)
 * reduceți perioada de timp cât iluminarea ecranului pompei este pornită (din setările pompei)
 * selectați notificarea să fie prin intermediul unui sunet mai degrabă decât prin vibrație (în setările pompei)
 * apăsați butoanele pompei doar pentru revenirea pistonului, folosiți AAPS pentru a verifica istoricul, nivelul bateriilor și volumul rezervorului.
-* Aplicația AAPS poate fi adesea închisă pentru a economisi energie sau pentru a elibera memoria RAM pe unele telefoane. Când AAPS este reinițializat la fiecare pornire, se stabilește o conexiune Bluetooth cu pompa și apoi sunt recitite rata bazală curentă și istoricul de bolusuri. Acest lucru consumă baterie. To see if this is happening, enable **Log app start event** in the NSClient **Advanced settings**: Nightscout will receive an event at every restart of AAPS, which makes it easy to track the issue. To reduce this happening, turn off battery optimization for AAPS so that the phone stops closing it down: see [battery savings](#FAQ-battery-savings) below.
+* Aplicația AAPS poate fi adesea închisă pentru a economisi energie sau pentru a elibera memoria RAM pe unele telefoane. Când AAPS este reinițializat la fiecare pornire, se stabilește o conexiune Bluetooth cu pompa și apoi sunt recitite rata bazală curentă și istoricul de bolusuri. Acest lucru consumă baterie. Pentru a vedea dacă se întâmplă acest lucru, activați **Înregistrați evenimentul de pornire al aplicației** în **Setări avansate** NSClient: Nightscout va primi un eveniment la fiecare repornire a AAPS, ceea ce face ușoară urmărirea problemei. Pentru a reduce această problemă, dezactivați optimizarea bateriei pentru AAPS, astfel încât telefonul să nu îl mai închidă: vedeți [economisirea bateriei](#FAQ-battery-savings) mai jos.
 * curățați bornele bateriei cu tampon cu alcool, pentru a vă asigura că nu a rămas ceară/unsoare.
-* for [Dana R/RS pumps](../CompatiblePumps/DanaRS-Insulin-Pump.md) the startup procedure draws a high current across the battery to purposefully break the passivation film (prevents loss of energy while in storage) but it doesn't always work to break it 100%. Fie scoateți și reintroduceți bateria de 2-3 ori până când se afișează 100% pe ecran, fie utilizați cheia bateriei pentru o scurtcircuitare rapidă înainte de a fi introdusă, prin aplicarea sa la ambele borne pentru o fracțiune de secundă.
+* la [pompele Dana R/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md), procedura de pornire trage un curent mare din baterie pentru a sparge intenționat pelicula de pasivizare (care previne pierderea de energie în timpul depozitării), dar nu reușește întotdeauna să o spargă 100%. Fie scoateți și reintroduceți bateria de 2-3 ori până când se afișează 100% pe ecran, fie utilizați cheia bateriei pentru o scurtcircuitare rapidă înainte de a fi introdusă, prin aplicarea sa la ambele borne pentru o fracțiune de secundă.
 * vedeți de asemenea mai multe sfaturi pentru [tipuri speciale de baterie](#Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)
 
 #### Schimbarea rezervoarelor și a canulelor
 
-The reservoir must be changed directly on the pump, then the change is recorded in **AAPS**. Urmați [ghidul pas cu pas pentru schimbarea rezervorului și a canulei pompei](#pumps-cannulas-changing-reservoir-and-cannula).
+Rezervorul trebuie schimbat direct pe pompă, apoi schimbarea este înregistrată în **AAPS**. Urmați [ghidul pas cu pas pentru schimbarea rezervorului și a canulei pompei](#pumps-cannulas-changing-reservoir-and-cannula).
 
 ### Fundal
 
@@ -149,7 +149,7 @@ Puteți găsi imaginea de fundal AAPS pentru telefonul dumneavoastră pe [pagina
 
 ### Utilizare zilnică
 
-Many of the situations below can be prepared once as a [scene](#scenes): a preset that switches profile, temp target and other settings with one tap. **AAPS** oferă șabloane gata făcute, de exemplu *Activitate fizică*, *Somn*, *Alcool* sau *Baie sau duș*.
+Multe dintre situațiile de mai jos pot fi pregătite o singură dată ca un [scenariu](#scenes): o presetare care schimbă profilul, ținta temporară și alte setări cu o singură apăsare. **AAPS** oferă șabloane gata făcute, de exemplu *Activitate fizică*, *Somn*, *Alcool* sau *Baie sau duș*.
 
 #### Igienă
 
@@ -161,7 +161,7 @@ Puteți îndepărta pompa în timp ce faceți duș sau baie. Pentru această per
 
 #### Serviciu
 
-În funcție de tipul locului de muncă, veți putea alege să folosiți diferiți factori de tratament în zilele lucrătoare. Ca persoană care folosește o buclă, ar trebui să luați în considerare o [schimbare de profil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) pentru ziua tipică de muncă. De exemplu, puteți trece la un profil mai mare de 100% dacă aveți o activitate mai puțin solicitantă (spre exemplu statul la un birou), sau mai puțin de 100% dacă sunteți activ și în picioare toată ziua. You could also consider a high or low temporary target or a [time shift of your profile](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) when working much earlier or later than regular, or if you work different shifts. You can also create a second profile (e.g. 'home' and 'workday') and do a daily profile switch to the profile you actually need, or save your workday settings as a [scene](#scenes).
+În funcție de tipul locului de muncă, veți putea alege să folosiți diferiți factori de tratament în zilele lucrătoare. Ca persoană care folosește o buclă, ar trebui să luați în considerare o [schimbare de profil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) pentru ziua tipică de muncă. De exemplu, puteți trece la un profil mai mare de 100% dacă aveți o activitate mai puțin solicitantă (spre exemplu statul la un birou), sau mai puțin de 100% dacă sunteți activ și în picioare toată ziua. Puteți lua în considerare și o țintă temporară mare sau mică ori o [deplasare în timp a profilului](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile), atunci când lucrați mult mai devreme sau mai târziu decât de obicei sau dacă lucrați în ture diferite. Puteți crea și un al doilea profil (de exemplu „acasă” și „zi lucrătoare”) și puteți face zilnic o schimbare de profil la profilul de care aveți nevoie sau puteți salva setările pentru ziua lucrătoare ca [scenariu](#scenes).
 
 ### Activități de agrement
 
@@ -175,13 +175,13 @@ Deci, ați avea mai mulți carbohidrați la bord, dar în același timp bucla ar
 
 Când folosiți bucla ar trebui să încercați acești pași:
 
-* Make a [profile switch](#ProfileSwitch-change-percentage) below 100%: tap the profile name on the main screen, tap the round **▶** button, then set **Percentage** and **Duration**.
-* Setați o [țintă temporară de activitate](#TempTargets-activity-temp-target) peste ținta standard. With a percentage below 100 % and a duration, the same **Activate** screen offers a **Temporary target / Activity** switch that starts both at once.
+* Faceți o [schimbare de profil](#ProfileSwitch-change-percentage) sub 100%: apăsați numele profilului pe ecranul principal, apăsați butonul rotund **▶**, apoi setați **Procentaj** și **Durată**.
+* Setați o [țintă temporară de activitate](#TempTargets-activity-temp-target) peste ținta standard. Cu un procentaj sub 100 % și cu o durată, același ecran **Activați** oferă un comutator **Țintă temporară / Exercițiu fizic** care le pornește pe ambele deodată.
 * Dacă utilizați SMB, asigurați-vă că ["Activați SMB cu ținte temporare ridicate"](#Open-APS-features-enable-smb-with-high-temp-targets) și ["Activați SMB întotdeauna"](#Open-APS-features-enable-smb-always) sunt dezactivate.
 
 Pre- și post-procesarea acestor setări sunt importante. Faceți schimbările la timp, înainte de sport si luați în considerare efectul de umplere cu glucoză a mușchilor.
 
-The *Exercise* and *Post-exercise Night* [scene](#scenes) templates bundle these settings, so you can start them with one tap. If you do sports regularly at the same time (i.e. sports class in your gym) you can consider using [automation](../DailyLifeWithAaps/Automations.md) to start the profile switch and TT, or the scene. Automatizarea bazată pe locație ar putea fi de asemenea o idee, dar face preprocesarea mai dificilă.
+Șabloanele de [scenariu](#scenes) *Activitate fizică* și *Noapte după efort fizic* grupează aceste setări, astfel încât să le puteți porni cu o singură apăsare. Dacă faceți sport regulat la aceeași oră (de exemplu la un curs de sport într-o sală), puteți lua în considerare folosirea unei [automatizări](../DailyLifeWithAaps/Automations.md) pentru a porni schimbarea de profil și ținta temporară sau scenariul. Automatizarea bazată pe locație ar putea fi de asemenea o idee, dar face preprocesarea mai dificilă.
 
 Procentul de schimbare a profilului, valoarea pentru ținta temporară a activității tale și momentul cel mai bun pentru modificări sunt setări individuale. Începeți pe partea sigură dacă sunteți în căutarea valorii corecte pentru dumneavoastră (începeți cu un procent mai mic și cu o țintă temporară mai mare).
 
@@ -195,17 +195,17 @@ Consumul de alcool este riscant în modul de buclă închisă deoarece algoritmu
 
 * Dezactivarea modului de buclă închisă și tratarea manuală a diabetului sau
 * stabilirea unor ținte temporare ridicate și dezactivarea UAM pentru a evita ca bucla să crească IOB din cauza unei mese neanunțate sau
-* do a [profile switch](#ProfileSwitch-change-percentage) to noticeably less than 100% 
+* faceți o [schimbare de profil](#ProfileSwitch-change-percentage) la un procentaj vizibil sub 100% 
 
-The *Alcohol* [scene](#scenes) template is a starting point you can adapt to your own method.
+Șablonul de [scenariu](#scenes) *Alcool* este un punct de plecare pe care îl puteți adapta propriei metode.
 
 Atunci când consumați alcool, trebuie să fiți întotdeauna atent la CGM pentru a evita manual o hipoglicemie prin consumul de carbohidrați.
 
 #### Dormitul
 
-##### How can I loop during the night without mobile and Wi-Fi radiation?
+##### Cum pot folosi bucla pe timpul nopții, fără radiații mobile și Wi-Fi?
 
-Mulți utilizatori activează modul avion pe timp de noapte. If you want the loop to support you when you are sleeping, proceed as follows (this will only work if your CGM app runs on the same phone as AAPS, such as xDrip, Juggluco or BYODA; it will NOT work if you get the BG-readings via Nightscout):
+Mulți utilizatori activează modul avion pe timp de noapte. Dacă doriți ca bucla să vă ajute în timpul somnului, procedați astfel (acest lucru funcționează doar dacă aplicația dumneavoastră CGM rulează pe același telefon cu AAPS, de exemplu xDrip, Juggluco sau BYODA; NU funcționează dacă primiți valorile glicemiei prin Nightscout):
 
 1. Activați modul avion în telefon.
 2. Așteptați până când modul avion este activ.
@@ -213,17 +213,17 @@ Mulți utilizatori activează modul avion pe timp de noapte. If you want the loo
 
 Acum nu mai primiți apeluri și nici nu sunteți conectat la internet. Dar bucla încă rulează.
 
-Some people have discovered problems with local broadcast (AAPS not receiving BG values from xDrip) when phone is in airplane mode. În xDrip, mergeți la Settings > Inter-app settings > Identify receiver și introduceți `info.nightscout.androidaps`.
+Unele persoane au descoperit probleme cu transmisia locală (AAPS nu primește valorile de glicemie de la xDrip) când telefonul este în modul avion. În xDrip, mergeți la Settings > Inter-app settings > Identify receiver și introduceți `info.nightscout.androidaps`.
 
 ![Setări xDrip: Basic Inter-app Settings, Identify receiver (identificarea receptorului)](../images/xDrip_InterApp_NS.png)
 
-If you want different settings at night (for example a higher target), the *Sleep* [scene](#scenes) template is a good starting point.
+Dacă doriți setări diferite pe timpul nopții (de exemplu o țintă mai mare), șablonul de [scenariu](#scenes) *Somn* este un bun punct de plecare.
 
 #### Călătorii
 
 ##### Cum să facem față schimbărilor de fus orar?
 
-Cu Dana R și Dana R Korean nu trebuie să faceți nimic. For other pumps see [time zone traveling](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) page for more details.
+Cu Dana R și Dana R Korean nu trebuie să faceți nimic. Pentru alte pompe, consultați pagina [Schimbarea fusului orar și ora de vară](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) pentru mai multe detalii.
 
 ### Subiecte medicale
 
@@ -241,7 +241,7 @@ Puteți afișa rapoartele Nightscout (https://YOUR-NS-SITE.com/report) sau să v
 
 ### Problema mea nu este enumerată aici.
 
-See [where to get help](../GettingHelp/WhereCanIGetHelp.md). If you found the solution yourself, **remind us to add it to this list!**
+Vedeți [Unde pot primi ajutor?](../GettingHelp/WhereCanIGetHelp.md). Dacă ați găsit singur soluția, **amintiți-ne să o adăugăm la această listă!**
 
 ### Construire și instalare
 
@@ -249,16 +249,16 @@ See [where to get help](../GettingHelp/WhereCanIGetHelp.md). If you found the so
 
 #### Am probleme, erori în construirea aplicației.
 
-Please check the troubleshooting page for the way you build **AAPS** (see [Building AAPS](../SettingUpAaps/BuildingAaps.md)):
+Vă rugăm să consultați pagina de depanare pentru metoda prin care construiți **AAPS** (vedeți [Construire AAPS](../SettingUpAaps/BuildingAaps.md)):
 
-* building with a browser: [Browser build: troubleshooting](#aaps-ci-troubleshooting),
-* building with Android Studio: [Troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+* construire cu un browser: [Construirea în browser: depanare](#aaps-ci-troubleshooting),
+* construire cu Android Studio: [Depanare Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
 
 (FAQ-build-error-file-name-too-long)=
 
 #### Eroare de construcție: numele fișierului este prea lung
 
-Această eroare poate apărea la construirea cu Android Studio: construirea se oprește cu o eroare care spune că numele fișierului este prea lung. Possible solutions: Move your sources to a directory closer to the root directory of your drive (e.g. "C:\src\AndroidAPS").
+Această eroare poate apărea la construirea cu Android Studio: construirea se oprește cu o eroare care spune că numele fișierului este prea lung. Soluții posibile: Mutați sursele într-un director mai aproape de directorul rădăcină al unității dumneavoastră (de exemplu "C:\src\AndroidAPS").
 
 Din Android Studio: Asigurați-vă că "Gradle" a terminat de sincronizat și indexat după deschiderea proiectului și extragerea din GitHub. Executați o comandă Construiți->Curățați proiectul înainte de a face Reconstruiți proiectul. Executați File->Invalidate Caches și reporniți Android Studio.
 
@@ -266,14 +266,14 @@ Din Android Studio: Asigurați-vă că "Gradle" a terminat de sincronizat și in
 
 #### Alertă: Se folosește versiunea dev. Bucla închisă este dezactivată
 
-**AAPS** shows this message when you run a development (dev) version without engineering mode: in a dev version, closed loop only works in engineering mode.
+**AAPS** afișează acest mesaj când rulați o versiune de dezvoltare (dev) fără modul de inginerie: într-o versiune dev, bucla închisă funcționează doar în modul de inginerie.
 
-The dev version is meant for testing, not for actual looping: read [Development branch](../AdvancedOptions/DevBranch.md) before going further.
+Versiunea dev este destinată testării, nu utilizării reale în buclă: citiți [Ramura de dezvoltare](../AdvancedOptions/DevBranch.md) înainte de a merge mai departe.
 
-To turn on engineering mode:
+Pentru a activa modul de inginerie:
 
-1. Place a file named `engineering_mode` in the `extra` subfolder of your AAPS directory (the folder you chose in the setup wizard, usually `AAPS/extra`). Orice fișier este potrivit atâta timp cât este corect denumit.
-2. Restart **AAPS** so that it finds the file.
+1. Puneți un fișier numit `engineering_mode` în subdosarul `extra` al dosarului dumneavoastră AAPS (dosarul ales în asistentul de configurare, de obicei `AAPS/extra`). Orice fișier este potrivit atâta timp cât este corect denumit.
+2. Reporniți **AAPS** pentru ca acesta să găsească fișierul.
 
 Sugestie: Faceți o copie a unui fișier de jurnal existent și redenumiți-l în "engineering_mode" (notă: fără extensia de fișier!).
 
@@ -281,28 +281,28 @@ Sugestie: Faceți o copie a unui fișier de jurnal existent și redenumiți-l î
 
 #### Sunt blocat la un obiectiv și am nevoie de ajutor.
 
-First read [Completing the Objectives](../SettingUpAaps/CompletingTheObjectives.md). If you are still stuck, screen capture the question and answers and post them on the Discord AAPS channel. Nu uitați să spuneți care sunt opțiunile pe care le alegeți (sau nu) și de ce. Veți primi sugestii și ajutor, dar va trebui să găsiți răspunsurile.
+Citiți mai întâi [Obiective](../SettingUpAaps/CompletingTheObjectives.md). Dacă tot nu reușiți, faceți o captură de ecran a întrebării și a răspunsurilor și postați-o pe canalul AAPS de pe Discord. Nu uitați să spuneți care sunt opțiunile pe care le alegeți (sau nu) și de ce. Veți primi sugestii și ajutor, dar va trebui să găsiți răspunsurile.
 
 ### Setări, parole și copii de rezervă
 
 (FAQ-reset-master-password)=
 
-#### How to reset the master password?
+#### Cum resetez parola principală?
 
-If you forgot your master password, you can reset it to your pump's serial number:
+Dacă ați uitat parola principală, o puteți reseta la numărul de serie al pompei dumneavoastră:
 
-1. Create an empty file named `PasswordReset` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`).
+1. Creați un fișier gol numit `PasswordReset` (fără extensie de fișier) în subdosarul `extra` al dosarului dumneavoastră AAPS (de obicei `AAPS/extra`).
 2. Reporniți **AAPS**. Pompa trebuie să fie conectată: **AAPS** afișează „Se așteaptă pompa…” și trebuie să citească numărul de serie al pompei în 30 de secunde.
   
-  To restart, quit **AAPS** with **menu** (☰) > **Exit**, then open it again. **AAPS** only looks for the file when it starts from scratch. Closing the screen or swiping the app away is not enough, because **AAPS** keeps running in the background. If "Waiting for pump…" does not appear, use **Force stop** in the Android **App info** of **AAPS**, or restart your phone. Installing your current **AAPS** apk again over the installed app also works: it keeps your settings.
+  Pentru a reporni, închideți **AAPS** din **meniu** (☰) > **Ieșiți**, apoi deschideți-l din nou. **AAPS** caută fișierul doar când pornește de la zero. Nu este suficient să închideți ecranul sau să glisați aplicația, deoarece **AAPS** continuă să ruleze în fundal. Dacă nu apare „Se așteaptă pompa…”, folosiți **Oprire forțată** din **Informații despre aplicație** pentru **AAPS** în Android sau reporniți telefonul. Funcționează și reinstalarea apk-ului **AAPS** pe care îl folosiți acum peste aplicația instalată: setările dumneavoastră se păstrează.
 
-3. **AAPS** shows "Password set!": your master password is now your **pump serial number**. Fișierul `PasswordReset` este șters automat.
+3. **AAPS** afișează „Parola a fost setată!”: parola dumneavoastră principală este acum **numărul de serie al pompei**. Fișierul `PasswordReset` este șters automat.
 
 4. Deschideți **Setări** > **Protecție** > **Parola principală** și setați o parolă nouă.
 
-If the pump is not reached in time, nothing changes: check the pump connection and try again.
+Dacă pompa nu este găsită la timp, nu se schimbă nimic: verificați conexiunea cu pompa și încercați din nou.
 
-Aceasta resetează doar parola principală. A settings, application or bolus password or PIN is not reset, but you can always use the master password instead of them.
+Aceasta resetează doar parola principală. O parolă sau un PIN pentru setări, aplicație sau bolus nu este resetat, dar puteți oricând folosi parola principală în locul lor.
 
     {admonition} Fișiere de setări vechi
     :class: warning
@@ -312,7 +312,7 @@ Aceasta resetează doar parola principală. A settings, application or bolus pas
 
 #### Unde pot găsi fișierele de setări?
 
-Settings files are stored in the `preferences` subfolder of the AAPS directory you chose in the [setup wizard](#SetupWizard-StoragePermission) (for example `/internal storage/AAPS/preferences`). If you set up a cloud folder (Google Drive), your exports can also be saved there. Vedeți [Crearea și restaurarea copiilor de rezervă](../Maintenance/ExportImportSettings.md).
+Fișierele de setări sunt stocate în subdosarul `preferences` al dosarului AAPS ales în [asistentul de configurare](#SetupWizard-StoragePermission) (de exemplu `/internal storage/AAPS/preferences`). Dacă ați configurat un dosar în cloud (Google Drive), exporturile dumneavoastră pot fi salvate și acolo. Vedeți [Crearea și restaurarea copiilor de rezervă](../Maintenance/ExportImportSettings.md).
 
 AVERTISMENT: Asigurați-vă că nu vă pierdeți parola, deoarece fără ea nu veți putea importa un fișier de setări criptat!
 
@@ -320,9 +320,9 @@ AVERTISMENT: Asigurați-vă că nu vă pierdeți parola, deoarece fără ea nu v
 
 #### Cum import setările din versiuni mai vechi ale AAPS în AAPS v3 sau v4?
 
-You can only import settings (in AAPS v3 or v4) that were exported using AAPS v2.8x or later. If you were using a version of AAPS older than v2.8x or you need to use setting exports older than v2.8x, then you need to install AAPS v2.8 first. Import the older settings of v2.x in v2.8. After checking that all is OK, you can export settings from v2.8. Install the current AAPS version and import v2.8 settings in it.
+Puteți importa (în AAPS v3 sau v4) doar setări care au fost exportate cu AAPS v2.8x sau o versiune mai nouă. Dacă ați folosit o versiune AAPS mai veche decât v2.8x sau trebuie să folosiți exporturi de setări mai vechi decât v2.8x, trebuie să instalați mai întâi AAPS v2.8. Importați setările mai vechi din v2.x în v2.8. După ce verificați că totul este în regulă, puteți exporta setările din v2.8. Instalați versiunea curentă AAPS și importați în ea setările din v2.8.
 
-If you use the same key to build the old and the new version, you won't even have to import settings. Puteți instala versiunea nouă peste cea veche.
+Dacă folosiți aceeași cheie pentru a construi versiunea veche și pe cea nouă, nu va fi nevoie nici măcar să importați setările. Puteți instala versiunea nouă peste cea veche.
 
 Au fost adăugate câteva obiective noi. Va trebui să le validați.
 
@@ -330,38 +330,38 @@ Au fost adăugate câteva obiective noi. Va trebui să le validați.
 
 #### Unde pot șterge tratamentele?
 
-Deschideți **meniul** (☰) și selectați **Istoricul tratamentelor**. Long press an entry to select it, tap more entries if needed, then tap the **trash can** icon and confirm. Vedeți [Istoricul tratamentelor](#aaps-screens-treatments).
+Deschideți **meniul** (☰) și selectați **Istoricul tratamentelor**. Apăsați lung o intrare pentru a o selecta, apăsați alte intrări dacă este nevoie, apoi apăsați pictograma **coș de gunoi** și confirmați. Vedeți [Istoricul tratamentelor](#aaps-screens-treatments).
 
-### Phone and connection problems
+### Probleme cu telefonul și cu conexiunea
 
 (FAQ-aaps-stops)=
 
 #### AAPS se oprește zilnic cam la aceeași oră.
 
-* Google Play Protect poate opri **AAPS** în fiecare dimineață pe unele telefoane. If this happens, go to the Google Play options and disable **Google Play Protect**.
+* Google Play Protect poate opri **AAPS** în fiecare dimineață pe unele telefoane. Dacă se întâmplă acest lucru, mergeți la opțiunile Google Play și dezactivați **Google Play Protect**.
 * Verificați de aplicațiile de "curățare" (spre exemplu CCleaner șamd) și dezinstalați-le.
-* Turn off all battery optimizations for **AAPS** (see [battery savings](#FAQ-battery-savings) below).
+* Dezactivați toate optimizările bateriei pentru **AAPS** (vedeți [economisirea bateriei](#FAQ-battery-savings) mai jos).
 
 (FAQ-battery-savings)=
 
 #### Cum să configurați economisirea bateriei?
 
-Your phone may suspend **AAPS** and related apps (CGM app, Bluetooth) when you are not using it. **AAPS** then cannot do its work, and Bluetooth connections to the sensor and pump (or RileyLink) may be shut down, causing "pump unreachable" alerts and communication errors.
+Telefonul dumneavoastră poate suspenda **AAPS** și aplicațiile asociate (aplicația CGM, Bluetooth) atunci când nu îl folosiți. **AAPS** nu își mai poate face atunci treaba, iar conexiunile Bluetooth cu senzorul și cu pompa (sau cu RileyLink) pot fi oprite, ceea ce provoacă alerte „pompă indisponibilă” și erori de comunicare.
 
-Turn off battery optimization for **AAPS**, your CGM app (e.g. xDrip) and the Bluetooth system app. The way to do this depends on the phone's brand, model and Android version:
+Dezactivați optimizarea bateriei pentru **AAPS**, pentru aplicația dumneavoastră CGM (de exemplu xDrip) și pentru aplicația de sistem Bluetooth. Modul de a face acest lucru depinde de marca, modelul și versiunea Android a telefonului:
 
 * vedeți [Optimizarea bateriei](#generaltroubleshooting-android-related-issues) pentru telefoanele Pixel, Samsung și Huawei,
-* in **AAPS**, open the **menu** (☰) > **About** and tap **Don't kill my app?**, or visit [Don't kill my app](https://dontkillmyapp.com/) for other brands.
+* în **AAPS**, deschideți **meniul** (☰) > **Despre** și apăsați **Nu-mi opriți aplicația?** sau vizitați [Don't kill my app](https://dontkillmyapp.com/) pentru alte mărci.
 
-If you are not sure that battery savings cause your problem, you can temporarily turn off all battery savings on the phone: your battery will drain faster, but you will quickly see if the problem goes away.
+Dacă nu sunteți sigur că problema dumneavoastră este cauzată de economisirea bateriei, puteți dezactiva temporar toate funcțiile de economisire a bateriei de pe telefon: bateria se va consuma mai repede, dar veți vedea rapid dacă problema dispare.
 
 (FAQ-pump-unreachable-alerts)=
 
 #### Alerte „Pompă indisponibilă” de mai multe ori pe zi sau noaptea.
 
-Your phone may be suspending **AAPS** or even Bluetooth, causing it to lose the connection to the pump or RileyLink (see [battery savings](#FAQ-battery-savings) above).
+Telefonul dumneavoastră poate suspenda **AAPS** sau chiar Bluetooth, ceea ce face să se piardă conexiunea cu pompa sau cu RileyLink (vedeți [economisirea bateriei](#FAQ-battery-savings) mai sus).
 
-You can also change when the alert is raised: press the **Settings** (gear) icon on the top right of the main screen, then select **Local alerts** > **Pump unreachable threshold** (30 to 300 minutes). Check your pump's page: some recommend a value, e.g. 120 minutes for [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md).
+Puteți schimba și momentul în care apare alerta: apăsați pictograma **Setări** (roată dințată) din dreapta sus a ecranului principal, apoi selectați **Alerte locale** > **Prag pompă inaccesibilă** (între 30 și 300 de minute). Verificați pagina pompei dumneavoastră: unele recomandă o valoare, de exemplu 120 de minute pentru [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md).
 
 (FAQ-link-unresponsive)=
 
@@ -371,15 +371,15 @@ Cu unele telefoane, apar deconectări Bluetooth de la dispozitivele de legătur�
 
 Unele au și dispozitive de legătură care nu răspund (AAPS arată că sunt conectate, dar dispozitivele de legătură nu pot ajunge la pompă sau nu o pot comanda).
 
-First try the **Reset RileyLink** button on the pump screen (see your pump's page: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). If this does not help, the easiest way to get all these parts working together is:
+Încercați mai întâi butonul **Resetați RileyLink** de pe ecranul pompei (vedeți pagina pompei dumneavoastră: [Medtronic](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump), [Omnipod Eros](#OmnipodEros-reset-rileylink-config-notes)). Dacă acest lucru nu ajută, cel mai simplu mod de a face ca toate aceste componente să funcționeze din nou împreună este:
 
 1. Opriți dispozitivul de legătură (Link).
-2. Quit **AAPS** (**menu** (☰) > **Exit**).
-3. Long press the **AAPS** icon, open the Android **App info**, tap **Force stop**, then **Storage** > **Clear cache** (do NOT clear storage/data!).
-4. Rarely some phones may need a reboot here. Puteți încerca fără repornire.
+2. Închideți **AAPS** (**meniul** (☰) > **Ieșire**).
+3. Apăsați lung pictograma **AAPS**, deschideți **Informații despre aplicație** din Android, apăsați **Oprire forțată**, apoi **Stocare** > **Ștergeți memoria cache** (NU ștergeți stocarea/datele!).
+4. Rareori, unele telefoane pot necesita o repornire în acest moment. Puteți încerca fără repornire.
 5. Porniți dispozitivul de legătură (Link).
 6. Porniți **AAPS**.
-7. On the pump screen, tap **Pair RileyLink** and select your Link again.
+7. Pe ecranul pompei, apăsați **Asociați RileyLink** și selectați din nou dispozitivul dumneavoastră Link.
 
 ### Control de la distanță
 
@@ -397,31 +397,31 @@ First try the **Reset RileyLink** button on the pump screen (see your pump's pag
 
 #### Tratamentele pe care le introduc pe site-ul Nightscout nu sunt aplicate
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Enter them on a paired **AAPSClient** instead.
+**AAPS** preia modificări numai de la clienții asociați, nu de pe site-ul Nightscout sau din alte aplicații (vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode)). Introduceți-le în schimb pe un **AAPSClient** asociat.
 
-### Alerts and warnings
+### Alerte și avertismente
 
 #### Am o insignă roșie de avertizare (triunghi roșu) / AAPS nu activează bucla închisă / Bucla rămâne în LGS / Am avut un triunghi galben
 
-The red warning badge on the BG source shortcut is a security feature in AAPS. See [BG warning sign](#aaps-screens-bg-warning-sign) for the full explanation.
+Insigna roșie de avertizare de pe comanda rapidă a sursei de glicemie este o funcție de siguranță din AAPS. Vedeți [Semnul de avertizare glicemie](#aaps-screens-bg-warning-sign) pentru explicația completă.
 
-A red warning badge on the BG source shortcut in the bottom bar (the red triangle of older versions) means that you have duplicate BGs and AAPS can't calculate precisely the deltas. A closed loop is switched to **Low Glucose Suspend** mode: it still reduces or suspends your basal to protect you against lows, but it gives no correction insulin. You need to delete one BG of each duplicated value in order to clear the warning. Tap the shortcut to open your [BG source screen](#aaps-screens-bg-source): the duplicate is highlighted in red. Long press one line you want to delete, check one of each lines that are doubled and tap the trash icon. You may need to reset the AAPS databases if there are too many double BGs. In this case, you'll also lose stats, IOB, COB, selected profile.
+O insignă roșie de avertizare pe comanda rapidă a sursei de glicemie din bara de jos (triunghiul roșu din versiunile mai vechi) înseamnă că aveți valori de glicemie duplicate și AAPS nu poate calcula precis variațiile. O buclă închisă este trecută în modul **Suspendare la glicemie scăzută**: reduce sau suspendă în continuare bazala pentru a vă proteja de hipoglicemii, dar nu administrează insulină de corecție. Trebuie să ștergeți câte o valoare de glicemie din fiecare pereche duplicată pentru a elimina avertismentul. Apăsați comanda rapidă pentru a deschide [ecranul Sursă glicemie](#aaps-screens-bg-source): duplicatul este evidențiat cu roșu. Apăsați lung un rând pe care doriți să îl ștergeți, bifați câte unul din fiecare rând dublat și apăsați pictograma coș de gunoi. Poate fi necesar să resetați bazele de date AAPS dacă există prea multe valori de glicemie duplicate. În acest caz, veți pierde și statisticile, IOB, COB și profilul selectat.
 
-Once the warning is gone, AAPS does not go back to **Closed Loop** by itself. Apăsați pictograma buclei de pe ecranul principal și selectați din nou **Buclă închisă**.
+După ce avertismentul dispare, AAPS nu revine de la sine la **Buclă închisă**. Apăsați pictograma buclei de pe ecranul principal și selectați din nou **Buclă închisă**.
 
-Possible origin of the problem: xDrip and/or NS backfilling BGs.
+Posibila origine a problemei: xDrip și/sau Nightscout completează retroactiv valorile de glicemie.
 
-The yellow triangle of older versions meant unstable delay between each BG reading (BGs not received every 5 min regularly, or missing BGs), which often happens with Libre or after a G6 transmitter change. **AAPS** 4 nu îl mai afișează: recalculează valorile în fundal, iar bucla funcționează corect.
+Triunghiul galben din versiunile mai vechi însemna un interval instabil între citirile de glicemie (valori de glicemie care nu sunt primite regulat la fiecare 5 minute sau valori lipsă), ceea ce se întâmplă frecvent cu Libre sau după schimbarea unui transmițător G6. **AAPS** 4 nu îl mai afișează: recalculează valorile în fundal, iar bucla funcționează corect.
 
 ### Omnipod DASH
 
 (FAQ-move-dash-pod)=
 
-#### Can I move an active DASH Pod to another phone?
+#### Pot muta un Pod DASH activ pe alt telefon?
 
-The Pod state is included in the exported settings, so an active Pod can be moved to another phone by exporting the settings right before the move and importing them on the other phone. This is not officially supported and there is a risk of losing the Pod: if possible, try it when your Pod is about to expire.
+Starea Pod-ului este inclusă în setările exportate, deci un Pod activ poate fi mutat pe alt telefon exportând setările chiar înainte de mutare și importându-le pe celălalt telefon. Acest lucru nu este acceptat oficial și există riscul de a pierde Pod-ul: dacă este posibil, încercați atunci când Pod-ul dumneavoastră este aproape de expirare.
 
 Citiți mai întâi aceste secțiuni:
 
 * [Exportul și importul setărilor](#omnipod-dash-export-import) pe pagina Omnipod DASH și [Pompe fără tub](#ExportImportSettings-tubeless-pumps): pe telefonul nou, bifați **Înlocuiți și setările pompei** și folosiți un fișier exportat în timp ce purtați pompa (Pod) actuală,
-* [Discarding a pod](#omnipod-dash-discard-pod), to remove the Pod from the old phone afterwards. Keep the old phone in airplane mode until the Pod is discarded, so that the two phones never talk to the Pod at the same time.
+* [Eliminarea unui Pod](#omnipod-dash-discard-pod), pentru a elimina ulterior Pod-ul de pe telefonul vechi. Păstrați telefonul vechi în modul avion până când Pod-ul este eliminat, astfel încât cele două telefoane să nu comunice niciodată cu Pod-ul în același timp.

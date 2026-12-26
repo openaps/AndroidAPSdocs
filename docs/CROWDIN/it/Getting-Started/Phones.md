@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Telefoni compatibili
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@ Per motivi di sicurezza, ti consigliamo vivamente di tenere sempre aggiornata la
 
 ## Elenco dei telefoni testati
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Contribuisci compilando il [modulo Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) e aggiungendo la tua combinazione!
+Manteniamo un elenco delle [combinazioni di dispositivi testate](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), che puoi [consultare con un'interfaccia semplice](https://aaps-tested-hardware.ezebetes.com/). Contribuisci compilando il [modulo Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) e aggiungendo la tua combinazione!
 
 Questo elenco raccoglie le esperienze degli utenti con un telefono usato insieme a **AAPS**, a un determinato micro e a un determinato CGM. Ti aiuta a verificare se altri utenti hanno usato con successo il tuo telefono, micro o CGM.
 

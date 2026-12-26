@@ -121,7 +121,7 @@ Kiekvieną **[laikino tikslo](TempTargets.md)** ruošinį galima pridėti kaip m
 ![Dinaminės kategorijos – Greitasis vedlys ir Laikino tikslo ruošiniai (Scenarijai ir Automatizacija rodomi, kai jų turite)](../images/v4/QuickLaunch/quicklaunch_dynamic.png)
 
 (profile-shortcuts)=
-### Profile
+### Profilis
 
 Kiekvieną **[profilį](ProfileSwitch-ProfilePercentage.md)** galima pridėti kaip **spartųjį mygtuką**, kuris vienu bakstelėjimu atlieka **profilio keitimą**. Kitaip nei dauguma sparčiųjų mygtukų, profilio spartusis mygtukas turi savo **procentą** ir **trukmę**. Juos nustatote pridėję mygtuką, paspaudę **✏️**:
 

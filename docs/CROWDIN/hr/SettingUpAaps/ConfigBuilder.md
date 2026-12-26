@@ -14,12 +14,12 @@ U **AAPS-u** v4 dodirnite **izbornik** (☰) u **gornjem lijevom** kutu glavnog 
 
 ![Gornji lijevi izbornik sa stavkom Konfiguracija](../images/v4/Configuration/configuration_menu.png)
 
-Dodaci su grupirani po **kategorijama** – na primjer _Zaglađivanje_, _Kalibracija_, _Detekcija osjetljivosti_, _APS_, _Komunikacija_ i _Općenito_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Dodaci su grupirani po **kategorijama** – na primjer _Zaglađivanje_, _Kalibracija_, _Detekcija osjetljivosti_, _APS_, _Komunikacija_ i _Općenito_. Svaki redak prikazuje naziv kategorije, a ispod njega **omogućene** dodatke kao male čipove (npr. _APS → OpenAPS SMB_). Kada je omogućeno više od tri dodatka, čip **+N** pokazuje koliko ih još ima.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Dodirnite **čip dodatka** da izravno otvorite taj dodatak: njegov vlastiti zaslon ili njegove postavke ako nema zaslon.
+- Dodirnite **ostatak retka** da otvorite kategoriju, u kojoj uključujete ili isključujete dodatke.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Zaslon **Konfiguracija** otvara se bez lozinke za postavke. Ako su vaše postavke [zaštićene](#Preferences-settings-protection), lozinka se traži kada otvorite kategoriju, jer se ondje uključuju i isključuju dodaci.
 
 ![Zaslon Konfiguracija s popisom kategorija dodataka](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Ista se ikona pojavljuje i **unutar postavki**, pokraj pojedinih postavki koje s
 
 ![Postavke dodatka – ikona mobitela označava sinkronizirane postavke](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Stavke **bez** ikone postavljaju se **na svakom uređaju zasebno**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Stavke **bez** ikone postavljaju se **na svakom uređaju zasebno**. Najvažniji primjer je sama veza **NSClientV3 (Komunikacija)** — **Nightscout URL** i **pristupni token** postavljaju se na svakom telefonu zasebno, pa **nemaju** ikonu telefona.
 
 ---
 
@@ -50,7 +50,7 @@ Stavke **bez** ikone postavljaju se **na svakom uređaju zasebno**. The most imp
 
 Svaki zaslon dodatka otvara se na jedan od ovih načina (kartice i potvrdni okvir s okom iz **AAPS-a** v3 više ne postoje, pogledajte [Što se promijenilo u AAPS-u v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Konfiguracija** → dodirnite čip dodatka ispod njegove kategorije ili otvorite kategoriju i dodirnite **Otvori dodatak**,
 - izbornik **Upravljanje** u donjoj navigaciji, za zaslone koje najčešće koristite (Profil, Postavke inzulina, Pumpa, Automatizacija, Hrana...),
 - gumb [Brzog pokretanja](../DailyLifeWithAaps/QuickLaunch.md) koji sami dodate,
 - **traka za pretraživanje** na glavnom zaslonu.
@@ -227,7 +227,7 @@ Pomaknite se prema dolje da biste vidjeli ostale izvore:
 - Instara – aplikacija Instara
 - Slučajni GUK – stvara nasumične podatke GUK-a za testiranje. Može se omogućiti samo u inženjerskoj (razvojnoj) verziji s **Virtualnom pumpom**, pa se u normalnoj instalaciji **AAPS-a** ne može koristiti.
 
-## Smoothing
+## Zaglađivanje
 
 ![Konfiguracija > Zaglađivanje](../images/v4/Configuration/configuration_smoothing.png)
 

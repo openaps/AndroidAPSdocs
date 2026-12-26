@@ -147,7 +147,7 @@ GitHub 会给您发一封电子邮件，说明一个具有 *user:email* 权限�
 ```
 
 (omnipod5-activate-pod)=
-## Activate Pod
+## 激活Pod
 
 1. 打开 Omnipod 5 泵界面（**管理** > **胰岛素泵**），然后按 **激活Pod**。
 

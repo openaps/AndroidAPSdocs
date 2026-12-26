@@ -133,7 +133,7 @@ The minimum compatible Gradle version is 8.5.
 The maximum compatible Gradle JVM version is 19.
 ```
 
-Or:
+Veya:
 
 ```
 Cause: error: invalid source release: 21
@@ -260,7 +260,7 @@ Yukarıdaki ipuçlarının hiçbiri işe yaramadıysa, apk dosyasını sıfırda
 
 1. [Ayarları dışa aktarın](../Maintenance/ExportImportSettings.md) (telefonunuzda zaten yüklü olan AAPS sürümünde)
 
-2. Have your key password and key store password ready.
+2. Anahtar parolanızı ve anahtar deposu parolanızı hazır bulundurun.
 
     Veya yeni bir anahtar deposu kullanabilirsiniz.
 

@@ -31,12 +31,12 @@ tocdepth: 1
 - [Сборка через браузер](#browser-build): перестроена в многостраничный процесс, где сначала принимается решение (Fork → хранилище ключей Вариант 1/Вариант 2 с отдельной страницей для каждого устройства → Google Диск → Сборка → Устранение неполадок); удалены вложенные вкладки, а установка File Manager Plus стала заметным отдельным шагом @psonnera
 - [Введение](../Getting-Started/Introduction.md): термин *DIY* заменен на *OS-AID* (Open-Source Automated Insulin Delivery), добавлены Trio и Stelo, обновлена таблица совместимости помп и CGM @tmhastings
 
-## March 2026
+## Март 2026
 
 - [Добавлен вариант сборки из командной строки](../SettingUpAaps/CLIBuild.md) @je-l
 - *Сборка на компьютере* переименована в *Сборку в Android Studio*. Имена файлов в адресах (URL) сохранены.
 
-## January 2025
+## Январь 2025
 
 - Выпуск [3.4](#version3400) и сводное обновление документации (Мастер установки, версии для сборки на компьютере, Конфигуратор)
 - Обновлен список CGM. Удалены Dexcom G5, Tomato, Glimp.
@@ -44,32 +44,32 @@ tocdepth: 1
 - [Режим работы](#AapsScreens-running-mode)
 - [Autotune](../AdvancedOptions/Autotune.md)
 
-## December 2025
+## Декабрь 2025
 
 - [Настройка профиля](../GettingHelp/ProfileTuning.md) от @robrub
 
-## October 2025
+## Октябрь 2025
 
 - DiaKEM: новые установки не работают после обновления серверов @psonnera
 - Удалено пропатченное приложение Libre 2 (устарело): не работает с новыми сенсорами @psonnera
 - Переработана страница Omnipod DASH @XiTatiON
 
-## August 2025
+## Август 2025
 
 - Обновлены версии и требования к Android Studio
 - Добавлен выпуск [3.3.2.1](#version3321), удалены упоминания Android 16 (исправлено)
 - Добавлена [Сборка через браузер](#browser-build) @Angus
 
-## May 2025
+## Май 2025
 
 - Добавлена [страница обновления до 3.2.0.4](#update-aaps-3204) @psonnera
 
-## January 2025
+## Январь 2025
 
 - Мастер быстрых настроек: [функция долгого нажатия](#Preferences-quick-wizard) @emilise
 - Страница [Динамический ISF](../DailyLifeWithAaps/DynamicISF.md) переписана @emilise
 
-## December 2024
+## Декабрь 2024
 
 - Документация [версии 3.3](#version3300) @emilise
 
@@ -78,7 +78,7 @@ tocdepth: 1
 - Обновлена страница [Ваш профиль AAPS](../SettingUpAaps/YourAapsProfile.md) @emilise
 - Перестроено содержание раздела [Смарт-часы Wear OS](../WearOS/BuildingAapsWearOS.md) @psonnera
 
-## October 2024
+## Октябрь 2024
 
 - Обновлено несколько страниц:
   - [Сколько времени это займет](#preparing-how-long-will-it-take), [Обзор компонентов](../Getting-Started/ComponentOverview.md), [Прохождение целей](../SettingUpAaps/CompletingTheObjectives.md), [Ваш профиль AAPS](../SettingUpAaps/YourAapsProfile.md), [Конфигурация (Конфигуратор)](../SettingUpAaps/ConfigBuilder.md) & [Настройки](../SettingUpAaps/Preferences.md), [Экраны AAPS](../DailyLifeWithAaps/AapsScreens.md) @emilise

@@ -1,5 +1,5 @@
-(food)=
-# Mat (matdatabasen din)
+(food)= (food-your-food-database)=
+# Matdatabase
 
 **Mat**-databasen er din personlige liste over lagrede matvarer. Hver oppføring lagrer **karbohydratene** til en matvare (og eventuelt fett, protein, energi og en kategori), slik at du kan holde det du spiser ofte på ett sted og starte en bolus fra en lagret matvare med karbohydratene allerede fylt inn.
 
@@ -47,10 +47,7 @@ Feltene er:
 
 Trykk på **Lagre** for å lagre, eller **Avbryt** for å forkaste. Når du redigerer en eksisterende matvare, har redigeringsvinduet også en **Slett**-knapp.
 
-```{admonition} Deleting is undoable
-:class: note
-Når du sletter en matvare, vises meldingen **«Mat slettet»** med en **Angre**-handling, så en sletting ved et uhell er lett å gjøre om.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** ber deg bekrefte før en matvare slettes. Du kan ikke angre slettingen. (**AAPS** 4.0.1 og eldre sletter matvaren med en gang og viser en **Angre**-handling.)
 
 ---
 
@@ -67,16 +64,24 @@ Matvarens lagrede **karbohydrat**-tall sendes rett til kalkulatoren — **AAPS**
 
 ## Hvor matvarene kommer fra (Nightscout-synkronisering)
 
-Matdatabasen deles via **Nightscout**, men **bare én vei**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Nedlasting:** **AAPS** **leser** matvarer fra **matdatabasen** på Nightscout-siden din og holder den lokale listen synkronisert med den. Dette kjører som en del av NSClient-synkroniseringen, så en paret **klient/følger** ender også opp med de samme matvarene.
-- **Opplasting:** **AAPS** sender **ikke** matvarer **til** Nightscout — NSClient støtter ikke opplasting av matoppføringer. Matvarer du lager eller redigerer **i AAPS**, blir derfor værende **på den enheten** og sendes ikke videre til Nightscout eller til de andre enhetene dine.
+Matlisten deles gjennom **Nightscout** i **begge retninger**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Fra Nightscout:** mat som legges til eller endres i Nightscout, kommer til **AAPS** av seg selv. Du trenger ikke **Full synkronisering**.
+- **Til Nightscout:** hovedtelefonen laster opp maten du legger til, endrer eller sletter i **AAPS**. Den er den eneste telefonen som skriver mat til Nightscout.
+- **På en sammenkoblet AAPSClient:** en klient med rollen **Omsorgsperson** eller høyere endrer mat gjennom hovedtelefonen. Hvis klienten ikke er sammenkoblet, ikke når hovedtelefonen eller har en lavere rolle, kan matlisten bare leses, og skjermen viser årsaken. Du kan fortsatt søke i listen og bruke kalkulator-knappen.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Siden mat er **bare nedlasting**, er måten å dele én matliste på mellom telefonen din, følgeren/[klienten](../RemoteFeatures/ClientMasterControl.md) din og resten av oppsettet ditt å vedlikeholde den i **Nightscout** (den innebygde matredigeringen der). **AAPS** henter ned disse oppføringene. En matvare som bare er lagt til i **AAPS**, er lokal på den enheten — og blir værende: en nedlasting matcher Nightscout-oppføringer på Nightscout-ID-en deres, så den legger til og oppdaterer dem, men overskriver eller fjerner aldri en matvare du har laget lokalt (en matvare fjernes bare når Nightscout-kopien slettes i Nightscout).
+Mat som du sletter i Nightscout, kan bli liggende på hovedtelefonen. Slett den i **AAPS**, så fjernes den også fra Nightscout.
+```
 
-Merk at matdatabasen heller **ikke** er en del av den signerte styringskanalen mellom hovedenhet ↔ klient — den reiser kun som Nightscout-data.
+Dette krever Nightscout **15.0.9** eller nyere, se [Mat deles gjennom Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+Matlisten kommer fra Nightscout bare med **Full synkronisering**. Mat som du legger til eller endrer i **AAPS**, blir værende på den telefonen. Hvis du vil dele én liste mellom telefonene dine, må du redigere den i mateditoren i Nightscout.
 ```
 
 ---
@@ -93,7 +98,7 @@ Matdatabasen er en **telefon**-funksjon — det finnes ingen matliste, flis elle
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

@@ -5,7 +5,7 @@ Aceste instrucțiuni sunt pentru configurarea pompei Omnipod Eros (**NU Omnipod 
 ```{admonition} Omnipod Eros is being phased out
 :class: note
 
-The [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-system) (the original Omnipod, comprising both the Personal Diabetes Manager (PDM) and the Pod) is being discontinued, and the end date varies by country. De exemplu, în Canada nu va mai fi disponibil după 30 iunie 2026. If you rely on the Eros pump, plan ahead for a transition to a supported pump.
+[Sistemul Omnipod](https://www.omnipod.com/current-podders/resources/omnipod-system) (Omnipod original, format din Personal Diabetes Manager (PDM) și din pompă) este retras de pe piață, iar data încheierii diferă de la o țară la alta. De exemplu, în Canada nu va mai fi disponibil după 30 iunie 2026. Dacă folosiți pompa Eros, planificați din timp trecerea la o pompă acceptată.
 ```
 
 **Această aplicație face parte dintr-o soluție DIY (do-it-yourself/ o aplicație pe care o construiți singur) și nu este un produs finit; și necesită ca dumneavoastră să citiți, să învățați și să înțelegeți sistemul, de la construcție pana la modul de utilizare. You alone are responsible for what you do with it.**
@@ -31,7 +31,7 @@ The [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-s
 
 > Componenta care va opera AAPS și va trimite comenzi de control către dispozitivul de comunicare cu pompa.
 > 
-> > - Supported [Android phone](#Phones-list-of-tested-phones) with **AAPS** and related components set up.
+> > - Un [telefon Android](#Phones-list-of-tested-phones) acceptat, pe care sunt configurate **AAPS** și componentele aferente.
 
 - ![Omnipod_Pod](../images/omnipod/Omnipod_Pod.png)  **Dispozitiv de administrare insulină**
 
@@ -39,9 +39,9 @@ The [Omnipod System](https://www.omnipod.com/current-podders/resources/omnipod-s
 > 
 > > - O nouă pompă Omnipod (generația Eros - **NU DASH**)
 
-These instructions assume that you are starting a new pod session. If this is not the case, please be patient and start this process at your next pod change.
+Aceste instrucțiuni presupun că începeți o sesiune nouă cu o pompă nouă. Dacă nu este cazul, aveți răbdare și începeți acest proces la următoarea schimbare a pompei.
 
-In this page, **RileyLink** means any of the pod communication devices listed above.
+În această pagină, **RileyLink** înseamnă oricare dintre dispozitivele de comunicare cu pompa enumerate mai sus.
 
 ## Înainte să începeți
 
@@ -49,7 +49,7 @@ In this page, **RileyLink** means any of the pod communication devices listed ab
 
 **Telecomanda dumneavoastră Omnipod nu va mai funcționa după ce driverul AAPS pentru Omnipod activează pompa**. Anterior, ați folosit telecomanda Omnipod pentru a trimite comenzi la pompa Omnipod Eros. O pompă Omnipod Eros permite unui singur dispozitiv să comunice cu ea. Dispozitivul care activează cu succes pompa este singurul dispozitiv care are permisiunea de a comunica cu ea de atunci încolo. Aceasta înseamnă că odată ce activați o pompă Omnipod Eros cu RileyLink prin intermediul driverului AAPS pentru Omnipod, **nu veți mai putea folosi telecomanda cu pompa**. Driverul AAPS Omnipod cu RileyLink este acum telecomanda dumneavoastră în vigoare. *Aceasta NU înseamnă că trebuie să aruncați PDM-ul; este recomandat să îl păstrați ca rezervă și pentru urgențele în care AAPS nu funcționează corect.*
 
-**Only one RileyLink at a time can communicate with a pod.** **AAPS** remembers one paired RileyLink. If you pair a different one, it replaces the previous one.
+**Doar un singur RileyLink poate comunica la un moment dat cu o pompă.** **AAPS** reține un singur RileyLink asociat. Dacă asociați altul, acesta îl înlocuiește pe cel anterior.
 
 **Pompa dumneavoastră nu se va închide atunci când dispozitivul RileyLink nu este în preajmă.** Când RileyLink este în afara razei de acțiune sau semnalul este blocat de la comunicarea cu pompa activă, pompa dumneavoastră va continua să administreze insulină bazală. La activarea unei pompe, profilul bazal definit în AAPS va fi programat în noua pompă. În cazul în care pierdeți contactul cu pompa, aceasta va reveni la acest profil bazal. Nu veți putea emite noi comenzi până când dispozitivul RileyLink nu va reveni în aria de acoperire și nu va putea restabili conexiunea.
 
@@ -61,21 +61,21 @@ Puteți activa driverul Omnipod în AAPS în **două feluri**:
 
 ### Opțiunea 1: Asistentul de configurare
 
-After installing a new version of AAPS, the **Setup Wizard** starts automatically. Dacă ați exportat deja setările dintr-o instalare anterioară, le puteți importa în asistent. Pentru instalările noi, continuați mai jos.
+După instalarea unei versiuni noi de AAPS, **Asistentul de configurare** pornește automat. Dacă ați exportat deja setările dintr-o instalare anterioară, le puteți importa în asistent. Pentru instalările noi, continuați mai jos.
 
-Go through the [Setup Wizard](../SettingUpAaps/SetupWizard.md) until you reach the **Pump** step, then select **Omnipod Eros** (the description reads "Pump integration for Omnipod Eros").
+Parcurgeți [Asistentul de configurare AAPS](../SettingUpAaps/SetupWizard.md) până ajungeți la pasul **Pompă**, apoi selectați **Omnipod Eros** (descrierea este „Pump integration for Omnipod Eros”).
 
 ![Pasul Pompă din asistentul de configurare, cu Omnipod Eros](../images/setup-wizard/Wizard-Pump-Omnipod.png)
 
-Asistentul de configurare nu asociază RileyLink. After finishing the wizard, open the Omnipod pump screen and pair it as described in the [RileyLink Setup section](#OmnipodEros-rileylink-setup).
+Asistentul de configurare nu asociază RileyLink. După ce terminați asistentul, deschideți ecranul pompei Omnipod și asociați RileyLink așa cum este descris în [secțiunea Configurare RileyLink](#OmnipodEros-rileylink-setup).
 
 **SAU**
 
-### Option 2: The Configuration screen
+### Opțiunea 2: ecranul Configurație
 
-Open the top-left **menu** (☰) > **Configuration** > **Pump** and select the **radio button** of **Omnipod Eros**.
+Deschideți **meniul** din stânga sus (☰) > **Configurație** > **Pompă** și selectați **butonul radio** de la **Omnipod Eros**.
 
-Once it is selected, the **Omnipod Eros** card shows two buttons, **Settings** and **Open plugin**:
+După selectare, cardul **Omnipod Eros** afișează două butoane, **Setări** și **Deschideți modulul**:
 
 ![Modulul Omnipod Eros selectat în Configurație > Pompă](../images/v4/Pumps/omnipod_enabled.png)
 
@@ -83,7 +83,7 @@ Once it is selected, the **Omnipod Eros** card shows two buttons, **Settings** a
 
 ![Setările driverului Omnipod](../images/v4/Pumps/omnipod_settings.png)
 
-**Deschideți modulul** deschide ecranul pompei Omnipod. Îl puteți deschide oricând și din ecranul principal, cu **Gestionați** > **Pompă**. This page calls it the **Omnipod pump screen**. Before a RileyLink is paired and a pod is activated, it looks like this:
+**Deschideți modulul** deschide ecranul pompei Omnipod. Îl puteți deschide oricând și din ecranul principal, cu **Gestionați** > **Pompă**. Această pagină îl numește **ecranul pompei Omnipod**. Înainte ca un RileyLink să fie asociat și o pompă să fie activată, arată astfel:
 
 ![Ecranul pompei Omnipod înainte de asociere](../images/v4/Pumps/omnipod_pump_screen.png)
 
@@ -93,7 +93,7 @@ Pentru a verifica dacă ați activat driverul Omnipod, deschideți **Gestionați
 
 ## Configurare Omnipod
 
-All pod and RileyLink functions are buttons on the [Omnipod pump screen](#OmnipodEros-omnipod-pod-tab) (**Manage** > **Pump**). Some buttons only appear in certain situations, for example when a pod is active.
+Toate funcțiile pompei și ale RileyLink sunt butoane pe [ecranul pompei Omnipod](#OmnipodEros-omnipod-pod-tab) (**Gestionați** > **Pompă**). Unele butoane apar doar în anumite situații, de exemplu atunci când o pompă este activă.
 
 > ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png) Reîmprospătați conectivitatea și starea pompei
 > 
@@ -101,7 +101,7 @@ All pod and RileyLink functions are buttons on the [Omnipod pump screen](#Omnipo
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 there is no **POD MGMT** button or Pod Management menu: **Refresh** and all pod management actions are buttons on the Omnipod pump screen.
+Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 nu există butonul **POD MGMT** și nici meniul Administrare pompă: **Reîmprospătare** și toate acțiunile de administrare a pompei sunt butoane pe ecranul pompei Omnipod.
 ```
 
 (OmnipodEros-rileylink-setup)=
@@ -110,21 +110,21 @@ The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 there 
 
 Dacă ați asociat deja RileyLink, continuați cu [secțiunea Activarea unei pompe](#OmnipodEros-activating-a-pod) de mai jos.
 
-*Note: A good visual indicator that the RileyLink is not connected is that the treatment buttons (QuickLaunch toolbar) on the main screen will be missing. Aceasta va apărea, de asemenea, aproximativ în primele 30 de secunde după începerea AAPS, deoarece se conectează activ la RileyLink.*
+*Notă: Un indicator vizual bun că RileyLink nu este conectat este faptul că butoanele de tratament (bara de instrumente QuickLaunch) de pe ecranul principal lipsesc. Aceasta va apărea, de asemenea, aproximativ în primele 30 de secunde după începerea AAPS, deoarece se conectează activ la RileyLink.*
 
 1. Asigurați-vă că RileyLink este complet încărcat și pornit.
 
-2. Place the RileyLink [close to your phone](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) (~30 cm away or less).
+2. Așezați RileyLink [aproape de telefon](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) (la cel mult ~30 cm).
 
 3. Deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**) și apăsați **Asociați RileyLink**.
 
-4. Ecranul **Asociați RileyLink** începe imediat să caute dispozitive Bluetooth. Tap your RileyLink in the list of found devices.
+4. Ecranul **Asociați RileyLink** începe imediat să caute dispozitive Bluetooth. Apăsați RileyLink-ul dumneavoastră în lista dispozitivelor găsite.
 
    ![Ecranul Asociați RileyLink în timpul căutării dispozitivelor](../images/omnipod/eros_pair_rileylink_scanning.png)
 
-5. When **RileyLink paired successfully** is shown with the name and address of your device, press **OK**.
+5. Când este afișat **RileyLink asociat cu succes**, împreună cu numele și adresa dispozitivului dumneavoastră, apăsați **OK**.
 
-6. Back on the Omnipod pump screen, check that **RileyLink Status** changes to **Connected**. **Stare pompă** ar trebui să afișeze **Nicio pompă activă**. Dacă RileyLink nu se conectează, apăsați **Resetați RileyLink** sau reporniți **AAPS**.
+6. Înapoi pe ecranul pompei Omnipod, verificați dacă **Stare RileyLink** devine **Conectat**. **Stare pompă** ar trebui să afișeze **Nicio pompă activă**. Dacă RileyLink nu se conectează, apăsați **Resetați RileyLink** sau reporniți **AAPS**.
 
 ![RileyLink_Setup_1](../images/omnipod/RileyLink_Setup_1.png) ![RileyLink_Setup_2](../images/omnipod/RileyLink_Setup_2.png)
 
@@ -136,61 +136,61 @@ Dacă ați asociat deja RileyLink, continuați cu [secțiunea Activarea unei pom
 
 ```{admonition} Older screenshot
 :class: note
-The six screenshots above (after step 6) are from an earlier **AAPS** version. In **AAPS** 4 you pair the RileyLink with the **Pair RileyLink** button on the Omnipod pump screen instead of **RileyLink Configuration** in the Omnipod settings, and scanning starts automatically.
+Cele șase capturi de ecran de mai sus (după pasul 6) provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 asociați RileyLink cu butonul **Asociați RileyLink** de pe ecranul pompei Omnipod, în loc de **Configurare RileyLink** din setările Omnipod, iar căutarea pornește automat.
 ```
 
 ```{note}
-To switch to another RileyLink (for example a backup device), press **Pair RileyLink** again and select the new device. It replaces the one paired before. You do not need to remove the old device first.
+Pentru a trece la alt RileyLink (de exemplu un dispozitiv de rezervă), apăsați din nou **Asociați RileyLink** și selectați dispozitivul nou. Acesta îl înlocuiește pe cel asociat anterior. Nu trebuie să eliminați mai întâi dispozitivul vechi.
 ```
 
 (OmnipodEros-activating-a-pod)=
 
 ### Activarea unei pompe
 
-Înainte de a putea activa o pompă, asigurați-vă că RileyLink este asociat și că **Stare RileyLink** afișează **Conectat**. The **Activate Pod** button stays disabled until the RileyLink is ready.
+Înainte de a putea activa o pompă, asigurați-vă că RileyLink este asociat și că **Stare RileyLink** afișează **Conectat**. Butonul **Activați pompa** rămâne dezactivat până când RileyLink este gata.
 
-*REAMINTIRE: Comunicarea cu pompa se realizează pe o rază limitată în timpul activării și al asocierii, din motive de siguranță și securitate. Înainte de asociere semnalul radio al pompei este mai slab, însă după ce acesta va fi asociat, acesta va opera la putere totală de semnal. During these procedures, make sure that your pod is* [within close proximity](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) *(~30 cm away or less) but not on top of or right next to the RileyLink.*
+*REAMINTIRE: Comunicarea cu pompa se realizează pe o rază limitată în timpul activării și al asocierii, din motive de siguranță și securitate. Înainte de asociere semnalul radio al pompei este mai slab, însă după ce acesta va fi asociat, acesta va opera la putere totală de semnal. În timpul acestor proceduri, asigurați-vă că pompa se află* [în imediata apropiere](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) *(la cel mult ~30 cm), dar nu deasupra RileyLink și nu chiar lângă el.*
 
 01. Deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**) și apăsați **Activați pompa**.
 
-    Dacă nu ați activat niciodată un profil, apare mai întâi pasul **Profil necesar**. Select the profile to apply on activation.
+    Dacă nu ați activat niciodată un profil, apare mai întâi pasul **Profil necesar**. Selectați profilul care se aplică la activare.
 
     > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
     > 
     > ```{admonition} Older screenshot
     >     :class: note
-    >     The screenshots above are from an earlier **AAPS** version. În **AAPS** 4, **Activați pompa** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+    >     Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Activați pompa** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
     > ```
 
-02. Este afișat ecranul **Umplere pompă**. Fill a new pod with enough insulin for 3 days and listen for two beeps. They mean that the minimum amount of 80 units has been filled. Empty the fill syringe completely, even after hearing the two beeps. Când calculați cantitatea totală de insulină de care aveți nevoie pentru 3 zile, vă rugăm să luați în considerare faptul că amorsarea pompei va utiliza 12 până la 15 unități. Nu scoateți încă capacul acului pompei.
+02. Este afișat ecranul **Umplere pompă**. Umpleți o pompă nouă cu suficientă insulină pentru 3 zile și așteptați două semnale sonore. Acestea înseamnă că a fost umplută cantitatea minimă de 80 de unități. Goliți complet seringa de umplere, chiar și după ce auziți cele două semnale sonore. Când calculați cantitatea totală de insulină de care aveți nevoie pentru 3 zile, vă rugăm să luați în considerare faptul că amorsarea pompei va utiliza 12 până la 15 unități. Nu scoateți încă capacul acului pompei.
 
     > ![Activate_Pod_3](../images/omnipod/Activate_Pod_3.png)
     > 
-    > Ensure the new pod and RileyLink are within close proximity of each other (~30cm or less) and press **Next**.
+    > Asigurați-vă că pompa nouă și RileyLink se află în imediata apropiere una de cealaltă (la cel mult ~30 cm) și apăsați **Următor**.
 
-03. **Select Insulin** (only shown if you have more than one insulin configured): select the insulin you are filling the pod with and press **Next**. După activare se aplică o schimbare de profil cu această insulină.
+03. **Selectați insulina** (apare doar dacă aveți configurată mai mult de o insulină): selectați insulina cu care umpleți pompa și apăsați **Următor**. După activare se aplică o schimbare de profil cu această insulină.
 
-04. Pe ecranul **Inițializare pompă**, pompa va începe amorsarea (veți auzi un clic urmat de o serie de sunete ticăitoare pe măsură ce pompa se amorsează). Dacă RileyLink este în afara razei de comunicare a pompei care se activează, veți primi mesajul de eroare **Nu s-a primit răspuns de la pompă**. If this occurs, [move the RileyLink closer](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) (~30 cm away or less) to but not on top of or right next to the Pod and press **Retry**.
+04. Pe ecranul **Inițializare pompă**, pompa va începe amorsarea (veți auzi un clic urmat de o serie de sunete ticăitoare pe măsură ce pompa se amorsează). Dacă RileyLink este în afara razei de comunicare a pompei care se activează, veți primi mesajul de eroare **Nu s-a primit răspuns de la pompă**. Dacă se întâmplă acest lucru, [apropiați RileyLink](#OmnipodEros-optimal-omnipod-and-rileylink-positioning) (la cel mult ~30 cm) de pompă, dar nu deasupra ei și nu chiar lângă ea, și apăsați **Reîncercați**.
 
     > ![Activate_Pod_4](../images/omnipod/Activate_Pod_4.png) ![Activate_Pod_5](../images/omnipod/Activate_Pod_5.png)
 
-05. When priming is successful, a green checkmark is shown and the **Next** button becomes enabled. Apăsați **Următor**.
+05. Când amorsarea reușește, apare o bifă verde, iar butonul **Următor** devine activ. Apăsați **Următor**.
 
     > ![Activate_Pod_6](../images/omnipod/Activate_Pod_6.png)
 
-06. **Site location** (only shown if **Manage pump site rotation** is enabled in [Site Rotation](#Aapsscreens-site-rotation)): select where you place the pod on your body and press **Next**.
+06. **Locul de inserție** (apare doar dacă **Gestionați rotația locului de infuzare al pompei** este activat în [Rotație loc](#Aapsscreens-site-rotation)): selectați locul de pe corp unde plasați pompa și apăsați **Următor**.
 
-07. The **Attach Pod** screen is displayed. Prepare the infusion site of the new pod. Remove the pod's plastic needle cap and white paper backing from the adhesive and apply the pod to your chosen site on your body. If the cannula sticks out, press **Cancel** and discard the pod. Când ați terminat, apăsați **Următor**.
+07. Se afișează ecranul **Atașare pompă**. Pregătiți locul de infuzare pentru pompa nouă. Scoateți capacul de plastic al acului pompei și hârtia albă de protecție de pe adeziv, apoi aplicați pompa pe locul ales de pe corp. Dacă canula iese în afară, apăsați **Anulați** și aruncați pompa. Când ați terminat, apăsați **Următor**.
 
     > ![Activate_Pod_7](../images/omnipod/Activate_Pod_7.png)
 
-08. A confirmation dialog appears: "When you press OK, the cannula will be inserted". **ONLY press OK if you are ready to deploy the cannula**.
+08. Apare o fereastră de confirmare: „When you press OK, the cannula will be inserted” (Când apăsați OK, canula va fi inserată). **Apăsați OK DOAR dacă sunteți pregătit pentru inserarea canulei**.
 
     > ![Activate_Pod_8](../images/omnipod/Activate_Pod_8.png)
 
-09. On the **Insert Cannula** screen, it may take some time before the Omnipod responds and inserts the cannula (1-2 minutes maximum), so be patient.
+09. Pe ecranul **Inserare canulă**, poate dura ceva timp până când Omnipod răspunde și inserează canula (maximum 1-2 minute), așa că aveți răbdare.
 
-    > Dacă RileyLink este în afara razei de comunicare a pompei care se activează, veți primi mesajul de eroare **Nu s-a primit răspuns de la pompă**. If this occurs, move the RileyLink closer (~30 cm away or less) to but not on top of or right next to the Pod and press **Retry**.
+    > Dacă RileyLink este în afara razei de comunicare a pompei care se activează, veți primi mesajul de eroare **Nu s-a primit răspuns de la pompă**. Dacă se întâmplă acest lucru, apropiați RileyLink (la cel mult ~30 cm) de pompă, dar nu deasupra ei și nu chiar lângă ea, și apăsați **Reîncercați**.
     > 
     > Dacă RileyLink este în afara razei de acțiune Bluetooth sau nu are conexiune activă la telefon, veți primi un mesaj de eroare **Niciun răspuns de la RileyLink**. Dacă se întâmplă acest lucru, apropiați RileyLink de telefon și apăsați **Reîncercați**.
     > 
@@ -204,16 +204,16 @@ To switch to another RileyLink (for example a backup device), press **Pair Riley
 
     > ![Activate_Pod_12](../images/omnipod/Activate_Pod_12.png)
 
-11. The **Pod Activated** screen is displayed. Check that the cannula has been inserted correctly, and change your pod if you think it has not. Apăsați **Finalizați**. Felicitări! Acum ați început o nouă sesiune activă de pompă.
+11. Se afișează ecranul **Pompă activată**. Verificați dacă canula a fost inserată corect și schimbați pompa dacă credeți că nu a fost. Apăsați **Finalizați**. Felicitări! Acum ați început o nouă sesiune activă de pompă.
 
     > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
     > 
     > ```{admonition} Older screenshot
     >     :class: note
-    >     The screenshots in steps 2 to 11 are from an earlier **AAPS** version and may look different in **AAPS** 4. Pașii **Selectați insulina** și **Locul de inserție** nu sunt ilustrați.
+    >     Capturile de ecran din pașii 2-11 provin dintr-o versiune mai veche de **AAPS** și pot arăta diferit în **AAPS** 4. Pașii **Selectați insulina** și **Locul de inserție** nu sunt ilustrați.
     > ```
 
-12. You are returned to the Omnipod pump screen. The **Activate Pod** button is replaced by **Deactivate Pod**, because you cannot activate another pod without deactivating the active one first.
+12. Reveniți la ecranul pompei Omnipod. Butonul **Activați pompa** este înlocuit de **Dezactivare pompă**, deoarece nu puteți activa o altă pompă fără a dezactiva mai întâi pompa activă.
 
     Ecranul pompei afișează acum informații despre pompa activă, inclusiv rata bazală curentă, nivelul rezervorului, insulina administrată, erorile și alertele pompei. Pentru mai multe detalii, vedeți secțiunea [Ecranul pompei Omnipod](#OmnipodEros-omnipod-pod-tab).
 
@@ -221,7 +221,7 @@ To switch to another RileyLink (for example a backup device), press **Pair Riley
 
     ```{admonition} Older screenshot
     :class: note
-    The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 there is no Pod Management menu: you return directly to the Omnipod pump screen, where **Deactivate Pod** replaces **Activate Pod**.
+    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 nu există meniul Administrare pompă: reveniți direct la ecranul pompei Omnipod, unde **Dezactivare pompă** înlocuiește **Activați pompa**.
     ```
 
 ```{note}
@@ -234,24 +234,24 @@ Dacă activarea a fost întreruptă după amorsare (de exemplu aplicația a fost
 
 Pentru a dezactiva o pompă (fie de la expirare, fie de la o defecțiune de pompă):
 
-1. Open the Omnipod pump screen (**Manage** > **Pump**) and press **Deactivate Pod**.
+1. Deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**) și apăsați **Dezactivare pompă**.
 
    > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 **Deactivate Pod** is a button on the Omnipod pump screen instead of in the **POD MGMT** menu.
+   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Dezactivare pompă** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
    > ```
 
-2. On the **Deactivate Pod** screen, first make sure the RileyLink is in close proximity to the pod but not on top of or right next to the pod. Apoi apăsați **Următor**. A dialog asks *A deactivated Pod can not be used again. Deactivate this Pod now?* Press **OK** to start deactivating the pod, or **Cancel** to keep it. Deactivation suspends all insulin delivery and cannot be undone.
+2. Pe ecranul **Dezactivare pompă**, asigurați-vă mai întâi că RileyLink se află în imediata apropiere a pompei, dar nu deasupra ei și nu chiar lângă ea. Apoi apăsați **Următor**. O fereastră întreabă *O pompă dezactivată nu poate fi folosită din nou. Dezactivați această pompă acum?* Apăsați **OK** pentru a începe dezactivarea pompei sau **Anulați** pentru a o păstra. Dezactivarea suspendă toată administrarea de insulină și nu poate fi anulată.
 
    > ![Deactivate_Pod_3](../images/omnipod/Deactivate_Pod_3.png)
 
-3. The **Deactivating Pod** screen appears, and you will receive a confirmation beep from the pod that deactivation was successful.
+3. Apare ecranul **Se dezactivează pompa**, iar pompa emite un semnal sonor de confirmare că dezactivarea a reușit.
 
    > ![Deactivate_Pod_4](../images/omnipod/Deactivate_Pod_4.png)
    > 
-   > **DACĂ dezactivarea eșuează** și nu auziți semnalul sonor de confirmare, este posibil să primiți mesajul **Niciun răspuns de la RileyLink** sau **Nu s-a primit răspuns de la pompă**. Apăsați **Reîncercați** pentru a încerca din nou dezactivarea. If deactivation keeps failing, press **Discard Pod** and confirm. **AAPS** then forgets the pod. Administrarea insulinei **nu** a fost suspendată, așa că scoateți pompa de pe corp. If your pod has a screaming alarm, you may need to silence it manually (using a pin or a paperclip), because **Discard Pod** does not silence it.
+   > **DACĂ dezactivarea eșuează** și nu auziți semnalul sonor de confirmare, este posibil să primiți mesajul **Niciun răspuns de la RileyLink** sau **Nu s-a primit răspuns de la pompă**. Apăsați **Reîncercați** pentru a încerca din nou dezactivarea. Dacă dezactivarea continuă să eșueze, apăsați **Renunțați la pompă** și confirmați. **AAPS** uită apoi pompa. Administrarea insulinei **nu** a fost suspendată, așa că scoateți pompa de pe corp. Dacă pompa emite o alarmă sonoră continuă, este posibil să trebuiască s-o opriți manual (cu un ac sau cu o agrafă de birou), deoarece **Renunțați la pompă** nu o oprește.
    > 
    > > ![Deactivate_Pod_5](../images/omnipod/Deactivate_Pod_5.png)  ![Deactivate_Pod_6](../images/omnipod/Deactivate_Pod_6.png)
 
@@ -265,23 +265,23 @@ Pentru a dezactiva o pompă (fie de la expirare, fie de la o defecțiune de pomp
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots in steps 2 to 5 are from an earlier **AAPS** version and may look different in **AAPS** 4.
+   >    Capturile de ecran din pașii 2-5 provin dintr-o versiune mai veche de **AAPS** și pot arăta diferit în **AAPS** 4.
    > ```
 
-6. On the Omnipod pump screen, check that **RileyLink Status** shows **Connected** and **Pod Status** shows **No Active Pod**.
+6. Pe ecranul pompei Omnipod, verificați dacă **Stare RileyLink** afișează **Conectat** și **Stare pompă** afișează **Nicio pompă activă**.
 
    > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 **Finish** returns you directly to the Omnipod pump screen; there is no Pod Management menu or **Omnipod (POD)** tab.
+   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Finalizați** vă readuce direct la ecranul pompei Omnipod; nu există meniul Administrare pompă și nici fila **Omnipod (POD)**.
    > ```
 
 ### Suspendarea și reluarea administrării insulinei
 
-The process below shows you how to suspend and resume insulin delivery.
+Procesul de mai jos arată cum suspendați și reluați administrarea insulinei.
 
-*NOTE - if you do not see a **Suspend** button*, it is hidden by default. Activați **Afișați butonul Suspendare administrare pe ecranul pompei** în [setările Omnipod](#OmnipodEros-omnipod-settings), la **Altele**.
+*NOTĂ - dacă nu vedeți butonul **Suspendați***, acesta este ascuns în mod implicit. Activați **Afișați butonul Suspendare administrare pe ecranul pompei** în [setările Omnipod](#OmnipodEros-omnipod-settings), la **Altele**.
 
 #### Suspendarea administrării insulinei
 
@@ -299,18 +299,18 @@ Folosiți această comandă pentru a pune pompa activă într-o stare suspendat�
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 these steps take place on the Omnipod pump screen instead of the **Omnipod (POD)** tab, and the result is shown in **Pod Status**.
+   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 acești pași se desfășoară pe ecranul pompei Omnipod, nu în fila **Omnipod (POD)**, iar rezultatul apare în **Stare pompă**.
    > ```
 
-If the command fails, a **Warning** dialog shows "Failed to suspend delivery" with the reason. Verificați conexiunea RileyLink și încercați din nou.
+Dacă comanda eșuează, o fereastră **Avertisment** afișează „Suspendarea administrării a eșuat” împreună cu motivul. Verificați conexiunea RileyLink și încercați din nou.
 
 #### Reluarea administrării de insulină
 
 Utilizați această comandă pentru a instrui pompa activă, aflată în prezent în suspendare, pentru a relua administrarea insulinei. După ce comanda a fost procesată cu succes, insulina va relua administrarea normală folosind rata bazală curentă pe baza timpului curent din profilul bazal activ. Pompa va accepta din nou comenzi pentru bolus, RBT, și SMB.
 
-1. Open the Omnipod pump screen and check that **Pod Status** shows **Suspended**. Apăsați **Reluați administrarea**.
+1. Deschideți ecranul pompei Omnipod și verificați dacă **Stare pompă** afișează **Suspendat**. Apăsați **Reluați administrarea**.
 
-2. When the command succeeds, **Pod Status** shows **Running** again and the **Resume Delivery** button disappears (the **Suspend** button is shown again if you have enabled it).
+2. Când comanda reușește, **Stare pompă** afișează din nou **Rulează**, iar butonul **Reluați administrarea** dispare (butonul **Suspendați** apare din nou dacă l-ați activat).
 
    > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
    > 
@@ -320,53 +320,53 @@ Utilizați această comandă pentru a instrui pompa activă, aflată în prezent
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 these steps take place on the Omnipod pump screen instead of the **Omnipod (POD)** tab, and the result is shown in **Pod Status**.
+   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 acești pași se desfășoară pe ecranul pompei Omnipod, nu în fila **Omnipod (POD)**, iar rezultatul apare în **Stare pompă**.
    > ```
 
-If the command fails, a **Warning** dialog shows "Failed to resume delivery" with the reason. Verificați conexiunea RileyLink și încercați din nou.
+Dacă comanda eșuează, o fereastră **Avertisment** afișează „Nu s-a reușit reluarea administrării” împreună cu motivul. Verificați conexiunea RileyLink și încercați din nou.
 
 ### Oprirea alertelor pompei
 
-*NOTE - The **Silence Alerts** button is only shown on the Omnipod pump screen while the pod has an active alert (for example the pod expiration or low reservoir alert), and only if **Automatically silence Pod alerts** is disabled.*
+*NOTĂ - Butonul **Opriți alertele** apare pe ecranul pompei Omnipod doar cât timp pompa are o alertă activă (de exemplu alerta de expirare a pompei sau de rezervor aproape gol) și doar dacă **Opriți automat alertele pompei** este dezactivat.*
 
-The process below shows you how to silence pod beeps that start when the pod reaches the warning time before it expires. This warning time is set with **Alert at hours before shutdown (80 Hours)** in the Omnipod **Alerts** settings. Durata maximă de viață a unei pompe este de 80 de ore (3 zile 8 ore), cu toate acestea, Insulet recomandă să nu fie depășită limita de 72 de ore (3 zile).
+Procesul de mai jos arată cum opriți semnalele sonore ale pompei care încep când pompa atinge timpul de avertizare dinaintea expirării. Acest timp de avertizare se stabilește cu **Alertă cu câteva ore înainte de oprire (80 de ore)** în setările **Alerte** Omnipod. Durata maximă de viață a unei pompe este de 80 de ore (3 zile 8 ore), cu toate acestea, Insulet recomandă să nu fie depășită limita de 72 de ore (3 zile).
 
-*NOTE - If you have enabled **Automatically silence Pod alerts** in the Omnipod **Alerts** settings, **AAPS** silences the alert automatically at the next communication with the pod, and you do NOT need to do it manually.*
+*NOTĂ - Dacă ați activat **Opriți automat alertele pompei** în setările **Alerte** Omnipod, **AAPS** oprește alerta automat la următoarea comunicare cu pompa și NU trebuie să o faceți manual.*
 
-1. Când se atinge timpul de avertizare, pompa emite semnale sonore pentru a vă anunța că va expira în curând și trebuie schimbată. On the Omnipod pump screen, **Pod Expires** shows the exact time the pod expires (72 hours after activation); it turns **yellow** 4 hours before. **Pod Hard End** shows when the pod stops delivering insulin. **Alerte active ale pompei** afișează **Pompa va expira în curând**, iar butonul **Opriți alertele** apare. **AAPS** also shows a notification about the upcoming pod expiration.
+1. Când se atinge timpul de avertizare, pompa emite semnale sonore pentru a vă anunța că va expira în curând și trebuie schimbată. Pe ecranul pompei Omnipod, **Pompa expiră** afișează ora exactă la care expiră pompa (72 de ore după activare); devine **galben** cu 4 ore înainte. **Oprire definitivă pompă** afișează momentul în care pompa nu mai administrează insulină. **Alerte active ale pompei** afișează **Pompa va expira în curând**, iar butonul **Opriți alertele** apare. **AAPS** afișează de asemenea o notificare despre expirarea apropiată a pompei.
 
    > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. În **AAPS** 4 butonul **ACK ALERTS** se numește **Opriți alertele** și se află pe ecranul pompei Omnipod.
+   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 butonul **ACK ALERTS** se numește **Opriți alertele** și se află pe ecranul pompei Omnipod.
    > ```
 
-2. Apăsați **Opriți alertele**. The RileyLink sends the command to the pod to stop the expiration warning beeps.
+2. Apăsați **Opriți alertele**. RileyLink trimite pompei comanda de a opri semnalele sonore de avertizare privind expirarea.
 
    > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshot above is from an earlier **AAPS** version. În **AAPS** 4 butonul se numește **Opriți alertele**.
+   >    Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4 butonul se numește **Opriți alertele**.
    > ```
 
-3. Când alertele sunt oprite, pompa emite două semnale sonore. **Active Pod Alerts** no longer shows the warning, the **Silence Alerts** button disappears and the pod stops its expiration warning beeps.
+3. Când alertele sunt oprite, pompa emite două semnale sonore. **Alerte active ale pompei** nu mai afișează avertizarea, butonul **Opriți alertele** dispare, iar pompa încetează semnalele sonore de avertizare privind expirarea.
 
    > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the result is shown on the Omnipod pump screen: the warning disappears from **Active Pod Alerts**.
+   >    Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4 rezultatul apare pe ecranul pompei Omnipod: avertizarea dispare din **Alerte active ale pompei**.
    > ```
 
-If the command fails (for example the RileyLink is out of range of the pod), a **Warning** dialog shows "Failed to silence alerts" with the reason. Apropiați RileyLink de pompă și încercați din nou.
+Dacă comanda eșuează (de exemplu RileyLink este în afara razei de comunicare a pompei), o fereastră **Avertisment** afișează „A eșuat oprirea alertelor” împreună cu motivul. Apropiați RileyLink de pompă și încercați din nou.
 
 ![Acknowledge_Alerts_5](../images/omnipod/Acknowledge_Alerts_5.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the **Warning** dialog shows "Failed to silence alerts" with the reason.
+Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4, fereastra **Avertisment** afișează „A eșuat oprirea alertelor” împreună cu motivul.
 ```
 
 (OmnipodEros-view-pod-history)=
@@ -385,10 +385,10 @@ Această caracteristică este utilă pentru verificarea bolusurilor, a RBT, a mo
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. În **AAPS** 4, **Istoric pompă** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Istoric pompă** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
    > ```
 
-2. The **Pod History** screen lists all pod actions and their results, newest first, grouped by day. By default **All** is selected. Tap one of the filter buttons at the top to show only one category. Folosiți săgeata înapoi din stânga sus pentru a reveni la ecranul pompei Omnipod.
+2. Ecranul **Istoric pompă** listează toate acțiunile pompei și rezultatele lor, cele mai recente primele, grupate pe zile. În mod implicit este selectat **Toate**. Apăsați unul dintre butoanele de filtrare din partea de sus pentru a afișa doar o categorie. Folosiți săgeata înapoi din stânga sus pentru a reveni la ecranul pompei Omnipod.
 
    > ![Ecranul Istoric pompă cu butoanele de filtrare](../images/omnipod/Pod_History_3.png)
 
@@ -396,28 +396,28 @@ Această caracteristică este utilă pentru verificarea bolusurilor, a RBT, a mo
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The second screenshot is from an earlier **AAPS** version and may look different in **AAPS** 4.
+   >    A doua captură de ecran provine dintr-o versiune mai veche de **AAPS** și poate arăta diferit în **AAPS** 4.
    > ```
 
 ### Vizualizați setările și istoricul RileyLink
 
-The **RileyLink Stats** screen shows the settings of your RileyLink and active pod, and the communication history of both. Are două file: **Setări** și **Istoric**.
+Ecranul **Statistici RileyLink** afișează setările RileyLink și ale pompei active, precum și istoricul comunicării ambelor. Are două file: **Setări** și **Istoric**.
 
-The **RileyLink Stats** button is hidden by default. To show it on the Omnipod pump screen, enable **Show RileyLink Stats button in Pod Management menu** in the [Omnipod settings](#OmnipodEros-omnipod-settings) under **Other**.
+Butonul **Statistici RileyLink** este ascuns în mod implicit. Pentru a-l afișa pe ecranul pompei Omnipod, activați **Afișați butonul Statistici RileyLink în meniul Administrare pompă** în [setările Omnipod](#OmnipodEros-omnipod-settings), la **Altele**.
 
 #### Restabiliți manual comunicarea Bluetooth a dispozitivului de comunicare cu pompă
 
-If your pod communication device was out of Bluetooth range of your phone for a while, **RileyLink Status** may report **RileyLink unreachable** on the Omnipod pump screen. **AAPS** normally reconnects by itself when the device is back in range. If it does not:
+Dacă dispozitivul de comunicare cu pompa a fost o vreme în afara razei Bluetooth a telefonului, **Stare RileyLink** poate raporta **RileyLink inaccesibil** pe ecranul pompei Omnipod. În mod normal, **AAPS** se reconectează singur când dispozitivul revine în rază. Dacă nu se întâmplă acest lucru:
 
 1. Asigurați-vă că RileyLink este pornit, încărcat și aproape de telefon.
 
-2. Pe ecranul pompei Omnipod, apăsați **Resetați RileyLink**. Un mesaj confirmă **Configurația RileyLink resetată**. See the [Reset RileyLink notes](#OmnipodEros-reset-rileylink-config-notes) below.
+2. Pe ecranul pompei Omnipod, apăsați **Resetați RileyLink**. Un mesaj confirmă **Configurația RileyLink resetată**. Vedeți [notele despre Resetați RileyLink](#OmnipodEros-reset-rileylink-config-notes) de mai jos.
 
 3. Dacă conexiunea **Bluetooth** nu se restabilește, încercați să **dezactivați ** manual și apoi înapoi **să activați** funcția Bluetooth de pe telefonul dumneavoastră.
 
-4. If it still does not reconnect, press **Pair RileyLink** and select your RileyLink again.
+4. Dacă tot nu se reconectează, apăsați **Asociați RileyLink** și selectați din nou RileyLink.
 
-5. După o reconectare reușită, **Stare RileyLink** afișează **Conectat**. You can also check **Connection Status** on the **Settings** tab of the **RileyLink Stats** screen. Felicitări, ați reconectat dispozitivul de comunicare cu pompa configurat la AAPS!
+5. După o reconectare reușită, **Stare RileyLink** afișează **Conectat**. Puteți verifica și **Starea conexiunii** în fila **Setări** a ecranului **Statistici RileyLink**. Felicitări, ați reconectat dispozitivul de comunicare cu pompa configurat la AAPS!
 
 ![RileyLink_Bluetooth_Reset_1](../images/omnipod/RileyLink_Bluetooth_Reset_1.png) ![RileyLink_Bluetooth_Reset_2](../images/omnipod/RileyLink_Bluetooth_Reset_2.png)
 
@@ -429,7 +429,7 @@ If your pod communication device was out of Bluetooth range of your phone for a 
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 you reconnect with **Reset RileyLink** or **Pair RileyLink** on the Omnipod pump screen instead of the refresh button on the RileyLink Settings screen.
+Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 vă reconectați cu **Resetați RileyLink** sau **Asociați RileyLink** de pe ecranul pompei Omnipod, nu cu butonul de reîmprospătare de pe ecranul Setări RileyLink.
 ```
 
 #### Setări ale dispozitivului de comunicare cu pompă și ale pompei active
@@ -442,7 +442,7 @@ Acest ecran afișează informații și starea atât pentru dispozitivul de comun
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
    > ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
@@ -451,40 +451,40 @@ Acest ecran afișează informații și starea atât pentru dispozitivul de comun
 
 > - **Adresă:** Adresa MAC a dispozitivului de comunicare cu pompa asociat.
 > - **Nume:** Numele Bluetooth al dispozitivului de comunicare cu pompa asociat.
-> - **Battery Level:** The current battery level of the connected pod communication device. Only shown when **Show battery level reported by OrangeLink/EmaLink/DiaLink** is enabled.
+> - **Nivel baterie:** Nivelul curent al bateriei dispozitivului de comunicare cu pompa conectat. Apare doar când **Afișați nivel baterie raportat de OrangeLink/EmaLink/DiaLink** este activat.
 > - **Stare conexiune**: Starea curentă a legăturii Bluetooth între dispozitivul de comunicare cu pompa și telefonul pe care rulează AAPS.
 > - **Eroare conexiune:** Dacă există o eroare la conexiunea Bluetooth a dispozitivului de comunicare cu pompa, detaliile sunt afișate aici.
 > - **Versiune Firmware:** Versiunea de firmware instalată pe dispozitivul de comunicare cu pompa conectat în prezent.
 
-##### Device fields - With an Active Pod
+##### Câmpurile dispozitivului - cu o pompă activă
 
 > - **Tip dispozitiv:** Tipul dispozitivului care comunică cu dispozitivul de comunicare cu pompa (Omnipod (Eros)).
 > - **Model dispozitiv configurat:** Modelul dispozitivului configurat să comunice cu dispozitivul de comunicare cu pompa.
 > - **Model dispozitiv conectat:** Modelul dispozitivului care comunică în prezent cu dispozitivul de comunicare cu pompa.
-> - **Pump Serial Number:** Serial number of the currently activated pod.
+> - **Număr de serie pompă:** Numărul de serie al pompei activate în prezent.
 > - **Frecvență pompă:** Frecvența radio folosită pentru comunicarea cu pompa.
-> - **Last Used Frequency:** Last known radio frequency the pod used to communicate with the pod communication device.
+> - **Ultima frecvență utilizată:** Ultima frecvență radio cunoscută folosită de pompă pentru a comunica cu dispozitivul de comunicare cu pompa.
 > - **Ultima conexiune cu dispozitivul:** Data și ora ultimului contact al pompei cu dispozitivul de comunicare cu pompa.
 
 (omnipod-eros-rileylink-and-active-pod-history)=
 #### RileyLink și istoricul pompei active
 
-This tab lists, newest first, each state or action of the RileyLink or the currently connected pod. Istoricul este disponibil doar pentru pompa activă în prezent. After a pod change, this history is erased and only events from the newly activated pod are recorded and shown.
+Această filă listează, cele mai recente primele, fiecare stare sau acțiune a RileyLink sau a pompei conectate în prezent. Istoricul este disponibil doar pentru pompa activă în prezent. După schimbarea pompei, acest istoric este șters și sunt înregistrate și afișate doar evenimentele noii pompe activate.
 
-1. Open the Omnipod pump screen (**Manage** > **Pump**), press **RileyLink Stats** and then tap the **History** tab.
+1. Deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**), apăsați **Statistici RileyLink** și apoi apăsați fila **Istoric**.
 
    > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
    > 
    > ```{admonition} Older screenshot
    >    :class: note
-   >    The screenshots above are from an earlier **AAPS** version. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
    > ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
 ##### Câmpuri
 
-Each entry shows:
+Fiecare intrare afișează:
 
 > - **Dispozitiv:** Dispozitivul la care se referă acțiunea sau starea.
 > - **Timp:** Ora evenimentului.
@@ -494,11 +494,11 @@ Each entry shows:
 
 ## Ecranul pompei Omnipod
 
-Below is an explanation of the status fields and buttons on the **Omnipod pump screen** (**Manage** > **Pump**, or **Configuration** > **Pump** > **Open plugin**).
+Mai jos este o explicație a câmpurilor de stare și a butoanelor de pe **ecranul pompei Omnipod** (**Gestionați** > **Pompă**, sau **Configurație** > **Pompă** > **Deschideți modulul**).
 
-The gear icon at the top right opens the [Omnipod settings](#OmnipodEros-omnipod-settings).
+Pictograma roată dințată din dreapta sus deschide [setările Omnipod](#OmnipodEros-omnipod-settings).
 
-*NOTE: If any status field shows (uncertain), press **Refresh** to refresh the pod status and clear it.*
+*NOTĂ: Dacă un câmp de stare afișează (uncertain), apăsați **Actualizați** pentru a reîmprospăta starea pompei și a șterge mesajul.*
 
 ![Ecranul pompei Omnipod](../images/v4/Pumps/omnipod_pump_screen.png)
 
@@ -506,16 +506,16 @@ The gear icon at the top right opens the [Omnipod settings](#OmnipodEros-omnipod
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version, where this screen was the **Omnipod (POD)** tab. În **AAPS** 4 este ecranul pompei Omnipod, iar unele nume de câmpuri și butoane diferă.
+Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**, în care acest ecran era fila **Omnipod (POD)**. În **AAPS** 4 este ecranul pompei Omnipod, iar unele nume de câmpuri și butoane diferă.
 ```
 
 ### Câmpuri
 
 - **Stare RileyLink:** Afișează starea curentă a conexiunii RileyLink. Erorile sunt afișate cu roșu.
 
-- *Not Started* - no RileyLink is paired yet, or the connection has not started.
-- *RileyLink unreachable* - pod communication device is either not within Bluetooth range of the phone, powered off or has a failure preventing Bluetooth communication.
-- *RileyLink ready* - pod communication device is powered on and actively initializing the Bluetooth connection.
+- *Nepornit* - niciun RileyLink nu este asociat încă sau conexiunea nu a pornit.
+- *RileyLink inaccesibil* - dispozitivul de comunicare cu pompa fie nu se află în raza Bluetooth a telefonului, fie este oprit, fie are o defecțiune care împiedică comunicarea Bluetooth.
+- *RileyLink este gata* - dispozitivul de comunicare cu pompa este pornit și inițializează activ conexiunea Bluetooth.
 - *Conectat* - dispozitivul de comunicare cu pompa este pornit, conectat și capabil să comunice prin Bluetooth.
 
 - **ID unic:** Afișează adresa pompei active.
@@ -526,31 +526,31 @@ The screenshot above is from an earlier **AAPS** version, where this screen was 
 
 - **Versiune Firmware:** Afișează versiunea de firmware a pompei active.
 
-- **Timp pompă:** Afișează ora curentă din pompa activă. It is highlighted when it differs from the phone time by more than 5 minutes.
+- **Timp pompă:** Afișează ora curentă din pompa activă. Este evidențiat când diferă de ora telefonului cu mai mult de 5 minute.
 
-- **Pompa expiră:** Afișează data și ora la care va expira pompa activă. The text turns yellow in the last 4 hours before this time. It never turns red, because the pod keeps delivering insulin after it.
+- **Pompa expiră:** Afișează data și ora la care va expira pompa activă. Textul devine galben în ultimele 4 ore dinaintea acestei ore. Nu devine niciodată roșu, deoarece pompa continuă să administreze insulină și după aceasta.
 
-- **Oprire definitivă pompă:** Afișează sfârșitul perioadei de grație a pompei (8 ore după **Pompa expiră**, pentru o durată maximă de viață a pompei de 80 de ore). The text turns yellow when the grace period starts (at **Pod Expires**) and red in the last 4 hours before the hard end. During the grace period it also shows the time left, for example *(17m remaining)*. The pod stops delivering insulin at the hard end and must be changed.
+- **Oprire definitivă pompă:** Afișează sfârșitul perioadei de grație a pompei (8 ore după **Pompa expiră**, pentru o durată maximă de viață a pompei de 80 de ore). Textul devine galben când începe perioada de grație (la **Pompa expiră**) și roșu în ultimele 4 ore dinaintea opririi definitive. În timpul perioadei de grație afișează și timpul rămas, de exemplu *(17m remaining)*. La oprirea definitivă pompa nu mai administrează insulină și trebuie schimbată.
 
 - **Stare pompă:** Afișează starea pompei active (de exemplu **Nicio pompă activă**, **Rulează** sau **Suspendat**).
 
-- **Last Connection:** Displays the last time communication with the active pod was achieved. The text turns red when the [pump unreachable threshold](#OmnipodEros-troubleshooting) is exceeded.
+- **Ultima conexiune:** Afișează ultima dată când s-a realizat comunicarea cu pompa activă. Textul devine roșu când [pragul pompă inaccesibilă](#OmnipodEros-troubleshooting) este depășit.
 
 - *Acum câteva momente* - cu mai puțin de 20 de secunde în urmă.
 - *Mai puțin de un minut în urmă* - cu mai mult de 20 de secunde, dar mai puțin de 60 de secunde în urmă.
 - *1 minut în urmă* - cu mai mult de 60 de secunde, dar mai puțin de 120 de secunde (2 minute) în urmă
 - *XX minute în urmă* - mai mult de 2 minute în urmă așa cum este definit de valoarea XX
 
-- **Last Bolus:** Displays the dosage of the last bolus sent to the active pod and how long ago it was issued in parenthesis.
+- **Ultimul bolus:** Afișează doza ultimului bolus trimis pompei active și, între paranteze, cât timp a trecut de când a fost emis.
 
-- **Base Basal Rate:** Displays the basal rate programmed for the current time from the basal rate profile.
+- **Rată bazală implicită:** Afișează rata bazală programată pentru ora curentă din profilul ratei bazale.
 
-- **Temp Basal Rate:** Only shown while a Temporary Basal Rate is running. Displays it in the following format:
+- **Rată bazală temporară:** Apare doar cât timp rulează o rată bazală temporară. O afișează în următorul format:
 
 - Unități / oră @ ora la care a fost emisă RBT (minute rulate / total minute pentru care RBT va fi rulată)
 - *Exemplu:* 0.00U/h @18:25 ( 90/120 minute)
 
-- **Rezervor:** Afișează **Peste 50 U rămase** când în rezervor au rămas mai mult de 50 de unități. Sub această valoare este afișat numărul aproximativ de unități. The text turns red below the low reservoir threshold set in the [Alerts settings](#OmnipodEros-omnipod-settings).
+- **Rezervor:** Afișează **Peste 50 U rămase** când în rezervor au rămas mai mult de 50 de unități. Sub această valoare este afișat numărul aproximativ de unități. Textul devine roșu sub pragul de rezervor aproape gol stabilit în [setările Alerte](#OmnipodEros-omnipod-settings).
 
 - **Total administrat:** Afișează numărul total de unități de insulină administrate din rezervor. *Rețineți că aceasta este o aproximare deoarece amorsarea și umplerea pompei nu este un proces exact.*
 
@@ -560,35 +560,35 @@ The screenshot above is from an earlier **AAPS** version, where this screen was 
 
 ### Butoane
 
-Butoanele din partea de jos a ecranului pompei se schimbă în funcție de situație. Buttons that cannot be used right now are greyed out, for example while the RileyLink is not connected.
+Butoanele din partea de jos a ecranului pompei se schimbă în funcție de situație. Butoanele care nu pot fi folosite momentan sunt estompate, de exemplu cât timp RileyLink nu este conectat.
 
-**Pod status buttons** (shown when a pod is active):
+**Butoane pentru starea pompei** (apar când o pompă este activă):
 
-- **Refresh:** Sends a refresh command to the active pod to update its status. Use it to refresh the pod status and clear status fields that contain the text (uncertain). Vedeți secțiunea [Depanare](#OmnipodEros-troubleshooting) de mai jos pentru informaţii suplimentare.
+- **Actualizați:** Trimite o comandă de reîmprospătare pompei active pentru a-i actualiza starea. Folosiți-l pentru a reîmprospăta starea pompei și a șterge câmpurile de stare care conțin textul (uncertain). Vedeți secțiunea [Depanare](#OmnipodEros-troubleshooting) de mai jos pentru informaţii suplimentare.
 
   ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 this is a text button named **Refresh** on the Omnipod pump screen.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 este un buton text numit **Actualizați** pe ecranul pompei Omnipod.
   ```
 
-- **Silence Alerts:** Silences the pod expiration and low reservoir beeps and notifications. Only shown when the pod has an active alert and **Automatically silence Pod alerts** is disabled. După ce alertele sunt oprite, butonul dispare.
+- **Opriți alertele:** Oprește semnalele sonore și notificările de expirare a pompei și de rezervor aproape gol. Apare doar când pompa are o alertă activă și **Opriți automat alertele pompei** este dezactivat. După ce alertele sunt oprite, butonul dispare.
 
   ![ack_alerts](../images/omnipod/ICONS/omnipod_overview_ack_alerts.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. În **AAPS** 4 acest buton se numește **Opriți alertele**.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 acest buton se numește **Opriți alertele**.
   ```
 
-- **Set time:** Updates the time on the pod with the current time on your phone. Only shown when the time on the pod differs from the phone time by more than 5 minutes.
+- **Setați ora:** Actualizează ora de pe pompă cu ora curentă a telefonului dumneavoastră. Apare doar când ora de pe pompă diferă de ora telefonului cu mai mult de 5 minute.
 
   ![set_time](../images/omnipod/ICONS/omnipod_overview_set_time.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 this is a text button named **Set time** on the Omnipod pump screen.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 este un buton text numit **Setați ora** pe ecranul pompei Omnipod.
   ```
 
 - **Suspendați:** Suspendă administrarea insulinei pe pompa activă. Afișat doar dacă este activat în setări (**Afișați butonul Suspendare administrare pe ecranul pompei**).
@@ -597,37 +597,37 @@ Butoanele din partea de jos a ecranului pompei se schimbă în funcție de situa
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 this is a text button named **Suspend** on the Omnipod pump screen.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 este un buton text numit **Suspendați** pe ecranul pompei Omnipod.
   ```
 
-- **Resume Delivery:** Resumes insulin delivery on the currently suspended, active pod. Only shown while the pod is suspended.
+- **Reluați administrarea:** Reia administrarea insulinei pe pompa activă, aflată în prezent în suspendare. Apare doar cât timp pompa este suspendată.
 
   ![resume](../images/omnipod/ICONS/omnipod_overview_resume.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 this is a text button named **Resume Delivery** on the Omnipod pump screen.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 este un buton text numit **Reluați administrarea** pe ecranul pompei Omnipod.
   ```
 
-**Pod and RileyLink management buttons:**
+**Butoane pentru administrarea pompei și a RileyLink:**
 
 ![Omnipod_Tab_Pod_Management](../images/omnipod/Omnipod_Tab_Pod_Management.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is no Pod Management menu: these actions are buttons directly on the Omnipod pump screen.
+Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4 nu există meniul Administrare pompă: aceste acțiuni sunt butoane direct pe ecranul pompei Omnipod.
 ```
 
-- **Activați pompa:** Amorsează și activează o pompă nouă. Shown when no pod is active. Este activ doar când RileyLink este conectat.
+- **Activați pompa:** Amorsează și activează o pompă nouă. Este afișat când nu este activă nicio pompă. Este activ doar când RileyLink este conectat.
 
   ![activați_pompa](../images/omnipod/ICONS/omnipod_overview_pod_management_activate_pod.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 **Activate Pod** is a button on the Omnipod pump screen instead of in the Pod Management menu.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Activați pompa** este un buton pe ecranul pompei Omnipod, nu în meniul Administrare pompă.
   ```
 
-- **Deactivate Pod:** Deactivates the currently active pod. Shown as soon as a pod is paired, also when an activation stopped part-way (for example because the pod failed during activation). Este activ doar când RileyLink este conectat. **AAPS** asks you to confirm before it deactivates the pod.
+- **Dezactivare pompă:** Dezactivează pompa activă în prezent. Apare imediat ce o pompă este asociată, inclusiv când o activare s-a oprit la jumătate (de exemplu pentru că pompa a avut o defecțiune în timpul activării). Este activ doar când RileyLink este conectat. **AAPS** vă cere să confirmați înainte de a dezactiva pompa.
 
 - Utilizați această comandă pentru a dezactiva o pompă ce emite un semnal sonor încontinuu (eroare 49).
 - Dacă dezactivarea eșuează, asistentul de dezactivare oferă opțiunea **Renunțați la pompă**.
@@ -636,16 +636,16 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 **Deactivate Pod** is a button on the Omnipod pump screen instead of in the Pod Management menu.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Dezactivare pompă** este un buton pe ecranul pompei Omnipod, nu în meniul Administrare pompă.
   ```
 
-- **Redați semnalul sonor de test:** Redă un singur semnal sonor de test pe pompă când este apăsat. Shown when a pod is paired.
+- **Redați semnalul sonor de test:** Redă un singur semnal sonor de test pe pompă când este apăsat. Apare când o pompă este asociată.
 
   ![play_test_beep](../images/omnipod/ICONS/omnipod_overview_pod_management_play_test_beep.png)
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 **Play Test Beep** is a button on the Omnipod pump screen instead of in the Pod Management menu.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Redați semnalul sonor de test** este un buton pe ecranul pompei Omnipod, nu în meniul Administrare pompă.
   ```
 
 - **Istoric pompă:** Afișează istoricul activității pompei active. Vedeți [Vizualizarea istoricului pompei](#OmnipodEros-view-pod-history).
@@ -654,12 +654,12 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 **Pod History** is a button on the Omnipod pump screen instead of in the Pod Management menu.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Istoric pompă** este un buton pe ecranul pompei Omnipod, nu în meniul Administrare pompă.
   ```
 
-- **Asociați RileyLink:** Caută dispozitivul de comunicare cu pompa și îl asociază. See [RileyLink Setup](#OmnipodEros-rileylink-setup).
+- **Asociați RileyLink:** Caută dispozitivul de comunicare cu pompa și îl asociază. Vedeți [Configurare RileyLink](#OmnipodEros-rileylink-setup).
 
-- **RileyLink Stats:** Opens the RileyLink Stats screen with two tabs. Only shown if enabled in the settings (**Show RileyLink Stats button in Pod Management menu**).
+- **Statistici RileyLink:** Deschide ecranul Statistici RileyLink, cu două file. Apare doar dacă este activat în setări (**Afișați butonul Statistici RileyLink în meniul Administrare pompă**).
 
 - **Setări** - afișați informații despre setările dispozitivului RileyLink și ale pompei active
 - **Istoric** - afișați istoricul de comunicare ale dispozitivului RileyLink și ale pompei
@@ -668,7 +668,7 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 **RileyLink Stats** is a button on the Omnipod pump screen instead of in the Pod Management menu.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul Administrare pompă.
   ```
 
 - **Resetați RileyLink:** Resetează configurația dispozitivului de comunicare cu pompa conectat în prezent. Când începe comunicarea, anumite date sunt trimise către RileyLink și setate în acesta:
@@ -683,13 +683,13 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. În **AAPS** 4 acest buton se numește **Resetați RileyLink** și se află pe ecranul pompei Omnipod.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 acest buton se numește **Resetați RileyLink** și se află pe ecranul pompei Omnipod.
   ```
 
-- **Renunțați la pompă:** Elimină starea unei pompe care nu răspunde, după o confirmare. Only shown when a pod has been started but not fully paired, as proper deactivation is no longer possible:
+- **Renunțați la pompă:** Elimină starea unei pompe care nu răspunde, după o confirmare. Apare doar când o pompă a fost pornită, dar nu este complet asociată, deoarece dezactivarea corectă nu mai este posibilă:
 
 - O pompă **nu este pe deplin asociată** şi astfel ignoră comenzile de dezactivare.
-- A **pod is stuck** during the pairing process between steps.
+- O **pompă s-a blocat** în timpul procesului de asociere, între pași.
 - O pompă **pur și simplu nu se asociază deloc.**
   > 
   > După ce renunțați la o pompă, **AAPS** nu mai poate comunica cu ea. Scoateți pompa de pe corp.
@@ -698,7 +698,7 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 
   ```{admonition} Older screenshot
   :class: note
-  The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 **Discard Pod** is a button on the Omnipod pump screen instead of in the Pod Management menu.
+  Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Renunțați la pompă** este un buton pe ecranul pompei Omnipod, nu în meniul Administrare pompă.
   ```
 
 (OmnipodEros-reset-rileylink-config-notes)=
@@ -706,27 +706,27 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 there is
 #### *Note despre Resetați RileyLink*
 
 - Utilizarea primară a acestei funcții este atunci când dispozitivul activ de comunicare cu pompa nu răspunde și comunicarea este într-o stare blocată.
-- If the pod communication device is turned off and then back on, press **Reset RileyLink** so that these communication parameters are set again in the pod communication device.
+- Dacă dispozitivul de comunicare cu pompa este oprit și apoi pornit din nou, apăsați **Resetați RileyLink** pentru ca aceşti parametri de comunicare să fie setați din nou în dispozitivul de comunicare cu pompa.
 - Dacă acest lucru nu este făcut, atunci AAPS va trebui să fie repornit după ce dispozitivul de comunicare cu pompa este repornit.
-- This button **DOES NOT** need to be pressed when switching between different pod communication devices.
+- Acest buton **NU** trebuie apăsat când treceți de la un dispozitiv de comunicare cu pompa la altul.
 
 (OmnipodEros-omnipod-settings)=
 
 ## Setări Omnipod
 
-To open the Omnipod driver settings, either:
+Pentru a deschide setările driverului Omnipod, puteți:
 
-- press the gear icon at the top right of the Omnipod pump screen (**Manage** > **Pump**), or
-- open the top-left **menu** (☰) > **Configuration** > **Pump** and press **Settings** on the **Omnipod Eros** card.
+- apăsa pictograma roată dințată din dreapta sus a ecranului pompei Omnipod (**Gestionați** > **Pompă**), sau
+- deschide **meniul** din stânga sus (☰) > **Configurație** > **Pompă** și apăsa **Setări** pe cardul **Omnipod Eros**.
 
 ![Omnipod_Settings_2](../images/omnipod/Omnipod_Settings_2.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 you open the settings with **Settings** on the **Omnipod Eros** card or the gear icon on the Omnipod pump screen, instead of the settings gear in **Configuration** or the 3-dot menu.
+Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4 deschideți setările cu **Setări** de pe cardul **Omnipod Eros** sau cu pictograma roată dințată de pe ecranul pompei Omnipod, nu cu roata dințată din **Configurație** sau cu meniul cu 3 puncte.
 ```
 
-The settings are grouped as listed below. Tap a group to expand it. Most entries are switches you can enable or disable:
+Setările sunt grupate așa cum este listat mai jos. Apăsați un grup pentru a-l extinde. Majoritatea intrărilor sunt comutatoare pe care le puteți activa sau dezactiva:
 
 ![Setările driverului Omnipod](../images/v4/Pumps/omnipod_settings.png)
 
@@ -734,9 +734,9 @@ The settings are grouped as listed below. Tap a group to expand it. Most entries
 
 ### RileyLink
 
-Setări pentru dispozitivul de comunicare cu pompa. You pair the device itself with the **Pair RileyLink** button on the pump screen (see [RileyLink Setup](#OmnipodEros-rileylink-setup)).
+Setări pentru dispozitivul de comunicare cu pompa. Asociați dispozitivul propriu-zis cu butonul **Asociați RileyLink** de pe ecranul pompei (vedeți [Configurare RileyLink](#OmnipodEros-rileylink-setup)).
 
-- **Use Scanning:** Scans before connecting to the OrangeLink. Acest lucru poate îmbunătăți conexiunile. It can also be used with other RileyLink clones if needed.
+- **Folosiți scanarea:** Scanează înainte de conectarea la OrangeLink. Acest lucru poate îmbunătăți conexiunile. Poate fi folosit și cu alte clone RileyLink, dacă este necesar.
 
 - **Afișați nivel baterie raportat de OrangeLink/EmaLink/DiaLink:** Raportează nivelul real al bateriei OrangeLink/EmaLink/DiaLink. Este **recomandat cu insistență** ca toți utilizatorii de OrangeLink/EmaLink/DiaLink să activeze această setare.
 
@@ -745,14 +745,14 @@ Setări pentru dispozitivul de comunicare cu pompa. You pair the device itself w
 - Activat - Raportează nivelul bateriei curente pentru dispozitivele acceptate de comunicare cu pompa.
 - Dezactivat - Raportează o valoare de n/a.
 
-- **Enable battery change logging in Actions:** Only available when the battery reporting setting above is enabled. Some pod communication devices can use regular batteries that you can change. With this setting enabled, you can record a **Pump Battery Change** [careportal entry](#aaps-screens-careportal) to note the change and reset the battery age.
+- **Activați jurnalizare pentru schimbarea bateriei în Acțiuni:** Disponibil doar când setarea de raportare a bateriei de mai sus este activată. Unele dispozitive de comunicare cu pompa pot folosi baterii obișnuite pe care le puteți schimba. Cu această setare activată, puteți înregistra o intrare în [careportal](#aaps-screens-careportal) **Schimbare baterie pompă** pentru a nota schimbarea și a reseta vechimea bateriei.
 
 ### Semnale sonore de confirmare
 
 Furnizează semnale sonore de confirmare de la pompă pentru administrarea și modificările de bolus, bazală, SMB și RBT.
 
 - **\*Semnal sonor pentru bolus activat:** Activați sau dezactivați semnalele sonore de confirmare atunci când este administrat un bolus.
-- **Basal beeps enabled:** Enable or disable confirmation beeps when a new basal rate is set, active basal rate is canceled or current basal rate is changed.
+- **Semnal sonor pentru bazală activat:** Activați sau dezactivați semnalele sonore de confirmare atunci când se setează o nouă rată bazală, se anulează rata bazală activă sau se modifică rata bazală curentă.
 - **\*Semnal sonor pentru SMB activat:** Activați sau dezactivați semnalele sonore de confirmare atunci când este administrat un SMB.
 - **Semnale sonore RBT:** Activează sau dezactivează mesajele de confirmare atunci când o RBT este setată sau anulată.
 
@@ -760,13 +760,13 @@ Furnizează semnale sonore de confirmare de la pompă pentru administrarea și m
 
 Furnizează alerte AAPS și anunțuri Nightscout pentru expirarea pompei, oprirea pompei și rezervorul scăzut, pe baza pragului definit în unități.
 
-*Țineți cont că o notificare AAPS va fi emisă ÎNTOTDEAUNA pentru orice alertă după comunicarea inițială cu pompa de când alerta a fost declanșată. Dismissing the notification will NOT silence the alert UNLESS **Automatically silence Pod alerts** is enabled. Pentru a opri alerta MANUAL, deschideți ecranul pompei Omnipod și apăsați **Opriți alertele**.*
+*Țineți cont că o notificare AAPS va fi emisă ÎNTOTDEAUNA pentru orice alertă după comunicarea inițială cu pompa de când alerta a fost declanșată. Închiderea notificării NU oprește alerta, DECÂT dacă **Opriți automat alertele pompei** este activat. Pentru a opri alerta MANUAL, deschideți ecranul pompei Omnipod și apăsați **Opriți alertele**.*
 
-- **\*Expiration reminder enabled:** When enabled, the pod beeps when the time set below is reached.
-- **Alert at hours before shutdown (80 Hours):** The number of hours before the pod shuts down (80 hours after activation) at which the expiration reminder is triggered (1 to 8 hours, default 8).
+- **\*Memento de expirare activat:** Când este activat, pompa emite semnale sonore când se atinge timpul stabilit mai jos.
+- **Alertă cu câteva ore înainte de oprire (80 de ore):** Numărul de ore înainte de oprirea pompei (80 de ore după activare) la care se declanșează memento-ul de expirare (1 până la 8 ore, implicit 8).
 - **\*Alertă rezervor aproape gol activată:** Activați sau dezactivați o alertă atunci când în pompă se atinge limita de rezervor scăzut definită în câmpul Număr unități.
-- **Number of units:** The number of units at which to trigger the pod low reservoir alert (5 to 50, default 20).
-- **Automatically silence Pod alerts:** When enabled, a notification is still issued, but the alert is silenced automatically at the next communication with the pod after the alert started.
+- **Număr unități:** Numărul de unități la care se declanșează alerta de rezervor aproape gol al pompei (5 până la 50, implicit 20).
+- **Opriți automat alertele pompei:** Când este activat, se emite totuși o notificare, dar alerta este oprită automat la următoarea comunicare cu pompa după începerea alertei.
 
 ### Notificări
 
@@ -774,7 +774,7 @@ Oferă notificări AAPS și alerte sonore de telefon atunci când nu este sigur 
 
 *NOTĂ: Acestea sunt doar notificări, nu sunt emise alerte sonore.*
 
-- **\*Sound for uncertain TBR notifications enabled:** Enable or disable this setting to trigger an audible alert and visual notification when AAPS is uncertain if a TBR was successfully set.
+- **\*Sunet pentru notificări TBR incerte activat:** Activați sau dezactivați această setare pentru a declanșa o alertă sonoră și o notificare vizuală atunci când AAPS nu este sigur dacă o TBR a fost setată cu succes.
 - **\*Sunet pentru notificările SMB incerte activat:** Activați sau dezactivați această setare pentru a declanșa o alertă sonoră și o notificare vizuală atunci când AAPS nu este sigur dacă un SMB a fost administrat cu succes.
 - **\*Sunet activat pentru notificări bolus incert:** Activați sau dezactivați această setare pentru a declanșa o alertă sonoră și o notificare vizuală atunci când AAPS nu este sigur dacă un bolus a fost administrat cu succes.
 
@@ -783,16 +783,16 @@ Oferă notificări AAPS și alerte sonore de telefon atunci când nu este sigur 
 Oferă setări avansate pentru a ajuta depanarea.
 
 - **Afișați butonul Suspendare administrare pe ecranul pompei:** Ascunde sau afișează butonul **Suspendați** pe ecranul pompei Omnipod.
-- **Show Pulse Log button in Pod Management menu:** This setting is still listed, but the current version of the pump screen has no **Pulse Log** button.
+- **Afișați butonul Jurnal Puls în meniul Administrare pompă:** Această setare este încă listată, dar versiunea curentă a ecranului pompei nu are un buton **Jurnal Puls**.
 
-- **Show RileyLink Stats button in Pod Management menu:** Hide or display the **RileyLink Stats** button on the Omnipod pump screen.
+- **Afișați butonul Statistici RileyLink în meniul Administrare pompă:** Ascunde sau afișează butonul **Statistici RileyLink** pe ecranul pompei Omnipod.
 - **\*Detectare oră de vară/fus orar activată:** Permite detectarea automată a schimbărilor de fus orar dacă telefonul este folosit într-o zonă în care se aplică ora de vară.
 
 ### Schimbarea sau eliminarea unui dispozitiv activ de comunicare cu pompa (RileyLink)
 
-With many alternative models to the original RileyLink available (such as OrangeLink or EmaLink), or the need to have multiple or backup versions of the same pod communication device, you may need to switch to another device.
+Deoarece sunt disponibile multe modele alternative la RileyLink-ul original (cum ar fi OrangeLink sau EmaLink) sau este nevoie de mai multe dispozitive de comunicare cu pompa identice sau de rezervă, este posibil să trebuiască să treceți la alt dispozitiv.
 
-To switch, open the Omnipod pump screen (**Manage** > **Pump**), press **Pair RileyLink** and select the new device, as described in [RileyLink Setup](#OmnipodEros-rileylink-setup). The new device replaces the previously paired one.
+Pentru a trece la alt dispozitiv, deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**), apăsați **Asociați RileyLink** și selectați dispozitivul nou, așa cum este descris în [Configurare RileyLink](#OmnipodEros-rileylink-setup). Dispozitivul nou îl înlocuiește pe cel asociat anterior.
 
 ![Omnipod_Settings_2](../images/omnipod/Omnipod_Settings_2.png) ![RileyLink_Setup_2](../images/omnipod/RileyLink_Setup_2.png)
 
@@ -804,10 +804,10 @@ To switch, open the Omnipod pump screen (**Manage** > **Pump**), press **Pair Ri
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 you add a device with **Pair RileyLink** on the Omnipod pump screen instead of **RileyLink Configuration** in the Omnipod settings, and scanning starts automatically.
+Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 adăugați un dispozitiv cu **Asociați RileyLink** de pe ecranul pompei Omnipod, nu cu **Configurare RileyLink** din setările Omnipod, iar căutarea pornește automat.
 ```
 
-Nu există un buton separat pentru eliminarea unui dispozitiv asociat. If you stop using a RileyLink, simply pair the new one when you need it.
+Nu există un buton separat pentru eliminarea unui dispozitiv asociat. Dacă nu mai folosiți un RileyLink, asociați pur și simplu cel nou când aveți nevoie de el.
 
 ![RileyLink_Setup_Remove_1](../images/omnipod/RileyLink_Setup_Remove_1.png)
 
@@ -819,22 +819,22 @@ Nu există un buton separat pentru eliminarea unui dispozitiv asociat. If you st
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 there is no **Remove** button: pairing a new RileyLink replaces the previous one.
+Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 nu există butonul **Eliminați**: asocierea unui RileyLink nou îl înlocuiește pe cel anterior.
 ```
 
-## Status row and careportal
+## Rândul de stare și careportal
 
 Există câteva aspecte specifice modului în care pompa Omnipod diferă de pompele cu tub, mai ales după aplicarea unei pompe noi.
 
-The **insulin** and **cannula** ages in the [status row](#screens-sensor-level-battery) of the main screen are **reset** to 0 days and 0 hours **after each pod change**. Asta se face datorită modului în care pompa Omnipod este construită și funcționează. **Bateria pompei** și **rezervorul de insulină** sunt integrate înăuntrul fiecărei pompe. Deoarece pompa inserează canula direct în piele, la locul unde este aplicată pompa, pompele Omnipod nu folosesc un tub obișnuit. *Prin urmare, după schimbarea pompei, vechimea fiecăreia dintre aceste valori se resetează automat la zero.* **Vechimea bateriei pompei** nu este raportată, deoarece bateria din pompă durează întotdeauna mai mult decât pompa (maximum 80 de ore).
+Vechimea **insulinei** și a **canulei** din [rândul de stare](#screens-sensor-level-battery) al ecranului principal sunt **resetate** la 0 zile și 0 ore **după fiecare schimbare a pompei**. Asta se face datorită modului în care pompa Omnipod este construită și funcționează. **Bateria pompei** și **rezervorul de insulină** sunt integrate înăuntrul fiecărei pompe. Deoarece pompa inserează canula direct în piele, la locul unde este aplicată pompa, pompele Omnipod nu folosesc un tub obișnuit. *Prin urmare, după schimbarea pompei, vechimea fiecăreia dintre aceste valori se resetează automat la zero.* **Vechimea bateriei pompei** nu este raportată, deoarece bateria din pompă durează întotdeauna mai mult decât pompa (maximum 80 de ore).
 
-![Expanded status panel of a patch pump: cannula and insulin ages at 0h after a pod change, no pump battery row](../images/omnipod/Actions_Tab.png)
+![Panou de stare extins al unei pompe plasture: vechimea canulei și a insulinei este 0h după schimbarea pompei, fără rând pentru bateria pompei](../images/omnipod/Actions_Tab.png)
 
 ### Niveluri
 
 **Nivelul insulinei**
 
-Raportarea cantității de insulină din pompa Omnipod Eros nu este exactă. This is because it is not known exactly how much insulin was put in the pod, only that when the 2 beeps are triggered while filling the pod at least 80 units have been filled. O pompă poate ține maximum 200 de unități. Priming can also introduce variance as it is not an exact process. Cu ambii factori, driverul Omnipod a fost scris pentru a oferi cea mai bună aproximare a insulinei rămase în rezervor.
+Raportarea cantității de insulină din pompa Omnipod Eros nu este exactă. Motivul este că nu se știe exact câtă insulină a fost introdusă în pompă, ci doar că, atunci când se aud cele 2 semnale sonore la umplerea pompei, au fost umplute cel puțin 80 de unități. O pompă poate ține maximum 200 de unități. Amorsarea poate introduce și ea variații, deoarece nu este un proces exact. Cu ambii factori, driverul Omnipod a fost scris pentru a oferi cea mai bună aproximare a insulinei rămase în rezervor.
 
 > - **Peste 50 de unități** - raportează o valoare de 50+U atunci când mai mult de 50 de unități se află în rezervor.
 > - **Sub 50 de unități** - raportează o valoare calculată aproximativă a insulinei rămase în rezervor.
@@ -862,21 +862,21 @@ Pompele se defectează uneori din diferite motive, inclusiv din cauza unor probl
 
 ### Prevenirea erorii 49 de pompă
 
-Acest eșec este legat de o stare incorectă a pompei pentru o comandă sau o eroare în timpul unei comenzi de administrare a insulinei. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Acest eșec este legat de o stare incorectă a pompei pentru o comandă sau o eroare în timpul unei comenzi de administrare a insulinei. Înainte recomandam setarea sincronizării Nightscout pe *doar încărcare* pentru a preveni posibile erori. De la **AAPS** 4.0.2 așa este întotdeauna și nu este nimic de setat (vedeți [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Alerte de pompă indisponibilă
 
-We recommend setting pump unreachable alerts to **120 minutes**. Press the **Settings** (gear) icon at the top right of the main screen, select **Local alerts** > **Pump unreachable threshold** and set it to **120**.
+Vă recomandăm să setați alertele de pompă inaccesibilă la **120 de minute**. Apăsați pictograma **Setări** (roată dințată) din dreapta sus a ecranului principal, selectați **Alerte locale** > **Prag pompă inaccesibilă** și setați-l la **120**.
 
 (OmnipodEros-import-settings-from-previous-aaps)=
 ### Importați setările din AAPS anterior
 
 ```{admonition} Importing settings can end your active Pod
 :class: warning
-On the phone that is already running the Pod, leave **Also replace pump settings** unticked: the Pod session is kept and only the other settings are imported. Tick it only with a file exported during the Pod you are wearing now. Vedeți [Pompe fără tub](#ExportImportSettings-tubeless-pumps).
+Pe telefonul care folosește deja pompa, lăsați **Înlocuiți și setările pompei** nebifat: sesiunea pompei este păstrată și se importă doar celelalte setări. Bifați-o doar cu un fișier exportat în timpul pompei pe care o purtați acum. Vedeți [Pompe fără tub](#ExportImportSettings-tubeless-pumps).
 ```
 
-The safest way to reinstall **AAPS** is between two Pods:
+Cea mai sigură modalitate de a reinstala **AAPS** este între două pompe:
 
 1. Dezactivați sesiunea activă de pompă. Verificați dacă nu aveți o sesiune activă de pompă.
 2. Exportați-vă setările și stocați o copie într-un loc sigur.
@@ -886,7 +886,7 @@ The safest way to reinstall **AAPS** is between two Pods:
 
 ### Alerte driver Omnipod
 
-Please note that the Omnipod driver presents a variety of unique alerts on the **main screen**, most of them are informational and can be dismissed while some provide the user with an action to take to resolve the cause of the triggered alert. Un rezumat al principalelor alerte pe care este posibil să le întâlniți este prezentat mai jos:
+Rețineți că driverul Omnipod afișează o varietate de alerte specifice pe **ecranul principal**; majoritatea sunt informative și pot fi închise, iar unele oferă utilizatorului o acțiune de efectuat pentru a rezolva cauza alertei declanșate. Un rezumat al principalelor alerte pe care este posibil să le întâlniți este prezentat mai jos:
 
 #### Nicio pompă activă
 
@@ -898,11 +898,11 @@ Alertă informațională că pompa a fost suspendată.
 
 #### Setarea profilului bazalei a eșuat. Administrarea insulinei poate fi suspendată! Vă rugăm să reîmprospătați manual starea pompei pe ecranul pompei și să reluați administrarea dacă este necesar.
 
-Informational alert that the Pod basal profile setting has failed. Deschideți ecranul pompei Omnipod și apăsați **Actualizați**, apoi **Reluați administrarea** dacă este necesar.
+Alertă informativă că setarea profilului bazal al pompei a eșuat. Deschideți ecranul pompei Omnipod și apăsați **Actualizați**, apoi **Reluați administrarea** dacă este necesar.
 
 #### Nu s-a putut verifica dacă bolusul SMB a avut loc cu succes. Dacă sunteți sigur că bolusul nu a reușit, ar trebui să ștergeți manual intrarea SMB din Tratamente.
 
-Alert that the SMB bolus success could not be verified. Check the **Last Bolus** field on the Omnipod pump screen to see if the SMB succeeded. If it did not, remove the entry from the treatments.
+Alertă că succesul bolusului SMB nu a putut fi verificat. Verificați câmpul **Ultimul bolus** de pe ecranul pompei Omnipod pentru a vedea dacă SMB a reușit. Dacă nu a reușit, eliminați intrarea din tratamente.
 
 #### Nu este sigur dacă "sarcina bolus/RBT/SMB" s-a finalizat; vă rugăm verificați manual dacă a avut succes.
 
@@ -912,7 +912,7 @@ Iată câteva exemple de situații în care poate apărea o notificare de incert
 
 - **Bolusuri** - Bolusurile nesigure nu pot fi verificate automat. Notificarea va rămâne până la următorul bolus, dar o reîmprospătare manuală a pompei va șterge mesajul. *În mod implicit, semnalele sonore sunt activate pentru acest tip de notificare, deoarece utilizatorul va trebui să le verifice manual.*
 - **RBT, Stări pompă, Schimbări profil, Schimbări fus orar** - o reîmprospătare manuală a pompei va șterge mesajul.
-- **Pod Time Deviation -** When the time on the pod and the time on your phone differ too much, it is difficult for the AAPS loop to function and make accurate predictions and dosage recommendations. If the time difference between the pod and the phone is more than 5 minutes, a **Set time** button appears on the Omnipod pump screen. Press **Set time** to synchronize the time on the pod with the time on the phone. Dacă după aceea **Stare pompă** afișează **Suspendat**, apăsați **Reluați administrarea** pentru a continua funcționarea normală a pompei.
+- **Abaterea orei pompei -** Când ora de pe pompă și ora de pe telefon diferă prea mult, bucla AAPS funcționează greu și nu poate face predicții și recomandări de doze exacte. Dacă diferența de timp dintre pompă și telefon depășește 5 minute, pe ecranul pompei Omnipod apare un buton **Setați ora**. Apăsați **Setați ora** pentru a sincroniza ora de pe pompă cu ora de pe telefon. Dacă după aceea **Stare pompă** afișează **Suspendat**, apăsați **Reluați administrarea** pentru a continua funcționarea normală a pompei.
 
 ## Cele mai bune practici
 

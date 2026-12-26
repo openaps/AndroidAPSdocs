@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Kompatible telefoner
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@ Vi anbefaler sterkt at du holder din versjon av **AAPS** oppdatert, av sikkerhet
 
 ## Liste over testede telefoner
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Bidra ved å fylle ut [Google-skjemaet](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) og legge til oppsettet ditt!
+Vi har en liste over [testede maskinvareoppsett](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) som du kan [utforske i et brukervennlig grensesnitt](https://aaps-tested-hardware.ezebetes.com/). Bidra ved å fylle ut [Google-skjemaet](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) og legge til oppsettet ditt!
 
 Denne listen inneholder tilbakemeldinger fra brukere om bruk av en telefon sammen med **AAPS** og en bestemt pumpe og CGM. Den kan hjelpe deg med å sjekke om telefonen/pumpen/CGM-en din er brukt med suksess av andre brukere.
 

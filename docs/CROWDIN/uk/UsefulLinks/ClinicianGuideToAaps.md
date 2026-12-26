@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Для лікарів: вступ і посібник з AAPS
 
 ```{note}
 Ця сторінка - загальний вступ для лікарів. Востаннє її переглянуто в червні 2026 року. AAPS постійно розвивається, тому для найточнішої та найновішої інформації завжди звертайтеся до [основної документації AAPS](../index.md).
@@ -22,7 +22,7 @@
 
 Без системи закритої петлі людина з діабетом збирає дані зі своєї помпи та CGM, вирішує, що робити, і діє.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+За автоматизованої подачі інсуліну система робить те саме: вона збирає дані з помпи, CGM і те, що вводить користувач, використовує цю інформацію для розрахунків і вирішує, скільки інсуліну потрібно більше або менше (понад базальну швидкість або нижче неї), а потім за допомогою тимчасових базалів робить потрібні корекції, щоб утримати ГК у цільовому діапазоні або з часом повернути її туди.
 
 Якщо пристрій з AAPS зламався або вийшов із зони досяжності помпи, то коли закінчиться останній тимчасовий базал, помпа знову працює як звичайна помпа із заздалегідь запрограмованими швидкостями базалу.
 
@@ -37,7 +37,7 @@ With automated insulin delivery, the system does the same thing: it gathers data
 
 Коли пристрій зібрав ці дані, запускається алгоритм і ухвалює рішення на основі налаштувань (ISF, вуглеводний коефіцієнт, DIA, ціль тощо). Якщо потрібно, він надсилає помпі команди змінити швидкість подачі інсуліну.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+Вона також збирає з помпи та з того, що вводить користувач (в AAPS або на спареному телефоні-послідовнику), всю інформацію про болюси, спожиті вуглеводи та зміни тимчасових цілей, щоб використати її для розрахунку швидкості подачі інсуліну.
 
 ## Як система знає, що робити?
 

@@ -25,9 +25,9 @@ Pokud jste vy (nebo váš sledující v **AAPSClient**) stále synchronizovali p
 
 - Otevřete **[Konfigurace](../SettingUpAaps/ConfigBuilder.md) → Komunikace → NSClientV3**.
 - Zadejte **URL Nightscoutu** a **přístupový token** (NSClientV3 používá přístupový token, *ne* starý API secret – viz [vytvoření tokenu](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Vaše stránka Nightscout musí podporovat **API v3** (Nightscout 15 nebo novější). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
-- Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, a to na obou telefonech. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Vaše stránka Nightscout musí podporovat **API v3** (Nightscout 15 nebo novější). Od **AAPS** 4.0.2 to musí být Nightscout **15.0.9** nebo novější, viz [Potraviny se sdílejí přes Nightscout](#v4changes-food-sync).
+- Websockety jsou pro vzdálené ovládání z **AAPSClient** **povinné**, a to na obou telefonech. Od **AAPS** 4.0.2 pro ně není žádné nastavení, viz [Hlavní telefon do Nightscoutu jen nahrává](#v4changes-nightscout-upload-only).
+- Data, která do Nightscoutu zapsal **NSClient (v1)**, **Plná synchronizace** nepřebírá, viz [Hlavní telefon do Nightscoutu jen nahrává](#v4changes-nightscout-upload-only).
 ```
 
 Týká se to jen toho, jak aplikace komunikuje s Nightscoutem; vaše data v Nightscoutu se nemění.
@@ -111,7 +111,7 @@ V **AAPS** v4 je inzulín označený **AKTIVNÍ** v **Spravovat → Nastavení i
 
 Při aktualizaci **AAPS** zachová inzulín a DIA, které už byly uloženy v přepnutích profilu z v3. Pokud najde starší záznamy, u kterých je inzulín známý, ale DIA ne, použije pro ně výchozí DIA a jednou zobrazí zprávu, například *Starší záznamy nemají žádné trvání inzulínu, proto bylo pro Lyumjev použito 9,0 hodin. Zkontrolujte nastavení inzulínu — již převedené záznamy nebudou dodatečně aktualizovány.* Když ji uvidíte, zkontrolujte nastavení inzulínu.
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+Když [importujete nastavení](#ExportImportSettings-import-from-aaps-3) exportovaná z **AAPS** 3.x, inzulín z této zálohy se neimportuje. Po importu zkontrolujte inzulín označený **AKTIVNÍ** v **Spravovat → Nastavení inzulínu**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,59 +128,59 @@ V **AAPS** v3 **AAPSClient** ovládal **AAPS** zápisem ošetření z Péče do 
 V **AAPS** v4 se klient a hlavní telefon jednou **spárují** a každý příkaz je podepsaný. Hlavní telefon každý příkaz zkontroluje a potvrdí a klient nyní může podat i bolus.
 
 - Každý klient má **[roli](#client-master-control-roles)**, která omezuje, co smí dělat.
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Ošetření a změny zapsané přímo do Nightscoutu (web, jiné aplikace) se už nepoužijí, viz [Hlavní telefon do Nightscoutu jen nahrává](#v4changes-nightscout-upload-only).
 - Každý klient dostane **[vlastní token Nightscoutu](#client-master-control-own-token)** jen s oprávněními, která potřebuje.
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). S administrátorským tokenem na hlavním telefonu zobrazí hlavní telefon QR kód, který klienta nastaví a spáruje jedním naskenováním. Pokud jste dříve zadávali ošetření na webu Nightscoutu, zadávejte je místo toho na spárovaném klientovi.
+Na hlavním telefonu zapněte **Povolit ovládání z klienta** (ve výchozím stavu je vypnuté). Spárujte každý **AAPSClient** s hlavním telefonem: viz [Ovládání master ↔ klient](#client-master-control). S administrátorským tokenem na hlavním telefonu zobrazí hlavní telefon QR kód, který klienta nastaví a spáruje jedním naskenováním. Pokud jste dříve zadávali ošetření na webu Nightscoutu, zadávejte je místo toho na spárovaném klientovi.
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## Hlavní telefon do Nightscoutu jen nahrává
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+Do **AAPS** 4.0.1 jste mohli v nastavení NSClient zvolit, co **AAPS** do Nightscoutu nahrává a co z něj přebírá. Když bylo zapnuté ovládání z klienta, hlavní telefon byl v *zabezpečeném režimu* a z Nightscoutu žádné změny nepřebíral.
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+Od **AAPS** 4.0.2 je to jediný způsob, jak hlavní telefon funguje:
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- Hlavní telefon **nahrává** do Nightscoutu všechna svá data, včetně glykémií. Nastavení „**Nahrávat data do NS**“, „**Nahrávat glykémie do NS**“ (ve zdroji glykémie), všechna nastavení „**Přijímat ... z NS**“ a „**Použít websockety**“ jsou odstraněna.
+- Z Nightscoutu přebírá jen glykémii (když je jeho zdrojem glykémie **Glykémie z NS**), seznam potravin a data **Plné synchronizace**. Ošetření, dočasné cíle, změny profilu, změny režimu smyčky a smazání provedená na webu Nightscoutu nebo v jiných aplikacích se nepoužijí.
+- **Povolit ovládání z klienta** je ve výchozím stavu **vypnuté**, i ve Zjednodušeném režimu. Najdete ho v **Spravovat → Autorizovaní klienti** a v nastavení NSClient pod **Vzdálené ovládání**. Hlavní telefon, který už má spárované klienty, ho nechá zapnuté.
+- Hlavní telefon drží websocket otevřený, jen když je zapnuté **Povolit ovládání z klienta** nebo je jeho zdrojem glykémie Nightscout. Jinak kontroluje Nightscout každých 5 minut a alarmy a oznámení z Nightscoutu se nezobrazují.
+- **Plná synchronizace** přebírá jen data, která do Nightscoutu zapsalo hlavní zařízení **AAPS**. Data z jiných aplikací a data zapsaná přes staré API v1 Nightscoutu (například z **NSClient (v1)** nebo z editoru profilu v Nightscoutu) se nepřebírají. Chcete-li jednou převzít vše, vložte před spuštěním **Plné synchronizace** prázdný soubor s názvem `full_sync_all` do `AAPS/extra`. Viz [Co hlavní zařízení přebírá z Nightscoutu](#client-master-control-hardened-mode).
+- **AAPSClient** přebírá z Nightscoutu vše, jako dosud.
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+Po aktualizaci zobrazí **AAPS** a **AAPSClient** jednou oznámení, které změnu vysvětlí. Nová instalace ho nezobrazí.
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+Pokud jste dříve zadávali ošetření, dočasné cíle nebo změny profilu na webu Nightscoutu nebo v jiných aplikacích, použijte místo toho spárovaný **AAPSClient**: na hlavním telefonu zapněte **Povolit ovládání z klienta** a klienta spárujte, viz [Ovládání master ↔ klient](#client-master-control).
 ```
 
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Potraviny se sdílejí přes Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Do verze **AAPS** 4.0.1 se seznam potravin načetl z Nightscoutu jen při **plné synchronizaci** a změna potraviny provedená v **AAPS** se do Nightscoutu neposlala.
 
-From **AAPS** 4.0.2:
+Od **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Potravina přidaná nebo změněná v Nightscoutu se dostane do **AAPS** bez **plné synchronizace**.
+- Hlavní telefon nahrává své změny potravin do Nightscoutu. Je to jediný telefon, který zapisuje potraviny do Nightscoutu.
+- Spárovaný **AAPSClient** s rolí **Pečovatel** nebo vyšší mění potraviny přes hlavní telefon, stejně jako ostatní záznamy. Když klient není spárovaný, nemůže se spojit s hlavním telefonem nebo má nižší roli, je jeho seznam potravin jen pro čtení.
+- Potravina smazaná v Nightscoutu (ne v **AAPS**) může v hlavním telefonu zůstat. Potraviny odstraňujte v **AAPS**.
+- **AAPS** potřebuje Nightscout **15.0.9** nebo novější. Se starším Nightscoutem může změna z **AAPS** selhat u potraviny, která byla vytvořena v editoru potravin Nightscoutu, a editor potravin stále zobrazuje potraviny, které **AAPS** odstranil. **AAPS** pak zobrazí oznámení *„Nightscout … není podporován“*. Synchronizace pokračuje.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Než aktualizujete **AAPS**, aktualizujte svůj web Nightscout na verzi 15.0.9 nebo novější, viz [aktualizace vašeho webu](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

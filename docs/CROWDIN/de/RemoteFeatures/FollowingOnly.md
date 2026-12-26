@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Nur folgen (keine Fernsteuerung)
 
 Zusätzlich zu den Möglichkeiten zum Folgen _und_ der Remote-Steuerung von **AAPS**, die unter [Remote-Steuerung](../RemoteFeatures/RemoteControl.md)beschrieben werden, gibt es mehrere zusätzliche Apps und Geräte, die die Community entwickelt hat, um leicht den Werten (Glukosewerte und anderen Informationen) folgen zu können, ohne mit **AAPS** zu interagieren.
 
@@ -62,7 +62,7 @@ Vorteile (von Nutzenden gemeldet):
 
 * Intelligentes Schlummern, sodass es keinen Alarm gibt, wenn der Glukosewert sich in die richtige Richtung bewegt
 
-* Es gibt einen Reiter "Care" (Behandlungen) auf dem neue temporäre Ziele für einen bestimmten Zeitraum gesetzt, temporäre Ziele gestoppt und Kohlenhydrate eingegeben werden können. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Es gibt einen Reiter "Care" (Behandlungen) auf dem neue temporäre Ziele für einen bestimmten Zeitraum gesetzt, temporäre Ziele gestoppt und Kohlenhydrate eingegeben werden können. **AAPS** übernimmt diese Änderungen nicht aus Nightscout. Sie ändern also nicht, was **AAPS** tut.
 
 Nachteile (von Nutzenden gemeldet)
 

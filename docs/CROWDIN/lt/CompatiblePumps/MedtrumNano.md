@@ -105,7 +105,7 @@ Pastaba: begarsiu režimu **AAPS** vis tiek skleidžia aliarmo garsą, priklauso
 Rekomenduojame palikti įjungtą, jei pompos aliarmai nustatyti į **Be garso**. Bet kuriuo atveju šie įspėjimai rodomi ir Medtrum pompos ekrane, eilutėje [Aktyvūs aliarmai](#medtrum-active-alarms).
 
 (medtrum-patch-expiration)=
-#### Patch Expiration
+#### Rezervuaras išsijungs
 
 ***Numatyta: įjungta.***
 
@@ -350,11 +350,11 @@ Ekrane gali būti rodomos šios eilutės. Kai kurios eilutės rodomos tik tada, 
 
 (nano-reset-alarms)=
 
-### Reset alarms
+### Atstatyti aliarmus
 
 Mygtukas **Atstatyti aliarmus** pompos ekrane rodomas tik tada, kai pompa pati sustabdė insulino tiekimą, pavyzdžiui, po paros insulino limito aliarmo. Paspauskite jį, kad atstatytumėte aliarmus ir atnaujintumėte insulino tiekimą.
 
-![Reset alarms](../images/medtrum/ResetAlarms.png)
+![Atstatyti aliarmus](../images/medtrum/ResetAlarms.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -375,7 +375,7 @@ Po nustatymų importavimo tvarkyklė sinchronizuoja istoriją su pompa. Tai gali
 
 (medtrum-nano-troubleshooting)=
 
-## Troubleshooting
+## Trikčių šalinimas
 
 ### Ryšio problemos
 

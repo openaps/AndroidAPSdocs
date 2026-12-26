@@ -76,7 +76,7 @@ Kullandığınız insülini onaylayın. Patch, hızlı etkili U-100 insülin ger
 
 ### Patch'i insülinle doldurun
 
-Ne kadar süre takacağınızı göz önünde bulundurarak Patch'i 50 ile 300 Ü arasında insülinle doldurun. Doldurma talimatlarına ihtiyacınız varsa **İnsülin Rehberi** düğmesine basın. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Ne kadar süre takacağınızı göz önünde bulundurarak Patch'i 50 ile 300 Ü arasında insülinle doldurun. Doldurma talimatlarına ihtiyacınız varsa **İnsülin Rehberi** düğmesine basın. Ardından **İleri**'ye dokunun ve doldurduğunuz insülin miktarını ayarlayın; **AAPS** bu değeri kalan insülini göstermek için kullanır. **İnsülin Rehberi**, resmi uygulamadaki gibi, şırıngayı hazırlamak için yaklaşık 1 mL hava ve 1 mL insülin kullanır.
 
 ### Patch'i bağlayın
 
@@ -140,7 +140,7 @@ Patch üç düzeyde olay bildirir. Hepsi **AAPS** bildirimleri olarak gösterili
 * **Otomatik kapanma**: Otomatik kapanma uyarısı yok sayıldığı için Patch durdu. Bazal iletimi yeniden başlatmak için **İnsülini Başlat** düğmesine basın.
 * **Patch uygulama zaman aşımı**, **Tanılama Başarısız Oldu**, **Patch hatası**, **Tıkanma** ve **İğne Yerleştirme Hatası**: Patch'i devre dışı bırakın ve değiştirin.
 
-### Alerts
+### Alarmlar
 
 İnsülin iletimi devam eder, ancak dikkat etmeniz gereken bir durum vardır:
 

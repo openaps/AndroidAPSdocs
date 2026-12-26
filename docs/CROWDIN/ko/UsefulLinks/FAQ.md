@@ -32,7 +32,7 @@ AAPS는 펌프를 제어하고 인슐린을 주입하는 데 사용됩니다. �
 
 ### 루프를 사용할 때 실제로 알아야 할 점은 무엇입니까?
 
-#### Password protection
+#### 비밀번호 보호
 
 설정을 쉽게 바꾸지 못하게 하려면 비밀번호, PIN 또는 휴대폰의 생체 인증(지문, 얼굴)으로 보호할 수 있습니다. **설정** > **보안** > **설정 보안**을 열고 보호 방식을 선택하십시오. 같은 곳에서 앱 전체 또는 볼러스만 보호할 수도 있습니다. 자세한 내용은 [설정 보안](#Preferences-settings-protection)을 참조하십시오.
 
@@ -69,7 +69,7 @@ AAPS 메인 화면의 [루프 아이콘](#AapsScreens-loop-status)으로 펌프 
 인슐린 펌프 치료를 하는 다른 제1형 당뇨병(T1D) 환자와 같은 응급 장비를 가지고 다녀야 합니다. AAPS로 루프를 사용할 때는 다음 추가 장비를 몸에 지니거나 가까이에 두는 것을 강력히 권장합니다:
 
 * 스마트폰, 워치, (필요한 경우) BT 리더기 또는 Link 장치를 충전할 보조 배터리와 케이블
-* Pump batteries
+* 펌프 배터리
 * 휴대폰과 클라우드(예: Google Drive, Dropbox)에 있는 백업에 접근할 수 있어야 다른 휴대폰에 AAPS를 다시 설정할 수 있습니다([백업 만들기와 복원하기](../Maintenance/ExportImportSettings.md) 참조): 
   * AAPS와 사용하는 다른 앱(예: xDrip, Juggluco, BYODA)의 현재 [apk](../SettingUpAaps/BuildingAaps.md),
   * 키 저장소 파일(apk를 빌드할 때 만든 파일)과 그 비밀번호,
@@ -90,7 +90,7 @@ AAPS 메인 화면의 [루프 아이콘](#AapsScreens-loop-status)으로 펌프 
 
 고정할 수 있습니다. CGM/FGM을 밴드로 고정하는 위팔용 밴드를 구입할 수도 있습니다(Google, eBay 또는 Amazon에서 검색하십시오).
 
-## APS algorithm
+## APS 알고리즘
 
 ### 프로파일의 DIA가 다른데도 OpenAPS AMA에 "dia: 3"이 표시되는 이유는 무엇입니까?
 
@@ -100,9 +100,9 @@ AAPS 메인 화면의 [루프 아이콘](#AapsScreens-loop-status)으로 펌프 
 
 AMA에서 DIA는 실제로 '인슐린 작용 시간'을 뜻하지 않습니다. 예전에 DIA와 연결되어 있던 매개변수입니다. 지금은 '교정이 몇 시간 안에 끝나야 하는가'를 뜻합니다. IOB 계산과는 아무 관계가 없습니다. OpenAPS SMB에서는 이 매개변수가 더 이상 필요하지 않습니다.
 
-## Other settings
+## 기타 설정
 
-### Nightscout settings
+### Nightscout 설정
 
 (FAQ-nsclient-blocked)=
 
@@ -116,7 +116,7 @@ NSClient 상태에 데이터를 보내지 않는 이유가 표시됩니다:
 
 [NSClient 연결 설정](#Preferences-nsclient)을 확인하십시오: **모바일 데이터 사용**, **로밍 사용**, **WiFi 사용**, **WiFi SSID**, **배터리 사용 중 동기화**, **충전 중 동기화**.
 
-### CGM settings
+### CGM 설정
 
 (FAQ-advanced-filtering)=
 
@@ -124,9 +124,9 @@ NSClient 상태에 데이터를 보내지 않는 이유가 표시됩니다:
 
 **항상 SMB 활성화**와 **탄수화물 후 SMB 활성화**는 [신뢰할 수 있는 혈당 데이터 소스](#GettingStarted-TrustedBGSource)에서만 사용할 수 있습니다: 측정값이 어느 센서에서 오는지 **AAPS**에 알려 줄 수 있는 센서와 CGM 앱입니다. 다른 혈당 출처를 사용하면 **AAPS**는 이 두 옵션을 끄고 이 메시지를 표시합니다. 신뢰할 수 있는 소스 목록을 확인하고, 내 센서가 목록에 있다면 그 센서에 표시된 CGM 앱 중 하나를 사용하는지 확인하십시오. [혈당 데이터 평활화](../CompatibleCgms/SmoothingBloodGlucoseData.md)도 참조하십시오.
 
-### Pump
+### 펌프
 
-#### Batteries
+#### 배터리
 
 루프는 일반 사용보다 펌프 배터리를 더 빨리 소모할 수 있습니다. 시스템이 수동 사용자보다 훨씬 자주 블루투스로 통신하기 때문입니다. 배터리 잔량이 25%가 되면 교체하는 것이 가장 좋습니다. 그때부터 통신이 어려워지기 때문입니다. Nightscout 사이트에서 PUMP_WARN_BATT_P 변수를 사용하여 펌프 배터리 경고 알람을 설정할 수 있습니다. 배터리 수명을 늘리는 요령은 다음과 같습니다:
 
@@ -143,7 +143,7 @@ NSClient 상태에 데이터를 보내지 않는 이유가 표시됩니다:
 
 레저버는 펌프에서 직접 교체해야 하며, 그다음 교체 기록이 **AAPS**에 저장됩니다. 단계별 [펌프 레저버와 캐뉼라 교체 안내](#pumps-cannulas-changing-reservoir-and-cannula)를 따르십시오.
 
-### Wallpaper
+### 배경화면
 
 휴대폰용 AAPS 배경화면은 [스마트폰 페이지](#Phones-phone-wallpaper)에서 찾을 수 있습니다.
 
@@ -151,7 +151,7 @@ NSClient 상태에 데이터를 보내지 않는 이유가 표시됩니다:
 
 아래의 많은 상황은 한 번만 [장면](#scenes)으로 준비해 두면 됩니다: 한 번 탭으로 프로파일, 임시 목표, 기타 설정을 바꾸는 프리셋입니다. **AAPS**는 *운동*, *수면*, *음주*, *목욕* 같은 기본 템플릿을 제공합니다.
 
-#### Hygiene
+#### 위생
 
 (what-to-do-when-taking-a-shower-or-bath)=
 
@@ -163,7 +163,7 @@ NSClient 상태에 데이터를 보내지 않는 이유가 표시됩니다:
 
 직업에 따라 근무일에는 다른 치료 계수를 사용할 수도 있습니다. 루프 사용자는 평소 근무일에 맞춰 [프로파일 전환](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)을 고려해야 합니다. 예를 들어 몸을 덜 쓰는 일(예: 책상에 앉아서 하는 일)을 한다면 100%보다 높은 프로파일로, 하루 종일 서서 움직인다면 100%보다 낮은 프로파일로 전환할 수 있습니다. 평소보다 훨씬 이르거나 늦게 일하거나 교대 근무를 한다면, 높거나 낮은 임시 목표 또는 [프로파일 시간 이동](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile)도 고려할 수 있습니다. 두 번째 프로파일(예: '집'과 '근무일')을 만들어 매일 실제로 필요한 프로파일로 프로파일 전환을 하거나, 근무일 설정을 [장면](#scenes)으로 저장할 수도 있습니다.
 
-### Leisure activities
+### 여가 활동
 
 (FAQ-sports)=
 
@@ -189,7 +189,7 @@ NSClient 상태에 데이터를 보내지 않는 이유가 표시됩니다:
 
 '자유'롭게 지내기 위해 펌프를 뺄 수 있지만, IOB 계산이 정확하도록 AAPS에 알려야 합니다. [위의 설명](#FAQ-disconnect-pump)을 참조하십시오.
 
-#### Drinking alcohol
+#### 음주
 
 알고리즘이 알코올의 영향을 받은 혈당을 올바르게 예측할 수 없으므로, 폐쇄 루프 모드에서 음주는 위험합니다. AAPS의 다음 기능을 사용하여 나에게 맞는 대처 방법을 직접 찾아야 합니다:
 
@@ -201,7 +201,7 @@ NSClient 상태에 데이터를 보내지 않는 이유가 표시됩니다:
 
 음주할 때는 항상 CGM을 지켜보고, 필요하면 탄수화물을 먹어 저혈당을 직접 막아야 합니다.
 
-#### Sleeping
+#### 수면
 
 ##### 모바일 신호와 Wi-Fi 전파 없이 밤에 루프를 사용하려면 어떻게 합니까?
 
@@ -225,15 +225,15 @@ NSClient 상태에 데이터를 보내지 않는 이유가 표시됩니다:
 
 Dana R과 Dana R Korean에서는 아무것도 할 필요가 없습니다. 다른 펌프는 [시간대 변경과 서머타임](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) 페이지에서 자세한 내용을 확인하십시오.
 
-### Medical topics
+### 의료 관련 주제
 
-#### Hospitalization
+#### 입원
 
 AAPS와 DIY 루프에 대한 정보를 담당 의료진과 공유하고 싶다면 [임상의를 위한 AAPS 일반 소개와 가이드](../UsefulLinks/ClinicianGuideToAaps.md)를 인쇄할 수 있습니다.
 
 #### 내분비내과 의사 진료
 
-##### Reporting
+##### 보고서
 
 Nightscout 보고서(https://YOUR-NS-SITE.com/report)를 보여 주거나 [Nightscout Reporter](https://nightscout-reporter.zreptil.de/)를 확인하십시오.
 
@@ -277,7 +277,7 @@ dev 버전은 실제 루프용이 아니라 테스트용입니다: 계속하기 
 
 힌트: 기존 로그 파일을 복사하고 이름을 "engineering_mode"로 바꾸십시오(주의: 파일 확장자 없음!).
 
-### Objectives
+### 목표
 
 #### 목표에서 막혀서 도움이 필요합니다.
 
@@ -397,7 +397,7 @@ dev 버전은 실제 루프용이 아니라 테스트용입니다: 계속하기 
 
 #### Nightscout 웹사이트에서 입력한 처치가 적용되지 않습니다
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). 대신 페어링된 **AAPSClient**에서 입력하십시오.
+**AAPS**는 Nightscout 웹사이트나 다른 앱이 아니라 페어링된 클라이언트의 변경 사항만 받습니다([마스터가 Nightscout에서 받는 것](#client-master-control-hardened-mode) 참조). 대신 페어링된 **AAPSClient**에서 입력하십시오.
 
 ### 알림과 경고
 

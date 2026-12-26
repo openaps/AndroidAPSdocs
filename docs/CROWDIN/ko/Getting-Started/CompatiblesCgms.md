@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                 | [Juggluco](../CompatibleCgms/Juggluco.md) 또는 SI 앱 (패치된 SI 앱 또는 Sibionics 앱 사용)                                                  |
 | Sinocare                                                                      | Sino 앱 (패치된 Sino 앱 사용)                                                                                                          |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)            | MicroTech CGM 앱                                                                                                                 |
-| Instara                                                                       | Instara (Instara 앱 사용)                                                                                                          |
+| [Instara](../CompatibleCgms/Instara.md)                                       | Instara (Instara 앱 사용)                                                                                                          |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide   | xDrip 동반 앱(Companion App) 또는 [Juggluco](../CompatibleCgms/Juggluco.md)                                                          |
 | 공식 앱이 알림에 혈당 값을 표시하는 모든 CGM (Dexcom, Medtronic, Eversense, …)                 | 알림 읽기                                                                                                                           |
 
@@ -68,7 +69,7 @@
 
 **AAPS**는 마지막으로 받은 **혈당** 값에 적힌 센서를 확인합니다. 어느 **혈당** 출처에서 온 값인지는 상관없습니다. **혈당** 출처를 바꾼 뒤에는 새 출처에서 첫 측정값이 들어온 다음에야 **SMB** "항상" 설정이 나타납니다.
 
-| Sensor          |                                                                        CGM 앱                                                                        |
+| 센서              |                                                                        CGM 앱                                                                        |
 | --------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------:|
 | Dexcom G6       |                           BYODA, xDrip (**Direct, Native**), <br/>Dexcom 앱 ([알림 읽기](#DexcomG6-notification-reader))                           |
 | Dexcom G7       | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (xDrip 없이 **xDrip broadcast**), <br/>Dexcom 앱 ([알림 읽기](#DexcomG7-notification-reader)) |

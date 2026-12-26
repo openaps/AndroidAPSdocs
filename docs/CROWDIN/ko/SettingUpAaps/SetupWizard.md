@@ -31,7 +31,7 @@
 
 권한을 허용하면 패널이 닫히고 환영 화면에 "**다음**" 버튼이 표시됩니다. "**다음**"을 눌러 계속하십시오:
 
-![Welcome](../images/setup-wizard/Wizard-Welcome.png)
+![환영합니다](../images/setup-wizard/Wizard-Welcome.png)
 
 ## 필요한 권한
 
@@ -70,7 +70,7 @@ AAPS의 하위 디렉터리는 **선택하지 마십시오**.
 
 ![폴더 접근 허용](../images/setup-wizard/Wizard-Permissions-Directory-Allow.png)
 
-### Notifications
+### 알림
 
 Android에서는 앱이 알림을 보내려면 특별한 권한이 필요합니다.
 
@@ -150,7 +150,7 @@ Android 16에서는 다음 단계를 따르십시오. 다른 버전에서는 제
 
 ![권한 허용됨](../images/setup-wizard/Wizard-Permissions-Granted.png)
 
-## Master password
+## 마스터 비밀번호
 
 **AAPS**의 구성에는 민감한 데이터(_예:_ Nightscout 서버의 액세스 토큰)가 들어 있으므로, 여기에서 설정하는 비밀번호로 암호화됩니다.
 
@@ -191,7 +191,7 @@ Android 16에서는 다음 단계를 따르십시오. 다른 버전에서는 제
 
 혈당 값의 단위가 mg/dL인지 mmol/L인지 선택한 다음 "**다음**" 버튼을 누르십시오:
 
-![Units](../images/setup-wizard/Wizard-Units.png)
+![단위](../images/setup-wizard/Wizard-Units.png)
 
 ## 화면 설정
 
@@ -249,7 +249,7 @@ TIR(범위 내 시간)을 분석하는 범위는 리포팅 서버에서 따로 �
 
 **연결 설정** — 데이터를 어떻게 전송할지 선택합니다. 보호자는 "**모바일 데이터 사용**"을 반드시 켜야 합니다. 그렇지 않으면 돌보는 사람(_예:_ 아이)의 휴대폰이 Wi-Fi 범위 밖에서, _예를 들어_ 학교에 가는 길에 업로드할 수 없습니다. 다른 사용자는 데이터나 배터리를 아끼기 위해 모바일 데이터 전송을 끌 수 있습니다. 잘 모르겠다면 모두 켜 두십시오.
 
-![Connection settings](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
+![연결 설정](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
 
 **고급 설정** — 앱이 다시 시작될 때 Nightscout에서 보고 싶다면 "**앱 시작 이벤트 기록**"을 켜십시오(보호자에게 유용합니다). "**오류로 공지 생성**"과 "**필요 탄수화물로 공지 생성**"은 켜 두십시오. "**느린 동기화 사용**"은 꺼 두십시오. Nightscout 서버가 많은 데이터를 처리하는 데 느릴 때만 사용합니다.
 
@@ -261,11 +261,11 @@ TIR(범위 내 시간)을 분석하는 범위는 리포팅 서버에서 따로 �
 
 **AAPS** 버전 4부터 **AAPSClient**를 실행하는 클라이언트 기기를 이 휴대폰(**마스터**)과 **페어링**하여, Nightscout를 통해 보내는 서명된 명령으로 이 휴대폰을 제어할 수 있습니다. 이것이 **AAPS**를 원격으로 제어하는 새로운 권장 방법입니다. 자세한 설명과 설정은 [마스터 ↔ 클라이언트 제어](../RemoteFeatures/ClientMasterControl.md)를 참조하십시오.
 
-지금 이 화면에서 구성할 것은 없습니다. 나중에 언제든지 **관리 → 허가된 클라이언트**에서 클라이언트를 페어링할 수 있습니다. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+지금 이 화면에서 구성할 것은 없습니다. 나중에 언제든지 **관리 → 허가된 클라이언트**에서 클라이언트를 페어링할 수 있습니다. 그곳에서 **클라이언트 제어 허용**을 켤 때까지 클라이언트 제어는 꺼져 있습니다. 그런 다음 **QR 코드**(클라이언트에 Nightscout도 설정해 줍니다) 또는 **PIN**으로 클라이언트를 추가하고 **역할**을 지정합니다.
 
 - "**허가된 클라이언트**" — 이 마스터를 제어할 수 있는 페어링된 클라이언트 기기를 관리합니다.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+이 화면은 이 휴대폰이 Nightscout로 무엇을 하는지도 설명합니다: 다른 휴대폰의 변경 사항은 클라이언트 제어를 통해서만 받고 Nightscout 웹사이트나 다른 앱에서는 받지 않으며, 모든 데이터를 Nightscout에 업로드합니다. 새 휴대폰에 이력을 불러오려면 NSClient의 **전체 동기화**를 사용하십시오. [마스터가 Nightscout에서 받는 것](#client-master-control-hardened-mode)을 참조하십시오.
 
 ![클라이언트 제어](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -280,9 +280,9 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 "**다음**"을 눌러 다음 화면으로 가십시오.
 
-![Name](../images/setup-wizard/Wizard-Name.png)
+![이름](../images/setup-wizard/Wizard-Name.png)
 
-## Patient type
+## 환자 유형
 
 여기에서 "환자 유형"을 선택합니다. **AAPS** 소프트웨어는 환자의 나이에 따라 다른 제한을 사용하므로 이 선택은 중요합니다. 이것은 보안과 안전을 위해 중요합니다.
 
@@ -334,14 +334,14 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![혈당 출처](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". 아래 예에서는 **BYODA**가 선택되어 있습니다. 어떤 출처는 이 단계에서 구성할 것이 없으므로, 보통 바로 다음 화면으로 갈 수 있습니다:
+소스를 선택하면 해당 카드가 펼쳐지고 소스 자체 화면을 여는 "**플러그인 열기**"가 표시됩니다. 설정이 있는 소스(예: **xDrip+** 또는 **BYODA**)에는 "**설정**"도 표시됩니다. 아래 예에서는 **BYODA**가 선택되어 있습니다. 어떤 출처는 이 단계에서 구성할 것이 없으므로, 보통 바로 다음 화면으로 갈 수 있습니다:
 
 ![혈당 출처 설정](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
 선택한 후 "**다음**"을 눌러 다음 화면으로 가십시오.
 
 (setup-wizard-profile)=
-## Profile
+## 프로파일
 
 이제 설정 마법사에서 매우 중요한 부분으로 들어갑니다.
 
@@ -358,7 +358,7 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 
 "**프로파일**" 버튼을 눌러 프로파일 편집기를 여십시오:
 
-![Profile](../images/setup-wizard/Wizard-Profile.png)
+![프로파일](../images/setup-wizard/Wizard-Profile.png)
 
 편집기는 빈 상태로 열립니다("사용 가능한 기록 없음"). 아래쪽의 "**+**" 버튼을 눌러 새 프로파일을 만드십시오:
 
@@ -405,7 +405,7 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 
 왼쪽 위의 "**X**"를 눌러 편집기를 닫으십시오. 그러면 프로파일 요약에 이름, 하루 총 기저량(∑), 단위, IC와 ISF 값이 그래프와 함께 표시됩니다:
 
-![Save](../images/setup-wizard/Wizard-Profile-Save.png)
+![저장](../images/setup-wizard/Wizard-Profile-Save.png)
 
 ```{admonition} Several defined but only one active profile
 :class: note
@@ -431,13 +431,13 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 
 이제 프로파일이 활성화되었습니다. "**다음**"을 눌러 다음 화면으로 가십시오.
 
-## Insulin pump
+## 인슐린 펌프
 
 이제 인슐린 펌프를 선택합니다. 사용하는 [인슐린 펌프](../Getting-Started/CompatiblePumps.md)의 문서를 읽으십시오.
 
 목록을 스크롤하여 펌프를 선택하십시오. 이 예에서는 "**가상 펌프**"를 사용합니다. 아직 배우는 중이고 실제 펌프를 연결하지 않았을 때 유용합니다:
 
-![Pump](../images/setup-wizard/Wizard-Pump.png)
+![펌프](../images/setup-wizard/Wizard-Pump.png)
 
 많은 펌프가 지원됩니다. 아래로 스크롤하여 사용하는 펌프를 찾으십시오:
 
@@ -453,7 +453,7 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 
 "**다음**"을 눌러 다음 화면으로 가십시오.
 
-## APS algorithm
+## APS 알고리즘
 
 APS 알고리즘으로 OpenAPS SMB 알고리즘을 사용하십시오. 이름과 달리, 알고리즘의 SMB 기능은 여러분이 AAPS에 익숙해지고 처음 몇 개의 목표를 마칠 때까지 비활성화되어 있습니다. 어쨌든 OpenAPS SMB는 OpenAPS AMA보다 새롭고 일반적으로 더 좋습니다.
 
@@ -480,7 +480,7 @@ OpenAPS AMA는 가장 기본적인 알고리즘이며, 높은 혈당을 교정�
 
 표준 민감도 플러그인으로 "**민감도 Oref1**"을 선택된 그대로 두십시오:
 
-![Sensitivity](../images/setup-wizard/Wizard-Sensitivity.png)
+![민감도](../images/setup-wizard/Wizard-Sensitivity.png)
 
 "**설정**"을 누르면 흡수 설정을 확인할 수 있습니다. 지금은 기본값(_예:_ 흡수 종료 시간 6시간)으로 충분합니다.
 
@@ -494,7 +494,7 @@ OpenAPS AMA는 가장 기본적인 알고리즘이며, 높은 혈당을 교정�
 
 "**목표 열기**"를 누르십시오:
 
-![Objectives](../images/setup-wizard/Wizard-Objectives.png)
+![목표](../images/setup-wizard/Wizard-Objectives.png)
 
 지금은 설정이 이 목표를 완료할 만큼 완전히 준비되지 않았더라도 여기서 목표 1을 시작합니다. 하지만 이것이 시작입니다.
 

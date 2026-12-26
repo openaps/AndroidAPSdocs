@@ -419,7 +419,7 @@ xDrip Overview 화면 왼쪽 위의 햄버거 메뉴를 누르고 **System Statu
 
 (minimallooper-troubleshooting)=
 
-### Troubleshooting
+### 문제 해결
 
 #### NFC로 센서를 스캔할 수 없음
 

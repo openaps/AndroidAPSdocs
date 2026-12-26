@@ -1,6 +1,6 @@
 <!-- Android Studio Build, FKA Computer Build. Preserve filenames to avoid breaking URLs. -->
 
-# Android Studio Build
+# Construirea în Android Studio
 
 Aceasta este metoda tradițională de a construi aplicația AAPS.
 
@@ -8,16 +8,16 @@ Puteți construi aplicația fără calculator folosind metoda [Construirea în b
 
 ## Construiți aplicația, nu o descărcați
 
-**Aplicația AAPS (un fișier apk) nu este disponibilă pentru descărcare, din cauza reglementărilor privind dispozitivele medicale. It is legal to build the app for your own use, but you must not give a copy to others!**
+**Aplicația AAPS (un fișier apk) nu este disponibilă pentru descărcare, din cauza reglementărilor privind dispozitivele medicale. Este legal să construiți aplicația pentru uz propriu, dar nu aveți voie să dați o copie altor persoane!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Pentru detalii, consultați [FAQ pentru cei care folosesc bucla](../UsefulLinks/FAQ.md).
 
 ---
 
 (Building-APK-Recomded-specification-of-computer-for-building-apk-file)=
 ## Specificații pentru calculator și software pentru construirea AAPS
 
-* A specific **[Android Studio](https://developer.android.com/studio/)** version may be required to build the apk. Vedeți tabelul de mai jos:
+* Pentru a construi fișierul apk, poate fi necesară o anumită versiune de **[Android Studio](https://developer.android.com/studio/)**. Vedeți tabelul de mai jos:
 
 | Versiune AAPS           | Versiunea<br/>Android Studio<br/>preferată | Versiunea<br/>Android Studio<br/>alternativă | Gradle | JVM |
 | ----------------------- | ------------------------------------------------------ | -------------------------------------------------------- | ------ |:--- |
@@ -30,13 +30,13 @@ See [FAQ page](../UsefulLinks/FAQ.md) for details.
 | [3.3.2.1](#version3321) | Narwhal (2025.1.2)                                     | testat până la Quail 4                                   | 8.13   | 21  |
 | [3.4.2.6](#version3426) | Panda 2 (2025.3.2)                                     | testat până la Quail 4                                   | 9      | 21  |
 | [4.0.0](#version400)    | Rabbit 2 (2026.2.2)                                    | Rabbit 2 (2026.2.2)                                      | 9.8    | 21  |
-| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                    | Latest                                                   | 9.9    | 21  |
+| [4.0.1](#version401)    | Rabbit 2 (2026.2.2)                                    | Ultima                                                   | 9.9    | 21  |
 
-The "preferred version" is packaged with the appropriate JVM version. Versiunea preferată este și versiunea minimă pe care o puteți folosi pentru a construi **AAPS**. **NU** veți putea construi cu o versiune mai veche decât cea „preferată”. Dacă folosiți o altă versiune, pot apărea probleme legate de versiunea JVM. See the [Troubleshooting Android Studio](#troubleshooting_androidstudio-uncommitted-changes) page to help solve these issues. If your current Android Studio version is not listed in the table, you must update it first.
+„Versiunea preferată” vine împreună cu versiunea potrivită de JVM. Versiunea preferată este și versiunea minimă pe care o puteți folosi pentru a construi **AAPS**. **NU** veți putea construi cu o versiune mai veche decât cea „preferată”. Dacă folosiți o altă versiune, pot apărea probleme legate de versiunea JVM. Consultați pagina [Depanare Android Studio](#troubleshooting_androidstudio-uncommitted-changes) pentru a rezolva aceste probleme. Dacă versiunea dumneavoastră actuală de Android Studio nu se află în tabel, trebuie mai întâi să o actualizați.
 
-The Gradle version is linked to the source code, you will always get the correct Gradle version when downloading / updating the source code. It is mentioned here for reference only, you don't have to take action on it.
+Versiunea Gradle este legată de codul sursă, deci veți primi întotdeauna versiunea corectă de Gradle când descărcați sau actualizați codul sursă. Este menționată aici doar ca referință; nu trebuie să faceți nimic în legătură cu ea.
 
-* [Windows 32-bit systems](#troubleshooting_androidstudio-unable-to-start-daemon-process) are not supported by Android Studio. Please keep in mind that both **64 bit CPU and 64 bit OS are mandatory condition.** If your system DOES NOT meet this condition, you have to change affected hardware or software or the whole system.
+* Sistemele Windows pe 32 de biți [nu sunt acceptate](#troubleshooting_androidstudio-unable-to-start-daemon-process) de Android Studio. Rețineți că **atât un procesor (CPU) pe 64 de biți, cât și un sistem de operare pe 64 de biți sunt condiții obligatorii.** Dacă sistemul dumneavoastră NU îndeplinește această condiție, trebuie să schimbați componenta hardware sau software afectată sau întregul sistem.
 
 <table class="tg">
 <tbody>
@@ -44,17 +44,17 @@ The Gradle version is linked to the source code, you will always get the correct
     <th class="tg-baqh">OS (doar 64 biți)</th>
     <td class="tg-baqh">Windows 10 sau mai nou</td>
     <td class="tg-baqh">macOS 12 sau mai nou</td>
-    <td class="tg-baqh">Any Linux distribution that supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 or later</td>
+    <td class="tg-baqh">Orice distribuție Linux care acceptă Gnome, KDE sau Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 sau mai nou</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">CPU (doar 64 biți)</th>
     <td class="tg-baqh">Procesor x86_64 din 2017 sau mai nou (Intel Core i5 generația a 8-a, AMD Ryzen sau mai nou) cu <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">suport pentru virtualizare</a> (Intel VT-x sau AMD-V) activat în BIOS</td>
-    <td class="tg-baqh">Apple Silicon (M1 or newer), or 6th generation Intel Core or newer (support for Intel Macs is being phased out)</td>
+    <td class="tg-baqh">Apple Silicon (M1 sau mai nou) sau Intel Core generația a 6-a sau mai nou (suportul pentru Mac-urile Intel este eliminat treptat)</td>
     <td class="tg-baqh">Procesor x86_64 din 2017 sau mai nou (Intel Core i5 generația a 8-a, AMD Ryzen sau mai nou) cu suport pentru virtualizare (Intel VT-x sau AMD-V) activat în BIOS</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Memorie RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">16GB or more (8GB is the strict minimum for Android Studio alone, 32GB is recommended)</td>
+    <td class="tg-baqh" colspan="3"><p align="center">16 GB sau mai mult (8 GB este minimul strict doar pentru Android Studio, se recomandă 32 GB)</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Disc</th>
@@ -71,20 +71,20 @@ The Gradle version is linked to the source code, you will always get the correct
 </tbody>
 </table>
 
-**It is strongly recommended (not mandatory) to use SSD (Solid State Disk) instead of HDD (Hard Disk Drive) because it will take less time when you are building the AAPS apk file.**  You can still use a HDD when you are building the **AAPS** apk file. Dacă o faceți, procesul de construire poate dura mult timp până se finalizează, dar odată ce a început, îl puteți lăsa nesupravegheat.
+**Se recomandă insistent (dar nu este obligatoriu) să folosiți un SSD (Solid State Disk) în loc de un HDD (Hard Disk Drive), deoarece construirea fișierului apk AAPS va dura mai puțin.** Puteți totuși folosi un HDD pentru a construi fișierul apk **AAPS**. Dacă o faceți, procesul de construire poate dura mult timp până se finalizează, dar odată ce a început, îl puteți lăsa nesupravegheat.
 
 ## Ajutor și asistență în timpul procesului de construire
 
 Dacă întâmpinați dificultăți în procesul de construire a aplicației **AAPS**, există o secțiune dedicată, [**Depanare Android Studio**](../GettingHelp/TroubleshootingAndroidStudio.md); vă rugăm să o consultați mai întâi.
 
-If you think something in the building instructions is wrong, missing or confusing, or you are still struggling, please reach out to other **AAPS** users group on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw). If you want to change something yourself (updating screenshots _etc_), please submit a [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
+Dacă credeți că ceva din instrucțiunile de construire este greșit, lipsește sau este neclar, sau dacă încă întâmpinați dificultăți, contactați alți utilizatori **AAPS** în grupul de pe [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) sau pe [Discord](https://discord.gg/4fQUWHZ4Mw). Dacă doriți să modificați ceva dumneavoastră (de exemplu, să actualizați capturile de ecran _etc._), trimiteți o [solicitare de modificare (pull request, PR)](../SupportingAaps/HowToEditTheDocs.md).
 
 ## Ghid pas cu pas pentru construirea aplicației AAPS
 
 ```{admonition} WARNING
 :class: warning
-If you have built AAPS before, you don't need to take all the following steps again.
-Please jump directly to the [update guide](../Maintenance/UpdateToNewVersion.md)!
+Dacă ați mai construit AAPS înainte, nu trebuie să parcurgeți din nou toți pașii următori.
+Treceți direct la [ghidul de actualizare](../Maintenance/UpdateToNewVersion.md)!
 ```
 
 ```{contents} The overall steps for building the **AAPS** apk file
@@ -94,7 +94,7 @@ Please jump directly to the [update guide](../Maintenance/UpdateToNewVersion.md)
 
 În acest ghid veți găsi _exemplu_ capturi de ecran pentru construirea fișierului **AAPS**. Pentru că  **Android Studio** - programul pe care îl folosim pentru a construi **AAPS** - este actualizat în mod regulat, este posibil ca aceste capturi de ecran să nu fie identice cu instalarea, dar ar trebui să fie în continuare posibile de urmat.
 
-Since **Android Studio** runs on Windows, Mac OS X and Linux platforms, there might also be minor differences in the steps for the different  platforms.
+Deoarece **Android Studio** rulează pe Windows, Mac OS X și Linux, pot exista diferențe minore între pașii pentru platformele diferite.
 
 (install-git-if-you-dont-have-it)=
 ### Instalare Git
@@ -103,7 +103,7 @@ Since **Android Studio** runs on Windows, Mac OS X and Linux platforms, there mi
 :class: dropdown
 
 Git este cunoscut ca „_Versioning Control System_” (VCS, sistem de control al versiunilor).\
-Git este un program care vă permite să urmăriți modificările din cod și să colaborați cu alte persoane. Veți folosi Git pentru a face o copie a codului sursă **AAPS** de pe siteul GitHub pe calculatorul local. Then, you will use Android Studio on your computer to build the **AAPS** application (apk). 
+Git este un program care vă permite să urmăriți modificările din cod și să colaborați cu alte persoane. Veți folosi Git pentru a face o copie a codului sursă **AAPS** de pe siteul GitHub pe calculatorul local. Apoi veți folosi Android Studio pe calculator pentru a construi aplicația **AAPS** (apk). 
 ```
 
 (BuildingAaps-steps-for-installing-git)=
@@ -135,14 +135,14 @@ Git este un program care vă permite să urmăriți modificările din cod și s�
 
 ```{admonition} What is Android Studio?
 :class: dropdown
-Android Studio este un program care rulează pe calculatorul dumneavoastră. Vă permite să descărcați codul sursă de pe internet (folosind Git) și să construiți aplicații telefon inteligent (și ceasul inteligent). You cannot "break" a current, looping version of **AAPS** which you might have running on a smartphone by building a new or updated app on your PC with Android Studio, these are totally separate processes. 
+Android Studio este un program care rulează pe calculatorul dumneavoastră. Vă permite să descărcați codul sursă de pe internet (folosind Git) și să construiți aplicații telefon inteligent (și ceasul inteligent). Nu puteți „strica” o versiune **AAPS** care funcționează în buclă pe un telefon construind o aplicație nouă sau actualizată pe calculator cu Android Studio; sunt procese complet separate. 
 ```
 
 Unul dintre cele mai importante lucruri la instalarea Android Studio este **să aveți răbdare!** În timpul instalării și instalării, Android Studio descarcă multe lucruri, ce vor dura timp.
 
 ```{admonition} Different UI
 :class: warning
-Notă importantă: Android Studio și-a schimbat interfața în ultimele versiuni. This guide shows the steps with the *new UI*. The screenshots were taken with "Ladybug", so newer versions may look slightly different. If you still use the older UI, you might want to change Android Studio to the new UI first following [these instructions](#computerbuild-NewUI).
+Notă importantă: Android Studio și-a schimbat interfața în ultimele versiuni. Acest ghid arată pașii cu *interfața nouă (new UI)*. Capturile de ecran au fost făcute cu „Ladybug”, deci versiunile mai noi pot arăta ușor diferit. Dacă folosiți încă interfața mai veche, poate doriți să treceți mai întâi Android Studio la interfața nouă urmând [aceste instrucțiuni](#computerbuild-NewUI).
 ```
 
 Versiunea de Android Studio este foarte importantă. Vedeți instrucțiunile [de mai sus](#Building-APK-recommended-specification-of-computer-for-building-apk-file) pentru a alege versiunea corectă a Android Studio.
@@ -157,7 +157,7 @@ Instalați Android Studio prin apăsarea pe "Următorul", așa cum se arată în
 
 ![Welcome_to_Android_Studio_Setup](../images/Building-the-App/011_InstallLadybug.png)
 
-If you want to save hard disk space, you can uncheck Android Virtual Device: it is not used for building **AAPS**.
+Dacă vreți să economisiți spațiu pe hard disk, puteți debifa Android Virtual Device: nu este folosit pentru construirea **AAPS**.
 
 ![Choose_components](../images/Building-the-App/012_InstallLadybug.png)
 
@@ -171,7 +171,7 @@ Odată terminat, apăsați pe "Următorul"
 
 ![Installation_Complete](../images/Building-the-App/015_InstallLadybug.png)
 
-In the last step, click on "Finish" to start Android Studio for the first time.
+În ultimul pas, apăsați „Finish” pentru a porni Android Studio pentru prima dată.
 
 ![Completing_Android_Studio_Setup](../images/Building-the-App/016_InstallLadybug.png)
 
@@ -214,14 +214,14 @@ Veți vedea acum ecranul de întâmpinare al Android Studio.
 ```{admonition} Why can it take a long time to download the AAPS code?
 :class: dropdown
 
-The first time **AAPS** is downloaded, Android Studio will connect over the internet to the Github website to download the source code for **AAPS**. Aceasta ar trebui să dureze aproximativ 1 minut. 
+Prima dată când se descarcă **AAPS**, Android Studio se conectează prin internet la site-ul GitHub pentru a descărca codul sursă al **AAPS**. Aceasta ar trebui să dureze aproximativ 1 minut. 
 
-Android Studio will then use **Gradle** (a development tool for Android apps) to identify other components needed to build these items on your computer. 
+Android Studio va folosi apoi **Gradle** (un instrument de dezvoltare pentru aplicații Android) pentru a identifica celelalte componente necesare construirii pe calculatorul dumneavoastră. 
 ```
 
-On the Android Studio Welcome screen, check that "**Projects**" (1) is highlighted on the left.
+Pe ecranul de întâmpinare Android Studio, verificați că „**Projects**” (1) este evidențiat în stânga.
 
-Then click "**Clone Repository**" (2) on the right:
+Apoi apăsați „**Clone Repository**” (2) în dreapta:
 
 ![Get_from_VCS](../images/Building-the-App/032_GetVCS.png)
 
@@ -237,12 +237,12 @@ Acum îi vom spune aplicației Android Studio de unde să obțină codul:
     ```
     și inserați-l în caseta de text URL (3).
 
-* Check the (default) directory for saving the cloned code does not already exist on your computer (4). Îl puteți schimba într-un alt dosar, dar nu uitați unde l-ați stocat!
+* Verificați ca dosarul implicit pentru salvarea codului clonat să nu existe deja pe calculatorul dumneavoastră (4). Îl puteți schimba într-un alt dosar, dar nu uitați unde l-ați stocat!
 * Acum apăsați pe butonul "Clonați" (5).
 
 ```{admonition} INFORMATION
 :class: note
-Notați directorul. It is where your sourcecode is stored!
+Notați directorul. Aici este stocat codul dumneavoastră sursă!
 ```
 
 Veți vedea acum un ecran care vă va spune că depozitul este clonat:
@@ -263,17 +263,17 @@ După ce depozitul este clonat cu succes, Android Studio va deschide proiectul c
 (computerbuild-NewUI)=
 ```{admonition} New UI
 :class: note
-Android Studio și-a schimbat recent interfața. New installations of Android Studio use the new UI by default!
+Android Studio și-a schimbat recent interfața. Instalările noi de Android Studio folosesc implicit interfața nouă (new UI)!
 
-Only if your Android Studio looks different, you might need to switch to the new UI:
-Click on the hamburger menu on the top left, then select **Settings** (or **Preferences** on Apple computers).
-În **Appearance & Behavior**, mergeți la **New UI** și bifați **Enable new UI**. Then restart Android Studio to start using it.
+Doar dacă Android Studio arată diferit, poate fi nevoie să treceți la interfața nouă:
+Apăsați meniul hamburger din stânga sus, apoi selectați **Settings** (sau **Preferences** pe calculatoarele Apple).
+În **Appearance & Behavior**, mergeți la **New UI** și bifați **Enable new UI**. Apoi reporniți Android Studio pentru a o folosi.
 
 Dacă nu găsiți opțiunea **New UI**, nu vă faceți griji: o folosiți deja!
 ```
 
 
-When Android Studio opened, wait patiently (this may take a few minutes), and particularly, **do not** update the project as suggested in the pop-up.
+După ce s-a deschis Android Studio, așteptați cu răbdare (poate dura câteva minute) și, mai ales, **nu** actualizați proiectul așa cum sugerează fereastra pop-up.
 
 Android Studio va începe automat o "sincronizare proiect Gradle", care va dura câteva minute până se termină. Îl puteți vedea (încă) cum rulează:
 
@@ -282,10 +282,10 @@ Android Studio va începe automat o "sincronizare proiect Gradle", care va dura 
 ```{admonition} NEVER UPDATE GRADLE!
 :class: warning
 
-Android Studio poate recomanda actualizarea sistemului gradle. **Never update gradle!** This will lead to difficulties.
+Android Studio poate recomanda actualizarea sistemului gradle. **Nu actualizați niciodată gradle!** Aceasta va duce la dificultăți.
 ```
 
-Only on windows computers: You might get a notification about windows defender running: Click on **Automatically** and confirm, it will make the build run faster!
+Doar pe calculatoarele cu Windows: este posibil să primiți o notificare despre Windows Defender: apăsați **Automatically** și confirmați; construirea va rula mai repede!
 
 ![Windows Defender](../images/Building-the-App/037_WindowsDefender.png)
 
@@ -295,27 +295,27 @@ Puteți lăsa sincronizarea Gradle să ruleze și să urmați deja pașii următ
 (Building-APK-set-git-path-in-preferences)=
 ### Setați calea Git în preferințele Android Studio
 
-Now we will tell Android studio where to find Git, which you installed [earlier](#install-git-if-you-dont-have-it).
+Acum îi vom spune aplicației Android Studio unde să găsească Git, pe care l-ați instalat [mai devreme](#install-git-if-you-dont-have-it).
 
-* Windows users only: Make sure you have restarted your computer after [installing Git](#install-git-if-you-dont-have-it). Dacă nu, reporniți acum și redeschideți Android Studio
+* Doar pentru utilizatorii de Windows: asigurați-vă că ați repornit calculatorul după [instalarea Git](#install-git-if-you-dont-have-it). Dacă nu, reporniți acum și redeschideți Android Studio
 
-In the top left corner of **Android Studio**, open the hamburger menu and navigate to **File** > **Settings** (on Windows) or **Android Studio** > **Preferences** (on Mac). This opens the following window, click to expand the dropdown called **Version Control** (1) and select **Git** (2)
+În colțul din stânga sus al **Android Studio**, deschideți meniul hamburger și navigați la **File** > **Settings** (pe Windows) sau la **Android Studio** > **Preferences** (pe Mac). Se deschide fereastra următoare: apăsați pentru a extinde lista **Version Control** (1) și selectați **Git** (2)
 
 ![Version_control_Git](../images/Building-the-App/038_SettingsGit.png)
 
-Check if **Android Studio** can automatically locate the correct **Path to Git executable** by clicking the button "Test" (1):
+Verificați dacă **Android Studio** poate găsi automat calea corectă **Path to Git executable** (calea către executabilul Git), apăsând butonul „Test” (1):
 
 ![Git Executable](../images/Building-the-App/039_GitTest.png)
 
 
-If the automatic setting is successful, your current version of **Git** will be displayed next to the path.
+Dacă setarea automată reușește, versiunea curentă de **Git** va fi afișată lângă cale.
 
    ![Git_version_displayed](../images/Building-the-App/039_GitTestSuccess.png)
 
 
-If you find that **git.exe** is not found automatically, or that clicking "Test" results in an error, you can either
+Dacă **git.exe** nu este găsit automat sau dacă apăsarea pe „Test” dă o eroare, puteți fie să
 * introduceți manual calea pe care ați notat-o [mai devreme](#BuildingAaps-steps-for-installing-git), sau
-* click on the folder icon (1) and manually navigate to the directory where **git.exe** was installed [earlier](#BuildingAaps-steps-for-installing-git)
+* apăsați pictograma dosarului (1) și navigați manual la directorul în care a fost instalat **git.exe** [mai devreme](#BuildingAaps-steps-for-installing-git)
 * Verificați setările cu butonul **Test**!
 
   ![Git not found](../images/Building-the-App/039_GitTestError.png)
@@ -326,29 +326,29 @@ If you find that **git.exe** is not found automatically, or that clicking "Test"
 ```{admonition} Why does the AAPS app need to be "signed"?
 :class: dropdown
 
-Android requires each app to be _signed_, to ensure that it can only be updated later from the same trusted source that released the original app. Pentru mai multe informații despre acest subiect, urmați [acest link](https://developer.android.com/studio/publish/app-signing.html#generate-key). 
+Android cere ca fiecare aplicație să fie _semnată_, pentru a garanta că poate fi actualizată ulterior doar din aceeași sursă de încredere care a publicat aplicația originală. Pentru mai multe informații despre acest subiect, urmați [acest link](https://developer.android.com/studio/publish/app-signing.html#generate-key). 
 
-For our purposes, this just means that we generate a signing or "keystore" file and use it when we build the **AAPS** app.
+În cazul nostru, aceasta înseamnă doar că generăm un fișier de semnare, numit „keystore”, și îl folosim când construim aplicația **AAPS**.
 ```
 
 
-**Important: Make sure the gradle sync is finished successfully before proceeding!**
+**Important: asigurați-vă că sincronizarea gradle s-a încheiat cu succes înainte de a continua!**
 
 
 Apăsați pe meniul hamburger din stânga sus pentru a deschide bara de meniu. Selectați **Build** (1), apoi selectați **Generate Signed App Bundle / APK** (2)
 
 ![Construiți apk](../images/Building-the-App/040_GenerateSignedAPK.png)
 
-Select "APK" (1) instead of "Android App Bundle" and click "Next" (2):
+Selectați „APK” (1) în loc de „Android App Bundle” și apăsați „Next” (2):
 
 ![APK in loc de pachet](../images/Building-the-App/041_APK.png)
 
-In the next screen, make sure that "Module" is set to "AndroidAPS.app" (1). The part before ".app" is the name of the folder you cloned the code into.
+În ecranul următor, asigurați-vă că „Module” este setat la „AndroidAPS.app” (1). Partea dinaintea „.app” este numele dosarului în care ați clonat codul.
 
 (Building-APK-wearapk)=
 ```{admonition} INFORMATION!
 :class: note
-If you want to create the apk for your watch, you now need to select AndroidAPS.wear!
+Dacă vreți să creați apk-ul pentru ceas, trebuie să selectați acum AndroidAPS.wear!
 ```
 ![Create_key_store](../images/Building-the-App/042_CreateNewKey.png)
 
@@ -356,8 +356,8 @@ Apăsați pe "Creați nou..." (2) pentru a începe să creați propriul fișier 
 
 ```{admonition} INFORMATION!
 :class: note
-You will only need to create the keystore once.
-If you have built AAPS before, do NOT create a new keystore but select your existing one and enter its passwords!
+Va trebui să creați keystore-ul o singură dată.
+Dacă ați mai construit AAPS, NU creați un keystore nou, ci selectați-l pe cel existent și introduceți parolele acestuia!
 ```
 
 **_Notă:_** Keystore-ul este un fișier în care sunt stocate informațiile pentru semnarea aplicației. Este criptat și informația este securizată cu parole.
@@ -366,7 +366,7 @@ If you have built AAPS before, do NOT create a new keystore but select your exis
 
 * Apăsați pe simbolul "dosar" (1) pentru a selecta o cale pe calculator pentru fișierul dumneavoastră keystore.
 
-  Do **not** use the directory where you stored your sourcecode but some directory that you would also transfer to a new computer.
+  **Nu** folosiți dosarul în care ați stocat codul sursă, ci un dosar pe care l-ați transfera și pe un calculator nou.
 
 ```{admonition} WARNING!
 :class: warning
@@ -375,10 +375,10 @@ Notați-vă unde este stocat keystore-ul. Veți avea nevoie de el când veți co
 
 * Acum alegeți o parolă simplă (și notați-o), introduceți-o în caseta cu parolă (2), și confirmați (2).
 
-  Parolele pentru fișierul keystore și cheia nu trebuie să fie sofisticate. If you lose your password in the future, see [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+  Parolele pentru fișierul keystore și cheia nu trebuie să fie sofisticate. Dacă vă pierdeți parola în viitor, consultați [Reinstalarea AAPS cu un keystore nou](#reinstall-aaps).
 
 ```{warning}
-**Avoid special characters in your passwords.** Use only letters and digits for the keystore and key passwords. În special, nu folosiți `$`, un backtick, `"` sau `\`. If you later switch to the [Browser build](#aaps-ci-option2) and reuse this keystore, these characters can make the signing step fail, see [Browser build troubleshooting](#aaps-ci-password-special-characters).
+**Evitați caracterele speciale în parole.** Folosiți doar litere și cifre pentru parolele keystore-ului și ale cheii. În special, nu folosiți `$`, un backtick, `"` sau `\`. Dacă veți trece ulterior la [Construirea în browser](#aaps-ci-option2) și veți refolosi acest keystore, aceste caractere pot face ca pasul de semnare să eșueze; consultați [Construirea în browser: depanare](#aaps-ci-password-special-characters).
 ```
 
 * Aliasul implicit (3) pentru cheia dumneavoastră este "key0", lăsați acest lucru neschimbat.
@@ -387,7 +387,7 @@ Notați-vă unde este stocat keystore-ul. Veți avea nevoie de el când veți co
 
 ```{admonition} WARNING!
 :class: warning
-Notați aceste parole! You will need them when you build the next AAPS update!
+Notați aceste parole! Veți avea nevoie de ele când construiți următoarea actualizare AAPS!
 ```
 
 * Valabilitatea este în mod implicit de 25 de ani, lăsați-o așa cum este.
@@ -402,11 +402,11 @@ Pe pagina **Generate signed App Bundle or APK** va fi afișată acum calea cătr
 ![Rețineți parolele](../images/Building-the-App/044_RememberPwd.png)
 
 
-On the next screen, select build variant "fullRelease" (1) and click "Create" (3). You should remember the destination folder displayed at (2), as later you will find your built apk file there!
+Pe ecranul următor, selectați varianta de construire „fullRelease” (1) și apăsați „Create” (3). Ar trebui să rețineți dosarul de destinație afișat la (2), deoarece mai târziu veți găsi acolo fișierul apk construit!
 
    ![Selectați varianta de construire](../images/Building-the-App/045_BuildPath.png)
 
-Android Studio will now build the **AAPS** apk. Acesta va arăta „Gradle Build rulează” (2) în dreapta jos. The process takes some time, depending on your computer and internet connection, so **be patient!** If you want to watch the progress of the build, click on the small hammer "build" (1) at the bottom of Android Studio:
+Android Studio va construi acum apk-ul **AAPS**. Acesta va arăta „Gradle Build rulează” (2) în dreapta jos. Procesul durează o vreme, în funcție de calculator și de conexiunea la internet, deci **aveți răbdare!** Dacă vreți să urmăriți progresul construirii, apăsați pe micul ciocan „build” (1) din partea de jos a Android Studio:
 
 ![Gradle Running](../images/Building-the-App/046_BuildRunning.png)
 
@@ -414,25 +414,25 @@ Acum puteți urmări progresul construirii:
 
 ![Android_Studio_building](../images/Building-the-App/047_BuildDetails.png)
 
-Android Studio va afișa informația "CONSTRUIRE REUȘITĂ" după ce construcția este finalizată. Este posibil să vedeți o notificare de tip fereastră emergentă (pop-up) pe care puteți apăsa pentru a selecta "localizați". If you miss this, click on the notification icon (1) to bring up the Notifications, and then on **locate** (2):
+Android Studio va afișa informația "CONSTRUIRE REUȘITĂ" după ce construcția este finalizată. Este posibil să vedeți o notificare de tip fereastră emergentă (pop-up) pe care puteți apăsa pentru a selecta "localizați". Dacă l-ați ratat, apăsați pictograma de notificări (1) pentru a afișa Notifications, apoi apăsați **locate** (2):
 
-![Build finished](../images/Building-the-App/049_ReopenNotification.png)
+![Construirea s-a încheiat](../images/Building-the-App/049_ReopenNotification.png)
 
 **_Dacă construirea nu a reușit, consultați [secțiunea Depanare Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)._**
 
 În caseta de Notificări, apăsați pe linkul albastru "localizați":
 
-![Locate build](../images/Building-the-App/048_BuildFinished.png) Your file manager will open and show you the build apk file that you have just built.
+![Localizarea fișierului construit](../images/Building-the-App/048_BuildFinished.png) Se va deschide managerul de fișiere și vă va arăta fișierul apk pe care tocmai l-ați construit.
 
    ![Locația fișierului apk](../images/Building-the-App/050_LocateAPK.png)
 
-Felicitări! Now you have built the **AAPS** apk file, you will be transferring this file to your smartphone in the next section of the docs.
+Felicitări! Acum că ați construit fișierul apk **AAPS**, îl veți transfera pe telefon în secțiunea următoare a documentației.
 
 ```{tip}
-If you think you might want to use an Android Wear smartwatch in the future, this is the best time to build the AAPS Wear apk to be sure it will be synchronized with your AAPS apk.
+Dacă credeți că ați putea dori în viitor să folosiți un ceas inteligent Android Wear, acesta este cel mai bun moment pentru a construi apk-ul AAPS Wear, pentru a fi sigur că se va sincroniza cu apk-ul AAPS.
 ```
 
-Move to the next stage of [Transferring and Installing **AAPS**](../SettingUpAaps/TransferringAndInstallingAaps.md).
+Treceți la etapa următoare: [Transferul și instalarea **AAPS**](../SettingUpAaps/TransferringAndInstallingAaps.md).
 
 
 

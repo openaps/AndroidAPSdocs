@@ -1,98 +1,98 @@
-# How to edit the docs
+# Cum se editează documentația
 
-**Această descriere este doar pentru editarea documentației în limba engleză. Toate informațiile noi trebuie adăugate mai întâi în limba engleză. If you want to translate to other languages (thank you), please use [crowdin](https://crowdin.com/project/androidapsdocs).**
+**Această descriere este doar pentru editarea documentației în limba engleză. Toate informațiile noi trebuie adăugate mai întâi în limba engleză. Dacă doriți să traduceți în alte limbi (vă mulțumim), folosiți [crowdin](https://crowdin.com/project/androidapsdocs).**
 
-For hints how to format text (headline, bold...) and set links please see the ["code syntax"](#edit-the-docs-code-syntax) section of this page.
+Pentru indicii despre formatarea textului (titluri, aldin etc.) și despre crearea linkurilor, consultați secțiunea ["sintaxa codului"](#edit-the-docs-code-syntax) din această pagină.
 
 ## General
 
-For any questions, feedback or new ideas you can contact the documentation team via [discord](https://discord.gg/4fQUWHZ4Mw).
+Pentru întrebări, comentarii sau idei noi, puteți contacta echipa de documentație pe [discord](https://discord.gg/4fQUWHZ4Mw).
 
-At some point it will be suggested that you make a pull request (PR), which is how your changes in the documentation are actually put onto the AAPS webpages, which are stored in GitHub. It's actually not too hard to do a PR and it is a great way to contribute. Citiți această documentație chiar acum pentru că oameni ca dumneavoastră au făcut PR-uri. Don't worry about making a mistake or somehow editing the wrong documents. Your changes are reviewed before they are merged into the "formal" AAPS documentation repository. You can't mess up the originals through any accidents in the process. Procesul general este:
+La un moment dat vi se va sugera să faceți un pull request (PR), prin care modificările dumneavoastră din documentație ajung efectiv pe paginile web AAPS, stocate în GitHub. De fapt, nu este foarte greu să faceți un PR și este o modalitate excelentă de a contribui. Citiți această documentație chiar acum pentru că oameni ca dumneavoastră au făcut PR-uri. Nu vă faceți griji că veți greși sau că veți edita din greșeală documentele nepotrivite. Modificările dumneavoastră sunt verificate înainte de a fi integrate în depozitul "oficial" al documentației AAPS. Nu puteți strica originalele prin accidente în timpul procesului. Procesul general este:
 
-- Make edits and improvements to code or documentation by editing the existing content.
-- Double-check that your edits look good to you.
-- Make a few notes of what's changed so people may understand the edits.
-- Create a pull request, which asks the administrators to use your changes.
-- They will do a review and either (1)merge your changes, (2)comment back to you about your changes, or (3)start a new document with your changes.
+- Faceți modificări și îmbunătățiri ale codului sau ale documentației editând conținutul existent.
+- Verificați încă o dată că modificările dumneavoastră arată bine.
+- Notați pe scurt ce s-a schimbat, ca oamenii să înțeleagă modificările.
+- Creați un pull request, prin care le cereți administratorilor să preia modificările dumneavoastră.
+- Aceștia vor face o verificare și fie (1) vor integra modificările dumneavoastră, fie (2) vă vor răspunde cu comentarii despre modificări, fie (3) vor începe un document nou cu modificările dumneavoastră.
 
 (Notă de margine: Dacă sunteți o persoană care învață vizual, există un video YouTube [aici](https://youtu.be/4b6tsL0_kzg) care arată fluxul de lucru PR.)
 
-For our example we are going to make an edit to AndroidAPSdocs. This can be done on any Windows PC, Mac, etc. (any computer with Internet access).
+Pentru exemplul nostru vom face o modificare în AndroidAPSdocs. Acest lucru se poate face pe orice PC Windows, Mac etc. (orice computer cu acces la Internet).
 
-1. Go to <https://github.com/openaps/AndroidAPSdocs> and hit Fork in the upper right to make your own copy of the repository.
+1. Mergeți la <https://github.com/openaps/AndroidAPSdocs> și apăsați Fork în dreapta sus pentru a crea propria copie a depozitului.
 
-![Fork repo](../images/docs_pr_fork_repository.png)
+![Fork al depozitului](../images/docs_pr_fork_repository.png)
 
-2. Mergeți la orice pagină și navigați la pagina pe care doriți să o editați. You can click on the "Edit in GitHub" link in the upper right corner. Acest lucru este posibil doar pentru paginile în limba engleză. 
+2. Mergeți la orice pagină și navigați la pagina pe care doriți să o editați. Puteți apăsa pe linkul "Edit in GitHub" din colțul din dreapta sus. Acest lucru este posibil doar pentru paginile în limba engleză. 
 
 ![editarea documentului](../images/docs_pr_edit_on_github.png)
 
-Or click the pencil icon that appears in the top bar of the page contents to be edited. You will need to be already logged into your Github account to do this (if you don't have one, they are straightforward to set up).
+Sau apăsați pictograma creion care apare în bara de sus a conținutului paginii de editat. Pentru aceasta trebuie să fiți deja autentificat în contul dumneavoastră GitHub (dacă nu aveți unul, este simplu de creat).
 
 ![RTD io](../images/docs_pr_pencil_icon.png)
 
-3. One or the other of the options in Step 2 will create a new branch in YOUR repository where your edits will be saved. Faceți modificările în fișier.
+3. Una sau alta dintre opțiunile din Pasul 2 va crea o ramură nouă în depozitul DUMNEAVOASTRĂ, în care vor fi salvate modificările dumneavoastră. Faceți modificările în fișier.
 
-Folosim Markdown pentru paginile documentației. The files have the suffix ".md". Specificația Markdown nu este fixă și momentan folosim myst_parser pentru fișierele noastre Markdown. Aveți grijă să folosiți sintaxa corectă, așa cum este [descrisă mai jos](#edit-the-docs-code-syntax).
+Folosim Markdown pentru paginile documentației. Fișierele au sufixul ".md". Specificația Markdown nu este fixă și momentan folosim myst_parser pentru fișierele noastre Markdown. Aveți grijă să folosiți sintaxa corectă, așa cum este [descrisă mai jos](#edit-the-docs-code-syntax).
 
 ![Editați ramura](../images/docs_pr_edit_file.png)
 
-4. You have been working in the "<>Edit file" tab. Selectați fila „Preview changes” (previzualizați modificările) pentru a verifica încă o dată dacă tot ce ați schimbat arată așa cum ați dorit (verificați greșelile de scriere). If you see a needed improvement, go back to the edit tab to make more improvements. 
+4. Ați lucrat în fila "<>Edit file". Selectați fila „Preview changes” (previzualizați modificările) pentru a verifica încă o dată dacă tot ce ați schimbat arată așa cum ați dorit (verificați greșelile de scriere). Dacă observați o îmbunătățire necesară, reveniți la fila de editare pentru a mai face modificări. 
 
 ![mod previzualizare](../images/docs_pr_preview_changes.png)
 
-5. When you have finished your edits, scroll to the bottom of the page. In the box at the bottom, provide your comments in the text field that reads, "Add an optional extended description...". Titlul implicit conține numele fișierului. Try to include a sentence explaining the **reason** for the change. Relating the reason helps reviewers understand what you are attempting to do with the PR.
+5. Când ați terminat modificările, derulați până în partea de jos a paginii. În caseta din partea de jos, scrieți comentariile în câmpul de text care conține "Add an optional extended description...". Titlul implicit conține numele fișierului. Încercați să includeți o propoziție care explică **motivul** modificării. Indicarea motivului îi ajută pe cei care verifică să înțeleagă ce încercați să realizați cu PR-ul.
 
 ![trimite comentarii](../images/docs_pr_commit_description.png)
 
-6. Click the green "Propose file changes" or "Commit changes" button. In the page that appears click "Create Pull Request" and again in the next page click "Create Pull Request".
+6. Apăsați butonul verde "Propose file changes" sau "Commit changes". În pagina care apare, apăsați "Create Pull Request" și, în pagina următoare, apăsați din nou "Create Pull Request".
 
 ![inițiați o cerere de fuziune (pull request)](../images/docs_pr_create_pull_request.png)
 
-7. That completes the opening of a pull request, PR. GitHub assigns the PR a number, located after the title and a hash mark. Return to this page to check for feedback (or, if you have GitHub notifications emailed to you, you will get emails notifying you of any activity on the PR). The edit will now be in a list of PR's that the team will review and potentially give feedback on before committing to the main documentation for AAPS! If you want to check on the progress of the PR, you can click on the bell logo in the upper right corner of your GitHub account and see all your PRs.
+7. Aceasta încheie deschiderea unui pull request (PR). GitHub atribuie PR-ului un număr, aflat după titlu și după semnul #. Reveniți la această pagină pentru a vedea comentariile (sau, dacă primiți pe e-mail notificările GitHub, veți primi e-mailuri despre orice activitate legată de PR). Modificarea va apărea acum într-o listă de PR-uri pe care echipa le va verifica și la care poate da comentarii înainte de a le integra în documentația principală AAPS! Dacă doriți să verificați cum evoluează PR-ul, apăsați pictograma clopoțel din colțul din dreapta sus al contului dumneavoastră GitHub și vedeți toate PR-urile dumneavoastră.
 
 ![Monitorizare cereri de fuziune (PR)](../images/docs_pr_tracking.png)
 
-PS: Your fork and branch will still be sitting on your own personal GitHub account. După ce primiți o notificare că PR-ul a fost integrat (merged), puteți șterge ramura, dacă nu mai aveți nevoie de ea (zona de notificări de la Pasul 7 va oferi un link pentru ștergerea ramurii, după ce aceasta a fost închisă sau integrată). For future edits, if you follow this procedure the edits will always start with an updated version of the AndroidAPSdocs repositories. Dacă alegeți altă metodă pentru a începe un PR (de exemplu, editarea pornind de la ramura master a depozitului dumneavoastră obținut prin fork), trebuie să vă asigurați că depozitul este actualizat: faceți mai întâi un „compare” (comparare) și integrați toate actualizările apărute de când ați actualizat ultima dată fork-ul. Since people tend to forget to update their repos, we recommend using the PR process outlined above until you get familiar with performing "compares".
+PS: Fork-ul și ramura dumneavoastră vor rămâne în contul personal de GitHub. După ce primiți o notificare că PR-ul a fost integrat (merged), puteți șterge ramura, dacă nu mai aveți nevoie de ea (zona de notificări de la Pasul 7 va oferi un link pentru ștergerea ramurii, după ce aceasta a fost închisă sau integrată). La modificările viitoare, dacă urmați această procedură, modificările vor începe întotdeauna de la o versiune actualizată a depozitelor AndroidAPSdocs. Dacă alegeți altă metodă pentru a începe un PR (de exemplu, editarea pornind de la ramura master a depozitului dumneavoastră obținut prin fork), trebuie să vă asigurați că depozitul este actualizat: faceți mai întâi un „compare” (comparare) și integrați toate actualizările apărute de când ați actualizat ultima dată fork-ul. Deoarece oamenii tind să uite să-și actualizeze depozitele, vă recomandăm să folosiți procesul PR descris mai sus până când vă obișnuiți să faceți "compare" (comparări).
 
 (edit-the-docs-code-syntax)=
 
-## Code syntax
+## Sintaxa codului
 
-Folosim Markdown pentru paginile documentației. The files have got the suffix ".md".
+Folosim Markdown pentru paginile documentației. Fișierele au sufixul ".md".
 
-Markdown is a very simple text formatting language which separates text content from text formatting.
+Markdown este un limbaj foarte simplu de formatare a textului, care separă conținutul textului de formatarea textului.
 
-The writer only e.g. marks a headline as level 1 headline and the markdown processor generates the necessary HTML code during processing to render the heading in HTML.
+Autorul doar marchează, de exemplu, un titlu ca titlu de nivel 1, iar procesorul Markdown generează codul HTML necesar în timpul procesării pentru a afișa titlul în HTML.
 
 Ideea din spatele acestui lucru este ca
 
 - autorul să se gândească mai întâi la text, nu la formatare,
 - textul Markdown să poată fi folosit în diferite unelte Markdown, în loc de unelte proprietare, de exemplu Microsoft Word, și
-- you can generate several output formats from one markdown file.
+- să se poată genera mai multe formate de ieșire dintr-un singur fișier Markdown.
 
-Markdown is not a 100% fixed standard and we try to stay as near as possible to the standard, to
+Markdown nu este un standard 100% fix și încercăm să rămânem cât mai aproape de standard, pentru a
 
-- stay flexible to change markdown tools as needed or forced in the further innovation of markdown tools and markdown SaaS services and
-- enable us to use translation services to translate the English language in a target language like French or German. They can work on markdown but not complex formatting codes, because they can't separate content from layout, which might be fatal.
+- să rămânem flexibili și să putem schimba uneltele Markdown atunci când este necesar sau când suntem obligați de evoluția uneltelor Markdown și a serviciilor SaaS Markdown și
+- putea folosi servicii de traducere pentru a traduce limba engleză într-o limbă țintă, precum franceza sau germana. Acestea pot lucra cu Markdown, dar nu cu coduri complexe de formatare, deoarece nu pot separa conținutul de aspect, ceea ce ar putea fi fatal.
 
 ### Titluri
 
 - Titlul 1: `# titlu`
 - Titlu 2: `## titlu`
 - Titlul 3: `### titlu`
-- Headline 4: `#### headline`
+- Titlu de nivel 4: `#### headline`
 
-We try to avoid further levels of headlines.
+Încercăm să evităm nivelurile suplimentare de titluri.
 
 ### Format text
 
-- **bold**: `**text**`
-- *italic*: `*text*`
-- ***bold italic***: `***text***`
+- **aldin (bold)**: `**text**`
+- *cursiv (italic)*: `*text*`
+- ***aldin cursiv (bold italic)***: `***text***`
 
-### Ordered list
+### Listă ordonată
 
     1. primul
     1. al doilea
@@ -103,30 +103,30 @@ We try to avoid further levels of headlines.
 2. al doilea
 3. al treilea
 
-### Unordered list
+### Listă neordonată
 
-    - one element
-    - another element
-    - and another element
+    - un element
+    - alt element
+    - încă un element
     
 
 - un element
 - alt element
-- and another element
+- încă un element
 
 ### Listă pe mai multe niveluri
 
-You can insert lists in lists by indenting the next level with 4 more spaces to the right than the one before.
+Puteți insera liste în liste prin indentarea nivelului următor cu încă 4 spații spre dreapta față de nivelul anterior.
 
     1. primul
     1. al doilea
     1. al treilea
       1. un element
       1. alt element
-      1. and another element
-    1. four
-    1. five
-    1. six
+      1. încă un element
+    1. al patrulea
+    1. al cincilea
+    1. al șaselea
     
 
 1. primul
@@ -134,10 +134,10 @@ You can insert lists in lists by indenting the next level with 4 more spaces to 
 3. al treilea 
     1. un element
     2. alt element
-    3. and another element
-4. four
-5. five
-6. six
+    3. încă un element
+4. al patrulea
+5. al cincilea
+6. al șaselea
 
 ### Imagini
 
@@ -145,23 +145,23 @@ Pentru a include imagini, folosiți această sintaxă Markdown.
 
 - imagini: `![alt text](../images/file.png)`
 
-The type of image should be PNG or JPEG.
+Tipul imaginii trebuie să fie PNG sau JPEG.
 
-Numele imaginilor trebuie să respecte una dintre următoarele reguli de denumire. In the example I use png as suffix. In case you use JPEG please use jpeg as a suffix instead.
+Numele imaginilor trebuie să respecte una dintre următoarele reguli de denumire. În exemplu folosesc png ca sufix. Dacă folosiți JPEG, folosiți în schimb jpeg ca sufix.
 
-- `filename-image-xx.png` where xx is a unique double digit number for the images in this file.
-- `filename-image-xx.png` where xx is a meaningful name chosen by the author of the md file.
+- `filename-image-xx.png`, unde xx este un număr unic format din două cifre pentru imaginile din acest fișier.
+- `filename-image-xx.png`, unde xx este un nume semnificativ ales de autorul fișierului md.
 
-Images are located in the images folder for the english language and propagated to the other languages automatically by Crowdin. Nu trebuie să faceți nimic pentru aceasta!
+Imaginile se află în folderul images pentru limba engleză și sunt propagate automat în celelalte limbi de către Crowdin. Nu trebuie să faceți nimic pentru aceasta!
 
-We are not translating images at the moment: images should contain the **minimum possible text** to allow accessibility to non-English readers.
+Momentan nu traducem imaginile: imaginile trebuie să conțină **cât mai puțin text posibil**, pentru a fi accesibile cititorilor care nu vorbesc engleza.
 
 (make-a-PR-image-size)= Utilizați o dimensiune rezonabilă pentru imaginile care trebuie să poată fi citite pe PC, tablete și mobile.
 
-- Screenshots from web pages images should be up to **1050 pixels wide**.
-- Diagrams of process flows should be up to **1050 pixels wide**.
-- Screenshots from the app should be up to **500 pixels wide**. Do not place them side to side if not necessary.
-- Screenshots from the watch (**Wear OS**) should be up to **360 pixels wide**. Nu măriți niciodată o captură de ecran mai mică.
+- Capturile de ecran ale paginilor web trebuie să aibă lățimea de cel mult **1050 de pixeli**.
+- Diagramele fluxurilor de proces trebuie să aibă lățimea de cel mult **1050 de pixeli**.
+- Capturile de ecran din aplicație trebuie să aibă lățimea de cel mult **500 de pixeli**. Nu le plasați una lângă alta dacă nu este necesar.
+- Capturile de ecran de la ceas (**Wear OS**) trebuie să aibă lățimea de cel mult **360 de pixeli**. Nu măriți niciodată o captură de ecran mai mică.
 
 ### Linkuri
 
@@ -173,33 +173,33 @@ Linkurile externe sunt linkuri către site-uri web externe.
 
 #### Linkuri interne către începutul unui fișier md
 
-Internal links to pages are links to the start of a md file which is hosted on our own server.
+Linkurile interne către pagini sunt linkuri către începutul unui fișier md găzduit pe propriul nostru server.
 
 - link intern către pagina .md: `[alt text](../folder/file.md)`
 
-#### Internal links to named inline references
+#### Linkuri interne către referințe inline cu nume
 
-Internal links to named inline references are links to any point in a md file which is hosted on our own server and where a reference was set to link to.
+Linkurile interne către referințe inline cu nume sunt linkuri către orice punct dintr-un fișier md găzduit pe propriul nostru server, unde a fost definită o referință către care se face linkul.
 
-Add a named reference at the location in the target md file you want to jump to.
+Adăugați o referință cu nume în locul din fișierul md țintă la care doriți să se facă saltul.
 
 `(name-of-my-md-file-this-is-my-fancy-named-reference)=`
 
-The named reference must be unique in the whole AndroidAPSDocs md files and not only the own md file it resides in!
+Referința cu nume trebuie să fie unică în toate fișierele md AndroidAPSDocs, nu doar în fișierul md în care se află!
 
-Therefore it is a good practice to start with the filename and then the reference name you select.
+De aceea, este o practică bună să începeți cu numele fișierului, apoi cu numele referinței pe care o alegeți.
 
-Use only lowercase letters and hyphenate words.
+Folosiți doar litere mici și separați cuvintele prin cratimă.
 
-Then link this reference in the text you are writing with the following kind of link.
+Apoi faceți linkul către această referință în textul pe care îl scrieți, cu următorul tip de link.
 
-- Internal links to named inline references: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
+- Linkuri interne către referințe inline cu nume: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
 
 ### Note, avertismente, note restrânse
 
-You can add notes and warning boxes to documentation.
+Puteți adăuga în documentație casete cu note și avertismente.
 
-Furthermore you can add collapsing notes for detailed information, so that users who are not interested in the details are not put off reading the text. Please use these carefully as the documentation should be as easy to read as possible.
+În plus, puteți adăuga note restrânse pentru informații detaliate, astfel încât utilizatorii care nu sunt interesați de detalii să nu fie descurajați să citească textul. Vă rugăm să le folosiți cu grijă, deoarece documentația trebuie să fie cât mai ușor de citit.
 
 #### Note
 
@@ -211,12 +211,12 @@ Furthermore you can add collapsing notes for detailed information, so that users
 
 ```{admonition} Titlul notei :class: note Aceasta este o notă.
 
-    <br />#### Warnings
+    <br />#### Avertismente
     
     ````
     ```{admonition} Warning
     :class: warning
-    This is a warning.
+    Acesta este un avertisment.
     
 
     ```{admonition} Titlul avertismentului
@@ -228,12 +228,12 @@ Furthermore you can add collapsing notes for detailed information, so that users
     
     
 
-    {admonition} further detailed readings for interested readers
+    {admonition} mai multe lecturi detaliate pentru cititorii interesați
     :class: dropdown
     
-    This admonition has been collapsed,
-    meaning you can add longer form content here,
-    without it taking up too much space on the page.
+    Această casetă a fost restrânsă,
+    ceea ce înseamnă că puteți adăuga aici conținut mai lung,
+    fără ca acesta să ocupe prea mult spațiu pe pagină.
     
 
 ````
@@ -258,152 +258,152 @@ Evitați tabelele cu texte lungi: conținutul este greu de aranjat în Markdown,
 
 ### ![Imagine](../images/styleguide01.png) 1\. Sfaturi pentru scrierea în limba engleză
 
-#### Use language that is appropriate for the reader
+#### Folosiți un limbaj adecvat pentru cititor
 
-Use plain English wherever possible. This helps non-native readers and also aids translation of AAPS documents into other languages. Write in a conversational way with the user, imagine you are sitting across the desk from the person you are writing for. Remember - most AAPS users do not have programming backgrounds. Diabetes itself also has a lot of jargon and abbreviations. Bear in mind that some people may be recently diagnosed, may not be as experienced as you with diabetes, or may have been given different diabetes training. If you use shorthand or an abbreviation, write it out in full the first time you use it, giving the abbreviation directly after it in brackets, like “super micro bolus (SMB)”. Also, link to the glossary. Technical terms which might not be familiar to the reader can be also be added in brackets.
+Folosiți o engleză simplă (plain English) ori de câte ori este posibil. Aceasta îi ajută pe cititorii care nu sunt vorbitori nativi și ușurează traducerea documentelor AAPS în alte limbi. Scrieți într-un stil conversațional cu utilizatorul; imaginați-vă că stați față în față, la birou, cu persoana pentru care scrieți. Rețineți: majoritatea utilizatorilor AAPS nu au pregătire în programare. Și diabetul în sine are mult jargon și multe abrevieri. Țineți cont că unele persoane pot fi diagnosticate recent, pot să nu aibă aceeași experiență ca dumneavoastră cu diabetul sau pot să fi primit o instruire diferită despre diabet. Dacă folosiți o prescurtare sau o abreviere, scrieți-o integral prima dată când o folosiți, punând abrevierea imediat după ea, între paranteze, de exemplu “super micro bolus (SMB)”. De asemenea, faceți un link către glosar. Termenii tehnici care ar putea să nu fie familiari cititorului pot fi adăugați, de asemenea, între paranteze.
 
-Instead of: *“What causes high postprandial BG peaks in closed loop?”*
+Instead of: *“What causes high postprandial BG peaks in closed loop?”* (În loc de: „Ce provoacă vârfuri mari de după masă ale glicemiei în bucla închisă?”)
 
-Use: *“What causes a high BG peak **after lunch** (postprandial) in closed loop?”*
+Use: *“What causes a high BG peak **after lunch** (postprandial) in closed loop?”* (Folosiți: „Ce provoacă un vârf mare al glicemiei după prânz (postprandial) în bucla închisă?”)
 
-##### Use plain words that everyone can understand
+##### Folosiți cuvinte simple pe care le înțelege oricine
 
-Find an A-Z of alternative words to make your writing easier to understand here:
+Găsiți aici o listă de la A la Z de cuvinte alternative, care vă ajută să scrieți mai ușor de înțeles (în engleză):
 
 <https://www.plainenglish.co.uk/the-a-z-of-alternative-words.html>
 
-#### Privacy/licensing concerns:
+#### Probleme de confidențialitate și de licențiere:
 
-Particularly if you record video or screenshots, make sure not to disclose your private details (API key, passwords). Make sure YouTube content is not openly listed, and needs a link from the documentation to view. Avoid drawing attention to infringed copyrighted materials (BYODA etc).
+În special dacă înregistrați video sau capturi de ecran, aveți grijă să nu dezvăluiți detalii private (cheia API, parole). Asigurați-vă că conținutul YouTube nu este listat public și că necesită un link din documentație pentru a fi vizionat. Evitați să atrageți atenția asupra materialelor protejate prin drepturi de autor care sunt încălcate (BYODA etc.).
 
-#### Keep sentences short, get to the point
+#### Folosiți propoziții scurte, mergeți direct la subiect
 
-- Clear writing should have an average sentence length of 15 to 20 words.
+- O scriere clară ar trebui să aibă o lungime medie a propoziției de 15–20 de cuvinte.
 
-- Aceasta nu înseamnă că toate propozițiile trebuie să aibă aceeași lungime. Be punchy. Vary your writing by mixing short sentences (like the last one) with longer ones (like this one).
+- Aceasta nu înseamnă că toate propozițiile trebuie să aibă aceeași lungime. Fiți concis și direct (“Be punchy”). Variați scrierea combinând propoziții scurte (ca cea de mai sus) cu propoziții mai lungi (ca aceasta).
 
-- Stick to one main idea in a sentence, plus perhaps one other related point.
+- Rămâneți la o singură idee principală într-o propoziție, plus, poate, încă un punct înrudit.
 
-- You may still find yourself writing the odd long sentence, especially when trying to explain a complicated point. But most long sentences can be broken up in some way.
+- Se poate totuși să scrieți din când în când câte o propoziție lungă, mai ales când încercați să explicați un lucru complicat. Dar majoritatea propozițiilor lungi pot fi împărțite într-un fel sau altul.
 
-- Remove weak words: “you can”, “there is/are/were”, “in order to”.
+- Eliminați cuvintele slabe din engleză: “you can”, “there is/are/were”, “in order to” („puteți”, „există”, „pentru a”).
 
-- Place keywords near the beginning of titles, sentences and paragraphs.
+- Plasați cuvintele-cheie aproape de începutul titlurilor, propozițiilor și paragrafelor.
 
-- Be visual! Wherever possible provide a brief diagram, screenshot or video.
+- Fiți vizual! Ori de câte ori este posibil, oferiți o diagramă scurtă, o captură de ecran sau un video.
 
 #### Nu vă temeți să dați instrucțiuni
 
-Commands are the fastest way to give instructions, but writers sometimes fear giving commands, writing “you should do this” instead of just “do this”. Perhaps people worry that commands sound too harsh. You can often solve this by putting the word 'please' in front. However, if something must be done, it is best not to say ‘please’ as it gives the reader the option to refuse.
+Comenzile sunt cea mai rapidă modalitate de a da instrucțiuni, dar autorii se tem uneori să dea comenzi și scriu “you should do this” („ar trebui să faceți aceasta”) în loc de simplu “do this” („faceți aceasta”). Poate oamenii se tem că poruncile sună prea dur. Adesea puteți rezolva acest lucru punând cuvântul 'please' („vă rugăm”) în față. Totuși, dacă ceva trebuie făcut, este mai bine să nu spuneți ‘please’, deoarece îi dă cititorului posibilitatea de a refuza.
 
-Instead of: *“You should just think of it as a complete statement.”*
+Instead of: *“You should just think of it as a complete statement.”* (În loc de: „Ar trebui să vă gândiți la aceasta ca la o declarație completă.”)
 
-Use: *“Think of it as a complete statement.”*
+Folosiți: *“Think of it as a complete statement.”* (Gândiți-vă la aceasta ca la o declarație completă.)
 
-#### Mostly use active verbs, rather than passive verbs
+#### Folosiți mai ales verbe la diateza activă, nu la cea pasivă
 
-Example of an **active verb**:
+Exemplu de **verb activ**:
 
-- *“The pump (subject) delivers (verb) the insulin (object).”*
+- *“The pump (subject) delivers (verb) the insulin (object).” („Pompa (subiect) administrează (verb) insulina (complement).”)*
 
-“delivers” is an active verb here. The sentence says what is doing the delivering before it says what is being delivered.
+“delivers” („administrează”) este aici un verb activ. Propoziția spune mai întâi ce face administrarea și apoi ce este administrat.
 
-Example of a **passive verb**:
+Exemplu de **verb pasiv**:
 
-- *“The insulin (subject) is delivered (verb) by the pump (object).”*
+- *“The insulin (subject) is delivered (verb) by the pump (object).” („Insulina (subiect) este administrată (verb) de pompă (complement).”)*
 
-*“delivered”* is a passive verb here. The subject and object are switched around, compared to the active verb sentence. We have had to make the sentence longer by introducing “is” and “by the”. Also consider starting with the active verb.
+*“delivered”* („administrată”) este aici un verb pasiv. Subiectul și complementul sunt inversate, față de propoziția cu verb activ. A trebuit să facem propoziția mai lungă introducând “is” și “by the” (în engleză). Luați în considerare și începerea cu verbul activ.
 
-Instead of: *“You can connect your pump with the phone through the AAPS pump menu, and there are a number of pumps available for you to connect with.”*
+În loc de: *“You can connect your pump with the phone through the AAPS pump menu, and there are a number of pumps available for you to connect with.”* (Puteți conecta pompa cu telefonul prin meniul pompei din AAPS și există mai multe pompe pe care le puteți conecta.)
 
-Use: *“Connect your desired pump to the phone through the AAPS pump menu.”*
+Folosiți: *“Connect your desired pump to the phone through the AAPS pump menu.”* (Conectați pompa dorită la telefon prin meniul pompei din AAPS.)
 
-Passive verbs can cause problems:
+Verbele pasive pot cauza probleme:
 
-- They can be confusing.
+- Pot crea confuzie.
 
-- They often make writing more long-winded.
+- Adesea fac scrierea mai greoaie.
 
-- They make writing less lively.
+- Fac scrierea mai puțin vie.
 
-##### Good uses of passives
+##### Utilizări bune ale pasivului
 
-There are times when it might be appropriate to use a passive.
+Uneori poate fi potrivit să folosiți pasivul.
 
-- To make something less hostile - 'this bill has not been paid' (passive) is softer than 'you have not paid this bill' (active).
+- Pentru a face ceva mai puțin ostil - 'this bill has not been paid' (pasiv; „factura nu a fost plătită”) sună mai blând decât 'you have not paid this bill' (activ; „nu ați plătit această factură”).
 
-- To avoid taking the blame - 'a mistake was made' (passive) rather than 'You made a mistake' (active).
+- Pentru a evita asumarea vinei - 'a mistake was made' (pasiv; „s-a făcut o greșeală”) în loc de 'You made a mistake' (activ; „ați făcut o greșeală”).
 
-- When you don't know who or what the doer is - 'the England team has been picked'.
+- Când nu știți cine sau ce este autorul acțiunii - 'the England team has been picked' („echipa Angliei a fost aleasă”).
 
 - Dacă pur și simplu sună mai bine.
 
 #### Evitați nominalizările
 
-A nominalisation is the name of something that isn't a physical object, such as a process, technique or emotion. Nominalizations are formed from verbs.
+O nominalizare este numele a ceva care nu este un obiect fizic, cum ar fi un proces, o tehnică sau o emoție. Nominalizările se formează din verbe.
 
 Spre exemplu:
 
-| Verb      | Nominalization |
-| --------- | -------------- |
-| complet   | completion     |
-| introduce | introduction   |
-| provide   | provision      |
-| fail      | failure        |
+| Verb                    | Nominalizare (nominalization) |
+| ----------------------- | ----------------------------- |
+| complet                 | completion (finalizare)       |
+| introduce (a introduce) | introduction (introducere)    |
+| provide (a furniza)     | provision (furnizare)         |
+| fail (a eșua)           | failure (eșec)                |
 
-They are often used **instead** of the verbs they come from, but they can sound as if nothing is actually happening. Too many of them can make writing very dull and heavy-going.
+Ele sunt adesea folosite **în loc** de verbele din care provin, dar pot da impresia că nu se întâmplă nimic de fapt. Prea multe dintre ele pot face scrisul foarte plictisitor și greu de parcurs.
 
-Instead of: *“The implementation of the method has been done by a team.”*
+În loc de: *“The implementation of the method has been done by a team.”* (Implementarea metodei a fost făcută de o echipă.)
 
-Use: *“A team has implemented the method.”*
+Folosiți: *“A team has implemented the method.”* (O echipă a implementat metoda.)
 
 #### Folosiți liste acolo unde este potrivit
 
-Lists are excellent for splitting information up. Există două tipuri principale de liste:
+Listele sunt excelente pentru a împărți informațiile. Există două tipuri principale de liste:
 
-- A continuous sentence with several listed points picked out at the beginning, middle or end.
+- O propoziție continuă cu mai multe puncte enumerate, evidențiate la început, la mijloc sau la sfârșit.
 
-- Separate bullet points with an introductory statement.
+- Puncte separate (buline), cu o propoziție introductivă.
 
-In the bulleted list above, each point is a complete sentence so they each start with a capital letter and end with a full stop. Use bullet points rather than numbers or letters, as they draw your attention to each point without giving you extra information to take in.
+În lista cu buline de mai sus, fiecare punct este o propoziție completă, așa că fiecare începe cu majusculă și se termină cu punct (reguli ale limbii engleze). Folosiți buline în loc de numere sau litere, deoarece atrag atenția asupra fiecărui punct fără a oferi informații suplimentare de reținut.
 
-#### Mythbusting
+#### Dezmințirea miturilor
 
-- You can start a sentence with **and, but, because, so or however**.
+- Puteți începe o propoziție cu **and, but, because, so sau however** (și, dar, deoarece, deci sau totuși).
 
-- You can split infinitives. So you can say **“to boldly go”**.
+- Puteți despărți infinitivele (“split infinitives”, o regulă a limbii engleze). Deci puteți spune **“to boldly go”** (a merge cu îndrăzneală).
 
-- You can end a sentence with a preposition. In fact, it is something **we should stand up for**.
+- Puteți încheia o propoziție cu o prepoziție. De fapt, este ceva pentru care **ar trebui să luptăm** (“we should stand up for”).
 
-- And **you** can use the same **word** twice in a sentence if **you** can't find a better **word**.
+- Și **puteți** folosi același **cuvânt** de două ori într-o propoziție dacă **nu** găsiți un **cuvânt** mai bun.
 
-#### Optimizing writing style by purpose
+#### Optimizarea stilului de scriere în funcție de scop
 
-To keep the documentation clear and short, we write different sections of the documentation in different styles.
+Pentru ca documentația să rămână clară și scurtă, scriem diferitele secțiuni ale documentației în stiluri diferite.
 
-An “explanation” style is used for the introduction, background and knowledge development sections.
+Un stil de „explicație” este folosit pentru secțiunile de introducere, context și dezvoltare a cunoștințelor.
 
-A “How-to-guide” style (with minimal explanation) is used for building, configuring AAPS, and some of the troubleshooting sections.
+Un stil de „ghid practic” („How-to-guide”, cu explicații minime) este folosit pentru construirea și configurarea AAPS și pentru unele dintre secțiunile de depanare.
 
-A tutorial helps the pupil acquire basic competence. Utilizatorul va **învăța făcând**.
+Un tutorial îl ajută pe cursant să dobândească competențe de bază. Utilizatorul va **învăța făcând**.
 
 ![Imagine](../images/styleguide02.png)
 
-##### ![Imagine](../images/styleguide03.png) Tutorials (e.g. teaching a kid to beat egg whites)
+##### ![Imagine](../images/styleguide03.png) Tutoriale (de ex. cum înveți un copil să bată albușuri de ou)
 
 - naratorul vorbește direct cititorului: În acest tutorial **vei** (noi) ar putea fi folosit pentru a transmite ideea de "suntem împreună în asta" în unele cazuri rare
 
-- Future Tense -> to show the final target
+- Timpul viitor -> pentru a arăta ținta finală
 
 - Modul imperativ -> pentru realizarea sarcinilor -> Pași concreți - evitați conceptele abstracte
 
 - Timpul trecut -> pentru a arăta sarcinile îndeplinite -> Rezultate vizibile rapide și imediate
 
-- Minimum Explanations -> strict necessary to complete the task - **what and why**
+- Explicații minime -> strict cele necesare pentru a îndeplini sarcina - **ce și de ce**
 
-- Ignore options/alternatives/…. Fără ambiguitate
+- Ignorați opțiunile, alternativele etc. Fără ambiguitate
 
-- Step Transitions: finish a step with a sentence leading to the next step as a logical progression flow. Example: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.*
+- Tranziții între pași: încheiați un pas cu o propoziție care duce la pasul următor, într-un flux logic. Exemplu: *You have now installed the Let’s Encrypt client, but before obtaining certificates, you need to make sure that all required ports are open. To do this, you will update your firewall settings in the next step.* (În română: „Ați instalat acum clientul Let’s Encrypt, dar înainte de a obține certificate trebuie să vă asigurați că toate porturile necesare sunt deschise. Pentru aceasta, veți actualiza setările firewall-ului în pasul următor.”)
 
 - Titlul **tutorialului** (titlu de nivel 1)
 
@@ -413,149 +413,149 @@ A tutorial helps the pupil acquire basic competence. Utilizatorul va **învăța
 
 - Pași:
 
-- Step 1 — Doing the First Thing (Level 2 heading)
+- Pasul 1 — Efectuarea primului lucru (titlu de nivel 2)
 
-- Step 2 — Doing the Next Thing (Level 2 heading)
+- Pasul 2 — Efectuarea următorului lucru (titlu de nivel 2)
 
-- Step n — Doing the Last Thing (Level 2 heading)
+- Pasul n — Efectuarea ultimului lucru (titlu de nivel 2)
 
 - Concluzie (titlu de nivel 2)
     
     - **Limbajul tutorialelor**
         
-        *In this tutorial, you will…*
+        *In this tutorial, you will… (În acest tutorial veți…)*
         
-        Describe what the learner will accomplish (note - not: “you will learn…”).
+        Descrieți ce va realiza cursantul (atenție: nu “you will learn…” / „veți învăța…”).
         
-        *First, do x. Now, do y. Now that you have done y, do z.*
+        *First, do x. (Mai întâi, faceți x.) Now, do y. (Acum, faceți y.) Now that you have done y, do z. (Acum că ați făcut y, faceți z.)*
         
-        No room for ambiguity or doubt.
+        Fără loc de ambiguitate sau îndoială.
         
-        *We must always do x before we do y because… (see Explanation for more details).*
+        *We must always do x before we do y because… (see Explanation for more details). (Trebuie să facem întotdeauna x înainte de y pentru că… - vezi Explicația pentru mai multe detalii.)*
         
-        Provide minimal explanation of actions in the most basic language possible. Link to more detailed explanation.
+        Oferiți o explicație minimă a acțiunilor, în cel mai simplu limbaj posibil. Faceți un link către o explicație mai detaliată.
         
-        *The output should look something like this…*
+        *The output should look something like this… (Rezultatul ar trebui să arate cam așa…)*
         
-        Give your learner clear expectations.
+        Oferiți cursantului așteptări clare.
         
-        *Notice that… Remember that…*
+        *Notice that… Remember that… (Observați că… Rețineți că…)*
         
-        Give your learner plenty of clues to help confirm they are on the right track and orient themselves.
+        Oferiți cursantului multe indicii care să-l ajute să confirme că este pe drumul cel bun și să se orienteze.
         
-        *You have built a secure, three-layer hylomorphic stasis engine…*
+        *You have built a secure, three-layer hylomorphic stasis engine… (Ați construit un motor de stază hilomorfic, sigur, cu trei straturi…)*
         
-        Describe (and admire, in a mild way) what your learner has accomplished (note - not: “you have learned…”)
+        Descrieți (și admirați, discret) ce a realizat cursantul (atenție: nu “you have learned…” / „ați învățat…”)
 
-##### ![Imagine](../images/styleguide05.png) How-To Guides (e.g. a recipe)
+##### ![Imagine](../images/styleguide05.png) Ghiduri practice (How-To; de ex. o rețetă)
 
-A how-to guide’s purpose is to help the already-competent user perform a particular task correctly.
+Scopul unui ghid practic este să-l ajute pe utilizatorul deja competent să îndeplinească corect o anumită sarcină.
 
-- HOW-to
+- CUM SĂ (HOW-to)
 
 - naratorul vorbește direct cititorului: În acest ghid **veți**
 
-- Future Tense -> to show the final target
+- Timpul viitor -> pentru a arăta ținta finală
 
-- Conditional Imperative Tense -> to get X do y -> Concrete steps - avoid abstract concepts
+- Imperativ condițional -> pentru a obține X, faceți y -> Pași concreți - evitați conceptele abstracte
 
-- Minimum Explanations -> strict necessary to complete the task -> **what and why**
+- Explicații minime -> strict cele necesare pentru a îndeplini sarcina -> **ce și de ce**
 
-- Ignore options/alternatives/…. No ambiguity, but you can link to the reference entry or explanation entry
+- Ignorați opțiunile, alternativele etc. Fără ambiguitate, dar puteți face un link către intrarea de referință sau către cea de explicație
 
-- **How-to**: Title (Level 1 heading)
+- **Cum să**: Titlu (titlu de nivel 1)
 
 - Paragraf de introducere
 
-- Optional Prerequisites (paragraph or Level 2 heading if more than 1)
+- Cerințe preliminare opționale (paragraf sau titlu de nivel 2, dacă sunt mai multe de unul)
 
 - Pași:
 
-- Step 1 — Doing the First Thing (Level 2 heading)
+- Pasul 1 — Efectuarea primului lucru (titlu de nivel 2)
 
-- Step 2 — Doing the Next Thing (Level 2 heading)
+- Pasul 2 — Efectuarea următorului lucru (titlu de nivel 2)
 
-- Step n — Doing the Last Thing (Level 2 heading)
+- Pasul n — Efectuarea ultimului lucru (titlu de nivel 2)
 
 - Paragraf de concluzie
     
     - **Limbajul ghidurilor practice**
         
-        *This guide shows you how to…*
+        *This guide shows you how to… (Acest ghid vă arată cum să…)*
         
-        Describe clearly the problem or task that the guide shows the user how to solve.
+        Descrieți clar problema sau sarcina pe care ghidul îl învață pe utilizator să o rezolve.
         
-        *If you want x, do y. To achieve w, do z.*
+        *If you want x, do y. (Dacă doriți x, faceți y.) To achieve w, do z. (Pentru a obține w, faceți z.)*
         
         Folosiți imperative condiționale.
         
-        *Refer to the x reference guide for a full list of options.*
+        *Refer to the x reference guide for a full list of options. (Consultați ghidul de referință x pentru o listă completă de opțiuni.)*
         
-        Don’t pollute your practical how-to guide with every possible thing the user might do related to x.
+        Nu încărcați ghidul practic cu tot ce ar putea face utilizatorul în legătură cu x.
 
-##### ![Imagine](../images/styleguide07.png) Explanation (e.g. Science behind why egg whites stiffen when you beat them)
+##### ![Imagine](../images/styleguide07.png) Explicație (de ex. știința din spatele faptului că albușurile se întăresc când sunt bătute)
 
 O explicație clarifică, aprofundează și lărgește înțelegerea unui subiect de către cititor.
 
-- WHY
+- DE CE (WHY)
 
 - Începeți cu **Despre**
 
-- Provide context, link ALL relevant references
+- Oferiți context, faceți link către TOATE referințele relevante
 
-- Discuss options/alternatives
+- Discutați opțiunile și alternativele
 
-- Don’t instruct or provide reference (link to them)
+- Nu dați instrucțiuni și nu oferiți referințe (faceți link către ele)
 
-- State the unknown/moving targets etc…
+- Menționați necunoscutele, țintele în mișcare etc.
 
-- **About** Title (Level 1 heading)
+- **Despre** Titlu (titlu de nivel 1)
 
 - Introducere (fără titlu)
 
 - Cerințe preliminare opționale (titlu de nivel 2)
 
-- Subtopic 1 (level 2 heading)
+- Subtemă 1 (titlu de nivel 2)
 
 - Concluzie (titlu de nivel 2)
     
     - **Limbajul explicațiilor**
     
-    *The reason for x is because historically, y…*
+    *The reason for x is because historically, y… (Motivul pentru x este că, din punct de vedere istoric, y…)*
     
     Explicați.
     
-    *W is better than z, because…*
+    *W is better than z, because… (W este mai bun decât z, deoarece…)*
     
-    Offer judgements and even opinions where appropriate.
+    Oferiți judecăți și chiar opinii acolo unde este potrivit.
     
-    *An x in system y is analogous to a w in system z. However…*
+    *An x in system y is analogous to a w in system z. (Un x din sistemul y este analog cu un w din sistemul z.) However… (Totuși…)*
     
-    Provide context that helps the reader.
+    Oferiți context care ajută cititorul.
     
-    *Some users prefer w (because z). This can be a good approach, but…*
+    *Some users prefer w (because z). (Unii utilizatori preferă w, din cauza lui z.) This can be a good approach, but… (Aceasta poate fi o abordare bună, dar…)*
     
     Cântăriți alternativele.
     
-    *An x interacts with a y as follows:…*
+    *An x interacts with a y as follows:… (Un x interacționează cu un y astfel:…)*
     
-    Unfold the machinery’s internal secrets, to help understand why something does what it does.
+    Dezvăluiți secretele interne ale mecanismului, pentru a ajuta la înțelegerea motivului pentru care ceva face ceea ce face.
 
-### 2\. AAPS-specific writing/updating notes
+### 2\. Note de scriere/actualizare specifice AAPS
 
-#### Author & Editor
+#### Autor & editor
 
-For writing/updating the AAPS documentation, consider the process as consisting of two stages. Acestea pot fi făcute de aceeași persoană în momente diferite sau de mai multe persoane.
+Pentru scrierea/actualizarea documentației AAPS, considerați procesul ca fiind format din două etape. Acestea pot fi făcute de aceeași persoană în momente diferite sau de mai multe persoane.
 
-An **author (e.g. you!)** writes/edits a section of the documentation in a concise conversational tone, then passes it to the editor.
+Un **autor (de ex. dumneavoastră!)** scrie/editează o secțiune a documentației într-un ton conversațional concis, apoi o trece editorului.
 
-The **editor (e.g. a fellow AAPS user, or the person who receives the pull request)** reviews adherence to the style guide, edits the section for clarity and accessibility, removing as many words as possible (especially for tutorial/how-to sections). Reading the text out loud may help.
+**Editorul (de ex. un alt utilizator AAPS sau persoana care primește pull request-ul)** verifică respectarea ghidului de stil, editează secțiunea pentru claritate și accesibilitate, eliminând cât mai multe cuvinte (mai ales pentru secțiunile de tutorial și de ghid practic). Citirea textului cu voce tare poate ajuta.
 
-#### General AAPS points
+#### Puncte generale AAPS
 
-- For glucose values, state both mg/dL and mmol/L in each occurrence (also consider this for screenshots, if possible).
+- Pentru valorile glicemiei, indicați atât mg/dL, cât și mmol/L la fiecare apariție (luați în considerare acest lucru și pentru capturile de ecran, dacă este posibil).
 
-- For consistency, use “AAPS” rather than “Android APS”.
+- Pentru consecvență, folosiți „AAPS” în loc de „Android APS”.
 
 - Menționați clar versiunea de Android Studio/AAPS pentru care scrieți sau din care provin capturile de ecran.
 
@@ -567,9 +567,9 @@ The **editor (e.g. a fellow AAPS user, or the person who receives the pull reque
 
 [Exemple de ghiduri de stil pentru autori tehnici | Technical Writer HQ](https://technicalwriterhq.com/writing/technical-writing/technical-writer-style-guide/)
 
-[DigitalOcean's Technical Writing Guidelines | DigitalOcean](https://www.digitalocean.com/community/tutorials/digitalocean-s-technical-writing-guidelines)
+[Ghidul de scriere tehnică DigitalOcean | DigitalOcean](https://www.digitalocean.com/community/tutorials/digitalocean-s-technical-writing-guidelines)
 
-[Top 10 tips for Microsoft style and voice - Microsoft Style Guide | Microsoft Learn](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice?source=recommendations)
+[Top 10 sfaturi pentru stilul și tonul Microsoft - Microsoft Style Guide | Microsoft Learn](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice?source=recommendations)
 
 <https://www.plainenglish.co.uk/how-to-write-in-plain-english.html>
 

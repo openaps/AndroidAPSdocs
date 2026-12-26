@@ -64,7 +64,7 @@
 
 
 (objectives-objective3)=
-## Objective 3: Prove your knowledge
+## 목표 3: 지식 확인
 
 **목표 3**에서는 **AAPS** 지식을 확인하기 위한 객관식 시험을 통과해야 합니다.
 

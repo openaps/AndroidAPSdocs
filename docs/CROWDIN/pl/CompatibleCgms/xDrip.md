@@ -22,9 +22,9 @@ Upewnij się, że `Automatic Calibration` (7) jest wyłączone. Jeśli pole `Aut
 
 Dotknij `Extra Options`(8)
 
-    {admonition} Safety warning
+    {admonition} Ostrzeżenie dotyczące bezpieczeństwa
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
+    Musisz wyłączyć „Upload treatments” (wysyłanie wpisów leczenia) w xDrip, inaczej wpisy leczenia mogą się podwoić w Nightscout i w AAPSClient, co daje tam błędne COB i IOB.
 
 Wyłącz `Upload treatments`(9) i upewnij się, że **NIE** będziesz używać `Back-fill data` (11).
 

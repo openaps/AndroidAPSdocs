@@ -1,5 +1,5 @@
 (client-master-control)= (master-client-control-signed-remote-control)=
-# Master ↔ Client control
+# Sterowanie Master ↔ Client
 
 Od wersji 4 **AAPS** telefon obserwującego z aplikacją **AAPSClient** może zrobić dużo więcej niż tylko *zgłaszać* leczenie przez Nightscout: po **sparowaniu** z głównym telefonem może wysyłać **podpisane polecenia**, które główny telefon (urządzenie pacjenta, **master**) sprawdza, potwierdza i wykonuje — także podanie **bolusa insuliny** z pompy urządzenia pacjenta.
 
@@ -41,7 +41,7 @@ Co to oznacza dla Ciebie:
 - **Rola dla każdego urządzenia opiekuna**: decydujesz, co może robić każde urządzenie opiekuna, od *Tylko odczyt* do *Administrator* — zobacz [Role urządzeń opiekuna](#client-master-control-roles).
 - **Bolus insuliny z urządzenia opiekuna**: urządzenie pacjenta podaje go swoją pompą, a urządzenie opiekuna pokazuje postęp podawania.
 - **Decyduje urządzenie pacjenta**: ogranicza każdą akcję według własnych ograniczeń i tworzy potwierdzenie pokazywane na urządzeniu opiekuna.
-- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
+- **Tylko sparowane urządzenia opiekuna zmieniają terapię**: urządzenie pacjenta nie przyjmuje wpisów leczenia ani zmian wpisanych bezpośrednio w Nightscout — zobacz [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode).
 - **Każde urządzenie opiekuna dostaje własny token Nightscout** tylko z uprawnieniami, których potrzebuje — zobacz [Własny token Nightscout urządzenia opiekuna](#client-master-control-own-token).
 - **Urządzenie pacjenta offline**: akcje są blokowane i widzisz jasny komunikat.
 - **Odebranie dostępu urządzeniu opiekuna** to jedno dotknięcie (dla każdego urządzenia osobno). Możesz też użyć przełącznika na urządzeniu pacjenta, aby zatrzymać wszystkie urządzenia opiekuna.
@@ -57,7 +57,7 @@ Akcje, które można uruchomić z urządzenia opiekuna: **bolus**, **węglowodan
 - **Urządzenie pacjenta** (master) ma zwykłą wersję `full` **AAPS** i jest połączone z Twoją pompą.
 - **Urządzenie pacjenta** używa **NSClientV3** z Twoim Nightscout i pokazuje stan *połączono*. Daj mu **token administratora** Twojego Nightscout: dzięki niemu urządzenie pacjenta może utworzyć osobny token dla każdego urządzenia opiekuna i pokazać mu go jako kod QR.
 - **Urządzenie opiekuna** (client) ma aplikację **[AAPSClient](AapsClient.md)** (lub **AAPSClient2** / **AAPSClient3** dla kolejnych pacjentów — zobacz [O AAPSClient, AAPSClient2 i AAPSClient3](#remotecontrol-aapsclient-versions)). Musi używać **tego samego** Nightscout. Jeśli konfigurujesz je kodem QR z urządzenia pacjenta, urządzenie opiekuna dostaje z niego adres Nightscout i token; w przeciwnym razie najpierw sam skonfiguruj na nim **NSClientV3**.
-- Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach. Polecenie jest ważne tylko przez kilka sekund: bez websocketów nie zostanie wykonane, zamiast dotrzeć za późno. A client always uses a websocket. The master uses one while **Allow client control** is on. Twój serwer Nightscout musi obsługiwać websockety.
+- Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach. Polecenie jest ważne tylko przez kilka sekund: bez websocketów nie zostanie wykonane, zamiast dotrzeć za późno. Urządzenie opiekuna zawsze używa websocketu. Urządzenie pacjenta używa go, gdy włączone jest **Zezwalaj na sterowanie z urządzenia opiekuna**. Twój serwer Nightscout musi obsługiwać websockety.
 ```
 
 Parowanie i synchronizacja to dwie różne rzeczy:
@@ -74,7 +74,7 @@ Parowanie i synchronizacja to dwie różne rzeczy:
 
 Na urządzeniu pacjenta otwórz ekran **Zarządzaj** i wybierz **Autoryzowani opiekunowie**.
 
-Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). To główny wyłącznik: gdy jest wyłączony, żadne urządzenie opiekuna nie może wysyłać poleceń, ale sparowane urządzenia opiekuna zostają zapisane, więc możesz go później włączyć ponownie. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
+Włącz **Zezwalaj na sterowanie z urządzenia opiekuna** (domyślnie jest **wyłączone**, także w [trybie uproszczonym](#preferences-simple-mode)). To główny wyłącznik: gdy jest wyłączony, żadne urządzenie opiekuna nie może wysyłać poleceń, ale sparowane urządzenia opiekuna zostają zapisane, więc możesz go później włączyć ponownie. Ten sam przełącznik jest też w ustawieniach NSClient, w sekcji **Zdalne sterowanie**. Przycisk **+** jest widoczny tylko wtedy, gdy przełącznik jest włączony.
 
 ![Ekran Autoryzowani opiekunowie na urządzeniu pacjenta](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Kod QR urządzenia pacjenta możesz zeskanować w dwóch miejscach:
 
 Za pierwszym razem **AAPSClient** prosi o uprawnienie do **aparatu**. Jeśli odmówisz, ekran poinformuje, że aparat jest potrzebny. Możesz wtedy zezwolić na niego przyciskiem **Spróbuj ponownie** albo sparować za pomocą PIN-u.
 
-Skieruj aparat na kod. Urządzenie opiekuna pokazuje, co robi kod — adres Nightscout oraz, dla kodu, który paruje, urządzenie pacjenta, z którym się sparuje — i pyta „**Użyć tego kodu?**”. Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. Kod, który paruje, paruje też telefon; telefon wysyła powitanie do urządzenia pacjenta, gdy tylko połączy się z Nightscout.
+Skieruj aparat na kod. Urządzenie opiekuna pokazuje, co robi kod — adres Nightscout oraz, dla kodu, który paruje, urządzenie pacjenta, z którym się sparuje — i pyta „**Użyć tego kodu?**”. Dotknij **Użyj**: urządzenie opiekuna włącza **NSClientV3** i zastępuje swój adres Nightscout i token tymi z kodu. Kod, który paruje, paruje też telefon; telefon wysyła powitanie do urządzenia pacjenta, gdy tylko połączy się z Nightscout.
 
 ![Krok kreatora Konfiguracja z telefonu pacjenta na urządzeniu opiekuna](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Telefony skonfigurowane opcją **Kod QR: tylko Nightscout** są pokazane pod urz
 
 Każde sparowane urządzenie opiekuna ma **rolę**. Urządzenie pacjenta sprawdza ją przy każdym poleceniu, a urządzenie opiekuna pokazuje tylko to, na co pozwala jego rola. Nowa rola działa od razu, bez ponownego parowania. Role są zbudowane jedna na drugiej: każda może robić wszystko to, co rola przed nią.
 
-| Rola              | Urządzenie opiekuna może                                                                                                                                                                                                                                             |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tylko odczyt**  | tylko pokazywać dane. Pozostaje sparowane, więc jest gotowe, gdy dasz mu wyższą rolę.                                                                                                                                                                                |
-| **Posiłki**       | podać bolus, użyć kalkulatora bolusa i Szybkiego kalkulatora, wpisać węglowodany i zatrzymać trwający bolus. Wpisane tu węglowodany mogą sprawić, że pętla poda więcej insuliny.                                                                                     |
-| **Opiekun**       | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. Nie może zmieniać ustawień ani ustawień wstępnych (presetów). |
-| **Administrator** | robić wszystko, także zmieniać ustawienia i presety (Szybki kalkulator, presety celów tymczasowych, sceny, profile, automatyzacja, insulina).                                                                                                                        |
+| Rola              | Urządzenie opiekuna może                                                                                                                                                                                                                                                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tylko odczyt**  | tylko pokazywać dane. Pozostaje sparowane, więc jest gotowe, gdy dasz mu wyższą rolę.                                                                                                                                                                                                    |
+| **Posiłki**       | podać bolus, użyć kalkulatora bolusa i Szybkiego kalkulatora, wpisać węglowodany i zatrzymać trwający bolus. Wpisane tu węglowodany mogą sprawić, że pętla poda więcej insuliny.                                                                                                         |
+| **Opiekun**       | robić wszystko, co użytkownik robi w **AAPS**: cele tymczasowe, zmiany profilu i insuliny, tryb pętli, baza tymczasowa, bolus przedłużony, sceny, zdarzenia portalu opieki, kalibracje, lista produktów i usuwanie wpisów. Nie może zmieniać ustawień ani ustawień wstępnych (presetów). |
+| **Administrator** | robić wszystko, także zmieniać ustawienia i presety (Szybki kalkulator, presety celów tymczasowych, sceny, profile, automatyzacja, insulina).                                                                                                                                            |
 
 Ikona **(i)** u góry ekranu **Autoryzowani opiekunowie** pokazuje to samo wyjaśnienie. Na urządzeniu opiekuna **Zarządzaj → Sparuj z telefonem pacjenta** pokazuje rolę tego telefonu.
 
 ---
 
 (client-master-control-hardened-mode)=
-## What the master takes from Nightscout
+## Co urządzenie pacjenta pobiera z Nightscout
 
-The master takes changes only from paired clients. **Nie** przyjmuje leczenia, celów tymczasowych, zmian profilu, zmian trybu pracy ani usunięć wykonanych bezpośrednio w Nightscout, na przykład na stronie Nightscout lub w innych aplikacjach. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
+Urządzenie pacjenta przyjmuje zmiany tylko od sparowanych urządzeń opiekuna. **Nie** przyjmuje leczenia, celów tymczasowych, zmian profilu, zmian trybu pracy ani usunięć wykonanych bezpośrednio w Nightscout, na przykład na stronie Nightscout lub w innych aplikacjach. Do **AAPS** 4.0.1 nazywało się to **trybem silniejszych zabezpieczeń** i było włączone tylko wtedy, gdy włączone było **Zezwalaj na sterowanie z urządzenia opiekuna**. Od **AAPS** 4.0.2 urządzenie pacjenta działa tylko w ten sposób, więc nie ma do tego żadnych ustawień.
 
-- The master always **uploads** all its data to Nightscout, BG included.
-- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
-- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
-- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
-- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
+- Urządzenie pacjenta zawsze **wysyła** do Nightscout wszystkie swoje dane, także BG.
+- Jeśli urządzenie pacjenta pobiera **BG z Nightscout** (źródło BG **NSClient**), bierze stamtąd BG, ale nie kalibracje.
+- Pobiera listę produktów (**żywność**) z Nightscout i wysyła własne zmiany żywności. To jedyny telefon, który zapisuje żywność w Nightscout: sparowane urządzenie opiekuna zmienia żywność przez urządzenie pacjenta. Produkt usunięty bezpośrednio w Nightscout może pozostać na urządzeniu pacjenta, dlatego usuwaj produkty w **AAPS**. Zobacz [Żywność jest udostępniana przez Nightscout](#v4changes-food-sync).
+- Aby wczytać historię na **nowym** urządzeniu pacjenta, użyj **Pełna synchronizacja** w **NSClientV3**. Pobiera ona tylko dane, które zapisało urządzenie pacjenta (master) z **AAPS**: BG, wpisy leczenia i profile. Nightscout wie, który token zapisał każdy rekord, a urządzenie pacjenta szuka tokenów, które zapisały dane pompy. Dane z innych aplikacji nie są pobierane, tak samo jak dane zapisane przez stare API v1 Nightscout (na przykład profil zapisany w edytorze profilu Nightscout).
+- Jeśli potrzebujesz wszystkiego, co jest w Nightscout, umieść pusty plik o nazwie `full_sync_all` (bez rozszerzenia) w podfolderze `extra` katalogu AAPS (zwykle `AAPS/extra`), a potem uruchom **Pełna synchronizacja**. Ta jedna pełna synchronizacja pobiera wszystko, a **AAPS** usuwa plik. Nie musisz ponownie uruchamiać **AAPS**.
+- Urządzenie pacjenta utrzymuje otwarty **websocket** tylko wtedy, gdy włączone jest **Zezwalaj na sterowanie z urządzenia opiekuna** albo gdy pobiera BG z Nightscout. W przeciwnym razie sprawdza Nightscout co 5 minut, a alarmy i ogłoszenia Nightscout nie są pokazywane w **AAPS**.
 - [Polecenia SMS](SMSCommands.md) działają bez zmian.
 
-A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
+Urządzenie opiekuna pobiera z Nightscout wszystko, tak jak dotąd. Niesparowane urządzenie opiekuna tylko pokazuje dane. Sparowane urządzenie opiekuna zmienia coś na urządzeniu pacjenta tylko podpisanymi poleceniami.
 
 ```{admonition} Why
 :class: note
-Wszystko, co wysyła sparowane urządzenie opiekuna, jest podpisane, sprawdzone i potwierdzone przez urządzenie pacjenta. Leczenie wpisane na stronie Nightscout nie jest: mógł je dodać każdy, kto ma prawo zapisu do Twojego Nightscout. This way only signed commands can change what the master does.
+Wszystko, co wysyła sparowane urządzenie opiekuna, jest podpisane, sprawdzone i potwierdzone przez urządzenie pacjenta. Leczenie wpisane na stronie Nightscout nie jest: mógł je dodać każdy, kto ma prawo zapisu do Twojego Nightscout. Dzięki temu tylko podpisane polecenia mogą zmienić to, co robi urządzenie pacjenta.
 ```
 
 ---
@@ -318,7 +318,7 @@ Urządzenie pacjenta decyduje o zapisanej wartości, dlatego zmiana elementu kon
 - **Każde polecenie jest podpisane** (HMAC). Urządzenie pacjenta odrzuca wszystko, czego podpis nie pasuje do sparowanego urządzenia opiekuna.
 - **Powtórzenie jest blokowane** przez rosnący licznik dla każdego urządzenia opiekuna, a każde polecenie **wygasa** po krótkim czasie ważności.
 - **Najmniejsze uprawnienia w Nightscout**: każde urządzenie opiekuna ma [własny token Nightscout](#client-master-control-own-token), który pozwala tylko na odczyt i zapis do kanału sterowania urządzenia opiekuna. Gdy urządzenie opiekuna go użyje, urządzenie pacjenta przyjmuje jego polecenia tylko z tym tokenem. Usunięcie urządzenia opiekuna usuwa ten token.
-- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+- **Tylko podpisane zmiany**: urządzenie pacjenta ignoruje zmiany terapii wpisane bezpośrednio w Nightscout (zobacz [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode)).
 - **Urządzenie pacjenta podpisuje to, co udostępnia**: ustawienia, lista urządzeń opiekuna i znak „urządzenie pacjenta działa”, który urządzenie pacjenta umieszcza w Nightscout dla urządzeń opiekuna, mają podpis urządzenia pacjenta. Urządzenie opiekuna przyjmuje je tylko wtedy, gdy podpis należy do urządzenia pacjenta, więc token innego urządzenia opiekuna nie może ich zmienić. Urządzenie opiekuna poznaje klucz urządzenia pacjenta podczas parowania albo z kodu QR, jeśli telefon tylko odczytuje Nightscout. Odrzucony dokument jest widoczny w logu NSClient jako „*✕ SETTINGS … refused*”.
 - **Ty masz kontrolę**: daj każdemu urządzeniu opiekuna [rolę](#client-master-control-roles), której potrzebuje, odbierz dostęp urządzeniu opiekuna jednym dotknięciem albo wyłącz wszystko przełącznikiem **Zezwalaj na sterowanie z urządzenia opiekuna**.
 ```
@@ -385,7 +385,7 @@ Sprawdź, czy:
 
 - telefon pacjenta nie jest uśpiony, a **AAPS** działa,
 - oba telefony są połączone w **NSClientV3** z tą samą stroną Nightscout,
-- **Allow client control** is on, on the master: only then does the master keep a websocket open.
+- **Zezwalaj na sterowanie z urządzenia opiekuna** jest włączone na urządzeniu pacjenta: tylko wtedy urządzenie pacjenta utrzymuje otwarty websocket.
 
 Websockety są **obowiązkowe** dla zdalnego sterowania z **AAPSClient**. Jeśli połączenie websocket ciągle się zrywa, zdalne sterowanie nie działa. Zobacz [Wskazówki dotyczące rozwiązywania problemów z NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Urządzenie pacjenta jeszcze raz sprawdza każde polecenie względem swojego akt
 
 **Leczenie wpisane na stronie Nightscout nie jest stosowane**
 
-This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Zamiast tego wprowadź je na sparowanym urządzeniu opiekuna.
+To oczekiwane zachowanie: urządzenie pacjenta nie pobiera zmian z Nightscout (zobacz [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode)). Zamiast tego wprowadź je na sparowanym urządzeniu opiekuna.
 
 ### Tokeny i ustawienia Nightscout
 

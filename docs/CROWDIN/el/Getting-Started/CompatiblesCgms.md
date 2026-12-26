@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                                                    | [Juggluco](../CompatibleCgms/Juggluco.md) ή SI App (με την τροποποιημένη SI App ή την εφαρμογή Sibionics)                                      |
 | Sinocare                                                                                                         | Sino App (με την τροποποιημένη Sino App)                                                                                                       |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                               | Εφαρμογή MicroTech CGM                                                                                                                         |
-| Instara                                                                                                          | Instara (με την εφαρμογή Instara)                                                                                                              |
+| [Instara](../CompatibleCgms/Instara.md)                                                                          | Instara (με την εφαρμογή Instara)                                                                                                              |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                      | Εφαρμογή xDrip Companion ή [Juggluco](../CompatibleCgms/Juggluco.md)                                                                           |
 | Κάθε CGM του οποίου η επίσημη εφαρμογή δείχνει την τιμή γλυκόζης σε ειδοποίηση (Dexcom, Medtronic, Eversense, …) | Ανάγνωση ειδοποιήσεων                                                                                                                          |
 

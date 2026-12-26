@@ -173,7 +173,7 @@ Tlačítkem **Klonovat** na řádku **2** můžete vytvořit kopii **Přepnutí 
 
 ![Péče](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Tato karta ukazuje všechny poznámky a záznamy péče zaznamenané v **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Režim smyčky

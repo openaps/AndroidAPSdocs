@@ -117,8 +117,8 @@ Werte aus den Apps für Dexcom G7, ONE+ und Stelo sind eine [vertrauenswürdige 
 
 Im Vergleich zu den anderen Methoden auf dieser Seite hat der Benachrichtigungsleser Einschränkungen:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Kein Trendpfeil aus der App**: **AAPS** berechnet den Trend selbst aus Deinen Werten der letzten 4 bis 15 Minuten. Direkt nach einer Lücke hat ein Wert keinen Trendpfeil.
+- **Kein Nachladen (Backfill)**: Werte, die fehlen, weil das Smartphone aus oder außer Reichweite war, gehen verloren.
 - Jeder Wert erhält den Zeitpunkt, zu dem die Benachrichtigung erschienen ist, nicht den genauen Zeitpunkt der Sensormessung.
 - Es werden nur Werte zwischen 40 und 405 mg/dl (2,2 und 22,5 mmol/l) gelesen. „LOW“ und „HIGH“ werden nicht gelesen.
 - Stelo liefert alle 15 Minuten einen Wert.

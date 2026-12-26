@@ -397,7 +397,7 @@ Najprije pokušajte gumb **Resetiraj RileyLink** na zaslonu pumpe (vidi stranicu
 
 #### Tretmani koje unesem na web stranici Nightscouta ne primjenjuju se
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Umjesto toga unesite ih na uparenom **AAPSClientu**.
+**AAPS** prihvaća promjene samo od uparenih klijenata, a ne s web stranice Nightscouta ili iz drugih aplikacija (pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode)). Umjesto toga unesite ih na uparenom **AAPSClientu**.
 
 ### Alarmi i upozorenja
 

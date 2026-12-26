@@ -6,7 +6,7 @@
 
 Nightscout je reportovací a monitorovací server **AAPS**: **AAPS** doň nahráva vaše údaje a vy alebo vaši opatrovatelia si ich pozeráte na webovej stránke Nightscoutu alebo v aplikáciách pre sledujúcich. Obsahuje vaše zdravotné údaje, profily a ošetrenia, preto sa oplatí premyslieť zabezpečenie vašej stránky Nightscout.
 
-V **AAPS** 4 vzdialené ovládanie neprebieha cez webovú stránku Nightscoutu. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Vzdialené príkazy namiesto toho prichádzajú zo spárovaného **AAPSClient** – pozrite [Ovládanie Master ↔ Client](#client-master-control).
+V **AAPS** 4 vzdialené ovládanie neprebieha cez webovú stránku Nightscoutu. Ošetrenia alebo ciele zapísané priamo do Nightscoutu **AAPS** **nepoužije** (pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode)). Vzdialené príkazy namiesto toho prichádzajú zo spárovaného **AAPSClient** – pozrite [Ovládanie Master ↔ Client](#client-master-control).
 
 Ak používate Nightscout ako zdroj glykémie pre AAPS, buďte maximálne opatrní.
 
@@ -20,12 +20,12 @@ Verejný prístup k vášmu Nightscoutu môžete zakázať pomocou [autentizačn
 
 ### Nastavenia AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Od **AAPS** 4.0.2 nie sú žiadne nastavenia pre to, čo **AAPS** do Nightscoutu posiela alebo čo z neho preberá:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** nahráva do Nightscoutu všetky svoje dáta vrátane glykémií. Ak je vaším zdrojom glykémie Nightscout, glykémia sa znova nenahráva.
+* **AAPS** preberá z Nightscoutu iba glykémiu (keď je vaším zdrojom glykémie Nightscout), zoznam jedál a dáta **Úplnej synchronizácie** (iba to, čo zapísalo hlavné zariadenie **AAPS**). Zmeny profilu, ošetrenia a dočasné ciele zadané v Nightscoute sa nepoužívajú.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Podrobnosti nájdete v časti [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode).
 
 ### Ďalšie nastavenia zabezpečenia
 
@@ -35,7 +35,7 @@ Telefón udržujte aktualizovaný, ako je opísané v časti [Bezpečnosť na pr
 
 ## Manuálne nastavenie Nightscoutu
 
-Predpokladáme, že stránku Nightscout už máte. Ak nie, úplný návod na nastavenie nájdete na stránke [Nightscout](http://nightscout.github.io/nightscout/new_user/). Nasledujúce pokyny sú nastavenia, ktoré budete musieť pridať aj na svoju stránku Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Predpokladáme, že stránku Nightscout už máte. Ak nie, úplný návod na nastavenie nájdete na stránke [Nightscout](http://nightscout.github.io/nightscout/new_user/). Nasledujúce pokyny sú nastavenia, ktoré budete musieť pridať aj na svoju stránku Nightscout. Vaša stránka Nightscout musí mať aspoň verziu 15.0.9 (pre **AAPS** 4.0.2 a novšie), preto skontrolujte, že používate [najnovšiu verziu](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), inak sa v aplikácii AAPS zobrazí chybové hlásenie.
 
 * [Upravte svoje premenné](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

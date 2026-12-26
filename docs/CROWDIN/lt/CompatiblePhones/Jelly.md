@@ -37,11 +37,11 @@ Kad niekas netrukdytų **AAPS**, Jelly Star nustatyme 'battery usage' (baterijos
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect & App blocker
+### Google Play Protect ir programėlių blokavimas (App blocker)
 
-Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+Nepamirškite išjungti ir Google „Play Protect“ (paprastai ją rasite savo Google Play profilyje), ir „app blocker“ (programėlių blokavimą) telefono nustatymuose.
 
-These can features can interfere with the performance of both **AAPS** and **CGM** apks.
+Šios funkcijos gali trukdyti veikti **AAPS** ir **NGJ** programėlėms (apk).
 
 ### Remote Connection laikrodžio programėlei (Wear apk)
 

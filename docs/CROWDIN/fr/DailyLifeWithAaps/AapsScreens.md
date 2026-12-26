@@ -19,15 +19,15 @@ Ceci est le premier écran que vous verrez quand vous ouvrirez **AAPS**, il cont
 * La **barre de recherche** trouve les paramètres, les boîtes de dialogue et la documentation. Commencez simplement à taper (voir [Recherche globale](../DailyLifeWithAaps/GlobalSearch.md)).
 * L'icône **Paramètres** (roue dentée) à droite ouvre tous les [paramètres](../SettingUpAaps/Preferences.md).
 
-On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Sur un téléphone tenu à la verticale, la barre supérieure s'affiche au démarrage d'**AAPS**, puis se masque pour laisser plus de place à votre glycémie et aux graphiques :
 
-* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
-* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
-* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+* **Tirez vers le bas** en haut de l'écran pour l'afficher à nouveau, **poussez vers le haut** pour la masquer. Elle reste affichée tant qu'une recherche est ouverte.
+* Quand elle est masquée, un petit bouton **menu** (☰) reste à gauche de la ligne de version, au-dessus du cercle de glycémie. Appuyez dessus pour ouvrir le menu : la barre supérieure revient derrière le menu, la recherche et les paramètres sont donc là quand vous le fermez.
+* Le menu s'ouvre uniquement avec le bouton menu. Un balayage depuis le bord gauche de l'écran ne l'ouvre pas : vous pouvez ainsi faire glisser le graphique en arrière dans le temps sans ouvrir le menu par erreur.
 
-On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+Sur un téléphone tenu à la verticale, votre glycémie, les puces à côté, la carte d'état [AAPSClient](../RemoteFeatures/AapsClient.md) et les [voyants d'état](#aaps-screens-status-lights) restent en haut de l'écran. Seuls les graphiques défilent en dessous.
 
-In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+En mode paysage ou dans une petite fenêtre (écran partagé), les barres se masquent d'elles-mêmes après un moment. Tirez vers le bas en haut de l'écran pour les afficher, ou appuyez sur le petit bouton menu en haut à gauche de la colonne de glycémie.
 
 (aaps-screens-profile--target)=
 
@@ -37,9 +37,9 @@ In landscape or in a small window (split screen), the bars hide by themselves af
 
 La dernière glycémie lue par votre MGC est affichée dans le grand cercle à gauche, avec la différence par rapport à la valeur précédente (delta) et l'âge de la valeur.
 
-When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+Quand une nouvelle mesure arrive, un fin anneau gris à l'intérieur de l'anneau de glycémie grandit dans le sens des aiguilles d'une montre à partir du haut pendant qu'**AAPS** calcule. Quand il est complet, l'IA, les GA et les prédictions sont à jour avec cette mesure.
 
-The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
+Les puces à côté du cercle de glycémie n'ont pas de fond coloré : l'état est indiqué par l'icône et le texte. Une puce avec une heure de fin (un mode de fonctionnement temporaire, un changement de profil, une cible temporaire, un débit basal temporaire) reçoit une piste pâle, et une teinte plus foncée la recouvre à mesure que le temps passe, comme une barre de progression. Seul un problème est affiché sur un fond coloré : pas de profil, boucle suspendue ou pompe déconnectée.
 
 La couleur de la glycémie reflète sa position par rapport à la [fourchette](#Preferences-range-for-visualization) définie.
 
@@ -64,7 +64,7 @@ La couleur de la glycémie reflète sa position par rapport à la [fourchette](#
 5. Icône pause rouge = boucle suspendue (arrêtée temporairement, mais l'insuline basale est injectée) - le temps restant est affiché à côté de l'icône
 6. Cercle gris avec une prise = pompe déconnectée (temporairement aucune insuline injectée) - le temps restant est affiché à côté de l'icône
 
-When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
+Quand les [SMB](#Open-APS-features-super-micro-bolus-smb) sont activés, un petit triangle bleu est dessiné dans le coin de l'icône du mode de fonctionnement.
 
 Appuyez sur l'icône pour ouvrir la boîte de dialogue Boucle. Le contenu de la boîte de dialogue dépend de l'état actuel :
 
@@ -148,7 +148,7 @@ Une confirmation est demandée après chaque choix.
 Vous devez savoir pourquoi vous avez des Gly dupliquées :
 
 * Est-ce que la connexion avec Dexcom (Dexcom Bridge) est activée sur votre instance Nightscout ? Désactivez cette connexion en allant dans l'interface d'administration de votre instance Nightscout, éditez la variable "ENABLED" et retirez la partie "bridge" à cet endroit. (Pour Heroku, [vous trouverez les détails ici](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Y a-t-il plusieurs sources qui envoient votre glycémie vers Nightscout ? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* Y a-t-il plusieurs sources qui envoient votre glycémie vers Nightscout ? **AAPS** envoie toujours votre glycémie : n'activez donc pas l'envoi dans xDrip ni dans d'autres applications.
 * Avez-vous des suiveurs qui pourraient recevoir votre glycémie mais aussi la renvoyer vers votre site Nightscout ?
 
 Pour supprimer l'avertissement tout de suite et que la boucle corrige à nouveau, supprimez les valeurs en double depuis l'écran Source GLY : appuyez sur le raccourci dans la barre du bas. La valeur en double est surlignée en rouge. Faites un appui long sur une valeur pour commencer la sélection, cochez les doublons et appuyez sur l'icône de la corbeille en haut à droite.
@@ -184,7 +184,7 @@ Pour **changer le pourcentage du profil** (et sa durée), appuyez sur le nom du 
 ![Profil avec un changement de profil actif](../images/main/main_profile_switch.png)
 
 1. Affichage classique avec activation standard du profil.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
+2. Changement de profil avec un pourcentage spécifique de 90 % et une durée restante de 9 minutes — l'icône étoile devient jaune pendant qu'un changement de profil temporaire est en cours, et une teinte plus foncée recouvre la puce à mesure que son temps passe.
 3. Changement de profil avec un décalage horaire de 1 heure et une durée restante de 9 minutes.
 
 #### Cible
@@ -196,7 +196,7 @@ La glycémie cible actuelle est affichée sous le nom du profil.
 Un appui court sur la cible ouvre l'écran **[Cible temporaire](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. Affichage normal : la plage cible définie dans votre profil.
-2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
+2. Si une cible temporaire est définie, la puce affiche l'icône du préréglage utilisé dans sa couleur, et le temps restant en minutes entre parenthèses.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -222,14 +222,14 @@ Si **AAPS** détecte une résistance ou une sensibilité, la cible change par ra
     * L'IA peut être négative s’il y a eu récemment des périodes de basal réduit.
     * Appuyez sur la puce pour voir la répartition entre l'insuline des bolus et l'insuline basale (première boîte de dialogue sur l'image, ici avec une IA négative après une période de basale réduite)
 2. **Épi** : [glucides actifs (GA)](../DailyLifeWithAaps/CobCalculation.md) - glucides que vous avez mangés et qui ne sont pas encore absorbés
-3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
+3. La puce **débit basal temporaire** affiche le basal qu'**AAPS** délivre actuellement : seulement son icône quand le basal du profil est en cours, ou un pourcentage du basal de votre profil (par exemple **140 %**) quand un débit basal temporaire est actif
 4. La **ligne du pourcentage** montre la sensibilité actuelle ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Quand la boucle change votre SI, la ligne montre aussi la SI du profil, une flèche et la SI que la boucle utilise maintenant, par exemple « 80% 2.0 ↗ 2.5 ». Appuyez dessus pour voir la valeur Autosens et la SI effective (deuxième boîte de dialogue sur l'image). Si la boucle utilise une autre valeur que le dernier résultat d'Autosens (par exemple parce qu'une cible temporaire change votre sensibilité), la boîte de dialogue affiche aussi cette valeur comme **Autosens dans l'algorithme**. Quand Autosens est désactivé, la boucle garde la SI de votre profil et aucune SI effective n'est affichée.
 
 La boîte de dialogue IA, ouverte en appuyant sur la puce IA :
 
 ![Boîte de dialogue IA avec l'IA des bolus et l'IA de la basale](../images/main/main_chip_iob.png)
 
-Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Appuyez sur la puce débit basal temporaire pour voir le débit basal temporaire en cours, quand il a démarré et depuis combien de temps il est en cours :
 
 ![Boîte de dialogue Basale temporaire](../images/main/main_chip_temp_basal.png)
 
@@ -292,24 +292,24 @@ Le graphique montre votre glycémie telle qu'elle est lue par votre capteur de g
 
 Faites glisser et pincez le graphique pour zoomer, afin de changer la période visible.
 
-The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
+La **Ligne BASSE** et la **Ligne HAUTE** de votre [fourchette de visualisation](#Preferences-range-for-visualization) sont des bandes rouge et jaune douces. La grille est dessinée en points pâles.
 
 Ces informations sont aussi affichées sur ce graphique :
 
-* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
+* Basal : dessiné en bas du graphique, sous la bande BASSE (voir [Basales](#aaps-screens-basals) ci-dessous)
 * Bolus manuels : triangle bleu juste au-dessus de la courbe de glycémie, pointé vers le bas sur la valeur de ce moment, avec la quantité d'insuline
 * Saisies de glucides : triangle orange juste sous la courbe de glycémie, pointé vers le haut sur la valeur, avec la quantité de glucides. Un repas saisi avec son bolus ressemble à un seul repère, coupé en deux par la valeur.
 * Les triangles ont trois tailles (petit, moyen, grand), selon la quantité comparée à la plus grande de la journée. S'il n'y a pas de valeur de glycémie à ce moment (trou du capteur), le triangle est dessiné en bas du graphique.
-* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
-* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
-* Target as defined in the profile or modified by temporary target: soft grey band
+* [SMB](#Open-APS-features-super-micro-bolus-smb) : petits triangles d'un bleu plus pâle, posés sur le bord inférieur du graphique et pointant vers le haut
+* Contrôles de glycémie et étalonnages : dessinés à leur propre valeur mesurée, avec leur valeur et une ligne pointillée jusqu'à la courbe du capteur, pour que vous puissiez les comparer
+* Cible définie dans le profil ou modifiée par une cible temporaire : bande gris doux
 * Changements de profil : icônes en forme d'étoile en haut du graphique
 
-A thin strip above the BG graph shows:
+Une fine bande au-dessus du graphique de glycémie affiche :
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. L'historique de ces changements est listé dans [Mode de fonctionnement](#AapsScreens-running-mode)
-* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
-* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
+* État de la boucle : une couleur claire quand le [mode de fonctionnement](#AapsScreens-loop-status) est autre que la boucle fermée : bleu = boucle ouverte, violet = AGB, rouge = boucle désactivée, jaune = boucle suspendue, gris = pompe déconnectée, orange = superbolus. L'historique de ces changements est listé dans [Mode de fonctionnement](#AapsScreens-running-mode)
+* Les événements tels que les notifications, l'activité physique ou les remarques, sous forme d'icônes grises. Les icônes qui se chevaucheraient deviennent une seule icône avec le nombre d'événements. Appuyez sur une icône ou une couleur pour voir de quoi il s'agit.
+* Des points le long du bas de la bande, là où **AAPS** a dû estimer l'absorption des glucides (repli du calcul des GA, voir [Calcul GA](../DailyLifeWithAaps/CobCalculation.md))
 
 Appuyez sur un **contrôle de glycémie** dans le graphique pour voir sa valeur, et sa remarque si vous en avez écrit une.
 
@@ -411,11 +411,11 @@ Pour des exemples concrets de cette logique de décision avec de vraies captures
 
 #### Basales
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
+Le basal est dessiné en bas du graphique de glycémie, dans un bleu plus pâle, de façon à rester sous la bande BASSE : le basal le plus élevé visible atteint un peu plus de la moitié de la Ligne BASSE.
 
-Une ligne **bleue continue** indique le débit de basal de votre pompe et reflète l'injection réelle au fil du temps. The area under it is lightly filled.
+Une ligne **bleue continue** indique le débit de basal de votre pompe et reflète l'injection réelle au fil du temps. La zone en dessous est légèrement remplie.
 
-The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+La ligne **bleue en tirets** est ce que serait le débit basal s'il n'y avait pas d'ajustements de basal temporaire (DBT).
 
 #### Activité
 
@@ -437,7 +437,7 @@ Pour configurer un graphique supplémentaire, appuyez sur l'icône **crayon** en
 
 Choisissez les puces des données que vous voulez voir sur ce graphique ; le bouton **Supprimer** supprime le graphique.
 
-A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
+Une nouvelle installation d'**AAPS** démarre sans graphique sous le graphique de glycémie, car le graphique de glycémie affiche déjà le basal, les bolus, les SMB et les glucides. Si vous utilisiez déjà **AAPS**, vos graphiques sont conservés : l'IA (avec l'Activité) et les GA sont toujours affichés sous le graphique de glycémie après la mise à jour.
 
 Pour créer un graphique de plus, appuyez sur **Ajouter graphique** sous le dernier graphique et choisissez ses puces de la même façon :
 
@@ -465,7 +465,7 @@ Affiche la quantité d'insuline que vous avez à chaque instant (= insuline acti
 
 Dans l'hypothèse où il n'y aurait eu aucun [SMB](#Open-APS-features-super-micro-bolus-smb), bolus ni débit basal temporaire pendant toute la durée d'action de l'insuline (DAI), l'Insuline Active serait à zéro.
 
-SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
+Les SMB sont affichés sur le [graphique de glycémie](#aaps-screens-main-graph) sous forme de petits triangles bleus sur son bord inférieur, en trois tailles selon la quantité comparée au plus grand SMB de la journée.
 
 L'IA peut être négative si vous n'avez plus de bolus actif et que vous avez eu une basale temporaire nulle ou faible pendant longtemps.
 

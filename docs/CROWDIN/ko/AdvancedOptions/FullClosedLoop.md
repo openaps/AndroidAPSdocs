@@ -287,7 +287,7 @@ IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Co
 
 (full-closed-loop-troubleshooting)=
 
-## Troubleshooting
+## 문제 해결
 
 ### 하이브리드 폐쇄 루프로 돌아가는 방법
 

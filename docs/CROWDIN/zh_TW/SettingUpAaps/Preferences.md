@@ -375,7 +375,7 @@ NSClient 外掛（在組態選單中顯示為 **NSClientV3**）會與 Nightscout
 
 - 設置你的*Nightscout URL*（即 <https://yoursitename.yourplatform.dom>）。
 - **確保網址末尾沒有 /api/v1/。**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). 在**AAPSClient**上，您也可以掃描主要手機的 QR Code，系統會為用戶端建立專屬權杖。使用 PIN 碼配對的用戶端，配對後會從主要手機取得專屬權杖。請參閱[用戶端專屬的 Nightscout 權杖](#client-master-control-own-token)。
+- 在 Nightscout 中建立*[管理員權杖](https://nightscout.github.io/nightscout/security/#create-a-token)*（使用 V3 API 需要 [Nightscout 15](https://nightscout.github.io/update/update/)，而 **AAPS** 4.0.2 需要 Nightscout 15.0.9 或更新版本），並將其輸入**Nightscout 存取權杖**欄位（不是你的 API Secret！）。在**AAPSClient**上，您也可以掃描主要手機的 QR Code，系統會為用戶端建立專屬權杖。使用 PIN 碼配對的用戶端，配對後會從主要手機取得專屬權杖。請參閱[用戶端專屬的 Nightscout 權杖](#client-master-control-own-token)。
 - 如果你在目標 1 中遇到困難，請再次檢查是否有拼寫錯誤。
 
 (Preferences-nsclient-synchronization)=

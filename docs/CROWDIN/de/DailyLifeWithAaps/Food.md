@@ -1,5 +1,5 @@
-(food)=
-# Lebensmittel (Deine Lebensmittel-Datenbank)
+(food)= (food-your-food-database)=
+# Lebensmittel-Datenbank
 
 Die **Lebensmittel**-Datenbank ist Deine persönliche Liste gespeicherter Lebensmittel. Jeder Eintrag speichert die **Kohlenhydrate** eines Lebensmittels (und auf Wunsch Fett, Eiweiß, Energie und eine Kategorie), sodass Du das, was Du oft isst, an einem Ort sammeln und einen Bolus mit einem gespeicherten Lebensmittel starten kannst, bei dem die Kohlenhydrate schon eingetragen sind.
 
@@ -47,10 +47,7 @@ Die Felder sind:
 
 Tippe auf **Speichern**, um es zu speichern, oder auf **Abbrechen**, um es zu verwerfen. Beim Bearbeiten eines vorhandenen Lebensmittels hat der Editor außerdem einen Knopf **Löschen**.
 
-```{admonition} Deleting is undoable
-:class: note
-Beim Löschen eines Lebensmittels erscheint die Meldung **„Lebensmittel gelöscht“** mit der Aktion **Rückgängig machen**, sodass sich ein versehentliches Löschen leicht zurücknehmen lässt.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** bittet Dich um eine Bestätigung, bevor es ein Lebensmittel löscht. Du kannst das Löschen nicht rückgängig machen. (**AAPS** 4.0.1 und älter löscht das Lebensmittel sofort und zeigt die Aktion **Rückgängig machen**.)
 
 ---
 
@@ -67,16 +64,24 @@ Die gespeicherte Zahl der **Kohlenhydrate** wird direkt an den Rechner übergebe
 
 ## Woher die Lebensmittel kommen (Synchronisierung mit Nightscout)
 
-Die Lebensmittel-Datenbank wird über **Nightscout** geteilt, aber **nur in eine Richtung**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Herunterladen:** **AAPS** **liest** die Lebensmittel aus der **Lebensmittel-Datenbank** Deiner Nightscout-Seite und hält die lokale Liste damit abgeglichen. Das läuft im Rahmen der Synchronisierung von NSClient, sodass auch ein gekoppelter **Client/Follower** dieselben Lebensmittel bekommt.
-- **Hochladen:** **AAPS** überträgt **keine** Lebensmittel **zu** Nightscout – NSClient unterstützt das Hochladen von Lebensmitteln nicht. Lebensmittel, die Du **in AAPS** anlegst oder bearbeitest, bleiben deshalb **auf diesem Gerät** und werden nicht an Nightscout oder Deine anderen Geräte weitergegeben.
+Die Liste der Lebensmittel wird über **Nightscout** in **beide Richtungen** geteilt:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Von Nightscout:** Ein Lebensmittel, das in Nightscout hinzugefügt oder geändert wird, kommt von selbst zu **AAPS**. Du brauchst keine **vollständige Synchronisierung**.
+- **Zu Nightscout:** Das Haupt-Smartphone lädt die Lebensmittel hoch, die Du in **AAPS** hinzufügst, änderst oder löschst. Es ist das einzige Smartphone, das Lebensmittel in Nightscout schreibt.
+- **Auf einem gekoppelten AAPSClient:** Ein Client mit der Rolle **Betreuer** oder höher ändert Lebensmittel über das Haupt-Smartphone. Wenn der Client nicht gekoppelt ist, das Haupt-Smartphone nicht erreichen kann oder eine niedrigere Rolle hat, ist seine Liste der Lebensmittel schreibgeschützt und der Bildschirm zeigt den Grund. Du kannst die Liste weiterhin durchsuchen und den Knopf für den Rechner benutzen.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Weil Lebensmittel **nur heruntergeladen** werden, teilst Du eine Liste zwischen Deinem Smartphone, Deinem Follower/[Client](../RemoteFeatures/ClientMasterControl.md) und dem Rest Deiner Geräte, indem Du sie in **Nightscout** pflegst (mit dessen eingebautem Lebensmittel-Editor). **AAPS** holt sich diese Einträge dann. Ein Lebensmittel, das nur in **AAPS** angelegt wurde, gibt es nur auf diesem Gerät – und es bleibt dort: Beim Herunterladen werden Nightscout-Einträge über ihre Nightscout-ID zugeordnet, also hinzugefügt und aktualisiert, aber ein lokal angelegtes Lebensmittel wird nie überschrieben oder entfernt (ein Lebensmittel wird nur entfernt, wenn seine Kopie in Nightscout gelöscht wird).
+Ein Lebensmittel, das Du in Nightscout löschst, kann auf dem Haupt-Smartphone bleiben. Lösche es in **AAPS**, dann wird es auch aus Nightscout entfernt.
+```
 
-Die Lebensmittel-Datenbank gehört auch **nicht** zum signierten Steuerkanal zwischen Master und Client – sie wird ausschließlich als Nightscout-Daten übertragen.
+Dafür ist Nightscout **15.0.9** oder neuer nötig, siehe [Lebensmittel werden über Nightscout geteilt](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+Die Liste der Lebensmittel kommt nur mit einer **vollständigen Synchronisierung** aus Nightscout. Lebensmittel, die Du in **AAPS** hinzufügst oder änderst, bleiben auf diesem Smartphone. Um eine gemeinsame Liste auf Deinen Smartphones zu haben, bearbeite sie im Lebensmittel-Editor von Nightscout.
 ```
 
 ---
@@ -93,7 +98,7 @@ Die Lebensmittel-Datenbank ist eine Funktion des **Smartphones** – auf einer *
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

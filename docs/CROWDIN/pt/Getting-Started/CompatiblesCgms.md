@@ -25,6 +25,7 @@ Esta secção dá uma breve visão geral de todos os **CGM/FGM** compatíveis co
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Esta secção dá uma breve visão geral de todos os **CGM/FGM** compatíveis co
 | Sibionics CGM                                                                                                    | [Juggluco](../CompatibleCgms/Juggluco.md) ou SI App (com a SI App modificada ou a aplicação Sibionics)                                           |
 | Sinocare                                                                                                         | Sino App (com a Sino App modificada)                                                                                                             |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                               | Aplicação MicroTech CGM                                                                                                                          |
-| Instara                                                                                                          | Instara (com a aplicação Instara)                                                                                                                |
+| [Instara](../CompatibleCgms/Instara.md)                                                                          | Instara (com a aplicação Instara)                                                                                                                |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                      | Aplicação xDrip Companion ou [Juggluco](../CompatibleCgms/Juggluco.md)                                                                           |
 | Qualquer CGM cuja aplicação oficial mostre o valor da glicose numa notificação (Dexcom, Medtronic, Eversense, …) | Leitor de notificações                                                                                                                           |
 

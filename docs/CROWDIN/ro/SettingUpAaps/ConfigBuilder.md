@@ -5,7 +5,7 @@
 **Config Builder** se numește acum **Configurație** și se află în **meniu** (☰). Vedeți [Ce s-a schimbat în AAPS v4](#v4-changes).
 ```
 
-În **Configurație** alegeți ce module sunt active (CGM, pompă, algoritm APS, sensibilitate, sincronizare, …) și deschideți fiecare modul și setările lui. The [walkthrough](#configuration-v4) is below; the rest of this page describes each section in detail.
+În **Configurație** alegeți ce module sunt active (CGM, pompă, algoritm APS, sensibilitate, sincronizare, …) și deschideți fiecare modul și setările lui. [Prezentarea pas cu pas](#configuration-v4) este mai jos; restul acestei pagini descrie fiecare secțiune în detaliu.
 
 (configuration-v4)=
 ## Configurația în AAPS v4
@@ -14,16 +14,16 @@
 
 ![Meniul din stânga sus cu intrarea Configurație](../images/v4/Configuration/configuration_menu.png)
 
-Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Fiecare rând arată numele categoriei și, sub el, modulele **activate** ca etichete mici (de ex. _APS → OpenAPS SMB_). Când sunt activate mai mult de trei module, o etichetă **+N** arată câte mai sunt.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Apăsați **eticheta unui modul** pentru a deschide direct acel modul: ecranul lui propriu sau setările lui, dacă nu are ecran.
+- Apăsați **restul rândului** pentru a deschide categoria, unde activați sau dezactivați modulele.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Ecranul **Configurație** se deschide fără parola pentru setări. Dacă setările dumneavoastră sunt [protejate](#Preferences-settings-protection), parola este cerută când deschideți o categorie, deoarece acolo se comută modulele.
 
 ![Ecranul Configurație, cu lista categoriilor de module](../images/v4/Configuration/configuration_plugins.png)
 
-În interiorul unei categorii vedeți modulele disponibile pentru ea. For single-choice categories you pick the active one; some categories are multi-select (_“Choose any that apply”_). Fiecare modul are două acțiuni:
+În interiorul unei categorii vedeți modulele disponibile pentru ea. La categoriile cu o singură alegere selectați modulul activ; unele categorii permit selecție multiplă (_„Alegeți oricare care se potrivește.”_). Fiecare modul are două acțiuni:
 
 - **Deschideți modulul** — deschide ecranul propriu al modulului.
 - **Setări** — deschide preferințele modulului (setările pot fi grupate în secțiuni care se extind).
@@ -35,13 +35,13 @@ The **Configuration** screen opens without your settings password. If your setti
 
 O mică **pictogramă telefon** lângă o categorie sau o setare înseamnă că acel element este **sincronizat de la dispozitivul principal** — valoarea/selecția lui este transmisă pe acest dispozitiv prin canalul NSClientV3 (Nightscout).
 
-On a **client** (**AAPSClient**) these items are **kept in sync with the master**. Pictograma este afișată doar pe un client, de aceea nu apare în captura de ecran de mai sus, care a fost făcută în aplicația principală **AAPS**. Pe un client apare de obicei la _Netezire_, _Calibrare_, _Detectare sensibilitate_ și _APS_. Exactly how the master and clients stay aligned — and which settings you can change from either side — is covered under [Master ↔ Client control](#client-master-config-prefs).
+Pe un **client** (**AAPSClient**) aceste elemente sunt **menținute sincronizate cu dispozitivul principal**. Pictograma este afișată doar pe un client, de aceea nu apare în captura de ecran de mai sus, care a fost făcută în aplicația principală **AAPS**. Pe un client apare de obicei la _Netezire_, _Calibrare_, _Detectare sensibilitate_ și _APS_. Cum rămân sincronizate exact dispozitivul principal și clienții — și ce setări puteți modifica de pe oricare parte — este descris în [Controlul dispozitiv principal ↔ client](#client-master-config-prefs).
 
-The same icon also appears **inside the settings**, next to the individual preferences that are synced. În exemplul de mai jos, _Limită de absorbție_ are pictograma; setările fără pictogramă se configurează pe fiecare dispozitiv:
+Aceeași pictogramă apare și **în interiorul setărilor**, lângă preferințele individuale care sunt sincronizate. În exemplul de mai jos, _Limită de absorbție_ are pictograma; setările fără pictogramă se configurează pe fiecare dispozitiv:
 
 ![Setările unui modul — pictograma telefon marchează preferințele sincronizate](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. Cel mai important exemplu este chiar conexiunea **NSClientV3 (Comunicare)** — **Adresa Nightscout** și **codul de acces** se setează pe fiecare telefon separat, deci **nu** afișează pictograma telefon.
 
 ---
 
@@ -50,7 +50,7 @@ Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. Th
 
 Ecranul fiecărui modul se deschide în unul dintre aceste moduri (filele și căsuța cu ochi din **AAPS** v3 nu mai există, vedeți [Ce s-a schimbat în AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Configurație** → apăsați eticheta modulului de sub categoria lui sau deschideți categoria și apăsați **Deschideți modulul**,
 - panoul **Gestionați** din bara de navigare de jos, pentru ecranele pe care le folosiți cel mai des (Profil, Setări insulină, Pompă, Automatizare, Mâncare...),
 - un buton [Lansare rapidă](../DailyLifeWithAaps/QuickLaunch.md) pe care îl adăugați singur,
 - **bara de căutare** de pe ecranul principal.
@@ -76,7 +76,7 @@ Vedeți [Profilul dumneavoastră AAPS](../SettingUpAaps/YourAapsProfile.md) pent
 
 În **AAPS** 4, insulina nu mai este un modul selectat în **Configurație**. Deschideți **Gestionați → Setări insulină** pentru a configura insulina pe care o folosiți.
 
-The insulin editor lets you:
+Editorul de insulină vă permite:
 
 - dați insulinei un **Pseudonim insulină**, ca să o recunoașteți ușor,
 - setați **Vârf** (timpul până la activitatea maximă a insulinei, în minute) și **DIA** (durata de acțiune a insulinei, în ore), fie scriind valoarea, fie folosind butoanele **–** / **+**,
@@ -94,9 +94,9 @@ Mai multe informații pentru a înțelege profilul insulinei așa cum este afiș
 (Config-Builder-insulin-change-active)=
 ### Schimbarea insulinei folosite (DIA sau vârf)
 
-Insulina marcată **ACTIV** este cea folosită de profilul dumneavoastră curent. Its fields are greyed out: you cannot edit or delete it. This way, the insulin name shown in your running profile always matches the settings actually in use.
+Insulina marcată **ACTIV** este cea folosită de profilul dumneavoastră curent. Câmpurile ei sunt inactive (gri): nu o puteți edita sau șterge. În acest fel, numele insulinei afișat în profilul activ corespunde întotdeauna setărilor folosite efectiv.
 
-To change the DIA or peak you are using:
+Pentru a schimba DIA sau vârful pe care le folosiți:
 
 1. Deschideți **Gestionați → Setări insulină**. Dacă ecranul se deschide doar pentru citire (un **✏️ creion** în bara de sus), apăsați creionul și deblocați setările.
 2. Apăsați **+** (_Adăugați o nouă insulină_). **AAPS** creează o copie a insulinei afișate pe ecran.
@@ -108,11 +108,11 @@ To change the DIA or peak you are using:
 **AAPS** adaugă automat vârful, DIA și concentrația la numele insulinei (de exemplu _Fiasp 55m 8h U100_), astfel încât să puteți deosebi dintr-o privire configurațiile.
 ```
 
-You can delete the old insulin once it is no longer active.
+Puteți șterge vechea insulină după ce nu mai este activă.
 
 ### Presetările „Încărcați vârful de la”
 
-În **AAPS** 4 nu mai există o listă de tipuri de insulină din care să alegeți. Every insulin uses the same exponential activity curve; only its **Peak** and **DIA** differ. The **Load peak from** presets in the insulin editor fill in the recommended peak for the most common insulins in one tap (the small ⓘ next to **Load peak from** lists them with their peak values). You can still adjust the **Peak** and **DIA** afterwards.
+În **AAPS** 4 nu mai există o listă de tipuri de insulină din care să alegeți. Fiecare insulină folosește aceeași curbă de activitate exponențială; diferă doar **Vârful** și **DIA**. Presetările **Încărcați vârful de la** din editorul de insulină completează dintr-o singură apăsare vârful recomandat pentru cele mai comune insuline (micul ⓘ de lângă **Încărcați vârful de la** le listează cu valorile lor de vârf). Puteți ajusta oricând după aceea **Vârful** și **DIA**.
 
 Schimbați vârful față de valoarea recomandată doar dacă înțelegeți efectul acestei schimbări. [Graficul curbei insulinei](#AapsScreens-insulin-profile) vă ajută să înțelegeți curbele.
 
@@ -152,15 +152,15 @@ Schimbați vârful față de valoarea recomandată doar dacă înțelegeți efec
 
 AAPS modelează desfășurarea în timp a acțiunii insulinei cu o formulă matematică, configurată prin setările **DIA** și **vârf**, care sunt strâns legate între ele. DIA este durata teoretică până când IOB ajunge la zero, iar vârful este momentul în care efectul insulinei este cel mai puternic. Din acestea rezultă o curbă IOB și o curbă de activitate, care este pur și simplu **viteza** cu care scade IOB.
 
-Rețineți că atunci când AAPS rulează bucla este normal să aveți perioade de [bazală temporară zero](#Open-APS-features-super-micro-bolus-smb). This missing basal insulin is fully subtracted from the IOB, explaining why IOB will in practice reach zero many hours earlier than the configured DIA. Puteți vedea separat [IOB din bolus și IOB din bazală](#aaps-screens-iob-cob-basal-sens) pe ecranul principal.
+Rețineți că atunci când AAPS rulează bucla este normal să aveți perioade de [bazală temporară zero](#Open-APS-features-super-micro-bolus-smb). Această insulină bazală lipsă este scăzută complet din IOB, ceea ce explică de ce IOB ajunge în practică la zero cu multe ore mai devreme decât DIA configurat. Puteți vedea separat [IOB din bolus și IOB din bazală](#aaps-screens-iob-cob-basal-sens) pe ecranul principal.
 
-Pentru a configura DIA și vârful, apăsați **Gestionați** pe ecranul principal, apoi apăsați **Setări insulină**. AAPS displays the active insulin configuration like this:
+Pentru a configura DIA și vârful, apăsați **Gestionați** pe ecranul principal, apoi apăsați **Setări insulină**. AAPS afișează configurația insulinei active astfel:
 
 ![Exemplu de configurație a insulinei](../images/manage/insulin_profile.png)
 
 În acest exemplu, vârful este setat la 55 de minute, DIA la 8 ore, iar [concentrația insulinei](#Insulin-Concentration) este cea standard, de 100 UI/mL.
 
-Due to the influence of zero-temping explained above and the formula used for IOB decay in AAPS, most users set a clearly higher DIA than in commercial systems. În general, multe persoane constată că o **DIA** de 9 ore funcționează bine pentru ele. After you have more experience with AAPS and have a well-tuned profile, you can try to find personalized DIA and peak settings with the information below.
+Din cauza influenței bazalei temporare zero, explicată mai sus, și a formulei folosite pentru scăderea IOB în AAPS, majoritatea utilizatorilor setează un DIA clar mai mare decât în sistemele comerciale. În general, multe persoane constată că o **DIA** de 9 ore funcționează bine pentru ele. După ce aveți mai multă experiență cu AAPS și un profil bine ajustat, puteți încerca să găsiți setări personalizate de DIA și vârf, cu ajutorul informațiilor de mai jos.
 
 ````{admonition} Details on the impact of DIA and peak configuration
 :class: dropdown
@@ -200,7 +200,7 @@ Rețineți că atunci când DIA și vârful sunt modificate în acest fel, fieca
 
 (Config-Builder-bg-source)=
 ## Sursă valoare glicemie
-Selectați sursa de monitorizare a glicemiei din sânge pe care o folosiți. See [BG Source](../Getting-Started/CompatiblesCgms.md) page for more setup information.
+Selectați sursa de monitorizare a glicemiei din sânge pe care o folosiți. Consultați pagina [Sursă glicemie](../Getting-Started/CompatiblesCgms.md) pentru mai multe informații despre configurare.
 
 ![Configurație > Sursă glicemie](../images/v4/Configuration/configuration_bg_source.png)
 
@@ -225,7 +225,7 @@ Derulați în jos pentru a vedea celelalte surse:
 - Aplicația Sino - aplicație modificată pentru CGM-ul Sinocare
 - Cititor notificări - citește valorile glicemiei din notificările afișate de aplicațiile CGM oficiale (Dexcom, Medtronic, Eversense etc.)
 - Instara - aplicația Instara
-- Glicemie generată aleatoriu - generează date de glicemie aleatorii pentru testare. It can only be enabled in an engineering (developer) build with the **Virtual Pump**, so in a normal **AAPS** installation it cannot be used.
+- Glicemie generată aleatoriu - generează date de glicemie aleatorii pentru testare. Poate fi activată doar într-o versiune de inginerie (pentru dezvoltatori) cu **Pompa virtuală**, deci într-o instalare obișnuită **AAPS** nu poate fi folosită.
 
 ## Netezire
 
@@ -237,14 +237,14 @@ Vedeți [Netezirea datelor de glicemie](../CompatibleCgms/SmoothingBloodGlucoseD
 
 Alegeți cum tratează **AAPS** valorile pe care le primește de la senzor:
 
-- **Fără calibrare**: valorile senzorului sunt folosite așa cum sunt. Use this when the sensor is already factory-calibrated and accurate. This is the default.
+- **Fără calibrare**: valorile senzorului sunt folosite așa cum sunt. Folosiți această opțiune când senzorul este deja calibrat din fabrică și precis. Aceasta este setarea implicită.
 - **Calibrare liniară**: **AAPS** corectează valorile senzorului cu o pantă și un decalaj pe care le calculează din valorile măsurate de dumneavoastră din deget.
 
 Cum folosiți **Calibrare liniară**:
 
 1. Selectați **Calibrare liniară** în categoria **Calibrare**.
 2. Când puneți un senzor nou, înregistrați schimbarea senzorului: folosiți **Înregistrați schimbarea senzorului** pe ecranul de calibrare sau introduceți o inserare de senzor CGM în Careportal. Astfel **AAPS** știe când a început sesiunea senzorului. Dacă **AAPS** observă o pauză de peste 30 de minute între citiri, vă poate cere să marcați o schimbare de senzor; această întrebare apare doar pe dispozitivul principal, nu pe un client.
-3. Deschideți modulul și apăsați **Adăugați calibrare**. Introduceți valoarea măsurată din deget. **AAPS** pairs it with the sensor value from the last 10 minutes.
+3. Deschideți modulul și apăsați **Adăugați calibrare**. Introduceți valoarea măsurată din deget. **AAPS** o asociază cu valoarea senzorului din ultimele 10 minute.
 
 O calibrare este acceptată doar dacă:
 
@@ -326,7 +326,7 @@ Când selectați altă pompă, **AAPS** vă cere să confirmați schimbarea:
 (config-builder-wrong-pump-data)=
 ### Mesaj: „Datele vin de la o pompă diferită”
 
-**AAPS** reține pompa la care este conectat (tipul pompei și numărul de serie). If it receives data from another pump, for example after your pump was replaced by a new one of the same model, it shows this message and ignores the data from that pump:
+**AAPS** reține pompa la care este conectat (tipul pompei și numărul de serie). Dacă primește date de la altă pompă, de exemplu după ce pompa dumneavoastră a fost înlocuită cu una nouă de același model, afișează acest mesaj și ignoră datele de la acea pompă:
 
 ![Datele vin de la o pompă diferită](../images/Screen_DifferentPump.png)
 
@@ -359,7 +359,7 @@ Selectați algoritmul APS dorit pentru ajustări ale terapiei. Puteți vedea det
   - Spre deosebire de AMA, SMB nu folosește rate bazale temporare pentru a controla glicemia, ci în principal **Super Micro Bolusuri** mici.
   - Notă: Este recomandat să folosiți acest algoritm de la început, chiar dacă nu veți primi efectiv SMB-uri până la [Obiectivul 9](#objectives-objective9).
 - [Auto ISF](#Open-APS-features-auto-isf)
-  - Experimental algorithm for advanced users. Apare în listă doar după ce obiectivele sunt îndeplinite.
+  - Algoritm experimental, pentru utilizatori avansați. Apare în listă doar după ce obiectivele sunt îndeplinite.
 
 Dacă treceți de la algoritmul AMA la SMB, _min_5m_carbimpact_ trebuie schimbat manual la **8** (valoarea implicită pentru SMB) în [Setări → Setări absorbție](#Preferences-min_5m_carbimpact).
 
@@ -416,7 +416,7 @@ Monitorizați și controlați **AAPS** de pe un ceas Wear OS. Configurarea ceasu
 (external-companion-apps)=
 ### Aplicații tip companion externe
 
-Transmite datele de stare **AAPS** pe telefon, astfel încât alte aplicații instalate pe el să le poată afișa — de exemplu aplicații însoțitoare pentru ceas sau widgeturi. The broadcast includes glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Enable it only if a companion app you use asks for this data.
+Transmite datele de stare **AAPS** pe telefon, astfel încât alte aplicații instalate pe el să le poată afișa — de exemplu aplicații însoțitoare pentru ceas sau widgeturi. Transmisia include glicemia și tendința, IOB, COB, bazala și bazala temporară, numele profilului, starea buclei, bateria telefonului și a pompei, nivelul rezervorului și progresul bolusului. Activați-o doar dacă o aplicație însoțitoare pe care o folosiți cere aceste date.
 
 Aplicațiile cunoscute care citesc aceste date sunt [WatchDrip+](https://bigdigital.home.blog/) (ceasuri Xiaomi și Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (complicații și widgeturi Wear OS, precum și Android Auto prin GlucoDataAuto) și aplicația G-Watch. Configurarea lor este descrisă pe pagina [Ceasurile inteligente și AAPS](#watches-external-companion-apps). Unele dintre ele folosesc și **Trimiteți starea către xDrip+** din modulul **xDrip** de mai sus, pentru un rând de stare cu IOB și COB.
 

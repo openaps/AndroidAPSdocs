@@ -50,7 +50,7 @@ Tam Kapalı Döngünün (**FCL**) asıl çekiciliği, yapay pankreası taklit et
 
 Bir modelleme çalışması (ayrıntılar için bkz. LINK FullLoop V2/March2023; orada bölüm 2.2), *daha hızlı insülinlerin* şunları yaptığını sayısal olarak gösterebilir:
 
-Source:
+Kaynak:
 
 ![IEEEControlSystemsMagazine](../images/IEEE_Control_Systems_Society_Logo_RGB.jpg) ![ResearchGate](../images/researchgate-logo-white.svg)
 
@@ -66,7 +66,7 @@ Kullanıcı çok ılımlı ila düşük karbonhidratlı bir diyette değilse, **
 
 Ancak Fiasp veya Lyumjev, iğne uzunluğu gibi şeyler optimize edildikten sonra bile sık pompa tıkanıklıklarına yol açabilir. Kanül veya pod süresine dikkat etmek önemlidir. Birçok kullanıcı, kanül/pod arızası başlamadan önceki insülin etkinlik sınırının 48 saat olduğunu görür.
 
-## Prerequisites
+## Önkoşullar
 
 **AAPS**'in değerli zaman kaybetmeden en iyi şekilde çalışabilmesi için **KŞ** değerleri ve kararlı Bluetooth bağlantısı gereklidir. **FCL**, 7/24 teknik olarak kararlı bir sistem gerektirir:
 
@@ -287,7 +287,7 @@ Ayrıca herhangi bir koşulu veya eylemi istediğiniz zaman, saniyeler içinde, 
 
 (full-closed-loop-troubleshooting)=
 
-## Troubleshooting
+## Sorun giderme
 
 ### Hibrit Kapalı Döngüye nasıl geri dönülür
 

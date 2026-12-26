@@ -329,7 +329,7 @@ Die Profile sind die wichtigste Einstellung Deines Loop-Systems. Die **Profile**
 
 ### Profile über Nightscout bearbeiten
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Ab **AAPS** 4.0.2 übernimmt **AAPS** keine **Profil**-Änderungen mehr, die im Nightscout-Profileditor gemacht wurden (siehe [Was der Master aus Nightscout übernimmt](#client-master-control-hardened-mode)). Bearbeite das **Profil** in **AAPS** oder auf einem gekoppelten **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Vergleiche zwei Profile

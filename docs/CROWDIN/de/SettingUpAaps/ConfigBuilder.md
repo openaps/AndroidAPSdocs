@@ -14,12 +14,12 @@ Tippe in **AAPS** v4 **oben links** auf dem Startbildschirm auf das **Menü** (�
 
 ![The top-left menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
 
-Die Module sind nach **Kategorien** gruppiert, zum Beispiel _Glättung_, _Kalibrierung_, _Erkennung der Insulinempfindlichkeit_, _APS_, _Kommunikation_ und _Allgemeines_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Die Module sind nach **Kategorien** gruppiert, zum Beispiel _Glättung_, _Kalibrierung_, _Erkennung der Insulinempfindlichkeit_, _APS_, _Kommunikation_ und _Allgemeines_. Jede Zeile zeigt den Namen der Kategorie und darunter die **aktivierten** Plugins als kleine Chips (z. B. _APS → OpenAPS SMB_). Sind mehr als drei Plugins aktiviert, zeigt ein Chip **+N**, wie viele es noch gibt.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Tippe auf einen **Plugin-Chip**, um dieses Plugin direkt zu öffnen: seinen eigenen Bildschirm oder, wenn es keinen hat, seine Einstellungen.
+- Tippe auf den **Rest der Zeile**, um die Kategorie zu öffnen. Dort schaltest Du Plugins ein oder aus.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Der Bildschirm **Konfiguration** öffnet sich ohne Dein Einstellungs-Passwort. Wenn Deine Einstellungen [geschützt](#Preferences-settings-protection) sind, wird das Passwort abgefragt, wenn Du eine Kategorie öffnest, denn dort werden Plugins umgeschaltet.
 
 ![The Configuration screen, listing plugin categories](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Dasselbe Symbol erscheint auch **in den Einstellungen**, neben den einzelnen Ein
 
 ![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Einträge **ohne** das Symbol werden **pro Gerät** festgelegt. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Einträge **ohne** das Symbol werden **pro Gerät** festgelegt. Das wichtigste Beispiel ist die Verbindung **NSClientV3 (Kommunikation)** selbst — die **Nightscout-URL** und das **Zugriffstoken** werden auf jedem Smartphone einzeln eingestellt und zeigen deshalb **kein** Smartphone-Symbol.
 
 ---
 
@@ -50,7 +50,7 @@ Einträge **ohne** das Symbol werden **pro Gerät** festgelegt. The most importa
 
 Jeder Modul-Bildschirm lässt sich auf einem dieser Wege öffnen (die Reiter und das Augen-Kästchen aus **AAPS** v3 gibt es nicht mehr, siehe [Änderungen mit AAPS Version 4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Konfiguration** → tippe auf den Chip des Plugins unter seiner Kategorie, oder öffne die Kategorie und tippe auf **Plugin öffnen**,
 - das Fenster **Verwalten** in der unteren Navigationsleiste, für die Bildschirme, die Du am häufigsten nutzt (Profil, Insulineinstellungen, Pumpe, Automatisierung, Lebensmittel …),
 - ein [Schnellstart](../DailyLifeWithAaps/QuickLaunch.md)-Knopf, den Du selbst hinzufügst,
 - das **Suchfeld** auf dem Startbildschirm.

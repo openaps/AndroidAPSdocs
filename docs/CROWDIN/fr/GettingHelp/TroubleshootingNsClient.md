@@ -8,7 +8,7 @@ Si personne ne vous suit sur Nightscout, vous pouvez choisir de mettre en pause 
 
 * Comment détecter une connexion instable ?
 
-Ouvrez l'écran NSClient (**Configuration** > **Communication** > **NSClientV3** > **Ouvrir le plugin**) et observez l'**État** et le journal. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Si vous voyez beaucoup de reconnexions, alors il y a un problème.
+Ouvrez l'écran NSClient (**Configuration** > **Communication** > **NSClientV3** > **Ouvrir le plugin**) et observez l'**État** et le journal. Tant qu'un websocket est utilisé (toujours sur **AAPSClient** ; sur le téléphone principal quand **Autoriser le contrôle client** est activé ou quand Nightscout est la source de glycémie), l'état doit rester "connecté", avec presque aucun message de reconnexion dans le journal. Sans websocket, le téléphone principal interroge Nightscout toutes les 5 minutes. Si vous voyez beaucoup de reconnexions, alors il y a un problème.
 
 * Redémarrer
 
@@ -34,17 +34,17 @@ Une solution aux problèmes de connexion dans Azure est de définir dans les par
 
     {admonition} Le contrôle à distance nécessite les websockets
     :class: important
-    Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. The main phone uses one only while **Allow client control** is on. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. La synchronisation des données fonctionne toujours, mais plus lentement. Votre hébergeur Nightscout doit prendre en charge les websockets.
+    Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. Le téléphone principal n'en utilise un que lorsque **Autoriser le contrôle client** est activé. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. La synchronisation des données fonctionne toujours, mais plus lentement. Votre hébergeur Nightscout doit prendre en charge les websockets.
 
 * Pas de lecture de glycémie depuis Nightscout
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+Si **AAPS** se connecte correctement à Nightscout mais que la glycémie s'affiche N/A : vérifiez que **Glycémie NSClient** est sélectionné dans **Configuration** → **Source GLY**. **AAPS** ne prend la glycémie dans Nightscout que dans ce cas.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* La synchronisation complète ne charge rien, ou seulement les aliments
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+La **Synchronisation complète** ne prend que les données qu'un **AAPS** maître a écrites dans Nightscout (voir [Ce que le maître prend dans Nightscout](#client-master-control-hardened-mode)). Si elle ne trouve aucune donnée de ce type, le journal NSClient indique "*No records of an AAPS master found, only food is taken*" (aucun enregistrement d'un AAPS maître trouvé, seuls les aliments sont pris). Cela arrive quand vos données ont été écrites par d'autres applications, ou via l'ancienne API v1 de Nightscout. Pour prendre tout ce qui se trouve dans Nightscout, placez un fichier vide nommé `full_sync_all` (sans extension de fichier) dans le sous-dossier `extra` de votre répertoire AAPS (en général `AAPS/extra`) et relancez la **Synchronisation complète**. **AAPS** utilise le fichier pour cette seule synchronisation complète, puis le supprime.
 
 * Si vous avez toujours une erreur...
 

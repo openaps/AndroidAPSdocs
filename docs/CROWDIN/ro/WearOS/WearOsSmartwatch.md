@@ -1,79 +1,79 @@
-# Set up AAPS on your Wear OS watch
+# Configurarea AAPS pe ceasul dumneavoastră Wear OS
 
-The instructions below apply to the **AAPS Wear** apk that you need to build. If you haven’t built it yet, see the linked guide [here](../WearOS/BuildingAapsWearOS.md). When building, make sure to use the same keystore file that you used for the phone **AAPS** apk.
+Instrucțiunile de mai jos se aplică apk-ului **AAPS Wear** pe care trebuie să îl construiți. Dacă nu l-ați construit încă, consultați ghidul indicat [aici](../WearOS/BuildingAapsWearOS.md). La construire, asigurați-vă că folosiți același fișier keystore pe care l-ați folosit pentru apk-ul **AAPS** de pe telefon.
 
-You can also use some of the information for the **AAPSClient** and **PumpControl** **Wear** apk. Each **Wear** app will communicate with its matching phone app. For example: the **AAPSClient Wear** app can be used to display **AAPSClient** data and not **AAPS** data. When several client flavors (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) are installed side by side, each one's tiles carry a small header in that flavor's accent colour so you can tell them apart while swiping.
+Puteți folosi o parte din informații și pentru apk-urile **AAPSClient** și **PumpControl** **Wear**. Fiecare aplicație **Wear** va comunica cu aplicația corespunzătoare de pe telefon. De exemplu: aplicația **AAPSClient Wear** poate fi folosită pentru a afișa datele **AAPSClient** și nu datele **AAPS**. Când mai multe variante de client (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) sunt instalate una lângă alta, plăcile fiecăreia au un mic antet în culoarea de accent a variantei respective, pentru a le putea deosebi în timp ce glisați.
 
-## Wear OS Versions and compatibility
+## Versiunile Wear OS și compatibilitatea
 
 (wearos-watchface-changes)=
 
-### Wear OS watch face changes (impact on AAPS watchfaces)
+### Modificările cadranelor Wear OS (impactul asupra cadranelor AAPS)
 
 ```{admonition} Why newer Wear OS watches break AAPS watchfaces
 :class: warning
 
-In June 2025 Google [announced changes](https://android-developers.googleblog.com/2025/06/upcoming-changes-to-wear-os-watch-faces.html) that phase out the legacy watch face engine (the AndroidX / Wearable Support Library, or "WSL", engine) in favour of the newer declarative **Watch Face Format**. The **AAPS** custom watchfaces are built on the legacy engine, so the newer the Wear OS version, the more likely an AAPS watchface is to misbehave or stop working.
+În iunie 2025, Google a [anunțat modificări](https://android-developers.googleblog.com/2025/06/upcoming-changes-to-wear-os-watch-faces.html) care elimină treptat motorul vechi de cadrane (motorul AndroidX / Wearable Support Library, sau „WSL”) în favoarea noului **Watch Face Format**, declarativ. Cadranele personalizate **AAPS** sunt construite pe motorul vechi, deci cu cât versiunea Wear OS este mai nouă, cu atât este mai probabil ca un cadran AAPS să funcționeze defectuos sau să nu mai funcționeze.
 
-This affects the **watchfaces** specifically — AAPS **complications**, tiles and remote-control functions are not impacted. It is also why **a firmware/system update on a Wear OS watch can break AAPS watchfaces**, and a watch cannot be rolled back to an older Wear OS version afterwards. If your AAPS watchface currently works, **disable automatic watch updates**.
+Acest lucru afectează în special **cadranele**; **complicațiile**, plăcile și funcțiile de control de la distanță ale AAPS nu sunt afectate. Este și motivul pentru care **o actualizare de firmware/sistem pe un ceas Wear OS poate strica cadranele AAPS**, iar ceasul nu poate fi readus ulterior la o versiune Wear OS mai veche. Dacă cadranul dumneavoastră AAPS funcționează în prezent, **dezactivați actualizările automate ale ceasului**.
 ```
 
-The table below summarises how Google's change affects the AAPS (legacy-engine) watchfaces by Wear OS version:
+Tabelul de mai jos rezumă cum afectează modificarea Google cadranele AAPS (cu motor vechi), în funcție de versiunea Wear OS:
 
-| Wear OS version         | Base Android | Nivel API | Impact asupra cadranelor AAPS (vechi)                                                                                                                                                       |
-| ----------------------- | ------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16   | 36        | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, or the AAPS V4 complications watchface |
-| Wear OS 5               | Android 14   | 34        | **Severe** — active (interactive) mode often fails, complications freeze, animations stop                                                                                                   |
-| Wear OS 4               | Android 13   | 33        | **Moderate** — throttling, missed updates, partial failures                                                                                                                                 |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11   | 30        | **Low** — legacy engine still supported                                                                                                                                                     |
+| Versiunea Wear OS       | Android de bază | Nivel API | Impact asupra cadranelor AAPS (vechi)                                                                                                                                                                               |
+| ----------------------- | --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16      | 36        | **Cadranele vechi nu mai sunt disponibile** — AAPS instalează în schimb un [cadran în format Watch Face Format](#wearos-aaps-v4-watchface): cadranul dumneavoastră personalizat sau cadranul cu complicații AAPS V4 |
+| Wear OS 5               | Android 14      | 34        | **Sever** — modul activ (interactiv) eșuează adesea, complicațiile îngheață, animațiile se opresc                                                                                                                   |
+| Wear OS 4               | Android 13      | 33        | **Moderat** — limitare a vitezei, actualizări ratate, defecțiuni parțiale                                                                                                                                           |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11      | 30        | **Redus** — motorul vechi este încă acceptat                                                                                                                                                                        |
 
-If your watch runs a version where AAPS watchfaces are unreliable, you can instead display AAPS data through **complications** on a compatible watchface, or use [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) with a complication, fed by the [External Companion Apps](#external-companion-apps) plugin of **AAPS**. On **Wear OS 6 and newer**, AAPS installs a replacement watchface built in the new format — see below.
+Dacă ceasul dumneavoastră rulează o versiune în care cadranele AAPS nu sunt fiabile, puteți afișa în schimb datele AAPS prin **complicații** pe un cadran compatibil sau puteți folosi [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) cu o complicație, alimentat de modulul [Aplicații tip companion externe](#external-companion-apps) din **AAPS**. Pe **Wear OS 6 și mai nou**, AAPS instalează un cadran de înlocuire construit în noul format — vezi mai jos.
 
 (wearos-aaps-v4-watchface)=
 
-### Wear OS 6 and newer — the watchface AAPS installs
+### Wear OS 6 și mai nou — cadranul pe care îl instalează AAPS
 
-Watches running **Wear OS 6 or newer** cannot run the classic AAPS watchfaces as watchfaces. For these watches the AAPS watch app brings two watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which of the two is on the watch:
+Ceasurile cu **Wear OS 6 sau mai nou** nu pot rula cadranele AAPS clasice ca cadrane. Pentru aceste ceasuri, aplicația AAPS de pe ceas aduce două cadrane construite în noul **Watch Face Format** al Google. Wear OS permite unei aplicații să instaleze doar **un singur** cadran, deci alegeți care dintre cele două este pe ceas:
 
-- **Custom watchface** (default): shows the custom watchface you loaded from the phone with **Load Watchface** (see [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface)). The watch draws your design as a picture, so every existing custom watchface works. The complication slots a custom watchface may define are **not available** in this picture, because Wear OS only delivers complication data to a real watchface. Long-press the face to reach its one setting: whether the always-on display shows a plain clock or your own design, dimmed.
-- **Complications watchface** (the **AAPS V4** watchface): its **seven complication slots** come **preconfigured with AAPS data**: BG value, IOB, COB, the [BG Graph complication](#Watchfaces-complications), basal rate / temp target, and the **Running Mode** icon in the top-left slot (tap it to change the loop mode from the watch). Tap the time at the top to open the watch's alarm app. You can change what each slot shows in the watch face editor.
+- **Cadran personalizat** (implicit): afișează cadranul personalizat pe care l-ați încărcat de pe telefon cu **Încărcați cadranul** (consultați [Trecerea la un cadran AAPS](#WearOS_changing-to-AAPS-watchface)). Ceasul desenează designul dumneavoastră ca imagine, deci toate cadranele personalizate existente funcționează. Pozițiile de complicații pe care le poate defini un cadran personalizat **nu sunt disponibile** în această imagine, deoarece Wear OS livrează date de complicații numai unui cadran real. Apăsați lung pe cadran pentru a ajunge la singura sa setare: dacă afișajul mereu activ arată un ceas simplu sau designul dumneavoastră, estompat.
+- **Cadran cu complicații** (cadranul **AAPS V4**): cele **șapte poziții de complicații** vin **preconfigurate cu date AAPS**: valoarea glicemiei, IOB, COB, [complicația Grafic glicemie](#Watchfaces-complications), rata bazală / ținta temporară și pictograma **modului de funcționare** în poziția din stânga sus (apăsați-o pentru a schimba modul buclei de pe ceas). Apăsați ora din partea de sus pentru a deschide aplicația de alarmă a ceasului. Puteți schimba ce afișează fiecare poziție în editorul de cadran.
 
-You choose on the phone: open the **Wear** plugin and, under **Watchface installed on watch**, select one of the two. This card is only shown while a Wear OS 6 or newer watch is connected. **AAPS** vă cere confirmarea, deoarece ceasul își înlocuiește imediat cadranul. Switching away from the **Complications watchface** also resets the complications you changed in the watch face editor back to the defaults, and the confirmation says so. While the **Complications watchface** is selected, the custom watchface buttons are hidden and a preview of the face is shown instead. If you load a custom watchface while the **Complications watchface** is selected, **AAPS** reminds you to switch to **Custom watchface** to see it on the watch.
+Alegeți pe telefon: deschideți modulul **Ceas** și, la **Cadran instalat pe ceas**, selectați unul dintre cele două. Acest card este afișat numai cât timp este conectat un ceas cu Wear OS 6 sau mai nou. **AAPS** vă cere confirmarea, deoarece ceasul își înlocuiește imediat cadranul. Trecerea de la **Cadranul cu complicații** resetează și complicațiile pe care le-ați modificat în editorul de cadran la valorile implicite, iar confirmarea spune acest lucru. Cât timp este selectat **Cadranul cu complicații**, butoanele pentru cadranul personalizat sunt ascunse și se afișează în schimb o previzualizare a cadranului. Dacă încărcați un cadran personalizat cât timp este selectat **Cadranul cu complicații**, **AAPS** vă reamintește să treceți la **Cadran personalizat** pentru a-l vedea pe ceas.
 
-- The selected watchface is **installed and activated automatically** the first time the AAPS watch app runs on such a watch, and it is **updated automatically** together with the watch app.
-- If you removed the watchface, an **Install watchface** entry appears at the bottom of the watch's AAPS **main menu** — tap it to reinstall.
+- Cadranul selectat este **instalat și activat automat** prima dată când aplicația AAPS de pe ceas rulează pe un astfel de ceas și este **actualizat automat** împreună cu aplicația de pe ceas.
+- Dacă ați șters cadranul, apare o intrare **Instalați cadranul** în partea de jos a **meniului principal** AAPS de pe ceas — apăsați-o pentru a reinstala.
 
-While a watch running Wear OS 5 or older is connected, the **Watchface installed on watch** card is not shown at all (the mechanism it relies on requires Wear OS 6); the classic watchfaces run there as before.
+Cât timp este conectat un ceas cu Wear OS 5 sau mai vechi, cardul **Cadran instalat pe ceas** nu este afișat deloc (mecanismul pe care se bazează necesită Wear OS 6); cadranele clasice funcționează acolo ca înainte.
 
 (wearos-complications-watchface-setup)=
 
-### Complications watchface — recommended setup
+### Cadran cu complicații — configurare recomandată
 
-The **Complications watchface** has seven complication slots. Long-press the watchface, tap **Customize**, and pick a data source for each slot. The slots are numbered as in the watch face editor: **1** left, **2** centre, **3** right, **4** the graph, **5** bottom, **6** top-left and **7** top-right.
+**Cadranul cu complicații** are șapte poziții de complicații. Apăsați lung pe cadran, apăsați **Customize** (Personalizare) și alegeți o sursă de date pentru fiecare poziție. Pozițiile sunt numerotate ca în editorul de cadran: **1** stânga, **2** centru, **3** dreapta, **4** graficul, **5** jos, **6** stânga sus și **7** dreapta sus.
 
 | Configurare implicită                                                                                 | Configurare alternativă                                                                                     |
 | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | ![Cadran cu complicații, configurare implicită](../images/wearos/complications_watchface_default.png) | ![Cadran cu complicații, configurare alternativă](../images/wearos/complications_watchface_alternative.png) |
 
-| Slot | Poziție     | Implicit                                                            | Alternative                           |
-| ---- | ----------- | ------------------------------------------------------------------- | ------------------------------------- |
-| 1    | Stânga      | Pictogramă IoB                                                      | CoB & IoB                             |
-| 2    | Centru      | Glicemie                                                            | Glicemie                              |
-| 3    | Dreapta     | Pictogramă CoB                                                      | RB & Țintă                            |
-| 4    | Grafic      | Grafic glicemie                                                     | Grafic glicemie                       |
-| 5    | Jos         | RB & Țintă                                                          | Baterie Încărcător date/Telefon       |
-| 6    | Stânga sus  | Mod de funcționare                                                  | Mod de funcționare                    |
-| 7    | Dreapta sus | Uploader/Phone Battery, or an app shortcut to **AAPS Snooze Alert** | App shortcut to **AAPS Snooze Alert** |
+| Poziție | Poziție     | Implicit                                                                                     | Alternativă                                            |
+| ------- | ----------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 1       | Stânga      | Pictogramă IoB                                                                               | CoB & IoB                                              |
+| 2       | Centru      | Glicemie                                                                                     | Glicemie                                               |
+| 3       | Dreapta     | Pictogramă CoB                                                                               | RB & Țintă                                             |
+| 4       | Grafic      | Grafic glicemie                                                                              | Grafic glicemie                                        |
+| 5       | Jos         | RB & Țintă                                                                                   | Baterie Încărcător date/Telefon                        |
+| 6       | Stânga sus  | Mod de funcționare                                                                           | Mod de funcționare                                     |
+| 7       | Dreapta sus | Baterie Încărcător date/Telefon sau o comandă rapidă către aplicația **Amânați alertă AAPS** | Comandă rapidă către aplicația **Amânați alertă AAPS** |
 
-The **AAPS Snooze Alert** shortcut is picked from the watch's own **App shortcut** complications. Tapping it snoozes the alarm that is sounding on the phone.
+Comanda rapidă **Amânați alertă AAPS** se alege din complicațiile **App shortcut** (comandă rapidă aplicație) proprii ale ceasului. Apăsarea ei amână alarma care sună pe telefon.
 
 ```{tip}
-Turn on **Always-on display** on the watch (**Settings** > **Display**). The watchface then keeps showing your glucose when the wrist is down, instead of a blank or a plain clock.
+Activați **Afișaj mereu activ** pe ceas (**Setări** > **Afișaj**). Cadranul continuă atunci să afișeze glicemia când mâna este jos, în loc de un ecran gol sau un ceas simplu.
 ```
 
 ```{admonition} No complication data while the watch is locked
 :class: note
-If a **Lock type** is set under **Settings** > **Security and privacy**, the watch hides complication data while it is locked, and the watchface shows empty slots until you unlock it. To keep the data visible, turn off **Hide information** in the same menu.
+Dacă este setat un **tip de blocare** în **Setări** > **Securitate și confidențialitate**, ceasul ascunde datele complicațiilor cât timp este blocat, iar cadranul afișează poziții goale până când îl deblocați. Pentru ca datele să rămână vizibile, dezactivați **Ascunderea informațiilor** în același meniu.
 ```
 
 ### Wear OS 3
@@ -85,30 +85,30 @@ Nicio limitare în funcționarea **AAPS Wear**.
 
 ### Wear OS 4 și Wear OS 5
 
-Exemplu: Galaxy Watch 4, 5, 6, 7 și Ultra sau Pixel Watch care **nu** au fost încă actualizate la Wear OS 6. Check the version under **Settings** > **About watch** > **Software**.
+Exemplu: Galaxy Watch 4, 5, 6, 7 și Ultra sau Pixel Watch care **nu** au fost încă actualizate la Wear OS 6. Verificați versiunea la **Setări** > **Despre ceas** > **Software**.
 
-Install the **AAPS Wear** apk using [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) (for Wear OS 5 follow [this video](https://www.youtube.com/watch?v=yef_qGvcCnk)). All **AAPS Wear** functions work, but the classic **AAPS** watchfaces are limited as described in the table above: throttled on Wear OS 4, often failing on Wear OS 5.
+Instalați apk-ul **AAPS Wear** folosind [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) (pentru Wear OS 5, urmați [acest videoclip](https://www.youtube.com/watch?v=yef_qGvcCnk)). Toate funcțiile **AAPS Wear** funcționează, dar cadranele **AAPS** clasice sunt limitate, așa cum este descris în tabelul de mai sus: cu viteză limitată pe Wear OS 4, adesea defectuoase pe Wear OS 5.
 
 ```{admonition} Wear OS 5
 :class: warning
-On Wear OS 5 the AAPS watchface has to be selected with Wear Installer 2 right after installing the Wear app: the installer offers the **AAPS (Custom)** watchface at the end of the installation. Dacă treceți din greșeală la alt cadran, repetați instalarea. Este posibil ca setările cadranului (Întunecat, Separator etc.) să nu poată fi modificate.
+Pe Wear OS 5, cadranul AAPS trebuie ales cu Wear Installer 2 imediat după instalarea aplicației Wear: la finalul instalării, installer-ul oferă cadranul **AAPS (Personalizat)**. Dacă treceți din greșeală la alt cadran, repetați instalarea. Este posibil ca setările cadranului (Întunecat, Separator etc.) să nu poată fi modificate.
 
-If the classic watchface currently works for you, **disable automatic watch updates**: the next firmware update is likely to break it. If you update to Wear OS 6 anyway, read the section above: **AAPS** then installs its own watchface in the new format.
+Dacă cadranul clasic funcționează în prezent pentru dumneavoastră, **dezactivați actualizările automate ale ceasului**: următoarea actualizare de firmware îl va strica probabil. Dacă actualizați totuși la Wear OS 6, citiți secțiunea de mai sus: **AAPS** va instala atunci propriul cadran în noul format.
 ```
 
-If the watchface is too unreliable, consider [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) with a complication instead. It needs the [External Companion Apps](#external-companion-apps) plugin enabled in **AAPS**.
+Dacă cadranul este prea nesigur, luați în considerare [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) cu o complicație. Necesită modulul [Aplicații tip companion externe](#external-companion-apps) activat în **AAPS**.
 
 ### Wear OS 6 și mai nou
 
 Exemplu: Galaxy Watch 4 și mai noi cu One UI 8 Watch, Pixel Watch după actualizarea din 2025. Majoritatea ceasurilor Galaxy și Pixel au primit această actualizare.
 
-Instalați apk-ul **AAPS Wear** folosind [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV). The classic watchfaces are not available; **AAPS** installs the watchface selected on the phone automatically, see [the watchface AAPS installs](#wearos-aaps-v4-watchface). Nicio limitare în funcționarea **AAPS Wear**.
+Instalați apk-ul **AAPS Wear** folosind [Wear Installer 2](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV). Cadranele clasice nu sunt disponibile; **AAPS** instalează automat cadranul selectat pe telefon, consultați [cadranul pe care îl instalează AAPS](#wearos-aaps-v4-watchface). Nicio limitare în funcționarea **AAPS Wear**.
 
-## How to set up a Samsung Galaxy Watch 4 smartwatch with **AAPS**
+## Cum se configurează un ceas inteligent Samsung Galaxy Watch 4 cu **AAPS**
 
-This section assumes you are totally new to Smartwatches, and gives you basic orientation of a popular watch, the **Galaxy Watch 4**, followed by a step-by-step guide to setup **AAPS** on the watch.
+Această secțiune presupune că sunteți complet nou în domeniul ceasurilor inteligente și vă oferă o orientare de bază despre un ceas popular, **Galaxy Watch 4**, urmată de un ghid pas cu pas pentru configurarea **AAPS** pe ceas.
 
-_This guide was written for a Galaxy Watch running Wear OS 3._ On Wear OS 4 and later the watch asks for a **pairing code** when a phone or computer connects over ADB. Wear Installer 2 and the terminal procedure [below](#BuildingAapsWearOs-WearOS5-TShoot) both support it.
+_Acest ghid a fost scris pentru un Galaxy Watch cu Wear OS 3._ Pe Wear OS 4 și mai nou, ceasul cere un **cod de asociere** când un telefon sau un computer se conectează prin ADB. Wear Installer 2 și procedura cu terminalul de [mai jos](#BuildingAapsWearOs-WearOS5-TShoot) o acceptă pe ambele.
 
 Iată ghiduri de configurare de bază pentru [Galaxy Watch 5](https://www.youtube.com/watch?v=Y5upzOIxwTU) și [Galaxy Watch 6](https://www.youtube.com/watch?v=D6bq20KzPW0)
 
@@ -116,78 +116,78 @@ Iată ghiduri de configurare de bază pentru [Galaxy Watch 5](https://www.youtub
 
 După configurarea de bază a ceasului conform videoclipului de mai sus, deschideți Play Store pe telefon și descărcați următoarele aplicații: „Galaxy Wearable”, „Samsung” și fie „Easy Fire tools”, fie „Wear Installer 2”.
 
-There are plenty of 3rd party YouTube videos which will help you with getting familiar with your new smartwatch, for example:
+Există multe videoclipuri YouTube ale unor terți care vă ajută să vă familiarizați cu noul ceas inteligent, de exemplu:
 
 [https://www.youtube.com/watch?v=tSVkqWNmO2c](https://www.youtube.com/watch?v=tSVkqWNmO2c)
 
-The app “Galaxy Wearable” also has an instruction manual section in it. Deschideți Galaxy Wearable pe telefon, căutați ceasul și încercați să asociați ceasul cu telefonul. În funcție de versiune, vi se poate cere să instalați încă o aplicație, „galaxy watch 4 plugin”, din Play Store (descărcarea durează ceva timp). Install this on the phone, and then attempt to pair the watch and phone again in the wearable app. Parcurgeți o serie de meniuri și bifați diverse preferințe.
+Aplicația „Galaxy Wearable” are și ea o secțiune cu manualul de utilizare. Deschideți Galaxy Wearable pe telefon, căutați ceasul și încercați să asociați ceasul cu telefonul. În funcție de versiune, vi se poate cere să instalați încă o aplicație, „galaxy watch 4 plugin”, din Play Store (descărcarea durează ceva timp). Instalați aceasta pe telefon, apoi încercați din nou să asociați ceasul și telefonul în aplicația Wearable. Parcurgeți o serie de meniuri și bifați diverse preferințe.
 
 ## Configurarea unui cont Samsung
 
-You need to make sure that the email account you use to set up the Samsung account has a date-of-birth such that the user is age 13+, as otherwise the Samsung permissions are really difficult to approve. If you have given your child under 13 a Gmail account and are using that email address, you cannot simply change it to an adult account. One way around this is to modify the current date-of-birth to make the current age 12 years and 364 days old. The following day, the account will be converted to an adult account, and you can progress with the setup of the Samsung account.
+Trebuie să vă asigurați că adresa de e-mail pe care o folosiți pentru contul Samsung are o dată de naștere din care reiese că utilizatorul are 13 ani sau mai mult, altfel permisiunile Samsung sunt foarte greu de aprobat. Dacă ați dat copilului dumneavoastră sub 13 ani un cont Gmail și folosiți acea adresă de e-mail, nu o puteți schimba pur și simplu într-un cont de adult. O soluție este să modificați data nașterii curente, astfel încât vârsta curentă să fie de 12 ani și 364 de zile. A doua zi, contul va fi convertit într-un cont de adult și puteți continua configurarea contului Samsung.
 
 (remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)=
 
 ## Transferul aplicației **AAPS** Wear pe telefonul dumneavoastră **AAPS**
 
-Loading the Wear.apk from Android Studio to your phone can be done either by:
+Încărcarea fișierului Wear.apk din Android Studio pe telefon se poate face în unul dintre următoarele moduri:
 
-a)  using a USB cable to put the **AAPS** wear apk file onto the phone, and then “side-load” it to the watch. Transfer Wear.apk to the phone via USB into the downloads folder; or
+a)  folosind un cablu USB pentru a pune fișierul apk **AAPS** Wear pe telefon, apoi „side-load” (instalare directă) pe ceas. Transferați Wear.apk pe telefon prin USB, în dosarul de descărcări; sau
 
-b)  cut and paste Wear.apk from Android Studio onto your Gdrive.
+b)  copiați și lipiți Wear.apk din Android Studio în Google Drive.
 
 
-To side-load AAPS onto the watch You can use either: 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge (ADB) Here we recommend Wear Installer 2, because the instructions and process in the video are so clear and well-explained. Dacă Wear Installer 2 nu funcționează pentru dumneavoastră, încercați Easy Fire Tools sau ADB, ambele descrise mai jos.
+Pentru a instala direct (side-load) AAPS pe ceas puteți folosi: 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge (ADB) Aici recomandăm Wear Installer 2, deoarece instrucțiunile și procesul din videoclip sunt foarte clare și bine explicate. Dacă Wear Installer 2 nu funcționează pentru dumneavoastră, încercați Easy Fire Tools sau ADB, ambele descrise mai jos.
 
-### Using Wear Installer 2 to side-load **AAPS** Wear from the phone onto the watch
+### Folosirea Wear Installer 2 pentru a instala direct (side-load) **AAPS** Wear de pe telefon pe ceas
 
  ![Pictograma aplicației Wear Installer 2](../images/wearos/wear_installer2_icon.png)
 
-Wear Installer 2, developed by [Malcolm Bryant](https://www.youtube.com/@Freepoc) can be downloaded from Google Play onto your phone and can be used to side-load the AAPS wear app onto the watch. The app includes a handy ‘how to sideload’ [video.](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV)
+Wear Installer 2, dezvoltat de [Malcolm Bryant](https://www.youtube.com/@Freepoc), poate fi descărcat din Google Play pe telefon și poate fi folosit pentru a instala direct (side-load) aplicația AAPS Wear pe ceas. Aplicația include un [videoclip](https://youtu.be/abgN4jQqHb0?si=5L7WUeYMSd_8IdPV) util despre cum se face „side-load”.
 
 ```{tip}
 Pentru ceasurile cu Wear OS 5, urmați [acest videoclip](https://www.youtube.com/watch?v=yef_qGvcCnk).
-See troubleshooting tips [below](#BuildingAapsWearOs-WearOS5-TShoot).
+Consultați sfaturile de depanare [mai jos](#BuildingAapsWearOs-WearOS5-TShoot).
 ```
 
-This provides all the necessary detail (best to open the video on a separate device so you can watch it while setting up the phone).
+Acesta oferă toate detaliile necesare (cel mai bine este să deschideți videoclipul pe un alt dispozitiv, ca să îl puteți urmări în timp ce configurați telefonul).
 
-As mentioned in the video, once complete, switch ADB debugging off on the watch, to avoid draining the smartwatch battery.
+Așa cum se menționează în videoclip, după ce ați terminat, dezactivați depanarea ADB pe ceas, pentru a evita descărcarea bateriei ceasului inteligent.
 
-Alternatively, but not for Wear OS 5, you can:
+Alternativ, dar nu pentru Wear OS 5, puteți:
 
-### Use Easy Fire tools to side-load the **AAPS** wear on the watch
+### Folosiți Easy Fire tools pentru a instala direct (side-load) **AAPS** Wear pe ceas
 
 1)   Descărcați _[Easy Fire Tools](https://play.google.com/store/apps/details?id=de.agondev.easyfiretools&hl=en)_ din Play Store pe telefon
 
 ![imagine](../images/wearos/easyfire01.png)
 
-2)  Make yourself a developer in the watch (once set up and connected to phone):
+2)  Activați modul dezvoltator pe ceas (după ce a fost configurat și conectat la telefon):
 
-Go to **Settings** > **System** > **About** > **Versions** (the menu names vary between watch brands — on some watches it is **About watch** > **Software info** > **Software version**).
+Mergeți la **Setări** > **Sistem** > **Despre** > **Versiuni** (denumirile meniurilor diferă între mărcile de ceasuri — la unele ceasuri este **Despre ceas** > **Informații software** > **Versiune software**).
 
 ![imagine](../images/wearos/easyfire02.png)
 
-Rapidly tap on **Build number** (or **Software version**) several times until a message tells you that you are now a developer.
+Apăsați rapid de mai multe ori pe **Număr build** (sau **Versiune software**) până când un mesaj vă spune că sunteți acum dezvoltator.
 
 ![imagine](../images/wearos/easyfire03.png)
 
-Go back to **Settings** > **System**: a new **Developer options** menu is now shown.
+Reveniți la **Setări** > **Sistem**: este afișat acum un nou meniu **Opțiuni dezvoltator**.
 
-In **Developer options**, turn on **ADB debugging** and **Wireless debugging**, and confirm the prompts. Wireless debugging then shows the watch's **IP address & Port**, something like: **192.168.1.214** : 5555. Aveți nevoie doar de adresa IP (aici **192.168.1.214**), nu și de numărul portului de după două puncte. Rețineți că adresa IP se poate schimba, de exemplu de fiecare dată când treceți la un telefon nou pentru AAPS.
+În **Opțiuni dezvoltator**, activați **Depanare ADB** și **Depanare wireless** și confirmați mesajele. Depanarea wireless afișează apoi **adresa IP și portul** ceasului, ceva de genul: **192.168.1.214** : 5555. Aveți nevoie doar de adresa IP (aici **192.168.1.214**), nu și de numărul portului de după două puncte. Rețineți că adresa IP se poate schimba, de exemplu de fiecare dată când treceți la un telefon nou pentru AAPS.
 
 ![imagine](../images/wearos/easyfire04.png)
 
-STEP 3)     Enter IP address _e.g._ **192.168.1.214** into Easy Fire tools on the phone (go into the left hamburger, settings and enter the IP address).
+PASUL 3)     Introduceți adresa IP, _de ex._ **192.168.1.214**, în Easy Fire tools pe telefon (intrați în meniul hamburger din stânga, la setări, și introduceți adresa IP).
 
 ![imagine](../images/wearos/easyfire05.png)
 
-Then click the plug socket icon on the top right. It will turn green when connected.
+Apoi apăsați pictograma cu priza din dreapta sus. Va deveni verde când este conectat.
 
 ![imagine](../images/wearos/easyfire06.png)
 
 
-STEP 4) Follow the instructions [here](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true) to side-load (i.e. transfer)  aaps-wear.apk onto the smartwatch using Easy Fire tools
+PASUL 4) Urmați instrucțiunile [de aici](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true) pentru a instala direct (side-load), adică a transfera, aaps-wear.apk pe ceasul inteligent folosind Easy Fire tools
 
 
 ![imagine](../images/wearos/easyfire07.png)
@@ -200,16 +200,16 @@ Conectați ceasul inteligent și computerul la aceeași rețea Wi-Fi.
 
 - Pentru a instala ADB, descărcați-l de la: https://developer.android.com/tools/releases/platform-tools
 - Deschideți un terminal.
-- For Windows, create a new folder named `adb` under your disk `C:`. Open the `platform-tools-latest-windows.zip` file you downloaded above. Copy all files inside `platform-tools` to `C:\adb` and open this folder with a command prompt (right click and Open in Terminal). Tastați comanda de mai jos pentru a seta calea către dosarul în care se află ADB: `setx PATH "%PATH%;C:\adb"`
-- For Mac instead of installing manually you can use homebrew: `brew install android-platform-tools`
+- Pentru Windows, creați un dosar nou numit `adb` pe discul dumneavoastră `C:`. Deschideți fișierul `platform-tools-latest-windows.zip` pe care l-ați descărcat mai sus. Copiați toate fișierele din `platform-tools` în `C:\adb` și deschideți acest dosar cu un prompt de comandă (clic dreapta și Open in Terminal). Tastați comanda de mai jos pentru a seta calea către dosarul în care se află ADB: `setx PATH "%PATH%;C:\adb"`
+- Pe Mac, în loc să instalați manual, puteți folosi homebrew: `brew install android-platform-tools`
 
 Pe ceas:
-- Go to Settings → About watch → **Software Information**
-- Tap Software version 7 times until you see Developer mode enabled.
-- Go to Settings → Developer options. Enable **ADB debugging**
-- Go to Settings → Developer options → Wireless debugging → **Pair new device**
+- Mergeți la Setări → Despre ceas → **Informații software**
+- Apăsați de 7 ori pe Versiune software până când vedeți că modul dezvoltator este activat.
+- Mergeți la Setări → Opțiuni dezvoltator. Activați **Depanare ADB**
+- Mergeți la Setări → Opțiuni dezvoltator → Depanare wireless → **Asociere dispozitiv nou**
 
-You will see a Wi-Fi pairing code and IP address and port appearing:
+Veți vedea apărând un cod de asociere Wi-Fi, o adresă IP și un port:
 
 ![Ecranul ceasului cu codul de asociere Wi-Fi, adresa IP și portul](../images/wearos/watch_wifi_pairing_code.png)
 
@@ -218,7 +218,7 @@ You will see a Wi-Fi pairing code and IP address and port appearing:
 - Veți vedea un răspuns:<br> `Successfully paired to 10.10.1.125:36299 [guid=adb-RXXXW20LMKJY-eh5zBj]`<br>
 - În terminal tastați: <br>`adb devices`.<br> Ar trebui să vedeți ceva de genul:<br> `List of devices attached`<br> `10.10.1.125:36299  offline`<br> `adb-RFAW20LMKJY-eh5zBj._adb-tls-connect._tcp   device`<br>
 
-- Now go to the folder on your computer where the Wear apk is and type<br> `adb install wear-full.apk` <br>with wear-full.apk replaced by the name of your apk file.
+- Acum mergeți în dosarul de pe computer unde se află apk-ul Wear și tastați<br> `adb install wear-full.apk` <br>înlocuind wear-full.apk cu numele fișierului apk.
 - Veți vedea:<br> `Performing Streamed Install`<br> `Success`
 
 
@@ -226,94 +226,94 @@ You will see a Wi-Fi pairing code and IP address and port appearing:
 
 ### Recomandări generale de depanare pentru Wear OS 5
 
-- Do not use Wi-Fi Tethering. That won't work.
-- You do not need to enable adb debugging on the phone (only on the watch). Disable adb debugging on the Phone.
-- Make sure you are connecting to your local network where phone and watch can see each other (do not use your Wi-Fi guest network to connect).
-- Make sure both watch and phone are on the same network and Wi-Fi device. Especially Wi-Fi repeaters or access points may create problems.
-- Make sure to be near your main router, then restart both phone and watch.
+- Nu folosiți Wi-Fi Tethering. Aceasta nu va funcționa.
+- Nu trebuie să activați depanarea adb pe telefon (doar pe ceas). Dezactivați depanarea adb pe telefon.
+- Asigurați-vă că vă conectați la rețeaua locală, în care telefonul și ceasul se pot vedea reciproc (nu folosiți rețeaua Wi-Fi pentru oaspeți).
+- Asigurați-vă că atât ceasul, cât și telefonul sunt în aceeași rețea și pe același dispozitiv Wi-Fi. În special repetoarele Wi-Fi sau punctele de acces pot crea probleme.
+- Asigurați-vă că vă aflați lângă routerul principal, apoi reporniți atât telefonul, cât și ceasul.
 
 **Asociere:**
 
-- Watch: Wireless Debugging: note the IP address.
-- Wear Installer: Enter the IP in the Wear Installer app.
-- Select Pair new, note the pairing code and port number displayed.
+- Ceas: Depanare wireless: notați adresa IP.
+- Wear Installer: introduceți IP-ul în aplicația Wear Installer.
+- Selectați Asociere dispozitiv nou, notați codul de asociere și numărul portului afișate.
 - Wear Installer: introduceți codul de asociere + spațiu + numărul portului.
-- Wear Installer ar trebui să raporteze că asocierea a reușit. If it does not, exit the Wear Installer, then try again.
+- Wear Installer ar trebui să raporteze că asocierea a reușit. Dacă nu o face, ieșiți din Wear Installer, apoi încercați din nou.
 
 După asociere, ar trebui să puteți instala apk-ul AAPS Wear:
 
-- Exit/close, then restart Wear Installer.
-- On wireless debug, note the IP and Port number and make sure you check/enter the IP and port number in Wear Installer.
+- Ieșiți/închideți, apoi reporniți Wear Installer.
+- La depanarea wireless, notați adresa IP și numărul portului și asigurați-vă că verificați/introduceți adresa IP și numărul portului în Wear Installer.
 - Notă: numărul portului este diferit de cel folosit pentru asociere!
 
 ## Configurarea conexiunii dintre ceas și telefon din **AAPS**
 
-The final step is to configure **AAPS** on the phone to interact with **Wear.apk** on the watch. To do this, enable the Wear plugin:
+Ultimul pas este configurarea **AAPS** pe telefon pentru a interacționa cu **Wear.apk** de pe ceas. Pentru aceasta, activați modulul Ceas:
 
-* Go to the **AAPS** app on the phone
+* Mergeți în aplicația **AAPS** de pe telefon
 
-* Open the **menu** (☰) in the top-left corner and go to **Configuration** > **Communication**
+* Deschideți **meniul** (☰) din colțul din stânga sus și mergeți la **Configurație** > **Comunicare**
 
 * Bifați caseta **Ceas**
 
-![Configuration > Communication with Wear enabled](../images/v4/Configuration/configuration_communication_wear.png)
+![Configurație > Comunicare cu Ceas activată](../images/v4/Configuration/configuration_communication_wear.png)
 
-To bolus or take other actions from the watch, also turn on **Wear control** in [Settings > Wear](#preferences-wear).
+Pentru a face bolus sau alte acțiuni de pe ceas, activați și **Control Wear** în [Setări > Ceas](#preferences-wear).
 
-To change to a different **AAPS**  watchface, long-press the watchface on the home screen of the watch and tap **Customize**. Apoi glisați spre dreapta până ajungeți la toate cadranele **AAPS**.
+Pentru a trece la alt cadran **AAPS**, apăsați lung pe cadranul de pe ecranul principal al ceasului și apăsați **Customize** (Personalizare). Apoi glisați spre dreapta până ajungeți la toate cadranele **AAPS**.
 
-If the **AAPS** Wear.apk has been successfully side-loaded onto the smartwatch, it will look like this:
-
-
-![Wear plugin showing the connected Galaxy Watch, and the AAPS app on the watch](../images/wearos/wear_apk_installed.png)
+Dacă Wear.apk **AAPS** a fost instalat direct cu succes pe ceasul inteligent, va arăta astfel:
 
 
-For certain smart watches, like the Samsung Galaxy, 'Remote Connection' under Samsung Galaxy's Advanced Features must be switched **on** to use **Wear.apk** & **AAPS** remotely via Wi-Fi.
+![Modulul Ceas cu Galaxy Watch conectat și aplicația AAPS de pe ceas](../images/wearos/wear_apk_installed.png)
 
-![Galaxy Wearable, Advanced features, Remote connection switched on](../images/wearos/galaxy_wearable_remote_connection.png)
+
+Pentru anumite ceasuri inteligente, cum ar fi Samsung Galaxy, opțiunea „Remote Connection” (Conexiune la distanță) din Advanced Features (Funcții avansate) ale Samsung Galaxy trebuie să fie **activată** pentru a folosi **Wear.apk** și **AAPS** la distanță prin Wi-Fi.
+
+![Galaxy Wearable, Funcții avansate, Conexiune la distanță activată](../images/wearos/galaxy_wearable_remote_connection.png)
 
 (wear-os-watch-phone-communication)=
 
 ### Depanarea comunicării dintre ceasul **AAPS** și telefonul **AAPS**
 
-1.  If EasyFire tools does not connect or if you are receiving ‘authorisation failed’ > check IP address has been correctly entered.
-2.  Check that the smartwatch is connected to the internet (and not just connected to the phone via Bluetooth).
-3.  Check that the **AAPS** Phone and smartwatch are paired or linked in Samsung app.
-4.  It may also help to do a hard restart of Phone and smartwatch (meaning turning phone on and off)
-5.  Assuming you have managed to download the Wear.apk onto your phone but you are not receiving any BG data, _check_ that you have side-loaded the correct **AAPS** Wear apk onto the watch: the watch app of a browser build is the `aaps-wear-….apk` file, see [Building the Wear app](../WearOS/BuildingAapsWearOS.md). If the file you installed is any of the following: a) an **AAPSClient** Wear apk (while the phone runs **AAPS**); b) a `.aab` file; or c) a file with the word ‘debug’ in its name, you have not selected the correct Wear OS apk during the build.
-6.  Check that your router is not isolating the devices from one another.
+1.  Dacă Easy Fire tools nu se conectează sau primiți mesajul „authorisation failed” > verificați dacă adresa IP a fost introdusă corect.
+2.  Verificați că ceasul inteligent este conectat la internet (și nu doar conectat la telefon prin Bluetooth).
+3.  Verificați că telefonul **AAPS** și ceasul inteligent sunt asociate sau legate în aplicația Samsung.
+4.  Ar putea ajuta și o repornire completă a telefonului și a ceasului inteligent (adică oprirea și pornirea telefonului)
+5.  Presupunând că ați reușit să descărcați Wear.apk pe telefon, dar nu primiți date de glicemie, _verificați_ că ați instalat direct pe ceas apk-ul **AAPS** Wear corect: aplicația de ceas a unei construiri în browser este fișierul `aaps-wear-….apk`, consultați [Construirea aplicației Wear](../WearOS/BuildingAapsWearOS.md). Dacă fișierul pe care l-ați instalat este oricare dintre următoarele: a) un apk **AAPSClient** Wear (în timp ce telefonul rulează **AAPS**); b) un fișier `.aab`; sau c) un fișier cu cuvântul „debug” în nume, nu ați ales apk-ul Wear OS corect în timpul construirii.
+6.  Verificați că routerul dumneavoastră nu izolează dispozitivele unele de altele.
 
 Mai multe sfaturi de depanare găsiți [aici](https://freepoc.org/wear-installer-help-page/#:~:text=If%20you%20are%20having%20problems,your%20phone%20and%20your%20watch.)
 
 (WearOS_changing-to-AAPS-watchface)=
 
-## Changing to an AAPS Watchface on your WearOS watch
+## Trecerea la un cadran AAPS pe ceasul dumneavoastră WearOS
 
-There are a number of watchfaces available in the standard build of the AAPS Wear OS APK build. Once you have installed the AAPS Wear APK on your watch, they will be available. Here are the steps for selecting one:
+În versiunea standard a APK-ului AAPS pentru Wear OS sunt disponibile mai multe cadrane. După ce ați instalat APK-ul AAPS Wear pe ceas, ele vor fi disponibile. Iată pașii pentru a alege unul:
 
-1. On your watch (assuming WearOS), long press on your current watchface to bring up the watchface selector screen and scroll all the way to the right until you see the "Add Watch Face" button and select it
+1. Pe ceas (presupunând WearOS), apăsați lung pe cadranul curent pentru a deschide ecranul de selectare a cadranelor, derulați complet spre dreapta până vedeți butonul „Add Watch Face” (Adăugare cadran) și apăsați-l
 
-![Watchface selector with the Add watch face button](../images/wearos/watchface_add.png)
+![Selectorul de cadrane cu butonul Add watch face](../images/wearos/watchface_add.png)
 
-2. Scroll through the list until you find "AAPS (Custom)" (depending on the watch, the watch faces of installed apps are listed under a "Downloaded" section or grouped by app) and click the middle of the image to add it to your shortlist of current watchfaces. Don't worry about the current appearance of the "AAPS (Custom)" watchface, we will select your preferred skin in the next step.
+2. Derulați prin listă până găsiți „AAPS (Personalizat)” (în funcție de ceas, cadranele aplicațiilor instalate sunt listate într-o secțiune „Downloaded” sau grupate pe aplicații) și apăsați mijlocul imaginii pentru a-l adăuga în lista scurtă de cadrane curente. Nu vă îngrijorați de aspectul curent al cadranului „AAPS (Personalizat)”; vom alege aspectul preferat la pasul următor.
 
 ![Lista cadranelor AAPS, cu AAPS (Personalizat)](../images/wearos/watchface_list_aaps.png)
 
-3. Now open AAPS on your phone and open the Wear plugin: **Configuration** > **Communication** > **Wear** > **Open plugin** (tick **Wear** first if it is not enabled).
+3. Acum deschideți AAPS pe telefon și deschideți modulul Ceas: **Configurație** > **Comunicare** > **Ceas** > **Deschideți modulul** (bifați mai întâi **Ceas** dacă nu este activat).
 
-![Wear plugin with the Custom Watchface card](../images/wearos/wear_plugin_custom_watchface.png)
+![Modulul Ceas cu cardul Cadran personalizat](../images/wearos/wear_plugin_custom_watchface.png)
 
-4. Click on the "Load Watchface" button and select the watchface that you like
+4. Apăsați butonul „Încărcați cadranul” și alegeți cadranul care vă place
 
 ![Lista Selectați un cadran personalizat](../images/wearos/select_custom_watchface.png)
 
-5. Check your watch, the "AAPS (Custom)" watchface should now be displaying the skin that you have selected. Give it a few seconds to refresh. The **Wear** screen on the phone now shows the name of the loaded watchface and a preview of it. **Infos Watchface** lists its details and the fields it contains, and **More watchfaces** opens the [exchange site](../ExchangeSiteCustomWatchfaces/index.md) where you can download other custom watchfaces. You may now customize the complications, etc. by long pressing the watchface and then pressing the "Customize" button on the watchface image.
+5. Verificați ceasul: cadranul „AAPS (Personalizat)” ar trebui să afișeze acum aspectul pe care l-ați ales. Dați-i câteva secunde să se actualizeze. Ecranul **Ceas** de pe telefon afișează acum numele cadranului încărcat și o previzualizare a acestuia. **Info cadran** listează detaliile sale și câmpurile pe care le conține, iar **Mai multe cadrane de ceas** deschide [site-ul de schimb](../ExchangeSiteCustomWatchfaces/index.md) de unde puteți descărca alte cadrane personalizate. Acum puteți personaliza complicațiile etc. apăsând lung pe cadran și apoi apăsând butonul „Customize” (Personalizare) de pe imaginea cadranului.
 
 ```{admonition} Complications on a custom watchface
 :class: note
-Custom watchfaces made with version 3.0 or newer of the custom watchface format can contain up to five complication slots, with their position and size defined by the watchface (**Complication layout**). On the watch, long-press the watchface, tap **Customize** and tap **Complication 1** to **Complication 5** to choose the data source shown in each slot. The same rows are listed in the watch's AAPS app under **Settings** > **AAPS(Custom)**; tapping one there opens the same picker. **Complication type priority** decides whether a slot prefers a value or gauge, text, or an icon when the data source offers several. A changed priority only applies the next time you pick a data source for that slot.
+Cadranele personalizate create cu versiunea 3.0 sau mai nouă a formatului de cadran personalizat pot conține până la cinci poziții de complicații, cu poziția și dimensiunea definite de cadran (**Aranjament complicații**). Pe ceas, apăsați lung pe cadran, apăsați **Customize** (Personalizare) și apăsați de la **Complicație 1** până la **Complicație 5** pentru a alege sursa de date afișată în fiecare poziție. Aceleași rânduri sunt listate în aplicația AAPS de pe ceas, la **Setări** > **AAPS (Personalizat)**; apăsarea unuia de acolo deschide același selector. **Prioritate tip complicație** decide dacă o poziție preferă o valoare sau un indicator, un text sau o pictogramă, atunci când sursa de date oferă mai multe. O prioritate modificată se aplică abia data viitoare când alegeți o sursă de date pentru acea poziție.
 
-These slots only work on watches running **Wear OS 5 or older**, where the custom watchface runs as a real watchface. On **Wear OS 6 and newer**, the custom watchface is shown as a picture without its complication slots, and steps 1 and 2 above are not needed: make sure **Custom watchface** is selected under **Watchface installed on watch** in the phone's **Wear** plugin (see [the watchface AAPS installs](#wearos-aaps-v4-watchface)).
+Aceste poziții funcționează doar pe ceasuri cu **Wear OS 5 sau mai vechi**, unde cadranul personalizat rulează ca un cadran real. Pe **Wear OS 6 și mai nou**, cadranul personalizat este afișat ca imagine, fără pozițiile sale de complicații, iar pașii 1 și 2 de mai sus nu sunt necesari: asigurați-vă că **Cadran personalizat** este selectat la **Cadran instalat pe ceas** în modulul **Ceas** de pe telefon (consultați [cadranul pe care îl instalează AAPS](#wearos-aaps-v4-watchface)).
 ```
 
 ## Fețe de ceas AAPSv2 - Legendă
@@ -326,7 +326,7 @@ B - Citire CGM
 
 C - minute de la ultima citire CGM
 
-D - change compared to last CGM reading (in mmol or mg/dL)
+D - schimbarea față de ultima citire CGM (în mmol sau mg/dL)
 
 E - variația medie a citirilor CGM din ultimele 15 minute
 

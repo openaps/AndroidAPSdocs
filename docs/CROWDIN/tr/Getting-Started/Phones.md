@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Uyumlu telefonlar
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@ Güvenlik nedeniyle kullanıcıların **AAPS** sürümlerini güncel tutmaları 
 
 ## Test edilen telefonların listesi
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). [Google formunu](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) doldurarak ve kurulumunuzu ekleyerek katkıda bulunun!
+[Test edilmiş donanım kurulumlarının](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) bir listesini tutuyoruz. Bu listeyi [kolay kullanımlı bir arayüzle inceleyebilirsiniz](https://aaps-tested-hardware.ezebetes.com/). [Google formunu](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) doldurarak ve kurulumunuzu ekleyerek katkıda bulunun!
 
 Bu liste, kullanıcıların bir telefonu **AAPS** ve belirli bir pompa ve CGM ile kullanma deneyimlerini gösterir. Telefonunuzun / pompanızın / CGM'nizin başka kullanıcılar tarafından başarıyla kullanılıp kullanılmadığını kontrol etmenize yardımcı olabilir.
 
@@ -46,6 +46,6 @@ Hâlâ test edilmesi gereken akıllı telefon veya akıllı saat modellerini ba�
 
 Telefonunuzu daha fazla **AAPS** ile süslemek isterseniz, arka plan resmini [buradan](../images/bg_phone.jpg) indirebilirsiniz!
 
-![phone background](../images/bg_phone_thump.jpg)
+![telefon arka planı](../images/bg_phone_thump.jpg)
 
 Tasarım: Thiago :)

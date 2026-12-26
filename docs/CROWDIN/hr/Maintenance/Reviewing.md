@@ -173,7 +173,7 @@ Gumbom **Kloniraj** u retku **2** možete napraviti kopiju **zamjene profila**. 
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Ova kartica prikazuje sve bilješke i unose Careportala zabilježene u **AAPS-u**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Način rada

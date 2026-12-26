@@ -6,7 +6,7 @@
 
 Το Nightscout είναι ο διακομιστής αναφορών και παρακολούθησης του **AAPS**: το **AAPS** στέλνει εκεί τα δεδομένα σας και εσείς ή οι φροντιστές σας τα βλέπετε στον ιστότοπο Nightscout ή σε εφαρμογές παρακολούθησης. Περιέχει τα ιατρικά σας δεδομένα, τα προφίλ και τις θεραπείες σας. Γι' αυτό αξίζει να σκεφτείτε πώς θα προστατέψετε τον ιστότοπο Nightscout σας.
 
-Στο **AAPS** 4 ο απομακρυσμένος έλεγχος δεν γίνεται μέσω του ιστότοπου Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Οι απομακρυσμένες εντολές έρχονται αντί γι' αυτό από ένα συζευγμένο **AAPSClient** — δείτε [Έλεγχος κύριας συσκευής ↔ πελάτη](#client-master-control).
+Στο **AAPS** 4 ο απομακρυσμένος έλεγχος δεν γίνεται μέσω του ιστότοπου Nightscout. Οι θεραπείες ή οι στόχοι που πληκτρολογούνται απευθείας στο Nightscout **δεν εφαρμόζονται** από το **AAPS** (δείτε [Τι παίρνει η κύρια συσκευή από το Nightscout](#client-master-control-hardened-mode)). Οι απομακρυσμένες εντολές έρχονται αντί γι' αυτό από ένα συζευγμένο **AAPSClient** — δείτε [Έλεγχος κύριας συσκευής ↔ πελάτη](#client-master-control).
 
 Να είστε πολύ προσεκτικοί αν χρησιμοποιείτε το Nightscout ως πηγή δεδομένων γλυκόζης (BG) για το AAPS.
 
@@ -20,12 +20,12 @@
 
 ### Ρυθμίσεις του AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Από το **AAPS** 4.0.2 δεν υπάρχουν ρυθμίσεις για το τι στέλνει το **AAPS** στο Nightscout ή τι παίρνει από αυτό:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* Το **AAPS** ανεβάζει όλα τα δεδομένα του στο Nightscout, μαζί και το BG. Αν το Nightscout είναι η πηγή BG σας, το BG δεν ανεβαίνει ξανά.
+* Το **AAPS** παίρνει από το Nightscout μόνο το BG (όταν το Nightscout είναι η πηγή BG σας), τη λίστα τροφίμων και τα δεδομένα ενός **Πλήρους συγχρονισμού** (μόνο όσα έγραψε μια κύρια συσκευή **AAPS**). Οι αλλαγές προφίλ, οι θεραπείες και οι προσωρινοί στόχοι που καταχωρίζονται στο Nightscout δεν χρησιμοποιούνται.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Δείτε [Τι παίρνει η κύρια συσκευή από το Nightscout](#client-master-control-hardened-mode) για τις λεπτομέρειες.
 
 ### Περαιτέρω ρυθμίσεις ασφαλείας
 
@@ -35,7 +35,7 @@ See [What the master takes from Nightscout](#client-master-control-hardened-mode
 
 ## Χειροκίνητη ρύθμιση του Nightscout
 
-Υποθέτουμε ότι έχετε ήδη έναν ιστότοπο Nightscout. Αν όχι, επισκεφθείτε τη σελίδα [Nightscout](http://nightscout.github.io/nightscout/new_user/) για πλήρεις οδηγίες εγκατάστασης. Οι παρακάτω οδηγίες είναι ρυθμίσεις που θα χρειαστεί επίσης να προσθέσετε στον ιστότοπο Nightscout σας. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Υποθέτουμε ότι έχετε ήδη έναν ιστότοπο Nightscout. Αν όχι, επισκεφθείτε τη σελίδα [Nightscout](http://nightscout.github.io/nightscout/new_user/) για πλήρεις οδηγίες εγκατάστασης. Οι παρακάτω οδηγίες είναι ρυθμίσεις που θα χρειαστεί επίσης να προσθέσετε στον ιστότοπο Nightscout σας. Ο ιστότοπος Nightscout σας πρέπει να έχει τουλάχιστον την έκδοση 15.0.9 (για το **AAPS** 4.0.2 και νεότερο). Γι' αυτό ελέγξτε ότι χρησιμοποιείτε την [τελευταία έκδοση](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), αλλιώς θα δείτε μήνυμα σφάλματος στην εφαρμογή AAPS.
 
 * [Επεξεργαστείτε τις μεταβλητές σας](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

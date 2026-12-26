@@ -25,9 +25,9 @@ Si vosaltres (o el vostre seguidor amb **AAPSClient**) encara sincronitzàveu am
 
 - Obriu **[Configurador](../SettingUpAaps/ConfigBuilder.md) → Comunicació → NSClientV3**.
 - Introduïu la vostra **URL de Nightscout** i un **token d'accés** (NSClientV3 fa servir un token d'accés, *no* l'antic API secret; vegeu [com crear un token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- El vostre lloc de Nightscout ha de ser compatible amb l'**API v3** (Nightscout 15 o posterior). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
-- Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- El vostre lloc de Nightscout ha de ser compatible amb l'**API v3** (Nightscout 15 o posterior). A partir d'**AAPS** 4.0.2 cal Nightscout **15.0.9** o posterior, vegeu [Els aliments es comparteixen a través de Nightscout](#v4changes-food-sync).
+- Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. A partir d'**AAPS** 4.0.2 no hi ha cap opció per configurar-los, vegeu [El telèfon principal només envia dades a Nightscout](#v4changes-nightscout-upload-only).
+- Les dades que **NSClient (v1)** ha escrit a Nightscout no les agafa la **Sincronització completa**, vegeu [El telèfon principal només envia dades a Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 Això només afecta la manera com l'aplicació es comunica amb Nightscout; les vostres dades a Nightscout no canvien.
@@ -111,7 +111,7 @@ A **AAPS** v4, la insulina marcada com a **ACTIU** a **Gestionar → Configuraci
 
 Quan actualitzeu, **AAPS** conserva la insulina i la DIA que ja tenien guardades els canvis de perfil de la v3. Si troba registres antics amb la insulina coneguda però sense DIA, per a aquests registres utilitza una DIA per defecte i mostra un missatge una sola vegada, per exemple *Els registres antics no tenien durada de la insulina, per això s'han utilitzat 9,0 hores per a Lyumjev. Comproveu la configuració d'insulina: els registres ja migrats no s'actualitzen després.* Quan vegeu aquest missatge, comproveu la configuració d'insulina.
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+Quan [importeu una configuració](#ExportImportSettings-import-from-aaps-3) exportada des d'**AAPS** 3.x, la insulina d'aquesta còpia de seguretat no s'importa. Després de la importació, comproveu la insulina marcada com a **ACTIU** a **Gestionar → Configuració d'insulina**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,59 +128,59 @@ A **AAPS** v3, **AAPSClient** controlava **AAPS** escrivint tractaments del port
 A **AAPS** v4, el client i el telèfon principal s'**emparellen** una vegada, i cada ordre va signada. El telèfon principal comprova i confirma cada ordre, i ara un client també pot lliurar un bolus.
 
 - Cada client té un **[rol](#client-master-control-roles)** que limita el que pot fer.
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Els tractaments i els canvis escrits directament a Nightscout (el lloc web, altres aplicacions) ja no s'apliquen, vegeu [El telèfon principal només envia dades a Nightscout](#v4changes-nightscout-upload-only).
 - Cada client rep un **[token de Nightscout propi](#client-master-control-own-token)** amb només els permisos que necessita.
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). Amb un token d'administrador al telèfon principal, el telèfon principal mostra un codi QR que configura i empareja el client amb un sol escaneig. Si abans introduïeu tractaments al lloc web de Nightscout, ara introduïu-los en un client emparellat.
+Al telèfon principal, activeu **Permetre el control des dels clients** (per defecte està desactivat). Emparelleu cada **AAPSClient** amb el telèfon principal: vegeu [Control principal ↔ client](#client-master-control). Amb un token d'administrador al telèfon principal, el telèfon principal mostra un codi QR que configura i empareja el client amb un sol escaneig. Si abans introduïeu tractaments al lloc web de Nightscout, ara introduïu-los en un client emparellat.
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## El telèfon principal només envia dades a Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+Fins a **AAPS** 4.0.1 podíeu triar a la configuració de NSClient què envia **AAPS** a Nightscout i què n'agafa. Mentre el control des dels clients estava activat, el telèfon principal estava en *mode reforçat* i no agafava cap canvi de Nightscout.
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+A partir d'**AAPS** 4.0.2, aquesta és l'única manera com funciona el telèfon principal:
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- El telèfon principal **envia** totes les seves dades a Nightscout, també la glucèmia. S'han eliminat les opcions «**Enviar dades a NS**», «**Enviar dades de glucèmia a NS**» (a l'origen de glucèmia), totes les opcions «**Rebre ... de NS**» i «**Utilitzar websockets**».
+- De Nightscout només agafa la glucèmia (quan **Glucèmia NSClient** és el seu origen de glucèmia), la llista d'aliments i les dades d'una **Sincronització completa**. Els tractaments, els objectius temporals, els canvis de perfil, els canvis de mode de funcionament i les eliminacions fets al lloc web de Nightscout o en altres aplicacions no s'apliquen.
+- **Permetre el control des dels clients** està **desactivat** per defecte, també en Mode simple. És a **Gestionar → Clients autoritzats** i a la configuració de NSClient, a **Control remot**. Un telèfon principal que ja té clients emparellats el manté activat.
+- El telèfon principal només manté un websocket obert mentre **Permetre el control des dels clients** està activat o Nightscout és el seu origen de glucèmia. Si no, consulta Nightscout cada 5 minuts, i les alarmes i els avisos de Nightscout no es mostren.
+- La **Sincronització completa** només agafa les dades que un dispositiu principal d'**AAPS** ha escrit a Nightscout. Les dades d'altres aplicacions, i les dades escrites amb l'antiga API v1 de Nightscout (per exemple per **NSClient (v1)** o per l'editor de perfils de Nightscout), no s'agafen. Per agafar-ho tot una vegada, poseu un fitxer buit anomenat `full_sync_all` a `AAPS/extra` abans d'iniciar la **Sincronització completa**. Vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode).
+- **AAPSClient** ho agafa tot de Nightscout, com abans.
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+Després de l'actualització, **AAPS** i **AAPSClient** mostren una vegada un avís que explica el canvi. Una instal·lació nova no el mostra.
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+Si abans introduíeu tractaments, objectius temporals o canvis de perfil al lloc web de Nightscout o en altres aplicacions, feu servir un **AAPSClient** emparellat: activeu **Permetre el control des dels clients** al telèfon principal i emparelleu el client, vegeu [Control principal ↔ client](#client-master-control).
 ```
 
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Els aliments es comparteixen a través de Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Fins a **AAPS** 4.0.1, la llista d'aliments només arribava de Nightscout amb una **Sincronització completa**, i un canvi d'aliment fet a **AAPS** no anava a Nightscout.
 
-From **AAPS** 4.0.2:
+A partir d'**AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Un aliment que s'afegeix o es canvia a Nightscout arriba a **AAPS** sense una **Sincronització completa**.
+- El telèfon principal envia els seus canvis d'aliments a Nightscout. És l'únic telèfon que escriu aliments a Nightscout.
+- Un **AAPSClient** emparellat amb el rol **Cuidador** o superior canvia els aliments a través del telèfon principal, tal com canvia els altres registres. Quan el client no està emparellat, no pot contactar amb el telèfon principal o té un rol inferior, la seva llista d'aliments és només de lectura.
+- Un aliment que s'elimina a Nightscout (no a **AAPS**) pot quedar al telèfon principal. Elimineu els aliments a **AAPS**.
+- **AAPS** necessita Nightscout **15.0.9** o posterior. Amb un Nightscout més antic, un canvi des d'**AAPS** pot fallar per a un aliment creat a l'editor d'aliments de Nightscout, i l'editor d'aliments encara mostra els aliments que **AAPS** ha eliminat. Llavors **AAPS** mostra l'avís *«Nightscout … no és compatible»*. La sincronització continua.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Actualitzeu el vostre lloc Nightscout a la versió 15.0.9 o posterior abans d'actualitzar **AAPS**, vegeu [actualitzar el vostre lloc](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

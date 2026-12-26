@@ -8,9 +8,9 @@ Hasta ahora, con **AMA** y **SMB**, el **ISF** se definía en el **perfil** y er
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+Las **automatizaciones** se deben usar siempre con cuidado. Esto es especialmente importante con **ISF Dinámico**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Cuando uses **ISF Dinámico**, desactiva cualquier cambio temporal de **perfil** que esté en una regla de **Automatización**, porque haría que **ISF Dinámico** fuera demasiado agresivo con los bolos de corrección y provocaría hipoglucemias. Este es precisamente el objetivo de **ISF Dinámico**, así que no hace falta pedir a **AAPS** con una automatización que administre más insulina cuando la **glucosa** está alta.
 
 ```
 
@@ -121,19 +121,19 @@ Valor de **glucosa** por debajo del cual se suspende la insulina (suspensión po
 
 ### Ajustar sensibilidad de ISF dinámico
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+Con DynamicISF, el **ISF** siempre se calcula de forma dinámica a partir de la **TDD** y de la glucosa actual, esté este ajuste activado o no.
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+Este ajuste (*«Ajustar los cálculos de sensibilidad al usar ISF dinámico»*) sustituye a Autosens solo para la basal y el objetivo. Usa la relación entre la **TDD** de las últimas 24 h y la **TDD** media de 7 días para subir o bajar la tasa basal, igual que hace Autosens. Si las opciones para ajustar el objetivo según la sensibilidad están activadas, esta relación también ajusta el objetivo.
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+La relación no se aplica al **ISF**, porque la fórmula de DynamicISF ya usa la **TDD**. Aplicarla otra vez contaría dos veces el mismo cambio de sensibilidad.
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+Cuando este ajuste está desactivado, ni la basal ni el objetivo se ajustan según la sensibilidad. Autosens sigue desactivado mientras DynamicISF está activo.
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+Si no se ha dado insulina en las últimas 24 horas (por ejemplo, la bomba estuvo apagada o con una basal temporal a cero un día entero), la **TDD** de 24 h es 0. En ese caso no se hace ningún ajuste y el lazo sigue funcionando.
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+Un día con más carbohidratos de lo habitual sube la **TDD** de 24 h. La relación lo interpreta entonces como resistencia y sube la basal, aunque tu sensibilidad en realidad no haya cambiado.
 ```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=

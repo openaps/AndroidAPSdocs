@@ -8,7 +8,7 @@ Ako vas nitko ne prati na Nightscoutu, možete pauzirati NSClient da biste ušte
 
 * Kako prepoznati nestabilnu vezu?
 
-Otvorite zaslon NSClienta (**Konfiguracija** > **Komunikacija** > **NSClientV3** > **Otvori dodatak**) i pratite **Status** i dnevnik. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Ako vidite mnogo ponovnih povezivanja, postoji problem.
+Otvorite zaslon NSClienta (**Konfiguracija** > **Komunikacija** > **NSClientV3** > **Otvori dodatak**) i pratite **Status** i dnevnik. Dok se koristi websocket (uvijek na **AAPSClientu**; na glavnom telefonu dok je uključeno **Dopusti upravljanje s klijenta** ili je Nightscout izvor GUK-a), status bi trebao ostati „connected“ (povezano), gotovo bez poruka o ponovnom povezivanju u dnevniku. Bez websocketa glavni telefon provjerava Nightscout svakih 5 minuta. Ako vidite mnogo ponovnih povezivanja, postoji problem.
 
 * Ponovno pokretanje
 
@@ -34,17 +34,17 @@ Zaobilazno rješenje za probleme s vezom na Azureu je da u Application settings 
 
     {admonition} Daljinsko upravljanje treba WebSockets
     :class: important
-    WebSockets su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona. The main phone uses one only while **Allow client control** is on. Ako se WebSocket veza stalno prekida, daljinsko upravljanje ne radi. Sinkronizacija podataka i dalje radi, ali sporije. Vaš Nightscout poslužitelj mora podržavati WebSockets.
+    WebSockets su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona. Glavni telefon koristi ga samo dok je uključeno **Dopusti upravljanje s klijenta**. Ako se WebSocket veza stalno prekida, daljinsko upravljanje ne radi. Sinkronizacija podataka i dalje radi, ali sporije. Vaš Nightscout poslužitelj mora podržavati WebSockets.
 
 * Nema očitanja GUK-a iz Nightscouta
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+Ako se **AAPS** ispravno povezuje s Nightscoutom, ali se GUK prikazuje kao N/A: provjerite je li u **Konfiguracija** → **Izvor GUK-a** odabran **NSClient GUK**. **AAPS** samo tada preuzima GUK iz Nightscouta.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* Potpuna sinkronizacija ne učitava ništa ili samo hranu
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+**Potpuna sinkronizacija** preuzima samo podatke koje je u Nightscout zapisao glavni uređaj s **AAPS-om** (pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode)). Ako ne pronađe takve podatke, u dnevniku NSClienta piše „*No records of an AAPS master found, only food is taken*“ (nisu pronađeni zapisi glavnog uređaja s AAPS-om, preuzima se samo hrana). To se događa kada su vaše podatke zapisale druge aplikacije ili su zapisani putem starog Nightscout API-ja v1. Da biste preuzeli sve što je u Nightscoutu, stavite praznu datoteku naziva `full_sync_all` (bez nastavka) u podmapu `extra` svoje AAPS mape (obično `AAPS/extra`) i ponovno pokrenite **Potpuna sinkronizacija**. **AAPS** koristi datoteku samo za tu jednu potpunu sinkronizaciju i zatim je briše.
 
 * Ako i dalje dobivate pogrešku...
 

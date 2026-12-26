@@ -3,7 +3,7 @@
 
 ## Elemente fundamentale în avans
 
-Noteworthy is the fact that the G7, ONE+ and Stelo systems, compared to the G6, do not smooth the values, neither in the app, nor in the reader. Mai multe detalii despre acest lucru [aici](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app).
+Este de remarcat faptul că sistemele G7, ONE+ și Stelo, spre deosebire de G6, nu netezesc valorile, nici în aplicație, nici în cititor. Mai multe detalii despre acest lucru [aici](https://www.dexcom.com/en-us/faqs/why-does-past-cgm-data-look-different-from-past-data-on-receiver-and-follow-app).
 
 ```{admonition} Smoothing method 
 Citiți [metoda de filtrare](../CompatibleCgms/SmoothingBloodGlucoseData.md) sugestiile pentru Dexcom G7/ONE+/Stelo
@@ -11,17 +11,17 @@ Citiți [metoda de filtrare](../CompatibleCgms/SmoothingBloodGlucoseData.md) sug
 
 ## 1. xDrip (conexiune directă la G7, ONE+ sau Stelo)
 
-- xDrip connects to the sensor itself: uninstall the Dexcom app, as only one app can connect to the sensor. Pentru a păstra aplicația Dexcom, folosiți în schimb [xDrip Companion App](#DexcomG7-xdrip-companion-app).
-- Urmați instrucțiunile de aici: [xDrip G7, ONE+ și Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html). A recent xDrip release is required — see the linked page for the minimum version.
+- xDrip se conectează chiar la senzor: dezinstalați aplicația Dexcom, deoarece la senzor se poate conecta o singură aplicație. Pentru a păstra aplicația Dexcom, folosiți în schimb [xDrip Companion App](#DexcomG7-xdrip-companion-app).
+- Urmați instrucțiunile de aici: [xDrip G7, ONE+ și Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html). Este necesară o versiune recentă de xDrip — vedeți pagina indicată pentru versiunea minimă.
 - Selectați xDrip în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source).
 
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- Ajustați setările xDrip conform explicațiilor de pe [pagina de setări xDrip](../CompatibleCgms/xDrip.md).
 
 ## 2. Build Your Own Dexcom App (doar G7)
 
 ```{admonition} Old app version
 :class: warning
-Dexcom BYODA este acum o versiune foarte veche a aplicației și nu poate fi actualizată. Not available for ONE+ or Stelo.
+Dexcom BYODA este acum o versiune foarte veche a aplicației și nu poate fi actualizată. Indisponibil pentru ONE+ sau Stelo.
 ```
 
 -   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) permite transmisia locală către AAPS
@@ -36,7 +36,7 @@ Dexcom BYODA este acum o versiune foarte veche a aplicației și nu poate fi act
 
 ## 3. xDrip Companion App (G7, ONE+ și Stelo)
 
-Aplicația oficială Dexcom rămâne conectată la senzor. xDrip reads the glucose values from the notifications of the Dexcom app and sends them to **AAPS**.
+Aplicația oficială Dexcom rămâne conectată la senzor. xDrip citește valorile glicemiei din notificările aplicației Dexcom și le trimite către **AAPS**.
 
 ```{admonition} Not a trusted data source
 :class: note
@@ -47,46 +47,46 @@ Pentru a citi notificările aplicației Dexcom fără xDrip, ca sursă de date d
 
 ### Citirea notificărilor aplicației Dexcom
 
-- Păstrați aplicația Dexcom instalată și conectată la senzor. Its notifications must stay visible: do not silence or hide them.
+- Păstrați aplicația Dexcom instalată și conectată la senzor. Notificările ei trebuie să rămână vizibile: nu le opriți și nu le ascundeți.
 - Descărcați și instalați [xDrip](https://github.com/NightscoutFoundation/xDrip). Folosiți în xDrip aceleași unități de glicemie ca în aplicația Dexcom.
 - În xDrip, mergeți la **Settings** > **Hardware Data Source** și selectați **Companion App**.
 
   ![Sursa datelor Hardware xDrip: Companion App](../images/xDrip_Companion_DataSource.png)
 
-- xDrip cere permisiunea de a citi notificările. Tap **OK**, then select **xDrip** in the list and turn on **Allow notification access**.
+- xDrip cere permisiunea de a citi notificările. Apăsați **OK**, apoi selectați **xDrip** din listă și activați **Allow notification access**.
 
-  ![Notification access list](../images/xDrip_Companion_NotificationAccess1.png)
+  ![Lista accesului la notificări](../images/xDrip_Companion_NotificationAccess1.png)
 
-- If **Allow notification access** is greyed out (*Controlled by Restricted Setting*), Android blocks it because xDrip was not installed from the Play Store:
+- Dacă **Allow notification access** este estompat (*Controlled by Restricted Setting*), Android îl blochează deoarece xDrip nu a fost instalat din Play Store:
 
-  ![Notification access controlled by restricted setting](../images/xDrip_Companion_Restricted.png)
+  ![Accesul la notificări controlat de o setare restricționată](../images/xDrip_Companion_Restricted.png)
 
-  Open the xDrip app info (long press the xDrip icon > **App info**), tap the three dots menu at the top right and select **Allow restricted settings**. Then go back to the notification access screen and allow it.
+  Deschideți informațiile aplicației xDrip (apăsați lung pictograma xDrip > **App info**), apăsați meniul cu trei puncte din dreapta sus și selectați **Allow restricted settings**. Apoi reveniți la ecranul accesului la notificări și permiteți-l.
 
-  ![App info: Allow restricted settings](../images/xDrip_Companion_AllowRestricted.png)
+  ![Informații aplicație: Allow restricted settings](../images/xDrip_Companion_AllowRestricted.png)
 
-  ![Notification access allowed for xDrip](../images/xDrip_Companion_NotificationAccess2.png)
+  ![Accesul la notificări permis pentru xDrip](../images/xDrip_Companion_NotificationAccess2.png)
 
-- Readings appear in xDrip when the Dexcom app shows a new value. If nothing appears, you may need to start a sensor in xDrip: this has no effect on the real sensor. Stelo gives a reading every 15 minutes in this mode.
+- Valorile apar în xDrip atunci când aplicația Dexcom afișează o valoare nouă. Dacă nu apare nimic, poate fi nevoie să porniți un senzor în xDrip: aceasta nu are niciun efect asupra senzorului real. În acest mod, Stelo oferă o citire la fiecare 15 minute.
 
 ### Companion Bluetooth (G7)
 
-When the Dexcom app is connected to a G7 sensor, xDrip can also listen to the readings the sensor sends to the Dexcom app over Bluetooth. xDrip does not pair with the sensor and you do not need to enter the sensor code: the Dexcom app stays in control.
+Când aplicația Dexcom este conectată la un senzor G7, xDrip poate asculta și citirile pe care senzorul le trimite aplicației Dexcom prin Bluetooth. xDrip nu se asociază cu senzorul și nu trebuie să introduceți codul senzorului: aplicația Dexcom rămâne cea care controlează.
 
-With **Companion Bluetooth**, xDrip gets the exact time and trend of each reading from the sensor, instead of the time the notification appeared, and fills gaps when the phone was out of range (backfill).
+Cu **Companion Bluetooth**, xDrip primește de la senzor ora exactă și tendința fiecărei citiri, în loc de ora la care a apărut notificarea, și completează golurile din perioadele în care telefonul a fost în afara razei (backfill).
 
 - În xDrip, mergeți la **Settings** > **Less common settings** > **Bluetooth Settings** și activați **Companion Bluetooth**.
 
   ![xDrip Bluetooth Settings: Companion Bluetooth](../images/xDrip_Companion_Bluetooth.png)
 
-- This does not work on all phones and Android versions. Disable it if you see problems.
-- If an old Dexcom sensor is still in the phone's Bluetooth list, xDrip might listen to the wrong one: in Android **Settings** > **Connected devices**, forget sensors you no longer use.
-- Companion Bluetooth is made for the G7. With ONE+ and Stelo, rely on notifications.
+- Aceasta nu funcționează pe toate telefoanele și versiunile de Android. Dezactivați-o dacă observați probleme.
+- Dacă un senzor Dexcom vechi mai este în lista Bluetooth a telefonului, xDrip ar putea asculta senzorul greșit: în **Settings** > **Connected devices** din Android, ștergeți (forget) senzorii pe care nu îi mai folosiți.
+- Companion Bluetooth este conceput pentru G7. Pentru ONE+ și Stelo, bazați-vă pe notificări.
 
 ### Configurarea în AAPS
 
 - Selectați xDrip în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source).
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- Ajustați setările xDrip conform explicațiilor de pe [pagina de setări xDrip](../CompatibleCgms/xDrip.md).
 
 ## 4. Juggluco (G7 și ONE+)
 
@@ -117,8 +117,8 @@ Valorile din aplicațiile Dexcom G7, ONE+ și Stelo sunt o [sursă de date de gl
 
 Față de celelalte metode de pe această pagină, Cititor notificări are limite:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Fără săgeată de tendință de la aplicație**: **AAPS** calculează singur tendința din citirile dumneavoastră din ultimele 4 până la 15 minute. Imediat după o pauză, o citire nu are săgeată de tendință.
+- **Fără completarea datelor lipsă (backfill)**: citirile ratate cât timp telefonul a fost oprit sau în afara razei de acțiune se pierd.
 - Fiecare valoare primește ora la care a apărut notificarea, nu ora exactă a citirii senzorului.
 - Sunt citite doar valorile între 40 și 405 mg/dL (2,2 și 22,5 mmol/L). "LOW" și "HIGH" nu sunt citite.
 - Stelo oferă o valoare la fiecare 15 minute.
@@ -126,7 +126,7 @@ Față de celelalte metode de pe această pagină, Cititor notificări are limit
 ### Configurați aplicația Dexcom
 
 - Păstrați aplicația Dexcom instalată și conectată la senzor.
-- Asigurați-vă că aplicația Dexcom afișează valoarea curentă a glicemiei în notificarea sa. Its notifications must stay visible: do not silence or hide them.
+- Asigurați-vă că aplicația Dexcom afișează valoarea curentă a glicemiei în notificarea sa. Notificările ei trebuie să rămână vizibile: nu le opriți și nu le ascundeți.
 - Folosiți în aplicația Dexcom aceleași unități de glicemie (mg/dL sau mmol/L) ca în **AAPS**. Altfel **AAPS** nu poate citi valoarea.
 
 ### Configurarea în AAPS
@@ -147,7 +147,7 @@ Față de celelalte metode de pe această pagină, Cititor notificări are limit
 
   ![Acces la notificări permis pentru AAPS](../images/NotificationReader_AccessOn.png)
 
-- Dacă **Permiteți accesul la notificări** este gri (*Controlat de o setare restricționată*), Android îl blochează deoarece **AAPS** nu a fost instalat din Play Store. Deschideți informațiile aplicației **AAPS** (apăsați lung pe pictograma **AAPS** > **Informații despre aplicație**), apăsați meniul cu trei puncte din dreapta sus și selectați **Permiteți setările restricționate**. Then go back to the notification access screen and allow it.
+- Dacă **Permiteți accesul la notificări** este gri (*Controlat de o setare restricționată*), Android îl blochează deoarece **AAPS** nu a fost instalat din Play Store. Deschideți informațiile aplicației **AAPS** (apăsați lung pe pictograma **AAPS** > **Informații despre aplicație**), apăsați meniul cu trei puncte din dreapta sus și selectați **Permiteți setările restricționate**. Apoi reveniți la ecranul accesului la notificări și permiteți-l.
 - Valorile apar în **AAPS** când aplicația Dexcom afișează o valoare nouă.
 
 ```{warning}

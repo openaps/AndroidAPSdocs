@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Telefoane compatibile
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -11,7 +11,7 @@
 ../CompatiblePhones/Huawei.md
 ```
 
-Versiunea actuală a **AAPS** (4.0) necesită un telefon inteligent Android cu Google **Android 12.0 sau o versiune ulterioară**. If you are considering buying a new phone, (as of January 2026), **Android 16 is preferred**, Android 15 is not recommended.
+Versiunea actuală a **AAPS** (4.0) necesită un telefon inteligent Android cu Google **Android 12.0 sau o versiune ulterioară**. Dacă vă gândiți să cumpărați un telefon nou (începând cu ianuarie 2026), **se preferă Android 16**, iar Android 15 nu este recomandat.
 
 Verificați [Facebook sau Discord](../GettingHelp/WhereCanIGetHelp.md) pentru cele mai recente actualizări pe acest subiect.
 
@@ -24,13 +24,13 @@ Utilizatorii sunt încurajați insistent să își mențină versiunea de **AAPS
 
 ## Lista telefoanelor testate
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Contribute by filling out the [Google form](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) and adding your setup!
+Menținem o listă de [configurații hardware testate](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) pe care le puteți [explora într-o interfață prietenoasă](https://aaps-tested-hardware.ezebetes.com/). Contribuiți completând [formularul Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) și adăugându-vă configurația!
 
 Această listă oferă feedback utilizatorilor cu privire la utilizarea unui telefon, împreună cu **AAPS** și o anumită pompă și CGM. Vă poate ajuta să verificați dacă telefonul / pompa / senzorul dumneavoastră a fost utilizat cu succes de alți utilizatori.
 
 Documentul este doar pentru citire. Cu CTRL-F puteți căuta în textul foii Google.
 
-Pentru a vă înregistra testul unei configurații hardware, vă rugăm să completați acest [formular](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform). After you fill in the form data, the sheet is updated automatically every 5 minutes.
+Pentru a vă înregistra testul unei configurații hardware, vă rugăm să completați acest [formular](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform). După ce completați datele din formular, foaia se actualizează automat la fiecare 5 minute.
 
 Dacă aveți probleme cu foaia de calcul, vă rugăm să contactați administratorul acesteia, *@theodoor5137*, pe Discord sau să consultați pagina despre [cum puteți primi ajutor](../GettingHelp/WhereCanIGetHelp.md).
 

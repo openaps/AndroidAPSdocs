@@ -76,7 +76,7 @@ Bevestig de insuline die je gebruikt. De patch heeft snelwerkende U-100 insuline
 
 ### Vul de patch met insuline
 
-Vul de patch met 50 tot 300 E. Houd rekening met hoe lang je hem gaat dragen. Druk op **Uitleg insuline** als je de vulinstructies nodig hebt. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Vul de patch met 50 tot 300 E. Houd rekening met hoe lang je hem gaat dragen. Druk op **Uitleg insuline** als je de vulinstructies nodig hebt. Tik daarna op **Volgende** en stel de hoeveelheid insuline in die je hebt gevuld; **AAPS** gebruikt die om de resterende insuline te tonen. De **Uitleg insuline** gebruikt ongeveer 1 ml lucht en 1 ml insuline om de spuit voor te bereiden, net als in de officiële app.
 
 ### Verbind de patch
 

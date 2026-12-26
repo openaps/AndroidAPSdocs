@@ -87,7 +87,7 @@
 
 ![配对前的 Omnipod 泵界面](../images/v4/Pumps/omnipod_pump_screen.png)
 
-### Verification of Omnipod Driver Selection
+### Omnipod驱动选择验证
 
 要确认您已启用 Omnipod 驱动程序，请在主界面打开 **管理** > **胰岛素泵**。您应该看到上图所示的 **Omnipod Eros** 泵界面。如果您还没有配对 RileyLink，**RileyLink 状态** 显示 **未开始**，**Pod状态** 显示 **没有活动的 Pod**。
 
@@ -304,7 +304,7 @@
 
 如果命令失败，会出现 **警告** 对话框，显示“暂停输注失败”及原因。检查 RileyLink 连接，然后再试一次。
 
-#### Resuming Insulin Delivery
+#### 恢复胰岛素输注
 
 此指令用于命令当前暂停中的 Pod 恢复胰岛素输注。命令成功处理后，胰岛素将根据当前时间从活动基础配置文件中恢复使用当前基础率进行正常输注。 Pod将重新接受大剂量、临时基础率和超微大剂量的指令。
 
@@ -371,7 +371,7 @@
 
 (OmnipodEros-view-pod-history)=
 
-### View Pod History
+### 查看 Pod 历史
 
 本部分将向您展示如何查看活动pod的历史记录，并按不同操作类别进行筛选。 Pod历史记录工具可让您查看当前活动pod在其3天(72-80小时)生命周期内执行的操作及结果。
 
@@ -482,7 +482,7 @@
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
-##### Fields
+##### 字段
 
 每个条目显示：
 
@@ -509,7 +509,7 @@
 上面的截图来自较早的 **AAPS** 版本，当时此界面是 **Omnipod (POD)** 标签页。在 **AAPS** 4 中，它是 Omnipod 泵界面，部分字段名称和按钮有所不同。
 ```
 
-### Fields
+### 字段
 
 - **RileyLink 状态：**显示 RileyLink 当前的连接状态。错误以红色显示。
 
@@ -556,15 +556,15 @@
 
 - **当前 Pod 警报：**用于显示活动 Pod 上当前正在运行的警报。通常用于当pod超过72小时有效期且设备原生蜂鸣警报正在运行时。
 
-- **错误：**显示最近遇到的错误（以红色显示）。 Review the [Pod history](#OmnipodEros-view-pod-history), [RileyLink history](#omnipod-eros-rileylink-and-active-pod-history) and log files for past errors and more detailed information.
+- **错误：**显示最近遇到的错误（以红色显示）。检查[Pod历史记录](#OmnipodEros-view-pod-history)、[RileyLink历史记录](#omnipod-eros-rileylink-and-active-pod-history)以及日志文件，以查看过往错误和更详细信息。
 
-### Buttons
+### 按钮
 
 泵界面底部的按钮会根据情况而变化。当前不能使用的按钮显示为灰色，例如在 RileyLink 未连接时。
 
 **Pod 状态按钮**（Pod 处于活动状态时显示）：
 
-- **刷新：**向活动 Pod 发送刷新命令，更新其状态。用它来刷新 Pod 状态，并清除包含（不确定）文字的状态字段。 See the [Troubleshooting section](#OmnipodEros-troubleshooting) below for additional information.
+- **刷新：**向活动 Pod 发送刷新命令，更新其状态。用它来刷新 Pod 状态，并清除包含（不确定）文字的状态字段。请参阅下方[故障排除章节](#OmnipodEros-troubleshooting)获取更多信息。
 
   ![refresh_pod_status](../images/omnipod/ICONS/omnipod_overview_refresh_pod_status.png)
 
@@ -756,7 +756,7 @@ Pod 通讯设备的设置。设备本身通过泵界面上的 **配对 RileyLink
 - ***超微大剂量提示音启用：** 设置是否在超微大剂量给药时播放确认提示音。
 - **启用临时基础率提示音：** 控制设置或取消临时基础率(TBR)时是否发出确认提示音。
 
-### Alerts
+### 警报
 
 当 Pod 到期、关机或根据设定的阈值单位检测到储药器药量不足时，提供AAPS警报和Nightscout通知。
 
@@ -768,7 +768,7 @@ Pod 通讯设备的设置。设备本身通过泵界面上的 **配对 RileyLink
 - **警报的单位数值：**触发 Pod 储药器药量低警报的单位数（5 至 50，默认 20）。
 - **Pod 警报自动静音：**启用后，仍会发出通知，但在警报开始后与 Pod 的下一次通讯时，警报会自动静音。
 
-### Notifications
+### 通知
 
 当不确定临时基础率(TBR)、超微大剂量(SMB)或大剂量给药是否成功时，提供AAPS通知和手机声音警报。
 
@@ -856,13 +856,13 @@ Omnipod Eros Pod中的胰岛素量报告不精确。这是因为无法确切知�
 
 ## 故障排除
 
-### Pod Failures
+### Pod 故障
 
 Pod 偶尔会因各种问题而失效，包括 Pod 本身的硬件问题。最佳做法是不要向Insulet公司报修，因为AAPS并非官方认可的使用方案。故障代码列表可[在此处](https://github.com/openaps/openomni/wiki/Fault-event-codes)查看，以帮助确定原因。
 
 ### 预防 49 号 Pod 故障
 
-该故障与某条指令执行时 Pod 状态不正确，或与胰岛素输注指令执行出错有关。 We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+该故障与某条指令执行时 Pod 状态不正确，或与胰岛素输注指令执行出错有关。我们以前建议将 Nightscout 同步设置为*仅上传*，以防止可能出现的故障。从 **AAPS** 4.0.2 起始终如此，无需进行任何设置（请参阅 [Nightscout](../SettingUpAaps/Nightscout.md)）。
 
 ### 泵无法连接警报
 
@@ -884,7 +884,7 @@ Pod 偶尔会因各种问题而失效，包括 Pod 本身的硬件问题。最�
 4. 安装新版AAPS并确认没有正在使用的Pod会话。
 5. 导入您的设置并激活新Pod。
 
-### Omnipod driver alerts
+### Omnipod驱动警报
 
 请注意，Omnipod 驱动程序会在 **主界面** 上显示多种特有的警报，其中大多数是提示信息，可以关闭；有些则会告诉用户需要采取什么操作来解决触发警报的原因。以下是您可能会遇到的主要警报摘要：
 

@@ -14,12 +14,12 @@
 
 ![Το μενού πάνω αριστερά με την επιλογή Διαμόρφωση](../images/v4/Configuration/configuration_menu.png)
 
-Τα πρόσθετα είναι ομαδοποιημένα σε **κατηγορίες** — για παράδειγμα _Εξομάλυνση_, _Βαθμονόμηση_, _Ανίχνευση ευαισθησίας_, _APS_, _Επικοινωνία_ και _Γενικά_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Τα πρόσθετα είναι ομαδοποιημένα σε **κατηγορίες** — για παράδειγμα _Εξομάλυνση_, _Βαθμονόμηση_, _Ανίχνευση ευαισθησίας_, _APS_, _Επικοινωνία_ και _Γενικά_. Κάθε γραμμή δείχνει το όνομα της κατηγορίας και, κάτω από αυτό, τα **ενεργοποιημένα** πρόσθετα ως μικρά chips (π.χ. _APS → OpenAPS SMB_). Όταν είναι ενεργοποιημένα πάνω από τρία πρόσθετα, ένα chip **+N** δείχνει πόσα ακόμα υπάρχουν.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Πατήστε το **chip ενός πρόσθετου** για να ανοίξετε απευθείας αυτό το πρόσθετο: τη δική του οθόνη, ή τις ρυθμίσεις του αν δεν έχει οθόνη.
+- Πατήστε την **υπόλοιπη γραμμή** για να ανοίξετε την κατηγορία, όπου ενεργοποιείτε ή απενεργοποιείτε πρόσθετα.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Η οθόνη **Διαμόρφωση** ανοίγει χωρίς τον κωδικό ρυθμίσεών σας. Αν οι ρυθμίσεις σας είναι [προστατευμένες](#Preferences-settings-protection), ο κωδικός ζητείται όταν ανοίγετε μια κατηγορία, επειδή εκεί γίνεται η εναλλαγή των πρόσθετων.
 
 ![Η οθόνη Διαμόρφωση με τη λίστα των κατηγοριών πρόσθετων](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![Οι ρυθμίσεις ενός πρόσθετου — το εικονίδιο κινητού δείχνει τις επιλογές που συγχρονίζονται](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Τα στοιχεία **χωρίς** το εικονίδιο ορίζονται **ξεχωριστά σε κάθε συσκευή**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Τα στοιχεία **χωρίς** το εικονίδιο ορίζονται **ξεχωριστά σε κάθε συσκευή**. Το πιο σημαντικό παράδειγμα είναι η ίδια η σύνδεση **NSClientV3 (Επικοινωνία)** — η **Διεύθυνση Nightscout** και το **διακριτικό πρόσβασης** ορίζονται σε κάθε τηλέφωνο ξεχωριστά, άρα **δεν** δείχνουν το εικονίδιο κινητού.
 
 ---
 
@@ -50,7 +50,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 Η οθόνη κάθε πρόσθετου ανοίγει με έναν από τους εξής τρόπους (οι καρτέλες και το κουτάκι με το μάτι του **AAPS** v3 δεν υπάρχουν πια, δείτε [Τι άλλαξε στο AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Διαμόρφωση** → πατήστε το chip του πρόσθετου κάτω από την κατηγορία του, ή ανοίξτε την κατηγορία και πατήστε **Άνοιγμα πρόσθετου**,
 - το φύλλο **Διαχείριση** της κάτω γραμμής πλοήγησης, για τις οθόνες που χρησιμοποιείτε πιο συχνά (Προφίλ, Ρυθμίσεις ινσουλίνης, Αντλία, Αυτοματισμός, Τρόφιμα...),
 - ένα κουμπί [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) που προσθέτετε μόνοι σας,
 - τη **γραμμή αναζήτησης** στην κύρια οθόνη.

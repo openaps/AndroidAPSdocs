@@ -4,37 +4,37 @@ Freestyle Libre 3 (FSL3) necesită o configurare specială pentru a putea primi 
 
 ![FL3](../images/libre3/libre3_juggluco_xdrip_data_flow.jpeg)
 
-Metodele de mai jos pentru a realiza acest lucru sunt prin intermediul aplicației separate Juggluco. It uses Juggluco to receive raw, 1-minute interval data from the sensor which is then passed to xDrip or AAPS. Senzorii noi pot fi porniți fie cu aplicația Libre 3, fie direct în Juggluco. Ghidul de mai jos indică procesul de pornire al unui senzor cu aplicația Juggluco. Dacă senzorul a fost pornit cu un cont Libreview conectat, este de asemenea posibilă comutarea între Juggluco și aplicația Libre 3 ca destinatar.
+Metodele de mai jos pentru a realiza acest lucru sunt prin intermediul aplicației separate Juggluco. Folosește Juggluco pentru a primi de la senzor date brute, la interval de 1 minut, care sunt apoi trimise către xDrip sau AAPS. Senzorii noi pot fi porniți fie cu aplicația Libre 3, fie direct în Juggluco. Ghidul de mai jos indică procesul de pornire al unui senzor cu aplicația Juggluco. Dacă senzorul a fost pornit cu un cont Libreview conectat, este de asemenea posibilă comutarea între Juggluco și aplicația Libre 3 ca destinatar.
 
 Juggluco poate, de asemenea, să transmită date către LibreView pentru partajarea cu furnizorii de servicii medicale atunci când senzorul este pornit cu aplicația Libre 3.
 
-Within xDrip the sensor can be calibrated in the range of -40 mg/dL to +20 mg/dL (-2.2 mmol/L to +1.1 mmol/L) to compensate for differences between a manual meter reading and the sensor readings.
+În xDrip, senzorul poate fi calibrat în intervalul de la -40 mg/dL la +20 mg/dL (-2,2 mmol/L la +1,1 mmol/L), pentru a compensa diferențele dintre o măsurare manuală cu glucometrul și citirile senzorului.
 
 ## Metoda 1: utilizați citiri din minut în minut în mod direct
-**AAPS** is tailored for 5-minute readings. Prin urmare, procesarea valorilor din minut în minut are limitări ocazionale.
+**AAPS** este conceput pentru citiri la 5 minute. Prin urmare, procesarea valorilor din minut în minut are limitări ocazionale.
 
 Vedeți [aici](#juggluco-to-aaps).
 
 
 ## Metoda 2: convertiți citirile de la minut la minut în valori de 5 minute prin xDrip
-This method uses Juggluco to receive raw, 1-minute interval data from the sensor which is then passed to xDrip to be smoothed into 5-minute interval data to be passed to AAPS.
+Această metodă folosește Juggluco pentru a primi de la senzor date brute, la interval de 1 minut, care sunt apoi trimise către xDrip, unde sunt netezite în date la interval de 5 minute, trimise apoi către AAPS.
 
 ### Pasul 1: Configurare Juggluco
 Descărcați și instalați aplicația Juggluco de [aici](https://www.juggluco.nl/Juggluco/download.html). Urmați instrucțiunile de [aici](https://www.juggluco.nl/Juggluco/libre3/)
 
-Make sure you send the glucose values to xDrip: In Juggluco's settings you can configure Juggluco to send its glucose value to other apps. Juggluco poate trimite trei tipuri de astfel de difuzări: **difuzarea aplicației modificate Libre** a fost la origine utilizată de aplicația modificată Librelink și poate fi folosită pentru a trimite valori ale glicemiei către xDrip.
+Asigurați-vă că trimiteți valorile glicemiei către xDrip: în setările Juggluco puteți configura Juggluco să trimită valoarea glicemiei către alte aplicații. Juggluco poate trimite trei tipuri de astfel de difuzări: **difuzarea aplicației modificate Libre** a fost la origine utilizată de aplicația modificată Librelink și poate fi folosită pentru a trimite valori ale glicemiei către xDrip.
 
 ### Pasul 2: Configurare xDrip
 
 Valorile glicemiei sunt primite de aplicația xDrip de pe telefon.
 
-- If not already set up then download [xDrip](https://github.com/NightscoutFoundation/xDrip) and follow the instructions on [xDrip settings page](../CompatibleCgms/xDrip.md).
-- In xDrip select "Libre2 (patched app)" as data source.
+- Dacă nu l-ați configurat deja, descărcați [xDrip](https://github.com/NightscoutFoundation/xDrip) și urmați instrucțiunile din [pagina de setări xDrip](../CompatibleCgms/xDrip.md).
+- În xDrip selectați „Libre2 (patched app)” ca sursă de date.
 - Dacă este necesar, introduceți "BgReading:d,xdrip libre_receiver:v" în Less Common Settings → Extra Logging Settings → Extra tags for logging. Aceasta va înregistra mesaje de eroare suplimentare pentru depanare.
 
-![xDrip LibreLink logging](../images/Libre2_Tags.png)
+![Jurnalizarea xDrip LibreLink](../images/Libre2_Tags.png)
 
-- Technically, the current blood sugar value is transmitted to xDrip every minute. Un filtru de medie ponderată calculează o valoare netezită pe baza ultimelor 25 de minute, în mod implicit. Puteți schimba perioada din meniul NFC Scan features.
+- Din punct de vedere tehnic, valoarea curentă a glicemiei este transmisă către xDrip în fiecare minut. Un filtru de medie ponderată calculează o valoare netezită pe baza ultimelor 25 de minute, în mod implicit. Puteți schimba perioada din meniul NFC Scan features.
 
   → Meniu hamburger → Settings → NFC Scan features → Smooth libre 3 data when using xxx method
 
@@ -44,18 +44,18 @@ Valorile glicemiei sunt primite de aplicația xDrip de pe telefon.
 
 ### Pasul 3: Porniți senzorul în xDrip
 
-In xDrip start the sensor with "Start Sensor" and "not today". Nu este necesar să țineți telefonul mobil pe senzor. De fapt, "Start Senzor" nu va porni fizic niciun senzor Libre 3 sau nu va interacționa cu aceștia în vreun caz. This is simply to indicate xDrip that a new sensor is delivering blood sugar levels. Dacă este posibil, introduceți două valori măsurate din sânge pentru calibrarea inițială. Acum valorile glicemiei ar trebui să fie afișate în xDrip la fiecare 5 minute. Valorile pierdute, spre exemplu pentru că ați fost prea departe de telefon, nu vor fi recuperate înapoi.
+În xDrip porniți senzorul cu „Start Sensor” și „not today”. Nu este necesar să țineți telefonul mobil pe senzor. De fapt, "Start Senzor" nu va porni fizic niciun senzor Libre 3 sau nu va interacționa cu aceștia în vreun caz. Aceasta doar anunță xDrip că un senzor nou furnizează valori ale glicemiei. Dacă este posibil, introduceți două valori măsurate din sânge pentru calibrarea inițială. Acum valorile glicemiei ar trebui să fie afișate în xDrip la fiecare 5 minute. Valorile pierdute, spre exemplu pentru că ați fost prea departe de telefon, nu vor fi recuperate înapoi.
 
 Așteptați cel puțin 15-20 minute dacă nu există încă date.
 
-After a sensor change xDrip will automatically detect the new sensor and will delete all calibration data. Puteți verifica glicemia după activare și puteți face o nouă calibrare inițială.
+După o schimbare de senzor, xDrip va detecta automat noul senzor și va șterge toate datele de calibrare. Puteți verifica glicemia după activare și puteți face o nouă calibrare inițială.
 
-### Step 4: Configure AAPS
+### Pasul 4: Configurați AAPS
 
 - Vedeți [aici](#juggluco-to-xdrip) și reveniți.
 
-- If **AAPS** does not receive BG values when phone is in airplane mode, use "Identify receiver"
-- Turn off Smoothing (done in xDrip already)
+- Dacă **AAPS** nu primește valori ale glicemiei când telefonul este în modul avion, folosiți „Identify receiver”
+- Dezactivați netezirea (se face deja în xDrip)
 
 ## Schimbări ulterioare ale senzorilor
 

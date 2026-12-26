@@ -25,9 +25,9 @@
 
 - Ανοίξτε **[Διαμόρφωση](../SettingUpAaps/ConfigBuilder.md) → Επικοινωνία → NSClientV3**.
 - Εισάγετε τη **Διεύθυνση Nightscout** και ένα **διακριτικό πρόσβασης (access token)** (το NSClientV3 χρησιμοποιεί access token, *όχι* το παλιό API secret — δείτε [δημιουργία token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Ο ιστότοπος Nightscout σας πρέπει να υποστηρίζει το **API v3** (Nightscout 15 ή νεότερο). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
-- Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Ο ιστότοπος Nightscout σας πρέπει να υποστηρίζει το **API v3** (Nightscout 15 ή νεότερο). Από το **AAPS** 4.0.2 πρέπει να είναι Nightscout **15.0.9** ή νεότερο, δείτε [Τα τρόφιμα μοιράζονται μέσω του Nightscout](#v4changes-food-sync).
+- Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. Από το **AAPS** 4.0.2 δεν υπάρχει ρύθμιση για αυτά, δείτε [Το κύριο τηλέφωνο μόνο ανεβάζει στο Nightscout](#v4changes-nightscout-upload-only).
+- Τα δεδομένα που έγραψε το **NSClient (v1)** στο Nightscout δεν τα παίρνει ο **Πλήρης συγχρονισμός**, δείτε [Το κύριο τηλέφωνο μόνο ανεβάζει στο Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 Αυτό αλλάζει μόνο τον τρόπο που η εφαρμογή επικοινωνεί με το Nightscout. Τα δεδομένα σας στο Nightscout δεν αλλάζουν.
@@ -111,7 +111,7 @@
 
 Όταν κάνετε την αναβάθμιση, το **AAPS** κρατά την ινσουλίνη και τη DIA που είχαν ήδη αποθηκεύσει οι αλλαγές προφίλ σας στη v3. Αν βρει παλαιότερα αρχεία όπου η ινσουλίνη είναι γνωστή αλλά η DIA όχι, χρησιμοποιεί μια προεπιλεγμένη DIA για αυτά και δείχνει ένα μήνυμα μία φορά, για παράδειγμα *Τα παλαιότερα αρχεία δεν είχαν διάρκεια δράσης ινσουλίνης, επομένως χρησιμοποιήθηκαν 9,0 ώρες για το Lyumjev. Ελέγξτε τις ρυθμίσεις ινσουλίνης σας — τα αρχεία που έχουν ήδη μετεγκατασταθεί δεν ενημερώνονται αργότερα.* Ελέγξτε τις ρυθμίσεις ινσουλίνης σας όταν το δείτε.
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+Όταν [εισάγετε ρυθμίσεις](#ExportImportSettings-import-from-aaps-3) που εξάχθηκαν από το **AAPS** 3.x, η ινσουλίνη εκείνου του αντιγράφου ασφαλείας δεν εισάγεται. Μετά την εισαγωγή, ελέγξτε την ινσουλίνη με την ένδειξη **ΕΝΕΡΓΟ** στο **Διαχείριση → Ρυθμίσεις ινσουλίνης**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,59 +128,59 @@ When you [import settings](#ExportImportSettings-import-from-aaps-3) exported fr
 Στο **AAPS** v4, ο πελάτης (client) και το κύριο τηλέφωνο κάνουν **σύζευξη** μία φορά, και κάθε εντολή είναι υπογεγραμμένη. Το κύριο τηλέφωνο ελέγχει και επιβεβαιώνει κάθε εντολή, και ένας πελάτης μπορεί τώρα να χορηγήσει και bolus.
 
 - Κάθε πελάτης έχει έναν **[ρόλο](#client-master-control-roles)** που περιορίζει τι μπορεί να κάνει.
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Οι θεραπείες και οι αλλαγές που πληκτρολογούνται απευθείας στο Nightscout (ιστότοπος, άλλες εφαρμογές) δεν εφαρμόζονται πια, δείτε [Το κύριο τηλέφωνο μόνο ανεβάζει στο Nightscout](#v4changes-nightscout-upload-only).
 - Κάθε πελάτης παίρνει ένα **[δικό του διακριτικό Nightscout](#client-master-control-own-token)**, μόνο με τα δικαιώματα που χρειάζεται.
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). Με ένα admin token στο κύριο τηλέφωνο, το κύριο τηλέφωνο δείχνει έναν κωδικό QR που ρυθμίζει τον πελάτη και κάνει τη σύζευξη με μία σάρωση. Αν καταχωρίζατε θεραπείες στον ιστότοπο Nightscout, καταχωρίστε τις τώρα σε έναν πελάτη με σύζευξη.
+Στο κύριο τηλέφωνο, ενεργοποιήστε το **Να επιτρέπεται ο έλεγχος από πελάτες** (είναι ανενεργό από προεπιλογή). Κάντε σύζευξη κάθε **AAPSClient** με το κύριο τηλέφωνο: δείτε [Έλεγχος κύριας συσκευής ↔ πελάτη](#client-master-control). Με ένα admin token στο κύριο τηλέφωνο, το κύριο τηλέφωνο δείχνει έναν κωδικό QR που ρυθμίζει τον πελάτη και κάνει τη σύζευξη με μία σάρωση. Αν καταχωρίζατε θεραπείες στον ιστότοπο Nightscout, καταχωρίστε τις τώρα σε έναν πελάτη με σύζευξη.
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## Το κύριο τηλέφωνο μόνο ανεβάζει στο Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+Μέχρι το **AAPS** 4.0.1 μπορούσατε να επιλέξετε στις ρυθμίσεις του NSClient τι ανεβάζει το **AAPS** στο Nightscout και τι παίρνει από αυτό. Όσο ο έλεγχος από πελάτες ήταν ενεργός, το κύριο τηλέφωνο ήταν σε *ενισχυμένη λειτουργία* και δεν έπαιρνε αλλαγές από το Nightscout.
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+Από το **AAPS** 4.0.2 αυτός είναι ο μόνος τρόπος με τον οποίο λειτουργεί το κύριο τηλέφωνο:
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- Το κύριο τηλέφωνο **ανεβάζει** όλα τα δεδομένα του στο Nightscout, μαζί και το BG. Οι ρυθμίσεις «**Αποστολή δεδομένων στο NS**», «**Αποστολή δεδομένων γλυκόζης στο NS**» (στην πηγή BG), όλες οι ρυθμίσεις «**Λήψη ... από το NS**» και η «**Χρήση websockets**» αφαιρέθηκαν.
+- Παίρνει από το Nightscout μόνο το BG (όταν η πηγή BG του είναι το **NSClient BG**), τη λίστα τροφίμων και τα δεδομένα ενός **Πλήρους συγχρονισμού**. Οι θεραπείες, οι προσωρινοί στόχοι, οι αλλαγές προφίλ, οι αλλαγές του τρόπου λειτουργίας και οι διαγραφές που γίνονται στον ιστότοπο του Nightscout ή σε άλλες εφαρμογές δεν εφαρμόζονται.
+- Το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι **ανενεργό** από προεπιλογή, και στην Απλή λειτουργία. Βρίσκεται στο **Διαχείριση → Εξουσιοδοτημένοι πελάτες** και στις ρυθμίσεις του NSClient, στο **Απομακρυσμένος έλεγχος**. Ένα κύριο τηλέφωνο που έχει ήδη συζευγμένους πελάτες το κρατά ενεργό.
+- Το κύριο τηλέφωνο κρατά ένα websocket ανοιχτό μόνο όσο το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ενεργό ή το Nightscout είναι η πηγή BG του. Αλλιώς ελέγχει το Nightscout κάθε 5 λεπτά, και οι συναγερμοί και οι ανακοινώσεις του Nightscout δεν εμφανίζονται.
+- Ο **Πλήρης συγχρονισμός** παίρνει μόνο τα δεδομένα που έγραψε στο Nightscout μια κύρια συσκευή **AAPS**. Τα δεδομένα από άλλες εφαρμογές, και τα δεδομένα που γράφτηκαν μέσω του παλιού Nightscout API v1 (για παράδειγμα από το **NSClient (v1)** ή από τον επεξεργαστή προφίλ του Nightscout), δεν τα παίρνει. Για να πάρετε τα πάντα μία φορά, βάλτε ένα κενό αρχείο με όνομα `full_sync_all` στο `AAPS/extra` πριν ξεκινήσετε τον **Πλήρη συγχρονισμό**. Δείτε [Τι παίρνει η κύρια συσκευή από το Nightscout](#client-master-control-hardened-mode).
+- Το **AAPSClient** παίρνει τα πάντα από το Nightscout, όπως πριν.
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+Μετά την ενημέρωση, το **AAPS** και το **AAPSClient** δείχνουν μία φορά μια ειδοποίηση που εξηγεί την αλλαγή. Μια νέα εγκατάσταση δεν τη δείχνει.
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+Αν καταχωρίζατε θεραπείες, προσωρινούς στόχους ή αλλαγές προφίλ στον ιστότοπο του Nightscout ή σε άλλες εφαρμογές, χρησιμοποιήστε αντί γι' αυτό ένα συζευγμένο **AAPSClient**: ενεργοποιήστε το **Να επιτρέπεται ο έλεγχος από πελάτες** στο κύριο τηλέφωνο και κάντε σύζευξη του πελάτη, δείτε [Έλεγχος κύριας συσκευής ↔ πελάτη](#client-master-control).
 ```
 
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Τα τρόφιμα μοιράζονται μέσω του Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Μέχρι το **AAPS** 4.0.1, η λίστα τροφίμων ερχόταν από το Nightscout μόνο με **Πλήρη συγχρονισμό**, και μια αλλαγή τροφίμου που γινόταν στο **AAPS** δεν πήγαινε στο Nightscout.
 
-From **AAPS** 4.0.2:
+Από το **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Ένα τρόφιμο που προστίθεται ή αλλάζει στο Nightscout έρχεται στο **AAPS** χωρίς **Πλήρη συγχρονισμό**.
+- Το κύριο τηλέφωνο ανεβάζει τις δικές του αλλαγές τροφίμων στο Nightscout. Είναι το μόνο τηλέφωνο που γράφει τρόφιμα στο Nightscout.
+- Ένα συζευγμένο **AAPSClient** με τον ρόλο **Φροντιστής** ή υψηλότερο αλλάζει τα τρόφιμα μέσω του κύριου τηλεφώνου, όπως αλλάζει και τις άλλες εγγραφές. Όταν ο πελάτης δεν έχει σύζευξη, δεν μπορεί να φτάσει το κύριο τηλέφωνο ή έχει χαμηλότερο ρόλο, η λίστα τροφίμων του είναι μόνο για ανάγνωση.
+- Ένα τρόφιμο που διαγράφεται στο Nightscout (και όχι στο **AAPS**) μπορεί να μείνει στο κύριο τηλέφωνο. Να αφαιρείτε τα τρόφιμα στο **AAPS**.
+- Το **AAPS** χρειάζεται Nightscout **15.0.9** ή νεότερο. Με παλαιότερο Nightscout, μια αλλαγή από το **AAPS** μπορεί να αποτύχει για ένα τρόφιμο που δημιουργήθηκε στον επεξεργαστή τροφίμων του Nightscout, και ο επεξεργαστής τροφίμων δείχνει ακόμα τρόφιμα που αφαίρεσε το **AAPS**. Το **AAPS** εμφανίζει τότε την ειδοποίηση *«Το Nightscout … δεν υποστηρίζεται»*. Ο συγχρονισμός συνεχίζεται.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Ενημερώστε τον ιστότοπο Nightscout σας στην έκδοση 15.0.9 ή νεότερη πριν ενημερώσετε το **AAPS**, δείτε [ενημέρωση του ιστότοπού σας](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

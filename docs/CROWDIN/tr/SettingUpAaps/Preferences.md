@@ -18,7 +18,7 @@
 ```
 
 (Preferences-general)=
-## General
+## Genel
 
 ![Ayarlar > Genel](../images/preferences/settings_general.png)
 
@@ -26,7 +26,7 @@
 
 - Birimleri tercihinize göre mmol/L veya mg/dL olarak ayarlayın.
 
-**Language**
+**Dil**
 
 - **AAPS** varsayılan olarak telefonun dilini kullanır (önerilir).
 
@@ -46,9 +46,9 @@
 - Farklı insülin konsantrasyonları (U50, U200, ...) için desteği etkinleştirir. Bunu yalnızca gerçekten U100 dışında bir konsantrasyon kullanıyorsanız etkinleştirin ve uyarıları dikkatle okuyun.
 - Ayar, [basit modda](#preferences-simple-mode) gizlidir.
 
-**Keep screen on**
+**Ekranı açık tut**
 
-- Android'in ekranı her zaman açık tutmasını sağlar. This is useful for presentations etc. But it consumes a lot of battery power. Therefore, it is recommended to connect the smartphone to a charger cable.
+- Android'in ekranı her zaman açık tutmasını sağlar. Bu, sunumlar vb. için kullanışlıdır. Ama çok fazla pil tüketir. Bu nedenle, telefonunuzu şarj kablosuna bağlamanız önerilir.
 
 **Kurulum adı**
 
@@ -67,9 +67,9 @@
 ![Ayarlar > Görünüm](../images/preferences/settings_appearance.png)
 
 (Preferences-range-for-visualization)=
-### Range for visualization
+### Görselleştirme Aralığı
 
-**AAPS** ana ekranında ve akıllı saatte KŞ grafiğinin üst ve alt sınırlarını seçin. It is only the visualization, not the target range for your BG. Örnek: 70 - 180 mg/dL veya 3,9 - 10 mmol/L
+**AAPS** ana ekranında ve akıllı saatte KŞ grafiğinin üst ve alt sınırlarını seçin. Bu yalnızca görselleştirme içindir. KŞ'nizin hedef aralığı değildir. Örnek: 70 - 180 mg/dL veya 3,9 - 10 mmol/L
 
 (Preferences-show-notes-field-in-treatments-dialogs)=
 ### Diyaloglarda notları göster
@@ -92,13 +92,13 @@ Hangi korumayı seçerseniz seçin (özel parola, PIN veya biyometrik), istem ek
 Hiç girmediğiniz bir özel parola veya PIN, koruma olmadığı anlamına gelir: **AAPS** bunu sormaz.
 
 (Preferences-master-password)=
-### Master password
+### Ana parola
 
 2.7 sürümünden beri ayarlar şifrelendiği için [ayarları dışa aktarabilmek](../Maintenance/ExportImportSettings.md) için zorunludur.
 
 Ana parolanızı unuttuysanız [Ana parola nasıl sıfırlanır?](#FAQ-reset-master-password) bölümüne bakın.
 
-**Biometric protection may not work on OnePlus phones. Bu, bazı OnePlus telefonlarında bilinen bir sorundur.**
+**Biyometrik koruma, OnePlus telefonlarda çalışmayabilir. Bu, bazı OnePlus telefonlarında bilinen bir sorundur.**
 
 ![Ana parola tanımlama](../images/preferences/master_password_dialog.png)
 
@@ -119,7 +119,7 @@ Uygulama korunuyorsa, **AAPS**'i açmak için ve [koruma zaman aşımından](#Pr
 
 İstemi iptal ederseniz veya kimlik doğrulama başarısız olursa **AAPS** *Yetkilendirme başarısız oldu* mesajını gösterir ve ekranını kapatır. Daha önce başarıyla açıldıysa arka planda çalışmaya devam eder.
 
-### Bolus protection
+### Bolus koruması
 
 - **AAPS**'i küçük bir çocuk kullanıyorsa ve siz [SMS ile bolus](../RemoteFeatures/SMSCommands.md) veriyorsanız, bolus koruması faydalı olabilir.
 
@@ -150,14 +150,14 @@ Uygulama korunuyorsa, **AAPS**'i açmak için ve [koruma zaman aşımından](#Pr
 ### Maksimum bolus
 
 - **AAPS**'in bir seferde verebileceği en fazla bolus insülin miktarını insülin ünitesi olarak belirler.
-- This setting exists as a safety limit to prevent the delivery of a massive bolus due to accidental input or user error.
+- Bu ayar, yanlış giriş veya kullanıcı hatası nedeniyle büyük miktarda bolus verilmesini önlemek için bir güvenlik sınırıdır.
 - Bunu, bir öğün veya düzeltme dozu için ihtiyaç duyabileceğiniz maksimum bolus insülin dozuna karşılık gelen makul bir miktara ayarlamanız önerilir.
 - Bu kısıtlama, bolus hesaplayıcısına da uygulanır.
 
 ### İzin verilen maksimum karb miktarı
 
 - **AAPS** bolus hesaplayıcısının doz hesaplayabileceği en fazla karbonhidrat miktarını gram olarak belirler.
-- This setting exists as a safety limit to prevent the delivery of a massive bolus due to accidental input or user error.
+- Bu ayar, yanlış giriş veya kullanıcı hatası nedeniyle büyük miktarda bolus verilmesini önlemek için bir güvenlik sınırıdır.
 - Bunu, bir yemek için ihtiyaç duyabileceğiniz maksimum karbonhidrat miktarına kabaca karşılık gelen makul bir miktara ayarlamanız önerilir.
 
 ## KŞ Kaynağı
@@ -197,7 +197,7 @@ Hızlı Asistan düğmesine dokunursanız **AAPS**, mevcut oranlarınıza göre 
 
 [Geçici hedefler (GH)](../DailyLifeWithAaps/TempTargets.md), kan şekeri hedefinizi belirli bir süre için değiştirmenizi sağlar. Varsayılan bir GH ayarladığınızda, hedefinizi aktivite, yakında yemek vb. için kolayca değiştirebilirsiniz.
 
-**Geçici Hedef** ekranını açmak için ana ekrandaki **hedef aralığına** dokunun. Ön ayar kartları (Yakında Yenecek, Aktivite, Hipo) arasında kaydırın ve her ön ayarın hedefini ve süresini **Ön Ayarlar** altında değiştirin. Preset values are:
+**Geçici Hedef** ekranını açmak için ana ekrandaki **hedef aralığına** dokunun. Ön ayar kartları (Yakında Yenecek, Aktivite, Hipo) arasında kaydırın ve her ön ayarın hedefini ve süresini **Ön Ayarlar** altında değiştirin. Ön ayar değerleri şunlardır:
 
 * Yakında Yenecek: hedef 90 mg/dL / 5,0 mmol/L, süre 45 dk
 * Aktivite: hedef 140 mg/dL / 7,8 mmol/L, süre 90 dk
@@ -259,7 +259,7 @@ Varsayılan değer %100'dür: düzeltme yok. Burada farklı bir değer ayarlasan
 Etkinleştirildiğinde, hiperglisemideyken bolus sihirbazını kullanırsanız bir uyarı alırsınız. Bu uyarı, ön bolus yapıp **KŞ** değeriniz hedef aralığa döndüğünde yemek yemek isteyip istemediğinizi sorar.
 
 (Preferences-advanced-settings-overview)=
-### Superbolus
+### Süperbolus
 
 **AAPS** 3.x'teki Süperbolus seçeneği **AAPS** 4'te bir ayar olarak bulunmaz.
 
@@ -333,14 +333,14 @@ Ana ekrandaki AKRB grafiği, min_5m_carbimpact kullanıldığında AKRB eğrisin
 
 Herhangi bir öğünün emilmiş sayıldığı süre; kalan karbonhidratlar silinir. Sık sık yüksek yağlı veya proteinli yemekler yiyorsanız, yemek emilim sürenizi artırmanız gerekecektir.
 
-### Advanced settings - autosens ratio
+### Gelişmiş ayarlar - otoduyarlılık oranı
 
 ![Emilim gelişmiş ayarları](../images/preferences/settings_absorption_advanced.png)
 
 - Minimum ve maksimum [Otoduyarlılık](#Open-APS-features-autosens) oranını belirleyin.
 - Normalde standart değerler (maks. 1,2 ve min. 0,7) değiştirilmemelidir.
 
-## Pump
+## Pompa
 
 ![Ayarlar > Pompa](../images/preferences/settings_pump.png)
 
@@ -375,15 +375,15 @@ NSClientV3 kullanırken tüm yükleyiciler Nightscout API v3'ü kullanmalıdır.
 
 - *Nightscout URL*'nizi ayarlayın (örneğin <https://yoursitename.yourplatform.dom>).
 - **URL'nin sonunda /api/v1/ OLMADAN olduğundan emin olun.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). **AAPSClient**'ta bunun yerine ana telefonun QR kodunu tarayabilirsiniz. Bu, istemcinin kendi belirtecini ayarlar. PIN ile eşleştirilen bir istemci, eşleştirmeden sonra kendi belirtecini ana telefondan alır. Bkz. [İstemcinin kendi Nightscout belirteci](#client-master-control-own-token).
+- Nightscout'ta bir *[Yönetici belirteci (Admin token)](https://nightscout.github.io/nightscout/security/#create-a-token)* oluşturun (V3 API'yi kullanmak için [Nightscout 15](https://nightscout.github.io/update/update/) gerekir, **AAPS** 4.0.2 için ise Nightscout 15.0.9 veya daha yenisi gerekir) ve bunu **Nightscout erişim belirteci** alanına girin (API Secret'ınızı değil!). **AAPSClient**'ta bunun yerine ana telefonun QR kodunu tarayabilirsiniz. Bu, istemcinin kendi belirtecini ayarlar. PIN ile eşleştirilen bir istemci, eşleştirmeden sonra kendi belirtecini ana telefondan alır. Bkz. [İstemcinin kendi Nightscout belirteci](#client-master-control-own-token).
 - 1. Görevde takılıp kalırsanız, burada yazım hatası olup olmadığını iki kez kontrol edin.
 
 (Preferences-nsclient-synchronization)=
 ### Senkronizasyon
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+**AAPS** 4.0.2'den itibaren senkronizasyon ayarı yoktur. **AAPS** tüm verilerini Nightscout'a yükler ve ondan yalnızca KŞ'yi (KŞ kaynağınız Nightscout olduğunda), yiyecek listesini ve bir **Tam senkronizasyon**'un verilerini alır. Bkz. [Ana birimin Nightscout'tan aldıkları](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Bir websocket, Nightscout bağlantısını açık tutar, böylece veriler ve komutlar hemen ulaşır. **AAPSClient** her zaman bir websocket kullanır. Ana telefon yalnızca **İstemci kontrolüne izin ver** açıkken veya KŞ kaynağı Nightscout iken websocket kullanır; aksi halde Nightscout'u 5 dakikada bir kontrol eder.
 
 ### Alarm seçenekleri
 
@@ -392,18 +392,18 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - Alarm seçenekleri, uygulama üzerinden hangi Nightscout alarmlarının kullanılacağını seçmenizi sağlar. Bir Nightscout alarmı tetiklendiğinde **AAPS** alarm verir.
 - Alarmların çalması için [Nightscout değişkenlerinizde](https://nightscout.github.io/nightscout/setup_variables/#alarms) Acil Yüksek, Yüksek, Düşük ve Acil Düşük alarm değerlerini ayarlamanız gerekir.
 - Yalnızca Nightscout bağlantınız varken çalışırlar ve ebeveynler/bakım verenler için tasarlanmıştır.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- Ana telefonda yalnızca **İstemci kontrolüne izin ver** açıkken veya KŞ kaynağı Nightscout iken çalışırlar, çünkü telefon yalnızca o zaman bir websocket'i açık tutar.
 - **CGM** kaynağı telefonunuzdaysa (örneğin xDrip veya BYODA), Nightscout alarmları yerine o uygulamanın alarmlarını kullanın.
 - NS duyuruları, Nightscout [duyurularını](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS** bildirimlerinde gösterir.
 - Belirli bir süre Nightscout'tan veri gelmediğinde çalan eski veri ve acil eski veri alarmlarının eşiğini değiştirebilirsiniz.
 
 ### Uzaktan kontrol
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**İstemci kontrolüne izin ver**, eşleştirilmiş **AAPSClient** telefonlarının bu telefona komut göndermesine izin verir. Basit modda da varsayılan olarak kapalıdır. Aynı anahtar, eşleştirilmiş istemcilerin yönetildiği **Yönet → Yetkili istemciler** ekranının en üstündedir. Açıkken telefon Nightscout'a bir websocket'i açık tutar; bu biraz daha fazla pil kullanır. Anahtar **AAPSClient**'ta gösterilmez. Ayrıntılar için [İstemci / Ana birim kontrolü](../RemoteFeatures/ClientMasterControl.md) sayfasına bakın.
 
-### Connection settings
+### Bağlantı Ayarları
 
-![NSClient connection settings](../images/preferences/settings_nsclient_connection.png)
+![NSClient bağlantı ayarları](../images/preferences/settings_nsclient_connection.png)
 
 - Bağlantı ayarları, Nightscout bağlantısının ne zaman etkin olacağını belirler.
 - Nightscout yüklemesini yalnızca Wi-Fi ile veya hatta belirli Wi-Fi SSID'leri ile sınırlayın.
@@ -459,7 +459,7 @@ Bu bölüm, **OtoAyar** eklentisi [Konfigürasyon > Genel](#Config-Builder-autot
 
 ![Ayarlar > Otomasyon](../images/preferences/settings_automation.png)
 
-Select which location service shall be used:
+Hangi konum hizmetinin kullanılacağını seçin:
 
 - Pasif konumu kullan: **AAPS** konumu yalnızca başka uygulamalar istediğinde alır
 - Ağ konumunu kullan: Wi-Fi'nizin konumu
@@ -496,7 +496,7 @@ Bir alarm çaldığında alarm ekranı **5 dakika sessize al**, **Alarmı sessiz
 
 **Gönderilecek günlük kaydı sayısı**: günlükleri gönderdiğinizde en son günlük dosyalarından kaç tanesinin ekleneceği.
 
-**Data Choices**
+**Veri seçenekleri**
 
 ![Veri seçenekleri](../images/preferences/settings_data_choices.png)
 
@@ -508,7 +508,7 @@ Geliştiricilere çökme raporları göndererek **AAPS**'in daha da geliştirilm
 
 Bu seçeneği etkinleştirdikten sonra mutlaka manuel bir ayar dışa aktarımı yapın. Bu sırada parolanız istenir ve **AAPS** onu saklayabilir.
 
-### Log files
+### Günlük dosyaları
 
 AAPS, sorun giderme için günlükleri kaydeder.
 

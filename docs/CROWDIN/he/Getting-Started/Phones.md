@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# טלפונים תואמים
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@
 
 ## רשימת טלפונים שנבדקו
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). תרמו באמצעות מילוי [טופס Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) והוספת התצורה שלכם!
+אנו מתחזקים רשימה של [תצורות חומרה שנבדקו](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), שניתן [לעיין בה באמצעות ממשק ידידותי](https://aaps-tested-hardware.ezebetes.com/). תרמו באמצעות מילוי [טופס Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) והוספת התצורה שלכם!
 
 רשימה זו מספקת משוב ממשתמשים על שימוש בטלפון עם **AAPS** ועם משאבה ו-CGM מסוימים. היא יכולה לעזור לכם לבדוק אם משתמשים אחרים השתמשו בהצלחה בטלפון / במשאבה / ב-CGM שלכם.
 

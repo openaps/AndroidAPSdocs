@@ -14,12 +14,12 @@ Napauta **AAPS** v4:ssä päänäkymän **vasemmassa yläkulmassa** olevaa **val
 
 ![Vasemman yläkulman valikko ja sen Kokoonpano-kohta](../images/v4/Configuration/configuration_menu.png)
 
-Lisäosat on ryhmitelty **luokkiin** — esimerkiksi _Tasoitus_, _Kalibrointi_, _Herkkyyden tunnistus_, _APS_, _Viestintä_ ja _Yleiset_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Lisäosat on ryhmitelty **luokkiin** — esimerkiksi _Tasoitus_, _Kalibrointi_, _Herkkyyden tunnistus_, _APS_, _Viestintä_ ja _Yleiset_. Jokaisella rivillä näkyy luokan nimi ja sen alla **käytössä olevat** lisäosat pieninä painikkeina (esim. _APS → OpenAPS SMB_). Kun lisäosia on käytössä yli kolme, **+N**-painike näyttää, montako niitä on lisää.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Napauta **lisäosan painiketta**, niin kyseinen lisäosa avautuu suoraan: sen oma näkymä tai sen asetukset, jos sillä ei ole näkymää.
+- Napauta **muualla rivillä**, niin luokka avautuu. Siellä otat lisäosia käyttöön tai poistat niitä käytöstä.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+**Kokoonpano**-näkymä avautuu ilman asetusten salasanaa. Jos asetuksesi on [suojattu](#Preferences-settings-protection), salasana kysytään, kun avaat luokan, koska lisäosat vaihdetaan siellä.
 
 ![Kokoonpano-näkymä, jossa näkyvät lisäosien luokat](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Sama kuvake näkyy myös **asetusten sisällä**, yksittäisten synkronoitujen a
 
 ![Lisäosan asetukset — puhelinkuvake merkitsee synkronoidut asetukset](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Kohteet, joissa **ei** ole kuvaketta, määritetään **laitekohtaisesti**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Kohteet, joissa **ei** ole kuvaketta, määritetään **laitekohtaisesti**. Tärkein esimerkki on itse **NSClientV3 (Viestintä)** -yhteys — **Nightscout URL** ja **käyttötunniste** (access token) asetetaan jokaisessa puhelimessa erikseen, joten niissä **ei** näy puhelinkuvaketta.
 
 ---
 
@@ -50,7 +50,7 @@ Kohteet, joissa **ei** ole kuvaketta, määritetään **laitekohtaisesti**. The 
 
 Kunkin lisäosan näkymän voi avata jollakin seuraavista tavoista (**AAPS** v3:n välilehdet ja silmä-valintaruutu on poistettu, katso [Mitä AAPS v4:ssä muuttui](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Kokoonpano** → napauta lisäosan painiketta sen luokan alla tai avaa luokka ja napauta **Avaa lisäosa**,
 - alanavigoinnin **Hallinta**-paneeli useimmin käyttämillesi näkymille (Profiili, Insuliiniasetukset, Pumppu, Automaatio, Ruoka...),
 - itse lisäämäsi [pikatoimintopalkin](../DailyLifeWithAaps/QuickLaunch.md) painike,
 - päänäkymän **hakupalkki**.

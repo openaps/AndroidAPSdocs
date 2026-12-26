@@ -1,5 +1,5 @@
 (client-master-control)= (master-client-control-signed-remote-control)=
-# Master ↔ Client control
+# Ovládanie Master ↔ Client
 
 Od verzie 4 **AAPS** môže telefón sledujúceho s aplikáciou **AAPSClient** robiť oveľa viac, než len *oznamovať* ošetrenia cez Nightscout: keď je **spárovaný** s hlavným telefónom, môže posielať **podpísané príkazy**, ktoré hlavný telefón (**master**) skontroluje, potvrdí a vykoná — vrátane podania **bolusu inzulínu** pumpou hlavného zariadenia.
 
@@ -41,7 +41,7 @@ Základné pravidlo je **rozhoduje hlavné zariadenie**:
 - **Rola pre každého klienta**: vy rozhodujete, čo môže každý klient robiť, od *Len na čítanie* po *Správca* — pozrite [Roly klientov](#client-master-control-roles).
 - **Bolus inzulínu z klienta**: hlavné zariadenie ho podá svojou pumpou a klient zobrazuje priebeh podávania.
 - **Rozhoduje hlavné zariadenie**: každú akciu obmedzí podľa svojich vlastných limitov a napíše potvrdenie, ktoré sa zobrazí na klientovi.
-- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
+- **Liečbu menia iba spárovaní klienti**: hlavné zariadenie nepreberá ošetrenia ani zmeny zapísané priamo do Nightscoutu – pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode).
 - **Každý klient dostane vlastný Nightscout token** iba s tými oprávneniami, ktoré klient potrebuje — pozrite [Vlastný Nightscout token klienta](#client-master-control-own-token).
 - **Hlavné zariadenie je offline**: akcie sú zablokované a zobrazí sa jasná správa.
 - **Zrušenie prístupu klienta** je jedno ťuknutie (pre každého klienta), alebo použite prepínač na hlavnom zariadení a zastavte všetkých klientov.
@@ -57,7 +57,7 @@ Akcie, ktoré je možné spustiť z klienta: **bolus**, **sacharidy / eSacharidy
 - **Hlavné zariadenie** používa bežné zostavenie `full` **AAPS** a je pripojené k vašej pumpe.
 - **Hlavné zariadenie** používa **NSClientV3** s vaším Nightscoutom a ukazuje stav *pripojené*. Dajte mu **token s rolou Admin** z vášho Nightscoutu: s ním si hlavné zariadenie môže pre každého klienta vytvoriť vlastný token a ukázať ho klientovi ako QR kód.
 - **Klient** používa **[AAPSClient](AapsClient.md)** (alebo **AAPSClient2** / **AAPSClient3** pre ďalších pacientov — pozrite [O AAPSClient, AAPSClient2 a AAPSClient3](#remotecontrol-aapsclient-versions)). Musí používať **rovnaký** Nightscout. Ak ho nastavíte pomocou QR kódu z hlavného zariadenia, klient dostane adresu a token Nightscoutu z hlavného zariadenia; inak na ňom najprv sami nastavte **NSClientV3**.
-- Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch. Príkaz platí iba niekoľko sekúnd: bez websocketov zlyhá, namiesto toho, aby prišiel neskoro. A client always uses a websocket. The master uses one while **Allow client control** is on. Váš hosting Nightscoutu musí podporovať websockety.
+- Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch. Príkaz platí iba niekoľko sekúnd: bez websocketov zlyhá, namiesto toho, aby prišiel neskoro. Klient vždy používa websocket. Hlavné zariadenie ho používa, keď je zapnuté **Povoliť ovládanie klientom**. Váš hosting Nightscoutu musí podporovať websockety.
 ```
 
 Párovanie a synchronizácia sú dve rôzne veci:
@@ -74,7 +74,7 @@ Párovanie a synchronizácia sú dve rôzne veci:
 
 Na hlavnom zariadení otvorte obrazovku **Spravovať** a vyberte **Autorizovaní klienti**.
 
-Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). Toto je hlavný vypínač: keď je vypnutý, žiadny klient nemôže posielať príkazy, ale spárovaní klienti zostanú uložení, takže ho môžete neskôr znova zapnúť. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
+Zapnite **Povoliť ovládanie klientom** (predvolene je **vypnuté**, aj v [Jednoduchom móde](#preferences-simple-mode)). Toto je hlavný vypínač: keď je vypnutý, žiadny klient nemôže posielať príkazy, ale spárovaní klienti zostanú uložení, takže ho môžete neskôr znova zapnúť. Rovnaký prepínač je aj v nastaveniach NSClienta pod **Vzdialené ovládanie**. Tlačidlo **+** sa zobrazuje, iba keď je prepínač zapnutý.
 
 ![Obrazovka Autorizovaní klienti na hlavnom zariadení](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ QR kód z hlavného zariadenia môžete naskenovať na dvoch miestach:
 
 Pri prvom použití **AAPSClient** požiada o povolenie pre **kameru**. Ak ho odmietnete, obrazovka oznámi, že kamera je potrebná, a môžete ju povoliť tlačidlom **Skúsiť to znova** alebo namiesto toho spárovať pomocou PIN kódu.
 
-Nasmerujte kameru na kód. Klient ukáže, čo kód robí — adresu Nightscoutu a pri kóde, ktorý páruje, aj hlavné zariadenie, s ktorým sa spáruje — a opýta sa „**Použiť tento kód?**“. Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. Kód, ktorý páruje, telefón aj spáruje; telefón sa ozve hlavnému zariadeniu hneď, ako sa pripojí k Nightscoutu.
+Nasmerujte kameru na kód. Klient ukáže, čo kód robí — adresu Nightscoutu a pri kóde, ktorý páruje, aj hlavné zariadenie, s ktorým sa spáruje — a opýta sa „**Použiť tento kód?**“. Ťuknite na **Použiť**: klient zapne **NSClientV3** a nahradí svoju adresu a token Nightscoutu tými z kódu. Kód, ktorý páruje, telefón aj spáruje; telefón sa ozve hlavnému zariadeniu hneď, ako sa pripojí k Nightscoutu.
 
 ![Krok sprievodcu Nastavenie z hlavného zariadenia na klientovi](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Telefóny nastavené pomocou **QR kód: iba Nightscout** sú uvedené pod klient
 
 Každý spárovaný klient má **rolu**. Hlavné zariadenie ju kontroluje pri každom príkaze a klient zobrazuje iba to, čo jeho rola dovoľuje. Nová rola platí okamžite, bez nového párovania. Roly na seba nadväzujú: každá môže robiť všetko, čo môže tá pred ňou.
 
-| Rola               | Klient môže                                                                                                                                                                                                                                   |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Len na čítanie** | iba zobrazovať dáta. Zostáva spárovaný, takže je pripravený, keď mu dáte vyššiu rolu.                                                                                                                                                         |
-| **Jedlá**          | podať bolus, používať bolusovú kalkulačku a Rýchleho sprievodcu, zadávať sacharidy a zastaviť práve bežiaci bolus. Sacharidy zadané tu môžu spôsobiť, že okruh podá viac inzulínu.                                                            |
-| **Opatrovateľ**    | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. Nemôže meniť nastavenia ani predvoľby. |
-| **Správca**        | robiť všetko, vrátane nastavení a predvolieb (Rýchly sprievodca, predvoľby dočasného cieľa, scény, profily, automatizácia, inzulín).                                                                                                          |
+| Rola               | Klient môže                                                                                                                                                                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Len na čítanie** | iba zobrazovať dáta. Zostáva spárovaný, takže je pripravený, keď mu dáte vyššiu rolu.                                                                                                                                                                             |
+| **Jedlá**          | podať bolus, používať bolusovú kalkulačku a Rýchleho sprievodcu, zadávať sacharidy a zastaviť práve bežiaci bolus. Sacharidy zadané tu môžu spôsobiť, že okruh podá viac inzulínu.                                                                                |
+| **Opatrovateľ**    | robiť všetko, čo robí používateľ v **AAPS**: dočasné ciele, prepnutia profilu a inzulínu, režim okruhu, dočasný bazál, predĺžený bolus, scény, udalosti Starostlivosti, kalibrácie, zoznam jedál a odstraňovanie záznamov. Nemôže meniť nastavenia ani predvoľby. |
+| **Správca**        | robiť všetko, vrátane nastavení a predvolieb (Rýchly sprievodca, predvoľby dočasného cieľa, scény, profily, automatizácia, inzulín).                                                                                                                              |
 
 Ikona **(i)** v hornej časti obrazovky **Autorizovaní klienti** zobrazuje rovnaké vysvetlenie. Na klientovi zobrazí **Spravovať → Spárovanie s hlavným zariadením** vlastnú rolu telefónu.
 
 ---
 
 (client-master-control-hardened-mode)=
-## What the master takes from Nightscout
+## Čo hlavné zariadenie preberá z Nightscoutu
 
-The master takes changes only from paired clients. **Neprijíma** ošetrenia, dočasné ciele, zmeny profilu, zmeny režimu prevádzky ani mazania, ktoré sa urobia priamo v Nightscoute, napríklad na webovej stránke Nightscoutu alebo v iných aplikáciách. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
+Hlavné zariadenie preberá zmeny iba od spárovaných klientov. **Neprijíma** ošetrenia, dočasné ciele, zmeny profilu, zmeny režimu prevádzky ani mazania, ktoré sa urobia priamo v Nightscoute, napríklad na webovej stránke Nightscoutu alebo v iných aplikáciách. Do **AAPS** 4.0.1 sa to nazývalo **režim zvýšeného zabezpečenia** a bol zapnutý, iba keď bolo zapnuté **Povoliť ovládanie klientom**. Od **AAPS** 4.0.2 je to jediný spôsob, ako hlavné zariadenie funguje, takže na to nie sú žiadne nastavenia.
 
-- The master always **uploads** all its data to Nightscout, BG included.
-- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
-- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
-- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
-- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
+- Hlavné zariadenie vždy **nahráva** do Nightscoutu všetky svoje dáta vrátane glykémií.
+- Ak hlavné zariadenie získava **glykémiu z Nightscoutu** (zdroj glykémie **NSClient**), preberá odtiaľ glykémiu, ale žiadne kalibrácie.
+- Načítava zoznam **jedál** z Nightscoutu a nahráva doň vlastné zmeny jedál. Je to jediný telefón, ktorý zapisuje jedlá do Nightscoutu: spárovaný klient mení jedlá cez hlavné zariadenie. Jedlo vymazané priamo v Nightscoute môže v hlavnom zariadení zostať, preto jedlá odstraňujte v **AAPS**. Pozrite [Jedlá sa zdieľajú cez Nightscout](#v4changes-food-sync).
+- Ak chcete načítať históriu do **nového** hlavného zariadenia, použite **Úplnú synchronizáciu** v **NSClientV3**. Preberá iba dáta, ktoré zapísalo hlavné zariadenie **AAPS**: glykémie, ošetrenia a profily. Nightscout vie, ktorý token zapísal každý záznam, a hlavné zariadenie hľadá tokeny, ktoré zapísali dáta pumpy. Dáta z iných aplikácií sa nepreberajú a nepreberajú sa ani dáta uložené cez staré API v1 Nightscoutu (napríklad profil uložený v editore profilu v Nightscoute).
+- Ak potrebujete všetko, čo je v Nightscoute, vložte prázdny súbor s názvom `full_sync_all` (bez prípony) do podpriečinka `extra` vo vašom AAPS priečinku (zvyčajne `AAPS/extra`) a potom spustite **Úplnú synchronizáciu**. Táto jedna úplná synchronizácia prevezme všetko a **AAPS** súbor vymaže. **AAPS** nemusíte reštartovať.
+- Hlavné zariadenie drží **websocket** otvorený, iba keď je zapnuté **Povoliť ovládanie klientom** alebo keď získava glykémiu z Nightscoutu. Inak kontroluje Nightscout každých 5 minút a alarmy a oznámenia z Nightscoutu sa v **AAPS** nezobrazujú.
 - Na [SMS príkazy](SMSCommands.md) to nemá vplyv.
 
-A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
+Klient preberá z Nightscoutu všetko, ako doteraz. Nespárovaný klient dáta iba zobrazuje. Spárovaný klient mení veci v hlavnom zariadení iba podpísanými príkazmi.
 
 ```{admonition} Why
 :class: note
-Všetko, čo spárovaný klient pošle, je podpísané, skontrolované a potvrdené hlavným zariadením. Ošetrenie zadané na webovej stránke Nightscoutu nie je: mohol ho pridať ktokoľvek, kto má do vášho Nightscoutu prístup na zápis. This way only signed commands can change what the master does.
+Všetko, čo spárovaný klient pošle, je podpísané, skontrolované a potvrdené hlavným zariadením. Ošetrenie zadané na webovej stránke Nightscoutu nie je: mohol ho pridať ktokoľvek, kto má do vášho Nightscoutu prístup na zápis. Vďaka tomu môžu to, čo hlavné zariadenie robí, zmeniť iba podpísané príkazy.
 ```
 
 ---
@@ -318,7 +318,7 @@ Keďže uloženú hodnotu určuje hlavné zariadenie, úprava položky konfigur�
 - **Každý príkaz je podpísaný** (HMAC). Hlavné zariadenie odmietne všetko, čoho podpis nezodpovedá spárovanému klientovi.
 - **Opakovanému odoslaniu (replay) bráni** stále rastúce počítadlo pre každého klienta a platnosť každého príkazu **vyprší** po krátkom čase (time-to-live).
 - **Najmenšie oprávnenia v Nightscoute**: každý klient má [vlastný Nightscout token](#client-master-control-own-token), ktorý môže iba čítať a zapisovať do kanála ovládania z klienta. Keď ho klient raz použije, hlavné zariadenie prijíma jeho príkazy už iba s týmto tokenom. Odstránením klienta sa token zmaže.
-- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+- **Iba podpísané zmeny**: hlavné zariadenie ignoruje zmeny liečby zapísané priamo do Nightscoutu (pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode)).
 - **Hlavné zariadenie podpisuje, čo zdieľa**: nastavenia, zoznam klientov a znak „hlavné zariadenie je aktívne“, ktoré hlavné zariadenie ukladá do Nightscoutu pre svojich klientov, nesú podpis hlavného zariadenia. Klient ich prijme iba vtedy, keď je podpis od hlavného zariadenia, takže token iného klienta ich nemôže zmeniť. Klient sa kľúč hlavného zariadenia dozvie pri spárovaní, alebo z QR kódu pri telefóne, ktorý iba číta Nightscout. Odmietnutý dokument sa v logu NSClient zobrazí ako „*✕ SETTINGS … refused*“.
 - **Ovládanie máte stále vy**: dajte každému klientovi [rolu](#client-master-control-roles), ktorú potrebuje, zrušte prístup klienta jedným ťuknutím, alebo všetko vypnite pomocou **Povoliť ovládanie klientom**.
 ```
@@ -385,7 +385,7 @@ Skontrolujte, či:
 
 - je hlavný telefón prebudený a **AAPS** beží,
 - sú oba telefóny v **NSClientV3** pripojené k tej istej stránke Nightscout,
-- **Allow client control** is on, on the master: only then does the master keep a websocket open.
+- V hlavnom zariadení je zapnuté **Povoliť ovládanie klientom**: iba vtedy drží hlavné zariadenie websocket otvorený.
 
 Websockety sú pre vzdialené ovládanie z **AAPSClient** **povinné**. Ak sa spojenie cez websockety stále prerušuje, vzdialené ovládanie nefunguje. Pozrite [Riešenie problémov s NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Hlavné zariadenie znova kontroluje každý príkaz podľa svojho aktuálneho st
 
 **Ošetrenia zadané na webovej stránke Nightscoutu sa nepoužijú**
 
-This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Zadajte ich namiesto toho na spárovanom klientovi.
+Je to očakávané: hlavné zariadenie zmeny z Nightscoutu nepreberá (pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode)). Zadajte ich namiesto toho na spárovanom klientovi.
 
 ### Tokeny a nastavenia Nightscoutu
 

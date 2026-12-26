@@ -36,13 +36,13 @@ Daha eski Android'e sahip kullanıcıların AAPS'in eski bir sürümünü kullan
 
 Aşağıdaki tabloda Android sürümünüzü bulun ve buna uyan **AAPS** sürümünü kullanın. Kod, gösterilen dal kullanılarak <https://github.com/nightscout/AndroidAPS> adresinden indirilir.
 
-| Android sürümünüz | Kullanılacak AAPS sürümü | İndirilecek dal                                                  |
-| ----------------- | ------------------------ | ---------------------------------------------------------------- |
-| Android 12 and up | En son sürüm             | [master](https://github.com/nightscout/AndroidAPS) (varsayılan)  |
-| Android 11        | **3.3.2.1**              | [3.3.2.1](https://github.com/nightscout/AndroidAPS/tree/3.3.2.1) |
-| Android 9, 10     | **3.2.0.4**              | [3.2.0.4](https://github.com/nightscout/AndroidAPS/tree/3.2.0.4) |
-| Android 8         | **2.8.2.1**              | [2.8.2.1](https://github.com/nightscout/AndroidAPS/tree/2.8.2.1) |
-| Android 7         | **2.6.2**                | [2.6.2](https://github.com/nightscout/AndroidAPS/tree/2.6.2)     |
+| Android sürümünüz  | Kullanılacak AAPS sürümü | İndirilecek dal                                                  |
+| ------------------ | ------------------------ | ---------------------------------------------------------------- |
+| Android 12 ve üstü | En son sürüm             | [master](https://github.com/nightscout/AndroidAPS) (varsayılan)  |
+| Android 11         | **3.3.2.1**              | [3.3.2.1](https://github.com/nightscout/AndroidAPS/tree/3.3.2.1) |
+| Android 9, 10      | **3.2.0.4**              | [3.2.0.4](https://github.com/nightscout/AndroidAPS/tree/3.2.0.4) |
+| Android 8          | **2.8.2.1**              | [2.8.2.1](https://github.com/nightscout/AndroidAPS/tree/2.8.2.1) |
+| Android 7          | **2.6.2**                | [2.6.2](https://github.com/nightscout/AndroidAPS/tree/2.6.2)     |
 
 ## WearOS sürümü
 
@@ -58,107 +58,107 @@ Başlıklı sürümler, her Android sürümü için en son yayınlanan sürümle
 
 (version402)=
 
-## Version 4.0.2
+## Sürüm 4.0.2
 
-Release date: XX-12-2026
+Yayınlanma tarihi: XX-12-2026
 
-4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+4.0.2, ana telefonun Nightscout'u kullanma şeklini değiştirir. Güncellemeden önce lütfen [Ana telefon Nightscout'a yalnızca veri yükler](#v4changes-nightscout-upload-only) bölümünü okuyun.
 
-4.0.2 needs **Nightscout 15.0.9** or newer. Please update Nightscout first, see [Food is shared through Nightscout](#v4changes-food-sync).
+4.0.2 için **Nightscout 15.0.9** veya daha yenisi gerekir. Lütfen önce Nightscout'u güncelleyin, bkz. [Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync).
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavileri, geçici hedefleri, profil değişikliklerini veya çalışma modu değişikliklerini artık almaz. Başka bir telefondan değişiklik yapmak için eşleştirilmiş bir [AAPSClient](../RemoteFeatures/ClientMasterControl.md) kullanın ve ana telefonda **İstemci kontrolüne izin ver** seçeneğini açın.
 ```
 
-**Changed**
+**Değiştir**
 
 - Nightscout @MilosKozak:
-  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
-  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
-  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
-  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
-  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
-  - A notification explains the change once after the update, on the main phone and on AAPSClient
-  - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
-- Food @MilosKozak:
-  - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
-  - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+  - Ana telefon, KŞ dahil tüm verilerini her zaman yükler. Yükleme, Nightscout'tan veri alma ve websocket ayarları kaldırıldı ([Tercihler](#Preferences-nsclient-synchronization))
+  - Ana telefon Nightscout'tan yalnızca KŞ'yi (KŞ kaynağı Nightscout olduğunda), yiyecek listesini ve bir Tam senkronizasyonun verilerini alır. Güçlendirilmiş mod olarak adlandırılan özellik artık her zaman açık ([Ana birimin Nightscout'tan aldıkları](#client-master-control-hardened-mode))
+  - **İstemci kontrolüne izin ver**, Basit modda da varsayılan olarak kapalıdır. Bu seçenek **Yönet → Yetkili istemciler** içinde ve NSClient ayarlarındadır. Eşleştirilmiş istemcileri olan bir ana telefon bunu açık tutar
+  - Ana telefon yalnızca istemci kontrolü açıkken veya KŞ kaynağı Nightscout iken bir websocket'i açık tutar; aksi halde Nightscout'u 5 dakikada bir kontrol eder
+  - Tam senkronizasyon yalnızca bir AAPS ana biriminin yazdığı verileri alır. `AAPS/extra` içindeki `full_sync_all` dosyası, tek bir Tam senkronizasyonun her şeyi almasını sağlar ([NSClient'te Sorun Giderme](#troubleshooting-nsclient-full-sync-nothing))
+  - Güncellemeden sonra ana telefonda ve AAPSClient'ta bir bildirim değişikliği bir kez açıklar
+  - Nightscout 15.0.9 veya daha yenisi gereklidir. Daha eski bir Nightscout ile AAPS bir bildirim gösterir ([Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync))
+- Yiyecek @MilosKozak:
+  - Nightscout'ta eklenen veya değiştirilen bir yiyecek, Tam senkronizasyon olmadan AAPS'e gelir (#5675)
+  - Ana telefon, yiyecek değişikliklerini Nightscout'a yükler. Bakıcı rolündeki eşleştirilmiş bir AAPSClient, yiyecekleri ana telefon üzerinden değiştirir ([Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync))
+- [Senaryolar](../DailyLifeWithAaps/Scenes.md): çalışan bir senaryonun profil yüzdesi 5'lik adımlarla değişir @MilosKozak
 
 **Katkıda bulunanlar**
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Tam değişiklik listesi: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Sürüm 4.0.1
 
-Release date: 30-11-2026
+Yayınlanma tarihi: 30-11-2026
 
-4.0.1 is mostly a fix release for 4.0.0. Please update.
+4.0.1, ağırlıklı olarak 4.0.0 için bir düzeltme sürümüdür. Lütfen güncelleyin.
 
-**New**
+**Yeni**
 
-- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
-- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
-- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
-- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
-- Pumps: a pump that does not answer any more can be removed @MilosKozak
-- DanaR: low reservoir option @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
-- Language: Hebrew added @MilosKozak
+- [Ana ekran](#the-homescreen): daha sakin bir tasarım. KŞ üstte kalır; bazal, SMB'ler ve tedaviler KŞ grafiğine çizilir; çizgiler daha sade, ızgara noktalı @MilosKozak
+- [Genel arama](../DailyLifeWithAaps/GlobalSearch.md): son aramalar, her biri silinebilir @olorinmaia
+- Bildirim okuyucu üzerinden [Eversense 365](../CompatibleCgms/Eversense.md) (ABD dışında) @BernhardRo
+- xDrip: Libre 3 kaynağı Libre 3 olarak tanınır @ahaarrestad
+- [İstatistikler](../Maintenance/Reviewing.md): eA1c ve GMI mmol/mol olarak da gösterilir; PGR makaledeki formülü kullanır @MilosKozak
+- Pompalar: artık yanıt vermeyen bir pompa kaldırılabilir @MilosKozak
+- DanaR: düşük rezervuar seçeneği @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): Hazırla/doldur geri geldi @MilosKozak
+- [Senaryolar](../DailyLifeWithAaps/Scenes.md): Uyku şablonunda geçici hedef @MilosKozak
+- Dil: İbranice eklendi @MilosKozak
 
-**Fixes**
+**Düzeltmeler**
 
-- Pumps @MilosKozak:
-  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
-  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
-  - Omnipod DASH: a bolus of 16.15 U is no longer refused
-  - Profile write: a write the pump did not do is not reported as done
-  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
-  - Combo: every pump error lockout ends after its timeout
-- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
-- Loop and calculation @MilosKozak:
-  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
-  - An error in a graph step or in the AMA log no longer skips the loop run
-  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
-  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
-- Nightscout and clients @MilosKozak:
-  - One bad treatment no longer stops the sync, and "no end" durations stay
-  - A space in the Nightscout address no longer crashes the app
-  - An upgraded AAPSClient keeps the DIA of its records
-  - A client that stopped uploading no longer shows its last battery level
-  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
-- Protection and settings @MilosKozak:
-  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
-  - Settings store: safer writes and Keystore handling
-  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
-  - SMS Communicator stays enabled after an upgrade from 3.x
-  - Import: the insulin of a 3.x backup is added to the insulin list
-- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
-- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
-- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
-- Site picker: the location names are translated @olorinmaia
-- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
-- No white flash between screens @mcnelson
-- NS food: a decimal value no longer loses the whole food list @Philoul
-- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
-- BG values are rounded, not truncated @MilosKozak
-- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
-- Translations: thanks to all translators on Crowdin
+- Pompalar @MilosKozak:
+  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: yanıtı kaybolan bir bolus, geçici bazal veya yayma bolus pompada kontrol edilir ve durdurulan bir bolusta yalnızca verilen miktar sayılır
+  - Dana RS/i: eşleştirme artık eski bir bağ (bonding) veya ikinci bir pompa kontrolü yanıtı yüzünden başarısız olmaz
+  - Omnipod DASH: 16,15 Ü'lik bir bolus artık reddedilmez
+  - Profil yazma: pompanın yapmadığı bir yazma işlemi yapılmış olarak bildirilmez
+  - [İnsülin değişikliği](../AdvancedOptions/InsulinConcentration.md): pompa yeni konsantrasyonu alana kadar alarm verilir ve doz verilmez
+  - Combo: her pompa hatası kilidi, zaman aşımı süresinden sonra sona erer
+- [Carelevo](../CompatiblePumps/CareLevo.md): insülin doldurma rehberi, resmi uygulamadaki gibi 1 mL kullanır @Kisu-Choi
+- Döngü ve hesaplama @MilosKozak:
+  - [Dinamik İDF](../DailyLifeWithAaps/DynamicISF.md): 0 olan bir GTD artık döngüyü durdurmaz
+  - Bir grafik adımındaki veya AMA günlüğündeki bir hata artık döngü çalışmasının atlanmasına neden olmaz
+  - AutoISF: SMB iletim oranı KŞ aralığı profil biriminde gösterilir
+  - OtoAyar: yayma boluslar, glikoz verisi olmayan günler ve etki eden insülin olmayan İDF noktaları için düzeltmeler
+- Nightscout ve istemciler @MilosKozak:
+  - Tek bir hatalı tedavi artık senkronizasyonu durdurmaz ve "bitişi olmayan" süreler korunur
+  - Nightscout adresindeki bir boşluk artık uygulamayı çökertmez
+  - Yükseltilen bir AAPSClient, kayıtlarının İES değerini korur
+  - Yüklemeyi bırakan bir istemci artık son pil düzeyini göstermez
+  - Rezervuar; Nightscout'ta, saatte ve otomasyonda 0 yerine "bilinmiyor" olabilir
+- Koruma ve ayarlar @MilosKozak:
+  - Tüm istekler için tek bir istem, ana parola her zaman çalışır, sistem durdurduğunda parmak izi yeniden sorulur
+  - Ayar deposu: daha güvenli yazma ve Keystore işlemleri
+  - Bir eklentiyi açıp kapatmak, aramadan yapıldığında da ayarlar parolasını sorar (bkz. [Konfigürasyon](../SettingUpAaps/ConfigBuilder.md))
+  - SMS Komünikatör, 3.x'ten yükseltmeden sonra etkin kalır
+  - İçe aktar: 3.x yedeğinin insülini insülin listesine eklenir
+- Bildirimler: eylemi olmayan acil bir alarm kaydırılarak kapatıldığında ses durur @jbr7rr
+- Otomasyon: yeni bir glikoz koşulu en düşük değerden başlar ve tetikleyici düzenleyicisindeki bir seçim hemen gösterilir @sashasochka @olorinmaia
+- Grafikler: KŞ'nin altındaki grafikler, az geçmiş veri olduğunda da KŞ yakınlaştırmasını izler @olorinmaia; en yeni ölçüm artık eksik değil @MilosKozak
+- Bölge seçici: konum adları çevrildi @olorinmaia
+- Ana ekran: durum düzeyi renkleri, kaydırılabilir giriş düğmeleri, Samsung Now bar metni @premnirmal
+- Ekranlar arasında beyaz parlama yok @mcnelson
+- NS yiyecek: ondalık bir değer artık tüm yiyecek listesinin kaybolmasına neden olmaz @Philoul
+- Sağdan sola yazılan diller: grafikler soldan sağa kalır, delta işaretini önde tutar @MilosKozak
+- KŞ değerleri kesilmez, yuvarlanır @MilosKozak
+- Ekranlarda birçok küçük düzeltme: kısa pencereler, uzun adlar, yatay konum, açık tema @MilosKozak
+- Çeviriler: Crowdin'deki tüm çevirmenlere teşekkürler
 
 **Katkıda bulunanlar**
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Tam değişiklik listesi: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
@@ -429,9 +429,9 @@ Yayınlanma tarihi: 31-12-2025
 
 (version3321)=
 
-## Version 3.3.2.1
+## Sürüm 3.3.2.1
 
-Release date: 13-08-2025
+Yayınlanma tarihi: 13-08-2025
 
 - Android 16'da Omnipod Bluetooth bağlantısı düzeltildi
 - CI süreci (Tarayıcıda oluşturma)
@@ -446,9 +446,9 @@ Release date: 13-08-2025
 
 (version3300)=
 
-**Version 3.3.2.0**
+**Sürüm 3.3.2.0**
 
-Release date: 27-03-2025
+Yayınlanma tarihi: 27-03-2025
 
 **Nasıl yükseltilir**
 
@@ -657,9 +657,9 @@ Yayınlanma tarihi: 29-12-2024
 
 (version3204)=
 
-## [Version 3.2.0.4](https://github.com/nightscout/AndroidAPS/releases/tag/3.2.0.4)
+## [Sürüm 3.2.0.4](https://github.com/nightscout/AndroidAPS/releases/tag/3.2.0.4)
 
-Release date: 27-02-2024
+Yayınlanma tarihi: 27-02-2024
 
 Bu sürüm, Android 10'u destekleyen son sürümdür. Android 11'e yükseltemiyorsanız [AAPS'i 3.2.0.4 sürümüne güncelleyin](#update-aaps-3204).
 
@@ -925,7 +925,7 @@ Yayınlanma tarihi: 03-11-2018
 
 ---
 
-**Version 1.0**
+**Sürüm 1.0**
 
 ```{admonition} First version of **AAPS**
 :class: note

@@ -1,5 +1,5 @@
-(food)=
-# Alimentos (a sua base de dados de alimentos)
+(food)= (food-your-food-database)=
+# Base de dados de alimentos
 
 A base de dados **Alimentos** é a sua lista pessoal de alimentos guardados. Cada registo guarda os **hidratos** de um alimento (e, se quiser, a gordura, a proteína, a energia e uma categoria). Assim, pode ter num só sítio as coisas que come muitas vezes e iniciar um bólus a partir de um alimento guardado, com os hidratos já preenchidos.
 
@@ -47,10 +47,7 @@ Os campos são:
 
 Toque em **Guardar** para o guardar, ou em **Cancelar** para o descartar. Ao editar um alimento existente, o editor tem também um botão **Eliminar**.
 
-```{admonition} Deleting is undoable
-:class: note
-Eliminar um alimento mostra uma mensagem **«Alimento eliminado»** com a ação **Anular**, por isso é fácil desfazer uma eliminação por engano.
-```
+{bdg-info}`AAPS 4.0.2+` O **AAPS** pede-lhe confirmação antes de eliminar um alimento. Não é possível anular a eliminação. (O **AAPS** 4.0.1 e as versões anteriores eliminam o alimento de imediato e mostram a ação **Anular**.)
 
 ---
 
@@ -67,16 +64,24 @@ O número de **hidratos** guardado no alimento é passado diretamente ao assiste
 
 ## De onde vêm os alimentos (sincronização com o Nightscout)
 
-A base de dados de alimentos é partilhada através do **Nightscout**, mas **apenas num sentido**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Transferir:** o **AAPS** **lê** os alimentos da **base de dados de alimentos** do seu site Nightscout e mantém a lista local sincronizada com ela. Isto faz parte da sincronização do NSClient, por isso um **cliente/seguidor** emparelhado acaba também por ter os mesmos alimentos.
-- **Enviar:** o **AAPS** **não** envia alimentos **para** o Nightscout — o NSClient não suporta o envio de registos de alimentos. Por isso, os alimentos que cria ou edita **dentro do AAPS** ficam **nesse dispositivo** e não são passados ao Nightscout nem aos seus outros dispositivos.
+A lista de alimentos é partilhada através do **Nightscout**, em **ambas as direções**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Do Nightscout:** um alimento adicionado ou alterado no Nightscout chega ao **AAPS** automaticamente. Não precisa de uma **Sincronização completa**.
+- **Para o Nightscout:** o telefone principal envia os alimentos que adiciona, altera ou elimina no **AAPS**. É o único telefone que escreve alimentos no Nightscout.
+- **Num AAPSClient emparelhado:** um cliente com a função **Cuidador** ou superior altera os alimentos através do telefone principal. Se o cliente não está emparelhado, não consegue contactar o telefone principal ou tem uma função inferior, a sua lista de alimentos é só de leitura e o ecrã mostra o motivo. Mesmo assim, pode pesquisar na lista e usar o botão de calculadora.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Como os alimentos são **só transferidos**, a forma de partilhar uma lista de alimentos entre o seu telefone, o seu seguidor/[cliente](../RemoteFeatures/ClientMasterControl.md) e o resto da sua configuração é mantê-la no **Nightscout** (no seu editor de alimentos incorporado). O **AAPS** vai buscar esses registos. Um alimento adicionado apenas no **AAPS** fica só nesse dispositivo — e mantém-se: uma transferência associa os registos do Nightscout pelo seu ID do Nightscout, por isso adiciona e atualiza esses registos, mas nunca substitui nem remove um alimento que criou localmente (um alimento só é removido quando a sua cópia no Nightscout é eliminada no Nightscout).
+Um alimento que elimina no Nightscout pode continuar no telefone principal. Elimine-o no **AAPS** e ele também é removido do Nightscout.
+```
 
-Note que a base de dados de alimentos também **não** faz parte do canal de controlo assinado entre o telefone principal ↔ cliente — passa apenas como dados do Nightscout.
+Para isto é necessário o Nightscout **15.0.9** ou mais recente, veja [Os alimentos são partilhados através do Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+A lista de alimentos só vem do Nightscout com uma **Sincronização completa**. Os alimentos que adiciona ou altera no **AAPS** ficam nesse telefone. Para partilhar uma única lista entre os seus telefones, edite-a no editor de alimentos do Nightscout.
 ```
 
 ---
@@ -93,7 +98,7 @@ A base de dados de alimentos é uma função do **telefone** — não há navega
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Samo praćenje (bez daljinskog upravljanja)
 
 Osim brojnih mogućnosti za daljinsko upravljanje _i_ praćenje **AAPS-a** koje su opisane na stranici [Daljinsko upravljanje AAPS-om](../RemoteFeatures/RemoteControl.md), zajednica je razvila još nekoliko aplikacija i uređaja za jednostavno praćenje brojeva (razina glukoze i drugih podataka), bez interakcije s **AAPS-om**.
 
@@ -62,7 +62,7 @@ Prednosti (prema iskustvu korisnika):
 
 * Pametna odgoda: ne upozorava ako se razine kreću u pravom smjeru
 
-* Postoji kartica Care koja, čini se, omogućuje postavljanje novog privremenog cilja na određeno vrijeme, brisanje privremenog cilja ili unos ugljikohidrata. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Postoji kartica Care koja, čini se, omogućuje postavljanje novog privremenog cilja na određeno vrijeme, brisanje privremenog cilja ili unos ugljikohidrata. **AAPS** ne preuzima te promjene iz Nightscouta, pa one ne mijenjaju ono što **AAPS** radi.
 
 Nedostaci (prema iskustvu korisnika)
 

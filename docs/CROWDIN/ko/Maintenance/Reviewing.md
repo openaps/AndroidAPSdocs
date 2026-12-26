@@ -56,7 +56,7 @@
 
 당뇨병은 사람마다 다릅니다. 제안된 목표는 모두 내분비내과 전문의 또는 담당 의료진과 상의해야 합니다. 올바르게 사용하면 AAPS 통계는 __혈당__ 추세를 따라가고 진행 상황을 확인하는 데 유용한 도구가 될 수 있습니다.
 
-![Statistics](../images/Maintenance/statistics3.png)
+![통계](../images/Maintenance/statistics3.png)
 
 그 아래의 **Dexcom TIR** 카드는 14일 동안의 자세한 **TIR** 통계를 보여 줍니다.
 
@@ -64,7 +64,7 @@
 
 HbA1c: CGM 측정값의 평균을 바탕으로 추정한 당화혈색소 값입니다. 이 값은 참고용이며 혈액 HbA1c 검사 결과와 다를 수 있습니다.
 
-![Statistics](../images/Maintenance/statistics4.png)
+![통계](../images/Maintenance/statistics4.png)
 
 (reviewing-statistics-agp)=
 ### 혈당 탭: 활동 혈당 프로파일(AGP)
@@ -102,7 +102,7 @@ AGP 아래의 **혈당 오각형 (CGP)** 카드는 최근 14일 혈당의 다섯
 * 탄수화물과 볼러스
 * [확장 볼러스](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
 * 임시 기저
-* [Temporary target](../DailyLifeWithAaps/TempTargets.md)
+* [임시 목표](../DailyLifeWithAaps/TempTargets.md)
 * [프로파일 전환](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
 * 케어포털: 메모와 케어포털 항목
 * 실행 모드: 루프 상태 이력
@@ -153,9 +153,9 @@ AGP 아래의 **혈당 오각형 (CGP)** 카드는 최근 14일 혈당의 다섯
 
 줄 왼쪽의 빨간 S는 “일시 중지”를 뜻합니다: 현재 기저가 주입되지 않을 때 나타납니다. 예를 들어 Pod를 교체하는 중에는 정상적인 상황입니다.
 
-### Temporary target
+### 임시 목표
 
-![Temporary target](../images/Maintenance/TreatmentsView3.png)
+![임시 목표](../images/Maintenance/TreatmentsView3.png)
 
 임시 목표 이력은 여기에서 볼 수 있습니다.
 
@@ -173,7 +173,7 @@ AGP 아래의 **혈당 오각형 (CGP)** 카드는 최근 14일 혈당의 다섯
 
 ![케어포털](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+이 탭은 **AAPS**에 기록된 모든 노트와 케어포털 기록을 보여 줍니다.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### 실행 모드

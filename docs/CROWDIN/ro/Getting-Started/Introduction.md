@@ -9,32 +9,32 @@
 
 Un pancreas uman face multe alte lucruri în afară de reglarea glicemiei. Cu toate acestea, termenul **"Sistem artificial de pancreas" (APS)** se referă de obicei la un sistem care acționează pentru a menține automat nivelul zahărului din sânge în limite sănătoase.
 
-Cea mai simplă metodă de a face asta este prin detectarea **nivelurilor glicemiei**, folosirea acestor valori pentru **calcule**, și apoi administrarea cantității corecte (prezise) de **insulină** corpului. Calculul se repetă, la fiecare câteva minute, timp de 24/7. Folosiți **alarme** și **alerte** pentru a informa utilizatorul dacă este nevoie de intervenție sau atenție. This system is typically made up of a **glucose sensor**, an **insulin pump** and a **controller** which runs the calculations. In **AAPS** and other open-source systems the controller is an app on a phone. In most commercial systems it is software built into the pump itself, with a phone app used mainly for display and control.
+Cea mai simplă metodă de a face asta este prin detectarea **nivelurilor glicemiei**, folosirea acestor valori pentru **calcule**, și apoi administrarea cantității corecte (prezise) de **insulină** corpului. Calculul se repetă, la fiecare câteva minute, timp de 24/7. Folosiți **alarme** și **alerte** pentru a informa utilizatorul dacă este nevoie de intervenție sau atenție. Acest sistem este alcătuit de obicei dintr-un **senzor de glucoză**, o **pompă de insulină** și un **controler** care face calculele. În **AAPS** și în alte sisteme open-source, controlerul este o aplicație de pe telefon. În majoritatea sistemelor comerciale este un software integrat în pompa însăși, iar o aplicație de telefon este folosită mai ales pentru afișare și control.
 
-For background on how closed-loop systems developed and how they work, this 2022 review article is a good starting point. Bear in mind it predates most of the systems available today, so it is not a guide to what is currently on the market:
+Pentru informații de fond despre cum s-au dezvoltat și cum funcționează sistemele de buclă închisă, acest articol de sinteză din 2022 este un bun punct de plecare. Rețineți că este anterior majorității sistemelor disponibile astăzi, deci nu este un ghid despre ce se găsește în prezent pe piață:
 
 ![Frontiers](../images/FRONTIERS_Logo_Grey_RGB.png) [Closed-Loop Insulin Delivery Systems: Past, Present, and Future Directions](https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2022.919942/full) (Templer, _Frontiers in Endocrinology_, 2022).
 
-So-called “dual-hormone” systems infuse glucagon alongside insulin, with the aim of preventing severe hypos and allowing even tighter blood glucose control. A first system of this kind has been approved in Europe, but it is supplied only through studies and projects, and others are still in development. None is on general sale yet.
+Așa-numitele sisteme „cu doi hormoni” infuzează glucagon împreună cu insulina, cu scopul de a preveni hipoglicemiile severe și de a permite un control și mai strâns al glicemiei. Un prim sistem de acest fel a fost aprobat în Europa, dar este furnizat doar prin studii și proiecte, iar altele sunt încă în dezvoltare. Niciunul nu este încă de vânzare pe scară largă.
 
 Putem să ne gândim la un pancreas artificial ca la un ["autopilot pentru diabetul dumneavoastră"](https://www.artificialpancreasbook.com/). Ce înseamnă acest lucru?
 
-Într-o aeronavă, autopilotul nu poate face treaba completă a pilotului uman, pilotul nu poate dormi pe durata întregului zbor. Autopilotul ajută în munca pilotului. It relieves them of the burden of constantly having to manage the aircraft, allowing the pilot to concentrate on wider monitoring. The autopilot receives signals from various sensors, a computer evaluates the data together with the pilot’s specifications and then makes the necessary adjustments, alerting the pilot to any concerns. The pilot no longer has to worry about continually making decisions and this analogy can be applied to **AAPS**.
+Într-o aeronavă, autopilotul nu poate face treaba completă a pilotului uman, pilotul nu poate dormi pe durata întregului zbor. Autopilotul ajută în munca pilotului. Îi scutește de povara de a trebui să conducă mereu aeronava, permițându-le să se concentreze pe o supraveghere mai amplă. Pilotul automat primește semnale de la diverși senzori, un computer evaluează datele împreună cu specificațiile pilotului și face ajustările necesare, avertizând pilotul despre orice problemă. Pilotul nu mai trebuie să se îngrijoreze că trebuie să ia în mod continuu decizii, iar această analogie poate fi aplicată la **AAPS**.
 
 ![imagine](../images/autopilot.png)
 
 (Introduction-what-does-hybrid-closed-loop-mean)=
-## What does hybrid closed loop mean?
+## Ce înseamnă buclă închisă hibridă?
 
-The best solution for type 1 diabetes would be a “functional cure” (probably an implant of pancreatic cells which are protected from the immune system). While the type 1 diabetic (T1D) community waits for that, a “full closed loop” artificial pancreas is probably the next best thing. This is a tech system that doesn’t need any user input (like bolusing insulin for meals, or announcing exercise), with good regulation of blood glucose levels. Nearly every system in everyday use is a “hybrid” closed loop, because it uses a combination of automated technology and user input. The first full closed loop systems were approved in Europe in 2026, but none is widely available yet.
+Cea mai bună soluție pentru diabetul de tip 1 ar fi un „tratament funcțional” (probabil un implant de celule pancreatice protejate de sistemul imunitar). În timp ce comunitatea persoanelor cu diabet de tip 1 (T1D) așteaptă o vindecare, un pancreas artificial cu „buclă închisă completă” este probabil cel mai bun lucru de până acum. Ar fi un sistem tehnologic care nu are nevoie de nicio intervenție din partea utilizatorului (cum ar fi bolusarea insulinei pentru mese sau anunțarea efortului fizic), cu o bună reglare a glicemiei. Aproape fiecare sistem folosit în viața de zi cu zi este o buclă închisă „hibridă”, deoarece combină tehnologia automată cu intervenția utilizatorului. Primele sisteme de buclă închisă completă au fost aprobate în Europa în 2026, dar niciunul nu este încă larg disponibil.
 
 ## Cum și de ce a început utilizarea buclei?
 
-The development of commercial technology for people with type 1 diabetes (T1D) is very slow. In 2013 the T1D community founded the #WeAreNotWaiting movement. They developed systems themselves using existing approved technology (insulin pumps and sensors) to improve blood glucose control, safety, and quality of life. These are known as OS-AID (Open-Source Automated Insulin Delivery) systems (formerly DIY systems), because they are not formally approved by health bodies (FDA, NHS etc). Există patru sisteme OS-AID principale: [OpenAPS](https://openaps.org/what-is-openaps/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) și [Trio](https://triodocs.org).
+Dezvoltarea tehnologiei comerciale pentru persoanele cu diabet de tip 1 (T1D) este foarte lentă. În 2013, comunitatea T1D a întemeiat mișcarea #WeAreNotWaiting. Membrii ei au dezvoltat singuri sisteme, folosind tehnologia aprobată existentă (pompe de insulină și senzori), pentru a îmbunătăți controlul glicemiei, siguranța și calitatea vieții. Acestea sunt cunoscute ca sisteme OS-AID (Open-Source Automated Insulin Delivery, administrare automată a insulinei open-source), fostele sisteme DIY, deoarece nu sunt aprobate oficial de organismele de sănătate (FDA, NHS etc.). Există patru sisteme OS-AID principale: [OpenAPS](https://openaps.org/what-is-openaps/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) și [Trio](https://triodocs.org).
 
-A great way to understand the fundamentals of OS-AID looping is to read Dana Lewis’s book “Automated Insulin Delivery”. You can access it [here](https://www.artificialpancreasbook.com/) for free (or buy a hardcopy of the book). If you want to understand more about [OpenAPS](https://openaps.org/what-is-openaps/), which **AAPS** has developed from, the [OpenAPS website](https://openaps.org/what-is-openaps/) is a great resource.
+O modalitate excelentă de a înțelege bazele buclei OS-AID este să citiți cartea lui Dana Lewis, „Automated Insulin Delivery”. Îl puteți accesa [aici](https://www.artificialpancreasbook.com/), gratuit (sau puteți cumpăra cartea tipărită). Dacă doriți să înțelegeți mai bine [OpenAPS](https://openaps.org/what-is-openaps/), din care s-a dezvoltat **AAPS**, [site-ul OpenAPS](https://openaps.org/what-is-openaps/) este o resursă excelentă.
 
-Several commercial hybrid closed loop systems have also been launched. These are very different to OS-AID systems, mainly because many of them include a “learning algorithm” which adjusts how much insulin is delivered according to your insulin needs from previous days. Many people in the OS-AID community have already tried out commercial systems and compared them with their OS-AID system. Puteți afla mai multe despre cum se compară diferitele sisteme întrebând în grupurile de Facebook dedicate acelor sisteme, în [grupul de Facebook AAPS](https://www.facebook.com/groups/AndroidAPSUsers/) sau pe [Discord](https://discord.com/invite/4fQUWHZ4Mw).
+Au fost lansate și mai multe sisteme comerciale de buclă închisă hibridă. Acestea sunt foarte diferite de sistemele OS-AID, în principal pentru că multe dintre ele includ un „algoritm de învățare” care ajustează cantitatea de insulină administrată în funcție de necesarul dumneavoastră de insulină din zilele anterioare. Multe persoane din comunitatea OS-AID au încercat deja sisteme comerciale și le-au comparat cu sistemul lor OS-AID. Puteți afla mai multe despre cum se compară diferitele sisteme întrebând în grupurile de Facebook dedicate acelor sisteme, în [grupul de Facebook AAPS](https://www.facebook.com/groups/AndroidAPSUsers/) sau pe [Discord](https://discord.com/invite/4fQUWHZ4Mw).
 
 ## Ce este Android APS (AAPS)?
 
@@ -42,254 +42,254 @@ Several commercial hybrid closed loop systems have also been launched. These are
 
 **Figura 1**. Schema de bază a Android APS (sistem de pancreas artificial), AAPS.
 
-Android APS (**AAPS**) is a hybrid closed loop system, or Artificial Pancreas System (APS). It makes its insulin dosing calculations using established [OpenAPS](https://openaps.org/) algorithms (a set of rules) developed by the #WeAreNotWaiting T1D community.
+Android APS (**AAPS**) este un sistem de buclă închisă hibridă, adică un sistem de pancreas artificial (APS). Calculează dozele de insulină folosind algoritmi [OpenAPS](https://openaps.org/) consacrați (un set de reguli) dezvoltați de comunitatea T1D #WeAreNotWaiting.
 
-Since OpenAPS is only compatible with certain older insulin pumps, **AAPS** (which can be used with a wider range of insulin pumps) was first developed in 2016 for a family member with type 1 diabetes. Since those early days, **AAPS** has been continually developed and refined by a team of volunteer computer developers and other enthusiasts who have a connection to the type 1 diabetes world. Today, **AAPS** is used by many thousands of people worldwide. It is a highly customisable and versatile system, and because it is open-source, it is also readily compatible with many other open-source diabetes software and platforms. Componentele de bază ale sistemului **AAPS** actual sunt prezentate în **Figura 1** de mai sus.
+Deoarece OpenAPS este compatibil doar cu anumite pompe de insulină mai vechi, **AAPS** (care poate fi folosit cu o gamă mai largă de pompe de insulină) a fost dezvoltat inițial în 2016 pentru un membru al familiei cu diabet de tip 1. De la începuturi, **AAPS** a fost dezvoltat și perfecționat continuu de o echipă de dezvoltatori voluntari și de alți pasionați care au o legătură cu lumea diabetului de tip 1. Astăzi, **AAPS** este folosit de multe mii de oameni din toată lumea. Este un sistem foarte personalizabil și versatil și, fiind open-source, este compatibil cu ușurință cu multe alte programe și platforme open-source pentru diabet. Componentele de bază ale sistemului **AAPS** actual sunt prezentate în **Figura 1** de mai sus.
 
 
 
 ## Care sunt componentele de bază ale AAPS?
 
-The “brain” of AAPS is an **app** which you build yourself. There are detailed step-by-step instructions for this. You then install the **AAPS  app** on a [compatible](../Getting-Started/Phones.md) **Android smartphone** (**1**). A number of users prefer their loop on a separate phone to their main phone. So, you don’t necessarily have to be using an Android phone for everything else in your life, just for running your AAPS loop.
+„Creierul” AAPS este o **aplicație** pe care o construiți dumneavoastră înșivă. Există instrucțiuni detaliate, pas cu pas, pentru aceasta. Apoi instalați **aplicația AAPS** pe un **telefon Android** [compatibil](../Getting-Started/Phones.md) (**1**). Mulți utilizatori preferă să aibă bucla pe un telefon separat de telefonul lor principal. Prin urmare, nu trebuie neapărat să folosiți un telefon Android pentru tot restul vieții dumneavoastră, ci doar pentru a rula bucla AAPS.
 
-The **Android smartphone** will also need to have another app installed on it as well as **AAPS**. This [additional app](../Getting-Started/CompatiblesCgms.md) receives glucose data from a sensor (**2**) by Bluetooth, and then sends the data internally on the phone to the **AAPS app**.
+Pe **telefonul Android** trebuie instalată și o altă aplicație, pe lângă **AAPS**. Această [aplicație suplimentară](../Getting-Started/CompatiblesCgms.md) primește date de glucoză de la un senzor (**2**) prin Bluetooth, apoi trimite datele intern, în telefon, către **aplicația AAPS**.
 
-**Aplicația AAPS** folosește un proces de luare a deciziilor (**algoritm**) din OpenAPS. Începătorii pornesc cu algoritmul de bază **oref0**, dar puteți trece la algoritmul mai nou **oref1** pe măsură ce avansați cu AAPS. Which algorithm you use (oref0 or oref1), depends on which suits your specific situation best.  In both cases, the algorithm takes into account multiple factors, and performs rapid calculations every time a new reading comes in from the sensor. The algorithm then sends instructions to the insulin pump (**3**) on how much insulin to deliver by Bluetooth. All the information can be sent by mobile data or Wi-Fi to the internet (**4**). This data can also be shared with followers if desired, and/or collected for analysis. Optionally, you can also pair a [smartwatch](../Getting-Started/Watches.md) (**5**) with the phone to see your data at a glance and, with some watches, send basic commands to **AAPS**.
+**Aplicația AAPS** folosește un proces de luare a deciziilor (**algoritm**) din OpenAPS. Începătorii pornesc cu algoritmul de bază **oref0**, dar puteți trece la algoritmul mai nou **oref1** pe măsură ce avansați cu AAPS. Algoritmul pe care îl folosiți (oref0 sau oref1) depinde de care se potrivește mai bine situației dumneavoastră specifice.  În ambele cazuri, algoritmul ține cont de mai mulți factori și face calcule rapide la fiecare valoare nouă primită de la senzor. Apoi algoritmul trimite pompei de insulină (**3**), prin Bluetooth, instrucțiuni despre cât de multă insulină să administreze. Toate informațiile pot fi trimise prin date mobile sau Wi-Fi pe internet (**4**). Aceste date pot fi partajate și cu urmăritori, dacă doriți, și/sau colectate pentru analiză. Opțional, puteți asocia cu telefonul și un [ceas inteligent](../Getting-Started/Watches.md) (**5**), pentru a vă vedea datele dintr-o privire și, cu unele ceasuri, pentru a trimite comenzi de bază către **AAPS**.
 
 ## Care sunt avantajele sistemului AAPS?
 
-The OpenAPS algorithm used by **AAPS** controls blood sugar levels in the absence of user input, according to the users’ defined parameters (important ones being basal rates, insulin sensitivity factors, insulin-to-carb ratios, duration of insulin activity etc.), reacting every 5 minutes to the new sensor data.
+Algoritmul OpenAPS folosit de **AAPS** controlează glicemia fără intervenția utilizatorului, conform parametrilor definiți de utilizator (cei importanți fiind ratele bazale, factorii de sensibilitate la insulină, raporturile insulină-carbohidrați, durata de acțiune a insulinei etc.), reacționând la fiecare 5 minute la noile date de la senzor.
 
-Some of the reported advantages of using **AAPS** are extensive fine-tunable options, **Automations** and increased transparency of the system for the patient/caregiver. This can result in better control over your diabetes (or that of someone you are caring for), which in turn may give improved quality of life and increased peace of mind.
+Unele dintre avantajele raportate ale folosirii **AAPS** sunt opțiunile numeroase care pot fi reglate fin, **automatizările** și transparența sporită a sistemului pentru pacient/îngrijitor. Acestea pot duce la un control mai bun al diabetului dumneavoastră (sau al celui al persoanei de care aveți grijă), ceea ce, la rândul lui, poate aduce o calitate a vieții mai bună și mai multă liniște.
 
-With investment of your time, **AAPS** can potentially lead to:
+Cu investiția timpului dumneavoastră, **AAPS** poate duce potențial la:
 
 - reducerea stresului și a poverii gestionării diabetului de tip 1;
 
-- reducing the multitude of mundane decisions that arise from type 1 diabetes;
+- reducerea multitudinii de decizii banale generate de diabetul de tip 1;
 
-- the provision of personalised and dynamic insulin dosing based on real-time data which can cut down the need for hypo treatments and reduce hyperglycemia episodes;
+- dozarea personalizată și dinamică a insulinei, pe baza datelor în timp real, care poate reduce nevoia de tratare a hipoglicemiilor și poate scădea episoadele de hiperglicemie;
 
-- an increased knowledge of insulin management and confidence to better fine tune your settings;
+- o cunoaștere mai bună a managementului insulinei și mai multă încredere pentru a vă ajusta mai bine setările;
 
 - posibilitatea de a crea setări automate (**automatizări**) adaptate stilului dumneavoastră de viață;
 
-- improved sleep quality and overall reduction in the frequency of nighttime interventions;
+- o calitate mai bună a somnului și o reducere generală a frecvenței intervențiilor pe timpul nopții;
 
-- remote monitoring and administration of insulin delivery for caregivers of type 1 diabetics; and
+- monitorizarea și administrarea de la distanță a insulinei pentru îngrijitorii persoanelor cu diabet de tip 1; și
 
-- streamlining of all your portable diabetic equipment (continuous glucose monitor receiver and insulin controlling devices) by using an Android phone controlled by **AAPS**.
+- reunirea întregului echipament portabil pentru diabet (receptorul de monitorizare continuă a glucozei și dispozitivele de control al insulinei) prin folosirea unui telefon Android controlat de **AAPS**.
 
 
-Ultimately, **AAPS** can empower individuals to better manage their diabetes, resulting in stable blood sugars and improved long term health outcomes.
+În cele din urmă, **AAPS** poate oferi persoanelor posibilitatea de a-și gestiona mai bine diabetul, ceea ce duce la glicemii stabile și la rezultate mai bune pe termen lung pentru sănătate.
 
-### Specific advantages include:
+### Printre avantajele specifice se numără:
 
 #### 1) Siguranță integrată
 Pentru a citi despre funcțiile de siguranță ale algoritmilor, numiți oref0 și oref1, [faceți clic aici](https://openaps.org/reference-design/). Utilizatorul controlează propriile limite de siguranță.
 
 #### 2) Flexibilitatea echipamentelor
 
-**AAPS** works with a wide range of insulin pumps and sensors and offers flexibility as life changes. So for example, if you develop an allergy to Dexcom sensor patch glue, you could switch to using a Libre sensor instead. Users don't have to rebuild or reinstall the **AAPS** app, just select a different pump or BG source in **Configuration** to change your hardware. **AAPS** is independent of particular pump drivers and also contains a "virtual pump" so users can safely experiment before using it on themselves.
+**AAPS** funcționează cu o gamă largă de pompe de insulină și senzori și oferă flexibilitate pe măsură ce viața se schimbă. Așadar, de exemplu, dacă dezvoltați o alergie la adezivul plasturelui senzorului Dexcom, puteți trece la un senzor Libre. Utilizatorii nu trebuie să reconstruiască sau să reinstaleze aplicația **AAPS**; este suficient să selecteze o altă pompă sau o altă sursă de glicemie în **Configurație** pentru a-și schimba echipamentul. **AAPS** este independent de driverele unei anumite pompe și conține și o „pompă virtuală”, astfel încât utilizatorii pot experimenta în siguranță înainte de a o folosi pe ei înșiși.
 
 #### 3) Foarte personalizabil, cu parametri largi
 
-Users can easily add or remove modules or functionality, and **AAPS** can be used in both open and closed loop mode. Here are some examples of the possibilities with the **AAPS** system:
+Utilizatorii pot adăuga sau elimina cu ușurință module sau funcții, iar **AAPS** poate fi folosit atât în modul de buclă deschisă, cât și în modul de buclă închisă. Iată câteva exemple de posibilități oferite de sistemul **AAPS**:
 
  a) Posibilitatea de a seta o țintă de **glicemie** mai mică cu 30 de minute înainte de masă; puteți seta ținta până la 72 mg/dL (4,0 mmol/L).
 
- b) Dacă aveți rezistență la insulină și glicemii mari, **AAPS** vă permite să setați o regulă de **automatizare** care se activează când glicemia crește peste 8 mmol/L (144 mg/dL) și trece (de exemplu) la un profil de 120% (rezultă o creștere cu 20% a bazalei și o întărire a celorlalți factori, comparativ cu setarea normală a **profilului** dumneavoastră). The automation will last according to the scheduled time you set. Such an automation could be set to only be active on certain days of the week, at certain times of day, and even at certain locations.
+ b) Dacă aveți rezistență la insulină și glicemii mari, **AAPS** vă permite să setați o regulă de **automatizare** care se activează când glicemia crește peste 8 mmol/L (144 mg/dL) și trece (de exemplu) la un profil de 120% (rezultă o creștere cu 20% a bazalei și o întărire a celorlalți factori, comparativ cu setarea normală a **profilului** dumneavoastră). Automatizarea va dura conform intervalului de timp programat de dumneavoastră. O astfel de automatizare poate fi setată să fie activă doar în anumite zile ale săptămânii, la anumite ore și chiar în anumite locații.
 
  c) Dacă copilul dumneavoastră sare pe o trambulină fără să vă anunțe dinainte, **AAPS** permite suspendarea insulinei pentru o perioadă setată, direct din telefon.
 
- d) După reconectarea unei pompe cu tub care a fost deconectată pentru înot, **AAPS** va calcula insulina bazală pe care ați pierdut-o cât timp pompa a fost deconectată și o va administra cu grijă, în funcție de glicemia dumneavoastră actuală. Any insulin not required can be overridden by just “cancelling” the missed basal.
+ d) După reconectarea unei pompe cu tub care a fost deconectată pentru înot, **AAPS** va calcula insulina bazală pe care ați pierdut-o cât timp pompa a fost deconectată și o va administra cu grijă, în funcție de glicemia dumneavoastră actuală. Orice insulină care nu este necesară poate fi anulată simplu, prin „anularea” bazalei ratate.
 
  e) **AAPS** vă permite să setați profiluri diferite pentru situații diferite și să treceți ușor de la unul la altul. De exemplu, funcțiile care ajută algoritmul să scadă mai repede o glicemie mare (cum ar fi super-micro-bolusurile („**SMB**”) și mesele neanunțate („**UAM**”)) pot fi setate să funcționeze doar ziua, dacă vă îngrijorează hipoglicemiile din timpul nopții.
 
-These are all examples, the full range of features gives huge flexibility for daily life including sport, illness, hormone cycles _etc_. Ultimately, it is for the user to decide how to use this flexibility, and there is no one-size-fits-all automation for this.
+Acestea sunt doar exemple; gama completă de funcții oferă o flexibilitate uriașă pentru viața de zi cu zi, inclusiv pentru sport, boală, cicluri hormonale _etc_. În cele din urmă, utilizatorul decide cum folosește această flexibilitate și nu există o automatizare potrivită pentru toată lumea.
 
-#### 4) Remote monitoring
-There are multiple possible monitoring channels (Sugarmate, Dexcom Follow, xDrip, Android Auto _etc._) which are useful for parents/carers and adults in certain scenarios (sleeping/driving) who need customisable alerts. In some apps (xDrip) you can also turn alarms off totally, which is great if you have a new sensor “soaking” or settling down that you don’t want to loop with yet.
+#### 4) Monitorizare la distanță
+Există mai multe canale posibile de monitorizare (Sugarmate, Dexcom Follow, xDrip, Android Auto _etc._), utile pentru părinți/îngrijitori și pentru adulți în anumite situații (somn/condus) care au nevoie de alerte personalizabile. În unele aplicații (xDrip) puteți dezactiva complet și alarmele, ceea ce este foarte util dacă aveți un senzor nou care se „stabilizează” și cu care nu doriți încă să folosiți bucla.
 
-#### 5) Remote control
-Un avantaj important al **AAPS** față de sistemele comerciale este că urmăritorii pot trimite o gamă largă de comenzi înapoi către sistemul **AAPS**, folosind comenzi text (SMS) autentificate sau o aplicație **AAPSClient** asociată. This feature is used extensively by parents of kids with type 1 diabetes who use **AAPS**.
+#### 5) Control de la distanță
+Un avantaj important al **AAPS** față de sistemele comerciale este că urmăritorii pot trimite o gamă largă de comenzi înapoi către sistemul **AAPS**, folosind comenzi text (SMS) autentificate sau o aplicație **AAPSClient** asociată. Această funcție este folosită intens de părinții copiilor cu diabet de tip 1 care folosesc **AAPS**.
 
-The remote control features can be very useful: for example, in the playground, if you want to pre-bolus for a snack from your own phone, and your child is busy playing. It is also possible to monitor the system from a smartwatch (_e.g._ Garmin) or send basic commands from it (_e.g._ a Wear OS watch such as the Samsung Galaxy Watch).
+Funcțiile de control de la distanță pot fi foarte utile: de exemplu, în locul de joacă, dacă vreți să faceți un pre-bolus pentru o gustare de pe propriul telefon, iar copilul dumneavoastră este ocupat cu jocul. Este posibil și să monitorizați sistemul de pe un ceas inteligent (_de ex._ Garmin) sau să trimiteți comenzi de bază de pe acesta (_de ex._ un ceas Wear OS, precum Samsung Galaxy Watch).
 
-#### 6) No commercial constraints, due to open application interfaces
-Beyond the use of an open-source approach, which allows the source code of **AAPS** to be viewed at any time, the general principle of providing open programming interfaces gives other developers the opportunity to contribute new ideas too. **AAPS** este strâns integrat cu Nightscout. This accelerates development and allows users to add on features to make life with diabetes even more convenient. Exemple bune de astfel de integrări sunt [Nightscout](https://nightscout.github.io/), [Nightscout Reporter](https://nightscout-reporter.zreptil.de/), xDrip, [M5 stack](https://github.com/mlukasek/M5_NightscoutMon/wiki) etc. There is ongoing dialogue between open-source developers and those developing commercial systems. Many of the OS-AID innovations are gradually adopted by commercial systems, where developments are understandably slower, partly because interfaces between systems from different companies (pumps, apps, sensors _etc_) need to be carefully negotiated and licenced. This can also slow innovations which are convenient for the patient (or a small sub-population of patients, who have a very specific requirement) but do not generate any sizable profit.
+#### 6) Fără constrângeri comerciale, datorită interfețelor de aplicație deschise
+Pe lângă abordarea open-source, care permite vizualizarea în orice moment a codului sursă al **AAPS**, principiul general de a oferi interfețe de programare deschise le dă și altor dezvoltatori ocazia să contribuie cu idei noi. **AAPS** este strâns integrat cu Nightscout. Aceasta accelerează dezvoltarea și le permite utilizatorilor să adauge funcții care fac viața cu diabet și mai comodă. Exemple bune de astfel de integrări sunt [Nightscout](https://nightscout.github.io/), [Nightscout Reporter](https://nightscout-reporter.zreptil.de/), xDrip, [M5 stack](https://github.com/mlukasek/M5_NightscoutMon/wiki) etc. Există un dialog continuu între dezvoltatorii open-source și cei care dezvoltă sisteme comerciale. Multe dintre inovațiile OS-AID sunt adoptate treptat de sistemele comerciale, unde evoluțiile sunt, de înțeles, mai lente, în parte pentru că interfețele dintre sistemele diferitelor companii (pompe, aplicații, senzori _etc_) trebuie negociate și licențiate cu atenție. Aceasta poate încetini și inovațiile comode pentru pacient (sau pentru un mic grup de pacienți cu o nevoie foarte specifică), dar care nu aduc un profit important.
 
 #### 7) Interfață detaliată a aplicației
-With **AAPS** it is easy to keep track of things like: pump insulin levels, cannula age, sensor age, pump battery age, insulin-on-board _etc_. Many actions can be done through the **AAPS** app (priming the pump, disconnecting the pump _etc_.), instead of on the pump itself, which means the pump can stay in your pocket or belt (or that of someone you are caring for).
+Cu **AAPS** este ușor să țineți evidența unor lucruri precum: nivelul de insulină din pompă, vechimea canulei, vechimea senzorului, vechimea bateriei pompei, insulina activă (IOB) _etc_. Multe acțiuni pot fi făcute prin aplicația **AAPS** (amorsarea pompei, deconectarea pompei _etc_.), în loc de pe pompa însăși, ceea ce înseamnă că pompa poate rămâne în buzunar sau la curea (sau ale persoanei de care aveți grijă).
 
-#### 8) Accessibility and affordability
-**AAPS** gives people who currently can’t afford to self-fund, or don’t have funding/insurance, access to a hybrid closed looping system which is conceptually years ahead, in terms of development, of the commercial systems. You currently need a reporting server (Nightscout or Tidepool) to set up **AAPS**, although it is not required for day-to-day running of the **AAPS** loop. Many people continue to use Nightscout for collecting their data, and for remote monitoring. Although **AAPS** itself is free, setting up Nightscout through one of the various platforms may incur a fee (€0 - €12), depending on what level of support you want (see comparison table) and whether you want to keep using Nightscout after setup or not. **AAPS** works with a wide range of affordable (starting from approx €150) [Android phones](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true). Different versions are available for specific locations and languages, and AAPS can also be used by people who are [blind](#accessibility-for-users-aaps-who-are-partially-or-completely-blind).
+#### 8) Accesibilitate și costuri accesibile
+**AAPS** oferă persoanelor care în prezent nu își pot permite să se autofinanțeze sau nu au finanțare/asigurare acces la un sistem de buclă închisă hibridă care, conceptual, este cu ani înaintea sistemelor comerciale din punct de vedere al dezvoltării. În prezent aveți nevoie de un server de raportare (Nightscout sau Tidepool) pentru a configura **AAPS**, deși acesta nu este necesar pentru funcționarea zilnică a buclei **AAPS**. Multe persoane continuă să folosească Nightscout pentru colectarea datelor și pentru monitorizarea la distanță. Deși **AAPS** în sine este gratuit, configurarea Nightscout printr-una dintre diversele platforme poate implica o taxă (0 - 12 €), în funcție de nivelul de asistență dorit (consultați tabelul comparativ) și de dorința dumneavoastră de a continua sau nu să folosiți Nightscout după configurare. **AAPS** funcționează cu o gamă largă de [telefoane Android](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) accesibile (începând de la aproximativ 150 €). Sunt disponibile versiuni diferite pentru anumite locații și limbi, iar AAPS poate fi folosit și de persoane [nevăzătoare](#accessibility-for-users-aaps-who-are-partially-or-completely-blind).
 
-#### 9) Support
-No automated insulin delivery system is perfect. Commercial and open-source systems share many common glitches in both communications and temporary hardware failure. There is support available from community of AAPS users on Facebook, Discord and GitHub who designed, developed and are currently using **AAPS**, all over the world. There are also Facebook support groups and help from clinic/commercial companies for the commercial APS systems -  it is worth speaking to the users, or former users of these systems to get feedback on the common glitches, the quality of the education programme and the level of ongoing support provided.
+#### 9) Asistență
+Niciun sistem automat de administrare a insulinei nu este perfect. Sistemele comerciale și cele open-source au multe defecțiuni comune, atât în comunicare, cât și prin defectări temporare ale echipamentului. Comunitatea utilizatorilor AAPS de pe Facebook, Discord și GitHub, care au conceput, dezvoltat și folosesc în prezent **AAPS** în toată lumea, oferă sprijin. Există și grupuri de asistență pe Facebook, precum și ajutor din partea clinicilor sau a companiilor comerciale pentru sistemele APS comerciale. Merită să vorbiți cu utilizatorii actuali sau foști ai acestor sisteme, pentru a afla care sunt defecțiunile frecvente, cât de bun este programul de instruire și ce nivel de asistență continuă este oferit.
 
 #### 10) Predictibilitate, transparență și siguranță
-**AAPS** is transparent, logical and predictable, which may make it easier to know when a setting is wrong, and to adjust it accordingly. You can see exactly what the system is doing, why it is doing it, and set its operational limits, which puts the control (and responsibility) in your hands. This can provide the user with confidence, and a sounder sleep.
+**AAPS** este transparent, logic și predictibil, ceea ce poate face mai ușor de observat când o setare este greșită și de ajustat în consecință. Puteți vedea exact ce face sistemul și de ce o face și puteți stabili limitele lui de funcționare, ceea ce pune controlul (și responsabilitatea) în mâinile dumneavoastră. Aceasta le poate da utilizatorilor încredere și un somn mai liniștit.
 
-#### 11) Access to advanced features through development (dev) modes including full closed loop
-Această documentație **AAPS** se concentrează pe ramura principală **„master”** a **AAPS**. However, research and development is going on all the time. More experienced users may wish to explore the experimental features in the **development** branch. The development innovations focus on strategies for full closed looping (not having to bolus for meals _etc._), and generally trying to make life with type 1 diabetes as convenient as possible.
+#### 11) Acces la funcții avansate prin modurile de dezvoltare (dev), inclusiv bucla închisă completă
+Această documentație **AAPS** se concentrează pe ramura principală **„master”** a **AAPS**. Cu toate acestea, cercetarea și dezvoltarea continuă tot timpul. Utilizatorii mai experimentați pot dori să exploreze funcțiile experimentale din ramura de **dezvoltare**. Inovațiile din dezvoltare se concentrează pe strategii pentru bucla închisă completă (fără a mai fi nevoie de bolus pentru mese _etc._) și, în general, pe încercarea de a face viața cu diabet de tip 1 cât mai comodă.
 
-#### 12) Ability to contribute yourself to further improvements
-Type 1 diabetes can be highly frustrating and isolating. Having control over your own diabetes tech, with the possibility to “pay it forward” as soon as you are making progress by helping others on their journey can be really rewarding. You can educate yourself, discover the roadblocks and look for, and even contribute, to new developments and the documentation. There will be others in the community with the same quest that you can bounce ideas off and work with. Aceasta este esența #WeAreNotWaiting.
+#### 12) Posibilitatea de a contribui personal la îmbunătățiri ulterioare
+Diabetul de tip 1 poate fi foarte frustrant și izolant. Să aveți controlul asupra propriei tehnologii pentru diabet, cu posibilitatea de a „oferi mai departe” ajutor altora de îndată ce progresați, poate fi foarte satisfăcător. Vă puteți instrui singuri, puteți descoperi obstacolele, puteți căuta noutăți și chiar puteți contribui la dezvoltări noi și la documentație. În comunitate vor fi și alte persoane cu același scop, cu care puteți schimba idei și colabora. Aceasta este esența #WeAreNotWaiting.
 
 ## Cum se compară AAPS cu MDI și cu bucla deschisă?
 
-Multiple daily injections (MDI, (a) in **Figure 2** below) usually involve giving an injection of a long-lasting insulin (_e.g._ Tresiba) once a day, with injections of faster-acting insulin (_e.g._ Novorapid, Fiasp) at mealtimes, or for corrections. Open pumping (b) involves using a pump to deliver basal at pre-programmed rates of rapid-acting insulin, and then boluses through the pump at mealtimes or for corrections. The basics of a looping system are that the looping app uses the sensor glucose data to instruct the pump to stop insulin delivery when it predicts you are heading for a low, and to give you extra insulin if your glucose levels are rising and predicted to go too high (c). Although this figure is oversimplified compared to real-life, it aims to demonstrate the key differences of the approaches. It is possible to achieve exceptionally good glucose control with any of these three approaches.
+Injecțiile zilnice multiple (MDI, (a) în **Figura 2** de mai jos) înseamnă de obicei o injecție de insulină cu acțiune lungă (_de ex._ Tresiba) o dată pe zi, plus injecții de insulină cu acțiune mai rapidă (_de ex._ Novorapid, Fiasp) la mese sau pentru corecții. Administrarea cu pompă fără buclă (b) înseamnă folosirea unei pompe pentru a administra bazala cu insulină cu acțiune rapidă la rate programate în prealabil, apoi bolusuri prin pompă la mese sau pentru corecții. Principiul unui sistem de buclă este că aplicația de buclă folosește datele de glucoză de la senzor pentru a comanda pompei să oprească administrarea insulinei când prezice că vă îndreptați spre o hipoglicemie și pentru a vă da insulină suplimentară când glicemia crește și se prevede că va ajunge prea sus (c). Deși această figură este simplificată excesiv față de viața reală, scopul ei este să arate diferențele esențiale dintre abordări. Se poate obține un control excepțional de bun al glicemiei cu oricare dintre aceste trei abordări.
 
-![21-06-23 AAPS glucose MDI etc](../images/basic-overview-mdi-open-and-closed-loop.png)
-
-
-**Figura 2**. Basic overview of (a) MDI, (b) open-loop pumping and (c) hybrid closed loop pumping.
-
-## How does AAPS compare to other looping systems?
-
-As of June 25 2023, there are four major open source closed loop systems available: [OpenAPS](https://openaps.readthedocs.io/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) and [Trio](https://triodocs.org), (formerly FreeAPS X). The features of the different systems are shown in the table below:
+![21-06-23 AAPS glicemie MDI etc](../images/basic-overview-mdi-open-and-closed-loop.png)
 
 
-| Device type | Nume                                                                        | [AAPS](https://wiki.aaps.app)              | [Buclă](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)               |
-| ----------- | --------------------------------------------------------------------------- | ------------------------------------------ | -------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ |
-| Telefon     | Android                                                                     | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| Telefon     | iPhone                                                                      | ![indisponibil](../images/unavailable.png) | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| Rig         | tiny computer (1)                                                           | ![indisponibil](../images/unavailable.png) | ![indisponibil](../images/unavailable.png)   | ![disponibil](../images/available.png)                | ![indisponibil](../images/unavailable.png) |
-| PUMP        | [Dana I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                         | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| PUMP        | [Dana RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)                        | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| PUMP        | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)                          | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| PUMP        | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)                         | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| PUMP        | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)                         | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| PUMP        | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                               | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| PUMP        | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                                 | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| PUMP        | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md)            | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| PUMP        | [Medtrum TouchCare 300U](../CompatiblePumps/MedtrumNano.md)                 | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| PUMP        | [Roche Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)                | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| PUMP        | [Roche Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)               | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| PUMP        | [Medtronic mai vechi](../CompatiblePumps/MedtronicPump.md)                  | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![disponibil](../images/available.png)                | ![disponibil](../images/available.png)     |
-| PUMP        | [Equil 5.3](../CompatiblePumps/Equil5.3.md)                                 | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| PUMP        | [CareLevo](../CompatiblePumps/CareLevo.md)                                  | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| PUMP        | [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)                           | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| CGM         | [Dexcom G7/One+/Stelo](../CompatibleCgms/DexcomG7.md)                       | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| CGM         | [Dexcom One](../CompatibleCgms/DexcomG6.md)                                 | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| CGM         | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                  | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![disponibil](../images/available.png)                | ![disponibil](../images/available.png)     |
-| CGM         | [Libre 3/3+](../CompatibleCgms/Libre3.md)                                   | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| CGM         | [Libre 2/2+](../CompatibleCgms/Libre2.md)                                   | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| CGM         | [Libre 1](../CompatibleCgms/Libre1.md)                                      | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| CGM         | [Eversense](../CompatibleCgms/Eversense.md)                                 | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
-| CGM         | [MM640g/MM630g](../CompatibleCgms/MM640g.md)                                | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| CGM         | [PocTech](../CompatibleCgms/PocTech.md)                                     | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| CGM         | [Ottai](../CompatibleCgms/OttaiM8.md)                                       | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| CGM         | [Syai Tag](../CompatibleCgms/SyaiTagX1.md)                                  | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
-| CGM         | [Nightscout ca sursă de glicemie](../CompatibleCgms/CgmNightscoutUpload.md) | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![disponibil](../images/available.png)                | ![disponibil](../images/available.png)     |
+**Figura 2**. Prezentare generală a (a) MDI, (b) administrării cu pompă în buclă deschisă și (c) administrării cu pompă în buclă închisă hibridă.
+
+## Cum se compară AAPS cu alte sisteme de buclă?
+
+La 25 iunie 2023, existau patru sisteme majore open-source de buclă închisă: [OpenAPS](https://openaps.readthedocs.io/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) și [Trio](https://triodocs.org) (fostul FreeAPS X). Caracteristicile diferitelor sisteme sunt prezentate în tabelul de mai jos:
+
+
+| Tip de dispozitiv | Nume                                                                        | [AAPS](https://wiki.aaps.app)              | [Buclă](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)               |
+| ----------------- | --------------------------------------------------------------------------- | ------------------------------------------ | -------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ |
+| Telefon           | Android                                                                     | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| Telefon           | iPhone                                                                      | ![indisponibil](../images/unavailable.png) | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| Rig               | minicomputer (1)                                                            | ![indisponibil](../images/unavailable.png) | ![indisponibil](../images/unavailable.png)   | ![disponibil](../images/available.png)                | ![indisponibil](../images/unavailable.png) |
+| PUMP              | [Dana I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                         | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| PUMP              | [Dana RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)                        | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| PUMP              | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)                          | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| PUMP              | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)                         | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| PUMP              | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)                         | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| PUMP              | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                               | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| PUMP              | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                                 | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| PUMP              | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md)            | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| PUMP              | [Medtrum TouchCare 300U](../CompatiblePumps/MedtrumNano.md)                 | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| PUMP              | [Roche Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)                | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| PUMP              | [Roche Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)               | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| PUMP              | [Medtronic mai vechi](../CompatiblePumps/MedtronicPump.md)                  | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![disponibil](../images/available.png)                | ![disponibil](../images/available.png)     |
+| PUMP              | [Equil 5.3](../CompatiblePumps/Equil5.3.md)                                 | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| PUMP              | [CareLevo](../CompatiblePumps/CareLevo.md)                                  | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| PUMP              | [AP550](../CompatiblePumps/AP550-Insulin-Pump.md)                           | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| CGM               | [Dexcom G7/One+/Stelo](../CompatibleCgms/DexcomG7.md)                       | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| CGM               | [Dexcom One](../CompatibleCgms/DexcomG6.md)                                 | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| CGM               | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                  | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![disponibil](../images/available.png)                | ![disponibil](../images/available.png)     |
+| CGM               | [Libre 3/3+](../CompatibleCgms/Libre3.md)                                   | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| CGM               | [Libre 2/2+](../CompatibleCgms/Libre2.md)                                   | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| CGM               | [Libre 1](../CompatibleCgms/Libre1.md)                                      | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| CGM               | [Eversense](../CompatibleCgms/Eversense.md)                                 | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![indisponibil](../images/unavailable.png)            | ![disponibil](../images/available.png)     |
+| CGM               | [MM640g/MM630g](../CompatibleCgms/MM640g.md)                                | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| CGM               | [PocTech](../CompatibleCgms/PocTech.md)                                     | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| CGM               | [Ottai](../CompatibleCgms/OttaiM8.md)                                       | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| CGM               | [Syai Tag](../CompatibleCgms/SyaiTagX1.md)                                  | ![disponibil](../images/available.png)     | ![indisponibil](../images/unavailable.png)   | ![indisponibil](../images/unavailable.png)            | ![indisponibil](../images/unavailable.png) |
+| CGM               | [Nightscout ca sursă de glicemie](../CompatibleCgms/CgmNightscoutUpload.md) | ![disponibil](../images/available.png)     | ![disponibil](../images/available.png)       | ![disponibil](../images/available.png)                | ![disponibil](../images/available.png)     |
 
 _Note la tabel:_
-1. A **rig** is a small computer which you carry around with you, without a monitor. Un tip de dispozitiv acceptat este Intel Edison + Explorer Board, iar celălalt este Raspberry Pi + Explorer HAT sau Adafruit RFM69HCW Bonnet. The first APS systems were based on this setup, as mobile phones were not capable of running the required algorithms. Use of these systems has declined, as the setup on mobile phones has become easier, and phones have a display included. Intel has also stopped selling the Intel Edison. The excellent OpenAPS algorithms **oref0** and **oref1** are now incorporated in AAPS and Trio.
+1. Un **rig** este un computer mic pe care îl purtați la dumneavoastră, fără monitor. Un tip de dispozitiv acceptat este Intel Edison + Explorer Board, iar celălalt este Raspberry Pi + Explorer HAT sau Adafruit RFM69HCW Bonnet. Primele sisteme APS s-au bazat pe această configurație, deoarece telefoanele mobile nu erau capabile să ruleze algoritmii necesari. Folosirea acestor sisteme a scăzut, deoarece configurarea pe telefoanele mobile a devenit mai ușoară, iar telefoanele au deja un ecran. De asemenea, Intel a oprit vânzarea Intel Edison. Excelenții algoritmi OpenAPS **oref0** și **oref1** sunt acum încorporați în AAPS și în Trio.
 
 
-An international peer-reviewed consensus statement containing practical guidance on open source looping was written by and for health-care professionals, and published in a leading medical journal in 2022: [_Lancet Diabetes Endocrinol_, 2022; 10: 58–74](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_). It is well worth a read (including for your diabetes clinic) and summarizes the main technical differences between the different open-source hybrid closed loop systems.
+O declarație de consens internațională, evaluată de experți, cu îndrumări practice privind bucla open-source, a fost scrisă de și pentru profesioniștii din domeniul sănătății și publicată într-o revistă medicală de prim rang în 2022: [_Lancet Diabetes Endocrinol_, 2022; 10: 58–74](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_). Merită citit (inclusiv de clinica dumneavoastră de diabet) și rezumă principalele diferențe tehnice dintre diferitele sisteme open-source de buclă închisă hibridă.
 
-It is hard to get a “feel” for any system without using it, or talking to others who are using it, so do reach out to others on Facebook/Discord and ask. Most people find that **AAPS** is incredibly sophisticated in comparison to other hybrid closed loop systems (particularly the commercial systems), with a huge number of potentially customizable settings and features, discussed above. Some people can find this a little overwhelming at the beginning, but there is no rush to investigate all the possibilities at once. You can progress as slowly or as fast as you would like, and there is help available at every step of the way.
+Este greu să vă faceți o idee despre un sistem fără să îl folosiți sau fără să discutați cu alte persoane care îl folosesc, așa că nu ezitați să le contactați pe Facebook/Discord și să le întrebați. Majoritatea persoanelor consideră că **AAPS** este incredibil de sofisticat în comparație cu alte sisteme de buclă închisă hibridă (în special cu cele comerciale), cu un număr mare de setări și funcții potențial personalizabile, discutate mai sus. Unele persoane pot găsi acest lucru puțin copleșitor la început, dar nu este nevoie să vă grăbiți să investigați toate posibilitățile deodată. Puteți avansa cât de lent sau cât de repede doriți și aveți ajutor la fiecare pas.
 
 
-## Does AAPS use artificial intelligence or any learning algorithm?
+## Folosește AAPS inteligență artificială sau vreun algoritm de învățare?
 
-The current version of **AAPS** (4.0) does not have any machine learning algorithms, multiple-parameter insulin response models, or artificial intelligence. As such, the system is open and transparent in how it works, and has the ability to be understood not just by experts, but also by clinicians and patients. It also means that if you have a sharply varying schedule (maybe switching from a stressful week at work to a relaxing holiday) and are likely to need a significantly different amount of insulin, you can immediately switch **AAPS** to run a weaker/stronger customized profile. A ‘learning system’ will do this adjustment for you automatically, but is likely to take longer to adjust the insulin delivery.
+Versiunea curentă a **AAPS** (4.0) nu are algoritmi de învățare automată, modele de răspuns la insulină cu mai mulți parametri și nici inteligență artificială. Astfel, sistemul este deschis și transparent în modul de funcționare și poate fi înțeles nu doar de experți, ci și de medici și de pacienți. Aceasta înseamnă și că, dacă aveți un program foarte variabil (de exemplu, treceți de la o săptămână stresantă la serviciu la o vacanță relaxantă) și probabil veți avea nevoie de o cantitate semnificativ diferită de insulină, puteți trece imediat **AAPS** la un profil personalizat mai slab/mai puternic. Un „sistem cu învățare” face acest reglaj automat în locul dumneavoastră, dar probabil că îi ia mai mult timp să ajusteze administrarea insulinei.
 
 (which-system-is-right-for-me-or-my-dependent)=
-## Which system is right for me or someone I am caring for?
+## Care sistem este potrivit pentru mine sau pentru persoana de care am grijă?
 
-Practically, your choice of system is often restricted by which pump you already have, or can obtain from your medical provider, and your choice of phone (Apple or Android). If you don’t yet have a pump you have the biggest choice of systems. Technology is continually evolving, pumps are being discontinued and new pumps and sensors are being released. Most open-source systems work with the main sensors (Libre and Dexcom) or are quickly adapted to work with new sensors a year or so after they are released (with a bit of time delay for safety and stability testing).
+În practică, alegerea sistemului este adesea limitată de pompa pe care o aveți deja sau pe care o puteți obține de la furnizorul dumneavoastră medical, precum și de alegerea telefonului (Apple sau Android). Dacă nu aveți încă o pompă, aveți cea mai largă alegere de sisteme. Tehnologia evoluează continuu, unele pompe sunt retrase de pe piață, iar pompe și senzori noi sunt lansați. Majoritatea sistemelor open-source funcționează cu senzorii principali (Libre și Dexcom) sau sunt adaptate rapid pentru senzori noi, la aproximativ un an după lansarea lor (cu o mică întârziere pentru testele de siguranță și stabilitate).
 
-Most **AAPS** users report more time in range, HbA1c reductions, as well as quality of life improvements from having a system that can auto-adjust basal rates overnight during sleep, and this is true for most hybrid closed loop systems. Some people have a preference for a very simple system which is not very customizable (which means you may prefer a commercial system), and others find this lack of control very frustrating (you may prefer an open-source system). If you (or someone you are caring for) are newly diagnosed, a common route is to get used to using MDI plus a glucose sensor first, then progress to a pump which has the potential for looping, then progress to **AAPS**, but some people (especially small kids) may go straight to a pump.
+Majoritatea utilizatorilor **AAPS** raportează mai mult timp în interval, scăderea HbA1c și o calitate a vieții mai bună datorită unui sistem care poate ajusta automat ratele bazale în timpul nopții, în somn, iar acest lucru este valabil pentru majoritatea sistemelor de buclă închisă hibridă. Unele persoane preferă un sistem foarte simplu, care nu este prea personalizabil (ceea ce înseamnă că ați putea prefera un sistem comercial), iar altele găsesc această lipsă de control foarte frustrantă (ați putea prefera un sistem open-source). Dacă dumneavoastră (sau persoana de care aveți grijă) ați fost diagnosticat recent, un traseu obișnuit este să vă obișnuiți mai întâi cu MDI plus un senzor de glucoză, apoi să treceți la o pompă care are potențialul de a lucra în buclă, apoi la **AAPS**, dar unele persoane (în special copiii mici) pot trece direct la o pompă.
 
-It is important to note that the **AAPS** user needs to be proactive to troubleshoot and fix problems themselves, with help from the community. This is a very different mindset to that when using a commercial system. With **AAPS** a user has more control, but also the responsibility, and needs to be comfortable with that.
+Este important de reținut că utilizatorul **AAPS** trebuie să fie proactiv în depanarea și remedierea problemelor, cu ajutorul comunității. Aceasta este o mentalitate foarte diferită de cea necesară atunci când folosiți un sistem comercial. Cu **AAPS**, utilizatorul are mai mult control, dar și responsabilitate, și trebuie să se simtă confortabil cu aceasta.
 
 ## Este sigur să folosiți sisteme open-source precum AAPS?
 
 ### Siguranța sistemului AAPS
-O întrebare mai exactă este probabil „este sigur **în comparație** cu sistemul meu actual de administrare a insulinei?”, deoarece nicio metodă de administrare a insulinei nu este lipsită de riscuri. There are many checks and balances in place with **AAPS**. A recent [paper](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375) looked at the use of **AAPS** in a computer-simulated setup, which was an effective way to objectively trial how safe and effective the system is. More generally, many thousands of individuals worldwide are using open-source automated-insulin delivery systems, and uptake continues to increase globally.
+O întrebare mai exactă este probabil „este sigur **în comparație** cu sistemul meu actual de administrare a insulinei?”, deoarece nicio metodă de administrare a insulinei nu este lipsită de riscuri. **AAPS** are multe mecanisme de verificare și echilibrare. O [lucrare](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375) recentă a analizat folosirea **AAPS** într-o configurație simulată pe computer, ceea ce a fost o modalitate eficientă de a testa obiectiv cât de sigur și eficient este sistemul. Mai general, multe mii de persoane din întreaga lume folosesc sisteme open-source de administrare automată a insulinei, iar adoptarea continuă să crească la nivel global.
 
-Any device that uses radio communications could be hacked, and this is true for a non-looping insulin pump as well. Currently, we are not aware of anyone attempting to harm individuals by hacking their diabetes-related medical equipment. However, there are multiple ways to protect against such risks:
+Orice dispozitiv care folosește comunicații radio poate fi piratat, iar acest lucru este valabil și pentru o pompă de insulină fără buclă. În prezent, nu cunoaștem pe nimeni care să încerce să facă rău altor persoane prin piratarea echipamentelor lor medicale pentru diabet. Cu toate acestea, există mai multe modalități de a vă proteja împotriva unor astfel de riscuri:
 
-1.  In the pump settings, limit both the max bolus allowed and max temporary basal settings to amounts that you believe are safest. These are hard limits that we do not believe any malicious hacker could circumvent.
+1.  În setările pompei, limitați atât bolusul maxim permis, cât și bazala temporară maximă la valori pe care le considerați cele mai sigure. Acestea sunt limite stricte despre care credem că niciun pirat rău intenționat nu le poate ocoli.
 
-2.  Set your CGM alarms enabled for both highs and lows.
+2.  Activați alarmele CGM atât pentru valori mari, cât și pentru valori mici.
 
-3.  Monitorizați online administrarea insulinei. Nightscout users can set additional alarms to alert for a wide variety of conditions, including conditions that are much more likely to occur than a malicious attack. In addition to highs and lows, Nightscout can display diagnostic data useful for verifying that the pump is operating as desired, including current IOB, pump temporary basal history, pump bolus history. It can also be configured to proactively alert users to undesirable conditions, such as predicted highs and lows, low insulin reservoir, and low pump battery.
+3.  Monitorizați online administrarea insulinei. Utilizatorii Nightscout pot seta alarme suplimentare pentru o gamă largă de situații, inclusiv situații mult mai probabile decât un atac rău intenționat. Pe lângă valorile mari și mici, Nightscout poate afișa date de diagnosticare utile pentru a verifica dacă pompa funcționează conform dorinței, inclusiv IOB curentă, istoricul bazalelor temporare ale pompei și istoricul bolusurilor pompei. Poate fi configurat și să avertizeze proactiv utilizatorii despre situații nedorite, cum ar fi glicemii mari sau mici prevăzute, nivel scăzut de insulină în rezervor și baterie scăzută a pompei.
 
-If a malicious attack was made on your insulin pump, these strategies would significantly mitigate the risk. Every potential **AAPS** user needs to weigh the risks associated with using **AAPS**, versus the risks of using a different system.
+Dacă s-ar face un atac rău intenționat asupra pompei dumneavoastră de insulină, aceste strategii ar reduce semnificativ riscul. Fiecare potențial utilizator **AAPS** trebuie să cântărească riscurile asociate cu folosirea **AAPS** față de riscurile folosirii unui alt sistem.
 
-#### Safety considerations around improving blood glucose control too fast
+#### Considerații de siguranță privind îmbunătățirea prea rapidă a controlului glicemiei
 
-A rapid reduction in HbA1c and improved blood glucose control sounds appealing. However, reducing average blood glucose levels _too fast_ by starting any closed loop system can cause permanent damage, including to the eyes, and painful neuropathy that never goes away. This damage can be avoided simply by reducing levels more slowly. If you currently have an elevated HbA1c and are moving to AAPS (or any other closed loop system), please discuss this potential risk with your clinical team before starting, and agree a time plan with them. More general information on how to reduce your glucose levels safely, including links to medical literature is given in the safety section [here](#preparing-safety-first).
+O scădere rapidă a HbA1c și un control mai bun al glicemiei sună atrăgător. Totuși, scăderea _prea rapidă_ a glicemiei medii prin pornirea oricărui sistem de buclă închisă poate provoca leziuni permanente, inclusiv la ochi, și neuropatie dureroasă care nu dispare niciodată. Aceste leziuni pot fi evitate pur și simplu prin scăderea mai lentă a valorilor. Dacă aveți în prezent HbA1c crescută și treceți la AAPS (sau la orice alt sistem de buclă închisă), discutați acest risc potențial cu echipa dumneavoastră medicală înainte de a începe și stabiliți împreună un calendar. Informații mai generale despre cum să vă reduceți glicemia în siguranță, inclusiv linkuri către literatura medicală, găsiți în secțiunea despre siguranță [aici](#preparing-safety-first).
 
-#### Medical safety around devices, consumable supplies and other medications
+#### Siguranță medicală privind dispozitivele, consumabilele și alte medicamente
 
-Use a tested, fully functioning FDA or CE approved insulin pump and CGM for an artificial pancreas loop. Modificările hardware sau software ale acestor componente pot cauza dozări neașteptate de insulină, ce provoacă riscuri semnificative pentru utilizator. Dacă găsiți sau vi se oferă pompe de insulină sau receptoare CGM defecte, modificate sau făcute în casă, nu le folosiți pentru a crea un sistem AAPS.
+Folosiți o pompă de insulină și un CGM testate, complet funcționale și aprobate FDA sau CE pentru o buclă de pancreas artificial. Modificările hardware sau software ale acestor componente pot cauza dozări neașteptate de insulină, ce provoacă riscuri semnificative pentru utilizator. Dacă găsiți sau vi se oferă pompe de insulină sau receptoare CGM defecte, modificate sau făcute în casă, nu le folosiți pentru a crea un sistem AAPS.
 
-Use original supplies such as inserters, cannulas and insulin containers approved by the manufacturer of your pump and CGM. Utilizarea unor materiale netestate sau modificate poate cauza inexactitate CGM și erori de dozare a insulinei. Insulin is highly dangerous when misdosed - please do not play with your life by hacking your supplies.
+Folosiți consumabile originale, precum dispozitivele de inserare, canulele și recipientele de insulină aprobate de producătorul pompei și al CGM. Utilizarea unor materiale netestate sau modificate poate cauza inexactitate CGM și erori de dozare a insulinei. Insulina este foarte periculoasă când este dozată greșit - vă rugăm să nu vă jucați cu viața dumneavoastră modificând consumabilele.
 
-Do not take SGLT-2 inhibitors (gliflozins) when using **AAPS** as they incalculably lower blood sugar levels. Combining this effect with a system that lowers basal rates in order to increase BG is dangerous, there is more detail about this in the main [safety section](#preparing-safety-first).
+Nu luați inhibitori SGLT-2 (gliflozine) când folosiți **AAPS**, deoarece scad glicemia în mod imprevizibil. Combinarea acestui efect cu un sistem care reduce ratele bazale pentru a crește glicemia este periculoasă; mai multe detalii despre aceasta găsiți în [secțiunea principală despre siguranță](#preparing-safety-first).
 
 (introduction-how-can-i-approach-discussing-aaps-with-my-clinical-team)=
-## How can I approach discussing AAPS with my clinical team?
+## Cum pot discuta despre AAPS cu echipa mea medicală?
 
-Utilizatorii sunt încurajați să discute cu medicii lor despre intenția de a folosi **AAPS**. Please do not be afraid to have an honest conversation with your diabetes team if you intend to use **AAPS** (or any other OS-AID loop, for that matter). Transparency and trust between patient and doctor is paramount.
+Utilizatorii sunt încurajați să discute cu medicii lor despre intenția de a folosi **AAPS**. Vă rugăm să nu vă temeți să purtați o discuție sinceră cu echipa dumneavoastră de diabet dacă intenționați să folosiți **AAPS** (sau orice altă buclă OS-AID, de altfel). Transparența și încrederea dintre pacient și medic sunt esențiale.
 
 ### Abordare sugerată:
-Start a conversation with your clinician to determine their familiarity and attitude towards diabetic technology such as CGMs,  pumps, hybrid loops and commercial looping. Your clinician/endocrinologist should be aware of the basic technology and be willing to discuss with you recent advancements with commercial loop products available within their regions.
+Începeți o discuție cu medicul dumneavoastră pentru a afla cât de bine cunoaște și ce atitudine are față de tehnologia pentru diabet, precum CGM, pompele, buclele hibride și buclele comerciale. Medicul sau endocrinologul dumneavoastră ar trebui să cunoască tehnologia de bază și să fie dispus să discute cu dumneavoastră despre progresele recente ale produselor comerciale cu buclă disponibile în regiunea sa.
 
 #### Precedent local
 
-Obtain your clinicians/endocrinologists’ views on OS-AID loop _vs_ commercial looping, and gauge their knowledge in this area. Are they familiar with **AAPS** and can they share with you any helpful experience of working with patients with OS-AID looping?
+Aflați părerea medicilor/endocrinologilor dumneavoastră despre bucla OS-AID _față de_ bucla comercială și evaluați cât de bine cunosc acest domeniu. Cunosc **AAPS** și pot împărtăși cu dumneavoastră vreo experiență utilă de lucru cu pacienți care folosesc bucla OS-AID?
 
-Ask if your team has any patients under their care who already use OS-AID looping. Due to patient confidentiality, doctors cannot pass other patient’s details to you without obtaining the individual’s consent. However, if you want to, you **can** ask them to pass **your** contact details to an existing OS-AID looping patient if there is one the clinician feels you might "click” with, suggesting that you would be happy for the patient to contact you to discuss OS-AID looping. Clinicians are not obliged to do this, but some are happy to, since they realise the importance of peer-to-peer support in type 1 diabetes management. You may also find it useful to meet local friendly OS-AID loopers. This is of course up to you, and not entirely necessary.
+Întrebați dacă echipa dumneavoastră are pacienți în grijă care folosesc deja bucla OS-AID. Din cauza confidențialității pacienților, medicii nu vă pot transmite datele altor pacienți fără consimțământul acestora. Totuși, dacă doriți, puteți să le cereți **să** transmită **datele dumneavoastră** de contact unui pacient care folosește bucla OS-AID, dacă medicul consideră că v-ați „înțelege bine” cu el, sugerând că ați fi bucuros ca pacientul să vă contacteze pentru a discuta despre bucla OS-AID. Medicii nu sunt obligați să facă acest lucru, dar unii o fac bucuros, deoarece înțeleg importanța sprijinului între colegi în managementul diabetului de tip 1. Ar putea fi util să cunoașteți și persoane prietenoase din zona dumneavoastră care folosesc bucla OS-AID. Aceasta depinde, desigur, de dumneavoastră și nu este absolut necesară.
 
 #### Precedent național și internațional
 
-If you feel unsupported by your team to loop with **AAPS**, the following discussion points may help:
+Dacă simțiți că echipa dumneavoastră nu vă sprijină să folosiți bucla cu **AAPS**, următoarele argumente vă pot ajuta:
 
-a) The **AAPS** system has been designed BY patients and their caregivers. It has been designed ultimately for safety, but also drawing on in-depth patient experience. Există multe mii de utilizatori **AAPS** în toată lumea. There is therefore likely to be other patients using OS-AID looping in your clinic's patient population (whether they know about it or not).
+a) Sistemul **AAPS** a fost conceput DE pacienți și de îngrijitorii lor. A fost conceput în primul rând pentru siguranță, dar și pe baza unei experiențe aprofundate a pacienților. Există multe mii de utilizatori **AAPS** în toată lumea. Este deci probabil că și printre pacienții clinicii dumneavoastră sunt alți pacienți care folosesc bucla OS-AID (indiferent dacă medicii știu sau nu).
 
-b) Recent peer-reviewed published guidance in the internationally leading medical journal [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)(_1_) has confirmed that OS-AID loops are **safe** and **effective at improving diabetic control**, including time in range. There are regular articles in leading journals like [Nature](https://doi.org/10.1038/d41586-023-02648-9)(_3_) which highlight the progress of the OS-AID looping community.
+b) Ghidul recent publicat și evaluat de experți în revista medicală de prim rang [The Lancet](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/pdf/nihms-1765784.pdf)(_1_) a confirmat că buclele OS-AID sunt **sigure** și **eficiente în îmbunătățirea controlului diabetului**, inclusiv a timpului în interval. Există articole regulate în reviste de top precum [Nature](https://doi.org/10.1038/d41586-023-02648-9)(_3_), care evidențiază progresele comunității buclei OS-AID.
 
-c) Starting with **AAPS** involves a _gradual_ migration from “open” loop pumping, through low-glucose suspend, through to hybrid “closed” looping, by completing a number of objectives. There is therefore a structured programme, requiring the user to demonstrate a level of competence at each stage and fine-tuning their basic settings (basal, ISF and ICR) before they can close the loop.
+c) Începerea cu **AAPS** înseamnă o trecere _treptată_ de la administrarea cu pompă în buclă „deschisă”, prin suspendarea la glicemie mică, până la bucla „închisă” hibridă, prin îndeplinirea mai multor obiective. Există, prin urmare, un program structurat, care cere utilizatorului să demonstreze un anumit nivel de competență la fiecare etapă și să își ajusteze fin setările de bază (bazală, ISF și ICR) înainte de a putea închide bucla.
 
-d) Technical support is available to you from the OS-AID community through GitHub, Discord and Facebook closed groups.
+d) Asistență tehnică vă este oferită de comunitatea OS-AID prin GitHub, Discord și grupurile închise de Facebook.
 
-e) You will be able to provide **both CGM and insulin looping/pumping information** as combined reports at clinic meetings (through Nightscout or Tidepool), either printed out or on-screen (if you bring a laptop/tablet). The streamlining of both CGM and insulin data will allow more effective use of your clinician’s time to review your reports and aid their discussions in assessing your progress.
+e) Veți putea oferi **informații despre CGM și despre administrarea insulinei în buclă/cu pompa** sub formă de rapoarte combinate la întâlnirile de la clinică (prin Nightscout sau Tidepool), tipărite sau pe ecran (dacă aduceți un laptop/o tabletă). Reunirea datelor CGM și a celor despre insulină va permite folosirea mai eficientă a timpului medicului pentru a vă analiza rapoartele și îl va ajuta în discuțiile despre evaluarea progresului dumneavoastră.
 
-f) If there is still strong objection from your team, hand your clinician printouts of the reference articles linked here in the text, and give them the link to the **AAPS** clinicians section: [For Clinicians – A General Introduction and Guide to **AAPS**](../UsefulLinks/ClinicianGuideToAaps.md)
+f) Dacă echipa dumneavoastră continuă să se opună cu fermitate, dați medicului dumneavoastră copii tipărite ale articolelor de referință legate în acest text și oferiți-i linkul către secțiunea **AAPS** pentru medici: [Pentru medici – o introducere generală și un ghid despre **AAPS**](../UsefulLinks/ClinicianGuideToAaps.md)
 
-#### Support for OS-AID looping by other clinicians
+#### Sprijinul pentru bucla OS-AID din partea altor medici
 
-The paper published in the [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_) (co-led by King’s and Guy’s and St Thomas’ NHS Foundation Trust, and co-led by Dr Sufyan Hussain, a consultant diabetologist and honorary senior lecturer from King’s in London) provides:
+Articolul publicat în [Lancet Diabetes Endocrinology](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)(_1_) (coordonat de King’s și Guy’s and St Thomas’ NHS Foundation Trust, și coordonat de Dr Sufyan Hussain, medic diabetolog consultant și lector onorific senior la King’s din Londra) oferă:
 
-a) **Assurance** for professionals that OS-AID artificial pancreas systems/ open source as a “safe and effective treatment” option for type 1 diabetes and provides guidance on recommendations, discussions, supports, documentation;
+a) **Asigurarea** profesioniștilor că sistemele de pancreas artificial OS-AID/open-source sunt o opțiune de „tratament sigur și eficient” pentru diabetul de tip 1 și oferirea de îndrumări privind recomandările, discuțiile, sprijinul și documentarea;
 
-b) **Recognition** that open-source automated insulin delivery (“AID”) systems can increase time in range (TIR) while reducing variability in blood glucose concentrations and the amount of hypo and hyperglycaemic episodes in various age groups, genders and communities;
+b) **Recunoașterea** faptului că sistemele open-source de administrare automată a insulinei („AID”) pot crește timpul în interval (TIR), reducând în același timp variabilitatea glicemiei și numărul episoadelor de hipoglicemie și hiperglicemie, la diferite grupe de vârstă, genuri și comunități;
 
 c) **Recomandarea** ca personalul medical să **sprijine** pacienții cu diabet de tip 1 sau îngrijitorii lor care aleg să își gestioneze diabetul cu un sistem AID open-source;
 
-d) Recommendation that healthcare workers should attempt to learn about all treatment options that might benefit patients including available open-source AID systems.  If health care professionals do not have resources to educate themselves, or have legal or regulatory concerns, they should consider **cooperating, or teaming up with other healthcare professionals** who do;
+d) Recomandarea ca personalul medical să încerce să afle despre toate opțiunile de tratament care ar putea fi benefice pentru pacienți, inclusiv sistemele AID open-source disponibile.  Dacă profesioniștii din sănătate nu au resurse pentru a se instrui singuri sau au rezerve legale sau de reglementare, ar trebui să ia în considerare **cooperarea sau colaborarea cu alți profesioniști din sănătate** care le au;
 
-e) Emphasis that all users of CGMs should have real-time and open-access to **their own health data** at all times
+e) Accentul pus pe faptul că toți utilizatorii de CGM ar trebui să aibă acces în timp real și deschis la **propriile date de sănătate** în orice moment
 
-f) Emphasis that these open source systems have not undergone the same regulatory evaluations as commercially available medical technologies, and there is no commercial technical support. However, **extensive community support is available**; and
+f) Accentul pus pe faptul că aceste sisteme open-source nu au trecut prin aceleași evaluări de reglementare ca tehnologiile medicale disponibile comercial și nu există asistență tehnică comercială. Cu toate acestea, **este disponibil un sprijin extins din partea comunității**; și
 
-g) A recommendation that **regulation and legal frameworks** should be updated to ensure clarity on permitting ethical and effective treatment of such open source systems.
+g) O recomandare ca **reglementările și cadrele legale** să fie actualizate pentru a asigura claritate în ceea ce privește permiterea unui tratament etic și eficient cu astfel de sisteme open-source.
 
-Another paper in [Medical Law International, 2021](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)(_4_) also highlights the UK General Medical Council’s ‘consent guidance’ places a strong emphasis on doctor and patients making decisions together. The doctor should explain the potential benefits, risks, burdens and side-effects on OS-AID APS and may recommend a particular option without pressuring the patient.
+Un alt articol din [Medical Law International, 2021](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)(_4_) subliniază de asemenea că „ghidul privind consimțământul” al Consiliului Medical General din Marea Britanie pune un accent puternic pe luarea deciziilor în comun de către medici și pacienți. Medicul trebuie să explice posibilele beneficii, riscuri, poveri și efecte secundare ale unui APS OS-AID și poate recomanda o anumită opțiune fără a face presiuni asupra pacientului.
 
-Ultimately it is up to the patient to weigh up these factors, along with any non-clinical issues relevant to them and decide which treatment option, if any, to accept.
+În cele din urmă, pacientul este cel care trebuie să cântărească acești factori, împreună cu eventualele aspecte nemedicale relevante pentru el, și să decidă ce opțiune de tratament acceptă, dacă o acceptă pe vreuna.
 
-If a doctor discovers in a clinic that their patient is looping with an OS-AID system, they are not exempted from their obligations to monitor the patient, simply because they did not prescribe the particular piece of technology the patient is using; clinicians must continue to monitor patients.
+Dacă un medic descoperă la clinică faptul că pacientul său folosește un sistem de buclă OS-AID, nu este scutit de obligația de a monitoriza pacientul doar pentru că nu a prescris respectiva tehnologie; medicii trebuie să continue să monitorizeze pacienții.
 
-Doctors (at least in the UK) are not prohibited from prescribing unlicensed medicines and can use their clinical discretion. They should therefore use their clinical judgement to decide if an OS-AID APS is suitable for a specific patient, and discuss what they consider to be the pros and cons with the patient.
+Medicilor (cel puțin în Marea Britanie) nu li se interzice să prescrie medicamente neautorizate și pot folosi discreția lor clinică. Prin urmare, ei ar trebui să își folosească judecata clinică pentru a decide dacă un APS OS-AID este potrivit pentru un anumit pacient și să discute cu pacientul ce consideră a fi avantajele și dezavantajele.
 
-#### The articles referenced above, and other useful links and position statements are listed below:
+#### Articolele menționate mai sus, precum și alte linkuri utile și declarații de poziție, sunt enumerate mai jos:
 
 1. Open-source automated insulin delivery: international consensus statement and practical guidance for health-care professionals [_Lancet Diabetes Endocrinol_, (2022) _10_, 58–74](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8720075/)
 2. [In Silico Trials of an Open-Source Android-Based Artificial Pancreas: A New Paradigm to Test Safety and Efficacy of Do-It-Yourself Systems, 2020](https://www.liebertpub.com/doi/epub/10.1089/dia.2019.0375)
@@ -297,7 +297,7 @@ Doctors (at least in the UK) are not prohibited from prescribing unlicensed medi
 4. Prescrierea dispozitivelor medicale neaprobate? The case of DIY artificial pancreas systems [_Medical law international_, (2021), _21_, 42-68](http://pure-oai.bham.ac.uk/ws/files/120241375/0968533221997510.pdf)
 5. [Berlin Institute of Health position statement, 2022](https://www.bihealth.org/en/notices/do-it-yourself-solutions-for-people-with-diabetes-are-safe-and-recommended)
 6. Do-It-Yourself Automated Insulin Delivery: A Health-care Practitioner User’s Guide (poziția și ghidul Diabetes Canada) [_Canadian Journal of Diabetes_ (2023), _47_, E8, 389-397](https://www.canadianjournalofdiabetes.com/article/S1499-2671(23)00138-7/fulltext)
-7.  Netherlands (EN/NL) - for clinicians - [how to help people on open source automated insulin delivery systems](https://www.diabetotech.com/blog/how-to-help-people-on-open-source-automated-insulin-delivery-systems)
+7.  Țările de Jos (EN/NL) - pentru medici - [how to help people on open source automated insulin delivery systems](https://www.diabetotech.com/blog/how-to-help-people-on-open-source-automated-insulin-delivery-systems)
 8. First Use of Open-Source Automated Insulin Delivery AndroidAPS in Full Closed-Loop Scenario: Pancreas4ALL Randomized Pilot Study [_Diabetes Technol. Ther._, 25, _5_, 2023](https://www.liebertpub.com/doi/pdf/10.1089/dia.2022.0562?casa_token=D13eFx5vCwwAAAAA:MYvO8hChbViXVJFgov1T11RXBPx2N_wOMThLHwl3TVUxbCuANegPrIFRC5R5VXx_S71FoQYW-qg)
 9. Pre-school and school-aged children benefit from the switch from a sensor-augmented pump to an AndroidAPS hybrid closed loop: A retrospective analysis [_Pediatr. Diabetes_ 2021, _22_, 594-604. 2021](https://onlinelibrary.wiley.com/doi/epdf/10.1111/pedi.13190)
 10. Outcomes of the OPEN project, an EU-funded project into the Outcomes of Patient’s Evidence with Novel, Do-it-Yourself Artificial Pancreas Technology (https://www.open-diabetes.eu/publications)
@@ -306,88 +306,88 @@ Doctors (at least in the UK) are not prohibited from prescribing unlicensed medi
 
 ## De ce nu pot pur și simplu să descarc AAPS și să îl folosesc imediat?
 
-Aplicația **AAPS** nu este disponibilă în Google Play - din motive legale, trebuie să o construiți singur din codul sursă. **AAPS** is unlicensed, meaning that it does not have approval by any regulatory body authority in any country. **AAPS** is deemed to be carrying out a medical experiment on yourself, and is carried out at the user’s own risk.
+Aplicația **AAPS** nu este disponibilă în Google Play - din motive legale, trebuie să o construiți singur din codul sursă. **AAPS** nu are licență, ceea ce înseamnă că nu este aprobat de nicio autoritate de reglementare din nicio țară. Folosirea **AAPS** este considerată un experiment medical efectuat asupra dumneavoastră înșivă și se face pe propriul risc al utilizatorului.
 
-Setting up the system requires patience, determination and the gradual development of technical knowledge. All the information and support can be found in these documents, elsewhere online, or from others who have already done it. Many thousands of people have successfully built and are currently using **AAPS** worldwide.
+Configurarea sistemului necesită răbdare, determinare și dobândirea treptată a cunoștințelor tehnice. Toate informațiile și tot sprijinul se găsesc în aceste documente, în altă parte pe internet sau la persoane care au făcut deja acest lucru. Multe mii de persoane au construit cu succes și folosesc în prezent **AAPS** în toată lumea.
 
-The developers of **AAPS** take safety incredibly seriously, and want others to have a good experience of using **AAPS**. That is why it is essential that every user (or carer, if the user is a child):
+Dezvoltatorii **AAPS** iau siguranța extrem de în serios și doresc ca și alte persoane să aibă o experiență bună cu **AAPS**. De aceea este esențial ca fiecare utilizator (sau îngrijitor, dacă utilizatorul este un copil) să:
 
-- builds the AAPS system themself and works through the **objectives** so that they have reasonably good personalised settings and understand the basics of how **AAPS** works by the time they “close the loop”;
+- construiască singur sistemul AAPS și să parcurgă **obiectivele**, astfel încât să aibă setări personalizate rezonabil de bune și să înțeleagă elementele de bază ale funcționării **AAPS** până când „închide bucla”;
 
-- backs up their system by exporting and saving important files (like keystore and settings .json file) somewhere safe, so you can set up again quickly if needed;
+- facă copii de siguranță ale sistemului prin exportarea și salvarea fișierelor importante (precum keystore și fișierul .json cu setările) într-un loc sigur, pentru a vă putea reconfigura rapid, dacă este nevoie;
 
-- updates to newer master versions as and when they become available; and
+- treacă la versiuni master mai noi atunci când acestea devin disponibile; și
 
 - să mențină și monitorizeze sistemul pentru a se asigura că funcționează corect.
 
 ## Care este conectivitatea sistemului AAPS?
 
-**Figure 3 (below)** shows one example of the **AAPS** system for a user who does not require any followers interacting with the system. Additional open-source software and platforms which are not shown can also be integrated.
+**Figura 3 (mai jos)** arată un exemplu de sistem **AAPS** pentru un utilizator care nu are nevoie ca urmăritori să interacționeze cu sistemul. Pot fi integrate și alte programe și platforme open-source care nu sunt afișate.
 
-![21-06-23 AAPS connectivity no followers](../images/AAPS-connectivity-no-followers.png)
+![21-06-23 AAPS conectivitate fără urmăritori](../images/AAPS-connectivity-no-followers.png)
 
 
-**Figure 4 (below)** shows the full potential of the **AAPS** system for a user who has followers and needs to monitor and adjust the system remotely (like a child with type 1 diabetes). Additional open-source software and platforms which are not shown can also be integrated.
+**Figura 4 (mai jos)** arată potențialul complet al sistemului **AAPS** pentru un utilizator care are urmăritori și trebuie să monitorizeze și să ajusteze sistemul de la distanță (de exemplu, un copil cu diabet de tip 1). Pot fi integrate și alte programe și platforme open-source care nu sunt afișate.
 
-![21-06-23 AAPS overview with followers](../images/AAPS-overview-with-followers.png)
+![21-06-23 AAPS prezentare generală cu urmăritori](../images/AAPS-overview-with-followers.png)
 
 ## Cum este dezvoltat și îmbunătățit continuu AAPS?
 
-Most **AAPS** users use the fully tested **master** version of AAPS, which has been tested for bugs and problems, before being released to the community. Behind the scenes, the developers try out new improvements, and test these out in “developer” (**dev**) versions of **AAPS** with a user community who are happy to do bug updates at short notice. If the improvements work well, they are then released as a new “master” version of **AAPS**. Any new master release is announced on the Facebook group, so that the mainstream **AAPS** users can read about and update to the new master version.
+Majoritatea utilizatorilor **AAPS** folosesc versiunea **master**, testată complet, a AAPS, care a fost verificată pentru erori și probleme înainte de a fi lansată pentru comunitate. În culise, dezvoltatorii încearcă îmbunătățiri noi și le testează în versiuni „pentru dezvoltatori” (**dev**) ale **AAPS**, împreună cu o comunitate de utilizatori care acceptă să facă actualizări pentru remedierea erorilor într-un timp scurt. Dacă îmbunătățirile funcționează bine, ele sunt apoi lansate ca versiune master nouă a **AAPS**. Orice lansare master nouă este anunțată în grupul de Facebook, astfel încât utilizatorii obișnuiți **AAPS** să poată citi despre ea și să treacă la noua versiune master.
 
-Some experienced and confident **AAPS** users conduct experiments with emerging technologies and with dev versions of the **AAPS** app, which can be interesting for the less adventurous users to read about, without having to do it themselves! People tend to share these experiments on the Facebook group too.
+Unii utilizatori **AAPS** experimentați și încrezători fac experimente cu tehnologii emergente și cu versiuni dev ale aplicației **AAPS**, despre care poate fi interesant de citit pentru utilizatorii mai puțin aventuroși, fără să fie nevoiți să le facă ei înșiși! Oamenii au tendința de a împărtăși aceste experimente și în grupul de Facebook.
 
-You can read more about some of these experiments and discussion on emerging tech here:
+Puteți citi mai multe despre unele dintre aceste experimente și discuții despre tehnologiile emergente aici:
 
 Tim Street [https://www.diabettech.com/](https://www.diabettech.com/)
 
 David Burren [https://bionicwookie.com/](https://bionicwookie.com/)
 
-## Who can benefit from AAPS?
+## Cine poate beneficia de AAPS?
 
-| User Type                                                     |
+| Tip de utilizator                                             |
 | ------------------------------------------------------------- |
 | ✔️ persoană cu diabet de tip 1                                |
 | ✔️ îngrijitor sau părinte al unei persoane cu diabet de tip 1 |
 | ✔️ utilizatori nevăzători cu diabet de tip 1                  |
-| ✔️ *clinicians and healthcare professionals                   |
+| ✔️ *medici și personal medical                                |
 
-The above table assumes that the user has access to both a continuous glucose monitor and an insulin pump.
+Tabelul de mai sus presupune că utilizatorul are acces atât la un sistem de monitorizare continuă a glucozei (CGM), cât și la o pompă de insulină.
 
-*All data from **AAPS** can be made available to healthcare professionals via data sharing platforms, including Nightscout that provides logging and real time monitoring of CGM data, insulin delivery, carbohydrate entries, predictions and settings. Nightscout records include daily and weekly reports which can aid healthcare professionals' discussions with type 1 patients with more accurate data on glycemic control and any behavioral considerations.
+*Toate datele din **AAPS** pot fi puse la dispoziția personalului medical prin platforme de partajare a datelor, inclusiv Nightscout, care oferă înregistrare și monitorizare în timp real a datelor CGM, a administrării insulinei, a carbohidraților introduși, a predicțiilor și a setărilor. Înregistrările Nightscout includ rapoarte zilnice și săptămânale, care pot ajuta discuțiile personalului medical cu pacienții cu diabet de tip 1, oferind date mai exacte despre controlul glicemiei și despre eventuale aspecte comportamentale.
 
 (accessibility-for-users-aaps-who-are-partially-or-completely-blind)=
 
-### Accessibility for AAPS users who are partially or completely blind
+### Accesibilitate pentru utilizatorii AAPS nevăzători sau cu deficiențe grave de vedere
 
-#### Day to day AAPS use:
-AAPS can be used by blind people. Pe dispozitivele Android, sistemul de operare are un program numit TalkBack. Acesta permite orientarea pe ecran prin ieșire vocală, ca parte a sistemului de operare. By using TalkBack you can operate both your smartphone and AAPS without needing to be able to see.
+#### Utilizarea zilnică a AAPS:
+AAPS poate fi folosit de persoane nevăzătoare. Pe dispozitivele Android, sistemul de operare are un program numit TalkBack. Acesta permite orientarea pe ecran prin ieșire vocală, ca parte a sistemului de operare. Folosind TalkBack, puteți utiliza atât telefonul, cât și AAPS fără a fi nevoie să vedeți.
 
 #### Construirea aplicației AAPS:
-Ca utilizator, veți construi aplicația AAPS în Android Studio. Many people use Microsoft Windows for this purpose, where there is the screen reader analogous to TalkBack. Since Android Studio is a Java application, the “Java Access Bridge” component must be enabled in the Control Panel. Otherwise, the screen reader of the PC will not speak in Android Studio.
+Ca utilizator, veți construi aplicația AAPS în Android Studio. Mulți oameni folosesc Microsoft Windows în acest scop, unde există un cititor de ecran similar cu TalkBack. Deoarece Android Studio este o aplicație Java, componenta „Java Access Bridge” trebuie activată în Panoul de control (Control Panel). În caz contrar, cititorul de ecran al PC-ului nu va citi nimic în Android Studio.
 
-How you do this depends on your operating system, two methods are outlined below:
+Modul de activare depinde de sistemul de operare; mai jos sunt descrise două metode:
 
-1) In the Windows Start menu, enter “Control Panel” in the search field, open with Enter. It opens: “All Control Panel Items”.
+1) În meniul Start din Windows, introduceți „Control Panel” în câmpul de căutare și deschideți cu Enter. Se deschide: „All Control Panel Items”.
 
 Deschideți „Ease of Access Centre” (Centrul de accesibilitate).
 
-Then open “Use computer without a display” with Enter.
+Apoi deschideți „Use computer without a display” cu Enter.
 
-Under **Hear text read aloud**, select **turn on narrator** and **turn on audio display**, then click **apply**.
+Sub **Hear text read aloud**, selectați **turn on narrator** și **turn on audio display**, apoi faceți clic pe **apply**.
 
 sau:
 
-2) Press Windows key and enter “Control Panel” in the search field, open with Enter. It opens: “All Control Panel Items”.
+2) Apăsați tasta Windows și introduceți „Control Panel” în câmpul de căutare, apoi deschideți cu Enter. Se deschide: „All Control Panel Items”.
 
 Apăsați litera E pentru a ajunge la „Ease of Access Centre” (Centrul de accesibilitate) și deschideți cu Enter.
 
-Then open “Use computer without a display” with Enter.
+Apoi deschideți „Use computer without a display” cu Enter.
 
-There, at the bottom, you will find the checkbox “Enable Java Access Bridge”, select it.
+Acolo, în partea de jos, veți găsi caseta „Enable Java Access Bridge”; bifați-o.
 
-Done, just close the window! Cititorul de ecran ar trebui să funcționeze acum.
+Gata, închideți doar fereastra! Cititorul de ecran ar trebui să funcționeze acum.
 
 
 
-Interested in how to get started with setting up AAPS? Take a look at the [preparing](../Getting-Started/PreparingForAaps.md) section.
+Doriți să aflați cum să începeți configurarea AAPS? Consultați secțiunea [pregătire](../Getting-Started/PreparingForAaps.md).

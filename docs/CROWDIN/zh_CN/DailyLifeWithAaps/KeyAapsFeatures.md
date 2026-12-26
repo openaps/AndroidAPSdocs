@@ -12,7 +12,7 @@
 
 (KeyAapsFeatures-OpenLoop)=
 
-### Open Loop
+### 开环
 
 **AAPS**会持续评估所有可用数据（IOB、COB、BG 等），并在必要时给出治疗调整建议（临时基础率），帮助你调整治疗方案。
 
@@ -28,11 +28,11 @@
 
 (KeyAapsFeatures-LGS)=
 
-### Low Glucose Suspend (LGS)
+### 低血糖暂停（LGS）
 
 在此模式下，[maxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)设置为零。
 
-This means that if blood glucose is dropping, **AAPS** can reduce the basal for you. 但如果血糖正在上升，则不会自动进行校正。你的基础率会保持为当前**配置文件**中定义的值。只有当 IOB 为负值时（来自之前的低血糖暂停），才会额外给胰岛素以降低**血糖**。
+这意味着如果血糖正在下降，**AAPS**可以降低你的基础率。但如果血糖正在上升，则不会自动进行校正。你的基础率会保持为当前**配置文件**中定义的值。只有当 IOB 为负值时（来自之前的低血糖暂停），才会额外给胰岛素以降低**血糖**。
 
 此模式从**[目标 6](#objectives-objective6)**开始可用。
 
@@ -40,7 +40,7 @@ This means that if blood glucose is dropping, **AAPS** can reduce the basal for 
 
 (KeyAapsFeatures-ClosedLoop)=
 
-### Closed Loop
+### 闭环
 
 **AAPS** 会持续评估所有可用数据（IOB、COB、BG 等），并在必要时自动调整治疗（*即*无需您进一步干预），以达到设定的[目标范围或目标值](#profile-glucose-targets)（输注大剂量、临时基础率、为避免低血糖而停止输注胰岛素等）。
 
@@ -67,7 +67,7 @@ This means that if blood glucose is dropping, **AAPS** can reduce the basal for 
 
 (Open-APS-features-super-micro-bolus-smb)=
 
-## Super Micro Bolus (SMB)
+## 超级微型大剂量（SMB）
 
 **SMB**是**Super Micro Bolus（超级微型大剂量）**的简称，是自2018年起在Oref1算法中引入的OpenAPS功能。与**AMA**相比，**SMB**不使用临时基础率来控制血糖水平，而主要使用**微小剂量输注**。在**AMA**会使用临时基础率增加1.0 IU胰岛素的情况下，**SMB**则以小步骤在**5分钟间隔**内分几次进行超微量输注，例如0.4 IU、0.3 IU、0.2 IU和0.1 IU。同时（出于安全原因），实际基础率会在一定时间内被设置为0 IU/h，以防止过量注射（**“零临时基础率”**）。这使系统能够比**AMA**中提高临时基础率更快地调整血糖。
 
@@ -111,9 +111,9 @@ OpenAPS SMB的设置如下所述。
 
 **MAX-BASAL = 最高基础率 x 4**
 
-For example, if the highest basal rate in your profile was 0.5 U/h you could multiply that by 4 to get a value of 2 U/h.
+例如，如果你的配置文件中的最高基础率是0.5 U/h，你可以将其乘以4得到2 U/h的值。
 
-**AAPS** 会根据[设置 > 安全性 > 病人年龄](#preferences-patient-type)将此值限制在一个“硬限制”内。 The hard limits are as follows:
+**AAPS** 会根据[设置 > 安全性 > 病人年龄](#preferences-patient-type)将此值限制在一个“硬限制”内。硬限制如下：
 
 - 儿童：2
 - 青少年：5
@@ -131,14 +131,14 @@ For example, if the highest basal rate in your profile was 0.5 U/h you could mul
 
 如果当前 IOB（例如在餐时大剂量之后）高于设定值，闭环会停止输注胰岛素，直到 IOB 低于该值。
 
-A good start for setting this parameter is:
+设置这个参数的一个良好开端是：
 
-      maxIOB = average mealbolus + 3x max daily basal
+      maxIOB = 平均餐时大剂量 + 日最大基础率*3
     
 
-调整**max-IOB**时请谨慎并保持耐心。 It is different for everyone and can also depend on the average total daily dose (TDD).
+调整**max-IOB**时请谨慎并保持耐心。它对于每个人来说都是不同的，并且还可能取决于平均每日总剂量（TDD）。
 
-**AAPS** 会根据[设置 > 安全性 > 病人年龄](#preferences-patient-type)将此值限制在一个“硬限制”内。 The hard limits are as follows:
+**AAPS** 会根据[设置 > 安全性 > 病人年龄](#preferences-patient-type)将此值限制在一个“硬限制”内。硬限制如下：
 
 - 儿童：7
 - 青少年：13
@@ -152,27 +152,27 @@ A good start for setting this parameter is:
 
 ### 启用动态灵敏度
 
-This is the [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) feature. 启用后会出现新的设置。相关设置请参阅 [DynamicISF](#dyn-isf-preferences) 页面中的说明。
+此为[DynamicISF](../DailyLifeWithAaps/DynamicISF.md)功能。启用后会出现新的设置。相关设置请参阅 [DynamicISF](#dyn-isf-preferences) 页面中的说明。
 
 ### 启用 Autosens
 
 这是[Autosens](#Open-APS-features-autosens)功能。使用 DynamicISF 时不能使用 Autosens，因为它们是两种不同的算法，会修改同一个变量（灵敏度）。
 
-Autosens looks at blood glucose deviations (positive/negative/neutral). It will try and figure out how sensitive/resistant you are based on these deviations and adjust basal rate and ISF based on these deviations.
+Autosens观察血糖偏差（正/负/中性）。它将尝试根据这些偏差来确定你对胰岛素的敏感或抵抗程度，并根据这些偏差调整基础率和ISF。
 
 启用后会出现新的设置。
 
-#### Sensitivity raises target
+#### 敏感时提高目标
 
-If this option is enabled, the sensitivity detection (autosens) can raise the target when sensitivity is detected (below 100%). In this case your target will be raised by the percentage of the detected sensitivity.
+如果启用了此选项，当检测到敏感性（低于100%）时，灵敏度检测（autosens）可以提高目标。在这种情况下，你的目标将根据检测到的敏感性的百分比提高。
 
 如果目标因灵敏度检测而被修改，它会在主界面上以绿色背景显示。
 
-![Target modified by autosens](../images/main/main_target_modified_by_autosens.png)
+![由Autosens修改的目标](../images/main/main_target_modified_by_autosens.png)
 
 当“启用动态灵敏度”或“启用 Autosens”之一开启时，此设置可用。
 
-#### Resistance lowers target
+#### 抗药时降低目标
 
 如果启用此选项，当检测到胰岛素抵抗（高于 100%）时，灵敏度检测（autosens）可以降低目标。在这种情况下，您的目标将按检测到的抵抗百分比降低。
 
@@ -180,7 +180,7 @@ If this option is enabled, the sensitivity detection (autosens) can raise the ta
 
 ### 启用 SMB
 
-Enable this to use SMB functionality. If disabled, no **SMBs** will be given.
+启用此功能以使用SMB功能。如果禁用此功能，将不会给予任何**SMB**。
 
 启用后会出现新的设置。
 
@@ -196,17 +196,17 @@ Enable this to use SMB functionality. If disabled, no **SMBs** will be given.
 
 (Open-APS-features-enable-smb-always)=
 
-#### Enable SMB always
+#### 始终启用 SMB
 
-如果启用此设置，SMB 将始终启用（与 COB、临时目标或大剂量无关）。 If this setting is enabled, the rest of the enable settings below will have no effect. 然而，如果禁用了**启用具有高临时目标的 SMB**，并且设置了高临时目标，SMB 将被禁用。
+如果启用此设置，SMB 将始终启用（与 COB、临时目标或大剂量无关）。如果启用了此设置，那么下面其他的启用设置将无效。然而，如果禁用了**启用具有高临时目标的 SMB**，并且设置了高临时目标，SMB 将被禁用。
 
-This setting is only available if **AAPS** detects that you are using a [reliable BG source](#GettingStarted-TrustedBGSource), with advanced filtering. FreeStyle Libre 1 is not considered a reliable source due to the risk of infinitely repeating old BG data in case of sensor failure.
+仅当**AAPS**检测到您正在使用具备高级过滤功能的[可靠血糖数据源](#GettingStarted-TrustedBGSource)时，此设置才可用。 FreeStyle Libre 1因传感器故障时可能无限循环旧血糖数据，不被视为可靠数据源。
 
-噪声数据可能导致 **AAPS** 误以为血糖上升得非常快，从而输注不必要的 SMB。 For more information about noise and data smoothing, see [here](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+噪声数据可能导致 **AAPS** 误以为血糖上升得非常快，从而输注不必要的 SMB。关于数据噪声与平滑处理的详细机制，参见[这里](../CompatibleCgms/SmoothingBloodGlucoseData.md)。
 
 #### 启用带活性碳水化合物(COB)的SMB
 
-If this setting is enabled, SMB is enabled when the COB is greater than 0.
+如果启用了此设置，当COB大于0时，SMB将被启用。
 
 当“始终启用 SMB”开启时，此设置不可见。
 
@@ -216,34 +216,34 @@ If this setting is enabled, SMB is enabled when the COB is greater than 0.
 
 当“始终启用 SMB”开启时，此设置不可见。
 
-#### Enable SMB after carbs
+#### 在输入碳水化合物后启用SMB
 
 如果启用此设置，在输入碳水化合物后的 6 小时内都会启用 SMB，即使 COB 已降到 0。
 
-For safety reasons, this setting is only available if **AAPS** detects that you are using a reliable BG source. 当“始终启用 SMB”开启时，此设置不可见。
+出于安全考虑，仅当**AAPS**检测到您正在使用可靠血糖数据源时，此设置才可用。当“始终启用 SMB”开启时，此设置不可见。
 
-This setting is only available if **AAPS** detects that you are using a [reliable BG source,](#GettingStarted-TrustedBGSource) with advanced filtering. FreeStyle Libre 1 is not considered a reliable source due to the risk of infinitely repeating old BG data in case of sensor failure.
+仅当**AAPS**检测到您正在使用具备高级过滤功能的[可靠血糖数据源](#GettingStarted-TrustedBGSource)时，此设置才可用。 FreeStyle Libre 1因传感器故障时可能无限循环旧血糖数据，不被视为可靠数据源。
 
 噪声数据可能导致 **AAPS** 误以为血糖上升得非常快，从而输注不必要的 SMB。有关噪声和数据平滑的更多信息，请参阅[这里](../CompatibleCgms/SmoothingBloodGlucoseData.md)。  
 当“始终启用 SMB”开启时，此设置不可见。
 
 #### SMB 间隔
 
-This feature limits the frequency of SMBs. This value determines the minimum time between SMBs. Note that the loop runs every time a glucose value comes in (generally 5 minutes). 减去 2 分钟，给闭环留出额外的完成时间。例如，如果您希望每次闭环运行时都输注 SMB，请将其设置为 3 分钟。
+此功能限制了SMB的频率。这个值决定了SMB之间的最小时间间隔。请注意，每当收到血糖值时（通常为每5分钟一次），闭环系统就会运行一次。减去 2 分钟，给闭环留出额外的完成时间。例如，如果您希望每次闭环运行时都输注 SMB，请将其设置为 3 分钟。
 
-Default value: 3 min.
+默认值：3分钟。
 
 (Open-APS-features-max-minutes-of-basal-to-limit-smb-to)=
 
 #### SMB 最长基础时长限制
 
-This is an important safety setting. 此值决定在有 COB 时，按一定时间内的基础胰岛素量计算，最多可以输注多少 SMB。
+这是一个重要的安全设置。此值决定在有 COB 时，按一定时间内的基础胰岛素量计算，最多可以输注多少 SMB。
 
-Making this value larger allows the SMB to be more aggressive. You should start with the default value of 30 minutes. After some experience, increase the value in 15 minutes increments and observe the effects over multiple meals.
+将此值设置得更大可以使SMB更加激进。您应该从默认值30分钟开始。在积累了一些经验后，以15分钟为增量增加该值，并观察多餐后的效果。
 
-建议不要将此值设置为高于 90 分钟，否则算法可能无法通过 0 U/h 的基础率（“零临时基础率”）来应对正在下降的血糖。 You should also set alarms, especially if you are still testing new settings, which will warn you well before a hypo.
+建议不要将此值设置为高于 90 分钟，否则算法可能无法通过 0 U/h 的基础率（“零临时基础率”）来应对正在下降的血糖。您还应该设置警报，尤其是在您仍在测试新设置时，这将能在低血糖发生前很久就提醒您。
 
-Default value: 30 min.
+默认值：30分钟。
 
 #### UAM 模式下限制 SMB 的最长基础率时长（分钟）
 
@@ -255,17 +255,17 @@ Default value: 30 min.
 
 (enable-uam)=
 
-### Enable UAM
+### 启用 UAM
 
-With this option enabled, the SMB algorithm can recognize unannounced meals. This is helpful if you forget to tell **AAPS** about your carbs or estimate your carbs wrong and the amount of entered carbs is wrong or if a meal with lots of fat and protein has a longer duration than expected. 在没有任何碳水化合物输入的情况下，UAM 可以识别由碳水化合物、肾上腺素等引起的血糖快速升高，并尝试通过 SMB 进行调整。这同样适用于相反的情况：如果血糖快速下降，它可以更早地停止 SMB。
+启用此选项后，SMB算法可以识别未提前通知的进餐。如果您忘记告诉**AAPS**您的碳水化合物摄入量，或者错误地估计了碳水化合物摄入量，导致输入的碳水化合物量不准确，或者如果一顿含有大量脂肪和蛋白质的餐食持续时间比预期更长，那么此功能将非常有用。在没有任何碳水化合物输入的情况下，UAM 可以识别由碳水化合物、肾上腺素等引起的血糖快速升高，并尝试通过 SMB 进行调整。这同样适用于相反的情况：如果血糖快速下降，它可以更早地停止 SMB。
 
-**Therefore, UAM should always be activated when using SMB.**
+**因此，在使用SMB时应当始终激活UAM。**
 
 (key-aaps-features-minimal-carbs-required-for-suggestion)=
 
 ### 所需碳水阈值
 
-Minimum grams of carbs to display a carbs suggestion alert. 当参考设计检测到需要碳水化合物时，会建议您额外进食碳水化合物。 In this case you will receive a notification which can be snoozed for 5, 15 or 30 minutes.
+这是显示碳水化合物建议警报所需的最小碳水化合物克数。当参考设计检测到需要碳水化合物时，会建议您额外进食碳水化合物。在这种情况下，您将收到一个通知，该通知可以被设置为5、15或30分钟后再次提醒。
 
 如果需要，可以将碳水通知推送到Nightscout，在这种情况下，将显示并广播公告。
 
@@ -273,19 +273,19 @@ Minimum grams of carbs to display a carbs suggestion alert. 当参考设计检�
 
 ![在主界面上显示所需碳水化合物](../images/main/main_screen_carbs_required.png)
 
-### Advanced Settings
+### 高级设置
 
 关于完整的参数说明（包括此处未涉及的设置），请参阅[OpenAPS 的首选项和安全设置文档](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html)。
 
 **始终使用短期平均差值，而非简单差值** 如果启用此功能，**AAPS** 会使用过去 15 分钟的短期平均差值/血糖，通常是最后三个值的平均值。这有助于 **AAPS** 在使用 xDrip 和 Libre 等噪声较大的数据源时更稳定。
 
-**最大日基础率安全倍数**：这是一个重要的安全限制。 The default setting (which is unlikely to need adjusting) is 3. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 3x the highest hourly basal rate programmed in a user’s pump and/or profile. 例如：如果您的最高基础率是 1.0 U/h，且最大日基础率安全倍数是 3，那么 **AAPS** 最多可以设置 3.0 U/h（= 3 x 1.0 U/h）的临时基础率。
+**最大日基础率安全倍数**：这是一个重要的安全限制。默认设置（通常不需要调整）是3。此设置意味着**AAPS**将被严格禁止设定超过用户胰岛素泵或配置文件中设定的最高每小时基础率3倍的临时基础率。例如：如果您的最高基础率是 1.0 U/h，且最大日基础率安全倍数是 3，那么 **AAPS** 最多可以设置 3.0 U/h（= 3 x 1.0 U/h）的临时基础率。
 
-Default value: 3 (shouldn’t be changed unless you really need to and know what you are doing)
+默认值：3（除非您确实需要并且知道自己在做什么，否则不应更改）
 
-**当前基础率安全倍数**：这是另一个重要的安全限制。 The default setting (which is also unlikely to need adjusting) is 4. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 4x the current hourly basal rate programmed in a user’s pump and/or profile.
+**当前基础率安全倍数**：这是另一个重要的安全限制。默认设置（同样通常不需要调整）是4。此设置意味着**AAPS**将被绝对禁止设定超过用户胰岛素泵或配置文件中设定的当前每小时基础率4倍的临时基础率。
 
-Default value: 4 (shouldn’t be changed unless you really need to and know what you are doing)
+默认值：4（除非您确实需要并且知道自己在做什么，否则不应更改）
 
 * * *
 
@@ -317,17 +317,17 @@ Default value: 4 (shouldn’t be changed unless you really need to and know what
 
 (Open-APS-features-advanced-meal-assist-ama)=
 
-## Advanced Meal Assist (AMA)
+## 高级进餐助手（AMA）
 
-AMA, the short form of "advanced meal assist" is an OpenAPS feature from 2017 (oref0). 如果您可靠地输入碳水化合物，OpenAPS 高级进餐助手（AMA）可以让系统在餐时大剂量之后更快地设置高临时基础率。
+AMA，即“advanced meal assist”的缩写，是OpenAPS从2017年（oref0）开始的一项功能。如果您可靠地输入碳水化合物，OpenAPS 高级进餐助手（AMA）可以让系统在餐时大剂量之后更快地设置高临时基础率。
 
-You can find more information in the [OpenAPS documentation](https://newer-docs.readthedocs.io/en/latest/docs/walkthrough/phase-4/advanced-features.html#advanced-meal-assist-or-ama).
+你可以在[OpenAPS文档](https://newer-docs.readthedocs.io/en/latest/docs/walkthrough/phase-4/advanced-features.html#advanced-meal-assist-or-ama)中找到更多信息。
 
 ### 最大基础率（OpenAPS 中的“max-basal”）
 
-This safety setting helps **AAPS** from ever being capable of giving a dangerously high basal rate and limits the temp basal rate to x U/h. 建议将其设置为合理的值。一个好的建议是：取您配置文件中的最高基础率，乘以 4，至少乘以 3。例如，如果您配置文件中的最高基础率是 1.0 U/h，您可以将其乘以 4 得到 4 U/h，并将 4 设置为您的安全参数。
+这项安全设置有助于防止**AAPS**给出危险的高基础率，并将临时基础率限制在每小时x单位。建议将其设置为合理的值。一个好的建议是：取您配置文件中的最高基础率，乘以 4，至少乘以 3。例如，如果您配置文件中的最高基础率是 1.0 U/h，您可以将其乘以 4 得到 4 U/h，并将 4 设置为您的安全参数。
 
-You cannot choose any value: For safety reason, there is a 'hard limit', which depends on the patient age. The 'hard limit' for maxIOB is lower in AMA than in SMB. For children, the value is the lowest while for insulin resistant adults, it is the biggest.
+您不能随意选择任何值：出于安全考虑，存在一个“硬限制”，它取决于患者的年龄。在AMA模式中，maxIOB的“硬限制”低于SMB。对于儿童，这个值是最低的，而对于胰岛素抵抗的成年人，这个值则是最大的。
 
 **AAPS** 中的硬编码参数如下：
 
@@ -341,9 +341,9 @@ You cannot choose any value: For safety reason, there is a 'hard limit', which d
 
 ### AMA 最大 IOB 上限
 
-此参数限制 **AAPS** 仍然工作时基础 IOB 的最大值。 If the IOB is higher, it stops giving additional basal insulin until the basal IOB is under the limit.
+此参数限制 **AAPS** 仍然工作时基础 IOB 的最大值。如果IOB超过这个值，AAPS将停止给予额外的基础胰岛素，直到基础IOB降到限制值以下。
 
-默认值为 2，但您应该慢慢提高此参数，观察它对您的影响有多大，以及哪个值最合适。它因人而异，也取决于平均每日总剂量（TDD）。出于安全考虑，存在一个取决于患者年龄的限制。 The 'hard limit' for maxIOB is lower in AMA than in SMB.
+默认值为 2，但您应该慢慢提高此参数，观察它对您的影响有多大，以及哪个值最合适。它因人而异，也取决于平均每日总剂量（TDD）。出于安全考虑，存在一个取决于患者年龄的限制。在AMA模式中，maxIOB的“硬限制”低于SMB。
 
 - 儿童：3
 - 青少年：5
@@ -359,32 +359,32 @@ You cannot choose any value: For safety reason, there is a 'hard limit', which d
 
 ### Autosens 调整目标
 
-If you have this option enabled, autosens can adjust targets (next to basal and ISF), too. This lets **AAPS** work more 'aggressive' or not. The actual target might be reached faster with this.
+如果启用了此选项，autosens也可以调整目标（除了基础和ISF之外）。这可以使**AAPS**工作得更“激进”或更不那么“激进”。这样可能更快地达到实际目标。
 
-### Advanced Settings
+### 高级设置
 
 - 通常您不需要更改此对话框中的设置！
 - 如果您仍然想更改它们，请确保您清楚自己在做什么，完整的参数说明请参阅[OpenAPS 的首选项和安全设置文档](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html)。
 
 **始终使用短期平均差值，而非简单差值** 如果启用此功能，**AAPS** 会使用过去 15 分钟的短期平均差值/血糖，通常是最后三个值的平均值。这有助于 **AAPS** 在使用 xDrip 和 Libre 等噪声较大的数据源时工作得更稳定。
 
-**最大日基础率安全倍数**：这是一个重要的安全限制。 The default setting (which is unlikely to need adjusting) is 3. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 3x the highest hourly basal rate programmed in a user’s pump. 例如：如果您的最高基础率是 1.0 U/h，且最大日基础率安全倍数是 3，那么 **AAPS** 最多可以设置 3.0 U/h（= 3 x 1.0 U/h）的临时基础率。
+**最大日基础率安全倍数**：这是一个重要的安全限制。默认设置（通常不需要调整）是3。此设置意味着**AAPS**将被严格禁止设定超过用户胰岛素泵设定的最高每小时基础率3倍的临时基础率。例如：如果您的最高基础率是 1.0 U/h，且最大日基础率安全倍数是 3，那么 **AAPS** 最多可以设置 3.0 U/h（= 3 x 1.0 U/h）的临时基础率。
 
-Default value: 3 (shouldn’t be changed unless you really need to and know what you are doing)
+默认值：3（除非您确实需要并且知道自己在做什么，否则不应更改）
 
-**当前基础率安全倍数**：这是另一个重要的安全限制。 The default setting (which is also unlikely to need adjusting) is 4. This means that **AAPS** will never be allowed to set a temporary basal rate that is more than 4x the current hourly basal rate programmed in a user’s pump.
+**当前基础率安全倍数**：这是另一个重要的安全限制。默认设置（同样通常不需要调整）是4。此设置意味着**AAPS**将被绝对禁止设定超过用户胰岛素泵中设定的当前每小时基础率4倍的临时基础率。
 
-Default value: 4 (shouldn’t be changed unless you really need to and know what you are doing)
+默认值：4（除非您确实需要并且知道自己在做什么，否则不应更改）
 
-**大剂量延迟胰岛素作用时长除数** “大剂量延迟”（bolus snooze）功能在餐时大剂量之后起作用。 **AAPS** 在餐后一段时间内不会设置低临时基础率，这段时间等于 DIA 除以“大剂量延迟”参数。 The default value is 2. 这意味着，当 DIA 为 5 小时时，“大剂量延迟”持续 5 小时 : 2 = 2.5 小时。
+**大剂量延迟胰岛素作用时长除数** “大剂量延迟”（bolus snooze）功能在餐时大剂量之后起作用。 **AAPS** 在餐后一段时间内不会设置低临时基础率，这段时间等于 DIA 除以“大剂量延迟”参数。默认值为2。这意味着，当 DIA 为 5 小时时，“大剂量延迟”持续 5 小时 : 2 = 2.5 小时。
 
-Default value: 2
+默认值：2
 
 * * *
 
 (Open-APS-features-overview-of-hard-coded-limits)=
 
-## Overview of hard-coded limits
+## 硬编码限制概述
 
 |            | 儿童  | 青少年 | 成人  | 胰岛素抵抗的成人 | 孕妇  |
 | ---------- | --- | --- | --- | -------- | --- |

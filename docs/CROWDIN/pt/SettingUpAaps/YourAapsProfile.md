@@ -329,7 +329,7 @@ Como são uma definição central do seu sistema de loop, os seus **Perfis** sã
 
 ### Editar perfis a partir do Nightscout
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+A partir do **AAPS** 4.0.2, o **AAPS** não aceita alterações de **Perfil** feitas no editor de perfis do Nightscout (veja [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode)). Edite o **Perfil** no **AAPS** ou num **AAPSClient** emparelhado.
 
 (your-aaps-profile-compare-profiles)=
 ### Comparar dois perfis

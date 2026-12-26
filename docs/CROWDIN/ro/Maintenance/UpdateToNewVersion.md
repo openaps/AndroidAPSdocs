@@ -1,24 +1,24 @@
-# Update to a new version or branch
+# Actualizarea la o versiune sau ramură nouă
 
 ## Construiți aplicația, nu o descărcați
 
-**AAPS** is not available to download, due to regulations concerning medical devices. It is legal to build the app for your own use, but you must not give a copy to others! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS** nu poate fi descărcată, din cauza reglementărilor privind dispozitivele medicale. Este legal să construiți aplicația pentru uz propriu, dar nu aveți voie să dați o copie altor persoane! Pentru detalii, consultați [FAQ pentru cei care folosesc bucla](../UsefulLinks/FAQ.md).
 
 ## Note importante
 
-- Please update to the new version of **AAPS** as soon as possible after a new release is available.
-- When a new release is available, in the **AAPS** app itself, you will receive an information banner about the new version.
+- Vă rugăm să actualizați la noua versiune a **AAPS** cât mai curând după lansarea ei.
+- Când este disponibilă o versiune nouă, veți primi în aplicația **AAPS** un banner de informare despre noua versiune.
 - Noua versiune va fi anunțată și pe Facebook în momentul lansării.
-- Following the release, please read the [Release Notes](ReleaseNotes.md) in detail, and clarify any queries with the community on Facebook or Discord, before proceeding with the update.
-- Updating from **AAPS** 3.x? Read [What changed in AAPS v4](V4Changes.md) first: it lists the features that moved, were renamed or were removed.
-- Do not forget to [export your settings](ExportImportSettings.md). When you import them again after the update, you choose whether the pump settings are replaced too.
+- După lansare, citiți cu atenție [Note de lansare](ReleaseNotes.md) și clarificați eventualele nelămuriri cu comunitatea pe Facebook sau Discord, înainte de a face actualizarea.
+- Actualizați de la **AAPS** 3.x? Citiți mai întâi [Ce s-a schimbat în AAPS v4](V4Changes.md): acolo sunt listate funcțiile care au fost mutate, redenumite sau eliminate.
+- Nu uitați să [exportați setările](ExportImportSettings.md). Când le importați din nou după actualizare, alegeți dacă se înlocuiesc și setările pompei.
 
 ## Actualizarea AAPS cu construirea în browser
 
-You already built your AAPS app with a browser? Urmați instrucțiunile pentru metoda pe care ați folosit-o:
+Ați construit deja aplicația AAPS cu un browser? Urmați instrucțiunile pentru metoda pe care ați folosit-o:
 
-- **AAPS Builder**: you build from the **Build AAPS** page of your private repository (usually named `my-aaps`) and download the app from GitHub. Follow [Updating AAPS with AAPS Builder](#aaps-builder-updates). Nu există niciun fork de sincronizat.
-- **Fork and preparation file**: you run the **AAPS-CI** workflow in your own copy (fork) of AndroidAPS, a repository named `AndroidAPS` in your GitHub account, and the app lands in your Google Drive. Follow [Update with a browser (fork)](./UpdateBrowserBuild.md).
+- **AAPS Builder**: construiți din pagina **Build AAPS** a depozitului dumneavoastră privat (de obicei numit `my-aaps`) și descărcați aplicația de pe GitHub. Urmați [Actualizarea AAPS cu AAPS Builder](#aaps-builder-updates). Nu există niciun fork de sincronizat.
+- **Fork și fișier de pregătire**: rulați fluxul de lucru **AAPS-CI** în propria copie (fork) a AndroidAPS, un depozit numit `AndroidAPS` din contul dumneavoastră GitHub, iar aplicația ajunge în Google Drive. Urmați [Actualizarea cu un browser (fork)](./UpdateBrowserBuild.md).
 
 ## Actualizarea AAPS cu Android Studio
 
@@ -26,15 +26,15 @@ Urmați [aceste instrucțiuni](./UpdateComputerBuild.md).
 
 ## Actualizarea AAPS din linia de comandă
 
-Use the [same instructions](../SettingUpAaps/CLIBuild.md) as when building AAPS previously, but pull new changes with git.
+Folosiți [aceleași instrucțiuni](../SettingUpAaps/CLIBuild.md) ca la construirea anterioară a AAPS, dar descărcați modificările noi cu git.
 
 (Update-to-new-version-check-aaps-version-on-phone)=
 
-## After the update
+## După actualizare
 
-These steps are the same for every build method. Check in the [Release Notes](../Maintenance/ReleaseNotes.md) if there are any specific instructions after update.
+Acești pași sunt aceiași pentru orice metodă de construire. Verificați în [Note de lansare](../Maintenance/ReleaseNotes.md) dacă există instrucțiuni specifice după actualizare.
 
-After you installed the new apk:
+După ce ați instalat noul APK:
 
 - puteți verifica versiunea **AAPS** pe telefon deschizând **meniul** (☰) din stânga sus și apoi **Despre** (ca în captura de ecran de mai jos). Versiunea actuală a **AAPS** poate fi văzută;
 - asigurați-vă că ați importat setările; și

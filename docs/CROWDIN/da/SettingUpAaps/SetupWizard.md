@@ -261,11 +261,11 @@ Gå tilbage til listen over plugins, og tryk på »**NÆSTE**« for at gå til n
 
 Fra **AAPS** version 4 kan klientenheder med **AAPSClient** **parres** med denne telefon (**hovedenheden**) og styre den med signerede kommandoer, der sendes via Nightscout. Det er den nye anbefalede måde at fjernstyre **AAPS** på — se [Styring mellem hovedenhed ↔ klient (signeret fjernstyring)](../RemoteFeatures/ClientMasterControl.md) for den fulde forklaring og opsætning.
 
-Du skal ikke indstille noget på denne skærm nu. Du kan parre klienter når som helst senere fra **Administrer → Godkendte klienter**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Du skal ikke indstille noget på denne skærm nu. Du kan parre klienter når som helst senere fra **Administrer → Godkendte klienter**. Klientstyring er slået fra, indtil du slår **Tillad styring fra klienter** til dér. Derefter tilføjer du en klient med en **QR-kode** (den sætter også Nightscout op på klienten) eller med en **PIN** og giver den en **rolle**.
 
 - »**Godkendte klienter**« — administrer de parrede klientenheder, der må styre denne hovedenhed.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Skærmen forklarer også, hvad denne telefon gør med Nightscout: den tager kun imod ændringer fra andre telefoner gennem klientstyring, ikke fra Nightscout-webstedet eller andre apps, og den uploader alle sine data til Nightscout. For at indlæse historikken på en ny telefon skal du bruge **Fuld synkronisering** i NSClient. Se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode).
 
 ![Klientstyring](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Der er mange kilder at vælge imellem — rul gennem listen, og vælg den, du br
 
 ![BS-kilde](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". I eksemplet nedenfor er **BYODA** valgt. Nogle kilder har intet at indstille på dette trin, så du kan normalt gå direkte til næste skærm:
+Når du vælger en kilde, foldes dens kort ud og viser »**Åbn plugin**« til at åbne kildens egen skærm. En kilde, der har indstillinger (f.eks. **xDrip+** eller **BYODA**), viser også »**Indstillinger**«. I eksemplet nedenfor er **BYODA** valgt. Nogle kilder har intet at indstille på dette trin, så du kan normalt gå direkte til næste skærm:
 
 ![Indstillinger for BS-kilde](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

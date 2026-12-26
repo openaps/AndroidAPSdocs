@@ -158,7 +158,7 @@ Priklausomai nuo pompos programinės įrangos versijos, Insight trumpai suvibruo
 * Programinė versija 2.x: Vibracija negali būti išjungta.
 * Programinė versija 3.x: AAPS bolusą suleidžia tyliai.
 
-Firmware version can be found in the menu.
+Programinės įrangos versiją galima rasti meniu.
 
 ## Baterijos pakeitimas
 

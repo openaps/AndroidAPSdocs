@@ -329,7 +329,7 @@ Vos **Profils** sont un réglage central de votre système de boucle. Ils sont t
 
 ### Modifier les profils depuis Nightscout
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+À partir d'**AAPS** 4.0.2, **AAPS** ne prend pas les modifications de **Profil** faites dans l'éditeur de profil de Nightscout (voir [Ce que le maître prend dans Nightscout](#client-master-control-hardened-mode)). Modifiez le **Profil** dans **AAPS**, ou sur un **AAPSClient** appairé.
 
 (your-aaps-profile-compare-profiles)=
 ### Comparer deux profils

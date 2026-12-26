@@ -47,7 +47,7 @@
 | 최소 | 4.4 mmol/L 또는 80 mg/dL | 5 mmol/L 또는 90 mg/dL     |
 | 최대 | 10 mmol/L 또는 180 mg/dL | 11.1 mmol/L 또는 200 mg/dL |
 
-### Impact
+### 영향
 
 **프로파일**의 목표가 매우 넓으면(예를 들어 3 mmol/L 이상 [50 mg/dL 이상]), **AAPS**가 거의 동작하지 않는 경우가 많습니다. 이는 **혈당**이 그 넓은 범위 어딘가에 있을 것으로 예측되므로, **AAPS**가 임시 기저를 실행할 가능성이 낮기 때문입니다.
 
@@ -73,7 +73,7 @@
 
 대부분의 제1형 당뇨병 교육자(그리고 제1형 당뇨병이 있는 사람들!)는 ISF와 ICR을 최적화하기 전에 먼저 기저 주입량을 정확하게 맞추어야 한다는 데 동의합니다.
 
-### Impact
+### 영향
 
 기저 주입량이 정확하면 아침에 목표 범위 안에서 일어나고, 식사를 건너뛰거나 하루 중 더 이르게 또는 늦게 먹어도 혈당이 높아지거나 낮아지지 않습니다.
 
@@ -133,7 +133,7 @@
 
 이 예에서 알 수 있듯이 **ISF** 값이 _작을수록_ 인슐린에 덜 민감한 것입니다. 따라서 ISF를 40에서 35 (mg/dL)로, 또는 1.5에서 1.3 (mmol/L)으로 줄이는 것을 흔히 **ISF**를 강하게 한다고 합니다. 반대로 **ISF** 값을 40에서 45 (mg/dL)로, 또는 1.5에서 1.8 (mmol/L)로 높이는 것은 **ISF**를 약하게 하는 것입니다.
 
-### Impact
+### 영향
 
 **더 낮은 / 더 강한 ISF**(예: 50 대신 40)는 인슐린 1단위가 **혈당**을 덜 내린다는 뜻입니다. 그래서 루프는 **더 많은 인슐린**으로 더 공격적이고 강하게 보정합니다. **ISF**가 너무 강하면(값이 작으면) **저혈당**이 생길 수 있습니다.
 
@@ -203,7 +203,7 @@
 > 
 > 환산표는 온라인에서 찾을 수 있습니다. 예: [여기](https://www.mylife-diabetescare.com/files/media/03_Documents/11_Software/FAS/SOF_FAS_App_KI-Verha%CC%88ltnis_MSTR-DE-AT-CH.pdf).
 
-### Impact
+### 영향
 
 **더 낮은 / 더 강한 ICR**은 1단위당 음식이 더 적다는 뜻입니다. 즉 같은 양의 탄수화물에 인슐린을 더 많이 받습니다. ‘더 공격적’이라고도 합니다. IC가 너무 강하면 인슐린을 너무 많이 받게 되어 **저혈당**이 생길 수 있습니다.
 
@@ -286,7 +286,7 @@ IOB가 음수가 되는 이유와 해야 할 조치는 다음과 같습니다:
 
 [프로파일 도우미](#aaps-screens-profile-helper)(메뉴 ☰ → **프로파일 도우미**)는 어린이(18세까지)를 위한 프로파일을 만드는 데 도움이 될 수 있습니다.
 
-**Important note:**
+**중요 참고 사항:**
 
 **프로파일 도우미는 어린이의 첫 프로파일을 찾는 것을 돕기 위한 것입니다. 두 병원의 데이터 세트를 바탕으로 하지만, 새 프로파일을 사용하기 전에 항상 의료진과 상의하십시오!**
 
@@ -329,7 +329,7 @@ IOB가 음수가 되는 이유와 해야 할 조치는 다음과 같습니다:
 
 ### Nightscout에서 프로파일 편집하기
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+**AAPS** 4.0.2부터 **AAPS**는 Nightscout 프로파일 편집기에서 변경한 **프로파일**을 받지 않습니다([마스터가 Nightscout에서 받는 것](#client-master-control-hardened-mode) 참조). **프로파일**은 **AAPS**에서 편집하거나 페어링된 **AAPSClient**에서 편집하십시오.
 
 (your-aaps-profile-compare-profiles)=
 ### 두 프로파일 비교하기

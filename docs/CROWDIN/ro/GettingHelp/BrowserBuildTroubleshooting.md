@@ -26,8 +26,8 @@ Aveți deja acest depozit, de exemplu de la o încercare anterioară. Închideț
 
 ![Niciun utilizator GitHub](../images/Building-the-App/CI/AapsBuilder80_UserNotFound.png)
 
-- **"No GitHub user with this name"** in step 1: type your GitHub username, as shown in your GitHub profile, not your e-mail.
-- **No "Build AAPS" or "Run workflow" button, or the repository is empty**: the repository was not created from the template. Delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-step1) again with the **Create my private repository** button.
+- **„No GitHub user with this name”** (niciun utilizator GitHub cu acest nume) la pasul 1: introduceți numele de utilizator GitHub, așa cum apare în profilul GitHub, nu adresa de e-mail.
+- **Nu există butonul „Build AAPS” sau „Run workflow”, ori depozitul este gol**: depozitul nu a fost creat din șablon. Ștergeți-l (**Settings** (setări) → partea de jos a paginii → **Delete this repository** (ștergere depozit)) și refaceți [pasul 1](#aaps-builder-step1) cu butonul **Creați depozitul meu privat**.
 
 ### Pasul 3: secretul
 
@@ -37,7 +37,7 @@ Aveți deja acest depozit, de exemplu de la o încercare anterioară. Închideț
 
 ![GitHub 404](../images/Building-the-App/CI/AapsBuilder79_404.png)
 
-- **"Page not found" (404) when the setup page opens GitHub**: log in to github.com in the same browser (GitHub shows 404 for private repositories when you are not logged in). If you are logged in, the username or repository name in step 1 of the setup page does not match your repository. Type the exact names.
+- **„Page not found” (404) (pagina nu a fost găsită) când pagina de configurare deschide GitHub**: conectați-vă la github.com în același browser (GitHub afișează 404 pentru depozitele private când nu v-ați conectat). Dacă v-ați conectat, numele de utilizator sau numele depozitului din pasul 1 al paginii de configurare nu corespunde depozitului dumneavoastră. Introduceți numele exacte.
 
 ### Pasul 4: construirea
 
@@ -83,107 +83,107 @@ Imediat după crearea depozitului, este posibil ca GitHub să nu fi citit încă
    ![Annotations](../images/Building-the-App/CI/AapsBuilder78_Annotations.png)
 
 - **„Secret KEYSTORE_SET is missing”** (lipsește secretul KEYSTORE_SET): faceți pasul 3 al paginii de configurare.
-- **The build stops with "This repository is PUBLIC"**: in your repository, open **Settings** → **General** → **Danger Zone** → **Change visibility** → **Private**, then build again.
+- **Construirea se oprește cu „This repository is PUBLIC”** (acest depozit este PUBLIC): în depozitul dumneavoastră, deschideți **Settings** (setări) → **General** → **Danger Zone** (zonă periculoasă) → **Change visibility** (schimbare vizibilitate) → **Private** (privat), apoi construiți din nou.
 - **„Version … does not exist”** (versiunea … nu există): pot fi construite doar versiunile publicate ale **AAPS**, cele de pe [pagina de etichete (tags)](https://github.com/nightscout/AndroidAPS/tags) a nightscout/AndroidAPS, de exemplu `3.3.2.0`. Un nume de ramură, cum ar fi `dev`, nu funcționează. Folosiți `latest` sau introduceți o etichetă exact cum apare în listă.
-- **"Variant … is not supported"**: your workflow file is an older version. Replace it as explained in [Updating AAPS](#aaps-builder-updates).
-- **"The secret is too short"**, **"The secret is not a valid code"** or **"The secret does not contain a keystore"**: the wrong text was pasted into the secret, often the word `KEYSTORE_SET` itself, or only part of the code. In your repository, open **Settings** → **Secrets and variables** → **Actions**, edit `KEYSTORE_SET` and paste the long code from **Copy secret** again (redo step 2 of the setup page first if you closed it).
+- **„Variant … is not supported”** (varianta … nu este acceptată): fișierul dumneavoastră workflow este o versiune mai veche. Înlocuiți-l așa cum este explicat în [Actualizarea AAPS](#aaps-builder-updates).
+- **„The secret is too short”** (secretul este prea scurt), **„The secret is not a valid code”** (secretul nu este un cod valid) sau **„The secret does not contain a keystore”** (secretul nu conține un keystore): în secret a fost lipit textul greșit, adesea chiar cuvântul `KEYSTORE_SET` sau doar o parte din cod. În depozitul dumneavoastră, deschideți **Settings** (setări) → **Secrets and variables** (secrete și variabile) → **Actions** (acțiuni), editați `KEYSTORE_SET` și lipiți din nou codul lung de la **Copiați secretul** (refaceți mai întâi pasul 2 al paginii de configurare dacă ați închis-o).
 - **„Keystore, password or alias is wrong”** (keystore-ul, parola sau aliasul sunt greșite): verificați parola și aliasul keystore-ului, apoi refaceți pașii 2 și 3 ai paginii de configurare.
-- **"Google Drive access has expired or was revoked"**: redo [step 6](#aaps-builder-google-drive) and update the `GDRIVE_OAUTH2` secret.
-- **"Process completed with exit code 1" and a red line with only a link to `services.gradle.org`**, after less than a minute: the build could not download Gradle, a tool it needs to build the app. The Gradle website was not responding. Your repository and your settings are fine. Wait half an hour, then [run the build again](#aaps-ci-rerun).
-- **Altă eroare**: [citiți jurnalul de construire](#aaps-ci-read-the-logs), apoi [rulați din nou construirea](#aaps-ci-rerun). Dacă eșuează din nou la fel, cereți ajutor și dați numele pasului care a eșuat și liniile de eroare. Never share the content of your secrets.
+- **„Google Drive access has expired or was revoked”** (accesul Google Drive a expirat sau a fost revocat): refaceți [pasul 6](#aaps-builder-google-drive) și actualizați secretul `GDRIVE_OAUTH2`.
+- **„Process completed with exit code 1” și o linie roșie doar cu un link către `services.gradle.org`**, după mai puțin de un minut: construirea nu a putut descărca Gradle, un instrument de care are nevoie pentru a construi aplicația. Site-ul Gradle nu răspundea. Depozitul și setările dumneavoastră sunt în regulă. Așteptați o jumătate de oră, apoi [rulați din nou construirea](#aaps-ci-rerun).
+- **Altă eroare**: [citiți jurnalul de construire](#aaps-ci-read-the-logs), apoi [rulați din nou construirea](#aaps-ci-rerun). Dacă eșuează din nou la fel, cereți ajutor și dați numele pasului care a eșuat și liniile de eroare. Nu partajați niciodată conținutul secretelor dumneavoastră.
 
 ### Pasul 5: aplicația
 
-- **No Download link, or the GitHub app opened**: the GitHub app cannot download builds. Open the build in Chrome as explained in [step 5](#aaps-builder-step5). To stop GitHub links opening in the app: Android **Settings** → **Apps** → **GitHub** → **Open by default** → turn off **Open supported links**.
+- **Nu există linkul Download sau s-a deschis aplicația GitHub**: aplicația GitHub nu poate descărca construiri. Deschideți construirea în Chrome așa cum este explicat la [pasul 5](#aaps-builder-step5). Pentru ca linkurile GitHub să nu se mai deschidă în aplicație: **Setări** Android → **Aplicații** → **GitHub** → **Deschidere în mod implicit** → dezactivați **Deschideți linkurile acceptate**.
 
 ## Depanare AAPS-CI
 
 (aaps-ci-read-the-logs)=
-### First: find out what went wrong
+### Mai întâi: aflați ce a mers greșit
 
-When a build fails, GitHub keeps a log of every step. Jurnalul vă arată ce pas a eșuat și de ce. Read it before you try anything else: the error message is what you look for on this page, and what helpers will ask for.
+Când o construire eșuează, GitHub păstrează un jurnal al fiecărui pas. Jurnalul vă arată ce pas a eșuat și de ce. Citiți-l înainte de a încerca orice altceva: mesajul de eroare este ceea ce căutați în această pagină și ceea ce vă vor cere cei care vă ajută.
 
-1. In your GitHub copy of AndroidAPS, open **Actions**. O construire eșuată are o cruce roșie. Tap its name.
+1. În copia dumneavoastră GitHub a AndroidAPS, deschideți **Actions**. O construire eșuată are o cruce roșie. Apăsați numele ei.
 
-   ![Failed run in the Actions list](../images/Building-the-App/CI/aaps_ci_logs_1_runs.png)
+   ![Execuție eșuată în lista Actions](../images/Building-the-App/CI/aaps_ci_logs_1_runs.png)
 
-2. The run summary shows **Failure** and, below, the job that failed (**Build AAPS**, with a red cross).
+2. Rezumatul execuției arată **Failure** și, mai jos, jobul care a eșuat (**Build AAPS**, cu o cruce roșie).
 
-   ![Run summary](../images/Building-the-App/CI/aaps_ci_logs_2_summary.png)
+   ![Rezumatul execuției](../images/Building-the-App/CI/aaps_ci_logs_2_summary.png)
 
-3. Scroll down to **Annotations** and tap the red **Build AAPS** line.
+3. Derulați în jos până la **Annotations** și apăsați linia roșie **Build AAPS**.
 
    ![Annotations](../images/Building-the-App/CI/aaps_ci_logs_3_annotations.png)
 
-4. Jobul se deschide. Pașii cu o bifă gri au reușit. The step with the red cross is the one that failed: GitHub opens it for you. The steps after it were skipped (grey circle).
+4. Jobul se deschide. Pașii cu o bifă gri au reușit. Pasul cu crucea roșie este cel care a eșuat: GitHub îl deschide pentru dumneavoastră. Pașii de după el au fost omiși (cerc gri).
 
    ![Pașii jobului](../images/Building-the-App/CI/aaps_ci_logs_4_job.png)
 
-5. Read the lines just above `Error: Process completed with exit code 1.`: they explain the problem. In this example, the step **Retrieving Google Drive access token** failed with `invalid_grant` and `Token has been expired or revoked.`, see [Google Refresh Token Expired](#aaps-ci-google-token-expired).
+5. Citiți liniile de chiar deasupra `Error: Process completed with exit code 1.`: ele explică problema. În acest exemplu, pasul **Retrieving Google Drive access token** a eșuat cu `invalid_grant` și `Token has been expired or revoked.`, consultați [Tokenul de reîmprospătare Google a expirat](#aaps-ci-google-token-expired).
 
    ![Eroarea din jurnal](../images/Building-the-App/CI/aaps_ci_logs_5_error.png)
 
 ```{tip}
-Cereți ajutor? Share the name of the failed step and the error lines (a screenshot like the one above is fine). Never share the content of your secrets.
+Cereți ajutor? Trimiteți numele pasului care a eșuat și liniile de eroare (o captură de ecran ca cea de mai sus este suficientă). Nu partajați niciodată conținutul secretelor dumneavoastră.
 ```
 
 (aaps-ci-update-secret)=
-#### Update a secret
+#### Actualizarea unui secret
 
-Many fixes mean replacing the value of a secret. In your GitHub copy of AndroidAPS, go to **Settings** → **Secrets and variables** → **Actions** and tap the pencil next to the secret.
+Multe remedieri înseamnă înlocuirea valorii unui secret. În copia dumneavoastră GitHub a AndroidAPS, mergeți la **Settings** → **Secrets and variables** → **Actions** și apăsați creionul de lângă secret.
 
 ![Lista de secrete](../images/Building-the-App/CI/aaps_ci_secret_update_1.png)
 
-Enter or paste the new value and tap **Update secret**. GitHub nu arată niciodată valoarea veche: câmpul este întotdeauna gol.
+Introduceți sau lipiți noua valoare și apăsați **Update secret**. GitHub nu arată niciodată valoarea veche: câmpul este întotdeauna gol.
 
 ![Update secret](../images/Building-the-App/CI/aaps_ci_secret_update_2.png)
 
 (aaps-ci-rerun)=
-#### Run the build again after a fix
+#### Rulați din nou construirea după o remediere
 
-Once you have fixed the cause, you do not need to start from scratch: open the failed run, tap **...** (top right), then **Re-run failed jobs**.
+După ce ați remediat cauza, nu trebuie să începeți de la zero: deschideți execuția eșuată, apăsați **...** (sus, în dreapta), apoi **Re-run failed jobs**.
 
 ![Meniul Re-run](../images/Building-the-App/CI/aaps_ci_rerun_1.png)
 
-Tap **Re-run jobs**. Puteți porni și o construire nouă din **Run workflow**, ca de obicei.
+Apăsați **Re-run jobs**. Puteți porni și o construire nouă din **Run workflow**, ca de obicei.
 
-![Re-run dialog](../images/Building-the-App/CI/aaps_ci_rerun_2.png)
+![Fereastra Re-run](../images/Building-the-App/CI/aaps_ci_rerun_2.png)
 
 (aaps-ci-preparation-web)=
 ### Pagina web aaps-ci-preparation
   - Pagina de pregătire este afișată de un server local temporar (de exemplu Simple Web Server pe un computer), care primește și tokenul de reîmprospătare Google.
   - Dacă vedeți ecranul de mai jos, serverul local s-a oprit sau nu poate fi accesat.
-  - Close the preparation page, check that the local server is running, then reopen aaps-ci-preparation.html the same way as in Step 2 and complete the remaining steps. This is needed in particular when creating the initial Google connection during setup.
+  - Închideți pagina de pregătire, verificați dacă serverul local rulează, apoi redeschideți aaps-ci-preparation.html în același mod ca la Pasul 2 și parcurgeți pașii rămași. Acest lucru este necesar în special la crearea conexiunii inițiale cu Google în timpul configurării.
 
   ![aaps_ci_html_not_found](../images/Building-the-App/CI/aaps_ci_html_not_found.png)
 
 (aaps-ci-google-token-expired)=
 ### Tokenul de reîmprospătare Google a expirat
-  - Google OAuth2 refresh tokens will expire if not used for 6 months, and may also become invalid under other conditions (e.g., you have changed your Google account password, or manually revoked access). For more details, see the [Google OAuth2 documentation](https://developers.google.com/identity/protocols/oauth2).
+  - Tokenurile de reîmprospătare Google OAuth2 expiră dacă nu sunt folosite timp de 6 luni și pot deveni invalide și în alte situații (de exemplu, ați schimbat parola contului Google sau ați revocat manual accesul). Pentru mai multe detalii, consultați [documentația Google OAuth2](https://developers.google.com/identity/protocols/oauth2).
   - În [jurnalul de construire](#aaps-ci-read-the-logs), pasul **Retrieving Google Drive access token** eșuează cu `invalid_grant` și `Token has been expired or revoked.`:
 
   ![aaps_ci_token_expired](../images/Building-the-App/CI/aaps_ci_token_expired.png)
 
-  - If your build fails due to an expired or revoked Google refresh token, you will need to redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps to obtain a new `GDRIVE_OAUTH2` token, [update the secret](#aaps-ci-update-secret) in your GitHub repository, then [re-run the build](#aaps-ci-rerun).
-  - If the authorization fails again, or Google does not ask for your consent anymore, remove the existing AAPS access from your Google Account first, see [below](#aaps-ci-google-remove-access).
+  - Dacă construirea eșuează din cauza unui token de reîmprospătare Google expirat sau revocat, trebuie să repetați pașii [Autorizare Google Drive](#aaps-ci-google-drive-auth) pentru a obține un nou token `GDRIVE_OAUTH2`, să [actualizați secretul](#aaps-ci-update-secret) în depozitul dumneavoastră GitHub, apoi să [rulați din nou construirea](#aaps-ci-rerun).
+  - Dacă autorizarea eșuează din nou sau Google nu vă mai cere consimțământul, eliminați mai întâi accesul existent al AAPS din contul dumneavoastră Google, consultați [mai jos](#aaps-ci-google-remove-access).
 
 (aaps-ci-google-remove-access)=
-### Remove AAPS Access From Your Google Account And Restart The Authorization
-  - If the Google Drive authorization keeps failing, or you want to start again from a clean state, first remove the access you previously gave to AAPS, then redo the authorization.
-  - On your phone, open [https://myaccount.google.com](https://myaccount.google.com), tap **Security**, scroll down to **Your connections to third-party apps & services** and open the list of linked apps. Puteți merge și direct la [https://myaccount.google.com/connections](https://myaccount.google.com/connections).
-  - Tap **AAPS** in the list.
+### Eliminați accesul AAPS din contul dumneavoastră Google și reluați autorizarea
+  - Dacă autorizarea Google Drive continuă să eșueze sau dacă doriți să începeți de la zero, eliminați mai întâi accesul acordat anterior AAPS, apoi repetați autorizarea.
+  - Pe telefon, deschideți [https://myaccount.google.com](https://myaccount.google.com), apăsați **Securitate**, derulați în jos până la **Conexiunile dvs. la aplicații și servicii terță parte** și deschideți lista aplicațiilor conectate. Puteți merge și direct la [https://myaccount.google.com/connections](https://myaccount.google.com/connections).
+  - Apăsați **AAPS** în listă.
 
   ![aaps_ci_google_access_1](../images/Building-the-App/CI/aaps_ci_google_access_1.png)
 
-  - The page shows the access you gave to AAPS (the Google Drive files used with the app). Tap **Delete all** to remove the connection, or tap **See details** to review it first.
+  - Pagina arată accesul pe care l-ați acordat AAPS (fișierele Google Drive folosite cu aplicația). Apăsați **Ștergeți toate conexiunile** pentru a elimina conexiunea sau apăsați **Vedeți detalii** pentru a o verifica mai întâi.
 
   ![aaps_ci_google_access_2](../images/Building-the-App/CI/aaps_ci_google_access_2.png)
 
-  - On the details page, tap **Remove all access**.
+  - Pe pagina de detalii, apăsați **Eliminați tot accesul**.
 
   ![aaps_ci_google_access_3](../images/Building-the-App/CI/aaps_ci_google_access_3.png)
 
-  - Tap **Confirm**.
+  - Apăsați **Confirmați**.
 
   ![aaps_ci_google_access_4](../images/Building-the-App/CI/aaps_ci_google_access_4_confirm.png)
 
@@ -191,8 +191,8 @@ Tap **Re-run jobs**. Puteți porni și o construire nouă din **Run workflow**, 
 
   ![aaps_ci_google_access_5](../images/Building-the-App/CI/aaps_ci_google_access_5_removed.png)
 
-  - Now restart the authorization cleanly: close **both** the preparation page and the file manager app, reopen aaps-ci-preparation.html from the file manager and redo the [Google Drive Auth](#aaps-ci-google-drive-auth) steps. Google will ask you to grant access again and the page will provide a new `GDRIVE_OAUTH2` token.
-  - [Update the `GDRIVE_OAUTH2` secret](#aaps-ci-update-secret) in your GitHub repository with the new token, then [re-run the build](#aaps-ci-rerun).
+  - Acum reluați autorizarea de la zero: închideți **ambele**, pagina de pregătire și aplicația de gestionare a fișierelor, redeschideți aaps-ci-preparation.html din aplicația de gestionare a fișierelor și repetați pașii [Autorizare Google Drive](#aaps-ci-google-drive-auth). Google vă va cere să acordați din nou accesul, iar pagina va furniza un nou token `GDRIVE_OAUTH2`.
+  - [Actualizați secretul `GDRIVE_OAUTH2`](#aaps-ci-update-secret) din depozitul dumneavoastră GitHub cu noul token, apoi [rulați din nou construirea](#aaps-ci-rerun).
 
 (aaps-ci-disable-software)=
 ### Dezactivați programele care pot afecta verificarea OAuth
@@ -200,15 +200,15 @@ Tap **Re-run jobs**. Puteți porni și o construire nouă din **Run workflow**, 
 
 (aaps-ci-actions-permission)=
 ### Verificați setările de permisiuni GitHub Actions
-  - Make sure GitHub Actions policies are set to “Allow all actions and reusable workflows” (Settings → Actions → General). If you change it, press **Save** below the options.
+  - Asigurați-vă că politicile GitHub Actions sunt setate la “Allow all actions and reusable workflows” (Settings → Actions → General). Dacă îl modificați, apăsați **Salvați** sub opțiuni.
 
   ![aaps_ci_actions_permission](../images/Building-the-App/CI/aaps-ci-actions-permission.png)
 
-`actions/checkout@v4` and `actions/setup-java@v4` are not allowed to be used in `xxxxx/AndroidAPS`. Actions in this workflow must be: within a repository owned by `xxxxx`
+`actions/checkout@v4` și `actions/setup-java@v4` nu au voie să fie folosite în `xxxxx/AndroidAPS`. Acțiunile din acest flux de lucru trebuie să fie: într-un depozit deținut de `xxxxx`
 
 (aaps-ci-workflow-permissions)=
-### Check GitHub Workflow Permissions Settings
-  - If the build fails immediately with an "Invalid workflow file" error similar to the one below, the default workflow permissions of your repository are too restrictive:
+### Verificați setările de permisiuni ale fluxului de lucru GitHub
+  - Dacă build-ul eșuează imediat cu o eroare „Invalid workflow file” similară cu cea de mai jos, permisiunile implicite ale fluxului de lucru din depozitul dumneavoastră sunt prea restrictive:
 
 ```
 Fișier flux de lucru invalid
@@ -217,19 +217,19 @@ Eroare la chemarea fluxului de lucru 'xxxxx/AndroidAPS/.github/workflows/cleanup
 "Curățarea” funcției imbricate solicită "acțiuni”, dar îi sunt permise doar "acțiuni: niciunul”.
 ```
 
-  - Make sure Workflow permissions are set to “Read and write permissions” (Settings → Actions → General → Workflow permissions), then save and re-run the build workflow.
+  - Asigurați-vă că Workflow permissions sunt setate la “Read and write permissions” (Settings → Actions → General → Workflow permissions), apoi salvați și rulați din nou fluxul de lucru de construire.
 
   ![aaps_ci_workflow_permissions](../images/Building-the-App/CI/aaps-ci-workflow-permissions.jpg)
 
 (aaps-ci-password-special-characters)=
-### Build Fails Checking The Keystore Password
+### Construirea eșuează la verificarea parolei keystore-ului
   - În [jurnalul de construire](#aaps-ci-read-the-logs), pasul **Validating keystore, alias and password** eșuează cu `Either KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, or KEY_ALIAS is incorrect`, urmat de `Keystore was tampered with, or password was incorrect`. Construirea se oprește aici: keystore-ul și parolele sunt verificate înainte de construirea AAPS.
 
-  ![Wrong keystore password in the build log](../images/Building-the-App/CI/aaps_ci_password_wrong.png)
+  ![Parola greșită a keystore-ului în jurnalul de construire](../images/Building-the-App/CI/aaps_ci_password_wrong.png)
 
-  - The build workflow keeps every character of your passwords intact. Enter `KEYSTORE_PASSWORD` and `KEY_PASSWORD` exactly as they are, without adding a backslash or any other escape character. If you added backslashes, [update the secrets](#aaps-ci-update-secret) with the password exactly as it is. The example below is wrong: the password is `Example2026`, the backslash was added.
+  - Fluxul de lucru de construire păstrează intact fiecare caracter al parolelor dumneavoastră. Introduceți `KEYSTORE_PASSWORD` și `KEY_PASSWORD` exact așa cum sunt, fără a adăuga o bară oblică inversă sau orice alt caracter de evadare. Dacă ați adăugat bare oblice inverse, [actualizați secretele](#aaps-ci-update-secret) cu parola exact așa cum este. Exemplul de mai jos este greșit: parola este `Example2026`, bara oblică inversă a fost adăugată.
 
   ![Parolă introdusă cu o bară oblică inversă adăugată](../images/Building-the-App/CI/aaps_ci_password_escaped.png)
 
-  - If the build still fails when signing the APK although your password is correct, and the password contains `$`, a backtick, `"` or `\`, the workflow file in your fork is older than September 2026 and still parses these characters. [Sync your fork](#Update-to-new-version-update-your-repo) with the latest dev, then re-run the build workflow.
-  - Bara verticală `|` este un caz special. The preparation page of [Option 1](#aaps-ci-option1) combines the keystore, passwords and alias into one `KEYSTORE_SET` secret separated by `|`, and the workflow splits it on that character. Parola generată de pagina de pregătire conține doar litere și cifre, deci acest lucru nu se poate întâmpla cu Opțiunea 1. It can only happen if you assembled a `KEYSTORE_SET` secret yourself from a password containing `|`. În acest caz, ștergeți `KEYSTORE_SET` și introduceți în schimb secretele separate de la [Opțiunea 2](#aaps-ci-option2).
+  - Dacă construirea tot eșuează la semnarea APK-ului, deși parola dumneavoastră este corectă, iar parola conține `$`, un accent grav (backtick), `"` sau `\`, fișierul fluxului de lucru din copia dumneavoastră este mai vechi de septembrie 2026 și încă interpretează aceste caractere. [Sincronizați copia dumneavoastră](#Update-to-new-version-update-your-repo) cu cea mai recentă versiune dev, apoi rulați din nou fluxul de lucru de construire.
+  - Bara verticală `|` este un caz special. Pagina de pregătire de la [Opțiunea 1](#aaps-ci-option1) combină keystore-ul, parolele și aliasul într-un singur secret `KEYSTORE_SET`, separate prin `|`, iar fluxul de lucru îl desparte la acest caracter. Parola generată de pagina de pregătire conține doar litere și cifre, deci acest lucru nu se poate întâmpla cu Opțiunea 1. Se poate întâmpla doar dacă ați alcătuit singur un secret `KEYSTORE_SET` dintr-o parolă care conține `|`. În acest caz, ștergeți `KEYSTORE_SET` și introduceți în schimb secretele separate de la [Opțiunea 2](#aaps-ci-option2).

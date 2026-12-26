@@ -8,9 +8,9 @@ Do sada je s **AMA** i **SMB** algoritmom **ISF** bio određen u **profilu** i b
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+**Automatizacije** uvijek treba koristiti oprezno. To posebno vrijedi za **dinamički ISF**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Kad koristite **dinamički ISF**, onemogućite svako pravilo **automatizacije** koje privremeno mijenja **profil**, jer bi zbog toga **dinamički ISF** davao previše agresivne korekcijske boluse, što dovodi do hipoglikemije. Upravo je to svrha **dinamičkog ISF-a**, pa nema potrebe da **AAPS** putem automatizacije dobije naredbu da kod visokog **GUK-a** da dodatni inzulin.
 
 ```
 
@@ -121,19 +121,19 @@ Vrijednost **GUK-a** ispod koje se inzulin obustavlja (zaštita od niske razine 
 
 ### DynamicISF prilagođava osjetljivost
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+Uz DynamicISF **ISF** se uvijek izračunava dinamički iz **TDD-a** i trenutnog GUK-a, bez obzira na to je li ova postavka uključena ili isključena.
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+Ova postavka (*„Adjust sensitivity calculations when using DynamicISF“*) zamjenjuje Autosens samo za bazal i cilj. Koristi omjer **TDD-a** zadnja 24 h i prosječnog **TDD-a** za 7 dana kako bi povećala ili smanjila bazalnu stopu, na isti način kao Autosens. Ako su omogućene opcije za prilagodbu cilja prema osjetljivosti, ovaj omjer prilagođava i cilj.
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+Omjer se ne primjenjuje na **ISF** jer formula DynamicISF-a već koristi **TDD**. Ponovnom primjenom ista bi se promjena osjetljivosti računala dvaput.
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+Kada je ova postavka isključena, ni bazal ni cilj ne prilagođavaju se prema osjetljivosti. Autosens ostaje onemogućen dok je DynamicISF aktivan.
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+Ako u zadnja 24 sata nije dan inzulin (na primjer, pumpa je bila isključena ili je cijeli dan bio aktivan nulti privremeni bazal), **TDD** za 24 h iznosi 0. U tom se slučaju ništa ne prilagođava i petlja nastavlja raditi.
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+Dan s više ugljikohidrata nego inače povećava **TDD** za 24 h. Omjer to tada tumači kao rezistenciju i povećava bazal, čak i ako se vaša osjetljivost zapravo nije promijenila.
 ```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=

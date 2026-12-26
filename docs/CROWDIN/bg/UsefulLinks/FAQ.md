@@ -397,7 +397,7 @@ AAPS се използва за управление на помпата и за
 
 #### Леченията, които въвеждам в уебсайта на Nightscout, не се прилагат
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Вместо това ги въведете в свързано приложение **AAPSClient**.
+**AAPS** взема промени само от свързани клиенти, не от уебсайта на Nightscout или от други приложения (вижте [Какво взема главният телефон от Nightscout](#client-master-control-hardened-mode)). Вместо това ги въведете в свързано приложение **AAPSClient**.
 
 ### Аларми и предупреждения
 

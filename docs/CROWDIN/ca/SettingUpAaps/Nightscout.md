@@ -6,7 +6,7 @@
 
 Nightscout és el servidor d'informes i de monitoratge d'**AAPS**: **AAPS** hi envia les vostres dades, i vosaltres o els vostres cuidadors les mireu al lloc web de Nightscout o en aplicacions de seguiment. Conté les vostres dades mèdiques, els perfils i els tractaments, per això val la pena pensar com protegir el vostre lloc web de Nightscout.
 
-A **AAPS** 4, el control remot no passa pel lloc web de Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Les ordres remotes arriben en canvi des d'un **AAPSClient** emparellat; vegeu [Control principal ↔ client (control remot signat)](#client-master-control).
+A **AAPS** 4, el control remot no passa pel lloc web de Nightscout. Els tractaments o els objectius escrits directament a Nightscout **no els aplica** **AAPS** (vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode)). Les ordres remotes arriben en canvi des d'un **AAPSClient** emparellat; vegeu [Control principal ↔ client (control remot signat)](#client-master-control).
 
 Aneu amb molt de compte si feu servir Nightscout com a font de glucèmia d'AAPS.
 
@@ -20,12 +20,12 @@ L'`API_SECRET` de Nightscout és la contrasenya principal del vostre lloc: no la
 
 ### Configuració d'AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+A partir d'**AAPS** 4.0.2 no hi ha opcions per configurar què envia **AAPS** a Nightscout o què n'agafa:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** envia totes les seves dades a Nightscout, també la glucèmia. Si Nightscout és el vostre origen de glucèmia, la glucèmia no es torna a enviar.
+* **AAPS** només agafa de Nightscout la glucèmia (quan Nightscout és el vostre origen de glucèmia), la llista d'aliments i les dades d'una **Sincronització completa** (només el que ha escrit un dispositiu principal d'**AAPS**). Els canvis de perfil, els tractaments i els objectius temporals introduïts a Nightscout no es fan servir.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode) per als detalls.
 
 ### Altres opcions de seguretat
 
@@ -35,7 +35,7 @@ Mantingueu el telèfon actualitzat com s'explica a [la seguretat, el primer](#pr
 
 ## Configuració manual de Nightscout
 
-Se suposa que ja teniu un lloc Nightscout; si no, visiteu la pàgina de [Nightscout](http://nightscout.github.io/nightscout/new_user/) per a les instruccions completes de configuració. Les instruccions següents són la configuració que també heu d'afegir al vostre lloc Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Se suposa que ja teniu un lloc Nightscout; si no, visiteu la pàgina de [Nightscout](http://nightscout.github.io/nightscout/new_user/) per a les instruccions completes de configuració. Les instruccions següents són la configuració que també heu d'afegir al vostre lloc Nightscout. El vostre lloc Nightscout ha de tenir com a mínim la versió 15.0.9 (per a **AAPS** 4.0.2 i posteriors); comproveu que feu servir la [darrera versió](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), si no, rebreu un missatge d'error a l'aplicació AAPS.
 
 * [Editeu les vostres variables](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

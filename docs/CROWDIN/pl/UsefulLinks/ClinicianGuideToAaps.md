@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Dla lekarzy: wprowadzenie i przewodnik po AAPS
 
 ```{note}
 Ta strona to ogólne wprowadzenie dla lekarzy. Ostatni przegląd treści: czerwiec 2026. AAPS stale się rozwija, dlatego najdokładniejsze i aktualne informacje zawsze znajdziesz w [głównej dokumentacji AAPS](../index.md).
@@ -22,7 +22,7 @@ Aby rozpocząć korzystanie z AAPS, należy podjąć poniższe kroki:
 
 Bez systemu zamkniętej pętli, osoba cierpiąca na cukrzycę samodzielnie gromadzi dane z pompy i CGM (systemu ciągłego pomiaru glukozy), decyduje, co ma robić i podejmuje działania.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+W automatycznym podawaniu insuliny system robi to samo: zbiera dane z pompy, z CGM i to, co wpisuje użytkownik, na podstawie tych informacji wykonuje obliczenia i decyduje, o ile więcej lub mniej insuliny potrzeba (powyżej lub poniżej podstawowej dawki bazowej), oraz używa tymczasowych dawek bazowych, aby wprowadzić konieczne zmiany i utrzymać BG w zakresie docelowym albo z czasem do niego doprowadzić.
 
 Jeśli urządzenie z AAPS się zepsuje lub znajdzie się poza zasięgiem pompy, to po zakończeniu ostatniej bazy tymczasowej pompa wraca do pracy jak zwykła pompa i podaje zaprogramowane dawki bazowe.
 
@@ -37,7 +37,7 @@ Urządzenie z Androidem musi:
 
 Gdy urządzenie zbierze te dane, uruchamia się algorytm i podejmuje decyzje na podstawie ustawień (ISF – współczynnik wrażliwości na insulinę, IC – współczynnik insulina/węglowodany, DIA – czas działania insuliny, cel glikemii itd.). W razie potrzeby wydaje polecenia do pompy, aby zmienić szybkość podawania insuliny.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+Zbiera też wszystkie informacje o bolusach, spożytych węglowodanach i zmianach celu tymczasowego z pompy i z tego, co wpisuje użytkownik (w AAPS albo na sparowanym telefonie obserwującego), aby użyć ich do obliczenia dawek podawanej insuliny.
 
 ## Skąd system wie, co należy zrobić?
 

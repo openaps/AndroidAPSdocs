@@ -558,7 +558,7 @@ Pod 통신 장치가 한동안 휴대폰의 블루투스 범위 밖에 있었다
 
 - **오류:** 마지막으로 발생한 오류를 표시합니다 (빨간색으로 표시됨). 과거 오류와 더 자세한 정보는 [Pod 이력](#OmnipodEros-view-pod-history), [RileyLink 이력](#omnipod-eros-rileylink-and-active-pod-history), 로그 파일에서 확인하십시오.
 
-### Buttons
+### 버튼
 
 펌프 화면 아래쪽의 버튼은 상황에 따라 바뀝니다. 지금 사용할 수 없는 버튼은 회색으로 표시됩니다 (예: RileyLink가 연결되어 있지 않을 때).
 
@@ -756,7 +756,7 @@ Pod 통신 장치에 대한 설정입니다. 장치 자체는 펌프 화면의 *
 - **\*SMB 신호음 활성화됨:** SMB가 주입될 때 확인 신호음을 켜거나 끕니다.
 - **TBR 신호음 활성화됨:** TBR이 설정되거나 취소될 때 확인 신호음을 켜거나 끕니다.
 
-### Alerts
+### 경고
 
 정해진 기준 단위에 따라 Pod 만료, 종료, 레저버 부족에 대한 AAPS 경고와 Nightscout 공지를 제공합니다.
 
@@ -768,7 +768,7 @@ Pod 통신 장치에 대한 설정입니다. 장치 자체는 펌프 화면의 *
 - **단위 수:** Pod 레저버 부족 경고를 울릴 단위 수입니다 (5~50, 기본값 20).
 - **자동으로 Pod 경고 음소거:** 켜면 알림은 계속 표시되지만, 경고가 시작된 후 Pod와 다음에 통신할 때 경고가 자동으로 음소거됩니다.
 
-### Notifications
+### 알림
 
 TBR, SMB 또는 볼러스 이벤트가 성공했는지 불확실할 때 AAPS 알림과 휴대폰 경고음을 제공합니다.
 
@@ -841,7 +841,7 @@ Omnipod Eros Pod의 인슐린 양 보고는 정확하지 않습니다. Pod에 �
 > - **SMS** - SMS 응답으로 값 또는 50+U를 돌려줍니다
 > - **Nightscout** - 50 U를 넘으면 Nightscout에 50 값을 업로드합니다 (버전 14.07 이하).  새 버전에서는 50 U를 넘으면 50+ 값을 보고합니다.
 
-**Battery Level**
+**배터리 잔량**
 
 배터리 잔량 보고는 OrangeLink, EmaLink, DiaLink 같은 Pod 통신 장치의 현재 배터리 잔량을 돌려주도록 켤 수 있는 설정입니다.  RileyLink 하드웨어는 배터리 잔량을 보고할 수 없습니다.  배터리 잔량은 Pod와 통신할 때마다 보고되므로, 충전 중에 잔량이 일정하게 올라가지 않을 수 있습니다.  수동으로 새로고침하면 현재 배터리 잔량이 업데이트됩니다.  지원되는 Pod 통신 장치의 연결이 끊기면 0% 값이 보고됩니다.
 
@@ -854,7 +854,7 @@ Omnipod Eros Pod의 인슐린 양 보고는 정확하지 않습니다. Pod에 �
 
 (OmnipodEros-troubleshooting)=
 
-## Troubleshooting
+## 문제 해결
 
 ### Pod 고장
 
@@ -862,7 +862,7 @@ Pod는 Pod 자체의 하드웨어 문제를 포함한 여러 가지 이유로 �
 
 ### 오류 49 Pod 고장 예방
 
-이 고장은 명령에 맞지 않는 Pod 상태나 인슐린 주입 명령 중의 오류와 관련이 있습니다. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+이 고장은 명령에 맞지 않는 Pod 상태나 인슐린 주입 명령 중의 오류와 관련이 있습니다. 이전에는 오류를 막기 위해 Nightscout 동기화를 *업로드 전용*으로 설정하도록 권장했습니다. **AAPS** 4.0.2부터는 항상 이렇게 작동하며 설정할 것이 없습니다([Nightscout](../SettingUpAaps/Nightscout.md) 참조).
 
 ### 펌프에 연결할 수 없음 경고
 
@@ -888,11 +888,11 @@ Pod는 Pod 자체의 하드웨어 문제를 포함한 여러 가지 이유로 �
 
 Omnipod 드라이버는 **메인 화면**에 여러 가지 고유한 경고를 표시합니다. 대부분은 정보성이며 닫을 수 있지만, 일부는 경고의 원인을 해결하기 위해 사용자가 해야 할 조치를 알려 줍니다. 자주 볼 수 있는 주요 경고는 아래와 같습니다:
 
-#### No active Pod
+#### 활성화된 Pod 없음
 
 활성 Pod 세션이 감지되지 않았습니다. **스누즈**를 누르면 이 경고를 잠시 닫을 수 있지만, 새 Pod가 활성화될 때까지 계속 다시 울립니다. 새 Pod가 활성화되면 이 경고는 자동으로 음소거됩니다.
 
-#### Pod suspended
+#### Pod 중지됨
 
 Pod가 중지되었음을 알려 주는 정보성 경고입니다.
 

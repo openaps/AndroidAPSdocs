@@ -6,76 +6,76 @@ Vă rugăm să lucrați cu echipa dumneavoastră de îngrijire pentru a primi sp
 Utilizați acest ghid numai după ce [ați configurat corect **profilul**](https://androidaps.readthedocs.io/en/latest/SettingUpAaps/YourAapsProfile.md), urmând toate obiectivele **AAPS**.
 ```
 
-This guide explains the logic of the OpenAPS algorithm results with a given __Profile__, and provides information about which values in **AAPS** may be adjusted when certain situations or patterns are observed. The suggestions about basal testing below may diverge from what your care team advises.
+Acest ghid explică logica rezultatelor algoritmului OpenAPS pentru un anumit __profil__ și oferă informații despre ce valori din **AAPS** pot fi ajustate atunci când se observă anumite situații sau tipare. Sugestiile de mai jos despre testarea bazalei pot fi diferite de ceea ce vă recomandă echipa dumneavoastră de îngrijire.
 
-Using **closed loop** may make basal testing easier and may significantly reduce the hypo risk if your __Profile__ basal is too strong.
+Folosirea **buclei închise** poate face testarea bazalei mai ușoară și poate reduce semnificativ riscul de hipoglicemie dacă bazala din __profil__ este prea puternică.
 
-## Changing profile's settings, how to proceed
+## Modificarea setărilor profilului, cum procedați
 
-1. Ensure you have read and understand __AAPS’__ recommended settings and advice below. Not following this advice may make the adjusting process problematic and less likely to get a well tuned __Profile__
-2. Carefully observe and compare, **over several days**, what is happening with your __BG__ and __IOB__.
-3. Keep an eye out for patterns with **AAPS** that happen around the same time (almost) everyday.
-4. It's important to do this over several days. Poor results tend to be yielded from using data observed on a single day to make __Profile’s__ adjustment decisions.
-5. After you have observed a repeatable pattern of behavior, e.g. at 1PM you see a spike in __BG__ or a negative __IOB__ value, only then start to make small changes to your __Profile__.
-6. It's important to limit the changes you make to one thing at a time. De exemplu increase your basal by 10% around 1PM.
-7. After every change, it's important to monitor the impact on your __BG__ and __IOB__ for the next few days.
+1. Asigurați-vă că ați citit și ați înțeles setările și sfaturile recomandate de __AAPS__ de mai jos. Dacă nu urmați aceste sfaturi, procesul de ajustare poate deveni dificil și este mai puțin probabil să obțineți un __profil__ bine reglat
+2. Observați și comparați cu atenție, **pe parcursul mai multor zile**, ce se întâmplă cu __glicemia__ și cu __IOB__ dumneavoastră.
+3. Căutați tipare în **AAPS** care apar aproximativ la aceeași oră (aproape) în fiecare zi.
+4. Este important să faceți acest lucru pe parcursul mai multor zile. Rezultatele slabe apar de obicei când deciziile de ajustare a __profilului__ se iau pe baza datelor observate într-o singură zi.
+5. După ce ați observat un tipar care se repetă, de exemplu la ora 13 apare un vârf al __glicemiei__ sau o valoare negativă a __IOB__, abia atunci începeți să faceți mici modificări în __profilul__ dumneavoastră.
+6. Este important să limitați modificările la un singur lucru odată. De exemplu mărește bazala cu 10% în jurul orei 13.
+7. După fiecare modificare, este important să urmăriți impactul asupra __glicemiei__ și a __IOB__ în următoarele câteva zile.
 8. Repetați acest tipar: observați, decideți, ajustați din nou dacă este nevoie
 
 Nu vă grăbiți, mergeți încet!
 
-## Recommended settings and advice while tweaking basal
+## Setări și sfaturi recomandate în timpul ajustării bazalei
 
 - Faceți toate testele cu [bucla închisă activată](#AapsScreens-loop-status).
-- **Turn <u>OFF</u> all [automations](../DailyLifeWithAaps/Automations.md)**
-- **Turn <u>OFF</u> [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf), [AutoSens](#Open-APS-features-autosens)** so that they will not try to adapt your profile.
-- Do not make manual user actions (manual bolus, temp targets etc…) while testing: let the system use the **Profile** settings only.
+- **Dezactivați <u>TOATE</u> [automatizările](../DailyLifeWithAaps/Automations.md)**
+- **Dezactivați <u>TOATE</u> funcțiile [DynISF](#Open-APS-features-DynamicISF), [AutoISF](#Open-APS-features-auto-isf), [AutoSens](#Open-APS-features-autosens)**, astfel încât să nu încerce să vă adapteze profilul.
+- Nu efectuați acțiuni manuale (bolus manual, ținte temporare etc.) în timpul testării: lăsați sistemul să folosească doar setările **profilului**.
 - Pentru [graficele suplimentare](#AapsScreens-section-g-additional-graphs): pe graficul 1, folosiți Insulină activă și Bazală. Pe graficul 2, folosiți Carbohidrați la bord (și Modificarea sensibilității). Pe graficul 3, folosiți Deviații și Impactul asupra glicemiei. Când cereți sfaturi, includeți întotdeauna aceste grafice în capturile de ecran.
 - COB=0[*](#profiletuning-cob-zero)
 
-Other considerations that should ideally be avoided, as they influence the data and can lead to poor conclusions:
+Alte aspecte care ar trebui evitate pe cât posibil, deoarece influențează datele și pot duce la concluzii greșite:
 - Fără activitate fizică.
 - Fără stres.
 - Fără boală.
-- No extreme weather like high or low temperatures.
-- No failed pump or CGM sessions.
+- Fără vreme extremă, cum ar fi temperaturi foarte mari sau foarte mici.
+- Fără sesiuni de pompă sau de CGM eșuate.
 - Fără carbohidrați neanunțați.
 
 De reținut și:
-- If your [basal rate profile](#your-aaps-profile-basal-rates) is correct, when you are on target with COB=0[*](#profiletuning-cob-zero) and IOB=0, you will remain constantly on target whatever your **ISF** (**ISF** is only used when you are higher than your **BG** target).
-- You need to check the actual **IOB** but also the **IOB** chart, to observe how the **IOB** evolved during the past few hours.
+- Dacă [profilul dumneavoastră de rate bazale](#your-aaps-profile-basal-rates) este corect, când sunteți în țintă cu COB=0[*](#profiletuning-cob-zero) și IOB=0, veți rămâne constant în țintă, indiferent de **ISF** (**ISF** se folosește doar când sunteți peste ținta **glicemiei**).
+- Trebuie să verificați **IOB** actual, dar și graficul **IOB**, pentru a vedea cum a evoluat **IOB** în ultimele ore.
 
 (profiletuning-cob-zero)=
 
 ***COB = 0**
 
-Meaning that the meal is digested, and there are no more carbs in your body.
+Adică masa a fost digerată și nu mai sunt carbohidrați în corpul dumneavoastră.
 
-**AAPS** might indicate [COB=0 while you still have carbs on board](../DailyLifeWithAaps/CobCalculation.md).
+**AAPS** poate indica [COB=0 deși mai aveți carbohidrați la bord](../DailyLifeWithAaps/CobCalculation.md).
 
 ## Definiții ale [profilului](../SettingUpAaps/YourAapsProfile.md)
 
-A too **strong Profile** indicates some combination of the following:
+Un **profil prea puternic** indică o combinație dintre următoarele:
 
-- [ISF](#your-aaps-profile-insulin-sensitivity-factor) number is too small.
-- The [basal](#your-aaps-profile-basal-rates) number is too big.
-- [I:C](#your-aaps-profile-insulin-to-carbs-ratio) number is too small.
+- Valoarea [ISF](#your-aaps-profile-insulin-sensitivity-factor) este prea mică.
+- Valoarea [bazalei](#your-aaps-profile-basal-rates) este prea mare.
+- Valoarea [I:C](#your-aaps-profile-insulin-to-carbs-ratio) este prea mică.
 
-## IOB Observations
+## Observații privind IOB
 
-*Note: you can also use Loopalyzer IOB graph in Nightscout reports to view IOB on several days.*
+*Notă: puteți folosi și graficul IOB Loopalyzer din rapoartele Nightscout pentru a vedea IOB pe mai multe zile.*
 
-If you observe the following patterns after a few days, consider the following changes:
+Dacă observați următoarele tipare după câteva zile, luați în considerare următoarele modificări:
 
 ### IOB pozitiv
 
-- **Profile** basal might not be strong enough (this could also be because of things like unannounced food, illness, bad site absorption, etc.)
+- Bazala din **profil** poate fi insuficientă (acest lucru se poate datora și unor situații precum alimente neanunțate, boală, absorbție slabă la locul de administrare etc.)
 
 ![IOB pozitiv](../images/troubleshooting/profiletuning/PositiveInsulin.png)
 
 ### IOB negativ
 
 - Bazala implicită este prea puternică.
-- May be the effect from past exercise/physical activity.
+- Poate fi efectul unui exercițiu sau al unei activități fizice anterioare.
 
 ![IOB negativ](../images/troubleshooting/profiletuning/NegativeInsulin.png)
 
@@ -83,60 +83,60 @@ If you observe the following patterns after a few days, consider the following c
 
 ![IOB negativ](../images/troubleshooting/profiletuning/NegativeInsulin2.png)
 
-## BG Target Observations
+## Observații privind ținta glicemiei
 
-### Stuck High
+### Rămâne la valori mari
 
-- __ISF's__ number is high and not strong enough (calculated insulin is too weak)
+- Valoarea __ISF__ este mare și nu este suficient de puternică (insulina calculată este prea slabă)
 
-![Stuck High](../images/troubleshooting/profiletuning/StuckHigh.png)
+![Rămâne la valori mari](../images/troubleshooting/profiletuning/StuckHigh.png)
 
-- __Profile__ basal might not be strong enough (**SMBs** do not have enough "basal stock" to use)
-- Este posibil să fi intervenit o limită de siguranță ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) care limitează administrarea insulinei. Verify in the **APS** plugin screen (**Configuration → APS → Open plugin**); see [SMB](#Open-APS-features-super-micro-bolus-smb).
-- Technical issue: site absorption, infusion set, ...
+- Bazala din __profil__ poate fi insuficientă (**SMB**-urile nu au suficient „stoc de bazală” de folosit)
+- Este posibil să fi intervenit o limită de siguranță ([MaxIOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)?) care limitează administrarea insulinei. Verificați în ecranul modulului **APS** (**Configurație → APS → Deschideți modulul**); consultați [SMB](#Open-APS-features-super-micro-bolus-smb).
+- Problemă tehnică: absorbția la locul de administrare, setul de perfuzie, ...
 
-### Stuck Low
+### Rămâne la valori mici
 
-- __ISF__ too strong and the number needs to be raised higher
-- __Profile__ basal too strong (if also negative IOB)
+- __ISF__ prea puternic, iar valoarea trebuie crescută
+- Bazala din __profil__ prea puternică (dacă și IOB este negativ)
 
-### Rollercoaster (ups and downs)
+### Montagne rusești (urcușuri și coborâșuri)
 
-- **ISF** prea puternic? See your [AAPS Profile](#your-aaps-profile-insulin-sensitivity-factor)
+- **ISF** prea puternic? Consultați [profilul dumneavoastră AAPS](#your-aaps-profile-insulin-sensitivity-factor)
 
-![Rollercoaster](../images/troubleshooting/profiletuning/StrongISF.png)
+![Montagne rusești](../images/troubleshooting/profiletuning/StrongISF.png)
 
 ## Observații privind glicemia după mese
 
-### Fast rise and BG going high
+### Creștere rapidă, iar glicemia ajunge la valori mari
 
-- Food contains fast carbs (like fruit juice).
-- Consider doing a pre-bolus or a slightly earlier pre-bolus.
+- Alimentele conțin carbohidrați rapizi (cum ar fi sucul de fructe).
+- Luați în considerare un prebolus sau un prebolus puțin mai devreme.
 - Bolusul (IC sau % injectat) nu este suficient de puternic.
 
-![Rise High](../images/troubleshooting/profiletuning/FastRise.png)
+![Creștere la valori mari](../images/troubleshooting/profiletuning/FastRise.png)
 
-### Fast rise and then BG going low
+### Creștere rapidă, apoi glicemia scade la valori mici
 
-- Consider doing a pre-bolus, your **Profile** might be too aggressive (over correction of the raise)
-- Bolus too strong.
+- Luați în considerare un prebolus; **profilul** dumneavoastră poate fi prea agresiv (corectare excesivă a creșterii)
+- Bolusul este prea puternic.
 
 
 
-## [How to calculate your I:C](#your-aaps-profile-insulin-to-carbs-ratio)
+## [Cum se calculează I:C](#your-aaps-profile-insulin-to-carbs-ratio)
 
-1. First, you need the correct default basal settings in your **Profile**.
-2. Start on target, better without negative IOB.
-3. Record the total insulin given in **Manage → Pump** (or pump history) and call it Start insulin. Very accurately measure a known portion of carbs, and record the start time and Start IOB. Apoi introduceți în **AAPS** informațiile despre carbohidrați și bolus folosind asistentul (cu I:C configurat în prezent). Nu uitați să mâncați carbohidrații ;)
-4. After some hours, when COB=0[*](#profiletuning-cob-zero) and you're back on target, record end time, and note down the End IOB, check the total insulin given as before and call it End insulin. *NOTE: The time frame is NOT important, as long as it is longer than your digestion*
-5. From the difference between Start and End insulin amount, subtract/add the difference end IOB - start IOB. Then subtract the basal insulin calculated from your **Profile's** settings.
-6. If __BG__ is in target, you'll have the total insulin used to “digest” your carbs. Calculați **I:C**.
+1. Mai întâi, aveți nevoie de setările corecte ale bazalei implicite în **profilul** dumneavoastră.
+2. Începeți din țintă, de preferat fără IOB negativ.
+3. Notați insulina totală administrată în **Gestionați → Pompă** (sau în istoricul pompei) și numiți-o insulina de la început. Măsurați foarte exact o porție cunoscută de carbohidrați și notați ora de început și IOB de la început. Apoi introduceți în **AAPS** informațiile despre carbohidrați și bolus folosind asistentul (cu I:C configurat în prezent). Nu uitați să mâncați carbohidrații ;)
+4. După câteva ore, când COB=0[*](#profiletuning-cob-zero) și v-ați întors în țintă, notați ora de sfârșit și IOB de la sfârșit, verificați insulina totală administrată ca mai înainte și numiți-o insulina de la sfârșit. *NOTĂ: Intervalul de timp NU este important, atât timp cât este mai lung decât durata digestiei*
+5. Din diferența dintre cantitatea de insulină de la început și cea de la sfârșit, scădeți/adăugați diferența IOB de la sfârșit - IOB de la început. Apoi scădeți insulina bazală calculată din setările **profilului** dumneavoastră.
+6. Dacă __glicemia__ este în țintă, veți avea insulina totală folosită pentru a „digera” carbohidrații. Calculați **I:C**.
 
-### Explanations for the I:C calculations
+### Explicații pentru calculele I:C
 
-- With a **Profile** that has the correct default basal rate, during any time frame, you should stay on target and have an IOB near 0. Primiți doar bazala din **profil**.
-- La aceasta adăugați carbohidrați și bolus. Wait till your body digests all the carbs and be back on **BG** target. Your insulin usage will be the sum of your basal + the insulin needed for the carbs. You calculate the insulin used for your basal (by using your **Profile**) and the surplus will be the insulin used to digest the carbs.
+- Cu un **profil** care are rata bazală implicită corectă, în orice interval de timp, ar trebui să rămâneți în țintă și să aveți un IOB apropiat de 0. Primiți doar bazala din **profil**.
+- La aceasta adăugați carbohidrați și bolus. Așteptați până când corpul dumneavoastră digeră toți carbohidrații și **glicemia** revine în țintă. Consumul de insulină va fi suma dintre bazală și insulina necesară pentru carbohidrați. Calculați insulina folosită pentru bazală (folosind **profilul** dumneavoastră), iar surplusul va fi insulina folosită pentru a digera carbohidrații.
 - Dacă intervalul de timp este prea scurt, vor rămâne carbohidrați nedigerați, deci „insulina necesară pentru carbohidrați” va fi greșită.
-- Dacă intervalul de timp este prea lung, nu se întâmplă nimic rău. Veți folosi toți carbohidrații și veți primi mai multă bazală. At the end, you'll subtract the basal from the total insulin used, the extended time frame (with more basal use) will not affect the result.
+- Dacă intervalul de timp este prea lung, nu se întâmplă nimic rău. Veți folosi toți carbohidrații și veți primi mai multă bazală. La final, veți scădea bazala din insulina totală folosită, iar intervalul de timp prelungit (cu mai multă bazală) nu va afecta rezultatul.
 
-Originally written up by @Robby (Discord) on tips and tricks to help tune your **AAPS Profile**, reviewed and edited by the community (thank you!).
+Scris inițial de @Robby (Discord) cu sfaturi și trucuri pentru ajustarea **profilului AAPS**, revizuit și editat de comunitate (mulțumim!).

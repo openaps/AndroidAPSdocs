@@ -2,52 +2,52 @@
 
 # Depanare NSClient
 
-NSClient relies on stable communication with Nightscout. An unstable connection leads to synchronization errors and high data usage.
+NSClient se bazează pe o comunicare stabilă cu Nightscout. O conexiune instabilă duce la erori de sincronizare și la un consum mare de date.
 
-If nobody is following you on Nightscout you can choose to pause NSClient to save battery life or you can choose to setup NSClient so that it only connects when on Wi-Fi and/or during charging.
+Dacă nimeni nu vă urmărește pe Nightscout, puteți alege să puneți NSClient în pauză pentru a economisi bateria sau puteți configura NSClient să se conecteze doar când sunteți pe Wi-Fi și/sau în timpul încărcării.
 
-* How to detect an unstable connection?
+* Cum detectați o conexiune instabilă?
 
-Open the NSClient screen (**Configuration** > **Communication** > **NSClientV3** > **Open plugin**) and watch the **Status** and the log. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. If you see many reconnections, then there is a problem.
+Deschideți ecranul NSClient (**Configurație** > **Comunicare** > **NSClientV3** > **Deschideți modulul**) și urmăriți **Starea** și jurnalul. Cât timp se folosește un websocket (întotdeauna în **AAPSClient**; pe telefonul principal cât timp **Permiteți controlul clientului** este activat sau Nightscout este sursa de glicemie), starea trebuie să rămână „conectat”, aproape fără mesaje de reconectare în jurnal. Fără websocket, telefonul principal verifică Nightscout la fiecare 5 minute. Dacă vedeți multe reconectări, există o problemă.
 
 * Repornire
 
-As a first step, restart Nightscout and then your phone to see if the issue is permanent.
+Ca prim pas, reporniți Nightscout și apoi telefonul, pentru a vedea dacă problema este permanentă.
 
-If your Nightscout is hosted on Heroku, you can restart Nightscout by: Logging into Heroku, click on your nightscout app name, click on the 'More' menu, then 'Restart all dynos'.
+Dacă Nightscout este găzduit pe Heroku, îl puteți reporni astfel: conectați-vă la Heroku, faceți clic pe numele aplicației nightscout, faceți clic pe meniul „More”, apoi pe „Restart all dynos”.
 
-For other hosts, please follow your hosts guidance documentation.
+Pentru alte servicii de găzduire, urmați documentația furnizată de serviciul dumneavoastră.
 
 * Probleme cu telefonul
 
-Android poate pune telefonul în modul de repaus. Check if you have an exception for AAPS in your phones power options to allow it to run in the background all the time.
+Android poate pune telefonul în modul de repaus. Verificați dacă ați făcut o excepție pentru AAPS în opțiunile de alimentare ale telefonului, pentru a-i permite să ruleze tot timpul în fundal.
 
 Verificați din nou NSClient într-un loc cu semnal de rețea puternic.
 
-Try another phone.
+Încercați un alt telefon.
 
 * Nightscout
 
-If your site is hosted on Azure, many people have found that connection issues have improved since moving to Heroku.
+Dacă site-ul dumneavoastră este găzduit pe Azure, mulți utilizatori au constatat că problemele de conexiune s-au îmbunătățit după mutarea pe Heroku.
 
-A workaround to connection issues in Azure is to set in Application settings HTTP protocol to 2.0 and Websockets to ON
+O soluție provizorie pentru problemele de conexiune pe Azure este să setați în Application settings protocolul HTTP la 2.0 și Websockets la ON
 
     {admonition} Controlul de la distanță are nevoie de websockets
     :class: important
-    Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. The main phone uses one only while **Allow client control** is on. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Sincronizarea datelor funcționează în continuare, dar mai lent. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
+    Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. Telefonul principal folosește unul numai cât timp **Permiteți controlul clientului** este activat. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Sincronizarea datelor funcționează în continuare, dar mai lent. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
 
-* No BG reading from Nightscout
+* Nu se primește nicio valoare a glicemiei de la Nightscout
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+Dacă **AAPS** se conectează corect la Nightscout, dar glicemia apare ca N/A: verificați că **Glicemie NSClient** este selectat în **Configurație** → **Sursă glicemie**. **AAPS** preia glicemia din Nightscout numai în acest caz.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* Sincronizarea completă nu încarcă nimic sau încarcă doar mâncarea
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+**Sincronizare completă** preia numai datele pe care un dispozitiv principal **AAPS** le-a scris în Nightscout (vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode)). Dacă nu găsește astfel de date, jurnalul NSClient spune „*No records of an AAPS master found, only food is taken*” (nu s-au găsit înregistrări ale unui dispozitiv principal AAPS, se preia doar mâncarea). Acest lucru se întâmplă când datele dumneavoastră au fost scrise de alte aplicații sau prin vechiul Nightscout API v1. Pentru a prelua tot ce este în Nightscout, puneți un fișier gol numit `full_sync_all` (fără extensie) în subdosarul `extra` al dosarului AAPS (de obicei `AAPS/extra`) și porniți din nou **Sincronizare completă**. **AAPS** folosește fișierul pentru această singură sincronizare completă și apoi îl șterge.
 
 * Dacă încă primiți o eroare...
 
-Check the size of your database in MongoDB (or via the database size plugin in nightscout). If you are using the free tier in MongoDB, 496MB means it is full and needs to be cleaned up. [Urmați aceste instrucțiuni Nightscout pentru a verifica dimensiunea bazei de date și pentru a șterge date](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
+Verificați dimensiunea bazei de date în MongoDB (sau prin modulul de dimensiune a bazei de date din Nightscout). Dacă folosiți nivelul gratuit din MongoDB, 496 MB înseamnă că este plin și trebuie curățat. [Urmați aceste instrucțiuni Nightscout pentru a verifica dimensiunea bazei de date și pentru a șterge date](https://nightscout.github.io/troubleshoot/troubleshoot/#database-full).
 
-Before clearing data from your database and if you haven't already set it up, you should consider donating your AAPS data to the Open Humans project (for research). The instructions are on the [OpenHumans configuration page](../SupportingAaps/OpenHumans.md).
+Înainte de a șterge date din baza de date, dacă nu ați făcut-o deja, ar trebui să vă gândiți să donați datele dumneavoastră AAPS proiectului Open Humans (pentru cercetare). Instrucțiunile se găsesc pe [pagina de configurare OpenHumans](../SupportingAaps/OpenHumans.md).

@@ -75,11 +75,11 @@ Bij de eerste start doorloopt **AAPSClient** dezelfde **Installatiewizard** die 
 
 1. **Welkom**, **licentieovereenkomst**, **Machtigingen** en **Hoofdwachtwoord**: hetzelfde als in de hoofdapp, zie de [Installatiewizard van AAPS](../SettingUpAaps/SetupWizard.md).
 2. De client vraagt **niet** naar de **eenheden** of de **LAAG/HOOG grens**: die neemt hij over van de AAPS-telefoon zodra hij met Nightscout verbonden is. Je kunt ze later zien in **Instellingen**, waar een klein **telefoonicoon** laat zien dat ze [gesynchroniseerd zijn met de AAPS-telefoon](#client-master-config-prefs). Je kunt ze alleen bewerken als de master bereikbaar is.
-3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Eén scan stelt Nightscout in met een eigen token voor deze telefoon en, met een code die koppelt, koppelt hij ook de telefoon. De telefoon neemt ook de naam over waarmee hij op de master is toegevoegd, als naam van dit exemplaar (letters met accenten worden gewone letters, "Miloš" wordt "Milos"). **Na de scan is het instellen klaar**: de wizard sluit, omdat de volgende stappen alleen zouden laten zien wat de code al heeft gedaan. Heb je geen QR-code? Sla deze stap dan over. (Niet op een computer: die heeft geen camera, zie [De app downloaden](#aapsclient-platforms).)
+3. **Instellen vanaf de master** — open op de master **Beheren → Geautoriseerde clients**, zet **Sta bediening door clients toe** aan, voeg deze telefoon toe met een **QR-code** en tik hier op **Scan de QR-code**. Eén scan stelt Nightscout in met een eigen token voor deze telefoon en, met een code die koppelt, koppelt hij ook de telefoon. De telefoon neemt ook de naam over waarmee hij op de master is toegevoegd, als naam van dit exemplaar (letters met accenten worden gewone letters, "Miloš" wordt "Milos"). **Na de scan is het instellen klaar**: de wizard sluit, omdat de volgende stappen alleen zouden laten zien wat de code al heeft gedaan. Heb je geen QR-code? Sla deze stap dan over. (Niet op een computer: die heeft geen camera, zie [De app downloaden](#aapsclient-platforms).)
 
    ![De stap Instellen vanaf de master met de knop Scan de QR-code](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Communicatie**: de lijst met plugins toont alleen wat een volger nodig heeft (NSClientV3, xDrip+, Wear, Externe Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
+4. **Communicatie**: de lijst met plugins toont alleen wat een volger nodig heeft (NSClientV3, xDrip+, Wear, Externe Companion Apps, Garmin). Als je geen QR-code hebt gescand, zet dan **NSClientV3** aan en voer **dezelfde Nightscout-URL** in als op de mastertelefoon, en een toegangstoken — precies zoals beschreven in [Synchronisatie](#RemoteControl_aapsclient). **AAPSClient** gebruikt altijd een websocket, die nodig is voor bediening op afstand.
 
    ![De stap Communicatie op de client](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Bij de eerste start doorloopt **AAPSClient** dezelfde **Installatiewizard** die 
 
 ## Koppelen met de master
 
-On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Er zijn twee manieren om te koppelen:
+Open op de **master** **Beheren → Geautoriseerde clients**, zet **Sta bediening door clients toe** aan (het staat standaard uit) en voeg een client toe. Er zijn twee manieren om te koppelen:
 
 - **Met een QR-code** (het snelst, als de telefoon een camera heeft): scan de code in de wizardstap "**Instellen vanaf de master**" of via **Beheren → Koppel met master → Scan de QR-code**, en bevestig met "**Gebruik**". Dit stelt ook Nightscout in.
 - **Met de pincode**: open op de **client** de wizardstap hierboven (of **Beheren → Koppel met master**), typ de eenmalige pincode die op de master staat en druk op "**Koppel**". De client laat dan zien wie hij gaat vertrouwen; bevestig met "**Koppel**":
 
 ![Bevestiging op de client voordat het koppelen wordt afgerond](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Vanuit de wizard rondt een geslaagde koppeling het instellen af en opent het startscherm. Op de master staat de client als **Actief** in de lijst [Geautoriseerde clients](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
+Vanuit de wizard rondt een geslaagde koppeling het instellen af en opent het startscherm. Op de master staat de client als **Actief** in de lijst [Geautoriseerde clients](#client_master_master_setup). Daarna toont **Beheren → Koppel met master** "*Reeds gekoppeld*" en de rol van de telefoon:
 
-![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) De volledige koppelprocedure, details over de beveiliging en probleemoplossing staan op [Master ↔ Client besturing](#client_master_client_setup).
+![Beheren → Koppel met master op een gekoppelde client: Reeds gekoppeld, Rol: Verzorger](../images/v4/ClientMaster/pair_with_master_client.png) De volledige koppelprocedure, details over de beveiliging en probleemoplossing staan op [Master ↔ Client besturing](#client_master_client_setup).
 
 Na het koppelen krijgt de client een eigen Nightscout-token van de master (als de master een admin-token heeft), met alleen de rechten die een client nodig heeft. Daarna gebruikt hij het token dat je misschien had ingevuld niet meer. **AAPSClient** schrijft zelf nooit behandelingen of BG naar Nightscout: alles wat het doet, wordt naar de master gestuurd, en die schrijft het. Zie [Het eigen Nightscout-token van de client](#client-master-control-own-token).
 

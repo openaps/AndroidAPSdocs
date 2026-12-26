@@ -14,12 +14,12 @@
 
 ![Viršutinis kairysis meniu su punktu Konfigūracija](../images/v4/Configuration/configuration_menu.png)
 
-Įskiepiai sugrupuoti pagal **kategorijas**, pavyzdžiui, _Glodinimas_, _Kalibravimas_, _Jautrumo nustatymas_, _DKS_, _Ryšys_ ir _Bendrieji_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Įskiepiai sugrupuoti pagal **kategorijas**, pavyzdžiui, _Glodinimas_, _Kalibravimas_, _Jautrumo nustatymas_, _DKS_, _Ryšys_ ir _Bendrieji_. Kiekvienoje eilutėje rodomas kategorijos pavadinimas, o po juo – **įjungti** įskiepiai kaip maži ženkleliai (pvz., _DKS → OpenAPS SMB_). Kai įjungti daugiau nei trys įskiepiai, ženklelis **+N** rodo, kiek jų yra dar.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Bakstelėkite **įskiepio ženklelį**, kad atidarytumėte tą įskiepį tiesiogiai: jo ekraną arba jo nustatymus, jei ekrano jis neturi.
+- Bakstelėkite **likusią eilutės dalį**, kad atidarytumėte kategoriją, kurioje įjungiate arba išjungiate įskiepius.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Ekranas **Konfigūracija** atidaromas be jūsų nustatymų slaptažodžio. Jei jūsų nustatymai yra [apsaugoti](#Preferences-settings-protection), slaptažodžio prašoma atidarant kategoriją, nes būtent ten perjungiami įskiepiai.
 
 ![Konfigūracijos ekranas su įskiepių kategorijomis](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Ta pati piktograma rodoma ir **nustatymuose**, šalia atskirų sinchronizuojamų
 
 ![Įskiepio nustatymai – telefono piktograma žymi sinchronizuojamus nustatymus](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. Svarbiausias pavyzdys – pats **NSClientV3 (Ryšys)** ryšys: **Nightscout URL** ir **prieigos raktas** kiekviename telefone nustatomi atskirai, todėl jie telefono piktograma **nežymimi**.
 
 ---
 
@@ -50,7 +50,7 @@ Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. The m
 
 Kiekvieną įskiepio ekraną galima atidaryti vienu iš šių būdų (**AAPS** v3 skirtukų ir akies žymimojo langelio nebėra, žr. [Kas pasikeitė AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Konfigūracija** → bakstelėkite įskiepio ženklelį po jo kategorija arba atidarykite kategoriją ir bakstelėkite **Atidaryti įskiepį**,
 - apatinės navigacijos meniu **Valdymas** – dažniausiai naudojamiems ekranams (Profilis, Insulino nustatymai, Pompa, Automatizacija, Maistas...),
 - [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) mygtukas, kurį pridedate patys,
 - **paieškos juosta** pagrindiniame ekrane.
@@ -62,7 +62,7 @@ Kiekvieną įskiepio ekraną galima atidaryti vienu iš šių būdų (**AAPS** v
 
 (ConfigBuilder_Profile)=
 
-## Profile
+## Profilis
 
 Šio modulio išjungti negalima, nes jis yra pagrindinė **AAPS** dalis.
 
@@ -287,8 +287,8 @@ Klaidinga matavimo iš piršto reikšmė lemia klaidingas gliukozės reikšmes, 
 ![Konfigūracija > Kalibravimas](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
-## Pump
-Select the pump you are using. Daugiau informacijos apie nustatymą rasite puslapyje [Suderinamos pompos](../Getting-Started/CompatiblePumps.md).
+## Pompa
+Pasirinkite pompą, kurią naudojate. Daugiau informacijos apie nustatymą rasite puslapyje [Suderinamos pompos](../Getting-Started/CompatiblePumps.md).
 
 ![Konfigūracija > Pompa](../images/v4/Configuration/configuration_pump_list_1.png)
 
@@ -305,8 +305,8 @@ Kai pasirenkate kitą pompą, **AAPS** paprašo patvirtinti pakeitimą:
 ![Įskiepio keitimo patvirtinimas](../images/v4/Pumps/switch_plugin_dialog.png)
 
 - [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)
-- Dana R Korean (for domestic DanaR pump)
-- Dana Rv2 (DanaR pump with unofficial firmware upgrade)
+- DanaR Korean (DanaR, skirta Korėjos rinkai)
+- DanaRv2 (DanaR su neoficialia atnaujinta programine įranga)
 - [Dana-i/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)
 - [Accu Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)
 - [Accu Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)
@@ -338,19 +338,19 @@ Norėdami naudoti naują pompą, pakeiskite pompos tvarkyklę: pasirinkite **Vir
 
 ![Konfigūracija > Jautrumo nustatymas](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
-Select the type of sensitivity detection. Daugiau apie skirtingus variantus [skaitykite čia](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Jis nuolat analizuoja duomenų istoriją ir atlieka korekcijas, jei atpažįsta, kad į insuliną reaguojate jautriau (arba, atvirkščiai, rezistentiškiau) nei įprastai. Daugiau apie tai, kaip apskaičiuojamas pats jautrumo santykis, rasite skyriuje [Pagrindinės AAPS funkcijos > Autosens](#Open-APS-features-autosens).
+Pasirinkite jautrumo nustatymo tipą. Daugiau apie skirtingus variantus [skaitykite čia](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Jis nuolat analizuoja duomenų istoriją ir atlieka korekcijas, jei atpažįsta, kad į insuliną reaguojate jautriau (arba, atvirkščiai, rezistentiškiau) nei įprastai. Daugiau apie tai, kaip apskaičiuojamas pats jautrumo santykis, rasite skyriuje [Pagrindinės AAPS funkcijos > Autosens](#Open-APS-features-autosens).
 
 Savo jautrumą galite matyti pagrindiniame ekrane [papildomame grafike](#AapsScreens-section-g-additional-graphs): pasirinkite SENS% ir stebėkite baltą liniją. Atminkite: kad jautrumo nustatymas / [Autosens](#Open-APS-features-autosens) galėtų automatiškai koreguoti suleidžiamo insulino kiekį, turite būti pasiekę [8 mokymo etapą](#objectives-objective8). Kol nepasiekėte šio mokymo etapo, Autosens procentas / linija grafike rodomi tik informacijai.
 
 ### Angliavandenių įsisavinimo parametrai
-Jei naudojate Oref1 su **SMB**, turite pakeisti **min_5m_carbimpact** į 8. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą glikemijos kilimą, dėl kurio **AAPS** kitu atveju mažintų AAO. Kai [angliavandenių įsisavinimo](../DailyLifeWithAaps/CobCalculation.md) negalima dinamiškai apskaičiuoti pagal jūsų glikemijos pokyčius, angliavandeniams taikomas numatytasis mažėjimo greitis. Basically, it is a failsafe.
+Jei naudojate Oref1 su **SMB**, turite pakeisti **min_5m_carbimpact** į 8. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą glikemijos kilimą, dėl kurio **AAPS** kitu atveju mažintų AAO. Kai [angliavandenių įsisavinimo](../DailyLifeWithAaps/CobCalculation.md) negalima dinamiškai apskaičiuoti pagal jūsų glikemijos pokyčius, angliavandeniams taikomas numatytasis mažėjimo greitis. Iš esmės tai yra atsarginis saugiklis.
 
 (Config-Builder-aps)=
 ## APS
 
 ![Konfigūracija > DKS](../images/v4/Configuration/configuration_aps.png)
 
-Select the desired APS algorithm for therapy adjustments. Pasirinkto algoritmo veikimo detales galite peržiūrėti per **Atidaryti įskiepį**.
+Pasirinkite norimą APS algoritmą terapijos koregavimui. Pasirinkto algoritmo veikimo detales galite peržiūrėti per **Atidaryti įskiepį**.
 - OpenAPS AMA
   - Advanced Meal Assist (pažangi pagalba valgant): senesnis algoritmas, kurio neberekomenduojama naudoti.
   - Paprastai tariant, jo nauda tokia: susileidus boluso valgiui, sistema gali greičiau nustatyti didesnę laikiną bazę, JEI patikimai įvedate angliavandenius.
@@ -369,7 +369,7 @@ Jei keičiate AMA algoritmą į SMB, _min_5m_carbimpact_ reikia rankiniu būdu p
 
 ![Konfigūracija > Ciklas](../images/v4/Configuration/configuration_loop.png)
 
-## Constraints
+## Apribojimai
 
 ![Konfigūracija > Apribojimai](../images/v4/Configuration/configuration_constraints.png)
 
@@ -410,7 +410,7 @@ Naudojamas duomenims, pavyzdžiui, gliukozės reikšmėms ir terapijos įrašams
 Žr. [Open Humans duomenų įkėlimas](../SupportingAaps/OpenHumans.md).
 
 (Config-Builder-wear)=
-### Wear
+### Išmanieji laikrodžiai
 Stebėkite ir valdykite **AAPS** iš Wear OS laikrodžio. Kaip nustatyti laikrodį, paaiškinta puslapyje [Wear OS išmanusis laikrodis](../WearOS/WearOsSmartwatch.md). Įjungę įskiepį, jo parinktis pasirinkite skiltyje [Nustatymai > Išmanieji laikrodžiai](#preferences-wear). Kaip naudotis laikrodžiu, paaiškinta puslapyje [AAPS valdymas Wear OS išmaniuoju laikrodžiu](../RemoteFeatures/RemoteControlWearOS.md).
 
 (external-companion-apps)=
@@ -451,17 +451,17 @@ Atidarykite **meniu** (☰) ir pasirinkite [Terapijos istorija](#aaps-screens-tr
 ### SMS komandos
 Leidžia nuotoliniams prižiūrintiems asmenims valdyti kai kurias **AAPS** funkcijas SMS žinutėmis. Daugiau informacijos apie nustatymą rasite puslapyje [SMS komandos](../RemoteFeatures/SMSCommands.md).
 
-### Food
+### Maistas
 **Valdymas → Maistas** rodo maisto ruošinius, aprašytus Nightscout maisto duomenų bazėje. Daugiau informacijos apie nustatymą rasite [Nightscout Readme](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods).
 
-Pastaba: šių įrašų negalima naudoti **AAPS** skaičiuoklėje. (View only)
+Pastaba: šių įrašų negalima naudoti **AAPS** skaičiuoklėje. (Tik peržiūra)
 
 (Config-Builder-autotune)=
 ### Autotune
 
 Galite įjungti Autotune, žr. [čia](../AdvancedOptions/Autotune.md).
 
-### Maintenance
+### Servisas
 
 Atidarykite **meniu** (☰) ir pasirinkite **Servisas**, kad eksportuotumėte / importuotumėte nustatymus ir tvarkytumėte žurnalo failus.
 

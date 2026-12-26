@@ -117,8 +117,8 @@ Los valores de las apps Dexcom G7, ONE+ y Stelo son una [fuente de datos de gluc
 
 Comparado con los otros métodos de esta página, el Lector de notificaciones tiene límites:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Sin flecha de tendencia de la app**: **AAPS** calcula la tendencia él mismo a partir de tus lecturas de los últimos 4 a 15 minutos. Justo después de un hueco, una lectura no tiene flecha de tendencia.
+- **Sin relleno de datos (backfill)**: las lecturas que faltan porque el teléfono estaba apagado o fuera de alcance se pierden.
 - Cada valor recibe la hora en que apareció la notificación, no la hora exacta de la lectura del sensor.
 - Solo se leen valores entre 40 y 405 mg/dl (2,2 y 22,5 mmol/l). «LOW» y «HIGH» no se leen.
 - Stelo da una lectura cada 15 minutos.

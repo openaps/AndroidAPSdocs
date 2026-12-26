@@ -862,7 +862,7 @@
 
 ### Πρόληψη αποτυχιών Pod με σφάλμα 49
 
-Αυτή η αποτυχία σχετίζεται με λάθος κατάσταση του Pod για μια εντολή ή με σφάλμα κατά τη διάρκεια μιας εντολής χορήγησης ινσουλίνης. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Αυτή η αποτυχία σχετίζεται με λάθος κατάσταση του Pod για μια εντολή ή με σφάλμα κατά τη διάρκεια μιας εντολής χορήγησης ινσουλίνης. Παλαιότερα συνιστούσαμε να ρυθμίζετε τον συγχρονισμό με το Nightscout σε *μόνο ανέβασμα*, για να αποφεύγονται πιθανές αστοχίες. Από το **AAPS** 4.0.2 αυτό ισχύει πάντα και δεν χρειάζεται καμία ρύθμιση (δείτε [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Ειδοποιήσεις «Η αντλία δεν είναι διαθέσιμη»
 

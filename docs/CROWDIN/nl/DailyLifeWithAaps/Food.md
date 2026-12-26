@@ -1,5 +1,5 @@
-(food)=
-# Voeding (je eigen voedingsdatabase)
+(food)= (food-your-food-database)=
+# Voedingsdatabase
 
 De database **Voeding** is je eigen lijst met opgeslagen voedingsmiddelen. Elk item bewaart de **koolhydraten** van een voedingsmiddel (en eventueel ook vet, eiwit, energie en een categorie). Zo heb je wat je vaak eet op één plek, en kun je een bolus starten vanuit een opgeslagen voedingsmiddel waarbij de koolhydraten al zijn ingevuld.
 
@@ -47,10 +47,7 @@ De velden zijn:
 
 Tik op **Opslaan** om het op te slaan, of op **Annuleren** om het te negeren. Als je een bestaand voedingsmiddel bewerkt, heeft de editor ook een knop **Verwijderen**.
 
-```{admonition} Deleting is undoable
-:class: note
-Als je een voedingsmiddel verwijdert, verschijnt de melding **“Voedingsmiddel verwijderd”** met de actie **Ongedaan maken**. Zo kun je een verwijdering per ongeluk makkelijk terugdraaien.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** vraagt je om een bevestiging voordat het een voedingsmiddel verwijdert. Je kunt dit niet ongedaan maken. (**AAPS** 4.0.1 en ouder verwijdert het voedingsmiddel meteen en toont de actie **Ongedaan maken**.)
 
 ---
 
@@ -67,16 +64,24 @@ Het opgeslagen aantal **koolhydraten** gaat direct naar de wizard — **AAPS** v
 
 ## Waar de voedingsmiddelen vandaan komen (Nightscout-synchronisatie)
 
-De voedingsdatabase wordt gedeeld via **Nightscout**, maar **alleen in één richting**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Downloaden:** **AAPS** **leest** voedingsmiddelen uit de **voedingsdatabase** van je Nightscout-site en houdt de lokale lijst daarmee gelijk. Dit gebeurt als onderdeel van de NSClient-synchronisatie, dus een gekoppelde **client/volger** krijgt ook dezelfde voedingsmiddelen.
-- **Uploaden:** **AAPS** stuurt voedingsmiddelen **niet** **naar** Nightscout — NSClient kan geen voedingsmiddelen uploaden. Voedingsmiddelen die je **in AAPS** maakt of bewerkt, blijven daarom **op dat apparaat** en gaan niet naar Nightscout of naar je andere apparaten.
+De lijst met voedingsmiddelen wordt gedeeld via **Nightscout**, in **beide richtingen**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Van Nightscout:** een voedingsmiddel dat in Nightscout wordt toegevoegd of gewijzigd, komt vanzelf in **AAPS**. Je hebt geen **volledige synchronisatie** nodig.
+- **Naar Nightscout:** de mastertelefoon uploadt de voedingsmiddelen die je in **AAPS** toevoegt, wijzigt of verwijdert. Het is de enige telefoon die voedingsmiddelen naar Nightscout schrijft.
+- **Op een gekoppelde AAPSClient:** een client met de rol **Verzorger** of hoger wijzigt voedingsmiddelen via de mastertelefoon. Als de client niet gekoppeld is, de mastertelefoon niet kan bereiken of een lagere rol heeft, is zijn lijst met voedingsmiddelen alleen-lezen en toont het scherm de reden. Je kunt nog steeds in de lijst zoeken en de knop Calculator gebruiken.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Omdat voeding **alleen gedownload** wordt, deel je één lijst met voedingsmiddelen tussen je telefoon, je volger/[client](../RemoteFeatures/ClientMasterControl.md) en de rest van je systeem door die lijst bij te houden in **Nightscout** (met de ingebouwde editor voor voeding). **AAPS** haalt die items dan op. Een voedingsmiddel dat je alleen in **AAPS** toevoegt, staat alleen op dat apparaat — en blijft daar ook: een download koppelt Nightscout-items via hun Nightscout-ID. Hij voegt die toe en werkt ze bij, maar overschrijft of verwijdert nooit een voedingsmiddel dat je lokaal hebt gemaakt (een voedingsmiddel wordt alleen verwijderd als de kopie ervan in Nightscout wordt verwijderd).
+Een voedingsmiddel dat je in Nightscout verwijdert, kan op de mastertelefoon blijven staan. Verwijder het in **AAPS**, dan wordt het ook uit Nightscout verwijderd.
+```
 
-Let op: de voedingsdatabase is ook **geen** deel van het ondertekende master ↔ client-besturingskanaal — hij gaat alleen als Nightscout-gegevens mee.
+Hiervoor is Nightscout **15.0.9** of nieuwer nodig, zie [Voeding wordt gedeeld via Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+De lijst met voedingsmiddelen komt alleen met een **volledige synchronisatie** uit Nightscout. Voedingsmiddelen die je in **AAPS** toevoegt of wijzigt, blijven op die telefoon. Wil je één lijst delen tussen je telefoons, bewerk die dan in de voedingseditor van Nightscout.
 ```
 
 ---
@@ -93,7 +98,7 @@ De voedingsdatabase is een functie van de **telefoon** — er is geen voedingsli
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

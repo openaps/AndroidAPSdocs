@@ -140,7 +140,7 @@
 
 **AAPS** завантажує ваші дані з Nightscout. Коли все готово, журнал показує **Full sync finished** (повну синхронізацію завершено).
 
-Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+Повна синхронізація бере лише дані, які записав у Nightscout основний телефон з **AAPS**. Якщо в журналі є «*No records of an AAPS master found, only food is taken*» (записів основного AAPS не знайдено, взято лише їжу), див. [Повна синхронізація нічого не завантажує або завантажує лише їжу](#troubleshooting-nsclient-full-sync-nothing).
 
 ![Журнал NSClientV3 з «Full sync finished»](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 

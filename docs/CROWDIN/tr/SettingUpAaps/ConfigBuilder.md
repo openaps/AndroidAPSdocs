@@ -14,12 +14,12 @@
 
 ![Konfigürasyon girişi olan sol üst menü](../images/v4/Configuration/configuration_menu.png)
 
-Eklentiler **kategorilere** göre gruplanmıştır — örneğin _Yumuşatma_, _Kalibrasyon_, _Duyarlılık algılaması_, _APS (YPS)_, _İletişim_ ve _Genel_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Eklentiler **kategorilere** göre gruplanmıştır — örneğin _Yumuşatma_, _Kalibrasyon_, _Duyarlılık algılaması_, _APS (YPS)_, _İletişim_ ve _Genel_. Her satır kategori adını ve altında **etkin** eklentileri küçük çipler olarak gösterir (ör. _APS → OpenAPS SMB_). Üçten fazla eklenti etkin olduğunda bir **+N** çipi kaç tane daha olduğunu gösterir.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- O eklentiyi doğrudan açmak için bir **eklenti çipine** dokunun: kendi ekranı açılır, ekranı yoksa ayarları açılır.
+- Eklentileri açıp kapattığınız kategoriyi açmak için **satırın geri kalanına** dokunun.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+**Konfigürasyon** ekranı ayarlar parolanız olmadan açılır. Ayarlarınız [korumalıysa](#Preferences-settings-protection), parola bir kategoriyi açtığınızda sorulur, çünkü eklentiler orada açılıp kapatılır.
 
 ![Eklenti kategorilerini listeleyen Konfigürasyon ekranı](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Aynı simge **ayarların içinde** de, senkronize edilen tek tek tercihlerin yan
 
 ![Bir eklentinin ayarları — mobil simgesi senkronize edilen tercihleri işaretler](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Simgesi **olmayan** öğeler **her cihazda ayrı** yapılandırılır. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Simgesi **olmayan** öğeler **her cihazda ayrı** yapılandırılır. En önemli örnek **NSClientV3 (İletişim)** bağlantısının kendisidir — **Nightscout URL'si** ve **erişim belirteci** her telefonda ayrı ayrı ayarlanır, bu yüzden telefon simgesini **göstermezler**.
 
 ---
 
@@ -50,7 +50,7 @@ Simgesi **olmayan** öğeler **her cihazda ayrı** yapılandırılır. The most 
 
 Her eklenti ekranı şu yollardan biriyle açılır (**AAPS** v3'teki sekmeler ve göz onay kutusu artık yok, bkz. [AAPS v4'te neler değişti](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Konfigürasyon** → kategorisinin altındaki eklenti çipine dokunun veya kategoriyi açıp **Eklentiyi aç**'a dokunun,
 - en sık kullandığınız ekranlar (Profil, İnsülin ayarları, Pompa, Otomasyon, Yiyecek...) için alt gezinme çubuğundaki **Yönet** paneli,
 - kendiniz eklediğiniz bir [Hızlı Başlatma](../DailyLifeWithAaps/QuickLaunch.md) düğmesi,
 - ana ekrandaki **arama çubuğu**.
@@ -62,7 +62,7 @@ Her eklenti ekranı şu yollardan biriyle açılır (**AAPS** v3'teki sekmeler v
 
 (ConfigBuilder_Profile)=
 
-## Profile
+## Profil
 
 Bu modül **AAPS**'in temel bir parçası olduğu için devre dışı bırakılamaz.
 
@@ -287,8 +287,8 @@ Yanlış bir parmak ucu değeri, yanlış glikoz değerlerine ve dolayısıyla y
 ![Konfigürasyon > Kalibrasyon](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
-## Pump
-Select the pump you are using. Daha fazla kurulum bilgisi için [Uyumlu pompalar](../Getting-Started/CompatiblePumps.md) sayfasına bakın.
+## Pompa
+Kullanmakta olduğunuz pompayı seçin. Daha fazla kurulum bilgisi için [Uyumlu pompalar](../Getting-Started/CompatiblePumps.md) sayfasına bakın.
 
 ![Konfigürasyon > Pompa](../images/v4/Configuration/configuration_pump_list_1.png)
 
@@ -338,7 +338,7 @@ Yeni pompayı kullanmak için pompa sürücüsünü değiştirin: **Sanal pompa*
 
 ![Konfigürasyon > Duyarlılık algılaması](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
-Select the type of sensitivity detection. Farklı yöntemlerle ilgili daha fazla ayrıntı için lütfen [buradan okumaya devam edin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Bu, geçmiş verileri sürekli analiz eder ve insüline normalden daha duyarlı (veya tersine, daha dirençli) tepki verdiğinizi fark ederse ayarlamalar yapar. Duyarlılık oranının nasıl hesaplandığıyla ilgili daha fazla ayrıntıyı [AAPS'in temel özellikleri > Otoduyarlılık](#Open-APS-features-autosens) bölümünde bulabilirsiniz.
+Duyarlılık algılama türünü seçin. Farklı yöntemlerle ilgili daha fazla ayrıntı için lütfen [buradan okumaya devam edin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Bu, geçmiş verileri sürekli analiz eder ve insüline normalden daha duyarlı (veya tersine, daha dirençli) tepki verdiğinizi fark ederse ayarlamalar yapar. Duyarlılık oranının nasıl hesaplandığıyla ilgili daha fazla ayrıntıyı [AAPS'in temel özellikleri > Otoduyarlılık](#Open-APS-features-autosens) bölümünde bulabilirsiniz.
 
 Duyarlılığınızı ana ekranda bir [ek grafikte](#AapsScreens-section-g-additional-graphs) DYRLLK% seçerek ve beyaz çizgiyi izleyerek görebilirsiniz. Duyarlılık algılaması/[Otoduyarlılık](#Open-APS-features-autosens) özelliğinin verilen insülin miktarını otomatik olarak ayarlayabilmesi için [8. Görev](#objectives-objective8) aşamasında olmanız gerektiğini unutmayın. Bu göreve ulaşmadan önce, Otoduyarlılık yüzdesi / grafiğinizdeki çizgi yalnızca bilgi amaçlı gösterilir.
 
@@ -350,7 +350,7 @@ Oref1'i **SMB** ile kullanıyorsanız **min_5m_carbimpact** değerini 8 olarak d
 
 ![Konfigürasyon > APS (YPS)](../images/v4/Configuration/configuration_aps.png)
 
-Select the desired APS algorithm for therapy adjustments. Seçilen algoritmanın etkin ayrıntılarını **Eklentiyi aç** ile görebilirsiniz.
+Terapi ayarlamaları için istenen APS algoritmasını seçin. Seçilen algoritmanın etkin ayrıntılarını **Eklentiyi aç** ile görebilirsiniz.
 - OpenAPS AMA
   - Advanced Meal Assist (Gelişmiş Öğün Yardımı): artık önerilmeyen eski algoritma.
   - Basitçe söylemek gerekirse avantajı şudur: kendinize bir öğün bolusu verdikten sonra, karbonhidratları güvenilir şekilde girerseniz sistem daha hızlı yüksek geçici bazal uygulayabilir.
@@ -369,13 +369,13 @@ Bu modül **AAPS**'in temel bir parçası olduğu için devre dışı bırakıla
 
 ![Konfigürasyon > Döngü](../images/v4/Configuration/configuration_loop.png)
 
-## Constraints
+## Kısıtlamalar
 
 ![Konfigürasyon > Kısıtlamalar](../images/v4/Configuration/configuration_constraints.png)
 
-### Objectives
+### Görevler
 
-**AAPS**'in adım adım tamamlamanız gereken bir öğrenme programı (bir dizi görev) vardır. This should guide you safely through setting up a closed loop system.
+**AAPS**'in adım adım tamamlamanız gereken bir öğrenme programı (bir dizi görev) vardır. Bunun amacı, güvenli bir şekilde kapalı döngü sistemi kurmak için size rehberlik etmektir.
 
 Daha fazla bilgi için [Görevler](../SettingUpAaps/CompletingTheObjectives.md) sayfasına bakın.
 
@@ -428,7 +428,7 @@ Garmin cihazına bağlantı (Fenix, Edge...)
 ## Tedaviler
 Kaydedilen tedavileri görmek için **menü**yü (☰) açın ve [Tedavi geçmişi](#aaps-screens-treatments)'ni seçin. Bir kaydı düzenlemek veya silmek isterseniz (ör. beklediğinizden daha az karbonhidrat yediyseniz) 'Kaldır'ı seçin ve yeni değeri (gerekirse zamanı da değiştirerek) alt gezinme çubuğundaki **Tedaviler → Karbonhidrat** üzerinden girin (bkz. [Karbonhidrat](#screens-bolus-carbs)).
 
-## General
+## Genel
 
 **AAPS** 4'te **Konfigürasyon**'un **Genel** kategorisinde yalnızca **OtoAyar** listelenir. Aşağıda anlatılan diğer özellikler her zaman kullanılabilir ve artık burada etkinleştirilmeleri gerekmez; her paragraf bunları nerede bulacağınızı söyler.
 

@@ -153,7 +153,7 @@
 
 ### DanaRS v3、Dana-i、Dana-i2
 
-* Start pairing procedure as described [above](#DanaRS-Insulin-Pump-pairing-pump).
+* 按[上文](#DanaRS-Insulin-Pump-pairing-pump)所述步骤启动配对程序。
 * 有时您可能需要先在 **AAPS** 中清除配对信息。在泵界面上（**管理** > **胰岛素泵**），点击**取消配对**并确认**重置配对信息？**。然后再次点击**配对**。
 
 ## 使用 DanaRS、Dana-i 和 Dana-i2 泵时的时区旅行

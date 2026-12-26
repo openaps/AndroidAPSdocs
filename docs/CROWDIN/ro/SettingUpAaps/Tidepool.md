@@ -1,21 +1,21 @@
 # Tidepool
 
-Tidepool is a third party tool that collects data regarding BG, insulin and carbs (and the notes you add to your treatments) and can be used to analyze and share this data with your clinical team. Since AAPS version 3.2 it can be used as an alternative to Nightscout for satisfying part of Objective 1. Poate fi utilizat, de asemenea, în asociere cu Nightscout, ca o platformă alternativă de raportare care se integrează bine în contexte clinice. Aceasta poate fi opțiunea dorită pentru copiii care utilizează AAPS care doresc să aibă capacitățile de monitorizare și control la distanță ale Nightscout, dar care doresc o platformă de raportare cu care echipa lor clinică se simte mai confortabil.
+Tidepool este un instrument terț care colectează date despre glicemie, insulină și carbohidrați (precum și notele pe care le adăugați la tratamente). Acesta poate fi folosit pentru a analiza aceste date și pentru a le partaja cu echipa dumneavoastră medicală. Începând cu AAPS versiunea 3.2, poate fi folosit ca alternativă la Nightscout pentru a îndeplini o parte din Obiectivul 1. Poate fi utilizat, de asemenea, în asociere cu Nightscout, ca o platformă alternativă de raportare care se integrează bine în contexte clinice. Aceasta poate fi opțiunea dorită pentru copiii care utilizează AAPS care doresc să aibă capacitățile de monitorizare și control la distanță ale Nightscout, dar care doresc o platformă de raportare cu care echipa lor clinică se simte mai confortabil.
 
-It is important to understand that Tidepool is for reporting only. NU este o aplicație de urmărire în timp real. Dacă aveți nevoie de urmăritori în afară de telefonul principal AAPS, trebuie să configurați și Nightscout.
+Este important să înțelegeți că Tidepool este destinat doar raportării. NU este o aplicație de urmărire în timp real. Dacă aveți nevoie de urmăritori în afară de telefonul principal AAPS, trebuie să configurați și Nightscout.
 
-Note: the Tidepool organization has brought the iOS Loop product to market with FDA approval. Acest efort nu are nimic de-a face cu platforma lor de raportare a datelor sau cu AAPS.
+Notă: organizația Tidepool a lansat pe piață produsul iOS Loop, cu aprobare FDA. Acest efort nu are nimic de-a face cu platforma lor de raportare a datelor sau cu AAPS.
 
 
 ## Pasul 1 - Creați un cont Tidepool
 
 - Navigați la [tidepool.org](https://www.tidepool.org/)
 
-- Select “Personal Sign Up” or “Sign Up”
+- Selectați „Personal Sign Up” sau „Sign Up”
 
 - Creați o adresă de e-mail și o parolă pentru cont și notați-le
 
-- Select “Personal Account” and click “Continue”
+- Selectați „Personal Account” și apăsați „Continue”
 
 - Completați secțiunea de informații a pacientului și acceptați termenii de utilizare
 
@@ -28,7 +28,7 @@ Note: the Tidepool organization has brought the iOS Loop product to market with 
 
 - Deschideți categoria „**Comunicare**” și activați „**Tidepool**”:
 
-![Enable Tidepool](../images/v4/Tidepool/tidepool_enable.png)
+![Activarea Tidepool](../images/v4/Tidepool/tidepool_enable.png)
 
 - Apăsați „**Deschideți modulul**” sub Tidepool, apoi apăsați pictograma **Autentificați-vă** (o săgeată care intră într-o ușă) din colțul din dreapta sus
 
@@ -36,13 +36,13 @@ Note: the Tidepool organization has brought the iOS Loop product to market with 
 
 ![Pagina de autentificare Tidepool](../images/v4/Tidepool/tidepool_login.png)
 
-- After a successful login the browser closes and the Tidepool screen shows the status "**Connected**"; the log below documents the data uploads. If the login fails, confirm your credentials are correct and that you have verified your email address with Tidepool.
+- După o autentificare reușită, browserul se închide, iar ecranul Tidepool afișează starea „**Conectat**”; jurnalul de dedesubt documentează încărcările de date. Dacă autentificarea eșuează, verificați dacă datele de autentificare sunt corecte și dacă v-ați verificat adresa de e-mail la Tidepool.
 
 ![Tidepool conectat](../images/v4/Tidepool/tidepool_status.png)
 
-- În „**Setări**” ale modulului Tidepool, deschideți „**Setări conexiune**”. By default "**Use Nightscout connection settings**" is on, so Tidepool uploads under the same conditions you set for Nightscout. Turn it off if you want separate conditions for Tidepool, for example to upload to Tidepool only on Wi-Fi and while charging, while Nightscout also uses mobile data.
+- În „**Setări**” ale modulului Tidepool, deschideți „**Setări conexiune**”. Implicit, „**Folosiți setările de conexiune Nightscout**” este activat, deci Tidepool încarcă în aceleași condiții pe care le-ați stabilit pentru Nightscout. Dezactivați opțiunea dacă doriți condiții separate pentru Tidepool, de exemplu pentru a încărca în Tidepool doar prin Wi-Fi și în timpul încărcării, în timp ce Nightscout folosește și datele mobile.
 
-![Connection settings with Use Nightscout connection settings on](../images/v4/Tidepool/tidepool_connection_settings.png) ![Setări de conexiune separate pentru Tidepool](../images/v4/Tidepool/tidepool_connection_settings_separate.png)
+![Setări conexiune cu Folosiți setările de conexiune Nightscout activat](../images/v4/Tidepool/tidepool_connection_settings.png) ![Setări de conexiune separate pentru Tidepool](../images/v4/Tidepool/tidepool_connection_settings_separate.png)
 
 Pentru mai multă asistență despre cum să folosiți datele dumneavoastră odată ce sunt încărcate în Tidepool vă rugăm să vizitați: [https://www.tidepool.org/viewing-your-data](https://www.tidepool.org/viewing-your-data)
 
@@ -51,16 +51,16 @@ Pentru mai multă asistență despre cum să folosiți datele dumneavoastră oda
 
 În colțul din dreapta sus al ecranului Tidepool:
 
-- The **Login** or **Logout** icon — connect to or disconnect from your Tidepool account. Only one of them is shown: **Login** while you are logged out, **Logout** while you are logged in. **AAPS** asks you to confirm before it logs you out.
-- The gear icon — the Tidepool settings.
+- Pictograma **Autentificați-vă** sau **Deconectați-vă** — conectează sau deconectează contul dumneavoastră Tidepool. Se afișează doar una dintre ele: **Autentificați-vă** cât timp sunteți deconectat, **Deconectați-vă** cât timp sunteți autentificat. **AAPS** vă cere confirmarea înainte de a vă deconecta.
+- Pictograma roată dințată — setările Tidepool.
 
 Butoanele din partea de jos a ecranului Tidepool:
 
-- "**Upload now**" — upload new data straight away instead of waiting for the next automatic upload.
-- "**Full synchronization**" — upload all data stored in **AAPS** again.
+- „**Încărcați acum**” — încarcă imediat datele noi, fără a aștepta următoarea încărcare automată.
+- „**Sincronizare completă**” — încarcă din nou toate datele stocate în **AAPS**.
 - „**Ștergeți toate datele**” — șterge **toate** datele pe care **AAPS** le-a încărcat în contul dumneavoastră Tidepool. Această acțiune nu poate fi anulată. Folosiți-o doar pentru a elimina date greșite sau duplicate, apoi rulați „**Sincronizare completă**” pentru a încărca din nou datele.
 - „**Ștergeți jurnalul**” — golește jurnalul afișat pe ecranul Tidepool.
 
-![The Tidepool screen and its buttons](../images/v4/Tidepool/tidepool_menu.png)
+![Ecranul Tidepool și butoanele sale](../images/v4/Tidepool/tidepool_menu.png)
 
-In Tidepool, the data uploaded by **AAPS** 4 is shown under the device name **AAPS**. Consultați [Ce s-a schimbat în AAPS v4](#v4changes-tidepool) dacă ați folosit Tidepool cu o versiune mai veche. 
+În Tidepool, datele încărcate de **AAPS** 4 sunt afișate sub numele dispozitivului **AAPS**. Consultați [Ce s-a schimbat în AAPS v4](#v4changes-tidepool) dacă ați folosit Tidepool cu o versiune mai veche. 

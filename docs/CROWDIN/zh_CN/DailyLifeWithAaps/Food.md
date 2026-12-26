@@ -1,5 +1,5 @@
-(food)=
-# 食物（您的食物数据库）
+(food)= (food-your-food-database)=
+# 食物数据库
 
 **食物**数据库是您个人保存的食物列表。每个条目保存一种食物的**碳水化合物**（以及可选的脂肪、蛋白质、能量和类别），这样您可以把经常吃的食物放在一个地方，并从已保存的食物开始输注大剂量，碳水化合物已经填好。
 
@@ -47,10 +47,7 @@
 
 点击**保存**进行保存，或点击**取消**放弃。编辑已有的食物时，编辑器中还有一个**删除**按钮。
 
-```{admonition} Deleting is undoable
-:class: note
-删除食物后会显示 **“食物已删除”** 消息和 **撤销** 操作，所以误删很容易恢复。
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** 在删除食物之前会请您确认。删除后无法撤销。 （**AAPS** 4.0.1 及更早版本会立即删除食物，并显示 **撤销** 操作。）
 
 ---
 
@@ -67,16 +64,24 @@
 
 ## 食物从哪里来（Nightscout 同步）
 
-食物数据库通过 **Nightscout** 共享，但**只有一个方向**：
+{bdg-info}`AAPS 4.0.2+`
 
-- **下载：****AAPS** 从您的 Nightscout 网站的**食物数据库****读取**食物，并使本地列表与它保持同步。这是 NSClient 同步的一部分，所以已配对的**客户端/关注者**最终也会有相同的食物。
-- **上传：****AAPS** **不会**把食物推送**到** Nightscout，NSClient 不支持上传食物条目。因此，您**在 AAPS 中**创建或编辑的食物会留**在该设备上**，不会传到 Nightscout 或您的其他设备。
+食物列表通过 **Nightscout** **双向**共享：
 
-```{admonition} Maintain your shared list in Nightscout
+- **从 Nightscout：** 在 Nightscout 中添加或更改的食物会自动传到 **AAPS**。您不需要**完全同步**。
+- **到 Nightscout：** 主手机会上传您在 **AAPS** 中添加、更改或删除的食物。它是唯一向 Nightscout 写入食物的手机。
+- **在已配对的 AAPSClient 上：** 角色为**照护者**或更高的客户端通过主手机更改食物。如果客户端未配对、无法连接到主手机或角色较低，其食物列表为只读，屏幕会显示原因。您仍然可以搜索列表并使用计算器按钮。
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-因为食物 **只能下载**，所以要在您的手机、关注者/[客户端](../RemoteFeatures/ClientMasterControl.md)和其他设备之间共享同一个食物列表，方法是在 **Nightscout** 中维护它（使用它内置的食物编辑器）。 **AAPS** 会把这些条目下载下来。只在 **AAPS** 中添加的食物只存在于该设备上，并且会一直保留：下载时按 Nightscout ID 匹配 Nightscout 条目，所以它会添加和更新这些条目，但绝不会覆盖或删除您在本地创建的食物（只有当一种食物的 Nightscout 副本在 Nightscout 中被删除时，该食物才会被删除）。
+您在 Nightscout 中删除的食物可能会留在主手机上。请在 **AAPS** 中删除它，这样它也会从 Nightscout 中移除。
+```
 
-请注意，食物数据库也**不**属于主机 ↔ 客户端签名控制通道，它只作为 Nightscout 数据传输。
+这需要 Nightscout **15.0.9** 或更高版本，请参阅[食物通过 Nightscout 共享](#v4changes-food-sync)。
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+食物列表只能通过**完全同步**从 Nightscout 获取。您在 **AAPS** 中添加或更改的食物只保留在该手机上。要在您的多部手机之间共享同一个列表，请在 Nightscout 食物编辑器中编辑它。
 ```
 
 ---
@@ -93,7 +98,7 @@
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

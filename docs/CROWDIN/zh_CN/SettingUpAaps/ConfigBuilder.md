@@ -14,12 +14,12 @@
 
 ![左上角菜单中的“配置”项](../images/v4/Configuration/configuration_menu.png)
 
-插件按 **类别** 分组，例如 _平滑_、_校准_、_灵敏度检测_、_APS_、_通讯_ 和 _一般_。 Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+插件按 **类别** 分组，例如 _平滑_、_校准_、_灵敏度检测_、_APS_、_通讯_ 和 _一般_。每一行显示类别名称，并在其下方以小标签显示**已启用**的插件（例如 _APS → OpenAPS SMB_）。启用的插件超过三个时，**+N** 标签会显示还有多少个。
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- 点击**插件标签**可直接打开该插件：打开它自己的界面；如果它没有界面，则打开它的设置。
+- 点击**该行的其余部分**可打开类别，您可以在其中开启或关闭插件。
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+打开**配置**界面不需要设置密码。如果您的设置[受保护](#Preferences-settings-protection)，打开类别时会要求输入密码，因为插件是在那里切换的。
 
 ![“配置”界面，列出插件类别](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![插件的设置：手机图标标出同步的首选项](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-**没有** 图标的项目在 **每台设备上单独** 配置。 The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+**没有** 图标的项目在 **每台设备上单独** 配置。最重要的例子是 **NSClientV3（通讯）** 连接本身：**Nightscout URL** 和**访问令牌**需要在每部手机上单独设置，因此它们**不**显示手机图标。
 
 ---
 
@@ -50,7 +50,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 每个插件界面可以用以下方式之一打开（**AAPS** v3 的标签页和眼睛复选框已经取消，请参阅 [AAPS v4 中的变化](#v4-changes)）：
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **配置** → 点击类别下的插件标签，或打开类别并点击**打开插件**，
 - 底部导航栏中的 **管理** 面板，用于您最常用的界面（配置文件、胰岛素设置、泵、自动化、食物……），
 - 您自己添加的 [快速启动器](../DailyLifeWithAaps/QuickLaunch.md) 按钮，
 - 主界面上的 **搜索栏**。

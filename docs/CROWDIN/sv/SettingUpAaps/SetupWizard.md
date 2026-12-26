@@ -261,11 +261,11 @@ Gå tillbaka till listan med plugin och tryck på "**Nästa**" för att gå till
 
 Från **AAPS** version 4 kan klientenheter som kör **AAPSClient** **parkopplas** med den här telefonen (**huvudenheten**) och styra den med signerade kommandon som skickas via Nightscout. Detta är det nya rekommenderade sättet att styra **AAPS** på distans — se [Styrning huvudenhet ↔ klient](../RemoteFeatures/ClientMasterControl.md) för hela förklaringen och inställningen.
 
-Du behöver inte ställa in något på den här skärmen nu. Du kan parkoppla klienter när som helst senare från **Hantera → Auktoriserade klienter**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Du behöver inte ställa in något på den här skärmen nu. Du kan parkoppla klienter när som helst senare från **Hantera → Auktoriserade klienter**. Klientstyrning är av tills du slår på **Tillåt klientstyrning** där. Sedan lägger du till en klient med en **QR-kod** (den ställer också in Nightscout på klienten) eller med en **PIN-kod**, och ger den en **roll**.
 
 - "**Auktoriserade klienter**" — hantera de parkopplade klientenheter som får styra den här huvudenheten.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Skärmen förklarar också vad den här telefonen gör med Nightscout: den tar bara emot ändringar från andra telefoner via klientstyrning, inte från Nightscouts webbplats eller andra appar, och den laddar upp alla sina data till Nightscout. För att läsa in historiken på en ny telefon använder du **Full synkronisering** i NSClient. Se [Vad huvudenheten hämtar från Nightscout](#client-master-control-hardened-mode).
 
 ![Klientkontroll](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Det finns många källor — rulla genom listan och välj den som du använder:
 
 ![BG-källa](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". I exemplet nedan är **BYODA** vald. Vissa källor har inget att ställa in i det här steget, så du kan oftast gå direkt till nästa skärm:
+När du väljer en källa öppnas dess kort och visar "**Öppna plugin**" för att öppna källans egen skärm. En källa som har inställningar (till exempel **xDrip+** eller **BYODA**) visar också "**Inställningar**". I exemplet nedan är **BYODA** vald. Vissa källor har inget att ställa in i det här steget, så du kan oftast gå direkt till nästa skärm:
 
 ![Inställningar för BG-källa](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

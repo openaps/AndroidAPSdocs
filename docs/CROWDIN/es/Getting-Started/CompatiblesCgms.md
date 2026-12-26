@@ -25,6 +25,7 @@ Esta sección da un breve resumen de todos los **MCG/FGM** compatibles con **AAP
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Esta sección da un breve resumen de todos los **MCG/FGM** compatibles con **AAP
 | MCG Sibionics                                                                                                    | [Juggluco](../CompatibleCgms/Juggluco.md) o Aplicación Sibionic SI (con la app SI parcheada o la app Sibionics)                                   |
 | Sinocare                                                                                                         | Aplicación Sino (con la app Sino parcheada)                                                                                                       |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                               | Aplicación MicroTech MCG                                                                                                                          |
-| Instara                                                                                                          | Instara (con la app Instara)                                                                                                                      |
+| [Instara](../CompatibleCgms/Instara.md)                                                                          | Instara (con la app Instara)                                                                                                                      |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                      | App complementaria de xDrip o [Juggluco](../CompatibleCgms/Juggluco.md)                                                                           |
 | Cualquier MCG cuya app oficial muestre el valor de glucosa en una notificación (Dexcom, Medtronic, Eversense, …) | Lector de notificaciones                                                                                                                          |
 

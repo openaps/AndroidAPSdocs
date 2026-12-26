@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Telefones compatíveis
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@ Por motivos de segurança, recomendamos muito que os usuários mantenham sua com
 
 ## Lista de telefones testados
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Contribua preenchendo o [formulário do Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) e adicionando sua combinação!
+Mantemos uma lista das [combinações de hardware testadas](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), que você pode [explorar com uma interface fácil de usar](https://aaps-tested-hardware.ezebetes.com/). Contribua preenchendo o [formulário do Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) e adicionando sua combinação!
 
 Esta lista mostra a experiência de usuários com um telefone usado junto com o **AAPS** e uma bomba e um CGM. Ela pode ajudar você a verificar se seu telefone / bomba / CGM já foi usado com sucesso por outros usuários.
 

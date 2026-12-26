@@ -1,5 +1,5 @@
 (client-master-control)= (master-client-control-signed-remote-control)=
-# Master ↔ Client control
+# Contrôle maître ↔ client
 
 Depuis la version 4 d'**AAPS**, un téléphone suiveur avec **AAPSClient** peut faire beaucoup plus qu'*annoncer* des traitements via Nightscout : une fois **appairé** avec le téléphone principal, il peut envoyer des **commandes signées** que le téléphone principal (le **maître**) vérifie, confirme et exécute — y compris un **bolus d'insuline** sur la pompe du maître.
 
@@ -41,7 +41,7 @@ Ce que cela veut dire pour vous :
 - **Un rôle pour chaque client** : vous décidez ce que chaque client peut faire, de *Lecture seule* à *Administrateur* — voir [Rôles des clients](#client-master-control-roles).
 - **Bolus d'insuline depuis un client** : le maître le délivre sur sa pompe, et le client affiche la progression de l'injection.
 - **Le maître décide** : il limite chaque action selon ses propres contraintes et écrit la confirmation affichée sur le client.
-- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
+- **Seuls les clients appairés modifient le traitement** : le maître ne prend pas les traitements ni les modifications saisis directement dans Nightscout — voir [Ce que le maître prend dans Nightscout](#client-master-control-hardened-mode).
 - **Chaque client a son propre jeton Nightscout**, avec seulement les droits dont un client a besoin — voir [Le jeton Nightscout propre au client](#client-master-control-own-token).
 - **Maître hors ligne** : les actions sont bloquées avec un message clair.
 - **Révoquer un client** se fait en un seul appui (par client), ou utilisez l'interrupteur du maître pour arrêter tous les clients.
@@ -57,7 +57,7 @@ Actions possibles depuis un client : **bolus**, **glucides / eGlucides**, **cib
 - Le **maître** utilise la version normale `full` d'**AAPS** et est connecté à votre pompe.
 - Le **maître** utilise **NSClientV3** avec votre Nightscout et affiche *connecté*. Donnez-lui un **jeton admin** de votre Nightscout : avec lui, le maître peut créer un jeton propre pour chaque client et le montrer au client sous forme de QR code.
 - Le **client** utilise **[AAPSClient](AapsClient.md)** (ou **AAPSClient2** / **AAPSClient3** pour d'autres patients — voir [À propos d'AAPSClient, AAPSClient2 et AAPSClient3](#remotecontrol-aapsclient-versions)). Il doit utiliser le **même** Nightscout. Si vous le configurez avec le QR code du maître, le client reçoit l'adresse et le jeton Nightscout du maître ; sinon, configurez d'abord vous-même **NSClientV3** sur le client.
-- Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. Une commande n'est valable que quelques secondes : sans websockets, elle échoue au lieu d'arriver en retard. A client always uses a websocket. The master uses one while **Allow client control** is on. Votre hébergeur Nightscout doit prendre en charge les websockets.
+- Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. Une commande n'est valable que quelques secondes : sans websockets, elle échoue au lieu d'arriver en retard. Un client utilise toujours un websocket. Le maître en utilise un quand **Autoriser le contrôle client** est activé. Votre hébergeur Nightscout doit prendre en charge les websockets.
 ```
 
 L'appairage et la synchronisation sont deux choses différentes :
@@ -74,7 +74,7 @@ L'appairage et la synchronisation sont deux choses différentes :
 
 Sur le maître, ouvrez l'écran **Gestion** et choisissez **Clients autorisés**.
 
-Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). C'est l'interrupteur général du maître : quand il est désactivé, aucun client ne peut envoyer de commandes, mais vos clients appairés sont gardés, et vous pouvez le réactiver plus tard. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
+Activez **Autoriser le contrôle client** (**désactivé** par défaut, y compris en [mode simple](#preferences-simple-mode)). C'est l'interrupteur général du maître : quand il est désactivé, aucun client ne peut envoyer de commandes, mais vos clients appairés sont gardés, et vous pouvez le réactiver plus tard. Le même interrupteur se trouve aussi dans les paramètres NSClient, sous **Contrôle à distance**. Le bouton **+** n'est affiché que lorsque l'interrupteur est activé.
 
 ![Écran Clients autorisés sur le maître](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Vous pouvez scanner le QR code du maître à deux endroits :
 
 La première fois, **AAPSClient** demande l'autorisation d'utiliser l'**appareil photo**. Si vous la refusez, l'écran indique que l'appareil photo est nécessaire, et vous pouvez l'autoriser avec **Essayer à nouveau** ou appairer avec le PIN à la place.
 
-Pointez l'appareil photo vers le code. Le client affiche ce que fait le code — l'adresse Nightscout et, pour un code qui appaire, le maître avec lequel il appaire — et demande « **Utiliser ce code ?** ». Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. Un code qui appaire appaire aussi le téléphone ; celui-ci dit bonjour au maître dès qu'il est connecté à Nightscout.
+Pointez l'appareil photo vers le code. Le client affiche ce que fait le code — l'adresse Nightscout et, pour un code qui appaire, le maître avec lequel il appaire — et demande « **Utiliser ce code ?** ». Appuyez sur **Utiliser** : le client active **NSClientV3** et remplace son adresse Nightscout et son jeton par ceux du code. Un code qui appaire appaire aussi le téléphone ; celui-ci dit bonjour au maître dès qu'il est connecté à Nightscout.
 
 ![L'étape Configurer depuis le maître de l'assistant du client](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Les téléphones configurés avec **QR code : Nightscout uniquement** sont list
 
 Chaque client appairé a un **rôle**. Le maître le vérifie pour chaque commande, et le client affiche seulement ce que son rôle permet. Un nouveau rôle s'applique tout de suite, sans nouvel appairage. Les rôles s'ajoutent les uns aux autres : chacun peut faire tout ce que peut faire le précédent.
 
-| Rôle               | Le client peut                                                                                                                                                                                                                                                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Lecture seule**  | seulement afficher les données. Il reste appairé, il est donc prêt quand vous lui donnez un rôle plus élevé.                                                                                                                                                      |
-| **Repas**          | faire un bolus, utiliser l'assistant bolus et l'Assistant Rapide, saisir des glucides et arrêter un bolus en cours. Les glucides saisis ici peuvent amener la boucle à donner plus d'insuline.                                                                    |
-| **Aidant**         | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. Il ne peut pas modifier les paramètres ni les préréglages. |
-| **Administrateur** | tout faire, paramètres et préréglages compris (Assistant Rapide, préréglages de cibles temporaires, scénarios, profils, automatisation, insuline).                                                                                                                |
+| Rôle               | Le client peut                                                                                                                                                                                                                                                                                                                   |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lecture seule**  | seulement afficher les données. Il reste appairé, il est donc prêt quand vous lui donnez un rôle plus élevé.                                                                                                                                                                                                                     |
+| **Repas**          | faire un bolus, utiliser l'assistant bolus et l'Assistant Rapide, saisir des glucides et arrêter un bolus en cours. Les glucides saisis ici peuvent amener la boucle à donner plus d'insuline.                                                                                                                                   |
+| **Aidant**         | tout faire comme un utilisateur dans **AAPS** : cibles temporaires, changements de profil et d'insuline, mode de la boucle, débit basal temporaire, bolus étendu, scénarios, événements careportal, étalonnages, liste des aliments et suppression d'enregistrements. Il ne peut pas modifier les paramètres ni les préréglages. |
+| **Administrateur** | tout faire, paramètres et préréglages compris (Assistant Rapide, préréglages de cibles temporaires, scénarios, profils, automatisation, insuline).                                                                                                                                                                               |
 
 Le **(i)** en haut de l'écran **Clients autorisés** affiche la même explication. Sur le client, **Gestion → Associer au maître** affiche le rôle du téléphone.
 
 ---
 
 (client-master-control-hardened-mode)=
-## What the master takes from Nightscout
+## Ce que le maître prend dans Nightscout
 
-The master takes changes only from paired clients. Il n'accepte **pas** les traitements, cibles temporaires, changements de profil, changements de mode de fonctionnement ou suppressions faits directement dans Nightscout, par exemple sur le site web Nightscout ou dans d'autres applications. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
+Le maître ne prend les modifications que des clients appairés. Il n'accepte **pas** les traitements, cibles temporaires, changements de profil, changements de mode de fonctionnement ou suppressions faits directement dans Nightscout, par exemple sur le site web Nightscout ou dans d'autres applications. Jusqu'à **AAPS** 4.0.1, cela s'appelait le **mode renforcé**, et il n'était actif que lorsque **Autoriser le contrôle client** était activé. À partir d'**AAPS** 4.0.2, c'est la seule façon dont le maître fonctionne : il n'y a donc aucun paramètre pour cela.
 
-- The master always **uploads** all its data to Nightscout, BG included.
-- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
-- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
-- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
-- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
+- Le maître **envoie** toujours toutes ses données à Nightscout, glycémie comprise.
+- Si le maître reçoit sa **glycémie depuis Nightscout** (source de glycémie **NSClient**), il y prend la glycémie, mais pas les étalonnages.
+- Il prend la liste des **aliments** de Nightscout et envoie ses propres modifications d'aliments. C'est le seul téléphone qui écrit les aliments dans Nightscout : un client appairé modifie les aliments par le maître. Un aliment supprimé directement dans Nightscout peut rester sur le maître. Supprimez donc les aliments dans **AAPS**. Voir [Les aliments sont partagés via Nightscout](#v4changes-food-sync).
+- Pour charger l'historique sur un **nouveau** maître, utilisez la **Synchronisation complète** dans **NSClientV3**. Elle ne prend que les données qu'un **AAPS** maître a écrites : glycémie, traitements et profils. Nightscout sait quel jeton a écrit chaque enregistrement, et le maître cherche les jetons qui ont écrit des données de pompe. Les données d'autres applications ne sont pas prises, pas plus que les données enregistrées via l'ancienne API v1 de Nightscout (par exemple un profil enregistré dans l'éditeur de profil de Nightscout).
+- Si vous avez besoin de tout ce qui se trouve dans Nightscout, placez un fichier vide nommé `full_sync_all` (sans extension de fichier) dans le sous-dossier `extra` de votre répertoire AAPS (en général `AAPS/extra`), puis lancez la **Synchronisation complète**. Cette seule synchronisation complète prend tout, et **AAPS** supprime le fichier. Vous n'avez pas besoin de redémarrer **AAPS**.
+- Le maître ne garde un **websocket** ouvert que lorsque **Autoriser le contrôle client** est activé ou qu'il reçoit sa glycémie depuis Nightscout. Sinon, il interroge Nightscout toutes les 5 minutes, et les alarmes et annonces Nightscout ne sont pas affichées dans **AAPS**.
 - Les [commandes SMS](SMSCommands.md) ne sont pas concernées.
 
-A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
+Un client prend tout dans Nightscout, comme avant. Un client non appairé affiche seulement les données. Un client appairé ne modifie des choses sur le maître qu'avec des commandes signées.
 
 ```{admonition} Why
 :class: note
-Tout ce qu'un client appairé envoie est signé, vérifié et confirmé par le maître. Un traitement saisi sur le site web Nightscout ne l'est pas : toute personne ayant un accès en écriture à votre Nightscout pourrait l'ajouter. This way only signed commands can change what the master does.
+Tout ce qu'un client appairé envoie est signé, vérifié et confirmé par le maître. Un traitement saisi sur le site web Nightscout ne l'est pas : toute personne ayant un accès en écriture à votre Nightscout pourrait l'ajouter. Ainsi, seules des commandes signées peuvent changer ce que fait le maître.
 ```
 
 ---
@@ -318,7 +318,7 @@ Comme le maître fait foi pour la valeur enregistrée, modifier depuis un client
 - **Chaque commande est signée** (HMAC). Le maître refuse tout ce dont la signature ne correspond pas à un client appairé.
 - **Le rejeu est empêché** par un compteur croissant propre à chaque client, et chaque commande **expire** après une courte durée de vie.
 - **Droits minimaux dans Nightscout** : chaque client a son [propre jeton Nightscout](#client-master-control-own-token), qui peut seulement lire, et écrire dans le canal de contrôle client. Dès qu'il l'a utilisé, le maître n'accepte ses commandes qu'avec ce jeton. Supprimer le client supprime ce jeton.
-- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+- **Uniquement des modifications signées** : le maître ignore les modifications de traitement saisies directement dans Nightscout (voir [Ce que le maître prend dans Nightscout](#client-master-control-hardened-mode)).
 - **Le maître signe ce qu'il partage** : les paramètres, la liste des clients et le signal « le maître est en vie » que le maître met dans Nightscout pour ses clients portent la signature du maître. Un client ne les accepte que si la signature est celle du maître, donc le jeton d'un autre client ne peut pas les modifier. Le client apprend la clé du maître lors de l'appairage, ou depuis le QR code pour un téléphone qui lit seulement Nightscout. Un document refusé apparaît dans le journal NSClient comme « *✕ SETTINGS … refused* ».
 - **Vous gardez le contrôle** : donnez à chaque client le [rôle](#client-master-control-roles) dont il a besoin, révoquez un client en un seul appui, ou désactivez tout avec **Autoriser le contrôle client**.
 ```
@@ -385,7 +385,7 @@ Vérifiez que :
 
 - le téléphone maître n'est pas en veille et qu'**AAPS** fonctionne,
 - les deux téléphones sont connectés dans **NSClientV3**, au même site Nightscout,
-- **Allow client control** is on, on the master: only then does the master keep a websocket open.
+- **Autoriser le contrôle client** est activé sur le maître : c'est seulement dans ce cas que le maître garde un websocket ouvert.
 
 Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. Voir [Dépannage NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Le maître vérifie de nouveau chaque commande par rapport à son état actuel :
 
 **Les traitements saisis sur le site web Nightscout ne sont pas appliqués**
 
-This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Saisissez-les plutôt sur un client appairé.
+C'est normal : le maître ne prend pas les modifications dans Nightscout (voir [Ce que le maître prend dans Nightscout](#client-master-control-hardened-mode)). Saisissez-les plutôt sur un client appairé.
 
 ### Jetons Nightscout et paramètres
 

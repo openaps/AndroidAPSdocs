@@ -147,4 +147,4 @@ Parinktį **Bluetooth susiejimas** įjunkite tik Android 15 sistemoje ir tik jei
 
 3. Jei telefone pasirodo susiejimo prašymas, patvirtinkite jį.
 
-4. Restart your phone.
+4. Paleiskite telefoną iš naujo.

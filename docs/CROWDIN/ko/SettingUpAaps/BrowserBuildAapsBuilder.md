@@ -370,7 +370,7 @@ GitHub에 **Page not found**(페이지를 찾을 수 없음, 404)가 표시됩�
 
 파일의 첫 줄에 버전이 표시됩니다.
 
-## Troubleshooting
+## 문제 해결
 
 문제가 발생했습니다? [AAPS Builder 문제 해결](#aaps-builder-troubleshooting)을 참조하십시오.
 

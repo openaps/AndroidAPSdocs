@@ -2,7 +2,7 @@
 
 ## AAPS funcționează integral pe baza eforturilor de voluntariat și nu are personal remunerat.
 
-Developers are parents, caregivers, loved ones and people with diabetes working together to develop and improve a solution to a very common want. Dezvoltatorii își donează timpul lor liber fără a cere nimic în schimb și este totuși un pic nedrept să ne așteptăm de la ei să aibă costuri financiare adiționale pentru a putea dintr-un proiect așa de minunat ceva open source și gratuit pentru toți.
+Dezvoltatorii sunt părinți, îngrijitori, persoane dragi și persoane cu diabet care lucrează împreună pentru a dezvolta și a îmbunătăți o soluție pentru o nevoie foarte răspândită. Dezvoltatorii își donează timpul lor liber fără a cere nimic în schimb și este totuși un pic nedrept să ne așteptăm de la ei să aibă costuri financiare adiționale pentru a putea dintr-un proiect așa de minunat ceva open source și gratuit pentru toți.
 
 *Pentru a putea testa în întregime un dispozitiv nou, dezvoltatorii trebuie să folosească un telefon de rezervă și o pompă de rezervă, deoarece sistemul nu poate fi folosit pe oameni atâta timp cât nu este stabil. Noile modele necesită testare pe măsură ce devin disponibile. O parte din banii donați sunt necesari, de asemenea, pentru a acoperi costurile logistice de curierat al acestor dispozitive între diferitele țări, între dezvoltatori. Câteodată este frumos să se contribuie la acoperirea costurilor pe care dezvoltatorii le suportă pentru a se putea întâlni la conferințe sau evenimente în vederea participării la ședințe care să le permită să-și pună împreună la muncă creativitatea și mintea analitică.*
 
@@ -25,7 +25,7 @@ Ura! Uitați-vă la problemele existente, întrebați pe canalul de Discord, în
 Minunat, ăsta e un lucru foarte apreciat și o modalitate bună de a plăti în avans!
 
 * Canalul Discord referitor la Wiki poate fi găsit aici: [AndroidAPS](https://discord.gg/4fQUWHZ4Mw). 
-* Un ghid despre cum să faci înregistrări pe wiki in engleză poate fi găsit aici: [Cum să faci un PR](../SupportingAaps/HowToEditTheDocs.md). Other languages are only translated from English and can't be edited for consistency reasons.
+* Un ghid despre cum să faci înregistrări pe wiki in engleză poate fi găsit aici: [Cum să faci un PR](../SupportingAaps/HowToEditTheDocs.md). Celelalte limbi sunt traduse numai din engleză și nu pot fi editate, din motive de coerență.
 
 ## Vorbesc mai multe limbi și doresc să traduc aplicația sau documentația
 
@@ -33,7 +33,7 @@ Dacă traduceți ceva pentru prima dată, vă rugăm să începeți cu traducere
 
 Sunteți bineveniți să începeți ca traducător pentru documentație în paralel sau mai târziu.
 
-You can check the state of translations for the languages app and documentation [here](StateOfTranslations.md).
+Puteți verifica starea traducerilor aplicației și ale documentației pentru fiecare limbă [aici](StateOfTranslations.md).
 
 * Dacă doriți să traduceți **aplicația** în alte limbi (mulțumesc), vă rugăm să folosiți [crowdin](https://crowdin.com/project/androidaps).
 * Dacă doriți să traduceți **documentația** în alte limbi (mulțumesc), vă rugăm să folosiți [crowdin](https://crowdin.com/project/androidapsdocs). 

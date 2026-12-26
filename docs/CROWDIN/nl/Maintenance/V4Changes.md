@@ -25,9 +25,9 @@ Synchroniseerde je (of je **AAPSClient**-volger) nog met de oude plugin **NSClie
 
 - Open **[Configuratie](../SettingUpAaps/ConfigBuilder.md) → Communicatie → NSClientV3**.
 - Vul je **Nightscout URL** en een **toegangstoken** in (NSClientV3 gebruikt een toegangstoken, *niet* de oude API secret, zie [een token aanmaken](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Je Nightscout-site moet **API v3** ondersteunen (Nightscout 15 of nieuwer). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
-- Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Je Nightscout-site moet **API v3** ondersteunen (Nightscout 15 of nieuwer). Vanaf **AAPS** 4.0.2 moet het Nightscout **15.0.9** of nieuwer zijn, zie [Voeding wordt gedeeld via Nightscout](#v4changes-food-sync).
+- Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. Vanaf **AAPS** 4.0.2 is er geen instelling meer voor, zie [De mastertelefoon uploadt alleen naar Nightscout](#v4changes-nightscout-upload-only).
+- Gegevens die **NSClient (v1)** naar Nightscout heeft geschreven, worden niet overgenomen door **Volledige synchronisatie**, zie [De mastertelefoon uploadt alleen naar Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 Dit verandert alleen hoe de app met Nightscout communiceert; je gegevens op Nightscout blijven hetzelfde.
@@ -111,7 +111,7 @@ In **AAPS** v4 is de insuline die als **ACTIEF** is gemarkeerd in **Beheren → 
 
 Bij het bijwerken houdt **AAPS** de insuline en DIA die je profiel wissels uit v3 al hadden opgeslagen. Vindt het oudere records waarvan de insuline bekend is maar de DIA niet, dan gebruikt het voor die records een standaard-DIA en toont het één keer een melding, bijvoorbeeld *Oudere records hadden geen insuline duur, dus 9,0 uur werd gebruikt voor Lyumjev. Controleer je insuline-instellingen - al gemigreerde records worden niet achteraf bijgewerkt.* Controleer je insuline-instellingen als je deze melding ziet.
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+Als je [instellingen importeert](#ExportImportSettings-import-from-aaps-3) die uit **AAPS** 3.x zijn geëxporteerd, wordt de insuline van die back-up niet geïmporteerd. Controleer na het importeren de insuline die in **Beheren → Insuline-instellingen** als **ACTIEF** is gemarkeerd.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,59 +128,59 @@ In **AAPS** v3 bediende **AAPSClient** **AAPS** door careportal-behandelingen na
 In **AAPS** v4 worden de client en de AAPS-telefoon één keer **gekoppeld**, en elke opdracht wordt ondertekend. De AAPS-telefoon controleert en bevestigt elke opdracht, en een client kan nu ook een bolus toedienen.
 
 - Elke client heeft een **[rol](#client-master-control-roles)** die beperkt wat hij mag doen.
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Behandelingen en wijzigingen die rechtstreeks in Nightscout zijn ingevoerd (de website, andere apps) worden niet meer toegepast, zie [De mastertelefoon uploadt alleen naar Nightscout](#v4changes-nightscout-upload-only).
 - Elke client krijgt een **[eigen Nightscout-token](#client-master-control-own-token)** met alleen de rechten die hij nodig heeft.
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). Met een admin-token op de AAPS-telefoon toont de AAPS-telefoon een QR-code die de client in één scan instelt en koppelt. Voerde je behandelingen vroeger in op de Nightscout-website? Voer ze dan voortaan in op een gekoppelde client.
+Zet op de mastertelefoon **Sta bediening door clients toe** aan (het staat standaard uit). Koppel elke **AAPSClient** met de mastertelefoon: zie [Master ↔ client: bediening op afstand](#client-master-control). Met een admin-token op de AAPS-telefoon toont de AAPS-telefoon een QR-code die de client in één scan instelt en koppelt. Voerde je behandelingen vroeger in op de Nightscout-website? Voer ze dan voortaan in op een gekoppelde client.
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## De mastertelefoon uploadt alleen naar Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+Tot en met **AAPS** 4.0.1 kon je in de NSClient-instellingen kiezen wat **AAPS** naar Nightscout uploadt en wat het daarvan overneemt. Zolang bediening door clients aan stond, was de mastertelefoon in de *beveiligde modus* (hardened mode) en nam hij geen wijzigingen over van Nightscout.
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+Vanaf **AAPS** 4.0.2 is dit de enige manier waarop de mastertelefoon werkt:
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- De mastertelefoon **uploadt** al zijn gegevens naar Nightscout, ook de BG. De instellingen "**Upload data naar NS**", "**Upload BG-gegevens naar NS**" (in de BG-bron), alle instellingen "**Ontvang ... van NS**" en "**Gebruik websockets**" zijn verwijderd.
+- Hij neemt van Nightscout alleen de BG over (als **NSClient BG** zijn BG-bron is), de lijst met voeding en de gegevens van een **Volledige synchronisatie**. Behandelingen, tijdelijke streefdoelen, profielwijzigingen, wijzigingen van de loopmodus en verwijderingen die op de Nightscout-website of in andere apps zijn gedaan, worden niet toegepast.
+- **Sta bediening door clients toe** staat standaard **uit**, ook in de eenvoudige modus. Het staat in **Beheren → Geautoriseerde clients** en in de NSClient-instellingen onder **Afstandsbediening**. Op een mastertelefoon die al gekoppelde clients heeft, blijft het aan.
+- De mastertelefoon houdt alleen een websocket open zolang **Sta bediening door clients toe** aan staat of Nightscout zijn BG-bron is. Anders controleert hij Nightscout elke 5 minuten, en worden alarmen en mededelingen van Nightscout niet getoond.
+- **Volledige synchronisatie** neemt alleen de gegevens over die een **AAPS**-master naar Nightscout heeft geschreven. Gegevens van andere apps, en gegevens die via de oude Nightscout-API v1 zijn geschreven (bijvoorbeeld door **NSClient (v1)** of de Nightscout-profieleditor), worden niet overgenomen. Om één keer alles over te nemen, zet je een leeg bestand met de naam `full_sync_all` in `AAPS/extra` voordat je **Volledige synchronisatie** start. Zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode).
+- **AAPSClient** neemt alles over van Nightscout, net als voorheen.
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+Na de update tonen **AAPS** en **AAPSClient** één keer een melding die de wijziging uitlegt. Een nieuwe installatie toont die niet.
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+Als je tot nu toe behandelingen, tijdelijke streefdoelen of profielwijzigingen op de Nightscout-website of in andere apps invoerde, gebruik dan in plaats daarvan een gekoppelde **AAPSClient**: zet op de mastertelefoon **Sta bediening door clients toe** aan en koppel de client, zie [Master ↔ client: bediening op afstand](#client-master-control).
 ```
 
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Voeding wordt gedeeld via Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Tot en met **AAPS** 4.0.1 kwam de lijst met voedingsmiddelen alleen met een **volledige synchronisatie** uit Nightscout, en een wijziging van een voedingsmiddel in **AAPS** ging niet naar Nightscout.
 
-From **AAPS** 4.0.2:
+Vanaf **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Een voedingsmiddel dat in Nightscout wordt toegevoegd of gewijzigd, komt zonder **volledige synchronisatie** in **AAPS**.
+- De mastertelefoon uploadt zijn wijzigingen in voedingsmiddelen naar Nightscout. Het is de enige telefoon die voedingsmiddelen naar Nightscout schrijft.
+- Een gekoppelde **AAPSClient** met de rol **Verzorger** of hoger wijzigt voedingsmiddelen via de mastertelefoon, net zoals hij de andere records wijzigt. Als de client niet gekoppeld is, de mastertelefoon niet kan bereiken of een lagere rol heeft, is zijn lijst met voedingsmiddelen alleen-lezen.
+- Een voedingsmiddel dat in Nightscout (niet in **AAPS**) wordt verwijderd, kan op de mastertelefoon blijven staan. Verwijder voedingsmiddelen in **AAPS**.
+- **AAPS** heeft Nightscout **15.0.9** of nieuwer nodig. Bij een oudere Nightscout kan een wijziging vanuit **AAPS** mislukken voor een voedingsmiddel dat in de voedingseditor van Nightscout is gemaakt. De voedingseditor toont dan ook nog voedingsmiddelen die **AAPS** heeft verwijderd. **AAPS** toont dan de melding *"Nightscout … wordt niet ondersteund"*. De synchronisatie gaat door.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Werk je Nightscout-site bij naar versie 15.0.9 of nieuwer voordat je **AAPS** bijwerkt, zie [je site bijwerken](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

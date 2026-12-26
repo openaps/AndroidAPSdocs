@@ -329,7 +329,7 @@ Vaše **Profily** jsou základním nastavením vaší smyčky. Jsou to velmi cit
 
 ### Úprava profilů z Nightscoutu
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Od **AAPS** 4.0.2 **AAPS** nepřebírá změny **Profilu** provedené v editoru profilu v Nightscoutu (viz [Co hlavní zařízení přebírá z Nightscoutu](#client-master-control-hardened-mode)). **Profil** upravujte v **AAPS**, nebo na spárovaném **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Porovnání dvou profilů

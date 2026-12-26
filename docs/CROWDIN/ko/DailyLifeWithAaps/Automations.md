@@ -213,7 +213,7 @@
 
 **옵션:**
 
-none
+없음
 
 **동작:** **프로파일 퍼센트**
 
@@ -389,7 +389,7 @@ none
 
 (automations-troubleshooting)=
 
-## Troubleshooting
+## 문제 해결
 
 * 문제: __AAPS가 내 자동화를 실행하지 않습니까?__
 

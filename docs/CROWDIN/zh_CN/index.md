@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. 请查看[发布说明](#latestrelease)了解新内容，并按照[更新手册](./Maintenance/UpdateToNewVersion.md)中的说明进行更新。
+2026年11月30日：4.0.1 版已发布。请查看[发布说明](#latestrelease)了解新内容，并按照[更新手册](./Maintenance/UpdateToNewVersion.md)中的说明进行更新。
 
 ```
 
@@ -68,7 +68,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 
 ## AAPS文档索引
 
-### Using this documentation
+### 使用本文档
 
 ```{toctree}
 :titlesonly:
@@ -78,7 +78,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) 入门指南
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -90,7 +90,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) 构建应用
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -101,7 +101,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) 设置报告服务器
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -109,7 +109,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) 配置 AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -120,7 +120,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) AAPS 的日常使用
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -144,7 +144,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) AAPS 远程功能
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -156,7 +156,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Wear OS 智能手表
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -166,7 +166,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) AAPS 维护
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -178,7 +178,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) 帮助与故障排除
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -192,7 +192,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) AAPS 高级选项
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -203,7 +203,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) 支持 AAPS 项目
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -213,7 +213,7 @@ AAPS 与以下公司无关联，也未得到其认可与授权：: [SOOIL](http:
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) 资料
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

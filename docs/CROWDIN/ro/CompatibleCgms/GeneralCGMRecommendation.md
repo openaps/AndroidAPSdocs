@@ -22,7 +22,7 @@ După inserarea senzorului, transmițătorul poate fi apăsat în suportul de pe
 
 ### Probleme de conectare
 
-Conexiunea Bluetooth poate fi deranjată de alte dispozitive Bluetooth din apropiere, cum ar fi glucometre, căști, tablete sau dispozitive de bucătărie cum ar fi cuptoarele cu microunde sau plitele electrice. In this case xDrip does not display any BG values. Când conexiunea Bluetooth este restabilită, datele sunt recuperate și completate.
+Conexiunea Bluetooth poate fi deranjată de alte dispozitive Bluetooth din apropiere, cum ar fi glucometre, căști, tablete sau dispozitive de bucătărie cum ar fi cuptoarele cu microunde sau plitele electrice. În acest caz xDrip nu afișează nicio valoare a glicemiei. Când conexiunea Bluetooth este restabilită, datele sunt recuperate și completate.
 
 ### Erori senzor
 
@@ -32,10 +32,10 @@ Adesea o eroare de senzor poate fi corectată prin hidratare imediată și masar
 
 ### Valori săltărețe
 
-You might try to change settings for noise blocking in xDrip (Settings - Inter-App Settings - Noise Blocking) i.e. "Block Very High noise and worse". Vedeți de asemenea [Netezirea datelor de glicemie](../CompatibleCgms/SmoothingBloodGlucoseData.md).
+Puteți încerca să schimbați setările de blocare a zgomotului din xDrip (Settings - Inter-App Settings - Noise Blocking), de exemplu „Block Very High noise and worse”. Vedeți de asemenea [Netezirea datelor de glicemie](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ### Vârstă negativă a senzorului
 
-![Sensor age on the Sensor row of the expanded status panel](../images/main/main_status_row_expanded.png)
+![Vechimea senzorului pe rândul Senzor din panoul de stare extins](../images/main/main_status_row_expanded.png)
 
-The sensor age is shown on the **Sensor** row of the status panel on the main screen (tap the chevron to expand it). O vârstă negativă apare dacă există fie o [înregistrare Careportal](#aaps-screens-careportal) „Inserare senzor” dublă, fie o inserare a senzorului cu dată greșită. Deschideți **Istoricul tratamentelor** (meniul ☰), selectați fila **Careportal** și ștergeți înregistrarea greșită.
+Vechimea senzorului este afișată pe rândul **Senzor** din panoul de stare de pe ecranul principal (apăsați săgeata pentru a-l extinde). O vârstă negativă apare dacă există fie o [înregistrare Careportal](#aaps-screens-careportal) „Inserare senzor” dublă, fie o inserare a senzorului cu dată greșită. Deschideți **Istoricul tratamentelor** (meniul ☰), selectați fila **Careportal** și ștergeți înregistrarea greșită.

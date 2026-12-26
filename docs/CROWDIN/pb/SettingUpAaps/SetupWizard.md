@@ -261,11 +261,11 @@ Volte para a lista de plugins e toque em "**Avançar**" para ir para a próxima 
 
 A partir da versão 4 do **AAPS**, dispositivos cliente com o **AAPSClient** podem ser **pareados** com este telefone (o **dispositivo principal**) e controlá-lo com comandos assinados enviados pelo Nightscout. Esta é a nova forma recomendada de controlar o **AAPS** remotamente — veja [Controle dispositivo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para a explicação completa e a configuração.
 
-Não há nada que você precise configurar nesta tela agora; você pode parear clientes a qualquer momento mais tarde em **Gerenciar → Clientes autorizados**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Não há nada que você precise configurar nesta tela agora; você pode parear clientes a qualquer momento mais tarde em **Gerenciar → Clientes autorizados**. O controle do cliente fica desativado até você ativar **Permitir controle pelo cliente** lá. Depois você adiciona um cliente com um **código QR** (ele também configura o Nightscout no cliente) ou com um **PIN**, e dá a ele uma **função**.
 
 - "**Clientes autorizados**" — gerencie os dispositivos cliente pareados que têm permissão para controlar este dispositivo principal.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+A tela também explica o que este telefone faz com o Nightscout: ele aceita alterações de outros telefones apenas pelo controle do cliente, não do site do Nightscout nem de outros apps, e envia todos os seus dados para o Nightscout. Para carregar o histórico em um telefone novo, use a **Sincronização completa** no NSClient. Veja [O que o dispositivo principal recebe do Nightscout](#client-master-control-hardened-mode).
 
 ![Controle do cliente](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -282,7 +282,7 @@ Toque em "**Avançar**" para ir para a próxima tela.
 
 ![Nome](../images/setup-wizard/Wizard-Name.png)
 
-## Patient type
+## Tipo de paciente
 
 Aqui você seleciona o seu "Tipo de paciente", o que é importante, porque o software **AAPS** tem limites diferentes conforme a idade do paciente. Isso é importante por motivos de segurança.
 
@@ -334,7 +334,7 @@ Há muitas fontes disponíveis — role a lista e selecione a que você usa:
 
 ![Fonte de BG](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". No exemplo abaixo, o **BYODA** está selecionado. Algumas fontes não têm nada para configurar nesta etapa, então normalmente você pode ir direto para a próxima tela:
+Quando você seleciona uma fonte, o cartão dela se expande e mostra "**Abrir plugin**", para abrir a tela da própria fonte. Uma fonte que tem configurações (por exemplo, **xDrip+** ou **BYODA**) também mostra "**Configurações**". No exemplo abaixo, o **BYODA** está selecionado. Algumas fontes não têm nada para configurar nesta etapa, então normalmente você pode ir direto para a próxima tela:
 
 ![Configurações da Fonte de BG](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

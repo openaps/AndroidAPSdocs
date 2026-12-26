@@ -4,7 +4,7 @@
 
 ## Algoritmul de sensibilitate
 
-**AAPS** currently offers 3 sensitivity detection models:
+În prezent, **AAPS** oferă 3 modele de detectare a sensibilității:
 
 * Sensibilitate AAPS
 * Sensibilitate estimată prin mediere
@@ -12,23 +12,23 @@
 
 ### Sensibilitate AAPS
 
-Sensitivity is calculated the same way as in Oref1, but you can specify the time range to look back on. Absorbția minimă a carbohidraților este calculată din timpul maxim de absorbție a carbohidraților setat în preferințe.
+Sensibilitatea este calculată în același mod ca în Oref1, dar puteți specifica intervalul de timp analizat retrospectiv. Absorbția minimă a carbohidraților este calculată din timpul maxim de absorbție a carbohidraților setat în preferințe.
 
 ### Sensibilitate estimată prin mediere
 
-Sensitivity is calculated as a weighted average of the deviations. You can specify the time range to look back on. Newer deviations have a higher weight. Absorbția minimă a carbohidraților este calculată din timpul maxim de absorbție a carbohidraților setat în preferințe. This algorithm is the fastest in following sensitivity changes.
+Sensibilitatea este calculată ca o medie ponderată a deviațiilor. Puteți specifica intervalul de timp analizat retrospectiv. Deviațiile mai recente au o pondere mai mare. Absorbția minimă a carbohidraților este calculată din timpul maxim de absorbție a carbohidraților setat în preferințe. Acest algoritm este cel mai rapid în urmărirea modificărilor de sensibilitate.
 
 (SensitivityDetectionAndCob-sensitivity-oref1)=
 
 ### Sensibilitate Oref1
 
-Sensitivity is calculated from the last 8 hours of data, or from the last site change if it is less than 8 hours ago. Carbs (if not absorbed) are cut after the time specified in the preferences. Doar algoritmul Oref1 acceptă mesele neanunțate (UAM). This means that times with detected UAM are excluded from the sensitivity calculation. So if you are using SMB with UAM, you have to choose the Oref1 algorithm for it to work properly. For more information about UAM, see the [Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb) section.
+Sensibilitatea este calculată din ultimele 8 ore de date sau de la ultima schimbare a locului de infuzare, dacă aceasta a avut loc cu mai puțin de 8 ore în urmă. Carbohidrații (dacă nu au fost absorbiți) sunt tăiați după timpul specificat în preferințe. Doar algoritmul Oref1 acceptă mesele neanunțate (UAM). Aceasta înseamnă că perioadele cu UAM detectat sunt excluse din calculul sensibilității. Așadar, dacă folosiți SMB cu UAM, trebuie să alegeți algoritmul Oref1 pentru ca funcția să lucreze corect. Pentru mai multe informații despre UAM, consultați secțiunea [Super Micro Bolus (SMB)](#Open-APS-features-super-micro-bolus-smb).
 
-Oref1 is the recommended option: it is the only one that can detect UAM and work with [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb), the more recent algorithm.
+Oref1 este opțiunea recomandată: este singura care poate detecta UAM și poate lucra cu [OpenAPS SMB](#Open-APS-features-super-micro-bolus-smb), algoritmul mai recent.
 
 ## Carbohidrați concomitenți
 
-There is a significant difference between the Sensitivity AAPS and WeightedAverage algorithms on one side, and Oref1 on the other, when several meals overlap.
+Există o diferență semnificativă între algoritmii Sensibilitate AAPS și WeightedAverage, pe de o parte, și Oref1, pe de altă parte, când mai multe mese se suprapun.
 
-* Oref1 expects only one meal decaying at a time: the second meal starts decaying after the first meal is completely decayed.
-* Sensitivity AAPS and WeightedAverage start decaying immediately when you enter the carbs. If there is more than one meal on board, the minimum carb decay will adjust according to the meal size and the max absorption time. În consecință, absorbția minimă va fi mai mare în comparație cu Oref1.
+* Oref1 așteaptă o singură masă care se descompune la un moment dat: a doua masă începe să se descompună după ce prima masă s-a descompus complet.
+* Sensibilitate AAPS și WeightedAverage încep să se descompună imediat ce introduceți carbohidrații. Dacă există mai multe mese active, descompunerea minimă a carbohidraților se ajustează în funcție de mărimea mesei și de timpul maxim de absorbție. În consecință, absorbția minimă va fi mai mare în comparație cu Oref1.

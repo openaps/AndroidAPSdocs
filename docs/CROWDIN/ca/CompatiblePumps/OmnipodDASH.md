@@ -511,7 +511,7 @@ La pantalla de la bomba DASH mostra el nivell així:
 
 Nota addicional:
   * **SMS**: retorna el valor, o 50+U quan hi ha més de 50 unitats, a les respostes SMS.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - Envia 50 unitats amb l'etiqueta *50+ U* quan n'hi ha més de 50: Nightscout mostra *50+ U*. Les aplicacions que només llegeixen el número mostren 50.
 
 (omnipod-dash-troubleshooting)=
 

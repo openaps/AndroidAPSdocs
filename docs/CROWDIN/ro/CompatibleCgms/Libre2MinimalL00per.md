@@ -22,7 +22,7 @@ Transferat de pe [MinimalL00per](https://www.minimallooper.com/post/how-to-setup
 
 ### Software
 
-**OOP** - Algoritmul în afara procesului, o aplicație externă APK Android care asistă la recuperarea datelor brute ale senzorilor pentru a obține valorile glicemiei. xDrip sends gathered FSL2 BT raw data to OOP and blood glucose values are returned to xDrip.
+**OOP** - Algoritmul în afara procesului, o aplicație externă APK Android care asistă la recuperarea datelor brute ale senzorilor pentru a obține valorile glicemiei. xDrip trimite datele brute Bluetooth FSL2 colectate către OOP, iar valorile glicemiei sunt returnate în xDrip.
 
 - **OOP2**
 
@@ -30,7 +30,7 @@ Transferat de pe [MinimalL00per](https://www.minimallooper.com/post/how-to-setup
 
   - Sursă închisă (nu este disponibilă pe GitHub)
 
-  - Scopul este decriptarea valorilor criptate ale senzorului și returnarea lor în xDrip. Then xDrip can be used with either raw data, requiring calibration, or provide glucose values similar to the Reader 1.
+  - Scopul este decriptarea valorilor criptate ale senzorului și returnarea lor în xDrip. Apoi xDrip poate fi folosit fie cu date brute, care necesită calibrare, fie pentru a furniza valori ale glicemiei similare cu cele ale Reader 1.
 
 [***xDrip***](https://jamorham.github.io/)
 
@@ -38,7 +38,7 @@ Transferat de pe [MinimalL00per](https://www.minimallooper.com/post/how-to-setup
 
 - [*Stabil*](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk) ultima versiune testată.
 
-- **NOTE: new sensors require an updated OOP2 app, for this it is recommended to use at least the latest xDrip release (Stable) version, matching the latest OOP2.**
+- **NOTĂ: senzorii noi necesită o aplicație OOP2 actualizată; pentru aceasta se recomandă să folosiți cel puțin cea mai recentă versiune xDrip (Stable), potrivită cu cel mai recent OOP2.**
 
  
 
@@ -64,7 +64,7 @@ Transferat de pe [MinimalL00per](https://www.minimallooper.com/post/how-to-setup
 
 ## Înainte să începeți
 
-Este recomandat cu tărie să urmăriți acest proces cu un **senzor nou**. Deși s-a raportat că o conexiune poate fi făcută cu un senzor activ (***vedeți [mai jos](#minimallooper-started-sensor)***), șansa ca aplicația LibreLink sau cititorul să creeze o nouă cheie privată de partajare pentru comunicare în timpul conexiunii este foarte probabilă. This means that after bonding, xDrip is not aware of the new key and will not be able to communicate with the sensor. Încercați o conexiune cu un senzor deja pornit pe propriul risc, de preferat spre sfârșitul vieții senzorului.
+Este recomandat cu tărie să urmăriți acest proces cu un **senzor nou**. Deși s-a raportat că o conexiune poate fi făcută cu un senzor activ (***vedeți [mai jos](#minimallooper-started-sensor)***), șansa ca aplicația LibreLink sau cititorul să creeze o nouă cheie privată de partajare pentru comunicare în timpul conexiunii este foarte probabilă. Aceasta înseamnă că, după asociere, xDrip nu cunoaște noua cheie și nu va putea comunica cu senzorul. Încercați o conexiune cu un senzor deja pornit pe propriul risc, de preferat spre sfârșitul vieții senzorului.
 
 ### Mai întâi descărcați și instalați aplicațiile de mai jos
 
@@ -76,7 +76,7 @@ Este recomandat cu tărie să urmăriți acest proces cu un **senzor nou**. Deș
 
 *[oop2.apk](https://drive.google.com/file/d/1106h2s12b3Ev9gKCTU2G75q8h9ChHjcz/view?usp=sharing)* - OOP2_21_09_25 (05d1989) **2025.09.21** (ultima versiune)
 
-- **xDrip** - **<u>latest version</u>** (minimum version 2025.09.26) can be found at:
+- **xDrip** - **<u>cea mai recentă versiune</u>** (versiunea minimă 2025.09.26) poate fi găsită la:
 
 [*xDrip.apk*](https://github.com/NightscoutFoundation/xDrip/releases)
 
@@ -86,11 +86,11 @@ Este recomandat cu tărie să urmăriți acest proces cu un **senzor nou**. Deș
 
 Mulți oameni au întrebat dacă această metodă poate fi folosită cu un senzor deja activ și pot spune cu un **DA** răsunător, poți începe un senzor care rulează activ.
 
-1.  **FIRST**, make sure you have made the configuration changes and settings to xDrip and installed and configured OOP2 as shown below.
+1.  **MAI ÎNTÂI**, asigurați-vă că ați făcut modificările de configurare și setările din xDrip și că ați instalat și configurat OOP2 așa cum se arată mai jos.
 
 2.  **APOI**, treceți la *Pasul 5* și **ASIGURAȚI-VĂ** că ați închis forțat LibreLink înainte de a începe. Apoi urmați procesul până la finalizare.
 
-*NOTĂ: Nu veți putea utiliza senzorul FSL2 activat cu FSLReader DACĂ nu a fost început cu FSLReader mai întâi. If it WAS started with the FSLReader first, then you will be able to **scan** the sensor and retrieve readings from BOTH the sensor and apps like LL and xDrip.*
+*NOTĂ: Nu veți putea utiliza senzorul FSL2 activat cu FSLReader DACĂ nu a fost început cu FSLReader mai întâi. Dacă senzorul A FOST pornit mai întâi cu FSLReader, atunci veți putea **scana** senzorul și obține citiri ATÂT de la senzor, cât și cu aplicații precum LL și xDrip.*
 
 ## Cum porniți un senzor FSL2 în modul Bluetooth nativ folosind LibreLink și xDrip
 
@@ -110,15 +110,15 @@ Mulți oameni au întrebat dacă această metodă poate fi folosită cu un senzo
 
 - *Utilizați serviciul în prim-plan* **pornit**
 
-- *Timer Duration* **5 minutes**
+- *Timer Duration* **5 minute**
 
-  - Change to **1 sec** if you are not getting results fast enough (the screenshot below shows this setting).
+  - Schimbați la **1 sec** dacă nu obțineți rezultate suficient de repede (captura de ecran de mai jos arată această setare).
 
 **Versiunea 2: 93e5cac-2020.12.08 (ultima versiune)**
 
 ![setări OOP2](../images/minimal00per/OOP2settings.png)
 
-**Install xDrip** minimum version: latest release. Further documentation on xDrip installation and setup can be found [*here*](../CompatibleCgms/xDrip.md).
+**Instalați xDrip** versiunea minimă: cea mai recentă versiune. Documentație suplimentară despre instalarea și configurarea xDrip găsiți [*aici*](../CompatibleCgms/xDrip.md).
 
 (minimallooper-step2)=
 
@@ -132,18 +132,18 @@ Mulți oameni au întrebat dacă această metodă poate fi folosită cu un senzo
 
 - *Use NFC feature* (folosiți funcția NFC): **pornit**
 - *Sensor Age or Expiry* (vechimea sau expirarea senzorului): **pornit**
-- *Scan when not in xDrip*: **on**
+- *Scan when not in xDrip*: **pornit**
 - *Use Any-tag optimized reading method*: **oprit** dar încercați **pornit** în cazul în care se întâmpină dificultăți la scanare
 
 ![Setări NFC xDrip](../images/minimal00per/xdripNFC.png)
 
 - *Starting Bluetooth connection with FSL2 sensor*: **Always connect to libre2 sensors** (conectare întotdeauna la senzorii Libre 2)
 
-![xDrip L2 connect settings](../images/minimal00per/xdripNFCBT.png)
+![Setări conectare L2 xDrip](../images/minimal00per/xdripNFCBT.png)
 
 - *Omogenizați datele Libre 3 când se folosește metoda xxx*: lasă implicit. Creșteți valoarea pentru senzorii zgomotoși, scădeți când este stabilă.
 
-![xDrip smooth settings](../images/minimal00per/xdripNFCsmooth.png)
+![Setări netezire xDrip](../images/minimal00per/xdripNFCsmooth.png)
 
 **Less Common Settings -\> Bluetooth Settings** (*sunt importante și pot varia în funcție de telefon/configurare*)
 
@@ -152,7 +152,7 @@ Mulți oameni au întrebat dacă această metodă poate fi folosită cu un senzo
 - *Use Background Scans* (scanări în fundal): **pornit**
 - *Always discover services* (descoperirea serviciilor de fiecare dată): **pornit**
 
-You can setup xDrip using the QR code below. Trebuie să îl scanați (sau să încărcați imaginea) în xDrip -> Auto Configure.
+Puteți configura xDrip cu codul QR de mai jos. Trebuie să îl scanați (sau să încărcați imaginea) în xDrip -> Auto Configure.
 
 ```{admonition} QR Code
 :class: dropdown
@@ -160,7 +160,7 @@ You can setup xDrip using the QR code below. Trebuie să îl scanați (sau să �
 ![Setup Bluetooth](../images/minimal00per/qr_libre2direct-nocalib.png)
 ```
 
-![xDrip BT settings](../images/minimal00per/xdripBT1.png)
+![Setări BT xDrip](../images/minimal00per/xdripBT1.png)
 
 ![Setări NFC xDrip](../images/minimal00per/xdripBT2.png)
 
@@ -175,7 +175,7 @@ Odată scanat codul QR de mai sus, dacă aveți un telefon Samsung (dar acest lu
 ![Setup Bluetooth](../images/minimal00per/qr_libre2direct_samsung.png)
 ```
 
-![xDrip BT settings](../images/minimal00per/xdripBT3.png)
+![Setări BT xDrip](../images/minimal00per/xdripBT3.png)
 
 **Advanced settings for FSL2** (*opțional dar util*)
 
@@ -183,7 +183,7 @@ Odată scanat codul QR de mai sus, dacă aveți un telefon Samsung (dar acest lu
 
 - *arătați informații despre senzori în Stare*: **pornit**
 
-![xDrip BT settings](../images/minimal00per/xdripAS.png)
+![Setări BT xDrip](../images/minimal00per/xdripAS.png)
 
 **Extra Logging Settings** (*necesar pentru depanare dacă nu funcționează corect*)
 
@@ -191,7 +191,7 @@ Odată scanat codul QR de mai sus, dacă aveți un telefon Samsung (dar acest lu
 
 `BgReading:d,jamorham librereceiver:v,LibreOOPAlgorithm:v,jamorham nsemulator:v,DexCollectionService:v`
 
-![xDrip debug settings](../images/minimal00per/xdripDBG.png)
+![Setări depanare xDrip](../images/minimal00per/xdripDBG.png)
 
 (minimallooper-OOPsettings)=
 
@@ -213,15 +213,15 @@ Odată scanat codul QR de mai sus, dacă aveți un telefon Samsung (dar acest lu
 
 ### Pasul 4: Porniți aplicația LibreLink și porniți senzorul cu prima scanarea NFC
 
-Porniți aplicația LibreLink, apoi scanați senzorul nou introdus, apoi închideți și dezactivați sau dezinstalați aplicația LibreLink. **You still need to wait for the sensor to warm-up the full 60 minutes before proceeding and starting the sensor in xDrip**. Nu vă bazați pe citirile de dinainte, deoarece senzorul încă se calibrează intern, iar valorile variază foarte mult.
+Porniți aplicația LibreLink, apoi scanați senzorul nou introdus, apoi închideți și dezactivați sau dezinstalați aplicația LibreLink. **Trebuie totuși să așteptați cele 60 de minute complete de încălzire a senzorului înainte de a continua și de a porni senzorul în xDrip**. Nu vă bazați pe citirile de dinainte, deoarece senzorul încă se calibrează intern, iar valorile variază foarte mult.
 
 #### Pasul 4a (OPȚIONAL, Utilizați FSLReader):
 
 **Porniți senzorul FSL2 (nu 2+) prin scanarea acestuia cu FSLReader cu chiar întâia scanare NFC**
 
-If you want to be able to use the **FSLReader** as well as the LL app or xDrip to read values from the FSL2 sensor, then **you will need to scan the newly inserted FSL2 sensor with the FSL Reader FIRST.** After the sensor warmup is complete you can then use the LL app or xDrip to scan readings.
+Dacă doriți să puteți folosi **FSLReader**, pe lângă aplicația LL sau xDrip, pentru a citi valorile de la senzorul FSL2, atunci **trebuie să scanați MAI ÎNTÂI senzorul FSL2 nou introdus cu FSL Reader.** După ce încălzirea senzorului s-a încheiat, puteți folosi aplicația LL sau xDrip pentru a scana citiri.
 
-*NOTĂ: Aplicația LibreLink este necesară doar pentru PRIMA scanare NFC după inserarea senzorului. Aceasta servește la trimiterea semnalului de inițializare a încălzirii, după aceea aplicația TREBUIE dezactivată (setările aplicației-\>închidere forțată) sau dezinstalată. Puteți folosi aplicația modificată 2.3 sau versiunile oficiale, nu contează. The main thing is to prevent the LL app from running when xDrip is trying to start the BT bonding process with the sensor as the LL app interferes with the Bluetooth reconnection process by disrupting communication.*
+*NOTĂ: Aplicația LibreLink este necesară doar pentru PRIMA scanare NFC după inserarea senzorului. Aceasta servește la trimiterea semnalului de inițializare a încălzirii, după aceea aplicația TREBUIE dezactivată (setările aplicației-\>închidere forțată) sau dezinstalată. Puteți folosi aplicația modificată 2.3 sau versiunile oficiale, nu contează. Esențial este să împiedicați rularea aplicației LL atunci când xDrip încearcă să înceapă procesul de asociere Bluetooth cu senzorul, deoarece aplicația LL perturbă procesul de reconectare Bluetooth prin întreruperea comunicării.*
 
 *A fost raportat că simpla oprire a **permisiunilor de localizare** în setările Android ale aplicației LibreLink este suficient pentru a preveni interferarea cu conexiunea. Acest lucru a fost raportat de câțiva utilizatori ca fiind de succes. Din nou **recomand dezactivarea sau dezinstalarea aplicației**, dar puteți încerca acest lucru dacă doriți să experimentați.*
 
@@ -231,7 +231,7 @@ If you want to be able to use the **FSLReader** as well as the LL app or xDrip t
 
 (*Memento! Asigurați-vă că LibreLink este dezactivat (locația este oprită) sau dezinstalat și că ați așteptat toate cele 60 de minute pentru ca senzorul să se încălzească și să fie calibrat.*)
 
-**SCANAȚI NFC** senzorul FSL2 cu xDrip. Aceasta trimite un semnal către senzor pentru a activa asocierea Bluetooth pentru a începe procesul de legare. A small notification will appear briefly on the bottom of the xDrip Overview screen with the text **Scanning** followed by the notification **Scanned OK!** upon a successful NFC scan of the FSL 2 sensor.
+**SCANAȚI NFC** senzorul FSL2 cu xDrip. Aceasta trimite un semnal către senzor pentru a activa asocierea Bluetooth pentru a începe procesul de legare. O mică notificare va apărea pentru scurt timp în partea de jos a ecranului Overview din xDrip, cu textul **Scanning**, urmat de notificarea **Scanned OK!** după o scanare NFC reușită a senzorului FSL 2.
 
 ![Scanare xDrip](../images/minimal00per/xdripscan1.png)
 
@@ -239,7 +239,7 @@ If you want to be able to use the **FSLReader** as well as the LL app or xDrip t
 
 ### Pasul 6: Porniți noul senzor în xDrip
 
-In the **xDrip Overview screen** press the **hamburger menu** in the upper left corner. Apoi alegeți **Start Senzor**.
+Pe **ecranul Overview din xDrip** apăsați **meniul hamburger** din colțul din stânga sus. Apoi alegeți **Start Senzor**.
 
 Pe ecranul **Porniți noul senzor** apăsați **Start Senzor**. Un anunț va întreba **L-ați inserat astăzi?** Răspundeți apăsând **NU ASTĂZI**.
 
@@ -247,7 +247,7 @@ Pe ecranul **Porniți noul senzor** apăsați **Start Senzor**. Un anunț va în
 
 ![Scanare xDrip](../images/minimal00per/xdripstart2.png)
 
-*NOTE: If you accidentally clicked "YES, TODAY" then you will need to "stop sensor" from the xDrip main menu followed by "start sensor" by proceeding with Step 5 again.*
+*NOTĂ: Dacă ați apăsat din greșeală „YES, TODAY”, trebuie să opriți senzorul („stop sensor”) din meniul principal xDrip, apoi să îl porniți („start sensor”), reluând Pasul 5.*
 
 (minimallooper-step7)=
 
@@ -271,7 +271,7 @@ Deschideți jurnalele de evenimente xDrip și verificați dacă senzorul s-a aso
 
 Între 3 și 15 minute suficiente date sunt colectate pentru a afișa primele valori. *Dacă încă nu primiți citiri în acest moment, uneori ajută repornirea telefonului.*
 
-If you use a Samsung (or many Chinese brand phones) and have issues receiving data, scan the QR code below, in xDrip -> Auto Configure.
+Dacă folosiți un telefon Samsung (sau multe telefoane de marcă chinezească) și aveți probleme la primirea datelor, scanați codul QR de mai jos, în xDrip -> Auto Configure.
 
 ```{admonition} QR Code
 :class: dropdown
@@ -279,7 +279,7 @@ If you use a Samsung (or many Chinese brand phones) and have issues receiving da
 ![Setup Bluetooth](../images/minimal00per/qr_libre2direct_samsung.png)
 ```
 
-It will change xDrip Bluetooth settings to:
+Va schimba setările Bluetooth din xDrip astfel:
 
 - *Acordați încredere Auto-Connect*: **oprit**
 - *Folosiți scanările de fundal*: **oprit**
@@ -288,7 +288,7 @@ It will change xDrip Bluetooth settings to:
 
 ### Pasul 9: Verificați că senzorul e conectat și transmite date
 
-Press the Hamburger menu in the upper left of the xDrip Overview screen and select **System Status**. Pe ecranul Starea sistemului, câmpul activ **Dispozitiv Bluetooth:** afișează denumirea Bluetooth FSL2 de forma **ABB___XXXXXXXXXXX**, unde XXX reprezintă numărul de serie al senzorului. Câmpul **Connection Status** afișează **Connected**, iar câmpul **Sensor Start:** afișează ora la care a fost pornit senzorul.
+Apăsați meniul hamburger din stânga sus a ecranului Overview din xDrip și selectați **System Status**. Pe ecranul Starea sistemului, câmpul activ **Dispozitiv Bluetooth:** afișează denumirea Bluetooth FSL2 de forma **ABB___XXXXXXXXXXX**, unde XXX reprezintă numărul de serie al senzorului. Câmpul **Connection Status** afișează **Connected**, iar câmpul **Sensor Start:** afișează ora la care a fost pornit senzorul.
 
 ![Scanare xDrip](../images/minimal00per/xdripSSlog.png)
 
@@ -302,7 +302,7 @@ Pe ecranul **Dispozitiv Bluetooth** (glisare la stânga) puteți verifica detali
 - **Dispozitiv Bluetooth:** Afișează starea curentă a conexiunii (fie **conectat**, fie **deconectat**)
 - **Adresa MAC a dispozitivului**: Acesta este ID hardware al senzorului.
 - **Bluetooth Pairing**: Aceasta ar trebui să fie **<u>Disabled, tap to enable</u>** (dezactivat, apăsați pentru a activa). Aveți grijă să NU atingeți acest lucru. Dacă îl atingeți din greșeală, apăsați-l din nou până când acesta revine la dezactivat.
-- **Cea mai lentă trezire**: Puteți ignora asta. xDrip nu își petrece timpul așteptând citiri: începe să le aștepte după un anumit timp (de obicei 5 minute). If no data arrives at that time, you'll see "Woke up early" meaning xDrip was expecting data to be ready but there's none. Cea mai lentă trezire este întârzierea cea mai mare înregistrată înainte de primirea datelor în mod normal.
+- **Cea mai lentă trezire**: Puteți ignora asta. xDrip nu își petrece timpul așteptând citiri: începe să le aștepte după un anumit timp (de obicei 5 minute). Dacă în acel moment nu sosesc date, veți vedea „Woke up early”, ceea ce înseamnă că xDrip se aștepta ca datele să fie gata, dar nu există. Cea mai lentă trezire este întârzierea cea mai mare înregistrată înainte de primirea datelor în mod normal.
 - **Următoarea trezire**: ar trebui să spună 5 minute
 
 ![Scanare xDrip](../images/minimal00per/xdripSStat.png)
@@ -311,11 +311,11 @@ Pe ecranul **Dispozitiv Bluetooth** (glisare la stânga) puteți verifica detali
 
 ### Note
 
-- **Using LL NFC Scans AFTER bonding/pairing in xDrip is completed**: You can conduct NFC scans but the bonding/pairing process with xDrip needs to be completed first. Always look at xDrip and see if it is close to the 5 minute reading (i.e. 4 minutes ago), if it is near 5 min, wait for the new BT reading to come in and then conduct the NFC scan. If you catch it at the wrong time it will disturb the BT process in xDrip and not receive BT readings, which can take a while to re-bond and transmit again and sometimes a sensor BT connection can be “stolen” by LL. Cu toate acestea, între aceste citiri Bluetooth, nu am avut probleme cu executarea unei scanări NFC, urmată de dezactivarea imediată a aplicației. Nu sunt sigur dacă LibreLink trebuie dezactivată de fiecare dată, dar o dezactivez pentru siguranță.
+- **Folosirea scanărilor NFC cu LL DUPĂ ce asocierea în xDrip este finalizată**: puteți face scanări NFC, dar procesul de asociere cu xDrip trebuie să fie mai întâi finalizat. Priviți mereu în xDrip dacă ne apropiem de citirea la 5 minute (adică acum 4 minute); dacă este aproape de 5 minute, așteptați să sosească noua citire Bluetooth și abia apoi faceți scanarea NFC. Dacă o faceți la momentul nepotrivit, veți perturba procesul Bluetooth din xDrip și nu veți primi citiri Bluetooth; reasocierea și reluarea transmisiei pot dura o vreme, iar uneori conexiunea Bluetooth a unui senzor poate fi „furată” de LL. Cu toate acestea, între aceste citiri Bluetooth, nu am avut probleme cu executarea unei scanări NFC, urmată de dezactivarea imediată a aplicației. Nu sunt sigur dacă LibreLink trebuie dezactivată de fiecare dată, dar o dezactivez pentru siguranță.
 
-- **What is going on?** When a Bluetooth connection is made a private shared key is created that is needed to allow communication between the sensor and the calling application/device. Este foarte probabil ca aplicația LibreLink sau cititorul să creeze o nouă cheie privată comună pentru comunicare în timpul conexiunii. This means that after bonding, xDrip is not aware of the new key and will not be able to communicate with the sensor.
+- **Ce se întâmplă?** Când se face o conexiune Bluetooth, se creează o cheie privată partajată, necesară pentru a permite comunicarea între senzor și aplicația/dispozitivul care apelează. Este foarte probabil ca aplicația LibreLink sau cititorul să creeze o nouă cheie privată comună pentru comunicare în timpul conexiunii. Aceasta înseamnă că, după asociere, xDrip nu cunoaște noua cheie și nu va putea comunica cu senzorul.
 
-  - Several users have reported that the LL app can be restarted after successfully starting the sensor and receiving readings in xDrip. În permisiunile aplicației LibreLink Android trebuie doar să opriți setarea **Permiteți localizarea**. Once this is done you should be able to use the LL app and xDrip simultaneously. Vă recomand să nu selectați o aplicație implicită pentru scanarea NFC și să alegeți ce aplicație doriți pentru citirea senzorului printr-o scanare NFC. De asemenea, NU UITAȚI, la următoarea schimbare a senzorului să forțați închiderea aplicației LibreLink după scanarea NFC inițială pe noul senzor. After the sensor is configured and receiving readings in xDrip you can then start the LL app again.
+  - Mai mulți utilizatori au raportat că aplicația LL poate fi repornită după ce senzorul a fost pornit cu succes și primește citiri în xDrip. În permisiunile aplicației LibreLink Android trebuie doar să opriți setarea **Permiteți localizarea**. După ce acest lucru este făcut, ar trebui să puteți folosi simultan aplicația LL și xDrip. Vă recomand să nu selectați o aplicație implicită pentru scanarea NFC și să alegeți ce aplicație doriți pentru citirea senzorului printr-o scanare NFC. De asemenea, NU UITAȚI, la următoarea schimbare a senzorului să forțați închiderea aplicației LibreLink după scanarea NFC inițială pe noul senzor. După ce senzorul este configurat și primește citiri în xDrip, puteți porni din nou aplicația LL.
 
 &nbsp;
 
@@ -335,7 +335,7 @@ Pe ecranul **Dispozitiv Bluetooth** (glisare la stânga) puteți verifica detali
 
 &nbsp;
 
-- **Using Flight Mode:** There are some situations which call for turning on flight mode (when taking a flight ;-), sleeping at night and you do not wish to have Wi-Fi or Mobile connection signals operating with your phone in close range of your head) and this can cause issues with the Bluetooth communication during activation of Flight mode. La activarea modului de zbor pe telefon, urmat de activarea Bluetooth, valorile glicemiei vor fi pierdute. Singura soluție este să reporniți colectorul în xDrip+ -\> System Status -\> Classic Status Page. După repornirea colectorului, valorile glicemiei au apărut din nou.
+- **Folosirea modului avion:** Există situații în care este nevoie să activați modul avion (într-un zbor ;-), sau noaptea, când dormiți și nu doriți semnale Wi-Fi sau de rețea mobilă în preajma capului), iar acest lucru poate cauza probleme la comunicarea Bluetooth în timpul activării modului avion. La activarea modului de zbor pe telefon, urmat de activarea Bluetooth, valorile glicemiei vor fi pierdute. Singura soluție este să reporniți colectorul în xDrip+ -\> System Status -\> Classic Status Page. După repornirea colectorului, valorile glicemiei au apărut din nou.
 
  
 
@@ -347,13 +347,13 @@ Pe ecranul **Dispozitiv Bluetooth** (glisare la stânga) puteți verifica detali
 
 &nbsp;
 
-- **3rd party NFC scanning device no longer required** 3rd party NFC scanning devices such as (Miaomiao or Blucon) are no longer needed *(but can still be used)* to collect readings as the sensor alone can deliver them now via Bluetooth. Mai puține dispozitive înseamnă mai puține lucruri care pot merge prost, mai puține dispozitive pentru încărcare și o configurație mai minimalistă.
+- **Dispozitivul terț de scanare NFC nu mai este necesar** Dispozitivele terțe de scanare NFC (cum ar fi Miaomiao sau Blucon) nu mai sunt necesare *(dar pot fi folosite în continuare)* pentru a primi citirile, deoarece acum senzorul singur le poate trimite prin Bluetooth. Mai puține dispozitive înseamnă mai puține lucruri care pot merge prost, mai puține dispozitive pentru încărcare și o configurație mai minimalistă.
 
 &nbsp;
 
 - **Veți putea în continuare să scanați NFC citiri cu cititorul FSL2 (versiunea 1 cu firmware actualizat sau versiunea 2) DACĂ senzorul FSL2 a fost pornit MAI ÎNTÂI cu cititorul FSL.** Cititorul FSL2 separat poate fi folosit în continuare pentru a scana citiri de pe senzorul activ, după ce acesta este legat prin Bluetooth la xDrip.
 
-  - You **MUST** start the sensor with the very first NFC scan to initiate sensor warmup **with the FSL Reader FIRST**. După acest punct, alte aplicații software vor putea, de asemenea, să ia citirile NFC de la senzorul activat acum.
+  - **TREBUIE** să porniți senzorul cu prima scanare NFC, pentru a începe încălzirea senzorului, **MAI ÎNTÂI CU FSL Reader**. După acest punct, alte aplicații software vor putea, de asemenea, să ia citirile NFC de la senzorul activat acum.
 - Din câte înțeleg, senzorul FSL2 (atâta timp cât nu a stabilit și nu încearcă să stabilească o conexiune) își anunță întotdeauna prezența (și disponibilitatea) prin BLE exact la fiecare 2 minute (vizibil pe orice dispozitiv Bluetooth care poate căuta dispozitive Bluetooth). Indiferent ce dispozitiv este primul care răspunde la acest anunț câștigă cursa și este *singurul* dispozitiv căruia i se permite să se conecteze și să citească senzorul deoarece o cheie privată partajată este creată în timpul procesului de conexiune NFC care este folosită pentru a decripta comunicarea FSL 2. Senzorul este apoi indisponibil pentru alte dispozitive care nu au această cheie privată de partajare și ar putea încerca să se conecteze. Se pare că cititorul FSL 2 câștigă întotdeauna această cursă indiferent de "adversar".
 
 &nbsp;
@@ -374,17 +374,17 @@ Pe ecranul **Dispozitiv Bluetooth** (glisare la stânga) puteți verifica detali
 
 &nbsp;
 
-- **You can't run LL and xDrip in parallel together for Bluetooth readings**. LibreLink va încerca întotdeauna să "fure" conexiunea Bluetooth la senzor și să facă legătura. Dacă acest lucru se întâmplă, rămâneți cu LibreLink pentru tot restul vieții senzorului. Deci, rularea simultană a aplicațiilor nu funcționează tot timpul. As I mention below, you can enable the LL app and do an NFC scan to get the LL reading (if you need to compare, want to retrieve history for yourself or endocrinologist reports) however you should disable it as soon as you have your reading and not try to attempt this within a minute of when xDrip is going to retrieve its Bluetooth reading. Nu sunt sigur cum funcționează cititorul FSL2 în timp ce fac acest lucru, dar voi testa acest lucru mai târziu.
-- Several users have reported that the LL app can be restarted after successfully starting the sensor and receiving readings in xDrip. În permisiunile aplicației LibreLink Android trebuie doar să opriți setarea **Permiteți localizarea**. Once this is done you should be able to use the LL app and xDrip simultaneously. Vă recomand să nu selectați o aplicație implicită pentru scanarea NFC și să alegeți ce aplicație doriți pentru citirea senzorului printr-o scanare NFC. De asemenea, NU UITAȚI, la următoarea schimbare a senzorului să forțați închiderea aplicației LibreLink după scanarea NFC inițială pe noul senzor. After the sensor is configured and receiving readings in xDrip you can then start the LL app again.
+- **Nu puteți rula LL și xDrip în paralel pentru citiri Bluetooth**. LibreLink va încerca întotdeauna să "fure" conexiunea Bluetooth la senzor și să facă legătura. Dacă acest lucru se întâmplă, rămâneți cu LibreLink pentru tot restul vieții senzorului. Deci, rularea simultană a aplicațiilor nu funcționează tot timpul. După cum menționez mai jos, puteți activa aplicația LL și face o scanare NFC pentru a obține citirea LL (dacă trebuie să comparați, doriți să preluați istoricul pentru dumneavoastră sau pentru rapoartele endocrinologului), însă trebuie să o dezactivați imediat ce aveți citirea și să nu încercați acest lucru cu mai puțin de un minut înainte ca xDrip să preia citirea sa Bluetooth. Nu sunt sigur cum funcționează cititorul FSL2 în timp ce fac acest lucru, dar voi testa acest lucru mai târziu.
+- Mai mulți utilizatori au raportat că aplicația LL poate fi repornită după ce senzorul a fost pornit cu succes și primește citiri în xDrip. În permisiunile aplicației LibreLink Android trebuie doar să opriți setarea **Permiteți localizarea**. După ce acest lucru este făcut, ar trebui să puteți folosi simultan aplicația LL și xDrip. Vă recomand să nu selectați o aplicație implicită pentru scanarea NFC și să alegeți ce aplicație doriți pentru citirea senzorului printr-o scanare NFC. De asemenea, NU UITAȚI, la următoarea schimbare a senzorului să forțați închiderea aplicației LibreLink după scanarea NFC inițială pe noul senzor. După ce senzorul este configurat și primește citiri în xDrip, puteți porni din nou aplicația LL.
 
 &nbsp;
 
-- **Dispozitivele terțe de scanare NFC pot fi folosite în continuare**. Da, am enumerat acest lucru ca dezavantaj, dar am vrut să subliniez și că, dacă ceva nu merge bine cu senzorul și LibreLink preia controlul asupra lui, puteți reveni oricând la un dispozitiv de scanare NFC pus pe senzor pentru a obține citiri în xDrip. You can also use this device instead of a direct Bluetooth connection if you are more comfortable with a setup consisting of a 3rd party NFC scanning device (Miaomiao, Blucon). Uneori, anumite telefoane nu funcționează bine cu conectarea Bluetooth nativă a senzorilor și extragerea datelor. Puteți utiliza aceste dispozitive ca o copie de rezervă sau ca o utilizare normală, în orice caz aveți această opțiune.
-- If you are planning on using the **FSL Reader** as an NFC scanning device to take readings, you MUST start the FSL2 sensor with the **VERY FIRST NFC scan** to warm up the sensor with the **READER FIRST**.
+- **Dispozitivele terțe de scanare NFC pot fi folosite în continuare**. Da, am enumerat acest lucru ca dezavantaj, dar am vrut să subliniez și că, dacă ceva nu merge bine cu senzorul și LibreLink preia controlul asupra lui, puteți reveni oricând la un dispozitiv de scanare NFC pus pe senzor pentru a obține citiri în xDrip. Puteți folosi și acest dispozitiv în locul unei conexiuni Bluetooth directe, dacă preferați o configurație cu un dispozitiv terț de scanare NFC (Miaomiao, Blucon). Uneori, anumite telefoane nu funcționează bine cu conectarea Bluetooth nativă a senzorilor și extragerea datelor. Puteți utiliza aceste dispozitive ca o copie de rezervă sau ca o utilizare normală, în orice caz aveți această opțiune.
+- Dacă intenționați să folosiți **FSL Reader** ca dispozitiv de scanare NFC pentru citiri, TREBUIE să porniți senzorul FSL2 cu **PRIMA scanare NFC**, pentru a-l încălzi, **MAI ÎNTÂI CU READER**.
 
 &nbsp;
 
-- **LV data will not be uploaded automatically** Since the LL app does not have a constant Bluetooth connection (because LL should not be running simultaneously with xDrip once the sensor is actively sending Bluetooth readings) then it is not receiving readings automatically from the sensor. Aceasta înseamnă că datele privind glicemia nu sunt încărcate automat în LibreView și prin extensie în alte telefoane cu LibreLink. Consider că acesta este un dezavantaj, deoarece știu că mulți părinți se bazează pe această funcție, precum și cei care sunt obligați să utilizeze raportarea LibreView pentru furnizorul lor de asistență medicală. Încă puteți deschide aplicația LibreLink și să scanați la fiecare 8 ore pentru a obține datele completate înapoi de la senzor în LibreLink (de 3 ori pe zi, cel puțin la fiecare 8 ore, dar ar fi probabil nevoie de mai multe scanări pentru a capta toate cele 24 de ore de date), dar din nou acesta este un proces manual.
+- **Datele LV nu vor fi încărcate automat** Deoarece aplicația LL nu are o conexiune Bluetooth constantă (LL nu trebuie să ruleze simultan cu xDrip după ce senzorul trimite activ citiri Bluetooth), ea nu primește automat citiri de la senzor. Aceasta înseamnă că datele privind glicemia nu sunt încărcate automat în LibreView și prin extensie în alte telefoane cu LibreLink. Consider că acesta este un dezavantaj, deoarece știu că mulți părinți se bazează pe această funcție, precum și cei care sunt obligați să utilizeze raportarea LibreView pentru furnizorul lor de asistență medicală. Încă puteți deschide aplicația LibreLink și să scanați la fiecare 8 ore pentru a obține datele completate înapoi de la senzor în LibreLink (de 3 ori pe zi, cel puțin la fiecare 8 ore, dar ar fi probabil nevoie de mai multe scanări pentru a capta toate cele 24 de ore de date), dar din nou acesta este un proces manual.
 
 &nbsp;
 
@@ -411,7 +411,7 @@ Pe ecranul **Dispozitiv Bluetooth** (glisare la stânga) puteți verifica detali
 
 - **NFC** - Near Field Communication (comunicare în câmp apropiat), o operațiune fizică în care apropiați senzorul NFC al telefonului de senzorul dumneavoastră pentru a iniția o citire. Aceasta este adesea denumită "scanarea senzorului", "scanarea de senzor" sau "scanare NFC". Acest proces nu folosește în niciun fel Bluetooth.
 
-- **OOP1** - Out of Process Algorithm version 1, the 3rd party app that receives raw values (delivered to xDrip from the sensor by Bluetooth or NFC scan) and then uses an algorithm (very similar to the hardware algorithm on the sensor chip) to process the raw values and returns a calibrated (by the OOP1 algorithm, not by xDrip’s native calibrations) blood sugar back to xDrip to either display or be further processed with xDrip’s calibration (with a finger pick blood calibration) if needed.
+- **OOP1** - Out of Process Algorithm versiunea 1, aplicația terță care primește valori brute (trimise către xDrip de la senzor prin Bluetooth sau scanare NFC) și apoi folosește un algoritm (foarte asemănător cu algoritmul hardware de pe cipul senzorului) pentru a procesa valorile brute și a returna către xDrip o glicemie calibrată (de algoritmul OOP1, nu de calibrările native ale xDrip), fie pentru afișare, fie pentru procesare suplimentară cu calibrarea xDrip (cu calibrare prin măsurare din deget), dacă este necesar.
 
 - **OOP2** - Out of Process Algorithm versiunea 2 (algoritm extern), aplicația terță care primește datele criptate trimise de senzorul FSL 2 (prin Bluetooth sau scanare NFC) și apoi decriptează aceste date. Odată decriptate, datele sunt trimise la xDrip.
 
@@ -425,10 +425,10 @@ Pe ecranul **Dispozitiv Bluetooth** (glisare la stânga) puteți verifica detali
 
 - Asigurați-vă că dispozitivul de citire NFC este activat în setările Android.
 - Cititorul NFC trebuie să fie compatibil cu etichetele **ISO 15693**. Unele telefoane Cubot sunt foarte greu de folosit.
-- Look into your phone documentation to identify the NFC antenna position. Bring it to the sensor and stay on it for 10 seconds: xDrip NFC reading takes longer than the vendor app or the reader.
+- Consultați documentația telefonului dumneavoastră pentru a identifica poziția antenei NFC. Apropiați telefonul de senzor și țineți-l acolo 10 secunde: citirea NFC în xDrip durează mai mult decât în aplicația producătorului sau cu cititorul.
 - Încercați să închideți xDrip înainte de a scana senzorul.
-- Make sure no other app wants to read the sensor (you might see a selection with different app choices when scanning: select xDrip but don't move the phone).
-- Try all combinations of xDrip NFC settings *Use faster multi-block reading method* and *Use Any-tag optimized reading method* knowing that NFC scans are usually more reliable with both these options **off**.
+- Asigurați-vă că nicio altă aplicație nu dorește să citească senzorul (la scanare s-ar putea să vedeți o selecție cu mai multe aplicații: selectați xDrip, dar nu mișcați telefonul).
+- Încercați toate combinațiile setărilor NFC xDrip *Use faster multi-block reading method* și *Use Any-tag optimized reading method*, știind că scanările NFC sunt de obicei mai fiabile cu ambele opțiuni **oprite**.
 
 #### Blocat la colectarea citirilor inițiale
 
@@ -444,7 +444,7 @@ Apoi puteți decide dacă calibrați sau nu.
 
 ![Scanare xDrip](../images/minimal00per/xdripL1.png)
 
-Make sure you are running the latest versions of xDrip and OOP2.
+Asigurați-vă că folosiți cele mai recente versiuni de xDrip și OOP2.
 
 #### Conectarea la senzor nu a reușit
 
@@ -460,18 +460,18 @@ Make sure you are running the latest versions of xDrip and OOP2.
 
 #### Citiri ratate
 
-Make sure OOP2 shows values that are not 0 or -1, it might be a sign your sensor is failing (example below in mmol/L).
+Asigurați-vă că OOP2 afișează valori diferite de 0 sau -1; ar putea fi un semn că senzorul are probleme (exemplu mai jos, în mmol/L).
 
 ![Scanare xDrip](../images/minimal00per/OOP2values.png)
 
-Faptul că vechimea senzorului nu a avansat ar putea fi, de asemenea, un semn că senzorul dumneavoastră are probleme. This means xDrip received a value, but discarded it as it was not acceptable (sensor error).
+Faptul că vechimea senzorului nu a avansat ar putea fi, de asemenea, un semn că senzorul dumneavoastră are probleme. Aceasta înseamnă că xDrip a primit o valoare, dar a eliminat-o deoarece nu era acceptabilă (eroare de senzor).
 
 ![Scanare xDrip](../images/minimal00per/xdripnotadvanced.png)
 
 #### Reporniți de la zero asocierea senzorului
 
-1. xDrip menu -> Stop sensor (it won't stop the FSL2, just change xDrip state to not started)
-2. xDrip menu -> System status -> Forget device
+1. Meniul xDrip -> Stop sensor (nu oprește FSL2, ci doar schimbă starea xDrip în „nepornit”)
+2. Meniul xDrip -> System status -> Forget device
 3. Scanați senzorul cu NFC din xDrip. Așteptați cel puțin un minut
-4. xDrip menu -> Start sensor. Așteptați cel puțin un minut
+4. Meniul xDrip -> Start sensor. Așteptați cel puțin un minut
 5. Scanați senzorul cu NFC din xDrip de câteva ori, așteptând de fiecare dată cel puțin un minut între două scanări.

@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Telèfons compatibles
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@ Per motius de seguretat, us recomanem molt que mantingueu actualitzada la vostra
 
 ## Llista de telèfons provats
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Col·laboreu emplenant el [formulari de Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) i afegint la vostra configuració!
+Mantenim una llista de les [configuracions de maquinari provades](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) que podeu [explorar amb una interfície fàcil](https://aaps-tested-hardware.ezebetes.com/). Col·laboreu emplenant el [formulari de Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) i afegint la vostra configuració!
 
 Aquesta llista recull l'experiència dels usuaris amb un telèfon fent servir **AAPS** amb una bomba i un CGM concrets. Us pot ajudar a comprovar si altres usuaris ja han fet servir amb èxit el vostre telèfon / bomba / CGM.
 

@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Voor zorgverleners: een introductie en handleiding voor AAPS
 
 ```{note}
 Deze pagina is een algemene introductie voor zorgverleners. De pagina is voor het laatst nagekeken in juni 2026. AAPS wordt steeds verder ontwikkeld. Kijk voor de meest juiste en actuele details altijd in de [hoofddocumentatie van AAPS](../index.md).
@@ -22,7 +22,7 @@ Om met AAPS te beginnen, moeten de volgende stappen worden gezet:
 
 Mensen met diabetes die geen gesloten loop gebruiken, zullen informatie uit hun pomp en CGM gebruiken om te besluiten wat ze moeten doen, en vervolgens de bijbehorende actie ondernemen.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+Bij geautomatiseerde insulinetoediening doet het systeem hetzelfde: het verzamelt gegevens van de pomp, de CGM en wat de gebruiker invoert, gebruikt deze informatie om te berekenen en te bepalen hoeveel meer of minder insuline nodig is (boven of onder de onderliggende basaalstand), en gebruikt tijdelijke basaalstanden om de nodige aanpassingen te doen om de BG binnen het streefbereik te houden of er uiteindelijk naartoe te brengen.
 
 Als het apparaat waarop AAPS draait kapotgaat of buiten bereik van de pomp raakt, werkt de pomp weer als een gewone pomp met de voorgeprogrammeerde basaalstanden, zodra de laatste tijdelijke basaalstand is afgelopen.
 
@@ -37,7 +37,7 @@ De Android telefoon moet zowel met de pomp als de CGM verbonden zijn:
 
 Wanneer het apparaat deze gegevens heeft verzameld, voert het algoritme zijn berekeningen uit en neemt het beslissingen op basis van de instellingen (ISF, koolhydraatratio, DIA, streefwaarde, enz.). Indien nodig stuurt het daarna commando's naar de pomp om de snelheid van de insulinetoediening aan te passen.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+Het verzamelt ook alle informatie over bolussen, koolhydraatinname en aanpassingen van het tijdelijke streefdoel van de pomp en uit wat de gebruiker invoert (in AAPS, of op een gekoppelde volgtelefoon) om die te gebruiken voor de berekening van de insulineafgifte.
 
 ## Hoe weet het systeem wat het moet doen?
 

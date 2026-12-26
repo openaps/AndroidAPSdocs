@@ -14,12 +14,12 @@ Tik in **AAPS** v4 op het **menu** (☰) in de **linkerbovenhoek** van het hoofd
 
 ![Het menu linksboven met de optie Configuratie](../images/v4/Configuration/configuration_menu.png)
 
-Plugins zijn gegroepeerd per **categorie**, bijvoorbeeld _Vloeiend maken_, _Kalibratie_, _Gevoeligheid detectie_, _APS_, _Communicatie_ en _Algemeen_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Plugins zijn gegroepeerd per **categorie**, bijvoorbeeld _Vloeiend maken_, _Kalibratie_, _Gevoeligheid detectie_, _APS_, _Communicatie_ en _Algemeen_. Elke rij toont de naam van de categorie en daaronder de **ingeschakelde** plug-ins als kleine chips (bijv. _APS → OpenAPS SMB_). Als er meer dan drie plug-ins zijn ingeschakeld, toont een chip **+N** hoeveel er nog meer zijn.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Tik op een **plug-in-chip** om die plug-in direct te openen: zijn eigen scherm, of zijn instellingen als hij geen scherm heeft.
+- Tik op de **rest van de rij** om de categorie te openen, waar je plug-ins aan of uit zet.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Het scherm **Configuratie** opent zonder je wachtwoord voor de instellingen. Als je instellingen [beveiligd](#Preferences-settings-protection) zijn, wordt het wachtwoord gevraagd als je een categorie opent, omdat plug-ins daar worden omgeschakeld.
 
 ![Het scherm Configuratie, met de lijst van plugincategorieën](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Hetzelfde icoon staat ook **in de instellingen**, naast de afzonderlijke instell
 
 ![De instellingen van een plugin: het mobiele icoon markeert de gesynchroniseerde instellingen](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Onderdelen **zonder** het icoon worden **per apparaat** ingesteld. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Onderdelen **zonder** het icoon worden **per apparaat** ingesteld. Het belangrijkste voorbeeld is de verbinding **NSClientV3 (Communicatie)** zelf — de **Nightscout-URL** en het **toegangstoken** worden op elke telefoon apart ingesteld, dus ze tonen **niet** het telefoonpictogram.
 
 ---
 
@@ -50,7 +50,7 @@ Onderdelen **zonder** het icoon worden **per apparaat** ingesteld. The most impo
 
 Je opent een pluginscherm op een van deze manieren (de tabbladen en het oog-vinkje van **AAPS** v3 zijn weg, zie [Wat is er veranderd in AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Configuratie** → tik op de chip van de plug-in onder zijn categorie, of open de categorie en tik op **Plug-in openen**,
 - het paneel **Beheren** in de navigatiebalk onderaan, voor de schermen die je het meest gebruikt (Profiel, Insuline instellingen, Pomp, Automatisering, Voeding...),
 - een [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md)-knop die je zelf toevoegt,
 - de **zoekbalk** op het hoofdscherm.

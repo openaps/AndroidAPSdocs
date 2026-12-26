@@ -97,6 +97,6 @@ Libre 3 uygulamasından Juggluco'ya geçmek için Libre 3 uygulamasını Android
 
 ### Daha fazla yardım
 
-Original instructions: [jkaltes website](https://www.juggluco.nl/Juggluco/libre3/)
+Orijinal talimatlar: [jkaltes web sitesi](https://www.juggluco.nl/Juggluco/libre3/)
 
 Ek GitHub deposu: [GitHub bağlantısı](https://github.com/maheini/FreeStyle-Libre-3-patch)

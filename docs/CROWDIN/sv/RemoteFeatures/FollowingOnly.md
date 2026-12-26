@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Endast följa (ingen fjärrstyrning)
 
 Utöver de många möjligheterna att fjärrstyra _och_ följa **AAPS** som beskrivs under [fjärrstyrning](../RemoteFeatures/RemoteControl.md), har communityn tagit fram flera andra appar och enheter för att bara följa värden (glukosnivåer och annan information), utan att påverka **AAPS**.
 
@@ -62,7 +62,7 @@ Fördelar (enligt användare):
 
 * Smart snooze, så att appen inte larmar om nivåerna rör sig åt rätt håll
 
-* Det finns en flik Care som verkar låta dig ställa in ett nytt tillfälligt målvärde under en viss tid, ta bort det tillfälliga målvärdet eller ange kolhydrater. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Det finns en flik Care som verkar låta dig ställa in ett nytt tillfälligt målvärde under en viss tid, ta bort det tillfälliga målvärdet eller ange kolhydrater. **AAPS** tar inte emot dessa ändringar från Nightscout, så de ändrar inte vad **AAPS** gör.
 
 Nackdelar (enligt användare)
 

@@ -12,7 +12,7 @@
 
 * ייתכן שתידרש גרסה מסוימת של **[Android Studio](https://developer.android.com/studio/)** לבניית ה-apk.
 
-| AAPS Version            | גרסת<br/>Android Studio<br/>מועדפת | גרסת<br/>Android Studio<br/>חלופית | Gradle | JVM |
+| גרסת AAPS               | גרסת<br/>Android Studio<br/>מועדפת | גרסת<br/>Android Studio<br/>חלופית | Gradle | JVM |
 | ----------------------- | ---------------------------------------------- | ---------------------------------------------- | ------ |:--- |
 | [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                            | עד Meerkat                                     | 8.2    | 17  |
 
@@ -27,7 +27,7 @@
   <tr>
     <th class="tg-baqh">מערכת הפעלה (64 סיביות בלבד)</th>
     <td class="tg-baqh">Windows 8 ומעלה</td>
-    <td class="tg-baqh">Mac OS 10.14 or higher</td>
+    <td class="tg-baqh">Mac OS 10.14 ומעלה</td>
     <td class="tg-baqh">כל Linux התומך ב-Gnome, KDE או Unity DE;&nbsp;&nbsp;GNU C Library 2.31 ומעלה</td>
   </tr>
   <tr>
@@ -38,19 +38,19 @@
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">8GB or more</td>
+    <td class="tg-baqh" colspan="3"><p align="center">8GB ומעלה</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">כונן</th>
-    <td class="tg-baqh" colspan="3"><p align="center">לפחות 30GB שטח פנוי. SSD is recommended.</td>
+    <td class="tg-baqh" colspan="3"><p align="center">לפחות 30GB שטח פנוי. מומלץ SSD.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
+    <th class="tg-baqh"><p align="center">רזולוציה</th>
     <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 לפחות<br></td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <th class="tg-baqh"><p align="center">אינטרנט</th>
+    <td class="tg-baqh" colspan="3"><p align="center">פס רחב</td>
   </tr>
 </tbody>
 </table>

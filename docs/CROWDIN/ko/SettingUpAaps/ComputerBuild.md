@@ -19,7 +19,7 @@ AAPS 앱을 빌드하는 전통적인 방법입니다.
 
 * APK를 빌드하려면 특정 **[Android Studio](https://developer.android.com/studio/)** 버전이 필요할 수 있습니다. 아래 표를 참조하십시오:
 
-| AAPS Version            | 권장<br/>Android Studio<br/>버전 | 대체<br/>Android Studio<br/>버전 | Gradle | JVM |
+| AAPS 버전                 | 권장<br/>Android Studio<br/>버전 | 대체<br/>Android Studio<br/>버전 | Gradle | JVM |
 | ----------------------- | ---------------------------------------- | ---------------------------------------- | ------ |:--- |
 | 2.6.2                   | 3.6.1                                    |                                          | 5.6.4  | 11  |
 | 2.8.2.1                 | 4.1.1                                    |                                          | 6.1.1  | 13  |
@@ -181,7 +181,7 @@ Android Studio 개선에 참여할지 묻는 화면이 나옵니다. 원하는 �
 
 Android Studio 설치 환영 화면이 나타납니다. "Next"(다음)를 누르십시오.
 
-![Welcome](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
+![환영합니다](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
 
 설치 유형으로 "Standard"(표준)를 선택하십시오.
 

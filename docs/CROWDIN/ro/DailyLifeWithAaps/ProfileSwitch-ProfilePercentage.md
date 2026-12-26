@@ -1,165 +1,165 @@
-# Profile switch & Profile Percentage
+# Schimbarea de profil și procentajul profilului
 
-This section will explain what is a **Profile Switch** and **Profile Percentage**. You can learn how to create a **Profile** in [Your AAPS Profile](#your-aaps-profile-create-and-edit-profiles).
+Această secțiune explică ce sunt o **schimbare de profil** și un **procentaj al profilului**. Aflați cum se creează un **Profil** în [Profilul dumneavoastră AAPS](#your-aaps-profile-create-and-edit-profiles).
 
-When first embarking on your **AAPS** journey, you will need to create a **Profile**, understand how to action a **Profile Switch** and learn the impact of a **Profile Percentage** within **AAPS**. The features of a **Profile Switch** or **Profile Percentage** can be particularly beneficial for:
+Când începeți utilizarea **AAPS**, va trebui să creați un **Profil**, să înțelegeți cum se face o **schimbare de profil** și să aflați ce impact are un **procentaj al profilului** în **AAPS**. Funcțiile unei **schimbări de profil** sau ale unui **procentaj al profilului** pot fi deosebit de utile pentru:
 
-- the Menstrual Cycle - a percentage adjustment within a **Profile** can be set up in **Automations** in order to allow **AAPS** to accommodate for different stages of the hormone cycle and with predicted insulin resistance.
+- Ciclul menstrual: în **Automatizări** se poate configura o ajustare procentuală în cadrul unui **Profil**, pentru ca **AAPS** să poată ține seama de diferitele etape ale ciclului hormonal și de rezistența la insulină prevăzută.
 
-- Exercise - a percentage adjustment within a **Profile** can be set up in **Automations** for exercise in order to reduce basal intake.
+- Activitatea fizică: în **Automatizări** se poate configura o ajustare procentuală în cadrul unui **Profil** pentru activitatea fizică, pentru a reduce aportul bazal.
 
-- Night or pattern shift workers - a time shift in **Profile** can be set up for pattern shift workers by altering the number of hours in the **Profile** to how much later/earlier the user will go to bed or wake up.
+- Lucrătorii în schimburi de noapte sau cu program variabil: pentru ei se poate configura un decalaj orar în **Profil**, modificând numărul de ore din **Profil** în funcție de cât mai târziu sau mai devreme se va culca sau se va trezi utilizatorul.
 
-Why use a **Profile Percentage** rather than a temporary basal adjustment? To be more effective in its application a **Profile Percentage** applies a proportionate reduction or increase across: basal, ISF and I:C. This ensures a balanced approach is calculated by **AAPS** when administering the user’s insulin intake. Little benefit can be gained in a user’s **Profile** in **AAPS** by a basal reduction if the algorithm continues to deliver the same ratios for ISF and I:C.
+De ce să folosiți **Procentajul profilului** în loc de o ajustare a bazalei temporare? Pentru a fi mai eficient, **procentajul profilului** aplică o scădere sau o creștere proporțională pentru: bazală, ISF și I:C. Astfel, **AAPS** calculează o abordare echilibrată atunci când administrează insulina utilizatorului. Se poate obține un beneficiu mic în **Profilul** unui utilizator din **AAPS** printr-o reducere a bazalei, dacă algoritmul continuă să aplice aceleași rapoarte pentru ISF și I:C.
 
 (ProfileSwitch-change-percentage)=
 
-## Change the Profile Percentage from the main screen
+## Schimbarea procentajului profilului de pe ecranul principal
 
-Aveți nevoie de cel puțin un **Profil** salvat. A **Profile Percentage** is always applied through a **Profile Switch**: you activate a **Profile** again, this time with a percentage.
+Aveți nevoie de cel puțin un **Profil** salvat. Un **procentaj al profilului** se aplică întotdeauna printr-o **schimbare de profil**: activați din nou un **Profil**, de data aceasta cu un procentaj.
 
-```{admonition} Coming from AAPS 3? :class: note A long press on the profile name no longer opens the profile switch dialog. **Tap** the profile name, then tap the round **▶** button at the bottom right: it opens the same settings (percentage, duration, Activity temp target).
+```{admonition} Veniți din AAPS 3? :class: note O apăsare lungă pe numele profilului nu mai deschide dialogul de schimbare de profil. **Apăsați** numele profilului, apoi apăsați butonul rotund **▶** din dreapta jos: se deschid aceleași setări (procentaj, durată, țintă temporară Exercițiu fizic).
 
-    <br />1. Pe ecranul principal, **apăsați numele profilului** (lângă pictograma stea). The [Profile screen](#ProfileSwitch-manage-v4) opens on the card of the running **Profile**, marked **ACTIVE**.
+    <br />1. Pe ecranul principal, **apăsați numele profilului** (lângă pictograma stea). [Ecranul Profil](#ProfileSwitch-manage-v4) se deschide pe cardul **Profilului** curent, marcat **ACTIV**.
     
        ![Apăsați numele profilului de pe ecranul principal pentru a deschide ecranul Profil](../images/v4/Profiles/ProfileSwitch2.png)
     
-    2. Pentru a păstra același **Profil**, lăsați selectat cardul **ACTIV**. To change **Profile** at the same time, swipe to another card.
+    2. Pentru a păstra același **Profil**, lăsați selectat cardul **ACTIV**. Pentru a schimba **Profilul** în același timp, glisați spre alt card.
     3. Apăsați butonul rotund **▶** (**Activați**) din dreapta jos. Se deschide ecranul **Activați**.
-    4. Set the **Percentage** with **−** / **+** (steps of 5 %), or type it in (30 to 250 %). The field always starts at **100 %**: it does not show the percentage that is running now. For example, enter **80** for 20 % less insulin, or **120** for 20 % more.
-    5. Set the **Duration** in minutes:
-       * **0** keeps the new percentage until you make another **Profile Switch**;
-       * any other value ends the switch after that time, and **AAPS** goes back to the **Profile** that was running before.
+    4. Setați **Procentajul** cu **−** / **+** (pași de 5 %) sau tastați-l (de la 30 la 250 %). Câmpul pornește întotdeauna de la **100 %**: nu afișează procentajul care rulează în prezent. De exemplu, introduceți **80** pentru cu 20 % mai puțină insulină sau **120** pentru cu 20 % mai multă.
+    5. Setați **Durata** în minute:
+       * **0** păstrează noul procentaj până când faceți o altă **schimbare de profil**;
+       * orice altă valoare încheie schimbarea după acel timp, iar **AAPS** revine la **Profilul** care rula înainte.
     
        ![Ecranul Activați setat la 80 % pentru 60 de minute](../images/v4/Profiles/profile_activate_percentage.png)
     
-    6. Apăsați **▶ Activați** în partea de jos a ecranului. Check the summary in the **Profile switch** dialog and tap **OK**.
+    6. Apăsați **▶ Activați** în partea de jos a ecranului. Verificați rezumatul din dialogul **Schimbare de profil** și apăsați **OK**.
     
        ![Dialogul de confirmare: profil, procentaj și durată](../images/v4/Profiles/profile_activate_confirm.png)
     
-    Înapoi pe ecranul principal, numele profilului afișează procentajul și timpul rămas, de exemplu *Normal (80%) (59')*, și devine galben cât timp rulează o schimbare cu durată. O stea marchează schimbarea pe graficul glicemiei. See [the main screen](#aaps-screens-profile--target).
+    Înapoi pe ecranul principal, numele profilului afișează procentajul și timpul rămas, de exemplu *Normal (80%) (59')*, și devine galben cât timp rulează o schimbare cu durată. O stea marchează schimbarea pe graficul glicemiei. Vezi [ecranul principal](#aaps-screens-profile--target).
     
-    ![The main screen while an 80 % profile switch is running](../images/v4/Profiles/profile_switch_running.png)
+    ![Ecranul principal în timp ce rulează o schimbare de profil de 80 %](../images/v4/Profiles/profile_switch_running.png)
     
-    To **go back to 100 %** before the end, repeat the steps and keep **Percentage** at 100 and **Duration** at 0.
+    Pentru a **reveni la 100 %** înainte de final, repetați pașii și lăsați **Procentaj** la 100 și **Durată** la 0.
     
-    ```{admonition} One-tap percentages
+    ```{admonition} Procentaje cu o singură apăsare
     :class: tip
-    If you often use the same percentage (sport, illness), add a [Profile shortcut](#profile-shortcuts) to the Quick Launch bar, or create a [scene](Scenes.md). Both apply a profile with a preset percentage and duration in one tap.
+    Dacă folosiți des același procentaj (sport, boală), adăugați o [comandă rapidă pentru profil](#profile-shortcuts) în bara QuickLaunch sau creați un [scenariu](Scenes.md). Ambele aplică un profil cu procentaj și durată presetate dintr-o singură apăsare.
     
 
 (ProfileSwitch-manage-v4)=
 
 ## Gestionarea și activarea profilurilor (Gestionați → Profil)
 
-In **AAPS** v4 profiles are managed and activated from the **Manage** screen (bottom navigation) → **Profile** (*“Manage and activate profiles”*).
+În **AAPS** v4, profilurile se gestionează și se activează din ecranul **Gestionați** (navigarea de jos) → **Profil** (*„Gestionați și activați profilurile”*).
 
-The Profile screen shows your profiles as a **swipeable card carousel**. The card of the running profile is marked **ACTIVE** and shows its total daily basal (e.g. *∑ 30.15 U*). Below the selected card you see that profile's details — the **Insulin** type, and the **IC**, **ISF**, **basal** and **target** schedules with graphs.
+Ecranul Profil afișează profilurile dumneavoastră ca un **carusel de carduri care se glisează**. Cardul profilului curent este marcat **ACTIV** și afișează bazala zilnică totală (de exemplu *∑ 30,15 U*). Sub cardul selectat vedeți detaliile profilului respectiv: tipul de **insulină** și programele pentru **IC**, **ISF**, **bazală** și **țintă**, cu grafice.
 
-When a temporary switch is running, the **ACTIVE** card shows its percentage and time shift with the time left, for example *110% +2 h · 2 h 40 min*, above a progress bar. Both are refreshed every 30 seconds. The details below then have two columns: the values of the profile in blue, and the values in use with the percentage in red.
+Când rulează o schimbare temporară de profil, cardul **ACTIV** arată procentajul și decalajul orar, cu timpul rămas, de exemplu *110% +2 h · 2 h 40 min*, deasupra unei bare de progres. Ambele sunt reîmprospătate la fiecare 30 de secunde. Detaliile de mai jos au atunci două coloane: valorile profilului în albastru și valorile utilizate, cu procentul, în roșu.
 
 ![Ecranul Profil: caruselul de profiluri, detaliile și bara de acțiuni](../images/v4/Profiles/profile_manage.png)
 
-The buttons at the bottom act on the **selected** profile: **➕ Add**, **✏️ Edit**, **⧉ Clone** and **Delete**, and the round **▶ Activate** button on the right. For how to fill in the four schedules in the editor (IC / ISF / BAS / TARG), see [Create and edit Profiles](#your-aaps-profile-create-and-edit-profiles).
+Butoanele din partea de jos acționează asupra profilului **selectat**: **➕ Adăugați**, **✏️ Editați**, **⧉ Clonați** și **Ștergeți**, precum și butonul rotund **▶ Activați** din dreapta. Pentru modul de completare a celor patru programe din editor (IC / ISF / BAS / ȚINTĂ), vezi [Crearea și editarea profilurilor](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Clone** uses the two-squares icon often used for *copy*, but there is nothing to paste: it makes the duplicate in one step. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). This is not the same as cloning a past **Profile Switch** from the Treatments history, which creates a new profile *with the percentage and time shift applied*. See [Keep a profile switch for later use](#ProfileSwitch-keep-for-later).
+**⧉ Clonați** folosește pictograma cu două pătrate, des folosită pentru *copiere*, dar nu există nimic de lipit: duplicatul se face dintr-un singur pas. Confirmați *Clonați profilul „Normal”?* și un profil nou numit *Normal copy* este adăugat la sfârșitul caruselului și selectat, gata pentru **✏️ Editați** (unde îl puteți și redenumi). Aceasta nu este același lucru cu clonarea unei **schimbări de profil** din trecut din Istoricul tratamentelor, care creează un profil nou *cu procentajul și decalajul orar aplicate*. Vezi [Păstrați o schimbare de profil pentru utilizare ulterioară](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Only the ▶ Activate button?** Your settings are protected, so the screen opens read-only. Tap the **✏️ pencil** in the top bar and enter your settings password. Consultați [Protecția setărilor blochează acum și ecranele de gestionare](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)= **Doar butonul ▶ Activați?** Setările dumneavoastră sunt protejate, deci ecranul se deschide doar pentru citire. Apăsați **✏️ creionul** din bara de sus și introduceți parola pentru setări. Consultați [Protecția setărilor blochează acum și ecranele de gestionare](#v4changes-read-only-management).
 
 ### Reordonarea profilurilor
 
-Dacă aveți mai multe profiluri, puteți alege ordinea lor în carusel: apăsați pictograma **Reordonați** (⇅, două săgeți îndreptate în sus și în jos) din bara de sus. The page indicator is replaced by **◀ / ▶ move buttons** with a *position / total* readout — step the centred card earlier or later, then confirm with **✓** (or discard with **✕**). Noua ordine este salvată o singură dată, când confirmați.
+Dacă aveți mai multe profiluri, puteți alege ordinea lor în carusel: apăsați pictograma **Reordonați** (⇅, două săgeți îndreptate în sus și în jos) din bara de sus. Indicatorul de pagină este înlocuit de **butoane de mutare ◀ / ▶** cu o afișare *poziție / total*: mutați cardul din centru mai devreme sau mai târziu, apoi confirmați cu **✓** (sau renunțați cu **✕**). Noua ordine este salvată o singură dată, când confirmați.
 
 ![Modul de reordonare: butoanele de mutare și afișarea poziției](../images/v4/Profiles/profile_reorder.png)
 
 ### Activarea unui profil
 
-Selectați un profil și apăsați **▶ Activați**. The **Activate** screen lets you tailor how the **Profile Switch** is applied:
+Selectați un profil și apăsați **▶ Activați**. Ecranul **Activați** vă permite să stabiliți cum se aplică **schimbarea de profil**:
 
-![The Activate screen — percentage, duration, time shift, time](../images/v4/Profiles/profile_activate.png)
+![Ecranul Activați: procentaj, durată, decalaj orar, timp](../images/v4/Profiles/profile_activate.png)
 
-- **Procentaj** (30–250 %, pornește de fiecare dată de la 100 %): scalează întregul profil. 100 % uses it as-is; for example 70 % reduces basal and the calculated insulin dose (both meal boluses and corrections) by 30 %. It does not change your glucose targets or carb absorption. See [Profile Percentage](#ProfileSwitch-profile-percentage) for the full effect.
-- **Duration** (0–10080 minutes, that is up to 7 days) — how long the switch lasts. **0 = indefinite** (until you switch again); a non-zero value reverts to the previous profile when it ends.
-- **Țintă temporară / Exercițiu fizic**: apare doar când setați o **Durată** și un **Procentaj** sub 100 %. Switch it on to also start an [Activity temp target](#TempTargets-activity-temp-target) for the same duration, as you would before exercise.
-- **Time shift** — shows *0h*; tap **Change** to move the schedule forward or back by up to 23 hours (useful for shift work or travel). See [Time shift](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile).
-- **Reuse** — appears when the running switch has a percentage other than 100 % or a time shift, for example **Reuse 80% 0h**. Tap it to fill in the same percentage and time shift, for instance to prolong a switch that is about to end.
+- **Procentaj** (30–250 %, pornește de fiecare dată de la 100 %): scalează întregul profil. 100 % îl folosește ca atare; de exemplu, 70 % reduce cu 30 % bazala și doza de insulină calculată (atât bolusurile de masă, cât și corecțiile). Nu modifică țintele glicemiei și nici absorbția carbohidraților. Vezi [Procentajul profilului](#ProfileSwitch-profile-percentage) pentru efectul complet.
+- **Durată** (0–10080 de minute, adică până la 7 zile): cât timp durează schimbarea. **0 = nelimitat** (până când faceți o nouă schimbare); o valoare diferită de zero revine la profilul anterior când se încheie.
+- **Țintă temporară / Exercițiu fizic**: apare doar când setați o **Durată** și un **Procentaj** sub 100 %. Activați-o pentru a porni și o [țintă temporară Exercițiu fizic](#TempTargets-activity-temp-target) pe aceeași durată, ca înainte de efort fizic.
+- **Decalaj**: afișează *0h*; apăsați **Schimbați** pentru a muta programul înainte sau înapoi cu până la 23 de ore (util pentru munca în schimburi sau pentru călătorii). Vezi [Decalajul orar](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile).
+- **Reutilizare**: apare când schimbarea curentă are un procentaj diferit de 100 % sau un decalaj orar, de exemplu **Reutilizare 80% 0h**. Apăsați-o pentru a completa același procentaj și același decalaj orar, de exemplu pentru a prelungi o schimbare care urmează să se încheie.
     
-    ![The Reuse button while an 80 % switch is running](../images/v4/Profiles/profile_activate_reuse.png)
+    ![Butonul Reutilizare în timp ce rulează o schimbare de 80 %](../images/v4/Profiles/profile_activate_reuse.png)
 
-- **Timp**: implicit *Acum*. You can pick another time, up to 24 hours before or after now. A switch set in the future starts at that time; an Activity temp target set with it then also starts at that time.
+- **Timp**: implicit *Acum*. Puteți alege altă oră, până la 24 de ore înainte sau după momentul actual. O schimbare setată în viitor începe la acea oră; o țintă temporară Exercițiu fizic setată odată cu ea începe tot atunci.
     
     ![Alegerea orei unei schimbări de profil](../images/v4/Profiles/profile_activate_time_picker.png)
 
-- **Notes** — only shown if [Show notes in dialogs](#Preferences-show-notes-field-in-treatments-dialogs) is on.
+- **Note**: afișate doar dacă [Afișați notele în dialoguri](#Preferences-show-notes-field-in-treatments-dialogs) este activată.
 
 Dacă ratele bazale la procentajul ales nu sunt compatibile cu pompa dumneavoastră, apare un avertisment în partea de sus, iar **▶ Activați** rămâne dezactivat: alegeți alt procentaj.
 
-Apăsați **▶ Activați**, apoi **OK** în dialogul de confirmare. The running profile then carries the **ACTIVE** badge on its card.
+Apăsați **▶ Activați**, apoi **OK** în dialogul de confirmare. Profilul curent poartă apoi insigna **ACTIV** pe cardul său.
 
-```{admonition} Your pump may round the basal rates :class: note Each pump can only give basal rates in its own steps (for example 0.05 U/h), so it rounds the rates of your **Profile**. **AAPS** then uses the basal the pump really gives, so IOB and TDD stay correct. If the pump gives a little more or less insulin per day than your **Profile**, the notice *"Basal profile in pump updated"* tells you how much, for example *"it gives 10.00 U per day instead of 10.12 U"*.
+```{admonition} Pompa dumneavoastră poate rotunji ratele bazale :class: note Fiecare pompă poate administra rate bazale doar în pașii ei proprii (de exemplu 0,05 U/h), deci rotunjește ratele **Profilului** dumneavoastră. **AAPS** folosește apoi bazala pe care o administrează efectiv pompa, deci IOB și TDD rămân corecte. Dacă pompa administrează pe zi puțin mai multă sau mai puțină insulină decât **Profilul** dumneavoastră, notificarea *„Profilul bazal din pompă a fost actualizat”* vă spune cu cât, de exemplu *„administrează 10,00 U pe zi în loc de 10,12 U”*.
 
 Dacă pompa raportează o bazală mult diferită de **Profilul** dumneavoastră, **AAPS** păstrează bazala din **Profil** și vă cere să verificați ratele bazale din pompă.
 
-    <br />```{admonition} Percentage and time shift make one profile go a long way
+    <br />```{admonition} Procentajul și decalajul orar fac un singur profil să fie de mare folos
     :class: note
-    Rather than building many similar profiles, keep one base profile and apply it at a different **percentage** or **time shift** for recurring situations (illness, exercise, travel). This is exactly what [scenes](Scenes.md) automate.
+    În loc să creați multe profiluri asemănătoare, păstrați un singur profil de bază și aplicați-l cu alt **procentaj** sau alt **decalaj orar** pentru situațiile recurente (boală, exercițiu fizic, călătorii). Exact asta automatizează [scenariile](Scenes.md).
     
 
-A profile switch is not limited to this screen. The same switch can also be triggered from a **Wear OS watch**, a paired **client** (see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md)), a **[scene](Scenes.md)**, or an **Automation** rule.
+O schimbare de profil nu se limitează la acest ecran. Aceeași schimbare poate fi declanșată și de pe un **ceas Wear OS**, de pe un **client** asociat (vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md)), dintr-un **[scenariu](Scenes.md)** sau printr-o regulă de **Automatizare**.
 
 (ProfileSwitch-profile-percentage)=
 
 ## Profile Percentage
 
-It is important that a user understands the essential features of a **Profile Percentage**. By applying a percentage increase or decrease to a **Profile Switch** this will apply in the same percentage to either raise or lower the user’s settings parameters as set within the **Profile**.
+Este important ca utilizatorul să înțeleagă caracteristicile esențiale ale unui **procentaj al profilului**. Prin aplicarea unei creșteri sau scăderi procentuale la o **schimbare de profil**, parametrii setărilor utilizatorului din **Profil** vor fi măriți sau micșorați cu același procent.
 
-For example: a **Profile Switch** to 130% (means the user is 30% more insulin resistant) will instruct **AAPS** to
+De exemplu: o **schimbare de profil** la 130% (adică utilizatorul este cu 30% mai rezistent la insulină) îi va indica lui **AAPS** să
 
-- **increase** the basal rate by 30%; 
-- **lower** the **ISF**: by dividing by 1.3;
-- **lower** the **I:C** by dividing by 1.3.
+- **mărească** rata bazală cu 30%; 
+- **micșoreze** **ISF**: prin împărțire la 1,3;
+- **micșoreze** **I:C** prin împărțire la 1,3.
 
-Remember lowering the **ISF** or **I:C** means a stronger ratio and more insulin being administered. This fact can be easily overlooked by new users to **AAPS**.
+Rețineți că micșorarea valorii **ISF** sau **I:C** înseamnă un raport mai puternic și mai multă insulină administrată. Utilizatorii noi ai **AAPS** pot trece cu ușurință cu vederea acest fapt.
 
-Once selected, **AAPS** readjusts the default basal rate, and **AAPS** (open or closed) will continue to work on top of the selected percentage **Profile**.
+Odată selectat, **AAPS** reajustează rata bazală implicită, iar **AAPS** (în buclă deschisă sau închisă) va continua să funcționeze peste **Profilul** cu procentajul selectat.
 
-The effect of a **Profile** Percentage is summarized in the table below:
+Efectul unui procentaj al **Profilului** este rezumat în tabelul de mai jos:
 
 | Schimbare de profil  
 Procentaj |    Efect     |     I:C  
 g/U     | Exemplu  
 15 g |          ISF  
-mmol/L/U  
-mg/dL/U          | U to lower  
-2mmol/L  
-40mg/dL |
-|:-------------------------------:|:------------:|:-----------------:|:--------------:|:------------------------------------------:|:------------------------------:|
+mmol/l/U  
+mg/dL/U          | U pentru scădere  
+2 mmol/l  
+40 mg/dL |
+|:-------------------------------:|:------------:|:-----------------:|:--------------:|:------------------------------------------:|:--------------------------------------:|
 |               90%               |   Mai slab   | 5/0,9  
 =**5,55** |     2,7 U      | 2,2/0,9  
 =**2,4**  
   
 40/0,9  
-=**44,4** |             0,8 U              |
+=**44,4** |                 0,8 U                  |
 |            **100%**             | **Standard** |       **5**       |    **3 U**     |                **2,2  
-40**                |           **0,9** U            |
+40**                |               **0,9** U                |
 |              130%               | Mai puternic | 5/1,3  
 =**3,85** |     3,9 U      | 2,2/1,3  
 =**1,7**  
   
 40/1,3  
-=**30,8** |             1,2 U              |
+=**30,8** |                 1,2 U                  |
 
 (ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile)=
 
-## Time shift of the Circadian Percentage Profile
+## Decalajul orar al profilului circadian procentual
 
-A ‘time shift’ within a user’s **Profile** feature will move the user’s **Profile’s** settings around the day-to-day clock (‘circadian’) to the desired number of hours entered. This can be helpful for:
+Funcția de „decalaj orar” din **Profilul** unui utilizator mută setările **Profilului** pe ceasul zilnic („circadian”) cu numărul dorit de ore introdus. Poate fi util pentru:
 
 - **lucrători în schimburi de noapte sau cu program variabil**: gestionează schimburile de noapte prin modificarea numărului de ore (cu cât mai târziu sau mai devreme) față de ora de culcare sau de trezire setată în **Profil**; 
-- **users changing time zones during travelling**; or
-- **users who are type 1 children**: and have a set bedtime routine and insulin resistance catered for within their **Profile**. If for whatever reason, there is a predicted later bedtime for the child, the caregiver can apply a ‘time shift’ to the child’s **Profile** to allow **AAPS** to react to insulin resistance at a desired time period as set by the user.
+- **utilizatorii care își schimbă fusul orar în timpul călătoriilor**; sau
+- **utilizatorii care sunt copii cu diabet de tip 1**, care au o rutină fixă de culcare și o rezistență la insulină luate în calcul în **Profilul** lor. Dacă, dintr-un motiv oarecare, se prevede o oră de culcare mai târzie pentru copil, persoana care îl îngrijește poate aplica un „decalaj orar” **Profilului** copilului, pentru ca **AAPS** să reacționeze la rezistența la insulină în intervalul de timp dorit, setat de utilizator.
 
-It is always a question of which hour’s **Profile’s** settings should replace the settings of the current time. Această oră trebuie decalată cu x ore. So please be mindful of the directions as described in the following example:
+Întrebarea este întotdeauna ce setări ale **Profilului** din ce oră trebuie să le înlocuiască pe cele ale orei curente. Această oră trebuie decalată cu x ore. De aceea, fiți atenți la sensuri, așa cum sunt descrise în exemplul următor:
 
 - Ora curentă: 12:00
 - **Pozitiv** decalare timp 
@@ -175,8 +175,8 @@ Acest mecanism de a face instantanee ale **profilului** permite un calcul mult m
 
 (ProfileSwitch-keep-for-later)=
 
-## Keep a profile switch for later use
+## Păstrați o schimbare de profil pentru utilizare ulterioară
 
-Once you have performed a profile switch with percentage and/or timeshift, you can make a copy of this temporary profile into a new profile.
+După ce ați făcut o schimbare de profil cu procentaj și/sau decalaj orar, puteți face o copie a acestui profil temporar într-un profil nou.
 
-To do this, open the menu (☰) → **Treatments** and go to the **Profile switch** tab, see [Clone a Profile switch to a new Profile](#your-aaps-profile-clone-profile-switch).
+Pentru aceasta, deschideți meniul (☰) → **Tratamente** și mergeți la fila **Schimbare de profil**; vezi [Clonarea unei schimbări de profil într-un profil nou](#your-aaps-profile-clone-profile-switch).

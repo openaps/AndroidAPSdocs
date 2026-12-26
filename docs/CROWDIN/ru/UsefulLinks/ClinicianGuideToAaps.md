@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Для врачей: введение и руководство по AAPS
 
 ```{note}
 Эта страница – общее введение для врачей. Последний раз она проверялась в июне 2026 года. AAPS постоянно развивается, поэтому самые точные и актуальные сведения всегда смотрите в [основной документации AAPS](../index.md).
@@ -16,13 +16,13 @@
 
 * Найти [совместимую помпу](../Getting-Started/CompatiblePumps.md), [совместимое устройство Android](../Getting-Started/Phones.md) и [совместимый источник CGM](../Getting-Started/CompatiblesCgms.md).
 * [Скачать исходный код AAPS и собрать приложение](../SettingUpAaps/BuildingAaps.md).
-* [Configure the software to talk to their diabetes devices and specify settings and safety preferences](../SettingUpAaps/SetupWizard.md).
+* [Сконфигурируйте программу для работы с устройствами для диабета, задайте настройки и параметры безопасности](../SettingUpAaps/SetupWizard.md).
 
 ## Как работает замкнутый цикл
 
 Без системы замкнутого цикла человек с диабетом собирает данные своей помпы и мониторинга ГК, решает, что делать, и принимает меры.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+При автоматизированной подаче инсулина система делает то же самое: она собирает данные с помпы, с CGM и то, что вводит пользователь, использует эту информацию для расчетов и решает, насколько больше или меньше инсулина нужно (выше или ниже основной базальной скорости), и с помощью временных базальных скоростей вносит нужные корректировки, чтобы удержать ГК в целевом диапазоне или со временем вернуть ее в него.
 
 Если устройство с AAPS сломается или окажется вне зоны связи с помпой, то после окончания последнего временного базала помпа снова работает как обычная помпа с заранее запрограммированной базальной скоростью.
 
@@ -37,7 +37,7 @@ With automated insulin delivery, the system does the same thing: it gathers data
 
 Когда устройство собрало эти данные, алгоритм принимает решения на основе внесенных в программу параметров (ISF, CR, DIA, целевых значений ГК и т. д.). При необходимости он выдает команды помпе для изменения скорости доставки инсулина.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+Она также собирает всю информацию о болюсах, съеденных углеводах и изменениях временных целей с помпы и из того, что вводит пользователь (в AAPS или на сопряженном телефоне фолловера), чтобы использовать ее при расчете скорости подачи инсулина.
 
 ## Откуда он знает, что делать?
 

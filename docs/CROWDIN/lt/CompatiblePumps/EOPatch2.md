@@ -140,7 +140,7 @@ Saugos sumetimais nesukite adatos įvedimo svirtelės, kol saugos patikra nebaig
 Ekrano kopijos nuo **Pasiruoškite priklijuoti pompą** iki **Saugos patikra** yra iš ankstesnės **AAPS** versijos ir **AAPS** 4 versijoje gali atrodyti kitaip.
 ```
 
-### Inserting the needle
+### Adatos įvedimas
 
 Tvirtai laikykite pompą. Pasukite adatos įvedimo svirtelę į viršų daugiau nei 100°, kad įvestumėte adatą. Kai adata įvesta teisingai, pompa vieną kartą pypteli. Tada sukite svirtelę iki galo, kad ją nuimtumėte. Paspauskite **Toliau**.
 
@@ -218,7 +218,7 @@ Kai sustabdymo laikas baigiasi, **AAPS** rodo įspėjimą **Insulino tiekimo sus
 
 ## Aliarmai ir įspėjimai
 
-### Alarms
+### Aliarmai
 
 Aliarmai skirti skubioms, svarbiausioms situacijoms, ir į juos reikia reaguoti nedelsiant. **AAPS** skleidžia aliarmą, kuris skamba tol, kol jį patvirtinsite, ir rodo pranešimą **pagrindiniame ekrane**. Aliarmas reiškia, kad yra problema su naudojama pompa. Daugeliu atvejų pompą reikia pašalinti ir pakeisti nauja.
 
@@ -233,14 +233,14 @@ Aliarmų ekrano kopijos yra iš ankstesnės **AAPS** versijos ir **AAPS** 4 vers
 
 Toliau paaiškinti įvairūs aliarmai.
 
-| Alarm                             | Paaiškinimas                                                                                                                                            |
+| Aliarmas                          | Paaiškinimas                                                                                                                                            |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Empty reservoir                   | Pompoje baigėsi insulinas.                                                                                                                              |
+| Rezervuaras tuščias               | Pompoje baigėsi insulinas.                                                                                                                              |
 | Pompos naudojimo laikas pasibaigė | Pompos naudojimo laikas baigėsi, ir ji nebegali leisti insulino.                                                                                        |
-| Occlusion                         | Atrodo, kad pompos insulino kelias užsikimšęs.                                                                                                          |
+| Užsikimšimas                      | Atrodo, kad pompos insulino kelias užsikimšęs.                                                                                                          |
 | Įjungimo savikontrolės klaida     | Pompa, įsijungusi, savikontrolės metu aptiko netikėtą klaidą.                                                                                           |
 | Netinkama temperatūra             | Aktyvuojant ar naudojant pompą, jos temperatūra yra už įprasto veikimo ribų. Perkelkite pompą į vietą, kurioje tinkama temperatūra (nuo 4,4 iki 37 °C). |
-| Needle insertion Error            | Aktyvavimo metu adata buvo įvesta netinkamai. Patikrinkite, ar pompos adatos įvedimo kraštas ir adatos įvedimo svirtelė yra vienoje tiesioje linijoje.  |
+| Adatos įvedimo klaida             | Aktyvavimo metu adata buvo įvesta netinkamai. Patikrinkite, ar pompos adatos įvedimo kraštas ir adatos įvedimo svirtelė yra vienoje tiesioje linijoje.  |
 | Pompos baterijos klaida           | Pompos vidinė baterija tuoj išsikraus, ir pompa išsijungs.                                                                                              |
 | Pompos aktyvavimo klaida          | Pompa nebuvo visiškai aktyvuota per 60 minučių nuo įsijungimo.                                                                                          |
 | Pompos klaida                     | Aktyvuojant ar naudojant pompą, ji aptiko netikėtą klaidą.                                                                                              |

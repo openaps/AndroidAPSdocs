@@ -19,15 +19,15 @@ Esta es la primera pantalla que verás al abrir **AAPS**, y contiene la mayor pa
 * La **barra de búsqueda** encuentra ajustes, diálogos y documentación: solo empieza a escribir (consulta [Búsqueda global](../DailyLifeWithAaps/GlobalSearch.md)).
 * El icono de **Ajustes** (engranaje) de la derecha abre todos los [ajustes](../SettingUpAaps/Preferences.md).
 
-On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+En un teléfono en vertical, la barra superior se muestra cuando **AAPS** se inicia y después se oculta para dejar más espacio a tu glucosa y a los gráficos:
 
-* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
-* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
-* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+* **Desliza hacia abajo** en la parte superior de la pantalla para mostrarla de nuevo y **hacia arriba** para ocultarla. Se queda visible mientras hay una búsqueda abierta.
+* Mientras está oculta, un pequeño botón de **menú** (☰) se queda a la izquierda de la línea de la versión, encima del círculo de glucosa. Púlsalo para abrir el menú: la barra superior vuelve detrás del menú, así que la búsqueda y los ajustes están ahí cuando lo cierras.
+* El menú solo se abre con el botón de menú. Deslizar desde el borde izquierdo de la pantalla no lo abre, así que puedes arrastrar el gráfico hacia atrás en el tiempo sin abrir el menú por error.
 
-On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+En un teléfono en vertical, tu glucosa, los chips que tiene al lado, la tarjeta de estado de [AAPSClient](../RemoteFeatures/AapsClient.md) y las [luces de estado](#aaps-screens-status-lights) se quedan en la parte superior de la pantalla. Solo los gráficos se desplazan por debajo.
 
-In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+En horizontal o en una ventana pequeña (pantalla dividida), las barras se ocultan solas al cabo de un rato. Desliza hacia abajo en la parte superior para mostrarlas, o pulsa el pequeño botón de menú arriba a la izquierda de la columna de glucosa.
 
 (aaps-screens-profile--target)=
 
@@ -37,9 +37,9 @@ In landscape or in a small window (split screen), the bars hide by themselves af
 
 La última lectura de glucosa de tu MCG se muestra en el círculo grande de la izquierda, junto con la diferencia con la lectura anterior (delta) y la antigüedad de la lectura.
 
-When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+Cuando llega una lectura nueva, un anillo gris fino dentro del anillo de glucosa crece en el sentido de las agujas del reloj desde arriba mientras **AAPS** calcula. Cuando está completo, la IOB, los COB y las predicciones están al día con esta lectura.
 
-The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
+Los chips junto al círculo de glucosa no tienen fondo de color: el estado se ve por el icono y el texto. Un chip con hora de fin (un modo de funcionamiento temporal, un cambio de perfil, un objetivo temporal, una basal temporal) tiene una pista tenue, y un tono más oscuro crece sobre ella a medida que pasa el tiempo, como una barra de progreso. Solo un problema se muestra sobre un fondo de color: sin perfil, lazo suspendido o bomba desconectada.
 
 El color del valor de glucosa indica su estado respecto al [rango](#Preferences-range-for-visualization) definido.
 
@@ -64,7 +64,7 @@ Junto al círculo de glucosa, un icono muestra el modo de funcionamiento del laz
 5. Icono rojo de pausa = lazo suspendido (en pausa temporal, pero se administra la insulina basal). El tiempo restante se muestra junto al icono
 6. Círculo gris con enchufe = bomba desconectada (temporalmente no se administra nada de insulina). El tiempo restante se muestra junto al icono
 
-When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
+Cuando los [SMB](#Open-APS-features-super-micro-bolus-smb) están activados, se dibuja un pequeño triángulo azul en la esquina del icono del modo de funcionamiento.
 
 Pulsa el icono para abrir el diálogo del lazo. El contenido del diálogo depende del estado actual:
 
@@ -148,7 +148,7 @@ Después de cada selección hay que confirmar.
 Tienes que averiguar por qué recibes datos de glucosa duplicados:
 
 * ¿Está activado Dexcom bridge en tu sitio de Nightscout? Desactiva el bridge en el panel de administración de tu instancia de Nightscout: edita la variable «enable» y quita la parte «bridge». (Para Heroku, [aquí encontrarás los detalles](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* ¿Varias fuentes suben tu glucosa a Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* ¿Varias fuentes suben tu glucosa a Nightscout? **AAPS** siempre sube tu glucosa, así que no actives la subida en xDrip ni en otras apps.
 * ¿Tienes algún seguidor que recibe tu glucosa pero también la vuelve a subir a tu sitio de Nightscout?
 
 Para quitar el aviso de inmediato y que tu lazo vuelva a corregir, borra las entradas duplicadas en la pantalla de la fuente de glucosa: toca el acceso directo de la barra inferior. La lectura duplicada se marca en rojo. Mantén pulsada una lectura para empezar a seleccionar, marca los duplicados y toca el icono de la papelera arriba a la derecha.
@@ -184,7 +184,7 @@ Para **cambiar el porcentaje del perfil** (y su duración), toca el nombre del p
 ![Perfil con un cambio de perfil activo](../images/main/main_profile_switch.png)
 
 1. Vista normal con la activación de un perfil estándar.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
+2. Cambio de perfil con un porcentaje específico del 90 % y una duración restante de 9 minutos: el icono de estrella se pone amarillo mientras hay un cambio de perfil temporal en curso, y un tono más oscuro crece sobre el chip a medida que pasa su tiempo.
 3. Cambio de perfil con un desplazamiento horario de 1 hora y una duración restante de 9 minutos.
 
 #### Objetivo
@@ -196,7 +196,7 @@ El nivel de glucosa objetivo actual se muestra debajo del nombre del perfil.
 Pulsa brevemente el objetivo para abrir la pantalla **[Objetivo temporal](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. Vista normal: el rango objetivo definido en tu perfil.
-2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
+2. Si hay un objetivo temporal, el chip muestra el icono del preajuste usado, en su color, y el tiempo restante en minutos entre paréntesis.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -222,14 +222,14 @@ Si **AAPS** detecta resistencia o sensibilidad, el objetivo cambia respecto al d
     * La IOB puede ser negativa si recientemente ha habido períodos de basal reducida.
     * Pulsa el chip para ver la división entre insulina de bolo y basal (primer diálogo de la imagen; aquí con una IOB negativa después de un período de basal reducida)
 2. **Grano**: [carbohidratos activos (COB)](../DailyLifeWithAaps/CobCalculation.md): carbohidratos que comiste antes y que aún no se han absorbido
-3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
+3. El chip de **basal temporal** muestra la basal que **AAPS** está dando ahora: solo su icono cuando funciona la basal del perfil, o un porcentaje de la basal de tu perfil (por ejemplo, **140%**) mientras hay una tasa basal temporal activa
 4. La **fila de porcentaje** muestra la sensibilidad actual ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Cuando el lazo cambia tu ISF, la fila también muestra el ISF del perfil, una flecha y el ISF que usa ahora el lazo, por ejemplo «80% 2,0 ↗ 2,5». Púlsala para ver el valor de Autosens y el ISF efectivo (segundo diálogo de la imagen). Si el lazo trabaja con un valor distinto del último resultado de Autosens (por ejemplo, porque un objetivo temporal cambia tu sensibilidad), el diálogo también muestra ese valor como **Autosens in algorithm**. Cuando Autosens está desactivado, el lazo mantiene el ISF de tu perfil y no se muestra ningún ISF efectivo.
 
 El diálogo de IOB, que se abre al pulsar el chip de IOB:
 
 ![Diálogo de IOB con IOB de bolo e IOB basal](../images/main/main_chip_iob.png)
 
-Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Pulsa el chip de basal temporal para ver la tasa basal temporal en curso, cuándo empezó y cuánto tiempo lleva funcionando:
 
 ![Diálogo de basal temporal](../images/main/main_chip_temp_basal.png)
 
@@ -292,24 +292,24 @@ El gráfico muestra tu glucosa en sangre (BG) leída por tu monitor de glucosa (
 
 Usa los gestos de desplazar y de pellizcar para hacer zoom en el gráfico y cambiar el período de tiempo visible.
 
-The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
+Los valores de **hipoglucemia** y de **hiperglucemia** de tu [rango de visualización](#Preferences-range-for-visualization) son bandas suaves, roja y amarilla. La cuadrícula se dibuja con puntos tenues.
 
 Esta información también se muestra en este gráfico:
 
-* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
+* Basal: se dibuja en la parte inferior del gráfico, debajo de la banda de hipoglucemia (consulta [Basales](#aaps-screens-basals) más abajo)
 * Bolos manuales: triángulo azul justo encima de la curva de glucosa, que apunta hacia abajo a la lectura de ese momento, con la cantidad de insulina
 * Entradas de carbohidratos: triángulo naranja justo debajo de la curva de glucosa, que apunta hacia arriba a la lectura, con la cantidad de carbohidratos. Una comida introducida con su bolo se ve como una sola marca, dividida por la lectura.
 * Los triángulos tienen tres tamaños (pequeño, mediano, grande), según la cantidad comparada con la mayor del día. Si no hay lectura de glucosa en ese momento (hueco del sensor), el triángulo se dibuja en la parte inferior del gráfico.
-* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
-* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
-* Target as defined in the profile or modified by temporary target: soft grey band
+* [SMB](#Open-APS-features-super-micro-bolus-smb): triángulos pequeños, de un azul más pálido, apoyados en el borde inferior del gráfico y que apuntan hacia arriba
+* Mediciones de glucosa y calibraciones: se dibujan en su propio valor medido, con su valor y una línea de puntos hasta la curva del sensor, para que puedas compararlas
+* Objetivo definido en el perfil o modificado por un objetivo temporal: banda gris suave
 * Cambios de perfil: iconos de estrella en la parte superior del gráfico
 
-A thin strip above the BG graph shows:
+Una franja fina encima del gráfico de glucosa muestra:
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. El historial de estos cambios aparece en [Modo de funcionamiento](#AapsScreens-running-mode)
-* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
-* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
+* Estado del lazo: un color claro cuando el [modo de funcionamiento](#AapsScreens-loop-status) no es lazo cerrado: azul = lazo abierto, morado = LGS, rojo = lazo desactivado, amarillo = lazo suspendido, gris = bomba desconectada, naranja = superbolo. El historial de estos cambios aparece en [Modo de funcionamiento](#AapsScreens-running-mode)
+* Eventos como avisos, ejercicio o notas, como iconos grises. Los iconos que se solaparían se convierten en un solo icono con el número de eventos. Pulsa un icono o un color para ver qué es.
+* Puntos a lo largo de la parte inferior de la franja donde **AAPS** tuvo que estimar la absorción de carbohidratos (COB failover, consulta [Cálculo de carbohidratos (COB)](../DailyLifeWithAaps/CobCalculation.md))
 
 Toca una **medición de glucosa** en el gráfico para ver su valor, y su nota si escribiste una.
 
@@ -411,11 +411,11 @@ Para ver ejemplos de esta lógica de decisión con capturas reales, consulta los
 
 #### Basales
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
+La basal se dibuja en la parte inferior del gráfico de glucosa, en un azul más pálido, para que quede debajo de la banda de hipoglucemia: la basal más alta a la vista llega a un poco más de la mitad del valor de hipoglucemia.
 
-Una línea **azul continua** muestra la administración basal de tu bomba, y refleja la administración real a lo largo del tiempo. The area under it is lightly filled.
+Una línea **azul continua** muestra la administración basal de tu bomba, y refleja la administración real a lo largo del tiempo. El área de debajo tiene un relleno suave.
 
-The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+La línea **azul discontinua** es la tasa basal que habría si no hubiera ajustes temporales de la basal (TBR).
 
 #### Actividad
 
@@ -437,7 +437,7 @@ Para configurar un gráfico adicional, pulsa el icono del **lápiz** en su esqui
 
 Selecciona los chips de los datos que quieres ver en este gráfico; el botón **Eliminar** borra el gráfico.
 
-A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
+Una instalación nueva de **AAPS** empieza sin ningún gráfico debajo del gráfico de glucosa, porque el gráfico de glucosa ya muestra la basal, los bolos, los SMB y los carbohidratos. Si ya usabas **AAPS**, tus gráficos se conservan: la IOB (con Actividad) y los COB se siguen mostrando debajo del gráfico de glucosa después de la actualización.
 
 Para crear otro gráfico, pulsa **Añadir gráfico** debajo del último gráfico y selecciona sus chips de la misma forma:
 
@@ -465,7 +465,7 @@ Muestra la insulina que tienes "a bordo" (la insulina activa que tiene tu cuerpo
 
 Si no hubiera [SMB](#Open-APS-features-super-micro-bolus-smb), ni bolos, ni TBR durante el tiempo de DIA, sería cero.
 
-SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
+Los SMB se muestran en el [gráfico de glucosa](#aaps-screens-main-graph) como pequeños triángulos azules en su borde inferior, en tres tamaños según la cantidad comparada con el SMB más grande del día.
 
 La IOB puede ser negativa, si no queda ningún resto de bolo previo y tenemos una basal temporal a cero o baja durante mucho tiempo.
 

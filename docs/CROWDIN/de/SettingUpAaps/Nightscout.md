@@ -6,7 +6,7 @@
 
 Nightscout ist der Reporting- und Überwachungsserver von **AAPS**: **AAPS** lädt Deine Daten dorthin hoch, und Du oder Deine Betreuenden sehen sie sich auf der Nightscout-Webseite oder in Follower-Apps an. Dort liegen Deine medizinischen Daten, Profile und Behandlungen, deshalb lohnt es sich, über die Absicherung Deiner Nightscout-Webseite nachzudenken.
 
-In **AAPS** 4 läuft die Remote-Steuerung nicht über die Nightscout-Webseite. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Remote-Befehle kommen stattdessen von einem gekoppelten **AAPSClient** – siehe [Master ↔ Client-Steuerung](#client-master-control).
+In **AAPS** 4 läuft die Remote-Steuerung nicht über die Nightscout-Webseite. Behandlungen oder Ziele, die direkt in Nightscout eingegeben werden, werden von **AAPS** **nicht übernommen** (siehe [Was der Master aus Nightscout übernimmt](#client-master-control-hardened-mode)). Remote-Befehle kommen stattdessen von einem gekoppelten **AAPSClient** – siehe [Master ↔ Client-Steuerung](#client-master-control).
 
 Sei äußerst vorsichtig, wenn Du Nightscout als Glukosequelle für AAPS verwendest.
 
@@ -20,12 +20,12 @@ Das Nightscout `API_SECRET` ist das Hauptpasswort für Deinen Nightscout-Server,
 
 ### AAPS-Einstellungen
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Ab **AAPS** 4.0.2 gibt es keine Einstellungen mehr dafür, was **AAPS** an Nightscout sendet oder von dort übernimmt:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** lädt alle seine Daten zu Nightscout hoch, auch den BZ. Wenn Nightscout Deine BZ-Quelle ist, wird der BZ nicht noch einmal hochgeladen.
+* **AAPS** übernimmt aus Nightscout nur den BZ (wenn Nightscout Deine BZ-Quelle ist), die Liste der Lebensmittel und die Daten einer **vollständigen Synchronisierung** (nur das, was ein **AAPS**-Master geschrieben hat). Profiländerungen, Behandlungen und temporäre Ziele, die in Nightscout eingegeben werden, werden nicht verwendet.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Die Einzelheiten findest Du unter [Was der Master aus Nightscout übernimmt](#client-master-control-hardened-mode).
 
 ### Weitere Sicherheitseinstellungen
 
@@ -35,7 +35,7 @@ Halte Dein Smartphone, wie in den [Sicherheitshinweisen](#preparing-safety-first
 
 ## Manuelles Nightscout-Setup
 
-Es wird vorausgesetzt, dass Du schon eine Nightscout-Seite hast; falls nicht, findest Du auf der Seite [Nightscout](http://nightscout.github.io/nightscout/new_user/) eine vollständige Anleitung zur Einrichtung. Die folgenden Anweisungen sind dann Einstellungen, die Du zusätzlich in Deiner Nightscout-Seite vornehmen musst. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Es wird vorausgesetzt, dass Du schon eine Nightscout-Seite hast; falls nicht, findest Du auf der Seite [Nightscout](http://nightscout.github.io/nightscout/new_user/) eine vollständige Anleitung zur Einrichtung. Die folgenden Anweisungen sind dann Einstellungen, die Du zusätzlich in Deiner Nightscout-Seite vornehmen musst. Deine Nightscout-Seite muss mindestens Version 15.0.9 haben (für **AAPS** 4.0.2 und neuer). Prüfe deshalb, ob Du die [neueste Version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) verwendest, sonst erhältst Du in der AAPS-App eine Fehlermeldung.
 
 * [Deine Variablen bearbeiten](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

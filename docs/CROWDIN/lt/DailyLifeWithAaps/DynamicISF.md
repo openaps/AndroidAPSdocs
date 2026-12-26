@@ -8,9 +8,9 @@ Iki šiol, naudojant **AMA** ir **SMB**, **JIF** buvo nustatomas **profilyje** i
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+**Automatizacijas** visada naudokite atsargiai. Ypač tai svarbu naudojant **dinaminį JIF**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Naudodami **dinaminį JIF**, išjunkite visas **automatizacijos** taisykles, kurios laikinai keičia **profilį**, nes dėl jų **dinaminis JIF** taptų per daug agresyvus skiriant korekcinius bolusus ir sukeltų hipoglikemiją. Būtent tam ir skirtas **dinaminis JIF**, todėl nereikia automatizacija nurodyti **AAPS** suleisti daugiau insulino, kai **KG** aukšta.
 
 ```
 
@@ -121,19 +121,19 @@ Tai reiškia, kad naudodami **DynISF**, galite **profilio procentu** laikinai ra
 
 ### DynamicISF jautrumo koregavimas
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+Naudojant DynamicISF, **JIF** visada skaičiuojamas dinamiškai pagal **BPD** ir dabartinę KG, nesvarbu, ar šis nustatymas įjungtas, ar išjungtas.
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+Šis nustatymas (*"Atsižvelgti į DynamicISF skaičiuojant jautrumą insulinui"*) pakeičia Autosens tik valandinei bazei ir tikslui. Jis naudoja paskutinių 24 val. **BPD** ir 7 dienų vidutinės **BPD** santykį valandinei bazei padidinti arba sumažinti, taip pat, kaip tai daro Autosens. Jei įjungtos parinktys koreguoti tikslą pagal jautrumą, šis santykis koreguoja ir tikslą.
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+Santykis netaikomas **JIF**, nes DynamicISF formulėje **BPD** jau naudojama. Pritaikius jį dar kartą, tas pats jautrumo pokytis būtų įskaičiuotas du kartus.
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+Kai šis nustatymas išjungtas, nei valandinė bazė, nei tikslas pagal jautrumą nekoreguojami. Kol DynamicISF aktyvus, Autosens lieka išjungtas.
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+Jei per paskutines 24 valandas nebuvo suleista insulino (pavyzdžiui, pompa buvo išjungta arba visą dieną veikė nulinė laikina bazė), 24 val. **BPD** yra 0. Tokiu atveju niekas nekoreguojama, o ciklas veikia toliau.
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+Diena, kai suvalgoma daugiau angliavandenių nei įprastai, padidina 24 val. **BPD**. Tada santykis tai supranta kaip rezistenciją ir padidina valandinę bazę, net jei jūsų jautrumas iš tikrųjų nepasikeitė.
 ```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=

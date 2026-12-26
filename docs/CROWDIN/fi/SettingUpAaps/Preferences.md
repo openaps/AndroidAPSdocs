@@ -375,15 +375,15 @@ Kun käytät NSClientV3:a, kaikkien tietoja lähettävien sovellusten on käytet
 
 - Aseta *Nightscout URL* (esim. <https://yoursitename.yourplatform.dom>).
 - **Varmista, että URL-osoitteen lopussa EI ole /api/v1/.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). **AAPSClient**-sovelluksessa voit sen sijaan skannata pääpuhelimen QR-koodin, jolloin clientille määritetään oma käyttötunniste. PIN-koodilla pariksi yhdistetty client saa pariksi yhdistämisen jälkeen pääpuhelimelta oman käyttötunnisteensa. Katso [Clientin oma Nightscout-käyttötunniste](#client-master-control-own-token).
+- Luo Nightscoutissa *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (V3 API:n käyttö vaatii [Nightscout 15](https://nightscout.github.io/update/update/) -version, ja **AAPS** 4.0.2 vaatii Nightscoutin 15.0.9 tai uudemman) ja syötä se kenttään **Nightscoutin käyttötunniste** (ei API Secretiä!). **AAPSClient**-sovelluksessa voit sen sijaan skannata pääpuhelimen QR-koodin, jolloin clientille määritetään oma käyttötunniste. PIN-koodilla pariksi yhdistetty client saa pariksi yhdistämisen jälkeen pääpuhelimelta oman käyttötunnisteensa. Katso [Clientin oma Nightscout-käyttötunniste](#client-master-control-own-token).
 - Tarkista kirjoitusvirheet tästä, jos jumitut tehtävässä 1.
 
 (Preferences-nsclient-synchronization)=
 ### Synkronointi
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+**AAPS** 4.0.2:sta alkaen synkronointiasetuksia ei ole. **AAPS** lähettää kaikki tietonsa Nightscoutiin ja ottaa sieltä vain verensokerin (kun verensokerilähteesi on Nightscout), ruokaluettelon ja **täyden synkronoinnin** tiedot. Katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Websocket pitää yhteyden Nightscoutiin auki, joten tiedot ja komennot saapuvat heti. **AAPSClient** käyttää sellaista aina. Pääpuhelin käyttää sellaista vain, kun **Salli client-ohjaus** on päällä tai sen verensokerilähde on Nightscout; muuten se tarkistaa Nightscoutin 5 minuutin välein.
 
 ### Hälytysasetukset
 
@@ -392,14 +392,14 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - Kohdassa Hälytysasetukset voit valita, mitä Nightscout-hälytyksiä sovellus käyttää. **AAPS** hälyttää, kun Nightscout-hälytys käynnistyy.
 - Jotta hälytykset soivat, sinun on asetettava Urgent High-, High-, Low- ja Urgent Low -hälytysarvot [Nightscout-muuttujiin](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Ne toimivat vain, kun sinulla on yhteys Nightscoutiin, ja ne on tarkoitettu vanhemmille ja omaisille.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- Pääpuhelimessa ne toimivat vain, kun **Salli client-ohjaus** on päällä tai verensokerilähde on Nightscout, koska vain silloin puhelin pitää websocketin auki.
 - Jos **CGM**-lähde on puhelimessasi (esim. xDrip tai BYODA), käytä sen hälytyksiä Nightscout-hälytysten sijaan.
 - NS-tiedotteet välittää Nightscoutin [tiedotteet (announcements)](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS**:n ilmoituksiin.
 - Voit muuttaa vanhojen tietojen (stale data) ja kiireellisten vanhojen tietojen (urgent stale data) hälytysten kynnysarvoja: hälytys tulee, kun Nightscoutista ei ole saatu tietoja tietyn ajan kuluessa.
 
 ### Etäohjaus
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**Salli client-ohjaus** antaa pariksi yhdistettyjen **AAPSClient**-puhelinten lähettää komentoja tähän puhelimeen. Se on oletuksena pois, myös yksinkertaisessa tilassa. Sama kytkin on kohdan **Hallinta → Valtuutetut clientit** yläosassa, jossa pariksi yhdistettyjä clienteja hallitaan. Kun se on päällä, puhelin pitää websocketin Nightscoutiin auki, mikä kuluttaa hieman enemmän akkua. Kytkintä ei näytetä **AAPSClientissa**. Katso erillinen sivu [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
 
 ### Yhteysasetukset
 

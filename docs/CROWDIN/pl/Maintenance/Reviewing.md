@@ -173,7 +173,7 @@ Przyciskiem **Sklonuj** w wierszu **2** możesz utworzyć kopię **Zmiany profil
 
 ![Portal opieki](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Ta karta pokazuje wszystkie notatki i wpisy portalu opieki zapisane w **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Tryb pracy

@@ -201,7 +201,7 @@ Tada savo rašomame tekste nurodykite šią žymę tokia nuoroda.
 
 Be to, išsamiai informacijai galite pridėti suskleidžiamas pastabas, kad detalėmis nesidomintys naudotojai neatsisakytų skaityti teksto. Naudokite juos saikingai, nes dokumentacija turi būti kuo lengviau skaitoma.
 
-#### Notes
+#### Pastabos
 
     ```{admonition} Pastabos antraštė
     :class: note

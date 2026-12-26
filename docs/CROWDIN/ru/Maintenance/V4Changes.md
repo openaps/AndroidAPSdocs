@@ -25,9 +25,9 @@
 
 - Откройте **[Конфигурация](../SettingUpAaps/ConfigBuilder.md) → Связь → NSClientV3**.
 - Введите **URL Nightscout** и **токен доступа** (NSClientV3 использует токен доступа, *а не* старый API secret — см. [создание токена](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Ваш сайт Nightscout должен поддерживать **API v3** (Nightscout 15 или новее). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
-- Websockets **обязательны** для удаленного управления из **AAPSClient**, на обоих телефонах. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Ваш сайт Nightscout должен поддерживать **API v3** (Nightscout 15 или новее). Начиная с **AAPS** 4.0.2 нужен Nightscout **15.0.9** или новее, см. [Продукты синхронизируются через Nightscout](#v4changes-food-sync).
+- Websockets **обязательны** для удаленного управления из **AAPSClient**, на обоих телефонах. Начиная с **AAPS** 4.0.2 настройки для них нет, см. [Основной телефон только загружает данные в Nightscout](#v4changes-nightscout-upload-only).
+- Данные, которые **NSClient (v1)** записал в Nightscout, **Полная синхронизация** не берет, см. [Основной телефон только загружает данные в Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 Это касается только того, как приложение обменивается данными с Nightscout; ваши данные в Nightscout не меняются.
@@ -111,7 +111,7 @@
 
 При обновлении **AAPS** сохраняет инсулин и DIA, которые уже были записаны в ваших переключениях профиля в v3. Если находятся старые записи, где инсулин известен, а DIA нет, для них используется DIA по умолчанию, и один раз показывается сообщение, например *В старых записях не было длительности действия инсулина, поэтому для Lyumjev использовано 9,0 ч. Проверьте настройки инсулина — уже перенесенные записи потом не обновляются.* Увидев это сообщение, проверьте настройки инсулина.
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+Когда вы [импортируете настройки](#ExportImportSettings-import-from-aaps-3), экспортированные из **AAPS** 3.x, инсулин из этой резервной копии не импортируется. После импорта проверьте инсулин с отметкой **АКТИВНЫЙ** в **Управление → Настройки инсулина**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,59 +128,59 @@ When you [import settings](#ExportImportSettings-import-from-aaps-3) exported fr
 В **AAPS** v4 клиент и основной телефон один раз **сопрягаются**, и каждая команда подписывается. Основной телефон проверяет и подтверждает каждую команду, и теперь клиент тоже может подать болюс.
 
 - У каждого клиента есть **[роль](#client-master-control-roles)**, которая ограничивает, что ему разрешено делать.
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Терапия и изменения, введенные прямо в Nightscout (на сайте, в других приложениях), больше не применяются, см. [Основной телефон только загружает данные в Nightscout](#v4changes-nightscout-upload-only).
 - Каждый клиент получает **[собственный токен Nightscout](#client-master-control-own-token)** только с теми правами, которые ему нужны.
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). Если на основном телефоне используется токен администратора, основной телефон показывает QR-код, который настраивает клиент и выполняет сопряжение за одно сканирование. Если раньше вы вводили терапию на сайте Nightscout, теперь вводите ее на сопряженном клиенте.
+На основном телефоне включите **Разрешить управление с клиентов** (по умолчанию выключено). Выполните сопряжение каждого **AAPSClient** с основным телефоном: см. [Управление «основной телефон ↔ клиент»](#client-master-control). Если на основном телефоне используется токен администратора, основной телефон показывает QR-код, который настраивает клиент и выполняет сопряжение за одно сканирование. Если раньше вы вводили терапию на сайте Nightscout, теперь вводите ее на сопряженном клиенте.
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## Основной телефон только загружает данные в Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+До **AAPS** 4.0.1 включительно в настройках NSClient можно было выбрать, что **AAPS** загружает в Nightscout и что берет из него. Пока управление с клиентов было включено, основной телефон работал в *защищенном режиме* и не брал изменения из Nightscout.
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+Начиная с **AAPS** 4.0.2 основной телефон работает только так:
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- Основной телефон **загружает** все свои данные в Nightscout, включая ГК. Настройки «**Загружать данные в NS**», «**Загружать данные ГК в Nightscout**» (в источнике ГК), все настройки «**Получать ... из NS**» и «**Использовать websockets**» удалены.
+- Он берет из Nightscout только ГК (когда его источник ГК — **ГК с клиента Nightscout**), список еды и данные **Полной синхронизации**. Терапия, временные цели, изменения профиля, изменения режима работы и удаления, сделанные на сайте Nightscout или в других приложениях, не применяются.
+- **Разрешить управление с клиентов** по умолчанию **выключено**, в том числе в Простом режиме. Переключатель находится в **Управление → Авторизованные клиенты** и в настройках NSClient в разделе **Удаленное управление**. На основном телефоне, у которого уже есть сопряженные клиенты, он остается включенным.
+- Основной телефон держит websocket открытым, только пока включено **Разрешить управление с клиентов** или его источником ГК является Nightscout. В остальных случаях он проверяет Nightscout каждые 5 минут, а сигналы тревоги и оповещения Nightscout не показываются.
+- **Полная синхронизация** берет только те данные, которые записал в Nightscout основной телефон с **AAPS**. Данные других приложений и данные, записанные через старый Nightscout API v1 (например, **NSClient (v1)** или редактором профилей Nightscout), не берутся. Чтобы один раз взять все, положите пустой файл с именем `full_sync_all` в `AAPS/extra` перед запуском **Полной синхронизации**. См. [Что основной телефон берет из Nightscout](#client-master-control-hardened-mode).
+- **AAPSClient** берет из Nightscout все, как и раньше.
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+После обновления **AAPS** и **AAPSClient** один раз показывают уведомление, которое объясняет изменение. При новой установке оно не показывается.
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+Если раньше вы вводили терапию, временные цели или изменения профиля на сайте Nightscout или в других приложениях, используйте вместо этого сопряженный **AAPSClient**: включите **Разрешить управление с клиентов** на основном телефоне и выполните сопряжение клиента, см. [Управление «основной телефон ↔ клиент»](#client-master-control).
 ```
 
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Продукты синхронизируются через Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+До версии **AAPS** 4.0.1 включительно список продуктов приходил из Nightscout только при **полной синхронизации**, а изменения продуктов, сделанные в **AAPS**, не попадали в Nightscout.
 
-From **AAPS** 4.0.2:
+Начиная с **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Продукт, добавленный или измененный в Nightscout, попадает в **AAPS** без **полной синхронизации**.
+- Основной телефон загружает свои изменения продуктов в Nightscout. Это единственный телефон, который записывает продукты в Nightscout.
+- Сопряженный **AAPSClient** с ролью **Опекун** или выше изменяет продукты через основной телефон, как и другие записи. Если клиент не сопряжен, не может связаться с основным телефоном или имеет более низкую роль, его список продуктов доступен только для чтения.
+- Продукт, удаленный в Nightscout (а не в **AAPS**), может остаться на основном телефоне. Удаляйте продукты в **AAPS**.
+- Для **AAPS** нужен Nightscout **15.0.9** или новее. При более старой версии Nightscout изменение из **AAPS** может не сохраниться для продукта, созданного в редакторе продуктов Nightscout, а редактор продуктов по-прежнему показывает продукты, которые удалил **AAPS**. Тогда **AAPS** показывает уведомление *«Nightscout … не поддерживается»*. Синхронизация продолжается.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Обновите свой сайт Nightscout до версии 15.0.9 или новее, прежде чем обновлять **AAPS**, см. [обновление вашего сайта](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

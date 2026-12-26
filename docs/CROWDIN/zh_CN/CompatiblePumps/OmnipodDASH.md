@@ -84,7 +84,7 @@
 
 在 **AAPS** 中选择 Omnipod DASH 驱动程序有**两种**方式：
 
-### Option 1: New installations
+### 方式一：全新安装
 
 第一次安装 **AAPS** 时，**设置向导**会引导您了解 **AAPS** 的主要功能和安装要求。到达**胰岛素泵**步骤时，选择 **Omnipod Dash**。
 
@@ -106,7 +106,7 @@
 
    ![在“配置 > 胰岛素泵”中启用的 Omnipod Dash 插件](../images/v4/Pumps/dash_enabled.png)
 
-### Verification of Omnipod Driver Selection
+### Omnipod驱动选择验证
 
 要检查是否已选择 **Omnipod Dash**，请打开**管理**（主界面底部导航栏），然后点击**胰岛素泵**。 DASH 泵界面会打开，如下一节所示。
 
@@ -128,7 +128,7 @@ DASH 泵界面是管理 Pod 的地方：激活和停用 Pod、刷新 Pod 状态�
 
 ***注意：**如果泵界面上的某个字段显示（不确定），请按**刷新**来更新 Pod 状态。*
 
-### Fields
+### 字段
 
 - **蓝牙地址：**Pod 的蓝牙地址。
 
@@ -178,7 +178,7 @@ DASH 泵界面是管理 Pod 的地方：激活和停用 Pod、刷新 Pod 状态�
 
 - **PDM 通知：**只在 Pod 故障后显示。它以 Omnipod PDM 的方式显示故障：一个标题（例如*检测到堵塞*、*储药器空了*或 *Pod 已过期*）、发生了什么（例如*胰岛素输注已停止。请立即更换 Pod。*），以及一个 *参考:* 代码。
 
-### Buttons
+### 按钮
 
 泵界面底部的按钮会随 Pod 的状态而变化。只显示当时有意义的按钮。
 
@@ -205,7 +205,7 @@ DASH 泵界面是管理 Pod 的地方：激活和停用 Pod、刷新 Pod 状态�
 
 (omnipod-dash-activate-pod)=
 
-## Activate Pod
+## 激活Pod
 
 1. 打开 DASH 泵界面（**管理** > **胰岛素泵**），然后按**激活Pod**。激活向导会打开。
 
@@ -287,7 +287,7 @@ DASH 泵界面是管理 Pod 的地方：激活和停用 Pod、刷新 Pod 状态�
 
 (omnipod-dash-deactivate-pod)=
 
-## Deactivate Pod
+## 停用Pod
 
 正常情况下，一个 Pod 可使用三天（72 小时），在 Pod 过期警告之后还有 8 小时的宽限期：总共 80 小时。
 
@@ -380,7 +380,7 @@ Pod 的最长使用时间是 80 小时（3 天 8 小时）。不过，Pod 制造
 
 (omnipod-dash-view-pod-history)=
 
-## View Pod History
+## 查看 Pod 历史
 
 本节介绍如何查看当前活动 Pod 的历史，并按操作类型进行筛选。 Pod 历史显示在 Pod 三天（72 - 80 小时）的使用期内发送到当前活动 Pod 的指令及其结果。
 
@@ -439,7 +439,7 @@ Pod 在输注和更改大剂量、基础率、SMB 和 TBR 时发出的确认蜂�
 
 **临时基础率蜂鸣音已启用：**  设置或取消 TBR 时 Pod 发出蜂鸣。默认关闭。
 
-### Alerts
+### 警报
 
 ![Dash_settings_5](../images/DASH_images/Dash_settings/Dash_settings_5.jpg)
 
@@ -464,7 +464,7 @@ Pod 在输注和更改大剂量、基础率、SMB 和 TBR 时发出的确认蜂�
 
 **警报的单位数值：**    触发低药量警报的单位数（5 至 50 单位；默认 20）。
 
-### Notifications
+### 通知
 
 ![Dash_settings_6](../images/DASH_images/Dash_settings/Dash_settings_6.jpg)
 
@@ -482,7 +482,7 @@ Pod 在输注和更改大剂量、基础率、SMB 和 TBR 时发出的确认蜂�
 
 (omnipod-dash-advanced-settings)=
 
-### Advanced Settings
+### 高级设置
 
 ![高级设置部分](../images/v4/Pumps/dash_settings_advanced.png)
 
@@ -498,7 +498,7 @@ Pod 在输注和更改大剂量、基础率、SMB 和 TBR 时发出的确认蜂�
 
 ![展开的 Omnipod DASH 状态面板：贴片泵和胰岛素使用时间，没有泵电池一行](../images/v4/Pumps/dash_status_panel.png)
 
-### Level
+### 余量水平
 
 **胰岛素储药量**
 
@@ -511,7 +511,7 @@ DASH 泵界面按以下方式显示余量：
 
 补充说明：
   * **SMS** - 在短信回复中返回该值，超过 50 单位时返回 50+U。
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - 超过 50 单位时，上传 50 单位并带有标签 *50+ U*：Nightscout 显示 *50+ U*。只读取数字的应用会显示 50。
 
 (omnipod-dash-troubleshooting)=
 
@@ -531,7 +531,7 @@ DASH 泵界面按以下方式显示余量：
 
 (omnipod-dash-delivery-suspended)=
 
-### Delivery suspended
+### 输注暂停
 
   - DASH 泵界面上没有**暂停**按钮。如需暂时停止胰岛素输注，请按主界面上的[闭环图标](#AapsScreens-loop-status)，选择**断开泵连接**以及您需要的时长。 **AAPS** 会在 Pod 上设置零 **TBR**，并保持您的 **IOB** 正确。参见[断开泵连接](#pumps-cannulas-disconnecting)。
   - 在执行**配置文件切换**时，DASH必须在设置新的基础率**配置文件**前暂停胰岛素输注。若两条指令间通讯失败，输注可能保持暂停状态。当发生此情况时：
@@ -547,7 +547,7 @@ DASH 泵界面按以下方式显示余量：
 
 (omnipod-dash-resuming-insulin-delivery)=
 
-#### Resuming Insulin Delivery
+#### 恢复胰岛素输注
 
 胰岛素输注暂停后，您需要让 Pod 恢复胰岛素输注。指令成功处理后，Pod 会按照您当前生效的基础率**配置文件**中当前时间的基础率，重新开始输注胰岛素。 Pod 会重新接受大剂量、**TBR** 和 **SMB** 的指令。
 
@@ -564,7 +564,7 @@ DASH 泵界面按以下方式显示余量：
 ---
 (omnipod-dash-pod-failures)=
 
-### Pod Failures
+### Pod 故障
 
 - Pod 偶尔会因各种问题而失效，包括 Pod 本身的硬件问题。
 - 最好不要向 Insulet 提出支持或更换申请，因为 AAPS 不是经过批准的 Pod 使用方式。
@@ -627,7 +627,7 @@ Pod 失效时，会停止输注胰岛素并持续蜂鸣。 **AAPS** 会在主界
 现在您应该可以激活新的 Pod 了。
 
 ---
-### Reinstalling AAPS
+### 重新安装AAPS
 
 卸载 **AAPS** 时，您会丢失所有设置、目标（Objectives）和当前的 Pod 使用周期。**为了能够恢复它们，请确保您有一个最近导出的设置文件！**
 
@@ -642,7 +642,7 @@ Pod 失效时，会停止输注胰岛素并持续蜂鸣。 **AAPS** 会在主界
 7. 操作完成后：请导出当前设置文件。
 
 ---
-### Updating AAPS to a newer version
+### 升级AAPS至新版本
 
 多数情况下无需卸载旧版本。您可直接安装新版本进行"就地升级"。在 Pod 使用期间也可以这样做。
 
@@ -653,7 +653,7 @@ Pod 失效时，会停止输注胰岛素并持续蜂鸣。 **AAPS** 会在主界
 5. 操作完成后：请导出当前设置文件。
 
 ---
-### Omnipod driver alerts
+### Omnipod驱动警报
 
 Omnipod Dash 驱动程序会在**主界面**上显示各种特有的警报，其中大多数只是提示信息，可以关闭；有些则需要用户进行操作，以解决引发警报的原因。
 

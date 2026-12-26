@@ -22,9 +22,9 @@
 
 Докоснете `Extra Options` (8)
 
-    {admonition} Safety warning
+    {admonition} Предупреждение за безопасност
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
+    Трябва да изключите „Upload treatments“ (качване на лечения) в xDrip, иначе леченията могат да се удвоят в Nightscout и в AAPSClient, което води до грешни COB и IOB там.
 
 Деактивирайте `Upload treatments` (9) и се уверете, че **НЯМА** да използвате `Back-fill data` (11).
 

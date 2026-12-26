@@ -862,7 +862,7 @@
 
 ### Предотвратяване на повреди с грешка 49 на пача
 
-Тази повреда е свързана с неправилно състояние на пача за дадена команда или грешка по време на команда за доставяне на инсулин. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Тази повреда е свързана с неправилно състояние на пача за дадена команда или грешка по време на команда за доставяне на инсулин. Преди препоръчвахме синхронизацията с Nightscout да се настрои на *само качване*, за да се избегнат възможни грешки. От **AAPS** 4.0.2 това е винаги така и няма какво да се настройва (вижте [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Аларми „Помпата е недостъпна“
 

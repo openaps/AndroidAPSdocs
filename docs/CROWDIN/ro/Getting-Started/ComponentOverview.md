@@ -1,6 +1,6 @@
 # Prezentare generală a componentelor
 
-**AAPS** is not just a (self-built) application; it is one of several modules of your closed loop system. Before deciding on components, it is a good idea to look at the component documentation.
+**AAPS** nu este doar o aplicație (construită de dumneavoastră); este unul dintre mai multele module ale sistemului dumneavoastră de buclă închisă. Înainte de a alege componentele, este bine să consultați documentația componentelor.
 
 ![Prezentare generală a componentelor](../images/modules.png)
 
@@ -18,7 +18,7 @@ Nu în ultimul rând, nu trebuie să luați inhibitori ai SGLT-2 (gliflozine), d
 
 ### Algoritm de dozaj individual bun pentru tratamentul diabetului dumneavoastră
 
-Even though this is not something to create or buy, it is probably the most underestimated 'module' — but it is essential. When you let an algorithm help manage your diabetes, it needs to know the right settings so it does not make severe mistakes. Chiar dacă încă vă lipsesc alte module, puteți deja să vă verificați și să vă adaptați **Profilul** în colaborare cu echipa dumneavoastră medicală de diabet.
+Chiar dacă nu este ceva de creat sau de cumpărat, este probabil „modulul” cel mai subestimat — dar este esențial. Când lăsați un algoritm să vă ajute să gestionați diabetul, acesta trebuie să cunoască setările corecte, ca să nu facă greșeli grave. Chiar dacă încă vă lipsesc alte module, puteți deja să vă verificați și să vă adaptați **Profilul** în colaborare cu echipa dumneavoastră medicală de diabet.
 
 **Profilul** include:
 
@@ -47,24 +47,24 @@ Combo, Insight și pompele Medtronic mai vechi sunt pompe solide și pot fi folo
 Avantajele DanaR/RS și Dana-i față de Combo, ca pompă preferată, sunt însă:
 
 - Asocierea inițială este mai simplă cu Dana-i/RS. Dar, de obicei, faceți asta o singură dată, așa că are impact doar dacă vreți să testați o nouă funcție cu pompe diferite.
-- Până acum, Combo funcționează prin analizarea ecranului. În general, funcționează excelent, dar este lent. Pentru buclă, acest lucru nu contează prea mult, deoarece totul funcționează în fundal. Still there is much more time you need to be connected so more time when the BT connection might break, which isn't so easy if you walk away from your phone whilst bolusing & cooking.
-- The Combo vibrates on the end of TBRs, the DanaR vibrates (or beeps) on SMB. At nighttime, you are likely to be using TBRs more than SMB.  Dana-i/RS poate fi configurată astfel încât să nu emită semnale sonore și să nu vibreze.
-- Reading the history on the Dana-i/RS in a few seconds with carbs makes it possible to switch phones easily while offline and continue looping as soon as some CGM values are in.
-- All pumps **AAPS** can talk with are waterproof on delivery. Only the Dana pumps are also "waterproof by warranty" due to the sealed battery compartment and reservoir filling system.
+- Până acum, Combo funcționează prin analizarea ecranului. În general, funcționează excelent, dar este lent. Pentru buclă, acest lucru nu contează prea mult, deoarece totul funcționează în fundal. Totuși, trebuie să fiți conectat mult mai mult timp, deci există mai mult timp în care conexiunea BT se poate întrerupe, ceea ce nu este ușor dacă vă îndepărtați de telefon în timp ce faceți bolusul și gătiți.
+- Combo vibrează la sfârșitul TBR-urilor, iar DanaR vibrează (sau emite semnale sonore) la SMB. Noaptea, probabil veți folosi TBR-uri mai mult decât SMB.  Dana-i/RS poate fi configurată astfel încât să nu emită semnale sonore și să nu vibreze.
+- Citirea istoricului de pe Dana-i/RS în câteva secunde, împreună cu carbohidrații, face posibilă schimbarea ușoară a telefonului în modul offline și continuarea buclei imediat ce sosesc câteva valori CGM.
+- Toate pompele cu care poate comunica **AAPS** sunt rezistente la apă la livrare. Doar pompele Dana sunt, de asemenea, „rezistente la apă prin garanție”, datorită compartimentului sigilat al bateriei și sistemului de umplere a rezervorului.
 
 ### Sursă valoare glicemie
 
 Vedeți pagina dedicată [CGM-uri compatibile](../Getting-Started/CompatiblesCgms.md).
 
-### **AAPS**-.apk file
+### Fișierul **AAPS**-.apk
 
 Componenta principală a sistemului. Pentru a instala aplicația, trebuie mai întâi să construiți singur fișierul apk. Instrucțiunile sunt [aici](../SettingUpAaps/BuildingAaps.md).
 
 ### Server de raportare
 
-A reporting server displays your glucose and treatment data, and creates reports for detailed analysis. There are currently two reporting servers available for use with AAPS: [Nightscout](#SettingUpTheReportingServer-nightscout) and [Tidepool](#SettingUpTheReportingServer-tidepool). They both provide ways to visualize your diabetes data over time, provide statistics about the **time in range** (TIR) and other measures.
+Un server de raportare afișează datele dumneavoastră despre glicemie și tratamente și creează rapoarte pentru analize detaliate. În prezent sunt disponibile două servere de raportare pentru AAPS: [Nightscout](#SettingUpTheReportingServer-nightscout) și [Tidepool](#SettingUpTheReportingServer-tidepool). Ambele oferă modalități de a vizualiza datele dumneavoastră despre diabet în timp și oferă statistici despre **timpul în interval** (TIR) și alte măsurători.
 
-Serverul de raportare este independent de celelalte module. If you don’t want to use a reporting server, you should know that it is not mandatory for running **AAPS** in the long term. But you still need to set one up, as it is required to fulfill [**Objective 1**](#objectives-objective1).
+Serverul de raportare este independent de celelalte module. Dacă nu doriți să folosiți un server de raportare, trebuie să știți că nu este obligatoriu pentru funcționarea pe termen lung a **AAPS**. Dar tot trebuie să configurați unul, deoarece este necesar pentru îndeplinirea [**Obiectivului 1**](#objectives-objective1).
 
 Informații suplimentare despre configurarea serverului de raportare găsiți [aici](../SettingUpAaps/SettingUpTheReportingServer.md).
 
@@ -72,18 +72,18 @@ Informații suplimentare despre configurarea serverului de raportare găsiți [a
 
 ### Ceas inteligent
 
-Puteți alege orice ceas inteligent cu **Wear OS 3** sau mai nou. See [Watches](../Getting-Started/Watches.md) for details.
+Puteți alege orice ceas inteligent cu **Wear OS 3** sau mai nou. Pentru detalii, vedeți [Ceasurile inteligente și AAPS](../Getting-Started/Watches.md).
 
-Utilizatorii creează o [listă de telefoane și ceasuri testate](#Phones-list-of-tested-phones). There are different watchfaces for use with **AAPS**, which you can find [here](../WearOS/WearOsSmartwatch.md).
+Utilizatorii creează o [listă de telefoane și ceasuri testate](#Phones-list-of-tested-phones). Există diferite cadrane care se pot folosi cu **AAPS**, pe care le găsiți [aici](../WearOS/WearOsSmartwatch.md).
 
 ### xDrip
 
-Even if you don't need the xDrip app as your **BG Source**, you can still use it, for example for alarms or a different blood glucose display. You can have as many alarms as you want, specify the time when an alarm should be active, choose whether it can override silent mode, etc. Some xDrip information can be found [here](../CompatibleCgms/xDrip.md). Please be aware that the documentation for this app is not always up to date, as it changes quickly.
+Chiar dacă nu aveți nevoie de aplicația xDrip ca **sursă glicemie**, o puteți folosi în continuare, de exemplu pentru alarme sau pentru o altă afișare a glicemiei. Puteți avea oricâte alarme doriți, puteți specifica ora la care o alarmă trebuie să fie activă, puteți alege dacă poate suprascrie modul silențios etc. Unele informații despre xDrip găsiți [aici](../CompatibleCgms/xDrip.md). Rețineți că documentația acestei aplicații nu este întotdeauna la zi, deoarece aplicația se schimbă rapid.
 
 ## Ce trebuie făcut în timp ce așteptați modulele
 
-It sometimes takes a while to get all the modules for closing the loop. Dar nu vă faceți griji, sunt multe lucruri pe care le puteți face în timp ce așteptați. It is **necessary** to check and (where appropriate) adapt basal rates (BR), insulin-carb ratio (IC), insulin-sensitivity-factors (ISF) etc. And maybe open loop can be a good way to test the system and get familiar with **AAPS**. Using this mode, **AAPS** gives treatment recommendations you can manually execute.
+Uneori durează ceva timp până când obțineți toate modulele pentru închiderea buclei. Dar nu vă faceți griji, sunt multe lucruri pe care le puteți face în timp ce așteptați. Este **necesar** să verificați și (unde este cazul) să adaptați ratele bazale (BR), raportul insulină-carbohidrați (IC), factorii de sensibilitate la insulină (ISF) etc. Și poate că bucla deschisă este o modalitate bună de a testa sistemul și de a vă familiariza cu **AAPS**. În acest mod, **AAPS** oferă recomandări de tratament pe care le puteți executa manual.
 
-You can keep on reading through the docs here, get in touch with other loopers online or offline, [read](../UsefulLinks/BackgroundReading.md) documentations or what other loopers write (even if you have to be careful, not everything is correct or good for you to reproduce).
+Puteți continua să citiți documentația de aici, puteți intra în legătură cu alți utilizatori de buclă online sau offline, puteți [citi](../UsefulLinks/BackgroundReading.md) documentații sau ce scriu alți utilizatori de buclă (chiar dacă trebuie să fiți atenți: nu tot ce se scrie este corect sau bun pentru a fi reprodus de dumneavoastră).
 
-**Done?** If you have your **AAPS** components all together (congrats!) or at least enough to start in open loop mode, you should first read through the [Objective description](../SettingUpAaps/CompletingTheObjectives.md) before each new Objective, and set up your hardware.
+**Gata?** Dacă aveți toate componentele **AAPS** la un loc (felicitări!) sau cel puțin suficiente pentru a începe în modul buclă deschisă, ar trebui să citiți mai întâi [descrierea obiectivelor](../SettingUpAaps/CompletingTheObjectives.md) înainte de fiecare obiectiv nou și să vă configurați hardware-ul.

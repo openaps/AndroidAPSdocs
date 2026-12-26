@@ -58,7 +58,7 @@ Bağlantı hedefli linkler:
 - [ne kadar sürer?](#preparing-how-long-will-it-take)
 - [Tercihler'deki NSClient ayarları](#Preferences-nsclient).
 - [AAPS GENEL BAKIŞ ekranındaki tahmin çizgileri](#aaps-screens-prediction-lines), başlık düzeyi 4
-- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
+- [Ekran görüntüleri](../DailyLifeWithAaps/AapsScreens.md)
 - [Ana grafiğin ekran görüntüsü](#aaps-screens-main-graph), başlık düzeyi 3
 - [OpenAPS özellikleri](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
 - [maks AİNS](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)

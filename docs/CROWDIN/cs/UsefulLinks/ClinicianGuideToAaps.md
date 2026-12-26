@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Pro lékaře: úvod a průvodce AAPS
 
 ```{note}
 Tato stránka je základním úvodem pro lékaře. Naposledy byla zkontrolována v červnu 2026. AAPS se neustále vyvíjí, proto pro nejpřesnější a aktuální informace vždy použijte [hlavní dokumentaci AAPS](../index.md).
@@ -22,7 +22,7 @@ Pro začátek používání AAPS je třeba udělat tyto kroky:
 
 Pacient bez systému uzavřené smyčky získává data ze své pumpy a CGM a podle toho se rozhoduje, co udělá a jaká opatření přijme.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+S automatizovaným podáváním inzulínu dělá systém totéž: sbírá data z pumpy, z CGM a z toho, co zadá uživatel, tyto informace používá k výpočtům a k rozhodnutí, o kolik více nebo méně inzulínu je potřeba (nad nebo pod základní bazální dávku), a pomocí dočasných bazálů provádí potřebné úpravy, aby glykémie udržel v cílovém rozsahu nebo je do něj časem vrátil.
 
 Pokud se zařízení s AAPS porouchá nebo se dostane mimo dosah pumpy, pak po skončení posledního dočasného bazálu pumpa přejde zpět do režimu standardní pumpy a běží předem naprogramované bazální dávky.
 
@@ -37,7 +37,7 @@ Zařízení se systémem Android musí:
 
 Když zařízení získá tato data, spustí se algoritmus a rozhodne se podle nastavení (citlivost na inzulín (ISF), inzulínosacharidový poměr, doba působnosti inzulínu (DIA), cílová glykémie atd.). Podle potřeby pak vysílá příkazy pumpě a upravuje dávkování inzulínu.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+Také sbírá všechny informace o bolusech, snědených sacharidech a dočasných úpravách cíle z pumpy a z toho, co zadá uživatel (v AAPS nebo na spárovaném telefonu sledujícího), a používá je k výpočtu dávek inzulínu.
 
 ## Jak aplikace ví, co má dělat?
 

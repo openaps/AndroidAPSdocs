@@ -1,7 +1,7 @@
 (v4-changes)=
 # Ce s-a schimbat în AAPS v4
 
-This page collects the notable **changes in behavior** between **AAPS** v3 and v4 — things that work differently, have moved, or have been removed — so existing users know what to expect when they update. See also the [Release Notes](ReleaseNotes.md) and the [update manual](UpdateToNewVersion.md).
+Această pagină adună **schimbările de comportament** importante dintre **AAPS** v3 și v4 — lucruri care funcționează diferit, au fost mutate sau au fost eliminate — pentru ca utilizatorii existenți să știe la ce să se aștepte când actualizează. Consultați și [Note de lansare](ReleaseNotes.md) și [manualul de actualizare](UpdateToNewVersion.md).
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,71 +12,71 @@ This page collects the notable **changes in behavior** between **AAPS** v3 and v
 
 ## NSClient v1 a fost eliminat
 
-**AAPS** v3 shipped **two** Nightscout synchronization plugins:
+**AAPS** v3 includea **două** pluginuri de sincronizare cu Nightscout:
 
-- **NSClient** — the legacy client (the old Nightscout REST / socket.io API, also called *“v1”*), and
-- **NSClientV3** — the client for the newer Nightscout **API v3**.
+- **NSClient** — clientul vechi (vechiul API REST / socket.io al Nightscout, numit și *„v1”*) și
+- **NSClientV3** — clientul pentru noul **API v3** al Nightscout.
 
-In **AAPS** v4 the legacy **NSClient (v1)** plugin has been **removed**. Pentru sincronizarea cu Nightscout a rămas doar **NSClientV3**.
+În **AAPS** v4, pluginul vechi **NSClient (v1)** a fost **eliminat**. Pentru sincronizarea cu Nightscout a rămas doar **NSClientV3**.
 
 ```{admonition} What you need to do
 :class: important
-If you (or your **AAPSClient** follower) were still synchronizing with the old **NSClient (v1)** plugin, switch to **NSClientV3** before/after updating:
+Dacă dumneavoastră (sau dispozitivul urmăritor **AAPSClient**) încă sincronizați cu pluginul vechi **NSClient (v1)**, treceți la **NSClientV3** înainte sau după actualizare:
 
-- Open **[Configuration](../SettingUpAaps/ConfigBuilder.md) → Communication → NSClientV3**.
-- Enter your **Nightscout URL** and an **access token** (NSClientV3 uses an access token, *not* the old API secret — see [creating a token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Site-ul dumneavoastră Nightscout trebuie să accepte **API v3** (Nightscout 15 sau mai nou). From **AAPS** 4.0.2 it must be Nightscout **15.0.9** or newer, see [Food is shared through Nightscout](#v4changes-food-sync).
-- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. From **AAPS** 4.0.2 there is no setting for them, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Data that **NSClient (v1)** wrote to Nightscout is not taken by **Full sync**, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
+- Deschideți **[Configurație](../SettingUpAaps/ConfigBuilder.md) → Comunicare → NSClientV3**.
+- Introduceți **Adresa Nightscout** și un **token de acces** (NSClientV3 folosește un token de acces, *nu* vechiul API secret — consultați [crearea unui token](https://nightscout.github.io/nightscout/security/#create-a-token)).
+- Site-ul dumneavoastră Nightscout trebuie să accepte **API v3** (Nightscout 15 sau mai nou). Începând cu **AAPS** 4.0.2, trebuie să fie Nightscout **15.0.9** sau mai nou, vedeți [Alimentele sunt partajate prin Nightscout](#v4changes-food-sync).
+- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. De la **AAPS** 4.0.2 nu mai există o setare pentru ele, vedeți [Telefonul principal doar încarcă în Nightscout](#v4changes-nightscout-upload-only).
+- Datele pe care **NSClient (v1)** le-a scris în Nightscout nu sunt preluate de **Sincronizare completă**, vedeți [Telefonul principal doar încarcă în Nightscout](#v4changes-nightscout-upload-only).
 ```
 
-This affects only how the app talks to Nightscout; your data on Nightscout is unchanged.
+Aceasta afectează doar modul în care aplicația comunică cu Nightscout; datele dumneavoastră din Nightscout rămân neschimbate.
 
 ---
 
-## The bottom navigation: Treatments, Scenes and Manage
+## Navigarea de jos: Tratamente, Scenarii și Gestionați
 
-In **AAPS** v3 you moved around the app with a row of **tabs** (Overview, Actions, Treatments, …), and several features were **plugins** you enabled in the Config Builder (**Actions**, **Automation**, **Food**, …).
+În **AAPS** v3 vă deplasați prin aplicație cu un rând de **file** (Prezentare generală, Acțiuni, Tratamente, …), iar mai multe funcții erau **pluginuri** pe care le activați în Config Builder (**Acțiuni**, **Automatizare**, **Mâncare**, …).
 
-In **AAPS** v4 the tabs are gone, and so is the eye checkbox in the Config Builder that showed a plugin as a tab. The main screen is the **Overview**, and a **bottom navigation** gives you three sheets. **Actions, Automation and Food are no longer plugins** — there is nothing to enable in [Configuration](../SettingUpAaps/ConfigBuilder.md) (the renamed Config Builder); their functions now live in these sheets.
+În **AAPS** v4 filele nu mai există, nici caseta cu ochi din Config Builder care afișa un plugin ca filă. Ecranul principal este **Prezentare generală**, iar o **navigare de jos** vă oferă trei foi. **Acțiuni, Automatizare și Mâncare nu mai sunt pluginuri** — nu mai este nimic de activat în [Configurație](../SettingUpAaps/ConfigBuilder.md) (Config Builder redenumit); funcțiile lor se găsesc acum în aceste foi.
 
 (v4changes-treatments)=
 ### Tratamente — introducere și administrare
 
-The **Treatments** sheet is where you record or deliver a treatment: **Bolus wizard**, **Insulin** (manual bolus), **Carbs**, **Treatment** (insulin + carbs together), **Calibration**, **CGM** (open your CGM app, when one is configured), and your **[QuickWizards](../DailyLifeWithAaps/QuickWizards.md)**.
+Foaia **Tratamente** este locul unde înregistrați sau administrați un tratament: **Asistent bolusare**, **Insulină** (bolus manual), **Carbohidrați**, **Tratament** (insulină + carbohidrați împreună), **Calibrare**, **CGM** (deschide aplicația CGM, când este configurată una) și **[Asistent Rapid](../DailyLifeWithAaps/QuickWizards.md)**.
 
-![The Treatments bottom sheet](../images/v4/BehavioralChanges/treatments_sheet.png)
+![Foaia de jos Tratamente](../images/v4/BehavioralChanges/treatments_sheet.png)
 
-On a **Wear OS watch** the same treatments are entered from the watch's **AAPS menu** (Bolus wizard / Calculator, eCarbs, Treatment, …):
+Pe un **ceas Wear OS**, aceleași tratamente se introduc din **meniul AAPS** al ceasului (Asistent bolusare / Calculator, eCarbs, Tratament, …):
 
 ![Acțiunile pentru tratamente din meniul AAPS al ceasului](../images/v4/BehavioralChanges/treatments_watch.png)
 
 ### Scenarii
 
-Your situation presets — see [Scenes](../DailyLifeWithAaps/Scenes.md).
+Presetările dumneavoastră pentru situații — consultați [Scenarii](../DailyLifeWithAaps/Scenes.md).
 
 (v4changes-manage)=
 ### Gestionați — gestionare și activare
 
-The **Manage** sheet is where you manage and activate everything else: **[Profile](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)**, **Insulin settings** (your insulin configurations), **[Temp Target](../DailyLifeWithAaps/TempTargets.md)**, **[QuickWizard](../DailyLifeWithAaps/QuickWizards.md)** presets, **[Scenes](../DailyLifeWithAaps/Scenes.md)**, **Automation**, **Food**, **Site Rotation**, **Pump**, **[Authorized clients](../RemoteFeatures/ClientMasterControl.md)** — plus the pump actions that used to be on the *Actions* tab (**Extended Bolus**, **cancel temp basal**, **Prime/Fill**, **Sensor Insert**, **Pump Battery Change**).
+Foaia **Gestionați** este locul unde gestionați și activați tot restul: **[Profil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)**, **Setări insulină** (configurațiile dumneavoastră de insulină), **[Țintă temporară](../DailyLifeWithAaps/TempTargets.md)**, presetările **[Asistent Rapid](../DailyLifeWithAaps/QuickWizards.md)**, **[Scenarii](../DailyLifeWithAaps/Scenes.md)**, **Automatizare**, **Mâncare**, **Rotație loc**, **Pompă**, **[Clienți autorizați](../RemoteFeatures/ClientMasterControl.md)** — plus acțiunile pompei care erau înainte în fila *Acțiuni* (**Bolus extins**, **anulare bazală temporară**, **Amorsare/Umplere**, **Inserare senzor**, **Schimbare baterie pompă**).
 
-![The Manage bottom sheet](../images/v4/BehavioralChanges/manage_sheet.png)
+![Foaia de jos Gestionați](../images/v4/BehavioralChanges/manage_sheet.png)
 
-All of your existing automation rules and food entries are kept; only the way you reach these features has changed.
+Toate regulile de automatizare și toate intrările de alimente existente sunt păstrate; s-a schimbat doar modul în care ajungeți la aceste funcții.
 
 (screens-action-tab)=
 #### Unde a dispărut fila Acțiuni?
 
-**AAPS** 3.x avea o filă „Acțiuni”. In **AAPS** 4 its functions live in other places:
+**AAPS** 3.x avea o filă „Acțiuni”. În **AAPS** 4, funcțiile ei se găsesc în alte locuri:
 
-* **Profile switch** and **Profile Percentage**: tap the [profile name](#aaps-screens-profile--target) on the main screen, or **Manage → Profile**. Vedeți [Schimbarea procentajului profilului](#ProfileSwitch-change-percentage).
+* **Schimbare de profil** și **Procentaj**: apăsați [numele profilului](#aaps-screens-profile--target) pe ecranul principal sau **Gestionați → Profil**. Vedeți [Schimbarea procentajului profilului](#ProfileSwitch-change-percentage).
 * **Țintă temporară**: apăsați [ținta](#aaps-screens-profile--target) pe ecranul principal sau **Gestionați → Țintă temporară**.
-* **Prime/Fill**, **Sensor Insert**, **BG check** and the other careportal entries: in the expanded [status panel](#aaps-screens-careportal), in **Manage**, or as [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) buttons.
-* **History browser**, **Statistics** (TDD): in the **menu** (☰).
+* **Amorsare/Umplere**, **Inserare senzor**, **verificare glicemie** și celelalte intrări din careportal: în [panoul de stare](#aaps-screens-careportal) extins, în **Gestionați** sau ca butoane [Lansare rapidă](../DailyLifeWithAaps/QuickLaunch.md).
+* **Vizualizare istoric**, **Statistici** (TDD): în **meniu** (☰).
 
 ```{admonition} Profile switch and profile percentage
 :class: note
-In **AAPS** v3, a long press on the profile name opened the profile switch dialog (percentage, duration, Activity temp target). In **AAPS** v4, **tap** the profile name (or **Manage → Profile**), then tap the round **▶** button at the bottom right to open the same settings. See [Change the Profile Percentage](#ProfileSwitch-change-percentage).
+În **AAPS** v3, o apăsare lungă pe numele profilului deschidea dialogul de schimbare a profilului (procentaj, durată, țintă temporară Exercițiu fizic). În **AAPS** v4, **apăsați** numele profilului (sau **Gestionați → Profil**), apoi apăsați butonul rotund **▶** din dreapta jos pentru a deschide aceleași setări. Consultați [Modificarea procentajului profilului](#ProfileSwitch-change-percentage).
 ```
 
 ---
@@ -84,120 +84,120 @@ In **AAPS** v3, a long press on the profile name opened the profile switch dialo
 (v4changes-read-only-management)=
 ## Protecția setărilor blochează acum și ecranele de gestionare
 
-In **AAPS** v3, [Settings protection](#Preferences-settings-protection) asked for your password only when you opened the settings. You could still add or edit profiles in the **Local Profile** tab without it.
+În **AAPS** v3, [Protecția setărilor](#Preferences-settings-protection) cerea parola doar când deschideați setările. Puteați totuși să adăugați sau să editați profiluri în fila **Profil local** fără ea.
 
-In **AAPS** v4, Settings protection also covers editing on the management screens: **Profile**, **Insulin settings**, **Temp Target** and **QuickWizard**. Dacă setările dumneavoastră sunt blocate, aceste ecrane se deschid **doar pentru citire**:
+În **AAPS** v4, Protecția setărilor acoperă și editarea pe ecranele de gestionare: **Profil**, **Setări insulină**, **Țintă temporară** și **Asistent Rapid**. Dacă setările dumneavoastră sunt blocate, aceste ecrane se deschid **doar pentru citire**:
 
-- You can browse the entries and **▶ Activate** or use them.
+- Puteți parcurge intrările și le puteți **▶ Activați** sau folosi.
 - Butoanele **Adăugați / Editați / Clonați / Ștergeți** sunt **ascunse**. Doar **✏️ creionul** din bara de sus arată că puteți debloca editarea.
 
-![The read-only Profile screen — only Activate at the bottom, pencil in the top bar](../images/v4/Profiles/profile_manage_readonly.png)
+![Ecranul Profil doar pentru citire — doar Activați în partea de jos, creion în bara de sus](../images/v4/Profiles/profile_manage_readonly.png)
 
 ```{admonition} What you need to do
 :class: important
-To add, edit, clone or delete an entry, tap the **✏️ pencil** in the top bar and enter your settings password (or use biometrics). Butoanele apar.
+Pentru a adăuga, edita, clona sau șterge o intrare, apăsați **✏️ creionul** din bara de sus și introduceți parola setărilor (sau folosiți biometria). Butoanele apar.
 
-If you don't need to protect your settings, you can turn Settings protection off in **Settings → Protection**.
+Dacă nu aveți nevoie să vă protejați setările, puteți dezactiva Protecția setărilor în **Setări → Protecție**.
 ```
 
 ---
 
 (v4changes-active-insulin)=
-## The insulin in use can't be edited
+## Insulina în uz nu poate fi editată
 
-In **AAPS** v3, you could change the DIA of the insulin you were using at any time.
+În **AAPS** v3 puteați modifica oricând DIA pentru insulina pe care o foloseați.
 
-In **AAPS** v4, the insulin marked **ACTIVE** in **Manage → Insulin settings** is greyed out: you cannot edit or delete it.
+În **AAPS** v4, insulina marcată **ACTIV** în **Gestionați → Setări insulină** este estompată: nu o puteți edita sau șterge.
 
-When you upgrade, **AAPS** keeps the insulin and DIA that your v3 profile switches already stored. Dacă găsește înregistrări mai vechi la care insulina este cunoscută, dar DIA nu, folosește pentru ele un DIA implicit și afișează o singură dată un mesaj, de exemplu *Înregistrările mai vechi nu aveau durata de acțiune a insulinei, așa că pentru Lyumjev s-au folosit 9,0 ore. Check your insulin settings — already migrated records are not updated afterwards.* Check your insulin settings when you see it.
+La actualizare, **AAPS** păstrează insulina și DIA pe care le memorau deja schimbările de profil din v3. Dacă găsește înregistrări mai vechi la care insulina este cunoscută, dar DIA nu, folosește pentru ele un DIA implicit și afișează o singură dată un mesaj, de exemplu *Înregistrările mai vechi nu aveau durata de acțiune a insulinei, așa că pentru Lyumjev s-au folosit 9,0 ore. Verificați setările de insulină — înregistrările deja migrate nu sunt actualizate ulterior.* Când îl vedeți, verificați setările de insulină.
 
-When you [import settings](#ExportImportSettings-import-from-aaps-3) exported from **AAPS** 3.x, the insulin of that backup is not imported. After the import, check the insulin marked **ACTIVE** in **Manage → Insulin settings**.
+Când [importați setări](#ExportImportSettings-import-from-aaps-3) exportate din **AAPS** 3.x, insulina din acea copie de rezervă nu este importată. După import, verificați insulina marcată **ACTIV** în **Gestionați → Setări insulină**.
 
 ```{admonition} What you need to do
 :class: important
-To change the DIA or peak, add a new insulin with **+**, adjust it, save it and **▶ Activate** it. See [Changing the insulin in use](#Config-Builder-insulin-change-active).
+Pentru a modifica DIA sau vârful, adăugați o insulină nouă cu **+**, ajustați-o, salvați-o și **▶ Activați**-o. Consultați [Schimbarea insulinei în uz](#Config-Builder-insulin-change-active).
 ```
 
 ---
 
 (v4changes-remote-control)=
-## AAPSClient remote control needs pairing
+## Controlul de la distanță prin AAPSClient necesită asociere
 
-In **AAPS** v3, **AAPSClient** controlled **AAPS** by writing care-portal treatments to Nightscout, and could not deliver a bolus.
+În **AAPS** v3, **AAPSClient** controla **AAPS** scriind tratamente de tip careportal în Nightscout și nu putea administra un bolus.
 
-În **AAPS** v4, clientul și telefonul principal sunt **asociate** o singură dată, iar fiecare comandă este semnată. The main phone checks and confirms each command, and a client can now also deliver a bolus.
+În **AAPS** v4, clientul și telefonul principal sunt **asociate** o singură dată, iar fiecare comandă este semnată. Telefonul principal verifică și confirmă fiecare comandă, iar un client poate acum să administreze și un bolus.
 
-- Each client has a **[role](#client-master-control-roles)** that limits what it may do.
-- Treatments and changes typed directly into Nightscout (the website, other apps) are no longer applied, see [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only).
-- Each client gets a **[Nightscout token of its own](#client-master-control-own-token)** with only the rights it needs.
+- Fiecare client are un **[rol](#client-master-control-roles)** care limitează ce are voie să facă.
+- Tratamentele și modificările introduse direct în Nightscout (site-ul web, alte aplicații) nu mai sunt aplicate, vedeți [Telefonul principal doar încarcă în Nightscout](#v4changes-nightscout-upload-only).
+- Fiecare client primește **[propriul token Nightscout](#client-master-control-own-token)**, cu doar drepturile de care are nevoie.
 
 ```{admonition} What you need to do
 :class: important
-On the main phone, turn on **Allow client control** (it is off by default). Pair each **AAPSClient** with the main phone: see [Master ↔ Client control](#client-master-control). With an admin token on the main phone, the main phone shows a QR code that sets up and pairs the client in one scan. If you used to enter treatments on the Nightscout website, enter them on a paired client instead.
+Pe telefonul principal, activați **Permiteți controlul clientului** (este dezactivat în mod implicit). Asociați fiecare **AAPSClient** cu telefonul principal: vedeți [Controlul dispozitiv principal ↔ client](#client-master-control). Cu un token de administrator pe telefonul principal, acesta afișează un cod QR care configurează și asociază clientul dintr-o singură scanare. Dacă obișnuiați să introduceți tratamente pe site-ul Nightscout, introduceți-le în schimb pe un client asociat.
 ```
 
 ---
 
 (v4changes-nightscout-upload-only)=
-## The main phone only uploads to Nightscout
+## Telefonul principal doar încarcă în Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 you could choose in the NSClient settings what **AAPS** uploads to Nightscout and what it takes from it. While client control was on, the main phone was in *hardened mode* and took no changes from Nightscout.
+Până la **AAPS** 4.0.1 puteați alege în setările NSClient ce încarcă **AAPS** în Nightscout și ce preia din el. Cât timp controlul clientului era activat, telefonul principal era în *mod securizat* și nu prelua nicio modificare din Nightscout.
 
-From **AAPS** 4.0.2 this is the only way the main phone works:
+De la **AAPS** 4.0.2 acesta este singurul mod în care funcționează telefonul principal:
 
-- The main phone **uploads** all its data to Nightscout, BG included. The settings "**Upload data to NS**", "**Upload BG data to NS**" (in the BG source), all "**Receive ... from NS**" settings and "**Use websockets**" are removed.
-- It takes from Nightscout only BG (when **NSClient BG** is its BG source), the food list, and the data of a **Full sync**. Treatments, temp targets, profile changes, running mode changes and deletes made on the Nightscout website or in other apps are not applied.
-- **Allow client control** is **off** by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings under **Remote control**. A main phone that already has paired clients keeps it on.
-- The main phone keeps a websocket open only while **Allow client control** is on or Nightscout is its BG source. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown.
-- **Full sync** takes only the data that an **AAPS** master wrote to Nightscout. Data from other apps, and data written through the old Nightscout API v1 (for example by **NSClient (v1)** or the Nightscout profile editor), is not taken. To take everything once, put an empty file named `full_sync_all` in `AAPS/extra` before you start **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **AAPSClient** takes everything from Nightscout, as before.
+- Telefonul principal **încarcă** toate datele sale în Nightscout, inclusiv glicemia. Setările „**Încărcați date în NS**”, „**Încărcați datele de glicemie în NS**” (în sursa de glicemie), toate setările „**Primiți ... din NS**” și „**Utilizați websockets**” sunt eliminate.
+- El preia din Nightscout numai glicemia (când **Glicemie NSClient** este sursa lui de glicemie), lista de mâncare și datele unei **Sincronizări complete**. Tratamentele, țintele temporare, schimbările de profil, schimbările modului de funcționare și ștergerile făcute pe site-ul Nightscout sau în alte aplicații nu sunt aplicate.
+- **Permiteți controlul clientului** este **dezactivat** în mod implicit, și în Modul simplu. Se află în **Gestionați → Clienți autorizați** și în setările NSClient, la **Control de la distanță**. Un telefon principal care are deja clienți asociați îl păstrează activat.
+- Telefonul principal păstrează un websocket deschis numai cât timp **Permiteți controlul clientului** este activat sau Nightscout este sursa lui de glicemie. Altfel verifică Nightscout la fiecare 5 minute, iar alarmele și anunțurile Nightscout nu sunt afișate.
+- **Sincronizare completă** preia numai datele pe care un dispozitiv principal **AAPS** le-a scris în Nightscout. Datele din alte aplicații și datele scrise prin vechiul Nightscout API v1 (de exemplu de **NSClient (v1)** sau de editorul de profil Nightscout) nu sunt preluate. Pentru a prelua totul o singură dată, puneți un fișier gol numit `full_sync_all` în `AAPS/extra` înainte de a porni **Sincronizare completă**. Vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode).
+- **AAPSClient** preia totul din Nightscout, ca înainte.
 
-After the update, **AAPS** and **AAPSClient** show a notification once that explains the change. A new install does not show it.
+După actualizare, **AAPS** și **AAPSClient** afișează o singură dată o notificare care explică schimbarea. O instalare nouă nu o afișează.
 
 ```{admonition} What you need to do
 :class: important
-If you used to enter treatments, temp targets or profile changes on the Nightscout website or in other apps, use a paired **AAPSClient** instead: turn on **Allow client control** on the main phone and pair the client, see [Master ↔ Client control](#client-master-control).
+Dacă obișnuiați să introduceți tratamente, ținte temporare sau schimbări de profil pe site-ul Nightscout sau în alte aplicații, folosiți în schimb un **AAPSClient** asociat: activați **Permiteți controlul clientului** pe telefonul principal și asociați clientul, vedeți [Controlul dispozitiv principal ↔ client](#client-master-control).
 ```
 
 ---
 
 (v4changes-food-sync)=
-## Food is shared through Nightscout
+## Alimentele sunt partajate prin Nightscout
 
-*From **AAPS** 4.0.2.*
+{bdg-info}`AAPS 4.0.2+`
 
-Up to **AAPS** 4.0.1 the food list came from Nightscout only with a **Full sync**, and a food change made in **AAPS** did not go to Nightscout.
+Până la **AAPS** 4.0.1, lista de alimente venea din Nightscout doar cu **Sincronizare completă**, iar o modificare a alimentelor făcută în **AAPS** nu ajungea în Nightscout.
 
-From **AAPS** 4.0.2:
+De la **AAPS** 4.0.2:
 
-- A food that is added or changed in Nightscout comes to **AAPS** without a **Full sync**.
-- The main phone uploads its food changes to Nightscout. It is the only phone that writes food to Nightscout.
-- A paired **AAPSClient** with the role **Caregiver** or higher changes food through the main phone, as it changes the other records. When the client is not paired, cannot reach the main phone or has a lower role, its food list is read-only.
-- A food that is deleted in Nightscout (not in **AAPS**) can stay on the main phone. Remove foods in **AAPS**.
-- **AAPS** needs Nightscout **15.0.9** or newer. With an older Nightscout, a change from **AAPS** can fail for a food that was made in the Nightscout food editor, and the food editor still shows foods that **AAPS** removed. **AAPS** then shows the notice *"Nightscout … is not supported"*. The synchronization continues.
+- Un aliment adăugat sau modificat în Nightscout ajunge în **AAPS** fără **Sincronizare completă**.
+- Telefonul principal încarcă în Nightscout modificările sale de alimente. Este singurul telefon care scrie alimente în Nightscout.
+- Un **AAPSClient** asociat, cu rolul **Îngrijitor** sau mai mare, modifică alimentele prin telefonul principal, la fel cum modifică celelalte înregistrări. Când clientul nu este asociat, nu poate contacta telefonul principal sau are un rol mai mic, lista sa de alimente este doar pentru citire.
+- Un aliment șters în Nightscout (nu în **AAPS**) poate rămâne pe telefonul principal. Eliminați alimentele în **AAPS**.
+- **AAPS** are nevoie de Nightscout **15.0.9** sau mai nou. Cu un Nightscout mai vechi, o modificare din **AAPS** poate eșua pentru un aliment creat în editorul de alimente Nightscout, iar editorul de alimente afișează în continuare alimentele pe care **AAPS** le-a eliminat. În acest caz, **AAPS** afișează avertismentul *„Nightscout … nu este acceptat”*. Sincronizarea continuă.
 
 ```{admonition} What you need to do
 :class: important
-Update your Nightscout site to version 15.0.9 or newer before you update **AAPS**, see [updating your site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
+Actualizați site-ul Nightscout la versiunea 15.0.9 sau mai nouă înainte de a actualiza **AAPS**, vedeți [actualizarea site-ului](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---
 
 ## Datele de glicemie duplicate trec acum bucla în Suspendare la glicemie scăzută
 
-When **AAPS** receives the same BG reading twice (a red warning badge on the BG source shortcut in the bottom bar), it cannot calculate your trend reliably, so it stops giving correction insulin.
+Când **AAPS** primește de două ori aceeași valoare a glicemiei (o insignă roșie de avertizare pe comanda rapidă a sursei de glicemie din bara de jos), nu poate calcula fiabil tendința, așa că nu mai administrează insulină de corecție.
 
-In **AAPS** v3 this happened quietly in the background: your loop still showed as **Closed Loop**, even though it could no longer correct.
+În **AAPS** v3 acest lucru se întâmpla discret, în fundal: bucla dumneavoastră apărea în continuare ca **Buclă închisă**, deși nu mai putea corecta.
 
-In **AAPS** v4 the change is visible. A closed loop is switched to **Low Glucose Suspend** mode, and the loop dialog tells you why: *"LGS mode due to doubled values in BG source"*. **AAPS** can still reduce or suspend your basal to protect you against lows.
+În **AAPS** v4 schimbarea este vizibilă. O buclă închisă este trecută în modul **Suspendare la glicemie scăzută**, iar dialogul buclei vă spune de ce: *„Modul Suspendare la glicemie scăzută din cauza valorilor dublate în sursa de glicemie”*. **AAPS** poate totuși să reducă sau să suspende bazala pentru a vă proteja împotriva hipoglicemiilor.
 
 ```{admonition} What you need to do
 :class: important
-Find and remove the duplicate readings — see [BG warning sign](#aaps-screens-bg-warning-sign).
+Găsiți și eliminați valorile duplicate — consultați [Semnul de avertizare glicemie](#aaps-screens-bg-warning-sign).
 
-Once they are gone, **AAPS** stays in **Low Glucose Suspend**. It does not go back to **Closed Loop** on its own: press and hold the loop icon and select **Closed Loop** again.
+După ce au dispărut, **AAPS** rămâne în **Suspendare la glicemie scăzută**. Nu revine singur la **Buclă închisă**: apăsați lung pictograma buclei și selectați din nou **Buclă închisă**.
 ```
 
 ---
@@ -205,15 +205,15 @@ Once they are gone, **AAPS** stays in **Low Glucose Suspend**. It does not go ba
 (v4changes-tidepool)=
 ## Tidepool: datele apar acum sub numele de dispozitiv AAPS
 
-In **AAPS** v3, the data uploaded to [Tidepool](../SettingUpAaps/Tidepool.md) was shown in Tidepool under another device name.
+În **AAPS** v3, datele încărcate în [Tidepool](../SettingUpAaps/Tidepool.md) apăreau în Tidepool sub un alt nume de dispozitiv.
 
-In **AAPS** v4, the data is shown under the device name **AAPS**. After the update, **AAPS** starts a new data set in Tidepool. Your older data stays in Tidepool under the old device name.
+În **AAPS** v4, datele apar sub numele de dispozitiv **AAPS**. După actualizare, **AAPS** începe un set nou de date în Tidepool. Datele dumneavoastră mai vechi rămân în Tidepool sub vechiul nume de dispozitiv.
 
 ```{admonition} What you need to do
 :class: important
 De obicei nu trebuie să faceți nimic: datele noi apar pur și simplu sub **AAPS**.
 
-**Nu** rulați „**Sincronizare completă**” cât timp datele vechi sunt încă în Tidepool: aceleași date ar apărea atunci de două ori. Dacă doriți toate datele sub noul nume, folosiți mai întâi butonul „**Ștergeți toate datele**” de pe [ecranul Tidepool](#tidepool-menu) (acesta șterge și datele vechi încărcate de **AAPS**), apoi rulați „**Sincronizare completă**”. Only the data still stored in **AAPS** on your phone can be uploaded again.
+**Nu** rulați „**Sincronizare completă**” cât timp datele vechi sunt încă în Tidepool: aceleași date ar apărea atunci de două ori. Dacă doriți toate datele sub noul nume, folosiți mai întâi butonul „**Ștergeți toate datele**” de pe [ecranul Tidepool](#tidepool-menu) (acesta șterge și datele vechi încărcate de **AAPS**), apoi rulați „**Sincronizare completă**”. Pot fi încărcate din nou doar datele aflate încă în **AAPS** pe telefonul dumneavoastră.
 ```
 
 ---

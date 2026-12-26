@@ -8,9 +8,9 @@
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+**Автоматизациите** винаги трябва да се използват внимателно. Това важи особено при **Динамично ISF**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Когато използвате **Динамично ISF**, изключете всяко правило в **Автоматизация**, което временно променя **Профил**, защото то би направило **Динамично ISF** прекалено агресивно при корекционните болуси и би довело до хипогликемия. Точно това е задачата на **Динамично ISF**, затова няма нужда **AAPS** да получава указание чрез Автоматизация да подава допълнителен инсулин при висока **КЗ**.
 
 ```
 
@@ -121,19 +121,19 @@ When using **Dynamic ISF**, disable any temporary **Profile** change as an **Aut
 
 ### DynamicISF да регулира чувствителността
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+С DynamicISF **ISF** винаги се изчислява динамично от **TDD** и текущата КЗ, независимо дали тази настройка е включена или изключена.
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+Тази настройка (*„Използвай DynamicISF за автоматична настройка на чувствителността“*) замества Autosens само за базала и целта. Тя използва съотношението между **TDD** за последните 24 ч и средната **TDD** за 7 дни, за да увеличи или намали базалната доза, по същия начин като Autosens. Ако опциите за промяна на целта според чувствителността са включени, това съотношение променя и целта.
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+Съотношението не се прилага към **ISF**, защото формулата на DynamicISF вече използва **TDD**. Повторното му прилагане би отчело една и съща промяна в чувствителността два пъти.
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+Когато тази настройка е изключена, нито базалът, нито целта се променят според чувствителността. Autosens остава изключен, докато DynamicISF е активен.
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+Ако през последните 24 часа не е подаван инсулин (например помпата е била изключена или на нулев временен базал цял ден), **TDD** за 24 ч е 0. В този случай не се прави промяна и кръгът продължава да работи.
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+Ден с повече въглехидрати от обичайното повишава **TDD** за 24 ч. Тогава съотношението тълкува това като резистентност и повишава базала, дори ако чувствителността ви всъщност не се е променила.
 ```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=

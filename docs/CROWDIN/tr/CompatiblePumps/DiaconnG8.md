@@ -30,7 +30,7 @@ Seçildikten sonra **Diaconn G8** kartında iki düğme görünür: **Ayarlar** 
 
 ![Eşleştirmeden önce Diaconn G8 pompa ekranı](../images/v4/Pumps/diaconn_g8_pump_screen.png)
 
-![image](../images/DiaconnG8/DiaconnG8_04.jpg)
+![görsel](../images/DiaconnG8/DiaconnG8_04.jpg)
 
 ```{admonition} Older screenshot
 :class: note
@@ -47,11 +47,11 @@ Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4
 1. Pompanın arkasındaki SN numarasının son 5 hanesi.
 2. Pompada O düğmesine basın > Information > BLE > son 5 hane.
 
-![image](../images/DiaconnG8/DiaconnG8_06.jpg)
+![görsel](../images/DiaconnG8/DiaconnG8_06.jpg)
 
 - Pompanızı seçtikten sonra PIN kodu isteyen bir pencere açılır. Bağlantıyı tamamlamak için pompanızda gösterilen PIN numarasını girin.
 
- ![image](../images/DiaconnG8/DiaconnG8_07.jpg)
+ ![görsel](../images/DiaconnG8/DiaconnG8_07.jpg)
 
 - **Eşleştirme başarılı!** mesajı görünce pompa ekranına dönmek için **Tamam** düğmesine dokunun.
 
@@ -61,7 +61,7 @@ Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4
 - Pompaya bağlanmak, durumu güncellemek ve günlükleri senkronize etmek için **Yenile** düğmesine dokunun.
 - Pompadan okunan geçmişi görmek için **Pompa geçmişi** düğmesine dokunun.
 
-![image](../images/DiaconnG8/DiaconnG8_08.jpg)
+![görsel](../images/DiaconnG8/DiaconnG8_08.jpg)
 
 ```{admonition} Older screenshot
 :class: note
@@ -72,7 +72,7 @@ Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4
 
 ## Bluetooth Sorun Giderme
 
-**What to do in the case of an unstable Bluetooth connection with the pump.**
+**Pompa ile Bluetooth bağlantısının düzensiz olması durumunda yapılması gerekenler.**
 
 ### Yöntem 1) AAPS'i yeniden başlatın, sonra pompayı tekrar kontrol edin
 
@@ -87,15 +87,15 @@ Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4
 
 - Üstteki Bluetooth düğmesini yaklaşık 3 saniye basılı tutun.
 
-![image](../images/DiaconnG8/DiaconnG8_11.jpg)
+![görsel](../images/DiaconnG8/DiaconnG8_11.jpg)
 
 - Eşleştirilmiş Diaconn G8 İnsülin pompasındaki ayar butonuna tıklayın.
 
-![image](../images/DiaconnG8/DiaconnG8_12.jpg)
+![görsel](../images/DiaconnG8/DiaconnG8_12.jpg)
 
 - Eşleştirmeyi kaldır.
 
-![image](../images/DiaconnG8/DiaconnG8_13.jpg)
+![görsel](../images/DiaconnG8/DiaconnG8_13.jpg)
 
 - **AAPS**'te pompa ekranını açın (**Yönet** > **Pompa**), **Eşleşmeyi Kaldır** düğmesine dokunun ve **Eşleştirme bilgileri sıfırlansın mı?** sorusunu onaylayın.
 - Pompa için Bluetooth eşleştirme işlemini tekrarlayın (yukarıya bakın).
@@ -118,7 +118,7 @@ Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4
 - **Pil değişimini günlüğe kaydet** seçeneği etkinse, bir "Pil Değişimi" olayı olduğunda ilgili bilgiler careportal'a otomatik olarak yüklenir. Pil değişimini **Yönet** > **Pompa Pil Değişimi** ile kendiniz de kaydedebilirsiniz. (Not: Pili değiştirmek için lütfen önce devam eden tüm enjeksiyon işlevlerini durdurun.)
 - **Diaconn Bulut Senkronizasyonu**, pompa günlüklerini Diaconn Cloud'a gönderir.
 
-![Diaconn G8 actions menu](../images/DiaconnG8/DiaconnG8_15.jpg)
+![Diaconn G8 eylemler menüsü](../images/DiaconnG8/DiaconnG8_15.jpg)
 
 ```{admonition} Older screenshot
 :class: note

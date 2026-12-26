@@ -14,12 +14,12 @@ En **AAPS** v4, toca el **menú** (☰) en la esquina **superior izquierda** de 
 
 ![El menú superior izquierdo con la entrada Configuración](../images/v4/Configuration/configuration_menu.png)
 
-Los complementos están agrupados por **categoría**, por ejemplo _Suavizado_, _Calibración_, _Detección de sensibilidad_, _APS_, _Comunicación_ y _General_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Los complementos están agrupados por **categoría**, por ejemplo _Suavizado_, _Calibración_, _Detección de sensibilidad_, _APS_, _Comunicación_ y _General_. Cada fila muestra el nombre de la categoría y, debajo, los complementos **activados** como pequeños chips (p. ej., _APS → OpenAPS SMB_). Cuando hay más de tres complementos activados, un chip **+N** muestra cuántos más hay.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Pulsa el **chip de un complemento** para abrir ese complemento directamente: su propia pantalla, o sus ajustes si no tiene pantalla.
+- Pulsa el **resto de la fila** para abrir la categoría, donde activas o desactivas los complementos.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+La pantalla **Configuración** se abre sin tu contraseña de ajustes. Si tus ajustes están [protegidos](#Preferences-settings-protection), la contraseña se pide cuando abres una categoría, porque es ahí donde se activan o desactivan los complementos.
 
 ![La pantalla Configuración, con la lista de categorías de complementos](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ El mismo icono también aparece **dentro de los ajustes**, junto a cada preferen
 
 ![Los ajustes de un complemento: el icono del móvil marca las preferencias sincronizadas](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Los elementos **sin** el icono se configuran **en cada dispositivo**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Los elementos **sin** el icono se configuran **en cada dispositivo**. El ejemplo más importante es la propia conexión de **NSClientV3 (Comunicación)**: la **URL de Nightscout** y el **token de acceso** se ajustan en cada teléfono por separado, así que **no** muestran el icono de móvil.
 
 ---
 
@@ -50,7 +50,7 @@ Los elementos **sin** el icono se configuran **en cada dispositivo**. The most i
 
 Cada pantalla de complemento se abre de una de estas formas (las pestañas y la casilla del ojo de **AAPS** v3 ya no existen, consulta [Qué cambió en AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Configuración** → pulsa el chip del complemento debajo de su categoría, o abre la categoría y pulsa **Abrir complemento**,
 - el panel **Administrar** de la barra de navegación inferior, para las pantallas que más usas (Perfil, Configuración de insulina, Bomba, Automatización, Comida...),
 - un botón de [Lanzamiento rápido](../DailyLifeWithAaps/QuickLaunch.md) que añades tú,
 - la **barra de búsqueda** de la pantalla principal.

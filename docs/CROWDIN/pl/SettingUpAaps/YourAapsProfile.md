@@ -329,7 +329,7 @@ Twoje **Profile** to podstawowe ustawienie Twojego systemu pętli, więc są bar
 
 ### Edycja profili w Nightscout
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Od **AAPS** 4.0.2 **AAPS** nie pobiera zmian **profilu** wprowadzonych w edytorze profilu Nightscout (zobacz [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode)). Edytuj **profil** w **AAPS** albo na sparowanym **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Porównanie dwóch profili

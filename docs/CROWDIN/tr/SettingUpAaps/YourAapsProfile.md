@@ -36,7 +36,7 @@ Aşağıda **AAPS**'ten _örnek_ bir profilin ekran görüntüleri gösterilmekt
 (profile-glucose-targets)=
 ## Glikoz hedefleri
 
-### Description
+### Açıklama
 
 **KŞ hedefiniz** temel bir değerdir ve **AAPS**'in tüm hesaplamaları buna dayanır. Bu, kan şekerinizi genellikle içinde tutmayı hedeflediğiniz hedef aralıktan farklıdır. Hedef, **AAPS** hesaplamalarında kullanılır: **AAPS**, **KŞ**'nizin hedef aralığın dışına çıkacağını tahmin ederse, sizi bu aralığa geri getirmek için harekete geçer.
 
@@ -47,7 +47,7 @@ Hedefler şu sınırlar içinde tanımlanabilir:
 | Minimum  | 4,4 mmol/L veya 80 mg/dL | 5 mmol/L veya 90 mg/dL     |
 | Maksimum | 10 mmol/L veya 180 mg/dL | 11,1 mmol/L veya 200 mg/dL |
 
-### Impact
+### Etki
 
 **Profil**'inizdeki hedef çok genişse (örneğin 3 mmol/L [50 mg/dL] veya daha geniş), genellikle **AAPS**'in çok az işlem yaptığını görürsünüz. Bunun nedeni, **KŞ** düzeyinin bu geniş aralıkta bir yerde olacağının tahmin edilmesidir; bu yüzden **AAPS**'in geçici bazal oranı uygulaması pek olası değildir.
 
@@ -55,7 +55,7 @@ Hedefler şu sınırlar içinde tanımlanabilir:
 
 **Aşağıdaki şekil**, hedefin bir **AAPS** profilinde nasıl ayarlanabileceğine dair bir örnek gösterir.
 
-![Target](../images/v4/Profiles/Profile_Target.png)
+![Hedef](../images/v4/Profiles/Profile_Target.png)
 
 **KŞ** hedefleri kişisel tercihlerinize ve ihtiyaçlarınıza göre ayarlanır. Örneğin geceleri hipolardan endişe ediyorsanız, hedefinizi 21:00 - 07:00 arası için biraz daha yüksek, 117 mg/dL (6,5 mmol/L) olarak ayarlayabilirsiniz. Kahvaltı bolusundan önce sabah yeterince aktif insülininiz (AİNS) olduğundan emin olmak istiyorsanız, sabah 7 ile 8 arası için daha düşük bir hedef, 81 mg/dL (4,5 mmol/L) ayarlayabilirsiniz.
 
@@ -65,7 +65,7 @@ Hedefler şu sınırlar içinde tanımlanabilir:
 
 ## Bazal oranlar
 
-### Description
+### Açıklama
 
 Bazal insülin oranınız (Ünite/saat) arka plan insülinini sağlar ve yemek veya egzersiz olmadığında glikoz düzeylerinizi sabit tutar.
 
@@ -73,7 +73,7 @@ Bazal insülin oranınız (Ünite/saat) arka plan insülinini sağlar ve yemek v
 
 Çoğu tip 1 diyabet eğitmeni (ve tip 1 diyabetli kişiler!), İDF ve ICR'nizi iyileştirmeye çalışmadan önce bazal oranlarınızı doğru ayarlamanız gerektiği konusunda hemfikirdir.
 
-### Impact
+### Etki
 
 Doğru bazal oranlar, aralık içinde uyanmanızı ve öğünleri atlamanızı ya da günün daha erken veya geç saatlerinde yemenizi, yükselme veya düşme olmadan mümkün kılar.
 
@@ -123,7 +123,7 @@ Profil düzenleyicisi, bazal oranları yalnızca tam saatte başlatmanıza izin 
 
 ## İnsülin duyarlılık faktörü (İDF)
 
-### Description
+### Açıklama
 
 İnsülin duyarlılık faktörü (bazen düzeltme faktörü de denir), 1 ünite insülinin kan şekeri düzeyinizi ne kadar düşüreceğinin ölçüsüdür.
 
@@ -133,11 +133,11 @@ Profil düzenleyicisi, bazal oranları yalnızca tam saatte başlatmanıza izin 
 
 Bu örneklerden görebileceğiniz gibi, **İDF** değeri ne kadar _küçükse_, insüline o kadar az duyarlısınız. Yani İDF'nizi 40'tan 35'e (mg/dL) veya 1,5'ten 1,3'e (mmol/L) düşürürseniz, buna genellikle **İDF**'nizi güçlendirmek denir. Tersine, **İDF** değerini 40'tan 45'e (mg/dL) veya 1,5'ten 1,8'e (mmol/L) artırmak **İDF**'nizi zayıflatmaktır.
 
-### Impact
+### Etki
 
-**Daha düşük / daha güçlü bir İDF** (örneğin 50 yerine 40), insülinin ünite başına **KŞ**'nizi daha az düşürdüğü anlamına gelir. This leads to a more aggressive / stronger correction from the loop with **more insulin**. **İDF**'niz çok güçlüyse (küçük değer), bu düşük **KŞ**'ye yol açabilir.
+**Daha düşük / daha güçlü bir İDF** (örneğin 50 yerine 40), insülinin ünite başına **KŞ**'nizi daha az düşürdüğü anlamına gelir. Bu **daha fazla insülin** ile döngüden daha agresif/daha güçlü bir düzeltmeye yol açar. **İDF**'niz çok güçlüyse (küçük değer), bu düşük **KŞ**'ye yol açabilir.
 
-**Daha yüksek / daha zayıf bir İDF** (örneğin 35 yerine 45), insülinin ünite başına **KŞ**'nizi daha fazla düşürdüğü anlamına gelir. This leads to a less aggressive / weaker correction from the loop with **less insulin**. **İDF**'niz çok zayıfsa (büyük değer), bu yüksek **KŞ**'ye yol açabilir.
+**Daha yüksek / daha zayıf bir İDF** (örneğin 35 yerine 45), insülinin ünite başına **KŞ**'nizi daha fazla düşürdüğü anlamına gelir. Bu **daha az insülin** ile döngüden daha az agresif/daha zayıf bir düzeltmeye yol açar. **İDF**'niz çok zayıfsa (büyük değer), bu yüksek **KŞ**'ye yol açabilir.
 
 **Örnek:**
 * **KŞ** 190 mg/dL (10,5 mmol/L) ve hedef 100 mg/dL (5,6 mmol/L).
@@ -173,7 +173,7 @@ Bu genellikle çok düşük ayarlandığından dikkatli olun. Çok düşük olma
 
 ## İnsülin karbonhidrat oranı (IC)
 
-### Description
+### Açıklama
 
 **ICR**, bir ünite insülinin kaç gram karbonhidratı karşıladığının ölçüsüdür.
 
@@ -203,7 +203,7 @@ Hormon düzeyleri ve fiziksel aktivite nedeniyle günün farklı saatlerinde far
 > 
 > Dönüşüm tabloları çevrimiçi olarak mevcuttur, örneğin [buradan](https://www.mylife-diabetescare.com/files/media/03_Documents/11_Software/FAS/SOF_FAS_App_KI-Verha%CC%88ltnis_MSTR-DE-AT-CH.pdf) ulaşabilirsiniz.
 
-### Impact
+### Etki
 
 **Daha düşük / daha güçlü bir ICR**, ünite başına daha az yiyecek demektir; yani sabit bir karbonhidrat miktarı için daha fazla insülin alırsınız. 'Daha agresif' olarak da adlandırılabilir. IC'niz çok güçlüyse, çok fazla insülin alıyorsunuz demektir; bu düşük **KŞ** değerlerine yol açabilir.
 
@@ -236,7 +236,7 @@ Hibrit kapalı döngü, yanlış **Profil** değerlerinden kaynaklanan kötü gl
 
 İğneden (MDI) **AAPS**'e geçiyorsanız, önce MDI'dan pompaya geçişin nasıl yapılacağını okumanız ve geçişi diyabet ekibinize danışarak dikkatle planlayıp yapmanız iyi bir fikirdir. John Walsh ve Ruth Roberts'ın ["Pumping insulin"](https://amzn.eu/d/iaCsFa2) ve Gary Scheiner'ın [“Think like a Pancreas”](https://amzn.eu/d/iVU0RGe) kitapları çok faydalıdır.
 
-### What causes high postprandial peaks in closed loop?
+### Kapalı döngüde yüksek tokluk KŞ zirvelerine ne sebep olur?
 Her şeyden önce, bazal oranınızı kontrol edin ve karbonhidratsız bir bazal oranı testi yapın. Doğruysa ve karbonhidratlar tamamen emildikten sonra **KŞ**'niz hedefinize ulaşmak için düşüyorsa, öğünden bir süre önce **AAPS**'te 'Yakında Yenecek' geçici hedefi ayarlamayı deneyin veya endokrinoloğunuzla uygun bir ön bolus zamanı üzerine düşünün. <br/> Öğünden sonra **KŞ**'niz çok yüksekse ve karbonhidratlar tamamen emildikten sonra da çok yüksek kalıyorsa, endokrinoloğunuzla birlikte **ICR**'nizi düşürmeyi düşünün. **AKRB** varken **KŞ**'niz çok yüksek, karbonhidratlar tamamen emildikten sonra ise çok düşükse, endokrinoloğunuzla birlikte **ICR**'nizi artırmayı ve uygun bir ön bolus zamanını düşünün.
 
 ### KŞ'm yüksekte kalıyor ve döngü onu düşürmüyor
@@ -292,7 +292,7 @@ Her çizelge bir **zaman blokları** listesidir: bir blok ekleyin, başlangıç 
 
 Profil yardımcısı, 18 yaşına kadar olan çocuğunuzun ilk profilini bulması için çocuklar için iki farklı hastaneden veri seti sunar.
 
-![Profile Helper Kids 1](../images/v4/Profiles/ProfileHelperKids1.png)
+![Çocuk Profil Yardımcısı 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
 1. **Profil 1** sekmesinde olduğunuzdan emin olun.
 2. **Profil tipi** alanında "Varsayılan profil" seçili olduğundan emin olun.
@@ -303,7 +303,7 @@ Profil yardımcısı, 18 yaşına kadar olan çocuğunuzun ilk profilini bulmas�
 7. **Karşılaştırma** sekmesini açın. Ayarlanan iki profilin karşılaştırması görüntülenir (aşağıdaki ekran görüntüsüne bakın).
 8. Profilinizde bu önerilerden birine göre ince ayar yapmaya başlamak istiyorsanız, karşılaştırmanın altındaki **Klon** düğmesini kullanın.
 
-![Profile Helper Kids 2](../images/v4/Profiles/ProfileHelperKids2.png)
+![Çocuk Profil Yardımcısı 2](../images/v4/Profiles/ProfileHelperKids2.png)
 
 ### Profil değiştirme
 
@@ -325,11 +325,11 @@ Döngü sisteminizin temel ayarı olan **Profilleriniz** çok hassastır ve kesi
 
 * **Profilleriniz** **AAPS** veritabanında saklanır.
 * **NSClientV3** kurulduğunda (bkz. [Senkronizasyon](#SetupWizard-synchronization-with-the-reporting-server-and-more)), **Profilleriniz** otomatik olarak Nightscout'a da yüklenir.
-* Profiller [dışa aktarılan ayarların](../Maintenance/ExportImportSettings.md) da bir parçasıdır. So make sure to have a backup in a safe place.
+* Profiller [dışa aktarılan ayarların](../Maintenance/ExportImportSettings.md) da bir parçasıdır. Bu yüzden güvenli bir yerde yedek aldığınızdan emin olun.
 
 ### Profilleri Nightscout'tan düzenleme
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+**AAPS** 4.0.2'den itibaren **AAPS**, Nightscout profil düzenleyicisinde yapılan **Profil** değişikliklerini almaz (bkz. [Ana birimin Nightscout'tan aldıkları](#client-master-control-hardened-mode)). **Profil**'i **AAPS**'te veya eşleştirilmiş bir **AAPSClient**'ta düzenleyin.
 
 (your-aaps-profile-compare-profiles)=
 ### İki Profili karşılaştırma

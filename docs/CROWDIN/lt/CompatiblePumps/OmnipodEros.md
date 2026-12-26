@@ -558,7 +558,7 @@ Aukščiau esanti ekrano kopija yra iš ankstesnės **AAPS** versijos, kurioje �
 
 - **Klaidos:** rodo paskutinę įvykusią klaidą (raudonai). Ankstesnių klaidų ir išsamesnės informacijos ieškokite [Pod istorijoje](#OmnipodEros-view-pod-history), [RileyLink istorijoje](#omnipod-eros-rileylink-and-active-pod-history) ir žurnalų failuose.
 
-### Buttons
+### Mygtukai
 
 Mygtukai pompos ekrano apačioje keičiasi pagal situaciją. Mygtukai, kurių dabar naudoti negalima, yra pilki, pavyzdžiui, kol RileyLink neprijungtas.
 
@@ -756,7 +756,7 @@ Pod pypteli, kad patvirtintų boluso, valandinės bazės, SMB ir laikinos bazės
 - **\*SMB signalai įjungti:** įjungia arba išjungia patvirtinimo signalus, kai suleidžiamas SMB.
 - **Laikinos bazės signalai įjungti:** įjungia arba išjungia patvirtinimo signalus, kai laikina bazė nustatoma arba atšaukiama.
 
-### Alerts
+### Perspėjimai
 
 AAPS perspėjimai ir Nightscout pranešimai apie Pod naudojimo pabaigą, išsijungimą ir senkantį rezervuarą pagal nustatytą vienetų ribą.
 
@@ -768,7 +768,7 @@ AAPS perspėjimai ir Nightscout pranešimai apie Pod naudojimo pabaigą, išsiju
 - **Vienetų skaičius:** vienetų skaičius, kuriam esant suveikia Pod perspėjimas apie senkantį rezervuarą (nuo 5 iki 50, numatyta 20).
 - **Automatiškai nutildyti Pod perspėjimus:** įjungus, pranešimas vis tiek parodomas, bet perspėjimas automatiškai nutildomas per kitą ryšį su Pod po perspėjimo pradžios.
 
-### Notifications
+### Pranešimai
 
 AAPS pranešimai ir garsiniai telefono perspėjimai, kai neaišku, ar laikina bazė, SMB ar bolusas pavyko.
 
@@ -841,7 +841,7 @@ Insulino kiekis Omnipod Eros Pod rodomas netiksliai. Taip yra todėl, kad nežin
 > - **SMS** - SMS atsakymuose grąžina reikšmę arba 50+U
 > - **Nightscout** - kai yra daugiau nei 50 vienetų, į Nightscout siunčia reikšmę 50 (14.07 ir senesnės versijos).  Naujesnės versijos, kai yra daugiau nei 50 vienetų, rodo reikšmę 50+.
 
-**Battery Level**
+**Baterijos lygis**
 
 Baterijos lygio rodymą galima įjungti nustatymuose. Tada rodomas dabartinis Pod ryšio įrenginių, pavyzdžiui, OrangeLink, EmaLink ar DiaLink, baterijos lygis.  RileyLink aparatinė įranga negali pranešti savo baterijos lygio.  Baterijos lygis gaunamas po kiekvieno ryšio su Pod, todėl kraunant lygis gali didėti ne tolygiai.  Atnaujinus rankiniu būdu, rodomas dabartinis baterijos lygis.  Kai palaikomas Pod ryšio įrenginys atjungtas, rodoma reikšmė 0 %.
 
@@ -854,7 +854,7 @@ Baterijos lygio rodymą galima įjungti nustatymuose. Tada rodomas dabartinis Po
 
 (OmnipodEros-troubleshooting)=
 
-## Troubleshooting
+## Trikčių šalinimas
 
 ### Pod gedimai
 
@@ -862,7 +862,7 @@ Pod kartais sugenda dėl įvairių priežasčių, taip pat ir dėl paties Pod ap
 
 ### Kaip išvengti 49 Pod klaidos
 
-Ši klaida susijusi su netinkama Pod būsena komandai arba su klaida vykdant insulino suleidimo komandą. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Ši klaida susijusi su netinkama Pod būsena komandai arba su klaida vykdant insulino suleidimo komandą. Anksčiau rekomenduodavome Nightscout sinchronizavimą nustatyti į *tik įkėlimas*, kad būtų išvengta galimų trikčių. Nuo **AAPS** 4.0.2 visada taip ir yra, todėl nieko nustatyti nereikia (žr. [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Perspėjimai „Pompa nepasiekiama“
 
@@ -888,15 +888,15 @@ Saugiausia **AAPS** iš naujo įdiegti tarp dviejų Pod:
 
 Atminkite, kad Omnipod tvarkyklė **pagrindiniame ekrane** rodo įvairių savitų perspėjimų. Dauguma jų yra informaciniai ir juos galima uždaryti, o kai kurie nurodo naudotojui, ką daryti, kad būtų pašalinta perspėjimo priežastis. Toliau pateikta pagrindinių perspėjimų, kuriuos galite matyti, santrauka:
 
-#### No active Pod
+#### Nėra aktyvaus Pod
 
 Neaptikta aktyvi Pod sesija. Šį perspėjimą galima laikinai uždaryti paspaudus **NUTILDYTI**, tačiau jis vis kartosis, kol neaktyvuosite naujo Pod. Aktyvavus Pod, šis perspėjimas automatiškai nutildomas.
 
-#### Pod suspended
+#### Pod sustabdytas
 
 Informacinis perspėjimas, kad Pod sustabdytas.
 
-#### Setting basal profile failed. Insulino tiekimas gali būti sustabdytas! Rankiniu būdu atnaujinkite Pod būseną pompos ekrane ir, jei reikia, atnaujinkite insulino tiekimą.
+#### Nepavyko nustatyti bazės profilio. Insulino tiekimas gali būti sustabdytas! Rankiniu būdu atnaujinkite Pod būseną pompos ekrane ir, jei reikia, atnaujinkite insulino tiekimą.
 
 Informacinis perspėjimas, kad nepavyko nustatyti Pod valandinės bazės profilio. Atidarykite Omnipod pompos ekraną ir paspauskite **Atnaujinti**, tada, jei reikia, **Atnaujinti insulino tiekimą**.
 

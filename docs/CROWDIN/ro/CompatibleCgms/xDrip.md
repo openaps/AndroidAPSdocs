@@ -1,6 +1,6 @@
 # Setări xDrip
 
-If not already set up, download and install the latest xDrip release from the [xDrip releases page](https://github.com/NightscoutFoundation/xDrip/releases).
+Dacă nu l-ați configurat deja, descărcați și instalați cea mai recentă versiune xDrip de pe [pagina de versiuni xDrip](https://github.com/NightscoutFoundation/xDrip/releases).
 
 Dezactivați optimizarea bateriei și permiteți activitatea în fundal pentru aplicația xDrip.
 
@@ -16,15 +16,15 @@ Nu permiteți niciunei alte aplicații să încarce date (glicemie și tratament
 
 #### Dezactivați calibrarea automată și tratamentele
 
-Asigurați-vă că `Automatic Calibration` (7) este dezactivată. If the checkbox for `Automatic Calibration` is checked, activate `Download treatments` (6) once, then remove the checkbox for `Automatic Calibration` and deactivate `Download treatments` again.
+Asigurați-vă că `Automatic Calibration` (7) este dezactivată. Dacă caseta `Automatic Calibration` este bifată, activați o dată `Download treatments` (6), apoi debifați `Automatic Calibration` și dezactivați din nou `Download treatments`.
 
 ![Setări de bază xDrip 2](../images/xDrip_Basic2.png)
 
-Tap `Extra Options`(8)
+Apăsați `Extra Options`(8)
 
-    {admonition} Safety warning
+    {admonition} Avertisment de siguranță
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
+    Trebuie să dezactivați „Upload treatments” (încărcarea tratamentelor) din xDrip, altfel tratamentele pot fi dublate în Nightscout și în AAPSClient, ceea ce duce acolo la valori false pentru COB și IOB.
 
 Dezactivați `Upload treatments`(9) și asigurați-vă că **NU** veți folosi `Back-fill data` (11).
 
@@ -44,11 +44,11 @@ Activați Compatible Broadcast (6).
 
 ![Setări de bază xDrip 4](../images/xDrip_Basic4.png)
 
-If you have also activated `Accept treatments` in xDrip and `Enable broadcasts to xDrip` in AAPS xDrip plugin, then xDrip will receive insulin, carbs and basal rate information from AAPS.
+Dacă ați activat și `Accept treatments` în xDrip și `Enable broadcasts to xDrip` în pluginul xDrip din AAPS, xDrip va primi de la AAPS informații despre insulină, carbohidrați și rata bazală.
 
 Dacă activați `Accept Calibrations`, xDrip va folosi calibrările din AAPS. Fiți atenți când folosiți această funcție cu senzori Dexcom: citiți mai întâi [această pagină](https://navid200.github.io/xDrip/docs/Calibrate-G6.html).
 
-Remember to disable Import Sounds to avoid xDrip making a ringtone every time AAPS sends a basal/profile change.
+Nu uitați să dezactivați Import Sounds, pentru ca xDrip să nu scoată un sunet de fiecare dată când AAPS trimite o schimbare de bazală/profil.
 
 ![Setări de bază xDrip 5](../images/xDrip_Basic5.png)
 
@@ -56,7 +56,7 @@ Remember to disable Import Sounds to avoid xDrip making a ringtone every time AA
 
 #### Identify receiver (identificarea receptorului)
 
-- If you discover problems with local broadcast (AAPS not receiving BG values from xDrip) go to → Hamburger Menu (1) Settings (2) → Inter-app settings (3) → Identify receiver (7) and enter `info.nightscout.androidaps` for AAPS build (if you are using PumpControl build, please enter `info.nightscout.aapspumpcontrol` instead!!).
+- Dacă descoperiți probleme cu transmisia locală (AAPS nu primește valori ale glicemiei de la xDrip), mergeți la → Meniu Hamburger (1) Settings (2) → Inter-app settings (3) → Identify receiver (7) și introduceți `info.nightscout.androidaps` pentru versiunea AAPS (dacă folosiți versiunea PumpControl, introduceți în schimb `info.nightscout.aapspumpcontrol`!!).
 - Atenție: Auto-corectarea tinde uneori să schimbe litera i în majuscula I. **Trebuie să utilizați doar litere mici** când tastați `info.nightscout.androidaps` (sau `info.nightscout.aapspumpcontrol` pentru PumpControl). Un I mare (majusculă) ar împiedica aplicația să primească valori ale glicemiei de la xDrip.
     
     ![Setări xDrip: Basic Inter-app Settings, Identify receiver (identificarea receptorului)](../images/xDrip_InterApp_NS.png)
@@ -68,20 +68,20 @@ Remember to disable Import Sounds to avoid xDrip making a ringtone every time AA
 
 ## Senzorii Dexcom
 
-Everything related to the Dexcom sensor and transmitter themselves (starting, stopping, replacing, calibrating, troubleshooting) is documented and kept up to date in the [xDrip Dexcom documentation](https://navid200.github.io/xDrip/docs/Dexcom_page.html). Follow those instructions for the sensor; the settings connecting xDrip to **AAPS** (described above on this page) are the only AAPS-specific part.
+Tot ce ține de senzorul și transmițătorul Dexcom în sine (pornire, oprire, înlocuire, calibrare, depanare) este documentat și actualizat în [documentația xDrip pentru Dexcom](https://navid200.github.io/xDrip/docs/Dexcom_page.html). Urmați acele instrucțiuni pentru senzor; setările care conectează xDrip la **AAPS** (descrise mai sus pe această pagină) sunt singura parte specifică AAPS.
 
 ### Dexcom G6 și ONE
 
 - Configurați xDrip conform [setărilor recomandate](https://navid200.github.io/xDrip/docs/G6-Recommended-Settings.html).
 - Transmițătorii G6 și ONE pot fi conectați simultan la receptorul Dexcom (sau alternativ la pompa t:slim) și la o aplicație de pe telefonul dumneavoastră.
 - Când folosiți xDrip ca receptor, dezinstalați mai întâi aplicația Dexcom. **Nu puteți conecta în același timp xDrip și aplicația Dexcom la transmițător!**
-- If you need Clarity and want to profit from xDrip features, use the [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) with local broadcast to xDrip, or use xDrip as a Companion app receiving notifications from the official Dexcom app (with possible delays in BG readings).
+- Dacă aveți nevoie de Clarity și doriți să beneficiați de funcțiile xDrip, folosiți [Build Your Own Dexcom App](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) cu transmisie locală către xDrip, sau folosiți xDrip ca aplicație Companion, care primește notificări de la aplicația oficială Dexcom (cu posibile întârzieri ale citirilor glicemiei).
 
-#### Sensor restarts
+#### Reporniri ale senzorului
 
-- xDrip always uses the transmitter's [native algorithm](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) with current transmitters; there is no reason to disable it.
-- [Preemptive restarts](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) only function on old transmitters (firmware 1.6.5.25 or earlier), where they are needed to prevent the sensor stopping after 10 days. Recent (Firefly) transmitters ignore them.
-- Restarting a sensor on a Firefly transmitter requires [removing the transmitter](https://navid200.github.io/xDrip/docs/Remove-transmitter.html) and readings can be significantly in error after the restart, which is dangerous when looping: read [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) in full and [calibrate carefully](https://navid200.github.io/xDrip/docs/Calibrate-after-G6Restart.html).
+- Cu transmițătoarele actuale, xDrip folosește întotdeauna [algoritmul nativ](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) al transmițătorului; nu există niciun motiv să îl dezactivați.
+- [Repornirile preventive](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) funcționează numai pe transmițătoarele vechi (firmware 1.6.5.25 sau mai vechi), unde sunt necesare pentru a împiedica oprirea senzorului după 10 zile. Transmițătoarele recente (Firefly) le ignoră.
+- Repornirea unui senzor cu un transmițător Firefly necesită [scoaterea transmițătorului](https://navid200.github.io/xDrip/docs/Remove-transmitter.html), iar citirile pot fi semnificativ eronate după repornire, ceea ce este periculos când folosiți bucla: citiți integral [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) și [calibrați cu atenție](https://navid200.github.io/xDrip/docs/Calibrate-after-G6Restart.html).
 
 (xdrip-connect-g6-transmitter-for-the-first-time)=
 
@@ -92,30 +92,30 @@ Urmați instrucțiunile:
 - [Pornirea unui transmițător G6 sau ONE](https://navid200.github.io/xDrip/docs/Starting-G6.html)
 - [Oprirea și pornirea unui senzor G6 sau ONE](https://navid200.github.io/xDrip/docs/Dexcom/StartG6Sensor.html)
 - [Scoaterea transmițătorului de pe un senzor](https://navid200.github.io/xDrip/docs/Remove-transmitter.html)
-- [Transmitter lifetime](https://navid200.github.io/xDrip/docs/Transmitter-lifetime.html) can only be extended ([hard reset](https://navid200.github.io/xDrip/docs/Hard-Reset.html)) on rebatteried or modified transmitters, not on Firefly.
+- [Durata de viață a transmițătorului](https://navid200.github.io/xDrip/docs/Transmitter-lifetime.html) poate fi prelungită ([resetare completă](https://navid200.github.io/xDrip/docs/Hard-Reset.html)) numai la transmițătoarele cu baterie înlocuită sau modificate, nu la Firefly.
 
 (xdrip-replace-transmitter)=
 
 #### Înlocuirea unui transmițător
 
 - Opriți receptorul Dexcom original (dacă îl folosiți) și nu îl reporniți înainte ca xDrip să afișeze citiri.
-- Forget the device in xDrip (System Status → Forget Device) AND in the smartphone's Bluetooth settings (shown as DexcomXX where XX are the last two digits of the transmitter serial number).
-- Keep the old transmitter out of Bluetooth range to prevent reconnection.
-- Then follow [Start a G6 or ONE transmitter](https://navid200.github.io/xDrip/docs/Starting-G6.html).
+- Uitați dispozitivul în xDrip (System Status → Forget Device) ȘI în setările Bluetooth ale telefonului (afișat ca DexcomXX, unde XX sunt ultimele două cifre ale numărului de serie al transmițătorului).
+- Țineți transmițătorul vechi în afara razei Bluetooth, pentru a preveni reconectarea.
+- Apoi urmați [Start a G6 or ONE transmitter](https://navid200.github.io/xDrip/docs/Starting-G6.html).
 
 ### Dexcom G7, ONE+ și Stelo
 
 - Urmați [instrucțiunile pentru G7, ONE+ și Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7.html) (este necesară o versiune recentă de xDrip — vedeți pagina din link).
-- See also the [Dexcom G7, ONE+ and Stelo page](../CompatibleCgms/DexcomG7.md) for the available setups with **AAPS**.
+- Vedeți și [pagina Dexcom G7, ONE+ și Stelo](../CompatibleCgms/DexcomG7.md) pentru configurările disponibile cu **AAPS**.
 
 (xdrip-troubleshooting-dexcom-g5-g6-and-xdrip)=
 
 ### Depanare Dexcom și xDrip
 
-- [G6/ONE connectivity troubleshooting](https://navid200.github.io/xDrip/docs/Connectivity-troubleshoot.html)
+- [Depanarea conectivității G6/ONE](https://navid200.github.io/xDrip/docs/Connectivity-troubleshoot.html)
 - [Depanare G7/ONE+/Stelo](https://navid200.github.io/xDrip/docs/Dexcom/G7_Troubleshooting.html)
 - [Problemă la pornirea unui senzor nou](https://navid200.github.io/xDrip/docs/Dexcom/SensorFailedStart.html)
-- Full list: see **Troubleshooting** on the [xDrip Dexcom page](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
+- Lista completă: vedeți **Troubleshooting** pe [pagina xDrip Dexcom](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
 
 ## Libre 1
 
@@ -127,7 +127,7 @@ Urmați instrucțiunile:
     
     - Dezactivați mecanismele watchdogs deoarece vor reseta Bluetooth din telefon și vor întrerupe conexiunea cu pompa.
     
-    ![xDrip Libre Bluetooth Settings 1](../images/xDrip_Libre_BTSettings1.png)
+    ![Setări xDrip Libre Bluetooth 1](../images/xDrip_Libre_BTSettings1.png)
 
 - Puteți încerca să activați următoarele setări (7)
     
@@ -137,22 +137,22 @@ Urmați instrucțiunile:
 
 - Dacă pierdeți cu ușurință conexiunea la punte sau întâmpinați dificultăți la recuperarea conexiunii, **DEZACTIVAȚI-LE** (8).
     
-    ![xDrip Libre Bluetooth Settings 2](../images/xDrip_Libre_BTSettings2.png)
+    ![Setări xDrip Libre Bluetooth 2](../images/xDrip_Libre_BTSettings2.png)
 
 - Lăsați toate celelalte opțiuni dezactivate, cu excepția cazului în care știți de ce doriți să le activați.
     
-    ![xDrip Libre Bluetooth Settings 3](../images/xDrip_Libre_BTSettings3.png)
+    ![Setări xDrip Libre Bluetooth 3](../images/xDrip_Libre_BTSettings3.png)
 
 ### Nivelul bateriei cititorului inteligent Libre
 
-- Battery level of bridges such as MiaoMiao can be displayed in AAPS (not Blucon).
+- Nivelul bateriei punților precum MiaoMiao poate fi afișat în AAPS (nu și pentru Blucon).
 - Detalii pot fi găsite pe pagina [capturi de ecran](#screens-sensor-level-battery).
 
 ### Conectați transmițătorul Libre & porniți senzorul
 
 - Dacă senzorul dumneavoastră solicită acest lucru (Libre 2 EU și Libre 1 US) instalați cel mai recent algoritm în afara procesului.
 
-- Your sensor must be already started using the vendor app or the reader (xDrip cannot start or stop Libre sensors).
+- Senzorul dumneavoastră trebuie să fie deja pornit cu aplicația producătorului sau cu cititorul (xDrip nu poate porni sau opri senzorii Libre).
 
 - Setați sursa de date pe Libre Bluetooth.
     
@@ -190,4 +190,4 @@ Urmați instrucțiunile:
 
 - Puteți adăuga `BgReading:d,xdrip libre_receiver:v` sub Less Common Settings->Extra Logging Settings->Extra tags for logging. Aceasta va înregistra mesaje de eroare suplimentare pentru a depana problema.
 
-![xDrip LibreLink logging](../images/Libre2_Tags.png)
+![Jurnalizarea xDrip LibreLink](../images/Libre2_Tags.png)

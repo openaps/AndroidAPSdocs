@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Kompatibilné telefóny
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@ Používateľom sa dôrazne odporúča, aby si z bezpečnostných dôvodov udrž
 
 ## Zoznam testovaných telefónov
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Prispejte vyplnením [formulára Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) a pridajte svoju zostavu!
+Vedieme zoznam [otestovaných zostáv hardvéru](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), ktorý si môžete [prezrieť v prívetivom rozhraní](https://aaps-tested-hardware.ezebetes.com/). Prispejte vyplnením [formulára Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) a pridajte svoju zostavu!
 
 Tento zoznam poskytuje spätnú väzbu od používateľov o používaní telefónu spolu s **AAPS** a danou pumpou a CGM. Môže vám pomôcť skontrolovať, či váš telefón/pumpu/systém CGM úspešne používajú iní používatelia.
 

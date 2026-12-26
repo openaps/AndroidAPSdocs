@@ -2,9 +2,9 @@
 
 SSS'ye soru ekleme: Bu [talimatları](../SupportingAaps/HowToEditTheDocs.md) izleyin
 
-## General
+## Genel
 
-### Can I just download the AAPS installation file?
+### AAPS kurulum dosyasını indirebilir miyim?
 
 Hayır. AAPS için indirilebilir bir apk dosyası yoktur. Uygulamayı kendiniz [oluşturmanız](../SettingUpAaps/BuildingAaps.md) gerekir. Nedeni ise:
 
@@ -16,7 +16,7 @@ Bu yüzden apk'ler mevcut değildir.
 
 (FAQ-how-to-begin)=
 
-### How to begin?
+### Nasıl başlamalı?
 
 [AAPS ile başlamaya hazırlık](../Getting-Started/PreparingForAaps.md) sayfasıyla başlayın: bu sayfa aşağıdaki her şeyi daha ayrıntılı anlatır.
 
@@ -32,7 +32,7 @@ Her şeyden önce, **döngülenebilir donanım bileşenleri almanız** gerekir:
 
 ### Döngü kullanımında hangi pratik konular var?
 
-#### Password protection
+#### Parola koruması
 
 Ayarlarınızın kolayca değiştirilmesini istemiyorsanız, onları bir parola, bir PIN veya telefonunuzun biyometrik kimlik doğrulaması (parmak izi, yüz) ile koruyabilirsiniz. **Ayarlar** > **Koruma** > **Ayar koruması**'nı açın ve koruma türünü seçin. Aynı yerde uygulamanın tamamını veya yalnızca bolusları da koruyabilirsiniz. Ayrıntılar için [Ayar koruması](#Preferences-settings-protection) bölümüne bakın.
 
@@ -90,7 +90,7 @@ Bantlayabilirsiniz. Yaygın CGM sistemleri için önceden delinmiş birkaç çe�
 
 Sabitleyebilirsiniz. CGM/FGM'yi bir bantla sabitleyen üst kol bilezikleri de satın alabilirsiniz (Google, eBay veya Amazon'da arama yapın).
 
-## APS algorithm
+## APS algoritması
 
 ### Profilimde farklı bir İES olmasına rağmen OpenAPS AMA neden "dia: 3" gösteriyor?
 
@@ -100,9 +100,9 @@ Sabitleyebilirsiniz. CGM/FGM'yi bir bantla sabitleyen üst kol bilezikleri de sa
 
 AMA algoritmasında, İES aslında 'insülin etkisinin süresi' anlamına gelmez. Eskiden İES'e bağlı olan bir parametredir. Şimdi ise 'düzeltme bolusunun ne zaman biteceği' anlamına geliyor. AİNS'in hesaplanmasıyla ilgisi yoktur. OpenAPS SMB'de artık bu parametreye gerek yoktur.
 
-## Other settings
+## Diğer ayarlar
 
-### Nightscout settings
+### Nightscout ayarları
 
 (FAQ-nsclient-blocked)=
 
@@ -116,7 +116,7 @@ NSClient durumu, neden veri gönderilmediğini gösterir:
 
 [NSClient bağlantı ayarlarını](#Preferences-nsclient) kontrol edin: **Hücresel veri kullan**, **Roaming kullan**, **WiFi kullan**, **WiFi SSID**, **Pildeyken senk. yap** ve **Şarj olurken senk. yap**.
 
-### CGM settings
+### CGM ayarları
 
 (FAQ-advanced-filtering)=
 
@@ -124,9 +124,9 @@ NSClient durumu, neden veri gönderilmediğini gösterir:
 
 **SMB'yi her zaman etkinleştir** ve **Karbonhidratlardan sonra SMB'yi etkinleştir** yalnızca [güvenilir bir KŞ veri kaynağı](#GettingStarted-TrustedBGSource) ile kullanılabilir: **AAPS**'e değerlerin hangi sensörden geldiğini bildirebilen bir sensör ve CGM uygulaması. Diğer tüm KŞ kaynaklarında **AAPS** bu iki seçeneği kapatır ve bu mesajı gösterir. Güvenilir kaynaklar listesini kontrol edin. Sensörünüz listede varsa, onun için gösterilen CGM uygulamalarından birini kullandığınızdan emin olun. Ayrıca bkz. [Kan şekeri verilerini yumuşatma](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
-### Pump
+### Pompa
 
-#### Batteries
+#### Piller
 
 Döngü, pompa pilini normal kullanımdan daha hızlı tüketebilir, çünkü sistem Bluetooth üzerinden elle kullanan birinden çok daha fazla iletişim kurar. İletişim zorlaştığı için pili %25'e düştüğünde değiştirmek en iyisidir. Nightscout sitenizdeki PUMP_WARN_BATT_P değişkenini kullanarak pompa pili için uyarı alarmları ayarlayabilirsiniz. Pil ömrünü artırmanın püf noktaları şunları içerir:
 
@@ -147,23 +147,23 @@ Rezervuar doğrudan pompada değiştirilir, ardından değişiklik **AAPS**'e ka
 
 Telefonunuz için AAPS duvar kağıdını [Telefonlar sayfasında](#Phones-phone-wallpaper) bulabilirsiniz.
 
-### Daily usage
+### Günlük kullanım
 
 Aşağıdaki durumların çoğu bir kez [senaryo](#scenes) olarak hazırlanabilir: senaryo, profili, geçici hedefi ve diğer ayarları tek dokunuşla değiştiren bir ön ayardır. **AAPS** hazır şablonlar sunar, örneğin *Egzersiz*, *Uyku*, *Alkol* veya *Banyo yapma*.
 
-#### Hygiene
+#### Hijyen
 
 (what-to-do-when-taking-a-shower-or-bath)=
 
-##### What to do when taking a shower or bath?
+##### Duş alırken veya banyo yaparken ne yapmalı?
 
 Duş veya banyo yaparken pompayı çıkarabilirsiniz. Bu kısa süre için buna ihtiyacınız olmayabilir, ancak AİNS hesaplamalarının doğru olması için AAPS'e bağlantınızın kesildiğini söylemelisiniz. [Yukarıdaki açıklamaya](#FAQ-disconnect-pump) bakın. *Banyo yapma* [senaryo](#scenes) şablonu bunu sizin için yapar.
 
-#### Work
+#### İş
 
 İşinize bağlı olarak, iş günlerinde farklı tedavi faktörleri kullanmayı tercih edebilirsiniz. Bir döngü kullanıcısı olarak, tipik bir iş gününüz için bir [profil değişimi](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) yapmayı düşünmelisiniz. Örneğin, daha az zorlu bir işiniz varsa (örneğin, masada oturmak) %100'den yüksek bir profile veya tüm gün aktif ve ayaktaysanız %100'den az bir profile geçebilirsiniz. Normalden çok daha erken veya geç çalışıyorsanız ya da farklı vardiyalarda çalışıyorsanız, yüksek veya düşük bir geçici hedef ya da [profilinizde zaman kaydırma](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile) da düşünebilirsiniz. İkinci bir profil de oluşturabilirsiniz (ör. 'ev' ve 'iş günü') ve her gün gerçekten ihtiyacınız olan profile profil değişimi yapabilir ya da iş günü ayarlarınızı bir [senaryo](#scenes) olarak kaydedebilirsiniz.
 
-### Leisure activities
+### Boş zaman etkinlikleri
 
 (FAQ-sports)=
 
@@ -185,11 +185,11 @@ Bu ayarlarda önceden ve sonradan hazırlık önemlidir. Değişiklikleri sporda
 
 Profil değişiminin yüzdesi, aktivite geçici hedefinizin değeri ve değişiklikler için en iyi zaman kişiden kişiye değişir. Sizin için doğru değeri arıyorsanız güvenli taraftan başlayın (daha düşük yüzde ve daha yüksek GH ile başlayın).
 
-#### Sex
+#### Cinsel ilişki
 
 Pompayı 'özgür' olabilmek için kaldırabilirsiniz, ancak AAPS'e AİNS hesaplamalarının doğru olması için söylemelisiniz. [Yukarıdaki açıklamaya](#FAQ-disconnect-pump) bakın.
 
-#### Drinking alcohol
+#### Alkol tüketimi
 
 Algoritma alkolden etkilenen KŞ'yi doğru bir şekilde tahmin edemediği için kapalı döngü modunda alkol içmek risklidir. Bunu yönetmek için AAPS'teki aşağıdaki işlevlerle kendi yönteminizi denemeniz gerekir:
 
@@ -221,23 +221,23 @@ Geceleri farklı ayarlar istiyorsanız (örneğin daha yüksek bir hedef), *Uyku
 
 #### Seyahat
 
-##### How to deal with time zone changes?
+##### Saat dilimi değişiklikleriyle nasıl başa çıkılır?
 
 Dana R ve Dana R Korean ile hiçbir şey yapmanıza gerek yok. Diğer pompalar için daha fazla ayrıntıyı [Saat dilimi değişikliği ve yaz saati uygulaması](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md) sayfasında bulabilirsiniz.
 
-### Medical topics
+### Tıbbi konular
 
-#### Hospitalization
+#### Hastaneye yatış
 
 AAPS ve kendin yap (DIY) döngü hakkında klinisyenlerinizle bilgi paylaşmak isterseniz, [Klinisyenler İçin – AAPS'e Genel Giriş ve Kılavuz](../UsefulLinks/ClinicianGuideToAaps.md) belgesini yazdırabilirsiniz.
 
 #### Endokrinoloğunuzla randevu
 
-##### Reporting
+##### Raporlama
 
 Nightscout raporlarınızı (https://YOUR-NS-SITE.com/report) gösterebilir veya [Nightscout Reporter](https://nightscout-reporter.zreptil.de/)'ı kontrol edebilirsiniz.
 
-## Frequent questions on Discord and their answers...
+## Discord'da sıkça sorulan sorular ve cevapları...
 
 ### Sorunum burada listelenmemiş.
 
@@ -247,7 +247,7 @@ Bkz. [Nereden yardım alabilirim?](../GettingHelp/WhereCanIGetHelp.md) Çözüm�
 
 (FAQ-build-errors)=
 
-#### I have problems, errors building the app.
+#### Uygulamayı oluştururken sorunlarım, hatalarım var.
 
 Lütfen **AAPS**'i oluşturma yönteminize uygun sorun giderme sayfasına bakın (bkz. [AAPS'i oluşturma](../SettingUpAaps/BuildingAaps.md)):
 
@@ -256,7 +256,7 @@ Lütfen **AAPS**'i oluşturma yönteminize uygun sorun giderme sayfasına bakın
 
 (FAQ-build-error-file-name-too-long)=
 
-#### Build error: file name too long
+#### Derleme hatası: dosya adı çok uzun
 
 Bu hata Android Studio ile oluştururken görülebilir: oluşturma, dosya adının çok uzun olduğunu belirten bir hatayla durur. Olası çözümler: Kaynak dosyalarınızı sürücünüzün kök dizinine daha yakın bir dizine taşıyın (ör. "C:\src\AndroidAPS").
 
@@ -277,9 +277,9 @@ Mühendislik modunu açmak için:
 
 İpucu: Mevcut bir günlük dosyasının bir kopyasını alın ve onu "engineering_mode" olarak yeniden adlandırın (not: dosya uzantısı olmayacak).
 
-### Objectives
+### Görevler
 
-#### I'm stuck on an objective and need help.
+#### Bir göreve takıldım ve yardıma ihtiyacım var.
 
 Önce [Görevleri tamamlama](../SettingUpAaps/CompletingTheObjectives.md) sayfasını okuyun. Hâlâ takıldıysanız, soruların ve yanıtların ekran görüntüsünü alın ve Discord AAPS kanalında paylaşın. Hangi seçenekleri seçtiğinizi (veya seçmediğinizi) ve nedenini söylemeyi unutmayın. İpuçları ve yardım alacaksınız ancak yanıtları bulmanız gerekecek.
 
@@ -310,7 +310,7 @@ Bu yalnızca ana parolayı sıfırlar. Ayar, uygulama veya bolus parolası ya da
 
 (FAQ-where-are-settings-files)=
 
-#### Where can I find settings files?
+#### Ayar dosyalarını nerede bulabilirim?
 
 Ayar dosyaları, [kurulum sihirbazında](#SetupWizard-StoragePermission) seçtiğiniz AAPS dizininin `preferences` alt klasöründe saklanır (örneğin `/internal storage/AAPS/preferences`). Bir bulut klasörü (Google Drive) ayarladıysanız, dışa aktarılan dosyalarınız oraya da kaydedilebilir. Bkz. [Yedek oluşturma ve geri yükleme](../Maintenance/ExportImportSettings.md).
 
@@ -397,7 +397,7 @@ Bazı cihazların da yanıt vermeyen bağlantıları da vardır (AAPS, bağlı o
 
 #### Nightscout web sitesinde girdiğim tedaviler uygulanmıyor
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Bunun yerine tedavileri eşleştirilmiş bir **AAPSClient**'ta girin.
+**AAPS** değişiklikleri Nightscout web sitesinden veya diğer uygulamalardan değil, yalnızca eşleştirilmiş istemcilerden alır (bkz. [Ana birimin Nightscout'tan aldıkları](#client-master-control-hardened-mode)). Bunun yerine tedavileri eşleştirilmiş bir **AAPSClient**'ta girin.
 
 ### Alarmlar ve uyarılar
 

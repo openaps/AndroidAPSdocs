@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Совместимые телефоны
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@
 
 ## Список проверенных телефонов
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Помогите нам: заполните [форму Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) и добавьте свой набор устройств!
+Мы ведем список [проверенных наборов устройств](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true), который можно [просматривать в удобном интерфейсе](https://aaps-tested-hardware.ezebetes.com/). Помогите нам: заполните [форму Google](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) и добавьте свой набор устройств!
 
 В этом списке пользователи рассказывают, как работает телефон с **AAPS** и определенной помпой и CGM. Он поможет проверить, использовали ли уже другие пользователи ваш телефон / помпу / CGM успешно.
 

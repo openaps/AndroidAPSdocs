@@ -37,7 +37,7 @@
 
 **AAPS** 需要一些权限才能正常运行。向导把这些权限集中在一个“**需要权限**”面板上，每一项都有自己的“**允许**”按钮。请逐项授予权限——完成后，每一项旁边的图标会变成对勾。
 
-![Permissions](../images/setup-wizard/Wizard-Permissions.png)
+![权限](../images/setup-wizard/Wizard-Permissions.png)
 
 ### 电池优化
 
@@ -51,7 +51,7 @@
 
 (SetupWizard-StoragePermission)=
 
-### AAPS Directory
+### AAPS目录
 
 **AAPS** 需要将其设置和日志信息保存在智能手机的永久存储中。永久存储意味着即使在重新启动智能手机后，信息仍然可用。其他信息只是丢失了，因为它们没有被保存到永久存储中。
 
@@ -70,7 +70,7 @@
 
 ![允许访问该文件夹](../images/setup-wizard/Wizard-Permissions-Directory-Allow.png)
 
-### Notifications
+### 通知
 
 如果应用程序想要向您发送通知，Android 需要特殊权限。
 
@@ -261,11 +261,11 @@ _例如_，您的血糖目标是在您的配置文件中单独配置的。
 
 从 **AAPS** 版本 4 开始，运行 **AAPSClient** 的客户端设备可以与这部手机（**主机**）**配对**，并通过 Nightscout 发送签名指令来控制它。这是远程控制 **AAPS** 的新推荐方式——完整说明和设置方法请参见 [主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
 
-您现在无需在此界面上进行任何配置；以后您可以随时在 **管理 → 已授权的客户端** 中配对客户端。 Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+您现在无需在此界面上进行任何配置；以后您可以随时在 **管理 → 已授权的客户端** 中配对客户端。在您于那里开启**允许客户端控制**之前，客户端控制处于关闭状态。然后，您可以用**二维码**（它也会在客户端上设置 Nightscout）或 **PIN 码**添加客户端，并为它分配一个**角色**。
 
 - “**已授权的客户端**”— 管理允许控制这部主机的已配对客户端设备。
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+该界面还会说明此手机如何使用 Nightscout：它只通过客户端控制接收来自其他手机的更改，不接收来自 Nightscout 网站或其他应用的更改，并且会把所有数据上传到 Nightscout。要在新手机上加载历史数据，请使用 NSClient 中的**完全同步**。请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)。
 
 ![客户端控制](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -292,7 +292,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 设置好这些值后，点击“**下一步**”进入下一个界面：
 
-![Patient](../images/setup-wizard/Wizard-PatientType.png)
+![患者](../images/setup-wizard/Wizard-PatientType.png)
 
 ## 胰岛素
 
@@ -334,7 +334,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![血糖数据源](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". 在下面的例子中，选择的是 **BYODA**。有些来源在这一步无需配置，所以您通常可以直接进入下一个界面：
+选择一个来源后，它的卡片会展开，并显示“**打开插件**”，用于打开该来源自己的界面。有设置的来源（例如 **xDrip+** 或 **BYODA**）还会显示“**设置**”。在下面的例子中，选择的是 **BYODA**。有些来源在这一步无需配置，所以您通常可以直接进入下一个界面：
 
 ![血糖来源设置](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
@@ -385,7 +385,7 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 
 点击“**ISF**”，输入您的 [ISF 值](#your-aaps-profile-insulin-sensitivity-factor)：
 
-![ISF](../images/setup-wizard/Wizard-Profile-ISF.png)
+![ISF胰岛素敏感系数](../images/setup-wizard/Wizard-Profile-ISF.png)
 
 点击“**BAS**”，输入您的 [基础率值](#your-aaps-profile-basal-rates)：
 
@@ -405,7 +405,7 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 
 点击左上角的“**X**”关闭编辑器。然后，配置文件摘要会显示它的名称、每日基础率总量（∑）、单位，以及 IC 和 ISF 值及其图表：
 
-![Save](../images/setup-wizard/Wizard-Profile-Save.png)
+![保存](../images/setup-wizard/Wizard-Profile-Save.png)
 
 ```{admonition} Several defined but only one active profile
 :class: note
@@ -480,7 +480,7 @@ OpenAPS AMA 是最基本的算法，它不支持用微型大剂量来纠正高�
 
 请保持选择“**灵敏度 Oref1**”作为标准灵敏度插件：
 
-![Sensitivity](../images/setup-wizard/Wizard-Sensitivity.png)
+![灵敏度](../images/setup-wizard/Wizard-Sensitivity.png)
 
 如果点击“**设置**”，您可以查看吸收设置；默认值（_例如_ 6 小时的吸收截止时间）暂时就可以。
 

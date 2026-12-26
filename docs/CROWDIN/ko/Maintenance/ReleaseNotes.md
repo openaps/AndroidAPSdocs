@@ -58,107 +58,107 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 
 (version402)=
 
-## Version 4.0.2
+## 버전 4.0.2
 
-Release date: XX-12-2026
+출시일: XX-12-2026
 
-4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+4.0.2에서는 메인 휴대폰이 Nightscout를 사용하는 방식이 바뀝니다. 업데이트하기 전에 [메인 휴대폰은 Nightscout에 업로드만 합니다](#v4changes-nightscout-upload-only)를 읽으십시오.
 
-4.0.2 needs **Nightscout 15.0.9** or newer. Please update Nightscout first, see [Food is shared through Nightscout](#v4changes-food-sync).
+4.0.2에는 **Nightscout 15.0.9** 이상이 필요합니다. 먼저 Nightscout를 업데이트하십시오. [음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync)를 참조하십시오.
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+메인 휴대폰은 Nightscout 웹사이트나 다른 앱에서 입력한 처치, 임시 목표, 프로파일 변경, 실행 모드 변경을 더 이상 받지 않습니다. 다른 휴대폰에서 변경하려면 페어링된 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)를 사용하고 메인 휴대폰에서 **클라이언트 제어 허용**을 켜십시오.
 ```
 
-**Changed**
+**변경됨**
 
 - Nightscout @MilosKozak:
-  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
-  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
-  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
-  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
-  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
-  - A notification explains the change once after the update, on the main phone and on AAPSClient
-  - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
-- Food @MilosKozak:
-  - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
-  - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+  - 메인 휴대폰은 혈당을 포함한 모든 데이터를 항상 업로드합니다. 업로드, Nightscout에서 데이터 받기, 웹소켓에 대한 설정이 제거됨([설정](#Preferences-nsclient-synchronization))
+  - 메인 휴대폰은 Nightscout에서 혈당(Nightscout가 혈당 출처일 때), 음식 목록, 전체 동기화의 데이터만 받습니다. 강화 모드라고 부르던 것이 이제 항상 켜져 있음([마스터가 Nightscout에서 받는 것](#client-master-control-hardened-mode))
+  - **클라이언트 제어 허용**은 간단 모드에서도 기본적으로 꺼져 있습니다. 이 스위치는 **관리 → 허가된 클라이언트**와 NSClient 설정에 있습니다. 페어링된 클라이언트가 있는 메인 휴대폰에서는 켜진 상태로 유지됨
+  - 메인 휴대폰은 클라이언트 제어가 켜져 있거나 Nightscout가 혈당 출처일 때만 웹소켓을 열어 두며, 그렇지 않으면 5분마다 Nightscout를 확인함
+  - 전체 동기화는 AAPS 마스터가 기록한 데이터만 가져옵니다. `AAPS/extra`에 `full_sync_all` 파일이 있으면 한 번의 전체 동기화에서 모든 것을 가져옴([NSClient 문제 해결](#troubleshooting-nsclient-full-sync-nothing))
+  - 업데이트 후 메인 휴대폰과 AAPSClient에서 변경 사항을 설명하는 알림이 한 번 표시됨
+  - Nightscout 15.0.9 이상이 필요합니다. 이전 버전의 Nightscout에서는 AAPS가 알림을 표시합니다([음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync))
+- 음식 @MilosKozak:
+  - Nightscout에서 추가하거나 변경한 음식은 전체 동기화 없이 AAPS로 들어옵니다 (#5675)
+  - 메인 휴대폰은 음식 변경 사항을 Nightscout에 업로드합니다. 보호자 역할로 페어링된 AAPSClient는 메인 휴대폰을 통해 음식을 변경합니다([음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync))
+- [장면](../DailyLifeWithAaps/Scenes.md): 실행 중인 장면의 프로파일 퍼센트가 5 단위로 변경됨 @MilosKozak
 
 **기여자**
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+전체 변경 기록: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## 버전 4.0.1
 
-Release date: 30-11-2026
+출시일: 30-11-2026
 
-4.0.1 is mostly a fix release for 4.0.0. Please update.
+4.0.1은 주로 4.0.0의 문제를 수정한 릴리스입니다. 업데이트하십시오.
 
-**New**
+**새 기능**
 
-- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
-- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
-- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
-- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
-- Pumps: a pump that does not answer any more can be removed @MilosKozak
-- DanaR: low reservoir option @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
-- Language: Hebrew added @MilosKozak
+- [메인 화면](#the-homescreen): 더 차분한 디자인. 혈당이 위쪽에 고정되고, 기저, SMB, 처치가 혈당 그래프에 그려지며, 선이 더 차분해지고 격자가 점으로 표시됨 @MilosKozak
+- [전체 검색](../DailyLifeWithAaps/GlobalSearch.md): 최근 검색어 표시, 각각 삭제 가능 @olorinmaia
+- 알림 읽기를 통한 [Eversense 365](../CompatibleCgms/Eversense.md)(미국 외 지역) @BernhardRo
+- xDrip: Libre 3 소스를 Libre 3로 인식 @ahaarrestad
+- [통계](../Maintenance/Reviewing.md): eA1c와 GMI를 mmol/mol로도 표시; PGR은 논문의 공식을 사용 @MilosKozak
+- 펌프: 더 이상 응답하지 않는 펌프를 제거할 수 있음 @MilosKozak
+- DanaR: 레저버 부족 옵션 @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): 프라임/채우기 복원 @MilosKozak
+- [장면](../DailyLifeWithAaps/Scenes.md): 수면 템플릿에 임시 목표 추가 @MilosKozak
+- 언어: 히브리어 추가 @MilosKozak
 
-**Fixes**
+**수정 사항**
 
-- Pumps @MilosKozak:
-  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
-  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
-  - Omnipod DASH: a bolus of 16.15 U is no longer refused
-  - Profile write: a write the pump did not do is not reported as done
-  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
-  - Combo: every pump error lockout ends after its timeout
-- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
-- Loop and calculation @MilosKozak:
-  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
-  - An error in a graph step or in the AMA log no longer skips the loop run
-  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
-  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
-- Nightscout and clients @MilosKozak:
-  - One bad treatment no longer stops the sync, and "no end" durations stay
-  - A space in the Nightscout address no longer crashes the app
-  - An upgraded AAPSClient keeps the DIA of its records
-  - A client that stopped uploading no longer shows its last battery level
-  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
-- Protection and settings @MilosKozak:
-  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
-  - Settings store: safer writes and Keystore handling
-  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
-  - SMS Communicator stays enabled after an upgrade from 3.x
-  - Import: the insulin of a 3.x backup is added to the insulin list
-- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
-- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
-- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
-- Site picker: the location names are translated @olorinmaia
-- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
-- No white flash between screens @mcnelson
-- NS food: a decimal value no longer loses the whole food list @Philoul
-- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
-- BG values are rounded, not truncated @MilosKozak
-- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
-- Translations: thanks to all translators on Crowdin
+- 펌프 @MilosKozak:
+  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: 응답이 유실된 볼러스, 임시 기저 또는 확장 볼러스를 펌프에서 확인하고, 중지된 볼러스는 실제로 주입된 양만 계산
+  - Dana RS/i: 이전 본딩이나 두 번째 펌프 확인 응답 때문에 페어링이 실패하지 않음
+  - Omnipod DASH: 16.15 U 볼러스가 더 이상 거부되지 않음
+  - 프로파일 쓰기: 펌프가 실행하지 않은 쓰기를 완료된 것으로 보고하지 않음
+  - [인슐린 변경](../AdvancedOptions/InsulinConcentration.md): 펌프에 새 농도가 적용될 때까지 알람을 울리고 주입하지 않음
+  - Combo: 모든 펌프 오류 잠금이 제한 시간 후 해제됨
+- [Carelevo](../CompatiblePumps/CareLevo.md): 인슐린 채우기 가이드가 공식 앱과 같이 1 mL를 사용 @Kisu-Choi
+- 루프와 계산 @MilosKozak:
+  - [동적 ISF](../DailyLifeWithAaps/DynamicISF.md): TDD가 0이어도 루프가 멈추지 않음
+  - 그래프 단계나 AMA 로그의 오류로 루프 실행을 건너뛰지 않음
+  - AutoISF: SMB 주입 비율 혈당 범위가 프로파일 단위로 표시됨
+  - Autotune: 확장 볼러스, 혈당 데이터가 없는 날, 작용 중인 인슐린이 없는 ISF 지점에 대한 수정
+- Nightscout와 클라이언트 @MilosKozak:
+  - 잘못된 처치 하나 때문에 동기화가 멈추지 않으며, "종료 없음" 기간이 유지됨
+  - Nightscout 주소에 공백이 있어도 앱이 충돌하지 않음
+  - 업그레이드한 AAPSClient가 기록의 DIA를 유지
+  - 업로드를 멈춘 클라이언트의 마지막 배터리 잔량을 더 이상 표시하지 않음
+  - Nightscout, 워치, 자동화에서 레저버가 0 대신 "알 수 없음"일 수 있음
+- 보안과 설정 @MilosKozak:
+  - 모든 요청에 하나의 입력 창, 마스터 비밀번호는 항상 사용 가능, 시스템이 지문 인식을 중단하면 지문을 다시 요청
+  - 설정 저장소: 더 안전한 쓰기와 Keystore 처리
+  - 플러그인을 전환할 때 검색에서도 설정 비밀번호를 물음([구성](../SettingUpAaps/ConfigBuilder.md) 참조)
+  - 3.x에서 업그레이드한 후에도 SMS 통신기가 활성화된 상태로 유지됨
+  - 가져오기: 3.x 백업의 인슐린이 인슐린 목록에 추가됨
+- 알림: 동작이 없는 긴급 알람을 밀어서 지우면 소리가 멈춤 @jbr7rr
+- 자동화: 새 혈당 조건이 가장 낮은 값에서 시작하고, 트리거 편집기에서 선택한 항목이 바로 표시됨 @sashasochka @olorinmaia
+- 그래프: 이력이 적어도 혈당 아래의 그래프가 혈당 그래프의 확대/축소를 따름 @olorinmaia; 최신 측정값이 더 이상 누락되지 않음 @MilosKozak
+- 위치 선택기: 위치 이름이 번역됨 @olorinmaia
+- 메인 화면: 상태 수준 색상, 스크롤되는 입력 버튼, Samsung Now bar 텍스트 @premnirmal
+- 화면 전환 시 흰색 깜박임 없음 @mcnelson
+- NS 음식: 소수 값 때문에 음식 목록 전체가 사라지지 않음 @Philoul
+- 오른쪽에서 왼쪽으로 쓰는 언어: 그래프는 왼쪽에서 오른쪽으로 유지되고, 증분의 부호가 앞에 유지됨 @MilosKozak
+- 혈당 값을 버림이 아니라 반올림으로 처리 @MilosKozak
+- 화면의 여러 작은 수정: 짧은 창, 긴 이름, 가로 모드, 밝은 테마 @MilosKozak
+- 번역: Crowdin의 모든 번역자에게 감사드립니다
 
 **기여자**
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+전체 변경 기록: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 

@@ -1,5 +1,5 @@
 (client-master-control)= (master-client-control-signed-remote-control)=
-# Master ↔ Client control
+# Upravljanje glavni uređaj ↔ klijent
 
 Od verzije 4 **AAPS-a** telefon pratitelja s aplikacijom **AAPSClient** može mnogo više od toga da samo *najavi* tretmane putem Nightscouta: kada je **uparen** s glavnim telefonom, može slati **potpisane naredbe** koje glavni telefon (**glavni uređaj**) provjerava, potvrđuje i izvršava – uključujući isporuku **bolusa inzulina** na pumpi glavnog uređaja.
 
@@ -41,7 +41,7 @@ Glavno načelo je **glavni uređaj odlučuje**:
 - **Uloga za svakog klijenta**: vi odlučujete što svaki klijent smije raditi, od *Samo čitanje* do *Admin* – pogledajte [Uloge klijenata](#client-master-control-roles).
 - **Bolus inzulina s klijenta**: glavni uređaj ga isporučuje na svojoj pumpi, a klijent prikazuje napredak isporuke.
 - **Glavni uređaj odlučuje**: svaku radnju ograničava prema vlastitim ograničenjima i piše potvrdu koja se prikazuje na klijentu.
-- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
+- **Terapiju mijenjaju samo upareni klijenti**: glavni uređaj ne prihvaća tretmane ni promjene upisane izravno u Nightscout — pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode).
 - **Svaki klijent dobiva vlastiti Nightscout token** samo s pravima koja klijentu trebaju – pogledajte [Vlastiti Nightscout token klijenta](#client-master-control-own-token).
 - **Glavni uređaj nije dostupan**: radnje su blokirane uz jasnu poruku.
 - **Opoziv klijenta** traži jedan dodir (za svakog klijenta), a prekidačem na glavnom uređaju možete zaustaviti sve klijente.
@@ -57,7 +57,7 @@ Radnje koje se mogu pokrenuti s klijenta: **bolus**, **ugljikohidrati / eUH**, *
 - **Glavni uređaj** koristi uobičajenu verziju `full` aplikacije **AAPS** i spojen je na vašu pumpu.
 - **Glavni uređaj** koristi **NSClientV3** s vašim Nightscoutom i prikazuje *povezano*. Dajte mu **administratorski token** vašeg Nightscouta: s njim glavni uređaj može za svakog klijenta izraditi vlastiti token i prikazati ga klijentu kao QR kod.
 - **Klijent** koristi **[AAPSClient](AapsClient.md)** (ili **AAPSClient2** / **AAPSClient3** za dodatne pacijente – pogledajte [O aplikacijama AAPSClient, AAPSClient2 i AAPSClient3](#remotecontrol-aapsclient-versions)). Mora koristiti **isti** Nightscout. Ako ga postavite QR kodom glavnog uređaja, klijent dobiva adresu Nightscouta i token od glavnog uređaja; inače najprije sami postavite **NSClientV3** na njemu.
-- Websockets su **obavezni** za daljinsko upravljanje s **AAPSClienta**, na oba telefona. Naredba vrijedi samo nekoliko sekundi: bez WebSocketsa ne uspije, umjesto da stigne prekasno. A client always uses a websocket. The master uses one while **Allow client control** is on. Vaš Nightscout poslužitelj mora podržavati WebSockets.
+- Websockets su **obavezni** za daljinsko upravljanje s **AAPSClienta**, na oba telefona. Naredba vrijedi samo nekoliko sekundi: bez WebSocketsa ne uspije, umjesto da stigne prekasno. Klijent uvijek koristi websocket. Glavni uređaj koristi ga dok je uključeno **Dopusti upravljanje s klijenta**. Vaš Nightscout poslužitelj mora podržavati WebSockets.
 ```
 
 Uparivanje i sinkronizacija dvije su različite stvari:
@@ -74,7 +74,7 @@ Uparivanje i sinkronizacija dvije su različite stvari:
 
 Na glavnom uređaju otvorite zaslon **Upravljanje** i odaberite **Ovlašteni klijenti**.
 
-Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). To je glavni prekidač za isključivanje: kada je isključen, nijedan klijent ne može slati naredbe, ali upareni klijenti ostaju spremljeni, pa ga kasnije možete ponovno uključiti. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
+Uključite **Dopusti upravljanje s klijenta** (zadano je **isključeno**, i u [jednostavnom načinu rada](#preferences-simple-mode)). To je glavni prekidač za isključivanje: kada je isključen, nijedan klijent ne može slati naredbe, ali upareni klijenti ostaju spremljeni, pa ga kasnije možete ponovno uključiti. Isti prekidač nalazi se i u postavkama NSClienta, pod **Daljinsko upravljanje**. Gumb **+** prikazuje se samo dok je prekidač uključen.
 
 ![Zaslon Ovlašteni klijenti na glavnom uređaju](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ QR kod glavnog uređaja možete skenirati na dva mjesta:
 
 Prvi put **AAPSClient** traži dopuštenje za **kameru**. Ako ga odbijete, zaslon kaže da je kamera potrebna, a možete je dopustiti gumbom **Pokušaj ponovno** ili se umjesto toga upariti PIN-om.
 
-Usmjerite kameru prema kodu. Klijent prikazuje što kod radi – adresu Nightscouta i, za kod koji uparuje, glavni uređaj s kojim se uparuje – i pita „**Koristiti ovaj kod?**“. Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. Kod koji uparuje ujedno i uparuje telefon; telefon se javlja glavnom uređaju čim se spoji na Nightscout.
+Usmjerite kameru prema kodu. Klijent prikazuje što kod radi – adresu Nightscouta i, za kod koji uparuje, glavni uređaj s kojim se uparuje – i pita „**Koristiti ovaj kod?**“. Dodirnite **Koristi**: klijent uključuje **NSClientV3** i zamjenjuje svoju Nightscout adresu i token onima iz koda. Kod koji uparuje ujedno i uparuje telefon; telefon se javlja glavnom uređaju čim se spoji na Nightscout.
 
 ![Korak čarobnjaka Postavljanje s glavnog uređaja na klijentu](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Telefoni postavljeni s **QR kod: samo Nightscout** navedeni su ispod klijenata, 
 
 Svaki upareni klijent ima **ulogu**. Glavni uređaj je provjerava za svaku naredbu, a klijent prikazuje samo ono što njegova uloga dopušta. Nova uloga vrijedi odmah, bez ponovnog uparivanja. Uloge se nadograđuju jedna na drugu: svaka može sve što može i ona prije nje.
 
-| Uloga            | Klijent smije                                                                                                                                                                                                                                   |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Samo čitanje** | samo prikazivati podatke. Ostaje uparen, pa je spreman kada mu date višu ulogu.                                                                                                                                                                 |
-| **Obroci**       | dati bolus, koristiti bolus kalkulator i Brzi kalkulator, unositi ugljikohidrate i zaustaviti bolus koji je u tijeku. Ugljikohidrati uneseni ovdje mogu navesti petlju da da više inzulina.                                                     |
-| **Njegovatelj**  | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. Ne može mijenjati postavke ni predloške. |
-| **Admin**        | raditi sve, uključujući postavke i predloške (Brzi kalkulator, predlošci privremenih ciljeva, scene, profili, automatizacija, inzulin).                                                                                                         |
+| Uloga            | Klijent smije                                                                                                                                                                                                                                                        |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Samo čitanje** | samo prikazivati podatke. Ostaje uparen, pa je spreman kada mu date višu ulogu.                                                                                                                                                                                      |
+| **Obroci**       | dati bolus, koristiti bolus kalkulator i Brzi kalkulator, unositi ugljikohidrate i zaustaviti bolus koji je u tijeku. Ugljikohidrati uneseni ovdje mogu navesti petlju da da više inzulina.                                                                          |
+| **Njegovatelj**  | raditi sve što korisnik radi u **AAPS-u**: privremene ciljeve, zamjene profila i inzulina, način rada petlje, privremeni bazal, produženi bolus, scene, događaje u Careportalu, kalibracije, popis hrane i brisanje zapisa. Ne može mijenjati postavke ni predloške. |
+| **Admin**        | raditi sve, uključujući postavke i predloške (Brzi kalkulator, predlošci privremenih ciljeva, scene, profili, automatizacija, inzulin).                                                                                                                              |
 
 Znak **(i)** na vrhu zaslona **Ovlašteni klijenti** prikazuje isto objašnjenje. Na klijentu **Upravljanje → Upari s glavnim uređajem** prikazuje vlastitu ulogu telefona.
 
 ---
 
 (client-master-control-hardened-mode)=
-## What the master takes from Nightscout
+## Što glavni uređaj preuzima iz Nightscouta
 
-The master takes changes only from paired clients. **Ne** prihvaća tretmane, privremene ciljeve, promjene profila, promjene načina rada ni brisanja napravljena izravno u Nightscoutu, na primjer na Nightscout web stranici ili u drugim aplikacijama. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
+Glavni uređaj prihvaća promjene samo od uparenih klijenata. **Ne** prihvaća tretmane, privremene ciljeve, promjene profila, promjene načina rada ni brisanja napravljena izravno u Nightscoutu, na primjer na Nightscout web stranici ili u drugim aplikacijama. Do verzije **AAPS** 4.0.1 to se zvalo **zaštićeni način rada** i bilo je uključeno samo dok je bilo uključeno **Dopusti upravljanje s klijenta**. Od verzije **AAPS** 4.0.2 glavni uređaj radi samo tako, pa za to nema postavki.
 
-- The master always **uploads** all its data to Nightscout, BG included.
-- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
-- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
-- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
-- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
-- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
+- Glavni uređaj uvijek **šalje** sve svoje podatke u Nightscout, uključujući GUK.
+- Ako glavni uređaj dobiva **GUK iz Nightscouta** (izvor GUK-a **NSClient**), odande preuzima GUK, ali ne i kalibracije.
+- Preuzima popis **hrane** iz Nightscouta i prenosi vlastite promjene hrane. To je jedini telefon koji zapisuje hranu u Nightscout: upareni klijent mijenja hranu putem glavnog uređaja. Hrana koja je izbrisana izravno u Nightscoutu može ostati na glavnom uređaju, zato hranu uklanjajte u **AAPS-u**. Pogledajte [Hrana se dijeli putem Nightscouta](#v4changes-food-sync).
+- Da biste učitali povijest na **novom** glavnom uređaju, koristite **Potpuna sinkronizacija** u **NSClientV3**. Ona preuzima samo podatke koje je zapisao glavni uređaj s **AAPS-om**: GUK, tretmane i profile. Nightscout zna koji je token zapisao svaki zapis, a glavni uređaj traži tokene koji su zapisali podatke pumpe. Podaci iz drugih aplikacija ne preuzimaju se, kao ni podaci spremljeni putem starog Nightscout API-ja v1 (na primjer profil spremljen u uređivaču profila u Nightscoutu).
+- Ako trebate sve što je u Nightscoutu, stavite praznu datoteku naziva `full_sync_all` (bez nastavka) u podmapu `extra` svoje AAPS mape (obično `AAPS/extra`), a zatim pokrenite **Potpuna sinkronizacija**. Ta jedna potpuna sinkronizacija preuzima sve, a **AAPS** briše datoteku. Ne trebate ponovno pokretati **AAPS**.
+- Glavni uređaj drži **websocket** otvorenim samo dok je uključeno **Dopusti upravljanje s klijenta** ili dok GUK dobiva iz Nightscouta. Inače provjerava Nightscout svakih 5 minuta, a alarmi i najave Nightscouta ne prikazuju se u **AAPS-u**.
 - [SMS naredbe](SMSCommands.md) nisu pogođene.
 
-A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
+Klijent preuzima sve iz Nightscouta, kao i prije. Neupareni klijent samo prikazuje podatke. Upareni klijent mijenja nešto na glavnom uređaju samo potpisanim naredbama.
 
 ```{admonition} Why
 :class: note
-Sve što upareni klijent pošalje potpisano je, a glavni uređaj to provjerava i potvrđuje. Tretman upisan na Nightscout web stranici nije: dodati ga može bilo tko s pravom pisanja u vaš Nightscout. This way only signed commands can change what the master does.
+Sve što upareni klijent pošalje potpisano je, a glavni uređaj to provjerava i potvrđuje. Tretman upisan na Nightscout web stranici nije: dodati ga može bilo tko s pravom pisanja u vaš Nightscout. Tako samo potpisane naredbe mogu promijeniti ono što glavni uređaj radi.
 ```
 
 ---
@@ -318,7 +318,7 @@ Budući da je glavni uređaj nadležan za spremljenu vrijednost, za uređivanje 
 - **Svaka naredba je potpisana** (HMAC). Glavni uređaj odbija sve čiji potpis ne odgovara uparenom klijentu.
 - **Ponovno slanje je spriječeno** brojačem koji samo raste, zasebnim za svakog klijenta, a svaka naredba **istječe** nakon kratkog vremena.
 - **Najmanja prava u Nightscoutu**: svaki klijent ima [vlastiti Nightscout token](#client-master-control-own-token), koji može samo čitati i pisati u kanal za upravljanje s klijenta. Kada ga klijent jednom upotrijebi, glavni uređaj prihvaća njegove naredbe samo s tim tokenom. Uklanjanje klijenta briše taj token.
-- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+- **Samo potpisane promjene**: glavni uređaj zanemaruje promjene terapije upisane izravno u Nightscout (pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode)).
 - **Glavni uređaj potpisuje ono što dijeli**: postavke, popis klijenata i znak „glavni uređaj radi“ koje glavni uređaj stavlja u Nightscout za svoje klijente nose potpis glavnog uređaja. Klijent ih prihvaća samo ako je potpis od glavnog uređaja, pa ih token drugog klijenta ne može promijeniti. Klijent saznaje ključ glavnog uređaja kada se upari, a telefon koji samo čita Nightscout saznaje ga iz QR koda. Odbijeni dokument prikazuje se u dnevniku NSClienta kao „*✕ SETTINGS … refused*“.
 - **Vi zadržavate kontrolu**: dajte svakom klijentu [ulogu](#client-master-control-roles) koja mu treba, opozovite klijenta jednim dodirom ili sve onemogućite prekidačem **Dopusti upravljanje s klijenta**.
 ```
@@ -385,7 +385,7 @@ Provjerite:
 
 - je li telefon glavnog uređaja budan i radi li **AAPS**,
 - jesu li oba telefona povezana u **NSClientV3**, na istu Nightscout stranicu,
-- **Allow client control** is on, on the master: only then does the master keep a websocket open.
+- **Dopusti upravljanje s klijenta** uključeno je na glavnom uređaju: samo tada glavni uređaj drži websocket otvorenim.
 
 WebSockets su **obavezni** za daljinsko upravljanje iz **AAPSClienta**. Ako se WebSocket veza stalno prekida, daljinsko upravljanje ne radi. Pogledajte [Rješavanje problema s NSClientom](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Glavni uređaj ponovno provjerava svaku naredbu prema svom trenutnom stanju: na 
 
 **Tretmani uneseni na Nightscout web stranici ne primjenjuju se**
 
-This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Umjesto toga unesite ih na uparenom klijentu.
+To je očekivano: glavni uređaj ne preuzima promjene iz Nightscouta (pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode)). Umjesto toga unesite ih na uparenom klijentu.
 
 ### Nightscout tokeni i postavke
 

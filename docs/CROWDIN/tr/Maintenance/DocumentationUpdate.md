@@ -31,54 +31,54 @@ tocdepth: 1
 - [Tarayıcı ile oluşturma](#browser-build): önce karar verilen, çok sayfalı bir akışa dönüştürüldü (Fork → anahtar deposu Seçenek 1/Seçenek 2, her cihaz için ayrı sayfa → Google Drive → Oluşturma → Sorun giderme); iç içe sekmeler kaldırıldı ve File Manager Plus kurulumu belirgin bir adım yapıldı @psonnera
 - [Giriş](../Getting-Started/Introduction.md): terim *DIY* yerine *OS-AID* (Open-Source Automated Insulin Delivery) olarak değiştirildi, Trio ve Stelo eklendi, pompa/CGM uyumluluk tablosu güncellendi @tmhastings
 
-## March 2026
+## Mart 2026
 
 - [Komut satırı ile oluşturma seçeneği eklendi](../SettingUpAaps/CLIBuild.md) @je-l
 - *Bilgisayarda oluşturma (Computer Build)* adı *Android Studio ile oluşturma (Android Studio Build)* olarak değiştirildi. URL'ler için dosya adları korundu.
 
-## January 2025
+## Ocak 2025
 
 - [3.4](#version3400) sürümü ve toplu doküman güncellemesi (Sihirbaz, Android Studio ile oluşturma sürümleri, Konfigürasyon)
 - CGM listesi güncellendi. Dexcom G5, Tomato, Glimp kaldırıldı.
 - [Bölge rotasyonu arayüzü](#Aapsscreens-site-rotation)
-- [Running mode](#AapsScreens-running-mode)
+- [Çalışma modu](#AapsScreens-running-mode)
 - [OtoAyar](../AdvancedOptions/Autotune.md)
 
-## December 2025
+## Aralık 2025
 
 - @robrub tarafından [profil ayarlama](../GettingHelp/ProfileTuning.md)
 
-## October 2025
+## Ekim 2025
 
 - DiaKEM: sunucu güncellemesinden sonra yeni kurulumlar çalışmıyor @psonnera
 - Yamalı Libre 2 uygulaması kaldırıldı (artık kullanılmıyor): yeni sensörlerle çalışmaz @psonnera
 - Omnipod DASH sayfası yeniden düzenlendi @XiTatiON
 
-## August 2025
+## Ağustos 2025
 
 - Sürümler ve Android Studio ön gereksinimleri güncellendi
 - [3.3.2.1](#version3321) sürümü eklendi, Android 16 ile ilgili notlar kaldırıldı (düzeltildi)
 - [Tarayıcı ile oluşturma](#browser-build) eklendi @Angus
 
-## May 2025
+## Mayıs 2025
 
 - [3.2.0.4 güncelleme sayfası](#update-aaps-3204) eklendi @psonnera
 
-## January 2025
+## Ocak 2025
 
 - Hızlı Asistan [uzun basma özelliği](#Preferences-quick-wizard) @emilise
 - [Dinamik İDF](../DailyLifeWithAaps/DynamicISF.md) sayfası yeniden yazıldı @emilise
 
-## December 2024
+## Aralık 2024
 
 - [3.3 sürümünün](#version3300) dokümantasyonu @emilise
 
-## November 2024
+## Kasım 2024
 
 - [AAPS profiliniz](../SettingUpAaps/YourAapsProfile.md) güncellendi @emilise
 - [Wear OS akıllı saatler](../WearOS/BuildingAapsWearOS.md) içeriği yeniden düzenlendi @psonnera
 
-## October 2024
+## Ekim 2024
 
 - Birkaç sayfa güncellendi:
   - [Ne kadar sürer](#preparing-how-long-will-it-take), [Bileşenlere Genel Bakış](../Getting-Started/ComponentOverview.md), [Görevleri tamamlama](../SettingUpAaps/CompletingTheObjectives.md), [AAPS profiliniz](../SettingUpAaps/YourAapsProfile.md), [Konfigürasyon](../SettingUpAaps/ConfigBuilder.md) & [Tercihler](../SettingUpAaps/Preferences.md), [AAPS ekranları](../DailyLifeWithAaps/AapsScreens.md) @emilise

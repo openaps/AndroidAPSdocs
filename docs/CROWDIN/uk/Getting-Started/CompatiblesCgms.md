@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                                                     | [Juggluco](../CompatibleCgms/Juggluco.md) або SI App (з модифікованим SI App або застосунком Sibionics)                                    |
 | Sinocare                                                                                                          | Sino App (з модифікованим Sino App)                                                                                                        |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                | Застосунок MicroTech CGM                                                                                                                   |
-| Instara                                                                                                           | Instara (із застосунком Instara)                                                                                                           |
+| [Instara](../CompatibleCgms/Instara.md)                                                                           | Instara (із застосунком Instara)                                                                                                           |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                       | xDrip Companion App або [Juggluco](../CompatibleCgms/Juggluco.md)                                                                          |
 | Будь-який CGM, офіційний застосунок якого показує значення глюкози в сповіщенні (Dexcom, Medtronic, Eversense, …) | Читач сповіщень                                                                                                                            |
 

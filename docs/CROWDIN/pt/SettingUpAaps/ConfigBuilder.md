@@ -14,12 +14,12 @@ No **AAPS** v4, toque no **menu** (☰) no canto **superior esquerdo** do ecrã 
 
 ![O menu superior esquerdo com a entrada Configuração](../images/v4/Configuration/configuration_menu.png)
 
-Os plugins estão agrupados por **categoria** — por exemplo _Suavização_, _Calibração_, _Deteção de sensibilidade_, _APS_, _Comunicação_ e _Geral_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Os plugins estão agrupados por **categoria** — por exemplo _Suavização_, _Calibração_, _Deteção de sensibilidade_, _APS_, _Comunicação_ e _Geral_. Cada linha mostra o nome da categoria e, por baixo, os plugins **ativados** como pequenos chips (p. ex. _APS → OpenAPS SMB_). Quando há mais de três plugins ativados, um chip **+N** mostra quantos mais existem.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Toque no **chip de um plugin** para abrir diretamente esse plugin: o seu próprio ecrã, ou as suas definições se não tiver ecrã.
+- Toque no **resto da linha** para abrir a categoria, onde ativa ou desativa os plugins.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+O ecrã **Configuração** abre sem a senha das definições. Se as suas definições estiverem [protegidas](#Preferences-settings-protection), a senha é pedida quando abre uma categoria, porque é aí que se mudam os plugins.
 
 ![O ecrã Configuração, com a lista das categorias de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ O mesmo ícone também aparece **dentro das definições**, ao lado de cada pref
 
 ![As definições de um plugin — o ícone de telemóvel marca as preferências sincronizadas](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Os itens **sem** o ícone são configurados **em cada dispositivo**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Os itens **sem** o ícone são configurados **em cada dispositivo**. O exemplo mais importante é a própria ligação do **NSClientV3 (Comunicação)** — o **URL do Nightscout** e o **token de acesso** são definidos em cada telefone, por isso **não** mostram o ícone de telemóvel.
 
 ---
 
@@ -50,7 +50,7 @@ Os itens **sem** o ícone são configurados **em cada dispositivo**. The most im
 
 O ecrã de cada plugin abre-se de uma destas formas (os separadores e a caixa de seleção do olho do **AAPS** v3 já não existem, veja [O que mudou no AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Configuração** → toque no chip do plugin por baixo da sua categoria, ou abra a categoria e toque em **Abrir plugin**,
 - o painel **Gerir** da navegação inferior, para os ecrãs que usa mais (Perfil, Definições de insulina, Bomba, Automatização, Alimentos...),
 - um botão [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) que adiciona o próprio utilizador,
 - a **barra de pesquisa** no ecrã principal.

@@ -115,7 +115,7 @@ Kai pompa susieta, pompos ekrane rodomi šie mygtukai:
 * **Istorija**: rodo pompos įrašytus įvykius.
 * **Atsieti įrenginį**: padeda atjungti pompą ir atsieti ją nuo **AAPS**. Tai sustabdo insulino tiekimą, grąžina pompos stūmoklį į apačią ir ištrina susiejimą.
 
-### Alarms
+### Aliarmai
 
 * Įspėjimas apie mažą insulino likutį suskamba po vieną kartą kiekviename lygyje (10 V, 5 V ir 2 V) ir kai rezervuaras tuščias. Įspėjimas apie senkančią bateriją suskamba vieną kartą ties 10 % ir vieną kartą ties 5 %. Kiekvienas lygis įspėja tik vieną kartą iki kito rezervuaro keitimo.
 * Pompos aliarmai ir sustojimai taip pat įrašomi į terapijos įrašus kaip pranešimai tuo laiku, kai pompa juos užregistravo, todėl vėliau galite matyti, kada ir kodėl pompa sustojo.

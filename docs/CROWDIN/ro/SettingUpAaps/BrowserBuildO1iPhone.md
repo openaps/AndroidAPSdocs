@@ -3,7 +3,7 @@
 # Opțiunea 1 · iPhone / iPad – Generați un keystore nou
 
 ```{note}
-[Option 1](BrowserBuildO1.md) (generate a new keystore) on **iPhone / iPad** (iPad shown as an example).
+[Opțiunea 1](BrowserBuildO1.md) (generați un keystore nou) pe **iPhone / iPad** (iPad este prezentat ca exemplu).
 ```
 
 ## 1. Descărcați fișierul de pregătire
@@ -13,7 +13,7 @@
 
 ## 2. Deschideți fișierul de pregătire și generați keystore-ul
 
-Compatible with iOS (using iPad as an example)
+Compatibil cu iOS (cu iPad ca exemplu)
 <!--crowdin: exclude-->
 
 <div align="center" style="max-width: 360px; margin: auto; margin-bottom: 2em;">
@@ -30,4 +30,4 @@ Compatible with iOS (using iPad as an example)
 
 ----
 
-**Next: [Step 3 – Authorize Google Drive](BrowserBuildGoogleDrive.md) →**
+**Următorul pas: [Pasul 3 – Autorizați Google Drive](BrowserBuildGoogleDrive.md) →**

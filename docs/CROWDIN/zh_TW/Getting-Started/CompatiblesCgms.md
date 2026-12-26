@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                | [Juggluco](../CompatibleCgms/Juggluco.md) 或 SI App（搭配 SI 修補版 App 或 Sibionics App）                                            |
 | Sinocare                                                                     | Sino App（搭配 Sino 修補版 App）                                                                                                    |
 | MicroTech（Aidex、LinX、LinX Vista、Equil G. Smart 2、Diaexpert 2）                | MicroTech CGM 應用程式                                                                                                           |
-| Instara                                                                      | Instara（搭配 Instara App）                                                                                                      |
+| [Instara](../CompatibleCgms/Instara.md)                                      | Instara（搭配 Instara App）                                                                                                      |
 | [Caresens](../CompatibleCgms/Caresens.md)，Simplera，iCan，LinX，SmartGuide      | xDrip Companion App 或 [Juggluco](../CompatibleCgms/Juggluco.md)                                                              |
 | 任何會在通知中顯示血糖值的 CGM 官方 App（Dexcom、Medtronic、Eversense 等）                       | 通知讀取器                                                                                                                        |
 

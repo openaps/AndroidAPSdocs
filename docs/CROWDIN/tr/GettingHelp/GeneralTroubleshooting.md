@@ -1,6 +1,6 @@
 (generaltroubleshooting)=
 
-# Troubleshooting
+# Sorun giderme
 
 **Bir şey çalışmadığında buradan başlayın.** Sorun giderme bilgileri dokümantasyonun birçok sayfasında yer alır. Bu sayfa onları bir araya getirir: en yaygın sorunları çözmenize yardımcı olmak için konuya göre sıralanmış tek bir bağlantı listesidir.
 
@@ -133,7 +133,7 @@ Telefonunuzun modeline ve markasına göre, bu ayarın devre dışı bırakılma
 
 CGM'lerdeki bilinen sorunlar ve çözüm adımları için faydalı bağlantılar.
 
-* [General](#general-cgm-troubleshooting)
+* [Genel](#general-cgm-troubleshooting)
 * [Dexcom G6](#DexcomG6-troubleshooting-g6)
 * [Minimal Looper ile Libre 2](#minimallooper-troubleshooting)
 * [Libre 3](#libre3-experiences-and-troubleshooting)
@@ -190,7 +190,7 @@ Telefonlardaki bilinen sorunlar ve çözüm adımları için faydalı bağlantı
 
 Akıllı saatlerdeki bilinen sorunlar ve çözüm adımları için faydalı bağlantılar
 
-* [Troubleshooting Wear app](#Watchfaces-troubleshooting-the-wear-app)
+* [Wear uygulamasında sorun giderme](#Watchfaces-troubleshooting-the-wear-app)
 * [Saat ve telefon iletişim kurmuyor](#wear-os-watch-phone-communication)
 * [Wear OS 5](#wear-os-5-troubleshooting)
 * [Wear uygulamasını oluşturma](#building-aaps-wear-os-troubleshooting)

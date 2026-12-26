@@ -140,7 +140,7 @@
 
 **AAPS** зарежда данните ви от Nightscout. Когато приключи, дневникът показва **Full sync finished**.
 
-Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
+Пълната синхронизация взема само данните, които главен телефон с **AAPS** е записал в Nightscout. Ако дневникът показва „*No records of an AAPS master found, only food is taken*“ (не са намерени записи от главен телефон с AAPS, взема се само храната), вижте [Пълната синхронизация не зарежда нищо или само храна](#troubleshooting-nsclient-full-sync-nothing).
 
 ![Дневник на NSClientV3 с „Full sync finished“](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 

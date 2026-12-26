@@ -47,7 +47,7 @@ AAPS birçok insülin pompasıyla çalışır. Aşağıdaki liste şu anda deste
 AAPS ile çalışma olasılığı olan diğer pompaların durumu [Gelecekteki (olası) Pompa Sürücüleri](../CompatiblePumps/Future-possible-Pump-Drivers.md) sayfasında ayrıntılı olarak listelenmiştir.
 
 (CompatiblePumps-additional-communication-device)=
-## Additional communication device
+## Ek iletişim cihazı
 
 Ek bir iletişim cihazından söz edilmiyorsa, insülin pompası ile **AAPS** arasındaki iletişim Android'in yerleşik Bluetooth yığınını kullanır. İletişim protokolünü çevirmek için ek bir iletişim cihazı gerekmez.
 

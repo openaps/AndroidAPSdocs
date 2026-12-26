@@ -173,7 +173,7 @@ Pode usar o botão **Clonar** na linha **2** para fazer uma cópia de uma **Troc
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Este separador mostra todas as notas e registos do careportal gravados no **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Modo de funcionamento

@@ -76,7 +76,7 @@ Conferma l'insulina che usi. La patch richiede insulina ad azione rapida U-100.
 
 ### Riempi la patch di insulina
 
-Riempi la patch con 50-300 U, in base a quanto tempo la indosserai. Premi **Guida All'Insulina** se ti servono le istruzioni per il riempimento. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Riempi la patch con 50-300 U, in base a quanto tempo la indosserai. Premi **Guida All'Insulina** se ti servono le istruzioni per il riempimento. Poi tocca **Avanti** e imposta la quantità di insulina che hai caricato; **AAPS** la usa per mostrare l'insulina rimanente. La **Guida All'Insulina** usa circa 1 mL di aria e 1 mL di insulina per preparare la siringa, come nell'app ufficiale.
 
 ### Collega la patch
 

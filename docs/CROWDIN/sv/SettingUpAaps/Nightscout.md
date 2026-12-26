@@ -6,7 +6,7 @@
 
 Nightscout är rapport- och övervakningsservern för **AAPS**: **AAPS** laddar upp dina data dit, och du eller dina anhöriga tittar på dem på Nightscout-webbplatsen eller i följarappar. Där finns dina medicinska data, profiler och behandlingar, så det är värt att tänka på hur du skyddar din Nightscout-webbplats.
 
-I **AAPS** 4 går fjärrstyrning inte via Nightscout-webbplatsen. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Fjärrkommandon kommer i stället från en parkopplad **AAPSClient** – se [Styrning huvudenhet ↔ klient](#client-master-control).
+I **AAPS** 4 går fjärrstyrning inte via Nightscout-webbplatsen. Behandlingar eller målvärden som skrivs in direkt i Nightscout **tillämpas inte** av **AAPS** (se [Vad huvudenheten hämtar från Nightscout](#client-master-control-hardened-mode)). Fjärrkommandon kommer i stället från en parkopplad **AAPSClient** – se [Styrning huvudenhet ↔ klient](#client-master-control).
 
 Var mycket försiktig om du använder Nightscout som BG-källa i AAPS.
 
@@ -20,12 +20,12 @@ Du kan stänga av allmän åtkomst till din Nightscout-webbplats med [behörighe
 
 ### Inställningar i AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Från och med **AAPS** 4.0.2 finns det inga inställningar för vad **AAPS** skickar till Nightscout eller hämtar därifrån:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** laddar upp alla sina data till Nightscout, även BG. Om Nightscout är din BG-källa laddas BG inte upp igen.
+* **AAPS** hämtar från Nightscout bara BG (när Nightscout är din BG-källa), matlistan och data från en **Full synkronisering** (bara det som en **AAPS**-huvudenhet har skrivit). Profiländringar, behandlingar och tillfälliga målvärden som läggs in i Nightscout används inte.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Se [Vad huvudenheten hämtar från Nightscout](#client-master-control-hardened-mode) för mer information.
 
 ### Fler säkerhetsinställningar
 
@@ -35,7 +35,7 @@ Håll din telefon uppdaterad så som det beskrivs i [Säkerheten först](#prepar
 
 ## Manuell inställning av Nightscout
 
-Vi utgår från att du redan har en Nightscout-webbplats. Om inte, gå till sidan om [Nightscout](http://nightscout.github.io/nightscout/new_user/) för fullständiga instruktioner om hur du ställer in den. Instruktionerna nedan är inställningar som du också behöver lägga till på din Nightscout-webbplats. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Vi utgår från att du redan har en Nightscout-webbplats. Om inte, gå till sidan om [Nightscout](http://nightscout.github.io/nightscout/new_user/) för fullständiga instruktioner om hur du ställer in den. Instruktionerna nedan är inställningar som du också behöver lägga till på din Nightscout-webbplats. Din Nightscout-webbplats måste ha minst version 15.0.9 (för **AAPS** 4.0.2 och senare), så kontrollera att du kör den [senaste versionen](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), annars får du ett felmeddelande i AAPS-appen.
 
 * [Ändra dina variabler](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

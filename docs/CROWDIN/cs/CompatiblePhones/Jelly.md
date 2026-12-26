@@ -37,11 +37,11 @@ Aby nerušilo **AAPS**, musí se na Jelly Star vypnout omezení „Využití bat
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect & App blocker
+### Google Play Protect & App blocker (blokování aplikací)
 
-Remember to disable both Google’s ‘Play Protect’ (usually located under your profile for Google Play) and ‘app blocker’ located under settings.
+Nezapomeňte vypnout „Play Protect“ od Googlu (obvykle ho najdete pod svým profilem v Google Play) i „app blocker“ (blokování aplikací) v nastavení.
 
-These can features can interfere with the performance of both **AAPS** and **CGM** apks.
+Tyto funkce mohou narušit činnost aplikací **AAPS** i **CGM**.
 
 ### Vzdálené připojení pro Wear apk
 

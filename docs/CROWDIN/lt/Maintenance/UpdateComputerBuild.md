@@ -28,7 +28,7 @@ Jei neprisimenate, kaip tai padaryti, žr. puslapį [Nustatymų eksportavimas ir
 Mažiausia reikalinga versija nurodyta [kūrimo instrukcijose](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Jei jūsų versija senesnė, pirmiausia [atnaujinkite Android Studio](#Building-APK-install-android-studio)!
 
 (Update-to-new-version-update-your-local-copy)=
-### Update your local copy
+### Atnaujinkite savo vietinę kopiją
 
 * Atidarykite esamą AAPS projektą su Android Studio. Gali reikėti pasirinkti projektą. (Dukart) spustelėkite AAPS projektą.
 
@@ -89,7 +89,7 @@ Tęskite [čia](#Update-to-new-version-check-aaps-version-on-phone).
 
 (update-computer-build-troubleshooting)=
 
-## Troubleshooting
+## Trikčių šalinimas
 
 Jei kas nors nepavyksta, nepanikuokite.
 

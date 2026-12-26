@@ -25,6 +25,7 @@ Aquesta secció ofereix una visió general breu de tots els **CGM/FGM** compatib
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Aquesta secció ofereix una visió general breu de tots els **CGM/FGM** compatib
 | CGM Sibionics                                                                                                               | [Juggluco](../CompatibleCgms/Juggluco.md) o SI App (amb la SI App modificada o l'aplicació Sibionics)                                            |
 | Sinocare                                                                                                                    | Sino App (amb la Sino App modificada)                                                                                                            |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                          | Aplicació MicroTech CGM                                                                                                                          |
-| Instara                                                                                                                     | Instara (amb l'aplicació Instara)                                                                                                                |
+| [Instara](../CompatibleCgms/Instara.md)                                                                                     | Instara (amb l'aplicació Instara)                                                                                                                |
 | [CareSens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                                 | xDrip Companion App o [Juggluco](../CompatibleCgms/Juggluco.md)                                                                                  |
 | Qualsevol CGM l'aplicació oficial del qual mostri el valor de glucèmia en una notificació (Dexcom, Medtronic, Eversense, …) | Lector de notificacions                                                                                                                          |
 

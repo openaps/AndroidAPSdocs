@@ -1,6 +1,6 @@
 (phones)=
 
-# Compatible phones
+# Kompatibilni telefoni
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -24,7 +24,7 @@ Iz sigurnosnih razloga korisnicima se snažno preporučuje da svoju verziju **AA
 
 ## Popis testiranih telefona
 
-We maintain a list of the [tested hardware setups](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) that you can [explore with a friendly interface](https://aaps-tested-hardware.ezebetes.com/). Doprinesite tako da ispunite [Google obrazac](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) i dodate svoju kombinaciju!
+Vodimo popis [testiranih kombinacija uređaja](https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vScCNaIguEZVTVFAgpv1kXHdsHl3fs6xT6RB2Z1CeVJ561AvvqGwxMhlmSHk4J056gMCAQE02sAWJvT/pubhtml?gid=683363241&single=true) koji možete [pregledavati u jednostavnom sučelju](https://aaps-tested-hardware.ezebetes.com/). Doprinesite tako da ispunite [Google obrazac](https://docs.google.com/forms/d/e/1FAIpQLSfoGKLYEx4aUAJ5RWL3xLJeNdmRyxtXmDzpGhuU3Rfcj2H_Jw/viewform) i dodate svoju kombinaciju!
 
 Ovaj popis donosi povratne informacije korisnika o korištenju telefona s **AAPS-om** i određenom pumpom i CGM-om. Pomoću njega možete provjeriti jesu li drugi korisnici uspješno koristili vaš telefon / pumpu / CGM.
 

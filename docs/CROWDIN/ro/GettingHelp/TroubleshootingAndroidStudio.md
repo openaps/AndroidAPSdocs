@@ -9,12 +9,12 @@
 
 (troubleshooting_androidstudio-lost-keystore)=
 ## Keystore pierdut
-If you lost your keystore or its password, an apk signed with a new keystore cannot update your current **AAPS**: you have to uninstall and reinstall it. See [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+Dacă ați pierdut keystore-ul sau parola acestuia, un apk semnat cu un keystore nou nu poate actualiza **AAPS** existent: trebuie să îl dezinstalați și să îl reinstalați. Consultați [Reinstalarea AAPS cu un keystore nou](#reinstall-aaps).
 
 ## Sincronizare Gradle eșuată
-Gradle Sync can fail for various reasons. When you receive a message saying that 'gradle sync failed', open the "Build" tab (1) at the bottom of Android Studio and check what error message (2) is displayed.
+Gradle Sync poate eșua din mai multe motive. Când primiți un mesaj care spune că „gradle sync failed”, deschideți fila „Build” (1) din partea de jos a Android Studio și verificați ce mesaj de eroare (2) este afișat.
 
-![Gradle Failed](../images/studioTroubleshooting/07_GradleSyncFailed2.png)
+![Gradle eșuat](../images/studioTroubleshooting/07_GradleSyncFailed2.png)
 
 ```{contents} Likely reasons for gradle sync failures are:
 :depth: 1
@@ -28,7 +28,7 @@ Gradle Sync can fail for various reasons. When you receive a message saying that
 
 Dacă primiți un mesaj de eroare ca acesta:
 
-![Gradle Uncommitted Changes](../images/studioTroubleshooting/02_GradleUncommitedChanges.png)
+![Modificări neangajate în Gradle](../images/studioTroubleshooting/02_GradleUncommitedChanges.png)
 
 ```
 Construiți fișierul 'C:\Data\50-Android\AndroidAPS\app\build.gradle.ktss: 243
@@ -37,59 +37,59 @@ Există modificări neangajate.
 Clonați din nou sursele, așa cum este descris în wiki, și nu permiteți actualizarea gradle
 ```
 
-#### Step 1 - Check git installation
-  * Open the terminal tab (1) at the bottom of Android Studio and copy the following text and paste or type into the terminal (2).
+#### Pasul 1 - Verificați instalarea git
+  * Deschideți fila terminal (1) din partea de jos a Android Studio, copiați următorul text și lipiți-l sau tastați-l în terminal (2).
     ```
     git --version
     ```
 
     ![Versiunea Git în Gradle](../images/studioTroubleshooting/03_GitVersion.png)
 
-    Note: There is a space and two hyphens between Git and version!
+    Notă: Între Git și version există un spațiu și două cratime!
 
-  * You must receive a message saying what Git version is installed, as you can see in the screenshot above. În acest caz, mergeți la [Pasul 2](#troubleshooting-android-studio-check-for-uncommitted-changes).
+  * Trebuie să primiți un mesaj care spune ce versiune Git este instalată, așa cum vedeți în captura de ecran de mai sus. În acest caz, mergeți la [Pasul 2](#troubleshooting-android-studio-check-for-uncommitted-changes).
 
   * Dacă primiți un mesaj care spune
     ```
     Git: comanda nu a fost găsită
     ```
-    your Git installation is not right.
+    instalarea dumneavoastră Git nu este corectă.
 
-  * [Check git installation](#BuildingAaps-steps-for-installing-git)
+  * [Verificarea instalării git](#BuildingAaps-steps-for-installing-git)
 
-  * If you are on Windows and Git was just installed, you should restart your computer to make Git globally available after the installation
+  * Dacă folosiți Windows și Git tocmai a fost instalat, ar trebui să reporniți computerul pentru ca Git să fie disponibil global după instalare
 
   * Dacă Git este instalat, ați repornit computerul (pe Windows) și Git tot nu poate fi găsit:
 
-  * Search your computer for a file "git.exe".
+  * Căutați pe computer un fișier „git.exe”.
 
-    Note for yourself, which directory it is saved in.
+    Notați-vă în ce director este salvat.
 
-  * Mergeți la variabilele de mediu (Environment variables) din Windows, selectați variabila „PATH” și apăsați „Edit”. Add the directory where you have found your Git installation.
+  * Mergeți la variabilele de mediu (Environment variables) din Windows, selectați variabila „PATH” și apăsați „Edit”. Adăugați directorul în care ați găsit instalarea Git.
 
   * Salvați și închideți.
 
   * Reporniți Android Studio.
 
 (troubleshooting-android-studio-check-for-uncommitted-changes)=
-#### Step 2: Check for uncommitted changes.
+#### Pasul 2: Verificați dacă există modificări neangajate.
 
-  * În Android Studio, deschideți fila 'Commit' (1) în partea stângă. ![Commit Tab: Uncommitted changes](../images/studioTroubleshooting/04_CommitTabWithChanges.png)
+  * În Android Studio, deschideți fila 'Commit' (1) în partea stângă. ![Fila Commit: modificări neangajate](../images/studioTroubleshooting/04_CommitTabWithChanges.png)
   * Puteți vedea fie „Changes” (numit „Default changeset” în versiunile mai vechi de Android Studio) (2), fie „Unversioned Files” (3):
 
-    * For "Changes", you probably updated 'Gradle' or changed some of the file contents by mistake.
+    * La „Changes”, probabil ați actualizat „Gradle” sau ați modificat din greșeală conținutul unor fișiere.
 
-    * Right click on "Changes" and select "Rollback…" (1)
+    * Faceți clic dreapta pe „Changes” și selectați „Rollback…” (1)
 
       ![Fila Commit: anularea modificărilor (Rollback)](../images/studioTroubleshooting/05_CommitTabRollback.png)
 
-    * The files are fetched again from the Git server. Dacă nu există alte modificări în fila Commit, mergeți la [Pasul 3](#gradle-resync).
+    * Fișierele sunt preluate din nou de pe serverul Git. Dacă nu există alte modificări în fila Commit, mergeți la [Pasul 3](#gradle-resync).
 
-  * If you can see "Unversioned Files", you might have stored files in your source code directory by mistake. Maybe they are important files: like your keystore file, that should be moved elsewhere. If you don't know what those files are and you have not created them yourself, you can delete them.
+  * Dacă vedeți „Unversioned Files”, este posibil să fi salvat din greșeală fișiere în directorul codului sursă. Poate sunt fișiere importante: de exemplu fișierul keystore, care trebuie mutat în altă parte. Dacă nu știți ce sunt acele fișiere și nu le-ați creat dumneavoastră, le puteți șterge.
 
-    * Use your regular file explorer on your computer to move or cut and paste that file to a safe place.
+    * Folosiți exploratorul de fișiere obișnuit de pe computer pentru a muta sau a tăia și a lipi acel fișier într-un loc sigur.
 
-    * Go back to Android Studio and click the Refresh button (4) within the Commit tab to make sure the file is not stored in the **AAPS** directory anymore.
+    * Reveniți în Android Studio și faceți clic pe butonul Refresh (4) din fila Commit, pentru a vă asigura că fișierul nu mai este în directorul **AAPS**.
 
       Dacă nu există alte modificări în fila Commit, mergeți la [Pasul 3](#gradle-resync).
 
@@ -104,16 +104,16 @@ Dacă vedeți acest mesaj, Git are nevoie să vă identificați.
 
 ![Identificare Git](../images/studioTroubleshooting/164_Git_Identify.png)
 
-Open the terminal and type the following two commands, one after the other.
+Deschideți terminalul și tastați următoarele două comenzi, una după alta.
 
 ```
 git config --global user.name "Numele tău aici"
 git config --global user.email your.email@here.com
 ```
 
-Your name needs to be written between quotation marks.
+Numele dumneavoastră trebuie scris între ghilimele.
 
-![Git identification fix](../images/studioTroubleshooting/164_Git_Identify2.png)
+![Remedierea identificării Git](../images/studioTroubleshooting/164_Git_Identify2.png)
 
 (troubleshooting_androidstudio-android-gradle-plugin-requires-java-11-to-run)=
 
@@ -141,45 +141,45 @@ Cauză: eroare: lansare sursă nevalidă: 21
 
 Dacă primiți mesajul de eroare de mai sus, trebuie să descărcați versiunea JVM corectă înainte să încercați din nou construirea:
 
-1.  Check in the [requirement table](#Building-APK-recommended-specification-of-computer-for-building-apk-file) which JVM version you need for the **AAPS** version you are building, and make a note of it.
+1.  Verificați în [tabelul de cerințe](#Building-APK-recommended-specification-of-computer-for-building-apk-file) ce versiune JVM vă trebuie pentru versiunea **AAPS** pe care o construiți și notați-o.
 
-2. Open the Gradle view by clicking on the elephant (1) on the right side of Android Studio and open the settings (2) and select **Gradle Settings** (3):
+2. Deschideți vizualizarea Gradle făcând clic pe elefant (1) în partea dreaptă a Android Studio, deschideți setările (2) și selectați **Gradle Settings** (3):
 
-![Open Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
+![Deschideți Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
 
-3.  In **Gradle JDK** field, check if the appropriate version is selected (1) If not, click on the field, and see if it is already available in the list. Exemplul de mai jos arată că JVM 21 este etichetat „jbr-21”. Dacă îl găsiți, selectați-l și ați terminat. If not available, then select **Download JDK** (2).
+3.  În câmpul **Gradle JDK**, verificați dacă este selectată versiunea potrivită (1). Dacă nu, faceți clic pe câmp și vedeți dacă este deja disponibilă în listă. Exemplul de mai jos arată că JVM 21 este etichetat „jbr-21”. Dacă îl găsiți, selectați-l și ați terminat. Dacă nu este disponibil, selectați **Download JDK** (2).
 
 
 ![Selectați Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
 
-4. In Version (1), select the JDK required for your **AAPS** version (the one you made a note of when you checked the requirement table). In Vendor (2) select any Vendor. Location (3): do not change. Click **Download** (4).
+4. În Version (1), selectați JDK-ul cerut de versiunea dumneavoastră **AAPS** (cea pe care ați notat-o când ați verificat tabelul de cerințe). În Vendor (2) selectați orice furnizor. Location (3): nu modificați. Faceți clic pe **Download** (4).
 
 ![Selectați JDK 17](../images/studioTroubleshooting/163_JDKSelection.png)
 
-5.  Close the **Settings** dialog with **OK**.
-6. You now need to restart the Gradle Sync. Urmați instrucțiunile de la [Resincronizare Gradle](#gradle-resync).
+5.  Închideți fereastra **Settings** cu **OK**.
+6. Acum trebuie să reporniți Gradle Sync. Urmați instrucțiunile de la [Resincronizare Gradle](#gradle-resync).
 
 (incompatible-version-of-android-gradle-plugin)=
-### Incompatible version of Android Gradle plugin
+### Versiune incompatibilă a pluginului Android Gradle
 
   Dacă primiți următorul mesaj de eroare
 
 `Proiectul folosește o versiune incompatibilă (AGP x.x.x) a modulului Android Gradle. Ultima versiune acceptată este AGP x.x.x`
 
-  ![Incompatible version of Android Gradle plugin](../images/studioTroubleshooting/15_InkompatibelAndroidGradlePlugin.png)
+  ![Versiune incompatibilă a pluginului Android Gradle](../images/studioTroubleshooting/15_InkompatibelAndroidGradlePlugin.png)
 
-  You are using an outdated version of Android Studio. In the menu, go to Help > Check for updates and install any updates of Android Studio and its plugins that are found.
+  Folosiți o versiune învechită a Android Studio. În meniu, mergeți la Help > Check for updates și instalați toate actualizările găsite pentru Android Studio și pentru pluginurile sale.
 
 (troubleshooting_androidstudio-could-not-resolve-no-cached-version)=
 ### Nu s-a putut rezolva/nu există versiune cache
 
-  You might get this error message:
+  Este posibil să primiți acest mesaj de eroare:
 
 ![Nu s-a putut rezolva... No cached version](../images/studioTroubleshooting/08_NoCachedVersion.png)
 
   * În partea dreaptă, deschideți fila Gradle (1).
 
-    Make sure the button shown at (2) is *NOT* selected.
+    Asigurați-vă că butonul de la (2) *NU* este selectat.
 
     ![Modul offline Gradle](../images/studioTroubleshooting/10_GradleOfflineMode.png)
 
@@ -188,69 +188,69 @@ Dacă primiți mesajul de eroare de mai sus, trebuie să descărcați versiunea 
 (troubleshooting_androidstudio-unable-to-start-daemon-process)=
 ### Imposibil de pornit procesul daemon
 
-  Dacă vedeți un mesaj de eroare ca cel de mai jos, probabil folosiți un sistem Windows 10 pe 32 biți. This is not supported by Android Studio 3.5.1 and above and unfortunately there is nothing that the **AAPS** developers can do about this!
+  Dacă vedeți un mesaj de eroare ca cel de mai jos, probabil folosiți un sistem Windows 10 pe 32 biți. Aceasta nu este acceptată de Android Studio 3.5.1 și versiunile ulterioare și, din păcate, dezvoltatorii **AAPS** nu pot face nimic în privința acestui lucru!
 
-  There is information on the internet about how to determine whether you have a 32-bit or 64-bit OS - i.e. [this one](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
+  Pe internet există informații despre cum puteți afla dacă sistemul dumneavoastră de operare este pe 32 sau pe 64 de biți - de exemplu [acesta](https://support.microsoft.com/en-us/windows/32-bit-and-64-bit-windows-frequently-asked-questions-c6ca9541-8dce-4d48-0415-94a3faa2e13d).
 
   ![Captură de ecran: Unable to start daemon process](../images/studioTroubleshooting/AndroidStudioWin10_32bitError.png)
 
 (gradle-resync)=
 ### Resincronizare Gradle
 
-  If you can still see the message that the gradle sync failed, now select the link **Try again** (1). ![Gradle Sync Failed Mode](../images/studioTroubleshooting/01_GradleSyncFailed.png)
+  Dacă mai vedeți mesajul că gradle sync a eșuat, selectați acum linkul **Try again** (1). ![Modul Gradle Sync Failed](../images/studioTroubleshooting/01_GradleSyncFailed.png)
 
 
-  If you don't see the message anymore, you can still trigger this manually:
+  Dacă nu mai vedeți mesajul, îl puteți totuși declanșa manual:
 
-  * Open the Gradle tab (1) on the right border of Android Studio.
+  * Deschideți fila Gradle (1) de pe marginea dreaptă a Android Studio.
 
     ![Reîncărcare Gradle](../images/studioTroubleshooting/06_GradleResyncManually.png)
 
-  * Right-click on AAPS (2)
+  * Faceți clic dreapta pe AAPS (2)
 
-  * Click on "Reload Gradle Project" (3)
+  * Faceți clic pe „Reload Gradle Project” (3)
 
 ## Generează APK semnat generat cu succes cu 0 variante de construcție
 
-When you generate the signed apk, you might get the notification that generation was successful but that '0 build variants' were generated:
+Când generați apk-ul semnat, este posibil să primiți notificarea că generarea a reușit, dar că au fost generate „0 build variants”:
 
-![APK generated with 0 build variants](../images/studioTroubleshooting/14_BuildWith0Variants.png)
+![APK generat cu 0 variante de construcție](../images/studioTroubleshooting/14_BuildWith0Variants.png)
 
-Acesta este un avertisment fals. Check the directory for your selected "Destination folder" for generation (step [Generate Signed APK](#Building-APK-generate-signed-apk)) and you will find the generated apk there!
+Acesta este un avertisment fals. Verificați directorul „Destination folder” selectat pentru generare (pasul [Generate Signed APK](#Building-APK-generate-signed-apk)) și veți găsi acolo apk-ul generat!
 
 
 ## Aplicația a fost creată cu avertismente de compilator/kotlin
 
-If your build completed successfully but you get compiler or kotlin warnings (indicated by a yellow or blue exclamation mark) then you can just ignore these warnings.
+Dacă construirea s-a terminat cu succes, dar primiți avertismente de compilator sau kotlin (indicate printr-un semn de exclamare galben sau albastru), puteți ignora aceste avertismente.
 
- ![Gradle finished with warnings](../images/studioTroubleshooting/13_BuildWithWarnings.png)
+ ![Gradle terminat cu avertismente](../images/studioTroubleshooting/13_BuildWithWarnings.png)
 
-Your apk was built successfully and can be transferred to your phone!
+Apk-ul dumneavoastră a fost construit cu succes și poate fi transferat pe telefon!
 
 
 ## AAPS nu primește date CGM
 
-* If you are using patched Dexcom G6 app: this app is outdated. Folosiți în schimb aplicația [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app).
+* Dacă folosiți aplicația Dexcom G6 modificată (patched): această aplicație este depășită. Folosiți în schimb aplicația [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app).
 
 * Dacă folosiți xDrip: identificați receptorul așa cum este descris pe [pagina de setări xDrip](#xdrip-identify-receiver).
 
 
-## Apk not installed
+## Apk neinstalat
 
-![phone app not installed](../images/studioTroubleshooting/Update_AppNotInstalled.png)
+![aplicația nu este instalată pe telefon](../images/studioTroubleshooting/Update_AppNotInstalled.png)
 
 * Asigurați-vă că ați transferat fișierul „app-full-release.apk” pe telefon.
-* This error usually means the new apk is signed with a different keystore than your installed **AAPS**. If you still have your previous keystore, select it and build again. Otherwise, see [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+* Această eroare înseamnă de obicei că noul apk este semnat cu un alt keystore decât **AAPS** instalat. Dacă încă aveți keystore-ul anterior, selectați-l și construiți din nou. În caz contrar, consultați [Reinstalarea AAPS cu un keystore nou](#reinstall-aaps).
 * Dacă "Aplicația nu este instalată" este afișată pe telefon, urmați acești pași:
 
 1. [Exportați setările](../Maintenance/ExportImportSettings.md) (în versiunea AAPS deja instalată pe telefon)
 2. Dezinstalați **AAPS** de pe telefon.
-3. Enable airplane mode & turn off Bluetooth.
+3. Activați modul avion și opriți Bluetooth.
 4. Instalați noua versiune („app-full-release.apk”)
 5. [Importați setările](../Maintenance/ExportImportSettings.md)
-6. Turn Bluetooth back on and disable airplane mode
+6. Porniți din nou Bluetooth și dezactivați modul avion
 
-## Apk installed but old version
+## Apk instalat, dar versiune veche
 
 Dacă ați construit aplicația cu succes, ați transferat-o pe telefon și ați instalat-o cu succes, dar numărul versiunii a rămas același, poate ați uitat să [actualizați copia locală](#Update-to-new-version-update-your-local-copy)
 
@@ -260,19 +260,19 @@ Dacă niciunul dintre sfaturile de mai sus nu v-a ajutat, puteți încerca să c
 
 1. [Exportați setările](../Maintenance/ExportImportSettings.md) (în versiunea AAPS deja instalată pe telefon)
 
-2. Have your key password and key store password ready.
+2. Pregătiți parola cheii (key password) și parola keystore-ului.
 
     Sau folosiți pur și simplu un keystore nou.
 
 3. Construiți apk-ul de la zero, așa cum este descris [aici](#Building-APK-download-AAPS-code).
 
 4. După ce ați construit apk-ul cu succes, ștergeți apk-ul existent de pe telefon, transferați noul apk pe telefon și instalați-l.
-5. [Import settings](../Maintenance/ExportImportSettings.md) again to restore your objectives and settings.
-6. You should check your battery optimization options and disable them again.
+5. [Importați din nou setările](../Maintenance/ExportImportSettings.md) pentru a restaura obiectivele și setările.
+6. Ar trebui să verificați opțiunile de optimizare a bateriei și să le dezactivați din nou.
 
 ## Scenariul cel mai nefavorabil
 
-If the above does not solve your build issue you may wish to try to uninstall Android Studio completely and rebuild from scratch.  Some users find that this can resolve their build problem.  When deleting Android Studio, do not delete Android user settings and **Make sure to uninstall all files associated with Android Studio.** If you do not completely remove Android Studio with all hidden files, uninstalling may cause new problems instead of solving your existing one(s). Manuale pentru dezinstalare completă pot fi găsite online, spre exemplu
+Dacă cele de mai sus nu vă rezolvă problema de construire, puteți încerca să dezinstalați complet Android Studio și să construiți din nou de la zero.  Unii utilizatori constată că acest lucru le poate rezolva problema de construire.  Când ștergeți Android Studio, nu ștergeți setările utilizatorului Android și **asigurați-vă că dezinstalați toate fișierele asociate cu Android Studio.** Dacă nu eliminați complet Android Studio împreună cu toate fișierele ascunse, dezinstalarea poate cauza probleme noi în loc să o rezolve pe cea existentă. Manuale pentru dezinstalare completă pot fi găsite online, spre exemplu
 
 [https://stackoverflow.com/questions/39953495/how-to-completely-uninstall-android-studio-from-windowsv10](https://stackoverflow.com/questions/39953495/how-to-completely-uninstall-android-studio-from-windowsv10).
 

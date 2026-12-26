@@ -1,5 +1,5 @@
 (following-aaps-no-interaction-with-the-aaps-system)=
-# Following only (no remote control)
+# Solo seguimiento (sin control remoto)
 
 Además de las muchas posibilidades para controlar _y_ seguir **AAPS** a distancia, descritas en [Control remoto de AAPS](../RemoteFeatures/RemoteControl.md), la comunidad ha creado varias apps y dispositivos más para solo seguir los números (niveles de glucosa y otra información), sin interactuar con **AAPS**.
 
@@ -62,7 +62,7 @@ Ventajas (según los usuarios):
 
 * Posponer inteligente: no avisa si los niveles van en la dirección correcta
 
-* Hay una pestaña Care que parece permitir fijar un nuevo objetivo temporal durante cierto tiempo, borrar el objetivo temporal o introducir carbohidratos. **AAPS** does not take these changes from Nightscout, so they do not change what **AAPS** does.
+* Hay una pestaña Care que parece permitir fijar un nuevo objetivo temporal durante cierto tiempo, borrar el objetivo temporal o introducir carbohidratos. **AAPS** no toma estos cambios de Nightscout, así que no cambian lo que hace **AAPS**.
 
 Desventajas (según los usuarios)
 

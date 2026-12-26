@@ -261,11 +261,11 @@ Android вимагає для застосунків спеціальний до
 
 Починаючи з версії **AAPS** 4, клієнтські пристрої з **AAPSClient** можна **спарувати** з цим телефоном (**основний телефон**) і керувати ним підписаними командами, які надсилаються через Nightscout. Це новий рекомендований спосіб віддаленого керування **AAPS** — повний опис і налаштування див. у розділі [Керування «основний телефон ↔ клієнт»](../RemoteFeatures/ClientMasterControl.md).
 
-На цьому екрані зараз нічого налаштовувати не потрібно; спарувати клієнтів можна будь-коли пізніше в **Керувати → Авторизовані клієнти**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+На цьому екрані зараз нічого налаштовувати не потрібно; спарувати клієнтів можна будь-коли пізніше в **Керувати → Авторизовані клієнти**. Керування з клієнтів вимкнено, доки ви не ввімкнете там **Дозволити керування з клієнтів**. Потім ви додаєте клієнта за **QR-кодом** (він також налаштовує Nightscout на клієнті) або за **PIN-кодом** і призначаєте йому **роль**.
 
 - «**Авторизовані клієнти**» — керування спареними клієнтськими пристроями, яким дозволено керувати цим основним телефоном.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Екран також пояснює, як цей телефон працює з Nightscout: він приймає зміни з інших телефонів лише через керування з клієнтів, а не із сайту Nightscout чи інших застосунків, і вивантажує всі свої дані в Nightscout. Щоб завантажити історію на новий телефон, використайте **Повна синхронізація** в NSClient. Див. [Що основний телефон бере з Nightscout](#client-master-control-hardened-mode).
 
 ![Керування з клієнта](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![Джерело ГК](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". У прикладі нижче вибрано **BYODA**. Деякі джерела на цьому етапі не потребують налаштування, тож зазвичай можна відразу перейти до наступного екрана:
+Коли ви вибираєте джерело, його картка розгортається й показує «**Відкрити плагін**», щоб відкрити власний екран джерела. Джерело, яке має налаштування (наприклад, **xDrip+** або **BYODA**), також показує «**Налаштування**». У прикладі нижче вибрано **BYODA**. Деякі джерела на цьому етапі не потребують налаштування, тож зазвичай можна відразу перейти до наступного екрана:
 
 ![Налаштування джерела ГК](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

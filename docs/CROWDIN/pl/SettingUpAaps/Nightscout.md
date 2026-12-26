@@ -6,7 +6,7 @@
 
 Nightscout to serwer raportów i monitorowania dla **AAPS**: **AAPS** wysyła do niego Twoje dane, a Ty lub Twoi opiekunowie oglądacie je na stronie Nightscout albo w aplikacjach dla obserwujących. Przechowuje on Twoje dane medyczne, profile i leczenie, więc warto pomyśleć o zabezpieczeniu swojej strony Nightscout.
 
-W **AAPS** 4 zdalne sterowanie nie odbywa się przez stronę Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Zamiast tego zdalne polecenia przychodzą ze sparowanej aplikacji **AAPSClient** — zobacz [Sterowanie Master ↔ Client](#client-master-control).
+W **AAPS** 4 zdalne sterowanie nie odbywa się przez stronę Nightscout. Wpisy leczenia lub cele wpisane bezpośrednio w Nightscout **nie są stosowane** przez **AAPS** (zobacz [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode)). Zamiast tego zdalne polecenia przychodzą ze sparowanej aplikacji **AAPSClient** — zobacz [Sterowanie Master ↔ Client](#client-master-control).
 
 Zachowaj największą ostrożność, jeśli używasz Nightscout jako źródła danych BG dla AAPS.
 
@@ -20,12 +20,12 @@ Możesz zablokować publiczny dostęp do swojej strony Nightscout za pomocą [r�
 
 ### Ustawienia AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Od **AAPS** 4.0.2 nie ma ustawień określających, co **AAPS** wysyła do Nightscout ani co z niego pobiera:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** wysyła do Nightscout wszystkie swoje dane, także BG. Jeśli Nightscout jest Twoim źródłem BG, BG nie jest wysyłana ponownie.
+* **AAPS** pobiera z Nightscout tylko BG (gdy Nightscout jest Twoim źródłem BG), listę żywności oraz dane z **Pełnej synchronizacji** (tylko to, co zapisało urządzenie pacjenta (master) z **AAPS**). Zmiany profilu, wpisy leczenia i cele tymczasowe wprowadzone w Nightscout nie są używane.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Szczegóły znajdziesz w sekcji [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode).
 
 ### Dalsze ustawienia bezpieczeństwa
 
@@ -35,7 +35,7 @@ Aktualizuj swój telefon, jak opisano w części [Najpierw bezpieczeństwo](#pre
 
 ## Ręczna konfiguracja Nightscout
 
-Zakładamy, że masz już stronę Nightscout. Jeśli nie, zobacz stronę [Nightscout](http://nightscout.github.io/nightscout/new_user/) z pełną instrukcją konfiguracji. Poniższe instrukcje to ustawienia, które musisz też dodać do swojej strony Nightscout. Your Nightscout site needs to be at least version 15.0.9 (for **AAPS** 4.0.2 and newer), so please check you are running the [latest version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version) otherwise you will get an error message on your AAPS app.
+Zakładamy, że masz już stronę Nightscout. Jeśli nie, zobacz stronę [Nightscout](http://nightscout.github.io/nightscout/new_user/) z pełną instrukcją konfiguracji. Poniższe instrukcje to ustawienia, które musisz też dodać do swojej strony Nightscout. Twoja strona Nightscout musi mieć co najmniej wersję 15.0.9 (dla **AAPS** 4.0.2 i nowszych), więc sprawdź, czy używasz [najnowszej wersji](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version). W przeciwnym razie aplikacja AAPS pokaże komunikat o błędzie.
 
 * [Edytuj swoje zmienne](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

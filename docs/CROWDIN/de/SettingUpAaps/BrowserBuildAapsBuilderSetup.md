@@ -61,12 +61,12 @@ You already have your repository: close the GitHub tab and go on with this page.
 
 Die Build-Schritte werden für Dich aktualisiert: Bei jedem Build verwendet Dein Repository die Version, die die AAPS-Entwickler in nightscout/aaps-builder veröffentlicht haben, und in Deinem Repository ändert sich nichts. Du ersetzt Deine Workflow-Datei nur, wenn [Docs Updates & Änderungen](../Maintenance/DocumentationUpdate.md) es ankündigt (zum Beispiel für eine neue Build-Variante), oder einmalig, wenn Dein Repository mit einer früheren Version dieser Seite oder aus der alten Vorlage erstellt wurde. Dein Secret `KEYSTORE_SET` bleibt, wie es ist.
 
-1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Open the newest workflow</a>
+1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Neuesten Workflow öffnen</a>
 
-   On a computer, click the **copy icon** ("Copy raw file") at the top right of the file. Öffne auf einem Smartphone stattdessen die <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">Nur-Text-Version</a>, halte den Text gedrückt → **Alles auswählen** → **Kopieren**.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Open my workflow file</a>
+   Klicke am Computer oben rechts in der Datei auf das **Kopiersymbol** („Copy raw file“). Öffne auf einem Smartphone stattdessen die <a href="https://raw.githubusercontent.com/nightscout/aaps-builder/main/.github/workflows/build.yml" target="_blank" rel="noopener">Nur-Text-Version</a>, halte den Text gedrückt → **Alles auswählen** → **Kopieren**.
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Meine Workflow-Datei öffnen</a>
 
-   Opens `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
+   Öffnet `.github/workflows/build.yml` in <code class="aapsb-repoUrl"></code>. Tap the **⋯** menu at the top right of the file, then **Edit file… In place** (on a computer, click the pencil).
 3. Ersetze den gesamten Text durch den kopierten Workflow (auf einem Smartphone: gedrückt halten → **Alles auswählen** → **Einfügen**) und klicke dann zweimal auf **Commit changes…**. Die erste Zeile der Datei zeigt ihre Version.
 
 </div>

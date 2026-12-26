@@ -19,15 +19,15 @@ To pierwszy ekran, który zobaczysz po otwarciu **AAPS**. Zawiera większość i
 * **Pasek wyszukiwania** znajduje ustawienia, okna i dokumentację – po prostu zacznij pisać (zobacz [Wyszukiwanie globalne](../DailyLifeWithAaps/GlobalSearch.md)).
 * Ikona **Ustawienia** (koło zębate) po prawej otwiera wszystkie [ustawienia](../SettingUpAaps/Preferences.md).
 
-On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Na telefonie trzymanym pionowo górny pasek jest widoczny po uruchomieniu **AAPS**, a potem chowa się, aby zostawić więcej miejsca na BG i wykresy:
 
-* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
-* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
-* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+* **Pociągnij w dół** na górze ekranu, aby pokazać go ponownie, **przesuń w górę**, aby go ukryć. Pasek pozostaje widoczny, gdy otwarte jest wyszukiwanie.
+* Gdy jest ukryty, mały przycisk **menu** (☰) pozostaje po lewej stronie wiersza z wersją, nad kołem BG. Dotknij go, aby otworzyć menu: górny pasek wraca za menu, więc wyszukiwanie i ustawienia są dostępne, gdy je zamkniesz.
+* Menu otwiera się tylko przyciskiem menu. Przesunięcie palcem od lewej krawędzi ekranu go nie otwiera, więc możesz przesuwać wykres wstecz w czasie bez otwierania menu przez pomyłkę.
 
-On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+Na telefonie trzymanym pionowo BG, elementy obok niej, karta stanu [AAPSClient](../RemoteFeatures/AapsClient.md) i [wskaźniki stanu](#aaps-screens-status-lights) pozostają na górze ekranu. Pod nimi przewijają się tylko wykresy.
 
-In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+W układzie poziomym albo w małym oknie (podzielony ekran) paski chowają się same po chwili. Pociągnij w dół na górze ekranu, aby je pokazać, albo dotknij małego przycisku menu w lewym górnym rogu kolumny BG.
 
 (aaps-screens-profile--target)=
 
@@ -37,9 +37,9 @@ In landscape or in a small window (split screen), the bars hide by themselves af
 
 Ostatni odczyt glikemii z CGM jest pokazany w dużym kole po lewej, razem z różnicą do poprzedniego odczytu (delta) i wiekiem odczytu.
 
-When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+Gdy przychodzi nowy odczyt, cienki szary pierścień wewnątrz pierścienia BG rośnie od góry zgodnie z ruchem wskazówek zegara, gdy **AAPS** wykonuje obliczenia. Gdy pierścień jest pełny, IOB, COB i prognozy uwzględniają już ten odczyt.
 
-The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
+Elementy obok koła BG nie mają kolorowego tła: stan pokazują ikona i tekst. Element z czasem zakończenia (tymczasowy tryb pracy, zmiana profilu, cel tymczasowy, baza tymczasowa) ma jasny pasek tła, na którym z upływem czasu rośnie ciemniejszy odcień, jak pasek postępu. Na kolorowym tle pokazywany jest tylko problem: brak profilu, wstrzymana pętla albo odłączona pompa.
 
 Kolor wartości BG pokazuje jej położenie względem ustawionego [zakresu](#Preferences-range-for-visualization).
 
@@ -64,7 +64,7 @@ Obok koła BG ikona pokazuje tryb pracy pętli (na obrazku od góry do dołu):
 5. Czerwona ikona pauzy = pętla wstrzymana (czasowo zatrzymana, ale insulina bazowa jest podawana) – pozostały czas jest pokazany obok ikony
 6. Szare koło z wtyczką = pompa odłączona (czasowo brak jakiegokolwiek podawania insuliny) – pozostały czas jest pokazany obok ikony
 
-When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
+Gdy [SMB](#Open-APS-features-super-micro-bolus-smb) jest włączone, w rogu ikony trybu pracy rysowany jest mały niebieski trójkąt.
 
 Naciśnij ikonę, aby otworzyć okno pętli. Zawartość okna zależy od aktualnego stanu:
 
@@ -148,7 +148,7 @@ Po każdym wyborze trzeba potwierdzić.
 Musisz sprawdzić, skąd biorą się zduplikowane BG:
 
 * Czy w Twojej stronie Nightscout jest włączony Dexcom bridge? Wyłącz bridge: przejdź do panelu administracyjnego Twojej instancji Nightscout, edytuj zmienną "enable" i usuń z niej część "bridge". (Dla Heroku [szczegóły znajdziesz tutaj](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Czy kilka źródeł wysyła Twoje BG do Nightscout? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* Czy kilka źródeł wysyła Twoje BG do Nightscout? **AAPS** zawsze wysyła Twoją BG, więc nie włączaj wysyłania w xDrip ani w innych aplikacjach.
 * Czy masz obserwujących, którzy odbierają Twoje BG, ale też wysyłają je ponownie do Twojej strony Nightscout?
 
 Aby od razu usunąć ostrzeżenie i znowu włączyć korekty pętli, usuń zduplikowane wpisy na ekranie źródła BG: dotknij skrótu na dolnym pasku. Zduplikowany odczyt jest zaznaczony na czerwono. Przytrzymaj odczyt, aby zacząć zaznaczanie, zaznacz duplikaty i dotknij ikony kosza w prawym górnym rogu.
@@ -184,7 +184,7 @@ Aby **zmienić procent profilu** (i czas jego trwania), dotknij nazwy profilu, a
 ![Profil z aktywną zmianą profilu](../images/main/main_profile_switch.png)
 
 1. Zwykły widok przy aktywacji standardowego profilu.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
+2. Zmiana profilu z określonym procentem 90% i pozostałym czasem 9 minut — ikona gwiazdki zmienia kolor na żółty, gdy działa tymczasowa zmiana profilu, a z upływem czasu na elemencie rośnie ciemniejszy odcień.
 3. Zmiana profilu z przesunięciem czasu o 1 godzinę i pozostałym czasem 9 minut.
 
 #### Cel
@@ -196,7 +196,7 @@ Aktualny docelowy poziom glikemii jest pokazany pod nazwą profilu.
 Krótko naciśnij cel, aby otworzyć ekran **[Cel tymczasowy](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. Zwykły widok: zakres docelowy ustawiony w Twoim profilu.
-2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
+2. Jeśli ustawiony jest cel tymczasowy, element pokazuje ikonę użytego presetu w jego kolorze oraz pozostały czas w minutach w nawiasie.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -222,14 +222,14 @@ Jeśli **AAPS** wykryje oporność lub wrażliwość, cel zmieni się w stosunku
     * IOB może być ujemne, jeśli niedawno były okresy zmniejszonej bazy.
     * Naciśnij ten element, aby zobaczyć podział na insulinę z bolusa i z bazy (pierwsze okno na obrazku – tu z ujemnym IOB po okresie zmniejszonej bazy)
 2. **Kłos**: [węglowodany aktywne (COB)](../DailyLifeWithAaps/CobCalculation.md) – jeszcze niewchłonięte węglowodany, które zjadłeś wcześniej
-3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
+3. Element **bazy tymczasowej** pokazuje bazę, którą **AAPS** podaje teraz: tylko ikonę, gdy działa baza z profilu, albo procent bazy z profilu (na przykład **140%**), gdy aktywna jest baza tymczasowa
 4. **Wiersz procentów** pokazuje aktualną wrażliwość ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Gdy pętla zmienia Twój ISF, wiersz pokazuje też ISF z profilu, strzałkę i ISF, którego pętla używa teraz, np. "80% 2.0 ↗ 2.5". Naciśnij go, aby zobaczyć wartość Autosens i efektywny ISF (drugie okno na obrazku). Jeśli pętla pracuje z inną wartością niż ostatni wynik Autosens (np. dlatego, że cel tymczasowy zmienia Twoją wrażliwość), okno pokazuje też tę wartość jako **Autosens w algorytmie**. Gdy Autosens jest wyłączony, pętla używa ISF z profilu i efektywny ISF nie jest pokazany.
 
 Okno IOB, otwarte przez naciśnięcie elementu IOB:
 
 ![Okno IOB z IOB z bolusa i IOB z bazy](../images/main/main_chip_iob.png)
 
-Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Naciśnij element bazy tymczasowej, aby zobaczyć działającą bazę tymczasową, kiedy się zaczęła i jak długo działa:
 
 ![Okno bazy tymczasowej](../images/main/main_chip_temp_basal.png)
 
@@ -292,24 +292,24 @@ Wykres pokazuje Twoją glikemię (BG) odczytaną z systemu monitorowania glukozy
 
 Przewijaj wykres i rozsuwaj go dwoma palcami, aby zmienić widoczny zakres czasu.
 
-The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
+Znaczniki **NISKI** i **WYSOKI** Twojego [zakresu do wizualizacji](#Preferences-range-for-visualization) to delikatne pasy: czerwony i żółty. Siatka jest rysowana jako jasne kropki.
 
 Ten wykres pokazuje też:
 
-* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
+* Baza: rysowana na dole wykresu, pod pasem NISKI (zobacz [Bazy](#aaps-screens-basals) poniżej)
 * Ręczne bolusy: niebieski trójkąt tuż nad krzywą BG, skierowany w dół na odczyt z tej chwili, z ilością insuliny
 * Wpisy węglowodanów: pomarańczowy trójkąt tuż pod krzywą BG, skierowany w górę na odczyt, z ilością węglowodanów. Posiłek wpisany razem z bolusem wygląda jak jeden znacznik, przedzielony odczytem.
 * Trójkąty mają trzy rozmiary (mały, średni, duży), zależnie od ilości w porównaniu z największą tego dnia. Jeśli w tym czasie nie ma odczytu BG (przerwa w danych sensora), trójkąt jest rysowany na dole wykresu.
-* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
-* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
-* Target as defined in the profile or modified by temporary target: soft grey band
+* [SMB](#Open-APS-features-super-micro-bolus-smb): małe, jaśniejsze niebieskie trójkąty stojące na dolnej krawędzi wykresu, skierowane w górę
+* Pomiary BG i kalibracje: rysowane na wysokości zmierzonej wartości, z tą wartością i kropkowaną linią do krzywej sensora, aby można je było porównać
+* Cel określony w profilu lub zmieniony przez cel tymczasowy: delikatny szary pas
 * Zmiany profilu: ikony gwiazdek na górze wykresu
 
-A thin strip above the BG graph shows:
+Cienki pasek nad wykresem BG pokazuje:
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. Historia tych zmian jest pokazana w [Trybie pracy](#AapsScreens-running-mode)
-* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
-* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
+* Stan pętli: jasny kolor, gdy [tryb pracy](#AapsScreens-loop-status) jest inny niż zamknięta pętla: niebieski = otwarta pętla, fioletowy = LGS, czerwony = pętla wyłączona, żółty = pętla wstrzymana, szary = pompa odłączona, pomarańczowy = superbolus. Historia tych zmian jest pokazana w [Trybie pracy](#AapsScreens-running-mode)
+* Zdarzenia, takie jak ogłoszenia, ćwiczenia lub notatki, jako szare ikony. Ikony, które nachodziłyby na siebie, stają się jedną ikoną z liczbą zdarzeń. Dotknij ikony lub koloru, aby zobaczyć, co oznacza.
+* Kropki wzdłuż dolnej krawędzi paska w miejscach, gdzie **AAPS** musiał oszacować wchłanianie węglowodanów (COB failover, zobacz [Obliczanie COB](../DailyLifeWithAaps/CobCalculation.md))
 
 Dotknij **pomiaru BG** na wykresie, aby zobaczyć jego wartość i notatkę, jeśli ją napisałeś.
 
@@ -411,11 +411,11 @@ Przykłady tej logiki decyzji z prawdziwymi zrzutami ekranu znajdziesz w [scenar
 
 #### Dawki Bazowe
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
+Baza jest rysowana na dole wykresu BG, jaśniejszym niebieskim kolorem, tak aby pozostawała pod pasem NISKI: najwyższa widoczna baza sięga trochę ponad połowę wysokości znacznika NISKI.
 
-**Ciągła niebieska** linia pokazuje bazę podawaną przez pompę, czyli rzeczywiste podawanie w czasie. The area under it is lightly filled.
+**Ciągła niebieska** linia pokazuje bazę podawaną przez pompę, czyli rzeczywiste podawanie w czasie. Obszar pod nią jest lekko wypełniony.
 
-The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+**Przerywana niebieska** linia pokazuje, jaka byłaby dawka bazowa, gdyby nie było tymczasowych zmian bazy (TBR).
 
 #### Aktywność
 
@@ -437,7 +437,7 @@ Aby ustawić dodatkowy wykres, naciśnij ikonę **ołówka** w jego prawym górn
 
 Wybierz elementy odpowiadające danym, które chcesz widzieć na tym wykresie; przycisk **Usuń** usuwa wykres.
 
-A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
+Nowa instalacja **AAPS** zaczyna bez wykresu pod wykresem BG, bo wykres BG pokazuje już bazę, bolusy, SMB i węglowodany. Jeśli używałeś **AAPS** wcześniej, Twoje wykresy zostają: IOB (z aktywnością) i COB są po aktualizacji nadal pokazywane pod wykresem BG.
 
 Aby utworzyć kolejny wykres, naciśnij **Dodaj wykres** pod ostatnim wykresem i tak samo wybierz jego elementy:
 
@@ -465,7 +465,7 @@ Pokazuje insulinę aktywną (= insulinę, która nadal działa w Twoim organizmi
 
 Gdyby w czasie DIA nie było [SMB](#Open-APS-features-super-micro-bolus-smb), bolusów ani TBR, ta wartość byłaby zerowa.
 
-SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
+SMB są pokazywane na [wykresie BG](#aaps-screens-main-graph) jako małe niebieskie trójkąty przy jego dolnej krawędzi, w trzech rozmiarach zależnych od ilości w porównaniu z największym SMB tego dnia.
 
 IOB może być ujemne, jeśli od dłuższego czasu nie masz już insuliny z bolusa, a baza tymczasowa jest zerowa lub niska.
 

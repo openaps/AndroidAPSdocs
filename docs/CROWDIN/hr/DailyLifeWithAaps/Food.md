@@ -1,5 +1,5 @@
-(food)=
-# Hrana (vaša baza podataka o hrani)
+(food)= (food-your-food-database)=
+# Baza podataka o hrani
 
 Baza podataka **Hrana** vaš je osobni popis spremljenih namirnica. Svaki unos sprema **ugljikohidrate** namirnice (i po želji masti, proteine, energiju i kategoriju). Tako namirnice koje često jedete možete držati na jednom mjestu i pokrenuti bolus iz spremljene namirnice s već upisanim ugljikohidratima.
 
@@ -47,10 +47,7 @@ Polja su:
 
 Dodirnite **Spremi** za spremanje ili **Otkaži** za odbacivanje. Kod uređivanja postojeće namirnice uređivač ima i gumb **Izbriši**.
 
-```{admonition} Deleting is undoable
-:class: note
-Brisanje namirnice prikazuje poruku **„Hrana je izbrisana“** s radnjom **Poništi**, pa slučajno brisanje lako možete vratiti.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** traži potvrdu prije nego što izbriše namirnicu. Brisanje ne možete poništiti. (**AAPS** 4.0.1 i starije verzije odmah brišu namirnicu i prikazuju radnju **Poništi**.)
 
 ---
 
@@ -67,16 +64,24 @@ Spremljeni broj **ugljikohidrata** namirnice prenosi se izravno u kalkulator —
 
 ## Odakle dolaze namirnice (sinkronizacija s Nightscoutom)
 
-Baza podataka o hrani dijeli se putem **Nightscouta**, ali **samo u jednom smjeru**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Preuzimanje:** **AAPS** **čita** namirnice iz **baze podataka o hrani** na vašoj Nightscout stranici i održava lokalni popis usklađenim s njom. To se radi kao dio sinkronizacije NSClienta, pa upareni **klijent/pratitelj** također dobije iste namirnice.
-- **Prijenos:** **AAPS** **ne** šalje namirnice **u** Nightscout — NSClient ne podržava prijenos unosa hrane. Namirnice koje izradite ili uredite **unutar AAPS-a** zato ostaju **na tom uređaju** i ne prenose se u Nightscout ni na vaše druge uređaje.
+Popis hrane dijeli se putem **Nightscouta** u **oba smjera**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Iz Nightscouta:** hrana koja je dodana ili promijenjena u Nightscoutu sama dolazi u **AAPS**. **Potpuna sinkronizacija** nije potrebna.
+- **U Nightscout:** glavni telefon prenosi hranu koju dodate, promijenite ili izbrišete u **AAPS-u**. To je jedini telefon koji zapisuje hranu u Nightscout.
+- **Na uparenom AAPSClientu:** klijent s ulogom **Njegovatelj** ili višom mijenja hranu putem glavnog telefona. Ako klijent nije uparen, ne može doći do glavnog telefona ili ima nižu ulogu, njegov je popis hrane samo za čitanje, a zaslon prikazuje razlog. I dalje možete pretraživati popis i koristiti gumb kalkulatora.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Budući da se hrana **samo preuzima**, jedan zajednički popis hrane za vaš telefon, vašeg pratitelja/[klijenta](../RemoteFeatures/ClientMasterControl.md) i ostatak vašeg sustava održavate u **Nightscoutu** (u njegovom ugrađenom uređivaču hrane). **AAPS** će te unose preuzeti. Namirnica dodana samo u **AAPS-u** lokalna je za taj uređaj — i tamo ostaje: preuzimanje povezuje unose iz Nightscouta prema njihovom Nightscout ID-u, pa njih dodaje i ažurira, ali nikada ne prepisuje i ne uklanja namirnicu koju ste izradili lokalno (namirnica se uklanja samo kada se njezina kopija izbriše u Nightscoutu).
+Hrana koju izbrišete u Nightscoutu može ostati na glavnom telefonu. Izbrišite je u **AAPS-u**, pa će se ukloniti i iz Nightscouta.
+```
 
-Imajte na umu da baza podataka o hrani **nije** ni dio potpisanog kanala za upravljanje glavni uređaj ↔ klijent — prenosi se isključivo kao podaci Nightscouta.
+Za to je potreban Nightscout **15.0.9** ili noviji, pogledajte [Hrana se dijeli putem Nightscouta](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+Popis hrane dolazi iz Nightscouta samo uz **potpunu sinkronizaciju**. Hrana koju dodate ili promijenite u **AAPS-u** ostaje na tom telefonu. Ako želite dijeliti jedan popis između svojih telefona, uređujte ga u Nightscoutovu uređivaču hrane.
 ```
 
 ---
@@ -93,7 +98,7 @@ Baza podataka o hrani je značajka **telefona** — na **Wear OS satu** nema pre
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

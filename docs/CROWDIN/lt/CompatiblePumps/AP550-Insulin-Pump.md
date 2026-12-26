@@ -45,7 +45,7 @@ Numatytasis slaptažodis pompos meniu atidaryti yra **211**.
 <table>
   <tr>
     <th>Mygtukas</th>
-    <th>Description</th>
+    <th>Aprašymas</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
@@ -135,7 +135,7 @@ Kai reikia jūsų dėmesio, pompa rodo signalo ekraną. Žemiau esančiame pavei
 
 <table>
   <tr>
-    <th>Alarm</th>
+    <th>Aliarmas</th>
     <th>Reikšmė / ką daryti</th>
   </tr>
   <tr>

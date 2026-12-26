@@ -64,7 +64,7 @@ Utgivelsesdato: XX-12-2026
 
 4.0.2 endrer hvordan hovedtelefonen bruker Nightscout. Les [Hovedtelefonen laster bare opp til Nightscout](#v4changes-nightscout-upload-only) før du oppdaterer.
 
-4.0.2 needs **Nightscout 15.0.9** or newer. Please update Nightscout first, see [Food is shared through Nightscout](#v4changes-food-sync).
+4.0.2 krever **Nightscout 15.0.9** eller nyere. Oppdater Nightscout først, se [Mat deles gjennom Nightscout](#v4changes-food-sync).
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
@@ -80,10 +80,10 @@ Hovedtelefonen tar ikke lenger imot behandlinger, midlertidige mål, profilendri
   - Hovedtelefonen holder en websocket åpen bare mens klientstyring er på eller Nightscout er BS-kilden; ellers sjekker den Nightscout hvert 5. minutt
   - Full synkronisering henter bare dataene som en AAPS-hovedenhet har skrevet. Filen `full_sync_all` i `AAPS/extra` gjør at én Full synkronisering henter alt ([Feilsøking av NSClient](#troubleshooting-nsclient-full-sync-nothing))
   - Et varsel forklarer endringen én gang etter oppdateringen, på hovedtelefonen og på AAPSClient
-  - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
-- Food @MilosKozak:
-  - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
-  - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
+  - Nightscout 15.0.9 eller nyere er nødvendig. Med en eldre Nightscout viser AAPS et varsel ([Mat deles gjennom Nightscout](#v4changes-food-sync))
+- Mat @MilosKozak:
+  - Mat som legges til eller endres i Nightscout, kommer til AAPS uten Full synkronisering (#5675)
+  - Hovedtelefonen laster opp sine egne matendringer til Nightscout. En sammenkoblet AAPSClient med rollen Omsorgsperson endrer mat gjennom hovedtelefonen ([Mat deles gjennom Nightscout](#v4changes-food-sync))
 - [Scener](../DailyLifeWithAaps/Scenes.md): profilprosenten for en scene som kjører, endres i trinn på 5 @MilosKozak
 
 **Bidragsytere**

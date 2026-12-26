@@ -173,7 +173,7 @@ Tlačidlom **Klonovať** v riadku **2** môžete vytvoriť kópiu **Prepnutia pr
 
 ![Starostlivosť](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Táto karta ukazuje všetky poznámky a záznamy v Starostlivosti zaznamenané v **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Režim prevádzky

@@ -75,11 +75,11 @@ Ved første start kører **AAPSClient** den samme **Opsætningsguide**, som du k
 
 1. **Velkommen**, **licensaftale**, **tilladelser** og **hovedadgangskode** — det samme som i hovedappen, se [AAPS-opsætningsguide](../SettingUpAaps/SetupWizard.md).
 2. Klienten spørger **ikke** om **enheder** eller **nedre/øvre grænse**: den henter dem fra den primære telefon, så snart den er forbundet til Nightscout. Du kan se dem senere under **Indstillinger**, hvor et lille **telefonikon** viser, at de er [synkroniseret med den primære telefon](#client-master-config-prefs). De kan kun redigeres, mens hovedenheden kan nås.
-3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Én scanning opsætter Nightscout med et eget token til denne telefon, og med en kode, der parrer, bliver telefonen også parret. Telefonen får også det navn, den blev tilføjet med på hovedenheden, som sit instansnavn (bogstaver med accent bliver til almindelige bogstaver, »Miloš« bliver til »Milos«). **Efter scanningen er opsætningen færdig**: guiden lukker, fordi de næste trin kun ville vise, hvad koden har gjort. Uden en QR-kode springer du dette trin over. (Ikke på en computer: den har intet kamera, se [Sådan får du appen](#aapsclient-platforms).)
+3. **Opsæt fra hovedenheden** — på hovedenheden skal du åbne **Administrer → Godkendte klienter**, slå **Tillad styring fra klienter** til, tilføje denne telefon med en **QR-kode** og trykke på **Scan QR-koden** her. Én scanning opsætter Nightscout med et eget token til denne telefon, og med en kode, der parrer, bliver telefonen også parret. Telefonen får også det navn, den blev tilføjet med på hovedenheden, som sit instansnavn (bogstaver med accent bliver til almindelige bogstaver, »Miloš« bliver til »Milos«). **Efter scanningen er opsætningen færdig**: guiden lukker, fordi de næste trin kun ville vise, hvad koden har gjort. Uden en QR-kode springer du dette trin over. (Ikke på en computer: den har intet kamera, se [Sådan får du appen](#aapsclient-platforms).)
 
    ![Trinnet Opsæt fra hovedenheden med knappen Scan QR-koden](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **Kommunikation** — listen over plugins viser kun det, som en følger har brug for (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
+4. **Kommunikation** — listen over plugins viser kun det, som en følger har brug for (NSClientV3, xDrip+, Wear, External Companion Apps, Garmin). Hvis du ikke har scannet en QR-kode, skal du aktivere **NSClientV3** og indtaste den **samme Nightscout-URL** som på hovedenheden og et adgangstoken — præcis som beskrevet i [Synkronisering](#RemoteControl_aapsclient). **AAPSClient** bruger altid en websocket, som fjernstyring kræver.
 
    ![Trinnet Kommunikation på klienten](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ Ved første start kører **AAPSClient** den samme **Opsætningsguide**, som du k
 
 ## Parring med hovedenheden
 
-On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Der er to måder at parre på:
+På **hovedenheden** skal du åbne **Administrer → Godkendte klienter**, slå **Tillad styring fra klienter** til (den er slået fra som standard) og tilføje en klient. Der er to måder at parre på:
 
 - **Med en QR-kode** (den hurtigste, hvis telefonen har et kamera): scan koden i guidens trin »**Opsæt fra hovedenheden**« eller fra **Administrer → Par med hovedenhed → Scan QR-kode**, og bekræft med »**Brug**«. Den opsætter også Nightscout.
 - **Med PIN**: åbn guidens trin ovenfor (eller **Administrer → Par med hovedenhed**) på **klienten**, skriv den engangs-PIN, der vises på hovedenheden, og tryk på »**Par**«. Klienten viser derefter, hvem den er ved at stole på — bekræft med »**Par**«:
 
 ![Bekræftelse på klienten, før parringen bliver afsluttet](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Fra guiden afslutter en vellykket parring opsætningen og åbner hovedskærmen. På hovedenheden vises klienten som **Aktiv** på listen [Godkendte klienter](#client_master_master_setup). Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
+Fra guiden afslutter en vellykket parring opsætningen og åbner hovedskærmen. På hovedenheden vises klienten som **Aktiv** på listen [Godkendte klienter](#client_master_master_setup). Bagefter viser **Administrer → Par med hovedenhed** »*Allerede parret*« og telefonens rolle:
 
-![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Hele parringsproceduren, sikkerhedsdetaljer og fejlfinding står på [Styring mellem hovedenhed ↔ klient (signeret fjernstyring)](#client_master_client_setup).
+![Administrer → Par med hovedenhed på en parret klient: Allerede parret, Rolle: Omsorgsperson](../images/v4/ClientMaster/pair_with_master_client.png) Hele parringsproceduren, sikkerhedsdetaljer og fejlfinding står på [Styring mellem hovedenhed ↔ klient (signeret fjernstyring)](#client_master_client_setup).
 
 Efter parringen får klienten sit eget Nightscout-token fra hovedenheden (hvis hovedenheden har et admin-token) med kun de rettigheder, som en klient har brug for, og den holder op med at bruge det token, du måske har indtastet. **AAPSClient** skriver aldrig selv behandlinger eller BS til Nightscout: alt, hvad den gør, bliver sendt til hovedenheden, som skriver det. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
 

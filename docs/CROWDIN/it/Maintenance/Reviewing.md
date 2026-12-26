@@ -173,7 +173,7 @@ Puoi usare il pulsante **Clona** mostrato sulla riga **2** per fare una copia di
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Questa scheda mostra tutte le note e le voci del Careportal registrate in **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Modalità esecuzione

@@ -15,7 +15,7 @@ Wear OS 5 ve daha eski sürümlerde **AAPS** saat uygulamasında birkaç klasik 
 
 Her Wear OS sürümünde, bu sayfada anlatılan [komplikasyonlar](#Watchfaces-complications) ve [paneller](#WearOsSmartwatch-wear-os-tiles), onlara yeri olan her saat arayüzüyle çalışır.
 
-## Configuration
+## Konfigürasyon
 
 [**Konfigürasyon** > **İletişim**](#Config-Builder-wear) bölümünde **Wear** seçeneğini etkinleştirin.
 
@@ -27,14 +27,14 @@ Saatten bolus yapmak veya başka işlemler yapmak için **Wear kontrolü** seçe
 
 Üst satırda bağlı saatin adı veya **(Saat Bağlı Değil)** gösterilir. Bu ekranda şunları yapabilirsiniz:
 
-* Resend all data. Saat bir süre bağlı değilse ve bilgileri saate göndermek istiyorsanız yararlı olabilir.
+* Tüm verileri yeniden gönder. Saat bir süre bağlı değilse ve bilgileri saate göndermek istiyorsanız yararlı olabilir.
 * Saatinizdeki ayarları doğrudan telefonunuzdan açın.
 * **AAPS**'in saate hangi saat arayüzünü yükleyeceğini seçin (**Saatte yüklü saat arayüzü**: özel saat arayüzünüz veya Komplikasyonlu saat arayüzü). Bu kart yalnızca **Wear OS 6** veya daha yeni bir saat bağlıyken gösterilir. Bkz. [AAPS'in yüklediği saat arayüzü](#wearos-aaps-v4-watchface).
 * **Özel saat arayüzü** kartını yönetin (kart, bir saat bağlıyken gösterilir): **Saat arayüzü yükle** saate özel bir saat arayüzü gönderir, **Saat arayüzü bilgisi** yüklenen saat arayüzünün ayrıntılarını ve içerdiği alanları listeler, **Diğer saat arayüzleri** tarayıcınızda [paylaşım sayfasını](../ExchangeSiteCustomWatchfaces/index.md) açar ve **Şablonu Dışarı Aktar** düzenleyebileceğiniz bir şablon kaydeder. Yüklenen saat arayüzünün önizlemesi düğmelerin altında gösterilir. Bkz. [AAPS saat arayüzüne geçiş](#WearOS_changing-to-AAPS-watchface).
 
 AAPS'ten gelen bildirimlerin saatte engellenmediğinden emin olun. Bir işlemin onayı (ör. bolus, geçici hedef) bir bildirimle gelir; bu bildirimi kaydırıp onay işaretine dokunmanız gerekir.
 
-## Accessing main menu of AAPS
+## AAPS ana menüsüne erişim
 
 ![Saatteki AAPS ana menüsü](../images/wearos/main_menu.png)
 
@@ -163,7 +163,7 @@ Güncel toplam sonuç sayfasında gösterilir; böylece onaylamak üzere olduğu
     
     AAPS Wear OS uygulaması önceden tanımlanmış biçimlere göre yalnızca ham veri sağlar. Komplikasyonların nerede ve nasıl gösterileceğine (düzen, kenarlık, renk ve yazı tipi dahil) üçüncü taraf saat arayüzü karar verir. Mevcut birçok Wear OS komplikasyon türünden AAPS şunları kullanır:
     
-    * `SHORT TEXT` - Her biri 7 karakterlik iki satır metin içerir; bazen değer ve etiket olarak adlandırılır. Genellikle bir daire veya küçük bir hap şeklinin içinde gösterilir: alt alta veya yan yana. Çok az yeri olan bir komplikasyondur. AAPS tries to remove unnecessary characters to fit-in: by rounding values, removing leading and trailing zeroes from values, etc.
+    * `SHORT TEXT` - Her biri 7 karakterlik iki satır metin içerir; bazen değer ve etiket olarak adlandırılır. Genellikle bir daire veya küçük bir hap şeklinin içinde gösterilir: alt alta veya yan yana. Çok az yeri olan bir komplikasyondur. AAPS, sığdırmak için gereksiz karakterleri kaldırmaya çalışır: değerleri yuvarlayarak, değerlerden baştaki ve sondaki sıfırları kaldırarak vb.
     * `LONG TEXT` - Her biri yaklaşık 20 karakterlik iki satır metin içerir. Genellikle bir dikdörtgen veya uzun bir hap şeklinin içinde gösterilir: alt alta. Daha fazla ayrıntı ve metin olarak durum bilgisi için kullanılır.
     * `RANGED VALUE` - Yüzde gibi önceden tanımlanmış bir aralıktaki değerler için kullanılır. Simge ve etiket içerir, genellikle dairesel bir ilerleme kadranı olarak gösterilir.
     * `LARGE IMAGE` - Arka plan olarak kullanılabilen özel bir arka plan resmi (saat arayüzü destekliyorsa).
@@ -171,9 +171,9 @@ Güncel toplam sonuç sayfasında gösterilir; böylece onaylamak üzere olduğu
     
     ### Komplikasyon kurulumu
     
-    Saat arayüzüne komplikasyon eklemek için saat arayüzüne uzun basın ve altındaki dişli simgesine dokunarak yapılandırın. Saat arayüzünün bunları nasıl yapılandırdığına bağlı olarak ya yer tutuculara dokunun ya da saat arayüzünün komplikasyon kurulum menüsüne girin. AAPS complications are grouped under the AAPS menu entry.
+    Saat arayüzüne komplikasyon eklemek için saat arayüzüne uzun basın ve altındaki dişli simgesine dokunarak yapılandırın. Saat arayüzünün bunları nasıl yapılandırdığına bağlı olarak ya yer tutuculara dokunun ya da saat arayüzünün komplikasyon kurulum menüsüne girin. AAPS komplikasyonları, AAPS menü girişi altında gruplandırılmıştır.
     
-    Saat arayüzünde komplikasyonları yapılandırırken Wear OS, saat arayüzünde seçilen komplikasyon yerine sığabilecek komplikasyonları listeler ve filtreler. If specific complications cannot be found on the list, it is probably due to its type that cannot be used for the given place.
+    Saat arayüzünde komplikasyonları yapılandırırken Wear OS, saat arayüzünde seçilen komplikasyon yerine sığabilecek komplikasyonları listeler ve filtreler. Listede belirli komplikasyonlar bulunamıyorsa, bu muhtemelen türünün belirtilen yer için kullanılamamasından kaynaklanmaktadır.
     
     ### AAPS'in sağladığı komplikasyonlar
     
@@ -345,9 +345,9 @@ Güncel toplam sonuç sayfasında gösterilir; böylece onaylamak üzere olduğu
     
     Bu bölüm ve bir sonraki, Wear OS 5 ve daha eski sürümlerdeki klasik **AAPS** saat arayüzleri için geçerlidir. Wear OS 6'da **Komplikasyonlu saat arayüzü**nün kendi her zaman açık ekranı vardır, bkz. [AAPS'in yüklediği saat arayüzü](#wearos-aaps-v4-watchface).
     
-    Android Wear OS akıllı saatlerinde uzun pil ömrü zor bir konudur. Some smartwatches get as much as 30 hours before recharging. En iyi güç tasarrufu için ekran, kullanılmadığında kapatılmalıdır. Most watches support the “Always on” display.
+    Android Wear OS akıllı saatlerinde uzun pil ömrü zor bir konudur. Bazı akıllı saatler, yeniden şarj edilmeden önce 30 saat kadar kullanılabilir. En iyi güç tasarrufu için ekran, kullanılmadığında kapatılmalıdır. Çoğu saat "Her zaman açık" ekranını destekler.
     
-    AAPS sürüm 3'ten beri, her zaman açık modda “Basitleştirilmiş Kullanıcı Arayüzü” (Simplify UI) kullanılabilir. This UI only contains the blood glucose, direction, and time. Bu arayüz güç için optimize edilmiştir: daha seyrek güncellenir, daha az bilgi gösterir ve OLED ekranlarda güç tasarrufu için daha az piksel yakar.
+    AAPS sürüm 3'ten beri, her zaman açık modda “Basitleştirilmiş Kullanıcı Arayüzü” (Simplify UI) kullanılabilir. Bu kullanıcı arayüzü yalnızca kan şekeri, yön ve zamanı içerir. Bu arayüz güç için optimize edilmiştir: daha seyrek güncellenir, daha az bilgi gösterir ve OLED ekranlarda güç tasarrufu için daha az piksel yakar.
     
     Basitleştirilmiş kullanıcı arayüzü modu, AAPS(DijitalStil) ve AAPS(Özel) saat arayüzleri için kullanılabilir. Basitleştirilmiş kullanıcı arayüzü isteğe bağlıdır ve saat arayüzü ayarlarından yapılandırılır (saat arayüzüne uzun basın ve “düzenle” veya dişli simgesine dokunun). “Basitleştirilmiş Kullanıcı Arayüzü” yapılandırmasını seçin ve “Her Zaman Açık Modu” veya “Her Zaman Açık ve Şarj Oluyor” olarak ayarlayın.
     
@@ -357,9 +357,9 @@ Güncel toplam sonuç sayfasında gösterilir; böylece onaylamak üzere olduğu
     
     Basitleştirilmiş kullanıcı arayüzü modu, AAPS(DijitalStil) ve AAPS(Özel) saat arayüzleri için kullanılabilir. Basitleştirilmiş kullanıcı arayüzü isteğe bağlıdır ve saat arayüzü ayarlarından yapılandırılır (saat arayüzüne uzun basın ve “düzenle” veya dişli simgesine dokunun). “Basitleştirilmiş Kullanıcı Arayüzü” yapılandırmasını seçin ve “Şarj Olurken” veya “Her Zaman Açık ve Şarj Oluyor” olarak ayarlayın.
     
-    The Android developer options enable your watch to stay awake during charging. Geliştirici seçeneklerini kullanılabilir yapmak için [resmi belgelere](https://developer.android.com/training/wearables/get-started/debugging) bakın. Geliştirici seçeneklerinde “Şarj olurken uyanık kal” (“Stay awake when charging”) ayarını “açık” yapın.
+    Android geliştirici seçenekleri, saatinizin şarj olurken uyanık kalmasını sağlar. Geliştirici seçeneklerini kullanılabilir yapmak için [resmi belgelere](https://developer.android.com/training/wearables/get-started/debugging) bakın. Geliştirici seçeneklerinde “Şarj olurken uyanık kal” (“Stay awake when charging”) ayarını “açık” yapın.
     
-    Note: not all displays can handle always-on very well. It can cause screen burn-in, especially on the older OLED displays. Saatler yanmayı önlemek için genellikle ekranı karartır; öneriler için kullanım kılavuzunuza, üreticiye veya internete bakın.
+    Not: her ekran her zaman açık olmaya uygun değildir. Özellikle eski OLED ekranlarda ekran yanmasına neden olabilir. Saatler yanmayı önlemek için genellikle ekranı karartır; öneriler için kullanım kılavuzunuza, üreticiye veya internete bakın.
     
     ![Komodin üzerindeki saat arayüzü](../images/wearos/Watchface_nightstand.jpg)
     
@@ -385,7 +385,7 @@ Güncel toplam sonuç sayfasında gösterilir; böylece onaylamak üzere olduğu
     
     ## Uyarı erteleme kısayolu
     
-    Saat alarmı kendisi [gösterir](#WearOsSmartwatch-phone-alarms); kısayol, alarmı tek basışla sessize almanın ikinci bir yoludur. It is possible to create a shortcut to snooze the alerts/alarm of AAPS. Muting the sound via your watch is convenient and faster without reaching for your phone. Not: Alarm mesajını yine de telefonunuzda kontrol etmeniz ve buna göre işlem yapmanız gerekir, ancak bunu daha sonra yapabilirsiniz. Saatinizde iki düğme varsa, bir tuşu `AAPS Snooze Alert` (Türkçe: AAPS Uyarı Erteleme) programına atayabilirsiniz.
+    Saat alarmı kendisi [gösterir](#WearOsSmartwatch-phone-alarms); kısayol, alarmı tek basışla sessize almanın ikinci bir yoludur. AAPS uyarılarını/alarmlarını ertelemek için bir kısayol oluşturmak mümkündür. Saatiniz aracılığıyla sesi kapatmak, telefonunuza ulaşmanıza gerek kalmadan kolay ve hızlıdır. Not: Alarm mesajını yine de telefonunuzda kontrol etmeniz ve buna göre işlem yapmanız gerekir, ancak bunu daha sonra yapabilirsiniz. Saatinizde iki düğme varsa, bir tuşu `AAPS Snooze Alert` (Türkçe: AAPS Uyarı Erteleme) programına atayabilirsiniz.
     
     Samsung Watch 4'te düğmeyi bağlamak için `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert` yoluna gidin
     

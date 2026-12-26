@@ -6,41 +6,41 @@ tocdepth: 1
 
 ## Octombrie 2026
 
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 8, now maintained by the AAPS developers in the [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder) repository. Setting up is one step shorter: [step 1](#aaps-builder-step1) of the [setup page](#aaps-builder-setup) creates your private repository as a copy of that repository, with the build workflow already in it, so there is no workflow to add any more. From now on the build steps are updated for you: your repository runs the version released by the AAPS developers at every build, without any change on your side (and still no automatic build). The build itself does not change, and your existing repository keeps working. To get these automatic updates, replace your `.github/workflows/build.yml` once as explained in [Updating AAPS](#aaps-builder-updates). Your `KEYSTORE_SET` secret stays as it is. The optional [Google Drive step](#aaps-builder-google-drive) now works on the setup page itself, on a phone or a computer: no preparation file needed @psonnera
-- [Smartwatches and AAPS](#watches-external-companion-apps): the **Samsung Tizen** section becomes **External Companion Apps** and lists the apps that read the **AAPS** broadcast (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 and later connect directly to **AAPS** without xDrip+: setup steps added, also summarized in [Configuration](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) and [Remote monitoring](../RemoteFeatures/RemoteMonitoring.md). Bluejay watches: GTS discontinued, current model updated @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 6. The build steps now use exact, reviewed versions of GitHub's tools and build machine, and the build explains clearly when the wrong text was pasted into the `KEYSTORE_SET` secret. The [setup page](#aaps-builder-setup) is now part of the documentation and translated, checks your GitHub username, and has clearer help for the secret, "Page not found" (404) and the GitHub app. If your `.github/workflows/build.yml` says version 5 or earlier, replace it as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
-- [AAPS web installer](#web-installer): now a documentation page, translated like the others. Adresa veche funcționează în continuare @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 3 adds the `aapsclient3Release` variant (**AAPSClient3**, AAPS 4.0 and later). Pentru a o construi, înlocuiți fișierul `.github/workflows/build.yml` așa cum este explicat în [Actualizarea AAPS](#aaps-builder-updates) @psonnera
-- [Dexcom G7](../CompatibleCgms/DexcomG7.md): removed the patched Dexcom G7 app (DiaKEM), which no longer works for new installs @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): build workflow version 2. Automatic weekly builds are removed (no schedule, no `AUTO_BUILD` / `AUTO_VARIANT` variables, no `built/…` tags): every build is started by you, with the version and variant you choose, and the workflow only has read access to your repository. If your `.github/workflows/build.yml` says version 1, replace it as explained in [Updating AAPS](#aaps-builder-updates). Au fost adăugate capturi de ecran pentru fiecare pas @psonnera
-- [Browser build with AAPS Builder](#aaps-builder): the build workflow is now part of this documentation. No template repository: you create an empty private repository and add the workflow from the setup page (new step 2). The workflow no longer checks an outside repository for updates. If you created your repository from the earlier template, replace `.github/workflows/build.yml` with the workflow from the setup page as explained in [Updating AAPS](#aaps-builder-updates) @psonnera
-- New page [Browser build with AAPS Builder](#aaps-builder): build AAPS from an Android phone with a setup page hosted on this site, with automatic weekly builds and no preparation file. Înlocuiește instrucțiunile Android ale construirii în browser (paginile File Manager Plus au fost eliminate). AAPS Builder created by @dio99, docs @psonnera
+- [Construirea în browser cu AAPS Builder](#aaps-builder): versiunea 8 a fluxului de construire, întreținută acum de dezvoltatorii AAPS în depozitul [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder). Configurarea este cu un pas mai scurtă: [pasul 1](#aaps-builder-step1) din [pagina de configurare](#aaps-builder-setup) creează depozitul dumneavoastră privat ca o copie a acelui depozit, cu fluxul de construire deja inclus, deci nu mai trebuie adăugat niciun flux. De acum înainte, pașii de construire sunt actualizați pentru dumneavoastră: depozitul dumneavoastră rulează la fiecare construire versiunea publicată de dezvoltatorii AAPS, fără nicio modificare din partea dumneavoastră (și tot fără construire automată). Construirea în sine nu se schimbă, iar depozitul dumneavoastră existent continuă să funcționeze. Pentru a primi aceste actualizări automate, înlocuiți o singură dată fișierul `.github/workflows/build.yml` așa cum este explicat în [Actualizarea AAPS](#aaps-builder-updates). Secretul dumneavoastră `KEYSTORE_SET` rămâne neschimbat. [Pasul opțional Google Drive](#aaps-builder-google-drive) funcționează acum chiar pe pagina de configurare, pe telefon sau pe computer: nu mai este nevoie de fișier de pregătire @psonnera
+- [Ceasurile inteligente și AAPS](#watches-external-companion-apps): secțiunea **Samsung Tizen** devine **Aplicații tip companion externe** și listează aplicațiile care citesc transmisia (broadcast) **AAPS** (WatchDrip+, GlucoDataHandler, G-Watch). [WatchDrip+](#watches-xiaomi-amazfit) 0.5 și versiunile ulterioare se conectează direct la **AAPS**, fără xDrip+: au fost adăugați pașii de configurare, rezumați și în [Configurație](#external-companion-apps), [Wear OS](../WearOS/WearOsSmartwatch.md) și [Monitorizarea la distanță](../RemoteFeatures/RemoteMonitoring.md). Ceasuri Bluejay: GTS întrerupt, modelul actual a fost actualizat @psonnera
+- [Construirea în browser cu AAPS Builder](#aaps-builder): versiunea 6 a fluxului de construire. Pașii de construire folosesc acum versiuni exacte, verificate, ale instrumentelor GitHub și ale mașinii de construire, iar construirea explică clar când a fost lipit textul greșit în secretul `KEYSTORE_SET`. [Pagina de configurare](#aaps-builder-setup) face acum parte din documentație și este tradusă, vă verifică numele de utilizator GitHub și oferă ajutor mai clar pentru secret, pentru „Page not found” (404) și pentru aplicația GitHub. Dacă fișierul dumneavoastră `.github/workflows/build.yml` indică versiunea 5 sau mai veche, înlocuiți-l așa cum este explicat în [Actualizarea AAPS](#aaps-builder-updates) @psonnera
+- [Instalatorul web AAPS](#web-installer): este acum o pagină din documentație, tradusă ca celelalte. Adresa veche funcționează în continuare @psonnera
+- [Construirea în browser cu AAPS Builder](#aaps-builder): versiunea 3 a fluxului de construire adaugă varianta `aapsclient3Release` (**AAPSClient3**, AAPS 4.0 și versiunile ulterioare). Pentru a o construi, înlocuiți fișierul `.github/workflows/build.yml` așa cum este explicat în [Actualizarea AAPS](#aaps-builder-updates) @psonnera
+- [Dexcom G7](../CompatibleCgms/DexcomG7.md): aplicația Dexcom G7 modificată (patched, DiaKEM) a fost eliminată, deoarece nu mai funcționează pentru instalările noi @psonnera
+- [Construirea în browser cu AAPS Builder](#aaps-builder): versiunea 2 a fluxului de construire. Construirile săptămânale automate au fost eliminate (fără program, fără variabilele `AUTO_BUILD` / `AUTO_VARIANT`, fără etichete `built/…`): fiecare construire este pornită de dumneavoastră, cu versiunea și varianta alese de dumneavoastră, iar fluxul are doar acces de citire la depozitul dumneavoastră. Dacă fișierul dumneavoastră `.github/workflows/build.yml` indică versiunea 1, înlocuiți-l așa cum este explicat în [Actualizarea AAPS](#aaps-builder-updates). Au fost adăugate capturi de ecran pentru fiecare pas @psonnera
+- [Construirea în browser cu AAPS Builder](#aaps-builder): fluxul de construire face acum parte din această documentație. Fără depozit șablon: creați un depozit privat gol și adăugați fluxul din pagina de configurare (pasul nou 2). Fluxul nu mai verifică un depozit extern pentru actualizări. Dacă ați creat depozitul din șablonul anterior, înlocuiți `.github/workflows/build.yml` cu fluxul din pagina de configurare, așa cum este explicat în [Actualizarea AAPS](#aaps-builder-updates) @psonnera
+- Pagină nouă [Construirea în browser cu AAPS Builder](#aaps-builder): construiți AAPS de pe un telefon Android, cu o pagină de configurare găzduită pe acest site, cu construiri săptămânale automate și fără fișier de pregătire. Înlocuiește instrucțiunile Android ale construirii în browser (paginile File Manager Plus au fost eliminate). AAPS Builder creat de @dio99, documentație @psonnera
 
 ## August 2026
 
-- [Transferring and Installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md): merged the *Android developer verification* page into the installation guide, added the [web installer](#android-developer-verification-web) (install the APK straight from the browser, exempt from verification) and wireless ADB @psonnera
+- [Transferul și instalarea AAPS pe telefonul dumneavoastră inteligent](../SettingUpAaps/TransferringAndInstallingAaps.md): pagina *Verificarea dezvoltatorilor Android* a fost integrată în ghidul de instalare, a fost adăugat [instalatorul web](#android-developer-verification-web) (instalați APK direct din browser, scutit de verificare) și ADB wireless @psonnera
 
 ## Iulie 2026
 
-- [Introduction](../Getting-Started/Introduction.md): accuracy review of the APS section. Corrected the Frontiers citation title and link, reframed it as background rather than a current market guide, updated the dual-hormone and full closed loop statements, clarified that the controller is not always a phone app, removed commercial brand names and unsourced user counts, and fixed OS-AID to *Open-Source Automated Insulin Delivery* @psonnera
-- [Glossary](../UsefulLinks/Glossary.md): added **AID**, **FCL**, **HCL** and **OS-AID** entries, cross-linked from **APS** and **Closed Loop** @psonnera
-- New page [Android developer verification](#android-developer-verification): impact of Google's upcoming verification requirement on installing self-built apps, with free installation methods (ADB, advanced flow, limited distribution account) @psonnera
+- [Introducere în APS și AAPS](../Getting-Started/Introduction.md): verificarea exactității secțiunii despre APS. Titlul și linkul citării Frontiers au fost corectate, citarea a fost reformulată ca material de fundal, nu ca ghid actual al pieței, afirmațiile despre dual-hormonal și bucla complet închisă au fost actualizate, s-a precizat că regulatorul nu este întotdeauna o aplicație de telefon, denumirile comerciale și numărul de utilizatori fără sursă au fost eliminate, iar OS-AID a fost corectat în *Open-Source Automated Insulin Delivery* @psonnera
+- [Glosar](../UsefulLinks/Glossary.md): au fost adăugate intrările **AID**, **FCL**, **HCL** și **OS-AID**, cu trimiteri din **APS** și **Buclă închisă** @psonnera
+- Pagină nouă [Verificarea dezvoltatorilor Android](#android-developer-verification): impactul cerinței de verificare anunțate de Google asupra instalării aplicațiilor construite de utilizator, cu metode de instalare gratuite (ADB, flux avansat, cont de distribuție limitată) @psonnera
 
 ## Iunie 2026
 
-- [Browser Build](#browser-build): restructured into a decision-first, multi-page flow (Fork → keystore Option 1/Option 2 with a dedicated page per device → Google Drive → Build → Troubleshooting); removed nested tabs and made installing File Manager Plus a prominent step @psonnera
-- [Introduction](../Getting-Started/Introduction.md): terminology switched from *DIY* to *OS-AID* (Open-Source Automated Insulin Delivery), added Trio and Stelo, updated pump/CGM compatibility table @tmhastings
+- [Construirea în browser](#browser-build): restructurată într-un flux pe mai multe pagini, care începe cu decizia (Fork → keystore Opțiunea 1/Opțiunea 2, cu o pagină dedicată pentru fiecare dispozitiv → Google Drive → Construire → Depanare); filele imbricate au fost eliminate, iar instalarea File Manager Plus a devenit un pas bine evidențiat @psonnera
+- [Introducere în APS și AAPS](../Getting-Started/Introduction.md): terminologia a trecut de la *DIY* la *OS-AID* (Open-Source Automated Insulin Delivery), au fost adăugate Trio și Stelo, iar tabelul de compatibilitate pentru pompe/CGM a fost actualizat @tmhastings
 
 ## Martie 2026
 
-- [Add CLI Build option](../SettingUpAaps/CLIBuild.md) @je-l
-- Rename *Computer Build* to *Android Studio Build*. Preserve file names for URLs.
+- [Opțiunea de construire din linia de comandă (CLI) a fost adăugată](../SettingUpAaps/CLIBuild.md) @je-l
+- *Computer Build* a fost redenumit *Android Studio Build*. Numele fișierelor au fost păstrate pentru adrese URL.
 
 ## ianuarie 2025
 
 - Versiunea [3.4](#version3400) și o serie de actualizări ale documentației (Asistent de configurare, versiunile pentru construirea pe calculator, Configurație)
-- CGM list update. Dexcom G5, Tomato și Glimp au fost eliminate.
-- [Site rotation UI](#Aapsscreens-site-rotation)
+- Lista CGM a fost actualizată. Dexcom G5, Tomato și Glimp au fost eliminate.
+- [Interfața pentru rotația locurilor de aplicare](#Aapsscreens-site-rotation)
 - [Mod de funcționare](#AapsScreens-running-mode)
 - [Autotune](../AdvancedOptions/Autotune.md)
 
@@ -51,48 +51,48 @@ tocdepth: 1
 ## Octombrie 2025
 
 - DiaKEM: instalările noi nu funcționează după actualizarea serverelor @psonnera
-- Removed Libre 2 patched app (obsolete): doesn't work with new sensors @psonnera
+- Aplicația Libre 2 modificată (patched) a fost eliminată (depășită): nu funcționează cu senzorii noi @psonnera
 - Pagina Omnipod DASH a fost refăcută @XiTatiON
 
 ## August 2025
 
-- Updated versions and Android Studio prerequisites
-- Added [3.3.2.1](#version3321) release, removed Android 16 references (fixed)
-- Added [Browser Build](#browser-build) @Angus
+- Versiunile și cerințele preliminare Android Studio au fost actualizate
+- Versiunea [3.3.2.1](#version3321) a fost adăugată, iar referințele la Android 16 au fost eliminate (problemă rezolvată)
+- [Construirea în browser](#browser-build) a fost adăugată @Angus
 
 ## Mai 2025
 
-- Added [3.2.0.4 upgrade page](#update-aaps-3204) @psonnera
+- Pagina [de actualizare la 3.2.0.4](#update-aaps-3204) a fost adăugată @psonnera
 
 ## ianuarie 2025
 
-- Quick wizard [long press feature](#Preferences-quick-wizard) @emilise
-- [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) page rewritten @emilise
+- Funcția de [apăsare lungă](#Preferences-quick-wizard) pentru Asistentul Rapid @emilise
+- Pagina [ISF dinamic](../DailyLifeWithAaps/DynamicISF.md) a fost rescrisă @emilise
 
 ## Decembrie 2024
 
-- Documentation of [3.3 version](#version3300) @emilise
+- Documentația [versiunii 3.3](#version3300) @emilise
 
 ## Noiembrie 2024
 
 - Actualizarea paginii [Profilul dumneavoastră AAPS](../SettingUpAaps/YourAapsProfile.md) @emilise
-- Reorganization of [Wear OS Smartwatches](../WearOS/BuildingAapsWearOS.md) content @psonnera
+- Reorganizarea conținutului [Ceasuri inteligente Wear OS](../WearOS/BuildingAapsWearOS.md) @psonnera
 
 ## Octombrie 2024
 
 - Actualizarea mai multor pagini:
-  - [How long will it take](#preparing-how-long-will-it-take), [Component Overview](../Getting-Started/ComponentOverview.md), [Completing the objectives](../SettingUpAaps/CompletingTheObjectives.md), [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md), [Config Builder](../SettingUpAaps/ConfigBuilder.md) & [Preferences](../SettingUpAaps/Preferences.md), [AAPS screens](../DailyLifeWithAaps/AapsScreens.md) @emilise
+  - [Cât timp durează](#preparing-how-long-will-it-take), [Prezentare generală componentă](../Getting-Started/ComponentOverview.md), [Îndeplinirea obiectivelor](../SettingUpAaps/CompletingTheObjectives.md), [Profilul dumneavoastră AAPS](../SettingUpAaps/YourAapsProfile.md), [Config Builder](../SettingUpAaps/ConfigBuilder.md) și [Setări](../SettingUpAaps/Preferences.md), [Ecranele AAPS](../DailyLifeWithAaps/AapsScreens.md) @emilise
   - [Calcul COB](../DailyLifeWithAaps/CobCalculation.md), [ISF dinamic](../DailyLifeWithAaps/DynamicISF.md) @UnderCliffe10
 - [Instrucțiuni de construire pentru Android Studio Ladybug](../SettingUpAaps/BuildingAaps.md) @tanja
 - Lucrări tehnice (procesul de publicare a documentației, organizarea fișierelor...) @psonnera și @emilise
 
 ***
 
-Missing history from March 2022 to September 2024
+Istoricul lipsă din martie 2022 până în septembrie 2024
 
-With 3.2 rework, some obsolete information was removed. Le puteți găsi în versiunea anterioară a documentației:
+Odată cu refacerea versiunii 3.2, unele informații depășite au fost eliminate. Le puteți găsi în versiunea anterioară a documentației:
 
-AAPS 3.1 documentation is available [here](https://androidaps.readthedocs.io/en/3.1/index.html).
+Documentația pentru AAPS 3.1 este disponibilă [aici](https://androidaps.readthedocs.io/en/3.1/index.html).
 
 ***
 

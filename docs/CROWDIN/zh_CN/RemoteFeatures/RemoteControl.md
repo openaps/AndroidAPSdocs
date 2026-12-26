@@ -7,8 +7,8 @@
 
 有四种高度有效的工具可用于远程管理**AAPS**：
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [短信指令](#RemoteControl_SMS-Commands)（关注者手机可以是 Android 或 iOS）， 2) [AAPSClient](#RemoteControl_aapsclient)（关注者设备是 Android 手机或平板电脑，或者 Windows、Mac 或 Linux 电脑；在 iPhone 上需要[自己构建应用](#aapsclient-iphone)） 3) [Nightscout](#RemoteControl_nightscout)（Android、iOS 或其他电脑/设备），仅用于跟踪：请参阅该部分中关于[客户端控制](#client-master-control)的说明。  
+4) [智能手表](#RemoteControl_smartwatches)（Android）
 
 前三种大多适用于照护者/家长，但智能手表对照护者/家长**以及**成人糖尿病患者本身都非常有用。
 
@@ -74,11 +74,11 @@
 
 - 在同一设置中输入您的 **Nightscout 访问令牌**。请按照[此处](https://nightscout.github.io/nightscout/security/#create-a-token)的说明操作。在 **AAPS** 手机上使用**管理员令牌**：有了它，**AAPS** 会为每部关注者手机生成一个自己的令牌。
 
-- 从 **AAPSClient** 进行远程控制时，websockets 是**必需的**。 There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
+- 从 **AAPSClient** 进行远程控制时，websockets 是**必需的**。它们没有相关设置：**AAPSClient** 始终使用 websocket，**AAPS** 手机在**允许客户端控制**开启时使用 websocket。它们还能加快同步，但耗电量会略有增加。
 
   您的 Nightscout 主机服务必须支持 websockets。如果 websocket 连接不断断开，远程控制就无法工作。请参阅 [NSClient 故障排除](../GettingHelp/TroubleshootingNsClient.md)。
 
-![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
+![设置 > NSClientV3，包括 Nightscout URL 和 Nightscout 访问令牌](../images/preferences/settings_nsclient.png)
 
 
 用户应确认 __AAPSClient__ 和 __AAPS__ 在各自手机的 **NSClientV3** 界面中都显示“已连接”。此时 **AAPSClient** 会跟随 **AAPS**（血糖、治疗、配置文件），但还不能控制它：请按下文所述将两部手机配对。
@@ -88,7 +88,7 @@
 
 从 **AAPS** 版本 4 开始，**AAPSClient** 通过安全的**已配对**连接控制 **AAPS**。仅有同步是不够的：在手机配对之前，**AAPSClient** 只显示 **管理**，其中只有只读的 **配置文件** 和 **与主机配对**。
 
-1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
+1. 在 **AAPS** 手机上，打开**管理 → 已授权的客户端**，并开启**允许客户端控制**（默认关闭，在简单模式下也是如此）。
 2. 点击 **+**，输入关注者手机的名称，选择设置方式，并选择它的**角色**：
    - **二维码：Nightscout 和配对** — **AAPS** 显示一个二维码，扫描一次即可在关注者手机上设置 Nightscout 并完成配对。这需要在 **AAPS** 手机的 NSClientV3 设置中使用管理员令牌。
    - **PIN** — 适用于没有摄像头、并且已经连接到 Nightscout 的关注者手机：请记下一次性 **PIN** 码（有效期约两分钟）。
@@ -119,7 +119,7 @@
 
 **AAPSClient** 让照护者可以通过移动网络或互联网远程完成大多数可直接在 **AAPS** 中进行的调整，**包括胰岛素大剂量**。每个命令都会签名，并通过 Nightscout 发送到 **AAPS** 手机；AAPS 手机会对照自己的数据检查命令、对其进行限制、显示自己的确认界面，然后才执行。 **AAPSClient** _可以_比[短信指令](../RemoteFeatures/SMSCommands.md)快得多，尤其是对于需要身份验证的命令。
 
-Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+通过其他方式在 Nightscout 中输入的治疗（例如 Nightscout 网站）不会被应用：**AAPS** 只接收来自已配对客户端的更改（请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)）。
 
 ### AAPSClient与智能手表选项
 
@@ -163,7 +163,7 @@ Nightscout不仅是“云”中的服务器，还有专用的**Nightscout**应�
 3. 最近的血糖曲线，并显示治疗（碳水化合物、大剂量）
 4. 较长期的血糖轨迹
 5. “汉堡菜单”用于设置显示选项、生成报告、编辑配置文件和Nightscout管理工具
-6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
+6. 用于输入治疗的“**+**”菜单（**AAPS** 不会应用它们，请参阅[下文](#RemoteControl_nightscout-treatments)）。
 7. 选择不同的时间段进行显示
 8. 基础胰岛素配置文件
 9. 绿色线=历史血糖 蓝色线=预测血糖
@@ -175,7 +175,7 @@ Nightscout不仅是“云”中的服务器，还有专用的**Nightscout**应�
 1. 护理记录回顾性编辑
 2. 打开/关闭警报
 3. 汉堡菜单-用于设置首选项
-4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
+4. 护理记录 - 记录治疗（**AAPS** 不会应用这些记录，请参阅[下文](#RemoteControl_nightscout-treatments)）
 
 ![Nightscout 顶部栏](../images/remote_control_and_following/remote-control-29.png)
 
@@ -200,9 +200,9 @@ Nightscout不仅是“云”中的服务器，还有专用的**Nightscout**应�
 点击页面底部的“刷新”以关闭弹出窗口。
 
 (RemoteControl_nightscout-treatments)=
-### Treatments entered in the Nightscout app are not sent to AAPS
+### 在 Nightscout 应用中输入的治疗不会发送到 AAPS
 
-在 **AAPS** 4 中，远程控制 **AAPS** 的受支持方式是**已配对的 AAPSClient**，请参阅[主机 ↔ 客户端控制](#client-master-control)：每个客户端都有一个[角色](#client-master-control-roles)，限制它可以做的事；每个命令都由客户端签名，然后由 **AAPS** 手机检查并确认。 Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
+在 **AAPS** 4 中，远程控制 **AAPS** 的受支持方式是**已配对的 AAPSClient**，请参阅[主机 ↔ 客户端控制](#client-master-control)：每个客户端都有一个[角色](#client-master-control-roles)，限制它可以做的事；每个命令都由客户端签名，然后由 **AAPS** 手机检查并确认。 **AAPS** **不会**应用在 Nightscout 网站或 Nightscout 应用中输入的治疗、临时目标和配置文件切换（请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)）。 Nightscout 应用是仅用于跟踪的工具。
 
 阅读[此处](https://nightscout.github.io/)有关**Nightscout**选项的更多信息
 
@@ -218,7 +218,7 @@ Nightscout不仅是“云”中的服务器，还有专用的**Nightscout**应�
 
 有关此功能的更多信息请见[此处](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
+**AAPS** 不接收来自 Nightscout 的这些更改。请直接在 **AAPS** 应用中，或在已配对的 **AAPSClient** 上进行此类更改。
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 

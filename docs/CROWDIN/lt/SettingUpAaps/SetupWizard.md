@@ -31,7 +31,7 @@ Atsidaręs Sąrankos vedlys trumpai jus pasveikina ir iškart ekrano apačioje p
 
 Kai suteiksite leidimus, skydelis užsidaro, o pasveikinimo ekrane atsiranda mygtukas „**Toliau**“. Spauskite „**TOLIAU**“, kad tęstumėte:
 
-![Welcome](../images/setup-wizard/Wizard-Welcome.png)
+![Sveiki](../images/setup-wizard/Wizard-Welcome.png)
 
 ## Reikalingi leidimai
 
@@ -70,7 +70,7 @@ Spausdami „**ALLOW**“ (leisti) patvirtinkite, kad suteikiate **AAPS** prieig
 
 ![Leisti prieigą prie aplanko](../images/setup-wizard/Wizard-Permissions-Directory-Allow.png)
 
-### Notifications
+### Pranešimai
 
 Android reikalauja specialaus leidimo programėlėms, kurios nori siųsti jums pranešimus.
 
@@ -150,7 +150,7 @@ Kitame ekrane „**Leidimai**“ leidimai išvardyti dar kartą. Prie visų tur�
 
 ![Leidimai suteikti](../images/setup-wizard/Wizard-Permissions-Granted.png)
 
-## Master password
+## Pagrindinis slaptažodis
 
 **AAPS** konfigūracijoje yra jautrių duomenų (_pvz._, jūsų Nightscout serverio prieigos raktas), todėl ji užšifruojama slaptažodžiu, kurį nustatote čia.
 
@@ -191,7 +191,7 @@ Kai baigsite, spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
 Pasirinkite, ar jūsų gliukozės reikšmės yra mg/dL, ar mmol/l, tada spauskite mygtuką „**TOLIAU**“:
 
-![Units](../images/setup-wizard/Wizard-Units.png)
+![Vienetai](../images/setup-wizard/Wizard-Units.png)
 
 ## Ekrano nustatymai
 
@@ -249,7 +249,7 @@ Kitas skiltis kol kas galite palikti su numatytosiomis reikšmėmis. Jos aprašy
 
 **Ryšio nustatymai** – pasirinkite, kaip perduodami duomenys. Prižiūrintys asmenys turi įjungti „**Naudoti mobiliuosius duomenis**“, kitaip prižiūrimo asmens (_pvz._, vaiko) telefonas negalės įkelti duomenų už Wi-Fi ryšio ribų, _pvz._, pakeliui į mokyklą. Kiti naudotojai gali išjungti duomenų perdavimą mobiliuoju ryšiu, kad taupytų duomenis ar bateriją. Jei abejojate, palikite viską įjungtą.
 
-![Connection settings](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
+![Ryšio nustatymai](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
 
 **Papildomi nustatymai** – įjunkite „**Įrašyti programos paleidimą**“, jei norite Nightscout matyti, kada programėlė paleidžiama iš naujo (naudinga prižiūrintiems asmenims). Palikite įjungtus „**Kurti pranešimus iš klaidų**“ ir „**Kurti pranešimus, kai reikia angliavandenių**“. Palikite išjungtą „**Sinchronizuoti lėtai**“. Jo reikia tik tada, jei Nightscout serveris lėtai apdoroja didelį duomenų kiekį.
 
@@ -261,11 +261,11 @@ Grįžkite į įskiepių sąrašą ir spauskite „**TOLIAU**“, kad pereitumė
 
 Nuo **AAPS** 4 versijos klientų įrenginiai su **AAPSClient** gali būti **susieti** su šiuo telefonu (**pagrindiniu įrenginiu**) ir jį valdyti pasirašytomis komandomis, siunčiamomis per Nightscout. Tai naujas rekomenduojamas nuotolinio **AAPS** valdymo būdas – išsamų paaiškinimą ir nustatymą rasite [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md).
 
-Šiame ekrane dabar nieko nustatyti nereikia. Klientus galėsite susieti bet kada vėliau per **Valdymas → Autorizuoti klientai**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Šiame ekrane dabar nieko nustatyti nereikia. Klientus galėsite susieti bet kada vėliau per **Valdymas → Autorizuoti klientai**. Kliento valdymas išjungtas, kol ten neįjungsite **Leisti valdyti iš kliento**. Tada pridedate klientą naudodami **QR kodą** (jis taip pat nustato Nightscout kliente) arba **PIN** ir priskiriate jam **vaidmenį**.
 
 - „**Autorizuoti klientai**“ – susietų klientų įrenginių, kuriems leidžiama valdyti šį pagrindinį įrenginį, tvarkymas.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Ekrane taip pat paaiškinama, ką šis telefonas daro su Nightscout: pakeitimus iš kitų telefonų jis priima tik per kliento valdymą, o ne iš Nightscout svetainės ar kitų programėlių, ir įkelia visus savo duomenis į Nightscout. Norėdami įkelti istoriją į naują telefoną, naudokite **Pilna sinchronizacija** įskiepyje NSClient. Žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode).
 
 ![Kliento valdymas](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -282,7 +282,7 @@ Spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
 ![Pavadinimas](../images/setup-wizard/Wizard-Name.png)
 
-## Patient type
+## Naudotojo tipas
 
 Čia pasirenkate „Naudotojo tipą“. Tai svarbu, nes **AAPS** programinė įranga taiko skirtingas ribas, priklausomai nuo naudotojo amžiaus. Tai svarbu dėl saugumo ir saugos.
 
@@ -334,14 +334,14 @@ Galimų šaltinių yra daug – slinkite sąrašą ir pasirinkite tą, kurį nau
 
 ![Glikemijos šaltinis](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Toliau pateiktame pavyzdyje pasirinktas **BYODA**. Kai kurių šaltinių šiame etape nustatyti nereikia, todėl paprastai galite iškart pereiti į kitą ekraną:
+Kai pasirenkate šaltinį, jo kortelė išsiskleidžia ir rodo "**Atidaryti įskiepį**", kad atidarytumėte šaltinio ekraną. Šaltinis, turintis nustatymų (pavyzdžiui, **xDrip+** arba **BYODA**), taip pat rodo "**Nustatymai**". Toliau pateiktame pavyzdyje pasirinktas **BYODA**. Kai kurių šaltinių šiame etape nustatyti nereikia, todėl paprastai galite iškart pereiti į kitą ekraną:
 
 ![Glikemijos šaltinio nustatymai](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
 Pasirinkę spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
 (setup-wizard-profile)=
-## Profile
+## Profilis
 
 Dabar pereiname prie labai svarbios Sąrankos vedlio dalies.
 
@@ -358,7 +358,7 @@ Jei robotas gauna neteisingus duomenis, jis klys – nuolat. **AAPS** gali dirbt
 
 Spauskite mygtuką „**Profilis**“, kad atidarytumėte profilio redaktorių:
 
-![Profile](../images/setup-wizard/Wizard-Profile.png)
+![Profilis](../images/setup-wizard/Wizard-Profile.png)
 
 Redaktorius atsidaro tuščias („Nėra įrašų“). Spauskite mygtuką „**+**“ apačioje, kad sukurtumėte naują profilį:
 
@@ -381,11 +381,11 @@ Naujas profilis (pavyzdžiui, „**LocalProfile1**“) turi keturis skirtukus: *
 
 Spauskite „**IA**“ ir įveskite savo [IA](#your-aaps-profile-insulin-to-carbs-ratio) reikšmes. Mygtuku „**+**“ pridėkite daugiau laiko intervalų:
 
-![IC](../images/setup-wizard/Wizard-Profile-IC.png)
+![IA](../images/setup-wizard/Wizard-Profile-IC.png)
 
 Spauskite „**JIF**“ ir įveskite savo [JIF reikšmes](#your-aaps-profile-insulin-sensitivity-factor):
 
-![ISF](../images/setup-wizard/Wizard-Profile-ISF.png)
+![JIF](../images/setup-wizard/Wizard-Profile-ISF.png)
 
 Spauskite „**BAZ**“ ir įveskite savo [valandinės bazės reikšmes](#your-aaps-profile-basal-rates):
 
@@ -405,7 +405,7 @@ Kai visi keturi skirtukai užpildyti teisingai, **išsaugojimo piktograma** (vir
 
 Uždarykite redaktorių paspausdami „**X**“ viršutiniame kairiajame kampe. Tada profilio santraukoje rodomas jo pavadinimas, bendra paros valandinė bazė (∑), vienetai ir IA bei JIF reikšmės su jų grafikais:
 
-![Save](../images/setup-wizard/Wizard-Profile-Save.png)
+![Išsaugoti](../images/setup-wizard/Wizard-Profile-Save.png)
 
 ```{admonition} Several defined but only one active profile
 :class: note
@@ -431,13 +431,13 @@ Vėliau išmoksite naudoti šį bendrą langą tokiose situacijose kaip liga ar 
 
 Jūsų profilis dabar aktyvus. Spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
-## Insulin pump
+## Insulino pompa
 
 Dabar pasirenkate savo insulino pompą. Perskaitykite savo [insulino pompos](../Getting-Started/CompatiblePumps.md) dokumentaciją.
 
 Slinkite sąrašą ir pasirinkite savo pompą. Šiame pavyzdyje naudojame „**Virtuali pompa**“. Ji naudinga, kol dar mokotės ir dar neprijungėte tikros pompos:
 
-![Pump](../images/setup-wizard/Wizard-Pump.png)
+![Pompa](../images/setup-wizard/Wizard-Pump.png)
 
 Palaikoma daug pompų – slinkite žemyn, kad rastumėte savąją:
 
@@ -480,7 +480,7 @@ Grįžkite atgal ir spauskite „**TOLIAU**“, kad pereitumėte į kitą ekran�
 
 Palikite pasirinktą „**Jautrumo nustatymo algoritmas Oref1**“ kaip standartinį jautrumo įskiepį:
 
-![Sensitivity](../images/setup-wizard/Wizard-Sensitivity.png)
+![Jautrumas insulinui](../images/setup-wizard/Wizard-Sensitivity.png)
 
 Jei paspausite „**Parametrai**“, galite peržiūrėti angliavandenių įsisavinimo parametrus. Numatytosios reikšmės (_pvz._, 6 val. įsisavinimo ribinis laikas) kol kas tinka.
 

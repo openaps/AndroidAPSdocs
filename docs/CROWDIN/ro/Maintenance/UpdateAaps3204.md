@@ -4,23 +4,23 @@
 
 ## Construiți aplicația, nu o descărcați
 
-**Aplicația AAPS (un fișier apk) nu este disponibilă pentru descărcare, din cauza reglementărilor privind dispozitivele medicale. It is legal to build the app for your own use, but you must not give a copy to others!**
+**Aplicația AAPS (un fișier apk) nu este disponibilă pentru descărcare, din cauza reglementărilor privind dispozitivele medicale. Este legal să construiți aplicația pentru uz propriu, dar nu aveți voie să dați o copie altor persoane!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Pentru detalii, consultați [FAQ pentru cei care folosesc bucla](../UsefulLinks/FAQ.md).
 
-## Computer and software specifications for building AAPS 3.2.0.4
+## Cerințele de calculator și de software pentru construirea AAPS 3.2.0.4
 
-* A specific **[Android Studio](https://developer.android.com/studio/)** version may be required to build the apk.
+* Pentru a construi fișierul apk, poate fi necesară o anumită versiune de **[Android Studio](https://developer.android.com/studio/)**.
 
 | Versiune AAPS           | Versiunea<br/>Android Studio<br/>preferată | Versiunea<br/>Android Studio<br/>alternativă | Gradle | JVM |
 | ----------------------- | ------------------------------------------------------ | -------------------------------------------------------- | ------ |:--- |
 | [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                    | până la Meerkat                                          | 8.2    | 17  |
 
-The "preferred version" is packaged with the appropriate JVM version. Versiunea preferată este și versiunea minimă pe care o puteți folosi pentru a construi **AAPS**. **NU** veți putea construi cu o versiune mai veche decât cea „preferată”. Dacă folosiți o altă versiune, pot apărea probleme legate de versiunea JVM. See the [Troubleshooting Android Studio](#incompatible-gradle-jvm) page to help solve these issues. If your current Android Studio version is not listed in the table, you must update it first.
+„Versiunea preferată” vine împreună cu versiunea potrivită de JVM. Versiunea preferată este și versiunea minimă pe care o puteți folosi pentru a construi **AAPS**. **NU** veți putea construi cu o versiune mai veche decât cea „preferată”. Dacă folosiți o altă versiune, pot apărea probleme legate de versiunea JVM. Consultați pagina [Depanare Android Studio](#incompatible-gradle-jvm) pentru ajutor în rezolvarea acestor probleme. Dacă versiunea dumneavoastră actuală de Android Studio nu se află în tabel, trebuie mai întâi să o actualizați.
 
-The Gradle version is linked to the source code, you will always get the correct Gradle version when downloading / updating the source code. It is mentioned here for reference only, you don't have to take action on it.
+Versiunea Gradle este legată de codul sursă, deci veți primi întotdeauna versiunea corectă de Gradle când descărcați sau actualizați codul sursă. Este menționată aici doar ca referință; nu trebuie să faceți nimic în legătură cu ea.
 
-* [Windows 32-bit systems](#troubleshooting_androidstudio-unable-to-start-daemon-process) are not supported by Android Studio. Please keep in mind that both **64 bit CPU and 64 bit OS are mandatory condition.** If your system DOES NOT meet this condition, you have to change affected hardware or software or the whole system.
+* Sistemele Windows pe 32 de biți [nu sunt acceptate](#troubleshooting_androidstudio-unable-to-start-daemon-process) de Android Studio. Rețineți că **atât un procesor (CPU) pe 64 de biți, cât și un sistem de operare pe 64 de biți sunt condiții obligatorii.** Dacă sistemul dumneavoastră NU îndeplinește această condiție, trebuie să schimbați componenta hardware sau software afectată sau întregul sistem.
 
 <table class="tg">
 <tbody>
@@ -46,7 +46,7 @@ The Gradle version is linked to the source code, you will always get the correct
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Rezoluție</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 Minimum <br></td>
+    <td class="tg-baqh" colspan="3"><p align="center">Minimum 1280 x 800<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
@@ -55,34 +55,34 @@ The Gradle version is linked to the source code, you will always get the correct
 </tbody>
 </table>
 
-**It is strongly recommended (not mandatory) to use SSD (Solid State Disk) instead of HDD (Hard Disk Drive) because it will take less time when you are building the AAPS apk file.**  You can still use a HDD when you are building the **AAPS** apk file. Dacă o faceți, procesul de construire poate dura mult timp până se finalizează, dar odată ce a început, îl puteți lăsa nesupravegheat.
+**Se recomandă insistent (dar nu este obligatoriu) să folosiți un SSD (Solid State Disk) în loc de un HDD (Hard Disk Drive), deoarece construirea fișierului apk AAPS va dura mai puțin.** Puteți totuși folosi un HDD pentru a construi fișierul apk **AAPS**. Dacă o faceți, procesul de construire poate dura mult timp până se finalizează, dar odată ce a început, îl puteți lăsa nesupravegheat.
 
 ## Ajutor și asistență în timpul construirii versiunii 3.2.0.4
 
 Dacă întâmpinați dificultăți în procesul de construire a aplicației **AAPS**, există o secțiune dedicată [**Depanare Android Studio**](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html); vă rugăm să o consultați mai întâi.
 
-If you think something in the building instructions is wrong, missing or confusing, or you are still struggling, please reach out to other **AAPS** users group on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw). If you want to change something yourself (updating screenshots _etc_), please submit a [pull request (PR)](../SupportingAaps/HowToEditTheDocs.md).
+Dacă credeți că ceva din instrucțiunile de construire este greșit, lipsește sau este neclar, sau dacă încă întâmpinați dificultăți, contactați alți utilizatori **AAPS** în grupul de pe [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) sau pe [Discord](https://discord.gg/4fQUWHZ4Mw). Dacă doriți să modificați ceva dumneavoastră (de exemplu, să actualizați capturile de ecran _etc._), trimiteți o [solicitare de modificare (pull request, PR)](../SupportingAaps/HowToEditTheDocs.md).
 
 ```{note}
-This page provides both example pictures for the **New** and old (**Classic**) Android Studio user interfaces.
+Această pagină oferă imagini de exemplu atât pentru interfața **nouă**, cât și pentru cea veche (**clasică**) din Android Studio.
 ```
 
-## Overview for updating 3.2.0.x to 3.2.0.4
+## Prezentare generală a actualizării de la 3.2.0.x la 3.2.0.4
 
 ```{contents} Steps for updating to 3.2.0.4
 :depth: 1
 :local: true
 ```
 
-### Export your current settings
+### Exportați setările curente
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+Exportați setările din versiunea **AAPS** existentă pe telefonul dumneavoastră. Poate nu veți avea nevoie de ele, dar mai bine prevenim decât să regretăm.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+Dacă nu vă amintiți cum se face acest lucru, consultați pagina [Exportarea și importarea setărilor](ExportImportSettings.md).
 
-### Update your local AAPS copy
+### Actualizați copia locală AAPS
 
-* Open your existing AAPS project with Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* Deschideți proiectul AAPS existent cu Android Studio. Poate fi nevoie să selectați proiectul. Apăsați (dublu) pe proiectul AAPS.
 
 ![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
 
@@ -98,7 +98,7 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio Menu - Git - Fetch](https://androidaps.readthedocs.io/en/3.1/_images/02_GitFetch.png)
 
-* You will see a message in the lower right corner that Fetch was successful.
+* Veți vedea în colțul din dreapta jos un mesaj că Fetch a reușit.
 
 ![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
 
@@ -106,7 +106,7 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio Menu - Git - Fetch successful](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
 
-* In the menu bar, now select Git -> Pull
+* Acum, în bara de meniu, selectați Git -> Pull
 
 ![Android Studio Menu - Git - Pull](../images/update/04_GitPull.png)
 
@@ -114,7 +114,7 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio Menu - Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/04_GitPull.png)
 
-* Leave all options as they are (origin/master) and select Pull
+* Lăsați toate opțiunile neschimbate (origin/master) și selectați Pull
 
 ![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
 
@@ -122,10 +122,10 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio - Git - Pull dialog](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. When it's done, you will see a success message.
+* Așteptați cât timp se descarcă; veți vedea informații în bara de jos. Când s-a terminat, veți vedea un mesaj de reușită.
 
   ```{note}
-  The files that were updated may vary! This is not an indication of a problem.
+  Fișierele actualizate pot diferi! Acest lucru nu indică o problemă.
   ```
 
 
@@ -135,7 +135,7 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ![Android Studio - Pull successful](https://androidaps.readthedocs.io/en/3.1/_images/06_GitPullSuccess.png)
 
-* Gradle Sync will be running to download some dependencies. Așteptați până se termină.
+* Va rula Gradle Sync pentru a descărca unele dependențe. Așteptați până se termină.
 
 ![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
 
@@ -145,25 +145,25 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 
 ### Selectați versiunea JVM 17
 
-- Open the Gradle view by clicking on the elephant (1) on the right side of Android Studio and open the settings (2) and select **Gradle Settings** (3):
+- Deschideți vizualizarea Gradle făcând clic pe elefant (1) în partea dreaptă a Android Studio, deschideți setările (2) și selectați **Gradle Settings** (3):
 
-![Open Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
+![Deschideți Gradle Settings](../images/studioTroubleshooting/161_GradleSettings.png)
 
 <br>
 
-![Open Gradle Settings](../images/studioTroubleshooting/09_GradleSettings.png)
+![Deschideți Gradle Settings](../images/studioTroubleshooting/09_GradleSettings.png)
 
-- În câmpul **Gradle JDK** (1), verificați dacă este selectată versiunea potrivită: **jbr-17**. If not, click on the field, and see if it is already available in the list. If it is not in the list (the screenshot below shows a computer where only **jbr-21** is available), select **Download JDK...** (2).
+- În câmpul **Gradle JDK** (1), verificați dacă este selectată versiunea potrivită: **jbr-17**. Dacă nu, apăsați pe câmp și verificați dacă versiunea există deja în listă. Dacă nu se află în listă (captura de ecran de mai jos arată un calculator pe care este disponibil doar **jbr-21**), selectați **Download JDK...** (2).
 
 ![Selectați Download JDK](../images/studioTroubleshooting/162_DownloadJDK.png)
 
 
 
-- La Version (1), selectați **17**. In Vendor (2) select JetBrains Runtime or any Vendor. Location (3): do not change.
+- La Version (1), selectați **17**. La Vendor (2), selectați JetBrains Runtime sau orice alt Vendor. Location (3): nu modificați.
 
 ![Selectați JDK 17](https://androidaps.readthedocs.io/en/3.2/_images/163_JDKSelection.png)
 
-- Close the **Settings** dialog with **OK**.
+- Închideți fereastra **Settings** cu **OK**.
 
 ### Selectați ramura AAPS 3.2.0.4
 
@@ -182,30 +182,30 @@ See the [Export & import settings](ExportImportSettings.md) page if you don't re
 **Nu actualizați niciodată Gradle.** Sincronizați-l întotdeauna cu proiectul.
 ```
 
-Use the elephant icon and Sync Project with Gradle Files (or follow [this](#gradle-resync)) for the new UI.
+Pentru noua interfață, folosiți pictograma cu elefant și Sync Project with Gradle Files (sau urmați [aceasta](#gradle-resync)).
 
 ![Sincronizați proiectul cu fișiere Gradle](../images/studioTroubleshooting/06_GradleResyncElephant.png)
 
-Or ([this](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync)) for the classic UI.
+Sau ([aceasta](https://androidaps.readthedocs.io/en/3.2/GettingHelp/TroubleshootingAndroidStudio.html#gradle-resync)) pentru interfața clasică.
 
 ![Sincronizați proiectul cu fișiere Gradle](../images/studioTroubleshooting/06_GradleResyncElephantOld.png)
 
 ### Construiți APK-ul semnat 3.2.0.4
 
-Your sourcecode is now the current released version, and all prerequisites have been checked. It's time to build the signed apk as described in the [build signed apk section](#Building-APK-generate-signed-apk).
+Codul sursă este acum versiunea lansată curentă, iar toate condițiile prealabile au fost verificate. Este momentul să construiți APK-ul semnat, așa cum este descris în [secțiunea despre construirea APK-ului semnat](#Building-APK-generate-signed-apk).
 
 ### Transferați și instalați APK-ul 3.2.0.4
 
 Trebuie să transferați fișierul apk pe telefon pentru a-l putea instala.
 
 ```{note}
-If you completed the build with the same existing key store in Android Studio, then you do not need to remove the existing app on your phone. When you install the apk, follow the prompts to install updates.
-For other scenarios such as establishing a new key store in Android Studio for your signed apk, you will need to delete the old app before installing the apk. **Nu uitați să exportați setările!**
+Dacă ați făcut construirea cu același keystore existent în Android Studio, nu trebuie să eliminați aplicația existentă de pe telefon. Când instalați fișierul apk, urmați indicațiile pentru instalarea actualizărilor.
+În alte situații, de exemplu dacă ați creat un keystore nou în Android Studio pentru APK-ul semnat, trebuie să ștergeți aplicația veche înainte de a instala fișierul apk. **Nu uitați să exportați setările!**
 ```
 
-See the instructions for [transferring and installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md)
+Consultați instrucțiunile pentru [transferul și instalarea AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md)
 
 ### Verificați versiunea AAPS 3.2.0.4 pe telefon
 
-After you installed the new apk, you can check the AAPS version on your phone by clicking the three dots menu on the top right and then About. You should see the current version.
+După ce ați instalat noul fișier apk, puteți verifica versiunea AAPS de pe telefon apăsând meniul cu trei puncte din dreapta sus și apoi Despre. Ar trebui să vedeți versiunea curentă.
 

@@ -329,7 +329,7 @@ Budući da su osnovna postavka vašeg sustava petlje, vaši su **Profili** vrlo 
 
 ### Uređivanje profila iz Nightscouta
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Od verzije **AAPS** 4.0.2 **AAPS** ne preuzima promjene **profila** napravljene u uređivaču profila u Nightscoutu (pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode)). Uređujte **profil** u **AAPS-u** ili na uparenom **AAPSClientu**.
 
 (your-aaps-profile-compare-profiles)=
 ### Usporedba dvaju profila

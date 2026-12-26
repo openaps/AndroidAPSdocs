@@ -58,107 +58,107 @@ As versões com título são a última versão para cada versão do Android (vej
 
 (version402)=
 
-## Version 4.0.2
+## Versão 4.0.2
 
-Release date: XX-12-2026
+Data de lançamento: XX-12-2026
 
-4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+A 4.0.2 muda a forma como o telefone principal usa o Nightscout. Leia [O telefone principal só envia dados para o Nightscout](#v4changes-nightscout-upload-only) antes de atualizar.
 
-4.0.2 needs **Nightscout 15.0.9** or newer. Please update Nightscout first, see [Food is shared through Nightscout](#v4changes-food-sync).
+A 4.0.2 precisa do **Nightscout 15.0.9** ou mais recente. Atualize primeiro o Nightscout, veja [Os alimentos são partilhados através do Nightscout](#v4changes-food-sync).
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+O telefone principal já não aceita tratamentos, alvos temporários, alterações de perfil nem alterações do modo de funcionamento introduzidos no site do Nightscout ou noutras apps. Para fazer alterações a partir de outro telefone, use um [AAPSClient](../RemoteFeatures/ClientMasterControl.md) emparelhado e ligue **Permitir controlo pelos clientes** no telefone principal.
 ```
 
-**Changed**
+**Alterado**
 
 - Nightscout @MilosKozak:
-  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
-  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
-  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
-  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
-  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
-  - A notification explains the change once after the update, on the main phone and on AAPSClient
-  - Nightscout 15.0.9 or newer is necessary. With an older Nightscout, AAPS shows a notice ([Food is shared through Nightscout](#v4changes-food-sync))
-- Food @MilosKozak:
-  - A food that is added or changed in Nightscout comes to AAPS without a Full sync (#5675)
-  - The main phone uploads its food changes to Nightscout. A paired AAPSClient with the role Caregiver changes food through the main phone ([Food is shared through Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+  - O telefone principal envia sempre todos os seus dados, incluindo a glicose. As definições de envio, de receção de dados do Nightscout e de websockets foram removidas ([Preferências](#Preferences-nsclient-synchronization))
+  - O telefone principal só recebe do Nightscout a glicose (quando o Nightscout é a fonte da glicose), a lista de alimentos e os dados de uma sincronização completa. Aquilo a que se chamava modo reforçado está agora sempre ligado ([O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode))
+  - **Permitir controlo pelos clientes** está desligado por predefinição, também no Modo simples. Está em **Gerir → Clientes autorizados** e nas definições do NSClient. Um telefone principal com clientes emparelhados mantém-no ligado
+  - O telefone principal só mantém um websocket aberto enquanto o controlo pelos clientes está ligado ou o Nightscout é a fonte da glicose; caso contrário, consulta o Nightscout a cada 5 minutos
+  - A sincronização completa só recebe os dados que um telefone principal com o AAPS escreveu. O ficheiro `full_sync_all` em `AAPS/extra` faz com que uma sincronização completa receba tudo ([Resolução de problemas do NSClient](#troubleshooting-nsclient-full-sync-nothing))
+  - Uma notificação explica a mudança uma vez depois da atualização, no telefone principal e no AAPSClient
+  - É necessário o Nightscout 15.0.9 ou mais recente. Com um Nightscout mais antigo, o AAPS mostra um aviso ([Os alimentos são partilhados através do Nightscout](#v4changes-food-sync))
+- Alimentos @MilosKozak:
+  - Um alimento adicionado ou alterado no Nightscout chega ao AAPS sem uma sincronização completa (#5675)
+  - O telefone principal envia as suas alterações de alimentos para o Nightscout. Um AAPSClient emparelhado com a função Cuidador altera os alimentos através do telefone principal ([Os alimentos são partilhados através do Nightscout](#v4changes-food-sync))
+- [Cenas](../DailyLifeWithAaps/Scenes.md): a percentagem do perfil de uma cena em curso muda em passos de 5 @MilosKozak
 
 **Contribuidores**
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+Lista completa de alterações: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## Versão 4.0.1
 
-Release date: 30-11-2026
+Data de lançamento: 30-11-2026
 
-4.0.1 is mostly a fix release for 4.0.0. Please update.
+A 4.0.1 é sobretudo uma versão de correções da 4.0.0. Atualize, por favor.
 
-**New**
+**Novidades**
 
-- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
-- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
-- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
-- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
-- Pumps: a pump that does not answer any more can be removed @MilosKozak
-- DanaR: low reservoir option @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
-- Language: Hebrew added @MilosKozak
+- [Ecrã principal](#the-homescreen): um design mais calmo. A glicose fica no topo; a basal, os SMB e os tratamentos são desenhados no gráfico de glicose; linhas mais discretas e uma grelha pontilhada @MilosKozak
+- [Pesquisa global](../DailyLifeWithAaps/GlobalSearch.md): pesquisas recentes, cada uma pode ser eliminada @olorinmaia
+- [Eversense 365](../CompatibleCgms/Eversense.md) (fora dos EUA) através do Leitor de notificações @BernhardRo
+- xDrip: a fonte Libre 3 é reconhecida como Libre 3 @ahaarrestad
+- [Estatísticas](../Maintenance/Reviewing.md): eA1c e GMI também em mmol/mol; o PGR usa a fórmula do artigo científico @MilosKozak
+- Bombas: uma bomba que já não responde pode ser removida @MilosKozak
+- DanaR: opção de reservatório baixo @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): Purgar/Preencher está de volta @MilosKozak
+- [Cenas](../DailyLifeWithAaps/Scenes.md): alvo temporário no modelo Sono @MilosKozak
+- Idioma: hebraico adicionado @MilosKozak
 
-**Fixes**
+**Correções**
 
-- Pumps @MilosKozak:
-  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
-  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
-  - Omnipod DASH: a bolus of 16.15 U is no longer refused
-  - Profile write: a write the pump did not do is not reported as done
-  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
-  - Combo: every pump error lockout ends after its timeout
-- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
-- Loop and calculation @MilosKozak:
-  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
-  - An error in a graph step or in the AMA log no longer skips the loop run
-  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
-  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
-- Nightscout and clients @MilosKozak:
-  - One bad treatment no longer stops the sync, and "no end" durations stay
-  - A space in the Nightscout address no longer crashes the app
-  - An upgraded AAPSClient keeps the DIA of its records
-  - A client that stopped uploading no longer shows its last battery level
-  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
-- Protection and settings @MilosKozak:
-  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
-  - Settings store: safer writes and Keystore handling
-  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
-  - SMS Communicator stays enabled after an upgrade from 3.x
-  - Import: the insulin of a 3.x backup is added to the insulin list
-- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
-- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
-- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
-- Site picker: the location names are translated @olorinmaia
-- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
-- No white flash between screens @mcnelson
-- NS food: a decimal value no longer loses the whole food list @Philoul
-- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
-- BG values are rounded, not truncated @MilosKozak
-- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
-- Translations: thanks to all translators on Crowdin
+- Bombas @MilosKozak:
+  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: um bólus, uma basal temporária ou um bólus prolongado cuja resposta se perdeu é verificado na bomba, e um bólus parado só conta o que foi administrado
+  - Dana RS/i: o emparelhamento já não falha por causa de uma associação Bluetooth antiga ou de uma segunda resposta à verificação da bomba
+  - Omnipod DASH: um bólus de 16,15 U já não é recusado
+  - Escrita do perfil: uma escrita que a bomba não fez já não é dada como feita
+  - [Mudança de insulina](../AdvancedOptions/InsulinConcentration.md): alarme, e nenhuma dose, até a bomba ter a nova concentração
+  - Combo: cada bloqueio por erro da bomba termina quando o seu tempo acaba
+- [Carelevo](../CompatiblePumps/CareLevo.md): o guia de enchimento da insulina usa 1 ml, como na app oficial @Kisu-Choi
+- Loop e cálculos @MilosKozak:
+  - [FSI Dinâmico](../DailyLifeWithAaps/DynamicISF.md): uma TID de 0 já não para o loop
+  - Um erro num passo do gráfico ou no registo do AMA já não faz saltar a execução do loop
+  - AutoISF: o intervalo de glicose do rácio de administração SMB é mostrado na unidade do perfil
+  - Autoajuste: correções para bólus prolongados, dias sem glicose e pontos de FSI sem insulina a atuar
+- Nightscout e clientes @MilosKozak:
+  - Um tratamento com erro já não para a sincronização, e as durações «sem fim» mantêm-se
+  - Um espaço no endereço do Nightscout já não faz a app falhar
+  - Um AAPSClient atualizado mantém a DAI dos seus registos
+  - Um cliente que deixou de enviar dados já não mostra o seu último nível de bateria
+  - O reservatório pode ser «desconhecido», em vez de 0, no Nightscout, no relógio e na automatização
+- Proteção e definições @MilosKozak:
+  - Um só pedido para todas as solicitações, a senha mestre funciona sempre, a impressão digital é pedida de novo quando o sistema a interrompeu
+  - Armazenamento das definições: escrita mais segura e melhor gestão da Keystore
+  - Mudar de plugin pede a senha das definições, também a partir da pesquisa (veja [Configuração](../SettingUpAaps/ConfigBuilder.md))
+  - O Comunicador SMS continua ativado depois de uma atualização a partir da 3.x
+  - Importação: a insulina de uma cópia de segurança da 3.x é adicionada à lista de insulinas
+- Notificações: o som para quando um alarme urgente sem ações é afastado com um deslize @jbr7rr
+- Automatização: uma nova condição de glicose começa no valor mais baixo, e uma escolha no editor de acionadores aparece logo @sashasochka @olorinmaia
+- Gráficos: os gráficos por baixo da glicose seguem o zoom da glicose também com pouco histórico @olorinmaia; a leitura mais recente já não falta @MilosKozak
+- Seletor de locais: os nomes dos locais estão traduzidos @olorinmaia
+- Ecrã principal: cores dos níveis de estado, botões de introdução com deslocamento, texto da Now bar da Samsung @premnirmal
+- Sem clarão branco entre ecrãs @mcnelson
+- Alimentos do NS: um valor decimal já não faz perder toda a lista de alimentos @Philoul
+- Idiomas da direita para a esquerda: os gráficos continuam da esquerda para a direita, o delta mantém o sinal à frente @MilosKozak
+- Os valores de glicose são arredondados, não truncados @MilosKozak
+- Muitas correções mais pequenas nos ecrãs: janelas baixas, nomes longos, orientação horizontal, tema claro @MilosKozak
+- Traduções: obrigado a todos os tradutores no Crowdin
 
 **Contribuidores**
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+Lista completa de alterações: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
