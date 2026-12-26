@@ -20,12 +20,12 @@
 
 У таблиці нижче показано, як зміни Google впливають на циферблати AAPS (на старому рушії) залежно від версії Wear OS:
 
-| Версія Wear OS          | Базова версія Android | Рівень API | Вплив на циферблати AAPS (старі)                                                                                                                                                                |
-| ----------------------- | --------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16            | 36         | **Старі циферблати більше не доступні** — AAPS натомість встановлює [циферблат у форматі Watch Face Format](#wearos-aaps-v4-watchface): ваш власний циферблат або циферблат з віджетами AAPS V4 |
-| Wear OS 5               | Android 14            | 34         | **Сильний** — активний (інтерактивний) режим часто не працює, віджети зависають, анімації зупиняються                                                                                           |
-| Wear OS 4               | Android 13            | 33         | **Помірний** — обмеження частоти оновлень, пропущені оновлення, часткові збої                                                                                                                   |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11            | 30         | **Низький** — старий рушій ще підтримується                                                                                                                                                     |
+| Версія Wear OS          | Базова версія Android | Рівень API | Вплив на циферблати AAPS (старі)                                                                                                                                                                                   |
+| ----------------------- | --------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Wear OS 6               | Android 16            | 36         | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
+| Wear OS 5               | Android 14            | 34         | **Сильний** — активний (інтерактивний) режим часто не працює, віджети зависають, анімації зупиняються                                                                                                              |
+| Wear OS 4               | Android 13            | 33         | **Помірний** — обмеження частоти оновлень, пропущені оновлення, часткові збої                                                                                                                                      |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11            | 30         | **Низький** — старий рушій ще підтримується                                                                                                                                                                        |
 
 Якщо на вашому годиннику версія, де циферблати AAPS працюють ненадійно, ви можете натомість показувати дані AAPS через **віджети** на сумісному циферблаті або використати [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) з віджетом, який отримує дані від плагіна [Зовнішні супутні застосунки](#external-companion-apps) в **AAPS**. На **Wear OS 6 і новіших** AAPS встановлює циферблат на заміну, створений у новому форматі — див. нижче.
 
@@ -33,12 +33,21 @@
 
 ### Wear OS 6 і новіші — циферблат, який встановлює AAPS
 
-Годинники з **Wear OS 6 або новішою** не можуть використовувати класичні циферблати AAPS як циферблати. Для цих годинників застосунок AAPS для годинника містить два циферблати в новому форматі Google **Watch Face Format**. Wear OS дозволяє застосунку встановити лише **один** циферблат, тому ви вибираєте, який з двох буде на годиннику:
+Годинники з **Wear OS 6 або новішою** не можуть використовувати класичні циферблати AAPS як циферблати. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
 
 - **Власний циферблат** (за замовчуванням): показує власний циферблат, який ви завантажили з телефона кнопкою **Завантажити циферблат** (див. [Перехід на циферблат AAPS](#WearOS_changing-to-AAPS-watchface)). Годинник малює ваш дизайн як зображення, тому працює кожен наявний власний циферблат. Місця для віджетів, які може мати власний циферблат, на цьому зображенні **недоступні**, бо Wear OS передає дані віджетів лише справжньому циферблату. Натисніть і утримуйте циферблат, щоб відкрити його єдине налаштування: що показує режим «завжди на екрані» — простий годинник чи ваш власний дизайн, затемнений.
 - **Циферблат з віджетами** (циферблат **AAPS V4**): його **сім місць для віджетів** вже **налаштовані з даними AAPS**: BG значення, IOB, COB, [віджет «Графік ГК»](#Watchfaces-complications), базальна швидкість / тимчасова ціль і значок **Робочий режим** у верхньому лівому місці (торкніться його, щоб змінити режим петлі з годинника). Торкніться часу вгорі, щоб відкрити застосунок будильника на годиннику. Що показує кожне місце, можна змінити в редакторі циферблата.
+- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
 
-Вибір робиться на телефоні: відкрийте плагін **Wear** і в розділі **Циферблат, встановлений на годиннику** виберіть один з двох. Ця картка показується лише тоді, коли підключено годинник з Wear OS 6 або новішою. **AAPS** просить підтвердити вибір, бо годинник одразу замінює циферблат. Якщо ви переходите з **Циферблата з віджетами** на інший, віджети, які ви змінили в редакторі циферблата, також повертаються до стандартних, і підтвердження про це попереджає. Поки вибрано **Циферблат з віджетами**, кнопки власного циферблата приховані, а замість них показано попередній перегляд циферблата. Якщо ви завантажуєте власний циферблат, коли вибрано **Циферблат з віджетами**, **AAPS** нагадує перемкнутися на **Власний циферблат**, щоб побачити його на годиннику.
+You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. Ця картка показується лише тоді, коли підключено годинник з Wear OS 6 або новішою.
+
+{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+
+![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** просить підтвердити вибір, бо годинник одразу замінює циферблат. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+
+A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
 
 - Вибраний циферблат **встановлюється і активується автоматично**, коли застосунок AAPS для годинника вперше запускається на такому годиннику, і **оновлюється автоматично** разом із застосунком для годинника.
 - Якщо ви видалили циферблат, внизу **головного меню** AAPS на годиннику з'явиться пункт **Встановити циферблат** — торкніться його, щоб встановити циферблат знову.
@@ -75,6 +84,43 @@
 :class: note
 Якщо в **Settings** (Налаштування) > **Security and privacy** (Безпека і конфіденційність) задано **Lock type** (Тип блокування), годинник приховує дані віджетів, поки він заблокований, і циферблат показує порожні місця, доки ви його не розблокуєте. Щоб дані залишалися видимими, вимкніть **Hide information** (Приховувати інформацію) у тому самому меню.
 ```
+
+(wearos-overview-watchface)=
+
+### Overview watchface
+
+{bdg-info}`AAPS 4.0.2+`
+
+The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+
+| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+
+What it shows:
+
+- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
+- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
+- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
+- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+
+A tap opens the related screen of the watch app:
+
+| Tap on                 | Opens                 |
+| ---------------------- | --------------------- |
+| The BG circle          | _Графік ГК_           |
+| The running mode arrow | _Running mode picker_ |
+| IOB                    | _Болюс_               |
+| COB                    | _Wizard_              |
+| The insulin now line   | _Loop Status_         |
+
+These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+
+**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+
+**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+
+**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
 
 ### Wear OS 3
 
