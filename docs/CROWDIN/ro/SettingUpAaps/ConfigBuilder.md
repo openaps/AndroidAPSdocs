@@ -14,12 +14,12 @@
 
 ![Meniul din stânga sus cu intrarea Configurație](../images/v4/Configuration/configuration_menu.png)
 
-Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Fiecare rând arată numele categoriei și, sub el, modulele **activate** ca etichete mici (de ex. _APS → OpenAPS SMB_). Când sunt activate mai mult de trei module, o etichetă **+N** arată câte mai sunt.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Apăsați **eticheta unui modul** pentru a deschide direct acel modul: ecranul lui propriu sau setările lui, dacă nu are ecran.
+- Apăsați **restul rândului** pentru a deschide categoria, unde activați sau dezactivați modulele.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Ecranul **Configurație** se deschide fără parola pentru setări. Dacă setările dumneavoastră sunt [protejate](#Preferences-settings-protection), parola este cerută când deschideți o categorie, deoarece acolo se comută modulele.
 
 ![Ecranul Configurație, cu lista categoriilor de module](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ The same icon also appears **inside the settings**, next to the individual prefe
 
 ![Setările unui modul — pictograma telefon marchează preferințele sincronizate](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. Cel mai important exemplu este chiar conexiunea **NSClientV3 (Comunicare)** — **Adresa Nightscout** și **codul de acces** se setează pe fiecare telefon separat, deci **nu** afișează pictograma telefon.
 
 ---
 
@@ -50,7 +50,7 @@ Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. Th
 
 Ecranul fiecărui modul se deschide în unul dintre aceste moduri (filele și căsuța cu ochi din **AAPS** v3 nu mai există, vedeți [Ce s-a schimbat în AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Configurație** → apăsați eticheta modulului de sub categoria lui sau deschideți categoria și apăsați **Deschideți modulul**,
 - panoul **Gestionați** din bara de navigare de jos, pentru ecranele pe care le folosiți cel mai des (Profil, Setări insulină, Pompă, Automatizare, Mâncare...),
 - un buton [Lansare rapidă](../DailyLifeWithAaps/QuickLaunch.md) pe care îl adăugați singur,
 - **bara de căutare** de pe ecranul principal.
