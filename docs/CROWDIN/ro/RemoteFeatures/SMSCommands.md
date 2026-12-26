@@ -4,32 +4,32 @@
 :depth: 2
 ```
 
-Once the client is paired, most remote adjustments (temp targets, carbs, profile switches and boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). Comenzile SMS rămân o alternativă care funcționează fără internet și singura opțiune de la distanță dacă folosiți un iPhone ca telefon de urmărire și nu aveți încă **AAPSClient**.
+După ce clientul este asociat, majoritatea ajustărilor de la distanță (ținte temporare, carbohidrați, schimbări de profil și bolusuri) pot fi făcute cu [aplicația **AAPSClient**](../RemoteFeatures/RemoteMonitoring.md) pe un telefon Android cu conexiune la internet, vedeți [Controlul dispozitiv principal ↔ client](#client-master-control) (o versiune pentru iPhone a **AAPSClient** este în dezvoltare, vedeți [AAPSClient](AapsClient.md)). Comenzile SMS rămân o alternativă care funcționează fără internet și singura opțiune de la distanță dacă folosiți un iPhone ca telefon de urmărire și nu aveți încă **AAPSClient**.
 
 **Comenzile SMS sunt foarte utile:**
-1. For routine remote control
+1. Pentru controlul de rutină de la distanță
 
-2. If you want to remotely bolus insulin without a paired **AAPSClient**
+2. Dacă doriți să administrați un bolus de insulină la distanță fără un **AAPSClient** asociat
 
-3. In a region of poor internet reception, where text messages are able to get through, but data/internet phone reception is limited. This is very useful when going to remote areas (e.g. camping, skiing).
+3. Într-o zonă cu recepție slabă la internet, unde mesajele text pot ajunge, dar recepția datelor/internetului pe telefon este limitată. Acest lucru este foarte util în drumuri în zone izolate (de ex. camping, schi).
 
 4. Dacă cealaltă metodă de control de la distanță (**AAPSClient**) nu funcționează temporar
 
 ## Siguranța pe primul loc
 
-If you enable **SMS Communicator** in **AAPS**, consider that the phone which is set up to give remote commands could be stolen, and/or used by someone else. Always lock your phone handset with at least a PIN. A strong password and/ or biometric lock are highly recommended, and ensure this is different from your APK Master password (the password which is required to export **AAPS** settings).
+Dacă activați **Comunicator SMS** în **AAPS**, țineți cont că telefonul configurat pentru a da comenzi de la distanță poate fi furat și/sau folosit de altcineva. Blocați întotdeauna telefonul cu cel puțin un PIN. Se recomandă insistent o parolă puternică și/sau blocarea biometrică, diferită de parola principală APK (parola necesară pentru exportul setărilor **AAPS**).
 
-Additionally, it is recommended to allow a [second phone number](#SMSCommands-authorized-phone-numbers) for SMS commands. This way, you can use the second number to [disable](#SMSCommands-other) SMS communicator in case your main remote phone gets compromised.
+În plus, se recomandă să permiteți un [al doilea număr de telefon](#SMSCommands-authorized-phone-numbers) pentru comenzile SMS. Astfel, puteți folosi al doilea număr pentru a [dezactiva](#SMSCommands-other) comunicatorul SMS, în cazul în care telefonul principal de control de la distanță este compromis.
 
-Intervalul minim implicit dintre comenzile de bolus este de 15 minute, socotit din momentul în care pompa acceptă un bolus. For safety reasons, you have to add at least two authorised phone numbers to change this to a shorter time delay. If you try to remotely bolus again within 15 minutes of the previous bolus, you will receive the response “Remote bolus not available. Încercați din nou mai târziu.”
+Intervalul minim implicit dintre comenzile de bolus este de 15 minute, socotit din momentul în care pompa acceptă un bolus. Din motive de siguranță, trebuie să adăugați cel puțin două numere de telefon autorizate pentru a schimba aceasta la un interval de timp mai scurt. Dacă încercați să administrați din nou un bolus la distanță în decurs de 15 minute de la bolusul anterior, veți primi răspunsul „Remote bolus not available. Încercați din nou mai târziu.”
 
-AAPS will also inform you by text message if your remote commands, such as a bolus or a profile change, have been carried out. Este recomandabil să fie configurat astfel încât textele de confirmare să fie trimise la cel puțin două numere de telefon diferite, în cazul în care unul dintre telefoanele receptoare este furat.
+AAPS vă va informa prin mesaj text și dacă comenzile dumneavoastră de la distanță, cum ar fi un bolus sau o schimbare de profil, au fost executate. Este recomandabil să fie configurat astfel încât textele de confirmare să fie trimise la cel puțin două numere de telefon diferite, în cazul în care unul dintre telefoanele receptoare este furat.
 
-**If you bolus through SMS Commands, you must enter carbs separately (second SMS, AAPSClient...)!** If you fail to do so, the IOB would be correct with too low COB, potentially leading to not performed correction bolus as **AAPS** assumes that you have too much active insulin.
+**Dacă administrați un bolus prin comenzi SMS, trebuie să introduceți carbohidrații separat (al doilea SMS, AAPSClient...)!** Dacă nu o faceți, IOB va fi corect, dar COB prea mic, ceea ce poate duce la un bolus de corecție neadministrat, deoarece **AAPS** presupune că aveți prea multă insulină activă.
 
-For the sensitive commands, an authenticator app with a time-based one-time password must be used to increase safety.
+Pentru comenzile sensibile trebuie folosită o aplicație Authenticator cu parolă unică bazată pe timp, pentru a crește siguranța.
 
-If you want to remove the ability of a caregiver phone to send SMS commands, use the emergency button “[Reset Authenticators](#sms-commands-authenticator-setup)” in **AAPS** or send the SMS command “[SMS stop](#SMSCommands-other)”. Prin resetarea autentificatorilor, TOATE telefoanele îngrijitorilor devin invalide. Va trebui să le setați din nou.
+Dacă doriți să eliminați capacitatea unui telefon de îngrijitor de a trimite comenzi SMS, folosiți butonul de urgență „[Resetați autentificatorii](#sms-commands-authenticator-setup)” din **AAPS** sau trimiteți comanda SMS „[SMS stop](#SMSCommands-other)”. Prin resetarea autentificatorilor, TOATE telefoanele îngrijitorilor devin invalide. Va trebui să le setați din nou.
 
 ## Setare comenzi SMS
 
@@ -43,13 +43,13 @@ If you want to remove the ability of a caregiver phone to send SMS commands, use
 
 Autentificarea cu doi factori este folosită pentru a îmbunătăți siguranța.
 
-On the caregiver phone, download (from the App store or Google play) and install an Authenticator app. Aplicațiile gratuite populare sunt:
+Pe telefonul îngrijitorului, descărcați (din App Store sau Google Play) și instalați o aplicație Authenticator. Aplicațiile gratuite populare sunt:
   - [Authy](https://authy.com/download/)
   - Google Authenticator - [Android](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2) / [iOS](https://apps.apple.com/de/app/google-authenticator/id388497605)
   - [LastPass Authenticator](https://lastpass.com/auth/)
   - [FreeOTP Authenticator](https://freeotp.github.io/)
 
-These Authenticator apps produce a time-limited, one-time 6-digit password, similar to mobile banking or shopping. You can use an alternative Authenticator app, as long as it supports RFC 6238 TOTP tokens. Microsoft Authenticator nu funcționează.
+Aceste aplicații Authenticator produc o parolă unică de 6 cifre, limitată în timp, similară cu cea folosită pentru operațiuni bancare sau cumpărături pe mobil. Puteți folosi o altă aplicație Authenticator, atât timp cât acceptă token-uri RFC 6238 TOTP. Microsoft Authenticator nu funcționează.
 
 ### Verificați setările telefonului
 
@@ -59,82 +59,82 @@ Pe telefon, mergeți la **Aplicații > AAPS > Permisiuni**. Asigurați-vă că *
 
 ```{admonition} "App was denied access to SMS"
 :class: tip
-Android can block the **SMS** permission for apps that were not installed from an app store, like **AAPS**. If you see this message when you grant the **SMS** permission, open the phone's **Settings > Apps > AAPS**, tap the **⋮** menu (top right) and select **Allow restricted settings**. Apoi acordați din nou permisiunea **SMS**.
+Android poate bloca permisiunea **SMS** pentru aplicațiile care nu au fost instalate dintr-un magazin de aplicații, precum **AAPS**. Dacă vedeți acest mesaj când acordați permisiunea **SMS**, deschideți **Setări > Aplicații > AAPS** pe telefon, apăsați meniul **⋮** (dreapta sus) și selectați **Permiteți setările restricționate**. Apoi acordați din nou permisiunea **SMS**.
 ```
 
 ![Aplicației i s-a refuzat accesul la SMS](../images/remote_control_and_following/sms_permission_restricted.png)
 
-### Date and time syncing
+### Sincronizarea datei și a orei
 
 Timpul de pe ambele telefoane trebuie sa fie sincronizat. Cel mai bine este să le setați să preia timpul automat din rețea. Diferențele de timp pot duce la probleme de autentificare.
 
-On both the **AAPS** phone and the caregiver phone, check the date and time are synched. Exactly how you do this depends on your specific device, you may need to try out different settings.
+Atât pe telefonul **AAPS**, cât și pe telefonul îngrijitorului, verificați dacă data și ora sunt sincronizate. Modul exact depinde de dispozitivul dumneavoastră; poate fi nevoie să încercați mai multe setări.
 
-Example (for Samsung S23): **Settings > General management > Date and time**: make sure that **Automatic date and time** is checked.
+Exemplu (pentru Samsung S23): **Setări > Administrare generală > Dată și oră**: asigurați-vă că **Dată și oră automată** este bifat.
 
-Some options may be greyed out, due to needing admin via a family account if the phone has been set up as a child account. This date and time setting is called “set automatically” on a caregiver/parent iPhone. If you are not sure if you have synched the handsets, don’t worry, you can set up the SMS commands and troubleshoot afterward if it seems to be causing problems (ask for help if needed).
+Unele opțiuni pot fi estompate, deoarece necesită drepturi de administrator printr-un cont de familie, dacă telefonul a fost configurat ca cont de copil. Această setare de dată și oră se numește „set automatically” pe iPhone-ul îngrijitorului/părintelui. Dacă nu sunteți sigur că telefoanele sunt sincronizate, nu vă îngrijorați: puteți configura comenzile SMS și puteți depana mai târziu, dacă apar probleme (cereți ajutor dacă este nevoie).
 
 ### Setări AAPS
 
-Now that the phone settings have been checked, in the **AAPS** app itself, go to [**Configuration** → **Communication**](../SettingUpAaps/ConfigBuilder.md) and enable the **SMS Communicator** plugin.
+Acum că setările telefonului au fost verificate, în aplicația **AAPS** mergeți la [**Configurație** → **Comunicare**](../SettingUpAaps/ConfigBuilder.md) și activați modulul **Comunicator SMS**.
 
 Deschideți setările **Comunicator SMS**.
 
-Activați **Permiteți comenzi la distanță prin SMS**. The **Additional mandatory PIN at token end** and **Authenticator setup** options only appear once this is enabled:
+Activați **Permiteți comenzi la distanță prin SMS**. Opțiunile **Cod PIN obligatoriu suplimentar la sfârșitul codului de acces** și **Setare Authenticator** apar abia după activarea acestei opțiuni:
 
 ![Setările Comunicator SMS](../images/remote_control_and_following/sms_communicator_settings.png)
 
 (SMSCommands-authorized-phone-numbers)=
 #### Numere de telefon permise
 
-Enter the caregiver phone number(s). Include the country code and exclude the first “0” of the phone number, as shown in these examples:
+Introduceți numărul/numerele de telefon ale îngrijitorului. Includeți prefixul țării și omiteți primul „0” al numărului de telefon, ca în aceste exemple:
 * Număr de telefon din Marea Britanie: +447976304596
 * Număr de telefon din SUA: +11234567890
-* FR phone number:  +33612344567
+* Număr de telefon din Franța: +33612344567
 * _etc._
 
-Note that the “+” in front of the number may or may not be required based on your location. To determine this, send a sample text which will show the received format on the **SMS Communicator** plugin screen (**Configuration** → **Communication** → **SMS Communicator** → **Open plugin**).
+Rețineți că „+” din fața numărului poate fi necesar sau nu, în funcție de locația dumneavoastră. Pentru a afla aceasta, trimiteți un text de probă, care va arăta formatul primit pe ecranul modulului **Comunicator SMS** (**Configurație** → **Comunicare** → **Comunicator SMS** → **Deschideți modulul**).
 
-If you have more than one phone number to add, separate them by semicolons, with **NO space between numbers** (this is critical!). Selectați **OK**:
+Dacă aveți de adăugat mai multe numere de telefon, separați-le prin punct și virgulă, **FĂRĂ spațiu între numere** (este esențial!). Selectați **OK**:
 
 ![Numere de telefon permise](../images/remote_control_and_following/sms_allowed_numbers.png)
 
 #### Interval minim în minute pentru bolusurile de la distanță
 
-- You can define the minimum delay (in minutes) between two boluses issued via SMS.
+- Puteți defini întârzierea minimă (în minute) dintre două bolusuri trimise prin SMS.
 - Din motive de siguranță, trebuie să adăugați cel puțin două numere de telefon autorizate pentru a modifica această valoare.
 
 #### Cod PIN obligatoriu suplimentar la sfârșitul codului de acces
 
-Din motive de siguranță, codul de răspuns trebuie urmat de un PIN. Choose a PIN which you (and any other caregivers) are going to use at the end of the authenticator code when the SMS command is sent.
+Din motive de siguranță, codul de răspuns trebuie urmat de un PIN. Alegeți un PIN pe care dumneavoastră (și ceilalți îngrijitori) îl veți folosi la sfârșitul codului din aplicația Authenticator, atunci când este trimisă comanda SMS.
 
 Cerințele pentru PIN sunt:
 
 * cel puțin 6 cifre
 * doar cifre
 
-For a safer PIN, do not use the same digit many times (_e.g._ 111111) or a sequence (_e.g._ 123456).
+Pentru un PIN mai sigur, nu folosiți aceeași cifră de mai multe ori (_de ex._ 111111) și nici o secvență (_de ex._ 123456).
 
 ![Cod PIN obligatoriu suplimentar la sfârșitul codului de acces](../images/remote_control_and_following/sms_pin.png)
 
 #### Setare Authenticator
 
-* Tap **Authenticator setup** and follow the step-by-step instructions on the screen.
-* Open your installed authenticator app on the _caregiver’s phone_, set up a new connection and
-* Use the caregiver phone to scan the QR code shown under **Scan code to setup AAPS OTP codes**.
+* Apăsați **Setare Authenticator** și urmați instrucțiunile pas cu pas de pe ecran.
+* Deschideți aplicația Authenticator instalată pe _telefonul îngrijitorului_, configurați o conexiune nouă și
+* Folosiți telefonul îngrijitorului pentru a scana codul QR afișat sub **Scanați codul pentru configurarea codurilor OTP AAPS**.
 
-![Authenticator setup with QR code](../images/remote_control_and_following/sms_authenticator_setup.png)
+![Setare Authenticator cu cod QR](../images/remote_control_and_following/sms_authenticator_setup.png)
 
-* Under **Test One-Time-Password**, enter the one-time passcode from the authenticator app on the caregiver phone followed by your PIN in **Code to check**:
+* Sub **Testați parola unică**, introduceți parola unică din aplicația Authenticator de pe telefonul îngrijitorului, urmată de PIN-ul dumneavoastră, la **Cod de verificat**:
 
 Exemplu:
-* The token from the authenticator app is 457051
+* Codul din aplicația Authenticator este 457051
 * Codul dumneavoastră PIN obligatoriu este 2401
 * Cod de verificat: 4570512401
 
-If the entry is correct, the red text “WRONG PIN” will change automatically to a green “OK”. **There is no button you can press!** The process is now complete, there is no “OK” button you need to press after entering the code:
+Dacă intrarea este corectă, textul roșu „WRONG PIN” se schimbă automat într-un „OK” verde. **Nu există niciun buton pe care să apăsați!** Procesul este acum încheiat; nu trebuie să apăsați niciun buton „OK” după introducerea codului:
 
-![Test One-Time-Password and Reset Authenticators](../images/remote_control_and_following/sms_authenticator_test.png)
+![Testați parola unică și resetați autentificatorii](../images/remote_control_and_following/sms_authenticator_test.png)
 
 Acum ar trebui să aveți comenzile SMS configurate.
 
@@ -142,35 +142,35 @@ Folosiți butonul **Resetați autentificatorii** din partea de jos a ecranului *
 
 ## Utilizarea comenzilor SMS
 
-### First steps using SMS commands
+### Primii pași în folosirea comenzilor SMS
 
-1)  To check you have set everything up correctly, test the connection by typing “bg” as an SMS message from the caregiver phone to the **AAPS** phone. You should get a response similar to that shown here:
+1)  Pentru a verifica dacă ați configurat totul corect, testați conexiunea scriind „bg” într-un mesaj SMS de pe telefonul îngrijitorului către telefonul **AAPS**. Ar trebui să primiți un răspuns similar cu cel arătat aici:
 
 ![imagine](../images/remote_control_and_following/remote-control-06.png)
 
-If you don't receive any response, check the [Troubleshooting](#SMSCommands-troubleshooting) section below.
+Dacă nu primiți niciun răspuns, consultați secțiunea [Depanare](#SMSCommands-troubleshooting) de mai jos.
 
-2)  Now try an SMS command that requires the authenticator, _e.g._ “target hypo”. The caregiver’s phone will receive a text back, prompting you to enter the **six-digit authenticator password** from the authenticator app, followed by the additional secret **PIN** known only by caregivers/followers (a string of twelve digits in total, assuming your PIN has 6 digits).
+2)  Acum încercați o comandă SMS care necesită autentificatorul, _de ex._ „target hypo”. Telefonul îngrijitorului va primi un text prin care vi se cere să introduceți **parola de șase cifre a autentificatorului** din aplicația Authenticator, urmată de **PIN**-ul secret suplimentar, cunoscut doar de îngrijitori/urmăritori (un șir de douăsprezece cifre în total, presupunând că PIN-ul are 6 cifre).
 
-When you try sending an SMS command for the first time, try it in the presence of the **AAPS** phone, to see how it works:
+Când trimiteți pentru prima dată o comandă SMS, încercați în prezența telefonului **AAPS**, pentru a vedea cum funcționează:
 
 ![imagine](../images/remote_control_and_following/remote-control-16.png)
 
 Telefonul îngrijitorului va primi un SMS de răspuns de la **AAPS**, care confirmă dacă comanda SMS de la distanță a fost executată cu succes.
 
-If your command is successful, you will receive a reply to confirm this. If there is a problem you will receive an error message. See [Troubleshooting](#SMSCommands-troubleshooting) below for common errors.
+Dacă comanda reușește, veți primi un răspuns care o confirmă. Dacă apare o problemă, veți primi un mesaj de eroare. Consultați [Depanare](#SMSCommands-troubleshooting) mai jos pentru erorile frecvente.
 
-**Hint**: It can be useful to have unlimited SMS on your phone plan (for each phone used) if a lot of SMS will be sent.
+**Indiciu**: Poate fi util să aveți SMS nelimitat în abonamentul telefonului (pentru fiecare telefon folosit), dacă se vor trimite multe SMS-uri.
 
-### Delivering mealtime boluses through SMS commands
+### Administrarea bolusurilor la masă prin comenzi SMS
 
-Remote bolusing of insulin can be done via **SMS Commands** or through a paired **AAPSClient** (see [Master ↔ Client control](#client-master-control)); it cannot be done through the Nightscout website. Carbohidrații pot fi anunțați și prin SMS sau prin **AAPSClient**. With SMS, it is not possible to send both carbs and insulin commands in one single SMS message. Aceste comenzi trebuie trimise separat, astfel:
+Bolusul de insulină la distanță se poate administra prin **Comenzi SMS** sau printr-un **AAPSClient** asociat (vedeți [Controlul dispozitiv principal ↔ client](#client-master-control)); nu se poate face prin site-ul Nightscout. Carbohidrații pot fi anunțați și prin SMS sau prin **AAPSClient**. Prin SMS nu este posibil să trimiteți comenzile pentru carbohidrați și insulină într-un singur mesaj SMS. Aceste comenzi trebuie trimise separat, astfel:
 
-1)  Send the insulin bolus (_e.g._“bolus 2” will command a bolus of 2 units) through SMS commands is equivalent to **Treatments** → **Insulin** in **AAPS**. 2)  Send the carbs (_e.g._ “carbs 20” will announce 20g of carbs). This is equivalent to **Treatments** → **Carbs** in **AAPS**.
+1)  Trimiteți bolusul de insulină (_de ex._ „bolus 2” comandă un bolus de 2 unități) prin comenzi SMS; este echivalent cu **Tratamente** → **Insulină** în **AAPS**. 2)  Trimiteți carbohidrații (_de ex._ „carbs 20” anunță 20 g de carbohidrați). Este echivalent cu **Tratamente** → **Carbohidrați** în **AAPS**.
 
-To avoid hypos, it is a good idea to start conservatively, by bolusing **less insulin** than would be needed according to your carb ratio, because you are not taking into account the current glucose level or glucose trend.
+Pentru a evita hipoglicemiile, este bine să începeți prudent, administrând **mai puțină insulină** decât ar fi necesar conform raportului dumneavoastră de carbohidrați, deoarece nu se ține cont de nivelul curent al glicemiei sau de tendința glicemiei.
 
-**Ordinea în care trimiteți aceste comenzi este importantă**. If you announce a large amount of carbs by any route, and have SMBs enabled, **AAPS** may immediately respond by giving a partial bolus of insulin. So, if you then try to send an insulin bolus _after_ announcing the carbs, you may have a frustrating delay and a “bolus in progress” message, and you then need to check what has been given as an SMB. Or, if you do not realise an SMB is being delivered, and your own subsequent bolus is also successful, too much insulin may be delivered for the meal overall. Therefore, if bolusing for meals remotely, always send the insulin bolus _before_ the carb announcement. If you prefer, you can combine **AAPSClient** with SMS commands: carbs entered on a paired **AAPSClient** need no authentication code and are therefore quicker than SMS commands. Carbs or other treatments entered on the Nightscout website are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+**Ordinea în care trimiteți aceste comenzi este importantă**. Dacă anunțați o cantitate mare de carbohidrați, pe orice cale, și aveți SMB activat, **AAPS** poate răspunde imediat administrând un bolus parțial de insulină. Așadar, dacă încercați apoi să trimiteți un bolus de insulină _după_ anunțarea carbohidraților, puteți avea o întârziere frustrantă și un mesaj „bolus în curs”, iar apoi trebuie să verificați ce s-a administrat ca SMB. Sau, dacă nu vă dați seama că se administrează un SMB, iar propriul bolus ulterior reușește și el, se poate administra prea multă insulină pentru masă, în total. Prin urmare, dacă administrați bolusuri la masă de la distanță, trimiteți întotdeauna bolusul de insulină _înainte_ de anunțarea carbohidraților. Dacă preferați, puteți combina **AAPSClient** cu comenzile SMS: carbohidrații introduși pe un **AAPSClient** asociat nu necesită cod de autentificare și sunt, prin urmare, mai rapizi decât comenzile SMS. Carbohidrații sau alte tratamente introduse pe site-ul Nightscout **nu** sunt aplicate de **AAPS** (vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode)).
 
 (SMSCommands-commands)=
 ## Comenzi
@@ -180,35 +180,35 @@ To avoid hypos, it is a good idea to start conservatively, by bolusing **less in
 :local: true
 ```
 
-Commands must be sent in English, the response will be in your local language if the response string is already [translated](#translations-translate-strings-for-AAPS-app). The commands are not case-sensitive, you can use lower or upper case.
+Comenzile trebuie trimise în engleză; răspunsul va fi în limba dumneavoastră, dacă textul răspunsului este deja [tradus](#translations-translate-strings-for-AAPS-app). Comenzile nu țin cont de majuscule, puteți folosi litere mici sau mari.
 
 ![Exemplu de comenzi SMS](../images/remote_control_and_following/SMSCommands.png)
 
-The **SMS Commands Tables** below show all the possible SMS commands. _Example values_ are given, to aid understanding. The commands have the same range of possible values (targets, percent profile etc.) which are allowable in the **AAPS** app itself.
+**Tabelele de comenzi SMS** de mai jos arată toate comenzile SMS posibile. Sunt date _valori exemplu_, pentru a ușura înțelegerea. Comenzile au aceleași intervale de valori posibile (ținte, procent de profil etc.) ca cele permise în aplicația **AAPS** însăși.
 
 (authentication-or-not)=
 ### Cu autentificare sau fără?
 
-Some SMS commands give an immediate response, and some SMS commands require strong **authentication** through the Authenticator app. A simple enquiry like “**BG**” (which requests an update on current glucose) is quick to type, doesn't need authenticating, and returns the **AAPS** status information shown below:
+Unele comenzi SMS dau un răspuns imediat, iar altele necesită o **autentificare** puternică prin aplicația Authenticator. O interogare simplă, precum „**BG**” (care cere o actualizare a glicemiei curente), se scrie rapid, nu necesită autentificare și returnează informațiile de stare **AAPS** arătate mai jos:
 
 ![imagine](../images/remote_control_and_following/remote-control-06.png)
 
-Commands which need more security require a code to be entered, for example:
+Comenzile care necesită mai multă securitate cer introducerea unui cod, de exemplu:
 
 ![SMS autentificat](../images/remote_control_and_following/remote-control-07.png)
 
-The *Auth* column in the tables below, indicates whether such a strong authentication is required for each command.
+Coloana *Autentificare* din tabelele de mai jos arată dacă fiecare comandă necesită o astfel de autentificare puternică.
 
 ### Date CGM
 
-| Comandă    | Autentificare | Function & *Response*                                                                                                                                                                                                                                                     |
+| Comandă    | Autentificare | Funcție & *Răspuns*                                                                                                                                                                                                                                                       |
 | ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | Nu            | Returns: last BG, delta, IOB (bolus and basal), COB<br/>*Last BG: 5.6 4min ago, Delta: -0,2 mmol, IOB: 0.20U (Bolus: 0.10U Basal: 0.10U)*                                                                                                                           |
+| BG         | Nu            | Returnează: ultima glicemie, diferența, IOB (bolus și bazală), COB<br/>*Ultima glicemie: 5.6 acum 4 min, Diferență: -0,2 mmol, IOB: 0.20U (Bolus: 0.10U Bazală: 0.10U)*                                                                                             |
 | CAL 5.6/90 | Da            | Calibrează CGM-ul cu valoarea 5.6/90<br/>(folosiți valoarea potrivită unităților dumneavoastră de glicemie)<br/>Funcționează doar dacă este configurat corect în **AAPS**.<br/>*Calibrare trimisă. Recepționarea trebuie să fie activată și în xDrip+.* |
 
 ### Pompă
 
-| Comandă              | Autentificare | Function & *Response*                                                                                |
+| Comandă              | Autentificare | Funcție & *Răspuns*                                                                                  |
 | -------------------- | ------------- | ---------------------------------------------------------------------------------------------------- |
 | PUMP                 | Nu            | LastConn: 1 min ago<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
 | PUMP DISCONNECT *30* | Da            | Pentru a deconecta pompa timp de *30* de minute                                                      |
@@ -216,23 +216,23 @@ The *Auth* column in the tables below, indicates whether such a strong authentic
 
 ### Rate bazale
 
-| Comandă           | Autentificare | Function & *Response*            |
-| ----------------- | ------------- | -------------------------------- |
-| BASAL 0.3         | Da            | To start basal 0.3U/h for 30 min |
-| BASAL 0.3 20      | Da            | To start basal 0.3U/h for 20 min |
-| BASAL 30%         | Da            | To start basal 30% for 30 min    |
-| BASAL 30% 50      | Da            | To start basal 30% for 50 min    |
-| BASAL STOP/CANCEL | Da            | Pentru a opri bazala temporară   |
+| Comandă           | Autentificare | Funcție & *Răspuns*                                   |
+| ----------------- | ------------- | ----------------------------------------------------- |
+| BASAL 0.3         | Da            | Pentru a porni bazala de 0,3 U/h timp de 30 de minute |
+| BASAL 0.3 20      | Da            | Pentru a porni bazala de 0,3 U/h timp de 20 de minute |
+| BASAL 30%         | Da            | Pentru a porni bazala de 30% timp de 30 de minute     |
+| BASAL 30% 50      | Da            | Pentru a porni bazala de 30% timp de 50 de minute     |
+| BASAL STOP/CANCEL | Da            | Pentru a opri bazala temporară                        |
 
-Unele pompe acceptă o bazală temporară doar în procente, altele doar în U/h. If you use the other form, **AAPS** answers *"This pump takes a temp basal only in percent, not in U/h."* (or the reverse) and sets nothing. The duration must be a multiple of your pump's temp basal duration step.
+Unele pompe acceptă o bazală temporară doar în procente, altele doar în U/h. Dacă folosiți cealaltă formă, **AAPS** răspunde *„This pump takes a temp basal only in percent, not in U/h.”* (sau invers) și nu setează nimic. Durata trebuie să fie un multiplu al pasului de durată a bazalei temporare a pompei dumneavoastră.
 
 
 ### Buclă
 
-| Comandă           | Autentificare | Function & *Response*                                                                                                                                                                                                                                                                                             |
+| Comandă           | Autentificare | Funcție & *Răspuns*                                                                                                                                                                                                                                                                                               |
 | ----------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | LOOP STATUS       | Nu            | Răspunsul depinde de starea reală:<br/> - *Bucla este dezactivată* dacă bucla este dezactivată<br/> - *Bucla este activată* dacă bucla este închisă, deschisă sau în LGS<br/> - *Pompă deconectată* dacă pompa este deconectată<br/> - *Suspendat (10 minute)* dacă bucla este suspendată |
-| LOOP STOP/DISABLE | Da            | The pump will revert to the pre-programmed basal rate.<br/>*Loop has been disabled*                                                                                                                                                                                                                         |
+| LOOP STOP/DISABLE | Da            | Pompa va reveni la rata bazală preprogramată.<br/>*Bucla a fost dezactivată*                                                                                                                                                                                                                                |
 | LOOP SUSPEND 20   | Da            | *Buclă suspendată*                                                                                                                                                                                                                                                                                                |
 | LOOP RESUME       | Da            | *Buclă reluată*                                                                                                                                                                                                                                                                                                   |
 | LOOP CLOSED       | Da            | *Mod de funcționare curent: Buclă închisă*                                                                                                                                                                                                                                                                        |
@@ -240,31 +240,31 @@ Unele pompe acceptă o bazală temporară doar în procente, altele doar în U/h
 
 ### Bolus
 
-Bolusul de la distanță nu este permis în decurs de 15 minute (această valoare este modificabilă doar dacă se adaugă 2 numere de telefon) după ultimul bolus sau ultima comandă de la distanță! In this case, the response would be *Remote bolus not available. Try again later.* This response is also sent when the pump is currently delivering a bolus.
+Bolusul de la distanță nu este permis în decurs de 15 minute (această valoare este modificabilă doar dacă se adaugă 2 numere de telefon) după ultimul bolus sau ultima comandă de la distanță! În acest caz, răspunsul ar fi *Remote bolus not available. Try again later.* Acest răspuns se trimite și când pompa administrează chiar în acel moment un bolus.
 
-| Comandă              | Autentificare | Function & *Response*                                                                                                                                             |
-| -------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BOLUS 1.2            | Da            |                                                                                                                                                                   |
-| BOLUS 0.60 MEAL      | Da            | Delivers the specified 0.60U bolus<br/>**and** sets the [Eating Soon TempTarget](#TempTargets-eating-soon-temp-target)                                      |
-| CARBS 5              | Da            | To enter 5g, without a bolus                                                                                                                                      |
-| CARBS 5 17:35/5:35PM | Da            | To enter 5g at 17:35.<br/>The acceptable time format depends<br/> on the time setting (12h/24h) on the phone.                                         |
-| EXTENDED 2 120       | Da            | To start extended bolus 2U for 120 min.<br/>Only for [compatible pumps](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
-| EXTENDED STOP/CANCEL | Da            | Pentru a opri bolusul extins                                                                                                                                      |
+| Comandă              | Autentificare | Funcție & *Răspuns*                                                                                                                                                                         |
+| -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BOLUS 1.2            | Da            |                                                                                                                                                                                             |
+| BOLUS 0.60 MEAL      | Da            | Administrează bolusul specificat de 0,60 U<br/>**și** setează [ținta temporară Mănânc în curând](#TempTargets-eating-soon-temp-target)                                                |
+| CARBS 5              | Da            | Pentru a introduce 5 g, fără bolus                                                                                                                                                          |
+| CARBS 5 17:35/5:35PM | Da            | Pentru a introduce 5 g la 17:35.<br/>Formatul de oră acceptat depinde<br/> de setarea orei (12h/24h) de pe telefon.                                                             |
+| EXTENDED 2 120       | Da            | Pentru a porni bolusul extins de 2 U timp de 120 de minute.<br/>Doar pentru [pompele compatibile](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
+| EXTENDED STOP/CANCEL | Da            | Pentru a opri bolusul extins                                                                                                                                                                |
 
 ### Profil
 
-| Comandă        | Autentificare | Function & *Response*                                                                                                                                                |
+| Comandă        | Autentificare | Funcție & *Răspuns*                                                                                                                                                  |
 | -------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | PROFILE STATUS | Nu            | Profilul curent și procentajul                                                                                                                                       |
 | PROFILE LIST   | Nu            | Lista curentă a profilurilor din **AAPS**, de ex.:<br/>1. Profile1<br/> 2. Profile2                                                                      |
 | PROFILE 1      | Da            | Pentru a schimba profilul la profilul 1 din listă.<br/>Folosiți numerele returnate de **PROFILE LIST**,<br/>nu numele profilurilor așa cum le-ați salvat |
 | PROFILE 2 30   | Da            | Pentru a schimba profilul la Profile2 30%                                                                                                                            |
 
-The percentage must be between 30 and 250 %, as in the app. A value outside this range is refused before you are asked for the authentication code.
+Procentul trebuie să fie între 30 și 250 %, ca în aplicație. O valoare în afara acestui interval este refuzată înainte de a vi se cere codul de autentificare.
 
 ### Ținte temporare
 
-| Comandă                   | Autentificare | Function & *Response*                            |
+| Comandă                   | Autentificare | Funcție & *Răspuns*                              |
 | ------------------------- | ------------- | ------------------------------------------------ |
 | TARGET MEAL/ACTIVITY/HYPO | Da            | Pentru a seta ținta temporară MEAL/ACTIVITY/HYPO |
 | TARGET STOP/CANCEL        | Da            | Pentru a anula ținta temporară                   |
@@ -273,12 +273,12 @@ The percentage must be between 30 and 250 %, as in the app. A value outside this
 (SMSCommands-other)=
 ### Altele
 
-| Comandă          | Autentificare | Function & *Response*                                                                                                                                                                                                                                                  |
-| ---------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RESTART          | Da            | Repornește AAPS. Useful if you got issues that normally is resolved with a restart.                                                                                                                                                                                    |
-| SMS DISABLE/STOP | Da            | To disable the SMS Remote Service, reply with the code.<br/>Keep in mind that you'll be able to reactivate it directly<br/>from the **AAPS** master smartphone only.                                                                                       |
-| HELP             | Nu            | Returns all functions available for interrogation:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Send further ***HELP ***FUNCTION****** command to list<br/>all options available in this section. |
-| HELP BOLUS       |               | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                                   |
+| Comandă          | Autentificare | Funcție & *Răspuns*                                                                                                                                                                                                                                                                              |
+| ---------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RESTART          | Da            | Repornește AAPS. Util dacă aveți probleme care se rezolvă de obicei prin repornire.                                                                                                                                                                                                              |
+| SMS DISABLE/STOP | Da            | Pentru a dezactiva serviciul SMS de la distanță, răspundeți cu codul.<br/>Rețineți că îl veți putea reactiva doar direct<br/>de pe telefonul principal **AAPS**.                                                                                                                     |
+| HELP             | Nu            | Returnează toate funcțiile disponibile pentru interogare:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Trimiteți apoi comanda ***HELP ***FUNCTION****** pentru a lista<br/>toate opțiunile disponibile în această secțiune. |
+| HELP BOLUS       |               | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                                                             |
 
 (SMSCommands-troubleshooting)=
 ## Depanare și întrebări frecvente
@@ -290,31 +290,31 @@ The percentage must be between 30 and 250 %, as in the app. A value outside this
 
 ### Ce _nu_ putem face cu comenzile SMS?
 
-1)  **Nu puteți seta o schimbare de profil _temporară_** (de exemplu, setarea „profile exercise” pentru 60 de minute), deși puteți trece permanent la „profile exercise”. Temporary profile switches can instead be set through **AAPSClient**.
+1)  **Nu puteți seta o schimbare de profil _temporară_** (de exemplu, setarea „profile exercise” pentru 60 de minute), deși puteți trece permanent la „profile exercise”. Schimbările temporare de profil pot fi setate în schimb prin **AAPSClient**.
 
-2)  **You cannot cancel automations** or **set user-defined targets** but there are approximate solutions: As an example, imagine the normal profile target is 5.5. You have set an automation in AAPS, to always set a high target of 7.0 between 2.30pm and 3.30pm because of a sports class in school, and a condition of the automation is that “no temp target exists”. This week, you have been told at short notice that the sports class is cancelled, and is being replaced by a pizza-eating session, but your kid is already at school with the **AAPS** phone. If the high temporary target of 7.0 is started by the automation, and you cancel it (on the **AAPS** phone, or remotely) the conditions for the automation are still met and **AAPS** will simply set the high target again, a minute later.
+2)  **Nu puteți anula automatizările** și nici **seta ținte definite de utilizator**, dar există soluții aproximative: De exemplu, presupuneți că ținta normală a profilului este 5,5. Ați setat în AAPS o automatizare care setează întotdeauna o țintă înaltă de 7,0 între 14:30 și 15:30, din cauza unei ore de sport la școală, iar o condiție a automatizării este „nu există nicio țintă temporară”. În această săptămână ați aflat în ultimul moment că ora de sport este anulată și înlocuită cu o sesiune de mâncat pizza, dar copilul dumneavoastră este deja la școală cu telefonul **AAPS**. Dacă ținta temporară înaltă de 7,0 este pornită de automatizare și o anulați (pe telefonul **AAPS** sau de la distanță), condițiile automatizării sunt în continuare îndeplinite, iar **AAPS** va seta pur și simplu din nou ținta înaltă, un minut mai târziu.
 
-**If you did have access to the AAPS phone**, you could uncheck/modify the automation, or, if you don’t want to do that, you could simply set a new temp target of 5.6 for 60 min by pressing on the target on the main screen, or via **Manage** → **Temp Target**. This would prevent the automation from setting the high target of 7.0.
+**Dacă aveți acces la telefonul AAPS**, puteți debifa/modifica automatizarea sau, dacă nu doriți aceasta, puteți seta pur și simplu o nouă țintă temporară de 5,6 pentru 60 de minute apăsând pe țintă pe ecranul principal sau prin **Gestionați** → **Țintă temporară**. Aceasta ar împiedica automatizarea să seteze ținta înaltă de 7,0.
 
-**Dacă nu aveți acces la telefonul AAPS**, comenzile SMS pot fi folosite pentru o soluție aproximativă: de exemplu, comanda „target meal” setează o țintă de 5,0 pentru 45 de minute (celelalte ținte implicite sunt 8,0 pentru activitate sau hipo, vedeți tabelul). However, with SMS commands you cannot specify a _specific_ value target value (of 5.6 for 60 minutes, for example), you would need to use **AAPSClient** to do this.
+**Dacă nu aveți acces la telefonul AAPS**, comenzile SMS pot fi folosite pentru o soluție aproximativă: de exemplu, comanda „target meal” setează o țintă de 5,0 pentru 45 de minute (celelalte ținte implicite sunt 8,0 pentru activitate sau hipo, vedeți tabelul). Totuși, cu comenzile SMS nu puteți specifica o valoare _anume_ a țintei (de exemplu 5,6 pentru 60 de minute); pentru aceasta ar trebui să folosiți **AAPSClient**.
 
 ### Ce se întâmplă dacă mă răzgândesc în privința unei comenzi pe care tocmai am trimis-o?
 
-**AAPS** will only deliver on the most recent command. So, if you type “bolus 1.5”, and then, without authenticating, you send a new command “bolus 1”, it will ignore the earlier 1.5 command. **AAPS** will always send the caregiver's phone a response to confirm what the SMS command is before you are prompted to enter the authentication code, as well as a response following the action.
+**AAPS** va executa doar cea mai recentă comandă. Așadar, dacă scrieți „bolus 1.5” și apoi, fără autentificare, trimiteți o nouă comandă „bolus 1”, comanda anterioară 1.5 va fi ignorată. **AAPS** va trimite întotdeauna telefonului îngrijitorului un răspuns care confirmă comanda SMS înainte să vi se ceară codul de autentificare, precum și un răspuns după executarea acțiunii.
 
-### Why didn't I get a response to an SMS command?
+### De ce nu am primit răspuns la o comandă SMS?
 
-It could be for one of these reasons:
+Poate fi din unul dintre aceste motive:
 
-1)  Mesajul nu a ajuns la telefon (probleme de rețea). 2)  **AAPS** is still in the process of processing the request (_e.g._ a bolus, which can take some time to deliver depending on your bolus rate). 3)  The **AAPS** phone does not have a good Bluetooth connection to the pump when the command is received, and the command has failed (this usually creates an alarm on the **AAPS** phone).
+1)  Mesajul nu a ajuns la telefon (probleme de rețea). 2)  **AAPS** încă procesează cererea (_de ex._ un bolus, a cărui administrare poate dura în funcție de rata bolusului). 3)  Telefonul **AAPS** nu are o conexiune Bluetooth bună cu pompa când este primită comanda, iar comanda a eșuat (de obicei aceasta generează o alarmă pe telefonul **AAPS**).
 
 ### Niciun răspuns la comenzile SMS
 
-On the caregiver phone and/or **AAPS** phone, try disabling the following options :
-* **Send as chat message** ![Dezactivați SMS ca mesaj de chat](../images/remote_control_and_following/SMSdisableChat.png)
-* If using Android Messages App or Google Messages App, disable RCS messaging:
+Pe telefonul îngrijitorului și/sau pe telefonul **AAPS**, încercați să dezactivați următoarele opțiuni :
+* **Trimitere ca mesaj de chat** ![Dezactivați SMS ca mesaj de chat](../images/remote_control_and_following/SMSdisableChat.png)
+* Dacă folosiți aplicația Android Messages sau Google Messages, dezactivați mesageria RCS:
   - deschideți conversația SMS respectivă în Mesaje
-  - Select the options ellipsis in the top right corner
+  - Selectați meniul cu trei puncte din colțul din dreapta sus
   - selectați „Detalii”
   - Activați "Trimiteți doar mesaje SMS și MMS" ![Dezactivați RCS ca mesaj de chat](../images/remote_control_and_following/SMSdisableRCS.png)
 
@@ -323,11 +323,11 @@ On the caregiver phone and/or **AAPS** phone, try disabling the following option
 Există mai multe motive posibile pentru care comanda poate eșua:
 
 * Configurarea comenzilor SMS nu este completă/corectă
-* You sent a command which had an incorrect format (like “disconnect pump 45” instead of “pump disconnect 45”)
-* You used an incorrect, or expired authenticator code (it is usually good to wait a few seconds for a fresh code, if the current one is about to expire)
-* The code+PIN was OK, but there was a delay in the SMS leaving/arriving, which led **AAPS** to calculate that the authenticator code had expired
-* The **AAPS** phone is out of range/contact with the pump
-* The system is already busy delivering a bolus
+* Ați trimis o comandă cu format incorect (de exemplu „disconnect pump 45” în loc de „pump disconnect 45”)
+* Ați folosit un cod de autentificare incorect sau expirat (de obicei este bine să așteptați câteva secunde un cod nou, dacă cel curent este pe cale să expire)
+* Codul și PIN-ul au fost corecte, dar a existat o întârziere la trimiterea/primirea SMS-ului, ceea ce a făcut **AAPS** să calculeze că codul de autentificare a expirat
+* Telefonul **AAPS** este în afara razei de acțiune/contactului cu pompa
+* Sistemul este deja ocupat cu administrarea unui bolus
 
 Erorile frecvente sunt arătate în exemplele de mai jos:
 
@@ -335,19 +335,19 @@ Erorile frecvente sunt arătate în exemplele de mai jos:
 
 ### Cum pot opri o comandă după ce a fost autentificată?
 
-Nu puteți. However, you can cancel a bolus sent by SMS on the **AAPS** phone itself, by simply cancelling it on the bolusing popup, if you are quick. Many SMS commands (apart from bolusing and carb announcements) can be easily reversed, or actions taken to mitigate unintended effects if a mistake is made.
+Nu puteți. Totuși, puteți anula un bolus trimis prin SMS chiar pe telefonul **AAPS**, prin anulare în fereastra de bolus, dacă sunteți suficient de rapid. Multe comenzi SMS (în afară de bolusuri și anunțarea carbohidraților) pot fi ușor anulate sau se pot lua măsuri pentru a atenua efectele nedorite, dacă s-a făcut o greșeală.
 
-For errors in bolusing and carb announcements, you can still take action. For example, if you have announced 20g carbs but your child only eats 10g and you (or an onhand caregiver) is unable to delete the treatment in the **AAPS** phone directly, you could set a high temporary target, or set a reduced profile, to encourage **AAPS** to be less aggressive.
+Chiar și pentru greșelile de bolus și de anunțare a carbohidraților puteți lua măsuri. De exemplu, dacă ați anunțat 20 g de carbohidrați, dar copilul mănâncă doar 10 g, iar dumneavoastră (sau un îngrijitor aflat la îndemână) nu puteți șterge tratamentul direct în telefonul **AAPS**, puteți seta o țintă temporară înaltă sau un profil redus, pentru a încuraja **AAPS** să fie mai puțin agresiv.
 
 ### SMS-uri multiple
 
-If you receive the same message repeatedly (_e.g._ a profile switch) you may have accidentally set up a looping condition with other apps. This could be xDrip, for example. If so, please ensure that xDrip (or any other app) does not upload treatments to NightScout.
+Dacă primiți în mod repetat același mesaj (_de ex._ o schimbare de profil), este posibil să fi creat accidental o condiție de buclă cu alte aplicații. Aceasta ar putea fi xDrip, de exemplu. Dacă da, asigurați-vă că xDrip (sau orice altă aplicație) nu încarcă tratamente în NightScout.
 
 În cazul în care cealaltă aplicație este instalată pe mai multe telefoane, asigurați-vă că dezactivați încărcarea pe toate.
 
 (sms-commands-too-many-messages)=
-### I am getting far too many text messages from SMS Commands. Can I reduce the frequency, or make them stop?
+### Primesc mult prea multe mesaje text de la comenzile SMS. Pot reduce frecvența sau pot opri mesajele?
 
-Using SMS commands may generate a lot of automated messages from the **AAPS** phone to the caregiver’s phone. You will also receive messages, for example “basal profile in pump updated” if you have automations set up in **AAPS**. It can be useful to have unlimited SMS allowance on your **AAPS** phone plan (and for each caregiver phone used) if a lot of SMS will be sent, and to deactivate SMS notifications, alarms or vibrations on all phones. It is not possible to use SMS commands and not receive these updates. Because of this, you may want an alternative way to communicate directly with your child (if they are old enough), instead of SMS. Aplicațiile alternative de comunicare folosite des de îngrijitorii care folosesc **AAPS** includ WhatsApp, LINE, Telegram și Facebook Messenger.
+Folosirea comenzilor SMS poate genera multe mesaje automate de la telefonul **AAPS** către telefonul îngrijitorului. Veți primi mesaje și, de exemplu, „basal profile in pump updated” dacă aveți automatizări configurate în **AAPS**. Poate fi util să aveți SMS nelimitat în abonamentul telefonului **AAPS** (și pentru fiecare telefon de îngrijitor folosit), dacă se vor trimite multe SMS-uri, și să dezactivați notificările, alarmele sau vibrațiile SMS pe toate telefoanele. Nu este posibil să folosiți comenzile SMS fără a primi aceste actualizări. Din acest motiv, poate doriți o altă modalitate de a comunica direct cu copilul dumneavoastră (dacă are vârsta potrivită), în loc de SMS. Aplicațiile alternative de comunicare folosite des de îngrijitorii care folosesc **AAPS** includ WhatsApp, LINE, Telegram și Facebook Messenger.
 
-Este posibil să dezactivați SMS-ul „Profilul bazal din pompă a fost actualizat” atunci când schimbarea de profil a venit din Nightscout. To do this, create a file named **exactly** `do_not_send_sms_on_profile_change` in the `extra` dir of your AAPS directory.
+Este posibil să dezactivați SMS-ul „Profilul bazal din pompă a fost actualizat” atunci când schimbarea de profil a venit din Nightscout. Pentru aceasta, creați un fișier numit **exact** `do_not_send_sms_on_profile_change` în dosarul `extra` din dosarul AAPS.
