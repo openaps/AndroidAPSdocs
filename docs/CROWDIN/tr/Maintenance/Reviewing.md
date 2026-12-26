@@ -56,7 +56,7 @@ Dar Hedef Aralıktaki Süre (TITR) 70-140 mg/dL veya 3,9-7,8 mmol/L istatistikle
 
 Diyabetiniz farklı olabilir. Önerilen hedefleri endokrinoloğunuzla veya sizi destekleyen sağlık ekibiyle konuşmalısınız. Doğru kullanıldığında AAPS istatistikleri, __KŞ__ eğilimlerini takip etmek ve ilerlemeyi izlemek için etkili bir araç olabilir.
 
-![Statistics](../images/Maintenance/statistics3.png)
+![İstatistikler](../images/Maintenance/statistics3.png)
 
 Aşağıda, **Dexcom TIR** kartı ayrıntılı 14 günlük **TIR** istatistiklerini gösterir.
 
@@ -64,7 +64,7 @@ Aşağıda, **Dexcom TIR** kartı ayrıntılı 14 günlük **TIR** istatistikler
 
 HbA1c: CGM ölçümlerinin ortalamasına göre tahmin edilen glike hemoglobin değeri. Bu yalnızca yol gösteren bir değerdir ve kan HbA1c testlerinizle aynı olmayabilir.
 
-![Statistics](../images/Maintenance/statistics4.png)
+![İstatistikler](../images/Maintenance/statistics4.png)
 
 (reviewing-statistics-agp)=
 ### Glikoz sekmesi: Ambulatuvar Glikoz Profili (AGP)
@@ -173,12 +173,12 @@ Bir **Profil değişimi**'nin kopyasını oluşturmak için satır **2**'de gös
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Bu sekme, **AAPS**'e kaydedilen tüm notları ve careportal kayıtlarını gösterir.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
-### Running mode
+### Çalışma modu
 
-![Running mode](../images/Maintenance/TreatmentsView6.png)
+![Çalışma modu](../images/Maintenance/TreatmentsView6.png)
 
 Bu sekme, [döngü durumu](#AapsScreens-loop-status) değişikliklerinin geçmişini gösterir: açık, kapalı, LGS, askıya alma, bağlantıyı kesme.
 
