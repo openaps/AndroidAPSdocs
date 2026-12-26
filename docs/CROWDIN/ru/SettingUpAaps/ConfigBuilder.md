@@ -288,7 +288,7 @@ AAPS описывает ход действия инсулина математ�
 
 (Config-Builder-pump)=
 ## Помпа
-Select the pump you are using. Больше информации о настройке см. на странице [Совместимые помпы](../Getting-Started/CompatiblePumps.md).
+Выберите помпу, которой пользуетесь. Больше информации о настройке см. на странице [Совместимые помпы](../Getting-Started/CompatiblePumps.md).
 
 ![Конфигурация > Помпа](../images/v4/Configuration/configuration_pump_list_1.png)
 
@@ -305,8 +305,8 @@ Select the pump you are using. Больше информации о настро
 ![Подтверждение смены модуля](../images/v4/Pumps/switch_plugin_dialog.png)
 
 - [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)
-- Dana R Korean (for domestic DanaR pump)
-- Dana Rv2 (DanaR pump with unofficial firmware upgrade)
+- DanaR Корея (DanaR для корейского рынка)
+- Dana Rv2 (помпа DanaR с неофициальным обновлением прошивки)
 - [Dana-i/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)
 - [Accu Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)
 - [Accu Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)
@@ -338,19 +338,19 @@ Select the pump you are using. Больше информации о настро
 
 ![Конфигурация > Модули чувствительности](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
-Select the type of sensitivity detection. Подробнее о разных вариантах [читайте здесь](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). This will analyze historical data on the go and make adjustments if it recognizes that you are reacting more sensitively (or conversely, more resistant) to insulin than usual. Подробнее о том, как рассчитывается сам коэффициент чувствительности, см. [Основные функции AAPS > Autosens](#Open-APS-features-autosens).
+Выберите тип анализа чувствительности. Подробнее о разных вариантах [читайте здесь](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Алгоритм будет сразу же анализировать историю данных и вносить коррективы, если признает, что вы реагируете более чутко (или, наоборот, более резистентно) на инсулин, чем обычно. Подробнее о том, как рассчитывается сам коэффициент чувствительности, см. [Основные функции AAPS > Autosens](#Open-APS-features-autosens).
 
-Вы можете посмотреть свою чувствительность на главном экране на [дополнительном графике](#AapsScreens-section-g-additional-graphs): выберите SENS% и смотрите на белую линию. Обратите внимание: чтобы определение чувствительности/[Autosens](#Open-APS-features-autosens) могло автоматически менять количество вводимого инсулина, вы должны быть на [Цели 8](#objectives-objective8). Before reaching that objective, the Autosens percentage / the line in your graph is displayed for information only.
+Вы можете посмотреть свою чувствительность на главном экране на [дополнительном графике](#AapsScreens-section-g-additional-graphs): выберите SENS% и смотрите на белую линию. Обратите внимание: чтобы определение чувствительности/[Autosens](#Open-APS-features-autosens) могло автоматически менять количество вводимого инсулина, вы должны быть на [Цели 8](#objectives-objective8). До достижения этой цели процент / линия Autosens на диаграмме отображается только для информации.
 
 ### Настройки усваиваемости
-Если вы используете Oref1 с **SMB**, вы должны изменить **min_5m_carbimpact** на 8. Это значение используется только при пропусках в показаниях **CGM** или когда физическая нагрузка «съедает» весь рост глюкозы крови, по которому **AAPS** иначе уменьшал бы COB. В моменты, когда [усвоение углеводов](../DailyLifeWithAaps/CobCalculation.md) нельзя динамически рассчитать по реакции вашей крови, оно применяет к вашим углеводам снижение по умолчанию. Basically, it is a failsafe.
+Если вы используете Oref1 с **SMB**, вы должны изменить **min_5m_carbimpact** на 8. Это значение используется только при пропусках в показаниях **CGM** или когда физическая нагрузка «съедает» весь рост глюкозы крови, по которому **AAPS** иначе уменьшал бы COB. В моменты, когда [усвоение углеводов](../DailyLifeWithAaps/CobCalculation.md) нельзя динамически рассчитать по реакции вашей крови, оно применяет к вашим углеводам снижение по умолчанию. По сути, это защитный механизм.
 
 (Config-Builder-aps)=
 ## Система ИПЖ
 
 ![Конфигурация > APS](../images/v4/Configuration/configuration_aps.png)
 
-Select the desired APS algorithm for therapy adjustments. Подробности работы выбранного алгоритма можно посмотреть через **Открыть модуль**.
+Выберите нужный алгоритм APS для ведения терапии. Подробности работы выбранного алгоритма можно посмотреть через **Открыть модуль**.
 - OpenAPS AMA
   - Advanced Meal Assist (AMA): старый алгоритм, больше не рекомендуется.
   - Проще говоря, польза в том, что после болюса на еду система может быстрее повысить временный базал, ЕСЛИ вы правильно вводите углеводы.
@@ -369,13 +369,13 @@ Select the desired APS algorithm for therapy adjustments. Подробности
 
 ![Конфигурация > Замкнутый цикл](../images/v4/Configuration/configuration_loop.png)
 
-## Constraints
+## Ограничения
 
 ![Конфигурация > Ограничения](../images/v4/Configuration/configuration_constraints.png)
 
-### Objectives
+### Цели
 
-В **AAPS** есть обучающая программа (ряд целей), которую нужно пройти шаг за шагом. This should guide you safely through setting up a closed loop system.
+В **AAPS** есть обучающая программа (ряд целей), которую нужно пройти шаг за шагом. Это поможет вам безопасно настроить систему замкнутого цикла.
 
 Больше информации см. на странице [Прохождение целей](../SettingUpAaps/CompletingTheObjectives.md).
 
@@ -454,7 +454,7 @@ Select the desired APS algorithm for therapy adjustments. Подробности
 ### Еда
 **Управление → Еда** показывает предустановки продуктов из базы продуктов Nightscout; больше информации о настройке см. в [Nightscout Readme](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods) (на английском).
 
-Примечание: записи нельзя использовать в калькуляторе **AAPS**. (View only)
+Примечание: записи нельзя использовать в калькуляторе **AAPS**. (Только для просмотра)
 
 (Config-Builder-autotune)=
 ### Autotune
