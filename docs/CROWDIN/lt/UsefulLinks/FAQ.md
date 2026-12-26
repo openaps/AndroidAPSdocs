@@ -16,7 +16,7 @@ AAPS valdo jūsų pompą ir leidžia insuliną. Pagal dabartinius Europos teisė
 
 (FAQ-how-to-begin)=
 
-### How to begin?
+### Kaip pradėti?
 
 Pradėkite nuo puslapio [Pasirengimas pradėti naudoti AAPS](../Getting-Started/PreparingForAaps.md): jame išsamiau aprašyta viskas, kas nurodyta toliau.
 
@@ -32,17 +32,17 @@ Trečia, turite išmokti ir **suprasti OpenAPS etaloninį modelį (reference des
 
 ### Kokie yra praktiniai ciklo naudojimo aspektai?
 
-#### Password protection
+#### Apsauga slaptažodžiu
 
 Jei nenorite, kad jūsų nustatymus būtų lengva pakeisti, galite juos apsaugoti slaptažodžiu, PIN kodu arba telefono biometriniu autentifikavimu (pirštų atspaudu, veidu). Atidarykite **Nustatymai** > **Apsauga** > **Nustatymų apsauga** ir pasirinkite apsaugos tipą. Toje pačioje vietoje taip pat galite apsaugoti visą programėlę arba tik bolusus. Daugiau informacijos rasite skyriuje [Nustatymų apsauga](#Preferences-settings-protection).
 
-#### Android Wear Smartwatches
+#### Android Wear išmanieji laikrodžiai
 
 Jei AAPS laikrodžio programėle leidžiate bolusą arba keičiate nustatymus, kiekvieną užklausą reikia patvirtinti laikrodyje: ją išsiuntus, laikrodis parodo santrauką su mygtuku **PATVIRTINTI**. Žr. [AAPS valdymas Wear OS išmaniuoju laikrodžiu](../RemoteFeatures/RemoteControlWearOS.md).
 
 (FAQ-disconnect-pump)=
 
-#### Disconnect pump
+#### Atjungti pompą
 
 Jei nusiimate pompą prausdamiesi po dušu, maudydamiesi vonioje, plaukdami, sportuodami ar per kitą veiklą, turite pranešti AAPS, kad insulinas netiekiamas, kad AIO būtų teisingas.
 
@@ -52,7 +52,7 @@ Pompą galima atjungti naudojant [ciklo piktogramą](#AapsScreens-loop-status) A
 
 Saugumo sumetimais rekomendacijos pagrįstos ne vienu NGJ rodmeniu, o vidutiniu pokyčiu. Todėl, jei praleidžiate keletą rodmenų, vėl gavus duomenis gali praeiti šiek tiek laiko, kol AAPS vėl pradės veikti ciklu.
 
-#### Further readings
+#### Papildoma informacija
 
 Yra keli tinklaraščiai su naudingais patarimais, kurie padės suprasti praktinius ciklo naudojimo aspektus. Kai kurių jų jau nebėra internete: toliau pažymėtos nuorodos „archyvinė kopija“ atidaro išsaugotą kopiją Internet Archive svetainėje.
 
@@ -100,13 +100,13 @@ Kai skiltyje **Konfigūracija** > **DKS** pasirinkta **OpenAPS AMA**, mygtukas *
 
 AMA algoritme DIA iš tikrųjų nereiškia „insulino veikimo trukmės“ (IVT). Tai parametras, kuris anksčiau buvo susijęs su IVT. Dabar jis reiškia, „per kiek laiko korekcija turi būti baigta“. Jis neturi nieko bendro su AIO skaičiavimu. OpenAPS SMB šio parametro nebereikia.
 
-## Other settings
+## Kiti nustatymai
 
 ### Nightscout nustatymai
 
 (FAQ-nsclient-blocked)=
 
-#### AAPSClient (arba AAPS) neįkelia duomenų: "Užblokuota dėl…". What can I do?
+#### AAPSClient (arba AAPS) neįkelia duomenų: "Užblokuota dėl…". Ką aš galiu padaryti?
 
 NSClient būsena rodo, kodėl duomenys nesiunčiami:
 
@@ -124,15 +124,15 @@ Patikrinkite [NSClient ryšio nustatymus](#Preferences-nsclient): **Naudoti mobi
 
 **Naudoti SMB visada** ir **Naudoti SMB po angliavandenių** galima naudoti tik su [patikimu glikemijos duomenų šaltiniu](#GettingStarted-TrustedBGSource): jutikliu ir NGJ programėle, kurie gali pranešti **AAPS**, iš kurio jutiklio gaunami rodmenys. Su bet kuriuo kitu glikemijos šaltiniu **AAPS** šias dvi parinktis išjungia ir rodo šį pranešimą. Peržiūrėkite patikimų šaltinių sąrašą ir, jei jūsų jutiklis jame yra, įsitikinkite, kad naudojate vieną iš jam nurodytų NGJ programėlių. Taip pat žr. [Gliukozės duomenų glodinimas](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
-### Pump
+### Pompa
 
-#### Batteries
+#### Baterijos
 
-Naudojant ciklą pompos baterija gali išsikrauti greičiau nei įprastai, nes sistema per Bluetooth bendrauja su pompa daug dažniau nei pompą rankiniu būdu valdantis žmogus. Bateriją geriausia pakeisti, kai liko 25 %, nes tada ryšys tampa nestabilus. Pompos baterijos įspėjimus galite nustatyti savo Nightscout svetainėje kintamuoju PUMP_WARN_BATT_P. Tricks to increase battery life include:
+Naudojant ciklą pompos baterija gali išsikrauti greičiau nei įprastai, nes sistema per Bluetooth bendrauja su pompa daug dažniau nei pompą rankiniu būdu valdantis žmogus. Bateriją geriausia pakeisti, kai liko 25 %, nes tada ryšys tampa nestabilus. Pompos baterijos įspėjimus galite nustatyti savo Nightscout svetainėje kintamuoju PUMP_WARN_BATT_P. Patarimai, kaip padidinti baterijos veikimo laiką:
 
 * sutrumpinkite laiką, kiek pompos ekranas lieka įjungtas (pompos nustatymų meniu)
-* reduce the length of time the backlight stays on (within pump settings menu)
-* select notification settings to a beep rather than vibrate (within pump settings menu)
+* sumažinkite pompos ekrano apšvietimo trukmę (pompos nustatymų meniu)
+* nustatykite garsinį, o ne vibracinį pompos pranešimą (pompos nustatymų meniu)
 * pompos mygtukus spauskite tik keisdami rezervuarą (reload), o visą istoriją, baterijos lygį ir rezervuaro tūrį žiūrėkite AAPS.
 * Kai kuriuose telefonuose AAPS programėlė gali būti dažnai uždaroma, kad būtų taupoma energija arba atlaisvinta RAM. Kai AAPS iš naujo paleidžiama, ji kiekvieną kartą užmezga Bluetooth ryšį su pompa ir iš naujo nuskaito dabartinę valandinę bazę ir bolusų istoriją. Tai eikvoja bateriją. Norėdami tai patikrinti, NSClient skiltyje **Papildomi nustatymai** įjunkite **Įrašyti programos paleidimą**: Nightscout gaus įvykį kaskart, kai AAPS paleidžiama iš naujo, todėl problemą bus lengva sekti. Kad tai nutiktų rečiau, išjunkite AAPS baterijos optimizavimą, kad telefonas jos neuždarinėtų: žr. [baterijos taupymas](#FAQ-battery-savings) toliau.
 * nuvalykite baterijos kontaktus spiritu suvilgyta servetėle, kad neliktų gamyklinio vaško ar tepalo.
@@ -147,11 +147,11 @@ Rezervuarą reikia keisti tiesiai pompoje, tada keitimas įrašomas **AAPS**. Va
 
 AAPS ekrano užsklandą telefonui rasite [telefonų puslapyje](#Phones-phone-wallpaper).
 
-### Daily usage
+### Kasdienis naudojimas
 
 Daugelį toliau aprašytų situacijų galima vieną kartą paruošti kaip [scenarijų](#scenes): ruošinį, kuris vienu paspaudimu pakeičia profilį, laikiną tikslą ir kitus nustatymus. **AAPS** siūlo paruoštus ruošinius, pavyzdžiui, *Sportas*, *Miegas*, *Alkoholis* arba *Maudymasis*.
 
-#### Hygiene
+#### Higiena
 
 (what-to-do-when-taking-a-shower-or-bath)=
 
@@ -159,15 +159,15 @@ Daugelį toliau aprašytų situacijų galima vieną kartą paruošti kaip [scena
 
 Prausdamiesi po dušu ar maudydamiesi vonioje galite nusiimti pompą. Tokiam trumpam laikui jos gali ir nereikėti, bet turite pranešti AAPS, kad pompą atjungėte, kad AIO skaičiavimai būtų teisingi. Žr. [aprašymą aukščiau](#FAQ-disconnect-pump). [Scenarijaus](#scenes) ruošinys *Maudymasis* tai padaro už jus.
 
-#### Work
+#### Darbas
 
 Priklausomai nuo darbo, darbo dienomis galite naudoti kitus gydymo parametrus. Jei naudojate ciklą, verta apsvarstyti [profilio keitimą](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md) įprastai darbo dienai. Pavyzdžiui, galite perjungti profilį į didesnį nei 100 %, jei jūsų darbas mažiau aktyvus (pvz., sėdite prie stalo), arba į mažesnį nei 100 %, jei visą dieną esate aktyvūs ir ant kojų. Taip pat galite apsvarstyti aukštą arba žemą laikiną tikslą arba [profilio laiko perstūmimą](#ProfileSwitch-ProfilePercentage-time-shift-of-the-circadian-percentage-profile), kai dirbate daug anksčiau ar vėliau nei įprastai arba dirbate pamainomis. Taip pat galite susikurti antrą profilį (pvz., 'namai' ir 'darbo diena') ir kasdien perjungti profilį į tą, kurio iš tikrųjų reikia, arba išsaugoti darbo dienos nustatymus kaip [scenarijų](#scenes).
 
-### Leisure activities
+### Laisvalaikio veikla
 
 (FAQ-sports)=
 
-#### Sports
+#### Sportas
 
 Turite pakeisti senus sporto įpročius, kuriuos turėjote prieš naudodami ciklą. Jei, kaip anksčiau, tiesiog suvalgysite vieną ar daugiau angliavandenių porcijų sportui, uždaro ciklo sistema juos atpažins ir atitinkamai koreguos.
 
@@ -185,13 +185,13 @@ Svarbu šiuos nustatymus pakeisti iš anksto ir atkurti po sporto. Pakeitimus at
 
 Profilio keitimo procentas, sporto laikino tikslo reikšmė ir geriausias laikas pakeitimams yra individualūs. Ieškodami sau tinkamos reikšmės, pradėkite nuo saugesnių nustatymų (mažesnis procentas ir aukštesnis LT).
 
-#### Sex
+#### Seksas
 
 Galite nusiimti pompą, kad būtumėte „laisvi“, bet turite apie tai pranešti AAPS, kad AIO skaičiavimai būtų teisingi. Žr. [aprašymą aukščiau](#FAQ-disconnect-pump).
 
-#### Drinking alcohol
+#### Alkoholio vartojimas
 
-Drinking alcohol is risky in closed loop mode as the algorithm cannot predict the alcohol influenced BG correctly. Turite rasti savo būdą, kaip tai valdyti, naudodami šias AAPS funkcijas:
+Alkoholio vartojimas yra rizikingas su uždaru ciklu, nes algoritmas negali tinkamai numatyti alkoholio įtakos glikemijai. Turite rasti savo būdą, kaip tai valdyti, naudodami šias AAPS funkcijas:
 
 * Išjungti uždaro ciklo režimą ir valdyti diabetą rankiniu būdu arba
 * nustatyti aukštus laikinus tikslus ir išjungti NDM, kad ciklas nedidintų AIO dėl nedeklaruoto maisto, arba
@@ -221,19 +221,19 @@ Jei naktį norite kitokių nustatymų (pvz., aukštesnio tikslo), gera pradžia 
 
 #### Kelionės
 
-##### How to deal with time zone changes?
+##### Kaip elgtis keičiantis laiko juostai?
 
-With Dana R and Dana R Korean you don't have to do anything. Kitoms pompoms daugiau informacijos rasite puslapyje [Laiko juostos keitimas ir vasaros laikas](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md).
+Su Dana R ir Dana R Korean jums nereikia daryti nieko. Kitoms pompoms daugiau informacijos rasite puslapyje [Laiko juostos keitimas ir vasaros laikas](../DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md).
 
-### Medical topics
+### Medicininiai aspektai
 
-#### Hospitalization
+#### Hospitalizacija
 
 Jei norite pasidalyti informacija apie AAPS ir DIY ciklą su gydytojais, galite atsispausdinti [AAPS vadovą gydytojams](../UsefulLinks/ClinicianGuideToAaps.md).
 
-#### Medical appointment with your endocrinologist
+#### Vizitas pas endokrinologą
 
-##### Reporting
+##### Ataskaitos
 
 Galite parodyti savo Nightscout ataskaitas (https://YOUR-NS-SITE.com/report) arba naudoti [Nightscout Reporter](https://nightscout-reporter.zreptil.de/).
 
@@ -397,7 +397,7 @@ Pirmiausia pompos ekrane pabandykite mygtuką **Nustatyti RileyLink iš naujo** 
 
 #### Terapijos įrašai, kuriuos įvedu Nightscout svetainėje, nepritaikomi
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Vietoj to įveskite juos susietoje **AAPSClient** programėlėje.
+**AAPS** priima pakeitimus tik iš susietų klientų, o ne iš Nightscout svetainės ar kitų programėlių (žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode)). Vietoj to įveskite juos susietoje **AAPSClient** programėlėje.
 
 ### Perspėjimai ir įspėjimai
 
