@@ -14,12 +14,12 @@ A **AAPS** v4, toqueu el **menú** (☰) a la cantonada **de dalt a l'esquerra**
 
 ![El menú de dalt a l'esquerra amb l'entrada Configurador](../images/v4/Configuration/configuration_menu.png)
 
-Els plugins s'agrupen per **categoria**, per exemple _Suavitzat_, _Calibració_, _Detecció de sensibilitat_, _APS_, _Comunicació_ i _General_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Els plugins s'agrupen per **categoria**, per exemple _Suavitzat_, _Calibració_, _Detecció de sensibilitat_, _APS_, _Comunicació_ i _General_. Cada fila mostra el nom de la categoria i, a sota, els plugins **activats** com a xips petits (p. ex. _APS → OpenAPS SMB_). Quan hi ha més de tres plugins activats, un xip **+N** mostra quants n'hi ha més.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Toqueu un **xip de plugin** per obrir directament aquest plugin: la seva pròpia pantalla, o la seva configuració si no té pantalla.
+- Toqueu la **resta de la fila** per obrir la categoria, on activeu o desactiveu els plugins.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+La pantalla **Configurador** s'obre sense la contrasenya de configuració. Si la vostra configuració està [protegida](#Preferences-settings-protection), la contrasenya es demana quan obriu una categoria, perquè és allà on es canvien els plugins.
 
 ![La pantalla Configurador, amb la llista de categories de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ La mateixa icona també apareix **dins de la configuració**, al costat de cada 
 
 ![La configuració d'un plugin: la icona del mòbil marca les opcions sincronitzades](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Els elements **sense** la icona es configuren **a cada dispositiu**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Els elements **sense** la icona es configuren **a cada dispositiu**. L'exemple més important és la mateixa connexió **NSClientV3 (Comunicació)**: l'**URL de Nightscout** i el **token d'accés** es configuren a cada telèfon per separat, i per això **no** mostren la icona de mòbil.
 
 ---
 
@@ -50,7 +50,7 @@ Els elements **sense** la icona es configuren **a cada dispositiu**. The most im
 
 Cada pantalla de plugin s'obre d'una d'aquestes maneres (les pestanyes i la casella de l'ull d'**AAPS** v3 ja no hi són, vegeu [Què ha canviat a AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Configurador** → toqueu el xip del plugin sota la seva categoria, o obriu la categoria i toqueu **Obrir plugin**,
 - el full **Gestionar** de la navegació inferior, per a les pantalles que feu servir més (Perfil, Configuració d'insulina, Bomba, Automatització, Aliments...),
 - un botó d'[Accés ràpid](../DailyLifeWithAaps/QuickLaunch.md) que afegiu vosaltres mateixos,
 - la **barra de cerca** de la pantalla principal.
