@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Peržiūrėkite [versijų pastabas](#latestrelease), kad sužinotumėte, kas naujo, ir atnaujinkite pagal [atnaujinimo instrukcijas](./Maintenance/UpdateToNewVersion.md).
+2026 m. lapkričio 30 d.: išleista 4.0.1 versija. Peržiūrėkite [versijų pastabas](#latestrelease), kad sužinotumėte, kas naujo, ir atnaujinkite pagal [atnaujinimo instrukcijas](./Maintenance/UpdateToNewVersion.md).
 
 ```
 
@@ -69,7 +69,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 
 ## AAPS dokumentacijos turinys
 
-### Using this documentation
+### Kaip naudotis šia dokumentacija
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Pradžia
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Programėlės kūrimas
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Ataskaitų serverio nustatymas
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) AAPS konfigūravimas
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Kasdienis gyvenimas su AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) AAPS nuotolinės funkcijos
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Wear OS išmanieji laikrodžiai
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) AAPS priežiūra
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Pagalba ir trikčių šalinimas
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Išplėstinės AAPS parinktys
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Kaip prisidėti prie AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Nenaudokite **AAPS**, jei vartojate SGLT-2 inhibitorius (gliflozinus), nes jie m
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Ištekliai
 
 ```{toctree}
 ./UsefulLinks/Glossary.md
