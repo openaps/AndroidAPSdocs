@@ -16,9 +16,17 @@ Queste istruzioni servono per configurare il micro Equil.
 * I cambi di ora legale e di fuso orario vanno gestiti a mano.
 
 ## Requisiti hardware e software
-* **Hardware Equil compatibile**
+* **Compatible Equil hardware**
 
-  Al momento sono supportati Equil 5.3 e 5.4.
+  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+
+  | Serial number starts with | Firmware      |
+  | ------------------------- | ------------- |
+  | A, D, 0, 1 or 3           | 5.3 or higher |
+  | A                         | 2.x           |
+  | 6, 7, 8 or 9              | 1.0 or higher |
+
+  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
 
 * **AAPS** creato e installato seguendo le istruzioni della pagina [Creare AAPS](../SettingUpAaps/BuildingAaps.md)
 
