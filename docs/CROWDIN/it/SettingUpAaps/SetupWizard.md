@@ -261,11 +261,11 @@ Torna all'elenco dei plugin e premi "**AVANTI**" per passare alla schermata succ
 
 Dalla versione 4 di **AAPS**, i dispositivi client con **AAPSClient** possono essere **accoppiati** con questo telefono (il **master**) e controllarlo con comandi firmati, inviati tramite Nightscout. Questo è il nuovo modo consigliato per controllare **AAPS** da remoto — vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md) per la spiegazione completa e la configurazione.
 
-Su questa schermata per ora non devi configurare nulla: puoi accoppiare i client in qualsiasi momento più tardi da **Gestisci → Client autorizzati**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Su questa schermata per ora non devi configurare nulla: puoi accoppiare i client in qualsiasi momento più tardi da **Gestisci → Client autorizzati**. Il controllo client è disattivato finché non attivi lì **Consenti controllo client**. Poi aggiungi un client con un **codice QR** (configura anche Nightscout sul client) o con un **PIN**, e gli assegni un **ruolo**.
 
 - "**Client autorizzati**" — gestisci i dispositivi client accoppiati che possono controllare questo master.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+La schermata spiega anche cosa fa questo telefono con Nightscout: prende le modifiche da altri telefoni solo tramite il controllo client, non dal sito web di Nightscout o da altre app, e carica tutti i suoi dati su Nightscout. Per caricare lo storico su un nuovo telefono, usa la **Sincronizzazione completa** in NSClient. Vedi [Cosa prende il master da Nightscout](#client-master-control-hardened-mode).
 
 ![Controllo client](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Sono disponibili molte sorgenti: scorri l'elenco e seleziona quella che usi:
 
 ![Sorgente Glicemia](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Nell'esempio qui sotto è selezionato **BYODA**. Alcune sorgenti in questa fase non hanno nulla da configurare, quindi di solito puoi passare direttamente alla schermata successiva:
+Quando selezioni una sorgente, la sua scheda si espande e mostra "**Apri plugin**" per aprire la schermata della sorgente. Una sorgente che ha delle impostazioni (per esempio **xDrip+** o **BYODA**) mostra anche "**Impostazioni**". Nell'esempio qui sotto è selezionato **BYODA**. Alcune sorgenti in questa fase non hanno nulla da configurare, quindi di solito puoi passare direttamente alla schermata successiva:
 
 ![Impostazioni della sorgente glicemia](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
