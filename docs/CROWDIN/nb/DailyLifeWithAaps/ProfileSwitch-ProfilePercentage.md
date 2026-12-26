@@ -62,7 +62,7 @@ Når et midlertidig bytte kjører, viser kortet **AKTIV** prosenten og tidsforsk
 
 Knappene nederst gjelder den **valgte** profilen: **➕ Legg til**, **✏️ Rediger**, **⧉ Dupliser** og **Slett**, og den runde **▶ Aktiver**-knappen til høyre. Hvordan du fyller ut de fire tidsplanene i redigeringsvinduet (IK / ISF / BAS / MÅL), se [Opprette og redigere profiler](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Dupliser** bruker ikonet med to firkanter som ofte brukes for *kopier*, men det er ikke noe å lime inn: den lager kopien i ett steg. Bekreft *Dupliser profil «Normal»?*, så legges en ny profil med navnet *Normal kopi* til sist i karusellen og velges, klar for **✏️ Rediger** (der du også kan gi den nytt navn). Dette er ikke det samme som å duplisere et tidligere **profilbytte** fra behandlingshistorikken, som lager en ny profil *der prosenten og tidsforskyvingen er lagt inn*. Se [Ta vare på et profilbytte til senere bruk](#ProfileSwitch-keep-for-later).
+**⧉ Dupliser** bruker ikonet med to firkanter som ofte brukes for *kopier*, men det er ikke noe å lime inn: den lager kopien i ett steg. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). Dette er ikke det samme som å duplisere et tidligere **profilbytte** fra behandlingshistorikken, som lager en ny profil *der prosenten og tidsforskyvingen er lagt inn*. Se [Ta vare på et profilbytte til senere bruk](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Bare ▶ Aktiver-knappen?** Innstillingene dine er beskyttet, så skjermen åpnes skrivebeskyttet. Trykk på **✏️ blyanten** i linjen øverst og skriv inn passordet for innstillinger. Se [Sikkerhet for innstillinger låser nå også administrasjonsskjermene](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Hvis pumpen rapporterer en basal som er langt fra **profilen** din, beholder **A
     
 
 Et profilbytte er ikke begrenset til denne skjermen. Det samme byttet kan også utløses fra en **Wear OS-klokke**, en paret **klient** (se [Hovedenhet ↔ klientstyring](../RemoteFeatures/ClientMasterControl.md)), en **[scene](Scenes.md)** eller en **Automasjon**-regel.
+
+While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
