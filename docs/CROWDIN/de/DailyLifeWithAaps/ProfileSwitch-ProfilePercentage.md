@@ -62,7 +62,7 @@ Läuft ein temporärer Wechsel, zeigt die Karte **AKTIV** seinen Prozentsatz und
 
 Die Knöpfe unten wirken auf das **ausgewählte** Profil: **➕ Hinzufügen**, **✏️ Bearbeiten**, **⧉ Klonen** und **Löschen** sowie rechts der runde Knopf **▶ Aktivieren**. Wie Du im Editor die vier Zeitpläne (IC / ISF / BAS / TARG) ausfüllst, erfährst Du unter [Profile erstellen und bearbeiten](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Klonen** verwendet das Symbol mit zwei Quadraten, das oft für *Kopieren* steht, aber es gibt nichts einzufügen: Die Kopie entsteht in einem Schritt. Bestätige *Profil „Normal“ klonen?*, dann wird am Ende des Karussells ein neues Profil namens *Normal Kopie* hinzugefügt und ausgewählt, bereit für **✏️ Bearbeiten** (dort kannst Du es auch umbenennen). Das ist nicht dasselbe wie das Klonen eines früheren **Profilwechsels** aus der Behandlungshistorie: Dabei entsteht ein neues Profil *mit angewendetem Prozentsatz und angewendeter Zeitverschiebung*. Siehe [Speichere den Profilwechsel, falls Du ihn später nutzen willst](#ProfileSwitch-keep-for-later).
+**⧉ Klonen** verwendet das Symbol mit zwei Quadraten, das oft für *Kopieren* steht, aber es gibt nichts einzufügen: Die Kopie entsteht in einem Schritt. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). Das ist nicht dasselbe wie das Klonen eines früheren **Profilwechsels** aus der Behandlungshistorie: Dabei entsteht ein neues Profil *mit angewendetem Prozentsatz und angewendeter Zeitverschiebung*. Siehe [Speichere den Profilwechsel, falls Du ihn später nutzen willst](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Nur der Knopf ▶ Aktivieren?** Deine Einstellungen sind geschützt, deshalb öffnet sich der Bildschirm schreibgeschützt. Tippe oben in der Leiste auf den **✏️ Stift** und gib Dein Passwort für Einstellungen ein. Siehe [Schutz der Einstellungen sperrt jetzt auch die Verwaltungsbildschirme](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Meldet die Pumpe eine Basalrate, die weit von Deinem **Profil** abweicht, behäl
     
 
 Ein Profilwechsel ist nicht auf diesen Bildschirm beschränkt. Derselbe Wechsel kann auch von einer **Wear OS-Smartwatch**, einem gekoppelten **Client** (siehe [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md)), einer **[Szene](Scenes.md)** oder einer **Automatisierungs**regel ausgelöst werden.
+
+While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
