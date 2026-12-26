@@ -117,8 +117,8 @@ Hodnoty z aplikácií Dexcom G7, ONE+ a Stelo sú [dôveryhodný zdroj údajov g
 
 V porovnaní s ostatnými spôsobmi na tejto stránke má Čítačka notifikácií obmedzenia:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Žiadna šípka trendu z aplikácie**: **AAPS** si trend vypočíta sám z vašich hodnôt za posledných 4 až 15 minút. Hneď po výpadku nemá hodnota šípku trendu.
+- **Žiadne spätné dopĺňanie**: hodnoty, ktoré chýbali, keď bol telefón vypnutý alebo mimo dosahu, sú stratené.
 - Každá hodnota dostane čas, keď sa objavila notifikácia, nie presný čas merania senzora.
 - Čítajú sa iba hodnoty medzi 40 a 405 mg/dl (2,2 a 22,5 mmol/l). „LOW“ a „HIGH“ sa nečítajú.
 - Stelo poskytuje hodnotu každých 15 minút.
