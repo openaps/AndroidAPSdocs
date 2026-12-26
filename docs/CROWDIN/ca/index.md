@@ -157,7 +157,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Rellotges intel·ligents Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
