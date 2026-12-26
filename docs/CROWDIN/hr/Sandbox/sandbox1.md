@@ -16,7 +16,7 @@ Ovdje je opasnost na cesti.
 
 Test za postavljanje
 
-"The number 42 is, in The Hitchhiker's Guide to the Galaxy by Douglas Adams, the "Answer to the Ultimate Question of Life, the Universe, and Everything," calculated by an enormous supercomputer named Deep Thought over a period of 7.5 million years." - [Wikipedija](https://en.wikipedia.org/wiki/42_(number)).
+„Broj 42 je, u knjizi Douglasa Adamsa Vodič kroz galaksiju za autostopere, ‚odgovor na konačno pitanje o životu, svemiru i svemu ostalom‘, koji je golemo superračunalo po imenu Deep Thought izračunavalo 7,5 milijuna godina.“ - [Wikipedija](https://en.wikipedia.org/wiki/42_(number)).
 
 Ovo je interna testna datoteka (sandbox) za tim dokumentacije, za testiranje
 
@@ -54,7 +54,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 
 Oznaka usred [ničega](#sandbox1-in-the-middle-of-nowhere) A ovo je oznaka za [](#sandbox1-this-is-another-test) i trebala bi prikazati svoj naziv
 
-Links with anchor:
+Poveznice sa sidrom:
 - [koliko će to trajati?](#preparing-how-long-will-it-take)
 - [Postavke NSClienta u izborniku „Postavke“](#Preferences-nsclient).
 - [linije predviđanja u PREGLEDU AAPS-a](#aaps-screens-prediction-lines) do naslova razine 4
