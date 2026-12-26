@@ -14,12 +14,12 @@ V **AAPS** v4 klepněte na **nabídku** (☰) v **levém horním** rohu hlavní 
 
 ![Nabídka vlevo nahoře s položkou Konfigurace](../images/v4/Configuration/configuration_menu.png)
 
-Pluginy jsou seskupené podle **kategorií** – například _Vyhlazování_, _Kalibrace_, _Detekce citlivosti_, _APS_, _Komunikace_ a _Obecné_. Každý řádek ukazuje název kategorie a pod ním **povolené** pluginy jako malé štítky (např. _APS → OpenAPS SMB_). Když jsou povoleny víc než tři pluginy, štítek **+N** ukazuje, kolik jich je navíc.
+Pluginy jsou seskupené podle **kategorií** – například _Vyhlazování_, _Kalibrace_, _Detekce citlivosti_, _APS_, _Komunikace_ a _Obecné_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- Klepnutím na **štítek pluginu** otevřete přímo tento plugin: jeho vlastní obrazovku, nebo jeho nastavení, pokud obrazovku nemá.
-- Klepnutím na **zbytek řádku** otevřete kategorii, kde pluginy zapínáte nebo vypínáte.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-Obrazovka **Konfigurace** se otevře bez vašeho hesla pro nastavení. Pokud jsou vaše nastavení [chráněná](#Preferences-settings-protection), heslo se vyžádá při otevření kategorie, protože právě tam se pluginy přepínají.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![Obrazovka Konfigurace se seznamem kategorií pluginů](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Položky **bez** ikony se nastavují **zvlášť v každém zařízení**. Nejd�
 
 Obrazovku každého pluginu otevřete jedním z těchto způsobů (karty a zaškrtávací políčko s okem z **AAPS** v3 už nejsou, viz [Co se změnilo v AAPS v4](#v4-changes)):
 
-- **Konfigurace** → klepněte na štítek pluginu pod jeho kategorií, nebo otevřete kategorii a klepněte na **Otevřít plugin**,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - panel **Spravovat** ve spodní navigaci, pro obrazovky, které používáte nejčastěji (Profil, Nastavení inzulínu, Pumpa, Automatizace, Potraviny...),
 - tlačítko [Rychlého spuštění](../DailyLifeWithAaps/QuickLaunch.md), které si sami přidáte,
 - **vyhledávací pole** na hlavní obrazovce.
@@ -343,7 +343,7 @@ Vyberte typ detekce citlivosti. Podrobnosti o jednotlivých variantách si [pře
 Svou citlivost můžete sledovat na hlavní obrazovce v [doplňkovém grafu](#AapsScreens-section-g-additional-graphs): vyberte SENZ% a sledujte bílou křivku. Pozor: aby Detekce citlivosti/[Autosens](#Open-APS-features-autosens) mohla automaticky upravovat množství podaného inzulínu, musíte být v [Cíli 8](#objectives-objective8). Před dosažením tohoto cíle se procento Autosens / čára ve vašem grafu zobrazuje pouze pro informaci.
 
 ### Nastavení absorpce sacharidů
-Pokud používáte Oref1 se **SMB**, musíte změnit **min_5m_carbimpact** na 8. Hodnota se používá jen při výpadcích hodnot z **CGM** nebo když fyzická aktivita „spotřebuje“ celý vzestup glykémie, podle kterého by jinak **AAPS** odečítal COB. V době, kdy nelze [vstřebávání sacharidů](../DailyLifeWithAaps/CobCalculation.md) dynamicky určit podle reakce vaší glykémie, použije pro vaše sacharidy výchozí rychlost vstřebávání. V podstatě jde o bezpečnostní pojistku.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Hodnota se používá jen při výpadcích hodnot z **CGM** nebo když fyzická aktivita „spotřebuje“ celý vzestup glykémie, podle kterého by jinak **AAPS** odečítal COB. V době, kdy nelze [vstřebávání sacharidů](../DailyLifeWithAaps/CobCalculation.md) dynamicky určit podle reakce vaší glykémie, použije pro vaše sacharidy výchozí rychlost vstřebávání. V podstatě jde o bezpečnostní pojistku.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Vyberte požadovaný algoritmus APS pro úpravy léčby. Aktuální podrobnosti 
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Experimentální algoritmus pro pokročilé uživatele. Zobrazí se v seznamu až po splnění cílů.
 
-Pokud přecházíte z algoritmu AMA na SMB, musíte _min_5m_carbimpact_ ručně změnit na **8** (výchozí hodnota pro SMB) v [Nastavení → Nastavení absorpce sacharidů](#Preferences-min_5m_carbimpact).
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## Smyčka
 
