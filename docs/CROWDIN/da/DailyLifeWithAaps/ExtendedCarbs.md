@@ -81,7 +81,7 @@ Indtast mængden af **Insulin** og **Varighed**, tryk derefter på knappen til b
 
 På Insight-pumpen er forlænget bolus *ikke tilgængelig*, hvis [TBR-emulering](#Accu-Chek-Insight-Pump-settings-in-aaps) bruges.
 
-Mens den forlængede bolus kører, kører loopet i tilstanden **Åbent loop** (loop-ikonet på hovedskærmen ændrer sig), og lukket loop bliver automatisk slået til igen, når den forlængede bolus slutter:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Ikon for åbent loop på hovedskærmen, mens en forlænget bolus kører](../images/extended_bolus_main_screen.png)
 
