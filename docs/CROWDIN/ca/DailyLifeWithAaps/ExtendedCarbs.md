@@ -81,7 +81,7 @@ Introduïu la quantitat d'**Insulina** i la **Durada**, després toqueu el botó
 
 A la bomba Insight, el bolus estès *no està disponible* si es fa servir l'[emulació de TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Mentre el bolus estès està en marxa, el llaç funciona en mode **Llaç obert** (la icona del llaç a la pantalla principal canvia), i el llaç tancat es torna a activar automàticament quan acaba el bolus estès:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Icona de llaç obert a la pantalla principal mentre hi ha un bolus estès en marxa](../images/extended_bolus_main_screen.png)
 
