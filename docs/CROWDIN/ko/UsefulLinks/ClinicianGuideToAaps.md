@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# 임상의를 위한 AAPS 소개와 안내
 
 ```{note}
 이 페이지는 임상의를 위한 개략적인 소개입니다. 마지막으로 검토한 시점은 2026년 6월입니다. AAPS는 계속 개발되고 있으므로, 가장 정확한 최신 내용은 항상 [AAPS 기본 문서](../index.md)를 참조하십시오.
@@ -22,7 +22,7 @@ AAPS를 사용하기 시작하려면 다음 단계를 거쳐야 합니다:
 
 폐쇄 루프 시스템이 없으면 당뇨병 환자는 펌프와 CGM에서 데이터를 모으고, 무엇을 할지 결정하고, 직접 조치를 취합니다.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+자동 인슐린 주입에서도 시스템은 같은 일을 합니다: 펌프, CGM, 사용자가 입력한 내용에서 데이터를 모으고, 이 정보로 계산하여 (기본 기저 주입량보다) 인슐린이 얼마나 더 또는 덜 필요한지 결정하며, 임시 기저를 사용해 필요한 조정을 하여 혈당을 목표 범위 안에 유지하거나 결국 목표 범위로 되돌립니다.
 
 AAPS를 실행하는 기기가 고장 나거나 펌프의 통신 범위를 벗어나면, 마지막 임시 기저가 끝난 후 펌프는 미리 프로그래밍된 기저 주입량으로 작동하는 일반 펌프로 돌아갑니다.
 
@@ -37,7 +37,7 @@ Android 기기는 다음을 할 수 있어야 합니다:
 
 기기가 이 데이터를 모으면 알고리즘이 실행되고, 설정(ISF, 탄수화물 비율, DIA, 목표 등)에 따라 결정을 내립니다. 필요하면 펌프에 명령을 보내 인슐린 주입 속도를 바꿉니다.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+또한 펌프와 사용자가 (AAPS 또는 페어링된 팔로워 휴대폰에서) 입력한 내용에서 볼러스, 탄수화물 섭취, 임시 목표 조정에 대한 정보를 모아 인슐린 주입량 계산에 사용합니다.
 
 ## 무엇을 할지 어떻게 알까요?
 
@@ -97,7 +97,7 @@ AAPS나 DIY 폐쇄 루프 경험이 없는 임상의라면, 환자가 설정을 
 
 **이 가이드는 [The clinician's guide to OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Resources/clinician-guide-to-OpenAPS.html)(OpenAPS 임상의 가이드)를 바탕으로 만들었습니다.** OpenAPS는 작은 휴대용 컴퓨터(보통 "rig"라고 함)에서 실행되도록 개발된 시스템입니다. AAPS는 OpenAPS에서 구현된 많은 기법을 사용하고 논리와 알고리즘의 상당 부분을 공유합니다. 그래서 이 가이드는 원래 가이드와 매우 비슷합니다. OpenAPS에 관한 정보의 상당 부분은 AAPS에도 쉽게 적용할 수 있습니다. 주된 차이점은 각 소프트웨어가 실행되는 하드웨어 플랫폼입니다.
 
-## Summary
+## 요약
 
 이 문서는 AAPS 작동 방식의 개략적인 개요입니다. 자세한 내용은 환자에게 물어보시거나, 커뮤니티에 문의하시거나, 온라인에 있는 AAPS 전체 문서를 읽어 보십시오.
 
