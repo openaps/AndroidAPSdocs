@@ -180,7 +180,7 @@ Questa impostazione è disponibile quando è attiva una tra "Usa sensibilità di
 
 ### Abilita SMB
 
-Attivala per usare la funzione SMB. Se è disattivata, non verrà erogato nessun **SMB**.
+Attivala per usare la funzione SMB. Se è disattivata, non verrà erogato nessun **SMB**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Quando è attiva, compaiono nuove impostazioni.
 
