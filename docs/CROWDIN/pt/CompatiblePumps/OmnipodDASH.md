@@ -189,7 +189,7 @@ Os botões na parte de baixo do ecrã da bomba mudam conforme o estado do Pod. S
 - **Silenciar Alertas:** Para os beeps de alerta do Pod (por exemplo, expiração do Pod ou reservatório baixo). Só aparece enquanto o Pod tem um alerta ativo. Veja [Silenciar os alertas do Pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Retomar Administração:** Retoma a administração de insulina num Pod suspenso. Só aparece quando a administração está suspensa. Veja [Retomar a administração de insulina](#omnipod-dash-resuming-insulin-delivery).
-  - *Não há botão **Suspender**. Para parar a administração de insulina durante algum tempo, use **Desligar bomba** no [ícone do loop](#AapsScreens-loop-status) do ecrã principal: veja [Desligar a bomba](#pumps-cannulas-disconnecting).*
+  - *Não há botão **Suspender**. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
 
 - **Definir hora:** Atualiza o Pod para o fuso horário do telefone, ao enviar outra vez o seu **Perfil** basal. Só aparece quando o fuso horário do Pod é diferente do fuso horário do telefone.
 
@@ -533,7 +533,7 @@ Para problemas conhecidos com ligações Bluetooth, perdas de ligação a bombas
 
 ### Administração suspensa
 
-  - O ecrã da bomba DASH não tem botão **Suspender**. Para parar a administração de insulina durante algum tempo, prima o [ícone do loop](#AapsScreens-loop-status) no ecrã principal e selecione **Desligar bomba** com a duração de que precisa. O **AAPS** define uma **basal temporária** de zero no Pod e mantém a sua **IA** correta. Veja [Desligar a bomba](#pumps-cannulas-disconnecting).
+  - O ecrã da bomba DASH não tem botão **Suspender**. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. O **AAPS** define uma **basal temporária** de zero no Pod e mantém a sua **IA** correta. Veja [Desligar a bomba](#pumps-cannulas-disconnecting).
   - Durante as **Trocas de Perfil**, a DASH tem de suspender a administração antes de definir o novo **Perfil** basal. Se a comunicação falhar entre os dois comandos, a administração pode ficar suspensa. Quando isto acontece:
      - Não há administração de insulina, incluindo basal, SMB, bólus manuais, etc.
      - Pode haver uma notificação a dizer que um dos comandos não foi confirmado: isto depende do momento em que a falha aconteceu.
