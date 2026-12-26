@@ -121,19 +121,19 @@
 
 ### Το DynamicISF προσαρμόζει την ευαισθησία
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+Με το DynamicISF, το **ISF** υπολογίζεται πάντα δυναμικά από το **TDD** και το τρέχον BG, είτε αυτή η ρύθμιση είναι ενεργή είτε όχι.
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+Αυτή η ρύθμιση (*«Προσαρμογή των υπολογισμών ευαισθησίας όταν χρησιμοποιείται το DynamicISF»*) αντικαθιστά το Autosens μόνο για τον βασικό ρυθμό και τον στόχο. Χρησιμοποιεί την αναλογία του **TDD** των τελευταίων 24 ωρών προς το μέσο **TDD** των 7 ημερών για να αυξήσει ή να μειώσει τον βασικό ρυθμό, με τον ίδιο τρόπο που το κάνει το Autosens. Αν είναι ενεργές οι επιλογές προσαρμογής του στόχου με την ευαισθησία, αυτή η αναλογία προσαρμόζει και τον στόχο.
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+Η αναλογία δεν εφαρμόζεται στο **ISF**, επειδή ο τύπος του DynamicISF χρησιμοποιεί ήδη το **TDD**. Αν εφαρμοζόταν ξανά, η ίδια αλλαγή στην ευαισθησία θα μετρούσε δύο φορές.
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+Όταν αυτή η ρύθμιση είναι ανενεργή, ούτε ο βασικός ρυθμός ούτε ο στόχος προσαρμόζονται ανάλογα με την ευαισθησία. Το Autosens μένει απενεργοποιημένο όσο είναι ενεργό το DynamicISF.
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+Αν δεν χορηγήθηκε ινσουλίνη τις τελευταίες 24 ώρες (για παράδειγμα, η αντλία ήταν κλειστή ή σε μηδενικό προσωρινό βασικό ρυθμό για μια ολόκληρη ημέρα), το **TDD** των 24 ωρών είναι 0. Σε αυτή την περίπτωση δεν γίνεται καμία προσαρμογή και το κύκλωμα συνεχίζει να λειτουργεί.
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+Μια ημέρα με περισσότερους υδατάνθρακες από το συνηθισμένο ανεβάζει το **TDD** των 24 ωρών. Η αναλογία το διαβάζει τότε ως αντίσταση και ανεβάζει τον βασικό ρυθμό, ακόμα κι αν η ευαισθησία σας δεν έχει αλλάξει πραγματικά.
 ```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
