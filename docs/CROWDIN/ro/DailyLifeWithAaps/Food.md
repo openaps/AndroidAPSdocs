@@ -1,7 +1,7 @@
 (food)= (food-your-food-database)=
 # Baza de date cu alimente
 
-Baza de date **Mâncare** este lista dumneavoastră personală de alimente salvate. Each entry stores a food's **carbs** (and, optionally, its fat, protein, energy and a category), so you can keep the things you eat often in one place and start a bolus from a saved food with its carbs already filled in.
+Baza de date **Mâncare** este lista dumneavoastră personală de alimente salvate. Fiecare intrare păstrează **carbohidrații** unui aliment (și, opțional, grăsimile, proteinele, energia și o categorie). Astfel puteți păstra într-un singur loc alimentele pe care le consumați des și puteți porni un bolus dintr-un aliment salvat, cu carbohidrații deja completați.
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,57 +12,57 @@ Baza de date **Mâncare** este lista dumneavoastră personală de alimente salva
 
 ## Deschiderea bazei de date cu alimente
 
-Open the **Manage** screen (bottom navigation) and choose **Food** (*“Manage food database entries”*). In **AAPS** v4 Food is **no longer a plugin** — there is nothing to enable; it is a standalone screen reached from the [Manage sheet](#v4changes-manage).
+Deschideți ecranul **Gestionați** (navigarea de jos) și alegeți **Mâncare** (*„Gestionați baza de date cu alimente”*). În **AAPS** v4, Mâncare **nu mai este un plugin** — nu trebuie activat nimic; este un ecran separat, la care ajungeți din [meniul Gestionați](#v4changes-manage).
 
 ---
 
 ## Lista de alimente
 
-Your foods are shown as a scrollable list. Fiecare rând arată **numele** alimentului, **porția / unitatea / categoria** și **carbohidrații**:
+Alimentele dumneavoastră sunt afișate într-o listă derulantă. Fiecare rând arată **numele** alimentului, **porția / unitatea / categoria** și **carbohidrații**:
 
 ![Lista bazei de date cu alimente, cu căutare și butonul de adăugare](../images/v4/Food/food_list.png)
 
-- **🔍 Search** (top) — filter the list by **name** (case-insensitive).
-- **Category filter** — chips let you narrow the list to a **category**; once a category is picked, **subcategory** chips appear for it. (Tap a selected chip again to clear it.)
-- **➕** (bottom-right) — add a new food (see below).
-- Tap a row to **edit** that food.
+- **🔍 Căutați** (sus) — filtrați lista după **nume** (fără diferență între litere mari și mici).
+- **Filtru de categorie** — cu ajutorul etichetelor puteți restrânge lista la o **categorie**; după alegerea unei categorii apar etichete pentru **subcategoriile** ei. (Apăsați din nou pe o etichetă selectată pentru a o anula.)
+- **➕** (jos, în dreapta) — adăugați un aliment nou (vezi mai jos).
+- Apăsați pe un rând pentru a **edita** alimentul respectiv.
 
-If the list (or the current filter) has no entries, the screen shows **No data**.
+Dacă lista (sau filtrul curent) nu are intrări, ecranul afișează **Lipsă date**.
 
 ---
 
 ## Adăugarea și editarea unui aliment
 
-Tap **➕** to add, or tap an existing row to edit. An editor opens as a bottom sheet (**Add Food** / **Edit Food**):
+Apăsați pe **➕** pentru a adăuga sau apăsați pe un rând existent pentru a edita. Se deschide un editor ca foaie în partea de jos (**Adăugați mâncare** / **Editați mâncarea**):
 
 ![Editorul de alimente — nume, categorie, porție, carbohidrați și macronutrienți](../images/v4/Food/food_editor.png)
 
 Câmpurile sunt:
 
 - **Nume** — obligatoriu (nu puteți salva fără el).
-- **Category** and **Subcategory** — optional, used to group/filter foods.
-- **Portion** and **Unit** — the typical serving size; **Unit** defaults to **g**.
+- **Categorie** și **Subcategorie** — opționale, folosite pentru gruparea și filtrarea alimentelor.
+- **Porție** și **Unitate** — mărimea obișnuită a unei porții; **Unitate** este implicit **g**.
 - **Carbohidrați (g)** — cantitatea de carbohidrați a alimentului.
-- **Fat (g)**, **Protein (g)**, **Energy (kJ)** — optional nutrition values.
+- **Grăsimi (g)**, **Proteine (g)**, **Energie (kJ)** — valori nutriționale opționale.
 
-Tap **Save** to store it, or **Cancel** to discard. Când editați un aliment existent, editorul are și un buton **Ștergeți**.
+Apăsați pe **Salvați** pentru a-l păstra sau pe **Renunțați** pentru a renunța. Când editați un aliment existent, editorul are și un buton **Ștergeți**.
 
 {bdg-info}`AAPS 4.0.2+` **AAPS** vă cere confirmarea înainte de a șterge un aliment. Ștergerea nu poate fi anulată. (**AAPS** 4.0.1 și versiunile mai vechi șterg alimentul imediat și afișează acțiunea **Anulați**.)
 
 ---
 
-## Using a food for a bolus
+## Folosirea unui aliment pentru bolus
 
-Fiecare rând de aliment are un buton **calculator**. Tapping it opens the **bolus wizard** with that food's **carbs** already filled in and the food's **name** added as the treatment note — so you confirm and deliver without re-typing the carbs.
+Fiecare rând de aliment are un buton **calculator**. Apăsarea lui deschide **asistentul de bolusare** cu **carbohidrații** alimentului deja completați și cu **numele** alimentului adăugat ca notă a tratamentului — astfel confirmați și administrați fără a reintroduce carbohidrații.
 
 ```{admonition} The carbs value is used as-is
 :class: note
-The food's stored **carbs** number is passed straight to the wizard — **AAPS** does not multiply it by the portion or by how much you ate. If you have a different amount, adjust the carbs in the wizard before confirming. (There is no food picker *inside* the bolus wizard or the carbs dialog; you start from the food row here.)
+Numărul de **carbohidrați** salvat pentru aliment este transmis direct asistentului — **AAPS** nu îl înmulțește cu porția sau cu cantitatea pe care ați mâncat-o. Dacă mâncați o cantitate diferită, ajustați carbohidrații în asistent înainte de confirmare. (Nu există un selector de alimente *în interiorul* asistentului de bolusare sau al dialogului de carbohidrați; porniți de la rândul alimentului de aici.)
 ```
 
 ---
 
-## Where foods come from (Nightscout sync)
+## De unde provin alimentele (sincronizarea cu Nightscout)
 
 {bdg-info}`AAPS 4.0.2+`
 
@@ -86,9 +86,9 @@ Lista de alimente vine din Nightscout doar cu o **Sincronizare completă**. Alim
 
 ---
 
-## Not on the watch
+## Nu pe ceas
 
-The food database is a **phone** feature — there is no food browser, tile or menu on a **Wear OS watch**.
+Baza de date cu alimente este o funcție a **telefonului** — nu există un navigator de alimente, un tile sau un meniu pe un **ceas Wear OS**.
 
 ---
 
