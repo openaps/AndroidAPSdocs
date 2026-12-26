@@ -65,13 +65,14 @@ Dans la capture d'écran ci-dessus, l'absorption des glucides a été calculée 
 - Attention à ne pas faire de surdosage ni d'empilement d'insuline !
 
 
+(cob-calculation-why-not-detected)=
 ### Pourquoi l'algorithme ne détecte-t-il pas correctement les GA ?
 
 Les raisons possibles :
 - L'utilisateur a peut-être surestimé les glucides lors de la saisie.
 - Activité / exercice après votre repas précédent.
 - Le G/I doit être ajusté.
-- La valeur de min_5m_carbimpact est incorrecte (valeur recommandée : 8 avec SMB, 3 avec AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Correction manuelle des glucides
