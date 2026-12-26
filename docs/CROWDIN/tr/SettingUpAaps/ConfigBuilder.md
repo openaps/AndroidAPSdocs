@@ -14,12 +14,12 @@
 
 ![Konfigürasyon girişi olan sol üst menü](../images/v4/Configuration/configuration_menu.png)
 
-Eklentiler **kategorilere** göre gruplanmıştır — örneğin _Yumuşatma_, _Kalibrasyon_, _Duyarlılık algılaması_, _APS (YPS)_, _İletişim_ ve _Genel_. Her satır kategori adını ve altında **etkin** eklentileri küçük çipler olarak gösterir (ör. _APS → OpenAPS SMB_). Üçten fazla eklenti etkin olduğunda bir **+N** çipi kaç tane daha olduğunu gösterir.
+Eklentiler **kategorilere** göre gruplanmıştır — örneğin _Yumuşatma_, _Kalibrasyon_, _Duyarlılık algılaması_, _APS (YPS)_, _İletişim_ ve _Genel_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- O eklentiyi doğrudan açmak için bir **eklenti çipine** dokunun: kendi ekranı açılır, ekranı yoksa ayarları açılır.
-- Eklentileri açıp kapattığınız kategoriyi açmak için **satırın geri kalanına** dokunun.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-**Konfigürasyon** ekranı ayarlar parolanız olmadan açılır. Ayarlarınız [korumalıysa](#Preferences-settings-protection), parola bir kategoriyi açtığınızda sorulur, çünkü eklentiler orada açılıp kapatılır.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![Eklenti kategorilerini listeleyen Konfigürasyon ekranı](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Simgesi **olmayan** öğeler **her cihazda ayrı** yapılandırılır. En öneml
 
 Her eklenti ekranı şu yollardan biriyle açılır (**AAPS** v3'teki sekmeler ve göz onay kutusu artık yok, bkz. [AAPS v4'te neler değişti](#v4-changes)):
 
-- **Konfigürasyon** → kategorisinin altındaki eklenti çipine dokunun veya kategoriyi açıp **Eklentiyi aç**'a dokunun,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - en sık kullandığınız ekranlar (Profil, İnsülin ayarları, Pompa, Otomasyon, Yiyecek...) için alt gezinme çubuğundaki **Yönet** paneli,
 - kendiniz eklediğiniz bir [Hızlı Başlatma](../DailyLifeWithAaps/QuickLaunch.md) düğmesi,
 - ana ekrandaki **arama çubuğu**.
@@ -343,7 +343,7 @@ Duyarlılık algılama türünü seçin. Farklı yöntemlerle ilgili daha fazla 
 Duyarlılığınızı ana ekranda bir [ek grafikte](#AapsScreens-section-g-additional-graphs) DYRLLK% seçerek ve beyaz çizgiyi izleyerek görebilirsiniz. Duyarlılık algılaması/[Otoduyarlılık](#Open-APS-features-autosens) özelliğinin verilen insülin miktarını otomatik olarak ayarlayabilmesi için [8. Görev](#objectives-objective8) aşamasında olmanız gerektiğini unutmayın. Bu göreve ulaşmadan önce, Otoduyarlılık yüzdesi / grafiğinizdeki çizgi yalnızca bilgi amaçlı gösterilir.
 
 ### Emilim ayarları
-Oref1'i **SMB** ile kullanıyorsanız **min_5m_carbimpact** değerini 8 olarak değiştirmelisiniz. Bu değer yalnızca **CGM** ölçümlerinde boşluk olduğunda veya fiziksel aktivite, aksi halde **AAPS**'in AKRB'yi azaltmasına neden olacak kan şekeri yükselişini tamamen "tükettiğinde" kullanılır. [Karbonhidrat emilimi](../DailyLifeWithAaps/CobCalculation.md) kanınızın tepkilerine göre dinamik olarak hesaplanamadığında, karbonhidratlarınıza varsayılan bir azalma hızı uygular. Temelde bir güvenlik önlemidir.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Bu değer yalnızca **CGM** ölçümlerinde boşluk olduğunda veya fiziksel aktivite, aksi halde **AAPS**'in AKRB'yi azaltmasına neden olacak kan şekeri yükselişini tamamen "tükettiğinde" kullanılır. [Karbonhidrat emilimi](../DailyLifeWithAaps/CobCalculation.md) kanınızın tepkilerine göre dinamik olarak hesaplanamadığında, karbonhidratlarınıza varsayılan bir azalma hızı uygular. Temelde bir güvenlik önlemidir.
 
 (Config-Builder-aps)=
 ## APS (YPS)
@@ -361,7 +361,7 @@ Terapi ayarlamaları için istenen APS algoritmasını seçin. Seçilen algoritm
 - [OtoİDF](#Open-APS-features-auto-isf)
   - İleri düzey kullanıcılar için deneysel algoritma. Yalnızca görevler tamamlandıktan sonra listede görünür.
 
-AMA'dan SMB algoritmasına geçiyorsanız, _min_5m_carbimpact_ değeri [Ayarlar → Emilim ayarları](#Preferences-min_5m_carbimpact) bölümünde elle **8** olarak (SMB için varsayılan değer) değiştirilmelidir.
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## Döngü
 
