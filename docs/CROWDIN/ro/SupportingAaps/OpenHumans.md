@@ -2,7 +2,7 @@
 
 ## Donați datele dumneavoastră pentru știință
 
-Poți ajuta comunitatea prin donarea datelor tale către proiecte de cercetare! Acest lucru îi ajută pe oamenii de știință să dea mai departe ajutorul primit, să dezvolte idei științifice noi și să facă mai cunoscute sistemele open source cu buclă închisă. AAPS is ready to synchronize your data with [Open Humans](https://www.openhumans.org), a platform allowing you to upload, connect, and store your personal data – such as genetics, activity and health data.
+Poți ajuta comunitatea prin donarea datelor tale către proiecte de cercetare! Acest lucru îi ajută pe oamenii de știință să dea mai departe ajutorul primit, să dezvolte idei științifice noi și să facă mai cunoscute sistemele open source cu buclă închisă. AAPS este pregătit să sincronizeze datele dumneavoastră cu [Open Humans](https://www.openhumans.org), o platformă care vă permite să încărcați, să conectați și să stocați datele dumneavoastră personale, cum ar fi date genetice, de activitate și de sănătate.
 
 Deții controlul deplin asupra a ceea ce se întâmplă cu datele tale și asupra proiectelor pe care dorești să le susții oferindu-le acces la datele tale. Datele tale sunt evaluate și folosite în moduri și în grade diferite in funcție de proiectul la care te-ai alăturat.
 
@@ -24,12 +24,12 @@ Informațiile secrete sau private, cum ar fi URL-ul Nightscout sau API secret, n
 
 ## Instalare
 
-1. Create your account on [Open Humans](https://www.openhumans.org) if not already done. Poți utiliza, dacă dorești, conturile tale de Google sau Facebook.
+1. Creați-vă contul pe [Open Humans](https://www.openhumans.org), dacă nu ați făcut-o deja. Poți utiliza, dacă dorești, conturile tale de Google sau Facebook.
 2. Activați modulul **Open Humans** în [**Configurație** > **Comunicare**](../SettingUpAaps/ConfigBuilder.md).
 
 ![Open Humans activat în Configurație > Comunicare](../images/OHUploader1.png)
 
-3. Apăsați **Setări** pe cardul **Open Humans**. You can restrict uploads to times when the phone uses Wi-Fi (**WiFi only**) and/or is charging (**Charging only**).
+3. Apăsați **Setări** pe cardul **Open Humans**. Puteți limita încărcările la momentele în care telefonul folosește Wi-Fi (**Doar WiFi**) și/sau se încarcă (**Doar la încărcare**).
 
 ![Setările Open Humans cu Doar WiFi și Doar la încărcare](../images/OHUploader_settings.png)
 
@@ -37,25 +37,25 @@ Informațiile secrete sau private, cum ar fi URL-ul Nightscout sau API secret, n
 
 ![Ecranul modulului Open Humans cu butonul Configurare](../images/OHUploader_setup.png)
 
-5. Pe ecranul **Bine ați venit la Open Humans**, apăsați **Următor**. Read the **Consent** screen carefully: it shows the terms of use and which data is uploaded and not uploaded.
+5. Pe ecranul **Bine ați venit la Open Humans**, apăsați **Următor**. Citiți cu atenție ecranul **Consimțământ**: acesta arată condițiile de utilizare și care date sunt încărcate și care nu.
 6. Activați **Înțeleg și sunt de acord.** (1) și apăsați **Conectare la Open Humans** (2).
 
-![Open Humans Welcome and Consent screens in AAPS](../images/OHUploader2.png)
+![Ecranele Bine ați venit și Consimțământ Open Humans din AAPS](../images/OHUploader2.png)
 
 7. Site-ul Open Humans va fi deschis. Autentificați-vă cu datele dumneavoastră de autentificare.
-8. Decide whether you want to hide your AAPS Uploader membership in your public Open Humans profile (1).
-9. Click **Authorize project** (2).
+8. Decideți dacă doriți să ascundeți apartenența dumneavoastră la AAPS Uploader din profilul public Open Humans (1).
+9. Apăsați **Authorize project** (2).
 
 ![Autentificarea și autorizarea proiectului pe site-ul Open Humans](../images/OHUploader_web.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots above show an earlier version of the Open Humans website and still use the old project name **AndroidAPS Uploader**. Pașii sunt aceiași.
+Capturile de ecran de mai sus arată o versiune anterioară a site-ului Open Humans și folosesc încă vechiul nume de proiect **AndroidAPS Uploader**. Pașii sunt aceiași.
 ```
 
 10. Înapoi în **AAPS**, ecranul **Retușuri finale** vă întreabă dacă doriți să continuați. Apăsați **Continuați**.
-11. Wait until **We're done!** appears, then tap **Close**. From now on, your phone uploads data in the background from time to time.
-12. The **Open Humans** plugin screen now shows your **Project Member ID**. Tap **Upload now** if you want to start an upload right away.
+11. Așteptați până apare **Gata!**, apoi apăsați **Închideți**. De acum înainte, telefonul dumneavoastră încarcă date în fundal din când în când.
+12. Ecranul modulului **Open Humans** afișează acum **Project Member ID**. Apăsați **Încărcați acum** dacă doriți să porniți imediat o încărcare.
 13. Apăsați **Deconectați-vă** dacă doriți să opriți încărcarea datelor în Open Humans.
 14. O notificare Android vă va informa despre încărcarea în curs.
 
@@ -63,7 +63,7 @@ The screenshots above show an earlier version of the Open Humans website and sti
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. În **AAPS** 4, ecranele de confirmare sunt **Retușuri finale** și **Gata!**, nu există dimensiunea cozii, iar butoanele sunt **Încărcați acum** și **Deconectați-vă**.
+Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4, ecranele de confirmare sunt **Retușuri finale** și **Gata!**, nu există dimensiunea cozii, iar butoanele sunt **Încărcați acum** și **Deconectați-vă**.
 ```
 
 15. Vă puteți gestiona datele prin conectarea la [pagina Open Humans](https://www.openhumans.org).
@@ -76,15 +76,15 @@ The screenshot above is from an earlier **AAPS** version. În **AAPS** 4, ecrane
 
 Proiectul "OPEN" reunește un consorțiu internațional și intersectorial de pacienți inovatori, medici, oameni de știință, informaticieni și organizații care pledeaza pentru pacienti, cu scopul de a investiga diverse aspecte in legatura cu sistemele de pancreas-artificial-realizat-individual (DIY APS) utilizate de un număr din ce în ce mai mare de persoane cu diabet. Pentru mai multe detalii, consultați [site-ul lor](https://www.open-diabetes.eu/).
 
-În septembrie 2020, proiectul „OPEN” a lansat un [sondaj](https://survey.open-diabetes.eu/), care include opțiunea de a dona datele pe care le-ați încărcat în Open Humans. A [tutorial](https://open-diabetes.eu/en/open-survey/survey-tutorials/) how to donate your data to the 'OPEN' project is available on their site and within the survey itself.
+În septembrie 2020, proiectul „OPEN” a lansat un [sondaj](https://survey.open-diabetes.eu/), care include opțiunea de a dona datele pe care le-ați încărcat în Open Humans. Un [tutorial](https://open-diabetes.eu/en/open-survey/survey-tutorials/) despre cum să donați datele dumneavoastră proiectului „OPEN” este disponibil pe site-ul lor și în chestionarul în sine.
 
 ### [OpenAPS Data Commons](https://www.openhumans.org/activity/openaps-data-commons/)
 
-OpenAPS Data Commons e creat pentru a permite o modalitate simplă de a partaja date de la comunitatea DIYAPS pentru cercetare. Datele sunt partajate atât catre cercetători tradiționali, pentru studii de cercetare, cât și grupurilor sau persoanelor din comunitate care doresc să analizeze datele ca parte a propriilor proiecte. The OpenAPS Data Commons uses the 'Open Humans' platform to enable people to easily upload and share their data from DIYAPS including AAPS, Loop, and OpenAPS.
+OpenAPS Data Commons e creat pentru a permite o modalitate simplă de a partaja date de la comunitatea DIYAPS pentru cercetare. Datele sunt partajate atât catre cercetători tradiționali, pentru studii de cercetare, cât și grupurilor sau persoanelor din comunitate care doresc să analizeze datele ca parte a propriilor proiecte. OpenAPS Data Commons folosește platforma „Open Humans” pentru a permite oamenilor să încarce ușor datele lor din sisteme DIYAPS, inclusiv AAPS, Loop și OpenAPS, și să le partajeze.
 
 Poți să introduci datele tale în Open Humans prin unul din aceste trei moduri:
 
-1. use the AAPS uploader option to get your data into Open Humans
+1. folosiți opțiunea de încărcare din AAPS pentru a introduce datele în Open Humans
 2. utilizează transferul de date Nightscout
 3. încărcați manual fișiere de date în Open Humans.
 
@@ -92,13 +92,13 @@ Odată ce ai creat contul și fluxul de date se transmite in Open Humans, alătu
 
 ## Condiții de utilizare
 
-Acesta este un instrument open source care va copia datele dumneavoastră în [Open Humans](https://www.openhumans.org). Nu avem nici un drept de a partaja datele tale cu terțe părți fără autorizația ta explicită. Datele pe care le primesc proiectul și aplicația sunt identificate printr-un ID de utilizator aleatoriu și vor fi transmise în siguranță într-un cont Open Humans cu autorizarea ta pentru acest proces. You can stop uploading and delete your upload data at any time via [www.openhumans.org](https://www.openhumans.org). Țineți cont că unele proiecte care primesc date s-ar putea să nu suporte acest lucru.
+Acesta este un instrument open source care va copia datele dumneavoastră în [Open Humans](https://www.openhumans.org). Nu avem nici un drept de a partaja datele tale cu terțe părți fără autorizația ta explicită. Datele pe care le primesc proiectul și aplicația sunt identificate printr-un ID de utilizator aleatoriu și vor fi transmise în siguranță într-un cont Open Humans cu autorizarea ta pentru acest proces. Puteți opri încărcarea și șterge datele încărcate în orice moment, prin [www.openhumans.org](https://www.openhumans.org). Țineți cont că unele proiecte care primesc date s-ar putea să nu suporte acest lucru.
 
 Consultați și [Condițiile de utilizare Open Humans](https://www.openhumans.org/terms/).
 
 ## Confidențialitatea datelor
 
-Open Humans iti protejeaza intimitatea prin atribuirea unui ID numeric pentru fiecare proiect. This allows projects to recognize but not identify you. ID-ul aplicației încărcat de AAPS este similar și ajută doar la administrarea datelor. Mai multe informații găsiți aici:
+Open Humans iti protejeaza intimitatea prin atribuirea unui ID numeric pentru fiecare proiect. Acest lucru permite proiectelor să vă recunoască, dar nu să vă identifice. ID-ul aplicației încărcat de AAPS este similar și ajută doar la administrarea datelor. Mai multe informații găsiți aici:
 
-- [Open Humans Data Use Policy](https://www.openhumans.org/data-use/)
+- [Politica de utilizare a datelor Open Humans (Open Humans Data Use Policy)](https://www.openhumans.org/data-use/)
 - [Open Humans GDPR](https://www.openhumans.org/gdpr/)
