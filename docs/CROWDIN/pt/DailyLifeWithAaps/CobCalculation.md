@@ -65,13 +65,14 @@ Na captura de ecrã acima, em 66 % do tempo a absorção dos hidratos de carbono
 - Tenha cuidado para não dar insulina a mais nem acumular insulina!
 
 
+(cob-calculation-why-not-detected)=
 ### Porque é que o algoritmo não deteta corretamente os HCA?
 
 Isto pode acontecer porque:
 - Talvez o utilizador tenha sobrestimado os hidratos de carbono ao introduzi-los.
 - Atividade / exercício depois da refeição anterior.
 - O IHC precisa de ser ajustado.
-- O valor de min_5m_carbimpact está errado (o recomendado é 8 com SMB e 3 com AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Correção manual dos hidratos de carbono introduzidos
