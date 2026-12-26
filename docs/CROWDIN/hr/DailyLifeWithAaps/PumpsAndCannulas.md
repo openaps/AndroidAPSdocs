@@ -11,7 +11,7 @@ Fizička zamjena uloška/spremnika ne može se obaviti putem **AAPS**-a, nego se
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Upute za zamjenu spremnika pumpe i kanile
 
-1. U **AAPS**-u odspojite pumpu: pritisnite [ikonu petlje](#AapsScreens-loop-status) na glavnom zaslonu i odaberite **Odspoji pumpu** na 1 sat. Ikona se mijenja u sivi utikač, što znači da je pumpa odspojena.
+1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
 
 2. Fizički zamijenite spremnik inzulina: fizički odspojite pumpu od tijela i zamijenite spremnik/uložak i kanilu prema uputama proizvođača.
 
@@ -51,7 +51,7 @@ Kod manje očitih problema s isporukom inzulina, _npr._ curenja, začepljenja il
 (pumps-cannulas-disconnecting)=
 ## Odspajanje pumpe za tuširanje ili aktivnost
 
-Ako skidate pumpu za tuširanje, kupanje, plivanje, kontaktne sportove ili druge aktivnosti, morate javiti **AAPS**-u da se inzulin ne isporučuje, kako bi aktivni inzulin (IOB) ostao točan. Pumpu možete odspojiti pomoću [ikone petlje](#AapsScreens-loop-status) na glavnom zaslonu: pritisnite je i odaberite **Odspoji pumpu** s trajanjem koje vam treba. Ako aktivnost traje dulje nego što ste planirali, ponovno otvorite isti dijalog i odaberite novo trajanje pod **Odspoji pumpu**: odspajanje se produljuje, a novo trajanje počinje od sada. Ne morate se prvo ponovno spojiti.
+Ako skidate pumpu za tuširanje, kupanje, plivanje, kontaktne sportove ili druge aktivnosti, morate javiti **AAPS**-u da se inzulin ne isporučuje, kako bi aktivni inzulin (IOB) ostao točan. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Ako aktivnost traje dulje nego što ste planirali, ponovno otvorite isti dijalog i odaberite novo trajanje pod **Odspoji pumpu**: odspajanje se produljuje, a novo trajanje počinje od sada. Ne morate se prvo ponovno spojiti.
 
 Dok je pumpa odspojena, ne dobivate inzulin, pa biste se trebali ponovno spojiti svaka dva sata i nadoknaditi propušteni bazal. To možete učiniti tako da se spojite i date bolus u iznosu propuštenog bazala (_npr._ za zadnja dva sata), a zatim se ponovno odspojite. To bi trebalo pomoći da izbjegnete ozbiljan nedostatak inzulina koji može dovesti do dijabetičke ketoacidoze (DKA). Ako je ponovno spajanje pumpe tijekom aktivnosti nepraktično (mjesto kanile je pokriveno ronilačkim odijelom _itd._), razmislite o injekciji penom. Ovu ručnu injekciju možete zabilježiti u **AAPS**-u i ne morate je zabilježiti u trenutku injekcije (samo zapišite vrijeme injekcije), jer pri ponovnom spajanju pumpe možete zabilježiti inzulin i postaviti stvarno vrijeme kada je dan.
 
