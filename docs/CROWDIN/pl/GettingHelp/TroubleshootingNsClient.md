@@ -8,7 +8,7 @@ Jeśli nikt nie obserwuje Cię w Nightscout, możesz wstrzymać NSClient, aby os
 
 * Jak rozpoznać niestabilne połączenie?
 
-Otwórz ekran NSClient (**Konfiguracja** > **Komunikacja** > **NSClientV3** > **Otwórz wtyczkę**) i obserwuj **Status** oraz log. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Jeśli widzisz wiele ponownych połączeń, jest problem.
+Otwórz ekran NSClient (**Konfiguracja** > **Komunikacja** > **NSClientV3** > **Otwórz wtyczkę**) i obserwuj **Status** oraz log. Gdy używany jest websocket (zawsze w **AAPSClient**; na głównym telefonie, gdy włączone jest **Zezwalaj na sterowanie z urządzenia opiekuna** albo Nightscout jest źródłem BG), stan powinien pozostawać „connected” (połączono), prawie bez komunikatów o ponownym łączeniu w logu. Bez websocketu główny telefon sprawdza Nightscout co 5 minut. Jeśli widzisz wiele ponownych połączeń, jest problem.
 
 * Restart
 
@@ -34,17 +34,17 @@ Obejście problemów z połączeniem w Azure: w Application settings ustaw HTTP 
 
     {admonition} Zdalne sterowanie wymaga websocketów
     :class: important
-    Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach. The main phone uses one only while **Allow client control** is on. Jeśli połączenie websocket ciągle się zrywa, zdalne sterowanie nie działa. Synchronizacja danych nadal działa, ale wolniej. Twój serwer Nightscout musi obsługiwać websockety.
+    Websockety są **obowiązkowe** do zdalnego sterowania z **AAPSClient**, na obu telefonach. Główny telefon używa go tylko wtedy, gdy włączone jest **Zezwalaj na sterowanie z urządzenia opiekuna**. Jeśli połączenie websocket ciągle się zrywa, zdalne sterowanie nie działa. Synchronizacja danych nadal działa, ale wolniej. Twój serwer Nightscout musi obsługiwać websockety.
 
 * Brak odczytów BG z Nightscout
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+Jeśli **AAPS** łączy się z Nightscout poprawnie, ale BG wyświetla się jako N/A: sprawdź, czy w **Konfiguracja** → **Źródło BG** wybrano **NSClient BG**. **AAPS** pobiera BG z Nightscout tylko wtedy.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* Pełna synchronizacja nie pobiera nic albo pobiera tylko żywność
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+**Pełna synchronizacja** pobiera tylko dane, które zapisało w Nightscout urządzenie pacjenta (master) z **AAPS** (zobacz [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode)). Jeśli nie znajdzie takich danych, log NSClient pokazuje „*No records of an AAPS master found, only food is taken*” (nie znaleziono wpisów urządzenia pacjenta z AAPS, pobierana jest tylko żywność). Dzieje się tak, gdy Twoje dane zapisały inne aplikacje albo zostały zapisane przez stare API v1 Nightscout. Aby pobrać wszystko, co jest w Nightscout, umieść pusty plik o nazwie `full_sync_all` (bez rozszerzenia) w podfolderze `extra` katalogu AAPS (zwykle `AAPS/extra`) i uruchom **Pełna synchronizacja** jeszcze raz. **AAPS** używa tego pliku tylko do tej jednej pełnej synchronizacji, a potem go usuwa.
 
 * Jeśli nadal masz błąd...
 
