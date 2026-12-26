@@ -41,13 +41,13 @@ A versão do Gradle está ligada ao código-fonte. Recebe sempre a versão corre
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
+    <th class="tg-baqh">SO (Apenas 64 bits)</th>
     <td class="tg-baqh">Windows 10 ou mais recente</td>
     <td class="tg-baqh">macOS 12 ou mais recente</td>
     <td class="tg-baqh">Qualquer distribuição Linux que suporte Gnome, KDE ou Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 ou mais recente</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
+    <th class="tg-baqh"><p align="center">CPU (apenas 64 bits)</th>
     <td class="tg-baqh">CPU x86_64 de 2017 ou mais recente (Intel Core i5 de 8.ª geração, AMD Ryzen ou mais recente) com <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">suporte de virtualização</a> (Intel VT-x ou AMD-V) ativado na BIOS</td>
     <td class="tg-baqh">Apple Silicon (M1 ou mais recente), ou Intel Core de 6.ª geração ou mais recente (o suporte para Macs Intel está a ser retirado aos poucos)</td>
     <td class="tg-baqh">CPU x86_64 de 2017 ou mais recente (Intel Core i5 de 8.ª geração, AMD Ryzen ou mais recente) com suporte de virtualização (Intel VT-x ou AMD-V) ativado na BIOS</td>
@@ -57,16 +57,16 @@ A versão do Gradle está ligada ao código-fonte. Recebe sempre a versão corre
     <td class="tg-baqh" colspan="3"><p align="center">16 GB ou mais (8 GB é o mínimo absoluto só para o Android Studio; recomendam-se 32 GB)</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Pelo menos 32 GB de espaço livre. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Disco</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Pelo menos 32 GB de espaço livre. SSD é recomendado.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
+    <th class="tg-baqh"><p align="center">Resolução</th>
     <td class="tg-baqh" colspan="3"><p align="center">Mínimo 1280 x 800 (recomendado 1920 x 1080)<br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <td class="tg-baqh" colspan="3"><p align="center">Banda larga</td>
   </tr>
 </tbody>
 </table>
