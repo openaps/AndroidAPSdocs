@@ -16,7 +16,7 @@
 
 - **配置文件切换**：切换配置文件和/或按百分比调整（例如 70%）。
 - **临时目标**：设置一个临时目标（例如*活动*、*马上吃饭*或自定义值）。
-- **SMB 开/关**：在情景激活期间启用或禁用 SMB（微型大剂量）。
+- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
 - **闭环模式**：更改运行模式（例如改为更保守的模式）。
 - **护理记录备注**：记录一个事件（例如*运动*、*生病*），使它显示在图表和 Nightscout 中。
 
@@ -63,7 +63,7 @@
 
 每一步开头都有一段简短说明，介绍该动作的作用。各步骤如下所示，这里以*运动*模板为例：
 
-**临时目标**：选择您的一个临时目标预设：
+**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
 
 ![临时目标步骤](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@
 
 结束情景会**撤销**它所做的更改（例如它启动的配置文件切换和临时目标）。**结束情景**对话框会列出将被撤销的内容，例如*取消临时目标*、*撤销配置文件更改*、*重新启用 SMB*或*取消运行模式强制覆盖*。情景创建的护理记录条目会保留：此时对话框会显示*护理记录不会被还原*。确认会询问*结束情景 "..." 并恢复更改？*，并列出将被撤销的内容，每项更改一行：例如*取消临时目标*、*撤销配置文件更改*、*重新启用 SMB*或*取消运行模式强制覆盖*。护理记录备注会保留：此时列表最后会显示*护理记录不会被还原*。无论您是从主界面上的横幅还是从情景界面结束情景，都会看到相同的确认。
 
-情景激活期间，如果主界面上的配置文件和目标是由该情景设置的，它们旁边会显示一个小的情景图标。底部导航栏的**情景**面板仍然可用，可以启动另一个情景：
+While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
 
 ![情景激活时的情景面板](../images/v4/Scenes/scenes_sheet_active.png)
 
 当持续时间自行结束时，更改会立即撤销，横幅变为**情景已结束**，并带有一个**关闭**按钮。关闭只会把横幅从屏幕上移除。情景本身已经结束，因此自动化规则和衔接的情景会继续运行，不会等待它。
+
+(scenes-change-running)=
+### Changing the running scene
+
+You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+
+- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
+- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
+- **End** ends the scene.
+
+A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+
+(scenes-ongoing)=
+### The Ongoing scene
+
+When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+
+- It is not saved in your list of scenes.
+- It always has an end. The card proposes one hour from now; move it as you need.
+- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+
+Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+
+(scenes-locks)=
+### What you cannot change while a scene runs
+
+A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+
+- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
+- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
+- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
+- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
+- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
+- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
 
 ---
 
@@ -139,11 +173,14 @@
 情景不一定要手动启动，**自动化**可以为您运行它。当您向自动化规则添加动作时（**管理 → 自动化**），动作选择器中有一个**情景**类别：
 
 - **运行情景**：当规则的触发器触发时激活一个情景（例如在设定的时间、当您到达某个地点时，或当血糖越过某个阈值时）。
+- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
 - **开启情景** / **禁用情景**：让一个情景可用（或不可用），但不激活它。
 
 ![自动化动作选择器中的“情景”动作](../images/v4/Scenes/automation_scene_action.png)
 
 自动化也可以**响应**情景：触发器列表中有一个**情景**触发器，因此规则可以只在某个情景激活时运行。再结合情景的**结束动作**（撤销、通知或衔接到另一个情景），情景就可以自动开始、接续和结束。
+
+While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@
 
 **当前激活的情景会同步**到您所有已配对的设备：在一部手机上激活它，其他设备也会显示。
 
-已配对的**客户端**（**AAPSClient**）也可以激活或结束情景：请求会发送到**主机**，由主机生成确认，并在主机自身的状态上执行情景。具体方法请参阅[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
+A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. 具体方法请参阅[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
 
 (scenes-from-watch)=
 ### 在 Wear OS 手表上
