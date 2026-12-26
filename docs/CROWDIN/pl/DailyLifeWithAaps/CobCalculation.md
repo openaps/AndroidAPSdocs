@@ -65,13 +65,14 @@ Na powyższym zrzucie ekranu przez 66% czasu wchłanianie węglowodanów było o
 - Uważaj, aby nie podać za dużo insuliny i nie nakładać dawek insuliny!
 
 
+(cob-calculation-why-not-detected)=
 ### Dlaczego algorytm nie wykrywa poprawnie COB?
 
 Możliwe przyczyny:
 - Możliwe, że wprowadzono za dużo węglowodanów.
 - Aktywność / wysiłek fizyczny po poprzednim posiłku.
 - Trzeba dostosować I:C.
-- Wartość min_5m_carbimpact jest nieprawidłowa (zalecana to 8 z SMB, 3 z AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Ręczna korekta wprowadzonych węglowodanów
