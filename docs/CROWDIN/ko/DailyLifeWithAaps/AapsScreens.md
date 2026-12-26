@@ -19,27 +19,36 @@
 * **검색 창**은 설정, 대화 상자, 문서를 찾아 줍니다. 입력을 시작하기만 하면 됩니다([전체 검색](../DailyLifeWithAaps/GlobalSearch.md) 참조).
 * 오른쪽의 **설정**(톱니바퀴) 아이콘은 모든 [설정](../SettingUpAaps/Preferences.md)을 엽니다.
 
-휴대폰을 세로로 들고 있을 때 상단 바는 **AAPS**가 시작될 때 표시된 다음, 혈당과 그래프에 더 많은 공간을 주기 위해 숨겨집니다:
+The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
 
 * 다시 표시하려면 화면 위쪽에서 **아래로 당기고**, 숨기려면 **위로 미십시오**. 검색이 열려 있는 동안에는 계속 표시됩니다.
-* 숨겨져 있는 동안에는 작은 **메뉴** 버튼(☰)이 혈당 원 위, 버전 줄의 왼쪽에 남아 있습니다. 이 버튼을 누르면 메뉴가 열립니다. 상단 바가 메뉴 뒤에 다시 나타나므로, 메뉴를 닫으면 검색과 설정을 바로 사용할 수 있습니다.
+* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
 * 메뉴는 메뉴 버튼으로만 열립니다. 화면 왼쪽 가장자리에서 밀어도 메뉴가 열리지 않으므로, 실수로 메뉴를 열지 않고 그래프를 과거 시간으로 끌 수 있습니다.
 
-휴대폰을 세로로 들고 있을 때 혈당, 그 옆의 칩, [AAPSClient](../RemoteFeatures/AapsClient.md) 상태 카드, [상태 등](#aaps-screens-status-lights)은 화면 위쪽에 고정됩니다. 그 아래에서 그래프만 스크롤됩니다.
+On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. 그 아래에서 그래프만 스크롤됩니다.
 
-가로 모드나 작은 창(화면 분할)에서는 잠시 후 바가 자동으로 숨겨집니다. 다시 표시하려면 위쪽에서 아래로 당기거나, 혈당 열의 왼쪽 위에 있는 작은 메뉴 버튼을 누르십시오.
+In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
 
 (aaps-screens-profile--target)=
 
 ### 섹션 B - 상태 블록
 
+The status block is the top of the main screen:
+
+* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
+* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
+* Beside BG, **IOB** and **COB** are shown as big numbers.
+* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+
+On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+
 #### 현재 혈당
 
-CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 측정값과의 차이(증분)와 측정값의 경과 시간도 함께 표시됩니다.
+CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 측정값과의 차이(증분)와 측정값의 경과 시간도 함께 표시됩니다. When the reading is too old, the BG value is struck through.
+
+The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
 
 새 측정값이 도착하면 **AAPS**가 계산하는 동안 혈당 링 안쪽의 얇은 회색 링이 위에서부터 시계 방향으로 채워집니다. 링이 다 채워지면 IOB, COB, 예측이 이 측정값을 반영한 최신 상태입니다.
-
-혈당 원 옆의 칩에는 색 배경이 없습니다. 상태는 아이콘과 텍스트로 표시됩니다. 종료 시간이 있는 칩(임시 실행 모드, 프로파일 전환, 임시 목표, 임시 기저)에는 옅은 트랙이 생기고, 시간이 지남에 따라 진행 표시줄처럼 더 진한 색이 그 위로 채워집니다. 문제가 있을 때만 색 배경으로 표시됩니다: 프로파일 없음, 루프 일시 중지 또는 펌프 연결 해제.
 
 혈당 값의 색은 설정된 [범위](#Preferences-range-for-visualization)에 대한 상태를 나타냅니다.
 
@@ -55,18 +64,27 @@ CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 
 
 ![루프 상태](../images/main/main_loop_status.png)
 
-혈당 원 옆의 아이콘은 루프의 실행 모드를 보여 줍니다(그림에서 위에서 아래 순서).
+The running mode of the loop is shown in two places:
 
-1. 녹색 원 = [폐쇄 루프](#KeyAapsFeatures-ClosedLoop), 루프 실행 중
-2. 점선이 있는 보라색 원 = [저혈당 주입 정지(LGS)](#KeyAapsFeatures-LGS)
-3. 점선이 있는 파란색 원 = [개방 루프](#KeyAapsFeatures-OpenLoop)
-4. X 표시가 있는 빨간색 원 = 루프 비활성화(계속 작동하지 않음)
-5. 빨간색 일시 중지 아이콘 = 루프 일시 중지(잠시 멈추지만 기저 인슐린은 주입됨) - 남은 시간이 아이콘 옆에 표시됩니다
-6. 플러그가 있는 회색 원 = 펌프 연결 해제(잠시 인슐린이 전혀 주입되지 않음) - 남은 시간이 아이콘 옆에 표시됩니다
+* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
+* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
 
-[SMB](#Open-APS-features-super-micro-bolus-smb)가 켜져 있으면 실행 모드 아이콘의 모서리에 작은 파란색 삼각형이 그려집니다.
+The colors of the running modes:
 
-아이콘을 누르면 루프 대화 상자가 열립니다. 대화 상자의 내용은 현재 상태에 따라 다릅니다.
+1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
+2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
+3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
+4. Red = loop disabled (not working permanently)
+5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
+6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+
+In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+
+* **filled** triangle: SMB is on and can be given now
+* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
+* **no** triangle: SMB is off
+
+Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. 대화 상자의 내용은 현재 상태에 따라 다릅니다.
 
 * 루프가 **실행 중**일 때(폐쇄, 개방 또는 LGS) 실행 모드를 바꾸거나(폐쇄 루프, 저혈당 주입 정지, 개방 루프 또는 루프 비활성화), 선택한 시간 동안 루프를 **일시 중지**하거나 펌프를 **연결 해제**할 수 있습니다.
 * 루프가 **비활성화**되어 있을 때는 실행 모드를 선택하여 다시 활성화하거나, 펌프를 연결 해제할 수 있습니다.
@@ -109,11 +127,11 @@ CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 
 
 ![루프가 비활성화된 메인 화면](../images/main/main_screen_loop_disabled.png)
 
-루프 일시 중지 — 남은 시간이 아이콘 옆에 표시됩니다:
+Loop suspended — the remaining time is shown in the pill:
 
 ![루프가 일시 중지된 메인 화면](../images/main/main_screen_loop_suspended.png)
 
-펌프 연결 해제 — 남은 시간이 아이콘 옆에 표시됩니다. 처치 버튼은 QuickLaunch 툴바에 그대로 남아 있으므로, 펜으로 주입한 인슐린이나 탄수화물을 계속 기록할 수 있습니다:
+Pump disconnected — the remaining time is shown in the pill. 처치 버튼은 QuickLaunch 툴바에 그대로 남아 있으므로, 펜으로 주입한 인슐린이나 탄수화물을 계속 기록할 수 있습니다:
 
 ![펌프가 연결 해제된 메인 화면](../images/main/main_screen_pump_disconnected.png)
 
@@ -132,11 +150,11 @@ CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 
     
     빨간색 경고 표시는 즉시 조치하라는 신호입니다. **중복 혈당 데이터**를 받고 있어서 루프가 제대로 작동하지 못합니다. **AAPS**는 중복된 측정값으로는 혈당 추세를 믿을 수 있게 계산할 수 없으므로 교정을 멈춥니다.
     
-    루프가 폐쇄 루프였다면 **AAPS**는 [저혈당 주입 정지(LGS)](#KeyAapsFeatures-LGS) 모드로 전환합니다. 루프 아이콘이 보라색으로 바뀝니다.
+    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
     
-      ![중복 혈당 데이터: LGS 루프 아이콘과 빨간색 경고 배지가 있는 혈당 출처 바로가기](../images/bg_warn_red.png)
+      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
     
-    루프 아이콘을 누르십시오. 맨 위의 **제한** 카드에 이유가 나옵니다: "BgQualityCheck: 혈당 출처의 중복 값 때문에 LGS 모드".
+    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
     
       ![실행 모드 대화 상자: 중복 값 때문에 LGS](../images/main/bg_doubled_constraint.png)
     
@@ -163,7 +181,7 @@ CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 
 
     {admonition} 폐쇄 루프로 직접 다시 전환하십시오
     :class: important
-    중복이 없어져도 **AAPS**는 스스로 **폐쇄 루프**로 돌아가지 않습니다. 메인 화면에서 루프 아이콘을 누르고 다시 **폐쇄 루프**를 선택하십시오.
+    중복이 없어져도 **AAPS**는 스스로 **폐쇄 루프**로 돌아가지 않습니다. Tap the BG circle on the main screen and select **Closed Loop** again.
 
 ##### 평평한 혈당 데이터
 
@@ -173,30 +191,36 @@ CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 
 
 측정값이 불규칙한 간격으로 들어오거나 일부가 빠지면, **AAPS**는 가지고 있는 측정값으로 5분 간격의 값을 다시 계산합니다. 예를 들어 센서를 교체한 후나, 몇 시간마다 시간이 1~2분씩 어긋나는 Libre 센서에서 이런 일이 생깁니다. 루프는 계속 작동하며, 따로 조치할 필요는 없습니다. **AAPS** 4에서는 이 경우 노란색 경고 표시가 더 이상 나타나지 않습니다.
 
+(aaps-screens-current-profile)=
+
 #### 현재 프로파일
 
-현재 프로파일은 별 아이콘 옆에 표시됩니다.
+The current profile is displayed in the pill at the top, next to the star icon.
 
-프로파일 이름을 누르면 [프로파일 화면](#aaps-screens-profile)이 열립니다. 이곳에서 프로파일 세부 정보를 보고 [다른 프로파일로 전환](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)할 수 있습니다.
+프로파일 이름을 누르면 [프로파일 화면](#aaps-screens-profile)이 열립니다. 이곳에서 프로파일 세부 정보를 보고 [다른 프로파일로 전환](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)할 수 있습니다. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
 
 **프로파일 퍼센트를 변경**하려면(기간 포함) 프로파일 이름을 누른 다음, 프로파일 화면 오른쪽 아래의 둥근 **▶**(활성화) 버튼을 누르십시오. **AAPS** 3.x에서는 프로파일 이름을 길게 눌러 이 화면을 열었습니다. **AAPS** 4에서는 길게 눌러도 아무 일도 일어나지 않습니다. 단계별 안내: [프로파일 퍼센트 변경](#ProfileSwitch-change-percentage).
 
 ![활성 프로파일 전환이 있는 프로파일](../images/main/main_profile_switch.png)
 
 1. 일반 표시: 표준 프로파일이 활성화된 상태입니다.
-2. 90%의 특정 퍼센트와 남은 시간 9분의 프로파일 전환 — 임시 프로파일 전환이 실행되는 동안 별 아이콘이 노란색으로 바뀌고, 시간이 지남에 따라 칩 위로 더 진한 색이 채워집니다.
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
 3. 시간 이동 1시간과 남은 시간 9분인 프로파일 전환.
+
+(aaps-screens-target)=
 
 #### 목표
 
 ![임시 목표 남은 시간](../images/main/main_temp_target.png)
 
-현재 목표 혈당은 프로파일 이름 아래에 표시됩니다.
+The current target blood glucose level is shown in the target chip, under IOB and COB.
 
-목표를 짧게 누르면 **[임시 목표](../DailyLifeWithAaps/TempTargets.md)** 화면이 열립니다.
+Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
 
 1. 일반 표시: 프로파일에 정의된 목표 범위입니다.
 2. 임시 목표가 설정되어 있으면 칩에 사용된 프리셋의 아이콘이 해당 색으로 표시되고, 남은 시간이 분 단위로 괄호 안에 표시됩니다.
+
+The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -217,19 +241,21 @@ CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 
 
 ![IOB, COB, 기저 및 민감도](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **주사기**: 활성 인슐린(IOB) - 몸 안의 활성 인슐린 양  
-    표준 기저만 실행 중이고 이전 볼러스에서 남은 인슐린이 없다면 활성 인슐린 값은 0입니다. 
+1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
+    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
     * 최근에 기저가 줄어든 기간이 있었다면 IOB가 음수일 수 있습니다.
-    * 칩을 누르면 볼러스 인슐린과 기저 인슐린이 나뉘어 표시됩니다(그림의 첫 번째 대화 상자 — 기저가 줄어든 기간 후의 음수 IOB 예).
-2. **곡물**: [활성 탄수화물(COB)](../DailyLifeWithAaps/CobCalculation.md) - 이전에 먹었지만 아직 흡수되지 않은 탄수화물
-3. **임시 기저** 칩은 **AAPS**가 지금 주입하는 기저를 보여 줍니다: 프로파일 기저가 실행 중일 때는 아이콘만, 임시 기저가 활성화되어 있는 동안에는 프로파일 기저의 퍼센트(예: **140%**)가 표시됩니다
-4. **퍼센트 행**은 현재 민감도([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md))를 보여 줍니다. 루프가 ISF를 바꾸면 이 행에는 프로파일 ISF, 화살표, 루프가 지금 사용하는 ISF도 표시됩니다. 예: "80% 2.0 ↗ 2.5". 이 행을 누르면 Autosens 값과 유효 ISF가 표시됩니다(그림의 두 번째 대화 상자). 루프가 마지막 Autosens 결과와 다른 값으로 작동하면(예: 임시 목표가 민감도를 바꾸는 경우), 대화 상자에 그 값이 **알고리즘의 Autosens**로도 표시됩니다. Autosens가 꺼져 있으면 루프는 프로파일 ISF를 그대로 사용하며 유효 ISF는 표시되지 않습니다.
+    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
+2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
+    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
+    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
+3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
+4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. 루프가 마지막 Autosens 결과와 다른 값으로 작동하면(예: 임시 목표가 민감도를 바꾸는 경우), 대화 상자에 그 값이 **알고리즘의 Autosens**로도 표시됩니다.
 
-IOB 칩을 누르면 열리는 IOB 대화 상자:
+The IOB dialog, opened by tapping IOB:
 
 ![볼러스 IOB와 기저 IOB가 있는 IOB 대화 상자](../images/main/main_chip_iob.png)
 
-임시 기저 칩을 누르면 실행 중인 임시 기저, 시작된 시간, 실행된 시간을 볼 수 있습니다:
+Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![임시 기저 대화 상자](../images/main/main_chip_temp_basal.png)
 
@@ -237,9 +263,9 @@ IOB 칩을 누르면 열리는 IOB 대화 상자:
 
 #### 필요한 탄수화물
 
-![COB 칩에 표시된 필요한 탄수화물](../images/main/main_screen_carbs_required.png)
+![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
 
-참조 설계(알고리즘)가 탄수화물이 필요하다고 판단하면 탄수화물 제안이 표시됩니다.
+참조 설계(알고리즘)가 탄수화물이 필요하다고 판단하면 탄수화물 제안이 표시됩니다. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
 
 oref 알고리즘이 0 임시 기저만으로는 저혈당을 막을 수 없어서 탄수화물이 필요하다고 판단하는 경우입니다.
 
@@ -292,14 +318,15 @@ MiaoMiao 2와 같은 추가 트랜스미터가 있는 CGM에서 작동합니다.
 
 그래프에서 스크롤과 두 손가락 확대/축소 동작으로 보이는 시간 범위를 바꿀 수 있습니다.
 
-[차트 표시 범위](#Preferences-range-for-visualization)의 **저혈당 선**과 **고혈당 선**은 부드러운 빨간색과 노란색 띠로 표시됩니다. 격자는 옅은 점으로 그려집니다.
+The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. 격자는 옅은 점으로 그려집니다. A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
 
 이 그래프에는 다음 정보도 표시됩니다.
 
-* 기저: 그래프 아래쪽, 저혈당 띠 아래에 그려집니다(아래의 [기저](#aaps-screens-basals) 참조)
+* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
 * 수동 볼러스: 혈당 곡선 바로 위에 있는 파란색 삼각형. 그 시점의 측정값을 아래로 가리키며, 인슐린 양이 함께 표시됩니다
 * 탄수화물 입력: 혈당 곡선 바로 아래에 있는 주황색 삼각형. 측정값을 위로 가리키며, 탄수화물 양이 함께 표시됩니다. 볼러스와 함께 입력한 식사는 측정값을 사이에 둔 하나의 표시처럼 보입니다.
 * 삼각형은 그날의 가장 큰 양과 비교한 양에 따라 세 가지 크기(작음, 중간, 큼)로 표시됩니다. 그 시점에 혈당 측정값이 없으면(센서 공백) 삼각형은 그래프 아래쪽에 그려집니다.
+* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
 * [SMB](#Open-APS-features-super-micro-bolus-smb): 그래프 아래쪽 가장자리에 서 있는, 위를 향한 작고 옅은 파란색 삼각형
 * 혈당 체크와 보정: 측정된 값의 위치에 값과 함께 그려지며, 센서 곡선까지 점선이 이어져 서로 비교할 수 있습니다
 * 프로파일에 정의되었거나 임시 목표로 변경된 목표: 부드러운 회색 띠
@@ -309,7 +336,8 @@ MiaoMiao 2와 같은 추가 트랜스미터가 있는 CGM에서 작동합니다.
 
 * 루프 상태: [실행 모드](#AapsScreens-loop-status)가 폐쇄 루프가 아닐 때 옅은 색으로 표시됩니다: 파란색 = 개방 루프, 보라색 = LGS, 빨간색 = 루프 비활성화됨, 노란색 = 루프 일시 중지됨, 회색 = 펌프 연결 해제됨, 주황색 = 슈퍼 볼러스. 이 변경 이력은 [실행 모드](#AapsScreens-running-mode)에 나열됩니다
 * 공지, 운동, 노트 같은 이벤트가 회색 아이콘으로 표시됩니다. 겹치는 아이콘은 이벤트 수가 표시된 하나의 아이콘이 됩니다. 아이콘이나 색을 누르면 무엇인지 볼 수 있습니다.
-* 띠 아래쪽을 따라 있는 점은 **AAPS**가 탄수화물 흡수를 추정해야 했던 곳입니다(COB 대체 계산, [COB 계산](../DailyLifeWithAaps/CobCalculation.md) 참조)
+
+The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
 
 그래프의 **혈당 체크**를 누르면 그 값과, 노트를 썼다면 노트도 볼 수 있습니다.
 
@@ -411,7 +439,7 @@ AAPS는 현재 혈당만 보고 인슐린을 주입하지 않습니다. 루프 �
 
 #### 기저
 
-기저는 혈당 그래프 아래쪽에 더 옅은 파란색으로 그려지며, 저혈당 띠 아래에 머무릅니다: 화면에 보이는 가장 높은 기저가 저혈당 선의 절반을 조금 넘는 높이까지 올라갑니다.
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
 
 **파란색 실선**은 펌프의 기저 주입을 보여 주며, 시간에 따른 실제 주입량을 나타냅니다. 그 아래 영역은 옅게 채워집니다.
 
@@ -575,7 +603,7 @@ SMB는 [혈당 그래프](#aaps-screens-main-graph)의 아래쪽 가장자리에
     
     ![처치 시트](../images/v4/Screens/treatments_sheet.png)
 
-* **장면** — [장면](../DailyLifeWithAaps/Scenes.md)이 하나 이상 있거나 **사용자 동작**으로 표시된 **자동화** 규칙이 있을 때만 표시됩니다. 이를 누르면 장면을 시작할 수 있는 시트가 열립니다. 지금 시작할 수 없는 항목은 흐리게 표시되고 그 이유가 함께 표시됩니다. 시트 위쪽의 **연필**을 누르면 **관리 → 장면**이 열립니다.
+* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. 시트 위쪽의 **연필**을 누르면 **관리 → 장면**이 열립니다.
 
 * **관리** — **AAPS**에서 관리하는 모든 것을 모은 곳입니다: 프로파일, 인슐린 설정, 임시 목표, 빠른 마법사, 장면, 자동화, 음식, 위치 순환, 펌프, 허가된 클라이언트. 그 아래에는 센서 삽입, 임시 기저와 같은 기기 및 기저 동작이 있습니다. 일부 항목은 설정에 해당할 때만 나타납니다. 예를 들어 프라임/채우기와 배터리 교체는 펌프에 따라 다르고, 임시 기저, 확장 볼러스, 케어포털 항목은 [간단 모드](#preferences-simple-mode)에서 숨겨집니다:
     
@@ -593,9 +621,7 @@ SMB는 [혈당 그래프](#aaps-screens-main-graph)의 아래쪽 가장자리에
 
 풍선을 누르면 **알림** 패널이 열립니다. 각 메시지에는 발생한 시각이 표시됩니다. 메시지를 없애려면 메시지 아래의 **닫기**를 누르십시오. 일부 메시지에는 그 대신 다른 버튼이 있어, 확인이 필요한 설정으로 이동합니다.
 
-![메시지 하나와 닫기 버튼이 있는 알림 패널](../images/main/notification_panel.png)
-
-![알림 패널](../images/main/main_notification_panel.png)
+![메시지 하나와 닫기 버튼이 있는 알림 패널](../images/main/main_notification_panel.png)
 
 (bolus-wizard)= (aaps-screens-bolus-wizard)=
 
