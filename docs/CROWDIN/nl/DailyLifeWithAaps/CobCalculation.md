@@ -65,13 +65,14 @@ In de schermafbeelding hierboven werd 66% van de tijd de koolhydraatopname berek
 - Pas op dat je geen overdosis geeft en geen insuline stapelt!
 
 
+(cob-calculation-why-not-detected)=
 ### Waarom detecteert het algoritme COB niet goed?
 
 Mogelijke oorzaken:
 - Misschien heeft de gebruiker de koolhydraten bij het invoeren overschat.
 - Activiteit / sport na je vorige maaltijd.
 - De I:C moet worden aangepast.
-- Waarde voor min_5m_carbimpact is verkeerd (aanbevolen is 8 met SMB, 3 met AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Handmatige correctie van ingevoerde koolhydraten
