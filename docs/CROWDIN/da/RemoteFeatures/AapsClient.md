@@ -115,7 +115,7 @@ Klientens hovedskærm viser det loop, den følger:
 ![AAPSClient-startskærm](../images/v4/AapsClient/aapsclient_home.png)
 
 - **BS, grafer, IOB/COB og profil** kommer fra Nightscout, præcis som hovedenheden har uploadet dem.
-- Den **loop-status**, der vises, er **hovedenhedens** (en klient har intet eget loop). Indtil klienten har modtaget hovedenhedens loop-tilstand fra Nightscout, viser feltet med loop-tilstanden et **spørgsmålstegn** (ukendt).
+- Den **loop-status**, der vises, er **hovedenhedens** (en klient har intet eget loop). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - **Statuskortet** viser reservoir og batteri for **den fulgte pumpe** og uploaderens batteri, hentet fra enhedsstatus i Nightscout — en klient har ingen pumpe, så der er ingen lokal pumpestatus og ingen pumpeadministration nogen steder i appen.
 - Bjælken nederst viser **Behandlinger**, **Scener** og **Administrer**, når klienten er parret (kun **Administrer** før parring) — der er ingen faneblade for pumpe eller mål.
 
