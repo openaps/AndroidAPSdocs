@@ -4,7 +4,7 @@
 :depth: 2
 ```
 
-Once the client is paired, most remote adjustments (temp targets, carbs, profile switches and boluses) can be made with the [**AAPSClient** app](../RemoteFeatures/RemoteMonitoring.md) on an Android phone with an internet connection, see [Master ↔ Client control](#client-master-control) (an iPhone version of **AAPSClient** is in development, see [AAPSClient](AapsClient.md)). SMS komandos lieka alternatyva, kuri veikia be interneto, ir vienintelė nuotolinio valdymo galimybė, jei kaip sekėjo telefoną naudojate iPhone ir dar neturite **AAPSClient**.
+Kai klientas susietas, daugumą nuotolinių pakeitimų (laikinus tikslus, angliavandenius, profilio keitimus ir bolusus) galima atlikti [**AAPSClient** programėle](../RemoteFeatures/RemoteMonitoring.md) Android telefone su interneto ryšiu, žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control) (**AAPSClient** versija, skirta iPhone, dar kuriama, žr. [AAPSClient](AapsClient.md)). SMS komandos lieka alternatyva, kuri veikia be interneto, ir vienintelė nuotolinio valdymo galimybė, jei kaip sekėjo telefoną naudojate iPhone ir dar neturite **AAPSClient**.
 
 **SMS komandos labai naudingos:**
 1. Įprastam nuotoliniam valdymui
@@ -29,9 +29,9 @@ AAPS taip pat SMS žinute praneš, ar jūsų nuotolinės komandos, pvz., bolusas
 
 Jautrioms komandoms saugumui padidinti būtina naudoti autentifikavimo programėlę su laiko pagrindu sukuriamu vienkartiniu slaptažodžiu.
 
-Jei norite atimti iš prižiūrinčio asmens telefono galimybę siųsti SMS komandas, **AAPS** naudokite avarinį mygtuką „[Atstatyti autentikatorius](#sms-commands-authenticator-setup)“ arba išsiųskite SMS komandą „[SMS stop](#SMSCommands-other)“. Iš naujo nustatę autentifikatorius, VISUS prižiūrinčių asmenų telefonus padarysite negaliojančiais. You will need to set them up again.
+Jei norite atimti iš prižiūrinčio asmens telefono galimybę siųsti SMS komandas, **AAPS** naudokite avarinį mygtuką „[Atstatyti autentikatorius](#sms-commands-authenticator-setup)“ arba išsiųskite SMS komandą „[SMS stop](#SMSCommands-other)“. Iš naujo nustatę autentifikatorius, VISUS prižiūrinčių asmenų telefonus padarysite negaliojančiais. Jums reikės juos nustatyti dar kartą.
 
-## Setup SMS commands
+## SMS komandų nustatymas
 
 ```{contents} The overall process is as follows
 :depth: 1
@@ -39,9 +39,9 @@ Jei norite atimti iš prižiūrinčio asmens telefono galimybę siųsti SMS koma
 ```
 
 (sms-commands-authenticator-setup)=
-### Authenticator setup
+### Autentifikatoriaus sąranka
 
-Two-factor authentication is used to improve safety.
+Dviejų veiksnių autentifikavimas naudojamas saugumui pagerinti.
 
 Prižiūrinčio asmens telefone atsisiųskite (iš App Store arba Google Play) ir įdiekite autentifikavimo programėlę. Populiarios nemokamos programėlės:
   - [Authy](https://authy.com/download/)
@@ -66,7 +66,7 @@ Android gali blokuoti leidimą **SMS** programėlėms, kurios buvo įdiegtos ne 
 
 ### Datos ir laiko sinchronizavimas
 
-The time on both phones must be synchronized. Geriausia laiką nustatyti automatiškai pagal tinklą. Dėl laiko skirtumų gali kilti autentifikavimo problemų.
+Laikas abiejuose telefonuose turi būti sinchronizuotas. Geriausia laiką nustatyti automatiškai pagal tinklą. Dėl laiko skirtumų gali kilti autentifikavimo problemų.
 
 Ir **AAPS** telefone, ir prižiūrinčio asmens telefone patikrinkite, ar data ir laikas sinchronizuoti. Kaip tai padaryti, priklauso nuo jūsų įrenginio, gali tekti išbandyti skirtingus nustatymus.
 
@@ -104,7 +104,7 @@ Jei norite pridėti daugiau nei vieną telefono numerį, atskirkite juos kabliat
 - Galite nustatyti mažiausią laiko tarpą (minutėmis) tarp dviejų bolusų, išsiųstų SMS žinutėmis.
 - Dėl saugumo turite pridėti bent du autorizuotus telefono numerius, kad galėtumėte keisti šią reikšmę.
 
-#### Additional mandatory PIN at token end
+#### Papildomas privalomas PIN kodas žymeklio gale
 
 Dėl saugumo po atsakymo kodo turi būti įvestas PIN kodas. Pasirinkite PIN kodą, kurį jūs (ir kiti prižiūrintys asmenys) rašysite autentifikavimo kodo gale, kai siųsite SMS komandą.
 
@@ -115,9 +115,9 @@ Reikalavimai PIN kodui:
 
 Saugesniam PIN kodui nenaudokite to paties skaitmens daug kartų (_pvz._, 111111) arba skaitmenų sekos (_pvz._, 123456).
 
-![Additional mandatory PIN at token end](../images/remote_control_and_following/sms_pin.png)
+![Papildomas privalomas PIN kodas žymeklio gale](../images/remote_control_and_following/sms_pin.png)
 
-#### Authenticator setup
+#### Autentifikatoriaus sąranka
 
 * Bakstelėkite **Autentifikavimo sąrankos nustatymas** ir vykdykite ekrane pateikiamus nurodymus žingsnis po žingsnio.
 * _Prižiūrinčio asmens telefone_ atidarykite įdiegtą autentifikavimo programėlę, nustatykite naują ryšį ir
@@ -129,7 +129,7 @@ Saugesniam PIN kodui nenaudokite to paties skaitmens daug kartų (_pvz._, 111111
 
 Pavyzdys:
 * Autentifikavimo programėlės kodas yra 457051
-* Your mandatory PIN is 2401
+* Jūsų privalomas PIN yra 2401
 * Kodas patikrinimui: 4570512401
 
 Jei įvedėte teisingai, raudonas užrašas „NETEISINGAS PIN“ automatiškai pasikeis į žalią „OK“. **Nėra jokio mygtuko, kurį reikėtų paspausti!** Procesas baigtas, įvedus kodą nereikia spausti jokio mygtuko „OK“:
@@ -170,10 +170,10 @@ Nuotoliniu būdu insulino bolusą galima suleisti **SMS komandomis** arba per su
 
 Kad išvengtumėte hipoglikemijos, verta pradėti atsargiai ir suleisti **mažiau insulino**, nei reikėtų pagal jūsų IA, nes neatsižvelgiate į dabartinį gliukozės lygį ar jo tendenciją.
 
-**Svarbu, kokia tvarka siunčiate šias komandas**. Jei bet kokiu būdu įvedate didelį angliavandenių kiekį ir turite įjungtą SMB, **AAPS** gali iš karto sureaguoti ir suleisti dalį insulino boluso. Todėl, jei _po_ angliavandenių įvedimo bandysite išsiųsti insulino bolusą, gali tekti nemaloniai palaukti ir gausite pranešimą „bolus in progress“ (leidžiamas bolusas), o tada turėsite patikrinti, kiek buvo suleista kaip SMB. Arba, jei nepastebėsite, kad leidžiamas SMB, ir jūsų paties vėlesnis bolusas taip pat bus sėkmingas, valgiui iš viso gali būti suleista per daug insulino. Todėl, leisdami bolusą valgiui nuotoliniu būdu, visada išsiųskite insulino bolusą _prieš_ angliavandenių įvedimą. Jei norite, galite derinti **AAPSClient** ir SMS komandas: angliavandeniams, įvestiems susietame **AAPSClient**, autentifikavimo kodo nereikia, todėl tai greičiau nei SMS komandomis. Carbs or other treatments entered on the Nightscout website are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+**Svarbu, kokia tvarka siunčiate šias komandas**. Jei bet kokiu būdu įvedate didelį angliavandenių kiekį ir turite įjungtą SMB, **AAPS** gali iš karto sureaguoti ir suleisti dalį insulino boluso. Todėl, jei _po_ angliavandenių įvedimo bandysite išsiųsti insulino bolusą, gali tekti nemaloniai palaukti ir gausite pranešimą „bolus in progress“ (leidžiamas bolusas), o tada turėsite patikrinti, kiek buvo suleista kaip SMB. Arba, jei nepastebėsite, kad leidžiamas SMB, ir jūsų paties vėlesnis bolusas taip pat bus sėkmingas, valgiui iš viso gali būti suleista per daug insulino. Todėl, leisdami bolusą valgiui nuotoliniu būdu, visada išsiųskite insulino bolusą _prieš_ angliavandenių įvedimą. Jei norite, galite derinti **AAPSClient** ir SMS komandas: angliavandeniams, įvestiems susietame **AAPSClient**, autentifikavimo kodo nereikia, todėl tai greičiau nei SMS komandomis. Angliavandenių ar kitų terapijos įrašų, įvestų Nightscout svetainėje, **AAPS** **netaiko** (žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode)).
 
 (SMSCommands-commands)=
-## Commands
+## Komandos
 
 ```{contents} List of command groups
 :depth: 1
@@ -199,30 +199,30 @@ Komandoms, kurioms reikia daugiau saugumo, reikia įvesti kodą, pavyzdžiui:
 
 Toliau pateiktų lentelių stulpelyje *Autent.* nurodyta, ar kiekvienai komandai reikia tokio griežto autentifikavimo.
 
-### CGM data
+### NGJ duomenys
 
 | Komanda    | Autent. | Funkcija ir *atsakymas*                                                                                                                                                                                                                       |
 | ---------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BG         | No      | Grąžina: paskutinę KG, pokytį, AIO (boluso ir valandinės bazės), AAO<br/>*Paskutinė KG: 5,6 prieš 4min, Pokytis: -0,2 mmol, AIO: 0,20V (Bolusas: 0,10V Valandinė bazė: 0,10V)*                                                          |
-| CAL 5.6/90 | Yes     | Sukalibruos NGJ reikšme 5.6/90<br/>(naudokite reikšmę, tinkančią jūsų gliukozės vienetams)<br/>Veikia tik tada, jei **AAPS** tinkamai nustatyta.<br/>*Kalibracija išsiųsta. xDrip+ programoje turi būti įgalintas gavimas.* |
+| BG         | Ne      | Grąžina: paskutinę KG, pokytį, AIO (boluso ir valandinės bazės), AAO<br/>*Paskutinė KG: 5,6 prieš 4min, Pokytis: -0,2 mmol, AIO: 0,20V (Bolusas: 0,10V Valandinė bazė: 0,10V)*                                                          |
+| CAL 5.6/90 | Taip    | Sukalibruos NGJ reikšme 5.6/90<br/>(naudokite reikšmę, tinkančią jūsų gliukozės vienetams)<br/>Veikia tik tada, jei **AAPS** tinkamai nustatyta.<br/>*Kalibracija išsiųsta. xDrip+ programoje turi būti įgalintas gavimas.* |
 
-### Pump
+### Pompa
 
 | Komanda              | Autent. | Funkcija ir *atsakymas*                                                                             |
 | -------------------- | ------- | --------------------------------------------------------------------------------------------------- |
-| PUMP                 | No      | Ryšys prieš: 1 min<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
-| PUMP DISCONNECT *30* | Yes     | Atjungti pompą *30* minučių                                                                         |
-| PUMP CONNECT         | Yes     | Pump reconnected                                                                                    |
+| PUMP                 | Ne      | Ryšys prieš: 1 min<br/>Temp: 0.00U/h @11:38 5/30min<br/>IOB: 0.5U Reserv: 34U Batt: 100 |
+| PUMP DISCONNECT *30* | Taip    | Atjungti pompą *30* minučių                                                                         |
+| PUMP CONNECT         | Taip    | Pompa prijungta                                                                                     |
 
 ### Valandinė bazė
 
 | Komanda           | Autent. | Funkcija ir *atsakymas*        |
 | ----------------- | ------- | ------------------------------ |
-| BASAL 0.3         | Yes     | Pradėti 0,3 V/val. bazę 30 min |
-| BASAL 0.3 20      | Yes     | Pradėti 0,3 V/val. bazę 20 min |
-| BASAL 30%         | Yes     | Pradėti 30% bazę 30 min        |
-| BASAL 30% 50      | Yes     | Pradėti 30% bazę 50 min        |
-| BASAL STOP/CANCEL | Yes     | Sustabdyti laikiną bazę        |
+| BASAL 0.3         | Taip    | Pradėti 0,3 V/val. bazę 30 min |
+| BASAL 0.3 20      | Taip    | Pradėti 0,3 V/val. bazę 20 min |
+| BASAL 30%         | Taip    | Pradėti 30% bazę 30 min        |
+| BASAL 30% 50      | Taip    | Pradėti 30% bazę 50 min        |
+| BASAL STOP/CANCEL | Taip    | Sustabdyti laikiną bazę        |
 
 Kai kurios pompos laikiną bazę priima tik procentais, kitos – tik V/val. Jei naudosite kitą formą, **AAPS** atsakys *„Ši pompa laikiną bazę nustato procentais, o ne V/val.“* (arba atvirkščiai) ir nieko nenustatys. Trukmė turi būti jūsų pompos laikinos bazės trukmės žingsnio kartotinis.
 
@@ -231,43 +231,43 @@ Kai kurios pompos laikiną bazę priima tik procentais, kitos – tik V/val. Jei
 
 | Komanda           | Autent. | Funkcija ir *atsakymas*                                                                                                                                                                                                                                                          |
 | ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LOOP STATUS       | No      | Atsakymas priklauso nuo tikrosios būsenos:<br/> - *Ciklas išjungtas*, jei ciklas išjungtas<br/> - *Ciklas įjungtas*, jei ciklas uždaras, atviras arba LGS<br/> - *Pompa atjungta*, jei pompa atjungta<br/> - *Sustabdyta (10 m)*, jei ciklas sustabdytas |
-| LOOP STOP/DISABLE | Yes     | Pompa grįš prie iš anksto užprogramuotos valandinės bazės.<br/>*Ciklas buvo išjungtas*                                                                                                                                                                                     |
-| LOOP SUSPEND 20   | Yes     | *Ciklas sustabdytas*                                                                                                                                                                                                                                                             |
-| LOOP RESUME       | Yes     | *Loop resumed*                                                                                                                                                                                                                                                                   |
-| LOOP CLOSED       | Yes     | *Dabartinis veikimo režimas: Uždaras ciklas*                                                                                                                                                                                                                                     |
-| LOOP LGS          | Yes     | *Dabartinis veikimo režimas: Stabdymas esant žemai glikemijai*                                                                                                                                                                                                                   |
+| LOOP STATUS       | Ne      | Atsakymas priklauso nuo tikrosios būsenos:<br/> - *Ciklas išjungtas*, jei ciklas išjungtas<br/> - *Ciklas įjungtas*, jei ciklas uždaras, atviras arba LGS<br/> - *Pompa atjungta*, jei pompa atjungta<br/> - *Sustabdyta (10 m)*, jei ciklas sustabdytas |
+| LOOP STOP/DISABLE | Taip    | Pompa grįš prie iš anksto užprogramuotos valandinės bazės.<br/>*Ciklas buvo išjungtas*                                                                                                                                                                                     |
+| LOOP SUSPEND 20   | Taip    | *Ciklas sustabdytas*                                                                                                                                                                                                                                                             |
+| LOOP RESUME       | Taip    | *Ciklas atnaujintas*                                                                                                                                                                                                                                                             |
+| LOOP CLOSED       | Taip    | *Dabartinis veikimo režimas: Uždaras ciklas*                                                                                                                                                                                                                                     |
+| LOOP LGS          | Taip    | *Dabartinis veikimo režimas: Stabdymas esant žemai glikemijai*                                                                                                                                                                                                                   |
 
-### Bolus
+### Bolusas
 
 Nuotolinis bolusas neleidžiamas per 15 min. po paskutinės boluso komandos ar nuotolinių komandų (šią reikšmę galima keisti tik pridėjus 2 telefono numerius)! Šiuo atveju atsakymas būtų *Nuotolinis bolusas negalimas. Bandykite vėliau.* Šis atsakymas siunčiamas ir tada, kai pompa tuo metu leidžia bolusą.
 
 | Komanda              | Autent. | Funkcija ir *atsakymas*                                                                                                                                      |
 | -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| BOLUS 1.2            | Yes     |                                                                                                                                                              |
-| BOLUS 0.60 MEAL      | Yes     | Suleidžia nurodytą 0,60 V bolusą<br/>**ir** nustato [laikiną tikslą „Netrukus valgysiu“](#TempTargets-eating-soon-temp-target)                         |
-| CARBS 5              | Yes     | Įvesti 5 g be boluso                                                                                                                                         |
-| CARBS 5 17:35/5:35PM | Yes     | Įvesti 5 g 17:35 val.<br/>Tinkamas laiko formatas priklauso<br/> nuo telefono laiko nustatymo (12 val. / 24 val.).                               |
-| EXTENDED 2 120       | Yes     | Pradėti 2 V ištęstą bolusą 120 min.<br/>Tik [suderinamoms pompoms](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
-| EXTENDED STOP/CANCEL | Yes     | Sustabdyti ištęstą bolusą                                                                                                                                    |
+| BOLUS 1.2            | Taip    |                                                                                                                                                              |
+| BOLUS 0.60 MEAL      | Taip    | Suleidžia nurodytą 0,60 V bolusą<br/>**ir** nustato [laikiną tikslą „Netrukus valgysiu“](#TempTargets-eating-soon-temp-target)                         |
+| CARBS 5              | Taip    | Įvesti 5 g be boluso                                                                                                                                         |
+| CARBS 5 17:35/5:35PM | Taip    | Įvesti 5 g 17:35 val.<br/>Tinkamas laiko formatas priklauso<br/> nuo telefono laiko nustatymo (12 val. / 24 val.).                               |
+| EXTENDED 2 120       | Taip    | Pradėti 2 V ištęstą bolusą 120 min.<br/>Tik [suderinamoms pompoms](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
+| EXTENDED STOP/CANCEL | Taip    | Sustabdyti ištęstą bolusą                                                                                                                                    |
 
 ### Profile
 
 | Komanda        | Autent. | Funkcija ir *atsakymas*                                                                                                                                     |
 | -------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PROFILE STATUS | No      | Dabartinis profilis ir procentas                                                                                                                            |
-| PROFILE LIST   | No      | Dabartinis **AAPS** profilių sąrašas, pvz.:<br/>1. Profile1<br/> 2. Profile2                                                                    |
-| PROFILE 1      | Yes     | Perjungti į 1 profilį sąraše.<br/>Naudokite numerius, kuriuos grąžina **PROFILE LIST**,<br/>o ne profilių pavadinimus, kuriais juos išsaugojote |
-| PROFILE 2 30   | Yes     | Perjungti į Profile2 30%                                                                                                                                    |
+| PROFILE STATUS | Ne      | Dabartinis profilis ir procentas                                                                                                                            |
+| PROFILE LIST   | Ne      | Dabartinis **AAPS** profilių sąrašas, pvz.:<br/>1. Profile1<br/> 2. Profile2                                                                    |
+| PROFILE 1      | Taip    | Perjungti į 1 profilį sąraše.<br/>Naudokite numerius, kuriuos grąžina **PROFILE LIST**,<br/>o ne profilių pavadinimus, kuriais juos išsaugojote |
+| PROFILE 2 30   | Taip    | Perjungti į Profile2 30%                                                                                                                                    |
 
 Procentas turi būti nuo 30 iki 250 %, kaip ir programėlėje. Reikšmė už šių ribų atmetama dar prieš paprašant autentifikavimo kodo.
 
-### Temporary Targets
+### Laikini tikslai
 
 | Komanda                   | Autent. | Funkcija ir *atsakymas*                     |
 | ------------------------- | ------- | ------------------------------------------- |
-| TARGET MEAL/ACTIVITY/HYPO | Yes     | Nustatyti laikiną tikslą MEAL/ACTIVITY/HYPO |
-| TARGET STOP/CANCEL        | Yes     | Atšaukti laikiną tikslą                     |
+| TARGET MEAL/ACTIVITY/HYPO | Taip    | Nustatyti laikiną tikslą MEAL/ACTIVITY/HYPO |
+| TARGET STOP/CANCEL        | Taip    | Atšaukti laikiną tikslą                     |
 
 
 (SMSCommands-other)=
@@ -275,9 +275,9 @@ Procentas turi būti nuo 30 iki 250 %, kaip ir programėlėje. Reikšmė už ši
 
 | Komanda          | Autent. | Funkcija ir *atsakymas*                                                                                                                                                                                                                                                        |
 | ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| RESTART          | Yes     | Paleidžia AAPS iš naujo. Naudinga, jei kilo problemų, kurias paprastai išsprendžia paleidimas iš naujo.                                                                                                                                                                        |
-| SMS DISABLE/STOP | Yes     | Norėdami išjungti SMS nuotolinį valdymą, atsakykite kodu.<br/>Atminkite, kad vėl jį įjungti galėsite<br/>tik pagrindiniame **AAPS** išmaniajame telefone.                                                                                                          |
-| HELP             | No      | Grąžina visas funkcijas, apie kurias galima teirautis:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Išsiųskite komandą ***HELP ***FUNCTION******, kad gautumėte<br/>visų šios funkcijos parinkčių sąrašą. |
+| RESTART          | Taip    | Paleidžia AAPS iš naujo. Naudinga, jei kilo problemų, kurias paprastai išsprendžia paleidimas iš naujo.                                                                                                                                                                        |
+| SMS DISABLE/STOP | Taip    | Norėdami išjungti SMS nuotolinį valdymą, atsakykite kodu.<br/>Atminkite, kad vėl jį įjungti galėsite<br/>tik pagrindiniame **AAPS** išmaniajame telefone.                                                                                                          |
+| HELP             | Ne      | Grąžina visas funkcijas, apie kurias galima teirautis:<br/>BG, LOOP, PUMP, BASAL, BOLUS, EXTENDED, CAL, PROFILE, TARGET, SMS, CARBS, HELP, RESTART<br/>Išsiųskite komandą ***HELP ***FUNCTION******, kad gautumėte<br/>visų šios funkcijos parinkčių sąrašą. |
 | HELP BOLUS       |         | *BOLUS 1.2<br/>BOLUS 1.2 MEAL*                                                                                                                                                                                                                                           |
 
 (SMSCommands-troubleshooting)=
@@ -311,7 +311,7 @@ Tam gali būti viena iš šių priežasčių:
 ### Visiškai jokio atsakymo į SMS komandas
 
 Prižiūrinčio asmens telefone ir (arba) **AAPS** telefone pabandykite išjungti šias parinktis:
-* **Send as chat message** (siųsti kaip pokalbio pranešimą) ![Disable SMS as chat message](../images/remote_control_and_following/SMSdisableChat.png)
+* **Send as chat message** (siųsti kaip pokalbio pranešimą) ![Išjungti SMS kaip pokalbio pranešimą](../images/remote_control_and_following/SMSdisableChat.png)
 * Jei naudojate Android Messages arba Google Messages programėlę, išjunkite RCS pranešimus:
   - atidarykite konkretų SMS pokalbį programėlėje Messages
   - Pasirinkite parinkčių meniu (trys taškai) viršutiniame dešiniajame kampe
@@ -339,7 +339,7 @@ Negalite. Tačiau SMS žinute išsiųstą bolusą galite atšaukti pačiame **AA
 
 Suklydę leisdami bolusą ar įvesdami angliavandenius, vis tiek galite imtis veiksmų. Pavyzdžiui, jei įvedėte 20 g angliavandenių, bet jūsų vaikas suvalgė tik 10 g, o jūs (arba šalia esantis prižiūrintis asmuo) negalite ištrinti įrašo tiesiai **AAPS** telefone, galite nustatyti aukštą laikiną tikslą arba silpnesnį profilį, kad **AAPS** veiktų mažiau agresyviai.
 
-### Multiple SMS
+### Kelios SMS
 
 Jei vis gaunate tą pačią žinutę (_pvz._, apie profilio keitimą), galbūt netyčia sukūrėte uždarą ratą su kitomis programėlėmis. Pavyzdžiui, tai gali būti xDrip. Jei taip, įsitikinkite, kad xDrip (ar bet kuri kita programėlė) neįkelia terapijos įrašų į Nightscout.
 
