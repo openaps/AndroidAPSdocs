@@ -14,12 +14,12 @@
 
 ![התפריט שבפינה העליונה, עם הפריט הגדרות תצורה](../images/v4/Configuration/configuration_menu.png)
 
-התוספים מקובצים לפי **קטגוריה** — למשל _החלקה_, _כיול_, _זיהוי רגישות_, _APS_, _תקשורת_ ו-_כללי_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+התוספים מקובצים לפי **קטגוריה** — למשל _החלקה_, _כיול_, _זיהוי רגישות_, _APS_, _תקשורת_ ו-_כללי_. כל שורה מציגה את שם הקטגוריה, ומתחתיו את התוספים ה**מופעלים** כשבבים קטנים (למשל _APS → OpenAPS SMB_). כשמופעלים יותר משלושה תוספים, שבב **+N** מציג כמה תוספים נוספים יש.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- יש להקיש על **שבב של תוסף** כדי לפתוח את התוסף ישירות: המסך שלו, או ההגדרות שלו אם אין לו מסך.
+- יש להקיש על **שאר השורה** כדי לפתוח את הקטגוריה, שבה מפעילים או מכבים תוספים.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+המסך **הגדרות תצורה** נפתח בלי סיסמת ההגדרות. אם ההגדרות שלכם [מוגנות](#Preferences-settings-protection), הסיסמה מתבקשת כשפותחים קטגוריה, כי שם מפעילים ומכבים תוספים.
 
 ![מסך הגדרות תצורה עם רשימת קטגוריות התוספים](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![ההגדרות של תוסף — סמל הטלפון הנייד מסמן את ההעדפות המסונכרנות](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-פריטים **בלי** הסמל מוגדרים **בכל מכשיר בנפרד**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+פריטים **בלי** הסמל מוגדרים **בכל מכשיר בנפרד**. הדוגמה החשובה ביותר היא החיבור של **NSClientV3 (תקשורת)** עצמו — **כתובת Nightscout** ו**אסימון הגישה** מוגדרים בכל טלפון בנפרד, ולכן סמל הטלפון הנייד **לא** מוצג לידם.
 
 ---
 
@@ -50,7 +50,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 אפשר לפתוח כל מסך של תוסף באחת מהדרכים האלה (הלשוניות ותיבת הסימון עם העין של **AAPS** v3 כבר לא קיימות, ראו [מה השתנה ב-AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **הגדרות תצורה** → להקיש על השבב של התוסף מתחת לקטגוריה שלו, או לפתוח את הקטגוריה ולהקיש על **פתיחת תוסף**,
 - חלון **ניהול** בסרגל הניווט התחתון, עבור המסכים שבהם משתמשים הכי הרבה (פרופיל, הגדרות אינסולין, משאבה, אוטומציה, מזון...),
 - לחצן [הפעלה מהירה](../DailyLifeWithAaps/QuickLaunch.md) שמוסיפים בעצמכם,
 - **שורת החיפוש** במסך הראשי.
@@ -287,7 +287,7 @@ AAPS מתאר את ציר הזמן של פעולת האינסולין בנוסח
 ![הגדרות תצורה > כיול](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
-## Pump
+## משאבה
 בחרו את המשאבה שבה אתם משתמשים. ראו את דף [משאבות תואמות](../Getting-Started/CompatiblePumps.md) למידע נוסף על ההגדרה.
 
 ![הגדרות תצורה > משאבה](../images/v4/Configuration/configuration_pump_list_1.png)
@@ -428,7 +428,7 @@ Select the type of sensitivity detection. לפרטים נוספים על השי�
 ## טיפולים
 יש לפתוח את **התפריט** (☰) ולבחור [היסטוריית טיפולים](#aaps-screens-treatments) כדי לראות את הטיפולים שנרשמו. אם רוצים לערוך או למחוק רשומה (למשל אכלתם פחות פחמימות ממה שציפיתם), יש לבחור 'הסרה' ולהזין את הערך החדש (ולשנות את השעה אם צריך) דרך **טיפולים ← פחמימות** בסרגל הניווט התחתון (ראו [פחמימות](#screens-bolus-carbs)).
 
-## General
+## כללי
 
 ב-**AAPS** 4 הקטגוריה **כללי** ב**הגדרות תצורה** כוללת רק את **כוונון אוטומטי**. התכונות האחרות שמתוארות למטה זמינות תמיד, וכבר לא צריך להפעיל אותן כאן; בכל פסקה כתוב איפה למצוא אותן.
 
