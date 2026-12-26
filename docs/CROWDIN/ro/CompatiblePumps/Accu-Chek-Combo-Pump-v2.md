@@ -5,7 +5,7 @@
 ```{admonition} Accu-Chek Combo is being phased out
 :class: note
 
-Roche is withdrawing from the insulin pump market to refocus its diabetes portfolio on the Accu-Chek SmartGuide CGM. It has communicated the end of sales of both the Accu-Chek Combo and Accu-Chek Insight pumps; its remaining Accu-Chek Solo micropump is also being wound down (last deliveries in Germany at the end of 2025). The change is being rolled out by region, starting in Germany, with other European markets expected to follow. If you rely on this pump, plan ahead for a transition to a supported pump.
+Roche se retrage de pe piața pompelor de insulină, pentru a-și reorienta portofoliul de diabet către CGM-ul Accu-Chek SmartGuide. Compania a anunțat încetarea vânzărilor pompelor Accu-Chek Combo și Accu-Chek Insight; micropompa Accu-Chek Solo, rămasă în ofertă, este și ea retrasă treptat (ultimele livrări în Germania, la sfârșitul anului 2025). Schimbarea se aplică pe regiuni, începând cu Germania; se așteaptă ca și alte piețe europene să urmeze. Dacă folosiți această pompă, planificați din timp trecerea la o pompă acceptată.
 ```
 
 ```{contents} Table of contents
@@ -15,7 +15,7 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 
 ## Capacități pompă cu AAPS
 
-* Communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
+* Comunică cu **AAPS** prin Bluetooth-ul nativ al telefonului dumneavoastră, fără un dispozitiv de comunicare suplimentar.
 * Gestionare automată a orei de vară (DST) și a fusului orar.
 
 ## Cerințe hardware și software
@@ -36,15 +36,15 @@ Fiți conștienți de următoarele limitări:
 
 * Bolusul extins și bolusul multiplu nu sunt acceptate în prezent (puteți utiliza [Carbohidrați extinși](../DailyLifeWithAaps/ExtendedCarbs.md)).
 * Doar un singur profil bazal (primul) este acceptat.
-* The lowest basal rate in your **Profile** is 0.05 U/h. **AAPS** refuză un **Profil** cu o rată mai mică. Combo rotunjește ratele bazale la pașii proprii (0,01 U/h sub 1 U/h, 0,05 U/h până la 10 U/h, 0,1 U/h peste). **AAPS** folosește ratele pe care pompa le administrează în realitate.
+* Cea mai mică rată bazală din **Profil** este 0,05 U/h. **AAPS** refuză un **Profil** cu o rată mai mică. Combo rotunjește ratele bazale la pașii proprii (0,01 U/h sub 1 U/h, 0,05 U/h până la 10 U/h, 0,1 U/h peste). **AAPS** folosește ratele pe care pompa le administrează în realitate.
 * Ratele bazale temporare sunt limitate la 500% din rata bazală curentă. **AAPS** ține cont de această limită.
-* Bucla este dezactivată dacă profilul actual activ al pompei nu este profilul cu numărul 1. This continues until profile no. 1 is made the active one; when that is done, the next time AAPS connects (either on its own after a while or because you tap **Refresh** on the Accu-Chek Combo pump screen), it will notice that profile no. 1 is the current one, and enable the loop again.
+* Bucla este dezactivată dacă profilul actual activ al pompei nu este profilul cu numărul 1. Acest lucru continuă până când profilul nr. 1 este făcut profil activ; după aceea, la următoarea conectare a AAPS (fie singur, după un timp, fie pentru că apăsați **Actualizați** pe ecranul pompei Accu-Chek Combo), va observa că profilul nr. 1 este cel curent și va activa din nou bucla.
 * Dacă bucla solicită ca o RBT care rulează să fie anulată, Combo va seta o RBT de 90% sau 110% timp de 15 minute. Acest lucru se datorează faptului că anularea unui RBT provoacă o alertă în pompă care provoacă o mulțime de vibrații, iar aceste vibrații nu pot fi dezactivate.
-* Stabilitatea conexiunii Bluetooth variază în funcție de telefon, ceea ce cauzează apariția alertei „Pompă indisponibilă” și nu se mai realizează nici o altă conexiune între telefon și pompă. If that error occurs, make sure Bluetooth is enabled, tap **Refresh** on the pump screen (**Manage** > **Pump**) to see if this was caused by an intermittent issue and if still no connection is established, reboot the phone which should usually fix this.
-* There is another issue where a restart doesn't help but a button on the pump must be pressed (which resets the pump's Bluetooth stack), before the pump accepts connections from the phone again.
+* Stabilitatea conexiunii Bluetooth variază în funcție de telefon, ceea ce cauzează apariția alertei „Pompă indisponibilă” și nu se mai realizează nici o altă conexiune între telefon și pompă. Dacă apare această eroare, asigurați-vă că Bluetooth este activat, apăsați **Actualizați** pe ecranul pompei (**Gestionați** > **Pompă**) pentru a vedea dacă a fost cauzată de o problemă trecătoare, iar dacă tot nu se stabilește nicio conexiune, reporniți telefonul, ceea ce de obicei rezolvă problema.
+* Există și o altă problemă, în care repornirea nu ajută, ci trebuie apăsat un buton de pe pompă (ceea ce resetează stiva Bluetooth a pompei), înainte ca pompa să accepte din nou conexiuni de la telefon.
 * Setarea unei RBT în pompă ar trebui evitată, deoarece doar bucla ar trebuie să ia astfel de decizii și să facă astfel de acțiuni - ar trebui să fie singura care controlează RBT-urile. Detectarea unei RBT noi în pompă durează până la 20 de minute și efectul RBT-ului va fi luat în calcul doar începând cu momentul detecției, astfel că în cazul cel mai rău pot exista 20 de minute a unei RBT a cărei valoare să nu se reflecte în IOB.
 
-The driver is currently written to support the following languages on the Combo. (Acest lucru nu are legătură cu limba din AAPS - este limba afișată în LCD al pompei Combo însăși.)
+Driverul este scris în prezent pentru a suporta următoarele limbi de pe Combo. (Acest lucru nu are legătură cu limba din AAPS - este limba afișată în LCD al pompei Combo însăși.)
 
 * Engleză
 * Spaniolă
@@ -110,7 +110,7 @@ Este foarte important să vă asigurați că optimizările bateriei sunt oprite.
 
   ![Configurație > Pompă cu modulul Accu-Chek Combo](../images/v4/Configuration/configuration_pump_list_1.png)
 
-  Once it is selected, the **Accu-Chek Combo** card shows two buttons, **Settings** and **Open plugin**:
+  După ce este selectat, cardul **Accu-Chek Combo** arată două butoane, **Setări** și **Deschideți modulul**:
 
   ![Modulul Accu-Chek Combo selectat în Configurație > Pompă](../images/v4/Pumps/accu_chek_combo_enabled.png)
 
@@ -118,19 +118,19 @@ Este foarte important să vă asigurați că optimizările bateriei sunt oprite.
 
   ![Setările driverului Accu-Chek Combo](../images/v4/Pumps/accu_chek_combo_settings.png)
 
-  **Deschideți modulul** (sau **Gestionați** > **Pompă**) deschide ecranul pompei Accu-Chek Combo. Before a pump is paired it shows **Not paired to a pump**:
+  **Deschideți modulul** (sau **Gestionați** > **Pompă**) deschide ecranul pompei Accu-Chek Combo. Înainte de asocierea unei pompe, afișează **Nu este asociat cu pompa**:
 
   ![Ecranul pompei Accu-Chek Combo înainte de asociere](../images/v4/Pumps/accu_chek_combo_pump_screen.png)
 
-* On the pump screen, tap **Pairing**. Se deschide ecranul **Asociați pompa**. Follow the steps shown on screen, then tap **Start pairing**. When Android asks for permission to make the phone visible to other Bluetooth devices, tap **Allow**. Eventually, the Combo shows a 10-digit pairing PIN on its screen, and **AAPS** asks for it. Enter that PIN in the **10-digit PIN** field.
+* Pe ecranul pompei, atingeți **Asociere**. Se deschide ecranul **Asociați pompa**. Urmați pașii afișați pe ecran, apoi atingeți **Începeți asocierea**. Când Android cere permisiunea de a face telefonul vizibil pentru alte dispozitive Bluetooth, atingeți **Permiteți**. La un moment dat, Combo afișează pe ecran un PIN de asociere de 10 cifre, iar **AAPS** îl solicită. Introduceți acel PIN în câmpul **PIN de 10 cifre**.
 
   ![Ecranul Asociați pompa cu butonul Începeți asocierea](../images/combo/combov2-pairing-screen-1.png)
 
-  ![Android asking to make the phone visible to other Bluetooth devices](../images/combo/combov2-pairing-bt-visible-prompt.png)
+  ![Android cere permisiunea de a face telefonul vizibil pentru alte dispozitive Bluetooth](../images/combo/combov2-pairing-bt-visible-prompt.png)
 
   ![Asocierea Combo în curs, se caută pompa](../images/combo/combov2-pairing-screen-2.png)
 
-  The next pictures are from an older **AAPS** version. Pașii și textele sunt aceleași, dar ecranele arată puțin diferit.
+  Următoarele imagini provin dintr-o versiune mai veche a **AAPS**. Pașii și textele sunt aceleași, dar ecranele arată puțin diferit.
 
   ![Captură de ecran a interfeței de asociere Combo 3](../images/combo/combov2-pairing-screen-3.png)
 
@@ -142,7 +142,7 @@ Este foarte important să vă asigurați că optimizările bateriei sunt oprite.
 
   ![Captură de ecran a interfeței de asociere Combo 3](../images/combo/combov2-pairing-screen-incorrect-pin.png)
 
-* When **Successfully paired with Combo** is shown, tap **OK**. You return to the pump screen, which now shows the pump status (see [Accu-Chek Combo pump screen contents](#combov2-tab-contents) below). The **Pairing** button is replaced by **Unpair**.
+* Când este afișat **Asociat cu succes cu Combo**, apăsați **OK**. Reveniți la ecranul pompei, care arată acum starea pompei (vedeți [Conținutul ecranului pompei Accu-Chek Combo](#combov2-tab-contents) mai jos). Butonul **Asociere** este înlocuit cu **Dezasociați**.
 
 * Pentru a verifica configurarea (cu pompa **deconectată** de la orice canulă pentru a fi în siguranță!) utilizați AAPS pentru a seta o RBT de 500% pentru 15 minute și administrați un bolus. Pompa ar trebui să aibă acum un RBT activă și să afișeze bolusul în istoric. AAPS ar trebui, de asemenea, să afișeze RBT activă și bolusul administrat.
 
@@ -152,52 +152,52 @@ Este foarte important să vă asigurați că optimizările bateriei sunt oprite.
 
 Accu-Chek Combo a fost dezvoltată înainte ca Bluetooth 4.0 să fie lansat și la doar un an de la lansarea primei versiuni de Android. Acesta este motivul pentru care modul ei de asociere cu alte dispozitive nu este 100 % compatibil cu modul în care se face astăzi în Android. Pentru a depăși pe deplin această situație, AAPS ar avea nevoie de permisiuni la nivelul sistemului, care sunt disponibile doar pentru aplicațiile de sistem. Acestea sunt instalate de către producătorii de telefoane pe telefon - utilizatorii nu pot instala aplicațiile de sistem.
 
-The consequence of this is that pairing will never be 100% without problems. În special, în timpul asocierii, dialogul Android cu privire la PIN Bluetooth poate apărea pe scurt și poate dispărea automat. Dar câteodată rămâne pe ecran și cere un cod PIN de 4 cifre. (Aceasta nu trebuie confundată cu codul PIN de asociere Combo de 10 cifre) Nu introduceți nimic, doar apăsați pe butonul de anulare. Dacă asocierea nu continuă, urmați instrucțiunile de pe ecran pentru a reîncerca încercarea de asociere.
+Consecința este că asocierea nu va fi niciodată 100% fără probleme. În special, în timpul asocierii, dialogul Android cu privire la PIN Bluetooth poate apărea pe scurt și poate dispărea automat. Dar câteodată rămâne pe ecran și cere un cod PIN de 4 cifre. (Aceasta nu trebuie confundată cu codul PIN de asociere Combo de 10 cifre) Nu introduceți nimic, doar apăsați pe butonul de anulare. Dacă asocierea nu continuă, urmați instrucțiunile de pe ecran pentru a reîncerca încercarea de asociere.
 
 (combov2-tab-contents)=
 ## Conținutul ecranului pompei Accu-Chek Combo
 
-Pentru a deschide ecranul pompei, mergeți la **Gestionați** > **Pompă**. Once a pump is paired, it shows the following information (items are listed from top to bottom):
+Pentru a deschide ecranul pompei, mergeți la **Gestionați** > **Pompă**. După ce o pompă este asociată, afișează următoarele informații (elementele sunt listate de sus în jos):
 
-![Screenshot of the Accu-Chek Combo pump screen with pairing (older AAPS version)](../images/combo/combov2-tab-with-pairing.png)
+![Captură de ecran a ecranului pompei Accu-Chek Combo cu pompa asociată (versiune AAPS mai veche)](../images/combo/combov2-tab-with-pairing.png)
 
 1. **Stare driver**: Driverul poate fi într-una din următoarele stări:
-   - **Disconnected**: There is no Bluetooth connection; the driver is in this state most of the time, and only connects to the pump when needed - this saves power
+   - **Deconectat**: nu există conexiune Bluetooth; driverul este în această stare cea mai mare parte a timpului și se conectează la pompă numai când este nevoie - astfel se economisește energie
    - **Se conectează**
-   - **Checking pump**: the pump is connected, but the driver is currently performing safety checks to ensure that everything is OK and up to date
-   - **Ready**: the driver is ready to accept commands from AAPS
-   - **Suspended**: the pump is suspended (shown as "stopped" in the Combo)
+   - **Se verifică pompa**: pompa este conectată, dar driverul efectuează în acest moment verificări de siguranță, pentru a se asigura că totul este în regulă și la zi
+   - **Pregătit**: driverul este pregătit să accepte comenzi de la AAPS
+   - **Suspendat**: pompa este suspendată (afișată ca „stopped” pe Combo)
    - O descriere a comenzii care se execută, de exemplu **Se setează profilul bazalei** sau **Se actualizează starea pompei**
-   - **Error**: an error occurred; the connection was terminated, any ongoing command was aborted
-2. **Last connection**: How many minutes ago the driver successfully connected to the Combo; if this goes beyond 30 minutes, this item is shown with a red color
-3. **Battery**: Battery level; the Combo only indicates **Full**, **Low** or **Empty**, and does not offer anything more accurate (like a percentage), so only these three levels are shown here
+   - **Eroare**: a apărut o eroare; conexiunea a fost întreruptă, orice comandă în derulare a fost oprită
+2. **Ultima conexiune**: cu câte minute în urmă s-a conectat driverul cu succes la Combo; dacă depășește 30 de minute, acest element este afișat cu roșu
+3. **Baterie**: nivelul bateriei; Combo indică numai **Plin**, **Scăzut** sau **Gol** și nu oferă nimic mai exact (cum ar fi un procent), așa că aici sunt afișate numai aceste trei niveluri
 4. **Rezervor**: Câte UI se află acum în rezervorul pompei Combo
-5. **Last bolus**: How many minutes ago the last bolus was delivered; if none was delivered yet after AAPS was started, this is not shown
-6. **Temp basal**: Details about the currently active temporary basal; if none is currently active, this is not shown
-7. **Base basal rate**: Currently active base basal rate ("base" means the basal rate without any active TBR influencing the basal rate factor)
-8. **Serial number**: Combo serial number as indicated by the pump (this corresponds to the serial number shown on the back of the Combo)
+5. **Ultimul bolus**: cu câte minute în urmă a fost administrat ultimul bolus; dacă încă nu a fost administrat niciunul de la pornirea AAPS, nu este afișat
+6. **Bazală temporară**: detalii despre bazala temporară activă în prezent; dacă nu este activă niciuna, nu este afișat
+7. **Rată bazală normală**: Rata bazală de bază activă acum („de bază” înseamnă rata bazală fără nicio TBR activă care să influențeze factorul ratei bazale)
+8. **Număr de serie**: numărul de serie al pompei Combo, așa cum îl indică pompa (corespunde numărului de serie de pe spatele pompei Combo)
 9. **Adresa Bluetooth**: Adresa Bluetooth de 6 octeți a pompei Combo, afișată în formatul `XX:XX:XX:XX:XX:XX`
 
-While the driver is doing something (for example, setting a basal profile), a box below the list describes the current activity, with a thin progress bar showing the progress.
+Cât timp driverul face ceva (de exemplu, setează un profil bazal), o casetă de sub listă descrie activitatea curentă, cu o bară de progres subțire care arată progresul.
 
-Combo poate fi operat prin Bluetooth în modul _terminal de la distanță_ sau în modul de _comandă _. Modul terminal de la distanță corespunde „modului de control de la distanță” de pe glucometrul Combo, care imită ecranul LCD și cele patru butoane ale pompei. Unele comenzi trebuie să fie efectuate în acest mod de către driver, deoarece nu au niciun fel de omolog în modul de comandă. Acest din urmă mod este mult mai rapid, dar, după cum s-a afirmat, limitat ca domeniu de aplicare. When the remote-terminal mode is active, the current remote-terminal screen is shown in the field that is located just above the Combo drawing. Când driverul schimbă în modul de comandă totuși, acel câmp este lăsat necompletat.
+Combo poate fi operat prin Bluetooth în modul _terminal de la distanță_ sau în modul de _comandă _. Modul terminal de la distanță corespunde „modului de control de la distanță” de pe glucometrul Combo, care imită ecranul LCD și cele patru butoane ale pompei. Unele comenzi trebuie să fie efectuate în acest mod de către driver, deoarece nu au niciun fel de omolog în modul de comandă. Acest din urmă mod este mult mai rapid, dar, după cum s-a afirmat, limitat ca domeniu de aplicare. Când modul terminal la distanță este activ, ecranul curent al terminalului la distanță este afișat în câmpul aflat chiar deasupra desenului Combo. Când driverul schimbă în modul de comandă totuși, acel câmp este lăsat necompletat.
 
-(You do not influence this; the driver fully decides on its own what mode to use. This is merely a note for you to know why sometimes you can see Combo frames in that field.)
+(Nu puteți influența acest lucru; driverul decide singur ce mod să folosească. Este doar o notă, ca să știți de ce uneori puteți vedea cadre Combo în acel câmp.)
 
-At the bottom, there are these buttons:
+În partea de jos există aceste butoane:
 
-- **Refresh**: Triggers an immediate pump status update. It is also used to let AAPS know that a previously discovered error is now fixed and that AAPS can check again that everything is OK (more on that below in [the section about alerts](#combov2-alerts)). You can only tap it when the driver is disconnected, suspended or in the error state.
-- **Unpair**: Unpairs the paired Combo from **AAPS** and Android, after you confirm **Do you really want to unpair the pump?**. When no pump is paired, this button is replaced by **Pairing**.
+- **Actualizați**: declanșează imediat o actualizare a stării pompei. Este folosit și pentru a anunța AAPS că o eroare descoperită anterior a fost remediată și că AAPS poate verifica din nou dacă totul este în regulă (mai multe despre aceasta mai jos, în [secțiunea despre alerte](#combov2-alerts)). Îl puteți atinge numai când driverul este deconectat, suspendat sau în starea de eroare.
+- **Dezasociați**: dezasociază pompa Combo asociată de la **AAPS** și de la Android, după ce confirmați **Sigur doriți să dezasociați pompa?**. Când nu este asociată nicio pompă, acest buton este înlocuit cu **Asociere**.
 
 (combov2-preferences)=
 ## Setări
 
-These settings are available for the Combo driver (**Configuration** > **Pump** > **Accu-Chek Combo** > **Settings**, or the settings icon (cog wheel) on the pump screen). Elementele sunt listate de sus în jos:
+Aceste setări sunt disponibile pentru driverul Combo (**Configurație** > **Pompă** > **Accu-Chek Combo** > **Setări**, sau pictograma de setări (roata dințată) de pe ecranul pompei). Elementele sunt listate de sus în jos:
 
-1. **Discovery duration (in seconds)**: When pairing, the driver makes the phone discoverable by the pump. Aceasta controlează cât timp durează această descoperire. În mod implicit, se selectează maximul (300 secunde = 5 minute). Android nu permite ca descoperirea să dureze la nesfârșit, așa că trebuie aleasă o durată.
-2. **Autodetect and automatically enter insulin reservoir change**: If enabled, the driver enters the "reservoir change" that you would normally enter yourself with **Manage** > **Prime/Fill**. Acest lucru este explicat [în detaliu, mai jos](#combov2-autodetections).
-3. **Autodetect and automatically enter battery change**: If enabled, the driver enters the "battery change" that you would normally enter yourself with **Manage** > **Pump Battery Change**. Acest lucru este explicat [în detaliu, mai jos](#combov2-autodetections).
-4. **Activați jurnalizarea Combo detaliată**: Aceasta mărește foarte mult cantitatea de jurnale scrise de driver. **ATENȚIE**: Nu activați decât dacă vi se cere de către un dezvoltator. Otherwise, this can add a lot of noise to **AAPS** logs and lessen their usefulness.
+1. **Durată descoperire (în secunde)**: la asociere, driverul face telefonul vizibil pentru pompă. Aceasta controlează cât timp durează această descoperire. În mod implicit, se selectează maximul (300 secunde = 5 minute). Android nu permite ca descoperirea să dureze la nesfârșit, așa că trebuie aleasă o durată.
+2. **Autodetectați și introduceți automat schimbarea rezervorului de insulină**: dacă este activat, driverul introduce „schimbarea rezervorului” pe care în mod normal ați introduce-o singur cu **Gestionați** > **Amorsare/Umplere**. Acest lucru este explicat [în detaliu, mai jos](#combov2-autodetections).
+3. **Autodetectați și introduceți automat schimbarea bateriei**: dacă este activat, driverul introduce „schimbarea bateriei” pe care în mod normal ați introduce-o singur cu **Gestionați** > **Schimbare baterie pompă**. Acest lucru este explicat [în detaliu, mai jos](#combov2-autodetections).
+4. **Activați jurnalizarea Combo detaliată**: Aceasta mărește foarte mult cantitatea de jurnale scrise de driver. **ATENȚIE**: Nu activați decât dacă vi se cere de către un dezvoltator. Altfel, acest lucru poate adăuga mult zgomot în jurnalele **AAPS** și le poate reduce utilitatea.
 
 Asocierea și dezasocierea se fac pe ecranul pompei, nu în setări (vedeți mai sus).
 
@@ -208,7 +208,7 @@ Driverul este capabil să detecteze modificările bateriei și ale rezervorului 
 
 Acest lucru funcționează numai dacă bateria și rezervorul sunt înlocuite atunci când aceste niveluri sunt raportate ca fiind de nivel jos _și_ bateria și rezervorul sunt umplute suficient.
 
-These autodetections can be turned off in the driver [settings](#combov2-preferences).
+Aceste autodetectări pot fi dezactivate în [setările](#combov2-preferences) driverului.
 
 (combov2-alerts)=
 ## Alerte (avertismente și erori) și modul în care acestea sunt tratate
@@ -217,17 +217,17 @@ Combo afișează alerte ca ecrane de la terminalul de la distanță. Avertisment
 
 Anumite avertismente sunt respinse automat de către driver. Acestea sunt:
 
-- W1 "reservoir low" : the driver turns this into a "low reservoir" warning that is shown on the AAPS main screen
-- W2 "battery low" : the driver turns this into a "low battery" warning that is shown on the AAPS main screen
+- W1 „reservoir low” : driverul o transformă într-un avertisment de „rezervor scăzut”, afișat pe ecranul principal AAPS
+- W2 „battery low” : driverul o transformă într-un avertisment de „baterie scăzută”, afișat pe ecranul principal AAPS
 - W3, W6, W7, W8 : toate acestea sunt pur informative pentru utilizator, astfel încât driverul poate să le respingă automat
 
-Alte avertismente _nu_ sunt respinse automat. De asemenea, erorile _nu sunt niciodată_ respinse automat. Ambele sunt gestionate în același fel: ele determină driverul să producă un dialog de alertă deasupra interfeței AAPS, și de asemenea să anuleze orice comandă în derulare. The driver then switches to the "error" state (see [the Accu-Chek Combo pump screen contents above](#combov2-tab-contents)). Această stare nu permite executarea comenzilor. Utilizatorul trebuie să gestioneze eroarea de pe pompă; de exemplu, o eroare de ocluzie poate necesita înlocuirea canulei. Once the user took care of the error, normal operation can be resumed by tapping **Refresh** on the Accu-Chek Combo pump screen. Driverul se conectează apoi la pompa Combo și îi actualizează starea, verifică dacă vreo eroare mai este încă afișată pe ecran șamd. De asemenea, driverul reîmprospătează automat starea pompei după un timp, așa că apăsarea manuală a butonului nu este obligatorie.
+Alte avertismente _nu_ sunt respinse automat. De asemenea, erorile _nu sunt niciodată_ respinse automat. Ambele sunt gestionate în același fel: ele determină driverul să producă un dialog de alertă deasupra interfeței AAPS, și de asemenea să anuleze orice comandă în derulare. Apoi driverul trece în starea „eroare” (vedeți [conținutul ecranului pompei Accu-Chek Combo, mai sus](#combov2-tab-contents)). Această stare nu permite executarea comenzilor. Utilizatorul trebuie să gestioneze eroarea de pe pompă; de exemplu, o eroare de ocluzie poate necesita înlocuirea canulei. După ce utilizatorul a remediat eroarea, funcționarea normală poate fi reluată atingând **Actualizați** pe ecranul pompei Accu-Chek Combo. Driverul se conectează apoi la pompa Combo și îi actualizează starea, verifică dacă vreo eroare mai este încă afișată pe ecran șamd. De asemenea, driverul reîmprospătează automat starea pompei după un timp, așa că apăsarea manuală a butonului nu este obligatorie.
 
-Bolusarea este un caz special. Se face în modul de comandă Combo, care nu raportează în timpul bolusului că a apărut vreo alerta. În consecință, driverul nu poate respinge automat avertismentele _în timpul_ unui bolus. Aceasta înseamnă că, din păcate, pompa va emite semnale sonore până la terminarea bolusului. Alerta cea mai comună din timpul unui bolus este de obicei W1 "rezervor golit". **Don't** dismiss Combo warnings on the pump itself manually during a bolus. Riscați să întrerupeți bolusul. Driverul se va ocupa de avertisment odată ce bolusul s-a terminat.
+Bolusarea este un caz special. Se face în modul de comandă Combo, care nu raportează în timpul bolusului că a apărut vreo alerta. În consecință, driverul nu poate respinge automat avertismentele _în timpul_ unui bolus. Aceasta înseamnă că, din păcate, pompa va emite semnale sonore până la terminarea bolusului. Alerta cea mai comună din timpul unui bolus este de obicei W1 "rezervor golit". **Nu** închideți manual avertismentele Combo direct pe pompă în timpul unui bolus. Riscați să întrerupeți bolusul. Driverul se va ocupa de avertisment odată ce bolusul s-a terminat.
 
-Alertele care au loc în timp ce driverul nu este conectat la Combo nu vor fi observate de către driver. Combo nu are nici o modalitate de a împinge automat acea alertă la telefon; întotdeauna telefonul este cel care trebuie să inițieze conexiunea. În consecință, alerta va persista până când driverul se conectează la pompă. You can tap **Refresh** on the pump screen to trigger a connection and let the driver handle the alert right then and there (instead of waiting until AAPS itself decides to initiate a connection).
+Alertele care au loc în timp ce driverul nu este conectat la Combo nu vor fi observate de către driver. Combo nu are nici o modalitate de a împinge automat acea alertă la telefon; întotdeauna telefonul este cel care trebuie să inițieze conexiunea. În consecință, alerta va persista până când driverul se conectează la pompă. Puteți atinge **Actualizați** pe ecranul pompei pentru a declanșa o conectare și a lăsa driverul să trateze alerta pe loc (în loc să așteptați până când AAPS decide singur să inițieze o conexiune).
 
-**IMPORTANT**: Dacă are loc o eroare sau apare un avertisment care nu este unul dintre cele respinse automat, driverul intră în starea de eroare. În această stare, bucla **VA FI BLOCATĂ** până când starea pompei este reîmprospătată! It is unblocked after the pump status is updated (either by tapping **Refresh** or by the driver's eventual auto-update) and no error is shown anymore.
+**IMPORTANT**: Dacă are loc o eroare sau apare un avertisment care nu este unul dintre cele respinse automat, driverul intră în starea de eroare. În această stare, bucla **VA FI BLOCATĂ** până când starea pompei este reîmprospătată! Este deblocată după ce starea pompei este actualizată (fie atingând **Actualizați**, fie prin actualizarea automată eventuală a driverului) și nu mai este afișată nicio eroare.
 
 ## Lucruri despre care trebuie să fiți atent când utilizați Combo
 
@@ -251,27 +251,27 @@ Driverul face tot posibilul să se conecteze la Combo, și folosește câteva tr
 
 ### Cum se asigură buna derulare a operațiunilor
 
-* Purtați **întotdeauna telefonul inteligent cu dumneavoastră** și lăsați-l lângă pat noaptea. As your pump may lay behind or under your body while you sleep, a higher position (on a shelf or board) works best.
-* Asigurați-vă întotdeauna că bateria pompei este cât se poate de încărcată. See the battery section for tips regarding the battery.
-* Whenever possible, only operate the pump via the AAPS app. To facilitate this, activate the key lock on the pump under **PUMP SETTINGS / KEY LOCK / ON**. Tastele pompei trebuie folosite doar la schimbarea bateriei sau a cartușului.
+* Purtați **întotdeauna telefonul inteligent cu dumneavoastră** și lăsați-l lângă pat noaptea. Deoarece pompa poate ajunge în spatele sau sub corpul dumneavoastră în timpul somnului, cel mai bine este o poziție mai înaltă (pe un raft sau pe o scândură).
+* Asigurați-vă întotdeauna că bateria pompei este cât se poate de încărcată. Vedeți secțiunea despre baterie pentru sfaturi privind bateria.
+* Ori de câte ori este posibil, folosiți pompa numai prin aplicația AAPS. Pentru a facilita acest lucru, activați blocarea tastelor pe pompă la **PUMP SETTINGS / KEY LOCK / ON**. Tastele pompei trebuie folosite doar la schimbarea bateriei sau a cartușului.
 
 ![Blocarea tastelor](../images/combo/combo-tips-keylock.png)
 
 ### Pompă indisponibilă. Ce puteți face?
 
 #### Activați alarma de pompă indisponibilă
-* In **AAPS**, tap the **Settings** (gear) icon at the top right of the main screen, go to **Local alerts**, activate **Alert if pump is unreachable** and set **Pump unreachable threshold** to **31** minutes.
+* În **AAPS**, apăsați pictograma **Setări** (roată dințată) din dreapta sus a ecranului principal, mergeți la **Alerte locale**, activați **Alertă dacă pompa nu este accesibilă** și setați **Prag pompă inaccesibilă** la **31** de minute.
 * Acest lucru vă va oferi suficient timp pentru a nu declanșa alarma când părăsiți camera în timp ce telefonul dumneavoastră este lăsat pe birou, dar vă informează dacă pompa este indisponibilă pentru o perioadă de timp care depășește durata unei rate bazale temporare.
 
 #### Restabilire disponibilitate pompă
 
-* Când AAPS raportează o alarmă de **pompă indisponibilă**, mai întâi deblocați tastele și **apăsați orice tastă de pe pompă** (de exemplu tasta „jos”). As soon as the pump display has turned off, tap **Refresh** on the Accu-Chek Combo pump screen (**Manage** > **Pump**). De cele mai multe ori, comunicarea funcționează din nou.
+* Când AAPS raportează o alarmă de **pompă indisponibilă**, mai întâi deblocați tastele și **apăsați orice tastă de pe pompă** (de exemplu tasta „jos”). De îndată ce afișajul pompei s-a stins, apăsați **Actualizați** pe ecranul pompei Accu-Chek Combo (**Gestionați** > **Pompă**). De cele mai multe ori, comunicarea funcționează din nou.
 * Dacă acest lucru nu ajută, reporniți telefonul dumneavoastră inteligent. După repornire, AAPS va fi reactivat și o nouă conexiune va fi stabilită cu pompa.
 
 * Testele efectuate cu telefoane inteligente diferite au arătat că anumite telefoane inteligente declanșează mai des decât altele eroarea "pompă indisponibilă". Vedeți [Telefoane AAPS](#Phones-list-of-tested-phones) pentru telefoane inteligente testate cu succes.
 
 #### Cauzele fundamentale și consecințele erorilor frecvente de comunicare
-* Pe telefoanele cu **memorie mică** (sau **setări agresive de economisire a energiei**), AAPS este adesea închis. You can tell by the fact that the treatment buttons (QuickLaunch toolbar) on the main screen are not shown when opening AAPS because the system is initializing. Acest lucru poate declanșa "alarma de pompă indisponibilă" la pornire. În câmpul **Ultima conexiune** de pe ecranul pompei (**Gestionați** > **Pompă**) puteți verifica când a comunicat AAPS ultima dată cu pompa.
+* Pe telefoanele cu **memorie mică** (sau **setări agresive de economisire a energiei**), AAPS este adesea închis. Puteți observa acest lucru prin faptul că butoanele pentru tratamente (bara de instrumente QuickLaunch) de pe ecranul principal nu sunt afișate la deschiderea AAPS, deoarece sistemul se inițializează. Acest lucru poate declanșa "alarma de pompă indisponibilă" la pornire. În câmpul **Ultima conexiune** de pe ecranul pompei (**Gestionați** > **Pompă**) puteți verifica când a comunicat AAPS ultima dată cu pompa.
 
 ![Nicio conexiune cu pompa](../images/combo/combov2-tips-no-connection-to-pump.png)
 
@@ -279,21 +279,21 @@ Driverul face tot posibilul să se conecteze la Combo, și folosește câteva tr
 * De asemenea, crește probabilitatea de a cauza eroarea care determină pompa să respingă toate conexiunile primite până când se apasă un buton de pe pompă.
 
 ### Anularea ratei bazale temporare eșuează
-* Occasionally, AAPS cannot automatically cancel a **TBR CANCELED** alert. Then you have to either tap **Refresh** on the Accu-Chek Combo pump screen or the alarm on the pump will need to be confirmed.
+* Ocazional, AAPS nu poate anula automat o alertă **TBR CANCELED**. Atunci trebuie fie să apăsați **Actualizați** pe ecranul pompei Accu-Chek Combo, fie să confirmați alarma de pe pompă.
 
 ### Considerații despre bateria pompei
 
 #### Schimbarea bateriei
-* After a **low battery** alarm, the battery should be changed as soon as possible to always have enough energy for a reliable Bluetooth communication with the smartphone, even if the phone is within a wider distance of the pump.
+* După o alarmă de **baterie scăzută**, bateria trebuie schimbată cât mai curând posibil, pentru a avea întotdeauna suficientă energie pentru o comunicare Bluetooth fiabilă cu telefonul, chiar dacă telefonul se află la o distanță mai mare de pompă.
 * Chiar și după o alarmă **baterie scăzută**, bateria poate fi folosită pentru o perioadă semnificativă de timp. Cu toate acestea, se recomandă să aveți întotdeauna o baterie nouă cu dumneavoastră după ce o alarmă "baterie scăzută" a sunat.
-* Before changing the battery, press on the **Loop** symbol on the main screen and select **Suspend loop** for 1 hour.
-* Wait for the phone to communicate with the pump and for the Bluetooth logo on the pump to fade.
+* Înainte de a schimba bateria, atingeți simbolul **Buclă** de pe ecranul principal și selectați **Suspendați bucla** pentru 1 oră.
+* Așteptați ca telefonul să comunice cu pompa și ca logo-ul Bluetooth de pe pompă să dispară.
 
 ![Bluetooth activat](../images/combo/combo-tips-compo.png)
 
 * Deblocați tastele pompei, puneți pompa în modul stop, confirmați o posibilă rată bazală temporară anulată și schimbați bateria rapid.
-* You don't need to re-set the pump's clock after the battery change: AAPS automatically updates the pump's date and time.
-* Then put the pump back in run mode and select **Resume** when pressing on the **Suspended Loop** icon on the main screen.
+* Nu trebuie să resetați ceasul pompei după schimbarea bateriei: AAPS actualizează automat data și ora pompei.
+* Apoi puneți pompa din nou în modul de funcționare și selectați **Reluați** când apăsați pictograma **Buclă suspendată** de pe ecranul principal.
 * AAPS va seta din nou o rată bazală temporară necesară la primirea următoarei valori a glicemiei.
 
 (Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)=
@@ -314,26 +314,26 @@ Dacă durata de viață a bateriei este semnificativ mai scurtă decât cea de m
 
 ### Bolus extins, bolus multiplu
 Algoritmul OpenAPS nu acceptă un bolus extins sau un bolus multiplu în paralel. Dar un tratament similar poate fi obținut prin următoarele alternative:
-* Use **e-Carbs** when entering carbs or using the Bolus wizard by entering the carbs of the full meal and the duration you expect the carbs to arrive as glucose in your blood. The system will then calculate small carbs equally distributed over the whole duration which will cause the algorithm to provide equivalent insulin dosing while still permanently checking the overall rise/decrease of the blood glucose level. Pentru o abordare de tip bolus multiplu, puteți de asemenea să combinați un bolus imediat mai mic cu carbohidrați extinși.
+* Folosiți **e-Carbs** când introduceți carbohidrații sau când folosiți Asistentul bolusare, introducând carbohidrații întregii mese și durata în care vă așteptați ca carbohidrații să ajungă ca glucoză în sânge. Sistemul va calcula apoi cantități mici de carbohidrați, distribuite uniform pe toată durata, ceea ce va face ca algoritmul să asigure o dozare echivalentă de insulină, verificând în același timp permanent creșterea/scăderea generală a glicemiei. Pentru o abordare de tip bolus multiplu, puteți de asemenea să combinați un bolus imediat mai mic cu carbohidrați extinși.
 * Înainte de masă, setați o țintă temporară **Mănânc în curând** de 80 mg/dL (4,4 mmol/L) pentru mai multe ore (apăsați ținta de pe ecranul principal sau **Gestionați** > **Țintă temporară**). Durata ar trebui să se bazeze pe intervalul pe care l-ați alege pentru un bolus extins. Acest lucru vă va menține ținta mai mică decât de obicei și, prin urmare, va crește cantitatea de insulină furnizată.
-* Then use the **Bolus wizard** to enter the full carbs of the meal, but do not directly apply the values it suggests. Dacă un bolus multiplu urmează să fie administrat, corectați în jos dozajul de insulină. În funcție de masă, algoritmul trebuie acum să furnizeze SMB suplimentare sau rate bazale temporare mai mari pentru a contracara creșterea glicemiei. Here, the safety limitation of the basal rate (Max U/h, Maximum basal IOB) should be very carefully experimented with and, if necessary, temporarily changed.
+* Apoi folosiți **Asistentul bolusare** pentru a introduce toți carbohidrații mesei, dar nu aplicați direct valorile pe care le sugerează. Dacă un bolus multiplu urmează să fie administrat, corectați în jos dozajul de insulină. În funcție de masă, algoritmul trebuie acum să furnizeze SMB suplimentare sau rate bazale temporare mai mari pentru a contracara creșterea glicemiei. Aici, limita de siguranță a ratei bazale (Max U/h, IOB bazal maxim) trebuie experimentată cu foarte mare atenție și, dacă este necesar, modificată temporar.
 
-* Don't use the extended or multiwave bolus directly on the pump. The driver does not support them (see [Before you begin](#combov2-before-you-begin)); if a multiwave bolus is given on the pump anyway, **AAPS** records it from the pump history as a normal bolus plus an extended bolus, so it is counted in IOB. An extended bolus does not work in a closed loop environment (see [this page](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) for details).
+* Nu folosiți bolusul extins sau multiplu direct pe pompă. Driverul nu le suportă (vedeți [Înainte să începeți](#combov2-before-you-begin)); dacă totuși se administrează un bolus multiplu direct pe pompă, **AAPS** îl înregistrează din istoricul pompei ca un bolus normal plus un bolus extins, astfel încât este luat în calcul în IOB. Un bolus extins nu funcționează într-un mediu de buclă închisă (vedeți [această pagină](#extended-bolus-and-why-they-wont-work-in-closed-loop-environment) pentru detalii).
 
 ### Alarme la administrarea bolusului
-* After each bolus, the driver reads the pump's bolus history. This is a safety mechanism to correctly calculate insulin on board (IOB), even when a bolus is delivered directly from the pump.
-* Înainte de un bolus, dacă istoricul pompei conține un bolus despre care **AAPS** nu știa (de exemplu, un bolus administrat direct pe pompă), bolusul cerut **nu este administrat**, deoarece a fost calculat fără acea insulină. **AAPS** afișează **Istoricul pompei conține un bolus despre care AAPS nu știa. The requested bolus was not given...** Check the bolus history on the pump and your IOB. Dacă este încă nevoie de un bolus, calculați-l din nou. This also applies when the unknown bolus is found on a new connection.
+* După fiecare bolus, driverul citește istoricul de bolusuri al pompei. Acesta este un mecanism de siguranță pentru calcularea corectă a insulinei active (IOB), chiar și atunci când un bolus este administrat direct de pe pompă.
+* Înainte de un bolus, dacă istoricul pompei conține un bolus despre care **AAPS** nu știa (de exemplu, un bolus administrat direct pe pompă), bolusul cerut **nu este administrat**, deoarece a fost calculat fără acea insulină. **AAPS** afișează **Istoricul pompei conține un bolus despre care AAPS nu știa. Bolusul cerut nu a fost administrat...** Verificați istoricul bolusurilor din pompă și IOB. Dacă este încă nevoie de un bolus, calculați-l din nou. Acest lucru se aplică și atunci când bolusul necunoscut este găsit la o conexiune nouă.
 * Dacă bolusul a fost administrat, dar istoricul pompei conținea și alte bolusuri despre care **AAPS** nu știa, acestea sunt înregistrate acum, iar **AAPS** vă cere să verificați IOB înainte de următorul bolus.
-* If the connection to the pump is lost **during** a bolus, **AAPS** does not record 0 U: it shows how much the pump had given by then and warns that the pump may still give the rest. **Do not bolus again.** **AAPS** reads the real amount from the pump history at the next connection.
-* If the connection is lost while **AAPS** sends the bolus, it is not known whether the pump got it. Check the bolus history on the pump before the next bolus.
-* Dacă **AAPS** nu poate confirma că un bolus a fost administrat, afișează **Administrarea bolusului a eșuat. Se pare că nu a fost administrat niciun bolus. To be sure, please check the pump to avoid a double bolus and then bolus again.** Boluses are never retried automatically.
+* Dacă se pierde conexiunea cu pompa **în timpul** unui bolus, **AAPS** nu înregistrează 0 U: afișează cât administrase pompa până atunci și avertizează că pompa ar putea încă administra restul. **Nu administrați din nou un bolus.** **AAPS** citește cantitatea reală din istoricul pompei la următoarea conexiune.
+* Dacă se pierde conexiunea în timp ce **AAPS** trimite bolusul, nu se știe dacă pompa l-a primit. Verificați istoricul bolusurilor de pe pompă înainte de următorul bolus.
+* Dacă **AAPS** nu poate confirma că un bolus a fost administrat, afișează **Administrarea bolusului a eșuat. Se pare că nu a fost administrat niciun bolus. Pentru siguranță, verificați pompa, ca să evitați un bolus dublu, și apoi administrați din nou bolusul.** Bolusurile nu sunt reîncercate niciodată automat.
 
 ## Unde să obțineți ajutor
 
 Driverul Combo este dezvoltat de comunitate, pe bază de **voluntariat**. Înainte de a cere ajutor, vă rugăm:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
+1. **Citiți** secțiunea relevantă din această documentație pentru a confirma cum este destinată să funcționeze funcția.
 2. **Întrebați** pe canalul *#AAPS* de pe [Discord](https://discord.gg/4fQUWHZ4Mw) sau pe unul dintre celelalte [canale ale comunității](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+3. **Raportați o eroare** căutând printre [problemele existente](https://github.com/nightscout/AndroidAPS/issues); dacă a dumneavoastră nu este listată, deschideți o [problemă nouă](https://github.com/nightscout/AndroidAPS/issues) și atașați [fișierele de jurnal](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Când cereți ajutor, includeți marca și modelul telefonului, versiunea de Android, versiunea **AAPS** și o descriere simplă a problemei (ce s-a schimbat, când a funcționat ultima dată).
