@@ -1,6 +1,6 @@
 (generaltroubleshooting)=
 
-# Troubleshooting
+# 문제 해결
 
 **무언가 작동하지 않으면 여기에서 시작하십시오.** 문제 해결 정보는 문서의 여러 페이지에 나뉘어 있습니다. 이 페이지는 그 정보를 한곳에 모읍니다. 가장 흔한 문제를 해결하도록 돕는 링크를 주제별로 정리한 모음입니다.
 
@@ -115,7 +115,7 @@ Android에는 기본으로 켜져 있는 배터리 절약 설정이 있습니다
 
 * "battery"(배터리)를 선택하십시오.
 
-  ![Battery](../images/troubleshooting/samsung/Samsung04_Battery.png)
+  ![배터리](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
 * "Unrestricted"(제한 없음)로 설정하십시오(일부 이전 Android 버전에서는 "Not optimized"(최적화되지 않음)라고 합니다).
 
