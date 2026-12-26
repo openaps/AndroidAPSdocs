@@ -41,6 +41,8 @@
 
 **Простий режим** увімкнено за замовчуванням, коли ви вперше встановлюєте **AAPS**. У **простому режимі** багато налаштувань приховано, а параметри замінено заздалегідь заданими значеннями. Вимкніть простий режим, коли освоїте інтерфейс і налаштування **AAPS**.
 
+While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+
 **Підтримка концентрації інсуліну**
 
 - Вмикає підтримку різних концентрацій інсуліну (U50, U200, ...). Вмикайте це, лише якщо ви справді використовуєте концентрацію, відмінну від U100, і уважно прочитайте попередження.
@@ -321,9 +323,28 @@
 
 Простіше кажучи: алгоритм «знає», як *має* поводитися ваша ГК під дією поточної дози інсуліну тощо. Щоразу, коли є позитивне відхилення від очікуваної поведінки, частина вуглеводів вважається засвоєною. Велика зміна = багато вуглеводів тощо.
 
-min_5m_carbimpact задає типовий вплив засвоєння вуглеводів за 5 хвилин. Повний опис параметра див. у [документації OpenAPS про налаштування та параметри безпеки](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
 
-Стандартне значення для AMA – 3, для SMB – 8.
+To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+
+For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+
+There are two settings, each with its own default. Both take values from 1 to 12:
+
+- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
+- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+
+You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
+- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+
+Change the value in small steps, and watch your COB and BG after meals for several days.
+```
+
+If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
 
 Графік COB на головному екрані показує, коли використовується min_5m_carbimpact: уздовж верхнього краю кривої COB з'являються помаранчеві точки.
 
@@ -352,7 +373,7 @@ min_5m_carbimpact задає типовий вплив засвоєння вуг
 
 Параметри тут залежать від того, який драйвер помпи ви вибрали в [Конфігурація > Помпа](#Config-Builder-pump). Спаруйте й налаштуйте помпу згідно з [інструкціями для вашої помпи](../Getting-Started/CompatiblePumps.md).
 
-Наприклад, для **Віртуальної помпи** розділ називається **Налаштування віртуальної помпи**. Ви вибираєте **Тип помпи**, який імітує віртуальна помпа, і чи вивантажувати її статус у Nightscout:
+Наприклад, для **Віртуальної помпи** розділ називається **Налаштування віртуальної помпи**. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
 
 ![Налаштування > Налаштування віртуальної помпи](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +416,7 @@ Websocket тримає з’єднання з Nightscout відкритим, т�
 - На основному телефоні вони працюють, лише поки ввімкнено **Дозволити керування з клієнтів** або Nightscout є джерелом ГК, бо лише тоді телефон тримає websocket відкритим.
 - Якщо джерело **CGM** є на вашому телефоні (наприклад, xDrip або BYODA), використовуйте його сповіщення замість сповіщень Nightscout.
 - Оголошення NS повторюють [оголошення](https://nightscout.github.io/nightscout/discover/#announcement) Nightscout у сповіщеннях **AAPS**.
+- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
 - Ви можете змінити поріг сповіщень про застарілі дані та термінових сповіщень про застарілі дані, коли з Nightscout певний час не надходять дані.
 
 ### Віддалене керування
