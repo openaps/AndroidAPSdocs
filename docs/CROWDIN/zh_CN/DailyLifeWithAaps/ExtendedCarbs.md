@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 在 Insight 泵上，如果使用了 [TBR 模拟](#Accu-Chek-Insight-Pump-settings-in-aaps)，扩展大剂量*不可用*。
 
-扩展大剂量运行期间，闭环以**开环**模式运行（主界面上的闭环图标会改变），扩展大剂量结束后，闭环会自动重新开启：
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![扩展大剂量运行期间主界面上的开环图标](../images/extended_bolus_main_screen.png)
 
