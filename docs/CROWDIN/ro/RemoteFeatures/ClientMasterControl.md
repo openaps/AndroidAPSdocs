@@ -1,7 +1,7 @@
 (client-master-control)= (master-client-control-signed-remote-control)=
-# Master ↔ Client control
+# Controlul dispozitiv principal ↔ client
 
-From **AAPS** version 4, a follower phone running **AAPSClient** can do much more than *announce* treatments through Nightscout: once it has been **paired** with the main phone, it can send **signed commands** that the main phone (the **master**) checks, confirms and executes — including delivering an **insulin bolus** on the master's pump.
+Începând cu versiunea 4 a **AAPS**, un telefon urmăritor care rulează **AAPSClient** poate face mult mai mult decât să *anunțe* tratamente prin Nightscout: după ce a fost **asociat** cu telefonul principal, poate trimite **comenzi semnate** pe care telefonul principal (**dispozitivul principal**) le verifică, le confirmă și le execută, inclusiv administrarea unui **bolus de insulină** cu pompa dispozitivului principal.
 
 Această pagină explică cum funcționează, cum se configurează și cum se folosește.
 
@@ -12,9 +12,9 @@ Această pagină explică cum funcționează, cum se configurează și cum se fo
 
 ```{admonition} Wording used on this page
 :class: note
-- **Master** = the main **AAPS** phone that owns the pump and runs the loop (the `full` app).
-- **Client** = an **AAPSClient** phone with no pump that follows and now also *controls* the master.
-- Ambele telefoane trebuie să fie conectate la **același site Nightscout**. All communication still travels through Nightscout — no direct connection between the phones is needed.
+- **Dispozitivul principal** = telefonul **AAPS** principal, care deține pompa și rulează bucla (aplicația `full`).
+- **Clientul** = un telefon cu **AAPSClient**, fără pompă, care urmărește dispozitivul principal și acum îl și *controlează*.
+- Ambele telefoane trebuie să fie conectate la **același site Nightscout**. Toată comunicarea trece în continuare prin Nightscout: nu este nevoie de o conexiune directă între telefoane.
 ```
 
 ---
@@ -23,114 +23,114 @@ Această pagină explică cum funcționează, cum se configurează și cum se fo
 
 ```{admonition} Coming from AAPS v3?
 :class: note
-In **AAPS** v3, **AAPSClient** could only write unsigned care-portal treatments to Nightscout, and could not deliver a bolus. Remote control now needs a one-time [pairing](#client_master_master_setup). Vedeți și [Ce s-a schimbat în AAPS v4](#v4changes-remote-control).
+În **AAPS** v3, **AAPSClient** putea scrie în Nightscout doar tratamente nesemnate din care-portal și nu putea administra un bolus. Controlul de la distanță are acum nevoie de o [asociere](#client_master_master_setup) făcută o singură dată. Vedeți și [Ce s-a schimbat în AAPS v4](#v4changes-remote-control).
 ```
 
-**AAPS** v4 folosește un canal dedicat **Client-Control**. It still rides on your Nightscout site (in the `settings` collection), but every message is **cryptographically signed** with a secret that only the two phones know. The secret is handed over once, during **pairing**, and replaced by a new one right after it, so it never travels in clear text.
+**AAPS** v4 folosește un canal dedicat **Client-Control**. Acesta merge tot prin site-ul dumneavoastră Nightscout (în colecția `settings`), dar fiecare mesaj este **semnat criptografic** cu un secret pe care îl cunosc doar cele două telefoane. Secretul este transmis o singură dată, în timpul **asocierii**, și este înlocuit cu unul nou imediat după aceea, deci nu circulă niciodată în text clar.
 
 Principiul de bază este **dispozitivul principal decide**:
 
-1. The client sends an *intent* (“bolus 2 U”, “start the Exercise scene”, “set this temp target”…).
-2. The **master** re-computes and **caps** the action against its **own** live data (profile, IOB, COB, current temp target, pump), and **authors the exact confirmation** the user will see.
-3. The client (or watch) shows the **master's** confirmation text — it never builds its own.
-4. On confirmation the master **executes once** and reports the result back to the client.
+1. Clientul trimite o *intenție* („bolus 2 U”, „pornește scenariul Activitate fizică”, „setează această țintă temporară”…).
+2. **Dispozitivul principal** recalculează și **limitează** acțiunea pe baza **propriilor** date actuale (profil, IOB, COB, ținta temporară curentă, pompă) și **redactează chiar el confirmarea** pe care o va vedea utilizatorul.
+3. Clientul (sau ceasul) afișează textul de confirmare al **dispozitivului principal**; nu își creează niciodată propriul text.
+4. După confirmare, dispozitivul principal **execută acțiunea o singură dată** și trimite rezultatul înapoi clientului.
 
 Ce înseamnă acest lucru pentru dumneavoastră:
 
 - **Comenzi semnate**: doar clienții pe care i-ați asociat pot trimite comenzi (secret de asociere și semnătură pentru fiecare client). Comenzile vechi sau retrimise sunt respinse.
-- **A role for each client**: you decide what each client may do, from *Read-only* to *Admin* — see [Client roles](#client-master-control-roles).
-- **Insulin bolus from a client**: the master delivers it on its pump, and the client shows the delivery progress.
-- **The master decides**: it caps every action against its own constraints and writes the confirmation shown on the client.
-- **Only paired clients change therapy**: the master does not take treatments or changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
-- **Each client gets its own Nightscout token** with only the rights a client needs — see [The client's own Nightscout token](#client-master-control-own-token).
-- **Master offline**: actions are blocked with a clear message.
-- **Revoking a client** takes one tap (per client), or use the master's switch to stop all clients.
+- **Un rol pentru fiecare client**: dumneavoastră decideți ce poate face fiecare client, de la *Doar citire* la *Administrator*; vedeți [Rolurile clienților](#client-master-control-roles).
+- **Bolus de insulină de pe un client**: dispozitivul principal îl administrează cu pompa sa, iar clientul afișează progresul administrării.
+- **Dispozitivul principal decide**: limitează fiecare acțiune conform propriilor restricții și scrie confirmarea afișată pe client.
+- **Numai clienții asociați schimbă terapia**: dispozitivul principal nu preia tratamente sau modificări introduse direct în Nightscout — vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode).
+- **Fiecare client primește propriul cod de acces Nightscout**, cu doar drepturile de care are nevoie un client; vedeți [Codul de acces Nightscout propriu al clientului](#client-master-control-own-token).
+- **Dispozitiv principal offline**: acțiunile sunt blocate, cu un mesaj clar.
+- **Revocarea unui client** se face cu o singură apăsare (pentru fiecare client) sau puteți folosi comutatorul dispozitivului principal pentru a opri toți clienții.
 
-Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **temporary target** (set & cancel), **profile switch**, **loop / running-mode** change, **temp basal** (set & cancel), **extended bolus** (set & cancel), **insulin selection**, and **[scenes](../DailyLifeWithAaps/Scenes.md)**. A subset of bidirectional **preferences** is also kept in sync between master and clients.
+Acțiuni care pot fi declanșate de pe un client: **bolus**, **carbohidrați / carbohidrați extinși (eCarbs)**, **țintă temporară** (setare și anulare), **schimbare de profil**, schimbarea **buclei / modului de funcționare**, **bazală temporară** (setare și anulare), **bolus extins** (setare și anulare), **selectarea insulinei** și **[scenarii](../DailyLifeWithAaps/Scenes.md)**. Un set de **preferințe** bidirecționale este de asemenea sincronizat între dispozitivul principal și clienți.
 
 ---
 
-## Roles and prerequisites
+## Roluri și cerințe
 
 ```{admonition} Before you start
 :class: important
 - **Dispozitivul principal** rulează versiunea normală `full` a **AAPS** și este conectat la pompa dumneavoastră.
-- The **master** uses **NSClientV3** with your Nightscout and is showing *connected*. Give it an **admin token** of your Nightscout: with it the master can make a token of its own for each client and show it to the client as a QR code.
-- The **client** runs **[AAPSClient](AapsClient.md)** (or **AAPSClient2** / **AAPSClient3** for further patients — see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). Trebuie să folosească **același** Nightscout. If you set it up with the master's QR code, the client gets its Nightscout address and token from the master; otherwise set up **NSClientV3** on it yourself first.
-- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. O comandă este validă doar câteva secunde: fără websockets, eșuează în loc să ajungă cu întârziere. A client always uses a websocket. The master uses one while **Allow client control** is on. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
+- **Dispozitivul principal** folosește **NSClientV3** cu Nightscout și afișează *conectat*. Dați-i un **cod de acces de administrator** al Nightscout: cu acesta, dispozitivul principal poate crea un cod de acces propriu pentru fiecare client și i-l poate afișa clientului ca cod QR.
+- **Clientul** rulează **[AAPSClient](AapsClient.md)** (sau **AAPSClient2** / **AAPSClient3** pentru alți pacienți; vedeți [Despre AAPSClient, AAPSClient2 și AAPSClient3](#remotecontrol-aapsclient-versions)). Trebuie să folosească **același** Nightscout. Dacă îl configurați cu codul QR al dispozitivului principal, clientul primește de la acesta adresa și codul de acces Nightscout; în caz contrar, configurați mai întâi dumneavoastră **NSClientV3** pe el.
+- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. O comandă este validă doar câteva secunde: fără websockets, eșuează în loc să ajungă cu întârziere. Un client folosește întotdeauna un websocket. Dispozitivul principal folosește unul cât timp **Permiteți controlul clientului** este activat. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
 ```
 
 Asocierea și sincronizarea sunt două lucruri diferite:
 
-- **Synchronization** (data: BG, treatments, profile) is set up as before — see [Synchronization](#RemoteControl_aapsclient). The master's QR code can do it for you on the client.
-- **Pairing** (control: the signed command channel described here) is the new step below.
+- **Sincronizarea** (datele: glicemie, tratamente, profil) se configurează ca înainte; vedeți [Sincronizare](#RemoteControl_aapsclient). Codul QR al dispozitivului principal o poate face în locul dumneavoastră pe client.
+- **Asocierea** (controlul: canalul de comenzi semnate descris aici) este pasul nou de mai jos.
 
 ---
 
 ## Configurare
 
 (client_master_master_setup)=
-### 1. On the master — enable control and add a client
+### 1. Pe dispozitivul principal: activați controlul și adăugați un client
 
 Pe dispozitivul principal, deschideți ecranul **Gestionați** și alegeți **Clienți autorizați**.
 
-Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). This is the master kill-switch: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
+Activați **Permiteți controlul clientului** (este **dezactivat** în mod implicit, și în [Modul simplu](#preferences-simple-mode)). Acesta este comutatorul de oprire al dispozitivului principal: cât timp este dezactivat, niciun client nu poate trimite comenzi, dar clienții asociați sunt păstrați, ca să îl puteți reactiva mai târziu. Același comutator se află și în setările NSClient, la **Control de la distanță**. Butonul **+** este afișat numai cât timp comutatorul este activat.
 
-![Authorized clients screen on the master](../images/v4/ClientMaster/authorized_clients_master.png)
+![Ecranul Clienți autorizați de pe dispozitivul principal](../images/v4/ClientMaster/authorized_clients_master.png)
 
-Tap the **+** button (bottom right) to add a client. În dialogul **Client nou**:
+Apăsați butonul **+** (jos, în dreapta) pentru a adăuga un client. În dialogul **Client nou**:
 
-1. Enter a **device name**, so you can recognize it in the list.
+1. Introduceți un **nume de dispozitiv**, ca să îl puteți recunoaște în listă.
 2. Alegeți **cum este configurat telefonul** (vedeți tabelul de mai jos).
-3. Choose its **[role](#client-master-control-roles)**. Nothing is selected for you: the right role depends on who uses the phone.
+3. Alegeți **[rolul](#client-master-control-roles)** lui. Nu este selectat nimic în locul dumneavoastră: rolul potrivit depinde de cine folosește telefonul.
 
 ![Dialogul Client nou pe dispozitivul principal: numele dispozitivului, cum este configurat telefonul și rolul său](../images/v4/ClientMaster/new_client_master.png)
 
-| Way                                | Ce primește telefonul nou                                                     | Use it when                                                                                                                    |
-| ---------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Cod QR: Nightscout și asociere** | the Nightscout address, its own Nightscout token and the pairing, in one scan | the new phone has a camera: the quickest way, nothing to type                                                                  |
-| **Cod QR: doar Nightscout**        | adresa Nightscout și propriul cod de acces Nightscout, fără asociere          | telefonul trebuie doar să **afișeze** date și să nu trimită niciodată comenzi                                                  |
-| **PIN**                            | the pairing only; it keeps the Nightscout settings it has                     | telefonul nu are cameră (sau dispozitivul principal nu poate crea coduri de acces); trebuie să fie deja conectat la Nightscout |
+| Metoda                             | Ce primește telefonul nou                                                                  | Folosiți-o când                                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Cod QR: Nightscout și asociere** | adresa Nightscout, propriul cod de acces Nightscout și asocierea, printr-o singură scanare | telefonul nou are cameră: cea mai rapidă metodă, nu trebuie să tastați nimic                                                   |
+| **Cod QR: doar Nightscout**        | adresa Nightscout și propriul cod de acces Nightscout, fără asociere                       | telefonul trebuie doar să **afișeze** date și să nu trimită niciodată comenzi                                                  |
+| **PIN**                            | doar asocierea; păstrează setările Nightscout pe care le are deja                          | telefonul nu are cameră (sau dispozitivul principal nu poate crea coduri de acces); trebuie să fie deja conectat la Nightscout |
 
-The two QR code ways need an **admin token** in the master's **NSClientV3** settings, because the master makes the client's token in Nightscout. Without one, the QR code options are shown but cannot be chosen, and the dialog says why; the **PIN** always works.
+Cele două metode cu cod QR au nevoie de un **cod de acces de administrator** în setările **NSClientV3** ale dispozitivului principal, deoarece dispozitivul principal creează în Nightscout codul de acces al clientului. Fără el, opțiunile cu cod QR sunt afișate, dar nu pot fi alese, iar dialogul spune de ce; **PIN**-ul funcționează întotdeauna.
 
 #### Cu un cod QR
 
-Tap **OK**: the master makes the client's Nightscout token and shows a **QR code**. A code that also pairs works for about **two minutes**; the screen counts down and closes by itself when the client has paired. Scan it on the new phone as described in [On the client](#client_master_client_setup).
+Apăsați **OK**: dispozitivul principal creează codul de acces Nightscout al clientului și afișează un **cod QR**. Un cod care realizează și asocierea funcționează aproximativ **două minute**; ecranul numără invers și se închide singur după ce clientul s-a asociat. Scanați-l pe telefonul nou, așa cum este descris la [Pe client](#client_master_client_setup).
 
 ```{admonition} The QR code is a secret
 :class: warning
-Anyone who sees the QR code can read your Nightscout, and a code that pairs also carries the pairing. Arătați-l doar telefonului nou. **AAPS** blocks screenshots while the code is on screen.
+Oricine vede codul QR poate citi Nightscout-ul dumneavoastră, iar un cod care asociază conține și asocierea. Arătați-l doar telefonului nou. **AAPS** blochează capturile de ecran cât timp codul este pe ecran.
 ```
 
-![The master's QR code screen with its countdown (code blurred)](../images/v4/ClientMaster/qr_code_master.png)
+![Ecranul cu codul QR al dispozitivului principal, cu numărătoarea inversă (codul este estompat)](../images/v4/ClientMaster/qr_code_master.png)
 
 #### Cu un PIN
 
-Tap **OK**: the master displays an 8-digit **pairing PIN**, shown in two groups of four (for example `1234 5678`). Acest PIN este **de unică folosință** și **expiră după aproximativ două minute**. La fel ca la codul QR, dispozitivul principal refuză un nume de client care se află deja în lista sa: fiecare client primește propriul cod de acces Nightscout, sub numele său.
+Apăsați **OK**: dispozitivul principal afișează un **PIN de asociere** din 8 cifre, în două grupuri de patru (de exemplu `1234 5678`). Acest PIN este **de unică folosință** și **expiră după aproximativ două minute**. La fel ca la codul QR, dispozitivul principal refuză un nume de client care se află deja în lista sa: fiecare client primește propriul cod de acces Nightscout, sub numele său.
 
-![Master pairing screen showing the one-time PIN (the PIN shown here is expired)](../images/v4/ClientMaster/pairing_pin_master.png)
+![Ecranul de asociere al dispozitivului principal cu PIN-ul de unică folosință (PIN-ul afișat aici a expirat)](../images/v4/ClientMaster/pairing_pin_master.png)
 
 ```{admonition} The pairing PIN is a secret
 :class: warning
-The PIN protects the pairing secret that is exchanged through Nightscout. Share it only with the device you are pairing, do not post it publicly, and let it expire if you do not use it. A fresh PIN can always be generated by tapping **+** again.
+PIN-ul protejează secretul de asociere care este schimbat prin Nightscout. Comunicați-l doar dispozitivului pe care îl asociați, nu îl publicați și lăsați-l să expire dacă nu îl folosiți. Puteți genera oricând un PIN nou apăsând din nou pe **+**.
 ```
 
 (client_master_client_setup)=
-### 2. On the client — pair with the master
+### 2. Pe client: asocierea cu dispozitivul principal
 
 #### Scanarea codului QR
 
 Puteți scana codul QR al dispozitivului principal în două locuri:
 
-- în **Asistentul de configurare** al clientului, la pasul „**Configurare de pe dispozitivul principal**”, care vine înaintea pasului Nightscout. One scan then sets up Nightscout and, with a code that pairs, also the pairing, so the setup is finished: the wizard closes and the home screen opens;
+- în **Asistentul de configurare** al clientului, la pasul „**Configurare de pe dispozitivul principal**”, care vine înaintea pasului Nightscout. O singură scanare configurează apoi Nightscout și, cu un cod care asociază, și asocierea, deci configurarea este terminată: asistentul se închide și se deschide ecranul principal;
 - oricând mai târziu, din **Gestionați → Asociați cu dispozitivul principal → Scanați codul QR**.
 
-Prima dată, **AAPSClient** cere permisiunea pentru **cameră**. If you refuse it, the screen says that the camera is needed, and you can allow it with **Try again** or pair with the PIN instead.
+Prima dată, **AAPSClient** cere permisiunea pentru **cameră**. Dacă o refuzați, ecranul spune că este necesară camera, iar o puteți permite cu **Încercați din nou** sau puteți asocia cu PIN-ul.
 
-Îndreptați camera spre cod. The client shows what the code does — the Nightscout address and, for a code that pairs, the master it pairs with — and asks "**Use this code?**". Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
+Îndreptați camera spre cod. Clientul arată ce face codul (adresa Nightscout și, pentru un cod care asociază, dispozitivul principal cu care se asociază) și întreabă „**Folosiți acest cod?**”. Apăsați **Folosiți**: clientul activează **NSClientV3** și își înlocuiește adresa Nightscout și codul de acces (token) cu cele din codul QR. Un cod care asociază asociază și telefonul; acesta îl salută pe dispozitivul principal imediat ce s-a conectat la Nightscout.
 
-![The client's Set up from the master wizard step](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
+![Pasul „Configurare de pe dispozitivul principal” din asistentul clientului](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
 ```{admonition} Scanning is available on Android
 :class: note
@@ -139,26 +139,26 @@ Un computer fără cameră: folosiți acolo PIN-ul.
 
 #### Introducerea PIN-ului
 
-On the client, open **Manage → Pair with master** (or the wizard step **Pair with master**, after the Nightscout step), **enter the 8-digit PIN** shown on the master and tap **Pair**. Clientul folosește PIN-ul pentru a prelua în siguranță oferta de asociere prin Nightscout, apoi întreabă „**Asociați cu acest dispozitiv principal?**” și afișează identificatorul dispozitivului principal. Tap **Pair** to confirm (see [Pairing with the master](#aapsclient-pairing-with-the-master) for a screenshot).
+Pe client, deschideți **Gestionați → Asociați cu dispozitivul principal** (sau pasul din asistent **Asociați cu dispozitivul principal**, după pasul Nightscout), **introduceți PIN-ul din 8 cifre** afișat pe dispozitivul principal și apăsați **Asociați**. Clientul folosește PIN-ul pentru a prelua în siguranță oferta de asociere prin Nightscout, apoi întreabă „**Asociați cu acest dispozitiv principal?**” și afișează identificatorul dispozitivului principal. Apăsați **Asociați** pentru a confirma (pentru o captură de ecran, vedeți [Asocierea cu dispozitivul principal](#aapsclient-pairing-with-the-master)).
 
-![Pair-with-master screen on the client before pairing — enter the PIN here](../images/v4/ClientMaster/pair_with_master_unpaired.png)
+![Ecranul de asociere cu dispozitivul principal pe client, înainte de asociere: introduceți aici PIN-ul](../images/v4/ClientMaster/pair_with_master_unpaired.png)
 
 #### După asociere
 
-Once a client is paired it sends a **Hello** to the master and appears in the master's **Authorized clients** list as **Active**, with a *“last seen”* time. The client knows its [role](#client-master-control-roles) from the pairing, so it shows the right buttons at once. O asociere făcută în Asistentul de configurare încheie asistentul. In the same step the two phones replace the pairing secret with a new one that never travelled (see [Security notes](#client-master-control-security)), and a client that was set up with the PIN gets its own Nightscout token (see [The client's own Nightscout token](#client-master-control-own-token)). A client can be paired with **one** master at a time; to pair with a different master, **Unpair** first.
+După ce un client este asociat, trimite un **Hello** dispozitivului principal și apare în lista **Clienți autorizați** a dispozitivului principal ca **Activ**, cu ora „*văzut ultima dată*”. Clientul își cunoaște [rolul](#client-master-control-roles) din asociere, deci afișează imediat butoanele potrivite. O asociere făcută în Asistentul de configurare încheie asistentul. În același pas, cele două telefoane înlocuiesc secretul de asociere cu unul nou, care nu a circulat niciodată (vedeți [Note de securitate](#client-master-control-security)), iar un client configurat cu PIN primește propriul cod de acces Nightscout (vedeți [Codul de acces Nightscout propriu al clientului](#client-master-control-own-token)). Un client poate fi asociat cu **un singur** dispozitiv principal la un moment dat; pentru a-l asocia cu alt dispozitiv principal, **dezasociați**-l mai întâi.
 
-![Pair-with-master screen on the client (already-paired state)](../images/v4/ClientMaster/pair_with_master_client.png)
+![Ecranul de asociere cu dispozitivul principal pe client (stare deja asociată)](../images/v4/ClientMaster/pair_with_master_client.png)
 
 ### 3. Gestionarea clienților
 
 Din ecranul **Clienți autorizați** al dispozitivului principal puteți oricând:
 
-- **Change the role** of a client with the row of four buttons under its name. Noul rol se aplică imediat, fără o nouă asociere.
-- **See which Nightscout token** a client writes with: "*Own Nightscout token*" is what you want. A red line "*Uses the Nightscout token …, which has more rights than a client needs*" means the client still uses a token with more rights, usually your admin token — see [The client's own Nightscout token](#client-master-control-own-token).
-- **Revoke** a single client — tap the **trash** icon next to it. The client can no longer send commands until it is paired again. Its own Nightscout token is deleted too, so it can no longer read your Nightscout either.
-- **Stop all control** without losing the pairings — turn off **Allow client control**.
+- **Să schimbați rolul** unui client cu ajutorul rândului de patru butoane de sub numele său. Noul rol se aplică imediat, fără o nouă asociere.
+- **Să vedeți cu ce cod de acces Nightscout** scrie un client: „*Cod de acces Nightscout propriu*” este ceea ce doriți. O linie roșie „*Folosește codul de acces Nightscout …, care are mai multe drepturi decât îi trebuie unui client*” înseamnă că clientul folosește încă un cod de acces cu mai multe drepturi, de obicei codul dumneavoastră de administrator; vedeți [Codul de acces Nightscout propriu al clientului](#client-master-control-own-token).
+- **Să revocați** un singur client: apăsați pictograma **coș de gunoi** de lângă el. Clientul nu mai poate trimite comenzi până când este asociat din nou. Și propriul său cod de acces Nightscout este șters, deci nici nu mai poate citi Nightscout-ul dumneavoastră.
+- **Să opriți tot controlul** fără a pierde asocierile: dezactivați **Permiteți controlul clientului**.
 
-Phones set up with **QR code: Nightscout only** are listed below the clients, under "**Read Nightscout only**". For each of them you can show the QR code again (to set up the same phone again) or delete its token, which ends its access to your Nightscout.
+Telefoanele configurate cu **Cod QR: doar Nightscout** sunt listate sub clienți, la „**Doar citire Nightscout**”. Pentru fiecare dintre ele puteți afișa din nou codul QR (pentru a configura din nou același telefon) sau puteți șterge codul de acces, ceea ce încheie accesul său la Nightscout.
 
 ![Clienți autorizați cu un client asociat (butoane de rol, cod de acces Nightscout propriu) și un telefon la Doar citire Nightscout](../images/v4/ClientMaster/authorized_clients_roles.png)
 
@@ -167,37 +167,37 @@ Phones set up with **QR code: Nightscout only** are listed below the clients, un
 (client-master-control-roles)=
 ## Rolurile clienților
 
-Fiecare client asociat are un **rol**. The master checks it for every command, and the client shows only what its role allows. Un rol nou se aplică imediat, fără o nouă asociere. The roles build on each other: each one can do everything the one before it can.
+Fiecare client asociat are un **rol**. Dispozitivul principal îl verifică pentru fiecare comandă, iar clientul afișează doar ce permite rolul său. Un rol nou se aplică imediat, fără o nouă asociere. Rolurile se adaugă unul peste altul: fiecare poate face tot ce poate face cel dinaintea lui.
 
 | Rol               | Clientul poate                                                                                                                                                                                                                                                                        |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Doar citire**   | doar să afișeze date. It stays paired, so it is ready when you give it a higher role.                                                                                                                                                                                                 |
-| **Mese**          | give a bolus, use the bolus wizard and QuickWizard, enter carbs, and stop a running bolus. Carbohidrații introduși aici pot face bucla să administreze mai multă insulină.                                                                                                            |
+| **Doar citire**   | doar să afișeze date. Rămâne asociat, deci este gata când îi dați un rol mai înalt.                                                                                                                                                                                                   |
+| **Mese**          | să administreze un bolus, să folosească asistentul de bolusare și Asistentul Rapid, să introducă carbohidrați și să oprească un bolus în desfășurare. Carbohidrații introduși aici pot face bucla să administreze mai multă insulină.                                                 |
 | **Îngrijitor**    | să facă tot ce face un utilizator în **AAPS**: ținte temporare, schimbări de profil și de insulină, modul buclei, bazală temporară, bolus extins, scenarii, evenimente Careportal, calibrări, lista de alimente și eliminarea înregistrărilor. Nu poate schimba setări sau presetări. |
-| **Administrator** | do everything, settings and presets included (QuickWizard, temp target presets, scenes, profiles, automation, insulin).                                                                                                                                                               |
+| **Administrator** | să facă orice, inclusiv setări și presetări (Asistent Rapid, presetări de ținte temporare, scenarii, profiluri, automatizare, insulină).                                                                                                                                              |
 
-The **(i)** at the top of the **Authorized clients** screen shows the same explanation. On the client, **Manage → Pair with master** shows the phone's own role.
+**(i)** din partea de sus a ecranului **Clienți autorizați** arată aceeași explicație. Pe client, **Gestionați → Asociați cu dispozitivul principal** arată rolul propriu al telefonului.
 
 ---
 
 (client-master-control-hardened-mode)=
-## What the master takes from Nightscout
+## Ce preia dispozitivul principal din Nightscout
 
-The master takes changes only from paired clients. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
+Dispozitivul principal preia modificări numai de la clienții asociați. **Nu** preia tratamente, ținte temporare, modificări de profil, schimbări ale modului de funcționare sau ștergeri făcute direct în Nightscout, de exemplu pe site-ul Nightscout sau în alte aplicații. Până la **AAPS** 4.0.1 acest lucru se numea **mod securizat** și era activ numai cât timp **Permiteți controlul clientului** era activat. De la **AAPS** 4.0.2 este singurul mod în care funcționează dispozitivul principal, deci nu există setări pentru el.
 
-- The master always **uploads** all its data to Nightscout, BG included.
-- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- Dispozitivul principal **încarcă** întotdeauna toate datele sale în Nightscout, inclusiv glicemia.
+- Dacă dispozitivul principal își primește **glicemia din Nightscout** (sursa de glicemie **NSClient**), preia glicemia de acolo, dar nu și calibrările.
 - Preia lista de **alimente** din Nightscout și încarcă propriile modificări de alimente. Este singurul telefon care scrie alimente în Nightscout: un client asociat modifică alimentele prin dispozitivul principal. Un aliment șters direct în Nightscout poate rămâne pe dispozitivul principal, așa că eliminați alimentele în **AAPS**. Vedeți [Alimentele sunt partajate prin Nightscout](#v4changes-food-sync).
-- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
-- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
-- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
-- [SMS commands](SMSCommands.md) are not affected.
+- Pentru a încărca istoricul pe un dispozitiv principal **nou**, folosiți **Sincronizare completă** în **NSClientV3**. Aceasta preia numai datele pe care le-a scris un dispozitiv principal **AAPS**: glicemie, tratamente și profiluri. Nightscout știe ce cod de acces (token) a scris fiecare înregistrare, iar dispozitivul principal caută codurile de acces care au scris date de pompă. Datele din alte aplicații nu sunt preluate și nici datele salvate prin vechiul Nightscout API v1 (de exemplu un profil salvat în editorul de profil Nightscout).
+- Dacă aveți nevoie de tot ce este în Nightscout, puneți un fișier gol numit `full_sync_all` (fără extensie) în subdosarul `extra` al dosarului AAPS (de obicei `AAPS/extra`), apoi porniți **Sincronizare completă**. Această singură sincronizare completă preia totul, iar **AAPS** șterge fișierul. Nu este nevoie să reporniți **AAPS**.
+- Dispozitivul principal păstrează un **websocket** deschis numai cât timp **Permiteți controlul clientului** este activat sau își primește glicemia din Nightscout. Altfel verifică Nightscout la fiecare 5 minute, iar alarmele și anunțurile Nightscout nu sunt afișate în **AAPS**.
+- [Comenzi prin mesaje SMS](SMSCommands.md) nu sunt afectate.
 
-A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
+Un client preia totul din Nightscout, ca înainte. Un client neasociat doar afișează datele. Un client asociat schimbă ceva pe dispozitivul principal numai cu comenzi semnate.
 
 ```{admonition} Why
 :class: note
-Tot ce trimite un client asociat este semnat, verificat și confirmat de dispozitivul principal. Un tratament introdus pe site-ul Nightscout nu este: oricine are drept de scriere în Nightscout-ul dumneavoastră l-ar putea adăuga. This way only signed commands can change what the master does.
+Tot ce trimite un client asociat este semnat, verificat și confirmat de dispozitivul principal. Un tratament introdus pe site-ul Nightscout nu este: oricine are drept de scriere în Nightscout-ul dumneavoastră l-ar putea adăuga. Astfel, numai comenzile semnate pot schimba ce face dispozitivul principal.
 ```
 
 ---
@@ -205,64 +205,64 @@ Tot ce trimite un client asociat este semnat, verificat și confirmat de dispozi
 (client-master-control-own-token)=
 ## Codul de acces Nightscout propriu al clientului
 
-A client does not need an admin token. It only reads your Nightscout and sends its commands to the master through it; it uploads nothing itself. So the master gives each client a Nightscout token of its own, with just these rights:
+Un client nu are nevoie de un cod de acces de administrator. Doar citește Nightscout-ul dumneavoastră și își trimite prin el comenzile către dispozitivul principal; el nu încarcă nimic. De aceea dispozitivul principal dă fiecărui client un cod de acces Nightscout propriu, cu doar aceste drepturi:
 
-- read everything,
-- write to the `settings` collection, the channel to the master,
-- snooze Nightscout alarms.
+- să citească tot,
+- să scrie în colecția `settings`, canalul către dispozitivul principal,
+- să amâne alarmele Nightscout.
 
-Codul de acces aparține unui rol Nightscout numit **`aaps-client`**, pe care dispozitivul principal îl creează prima dată când are nevoie de el. You can see the role and the tokens (named `aaps-` and the client's name) in the **Admin tools** of your Nightscout site. If the role is changed there, the master sets it back the next time it makes a token or you open **Authorized clients**.
+Codul de acces aparține unui rol Nightscout numit **`aaps-client`**, pe care dispozitivul principal îl creează prima dată când are nevoie de el. Puteți vedea rolul și codurile de acces (numite `aaps-` și numele clientului) în **Admin tools** de pe site-ul dumneavoastră Nightscout. Dacă rolul este schimbat acolo, dispozitivul principal îl readuce la forma corectă data viitoare când creează un cod de acces sau când deschideți **Clienți autorizați**.
 
 Cum primește un client codul de acces:
 
-- **Set up with a QR code**: the token is in the code.
-- **Paired with the PIN** (or paired before this existed): after pairing, the master sends the client its own token through the paired channel, encrypted. The client first checks that a login with it works, then uses it instead of the token it had. This needs an admin token on the master; without one, the client keeps its token, and its card on the master shows the red line.
+- **Configurat cu un cod QR**: codul de acces se află în cod.
+- **Asociat cu PIN** (sau asociat înainte să existe această funcție): după asociere, dispozitivul principal îi trimite clientului propriul cod de acces prin canalul asociat, criptat. Clientul verifică mai întâi că o autentificare cu acesta funcționează, apoi îl folosește în locul codului de acces pe care îl avea. Pentru aceasta este nevoie de un cod de acces de administrator pe dispozitivul principal; fără el, clientul își păstrează codul, iar cardul său de pe dispozitivul principal afișează linia roșie.
 
-**Un client își păstrează propriul cod de acces.** După ce dispozitivul principal a văzut un client scriind cu propriul cod de acces, preia comenzile acelui client doar cu acel cod. A command written with another token (for example an admin token typed into the client later, or another client's token) is refused, even though the client is paired, and the client says "*The master refused it: this phone writes to Nightscout with another token than its own*". Its card on the master says so in red. The client still shows as online, so you can see what is wrong. To fix it, remove the client on the master and add it again.
+**Un client își păstrează propriul cod de acces.** După ce dispozitivul principal a văzut un client scriind cu propriul cod de acces, preia comenzile acelui client doar cu acel cod. O comandă scrisă cu alt cod de acces (de exemplu un cod de administrator introdus ulterior în client sau codul altui client) este refuzată, chiar dacă clientul este asociat, iar clientul afișează „*Dispozitivul principal a refuzat-o: acest telefon scrie în Nightscout cu alt cod de acces decât cel propriu*”. Cardul său de pe dispozitivul principal spune asta în roșu. Clientul apare în continuare ca online, ca să puteți vedea ce nu este în regulă. Pentru a remedia, eliminați clientul de pe dispozitivul principal și adăugați-l din nou.
 
-The master never deletes or changes a Nightscout token it did not make (one with other roles than `aaps-client`): those are yours. It deletes a client's own token when you remove the client.
+Dispozitivul principal nu șterge și nu schimbă niciodată un cod de acces Nightscout pe care nu l-a creat el (unul cu alte roluri decât `aaps-client`): acelea sunt ale dumneavoastră. Șterge codul de acces propriu al unui client când eliminați clientul.
 
 ---
 
-## Using remote control
+## Folosirea controlului de la distanță
 
-### Triggering an action from the client
+### Declanșarea unei acțiuni de pe client
 
-Use the client exactly as you would the phone itself: open **Carbs**, **Insulin**, **Temp Target**, **Profile**, **Scenes**, the **Manage** sheet, etc., and fill in the values.
+Folosiți clientul exact ca pe telefonul principal: deschideți **Carbohidrați**, **Insulină**, **Țintă temporară**, **Profil**, **Scenarii**, foaia **Gestionați** etc. și completați valorile.
 
-When you confirm, the client briefly shows **“Contacting master…”**, the **master** computes and caps the action, and the client then displays the **master's own confirmation** — the exact lines, values and colors the master would show on its own screen. Review them and tap **OK** to go ahead.
+Când confirmați, clientul afișează scurt **„Se contactează dispozitivul principal…”**, **dispozitivul principal** calculează și limitează acțiunea, iar clientul afișează apoi **confirmarea proprie a dispozitivului principal**: exact aceleași rânduri, valori și culori pe care dispozitivul principal le-ar afișa pe propriul ecran. Verificați-le și apăsați **OK** pentru a continua.
 
-![A scene confirmation authored by the master and shown on the client](../images/v4/ClientMaster/confirmation_master_authored.png)
+![O confirmare de scenariu redactată de dispozitivul principal și afișată pe client](../images/v4/ClientMaster/confirmation_master_authored.png)
 
-The same applies to a simple carbs entry — the amount shown for confirmation is the one the master computed:
+Același lucru se aplică și unei simple introduceri de carbohidrați: cantitatea afișată pentru confirmare este cea calculată de dispozitivul principal:
 
-![Carbs confirmation authored by the master](../images/v4/ClientMaster/carbs_confirmation_client.png)
+![Confirmare de carbohidrați redactată de dispozitivul principal](../images/v4/ClientMaster/carbs_confirmation_client.png)
 
 După ce confirmați, dispozitivul principal execută acțiunea o singură dată, iar rezultatul este afișat înapoi pe client.
 
 ### Bolus de insulină de pe un client
 
-This is the main new capability in v4. A bolus started on a client is **delivered by the master on its pump**; the master caps it against its own constraints, and the client shows **live delivery progress** while it runs (and an alarm if the pump reports a failure).
+Aceasta este principala capacitate nouă din v4. Un bolus pornit de pe un client este **administrat de dispozitivul principal cu pompa sa**; dispozitivul principal îl limitează conform propriilor restricții, iar clientul afișează **progresul administrării în timp real** cât timp rulează (și o alarmă dacă pompa raportează o defecțiune).
 
 ```{admonition} Boluses are always confirmed and capped on the master
 :class: note
-Un client nu decide niciodată singur cantitatea administrată. The master recomputes and caps it, you confirm the master-authored amount, and only then is it delivered.
+Un client nu decide niciodată singur cantitatea administrată. Dispozitivul principal o recalculează și o limitează, dumneavoastră confirmați cantitatea stabilită de dispozitivul principal și abia apoi este administrată.
 ```
 
 (clientmastercontrol-when-the-master-is-offline)=
-### When the master is offline
+### Când dispozitivul principal este offline
 
-If the master is not reachable (its phone is off/asleep, not connected to Nightscout, or websockets are down), control actions on the client are **blocked before anything is sent**, and you get a clear message. Nimic nu este aplicat pe jumătate.
+Dacă dispozitivul principal nu poate fi contactat (telefonul lui este oprit sau în repaus, nu este conectat la Nightscout sau websockets sunt căzute), acțiunile de control de pe client sunt **blocate înainte de a se trimite ceva**, iar primiți un mesaj clar. Nimic nu este aplicat pe jumătate.
 
-![Client message when the master is offline](../images/v4/ClientMaster/master_offline_error.png)
+![Mesajul clientului când dispozitivul principal este offline](../images/v4/ClientMaster/master_offline_error.png)
 
-The client re-checks reachability automatically and re-enables control once the master is back online.
+Clientul verifică automat din nou dacă dispozitivul principal poate fi contactat și reactivează controlul imediat ce acesta este din nou online.
 
 (clientmastercontrol-wear-os-on-a-client)=
 
 ### Wear OS (ceas) pe un client
 
-A watch paired to a **client** phone relays its actions through the client to the master (watch → client → master). Ceasul afișează rândurile de confirmare ale **dispozitivului principal** și rezultatul real, la fel ca telefonul. Setting up the watch is unchanged — see [Wear OS](../WearOS/WearOsSmartwatch.md).
+Un ceas asociat cu un telefon **client** își transmite acțiunile prin client către dispozitivul principal (ceas → client → dispozitiv principal). Ceasul afișează rândurile de confirmare ale **dispozitivului principal** și rezultatul real, la fel ca telefonul. Configurarea ceasului nu s-a schimbat; vedeți [Configurarea AAPS pe ceasul dumneavoastră Wear OS](../WearOS/WearOsSmartwatch.md).
 
 
 <!-- 📷 SCREENSHOT NEEDED (optional): watch confirmation screen relayed from the master,
@@ -271,39 +271,39 @@ A watch paired to a **client** phone relays its actions through the client to th
 ---
 
 (client-master-config-prefs)=
-## Changing configuration and preferences
+## Schimbarea configurației și a preferințelor
 
-Pairing does more than relay one-off actions — it also keeps the **configuration** and many **preferences** aligned between the master and its clients.
+Asocierea face mai mult decât să transmită acțiuni singulare: ține aliniate între dispozitivul principal și clienții săi și **configurația**, și multe dintre **preferințe**.
 
-### Configuration (which plugins are active)
+### Configurație (ce pluginuri sunt active)
 
-The active **plugins** (APS algorithm, sensitivity, smoothing, …) are chosen on the **master** and **mirrored** to every paired client. On a client these selections are marked with a small **mobile icon** in the [Configuration](#configuration_sync_icon) screen — change them on the master and the clients follow automatically and vice versa.
+**Pluginurile** active (algoritmul APS, sensibilitatea, netezirea, …) se aleg pe **dispozitivul principal** și sunt **oglindite** pe fiecare client asociat. Pe un client, aceste selecții sunt marcate cu o mică **pictogramă de telefon mobil** în ecranul [Configurație](#configuration_sync_icon): le schimbați pe dispozitivul principal, iar clienții le urmează automat, și invers.
 
-On a client, the mobile icon appears on *Smoothing*, *Calibration*, *Sensitivity detection* and *APS* (synced from the master), but not on *Communication*:
+Pe un client, pictograma de telefon mobil apare la *Netezire*, *Calibrare*, *Detectare sensibilitate* și *APS* (sincronizate de la dispozitivul principal), dar nu la *Comunicare*:
 
-![Configuration list on a client — the mobile icon marks the categories synced with the master](../images/v4/ClientMaster/configuration_client.png)
+![Lista Configurație pe un client: pictograma de telefon mobil marchează categoriile sincronizate cu dispozitivul principal](../images/v4/ClientMaster/configuration_client.png)
 
-Connection details that are unique to each device — most importantly the **NSClient Nightscout URL / access token** — are *not* synced. Each phone has its own; on a client they come from the master's QR code, or you set them yourself.
+Detaliile de conexiune care sunt unice pentru fiecare dispozitiv, mai ales **adresa Nightscout / codul de acces al NSClient**, *nu* sunt sincronizate. Fiecare telefon o are pe a lui; pe un client provin din codul QR al dispozitivului principal sau le setați dumneavoastră.
 
 ### Profiluri
 
-Your **profile list** is also kept in sync between the master and its paired clients. On a paired client, **Manage → Profile** shows the same profiles as the master; you can **edit** a profile or **activate** one, and — like every other command — the change is sent to the **master**, applied there, and synced back.
+**Lista de profiluri** este de asemenea sincronizată între dispozitivul principal și clienții săi asociați. Pe un client asociat, **Gestionați → Profil** arată aceleași profiluri ca dispozitivul principal; puteți **edita** un profil sau puteți **activa** unul și, ca la orice altă comandă, schimbarea este trimisă **dispozitivului principal**, aplicată acolo și sincronizată înapoi.
 
-The first time you activate a profile on a newly installed client, the client may show "*No insulin is in use yet*" and ask you to **select the insulin**. Choose the insulin that is active on the master (**Manage → Insulin settings** on the master shows it).
+Prima dată când activați un profil pe un client instalat recent, clientul poate afișa „*Nu este încă folosită nicio insulină*” și vă poate cere să **selectați insulina**. Alegeți insulina care este activă pe dispozitivul principal (o arată **Gestionați → Setări insulină** pe dispozitivul principal).
 
-On a client that is **not paired**, the Profile screen is still available but **view-only**: the client shows the profiles it receives through Nightscout (it needs them for its own calculations), but there is no edit or activate button — there is no master to send the change to.
+Pe un client care **nu este asociat**, ecranul Profil este în continuare disponibil, dar **numai pentru vizualizare**: clientul afișează profilurile pe care le primește prin Nightscout (are nevoie de ele pentru propriile calcule), dar nu există buton de editare sau de activare, deoarece nu există un dispozitiv principal căruia să i se trimită schimbarea.
 
 ### Preferințe
 
-A subset of **preferences** is **bidirectional**: you can change them on the **master or on a paired client**, and the change is synchronized to the other side. When you change such a preference on a client, it is sent to the master over the signed channel, applied there, and the authoritative value is sent back — so what you see on the client is always what the master stored. If the same preference is changed on two devices at almost the same time, the **most recent edit wins**. For a setting with a slider, the new value is sent when you lift your finger.
+Un set de **preferințe** este **bidirecțional**: le puteți schimba pe **dispozitivul principal sau pe un client asociat**, iar schimbarea este sincronizată cu cealaltă parte. Când schimbați o astfel de preferință pe un client, aceasta este trimisă dispozitivului principal prin canalul semnat, aplicată acolo, iar valoarea autoritară este trimisă înapoi, deci ceea ce vedeți pe client este întotdeauna ceea ce a salvat dispozitivul principal. Dacă aceeași preferință este schimbată pe două dispozitive aproape în același timp, **câștigă modificarea cea mai recentă**. Pentru o setare cu cursor, valoarea nouă este trimisă când ridicați degetul.
 
-Inside the settings, the same small **mobile icon** marks the individual preferences that are synced. In the example below *Absorption cutoff* is synced (mobile icon), while settings without the icon are device-local:
+În setări, aceeași mică **pictogramă de telefon mobil** marchează preferințele individuale care sunt sincronizate. În exemplul de mai jos, *Limită de absorbție* este sincronizată (pictograma de telefon mobil), în timp ce setările fără pictogramă sunt locale dispozitivului:
 
-![A plugin's settings — the mobile icon marks the synced preferences](../images/v4/ClientMaster/preferences_synced_icon.png)
+![Setările unui plugin: pictograma de telefon mobil marchează preferințele sincronizate](../images/v4/ClientMaster/preferences_synced_icon.png)
 
 ```{admonition} The master must be online to change synced settings from a client
 :class: note
-Because the master is the authority for the stored value, editing a master-controlled configuration item or a bidirectional preference from a client requires the master to be **reachable**. When the master is offline those controls are disabled on the client (see [When the master is offline](#clientmastercontrol-when-the-master-is-offline)).
+Deoarece dispozitivul principal este autoritatea pentru valoarea salvată, editarea unui element de configurație controlat de dispozitivul principal sau a unei preferințe bidirecționale de pe un client cere ca dispozitivul principal să poată fi **contactat**. Când dispozitivul principal este offline, aceste comenzi sunt dezactivate pe client (vedeți [Când dispozitivul principal este offline](#clientmastercontrol-when-the-master-is-offline)).
 ```
 
 ---
@@ -313,19 +313,19 @@ Because the master is the authority for the stored value, editing a master-contr
 
 ```{admonition} How the channel is protected
 :class: tip
-- **Pairing secret**: the master hands it to the client once — protected by the PIN in a Nightscout document, or inside the QR code — and both store it encrypted.
-- **A new secret right after pairing**: the client's first message after pairing starts a key exchange, and from then on both phones use a secret that never travelled. A secret that someone may have seen (a photographed QR code, a PIN offer read from Nightscout) is of no use afterwards. Telefoanele asociate înainte să existe această funcție fac același lucru o dată, după actualizare.
-- **Fiecare comandă este semnată** (HMAC). The master rejects anything whose signature does not match a paired client.
-- **Replay is prevented** by a per-client monotonic counter, and every command **expires** after a short time-to-live.
-- **Drepturi minime în Nightscout**: fiecare client are [propriul cod de acces Nightscout](#client-master-control-own-token), care poate doar să citească și să scrie în canalul de control al clientului. Once it has used it, the master takes its commands only with that token. Removing the client deletes it.
-- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
-- **The master signs what it shares**: the settings, the client list and the "master is alive" sign that the master puts in Nightscout for its clients carry the master's signature. A client takes them only when the signature is the master's, so another client's token cannot change them. The client learns the master's key when it pairs, or from the QR code for a phone that only reads Nightscout. Un document refuzat apare în jurnalul NSClient ca „*✕ SETTINGS … refused*”.
-- **You stay in control**: give each client the [role](#client-master-control-roles) it needs, revoke a client with one tap, or disable everything with **Allow client control**.
+- **Secretul de asociere**: dispozitivul principal îl transmite clientului o singură dată, protejat de PIN într-un document Nightscout sau în interiorul codului QR, iar ambele îl salvează criptat.
+- **Un secret nou imediat după asociere**: primul mesaj al clientului după asociere pornește un schimb de chei și, de atunci, ambele telefoane folosesc un secret care nu a circulat niciodată. Un secret pe care l-ar fi putut vedea cineva (un cod QR fotografiat, o ofertă PIN citită din Nightscout) nu mai este util după aceea. Telefoanele asociate înainte să existe această funcție fac același lucru o dată, după actualizare.
+- **Fiecare comandă este semnată** (HMAC). Dispozitivul principal respinge orice a cărei semnătură nu corespunde unui client asociat.
+- **Retrimiterea este împiedicată** printr-un contor monoton pentru fiecare client, iar fiecare comandă **expiră** după o scurtă durată de viață.
+- **Drepturi minime în Nightscout**: fiecare client are [propriul cod de acces Nightscout](#client-master-control-own-token), care poate doar să citească și să scrie în canalul de control al clientului. După ce clientul l-a folosit, dispozitivul principal preia comenzile lui doar cu acel cod. Eliminarea clientului îl șterge.
+- **Numai modificări semnate**: dispozitivul principal ignoră modificările de terapie introduse direct în Nightscout (vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode)).
+- **Dispozitivul principal semnează ce partajează**: setările, lista de clienți și semnalul „dispozitivul principal este activ”, pe care dispozitivul principal le pune în Nightscout pentru clienții săi, poartă semnătura dispozitivului principal. Un client le preia doar când semnătura este a dispozitivului principal, deci codul de acces al altui client nu le poate schimba. Clientul află cheia dispozitivului principal când se asociază sau din codul QR, pentru un telefon care doar citește Nightscout. Un document refuzat apare în jurnalul NSClient ca „*✕ SETTINGS … refused*”.
+- **Rămâneți în control**: dați fiecărui client [rolul](#client-master-control-roles) de care are nevoie, revocați un client cu o singură apăsare sau dezactivați totul cu **Permiteți controlul clientului**.
 ```
 
 ```{admonition} After restoring a backup
 :class: warning
-If a client is restored from a backup that rolls its command counter backwards, the master will reject its next commands as replays. Simply **unpair and pair again** to recover.
+Dacă un client este restaurat dintr-o copie de rezervă care întoarce înapoi contorul său de comenzi, dispozitivul principal va respinge următoarele lui comenzi ca retrimise. Pur și simplu **dezasociați și asociați din nou** pentru a remedia.
 ```
 
 ---
@@ -342,12 +342,12 @@ Pentru probleme cu Nightscout / sincronizarea, vedeți mai întâi [Depanare NSC
 
 Dialogul spune de ce:
 
-- *Not an admin token*: give the master an admin token of your Nightscout, or add the client with the **PIN**.
-- *Not connected*: wait until the master shows *connected* in **NSClientV3**.
+- *Nu este un cod de administrator*: dați dispozitivului principal un cod de acces de administrator al Nightscout sau adăugați clientul cu **PIN**.
+- *Neconectat*: așteptați până când dispozitivul principal afișează *conectat* în **NSClientV3**.
 
 **„Nightscout are deja un cod de acces cu acest nume și cu alte drepturi”**
 
-One of your own Nightscout tokens is called `aaps-` and this name. Alegeți alt nume pentru client.
+Unul dintre propriile dumneavoastră coduri de acces Nightscout se numește `aaps-` și acest nume. Alegeți alt nume pentru client.
 
 **„Un client cu acest nume este deja în listă”**
 
@@ -355,15 +355,15 @@ Alegeți alt nume sau eliminați mai întâi acel client.
 
 **Clientul spune „Acest cod este de la o altă versiune AAPS”**
 
-Dispozitivul principal și clientul trebuie să ruleze **aceeași** versiune de **AAPS**. Update the older one.
+Dispozitivul principal și clientul trebuie să ruleze **aceeași** versiune de **AAPS**. Actualizați-l pe cel mai vechi.
 
 **Clientul spune „Acest cod a expirat”**
 
-A code that pairs works for about two minutes. Adăugați din nou clientul pe dispozitivul principal pentru a obține un cod nou.
+Un cod care asociază funcționează aproximativ două minute. Adăugați din nou clientul pe dispozitivul principal pentru a obține un cod nou.
 
 **Clientul spune „Acest telefon este deja asociat”**
 
-Unpair it first (**Manage → Pair with master → Unpair**), then scan again. Un cod **doar Nightscout** funcționează și pe un telefon asociat.
+Dezasociați-l mai întâi (**Gestionați → Asociați cu dispozitivul principal → Dezasociați**), apoi scanați din nou. Un cod **doar Nightscout** funcționează și pe un telefon asociat.
 
 **Asocierea este anulată cu „Secretul de asociere nu a putut fi salvat”**
 
@@ -385,7 +385,7 @@ Verificați dacă:
 
 - telefonul principal nu este în repaus și **AAPS** rulează,
 - ambele telefoane sunt conectate în **NSClientV3** la același site Nightscout,
-- **Allow client control** is on, on the master: only then does the master keep a websocket open.
+- **Permiteți controlul clientului** este activat pe dispozitivul principal: numai atunci dispozitivul principal păstrează un websocket deschis.
 
 Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Vedeți [Depanare NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,25 +395,25 @@ Dispozitivul principal verifică din nou fiecare comandă față de starea sa ac
 
 **Tratamentele introduse pe site-ul Nightscout nu sunt aplicate**
 
-This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Introduceți-le în schimb pe un client asociat.
+Acest lucru este de așteptat: dispozitivul principal nu preia modificări din Nightscout (vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode)). Introduceți-le în schimb pe un client asociat.
 
 ### Coduri de acces și setări Nightscout
 
 **Clientul spune „Dispozitivul principal a refuzat-o: acest telefon scrie în Nightscout cu alt cod de acces decât cel propriu”**
 
-The client used its own Nightscout token before and now writes with another one, for example after a token was typed into its Nightscout settings. Eliminați clientul de pe dispozitivul principal și adăugați-l din nou (vedeți [Codul de acces Nightscout propriu al clientului](#client-master-control-own-token)).
+Clientul a folosit înainte propriul cod de acces Nightscout și acum scrie cu altul, de exemplu după ce un cod de acces a fost introdus în setările sale Nightscout. Eliminați clientul de pe dispozitivul principal și adăugați-l din nou (vedeți [Codul de acces Nightscout propriu al clientului](#client-master-control-own-token)).
 
 **Cardul clientului afișează în roșu „Folosește codul de acces Nightscout …”**
 
-The client still writes with a token that has more rights than it needs. Dispozitivul principal îi trimite clientului, după asociere, codul de acces propriu al clientului, dar numai dacă dispozitivul principal are un cod de acces de administrator. Verificați codul de acces al dispozitivului principal sau configurați din nou clientul cu un cod QR.
+Clientul scrie în continuare cu un cod de acces care are mai multe drepturi decât îi trebuie. Dispozitivul principal îi trimite clientului, după asociere, codul de acces propriu al clientului, dar numai dacă dispozitivul principal are un cod de acces de administrator. Verificați codul de acces al dispozitivului principal sau configurați din nou clientul cu un cod QR.
 
 **Jurnalul NSClient de pe client afișează „✕ SETTINGS … refused”, iar setările lui nu mai urmează dispozitivul principal**
 
-Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). Un client asociat preia singur noua cheie data viitoare când se conectează la Nightscout. A phone that only reads Nightscout needs the master's QR code again (**Read Nightscout only → show the code**).
+Altcineva a scris documentul de setări al dispozitivului principal sau dispozitivul principal are o cheie nouă (de exemplu după ce datele lui au fost șterse). Un client asociat preia singur noua cheie data viitoare când se conectează la Nightscout. Un telefon care doar citește Nightscout are nevoie din nou de codul QR al dispozitivului principal (**Doar citire Nightscout → afișați codul**).
 
 **Un client nu mai poate citi Nightscout**
 
-Its token was deleted, for example because the client was removed on the master. Adăugați-l din nou.
+Codul său de acces a fost șters, de exemplu pentru că clientul a fost eliminat pe dispozitivul principal. Adăugați-l din nou.
 
 ---
 
