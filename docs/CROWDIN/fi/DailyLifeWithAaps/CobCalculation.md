@@ -65,13 +65,14 @@ Yllä olevassa kuvakaappauksessa hiilihydraattien imeytyminen laskettiin 66 %:ss
 - Varo yliannostusta ja insuliinin kasautumista!
 
 
+(cob-calculation-why-not-detected)=
 ### Miksi algoritmi ei tunnista COB-arvoa oikein?
 
 Syitä voivat olla:
 - Käyttäjä on ehkä arvioinut hiilihydraatit liian suuriksi syöttäessään ne.
 - Aktiivisuus tai liikunta edellisen aterian jälkeen.
 - I:C-suhdetta on säädettävä.
-- Asetuksen min_5m_carbimpact arvo on väärä (suositus on 8 SMB:n kanssa, 3 AMA:n kanssa).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Syötettyjen hiilihydraattien korjaaminen käsin
