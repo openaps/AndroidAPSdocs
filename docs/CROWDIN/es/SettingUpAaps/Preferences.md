@@ -41,6 +41,8 @@ En **AAPS** v4, las preferencias están en la pantalla **Ajustes**. Hay tres for
 
 El **modo sencillo** está activado por defecto cuando instalas **AAPS** por primera vez. En el **modo sencillo**, muchos ajustes están ocultos y las preferencias se sustituyen por valores predefinidos. Cuando ya conozcas bien la interfaz y los ajustes de **AAPS**, deberías desactivar el modo sencillo.
 
+While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+
 **KEEP**
 
 - Activa el soporte para distintas concentraciones de insulina (U50, U200...). Actívalo solo si de verdad usas una concentración distinta de U100, y lee las advertencias con atención.
@@ -321,9 +323,28 @@ Cuando la absorción de carbohidratos no se puede calcular de forma dinámica a 
 
 Dicho de forma sencilla: el algoritmo «sabe» cómo *debería* comportarse tu glucosa con la dosis actual de insulina, etc. Siempre que hay una desviación positiva respecto al comportamiento esperado, se absorben/reducen algunos carbohidratos. Cambio grande = muchos carbohidratos, etc.
 
-min_5m_carbimpact define el impacto por defecto de la absorción de carbohidratos cada 5 minutos. Para la referencia completa del parámetro, consulta la [documentación de OpenAPS sobre preferencias y ajustes de seguridad](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
 
-El valor estándar es 3 para AMA y 8 para SMB.
+To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+
+For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+
+There are two settings, each with its own default. Both take values from 1 to 12:
+
+- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
+- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+
+You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
+- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+
+Change the value in small steps, and watch your COB and BG after meals for several days.
+```
+
+If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
 
 El gráfico de COB en la pantalla principal muestra cuándo se usa min_5m_carbimpact con puntos naranjas en la parte superior de la curva de COB.
 
@@ -352,7 +373,7 @@ Activa el BT watchdog si es necesario (p. ej., con bombas Dana). Apaga el Blueto
 
 Las opciones de aquí cambian según el controlador de bomba que hayas elegido en [Configuración > Bomba](#Config-Builder-pump). Empareja y configura tu bomba según las [instrucciones de cada bomba](../Getting-Started/CompatiblePumps.md).
 
-Por ejemplo, con la **Bomba virtual** la sección se llama **Ajustes de bomba virtual**. Eliges el **Tipo de bomba** que imita la bomba virtual y si su estado se sube a Nightscout:
+Por ejemplo, con la **Bomba virtual** la sección se llama **Ajustes de bomba virtual**. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
 
 ![Ajustes > Ajustes de bomba virtual](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +416,7 @@ Un websocket mantiene abierta la conexión con Nightscout, así que los datos y 
 - En el teléfono principal solo funcionan mientras **Permitir control del cliente** está activado o Nightscout es la fuente de glucosa, porque solo entonces el teléfono mantiene un websocket abierto.
 - Si tienes la fuente del **MCG** en tu teléfono (p. ej., xDrip o BYODA), usa esas alarmas en lugar de las alarmas de Nightscout.
 - Avisos de Nightscout repite los [avisos (announcements)](https://nightscout.github.io/nightscout/discover/#announcement) de Nightscout en las notificaciones de **AAPS**.
+- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
 - Puedes cambiar el umbral de las alarmas de datos antiguos y datos antiguos urgentes, que suenan cuando no se reciben datos de Nightscout durante cierto tiempo.
 
 ### Control remoto
