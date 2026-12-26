@@ -6,7 +6,7 @@
 
 Nightscout yra **AAPS** ataskaitų ir stebėjimo serveris: **AAPS** į jį įkelia jūsų duomenis, o jūs arba jus prižiūrintys asmenys juos peržiūrite Nightscout svetainėje arba sekėjo programėlėse. Jame saugomi jūsų medicininiai duomenys, profiliai ir terapijos įrašai, todėl verta pagalvoti, kaip apsaugoti savo Nightscout svetainę.
 
-**AAPS** 4 versijoje nuotolinis valdymas nevyksta per Nightscout svetainę. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Vietoj to nuotolinės komandos ateina iš susietos **AAPSClient** programėlės – žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control).
+**AAPS** 4 versijoje nuotolinis valdymas nevyksta per Nightscout svetainę. Terapijos įrašų ar tikslų, įvestų tiesiogiai Nightscout, **AAPS** **netaiko** (žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode)). Vietoj to nuotolinės komandos ateina iš susietos **AAPSClient** programėlės – žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control).
 
 Būkite itin atsargūs, jei Nightscout naudojate kaip AAPS glikemijos duomenų šaltinį.
 
@@ -20,12 +20,12 @@ Nightscout `API_SECRET` yra pagrindinis jūsų svetainės slaptažodis: niekam j
 
 ### AAPS nustatymai
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Nuo **AAPS** 4.0.2 nėra nustatymų, ką **AAPS** siunčia į Nightscout ar ką iš jo ima:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** įkelia visus savo duomenis į Nightscout, įskaitant KG. Jei Nightscout yra jūsų glikemijos šaltinis, KG dar kartą neįkeliama.
+* Iš Nightscout **AAPS** ima tik KG (kai Nightscout yra jūsų glikemijos šaltinis), maisto sąrašą ir **Pilnos sinchronizacijos** duomenis (tik tai, ką įrašė pagrindinis **AAPS** įrenginys). Nightscout įvesti profilio pakeitimai, terapijos įrašai ir laikini tikslai nenaudojami.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Daugiau informacijos žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode).
 
 ### Tolimesni saugumo nustatymai
 
