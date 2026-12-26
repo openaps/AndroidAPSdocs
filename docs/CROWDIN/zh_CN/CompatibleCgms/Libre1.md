@@ -18,7 +18,7 @@
 -   xDrip 支持 Miaomiao、Blucon、Atom 和 LibreAlarm。
 -   您可安全下载[最新稳定版APK](https://xdrip-plus-updates.appspot.com/stable/xdrip-plus-latest.apk)；若需最新功能，则应使用[每日快照版](https://github.com/NightscoutFoundation/xDrip/releases)。
 -   请按照 [xDrip 设置页面](../CompatibleCgms/xDrip.md)上的设置说明操作。
--    You also need OOP2 for Libre 1 US (and Libre 2 EU).
+-    您还需为Libre 1美版（及Libre 2欧版）配置OOP2组件。
 -   在 [**配置 → 血糖来源**](#Config-Builder-bg-source) 中选择 xDrip。
 
 (libre1-diabox)=
