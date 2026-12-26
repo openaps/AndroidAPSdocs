@@ -1,6 +1,6 @@
 (generaltroubleshooting)=
 
-# Troubleshooting
+# Trikčių šalinimas
 
 **Pradėkite čia, kai kas nors neveikia.** Informacija apie trikčių šalinimą yra daugelyje dokumentacijos puslapių. Šiame puslapyje ji surinkta į vieną vietą: tai nuorodų rinkinys, surūšiuotas pagal temas, kuris padės išspręsti dažniausias problemas.
 
@@ -115,7 +115,7 @@ Priklausomai nuo telefono modelio ir gamintojo šią funkciją gali reikėti iš
 
 * Pasirinkite „Akumuliatorius“.
 
-  ![Battery](../images/troubleshooting/samsung/Samsung04_Battery.png)
+  ![Baterija](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
 * Nustatykite „Neribojama“ (kai kuriose senesnėse Android versijose – „Neoptimizuota“).
 
