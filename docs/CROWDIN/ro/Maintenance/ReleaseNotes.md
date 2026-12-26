@@ -71,6 +71,13 @@ Versiunea 4.0.2 are nevoie de **Nightscout 15.0.9** sau mai nou. Actualizați ma
 Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de profil sau schimbări ale modului de funcționare care au fost introduse pe site-ul Nightscout sau în alte aplicații. Pentru a face modificări de pe alt telefon, folosiți un [AAPSClient](../RemoteFeatures/ClientMasterControl.md) asociat și activați **Permiteți controlul clientului** pe telefonul principal.
 ```
 
+**Noutăți**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Schimbat**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de pro
 
 **Contribuitori**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Lista completă a modificărilor: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
