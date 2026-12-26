@@ -173,7 +173,7 @@ Mit dem Knopf **Klonen** in Zeile **2** kannst Du eine Kopie eines **Profilwechs
 
 ![Care portal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Dieser Reiter zeigt alle Notizen und Careportal-Einträge, die in **AAPS** erfasst wurden.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### AAPS-Modus
