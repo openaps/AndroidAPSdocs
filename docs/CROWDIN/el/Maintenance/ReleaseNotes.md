@@ -60,31 +60,31 @@ UpdateAaps3204.md
 
 ## Έκδοση 4.0.2
 
-Release date: XX-12-2026
+Ημερομηνία κυκλοφορίας: XX-12-2026
 
-4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+Η 4.0.2 αλλάζει τον τρόπο με τον οποίο το κύριο τηλέφωνο χρησιμοποιεί το Nightscout. Παρακαλούμε διαβάστε το [Το κύριο τηλέφωνο μόνο ανεβάζει στο Nightscout](#v4changes-nightscout-upload-only) πριν ενημερώσετε.
 
 Η έκδοση 4.0.2 χρειάζεται **Nightscout 15.0.9** ή νεότερο. Ενημερώστε πρώτα το Nightscout, δείτε [Τα τρόφιμα μοιράζονται μέσω του Nightscout](#v4changes-food-sync).
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+Το κύριο τηλέφωνο δεν παίρνει πια θεραπείες, προσωρινούς στόχους, αλλαγές προφίλ ή αλλαγές του τρόπου λειτουργίας που καταχωρίστηκαν στον ιστότοπο του Nightscout ή σε άλλες εφαρμογές. Για να κάνετε αλλαγές από άλλο τηλέφωνο, χρησιμοποιήστε ένα συζευγμένο [AAPSClient](../RemoteFeatures/ClientMasterControl.md) και ενεργοποιήστε το **Να επιτρέπεται ο έλεγχος από πελάτες** στο κύριο τηλέφωνο.
 ```
 
 **Τροποποίηση**
 
 - Nightscout @MilosKozak:
-  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
-  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
-  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
-  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
-  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
-  - A notification explains the change once after the update, on the main phone and on AAPSClient
+  - Το κύριο τηλέφωνο ανεβάζει πάντα όλα τα δεδομένα του, μαζί και το BG. Οι ρυθμίσεις για το ανέβασμα, για τη λήψη δεδομένων από το Nightscout και για τα websockets αφαιρέθηκαν ([Ρυθμίσεις](#Preferences-nsclient-synchronization))
+  - Το κύριο τηλέφωνο παίρνει από το Nightscout μόνο το BG (όταν το Nightscout είναι η πηγή BG), τη λίστα τροφίμων και τα δεδομένα ενός πλήρους συγχρονισμού. Αυτό που λεγόταν ενισχυμένη λειτουργία είναι τώρα πάντα ενεργό ([Τι παίρνει η κύρια συσκευή από το Nightscout](#client-master-control-hardened-mode))
+  - Το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ανενεργό από προεπιλογή, και στην Απλή λειτουργία. Βρίσκεται στο **Διαχείριση → Εξουσιοδοτημένοι πελάτες** και στις ρυθμίσεις του NSClient. Ένα κύριο τηλέφωνο με συζευγμένους πελάτες το κρατά ενεργό
+  - Το κύριο τηλέφωνο κρατά ένα websocket ανοιχτό μόνο όσο ο έλεγχος από πελάτες είναι ενεργός ή το Nightscout είναι η πηγή BG· αλλιώς ελέγχει το Nightscout κάθε 5 λεπτά
+  - Ο πλήρης συγχρονισμός παίρνει μόνο τα δεδομένα που έγραψε μια κύρια συσκευή AAPS. Το αρχείο `full_sync_all` στο `AAPS/extra` κάνει έναν πλήρη συγχρονισμό να πάρει τα πάντα ([Αντιμετώπιση προβλημάτων του NSClient](#troubleshooting-nsclient-full-sync-nothing))
+  - Μια ειδοποίηση εξηγεί την αλλαγή μία φορά μετά την ενημέρωση, στο κύριο τηλέφωνο και στο AAPSClient
   - Απαιτείται Nightscout 15.0.9 ή νεότερο. Με παλαιότερο Nightscout, το AAPS εμφανίζει μια ειδοποίηση ([Τα τρόφιμα μοιράζονται μέσω του Nightscout](#v4changes-food-sync))
 - Τρόφιμα @MilosKozak:
   - Ένα τρόφιμο που προστίθεται ή αλλάζει στο Nightscout έρχεται στο AAPS χωρίς Πλήρη συγχρονισμό (#5675)
   - Το κύριο τηλέφωνο ανεβάζει τις δικές του αλλαγές τροφίμων στο Nightscout. Ένα συζευγμένο AAPSClient με τον ρόλο Φροντιστής αλλάζει τα τρόφιμα μέσω του κύριου τηλεφώνου ([Τα τρόφιμα μοιράζονται μέσω του Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+- [Σενάρια](../DailyLifeWithAaps/Scenes.md): το ποσοστό προφίλ ενός σεναρίου που εκτελείται αλλάζει σε βήματα του 5 @MilosKozak
 
 **Συνεισφέροντες**
 
@@ -100,59 +100,59 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 
 Ημερομηνία κυκλοφορίας: 30-11-2026
 
-4.0.1 is mostly a fix release for 4.0.0. Please update.
+Η 4.0.1 είναι κυρίως έκδοση διορθώσεων για την 4.0.0. Παρακαλούμε ενημερώστε.
 
-**New**
+**Νέα**
 
-- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
-- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
-- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
-- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
-- Pumps: a pump that does not answer any more can be removed @MilosKozak
-- DanaR: low reservoir option @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
-- Language: Hebrew added @MilosKozak
+- [Κύρια οθόνη](#the-homescreen): πιο ήρεμος σχεδιασμός. Το BG μένει στο επάνω μέρος, ο βασικός ρυθμός, τα SMB και οι θεραπείες σχεδιάζονται στο γράφημα BG, πιο διακριτικές γραμμές και πλέγμα με τελείες @MilosKozak
+- [Καθολική αναζήτηση](../DailyLifeWithAaps/GlobalSearch.md): πρόσφατες αναζητήσεις, καθεμία μπορεί να διαγραφεί @olorinmaia
+- [Eversense 365](../CompatibleCgms/Eversense.md) (εκτός των ΗΠΑ) μέσω της Ανάγνωσης ειδοποιήσεων @BernhardRo
+- xDrip: η πηγή Libre 3 αναγνωρίζεται ως Libre 3 @ahaarrestad
+- [Στατιστικά](../Maintenance/Reviewing.md): eA1c και GMI και σε mmol/mol· το PGR χρησιμοποιεί τον τύπο της δημοσίευσης @MilosKozak
+- Αντλίες: μια αντλία που δεν απαντά πια μπορεί να αφαιρεθεί @MilosKozak
+- DanaR: επιλογή χαμηλής δεξαμενής @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): το Πλήρωση/Γέμισμα επέστρεψε @MilosKozak
+- [Σενάρια](../DailyLifeWithAaps/Scenes.md): προσωρινός στόχος στο πρότυπο Ύπνος @MilosKozak
+- Γλώσσα: προστέθηκαν τα Εβραϊκά @MilosKozak
 
-**Fixes**
+**Διορθώσεις**
 
-- Pumps @MilosKozak:
-  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
-  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
-  - Omnipod DASH: a bolus of 16.15 U is no longer refused
-  - Profile write: a write the pump did not do is not reported as done
-  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
-  - Combo: every pump error lockout ends after its timeout
-- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
-- Loop and calculation @MilosKozak:
-  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
-  - An error in a graph step or in the AMA log no longer skips the loop run
-  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
-  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
-- Nightscout and clients @MilosKozak:
-  - One bad treatment no longer stops the sync, and "no end" durations stay
-  - A space in the Nightscout address no longer crashes the app
-  - An upgraded AAPSClient keeps the DIA of its records
-  - A client that stopped uploading no longer shows its last battery level
-  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
-- Protection and settings @MilosKozak:
-  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
-  - Settings store: safer writes and Keystore handling
-  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
-  - SMS Communicator stays enabled after an upgrade from 3.x
-  - Import: the insulin of a 3.x backup is added to the insulin list
-- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
-- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
-- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
-- Site picker: the location names are translated @olorinmaia
-- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
-- No white flash between screens @mcnelson
-- NS food: a decimal value no longer loses the whole food list @Philoul
-- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
-- BG values are rounded, not truncated @MilosKozak
-- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
-- Translations: thanks to all translators on Crowdin
+- Αντλίες @MilosKozak:
+  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: ένα bolus, ένας προσωρινός βασικός ρυθμός ή ένα εκτεταμένο bolus που η απάντησή του χάθηκε ελέγχεται στην αντλία, και ένα bolus που σταμάτησε μετρά μόνο όσο χορηγήθηκε
+  - Dana RS/i: η σύζευξη δεν αποτυγχάνει πια εξαιτίας παλιάς δέσμευσης (bonding) ή δεύτερης απάντησης στον έλεγχο της αντλίας
+  - Omnipod DASH: ένα bolus 16,15 U δεν απορρίπτεται πια
+  - Εγγραφή προφίλ: μια εγγραφή που η αντλία δεν έκανε δεν αναφέρεται ως ολοκληρωμένη
+  - [Αλλαγή ινσουλίνης](../AdvancedOptions/InsulinConcentration.md): συναγερμός, και καμία δόση, μέχρι η αντλία να έχει τη νέα συγκέντρωση
+  - Combo: κάθε κλείδωμα μετά από σφάλμα της αντλίας τελειώνει όταν περάσει ο χρόνος του
+- [Carelevo](../CompatiblePumps/CareLevo.md): ο οδηγός γεμίσματος ινσουλίνης χρησιμοποιεί 1 mL, όπως στην επίσημη εφαρμογή @Kisu-Choi
+- Κύκλωμα και υπολογισμός @MilosKozak:
+  - [Δυναμική ISF](../DailyLifeWithAaps/DynamicISF.md): ένα TDD ίσο με 0 δεν σταματά πια το κύκλωμα
+  - Ένα σφάλμα σε βήμα γραφήματος ή στο αρχείο καταγραφής AMA δεν παραλείπει πια την εκτέλεση του κυκλώματος
+  - AutoISF: το Εύρος γλυκόζης λόγου χορήγησης SMB εμφανίζεται στη μονάδα του προφίλ
+  - Autotune: διορθώσεις για εκτεταμένα bolus, ημέρες χωρίς γλυκόζη και σημεία ISF χωρίς ενεργή ινσουλίνη
+- Nightscout και πελάτες @MilosKozak:
+  - Μία λανθασμένη θεραπεία δεν σταματά πια τον συγχρονισμό, και οι διάρκειες «χωρίς λήξη» διατηρούνται
+  - Ένα κενό στη διεύθυνση Nightscout δεν προκαλεί πια κατάρρευση της εφαρμογής
+  - Ένα AAPSClient που αναβαθμίστηκε διατηρεί το DIA των εγγραφών του
+  - Ένας πελάτης που σταμάτησε να ανεβάζει δεδομένα δεν δείχνει πια το τελευταίο του επίπεδο μπαταρίας
+  - Η δεξαμενή μπορεί να είναι «άγνωστη», αντί για 0, στο Nightscout, στο ρολόι και στον αυτοματισμό
+- Προστασία και ρυθμίσεις @MilosKozak:
+  - Ένα μήνυμα για όλα τα αιτήματα, ο κύριος κωδικός λειτουργεί πάντα, το δακτυλικό αποτύπωμα ζητείται ξανά όταν το σύστημα το διέκοψε
+  - Αποθήκη ρυθμίσεων: ασφαλέστερες εγγραφές και χειρισμός του Keystore
+  - Η εναλλαγή ενός πρόσθετου ζητά τον κωδικό ρυθμίσεων, και από την αναζήτηση (δείτε [Διαμόρφωση](../SettingUpAaps/ConfigBuilder.md))
+  - Η Επικοινωνία με SMS μένει ενεργή μετά από αναβάθμιση από την 3.x
+  - Εισαγωγή: η ινσουλίνη ενός αντιγράφου ασφαλείας 3.x προστίθεται στη λίστα ινσουλινών
+- Ειδοποιήσεις: ο ήχος σταματά όταν ένας επείγων συναγερμός χωρίς ενέργειες απορριφθεί με σύρσιμο @jbr7rr
+- Αυτοματισμός: μια νέα συνθήκη γλυκόζης ξεκινά από τη χαμηλότερη τιμή, και μια επιλογή στον επεξεργαστή σκανδάλης εμφανίζεται αμέσως @sashasochka @olorinmaia
+- Γραφήματα: τα γραφήματα κάτω από το BG ακολουθούν το ζουμ του BG και όταν το ιστορικό είναι μικρό @olorinmaia· η πιο πρόσφατη μέτρηση δεν λείπει πια @MilosKozak
+- Επιλογή σημείου: τα ονόματα των θέσεων είναι μεταφρασμένα @olorinmaia
+- Κύρια οθόνη: χρώματα επιπέδων κατάστασης, κουμπιά εισαγωγής με κύλιση, κείμενο στο Samsung Now bar @premnirmal
+- Χωρίς λευκή αναλαμπή ανάμεσα στις οθόνες @mcnelson
+- Τρόφιμα NS: μια δεκαδική τιμή δεν προκαλεί πια απώλεια ολόκληρης της λίστας τροφίμων @Philoul
+- Γλώσσες από δεξιά προς τα αριστερά: τα γραφήματα μένουν από αριστερά προς τα δεξιά, η διαφορά (delta) κρατά το πρόσημό της μπροστά @MilosKozak
+- Οι τιμές BG στρογγυλοποιούνται, δεν αποκόπτονται @MilosKozak
+- Πολλές μικρότερες διορθώσεις στις οθόνες: χαμηλά παράθυρα, μεγάλα ονόματα, οριζόντιος προσανατολισμός, φωτεινό θέμα @MilosKozak
+- Μεταφράσεις: ευχαριστούμε όλους τους μεταφραστές στο Crowdin
 
 **Συνεισφέροντες**
 
