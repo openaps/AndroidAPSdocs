@@ -189,7 +189,7 @@ Die Schaltflächen unten auf dem Pumpenbildschirm ändern sich je nach Zustand d
 - **Alarme stummschalten:** Stoppt die Signaltöne der Pod-Warnungen (zum Beispiel bei Pod-Ablauf oder niedrigem Reservoir). Wird nur angezeigt, solange der Pod eine aktive Warnung hat. Siehe [Pod-Warnungen stummschalten](#omnipod-dash-silencing-pod-alerts).
 
 - **Abgabe fortsetzen:** Setzt die Insulinabgabe eines unterbrochenen Pods fort. Wird nur angezeigt, wenn die Abgabe unterbrochen ist. Siehe [Insulinabgabe fortsetzen](#omnipod-dash-resuming-insulin-delivery).
-  - *Es gibt keine Schaltfläche **Unterbrechen**. Um die Insulinabgabe für eine Weile zu stoppen, nutze **Pumpe trennen** über das [Loop-Symbol](#AapsScreens-loop-status) auf dem Startbildschirm: siehe [Die Pumpe trennen](#pumps-cannulas-disconnecting).*
+  - *Es gibt keine Schaltfläche **Unterbrechen**. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
 
 - **Zeit einstellen:** Stellt den Pod auf die Zeitzone Deines Smartphones um, indem Dein Basal-**Profil** erneut gesendet wird. Wird nur angezeigt, wenn sich die Zeitzone des Pods von der Deines Smartphones unterscheidet.
 
@@ -533,7 +533,7 @@ Bei bekannten Problemen mit Bluetooth-Verbindungen, Pumpen/Pods oder Aktivierung
 
 ### Insulinabgabe unterbrochen
 
-  - Der DASH-Pumpenbildschirm hat keine Schaltfläche **Unterbrechen**. Um die Insulinabgabe für eine Weile zu stoppen, tippe auf dem Startbildschirm auf das [Loop-Symbol](#AapsScreens-loop-status) und wähle **Pumpe trennen** mit der gewünschten Dauer. **AAPS** setzt auf dem Pod eine temporäre Basalrate (**TBR**) von null und hält Dein **IOB** korrekt. Siehe [Die Pumpe trennen](#pumps-cannulas-disconnecting).
+  - Der DASH-Pumpenbildschirm hat keine Schaltfläche **Unterbrechen**. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** setzt auf dem Pod eine temporäre Basalrate (**TBR**) von null und hält Dein **IOB** korrekt. Siehe [Die Pumpe trennen](#pumps-cannulas-disconnecting).
   - Während eines **Profilwechsels** muss der DASH die Insulinabgabe unterbrechen, bevor das neue Basal-**Profil** gesetzt wird. Wenn die Kommunikation zwischen den beiden Befehlen fehlschlägt, kann die Insulinabgabe unterbrochen bleiben. Wenn das passiert:
      - Es gibt dann keine Insulinabgabe; dies schließt Basal, SMB, manuelle Boli usw. ein.
      - Es kann eine Benachrichtigung geben, dass einer der Befehle unbestätigt blieb: Dies hängt davon ab, wann der Fehler aufgetreten ist.
