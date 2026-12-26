@@ -329,7 +329,7 @@ Como son un ajuste central de tu sistema de lazo, tus **Perfiles** son muy impor
 
 ### Editar perfiles desde Nightscout
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Desde **AAPS** 4.0.2, **AAPS** no toma los cambios de **Perfil** hechos en el editor de perfiles de Nightscout (consulta [Qué toma el máster de Nightscout](#client-master-control-hardened-mode)). Edita el **Perfil** en **AAPS**, o en un **AAPSClient** emparejado.
 
 (your-aaps-profile-compare-profiles)=
 ### Comparar dos perfiles
