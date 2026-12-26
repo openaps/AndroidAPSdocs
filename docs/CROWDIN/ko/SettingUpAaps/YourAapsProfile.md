@@ -290,7 +290,7 @@ IOB가 음수가 되는 이유와 해야 할 조치는 다음과 같습니다:
 
 **프로파일 도우미는 어린이의 첫 프로파일을 찾는 것을 돕기 위한 것입니다. 두 병원의 데이터 세트를 바탕으로 하지만, 새 프로파일을 사용하기 전에 항상 의료진과 상의하십시오!**
 
-프로파일 도우미는 두 병원의 어린이 데이터 세트를 제공하여 18세까지의 어린이에게 맞는 첫 프로파일을 찾도록 돕습니다.
+Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
 
 ![어린이용 프로파일 도우미 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
