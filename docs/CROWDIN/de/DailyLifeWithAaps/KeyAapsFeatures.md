@@ -180,7 +180,7 @@ Diese Einstellung ist verfügbar, wenn „Dynamische Empfindlichkeit verwenden�
 
 ### Aktiviere SMB
 
-Aktiviere diese Option, um die SMB-Funktionalität zu nutzen. Ist sie deaktiviert, werden keine **SMBs** abgegeben.
+Aktiviere diese Option, um die SMB-Funktionalität zu nutzen. Ist sie deaktiviert, werden keine **SMBs** abgegeben. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Mit der Aktivierung werden neue Einstellungsoptionen verfügbar.
 
