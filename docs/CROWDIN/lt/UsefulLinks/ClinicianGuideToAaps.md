@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Gydytojams: įvadas ir AAPS vadovas
 
 ```{note}
 Šis puslapis yra bendras įvadas gydytojams. Paskutinį kartą jis peržiūrėtas 2026 m. birželio mėn. AAPS nuolat tobulinama, todėl tiksliausios ir naujausios informacijos visada ieškokite [pagrindinėje AAPS dokumentacijoje](../index.md).
@@ -10,7 +10,7 @@
 
 Šiame vadove pateikiama bendra informacija apie „pasidaryk pats“ uždarą ciklą ir konkrečiai apie tai, kaip veikia AAPS. Daugiau informacijos visomis šiomis temomis rasite [išsamioje AAPS dokumentacijoje internete](../index.md). Jei turite klausimų, susisiekite su savo pacientu dėl išsamesnės informacijos arba nedvejodami susisiekite su bendruomene. (Jei nesinaudojate socialiniais tinklais (pvz., [Twitter](https://twitter.com/kozakmilos) ar Facebook), galite rašyti el. paštu developers@aaps.app). [Čia taip pat rasite naujausių tyrimų ir rezultatų duomenų](https://openaps.org/outcomes/).
 
-## The steps for building a DIY Closed Loop:
+## „Pasidaryk pats“ uždaro ciklo kūrimo veiksmai:
 
 Norint pradėti naudoti AAPS, reikia atlikti šiuos veiksmus:
 
@@ -18,11 +18,11 @@ Norint pradėti naudoti AAPS, reikia atlikti šiuos veiksmus:
 * [Atsisiųsti AAPS šaltinio kodą ir sukurti programinę įrangą](../SettingUpAaps/BuildingAaps.md).
 * [Sukonfigūruoti programinę įrangą, kad ji palaikytų ryšį su paciento diabeto prietaisais, ir nustatyti parametrus bei saugos nuostatas](../SettingUpAaps/SetupWizard.md).
 
-## How A DIY Closed Loop Works
+## Kaip veikia „pasidaryk pats“ uždaras ciklas
 
 Be uždaro ciklo sistemos, pacientas, sergantis cukriniu diabetu, gauna duomenis iš savo pompos ir NGJ, nusprendžia, ką daryti, ir imasi atitinkamų veiksmų.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+Naudojant automatinį insulino tiekimą, sistema daro tą patį: ji renka duomenis iš pompos, NGJ ir to, ką įveda naudotojas, pagal šią informaciją atlieka skaičiavimus ir nusprendžia, kiek daugiau ar mažiau insulino reikia (virš ar žemiau pagrindinės valandinės bazės), ir naudoja laikinas bazes reikiamiems pakeitimams atlikti, kad KG liktų tikslinėse ribose arba ilgainiui į jas grįžtų.
 
 Jei įrenginys, kuriame veikia AAPS, sugenda arba atsiduria per toli nuo pompos, pasibaigus paskutinei laikinai valandinei bazei pompa vėl veikia kaip įprasta pompa su iš anksto užprogramuota valandine baze.
 
@@ -37,9 +37,9 @@ Android įrenginys turi:
 
 Kai tik įrenginys surenka duomenis, algoritmas juos analizuoja ir priima sprendimus remdamasis nustatymais (insulino jautrumo faktorius, insulino ir angliavandenių santykis, insulino veikimo trukmė, tikslinė glikemija ir kt.). Jei reikia, duoda komandą pompai, kad koreguotų insulino leidimą.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+Ji taip pat renka visą informaciją apie bolusus, suvartotus angliavandenius ir laikino tikslo pakeitimus iš pompos ir iš to, ką įveda naudotojas (AAPS programėlėje arba susietame sekėjo telefone), kad galėtų ją panaudoti insulino tiekimo greičiui apskaičiuoti.
 
-## How does it know what to do?
+## Kaip jis žino, ką daryti?
 
 Atvirojo kodo programinė įranga buvo sukurta siekiant perimti užduotis, kurias anksčiau sergantys cukriniu diabetu atlikdavo rankiniu būdu, ir apskaičiuoti, kiek tiksliai reikia suleisti insulino. Pirmiausia sistema renka duomenis iš visų prijungtų įrenginių ir iš debesies, juos parengia ir atlieka skaičiavimus. Ji prognozuoja, kaip KG keisis per artimiausias valandas pagal įvairius scenarijus, ir apskaičiuoja reikiamus pakeitimus, kad KG išliktų tiksliniame intervale arba į jį sugrįžtų. Tada ji išsiunčia pompai reikiamus nustatymus. Tada ji vėl nuskaito duomenis iš pompos ir skaičiavimai vėl pradedami iš naujo.
 
@@ -57,7 +57,7 @@ AAPS naudoja tą patį pagrindinį algoritmą ir tas pačias funkcijas kaip Open
 
 (clinicianguide-dosing-scenarios)=
 
-### Here are examples of different time frames that influence the needed adjustments to insulin delivery:
+### Toliau pateikti skirtingų laikotarpių, turinčių įtakos reikalingam insulino tiekimo koregavimui, pavyzdžiai:
 
 ### 1 scenarijus - Nulinė laikina bazė saugumo sumetimais
 
@@ -71,7 +71,7 @@ AAPS naudoja tą patį pagrindinį algoritmą ir tas pačias funkcijas kaip Open
 
 ![Dozavimo 2 scenarijus](../images/Dosing_scenario_2.jpg)
 
-### Scenario 3 - More insulin needed
+### 3 scenarijus - Reikia daugiau insulino
 
 Šiame pavyzdyje prognozuojama, kad artimiausiu metu glikemija nukris žemiau tikslinės zonos. Tačiau nesitikima, kad ši vertė nukris žemiau saugios ribos. Ilgalaikė tikėtina glikemija yra didesnė už tikslinę. Todėl AAPS nepridės insulino, kuris prisidėtų prie žemos KG artimiausiu metu (t. y. insulino, dėl kurio prognozė nukristų žemiau ribos). Kai tai bus saugu, ji įvertins, ar pridėti insulino, kad žemiausia galutinės prognozuojamos KG reikšmė nukristų iki tikslo. *(Priklausomai nuo nustatymų, reikiamo insulino kiekio ir laiko, šis insulinas gali būti suleistas laikinomis valandinėmis bazėmis arba SMB (supermikrobolusais)).*
 
@@ -97,7 +97,7 @@ Be to, žmogaus elgesys, išmoktas valdant diabetą rankiniu būdu, dažnai daro
 
 **Šis vadovas pritaikytas iš [The clinician's guide to OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Resources/clinician-guide-to-OpenAPS.html) (gydytojo vadovas apie OpenAPS).** OpenAPS – tai sistema, sukurta veikti mažame nešiojamame kompiuteryje (paprastai vadinamame „rig“). AAPS naudoja daug OpenAPS metodų ir turi daug bendros logikos bei algoritmų, todėl šis vadovas labai panašus į originalų vadovą. Didelę dalį informacijos apie OpenAPS galima lengvai pritaikyti AAPS. Pagrindinis skirtumas – aparatinė įranga, kurioje veikia kiekviena programinės įrangos dalis.
 
-## Summary
+## Apibendrinimas
 
 Tai bendra apžvalga, kaip veikia AAPS. Daugiau informacijos paklauskite savo paciento, kreipkitės į bendruomenę arba perskaitykite visą AAPS dokumentaciją internete.
 
