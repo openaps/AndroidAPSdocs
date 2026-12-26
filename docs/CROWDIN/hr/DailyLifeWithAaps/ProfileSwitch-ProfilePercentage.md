@@ -62,7 +62,7 @@ Dok traje privremena zamjena, kartica **AKTIVAN** prikazuje njezin postotak i vr
 
 Gumbi na dnu djeluju na **odabrani** profil: **➕ Dodaj**, **✏️ Uredi**, **⧉ Kloniraj** i **Izbriši**, te okrugli gumb **▶ Aktiviraj** desno. Kako ispuniti četiri rasporeda u uređivaču (IC / ISF / BAS / TARG), pročitajte u [Izrada i uređivanje profila](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Kloniraj** koristi ikonu s dva kvadrata koja često znači *kopiraj*, ali nema što zalijepiti: kopiju izrađuje u jednom koraku. Potvrdite *Klonirati profil „Normal“?* i novi profil s nazivom *Normal kopija* dodaje se na kraj niza kartica i odabire, spreman za **✏️ Uredi** (gdje ga možete i preimenovati). To nije isto kao kloniranje prošle **zamjene profila** iz povijesti tretmana, koje izrađuje novi profil *s primijenjenim postotkom i vremenskim pomakom*. Pogledajte [Spremite zamjenu profila za kasnije](#ProfileSwitch-keep-for-later).
+**⧉ Kloniraj** koristi ikonu s dva kvadrata koja često znači *kopiraj*, ali nema što zalijepiti: kopiju izrađuje u jednom koraku. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). To nije isto kao kloniranje prošle **zamjene profila** iz povijesti tretmana, koje izrađuje novi profil *s primijenjenim postotkom i vremenskim pomakom*. Pogledajte [Spremite zamjenu profila za kasnije](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Samo gumb ▶ Aktiviraj?** Vaše postavke su zaštićene, pa se zaslon otvara samo za čitanje. Dodirnite **✏️ olovku** na gornjoj traci i unesite lozinku za postavke. Pogledajte [Zaštita postavki sada zaključava i zaslone za upravljanje](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Ako pumpa javi bazal koji je daleko od vašeg **profila**, **AAPS** zadržava ba
     
 
 Zamjena profila nije ograničena na ovaj zaslon. Istu zamjenu možete pokrenuti i sa **sata s Wear OS-om**, s uparenog **klijenta** (pogledajte [Upravljanje glavni uređaj ↔ klijent](../RemoteFeatures/ClientMasterControl.md)), **[scenom](Scenes.md)** ili pravilom **Automatizacije**.
+
+While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
