@@ -1,4 +1,6 @@
-# Controllo di AAPS con il tuo smartwatch Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Se **AAPS** ha dovuto limitare la dose, per esempio perché il bolo calcolato su
     **Loop e telefono**
     
     * **Modalità esecuzione** (`SMALL IMAGE` / `ICON`, apre _Selettore della modalità esecuzione_): la modalità attuale del loop come icona: loop chiuso, loop aperto, sospensione per glicemia bassa, sospeso, disconnesso o disabilitato. Un tocco apre un selettore con i cambi di modalità consentiti in quel momento, per esempio **Sospendi loop**, **Disconnetti micro**, **Riprendi loop** o **Riconnetti micro**. Lo stesso selettore è nel menu principale di **AAPS**, sotto **Modalità esecuzione**.
-    * **Batteria uploader/telefono** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, apre _Stato_): la batteria del telefono con **AAPS**, come indicatore con un'icona di batteria, come numero, oppure solo come icona. Si aggiorna insieme agli altri dati di **AAPS**, di solito ogni 5 minuti con una nuova lettura.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Si aggiorna insieme agli altri dati di **AAPS**, di solito ogni 5 minuti con una nuova lettura.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     Il selettore della **Modalità esecuzione**, aperto dalla complicazione, dal menu principale o dal tile Modalità esecuzione:
     
