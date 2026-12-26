@@ -46,6 +46,6 @@ Hâlâ test edilmesi gereken akıllı telefon veya akıllı saat modellerini ba�
 
 Telefonunuzu daha fazla **AAPS** ile süslemek isterseniz, arka plan resmini [buradan](../images/bg_phone.jpg) indirebilirsiniz!
 
-![phone background](../images/bg_phone_thump.jpg)
+![telefon arka planı](../images/bg_phone_thump.jpg)
 
 Tasarım: Thiago :)
