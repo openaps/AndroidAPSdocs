@@ -91,7 +91,21 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
 - 食物 @MilosKozak：
   - 在 Nightscout 中添加或更改的食物无需完全同步即可传到 AAPS（#5675）
   - 主手机会把食物更改上传到 Nightscout。角色为照护者的已配对 AAPSClient 通过主手机更改食物（[食物通过 Nightscout 共享](#v4changes-food-sync)）
-- [情景](../DailyLifeWithAaps/Scenes.md)：正在运行的情景的配置文件百分比以 5 为步长调整 @MilosKozak
+- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
+  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
+  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
+  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
+- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
+- Main screen @MilosKozak:
+  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
+  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
+  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
+- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
+- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
+- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
+- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
 
 **贡献者**
 
