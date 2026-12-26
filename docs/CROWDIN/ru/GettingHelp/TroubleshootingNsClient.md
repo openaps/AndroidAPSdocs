@@ -8,7 +8,7 @@
 
 * Как обнаружить нестабильную связь?
 
-Откройте экран NSClient (**Конфигурация** > **Связь** > **NSClientV3** > **Открыть модуль**) и следите за полем **Статус** и журналом. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Если вы видите много повторных попыток соединения, то это свидетельство проблем со связью.
+Откройте экран NSClient (**Конфигурация** > **Связь** > **NSClientV3** > **Открыть модуль**) и следите за полем **Статус** и журналом. Пока используется websocket (всегда в **AAPSClient**; на основном телефоне — пока включено **Разрешить управление с клиентов** или источником ГК является Nightscout), статус должен оставаться «connected» (подключено), и сообщений о переподключении в журнале почти не должно быть. Без websocket основной телефон проверяет Nightscout каждые 5 минут. Если вы видите много повторных попыток соединения, то это свидетельство проблем со связью.
 
 * Перезапуск
 
@@ -34,17 +34,17 @@ Android может перевести телефон в спящий режим.
 
     {admonition} Для удаленного управления нужны websockets
     :class: important
-    Websockets **обязательны** для удаленного управления из **AAPSClient**, на обоих телефонах. The main phone uses one only while **Allow client control** is on. Если соединение websocket постоянно обрывается, удаленное управление не работает. Синхронизация данных при этом работает, но медленнее. Ваш хостинг Nightscout должен поддерживать websockets.
+    Websockets **обязательны** для удаленного управления из **AAPSClient**, на обоих телефонах. Основной телефон использует websocket, только пока включено **Разрешить управление с клиентов**. Если соединение websocket постоянно обрывается, удаленное управление не работает. Синхронизация данных при этом работает, но медленнее. Ваш хостинг Nightscout должен поддерживать websockets.
 
 * Нет данных ГК из Nightscout
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+Если **AAPS** правильно подключается к Nightscout, но ГК показывается как N/A: проверьте, что в **Конфигурация** → **Источник ГК** выбрано **ГК с клиента Nightscout**. Только тогда **AAPS** берет ГК из Nightscout.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* Полная синхронизация не загружает ничего или только еду
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+**Полная синхронизация** берет только те данные, которые записал в Nightscout основной телефон с **AAPS** (см. [Что основной телефон берет из Nightscout](#client-master-control-hardened-mode)). Если таких данных нет, в журнале NSClient появляется сообщение «*No records of an AAPS master found, only food is taken*» (записи основного телефона AAPS не найдены, берется только еда). Так бывает, когда ваши данные были записаны другими приложениями или через старый Nightscout API v1. Чтобы взять все, что есть в Nightscout, положите пустой файл с именем `full_sync_all` (без расширения) в подпапку `extra` вашего каталога AAPS (обычно `AAPS/extra`) и снова запустите **Полную синхронизацию**. **AAPS** использует файл для этой одной полной синхронизации, а затем удаляет его.
 
 * Если все еще приходят сообщения об ошибке...
 
