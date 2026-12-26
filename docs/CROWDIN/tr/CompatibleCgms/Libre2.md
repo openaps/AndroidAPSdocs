@@ -8,7 +8,7 @@ Bluetooth vericiler, Libre 2 (EU) veya 2+ (EU) ve bir out of process algorithm (
 
 Kullanmak istediğiniz köprünün ve uygulamanın sensörünüzle ve xDrip ile uyumlu olduğunu kontrol edin.
 
-Libre2 OOP ([buradan](#Libre2_OOP2) bulabilirsiniz), orijinal okuyucuyla aynı KŞ değerlerini üretir. Libre 2 ile AAPS, bazı sıçramaları önlemek için 10 ila 25 dakikalık bir yumuşatma yapar. Aşağıdaki [Değer yumuşatma & ham değerler](#libre2-value-smoothing-raw-values) bölümüne bakın. OOP generates readings every 5 minutes with the average of the last 5 minutes. Bu nedenle KŞ ölçümleri o kadar düzgün değildir, ancak orijinal okuyucu cihazla aynıdır ve "gerçek" KŞ değerlerini daha hızlı takip eder. OOP ile döngü kullanmak istiyorsanız lütfen xDrip'teki tüm yumuşatma ayarlarını açın.
+Libre2 OOP ([buradan](#Libre2_OOP2) bulabilirsiniz), orijinal okuyucuyla aynı KŞ değerlerini üretir. Libre 2 ile AAPS, bazı sıçramaları önlemek için 10 ila 25 dakikalık bir yumuşatma yapar. Aşağıdaki [Değer yumuşatma & ham değerler](#libre2-value-smoothing-raw-values) bölümüne bakın. OOP, son 5 dakikanın ortalaması ile her 5 dakikada bir okuma üretir. Bu nedenle KŞ ölçümleri o kadar düzgün değildir, ancak orijinal okuyucu cihazla aynıdır ve "gerçek" KŞ değerlerini daha hızlı takip eder. OOP ile döngü kullanmak istiyorsanız lütfen xDrip'teki tüm yumuşatma ayarlarını açın.
 
 Bluetooth verici kullanmak için bazı iyi nedenler vardır:
 
