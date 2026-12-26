@@ -115,7 +115,7 @@ Clientin aloitusnäyttö näyttää seurattavan loopin tiedot:
 ![AAPSClientin aloitusnäyttö](../images/v4/AapsClient/aapsclient_home.png)
 
 - **Verensokeri, kuvaajat, IOB/COB ja profiili** tulevat Nightscoutista sellaisina kuin master ne lähetti.
-- Näytetty **loopin tila** on **masterin** (clientilla ei ole omaa looppia). Kunnes client on saanut masterin käyttötilan Nightscoutista, käyttötilan merkissä näkyy **kysymysmerkki** (tuntematon).
+- Näytetty **loopin tila** on **masterin** (clientilla ei ole omaa looppia). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - **Tilakortti** näyttää **seurattavan pumpun** säiliön ja pariston sekä lähettävän puhelimen (uploader) akun Nightscoutin laitetilasta – clientilla ei ole pumppua, joten sovelluksessa ei ole paikallista pumpun tilaa eikä pumpun hallintaa missään.
 - Alapalkissa on **Hoidot**, **Tilanteet** ja **Hallinta**, kun client on yhdistetty pariksi (ennen pariksi yhdistämistä vain **Hallinta**) – pumppu- tai Tehtävät-välilehtiä ei ole.
 
