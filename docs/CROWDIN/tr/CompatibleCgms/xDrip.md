@@ -22,9 +22,9 @@ Başka hiçbir uygulamanın Nightscout'a veri (kan şekeri ve tedaviler) yüklem
 
 `Extra Options` öğesine dokunun (8)
 
-    {admonition} Safety warning
+    {admonition} Güvenlik uyarısı
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
+    xDrip'te "Upload treatments" seçeneğini kapatmalısınız, aksi halde tedaviler Nightscout'ta ve AAPSClient'ta iki kez kaydedilebilir ve bu da orada yanlış AKRB ve AİNS değerlerine yol açar.
 
 `Upload treatments` (9) seçeneğini devre dışı bırakın ve `Back-fill data` (11) seçeneğini **KULLANMAYACAĞINIZDAN** emin olun.
 
@@ -66,7 +66,7 @@ AAPS her bazal/profil değişikliği gönderdiğinde xDrip'in zil sesi çalmamas
 - Kalibrasyon için AAPS'i kullanabilmek istiyorsanız xDrip'te Settings → Interapp Compatibility → Accept Calibrations yolunu izleyin ve ON (açık) seçin. 
 - Settings → Less Common Settings → Advanced Calibration Settings içindeki seçenekleri de gözden geçirmek isteyebilirsiniz.
 
-## Dexcom sensors
+## Dexcom sensörleri
 
 Dexcom sensörü ve vericisiyle ilgili her şey (başlatma, durdurma, değiştirme, kalibrasyon, sorun giderme) [xDrip Dexcom belgelerinde](https://navid200.github.io/xDrip/docs/Dexcom_page.html) anlatılır ve güncel tutulur. Sensör için bu talimatları izleyin; xDrip'i **AAPS**'e bağlayan ayarlar (bu sayfada yukarıda anlatılanlar) AAPS'e özgü olan tek kısımdır.
 
