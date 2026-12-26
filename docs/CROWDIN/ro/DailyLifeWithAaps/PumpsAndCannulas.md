@@ -11,7 +11,7 @@ Modificările cartușului fizic/rezervorului nu pot fi efectuate prin intermediu
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Ghid pentru schimbarea atât a rezervorului pompei cât și a canulei
 
-1. În **AAPS**, deconectați pompa: apăsați [pictograma buclei](#AapsScreens-loop-status) de pe ecranul principal și selectați **Deconectați pompa** pentru 1 oră. Pictograma se schimbă într-o pictogramă gri cu ștecher, care arată că pompa este deconectată.
+1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
 
 2. Schimbați fizic rezervorul de insulină: deconectați fizic pompa de corp și schimbați rezervorul/cartușul și canula conform instrucțiunilor fabricantului.
 
@@ -51,7 +51,7 @@ Pentru a elimina bolusurile și SMB-urile despre care știți că nu au fost adm
 (pumps-cannulas-disconnecting)=
 ## Deconectarea pompei pentru duș sau activitate
 
-Dacă scoateți pompa pentru duș, baie, înot, sporturi de contact sau alte activități, trebuie să anunțați **AAPS** că nu se administrează insulină, pentru ca IOB să rămână corect. Pompa poate fi deconectată folosind [pictograma buclei](#AapsScreens-loop-status) de pe ecranul principal: apăsați-o și selectați **Deconectați pompa** cu durata de care aveți nevoie. Dacă activitatea durează mai mult decât s-a planificat, deschideți din nou același dialog și alegeți o durată nouă la **Deconectați pompa**: deconectarea este prelungită, iar noua durată începe din acest moment. Nu trebuie să reconectați mai întâi.
+Dacă scoateți pompa pentru duș, baie, înot, sporturi de contact sau alte activități, trebuie să anunțați **AAPS** că nu se administrează insulină, pentru ca IOB să rămână corect. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Dacă activitatea durează mai mult decât s-a planificat, deschideți din nou același dialog și alegeți o durată nouă la **Deconectați pompa**: deconectarea este prelungită, iar noua durată începe din acest moment. Nu trebuie să reconectați mai întâi.
 
 Deoarece nu primiți insulină în timp ce pompa este deconectată, trebuie să vă reconectați la fiecare două ore pentru a compensa bazala lipsă. Puteți face acest lucru reconectând pompa și administrând prin bolus cantitățile de bazală lipsă (_de ex._ din ultimele două ore), înainte de a deconecta din nou. Acest lucru ajută la evitarea lipsei severe de insulină care poate duce la cetoacidoză diabetică (CAD). Dacă este incomod să reconectați pompa în timpul activității (locul canulei este acoperit de un costum de neopren _etc._), luați în considerare o injecție cu stiloul. Această injecție manuală poate fi înregistrată în **AAPS** și nu trebuie înregistrată în momentul injectării (notați doar ora injectării), deoarece puteți anunța insulina și puteți seta retroactiv ora la care a fost administrată, atunci când reconectați pompa.
 
