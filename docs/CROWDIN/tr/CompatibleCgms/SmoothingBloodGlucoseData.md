@@ -8,11 +8,11 @@
 
 ![Konfigürasyon > Yumuşatma](../images/v4/Configuration/configuration_smoothing.png)
 
-### Exponential smoothing
+### Üstel yumuşatma
 
 Genel olarak başlangıç için önerilen seçenek budur, çünkü gürültüyü gidermede en agresif seçenektir ve en son değeri yeniden yazar. Ancak diğer özel öneriler için aşağıdaki tabloya bakın.
 
-### Average smoothing
+### Ortalama yumuşatma
 
 Bu seçenek, daha önce bazı CGM platformlarında kullanılan geriye dönük yumuşatmaya (back smoothing) benzer şekilde çalışır. KŞ değerindeki son değişikliklere daha hızlı tepki verir; bu nedenle gürültülü CGM verilerine yanlış tepki verme olasılığı daha yüksektir.
 
@@ -30,7 +30,7 @@ Bu seçenek, gelen (gürültülü olabilecek) ölçümlerden gerçek glikoz değ
 
 Yumuşatma yöntemini, örneğin sensör yaşına bağlı olarak, **Yumuşatmayı değiştir** [Otomasyon eylemi](#automations-automation-action) ile otomatik olarak da değiştirebilirsiniz.
 
-|               |    Üstel     |  Average   | Yumuşatma yok |
+|               |    Üstel     |  Ortalama  | Yumuşatma yok |
 | ------------- |:------------:|:----------:|:-------------:|
 | G5/G6/ONE     | Gürültülüyse |            |   Önerilir    |
 | G7/ONE+/Stelo | Gürültülüyse | Kararlıysa |               |
@@ -39,6 +39,6 @@ Libre sensörleri gürültülüdür ve yumuşatma gerektirebilir. xDrip doğruda
 
 | Sensör / Veri kaynağı |  Juggluco   | xDrip doğrudan | xDrip köprü | xDrip yamalı uygulama |
 | --------------------- |:-----------:|:--------------:|:-----------:|:---------------------:|
-| Libre 1/14 gün/Pro    | Uygulanamaz |  Uygulanamaz   |   Average   |      Uygulanamaz      |
-| Libre 2/2+ (AB)       |   Average   |      None      |   Average   |         None          |
-| Libre 2/2+/3/3+       |   Average   |  Uygulanamaz   | Uygulanamaz |         None          |
+| Libre 1/14 gün/Pro    | Uygulanamaz |  Uygulanamaz   |  Ortalama   |      Uygulanamaz      |
+| Libre 2/2+ (AB)       |  Ortalama   |    Hiçbiri     |  Ortalama   |        Hiçbiri        |
+| Libre 2/2+/3/3+       |  Ortalama   |  Uygulanamaz   | Uygulanamaz |        Hiçbiri        |
