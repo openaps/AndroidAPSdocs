@@ -81,7 +81,7 @@ Introduce la cantidad de **Insulina** y la **Duración**, después toca el botó
 
 En la bomba Insight, el bolo extendido *no está disponible* si se usa la [emulación de TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Mientras el bolo extendido está en curso, el lazo funciona en modo **Lazo abierto** (cambia el icono del lazo en la pantalla principal), y el lazo cerrado se activa de nuevo automáticamente cuando termina el bolo extendido:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Icono de lazo abierto en la pantalla principal mientras hay un bolo extendido en curso](../images/extended_bolus_main_screen.png)
 
