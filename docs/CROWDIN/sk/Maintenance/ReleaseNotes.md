@@ -60,31 +60,31 @@ Verzie s nadpisom sú posledné vydania pre každú verziu Androidu (pozrite tab
 
 ## Verzia 4.0.2
 
-Release date: XX-12-2026
+Dátum vydania: XX.12.2026
 
-4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
+4.0.2 mení spôsob, akým hlavný telefón používa Nightscout. Pred aktualizáciou si, prosím, prečítajte [Hlavný telefón do Nightscoutu iba nahráva](#v4changes-nightscout-upload-only).
 
 Verzia 4.0.2 potrebuje **Nightscout 15.0.9** alebo novší. Najprv aktualizujte Nightscout, pozrite [Jedlá sa zdieľajú cez Nightscout](#v4changes-food-sync).
 
 ```{admonition} The main phone only uploads to Nightscout
 :class: important
-The main phone no longer takes treatments, temp targets, profile changes or running mode changes that were entered on the Nightscout website or in other apps. To make changes from another phone, use a paired [AAPSClient](../RemoteFeatures/ClientMasterControl.md) and turn on **Allow client control** on the main phone.
+Hlavný telefón už nepreberá ošetrenia, dočasné ciele, zmeny profilu ani zmeny režimu prevádzky, ktoré boli zadané na webovej stránke Nightscoutu alebo v iných aplikáciách. Ak chcete robiť zmeny z iného telefónu, použite spárovaný [AAPSClient](../RemoteFeatures/ClientMasterControl.md) a v hlavnom telefóne zapnite **Povoliť ovládanie klientom**.
 ```
 
 **Zmenené**
 
 - Nightscout @MilosKozak:
-  - The main phone always uploads all its data, BG included. The settings for upload, for receiving data from Nightscout and for websockets are removed ([Preferences](#Preferences-nsclient-synchronization))
-  - The main phone takes from Nightscout only BG (when Nightscout is the BG source), the food list and the data of a Full sync. What was called hardened mode is now always on ([What the master takes from Nightscout](#client-master-control-hardened-mode))
-  - **Allow client control** is off by default, also in Simple Mode. It is in **Manage → Authorized clients** and in the NSClient settings. A main phone with paired clients keeps it on
-  - The main phone keeps a websocket open only while client control is on or Nightscout is the BG source; otherwise it checks Nightscout every 5 minutes
-  - Full sync takes only the data that an AAPS master wrote. The file `full_sync_all` in `AAPS/extra` makes one Full sync take everything ([Troubleshooting NSClient](#troubleshooting-nsclient-full-sync-nothing))
-  - A notification explains the change once after the update, on the main phone and on AAPSClient
+  - Hlavný telefón vždy nahráva všetky svoje dáta vrátane glykémií. Nastavenia pre nahrávanie, pre prijímanie dát z Nightscoutu a pre websockety sú odstránené ([Nastavenia](#Preferences-nsclient-synchronization))
+  - Hlavný telefón preberá z Nightscoutu iba glykémiu (keď je Nightscout zdrojom glykémie), zoznam jedál a dáta úplnej synchronizácie. To, čo sa nazývalo režim zvýšeného zabezpečenia, je teraz zapnuté vždy ([Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode))
+  - **Povoliť ovládanie klientom** je predvolene vypnuté, aj v Jednoduchom móde. Nájdete ho v **Spravovať → Autorizovaní klienti** a v nastaveniach NSClienta. Hlavný telefón so spárovanými klientmi ho nechá zapnuté
+  - Hlavný telefón drží websocket otvorený, iba keď je zapnuté ovládanie z klienta alebo je zdrojom glykémie Nightscout; inak kontroluje Nightscout každých 5 minút
+  - Úplná synchronizácia preberá iba dáta, ktoré zapísalo hlavné zariadenie AAPS. So súborom `full_sync_all` v `AAPS/extra` prevezme jedna úplná synchronizácia všetko ([Riešenie problémov s NSClient](#troubleshooting-nsclient-full-sync-nothing))
+  - Notifikácia raz po aktualizácii vysvetlí zmenu, v hlavnom telefóne aj v AAPSClient
   - Je potrebný Nightscout 15.0.9 alebo novší. Pri staršom Nightscoute zobrazí AAPS oznámenie ([Jedlá sa zdieľajú cez Nightscout](#v4changes-food-sync))
 - Jedlo @MilosKozak:
   - Jedlo pridané alebo zmenené v Nightscoute sa dostane do AAPS bez úplnej synchronizácie (#5675)
   - Hlavný telefón nahráva svoje zmeny jedál do Nightscoutu. Spárovaný AAPSClient s rolou Opatrovateľ mení jedlá cez hlavný telefón ([Jedlá sa zdieľajú cez Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md): the profile percentage of a running scene moves in steps of 5 @MilosKozak
+- [Scény](../DailyLifeWithAaps/Scenes.md): percento profilu bežiacej scény sa mení v krokoch po 5 @MilosKozak
 
 **Prispievatelia**
 
@@ -98,61 +98,61 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 
 ## Verzia 4.0.1
 
-Release date: 30-11-2026
+Dátum vydania: 30.11.2026
 
-4.0.1 is mostly a fix release for 4.0.0. Please update.
+4.0.1 je hlavne opravné vydanie pre 4.0.0. Aktualizujte, prosím.
 
-**New**
+**Novinky**
 
-- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
-- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
-- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
-- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
-- Pumps: a pump that does not answer any more can be removed @MilosKozak
-- DanaR: low reservoir option @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
-- Language: Hebrew added @MilosKozak
+- [Hlavná obrazovka](#the-homescreen): pokojnejší vzhľad. Glykémia zostáva hore, bazál, SMB a ošetrenia sa kreslia v grafe glykémie, menej výrazné čiary a bodkovaná mriežka @MilosKozak
+- [Globálne vyhľadávanie](../DailyLifeWithAaps/GlobalSearch.md): nedávne vyhľadávania, každé sa dá vymazať @olorinmaia
+- [Eversense 365](../CompatibleCgms/Eversense.md) (mimo USA) cez Čítačku notifikácií @BernhardRo
+- xDrip: zdroj Libre 3 je rozpoznaný ako Libre 3 @ahaarrestad
+- [Štatistiky](../Maintenance/Reviewing.md): eA1c a GMI aj v mmol/mol; PGR používa vzorec z publikácie @MilosKozak
+- Pumpy: pumpu, ktorá už neodpovedá, možno odstrániť @MilosKozak
+- DanaR: voľba pre nízky stav zásobníka @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): Plnenie/doplňovanie je späť @MilosKozak
+- [Scény](../DailyLifeWithAaps/Scenes.md): dočasný cieľ v šablóne Spánok @MilosKozak
+- Jazyk: pridaná hebrejčina @MilosKozak
 
-**Fixes**
+**Opravy**
 
-- Pumps @MilosKozak:
-  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
-  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
-  - Omnipod DASH: a bolus of 16.15 U is no longer refused
-  - Profile write: a write the pump did not do is not reported as done
-  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
-  - Combo: every pump error lockout ends after its timeout
-- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
-- Loop and calculation @MilosKozak:
-  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
-  - An error in a graph step or in the AMA log no longer skips the loop run
-  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
-  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
-- Nightscout and clients @MilosKozak:
-  - One bad treatment no longer stops the sync, and "no end" durations stay
-  - A space in the Nightscout address no longer crashes the app
-  - An upgraded AAPSClient keeps the DIA of its records
-  - A client that stopped uploading no longer shows its last battery level
-  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
-- Protection and settings @MilosKozak:
-  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
-  - Settings store: safer writes and Keystore handling
-  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
-  - SMS Communicator stays enabled after an upgrade from 3.x
-  - Import: the insulin of a 3.x backup is added to the insulin list
-- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
-- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
-- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
-- Site picker: the location names are translated @olorinmaia
-- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
-- No white flash between screens @mcnelson
-- NS food: a decimal value no longer loses the whole food list @Philoul
-- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
-- BG values are rounded, not truncated @MilosKozak
-- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
-- Translations: thanks to all translators on Crowdin
+- Pumpy @MilosKozak:
+  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: bolus, dočasný bazál alebo predĺžený bolus, ktorého odpoveď sa stratila, sa overí na pumpe, a pri zastavenom boluse sa počíta iba to, čo bolo podané
+  - Dana RS/i: párovanie už nezlyhá pre staré spárovanie (bond) alebo druhú odpoveď na kontrolu pumpy
+  - Omnipod DASH: bolus 16,15 U už nie je odmietnutý
+  - Zápis profilu: zápis, ktorý pumpa nevykonala, sa nehlási ako vykonaný
+  - [Zmena inzulínu](../AdvancedOptions/InsulinConcentration.md): alarm a žiadne dávky, kým pumpa nemá novú koncentráciu
+  - Combo: každé zablokovanie po chybe pumpy sa skončí po svojom časovom limite
+- [Carelevo](../CompatiblePumps/CareLevo.md): sprievodca plnením inzulínu používa 1 ml, rovnako ako oficiálna aplikácia @Kisu-Choi
+- Okruh a výpočty @MilosKozak:
+  - [Dynamická ISF](../DailyLifeWithAaps/DynamicISF.md): CDD (TDD) rovná 0 už nezastaví okruh
+  - Chyba v kroku grafu alebo v logu AMA už nespôsobí vynechanie behu okruhu
+  - AutoISF: Rozsah glykémie pre pomer podávania SMB sa zobrazuje v jednotkách profilu
+  - Autotune: opravy pre predĺžené bolusy, dni bez glykémií a body ISF bez pôsobiaceho inzulínu
+- Nightscout a klienti @MilosKozak:
+  - Jedno chybné ošetrenie už nezastaví synchronizáciu a trvania „bez konca“ zostávajú zachované
+  - Medzera v adrese Nightscoutu už nespôsobí pád aplikácie
+  - Aktualizovaný AAPSClient zachová DIA svojich záznamov
+  - Klient, ktorý prestal nahrávať, už neukazuje svoj posledný stav batérie
+  - Zásobník môže byť v Nightscoute, na hodinkách a v automatizácii „neznámy“ namiesto 0
+- Ochrana a nastavenia @MilosKozak:
+  - Jedna výzva pre všetky požiadavky, hlavné heslo funguje vždy, odtlačok prsta sa vyžiada znova, keď ho systém zastavil
+  - Úložisko nastavení: bezpečnejšie zápisy a práca s Keystore
+  - Prepnutie pluginu vyžaduje heslo pre nastavenia, aj z vyhľadávania (pozrite [Konfigurácia](../SettingUpAaps/ConfigBuilder.md))
+  - SMS komunikátor zostane po aktualizácii z 3.x povolený
+  - Import: inzulín zo zálohy 3.x sa pridá do zoznamu inzulínov
+- Notifikácie: zvuk sa zastaví, keď urgentný alarm bez akcií odsuniete @jbr7rr
+- Automatizácia: nová podmienka glykémie sa začína na najnižšej hodnote a výber v editore spúšťača sa zobrazí ihneď @sashasochka @olorinmaia
+- Grafy: grafy pod glykémiou sledujú priblíženie grafu glykémie aj s malým množstvom histórie @olorinmaia; najnovšia hodnota už nechýba @MilosKozak
+- Výber miesta: názvy miest sú preložené @olorinmaia
+- Hlavná obrazovka: farby úrovní stavu, tlačidlá zadávania s posúvaním, text v Samsung Now bar @premnirmal
+- Žiadne biele prebliknutie medzi obrazovkami @mcnelson
+- Jedlo z NS: desatinná hodnota už nespôsobí stratu celého zoznamu jedál @Philoul
+- Jazyky písané sprava doľava: grafy zostávajú zľava doprava, rozdiel si ponecháva znamienko vpredu @MilosKozak
+- Hodnoty glykémie sa zaokrúhľujú, neorezávajú sa @MilosKozak
+- Veľa menších opráv na obrazovkách: nízke okná, dlhé názvy, zobrazenie na šírku, svetlá téma @MilosKozak
+- Preklady: ďakujeme všetkým prekladateľom na Crowdine
 
 **Prispievatelia**
 
