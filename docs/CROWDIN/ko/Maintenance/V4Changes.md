@@ -197,7 +197,7 @@ Nightscout 웹사이트나 다른 앱에서 처치, 임시 목표 또는 프로�
 :class: important
 중복된 혈당 값을 찾아 삭제하십시오. [혈당 경고 표시](#aaps-screens-bg-warning-sign)를 참조하십시오.
 
-중복 값이 없어진 후에도 **AAPS**는 **저혈당 주입 정지** 상태로 남아 있습니다. 자동으로 **폐쇄 루프**로 돌아가지 않습니다. 루프 아이콘을 길게 누르고 다시 **폐쇄 루프**를 선택하십시오.
+중복 값이 없어진 후에도 **AAPS**는 **저혈당 주입 정지** 상태로 남아 있습니다. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
