@@ -16,9 +16,17 @@ Denne vejledning beskriver, hvordan du konfigurerer insulinpumpen Equil.
 * Sommertid og skift af tidszone skal håndteres manuelt.
 
 ## Krav til hardware og software
-* **Kompatibel Equil-hardware**
+* **Compatible Equil hardware**
 
-  I øjeblikket understøttes Equil 5.3 og 5.4.
+  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+
+  | Serial number starts with | Firmware      |
+  | ------------------------- | ------------- |
+  | A, D, 0, 1 or 3           | 5.3 or higher |
+  | A                         | 2.x           |
+  | 6, 7, 8 or 9              | 1.0 or higher |
+
+  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
 
 * **AAPS** bygget og installeret efter vejledningen [Byg AAPS](../SettingUpAaps/BuildingAaps.md)
 
