@@ -53,7 +53,7 @@ Las tareas para completar el **Objetivo 2** son:
   - _Pista_: toca el nombre de tu perfil en la pantalla principal para abrir la pantalla **Perfil**. Luego usa el botón **Activar** (▶) y pon el porcentaje y la duración. Más información en [Cambio de perfil y porcentaje del perfil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Nota_: **AAPS** no acepta dosis basales menores de 0,05 U/h. Si tu **Perfil** tiene tasas de 0,05 U/h o menos, tendrás que crear un **Perfil** temporal con tasas basales más altas antes de completar esta tarea. Vuelve a tu **Perfil** normal después de completar esta tarea.
 - Simula «darte una ducha» [desconectando tu bomba](#AapsScreens-loop-status) en **AAPS** durante 1 h.
-  - _Pista_: pulsa el icono del lazo en la pantalla principal para abrir el diálogo del lazo y luego elige una duración en **Desconectar bomba**.
+  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
 - Termina «la ducha» volviendo a conectar tu bomba.
   - _Pista_: pulsa el icono de «desconectada» para abrir otra vez el diálogo del lazo y elige **Vuelve a conectar la bomba**.
 - Pon un [**Objetivo temporal**](../DailyLifeWithAaps/TempTargets.md) personalizado con una duración de 10 min.
@@ -89,7 +89,7 @@ El fin del **Objetivo 4** es ver con qué frecuencia **AAPS** compara la dosis b
 
 Tiempo mínimo para completar este objetivo: **7 días**. Es un tiempo de espera obligatorio. No es posible pasar al siguiente **Objetivo**, aunque ya se hayan hecho todos los cambios de la dosis basal.
 
-- Selecciona el lazo abierto pulsando el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal y eligiendo **Lazo abierto** como modo de funcionamiento.
+- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
 - Aplica a mano al menos 20 de las sugerencias de basal temporal durante 7 días: introdúcelas en tu bomba (física) y confirma en AAPS que las has aceptado. Comprueba que estos ajustes de la dosis basal aparecen en **AAPS** y en **Nightscout**.
 - Usa [**Objetivos temporales**](../DailyLifeWithAaps/TempTargets.md) cuando sea necesario. Después de tratar una hipoglucemia, usa el «Objetivo temporal ante Hipoglucemia» predefinido para evitar que el sistema corrija de más en el rebote.
 - Si en este punto todavía usas el [Modo sencillo](#preferences-simple-mode), probablemente es un buen momento para desactivarlo.
@@ -154,7 +154,7 @@ Esto significa que, durante el **Objetivo 6**, si los niveles de glucosa del sen
 ![Ejemplo de IOB negativo](../images/objectives/Objective6_negIOB.png)
 
 - Pon tu rango objetivo un poco más alto de lo habitual, para tener un margen de seguridad.
-- Activa el modo «Suspensión por glucosa baja» pulsando el icono del lazo en la pantalla principal y eligiendo **Suspensión por glucosa baja (LGS)** como modo de funcionamiento.
+- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
 - Observa las basales temporales activas en el texto de basal de color turquesa de la pantalla INICIO o en la línea de basal turquesa del gráfico de INICIO.
 - Es posible que tengas picos temporales después de tratar una hipoglucemia, sin poder subir la basal en el rebote.
 
@@ -165,7 +165,7 @@ Para completar el **Objetivo 7** tienes que cerrar el lazo y subir tu [maxIOB](#
 
 Tiempo mínimo para completar este objetivo: **1 día**. Es un tiempo de espera obligatorio. No es posible pasar al siguiente **Objetivo** hasta que termine este periodo de tiempo.
 
-- Selecciona **Lazo cerrado** pulsando el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal y eligiendo **Lazo cerrado** como modo de funcionamiento. Quédate en **Lazo cerrado** durante 1 día.
+- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Quédate en **Lazo cerrado** durante 1 día.
 
 - Sube poco a poco tu «IOB Máximo para SMB» (en OpenAPS se llama «max-iob») por encima de 0, hasta encontrar los ajustes que mejor funcionan para ti.
 
