@@ -8,9 +8,9 @@
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+使用**自动化**时务必谨慎。这对 **动态 ISF** 尤为重要。
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+启用 **动态 ISF** 时，请禁用所有通过 **自动化规则** 临时更改 **配置文件** 的操作，因为这会导致 **动态 ISF** 在输注矫正大剂量时过于激进，从而引发低血糖。这正是**动态 ISF** 的设计目的，因此在**血糖**偏高时，无需让 **AAPS** 通过自动化额外提供胰岛素。
 
 ```
 
