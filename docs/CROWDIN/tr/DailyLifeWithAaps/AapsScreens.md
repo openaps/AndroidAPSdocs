@@ -744,9 +744,9 @@ Daha fazla ayrıntı için [Konfigürasyon sayfasının APS bölümüne](#Config
 
 (aaps-screens-profile)=
 
-## Profile
+## Profil
 
-![Profile](../images/screens/Screenshots_Profile.png)
+![Profil](../images/screens/Screenshots_Profile.png)
 
 **Yönet → Profil** (veya ana ekranda profil adına dokunmak) Profil ekranını açar: profilleriniz kaydırılabilir kartlar halinde gösterilir; bir profili eklemek, düzenlemek, klonlamak, silmek ve **etkinleştirmek** için düğmeler vardır.
 
