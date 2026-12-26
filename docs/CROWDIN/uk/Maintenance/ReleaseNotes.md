@@ -71,6 +71,13 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
 Основний телефон більше не приймає записи терапії, тимчасові цілі, зміни профілю чи зміни робочого режиму, введені на сайті Nightscout або в інших застосунках. Щоб вносити зміни з іншого телефону, використовуйте спарений [AAPSClient](../RemoteFeatures/ClientMasterControl.md) і ввімкніть **Дозволити керування з клієнтів** на основному телефоні.
 ```
 
+**Нове**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Змінено**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
 
 **Учасники**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Повний список змін: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
