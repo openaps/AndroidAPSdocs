@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 Insight 펌프에서는 [TBR 에뮬레이션](#Accu-Chek-Insight-Pump-settings-in-aaps)을 사용하면 확장 볼러스를 *사용할 수 없습니다*.
 
-확장 볼러스가 실행되는 동안 루프는 **개방 루프** 모드로 실행되고(메인 화면의 루프 아이콘이 바뀝니다), 확장 볼러스가 끝나면 폐쇄 루프가 자동으로 다시 켜집니다:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![확장 볼러스가 실행되는 동안 메인 화면의 개방 루프 아이콘](../images/extended_bolus_main_screen.png)
 
