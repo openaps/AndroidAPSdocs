@@ -197,7 +197,7 @@ I **AAPS** v4 er endringen synlig. En lukket loop settes i modusen **Stopp ved l
 :class: important
 Finn og fjern de doble målingene — se [BS-varselsymbol](#aaps-screens-bg-warning-sign).
 
-Når de er borte, blir **AAPS** stående i **Stopp ved lavt BS**. Den går ikke tilbake til **Lukket loop** av seg selv: trykk og hold på loop-ikonet og velg **Lukket loop** på nytt.
+Når de er borte, blir **AAPS** stående i **Stopp ved lavt BS**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
