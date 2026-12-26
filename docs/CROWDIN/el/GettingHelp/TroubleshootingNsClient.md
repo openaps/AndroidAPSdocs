@@ -8,7 +8,7 @@
 
 * Πώς να εντοπίσετε μια ασταθή σύνδεση;
 
-Ανοίξτε την οθόνη του NSClient (**Διαμόρφωση** > **Επικοινωνία** > **NSClientV3** > **Άνοιγμα πρόσθετου**) και παρακολουθήστε την **Κατάσταση** και το αρχείο καταγραφής. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Αν βλέπετε πολλές επανασυνδέσεις, τότε υπάρχει πρόβλημα.
+Ανοίξτε την οθόνη του NSClient (**Διαμόρφωση** > **Επικοινωνία** > **NSClientV3** > **Άνοιγμα πρόσθετου**) και παρακολουθήστε την **Κατάσταση** και το αρχείο καταγραφής. Όσο χρησιμοποιείται websocket (πάντα στο **AAPSClient**· στο κύριο τηλέφωνο όσο το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ενεργό ή το Nightscout είναι η πηγή BG), η κατάσταση πρέπει να μένει «Συνδεδεμένο», σχεδόν χωρίς μηνύματα επανασύνδεσης στο αρχείο καταγραφής. Χωρίς websocket, το κύριο τηλέφωνο ελέγχει το Nightscout κάθε 5 λεπτά. Αν βλέπετε πολλές επανασυνδέσεις, τότε υπάρχει πρόβλημα.
 
 * Επανεκκίνηση
 
@@ -34,17 +34,17 @@
 
     {admonition} Ο απομακρυσμένος έλεγχος χρειάζεται websockets
     :class: important
-    Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. The main phone uses one only while **Allow client control** is on. Αν η σύνδεση websocket διακόπτεται συνέχεια, ο απομακρυσμένος έλεγχος δεν λειτουργεί. Ο συγχρονισμός των δεδομένων λειτουργεί ακόμα, αλλά πιο αργά. Ο διακομιστής (host) του Nightscout σας πρέπει να υποστηρίζει websockets.
+    Τα websockets είναι **υποχρεωτικά** για τον απομακρυσμένο έλεγχο από το **AAPSClient**, και στα δύο τηλέφωνα. Το κύριο τηλέφωνο χρησιμοποιεί websocket μόνο όσο το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ενεργό. Αν η σύνδεση websocket διακόπτεται συνέχεια, ο απομακρυσμένος έλεγχος δεν λειτουργεί. Ο συγχρονισμός των δεδομένων λειτουργεί ακόμα, αλλά πιο αργά. Ο διακομιστής (host) του Nightscout σας πρέπει να υποστηρίζει websockets.
 
 * Δεν υπάρχει μέτρηση BG από το Nightscout
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+Αν το **AAPS** συνδέεται σωστά στο Nightscout αλλά το BG εμφανίζεται ως Μ/Δ: ελέγξτε ότι έχει επιλεγεί το **NSClient BG** στη **Διαμόρφωση** → **Πηγή BG**. Μόνο τότε το **AAPS** παίρνει το BG από το Nightscout.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* Ο πλήρης συγχρονισμός δεν φορτώνει τίποτα, ή μόνο τρόφιμα
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+Ο **Πλήρης συγχρονισμός** παίρνει μόνο τα δεδομένα που έγραψε στο Nightscout μια κύρια συσκευή **AAPS** (δείτε [Τι παίρνει η κύρια συσκευή από το Nightscout](#client-master-control-hardened-mode)). Αν δεν βρει τέτοια δεδομένα, το αρχείο καταγραφής του NSClient γράφει «*No records of an AAPS master found, only food is taken*». Αυτό συμβαίνει όταν τα δεδομένα σας γράφτηκαν από άλλες εφαρμογές ή μέσω του παλιού Nightscout API v1. Για να πάρετε όλα όσα υπάρχουν στο Nightscout, βάλτε ένα κενό αρχείο με όνομα `full_sync_all` (χωρίς επέκταση αρχείου) στον υποφάκελο `extra` του φακέλου AAPS σας (συνήθως `AAPS/extra`) και ξεκινήστε ξανά τον **Πλήρη συγχρονισμό**. Το **AAPS** χρησιμοποιεί το αρχείο για αυτόν τον έναν πλήρη συγχρονισμό και μετά το διαγράφει.
 
 * Εάν εξακολουθείτε να έχετε κάποιο σφάλμα...
 
