@@ -62,7 +62,7 @@
 
 (ConfigBuilder_Profile)=
 
-## Profile
+## פרופיל
 
 לא ניתן להשבית את המודול הזה, כי הוא חלק מרכזי של **AAPS**.
 
@@ -338,7 +338,7 @@ AAPS מתאר את ציר הזמן של פעולת האינסולין בנוסח
 
 ![הגדרות תצורה > זיהוי רגישות](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
-Select the type of sensitivity detection. לפרטים נוספים על השיטות השונות, [המשיכו לקרוא כאן](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). הוא ינתח נתונים היסטוריים תוך כדי פעולה ויבצע התאמות אם יזהה שאתם מגיבים לאינסולין ברגישות גבוהה מהרגיל (או להפך, בתנגודת גבוהה יותר). פרטים נוספים על אופן החישוב של יחס הרגישות עצמו נמצאים ב[תכונות מרכזיות של AAPS > Autosens](#Open-APS-features-autosens).
+בחרו את סוג זיהוי הרגישות. לפרטים נוספים על השיטות השונות, [המשיכו לקרוא כאן](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). הוא ינתח נתונים היסטוריים תוך כדי פעולה ויבצע התאמות אם יזהה שאתם מגיבים לאינסולין ברגישות גבוהה מהרגיל (או להפך, בתנגודת גבוהה יותר). פרטים נוספים על אופן החישוב של יחס הרגישות עצמו נמצאים ב[תכונות מרכזיות של AAPS > Autosens](#Open-APS-features-autosens).
 
 אפשר לראות את הרגישות שלכם במסך הראשי ב[גרף נוסף](#AapsScreens-section-g-additional-graphs), על ידי בחירת SENS% וצפייה בקו הלבן. שימו לב שעליכם להיות ב[משימה 8](#objectives-objective8) כדי לאפשר לזיהוי הרגישות/[Autosens](#Open-APS-features-autosens) להתאים אוטומטית את כמות האינסולין הניתנת. לפני ההגעה למשימה זו, אחוז Autosens / הקו בגרף שלכם מוצגים למידע בלבד.
 
@@ -369,7 +369,7 @@ Select the type of sensitivity detection. לפרטים נוספים על השי�
 
 ![הגדרות תצורה > לולאה](../images/v4/Configuration/configuration_loop.png)
 
-## Constraints
+## מגבלות
 
 ![הגדרות תצורה > מגבלות](../images/v4/Configuration/configuration_constraints.png)
 
