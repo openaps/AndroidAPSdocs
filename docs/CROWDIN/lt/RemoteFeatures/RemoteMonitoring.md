@@ -1,10 +1,10 @@
 # Nuotolinis stebėjimas
 
-![Monitoring children](../images/remote_control_and_following/KidsMonitoring.png)
+![Vaikų stebėjimas](../images/remote_control_and_following/KidsMonitoring.png)
 
 __AAPS__ turi kelias funkcijas 1 tipo diabetu sergančių vaikų nuotoliniam stebėjimui, taip pat leidžia siųsti nuotolines komandas, kurios perduoda nurodymus į __AAPS__ per atstumą. Taip pat __AAPSClient__ galima naudoti nuotoliniam stebėjimui, kad sektumėte partnerio ar draugo __AAPS__.
 
-## Functions
+## Funkcijos
 
 - Vaiko pompą valdo vaiko telefonas su __AAPS__.
 - Prižiūrintys asmenys gali nuotoliniu būdu matyti visus svarbius duomenis, pvz., gliukozės lygį, aktyvius angliavandenius organizme, aktyvų insuliną organizme ir kt., naudodami **AAPSClient apk** savo Android telefone (**AAPSClient** versija iPhone telefonui kuriama, žr. [AAPSClient](AapsClient.md)). __AAPS__ pakeisti nustatymai sinchronizuojami su __AAPSClient__ ir atvirkščiai.
@@ -14,7 +14,7 @@ __AAPS__ turi kelias funkcijas 1 tipo diabetu sergančių vaikų nuotoliniam ste
 
 ## Įrankiai ir programėlės nuotoliniam stebėjimui
 
-- [Nightscout](https://nightscout.github.io/) in web browser (data display only).
+- [Nightscout](https://nightscout.github.io/) interneto naršyklėje (tik duomenų rodymas).
 - [__AAPSClient__](AapsClient.md) yra supaprastinta __AAPS__ versija, kuri gali sekti pagrindinį __AAPS__ ir, kai yra **susieta**, siųsti nuotolines komandas: angliavandenius, __laikinus tikslus__, __profilio keitimus__ ir net bolusus (žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control)). Yra 3 programėlės: [AAPSClient, AAPSClient2 ir AAPSClient3 atsisiuntimui](https://github.com/nightscout/AndroidAPS/releases/), todėl prižiūrintis asmuo tuo pačiu telefonu gali sekti iki trijų skirtingų žmonių (pvz., du vaikus, sergančius 1 tipo diabetu, kurių kiekvienas turi savo Nightscout paskyrą ir pagrindinį __AAPS__).
 - Dexcom follow, jei naudojate originalią Dexcom programėlę (tik KG reikšmės).
 - [xDrip](../CompatibleCgms/xDrip.md) sekimo režimu (daugiausia KG reikšmės ir **aliarmai**).
@@ -25,7 +25,7 @@ __AAPS__ turi kelias funkcijas 1 tipo diabetu sergančių vaikų nuotoliniam ste
 
 Išmanusis laikrodis gali būti labai naudingas įrankis, padedantis valdyti __AAPS__ vaikams, sergantiems 1 tipo diabetu. Yra kelios galimybės:
 
-- 1 variantas – jei __AAPSClient__ įdiegtas prižiūrinčio asmens telefone, [AAPSClient WearOS programėlę](https://github.com/nightscout/AndroidAPS/releases/) galima įdiegti suderinamame išmaniajame laikrodyje, prijungtame prie prižiūrinčio asmens telefono. This will show current __BG__, loop status and bolus history. If the client is **paired** with the master, the watch also allows carb entry, __Temp Targets__, __Profile__ changes and a **bolus**: the command is relayed through the client to the master, which confirms and delivers it (see [Master ↔ Client control](#client-master-control)).
+- 1 variantas – jei __AAPSClient__ įdiegtas prižiūrinčio asmens telefone, [AAPSClient WearOS programėlę](https://github.com/nightscout/AndroidAPS/releases/) galima įdiegti suderinamame išmaniajame laikrodyje, prijungtame prie prižiūrinčio asmens telefono. Čia rodoma dabartinė __KG__, ciklo būsena ir bolusų istorija. Jei klientas yra **susietas** su pagrindiniu įrenginiu, laikrodis taip pat leidžia įvesti angliavandenius, __laikinus tikslus__, __profilio__ pakeitimus ir **bolusą**: komanda per klientą perduodama pagrindiniam įrenginiui, kuris ją patvirtina ir įvykdo (žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control)).
 - 2 variantas – [AAPS WearOS programėlę](../WearOS/WearOsSmartwatch.md) taip pat galima sukurti ir įdiegti suderinamame išmaniajame laikrodyje, kuris prijungtas prie vaiko telefono, bet nešiojamas prižiūrinčio asmens. Tai apima visas aukščiau išvardytas funkcijas, taip pat galimybę tiesiogiai suleisti insulino bolusą, nereikia paimti telefono iš vaiko.
 - 3 variantas – tik rodymas: laikrodis, kurio **AAPS** tiesiogiai nepalaiko (Xiaomi, Amazfit arba Wear OS laikrodis, rodantis ekrano elementą), gali rodyti gliukozę, AIO, AAO ir ciklo būseną per susietą programėlę, pvz., WatchDrip+ arba GlucoDataHandler. Duomenis jai teikia telefono, prie kurio laikrodis prijungtas, **AAPS** arba **AAPSClient** įskiepis **Išorinės susietos programėlės**. Žr. [Išorinės susietos programėlės](#watches-external-companion-apps).
 
