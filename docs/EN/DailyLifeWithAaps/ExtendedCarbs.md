@@ -82,7 +82,7 @@ Enter the **Insulin** amount and the **Duration**, then tap the confirm button a
 
 On the Insight pump, the extended bolus is *not available* if [TBR emulation](#Accu-Chek-Insight-Pump-settings-in-aaps) is used.
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the loop icon on the main screen changes), and closed loop is switched on again automatically when the extended bolus ends:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Open Loop icon on the main screen while an extended bolus is running](../images/extended_bolus_main_screen.png)
 
