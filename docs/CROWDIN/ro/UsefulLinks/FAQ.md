@@ -46,7 +46,7 @@ Dacă folosiți aplicația AAPS de pe ceas pentru a face un bolus sau a schimba 
 
 Dacă vă scoateți pompa pentru duș, băi, înot, sporturi sau alte activități, trebuie să aduceți la cunoștință programului AAPS că nu s-a administrat insulină, pentru a menține IOB corect.
 
-Pompa poate fi deconectată folosind [pictograma buclei](#AapsScreens-loop-status) de pe ecranul principal AAPS: apăsați-o și selectați **Deconectați pompa** cu durata de care aveți nevoie. Dacă activitatea durează mai mult decât ați planificat, apăsați din nou pictograma și alegeți o durată nouă: nu trebuie să reconectați mai întâi pompa. Vedeți [Deconectarea pompei pentru duș sau activitate](#pumps-cannulas-disconnecting) pentru a evita lipsa de insulină în timpul deconectărilor lungi.
+The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Vedeți [Deconectarea pompei pentru duș sau activitate](#pumps-cannulas-disconnecting) pentru a evita lipsa de insulină în timpul deconectărilor lungi.
 
 #### Recomandări care se bazează nu doar pe o singură citire CGM
 
@@ -407,7 +407,7 @@ Insigna roșie de avertizare de pe comanda rapidă a sursei de glicemie este o f
 
 O insignă roșie de avertizare pe comanda rapidă a sursei de glicemie din bara de jos (triunghiul roșu din versiunile mai vechi) înseamnă că aveți valori de glicemie duplicate și AAPS nu poate calcula precis variațiile. O buclă închisă este trecută în modul **Suspendare la glicemie scăzută**: reduce sau suspendă în continuare bazala pentru a vă proteja de hipoglicemii, dar nu administrează insulină de corecție. Trebuie să ștergeți câte o valoare de glicemie din fiecare pereche duplicată pentru a elimina avertismentul. Apăsați comanda rapidă pentru a deschide [ecranul Sursă glicemie](#aaps-screens-bg-source): duplicatul este evidențiat cu roșu. Apăsați lung un rând pe care doriți să îl ștergeți, bifați câte unul din fiecare rând dublat și apăsați pictograma coș de gunoi. Poate fi necesar să resetați bazele de date AAPS dacă există prea multe valori de glicemie duplicate. În acest caz, veți pierde și statisticile, IOB, COB și profilul selectat.
 
-După ce avertismentul dispare, AAPS nu revine de la sine la **Buclă închisă**. Apăsați pictograma buclei de pe ecranul principal și selectați din nou **Buclă închisă**.
+După ce avertismentul dispare, AAPS nu revine de la sine la **Buclă închisă**. Tap the BG circle on the main screen and select **Closed Loop** again.
 
 Posibila origine a problemei: xDrip și/sau Nightscout completează retroactiv valorile de glicemie.
 
