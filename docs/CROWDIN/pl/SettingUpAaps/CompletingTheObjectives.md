@@ -53,7 +53,7 @@ Kroki do ukończenia **Zadania 2**:
   - _Podpowiedź_: dotknij nazwy profilu na ekranie głównym, aby otworzyć ekran **Profil**. Potem użyj przycisku **Aktywuj** (▶) i ustaw procent i czas trwania. Więcej informacji w [Zmiana profilu i procent profilu](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Uwaga_: **AAPS** nie akceptuje dawek bazowych poniżej 0,05 U/godz. Jeśli Twój **Profil** zawiera dawki 0,05 U/godz. lub niższe, przed wykonaniem tego kroku musisz utworzyć tymczasowy **Profil** z wyższymi dawkami bazowymi. Po wykonaniu tego kroku wróć do swojego zwykłego **Profilu**.
 - Zasymuluj „branie prysznica”, [odłączając pompę](#AapsScreens-loop-status) w **AAPS** na 1 godz.
-  - _Podpowiedź_: naciśnij ikonę pętli na ekranie głównym, aby otworzyć okno pętli, a potem wybierz czas w sekcji **Odłącz pompę**.
+  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
 - Zakończ „branie prysznica”, podłączając ponownie pompę.
   - _Podpowiedź_: naciśnij ikonę „odłączona”, aby znowu otworzyć okno pętli, i wybierz **Połącz ponownie pompę**.
 - Ustaw własny [**Cel tymczasowy**](../DailyLifeWithAaps/TempTargets.md) na 10 min.
@@ -89,7 +89,7 @@ Celem **Zadania 4** jest zauważenie, jak często **AAPS** porównuje bazę uży
 
 Minimalny czas ukończenia tego zadania: **7 dni**. To obowiązkowy czas oczekiwania. Nie można przejść do następnego **Zadania** wcześniej, nawet jeśli wszystkie zmiany dawki bazowej zostały już wykonane.
 
-- Wybierz otwartą pętlę: naciśnij [ikonę pętli](#AapsScreens-loop-status) na ekranie głównym i wybierz **Otwarta pętla** jako tryb pracy.
+- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
 - Ręcznie wykonaj co najmniej 20 zaleceń bazy tymczasowej w ciągu 7 dni: wprowadź je w swojej (fizycznej) pompie i potwierdź w AAPS, że je zaakceptowałeś. Upewnij się, że te zmiany dawki bazowej są widoczne w **AAPS** i w **Nightscout**.
 - W razie potrzeby używaj [**Celów tymczasowych**](../DailyLifeWithAaps/TempTargets.md). Po leczeniu hipoglikemii użyj gotowego celu tymczasowego „Hipo”, aby system nie korygował za mocno, gdy glikemia odbija.
 - Jeśli w tym momencie nadal używasz [Trybu uproszczonego](#preferences-simple-mode), to prawdopodobnie dobry czas, aby go wyłączyć.
@@ -154,7 +154,7 @@ Oznacza to, że w **Zadaniu 6**, gdy poziom glukozy z sensora spada, **AAPS** zm
 ![Przykład ujemnego IOB](../images/objectives/Objective6_negIOB.png)
 
 - Ustaw zakres docelowy nieco wyżej niż zwykle. To dla bezpieczeństwa – daje dodatkowy margines.
-- Włącz tryb „Zawieszenie przy niskiej glikemii”: naciśnij ikonę pętli na ekranie głównym i wybierz **Zawieszenie przy niskiej glikemii** jako tryb pracy.
+- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
 - Aktywne bazy tymczasowe zobaczysz w turkusowym tekście bazy na ekranie głównym albo jako turkusową linię bazy na wykresie ekranu głównego.
 - Po leczeniu hipoglikemii mogą czasowo wystąpić skoki glikemii, bo pętla nie może zwiększyć bazy, gdy glikemia odbija.
 
@@ -165,7 +165,7 @@ Aby ukończyć **Zadanie 7**, musisz zamknąć pętlę i podnieść [maxIOB](#Op
 
 Minimalny czas ukończenia tego zadania: **1 dzień**. To obowiązkowy czas oczekiwania. Nie można przejść do następnego **Zadania**, dopóki ten czas nie minie.
 
-- Wybierz **Zamknięta pętla**: naciśnij [ikonę pętli](#AapsScreens-loop-status) na ekranie głównym i wybierz **Zamknięta pętla** jako tryb pracy. Pozostań w trybie **Zamknięta pętla** przez 1 dzień.
+- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Pozostań w trybie **Zamknięta pętla** przez 1 dzień.
 
 - Powoli podnoś wartość „Maks. IOB dla SMB” (w OpenAPS nazywaną „max-iob”) powyżej 0, aż znajdziesz ustawienia, które najlepiej działają dla Ciebie.
 
