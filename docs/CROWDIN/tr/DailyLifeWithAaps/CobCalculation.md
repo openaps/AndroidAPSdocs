@@ -65,13 +65,14 @@ Yukarıdaki ekran görüntüsünde, karbonhidrat emilimi zamanın %66'sında sap
 - Aşırı doz vermemeye ve insülini üst üste biriktirmemeye (stacking) dikkat edin!
 
 
+(cob-calculation-why-not-detected)=
 ### Algoritma neden AKRB'yi doğru algılamıyor?
 
 Bunun nedeni şunlar olabilir:
 - Kullanıcı karbonhidratları girerken miktarı fazla tahmin etmiş olabilir.
 - Bir önceki öğünden sonra aktivite / egzersiz yaptınız.
 - IC'nin ayarlanması gerekiyor.
-- min_5m_carbimpact değeri yanlış (SMB ile 8, AMA ile 3 önerilir).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Girilen karbonhidratların manuel olarak düzeltilmesi
