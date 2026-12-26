@@ -16,10 +16,10 @@ Aceste instrucțiuni sunt pentru configurarea pompei de insulină Medtrum.
 ## Cerințe hardware și software
 * **Baze de pompă Medtrum compatibile și plasturi cu rezervor**
     - Acceptat în prezent:
-        - Medtrum TouchCare Nano 200U with pumpbase refs: **MD0201** and **MD8201**.
+        - Medtrum TouchCare Nano 200U cu referințele bazei pompei: **MD0201** și **MD8201**.
         - Medtrum TouchCare 300U cu baza pompei ref.: **MD8301**.
         - Dacă aveți un model neacceptat și sunteți dispuși să donați echipamente sau să asistați cu testarea, vă rugăm să ne contactați prin intermediul discord [aici](https://discordapp.com/channels/629952586895851530/1076120802476441641).
-* **AAPS built and installed** using the [Build APK](../SettingUpAaps/BuildingAaps.md) instructions.
+* **AAPS construit și instalat** conform instrucțiunilor [Construire AAPS](../SettingUpAaps/BuildingAaps.md).
 * **Telefon Android compatibil** cu o conexiune Bluetooth BLE
     - Vedeți [Notele de lansare](../Maintenance/ReleaseNotes.md) AAPS
 
@@ -33,7 +33,7 @@ Aceste instrucțiuni sunt pentru configurarea pompei de insulină Medtrum.
 
 **Pompa nu va opri administrarea insulinei atunci când nu este conectată la AAPS** Ratele bazale implicite sunt programate în pompă așa cum sunt definite în profilul activ în prezent. Atâta timp cât AAPS este operațional, va trimite comenzi pentru rate bazale temporare care rulează pentru un maximum de 120 de minute. Dacă dintr-un motiv sau altul pompa nu primește nicio comandă nouă (spre exemplu deoarece comunicarea a fost pierdută din distanței dintre pompă și telefonul), pompa va reveni la rata bazală implicită programată în pompă odată ce rata bazală temporară se încheie.
 
-**The AAPS Profile does not support a 30 minute basal rate time frame** If you are new to AAPS and are setting up your basal rate profile for the first time, please be aware that basal rates starting on a half-hour basis are not supported, and you will need to adjust your basal rate profile to start on the hour. De exemplu, dacă aveți o rată bazală de 1,1 unități care începe la ora 09:30 și are o durată de 2 ore, cu terminare la ora 11:30, aceasta nu va funcționa. Va trebui să schimbați această rată bazală de 1,1 unități într-un interval de timp ca 9:00-11:00 sau 10:00-12:00. Chiar dacă pompa Medtrum în sine acceptă intervale de 30 de minute în profilul bazal, AAPS nu le poate lua în considerare în prezent în algoritmii săi.
+**Profilul AAPS nu acceptă o rată bazală cu interval de 30 de minute** Dacă sunteți nou în AAPS și vă configurați profilul de rate bazale pentru prima dată, rețineți că ratele bazale care încep la jumătate de oră nu sunt acceptate, iar profilul dumneavoastră de rate bazale trebuie ajustat astfel încât să înceapă la oră fixă. De exemplu, dacă aveți o rată bazală de 1,1 unități care începe la ora 09:30 și are o durată de 2 ore, cu terminare la ora 11:30, aceasta nu va funcționa. Va trebui să schimbați această rată bazală de 1,1 unități într-un interval de timp ca 9:00-11:00 sau 10:00-12:00. Chiar dacă pompa Medtrum în sine acceptă intervale de 30 de minute în profilul bazal, AAPS nu le poate lua în considerare în prezent în algoritmii săi.
 
 **Ratele bazale de 0U/h din profil NU sunt acceptate în AAPS** Deși pompa Medtrum acceptă o rată bazală zero, AAPS folosește multipli ai ratei bazale din profil pentru a determina tratamentul automat și, prin urmare, nu poate funcționa cu o rată bazală zero. Rata bazală minimă din profil este 0,05 U/h.
 
@@ -49,81 +49,81 @@ Când activați un plasture cu **AAPS**, **TREBUIE** să opriți orice alt dispo
 
 #### Opțiunea 1: Instalări noi
 
-If you are installing **AAPS** for the first time, the **Setup Wizard** guides you through the setup. Selectați **Medtrum** când ajungeți la pasul **Pompă**.
+Dacă instalați **AAPS** pentru prima dată, **Asistentul de configurare** vă ghidează prin configurare. Selectați **Medtrum** când ajungeți la pasul **Pompă**.
 
-If in doubt, you can also select **Virtual Pump** and select **Medtrum** later, after setting up **AAPS** (see option 2).
+Dacă aveți dubii, puteți selecta și **Pompă virtuală** și puteți selecta **Medtrum** mai târziu, după configurarea **AAPS** (vedeți opțiunea 2).
 
-![Setup Wizard pump step](../images/setup-wizard/Wizard-Pump.png)
+![Pasul Pompă din Asistentul de configurare](../images/setup-wizard/Wizard-Pump.png)
 
-#### Option 2: The Configuration screen
+#### Opțiunea 2: ecranul Configurație
 
-On an existing installation you can select the **Medtrum** pump in [Configuration > Pump](#Config-Builder-pump):
+Pe o instalare existentă puteți selecta pompa **Medtrum** în [Configurație > Pompă](#Config-Builder-pump):
 
-Open the top-left **menu** (☰), tap **Configuration** > **Pump**, and select the **Medtrum** card. Only one pump can be active at a time.
+Deschideți **meniul** din stânga sus (☰), atingeți **Configurație** > **Pompă** și selectați cardul **Medtrum**. O singură pompă poate fi activă la un moment dat.
 
-![Configuration > Pump with the Medtrum plugin](../images/v4/Configuration/configuration_pump_list_4.png)
+![Configurație > Pompă, cu modulul Medtrum](../images/v4/Configuration/configuration_pump_list_4.png)
 
 După selectare, cardul **Medtrum** afișează două butoane, **Setări** și **Deschideți modulul**:
 
 ![Modulul Medtrum selectat în Configurație > Pompă](../images/v4/Pumps/medtrum_enabled.png)
 
-**Deschideți modulul** (sau **Gestionați → Pompă**) deschide ecranul pompei Medtrum. You use it to change patches and to see the pump status. Before a patch is activated it looks like this:
+**Deschideți modulul** (sau **Gestionați → Pompă**) deschide ecranul pompei Medtrum. Îl folosiți pentru a schimba plasturele și pentru a vedea starea pompei. Înainte ca un plasture să fie activat, arată astfel:
 
 ![Ecranul pompei Medtrum înainte de asociere](../images/v4/Pumps/medtrum_pump_screen.png)
 
 (medtrum-step-2)=
 ### Pasul 2: Modificați setările Medtrum
 
-Tap **Settings** on the **Medtrum** card in **Configuration** > **Pump**. You can also tap the gear icon in the top-right corner of the Medtrum pump screen. This opens the **Medtrum pump settings**:
+Atingeți **Setări** pe cardul **Medtrum** din **Configurație** > **Pompă**. Puteți atinge și pictograma roată dințată din colțul din dreapta sus al ecranului pompei Medtrum. Aceasta deschide **Setări pompă Medtrum**:
 
 ![Setările driverului Medtrum](../images/v4/Pumps/medtrum_settings.png)
 
 ```{note}
-There is no **Serial Number** setting any more. **AAPS** găsește baza pompei printr-o scanare Bluetooth prima dată când activați un plasture (vedeți [Pasul 3](#medtrum-activate-patch)) și îi reține numărul de serie. To use a different pump base, see [Unpair](#medtrum-unpair).
+Nu mai există o setare **Număr de serie**. **AAPS** găsește baza pompei printr-o scanare Bluetooth prima dată când activați un plasture (vedeți [Pasul 3](#medtrum-activate-patch)) și îi reține numărul de serie. Pentru a folosi o altă bază a pompei, vedeți [Dezasociați](#medtrum-unpair).
 ```
 
 #### Setări alarmă
 
 ***Implicit: semnal sonor.***
 
-This setting changes the way that the pump alerts you when there is a warning or error.
+Această setare schimbă modul în care pompa vă alertează în caz de avertizare sau eroare.
 
-- **Beep**: the patch beeps on alarms and warnings.
+- **Semnal sonor**: plasturele emite semnale sonore la alarme și avertizări.
 - **Silențios**: plasturele nu vă alertează la alarme și avertizări.
 
-Note: In silent mode **AAPS** still sounds the alarm, depending on your phone's volume settings. If you do not respond to the alarm, the patch eventually beeps.
+Notă: În modul silențios, **AAPS** tot sună alarma, în funcție de setările de volum ale telefonului dumneavoastră. Dacă nu răspundeți la alarmă, plasturele emite în cele din urmă un semnal sonor.
 
 #### Notificare la avertizarea pompei
 
 ***Implicit: Activat.***
 
-Această setare schimbă modul în care **AAPS** afișează notificările pentru avertizările necritice ale pompei. When enabled, a notification is shown on the phone when a pump warning occurs, including:
+Această setare schimbă modul în care **AAPS** afișează notificările pentru avertizările necritice ale pompei. Când este activată, se afișează o notificare pe telefon atunci când apare o avertizare a pompei, inclusiv:
 - Baterie slabă
-- Low reservoir (20 units)
+- Rezervor aproape gol (20 de unități)
 - Plasturele expiră în curând
 
-We recommend leaving this enabled when the pump alarms are set to **Silent**. În ambele cazuri, aceste avertizări sunt afișate și pe ecranul pompei Medtrum, la [Alarme active](#medtrum-active-alarms).
+Recomandăm să o lăsați activată când alarmele pompei sunt setate pe **Silențios**. În ambele cazuri, aceste avertizări sunt afișate și pe ecranul pompei Medtrum, la [Alarme active](#medtrum-active-alarms).
 
 (medtrum-patch-expiration)=
 #### Expirare plasture
 
 ***Implicit: Activat.***
 
-Această setare schimbă comportamentul plasturelui. When enabled, the patch expires after 3 days and gives an audible warning if you have sound enabled. After 3 days and 8 hours the patch stops working.
+Această setare schimbă comportamentul plasturelui. Când este activată, plasturele expiră după 3 zile și dă un avertisment sonor dacă aveți sunetul activat. După 3 zile și 8 ore, plasturele nu mai funcționează.
 
-If this setting is disabled, the patch does not warn you before it stops. Cu firmware-ul recent al bazei pompei, un plasture funcționează cel mult 5 zile.
+Dacă această setare este dezactivată, plasturele nu vă avertizează înainte de oprire. Cu firmware-ul recent al bazei pompei, un plasture funcționează cel mult 5 zile.
 
 #### Atenționare expirare pompă [ore]
 
 ***Implicit: 72 de ore.***
 
-Această setare schimbă momentul avertizării de expirare. When [Patch Expiration](#medtrum-patch-expiration) is enabled, **AAPS** shows a notification this many hours after activation.
+Această setare schimbă momentul avertizării de expirare. Când [Expirare plasture](#medtrum-patch-expiration) este activată, **AAPS** afișează o notificare după acest număr de ore de la activare.
 
 #### Insulină maximă pe oră [unități]
 
 ***Implicit: 25U.***
 
-Această setare modifică cantitatea maximă de insulină care poate fi administrată într-o oră. If this limit is exceeded, the patch suspends and gives an alarm. Puteți reseta alarma cu butonul **Resetare alarme** de pe ecranul pompei, vedeți [Resetați alarmele](#nano-reset-alarms).
+Această setare modifică cantitatea maximă de insulină care poate fi administrată într-o oră. Dacă această limită este depășită, plasturele se suspendă și dă o alarmă. Puteți reseta alarma cu butonul **Resetare alarme** de pe ecranul pompei, vedeți [Resetați alarmele](#nano-reset-alarms).
 
 Stabiliți aceasta la o valoare rezonabilă pentru necesarul dumneavoastră de insulină.
 
@@ -131,7 +131,7 @@ Stabiliți aceasta la o valoare rezonabilă pentru necesarul dumneavoastră de i
 
 ***Implicit: 80U.***
 
-Această setare schimbă cantitatea maximă de insulină care poate fi administrată într-o zi. If this limit is exceeded, the patch suspends and gives an alarm. Puteți reseta alarma cu butonul **Resetare alarme** de pe ecranul pompei, vedeți [Resetați alarmele](#nano-reset-alarms).
+Această setare schimbă cantitatea maximă de insulină care poate fi administrată într-o zi. Dacă această limită este depășită, plasturele se suspendă și dă o alarmă. Puteți reseta alarma cu butonul **Resetare alarme** de pe ecranul pompei, vedeți [Resetați alarmele](#nano-reset-alarms).
 
 Stabiliți aceasta la o valoare rezonabilă pentru necesarul dumneavoastră de insulină.
 
@@ -141,11 +141,11 @@ Stabiliți aceasta la o valoare rezonabilă pentru necesarul dumneavoastră de i
 
 Se găsește în **Setări avansate**.
 
-Only enable this if you have connection problems. When enabled, the driver scans for the pump again before trying to reconnect to it. Make sure the Location permission for **AAPS** is set to "Allow all the time".
+Activați aceasta doar dacă aveți probleme de conexiune. Când este activată, driverul caută din nou pompa înainte de a încerca să se reconecteze la ea. Asigurați-vă că permisiunea Localizare pentru **AAPS** este setată pe „Permite tot timpul” (Allow all the time).
 
 ### Pasul 2b: Setările de alertă AAPS
 
-Aceste setări nu fac parte din driverul Medtrum. Open them from the **Settings** (gear) icon in the top-right corner of the main screen. Vedeți [Setări](../SettingUpAaps/Preferences.md) pentru mai multe informații.
+Aceste setări nu fac parte din driverul Medtrum. Deschideți-le din pictograma **Setări** (roată dințată) din colțul din dreapta sus al ecranului principal. Vedeți [Setări](../SettingUpAaps/Preferences.md) pentru mai multe informații.
 
 #### BT Watchdog
 
@@ -153,9 +153,9 @@ Deschideți **Setări** > **Pompă**:
 
 ![Setări > Pompă](../images/preferences/settings_pump.png)
 
-**BT Watchdog** oprește Bluetooth-ul telefonului timp de o secundă dacă **AAPS** nu se poate conecta la pompă. This may help on some phones where Bluetooth freezes.
+**BT Watchdog** oprește Bluetooth-ul telefonului timp de o secundă dacă **AAPS** nu se poate conecta la pompă. Aceasta poate ajuta pe unele telefoane la care Bluetooth-ul se blochează.
 
-Enable this setting if you often have connection problems with your pump.
+Activați această setare dacă aveți frecvent probleme de conexiune cu pompa.
 
 #### Alerte locale
 
@@ -167,7 +167,7 @@ Deschideți **Setări** > **Alerte locale**:
 
 ***Implicit: Activat.***
 
-This setting is forced on when the Medtrum driver is enabled. Vă alertează când pompa nu este accesibilă. This can happen when the pump is out of range, or when it is not responding because of a faulty patch or pump base, for example when water leaks between the pump base and the patch.
+Această setare este forțată pe activat când driverul Medtrum este activat. Vă alertează când pompa nu este accesibilă. Aceasta se poate întâmpla când pompa este în afara razei de acțiune sau când nu răspunde din cauza unui plasture sau a unei baze de pompă defecte, de exemplu când pătrunde apă între baza pompei și plasture.
 
 Din motive de siguranță, această setare nu poate fi dezactivată.
 
@@ -175,38 +175,38 @@ Din motive de siguranță, această setare nu poate fi dezactivată.
 
 ***Implicit: 30 de minute.***
 
-This setting changes how long **AAPS** waits before alerting you that the pump is unreachable.
+Această setare schimbă cât timp așteaptă **AAPS** înainte de a vă alerta că pompa nu este accesibilă.
 
-You can change this setting when using the Medtrum pump, but we recommend keeping it at 30 minutes for safety reasons.
+Puteți schimba această setare când folosiți pompa Medtrum, dar recomandăm să o păstrați la 30 de minute, din motive de siguranță.
 
 (medtrum-activate-patch)=
 ### Pasul 3: Activați plasturele
 
 **Înainte să continuați:**
-- Have your Medtrum pump base and a new reservoir patch ready.
+- Pregătiți baza pompei Medtrum și un plasture nou cu rezervor.
 - Opriți celelalte dispozitive care pot comunica cu pompa Medtrum (PDM și aplicația Medtrum).
-- Ideally, make sure **AAPS** is set up and a [profile is activated](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). If no profile is active, the activation starts with a **Profile required** step where you choose the profile to activate.
+- În mod ideal, asigurați-vă că **AAPS** este configurat și că un [profil este activat](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Dacă niciun profil nu este activ, activarea începe cu un pas **Profil necesar**, în care alegeți profilul de activat.
 
-#### Start the activation
+#### Începeți activarea
 
-Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**. If you have set up [settings protection](#Preferences-protection), you must enter your password or PIN first.
+Deschideți [ecranul pompei Medtrum](#nano-overview) (**Gestionați → Pompă**) și atingeți **Schimbați plasturele**. Dacă ați configurat [protecția setărilor](#Preferences-protection), trebuie să introduceți mai întâi parola sau codul PIN.
 
-If a patch is already active, you are asked to deactivate it first, see [Deactivate patch](#nano-deactivate-patch).
+Dacă un plasture este deja activ, vi se cere să îl dezactivați mai întâi, vedeți [Dezactivați plasturele](#nano-deactivate-patch).
 
-Activarea este un asistent pas cu pas. Urmați instrucțiunile pentru a umple și a activa un nou plasture. Tap **Cancel** at any step to stop.
+Activarea este un asistent pas cu pas. Urmați instrucțiunile pentru a umple și a activa un nou plasture. Apăsați **Anulați** la orice pas pentru a opri.
 
 ```{important}
-Only put the patch on your body and insert the cannula when the wizard tells you to (after priming is complete).
+Așezați plasturele pe corp și introduceți canula doar când asistentul vă spune să o faceți (după ce amorsarea este finalizată).
 ```
 
 Primii pași pe care îi vedeți depind de configurația dumneavoastră:
 
 1. **Profil necesar**: doar dacă niciun profil nu este activ. Selectați profilul de aplicat, apoi continuați.
-2. **Găsiți pompa**: doar prima dată sau după ce ați folosit [Dezasociați](#medtrum-unpair). Conectați baza pompei la un plasture nou pentru a o porni. **AAPS** scans for nearby Medtrum pump bases (their names start with `MT`). Tap yours in the list. **AAPS** salvează numărul ei de serie, apoi trece direct la umplerea plasturelui.
+2. **Găsiți pompa**: doar prima dată sau după ce ați folosit [Dezasociați](#medtrum-unpair). Conectați baza pompei la un plasture nou pentru a o porni. **AAPS** caută bazele de pompă Medtrum din apropiere (numele lor începe cu `MT`). Apăsați-o pe a dumneavoastră în listă. **AAPS** salvează numărul ei de serie, apoi trece direct la umplerea plasturelui.
 
-   ![Find Pump step scanning for a Medtrum pump base](../images/medtrum/activation/FindPump.png)
+   ![Pasul Găsiți pompa, cu scanarea unei baze de pompă Medtrum](../images/medtrum/activation/FindPump.png)
 
-3. **Activate Patch**: only when **AAPS** already knows your pump base. The screen says "No active patch. Apăsați **Următor** pentru a începe procesul de activare.” Make sure the pump base is **not** connected to the patch yet, then tap **Next**.
+3. **Activați plasturele**: doar când **AAPS** cunoaște deja baza pompei dumneavoastră. Ecranul afișează „Nu există plasture activ. Apăsați **Următor** pentru a începe procesul de activare.” Asigurați-vă că baza pompei **nu** este încă conectată la plasture, apoi atingeți **Următor**.
 
 ![Pornire activare](../images/medtrum/activation/StartActivation.png)
 
@@ -214,19 +214,19 @@ Primii pași pe care îi vedeți depind de configurația dumneavoastră:
 
 ![Umpleți plasturele](../images/medtrum/activation/FillPatch.png)
 
-Connect the pump base to the patch, remove the residual air and fill the patch with insulin. A minimum of 70 units is needed for activation. The screen shows the reservoir level. Nu atașați încă plasturele pe corp.
+Conectați baza pompei la plasture, eliminați aerul rămas și umpleți plasturele cu insulină. Pentru activare sunt necesare cel puțin 70 de unități. Ecranul afișează nivelul din rezervor. Nu atașați încă plasturele pe corp.
 
-Când plasturele este detectat și umplut, apare butonul **Următor**. Tap it.
+Când plasturele este detectat și umplut, apare butonul **Următor**. Atingeți-l.
 
 #### Selectați insulina
 
-This step only appears if you have more than one insulin set up in **AAPS**. Selectați insulina cu care umpleți plasturele. **AAPS** applies a profile switch with this insulin after activation.
+Acest pas apare doar dacă aveți configurată mai mult de o insulină în **AAPS**. Selectați insulina cu care umpleți plasturele. **AAPS** aplică o schimbare de profil cu această insulină după activare.
 
 #### Amorsați plasturele
 
 ![Jumătate de apăsare](../images/medtrum/activation/HalfPress.png)
 
-Do **not** remove the safety lock. Half-press the needle button on the patch, then tap **Next** to start priming.
+**Nu** scoateți siguranța de blocare. Apăsați pe jumătate butonul acului de pe plasture, apoi atingeți **Următor** pentru a începe amorsarea.
 
 ![Progresul amorsării](../images/medtrum/activation/PrimeProgress.png)
 
@@ -234,19 +234,19 @@ Așteptați finalizarea amorsării.
 
 ![Amorsare finalizată](../images/medtrum/activation/PrimeComplete.png)
 
-When priming is complete, tap **Next** to continue.
+Când amorsarea este finalizată, atingeți **Următor** pentru a continua.
 
 #### Rotație loc
 
-This step only appears if you manage pump sites with [Site Rotation](#Aapsscreens-site-rotation) (setting **Manage pump site rotation**). Choose where you place the patch on your body, or skip this step.
+Acest pas apare doar dacă gestionați locurile de infuzare ale pompei cu [Rotație loc](#Aapsscreens-site-rotation) (setarea **Gestionați rotația locului de infuzare al pompei**). Alegeți unde așezați plasturele pe corp sau omiteți acest pas.
 
 #### Atașați plasturele
 
 ![Atașați plasturele](../images/medtrum/activation/AttachPatch.png)
 
-Curățați pielea și îndepărtați autocolantele. Remove the safety lock, attach the patch to your body, and press the needle button to insert the cannula.
+Curățați pielea și îndepărtați autocolantele. Scoateți siguranța de blocare, atașați plasturele pe corp și apăsați butonul acului pentru a introduce canula.
 
-Tap **Next** to activate the patch.
+Atingeți **Următor** pentru a activa plasturele.
 
 #### Activați plasturele
 
@@ -258,82 +258,82 @@ Tap **Next** to activate the patch.
 
 ```{admonition} Older screenshot
 :class: note
-Apart from **Find Pump**, the activation screenshots above are from an earlier **AAPS** version and may look different in **AAPS** 4.
+Cu excepția pasului **Găsiți pompa**, capturile de ecran ale activării de mai sus provin dintr-o versiune mai veche de **AAPS** și pot arăta diferit în **AAPS** 4.
 ```
 
-It shows how many units are left in the patch. Tap **OK** to return to the pump screen.
+Arată câte unități au rămas în plasture. Atingeți **OK** pentru a reveni la ecranul pompei.
 
 ```{tip}
-După o activare nouă, [exportați setările](../Maintenance/ExportImportSettings.md). This lets you recover this patch session later, for example on a new phone.
+După o activare nouă, [exportați setările](../Maintenance/ExportImportSettings.md). Astfel puteți recupera această sesiune de plasture mai târziu, de exemplu pe un telefon nou.
 ```
 
 (nano-deactivate-patch)=
 
 ### Dezactivați plasturele
 
-To deactivate the active patch, open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**.
+Pentru a dezactiva plasturele activ, deschideți [ecranul pompei Medtrum](#nano-overview) (**Gestionați → Pompă**) și atingeți **Schimbați plasturele**.
 
 ![Dezactivați plasturele](../images/medtrum/activation/DeactivatePatch.png)
 
-Vi se cere să confirmați că doriți să dezactivați plasturele curent. **This cannot be undone.** Tap **Next** to deactivate, or **Cancel** to return to the pump screen.
+Vi se cere să confirmați că doriți să dezactivați plasturele curent. **Aceasta nu poate fi anulată.** Apăsați **Următor** pentru a dezactiva sau **Anulați** pentru a reveni la ecranul pompei.
 
 ![Progresul dezactivării](../images/medtrum/activation/DeactivateProgress.png)
 
-If **AAPS** cannot deactivate the patch (for example because the pump base has already been removed from the patch), tap **Discard** to forget the current patch session. Apoi puteți activa un plasture nou.
+Dacă **AAPS** nu poate dezactiva plasturele (de exemplu pentru că baza pompei a fost deja scoasă din plasture), apăsați **Eliminați** pentru a uita sesiunea curentă a plasturelui. Apoi puteți activa un plasture nou.
 
 ![Dezactivare finalizată](../images/medtrum/activation/DeactivateComplete.png)
 
-When deactivation is complete, retract the needle and remove the patch from your body. Scoateți baza pompei și aruncați plasturele folosit. Tap **OK** to return to the pump screen, or **Next** to start activating a new patch.
+Când dezactivarea este finalizată, retrageți acul și scoateți plasturele de pe corp. Scoateți baza pompei și aruncați plasturele folosit. Atingeți **OK** pentru a reveni la ecranul pompei sau **Următor** pentru a începe activarea unui plasture nou.
 
 (nano-resume-interrupted-activation)=
 
 ### Reluați activarea întreruptă
 
-If a patch activation is interrupted, for example because the phone battery runs out, you can resume it. Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**.
+Dacă activarea unui plasture este întreruptă, de exemplu pentru că bateria telefonului s-a descărcat, o puteți relua. Deschideți [ecranul pompei Medtrum](#nano-overview) (**Gestionați → Pompă**) și atingeți **Schimbați plasturele**.
 
 ![Reluați activarea întreruptă](../images/medtrum/activation/ActivationInProgress.png)
 
-Tap **Next** to resume the activation. Tap **Discard** to reset the activation status, so you can activate a new patch.
+Atingeți **Următor** pentru a relua activarea. Apăsați **Eliminați** pentru a reseta starea activării, astfel încât să puteți activa un plasture nou.
 
 ![Se citește starea activării](../images/medtrum/activation/ReadingActivationStatus.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshots in **Deactivate patch** and **Resume interrupted activation** are from an earlier **AAPS** version and may look different in **AAPS** 4.
+Capturile de ecran de la **Dezactivați plasturele** și **Reluați activarea întreruptă** provin dintr-o versiune mai veche de **AAPS** și pot arăta diferit în **AAPS** 4.
 ```
 
-The driver reads the activation status from the pump. If this works, the wizard continues at the step where it stopped.
+Driverul citește starea activării de la pompă. Dacă aceasta reușește, asistentul continuă de la pasul la care s-a oprit.
 
 (nano-overview)=
 
 ## Ecranul pompei
 
-Ecranul pompei Medtrum (**Gestionați → Pompă**) afișează starea curentă a plasturelui Medtrum. It also has buttons to change the patch, reset alarms and refresh the status. A banner at the top shows important states, for example **Patch not activated** or **Pump is suspended**.
+Ecranul pompei Medtrum (**Gestionați → Pompă**) afișează starea curentă a plasturelui Medtrum. Are și butoane pentru schimbarea plasturelui, resetarea alarmelor și actualizarea stării. Un banner în partea de sus afișează stările importante, de exemplu **Plasture neactivat** sau **Pompa este suspendată**.
 
 ![Ecranul pompei Medtrum cu un plasture activ](../images/v4/Pumps/medtrum_pump_screen_active.png)
 
 Ecranul poate afișa aceste rânduri. Unele rânduri apar doar când au o valoare.
 
-- **Last connection**: how long ago **AAPS** last connected to the pump.
-- **Last bolus**: the last bolus that was delivered.
-- **Battery**: the current battery voltage of the patch.
-- **Reservoir**: the current reservoir level.
-- **Serial number**: the serial number of your pump base.
-- **Stare pompă**: starea curentă a pompei. For example **Active** (the patch is activated and running normally) or **Stopped** (the patch is not activated).
-- **Base basal rate**: the basal rate from your profile that is running now.
-- **Temp basal**: the temporary basal rate, if one is running.
-- **Active bolus**: the bolus that is being delivered right now.
+- **Ultima conexiune**: cu cât timp în urmă s-a conectat ultima dată **AAPS** la pompă.
+- **Ultimul bolus**: ultimul bolus care a fost administrat.
+- **Baterie**: tensiunea actuală a bateriei plasturelui.
+- **Rezervor**: nivelul actual din rezervor.
+- **Număr de serie**: numărul de serie al bazei pompei dumneavoastră.
+- **Stare pompă**: starea curentă a pompei. De exemplu **Activ** (plasturele este activat și funcționează normal) sau **Oprit** (plasturele nu este activat).
+- **Rată bazală normală**: rata bazală din profilul dumneavoastră care rulează acum.
+- **Bazală temporară**: rata bazală temporară, dacă una rulează.
+- **Bolus activ**: bolusul care este administrat chiar acum.
 - **Alarme active**: vedeți [mai jos](#medtrum-active-alarms).
-- **Pump type**: the model of your pump base.
-- **FW version**: the firmware version of the pump base.
+- **Tip pompă**: modelul bazei pompei dumneavoastră.
+- **Versiune FW**: versiunea firmware a bazei pompei.
 - **Plasture nr.**: numărul de ordine al plasturelui activat. Crește cu unu de fiecare dată când activați un plasture nou.
-- **Activation**: the date and time the patch was activated, and how long ago that was.
+- **Activare**: data și ora la care a fost activat plasturele și cât timp în urmă a fost.
 - **Plasturele expiră**: data și ora la care expiră plasturele. Afișează **Nu este activat** dacă [Expirare plasture](#medtrum-patch-expiration) este dezactivată.
 
 (medtrum-active-alarms)=
 ### Alarme active
 
-This row shows any alarms that are active right now, for example a low reservoir or an expiring patch.
+Acest rând afișează alarmele active chiar acum, de exemplu rezervor aproape gol sau plasture care expiră.
 
 ### Actualizați
 
@@ -346,19 +346,19 @@ Acest buton pornește asistentul pentru schimbarea plasturelui. Vedeți [Activa�
 (medtrum-unpair)=
 ### Dezasociați
 
-Acest buton apare doar când **AAPS** cunoaște o bază de pompă. It clears the stored pump base serial number and disconnects. Data viitoare când activați un plasture, **AAPS** caută din nou o bază de pompă (pasul **Găsiți pompa**). Use this if you switch to a different pump base. Only do this when no patch is active.
+Acest buton apare doar când **AAPS** cunoaște o bază de pompă. Șterge numărul de serie memorat al bazei pompei și deconectează. Data viitoare când activați un plasture, **AAPS** caută din nou o bază de pompă (pasul **Găsiți pompa**). Folosiți aceasta dacă treceți la o altă bază de pompă. Faceți aceasta doar când niciun plasture nu este activ.
 
 (nano-reset-alarms)=
 
 ### Resetați alarmele
 
-The **Reset alarms** button only appears on the pump screen when the patch has suspended itself, for example after a maximum daily insulin alarm. Tap it to reset the alarms and resume insulin delivery.
+Butonul **Resetare alarme** apare pe ecranul pompei doar când plasturele s-a suspendat singur, de exemplu după o alarmă de insulină zilnică maximă. Atingeți-l pentru a reseta alarmele și a relua administrarea insulinei.
 
 ![Resetați alarmele](../images/medtrum/ResetAlarms.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump screen looks different, but the **Reset alarms** button works the same way.
+Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4, ecranul pompei arată diferit, dar butonul **Resetare alarme** funcționează la fel.
 ```
 
 ## Schimbarea telefonului, setări export/import
@@ -367,9 +367,9 @@ Când treceți la un telefon nou, procedați astfel:
 * [Exportați setările](../Maintenance/ExportImportSettings.md) pe telefonul vechi.
 * Transferați fișierul de setări de pe telefonul vechi pe telefonul nou și importați-l în **AAPS**. Bifați **Înlocuiți și setările pompei** pe ecranul de import, altfel sesiunea plasturelui nu este transferată pe telefonul nou.
 
-The imported settings file must be from the patch session you are using now, otherwise the patch will not connect (see [Tubeless pumps](#ExportImportSettings-tubeless-pumps)).
+Fișierul de setări importat trebuie să provină din sesiunea de plasture pe care o folosiți acum, altfel plasturele nu se va conecta (vedeți [Pompe fără tub](#ExportImportSettings-tubeless-pumps)).
 
-After a settings import, the driver syncs the history with the pump. This can take a while, depending on the age of the settings file. The progress ("Syncing records, ... left") is shown on the main screen:
+După importul setărilor, driverul sincronizează istoricul cu pompa. Aceasta poate dura un timp, în funcție de vechimea fișierului de setări. Progresul („Se sincronizează înregistrările, ... rămase”) este afișat pe ecranul principal:
 
 ![Progresul sincronizării](../images/medtrum/SyncProgress.png)
 
@@ -379,16 +379,16 @@ After a settings import, the driver syncs the history with the pump. This can ta
 
 ### Probleme de conexiune
 
-If you have connection timeouts or other connection problems:
-- In the Android app settings for **AAPS**, set the Location permission to "Allow all the time".
-- Try enabling **Scan on connection error** (Medtrum settings > **Advanced Settings**) and **BT Watchdog** (**Settings** > **Pump**), see [Step 2](#medtrum-step-2).
+Dacă aveți expirări ale conexiunii sau alte probleme de conexiune:
+- În setările aplicației Android pentru **AAPS**, setați permisiunea Localizare pe „Permite tot timpul” (Allow all the time).
+- Încercați să activați **Scanare la eroare de conexiune** (setări Medtrum > **Setări avansate**) și **BT Watchdog** (**Setări** > **Pompă**), vedeți [Pasul 2](#medtrum-step-2).
 
 ### Probleme Bluetooth
 Pentru probleme cunoscute cu conexiunile Bluetooth, întreruperile pompei, activarea și problemele de conexiune [Depanarea Bluetooth](../GettingHelp/BluetoothTroubleshooting.md)
 
 ### Activare întreruptă
 
-Dacă activarea este întreruptă, de exemplu din cauza unei baterii descărcate a telefonului sau a unei blocări a telefonului, o puteți relua. Tap **Change Patch** on the pump screen and follow the steps in [Resume interrupted activation](#nano-resume-interrupted-activation).
+Dacă activarea este întreruptă, de exemplu din cauza unei baterii descărcate a telefonului sau a unei blocări a telefonului, o puteți relua. Atingeți **Schimbați plasturele** pe ecranul pompei și urmați pașii din [Reluați activarea întreruptă](#nano-resume-interrupted-activation).
 
 ### Prevenirea defecțiunilor plasturelui
 
