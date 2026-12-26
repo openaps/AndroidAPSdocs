@@ -46,7 +46,7 @@ Pokud používáte aplikaci AAPS pro hodinky k podání bolusu nebo ke změně n
 
 Pokud si pumpu sundáte kvůli sprchování, koupání, plavání, sportu nebo jiným aktivitám, musíte AAPS dát vědět, že se nepodává žádný inzulín, aby byl výpočet IOB správný.
 
-Pumpu můžete odpojit pomocí [ikony smyčky](#AapsScreens-loop-status) na hlavní obrazovce AAPS: stiskněte ji a zvolte **Odpojit pumpu** s dobou, kterou potřebujete. Pokud aktivita trvá déle, než jste plánovali, stiskněte ikonu znovu a zvolte novou dobu: pumpu nemusíte nejdřív znovu připojit. Jak se vyhnout nedostatku inzulínu při dlouhém odpojení, najdete v části [Odpojení pumpy při sprchování nebo aktivitě](#pumps-cannulas-disconnecting).
+The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Jak se vyhnout nedostatku inzulínu při dlouhém odpojení, najdete v části [Odpojení pumpy při sprchování nebo aktivitě](#pumps-cannulas-disconnecting).
 
 #### Doporučení nejsou založena pouze na jediné hodnotě ze senzoru CGM
 
@@ -407,7 +407,7 @@ Nejdřív zkuste tlačítko **Resetovat RileyLink** na obrazovce pumpy (viz str�
 
 Červený varovný odznak u zkratky zdroje glykémie ve spodní liště (ve starších verzích červený trojúhelník) znamená, že máte zdvojené glykémie a AAPS nemůže přesně spočítat rozdíly (delty). Uzavřená smyčka se přepne do režimu **Ochrana před nízkou glykémií**: stále snižuje nebo pozastavuje bazál, aby vás chránila před nízkou glykémií, ale nepodává žádný korekční inzulín. Abyste varování odstranili, musíte u každé zdvojené hodnoty jednu glykémii smazat. Klepnutím na zkratku otevřete [obrazovku zdroje glykémie](#aaps-screens-bg-source): duplicita je zvýrazněná červeně. Dlouze stiskněte jeden řádek, který chcete smazat, označte po jednom řádku z každé zdvojené dvojice a klepněte na ikonu koše. Pokud je zdvojených glykémií příliš mnoho, možná budete muset resetovat databáze AAPS. V tom případě také ztratíte statistiky, IOB, COB a vybraný profil.
 
-Když varování zmizí, AAPS se sám nevrátí do režimu **Uzavřená smyčka**. Stiskněte ikonu smyčky na hlavní obrazovce a znovu zvolte **Uzavřená smyčka**.
+Když varování zmizí, AAPS se sám nevrátí do režimu **Uzavřená smyčka**. Tap the BG circle on the main screen and select **Closed Loop** again.
 
 Možná příčina problému: xDrip a/nebo NS doplňují chybějící glykémie (backfilling).
 
