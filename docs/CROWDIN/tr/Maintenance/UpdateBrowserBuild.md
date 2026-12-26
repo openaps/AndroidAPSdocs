@@ -26,7 +26,7 @@ Bu işlem yalnızca ilk seferde zorunludur. Sonraki yükseltmelerde bu kılavuzu
 
 Sorun yaşarsanız [Tarayıcı ile oluşturma: sorun giderme](../GettingHelp/BrowserBuildTroubleshooting.md) ayrı sayfasına bakın.
 
-### Export your settings
+### Ayarlarınızı dışa aktarın
 
 Telefonunuzdaki mevcut **AAPS** sürümünden ayarlarınızı dışa aktarın. Belki gerekmez ama tedbirli olmak daha iyidir.
 
@@ -104,7 +104,7 @@ Eylül 2026'dan itibaren Google'ın [Android geliştirici doğrulaması](#androi
 
 (update-browser-build-troubleshooting)=
 
-## Troubleshooting
+## Sorun giderme
 
 Bir şeyler ters giderse, panik yapmayın.
 
