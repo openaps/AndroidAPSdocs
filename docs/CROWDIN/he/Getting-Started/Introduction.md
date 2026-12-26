@@ -151,10 +151,10 @@ Android APS (**AAPS**) הוא מערכת לולאה סגורה היברידית,
 נכון ל-25 ביוני 2023, קיימות ארבע מערכות עיקריות של לולאה סגורה בקוד פתוח: [OpenAPS](https://openaps.readthedocs.io/),‏ **AAPS**,‏ [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) ו-[Trio](https://triodocs.org) (לשעבר FreeAPS X). תכונות המערכות השונות מוצגות בטבלה להלן:
 
 
-| סוג ההתקן | Name                                                                   | [AAPS](https://wiki.aaps.app)         | [לולאה](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)          |
+| סוג ההתקן | שם                                                                     | [AAPS](https://wiki.aaps.app)         | [לולאה](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)          |
 | --------- | ---------------------------------------------------------------------- | ------------------------------------- | -------------------------------------------- | ----------------------------------------------------- | ------------------------------------- |
-| Phone     | Android                                                                | ![זמין](../images/available.png)      | ![לא זמין](../images/unavailable.png)        | ![לא זמין](../images/unavailable.png)                 | ![לא זמין](../images/unavailable.png) |
-| Phone     | iPhone                                                                 | ![לא זמין](../images/unavailable.png) | ![זמין](../images/available.png)             | ![לא זמין](../images/unavailable.png)                 | ![זמין](../images/available.png)      |
+| טלפון     | Android                                                                | ![זמין](../images/available.png)      | ![לא זמין](../images/unavailable.png)        | ![לא זמין](../images/unavailable.png)                 | ![לא זמין](../images/unavailable.png) |
+| טלפון     | iPhone                                                                 | ![לא זמין](../images/unavailable.png) | ![זמין](../images/available.png)             | ![לא זמין](../images/unavailable.png)                 | ![זמין](../images/available.png)      |
 | Rig       | מחשב זעיר (1)                                                          | ![לא זמין](../images/unavailable.png) | ![לא זמין](../images/unavailable.png)        | ![זמין](../images/available.png)                      | ![לא זמין](../images/unavailable.png) |
 | PUMP      | [Dana I](../CompatiblePumps/DanaRS-Insulin-Pump.md)                    | ![זמין](../images/available.png)      | ![זמין](../images/available.png)             | ![לא זמין](../images/unavailable.png)                 | ![זמין](../images/available.png)      |
 | PUMP      | [Dana RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)                   | ![זמין](../images/available.png)      | ![זמין](../images/available.png)             | ![לא זמין](../images/unavailable.png)                 | ![זמין](../images/available.png)      |
@@ -376,7 +376,7 @@ David Burren [https://bionicwookie.com/](https://bionicwookie.com/)
 
 תחת **Hear text read aloud**, יש לבחור **turn on narrator** ו-**turn on audio display**, ואז ללחוץ על **apply**.
 
-or:
+או:
 
 2) לחצו על מקש Windows, הזינו ״Control Panel״ בשדה החיפוש ופתחו באמצעות Enter. ייפתח: ״All Control Panel Items״.
 
