@@ -197,7 +197,7 @@ Kai **AAPS** gauna tą patį KG rodmenį du kartus (raudonas įspėjimo ženklel
 :class: important
 Raskite ir pašalinkite pasikartojančius rodmenis – žr. [KG įspėjamasis ženklas](#aaps-screens-bg-warning-sign).
 
-Kai jų nebelieka, **AAPS** lieka režime **Stabdymas esant žemai glikemijai**. Į **Uždaras ciklas** jis pats negrįžta: ilgai palaikykite ciklo piktogramą ir vėl pasirinkite **Uždaras ciklas**.
+Kai jų nebelieka, **AAPS** lieka režime **Stabdymas esant žemai glikemijai**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
