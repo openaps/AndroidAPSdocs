@@ -272,11 +272,25 @@ cap
 
 * cap. Mentre les condicions d'una tasca amb aquesta acció es compleixen, **AAPS** no comprova les tasques que hi ha a sota a la llista. Quan les seves condicions tornen a no complir-se, les tasques de sota es comproven com sempre. Afegiu-la a una tasca que ha de tenir prioritat sobre les tasques que té a sota (vegeu [l'ordre de les automatitzacions](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Accions:** **Executar escena**, **Activar escena**, **Desactivar escena** (al grup **Escenes**)
+**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
 **Opcions:**
 
-* seleccioneu l'[escena](Scenes.md) que voleu executar, activar o desactivar.
+* select the [scene](Scenes.md) to run, stop, enable or disable.
+* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+
+(Automations-order-of-actions)=
+### The order of the actions in a rule
+
+The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+
+The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+
+* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
+* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+
+The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
 
 Un cop afegida l'«Acció», cal canviar els valors per defecte pel número que voleu: feu clic als valors per defecte i ajusteu-los.
 
@@ -366,6 +380,8 @@ Captures de pantalla amb el detall dels activadors de l'automatització:
 
 Nota: l'execució de l'exportació es registra al Portal de cures
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### Exportacions automàtiques: Activació del pod (només bombes patch)
 
 Captures de pantalla amb el detall dels activadors de l'automatització:
@@ -377,6 +393,7 @@ Captures de pantalla amb el detall dels activadors de l'automatització:
 Nota: l'execució de l'exportació es registra al Portal de cures. Nota: l'automatització **no s'activarà mai** si abans no heu fet una exportació manual de la configuració. Vegeu [Configuració → Manteniment](#preferences-maintenance-settings) per activar correctament l'exportació automàtica de la configuració.
 
 
+(Automations-automation-logs)=
 ## Registre de l'automatització
 
 **AAPS** mostra un registre dels esdeveniments d'**Automatització** més recents a la part de baix de la pantalla **Automatització**, sota les tasques. Feu-lo servir per comprovar que les vostres tasques s'han activat quan esperàveu.
