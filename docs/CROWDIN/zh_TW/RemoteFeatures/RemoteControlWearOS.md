@@ -1,4 +1,6 @@
-# 透過 Wear OS 智慧型手錶操作 AAPS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@
     **循環和手機**
     
     * **運作模式**（`SMALL IMAGE` / `ICON`，開啟 _運作模式選擇器_）：以圖示顯示目前的循環模式：閉迴路、開迴路、低血糖暫停、已暫停、已中斷連線或已停用。點按後會開啟選擇器，顯示目前允許切換的模式，例如 **暫停循環**、**中斷幫浦連線**、**恢復循環** 或 **重新連線幫浦**。在 **AAPS** 主選單的 **運作模式** 下，也可以開啟相同的選擇器。
-    * **上傳裝置／手機電量**（`RANGED VALUE` / `SHORT TEXT` / `ICON`，開啟 _狀態_）：顯示 **AAPS** 手機的電量，可用電量計搭配電池圖示、數字或單獨的圖示來呈現。這項資訊會與其他 **AAPS** 資料一起更新，通常每 5 分鐘取得一次新的讀取值。
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. 這項資訊會與其他 **AAPS** 資料一起更新，通常每 5 分鐘取得一次新的讀取值。
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     從錶盤資訊、主選單或運作模式方塊開啟的 **運作模式** 選擇器：
     
