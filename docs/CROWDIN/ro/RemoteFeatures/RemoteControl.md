@@ -1,146 +1,146 @@
-# Remote control of AAPS
+# Controlul AAPS de la distanță
 
 ```{contents} In this page
 :backlinks: entry
 :depth: 2
 ```
 
-There are four highly effective tools for remotely managing **AAPS**:
+Există patru instrumente foarte eficiente pentru gestionarea de la distanță a **AAPS**:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [Comenzi SMS](#RemoteControl_SMS-Commands) (telefonul urmăritor poate fi Android sau iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (dispozitivul urmăritor este un telefon sau o tabletă Android ori un computer Windows, Mac sau Linux; pe un iPhone [construiți singur aplicația](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS sau alt computer/dispozitiv), doar pentru urmărire: vedeți nota despre [controlul clientului](#client-master-control) din acea secțiune.  
+4) [Ceasuri inteligente](#RemoteControl_smartwatches) (Android)
 
-The first three are mostly appropriate for caregivers/parents, but smartwatches are very useful for caregivers/parents **and** for adults with diabetes themselves.
+Primele trei sunt potrivite mai ales pentru îngrijitori/părinți, dar ceasurile inteligente sunt foarte utile atât pentru îngrijitori/părinți, **cât și** pentru adulții cu diabet.
 
 ![imagine](../images/remote_control_and_following/AAPS_overview_remote_control_01.png)
 
 (RemoteControl_SMS-Commands)=
 
-## 1) SMS Commands
+## 1) Comenzi prin SMS
 
-See the dedicated [SMS Commands](../RemoteFeatures/SMSCommands.md) page.
+Consultați pagina dedicată [Comenzi prin mesaje SMS](../RemoteFeatures/SMSCommands.md).
 
 (RemoteControl_aapsclient)=
 ## 2) AAPSClient
 
-**AAPSClient** looks very similar in appearance to **AAPS** itself, offering the caregiver the same screens and buttons to send commands remotely to **AAPS**:
+**AAPSClient** arată foarte asemănător cu **AAPS** însuși, oferind îngrijitorului aceleași ecrane și butoane pentru a trimite comenzi de la distanță către **AAPS**:
 
 ![Ecranul principal AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 (remotecontrol-aapsclient-versions)=
 ### Despre AAPSClient, AAPSClient2 și AAPSClient3
 
-Există 3 versiuni ale aplicației client: **AAPSClient**, **AAPSClient2** și **AAPSClient3**. They work the same way. Singura diferență este că pot fi instalate una lângă alta pe același telefon de urmărire.
+Există 3 versiuni ale aplicației client: **AAPSClient**, **AAPSClient2** și **AAPSClient3**. Funcționează în același mod. Singura diferență este că pot fi instalate una lângă alta pe același telefon de urmărire.
 
-Un îngrijitor care urmărește o singură persoană are nevoie doar de **AAPSClient**. To follow and remote control a second person (with their own **Nightscout** site and their own **AAPS** phone), install **AAPSClient2** as well, and **AAPSClient3** for a third person. Each app is set up and [paired](#aapsclient-pairing-with-the-master) on its own, with the **Nightscout** site and the **AAPS** phone of the person it follows.
+Un îngrijitor care urmărește o singură persoană are nevoie doar de **AAPSClient**. Pentru a urmări și a controla de la distanță o a doua persoană (cu propriul site **Nightscout** și propriul telefon **AAPS**), instalați și **AAPSClient2**, iar pentru o a treia persoană **AAPSClient3**. Fiecare aplicație este configurată și [asociată](#aapsclient-pairing-with-the-master) separat, cu site-ul **Nightscout** și cu telefonul **AAPS** ale persoanei pe care o urmărește.
 
-To tell the apps apart, some elements have a different color: yellow for **AAPSClient**, blue for **AAPSClient2** and green for **AAPSClient3**. Aceste elemente sunt pictograma aplicației, fundalul widgetului și secțiunea de stare **AAPS** de pe ecranul principal al aplicației. <br/> Notă: opacitatea fundalului widgetului poate fi setată în configurarea widgetului. At a low opacity the color is hard to see.
+Pentru a distinge aplicațiile, unele elemente au o culoare diferită: galben pentru **AAPSClient**, albastru pentru **AAPSClient2** și verde pentru **AAPSClient3**. Aceste elemente sunt pictograma aplicației, fundalul widgetului și secțiunea de stare **AAPS** de pe ecranul principal al aplicației. <br/> Notă: opacitatea fundalului widgetului poate fi setată în configurarea widgetului. La o opacitate mică, culoarea este greu de văzut.
 
 ![Culorile widgetului și ale secțiunii de stare pentru AAPSClient, AAPSClient2 și AAPSClient3](../images/remote_control_and_following/AAPSClient_and_AAPSClient2.png)
 
 ### Descărcare și instalare
 
-**AAPSClient** can be installed on a single phone or multiple follower phones (i.e. parent 1’s follower phone and parent 2’s follower phone) in order for both caregivers to be granted access and remote control a patient's **AAPS** phone.
+**AAPSClient** poate fi instalat pe un singur telefon sau pe mai multe telefoane de urmărire (de ex. telefonul de urmărire al părintelui 1 și telefonul de urmărire al părintelui 2), astfel încât ambii îngrijitori să primească acces și să controleze de la distanță telefonul **AAPS** al pacientului.
 
 Pentru a descărca **AAPSClient**, mergeți la [depozitul GitHub](https://github.com/nightscout/AndroidAPS/releases/) și apăsați pe fișierul **„app-AAPSClient-release_x.x.x.x”** (poate fi o versiune mai nouă decât cea din captura de ecran de mai jos):
 
 ![imagine](../images/remote_control_and_following/AAPSClient_download_02.png)
 
-Then go to  _downloads_ on your computer. On Windows, _downloads_ will show in the right hand ribbon:
+Apoi mergeți la _downloads_ pe computer. În Windows, _downloads_ apare în bara din dreapta:
 
 ![imagine](../images/remote_control_and_following/AAPSClient_download_folder_03.png)
 
-Once downloaded, click _show in folder_ to locate the file.
+După descărcare, apăsați _show in folder_ pentru a găsi fișierul.
 
 Fișierul apk **AAPSClient** poate fi acum:
 
 Transferat printr-un cablu USB pe telefonul de tip urmăritor; sau a fost adăugat în folderul Google, apoi adăugat pe telefonul urmăritorului, prin apăsarea pe fișierul "app-AAPSClient-releasse".
 
-Should you be needing **AAPS** for yourself, and **AAPSClient** for monitoring someone else, you will need to build **AAPSClient** yourself instead of downloading it from the GitHub repository as described above. The reason is that you can't install both **AAPS** and **AAPSClient** on the same phone, signed by a different key. <br/> To build **AAPSClient** yourself, follow the same process as [regular AAPS build](../SettingUpAaps/BuildingAaps.md). Pe pagina **Generate signed App Bundle or APK**, selectați **aapsclientRelease** în loc de **fullRelease**.
+Dacă aveți nevoie de **AAPS** pentru dumneavoastră și de **AAPSClient** pentru a urmări pe altcineva, va trebui să construiți singur **AAPSClient**, în loc să îl descărcați din depozitul GitHub, așa cum este descris mai sus. Motivul este că nu puteți instala atât **AAPS**, cât și **AAPSClient** pe același telefon, dacă sunt semnate cu chei diferite. <br/> Pentru a construi singur **AAPSClient**, urmați același proces ca la [construirea obișnuită a AAPS](../SettingUpAaps/BuildingAaps.md). Pe pagina **Generate signed App Bundle or APK**, selectați **aapsclientRelease** în loc de **fullRelease**.
 
-Aceeași regulă se aplică atunci când instalați mai multe aplicații client (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) pe un telefon de urmărire: toate trebuie semnate cu **aceeași cheie**. Otherwise Android refuses to install the second one (error `INSTALL_FAILED_DUPLICATE_PERMISSION`).
+Aceeași regulă se aplică atunci când instalați mai multe aplicații client (**AAPSClient**, **AAPSClient2**, **AAPSClient3**) pe un telefon de urmărire: toate trebuie semnate cu **aceeași cheie**. În caz contrar, Android refuză să instaleze a doua aplicație (eroarea `INSTALL_FAILED_DUPLICATE_PERMISSION`).
 
 ### Sincronizare: configurarea AAPSClient și AAPS
 
-Once the __AAPSClient__ apk is installed on the follower phone, make sure **NSClientV3** is set up the same way on both phones for Nightscout 15 (see the [update notes](../Maintenance/UpdateToNewVersion.md)). Exemplul de mai jos arată configurarea sincronizării cu NSClientV3 și Nightscout 15; în __AAPS__ sunt disponibile și alte surse de date (de ex. xDrip).
+După ce fișierul apk __AAPSClient__ este instalat pe telefonul de urmărire, asigurați-vă că **NSClientV3** este configurat în același mod pe ambele telefoane pentru Nightscout 15 (vedeți [notele de actualizare](../Maintenance/UpdateToNewVersion.md)). Exemplul de mai jos arată configurarea sincronizării cu NSClientV3 și Nightscout 15; în __AAPS__ sunt disponibile și alte surse de date (de ex. xDrip).
 
-In **Configuration** > **Communication**, the user synchronizes their data with Nightscout through __NSClientV3__ (using the v3 API), set up the same way for both __AAPS__ and the follower phone.
+În **Configurație** > **Comunicare**, utilizatorul își sincronizează datele cu Nightscout prin __NSClientV3__ (folosind API v3), configurat în același mod atât pentru __AAPS__, cât și pentru telefonul de urmărire.
 
-![Configuration > Communication with NSClientV3 selected](../images/v4/Configuration/configuration_communication.png)
+![Configurație > Comunicare cu NSClientV3 selectat](../images/v4/Configuration/configuration_communication.png)
 
-The user must ensure that __both__ the AAPS and AAPS Client phones are synched together by setting up NSClientV3 on each. On the follower phone this can be done by scanning a QR code shown by **AAPS** instead, see [Pairing AAPSClient with AAPS](#remotecontrol-pairing) below:
+Utilizatorul trebuie să se asigure că __ambele__ telefoane, AAPS și AAPS Client, sunt sincronizate, configurând NSClientV3 pe fiecare. Pe telefonul de urmărire, acest lucru se poate face în schimb scanând un cod QR afișat de **AAPS**, vedeți [Asocierea AAPSClient cu AAPS](#remotecontrol-pairing) mai jos:
 
 - Introduceți **Adresa Nightscout** în **Setările** NSClientV3
 
-- Introduceți **Codul de acces Nightscout** în aceleași setări. Please follow the notes [here](https://nightscout.github.io/nightscout/security/#create-a-token). On the **AAPS** phone use an **admin token**: with it **AAPS** makes a token of its own for each follower phone.
+- Introduceți **Codul de acces Nightscout** în aceleași setări. Urmați notele de [aici](https://nightscout.github.io/nightscout/security/#create-a-token). Pe telefonul **AAPS** folosiți un **token de administrator**: cu el, **AAPS** creează un token propriu pentru fiecare telefon de urmărire.
 
-- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
+- Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**. Nu există o setare pentru ele: **AAPSClient** folosește întotdeauna unul, iar telefonul **AAPS** folosește unul cât timp **Permiteți controlul clientului** este activat. Ele fac și sincronizarea mai rapidă, cu prețul unui consum de baterie puțin mai mare.
 
   Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Vedeți [Depanare NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
+![Setări > NSClientV3 cu Adresa Nightscout și Cod de acces Nightscout](../images/preferences/settings_nsclient.png)
 
 
-The user should ensure that both __AAPSClient__ and __AAPS__ are showing  ‘connected’ in the **NSClientV3** screen of each phone. At this point **AAPSClient** follows **AAPS** (BG, treatments, profile), but it cannot control it yet: pair the two phones as described below.
+Utilizatorul trebuie să se asigure că atât __AAPSClient__, cât și __AAPS__ afișează „conectat” în ecranul **NSClientV3** al fiecărui telefon. În acest moment, **AAPSClient** urmărește **AAPS** (glicemie, tratamente, profil), dar nu îl poate încă controla: asociați cele două telefoane, așa cum este descris mai jos.
 
 (remotecontrol-pairing)=
 ### Asocierea AAPSClient cu AAPS (control de la distanță)
 
-Începând cu **AAPS** versiunea 4, **AAPSClient** controlează **AAPS** printr-o conexiune sigură, **asociată**. Synchronization alone is not enough: until the phones are paired, **AAPSClient** only shows **Manage** with a view-only **Profile** and **Pair with master**.
+Începând cu **AAPS** versiunea 4, **AAPSClient** controlează **AAPS** printr-o conexiune sigură, **asociată**. Sincronizarea singură nu este suficientă: până când telefoanele sunt asociate, **AAPSClient** afișează doar **Gestionați** cu un **Profil** doar pentru vizualizare și **Asociați cu dispozitivul principal**.
 
-1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
-2. Tap **+**, enter a name for the follower phone, choose how it is set up and choose its **role**:
-   - **QR code: Nightscout and pairing** — **AAPS** shows a QR code that sets up Nightscout on the follower phone and pairs it, in one scan. This needs an admin token in the **AAPS** phone's NSClientV3 settings.
-   - **PIN** — for a follower phone without a camera, already connected to Nightscout: note the one-time **PIN** (valid for about two minutes).
-3. On the **AAPSClient** phone, scan the code (in the Setup Wizard, or **Manage → Pair with master → Scan QR code**), or open **Manage → Pair with master** and enter the PIN. Confirmați.
+1. Pe telefonul **AAPS**, deschideți **Gestionați → Clienți autorizați** și activați **Permiteți controlul clientului** (este dezactivat în mod implicit, și în Modul simplu).
+2. Apăsați **+**, introduceți un nume pentru telefonul de urmărire, alegeți cum este configurat și alegeți **rolul** acestuia:
+   - **Cod QR: Nightscout și asociere** — **AAPS** afișează un cod QR care configurează Nightscout pe telefonul de urmărire și îl asociază, dintr-o singură scanare. Aceasta necesită un token de administrator în setările NSClientV3 ale telefonului **AAPS**.
+   - **PIN** — pentru un telefon de urmărire fără cameră, deja conectat la Nightscout: notați **PIN**-ul de unică folosință (valabil aproximativ două minute).
+3. Pe telefonul **AAPSClient**, scanați codul (în Asistentul de configurare sau la **Gestionați → Asociați cu dispozitivul principal → Scanați codul QR**) sau deschideți **Gestionați → Asociați cu dispozitivul principal** și introduceți PIN-ul. Confirmați.
 
-Telefonul de urmărire apare apoi ca **Activ** în lista **Clienți autorizați**, iar **AAPSClient** afișează **Tratamente**, **Scenarii** și **Gestionați**. The follower phone gets a Nightscout token of its own, with only the rights it needs. Procedura completă, cu capturi de ecran și depanare, se află la [Controlul dispozitiv principal ↔ client](#client_master_master_setup).
+Telefonul de urmărire apare apoi ca **Activ** în lista **Clienți autorizați**, iar **AAPSClient** afișează **Tratamente**, **Scenarii** și **Gestionați**. Telefonul de urmărire primește un token Nightscout propriu, cu doar drepturile de care are nevoie. Procedura completă, cu capturi de ecran și depanare, se află la [Controlul dispozitiv principal ↔ client](#client_master_master_setup).
 
-Check that the set-up works: enter carbs on **AAPSClient**, confirm the amount shown, and check that the entry appears in **Treatments** on both phones.
+Verificați că configurarea funcționează: introduceți carbohidrați în **AAPSClient**, confirmați cantitatea afișată și verificați că intrarea apare la **Tratamente** pe ambele telefoane.
 
 (remotecontrol-nightscout-access-token)=
 
 ### Depanarea problemelor de configurare a „Codului de acces Nightscout”
 
-The precise 'Nightscout access token' configuration may differ depending upon whether your Nightscout provider is a paid for hosted site or not.
+Configurarea exactă a „Codului de acces Nightscout” poate diferi în funcție de faptul că furnizorul Nightscout este un site găzduit contra cost sau nu.
 
-If you are struggling with **AAPS** to accept the 'Nightscout access token' and using a paid for hosted Nightscout site, you may wish to first liaise with your Nightscout provider on how to resolve the 'Nightscout access token' difficulties. Otherwise, please reach out to the **AAPS** group but please double check that you have correctly followed the notes before doing so [here](https://nightscout.github.io/nightscout/security/#create-a-token).
+Dacă întâmpinați dificultăți ca **AAPS** să accepte „Codul de acces Nightscout” și folosiți un site Nightscout găzduit contra cost, este recomandat să discutați mai întâi cu furnizorul Nightscout despre cum să rezolvați problemele legate de „Codul de acces Nightscout”. În caz contrar, contactați grupul **AAPS**, dar verificați mai întâi dacă ați urmat corect notele de [aici](https://nightscout.github.io/nightscout/security/#create-a-token).
 
 ### Ce oferă AAPSClient
 
-Once paired, **AAPSClient** offers the caregiver almost the same screens as **AAPS** itself:
+După asociere, **AAPSClient** oferă îngrijitorului aproape aceleași ecrane ca **AAPS** însuși:
 
 - **Tratamente**: bolus de insulină, carbohidrați și asistentul de bolusare.
 - **Scenarii**: pornirea și oprirea [scenariilor](../DailyLifeWithAaps/Scenes.md).
-- **Manage**: profiles, insulin settings, temporary targets, QuickWizard, automation, food, site rotation, pairing and the running temp basal.
-- **Main menu**: treatments history, history browser, statistics, maintenance, configuration.
+- **Gestionați**: profiluri, setări de insulină, ținte temporare, Asistent Rapid, automatizare, alimente, rotirea locurilor de aplicare, asociere și bazala temporară în curs.
+- **Meniul principal**: istoricul tratamentelor, navigator de istoric, statistici, mentenanță, configurație.
 
-There is no pump and no objectives on **AAPSClient**. See [The AAPSClient app](AapsClient.md) for a detailed description.
+Pe **AAPSClient** nu există pompă și nici obiective. Pentru o descriere detaliată, consultați [Aplicația AAPSClient](AapsClient.md).
 
-**AAPSClient** lets the caregiver make most of the adjustments allowed directly in **AAPS**, **including insulin boluses**, remotely over the mobile or internet network. Every command is signed and sent through Nightscout to the **AAPS** phone, which checks it against its own data, caps it, shows you its own confirmation, and only then executes it. **AAPSClient** _can_ be much faster than [SMS Commands](../RemoteFeatures/SMSCommands.md), especially for commands that would need authentication.
+**AAPSClient** permite îngrijitorului să facă la distanță, prin rețeaua mobilă sau internet, majoritatea ajustărilor permise direct în **AAPS**, **inclusiv bolusuri de insulină**. Fiecare comandă este semnată și trimisă prin Nightscout către telefonul **AAPS**, care o verifică în raport cu propriile date, îi aplică o limită, vă afișează propria confirmare și abia apoi o execută. **AAPSClient** _poate_ fi mult mai rapid decât [Comenzi prin mesaje SMS](../RemoteFeatures/SMSCommands.md), mai ales pentru comenzile care ar necesita autentificare.
 
-Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+Tratamentele introduse în Nightscout prin alte mijloace (de exemplu site-ul Nightscout) nu sunt aplicate: **AAPS** preia modificări numai de la clienții asociați (vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode)).
 
 ### AAPSClient cu opțiuni pentru ceas inteligent
 
-A smartwatch can be a very useful tool for helping to manage **AAPS** with kids. Sunt posibile câteva configurații diferite. Dacă **AAPSClient** este instalat pe telefonul îngrijitorului, aplicația [**AAPSClient WearOS**](https://github.com/nightscout/AndroidAPS/releases/) poate fi descărcată și instalată pe un ceas inteligent compatibil, conectat la telefonul părintelui. This will show current BG and loop status. Once **AAPSClient** is paired with **AAPS**, the watch actions (including boluses, carbs, temp targets and profile changes) are relayed through **AAPSClient** to **AAPS**, which confirms and executes them: see [Wear OS on a client](#clientmastercontrol-wear-os-on-a-client). Puteți citi mai multe despre ceasurile inteligente [aici](#remotecontrol-smartwatches).
+Un ceas inteligent poate fi un instrument foarte util pentru gestionarea **AAPS** în cazul copiilor. Sunt posibile câteva configurații diferite. Dacă **AAPSClient** este instalat pe telefonul îngrijitorului, aplicația [**AAPSClient WearOS**](https://github.com/nightscout/AndroidAPS/releases/) poate fi descărcată și instalată pe un ceas inteligent compatibil, conectat la telefonul părintelui. Aceasta va afișa glicemia curentă și starea buclei. După ce **AAPSClient** este asociat cu **AAPS**, acțiunile de pe ceas (inclusiv bolusuri, carbohidrați, ținte temporare și schimbări de profil) sunt transmise prin **AAPSClient** către **AAPS**, care le confirmă și le execută: consultați [Wear OS pe un client](#clientmastercontrol-wear-os-on-a-client). Puteți citi mai multe despre ceasurile inteligente [aici](#remotecontrol-smartwatches).
 
 (RemoteControl_nightscout)=
 ## 3) Nightscout
 
-As well as Nightscout being a server in “the Cloud”, there is also a dedicated **Nightscout** app which can be downloaded directly from the App Store on your iPhone. Dacă aveți un telefon de urmărire Android, nu există o aplicație Nightscout dedicată și este mai bine să folosiți [**AAPSClient**](#RemoteControl_aapsclient) sau, dacă doriți doar să urmăriți și nu să trimiteți tratamente, puteți descărca și instala aplicația [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) din Play Store.
+Pe lângă faptul că Nightscout este un server în „cloud”, există și o aplicație **Nightscout** dedicată, care poate fi descărcată direct din App Store pe iPhone. Dacă aveți un telefon de urmărire Android, nu există o aplicație Nightscout dedicată și este mai bine să folosiți [**AAPSClient**](#RemoteControl_aapsclient) sau, dacă doriți doar să urmăriți și nu să trimiteți tratamente, puteți descărca și instala aplicația [Nightwatch](https://play.google.com/store/apps/details?id=se.cornixit.nightwatch) din Play Store.
 
-Once you have installed the **Nightscout** app on your iPhone, open the app and follow the set-up prompts, entering your Nightscout address (see below, left). The form of this may vary depending on how your Nightscout is hosted. (_de ex._ http://youraddresshere.herokuapp.com). Then enter your Nightscout API secret (see below, right). Dacă nu vi se cere parola API, trebuie să o introduceți apăsând pe lacătul din partea de sus a aplicației:
+După ce ați instalat aplicația **Nightscout** pe iPhone, deschideți-o și urmați instrucțiunile de configurare, introducând adresa Nightscout (vedeți mai jos, în stânga). Forma acesteia poate varia în funcție de modul în care este găzduit Nightscout. (_de ex._ http://youraddresshere.herokuapp.com). Apoi introduceți secretul API Nightscout (vedeți mai jos, în dreapta). Dacă nu vi se cere parola API, trebuie să o introduceți apăsând pe lacătul din partea de sus a aplicației:
 
 ![imagine](../images/remote_control_and_following/remote-control-24.png)
 
-More info on setup is available directly from [Nightscout](https://nightscout.github.io/nightscout/discover/)
+Mai multe informații despre configurare găsiți direct la [Nightscout](https://nightscout.github.io/nightscout/discover/)
 
-When you first log in, you will have a very simple display. Customize the display options, by selecting the “hamburger” in the top right and scrolling down:
+La prima autentificare veți avea o afișare foarte simplă. Personalizați opțiunile de afișare apăsând pe „hamburger” (meniul cu trei linii) din dreapta sus și derulând în jos:
 
 ![imagine](../images/remote_control_and_following/remote-control-25.png)
 
-Scroll down through to “Settings”. You may wish to change the “scale” to “linear” as the default for the BG display is logarithmic, and under “render basal” select “default” so that the pump basal shows up.
+Derulați în jos până la „Settings”. Puteți schimba „scale” în „linear”, deoarece implicit afișarea glicemiei este logaritmică, iar la „render basal” selectați „default”, astfel încât bazala pompei să fie afișată.
 
 ![imagine](../images/remote_control_and_following/remote-control-25b.png)
 
@@ -148,77 +148,77 @@ Selectați opțiunile dorite. Debifați alarmele dacă folosiți o altă aplica�
 
 ![imagine](../images/remote_control_and_following/remote-control-26.png)
 
-Continue to scroll down until you get to “show plugins”.
+Continuați să derulați în jos până ajungeți la „show plugins”.
 
-You need to make sure “careportal” is checked, and can also select various other metrics (most useful are: IOB, care portal, pump, cannula age, insulin age, basal profile and OpenAPS).
+Trebuie să vă asigurați că „careportal” este bifat. Puteți selecta și alte valori (cele mai utile sunt: IOB, care portal, pump, cannula age, insulin age, basal profile și OpenAPS).
 
-Importantly, you now need to click “save” at the bottom for these changes to take effect.
+Important: acum trebuie să apăsați „save” în partea de jos, pentru ca modificările să aibă efect.
 
 ![imagine](../images/remote_control_and_following/remote-control-27.png)
 
 După ce apăsați „save”, aplicația revine la ecranul principal Nightscout, care va arăta cam așa:
 
 1. Valoarea curentă a glicemiei
-2. Information on AAPS system status - touch the individual tabs on the screen to display more detail. Add or remove these display options using hamburger menu.
+2. Informații despre starea sistemului AAPS - apăsați pe filele individuale de pe ecran pentru a afișa mai multe detalii. Adăugați sau eliminați aceste opțiuni de afișare folosind meniul hamburger.
 3. Graficul recent al glicemiei, cu tratamentele (carbohidrați, bolusuri) afișate
-4. Longer-term glucose trace
-5. "Hamburger" menu for setting display options, generating reports, editing profiles and Nightscout admin tools
-6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
-7. Select different time period to display
-8. Basal insulin profile
+4. Graficul glicemiei pe termen mai lung
+5. Meniul „hamburger” pentru setarea opțiunilor de afișare, generarea rapoartelor, editarea profilurilor și instrumentele de administrare Nightscout
+6. Meniul „**+**” pentru introducerea tratamentelor (**AAPS** nu le aplică, vedeți [mai jos](#RemoteControl_nightscout-treatments)).
+7. Selectați o altă perioadă de timp de afișat
+8. Profilul bazal de insulină
 9. Linia verde = valoarea istorică a glicemiei Linii albastre = glicemia prognozată
 
 ![imagine](../images/remote_control_and_following/remote-control-28.png)
 
-Looking in more detail at the top left menu of the Nightscout app:
+Priviți mai în detaliu meniul din stânga sus al aplicației Nightscout:
 
-1. Careportal retrospective edit
-2. Turn on/off alarms
+1. Editare retrospectivă în Careportal
+2. Activarea/dezactivarea alarmelor
 3. Hamburger - pentru setarea preferințelor
-4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
+4. Careportal - Înregistrare tratament (**AAPS** nu le aplică, vedeți [mai jos](#RemoteControl_nightscout-treatments))
 
 ![Bara de sus Nightscout](../images/remote_control_and_following/remote-control-29.png)
 
-There is a huge amount of information on the status of the **AAPS** system in the grey tabs (and even more information is revealed if you tap the tab) on this screen:
+Există o cantitate foarte mare de informații despre starea sistemului **AAPS** în filele gri (și chiar mai multe informații apar dacă apăsați pe o filă) de pe acest ecran:
 
 1. Tendința glicemiei pe 5 minute
-2. Bolus wizard preview
+2. Previzualizare asistent bolusare
 3. Apăsați pe Basal pentru a vedea profilul curent și informațiile despre bazală
-4. Time since latest CGM reading in AAPS
-5. **Pump**: insulin, battery % and when AAPS last connected to it
-6. Last time AAPS refreshed - if this is longer than 5 mins it can indicate a connection issue between AAPS phone and pump/CGM
-7. Press on IOB to see split of basal and bolus insulin
+4. Timpul scurs de la ultima citire CGM în AAPS
+5. **Pompă**: insulină, baterie (%) și momentul ultimei conectări a AAPS la ea
+6. Ultima actualizare a AAPS - dacă a trecut mai mult de 5 minute, poate indica o problemă de conexiune între telefonul AAPS și pompă/CGM
+7. Apăsați pe IOB pentru a vedea împărțirea între insulina bazală și bolus
 8. Vechimea insulinei din rezervor
 9. Vechime canulă
-10. Battery status of AAPS phone
-11. Size of your database. If it gets too full (DIY Nightscout only - hosted services just ignore) you may start having connectivity issues. You can delete data to reduce the size of the number in the Admin tools menu (via hamburger).
+10. Starea bateriei telefonului AAPS
+11. Dimensiunea bazei de date. Dacă devine prea plină (doar pentru Nightscout instalat de dumneavoastră - serviciile găzduite pot ignora acest lucru), pot apărea probleme de conectivitate. Puteți șterge date pentru a reduce numărul în meniul instrumentelor de administrare (Admin tools), prin hamburger.
 
 ![imagine](../images/remote_control_and_following/remote-control-30.png)
 
 ![imagine](../images/remote_control_and_following/remote-control-31.png)
 
-Press "refresh" at the bottom of the page to close the popup.
+Apăsați „refresh” în partea de jos a paginii pentru a închide fereastra pop-up.
 
 (RemoteControl_nightscout-treatments)=
-### Treatments entered in the Nightscout app are not sent to AAPS
+### Tratamentele introduse în aplicația Nightscout nu sunt trimise către AAPS
 
-În **AAPS** 4, modul acceptat de a controla **AAPS** de la distanță este un **AAPSClient asociat**, vedeți [Controlul dispozitiv principal ↔ client](#client-master-control): fiecare client are un [rol](#client-master-control-roles) care limitează ce poate face, iar fiecare comandă este semnată de client, apoi verificată și confirmată de telefonul cu **AAPS**. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
+În **AAPS** 4, modul acceptat de a controla **AAPS** de la distanță este un **AAPSClient asociat**, vedeți [Controlul dispozitiv principal ↔ client](#client-master-control): fiecare client are un [rol](#client-master-control-roles) care limitează ce poate face, iar fiecare comandă este semnată de client, apoi verificată și confirmată de telefonul cu **AAPS**. Tratamentele, țintele temporare și schimbările de profil introduse pe site-ul Nightscout sau în aplicația Nightscout **nu** sunt aplicate de **AAPS** (vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode)). Aplicația Nightscout este un instrument doar pentru urmărire.
 
 Citiți mai multe despre opțiunile **Nightscout** [aici](https://nightscout.github.io/)
 
 ### Sfaturi pentru a folosi cât mai bine aplicația Nightscout
 
-1). If you get “stuck” on a page and want to be able to see the main screen again, just click “refresh” (bottom middle) and this will take you back to the **Nightscout** homepage with the BG graph.
+1). Dacă rămâneți „blocat” pe o pagină și doriți să vedeți din nou ecranul principal, apăsați „refresh” (jos, la mijloc) și veți reveni la pagina de start **Nightscout**, cu graficul glicemiei.
 
-To see the current profile which is running on the phone, press the various icons on the screen above the graph. More info (current carb ratio, sensitivity and timezone etc.) can be seen by pressing “basal” and “OpenAPS” gives info about the profile and current target etc. Both the phone battery% and the pump battery % can also be monitored. BWP oferă informații despre ce crede algoritmul că se va întâmpla în viitor, pe baza IOB și COB.
+Pentru a vedea profilul curent care rulează pe telefon, apăsați pe diversele pictograme de pe ecran, deasupra graficului. Mai multe informații (raportul curent de carbohidrați, sensibilitatea, fusul orar etc.) pot fi văzute apăsând pe „basal”, iar „OpenAPS” oferă informații despre profil, ținta curentă etc. Se pot monitoriza atât bateria telefonului (%), cât și bateria pompei (%). BWP oferă informații despre ce crede algoritmul că se va întâmpla în viitor, pe baza IOB și COB.
 
-#### Other icons in the menu: what does the pencil (edit) mean?
+#### Alte pictograme din meniu: ce înseamnă creionul (edit)?
 
-You can (technically) use the edit pencil to move or delete bolus or correction treatments from the last 48h.
+Puteți (din punct de vedere tehnic) folosi creionul de editare pentru a muta sau a șterge bolusuri sau tratamente de corecție din ultimele 48 de ore.
 
-More about this [here](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
+Mai multe despre aceasta [aici](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
+**AAPS** nu preia aceste modificări din Nightscout. Faceți astfel de modificări direct în aplicația **AAPS** sau pe un **AAPSClient** asociat.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 
@@ -226,15 +226,15 @@ More about this [here](https://nightscout.github.io/nightscout/discover/#edit-mo
 
 ### Opțiunea 1) Controlul AAPS de pe un ceas Wear OS
 
-![Wear Remote 1](../images/remote_control_and_following/Wear_Remote1.png)
+![Telecomandă Wear 1](../images/remote_control_and_following/Wear_Remote1.png)
 
-Once you have [setup **AAPS** on your watch](../WearOS/BuildingAapsWearOS.md), extensive details about the smartwatch faces and their functions can be found in [Operation of Wear AAPS on a Smartwatch](../WearOS/WearOsSmartwatch.md).
+După ce ați [configurat **AAPS** pe ceas](../WearOS/BuildingAapsWearOS.md), găsiți detalii ample despre cadranele ceasului inteligent și funcțiile lor în [Operarea Wear AAPS pe un ceas inteligent](../WearOS/WearOsSmartwatch.md).
 
-As a brief overview, the following functions can be triggered from the smartwatch:
+Ca scurtă prezentare, următoarele funcții pot fi declanșate de pe ceasul inteligent:
 
 * setarea unei ținte temporare
 
-* use the bolus calculator (calculation variables can be defined in settings on the phone)
+* folosiți calculatorul de bolus (variabilele de calcul pot fi definite în setările de pe telefon)
 
 * administrare carbohidrați extinși
 
@@ -252,42 +252,42 @@ As a brief overview, the following functions can be triggered from the smartwatc
 
 * afișați DZT (Doza zilnică totală = bolus + bazală pe zi)
 
-* Remote bolus where the caregiver and T1D child are in different locations (this is possible for the **AAPS** watch and **AAPS** phone providing both devices are connected to the network)
+* Bolus de la distanță, când îngrijitorul și copilul cu diabet de tip 1 se află în locuri diferite (posibil pentru ceasul **AAPS** și telefonul **AAPS**, cu condiția ca ambele dispozitive să fie conectate la rețea)
 
-#### Communication from caregivers to the watch using other apps (like WhatsApp)
+#### Comunicarea de la îngrijitori către ceas folosind alte aplicații (precum WhatsApp)
 
-It is possible to add additional apps to the watch, like WhatsApp, for messaging (for example) between caregivers and kids. It is important only to have ONE Google account associated with the phone, or the watch will not bring this data across. You need to be 13 or older to have a Samsung account, and this needs to be set up in the same email address which is used on the Android phone.
+Se pot adăuga pe ceas aplicații suplimentare, precum WhatsApp, pentru mesaje (de exemplu) între îngrijitori și copii. Este important să existe un SINGUR cont Google asociat telefonului, altfel ceasul nu va transfera aceste date. Trebuie să aveți cel puțin 13 ani pentru a avea un cont Samsung, iar acesta trebuie creat cu aceeași adresă de e-mail folosită pe telefonul Android.
 
-A video explaining getting WhatsApp setup for messaging on the Galaxy 4 watch (you can’t get full functionality of WhatsApp) is shown [here](https://gorilla-fitnesswatches.com/how-to-get-whatsapp-on-galaxy-watch-4/)
+Un videoclip care explică cum se configurează WhatsApp pentru mesaje pe ceasul Galaxy 4 (nu se poate obține funcționalitatea completă a WhatsApp) este disponibil [aici](https://gorilla-fitnesswatches.com/how-to-get-whatsapp-on-galaxy-watch-4/)
 
-Making adjustments in both the **Galaxy wearable** app on the **AAPS** phone and the watch makes it possible for WhatsApp messages to announce with a slight vibration, and also for the WhatsApp message to display over the existing watchface.
+Prin ajustări atât în aplicația **Galaxy wearable** de pe telefonul **AAPS**, cât și pe ceas, mesajele WhatsApp pot fi anunțate printr-o ușoară vibrație și pot fi afișate peste cadranul existent.
 
 ### Opțiunea 2) **AAPS** pe ceas, pentru controlul de la distanță al **AAPS** de pe un telefon
 
-Similarly to using a follower phone with **AAPSClient** or SMS commands (see the sections above), a smartwatch can be used to remotely control **AAPS** and provide full profile data. A key difference to using a follower phone is that the smartwatch to **AAPS** phone link is via Bluetooth and needs neither Nightscout nor an authentication code. As a side-note, if both smartwatch and **AAPS** phone linked by Bluetooth are also on a Wi-Fi/Cellular data network, the watch will also interact with the **AAPS** phone, giving a longer range of communication. This includes remote delivery of a bolus where the caregiver with the **AAPS** watch and T1D child (with **AAPS** phone) are in different locations, which can be useful in circumstances where the T1D child is in school.
+La fel ca la folosirea unui telefon de urmărire cu **AAPSClient** sau cu comenzi SMS (vedeți secțiunile de mai sus), un ceas inteligent poate fi folosit pentru a controla de la distanță **AAPS** și pentru a furniza date complete despre profil. O diferență esențială față de telefonul de urmărire este că legătura dintre ceasul inteligent și telefonul **AAPS** se face prin Bluetooth și nu necesită nici Nightscout, nici cod de autentificare. Ca observație, dacă ceasul inteligent și telefonul **AAPS**, legate prin Bluetooth, sunt conectate și la o rețea Wi-Fi/de date mobile, ceasul va interacționa și așa cu telefonul **AAPS**, oferind o rază mai mare de comunicare. Aceasta include administrarea la distanță a unui bolus, când îngrijitorul cu ceasul **AAPS** și copilul cu diabet de tip 1 (cu telefonul **AAPS**) se află în locuri diferite, ceea ce poate fi util când copilul este la școală.
 
-A remote control smartwatch is therefore often useful in any situation where:
+Un ceas inteligent cu telecomandă este, prin urmare, adesea util în orice situație în care:
 
-a)  **AAPSClient** or **SMS** commands cannot work; or
+a)  comenzile **AAPSClient** sau **SMS** nu pot funcționa; sau
 
-b)  The user wishes to avoid typing an authentication code (as required for SMS commands).
+b)  utilizatorul dorește să evite introducerea unui cod de autentificare (necesar pentru comenzile SMS).
 
-Un ceas inteligent are nevoie de **Wear OS 3 sau mai nou** pentru a putea controla **AAPS**. Please check the technical specifications of the watch, and see the [Smartwatches page](../Getting-Started/Watches.md). Search, or ask in the **AAPS** Facebook/Discord groups if unsure.
+Un ceas inteligent are nevoie de **Wear OS 3 sau mai nou** pentru a putea controla **AAPS**. Verificați specificațiile tehnice ale ceasului și consultați [pagina Ceasurile inteligente și AAPS](../Getting-Started/Watches.md). Dacă aveți nelămuriri, căutați sau întrebați în grupurile **AAPS** de pe Facebook/Discord.
 
-Specific How-to guides for setting up **AAPS** on the popular Samsung Galaxy Watch 4 (40mm) are given below. Ceasul [Garmin](https://apps.garmin.com/en-US/apps/a2eebcac-d18a-4227-a143-cd333cf89b55?fbclid=IwAR0k3w3oes-OHgFdPO-cGCuTSIpqFJejHG-klBTm_rmyEJo6gdArw8Nl4Zc#0) este, de asemenea, o alegere populară. If you have experience of setting up a different smartwatch which you think would be useful to others, please add it into these pages [edit the documentation](../SupportingAaps/HowToEditTheDocs.md) to share your findings with the wider **AAPS** community.
+Ghiduri practice specifice pentru configurarea **AAPS** pe popularul Samsung Galaxy Watch 4 (40 mm) sunt prezentate mai jos. Ceasul [Garmin](https://apps.garmin.com/en-US/apps/a2eebcac-d18a-4227-a143-cd333cf89b55?fbclid=IwAR0k3w3oes-OHgFdPO-cGCuTSIpqFJejHG-klBTm_rmyEJo6gdArw8Nl4Zc#0) este, de asemenea, o alegere populară. Dacă aveți experiență în configurarea unui alt ceas inteligent despre care credeți că ar fi util altora, adăugați-o în aceste pagini ([editarea documentației](../SupportingAaps/HowToEditTheDocs.md)) pentru a vă împărtăși descoperirile cu comunitatea **AAPS** mai largă.
 
 ### Opțiunea 3) AAPSClient pe un ceas, pentru controlul de la distanță al **AAPS** de pe un telefon
 
-![Wear Remote 2](../images/remote_control_and_following/Wear_Remote2.png)
+![Telecomandă Wear 2](../images/remote_control_and_following/Wear_Remote2.png)
 
 Programul pentru ceas, fișierul apk **AAPSClient** Wear, poate fi descărcat direct de pe [GitHub](https://github.com/nightscout/AndroidAPS/releases/).
 
-To download the software, click on the watch app that matches the client app on the phone: **wear-aapsclient-release_**_version_ goes with **AAPSClient**, **wear-aapsclient2-release_**_version_ goes with **AAPSClient2** (see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)):
+Pentru a descărca programul, apăsați pe aplicația de ceas care corespunde aplicației client de pe telefon: **wear-aapsclient-release_**_versiune_ se potrivește cu **AAPSClient**, **wear-aapsclient2-release_**_versiune_ se potrivește cu **AAPSClient2** (vedeți [Despre AAPSClient, AAPSClient2 și AAPSClient3](#remotecontrol-aapsclient-versions)):
 
 ![imagine](../images/remote_control_and_following/github_release_wear_aapsclient_apk.png)
 
 
-Then "save as" and save the file to a convenient location on your computer:
+Apoi alegeți „save as” și salvați fișierul într-o locație convenabilă de pe computer:
 
 
 ![imagine](../images/remote_control_and_following/save_as_wear_aapsclient_apk.png)
@@ -297,7 +297,7 @@ Then "save as" and save the file to a convenient location on your computer:
 
 
 
-The **AAPSClient** wear apk can be transferred to your phone and side-loaded onto the watch in the same way as the **AAPS** Wear app, as detailed in [Transferring the Wear app onto your AAPS phone](#remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)  
+Fișierul apk **AAPSClient** pentru ceas poate fi transferat pe telefon și instalat manual pe ceas în același mod ca aplicația Wear **AAPS**, așa cum este detaliat în [Transferul aplicației Wear pe telefonul AAPS](#remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)  
 
 
 
