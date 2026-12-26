@@ -22,7 +22,7 @@ La tabella qui sotto riassume come la modifica di Google influisce sui quadranti
 
 | Versione di Wear OS     | Android di base | Livello API | Effetto sui quadranti AAPS (vecchi)                                                                                                                                                                                |
 | ----------------------- | --------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wear OS 6               | Android 16      | 36          | **I vecchi quadranti non sono più disponibili** — AAPS installa invece un [quadrante Watch Face Format](#wearos-aaps-v4-watchface): il tuo quadrante personalizzato, oppure il quadrante con complicazioni AAPS V4 |
+| Wear OS 6               | Android 16      | 36          | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
 | Wear OS 5               | Android 14      | 34          | **Grave** — la modalità attiva (interattiva) spesso non funziona, le complicazioni si bloccano, le animazioni si fermano                                                                                           |
 | Wear OS 4               | Android 13      | 33          | **Moderato** — rallentamenti, aggiornamenti persi, guasti parziali                                                                                                                                                 |
 | Wear OS 3.0 / 3.2 / 3.5 | Android 11      | 30          | **Basso** — il vecchio motore è ancora supportato                                                                                                                                                                  |
@@ -33,12 +33,21 @@ Se sul tuo orologio i quadranti AAPS non sono affidabili, puoi invece mostrare i
 
 ### Wear OS 6 e successivi — il quadrante che installa AAPS
 
-Gli orologi con **Wear OS 6 o successivo** non possono usare i quadranti AAPS classici come quadranti. Per questi orologi l'app AAPS dell'orologio include due quadranti costruiti nel nuovo **Watch Face Format** di Google. Wear OS permette a un'app di installare solo **un** quadrante, quindi scegli tu quale dei due mettere sull'orologio:
+Gli orologi con **Wear OS 6 o successivo** non possono usare i quadranti AAPS classici come quadranti. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
 
 - **Watchface personalizzata** (predefinita): mostra il quadrante personalizzato che hai caricato dal telefono con **Carica watchface** (vedi [Passare a un quadrante AAPS](#WearOS_changing-to-AAPS-watchface)). L'orologio disegna il tuo design come un'immagine, quindi funzionano tutti i quadranti personalizzati esistenti. Gli slot di complicazione che un quadrante personalizzato può definire **non sono disponibili** in questa immagine, perché Wear OS invia i dati delle complicazioni solo a un vero quadrante. Tieni premuto il quadrante per aprire la sua unica impostazione: se lo schermo sempre attivo mostra un semplice orologio o il tuo design, attenuato.
 - **Watchface con complicazioni** (il quadrante **AAPS V4**): i suoi **sette slot di complicazione** sono **già configurati con i dati di AAPS**: valore BG, IOB, COB, la [complicazione Grafico BG](#Watchfaces-complications), velocità basale / target temporaneo e l'icona **Modalità di esecuzione** nello slot in alto a sinistra (toccala per cambiare la modalità del loop dall'orologio). Tocca l'ora in alto per aprire l'app sveglia dell'orologio. Puoi cambiare cosa mostra ogni slot nell'editor del quadrante.
+- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
 
-La scelta si fa sul telefono: apri il plugin **Smartwatch** e, sotto **Watchface installata sull'orologio**, seleziona uno dei due. Questa scheda compare solo quando è connesso un orologio con Wear OS 6 o successivo. **AAPS** ti chiede conferma, perché l'orologio sostituisce subito il suo quadrante. Passare dalla **Watchface con complicazioni** a un'altra reimposta anche ai valori predefiniti le complicazioni che avevi cambiato nell'editor del quadrante, e la conferma te lo dice. Quando è selezionata la **Watchface con complicazioni**, i pulsanti della watchface personalizzata sono nascosti e al loro posto compare un'anteprima del quadrante. Se carichi una watchface personalizzata mentre è selezionata la **Watchface con complicazioni**, **AAPS** ti ricorda di passare a **Watchface personalizzata** per vederla sull'orologio.
+You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. Questa scheda compare solo quando è connesso un orologio con Wear OS 6 o successivo.
+
+{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+
+![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** ti chiede conferma, perché l'orologio sostituisce subito il suo quadrante. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+
+A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
 
 - Il quadrante selezionato viene **installato e attivato automaticamente** la prima volta che l'app AAPS dell'orologio gira su un orologio di questo tipo, e viene **aggiornato automaticamente** insieme all'app dell'orologio.
 - Se hai rimosso il quadrante, in fondo al **menu principale** di AAPS sull'orologio compare la voce **Installa watchface**: toccala per reinstallarlo.
@@ -75,6 +84,43 @@ Attiva **Schermo sempre attivo** sull'orologio (**Impostazioni** > **Schermo**).
 :class: note
 Se sotto **Impostazioni** > **Sicurezza e privacy** è impostato un **Tipo di blocco**, l'orologio nasconde i dati delle complicazioni quando è bloccato, e il quadrante mostra slot vuoti finché non lo sblocchi. Per tenere i dati visibili, disattiva **Nascondi informazioni** nello stesso menu.
 ```
+
+(wearos-overview-watchface)=
+
+### Overview watchface
+
+{bdg-info}`AAPS 4.0.2+`
+
+The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+
+| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+
+What it shows:
+
+- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
+- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
+- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
+- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+
+A tap opens the related screen of the watch app:
+
+| Tap on                 | Opens                 |
+| ---------------------- | --------------------- |
+| The BG circle          | _Grafico BG_          |
+| The running mode arrow | _Running mode picker_ |
+| IOB                    | _Bolo_                |
+| COB                    | _Wizard_              |
+| The insulin now line   | _Loop Status_         |
+
+These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+
+**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+
+**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+
+**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
 
 ### Wear OS 3
 
