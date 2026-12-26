@@ -5,309 +5,309 @@
 ## Cadrane AAPS
 
 ```{warning}
-The classic **AAPS** watchfaces run on Wear OS 5 and older only, and Wear OS 5 already limits them. On **Wear OS 6 and newer** the watch app installs one watchface in Google's Watch Face Format instead: your custom watchface as a picture, or the **Complications watchface**. See [Wear OS watch face changes](#wearos-watchface-changes) for what breaks on each Wear OS version, and [the watchface AAPS installs](#wearos-aaps-v4-watchface) for Wear OS 6.
+Cadranele clasice **AAPS** funcționează numai pe Wear OS 5 și versiuni mai vechi, iar Wear OS 5 le limitează deja. Pe **Wear OS 6 și versiuni mai noi**, aplicația de pe ceas instalează în schimb un singur cadran în formatul Watch Face Format de la Google: cadranul dumneavoastră personalizat sub formă de imagine sau **Cadranul cu complicații**. Consultați [Modificările cadranelor Wear OS](#wearos-watchface-changes) pentru ce nu mai funcționează pe fiecare versiune de Wear OS și [cadranul instalat de AAPS](#wearos-aaps-v4-watchface) pentru Wear OS 6.
 ```
 
-On Wear OS 5 and older, several classic watchfaces are built into the **AAPS** watch app. They show the glucose value with delta, IOB, the active basal rate and a graph of the readings. Pe ele funcționează două atingeri:
+Pe Wear OS 5 și versiuni mai vechi, mai multe cadrane clasice sunt incluse în aplicația **AAPS** de pe ceas. Ele afișează valoarea glicemiei cu variația, IOB, rata bazală activă și un grafic al valorilor citite. Pe ele funcționează două atingeri:
 
-* Double-tap the glucose value to open the **AAPS** main menu
-* Double-tap the graph to change its time range
+* Apăsați de două ori valoarea glicemiei pentru a deschide meniul principal **AAPS**
+* Apăsați de două ori graficul pentru a schimba intervalul de timp al acestuia
 
-On every Wear OS version, the [complications](#Watchfaces-complications) and the [tiles](#WearOsSmartwatch-wear-os-tiles) described on this page work with any watchface that has room for them.
+Pe orice versiune de Wear OS, [complicațiile](#Watchfaces-complications) și [panourile](#WearOsSmartwatch-wear-os-tiles) descrise pe această pagină funcționează cu orice cadran care are loc pentru ele.
 
 ## Configurare
 
 Activați **Ceas** în [**Configurație** > **Comunicare**](#Config-Builder-wear).
 
-To bolus or take other actions from the watch, turn on **Wear control**. Opțiunile asistentului de bolusare pentru ceas se setează în același loc: consultați [Setări > Ceas](#preferences-wear). While **Wear control** is off, the phone refuses every treatment or mode change sent from the watch, and the watch shows *"Wear control is turned off in the Wear settings on the phone."*
+Pentru a administra bolusuri sau a face alte acțiuni de pe ceas, activați **Control Wear**. Opțiunile asistentului de bolusare pentru ceas se setează în același loc: consultați [Setări > Ceas](#preferences-wear). Cât timp **Control Wear** este dezactivat, telefonul refuză orice tratament sau schimbare de mod trimisă de pe ceas, iar ceasul afișează *„Controlul Wear este dezactivat în setările Ceas de pe telefon.”*
 
-With **Open plugin** on the **Wear** card you open the Wear screen:
+Cu **Deschideți modulul** de pe cardul **Ceas** deschideți ecranul Ceas:
 
-![Wear plugin screen](../images/screens/wear_plugin.png)
+![Ecranul modulului Ceas](../images/screens/wear_plugin.png)
 
 Primul rând afișează numele ceasului conectat sau **(Niciun ceas conectat)**. Din acest ecran puteți
 
 * Retrimiteți toate datele. Ar putea fi de ajutor dacă ceasul nu a fost conectat de ceva timp, și doriți să transmiteți informația către ceas.
 * Deschideți setările pe ceas direct de pe telefon.
-* Choose which watchface **AAPS** installs on the watch (**Watchface installed on watch**: your custom watchface, or the complications watchface). This card is only shown while a **Wear OS 6** or newer watch is connected. Consultați [cadranul instalat de AAPS](#wearos-aaps-v4-watchface).
-* Manage the **Custom Watchface** (the card is shown while a watch is connected): **Load Watchface** sends a custom watchface to the watch, **Infos Watchface** lists the details of the loaded watchface and the fields it contains, **More watchfaces** opens the [exchange site](../ExchangeSiteCustomWatchfaces/index.md) in your browser, and **Export template** saves a template you can edit. Sub butoane este afișată o previzualizare a cadranului încărcat. Consultați [Trecerea la un cadran AAPS](#WearOS_changing-to-AAPS-watchface).
+* Alege ce cadran instalează **AAPS** pe ceas (**Cadran instalat pe ceas**: cadranul dumneavoastră personalizat sau cadranul cu complicații). Acest card este afișat numai cât timp este conectat un ceas cu **Wear OS 6** sau mai nou. Consultați [cadranul instalat de AAPS](#wearos-aaps-v4-watchface).
+* Gestionați **Cadranul personalizat** (cardul este afișat cât timp este conectat un ceas): **Încărcați cadranul** trimite un cadran personalizat pe ceas, **Info cadran** afișează detaliile cadranului încărcat și câmpurile pe care le conține, **Mai multe cadrane de ceas** deschide [site-ul de schimb](../ExchangeSiteCustomWatchfaces/index.md) în browser, iar **Exportați șablonul** salvează un șablon pe care îl puteți modifica. Sub butoane este afișată o previzualizare a cadranului încărcat. Consultați [Trecerea la un cadran AAPS](#WearOS_changing-to-AAPS-watchface).
 
 Asigurați-vă că notificările de la AAPS nu sunt blocate pe ceas. Confirmarea unei acțiuni (spre exemplu bolus, țintă temporară) vine printr-o notificare pe care va trebui să o glisați și să o bifați.
 
 ## Accesarea meniului principal al AAPS
 
-![AAPS main menu on the watch](../images/wearos/main_menu.png)
+![Meniul principal AAPS de pe ceas](../images/wearos/main_menu.png)
 
-To open the main menu of **AAPS**, use one of these:
+Pentru a deschide meniul principal **AAPS**, folosiți una dintre variante:
 
 * deschideți **AAPS** din lista de aplicații a ceasului
-* tap an **AAPS** complication that opens the menu, see [Complication related settings](#WearOsSmartwatch-complication-settings)
-* tap the **BG Graph** tile with its **Tap action** set to **Main Menu**, see [Tile settings](#WearOsSmartwatch-wear-os-tiles)
-* on a classic **AAPS** watchface, double-tap the glucose value
+* apăsați o complicație **AAPS** care deschide meniul, consultați [Setări legate de complicații](#WearOsSmartwatch-complication-settings)
+* apăsați panoul **Grafic glicemie** cu **Acțiune la atingere** setată pe **Meniul principal**, consultați [Setări panouri](#WearOsSmartwatch-wear-os-tiles)
+* pe un cadran clasic **AAPS**, apăsați de două ori valoarea glicemiei
 
 (WearOsSmartwatch-loop-status)=
 
 ## Ecranul Stare buclă
 
-The **Loop Status** screen gives a summary of what the loop is doing, without taking out your phone. Open it from the AAPS main menu (**Loop status**, or **Status → Loop**), or by tapping the **Blood Glucose** complication. The **Status** menu also has a **Pump** page and a **TDD** page with the total daily doses.
+Ecranul **Stare buclă** oferă un rezumat al activității buclei, fără să scoateți telefonul. Deschideți-l din meniul principal AAPS (**Stare buclă** sau **Stare → Buclă**) sau apăsând complicația **Glicemie**. Meniul **Stare** are și o pagină **Pompă** și o pagină **TDD** cu dozele zilnice totale.
 
-![Status menu: Pump, Loop and TDD](../images/wearos/status_menu.png)
+![Meniul Stare: Pompă, Buclă și TDD](../images/wearos/status_menu.png)
 
 ![Ecranul Stare buclă](../images/wearos/loop_status.png)
 
 Ecranul este o listă de carduri. Derulați în jos pentru a le vedea pe toate:
 
-* **Running mode** — the current mode (closed loop, open loop, LGS, suspended, disconnected…) and, for a temporary mode, how long it still runs.
-* **Loop result** — when the loop last ran, and the temporary basal or SMB it requested.
-* **Scene** — only while a [scene](#scenes-from-watch) is active: its name, the time left (or **Until ended** for a scene without end time) and the **Follow-up** scene that starts when it ends.
-* **Targets** — your target, and the temporary target if one is running.
-* **Profile** — the name of the active profile, with its **Percentage** and **Timeshift** when they are not the default values. A temporary profile switch is highlighted and shows how long it still runs and the profile it **Returns to** when it ends.
-* **Sensitivity** — the same lines as the sensitivity chip on the phone's main screen: the autosens value and the profile, variable and effective ISF.
+* **Mod de funcționare** — modul curent (buclă închisă, buclă deschisă, LGS, suspendat, deconectat…) și, pentru un mod temporar, cât timp mai rulează.
+* **Rezultat buclă** — când a rulat bucla ultima dată și bazala temporară sau SMB-ul solicitat de aceasta.
+* **Scenariu** — numai cât timp este activ un [scenariu](#scenes-from-watch): numele lui, timpul rămas (sau **Până este încheiat** pentru un scenariu fără oră de încheiere) și scenariul de **Continuare** care pornește când se termină acesta.
+* **Ținte** — ținta dumneavoastră și ținta temporară, dacă rulează una.
+* **Profil** — numele profilului activ, cu **Procentaj** și **Decalaj** atunci când nu au valorile implicite. O schimbare temporară de profil este evidențiată și arată cât timp mai rulează și profilul la care **Revenire la** când se termină.
+* **Sensibilitate** — aceleași rânduri ca pe chipul de sensibilitate de pe ecranul principal al telefonului: valoarea autosens și ISF-ul din profil, variabil și efectiv.
 
-A small scene icon next to a running mode, a temporary target or a profile switch means it was **set by the active scene**. The same icon is shown in the **Running mode** picker.
+O mică pictogramă de scenariu lângă un mod de funcționare, o țintă temporară sau o schimbare de profil înseamnă că acestea au fost **setate de scenariul activ**. Aceeași pictogramă este afișată în selectorul **Mod de funcționare**.
 
 ![Cardul Profil cu o schimbare temporară de profil setată de un scenariu](../images/wearos/loop_status_profile_scene.png)
 
 (WearOsSmartwatch-bolus-calculator)=
 
-## The bolus calculator on the watch
+## Calculatorul de bolus de pe ceas
 
-Deschideți **Calculator** din meniul principal **AAPS**, din [panoul Acțiuni](#WearOsSmartwatch-wear-os-tiles) sau dintr-o complicație setată să deschidă asistentul. It walks through a few pages, swipe from right to left to go on:
+Deschideți **Calculator** din meniul principal **AAPS**, din [panoul Acțiuni](#WearOsSmartwatch-wear-os-tiles) sau dintr-o complicație setată să deschidă asistentul. Parcurge câteva pagini; glisați de la dreapta la stânga pentru a merge mai departe:
 
-| CH                                                                       | Solicitare                                                               | Rezultat                                                              | Calcul                                                                             | Confirmați                                                          |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| ![Pagina Carbohidrați](../images/wearos/calculator/calculator_carbs.png) | ![Pagina Solicitare](../images/wearos/calculator/calculator_request.png) | ![Pagina Rezultat](../images/wearos/calculator/calculator_result.png) | ![Detaliile calculului](../images/wearos/calculator/calculator_result_details.png) | ![Confirm page](../images/wearos/calculator/calculator_confirm.png) |
+| CH                                                                       | Solicitare                                                               | Rezultat                                                              | Calcul                                                                             | Confirmați                                                               |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![Pagina Carbohidrați](../images/wearos/calculator/calculator_carbs.png) | ![Pagina Solicitare](../images/wearos/calculator/calculator_request.png) | ![Pagina Rezultat](../images/wearos/calculator/calculator_result.png) | ![Detaliile calculului](../images/wearos/calculator/calculator_result_details.png) | ![Pagina Confirmare](../images/wearos/calculator/calculator_confirm.png) |
 
 1. **Carbohidrați**: introduceți carbohidrații cu butoanele **+10**, **+5**, **−** și **+**.
-2. **Solicitare**: ultima pagină înainte ca telefonul să preia controlul. It shows what you entered: the carbs, and the meal type, carb time and percentage when you use them, see [Optional pages](#WearOsSmartwatch-calculator-optional-pages). Tap the check mark to send it to the phone, which runs the calculation.
-3. **Result**: the bolus **AAPS** proposes, with the carbs under it: the carbs now and the eCarbs later, the carb time and the bell of the eat reminder. Adjust the dose with **−** and **+**, see below. Scroll down for the **Calculation** card: tap it to see every line of the calculation, the same as on the phone.
-4. **Confirm**: swipe to the second page and tap the check mark. Telefonul administrează bolusul și înregistrează carbohidrații.
+2. **Solicitare**: ultima pagină înainte ca telefonul să preia controlul. Afișează ce ați introdus: carbohidrații și, dacă le folosiți, tipul de masă, timpul carbohidraților și procentajul, consultați [Pagini opționale](#WearOsSmartwatch-calculator-optional-pages). Apăsați bifa pentru a trimite datele către telefon, care execută calculul.
+3. **Rezultat**: bolusul propus de **AAPS**, cu carbohidrații dedesubt: carbohidrații de acum și eCarbs de mai târziu, timpul carbohidraților și clopoțelul mementoului de masă. Ajustați doza cu **−** și **+**, consultați mai jos. Derulați în jos până la cardul **Calcul**: apăsați-l pentru a vedea fiecare rând al calculului, la fel ca pe telefon.
+4. **Confirmare**: glisați la a doua pagină și apăsați bifa. Telefonul administrează bolusul și înregistrează carbohidrații.
 
 (WearOsSmartwatch-calculator-optional-pages)=
 
 ### Pagini opționale
 
-Trei setări ale ceasului adaugă fiecare câte o pagină după **Carbohidrați**. They are off by default. Open the **AAPS** main menu, then **Settings** > **Interface**, and turn on the ones you want; when more than one is on, the pages come in the order **Meal type**, **Carb time**, **Percentage**. Punctele din partea de jos a calculatorului arată câte pagini are.
+Trei setări ale ceasului adaugă fiecare câte o pagină după **Carbohidrați**. Sunt dezactivate în mod implicit. Deschideți meniul principal **AAPS**, apoi **Setări** > **Interfață** și activați-le pe cele dorite; când sunt active mai multe, paginile apar în ordinea **Tip masă**, **Timp carbohidrați**, **Procentaj**. Punctele din partea de jos a calculatorului arată câte pagini are.
 
 | Setări                                                                                  | Tip masă                                                                 | Timp carbohidrați                                                                 | Procentaj                                                                  |
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | ![Setările calculatorului pe ceas](../images/wearos/calculator/calculator_settings.png) | ![Pagina Tip masă](../images/wearos/calculator/calculator_meal_type.png) | ![Pagina Timp carbohidrați](../images/wearos/calculator/calculator_carb_time.png) | ![Pagina Procentaj](../images/wearos/calculator/calculator_percentage.png) |
 
-* **Calculator Meal Type**: **Bread**, **Cake** or **Pizza**, which splits the carbs of a slow meal into carbs now and eCarbs later, see [Choosing the meal type](#WearOsSmartwatch-wizard-meal-type).
+* **Calculator tip masă**: **Pâine**, **Prăjitură** sau **Pizza**, care împarte carbohidrații unei mese cu absorbție lentă în carbohidrați de acum și eCarbs de mai târziu, consultați [Alegerea tipului de masă](#WearOsSmartwatch-wizard-meal-type).
 * **Calculator timp carbohidrați**: minutele până când mâncați, cu un clopoțel **Setați alarma** pentru mementoul de masă, consultați [Timpul carbohidraților și mementoul de masă](#WearOsSmartwatch-wizard-carb-time).
-* **Calculator Procentaj**: un procentaj din bolusul calculat, de exemplu 70 % când doriți o doză mai mică. It starts at the **Bolus percentage** of the phone's [Bolus wizard settings](#Preferences-deliver-this-part-of-bolus-wizard-result), 100 % unless you changed it. Consultați și nota de la [Ajustarea bolusului pe pagina de rezultat](#WearOsSmartwatch-wizard-result).
+* **Calculator Procentaj**: un procentaj din bolusul calculat, de exemplu 70 % când doriți o doză mai mică. Pornește de la **Procentaj bolus** din [Setări asistent bolusare](#Preferences-deliver-this-part-of-bolus-wizard-result) ale telefonului, 100 % dacă nu l-ați schimbat. Consultați și nota de la [Ajustarea bolusului pe pagina de rezultat](#WearOsSmartwatch-wizard-result).
 
 (WearOsSmartwatch-wizard-result)=
 
 ### Ajustarea bolusului pe pagina de rezultat
 
-Pagina de rezultat afișează bolusul propus de **AAPS**, împreună cu un buton **−** și un buton **+**. Use them to adjust the dose before you confirm it, without going back to the phone.
+Pagina de rezultat afișează bolusul propus de **AAPS**, împreună cu un buton **−** și un buton **+**. Folosiți-le pentru a ajusta doza înainte de a o confirma, fără a reveni la telefon.
 
-| Propus                                                                        | Mai mult                                                                            | Mai puțin                                                                              |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| ![Bolusul propus](../images/wearos/calculator/calculator_result_proposed.png) | ![The bolus raised by 0.20 U](../images/wearos/calculator/calculator_result_up.png) | ![The bolus lowered by 0.10 U](../images/wearos/calculator/calculator_result_down.png) |
+| Propus                                                                        | Mai mult                                                                           | Mai puțin                                                                          |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| ![Bolusul propus](../images/wearos/calculator/calculator_result_proposed.png) | ![Bolusul majorat cu 0,20 U](../images/wearos/calculator/calculator_result_up.png) | ![Bolusul redus cu 0,10 U](../images/wearos/calculator/calculator_result_down.png) |
 
-* Each press changes the bolus by **one step of your pump**, so the amounts offered always match what your pump can actually deliver.
-* **Press and hold** a button to keep changing the value. The longer you hold, the faster it goes.
-* You cannot go below **0 U**, nor above your **max bolus** setting.
+* Fiecare apăsare modifică bolusul cu **un pas al pompei dumneavoastră**, astfel încât cantitățile oferite corespund întotdeauna cu ce poate administra efectiv pompa.
+* **Apăsați lung** un buton pentru a continua modificarea valorii. Cu cât țineți apăsat mai mult, cu atât merge mai repede.
+* Nu puteți coborî sub **0 U** și nici depăși setarea **bolus maxim**.
 
 Totalul curent este afișat pe pagina de rezultat, astfel încât vedeți mereu cantitatea pe care urmează să o confirmați. Modificarea este afișată după carbohidrați, de exemplu *(+0,20 U)*, iar butonul folosit devine verde pentru mai mult sau roșu pentru mai puțin.
 
-If **AAPS** had to limit the dose, for example because the calculated bolus is above your **max bolus** setting, a warning line in amber below the total says so (for example *"Bolus constraint applied"*). The same applies to a limited carbs amount.
+Dacă **AAPS** a trebuit să limiteze doza, de exemplu pentru că bolusul calculat depășește setarea **bolus maxim**, un rând de avertizare de culoare chihlimbar, sub total, indică acest lucru (de exemplu *„Bolus constraint applied”*). Același lucru se aplică și unei cantități limitate de carbohidrați.
 
-```{admonition} This is not the same as Calculator Percentage :class: note The **Calculator Percentage** setting lets you enter a *percentage* of the calculated bolus **before** the result page appears. Butoanele **−** și **+** ajustează *cantitatea finală* **pe** pagina de rezultat. Le puteți folosi pe amândouă.
+```{admonition} Aceasta nu este același lucru cu Calculator Procentaj :class: note Setarea **Calculator Procentaj** vă permite să introduceți un *procentaj* din bolusul calculat **înainte** de apariția paginii de rezultat. Butoanele **−** și **+** ajustează *cantitatea finală* **pe** pagina de rezultat. Le puteți folosi pe amândouă.
 
     <br />(WearOsSmartwatch-wizard-meal-type)=
     
-    ### Choosing the meal type
+    ### Alegerea tipului de masă
     
-    The watch calculator can split the carbs of a slow meal into carbs now and eCarbs later, like the [carbs type](#AapsScreens-carbs-type) of the phone wizard. Activați **Calculator tip masă** în **Setări** > **Interfață** de pe ceas. The setting is off by default, and then the **Meal type** page is skipped.
+    Calculatorul de pe ceas poate împărți carbohidrații unei mese cu absorbție lentă în carbohidrați de acum și eCarbs de mai târziu, ca [tipul de carbohidrați](#AapsScreens-carbs-type) din asistentul de pe telefon. Activați **Calculator tip masă** în **Setări** > **Interfață** de pe ceas. Setarea este dezactivată în mod implicit, iar pagina **Tip masă** este atunci omisă.
     
-    * După ce introduceți carbohidrații, o pagină **Tip masă** afișează trei pictograme: **Pâine**, **Prăjitură** și **Pizza**. Tap an icon: its name and the carbs it gives show below the icons, for example *65 g* for bread, or *52+22 g* for pizza (52 g now and 22 g of eCarbs later). **Bread** is the default and keeps all the carbs now.
-    * Paginile de solicitare și de confirmare afișează carbohidrații în același mod (*52+22 g*). The result page also shows when the eCarbs start and how long they last.
-    * The bolus is calculated only for the carbs eaten now. Împărțirea folosește aceleași valori ca asistentul de pe telefon.
+    * După ce introduceți carbohidrații, o pagină **Tip masă** afișează trei pictograme: **Pâine**, **Prăjitură** și **Pizza**. Apăsați o pictogramă: numele ei și carbohidrații pe care îi dă apar sub pictograme, de exemplu *65 g* pentru pâine sau *52+22 g* pentru pizza (52 g acum și 22 g de eCarbs mai târziu). **Pâine** este opțiunea implicită și păstrează toți carbohidrații pentru acum.
+    * Paginile de solicitare și de confirmare afișează carbohidrații în același mod (*52+22 g*). Pagina de rezultat afișează și când încep eCarbs și cât durează.
+    * Bolusul este calculat numai pentru carbohidrații consumați acum. Împărțirea folosește aceleași valori ca asistentul de pe telefon.
     
     (WearOsSmartwatch-wizard-carb-time)=
     
-    ### Carb time and the eat reminder
+    ### Timpul carbohidraților și mementoul de masă
     
-    With **Calculator Carb Time** turned on in the watch's **Settings** > **Interface**, a **Carb time** page follows the carbs: the minutes until you eat, like the [carb time](#aaps-screens-bolus-wizard) of the phone wizard. **Now** is the default. **−** and **+** move it in steps of 5 minutes, up to an hour before or after now. A time in the past is for carbs you have eaten already.
+    Cu **Calculator timp carbohidrați** activat în **Setări** > **Interfață** de pe ceas, o pagină **Timp carbohidrați** urmează după carbohidrați: minutele până când mâncați, ca [timpul carbohidraților](#aaps-screens-bolus-wizard) din asistentul de pe telefon. **Acum** este opțiunea implicită. **−** și **+** îl mută în pași de 5 minute, până la o oră înainte sau după momentul actual. Un moment din trecut este pentru carbohidrații pe care i-ați consumat deja.
     
-    With a time in the future, a **Set alarm** bell appears under the value. It is on by default, tap it to turn it off. Paginile de solicitare și de rezultat afișează timpul carbohidraților, de exemplu *+30 min*, și clopoțelul. The phone records the carbs at that time, moves the eCarbs of the meal type with it, and starts its **time to eat** reminder.
+    Pentru un moment din viitor, apare sub valoare un clopoțel **Setați alarma**. Este activat în mod implicit; apăsați-l pentru a-l dezactiva. Paginile de solicitare și de rezultat afișează timpul carbohidraților, de exemplu *+30 min*, și clopoțelul. Telefonul înregistrează carbohidrații la acel moment, mută odată cu ei eCarbs ale tipului de masă și pornește mementoul **Este timpul să mâncați**.
     
-    | Result | BG graph | Running | Time to eat |
+    | Rezultat | Grafic glicemie | Se rulează | Este timpul să mâncați |
     | --- | --- | --- | --- |
-    | ![Result page with a carb time](../images/wearos/calculator/calculator_result_carb_time.png) | ![The reminder in the BG graph](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![The running reminder](../images/wearos/eat_reminder/eat_reminder_running.png) | ![The reminder rings](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
+    | ![Pagina de rezultat cu un timp al carbohidraților](../images/wearos/calculator/calculator_result_carb_time.png) | ![Mementoul în graficul glicemiei](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![Mementoul în curs](../images/wearos/eat_reminder/eat_reminder_running.png) | ![Mementoul sună](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
     
-    The reminder also lives on the watch, so it rings when the phone is out of reach too:
+    Mementoul se află și pe ceas, deci sună și când telefonul nu este la îndemână:
     
-    * The **BG Graph** screen, the **BG Graph** tile and the graph of the **Complications watchface** draw a dashed orange line where the reminder rings, with the minutes left next to it.
-    * While it runs, a silent **Time to eat** notification with **Stop** and **+5 min** sits in the notification stream. It comes back when you swipe it away, until the reminder is over.
-    * When the time has come, the watch vibrates, and again every half minute for five minutes until you answer. The notification offers **Silence** and **+5 min**, and swiping it away silences it too.
+    * Ecranul **Grafic glicemie**, panoul **Grafic glicemie** și graficul **Cadranului cu complicații** desenează o linie portocalie întreruptă acolo unde sună mementoul, cu minutele rămase lângă ea.
+    * Cât timp rulează, în fluxul de notificări se află o notificare silențioasă **Este timpul să mâncați** cu **Stop** și **+5 min**. Revine când o ștergeți prin glisare, până se încheie mementoul.
+    * Când sosește momentul, ceasul vibrează și apoi din nou la fiecare jumătate de minut, timp de cinci minute, până când răspundeți. Notificarea oferă **Opriți sunetul** și **+5 min**, iar ștergerea ei prin glisare oprește de asemenea sunetul.
     
-    **Stop**, **Silence** and **+5 min** do the same on the watch, on the phone and on an **AAPSClient**, and all of them show the same reminder.
+    **Stop**, **Opriți sunetul** și **+5 min** fac același lucru pe ceas, pe telefon și pe un **AAPSClient**, iar toate afișează același memento.
     
     (Watchfaces-complications)=
     
-    ## Complications
+    ## Complicații
     
-    _Complication_ is a term from traditional watchmaking, where it describes addition to the main watchface - as another small window or sub-dial (with date, day of the week, moon phase, etc.). Wear OS 2.0 permite diverșilor furnizori de date, cum ar fi aplicația de vremea, notificările, contoarele de fitness și multe altele - să fie adăugate la orice față de ceas care acceptă complicații.
+    _Complicația_ este un termen din ceasornicăria tradițională, unde descrie un adaos la cadranul principal - o altă fereastră mică sau un sub-cadran (cu data, ziua săptămânii, faza lunii etc.). Wear OS 2.0 permite diverșilor furnizori de date, cum ar fi aplicația de vremea, notificările, contoarele de fitness și multe altele - să fie adăugate la orice față de ceas care acceptă complicații.
     
-    AAPS Wear OS app supports complications since build `2.6`, and allow any third party watchface that supports complications to be configured to display AAPS related data (BG with the trend, IOB, COB, etc.).
+    Aplicația AAPS Wear OS acceptă complicații începând cu versiunea `2.6` și permite oricărui cadran terț care acceptă complicații să fie configurat să afișeze date legate de AAPS (glicemie cu tendința, IOB, COB etc.).
     
     Complicațiile servesc și ca **scurtătură** către funcțiile AAPS. Prin apăsarea pe ele puteți deschide meniurile și dialogurile legate de AAPS (în funcție de tipul de complicație și configurație).
     
-    ![The Complications watchface, every slot filled with an AAPS complication](../images/wearos/complications_on_watchface.png)
+    ![Cadranul cu complicații, fiecare spațiu umplut cu o complicație AAPS](../images/wearos/complications_on_watchface.png)
     
-    ### Complication Types
+    ### Tipuri de complicații
     
-    AAPS Wear OS app provides only raw data, according to predefined formats. Depinde de dezvoltatorul terț al feței de ceas să decidă unde și cum să afișeze complicațiile, inclusiv modul de prezentare, margine, culoare și font. From many Wear OS complication types available, AAPS uses:
+    Aplicația AAPS Wear OS oferă numai date brute, conform unor formate predefinite. Depinde de dezvoltatorul terț al feței de ceas să decidă unde și cum să afișeze complicațiile, inclusiv modul de prezentare, margine, culoare și font. Din multele tipuri de complicații Wear OS disponibile, AAPS folosește:
     
-    * `SHORT TEXT` - Contains two lines of text, 7 characters each, sometimes referred to as value and label. De obicei, redat în interiorul unui cadran sau a unei mici buline - unul sub altul, sau lateral unul de altul. Este o complicație foarte limitată ca spațiu. AAPS încearcă să înlăture caracterele care nu sunt necesare pentru a se încadra: prin rotunjirea valorilor, înlăturarea zerourilor de la începutul și sfârșitul valorilor, șamd.
-    * `LONG TEXT` - Contains two lines of text, about 20 characters each. De obicei, redat în interiorul unui dreptunghi sau al unui cadran lung - unul sub altul. Este folosit pentru mai multe detalii și stare textuală.
+    * `SHORT TEXT` - Conține două rânduri de text, de câte 7 caractere, uneori numite valoare și etichetă. De obicei, redat în interiorul unui cadran sau a unei mici buline - unul sub altul, sau lateral unul de altul. Este o complicație foarte limitată ca spațiu. AAPS încearcă să înlăture caracterele care nu sunt necesare pentru a se încadra: prin rotunjirea valorilor, înlăturarea zerourilor de la începutul și sfârșitul valorilor, șamd.
+    * `LONG TEXT` - Conține două rânduri de text, de câte aproximativ 20 de caractere. De obicei, redat în interiorul unui dreptunghi sau al unui cadran lung - unul sub altul. Este folosit pentru mai multe detalii și stare textuală.
     * `RANGED VALUE` - Folosit pentru valori dintr-un interval predefinit, cum ar fi un procentaj. Conține o pictogramă și o etichetă și este de obicei afișată ca un indicator circular de progres.
-    * `LARGE IMAGE` - Custom background image that can be used (when supported by watchface) as background.
-    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - O pictogramă mică. In a `SMALL IMAGE` slot AAPS draws it in its own colour; in a `MONOCHROMATIC IMAGE` slot the watchface tints it.
+    * `LARGE IMAGE` - Imagine de fundal personalizată care poate fi folosită (când cadranul o acceptă) ca fundal.
+    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - O pictogramă mică. Într-un spațiu `SMALL IMAGE`, AAPS o desenează în culorile proprii; într-un spațiu `MONOCHROMATIC IMAGE`, cadranul îi dă culoarea.
     
-    ### Complication Setup
+    ### Configurarea complicațiilor
     
-    To add complication to watchface, configure it by long press and clicking the gear icon below. În funcție de modul specific în care se configurează o față de ceas - fie apăsați pe înlocuitori fie intrați in meniul de configurare al fețelor de ceas pentru complicații. Complicațiile AAPS sunt grupate în meniul AAPS.
+    Pentru a adăuga o complicație pe cadran, configurați-o apăsând lung și apoi apăsând pictograma roată dințată de dedesubt. În funcție de modul specific în care se configurează o față de ceas - fie apăsați pe înlocuitori fie intrați in meniul de configurare al fețelor de ceas pentru complicații. Complicațiile AAPS sunt grupate în meniul AAPS.
     
     Când configurați complicații pe ceas, Wear OS va prezenta și va filtra lista de complicații care se pot potrivi în locul selectat pe ceas. Dacă anumite complicații nu pot fi găsite în listă, este probabil din cauza faptului că acel tip nu poate fi utilizat pentru locul respectiv.
     
     ### Complicații oferite de AAPS
     
-    AAPS oferă complicațiile de mai jos. "Opens" is what a tap does with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings).
+    AAPS oferă complicațiile de mai jos. „Deschide” este ce face o apăsare când **Acțiune la atingerea complicației** este lăsată pe **Implicit**, consultați [Setări legate de complicații](#WearOsSmartwatch-complication-settings).
     
-    **Glucose**
+    **Glicemie**
     
-    * **Blood Glucose** (`SHORT TEXT`, opens _Loop Status_): the glucose value with the trend arrow on the first line, the age of the reading and the delta on the second.
-    * **Blood Glucose (large)** (`SHORT TEXT`, opens _BG Graph_): the glucose value alone on the first line, so the watchface can draw it big. Vechimea și săgeata de tendință sunt pe al doilea rând.
-    * **BG Graph** (`SMALL IMAGE` / `LARGE IMAGE`, opens _BG Graph_): the BG graph as a picture, for watchfaces with an image slot. This is the graph on the **Complications watchface**.
-    * **Full Status** (`LONG TEXT`, opens _Menu_): most of the data in one line: the glucose value with the trend arrow, the delta and the age of the reading, then carbs on board, insulin on board and the basal rate.
-    * **Full Status (flipped)** (`LONG TEXT`, opens _Menu_): the same, with the two lines swapped, for watchfaces that show only one of the two lines of a `LONG TEXT` slot.
+    * **Glicemie** (`SHORT TEXT`, deschide _Stare buclă_): valoarea glicemiei cu săgeata de tendință pe primul rând, vechimea valorii citite și variația pe al doilea.
+    * **Glicemia (mare)** (`SHORT TEXT`, deschide _Grafic glicemie_): numai valoarea glicemiei pe primul rând, astfel încât cadranul să o poată desena mare. Vechimea și săgeata de tendință sunt pe al doilea rând.
+    * **Grafic glicemie** (`SMALL IMAGE` / `LARGE IMAGE`, deschide _Grafic glicemie_): graficul glicemiei sub formă de imagine, pentru cadrane cu spațiu pentru imagine. Acesta este graficul de pe **Cadranul cu complicații**.
+    * **Stare completă** (`LONG TEXT`, deschide _Meniu_): majoritatea datelor pe un singur rând: valoarea glicemiei cu săgeata de tendință, variația și vechimea valorii citite, apoi carbohidrații activi, insulina activă și rata bazală.
+    * **Stare completă (întoarsă)** (`LONG TEXT`, deschide _Meniu_): la fel, cu cele două rânduri inversate, pentru cadranele care afișează numai unul dintre cele două rânduri ale unui spațiu `LONG TEXT`.
     
     **Insulină și carbohidrați**
     
     * **Pictogramă IoB** (`SHORT TEXT`, deschide _Bolus_): insulina activă cu o pictogramă de seringă.
-    * **IoB Detailed** (`SHORT TEXT`, opens _Bolus_): total insulin on board on the first line, the bolus and basal parts on the second.
+    * **IoB Detaliat** (`SHORT TEXT`, deschide _Bolus_): insulina activă totală pe primul rând, părțile de bolus și de bazală pe al doilea.
     * **Pictogramă CoB** (`SHORT TEXT`, deschide _Asistent_): carbohidrații activi cu o pictogramă de carbohidrați.
-    * **CoB Detailed** (`SHORT TEXT`, opens _Wizard_): the carbs on board now on the first line, the carbs still to come (eCarbs) on the second.
+    * **CoB Detaliat** (`SHORT TEXT`, deschide _Asistent_): carbohidrații activi acum pe primul rând, carbohidrații care urmează încă (eCarbs) pe al doilea.
     * **CoB & IoB** (`SHORT TEXT`, deschide _Asistent_): insulina activă pe primul rând, carbohidrații activi pe al doilea.
     
-    **Basal and target**
+    **Bazală și țintă**
     
-    * **Basal rate** (`SHORT TEXT`, opens _Menu_): the current basal rate.
-    * **BR & IoB** (`SHORT TEXT`, opens _Menu_): insulin on board on the first line, the basal rate on the second.
-    * **BR & Target** (`SHORT TEXT`, opens _Temp Target_): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-    * **Target** (`SHORT TEXT`, opens _Temp Target_): the target on the first line and, while a temporary target runs, its time left on the second.
-    * **BR, CoB & IoB** (`SHORT TEXT`, opens _Menu_): the basal rate on the first line, carbs on board and insulin on board on the second.
+    * **Rată bazală** (`SHORT TEXT`, deschide _Meniu_): rata bazală curentă.
+    * **BR & IoB** (`SHORT TEXT`, deschide _Meniu_): insulina activă pe primul rând, rata bazală pe al doilea.
+    * **BR & Target** (`SHORT TEXT`, deschide _Țintă temporară_): ținta pe primul rând, cu timpul rămas când rulează o țintă temporară, și rata bazală pe al doilea.
+    * **Țintă** (`SHORT TEXT`, deschide _Țintă temporară_): ținta pe primul rând și, cât timp rulează o țintă temporară, timpul rămas al acesteia pe al doilea.
+    * **BR, CoB & IoB** (`SHORT TEXT`, deschide _Meniu_): rata bazală pe primul rând, carbohidrații activi și insulina activă pe al doilea.
     
-    **Loop and phone**
+    **Buclă și telefon**
     
-    * **Running mode** (`SMALL IMAGE` / `ICON`, opens _Running mode picker_): the current loop mode as an icon: closed loop, open loop, low glucose suspend, suspended, disconnected or disabled. A tap opens a picker with the mode changes allowed right now, for example **Suspend loop**, **Disconnect pump**, **Resume loop** or **Reconnect pump**. Același selector se află în meniul principal **AAPS**, la **Mod de funcționare**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Status_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. It updates together with the other **AAPS** data, usually every 5 minutes with a new reading.
+    * **Mod de funcționare** (`SMALL IMAGE` / `ICON`, deschide _selectorul Mod de funcționare_): modul curent al buclei sub formă de pictogramă: buclă închisă, buclă deschisă, suspendare la glicemie scăzută, suspendat, deconectat sau dezactivat. O apăsare deschide un selector cu schimbările de mod permise în acel moment, de exemplu **Suspendați bucla**, **Deconectați pompa**, **Reluați bucla** sau **Reconectați pompa**. Același selector se află în meniul principal **AAPS**, la **Mod de funcționare**.
+    * **Baterie Încărcător date/Telefon** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, deschide _Stare_): bateria telefonului **AAPS**, ca indicator cu o pictogramă de baterie, ca număr sau numai ca pictogramă. Se actualizează odată cu celelalte date **AAPS**, de obicei la fiecare 5 minute, cu o nouă valoare citită.
     
-    The **Running mode** picker, as opened from the complication, the main menu or the Running mode tile:
+    Selectorul **Mod de funcționare**, așa cum se deschide din complicație, din meniul principal sau din panoul Mod de funcționare:
     
-    ![Running mode picker with the modes you can switch to](../images/wearos/running_mode_picker.png)
+    ![Selectorul modului de funcționare cu modurile la care puteți trece](../images/wearos/running_mode_picker.png)
     
     (WearOsSmartwatch-complication-settings)=
     
-    ### Complication related settings
+    ### Setări legate de complicații
     
-    In the **AAPS** main menu on the watch, open **Settings** > **Complication**:
+    În meniul principal **AAPS** de pe ceas, deschideți **Setări** > **Complicație**:
     
-    ![Settings > Complication on the watch](../images/wearos/settings_complication.png)
+    ![Setări > Complicație pe ceas](../images/wearos/settings_complication.png)
     
-    * **Complication Tap Action** (default `Default`): what a tap on an **AAPS** complication opens, for all complications at once:
-      * _Default_: what the complication itself opens, see the list above
-      * _Menu_: the **AAPS** main menu
-      * _Calculator_: the bolus calculator
-      * _Treatment_: the treatment dialog, insulin and carbs
-      * _eCarbs_: the eCarbs dialog
-      * _Status_: the status menu
-      * _Running mode_: the running mode picker. Needs **Wear control** turned on in the phone's Wear settings, otherwise the main menu opens instead.
-      * _None_: a tap does nothing
-    * **BG graph time range** (default `3 hours`): how many hours the **BG Graph** complication shows, 1, 3 or 6. Panoul Grafic glicemie are propria setare.
-    * **Unicode in Complications** (default `On`): the complications use Unicode symbols like `Δ` for the delta, `⁞` as separator and `⎍` for the basal rate. Aspectul lor depinde de fontul cadranului. Turn this `Off` when a watchface draws them as boxes or blanks.
+    * **Acțiune la atingerea complicației** (implicit `Default`): ce deschide o apăsare pe o complicație **AAPS**, pentru toate complicațiile deodată:
+      * _Default_: ce deschide complicația însăși, consultați lista de mai sus
+      * _Menu_: meniul principal **AAPS**
+      * _Calculator_: calculatorul de bolus
+      * _Treatment_: dialogul de tratament, insulină și carbohidrați
+      * _eCarbs_: dialogul eCarbs
+      * _Status_: meniul de stare
+      * _Running mode_: selectorul modului de funcționare. Necesită **Control Wear** activat în setările Ceas de pe telefon; în caz contrar se deschide în schimb meniul principal.
+      * _None_: o apăsare nu face nimic
+    * **Interval de timp grafic glicemie** (implicit `3 hours`): câte ore afișează complicația **Grafic glicemie**, 1, 3 sau 6. Panoul Grafic glicemie are propria setare.
+    * **Unicode în complicații** (implicit `On`): complicațiile folosesc simboluri Unicode precum `Δ` pentru variație, `⁞` ca separator și `⎍` pentru rata bazală. Aspectul lor depinde de fontul cadranului. Dezactivați această opțiune (`Off`) când un cadran le desenează ca pătrate sau spații goale.
     
     (WearOsSmartwatch-wear-os-tiles)=
     
     ## Panouri Wear OS
     
-    Panourile sunt paginile la care ajungeți glisând de pe cadran. **AAPS** brings seven of them, each a set of up to four buttons. A tap on a button opens the matching dialog on the watch, or asks you to confirm, and the phone then does the work. Un panou este o scurtătură, nu un afișaj de stare: nu păstrează starea aplicației de pe telefon.
+    Panourile sunt paginile la care ajungeți glisând de pe cadran. **AAPS** oferă șapte, fiecare fiind un set de până la patru butoane. O apăsare pe un buton deschide dialogul corespunzător pe ceas sau vă cere să confirmați, iar apoi telefonul face lucrarea. Un panou este o scurtătură, nu un afișaj de stare: nu păstrează starea aplicației de pe telefon.
     
     Înainte de a folosi panourile, activați **Control Wear** în [Setări > Ceas](#preferences-wear).
     
-    ### Adding a tile
+    ### Adăugarea unui panou
     
-    There are two ways, depending on your watch and phone:
+    Există două modalități, în funcție de ceas și de telefon:
     
-    1. On the watch: swipe from the watchface past the last tile to **Add tile** and pick an **AAPS** tile. On most watches a long-press on a tile also opens the add and remove view.
-    2. On the phone, in the companion app for your watch (**Galaxy Wearable** for Samsung, **Wear OS** for other brands): open **Tiles**, tap **Add** and pick the **AAPS** tiles you want. Ordinea panourilor poate fi schimbată prin tragere.
+    1. Pe ceas: glisați de pe cadran dincolo de ultimul panou până la **Adăugare panou** și alegeți un panou **AAPS**. Pe majoritatea ceasurilor, o apăsare lungă pe un panou deschide și vizualizarea de adăugare și eliminare.
+    2. Pe telefon, în aplicația companion pentru ceasul dumneavoastră (**Galaxy Wearable** pentru Samsung, **Wear OS** pentru alte mărci): deschideți **Panouri**, apăsați **Adăugare** și alegeți panourile **AAPS** dorite. Ordinea panourilor poate fi schimbată prin tragere.
     
-    ![The seven AAPS tiles in the companion app](../images/wearos/tiles/tiles_list_companion_app.png)
+    ![Cele șapte panouri AAPS în aplicația companion](../images/wearos/tiles/tiles_list_companion_app.png)
     
-    ### Tile settings
+    ### Setări panouri
     
-    The **Actions**, **Temp Target**, **BG Graph** and **Scene** tiles have settings on the watch. Deschideți meniul principal **AAPS**, apoi **Setări** > **Panouri** și alegeți panoul. O apăsare lungă pe panou îi deschide și setările, cu excepția ceasurilor Pixel. Celelalte trei panouri sunt completate de pe telefon și nu au nimic de setat pe ceas.
+    Panourile **Acțiuni**, **Țintă temporară**, **Grafic glicemie** și **Scenariu** au setări pe ceas. Deschideți meniul principal **AAPS**, apoi **Setări** > **Panouri** și alegeți panoul. O apăsare lungă pe panou îi deschide și setările, cu excepția ceasurilor Pixel. Celelalte trei panouri sunt completate de pe telefon și nu au nimic de setat pe ceas.
     
-    | Main menu | Settings | Tiles |
+    | Meniul principal | Setări | Panouri |
     | --- | --- | --- |
-    | ![AAPS main menu, Settings](../images/wearos/tiles/tile_settings_menu.png) | ![Settings, Tiles](../images/wearos/tiles/tile_settings_settings.png) | ![Tiles, pick the tile](../images/wearos/tiles/tile_settings_tiles.png) |
+    | ![Meniul principal AAPS, Setări](../images/wearos/tiles/tile_settings_menu.png) | ![Setări, Panouri](../images/wearos/tiles/tile_settings_settings.png) | ![Panouri, alegeți panoul](../images/wearos/tiles/tile_settings_tiles.png) |
     
-    The settings of a tile are a list of its four places. Tap a place to pick what it shows, or **None** to leave it empty.
+    Setările unui panou sunt o listă a celor patru locuri ale sale. Apăsați un loc pentru a alege ce afișează sau **Niciuna** pentru a-l lăsa gol.
     
-    | Long-press on the tile | Settings of the Temp Target tile |
+    | Apăsare lungă pe panou | Setările panoului Țintă temporară |
     | --- | --- |
-    | ![Long-press on a tile, tap the pencil](../images/wearos/tiles/tile_settings_long_press.png) | ![Temp Target tile settings, one entry per place](../images/wearos/tiles/tile_settings_temp_target.png) |
+    | ![Apăsare lungă pe un panou, apăsați creionul](../images/wearos/tiles/tile_settings_long_press.png) | ![Setările panoului Țintă temporară, o intrare pentru fiecare loc](../images/wearos/tiles/tile_settings_temp_target.png) |
     
-    Every tile has four places. A tile with more entries than that shows the first four.
+    Fiecare panou are patru locuri. Un panou cu mai multe intrări decât atât le afișează pe primele patru.
     
-    ### Actions tile
+    ### Panoul Acțiuni
     
-    ![Actions tile](../images/wearos/tiles/tile_actions.png)
+    ![Panoul Acțiuni](../images/wearos/tiles/tile_actions.png)
     
-    Shortcuts to the dialogs of the **AAPS** watch app. Pick up to four of these in the tile settings:
+    Scurtături către dialogurile aplicației **AAPS** de pe ceas. Alegeți până la patru dintre acestea în setările panoului:
     
-    * **Calc**: the bolus calculator, with a carbs input, an optional percentage [1] and an optional meal type [2]
-    * **Treat**: insulin and carbs in one go
-    * **Insulin**: a bolus, entered in units
-    * **Carbs**: carbs, also extended carbs. A **negative** amount is accepted, down to your current COB, to correct carbs you entered earlier. Carb removals are shown on the watch's BG graph.
-    * **eCarbs**: extended carbs
-    * **TempT**: a temporary target with a custom target and duration
-    * **Profile switch**: a profile switch with percentage, time shift and duration
+    * **Calculator**: calculatorul de bolus, cu introducerea carbohidraților, un procentaj opțional [1] și un tip de masă opțional [2]
+    * **Tratare**: insulină și carbohidrați dintr-o dată
+    * **Insulină**: un bolus, introdus în unități
+    * **Carbohidrați**: carbohidrați, inclusiv carbohidrați extinși. O cantitate **negativă** este acceptată, până la valoarea curentă a COB, pentru a corecta carbohidrații introduși mai devreme. Eliminările de carbohidrați sunt afișate în graficul glicemiei de pe ceas.
+    * **Carbohidrați extinși**: carbohidrați extinși
+    * **Țintă temp.**: o țintă temporară cu o țintă și o durată personalizate
+    * **Schimbare de profil**: o schimbare de profil cu procentaj, decalaj de timp și durată
     
-    ![Actions tile settings: one entry per place](../images/wearos/tiles/tile_settings_actions.png)
+    ![Setările panoului Acțiuni: o intrare pentru fiecare loc](../images/wearos/tiles/tile_settings_actions.png)
     
-    The dialogs the buttons open. Swipe from right to left to reach the next page of a dialog, and tap the check mark on the last page to send the request to the phone:
+    Dialogurile pe care le deschid butoanele. Glisați de la dreapta la stânga pentru a ajunge la pagina următoare a unui dialog și apăsați bifa de pe ultima pagină pentru a trimite solicitarea către telefon:
     
-    | Treat | Insulin | Carbs | eCarbs | TempT | Profile switch |
+    | Tratare | Insulină | Carbohidrați | Carbohidrați extinși | Țintă temp. | Schimbare de profil |
     | --- | --- | --- | --- | --- | --- |
-    | ![Treatment dialog, insulin page](../images/wearos/dialogs/dialog_treatment.png) | ![Insulin dialog](../images/wearos/dialogs/dialog_insulin.png) | ![Carbs dialog](../images/wearos/dialogs/dialog_carbs.png) | ![eCarbs dialog](../images/wearos/dialogs/dialog_ecarbs.png) | ![Temp Target dialog, duration page](../images/wearos/dialogs/dialog_temp_target.png) | ![Profile switch dialog](../images/wearos/dialogs/dialog_profile_switch.png) |
+    | ![Dialogul de tratament, pagina de insulină](../images/wearos/dialogs/dialog_treatment.png) | ![Dialogul Insulină](../images/wearos/dialogs/dialog_insulin.png) | ![Dialogul Carbohidrați](../images/wearos/dialogs/dialog_carbs.png) | ![Dialogul Carbohidrați extinși](../images/wearos/dialogs/dialog_ecarbs.png) | ![Dialogul Țintă temporară, pagina de durată](../images/wearos/dialogs/dialog_temp_target.png) | ![Dialogul Schimbare de profil](../images/wearos/dialogs/dialog_profile_switch.png) |
     
-    [1] In the watch's **Settings** > **Interface**, turn on **Calculator Percentage** to show the percentage input in the bolus calculator. Procentajul implicit vine din setarea telefonului [„Procentaj bolus”](#Preferences-deliver-this-part-of-bolus-wizard-result). The other calculator settings are those of the phone under **Settings** > **Bolus wizard settings**.
+    [1] În **Setări** > **Interfață** de pe ceas, activați **Calculator Procentaj** pentru a afișa introducerea procentajului în calculatorul de bolus. Procentajul implicit vine din setarea telefonului [„Procentaj bolus”](#Preferences-deliver-this-part-of-bolus-wizard-result). Celelalte setări ale calculatorului sunt cele ale telefonului, la **Setări** > **Setări asistent bolusare**.
     
-    [2] In the watch's **Settings** > **Interface**, turn on **Calculator Meal Type** to show the **Meal type** page, where you pick **Bread**, **Cake** or **Pizza** to split the carbs of a slow meal into carbs now and eCarbs later. Consultați [Alegerea tipului de masă](#WearOsSmartwatch-wizard-meal-type).
+    [2] În **Setări** > **Interfață** de pe ceas, activați **Calculator tip masă** pentru a afișa pagina **Tip masă**, unde alegeți **Pâine**, **Prăjitură** sau **Pizza** pentru a împărți carbohidrații unei mese cu absorbție lentă în carbohidrați de acum și eCarbs de mai târziu. Consultați [Alegerea tipului de masă](#WearOsSmartwatch-wizard-meal-type).
     
     ### Panoul Țintă temporară
     
     ![Panoul Țintă temporară](../images/wearos/tiles/tile_temp_target.png)
     
-    Ținte temporare din presetările telefonului. Set the duration and the target of each preset on the phone under **Settings** > [Default temp targets](#Preferences-default-temp-targets). Pick up to four of these in the tile settings:
+    Ținte temporare din presetările telefonului. Setați durata și ținta fiecărei presetări pe telefon, la **Setări** > [Ținte temporare implicite](#Preferences-default-temp-targets). Alegeți până la patru dintre acestea în setările panoului:
     
-    * **Activity**: for sport
-    * **Eating**: eating soon, a lower target so there is more insulin on board at the meal
-    * **Hypo**: a higher target during a hypo treatment
-    * **Manual**: a custom target and duration
-    * **Cancel**: stops the running temporary target. The button is shown only while a temporary target is running.
+    * **Exercițiu fizic**: pentru sport
+    * **Mănânc**: mănânc în curând, o țintă mai mică pentru ca la masă să existe mai multă insulină activă
+    * **Hipo**: o țintă mai mare în timpul tratării unei hipoglicemii
+    * **Manual**: o țintă și o durată personalizate
+    * **Anulați**: oprește ținta temporară care rulează. Butonul este afișat numai cât timp rulează o țintă temporară.
     
-    ### Quick Wizard tile
+    ### Panoul Asistent Rapid
     
-    ![Quick Wizard tile](../images/wearos/tiles/tile_quick_wizard.png)
+    ![Panoul Asistent Rapid](../images/wearos/tiles/tile_quick_wizard.png)
     
-    The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A tap runs the entry after a confirmation on the watch. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**.
+    Intrările [Asistent Rapid](#quickwizards) de pe telefon care au **Afișați pe ceas** activat, în orele lor de valabilitate. O intrare de carbohidrați afișează carbohidrații în g, o intrare de insulină doza ei fixă în U. O apăsare execută intrarea după o confirmare pe ceas. Nu este nimic de setat pe ceas: modificați intrările pe telefon și activați **Afișați pe ceas** la **Selectare dispozitiv** pentru fiecare intrare dorită în panou. În afara orelor de valabilitate ale tuturor intrărilor dumneavoastră, panoul afișează **Nicio configurație disponibilă**.
     
     ![O intrare Asistent Rapid cu Afișați pe ceas activat și panoul în care apare](../images/wearos/quickwizard_watch_phone.png)
     
@@ -315,47 +315,47 @@ If **AAPS** had to limit the dose, for example because the calculated bolus is a
     
     ![Panoul Scenariu](../images/wearos/tiles/tile_scene.png)
     
-    [Scenariile](#scenes-from-watch) de pe telefon. Each of the four places is set to **Automatic**, **None** or one scene in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. A place set to a scene that no longer exists on the phone shows **Unavailable**.
+    [Scenariile](#scenes-from-watch) de pe telefon. Fiecare dintre cele patru locuri este setat la **Automat**, **Niciuna** sau un scenariu, în setările panoului. Un loc **Automat** preia următorul scenariu din lista telefonului pe care nu l-a ocupat niciun alt loc. Un loc setat la un scenariu care nu mai există pe telefon afișează **Indisponibil**.
     
-    ![Scene tile settings, four places set to Automatic](../images/wearos/tiles/tile_settings_scene.png)
+    ![Setările panoului Scenariu, patru locuri setate la Automat](../images/wearos/tiles/tile_settings_scene.png)
     
-    ### Running mode tile
+    ### Panoul Mod de funcționare
     
-    ![Running mode tile](../images/wearos/tiles/tile_running_mode.png)
+    ![Panoul Mod de funcționare](../images/wearos/tiles/tile_running_mode.png)
     
-    The [running modes](#aaps-screens-running-mode) you can switch to from the current one, with the same icons as on the phone: closed loop, low glucose suspend, open loop, disable loop, suspend loop and disconnect pump, or resume and reconnect while one of those runs. **Suspendați bucla** și **Deconectați pompa** cer mai întâi o durată. Telefonul decide ce moduri sunt oferite; ceasul le afișează pe primele patru și omite **Dezactivați bucla** când **Suspendați bucla** este în listă.
+    [Modurile de funcționare](#aaps-screens-running-mode) la care puteți trece din cel curent, cu aceleași pictograme ca pe telefon: buclă închisă, suspendare la glicemie scăzută, buclă deschisă, dezactivare buclă, suspendare buclă și deconectare pompă, sau reluare și reconectare cât timp rulează unul dintre acestea. **Suspendați bucla** și **Deconectați pompa** cer mai întâi o durată. Telefonul decide ce moduri sunt oferite; ceasul le afișează pe primele patru și omite **Dezactivați bucla** când **Suspendați bucla** este în listă.
     
-    ### User Action tile
+    ### Panoul Acțiune utilizator
     
-    ![User Action tile](../images/wearos/tiles/tile_user_action.png)
+    ![Panoul Acțiune utilizator](../images/wearos/tiles/tile_user_action.png)
     
-    One button for each [automation](#automations-automation-triggers) on the phone whose trigger is **User action**. A tap asks you to confirm, then the phone runs the automation's actions. Butoanele poartă numele automatizărilor, deci dați-le nume scurte. Nu este nimic de setat pe ceas.
+    Un buton pentru fiecare [automatizare](#automations-automation-triggers) de pe telefon al cărei declanșator este **Acțiune utilizator**. O apăsare vă cere să confirmați, apoi telefonul execută acțiunile automatizării. Butoanele poartă numele automatizărilor, deci dați-le nume scurte. Nu este nimic de setat pe ceas.
     
-    ### BG Graph tile
+    ### Panoul Grafic glicemie
     
-    ![BG Graph tile](../images/wearos/tiles/tile_bg_graph.png)
+    ![Panoul Grafic glicemie](../images/wearos/tiles/tile_bg_graph.png)
     
-    The glucose value with arrow, delta and age, below it IOB, COB, basal rate and target, and the BG graph with predictions, boluses, carbs and SMBs. Two settings on the watch: **Time range** (1, 3 or 6 hours) and **Tap action**, which opens the full **BG Graph**, the **Main Menu** or the **Loop Status** screen.
+    Valoarea glicemiei cu săgeată, variație și vechime, dedesubt IOB, COB, rata bazală și ținta, apoi graficul glicemiei cu predicții, bolusuri, carbohidrați și SMB-uri. Două setări pe ceas: **Interval de timp** (1, 3 sau 6 ore) și **Acțiune la atingere**, care deschide **Graficul glicemiei** complet, **Meniul principal** sau ecranul **Stare buclă**.
     
-    ![The BG Graph screen](../images/wearos/bg_graph.png)
+    ![Ecranul Grafic glicemie](../images/wearos/bg_graph.png)
     
-    ![BG Graph tile settings: Time range and Tap action](../images/wearos/tiles/tile_settings_bg_graph.png)
+    ![Setările panoului Grafic glicemie: Interval de timp și Acțiune la atingere](../images/wearos/tiles/tile_settings_bg_graph.png)
     
-    ## Always on
+    ## Mereu activ
     
-    This section and the next apply to the classic **AAPS** watchfaces on Wear OS 5 and older. On Wear OS 6 the **Complications watchface** has an always-on display of its own, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+    Această secțiune și următoarea se aplică cadranelor clasice **AAPS** de pe Wear OS 5 și versiuni mai vechi. Pe Wear OS 6, **Cadranul cu complicații** are propriul afișaj mereu activ, consultați [cadranul instalat de AAPS](#wearos-aaps-v4-watchface).
     
     Durata lungă de viață a bateriei pentru ceasurile inteligente Android Wear OS reprezintă o provocare. Unele ceasuri inteligente pot ajunge până la 30 de ore înainte de reîncărcare. Afișajul ar trebui să fie oprit pentru o economisire optimă a energiei atunci când nu este utilizat. Cele mai multe ceasuri inteligente acceptă afișajul "Întotdeauna pornit".
     
     De la versiunea 3 AAPS, putem folosi o "Interfață Simplificată" în modul "Întotdeauna pornit". Această interfață conține numai glicemia, direcția și timpul. Această interfață este optimizată din punctul de vedere al bateriei prin actualizări mai puțin frecvente, afișarea a mai puțină informație și iluminarea a mai puțini pixeli pentru a economisi energie pe ecranele OLED.
     
-    The simplified UI mode is available for the Digital Style and Custom watchfaces. The simplified UI is optional and is configured through the watch face settings (long press the watch face and click “edit” or the gear icon). Selectați configurația „Simplificare interfață” și setați-o la „Modul mereu activ” sau „Mereu activ și încărcare”.
+    Modul de interfață simplificată este disponibil pentru cadranele Digital Style și personalizate. Interfața simplificată este opțională și se configurează din setările cadranului (apăsați lung cadranul și apăsați „editare” sau pictograma roată dințată). Selectați configurația „Simplificare interfață” și setați-o la „Modul mereu activ” sau „Mereu activ și încărcare”.
     
-    ### Night-time mode
+    ### Modul de noapte
     
-    While charging, it would be helpful if the display could stay “always-on” and show your blood glucose during the night. Cu toate acestea, cadranele standard sunt prea luminoase și au prea multe informații, iar detaliile sunt greu de citit cu ochii somnoroși. Prin urmare, am adăugat o opțiune pentru ca interfața de ceas să simplifice interfața doar în timpul încărcării atunci când este stabilită în configurație.
+    În timpul încărcării, ar fi util ca afișajul să rămână „mereu activ” și să arate glicemia dumneavoastră pe parcursul nopții. Cu toate acestea, cadranele standard sunt prea luminoase și au prea multe informații, iar detaliile sunt greu de citit cu ochii somnoroși. Prin urmare, am adăugat o opțiune pentru ca interfața de ceas să simplifice interfața doar în timpul încărcării atunci când este stabilită în configurație.
     
-    The simplified UI mode is available for the Digital Style and Custom watchfaces. The simplified UI is optional and is configured through the watch face settings (long press the watch face and click “edit” or the gear icon). Selectați configurația „Simplificare interfață” și setați-o la „În timpul încărcării” sau „Mereu activ și încărcare”.
+    Modul de interfață simplificată este disponibil pentru cadranele Digital Style și personalizate. Interfața simplificată este opțională și se configurează din setările cadranului (apăsați lung cadranul și apăsați „editare” sau pictograma roată dințată). Selectați configurația „Simplificare interfață” și setați-o la „În timpul încărcării” sau „Mereu activ și încărcare”.
     
     Opțiunile de dezvoltator Android permit ceasului să rămână treaz în timpul încărcării. Pentru a face disponibile opțiunile pentru dezvoltatori, consultați [documentația oficială](https://developer.android.com/training/wearables/get-started/debugging). Setați „Stay awake when charging” (Rămâneți activ la încărcare) la „on” în opțiunile pentru dezvoltatori.
     
@@ -376,82 +376,82 @@ If **AAPS** had to limit the dose, for example because the calculated bolus is a
     * **Opriți sunetul** sau o glisare: alarma se oprește, iar ecranul de alarmă de pe telefon se închide.
     * **Amuțiți 5 min**: alarma se oprește și sună din nou după cinci minute, pe telefon și pe ceas.
     
-    Two kinds of alarm reach the watch:
+    Două tipuri de alarmă ajung pe ceas:
     
-    * The alarm screen of the phone (pump errors, automation alarms, BG alarms): **Silence** and **Mute 5 min**.
-    * Urgent notifications with a sound, like *Pump unreachable* or a Nightscout alarm: **Silence** only. The phone has only **Dismiss** for those, and they come back by themselves while their cause lasts.
+    * Ecranul de alarmă al telefonului (erori ale pompei, alarme de automatizare, alarme de glicemie): **Opriți sunetul** și **Amuțiți 5 min**.
+    * Notificări urgente cu sunet, precum *Pompă indisponibilă* sau o alarmă Nightscout: numai **Opriți sunetul**. Telefonul are pentru acestea numai **Renunțați**, iar ele revin de la sine cât timp durează cauza lor.
     
     Mementoul *Este timpul să mâncați* nu este trimis în acest mod: ceasul îl sună singur.
     
-    ## Snooze Alert shortcut
+    ## Scurtătura Amânare alertă
     
-    The watch [shows the alarm](#WearOsSmartwatch-phone-alarms) itself; the shortcut is a second way to silence it, with one press. Este posibil să creați o scurtătură pentru a amâna alertele/alarma AAPS. Amuțirea sunetului prin ceas este convenabilă și mai rapidă fără a ajunge la telefon. Notă: trebuie totuși să verificați mesajul de alarmă de pe telefon și să acționați corespunzător, dar puteți face acest lucru mai târziu. When your watch has two buttons, you can assign a key to the `AAPS Snooze Alert` program.
+    Ceasul [afișează alarma](#WearOsSmartwatch-phone-alarms) însuși; scurtătura este o a doua modalitate de a o opri, dintr-o singură apăsare. Este posibil să creați o scurtătură pentru a amâna alertele/alarma AAPS. Amuțirea sunetului prin ceas este convenabilă și mai rapidă fără a ajunge la telefon. Notă: trebuie totuși să verificați mesajul de alarmă de pe telefon și să acționați corespunzător, dar puteți face acest lucru mai târziu. Când ceasul are două butoane, puteți atribui o tastă programului `AAPS Snooze Alert`.
     
-    To link the button on the Samsung Watch 4 go to `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
+    Pentru a lega butonul pe Samsung Watch 4, mergeți la `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
     
-    On a watchface with complications, an **App shortcut** complication set to **AAPS Snooze Alert** does the same with a tap. The [alternative setup of the Complications watchface](#wearos-complications-watchface-setup) uses its top-right slot for it.
+    Pe un cadran cu complicații, o complicație **App shortcut** setată la **AAPS Snooze Alert** face același lucru cu o apăsare. [Configurarea alternativă a Cadranului cu complicații](#wearos-complications-watchface-setup) folosește pentru aceasta spațiul din dreapta sus.
     
-    ### Snooze xDrip
+    ### Amânare xDrip
     
-    When you use xDrip and have xDrip installed on the watch, the 'AAPS Snooze Alert' shortcut will also Snooze any xDrip alarm. 
+    Când folosiți xDrip și aveți xDrip instalat pe ceas, scurtătura „AAPS Snooze Alert” amână și orice alarmă xDrip. 
     
     
-    ## Performance and battery life tips
+    ## Sfaturi pentru performanță și durata bateriei
     
-    Wear OS watches are very power-constrained devices. Dimensiunea ceasului limitează capacitatea bateriei incluse. Chiar și cu progresele recente atât pe partea de hardware, cât și pe cea de software, ceasurile Wear OS necesită în continuare încărcare zilnică.
+    Ceasurile Wear OS sunt dispozitive cu resurse de energie foarte limitate. Dimensiunea ceasului limitează capacitatea bateriei incluse. Chiar și cu progresele recente atât pe partea de hardware, cât și pe cea de software, ceasurile Wear OS necesită în continuare încărcare zilnică.
     
-    If an experienced battery span is shorter than a day (from dawn to dusk), here are some tips to troubleshoot the issues.
+    Dacă autonomia bateriei este mai scurtă de o zi (de la zori la apus), iată câteva sfaturi pentru a depana problemele.
     
-    Main battery-demanding areas are:
+    Principalele zone care consumă bateria sunt:
     
-    * Active display with a backlight on (for LED) or in full intensity mode (for OLED)
-    * Rendering on screen
-    * Radio communication over Bluetooth
+    * Afișajul activ cu lumină de fundal pornită (pentru LED) sau la intensitate maximă (pentru OLED)
+    * Randarea pe ecran
+    * Comunicarea radio prin Bluetooth
     
-    Since we cannot compromise on communication (we need up-to-date data) and want to have the most recent data rendered, most of the optimizations can be done in _display time_ area:
+    Deoarece nu putem face compromisuri la comunicare (avem nevoie de date actualizate) și dorim să fie afișate cele mai recente date, majoritatea optimizărilor se pot face în zona _timpului de afișare_:
     
-    * Stock watchfaces are usually better optimized than custom one, downloaded from the store.
+    * Cadranele standard sunt de obicei mai bine optimizate decât cele personalizate, descărcate din magazin.
     * Este mai bine să folosiți cadrane care limitează cantitatea de date afișate în modul inactiv/estompat.
     * Fiți atenți când combinați alte complicații, cum ar fi widgeturile meteo ale terților sau altele care folosesc date din surse externe.
     * Începeți cu cadrane mai simple. Adăugați pe rând câte o complicație și observați cum afectează durata de viața a bateriei.
-    * Folosiți o temă întunecată pe cadran. On OLED displays fewer lit pixels mean less power and less burn-in.
+    * Folosiți o temă întunecată pe cadran. Pe afișajele OLED, mai puține pixeli aprinși înseamnă mai puțină energie și mai puțină ardere a ecranului.
     * Verificați ce funcționează mai bine pe ceasul dumneavoastră: cadranele standard AAPS sau alte cadrane cu complicații AAPS.
     * Observați timp de câteva zile, cu diferite profiluri de activitate. Cele mai multe ceasuri activează afișarea la ridicarea încheieturii, mișcare și alți declanșatori legați de utilizare.
     * Verificați setările globale ale sistemului care afectează performanța: notificările, luminozitatea/timpul de expirare al ecranului activ, când este activat GPS-ul.
-    * Check [list of tested phones and watches](#Phones-list-of-tested-phones) and [ask community](../GettingHelp/WhereCanIGetHelp.md) for other users experiences and reported battery lifetime.
+    * Consultați [lista telefoanelor și ceasurilor testate](#Phones-list-of-tested-phones) și [întrebați comunitatea](../GettingHelp/WhereCanIGetHelp.md) despre experiența altor utilizatori și durata raportată a bateriei.
     * **Nu putem garanta că datele afișate pe cadran sau pe complicații sunt actuale**. În cele din urmă, depinde de Wear OS să decidă când actualizează fața de ceas sau complicațiile. Chiar și atunci când aplicația AAPS solicită actualizarea, Sistemul poate decide să amâne sau să ignore actualizările pentru a economisi bateria. Când aveți dubii și bateria ceasului este scăzută - verificați întotdeauna cu aplicația principală AAPS de pe telefon.
     
     (Watchfaces-troubleshooting-the-wear-app)=
     
-    ## Troubleshooting the wear app
+    ## Depanarea aplicației Wear
     
-    If the watch shows no data or old data, first check the connection between the watch and the phone, see [Troubleshooting the AAPS watch - AAPS phone communication](#wear-os-watch-phone-communication). Pentru un ceas cu Wear OS 5, consultați și [recomandările generale de depanare pentru Wear OS 5](#wear-os-5-troubleshooting). A complication that does not update has the same causes as a tile or watchface that does not update, so check those first.
+    Dacă ceasul nu afișează date sau afișează date vechi, verificați mai întâi conexiunea dintre ceas și telefon, consultați [Depanarea comunicării dintre ceasul AAPS și telefonul AAPS](#wear-os-watch-phone-communication). Pentru un ceas cu Wear OS 5, consultați și [recomandările generale de depanare pentru Wear OS 5](#wear-os-5-troubleshooting). O complicație care nu se actualizează are aceleași cauze ca un panou sau un cadran care nu se actualizează, așa că verificați mai întâi acestea.
     
-    ## Additional AAPS custom watchfaces are also available
+    ## Sunt disponibile și alte cadrane personalizate AAPS
     
-    [Here](../ExchangeSiteCustomWatchfaces/index.md) you can download Zip-Files with custom watchfaces made by other users.
+    [Aici](../ExchangeSiteCustomWatchfaces/index.md) puteți descărca fișiere Zip cu cadrane personalizate create de alți utilizatori.
     
-    ## Build your own watchface
+    ## Creați-vă propriul cadran
     
-    If you want to build your own watchface, follow the [guide here](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
+    Dacă doriți să creați propriul cadran, urmați [ghidul de aici](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
     
     După ce ați creat un cadran personalizat, îl puteți împărtăși cu alții ca un cadran personalizat **AAPS**: fișierul zip poate fi încărcat în dosarul "ExchangeSiteCustomWatchfaces" printr-o propunere de modificare (Pull Request) pe GitHub. În timpul îmbinării propunerii de modificare (pull request), echipa de documentare va extrage fișierul CustomWatchface.png și îl va prefixa cu numele fișierului Zip.
     
     (WearOsSmartwatch-complications-watchface-download)=
     
-    ## Make your own version of the Complications watchface
+    ## Creați propria versiune a Cadranului cu complicații
     
-    The **Complications watchface** that **AAPS** installs on Wear OS 6 (see [the watchface AAPS installs](#wearos-aaps-v4-watchface)) is made with Samsung's **Watch Face Studio**. Its project file is free to download, so you can change it to your taste, or use it on a watch with Wear OS 5 or older where **AAPS** does not install it:
+    **Cadranul cu complicații** pe care **AAPS** îl instalează pe Wear OS 6 (consultați [cadranul instalat de AAPS](#wearos-aaps-v4-watchface)) este creat cu **Watch Face Studio** de la Samsung. Fișierul său de proiect poate fi descărcat gratuit, astfel încât să îl puteți modifica după gustul dumneavoastră sau să îl folosiți pe un ceas cu Wear OS 5 sau mai vechi, unde **AAPS** nu îl instalează:
     
-    [Complications watchface (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
+    [Cadranul cu complicații (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
     
-    The zip holds four files:
+    Arhiva zip conține patru fișiere:
     
-    * `AAPS V4_0_2.wfs`: the project. Open it in [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), change what you like, and install it on the watch from there.
+    * `AAPS V4_0_2.wfs`: proiectul. Deschideți-l în [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), modificați ce doriți și instalați-l de acolo pe ceas.
     * `com.watchfacestudio.aapsv4.apk`: cadranul așa cum este, gata de instalat cu [adb](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk`, cu ceasul conectat prin depanare ADB.
-    * `README.txt`: the two recommended complication setups, the same as on the [Wear OS page](#wearos-complications-watchface-setup).
+    * `README.txt`: cele două configurări recomandate pentru complicații, la fel ca pe [pagina Wear OS](#wearos-complications-watchface-setup).
     * `AAPS V4.png`: o previzualizare.
     
-    ```{admonition} This is not a custom watchface
+    ```{admonition} Acesta nu este un cadran personalizat
     :class: note
-    The zip is not a custom watchface for **Load Watchface** in the **Wear** plugin, and the phone cannot install it. It must be unzipped and installed on the watch with Watch Face Studio or adb, as above.
+    Arhiva zip nu este un cadran personalizat pentru **Încărcați cadranul** din modulul **Ceas**, iar telefonul nu o poate instala. Trebuie dezarhivată și instalată pe ceas cu Watch Face Studio sau adb, ca mai sus.
