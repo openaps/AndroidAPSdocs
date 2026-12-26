@@ -180,7 +180,7 @@ Denne indstilling er tilgængelig, når enten »Brug dynamisk følsomhed« eller
 
 ### Aktiver SMB
 
-Aktiver denne for at bruge SMB-funktionen. Hvis den er deaktiveret, gives der ingen **SMB'er**.
+Aktiver denne for at bruge SMB-funktionen. Hvis den er deaktiveret, gives der ingen **SMB'er**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Når den er aktiveret, bliver nye indstillinger tilgængelige.
 
