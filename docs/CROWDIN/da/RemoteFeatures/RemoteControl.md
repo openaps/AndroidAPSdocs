@@ -7,8 +7,8 @@
 
 Der er fire meget effektive værktøjer til at styre **AAPS** på afstand:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [SMS-kommandoer](#RemoteControl_SMS-Commands) (følgertelefonen kan være enten Android eller iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (følgerenheden er en Android-telefon eller -tablet eller en Windows-, Mac- eller Linux-computer; på en iPhone [bygger du selv appen](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS eller anden computer/enhed), kun til at følge: se bemærkningen om [klientstyring](#client-master-control) i det afsnit.  
+4) [Smarture](#RemoteControl_smartwatches) (Android)
 
 De tre første passer mest til omsorgspersoner/forældre, men smarture er meget nyttige for omsorgspersoner/forældre **og** for voksne med diabetes selv.
 
@@ -74,11 +74,11 @@ Brugeren skal sikre, at __både__ AAPS- og AAPSClient-telefonen er synkroniseret
 
 - Indtast dit **Nightscout-adgangstoken** i de samme indstillinger. Følg vejledningen [her](https://nightscout.github.io/nightscout/security/#create-a-token). Brug et **admin-token** på **AAPS**-telefonen: med det laver **AAPS** et eget token til hver følgertelefon.
 
-- Websockets er **påkrævet** for fjernstyring fra **AAPSClient**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
+- Websockets er **påkrævet** for fjernstyring fra **AAPSClient**. Der er ingen indstilling for dem: **AAPSClient** bruger altid en, og **AAPS**-telefonen bruger en, mens **Tillad styring fra klienter** er slået til. De gør også synkroniseringen hurtigere, men bruger lidt mere batteri.
 
   Din Nightscout-host skal understøtte websockets. Hvis websocket-forbindelsen bliver ved med at falde ud, virker fjernstyring ikke. Se [Fejlfinding af NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
+![Indstillinger > NSClientV3 med Nightscout-URL og Nightscout-adgangstoken](../images/preferences/settings_nsclient.png)
 
 
 Brugeren skal sikre, at både __AAPSClient__ og __AAPS__ viser »Tilsluttet« på **NSClientV3**-skærmen på hver telefon. Nu følger **AAPSClient** **AAPS** (BS, behandlinger, profil), men den kan endnu ikke styre den: par de to telefoner som beskrevet nedenfor.
@@ -88,7 +88,7 @@ Brugeren skal sikre, at både __AAPSClient__ og __AAPS__ viser »Tilsluttet« p�
 
 Fra **AAPS** version 4 styrer **AAPSClient** **AAPS** via en sikker, **parret** forbindelse. Synkronisering alene er ikke nok: indtil telefonerne er parret, viser **AAPSClient** kun **Administrer** med en **Profil**, der kun kan ses, og **Par med hovedenhed**.
 
-1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
+1. På **AAPS**-telefonen skal du åbne **Administrer → Godkendte klienter** og slå **Tillad styring fra klienter** til (den er slået fra som standard, også i Simpel tilstand).
 2. Tryk på **+**, indtast et navn til følgertelefonen, vælg hvordan den sættes op, og vælg dens **rolle**:
    - **QR-kode: Nightscout og parring** — **AAPS** viser en QR-kode, som sætter Nightscout op på følgertelefonen og parrer den med én scanning. Det kræver et admin-token i NSClientV3-indstillingerne på **AAPS**-telefonen.
    - **PIN** — til en følgertelefon uden kamera, der allerede er forbundet til Nightscout: skriv engangs-**PIN**-koden ned (den gælder i cirka to minutter).
@@ -119,7 +119,7 @@ Der er ingen pumpe og ingen læringsmål på **AAPSClient**. Se [AAPSClient-appe
 
 **AAPSClient** lader omsorgspersonen lave de fleste af de justeringer, der er tilladt direkte i **AAPS**, **også insulinboluser**, på afstand via mobilnettet eller internettet. Hver kommando bliver signeret og sendt via Nightscout til **AAPS**-telefonen. Telefonen tjekker den mod sine egne data, begrænser den, viser dig sin egen bekræftelse og udfører den først derefter. **AAPSClient** _kan_ være meget hurtigere end [SMS-kommandoer](../RemoteFeatures/SMSCommands.md), især for kommandoer, der kræver godkendelse.
 
-Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+Behandlinger, der er indtastet i Nightscout på anden vis (f.eks. på Nightscout-webstedet), anvendes ikke: **AAPS** tager kun imod ændringer fra parrede klienter (se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode)).
 
 ### AAPSClient med smartur-muligheder
 
@@ -163,7 +163,7 @@ Når du har trykket på »save«, vender appen tilbage til din Nightscout-hoveds
 3. Seneste glukosekurve med behandlinger (kulhydrater, boluser) vist
 4. Glukosekurve over længere tid
 5. »Hamburger«-menu til at vælge visningsmuligheder, lave rapporter, redigere profiler og Nightscout-administrationsværktøjer
-6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
+6. Menuen »**+**« til indtastning af behandlinger (**AAPS** anvender dem ikke, se [nedenfor](#RemoteControl_nightscout-treatments)).
 7. Vælg en anden tidsperiode, der skal vises
 8. Basalinsulinprofil
 9. Grøn linje = tidligere glukose Blå linjer = forudsagt glukose
@@ -175,7 +175,7 @@ Et nærmere kig på menuen øverst til venstre i Nightscout-appen:
 1. Careportal - redigering bagud i tid
 2. Slå alarmer til/fra
 3. Hamburger - til indstillinger
-4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
+4. Careportal - Log treatment (registrer behandling; **AAPS** anvender dem ikke, se [nedenfor](#RemoteControl_nightscout-treatments))
 
 ![Nightscouts øverste bjælke](../images/remote_control_and_following/remote-control-29.png)
 
@@ -200,9 +200,9 @@ Der er rigtig meget information om status for **AAPS**-systemet i de grå faner 
 Tryk på »refresh« nederst på siden for at lukke pop op-vinduet.
 
 (RemoteControl_nightscout-treatments)=
-### Treatments entered in the Nightscout app are not sent to AAPS
+### Behandlinger, der er indtastet i Nightscout-appen, sendes ikke til AAPS
 
-I **AAPS** 4 er den understøttede måde at fjernstyre **AAPS** på en **parret AAPSClient**, se [Styring mellem hovedenhed ↔ klient](#client-master-control): hver klient har en [rolle](#client-master-control-roles), der begrænser, hvad den må, og hver kommando bliver signeret af klienten og derefter tjekket og bekræftet af **AAPS**-telefonen. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
+I **AAPS** 4 er den understøttede måde at fjernstyre **AAPS** på en **parret AAPSClient**, se [Styring mellem hovedenhed ↔ klient](#client-master-control): hver klient har en [rolle](#client-master-control-roles), der begrænser, hvad den må, og hver kommando bliver signeret af klienten og derefter tjekket og bekræftet af **AAPS**-telefonen. Behandlinger, midlertidige mål og profilskift, der er indtastet på Nightscout-webstedet eller i Nightscout-appen, anvendes **ikke** af **AAPS** (se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode)). Nightscout-appen er kun et værktøj til at følge med.
 
 Læs mere om **Nightscout**-muligheder [her](https://nightscout.github.io/)
 
@@ -218,7 +218,7 @@ Du kan (teknisk set) bruge redigeringsblyanten til at flytte eller slette bolus-
 
 Mere om dette [her](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
+**AAPS** henter ikke disse ændringer fra Nightscout. Lav den slags ændringer direkte i **AAPS**-appen eller på en parret **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 
