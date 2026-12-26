@@ -180,7 +180,7 @@ Autosens בוחן סטיות בסוכר בדם (חיוביות, שליליות �
 
 ### הפעלת SMB
 
-הפעילו אפשרות זו כדי להשתמש בתכונת SMB. אם היא מושבתת, לא יינתנו **בולוסי SMB**.
+הפעילו אפשרות זו כדי להשתמש בתכונת SMB. אם היא מושבתת, לא יינתנו **בולוסי SMB**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 כאשר היא מופעלת, הגדרות חדשות נעשות זמינות.
 
