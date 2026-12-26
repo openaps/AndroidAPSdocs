@@ -2,16 +2,16 @@
 
 # Probleme legate de Bluetooth
 
-Some users have been running into issues with Omnipod DASH activation failures, Medtrum Nano connectivity problems, and other pod errors related to Bluetooth. Many of these issues can be traced to one of the following issues.
+Unii utilizatori au întâmpinat eșecuri de activare a Omnipod DASH, probleme de conectivitate la Medtrum Nano și alte erori ale pompei legate de Bluetooth. Multe dintre aceste probleme pot fi atribuite uneia dintre următoarele cauze.
 
-Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medtrum Nano has known issues with nearby device permission as well as the Omnipod DASH.
+Unele dintre aceste probleme se aplică probabil și altor pompe de insulină cu Bluetooth; Medtrum Nano are probleme cunoscute cu permisiunea „Dispozitive din apropiere”, la fel ca Omnipod DASH.
 
 ---
 
 (bluetoothtroubleshooting-cannot-start-omnipod-with-android-16)=
 
-## Cannot start Omnipod with Android 16
-- Android 16 needs at a minimum **AAPS** version 3.3.2.1 for the Omnipod DASH to work correctly, as this version has fixes added to specifically address known problems introduced in Android 16 for Omnipod.
+## Omnipod nu poate fi pornit cu Android 16
+- Android 16 are nevoie de cel puțin versiunea 3.3.2.1 a **AAPS** pentru ca Omnipod DASH să funcționeze corect, deoarece această versiune include corecturi adăugate special pentru problemele cunoscute apărute în Android 16 pentru Omnipod.
 
 ---
 
@@ -19,105 +19,105 @@ Some of these issues likely apply to other Bluetooth Insulin pumps too, the Medt
 
 ## Optimizarea bateriei pentru Bluetooth
 
-Newer versions of Android have enabled Battery optimisation for the system Bluetooth app. This is known to cause some issues for Bluetooth pumps and CGMs.
+Versiunile mai noi de Android au activat optimizarea bateriei pentru aplicația Bluetooth a sistemului. Se știe că aceasta cauzează probleme pentru pompele și CGM-urile cu Bluetooth.
 
-If you followed the [Setup Wizard](../SettingUpAaps/SetupWizard.md) and followed the configuration settings in the [Bluetooth Battery Optimisation](#setup-wizard-bluetooth-battery-optimisation) section then this setting should be correct, however if you followed an older version of this guide it's possible you have not changed this setting.
+Dacă ați urmat [Asistentul de configurare](../SettingUpAaps/SetupWizard.md) și setările de configurare din secțiunea [Optimizarea bateriei pentru Bluetooth](#setup-wizard-bluetooth-battery-optimisation), această setare ar trebui să fie corectă; totuși, dacă ați urmat o versiune mai veche a acestui ghid, este posibil să nu fi modificat această setare.
 
-Verify this is correctly configured if you have pump and CGM disconnections.
+Verificați dacă este configurată corect, dacă aveți deconectări ale pompei și ale CGM-ului.
 
 ---
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission)=
 
-## Apps that use the "Nearby devices" Android permission can cause connection drops and Pod activation problems
+## Aplicațiile care folosesc permisiunea Android „Dispozitive din apropiere” pot cauza întreruperi ale conexiunii și probleme la activarea pompei
 
-Android allows you to control what each app is able to do or access on your phone via a permission model. Pentru fiecare aplicație instalată puteți alege să permiteți sau să refuzați anumite permisiuni, de exemplu accesul la fișierele de pe dispozitiv, accesul la Bluetooth, căutarea dispozitivelor din apropiere etc.
+Android vă permite să controlați ce poate face sau la ce poate avea acces fiecare aplicație de pe telefon, printr-un model de permisiuni. Pentru fiecare aplicație instalată puteți alege să permiteți sau să refuzați anumite permisiuni, de exemplu accesul la fișierele de pe dispozitiv, accesul la Bluetooth, căutarea dispozitivelor din apropiere etc.
 
-**AAPS** requires a number of specific permissions to function, one which is required to ensure that Pods work is the "Nearby devices" permission. There are many other applications which also require this permission, the community is finding that a number of applications when they are granted this permission can cause issues with activating new Pods on some devices.
+**AAPS** are nevoie de mai multe permisiuni specifice pentru a funcționa; una dintre ele, necesară pentru ca pompele să funcționeze, este permisiunea „Dispozitive din apropiere”. Există multe alte aplicații care necesită și ele această permisiune; comunitatea constată că, atunci când li se acordă această permisiune, unele aplicații pot cauza probleme la activarea pompelor noi pe anumite dispozitive.
 
 (bluetoothtroubleshooting-apps-using-nearby-device-permission-known-apps)=
 
-### Apps that use "Nearby device" permissions and are known to have caused problems:
+### Aplicații care folosesc permisiunea „Dispozitive din apropiere” și despre care se știe că au cauzat probleme:
 
-Apps in this list have been discussed in one or more places in the community as causing problems for Omnipod DASH devices and in some cases Medtrum Nano too.
+Aplicațiile din această listă au fost menționate în unul sau mai multe locuri din comunitate ca fiind cauza unor probleme pentru dispozitivele Omnipod DASH și, în unele cazuri, și pentru Medtrum Nano.
 
 ```{admonition} Updating the list
 :class: note
-Ping @XiTatiON on #omnipod-dash Discord channel to discuss apps to be added to this list.
+Contactați @XiTatiON pe canalul Discord #omnipod-dash pentru a discuta despre aplicațiile care ar trebui adăugate în această listă.
 ```
 
-- **myBMW** MyBMW interrupted Medtrum Nano and Omnipod DASH. The MyBMW app prompts regarding permission for "find nearby devices" only once, if you don't grant it, it still works absolutely OK
+- **myBMW** MyBMW a întrerupt funcționarea Medtrum Nano și Omnipod DASH. Aplicația MyBMW cere o singură dată permisiunea pentru „găsirea dispozitivelor din apropiere”; dacă nu o acordați, aplicația funcționează în continuare absolut normal
 
 - **Amazon Alexa**  Eliminarea permisiunii „Dispozitive din apropiere” pentru aplicația Alexa a rezolvat problema pentru unele persoane, dar după aceea nu mai puteți asocia dispozitive IoT Matter
 
-- **MINI app**  Appears the app is based on myBMW app and might mirror its behavior as a result
+- **Aplicația MINI**  Pare să fie bazată pe aplicația myBMW și, ca urmare, poate avea același comportament
 
-- **BM2** Aplicație de monitorizare a bateriei solare, folosită în unele rulote și sisteme solare de camping: când aplicația rula, a împiedicat activarea unei pompe noi. O soluție temporară este oprirea forțată a aplicației în timp ce activați o pompă nouă. Running the app after that didn't appear to interfere with Dash functionality (On a Pixel 8 Pro running A16).
+- **BM2** Aplicație de monitorizare a bateriei solare, folosită în unele rulote și sisteme solare de camping: când aplicația rula, a împiedicat activarea unei pompe noi. O soluție temporară este oprirea forțată a aplicației în timp ce activați o pompă nouă. Rularea aplicației după aceea nu a părut să afecteze funcționarea Dash (pe un Pixel 8 Pro cu Android 16).
 
 (bluetoothtroubleshooting-revoke-nearby-device-permission)=
 
 ### Cum retrageți permisiunea „Dispozitive din apropiere” pentru alte aplicații:
-If you are facing issues activating a new Pod and you are running on the correct supported version of **AAPS** for your version of Android, it may be necessary to revoke the permission for other apps while activating a new Pod.
+Dacă întâmpinați probleme la activarea unei pompe noi și folosiți versiunea corectă și acceptată de **AAPS** pentru versiunea dumneavoastră de Android, poate fi necesar să retrageți permisiunea pentru alte aplicații în timpul activării unei pompe noi.
 
-Follow this procedure to revoke the "Nearby device" permission for all apps except **AAPS**:
+Urmați această procedură pentru a retrage permisiunea „Dispozitive din apropiere” pentru toate aplicațiile, cu excepția **AAPS**:
 
 ```{admonition} Menus and settings
 :class: note
-The screenshots and instructions in this guide are from a Vanilla Android 16 install on Google Pixel 8 Pro. Pe alte dispozitive și la alți producători, meniurile și setările probabil nu vor fi exact la fel. Adaptați pașii la dispozitivul dumneavoastră. Dacă nu reușiți, citiți secțiunea [Unde primiți ajutor pentru Dash](#omnipod-dash-where-to-get-help-for-dash) pentru a afla cum cereți ajutor comunității.
+Capturile de ecran și instrucțiunile din acest ghid provin de la o instalare Android 16 standard (Vanilla) pe un Google Pixel 8 Pro. Pe alte dispozitive și la alți producători, meniurile și setările probabil nu vor fi exact la fel. Adaptați pașii la dispozitivul dumneavoastră. Dacă nu reușiți, citiți secțiunea [Unde primiți ajutor pentru Dash](#omnipod-dash-where-to-get-help-for-dash) pentru a afla cum cereți ajutor comunității.
 ```
 
-1. Open Android settings on your phone, scroll down and press on **Security and privacy (1)**.
+1. Deschideți setările Android ale telefonului, derulați în jos și apăsați **Security and privacy (1)**.
 
     ![android_settings_sec_priv](../images/android_16/android_settings_sec_priv.png)
 
-2. Scroll down and press on **Privacy controls (1)**.
+2. Derulați în jos și apăsați **Privacy controls (1)**.
 
    ![android_sec_priv](../images/android_16/android_sec_priv.png)
 
-3. Press on **Permission manager (1)**.
+3. Apăsați **Permission manager (1)**.
 
    ![android_priv_control](../images/android_16/android_priv_control.png)
 
-3. Scroll down and press on **Nearby devices (1)**.
+3. Derulați în jos și apăsați **Nearby devices (1)**.
 
    ![android_perm_man_nearby_dev](../images/android_16/android_perm_man_nearby_dev.png)
 
-4. Browse the list of apps and press on the app you wish to revoke **Nearby devices** permissions for.
+4. Parcurgeți lista de aplicații și apăsați aplicația pentru care doriți să retrageți permisiunea **Nearby devices**.
 
-   In this guide **Android Auto (1)** is the app we will revoke the permission on.
+   În acest ghid, aplicația pentru care vom retrage permisiunea este **Android Auto (1)**.
 
-   To avoid bricking more pods we advise everyone initially to revoke the permission on all apps except **AAPS**.
+   Pentru a evita deteriorarea definitivă a altor pompe, recomandăm tuturor ca, inițial, să retragă permisiunea pentru toate aplicațiile, cu excepția **AAPS**.
 
 ```{admonition} Which app to select?
 :class: tip
-If you are unsure which app is causing you an issue, disable them all (remember to check the list of known problem apps too and start with those) and if you can spare a few bricked pods on the way, enable the permission on one new app before every new Pod activation, until you can narrow down which app specifically causes your Pod issues. If you do identify new problematic apps please let us know on the #omnipod-dash Discord channel.
+Dacă nu știți sigur care aplicație vă cauzează problema, dezactivați-le pe toate (nu uitați să verificați și lista aplicațiilor problematice cunoscute și să începeți cu acelea) și, dacă vă permiteți să pierdeți câteva pompe pe parcurs, activați permisiunea pentru o singură aplicație nouă înainte de fiecare activare a unei pompe noi, până când puteți restrânge care aplicație anume cauzează problemele pompei dumneavoastră. Dacă identificați aplicații noi care cauzează probleme, vă rugăm să ne spuneți pe canalul Discord #omnipod-dash.
 ```
 
    ![android_nearby_dev](../images/android_16/android_nearby_dev.png)
 
-5. To revoke the permission Press on **Don't allow (1)**, then Press on **Don't allow anyway (2)**. If done correctly you should see **Don't allow (3)** as the selected Toggle option. You can now go back to the **Nearby device** menu by pressing the **Back arrow (4)** and change this setting on other apps if required.
+5. Pentru a retrage permisiunea, apăsați **Don't allow (1)**, apoi apăsați **Don't allow anyway (2)**. Dacă ați făcut corect, ar trebui să vedeți **Don't allow (3)** ca opțiune selectată în comutator. Acum vă puteți întoarce la meniul **Nearby device** apăsând **săgeata Înapoi (4)** și puteți modifica această setare pentru alte aplicații, dacă este nevoie.
 
    ![android_auto_nearby_dev](../images/android_16/android_auto_nearby_dev.png) ![android_auto_nearby_dev](../images/android_16/android_auto_nearby_dont_allow_anyway.png)  ![android_auto_nearby_dev](../images/android_16/android_auto_nearby_dont_allow.png)
 
 (bluetoothtroubleshooting-re-enable-nearby-device-permission)=
 
-### How to re-enable "Nearby device" permissions for system apps and other apps:
+### Cum activați din nou permisiunea „Dispozitive din apropiere” pentru aplicațiile de sistem și alte aplicații:
 
 1. Dacă este nevoie, citiți secțiunea **„Cum retrageți permisiunea «Dispozitive din apropiere» pentru alte aplicații”** pentru a afla cum ajungeți la setările de confidențialitate ale aplicațiilor. Apoi, în configurarea **Dispozitive din apropiere**, continuați cu pasul 2.
 
-2. Browse the list of apps and press on the app you wish to allow **Nearby devices** permissions for.
+2. Parcurgeți lista de aplicații și apăsați aplicația pentru care doriți să acordați permisiunea **Nearby devices**.
 
-   In this guide **Android Auto (1)** is the app we will allow the permission on.
+   În acest ghid, aplicația pentru care vom acorda permisiunea este **Android Auto (1)**.
 
-   You will notice that **Android Auto (1)** is missing in the app list after the permission is revoked. This is because the **Android Auto** app is a **System app** and by default system apps are hidden.
+   Veți observa că **Android Auto (1)** lipsește din lista de aplicații după retragerea permisiunii. Aceasta se întâmplă deoarece aplicația **Android Auto** este o **aplicație de sistem**, iar aplicațiile de sistem sunt ascunse în mod implicit.
 
    ![android_auto_nearby_dev_missing](../images/android_16/android_auto_nearby_dev_missing.png)
 
-3. To show hidden system apps press the **three-dot menu (⋮) (1)** in the top right corner, then press **"Show system" (2)**. You should now be able to see the hidden system app in the list **Android Auto (3)**.
+3. Pentru a afișa aplicațiile de sistem ascunse, apăsați **meniul cu trei puncte (⋮) (1)** din colțul din dreapta sus, apoi apăsați **„Show system” (2)**. Acum ar trebui să puteți vedea în listă aplicația de sistem ascunsă **Android Auto (3)**.
 
 ```{admonition} Find your app
 :class: tip
-If an app is revoked you will need to scroll down until you see the list of revoked apps lower down in the list.
+Dacă permisiunea unei aplicații a fost retrasă, va trebui să derulați în jos până vedeți mai jos în listă aplicațiile cu permisiunea retrasă.
 ```
 
    ![android_auto_nearby_dev_missing_hamburger](../images/android_16/android_auto_nearby_dev_missing_hamburger.png) ![android_auto_nearby_show_system](../images/android_16/android_auto_nearby_show_system.png) ![android_nearby_dev_system](../images/android_16/android_nearby_dev_system.png)
@@ -130,14 +130,14 @@ If an app is revoked you will need to scroll down until you see the list of revo
 
 ## Android 15: probleme frecvente de conexiune Bluetooth
 
-After upgrading Android or moving to a recent phone, **AAPS** frequently loses Bluetooth connection to the pump. The problem disappears temporarily when restarting the phone. If you use an **Omnipod DASH** and your phone runs Android 15, turning on the **Bluetooth bonding** setting may help improve the stability of the Bluetooth connection. Pentru a o activa:
+După actualizarea Android sau trecerea la un telefon recent, **AAPS** pierde frecvent conexiunea Bluetooth cu pompa. Problema dispare temporar la repornirea telefonului. Dacă folosiți un **Omnipod DASH** și telefonul dumneavoastră are Android 15, activarea setării **Asociere Bluetooth** poate ajuta la îmbunătățirea stabilității conexiunii Bluetooth. Pentru a o activa:
 
 ```{admonition} Android 16
 :class: warning
-Only turn on **Bluetooth bonding** on Android 15, and only if you experience connectivity issues. DO NOT turn on bonding on Android 16.
+Activați **Asociere Bluetooth** doar pe Android 15 și doar dacă aveți probleme de conectivitate. NU activați asocierea pe Android 16.
 ```
 
-1. Open the [Dash settings](#omnipod-dash-settings): open the DASH pump screen with **Manage** > **Pump** and press the **Settings** (gear) icon in the top-right corner.
+1. Deschideți [setările Dash](#omnipod-dash-settings): deschideți ecranul pompei DASH cu **Gestionați** > **Pompă** și apăsați pictograma **Setări** (roată dințată) din colțul din dreapta sus.
 
    ![Ecranul pompei DASH](../images/v4/Pumps/dash_pump_screen.png)
 
@@ -145,6 +145,6 @@ Only turn on **Bluetooth bonding** on Android 15, and only if you experience con
 
    ![Asociere Bluetooth în secțiunea Setări avansate](../images/v4/Pumps/dash_settings_advanced.png)
 
-3. If the phone shows a pairing request, accept it.
+3. Dacă telefonul afișează o solicitare de asociere, acceptați-o.
 
 4. Reporniți telefonul.
