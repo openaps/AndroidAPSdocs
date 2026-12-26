@@ -6,7 +6,7 @@
 
 Nightscout è il server di report e monitoraggio di **AAPS**: **AAPS** ci carica i tuoi dati e tu o chi si prende cura di te li guardate sul sito di Nightscout o nelle app per chi segue. Contiene i tuoi dati medici, i profili e le terapie, quindi conviene pensare a come proteggere il tuo sito Nightscout.
 
-In **AAPS** 4 il controllo remoto non passa dal sito di Nightscout. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). I comandi remoti arrivano invece da un **AAPSClient** accoppiato: vedi [Controllo Master ↔ Client](#client-master-control).
+In **AAPS** 4 il controllo remoto non passa dal sito di Nightscout. I trattamenti o i target scritti direttamente in Nightscout **non vengono applicati** da **AAPS** (vedi [Cosa prende il master da Nightscout](#client-master-control-hardened-mode)). I comandi remoti arrivano invece da un **AAPSClient** accoppiato: vedi [Controllo Master ↔ Client](#client-master-control).
 
 Usa la massima cautela se usi Nightscout come sorgente di dati glicemia per AAPS.
 
@@ -20,12 +20,12 @@ Puoi negare l'accesso pubblico al tuo sito Nightscout usando i [ruoli di autenti
 
 ### Impostazioni di AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Da **AAPS** 4.0.2 non ci sono impostazioni per quello che **AAPS** invia a Nightscout o prende da Nightscout:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** carica tutti i suoi dati su Nightscout, glicemia compresa. Se Nightscout è la tua sorgente glicemia, la glicemia non viene caricata di nuovo.
+* **AAPS** prende da Nightscout solo la glicemia (quando Nightscout è la tua sorgente glicemia), l'elenco dei cibi e i dati di una **Sincronizzazione completa** (solo quello che ha scritto un master **AAPS**). I cambi profilo, i trattamenti e i target temporanei inseriti in Nightscout non vengono usati.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Vedi [Cosa prende il master da Nightscout](#client-master-control-hardened-mode) per i dettagli.
 
 ### Altre impostazioni di sicurezza
 
