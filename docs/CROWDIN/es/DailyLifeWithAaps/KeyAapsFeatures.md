@@ -180,7 +180,7 @@ Este ajuste está disponible cuando «Usar sensibilidad dinámica» o «Usar Aut
 
 ### Habilitar SMB
 
-Activa esta opción para usar la función SMB. Si está desactivada, no se administrarán **SMB**.
+Activa esta opción para usar la función SMB. Si está desactivada, no se administrarán **SMB**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Al activarla, aparecen nuevos ajustes.
 
