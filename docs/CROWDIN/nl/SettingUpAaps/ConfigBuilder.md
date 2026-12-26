@@ -14,12 +14,12 @@ Tik in **AAPS** v4 op het **menu** (☰) in de **linkerbovenhoek** van het hoofd
 
 ![Het menu linksboven met de optie Configuratie](../images/v4/Configuration/configuration_menu.png)
 
-Plugins zijn gegroepeerd per **categorie**, bijvoorbeeld _Vloeiend maken_, _Kalibratie_, _Gevoeligheid detectie_, _APS_, _Communicatie_ en _Algemeen_. Elke rij toont de naam van de categorie en daaronder de **ingeschakelde** plug-ins als kleine chips (bijv. _APS → OpenAPS SMB_). Als er meer dan drie plug-ins zijn ingeschakeld, toont een chip **+N** hoeveel er nog meer zijn.
+Plugins zijn gegroepeerd per **categorie**, bijvoorbeeld _Vloeiend maken_, _Kalibratie_, _Gevoeligheid detectie_, _APS_, _Communicatie_ en _Algemeen_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- Tik op een **plug-in-chip** om die plug-in direct te openen: zijn eigen scherm, of zijn instellingen als hij geen scherm heeft.
-- Tik op de **rest van de rij** om de categorie te openen, waar je plug-ins aan of uit zet.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-Het scherm **Configuratie** opent zonder je wachtwoord voor de instellingen. Als je instellingen [beveiligd](#Preferences-settings-protection) zijn, wordt het wachtwoord gevraagd als je een categorie opent, omdat plug-ins daar worden omgeschakeld.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![Het scherm Configuratie, met de lijst van plugincategorieën](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Onderdelen **zonder** het icoon worden **per apparaat** ingesteld. Het belangrij
 
 Je opent een pluginscherm op een van deze manieren (de tabbladen en het oog-vinkje van **AAPS** v3 zijn weg, zie [Wat is er veranderd in AAPS v4](#v4-changes)):
 
-- **Configuratie** → tik op de chip van de plug-in onder zijn categorie, of open de categorie en tik op **Plug-in openen**,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - het paneel **Beheren** in de navigatiebalk onderaan, voor de schermen die je het meest gebruikt (Profiel, Insuline instellingen, Pomp, Automatisering, Voeding...),
 - een [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md)-knop die je zelf toevoegt,
 - de **zoekbalk** op het hoofdscherm.
@@ -343,7 +343,7 @@ Selecteer het type gevoeligheidsdetectie. Lees [hier verder](../DailyLifeWithAap
 Je kunt je gevoeligheid op het hoofdscherm bekijken in een [extra grafiek](#AapsScreens-section-g-additional-graphs): selecteer SENS% en kijk naar de witte lijn. Let op: je moet in [Leerdoel 8](#objectives-objective8) zijn voordat gevoeligheidsdetectie/[Autosens](#Open-APS-features-autosens) de hoeveelheid toegediende insuline automatisch mag aanpassen. Voordat je dat leerdoel bereikt, wordt het Autosens-percentage / de lijn in je grafiek alleen ter informatie getoond.
 
 ### Opname instellingen
-Als je Oref1 met **SMB** gebruikt, moet je **min_5m_carbimpact** op 8 zetten. Deze waarde wordt alleen gebruikt bij gaten in de **CGM**-metingen, of als lichamelijke activiteit alle bloedglucosestijging "opgebruikt" die **AAPS** anders zou gebruiken om COB te laten afnemen. Op momenten waarop de [koolhydraatopname](../DailyLifeWithAaps/CobCalculation.md) niet dynamisch kan worden berekend uit de reactie van je bloed, gebruikt het een standaard afname voor je koolhydraten. Het is in feite een vangnet.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Deze waarde wordt alleen gebruikt bij gaten in de **CGM**-metingen, of als lichamelijke activiteit alle bloedglucosestijging "opgebruikt" die **AAPS** anders zou gebruiken om COB te laten afnemen. Op momenten waarop de [koolhydraatopname](../DailyLifeWithAaps/CobCalculation.md) niet dynamisch kan worden berekend uit de reactie van je bloed, gebruikt het een standaard afname voor je koolhydraten. Het is in feite een vangnet.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Selecteer het gewenste APS-algoritme voor aanpassingen van de therapie. Met **Pl
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Experimenteel algoritme voor gevorderde gebruikers. Het staat pas in de lijst als de leerdoelen zijn voltooid.
 
-Als je van het AMA- naar het SMB-algoritme overstapt, moet je _min_5m_carbimpact_ met de hand op **8** zetten (standaardwaarde voor SMB) in [Instellingen → Opname instellingen](#Preferences-min_5m_carbimpact).
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## Loop
 
