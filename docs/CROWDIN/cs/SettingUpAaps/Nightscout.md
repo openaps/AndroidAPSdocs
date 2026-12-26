@@ -6,7 +6,7 @@
 
 Nightscout je reportovací a monitorovací server pro **AAPS**: **AAPS** do něj nahrává vaše data a vy nebo vaši pečovatelé je sledujete na webu Nightscoutu nebo v aplikacích pro sledující. Obsahuje vaše zdravotní data, profily a ošetření, a proto stojí za to myslet na zabezpečení vašeho webu Nightscout.
 
-V **AAPS** 4 vzdálené ovládání neprobíhá přes web Nightscoutu. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Vzdálené příkazy místo toho přicházejí ze spárovaného **AAPSClient** – viz [Ovládání Master ↔ Client](#client-master-control).
+V **AAPS** 4 vzdálené ovládání neprobíhá přes web Nightscoutu. Ošetření nebo cíle zapsané přímo do Nightscoutu **AAPS** **nepoužije** (viz [Co hlavní zařízení přebírá z Nightscoutu](#client-master-control-hardened-mode)). Vzdálené příkazy místo toho přicházejí ze spárovaného **AAPSClient** – viz [Ovládání Master ↔ Client](#client-master-control).
 
 Pokud používáte Nightscout jako zdroj glykémie pro AAPS, buďte maximálně opatrní.
 
@@ -20,12 +20,12 @@ Nightscout `API_SECRET` je hlavní heslo vašeho webu: nesdílejte jej veřejně
 
 ### Nastavení AAPS
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Od **AAPS** 4.0.2 nejsou žádná nastavení pro to, co **AAPS** do Nightscoutu posílá nebo co z něj přebírá:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** nahrává do Nightscoutu všechna svá data, včetně glykémií. Pokud je vaším zdrojem glykémie Nightscout, glykémie se znovu nenahrává.
+* **AAPS** přebírá z Nightscoutu jen glykémii (když je vaším zdrojem glykémie Nightscout), seznam potravin a data **Plné synchronizace** (jen to, co zapsalo hlavní zařízení **AAPS**). Změny profilu, ošetření a dočasné cíle zadané v Nightscoutu se nepoužívají.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Podrobnosti najdete v části [Co hlavní zařízení přebírá z Nightscoutu](#client-master-control-hardened-mode).
 
 ### Další nastavení zabezpečení
 
