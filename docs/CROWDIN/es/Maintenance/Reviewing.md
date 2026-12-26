@@ -173,7 +173,7 @@ Puedes usar el botón **Duplicar** que aparece en la línea **2** para hacer una
 
 ![Portal de cuidados](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Esta pestaña muestra todas las notas y entradas del portal de cuidados registradas en **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Modo de funcionamiento
