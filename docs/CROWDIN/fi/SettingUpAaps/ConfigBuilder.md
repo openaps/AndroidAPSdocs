@@ -14,12 +14,12 @@ Napauta **AAPS** v4:ssä päänäkymän **vasemmassa yläkulmassa** olevaa **val
 
 ![Vasemman yläkulman valikko ja sen Kokoonpano-kohta](../images/v4/Configuration/configuration_menu.png)
 
-Lisäosat on ryhmitelty **luokkiin** — esimerkiksi _Tasoitus_, _Kalibrointi_, _Herkkyyden tunnistus_, _APS_, _Viestintä_ ja _Yleiset_. Jokaisella rivillä näkyy luokan nimi ja sen alla **käytössä olevat** lisäosat pieninä painikkeina (esim. _APS → OpenAPS SMB_). Kun lisäosia on käytössä yli kolme, **+N**-painike näyttää, montako niitä on lisää.
+Lisäosat on ryhmitelty **luokkiin** — esimerkiksi _Tasoitus_, _Kalibrointi_, _Herkkyyden tunnistus_, _APS_, _Viestintä_ ja _Yleiset_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- Napauta **lisäosan painiketta**, niin kyseinen lisäosa avautuu suoraan: sen oma näkymä tai sen asetukset, jos sillä ei ole näkymää.
-- Napauta **muualla rivillä**, niin luokka avautuu. Siellä otat lisäosia käyttöön tai poistat niitä käytöstä.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-**Kokoonpano**-näkymä avautuu ilman asetusten salasanaa. Jos asetuksesi on [suojattu](#Preferences-settings-protection), salasana kysytään, kun avaat luokan, koska lisäosat vaihdetaan siellä.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![Kokoonpano-näkymä, jossa näkyvät lisäosien luokat](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Kohteet, joissa **ei** ole kuvaketta, määritetään **laitekohtaisesti**. Tär
 
 Kunkin lisäosan näkymän voi avata jollakin seuraavista tavoista (**AAPS** v3:n välilehdet ja silmä-valintaruutu on poistettu, katso [Mitä AAPS v4:ssä muuttui](#v4-changes)):
 
-- **Kokoonpano** → napauta lisäosan painiketta sen luokan alla tai avaa luokka ja napauta **Avaa lisäosa**,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - alanavigoinnin **Hallinta**-paneeli useimmin käyttämillesi näkymille (Profiili, Insuliiniasetukset, Pumppu, Automaatio, Ruoka...),
 - itse lisäämäsi [pikatoimintopalkin](../DailyLifeWithAaps/QuickLaunch.md) painike,
 - päänäkymän **hakupalkki**.
@@ -343,7 +343,7 @@ Valitse herkkyyden tunnistuksen tyyppi. Lisätietoja eri malleista saat [lukemal
 Voit tarkastella herkkyyttäsi päänäkymän [lisäkuvaajassa](#AapsScreens-section-g-additional-graphs) valitsemalla SENS% ja seuraamalla valkoista viivaa. Huomaa, että sinun on oltava [tehtävässä 8](#objectives-objective8), jotta herkkyyden tunnistus/[Autosens](#Open-APS-features-autosens) voi säätää annosteltavan insuliinin määrää automaattisesti. Ennen kuin olet saavuttanut tämän tehtävän, Autosens-prosentti / kuvaajasi viiva näytetään vain tiedoksi.
 
 ### Imeytymisasetukset
-Jos käytät Oref1:tä **SMB**:n kanssa, sinun on muutettava **min_5m_carbimpact**-arvoksi 8. Arvoa käytetään vain silloin, kun **CGM**-lukemissa on aukkoja tai kun liikunta ”kuluttaa” koko verensokerin nousun, joka muuten saisi **AAPS**:n vähentämään COB-arvoa. Silloin, kun [hiilihydraattien imeytymistä](../DailyLifeWithAaps/CobCalculation.md) ei voida laskea dynaamisesti verensokerisi reaktioiden perusteella, se käyttää hiilihydraateillesi oletusarvoista vähenemisnopeutta. Pohjimmiltaan se on siis varmistus (failsafe).
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Arvoa käytetään vain silloin, kun **CGM**-lukemissa on aukkoja tai kun liikunta ”kuluttaa” koko verensokerin nousun, joka muuten saisi **AAPS**:n vähentämään COB-arvoa. Silloin, kun [hiilihydraattien imeytymistä](../DailyLifeWithAaps/CobCalculation.md) ei voida laskea dynaamisesti verensokerisi reaktioiden perusteella, se käyttää hiilihydraateillesi oletusarvoista vähenemisnopeutta. Pohjimmiltaan se on siis varmistus (failsafe).
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Valitse haluamasi APS-algoritmi hoidon säätöjä varten. Voit tarkastella vali
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Kokeellinen algoritmi kokeneille käyttäjille. Se näkyy luettelossa vasta, kun tehtävät on suoritettu.
 
-Jos vaihdat AMA-algoritmista SMB-algoritmiin, _min_5m_carbimpact_ on muutettava käsin arvoon **8** (SMB:n oletusarvo) kohdassa [Asetukset → Imeytymisasetukset](#Preferences-min_5m_carbimpact).
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## Loop
 
