@@ -189,7 +189,7 @@ Knappene nederst på pumpeskjermen endrer seg med tilstanden til poden. Bare kna
 - **Demp varsler:** Stopper varselpipene fra poden (for eksempel for utløp eller lavt reservoar). Vises bare mens poden har et aktivt varsel. Se [Dempe pod-varsler](#omnipod-dash-silencing-pod-alerts).
 
 - **Gjenoppta levering:** Gjenopptar insulinleveringen på en pauset pod. Vises bare når leveringen er pauset. Se [Gjenoppta insulinleveringen](#omnipod-dash-resuming-insulin-delivery).
-  - *Det finnes ingen **Pause**-knapp. For å stoppe insulinleveringen en stund bruker du **Koble fra pumpen** fra [loop-ikonet](#AapsScreens-loop-status) på hovedskjermen: se [Koble fra pumpen](#pumps-cannulas-disconnecting).*
+  - *Det finnes ingen **Pause**-knapp. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
 
 - **Angi tid:** Oppdaterer poden til tidssonen på telefonen din ved å sende basal-**profilen** din på nytt. Vises bare når tidssonen på poden er en annen enn tidssonen på telefonen din.
 
@@ -533,7 +533,7 @@ For kjente problemer med Bluetooth-tilkoblinger, frafall av pumpe/pods, eller pr
 
 ### Levering pauset
 
-  - DASH-pumpeskjermen har ingen **Pause**-knapp. For å stoppe insulinleveringen en stund trykker du på [loop-ikonet](#AapsScreens-loop-status) på hovedskjermen og velger **Koble fra pumpen** med varigheten du trenger. **AAPS** setter en **midlertidig basal** på null på poden og holder **Aktivt insulin (IOB)** riktig. Se [Koble fra pumpen](#pumps-cannulas-disconnecting).
+  - DASH-pumpeskjermen har ingen **Pause**-knapp. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** setter en **midlertidig basal** på null på poden og holder **Aktivt insulin (IOB)** riktig. Se [Koble fra pumpen](#pumps-cannulas-disconnecting).
   - Ved **profilbytter** må DASH pause leveringen før den nye basal-**profilen** settes. Hvis kommunikasjonen svikter mellom de to kommandoene, kan leveringen forbli pauset. Når dette skjer:
      - Det blir ingen insulinlevering, og det gjelder basal, SMB, manuell bolus osv.
      - Det kan komme et varsel om at en av kommandoene er ubekreftet: det avhenger av når feilen oppsto.
