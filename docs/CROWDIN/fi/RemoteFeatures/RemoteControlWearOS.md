@@ -1,4 +1,6 @@
-# AAPS:n käyttö Wear OS -älykellolla
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Jos **AAPS**:n piti rajoittaa annosta esimerkiksi siksi, että laskettu bolus yl
     **Loop ja puhelin**
     
     * **Käyttötila** (`SMALL IMAGE` / `ICON`, avaa _käyttötilan valitsin_): nykyinen loop-tila kuvakkeena: closed loop, open loop, low glucose suspend, keskeytetty, irrotettu tai poistettu käytöstä. Napautus avaa valitsimen, jossa ovat juuri nyt sallitut tilan muutokset, esimerkiksi **Keskeytä loop**, **Irrota pumppu**, **Jatka loopia** tai **Yhdistä pumppu uudelleen**. Sama valitsin on **AAPS**-päävalikossa kohdassa **Käyttötila**.
-    * **Lähettävän laitteen/puhelimen akku** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, avaa _Tila_): **AAPS**-puhelimen akku mittarina akkukuvakkeen kanssa, lukuna tai pelkkänä kuvakkeena. Se päivittyy yhdessä muiden **AAPS**-tietojen kanssa, yleensä 5 minuutin välein uuden lukeman myötä.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Se päivittyy yhdessä muiden **AAPS**-tietojen kanssa, yleensä 5 minuutin välein uuden lukeman myötä.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     **Käyttötila**-valitsin, kun se avataan komplikaatiosta, päävalikosta tai Käyttötila-ruudusta:
     
