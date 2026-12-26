@@ -71,6 +71,13 @@ Verze 4.0.2 potřebuje **Nightscout 15.0.9** nebo novější. Nejprve aktualizuj
 Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu ani změny režimu smyčky, které byly zadány na webu Nightscoutu nebo v jiných aplikacích. Chcete-li dělat změny z jiného telefonu, použijte spárovaný [AAPSClient](../RemoteFeatures/ClientMasterControl.md) a na hlavním telefonu zapněte **Povolit ovládání z klienta**.
 ```
 
+**Novinky**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Změněno**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu an
 
 **Přispěvatelé**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Úplný seznam změn: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
