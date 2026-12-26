@@ -65,13 +65,14 @@
 - 과다 주입이나 인슐린 중첩(stacking)이 생기지 않도록 주의하십시오!
 
 
+(cob-calculation-why-not-detected)=
 ### 알고리즘이 COB를 올바르게 감지하지 못하는 이유는 무엇입니까?
 
 이유는 다음과 같을 수 있습니다:
 - 사용자가 탄수화물을 입력할 때 양을 너무 많게 추정했을 수 있습니다.
 - 이전 식사 후의 활동 / 운동.
 - I:C 조정이 필요합니다.
-- min_5m_carbimpact 값이 잘못되었습니다 (SMB 사용 시 8, AMA 사용 시 3 권장).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## 입력한 탄수화물의 수동 수정
