@@ -71,6 +71,13 @@ La versión 4.0.2 necesita **Nightscout 15.0.9** o posterior. Actualiza primero 
 El teléfono principal ya no toma tratamientos, objetivos temporales, cambios de perfil ni cambios del modo de funcionamiento introducidos en la web de Nightscout o en otras apps. Para hacer cambios desde otro teléfono, usa un [AAPSClient](../RemoteFeatures/ClientMasterControl.md) emparejado y activa **Permitir control del cliente** en el teléfono principal.
 ```
 
+**Novedades**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Modificado**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ El teléfono principal ya no toma tratamientos, objetivos temporales, cambios de
 
 **Colaboradores**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Registro completo de cambios: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
