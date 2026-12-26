@@ -81,7 +81,7 @@ Unesite količinu **Inzulin** i **Trajanje**, zatim dodirnite gumb za potvrdu na
 
 Na pumpi Insight produženi bolus *nije dostupan* ako se koristi [emulacija TBR-a](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Dok traje produženi bolus, petlja radi u načinu **Otvorena petlja** (ikona petlje na glavnom zaslonu se mijenja), a zatvorena petlja se automatski ponovno uključuje kada produženi bolus završi:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Ikona otvorene petlje na glavnom zaslonu dok traje produženi bolus](../images/extended_bolus_main_screen.png)
 
