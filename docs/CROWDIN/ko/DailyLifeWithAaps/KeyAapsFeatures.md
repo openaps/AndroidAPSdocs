@@ -180,7 +180,7 @@ Autosens는 혈당 편차(양수/음수/중립)를 살펴봅니다. 이 편차�
 
 ### SMB 활성화
 
-SMB 기능을 사용하려면 이 옵션을 활성화하십시오. 비활성화하면 **SMB**가 주입되지 않습니다.
+SMB 기능을 사용하려면 이 옵션을 활성화하십시오. 비활성화하면 **SMB**가 주입되지 않습니다. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 활성화하면 새 설정을 사용할 수 있습니다.
 
