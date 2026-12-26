@@ -71,6 +71,13 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 主要手機不再從 Nightscout 網站或其他應用程式取得已輸入的治療項目、臨時目標、設定檔變更或運作模式變更。若要透過另一支手機進行變更，請使用已配對的 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)，並在主要手機上啟用 **允許用戶端控制**。
 ```
 
+**新增**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **變更內容**
 
 - Nightscout @MilosKozak：
@@ -88,7 +95,7 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 
 **貢獻者**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 完整變更記錄：<https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
