@@ -862,7 +862,7 @@ Los pods fallan a veces por varios motivos, también por problemas de hardware d
 
 ### Prevenir los fallos del pod por error 49
 
-Este fallo está relacionado con un estado incorrecto del pod para un comando o con un error durante un comando de administración de insulina. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Este fallo está relacionado con un estado incorrecto del pod para un comando o con un error durante un comando de administración de insulina. Antes recomendábamos poner la sincronización con Nightscout en *solo subida* para evitar posibles fallos. Desde **AAPS** 4.0.2 siempre es así, y no hay nada que ajustar (consulta [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Alertas de bomba no alcanzable
 
