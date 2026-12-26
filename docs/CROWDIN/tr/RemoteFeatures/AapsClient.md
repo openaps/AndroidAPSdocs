@@ -38,14 +38,14 @@ Aynı takipçi telefona yan yana en fazla üç istemci uygulaması yüklenebilir
 
 Tüm hazır dosyalar, [GitHub](https://github.com/nightscout/AndroidAPS/releases/)'daki en son sürümün *Assets* (dosyalar) listesindedir (listeyi açmak için sürümün altındaki *Assets*'e tıklayın). Tabloda *x.y.z* sürüm numarası anlamına gelir. Cihazınıza uyan dosyayı seçin:
 
-| Cihaz                       | İndirilecek dosya                   | Notes                                                                                                                                                                             |
+| Cihaz                       | İndirilecek dosya                   | Notlar                                                                                                                                                                            |
 | --------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Android telefon veya tablet | `app-aapsclient-release_x.y.z.apk`  | Ana uygulama gibi yükleyin: bkz. [AAPSClient'in indirilmesi ve yüklenmesi](#RemoteControl_aapsclient) ve [Aktarma ve yükleme](../SettingUpAaps/TransferringAndInstallingAaps.md). |
 | Wear OS saat                | `wear-aapsclient-release_x.y.z.apk` | Telefondaki AAPSClient uygulamasıyla birlikte kullanılır. Bkz. [Wear OS akıllı saat](../WearOS/WearOsSmartwatch.md).                                                              |
 | Windows bilgisayar          | `AAPSClient-x.y.z.msi`              | Yüklemek için dosyayı açın.                                                                                                                                                       |
 | Mac                         | `AAPSClient-x.y.z.dmg`              | Tablonun altındaki macOS notuna bakın.                                                                                                                                            |
 | Linux (Debian, Ubuntu)      | `aapsclient_x.y.z_amd64.deb`        | Paket yöneticinizle yükleyin.                                                                                                                                                     |
-| iPhone                      | none                                | App Store sürümü ve indirme yoktur. Uygulamayı kendiniz oluşturursunuz, bkz. [iPhone'da AAPSClient](#aapsclient-iphone).                                                          |
+| iPhone                      | yok                                 | App Store sürümü ve indirme yoktur. Uygulamayı kendiniz oluşturursunuz, bkz. [iPhone'da AAPSClient](#aapsclient-iphone).                                                          |
 
 **İki kişiyi mi takip ediyorsunuz?** Yukarıdaki her dosya *aapsclient2* / *AAPSClient2* olarak da vardır. Bu, birincisinin yanına yüklenen ikinci bir istemci uygulamasıdır. Böylece bir cihaz iki kişiyi takip edebilir (bkz. [AAPSClient, AAPSClient2 ve AAPSClient3 hakkında](#remotecontrol-aapsclient-versions)). **AAPSClient3** sürüm dosyaları arasında yoktur: kendiniz oluşturun ([oluşturma varyantları](#browserbuild-variant)).
 
@@ -75,11 +75,11 @@ iPhone sürümü ana birimle diğerleri gibi eşleşir. Bilgisayar sürümlerind
 
 1. **Hoş geldiniz**, **lisans sözleşmesi**, **izinler** ve **ana parola**: ana uygulamayla aynıdır, bkz. [AAPS Kurulum Sihirbazı](../SettingUpAaps/SetupWizard.md).
 2. İstemci **birimleri** veya **düşük/yüksek işaretlerini** **sormaz**: Nightscout'a bağlanır bağlanmaz bunları ana telefondan alır. Bunları daha sonra **Ayarlar** içinde görebilirsiniz; orada küçük bir **telefon simgesi**, bunların [ana telefonla senkronize edildiğini](#client-master-config-prefs) gösterir. Yalnızca ana birime ulaşılabildiği sürece düzenlenebilirler.
-3. **Set up from the master** — on the master, open **Manage → Authorized clients**, turn on **Allow client control**, add this phone with a **QR code** and tap **Scan the QR code** here. Tek bir tarama, Nightscout'u bu telefona ait bir belirteç ile kurar ve eşleştirme yapan bir kodla telefonu da eşleştirir. Telefon, ana birimde eklendiği adı da kurulum adı olarak alır (aksanlı harfler düz harflere dönüşür, "Miloš" "Milos" olur). **Taramadan sonra kurulum tamamlanır**: sonraki adımlar yalnızca kodun yaptığını göstereceği için sihirbaz kapanır. QR kodu yoksa bu adımı atlayın. (Bilgisayarda olmaz: kamerası yoktur, bkz. [Uygulamayı edinme](#aapsclient-platforms).)
+3. **Ana birimden kurulumu yapın** — ana birimde **Yönet → Yetkili istemciler**'i açın, **İstemci kontrolüne izin ver** seçeneğini açın, bu telefonu bir **QR kodu** ile ekleyin ve burada **QR kodunu tarayın**'a dokunun. Tek bir tarama, Nightscout'u bu telefona ait bir belirteç ile kurar ve eşleştirme yapan bir kodla telefonu da eşleştirir. Telefon, ana birimde eklendiği adı da kurulum adı olarak alır (aksanlı harfler düz harflere dönüşür, "Miloš" "Milos" olur). **Taramadan sonra kurulum tamamlanır**: sonraki adımlar yalnızca kodun yaptığını göstereceği için sihirbaz kapanır. QR kodu yoksa bu adımı atlayın. (Bilgisayarda olmaz: kamerası yoktur, bkz. [Uygulamayı edinme](#aapsclient-platforms).)
 
    ![QR kodunu tarayın düğmesiyle Ana birimden kurulumu yapın adımı](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
-4. **İletişim**: eklenti listesi yalnızca bir takipçinin ihtiyaç duyduklarını sunar (NSClientV3, xDrip+, Wear, Harici yardımcı uygulamalar, Garmin). If you did not scan a QR code, enable **NSClientV3** and enter the **same Nightscout URL** as on the main phone and an access token — exactly as described in [Synchronization](#RemoteControl_aapsclient). **AAPSClient** always uses a websocket, which remote control needs.
+4. **İletişim**: eklenti listesi yalnızca bir takipçinin ihtiyaç duyduklarını sunar (NSClientV3, xDrip+, Wear, Harici yardımcı uygulamalar, Garmin). QR kodu taramadıysanız **NSClientV3**'ü etkinleştirin ve ana telefondakiyle **aynı Nightscout URL'sini** ve bir erişim belirtecini girin — tam olarak [Senkronizasyon](#RemoteControl_aapsclient) bölümünde anlatıldığı gibi. **AAPSClient** her zaman bir websocket kullanır; uzaktan kontrol için bu gereklidir.
 
    ![İstemcide İletişim adımı](../images/v4/AapsClient/aapsclient_wizard_communication.png)
 
@@ -93,16 +93,16 @@ iPhone sürümü ana birimle diğerleri gibi eşleşir. Bilgisayar sürümlerind
 
 ## Ana birimle eşleştirme
 
-On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. Eşleştirmenin iki yolu vardır:
+**Ana birimde** **Yönet → Yetkili istemciler**'i açın, **İstemci kontrolüne izin ver** seçeneğini açın (varsayılan olarak kapalıdır) ve bir istemci ekleyin. Eşleştirmenin iki yolu vardır:
 
 - **QR kodu ile** (telefonda kamera varsa en hızlısı): kodu "**Ana birimden kurulumu yapın**" sihirbaz adımında veya **Yönet → Ana birimle eşleştir → QR kodunu tarat** bölümünde tarayın ve "**Kullan**" ile onaylayın. Bu, Nightscout'u da kurar.
 - **PIN ile**: **istemcide** yukarıdaki sihirbaz adımını (veya **Yönet → Ana birimle eşleştir**) açın, ana birimde gösterilen tek kullanımlık PIN'i yazın ve "**Eşleştir**" düğmesine basın. İstemci ardından kime güvenmek üzere olduğunu gösterir; "**Eşleştir**" ile onaylayın:
 
 ![Eşleştirmeyi tamamlamadan önce istemcideki onay](../images/v4/AapsClient/aapsclient_pair_confirm.png)
 
-Sihirbazdan yapılan başarılı bir eşleştirme kurulumu tamamlar ve ana ekranı açar. Ana birimde istemci, [Yetkili istemciler](#client_master_master_setup) listesinde **Etkin** olarak görünür. Afterwards, **Manage → Pair with master** shows "*Already paired*" and the phone's role:
+Sihirbazdan yapılan başarılı bir eşleştirme kurulumu tamamlar ve ana ekranı açar. Ana birimde istemci, [Yetkili istemciler](#client_master_master_setup) listesinde **Etkin** olarak görünür. Sonrasında **Yönet → Ana birimle eşleştirin**, "*Zaten eşleştirilmiş*" ifadesini ve telefonun rolünü gösterir:
 
-![Manage → Pair with master on a paired client: Already paired, Role: Caregiver](../images/v4/ClientMaster/pair_with_master_client.png) Tam eşleştirme yöntemi, güvenlik ayrıntıları ve sorun giderme [Ana birim ↔ İstemci kontrolü](#client_master_client_setup) sayfasındadır.
+![Eşleştirilmiş bir istemcide Yönet → Ana birimle eşleştirin: Zaten eşleştirilmiş, Rol: Bakıcı](../images/v4/ClientMaster/pair_with_master_client.png) Tam eşleştirme yöntemi, güvenlik ayrıntıları ve sorun giderme [Ana birim ↔ İstemci kontrolü](#client_master_client_setup) sayfasındadır.
 
 Eşleştirmeden sonra istemci, ana birimden (ana birimde bir yönetici (admin) belirteci varsa) yalnızca bir istemcinin ihtiyaç duyduğu haklara sahip kendi Nightscout belirtecini alır ve girmiş olabileceğiniz belirteci kullanmayı bırakır. **AAPSClient** asla Nightscout'a kendisi tedavi veya KŞ yazmaz: yaptığı her şey ana birime gönderilir ve onu ana birim yazar. Bkz. [İstemcinin kendi Nightscout belirteci](#client-master-control-own-token).
 
