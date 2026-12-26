@@ -65,13 +65,14 @@ Na snimci zaslona iznad 66 % vremena apsorpcija ugljikohidrata izračunata je po
 - Pazite da ne predozirate inzulin i da ne gomilate doze inzulina!
 
 
+(cob-calculation-why-not-detected)=
 ### Zašto algoritam ne otkriva COB ispravno?
 
 Razlozi mogu biti:
 - Moguće je da je korisnik precijenio ugljikohidrate pri unosu.
 - Aktivnost / tjelovježba nakon prethodnog obroka.
 - I:C treba prilagoditi.
-- Vrijednost min_5m_carbimpact nije ispravna (preporučeno je 8 sa SMB-om, 3 s AMA-om).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Ručna ispravka unesenih ugljikohidrata
