@@ -290,7 +290,7 @@ Dacă faceți modificări în **profil**, asigurați-vă că editați **profilul
 
 **Asistentul de profil este menit să vă ajute să găsiți profilul inițial pentru copilul dumneavoastră. Chiar dacă se bazează pe seturi de date de la două spitale diferite, discutați întotdeauna cu echipa medicală înainte de a folosi un profil nou!**
 
-Asistentul de profil oferă seturi de date de la două spitale diferite pentru copii pentru a găsi profilul inițial pentru copilul dumneavoastră de până la 18 ani.
+Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
 
 ![Asistent Profil Copii 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
