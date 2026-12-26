@@ -16,7 +16,7 @@
 
 - **프로파일 전환** — 프로파일을 전환하거나 퍼센트로 조정합니다(예: 70 %). 둘 다 할 수도 있습니다.
 - **임시 목표** — 임시 목표를 설정합니다(예: *활동*, *식사 직전* 또는 직접 정한 값).
-- **SMB 켜기/끄기** — 장면이 활성인 동안 SMB(super-micro-bolus)를 활성화하거나 비활성화합니다.
+- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
 - **실행 모드** — 실행 모드를 바꿉니다(예: 더 보수적인 모드로).
 - **케어포털 메모** — 이벤트(예: *운동*, *질병*)를 기록하여 그래프와 Nightscout에 표시되게 합니다.
 
@@ -63,7 +63,7 @@
 
 각 단계는 그 동작이 하는 일을 짧게 설명하며 시작합니다. 단계는 다음과 같습니다. 여기서는 *운동* 템플릿을 사용한 예입니다:
 
-**임시 목표** — 임시 목표 프리셋 중 하나를 고릅니다:
+**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
 
 ![임시 목표 단계](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@
 
 장면을 끝내면 장면이 만든 변경 사항이 **되돌려집니다**(예: 장면이 시작한 프로파일 전환과 임시 목표). **장면 종료** 대화 상자에는 되돌릴 항목이 표시됩니다. 예: *임시 목표 취소*, *프로파일 변경 되돌리기*, *SMB 다시 활성화* 또는 *실행 모드 변경 취소*. 장면에서 만든 케어포털 항목은 그대로 남습니다: 이 경우 대화 상자에 *케어포털 항목은 되돌리지 않습니다*가 표시됩니다. 확인 창은 *장면 "..."을(를) 종료하고 변경 사항을 되돌리시겠습니까?*라고 묻고, 되돌릴 내용을 변경 하나당 한 줄씩 보여 줍니다: 예를 들어 *임시 목표 취소*, *프로파일 변경 되돌리기*, *SMB 다시 활성화* 또는 *실행 모드 변경 취소*. 케어포털 메모는 그대로 남습니다: 그래서 목록 끝에 *케어포털 항목은 되돌리지 않습니다*가 표시됩니다. 메인 화면의 배너에서 장면을 종료하든 장면 화면에서 종료하든 같은 확인 창이 표시됩니다.
 
-장면이 활성인 동안, 장면이 설정한 프로파일과 목표에는 메인 화면에서 작은 장면 아이콘이 붙습니다. 하단 내비게이션의 **장면** 시트는 다른 장면을 시작할 수 있도록 계속 사용할 수 있습니다:
+While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
 
 ![장면이 활성인 동안의 장면 시트](../images/v4/Scenes/scenes_sheet_active.png)
 
 기간이 스스로 끝나면 변경 사항이 바로 되돌려지고, 배너는 **닫기** 버튼이 있는 **장면 종료됨**으로 바뀝니다. 닫기는 화면에서 배너만 지웁니다. 장면 자체는 이미 끝났으므로 자동화 규칙과 이어지는 장면은 이를 기다리지 않고 계속 진행됩니다.
+
+(scenes-change-running)=
+### Changing the running scene
+
+You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+
+- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
+- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
+- **End** ends the scene.
+
+A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+
+(scenes-ongoing)=
+### The Ongoing scene
+
+When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+
+- It is not saved in your list of scenes.
+- It always has an end. The card proposes one hour from now; move it as you need.
+- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+
+Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+
+(scenes-locks)=
+### What you cannot change while a scene runs
+
+A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+
+- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
+- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
+- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
+- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
+- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
+- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
 
 ---
 
@@ -139,11 +173,14 @@
 장면을 꼭 직접 시작할 필요는 없습니다. **자동화**가 대신 실행할 수 있습니다. 자동화 규칙에 동작을 추가할 때(**관리 → 자동화**) 동작 선택기에는 **장면** 범주가 있습니다:
 
 - **장면 실행** — 규칙의 트리거가 작동하면 장면을 활성화합니다(예: 정해진 시간에, 어떤 장소에 도착했을 때, 또는 혈당이 임계값을 넘을 때).
+- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
 - **장면 활성화** / **장면 비활성화** — 장면을 실행하지 않고 사용 가능(또는 사용 불가)하게 만듭니다.
 
 ![자동화 동작 선택기의 “장면” 동작](../images/v4/Scenes/automation_scene_action.png)
 
 자동화는 장면에 **반응**할 수도 있습니다. 트리거 목록에 **장면** 트리거가 있으므로, 특정 장면이 활성인 동안에만 규칙이 실행되게 할 수 있습니다. 장면의 **종료 동작**(되돌리기, 알림 또는 다른 장면으로 이어짐)과 함께 사용하면 장면이 자동으로 시작되고, 이어지고, 끝나게 할 수 있습니다.
+
+While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@
 
 **현재 활성 장면은 페어링된 모든 장치에서 동기화됩니다**. 한 휴대폰에서 활성화하면 다른 장치에도 표시됩니다.
 
-페어링된 **클라이언트**(**AAPSClient**)도 장면을 활성화하거나 끝낼 수 있습니다. 요청은 **마스터**로 보내지고, 마스터가 확인 화면을 만들고 자신의 상태에 장면을 적용합니다. 작동 방식은 [마스터 ↔ 클라이언트 제어](../RemoteFeatures/ClientMasterControl.md)를 참조하십시오.
+A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. 작동 방식은 [마스터 ↔ 클라이언트 제어](../RemoteFeatures/ClientMasterControl.md)를 참조하십시오.
 
 (scenes-from-watch)=
 ### Wear OS 워치에서
