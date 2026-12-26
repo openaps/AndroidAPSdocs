@@ -8,9 +8,9 @@ Do sada je s **AMA** i **SMB** algoritmom **ISF** bio određen u **profilu** i b
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**Automations** should always be used with care. This is particularly so with **Dynamic ISF**.
+**Automatizacije** uvijek treba koristiti oprezno. To posebno vrijedi za **dinamički ISF**.
 
-When using **Dynamic ISF**, disable any temporary **Profile** change as an **Automation** rule, because it would cause **Dynamic ISF** to be overly aggressive in correction bolusing and result in hypoglycemia. This is the exact purpose of **Dynamic ISF** and so there is no need for **AAPS** to be told to provide additional insulin by way of Automation in the event of high **BGs**.
+Kad koristite **dinamički ISF**, onemogućite svako pravilo **automatizacije** koje privremeno mijenja **profil**, jer bi zbog toga **dinamički ISF** davao previše agresivne korekcijske boluse, što dovodi do hipoglikemije. Upravo je to svrha **dinamičkog ISF-a**, pa nema potrebe da **AAPS** putem automatizacije dobije naredbu da kod visokog **GUK-a** da dodatni inzulin.
 
 ```
 
