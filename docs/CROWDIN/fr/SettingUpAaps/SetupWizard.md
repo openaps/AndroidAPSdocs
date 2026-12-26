@@ -261,11 +261,11 @@ Revenez à la liste des plugins et appuyez sur « **SUIVANT** » pour passer �
 
 Depuis la version 4 d'**AAPS**, les appareils clients qui utilisent **AAPSClient** peuvent être **associés** à ce téléphone (le **maître**) et le contrôler avec des commandes signées envoyées par Nightscout. C'est le nouveau moyen recommandé pour contrôler **AAPS** à distance : voir [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md) pour l'explication complète et la configuration.
 
-Vous n'avez rien à configurer sur cet écran maintenant ; vous pourrez associer des clients à tout moment plus tard depuis **Gestion → Clients autorisés**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Vous n'avez rien à configurer sur cet écran maintenant ; vous pourrez associer des clients à tout moment plus tard depuis **Gestion → Clients autorisés**. Le contrôle client est désactivé tant que vous n'y activez pas **Autoriser le contrôle client**. Vous ajoutez ensuite un client avec un **QR code** (il configure aussi Nightscout sur le client) ou avec un **code PIN**, et vous lui donnez un **rôle**.
 
 - « **Clients autorisés** » : gérer les appareils clients associés qui ont le droit de contrôler ce maître.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+L'écran explique aussi ce que ce téléphone fait avec Nightscout : il ne prend les modifications d'autres téléphones que par le contrôle client, pas depuis le site web Nightscout ni d'autres applications, et il envoie toutes ses données à Nightscout. Pour charger l'historique sur un nouveau téléphone, utilisez la **Synchronisation complète** dans NSClient. Voir [Ce que le maître prend dans Nightscout](#client-master-control-hardened-mode).
 
 ![Contrôle par le client](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ De nombreuses sources sont disponibles : faites défiler la liste et choisissez
 
 ![Source GLY](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Dans l'exemple ci-dessous, **BYODA** est choisi. Certaines sources n'ont rien à configurer à cette étape. Vous pouvez donc en général passer directement à l'écran suivant :
+Une fois une source sélectionnée, sa carte s'agrandit et affiche "**Ouvrir le plugin**" pour ouvrir l'écran propre à la source. Une source qui a des paramètres (par exemple **xDrip+** ou **BYODA**) affiche aussi "**Paramètres**". Dans l'exemple ci-dessous, **BYODA** est choisi. Certaines sources n'ont rien à configurer à cette étape. Vous pouvez donc en général passer directement à l'écran suivant :
 
 ![Paramètres de la Source GLY](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
