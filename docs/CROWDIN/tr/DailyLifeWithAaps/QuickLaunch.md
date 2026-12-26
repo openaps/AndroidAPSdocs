@@ -121,7 +121,7 @@ Her **[Geçici Hedef](TempTargets.md)** ön ayarınız bir düğme olarak eklene
 ![Dinamik kategoriler — Hızlı Asistan ve Geçici Hedef Ön Ayarları (Senaryolar ve Otomasyon, bunlardan sizde varsa görünür)](../images/v4/QuickLaunch/quicklaunch_dynamic.png)
 
 (profile-shortcuts)=
-### Profile
+### Profil
 
 Her **[profil](ProfileSwitch-ProfilePercentage.md)**, tek dokunuşla bir **profil değişimi** yapan bir **kısayol** olarak eklenebilir. Çoğu kısayoldan farklı olarak, bir Profil kısayolu kendi **yüzdesini** ve **süresini** taşır. Bunları ekledikten sonra **✏️** düğmesiyle ayarlarsınız:
 
