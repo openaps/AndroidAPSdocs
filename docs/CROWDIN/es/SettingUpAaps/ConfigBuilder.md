@@ -14,12 +14,12 @@ En **AAPS** v4, toca el **menú** (☰) en la esquina **superior izquierda** de 
 
 ![El menú superior izquierdo con la entrada Configuración](../images/v4/Configuration/configuration_menu.png)
 
-Los complementos están agrupados por **categoría**, por ejemplo _Suavizado_, _Calibración_, _Detección de sensibilidad_, _APS_, _Comunicación_ y _General_. Cada fila muestra el nombre de la categoría y, debajo, los complementos **activados** como pequeños chips (p. ej., _APS → OpenAPS SMB_). Cuando hay más de tres complementos activados, un chip **+N** muestra cuántos más hay.
+Los complementos están agrupados por **categoría**, por ejemplo _Suavizado_, _Calibración_, _Detección de sensibilidad_, _APS_, _Comunicación_ y _General_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- Pulsa el **chip de un complemento** para abrir ese complemento directamente: su propia pantalla, o sus ajustes si no tiene pantalla.
-- Pulsa el **resto de la fila** para abrir la categoría, donde activas o desactivas los complementos.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-La pantalla **Configuración** se abre sin tu contraseña de ajustes. Si tus ajustes están [protegidos](#Preferences-settings-protection), la contraseña se pide cuando abres una categoría, porque es ahí donde se activan o desactivan los complementos.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![La pantalla Configuración, con la lista de categorías de complementos](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Los elementos **sin** el icono se configuran **en cada dispositivo**. El ejemplo
 
 Cada pantalla de complemento se abre de una de estas formas (las pestañas y la casilla del ojo de **AAPS** v3 ya no existen, consulta [Qué cambió en AAPS v4](#v4-changes)):
 
-- **Configuración** → pulsa el chip del complemento debajo de su categoría, o abre la categoría y pulsa **Abrir complemento**,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - el panel **Administrar** de la barra de navegación inferior, para las pantallas que más usas (Perfil, Configuración de insulina, Bomba, Automatización, Comida...),
 - un botón de [Lanzamiento rápido](../DailyLifeWithAaps/QuickLaunch.md) que añades tú,
 - la **barra de búsqueda** de la pantalla principal.
@@ -343,7 +343,7 @@ Selecciona el tipo de detección de sensibilidad. Para más detalles sobre los d
 Puedes ver tu sensibilidad en la pantalla principal en un [gráfico adicional](#AapsScreens-section-g-additional-graphs): selecciona SENS% y mira la línea blanca. Nota: necesitas estar en el [Objetivo 8](#objectives-objective8) para que la detección de sensibilidad/[Autosens](#Open-APS-features-autosens) ajuste automáticamente la cantidad de insulina administrada. Antes de llegar a ese objetivo, el porcentaje de Autosens / la línea en tu gráfico se muestra solo como información.
 
 ### Ajustes de absorción
-Si usas Oref1 con **SMB**, debes cambiar **min_5m_carbimpact** a 8. Este valor solo se usa cuando faltan lecturas del **MCG** o cuando la actividad física «gasta» toda la subida de glucosa que, si no, haría que **AAPS** redujera los COB. Cuando la [absorción de carbohidratos](../DailyLifeWithAaps/CobCalculation.md) no se puede calcular de forma dinámica a partir de la reacción de tu glucosa, aplica a tus carbohidratos una reducción por defecto. Básicamente, es una medida de seguridad.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Este valor solo se usa cuando faltan lecturas del **MCG** o cuando la actividad física «gasta» toda la subida de glucosa que, si no, haría que **AAPS** redujera los COB. Cuando la [absorción de carbohidratos](../DailyLifeWithAaps/CobCalculation.md) no se puede calcular de forma dinámica a partir de la reacción de tu glucosa, aplica a tus carbohidratos una reducción por defecto. Básicamente, es una medida de seguridad.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Selecciona el algoritmo APS que quieres usar para ajustar la terapia. Puedes ver
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Algoritmo experimental para usuarios avanzados. Solo aparece en la lista cuando se han completado los objetivos.
 
-Si cambias del algoritmo AMA al SMB, debes cambiar a mano _min_5m_carbimpact_ a **8** (valor por defecto para SMB) en [Ajustes → Ajustes de absorción](#Preferences-min_5m_carbimpact).
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## Lazo
 
