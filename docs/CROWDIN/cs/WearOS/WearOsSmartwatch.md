@@ -20,12 +20,12 @@ Týká se to jen **ciferníků** – **komplikace** AAPS, dlaždice a funkce vzd
 
 Tabulka níže shrnuje, jak změna od Googlu ovlivňuje ciferníky AAPS (se starým enginem) podle verze Wear OS:
 
-| Verze Wear OS           | Základní Android | Úroveň API | Dopad na ciferníky AAPS (starý engine)                                                                                                                                                             |
-| ----------------------- | ---------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16       | 36         | **Staré ciferníky už nejsou k dispozici** – AAPS místo nich nainstaluje [ciferník ve formátu Watch Face Format](#wearos-aaps-v4-watchface): váš vlastní ciferník, nebo ciferník komplikací AAPS V4 |
-| Wear OS 5               | Android 14       | 34         | **Závažný** – aktivní (interaktivní) režim často selhává, komplikace zamrzají, animace se zastaví                                                                                                  |
-| Wear OS 4               | Android 13       | 33         | **Střední** – omezování, vynechané aktualizace, částečná selhání                                                                                                                                   |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11       | 30         | **Nízký** – starý engine je stále podporován                                                                                                                                                       |
+| Verze Wear OS           | Základní Android | Úroveň API | Dopad na ciferníky AAPS (starý engine)                                                                                                                                                                             |
+| ----------------------- | ---------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Wear OS 6               | Android 16       | 36         | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
+| Wear OS 5               | Android 14       | 34         | **Závažný** – aktivní (interaktivní) režim často selhává, komplikace zamrzají, animace se zastaví                                                                                                                  |
+| Wear OS 4               | Android 13       | 33         | **Střední** – omezování, vynechané aktualizace, částečná selhání                                                                                                                                                   |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11       | 30         | **Nízký** – starý engine je stále podporován                                                                                                                                                                       |
 
 Pokud vaše hodinky mají verzi, na které ciferníky AAPS nefungují spolehlivě, můžete data AAPS místo toho zobrazit pomocí **komplikací** na kompatibilním ciferníku, nebo použít [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) s komplikací, který dostává data z pluginu [Externí aplikace](#external-companion-apps) v **AAPS**. Na **Wear OS 6 a novějších** AAPS nainstaluje náhradní ciferník v novém formátu – viz níže.
 
@@ -33,12 +33,21 @@ Pokud vaše hodinky mají verzi, na které ciferníky AAPS nefungují spolehliv�
 
 ### Wear OS 6 a novější – ciferník, který AAPS nainstaluje
 
-Hodinky s **Wear OS 6 nebo novějším** nemohou klasické ciferníky AAPS používat jako ciferníky. Pro tyto hodinky přináší aplikace AAPS pro hodinky dva ciferníky v novém formátu Googlu **Watch Face Format**. Wear OS dovolí aplikaci nainstalovat jen **jeden** ciferník, proto si vyberete, který z obou bude na hodinkách:
+Hodinky s **Wear OS 6 nebo novějším** nemohou klasické ciferníky AAPS používat jako ciferníky. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
 
 - **Vlastní ciferník** (výchozí): zobrazuje vlastní ciferník, který jste z telefonu nahráli tlačítkem **Nahrát ciferník** (viz [Přepnutí na ciferník AAPS](#WearOS_changing-to-AAPS-watchface)). Hodinky vykreslí váš návrh jako obrázek, takže funguje každý existující vlastní ciferník. Pozice komplikací, které vlastní ciferník může definovat, v tomto obrázku **nejsou k dispozici**, protože Wear OS posílá data komplikací jen skutečnému ciferníku. Dlouhým stisknutím ciferníku se dostanete k jeho jedinému nastavení: zda trvale zapnutý displej ukazuje obyčejné hodiny, nebo váš vlastní ztlumený návrh.
 - **Ciferník komplikací** (ciferník **AAPS V4**): jeho **sedm pozic pro komplikace** je **předem nastaveno s daty AAPS**: hodnota glykémie, IOB, COB, [komplikace Graf glykémie](#Watchfaces-complications), bazální dávka / dočasný cíl a ikona **Režim smyčky** v pozici vlevo nahoře (klepnutím na ni změníte režim smyčky z hodinek). Klepnutím na čas nahoře otevřete aplikaci budíku v hodinkách. Co jednotlivé pozice zobrazují, můžete změnit v editoru ciferníku.
+- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
 
-Výběr provedete v telefonu: otevřete plugin **Wear** a v části **Ciferník nainstalován na hodinkách** vyberte jeden z obou. Tato karta se zobrazuje jen tehdy, když jsou připojené hodinky s Wear OS 6 nebo novějším. **AAPS** vás požádá o potvrzení, protože hodinky ciferník okamžitě vymění. Přepnutím z **Ciferníku komplikací** na jiný ciferník se také komplikace, které jste změnili v editoru ciferníku, vrátí na výchozí hodnoty; potvrzení vás na to upozorní. Když je vybraný **Ciferník komplikací**, tlačítka pro vlastní ciferník jsou skrytá a místo nich se zobrazí náhled ciferníku. Pokud nahrajete vlastní ciferník, když je vybraný **Ciferník komplikací**, **AAPS** vám připomene, že ho na hodinkách uvidíte, až přepnete na **Vlastní ciferník**.
+You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. Tato karta se zobrazuje jen tehdy, když jsou připojené hodinky s Wear OS 6 nebo novějším.
+
+{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+
+![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** vás požádá o potvrzení, protože hodinky ciferník okamžitě vymění. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+
+A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
 
 - Vybraný ciferník se **nainstaluje a aktivuje automaticky** při prvním spuštění aplikace AAPS na takových hodinkách a **aktualizuje se automaticky** spolu s aplikací pro hodinky.
 - Pokud jste ciferník odstranili, objeví se dole v **hlavní nabídce** aplikace AAPS na hodinkách položka **Nainstalovat ciferník** – klepnutím na ni ho znovu nainstalujete.
@@ -75,6 +84,43 @@ Na hodinkách zapněte **Vždy zapnutý displej** (**Nastavení** > **Displej**)
 :class: note
 Pokud je v **Nastavení** > **Zabezpečení a ochrana soukromí** nastaven **Typ zámku**, hodinky při zamčení skryjí data komplikací a ciferník ukazuje prázdné pozice, dokud hodinky neodemknete. Aby data zůstala viditelná, vypněte ve stejné nabídce **Skrýt informace**.
 ```
+
+(wearos-overview-watchface)=
+
+### Overview watchface
+
+{bdg-info}`AAPS 4.0.2+`
+
+The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+
+| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+
+What it shows:
+
+- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
+- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
+- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
+- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+
+A tap opens the related screen of the watch app:
+
+| Tap on                 | Opens                 |
+| ---------------------- | --------------------- |
+| The BG circle          | _Graf glykémie_       |
+| The running mode arrow | _Running mode picker_ |
+| IOB                    | _Bolus_               |
+| COB                    | _Wizard_              |
+| The insulin now line   | _Loop Status_         |
+
+These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+
+**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+
+**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+
+**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
 
 ### Wear OS 3
 
