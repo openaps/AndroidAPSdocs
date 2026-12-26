@@ -8,11 +8,11 @@ Jei **KG** duomenys šokinėja arba yra triukšmingi, **AAPS** gali neteisingai 
 
 ![Konfigūracija > Glodinimas](../images/v4/Configuration/configuration_smoothing.png)
 
-### Exponential smoothing
+### Eksponentinis glodinimas
 
 Apskritai rekomenduojama pradėti nuo šios parinkties, nes ji stipriausiai šalina triukšmą ir perrašo naujausią reikšmę. Tačiau konkrečiais atvejais žr. kitas rekomendacijas toliau pateiktoje lentelėje.
 
-### Average smoothing
+### Vidutinis glodinimas
 
 Ši parinktis veikia panašiai kaip anksčiau kai kuriose CGM platformose naudotas „back smoothing“. Ji greičiau reaguoja į naujausius gliukozės kiekio kraujyje pokyčius, todėl gali dažniau klaidingai sureaguoti į triukšmingus CGM duomenis.
 
@@ -30,7 +30,7 @@ Apskritai rekomenduojama pradėti nuo šios parinkties, nes ji stipriausiai šal
 
 Glodinimo metodą taip pat galite keisti automatiškai, pavyzdžiui, pagal jutiklio amžių, naudodami [automatizacijos veiksmą](#automations-automation-action) **Keisti glodinimą**.
 
-|               | Eksponentinis glodinimas |        Average        |  Be glodinimo  |
+|               | Eksponentinis glodinimas |       Vidurkis        |  Be glodinimo  |
 | ------------- |:------------------------:|:---------------------:|:--------------:|
 | G5/G6/ONE     | Jei duomenys triukšmingi |                       | Rekomenduojama |
 | G7/ONE+/Stelo | Jei duomenys triukšmingi | Jei duomenys stabilūs |                |
@@ -39,6 +39,6 @@ Libre jutiklių duomenys būna triukšmingi, todėl gali reikėti glodinimo. Kai
 
 | Jutiklis / duomenų šaltinis | Juggluco  | xDrip tiesioginis ryšys | xDrip tiltas (bridge) | xDrip pataisyta programėlė |
 | --------------------------- |:---------:|:-----------------------:|:---------------------:|:--------------------------:|
-| Libre 1/14 days/Pro         | Netaikoma |        Netaikoma        |        Average        |         Netaikoma          |
-| Libre 2/2+ (EU)             |  Average  |          None           |        Average        |            None            |
-| Libre 2/2+/3/3+             |  Average  |        Netaikoma        |       Netaikoma       |            None            |
+| Libre 1/14 days/Pro         | Netaikoma |        Netaikoma        |       Vidurkis        |         Netaikoma          |
+| Libre 2/2+ (EU)             | Vidurkis  |          Nėra           |       Vidurkis        |            Nėra            |
+| Libre 2/2+/3/3+             | Vidurkis  |        Netaikoma        |       Netaikoma       |            Nėra            |
