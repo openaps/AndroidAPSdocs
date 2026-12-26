@@ -101,7 +101,7 @@ Tandem: t:Mobi ([홈페이지](https://www.tandemdiabetes.com/))
 
 - 볼러스 설정
 
-**Good to have**
+**있으면 좋은 기능**
 
 - 볼러스 취소
 - 기저 프로파일 읽기(거의 필수)
@@ -115,6 +115,6 @@ Tandem: t:Mobi ([홈페이지](https://www.tandemdiabetes.com/))
 - 이력 읽기
 - TDD 읽기
 
-### Other pumps support
+### 다른 펌프 지원
 
 상태를 알고 싶은 다른 펌프가 있으면 Discord에서 문의하십시오.
