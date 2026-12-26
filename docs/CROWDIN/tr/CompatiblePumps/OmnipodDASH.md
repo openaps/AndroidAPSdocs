@@ -189,7 +189,7 @@ Pompa ekranının altındaki düğmeler Pod'un durumuna göre değişir. Yalnız
 - **Alarmları Sustur:** Pod'un alarm bip seslerini durdurur (örneğin Pod süre sonu veya düşük rezervuar). Yalnızca Pod'da etkin bir alarm varken gösterilir. Bkz. [Pod Alarmlarını Susturma](#omnipod-dash-silencing-pod-alerts).
 
 - **İletime devam et:** Askıya alınmış bir Pod'da insülin iletimine devam eder. Yalnızca iletim askıya alındığında gösterilir. Bkz. [İnsülin İletimine Devam Etme](#omnipod-dash-resuming-insulin-delivery).
-  - ***Askıya al** düğmesi yoktur. İnsülin iletimini bir süreliğine durdurmak için ana ekrandaki [döngü simgesinden](#AapsScreens-loop-status) **Pompa bağlantısını kes**'i kullanın: bkz. [Pompanın bağlantısını kesme](#pumps-cannulas-disconnecting).*
+  - ***Askıya al** düğmesi yoktur. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
 
 - **Saati ayarla:** Bazal **Profilinizi** yeniden göndererek Pod'u telefonunuzun saat dilimine göre günceller. Yalnızca Pod'un saat dilimi telefonunuzun saat diliminden farklı olduğunda gösterilir.
 
@@ -533,7 +533,7 @@ Bluetooth bağlantılarıyla, pompa/Pod bağlantısının kopmasıyla veya etkin
 
 ### İletim askıya alındı
 
-  - DASH pompa ekranında **Askıya al** düğmesi yoktur. İnsülin iletimini bir süreliğine durdurmak için ana ekrandaki [döngü simgesine](#AapsScreens-loop-status) basın ve ihtiyacınız olan süreyle **Pompa bağlantısını kes**'i seçin. **AAPS**, Pod'da sıfır **GBO** ayarlar ve **AİNS** değerinizi doğru tutar. Bkz. [Pompanın bağlantısını kesme](#pumps-cannulas-disconnecting).
+  - DASH pompa ekranında **Askıya al** düğmesi yoktur. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS**, Pod'da sıfır **GBO** ayarlar ve **AİNS** değerinizi doğru tutar. Bkz. [Pompanın bağlantısını kesme](#pumps-cannulas-disconnecting).
   - **Profil değişimleri** sırasında DASH, yeni bazal **Profili** ayarlamadan önce iletimi askıya almak zorundadır. İki komut arasında iletişim başarısız olursa, iletim askıya alınabilir. Bu olduğunda:
      - Bazal, SMB, Manuel bolus vb. içeren insülin iletimi olmayacaktır.
      - Komutlardan birinin onaylanmadığına dair bir bildirim olabilir: bu, hatanın ne zaman gerçekleştiğine bağlıdır.
