@@ -41,13 +41,13 @@ Gradle sürümü kaynak koda bağlıdır. Kaynak kodu indirirken / güncellerken
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
+    <th class="tg-baqh">İşletim Sistemi (Sadece 64 bit)</th>
     <td class="tg-baqh">Windows 10 veya üstü</td>
     <td class="tg-baqh">macOS 12 veya üstü</td>
     <td class="tg-baqh">Gnome, KDE veya Unity DE destekleyen herhangi bir Linux dağıtımı;&nbsp;&nbsp;GNU C Library (glibc) 2.31 veya üstü</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
+    <th class="tg-baqh"><p align="center">CPU (Sadece 64 bit)</th>
     <td class="tg-baqh"><a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">Sanallaştırma desteği</a> (Intel VT-x veya AMD-V) BIOS'ta etkin olan, 2017 veya daha yeni bir x86_64 işlemci (Intel 8. nesil Core i5, AMD Ryzen veya daha yenisi)</td>
     <td class="tg-baqh">Apple Silicon (M1 veya daha yenisi) ya da 6. nesil Intel Core veya daha yenisi (Intel Mac desteği aşamalı olarak kaldırılıyor)</td>
     <td class="tg-baqh">Sanallaştırma desteği (Intel VT-x veya AMD-V) BIOS'ta etkin olan, 2017 veya daha yeni bir x86_64 işlemci (Intel 8. nesil Core i5, AMD Ryzen veya daha yenisi)</td>
@@ -57,16 +57,16 @@ Gradle sürümü kaynak koda bağlıdır. Kaynak kodu indirirken / güncellerken
     <td class="tg-baqh" colspan="3"><p align="center">16 GB veya daha fazla (8 GB yalnızca Android Studio için kesin en düşük değerdir, 32 GB önerilir)</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">En az 32 GB boş alan. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Depolama alanı</th>
+    <td class="tg-baqh" colspan="3"><p align="center">En az 32 GB boş alan. SSD önerilir.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
+    <th class="tg-baqh"><p align="center">Çözünürlük</th>
     <td class="tg-baqh" colspan="3"><p align="center">En az 1280 x 800 (1920 x 1080 önerilir)<br></td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <th class="tg-baqh"><p align="center">İnternet</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Geniş bant</td>
   </tr>
 </tbody>
 </table>
@@ -181,7 +181,7 @@ Android Studio'nun geliştirilmesine yardım etmek isteyip istemediğiniz sorula
 
 Karşılama ekranı sizi Android Studio kurulumuna davet eder. "Next" (İleri) düğmesine basın.
 
-![Welcome](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
+![Hoş geldiniz](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
 
 Kurulum türü olarak "Standard" (standart) seçin.
 
@@ -251,14 +251,14 @@ Dizini not edin. Kaynak kodunuz orada saklanır!
 
 Bir noktada Android Studio kapanıp yeniden açılacaktır. Projeye güvenmek isteyip istemediğiniz sorulabilir. "Trust project" (projeye güven) seçeneğine tıklayın:
 
-  ![Trust project](../images/Building-the-App/035_TrustProject.png)
+  ![Projeye güven](../images/Building-the-App/035_TrustProject.png)
 
 
 Yalnızca Windows kullanıcıları için: Güvenlik duvarınız izin isterse erişim izni verin:
 
  ![Java için güvenlik duvarı izni](../images/Building-the-App/AndroidStudio361_18.png)
 
-After the repository is cloned successfully, Android Studio will open the cloned project.
+Depo başarıyla klonlandıktan sonra, Android Studio klonlanan projeyi açacaktır.
 
 (computerbuild-NewUI)=
 ```{admonition} New UI
@@ -318,7 +318,7 @@ Otomatik ayar başarılı olursa, **Git**'in mevcut sürümü yolun yanında gö
 * klasör simgesine (1) tıklayın ve **git.exe**'nin [daha önce](#BuildingAaps-steps-for-installing-git) yüklendiği dizine elle gidin
 * Ayarlarınızı **Test** düğmesiyle doğrulayın!
 
-  ![Git not found](../images/Building-the-App/039_GitTestError.png)
+  ![Git bulunamadı](../images/Building-the-App/039_GitTestError.png)
 
 (Building-APK-generate-signed-apk)=
 ### İmzalı ("signed") AAPS APK'sını oluşturun
@@ -341,7 +341,7 @@ Menü çubuğunu açmak için sol üstteki hamburger menüye tıklayın. **Build
 
 "Android App Bundle" yerine "APK" (1) seçeneğini seçin ve "Next" (ileri) (2) düğmesine tıklayın:
 
-![APK instead of bundle](../images/Building-the-App/041_APK.png)
+![Bundle yerine APK](../images/Building-the-App/041_APK.png)
 
 Sonraki ekranda "Module" değerinin "AndroidAPS.app" (1) olarak ayarlandığından emin olun. ".app" öncesindeki kısım, kodu klonladığınız klasörün adıdır.
 
@@ -408,7 +408,7 @@ Sonraki ekranda "fullRelease" (1) oluşturma varyantını seçin ve "Create" (ol
 
 Android Studio şimdi **AAPS** apk'sını oluşturacak. Sağ altta "Gradle Build running" (gradle oluşturma çalışıyor) (2) yazısı görünür. İşlem, bilgisayarınıza ve internet bağlantınıza bağlı olarak biraz zaman alır, bu yüzden **sabırlı olun!** Oluşturmanın ilerlemesini izlemek isterseniz Android Studio'nun altındaki küçük çekiç simgesine, "build"e (1) tıklayın:
 
-![Gradle Running](../images/Building-the-App/046_BuildRunning.png)
+![Gradle Çalışıyor](../images/Building-the-App/046_BuildRunning.png)
 
 Şimdi oluşturmanın ilerlemesini izleyebilirsiniz:
 
