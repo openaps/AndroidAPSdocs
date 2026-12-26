@@ -862,7 +862,7 @@ Les pods tombent parfois en panne pour des raisons variées, y compris des probl
 
 ### Éviter les pannes de pod avec l'erreur 49
 
-Cet échec est lié à un état du pod incorrect pour une commande ou à une erreur lors d'une commande d'injection d'insuline. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Cet échec est lié à un état du pod incorrect pour une commande ou à une erreur lors d'une commande d'injection d'insuline. Nous recommandions auparavant de régler la synchronisation Nightscout sur *envoi uniquement* pour éviter d'éventuelles défaillances. À partir d'**AAPS** 4.0.2, c'est toujours le cas et il n'y a rien à régler (voir [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Alertes Pompe hors de portée
 
