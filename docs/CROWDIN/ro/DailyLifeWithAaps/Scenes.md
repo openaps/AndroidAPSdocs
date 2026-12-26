@@ -1,7 +1,7 @@
 (scenes)=
 # Scenarii (presetări pentru situații)
 
-A **scene** is a named preset that applies a **bundle of actions at once** — for example a *Sleep*, *Exercise* or *Sick Day* preset that switches your profile, sets a temporary target, toggles SMB and adds a care-portal note with a single tap, optionally for a set duration.
+Un **scenariu** este o presetare cu nume care aplică **un set de acțiuni deodată** — de exemplu, o presetare *Somn*, *Activitate fizică* sau *Zi de boală* care schimbă profilul, setează o țintă temporară, pornește sau oprește SMB și adaugă o notă în careportal, cu o singură apăsare, opțional pentru o durată stabilită.
 
 ```{contents} Table of contents
 :depth: 2
@@ -12,21 +12,21 @@ A **scene** is a named preset that applies a **bundle of actions at once** — f
 
 ## Ce este un scenariu
 
-Instead of changing several things by hand every time a recurring situation comes up, you set them up once as a scene and activate it with one tap. A scene can bundle any of these actions:
+În loc să schimbați manual mai multe lucruri de fiecare dată când apare o situație care se repetă, le setați o singură dată ca scenariu și îl activați cu o singură apăsare. Un scenariu poate include oricare dintre aceste acțiuni:
 
-- **Profile switch** — switch profile and/or scale it by percentage (e.g. 70 %).
+- **Schimbare de profil** — schimbați profilul și/sau îl modificați procentual (de ex. 70 %).
 - **Țintă temporară** — setați o țintă temporară (de ex. *Exercițiu fizic*, *Mănânc în curând* sau o valoare personalizată).
 - **SMB pornit/oprit** — activați sau dezactivați super-micro-bolusurile cât timp scenariul este activ.
-- **Loop mode** — change the running mode (e.g. to a more conservative mode).
-- **Care-portal note** — log an event (e.g. *Exercise*, *Sickness*) so it shows on the graph and in Nightscout.
+- **Modul buclei** — schimbați modul de funcționare (de ex. într-un mod mai prudent).
+- **Notă în careportal** — înregistrați un eveniment (de ex. *Activitate fizică*, *Boală*) astfel încât să apară pe grafic și în Nightscout.
 
-A scene also has a **duration** — a fixed time (minutes/hours/days) or *Indefinite (manual end)* — and an **end action** that runs when it finishes: either a **notification**, or it can **chain** into another scene (for example *Sick Day → Exercise*).
+Un scenariu are și o **durată** — un timp fix (minute/ore/zile) sau *Nedefinit (sfârșit manual)* — și o **acțiune de final** care rulează când se termină: fie o **notificare**, fie poate **continua** cu alt scenariu (de exemplu *Zi de boală → Activitate fizică*).
 
 ---
 
 ## Gestionarea scenariilor
 
-Open **Manage → Scenes** to see, create, edit, enable/disable and reorder your scenes.
+Deschideți **Gestionați → Scenarii** pentru a vedea, crea, edita, activa/dezactiva și reordona scenariile.
 
 ![Ecranul de gestionare a scenariilor](../images/v4/Scenes/scenes_list.png)
 
@@ -34,10 +34,10 @@ Fiecare card de scenariu arată:
 
 - o **casetă de bifare** pentru a activa/dezactiva scenariul,
 - o **pictogramă** și un **nume**,
-- a summary — *“N actions, duration”*, and the **→ chained scene** if it chains into another one,
-- and three buttons: **▶ activate**, **✏️ edit**, **🗑️ delete**.
+- un rezumat — *„N acțiuni, durată”* — și **→ scenariul de continuare**, dacă scenariul continuă cu altul,
+- și trei butoane: **▶ activare**, **✏️ editare**, **🗑️ ștergere**.
 
-Tap the **+** button to create a new scene.
+Apăsați butonul **+** pentru a crea un scenariu nou.
 
 ---
 
@@ -45,23 +45,23 @@ Tap the **+** button to create a new scene.
 
 ### Porniți de la un șablon
 
-To **create** a scene, tap the **+** button on the Scenes screen. The first step is **Start from template**: pick a ready-made scene for a common situation — *Exercise*, *Sick Day*, *Sick Day — Vomiting*, *Sleep*, *Post-exercise Night*, *Pre-meal*, *Alcohol*, *Driving*, *Bathing*, *Luteal Phase*, *Hot Weather*, *Medical Procedure* — or start from a *Blank* scene. Each template **pre-fills the recommended actions** and you can adjust everything in the following steps. For example, the *Sleep* template lasts 8 hours and sets a temporary target: it selects your *Custom* temp target preset if you have one, otherwise you choose a preset in the *Temporary target* step.
+Pentru a **crea** un scenariu, apăsați butonul **+** de pe ecranul Scenarii. Primul pas este **Porniți de la șablon**: alegeți un scenariu gata făcut pentru o situație obișnuită — *Activitate fizică*, *Zi de boală*, *Zi de boală - Vărsături*, *Somn*, *Noapte după efort fizic*, *Înainte de masă*, *Alcool*, *Șofat*, *Baie sau duș*, *Faza luteală*, *Vreme fierbinte*, *Procedură medicală* — sau porniți de la un scenariu *Necompletat*. Fiecare șablon **completează în prealabil acțiunile recomandate**, iar în pașii următori puteți ajusta orice. De exemplu, șablonul *Somn* durează 8 ore și setează o țintă temporară: selectează presetarea dumneavoastră de țintă temporară *Personalizat*, dacă aveți una, altfel alegeți o presetare în pasul *Țintă temporară*.
 
 ![„Porniți de la șablon” — alegeți un punct de plecare](../images/v4/Scenes/templates_picker.png)
 
-After you pick a template, its purpose is explained — *when* and *why* to use it — before you continue:
+După ce alegeți un șablon, este explicat scopul lui — *când* și *de ce* se folosește — înainte de a continua:
 
 ![Explicația unui șablon](../images/v4/Scenes/template_explanation.png)
 
-### Step through the actions
+### Parcurgeți acțiunile pas cu pas
 
-Restul editorului este un asistent scurt, **pas cu pas**. Each step is one action type with an *“Include … in scene”* switch — turn it on only for the actions you want this scene to perform, and leave the rest off.
+Restul editorului este un asistent scurt, **pas cu pas**. Fiecare pas este un tip de acțiune, cu un comutator *„Includeți … în scenariu”* — activați-l doar pentru acțiunile pe care doriți să le execute acest scenariu și lăsați-l oprit pentru restul.
 
-![The scene editor — the Profile switch step](../images/v4/Scenes/scene_editor.png)
+![Editorul de scenarii — pasul Schimbare de profil](../images/v4/Scenes/scene_editor.png)
 
-Work through the steps with **Next**/**Back**: *Profile switch*, *Temporary target*, *SMB*, *Loop mode*, *Care-portal note*, then the **duration**, the **end action** (notify or chain into another scene), and finally the scene's **name and icon**. Salvați când ați terminat. (To **edit** an existing scene, tap its **✏️** button — you go straight into these steps.)
+Parcurgeți pașii cu **Următor**/**Înapoi**: *Schimbare de profil*, *Țintă temporară*, *SMB*, *Modul buclei*, *Notă în careportal*, apoi **durata**, **acțiunea de final** (notificare sau continuare cu alt scenariu) și, în sfârșit, **numele și pictograma** scenariului. Salvați când ați terminat. (Pentru a **edita** un scenariu existent, apăsați butonul **✏️** al acestuia — ajungeți direct în acești pași.)
 
-Each step starts with a short explanation of what the action does. Pașii arată astfel, aici cu șablonul *Activitate fizică*:
+Fiecare pas începe cu o scurtă explicație a ceea ce face acțiunea. Pașii arată astfel, aici cu șablonul *Activitate fizică*:
 
 **Țintă temporară** — alegeți una dintre presetările dumneavoastră de țintă temporară:
 
@@ -71,7 +71,7 @@ Each step starts with a short explanation of what the action does. Pașii arată
 
 ![Pasul SMB](../images/v4/Scenes/scene_editor_step4.png)
 
-**Running mode** — optionally change the loop mode:
+**Mod de funcționare** — opțional, schimbați modul buclei:
 
 ![Pasul Mod de funcționare](../images/v4/Scenes/scene_editor_step5.png)
 
@@ -79,11 +79,11 @@ Each step starts with a short explanation of what the action does. Pașii arată
 
 ![Pasul Careportal](../images/v4/Scenes/scene_editor_step6.png)
 
-**Duration** — how long the scene stays active; 0 means until you end it yourself:
+**Durată** — cât timp rămâne activ scenariul; 0 înseamnă până îl încheiați dumneavoastră:
 
 ![Pasul Durată](../images/v4/Scenes/scene_editor_step7.png)
 
-**Follow-up scene** — optionally the scene that starts when this one ends:
+**Scenariu de continuare** — opțional, scenariul care pornește când se termină acesta:
 
 ![Pasul Scenariu de continuare](../images/v4/Scenes/scene_editor_followup.png)
 
@@ -95,87 +95,87 @@ Each step starts with a short explanation of what the action does. Pașii arată
 
 ## Activarea unui scenariu
 
-Activate a scene from the **Scenes** list (the **▶** button) or from the **Scenes** entry in the bottom navigation. In the **Scenes** sheet of the bottom navigation, each scene shows the same summary as in the Scenes list, and the **pencil** at the top of the sheet opens **Manage → Scenes** to create or edit your scenes.
+Activați un scenariu din lista **Scenarii** (butonul **▶**) sau din intrarea **Scenarii** din navigarea de jos. În foaia **Scenarii** din navigarea de jos, fiecare scenariu arată același rezumat ca în lista Scenarii, iar **creionul** din partea de sus a foii deschide **Gestionați → Scenarii** pentru a crea sau edita scenariile.
 
-![The Scenes sheet of the bottom navigation](../images/v4/Scenes/scenes_sheet.png)
+![Foaia Scenarii din navigarea de jos](../images/v4/Scenes/scenes_sheet.png)
 
 Dacă [protecția bolusului](#Preferences-protection) este activată, **AAPS** o cere înainte ca un scenariu să înceapă sau să se încheie. Pentru modificarea unui scenariu este nevoie în schimb de [protecția setărilor](#Preferences-settings-protection).
 
-Before anything is applied you get a **confirmation** that lists exactly what the scene will do, so you can review it:
+Înainte de a se aplica ceva, primiți o **confirmare** care listează exact ce va face scenariul, pentru a o putea verifica:
 
-![Scene activation confirmation, listing the bundled actions](../images/v4/Scenes/scene_confirmation.png)
+![Confirmarea activării scenariului, cu lista acțiunilor incluse](../images/v4/Scenes/scene_confirmation.png)
 
-If the scene chains into another one, the confirmation ends with **→** and the name of that follow-up scene, the same way it is shown in the Scenes list.
+Dacă scenariul continuă cu altul, confirmarea se termină cu **→** și numele scenariului de continuare, la fel ca în lista Scenarii.
 
-When you start the scene from the **Scenes** entry of the bottom navigation, the confirmation is a simpler dialog with the same list of actions. Apăsați **OK** pentru a activa:
+Când porniți scenariul din intrarea **Scenarii** din navigarea de jos, confirmarea este un dialog mai simplu, cu aceeași listă de acțiuni. Apăsați **OK** pentru a activa:
 
-![Scene confirmation when started from the bottom navigation](../images/v4/Scenes/scene_confirmation_from_sheet.png)
+![Confirmarea scenariului când este pornit din navigarea de jos](../images/v4/Scenes/scene_confirmation_from_sheet.png)
 
-After you confirm, the actions are applied and the **active scene** is shown at the top of the overview with an **End Scene** button. If the scene chains into another one, the banner also names that follow-up scene:
+După ce confirmați, acțiunile sunt aplicate, iar **scenariul activ** este afișat în partea de sus a vederii de ansamblu, cu un buton **Încheiați scenariul**. Dacă scenariul continuă cu altul, bannerul indică și numele scenariului de continuare:
 
-![The active-scene banner on the overview, with the End Scene button](../images/v4/Scenes/scene_active_banner.png)
+![Bannerul scenariului activ din vederea de ansamblu, cu butonul Încheiați scenariul](../images/v4/Scenes/scene_active_banner.png)
 
 Acțiunile scenariului rămân în vigoare până când:
 
-- its **duration** ends (the **end action** runs — a notification, or it chains into the next scene), or
-- you tap **End Scene** to end it manually. If the scene chains into another one, you get two choices: **Skip to** the follow-up scene (the active scene ends and the follow-up starts now), or **End Scene** (the active scene ends and the follow-up does not start).
+- se termină **durata** lui (rulează **acțiunea de final** — o notificare sau continuarea cu scenariul următor), sau
+- apăsați **Încheiați scenariul** pentru a-l încheia manual. Dacă scenariul continuă cu altul, aveți două opțiuni: **Săriți la** scenariul de continuare (scenariul activ se încheie, iar cel de continuare pornește acum) sau **Încheiați scenariul** (scenariul activ se încheie, iar cel de continuare nu pornește).
 
 Un scenariu fără continuare vă cere doar să confirmați:
 
 ![Dialogul Încheiați scenariul](../images/v4/Scenes/scene_end_dialog.png)
 
-Ending a scene **reverts** the changes it made (for example the profile switch and temp target it started). The **End Scene** dialog lists what will be undone, for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Careportal entries made by the scene stay: the dialog then says *CarePortal entries will not be reverted*. The confirmation asks *End scene "..." and revert changes?* and lists what will be undone, one line per change: for example *Cancel temporary target*, *Revert profile change*, *Re-enable SMB* or *Cancel running mode override*. Care-portal notes stay: the list then ends with *CarePortal entries will not be reverted*. You get the same confirmation whether you end the scene from the banner on the main screen or from the Scenes screen.
+Încheierea unui scenariu **anulează** modificările făcute de el (de exemplu schimbarea de profil și ținta temporară pe care le-a pornit). Fereastra **Încheiați scenariul** afișează ce va fi anulat, de exemplu *Anulați ținta temporară*, *Reveniți la profilul de dinainte de schimbare*, *Reactivați SMB* sau *Anulați modificarea modului de funcționare*. Intrările Careportal create de scenariu rămân: în acest caz fereastra spune *Intrările din CarePortal nu vor fi readuse la starea anterioară*. Confirmarea întreabă *Încheiați scenariul "..." și anulați modificările?* și afișează ce va fi anulat, câte un rând pentru fiecare modificare: de exemplu *Anulați ținta temporară*, *Reveniți la profilul de dinainte de schimbare*, *Reactivați SMB* sau *Anulați modificarea modului de funcționare*. Notele din Careportal rămân: lista se încheie atunci cu *Intrările din CarePortal nu vor fi readuse la starea anterioară*. Primiți aceeași confirmare, fie că încheiați scenariul din bannerul de pe ecranul principal, fie din ecranul Scenarii.
 
-While a scene is active, the profile and the target on the main screen carry a small scene icon when the scene set them. The **Scenes** sheet of the bottom navigation stays available to start another scene:
+Cât timp un scenariu este activ, profilul și ținta de pe ecranul principal au o mică pictogramă de scenariu, dacă scenariul le-a setat. Foaia **Scenarii** din navigarea de jos rămâne disponibilă pentru a porni alt scenariu:
 
-![The Scenes sheet while a scene is active](../images/v4/Scenes/scenes_sheet_active.png)
+![Foaia Scenarii cât timp un scenariu este activ](../images/v4/Scenes/scenes_sheet_active.png)
 
-Când durata se termină de la sine, modificările sunt anulate imediat, iar bannerul se schimbă în **Scenariu încheiat**, cu un buton **Renunțați**. Dismissing only clears the banner from the screen — the scene itself is already over, so automation rules and a chained scene carry on without waiting for it.
+Când durata se termină de la sine, modificările sunt anulate imediat, iar bannerul se schimbă în **Scenariu încheiat**, cu un buton **Renunțați**. Renunțarea doar șterge bannerul de pe ecran — scenariul în sine s-a terminat deja, deci regulile de automatizare și un scenariu de continuare merg mai departe fără să aștepte.
 
 ---
 
 ## Declanșarea scenariilor din Automatizare
 
-A scene does not have to be started by hand — **Automation** can run it for you. When you add an action to an automation rule (**Manage → Automation**), the action picker has a **Scenes** category:
+Un scenariu nu trebuie pornit neapărat manual — **Automatizarea** îl poate rula pentru dumneavoastră. Când adăugați o acțiune la o regulă de automatizare (**Gestionați → Automatizare**), selectorul de acțiuni are o categorie **Scenarii**:
 
-- **Run scene** — activate a scene when the rule's triggers fire (for example at a set time, when you arrive somewhere, or when glucose crosses a threshold).
-- **Enable scene** / **Disable scene** — make a scene available (or unavailable) without activating it.
+- **Rulați scenariul** — activează un scenariu când se declanșează condițiile regulii (de exemplu la o oră stabilită, când ajungeți undeva sau când glicemia depășește un prag).
+- **Activați scenariul** / **Dezactivați scenariul** — fac un scenariu disponibil (sau indisponibil) fără a-l activa.
 
-![The “Scenes” actions in the Automation action picker](../images/v4/Scenes/automation_scene_action.png)
+![Acțiunile „Scenarii” din selectorul de acțiuni Automatizare](../images/v4/Scenes/automation_scene_action.png)
 
-Automation can also **react to** a scene: the trigger list includes a **Scene** trigger, so a rule can run only while a particular scene is active. Combined with a scene's **end action** (revert, notify, or chain into another scene), this lets scenes start, follow on and finish automatically.
+Automatizarea poate și să **reacționeze la** un scenariu: lista de condiții include o condiție **Scenariu**, astfel încât o regulă să ruleze doar cât timp este activ un anumit scenariu. Împreună cu **acțiunea de final** a unui scenariu (anulare, notificare sau continuare cu alt scenariu), aceasta permite scenariilor să pornească, să se succeadă și să se termine automat.
 
 ---
 
-## Scenes with Master/Client and a watch
+## Scenarii cu dispozitivul principal/client și cu un ceas
 
-The **currently active scene is synchronized** across all of your paired devices — activate it on one phone and the others show it too.
+**Scenariul activ în prezent este sincronizat** pe toate dispozitivele dumneavoastră asociate — îl activați pe un telefon, iar celelalte îl afișează și ele.
 
-A paired **client** (**AAPSClient**) can also activate or end a scene: the request is sent to the **master**, which authors the confirmation and applies the scene on its own state. See [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for how that works.
+Un **client** asociat (**AAPSClient**) poate de asemenea să activeze sau să încheie un scenariu: cererea este trimisă către **dispozitivul principal**, care creează confirmarea și aplică scenariul în starea proprie. Vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md) pentru detalii despre cum funcționează.
 
 (scenes-from-watch)=
 ### De pe un ceas Wear OS
 
-Scenes are available on a **Wear OS watch** as a **Scene tile**. Swipe to the **Scene** tile in the watch's tile carousel (add it from the carousel's tile list first if it isn't there yet) and tap the scene you want to start:
+Scenariile sunt disponibile pe un **ceas Wear OS** ca **panou (tile) Scenariu**. Glisați până la panoul **Scenariu** în caruselul de panouri al ceasului (adăugați-l mai întâi din lista de panouri a caruselului, dacă nu este încă acolo) și apăsați scenariul pe care doriți să îl porniți:
 
 ![Panoul Scenariu pe un ceas Wear OS](../images/v4/Scenes/scene_watch_tile.png)
 
-The tile has four slots. By default each slot fills itself **automatically** with the next of your enabled scenes, in the order they have on the phone. To choose yourself, **long-press the tile** and open its settings: for each of the four slots you can keep **Automatic**, pin a **specific scene**, or select **None** to leave the slot empty. A slot pinned to a scene that has since been deleted or disabled shows **Unavailable** — pick another scene for it.
+Panoul are patru locuri. Implicit, fiecare loc se completează **automat** cu următorul dintre scenariile dumneavoastră activate, în ordinea din telefon. Pentru a alege dumneavoastră, **apăsați lung panoul** și deschideți setările lui: pentru fiecare dintre cele patru locuri puteți păstra **Automat**, fixa un **anumit scenariu** sau selecta **Niciunul** pentru a lăsa locul gol. Un loc fixat pe un scenariu care a fost între timp șters sau dezactivat afișează **Indisponibil** — alegeți alt scenariu pentru el.
 
-The watch then shows a confirmation — tap **✓** to activate, or swipe back to cancel:
+Ceasul afișează apoi o confirmare — apăsați **✓** pentru a activa sau glisați înapoi pentru a anula:
 
 ![Confirmarea unui scenariu pe ceas](../images/v4/Scenes/scene_watch_confirm.png)
 
 La fel ca pe un client, **dispozitivul principal creează confirmarea și rulează scenariul**; ceasul doar transmite cererea (prin telefonul client, dacă ceasul este asociat cu un client).
 
-While a scene is running — or its **Scene ended** banner is still showing on the phone — the tile shows an **End** button with the name of the scene under it. Tap it to end the active scene, or to clear the leftover banner, from your wrist.
+Cât timp un scenariu rulează — sau bannerul **Scenariu încheiat** încă apare pe telefon — panoul afișează un buton **Încheiați**, cu numele scenariului dedesubt. Apăsați-l pentru a încheia scenariul activ sau pentru a șterge bannerul rămas, de la încheietura mâinii.
 
-If the running scene chains into another one, the tile also shows a **Skip** button with the name of the follow-up scene under it. These are the same two choices as on the phone:
+Dacă scenariul care rulează continuă cu altul, panoul afișează și un buton **Omiteți**, cu numele scenariului de continuare dedesubt. Sunt aceleași două opțiuni ca pe telefon:
 
-- **End** — the active scene ends. Confirmarea vă spune că scenariul de continuare nu va porni.
-- **Skip** — the active scene ends and the follow-up scene starts now. Confirmarea numește ambele scenarii.
+- **Încheiați** — scenariul activ se încheie. Confirmarea vă spune că scenariul de continuare nu va porni.
+- **Omiteți** — scenariul activ se încheie, iar scenariul de continuare pornește acum. Confirmarea numește ambele scenarii.
 
-The watch's [Loop Status screen](#WearOsSmartwatch-loop-status) also shows the active scene, the time it has left and its follow-up.
+[Ecranul Stare buclă](#WearOsSmartwatch-loop-status) al ceasului afișează și scenariul activ, timpul rămas și scenariul lui de continuare.
 
 ---
 
