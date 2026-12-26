@@ -117,8 +117,8 @@ Dexcom G7, ONE+ ve Stelo uygulamalarından gelen ölçümler [güvenilir bir KŞ
 
 Bu sayfadaki diğer yöntemlerle karşılaştırıldığında Bildirim okuyucunun sınırları vardır:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Uygulamadan eğilim oku gelmez**: **AAPS**, eğilimi son 4 ila 15 dakikadaki ölçümlerinizden kendisi hesaplar. Bir boşluktan hemen sonra gelen ölçümde eğilim oku olmaz.
+- **Eksik verileri doldurma (backfill) yok**: telefon kapalıyken veya menzil dışındayken kaçırılan ölçümler kaybolur.
 - Her ölçüm, sensör ölçümünün tam zamanını değil, bildirimin göründüğü zamanı alır.
 - Yalnızca 40 ile 405 mg/dL (2,2 ile 22,5 mmol/L) arasındaki değerler okunur. "LOW" ve "HIGH" okunmaz.
 - Stelo 15 dakikada bir ölçüm verir.
