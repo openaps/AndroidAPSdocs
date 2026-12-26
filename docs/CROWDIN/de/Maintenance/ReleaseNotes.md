@@ -71,6 +71,13 @@ Erscheinungsdatum: XX.12.2026
 Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profiländerungen oder Änderungen des Betriebsmodus mehr, die auf der Nightscout-Website oder in anderen Apps eingegeben wurden. Um Änderungen von einem anderen Smartphone aus vorzunehmen, nutze einen gekoppelten [AAPSClient](../RemoteFeatures/ClientMasterControl.md) und schalte auf dem Haupt-Smartphone **Client-Steuerung erlauben** ein.
 ```
 
+**Neu**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Geändert**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profilän
 
 **Beitragende**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Vollständiges Änderungsprotokoll: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
