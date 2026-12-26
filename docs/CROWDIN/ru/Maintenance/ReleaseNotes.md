@@ -71,6 +71,13 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
 Основной телефон больше не берет терапию, временные цели, изменения профиля и изменения режима работы, введенные на сайте Nightscout или в других приложениях. Чтобы вносить изменения с другого телефона, используйте сопряженный [AAPSClient](../RemoteFeatures/ClientMasterControl.md) и включите **Разрешить управление с клиентов** на основном телефоне.
 ```
 
+**Новое**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Изменено**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
 
 **Участники**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Полный список изменений: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
