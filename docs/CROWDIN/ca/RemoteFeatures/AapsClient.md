@@ -115,7 +115,7 @@ La pantalla d'inici del client mostra el llaç que seguiu:
 ![Pantalla d'inici d'AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **La glucèmia, els gràfics, l'IOB/COB i el perfil** vénen de Nightscout, tal com els ha enviat el dispositiu principal.
-- L'**estat del llaç** que es mostra és el **del dispositiu principal** (un client no té llaç propi). Fins que el client no rep de Nightscout el mode de funcionament del dispositiu principal, l'etiqueta del mode de funcionament mostra un **signe d'interrogació** (desconegut).
+- L'**estat del llaç** que es mostra és el **del dispositiu principal** (un client no té llaç propi). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - La **targeta d'estat** mostra el reservori i la pila **de la bomba seguida** i la bateria del telèfon que envia les dades, agafats de l'estat del dispositiu a Nightscout. Un client no té bomba, per tant no hi ha estat de bomba local ni gestió de la bomba enlloc de l'aplicació.
 - La barra inferior ofereix **Tractaments**, **Escenes** i **Gestionar** quan el client està emparellat (abans d'emparellar, només **Gestionar**). No hi ha pestanyes de bomba ni d'objectius.
 
