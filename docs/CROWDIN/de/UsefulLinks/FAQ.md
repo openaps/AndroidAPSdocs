@@ -397,7 +397,7 @@ Versuche zuerst den Knopf **RileyLink zurücksetzen** im Pumpen-Bildschirm (sieh
 
 #### Behandlungen, die ich auf der Nightscout-Website eingebe, werden nicht übernommen
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Gib sie stattdessen in einem gekoppelten **AAPSClient** ein.
+**AAPS** übernimmt Änderungen nur von gekoppelten Clients, nicht von der Nightscout-Website oder aus anderen Apps (siehe [Was der Master aus Nightscout übernimmt](#client-master-control-hardened-mode)). Gib sie stattdessen in einem gekoppelten **AAPSClient** ein.
 
 ### Alarme und Warnungen
 
