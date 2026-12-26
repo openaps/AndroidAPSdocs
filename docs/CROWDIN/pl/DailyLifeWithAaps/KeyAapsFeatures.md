@@ -180,7 +180,7 @@ To ustawienie jest dostępne, gdy włączona jest opcja „Włącz wrażliwość
 
 ### Włącz SMB
 
-Włącz, aby używać funkcji SMB. Jeśli jest wyłączone, **SMB** nie będą podawane.
+Włącz, aby używać funkcji SMB. Jeśli jest wyłączone, **SMB** nie będą podawane. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Po jej włączeniu pojawiają się nowe ustawienia.
 
