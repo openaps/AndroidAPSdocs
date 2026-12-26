@@ -180,7 +180,7 @@ Deze instelling is beschikbaar als "Gebruik dynamische gevoeligheid" of "Gebruik
 
 ### SMB toestaan
 
-Zet dit aan om SMB te gebruiken. Als dit uit staat, worden er geen **SMB's** gegeven.
+Zet dit aan om SMB te gebruiken. Als dit uit staat, worden er geen **SMB's** gegeven. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Als deze aan staat, komen er nieuwe instellingen beschikbaar.
 
