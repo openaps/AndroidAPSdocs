@@ -62,7 +62,7 @@ Quando è in corso un cambio profilo temporaneo, la scheda **ATTIVO** mostra la 
 
 I pulsanti in basso agiscono sul profilo **selezionato**: **➕ Aggiungi**, **✏️ Modifica**, **⧉ Clona** e **Cancella**, e il pulsante rotondo **▶ Attiva** a destra. Per sapere come compilare i quattro schemi nell'editor (IC / ISF / BAS / TARG), vedi [Il tuo profilo AAPS](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Clona** usa l'icona dei due quadrati, spesso usata per *copia*, ma qui non c'è niente da incollare: il duplicato si crea in un solo passo. Conferma *Clonare profilo "Normal"?* e un nuovo profilo chiamato *Normal copy* viene aggiunto in fondo al carosello e selezionato, pronto per **✏️ Modifica** (dove puoi anche rinominarlo). Non è la stessa cosa che clonare un **Cambio profilo** passato dalla cronologia dei Trattamenti: quello crea un nuovo profilo *con la percentuale e lo sfasamento temporale applicati*. Vedi [Conservare un cambio profilo per usarlo più avanti](#ProfileSwitch-keep-for-later).
+**⧉ Clona** usa l'icona dei due quadrati, spesso usata per *copia*, ma qui non c'è niente da incollare: il duplicato si crea in un solo passo. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). Non è la stessa cosa che clonare un **Cambio profilo** passato dalla cronologia dei Trattamenti: quello crea un nuovo profilo *con la percentuale e lo sfasamento temporale applicati*. Vedi [Conservare un cambio profilo per usarlo più avanti](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Solo il pulsante ▶ Attiva?** Le tue impostazioni sono protette, quindi la schermata si apre in sola lettura. Tocca la **✏️ matita** nella barra in alto e inserisci la password delle impostazioni. Vedi [La protezione delle impostazioni ora blocca anche le schermate di gestione](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Se il micro segnala una basale molto lontana dal tuo **Profilo**, **AAPS** manti
     
 
 Un cambio profilo non si fa solo da questa schermata. Lo stesso cambio può partire anche da un **orologio Wear OS**, da un **client** accoppiato (vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md)), da una **[scena](Scenes.md)** o da una regola di **Automazione**.
+
+While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
