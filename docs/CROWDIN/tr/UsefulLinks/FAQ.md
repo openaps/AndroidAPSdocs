@@ -277,7 +277,7 @@ Mühendislik modunu açmak için:
 
 İpucu: Mevcut bir günlük dosyasının bir kopyasını alın ve onu "engineering_mode" olarak yeniden adlandırın (not: dosya uzantısı olmayacak).
 
-### Objectives
+### Görevler
 
 #### Bir göreve takıldım ve yardıma ihtiyacım var.
 
