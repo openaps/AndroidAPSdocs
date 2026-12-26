@@ -14,12 +14,12 @@ I **AAPS** v4 trykker du på **menyen** (☰) **øverst til venstre** på hoveds
 
 ![Menyen øverst til venstre med valget Konfigurasjon](../images/v4/Configuration/configuration_menu.png)
 
-Plugins er gruppert etter **kategori** – for eksempel _Utjevning_, _Kalibrering_, _Sensitivitetsdeteksjon_, _APS_, _Kommunikasjon_ og _Generelt_. Hver rad viser kategorinavnet og, under det, de **aktiverte** pluginene som små brikker (f.eks. _APS → OpenAPS SMB_). Når mer enn tre plugins er aktivert, viser en **+N**-brikke hvor mange flere det er.
+Plugins er gruppert etter **kategori** – for eksempel _Utjevning_, _Kalibrering_, _Sensitivitetsdeteksjon_, _APS_, _Kommunikasjon_ og _Generelt_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- Trykk på en **plugin-brikke** for å åpne den pluginen direkte: dens egen skjerm, eller innstillingene hvis den ikke har noen skjerm.
-- Trykk på **resten av raden** for å åpne kategorien, der du slår plugins på eller av.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-Skjermen **Konfigurasjon** åpnes uten innstillingspassordet ditt. Hvis innstillingene dine er [beskyttet](#Preferences-settings-protection), spørres det om passordet når du åpner en kategori, fordi det er der plugins byttes.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![Konfigurasjonsskjermen med listen over plugin-kategorier](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Elementer **uten** ikonet settes **per enhet**. Det viktigste eksempelet er selv
 
 Hver plugin-skjerm kan åpnes på en av disse måtene (fanene og øye-avkrysningsboksen fra **AAPS** v3 er borte, se [Hva er endret i AAPS v4](#v4-changes)):
 
-- **Konfigurasjon** → trykk på pluginens brikke under kategorien, eller åpne kategorien og trykk **Åpne plugin**,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - **Administrer**-arket i navigasjonslinjen nederst, for skjermene du bruker mest (Profil, Insulininnstillinger, Pumpe, Automasjon, Mat …),
 - en [Hurtigstart](../DailyLifeWithAaps/QuickLaunch.md)-knapp som du legger til selv,
 - **søkefeltet** på hovedskjermen.
@@ -343,7 +343,7 @@ Velg type sensitivitetsdeteksjon. Mer informasjon om de ulike variantene finner 
 Du kan se sensitiviteten din på hovedskjermen i en [ekstra graf](#AapsScreens-section-g-additional-graphs), ved å velge SENS% og følge med på den hvite linjen. Merk: du må ha kommet til [opplæringsmål 8](#objectives-objective8) for at Sensitivitetsdeteksjon/[Autosens](#Open-APS-features-autosens) skal kunne justere insulinmengden automatisk. Før du når dette opplæringsmålet, vises Autosens-prosenten / linjen i grafen bare til informasjon.
 
 ### Absorpsjonsinnstillinger
-Hvis du bruker Oref1 med **SMB**, må du endre **min_5m_carbimpact** til 8. Verdien brukes bare når det er hull i **CGM**-målingene, eller når fysisk aktivitet «bruker opp» hele den stigningen i blodsukkeret som ellers ville fått **AAPS** til å bryte ned COB. Når [karbohydratabsorpsjonen](../DailyLifeWithAaps/CobCalculation.md) ikke kan beregnes dynamisk ut fra hvordan blodsukkeret ditt reagerer, legger den inn en standard nedbrytning av karbohydratene dine. Det er altså en sikkerhetsmekanisme.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Verdien brukes bare når det er hull i **CGM**-målingene, eller når fysisk aktivitet «bruker opp» hele den stigningen i blodsukkeret som ellers ville fått **AAPS** til å bryte ned COB. Når [karbohydratabsorpsjonen](../DailyLifeWithAaps/CobCalculation.md) ikke kan beregnes dynamisk ut fra hvordan blodsukkeret ditt reagerer, legger den inn en standard nedbrytning av karbohydratene dine. Det er altså en sikkerhetsmekanisme.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Velg APS-algoritmen du vil bruke til å justere behandlingen. Du kan se detaljen
 - [AutoISF](#Open-APS-features-auto-isf)
   - Eksperimentell algoritme for avanserte brukere. Den vises først når alle opplæringsmålene er fullført.
 
-Hvis du bytter fra AMA- til SMB-algoritmen, må _min_5m_carbimpact_ endres manuelt til **8** (standardverdi for SMB) i [Innstillinger → Absorpsjonsinnstillinger](#Preferences-min_5m_carbimpact).
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## Loop
 
