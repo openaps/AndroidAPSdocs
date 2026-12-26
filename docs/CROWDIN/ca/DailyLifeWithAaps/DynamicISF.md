@@ -121,19 +121,19 @@ Valor de **glucèmia** per sota del qual se suspèn la insulina (suspensió per 
 
 ### DynamicISF ajusta la sensibilitat
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+Amb DynamicISF, l'**ISF** sempre es calcula dinàmicament a partir de la **TDD** i de la glucèmia actual, tant si aquesta opció està activada com si no.
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+Aquesta opció (*«Ajustar els càlculs de sensibilitat quan es fa servir DynamicISF»*) substitueix Autosens només per a la basal i l'objectiu. Fa servir la relació entre la **TDD** de les darreres 24 h i la **TDD** mitjana de 7 dies per augmentar o reduir la taxa basal, igual que fa Autosens. Si les opcions per ajustar l'objectiu amb la sensibilitat estan activades, aquesta relació també ajusta l'objectiu.
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+La relació no s'aplica a l'**ISF**, perquè la fórmula de DynamicISF ja fa servir la **TDD**. Aplicar-la una altra vegada comptaria dues vegades el mateix canvi de sensibilitat.
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+Quan aquesta opció està desactivada, ni la basal ni l'objectiu s'ajusten segons la sensibilitat. Autosens es queda desactivat mentre DynamicISF està actiu.
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+Si no s'ha donat insulina en les darreres 24 hores (per exemple, la bomba ha estat apagada o amb una basal temporal zero durant tot un dia), la **TDD** de 24 h és 0. En aquest cas no es fa cap ajust i el llaç continua funcionant.
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+Un dia amb més carbohidrats del que és habitual fa pujar la **TDD** de 24 h. Llavors la relació ho interpreta com a resistència i puja la basal, encara que la vostra sensibilitat no hagi canviat realment.
 ```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
