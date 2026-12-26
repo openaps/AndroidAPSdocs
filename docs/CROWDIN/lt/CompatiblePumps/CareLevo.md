@@ -76,7 +76,7 @@ Patvirtinkite insuliną, kurį naudojate. Pompai reikia greito veikimo U-100 ins
 
 ### Pompos pripildymas insulinu
 
-Pripildykite pompą 50–300 V insulino, atsižvelgdami į tai, kiek laiko ją nešiosite. Jei reikia pildymo instrukcijų, paspauskite **Insulino pildymo vedlys**. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Pripildykite pompą 50–300 V insulino, atsižvelgdami į tai, kiek laiko ją nešiosite. Jei reikia pildymo instrukcijų, paspauskite **Insulino pildymo vedlys**. Tada bakstelėkite **Toliau** ir nustatykite, kiek insulino įpylėte; **AAPS** pagal tai rodo likusį insulino kiekį. **Insulino pildymo vedlys** švirkštui paruošti naudoja apie 1 ml oro ir 1 ml insulino, kaip ir oficialioje programėlėje.
 
 ### Pompos prijungimas
 
@@ -140,7 +140,7 @@ Insulino tiekimas sustabdytas. Veikite nedelsdami:
 * **Automatinis išjungimas**: pompa sustojo, nes į automatinio išjungimo įspėjimą nebuvo sureaguota. Paspauskite **Pradėti insulino tiekimą**, kad vėl būtų tiekiama valandinė bazė.
 * **Baigėsi pompos uždėjimo laikas**, **Savidiagnostika nepavyko**, **Pompos klaida**, **Užsikimšimas** ir **Adatos įvedimo klaida**: išjunkite pompą ir ją pakeiskite.
 
-### Alerts
+### Perspėjimai
 
 Insulino tiekimas tęsiamas, bet reikia jūsų dėmesio:
 
