@@ -56,7 +56,7 @@
 
 הסוכרת שלכם עשויה להיות שונה. יש לדון בכל יעד מוצע עם האנדוקרינולוג או עם הצוות הרפואי המטפל שלכם. בשימוש נכון, הסטטיסטיקה של AAPS יכולה להיות כלי יעיל למעקב אחר מגמות __רמת הסוכר בדם__ ולניטור ההתקדמות.
 
-![Statistics](../images/Maintenance/statistics3.png)
+![סטטיסטיקה](../images/Maintenance/statistics3.png)
 
 למטה, הכרטיס **זמן בטווח (TIR) של Dexcom** מציג סטטיסטיקה מפורטת של **TIR** ל-14 ימים.
 
@@ -64,7 +64,7 @@
 
 HbA1c: אומדן ההמוגלובין המסוכרר המתקבל, על סמך ממוצע מדידות CGM. זהו ערך להערכה בלבד, שעשוי לא להתאים לבדיקות HbA1c בדם.
 
-![Statistics](../images/Maintenance/statistics4.png)
+![סטטיסטיקה](../images/Maintenance/statistics4.png)
 
 (reviewing-statistics-agp)=
 ### לשונית גלוקוז: פרופיל גלוקוז אמבולטורי (AGP)
@@ -173,7 +173,7 @@ HbA1c: אומדן ההמוגלובין המסוכרר המתקבל, על סמך 
 
 ![פורטל הטיפולים](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+לשונית זו מציגה את כל ההערות והרשומות של פורטל הטיפולים שנרשמו ב-**AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### מצב הפעלה
