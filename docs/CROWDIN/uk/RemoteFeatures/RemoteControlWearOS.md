@@ -1,4 +1,6 @@
-# Керування AAPS за допомогою розумного годинника з Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@
     **Петля і телефон**
     
     * **Робочий режим** (`SMALL IMAGE` / `ICON`, відкриває _вибір робочого режиму_): поточний режим петлі як іконка: закрита петля, відкрита петля, зупинка базалу при низькому ГК, призупинено, від’єднано або вимкнено. Дотик відкриває вибір зі змінами режиму, дозволеними саме зараз, наприклад **Призупинити петлю**, **Від’єднати помпу**, **Відновити петлю** або **Знову під’єднати помпу**. Той самий вибір є в головному меню **AAPS** у пункті **Робочий режим**.
-    * **Батарея Uploader/телефона** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, відкриває _Статус_): батарея телефона з **AAPS** як шкала з іконкою батареї, як число або лише як іконка. Оновлюється разом з іншими даними **AAPS**, зазвичай кожні 5 хвилин з новим вимірюванням.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Оновлюється разом з іншими даними **AAPS**, зазвичай кожні 5 хвилин з новим вимірюванням.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     Вибір **Робочий режим**, відкритий з віджета, головного меню або плитки «Робочий режим»:
     
