@@ -81,7 +81,7 @@ Introduceți cantitatea de **Insulină** și **Durata**, apoi apăsați butonul 
 
 La pompa Insight, bolusul extins *nu este disponibil* dacă se folosește [emularea TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Cât timp rulează bolusul extins, bucla funcționează în modul **Buclă deschisă** (pictograma buclei de pe ecranul principal se schimbă), iar bucla închisă este pornită automat din nou când se termină bolusul extins:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Pictograma Buclă deschisă pe ecranul principal în timp ce rulează un bolus extins](../images/extended_bolus_main_screen.png)
 
