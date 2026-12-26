@@ -251,7 +251,7 @@ Nuotolinis bolusas neleidžiamas per 15 min. po paskutinės boluso komandos ar n
 | EXTENDED 2 120       | Taip    | Pradėti 2 V ištęstą bolusą 120 min.<br/>Tik [suderinamoms pompoms](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only). |
 | EXTENDED STOP/CANCEL | Taip    | Sustabdyti ištęstą bolusą                                                                                                                                    |
 
-### Profile
+### Profilis
 
 | Komanda        | Autent. | Funkcija ir *atsakymas*                                                                                                                                     |
 | -------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
