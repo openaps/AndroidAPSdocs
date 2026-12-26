@@ -14,12 +14,12 @@
 
 ![Меню вгорі ліворуч з пунктом «Конфігурація»](../images/v4/Configuration/configuration_menu.png)
 
-Плагіни згруповані за **категоріями** — наприклад, _Згладжування_, _Калібрування_, _Визначення чутливості_, _APS_, _Звʼязок_ і _Загальне_. У кожному рядку показано назву категорії, а під нею — **увімкнені** плагіни у вигляді маленьких чипів (наприклад, _APS → OpenAPS SMB_). Коли ввімкнено більше трьох плагінів, чип **+N** показує, скільки їх ще є.
+Плагіни згруповані за **категоріями** — наприклад, _Згладжування_, _Калібрування_, _Визначення чутливості_, _APS_, _Звʼязок_ і _Загальне_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- Торкніться **чипа плагіна**, щоб відкрити цей плагін напряму: його власний екран або, якщо екрана немає, його налаштування.
-- Торкніться **решти рядка**, щоб відкрити категорію, де ви вмикаєте або вимикаєте плагіни.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-Екран **Конфігурація** відкривається без пароля налаштувань. Якщо ваші налаштування [захищено](#Preferences-settings-protection), пароль запитується, коли ви відкриваєте категорію, бо саме там перемикають плагіни.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![Екран «Конфігурація» зі списком категорій плагінів](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@
 
 Кожен екран плагіна можна відкрити одним із цих способів (вкладок і прапорця з оком з **AAPS** v3 більше немає, див. [Що змінилося в AAPS v4](#v4-changes)):
 
-- **Конфігурація** → торкніться чипа плагіна під його категорією або відкрийте категорію і торкніться **Відкрити плагін**,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - панель **Керувати** в нижній навігації, для екранів, якими ви користуєтеся найчастіше (Профіль, Налаштування інсуліну, Помпа, Автоматизація, Їжа...),
 - кнопка [швидкого запуску](../DailyLifeWithAaps/QuickLaunch.md), яку ви додаєте самі,
 - **рядок пошуку** на головному екрані.
@@ -343,7 +343,7 @@ xDrip+ має власне калібрування. Калібруйте лиш
 Ви можете бачити свою чутливість на головному екрані на [додатковому графіку](#AapsScreens-section-g-additional-graphs): виберіть SENS% і стежте за білою лінією. Зверніть увагу: щоб визначення чутливості/[Autosens](#Open-APS-features-autosens) автоматично змінювало кількість введеного інсуліну, ви маєте бути на [Завданні 8](#objectives-objective8). До цього завдання відсоток Autosens / лінія на графіку показуються лише для інформації.
 
 ### Налаштування засвоєння
-Якщо ви використовуєте Oref1 зі **SMB**, вам потрібно змінити **min_5m_carbimpact** на 8. Це значення використовується лише під час пропусків у показах **CGM** або коли фізична активність «забирає» весь ріст глюкози крові, який інакше дозволив би **AAPS** зменшувати COB. Коли [засвоєння вуглеводів](../DailyLifeWithAaps/CobCalculation.md) не можна динамічно визначити за реакцією вашої крові, застосовується стандартне зменшення ваших вуглеводів. По суті, це захисний механізм.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Це значення використовується лише під час пропусків у показах **CGM** або коли фізична активність «забирає» весь ріст глюкози крові, який інакше дозволив би **AAPS** зменшувати COB. Коли [засвоєння вуглеводів](../DailyLifeWithAaps/CobCalculation.md) не можна динамічно визначити за реакцією вашої крові, застосовується стандартне зменшення ваших вуглеводів. По суті, це захисний механізм.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ xDrip+ має власне калібрування. Калібруйте лиш
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Експериментальний алгоритм для досвідчених користувачів. Він з'являється в списку лише після виконання завдань.
 
-Якщо ви переходите з алгоритму AMA на SMB, _min_5m_carbimpact_ потрібно вручну змінити на **8** (стандартне значення для SMB) у [Налаштування → Налаштування засвоєння](#Preferences-min_5m_carbimpact).
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## Петля
 
