@@ -152,7 +152,7 @@ CGM의 알려진 문제와 해결 방법에 대한 유용한 링크입니다.
 * [Accu-Chek Insight](#Accu-Chek-Insight-Pump-insight-specific-errors)
 * [CareLevo](#carelevo-alarms-and-notifications)
 * [DanaRS](#DanaRS-Insulin-Pump-dana-rs-specific-errors)
-* [Diaconn G8](#diaconn-g8-bluetooth-troubleshooting)
+* [디아콘 G8](#diaconn-g8-bluetooth-troubleshooting)
 * [EOPatch2](#eopatch2-alarms-and-warnings)
 * [Medtronic + RileyLink](#MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump)
 * [Medtrum Nano](#medtrum-nano-troubleshooting)
