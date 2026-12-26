@@ -53,7 +53,7 @@
   - _힌트_: 메인 화면에서 프로파일 이름을 눌러 **프로파일** 화면을 연 다음, **활성화**(▶) 버튼을 사용하여 퍼센트와 기간을 설정하십시오. 자세한 내용은 [프로파일 전환과 프로파일 퍼센트](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)를 참조하십시오.
   - _참고_: **AAPS**는 0.05U/hr 미만의 기저 주입량을 받아들이지 않습니다. **프로파일**에 0.05U/hr 이하의 주입량이 있으면, 이 작업을 완료하기 전에 기저 주입량이 더 높은 임시 **프로파일**을 만들어야 합니다. 이 작업을 완료한 후 평소의 **프로파일**로 다시 전환하십시오.
 - **AAPS**에서 1시간 동안 [펌프 연결을 해제](#AapsScreens-loop-status)하여 "샤워하기"를 시뮬레이션합니다.
-  - _힌트_: 메인 화면에서 루프 아이콘을 눌러 루프 대화 상자를 연 다음, **펌프 연결 해제** 아래에서 기간을 선택하십시오.
+  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
 - 펌프를 다시 연결하여 "샤워"를 끝내십시오.
   - _힌트_: "연결 해제됨" 아이콘을 눌러 루프 대화 상자를 다시 열고 **펌프 재연결**을 선택하십시오.
 - 기간이 10분인 사용자 지정 [**임시 목표**](../DailyLifeWithAaps/TempTargets.md)를 설정합니다.
@@ -89,7 +89,7 @@
 
 이 목표를 완료하는 데 필요한 최소 시간: **7일**. 이것은 필수 대기 시간입니다. 모든 기저 주입량 변경을 이미 실행했더라도 다음 **목표**로 넘어갈 수 없습니다.
 
-- 메인 화면에서 [루프 아이콘](#AapsScreens-loop-status)을 누르고 실행 모드로 **개방 루프**를 선택하여 개방 루프를 선택하십시오.
+- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
 - 7일 동안 임시 기저 주입량 제안을 최소 20번 직접 실행하십시오. 제안을 (실제) 펌프에 입력하고, AAPS에서 제안을 수락했다고 확인하십시오. 이 기저 주입량 조정이 **AAPS**와 **Nightscout**에 표시되는지 확인하십시오.
 - 필요할 때 [**임시 목표**](../DailyLifeWithAaps/TempTargets.md)를 사용하십시오. 저혈당을 처치한 후에는 미리 정의된 "저혈당 임시 목표"를 사용하여, 혈당이 반등할 때 시스템이 과잉 교정하지 않도록 하십시오.
 - 이 시점에 아직 [간단 모드](#preferences-simple-mode)를 사용하고 있다면, 지금 끄는 것이 좋습니다.
@@ -154,7 +154,7 @@
 ![음수 IOB의 예](../images/objectives/Objective6_negIOB.png)
 
 - 안전을 위해, 그리고 안전 여유를 두기 위해 목표 범위를 평소 목표보다 조금 높게 설정하십시오.
-- 메인 화면에서 루프 아이콘을 누르고 실행 모드로 **저혈당 주입 정지**를 선택하여 '저혈당 주입 정지' 모드를 활성화하십시오.
+- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
 - 개요 화면의 청록색 기저 텍스트나 개요 그래프의 청록색 기저 표시를 보고 활성 임시 기저를 확인하십시오.
 - 저혈당을 처치한 후 반등 시 기저를 늘릴 수 없으므로 일시적으로 혈당이 급상승할 수 있습니다.
 
@@ -165,7 +165,7 @@
 
 이 목표를 완료하는 데 필요한 최소 시간: **1일**. 이것은 필수 대기 시간입니다. 이 기간이 지나기 전에는 다음 **목표**로 넘어갈 수 없습니다.
 
-- 메인 화면에서 [루프 아이콘](#AapsScreens-loop-status)을 누르고 실행 모드로 **폐쇄 루프**를 선택하여 **폐쇄 루프**를 선택하십시오. 1일 동안 **폐쇄 루프**로 지내십시오.
+- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. 1일 동안 **폐쇄 루프**로 지내십시오.
 
 - 'SMB 최대 IOB'(OpenAPS에서는 'max-iob')를 0보다 천천히 높이면서, 자신에게 가장 잘 맞는 설정을 찾으십시오.
 
