@@ -261,11 +261,11 @@ Vraťte se na seznam pluginů a stiskněte „**DALŠÍ**“ pro přechod na dal
 
 Od verze 4 aplikace **AAPS** lze klientská zařízení s aplikací **AAPSClient** **spárovat** s tímto telefonem (**hlavním zařízením**) a ovládat ho podepsanými příkazy posílanými přes Nightscout. Toto je nový doporučený způsob, jak **AAPS** ovládat na dálku – úplné vysvětlení a nastavení najdete na stránce [Ovládání master ↔ klient](../RemoteFeatures/ClientMasterControl.md).
 
-Na této obrazovce teď nemusíte nic nastavovat. Klienty můžete kdykoli později spárovat v **Spravovat → Autorizovaní klienti**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Na této obrazovce teď nemusíte nic nastavovat. Klienty můžete kdykoli později spárovat v **Spravovat → Autorizovaní klienti**. Ovládání z klienta je vypnuté, dokud tam nezapnete **Povolit ovládání z klienta**. Pak přidáte klienta pomocí **QR kódu** (ten nastaví Nightscout i na klientovi) nebo pomocí **PINu** a přidělíte mu **roli**.
 
 - „**Autorizovaní klienti**“ – správa spárovaných klientských zařízení, která smí ovládat toto hlavní zařízení.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Obrazovka také vysvětluje, co tento telefon dělá s Nightscoutem: změny z jiných telefonů přebírá jen přes ovládání z klienta, ne z webu Nightscoutu ani z jiných aplikací, a do Nightscoutu nahrává všechna svá data. Chcete-li načíst historii do nového telefonu, použijte **Plnou synchronizaci** v NSClient. Viz [Co hlavní zařízení přebírá z Nightscoutu](#client-master-control-hardened-mode).
 
 ![Ovládání z klienta](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ K dispozici je mnoho zdrojů – projděte seznam a vyberte ten, který použív
 
 ![Zdroj glykémie](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". V příkladu níže je vybraný **BYODA**. Některé zdroje v tomto kroku nemají co nastavit, takže obvykle můžete rovnou přejít na další obrazovku:
+Jakmile zdroj vyberete, jeho karta se rozbalí a ukáže „**Otevřít plugin**“, čímž otevřete vlastní obrazovku zdroje. Zdroj, který má nastavení (například **xDrip+** nebo **BYODA**), ukazuje také „**Nastavení**“. V příkladu níže je vybraný **BYODA**. Některé zdroje v tomto kroku nemají co nastavit, takže obvykle můžete rovnou přejít na další obrazovku:
 
 ![Nastavení zdroje glykémie](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
