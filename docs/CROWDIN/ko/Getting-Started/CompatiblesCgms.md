@@ -69,7 +69,7 @@
 
 **AAPS**는 마지막으로 받은 **혈당** 값에 적힌 센서를 확인합니다. 어느 **혈당** 출처에서 온 값인지는 상관없습니다. **혈당** 출처를 바꾼 뒤에는 새 출처에서 첫 측정값이 들어온 다음에야 **SMB** "항상" 설정이 나타납니다.
 
-| Sensor          |                                                                        CGM 앱                                                                        |
+| 센서              |                                                                        CGM 앱                                                                        |
 | --------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------:|
 | Dexcom G6       |                           BYODA, xDrip (**Direct, Native**), <br/>Dexcom 앱 ([알림 읽기](#DexcomG6-notification-reader))                           |
 | Dexcom G7       | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (xDrip 없이 **xDrip broadcast**), <br/>Dexcom 앱 ([알림 읽기](#DexcomG7-notification-reader)) |
