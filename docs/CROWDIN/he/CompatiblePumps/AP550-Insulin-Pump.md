@@ -45,7 +45,7 @@ _הוראות אלה מיועדות להגדרת AAPS והמשאבה אם משת
 <table>
   <tr>
     <th>כפתור</th>
-    <th>Description</th>
+    <th>תיאור</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->
@@ -135,7 +135,7 @@ _הוראות אלה מיועדות להגדרת AAPS והמשאבה אם משת
 
 <table>
   <tr>
-    <th>Alarm</th>
+    <th>התראה</th>
     <th>משמעות / מה לעשות</th>
   </tr>
   <tr>
