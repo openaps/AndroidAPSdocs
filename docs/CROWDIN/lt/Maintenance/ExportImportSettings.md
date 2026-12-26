@@ -85,7 +85,7 @@ Eksportavę AAPS nustatymus į failą, galite atkurti konfigūraciją tokią, ko
 
 (ExportImportSettings-Settings-Export)=
 
-## Settings Export
+## Nustatymų eksportavimas
 
 ```{admonition} Where are preferences stored on my phone?
 :class: tip
