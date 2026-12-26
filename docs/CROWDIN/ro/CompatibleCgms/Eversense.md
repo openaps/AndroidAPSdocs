@@ -1,11 +1,11 @@
 # Eversense
 
-There are four different methods to access the readings from Eversense:
+Există patru metode diferite de a accesa citirile de la Eversense:
 
 - ESEL în mod companion
 - ESEL modificat
 - xDrip companion app
-- Notification Reader (built into **AAPS**)
+- Cititor notificări (încorporat în **AAPS**)
 
 ## ESEL
 
@@ -29,7 +29,7 @@ Citește datele din notificările aplicației Eversense (funcționează cu aplic
    - Dezactivați setarea "Obțineți date de la aplicația Eversense modificată"
    - Pentru completarea datelor lipsă (backfill): Activați "Umpleți datele lipsă de la eversensedms.com"
    - Furnizați ca adresă de e-mail și parolă datele de conectare Eversense
-3. Set "MM640g" as BG source in [**Configuration → BG Source**](#Config-Builder-bg-source).
+3. Setați „MM640g” ca sursă de glicemie în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source).
 
 ### Aplicația Eversense modificată
 
@@ -49,28 +49,28 @@ Citește datele din notificările aplicației Eversense (funcționează cu aplic
 
 ![Transmitere ESEL](../images/ESELpatch.png)
 
-If you run ESEL with a fresh installation of Eversense for the first time, it can take up to 15min until your first values appear in xDrip!
+Dacă rulați ESEL pentru prima dată cu o instalare nouă de Eversense, poate dura până la 15 minute până când primele valori apar în xDrip!
 
-4. Set "MM640g" as BG source in [**Configuration → BG Source**](#Config-Builder-bg-source).
+4. Setați „MM640g” ca sursă de glicemie în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source).
 
 ## xDrip
 
-xDrip can read notifications from the vendor app, like ESEL does. Completarea datelor lipsă (backfill) nu este disponibilă.
+xDrip poate citi notificările aplicației producătorului, ca ESEL. Completarea datelor lipsă (backfill) nu este disponibilă.
 
 - Descărcați și instalați xDrip: [xDrip](https://github.com/NightscoutFoundation/xDrip)
-- As data source in xDrip “Companion App” must be selected.
+- Ca sursă de date în xDrip trebuie selectat „Companion App”.
 - Selectați xDrip în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source).
-- Adjust the xDrip settings according to the explanations on the xDrip settings page [xDrip settings](../CompatibleCgms/xDrip.md).
+- Ajustați setările xDrip conform explicațiilor de pe [pagina de setări xDrip](../CompatibleCgms/xDrip.md).
 - Activați [Netezire exponențială](../CompatibleCgms/SmoothingBloodGlucoseData.md) în AAPS.
 
 ## Cititor notificări
 
-**AAPS** can read the glucose values directly from the notifications posted by the official Eversense app, without any other app in between. Completarea datelor lipsă (backfill) nu este disponibilă.
+**AAPS** poate citi valorile glicemiei direct din notificările publicate de aplicația oficială Eversense, fără nicio altă aplicație între ele. Completarea datelor lipsă (backfill) nu este disponibilă.
 
-This works with the **Eversense 365** app, both the US version and the version for other countries.
+Funcționează cu aplicația **Eversense 365**, atât cu versiunea din SUA, cât și cu versiunea pentru alte țări.
 
 - Selectați **Cititor notificări** în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source) și acordați **AAPS** acces la notificări când vi se cere.
-- Make sure the Eversense app shows the current glucose value in its notification.
+- Asigurați-vă că aplicația Eversense afișează valoarea curentă a glicemiei în notificarea ei.
 
 ```{warning}
 Frecvența citirii valorilor glicemiei nu este întotdeauna de 5 minute și pot apărea duplicate.
