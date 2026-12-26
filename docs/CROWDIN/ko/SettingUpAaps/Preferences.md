@@ -22,7 +22,7 @@
 
 ![설정 > 일반](../images/preferences/settings_general.png)
 
-**Units**
+**단위**
 
 - 원하는 대로 단위를 mmol/L 또는 mg/dL로 설정하십시오.
 
@@ -48,7 +48,7 @@
 
 **화면 켜짐 유지**
 
-- Android가 화면을 항상 켜진 상태로 유지하게 합니다. This is useful for presentations etc. But it consumes a lot of battery power. Therefore, it is recommended to connect the smartphone to a charger cable.
+- Android가 화면을 항상 켜진 상태로 유지하게 합니다. 이는 프레젠테이션 등에서 유용합니다. 하지만 배터리 전력을 많이 소모하게 됩니다. 따라서 스마트폰을 충전기 케이블에 연결하는 것이 좋습니다.
 
 **인스턴스 이름**
 
@@ -57,7 +57,7 @@
 - [Dual 워치 페이스](../WearOS/WearOsSmartwatch.md)에 표시됩니다.
 
 (Preferences-skin)=
-### Skin
+### 스킨
 
 **AAPS** 3.x의 스킨 선택(Original, Low resolution, Large display...)은 **AAPS** 4에는 더 이상 없습니다. 새 인터페이스는 화면에 자동으로 맞춰지며, 색 구성은 [외관](#preferences-appearance)에서 바꿀 수 있습니다.
 
@@ -67,7 +67,7 @@
 ![설정 > 외관](../images/preferences/settings_appearance.png)
 
 (Preferences-range-for-visualization)=
-### Range for visualization
+### 차트 표시 범위
 
 **AAPS** 메인 화면과 스마트워치의 혈당 그래프에 표시할 높은 선과 낮은 선을 선택하십시오. 표시용일 뿐이며, 혈당 목표 범위가 아닙니다. 예: 70 - 180 mg/dL 또는 3.9 - 10 mmol/L
 
@@ -92,7 +92,7 @@
 한 번도 입력하지 않은 사용자 지정 비밀번호나 PIN은 보안이 없는 것으로 간주됩니다: **AAPS**는 이를 묻지 않습니다.
 
 (Preferences-master-password)=
-### Master password
+### 마스터 비밀번호
 
 버전 2.7부터 설정이 암호화되므로, [설정 내보내기](../Maintenance/ExportImportSettings.md)를 하려면 반드시 필요합니다.
 
@@ -103,7 +103,7 @@
 ![마스터 비밀번호 설정](../images/preferences/master_password_dialog.png)
 
 (Preferences-settings-protection)=
-### Settings protection
+### 설정 보안
 
 - 비밀번호 또는 휴대폰의 생체 인증으로 설정을 보호하십시오(예: [아이가 **AAPS**를 사용하는 경우](../RemoteFeatures/RemoteMonitoring.md)). 이 기능을 켜면 설정과 관련된 화면에 들어갈 때마다 인증을 요청합니다.
 
@@ -193,7 +193,7 @@
 인슐린이 주입되기 전에 제안을 확인해야 합니다.
 
 (Preferences-default-temp-targets)=
-### Default temp targets
+### 임시 목표 기본값
 
 [임시 목표(TT)](../DailyLifeWithAaps/TempTargets.md)를 사용하면 일정 시간 동안 혈당 목표를 바꿀 수 있습니다. 기본 TT를 설정해 두면 활동, 식사 직전 등을 위해 목표를 쉽게 바꿀 수 있습니다.
 
@@ -216,7 +216,7 @@
 ![프라임/채우기 기본 양](../images/preferences/settings_prime_fill.png)
 
 (Preferences-status-lights)=
-### Status lights
+### 상태 등
 
 상태 등은 다음 항목을 눈으로 볼 수 있게 경고합니다:
 
@@ -231,7 +231,7 @@
 
 기준값을 바꾸려면 메인 화면의 상태 패널을 펼치고(상태 표시줄 오른쪽의 꺾쇠) "상태" 옆의 작은 **설정** 아이콘을 누르십시오:
 
-![Status lights](../images/preferences/status_lights.png)
+![상태 등](../images/preferences/status_lights.png)
 
 항목(**캐뉼라**, **인슐린**, **센서** 또는 **펌프 배터리**)을 누르면 그 항목의 경고 기준값과 위험 기준값이 열립니다:
 
@@ -340,7 +340,7 @@ AMA의 표준값은 3이고, SMB는 8입니다.
 - [autosens](#Open-APS-features-autosens) 비율의 최소값과 최대값을 정합니다.
 - 보통 표준값(최대 1.2, 최소 0.7)은 바꾸지 않아야 합니다.
 
-## Pump
+## 펌프
 
 ![설정 > 펌프](../images/preferences/settings_pump.png)
 
@@ -379,29 +379,29 @@ NSClientV3를 사용할 때는 모든 업로더가 Nightscout API v3를 사용�
 - 목표 1에서 더 진행되지 않으면 여기에 오타가 없는지 다시 확인하십시오.
 
 (Preferences-nsclient-synchronization)=
-### Synchronization
+### 동기화
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+**AAPS** 4.0.2부터는 동기화 설정이 없습니다. **AAPS**는 모든 데이터를 Nightscout에 업로드하고, Nightscout에서는 혈당(Nightscout가 혈당 출처일 때), 음식 목록, **전체 동기화**의 데이터만 받습니다. [마스터가 Nightscout에서 받는 것](#client-master-control-hardened-mode)을 참조하십시오.
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+웹소켓은 Nightscout와의 연결을 열어 두므로 데이터와 명령이 즉시 도착합니다. **AAPSClient**는 항상 웹소켓을 사용합니다. 메인 휴대폰은 **클라이언트 제어 허용**이 켜져 있거나 Nightscout가 혈당 출처일 때만 웹소켓을 사용하며, 그렇지 않으면 5분마다 Nightscout를 확인합니다.
 
-### Alarm options
+### 알람 옵션
 
-![Alarm options](../images/preferences/settings_nsclient_alarms.png)
+![알람 옵션](../images/preferences/settings_nsclient_alarms.png)
 
 - 알람 옵션에서는 앱에서 사용할 Nightscout 알람을 선택할 수 있습니다. Nightscout 알람이 발생하면 **AAPS**가 알람을 울립니다.
 - 알람이 울리게 하려면 [Nightscout 변수](https://nightscout.github.io/nightscout/setup_variables/#alarms)에 긴급 고혈당, 고혈당, 저혈당, 긴급 저혈당 알람 값을 설정해야 합니다.
 - 이 알람은 Nightscout에 연결되어 있을 때만 작동하며, 부모/보호자를 위한 것입니다.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- 메인 휴대폰에서는 **클라이언트 제어 허용**이 켜져 있거나 Nightscout가 혈당 출처일 때만 작동합니다. 그때에만 휴대폰이 웹소켓을 열어 두기 때문입니다.
 - 휴대폰에 **CGM** 출처(예: xDrip 또는 BYODA)가 있다면 Nightscout 알람 대신 그 앱의 알람을 사용하십시오.
 - NS 공지는 Nightscout [공지](https://nightscout.github.io/nightscout/discover/#announcement)를 **AAPS** 알림으로 보여 줍니다.
 - 일정 시간 동안 Nightscout에서 데이터를 받지 못할 때 울리는 오래된 데이터 알람과 긴급 오래된 데이터 알람의 기준값을 바꿀 수 있습니다.
 
 ### 원격 제어
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**클라이언트 제어 허용**을 켜면 페어링된 **AAPSClient** 휴대폰이 이 휴대폰으로 명령을 보낼 수 있습니다. 간단 모드에서도 기본적으로 꺼져 있습니다. 같은 스위치가 페어링된 클라이언트를 관리하는 **관리 → 허가된 클라이언트**의 맨 위에 있습니다. 켜져 있는 동안 휴대폰은 Nightscout와의 웹소켓을 열어 두므로 배터리를 조금 더 사용합니다. 이 스위치는 **AAPSClient**에는 표시되지 않습니다. 전용 페이지 [클라이언트 / 마스터 제어](../RemoteFeatures/ClientMasterControl.md)를 참조하십시오.
 
-### Connection settings
+### 연결 설정
 
 ![NSClient 연결 설정](../images/preferences/settings_nsclient_connection.png)
 
@@ -508,7 +508,7 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 
 이 옵션을 켠 후에는 반드시 설정을 수동으로 한 번 내보내십시오. 이때 비밀번호를 묻고, **AAPS**가 그 비밀번호를 저장할 수 있습니다.
 
-### Log files
+### 로그 파일
 
 AAPS는 문제 해결을 위해 로그를 저장합니다.
 
