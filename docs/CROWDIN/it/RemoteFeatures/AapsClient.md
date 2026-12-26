@@ -115,7 +115,7 @@ La schermata principale del client rispecchia il loop che segui:
 ![Schermata principale di AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **Glicemia, grafici, IOB/CHO attivi e profilo** arrivano da Nightscout, così come li ha caricati il master.
-- Lo **stato del loop** mostrato è quello del **master** (un client non ha un loop proprio). Finché il client non ha ricevuto da Nightscout la modalità di esecuzione del master, il chip della modalità di esecuzione mostra un **punto interrogativo** (sconosciuta).
+- Lo **stato del loop** mostrato è quello del **master** (un client non ha un loop proprio). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - La **scheda di stato** mostra il serbatoio e la batteria del **micro seguito** e la batteria dell'uploader, presi dallo stato del dispositivo su Nightscout: un client non ha un micro, quindi non c'è uno stato locale del micro e nell'app non c'è nessuna gestione del micro.
 - La barra in basso offre **Trattamenti**, **Scene** e **Gestisci** quando il client è accoppiato (prima dell'accoppiamento c'è solo **Gestisci**): non ci sono schede per il micro o per gli obiettivi.
 
