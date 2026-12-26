@@ -22,7 +22,7 @@ Tandem: t:Mobi ([דף הבית](https://www.tandemdiabetes.com/))
 
 ## משאבות שמתאימות ללולאה
 
-### Kaleido ([Homepage](https://www.hellokaleido.com/))
+### Kaleido ([דף הבית](https://www.hellokaleido.com/))
 
 **מצב התמיכה בלולאה:** המשאבה מועמדת לשימוש בלולאה, אך הפרוטוקול אינו ידוע כרגע. לספק אין עניין בקוד פתוח.
 
@@ -76,7 +76,7 @@ Tandem: t:Mobi ([דף הבית](https://www.tandemdiabetes.com/))
 
 **הערות:** Medtronic [פרשה](https://www.tidepool.org/blog/tidepool-loop-partner-update-ace-pumps).
 
-### Tandem: t:slim X2 ([Homepage](https://www.tandemdiabetes.com/))
+### Tandem: t:slim X2 ([דף הבית](https://www.tandemdiabetes.com/))
 
 **הערות:** פרוטוקול ה-Bluetooth של Tandem פוענח, אבל ב-t:slim X2 אפשר לתת רק בולוסים — אי אפשר לשלוט במתן הבזאלי — ולכן אי אפשר להשתמש בה בבטחה בלולאה. זה כנראה לא ישתנה, אלא אם Tandem תאפשר שליטה מלאה ב-X2 מהטלפון, ויותר סביר שזה יגיע דווקא עם t:slim X3.
 
@@ -103,7 +103,7 @@ Tandem: t:Mobi ([דף הבית](https://www.tandemdiabetes.com/))
 
 **רצוי שיהיה**
 
-- Cancel Bolus
+- ביטול בולוס
 - קריאת פרופיל בזאלי (כמעט חובה)
 - הגדרת פרופיל בזאלי (רצוי)
 - קריאת היסטוריה 
