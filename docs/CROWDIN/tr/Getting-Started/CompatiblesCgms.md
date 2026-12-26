@@ -30,7 +30,7 @@ Bu bölüm, **AAPS** ile uyumlu tüm **CGM/FGM**'lere kısa bir genel bakış su
 ```
 
 * [Genel öneriler](../CompatibleCgms/GeneralCGMRecommendation.md)
-* [Data Smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md)
+* [Veri Yumuşatma](../CompatibleCgms/SmoothingBloodGlucoseData.md)
 * [xDrip ayarları](../CompatibleCgms/xDrip.md)
 * [KŞ kaynağı olarak Nightscout](../CompatibleCgms/CgmNightscoutUpload.md): Nightscout'u kapalı döngü insülin iletimi için KŞ kaynağı olarak kullanmak mümkündür. Ancak bu yöntem sabit bir mobil veri veya Wi-Fi bağlantısına bağlı olduğu için **önerilmez**. Bu, **CGM** verilerinizin **AAPS**'e yalnızca Nightscout sitenize çevrimiçi bağlantınız olduğunda ulaşacağı anlamına gelir. Daha güvenilir bir kurulum için, alıcıdan **AAPS**'e yerel yayın yapan bir CGM kullanmak (aşağıda listelenenler gibi) çok daha iyi bir seçenektir.
 
@@ -69,7 +69,7 @@ Güvenilir veri kaynakları her zaman **SMB** verilmesine izin verir.
 
 **AAPS**, hangi **KŞ** kaynağından gelmiş olursa olsun, aldığı en son **KŞ** ölçümünde adı geçen sensörü kontrol eder. **KŞ** kaynağınızı değiştirdikten sonra **SMB** "her zaman" ayarları ancak yeni kaynaktan ilk ölçüm geldiğinde görünür.
 
-| Sensor          |                                                                                CGM uygulaması                                                                                |
+| Sensör          |                                                                                CGM uygulaması                                                                                |
 | --------------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 | Dexcom G6       |                             BYODA, xDrip (**Direct, Native**), <br/>Dexcom uygulaması ([Bildirim okuyucu](#DexcomG6-notification-reader))                              |
 | Dexcom G7       | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (xDrip olmadan **xDrip broadcast**), <br/>Dexcom uygulaması ([Bildirim okuyucu](#DexcomG7-notification-reader)) |
