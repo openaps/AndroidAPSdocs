@@ -62,7 +62,7 @@ Her eklenti ekranı şu yollardan biriyle açılır (**AAPS** v3'teki sekmeler v
 
 (ConfigBuilder_Profile)=
 
-## Profile
+## Profil
 
 Bu modül **AAPS**'in temel bir parçası olduğu için devre dışı bırakılamaz.
 
@@ -288,7 +288,7 @@ Yanlış bir parmak ucu değeri, yanlış glikoz değerlerine ve dolayısıyla y
 
 (Config-Builder-pump)=
 ## Pompa
-Select the pump you are using. Daha fazla kurulum bilgisi için [Uyumlu pompalar](../Getting-Started/CompatiblePumps.md) sayfasına bakın.
+Kullanmakta olduğunuz pompayı seçin. Daha fazla kurulum bilgisi için [Uyumlu pompalar](../Getting-Started/CompatiblePumps.md) sayfasına bakın.
 
 ![Konfigürasyon > Pompa](../images/v4/Configuration/configuration_pump_list_1.png)
 
@@ -338,7 +338,7 @@ Yeni pompayı kullanmak için pompa sürücüsünü değiştirin: **Sanal pompa*
 
 ![Konfigürasyon > Duyarlılık algılaması](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
-Select the type of sensitivity detection. Farklı yöntemlerle ilgili daha fazla ayrıntı için lütfen [buradan okumaya devam edin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Bu, geçmiş verileri sürekli analiz eder ve insüline normalden daha duyarlı (veya tersine, daha dirençli) tepki verdiğinizi fark ederse ayarlamalar yapar. Duyarlılık oranının nasıl hesaplandığıyla ilgili daha fazla ayrıntıyı [AAPS'in temel özellikleri > Otoduyarlılık](#Open-APS-features-autosens) bölümünde bulabilirsiniz.
+Duyarlılık algılama türünü seçin. Farklı yöntemlerle ilgili daha fazla ayrıntı için lütfen [buradan okumaya devam edin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Bu, geçmiş verileri sürekli analiz eder ve insüline normalden daha duyarlı (veya tersine, daha dirençli) tepki verdiğinizi fark ederse ayarlamalar yapar. Duyarlılık oranının nasıl hesaplandığıyla ilgili daha fazla ayrıntıyı [AAPS'in temel özellikleri > Otoduyarlılık](#Open-APS-features-autosens) bölümünde bulabilirsiniz.
 
 Duyarlılığınızı ana ekranda bir [ek grafikte](#AapsScreens-section-g-additional-graphs) DYRLLK% seçerek ve beyaz çizgiyi izleyerek görebilirsiniz. Duyarlılık algılaması/[Otoduyarlılık](#Open-APS-features-autosens) özelliğinin verilen insülin miktarını otomatik olarak ayarlayabilmesi için [8. Görev](#objectives-objective8) aşamasında olmanız gerektiğini unutmayın. Bu göreve ulaşmadan önce, Otoduyarlılık yüzdesi / grafiğinizdeki çizgi yalnızca bilgi amaçlı gösterilir.
 
@@ -350,7 +350,7 @@ Oref1'i **SMB** ile kullanıyorsanız **min_5m_carbimpact** değerini 8 olarak d
 
 ![Konfigürasyon > APS (YPS)](../images/v4/Configuration/configuration_aps.png)
 
-Select the desired APS algorithm for therapy adjustments. Seçilen algoritmanın etkin ayrıntılarını **Eklentiyi aç** ile görebilirsiniz.
+Terapi ayarlamaları için istenen APS algoritmasını seçin. Seçilen algoritmanın etkin ayrıntılarını **Eklentiyi aç** ile görebilirsiniz.
 - OpenAPS AMA
   - Advanced Meal Assist (Gelişmiş Öğün Yardımı): artık önerilmeyen eski algoritma.
   - Basitçe söylemek gerekirse avantajı şudur: kendinize bir öğün bolusu verdikten sonra, karbonhidratları güvenilir şekilde girerseniz sistem daha hızlı yüksek geçici bazal uygulayabilir.
@@ -369,13 +369,13 @@ Bu modül **AAPS**'in temel bir parçası olduğu için devre dışı bırakıla
 
 ![Konfigürasyon > Döngü](../images/v4/Configuration/configuration_loop.png)
 
-## Constraints
+## Kısıtlamalar
 
 ![Konfigürasyon > Kısıtlamalar](../images/v4/Configuration/configuration_constraints.png)
 
-### Objectives
+### Görevler
 
-**AAPS**'in adım adım tamamlamanız gereken bir öğrenme programı (bir dizi görev) vardır. This should guide you safely through setting up a closed loop system.
+**AAPS**'in adım adım tamamlamanız gereken bir öğrenme programı (bir dizi görev) vardır. Bunun amacı, güvenli bir şekilde kapalı döngü sistemi kurmak için size rehberlik etmektir.
 
 Daha fazla bilgi için [Görevler](../SettingUpAaps/CompletingTheObjectives.md) sayfasına bakın.
 
