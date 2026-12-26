@@ -65,13 +65,14 @@ In the screenshot above, 66% of time the carb absorption was calculated by the m
 - Be careful not to overdose or stack insulin!
 
 
+(cob-calculation-why-not-detected)=
 ### Why does the algorithm not detect COB correctly?
 
 This could be because:
 - Potentially the user overestimated carbs when entering them.
 - Activity / exercise after your previous meal.
 - I:C needs adjustment.
-- Value for min_5m_carbimpact is wrong (recommended is 8 with SMB, 3 with AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Manual correction of carbs entered
