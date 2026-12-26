@@ -6,7 +6,7 @@
 
 Nightscout is de server van **AAPS** voor rapporten en volgen op afstand: **AAPS** uploadt je gegevens ernaar, en jij of je verzorgers bekijken ze op de Nightscout-website of in volg-apps. Er staan je medische gegevens, profielen en behandelingen op. Het is dus verstandig om je Nightscout-website goed te beveiligen.
 
-In **AAPS** 4 gaat bediening op afstand niet via de Nightscout-website. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Commando's op afstand komen in plaats daarvan van een gekoppelde **AAPSClient** — zie [Master ↔ Client besturing](#client-master-control).
+In **AAPS** 4 gaat bediening op afstand niet via de Nightscout-website. Behandelingen of streefdoelen die rechtstreeks in Nightscout zijn ingevoerd, worden **niet toegepast** door **AAPS** (zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode)). Commando's op afstand komen in plaats daarvan van een gekoppelde **AAPSClient** — zie [Master ↔ Client besturing](#client-master-control).
 
 Wees uiterst voorzichtig als je Nightscout gebruikt als BG-bron voor AAPS.
 
@@ -20,12 +20,12 @@ De Nightscout `API_SECRET` is het hoofdwachtwoord van je site: deel het niet ope
 
 ### AAPS-instellingen
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Vanaf **AAPS** 4.0.2 zijn er geen instellingen meer voor wat **AAPS** naar Nightscout stuurt of daarvan overneemt:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** uploadt al zijn gegevens naar Nightscout, ook de BG. Als Nightscout je BG-bron is, wordt de BG niet opnieuw geüpload.
+* **AAPS** neemt van Nightscout alleen de BG over (als Nightscout je BG-bron is), de lijst met voeding en de gegevens van een **Volledige synchronisatie** (alleen wat een **AAPS**-master heeft geschreven). Profielwijzigingen, behandelingen en tijdelijke streefdoelen die in Nightscout zijn ingevoerd, worden niet gebruikt.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode) voor de details.
 
 ### Aanvullende veiligheidsmaatregelen
 
