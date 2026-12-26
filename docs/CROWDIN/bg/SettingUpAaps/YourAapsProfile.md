@@ -329,7 +329,7 @@
 
 ### Редактиране на профили от Nightscout
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+От **AAPS** 4.0.2 **AAPS** не взема промени на **Профила**, направени в редактора на профили в Nightscout (вижте [Какво взема главният телефон от Nightscout](#client-master-control-hardened-mode)). Редактирайте **Профила** в **AAPS** или на свързан **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Сравняване на два профила
