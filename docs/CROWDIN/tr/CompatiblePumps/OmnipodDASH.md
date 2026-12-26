@@ -84,7 +84,7 @@ Bunun yerine geçici sıfır bazal oranı, "Pompa bağlantısını kes" işleviy
 
 **AAPS**'te Omnipod DASH sürücüsünü seçmenin **iki** yolu vardır:
 
-### Option 1: New installations
+### Seçenek 1: Yeni kurulum
 
 **AAPS**'i ilk kez kurduğunuzda **Kurulum Sihirbazı**, **AAPS**'in temel özellikleri ve kurulum gereksinimleri konusunda size yol gösterir. **Pompa** adımına geldiğinizde **Omnipod Dash**'i seçin.
 
@@ -106,7 +106,7 @@ Mevcut bir kurulumda **Omnipod Dash** pompasını **Konfigürasyon** ekranından
 
    ![Konfigürasyon > Pompa bölümünde etkinleştirilmiş Omnipod Dash eklentisi](../images/v4/Pumps/dash_enabled.png)
 
-### Verification of Omnipod Driver Selection
+### Omnipod Sürücü Seçiminin Doğrulanması
 
 **Omnipod Dash**'in seçili olduğunu kontrol etmek için **Yönet**'i (ana ekranın alt gezinme çubuğu) açın ve **Pompa**'ya dokunun. Bir sonraki bölümde gösterildiği gibi DASH pompa ekranı açılır.
 
@@ -128,7 +128,7 @@ Sağ üst köşedeki **Ayarlar** (dişli) simgesi [Dash ayarlarını](#omnipod-d
 
 ***NOT:** Pompa ekranındaki bir alan (belirsiz) gösteriyorsa, Pod durumunu güncellemek için **Yenile**'ye basın.*
 
-### Fields
+### Alanlar
 
 - **Bluetooth Adresi:** Pod'un Bluetooth adresi.
 
@@ -287,7 +287,7 @@ Daha önceki bir etkinleştirme Pod hazırlandıktan sonra durduysa, **Pod'u Etk
 
 (omnipod-dash-deactivate-pod)=
 
-## Deactivate Pod
+## Pod'u Devre Dışı Bırakma
 
 Normal koşullarda bir Pod üç gün (72 saat) dayanır; buna Pod süre sonu uyarısından sonraki 8 saatlik ek süre eklenir: toplam 80 saat.
 
@@ -339,7 +339,7 @@ Bir Pod'u yalnızca onunla tüm iletişim sürekli başarısız olduğunda çık
 
 (omnipod-dash-silencing-pod-alerts)=
 
-## Silencing Pod Alerts
+## Pod Alarmlarını Susturma
 
 Bu bölüm, Pod ömrünün sonuna yaklaştığında Pod'un bip seslerini nasıl durduracağınızı açıklar. Bu bip seslerinin ne zaman başlayacağı **Alarmlar** ayarlarına bağlıdır (bkz. [Dash Ayarları](#omnipod-dash-settings)):
 
@@ -439,7 +439,7 @@ Bolus, bazal, SMB ve GBO iletimi ve değişiklikleri için Pod'dan gelen onay bi
 
 **GBO bip seslerini etkinleştir:**  Bir GBO ayarlandığında veya iptal edildiğinde Pod bip sesi çıkarır. Varsayılan olarak kapalıdır.
 
-### Alerts
+### Alarmlar
 
 ![Dash_settings_5](../images/DASH_images/Dash_settings/Dash_settings_5.jpg)
 
@@ -464,7 +464,7 @@ Pod süre sonu, kapanma ve düşük rezervuar için Pod alarmları. Bir Pod etki
 
 **Ünite sayısı:**    Düşük rezervuar alarmının tetikleneceği ünite sayısı (5 ile 50 ünite arası; varsayılan 20).
 
-### Notifications
+### Bildirimler
 
 ![Dash_settings_6](../images/DASH_images/Dash_settings/Dash_settings_6.jpg)
 
@@ -482,7 +482,7 @@ Bir GBO'nun, SMB'nin veya bolusun verilip verilmediğinden emin olunamadığınd
 
 (omnipod-dash-advanced-settings)=
 
-### Advanced Settings
+### Gelişmiş Ayarlar
 
 ![Gelişmiş Ayarlar bölümü](../images/v4/Pumps/dash_settings_advanced.png)
 
@@ -498,9 +498,9 @@ Ana ekrandaki [durum satırı](#screens-sensor-level-battery) insülininizin ve 
 
 ![Omnipod DASH ile genişletilmiş durum paneli: Patch pompa ve İnsülin yaşları, Pompa pili satırı yok](../images/v4/Pumps/dash_status_panel.png)
 
-### Level
+### Seviye
 
-**Insulin Level**
+**İnsülin Seviyesi**
 
 Gösterilen insülin seviyesi, Pod'un bildirdiği miktardır. Ancak Pod gerçek rezervuar seviyesini yalnızca 50 ünitenin altındayken bildirir. O zamana kadar *50 Ü üzeri kaldı* gösterilir. Bildirilen miktar kesin değildir: Pod 'boş' bildirdiğinde çoğu durumda rezervuarda hâlâ birkaç ünite insülin kalmıştır.
 
@@ -509,13 +509,13 @@ DASH pompa ekranı seviyeyi şöyle gösterir:
   * **50 Ü üzeri kaldı** - Pod rezervuarda 50 üniteden fazla insülin olduğunu bildirir.
   * **50 ünitenin altında** - Pod'un bildirdiği şekilde, rezervuarda kalan tam insülin miktarı.
 
-Additional note:
+Ek not:
   * **SMS** - SMS yanıtlarında değeri veya 50 ünitenin üzerindeyken 50+U değerini döndürür.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - 50 Ü'den fazla olduğunda 50 Ü'yi *50+ U* etiketiyle yükler: Nightscout *50+ U* gösterir. Yalnızca sayıyı okuyan uygulamalar 50 gösterir.
 
 (omnipod-dash-troubleshooting)=
 
-## Troubleshooting
+## Sorun giderme
 
 Bu bölüm, Omnipod DASH'in AAPS ile kullanımında sık görülen bilinen sorunları ve çözümlerini içerir. Dokümantasyonda ayrıca [Genel sorun giderme](../GettingHelp/GeneralTroubleshooting.md) bölümü de vardır; bazı Pod sorunlarıyla ilgili konuları da kapsadığı için bu bölümü de incelemelisiniz.
 
@@ -564,7 +564,7 @@ Bluetooth bağlantılarıyla, pompa/Pod bağlantısının kopmasıyla veya etkin
 ---
 (omnipod-dash-pod-failures)=
 
-### Pod Failures
+### Pod Hataları
 
 - Pod'lar, Pod'un kendi donanım sorunları da dahil olmak üzere çeşitli nedenlerle ara sıra arızalanabilir.
 - AAPS, Pod'ları kullanmanın onaylı bir yöntemi olmadığından Insulet'e destek veya değişim talebi açmamak en iyisidir.
@@ -581,13 +581,13 @@ DASH pompa ekranında **Pod Durumu** alanında **ALARM** yazar, **Hatalar** alan
 Arızalanan bir Pod yeniden kullanılamaz. Kan şekerinizi kontrol edin, ardından [Pod'u devre dışı bırakın](#omnipod-dash-deactivate-pod) ve yeni bir Pod etkinleştirin.
 
 ---
-### Preventing error 49 pod failures
+### 49 numaralı Pod hatasını önleme
 
-Bu hata, bir komut için yanlış Pod durumu veya bir insülin iletim komutu sırasında oluşan bir hata ile ilgilidir. This is when the driver and Pod disagree on the actual state. Pod (yerleşik bir güvenlik önlemi olarak) bu durumda düzeltilemeyen 49 (0x31) hata koduyla tepki verir ve “screamer” (çığlık atan) denen duruma geçer: bu uzun ve rahatsız edici bip sesi, ancak Pod'un arkasındaki uygun yere bir delik açılarak durdurulabilir. “49 Pod arızasının” kesin nedenini bulmak çoğu zaman zordur. Bu durum örneğin uygulama çöktükten sonra, bir geliştirme sürümü çalıştırırken veya yeniden kurulumdan sonra olabilir.
+Bu hata, bir komut için yanlış Pod durumu veya bir insülin iletim komutu sırasında oluşan bir hata ile ilgilidir. Bu, sürücü ve Pod'un gerçek durum üzerinde anlaşamadığı zaman meydana gelir. Pod (yerleşik bir güvenlik önlemi olarak) bu durumda düzeltilemeyen 49 (0x31) hata koduyla tepki verir ve “screamer” (çığlık atan) denen duruma geçer: bu uzun ve rahatsız edici bip sesi, ancak Pod'un arkasındaki uygun yere bir delik açılarak durdurulabilir. “49 Pod arızasının” kesin nedenini bulmak çoğu zaman zordur. Bu durum örneğin uygulama çöktükten sonra, bir geliştirme sürümü çalıştırırken veya yeniden kurulumdan sonra olabilir.
 
 ---
 
-### Pump Unreachable Alerts
+### Pompaya Ulaşılamıyor Uyarıları
 
 Önceden ayarlanmış bir süre boyunca Pod ile iletişim kurulamazsa “Pompaya ulaşılamıyor” uyarısı verilir. Pompaya ulaşılamıyor uyarıları, ana ekranın sağ üst köşesindeki **Ayarlar** (dişli) simgesine basıp ardından **Yerel uyarılar** ➜ **Pompa ulaşılamaz eşiği** seçilerek yapılandırılabilir. Önerilen değer, **120** dakika sonra uyarı vermektir.
 
@@ -637,14 +637,14 @@ Etkin bir Pod kullanırken, mevcut Pod oturumu sırasında yapılmış bir dış
 2. **AAPS**'i kaldırın ve telefonunuzu yeniden başlatın.
 3. **AAPS**'in yeni sürümünü kurun.
 4. Ayarlarınızı içe aktarın.
-5. Verify all preferences (optionally import settings again).
+5. Tüm tercihleri doğrulayın (isteğe bağlı olarak ayarları tekrar içe aktarın).
 6. Yeni bir Pod etkinleştirin.
 7. Tamamlandığında, mevcut ayarları dışa aktarın.
 
 ---
-### Updating AAPS to a newer version
+### AAPS'i daha yeni bir sürüme güncelleme
 
-In most cases there is no need to uninstall. You can do an “in-place” install by starting the installation for the new version. Bu, etkin bir Pod oturumu sırasında da mümkündür.
+Çoğu durumda, mevcut kurulumu kaldırmaya gerek yoktur. Yeni sürüm için kurulumu başlatarak “üzerine” kurulum yapabilirsiniz. Bu, etkin bir Pod oturumu sırasında da mümkündür.
 
 1. Ayarlarınızı dışa aktarın.
 2. Yeni **AAPS** sürümünü kurun.
@@ -653,11 +653,11 @@ In most cases there is no need to uninstall. You can do an “in-place” instal
 5. Tamamlandığında, mevcut ayarları dışa aktarın.
 
 ---
-### Omnipod driver alerts
+### Omnipod sürücü uyarıları
 
 Omnipod Dash sürücüsü **ana ekranda** çeşitli özel uyarılar gösterir; bunların çoğu bilgi amaçlıdır ve kapatılabilir, bazıları ise tetiklenen uyarının nedenini çözmek için kullanıcıdan bir işlem yapmasını ister.
 
-A summary of the main alerts that you may encounter is listed below:
+Karşılaşabileceğiniz başlıca uyarıların bir özeti aşağıda listelenmiştir:
 
 - *Pod Hatası: XXX AD* ve ardından *Ref: ...*: Pod arızalanmış ve insülin vermeyi durdurmuştur. Pod'u değiştirin. Bkz. [Pod Hataları](#omnipod-dash-pod-failures).
 - *Aktif Pod Yok*: Pod oturumu bulunamadı. Bu bildirim, yeni bir Pod etkinleştirene kadar tekrar tekrar gelir. Bir Pod etkinleştirildiğinde bildirim kendiliğinden kaybolur.
