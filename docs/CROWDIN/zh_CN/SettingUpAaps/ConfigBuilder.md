@@ -14,12 +14,12 @@
 
 ![左上角菜单中的“配置”项](../images/v4/Configuration/configuration_menu.png)
 
-插件按 **类别** 分组，例如 _平滑_、_校准_、_灵敏度检测_、_APS_、_通讯_ 和 _一般_。每一行显示类别名称，并在其下方以小标签显示**已启用**的插件（例如 _APS → OpenAPS SMB_）。启用的插件超过三个时，**+N** 标签会显示还有多少个。
+插件按 **类别** 分组，例如 _平滑_、_校准_、_灵敏度检测_、_APS_、_通讯_ 和 _一般_。 Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- 点击**插件标签**可直接打开该插件：打开它自己的界面；如果它没有界面，则打开它的设置。
-- 点击**该行的其余部分**可打开类别，您可以在其中开启或关闭插件。
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-打开**配置**界面不需要设置密码。如果您的设置[受保护](#Preferences-settings-protection)，打开类别时会要求输入密码，因为插件是在那里切换的。
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![“配置”界面，列出插件类别](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@
 
 每个插件界面可以用以下方式之一打开（**AAPS** v3 的标签页和眼睛复选框已经取消，请参阅 [AAPS v4 中的变化](#v4-changes)）：
 
-- **配置** → 点击类别下的插件标签，或打开类别并点击**打开插件**，
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - 底部导航栏中的 **管理** 面板，用于您最常用的界面（配置文件、胰岛素设置、泵、自动化、食物……），
 - 您自己添加的 [快速启动器](../DailyLifeWithAaps/QuickLaunch.md) 按钮，
 - 主界面上的 **搜索栏**。
@@ -343,7 +343,7 @@ xDrip+ 有自己的校准。请只在一个地方校准，以免传感器数值�
 您可以在主界面的 [附加图表](#AapsScreens-section-g-additional-graphs) 中查看您的灵敏度：选择 SENS%，然后看白色的线。请注意，您需要进入 [目标 8](#objectives-objective8)，才能让灵敏度检测/[Autosens](#Open-APS-features-autosens) 自动调整输注的胰岛素量。在达到该目标之前，Autosens百分比/图表中的线条仅供信息参考。
 
 ### 碳水吸收率设置
-如果您使用带 **SMB** 的 Oref1，必须把 **min_5m_carbimpact** 改为 8。这个值只在 **CGM** 读数中断期间使用，或者在体力活动“用掉”了本来会让 **AAPS** 减少 COB 的全部血糖上升时使用。当无法根据您血糖的反应动态计算出 [碳水吸收](../DailyLifeWithAaps/CobCalculation.md) 时，它会对您的碳水化合物使用一个默认的减少速度。基本上，它是一个故障保护机制。
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). 这个值只在 **CGM** 读数中断期间使用，或者在体力活动“用掉”了本来会让 **AAPS** 减少 COB 的全部血糖上升时使用。当无法根据您血糖的反应动态计算出 [碳水吸收](../DailyLifeWithAaps/CobCalculation.md) 时，它会对您的碳水化合物使用一个默认的减少速度。基本上，它是一个故障保护机制。
 
 (Config-Builder-aps)=
 ## APS算法
@@ -361,7 +361,7 @@ xDrip+ 有自己的校准。请只在一个地方校准，以免传感器数值�
 - [Auto ISF](#Open-APS-features-auto-isf)
   - 供高级用户使用的实验性算法。只有在完成目标后才会列出。
 
-如果从 AMA 算法切换到 SMB 算法，必须在 [设置 → 食物吸收设置](#Preferences-min_5m_carbimpact) 中手动把 _min_5m_carbimpact_ 改为 **8**（SMB 的默认值）。
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## 闭环（Loop）
 
