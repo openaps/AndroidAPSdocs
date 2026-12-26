@@ -329,7 +329,7 @@ Vaše **profily** sú základným nastavením vášho okruhu. Sú to veľmi citl
 
 ### Úprava profilov v Nightscoute
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Od **AAPS** 4.0.2 **AAPS** nepreberá zmeny **Profilu** vykonané v editore profilu v Nightscoute (pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode)). **Profil** upravujte v **AAPS**, alebo na spárovanom **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Porovnanie dvoch profilov
