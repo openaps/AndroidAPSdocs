@@ -197,7 +197,7 @@ Tedavileri, geçici hedefleri veya profil değişikliklerini Nightscout web site
 :class: important
 Yinelenen değerleri bulun ve silin; bkz. [KŞ uyarı işareti](#aaps-screens-bg-warning-sign).
 
-Bunlar silindikten sonra **AAPS** **Düşük Glikoz Duraklatma** modunda kalır. Kendiliğinden **Kapalı Döngü** moduna geri dönmez: döngü simgesine basılı tutun ve tekrar **Kapalı Döngü**'yü seçin.
+Bunlar silindikten sonra **AAPS** **Düşük Glikoz Duraklatma** modunda kalır. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
