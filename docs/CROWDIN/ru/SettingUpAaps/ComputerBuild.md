@@ -19,7 +19,7 @@
 
 * Для сборки apk может понадобиться определенная версия **[Android Studio](https://developer.android.com/studio/)**. См. таблицу ниже:
 
-| AAPS Version            | Рекомендуемая<br/>версия<br/>Android Studio | Альтернативная<br/>версия<br/>Android Studio | Gradle | JVM |
+| Версия AAPS             | Рекомендуемая<br/>версия<br/>Android Studio | Альтернативная<br/>версия<br/>Android Studio | Gradle | JVM |
 | ----------------------- | ------------------------------------------------------- | -------------------------------------------------------- | ------ |:--- |
 | 2.6.2                   | 3.6.1                                                   |                                                          | 5.6.4  | 11  |
 | 2.8.2.1                 | 4.1.1                                                   |                                                          | 6.1.1  | 13  |
@@ -41,32 +41,32 @@
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
+    <th class="tg-baqh">Операционная система (только 64 бит)</th>
     <td class="tg-baqh">Windows 10 или новее</td>
     <td class="tg-baqh">macOS 12 или новее</td>
     <td class="tg-baqh">Любой дистрибутив Linux с поддержкой Gnome, KDE или Unity DE;&nbsp;&nbsp;GNU C Library (glibc) 2.31 или новее</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
+    <th class="tg-baqh"><p align="center">Процессор CPU (Только 64 бит)</th>
     <td class="tg-baqh">Процессор x86_64 2017 года или новее (Intel Core i5 8-го поколения, AMD Ryzen или новее) с включенной в BIOS <a href="https://developer.android.com/studio/install" target="_blank" rel="noopener noreferrer">поддержкой виртуализации</a> (Intel VT-x или AMD-V)</td>
     <td class="tg-baqh">Apple Silicon (M1 или новее) или Intel Core 6-го поколения или новее (поддержка компьютеров Mac с Intel постепенно прекращается)</td>
     <td class="tg-baqh">Процессор x86_64 2017 года или новее (Intel Core i5 8-го поколения, AMD Ryzen или новее) с включенной в BIOS поддержкой виртуализации (Intel VT-x или AMD-V)</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">RAM</th>
+    <th class="tg-baqh"><p align="center">Оперативная память</th>
     <td class="tg-baqh" colspan="3"><p align="center">16 ГБ или больше (8 ГБ – абсолютный минимум только для Android Studio, рекомендуется 32 ГБ)</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Не менее 32 ГБ свободного места. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Диск</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Не менее 32 ГБ свободного места. Рекомендуется использовать SSD.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
+    <th class="tg-baqh"><p align="center">Разрешение</th>
     <td class="tg-baqh" colspan="3"><p align="center">Минимум 1280 x 800 (рекомендуется 1920 x 1080)<br></td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <th class="tg-baqh"><p align="center">Интернет</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Широкополосный</td>
   </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Git – это программа, которая позволяет отсле�
 
 ```{admonition} What is Android Studio?
 :class: dropdown
-Android Studio – это программа, которая работает на вашем компьютере. It allows you to download source code from the internet (using Git) and build smartphone (and smartwatch) apps. You cannot "break" a current, looping version of **AAPS** which you might have running on a smartphone by building a new or updated app on your PC with Android Studio, these are totally separate processes. 
+Android Studio – это программа, которая работает на вашем компьютере. Она позволяет загружать исходный код из Интернета (используя Git) и создавать приложения для смартфона (и смарт-часов). "Сломать" текущую работающую версию **AAPS**, которая установлена у вас на смартфоне, создав новое или обновленное приложение на ПК с помощью Android Studio, невозможно: это совершенно разные процессы. 
 ```
 
 При установке Android Studio самое важное – **наберитесь терпения!** Во время установки и настройки Android Studio скачивает много файлов, и это занимает время.
@@ -181,7 +181,7 @@ Android Studio – это программа, которая работает н
 
 Откроется экран приветствия установки Android Studio. Нажмите «Next».
 
-![Welcome](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
+![Добро пожаловать](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
 
 Выберите тип установки «Standard».
 
@@ -214,7 +214,7 @@ Android Studio – это программа, которая работает н
 ```{admonition} Why can it take a long time to download the AAPS code?
 :class: dropdown
 
-Когда **AAPS** скачивается в первый раз, Android Studio подключается через интернет к сайту GitHub и скачивает исходный код **AAPS**. This should take about 1 minute. 
+Когда **AAPS** скачивается в первый раз, Android Studio подключается через интернет к сайту GitHub и скачивает исходный код **AAPS**. Это займет около 1 минуты. 
 
 Затем Android Studio с помощью **Gradle** (инструмента разработки приложений Android) определит, какие еще компоненты нужны, чтобы собрать приложение на вашем компьютере. 
 ```
@@ -244,7 +244,7 @@ Context | Edit Context
 
 ```{admonition} INFORMATION
 :class: note
-Запишите эту папку. It is where your sourcecode is stored!
+Запишите эту папку. Здесь хранится исходный код!
 ```
 
 Теперь вы увидите экран, сообщающий, что репозиторий клонируется:
@@ -253,12 +253,12 @@ Context | Edit Context
 
 В какой-то момент Android Studio закроется и запустится снова. Вас могут спросить, доверяете ли вы этому проекту. Нажмите «Trust Project»:
 
-  ![Trust project](../images/Building-the-App/035_TrustProject.png)
+  ![Доверять проекту](../images/Building-the-App/035_TrustProject.png)
 
 
 Только для пользователей Windows: Если ваш брандмауэр запрашивает разрешение, предоставьте доступ:
 
- ![Firewall permission java](../images/Building-the-App/AndroidStudio361_18.png)
+ ![Разрешение брандмауэра (Java)](../images/Building-the-App/AndroidStudio361_18.png)
 
 После успешного клонирования репозитория, Android Studio откроет клонированный проект.
 
@@ -320,7 +320,7 @@ Android Studio может предложить обновить систему g
 * нажмите на значок папки (1) и вручную перейдите в папку, куда [ранее](#BuildingAaps-steps-for-installing-git) был установлен **git.exe**
 * Проверьте настройки кнопкой **Test**!
 
-  ![Git not found](../images/Building-the-App/039_GitTestError.png)
+  ![Git не найден](../images/Building-the-App/039_GitTestError.png)
 
 (Сборка-APK-генерировать-подписанный-apk)=
 ### Соберите «подписанный» APK AAPS
@@ -328,9 +328,9 @@ Android Studio может предложить обновить систему g
 ```{admonition} Why does the AAPS app need to be "signed"?
 :class: dropdown
 
-Android требует, чтобы каждое приложение было _подписано_. Так приложение позже можно будет обновить только из того же надежного источника, который выпустил исходное приложение. For more information on this topic, follow [this link](https://developer.android.com/studio/publish/app-signing.html#generate-key). 
+Android требует, чтобы каждое приложение было _подписано_. Так приложение позже можно будет обновить только из того же надежного источника, который выпустил исходное приложение. Подробнее об этом по [этой ссылке](https://developer.android.com/studio/publish/app-signing.html#generate-key). 
 
-For our purposes, this just means that we generate a signing or "keystore" file and use it when we build the **AAPS** app.
+Для наших целей это просто означает, что мы генерируем файл подписи или "хранилища ключей" и используем его при создании приложения **AAPS**.
 ```
 
 
@@ -343,7 +343,7 @@ For our purposes, this just means that we generate a signing or "keystore" file 
 
 Выберите «APK» (1) вместо «Android App Bundle» и нажмите «Next» (2):
 
-![APK instead of bundle](../images/Building-the-App/041_APK.png)
+![Apk вместо пакета](../images/Building-the-App/041_APK.png)
 
 На следующем экране проверьте, что для «Module» выбрано «AndroidAPS.app» (1). Часть перед «.app» – это название папки, в которую вы клонировали код.
 
@@ -364,7 +364,7 @@ For our purposes, this just means that we generate a signing or "keystore" file 
 
 **_Примечание:_** хранилище ключей – это файл, в котором хранятся данные для подписи приложения. Он зашифрован и информация защищена паролями.
 
-![Create key store](../images/Building-the-App/043_Keystore.png)
+![Создание хранилища ключей](../images/Building-the-App/043_Keystore.png)
 
 * Нажмите на значок папки (1), чтобы выбрать место на компьютере для хранилища ключей.
 
@@ -401,16 +401,16 @@ For our purposes, this just means that we generate a signing or "keystore" file 
 
 На странице **Generate signed App Bundle or APK** теперь будет показан путь к вашему хранилищу ключей. Теперь снова введите пароль хранилища ключей «Key Store password» (1) и пароль ключа «Key password» (2) и поставьте галочку (3), чтобы пароли запомнились. Тогда в следующий раз при сборке apk (например, при обновлении до новой версии AAPS) их не нужно будет вводить снова. Нажмите «Next» (4):
 
-![Remember passwords](../images/Building-the-App/044_RememberPwd.png)
+![Запомните пароли](../images/Building-the-App/044_RememberPwd.png)
 
 
 На следующем экране выберите вариант сборки «fullRelease» (1) и нажмите «Create» (3). Запомните папку назначения, показанную в (2): позже вы найдете там собранный apk-файл!
 
-   ![Select build variant](../images/Building-the-App/045_BuildPath.png)
+   ![Выберите вариант сборки](../images/Building-the-App/045_BuildPath.png)
 
 Теперь Android Studio соберет apk **AAPS**. Справа внизу будет показано «Gradle Build running» (2). Процесс занимает некоторое время, в зависимости от вашего компьютера и подключения к интернету, поэтому **наберитесь терпения!** Если хотите следить за ходом сборки, нажмите на маленький молоток «build» (1) внизу Android Studio:
 
-![Gradle Running](../images/Building-the-App/046_BuildRunning.png)
+![Выполняется Gradle](../images/Building-the-App/046_BuildRunning.png)
 
 Теперь вы можете наблюдать за ходом построения приложения:
 
@@ -418,15 +418,15 @@ For our purposes, this just means that we generate a signing or "keystore" file 
 
 После завершения сборки Android Studio покажет сообщение «BUILD SUCCESSFUL». Вы увидите всплывающее уведомление, на которое можете нажать, чтобы найти файл ("locate"). Если вы это пропустили, нажмите на значок уведомлений (1), чтобы открыть уведомления, а затем на **locate** (2):
 
-![Build finished](../images/Building-the-App/049_ReopenNotification.png)
+![Сборка завершена](../images/Building-the-App/049_ReopenNotification.png)
 
 **_Если сборка не удалась, см. раздел [Устранение неполадок Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)._**
 
 В окне Уведомления нажмите на синюю ссылку "locate":
 
-![Locate build](../images/Building-the-App/048_BuildFinished.png) Откроется файловый менеджер и покажет только что собранный apk-файл.
+![Найти сборку](../images/Building-the-App/048_BuildFinished.png) Откроется файловый менеджер и покажет только что собранный apk-файл.
 
-   ![File location apk](../images/Building-the-App/050_LocateAPK.png)
+   ![Расположение файла apk](../images/Building-the-App/050_LocateAPK.png)
 
 Поздравляем! Теперь у вас есть apk-файл **AAPS**. В следующем разделе документации вы перенесете этот файл на смартфон.
 
