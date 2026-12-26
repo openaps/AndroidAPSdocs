@@ -1,4 +1,6 @@
-# Χειρισμός του AAPS από το έξυπνο ρολόι Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@
     **Κύκλωμα και τηλέφωνο**
     
     * **Τρόπος λειτουργίας** (`SMALL IMAGE` / `ICON`, ανοίγει _Επιλογή τρόπου λειτουργίας_): ο τρέχων τρόπος του κυκλώματος ως εικονίδιο: κλειστό κύκλωμα, ανοιχτό κύκλωμα, αναστολή λόγω χαμηλής γλυκόζης, σε αναστολή, αποσυνδεδεμένο ή απενεργοποιημένο. Ένα πάτημα ανοίγει μια λίστα επιλογής με τις αλλαγές τρόπου που επιτρέπονται εκείνη τη στιγμή, για παράδειγμα **Αναστολή κυκλώματος**, **Αποσύνδεση αντλίας**, **Συνέχιση κυκλώματος** ή **Επανασύνδεση αντλίας**. Η ίδια λίστα επιλογής υπάρχει στο κύριο μενού του **AAPS**, στο **Τρόπος λειτουργίας**.
-    * **Μπαταρία uploader/τηλεφώνου** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, ανοίγει _Κατάσταση_): η μπαταρία του τηλεφώνου του **AAPS**, ως δείκτης με εικονίδιο μπαταρίας, ως αριθμός ή μόνο ως εικονίδιο. Ενημερώνεται μαζί με τα άλλα δεδομένα του **AAPS**, συνήθως κάθε 5 λεπτά με μια νέα μέτρηση.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Ενημερώνεται μαζί με τα άλλα δεδομένα του **AAPS**, συνήθως κάθε 5 λεπτά με μια νέα μέτρηση.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     Η λίστα επιλογής **Τρόπος λειτουργίας**, όπως ανοίγει από την επιπλοκή, το κύριο μενού ή το πλακίδιο Τρόπος λειτουργίας:
     
