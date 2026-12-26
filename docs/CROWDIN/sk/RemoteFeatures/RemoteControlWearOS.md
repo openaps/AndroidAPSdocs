@@ -1,4 +1,6 @@
-# Ovládanie AAPS pomocou inteligentných hodiniek s Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Ak **AAPS** musel dávku obmedziť, napríklad preto, že vypočítaný bolus je
     **Okruh a telefón**
     
     * **Režim prevádzky** (`SMALL IMAGE` / `ICON`, otvorí _výber režimu prevádzky_): aktuálny režim okruhu ako ikona: uzavretý okruh, otvorený okruh, ochrana pred nízkou glykémiou, pozastavený, odpojený alebo deaktivovaný. Ťuknutie otvorí výber so zmenami režimu, ktoré sú práve povolené, napríklad **Pozastaviť uzavretý okruh**, **Odpojiť pumpu**, **Obnoviť okruh** alebo **Znovu pripojiť pumpu**. Rovnaký výber je aj v hlavnej ponuke **AAPS** pod položkou **Režim prevádzky**.
-    * **Batéria telefónu/uploadera** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, otvorí _Stav_): batéria telefónu s **AAPS** ako ukazovateľ s ikonou batérie, ako číslo alebo iba ako ikona. Aktualizuje sa spolu s ostatnými údajmi **AAPS**, zvyčajne každých 5 minút s novou hodnotou.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Aktualizuje sa spolu s ostatnými údajmi **AAPS**, zvyčajne každých 5 minút s novou hodnotou.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     Výber **Režim prevádzky**, otvorený z komplikácie, z hlavnej ponuky alebo z dlaždice Režim prevádzky:
     
