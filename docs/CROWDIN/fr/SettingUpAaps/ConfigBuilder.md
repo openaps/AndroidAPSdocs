@@ -14,12 +14,12 @@ Dans **AAPS** v4, touchez le **menu** (☰) en **haut à gauche** de l'écran pr
 
 ![Le menu en haut à gauche avec l'entrée Configuration](../images/v4/Configuration/configuration_menu.png)
 
-Les plugins sont regroupés par **catégorie**, par exemple _Lissage_, _Calibration_, _Calcul de Sensibilité_, _APS_, _Communication_ et _Général_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Les plugins sont regroupés par **catégorie**, par exemple _Lissage_, _Calibration_, _Calcul de Sensibilité_, _APS_, _Communication_ et _Général_. Chaque ligne affiche le nom de la catégorie et, en dessous, les plugins **activés** sous forme de petites puces (par ex. _APS → OpenAPS SMB_). Quand plus de trois plugins sont activés, une puce **+N** indique combien il y en a en plus.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Appuyez sur une **puce de plugin** pour ouvrir directement ce plugin : son propre écran, ou ses paramètres s'il n'a pas d'écran.
+- Appuyez sur le **reste de la ligne** pour ouvrir la catégorie, où vous activez ou désactivez les plugins.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+L'écran **Configuration** s'ouvre sans votre mot de passe des paramètres. Si vos paramètres sont [protégés](#Preferences-settings-protection), le mot de passe est demandé quand vous ouvrez une catégorie, car c'est là que les plugins sont activés ou désactivés.
 
 ![L'écran Configuration, avec la liste des catégories de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ La même icône apparaît aussi **dans les paramètres**, à côté de chaque pr
 
 ![Les paramètres d'un plugin : l'icône de téléphone marque les préférences synchronisées](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Les éléments **sans** icône sont configurés **sur chaque appareil**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Les éléments **sans** icône sont configurés **sur chaque appareil**. L'exemple le plus important est la connexion **NSClientV3 (Communication)** elle-même — l'**URL Nightscout** et le **jeton d'accès** sont définis sur chaque téléphone individuellement, ils n'affichent donc **pas** l'icône de téléphone.
 
 ---
 
@@ -50,7 +50,7 @@ Les éléments **sans** icône sont configurés **sur chaque appareil**. The mos
 
 Chaque écran de plugin s'ouvre de l'une de ces façons (les onglets et la case à cocher en forme d'œil d'**AAPS** v3 n'existent plus, voir [Ce qui a changé dans AAPS v4](#v4-changes)) :
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Configuration** → appuyez sur la puce du plugin sous sa catégorie, ou ouvrez la catégorie et appuyez sur **Ouvrir le plugin**,
 - le panneau **Gestion** de la barre de navigation du bas, pour les écrans que vous utilisez le plus (Profil, Paramètres Insuline, Pompe, Automatisation, Aliments...),
 - un bouton [QuickLaunch (lancement rapide)](../DailyLifeWithAaps/QuickLaunch.md) que vous ajoutez vous-même,
 - la **barre de recherche** de l'écran principal.
