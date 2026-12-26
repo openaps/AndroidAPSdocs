@@ -261,11 +261,11 @@
 
 Από την έκδοση 4 του **AAPS**, συσκευές-πελάτες με το **AAPSClient** μπορούν να κάνουν **σύζευξη** με αυτό το τηλέφωνο (την **κύρια συσκευή**) και να το ελέγχουν με υπογεγραμμένες εντολές μέσω Nightscout. Αυτός είναι ο νέος προτεινόμενος τρόπος για απομακρυσμένο έλεγχο του **AAPS** — δείτε [Έλεγχος κύριας συσκευής ↔ πελάτη](../RemoteFeatures/ClientMasterControl.md) για την πλήρη εξήγηση και τη ρύθμιση.
 
-Δεν χρειάζεται να ρυθμίσετε τίποτα σε αυτή την οθόνη τώρα. Μπορείτε να κάνετε σύζευξη πελατών οποιαδήποτε στιγμή αργότερα από **Διαχείριση → Εξουσιοδοτημένοι πελάτες**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Δεν χρειάζεται να ρυθμίσετε τίποτα σε αυτή την οθόνη τώρα. Μπορείτε να κάνετε σύζευξη πελατών οποιαδήποτε στιγμή αργότερα από **Διαχείριση → Εξουσιοδοτημένοι πελάτες**. Ο έλεγχος από πελάτες είναι ανενεργός μέχρι να ενεργοποιήσετε εκεί το **Να επιτρέπεται ο έλεγχος από πελάτες**. Μετά προσθέτετε έναν πελάτη με έναν **κωδικό QR** (ρυθμίζει και το Nightscout στον πελάτη) ή με ένα **PIN**, και του δίνετε έναν **ρόλο**.
 
 - «**Εξουσιοδοτημένοι πελάτες**» — διαχείριση των συζευγμένων συσκευών-πελατών που επιτρέπεται να ελέγχουν αυτή την κύρια συσκευή.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Η οθόνη εξηγεί επίσης τι κάνει αυτό το τηλέφωνο με το Nightscout: παίρνει αλλαγές από άλλα τηλέφωνα μόνο μέσω του ελέγχου από πελάτες, όχι από τον ιστότοπο του Nightscout ή από άλλες εφαρμογές, και ανεβάζει όλα τα δεδομένα του στο Nightscout. Για να φορτώσετε το ιστορικό σε ένα νέο τηλέφωνο, χρησιμοποιήστε τον **Πλήρη συγχρονισμό** στο NSClient. Δείτε [Τι παίρνει η κύρια συσκευή από το Nightscout](#client-master-control-hardened-mode).
 
 ![Έλεγχος από πελάτες](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![Πηγή BG](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Στο παρακάτω παράδειγμα είναι επιλεγμένο το **BYODA**. Κάποιες πηγές δεν έχουν τίποτα να ρυθμίσετε σε αυτό το στάδιο, οπότε συνήθως μπορείτε να πάτε κατευθείαν στην επόμενη οθόνη:
+Μόλις επιλέξετε μια πηγή, η κάρτα της ανοίγει και δείχνει το «**Άνοιγμα πρόσθετου**», για να ανοίξετε τη δική της οθόνη. Μια πηγή που έχει ρυθμίσεις (για παράδειγμα **xDrip+** ή **BYODA**) δείχνει και το «**Ρυθμίσεις**». Στο παρακάτω παράδειγμα είναι επιλεγμένο το **BYODA**. Κάποιες πηγές δεν έχουν τίποτα να ρυθμίσετε σε αυτό το στάδιο, οπότε συνήθως μπορείτε να πάτε κατευθείαν στην επόμενη οθόνη:
 
 ![Ρυθμίσεις πηγής BG](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
