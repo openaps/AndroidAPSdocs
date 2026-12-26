@@ -71,6 +71,13 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 메인 휴대폰은 Nightscout 웹사이트나 다른 앱에서 입력한 처치, 임시 목표, 프로파일 변경, 실행 모드 변경을 더 이상 받지 않습니다. 다른 휴대폰에서 변경하려면 페어링된 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)를 사용하고 메인 휴대폰에서 **클라이언트 제어 허용**을 켜십시오.
 ```
 
+**새 기능**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **변경됨**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 
 **기여자**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 전체 변경 기록: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
