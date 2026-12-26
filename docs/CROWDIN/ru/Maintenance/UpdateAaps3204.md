@@ -12,7 +12,7 @@
 
 * Для сборки apk может понадобиться определенная версия **[Android Studio](https://developer.android.com/studio/)**.
 
-| AAPS Version            | Рекомендуемая<br/>версия<br/>Android Studio | Альтернативная<br/>версия<br/>Android Studio | Gradle | JVM |
+| Версия AAPS             | Рекомендуемая<br/>версия<br/>Android Studio | Альтернативная<br/>версия<br/>Android Studio | Gradle | JVM |
 | ----------------------- | ------------------------------------------------------- | -------------------------------------------------------- | ------ |:--- |
 | [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                     | до Meerkat                                               | 8.2    | 17  |
 
@@ -25,32 +25,32 @@
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
-    <td class="tg-baqh">Windows 8 or higher</td>
-    <td class="tg-baqh">Mac OS 10.14 or higher</td>
-    <td class="tg-baqh">Any Linux supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library 2.31 or later</td>
+    <th class="tg-baqh">Операционная система (только 64 бит)</th>
+    <td class="tg-baqh">Windows 8 или выше</td>
+    <td class="tg-baqh">Mac OS 10.14 или выше</td>
+    <td class="tg-baqh">Любой Linux, поддерживающий Gnome, KDE или Unity DE;&nbsp;&nbsp;GNU C Library 2.31 или более поздние версии</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
+    <th class="tg-baqh"><p align="center">Процессор CPU (Только 64 бит)</th>
     <td class="tg-baqh">Архитектура процессора x86_64; Intel Core второго поколения или новее или процессор AMD с поддержкой <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-windows" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Windows Hypervisor</span></a></td>
     <td class="tg-baqh">Чипы на базе ARM или Intel Core второго поколения или новее с поддержкой <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-mac" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Hypervisor.Framework</span></a></td>
     <td class="tg-baqh">Архитектура процессора x86_64; Intel Core второго поколения или новее или процессор AMD с поддержкой виртуализации AMD (AMD-V) и SSSE3</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">8GB or more</td>
+    <th class="tg-baqh"><p align="center">Оперативная память</th>
+    <td class="tg-baqh" colspan="3"><p align="center">8ГБ или более</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 30GB free space. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Диск</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Не менее 30ГБ свободного места. Рекомендуется использовать SSD.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 Minimum <br></td>
+    <th class="tg-baqh"><p align="center">Разрешение</th>
+    <td class="tg-baqh" colspan="3"><p align="center">минимум 1280 x 800 <br></td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <th class="tg-baqh"><p align="center">Интернет</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Широкополосный</td>
   </tr>
 </tbody>
 </table>
@@ -82,13 +82,13 @@
 
 ### Обновите локальную копию AAPS
 
-* Open your existing AAPS project with Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* Откройте существующий проект AAPS при помощи Android Studio. Может потребоваться выбрать проект. (дважды) нажмите на проект AAPS.
 
-![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
+![Android Studio - Выберите проект](../images/update/01_ProjectSelection.png)
 
 <br>
 
-![Android Studio - Select Project](https://androidaps.readthedocs.io/en/3.1/_images/01_ProjectSelection.png)
+![Android Studio - Выберите проект](https://androidaps.readthedocs.io/en/3.1/_images/01_ProjectSelection.png)
 
 * В строке меню Android Studio выберите Git -> Fetch
 
@@ -98,13 +98,13 @@
 
 ![Меню Android Studio - Git - Fetch](https://androidaps.readthedocs.io/en/3.1/_images/02_GitFetch.png)
 
-* You will see a message in the lower right corner that Fetch was successful.
+* Вы увидите сообщение в правом нижнем углу, что выборка прошла успешно.
 
-![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
+![Меню Android Studio - Git - Успешное получение](../images/update/03_GitFetchSuccessful.png)
 
 <br>
 
-![Android Studio Menu - Git - Fetch successful](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
+![Меню Android Studio - Git - Успешное получение](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
 
 * Теперь в строке меню выберите Git -> Pull
 
@@ -116,32 +116,32 @@
 
 * Оставьте все параметры как есть (origin/master) и выберите Pull
 
-![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+![Android Studio - Git - Диалог Pull](../images/update/05_GitPullOptions.png)
 
 <br>
 
-![Android Studio - Git - Pull dialog](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
+![Android Studio - Git - Диалог Pull](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. По окончании появится сообщение об успехе.
+* Подождите, пока идет загрузка, вы увидите информацию о процессе в нижней панели. По окончании появится сообщение об успехе.
 
   ```{note}
   Обновленные файлы могут отличаться! Это не признак проблемы.
   ```
 
 
-![Android Studio - Pull successful](../images/update/06_GitPullSuccess.png)
+![Android Studio - Pull успешно](../images/update/06_GitPullSuccess.png)
 
 <br>
 
-![Android Studio - Pull successful](https://androidaps.readthedocs.io/en/3.1/_images/06_GitPullSuccess.png)
+![Android Studio - Pull успешно](https://androidaps.readthedocs.io/en/3.1/_images/06_GitPullSuccess.png)
 
 * Запустится Gradle Sync, чтобы скачать некоторые зависимости. Дождитесь завершения процесса.
 
-![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
+![Android Studio - Синхронизация Gradle](../images/studioSetup/40_BackgroundTasks.png)
 
 <br>
 
-![Android Studio - Gradle Sync](https://androidaps.readthedocs.io/en/3.1/_images/40_BackgroundTasks.png)
+![Android Studio - Синхронизация Gradle](https://androidaps.readthedocs.io/en/3.1/_images/40_BackgroundTasks.png)
 
 ### Выберите версию JVM 17
 
