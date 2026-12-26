@@ -16,9 +16,17 @@
 * 夏令时和时区的变化必须手动处理。
 
 ## 硬件和软件要求
-* **兼容的Equil硬件设备**
+* **Compatible Equil hardware**
 
-  目前支持 Equil 5.3 和 5.4。
+  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+
+  | Serial number starts with | Firmware      |
+  | ------------------------- | ------------- |
+  | A, D, 0, 1 or 3           | 5.3 or higher |
+  | A                         | 2.x           |
+  | 6, 7, 8 or 9              | 1.0 or higher |
+
+  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
 
 * 按照[构建 APK](../SettingUpAaps/BuildingAaps.md) 说明构建并安装的 **AAPS**
 
