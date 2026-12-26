@@ -65,13 +65,14 @@
 - היזהרו ממינון יתר או מהצטברות אינסולין!
 
 
+(cob-calculation-why-not-detected)=
 ### מדוע האלגוריתם אינו מזהה נכונה את COB?
 
 הסיבות לכך עשויות להיות:
 - ייתכן שהמשתמש העריך את כמות הפחמימות ביתר בעת הזנתן.
 - פעילות או אימון לאחר הארוחה הקודמת שלכם.
 - נדרשת התאמה של I:C.
-- הערך של min_5m_carbimpact שגוי (הערך המומלץ הוא 8 עם SMB, ו-3 עם AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## תיקון ידני של פחמימות שנרשמו
