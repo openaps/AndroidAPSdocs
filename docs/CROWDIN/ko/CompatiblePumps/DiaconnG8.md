@@ -1,4 +1,4 @@
-# Diaconn G8
+# 디아콘 G8
 
 ```{contents} Table of contents
 :depth: 1
