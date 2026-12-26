@@ -91,7 +91,21 @@ Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila
 - Hrana @MilosKozak:
   - Hrana koja je dodana ili promijenjena u Nightscoutu dolazi u AAPS bez potpune sinkronizacije (#5675)
   - Glavni telefon prenosi svoje promjene hrane u Nightscout. Upareni AAPSClient s ulogom Njegovatelj mijenja hranu putem glavnog telefona ([Hrana se dijeli putem Nightscouta](#v4changes-food-sync))
-- [Scene](../DailyLifeWithAaps/Scenes.md): postotak profila aktivne scene mijenja se u koracima od 5 @MilosKozak
+- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
+  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
+  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
+  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
+- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
+- Main screen @MilosKozak:
+  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
+  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
+  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
+- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
+- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
+- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
+- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
 
 **Suradnici**
 
