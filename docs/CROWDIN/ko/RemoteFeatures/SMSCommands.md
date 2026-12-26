@@ -251,7 +251,7 @@ SMS 명령을 처음 보낼 때는 **AAPS** 휴대폰이 있는 곳에서 시도
 | EXTENDED 2 120       | 네  | 120분 동안 확장 볼러스 2U 시작.<br/>[호환 펌프](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)에서만 가능합니다. |
 | EXTENDED STOP/CANCEL | 네  | 확장 볼러스 중지                                                                                                                            |
 
-### Profile
+### 프로파일
 
 | 명령             | 인증  | 기능 & *응답*                                                                                       |
 | -------------- | --- | ----------------------------------------------------------------------------------------------- |
