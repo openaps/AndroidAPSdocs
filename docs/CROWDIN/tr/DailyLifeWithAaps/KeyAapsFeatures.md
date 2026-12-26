@@ -8,11 +8,11 @@ Döngü durumu ana ekranda aşağıdaki simgelerden biriyle gösterilir.
 
 Döngü modunu nasıl seçeceğiniz ve resimdeki diğer simgeler (4 ile 6 arası) hakkında bilgi için [AAPS ekranları > Ana ekran > Döngü durumu](#AapsScreens-loop-status) bölümüne bakın.
 
-![Loop status](../images/main/main_loop_status.png)
+![Döngü durumu](../images/main/main_loop_status.png)
 
 (KeyAapsFeatures-OpenLoop)=
 
-### Open Loop
+### Açık Döngü
 
 **AAPS** mevcut tüm verileri (AİNS, AKRB, KŞ...) sürekli değerlendirir ve gerekirse tedavinizin nasıl ayarlanacağına dair öneriler (geçici bazal oranlar) sunar.
 
@@ -40,7 +40,7 @@ Bunu kendiniz seçmenin yanı sıra **AAPS** da bu moda kendi kendine geçebilir
 
 (KeyAapsFeatures-ClosedLoop)=
 
-### Closed Loop
+### Kapalı Döngü
 
 **AAPS** mevcut tüm verileri (AİNS, AKRB, KŞ...) sürekli değerlendirir ve ayarlanan [hedef aralığa veya değere](#profile-glucose-targets) ulaşmak için gerekirse tedaviyi otomatik olarak (*yani* sizin ayrıca müdahale etmenize gerek kalmadan) ayarlar (bolus iletimi, geçici bazal oran, hipoyu önlemek için insülini kapatma vb.).
 
@@ -50,7 +50,7 @@ Kapalı Döngü yalnızca **[7. Görev](#objectives-objective7)** veya sonrasın
 
 (autosens)= (Open-APS-features-autosens)=
 
-## Autosens
+## Otoduyarlılık
 
 - Otoduyarlılık, kan şekeri sapmalarına (pozitif/negatif/nötr) bakan bir algoritmadır.
 - Bu sapmalara dayanarak sizin ne kadar hassas/dirençli olduğunuzu anlamaya çalışacaktır.
@@ -67,7 +67,7 @@ Kapalı Döngü yalnızca **[7. Görev](#objectives-objective7)** veya sonrasın
 
 (Open-APS-features-super-micro-bolus-smb)=
 
-## Super Micro Bolus (SMB)
+## Süper Mikro Bolus (SMB)
 
 **SMB**, **Super micro bolus** (Süper Mikro Bolus) ifadesinin kısaltmasıdır. 2018'den beri Oref1 algoritmasının içinde yer alan bir OpenAPS özelliğidir. **AMA**'dan farklı olarak **SMB**, glikoz seviyelerini kontrol etmek için geçici bazal oranları değil, çoğunlukla **küçük süper mikro bolusları** kullanır. **AMA**'nın geçici bazal oranla 1,0 Ü insülin ekleyeceği durumlarda **SMB**, **5 dakikalık aralıklarla** küçük adımlarla birkaç süper mikro bolus verir, ör. 0,4 Ü, 0,3 Ü, 0,2 Ü ve 0,1 Ü. Aynı zamanda (güvenlik nedeniyle) aşırı dozu önlemek için gerçek bazal oran belirli bir süre için 0 Ü/sa olarak ayarlanır (**'sıfır geçici bazal'**). Bu, sistemin kan şekerini **AMA**'daki geçici bazal oran artışından daha hızlı ayarlamasını sağlar.
 
@@ -107,7 +107,7 @@ OpenAPS SMB ayarları aşağıda açıklanmıştır.
 
 Bu güvenlik ayarı, insülin pompasının iletebileceği maksimum geçici bazal oranını belirler. **max-basal** olarak da bilinir.
 
-Değer saat başına ünite (Ü/sa) olarak ölçülür. It is advised to set this to something sensible. Bu parametreyi ayarlamak için iyi bir öneri:
+Değer saat başına ünite (Ü/sa) olarak ölçülür. Mantıklı bir değer ayarlamanız önerilir. Bu parametreyi ayarlamak için iyi bir öneri:
 
 **MAX-BASAL = EN YÜKSEK BAZAL ORAN x 4**
 
@@ -129,7 +129,7 @@ Değer saat başına ünite (Ü/sa) olarak ölçülür. It is advised to set thi
 
 Bu değer, **AAPS**'in kapalı döngü modunda çalışırken altında kalacağı maksimum **Aktif İnsülin** (bazal ve bolus AİNS) değerini belirler. **maxIOB** olarak da bilinir.
 
-If the current IOB (e.g. after a meal bolus) is above the defined value, the loop stops dosing insulin until the IOB limit is below the given value.
+Mevcut AİNS (örneğin bir yemek bolusundan sonra) tanımlanan değerin üzerindeyse, döngü AİNS limiti verilen değerin altına düşene kadar insülin dozlamayı durdurur.
 
 Bu parametreyi ayarlamak için iyi bir başlangıç:
 
@@ -162,7 +162,7 @@ Otoduyarlılık, kan şekeri sapmalarına (pozitif/negatif/nötr) bakar. Bu sapm
 
 Etkinleştirildiğinde yeni ayarlar kullanılabilir hale gelir.
 
-#### Sensitivity raises target
+#### Duyarlılık hedefi yükseltir
 
 Bu seçenek etkinse, duyarlılık algılama (otoduyarlılık) duyarlılık algılandığında (%100'ün altında) hedefi yükseltebilir. Bu durumda hedefiniz, algılanan duyarlılık yüzdesi kadar yükseltilir.
 
@@ -172,7 +172,7 @@ Hedef, duyarlılık algılama nedeniyle değiştirilirse ana ekranınızda yeşi
 
 Bu ayar, "Dinamik hassasiyet kullanın" veya "Otoduyarlılık kullanın" seçeneklerinden biri etkin olduğunda kullanılabilir.
 
-#### Resistance lowers target
+#### Direnç hedefi düşürür
 
 Bu seçenek etkinse, duyarlılık algılama (otoduyarlılık) direnç algılandığında (%100'ün üstünde) hedefi düşürebilir. Bu durumda hedefiniz, algılanan direnç yüzdesi kadar düşürülür.
 
@@ -196,7 +196,7 @@ Bu ayar **SMB**'yi tek başına açmaz. Yüksek bir geçici hedefle **SMB** yaln
 
 (Open-APS-features-enable-smb-always)=
 
-#### Enable SMB always
+#### SMB'yi her zaman etkinleştir
 
 Bu ayar etkinse SMB her zaman etkindir (AKRB, geçici hedefler veya boluslardan bağımsız olarak). Bu ayar etkinse, aşağıdaki diğer etkinleştirme ayarlarının hiçbir etkisi olmaz. Ancak **Yüksek geçici hedefte SMB'yi etkinleştir** devre dışıysa ve yüksek bir geçici hedef ayarlanmışsa, SMB'ler devre dışı kalır.
 
@@ -204,7 +204,7 @@ Bu ayar yalnızca **AAPS**, gelişmiş filtrelemeye sahip [güvenilir bir KŞ ka
 
 Gürültülü veriler **AAPS**'in KŞ'nin çok hızlı yükseldiğini düşünmesine ve gereksiz SMB'ler vermesine neden olabilir. Gürültü ve veri yumuşatma hakkında daha fazla bilgi için [buraya](../CompatibleCgms/SmoothingBloodGlucoseData.md) bakın.
 
-#### Enable SMB with COB
+#### SMB'yi AKRB ile etkinleştir
 
 Bu ayar etkinse, AKRB 0'dan büyük olduğunda SMB etkinleşir.
 
@@ -237,7 +237,7 @@ Varsayılan değer: 3 dk.
 
 #### SMB'yi sınırlamak için maksimum bazal dakika
 
-This is an important safety setting. Bu değer, AKRB ile karşılandığında, belirli bir süredeki bazal insülin miktarına göre ne kadar SMB verilebileceğini belirler.
+Bu önemli bir güvenlik ayarıdır. Bu değer, AKRB ile karşılandığında, belirli bir süredeki bazal insülin miktarına göre ne kadar SMB verilebileceğini belirler.
 
 Bu değeri büyütmek SMB'nin daha agresif olmasını sağlar. Varsayılan değer olan 30 dakika ile başlamalısınız. Biraz deneyim kazandıktan sonra değeri 15'er dakikalık adımlarla artırın ve etkisini birkaç öğün boyunca gözlemleyin.
 
@@ -259,13 +259,13 @@ Bu ayar yalnızca "SMB etkinleştir" ve "UAM (Bildirilmemiş Öğünler) etkinle
 
 Bu seçenek etkinse SMB algoritması bildirilmemiş öğünleri algılayabilir. Bu, karbonhidratlarınızı **AAPS**'e bildirmeyi unuttuğunuzda, karbonhidratlarınızı yanlış tahmin ettiğinizde ve girilen miktar yanlış olduğunda ya da çok yağlı ve proteinli bir öğün beklenenden uzun sürdüğünde yararlıdır. UAM, hiç karbonhidrat girişi olmadan da karbonhidrat, adrenalin vb. kaynaklı hızlı glikoz artışını algılayabilir ve bunu SMB'lerle düzeltmeye çalışır. Bu ters yönde de çalışır: glikoz hızlı düşüyorsa SMB'leri daha erken durdurabilir.
 
-**Therefore, UAM should always be activated when using SMB.**
+**Bu nedenle, SMB kullanılırken UAM her zaman etkinleştirilmelidir.**
 
 (key-aaps-features-minimal-carbs-required-for-suggestion)=
 
 ### Gerekli karbonhidrat eşiği
 
-Karbonhidrat önerisi uyarısı göstermek için gereken minimum karbonhidrat gramı. Eating of additional carbs will be suggested when the reference design detects that it requires carbs. In this case you will receive a notification which can be snoozed for 5, 15 or 30 minutes.
+Karbonhidrat önerisi uyarısı göstermek için gereken minimum karbonhidrat gramı. Referans tasarım karbonhidrat gerektirdiğini tespit ettiğinde ek karbonhidrat önerilecektir. Bu durumda 5, 15 veya 30 dakika ertelenebilecek bir bildirim alacaksınız.
 
 İstenirse karbonhidrat ihtiyacı bildirimleri Nightscout'a gönderilebilir; bu durumda bir duyuru gösterilir ve yayınlanır.
 
@@ -273,13 +273,13 @@ Her durumda, gereken karbonhidrat ana ekranınızdaki AKRB bölümünde gösteri
 
 ![Gerekli karbonhidratı ana ekranda göster](../images/main/main_screen_carbs_required.png)
 
-### Advanced Settings
+### Gelişmiş Ayarlar
 
 Tam parametre başvurusu için (burada ele alınmayan ayarlar dahil) [OpenAPS tercihler ve güvenlik ayarları dokümantasyonuna](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html) bakın.
 
 **Basit delta yerine her zaman kısa ortalama delta kullanın** Bu özelliği etkinleştirirseniz **AAPS**, son 15 dakikanın kısa ortalama delta/kan şekeri değerini kullanır. Bu genellikle son üç değerin ortalamasıdır. Bu, **AAPS**'in xDrip ve Libre gibi gürültülü veri kaynaklarında daha dengeli olmasına yardımcı olur.
 
-**Max daily safety multiplier** This is an important safety limit. Varsayılan ayar 3'tür (büyük olasılıkla değiştirmeniz gerekmez). Bu, **AAPS**'in hiçbir zaman, kullanıcının pompasında ve/veya profilinde programlanmış en yüksek saatlik bazal oranın 3 katından fazla bir geçici bazal oran ayarlamasına izin verilmeyeceği anlamına gelir. Örnek: en yüksek bazal oranınız 1,0 Ü/sa ve maks günlük güvenlik çarpanı 3 ise, **AAPS** en fazla 3,0 Ü/sa (= 3 x 1,0 Ü/sa) geçici bazal oran ayarlayabilir.
+**Maks günlük güvenlik çarpanı** Bu, önemli bir güvenlik limitidir. Varsayılan ayar 3'tür (büyük olasılıkla değiştirmeniz gerekmez). Bu, **AAPS**'in hiçbir zaman, kullanıcının pompasında ve/veya profilinde programlanmış en yüksek saatlik bazal oranın 3 katından fazla bir geçici bazal oran ayarlamasına izin verilmeyeceği anlamına gelir. Örnek: en yüksek bazal oranınız 1,0 Ü/sa ve maks günlük güvenlik çarpanı 3 ise, **AAPS** en fazla 3,0 Ü/sa (= 3 x 1,0 Ü/sa) geçici bazal oran ayarlayabilir.
 
 Varsayılan değer: 3 (gerçekten gerekmedikçe ve ne yaptığınızı bilmedikçe değiştirilmemelidir)
 
@@ -319,15 +319,15 @@ Seçtikten sonra **Ayarlar** bölümünde OpenAPS SMB ayarlarına ek olarak bir 
 
 ## Gelişmiş Öğün Yardımı (AMA)
 
-AMA, the short form of "advanced meal assist" is an OpenAPS feature from 2017 (oref0). OpenAPS Gelişmiş Öğün Yardımı (AMA), karbonhidratları güvenilir şekilde girerseniz, yemek bolusundan sonra sistemin daha hızlı yüksek geçici bazal başlatmasını sağlar.
+"Gelişmiş yemek yardımı"nın kısaltması olan AMA, 2017'den beri (oref0) bir OpenAPS özelliğidir. OpenAPS Gelişmiş Öğün Yardımı (AMA), karbonhidratları güvenilir şekilde girerseniz, yemek bolusundan sonra sistemin daha hızlı yüksek geçici bazal başlatmasını sağlar.
 
 Daha fazla bilgiyi [OpenAPS dokümantasyonunda](https://newer-docs.readthedocs.io/en/latest/docs/walkthrough/phase-4/advanced-features.html#advanced-meal-assist-or-ama) bulabilirsiniz.
 
 ### Maksimum bazal oran (OpenAPS "max-basal")
 
-Bu güvenlik ayarı, **AAPS**'in tehlikeli derecede yüksek bir bazal oran vermesini önler ve geçici bazal oranı x Ü/sa ile sınırlar. It is advised to set this to something sensible. A good recommendation is to take the highest basal rate in your profile and multiply it by 4 and at least 3. Örneğin, profilinizdeki en yüksek bazal oran 1,0 Ü/sa ise, bunu 4 ile çarparak 4 Ü/sa değerini elde edebilir ve güvenlik parametreniz olarak 4'ü ayarlayabilirsiniz.
+Bu güvenlik ayarı, **AAPS**'in tehlikeli derecede yüksek bir bazal oran vermesini önler ve geçici bazal oranı x Ü/sa ile sınırlar. Mantıklı bir değer ayarlamanız önerilir. Profilinizdeki en yüksek bazal oranı alıp 4 ile (en az 3 ile) çarpmanız iyi bir tavsiyedir. Örneğin, profilinizdeki en yüksek bazal oran 1,0 Ü/sa ise, bunu 4 ile çarparak 4 Ü/sa değerini elde edebilir ve güvenlik parametreniz olarak 4'ü ayarlayabilirsiniz.
 
-Herhangi bir değeri seçemezsiniz: Güvenlik nedeniyle hastanın yaşına bağlı bir 'sert sınır' vardır. maxIOB için 'sert sınır' AMA'da SMB'ye göre daha düşüktür. For children, the value is the lowest while for insulin resistant adults, it is the biggest.
+Herhangi bir değeri seçemezsiniz: Güvenlik nedeniyle hastanın yaşına bağlı bir 'sert sınır' vardır. maxIOB için 'sert sınır' AMA'da SMB'ye göre daha düşüktür. Çocuklar için değer en düşükken, insüline dirençli yetişkinler için değer en büyüktür.
 
 **AAPS**'teki sabit kodlanmış parametreler şunlardır:
 
@@ -359,16 +359,16 @@ Burada [duyarlılık algılama](../DailyLifeWithAaps/SensitivityDetectionAndCob.
 
 ### Otoduyarlılık hedefleri ayarlar
 
-If you have this option enabled, autosens can adjust targets (next to basal and ISF), too. Bu, **AAPS**'in daha 'agresif' çalışıp çalışmayacağını belirler. The actual target might be reached faster with this.
+Bu seçeneği etkinleştirdiyseniz, otoduyarlılık hedefleri de ayarlayabilir (bazal ve İDF'nin yanında). Bu, **AAPS**'in daha 'agresif' çalışıp çalışmayacağını belirler. Bununla asıl KŞ hedefine daha hızlı ulaşılabilir.
 
-### Advanced Settings
+### Gelişmiş Ayarlar
 
 - Normalde bu iletişim kutusundaki ayarları değiştirmeniz gerekmez!
 - Yine de değiştirmek istiyorsanız, ne yaptığınızı anladığınızdan emin olun: [OpenAPS tercihler ve güvenlik ayarları dokümantasyonundaki](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html) tam parametre başvurusuna bakın.
 
 **Basit delta yerine her zaman kısa ortalama delta kullanın** Bu özelliği etkinleştirirseniz **AAPS**, son 15 dakikanın kısa ortalama delta/kan şekeri değerini kullanır. Bu genellikle son üç değerin ortalamasıdır. Bu, **AAPS**'in xDrip ve Libre gibi gürültülü veri kaynaklarında daha dengeli çalışmasına yardımcı olur.
 
-**Max daily safety multiplier** This is an important safety limit. Varsayılan ayar 3'tür (büyük olasılıkla değiştirmeniz gerekmez). Bu, **AAPS**'in hiçbir zaman, kullanıcının pompasında programlanmış en yüksek saatlik bazal oranın 3 katından fazla bir geçici bazal oran ayarlamasına izin verilmeyeceği anlamına gelir. Örnek: en yüksek bazal oranınız 1,0 Ü/sa ve maks günlük güvenlik çarpanı 3 ise, **AAPS** en fazla 3,0 Ü/sa (= 3 x 1,0 Ü/sa) geçici bazal oran ayarlayabilir.
+**Maks günlük güvenlik çarpanı** Bu, önemli bir güvenlik limitidir. Varsayılan ayar 3'tür (büyük olasılıkla değiştirmeniz gerekmez). Bu, **AAPS**'in hiçbir zaman, kullanıcının pompasında programlanmış en yüksek saatlik bazal oranın 3 katından fazla bir geçici bazal oran ayarlamasına izin verilmeyeceği anlamına gelir. Örnek: en yüksek bazal oranınız 1,0 Ü/sa ve maks günlük güvenlik çarpanı 3 ise, **AAPS** en fazla 3,0 Ü/sa (= 3 x 1,0 Ü/sa) geçici bazal oran ayarlayabilir.
 
 Varsayılan değer: 3 (gerçekten gerekmedikçe ve ne yaptığınızı bilmedikçe değiştirilmemelidir)
 
@@ -376,9 +376,9 @@ Varsayılan değer: 3 (gerçekten gerekmedikçe ve ne yaptığınızı bilmedik�
 
 Varsayılan değer: 4 (gerçekten gerekmedikçe ve ne yaptığınızı bilmedikçe değiştirilmemelidir)
 
-**Bolus erteleme İES böleni** “Bolus erteleme” özelliği bir yemek bolusundan sonra çalışır. **AAPS**, yemekten sonra İES'nin “bolus erteleme” parametresine bölünmesiyle bulunan süre boyunca düşük geçici bazal oran ayarlamaz. The default value is 2. Bu, 5 saatlik bir İES ile “bolus erteleme”nin 5 sa : 2 = 2,5 sa süreceği anlamına gelir.
+**Bolus erteleme İES böleni** “Bolus erteleme” özelliği bir yemek bolusundan sonra çalışır. **AAPS**, yemekten sonra İES'nin “bolus erteleme” parametresine bölünmesiyle bulunan süre boyunca düşük geçici bazal oran ayarlamaz. Varsayılan değer 2'dir. Bu, 5 saatlik bir İES ile “bolus erteleme”nin 5 sa : 2 = 2,5 sa süreceği anlamına gelir.
 
-Default value: 2
+Varsayılan değer: 2
 
 * * *
 
