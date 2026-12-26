@@ -197,7 +197,7 @@
 :class: important
 找到并删除重复的读数：请参阅[血糖警告标志](#aaps-screens-bg-warning-sign)。
 
-删除后，**AAPS** 仍会停留在**低血糖暂停**模式。它不会自己回到**闭环**：请长按闭环图标，然后再次选择**闭环**。
+删除后，**AAPS** 仍会停留在**低血糖暂停**模式。 It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
