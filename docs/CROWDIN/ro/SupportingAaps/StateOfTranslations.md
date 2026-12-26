@@ -10,7 +10,7 @@ Este mai bine să privim doar la nivelul procentual al traducerilor pentru a ved
 ```{admonition} needed time for final publication
 După traducerea Crowdin o sincronizare în Github este programată în fiecare zi pentru a transfera traducerile către Github ca cerere de integrare (PR).
 
-The acceptance of the PR is a manual task which will be done as fast as possible.
+Acceptarea PR-ului este o sarcină manuală, care va fi făcută cât mai repede posibil.
 ```
 
 ## Starea traducerii aplicației
