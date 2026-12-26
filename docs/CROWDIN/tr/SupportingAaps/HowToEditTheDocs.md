@@ -4,11 +4,11 @@
 
 Metnin nasıl biçimlendirileceğine (başlık, kalın...) ve bağlantıların ayarlanmasına ilişkin ipuçları için lütfen bu sayfanın ["code syntax"](#edit-the-docs-code-syntax) bölümüne bakın.
 
-## General
+## Genel
 
-For any questions, feedback or new ideas you can contact the documentation team via [discord](https://discord.gg/4fQUWHZ4Mw).
+Herhangi bir sorunuz, geri bildiriminiz veya yeni fikirleriniz için [discord](https://discord.gg/4fQUWHZ4Mw) aracılığıyla dokümantasyon ekibiyle iletişime geçebilirsiniz.
 
-Bir noktada sizden bir çekme isteği (pull request, PR) oluşturmanız istenecektir. Dokümantasyondaki değişiklikleriniz, GitHub'da saklanan AAPS web sayfalarına bu yolla aktarılır. PR oluşturmak aslında çok zor değildir ve katkıda bulunmanın harika bir yoludur. Şu anda bu dokümantasyonu okuyabilmenizin nedeni, sizin gibi insanların PR oluşturmuş olmasıdır. Don't worry about making a mistake or somehow editing the wrong documents. Değişiklikleriniz, "resmi" AAPS dokümantasyon deposuna birleştirilmeden önce gözden geçirilir. Bu süreçte yanlışlıkla orijinalleri bozamazsınız. Genel süreç şöyledir:
+Bir noktada sizden bir çekme isteği (pull request, PR) oluşturmanız istenecektir. Dokümantasyondaki değişiklikleriniz, GitHub'da saklanan AAPS web sayfalarına bu yolla aktarılır. PR oluşturmak aslında çok zor değildir ve katkıda bulunmanın harika bir yoludur. Şu anda bu dokümantasyonu okuyabilmenizin nedeni, sizin gibi insanların PR oluşturmuş olmasıdır. Bir hata yapmaktan veya bir şekilde yanlış dokümantasyonu düzenlemekten endişe etmeyin. Değişiklikleriniz, "resmi" AAPS dokümantasyon deposuna birleştirilmeden önce gözden geçirilir. Bu süreçte yanlışlıkla orijinalleri bozamazsınız. Genel süreç şöyledir:
 
 - Mevcut içeriği düzenleyerek kod veya dokümanlarda düzenlemeler ve iyileştirmeler yapın.
 - Düzenlemelerinizin iyi görünüp görünmediğini bir kez daha kontrol edin.
@@ -18,7 +18,7 @@ Bir noktada sizden bir çekme isteği (pull request, PR) oluşturmanız istenece
 
 (Yan not: Görsel öğrenen biriyseniz, [burada](https://youtu.be/4b6tsL0_kzg) PR iş akışını gösteren bir YouTube videosu mevcuttur.)
 
-Örneğimizde AndroidAPSdocs'ta bir düzenleme yapacağız. This can be done on any Windows PC, Mac, etc. (any computer with Internet access).
+Örneğimizde AndroidAPSdocs'ta bir düzenleme yapacağız. Bu, herhangi bir Windows PC, Mac, vb. üzerinde yapılabilir. (İnternet erişimi olan herhangi bir bilgisayar).
 
 1. <https://github.com/openaps/AndroidAPSdocs> adresine gidin ve deponun kendi kopyanızı oluşturmak için sağ üstteki Fork düğmesine basın.
 
@@ -40,7 +40,7 @@ Doküman sayfaları için Markdown kullanıyoruz. Dosyaların uzantısı ".md"di
 
 4. "<>Edit file" (dosyayı düzenle) sekmesinde çalıştınız. Değiştirdiğiniz her şeyin istediğiniz gibi göründüğünden emin olmak için (yazım hatalarını kontrol edin) "Preview changes" (değişiklikleri önizle) sekmesini seçin ve sayfaya yeniden bakın. Gerekli bir iyileştirme görürseniz, daha fazla iyileştirme yapmak için düzenleme sekmesine geri dönün. 
 
-![preview mode](../images/docs_pr_preview_changes.png)
+![önizleme modu](../images/docs_pr_preview_changes.png)
 
 5. Düzenlemelerinizi bitirdiğinizde, sayfanın en altına gidin. Alttaki kutuda, yorumlarınızı "Add an optional extended description..." (isteğe bağlı ayrıntılı açıklama ekleyin) yazan metin alanına yazın. Varsayılan başlık dosya adıdır. Değişikliğin **nedenini** açıklayan bir cümle eklemeye çalışın. Nedeni belirtmek, gözden geçirenlerin PR ile ne yapmak istediğinizi anlamasına yardımcı olur.
 
@@ -48,11 +48,11 @@ Doküman sayfaları için Markdown kullanıyoruz. Dosyaların uzantısı ".md"di
 
 6. Yeşil "Propose file changes" (dosya değişikliklerini öner) veya "Commit changes" (değişiklikleri kaydet) düğmesine tıklayın. Açılan sayfada "Create Pull Request" (çekme isteği oluştur) düğmesine, sonraki sayfada da tekrar "Create Pull Request" düğmesine tıklayın.
 
-![create pull request](../images/docs_pr_create_pull_request.png)
+![çekme isteği oluşturun](../images/docs_pr_create_pull_request.png)
 
 7. Bu, bir çekme isteğinin (PR) açılmasını tamamlar. GitHub, PR'a bir numara verir. Bu numara başlıktan sonra, bir kare işaretinin (#) arkasında görünür. Geri bildirimi kontrol etmek için bu sayfaya dönün (veya size e-postayla GitHub bildirimleri gönderildiyse, PR ile ilgili herhangi bir etkinlik hakkında bilgilendiren e-postalar alacaksınız). Düzenleme şimdi, ekibin AAPS için ana belgelere geçmeden önce gözden geçireceği ve potansiyel olarak geri bildirimde bulunacağı bir PR listesinde olacak! PR'nin ilerlemesini kontrol etmek isterseniz, GitHub hesabınızın sağ üst köşesindeki zil logosuna tıklayıp tüm PR'lerinizi görebilirsiniz.
 
-![PR tracking](../images/docs_pr_tracking.png)
+![PR takibi](../images/docs_pr_tracking.png)
 
 Not: Fork'unuz ve dalınız (branch) kendi kişisel GitHub hesabınızda kalmaya devam eder. PR'nizin birleştiğine dair bir bildirim aldıktan sonra, işiniz bittiyse şubenizi silebilirsiniz (Adım 7'in bildirim alanı, kapatıldığında veya birleştiğinde şubeyi silmek için bir bağlantı sağlayacaktır). Gelecekteki düzenlemeler için, bu prosedürü izlerseniz, düzenlemeler her zaman AndroidAPSdocs depolarının güncellenmiş bir sürümüyle başlayacaktır. PR başlatmak için başka bir yöntem kullanmayı seçerseniz (örneğin, başlangıç noktası olarak fork'unuzun master dalından başlayarak düzenleme), önce bir "compare" (karşılaştırma) yaparak ve fork'unuzu son güncellemenizden bu yana gelen tüm güncellemeleri birleştirerek deponuzun güncel olduğundan emin olmanız gerekir. İnsanlar depolarını güncellemeyi unutmaya meyilli olduğundan, "karşılaştırma" yapmaya alışana kadar yukarıda özetlenen PR sürecini kullanmanızı öneririz.
 
@@ -60,7 +60,7 @@ Not: Fork'unuz ve dalınız (branch) kendi kişisel GitHub hesabınızda kalmaya
 
 ## Code syntax
 
-Dokümantasyon sayfaları için Markdown kullanıyoruz. The files have got the suffix ".md".
+Dokümantasyon sayfaları için Markdown kullanıyoruz. Dosyalar ".md" son ekine sahiptir.
 
 Markdown, metin içeriğini metin biçimlendirmesinden ayıran çok basit bir metin biçimlendirme dilidir.
 
@@ -79,9 +79,9 @@ Markdown %100 sabit bir standart değildir. Standarda olabildiğince yakın kalm
 
 ### Başlıklar
 
-- Headline 1: `# headline`
-- Headline 2: `## headline`
-- Headline 3: `### headline`
+- Başlık 1: `# başlık`
+- Başlık 2: `## başlık`
+- Başlık 3: `### başlık`
 - Başlık 4: `#### başlık`
 
 Daha fazla başlık düzeyi kullanmaktan kaçınmaya çalışıyoruz.
@@ -94,8 +94,8 @@ Daha fazla başlık düzeyi kullanmaktan kaçınmaya çalışıyoruz.
 
 ### Numaralı liste
 
-    1. first
-    1. second
+    1. birinci
+    1. ikinci
     1. üçüncü
     
 
@@ -105,9 +105,9 @@ Daha fazla başlık düzeyi kullanmaktan kaçınmaya çalışıyoruz.
 
 ### Numarasız liste
 
-    - one element
-    - another element
-    - and another element
+    - bir öğe
+    - başka bir öğe
+    - ve başka bir öğe
     
 
 - bir öğe
@@ -118,8 +118,8 @@ Daha fazla başlık düzeyi kullanmaktan kaçınmaya çalışıyoruz.
 
 Bir sonraki düzeyi bir öncekinden 4 boşluk daha sağda girintileyerek listelere ilave liste ekleyebilirsiniz.
 
-    1. first
-    1. second
+    1. birinci
+    1. ikinci
     1. üçüncü
       1. bir öğe
       1. başka bir öğe
@@ -163,19 +163,19 @@ Görseller İngilizce dilin images klasöründe bulunur ve Crowdin tarafından d
 - Uygulamadan alınan ekran görüntüleri en fazla **500 piksel genişliğinde** olmalıdır. Gerekli değilse görselleri yan yana koymayın.
 - Saatten (**Wear OS**) alınan ekran görüntüleri en fazla **360 piksel genişliğinde** olmalıdır. Daha küçük bir ekran görüntüsünü asla büyütmeyin.
 
-### Links
+### Bağlantılar
 
 #### Harici bağlantılar
 
 Harici bağlantılar, dış web sitelerine giden bağlantılardır.
 
-- external link: `[alt text](www.url.tld)`
+- harici bağlantı: `[alt metin](www.url.tld)`
 
 #### Bir md dosyasının başına giden dahili bağlantılar
 
 Sayfalara giden dahili bağlantılar, kendi sunucumuzda bulunan bir md dosyasının başına giden bağlantılardır.
 
-- internal link to .md page: `[alt text](../folder/file.md)`
+- .md sayfasına dahili bağlantı: `[alt metin](../folder/file.md)`
 
 #### Adlandırılmış satır içi referanslara giden dahili bağlantılar
 
@@ -201,7 +201,7 @@ Dokümantasyona not ve uyarı kutuları ekleyebilirsiniz.
 
 Ayrıca ayrıntılı bilgiler için katlanabilir notlar ekleyebilirsiniz; böylece ayrıntılarla ilgilenmeyen kullanıcılar metni okumaktan vazgeçmez. Dokümantasyon olabildiğince kolay okunmalıdır, bu yüzden bunları dikkatli kullanın.
 
-#### Notes
+#### Notlar
 
     ```{admonition} Not başlığı
     :class: note
@@ -256,7 +256,7 @@ Uzun metinli tablolar kullanmaktan kaçının: içeriği Markdown'da düzenlemek
 
 3. Faydalı kaynaklar
 
-### ![Image](../images/styleguide01.png) 1\. İngilizce yazım ipuçları
+### ![Görsel](../images/styleguide01.png) 1\. İngilizce yazım ipuçları
 
 #### Okuyucuya uygun bir dil kullanın
 
@@ -387,9 +387,9 @@ AAPS'i derleme ve yapılandırma bölümlerinde ve bazı sorun giderme bölümle
 
 Bir eğitim (tutorial), öğrencinin temel beceri kazanmasına yardımcı olur. Kullanıcı **yaparak öğrenir**.
 
-![Image](../images/styleguide02.png)
+![Görsel](../images/styleguide02.png)
 
-##### ![Image](../images/styleguide03.png) Eğitimler (örneğin bir çocuğa yumurta akı çırpmayı öğretmek)
+##### ![Görsel](../images/styleguide03.png) Eğitimler (örneğin bir çocuğa yumurta akı çırpmayı öğretmek)
 
 - anlatıcı doğrudan okura konuşur: In this tutorial **you** will (bu eğitimde siz ...) (we) (biz) bazı nadir durumlarda “we are in this together” (bunu birlikte yapıyoruz) düşüncesini vermek için kullanılabilir
 
@@ -411,7 +411,7 @@ Bir eğitim (tutorial), öğrencinin temel beceri kazanmasına yardımcı olur. 
 
 - Ön koşullar (2. düzey başlık)
 
-- Steps:
+- Adımlar:
 
 - Adım 1 — İlk işi yapma (2. düzey başlık)
 
@@ -447,7 +447,7 @@ Bir eğitim (tutorial), öğrencinin temel beceri kazanmasına yardımcı olur. 
         
         Öğrencinizin neyi başardığını anlatın (ve ölçülü bir şekilde takdir edin) (not: “you have learned…” (öğrendiniz…) değil)
 
-##### ![Image](../images/styleguide05.png) Nasıl yapılır kılavuzları (örneğin bir yemek tarifi)
+##### ![Görsel](../images/styleguide05.png) Nasıl yapılır kılavuzları (örneğin bir yemek tarifi)
 
 Nasıl yapılır kılavuzunun amacı, zaten yetkin olan kullanıcının belirli bir görevi doğru şekilde yapmasına yardımcı olmaktır.
 
@@ -469,7 +469,7 @@ Nasıl yapılır kılavuzunun amacı, zaten yetkin olan kullanıcının belirli 
 
 - İsteğe bağlı ön koşullar (paragraf veya 1'den fazlaysa 2. düzey başlık)
 
-- Steps:
+- Adımlar:
 
 - Adım 1 — İlk işi yapma (2. düzey başlık)
 
@@ -493,7 +493,7 @@ Nasıl yapılır kılavuzunun amacı, zaten yetkin olan kullanıcının belirli 
         
         Pratik nasıl yapılır kılavuzunuzu, kullanıcının x ile ilgili yapabileceği her olası şeyle doldurmayın.
 
-##### ![Image](../images/styleguide07.png) Açıklama (örneğin yumurta akının çırpıldığında neden katılaştığının arkasındaki bilim)
+##### ![Görsel](../images/styleguide07.png) Açıklama (örneğin yumurta akının çırpıldığında neden katılaştığının arkasındaki bilim)
 
 Bir açıklama, okurun bir konuyu anlamasını netleştirir, derinleştirir ve genişletir.
 
