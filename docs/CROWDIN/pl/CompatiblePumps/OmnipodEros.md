@@ -862,7 +862,7 @@ Pody czasem ulegają awarii z różnych powodów, także z powodu usterek sprzę
 
 ### Zapobieganie awariom Poda z błędem 49
 
-Ten błąd jest związany z nieprawidłowym stanem Poda dla danego polecenia albo z błędem podczas polecenia podania insuliny. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Ten błąd jest związany z nieprawidłowym stanem Poda dla danego polecenia albo z błędem podczas polecenia podania insuliny. Wcześniej zalecaliśmy ustawienie synchronizacji z Nightscout na *tylko wysyłanie* (upload only), aby zapobiec możliwym błędom. Od **AAPS** 4.0.2 zawsze tak jest i nie trzeba nic ustawiać (zobacz [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Alarmy „Pompa nieosiągalna”
 
