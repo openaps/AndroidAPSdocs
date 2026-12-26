@@ -11,7 +11,7 @@
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### 更换胰岛素储药器和输注管路的指引
 
-1. 在 **AAPS** 中断开泵连接：点击主界面上的[闭环图标](#AapsScreens-loop-status)，选择 **断开泵连接** 1 小时。图标会变成灰色的插头图标，表示泵已断开。
+1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
 
 2. 进行更换胰岛素储药器的实际操作：手动把胰岛素泵取下，根据生产商的操作指引更换胰岛素储药器和输注管路
 
@@ -51,7 +51,7 @@
 (pumps-cannulas-disconnecting)=
 ## 断开泵进行淋浴或活动
 
-如果您为了淋浴、洗澡、游泳、接触性运动或其他活动而取下泵，您必须让**AAPS**知道没有输送胰岛素，以保持IOB的正确性。可以通过主界面上的[闭环图标](#AapsScreens-loop-status)断开泵：点击它，选择 **断开泵连接** 和您需要的时长。如果活动时间比计划的长，请再次打开同一个对话框，在 **断开泵连接** 下选择新的时长：断开时间会延长，新的时长从现在开始计算。您不需要先重新连接。
+如果您为了淋浴、洗澡、游泳、接触性运动或其他活动而取下泵，您必须让**AAPS**知道没有输送胰岛素，以保持IOB的正确性。 The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. 如果活动时间比计划的长，请再次打开同一个对话框，在 **断开泵连接** 下选择新的时长：断开时间会延长，新的时长从现在开始计算。您不需要先重新连接。
 
 由于泵断开时您没有接收到任何胰岛素，因此您应该每两小时重新连接一次，以补充缺失的基础胰岛素。您可以这样做：连接泵，把缺失的基础胰岛素量（_例如_过去两小时的量）作为大剂量输注，然后再断开。这有助于避免胰岛素严重缺乏，从而可能导致糖尿病酮症酸中毒（DKA）。如果活动期间重新连接泵不方便（输注导管部位被潜水衣覆盖_等_），可以考虑改用胰岛素笔注射。这次手动注射可以记录在 **AAPS** 中，而且不必在注射时立即记录（只需记下注射时间），因为重新连接泵时，您可以登记这些胰岛素，并把时间改回实际注射的时间。
 
