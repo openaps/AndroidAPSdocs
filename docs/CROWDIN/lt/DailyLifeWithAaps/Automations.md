@@ -272,11 +272,25 @@ nėra
 
 * nėra. Kol taisyklės su šiuo veiksmu sąlygos tenkinamos, **AAPS** netikrina žemiau sąraše esančių taisyklių. Kai tik jos sąlygos vėl nebetenkinamos, žemiau esančios taisyklės tikrinamos kaip įprasta. Pridėkite jį prie taisyklės, kuri turi turėti pirmenybę prieš žemiau esančias taisykles (žr. [automatizacijų tvarka](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Veiksmai:** **Paleisti scenarijų**, **Įjungti scenarijų**, **Išjungti scenarijų** (grupėje **Scenarijai**)
+**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
 **Parinktys:**
 
-* pasirinkite [scenarijų](Scenes.md), kurį norite paleisti, įjungti arba išjungti.
+* select the [scene](Scenes.md) to run, stop, enable or disable.
+* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+
+(Automations-order-of-actions)=
+### The order of the actions in a rule
+
+The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+
+The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+
+* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
+* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+
+The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
 
 Pridėjus veiksmą, numatytąsias reikšmes reikia pakeisti norimomis: spustelėkite jas ir pakoreguokite.
 
@@ -366,6 +380,8 @@ Ekrano kopijos su automatizacijos sąlygomis:
 
 Pastaba: eksportavimas bus įrašytas terapijos įrašuose (Careportal)
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### Automatinis eksportavimas: Pod aktyvavimas (tik pompoms be vamzdelio)
 
 Ekrano kopijos su automatizacijos sąlygomis:
@@ -377,6 +393,7 @@ Ekrano kopijos su automatizacijos sąlygomis:
 Pastaba: eksportavimas bus įrašytas terapijos įrašuose (Careportal). Pastaba: automatizacija **visai** nesuveiks, jei anksčiau nesate bent kartą rankiniu būdu eksportavę nustatymų. Kaip tinkamai įjungti automatinį nustatymų eksportavimą, žr. [Nustatymai → Servisas](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Automatizacijos žurnalas
 
 **AAPS** ekrano **Automatizacija** apačioje, po taisyklėmis, rodo naujausių **automatizacijos** įvykių žurnalą. Juo patikrinkite, ar taisyklės suveikė tada, kai tikėjotės.
