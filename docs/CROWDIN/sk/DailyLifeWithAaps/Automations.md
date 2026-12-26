@@ -272,11 +272,25 @@ Zvyšok zoznamu uvidíte, keď posuniete obrazovku nadol:
 
 * žiadne. Kým sú podmienky pravidla s touto akciou splnené, **AAPS** nekontroluje pravidlá pod ním v zozname. Hneď ako jeho podmienky prestanú platiť, pravidlá pod ním sa kontrolujú ako zvyčajne. Pridajte ju do pravidla, ktoré musí mať prednosť pred pravidlami pod ním (pozrite [poradie automatizácií](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Akcie:** **Spustiť scénu**, **Povoliť scénu**, **Zakázať scénu** (v skupine **Scény**)
+**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
 **Možnosti:**
 
-* zvoľte [scénu](Scenes.md), ktorú chcete spustiť, povoliť alebo zakázať.
+* select the [scene](Scenes.md) to run, stop, enable or disable.
+* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+
+(Automations-order-of-actions)=
+### The order of the actions in a rule
+
+The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+
+The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+
+* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
+* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+
+The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
 
 Po pridaní „Akcie“ musíte predvolené hodnoty zmeniť na požadované čísla: kliknite na ne a upravte ich.
 
@@ -366,6 +380,8 @@ Snímky obrazovky so spúšťačmi automatizácie:
 
 Poznámka: Vykonanie exportu sa zaznamená v Starostlivosti
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### Automatické exporty: Aktivácia Podu (iba náplasťové pumpy)
 
 Snímky obrazovky so spúšťačmi automatizácie:
@@ -377,6 +393,7 @@ Snímky obrazovky so spúšťačmi automatizácie:
 Poznámka: Vykonanie exportu sa zaznamená v Starostlivosti. Poznámka: Ak ste predtým ešte neurobili ručný export nastavení, automatizácia sa **vôbec** nespustí. Pre správne nastavenie automatického exportu nastavení pozrite [Nastavenia → Údržba](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Log automatizácie
 
 **AAPS** zobrazuje log posledných udalostí **Automatizácie** v dolnej časti obrazovky **Automatizácia**, pod pravidlami. Pomocou neho overíte, či sa vaše pravidlá spustili vtedy, keď ste očakávali.
