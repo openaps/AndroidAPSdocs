@@ -41,6 +41,8 @@
 
 在首次安裝**AAPS**時，將預設啟用**簡易模式**。在**簡易模式**中，大量設定將被隱藏，偏好設定將被預定義的數值取代。一旦你熟悉**AAPS**的用戶介面和設定，應該關閉簡易模式。
 
+While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+
 **胰島素濃度支援**
 
 - 啟用對不同胰島素濃度（U50、U200 等）的支援。只有在您確實使用 U100 以外的濃度時才啟用此選項，並請仔細閱讀警告。
@@ -321,9 +323,28 @@
 
 簡單來說：演算法「知道」在目前胰島素劑量等影響下，你的血糖應該如何變化。每當實際狀況比預期好時，就會有部分碳水化合物被吸收或消耗。大的變化＝許多碳水化合物等。
 
-min_5m_carbimpact 定義了每 5 分鐘的預設碳水化合物吸收影響。完整的參數說明請參閱 [OpenAPS 偏好設定與安全設定文件](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)。
+The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
 
-AMA 的標準值為 3，SMB 的標準值為 8。
+To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+
+For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+
+There are two settings, each with its own default. Both take values from 1 to 12:
+
+- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
+- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+
+You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
+- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+
+Change the value in small steps, and watch your COB and BG after meals for several days.
+```
+
+If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
 
 主畫面上的 COB 圖表會在 COB 曲線上方以橘色圓點標示正在使用 min_5m_carbimpact 的時段。
 
@@ -352,7 +373,7 @@ AMA 的標準值為 3，SMB 的標準值為 8。
 
 此處的選項會依您在 [組態設定 > 幫浦](#Config-Builder-pump) 中選擇的幫浦驅動程式而有所不同。請依照[幫浦相關說明](../Getting-Started/CompatiblePumps.md)，配對並設定您的幫浦。
 
-例如，使用 **虛擬幫浦**時，這個區段會稱為**虛擬幫浦設定**。您可以選擇虛擬幫浦要模擬的**幫浦類型**，以及是否要將其狀態上傳至 Nightscout：
+例如，使用 **虛擬幫浦**時，這個區段會稱為**虛擬幫浦設定**。 You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
 
 ![設定 > 虛擬幫浦設定](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +416,7 @@ WebSocket 會讓 Nightscout 連線保持開啟，因此資料和指令都能立�
 - 在主手機上，只有在**允許用戶端控制**已開啟，或 Nightscout 是血糖來源時，這些功能才會運作，因為只有在這種情況下，手機才會保持 WebSocket 連線開啟。
 - 如果您的手機上有 **CGM** 資料來源（例如 xDrip 或 BYODA），請使用那些應用程式的警示，而不要使用 Nightscout 警示。
 - NS 公告會將 Nightscout 的[公告](https://nightscout.github.io/nightscout/discover/#announcement)轉傳至 **AAPS** 通知。
+- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
 - 當在一定時間內未從 Nightscout 收到資料時，你可以更改過時資料和緊急過時資料警報的門檻值。
 
 ### 遠端控制
