@@ -19,15 +19,15 @@
 * Η **γραμμή αναζήτησης** βρίσκει ρυθμίσεις, διαλόγους και τεκμηρίωση — απλώς αρχίστε να πληκτρολογείτε (δείτε [Καθολική αναζήτηση](../DailyLifeWithAaps/GlobalSearch.md)).
 * Το εικονίδιο **Ρυθμίσεις** (γρανάζι) δεξιά ανοίγει όλες τις [ρυθμίσεις](../SettingUpAaps/Preferences.md).
 
-On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Σε τηλέφωνο που κρατάτε όρθιο, η επάνω γραμμή εμφανίζεται όταν ξεκινά το **AAPS** και μετά κρύβεται, για να μένει περισσότερος χώρος για το BG και τα γραφήματα:
 
-* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
-* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
-* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+* **Τραβήξτε προς τα κάτω** στο επάνω μέρος της οθόνης για να την εμφανίσετε ξανά, **σπρώξτε προς τα πάνω** για να την κρύψετε. Μένει ορατή όσο είναι ανοιχτή μια αναζήτηση.
+* Όσο είναι κρυμμένη, ένα μικρό κουμπί **μενού** (☰) μένει στα αριστερά της γραμμής έκδοσης, πάνω από τον κύκλο BG. Πατήστε το για να ανοίξετε το μενού: η επάνω γραμμή επιστρέφει πίσω από το μενού, ώστε η αναζήτηση και οι ρυθμίσεις να είναι εκεί όταν το κλείσετε.
+* Το μενού ανοίγει μόνο με το κουμπί μενού. Το σύρσιμο από την αριστερή άκρη της οθόνης δεν το ανοίγει, ώστε να μπορείτε να σύρετε το γράφημα πίσω στον χρόνο χωρίς να ανοίξετε το μενού κατά λάθος.
 
-On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+Σε τηλέφωνο που κρατάτε όρθιο, το BG σας, τα chips δίπλα του, η κάρτα κατάστασης του [AAPSClient](../RemoteFeatures/AapsClient.md) και οι [ενδείξεις κατάστασης](#aaps-screens-status-lights) μένουν στο επάνω μέρος της οθόνης. Μόνο τα γραφήματα κυλούν κάτω από αυτά.
 
-In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+Σε οριζόντιο προσανατολισμό ή σε μικρό παράθυρο (διαίρεση οθόνης), οι γραμμές κρύβονται μόνες τους μετά από λίγο. Τραβήξτε προς τα κάτω στο επάνω μέρος για να τις εμφανίσετε, ή πατήστε το μικρό κουμπί μενού πάνω αριστερά στη στήλη BG.
 
 (aaps-screens-profile--target)=
 
@@ -37,9 +37,9 @@ In landscape or in a small window (split screen), the bars hide by themselves af
 
 Η τελευταία τιμή γλυκόζης αίματος από το CGM σας εμφανίζεται στον μεγάλο κύκλο αριστερά, μαζί με τη διαφορά από την προηγούμενη τιμή (delta) και την ηλικία της τιμής.
 
-When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+Όταν έρχεται μια νέα μέτρηση, ένας λεπτός γκρι δακτύλιος μέσα στον δακτύλιο BG μεγαλώνει δεξιόστροφα από την κορυφή, όσο το **AAPS** υπολογίζει. Όταν ολοκληρωθεί, το IOB, το COB και οι προβλέψεις είναι ενημερωμένα με αυτή τη μέτρηση.
 
-The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
+Τα chips δίπλα στον κύκλο BG δεν έχουν χρωματιστό φόντο: η κατάσταση φαίνεται από το εικονίδιο και το κείμενο. Ένα chip με ώρα λήξης (προσωρινός τρόπος λειτουργίας, αλλαγή προφίλ, προσωρινός στόχος, προσωρινός βασικός ρυθμός) αποκτά μια αχνή λωρίδα, και μια πιο σκούρα απόχρωση απλώνεται πάνω της όσο περνά ο χρόνος, όπως μια γραμμή προόδου. Μόνο ένα πρόβλημα εμφανίζεται σε χρωματιστό φόντο: κανένα προφίλ, κύκλωμα σε αναστολή ή αποσυνδεδεμένη αντλία.
 
 Το χρώμα της τιμής BG δείχνει την κατάσταση σε σχέση με το ορισμένο [εύρος](#Preferences-range-for-visualization).
 
@@ -64,7 +64,7 @@ The chips beside the BG circle have no colored background: the state is shown by
 5. Κόκκινο εικονίδιο παύσης = το κύκλωμα είναι σε αναστολή (προσωρινή παύση, αλλά ο βασικός ρυθμός χορηγείται) - ο υπόλοιπος χρόνος εμφανίζεται δίπλα στο εικονίδιο
 6. Γκρι κύκλος με βύσμα = η αντλία είναι αποσυνδεδεμένη (προσωρινά καμία χορήγηση ινσουλίνης) - ο υπόλοιπος χρόνος εμφανίζεται δίπλα στο εικονίδιο
 
-When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
+Όταν το [SMB](#Open-APS-features-super-micro-bolus-smb) είναι ενεργό, ένα μικρό μπλε τρίγωνο σχεδιάζεται στη γωνία του εικονιδίου του τρόπου λειτουργίας.
 
 Πατήστε το εικονίδιο για να ανοίξει ο διάλογος του κυκλώματος. Το περιεχόμενο του διαλόγου εξαρτάται από την τρέχουσα κατάσταση:
 
@@ -148,7 +148,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 Θα πρέπει να βρείτε γιατί παίρνετε διπλά δεδομένα γλυκόζης αίματος:
 
 * Είναι ενεργοποιημένο το Dexcom bridge στον ιστότοπο Nightscout σας; Απενεργοποιήστε το bridge από τον πίνακα διαχείρισης (administration panel) του Nightscout σας: επεξεργαστείτε τη μεταβλητή "enable" και αφαιρέστε από εκεί το "bridge". (Για το Heroku [λεπτομέρειες θα βρείτε εδώ](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Στέλνουν πολλές πηγές τις τιμές BG σας στο Nightscout; **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* Στέλνουν πολλές πηγές τις τιμές BG σας στο Nightscout; Το **AAPS** ανεβάζει πάντα το BG σας, γι' αυτό μην ενεργοποιείτε το ανέβασμα στο xDrip ή σε άλλες εφαρμογές.
 * Έχετε ακόλουθους (followers) που λαμβάνουν τις τιμές BG σας αλλά τις στέλνουν και ξανά στον ιστότοπο Nightscout σας;
 
 Για να φύγει αμέσως η προειδοποίηση και να ξαναρχίσει το κύκλωμα τις διορθώσεις, διαγράψτε τις διπλές εγγραφές από την οθόνη της πηγής BG: πατήστε τη συντόμευση στην κάτω γραμμή. Η διπλή τιμή εμφανίζεται με κόκκινο χρώμα. Πατήστε παρατεταμένα μια τιμή για να ξεκινήσει η επιλογή, σημειώστε τις διπλές τιμές και πατήστε το εικονίδιο του κάδου πάνω δεξιά.
@@ -184,7 +184,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 ![Προφίλ με ενεργή αλλαγή προφίλ](../images/main/main_profile_switch.png)
 
 1. Κανονική εμφάνιση με ενεργοποίηση ενός τυπικού προφίλ.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
+2. Αλλαγή προφίλ με συγκεκριμένο ποσοστό 90% και υπόλοιπη διάρκεια 9 λεπτά — το εικονίδιο με το αστέρι γίνεται κίτρινο όσο ισχύει μια προσωρινή αλλαγή προφίλ, και μια πιο σκούρα απόχρωση απλώνεται πάνω στο chip όσο περνά ο χρόνος της.
 3. Αλλαγή προφίλ με χρονική μετατόπιση 1 ώρας και υπόλοιπη διάρκεια 9 λεπτά.
 
 #### Στόχος
@@ -196,7 +196,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 Πατήστε σύντομα τον στόχο για να ανοίξει η οθόνη **[Προσωρινός στόχος](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. Κανονική εμφάνιση: το εύρος στόχου που ορίζεται στο προφίλ σας.
-2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
+2. Αν έχει οριστεί προσωρινός στόχος, το chip δείχνει το εικονίδιο της προεπιλογής που χρησιμοποιείται, στο χρώμα της, και τον χρόνο που απομένει σε λεπτά μέσα σε παρένθεση.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -222,14 +222,14 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
     * Το IOB μπορεί να είναι αρνητικό αν πρόσφατα υπήρξαν περίοδοι μειωμένου βασικού ρυθμού.
     * Πατήστε το chip για να δείτε τον διαχωρισμό σε ινσουλίνη bolus και βασικού ρυθμού (πρώτος διάλογος στην εικόνα — εδώ με αρνητικό IOB μετά από περίοδο μειωμένου βασικού ρυθμού)
 2. **Κόκκος**: [υδατάνθρακες στον οργανισμό (COB)](../DailyLifeWithAaps/CobCalculation.md) - υδατάνθρακες που φάγατε πριν και δεν έχουν απορροφηθεί ακόμη
-3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
+3. Το chip **προσωρινού βασικού ρυθμού** δείχνει τον βασικό ρυθμό που χορηγεί τώρα το **AAPS**: μόνο το εικονίδιό του όταν ισχύει ο βασικός ρυθμός του προφίλ, ή ένα ποσοστό του βασικού ρυθμού του προφίλ σας (για παράδειγμα **140%**) όσο είναι ενεργός ένας προσωρινός βασικός ρυθμός
 4. Η **γραμμή ποσοστού** δείχνει την τρέχουσα ευαισθησία ([Autosens](#Open-APS-features-autosens) / [Δυναμική ISF](../DailyLifeWithAaps/DynamicISF.md)). Όταν το κύκλωμα αλλάζει το ISF σας, η γραμμή δείχνει επίσης το ISF του προφίλ, ένα βέλος και το ISF που χρησιμοποιεί τώρα το κύκλωμα, για παράδειγμα «80% 2,0 ↗ 2,5». Πατήστε την για να δείτε την τιμή Autosens και το πραγματικό ISF (δεύτερος διάλογος στην εικόνα). Αν το κύκλωμα δουλεύει με διαφορετική τιμή από το τελευταίο αποτέλεσμα του Autosens (για παράδειγμα επειδή ένας προσωρινός στόχος αλλάζει την ευαισθησία σας), ο διάλογος δείχνει επίσης αυτή την τιμή ως **Autosens σε αλγόριθμο**. Όταν το Autosens είναι απενεργοποιημένο, το κύκλωμα κρατά το ISF του προφίλ σας και δεν εμφανίζεται πραγματικό ISF.
 
 Ο διάλογος IOB, που ανοίγει όταν πατήσετε το chip IOB:
 
 ![Διάλογος IOB με IOB από bolus και IOB από βασικό ρυθμό](../images/main/main_chip_iob.png)
 
-Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Πατήστε το chip προσωρινού βασικού ρυθμού για να δείτε τον προσωρινό βασικό ρυθμό που ισχύει, πότε ξεκίνησε και πόση ώρα ισχύει:
 
 ![Διάλογος προσωρινού βασικού ρυθμού](../images/main/main_chip_temp_basal.png)
 
@@ -292,24 +292,24 @@ Press the temporary basal chip to see the temporary basal rate that is running, 
 
 Χρησιμοποιήστε κύλιση και τσίμπημα (pinch-zoom) στο γράφημα για να αλλάξετε το χρονικό διάστημα που φαίνεται.
 
-The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
+Το **ΧΑΜΗΛΟ** και το **ΥΨΗΛΟ** σημείο του [εύρους εμφάνισης](#Preferences-range-for-visualization) σας είναι απαλές κόκκινες και κίτρινες ζώνες. Το πλέγμα σχεδιάζεται με αχνές τελείες.
 
 Αυτές οι πληροφορίες εμφανίζονται επίσης σε αυτό το γράφημα:
 
-* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
+* Βασικός ρυθμός: σχεδιάζεται στο κάτω μέρος του γραφήματος, κάτω από τη ζώνη του ΧΑΜΗΛΟΥ σημείου (δείτε [Βασικοί](#aaps-screens-basals) παρακάτω)
 * Χειροκίνητα bolus: μπλε τρίγωνο ακριβώς πάνω από την καμπύλη BG, που δείχνει προς τα κάτω στην τιμή εκείνης της στιγμής, με την ποσότητα ινσουλίνης
 * Καταχωρήσεις υδατανθράκων: πορτοκαλί τρίγωνο ακριβώς κάτω από την καμπύλη BG, που δείχνει προς τα πάνω στην τιμή, με την ποσότητα υδατανθράκων. Ένα γεύμα που καταχωρήθηκε μαζί με το bolus του φαίνεται σαν ένα σημάδι, που χωρίζεται από την τιμή.
 * Τα τρίγωνα έχουν τρία μεγέθη (μικρό, μεσαίο, μεγάλο), ανάλογα με την ποσότητα σε σύγκριση με τη μεγαλύτερη της ημέρας. Αν δεν υπάρχει τιμή BG εκείνη τη στιγμή (κενό αισθητήρα), το τρίγωνο σχεδιάζεται στο κάτω μέρος του γραφήματος.
-* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
-* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
-* Target as defined in the profile or modified by temporary target: soft grey band
+* [SMB](#Open-APS-features-super-micro-bolus-smb): μικρά, πιο ανοιχτά μπλε τρίγωνα που στέκονται στην κάτω άκρη του γραφήματος και δείχνουν προς τα πάνω
+* Έλεγχοι BG και βαθμονομήσεις: σχεδιάζονται στη δική τους μετρημένη τιμή, με την τιμή τους και μια διάστικτη γραμμή προς την καμπύλη του αισθητήρα, ώστε να μπορείτε να τα συγκρίνετε
+* Στόχος όπως ορίζεται στο προφίλ ή όπως αλλάζει από προσωρινό στόχο: απαλή γκρι ζώνη
 * Αλλαγές προφίλ: εικονίδια αστεριού στο πάνω μέρος του γραφήματος
 
-A thin strip above the BG graph shows:
+Μια λεπτή λωρίδα πάνω από το γράφημα BG δείχνει:
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. Το ιστορικό αυτών των αλλαγών εμφανίζεται στο [Τρόπος λειτουργίας](#AapsScreens-running-mode)
-* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
-* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
+* Κατάσταση κυκλώματος: ένα ανοιχτό χρώμα όταν ο [τρόπος λειτουργίας](#AapsScreens-loop-status) είναι οτιδήποτε άλλο εκτός από κλειστό κύκλωμα: μπλε = ανοιχτό κύκλωμα, μοβ = LGS, κόκκινο = κύκλωμα απενεργοποιημένο, κίτρινο = κύκλωμα σε αναστολή, γκρι = αντλία αποσυνδεδεμένη, πορτοκαλί = superbolus. Το ιστορικό αυτών των αλλαγών εμφανίζεται στο [Τρόπος λειτουργίας](#AapsScreens-running-mode)
+* Συμβάντα όπως ανακοινώσεις, άσκηση ή σημειώσεις, ως γκρι εικονίδια. Τα εικονίδια που θα επικαλύπτονταν γίνονται ένα εικονίδιο με τον αριθμό των συμβάντων. Πατήστε ένα εικονίδιο ή ένα χρώμα για να δείτε τι είναι.
+* Τελείες κατά μήκος του κάτω μέρους της λωρίδας, εκεί όπου το **AAPS** χρειάστηκε να εκτιμήσει την απορρόφηση των υδατανθράκων (COB failover, δείτε [Υπολογισμός COB (ενεργοί υδατάνθρακες)](../DailyLifeWithAaps/CobCalculation.md))
 
 Πατήστε έναν **Έλεγχο BG** στο γράφημα για να δείτε την τιμή του και τη σημείωσή του, αν γράψατε μία.
 
@@ -411,11 +411,11 @@ A thin strip above the BG graph shows:
 
 #### Βασικοί
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
+Ο βασικός ρυθμός σχεδιάζεται στο κάτω μέρος του γραφήματος BG, σε πιο ανοιχτό μπλε, ώστε να μένει κάτω από τη ζώνη του ΧΑΜΗΛΟΥ σημείου: ο υψηλότερος βασικός ρυθμός που φαίνεται φτάνει λίγο πάνω από το μισό του ΧΑΜΗΛΟΥ σημείου.
 
-Μια **συνεχής μπλε** γραμμή δείχνει τη χορήγηση βασικού ρυθμού από την αντλία σας και αντιστοιχεί στην πραγματική χορήγηση στον χρόνο. The area under it is lightly filled.
+Μια **συνεχής μπλε** γραμμή δείχνει τη χορήγηση βασικού ρυθμού από την αντλία σας και αντιστοιχεί στην πραγματική χορήγηση στον χρόνο. Η περιοχή κάτω από αυτόν έχει ελαφρύ γέμισμα.
 
-The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+Η **διακεκομμένη μπλε** γραμμή δείχνει ποιος θα ήταν ο βασικός ρυθμός αν δεν υπήρχαν προσωρινές προσαρμογές του βασικού ρυθμού (TBR).
 
 #### Δράση ινσουλίνης
 
@@ -437,7 +437,7 @@ The **dashed blue** line is what the basal rate would be if there were no tempor
 
 Επιλέξτε τα chips για τα δεδομένα που θέλετε να βλέπετε σε αυτό το γράφημα· το κουμπί **Αφαίρεση** διαγράφει το γράφημα.
 
-A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
+Μια νέα εγκατάσταση του **AAPS** ξεκινά χωρίς γράφημα κάτω από το γράφημα BG, αφού το γράφημα BG δείχνει ήδη βασικό ρυθμό, bolus, SMB και υδατάνθρακες. Αν χρησιμοποιούσατε το **AAPS** και πριν, τα γραφήματά σας διατηρούνται: το IOB (με τη Δράση ινσουλίνης) και το COB εμφανίζονται ακόμα κάτω από το γράφημα BG μετά την ενημέρωση.
 
 Για να δημιουργήσετε ένα ακόμη γράφημα, πατήστε **Προσθήκη γραφήματος** κάτω από το τελευταίο γράφημα και επιλέξτε τα chips του με τον ίδιο τρόπο:
 
@@ -465,7 +465,7 @@ A new installation of **AAPS** starts with no graph below the BG graph, as the B
 
 Αν δεν υπήρχαν [SMB](#Open-APS-features-super-micro-bolus-smb), bolus και TBR κατά τη διάρκεια της DIA, αυτό θα ήταν μηδέν.
 
-SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
+Τα SMB εμφανίζονται στο [γράφημα BG](#aaps-screens-main-graph) ως μικρά μπλε τρίγωνα στην κάτω άκρη του, σε τρία μεγέθη ανάλογα με την ποσότητα σε σύγκριση με το μεγαλύτερο SMB της ημέρας.
 
 Το IOB μπορεί να είναι αρνητικό αν δεν έχετε υπόλοιπο bolus και είχατε μηδενικό/χαμηλό προσωρινό ρυθμό για μεγάλο διάστημα.
 
