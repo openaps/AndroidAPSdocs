@@ -744,9 +744,9 @@ Daugiau informacijos rasite [Konfigūracijos puslapio APS skyriuje](#Config-Buil
 
 (aaps-screens-profile)=
 
-## Profile
+## Profilis
 
-![Profile](../images/screens/Screenshots_Profile.png)
+![Profilis](../images/screens/Screenshots_Profile.png)
 
 **Valdymas → Profilis** (arba bakstelėjimas ant profilio pavadinimo pagrindiniame ekrane) atidaro Profilio ekraną: jūsų profiliai rodomi kaip slenkamų kortelių karuselė su mygtukais profiliui pridėti, redaguoti, klonuoti, ištrinti ir **aktyvuoti**.
 
