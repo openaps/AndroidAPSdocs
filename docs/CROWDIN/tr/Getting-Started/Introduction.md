@@ -21,7 +21,7 @@ Yapay pankreas, [“diyabetiniz için bir otomatik pilot”](https://www.artific
 
 Bir uçakta otomatik pilot, insan pilotun işinin tamamını yapmaz; pilot uçuşun tamamında uyuyamaz. Otomatik pilot, pilotun işine yardım eder. Pilotu uçağı sürekli yönetme yükünden kurtarır ve pilotun daha genel izlemeye odaklanmasını sağlar. Otomatik pilot çeşitli sensörlerden sinyaller alır; bir bilgisayar bu verileri pilotun belirlediği değerlerle birlikte değerlendirir, gerekli ayarlamaları yapar ve olası sorunlar konusunda pilotu uyarır. Pilot artık sürekli karar vermek zorunda kalmaz; bu benzetme **AAPS** için de geçerlidir.
 
-![image](../images/autopilot.png)
+![görsel](../images/autopilot.png)
 
 (Introduction-what-does-hybrid-closed-loop-mean)=
 ## Hibrit kapalı döngü ne demektir?
@@ -38,7 +38,7 @@ Birkaç ticari hibrit kapalı döngü sistemi de piyasaya sürülmüştür. Bunl
 
 ## Android APS (AAPS) nedir?
 
-![image](../images/basic-outline-of-AAPS.png)
+![görsel](../images/basic-outline-of-AAPS.png)
 
 **Şekil 1**. Android APS (Yapay Pankreas Sistemi), AAPS'in temel yapısı.
 
@@ -151,7 +151,7 @@ Tip 1 diyabet çok yıpratıcı olabilir ve insanı yalnız hissettirebilir. Ken
 25 Haziran 2023 itibarıyla dört büyük açık kaynak kapalı döngü sistemi mevcuttur: [OpenAPS](https://openaps.readthedocs.io/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop) ve [Trio](https://triodocs.org) (eski adıyla FreeAPS X). Farklı sistemlerin özellikleri aşağıdaki tabloda gösterilmiştir:
 
 
-| Cihaz türü | Name                                                                     | [AAPS](https://wiki.aaps.app)              | [Döngü](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)               |
+| Cihaz türü | Ad                                                                       | [AAPS](https://wiki.aaps.app)              | [Döngü](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)               |
 | ---------- | ------------------------------------------------------------------------ | ------------------------------------------ | -------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ |
 | Telefon    | Android                                                                  | ![mevcut](../images/available.png)         | ![mevcut değil](../images/unavailable.png)   | ![mevcut değil](../images/unavailable.png)            | ![mevcut değil](../images/unavailable.png) |
 | Telefon    | iPhone                                                                   | ![mevcut değil](../images/unavailable.png) | ![mevcut](../images/available.png)           | ![mevcut değil](../images/unavailable.png)            | ![mevcut](../images/available.png)         |
@@ -318,7 +318,7 @@ Sistemi kurmak sabır, kararlılık ve teknik bilginin adım adım gelişmesini 
 
 - yeni master sürümleri yayımlandıkça bunlara günceller; ve
 
-- maintains and monitors the system to ensure it is working properly.
+- sistemin düzgün çalıştığından emin olmak için bakımını yapar ve izler.
 
 ## AAPS sisteminin bağlantı yapısı nasıldır?
 
@@ -364,7 +364,7 @@ Yukarıdaki tablo, kullanıcının hem sürekli glikoz monitörüne hem de insü
 AAPS görme engelli kişiler tarafından kullanılabilir. Android cihazlarda işletim sisteminin TalkBack adlı bir programı vardır. Bu program, işletim sisteminin bir parçası olarak sesli çıktı ile ekranda yön bulmayı sağlar. TalkBack kullanarak hem akıllı telefonunuzu hem de AAPS'i görmeye ihtiyaç duymadan kullanabilirsiniz.
 
 #### AAPS uygulamasını oluşturma:
-Kullanıcı olarak AAPS uygulamasını Android Studio'da oluşturacaksınız. Birçok kişi bu amaçla Microsoft Windows kullanır; Windows'ta TalkBack'e benzer bir ekran okuyucu vardır. Android Studio bir Java uygulaması olduğu için Denetim Masası'nda (Control Panel) “Java Access Bridge” bileşeninin etkinleştirilmesi gerekir. Otherwise, the screen reader of the PC will not speak in Android Studio.
+Kullanıcı olarak AAPS uygulamasını Android Studio'da oluşturacaksınız. Birçok kişi bu amaçla Microsoft Windows kullanır; Windows'ta TalkBack'e benzer bir ekran okuyucu vardır. Android Studio bir Java uygulaması olduğu için Denetim Masası'nda (Control Panel) “Java Access Bridge” bileşeninin etkinleştirilmesi gerekir. Aksi takdirde, PC'nin ekran okuyucusu Android Studio'da konuşmayacaktır.
 
 Bunu nasıl yapacağınız işletim sisteminize bağlıdır; aşağıda iki yöntem anlatılmıştır:
 
@@ -376,7 +376,7 @@ Ardından “Use computer without a display” (Bilgisayarı ekran olmadan kulla
 
 **Hear text read aloud** (Metni sesli dinle) altında **turn on narrator** (Ekran Okuyucusu'nu aç) ve **turn on audio display** (sesli ekranı aç) seçeneklerini seçin, ardından **apply** (Uygula) düğmesine tıklayın.
 
-or:
+veya:
 
 2) Windows tuşuna basın, arama alanına “Control Panel” (Denetim Masası) yazın ve Enter ile açın. Şu pencere açılır: “All Control Panel Items” (Tüm Denetim Masası Öğeleri).
 
@@ -386,7 +386,7 @@ Ardından “Use computer without a display” (Bilgisayarı ekran olmadan kulla
 
 Orada, en altta “Enable Java Access Bridge” (Java Access Bridge'i etkinleştir) onay kutusunu bulacaksınız; onu seçin.
 
-Done, just close the window! The screen reader should work now.
+Bitti, pencereyi kapatın! Ekran okuyucu şimdi çalışmalıdır.
 
 
 
