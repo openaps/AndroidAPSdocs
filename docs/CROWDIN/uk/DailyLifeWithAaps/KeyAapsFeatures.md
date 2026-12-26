@@ -180,7 +180,7 @@ Autosens аналізує відхилення глюкози крові (поз
 
 ### Увімкнути SMB
 
-Увімкніть це, щоб використовувати функцію SMB. Якщо вимкнено, **SMB** не подаються.
+Увімкніть це, щоб використовувати функцію SMB. Якщо вимкнено, **SMB** не подаються. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Коли її увімкнено, з’являються нові налаштування.
 
