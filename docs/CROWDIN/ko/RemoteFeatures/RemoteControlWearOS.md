@@ -1,4 +1,6 @@
-# Wear OS 스마트워치로 AAPS 사용하기
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Wear OS 5 이하에서는 여러 기존 워치 페이스가 **AAPS** 워치 앱�
     **루프와 휴대폰**
     
     * **실행 모드** (`SMALL IMAGE` / `ICON`, _실행 모드 선택 화면_ 열기): 현재 루프 모드를 아이콘으로 표시: 폐쇄 루프, 개방 루프, 저혈당 주입 정지, 일시 중지됨, 연결 해제됨 또는 비활성화됨. 탭하면 지금 가능한 모드 변경을 고르는 선택 화면이 열립니다. 예: **루프 일시 중지**, **펌프 연결 해제**, **루프 재개**, **펌프 재연결**. 같은 선택 화면이 **AAPS** 메인 메뉴의 **실행 모드**에도 있습니다.
-    * **업로더/휴대폰 배터리** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, _상태_ 열기): **AAPS** 휴대폰의 배터리. 배터리 아이콘이 있는 게이지, 숫자, 또는 아이콘만으로 표시합니다. 다른 **AAPS** 데이터와 함께 업데이트되며, 보통 새 측정값이 올 때마다 5분마다 업데이트됩니다.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. 다른 **AAPS** 데이터와 함께 업데이트되며, 보통 새 측정값이 올 때마다 5분마다 업데이트됩니다.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     컴플리케이션, 메인 메뉴 또는 실행 모드 타일에서 연 **실행 모드** 선택 화면:
     
