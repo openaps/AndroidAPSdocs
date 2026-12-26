@@ -1,6 +1,6 @@
 # Nereden yardım alabilirim?
 
-## Takıldım; ne yapmalıyım? Who can I ask?
+## Takıldım; ne yapmalıyım? Kime sorabilirim?
 
 Bu proje gönüllü çalışmaya dayanır. Aldıkları yardımı başkalarına aktaran bu kişilerin zamanını boşa harcamamak için tüm yardım isteklerinde birkaç kural geçerlidir:
 
@@ -14,18 +14,18 @@ CGM kaynaklarıyla ilgili destek için lütfen o sisteme özel Facebook gruplar�
 
 ## Facebook'taki veya Discord'daki AndroidAPS kullanıcı grubuna mutlaka katılın!
 
-Ana [AndroidAPS Facebook grubuna](https://www.facebook.com/groups/1900195340201874/) ve/veya [Discord'daki AndroidAPS'e](https://discord.gg/4fQUWHZ4Mw) katılın. You can post here any questions about the algorithm, any setup problems you are having with Android Studio and building the APK, any queries about use of the app and tips for how to get best use out of it. Combo pompa kullanıcıları için de bir grup vardır: [AAPSCombo](https://www.facebook.com/groups/127507891261169/). Bu kullanıcıların kurulumu biraz daha özeldir.
+Ana [AndroidAPS Facebook grubuna](https://www.facebook.com/groups/1900195340201874/) ve/veya [Discord'daki AndroidAPS'e](https://discord.gg/4fQUWHZ4Mw) katılın. Algoritmayla ilgili tüm sorularınızı, Android Studio'da ve APK'yı oluşturmada yaşadığınız tüm kurulum sorunlarını, uygulamanın kullanımıyla ilgili tüm sorularınızı ve uygulamadan en iyi şekilde nasıl yararlanabileceğinizle ilgili ipuçlarını buraya gönderebilirsiniz. Combo pompa kullanıcıları için de bir grup vardır: [AAPSCombo](https://www.facebook.com/groups/127507891261169/). Bu kullanıcıların kurulumu biraz daha özeldir.
 
 Lütfen dikkat: Facebook kısa süre önce **AAPS** Facebook grubunda paylaşılan harici bağlantıları kaldırdı. Buna, **AAPS** Notlarına / Read the docs sayfasına harici bağlantı içeren güncel ve eski gönderiler de dahildir. Görevler üzerinde çalışan ve eski **AAPS** Facebook gönderilerini inceleyen yeni kullanıcılar, daha fazla yardım için lütfen **AAPS** notlarında geçen anahtar kelimelerle arama yapsın.
 
-## Other resources in English
+## İngilizce diğer kaynaklar
 
 * [Looped Facebook grubu](https://www.facebook.com/groups/TheLoopedGroup): Tüm DIY kapalı döngü sistemlerini kapsar (OpenAPS, Loop ve AndroidAPS)
 * [xDrip - Facebook](https://www.facebook.com/groups/xDripG5/)
 * [Bulutta CGM](https://www.facebook.com/groups/cgminthecloud/): Genel olarak CGM
 * [Discord'da AndroidAPS](https://discord.gg/4fQUWHZ4Mw)
 
-## Country / language specific resources
+## Ülkeye / dile özel kaynaklar
 
 ### Avustralya
 
@@ -44,10 +44,10 @@ Lütfen dikkat: Facebook kısa süre önce **AAPS** Facebook grubunda paylaşıl
 
 * [Açık Kaynak Döngü Topluluğu](https://de.loopercommunity.org/): Açık Kaynak Döngüsü, genel olarak diyabet, iletişim, destek ve yerel buluşma için Alman döngü kullanıcılar topluluğu
 * [Freestyle Libre Freaks Facebook grubu](https://www.facebook.com/groups/FreestyleLibreFreaks/): CGM/FGM olarak Libre
-* [NightscoutDE Facebook group](https://www.facebook.com/groups/nightscoutDE/)
+* [NightscoutDE Facebook grubu](https://www.facebook.com/groups/nightscoutDE/)
 * [Looped-DE](https://www.facebook.com/groups/loopedDE/)
 
-### Netherlands
+### Hollanda
 
 * [Looped-NL-BE](https://www.facebook.com/groups/117102135652893): Felemenkçe konuşan OpenAPS, Loop ve AndroidAPS kullanıcıları
 * [CGM in the cloud Nederlands](https://www.facebook.com/groups/1764754560436596)
@@ -60,10 +60,10 @@ Lütfen dikkat: Facebook kısa süre önce **AAPS** Facebook grubunda paylaşıl
 
 * [AndroidAPS Polska](https://www.facebook.com/groups/aapspl): Polonyalı AAPS topluluğu ve diyabet destek grubu
 
-### Sweden
+### İsveç
 
 * [Looped Sweden](https://www.facebook.com/groups/661514380864081/) (İsveç'teki OpenAPS, Loop ve AndroidAPS kullanıcıları)
 
-### UK
+### Birleşik Krallık
 
 * [Looped UK](https://www.facebook.com/groups/LoopedUK/) (İngiltere'deki OpenAPS, Loop ve AndroidAPS kullanıcıları)
