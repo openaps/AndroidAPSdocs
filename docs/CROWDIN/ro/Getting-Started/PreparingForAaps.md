@@ -1,111 +1,111 @@
 # Pregătirea pentru începerea cu AAPS
 
-Bine ați venit. This documentation aims to guide users who are preparing to set up and start using the Android Artificial Pancreas System (**AAPS**).
+Bine ați venit. Această documentație își propune să îi ghideze pe utilizatorii care se pregătesc să configureze și să înceapă să folosească sistemul Android Artificial Pancreas (**AAPS**).
 
-## Finding your way around the documentation
+## Orientarea în documentație
 
-An **index** and explanation of the documentation structure can be found [here](../index.md), you can also reach it by clicking on the **AAPS** symbol at the top left of the documentation. There you will find an overview of the purpose of the different documentation sections. Puteți folosi și titlurile din stânga acestei pagini pentru a naviga prin documentație. Finally, there is a handy search function, directly below the **AAPS** symbol.
+Un **index** și o explicație a structurii documentației se găsesc [aici](../index.md); puteți ajunge la el și făcând clic pe simbolul **AAPS** din stânga sus al documentației. Acolo veți găsi o prezentare a scopului diferitelor secțiuni ale documentației. Puteți folosi și titlurile din stânga acestei pagini pentru a naviga prin documentație. În sfârșit, există o funcție de căutare practică, chiar sub simbolul **AAPS**.
 
-We aim to make it easy to determine both the capabilities and limitations of **AAPS**. It can be disappointing to discover after investing time in reading the documentation that you might not have a compatible insulin pump or CGM, or that **AAPS** offers different functionality than hoped for.
+Ne propunem să fie ușor de aflat atât capacitățile, cât și limitările **AAPS**. Ar fi dezamăgitor să aflați, după ce ați investit timp în citirea documentației, că poate nu aveți o pompă de insulină sau un CGM compatibil, sau că **AAPS** oferă alte funcții decât cele sperate.
 
-Many experience-related details in the **AAPS** documentation make more sense when you are actually using **AAPS** in real-time. Just as it is difficult to learn a sport only by reading the rules, it takes a combination of learning the foundations of the rules for safely operating **AAPS** and then learning how best to apply those rules as you start to use **AAPS**.
+Multe detalii legate de experiența de utilizare din documentația **AAPS** devin mai clare atunci când folosiți efectiv **AAPS** în timp real. Așa cum este greu să înveți un sport doar citind regulile, este nevoie de o combinație între învățarea bazelor regulilor pentru folosirea în siguranță a **AAPS** și apoi învățarea modului cel mai bun de a aplica aceste reguli pe măsură ce începeți să folosiți **AAPS**.
 
 (preparing-safety-first)=
 
 ## Siguranța pe primul loc
-“With great power comes great responsibility…”
+„Cu o mare putere vine o mare responsabilitate…”
 
 ### Siguranța tehnică
-**AAPS** has an extensive set of safety features. These impose constraints which are gradually removed through staged completion of a series of [Objectives](../SettingUpAaps/CompletingTheObjectives.md) which involve testing specific parameters and answering multiple choice questions. **AAPS** features are unlocked as the Objectives are successfully completed. This process allows the user to migrate safely in stages from Open Loop to Closed Loop, while learning about the different features of **AAPS**.
+**AAPS** are un set amplu de funcții de siguranță. Acestea impun restricții care sunt eliminate treptat prin îndeplinirea pe etape a unei serii de [Obiective](../SettingUpAaps/CompletingTheObjectives.md), care implică testarea unor parametri specifici și răspunsul la întrebări cu variante multiple de răspuns. Funcțiile **AAPS** se deblochează pe măsură ce Obiectivele sunt îndeplinite cu succes. Acest proces permite utilizatorului să treacă în siguranță, pe etape, de la bucla deschisă la bucla închisă, învățând în același timp despre diferitele funcții ale **AAPS**.
 
-The [Objectives](../SettingUpAaps/CompletingTheObjectives.md) have been designed to achieve the best possible introduction to **AAPS**, taking into consideration the typical errors and general trends **AAPS** developers have observed with new users. Mistakes can happen because the beginner is inexperienced and too eager to get started with **AAPS**, or has overlooked key points. The [Objectives](../SettingUpAaps/CompletingTheObjectives.md) aim to minimize these issues.
+[Obiectivele](../SettingUpAaps/CompletingTheObjectives.md) au fost concepute pentru a oferi cea mai bună introducere posibilă în **AAPS**, ținând cont de erorile tipice și de tendințele generale observate de dezvoltatorii **AAPS** la utilizatorii noi. Pot apărea greșeli deoarece începătorul nu are experiență și este prea nerăbdător să înceapă cu **AAPS**, sau a trecut cu vederea puncte esențiale. [Obiectivele](../SettingUpAaps/CompletingTheObjectives.md) urmăresc să reducă aceste probleme la minimum.
 
 ### Siguranța medicală
 ```{admonition} Avoid permanent and painful damage to your eyes and nerves
 :class: danger
-Caution is advised concerning rapid improvements in blood glucose control and lowering of HbA1c 
+Atenție la îmbunătățirile rapide ale controlului glicemiei și la scăderea HbA1c 
 ```
 
-An important safety consideration is that a **rapid reduction in HbA1c and improved blood glucose control in those who have had elevated glucose levels for some time can cause permanent damage**. Many people with diabetes are unaware of this, and not all clinicians make their patients aware of this issue.
+Un aspect important de siguranță este că **o reducere rapidă a HbA1c și o îmbunătățire rapidă a controlului glicemiei la persoanele care au avut glicemii crescute o perioadă îndelungată poate cauza leziuni permanente**. Mulți oameni cu diabet nu știu acest lucru, iar nu toți medicii își informează pacienții despre această problemă.
 
-Aceste leziuni pot include **pierderea vederii și neuropatie permanentă (durere)**. It is possible to avoid this damage occurring, by reducing average glucose levels more slowly. If you currently have an elevated HbA1c and are moving to **AAPS** (or any other closed loop system), _please_ discuss this potential risk with your clinical team before starting, and agree a timescale with gradually decreasing safe glucose targets with them. You can easily set higher glucose targets in **AAPS** initially (currently, the highest target you can select is 11.1 mmol/L but you can also maintain a purposefully weak profile if needed), and then reduce the target as the months pass.
+Aceste leziuni pot include **pierderea vederii și neuropatie permanentă (durere)**. Este posibil să evitați aceste leziuni, reducând mai lent nivelurile medii ale glicemiei. Dacă aveți în prezent HbA1c crescută și treceți la **AAPS** (sau la orice alt sistem de buclă închisă), _vă rugăm_ să discutați acest risc potențial cu echipa dumneavoastră clinică înainte de a începe și să stabiliți cu ea un calendar cu ținte de glicemie sigure, scăzute treptat. Inițial puteți seta cu ușurință ținte de glicemie mai mari în **AAPS** (în prezent, cea mai mare țintă pe care o puteți selecta este 11,1 mmol/l, dar puteți menține și intenționat un profil slab, dacă este nevoie) și apoi puteți reduce ținta pe parcursul lunilor.
 
 #### Cât de repede îmi pot reduce HbA1c fără riscul unor leziuni permanente?
 
-One retrospective [study](https://pubmed.ncbi.nlm.nih.gov/1464975/) of 76 patients reported that the risk of progression of retinopathy increased by 1.6 times, 2.4 times and 3.8 times if the HbA1c dropped 1%, 2% or 3% respectively over a 6 month period. They suggested that the **"decrease in HbA1c value during any 6-month period should be limited to less than 2% in order to prevent the progression of retinopathy....Too rapid a decrease at the initiation of glycemic control could cause severe or transient exacerbation of the progression of retinopathy."**
+Un [studiu](https://pubmed.ncbi.nlm.nih.gov/1464975/) retrospectiv pe 76 de pacienți a raportat că riscul de progresie a retinopatiei a crescut de 1,6 ori, 2,4 ori și 3,8 ori dacă HbA1c a scăzut cu 1%, 2% sau 3%, respectiv, într-o perioadă de 6 luni. Aceștia au sugerat că **„scăderea valorii HbA1c în orice perioadă de 6 luni trebuie limitată la mai puțin de 2% pentru a preveni progresia retinopatiei....O scădere prea rapidă la începutul controlului glicemic poate cauza o agravare severă sau tranzitorie a progresiei retinopatiei.”**
 
-N.B. If you use different HbA1c units (mmol/mol rather than %), click [here](https://www.diabetes.co.uk/hba1c-units-converter.html) for an HbA1c calculator tool.
+N.B. Dacă folosiți alte unități pentru HbA1c (mmol/mol în loc de %), faceți clic [aici](https://www.diabetes.co.uk/hba1c-units-converter.html) pentru un calculator de HbA1c.
 
 Într-o altă [evaluare](https://academic.oup.com/brain/article/138/1/43/337923) retrospectivă a 954 de pacienți, cercetătorii au observat că:
 
-**"With a decrease in HbA1c of 2–3% points over 3 months there was a 20% absolute risk of developing treatment-induced neuropathy in diabetes, with a decrease in HbA1c of >4% points over 3 months the absolute risk of developing treatment-induced neuropathy in diabetes exceeded 80%."**
+**„La o scădere a HbA1c de 2–3 puncte procentuale în 3 luni, a existat un risc absolut de 20% de a dezvolta neuropatie indusă de tratament în diabet; la o scădere a HbA1c de >4 puncte procentuale în 3 luni, riscul absolut de a dezvolta neuropatie indusă de tratament în diabet a depășit 80%.”**
 
-A [commentary](https://academic.oup.com/brain/article/138/1/2/340563) on this work agreed that to avoid complications **the goal should be to reduce A1c by <2% over 3 months.** You can read other reviews on the topic [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6587545/pdf/DOM-21-454.pdf) and [here](https://www.mdpi.com/1999-4923/15/7/1791).
+Un [comentariu](https://academic.oup.com/brain/article/138/1/2/340563) despre această lucrare a fost de acord că, pentru a evita complicațiile, **obiectivul ar trebui să fie reducerea HbA1c cu <2% în 3 luni.** Puteți citi alte analize pe această temă [aici](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6587545/pdf/DOM-21-454.pdf) și [aici](https://www.mdpi.com/1999-4923/15/7/1791).
 
-It is generally recognized that _newly_ diagnosed type 1 diabetics (who often have very high HbA1c at diagnosis, before starting insulin therapy) appear to be able to rapidly reduce their HbA1c immediately after diagnosis without encountering these risks to the same extent, because they have not had elevated blood glucose levels for such a sustained period. Totuși, este un aspect pe care ar trebui să îl discutați cu medicul dumneavoastră.
+Este în general recunoscut că persoanele cu diabet de tip 1 _nou_ diagnosticate (care au adesea HbA1c foarte mare la diagnostic, înainte de a începe terapia cu insulină) par să își poată reduce rapid HbA1c imediat după diagnostic fără a întâmpina aceste riscuri în aceeași măsură, deoarece nu au avut glicemii crescute o perioadă atât de îndelungată. Totuși, este un aspect pe care ar trebui să îl discutați cu medicul dumneavoastră.
 
 (PreparingForAaps-no-sglt-2-inhibitors)=
 ### Fără inhibitori SGLT-2
 
 ```{admonition} NO SGLT-2 inhibitors
 :class: danger
-Inhibitorii SGLT-2, numiți și gliflozine, inhibă reabsorbția glucozei în rinichi. Gliflozins incalculably lower blood sugar levels, and so you MUST NOT take them while using a closed loop system like AAPS! Ar exista un risc semnificativ de cetoacidoză și/sau hipoglicemie! The combination of this medication with a system that lowers basal rates in order to increase BG is especially dangerous. 
+Inhibitorii SGLT-2, numiți și gliflozine, inhibă reabsorbția glucozei în rinichi. Gliflozinele scad foarte mult nivelul glicemiei, de aceea NU trebuie să le luați în timp ce folosiți un sistem de buclă închisă precum AAPS! Ar exista un risc semnificativ de cetoacidoză și/sau hipoglicemie! Combinația acestui medicament cu un sistem care reduce ratele bazale pentru a crește glicemia este deosebit de periculoasă. 
 
 Pe scurt:
 - **Exemplul 1: risc de hipoglicemie**
->La prânz, folosiți **AAPS** pentru a face un bolus pentru 45 g de carbohidrați consumați. The problem is that, unbeknownst to AAPS, the inhibitors cause the body to eliminate some of the carbs. This leaves your body with too much insulin compared to the absorbed carbs, resulting in hypoglycemia.
+>La prânz, folosiți **AAPS** pentru a face un bolus pentru 45 g de carbohidrați consumați. Problema este că, fără ca AAPS să știe, inhibitorii determină organismul să elimine o parte din carbohidrați. Astfel, organismul rămâne cu prea multă insulină în comparație cu carbohidrații absorbiți, ceea ce duce la hipoglicemie.
 
-- **Example 2: risk of Ketoacidosis**
->The inhibitors eliminate some of the carbs in the background, causing a reduction in your BG. **AAPS** will automatically instruct the pump to decrease insulin intake, including basal. Over time this can result in your BG remaining below target value, to the point where the body does not have enough background insulin to absorb any carbs, resulting in ketoacidosis. Ordinarily, ketoacidosis develops in T1D patients because their pump fails, which would trigger alerts on their phone and be noticeable due to a high BG value. However, the danger with gliflozins is that there would be no AAPS alerts, as the pump remains operational and the BG potentially remains within target.
+- **Exemplul 2: risc de cetoacidoză**
+>Inhibitorii elimină o parte din carbohidrați în fundal, ceea ce duce la scăderea glicemiei. **AAPS** va comanda automat pompei să reducă administrarea de insulină, inclusiv bazala. În timp, glicemia poate rămâne sub valoarea țintă, până la punctul în care organismul nu mai are suficientă insulină de fond pentru a absorbi carbohidrații, ceea ce duce la cetoacidoză. În mod obișnuit, cetoacidoza apare la pacienții cu diabet de tip 1 deoarece pompa lor se defectează, ceea ce ar declanșa alerte pe telefon și ar fi vizibilă printr-o glicemie mare. Pericolul gliflozinelor este însă că nu ar exista alerte AAPS, deoarece pompa rămâne funcțională, iar glicemia poate rămâne în interiorul țintei.
 
-Common brand names of SGLT-2 inhibitors include: Invokana, Farxiga, Jardiance, Glyxambi, Synjardy, Steglatro, and Xigduo XR, others.
+Denumirile comerciale uzuale ale inhibitorilor SGLT-2 includ: Invokana, Farxiga, Jardiance, Glyxambi, Synjardy, Steglatro și Xigduo XR, precum și altele.
 ```
 
 
-### Key principles of looping with AAPS
+### Principiile de bază ale utilizării buclei cu AAPS
 
-Principiile și conceptele de bază ale buclei trebuie înțelese înainte de a folosi **AAPS**. This is achieved by investing your personal time into reading the **AAPS** documentation, and completing the Objectives which aim to provide you with a solid platform for safe and effective use of **AAPS**. The volume of **AAPS** documentation may seem overwhelming at first but be patient and trust the process - with the proper approach, you'll get there!
+Principiile și conceptele de bază ale buclei trebuie înțelese înainte de a folosi **AAPS**. Acest lucru se realizează investind timp personal în citirea documentației **AAPS** și în îndeplinirea Obiectivelor, care vă oferă o bază solidă pentru o utilizare sigură și eficientă a **AAPS**. Volumul documentației **AAPS** poate părea copleșitor la început, dar fiți răbdători și aveți încredere în proces - cu abordarea potrivită, veți reuși!
 
-The speed of progression will depend upon the individual, but be aware that completion of all the objectives typically takes 6 - 9 weeks. Many people start to build, install and set up **AAPS** well in advance of starting to use it. To aid with this, the system has a "virtual pump" which can be used during completion of the early objectives, so that you can become familiar with **AAPS** without actually using it to deliver insulin. A detailed breakdown of the timeline is given below, be aware that by objective 7 of **AAPS** you are closed looping, the later objectives add in additional features like **SMB** and **automations** which are useful to some users, but not essential to the core function of **AAPS**.
+Viteza de progres depinde de fiecare persoană, dar țineți cont că îndeplinirea tuturor obiectivelor durează de obicei 6 - 9 săptămâni. Mulți oameni încep să construiască, să instaleze și să configureze **AAPS** cu mult timp înainte de a începe să îl folosească. Pentru a vă ajuta, sistemul are o „pompă virtuală” care poate fi folosită în timpul îndeplinirii primelor obiective, astfel încât să vă puteți familiariza cu **AAPS** fără a-l folosi de fapt pentru a administra insulină. Mai jos este dată o defalcare detaliată a calendarului; țineți cont că la obiectivul 7 din **AAPS** folosiți deja bucla închisă, iar obiectivele următoare adaugă funcții suplimentare precum **SMB** și **automatizările**, utile pentru unii utilizatori, dar nu esențiale pentru funcția de bază a **AAPS**.
 
-Success with **AAPS** requires a proactive approach, a willingness to reflect on the BG data and flexibility to make the necessary adjustments to **AAPS** in order to improve your outcomes. Just as it is nearly impossible to learn to play a sport by reading about the rules alone, the same can be said of **AAPS**.
+Succesul cu **AAPS** necesită o abordare activă, dorința de a analiza datele de glicemie și flexibilitatea de a face ajustările necesare în **AAPS** pentru a vă îmbunătăți rezultatele. Așa cum este aproape imposibil să înveți un sport doar citind regulile, același lucru este valabil și pentru **AAPS**.
 
-#### Plan for delays and minor issues in getting everything set up and running
+#### Planificați întârzieri și mici probleme la configurarea și punerea în funcțiune a tuturor componentelor
 
-In the preliminary stages of getting started with **AAPS**, you may experience difficulties getting all the components of the loop communicating effectively with each other (and potential followers), and when fine-tuning your settings. Some glitches cannot be resolved until **AAPS** is used in everyday life, but plenty of help is available on the Facebook group and Discord. Please plan accordingly and choose "good" times, like a quiet morning of a weekend (i.e. not late at night or when you are tired, or before a big meeting or travel) to troubleshoot and resolve issues.
+În primele etape ale începerii cu **AAPS**, este posibil să întâmpinați dificultăți în a face toate componentele buclei să comunice corect între ele (și cu eventualii urmăritori), precum și la reglarea fină a setărilor. Unele probleme nu pot fi rezolvate până când **AAPS** nu este folosit în viața de zi cu zi, dar pe grupul de Facebook și pe Discord găsiți mult ajutor. Vă rugăm să planificați în consecință și să alegeți momente „bune”, cum ar fi o dimineață liniștită de weekend (adică nu seara târziu sau când sunteți obosiți, nici înainte de o întâlnire importantă sau de o călătorie), pentru a depana și a rezolva problemele.
 
 #### Compatibilitatea tehnologiei
 
-**AAPS** is only compatible with certain types of insulin pumps, CGMs and phones, and some technology may not be available for use in various countries. In order to avoid any disappointment or frustrations, please read the [CGM](../Getting-Started/CompatiblesCgms.md), [pump](../Getting-Started/CompatiblePumps.md) and [phone](../Getting-Started/Phones.md) sections.
+**AAPS** este compatibil doar cu anumite tipuri de pompe de insulină, CGM-uri și telefoane, iar o parte din tehnologie poate să nu fie disponibilă în toate țările. Pentru a evita orice dezamăgire sau frustrare, vă rugăm să citiți secțiunile despre [CGM](../Getting-Started/CompatiblesCgms.md), [pompe](../Getting-Started/CompatiblePumps.md) și [telefoane](../Getting-Started/Phones.md).
 
-#### App build time and progressing to full looping
+#### Timpul de construire a aplicației și trecerea la bucla închisă completă
 
-Timpul necesar pentru a construi aplicația **AAPS** depinde de nivelul dumneavoastră de experiență și de abilitățile tehnice. Typically for inexperienced users, it can take up to half a day or a full day (with help from the community) in order to build **AAPS**. The process will significantly speed up for newer **AAPS** versions, as you become more experienced.
+Timpul necesar pentru a construi aplicația **AAPS** depinde de nivelul dumneavoastră de experiență și de abilitățile tehnice. De obicei, pentru utilizatorii fără experiență, construirea **AAPS** poate dura o jumătate de zi sau o zi întreagă (cu ajutorul comunității). Procesul va fi mult mai rapid pentru versiunile mai noi de **AAPS**, pe măsură ce căpătați experiență.
 
-Several parts of this documentation are dedicated to helping you through the build process:
+Mai multe părți ale acestei documentații sunt dedicate ajutorării dumneavoastră în procesul de construire:
 
 - [Construire AAPS](../SettingUpAaps/BuildingAaps.md) vă ghidează pas cu pas prin construirea aplicației și instalarea ei pe telefon;
 
-- the [FAQ](../UsefulLinks/FAQ.md) answers common questions and explains the errors most likely to occur; and
+- [FAQ](../UsefulLinks/FAQ.md) răspunde la întrebări frecvente și explică erorile cel mai probabil să apară; și
 
-- the [Troubleshooting](../GettingHelp/GeneralTroubleshooting.md) hub collects solutions to the most frequent problems, organised by topic.
+- centrul de [depanare](../GettingHelp/GeneralTroubleshooting.md) adună soluții pentru cele mai frecvente probleme, organizate pe teme.
 
-How long it takes to get to closed looping depends on the individual; an approximate timeline for reaching full looping with **AAPS** is given [below](#preparing-how-long-will-it-take).
+Cât timp durează până la bucla închisă depinde de fiecare persoană; un calendar aproximativ pentru atingerea buclei închise complete cu **AAPS** este dat [mai jos](#preparing-how-long-will-it-take).
 
 
 #### Keystore și fișierul de export al setărilor de configurare
 
-A “keystore” (.jks file) is a password encrypted file unique to your own copy of **AAPS**. Your Android phone uses it to ensure that nobody else can upgrade your own copy without the keystore. In short, as part of the **AAPS** build, you should:
+Un „keystore” (fișier .jks) este un fișier protejat prin parolă, unic pentru propria dumneavoastră copie a **AAPS**. Telefonul dumneavoastră Android îl folosește pentru a se asigura că nimeni altcineva nu poate actualiza copia dumneavoastră fără acest keystore. Pe scurt, ca parte a construirii **AAPS**, trebuie să:
 
-1.  Save your keystore file (.jks file used to sign your app) in a safe place;
+1.  Salvați fișierul keystore (fișierul .jks folosit pentru a semna aplicația) într-un loc sigur;
 
 2.  Păstrați o copie cu privire la parola dumneavoastră pentru fișierul cheie.
 
 Modul în care salvați keystore-ul depinde de metoda de construire:
 
-- **Android Studio (computer) build**: the keystore is created during the build — see [Generate signed APK](#Building-APK-generate-signed-apk) for instructions on where to save it.
+- **Construirea cu Android Studio (computer)**: keystore-ul este creat în timpul construirii - consultați [Generate signed APK](#Building-APK-generate-signed-apk) pentru instrucțiuni despre unde să îl salvați.
 - **AAPS Builder**: păstrați fișierul de rezervă `aaps-keystore.jks` oferit de pagina de configurare când ați creat cheia, împreună cu parola și aliasul acesteia. Dacă ați încărcat propriul keystore, păstrați acel fișier.
-- **Browser build with a fork**: use the dedicated [Export keystore](#ci-keystore-export) workflow to download a copy to your Google Drive.
+- **Construirea în browser cu fork**: folosiți fluxul de lucru dedicat [Export keystore](#ci-keystore-export) pentru a descărca o copie în Google Drive.
 
 Acest lucru vă asigură că puteți folosi exact același fișier keystore de fiecare dată când este creată o versiune actualizată de **AAPS**. În medie, vor fi 2 actualizări **AAPS** necesare în fiecare an.
 
@@ -146,104 +146,104 @@ Pe lângă cele trei componente hardware de bază (telefon, pompă, senzor de gl
 
 ### 2) Un server de raportare: Nightscout (Tidepool*)
 
-Pentru a profita pe deplin de **AAPS**, trebuie să configurați un server Nightscout. You can [do this yourself](https://nightscout.github.io/nightscout/new_user/#free-diy) or alternatively, pay a small fee for a [managed Nightscout service](https://nightscout.github.io/#nightscout-as-a-service) to be set up for you. Nightscout is used to collect data from **AAPS** over time and can generate detailed reports correlating CGM and insulin patterns. It is also possible for caregivers to use Nightscout to remotely communicate with the **AAPS** application, to oversee their child’s diabetic management. Such remote communication features include real-time monitoring of glucose and insulin levels, remote bolusing of insulin (by texting) and meal announcements. Attempting to analyze your diabetes performance by looking at CGM data separately from the pump data is like driving a car where the driver is blind and the passenger describes the scene. Tidepool este disponibil și ca alternativă la Nightscout.
+Pentru a profita pe deplin de **AAPS**, trebuie să configurați un server Nightscout. Puteți [face acest lucru singuri](https://nightscout.github.io/nightscout/new_user/#free-diy) sau, alternativ, puteți plăti o taxă mică pentru un [serviciu Nightscout gestionat](https://nightscout.github.io/#nightscout-as-a-service), configurat pentru dumneavoastră. Nightscout este folosit pentru a colecta date de la **AAPS** în timp și poate genera rapoarte detaliate care pun în legătură tiparele CGM și ale insulinei. Îngrijitorii pot folosi Nightscout și pentru a comunica la distanță cu aplicația **AAPS**, pentru a supraveghea managementul diabetului copilului lor. Aceste funcții de comunicare la distanță includ monitorizarea în timp real a glicemiei și a insulinei, bolusarea de la distanță (prin mesaje text) și anunțarea meselor. A încerca să analizați evoluția diabetului uitându-vă la datele CGM separat de datele pompei este ca și cum ați conduce o mașină în care șoferul este orb, iar pasagerul descrie peisajul. Tidepool este disponibil și ca alternativă la Nightscout.
 
-### 3) CGM sensor app
+### 3) Aplicația pentru senzorul CGM
 
-Depending on your glucose sensor/CGM, you will need a compatible app for receiving glucose readings and sending them to **AAPS**. Diferitele opțiuni sunt prezentate mai jos, iar mai multe informații găsiți în [secțiunea CGM-uri compatibile](../Getting-Started/CompatiblesCgms.md):
+În funcție de senzorul de glicemie/CGM-ul dumneavoastră, veți avea nevoie de o aplicație compatibilă pentru a primi valorile glicemiei și a le trimite către **AAPS**. Diferitele opțiuni sunt prezentate mai jos, iar mai multe informații găsiți în [secțiunea CGM-uri compatibile](../Getting-Started/CompatiblesCgms.md):
 
 ![dexcom_options](../images/preparing_images/AAPS_connectivity_Dex_02.png) ![libre_options](../images/preparing_images/AAPSconnectivity_libre.png) ![eversense_options](../images/preparing_images/AAPS_connectivity_eversense.png)
 
 ### Întreținerea sistemului **AAPS**
 
-Atât **Nightscout**, cât și **AAPS** trebuie actualizate aproximativ o dată pe an, pe măsură ce apar versiuni îmbunătățite. In some cases, the update can be delayed, in others it is strongly recommended or considered essential for safety. Notification of these updates will be given on the Facebook groups and Discord servers. Notele de lansare vor arăta clar care este situația. There are likely to be many people asking similar questions to you at update time, and you will have support for performing the updates.
+Atât **Nightscout**, cât și **AAPS** trebuie actualizate aproximativ o dată pe an, pe măsură ce apar versiuni îmbunătățite. În unele cazuri, actualizarea poate fi amânată; în altele este puternic recomandată sau considerată esențială pentru siguranță. Veți fi anunțați despre aceste actualizări pe grupurile de Facebook și pe serverele Discord. Notele de lansare vor arăta clar care este situația. Probabil că, la momentul actualizării, mulți oameni vor pune întrebări asemănătoare cu ale dumneavoastră și veți avea sprijin pentru a face actualizările.
 
 (preparing-how-long-will-it-take)=
 ## Cât timp va dura configurarea completă?
 
-As mentioned earlier, using **AAPS** is more of a “journey” that requires investment of your personal time. It is not a one-time setup. Current estimates for building **AAPS**, installing and configuring **AAPS** and **CGM** software and getting from open loop to hybrid closed looping with **AAPS** are about 4 to 6 months overall. It is therefore suggested that you prioritize building the **AAPS** app and working through the early objectives as soon as possible, even if you are still using a different insulin delivery system (you can use a virtual pump up to objective 5).
+Așa cum am menționat mai devreme, folosirea **AAPS** este mai degrabă o „călătorie” care necesită investiție de timp personal. Nu este o configurare făcută o singură dată. Estimările actuale pentru construirea **AAPS**, instalarea și configurarea **AAPS** și a software-ului **CGM** și trecerea de la bucla deschisă la bucla închisă hibridă cu **AAPS** sunt de aproximativ 4 până la 6 luni în total. Prin urmare, se sugerează să acordați prioritate construirii aplicației **AAPS** și parcurgerii cât mai curând a primelor obiective, chiar dacă încă folosiți un alt sistem de administrare a insulinei (puteți folosi o pompă virtuală până la obiectivul 5).
 
-Some of the objectives require a given amount of days to pass to make sure you understand the new functionality. It is not possible to bypass this waiting time; these minimum waiting times have been set for your own safety.
+Unele obiective necesită trecerea unui anumit număr de zile pentru a vă asigura că ați înțeles noua funcție. Nu este posibil să ocoliți acest timp de așteptare; acești timpi minimi de așteptare au fost stabiliți pentru siguranța dumneavoastră.
 
-Here is an approximate timeframe:
+Iată un interval de timp aproximativ:
 
 | Sarcini                                                                    |        Timp aproximativ         |
 | -------------------------------------------------------------------------- |:-------------------------------:|
 | Citirea inițială a documentației                                           |            1-2 zile             |
-| Configuring GitHub to allow the browser build                              |             1-4 ore             |
+| Configurarea GitHub pentru a permite construirea în browser                |             1-4 ore             |
 | Configurarea unui server de raportare                                      |              1 oră              |
 | Instalarea unei aplicații CGM (xDrip, BYODA, …)                            |              1 oră              |
 | Configurarea inițială CGM → xDrip → AAPS                                   |              1 oră              |
 | Configurarea inițială AAPS → pompă                                         |              1 oră              |
-| Configuring AAPS → Nightscout/Tidepool (reporting only)                    |              1 oră              |
+| Configurarea AAPS → Nightscout/Tidepool (doar pentru raportare)            |              1 oră              |
 | Opțional: Configurarea Nightscout ↔ **AAPS** și NSFollowers                |              1 oră              |
-| Objective 1: Setting up visualization and monitoring                       |              1 oră              |
+| Obiectivul 1: Configurarea vizualizării și monitorizării                   |              1 oră              |
 | Obiectivul 2: Învățați cum să controlați AAPS                              |              2 ore              |
 | Obiectivul 3: Dovediți-vă cunoștințele                                     |         Până la 14 zile         |
 | Obiectivul 4: Pornirea cu o buclă deschisă                                 |         Minimum 7 zile          |
 | Obiectivul 5: Înțelegerea buclei deschise                                  |             7 zile              |
-| Obiectivul 6: Începerea închiderii buclei (Suspendare la glicemie scăzută) |   Minimum of 5, up to 14 days   |
-| Objective 7: Tuning the closed loop                                        |  Minimum 1 zi, până la 7 zile   |
-| Objective 8: Adjust basals and ratios, enable Autosens                     | Minimum 7 zile, până la 14 zile |
+| Obiectivul 6: Începerea închiderii buclei (Suspendare la glicemie scăzută) | Minimum 5 zile, până la 14 zile |
+| Obiectivul 7: Ajustarea buclei închise                                     |  Minimum 1 zi, până la 7 zile   |
+| Obiectivul 8: Ajustarea bazalelor și a factorilor, activarea Autosens      | Minimum 7 zile, până la 14 zile |
 | Obiectivul 9: Activarea Super Micro Bolus (SMB)                            |       Minimum 28 de zile        |
 | Obiectivul 10: Automatizare                                                |       Minimum 28 de zile        |
 
-Once you are fully operational on **AAPS**, you will still need to regularly fine tune your settings in order to improve your overall diabetic management.
+După ce folosiți **AAPS** pe deplin, va trebui în continuare să vă reglați fin periodic setările pentru a vă îmbunătăți managementul general al diabetului.
 
 ## Cerințe
 
-### Medical considerations
+### Considerente medicale
 
-In addition to the medical warnings in the [safety section](#preparing-safety-first) there are also different parameters, depending on which insulin you are using in the pump.
+Pe lângă avertismentele medicale din [secțiunea de siguranță](#preparing-safety-first), există și parametri diferiți, în funcție de insulina pe care o folosiți în pompă.
 
 #### Alegerea insulinei
 
-**AAPS** calculations are based on insulin concentrations of 100U/ml (same as pump’s standard). You configure your insulin in **Manage → Insulin settings**: set its **Peak** and **DIA**, or use **Load peak from** to fill in the standard peak time of one of the presets:
+Calculele **AAPS** se bazează pe concentrații de insulină de 100U/ml (la fel ca standardul pompei). Configurați insulina în **Gestionați → Setări insulină**: stabiliți **Vârf** și **DIA** sau folosiți **Încărcați vârful de la** pentru a completa timpul standard al vârfului pentru unul dintre presetări:
 
 - **Novorapid** (și pentru Humalog și NovoLog)
 - **Fiasp**
 - **Lyumjev**
 
-Advanced users can enter any peak time (35 to 120 minutes) directly, for example for a mixture of insulins. See [Insulin settings](#Config-Builder-insulin).
+Utilizatorii avansați pot introduce direct orice timp al vârfului (35 până la 120 de minute), de exemplu pentru un amestec de insuline. Consultați [Setări insulină](#Config-Builder-insulin).
 
 
 ### Aspecte tehnice
 
-This documentation aims to reduce the technical expertise required to an absolute minimum. To build the **AAPS** app, you have several options — see [Building AAPS](../SettingUpAaps/BuildingAaps.md) for an overview:
+Această documentație urmărește să reducă la minimum necesarul de cunoștințe tehnice. Pentru a construi aplicația **AAPS** aveți mai multe opțiuni - consultați [Construire AAPS](../SettingUpAaps/BuildingAaps.md) pentru o prezentare generală:
 
-- **Browser build** (recommended): build the app directly from your smartphone using GitHub Actions, with no computer or Android Studio required. With [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) you only need a GitHub account: you download the app directly from GitHub. The fork method also needs a Google account to store the app in your Google Drive.
-- **Android Studio build**: build the app on your computer using Android Studio. This is mostly used by developers who intend to make code changes.
-- **Command-line build**: for users who prefer to build locally without installing Android Studio.
+- **Construirea în browser** (recomandată): construiți aplicația direct de pe telefon folosind GitHub Actions, fără computer și fără Android Studio. Cu [AAPS Builder](../SettingUpAaps/BrowserBuildAapsBuilder.md) aveți nevoie doar de un cont GitHub: descărcați aplicația direct de pe GitHub. Metoda cu fork necesită și un cont Google pentru a stoca aplicația în Google Drive.
+- **Construirea cu Android Studio**: construiți aplicația pe computer folosind Android Studio. Aceasta este folosită mai ales de dezvoltatori care intenționează să facă modificări în cod.
+- **Construirea din linia de comandă**: pentru utilizatorii care preferă să construiască local, fără a instala Android Studio.
 
-Beyond building the app, you also need to set up a reporting server, configure several Android phone apps and develop expertise in diabetes management. Acest lucru se poate realiza mergând pas cu pas, cu răbdare și cu ajutorul comunității **AAPS**. If you are already able to navigate the internet and manage your own Gmail emails, building **AAPS** is a feasible task. Just take your time.
+Pe lângă construirea aplicației, trebuie să configurați un server de raportare, să configurați mai multe aplicații Android pe telefon și să dobândiți experiență în managementul diabetului. Acest lucru se poate realiza mergând pas cu pas, cu răbdare și cu ajutorul comunității **AAPS**. Dacă sunteți deja în stare să navigați pe internet și să vă gestionați propriile e-mailuri Gmail, construirea **AAPS** este o sarcină realizabilă. Nu vă grăbiți.
 
 ### Telefoane inteligente
 
-#### AAPS and Android Versions
+#### AAPS și versiunile de Android
 
-Versiunea actuală a **AAPS** (4.0) necesită un telefon inteligent Android cu Google **Android 12.0 sau o versiune ulterioară**. If you are considering buying a new phone, (as of January 2026), Android 16 is preferred.<br/> Users are strongly encouraged to keep their build of **AAPS** up to date for safety reasons. Totuși, pentru utilizatorii care nu pot folosi un dispozitiv cu Android 12.0 sau o versiune mai nouă, versiunile anterioare de **AAPS** compatibile cu versiunile mai vechi de Android rămân disponibile; consultați: [Note de lansare](#maintenance-android-version-aaps-version).
+Versiunea actuală a **AAPS** (4.0) necesită un telefon inteligent Android cu Google **Android 12.0 sau o versiune ulterioară**. Dacă luați în considerare cumpărarea unui telefon nou (începând din ianuarie 2026), se preferă Android 16.<br/> Utilizatorii sunt încurajați insistent să își țină construirea **AAPS** actualizată, din motive de siguranță. Totuși, pentru utilizatorii care nu pot folosi un dispozitiv cu Android 12.0 sau o versiune mai nouă, versiunile anterioare de **AAPS** compatibile cu versiunile mai vechi de Android rămân disponibile; consultați: [Note de lansare](#maintenance-android-version-aaps-version).
 
-#### Smartphone model choice
-Modelul exact pe care îl cumpărați depinde de funcțiile dorite. You can find on the [Phones page](../Getting-Started/Phones.md) recommendations and user feedback about working setups.
+#### Alegerea modelului de telefon
+Modelul exact pe care îl cumpărați depinde de funcțiile dorite. Pe [pagina Telefoane](../Getting-Started/Phones.md) găsiți recomandări și opinii ale utilizatorilor despre configurații care funcționează.
 
-Users are encouraged to keep their phone Android version up-to-date, including with security parameters. However, if you are new with **AAPS** or are not a technical expert you might want to delay updating your phone until others have done so and confirmed it is safe to do so, on our various forums.
+Utilizatorii sunt încurajați să țină versiunea Android a telefonului actualizată, inclusiv cu parametrii de securitate. Totuși, dacă sunteți nou în **AAPS** sau nu sunteți expert tehnic, poate doriți să amânați actualizarea telefonului până când alții au făcut-o și au confirmat pe forumurile noastre că este sigur.
 
 ```{admonition} Delaying Samsung phone updates
 :class: warning
-Samsung has an unfortunate track record of forcing updates on their phones, which can cause Bluetooth connectivity issues. Pentru a dezactiva aceste actualizări forțate, trebuie să treceți telefonul în „modul dezvoltator”:
+Samsung are din păcate un istoric de forțare a actualizărilor pe telefoanele sale, ceea ce poate cauza probleme de conectivitate Bluetooth. Pentru a dezactiva aceste actualizări forțate, trebuie să treceți telefonul în „modul dezvoltator”:
 
-1. Go to **Settings** > **About phone** > **Software information**, then tap **Build number** until it confirms you have unlocked developer mode.
-2. Go back to the main **Settings** menu, where you should see a new **Developer options** menu item.
-3. Open **Developer options**, scroll to find **Auto system update**, and turn it off.
+1. Mergeți la **Settings** > **About phone** > **Software information**, apoi apăsați **Build number** până când telefonul confirmă că ați deblocat modul dezvoltator.
+2. Reveniți la meniul principal **Settings**, unde ar trebui să vedeți un nou element de meniu **Developer options**.
+3. Deschideți **Developer options**, derulați pentru a găsi **Auto system update** și dezactivați-l.
 ```
 
 ```{admonition} Google Play Protect potential issue
 :class: warning
-There have been several reports of **AAPS** being shut down arbitrarily by Google Play Protect every morning. If this happens, you will have to go to the Google Play options and disable **Google Play Protect**. Not all phone models or all Android versions are affected.
+S-au înregistrat mai multe rapoarte conform cărora **AAPS** este oprit arbitrar de Google Play Protect în fiecare dimineață. Dacă se întâmplă acest lucru, va trebui să mergeți la opțiunile Google Play și să dezactivați **Google Play Protect**. Nu toate modelele de telefon sau toate versiunile de Android sunt afectate.
 ```
 
 ```{admonition} Android developer verification
 :class: note
-From September 2026, Google is gradually introducing [Android developer verification](#android-developer-verification), which changes how a self-built app is installed on the phone. Building **AAPS** is not affected, and free installation methods remain available — see the linked page for details.
+Din septembrie 2026, Google introduce treptat [verificarea dezvoltatorilor Android](#android-developer-verification), care schimbă modul în care o aplicație construită de utilizator este instalată pe telefon. Construirea **AAPS** nu este afectată, iar metodele gratuite de instalare rămân disponibile - consultați pagina la care trimite linkul pentru detalii.
 ```
 
