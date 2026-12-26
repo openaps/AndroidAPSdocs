@@ -290,7 +290,7 @@
 
 **Помічник профілю призначений допомогти вам знайти початковий профіль для вашої дитини. Хоча він ґрунтується на наборах даних двох різних лікарень, завжди обговорюйте новий профіль з вашою медичною командою, перш ніж його використовувати!**
 
-Помічник профілю пропонує набори даних для дітей від двох різних лікарень, щоб знайти початковий профіль для вашої дитини віком до 18 років.
+Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
 
 ![Помічник профілю для дітей 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
