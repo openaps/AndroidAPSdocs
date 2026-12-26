@@ -36,13 +36,13 @@ UpdateAaps3204.md
 
 在下表中找到您的 Android 版本，并使用对应的 **AAPS** 版本。代码从 <https://github.com/nightscout/AndroidAPS> 下载，使用表中所示的分支。
 
-| 您的 Android 版本     | 应使用的 AAPS 版本 | 要下载的分支                                                           |
-| ----------------- | ------------ | ---------------------------------------------------------------- |
-| Android 12 and up | 最新版本         | [master](https://github.com/nightscout/AndroidAPS)（默认）           |
-| Android 11        | **3.3.2.1**  | [3.3.2.1](https://github.com/nightscout/AndroidAPS/tree/3.3.2.1) |
-| Android 9、10      | **3.2.0.4**  | [3.2.0.4](https://github.com/nightscout/AndroidAPS/tree/3.2.0.4) |
-| Android 8         | **2.8.2.1**  | [2.8.2.1](https://github.com/nightscout/AndroidAPS/tree/2.8.2.1) |
-| Android 7         | **2.6.2**    | [2.6.2](https://github.com/nightscout/AndroidAPS/tree/2.6.2)     |
+| 您的 Android 版本 | 应使用的 AAPS 版本 | 要下载的分支                                                           |
+| ------------- | ------------ | ---------------------------------------------------------------- |
+| Android 12及以上 | 最新版本         | [master](https://github.com/nightscout/AndroidAPS)（默认）           |
+| Android 11    | **3.3.2.1**  | [3.3.2.1](https://github.com/nightscout/AndroidAPS/tree/3.3.2.1) |
+| Android 9、10  | **3.2.0.4**  | [3.2.0.4](https://github.com/nightscout/AndroidAPS/tree/3.2.0.4) |
+| Android 8     | **2.8.2.1**  | [2.8.2.1](https://github.com/nightscout/AndroidAPS/tree/2.8.2.1) |
+| Android 7     | **2.6.2**    | [2.6.2](https://github.com/nightscout/AndroidAPS/tree/2.6.2)     |
 
 ## WearOS版本
 
@@ -58,7 +58,7 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
 
 (version402)=
 
-## Version 4.0.2
+## 版本 4.0.2
 
 发布日期：2026年12月XX日
 
@@ -71,7 +71,7 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
 主手机不再接收在 Nightscout 网站或其他应用中输入的治疗、临时目标、配置文件更改或运行模式更改。要从另一部手机进行更改，请使用已配对的 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)，并在主手机上开启**允许客户端控制**。
 ```
 
-**Changed**
+**已更改**
 
 - Nightscout @MilosKozak：
   - 主手机始终上传其所有数据，包括血糖。用于上传、从 Nightscout 接收数据以及 websockets 的设置已移除（[首选项](#Preferences-nsclient-synchronization)）
@@ -90,15 +90,15 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
 
 @MilosKozak
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+完整更新日志：<https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
 ---
 
 (version401)=
 
-## Version 4.0.1
+## 版本 4.0.1
 
-Release date: 30-11-2026
+发布日期：2026年11月30日
 
 4.0.1 主要是针对 4.0.0 的修复版本。请更新。
 
@@ -158,7 +158,7 @@ Release date: 30-11-2026
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+完整更新日志：<https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 
@@ -429,7 +429,7 @@ Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 (version3321)=
 
-## Version 3.3.2.1
+## 版本 3.3.2.1
 
 发布日期：2025年8月13日
 
@@ -925,7 +925,7 @@ v3 是新协议。更加安全高效
 
 ---
 
-**Version 1.0**
+**版本 1.0**
 
 ```{admonition} First version of **AAPS**
 :class: note
