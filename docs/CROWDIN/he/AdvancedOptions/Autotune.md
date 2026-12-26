@@ -129,7 +129,7 @@ Autotune בוחן את ההיסטוריה האחרונה ב-AAPS — ערכי CG
 - **שימוש ב־IC/ISF לפי השעון הביולוגי** (ברירת מחדל: כבוי): ראו [פרופיל IC או ISF המשתנה לאורך היממה](#autotune-circadian-ic-or-isf-profile) להלן.
 
 (autotune-other-settings)=
-### Other settings
+### הגדרות אחרות
 
 - Autotune משתמש גם בהגדרות "Autosens מרבי" ו-"Autosens מינימלי" כדי להגביל את השינויים. ניתן לראות ולשנות ערכים אלה ב[**הגדרות** > **הגדרות ספיגה** > **הגדרות מתקדמות**](../SettingUpAaps/Preferences.md) (**Autosens מרבי** ו-**Autosens מינימלי**).
 
