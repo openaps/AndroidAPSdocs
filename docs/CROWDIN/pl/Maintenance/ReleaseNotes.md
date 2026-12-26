@@ -71,6 +71,13 @@ Wersja 4.0.2 wymaga **Nightscout 15.0.9** lub nowszego. Najpierw zaktualizuj Nig
 Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian profilu ani zmian trybu pracy wprowadzonych na stronie Nightscout lub w innych aplikacjach. Aby wprowadzać zmiany z innego telefonu, użyj sparowanego [AAPSClient](../RemoteFeatures/ClientMasterControl.md) i włącz **Zezwalaj na sterowanie z urządzenia opiekuna** na głównym telefonie.
 ```
 
+**Nowości**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Zmieniono**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian
 
 **Współtwórcy**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Pełna lista zmian: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
