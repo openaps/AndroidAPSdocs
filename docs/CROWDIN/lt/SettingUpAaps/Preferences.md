@@ -317,7 +317,7 @@ Nustatymas paslėptas [paprastajame režime](#preferences-simple-mode).
 
 Algoritmas naudoja KGĮ (glikemijos įtaką), kad nustatytų, kada [angliavandeniai įsisavinami](../DailyLifeWithAaps/CobCalculation.md).
 
-Kai angliavandenių įsisavinimo negalima dinamiškai apskaičiuoti pagal jūsų kraujo reakcijas, **AAPS** jūsų angliavandeniams taiko numatytąjį mažėjimą. Basically, it is a failsafe. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą gliukozės kilimą, dėl kurio kitu atveju **AAPS** mažintų AAO.
+Kai angliavandenių įsisavinimo negalima dinamiškai apskaičiuoti pagal jūsų kraujo reakcijas, **AAPS** jūsų angliavandeniams taiko numatytąjį mažėjimą. Iš esmės tai yra atsarginis saugiklis. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą gliukozės kilimą, dėl kurio kitu atveju **AAPS** mažintų AAO.
 
 Paprastai tariant: algoritmas „žino“, kaip jūsų KG *turėtų* kisti veikiant dabartinei insulino dozei ir pan. Kai tik atsiranda teigiamas nuokrypis nuo tikėtinos eigos, laikoma, kad dalis angliavandenių įsisavinta. Didelis pokytis = daug angliavandenių ir pan.
 
@@ -423,7 +423,7 @@ Papildomi nustatymai turėtų būti aiškūs be paaiškinimų.
 Daugiau informacijos rasite tam skirtame [SMS komandų](../RemoteFeatures/SMSCommands.md) puslapyje.
 
 (preferences-wear)=
-## Wear
+## Išmanieji laikrodžiai
 
 Ši skiltis rodoma, kai įskiepis **Išmanieji laikrodžiai** įjungtas skiltyje [Konfigūracija > Ryšys](#Config-Builder-wear). Daugiau informacijos rasite tam skirtuose puslapiuose [Wear AAPS naudojimas išmaniajame laikrodyje](../WearOS/WearOsSmartwatch.md) ir [AAPS valdymas Wear OS išmaniuoju laikrodžiu](../RemoteFeatures/RemoteControlWearOS.md).
 
