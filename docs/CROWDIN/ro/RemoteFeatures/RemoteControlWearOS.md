@@ -1,4 +1,6 @@
-# Operarea AAPS prin intermediul ceasului inteligent Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Dacă **AAPS** a trebuit să limiteze doza, de exemplu pentru că bolusul calcul
     **Buclă și telefon**
     
     * **Mod de funcționare** (`SMALL IMAGE` / `ICON`, deschide _selectorul Mod de funcționare_): modul curent al buclei sub formă de pictogramă: buclă închisă, buclă deschisă, suspendare la glicemie scăzută, suspendat, deconectat sau dezactivat. O apăsare deschide un selector cu schimbările de mod permise în acel moment, de exemplu **Suspendați bucla**, **Deconectați pompa**, **Reluați bucla** sau **Reconectați pompa**. Același selector se află în meniul principal **AAPS**, la **Mod de funcționare**.
-    * **Baterie Încărcător date/Telefon** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, deschide _Stare_): bateria telefonului **AAPS**, ca indicator cu o pictogramă de baterie, ca număr sau numai ca pictogramă. Se actualizează odată cu celelalte date **AAPS**, de obicei la fiecare 5 minute, cu o nouă valoare citită.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Se actualizează odată cu celelalte date **AAPS**, de obicei la fiecare 5 minute, cu o nouă valoare citită.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     Selectorul **Mod de funcționare**, așa cum se deschide din complicație, din meniul principal sau din panoul Mod de funcționare:
     
