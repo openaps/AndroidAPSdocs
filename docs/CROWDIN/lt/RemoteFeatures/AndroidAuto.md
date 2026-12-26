@@ -69,7 +69,7 @@ Skiltyje **developer settings** (kūrėjo nustatymai) įjunkite „Unknown sourc
 
 Dabar, jei norite, galite išjungti kūrėjo režimą. Tam paspauskite trijų taškų meniu viršuje dešinėje.
 
-## Show notifications in car
+## Rodyti pranešimus automobilyje
 
 Automobilio Android Auto ekrane paspauskite **number icon** (skaičiaus piktogramą) apačioje dešinėje.
 
