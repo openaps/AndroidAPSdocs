@@ -180,7 +180,7 @@ Toto nastavení je dostupné, když je zapnuté „Použít dynamickou citlivost
 
 ### Povolit SMB
 
-Zapněte, pokud chcete používat funkci SMB. Pokud je vypnuto, nebudou se podávat žádné **SMB**.
+Zapněte, pokud chcete používat funkci SMB. Pokud je vypnuto, nebudou se podávat žádné **SMB**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Po zapnutí jsou k dispozici nová nastavení.
 
