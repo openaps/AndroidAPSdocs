@@ -1,4 +1,6 @@
-# Работа AAPS с помощью смарт-часов на базе Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Смарт-часы-аапс-смарт-часы)=
 
@@ -206,7 +208,8 @@
     **Цикл и телефон**
     
     * **Режим работы** (`SMALL IMAGE` / `ICON`, открывает _Выбор режима работы_): текущий режим цикла в виде значка: замкнутый цикл, открытый цикл, приостановка на низкой ГК, приостановлен, отключен или деактивирован. Нажатие открывает список смен режима, которые разрешены сейчас, например **Приостановить цикл**, **Отключить помпу**, **Возобновить цикл** или **Возобновить соединение с помпой**. Такой же список есть в главном меню **AAPS** в пункте **Режим работы**.
-    * **Батарея загрузчика/телефона** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, открывает _Состояние_): заряд батареи телефона с **AAPS** в виде шкалы со значком батареи, в виде числа или только значком. Оно обновляется вместе с другими данными **AAPS**, обычно каждые 5 минут с новым показанием.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Оно обновляется вместе с другими данными **AAPS**, обычно каждые 5 минут с новым показанием.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     Список выбора **Режим работы**, открытый из дополнения, из главного меню или из карточки «Режим работы»:
     
