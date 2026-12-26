@@ -31,7 +31,7 @@ Kurulum Sihirbazı açıldığında sizi kısa bir karşılama mesajıyla selaml
 
 İzinleri verdikten sonra panel kapanır ve karşılama ekranında "**İleri**" düğmesi görünür. Devam etmek için "**İLERİ**" düğmesine basın:
 
-![Welcome](../images/setup-wizard/Wizard-Welcome.png)
+![Hoş geldiniz](../images/setup-wizard/Wizard-Welcome.png)
 
 ## Gerekli izinler
 
@@ -70,7 +70,7 @@ Varsayılan dizin **AAPS**'tir, ancak istediğiniz başka bir ayrı dizini de ku
 
 ![Klasöre erişime izin verin](../images/setup-wizard/Wizard-Permissions-Directory-Allow.png)
 
-### Notifications
+### Bildirimler
 
 Android, size bildirim göndermek isteyen uygulamalar için özel izin gerektirir.
 
@@ -150,7 +150,7 @@ Bir sonraki ekran olan "**İzinler**", izinleri yeniden listeler. Başta izinler
 
 ![İzinler verildi](../images/setup-wizard/Wizard-Permissions-Granted.png)
 
-## Master password
+## Ana parola
 
 **AAPS** yapılandırması bazı hassas veriler içerdiği için (_örneğin_ Nightscout sunucunuzun erişim belirteci) burada belirlediğiniz bir parola ile şifrelenir.
 
@@ -249,7 +249,7 @@ Diğer bölümleri şimdilik varsayılan değerlerinde bırakabilirsiniz. Daha s
 
 **Bağlantı Ayarları** — verilerin nasıl aktarılacağını seçin. Bakım verenler "**Hücresel veri kullan**" seçeneğini açmalıdır. Aksi halde baktıkları kişinin (_örneğin_ bir çocuğun) telefonu Wi-Fi kapsamı dışında, _örneğin_ okul yolunda, veri yükleyemez. Diğer kullanıcılar veri veya pil tasarrufu için hücresel aktarımı kapatabilir. Emin değilseniz her şeyi açık bırakın.
 
-![Connection settings](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
+![Bağlantı Ayarları](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
 
 **Gelişmiş Ayarlar** — uygulama yeniden başladığında bunu Nightscout'ta görmek istiyorsanız "**Uygulama başlatma olayını günlüğe kaydet**" seçeneğini açın (bakım verenler için yararlıdır). "**Hatalardan duyurular oluştur**" ve "**Gereken karbonhidratlardan duyurular oluştur**" seçeneklerini açık tutun. "**Yavaş senk. kullan**" seçeneğini kapalı bırakın; bunu yalnızca Nightscout sunucusu büyük miktarda veriyi yavaş işliyorsa kullanırsınız.
 
@@ -261,11 +261,11 @@ Eklenti listesine geri dönün ve bir sonraki ekrana geçmek için "**İLERİ**"
 
 **AAPS** 4 sürümünden itibaren, **AAPSClient** çalıştıran istemci cihazlar bu telefonla (**ana birim**) **eşleştirilebilir** ve Nightscout üzerinden gönderilen imzalı komutlarla onu kontrol edebilir. Bu, **AAPS**'i uzaktan kontrol etmenin önerilen yeni yoludur — ayrıntılı açıklama ve kurulum için [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md) sayfasına bakın.
 
-Bu ekranda şimdi ayarlamanız gereken bir şey yoktur; istemcileri daha sonra istediğiniz zaman **Yönet → Yetkili istemciler** bölümünden eşleştirebilirsiniz. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Bu ekranda şimdi ayarlamanız gereken bir şey yoktur; istemcileri daha sonra istediğiniz zaman **Yönet → Yetkili istemciler** bölümünden eşleştirebilirsiniz. Orada **İstemci kontrolüne izin ver** seçeneğini açana kadar istemci kontrolü kapalıdır. Ardından bir **QR kodu** ile (istemcide Nightscout'u da kurar) veya bir **PIN** ile bir istemci ekler ve ona bir **rol** verirsiniz.
 
 - "**Yetkili istemciler**" — bu ana birimi kontrol etmesine izin verilen eşleştirilmiş istemci cihazları yönetin.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Ekran ayrıca bu telefonun Nightscout ile ne yaptığını açıklar: diğer telefonlardan gelen değişiklikleri yalnızca istemci kontrolü üzerinden alır, Nightscout web sitesinden veya diğer uygulamalardan almaz ve tüm verilerini Nightscout'a yükler. Yeni bir telefona geçmişi yüklemek için NSClient içindeki **Tam senkronizasyon**'u kullanın. Bkz. [Ana birimin Nightscout'tan aldıkları](#client-master-control-hardened-mode).
 
 ![İstemci kontrolü](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -280,9 +280,9 @@ Herhangi bir şey olabilir. Bunu daha sonra **Ayarlar → Genel → Kurulum adı
 
 Bir sonraki ekrana geçmek için "**İLERİ**" düğmesine basın.
 
-![Name](../images/setup-wizard/Wizard-Name.png)
+![Ad](../images/setup-wizard/Wizard-Name.png)
 
-## Patient type
+## Hasta tipi
 
 Burada "Hasta tipi"ni seçersiniz. Bu önemlidir, çünkü **AAPS** yazılımı hastanın yaşına göre farklı sınırlar kullanır. Bu, güvenlik ve emniyet açısından önemlidir.
 
@@ -334,7 +334,7 @@ Birçok kaynak vardır — listeyi kaydırın ve kullandığınız kaynağı se�
 
 ![KŞ kaynağı](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". Aşağıdaki örnekte **BYODA** seçilmiştir. Bazı kaynaklarda bu aşamada ayarlanacak bir şey yoktur, bu yüzden genellikle doğrudan bir sonraki ekrana geçebilirsiniz:
+Bir kaynak seçtiğinizde kartı genişler ve kaynağın kendi ekranını açmak için "**Eklentiyi aç**" seçeneğini gösterir. Ayarları olan bir kaynak (örneğin **xDrip+** veya **BYODA**) ayrıca "**Ayarlar**" seçeneğini de gösterir. Aşağıdaki örnekte **BYODA** seçilmiştir. Bazı kaynaklarda bu aşamada ayarlanacak bir şey yoktur, bu yüzden genellikle doğrudan bir sonraki ekrana geçebilirsiniz:
 
 ![KŞ kaynağı ayarları](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
@@ -405,7 +405,7 @@ Dört sekmenin tümü geçerli olduğunda **kaydet simgesi** (sağ üst) etkin h
 
 Sol üst köşedeki "**X**" ile düzenleyiciyi kapatın. Profil özeti, profilin adını, toplam günlük bazalını (∑), birimleri ve IC ile İDF değerlerini grafikleriyle birlikte gösterir:
 
-![Save](../images/setup-wizard/Wizard-Profile-Save.png)
+![Kaydet](../images/setup-wizard/Wizard-Profile-Save.png)
 
 ```{admonition} Several defined but only one active profile
 :class: note
@@ -437,7 +437,7 @@ Profiliniz artık etkin. Bir sonraki ekrana geçmek için "**İLERİ**" düğmes
 
 Listeyi kaydırın ve pompanızı seçin. Bu örnekte "**Sanal pompa**" kullanıyoruz. Bu, hâlâ öğrenirken ve henüz gerçek bir pompa bağlamadığınızda yararlıdır:
 
-![Pump](../images/setup-wizard/Wizard-Pump.png)
+![Pompa](../images/setup-wizard/Wizard-Pump.png)
 
 Birçok pompa desteklenir — kendi pompanızı bulmak için aşağı kaydırın:
 
@@ -453,7 +453,7 @@ Profilinizi zaten ayarladıysanız ve pompanızı nasıl bağlayacağınızı bi
 
 Bir sonraki ekrana geçmek için "**İLERİ**" düğmesine basın.
 
-## APS algorithm
+## APS algoritması
 
 APS algoritmanız olarak OpenAPS SMB algoritmasını kullanın. Adına rağmen, algoritmanın SMB özelliği siz AAPS'i tanıyana ve ilk görevleri tamamlayana kadar kapalıdır. OpenAPS SMB zaten OpenAPS AMA'dan daha yenidir ve genel olarak daha iyidir.
 
@@ -480,7 +480,7 @@ Geri dönün ve bir sonraki ekrana geçmek için "**İLERİ**" düğmesine bası
 
 Standart duyarlılık eklentisi olarak "**Oref1 duyarlılık**" seçili kalsın:
 
-![Sensitivity](../images/setup-wizard/Wizard-Sensitivity.png)
+![Duyarlılık](../images/setup-wizard/Wizard-Sensitivity.png)
 
 "**Ayarlar**" düğmesine basarsanız emilim ayarlarını gözden geçirebilirsiniz; varsayılan değerler (_örneğin_ 6 sa emilim kesme) şimdilik uygundur.
 
