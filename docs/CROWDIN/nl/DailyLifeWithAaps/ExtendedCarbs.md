@@ -81,7 +81,7 @@ Voer de hoeveelheid **Insuline** en de **Tijdsduur** in, tik dan op de bevestigi
 
 Op de Insight-pomp is de vertraagde bolus *niet beschikbaar* als [TBR-emulatie](#Accu-Chek-Insight-Pump-settings-in-aaps) wordt gebruikt.
 
-Zolang de vertraagde bolus loopt, werkt de loop in de modus **Open loop** (het loop-pictogram op het hoofdscherm verandert). De gesloten loop wordt automatisch weer ingeschakeld als de vertraagde bolus is afgelopen:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Pictogram Open loop op het hoofdscherm terwijl een vertraagde bolus loopt](../images/extended_bolus_main_screen.png)
 
