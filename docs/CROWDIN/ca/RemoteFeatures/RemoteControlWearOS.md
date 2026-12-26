@@ -1,4 +1,6 @@
-# Controlar AAPS amb el vostre rellotge Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Remote control from a Wear OS watch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Si **AAPS** ha hagut de limitar la dosi, per exemple perquè el bolus calculat s
     **Llaç i telèfon**
     
     * **Mode de funcionament** (`SMALL IMAGE` / `ICON`, obre _Selector de mode de funcionament_): el mode actual del llaç com a icona: llaç tancat, llaç obert, suspensió per glucèmia baixa, suspès, desconnectat o desactivat. Un toc obre un selector amb els canvis de mode permesos en aquell moment, per exemple **Suspendre el llaç**, **Desconnectar bomba**, **Reprendre llaç** o **Reconnectar bomba**. El mateix selector és al menú principal d'**AAPS**, a **Mode de funcionament**.
-    * **Bateria uploader/telèfon** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, obre _Estat_): la bateria del telèfon amb **AAPS**, com a indicador amb una icona de bateria, com a número o només com a icona. S'actualitza juntament amb les altres dades d'**AAPS**, normalment cada 5 minuts amb una lectura nova.
+    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. S'actualitza juntament amb les altres dades d'**AAPS**, normalment cada 5 minuts amb una lectura nova.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
     
     El selector de **Mode de funcionament**, tal com s'obre des de la complicació, el menú principal o el mosaic Mode de funcionament:
     
