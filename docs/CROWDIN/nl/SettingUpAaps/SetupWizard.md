@@ -261,11 +261,11 @@ Ga terug naar de lijst met plugins en druk op "**VOLGENDE**" om naar het volgend
 
 Vanaf **AAPS** versie 4 kunnen client-apparaten met **AAPSClient** worden **gekoppeld** aan deze telefoon (de **master**) en deze bedienen met ondertekende commando's die via Nightscout worden verstuurd. Dit is de nieuwe aanbevolen manier om **AAPS** op afstand te bedienen — zie [Master ↔ Client besturing](../RemoteFeatures/ClientMasterControl.md) voor de volledige uitleg en het instellen.
 
-Op dit scherm hoef je nu niets in te stellen; je kunt clients later op elk moment koppelen via **Beheren → Geautoriseerde clients**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Op dit scherm hoef je nu niets in te stellen; je kunt clients later op elk moment koppelen via **Beheren → Geautoriseerde clients**. Bediening door clients staat uit totdat je daar **Sta bediening door clients toe** aanzet. Daarna voeg je een client toe met een **QR-code** (die stelt ook Nightscout in op de client) of met een **pincode**, en geef je hem een **rol**.
 
 - "**Geautoriseerde clients**" — beheer de gekoppelde client-apparaten die deze master mogen bedienen.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Het scherm legt ook uit wat deze telefoon met Nightscout doet: hij neemt wijzigingen van andere telefoons alleen over via bediening door clients, niet van de Nightscout-website of andere apps, en hij uploadt al zijn gegevens naar Nightscout. Gebruik **Volledige synchronisatie** in NSClient om de geschiedenis op een nieuwe telefoon te laden. Zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode).
 
 ![Client besturing](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Er zijn veel bronnen beschikbaar — scroll door de lijst en kies de bron die je
 
 ![BG bron](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". In het voorbeeld hieronder is **BYODA** gekozen. Bij sommige bronnen valt in deze stap niets in te stellen, dus meestal kun je direct naar het volgende scherm gaan:
+Zodra je een bron selecteert, klapt de kaart ervan uit en toont die "**Plug-in openen**" om het eigen scherm van de bron te openen. Een bron die instellingen heeft (bijvoorbeeld **xDrip+** of **BYODA**) toont ook "**Instellingen**". In het voorbeeld hieronder is **BYODA** gekozen. Bij sommige bronnen valt in deze stap niets in te stellen, dus meestal kun je direct naar het volgende scherm gaan:
 
 ![Instellingen van de BG bron](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
