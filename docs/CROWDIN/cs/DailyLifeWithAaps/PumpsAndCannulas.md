@@ -11,7 +11,7 @@ Fyzickou výměnu zásobníku nelze provést přes **AAPS**, musí se udělat p�
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Návod pro výměnu zásobníku pumpy a kanyly
 
-1. V **AAPS** odpojte pumpu: na hlavní obrazovce stiskněte [ikonu smyčky](#AapsScreens-loop-status) a vyberte **Odpojit pumpu** na 1 hodinu. Ikona se změní na šedou ikonu zástrčky, která ukazuje, že je pumpa odpojená.
+1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
 
 2. Fyzicky vyměňte zásobník inzulínu: fyzicky odpojte pumpu od těla a podle pokynů výrobce vyměňte zásobník/nádržku na inzulín a kanylu.
 
@@ -51,7 +51,7 @@ U méně zřejmých problémů s vydáváním inzulínu, _např._ únik, ucpán�
 (pumps-cannulas-disconnecting)=
 ## Odpojení pumpy při sprchování nebo aktivitě
 
-Pokud si pumpu sundáváte na sprchování, koupání, plavání, kontaktní sporty nebo jiné aktivity, musíte **AAPS** oznámit, že se nevydává žádný inzulín. Jen tak zůstane IOB správné. Pumpu můžete odpojit pomocí [ikony smyčky](#AapsScreens-loop-status) na hlavní obrazovce: stiskněte ji a vyberte **Odpojit pumpu** s potřebnou dobou. Pokud aktivita trvá déle, než jste plánovali, otevřete znovu stejný dialog a v části **Odpojit pumpu** zvolte novou dobu: odpojení se prodlouží a nová doba začíná od teď. Předtím pumpu nemusíte znovu připojit.
+Pokud si pumpu sundáváte na sprchování, koupání, plavání, kontaktní sporty nebo jiné aktivity, musíte **AAPS** oznámit, že se nevydává žádný inzulín. Jen tak zůstane IOB správné. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Pokud aktivita trvá déle, než jste plánovali, otevřete znovu stejný dialog a v části **Odpojit pumpu** zvolte novou dobu: odpojení se prodlouží a nová doba začíná od teď. Předtím pumpu nemusíte znovu připojit.
 
 Protože během odpojení pumpy nedostáváte žádný inzulín, měli byste se znovu připojit každé dvě hodiny, abyste dohnali chybějící bazál. Můžete to udělat tak, že pumpu připojíte, nabolusujete chybějící bazální dávky (_např._ za poslední dvě hodiny) a pak ji znovu odpojíte. Tak můžete předejít závažnému nedostatku inzulínu, který by mohl vést k diabetické ketoacidóze (DKA). Pokud je nepohodlné pumpu během aktivity znovu připojit (místo kanyly je zakryté neoprenem _apod._), zvažte místo toho injekci perem. Tuto ruční injekci můžete zaznamenat v **AAPS**. Nemusíte ji zaznamenat hned v okamžiku injekce (jen si poznamenejte čas), protože při opětovném připojení pumpy můžete inzulín oznámit a nastavit zpětně čas, kdy byl skutečně podán.
 
