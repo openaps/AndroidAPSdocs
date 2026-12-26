@@ -341,7 +341,7 @@ TIR(범위 내 시간)을 분석하는 범위는 리포팅 서버에서 따로 �
 선택한 후 "**다음**"을 눌러 다음 화면으로 가십시오.
 
 (setup-wizard-profile)=
-## Profile
+## 프로파일
 
 이제 설정 마법사에서 매우 중요한 부분으로 들어갑니다.
 
@@ -358,7 +358,7 @@ TIR(범위 내 시간)을 분석하는 범위는 리포팅 서버에서 따로 �
 
 "**프로파일**" 버튼을 눌러 프로파일 편집기를 여십시오:
 
-![Profile](../images/setup-wizard/Wizard-Profile.png)
+![프로파일](../images/setup-wizard/Wizard-Profile.png)
 
 편집기는 빈 상태로 열립니다("사용 가능한 기록 없음"). 아래쪽의 "**+**" 버튼을 눌러 새 프로파일을 만드십시오:
 
@@ -494,7 +494,7 @@ OpenAPS AMA는 가장 기본적인 알고리즘이며, 높은 혈당을 교정�
 
 "**목표 열기**"를 누르십시오:
 
-![Objectives](../images/setup-wizard/Wizard-Objectives.png)
+![목표](../images/setup-wizard/Wizard-Objectives.png)
 
 지금은 설정이 이 목표를 완료할 만큼 완전히 준비되지 않았더라도 여기서 목표 1을 시작합니다. 하지만 이것이 시작입니다.
 
