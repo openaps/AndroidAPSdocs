@@ -65,13 +65,14 @@ In der Abbildung oben wurde 66% der Kohlenhydrat-Resorption durch min_5m_carbimp
 - Achte darauf, nicht zu viel Insulin zu geben oder Insulin zu stapeln!
 
 
+(cob-calculation-why-not-detected)=
 ### Warum erkennt der Algorithmus COB nicht richtig?
 
 Das kann folgende Gründe haben:
 - Die Kohlenhydratmenge wurde bei der Eingabe potenziell überschätzt.
 - Sportliche Aktivität oder Bewegung nach der vorangegangenen Mahlzeit.
 - Dein IC-Wert (dt. KH-Faktor) muss angepasst werden.
-- Dein Wert für min_5m_carbimpact ist falsch (für SMB wird 8 empfohlen, 3 für AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Manuelle Korrektur der eingegebenen Kohlenhydrate
