@@ -261,11 +261,11 @@ Wróć do listy wtyczek i naciśnij „**DALEJ**”, aby przejść do następneg
 
 Od wersji 4 **AAPS** urządzenia opiekuna z aplikacją **AAPSClient** można **sparować** z tym telefonem (**urządzeniem pacjenta**) i sterować nim podpisanymi poleceniami wysyłanymi przez Nightscout. To nowy, zalecany sposób zdalnego sterowania **AAPS** — pełny opis i konfigurację znajdziesz w [Sterowanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md).
 
-Na tym ekranie nie musisz teraz nic konfigurować. Urządzenia opiekuna możesz sparować później w dowolnym momencie w **Zarządzaj → Autoryzowani opiekunowie**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Na tym ekranie nie musisz teraz nic konfigurować. Urządzenia opiekuna możesz sparować później w dowolnym momencie w **Zarządzaj → Autoryzowani opiekunowie**. Sterowanie z urządzenia opiekuna jest wyłączone, dopóki nie włączysz tam **Zezwalaj na sterowanie z urządzenia opiekuna**. Potem dodajesz urządzenie opiekuna za pomocą **kodu QR** (konfiguruje on też Nightscout na urządzeniu opiekuna) albo **kodu PIN** i nadajesz mu **rolę**.
 
 - „**Autoryzowani opiekunowie**” — zarządzanie sparowanymi urządzeniami opiekuna, które mogą sterować tym urządzeniem pacjenta.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Ekran wyjaśnia też, co ten telefon robi z Nightscout: przyjmuje zmiany z innych telefonów tylko przez sterowanie z urządzenia opiekuna, a nie ze strony Nightscout ani z innych aplikacji, i wysyła do Nightscout wszystkie swoje dane. Aby wczytać historię na nowym telefonie, użyj **Pełna synchronizacja** w NSClient. Zobacz [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode).
 
 ![Kontrola z urządzenia opiekuna](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Dostępnych jest wiele źródeł — przewiń listę i wybierz to, którego uży
 
 ![Źródło BG](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". W przykładzie poniżej wybrane jest **BYODA**. Niektóre źródła nie wymagają teraz żadnej konfiguracji, więc zwykle możesz od razu przejść do następnego ekranu:
+Gdy wybierzesz źródło, jego karta rozwija się i pokazuje „**Otwórz wtyczkę**”, aby otworzyć własny ekran źródła. Źródło, które ma ustawienia (na przykład **xDrip+** lub **BYODA**), pokazuje też „**Ustawienia**”. W przykładzie poniżej wybrane jest **BYODA**. Niektóre źródła nie wymagają teraz żadnej konfiguracji, więc zwykle możesz od razu przejść do następnego ekranu:
 
 ![Ustawienia źródła BG](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
