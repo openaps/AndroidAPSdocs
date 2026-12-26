@@ -71,6 +71,13 @@ Išleidimo data: XX-12-2026
 Pagrindinis telefonas nebepriima terapijos įrašų, laikinų tikslų, profilio pakeitimų ar veikimo režimo pakeitimų, įvestų Nightscout svetainėje ar kitose programėlėse. Norėdami atlikti pakeitimus iš kito telefono, naudokite susietą [AAPSClient](../RemoteFeatures/ClientMasterControl.md) ir pagrindiniame telefone įjunkite **Leisti valdyti iš kliento**.
 ```
 
+**Naujienos**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Pakeista**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ Pagrindinis telefonas nebepriima terapijos įrašų, laikinų tikslų, profilio 
 
 **Prisidėjo**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Visas pakeitimų sąrašas: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
