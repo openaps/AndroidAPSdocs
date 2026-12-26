@@ -1,4 +1,4 @@
-# Component Overview
+# 구성 요소 개요
 
 **AAPS**는 단순한 (직접 빌드한) 앱이 아닙니다. 폐쇄 루프 시스템을 이루는 여러 모듈 중 하나입니다. 구성 요소를 정하기 전에 구성 요소 문서를 살펴보는 것이 좋습니다.
 
@@ -14,7 +14,7 @@
 마지막으로 중요한 점: SGLT-2 억제제(글리플로진)는 혈당을 예측할 수 없게 낮추므로 복용하면 안 됩니다. 혈당을 올리기 위해 기저 주입량을 낮추는 시스템과 함께 사용하는 것은 특히 위험합니다. 글리플로진 때문에 혈당이 오르지 않을 수 있고, 위험한 인슐린 부족 상태가 생길 수 있습니다. [자세한 정보는 여기를 참조하십시오](#PreparingForAaps-no-sglt-2-inhibitors).
 ```
 
-## Necessary Modules
+## 필요한 모듈
 
 ### 당뇨병 치료에 맞는 좋은 개인별 용량 알고리즘
 
@@ -36,7 +36,7 @@
 
 전용 페이지 [스마트폰](../Getting-Started/Phones.md)을 참조하십시오.
 
-### Insulin pump
+### 인슐린 펌프
 
 전용 페이지 [호환 펌프](../Getting-Started/CompatiblePumps.md)를 참조하십시오.
 
@@ -68,7 +68,7 @@ Combo, Insight, 구형 Medtronic은 튼튼한 펌프이며 루프에 사용할 �
 
 리포팅 서버 설정 방법에 대한 추가 정보는 [여기](../SettingUpAaps/SettingUpTheReportingServer.md)에 있습니다.
 
-## Optional Modules
+## 선택적 모듈
 
 ### 스마트워치
 
