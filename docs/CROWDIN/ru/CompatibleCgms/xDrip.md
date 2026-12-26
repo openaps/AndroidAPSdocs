@@ -22,9 +22,9 @@
 
 Нажмите `Extra Options`(8)
 
-    {admonition} Safety warning
+    {admonition} Предупреждение о безопасности
     :class: warning
-    You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there.
+    Обязательно отключите «Upload treatments» (загрузка терапии) в xDrip, иначе терапия может задвоиться в Nightscout и в AAPSClient, и значения COB и IOB там будут неверными.
 
 Отключите `Upload treatments`(9) и убедитесь, что вы **НЕ** будете использовать `Back-fill data` (11).
 
@@ -66,7 +66,7 @@
 - Если вы хотите калибровать xDrip через AAPS, то в xDrip перейдите в Settings → Interapp Compatibility → Accept Calibrations и выберите ON. 
 - Другие варианты см. в Настройках → Менее распространенные настройки → Расширенная калибровка/Дополнительные параметры калибровки.
 
-## Dexcom sensors
+## Сенсоры Dexcom
 
 Все, что касается самого сенсора и трансмиттера Dexcom (запуск, остановка, замена, калибровка, устранение неполадок), описано и поддерживается в актуальном состоянии в [документации xDrip по Dexcom](https://navid200.github.io/xDrip/docs/Dexcom_page.html). Для сенсора следуйте этим инструкциям; настройки подключения xDrip к **AAPS** (описаны выше на этой странице) - единственная часть, которая относится к AAPS.
 
