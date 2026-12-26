@@ -170,7 +170,7 @@ If you used to enter treatments, temp targets or profile changes on the Nightsco
 
 Do **AAPS-a** 4.0.1 popis hrane dolazio je iz Nightscouta samo uz **potpunu sinkronizaciju**, a promjena hrane napravljena u **AAPS-u** nije se slala u Nightscout.
 
-From **AAPS** 4.0.2:
+Od verzije **AAPS** 4.0.2:
 
 - Hrana koja je dodana ili promijenjena u Nightscoutu dolazi u **AAPS** bez **potpune sinkronizacije**.
 - Glavni telefon prenosi svoje promjene hrane u Nightscout. To je jedini telefon koji zapisuje hranu u Nightscout.
