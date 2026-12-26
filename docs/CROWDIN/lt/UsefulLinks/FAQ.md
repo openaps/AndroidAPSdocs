@@ -46,7 +46,7 @@ Jei AAPS laikrodžio programėle leidžiate bolusą arba keičiate nustatymus, k
 
 Jei nusiimate pompą prausdamiesi po dušu, maudydamiesi vonioje, plaukdami, sportuodami ar per kitą veiklą, turite pranešti AAPS, kad insulinas netiekiamas, kad AIO būtų teisingas.
 
-Pompą galima atjungti naudojant [ciklo piktogramą](#AapsScreens-loop-status) AAPS pagrindiniame ekrane: paspauskite ją ir pasirinkite **Atjungti pompą** su reikiama trukme. Jei veikla užtrunka ilgiau nei planuota, vėl paspauskite piktogramą ir pasirinkite naują trukmę: iš pradžių pompos vėl prijungti nereikia. Kaip išvengti insulino trūkumo ilgai atjungus pompą, rasite skyriuje [Pompos atjungimas prausiantis ar sportuojant](#pumps-cannulas-disconnecting).
+The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Kaip išvengti insulino trūkumo ilgai atjungus pompą, rasite skyriuje [Pompos atjungimas prausiantis ar sportuojant](#pumps-cannulas-disconnecting).
 
 #### Rekomendacijos pagrįstos ne vienu NGJ rodmeniu
 
@@ -407,7 +407,7 @@ Raudonas įspėjamasis ženklelis ant glikemijos šaltinio sparčiojo mygtuko yr
 
 Raudonas įspėjamasis ženklelis ant glikemijos šaltinio sparčiojo mygtuko apatinėje juostoje (senesnių versijų raudonas trikampis) reiškia, kad turite pasikartojančių KG reikšmių ir AAPS negali tiksliai apskaičiuoti pokyčių. Uždaras ciklas perjungiamas į režimą **Stabdymas esant žemai glikemijai**: jis vis dar mažina arba sustabdo valandinę bazę, kad apsaugotų jus nuo hipoglikemijos, bet korekcinio insulino neleidžia. Kad įspėjimas dingtų, turite ištrinti po vieną kiekvienos pasikartojančios KG reikšmę. Bakstelėkite spartųjį mygtuką ir atidarykite [glikemijos šaltinio ekraną](#aaps-screens-bg-source): pasikartojanti reikšmė pažymėta raudonai. Ilgai palaikykite vieną eilutę, kurią norite ištrinti, pažymėkite po vieną kiekvienos pasikartojančios eilutės ir bakstelėkite šiukšliadėžės piktogramą. Jei pasikartojančių KG yra per daug, gali tekti iš naujo nustatyti AAPS duomenų bazes. Tokiu atveju taip pat prarasite statistiką, AIO, AAO ir pasirinktą profilį.
 
-Kai įspėjimas dingsta, AAPS pati negrįžta į režimą **Uždaras ciklas**. Paspauskite ciklo piktogramą pagrindiniame ekrane ir vėl pasirinkite **Uždaras ciklas**.
+Kai įspėjimas dingsta, AAPS pati negrįžta į režimą **Uždaras ciklas**. Tap the BG circle on the main screen and select **Closed Loop** again.
 
 Galima problemos priežastis: xDrip ir (arba) NS užpildo trūkstamus KG duomenis (backfill).
 
