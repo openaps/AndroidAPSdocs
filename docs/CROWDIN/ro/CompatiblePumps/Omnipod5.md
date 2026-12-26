@@ -153,7 +153,7 @@ Certificatul este salvat criptat pe telefon. Nu face parte din setările exporta
 
    Prima dată, **AAPS** vă cere mai întâi să [obțineți certificatul](#omnipod5-certificate).
 
-   If you have never activated a **Profile** in **AAPS** before, the wizard first shows the **Profile required** step: select the profile to apply on activation and continue.
+   Dacă nu ați activat niciodată un **profil** în **AAPS**, asistentul afișează mai întâi pasul **Profil necesar**: selectați profilul de aplicat la activare și continuați.
 
 2. La pasul **Umplere pompă**, umpleți o pompă nouă cu suficientă insulină pentru 3 zile, **cel puțin 80 de unități**. Ascultați cele două semnale sonore ale pompei: ele înseamnă că minimul de 80 de unități a fost umplut. Goliți complet seringa de umplere, chiar și după cele două semnale sonore. Nu scoateți încă capacul acului pompei.
 
@@ -163,7 +163,7 @@ Certificatul este salvat criptat pe telefon. Nu face parte din setările exporta
 
    ![Pasul Umplere pompă](../images/v4/Pumps/omnipod5_wizard_fill_pod.png)
 
-3. If you use more than one insulin in **AAPS**, the **Select Insulin** step is shown. **Va fi activată** arată insulina pe care o va folosi **AAPS**. Dacă ați umplut pompa cu o altă insulină, apăsați **Schimbați** și selectați-o. **AAPS** applies a **Profile Switch** with this insulin when the activation is finished. Apăsați **Următor**.
+3. Dacă folosiți mai multe tipuri de insulină în **AAPS**, este afișat pasul **Selectați insulina**. **Va fi activată** arată insulina pe care o va folosi **AAPS**. Dacă ați umplut pompa cu o altă insulină, apăsați **Schimbați** și selectați-o. **AAPS** aplică o **schimbare de profil** cu această insulină la finalul activării. Apăsați **Următor**.
 
    ![Pasul Selectați insulina](../images/v4/Pumps/omnipod5_wizard_select_insulin.png)
 
@@ -173,7 +173,7 @@ Certificatul este salvat criptat pe telefon. Nu face parte din setările exporta
 
    Dacă este afișată o eroare, cum ar fi *Scanare nereușită* sau *Au fost găsite prea multe pompe*, apăsați **Reîncercați**. Pentru *Au fost găsite prea multe pompe*, îndepărtați-vă mai întâi de alte pompe care așteaptă să fie activate.
 
-5. If you manage pump site rotation in **AAPS** (**Manage pump site rotation** in the [Site Rotation](#Aapsscreens-site-rotation) settings), the **Site location** step is shown. Apăsați pe diagrama corpului locul unde veți pune pompa și apăsați **Următor** sau apăsați **Omiteți**.
+5. Dacă gestionați rotația locurilor de infuzare în **AAPS** (**Gestionați rotația locului de infuzare al pompei** în setările [Rotație loc](#Aapsscreens-site-rotation)), este afișat pasul **Locul de inserție**. Apăsați pe diagrama corpului locul unde veți pune pompa și apăsați **Următor** sau apăsați **Omiteți**.
 
    ![Pasul Locul de inserție](../images/v4/Pumps/omnipod5_wizard_site_location.png)
 
@@ -187,13 +187,13 @@ Certificatul este salvat criptat pe telefon. Nu face parte din setările exporta
 
    ![Confirmarea înainte de introducerea canulei](../images/v4/Pumps/omnipod5_wizard_attach_pod_confirm.png)
 
-8. On the **Insert Cannula** step, **AAPS** sets your basal schedule and the pod inserts the cannula. Acest lucru poate dura 1-2 minute. Când canula a fost introdusă, apare butonul **Următor**. Apăsați **Următor**.
+8. La pasul **Inserare canulă**, **AAPS** setează programul bazal, iar pompa introduce canula. Acest lucru poate dura 1-2 minute. Când canula a fost introdusă, apare butonul **Următor**. Apăsați **Următor**.
 
    ***NOTĂ:** Dacă prindeți pielea între degete lângă pompă înainte de introducerea canulei, canula intră mai ușor.*
 
    ![Pasul Inserare canulă în desfășurare](../images/v4/Pumps/omnipod5_wizard_insert_cannula.png)    ![Pasul Inserare canulă la final](../images/v4/Pumps/omnipod5_wizard_insert_cannula_done.png)
 
-9. The **Pod Activated** step is shown. Verificați dacă canula a fost introdusă corect. Schimbați pompa dacă credeți că nu a fost. Apăsați **Finalizați**.
+9. Este afișat pasul **Pompă activată**. Verificați dacă canula a fost introdusă corect. Schimbați pompa dacă credeți că nu a fost. Apăsați **Finalizați**.
 
    ![Pasul Pompă activată](../images/v4/Pumps/omnipod5_wizard_pod_activated.png)
 
@@ -248,9 +248,9 @@ Apăsați **Actualizați** pe ecranul pompei Omnipod 5 când pompa este în raza
 
 ### Defecțiuni ale pompei
 
-Când o pompă se defectează, ea oprește administrarea insulinei și emite semnale sonore. **AAPS** afișează o notificare cu codul defecțiunii. Câmpul **Notificare telecomandă** de pe ecranul pompei vă spune ce s-a întâmplat, așa cum ar face aplicația Omnipod 5, de exemplu *Blocaj detectat. Administrarea insulinei a fost oprită. Change Pod now. Verificați glicemia.*
+Când o pompă se defectează, ea oprește administrarea insulinei și emite semnale sonore. **AAPS** afișează o notificare cu codul defecțiunii. Câmpul **Notificare telecomandă** de pe ecranul pompei vă spune ce s-a întâmplat, așa cum ar face aplicația Omnipod 5, de exemplu *Blocaj detectat. Administrarea insulinei a fost oprită. Schimbați acum pompa. Verificați glicemia.*
 
-Verificați-vă glicemia, apoi [dezactivați pompa](#omnipod-dash-deactivate-pod) și activați una nouă. A failed pod cannot be used again.
+Verificați-vă glicemia, apoi [dezactivați pompa](#omnipod-dash-deactivate-pod) și activați una nouă. O pompă cu defecțiune nu poate fi folosită din nou.
 
 (omnipod5-help)=
 ## Unde să obțineți ajutor
