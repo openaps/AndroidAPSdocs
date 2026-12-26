@@ -16,9 +16,17 @@
 * Переход на летнее/зимнее время и смену часового пояса нужно обрабатывать вручную.
 
 ## Требования к аппаратному и программному обеспечению
-* **Совместимое оборудование Equil**
+* **Compatible Equil hardware**
 
-  Сейчас поддерживаются Equil 5.3 и 5.4.
+  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+
+  | Serial number starts with | Firmware      |
+  | ------------------------- | ------------- |
+  | A, D, 0, 1 or 3           | 5.3 or higher |
+  | A                         | 2.x           |
+  | 6, 7, 8 or 9              | 1.0 or higher |
+
+  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
 
 * **AAPS** собран и установлен по инструкции [Сборка AAPS](../SettingUpAaps/BuildingAaps.md)
 
