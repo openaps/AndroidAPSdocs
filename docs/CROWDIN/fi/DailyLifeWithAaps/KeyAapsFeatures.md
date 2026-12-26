@@ -180,7 +180,7 @@ Tämä asetus on käytettävissä, kun joko ”Käytä dynaamista herkkyyttä”
 
 ### Ota SMB käyttöön
 
-Ota tämä käyttöön, jos haluat käyttää SMB-toimintoa. Jos asetus ei ole käytössä, **SMB**-boluksia ei anneta.
+Ota tämä käyttöön, jos haluat käyttää SMB-toimintoa. Jos asetus ei ole käytössä, **SMB**-boluksia ei anneta. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Kun asetus on käytössä, uusia asetuksia tulee näkyviin.
 
