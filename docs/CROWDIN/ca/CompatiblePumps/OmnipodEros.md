@@ -862,7 +862,7 @@ De vegades els pods fallen per diversos motius, també per problemes de maquinar
 
 ### Evitar errors 49 del pod
 
-Aquest error està relacionat amb un estat incorrecte del pod per a una ordre o amb un error durant una ordre de lliurament d'insulina. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Aquest error està relacionat amb un estat incorrecte del pod per a una ordre o amb un error durant una ordre de lliurament d'insulina. Abans recomanàvem configurar la sincronització amb Nightscout en *només enviar* per evitar possibles errors. A partir d'**AAPS** 4.0.2 sempre és així, i no cal configurar res (vegeu [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Alertes de bomba no accessible
 
