@@ -62,7 +62,7 @@
 
 底部的按鈕會套用至**選取的**設定檔：**➕ 新增**、**✏️ 編輯**、**⧉ 複製**和**刪除**，以及右側的圓形**▶ 啟用**按鈕。如需了解如何在編輯器中填寫四個時程表（IC／ISF／BAS／TARG），請參閱[建立及編輯設定檔](#your-aaps-profile-create-and-edit-profiles)。
 
-**⧉ 複製**使用常見的雙方塊複製圖示，但不需要貼上；點選後就會立即建立副本。確認是否要*複製設定檔「Normal」*後，新的設定檔「Normal copy」就會新增至輪播末端並自動選取，供你**✏️ 編輯**（也可以重新命名）。這和從治療記錄中複製過去的**設定檔切換**不同；複製過去的設定檔切換會建立一個**已套用百分比和時間偏移**的新設定檔。請參閱[保留設定檔切換供日後使用](#ProfileSwitch-keep-for-later)。
+**⧉ 複製**使用常見的雙方塊複製圖示，但不需要貼上；點選後就會立即建立副本。 Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). 這和從治療記錄中複製過去的**設定檔切換**不同；複製過去的設定檔切換會建立一個**已套用百分比和時間偏移**的新設定檔。請參閱[保留設定檔切換供日後使用](#ProfileSwitch-keep-for-later)。
 
 (ProfileSwitch-read-only-mode)= **只有 ▶ 啟用按鈕嗎？** 您的設定已受到保護，因此畫面會以唯讀模式開啟。點選頂端列中的 **✏️ 鉛筆**，然後輸入設定密碼。請參閱[設定保護現在也會鎖定管理畫面](#v4changes-read-only-management)。
 
@@ -106,6 +106,8 @@
     
 
 設定檔切換不只限於在此畫面操作。您也可以透過 **Wear OS 手錶**、已配對的**用戶端**（請參閱[主控端 ↔ 用戶端控制](../RemoteFeatures/ClientMasterControl.md)）、**[情境](Scenes.md)**或**自動化**規則觸發相同的設定檔切換。
+
+While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
 
 (設定檔切換-設定檔百分比)=
 
