@@ -19,15 +19,15 @@
 * **검색 창**은 설정, 대화 상자, 문서를 찾아 줍니다. 입력을 시작하기만 하면 됩니다([전체 검색](../DailyLifeWithAaps/GlobalSearch.md) 참조).
 * 오른쪽의 **설정**(톱니바퀴) 아이콘은 모든 [설정](../SettingUpAaps/Preferences.md)을 엽니다.
 
-On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+휴대폰을 세로로 들고 있을 때 상단 바는 **AAPS**가 시작될 때 표시된 다음, 혈당과 그래프에 더 많은 공간을 주기 위해 숨겨집니다:
 
-* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
-* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
-* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+* 다시 표시하려면 화면 위쪽에서 **아래로 당기고**, 숨기려면 **위로 미십시오**. 검색이 열려 있는 동안에는 계속 표시됩니다.
+* 숨겨져 있는 동안에는 작은 **메뉴** 버튼(☰)이 혈당 원 위, 버전 줄의 왼쪽에 남아 있습니다. 이 버튼을 누르면 메뉴가 열립니다. 상단 바가 메뉴 뒤에 다시 나타나므로, 메뉴를 닫으면 검색과 설정을 바로 사용할 수 있습니다.
+* 메뉴는 메뉴 버튼으로만 열립니다. 화면 왼쪽 가장자리에서 밀어도 메뉴가 열리지 않으므로, 실수로 메뉴를 열지 않고 그래프를 과거 시간으로 끌 수 있습니다.
 
-On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+휴대폰을 세로로 들고 있을 때 혈당, 그 옆의 칩, [AAPSClient](../RemoteFeatures/AapsClient.md) 상태 카드, [상태 등](#aaps-screens-status-lights)은 화면 위쪽에 고정됩니다. 그 아래에서 그래프만 스크롤됩니다.
 
-In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+가로 모드나 작은 창(화면 분할)에서는 잠시 후 바가 자동으로 숨겨집니다. 다시 표시하려면 위쪽에서 아래로 당기거나, 혈당 열의 왼쪽 위에 있는 작은 메뉴 버튼을 누르십시오.
 
 (aaps-screens-profile--target)=
 
@@ -37,9 +37,9 @@ In landscape or in a small window (split screen), the bars hide by themselves af
 
 CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 측정값과의 차이(증분)와 측정값의 경과 시간도 함께 표시됩니다.
 
-When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+새 측정값이 도착하면 **AAPS**가 계산하는 동안 혈당 링 안쪽의 얇은 회색 링이 위에서부터 시계 방향으로 채워집니다. 링이 다 채워지면 IOB, COB, 예측이 이 측정값을 반영한 최신 상태입니다.
 
-The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
+혈당 원 옆의 칩에는 색 배경이 없습니다. 상태는 아이콘과 텍스트로 표시됩니다. 종료 시간이 있는 칩(임시 실행 모드, 프로파일 전환, 임시 목표, 임시 기저)에는 옅은 트랙이 생기고, 시간이 지남에 따라 진행 표시줄처럼 더 진한 색이 그 위로 채워집니다. 문제가 있을 때만 색 배경으로 표시됩니다: 프로파일 없음, 루프 일시 중지 또는 펌프 연결 해제.
 
 혈당 값의 색은 설정된 [범위](#Preferences-range-for-visualization)에 대한 상태를 나타냅니다.
 
@@ -64,7 +64,7 @@ The chips beside the BG circle have no colored background: the state is shown by
 5. 빨간색 일시 중지 아이콘 = 루프 일시 중지(잠시 멈추지만 기저 인슐린은 주입됨) - 남은 시간이 아이콘 옆에 표시됩니다
 6. 플러그가 있는 회색 원 = 펌프 연결 해제(잠시 인슐린이 전혀 주입되지 않음) - 남은 시간이 아이콘 옆에 표시됩니다
 
-When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
+[SMB](#Open-APS-features-super-micro-bolus-smb)가 켜져 있으면 실행 모드 아이콘의 모서리에 작은 파란색 삼각형이 그려집니다.
 
 아이콘을 누르면 루프 대화 상자가 열립니다. 대화 상자의 내용은 현재 상태에 따라 다릅니다.
 
@@ -148,7 +148,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 중복 혈당 값이 왜 생기는지 원인을 찾아야 합니다.
 
 * Nightscout 사이트에서 Dexcom bridge가 활성화되어 있습니까? Nightscout 인스턴스의 관리 패널로 가서 "enable" 변수를 편집하고 그곳에서 "bridge" 부분을 지워 bridge를 끄십시오. (Heroku의 경우 [자세한 내용은 여기에 있습니다](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* 여러 소스가 혈당을 Nightscout에 업로드하고 있습니까? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* 여러 소스가 혈당을 Nightscout에 업로드하고 있습니까? **AAPS**는 항상 혈당을 업로드하므로, xDrip이나 다른 앱에서 업로드를 활성화하지 마십시오.
 * 혈당을 받은 다음 다시 Nightscout 사이트에 업로드하는 팔로워가 있습니까?
 
 경고를 바로 없애고 루프가 다시 교정하게 하려면, 혈당 출처 화면에서 중복 항목을 삭제하십시오. 하단 바의 바로가기를 누르면 됩니다. 중복된 측정값은 빨간색으로 강조 표시됩니다. 측정값을 길게 눌러 선택을 시작하고, 중복 항목에 체크한 다음 오른쪽 위의 휴지통 아이콘을 누르십시오.
@@ -184,7 +184,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 ![활성 프로파일 전환이 있는 프로파일](../images/main/main_profile_switch.png)
 
 1. 일반 표시: 표준 프로파일이 활성화된 상태입니다.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
+2. 90%의 특정 퍼센트와 남은 시간 9분의 프로파일 전환 — 임시 프로파일 전환이 실행되는 동안 별 아이콘이 노란색으로 바뀌고, 시간이 지남에 따라 칩 위로 더 진한 색이 채워집니다.
 3. 시간 이동 1시간과 남은 시간 9분인 프로파일 전환.
 
 #### 목표
@@ -196,7 +196,7 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
 목표를 짧게 누르면 **[임시 목표](../DailyLifeWithAaps/TempTargets.md)** 화면이 열립니다.
 
 1. 일반 표시: 프로파일에 정의된 목표 범위입니다.
-2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
+2. 임시 목표가 설정되어 있으면 칩에 사용된 프리셋의 아이콘이 해당 색으로 표시되고, 남은 시간이 분 단위로 괄호 안에 표시됩니다.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -222,14 +222,14 @@ When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangl
     * 최근에 기저가 줄어든 기간이 있었다면 IOB가 음수일 수 있습니다.
     * 칩을 누르면 볼러스 인슐린과 기저 인슐린이 나뉘어 표시됩니다(그림의 첫 번째 대화 상자 — 기저가 줄어든 기간 후의 음수 IOB 예).
 2. **곡물**: [활성 탄수화물(COB)](../DailyLifeWithAaps/CobCalculation.md) - 이전에 먹었지만 아직 흡수되지 않은 탄수화물
-3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
+3. **임시 기저** 칩은 **AAPS**가 지금 주입하는 기저를 보여 줍니다: 프로파일 기저가 실행 중일 때는 아이콘만, 임시 기저가 활성화되어 있는 동안에는 프로파일 기저의 퍼센트(예: **140%**)가 표시됩니다
 4. **퍼센트 행**은 현재 민감도([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md))를 보여 줍니다. 루프가 ISF를 바꾸면 이 행에는 프로파일 ISF, 화살표, 루프가 지금 사용하는 ISF도 표시됩니다. 예: "80% 2.0 ↗ 2.5". 이 행을 누르면 Autosens 값과 유효 ISF가 표시됩니다(그림의 두 번째 대화 상자). 루프가 마지막 Autosens 결과와 다른 값으로 작동하면(예: 임시 목표가 민감도를 바꾸는 경우), 대화 상자에 그 값이 **알고리즘의 Autosens**로도 표시됩니다. Autosens가 꺼져 있으면 루프는 프로파일 ISF를 그대로 사용하며 유효 ISF는 표시되지 않습니다.
 
 IOB 칩을 누르면 열리는 IOB 대화 상자:
 
 ![볼러스 IOB와 기저 IOB가 있는 IOB 대화 상자](../images/main/main_chip_iob.png)
 
-Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
+임시 기저 칩을 누르면 실행 중인 임시 기저, 시작된 시간, 실행된 시간을 볼 수 있습니다:
 
 ![임시 기저 대화 상자](../images/main/main_chip_temp_basal.png)
 
@@ -292,24 +292,24 @@ MiaoMiao 2와 같은 추가 트랜스미터가 있는 CGM에서 작동합니다.
 
 그래프에서 스크롤과 두 손가락 확대/축소 동작으로 보이는 시간 범위를 바꿀 수 있습니다.
 
-The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
+[차트 표시 범위](#Preferences-range-for-visualization)의 **저혈당 선**과 **고혈당 선**은 부드러운 빨간색과 노란색 띠로 표시됩니다. 격자는 옅은 점으로 그려집니다.
 
 이 그래프에는 다음 정보도 표시됩니다.
 
-* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
+* 기저: 그래프 아래쪽, 저혈당 띠 아래에 그려집니다(아래의 [기저](#aaps-screens-basals) 참조)
 * 수동 볼러스: 혈당 곡선 바로 위에 있는 파란색 삼각형. 그 시점의 측정값을 아래로 가리키며, 인슐린 양이 함께 표시됩니다
 * 탄수화물 입력: 혈당 곡선 바로 아래에 있는 주황색 삼각형. 측정값을 위로 가리키며, 탄수화물 양이 함께 표시됩니다. 볼러스와 함께 입력한 식사는 측정값을 사이에 둔 하나의 표시처럼 보입니다.
 * 삼각형은 그날의 가장 큰 양과 비교한 양에 따라 세 가지 크기(작음, 중간, 큼)로 표시됩니다. 그 시점에 혈당 측정값이 없으면(센서 공백) 삼각형은 그래프 아래쪽에 그려집니다.
-* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
-* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
-* Target as defined in the profile or modified by temporary target: soft grey band
+* [SMB](#Open-APS-features-super-micro-bolus-smb): 그래프 아래쪽 가장자리에 서 있는, 위를 향한 작고 옅은 파란색 삼각형
+* 혈당 체크와 보정: 측정된 값의 위치에 값과 함께 그려지며, 센서 곡선까지 점선이 이어져 서로 비교할 수 있습니다
+* 프로파일에 정의되었거나 임시 목표로 변경된 목표: 부드러운 회색 띠
 * 프로파일 전환: 그래프 위쪽의 별 아이콘
 
-A thin strip above the BG graph shows:
+혈당 그래프 위의 얇은 띠에는 다음이 표시됩니다:
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. 이 변경 이력은 [실행 모드](#AapsScreens-running-mode)에 나열됩니다
-* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
-* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
+* 루프 상태: [실행 모드](#AapsScreens-loop-status)가 폐쇄 루프가 아닐 때 옅은 색으로 표시됩니다: 파란색 = 개방 루프, 보라색 = LGS, 빨간색 = 루프 비활성화됨, 노란색 = 루프 일시 중지됨, 회색 = 펌프 연결 해제됨, 주황색 = 슈퍼 볼러스. 이 변경 이력은 [실행 모드](#AapsScreens-running-mode)에 나열됩니다
+* 공지, 운동, 노트 같은 이벤트가 회색 아이콘으로 표시됩니다. 겹치는 아이콘은 이벤트 수가 표시된 하나의 아이콘이 됩니다. 아이콘이나 색을 누르면 무엇인지 볼 수 있습니다.
+* 띠 아래쪽을 따라 있는 점은 **AAPS**가 탄수화물 흡수를 추정해야 했던 곳입니다(COB 대체 계산, [COB 계산](../DailyLifeWithAaps/CobCalculation.md) 참조)
 
 그래프의 **혈당 체크**를 누르면 그 값과, 노트를 썼다면 노트도 볼 수 있습니다.
 
@@ -367,7 +367,7 @@ A thin strip above the BG graph shows:
 
 * **COB** 선(주황색): [활성 탄수화물](CobCalculation.md)(AAPS 전체에서 주황색은 COB와 탄수화물에 사용됩니다)
     
-    이 예측선은 탄수화물 흡수로 인한 편차가 일정하게 유지된다고 가정하고, 현재 **프로파일** 설정에 따라 혈당이 어디로 갈지를 보여 줍니다(COB 자체가 아닙니다!). This line only appears if there are known COB.
+    이 예측선은 탄수화물 흡수로 인한 편차가 일정하게 유지된다고 가정하고, 현재 **프로파일** 설정에 따라 혈당이 어디로 갈지를 보여 줍니다(COB 자체가 아닙니다!). 이 선은 입력된 COB가 있을 때만 나타납니다.
 
 * **IOB** 선(파란색): 활성 인슐린(AAPS 전체에서 파란색은 IOB와 인슐린에 사용됩니다)
     
@@ -411,13 +411,13 @@ AAPS는 현재 혈당만 보고 인슐린을 주입하지 않습니다. 루프 �
 
 #### 기저
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
+기저는 혈당 그래프 아래쪽에 더 옅은 파란색으로 그려지며, 저혈당 띠 아래에 머무릅니다: 화면에 보이는 가장 높은 기저가 저혈당 선의 절반을 조금 넘는 높이까지 올라갑니다.
 
-**파란색 실선**은 펌프의 기저 주입을 보여 주며, 시간에 따른 실제 주입량을 나타냅니다. The area under it is lightly filled.
+**파란색 실선**은 펌프의 기저 주입을 보여 주며, 시간에 따른 실제 주입량을 나타냅니다. 그 아래 영역은 옅게 채워집니다.
 
-The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+**파란색 파선**은 임시 기저 조정(TBR)이 없었다면 적용되었을 기저 주입량입니다.
 
-#### Activity
+#### 인슐린 활동
 
 **얇은 노란색** 선은 인슐린의 활동을 보여 줍니다.
 
@@ -437,7 +437,7 @@ The **dashed blue** line is what the basal rate would be if there were no tempor
 
 이 그래프에서 보고 싶은 데이터에 해당하는 칩을 선택하십시오. **삭제** 버튼은 그래프를 삭제합니다.
 
-A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
+**AAPS**를 새로 설치하면 혈당 그래프 아래에 그래프가 없는 상태로 시작합니다. 혈당 그래프에 이미 기저, 볼러스, SMB, 탄수화물이 표시되기 때문입니다. 이전에 **AAPS**를 사용했다면 그래프가 유지됩니다: 업데이트 후에도 IOB(활동 포함)와 COB가 혈당 그래프 아래에 계속 표시됩니다.
 
 그래프를 하나 더 만들려면 마지막 그래프 아래의 **그래프 추가**를 누르고 같은 방법으로 칩을 선택하십시오:
 
@@ -465,7 +465,7 @@ A new installation of **AAPS** starts with no graph below the BG graph, as the B
 
 DIA 시간 동안 [SMB](#Open-APS-features-super-micro-bolus-smb), 볼러스, TBR이 하나도 없었다면 이 값은 0입니다.
 
-SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
+SMB는 [혈당 그래프](#aaps-screens-main-graph)의 아래쪽 가장자리에 작은 파란색 삼각형으로 표시되며, 그날의 가장 큰 SMB와 비교한 양에 따라 세 가지 크기로 그려집니다.
 
 남은 볼러스가 없고 오랫동안 0 임시 기저나 낮은 임시 기저가 실행되었다면 IOB는 음수일 수 있습니다.
 
@@ -585,7 +585,7 @@ SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangl
 
 (aaps-screens-notifications)=
 
-#### Notifications
+#### 알림
 
 하단 바 위 오른쪽에 **알림 풍선**이 나타날 수 있습니다. 이 풍선은 **AAPS**의 활성 알림을 모아 보여 주며, 작은 숫자는 알림 개수를 나타냅니다. 풍선의 색은 가장 중요한 알림을 따릅니다: 긴급 메시지는 빨간색, 단순 정보는 녹색입니다.
 
@@ -613,11 +613,11 @@ SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangl
 
 머리글 아래의 아이콘 행은 어떤 입력이 계산에 들어가는지 보여 줍니다(혈당, 추세, IOB, 임시 목표, COB). 아이콘을 누르면 그 항목을 계산에 넣거나 뺍니다. **(i)** 아이콘은 계산의 자세한 숫자를 보여 줍니다.
 
-#### Combinations of COB and IOB and what they mean
+#### COB와 IOB의 조합과 의미
 
 * 안전을 위해 COB가 켜져 있으면 IOB 입력을 끌 수 없습니다. 그렇지 않으면 **AAPS**가 이미 주입된 인슐린을 고려하지 않아 인슐린이 너무 많이 주입될 위험이 있습니다.
 * COB와 IOB를 모두 켜면, 아직 인슐린으로 처리되지 않은 미흡수 탄수화물 + TBR이나 SMB로 주입된 모든 인슐린이 계산에 반영됩니다.
-* COB 없이 IOB만 켜면 **AAPS**는 이미 주입된 인슐린을 고려하지만, 아직 흡수될 탄수화물과 상쇄하지는 않습니다. This leads to a 'missing carbs' notice.
+* COB 없이 IOB만 켜면 **AAPS**는 이미 주입된 인슐린을 고려하지만, 아직 흡수될 탄수화물과 상쇄하지는 않습니다. 이로 인해 '탄수화물 부족' 알림이 표시됩니다.
 * 식사 볼러스 직후에 **추가 음식**(예: 추가 디저트)에 대해 볼러스를 주입한다면 **모든 입력을 끄는 것**이 도움이 될 수 있습니다. 이렇게 하면 새로 먹은 탄수화물만 더해집니다. 식사 볼러스 직후에는 주 식사가 아직 다 흡수되지 않았을 수 있으므로 IOB와 COB가 정확히 맞지 않기 때문입니다.
 * 안전을 위해 **임시 목표**는 그 입력을 직접 켰을 때만 계산에 포함됩니다.
 
@@ -665,9 +665,9 @@ SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangl
 
 (AapsScreens-wrong-cob-detection)=
 
-#### Wrong COB detection
+#### 잘못된 COB 감지
 
-![Slow carb absorption](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
+![느린 탄수화물 흡수](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
 볼러스 마법사를 사용한 후 위의 경고가 보이면, **AAPS**가 계산된 COB 값이 틀릴 수 있다고 감지한 것입니다. 따라서 COB가 남아 있는 이전 식사 후에 다시 볼러스를 주입하려면 과다 주입에 주의해야 합니다!
 
@@ -790,9 +790,9 @@ SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangl
 
 (aaps-screens-statistics)=
 
-## Statistics
+## 통계
 
-![Statistics](../images/v4/Screens/statistics.png)
+![통계](../images/v4/Screens/statistics.png)
 
 **메뉴**(☰)를 열고 **통계**를 선택하십시오.
 
