@@ -20,12 +20,12 @@
 
 下表按 Wear OS 版本总结了 Google 的变更对 AAPS（旧引擎）表盘的影响：
 
-| Wear OS 版本              | 基础 Android 版本 | API 级别 | 对 AAPS（旧版）表盘的影响                                                                                       |
-| ----------------------- | ------------- | ------ | ----------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16    | 36     | **旧版表盘不再可用** - AAPS 会改为安装一个 [Watch Face Format 表盘](#wearos-aaps-v4-watchface)：您的自定义表盘，或 AAPS V4 小工具表盘 |
-| Wear OS 5               | Android 14    | 34     | **严重** - 活动（交互）模式经常失败，小工具停止更新，动画停止                                                                    |
-| Wear OS 4               | Android 13    | 33     | **中等** - 被限速、漏掉更新、部分功能失败                                                                              |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11    | 30     | **低** - 仍支持旧引擎                                                                                        |
+| Wear OS 版本              | 基础 Android 版本 | API 级别 | 对 AAPS（旧版）表盘的影响                                                                                                                                                                                                    |
+| ----------------------- | ------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Wear OS 6               | Android 16    | 36     | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
+| Wear OS 5               | Android 14    | 34     | **严重** - 活动（交互）模式经常失败，小工具停止更新，动画停止                                                                                                                                                                                 |
+| Wear OS 4               | Android 13    | 33     | **中等** - 被限速、漏掉更新、部分功能失败                                                                                                                                                                                           |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11    | 30     | **低** - 仍支持旧引擎                                                                                                                                                                                                     |
 
 如果您的手表运行的版本上 AAPS 表盘不可靠，您可以改为在兼容的表盘上通过**小工具**显示 AAPS 数据，或者使用 [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) 配合小工具，数据由 **AAPS** 的[外部配套应用](#external-companion-apps)插件提供。在 **Wear OS 6 及更新版本**上，AAPS 会安装一个用新格式构建的替代表盘，见下文。
 
@@ -33,12 +33,21 @@
 
 ### Wear OS 6 及更新版本：AAPS 安装的表盘
 
-运行 **Wear OS 6 或更新版本**的手表无法把经典的 AAPS 表盘作为表盘运行。对于这些手表，AAPS 手表应用带有两个用 Google 新的 **Watch Face Format** 构建的表盘。 Wear OS 只允许一个应用安装**一个**表盘，因此您需要选择手表上使用两个中的哪一个：
+运行 **Wear OS 6 或更新版本**的手表无法把经典的 AAPS 表盘作为表盘运行。 For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
 
 - **自定义表盘**（默认）：显示您在手机上用**加载表盘**加载的自定义表盘（见[更改为 AAPS 表盘](#WearOS_changing-to-AAPS-watchface)）。手表把您的设计作为一张图片绘制，因此所有现有的自定义表盘都能使用。自定义表盘可能定义的小工具位置在这张图片中**不可用**，因为 Wear OS 只向真正的表盘提供小工具数据。长按表盘可进入它唯一的设置：息屏显示时显示普通时钟，还是显示调暗的您自己的设计。
 - **小工具表盘**（**AAPS V4** 表盘）：它的**七个小工具位置**已**预先配置好 AAPS 数据**：血糖值、IOB、COB、[血糖图表小工具](#Watchfaces-complications)、基础率 / 临时目标，以及左上角位置的**运行模式**图标（点击它可以在手表上更改闭环模式）。点击顶部的时间可以打开手表的闹钟应用。您可以在表盘编辑器中更改每个位置显示的内容。
+- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
 
-在手机上选择：打开 **手表**（Wear）插件，在 **表盘已安装到手表** 下选择两者之一。只有在连接了 Wear OS 6 或更新版本的手表时，才会显示此卡片。 **AAPS** 会要求您确认，因为手表会立即更换表盘。从**小工具表盘**切换到其他表盘时，您在表盘编辑器中更改过的小工具也会恢复为默认值，确认提示中会说明这一点。选择**小工具表盘**时，自定义表盘的按钮会被隐藏，改为显示表盘的预览。如果您在选择了**小工具表盘**时加载了自定义表盘，**AAPS** 会提醒您切换到**自定义表盘**，才能在手表上看到它。
+You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. 只有在连接了 Wear OS 6 或更新版本的手表时，才会显示此卡片。
+
+{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+
+![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** 会要求您确认，因为手表会立即更换表盘。 When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+
+A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
 
 - AAPS 手表应用第一次在这类手表上运行时，所选的表盘会**自动安装并激活**，并会随手表应用一起**自动更新**。
 - 如果您删除了表盘，手表上 AAPS **主菜单**的底部会出现**安装表盘**一项，点击它即可重新安装。
@@ -75,6 +84,43 @@
 :class: note
 如果在 **设置** > **安全和隐私** 下设置了 **锁定类型**，手表锁定时会隐藏小工具数据，表盘上的位置会显示为空，直到您解锁。要让数据保持可见，请在同一菜单中关闭 **隐藏信息**。
 ```
+
+(wearos-overview-watchface)=
+
+### Overview watchface
+
+{bdg-info}`AAPS 4.0.2+`
+
+The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+
+| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+
+What it shows:
+
+- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
+- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
+- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
+- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+
+A tap opens the related screen of the watch app:
+
+| Tap on                 | Opens                 |
+| ---------------------- | --------------------- |
+| The BG circle          | _血糖图表_                |
+| The running mode arrow | _Running mode picker_ |
+| IOB                    | _大剂量_                 |
+| COB                    | _Wizard_              |
+| The insulin now line   | _Loop Status_         |
+
+These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+
+**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+
+**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+
+**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
 
 ### Wear OS 3
 
