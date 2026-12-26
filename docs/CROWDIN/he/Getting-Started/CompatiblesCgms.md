@@ -30,7 +30,7 @@
 ```
 
 * [המלצות כלליות](../CompatibleCgms/GeneralCGMRecommendation.md)
-* [Data Smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md)
+* [החלקת נתונים](../CompatibleCgms/SmoothingBloodGlucoseData.md)
 * [הגדרות xDrip](../CompatibleCgms/xDrip.md)
 * [Nightscout כמקור ערכי סוכר](../CompatibleCgms/CgmNightscoutUpload.md): אפשר להשתמש ב-Nightscout כמקור ערכי סוכר למתן אינסולין בלולאה סגורה, אבל **שיטה זו אינה מומלצת**, כי היא תלויה בחיבור יציב לנתונים סלולריים או ל-Wi-Fi. המשמעות היא ש-**AAPS** יקבל את נתוני ה-**CGM** רק כאשר יש חיבור לאינטרנט לאתר ה-Nightscout שלכם. להגדרה אמינה יותר, עדיף בהרבה להשתמש ב-CGM ששולח את הנתונים ל-**AAPS** בשידור מקומי (local broadcast) מהמקלט (כפי שמופיע ברשימה למטה).
 
@@ -69,7 +69,7 @@
 
 **AAPS** בודק את החיישן שמופיע בערך ה-**BG** האחרון שהתקבל, לא משנה מאיזה מקור **BG** הוא הגיע. אחרי שמחליפים את מקור ה-**BG**, הגדרות ה-**SMB** "תמיד" מופיעות רק אחרי שהערך הראשון מהמקור החדש התקבל.
 
-| Sensor          |                                                                           אפליקציית CGM                                                                            |
+| חיישן           |                                                                           אפליקציית CGM                                                                            |
 | --------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 | Dexcom G6       |                           BYODA, xDrip (**Direct, Native**), <br/>אפליקציית Dexcom ([קורא התראות](#DexcomG6-notification-reader))                            |
 | Dexcom G7       | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** בלי xDrip), <br/>אפליקציית Dexcom ([קורא התראות](#DexcomG7-notification-reader)) |
