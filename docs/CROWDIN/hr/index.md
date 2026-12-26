@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Pogledajte [Bilješke o izdanju](#latestrelease) da vidite što je novo i za ažuriranje slijedite upute u [uputama za ažuriranje](./Maintenance/UpdateToNewVersion.md).
+30. studenoga 2026.: izašla je verzija 4.0.1. Pogledajte [Bilješke o izdanju](#latestrelease) da vidite što je novo i za ažuriranje slijedite upute u [uputama za ažuriranje](./Maintenance/UpdateToNewVersion.md).
 
 ```
 
@@ -69,7 +69,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 
 ## Sadržaj dokumentacije AAPS-a
 
-### Using this documentation
+### Korištenje ove dokumentacije
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Prvi koraci
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Izrada aplikacije
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Postavljanje poslužitelja za izvješća
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Konfiguracija AAPS-a
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Svakodnevni život s AAPS-om
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Daljinske značajke AAPS-a
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -167,7 +167,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Održavanje AAPS-a
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Pomoć i rješavanje problema
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Napredne opcije AAPS-a
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Kako podržati AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Izvori
 
 ```{toctree}
 ./UsefulLinks/Glossary.md
