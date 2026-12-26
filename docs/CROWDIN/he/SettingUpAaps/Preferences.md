@@ -18,15 +18,15 @@
 ```
 
 (Preferences-general)=
-## General
+## כללי
 
 ![הגדרות > כללי](../images/preferences/settings_general.png)
 
-**Units**
+**יחידות**
 
 - הגדירו את היחידות ל-mmol/L או ל-mg/dL, לפי העדפתכם.
 
-**Language**
+**שפה**
 
 - כברירת מחדל **AAPS** משתמש בשפת הטלפון (מומלץ).
 
@@ -92,7 +92,7 @@
 סיסמה מותאמת אישית או PIN שמעולם לא הוגדרו נחשבים כהיעדר הגנה: **AAPS** לא מבקש אותם.
 
 (Preferences-master-password)=
-### Master password
+### סיסמה ראשית
 
 נדרשת כדי לאפשר [ייצוא הגדרות](../Maintenance/ExportImportSettings.md), מכיוון שהן מוצפנות החל מגרסה 2.7.
 
@@ -103,7 +103,7 @@
 ![הגדרת סיסמה ראשית](../images/preferences/master_password_dialog.png)
 
 (Preferences-settings-protection)=
-### Settings protection
+### הגנה על הגדרות
 
 - הגנו על ההגדרות שלכם באמצעות סיסמה או אימות ביומטרי של הטלפון (למשל, כאשר [ילד משתמש ב־**AAPS**](../RemoteFeatures/RemoteMonitoring.md)). אם תפעילו תכונה זו, תתבקשו לבצע הזדהות בכל פעם שתרצו לגשת לתצוגה כלשהי שקשורה להגדרות.
 
@@ -224,8 +224,8 @@
 - גיל אינסולין (משך השימוש במכל האינסולין הנוכחי)
 - רמת המכל (יחידות)
 - גיל הצינורית
-- Pump battery age
-- Pump battery level (%)
+- גיל סוללת המשאבה
+- רמת סוללת המשאבה (%)
 
 אם נחצה סף האזהרה, הערכים יוצגו בצהוב. אם נחצה הסף הקריטי, הערכים יוצגו באדום.
 
@@ -259,7 +259,7 @@
 כאשר האפשרות מופעלת ומשתמשים באשף הבולוס בזמן היפרגליקמיה, תופיע אזהרה שתשאל אם ברצונכם לתת בולוס מקדים ולאכול מאוחר יותר, כאשר ה-**BG** יחזור לטווח.
 
 (Preferences-advanced-settings-overview)=
-### Superbolus
+### סופר בולוס
 
 האפשרות סופר בולוס של **AAPS** 3.x אינה זמינה כהגדרה ב-**AAPS** 4.
 
@@ -340,7 +340,7 @@ min_5m_carbimpact מגדיר את השפעת ברירת המחדל של ספיג
 - הגדירו יחס מזערי ומרבי של [autosens](#Open-APS-features-autosens).
 - בדרך כלל אין לשנות את ערכי ברירת המחדל (מרבי 1.2 ומינימלי 0.7).
 
-## Pump
+## משאבה
 
 ![הגדרות > משאבה](../images/preferences/settings_pump.png)
 
@@ -381,27 +381,27 @@ min_5m_carbimpact מגדיר את השפעת ברירת המחדל של ספיג
 (Preferences-nsclient-synchronization)=
 ### סנכרון
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+החל מ-**AAPS** 4.0.2 אין הגדרות סנכרון. **AAPS** מעלה את כל הנתונים שלו ל-Nightscout ולוקח ממנו רק ערכי סוכר (כאשר Nightscout הוא מקור ערכי הסוכר שלכם), את רשימת המזון ואת הנתונים של **סנכרון מלא**. ראו [מה המכשיר הראשי לוקח מ-Nightscout](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+websocket משאיר את החיבור ל-Nightscout פתוח, כך שנתונים ופקודות מגיעים מיד. **AAPSClient** תמיד משתמש ב-websocket. הטלפון הראשי משתמש בו רק כאשר **מתן אפשרות לשליטה ממכשיר לקוח** מופעל או כאשר Nightscout הוא מקור ערכי הסוכר שלו; אחרת הוא בודק את Nightscout כל 5 דקות.
 
-### Alarm options
+### אפשרויות התראה
 
-![Alarm options](../images/preferences/settings_nsclient_alarms.png)
+![אפשרויות התראה](../images/preferences/settings_nsclient_alarms.png)
 
 - אפשרויות ההתראה מאפשרות לבחור באילו התראות Nightscout להשתמש דרך האפליקציה. **AAPS** יתריע כאשר מופעלת התראה ב־Nightscout.
 - כדי שההתראות יישמעו, יש להגדיר את ערכי ההתראות Urgent High, High, Low ו־Urgent Low ב[משתני Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms) שלכם.
 - הן יפעלו רק כאשר יש חיבור ל-Nightscout, והן מיועדות להורים/מטפלים.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- בטלפון הראשי הן פועלות רק כאשר **מתן אפשרות לשליטה ממכשיר לקוח** מופעל או כאשר Nightscout הוא מקור ערכי הסוכר, כי רק אז הטלפון משאיר websocket פתוח.
 - אם מקור ה-**CGM** נמצא בטלפון שלכם (למשל xDrip או BYODA), השתמשו בהתראות שלו במקום בהתראות Nightscout.
 - האפשרות הכרזות Nightscout מציגה את [ההכרזות](https://nightscout.github.io/nightscout/discover/#announcement) של Nightscout בהודעות של **AAPS**.
 - ניתן לשנות את ספי ההתראות על נתונים ישנים ועל נתונים ישנים בדחיפות, כאשר לא מתקבלים נתונים מ־Nightscout לאחר פרק זמן מסוים.
 
-### Remote control
+### שליטה מרחוק
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**מתן אפשרות לשליטה ממכשיר לקוח** מאפשר לטלפונים מצומדים עם **AAPSClient** לשלוח פקודות לטלפון הזה. ההגדרה כבויה כברירת מחדל, גם במצב פשוט. אותו מתג נמצא בראש המסך **ניהול → לקוחות מורשים**, שבו מנהלים את מכשירי הלקוח המצומדים. כשהוא מופעל, הטלפון משאיר websocket פתוח אל Nightscout, וזה צורך מעט יותר סוללה. המתג לא מוצג ב-**AAPSClient**. ראו את הדף הייעודי [שליטה בין מכשיר לקוח / מכשיר ראשי](../RemoteFeatures/ClientMasterControl.md).
 
-### Connection settings
+### הגדרות חיבור
 
 ![הגדרות חיבור NSClient](../images/preferences/settings_nsclient_connection.png)
 
