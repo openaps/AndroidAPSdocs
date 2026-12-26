@@ -16,7 +16,7 @@
 * 夏令时和时区的变化必须手动处理。
 
 ## 硬件和软件要求
-* **Compatible Equil hardware**
+* **兼容的Equil硬件设备**
 
   目前支持 Equil 5.3 和 5.4。
 
