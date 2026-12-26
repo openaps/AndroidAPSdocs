@@ -81,7 +81,7 @@ Inserisci la quantità di **Insulina** e la **Durata**, poi premi il pulsante di
 
 Con il micro Insight, il bolo esteso *non è disponibile* se si usa l'[emulazione TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Mentre il bolo esteso è in corso, il loop funziona in modalità **Loop aperto** (cambia l'icona del loop nella schermata principale); il loop chiuso si riattiva da solo quando il bolo esteso finisce:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Icona Loop aperto nella schermata principale durante un bolo esteso](../images/extended_bolus_main_screen.png)
 
