@@ -65,13 +65,14 @@ Na obrázku vyššie bola v 66 % času absorpcia sacharidov vypočítaná pomoco
 - Dávajte pozor, aby ste sa nepredávkovali a nekumulovali inzulín!
 
 
+(cob-calculation-why-not-detected)=
 ### Prečo algoritmus správne nedetekuje COB?
 
 Môže to byť preto, lebo:
 - Používateľ možno pri zadávaní nadhodnotil množstvo sacharidov.
 - Aktivita/cvičenie po predchádzajúcom jedle.
 - I:C treba upraviť.
-- Hodnota min_5m_carbimpact je nesprávna (odporúčaná hodnota je 8 so SMB a 3 s AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Ručná oprava zadaných sacharidov
