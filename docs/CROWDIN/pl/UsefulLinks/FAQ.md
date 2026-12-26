@@ -46,7 +46,7 @@ Jeśli używasz aplikacji AAPS na zegarku do podawania bolusów lub zmiany ustaw
 
 Jeśli zdejmujesz pompę na czas prysznica, kąpieli, pływania, sportu lub innych aktywności, MUSISZ poinformować AAPS, że insulina nie jest podawana, aby IOB było poprawne.
 
-Pompę możesz odłączyć za pomocą [ikony pętli](#AapsScreens-loop-status) na ekranie głównym AAPS: naciśnij ją i wybierz **Odłącz pompę** na potrzebny czas. Jeśli aktywność trwa dłużej niż planowano, naciśnij ikonę ponownie i wybierz nowy czas: nie musisz najpierw podłączać pompy z powrotem. Jak uniknąć braku insuliny przy dłuższym odłączeniu, przeczytasz w części [Odłączanie pompy na czas prysznica lub aktywności](#pumps-cannulas-disconnecting).
+The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Jak uniknąć braku insuliny przy dłuższym odłączeniu, przeczytasz w części [Odłączanie pompy na czas prysznica lub aktywności](#pumps-cannulas-disconnecting).
 
 #### Zalecenia oparte nie tylko na jednym odczycie z CGM
 
@@ -407,7 +407,7 @@ Czerwony znak ostrzeżenia przy skrócie do źródła BG to funkcja bezpieczeńs
 
 Czerwony znak ostrzeżenia przy skrócie do źródła BG na dolnym pasku nawigacji (czerwony trójkąt w starszych wersjach) oznacza, że masz zdublowane wartości BG i AAPS nie może dokładnie obliczyć zmian (delta). Zamknięta pętla zostaje przełączona w tryb **Zawieszenie przy niskiej glikemii**: nadal zmniejsza lub wstrzymuje bazę, aby chronić Cię przed niskimi wartościami, ale nie podaje insuliny korekcyjnej. Aby usunąć ostrzeżenie, musisz usunąć po jednej wartości BG z każdej zdublowanej pary. Dotknij skrótu, aby otworzyć [ekran źródła BG](#aaps-screens-bg-source): duplikat jest zaznaczony na czerwono. Przytrzymaj jeden wiersz, który chcesz usunąć, zaznacz po jednym wierszu z każdej zdublowanej pary i dotknij ikony kosza. Jeśli jest za dużo zdublowanych BG, może być konieczne wyczyszczenie baz danych AAPS. W takim przypadku stracisz też statystyki, IOB, COB i wybrany profil.
 
-Gdy ostrzeżenie zniknie, AAPS nie wraca sam do trybu **Zamknięta pętla**. Naciśnij ikonę pętli na ekranie głównym i ponownie wybierz **Zamknięta pętla**.
+Gdy ostrzeżenie zniknie, AAPS nie wraca sam do trybu **Zamknięta pętla**. Tap the BG circle on the main screen and select **Closed Loop** again.
 
 Możliwa przyczyna problemu: xDrip i/lub NS uzupełniają brakujące dane BG (backfill).
 
