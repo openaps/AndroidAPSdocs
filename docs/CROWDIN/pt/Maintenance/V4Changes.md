@@ -197,7 +197,7 @@ No **AAPS** v4, a mudança é visível. Um loop fechado muda para o modo **Suspe
 :class: important
 Encontre e remova as leituras duplicadas — consulte [Sinal de aviso da glicose](#aaps-screens-bg-warning-sign).
 
-Depois de removidas, o **AAPS** continua em **Suspensão Glicose Baixa**. Não volta sozinho a **Loop Fechado**: mantenha premido o ícone do loop e selecione novamente **Loop Fechado**.
+Depois de removidas, o **AAPS** continua em **Suspensão Glicose Baixa**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
