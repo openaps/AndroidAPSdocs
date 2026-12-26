@@ -28,7 +28,7 @@
 所需的最低版本见[构建说明](#Building-APK-recommended-specification-of-computer-for-building-apk-file)。如果您的版本较旧，请[先更新 Android Studio](#Building-APK-install-android-studio)！
 
 (Update-to-new-version-update-your-local-copy)=
-### Update your local copy
+### 更新本地副本
 
 * 在 Android Studio 中打开现有的 AAPS 项目。可能需要选择您的项目。（双击）AAPS项目。
 
@@ -64,7 +64,7 @@
 
 ### 检查 JVM 版本
 
-This check is particularly indicated if you have already built a previous version of **AAPS** on the same computer.
+若您曾在同一台电脑上构建过旧版 **AAPS**，此步骤尤为重要。
 
 请在[构建说明](#Building-APK-recommended-specification-of-computer-for-building-apk-file)中查看与您现在要构建的 **AAPS** 版本相符的 JVM 版本要求。然后按照[不兼容的 Gradle JVM](#incompatible-gradle-jvm)中的步骤确保当前使用正确版本。
 
@@ -96,4 +96,4 @@ This check is particularly indicated if you have already built a previous versio
 
 然后查看您的问题是否已在单独的 [Android Studio 故障排除](../GettingHelp/TroubleshootingAndroidStudio.md)页面中有说明。
 
-If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
+如需更多帮助，请通过 [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) 或 [Discord](https://discord.gg/4fQUWHZ4Mw) 联系其他 **AAPS** 用户。
