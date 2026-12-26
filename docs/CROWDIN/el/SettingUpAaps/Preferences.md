@@ -381,9 +381,9 @@
 (Preferences-nsclient-synchronization)=
 ### Συγχρονισμός
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Από το **AAPS** 4.0.2 δεν υπάρχουν ρυθμίσεις συγχρονισμού. Το **AAPS** ανεβάζει όλα τα δεδομένα του στο Nightscout και παίρνει από αυτό μόνο το BG (όταν το Nightscout είναι η πηγή BG σας), τη λίστα τροφίμων και τα δεδομένα ενός **Πλήρους συγχρονισμού**. Δείτε [Τι παίρνει η κύρια συσκευή από το Nightscout](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Ένα websocket κρατά ανοιχτή τη σύνδεση με το Nightscout, ώστε τα δεδομένα και οι εντολές να φτάνουν αμέσως. Το **AAPSClient** χρησιμοποιεί πάντα websocket. Το κύριο τηλέφωνο χρησιμοποιεί websocket μόνο όσο το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ενεργό ή το Nightscout είναι η πηγή BG του· αλλιώς ελέγχει το Nightscout κάθε 5 λεπτά.
 
 ### Επιλογές συναγερμού
 
@@ -392,14 +392,14 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - Οι επιλογές συναγερμού σας επιτρέπουν να επιλέξετε ποιους συναγερμούς του Nightscout θα χρησιμοποιεί η εφαρμογή. Το **AAPS** θα ηχήσει συναγερμό όταν ενεργοποιηθεί ένας συναγερμός του Nightscout.
 - Για να ηχήσουν οι συναγερμοί, πρέπει να ορίσετε τις τιμές συναγερμού Urgent High, High, Low και Urgent Low στις [μεταβλητές του Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Λειτουργούν μόνο όσο έχετε σύνδεση με το Nightscout και προορίζονται για γονείς/φροντιστές.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- Στο κύριο τηλέφωνο λειτουργούν μόνο όσο το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ενεργό ή το Nightscout είναι η πηγή BG, επειδή μόνο τότε το τηλέφωνο κρατά ένα websocket ανοιχτό.
 - Αν η πηγή **CGM** είναι στο τηλέφωνό σας (π.χ. xDrip ή BYODA), τότε χρησιμοποιήστε τους συναγερμούς της αντί για τους συναγερμούς του Nightscout.
 - Οι Ανακοινώσεις NS εμφανίζουν τις [ανακοινώσεις](https://nightscout.github.io/nightscout/discover/#announcement) του Nightscout στις ειδοποιήσεις του **AAPS**.
 - Μπορείτε να αλλάξετε τα όρια των συναγερμών για παλιά δεδομένα και για επείγοντα παλιά δεδομένα, όταν δεν λαμβάνονται δεδομένα από το Nightscout για ορισμένο χρόνο.
 
 ### Απομακρυσμένος έλεγχος
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+Το **Να επιτρέπεται ο έλεγχος από πελάτες** επιτρέπει στα συζευγμένα τηλέφωνα με **AAPSClient** να στέλνουν εντολές σε αυτό το τηλέφωνο. Είναι ανενεργό από προεπιλογή, και στην Απλή λειτουργία. Ο ίδιος διακόπτης βρίσκεται στο επάνω μέρος του **Διαχείριση → Εξουσιοδοτημένοι πελάτες**, όπου γίνεται η διαχείριση των συζευγμένων πελατών. Όσο είναι ενεργό, το τηλέφωνο κρατά ένα websocket ανοιχτό προς το Nightscout, κάτι που καταναλώνει λίγο περισσότερη μπαταρία. Ο διακόπτης δεν εμφανίζεται στο **AAPSClient**. Δείτε την ειδική σελίδα [Έλεγχος πελάτη / κύριας συσκευής](../RemoteFeatures/ClientMasterControl.md).
 
 ### Ρυθμίσεις σύνδεσης
 
