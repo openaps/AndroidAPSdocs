@@ -65,13 +65,14 @@ I skärmbilden ovan beräknades kolhydratupptagningen 66 % av tiden med min_5m_c
 - Var försiktig så att du inte överdoserar eller staplar insulin!
 
 
+(cob-calculation-why-not-detected)=
 ### Varför upptäcker inte algoritmen COB korrekt?
 
 Det kan bero på:
 - Kanske har du överskattat kolhydraterna när du angav dem.
 - Aktivitet / träning efter din förra måltid.
 - KH-kvoten (I:C) behöver justeras.
-- Värdet för min_5m_carbimpact är fel (rekommenderat är 8 med SMB, 3 med AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Manuell korrigering av angivna kolhydrater
