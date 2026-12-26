@@ -272,11 +272,25 @@ aucun
 
 * aucun. Tant que les conditions d'une règle avec cette action sont vraies, **AAPS** ne vérifie pas les règles situées en dessous dans la liste. Dès que ses conditions sont de nouveau fausses, les règles en dessous sont vérifiées comme d'habitude. Ajoutez-la à une règle qui doit être prioritaire sur les règles situées en dessous (voir [l'ordre des Automatisations](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions :** **Exécuter le scénario**, **Activer le scénario**, **Désactiver le scénario** (dans le groupe **Scénarii**)
+**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
 **Options :**
 
-* choisissez le [scénario](Scenes.md) à exécuter, activer ou désactiver.
+* select the [scene](Scenes.md) to run, stop, enable or disable.
+* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+
+(Automations-order-of-actions)=
+### The order of the actions in a rule
+
+The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+
+The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+
+* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
+* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+
+The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
 
 Une fois l'« Action » ajoutée, vous devez remplacer les valeurs par défaut par les valeurs voulues : touchez les valeurs par défaut et ajustez-les.
 
@@ -366,6 +380,8 @@ Captures d'écran qui détaillent les déclencheurs de l'Automatisation :
 
 Remarque : l'exécution de l'export est enregistrée dans le Careportal
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### Exports automatiques : Activation du pod (pompe patch seulement)
 
 Captures d'écran qui détaillent les déclencheurs de l'Automatisation :
@@ -377,6 +393,7 @@ Captures d'écran qui détaillent les déclencheurs de l'Automatisation :
 Remarque : l'exécution de l'export est enregistrée dans le Careportal. Remarque : l'Automatisation ne se déclenche **pas du tout** si vous n'avez jamais fait d'export manuel des paramètres avant. Voir [Paramètres → Maintenance](#preferences-maintenance-settings) pour bien activer l'export automatique des paramètres.
 
 
+(Automations-automation-logs)=
 ## Journal des Automatisations
 
 **AAPS** affiche un journal des derniers événements d'**Automatisation** en bas de l'écran **Automatisation**, sous les règles. Utilisez-le pour vérifier que vos règles se sont déclenchées au moment attendu.
