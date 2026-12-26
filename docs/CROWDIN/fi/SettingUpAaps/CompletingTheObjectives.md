@@ -53,7 +53,7 @@ Huomaa: *Sinun on ehkä odotettava seuraavaa sensorin glukoosilukemaa, ennen kui
   - _Vihje_: Napauta päänäkymässä profiilisi nimeä, niin **Profiili**-näkymä avautuu. Käytä sitten **Aktivoi** (▶) -painiketta ja aseta prosenttiosuus ja kesto. Lisätietoja sivulla [Profiilin vaihto ja profiilin prosenttiosuus](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Huomaa_: **AAPS** ei hyväksy alle 0,05 U/h:n basaalitasoja. Jos **profiilissasi** on enintään 0,05 U/h:n basaalitasoja, sinun on luotava tilapäinen **profiili**, jossa basaalitasot ovat suuremmat, ennen kuin suoritat tämän tehtävän. Vaihda takaisin tavalliseen **profiiliisi**, kun olet suorittanut tämän tehtävän.
 - Simuloi ”suihkussa käyntiä” [irrottamalla pumppusi](#AapsScreens-loop-status) **AAPS**:ssä 1 tunnin ajaksi.
-  - _Vihje_: paina päänäkymän loop-kuvaketta, niin Loop-valintaikkuna avautuu, ja valitse sitten kesto kohdasta **Irrota pumppu**.
+  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
 - Lopeta ”suihkussa käynti” yhdistämällä pumppusi uudelleen.
   - _Vihje_: paina ”disconnected”-kuvaketta, niin loop-ikkuna avautuu uudelleen, ja valitse **Yhdistä pumppu uudelleen**.
 - Aseta mukautettu [**tilapäinen tavoite**](../DailyLifeWithAaps/TempTargets.md) 10 minuutin ajaksi.
@@ -89,7 +89,7 @@ Kuhunkin kysymykseen voi olla useampi kuin yksi oikea vastaus! Jos valitset vä�
 
 Tämän tehtävän suorittamisen vähimmäisaika: **7 päivää**. Tämä on pakollinen odotusaika. Seuraavaan **tehtävään** ei voi siirtyä, vaikka kaikki basaalimuutokset olisi jo tehty.
 
-- Valitse Open Loop painamalla päänäkymän [Loop-kuvaketta](#AapsScreens-loop-status) ja valitsemalla käyttötilaksi **Open Loop**.
+- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
 - Tee käsin vähintään 20 tilapäisen basaalin ehdotusta 7 päivän aikana: syötä ne (fyysiseen) pumppuusi ja vahvista AAPS:ssä, että olet hyväksynyt ne. Varmista, että nämä basaalimuutokset näkyvät **AAPS**:ssä ja **Nightscoutissa**.
 - Käytä [**tilapäisiä tavoitteita**](../DailyLifeWithAaps/TempTargets.md) tarvittaessa. Kun olet hoitanut hypoglykemian, käytä ennalta määritettyä hypon tilapäistä tavoitetta, jotta järjestelmä ei ylikorjaa, kun verensokeri nousee takaisin.
 - Jos käytät tässä vaiheessa yhä [yksinkertaista tilaa](#preferences-simple-mode), nyt on luultavasti hyvä hetki poistaa se käytöstä.
@@ -154,7 +154,7 @@ Tämä tarkoittaa, että kun olet **tehtävässä 6** ja sensorin glukoosiarvot 
 ![Esimerkki negatiivisesta IOB:stä](../images/objectives/Objective6_negIOB.png)
 
 - Aseta tavoitealueesi hieman tavallista korkeammaksi varmuuden vuoksi ja turvamarginaaliksi.
-- Ota käyttöön ”Low Glucose Suspend” -tila painamalla päänäkymän Loop-kuvaketta ja valitsemalla käyttötilaksi **Low Glucose Suspend**.
+- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
 - Seuraa aktiivisia tilapäisiä basaaleja yleisnäkymän turkoosista basaalitekstistä tai yleisnäkymän kuvaajan turkoosista basaalikäyrästä.
 - Hoidettujen hypoglykemioiden jälkeen verensokerisi voi tilapäisesti nousta jyrkästi, koska basaalia ei voi nostaa verensokerin noustessa takaisin.
 
@@ -165,7 +165,7 @@ Tämä tarkoittaa, että kun olet **tehtävässä 6** ja sensorin glukoosiarvot 
 
 Tämän tehtävän suorittamisen vähimmäisaika: **1 päivä**. Tämä on pakollinen odotusaika. Seuraavaan **tehtävään** ei voi siirtyä ennen kuin tämä aika on kulunut.
 
-- Valitse **Closed Loop** painamalla päänäkymän [Loop-kuvaketta](#AapsScreens-loop-status) ja valitsemalla käyttötilaksi **Closed Loop**. Pysy **Closed Loop** -tilassa 1 päivän ajan.
+- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Pysy **Closed Loop** -tilassa 1 päivän ajan.
 
 - Nosta ”Max IOB SMB:lle” -arvoa (OpenAPS:ssä nimeltään ”max-iob”) vähitellen yli 0:n, kunnes löydät sinulle parhaiten sopivat asetukset.
 
