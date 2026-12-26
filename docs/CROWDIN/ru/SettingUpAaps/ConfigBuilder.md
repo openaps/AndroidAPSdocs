@@ -14,12 +14,12 @@
 
 ![Меню слева вверху с пунктом «Конфигурация»](../images/v4/Configuration/configuration_menu.png)
 
-Модули разделены на **категории** — например, _Сглаживание_, _Калибровка_, _Модули чувствительности_, _APS_, _Связь_ и _Общее_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Модули разделены на **категории** — например, _Сглаживание_, _Калибровка_, _Модули чувствительности_, _APS_, _Связь_ и _Общее_. Каждая строка показывает название категории и под ним **включенные** модули в виде маленьких чипов (например, _APS → OpenAPS SMB_). Когда включено больше трех модулей, чип **+N** показывает, сколько их еще.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Нажмите **чип модуля**, чтобы сразу открыть этот модуль: его собственный экран или его настройки, если экрана у него нет.
+- Нажмите **остальную часть строки**, чтобы открыть категорию, где модули включаются и выключаются.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Экран **Конфигурация** открывается без пароля настроек. Если ваши настройки [защищены](#Preferences-settings-protection), пароль запрашивается при открытии категории, потому что именно там переключаются модули.
 
 ![Экран «Конфигурация» со списком категорий модулей](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![Настройки модуля — значок телефона отмечает синхронизируемые настройки](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Пункты **без** значка настраиваются **на каждом устройстве отдельно**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Пункты **без** значка настраиваются **на каждом устройстве отдельно**. Самый важный пример — само соединение **NSClientV3 (Связь)**: **URL-адрес Nightscout** и **токен доступа** задаются на каждом телефоне отдельно, поэтому значок телефона у них **не** показывается.
 
 ---
 
@@ -50,7 +50,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 Экран каждого модуля открывается одним из этих способов (вкладок и флажка с глазом из **AAPS** v3 больше нет, см. [Что изменилось в AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Конфигурация** → нажмите чип модуля под его категорией или откройте категорию и нажмите **Открыть модуль**,
 - панель **Управление** в нижней навигации, для экранов, которые вы используете чаще всего (Профиль, Настройки инсулина, Помпа, Автоматизация, Еда...),
 - кнопка [Быстрый запуск](../DailyLifeWithAaps/QuickLaunch.md), которую вы добавляете сами,
 - **строка поиска** на главном экране.
@@ -287,7 +287,7 @@ AAPS описывает ход действия инсулина математ�
 ![Конфигурация > Калибровка](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
-## Pump
+## Помпа
 Select the pump you are using. Больше информации о настройке см. на странице [Совместимые помпы](../Getting-Started/CompatiblePumps.md).
 
 ![Конфигурация > Помпа](../images/v4/Configuration/configuration_pump_list_1.png)
@@ -428,7 +428,7 @@ Select the desired APS algorithm for therapy adjustments. Подробности
 ## Терапия
 Откройте **меню** (☰) и выберите [История терапии](#aaps-screens-treatments), чтобы увидеть записанную терапию. Если вы хотите изменить или удалить запись (например, вы съели меньше углеводов, чем ожидали), выберите «Удалить» и введите новое значение (при необходимости измените время) через **Терапия → Углеводы** в нижней навигации (см. [Углеводы](#screens-bolus-carbs)).
 
-## General
+## Общие замечания
 
 В **AAPS** 4 в категории **Общее** в **Конфигурации** есть только **Autotune**. Остальные функции, описанные ниже, доступны всегда, и их больше не нужно включать здесь; в каждом абзаце сказано, где их найти.
 
