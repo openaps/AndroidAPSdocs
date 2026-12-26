@@ -115,7 +115,7 @@ O ecrã principal do cliente reflete o loop seguido:
 ![Ecrã principal do AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **A glicose, os gráficos, a IA/HCA e o perfil** vêm do Nightscout, tal como o telefone principal os enviou.
-- O **estado do loop** mostrado é o **do telefone principal** (um cliente não tem loop próprio). Até o cliente receber do Nightscout o modo de funcionamento do telefone principal, o botão do modo de funcionamento mostra um **ponto de interrogação** (desconhecido).
+- O **estado do loop** mostrado é o **do telefone principal** (um cliente não tem loop próprio). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - O **cartão de estado** mostra o reservatório e a bateria da **bomba seguida** e a bateria do telefone que envia os dados, retirados do estado do dispositivo no Nightscout — um cliente não tem bomba, por isso não há estado local da bomba nem gestão da bomba em parte nenhuma da aplicação.
 - A barra inferior oferece **Tratamentos**, **Cenas** e **Gerir** depois de o cliente estar emparelhado (antes do emparelhamento, só **Gerir**) — não há separadores de bomba nem de objetivos.
 
