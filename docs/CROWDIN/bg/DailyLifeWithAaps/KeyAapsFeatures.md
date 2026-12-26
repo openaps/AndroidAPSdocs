@@ -180,7 +180,7 @@ Autosens следи отклоненията на кръвната захар (�
 
 ### Използвай SMB
 
-Включете тази опция, за да използвате функцията SMB. Ако е изключена, няма да се подават **SMB**.
+Включете тази опция, за да използвате функцията SMB. Ако е изключена, няма да се подават **SMB**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Когато е включена, стават достъпни нови настройки.
 
