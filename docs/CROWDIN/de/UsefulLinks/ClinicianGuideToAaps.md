@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Für medizinisches Fachpersonal: eine Einführung und ein Leitfaden zu AAPS
 
 ```{note}
 Diese Seite ist eine sehr grobe Einführung für medizinisches Fachpersonal. Sie wurde zuletzt im Juni 2026 überprüft. AAPS wird ständig weiterentwickelt. Die genauesten und aktuellsten Informationen finden Sie daher immer in der [AAPS-Hauptdokumentation](../index.md).
@@ -22,7 +22,7 @@ Um mit AAPS zu beginnen, sollten folgende Schritte unternommen werden:
 
 Ohne ein Closed Loop System sammelt der Patient mit Diabetes Daten von seiner Pumpe und seinem CGM, entscheidet, was zu tun ist, und ergreift entsprechende Maßnahmen.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+Bei der automatisierten Insulinabgabe macht das System dasselbe: Es sammelt Daten von der Pumpe, vom CGM und aus den Eingaben des Nutzers, berechnet mit diesen Informationen, wie viel mehr oder weniger Insulin benötigt wird (über oder unter der zugrunde liegenden Basalrate), und nimmt mit temporären Basalraten die nötigen Anpassungen vor, um den BZ im Zielbereich zu halten oder ihn schließlich dorthin zu bringen.
 
 Fällt das Gerät mit AAPS aus oder ist es außer Reichweite der Pumpe, wird die Pumpe nach dem Ende der letzten temporären Basalrate wieder zu einer normalen Pumpe, die die vorprogrammierten Basalraten abgibt.
 
@@ -37,7 +37,7 @@ Das Android-Gerät muss:
 
 Sobald das Gerät die Daten gesammelt hat, analysiert der Algorithmus sie und führt die Entscheidungsfindung auf Basis der Einstellungen (Korrektur- und BE-Faktoren, DIA, Zielwert/-bereich, etc.) durch. Bei Bedarf gibt es dann Kommadnos an die Pumpe, um die Insulinabgabe zu verändern.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+Es sammelt außerdem alle Informationen zu Boli, Kohlenhydrataufnahme und Anpassungen des temporären Ziels von der Pumpe und aus den Eingaben des Nutzers (in AAPS oder auf einem gekoppelten Follower-Smartphone), um sie für die Berechnung der Insulinabgaberaten zu verwenden.
 
 ## Woher weiß es, was es zu tun hat?
 
