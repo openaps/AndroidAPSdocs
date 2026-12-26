@@ -46,6 +46,6 @@
 
 휴대폰을 **AAPS**로 더 꾸미고 싶다면 [여기](../images/bg_phone.jpg)에서 배경 이미지를 내려받을 수 있습니다!
 
-![phone background](../images/bg_phone_thump.jpg)
+![휴대폰 배경화면](../images/bg_phone_thump.jpg)
 
 디자인: Thiago :)
