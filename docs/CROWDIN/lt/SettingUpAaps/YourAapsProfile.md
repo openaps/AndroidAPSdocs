@@ -36,7 +36,7 @@ Paskutinius keturis parametrus (gliukozės tikslus, valandinę bazę, jautrumo i
 (profile-glucose-targets)=
 ## Gliukozės tikslai
 
-### Description
+### Aprašymas
 
 Jūsų **KG tikslas** yra pagrindinė reikšmė, ir visi **AAPS** skaičiavimai remiasi ja. Jis skiriasi nuo tikslinio intervalo, kuriame paprastai stengiatės išlaikyti gliukozės reikšmes. Tikslas naudojamas **AAPS** skaičiavimuose: jei **AAPS** prognozuoja, kad jūsų **KG** bus už tikslinio intervalo ribų, ji imsis veiksmų, kad grąžintų jus į šį intervalą.
 
@@ -47,7 +47,7 @@ Tikslus galima nustatyti šiose ribose:
 | Mažiausia reikšmė  | 4,4 mmol/l arba 80 mg/dL | 5 mmol/l arba 90 mg/dL     |
 | Didžiausia reikšmė | 10 mmol/l arba 180 mg/dL | 11,1 mmol/l arba 200 mg/dL |
 
-### Impact
+### Įtaka
 
 Jei tikslas jūsų **profilyje** labai platus (pvz., 3 mmol/l ar daugiau [50 mg/dL ar daugiau]), **AAPS** dažnai mažai ką darys. Taip yra todėl, kad prognozuojama **KG** dažnai būna kažkur šiame plačiame intervale, todėl **AAPS** retai nustato laikiną valandinę bazę.
 
@@ -55,7 +55,7 @@ Jei tikslas jūsų **profilyje** labai platus (pvz., 3 mmol/l ar daugiau [50 mg/
 
 **Žemiau esančiame paveiksle** parodyta, kaip galima nustatyti tikslą **AAPS** profilyje.
 
-![Target](../images/v4/Profiles/Profile_Target.png)
+![Tikslas](../images/v4/Profiles/Profile_Target.png)
 
 **KG** tikslai nustatomi pagal jūsų asmeninius pageidavimus ir poreikius. Pavyzdžiui, jei nerimaujate dėl hipoglikemijos naktį, nuo 21:00 iki 7:00 tikslą galite nustatyti šiek tiek aukštesnį – 117 mg/dL (6,5 mmol/l). Jei norite, kad prieš pusryčių bolusą ryte turėtumėte pakankamai aktyvaus insulino organizme (AIO), nuo 7:00 iki 8:00 galite nustatyti žemesnį tikslą – 81 mg/dL (4,5 mmol/l).
 
@@ -65,7 +65,7 @@ Naudojant [Atvirą ciklą](#KeyAapsFeatures-OpenLoop), ypač atliekant [pirmuosi
 
 ## Valandinė bazė
 
-### Description
+### Aprašymas
 
 Jūsų bazinio insulino valandinė bazė (vienetai per valandą) suteikia foninį insuliną, kuris palaiko stabilią gliukozę, kai nevalgote ir nesportuojate.
 
@@ -73,7 +73,7 @@ Insulino pompa kas kelias minutes suleidžia nedidelius greito veikimo insulino 
 
 Dauguma 1 tipo diabeto mokytojų (ir žmonių, sergančių 1 tipo diabetu!) sutinka, kad pirmiausia reikia teisingai nustatyti valandinę bazę, o tik tada optimizuoti JIF ir IA.
 
-### Impact
+### Įtaka
 
 Tiksli valandinė bazė leidžia pabusti su gliukoze intervale ir praleisti valgį arba valgyti anksčiau ar vėliau, gliukozei nepakylant per aukštai ir nenukrentant per žemai.
 
@@ -123,7 +123,7 @@ Profilio redaktoriuje valandinę bazę galima pradėti tik nuo pilnos valandos. 
 
 ## Jautrumo insulinui faktorius (JIF)
 
-### Description
+### Aprašymas
 
 Jautrumo insulinui faktorius (kartais vadinamas korekcijos faktoriumi) parodo, kiek 1 insulino vienetas sumažins jūsų gliukozės kiekį kraujyje.
 
@@ -133,7 +133,7 @@ Jautrumo insulinui faktorius (kartais vadinamas korekcijos faktoriumi) parodo, k
 
 Iš šių pavyzdžių matyti, kad kuo _mažesnė_ **JIF** reikšmė, tuo mažiau esate jautrūs insulinui. Taigi, jei sumažinate JIF nuo 40 iki 35 (mg/dL) arba nuo 1,5 iki 1,3 (mmol/l), tai dažnai vadinama **JIF** stiprinimu. Ir atvirkščiai: padidinus **JIF** reikšmę nuo 40 iki 45 (mg/dL) arba nuo 1,5 iki 1,8 (mmol/l), **JIF** susilpninamas.
 
-### Impact
+### Įtaka
 
 **Mažesnis / stipresnis JIF** (pvz., 40 vietoj 50) reiškia, kad vienas insulino vienetas sumažina jūsų **KG** mažiau. Dėl to ciklas koreguoja agresyviau / stipriau, suleisdamas **daugiau insulino**. Jei jūsų **JIF** per stiprus (maža reikšmė), gali būti žema **KG**.
 
@@ -147,7 +147,7 @@ Iš šių pavyzdžių matyti, kad kuo _mažesnė_ **JIF** reikšmė, tuo mažiau
 
 Per mažas **JIF** (taigi agresyvesnis, tai nėra retas atvejis) gali sukelti „perkorekcijas“, nes **AAPS** apskaičiuoja, kad aukštai **KG** koreguoti reikia daugiau insulino, nei iš tikrųjų reikia. Dėl to KG gali svyruoti kaip „kalneliai“ (ypač badaujant), kaip parodyta paveiksle žemiau. Tokiu atveju **JIF** reikšmę reikia padidinti, kad **AAPS** būtų mažiau agresyvi. Tada **AAPS** leis mažesnes korekcines dozes ir nepersistengs koreguodama aukštą **KG**, dėl ko **KG** nukristų per žemai.
 
-![ISF too low](../images/v4/Profiles/isf.jpg)
+![JIF per mažas](../images/v4/Profiles/isf.jpg)
 
 Ir atvirkščiai: per didelis **JIF** gali lemti per mažas korekcijas, t. y. jūsų **KG** lieka virš tikslo – tai ypač pastebima naktį.
 
@@ -167,13 +167,13 @@ Jei jūsų valandinė bazė teisinga, tai galite patikrinti taip: sustabdykite c
 
 Tada susileiskite apskaičiuotą insulino kiekį (pagal dabartinį 1/JIF), kad pasiektumėte tikslinę KG.
 
-Be careful as this is quite often set too low. Per maža reiškia, kad 1 V sumažins KG greičiau, nei tikėtasi.
+Būkite atsargūs, nes gana dažnai reikšmė yra per žema. Per maža reiškia, kad 1 V sumažins KG greičiau, nei tikėtasi.
 
 (your-aaps-profile-insulin-to-carbs-ratio)=
 
 ## Insulino ir angliavandenių santykis (IA)
 
-### Description
+### Aprašymas
 
 **IA** parodo, kiek gramų angliavandenių padengia vienas insulino vienetas.
 
@@ -203,7 +203,7 @@ Dažnai skirtingu paros metu **IA** būna skirtingas dėl hormonų lygio ir fizi
 > 
 > Perskaičiavimo lentelės yra prieinamos internete, pvz., [čia](https://www.mylife-diabetescare.com/files/media/03_Documents/11_Software/FAS/SOF_FAS_App_KI-Verha%CC%88ltnis_MSTR-DE-AT-CH.pdf).
 
-### Impact
+### Įtaka
 
 **Mažesnis / stipresnis IA** reiškia mažiau maisto vienam vienetui, t. y. tam pačiam angliavandenių kiekiui gaunate daugiau insulino. Dar vadinamas „agresyvesniu“. Jei jūsų IA per stiprus, gaunate per daug insulino, ir tai gali sukelti žemą **KG**.
 
@@ -236,7 +236,7 @@ Jei pradedate naudoti **AAPS** po kitos atviro ar uždaro ciklo pompos sistemos,
 
 Jei pereinate nuo injekcijų (MDI) prie **AAPS**, pirmiausia verta perskaityti, kaip pereiti nuo MDI prie pompos, ir šį perėjimą atsargiai suplanuoti bei atlikti pasitarus su savo gydymo komanda. Labai naudingos knygos: John Walsh ir Ruth Roberts [„Pumping insulin“](https://amzn.eu/d/iaCsFa2) bei Gary Scheiner [„Think like a Pancreas“](https://amzn.eu/d/iVU0RGe).
 
-### What causes high postprandial peaks in closed loop?
+### Kas lemia aukštą glikemiją po valgio naudojant uždarą ciklą?
 Pirmiausia patikrinkite savo valandinę bazę ir atlikite valandinės bazės testą be angliavandenių. Jei jis teisingas, o jūsų **KG** krenta iki tikslo tik visiškai pasisavinus angliavandenius, pabandykite **AAPS** kurį laiką prieš valgį nustatyti laikiną tikslą „Netrukus valgysiu“ arba su savo endokrinologu aptarkite tinkamą išankstinio boluso laiką. <br/> Jei jūsų **KG** po valgio per aukšta ir vis dar per aukšta visiškai pasisavinus angliavandenius, su savo endokrinologu apsvarstykite **IA** sumažinimą. Jei jūsų **KG** per aukšta, kol yra **AAO**, ir per žema visiškai pasisavinus angliavandenius, su savo endokrinologu apsvarstykite **IA** padidinimą ir tinkamą išankstinio boluso laiką.
 
 ### Mano KG užstrigo aukštai, ir ciklas jos nesumažina
@@ -286,7 +286,7 @@ Jei keičiate savo **profilį**, įsitikinkite, kad redaguojate tinkamą **profi
 
 [Profilio pagalbininkas](#aaps-screens-profile-helper) (meniu ☰ → **Profilio pagalbininkas**) gali padėti sukurti profilį vaikui (iki 18 metų).
 
-**Important note:**
+**Svarbi pastaba:**
 
 **Profilio pagalbininkas skirtas padėti jums rasti pradinį profilį vaikui. Nors jis pagrįstas dviejų skirtingų ligoninių duomenų rinkiniais, prieš naudodami naują profilį visada pasitarkite su savo gydymo komanda!**
 
@@ -312,7 +312,7 @@ Profilio pagalbininkas siūlo dviejų skirtingų vaikų ligoninių duomenų rink
 (your-aaps-profile-clone-profile-switch)=
 ### Profilio keitimo klonavimas į naują profilį
 
-![Profile Switch](../images/Maintenance/TreatmentsView4.png)
+![Profilio keitimas](../images/Maintenance/TreatmentsView4.png)
 
 [Terapijos istorijoje](#aaps-screens-treatments) rodomi visi ankstesni **profilio keitimai**. Skirtuke **Profilio keitimas** galite naudoti ankstesnį **profilio keitimą** kaip pagrindą naujam **profiliui** sukurti. Tokiu atveju laiko perstūmimas ir procentas bus pritaikyti naujam vietiniam profiliui. Paspauskite mygtuką **Klonuoti**, rodomą **2** eilutėje.
 
@@ -325,11 +325,11 @@ Kadangi **profiliai** yra pagrindinis jūsų ciklo sistemos nustatymas, jie laba
 
 * Jūsų **profiliai** saugomi **AAPS** duomenų bazėje.
 * Kai nustatytas **NSClientV3** (žr. [Sinchronizacija](#SetupWizard-synchronization-with-the-reporting-server-and-more)), jūsų **profiliai** taip pat automatiškai įkeliami į Nightscout.
-* Jie taip pat įtraukiami į [eksportuotus nustatymus](../Maintenance/ExportImportSettings.md). So make sure to have a backup in a safe place.
+* Jie taip pat įtraukiami į [eksportuotus nustatymus](../Maintenance/ExportImportSettings.md). Todėl įsitikinkite, kad turite atsarginę kopiją saugioje vietoje.
 
 ### Profilių redagavimas Nightscout
 
-From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
+Nuo **AAPS** 4.0.2 **AAPS** nepriima **profilio** pakeitimų, atliktų Nightscout profilio redaktoriuje (žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode)). **Profilį** redaguokite **AAPS** arba susietame **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Dviejų profilių palyginimas
