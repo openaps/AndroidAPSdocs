@@ -71,6 +71,13 @@ UpdateAaps3204.md
 הטלפון הראשי כבר לא מקבל טיפולים, יעדים זמניים, שינויי פרופיל או שינויים במצב ההפעלה שהוזנו באתר Nightscout או באפליקציות אחרות. כדי לבצע שינויים מטלפון אחר, יש להשתמש ב-[AAPSClient](../RemoteFeatures/ClientMasterControl.md) מצומד ולהפעיל את **מתן אפשרות לשליטה ממכשיר לקוח** בטלפון הראשי.
 ```
 
+**חדש**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **שינויים**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ UpdateAaps3204.md
 
 **תורמים**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 רשימת השינויים המלאה: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
