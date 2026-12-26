@@ -397,7 +397,7 @@ Probeer eerst de knop **Reset RileyLink** op het pompscherm (zie de pagina van j
 
 #### Behandelingen die ik op de Nightscout-website invoer, worden niet uitgevoerd
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Voer ze in plaats daarvan in op een gekoppelde **AAPSClient**.
+**AAPS** neemt alleen wijzigingen over van gekoppelde clients, niet van de Nightscout-website of andere apps (zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode)). Voer ze in plaats daarvan in op een gekoppelde **AAPSClient**.
 
 ### Alarmen en waarschuwingen
 
