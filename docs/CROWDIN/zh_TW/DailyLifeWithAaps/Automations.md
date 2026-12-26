@@ -274,11 +274,25 @@
 
 * 無平滑處理. 使用此操作的規則條件成立時，**AAPS** 不會檢查清單中位於該規則下方的規則。條件一旦再次不成立，就會照常檢查下方的規則。將此動作加入必須優先於後續規則執行的規則中（請參閱[自動化規則的順序](#Automations-the-order-of-the-automations-in-the-list-matters)）。
 
-**動作：****執行場景**、**啟用場景**、**停用場景**（位於**場景**群組）
+**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
 **選項：**
 
-* 選取要執行、啟用或停用的[場景](Scenes.md)。
+* select the [scene](Scenes.md) to run, stop, enable or disable.
+* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+
+(Automations-order-of-actions)=
+### The order of the actions in a rule
+
+The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+
+The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+
+* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
+* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+
+The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
 
 添加了「動作」後，應透過點擊並調整預設值，將預設數值更改為所需的數字。
 
@@ -368,6 +382,8 @@
 
 注意：匯出執行將記錄在照護入口上
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### 不需人員監控的匯出：Pod 註冊（僅限修補版幫浦）
 
 顯示自動化觸發條件的截圖：
@@ -379,6 +395,7 @@
 注意：匯出執行將記錄在照護入口上. 注意：如果你在此之前未執行手動設定匯出，自動化將**完全不會**觸發。如需正確啟用無人值守的設定匯出功能，請參閱[設定 → 維護](#preferences-maintenance-settings)。
 
 
+(Automations-automation-logs)=
 ## 自動化日誌
 
 **AAPS** 會在**自動化**畫面底部的規則下方，顯示最近的**自動化**事件記錄。您可以利用這些記錄，確認規則是否如預期觸發。
