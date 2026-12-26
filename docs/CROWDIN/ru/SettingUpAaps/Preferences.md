@@ -18,7 +18,7 @@
 ```
 
 (Preferences-general)=
-## General
+## Общие замечания
 
 ![Настройки > Общее](../images/preferences/settings_general.png)
 
@@ -26,7 +26,7 @@
 
 - Выберите единицы ммоль/л или мг/дл, как вам удобно.
 
-**Language**
+**Язык**
 
 - По умолчанию **AAPS** использует язык телефона (рекомендуется).
 
@@ -46,9 +46,9 @@
 - Включает поддержку разных концентраций инсулина (U50, U200, ...). Включайте это, только если вы действительно используете концентрацию, отличную от U100, и внимательно прочитайте предупреждения.
 - Настройка скрыта в [простом режиме](#preferences-simple-mode).
 
-**Keep screen on**
+**Не отключать экран**
 
-- Заставляет Android постоянно держать экран включенным. This is useful for presentations etc. But it consumes a lot of battery power. Therefore, it is recommended to connect the smartphone to a charger cable.
+- Заставляет Android постоянно держать экран включенным. Это полезно для презентаций и т. д. Но при этом расходуется много энергии аккумулятора. Поэтому рекомендуется подключить смартфон к кабелю зарядного устройства.
 
 **Имя экземпляра**
 
@@ -57,7 +57,7 @@
 - Показывается на [циферблате Dual](../WearOS/WearOsSmartwatch.md).
 
 (Preferences-skin)=
-### Skin
+### Тема оформления
 
 Выбора темы оформления из **AAPS** 3.x (Original, Low resolution, Large display...) в **AAPS** 4 больше нет. Новый интерфейс сам подстраивается под ваш экран, а цветовую схему можно изменить в разделе [Оформление](#preferences-appearance).
 
@@ -67,7 +67,7 @@
 ![Настройки > Оформление](../images/preferences/settings_appearance.png)
 
 (Preferences-range-for-visualization)=
-### Range for visualization
+### Диапазон для визуализации
 
 Задайте верхнюю и нижнюю границы для графика ГК на главном экране **AAPS** и на смарт-часах. Эти значения используются только для отображения на графике, это не целевой диапазон ГК. Пример: 70 - 180 мг/дл или 3,9 - 10 ммоль/л
 
@@ -92,18 +92,18 @@
 Настраиваемый пароль или PIN-код, который вы так и не ввели, считается отсутствием защиты: **AAPS** его не запрашивает.
 
 (Preferences-master-password)=
-### Master password
+### Главный пароль
 
 Обязательно, чтобы можно было выполнить [экспорт настроек](../Maintenance/ExportImportSettings.md), так как начиная с версии 2.7 они шифруются.
 
 Если вы забыли главный пароль, см. [Как сбросить главный пароль?](#FAQ-reset-master-password)
 
-**Biometric protection may not work on OnePlus phones. This is a known issue of OnePlus on some phones.**
+**Биометрическая защита может не работать на телефонах OnePlus. Это известная проблема некоторых телефонов OnePlus.**
 
 ![Установите главный пароль](../images/preferences/master_password_dialog.png)
 
 (Preferences-settings-protection)=
-### Settings protection
+### Защита настроек
 
 - Защитите настройки паролем или биометрической аутентификацией телефона (например, если [**AAPS** пользуется ребенок](../RemoteFeatures/RemoteMonitoring.md)). Если включить эту функцию, при каждом открытии любого экрана, связанного с настройками, будет запрашиваться аутентификация.
 
@@ -113,13 +113,13 @@
 
 - Если вы используете настраиваемый пароль, нажмите на строку «Пароль настроек», чтобы задать пароль, как описано [выше](#Preferences-master-password).
 
-### Application protection
+### Защита приложения
 
 Если приложение защищено, для открытия **AAPS** нужно ввести пароль или использовать биометрическую аутентификацию телефона, а также снова, когда вы возвращаетесь в приложение после окончания [тайм-аута защиты](#Preferences-password-and-pin-retention). Пока вы этого не сделаете, экран остается закрытым: ваши ГК, IOB и графики за окном запроса прочитать нельзя.
 
 Если вы отмените запрос или проверка не пройдет, **AAPS** покажет *Ошибка авторизации* и закроет свой экран. В фоновом режиме он продолжает работать, если до этого был успешно открыт.
 
-### Bolus protection
+### Защита болюсов
 
 - Защита болюса может быть полезна, если **AAPS** пользуется маленький ребенок, а вы подаете [болюс через SMS](../RemoteFeatures/SMSCommands.md).
 
@@ -193,11 +193,11 @@
 Это предложение должно быть подтверждено перед подачей инсулина.
 
 (Preferences-default-temp-targets)=
-### Default temp targets
+### Временные цели по умолчанию
 
 [Временные цели (ВЦ)](../DailyLifeWithAaps/TempTargets.md) позволяют изменить целевое значение ГК на определенное время. Если задать ВЦ по умолчанию, вы сможете легко изменить цель для нагрузки, перед едой и т. д.
 
-Нажмите на **целевой диапазон** на главном экране, чтобы открыть экран **Временная цель**. Пролистайте карточки предустановок (Ожидаемый прием пищи, Нагрузка, Гипо) и измените цель и длительность каждой предустановки в разделе **Настройки предустановки**. Preset values are:
+Нажмите на **целевой диапазон** на главном экране, чтобы открыть экран **Временная цель**. Пролистайте карточки предустановок (Ожидаемый прием пищи, Нагрузка, Гипо) и измените цель и длительность каждой предустановки в разделе **Настройки предустановки**. По умолчанию установлены следующие значения:
 
 * Ожидаемый прием пищи: цель 90 мг/дл / 5,0 ммоль/л, длительность 45 мин
 * Нагрузка: цель 140 мг/дл / 7,8 ммоль/л, длительность 90 мин
@@ -218,7 +218,7 @@
 (Preferences-status-lights)=
 ### Индикаторы состояния
 
-Status lights give a visual warning for:
+Индикаторы состояния сообщают о:
 
 - сколько времени отработал сенсор
 - сколько времени прошло с момента установки резервуара
@@ -259,7 +259,7 @@ Status lights give a visual warning for:
 Если параметр включен и вы используете мастер болюса при гипергликемии, вы получите предупреждение с предложением сделать предварительный болюс и поесть позже, когда **ГК** вернется в целевой диапазон.
 
 (Preferences-advanced-settings-overview)=
-### Superbolus
+### Суперболюс
 
 Параметра «Суперболюс» из **AAPS** 3.x в **AAPS** 4 больше нет в настройках.
 
@@ -333,14 +333,14 @@ Status lights give a visual warning for:
 
 Время, после которого любой прием пищи считается усвоенным; оставшиеся углеводы будут отброшены. Если вы часто едите блюда с высоким содержанием жиров или белка, вам следует увеличить время усвоения пищи.
 
-### Advanced settings - autosens ratio
+### Дополнительные настройки - коэффициент autosens
 
 ![Дополнительные настройки усваиваемости](../images/preferences/settings_absorption_advanced.png)
 
 - Задайте мин. и макс. коэффициент [autosens](#Open-APS-features-autosens).
 - Обычно стандартные значения (макс. 1.2 и мин. 0.7) не должны меняться.
 
-## Pump
+## Помпа
 
 ![Настройки > Помпа](../images/preferences/settings_pump.png)
 
@@ -379,29 +379,29 @@ Status lights give a visual warning for:
 - Если вы застряли на Цели 1, еще раз проверьте поля с адресом и паролем на наличие опечаток.
 
 (Preferences-nsclient-synchronization)=
-### Synchronization
+### Синхронизация
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Начиная с **AAPS** 4.0.2 настроек синхронизации нет. **AAPS** загружает все свои данные в Nightscout и берет из него только ГК (когда Nightscout — ваш источник ГК), список еды и данные **Полной синхронизации**. См. [Что основной телефон берет из Nightscout](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Websocket держит соединение с Nightscout открытым, поэтому данные и команды приходят сразу. **AAPSClient** всегда использует websocket. Основной телефон использует websocket, только пока включено **Разрешить управление с клиента** или его источником ГК является Nightscout; в остальных случаях он проверяет Nightscout каждые 5 минут.
 
-### Alarm options
+### опции оповещения
 
-![Alarm options](../images/preferences/settings_nsclient_alarms.png)
+![опции оповещения](../images/preferences/settings_nsclient_alarms.png)
 
 - Опции звуковых оповещений позволяют выбрать оповещения Nightscout по умолчанию для использования через приложение. **AAPS** подаст сигнал тревоги, когда срабатывает сигнал тревоги Nightscout.
 - Для того, чтобы работали оповещения, следует настроить значения переменных для Чрезвычайно Высокой, Высокой, Низкой и Чрезвычайно Низкой ГК в переменных [Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Они работают, только пока есть связь с Nightscout, и предназначены для родителей и опекунов.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- На основном телефоне они работают, только пока включено **Разрешить управление с клиента** или источником ГК является Nightscout, потому что только тогда телефон держит websocket открытым.
 - Если источник **CGM** находится у вас на телефоне (например, xDrip или BYODA), используйте его сигналы тревоги вместо сигналов Nightscout.
 - Оповещения NS будут повторять [оповещения](https://nightscout.github.io/nightscout/discover/#announcement) Nightscout в уведомлениях **AAPS**.
 - Вы можете изменять порог срабатывания оповещений при отсутствии данных от Nightscout в течение определенного времени.
 
 ### Удаленное управление
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+**Разрешить управление с клиента** позволяет сопряженным телефонам с **AAPSClient** отправлять команды на этот телефон. По умолчанию выключено, в том числе в Простом режиме. Такой же переключатель есть вверху экрана **Управление → Авторизованные клиенты**, где управляют сопряженными клиентами. Пока он включен, телефон держит открытым websocket с Nightscout, что расходует немного больше заряда батареи. В **AAPSClient** переключатель не показывается. См. отдельную страницу [Управление «основной телефон ↔ клиент»](../RemoteFeatures/ClientMasterControl.md).
 
-### Connection settings
+### Параметры подключения
 
 ![Настройки подключения NSClient](../images/preferences/settings_nsclient_connection.png)
 
@@ -459,7 +459,7 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 
 ![Настройки > Автоматизация](../images/preferences/settings_automation.png)
 
-Select which location service shall be used:
+Выберите, какая должна использоваться служба определения локации:
 
 - Использовать пассивное определение местоположения: **AAPS** получает местоположение, только когда его запрашивают другие приложения
 - Использовать расположение сети: расположение вашего Wifi
@@ -496,7 +496,7 @@ Select which location service shall be used:
 
 **Количество отправляемых журналов**: сколько последних файлов журналов прикрепляется при отправке журналов.
 
-**Data Choices**
+**Отбор данных**
 
 ![Отбор данных](../images/preferences/settings_data_choices.png)
 
@@ -508,7 +508,7 @@ Select which location service shall be used:
 
 После включения этого параметра обязательно выполните экспорт настроек вручную: у вас будет запрошен пароль, и **AAPS** сможет его сохранить.
 
-### Log files
+### Файлы журналов
 
 AAPS сохраняет журналы для поиска неисправностей.
 
