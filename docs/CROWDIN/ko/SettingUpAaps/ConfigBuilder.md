@@ -14,12 +14,12 @@
 
 ![왼쪽 위 메뉴와 구성 항목](../images/v4/Configuration/configuration_menu.png)
 
-플러그인은 **분류**별로 묶여 있습니다. 예: _평활화_, _보정_, _민감도 감지_, _APS_, _통신_, _일반_. 각 행에는 분류 이름이 표시되고, 그 아래에 **활성화된** 플러그인이 작은 칩으로 표시됩니다(예: _APS → OpenAPS SMB_). 플러그인이 세 개 넘게 활성화되어 있으면 **+N** 칩이 몇 개가 더 있는지 보여 줍니다.
+플러그인은 **분류**별로 묶여 있습니다. 예: _평활화_, _보정_, _민감도 감지_, _APS_, _통신_, _일반_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
 
-- **플러그인 칩**을 누르면 그 플러그인이 바로 열립니다: 플러그인 자체 화면이 열리거나, 화면이 없으면 설정이 열립니다.
-- **행의 나머지 부분**을 누르면 분류가 열리며, 여기에서 플러그인을 켜거나 끕니다.
+- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
+- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
 
-**구성** 화면은 설정 비밀번호 없이 열립니다. 설정이 [보호되어](#Preferences-settings-protection) 있으면 분류를 열 때 비밀번호를 묻습니다. 플러그인을 전환하는 곳이 그곳이기 때문입니다.
+The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
 
 ![플러그인 분류 목록이 있는 구성 화면](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@
 
 각 플러그인 화면은 다음 방법 중 하나로 엽니다(**AAPS** v3의 탭과 눈 모양 체크박스는 없어졌습니다. [AAPS v4의 변경 사항](#v4-changes) 참조):
 
-- **구성** → 해당 분류 아래의 플러그인 칩을 누르거나, 분류를 열고 **플러그인 열기**를 누릅니다,
+- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
 - 자주 사용하는 화면(프로파일, 인슐린 설정, 펌프, 자동화, 음식 등)은 하단 내비게이션의 **관리** 시트,
 - 직접 추가하는 [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) 버튼,
 - 메인 화면의 **검색 창**.
@@ -343,7 +343,7 @@ xDrip+에도 자체 보정 기능이 있습니다. 센서 값이 두 번 보정�
 메인 화면의 [추가 그래프](#AapsScreens-section-g-additional-graphs)에서 SENS%를 선택하고 흰색 선을 보면 민감도를 확인할 수 있습니다. 민감도 감지/[Autosens](#Open-APS-features-autosens)가 주입되는 인슐린 양을 자동으로 조정하게 하려면 [목표 8](#objectives-objective8)에 있어야 합니다. 그 목표에 도달하기 전에는 Autosens 퍼센트 / 그래프의 선은 정보로만 표시됩니다.
 
 ### 흡수 설정
-**SMB**와 함께 Oref1을 사용하는 경우 **min_5m_carbimpact**를 8로 바꿔야 합니다. 이 값은 **CGM** 값이 끊긴 동안이나, 신체 활동이 원래라면 **AAPS**가 COB를 줄이게 했을 혈당 상승을 모두 "써 버릴" 때만 사용됩니다. 혈당 반응을 바탕으로 [탄수화물 흡수](../DailyLifeWithAaps/CobCalculation.md)를 동적으로 계산할 수 없을 때, 탄수화물에 기본 감소율을 적용합니다. 기본적으로 이것은 안전 장치입니다.
+**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). 이 값은 **CGM** 값이 끊긴 동안이나, 신체 활동이 원래라면 **AAPS**가 COB를 줄이게 했을 혈당 상승을 모두 "써 버릴" 때만 사용됩니다. 혈당 반응을 바탕으로 [탄수화물 흡수](../DailyLifeWithAaps/CobCalculation.md)를 동적으로 계산할 수 없을 때, 탄수화물에 기본 감소율을 적용합니다. 기본적으로 이것은 안전 장치입니다.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ xDrip+에도 자체 보정 기능이 있습니다. 센서 값이 두 번 보정�
 - [자동 ISF](#Open-APS-features-auto-isf)
   - 고급 사용자를 위한 실험적 알고리즘입니다. 목표를 완료한 후에만 목록에 표시됩니다.
 
-AMA에서 SMB 알고리즘으로 바꾸는 경우, [설정 → 흡수 설정](#Preferences-min_5m_carbimpact)에서 _min_5m_carbimpact_ 값을 직접 **8**(SMB 기본값)로 바꿔야 합니다.
+If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
 
 ## 루프
 
