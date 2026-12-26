@@ -71,6 +71,13 @@ Utgivelsesdato: XX-12-2026
 Hovedtelefonen tar ikke lenger imot behandlinger, midlertidige mål, profilendringer eller endringer i kjøremodus som er lagt inn på Nightscout-nettsiden eller i andre apper. For å gjøre endringer fra en annen telefon bruker du en sammenkoblet [AAPSClient](../RemoteFeatures/ClientMasterControl.md) og slår på **Tillat klientstyring** på hovedtelefonen.
 ```
 
+**Nytt**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Endret**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ Hovedtelefonen tar ikke lenger imot behandlinger, midlertidige mål, profilendri
 
 **Bidragsytere**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Full endringslogg: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
