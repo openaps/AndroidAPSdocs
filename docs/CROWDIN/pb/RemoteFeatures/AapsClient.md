@@ -115,7 +115,7 @@ A tela inicial do cliente espelha o loop acompanhado:
 ![Tela inicial do AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **Glicose, gráficos, IOB/COB e perfil** vêm do Nightscout, exatamente como o dispositivo principal os enviou.
-- O **status do loop** mostrado é o do **dispositivo principal** (um cliente não tem loop próprio). Até o cliente receber do Nightscout o modo de operação do dispositivo principal, o chip do modo de operação mostra um **ponto de interrogação** (desconhecido).
+- O **status do loop** mostrado é o do **dispositivo principal** (um cliente não tem loop próprio). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - O **cartão de status** mostra o reservatório e a bateria da **bomba acompanhada** e a bateria do uploader, obtidos do status do dispositivo no Nightscout — um cliente não tem bomba, por isso não há status local da bomba nem gerenciamento da bomba em nenhum lugar do app.
 - A barra inferior oferece **Tratamentos**, **Cenários** e **Gerenciar** depois que o cliente é pareado (antes do pareamento, apenas **Gerenciar**) — não há abas de bomba nem de objetivos.
 
