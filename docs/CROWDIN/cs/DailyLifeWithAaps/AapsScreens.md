@@ -19,15 +19,15 @@ Toto je první obrazovka, kterou uvidíte po otevření **AAPS**, a obsahuje vě
 * **Vyhledávací pole** najde nastavení, dialogy i dokumentaci – stačí začít psát (viz [Globální vyhledávání](../DailyLifeWithAaps/GlobalSearch.md)).
 * Ikona **Nastavení** (ozubené kolo) vpravo otevře všechna [nastavení](../SettingUpAaps/Preferences.md).
 
-On a phone held upright, the top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Na telefonu drženém na výšku se horní lišta zobrazí při spuštění **AAPS** a pak se skryje, aby zůstalo víc místa pro glykémii a grafy:
 
-* **Pull down** at the top of the screen to show it again, **push up** to hide it. It stays while a search is open.
-* While it is hidden, a small **menu** button (☰) stays on the left of the version line, above the BG circle. Tap it to open the menu: the top bar comes back behind the menu, so search and settings are there when you close it.
-* The menu only opens with the menu button. Swiping from the left edge of the screen does not open it, so you can drag the graph back in time without opening the menu by mistake.
+* **Potáhněte dolů** v horní části obrazovky a lišta se znovu zobrazí, **posuňte nahoru** a skryje se. Zůstává zobrazená, dokud je otevřené vyhledávání.
+* Když je skrytá, zůstává vlevo na řádku s verzí, nad kruhem glykémie, malé tlačítko **nabídky** (☰). Klepnutím na něj otevřete nabídku: horní lišta se vrátí za nabídkou, takže po jejím zavření máte k dispozici vyhledávání i nastavení.
+* Nabídka se otevírá jen tlačítkem nabídky. Přejetí od levého okraje obrazovky ji neotevře, takže můžete graf posouvat zpět v čase a neotevřete nabídku omylem.
 
-On a phone held upright, your BG, the chips beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Only the graphs scroll under them.
+Na telefonu drženém na výšku zůstávají vaše glykémie, štítky vedle ní, stavová karta [AAPSClient](../RemoteFeatures/AapsClient.md) a [stavové indikátory](#aaps-screens-status-lights) v horní části obrazovky. Pod nimi se posouvají jen grafy.
 
-In landscape or in a small window (split screen), the bars hide by themselves after a while. Pull down at the top to show them, or tap the small menu button at the top left of the BG column.
+Na šířku nebo v malém okně (rozdělená obrazovka) se lišty po chvíli samy skryjí. Zobrazíte je potažením dolů v horní části obrazovky, nebo klepněte na malé tlačítko nabídky vlevo nahoře ve sloupci s glykémií.
 
 (aaps-screens-profile--target)=
 
@@ -37,9 +37,9 @@ In landscape or in a small window (split screen), the bars hide by themselves af
 
 Poslední hodnota glykémie z vašeho CGM je zobrazena ve velkém kruhu vlevo, spolu s rozdílem oproti předchozí hodnotě (delta) a stářím hodnoty.
 
-When a new reading arrives, a thin grey ring inside the BG ring grows clockwise from the top while **AAPS** calculates. When it is complete, IOB, COB and the predictions are up to date with this reading.
+Když přijde nová hodnota, uvnitř kruhu glykémie roste shora po směru hodinových ručiček tenký šedý kroužek, dokud **AAPS** počítá. Když je kroužek úplný, IOB, COB a predikce odpovídají této hodnotě.
 
-The chips beside the BG circle have no colored background: the state is shown by the icon and the text. A chip with an end time (a temporary running mode, a profile switch, a temp target, a temporary basal) gets a faint track, and a darker shade grows over it as time passes, like a progress bar. Only a problem is shown on a colored background: no profile, a suspended loop or a disconnected pump.
+Štítky vedle kruhu glykémie nemají barevné pozadí: stav ukazuje ikona a text. Štítek s časem konce (dočasný režim smyčky, přepnutí profilu, dočasný cíl, dočasný bazál) dostane světlý pruh a s ubíhajícím časem ho postupně překrývá tmavší odstín, jako ukazatel průběhu. Na barevném pozadí se zobrazuje jen problém: žádný profil, pozastavená smyčka nebo odpojená pumpa.
 
 Barva hodnoty glykémie ukazuje, jak se hodnota má k nastavenému [rozsahu](#Preferences-range-for-visualization).
 
@@ -64,7 +64,7 @@ Vedle kruhu glykémie ukazuje ikona režim smyčky (na obrázku shora dolů):
 5. Červená ikona pauzy = smyčka pozastavena (dočasně zastavena, ale bazální inzulín se podává) – vedle ikony je zobrazen zbývající čas
 6. Šedý kruh se zástrčkou = pumpa odpojena (dočasně se nepodává vůbec žádný inzulín) – vedle ikony je zobrazen zbývající čas
 
-When [SMB](#Open-APS-features-super-micro-bolus-smb) is on, a small blue triangle is drawn at the corner of the running mode icon.
+Když je zapnuté [SMB](#Open-APS-features-super-micro-bolus-smb), v rohu ikony režimu smyčky je nakreslen malý modrý trojúhelník.
 
 Stisknutím ikony otevřete dialog Smyčka. Obsah dialogu závisí na aktuálním stavu:
 
@@ -148,7 +148,7 @@ Po každém výběru je potřeba potvrzení.
 Musíte zjistit, proč dostáváte duplicitní hodnoty glykémie:
 
 * Máte na svém webu Nightscout zapnutý Dexcom bridge? Vypněte bridge v administraci své instance Nightscout: upravte proměnnou "enable" a odstraňte z ní část "bridge". (Pro Heroku [najdete podrobnosti zde](https://nightscout.github.io/troubleshoot/troubleshoot/#heroku).)
-* Nahrává vaši glykémii do Nightscoutu více zdrojů? **AAPS** always uploads your BG, so do not enable the upload in xDrip or in other apps.
+* Nahrává vaši glykémii do Nightscoutu více zdrojů? **AAPS** vždy nahrává vaše glykémie, proto nezapínejte nahrávání v xDrip ani v jiných aplikacích.
 * Máte sledující, kteří vaši glykémii přijímají, ale zároveň ji znovu nahrávají do vašeho Nightscoutu?
 
 Chcete-li varování hned odstranit a znovu umožnit smyčce provádět korekce, smažte duplicitní záznamy na obrazovce zdroje glykémie: klepněte na zkratku ve spodní liště. Duplicitní hodnota je zvýrazněna červeně. Dlouhým stiskem hodnoty začnete výběr, označte duplicity a klepněte na ikonu koše vpravo nahoře.
@@ -184,7 +184,7 @@ Chcete-li **změnit procento profilu** (a jeho trvání), klepněte na název pr
 ![Profil s aktivním přepnutím profilu](../images/main/main_profile_switch.png)
 
 1. Běžné zobrazení při aktivaci standardního profilu.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star icon turns yellow while a temporary profile switch is running, and a darker shade grows over the chip as its time passes.
+2. Přepnutí profilu s konkrétním procentem 90 % a zbývající dobou 9 minut – ikona hvězdy zežloutne, dokud běží dočasné přepnutí profilu, a s ubíhajícím časem štítek postupně překrývá tmavší odstín.
 3. Přepnutí profilu s časovým posunem 1 hodina a zbývající dobou 9 minut.
 
 #### Cíl
@@ -196,7 +196,7 @@ Pod názvem profilu je zobrazena aktuální cílová glykémie.
 Krátkým stiskem cíle otevřete obrazovku **[Dočasný cíl](../DailyLifeWithAaps/TempTargets.md)**.
 
 1. Běžné zobrazení: cílový rozsah nastavený ve vašem profilu.
-2. If a temp target is set, the chip shows the icon of the used preset in its color, and the remaining time in minutes in brackets.
+2. Pokud je nastaven dočasný cíl, štítek ukazuje ikonu použité předvolby v její barvě a v závorce zbývající čas v minutách.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -222,14 +222,14 @@ Pokud **AAPS** zjistí rezistenci nebo citlivost, cíl se změní oproti hodnot�
     * IOB může být i záporný, pokud byl dříve aktivován snížený bazál.
     * Stiskem této položky zobrazíte rozdělení na bolusový a bazální inzulín (první dialog na obrázku – zde se záporným IOB po období sníženého bazálu)
 2. **Klas**: [zbývající sacharidy (COB)](../DailyLifeWithAaps/CobCalculation.md) – dosud nevstřebané sacharidy, které jste snědli dříve
-3. The **temporary basal** chip shows the basal **AAPS** is giving now: only its icon when the profile basal is running, or a percentage of your profile basal (for example **140%**) while a temporary basal rate is active
+3. Štítek **dočasného bazálu** ukazuje bazál, který **AAPS** právě podává: jen svou ikonu, když běží bazál z profilu, nebo procento bazálu z vašeho profilu (například **140 %**), když je aktivní dočasný bazál
 4. **Řádek s procentem** ukazuje aktuální citlivost ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Když smyčka mění vaši citlivost (ISF), ukazuje řádek také ISF z profilu, šipku a ISF, kterou smyčka používá teď, například „80% 2.0 ↗ 2.5“. Stiskem zobrazíte hodnotu Autosens a účinnou ISF (druhý dialog na obrázku). Pokud smyčka pracuje s jinou hodnotou než s posledním výsledkem Autosens (například protože dočasný cíl mění vaši citlivost), dialog tuto hodnotu ukáže také jako **Autosens v algoritmu**. Když je Autosens vypnutý, smyčka používá ISF z profilu a účinná ISF se nezobrazuje.
 
 Dialog IOB, otevřený stiskem položky IOB:
 
 ![Dialog IOB s bolusovým IOB a bazálním IOB](../images/main/main_chip_iob.png)
 
-Press the temporary basal chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Stisknutím štítku dočasného bazálu zobrazíte, jaký dočasný bazál běží, kdy začal a jak dlouho už běží:
 
 ![Dialog dočasného bazálu](../images/main/main_chip_temp_basal.png)
 
@@ -292,24 +292,24 @@ Graf ukazuje vaši glykémii (BG) tak, jak ji načetl váš glukózový monitor 
 
 Posouváním a roztažením dvěma prsty v grafu změníte zobrazený časový úsek.
 
-The **LOW** and **HIGH** marks of your [range for visualization](#Preferences-range-for-visualization) are soft red and yellow bands. The grid is drawn as faint dots.
+**Dolní** a **Horní** značka vašeho [rozsahu pro zobrazení](#Preferences-range-for-visualization) jsou jemně červené a žluté pásmo. Mřížka je nakreslena slabými tečkami.
 
 Tento graf ukazuje také tyto informace:
 
-* Basal: drawn at the bottom of the graph, under the LOW band (see [Basals](#aaps-screens-basals) below)
+* Bazál: kreslí se ve spodní části grafu, pod dolním pásmem (viz [Bazály](#aaps-screens-basals) níže)
 * Ruční bolusy: modrý trojúhelník těsně nad křivkou glykémie, který ukazuje dolů na hodnotu v daném okamžiku, s množstvím inzulínu
 * Záznamy sacharidů: oranžový trojúhelník těsně pod křivkou glykémie, který ukazuje nahoru na hodnotu, s množstvím sacharidů. Jídlo zadané spolu s bolusem vypadá jako jedna značka, kterou hodnota rozdělí.
 * Trojúhelníky mají tři velikosti (malá, střední, velká) podle množství ve srovnání s největším množstvím daného dne. Pokud v daném čase není žádná hodnota glykémie (výpadek senzoru), trojúhelník se vykreslí ve spodní části grafu.
-* [SMBs](#Open-APS-features-super-micro-bolus-smb): small, paler blue triangles standing on the bottom edge of the graph, pointing up
-* BG checks and calibrations: drawn at their own measured value, with their value and a dotted line to the sensor curve, so you can compare them
-* Target as defined in the profile or modified by temporary target: soft grey band
+* [SMB](#Open-APS-features-super-micro-bolus-smb): malé, světlejší modré trojúhelníky, které stojí na spodním okraji grafu a míří nahoru
+* Kontroly glykémie a kalibrace: kreslí se na své naměřené hodnotě, s hodnotou a tečkovanou čárou ke křivce senzoru, abyste je mohli porovnat
+* Cíl podle profilu nebo upravený dočasným cílem: jemně šedé pásmo
 * Přepnutí profilu: ikony hvězdičky v horní části grafu
 
-A thin strip above the BG graph shows:
+Tenký proužek nad grafem glykémie ukazuje:
 
-* Loop status: a light color when the [running mode](#AapsScreens-loop-status) is anything else than closed loop: blue = open loop, purple = LGS, red = loop disabled, yellow = loop suspended, grey = pump disconnected, orange = superbolus. Historie těchto změn je uvedena v části [Režim smyčky](#AapsScreens-running-mode)
-* Events such as announcements, exercise or notes, as grey icons. Icons that would overlap become one icon with the number of events. Tap an icon or a color to see what it is.
-* Dots along the bottom of the strip where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md))
+* Stav smyčky: světlá barva, když je [režim smyčky](#AapsScreens-loop-status) jiný než uzavřená smyčka: modrá = otevřená smyčka, fialová = LGS, červená = smyčka zakázána, žlutá = smyčka pozastavena, šedá = pumpa odpojena, oranžová = superbolus. Historie těchto změn je uvedena v části [Režim smyčky](#AapsScreens-running-mode)
+* Události, jako jsou oznámení, cvičení nebo poznámky, jako šedé ikony. Ikony, které by se překrývaly, se spojí do jedné ikony s počtem událostí. Klepnutím na ikonu nebo barvu zjistíte, co znamená.
+* Tečky podél spodního okraje proužku tam, kde musel **AAPS** vstřebávání sacharidů odhadnout (záložní výpočet COB, viz [Kalkulace COB](../DailyLifeWithAaps/CobCalculation.md))
 
 Klepnutím na **kontrolu glykémie** v grafu zobrazíte její hodnotu a poznámku, pokud jste ji napsali.
 
@@ -411,11 +411,11 @@ Příklady této rozhodovací logiky se skutečnými snímky obrazovky najdete v
 
 #### Bazály
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW band: the highest basal in view reaches a little more than half of the LOW mark.
+Bazál se kreslí ve spodní části grafu glykémie světlejší modrou, aby zůstal pod dolním pásmem: nejvyšší zobrazený bazál sahá o něco výš než do poloviny Dolní značky.
 
-**Nepřerušovaná modrá** linka ukazuje bazál z pumpy, který se aktuálně vydává. The area under it is lightly filled.
+**Nepřerušovaná modrá** linka ukazuje bazál z pumpy, který se aktuálně vydává. Plocha pod ním je lehce vyplněná.
 
-The **dashed blue** line is what the basal rate would be if there were no temporary basal adjustments (TBRs).
+**Čárkovaná modrá** čára ukazuje, jaká by byla bazální dávka bez úprav dočasným bazálem (TBR).
 
 #### Aktivita
 
@@ -437,7 +437,7 @@ Chcete-li doplňkový graf nastavit, stiskněte ikonu **tužky** v jeho pravém 
 
 Vyberte položky odpovídající datům, která chcete v tomto grafu vidět; tlačítko **Odebrat** graf smaže.
 
-A new installation of **AAPS** starts with no graph below the BG graph, as the BG graph already shows basal, boluses, SMBs and carbs. If you used **AAPS** before, your graphs are kept: IOB (with Activity) and COB are still shown below the BG graph after the update.
+Nová instalace **AAPS** začíná bez grafu pod grafem glykémie, protože graf glykémie už ukazuje bazál, bolusy, SMB a sacharidy. Pokud jste **AAPS** používali už dříve, vaše grafy zůstanou zachovány: IOB (s Aktivitou) a COB se po aktualizaci dál zobrazují pod grafem glykémie.
 
 Chcete-li vytvořit další graf, stiskněte **Přidat graf** pod posledním grafem a stejným způsobem vyberte jeho položky:
 
@@ -465,7 +465,7 @@ Zobrazuje vydaný inzulín, který je aktivní (= aktivní inzulín v těle). Za
 
 Pokud by během doby DIA nebyly žádné [SMB](#Open-APS-features-super-micro-bolus-smb), žádné bolusy a žádný dočasný bazál, byla by hodnota nulová.
 
-SMBs are shown on the [BG graph](#aaps-screens-main-graph) as small blue triangles at its bottom edge, in three sizes following the amount compared with the largest SMB of the day.
+SMB se zobrazují v [grafu glykémie](#aaps-screens-main-graph) jako malé modré trojúhelníky na jeho spodním okraji, ve třech velikostech podle množství v porovnání s největším SMB dne.
 
 IOB může být záporný, pokud již není aktivní žádný bolus a po delší dobu byl nastaven nulový/nízký dočasný bazál.
 
