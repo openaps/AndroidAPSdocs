@@ -744,9 +744,9 @@ SMB는 [혈당 그래프](#aaps-screens-main-graph)의 아래쪽 가장자리에
 
 (aaps-screens-profile)=
 
-## Profile
+## 프로파일
 
-![Profile](../images/screens/Screenshots_Profile.png)
+![프로파일](../images/screens/Screenshots_Profile.png)
 
 **관리 → 프로파일**(또는 메인 화면에서 프로파일 이름 누르기)은 프로파일 화면을 엽니다. 프로파일이 옆으로 넘길 수 있는 카드 캐러셀로 표시되며, 프로파일을 추가, 편집, 복사, 삭제, **활성화**하는 버튼이 있습니다.
 
