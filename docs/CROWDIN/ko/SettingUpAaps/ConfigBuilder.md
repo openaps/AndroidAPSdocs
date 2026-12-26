@@ -14,12 +14,12 @@
 
 ![왼쪽 위 메뉴와 구성 항목](../images/v4/Configuration/configuration_menu.png)
 
-플러그인은 **분류**별로 묶여 있습니다. 예: _평활화_, _보정_, _민감도 감지_, _APS_, _통신_, _일반_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+플러그인은 **분류**별로 묶여 있습니다. 예: _평활화_, _보정_, _민감도 감지_, _APS_, _통신_, _일반_. 각 행에는 분류 이름이 표시되고, 그 아래에 **활성화된** 플러그인이 작은 칩으로 표시됩니다(예: _APS → OpenAPS SMB_). 플러그인이 세 개 넘게 활성화되어 있으면 **+N** 칩이 몇 개가 더 있는지 보여 줍니다.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- **플러그인 칩**을 누르면 그 플러그인이 바로 열립니다: 플러그인 자체 화면이 열리거나, 화면이 없으면 설정이 열립니다.
+- **행의 나머지 부분**을 누르면 분류가 열리며, 여기에서 플러그인을 켜거나 끕니다.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+**구성** 화면은 설정 비밀번호 없이 열립니다. 설정이 [보호되어](#Preferences-settings-protection) 있으면 분류를 열 때 비밀번호를 묻습니다. 플러그인을 전환하는 곳이 그곳이기 때문입니다.
 
 ![플러그인 분류 목록이 있는 구성 화면](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 ![플러그인 설정 — 휴대폰 아이콘은 동기화되는 설정을 표시합니다](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-아이콘이 **없는** 항목은 **기기마다** 따로 설정합니다. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+아이콘이 **없는** 항목은 **기기마다** 따로 설정합니다. 가장 중요한 예는 **NSClientV3 (통신)** 연결 자체입니다 — **Nightscout URL**과 **액세스 토큰**은 각 휴대폰에서 따로 설정하므로 휴대폰 아이콘이 표시되지 **않습니다**.
 
 ---
 
@@ -50,7 +50,7 @@ The **Configuration** screen opens without your settings password. If your setti
 
 각 플러그인 화면은 다음 방법 중 하나로 엽니다(**AAPS** v3의 탭과 눈 모양 체크박스는 없어졌습니다. [AAPS v4의 변경 사항](#v4-changes) 참조):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **구성** → 해당 분류 아래의 플러그인 칩을 누르거나, 분류를 열고 **플러그인 열기**를 누릅니다,
 - 자주 사용하는 화면(프로파일, 인슐린 설정, 펌프, 자동화, 음식 등)은 하단 내비게이션의 **관리** 시트,
 - 직접 추가하는 [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) 버튼,
 - 메인 화면의 **검색 창**.
@@ -287,7 +287,7 @@ xDrip+에도 자체 보정 기능이 있습니다. 센서 값이 두 번 보정�
 ![구성 > 보정](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
-## Pump
+## 펌프
 사용하는 펌프를 선택하십시오. 자세한 설정 정보는 [호환 펌프](../Getting-Started/CompatiblePumps.md) 페이지를 참조하십시오.
 
 ![구성 > 펌프](../images/v4/Configuration/configuration_pump_list_1.png)
