@@ -31,13 +31,13 @@
 
 Когда вы дадите разрешения, панель закроется, и на экране приветствия появится кнопка «**Далее**». Нажмите «**Далее**», чтобы продолжить:
 
-![Welcome](../images/setup-wizard/Wizard-Welcome.png)
+![Добро пожаловать](../images/setup-wizard/Wizard-Welcome.png)
 
 ## Необходимые разрешения
 
 Для правильной работы **AAPS** нужно несколько разрешений. Мастер собирает их на одной панели «**Требуются разрешения**», у каждого есть своя кнопка «**Предоставить**». Дайте их по одному — когда разрешение дано, значок рядом с ним меняется на галочку.
 
-![Permissions](../images/setup-wizard/Wizard-Permissions.png)
+![Разрешения](../images/setup-wizard/Wizard-Permissions.png)
 
 ### Оптимизация батареи
 
@@ -70,7 +70,7 @@
 
 ![Разрешить доступ к папке](../images/setup-wizard/Wizard-Permissions-Directory-Allow.png)
 
-### Notifications
+### Уведомления
 
 Android требует специального разрешения для уведомлений от приложений.
 
@@ -150,7 +150,7 @@ Android требует специального разрешения для ув
 
 ![Разрешения предоставлены](../images/setup-wizard/Wizard-Permissions-Granted.png)
 
-## Master password
+## Главный пароль
 
 Конфигурация **AAPS** содержит конфиденциальные данные (_например_, токен доступа к вашему серверу Nightscout), поэтому она шифруется паролем, который вы задаете здесь.
 
@@ -249,7 +249,7 @@ Android требует специального разрешения для ув
 
 **Параметры подключения** — выберите, как передаются данные. Опекуны должны включить «**Использовать мобильные данные**», иначе телефон человека, о котором они заботятся (_например_, ребенка), не сможет загружать данные вне зоны Wi-Fi, _например_, по дороге в школу. Другие пользователи могут отключить передачу через мобильную сеть, чтобы сэкономить трафик или заряд батареи. Если сомневаетесь, оставьте всё включенным.
 
-![Connection settings](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
+![Параметры подключения](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
 
 **Дополнительные настройки** — включите «**Записывать событие запуска приложения**», если хотите видеть в Nightscout, когда приложение перезапускается (полезно для опекунов). Оставьте включенными «**Создавать оповещения из ошибок**» и «**Создавать оповещения о необходимых углеводах**». Оставьте «**Использовать медленную синхронизацию**» выключенным; она нужна, только если сервер Nightscout медленно обрабатывает большой объем данных.
 
@@ -261,11 +261,11 @@ Android требует специального разрешения для ув
 
 Начиная с версии 4 **AAPS** клиентские устройства с **AAPSClient** можно **сопрячь** с этим телефоном (**основным телефоном**) и управлять им с помощью подписанных команд, которые передаются через Nightscout. Это новый рекомендуемый способ удаленного управления **AAPS** — полное описание и настройку см. в разделе [Управление «основной телефон ↔ клиент»](../RemoteFeatures/ClientMasterControl.md).
 
-На этом экране сейчас ничего настраивать не нужно; сопрячь клиентов можно в любое время позже в **Управление → Авторизованные клиенты**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+На этом экране сейчас ничего настраивать не нужно; сопрячь клиентов можно в любое время позже в **Управление → Авторизованные клиенты**. Управление с клиентов выключено, пока вы не включите там **Разрешить управление с клиентов**. Затем вы добавляете клиента с **QR-кодом** (он настраивает и Nightscout на клиенте) или с **PIN-кодом** и назначаете ему **роль**.
 
 - «**Авторизованные клиенты**» — управление сопряженными клиентскими устройствами, которым разрешено управлять этим основным телефоном.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Экран также объясняет, что этот телефон делает с Nightscout: он принимает изменения с других телефонов только через управление с клиентов, а не с сайта Nightscout или из других приложений, и загружает все свои данные в Nightscout. Чтобы загрузить историю на новый телефон, используйте **Полную синхронизацию** в NSClient. См. [Что основной телефон берет из Nightscout](#client-master-control-hardened-mode).
 
 ![Управление клиентами](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -282,7 +282,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![Имя](../images/setup-wizard/Wizard-Name.png)
 
-## Patient type
+## Тип пациента
 
 Здесь вы выбираете «Тип пациента». Это важно, потому что в программе **AAPS** разные ограничения в зависимости от возраста пациента. Это важно по соображениям безопасности и как мера предосторожности.
 
@@ -292,7 +292,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 Задав эти значения, нажмите «**Далее**», чтобы перейти к следующему экрану:
 
-![Patient](../images/setup-wizard/Wizard-PatientType.png)
+![Пациент](../images/setup-wizard/Wizard-PatientType.png)
 
 ## Инсулин
 
@@ -334,7 +334,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![Источник данных гликемии](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". В примере ниже выбран **BYODA**. У некоторых источников на этом этапе нечего настраивать, поэтому обычно можно сразу перейти к следующему экрану:
+Когда вы выбираете источник, его карточка раскрывается и показывает «**Открыть модуль**», чтобы открыть собственный экран источника. Источник, у которого есть настройки (например, **xDrip+** или **BYODA**), показывает также «**Настройки**». В примере ниже выбран **BYODA**. У некоторых источников на этом этапе нечего настраивать, поэтому обычно можно сразу перейти к следующему экрану:
 
 ![Настройки источника ГК](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
@@ -351,9 +351,9 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 :class: danger
 Для безопасной работы **AAPS** нужен точный профиль.
 
-It's required that you have determined and discussed your profile with your doctor, and that it has been proven to work by successful basal rate, ISF and IC testing!
+Необходимо, чтобы вы определили свой профиль и обсудили его с врачом, а его правильность была подтверждена успешным тестированием базальной скорости, ISF и IC!
 
-If a robot has an incorrect input it will fail - consistently. **AAPS** can only work with the information it is given. Если профиль слишком сильный, вы рискуете получить гипогликемию, а если слишком слабый, то гипергликемию. 
+Если роботу задать неверные вводные данные, то он все время будет работать неправильно. **AAPS** может работать только с той информацией, которая ему предоставлена. Если профиль слишком сильный, вы рискуете получить гипогликемию, а если слишком слабый, то гипергликемию. 
 ```
 
 Нажмите кнопку «**Профиль**», чтобы открыть редактор профиля:
@@ -385,7 +385,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** can only
 
 Нажмите «**ISF**» и введите [значения ISF](#your-aaps-profile-insulin-sensitivity-factor):
 
-![ISF](../images/setup-wizard/Wizard-Profile-ISF.png)
+![ISF (чувствительность к инсулину)](../images/setup-wizard/Wizard-Profile-ISF.png)
 
 Нажмите «**БАЗА**» и введите [значения базала](#your-aaps-profile-basal-rates):
 
@@ -405,7 +405,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** can only
 
 Закройте редактор кнопкой «**X**» в левом верхнем углу. Затем в сводке профиля видны его название, общий суточный базал (∑), единицы, а также значения IC и ISF с графиками:
 
-![Save](../images/setup-wizard/Wizard-Profile-Save.png)
+![Сохранить](../images/setup-wizard/Wizard-Profile-Save.png)
 
 ```{admonition} Several defined but only one active profile
 :class: note
@@ -437,7 +437,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** can only
 
 Прокрутите список и выберите вашу помпу. В этом примере мы используем «**Виртуальная помпа**»: она полезна, пока вы еще учитесь и не подключили настоящую помпу:
 
-![Pump](../images/setup-wizard/Wizard-Pump.png)
+![Помпа](../images/setup-wizard/Wizard-Pump.png)
 
 Поддерживается много помп — прокрутите список вниз, чтобы найти вашу:
 
@@ -453,7 +453,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** can only
 
 Нажмите «**Далее**», чтобы перейти к следующему экрану.
 
-## APS algorithm
+## Алгоритм APS
 
 Примените алгоритм OpenAPS SMB. Несмотря на название, функция SMB алгоритма выключена, пока вы не освоите AAPS и не пройдете первые цели. В любом случае OpenAPS SMB новее и в целом лучше, чем OpenAPS AMA.
 
@@ -461,7 +461,7 @@ If a robot has an incorrect input it will fail - consistently. **AAPS** can only
 
 ```{admonition} Only use the older algorithm **OpenAPS AMA** if you know what you are doing
 :class: note
-OpenAPS AMA — самый простой алгоритм, он не поддерживает микроболюсы для коррекции высоких значений. There might be circumstances where it is better to use this algorithm but it is not the recommendation.
+OpenAPS AMA — самый простой алгоритм, он не поддерживает микроболюсы для коррекции высоких значений. Могут возникнуть ситуации, когда лучше использовать этот алгоритм, но, как правило, это не рекомендуется.
 ```
 
 Выберите «**OpenAPS SMB**», затем нажмите «**Настройки**», чтобы увидеть подробности:
@@ -480,7 +480,7 @@ OpenAPS AMA — самый простой алгоритм, он не подде
 
 Оставьте выбранным «**Чувствительность Oref1**» как стандартный модуль чувствительности:
 
-![Sensitivity](../images/setup-wizard/Wizard-Sensitivity.png)
+![Чувствительность](../images/setup-wizard/Wizard-Sensitivity.png)
 
 Если нажать «**Настройки**», можно посмотреть настройки усвоения; значения по умолчанию (_например_, предельное время усвоения 6 ч) пока подходят.
 
