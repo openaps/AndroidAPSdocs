@@ -140,6 +140,8 @@ AAPS намагатиметься досягти 160 мг/дл або 8,9 ммо
 - як частину **[сцени](Scenes.md)** (дія *Тимчасова ціль*), або
 - правилом **Автоматизації** (*Запустити тимчасову ціль* / *Скасувати тимчасову ціль*).
 
+While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=
