@@ -197,7 +197,7 @@ In **AAPS** v4 il cambiamento è visibile. Un loop chiuso passa in modalità **S
 :class: important
 Trova e rimuovi le letture duplicate: vedi [Segnale di avviso glicemia](#aaps-screens-bg-warning-sign).
 
-Quando non ci sono più, **AAPS** resta in **Sospensione a glicemia bassa (LGS)**. Non torna da solo a **Loop chiuso**: tieni premuta l'icona del loop e seleziona di nuovo **Loop chiuso**.
+Quando non ci sono più, **AAPS** resta in **Sospensione a glicemia bassa (LGS)**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
