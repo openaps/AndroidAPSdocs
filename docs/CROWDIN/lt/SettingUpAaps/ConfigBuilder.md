@@ -62,7 +62,7 @@ Kiekvieną įskiepio ekraną galima atidaryti vienu iš šių būdų (**AAPS** v
 
 (ConfigBuilder_Profile)=
 
-## Profile
+## Profilis
 
 Šio modulio išjungti negalima, nes jis yra pagrindinė **AAPS** dalis.
 
@@ -288,7 +288,7 @@ Klaidinga matavimo iš piršto reikšmė lemia klaidingas gliukozės reikšmes, 
 
 (Config-Builder-pump)=
 ## Pompa
-Select the pump you are using. Daugiau informacijos apie nustatymą rasite puslapyje [Suderinamos pompos](../Getting-Started/CompatiblePumps.md).
+Pasirinkite pompą, kurią naudojate. Daugiau informacijos apie nustatymą rasite puslapyje [Suderinamos pompos](../Getting-Started/CompatiblePumps.md).
 
 ![Konfigūracija > Pompa](../images/v4/Configuration/configuration_pump_list_1.png)
 
@@ -305,8 +305,8 @@ Kai pasirenkate kitą pompą, **AAPS** paprašo patvirtinti pakeitimą:
 ![Įskiepio keitimo patvirtinimas](../images/v4/Pumps/switch_plugin_dialog.png)
 
 - [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)
-- Dana R Korean (for domestic DanaR pump)
-- Dana Rv2 (DanaR pump with unofficial firmware upgrade)
+- DanaR Korean (DanaR, skirta Korėjos rinkai)
+- DanaRv2 (DanaR su neoficialia atnaujinta programine įranga)
 - [Dana-i/RS](../CompatiblePumps/DanaRS-Insulin-Pump.md)
 - [Accu Chek Insight](../CompatiblePumps/Accu-Chek-Insight-Pump.md)
 - [Accu Chek Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md)
@@ -338,19 +338,19 @@ Norėdami naudoti naują pompą, pakeiskite pompos tvarkyklę: pasirinkite **Vir
 
 ![Konfigūracija > Jautrumo nustatymas](../images/v4/Configuration/configuration_sensitivity_detection.png)
 
-Select the type of sensitivity detection. Daugiau apie skirtingus variantus [skaitykite čia](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Jis nuolat analizuoja duomenų istoriją ir atlieka korekcijas, jei atpažįsta, kad į insuliną reaguojate jautriau (arba, atvirkščiai, rezistentiškiau) nei įprastai. Daugiau apie tai, kaip apskaičiuojamas pats jautrumo santykis, rasite skyriuje [Pagrindinės AAPS funkcijos > Autosens](#Open-APS-features-autosens).
+Pasirinkite jautrumo nustatymo tipą. Daugiau apie skirtingus variantus [skaitykite čia](../DailyLifeWithAaps/SensitivityDetectionAndCob.md). Jis nuolat analizuoja duomenų istoriją ir atlieka korekcijas, jei atpažįsta, kad į insuliną reaguojate jautriau (arba, atvirkščiai, rezistentiškiau) nei įprastai. Daugiau apie tai, kaip apskaičiuojamas pats jautrumo santykis, rasite skyriuje [Pagrindinės AAPS funkcijos > Autosens](#Open-APS-features-autosens).
 
 Savo jautrumą galite matyti pagrindiniame ekrane [papildomame grafike](#AapsScreens-section-g-additional-graphs): pasirinkite SENS% ir stebėkite baltą liniją. Atminkite: kad jautrumo nustatymas / [Autosens](#Open-APS-features-autosens) galėtų automatiškai koreguoti suleidžiamo insulino kiekį, turite būti pasiekę [8 mokymo etapą](#objectives-objective8). Kol nepasiekėte šio mokymo etapo, Autosens procentas / linija grafike rodomi tik informacijai.
 
 ### Angliavandenių įsisavinimo parametrai
-Jei naudojate Oref1 su **SMB**, turite pakeisti **min_5m_carbimpact** į 8. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą glikemijos kilimą, dėl kurio **AAPS** kitu atveju mažintų AAO. Kai [angliavandenių įsisavinimo](../DailyLifeWithAaps/CobCalculation.md) negalima dinamiškai apskaičiuoti pagal jūsų glikemijos pokyčius, angliavandeniams taikomas numatytasis mažėjimo greitis. Basically, it is a failsafe.
+Jei naudojate Oref1 su **SMB**, turite pakeisti **min_5m_carbimpact** į 8. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą glikemijos kilimą, dėl kurio **AAPS** kitu atveju mažintų AAO. Kai [angliavandenių įsisavinimo](../DailyLifeWithAaps/CobCalculation.md) negalima dinamiškai apskaičiuoti pagal jūsų glikemijos pokyčius, angliavandeniams taikomas numatytasis mažėjimo greitis. Iš esmės tai yra atsarginis saugiklis.
 
 (Config-Builder-aps)=
 ## APS
 
 ![Konfigūracija > DKS](../images/v4/Configuration/configuration_aps.png)
 
-Select the desired APS algorithm for therapy adjustments. Pasirinkto algoritmo veikimo detales galite peržiūrėti per **Atidaryti įskiepį**.
+Pasirinkite norimą APS algoritmą terapijos koregavimui. Pasirinkto algoritmo veikimo detales galite peržiūrėti per **Atidaryti įskiepį**.
 - OpenAPS AMA
   - Advanced Meal Assist (pažangi pagalba valgant): senesnis algoritmas, kurio neberekomenduojama naudoti.
   - Paprastai tariant, jo nauda tokia: susileidus boluso valgiui, sistema gali greičiau nustatyti didesnę laikiną bazę, JEI patikimai įvedate angliavandenius.
@@ -369,7 +369,7 @@ Jei keičiate AMA algoritmą į SMB, _min_5m_carbimpact_ reikia rankiniu būdu p
 
 ![Konfigūracija > Ciklas](../images/v4/Configuration/configuration_loop.png)
 
-## Constraints
+## Apribojimai
 
 ![Konfigūracija > Apribojimai](../images/v4/Configuration/configuration_constraints.png)
 
@@ -410,7 +410,7 @@ Naudojamas duomenims, pavyzdžiui, gliukozės reikšmėms ir terapijos įrašams
 Žr. [Open Humans duomenų įkėlimas](../SupportingAaps/OpenHumans.md).
 
 (Config-Builder-wear)=
-### Wear
+### Išmanieji laikrodžiai
 Stebėkite ir valdykite **AAPS** iš Wear OS laikrodžio. Kaip nustatyti laikrodį, paaiškinta puslapyje [Wear OS išmanusis laikrodis](../WearOS/WearOsSmartwatch.md). Įjungę įskiepį, jo parinktis pasirinkite skiltyje [Nustatymai > Išmanieji laikrodžiai](#preferences-wear). Kaip naudotis laikrodžiu, paaiškinta puslapyje [AAPS valdymas Wear OS išmaniuoju laikrodžiu](../RemoteFeatures/RemoteControlWearOS.md).
 
 (external-companion-apps)=
@@ -451,17 +451,17 @@ Atidarykite **meniu** (☰) ir pasirinkite [Terapijos istorija](#aaps-screens-tr
 ### SMS komandos
 Leidžia nuotoliniams prižiūrintiems asmenims valdyti kai kurias **AAPS** funkcijas SMS žinutėmis. Daugiau informacijos apie nustatymą rasite puslapyje [SMS komandos](../RemoteFeatures/SMSCommands.md).
 
-### Food
+### Maistas
 **Valdymas → Maistas** rodo maisto ruošinius, aprašytus Nightscout maisto duomenų bazėje. Daugiau informacijos apie nustatymą rasite [Nightscout Readme](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods).
 
-Pastaba: šių įrašų negalima naudoti **AAPS** skaičiuoklėje. (View only)
+Pastaba: šių įrašų negalima naudoti **AAPS** skaičiuoklėje. (Tik peržiūra)
 
 (Config-Builder-autotune)=
 ### Autotune
 
 Galite įjungti Autotune, žr. [čia](../AdvancedOptions/Autotune.md).
 
-### Maintenance
+### Servisas
 
 Atidarykite **meniu** (☰) ir pasirinkite **Servisas**, kad eksportuotumėte / importuotumėte nustatymus ir tvarkytumėte žurnalo failus.
 
