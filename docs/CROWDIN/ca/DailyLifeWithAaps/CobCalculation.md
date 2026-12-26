@@ -65,13 +65,14 @@ A la captura de pantalla de dalt, el 66% del temps l'absorció de carbohidrats e
 - Aneu amb compte de no fer una sobredosi ni acumular insulina!
 
 
+(cob-calculation-why-not-detected)=
 ### Per què l'algoritme no detecta bé el COB?
 
 Això pot ser perquè:
 - Potser l'usuari va sobreestimar els carbohidrats quan els va introduir.
 - Activitat o esport després de l'àpat anterior.
 - Cal ajustar la ràtio I:C.
-- El valor de min_5m_carbimpact és incorrecte (el recomanat és 8 amb SMB i 3 amb AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Correcció manual dels carbohidrats introduïts
