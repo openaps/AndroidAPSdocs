@@ -5,21 +5,21 @@
 :depth: 2
 ```
 
-When you first start **AAPS** you are guided by the "**Setup Wizard**", to quickly setup all the basic configurations of your app in one go. **Setup Wizard** guides you, in order to avoid forgetting something crucial. De exemplu, **setările de permisiuni** sunt fundamentale pentru configurarea corectă a **AAPS**.
+Când porniți **AAPS** pentru prima dată, sunteți ghidat de „**Asistentul de configurare**”, pentru a stabili rapid, dintr-o singură trecere, toate configurările de bază ale aplicației. **Asistentul de configurare** vă ghidează pas cu pas, pentru a nu uita ceva esențial. De exemplu, **setările de permisiuni** sunt fundamentale pentru configurarea corectă a **AAPS**.
 
-However, it's not mandatory to get everything completely configured in the first run of using the **Setup Wizard** and you can easily exit the Wizard and come back to it later. There are three routes available after the **Setup Wizard** to further optimize/change the configuration. Acestea vor fi explicate în următoarea secțiune. Așa că este în regulă dacă săriți peste câteva puncte în asistentul de configurare, le puteți configura mai târziu.
+Totuși, nu este obligatoriu să configurați totul complet la prima rulare a **Asistentului de configurare**; puteți ieși cu ușurință din asistent și vă puteți întoarce la el mai târziu. După **Asistentul de configurare** există trei căi pentru a optimiza sau a schimba în continuare configurația. Acestea vor fi explicate în următoarea secțiune. Așa că este în regulă dacă săriți peste câteva puncte în asistentul de configurare, le puteți configura mai târziu.
 
-During, and directly after using the **Setup Wizard** you may not notice any significant observable changes in **AAPS**. To enable your **AAPS** loop, you have to follow the **Objectives** to enable feature after feature. You will start **Objective 1** at the end of the Setup Wizard. You are the master of **AAPS**, not the other way around.
+În timpul și imediat după utilizarea **Asistentului de configurare**, este posibil să nu observați schimbări importante în **AAPS**. Pentru a activa bucla **AAPS**, trebuie să parcurgeți **Obiectivele**, care activează funcție după funcție. Veți începe **Obiectivul 1** la sfârșitul Asistentului de configurare. Dumneavoastră sunteți stăpânul **AAPS**, nu invers.
 
 ```{admonition} Preview Objectives
 :class: note
-If you are keen to know the structure of the objectives, please read [Completing the objectives](../SettingUpAaps/CompletingTheObjectives.md) but then come back here to run the Setup Wizard first.
+Dacă doriți să cunoașteți structura obiectivelor, citiți [Obiective](../SettingUpAaps/CompletingTheObjectives.md), dar apoi reveniți aici pentru a rula mai întâi Asistentul de configurare.
 
 ```
 
-From previous experience, we are aware that new starters often put themselves under pressure to setup **AAPS** as fast as possible, which can lead to frustration as it is a big learning curve.
+Din experiența anterioară, știm că cei care încep își pun adesea presiune pentru a configura **AAPS** cât mai repede, ceea ce poate duce la frustrare, deoarece curba de învățare este mare.
 
-So, please take your time in configuring your loop, the benefits of a well-running **AAPS** loop are huge.
+Așadar, luați-vă timp pentru a vă configura bucla; beneficiile unei bucle **AAPS** care funcționează bine sunt uriașe.
 
 ```{admonition} Ask for Help
 :class: nota
@@ -27,46 +27,46 @@ Dacă există o eroare în documentație sau aveți o idee mai bună despre cum 
 ```
 ## Mesaj de întâmpinare
 
-When the Setup Wizard opens, it greets you with a short welcome message and immediately shows a "**Permissions Required**" panel at the bottom of the screen (see next section).
+Când se deschide Asistentul de configurare, vă întâmpină cu un scurt mesaj de bun venit și afișează imediat un panou „**Permisiuni necesare**” în partea de jos a ecranului (vedeți secțiunea următoare).
 
-Once you have granted the permissions, the panel closes and the welcome screen shows a "**Next**" button. Apăsați „**URMĂTOR**” pentru a continua:
+După ce ați acordat permisiunile, panoul se închide, iar ecranul de bun venit afișează un buton „**Următor**”. Apăsați „**URMĂTOR**” pentru a continua:
 
 ![Bine ați venit](../images/setup-wizard/Wizard-Welcome.png)
 
 ## Permisiunile necesare
 
-**AAPS** are nevoie de câteva permisiuni pentru a funcționa corect. Asistentul le grupează într-un singur panou „**Permisiuni necesare**”, fiecare cu propriul buton „**Acordați**”. Grant them one by one — the icon next to each item turns into a tick once it is done.
+**AAPS** are nevoie de câteva permisiuni pentru a funcționa corect. Asistentul le grupează într-un singur panou „**Permisiuni necesare**”, fiecare cu propriul buton „**Acordați**”. Acordați-le una câte una — pictograma de lângă fiecare element se transformă într-o bifă când este gata.
 
-![Permissions](../images/setup-wizard/Wizard-Permissions.png)
+![Permisiuni](../images/setup-wizard/Wizard-Permissions.png)
 
 ### Optimizarea bateriei
 
-Battery consumption on smartphones is a consideration, as the performance of batteries is still quite limited. Therefore, the Android operating system on your smartphone is restrictive about allowing applications to run and consume CPU time, and therefore battery power.
+Consumul bateriei pe telefoanele inteligente este o problemă, deoarece performanța bateriilor este încă destul de limitată. Din acest motiv, sistemul de operare Android de pe telefonul dumneavoastră este restrictiv în privința permiterii aplicațiilor să ruleze și să consume timp de procesor și, implicit, energia bateriei.
 
-However, **AAPS** needs to run regularly, _e.g._ to receive the glucose readings every few minutes and then apply the algorithm to decide how to deal with your glucose levels, based on your specifications. Therefore it must be excluded from battery optimization.
+Totuși, **AAPS** trebuie să ruleze regulat, _de exemplu_ pentru a primi valorile glicemiei la fiecare câteva minute și apoi pentru a aplica algoritmul care decide cum să gestioneze nivelul glicemiei, pe baza specificațiilor dumneavoastră. Prin urmare, trebuie exclusă de la optimizarea bateriei.
 
-Press "**Grant**" next to "**Battery Optimization**", then select "**Allow**" on the "Let app always run in background?" dialog:
+Apăsați „**Acordați**” lângă „**Optimizarea bateriei**”, apoi selectați „**Permiteți**” în dialogul „Permiteți aplicației să ruleze mereu în fundal?”:
 
 ![Permiteți rularea în fundal](../images/setup-wizard/Wizard-Permissions-Battery.png)
 
 (SetupWizard-StoragePermission)=
 
-### AAPS Directory
+### Dosar AAPS
 
-**AAPS** needs to store its settings and log information on the permanent storage of your smartphone. Stocarea permanentă înseamnă că va fi disponibilă chiar și după repornirea telefonului dumneavoastră inteligent. Alte informații se pierd, deoarece nu sunt salvate în spațiul de stocare permanent.
+**AAPS** trebuie să-și stocheze setările și informațiile de jurnal în spațiul de stocare permanent al telefonului dumneavoastră inteligent. Stocarea permanentă înseamnă că va fi disponibilă chiar și după repornirea telefonului dumneavoastră inteligent. Alte informații se pierd, deoarece nu sunt salvate în spațiul de stocare permanent.
 
-Apăsați „**Acordați**” lângă „**Dosar AAPS**”. This opens the file system on your phone and lets you choose where **AAPS** stores its information.
+Apăsați „**Acordați**” lângă „**Dosar AAPS**”. Se deschide sistemul de fișiere al telefonului și puteți alege unde stochează **AAPS** informațiile sale.
 
 ```{tip}
-Choosing the default AAPS directory is recommended.</br>
-Do **not** select a subdirectory of AAPS.
+Se recomandă alegerea dosarului implicit AAPS.</br>
+**Nu** selectați un subdosar al AAPS.
 ```
 
-The default directory is **AAPS**, but you can use any dedicated directory of your liking. Create the directory if necessary, enter it and choose "**USE THIS FOLDER**":
+Dosarul implicit este **AAPS**, dar puteți folosi orice alt dosar dedicat, la alegere. Creați dosarul, dacă este necesar, intrați în el și alegeți „**UTILIZAȚI ACEST DOSAR**”:
 
 ![Selectați dosarul](../images/setup-wizard/Wizard-Permissions-Directory.png)
 
-Confirm with "**ALLOW**" that you wish to grant access to **AAPS** to the selected directory:
+Confirmați cu „**PERMITEȚI**” că doriți să acordați **AAPS** acces la dosarul selectat:
 
 ![Permiteți accesul la dosar](../images/setup-wizard/Wizard-Permissions-Directory-Allow.png)
 
@@ -74,51 +74,51 @@ Confirm with "**ALLOW**" that you wish to grant access to **AAPS** to the select
 
 Android necesită permisiuni speciale pentru aplicații dacă acestea doresc să vă trimită notificări.
 
-While it is a good feature to disable notifications _e.g._ from social media apps, it is essential that you allow **AAPS** to send you notifications.
+Deși este util să dezactivați notificările, _de exemplu_ de la aplicațiile de socializare, este esențial să permiteți **AAPS** să vă trimită notificări.
 
-Press "**Grant**" next to "**Notifications**" and select "**Allow**" at the system prompt:
+Apăsați „**Acordați**” lângă „**Notificări**” și selectați „**Permiteți**” în solicitarea sistemului:
 
 ![Permiteți notificările](../images/setup-wizard/Wizard-Permissions-Notifications.png)
 
 ### Alarme și mementouri
 
-On **Android 14 and newer**, **AAPS** needs the "**Alarms and reminders**" permission so that alarms can wake the screen while **AAPS** is in the background, and so that reminders (for example from an **Automation**) ring on time.
+Pe **Android 14 și mai nou**, **AAPS** are nevoie de permisiunea „**Alarme și mementouri**”, astfel încât alarmele să poată activa ecranul cât timp **AAPS** rulează în fundal și mementourile (de exemplu dintr-o **Automatizare**) să sune la timp.
 
-Acest element este afișat doar cât timp este necesar. Once **AAPS** is excluded from battery optimization (see above), Android grants exact alarms automatically and the item disappears. If it is still listed, press "**Grant**" next to "**Alarms and reminders**". This opens a system settings screen for **AAPS**; enable the toggle and return to **AAPS**. On Android 13 and older this item does not appear and no action is needed.
+Acest element este afișat doar cât timp este necesar. După ce **AAPS** este exclus de la optimizarea bateriei (vedeți mai sus), Android acordă automat alarmele exacte, iar elementul dispare. Dacă mai apare în listă, apăsați „**Acordați**” lângă „**Alarme și mementouri**”. Se deschide un ecran de setări de sistem pentru **AAPS**; activați comutatorul și reveniți la **AAPS**. Pe Android 13 și mai vechi, acest element nu apare și nu trebuie să faceți nimic.
 
-Once all the permissions show a tick (three, or four on Android 14 and newer), the "**Permissions Required**" panel closes by itself and you can press "**NEXT**" on the welcome screen to continue.
+Când toate permisiunile afișează o bifă (trei, sau patru pe Android 14 și mai nou), panoul „**Permisiuni necesare**” se închide singur și puteți apăsa „**URMĂTOR**” pe ecranul de bun venit pentru a continua.
 
 (setup-wizard-bluetooth-battery-optimisation)=
 ### Optimizarea bateriei pentru Bluetooth
 
 ```{admonition} Extra Android setting, not part of the Wizard
 :class: note
-The following is additional Android configuration done outside of the Setup Wizard. It is not one of the "Grant" buttons above, but it is important for a reliable pump connection.
+Ceea ce urmează este o configurare suplimentară a Android, făcută în afara Asistentului de configurare. Nu este unul dintre butoanele „Acordați” de mai sus, dar este important pentru o conexiune fiabilă cu pompa.
 ```
 
 Versiunile mai noi de Android au adăugat optimizarea bateriei și pentru aplicația de sistem Bluetooth.
 
-Pe lângă dezactivarea optimizării bateriei pentru **AAPS**, probabil va trebui să o dezactivați și pentru aplicația de sistem Bluetooth. Failure to do this may lead to pump connection dropouts and issues.
+Pe lângă dezactivarea optimizării bateriei pentru **AAPS**, probabil va trebui să o dezactivați și pentru aplicația de sistem Bluetooth. Dacă nu faceți acest lucru, pot apărea întreruperi ale conexiunii cu pompa și alte probleme.
 
-***NOTE: The xDrip documentation covers how to do this here: [xDrip documentation](https://navid200.github.io/xDrip/docs/BluetoothBatteryOpt.html)***
+***NOTĂ: Documentația xDrip explică cum se face acest lucru aici: [documentația xDrip](https://navid200.github.io/xDrip/docs/BluetoothBatteryOpt.html)***
 
-Follow these steps on Android 16; other versions will vary slightly from the provided screenshots:
+Urmați acești pași pe Android 16; alte versiuni diferă ușor față de capturile de ecran furnizate:
 
-1. Open Android settings and search for **Apps**, and open the Apps settings.
+1. Deschideți setările Android, căutați **Aplicații** și deschideți setările pentru aplicații.
 
    ![settings_apps](../images/setup-wizard/settings_apps.png)
 
-2. You will see the App settings, however we need to expand to see all apps, click on **See all apps** to expand.
+2. Veți vedea setările aplicațiilor, dar trebuie să le extindeți pentru a vedea toate aplicațiile; apăsați **Afișați toate aplicațiile** pentru a extinde.
 
    ![settings_apps](../images/setup-wizard/apps_not_expanded.png)
 
-3. As the Bluetooth app is a system app, it's hidden by default, so we need to show system apps. Click on the **three dots** (⋮) on the top right (1). Then click on **Show system** (2).
+3. Deoarece aplicația Bluetooth este o aplicație de sistem, este ascunsă implicit, deci trebuie să afișăm aplicațiile de sistem. Apăsați pe cele **trei puncte** (⋮) din dreapta sus (1). Apoi apăsați **Afișați sistemul** (2).
 
    ![settings_apps](../images/setup-wizard/show_system.png)
 
-4. Search for the `Bluetooth` app and click on `Bluetooth` and/or `Legacy Bluetooth` if both are present ensure the procedure is followed for both.
+4. Căutați aplicația `Bluetooth` și apăsați pe `Bluetooth` și/sau pe `Legacy Bluetooth`; dacă sunt prezente ambele, urmați procedura pentru amândouă.
 
-   ***NOTE: It's safe to ignore the `Bluetooth MIDI Service` this is not used by AAPS***
+   ***NOTĂ: Puteți ignora fără probleme `Bluetooth MIDI Service`, deoarece nu este folosit de AAPS***
 
    ![settings_apps_1](../images/setup-wizard/apps_search_blue_13-14.png)    ![settings_apps_2](../images/setup-wizard/apps_search_blue_12.png)    ![settings_apps_3](../images/setup-wizard/apps_search_blue_15.png)
 
@@ -126,33 +126,33 @@ Follow these steps on Android 16; other versions will vary slightly from the pro
 
    ![settings_apps_16](../images/setup-wizard/app_bluetooth.png)   ![settings_apps_12](../images/setup-wizard/app_bluetooth_12.png)
 
-5. On Android 12+ select the `Unrestricted` option, on Android 15+ you need to expand the `Allow background usage` setting, click on the section highlighted in red to do this then follow step 6 to complete.
+5. Pe Android 12+ selectați opțiunea `Nerestricționat`; pe Android 15+ trebuie să extindeți setarea `Permiteți utilizarea în fundal`: apăsați secțiunea marcată cu roșu, apoi urmați pasul 6 pentru a încheia.
 
    ![bluetooth_settings_apps_12](../images/setup-wizard/app_bluetooth_unrestricted_12-14.png)    ![bluetooth_settings_apps_15](../images/setup-wizard/app_bluetooth_allow_background.png)
 
-6. On Android 16 Select `Unrestricted`
+6. Pe Android 16 selectați `Nerestricționat`
 
    ![settings_apps](../images/setup-wizard/app_bluetooth_allow_background_unrestrict.png)
 
 ## Acord de licențiere
 
-In the end user license agreement there is important information about the legal aspects of using **AAPS**. Vă rugăm să o citiți cu atenție.
+În acordul de licență pentru utilizatorul final se găsesc informații importante despre aspectele legale ale utilizării **AAPS**. Vă rugăm să o citiți cu atenție.
 
-If you don't understand, or can't agree to the end user license agreement please don't use **AAPS** at all!
+Dacă nu înțelegeți acordul de licență pentru utilizatorul final sau nu puteți fi de acord cu el, nu folosiți deloc **AAPS**!
 
-If you understand and agree, please press the "**I UNDERSTAND AND AGREE**" button and follow the Setup Wizard:
+Dacă înțelegeți și sunteți de acord, apăsați butonul „**ÎNȚELEG ȘI SUNT DE ACORD**” și urmați Asistentul de configurare:
 
 ![EULA](../images/setup-wizard/Wizard-EULA.png)
 
-A "**Next**" button appears once you have agreed. Apăsați „**URMĂTOR**”.
+După ce ați fost de acord, apare un buton „**Următor**”. Apăsați „**URMĂTOR**”.
 
-The next screen, "**Permissions**", lists the permissions again. They should all show a tick, as you granted them at the start. Dacă lipsește una, apăsați „**Acordați**” lângă ea. Apăsați „**URMĂTOR**” pentru a continua:
+Ecranul următor, „**Permisiuni**”, listează din nou permisiunile. Toate ar trebui să afișeze o bifă, deoarece le-ați acordat la început. Dacă lipsește una, apăsați „**Acordați**” lângă ea. Apăsați „**URMĂTOR**” pentru a continua:
 
 ![Permisiuni acordate](../images/setup-wizard/Wizard-Permissions-Granted.png)
 
 ## Parola principală
 
-As the configuration of **AAPS** contains some sensitive data (_e.g._ the access token for your Nightscout server) it is encrypted by a password you set here.
+Deoarece configurația **AAPS** conține date sensibile (_de exemplu_ codul de acces pentru serverul dumneavoastră Nightscout), ea este criptată cu o parolă pe care o stabiliți aici.
 
 Asistentul afișează „**Parola nu a fost setată**”. Apăsați „**Setați**”:
 
@@ -168,11 +168,11 @@ Introduceți aceeași parolă în ambele câmpuri și apăsați „**OK**”:
 
 Reveniți cu săgeata din colțul din stânga sus. Asistentul afișează acum „**Parola a fost setată!**”:
 
-![Master password set](../images/setup-wizard/Wizard-MasterPassword-Set.png)
+![Parola principală setată](../images/setup-wizard/Wizard-MasterPassword-Set.png)
 
 ```{admonition} Do not lose your Master Password
 :class: danger
-Please **DO NOT LOSE YOUR MASTER PASSWORD**. Make a note of it _e.g._ on Google Drive, which is a good place as it is backed up by Google for you. Calculatorul sau telefonul dumneavoastră inteligent se pot defecta și este posibil să nu aveți nicio copie. Dacă uitați parola principală, vă poate fi dificil să vă recuperați configurația profilului și să progresați prin **Obiective** la o dată ulterioară. See [How to reset the master password?](#FAQ-reset-master-password)
+Vă rugăm să **NU PIERDEȚI PAROLA PRINCIPALĂ**. Notați-o _de exemplu_ în Google Drive, care este un loc bun, deoarece este salvat de Google pentru dumneavoastră. Calculatorul sau telefonul dumneavoastră inteligent se pot defecta și este posibil să nu aveți nicio copie. Dacă uitați parola principală, vă poate fi dificil să vă recuperați configurația profilului și să progresați prin **Obiective** la o dată ulterioară. Consultați [Cum resetez parola principală?](#FAQ-reset-master-password)
 ```
 
 Când ați terminat, apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
@@ -180,10 +180,10 @@ Când ați terminat, apăsați „**URMĂTOR**” pentru a trece la ecranul urm�
 (setup-wizard-import-settings)=
 ## Importați setările
 
-This screen is only shown when **AAPS** finds settings exported earlier in the **AAPS** directory ("Stored settings found"), for example when you reinstall the app or move to a new phone.
+Acest ecran este afișat doar când **AAPS** găsește în dosarul **AAPS** setări exportate anterior („Setări salvate găsite”), de exemplu când reinstalați aplicația sau treceți la un telefon nou.
 
-- Pentru a restaura configurația anterioară, apăsați „**Importați setări**” — vedeți [Exportarea și importarea setărilor](../Maintenance/ExportImportSettings.md). After a successful import the Setup Wizard closes: the imported settings replace the remaining steps.
-- To start with a new configuration, press "**NEXT**" and continue with the Wizard.
+- Pentru a restaura configurația anterioară, apăsați „**Importați setări**” — vedeți [Exportarea și importarea setărilor](../Maintenance/ExportImportSettings.md). După un import reușit, Asistentul de configurare se închide: setările importate înlocuiesc pașii rămași.
+- Pentru a începe cu o configurație nouă, apăsați „**URMĂTOR**” și continuați cu Asistentul.
 
 ![Importați setările](../images/setup-wizard/Wizard-ImportSettings.png)
 
@@ -195,39 +195,39 @@ Selectați dacă valorile glicemiei sunt în mg/dL sau mmol/L, apoi apăsați bu
 
 ## Setări afișare
 
-Here you set the "**LOW mark**" and "**HIGH mark**" for the sensor glucose display. Glucose values between these two marks are shown as "in range". You can leave the default values (72 and 180 mg/dL) for now, and edit them later.
+Aici stabiliți „**Marcajul HIPO**” și „**Marcajul HIPER**” pentru afișarea glicemiei senzorului. Valorile glicemiei dintre aceste două marcaje sunt afișate ca „în țintă”. Puteți lăsa deocamdată valorile implicite (72 și 180 mg/dL) și le puteți modifica mai târziu.
 
 Valorile pe care le alegeți afectează doar prezentarea grafică a diagramei și nimic altceva.
 
-Your glucose target _e.g._ is configured separately in your profile.
+Ținta dumneavoastră de glicemie este configurată separat, _de exemplu_ în profilul dumneavoastră.
 
 Intervalul dumneavoastră de analizare a TIR (timpul în interval) este configurat separat în serverul dumneavoastră de raportare.
 
-Adjust the marks with the "−" / "+" buttons if needed, then press the "**NEXT**" button:
+Reglați marcajele cu butoanele „−” / „+”, dacă este necesar, apoi apăsați butonul „**URMĂTOR**”:
 
 ![Setări afișare](../images/setup-wizard/Wizard-Display.png)
 
 (SetupWizard-synchronization-with-the-reporting-server-and-more)=
 ## Comunicare
 
-The "**Communication**" screen lists the plugins used to upload, synchronize and broadcast your data:
+Ecranul „**Comunicare**” listează modulele folosite pentru a încărca, sincroniza și transmite datele dumneavoastră:
 
 - **Comunicator SMS** – controlul de la distanță al **AAPS** prin comenzi SMS
-- **NSClientV3** – synchronizes your data with Nightscout using the v3 API
+- **NSClientV3** – sincronizează datele dumneavoastră cu Nightscout folosind API-ul v3
 - **Tidepool** – încarcă datele în Tidepool
-- **xDrip** – sends data to xDrip
-- **Open Humans** – upload and donate your diabetes data to scientific projects
+- **xDrip** – trimite datele către xDrip
+- **Open Humans** – încărcați și donați datele dumneavoastră despre diabet pentru proiecte științifice
 - **Ceas** – monitorizați și controlați **AAPS** de pe un ceas WearOS
-- **External Companion Apps** – data broadcasting to various external apps
-- **Garmin** – connection to a Garmin device
+- **Aplicații tip companion externe** – transmiterea datelor către diverse aplicații externe
+- **Garmin** – conectarea la un dispozitiv Garmin
 
 ![Comunicare](../images/setup-wizard/Wizard-Communication.png)
 
 Derulați în jos pentru a vedea restul listei:
 
-![Communication more](../images/setup-wizard/Wizard-Communication-More.png)
+![Comunicare, mai multe](../images/setup-wizard/Wizard-Communication-More.png)
 
-You could configure several of these now, but for the first run we will just focus on the reporting server. If you are not able to set it up at the moment, skip it for now — you can configure it later.
+Ați putea configura acum mai multe dintre acestea, dar la prima rulare ne vom concentra doar pe serverul de raportare. Dacă nu îl puteți configura acum, săriți peste el deocamdată — îl puteți configura mai târziu.
 
 În acest exemplu folosim Nightscout ca server de raportare. Bifați căsuța din dreapta lui „**NSClientV3**” pentru a-l activa. Pentru Tidepool este chiar mai simplu, deoarece aveți nevoie doar de informațiile dumneavoastră personale de autentificare.
 
@@ -235,23 +235,23 @@ După activare, apăsați „**Setări**” sub NSClientV3 pentru a-l configura:
 
 ![NSClientV3](../images/setup-wizard/Wizard-Communication-NSClient.png)
 
-Aici configurați serverul de raportare Nightscout. The NSClientV3 settings are shown as one scrollable page:
+Aici configurați serverul de raportare Nightscout. Setările NSClientV3 sunt afișate pe o singură pagină derulabilă:
 
 ![Setări NSClientV3](../images/setup-wizard/Wizard-NSClientV3.png)
 
-Press "**Nightscout URL**" and enter your personal Nightscout server address (the URL you set up yourself, or were given by your service provider). Confirmați cu „**OK**”.
+Apăsați „**Adresa Nightscout**” și introduceți adresa personală a serverului dumneavoastră Nightscout (adresa URL pe care ați configurat-o singur sau pe care ați primit-o de la furnizorul dumneavoastră de servicii). Confirmați cu „**OK**”.
 
-Press "**Nightscout access token**" and enter the access token for your Nightscout server. Fără acest jeton, accesul nu va funcționa. Dacă nu îl aveți încă, consultați documentația pentru configurarea serverului de raportare.
+Apăsați „**Cod de acces Nightscout**” și introduceți codul de acces pentru serverul dumneavoastră Nightscout. Fără acest jeton, accesul nu va funcționa. Dacă nu îl aveți încă, consultați documentația pentru configurarea serverului de raportare.
 
-Celelalte secțiuni pot rămâne deocamdată la valorile implicite. They are described here so you know where to find them later:
+Celelalte secțiuni pot rămâne deocamdată la valorile implicite. Ele sunt descrise aici ca să știți unde le găsiți mai târziu:
 
-**Alarm options** — Nightscout alarms, announcements and stale-data thresholds. Leave the switches off for now; we only open them so you are aware of the options.
+**Opțiuni alarmare** — alarmele Nightscout, anunțurile și pragurile pentru date vechi. Lăsați deocamdată comutatoarele dezactivate; le deschidem doar ca să cunoașteți opțiunile.
 
-**Connection settings** — choose how data is transferred. Caregivers must enable "**Use cellular data**", otherwise the phone of the person they care for (_e.g._ a child) cannot upload outside Wi-Fi range, _e.g._ on the way to school. Other users can disable cellular transfer to save data or battery. If in doubt, leave everything enabled.
+**Setări conexiune** — alegeți cum sunt transferate datele. Îngrijitorii trebuie să activeze „**Utilizați datele mobile**”, altfel telefonul persoanei de care au grijă (_de exemplu_ un copil) nu poate încărca date în afara razei Wi-Fi, _de exemplu_ pe drumul spre școală. Ceilalți utilizatori pot dezactiva transferul prin date mobile pentru a economisi date sau baterie. Dacă aveți dubii, lăsați totul activat.
 
 ![Setări conexiune](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
 
-**Advanced Settings** — enable "**Log app start event**" if you want to see in Nightscout when the app restarts (useful for caregivers). Keep "**Create announcements from errors**" and "**Create announcements from carbs required**" enabled. Leave "**Use slow sync**" off; you would only use it if the Nightscout server is slow to process a large amount of data.
+**Setări avansate** — activați „**Înregistrați evenimentul de pornire al aplicației**” dacă doriți să vedeți în Nightscout când aplicația repornește (util pentru îngrijitori). Păstrați activate „**Creați anunțuri din erori**” și „**Creați anunțuri din carbohidrații necesari**”. Lăsați „**Utilizați sincronizare lentă**” dezactivat; l-ați folosi doar dacă serverul Nightscout procesează lent o cantitate mare de date.
 
 ![Setări avansate](../images/setup-wizard/Wizard-NSClientV3-Advanced.png)
 
@@ -259,13 +259,13 @@ Reveniți la lista de module și apăsați „**URMĂTOR**” pentru a trece la 
 
 ## Control client
 
-From **AAPS** version 4, client devices running **AAPSClient** can be **paired** with this phone (the **master**) and control it with signed commands sent over Nightscout. This is the new recommended way to control **AAPS** remotely — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for the full explanation and setup.
+Începând cu **AAPS** versiunea 4, dispozitivele client care rulează **AAPSClient** pot fi **asociate** cu acest telefon (**dispozitivul principal**) și îl pot controla cu comenzi semnate, trimise prin Nightscout. Aceasta este noua metodă recomandată pentru controlul de la distanță al **AAPS** — vedeți [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md) pentru explicația completă și configurare.
 
-There is nothing you have to configure on this screen now; you can pair clients at any time later from **Manage → Authorized clients**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Nu trebuie să configurați nimic pe acest ecran acum; puteți asocia clienți oricând mai târziu, din **Gestionați → Clienți autorizați**. Controlul clientului este dezactivat până când activați acolo **Permiteți controlul clientului**. Apoi adăugați un client cu un **cod QR** (acesta configurează și Nightscout pe client) sau cu un **PIN** și îi dați un **rol**.
 
-- "**Authorized clients**" — manage the paired client devices allowed to control this master.
+- „**Clienți autorizați**” — gestionați dispozitivele client asociate, care au voie să controleze acest dispozitiv principal.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Ecranul explică și ce face acest telefon cu Nightscout: preia modificări de la alte telefoane numai prin controlul clientului, nu de pe site-ul Nightscout sau din alte aplicații, și încarcă toate datele sale în Nightscout. Pentru a încărca istoricul pe un telefon nou, folosiți **Sincronizare completă** în NSClient. Vedeți [Ce preia dispozitivul principal din Nightscout](#client-master-control-hardened-mode).
 
 ![Control client](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -274,9 +274,9 @@ Apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 (setup-wizard-instance-name)=
 ## Cine folosește acest telefon?
 
-Aici introduceți numele persoanei care folosește acest telefon. It tells this **AAPS** instance apart from others in reports and when synchronizing, for example if two children in your family use **AAPS**. It is also used in the names of exported settings files and shown on the watch.
+Aici introduceți numele persoanei care folosește acest telefon. Acesta deosebește această instanță **AAPS** de altele în rapoarte și la sincronizare, de exemplu dacă doi copii din familia dumneavoastră folosesc **AAPS**. Este folosit și în numele fișierelor cu setări exportate și afișat pe ceas.
 
-Poate fi orice. You can change it later in **Settings → General → Instance name**.
+Poate fi orice. Îl puteți schimba mai târziu din **Setări → General → Nume instanță**.
 
 Apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 
@@ -284,59 +284,59 @@ Apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 
 ## Tip de pacient
 
-Here you select your "Patient type" which is important, as the **AAPS** software has different limits, depending on the age of the patient. Acest lucru este important din motive de securitate și siguranță.
+Aici selectați „Tipul de pacient”, care este important, deoarece software-ul **AAPS** are limite diferite în funcție de vârsta pacientului. Acest lucru este important din motive de securitate și siguranță.
 
-Here is where you also configure the **maximum allowed bolus** for a meal. Adică, cel mai mare bolus pe care trebuie să-l dați pentru a acoperi mesele obișnuite. It's a security feature to help avoid accidentally overdosing when you are bolusing for a meal.
+Tot aici configurați **bolusul maxim permis** pentru o masă. Adică, cel mai mare bolus pe care trebuie să-l dați pentru a acoperi mesele obișnuite. Este o funcție de securitate care ajută la evitarea supradozării accidentale atunci când administrați un bolus pentru o masă.
 
 A doua limită este similară din punct de vedere al conceptului, dar se referă la cantitatea maximă de carbohidrați pe care o așteptați.
 
-After setting these values, press "**NEXT**" to go to the next screen:
+După ce ați stabilit aceste valori, apăsați „**URMĂTOR**” pentru a trece la ecranul următor:
 
-![Patient](../images/setup-wizard/Wizard-PatientType.png)
+![Pacient](../images/setup-wizard/Wizard-PatientType.png)
 
 ## Insulină
 
-Here you configure the insulin used in your pump. New insulin profiles require a **DIA of at least 5 h**.
+Aici configurați insulina folosită în pompa dumneavoastră. Profilurile noi de insulină necesită un **DIA de cel puțin 5 h**.
 
 Apăsați butonul „**Insulină**” pentru a deschide editorul de insulină:
 
 ![Insulină](../images/setup-wizard/Wizard-Insulin.png)
 
-In the editor you can give the insulin a **nickname** and set its **Peak** (in minutes) and **DIA** (in hours). The quickest way is to load a preset with "**Load peak from**" — choose **Novorapid**, **Fiasp** or **Lyumjev** — and the peak is filled in for you. The graph at the bottom previews the resulting insulin activity curve.
+În editor, puteți da insulinei o **poreclă** și puteți seta **Vârful** (în minute) și **DIA** (în ore). Cea mai rapidă metodă este să încărcați o presetare cu „**Încărcați vârful de la**” — alegeți **Novorapid**, **Fiasp** sau **Lyumjev** — iar vârful este completat pentru dumneavoastră. Graficul de jos prezintă în avans curba rezultată a activității insulinei.
 
 ![Editorul de insulină](../images/setup-wizard/Wizard-Insulin-Novorapid.png)
 
-Pick the preset that matches your insulin, for example **Fiasp**:
+Alegeți presetarea care se potrivește insulinei dumneavoastră, de exemplu **Fiasp**:
 
 ![Insulina Fiasp](../images/setup-wizard/Wizard-Insulin-Fiasp.png)
 
 ```{admonition} Use your insulin brand's preset peak
 :class: danger
-Please don't change the peak unless you are an expert — usually the preset values work well for each branded insulin.
+Nu schimbați vârful decât dacă sunteți expert — de obicei valorile presetate funcționează bine pentru fiecare insulină de marcă.
 ```
 
-If you are a new **AAPS** user, set **DIA** to 9 hours — see [Duration of insulin action (DIA) and peak](#Config-Builder-insulin-dia) to understand why.
+Dacă sunteți un utilizator nou **AAPS**, setați **DIA** la 9 ore — vedeți [Durata de acțiune a insulinei (DIA) și vârful](#Config-Builder-insulin-dia) pentru a înțelege de ce.
 
 ```{admonition} "Insulin configuration changed" dialog
 :class: note
-If a paired client (_e.g._ another phone) has changed the insulin configuration, a dialog appears. Press **OK** to load their changes, or **Cancel** to keep editing (your next save will overwrite theirs).
+Dacă un client asociat (_de exemplu_ un alt telefon) a modificat configurația insulinei, apare un dialog. Apăsați **OK** pentru a încărca modificările lui sau **Anulați** pentru a continua editarea (următoarea salvare le va suprascrie pe ale lui).
 ```
 
-![Insulin changed](../images/setup-wizard/Wizard-Insulin-Changed.png)
+![Insulină modificată](../images/setup-wizard/Wizard-Insulin-Changed.png)
 
 Apăsați pictograma de salvare (dreapta sus), apoi apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 
 ## Sursa glicemiei
 
-Here you select where **AAPS** gets its glucose data from. Please read the documentation for your [BG source](../Getting-Started/CompatiblesCgms.md).
+Aici selectați de unde primește **AAPS** datele despre glicemie. Citiți documentația pentru [sursa glicemiei](../Getting-Started/CompatiblesCgms.md) dumneavoastră.
 
-Many sources are available — scroll through the list and select the one you use:
+Sunt disponibile multe surse — derulați lista și selectați-o pe cea pe care o folosiți:
 
 ![Sursă valoare glicemie](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". În exemplul de mai jos este selectat **BYODA**. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
+După ce selectați o sursă, cardul ei se extinde și afișează „**Deschideți modulul**” pentru a deschide ecranul propriu al sursei. O sursă care are setări (de exemplu **xDrip+** sau **BYODA**) afișează și „**Setări**”. În exemplul de mai jos este selectat **BYODA**. Unele surse nu au nimic de configurat în această etapă, deci de obicei puteți trece direct la ecranul următor:
 
-![BG Source settings](../images/setup-wizard/Wizard-BGSource-Settings.png)
+![Setările sursei de glicemie](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
 După ce ați făcut selecția, apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 
@@ -345,15 +345,15 @@ După ce ați făcut selecția, apăsați „**URMĂTOR**” pentru a trece la e
 
 Acum intrăm într-o parte foarte importantă a asistentului de configurare.
 
-Please read the documentation about [profiles](../SettingUpAaps/YourAapsProfile.md) before you try to enter your profile details on the following screen.
+Citiți documentația despre [profiluri](../SettingUpAaps/YourAapsProfile.md) înainte de a încerca să introduceți detaliile profilului dumneavoastră pe ecranul următor.
 
 ```{admonition} Working profile required - no exceptions here !
 :class: danger
-An accurate profile is necessary to control the safe action of **AAPS**.
+Un profil precis este necesar pentru acțiunea sigură a **AAPS**.
 
-It's required that you have determined and discussed your profile with your doctor, and that it has been proven to work by successful basal rate, ISF and IC testing!
+Este necesar să vă fi stabilit și discutat profilul cu medicul dumneavoastră și să fi fost dovedit că funcționează, prin teste reușite ale ratei bazale, ISF și IC!
 
-If a robot has an incorrect input it will fail - consistently. **AAPS** poate lucra doar cu informațiile pe care le primește. If your profile is too strong, you risk hypoglycemia, and if it is too weak, you risk hyperglycemia. 
+Dacă un robot primește date de intrare incorecte, va greși - în mod constant. **AAPS** poate lucra doar cu informațiile pe care le primește. Dacă profilul dumneavoastră este prea puternic, riscați hipoglicemia, iar dacă este prea slab, riscați hiperglicemia. 
 ```
 
 Apăsați butonul „**Profil**” pentru a deschide editorul de profil:
@@ -368,18 +368,18 @@ Puteți avea mai multe profiluri pe termen lung, dacă este necesar. Noi creăm 
 
 ```{admonition} Profile only for tutorial - not for your usage
 :class: note
-The example profile here is only to show you how to enter data.
+Profilul exemplu de aici are doar rolul de a vă arăta cum se introduc datele.
 
-It is not intended to be an accurate profile or something very well optimized, because each person's needs are so different.
+Nu este un profil precis sau foarte bine optimizat, deoarece nevoile fiecărei persoane sunt foarte diferite.
 
-Don't use it for actually looping!
+Nu îl folosiți pentru bucla reală!
 ```
 
-The new profile (for example "**LocalProfile1**") has four tabs: **IC**, **ISF**, **BAS** and **TARG**. Apăsați creionul de lângă numele profilului pentru a-l redenumi. Completați fiecare filă — o filă rămâne roșie și afișează un mesaj de eroare până când conține valori valide:
+Noul profil (de exemplu „**LocalProfile1**”) are patru file: **IC**, **ISF**, **BAZALĂ** și **ȚINTĂ**. Apăsați creionul de lângă numele profilului pentru a-l redenumi. Completați fiecare filă — o filă rămâne roșie și afișează un mesaj de eroare până când conține valori valide:
 
 ![Profil nou cu erori](../images/setup-wizard/Wizard-Profile-New-Error.png)
 
-Press "**IC**" and enter your [IC](#your-aaps-profile-insulin-to-carbs-ratio) values. Use the "**+**" button to add more time blocks:
+Apăsați „**IC**” și introduceți valorile dumneavoastră [IC](#your-aaps-profile-insulin-to-carbs-ratio). Folosiți butonul „**+**” pentru a adăuga mai multe blocuri de timp:
 
 ![IC](../images/setup-wizard/Wizard-Profile-IC.png)
 
@@ -387,15 +387,15 @@ Apăsați „**ISF**” și introduceți [valorile ISF](#your-aaps-profile-insul
 
 ![ISF](../images/setup-wizard/Wizard-Profile-ISF.png)
 
-Press "**BAS**" and enter your [basal values](#your-aaps-profile-basal-rates):
+Apăsați „**BAZALĂ**” și introduceți [valorile bazale](#your-aaps-profile-basal-rates):
 
-![BAS](../images/setup-wizard/Wizard-Profile-BAS.png)
+![BAZALĂ](../images/setup-wizard/Wizard-Profile-BAS.png)
 
 Apăsați „**ȚINTĂ**” și introduceți valorile țintă ale glicemiei.
 
-For open looping this target can be a wider range, as otherwise **AAPS** notifies you permanently to change the temporary basal rate or another setting, which can be exhausting.
+Pentru bucla deschisă, această țintă poate fi un interval mai larg, altfel **AAPS** vă notifică permanent să schimbați rata bazală temporară sau altă setare, ceea ce poate fi obositor.
 
-Mai târziu, pentru bucla închisă, veți avea, în general, o singură valoare pentru partea de sus și de jos. That makes it easier for **AAPS** to hit the target and give you better overall diabetes control.
+Mai târziu, pentru bucla închisă, veți avea, în general, o singură valoare pentru partea de sus și de jos. Astfel, îi este mai ușor **AAPS** să atingă ținta și să vă ofere un control general mai bun al diabetului.
 
 ![ȚINTĂ](../images/setup-wizard/Wizard-Profile-TARG.png)
 
@@ -403,65 +403,65 @@ Când toate cele patru file sunt valide, **pictograma de salvare** (dreapta sus)
 
 ![Pictograma de salvare](../images/setup-wizard/Wizard-Profile-SaveIcon.png)
 
-Închideți editorul cu „**X**” din colțul din stânga sus. The profile summary then shows its name, its total daily basal (∑), the units and the IC and ISF values with their graphs:
+Închideți editorul cu „**X**” din colțul din stânga sus. Rezumatul profilului afișează apoi numele acestuia, bazala zilnică totală (∑), unitățile și valorile IC și ISF cu graficele lor:
 
 ![Salvați](../images/setup-wizard/Wizard-Profile-Save.png)
 
 ```{admonition} Several defined but only one active profile
 :class: note
-You can have several profiles defined, but only one activated profile running at any given time.
+Puteți defini mai multe profiluri, dar la un moment dat rulează un singur profil activat.
 ```
 
-Apăsați butonul „**▶**” (activare) din dreapta jos. Se deschide ecranul „**Activați**”. As no insulin is in use yet, it first asks you to select the insulin you are using, so that the profile switch can record it. Butonul „**Activați**” rămâne gri până când faceți acest lucru:
+Apăsați butonul „**▶**” (activare) din dreapta jos. Se deschide ecranul „**Activați**”. Deoarece nu este încă folosită nicio insulină, mai întâi vi se cere să selectați insulina pe care o folosiți, pentru ca schimbarea de profil să o poată înregistra. Butonul „**Activați**” rămâne gri până când faceți acest lucru:
 
 ![Selectați mai întâi insulina](../images/setup-wizard/Wizard-Profile-Switch-NoInsulin.png)
 
-Apăsați „**Selectați insulina**” și alegeți insulina pe care ați configurat-o mai devreme. Leave the percentage at 100 % and press "**Activate**":
+Apăsați „**Selectați insulina**” și alegeți insulina pe care ați configurat-o mai devreme. Lăsați procentul la 100 % și apăsați „**Activați**”:
 
 ![Activați](../images/setup-wizard/Wizard-Profile-Activate.png)
 
-Apare un dialog de schimbare de profil. In this case let it stay as preset and confirm with "**OK**":
+Apare un dialog de schimbare de profil. În acest caz, lăsați-l așa cum este presetat și confirmați cu „**OK**”:
 
 ```{admonition} Profile switch dialog
 :class: note
-You will learn later how to use this general dialog to handle situations like illness or sport, where you need to change your profile to suit the circumstances.
+Veți învăța mai târziu cum să folosiți acest dialog general pentru a gestiona situații precum boala sau sportul, în care trebuie să schimbați profilul în funcție de circumstanțe.
 ```
 
-![Switch](../images/setup-wizard/Wizard-Profile-Switch.png)
+![Comutare](../images/setup-wizard/Wizard-Profile-Switch.png)
 
-Your profile is now active. Apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
+Profilul dumneavoastră este acum activ. Apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 
 ## Pompa de insulină
 
-Acum selectați pompa de insulină. Please read the documentation for your [insulin pump](../Getting-Started/CompatiblePumps.md).
+Acum selectați pompa de insulină. Citiți documentația pentru [pompa de insulină](../Getting-Started/CompatiblePumps.md) dumneavoastră.
 
-Scroll the list and select your pump. In this example we use the "**Virtual Pump**", which is useful while you are still learning and have not connected a real pump yet:
+Derulați lista și selectați pompa dumneavoastră. În acest exemplu folosim „**Pompă virtuală**”, utilă cât timp încă învățați și nu ați conectat încă o pompă reală:
 
 ![Pompă](../images/setup-wizard/Wizard-Pump.png)
 
 Sunt acceptate multe pompe — derulați în jos pentru a o găsi pe a dumneavoastră:
 
-![Pump more](../images/setup-wizard/Wizard-Pump-More.png)
+![Pompe, mai multe](../images/setup-wizard/Wizard-Pump-More.png)
 
-When you select a real pump, **AAPS** asks for a confirmation, because it will copy the basal rates of your profile to the pump and overwrite the basal rates stored there. Press "**OK**" only if the basal rates in your **AAPS** profile are correct; otherwise press "**Cancel**" and switch to the pump later:
+Când selectați o pompă reală, **AAPS** cere o confirmare, deoarece va copia ratele bazale din profilul dumneavoastră în pompă și va suprascrie ratele bazale stocate acolo. Apăsați „**OK**” doar dacă ratele bazale din profilul dumneavoastră **AAPS** sunt corecte; altfel apăsați „**Anulați**” și treceți la pompă mai târziu:
 
-![Confirmation when selecting a hardware pump](../images/setup-wizard/Wizard-Pump-Confirmation.png)
+![Confirmarea la selectarea unei pompe fizice](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
 Dacă pompa selectată comunică prin Bluetooth, **AAPS** cere permisiunea de a se conecta la dispozitivele din apropiere după ce terminați asistentul (vedeți [Permisiunea Bluetooth](#setup-wizard-bluetooth-permission)).
 
-If you have already set up your profile and know how to connect your pump, feel free to connect it now. Otherwise leave it on **Virtual Pump** for the moment — you can change it anytime, or leave the Setup Wizard using the arrow in the top left corner and let **AAPS** first show you some blood glucose values.
+Dacă ați configurat deja profilul și știți cum să vă conectați pompa, o puteți conecta acum. Altfel, lăsați deocamdată **Pompă virtuală** — o puteți schimba oricând sau puteți ieși din Asistentul de configurare cu săgeata din colțul din stânga sus și puteți lăsa **AAPS** să vă arate mai întâi câteva valori ale glicemiei.
 
 Apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 
 ## Algoritm APS
 
-Utilizați algoritmul OpenAPS SMB ca algoritm APS. Despite the name, the SMB feature of the algorithm is disabled until you are familiar with AAPS and have worked through the first objectives. OpenAPS SMB is newer and generally better than OpenAPS AMA anyway.
+Utilizați algoritmul OpenAPS SMB ca algoritm APS. În ciuda numelui, funcția SMB a algoritmului este dezactivată până când vă familiarizați cu AAPS și parcurgeți primele obiective. Oricum, OpenAPS SMB este mai nou și, în general, mai bun decât OpenAPS AMA.
 
-SMB is disabled at the start because the SMB feature reacts faster to a blood sugar increase, using a Super Micro Bolus instead of increasing the basal rate percentage. Because your profile is generally not as good in the beginning as it is after some experience, the feature is disabled at first.
+SMB este dezactivat la început, deoarece funcția SMB reacționează mai repede la o creștere a glicemiei, folosind un Super Micro Bolus în loc să mărească procentul bazalei. Deoarece profilul dumneavoastră nu este, în general, la fel de bun la început ca după o anumită experiență, funcția este dezactivată la început.
 
 ```{admonition} Only use the older algorithm **OpenAPS AMA** if you know what you are doing
 :class: note
-OpenAPS AMA is the most basic algorithm which does not support micro boluses to correct high values. There might be circumstances where it is better to use this algorithm but it is not the recommendation.
+OpenAPS AMA este cel mai simplu algoritm, care nu acceptă micro-bolusuri pentru corectarea valorilor mari. Pot exista situații în care este mai bine să folosiți acest algoritm, dar nu este recomandat.
 ```
 
 Selectați „**OpenAPS SMB**”, apoi apăsați „**Setări**” pentru a vedea detaliile:
@@ -470,21 +470,21 @@ Selectați „**OpenAPS SMB**”, apoi apăsați „**Setări**” pentru a vede
 
 Singura opțiune de aici este „**Utilizați sensibilitatea dinamică**”. Lăsați-o dezactivată și nu schimbați nimic deocamdată — doar citiți textul.
 
-Due to the limitations which are imposed by the **Objectives** you can't use either "closed loop" or "SMB features" at the moment anyway.
+Din cauza limitărilor impuse de **Obiective**, oricum nu puteți folosi acum nici „bucla închisă”, nici „funcțiile SMB”.
 
 Reveniți și apăsați „**URMĂTOR**” pentru a trece la ecranul următor:
 
-![APS settings](../images/setup-wizard/Wizard-APS-Settings.png)
+![Setările APS](../images/setup-wizard/Wizard-APS-Settings.png)
 
 ## Detectare sensibilitate
 
-Leave "**Sensitivity Oref1**" selected as the standard sensitivity plugin:
+Lăsați „**Sensibilitate Oref1**” selectat ca modul standard de sensibilitate:
 
 ![Sensibilitate](../images/setup-wizard/Wizard-Sensitivity.png)
 
-If you press "**Settings**" you can review the absorption settings; the defaults (_e.g._ a 6 h absorption cutoff) are fine for now.
+Dacă apăsați „**Setări**”, puteți revizui setările de absorbție; valorile implicite (_de exemplu_ o limită de absorbție de 6 h) sunt bune deocamdată.
 
-![Sensitivity settings](../images/setup-wizard/Wizard-Sensitivity-Settings.png)
+![Setările de sensibilitate](../images/setup-wizard/Wizard-Sensitivity-Settings.png)
 
 Apăsați „**URMĂTOR**” pentru a trece la ecranul următor.
 
@@ -500,33 +500,33 @@ Aici începem Obiectivul 1, chiar dacă deocamdată configurația noastră nu es
 
 Apăsați butonul „**Start**” al **Obiectivului 1**:
 
-![Objectives list](../images/setup-wizard/Wizard-Objectives-List.png)
+![Lista de obiective](../images/setup-wizard/Wizard-Objectives-List.png)
 
-The objective expands to show its individual checks. Puteți vedea că ați făcut deja unele progrese, în timp ce alte elemente mai trebuie făcute:
+Obiectivul se extinde și afișează verificările sale individuale. Puteți vedea că ați făcut deja unele progrese, în timp ce alte elemente mai trebuie făcute:
 
-![Objective started](../images/setup-wizard/Wizard-Objectives-Started.png)
+![Obiectiv pornit](../images/setup-wizard/Wizard-Objectives-Started.png)
 
-Go back, then press "**FINISH**" to complete the Setup Wizard:
+Reveniți, apoi apăsați „**FINALIZAȚI**” pentru a încheia Asistentul de configurare:
 
 ![Finalizați](../images/setup-wizard/Wizard-Objectives-Finish.png)
 
-After pressing "**FINISH**" you arrive at the main screen of **AAPS**. A "**Notification**" panel may open with information messages, for example about the profile switch you just made — press "**Dismiss**" below each message to clear it.
+După ce apăsați „**FINALIZAȚI**” ajungeți pe ecranul principal al **AAPS**. S-ar putea să se deschidă un panou „**Notificare**” cu mesaje informative, de exemplu despre schimbarea de profil pe care tocmai ați făcut-o — apăsați „**Renunțați**” sub fiecare mesaj pentru a-l șterge.
 
-If you accidentally leave the Setup Wizard at any point, you can either simply re-start the Wizard, or change the [configuration of the AAPS loop](../SettingUpAaps/ChangeAapsConfiguration.md) manually.
+Dacă ieșiți accidental din Asistentul de configurare în orice moment, puteți fie să reporniți pur și simplu asistentul, fie să schimbați manual [configurația buclei AAPS](../SettingUpAaps/ChangeAapsConfiguration.md).
 
 (setup-wizard-bluetooth-permission)=
 ## Bluetooth permission
 
-If you select a pump that connects over Bluetooth (for example **Omnipod Dash**), a banner reminds you that **AAPS** needs Bluetooth permission. You can press "**Dismiss**" for now — the permission is granted after you finish the Wizard:
+Dacă selectați o pompă care se conectează prin Bluetooth (de exemplu **Omnipod Dash**), un banner vă reamintește că **AAPS** are nevoie de permisiunea Bluetooth. Puteți apăsa „**Renunțați**” deocamdată — permisiunea se acordă după ce încheiați Asistentul:
 
-![Bluetooth needed](../images/setup-wizard/Wizard-Pump-Bluetooth.png)
+![Bluetooth necesar](../images/setup-wizard/Wizard-Pump-Bluetooth.png)
 
-Once the Setup Wizard is finished, the **AAPS** main screen shows a "**Permissions Required**" panel. Celelalte permisiuni sunt deja acordate; apăsați „**Acordați**” lângă „**Bluetooth**”:
+După ce Asistentul de configurare s-a încheiat, ecranul principal **AAPS** afișează un panou „**Permisiuni necesare**”. Celelalte permisiuni sunt deja acordate; apăsați „**Acordați**” lângă „**Bluetooth**”:
 
-![Bluetooth Grant](../images/setup-wizard/Wizard-Bluetooth-Permission.png)
+![Acordarea Bluetooth](../images/setup-wizard/Wizard-Bluetooth-Permission.png)
 
-Select "**Allow**" so **AAPS** can find and connect to your pump:
+Selectați „**Permiteți**” pentru ca **AAPS** să poată găsi și conecta pompa dumneavoastră:
 
-![Bluetooth Allow](../images/setup-wizard/Wizard-Bluetooth-Allow.png)
+![Permiterea Bluetooth](../images/setup-wizard/Wizard-Bluetooth-Allow.png)
 
-If your **AAPS** loop is now fully setup, please move on to the next section ["Completing the objectives"](../SettingUpAaps/CompletingTheObjectives.md).
+Dacă bucla dumneavoastră **AAPS** este acum complet configurată, treceți la secțiunea următoare, [„Obiective”](../SettingUpAaps/CompletingTheObjectives.md).
