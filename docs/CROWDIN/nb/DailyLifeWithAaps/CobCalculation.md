@@ -65,13 +65,14 @@ I skjermbildet ovenfor ble karbohydratopptaket 66 % av tiden beregnet med min_5m
 - Vær forsiktig så du ikke gir for mye insulin eller stabler insulin!
 
 
+(cob-calculation-why-not-detected)=
 ### Hvorfor beregner ikke algoritmen COB riktig?
 
 Dette kan skyldes:
 - Du kan ha overvurdert karbohydratene da du registrerte dem.
 - Aktivitet / trening etter forrige måltid.
 - I:C må justeres.
-- Verdien for min_5m_carbimpact er feil (anbefalt er 8 med SMB, 3 med AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Manuell korrigering av registrerte karbohydrater
