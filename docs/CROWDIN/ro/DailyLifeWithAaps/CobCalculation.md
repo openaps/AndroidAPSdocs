@@ -2,7 +2,7 @@
 
 ## Cum calculează AAPS valoarea COB?
 
-When carbs are entered by the user as part of a meal entry or carb correction, **AAPS** will add this calculation to the current carbs on board (**COB**). **AAPS** then calculates the user’s carbs’ absorption based on observed deviations to the user’s **BG** values. Viteza de absorbție depinde de factorul de sensibilitate la carbohidrați (**CSF**). This is not a feature within the user’s **Profile** but is calculated by **AAPS** according to **ISF/I:C** setup, and is determined by how many mg/dL 1 g of carbs will raise the user’s **BG**.
+Când utilizatorul introduce carbohidrați ca parte a unei mese sau a unei corecții cu carbohidrați, **AAPS** adaugă această valoare la carbohidrații activi (**COB**) curenți. **AAPS** calculează apoi absorbția carbohidraților utilizatorului pe baza abaterilor observate ale valorilor **glicemiei** utilizatorului. Viteza de absorbție depinde de factorul de sensibilitate la carbohidrați (**CSF**). Aceasta nu este o setare din **profilul** utilizatorului, ci este calculată de **AAPS** pe baza configurării **ISF/I:C** și depinde de câți mg/dL crește **glicemia** utilizatorului la 1 g de carbohidrați.
 
 ## Factorul de sensibilitate la carbohidrați
 
@@ -10,7 +10,7 @@ Formula folosită de **AAPS** este:
 
 - absorbed_carbs = deviation * ic / isf.
 
-The effect on the user’s **Profile** will:
+Efectul asupra **profilului** utilizatorului va fi:
 
 - _creșterea_ **IC** - crește cantitatea de carbohidrați absorbiți la fiecare 5 minute și astfel scurtează timpul total de absorbție;
 
@@ -18,9 +18,9 @@ The effect on the user’s **Profile** will:
 
 - _schimbarea_ **Procentajului profilului** - crește/scade ambele valori și astfel nu are niciun efect asupra timpului de absorbție a carbohidraților.
 
-De exemplu, dacă în **Profilul** utilizatorului **ISF** este 100 și **I:C** este 5, factorul de sensibilitate la carbohidrați al utilizatorului este 20. For every 20 mg/dL the user’s **BG** goes up, 1 g of carbs will be calculated as absorbed by **AAPS**. Positive **IOB** also affects the **COB** calculation. So, if **AAPS** predicts the user’s **BG** to go down by 20 mg/dL because of **IOB** and it instead stayed flat, **AAPS** would also calculate 1 g of carbs as absorbed.
+De exemplu, dacă în **Profilul** utilizatorului **ISF** este 100 și **I:C** este 5, factorul de sensibilitate la carbohidrați al utilizatorului este 20. La fiecare creștere cu 20 mg/dL a **glicemiei** utilizatorului, **AAPS** consideră absorbit 1 g de carbohidrați. **IOB** pozitiv influențează și el calculul **COB**. Astfel, dacă **AAPS** prevede că **glicemia** utilizatorului va scădea cu 20 mg/dL din cauza **IOB**, iar ea a rămas stabilă, **AAPS** va considera tot 1 g de carbohidrați absorbit.
 
-Carbs will also be absorbed via the methods described below based on which sensitivity algorithm has been selected within the user's **AAPS**.
+Carbohidrații vor fi absorbiți și prin metodele descrise mai jos, în funcție de algoritmul de sensibilitate selectat în **AAPS**-ul utilizatorului.
 
 ## Sensibilitate la carbohidrați - Oref1
 
@@ -28,11 +28,11 @@ Carbohidrații neabsorbiți sunt ignorați după timpul specificat:
 
 ![Oref1](../images/cob_oref0_orange_II.png)
 
-![COB graph with Oref1 cut-off](../images/cob_oref0_orange_I.png)
+![Graficul COB cu limitarea Oref1](../images/cob_oref0_orange_I.png)
 
 ```{admonition} Older screenshot
 :class: note
-The screenshot above is from an earlier **AAPS** version — in **AAPS** 4 the graphs look slightly different, but the **COB** graph carries the same information.
+Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS** — în **AAPS** 4 graficele arată puțin diferit, dar graficul **COB** conține aceleași informații.
 ```
 
 
@@ -42,33 +42,33 @@ Absorbția este calculată astfel încât COB = 0 după timpul specificat:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-If minimal carbs absorption (min_5m_carbimpact) is used instead of value calculated from **BG** deviations, an orange dot appears on the **COB** graph.
+Dacă se folosește absorbția minimă de carbohidrați (min_5m_carbimpact) în loc de valoarea calculată din abaterile **glicemiei**, apare un punct portocaliu pe graficul **COB**.
 
 (CobCalculation-detection-of-wrong-cob-values)=
 ## Detectarea unor valori COB greșite
 
-**AAPS** va avertiza utilizatorul dacă acesta este pe cale să facă un bolus cu **COB** de la o masă anterioară, dacă algoritmul consideră că valoarea **COB** calculată acum este incorectă. In this case it will give the user an additional hint on the confirmation screen after usage of bolus wizard.
+**AAPS** va avertiza utilizatorul dacă acesta este pe cale să facă un bolus cu **COB** de la o masă anterioară, dacă algoritmul consideră că valoarea **COB** calculată acum este incorectă. În acest caz, utilizatorul primește un indiciu suplimentar pe ecranul de confirmare după folosirea asistentului de bolusare.
 
-### How does AAPS detect wrong COB values?
+### Cum detectează AAPS valorile COB greșite?
 
-Ordinarily __AAPS__ detects carb absorption through **BG** deviations. In case the user has entered carbs but **AAPS** cannot detect their estimated absorption through **BG** deviations, it will use the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) method to calculate the absorption instead (so called ‘fallback’). As this method calculates only the minimal carb absorption without considering **BG** deviations, it might lead to incorrect COB values.
+În mod obișnuit, __AAPS__ detectează absorbția carbohidraților prin abaterile **glicemiei**. Dacă utilizatorul a introdus carbohidrați, dar **AAPS** nu poate detecta absorbția lor estimată prin abaterile **glicemiei**, va folosi în schimb metoda [min_5m_carbimpact](#Preferences-min_5m_carbimpact) pentru a calcula absorbția (așa-numita „soluție de rezervă”). Deoarece această metodă calculează doar absorbția minimă de carbohidrați, fără a ține cont de abaterile **glicemiei**, poate duce la valori COB incorecte.
 
 ![Sugestie despre o valoare COB greșită](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
-In the screenshot above, 66% of time the carb absorption was calculated by the min_5m_carbimpact instead of the value detected from deviations. This indicates that the user may have had less **COB** than calculated by the algorithm.
+În captura de ecran de mai sus, în 66% din timp absorbția carbohidraților a fost calculată cu min_5m_carbimpact, în loc de valoarea detectată din abateri. Aceasta arată că utilizatorul ar fi putut avea mai puțini **COB** decât cei calculați de algoritm.
 
 ### Cum să vă descurcați cu acest avertisment?
 
-- Consider cancelling the treatment - press ‘Cancel’ instead of OK.
-- Calculate your upcoming meal again with bolus wizard leaving **COB** unticked.
+- Luați în considerare anularea tratamentului - apăsați pe „Renunțați”, nu pe OK.
+- Calculați din nou masa următoare cu asistentul de bolusare, lăsând **COB** nebifat.
 - Dacă aveți nevoie de un bolus de corecție, introduceți-l manual.
 - Aveți grijă să nu supradozați și să nu acumulați insulină (insulin stacking)!
 
 
 ### De ce algoritmul nu detectează corect COB?
 
-This could be because:
-- Potentially the user overestimated carbs when entering them.
+Acest lucru se poate datora faptului că:
+- Este posibil ca utilizatorul să fi supraestimat carbohidrații la introducere.
 - Activitate / exerciții fizice după masa anterioară.
 - Raportul carbohidrați insulină necesită ajustare.
 - Valoarea pentru min_5m_carbimpact este greșită (recomandată este de 8 cu SMB, 3 cu AMA).
@@ -76,23 +76,23 @@ This could be because:
 
 ## Corecție manuală a carbohidraților introduși
 
-If carbs are over or underestimated this can be corrected through the **Treatments history** screen as described [here](#screens-bolus-carbs).
+Dacă carbohidrații sunt supraestimați sau subestimați, se poate corecta din ecranul **Istoricul tratamentelor**, așa cum este descris [aici](#screens-bolus-carbs).
 
 
-## Carb correction - how to delete a Carb entry from Treatments
+## Corecția carbohidraților - cum ștergeți o intrare de carbohidrați din Tratamente
 
 
-The **Treatments history** screen can be used to correct a faulty carb entry by deleting it. This may be because the user over or underestimated the carb entry:
+Ecranul **Istoricul tratamentelor** poate fi folosit pentru a corecta o intrare greșită de carbohidrați prin ștergerea ei. Acest lucru se poate datora faptului că utilizatorul a supraestimat sau a subestimat carbohidrații introduși:
 
-![Deleting a carb entry from Treatments history](../images/treatments_history_delete_carbs.png)
+![Ștergerea unei intrări de carbohidrați din Istoricul tratamentelor](../images/treatments_history_delete_carbs.png)
 
-1. Check and remember actual **COB** and **IOB** on the **AAPS** main screen.
-2. Deschideți **Istoricul tratamentelor** (meniul lateral → *Istoricul tratamentelor*), fila **Carbohidrați și bolusuri**. Depending on the pump, the carbs might show together with insulin in one line or as a separate entry (e.g. with Dana RS).
-3. **Long-press** the faulty carb entry — the list switches to **selection mode** with a checkbox on every line, and the entry is ticked (marked **1** above). Tick any further entries you want to remove as well.
-4. Tap the **🗑 Delete** icon in the top bar (marked **2**) and confirm — the confirmation dialog lists exactly what will be removed.
-5. Make sure carbs are removed successfully by checking **COB** on the **AAPS** main screen again.
-6. Do the same for **IOB** if there is just one line including carbs and insulin.
-7. If carbs are not removed as intended and additional carbs are added as explained in this section, the **COB** entry will be too high and this could lead to **AAPS** delivering too much insulin.
-8. Enter the correct carbs amount through the **Carbs** dialog (**Treatments** → **Carbs**) and set the correct event time.
-9. If there was just one line including carbs and insulin the user should also re-add the amount of insulin. Make sure to set the correct event time and check **IOB** on the main screen after confirming the new entry.
+1. Verificați și rețineți valorile actuale **COB** și **IOB** de pe ecranul principal **AAPS**.
+2. Deschideți **Istoricul tratamentelor** (meniul lateral → *Istoricul tratamentelor*), fila **Carbohidrați și bolusuri**. În funcție de pompă, carbohidrații pot apărea pe același rând cu insulina sau ca intrare separată (de exemplu la Dana RS).
+3. Apăsați **lung** pe intrarea de carbohidrați greșită — lista trece în **modul de selectare**, cu o casetă de bifare pe fiecare rând, iar intrarea este bifată (marcată cu **1** mai sus). Bifați și alte intrări pe care doriți să le eliminați.
+4. Apăsați pictograma **🗑 Ștergeți** din bara de sus (marcată cu **2**) și confirmați — dialogul de confirmare enumeră exact ce va fi eliminat.
+5. Asigurați-vă că carbohidrații au fost eliminați, verificând din nou **COB** pe ecranul principal **AAPS**.
+6. Faceți la fel pentru **IOB** dacă există un singur rând care include carbohidrați și insulină.
+7. Dacă carbohidrații nu sunt eliminați așa cum trebuie și se adaugă carbohidrați suplimentari, așa cum se explică în această secțiune, valoarea **COB** va fi prea mare și **AAPS** ar putea administra prea multă insulină.
+8. Introduceți cantitatea corectă de carbohidrați prin dialogul **Carbohidrați** (**Tratamente** → **Carbohidrați**) și setați ora corectă a evenimentului.
+9. Dacă a existat un singur rând care includea carbohidrați și insulină, utilizatorul ar trebui să adauge din nou și cantitatea de insulină. Setați ora corectă a evenimentului și verificați **IOB** pe ecranul principal după confirmarea noii intrări.
 
