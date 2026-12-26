@@ -16,9 +16,17 @@ Ces instructions expliquent comment configurer la pompe à insuline Equil.
 * Les changements d'heure d'été et de fuseau horaire doivent être faits à la main.
 
 ## Configuration matérielle et logicielle requise
-* **Matériel Equil compatible**
+* **Compatible Equil hardware**
 
-  Actuellement, les Equil 5.3 et 5.4 sont prises en charge.
+  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+
+  | Serial number starts with | Firmware      |
+  | ------------------------- | ------------- |
+  | A, D, 0, 1 or 3           | 5.3 or higher |
+  | A                         | 2.x           |
+  | 6, 7, 8 or 9              | 1.0 or higher |
+
+  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
 
 * **AAPS** compilé et installé en suivant les instructions [Compilation d'AAPS](../SettingUpAaps/BuildingAaps.md)
 
