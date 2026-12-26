@@ -91,7 +91,7 @@ Tandem: t:Mobi ([svetainė](https://www.tandemdiabetes.com/))
 - Pompa turi palaikyti tam tikrą nuotolinį valdymą. (BT, radijo dažniai ir pan.)
 - Protokolas yra iššifruotas, aprašytas ar pan.
 
-**Minimal requirement**
+**Minimalūs reikalavimai**
 
 - Nustatyti laikiną valandinę bazę
 - Gauti būseną
