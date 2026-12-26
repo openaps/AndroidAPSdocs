@@ -176,9 +176,9 @@ HbA1c: 基于 CGM 测量平均值估算的糖化血红蛋白值。此为指示�
 此标签页显示记录在 **AAPS** 中的所有备注和护理记录条目。
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
-### Running mode
+### 运行模式
 
-![Running mode](../images/Maintenance/TreatmentsView6.png)
+![运行模式](../images/Maintenance/TreatmentsView6.png)
 
 此选项卡显示[闭环状态](#AapsScreens-loop-status)变化的历史记录：开环、闭环、LGS、暂停、断开连接。
 
