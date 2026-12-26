@@ -180,7 +180,7 @@ Esta configuração está disponível quando "Usar sensibilidade dinâmica" ou "
 
 ### Ativar SMB
 
-Ative esta opção para usar a função SMB. Se ela estiver desativada, nenhum **SMB** será dado.
+Ative esta opção para usar a função SMB. Se ela estiver desativada, nenhum **SMB** será dado. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Quando ele está ativado, novas configurações ficam disponíveis.
 
