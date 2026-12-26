@@ -65,13 +65,14 @@ Pirmiau pateiktoje ekrano kopijoje 66 % laiko angliavandenių įsisavinimas buvo
 - Būkite atsargūs: venkite insulino perdozavimo ir dozių poveikio susidėjimo!
 
 
+(cob-calculation-why-not-detected)=
 ### Kodėl algoritmas nenustato AAO teisingai?
 
 Taip galėjo nutikti dėl šių priežasčių:
 - Galbūt naudotojas įvesdamas nurodė per didelį angliavandenių kiekį.
 - Aktyvumas / pratimai po prieš tai buvusio valgio.
 - Reikia pakoreguoti IA.
-- Klaidinga min_5m_carbimpact reikšmė (rekomenduojama 8 su SMB, 3 su AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Įvestų angliavandenių koregavimas rankiniu būdu
