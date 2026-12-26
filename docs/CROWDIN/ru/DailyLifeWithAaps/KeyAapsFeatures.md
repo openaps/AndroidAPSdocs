@@ -180,7 +180,7 @@ Autosens отслеживает отклонения гликемии в кро�
 
 ### Включить супер микро болюсы SMB
 
-Включите, чтобы использовать функционал SMB. Если этот параметр выключен, **SMB** не подаются.
+Включите, чтобы использовать функционал SMB. Если этот параметр выключен, **SMB** не подаются. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 При ее включении становятся доступными новые настройки.
 
