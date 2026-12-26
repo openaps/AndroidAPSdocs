@@ -65,13 +65,14 @@ Na snímku obrazovky výše se 66 % času počítalo vstřebávání sacharidů 
 - Dejte pozor, abyste se nepředávkovali a nevrstvili inzulín!
 
 
+(cob-calculation-why-not-detected)=
 ### Proč algoritmus nedetekuje COB správně?
 
 Může to být proto, že:
 - Uživatel možná při zadávání sacharidů jejich množství přecenil.
 - Aktivita / cvičení po předchozím jídle.
 - Inzulínosacharidový poměr (I:C) je potřeba upravit.
-- Hodnota pro min_5m_carbimpact je chybná (doporučeno je 8 s SMB, 3 s AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Ruční korekce zadaných sacharidů
