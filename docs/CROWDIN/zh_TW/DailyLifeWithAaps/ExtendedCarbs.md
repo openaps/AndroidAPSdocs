@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 如果使用[TBR 模擬](#Accu-Chek-Insight-Pump-settings-in-aaps)，Insight 幫浦將*無法使用*延長注射功能。
 
-延長注射執行期間，循環系統會以**開放迴路**模式運作（主畫面上的循環圖示會變更）。延長注射結束後，閉迴路會自動重新啟用：
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![延長注射執行期間，主畫面上的開放迴路圖示](../images/extended_bolus_main_screen.png)
 
