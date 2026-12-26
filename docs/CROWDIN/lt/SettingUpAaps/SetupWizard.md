@@ -341,7 +341,7 @@ Kai pasirenkate šaltinį, jo kortelė išsiskleidžia ir rodo "**Atidaryti įsk
 Pasirinkę spauskite „**TOLIAU**“, kad pereitumėte į kitą ekraną.
 
 (setup-wizard-profile)=
-## Profile
+## Profilis
 
 Dabar pereiname prie labai svarbios Sąrankos vedlio dalies.
 
@@ -358,7 +358,7 @@ Jei robotas gauna neteisingus duomenis, jis klys – nuolat. **AAPS** gali dirbt
 
 Spauskite mygtuką „**Profilis**“, kad atidarytumėte profilio redaktorių:
 
-![Profile](../images/setup-wizard/Wizard-Profile.png)
+![Profilis](../images/setup-wizard/Wizard-Profile.png)
 
 Redaktorius atsidaro tuščias („Nėra įrašų“). Spauskite mygtuką „**+**“ apačioje, kad sukurtumėte naują profilį:
 
