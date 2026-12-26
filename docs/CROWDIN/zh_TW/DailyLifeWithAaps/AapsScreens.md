@@ -19,27 +19,36 @@
 * **搜尋列**可搜尋設定、對話方塊及說明文件，只要開始輸入即可（請參閱[全域搜尋](../DailyLifeWithAaps/GlobalSearch.md)）。
 * 點選右側的**設定**（齒輪）圖示，即可開啟所有[設定](../SettingUpAaps/Preferences.md)。
 
-手機直立時，**AAPS** 啟動時會顯示頂端列，之後會將它隱藏，讓血糖和圖表有更多空間：
+The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
 
 * 在螢幕頂端**向下滑動**即可再次顯示，**向上滑動**即可隱藏。搜尋開啟時，頂端列會保持顯示。
-* 頂端列隱藏時，版本資訊列左側、血糖圓圈上方會保留一個小型**選單**按鈕（☰）。點選此按鈕即可開啟選單：選單後方會重新顯示頂端列，因此關閉選單後就能使用搜尋和設定。
+* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
 * 只有選單按鈕能開啟選單。從螢幕左側邊緣滑動不會開啟選單，因此您可以將圖表往過去拖曳，不必擔心誤開選單。
 
-手機直立時，血糖、旁邊的小標籤、[AAPSClient](../RemoteFeatures/AapsClient.md) 狀態卡片和[狀態燈](#aaps-screens-status-lights)會固定在螢幕頂端。只有圖表會在它們下方捲動。
+On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. 只有圖表會在它們下方捲動。
 
-橫向顯示或使用小視窗（分割畫面）時，這些列會在一段時間後自行隱藏。從頂端向下滑動即可顯示，或點選血糖欄左上方的小型選單按鈕。
+In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
 
 (aaps-screens-profile--target)=
 
 ### 區塊 B－狀態區
 
+The status block is the top of the main screen:
+
+* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
+* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
+* Beside BG, **IOB** and **COB** are shown as big numbers.
+* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+
+On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+
 #### 目前血糖值
 
-左側的大圓圈會顯示 CGM 最近一次的血糖讀取值，以及與前一次讀取值的差異（變化量）和讀取值的時間。
+左側的大圓圈會顯示 CGM 最近一次的血糖讀取值，以及與前一次讀取值的差異（變化量）和讀取值的時間。 When the reading is too old, the BG value is struck through.
+
+The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
 
 收到新的讀取值時，**AAPS** 進行計算期間，血糖圓圈內的細灰色圓環會從頂端順時針擴大。計算完成後，IOB、COB 和預測值就會更新至這筆讀取值。
-
-血糖圓圈旁的小標籤沒有彩色背景，狀態會以圖示和文字顯示。具有結束時間的小標籤（臨時運作模式、設定檔切換、臨時目標或臨時基礎率）會有淡色底軌，並隨時間經過逐漸覆上較深的顏色，就像進度列一樣。只有發生問題時才會顯示彩色背景，例如沒有設定檔、循環暫停或幫浦中斷連線。
 
 血糖值的顏色反映了對定義的[範圍](#Preferences-range-for-visualization)的狀態。
 
@@ -55,18 +64,27 @@
 
 ![循環狀態](../images/main/main_loop_status.png)
 
-血糖圓圈旁的圖示會顯示循環的運作模式（由上至下，如圖所示）：
+The running mode of the loop is shown in two places:
 
-1. 綠色圓圈 = [封閉循環](#KeyAapsFeatures-ClosedLoop)，循環執行中
-2. 紫色虛線圓圈 = [低血糖暫停（LGS）](#KeyAapsFeatures-LGS)
-3. 藍色虛線圓圈 = [開放循環](#KeyAapsFeatures-OpenLoop)
-4. 紅色圓圈內有叉號＝循環已停用（持續無法運作）
-5. 紅色暫停圖示＝循環已暫停（暫時停止，但仍會注射基礎胰島素）；圖示旁會顯示剩餘時間
-6. 灰色圓圈內有插頭＝幫浦已中斷連線（暫時完全不注射胰島素）；圖示旁會顯示剩餘時間
+* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
+* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
 
-啟用 [SMB](#Open-APS-features-super-micro-bolus-smb) 時，運作模式圖示的角落會顯示一個小型藍色三角形。
+The colors of the running modes:
 
-點選圖示即可開啟循環對話方塊。對話方塊的內容會依目前狀態而有所不同：
+1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
+2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
+3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
+4. Red = loop disabled (not working permanently)
+5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
+6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+
+In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+
+* **filled** triangle: SMB is on and can be given now
+* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
+* **no** triangle: SMB is off
+
+Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. 對話方塊的內容會依目前狀態而有所不同：
 
 * 循環**運作中**（閉合、開放或 LGS）時，您可以切換運作模式（閉合循環、低血糖暫停、開放循環或停用循環）、**暫停**循環，或讓幫浦**中斷連線**一段指定時間。
 * 循環**已停用**時，您可以選擇運作模式重新啟用循環，或讓幫浦中斷連線。
@@ -109,11 +127,11 @@
 
 ![循環停用時的主畫面](../images/main/main_screen_loop_disabled.png)
 
-循環已暫停－圖示旁會顯示剩餘時間：
+Loop suspended — the remaining time is shown in the pill:
 
 ![循環暫停時的主畫面](../images/main/main_screen_loop_suspended.png)
 
-幫浦已中斷連線－圖示旁會顯示剩餘時間。治療按鈕仍會顯示在快速啟動工具列中，因此您仍可記錄使用注射筆注射的胰島素或攝取的碳水化合物：
+Pump disconnected — the remaining time is shown in the pill. 治療按鈕仍會顯示在快速啟動工具列中，因此您仍可記錄使用注射筆注射的胰島素或攝取的碳水化合物：
 
 ![幫浦中斷連線時的主畫面](../images/main/main_screen_pump_disconnected.png)
 
@@ -132,11 +150,11 @@
     
     紅色警示圖示表示您必須立即採取行動：您收到**重複的血糖資料**，導致循環無法正常運作。 **AAPS** 無法根據重複的讀取值可靠地計算血糖趨勢，因此會停止修正。
     
-    如果循環原本處於閉合狀態，**AAPS** 會切換至[低血糖暫停（LGS）](#KeyAapsFeatures-LGS)模式：循環圖示會變成紫色。
+    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
     
-      ![重複的血糖資料：LGS 循環圖示，以及帶有紅色警示標記的血糖來源捷徑](../images/bg_warn_red.png)
+      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
     
-    按下循環圖示：頂端的**限制條件**卡片會說明原因：「BgQualityCheck：血糖來源的數值重複，因此使用 LGS 模式」。
+    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
     
       ![執行模式對話方塊：因數值重複而使用 LGS](../images/main/bg_doubled_constraint.png)
     
@@ -163,7 +181,7 @@
 
     {admonition} 請自行切回閉合循環
     :class: important
-    重複項目移除後，**AAPS** 不會自行切回**閉合循環**。按下主畫面上的循環圖示，再次選取**閉合循環**。
+    重複項目移除後，**AAPS** 不會自行切回**閉合循環**。 Tap the BG circle on the main screen and select **Closed Loop** again.
 
 ##### 血糖資料無變化
 
@@ -173,30 +191,36 @@
 
 讀取值以不規則的間隔傳入或有部分讀取值遺失時，**AAPS** 會根據現有讀取值重新計算每 5 分鐘的數值。例如，更換感測器後可能會發生這種情況；Libre 感測器也可能每隔幾小時就會有一兩分鐘的時間偏移。循環會繼續運作，您不需要採取任何行動。 **AAPS** 4 不再針對此情況顯示黃色警示圖示。
 
+(aaps-screens-current-profile)=
+
 #### 目前的設定檔
 
-目前使用的設定檔會顯示在星形圖示旁邊。
+The current profile is displayed in the pill at the top, next to the star icon.
 
-點選設定檔名稱即可開啟[設定檔畫面](#aaps-screens-profile)，查看設定檔詳細資訊，並[切換不同的設定檔](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)。
+點選設定檔名稱即可開啟[設定檔畫面](#aaps-screens-profile)，查看設定檔詳細資訊，並[切換不同的設定檔](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)。 While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
 
 若要**變更設定檔百分比**（以及持續時間），請點選設定檔名稱，再點選設定檔畫面右下角的圓形 **▶**（啟動）按鈕。在 **AAPS** 3.x 中，長按設定檔名稱會開啟此畫面；在 **AAPS** 4 中，長按則不會有任何作用。操作步驟：[變更設定檔百分比](#ProfileSwitch-change-percentage)。
 
 ![目前有設定檔切換正在執行的設定檔](../images/main/main_profile_switch.png)
 
 1. 平時顯示已啟用的標準設定檔。
-2. 設定檔切換的指定百分比為 90%，剩餘時間為 9 分鐘。臨時設定檔切換運作期間，星形圖示會轉為黃色；小標籤上也會隨時間經過逐漸覆上較深的顏色。
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
 3. 設定檔切換：時間偏移 1 小時，剩餘時間為 9 分鐘。
+
+(aaps-screens-target)=
 
 #### 目標
 
 ![臨時目標剩餘時間](../images/main/main_temp_target.png)
 
-目前的目標血糖值會顯示在設定檔名稱下方。
+The current target blood glucose level is shown in the target chip, under IOB and COB.
 
-短按目標值即可開啟**[臨時目標](../DailyLifeWithAaps/TempTargets.md)**畫面。
+Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
 
 1. 一般顯示：設定檔中定義的目標範圍。
 2. 設定臨時目標時，小標籤會以所用預設值的顏色顯示其圖示，並在括號中顯示剩餘分鐘數。
+
+The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -217,19 +241,21 @@
 
 ![IOB、COB、基礎胰島素與敏感度](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **注射器**：體內胰島素（IOB）－體內仍有作用的胰島素量  
-    如果只有標準基礎胰島素持續輸注，且之前的注射沒有剩餘胰島素，體內胰島素數值就會是零。 
+1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
+    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
     * 如果最近有減少的基礎率，IOB 可能為負值。
-    * 按下此標籤即可查看注射胰島素與基礎胰島素的細分數值（圖片中的第一個對話方塊；此處顯示基礎胰島素減少一段時間後的負 IOB）。
-2. **穀物**：[體內碳水化合物（COB）](../DailyLifeWithAaps/CobCalculation.md)－先前用餐後尚未吸收的碳水化合物
-3. **臨時基礎率**小標籤會顯示 **AAPS** 目前給予的基礎率：設定檔基礎率運作時只顯示圖示；臨時基礎率啟用時則顯示設定檔基礎率的百分比（例如 **140%**）。
-4. **百分比列**會顯示目前的敏感度（[自動敏感度調整](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)）。當循環調整 ISF 時，這一列也會顯示設定檔的 ISF、箭頭，以及循環目前使用的 ISF，例如「80% 2.0 ↗ 2.5」。按下按鈕即可查看自動敏感度調整的數值和有效 ISF（圖片中的第二個對話方塊）。如果循環使用的數值與最近一次自動敏感度調整結果不同（例如臨時目標改變了你的敏感度），對話方塊也會顯示該數值，標示為**演算法中的自動敏感度調整**。關閉自動敏感度調整時，循環會沿用設定檔的 ISF，且不會顯示有效 ISF。
+    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
+2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
+    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
+    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
+3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
+4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. 如果循環使用的數值與最近一次自動敏感度調整結果不同（例如臨時目標改變了你的敏感度），對話方塊也會顯示該數值，標示為**演算法中的自動敏感度調整**。
 
-按下 IOB 標籤後開啟的 IOB 對話方塊：
+The IOB dialog, opened by tapping IOB:
 
 ![顯示注射 IOB 和基礎胰島素 IOB 的 IOB 對話方塊](../images/main/main_chip_iob.png)
 
-按下臨時基礎率小標籤，即可查看目前運作的臨時基礎率、開始時間及已運作多久：
+Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![臨時基礎率對話方塊](../images/main/main_chip_temp_basal.png)
 
@@ -237,9 +263,9 @@
 
 #### 需要碳水化合物
 
-![COB 標籤中顯示的所需碳水化合物量](../images/main/main_screen_carbs_required.png)
+![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
 
-當系統偵測到需要碳水化合物時，會提供碳水化合物建議。
+當系統偵測到需要碳水化合物時，會提供碳水化合物建議。 The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
 
 當 oref 演算法認為無法透過零基礎補救時，你需要碳水化合物來修正。
 
@@ -292,14 +318,15 @@
 
 在圖表上使用捲動和捏合縮放手勢，即可變更顯示的時間範圍。
 
-**低**和**高**標示，也就是[圖表顯示範圍](#Preferences-range-for-visualization)的上下限，會以淡紅色和黃色色帶表示。網格以淡色點呈現。
+The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. 網格以淡色點呈現。 A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
 
 此資訊也會顯示在此圖表上：
 
-* 基礎率：顯示於圖表底部、低值色帶下方（請參閱下方的[基礎率](#aaps-screens-basals)）
+* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
 * 手動注射：藍色三角形，位於血糖曲線上方並向下指向該時間點的讀取值，旁邊標示胰島素量
 * 碳水化合物紀錄：橘色三角形，位於血糖曲線下方並向上指向該時間點的讀取值，旁邊標示碳水化合物量。若餐點和注射一併輸入，會顯示為一個標記，並由讀取值分隔。
 * 三角形分為小、中、大三種尺寸，依照當天輸入量相較於最大值的大小顯示。如果該時間沒有血糖讀取值（感測器資料中斷），三角形會顯示在圖表底部。
+* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
 * [SMB](#Open-APS-features-super-micro-bolus-smb)：小型、顏色較淡的藍色三角形，位於圖表底部邊緣並朝上
 * 血糖檢查和校正：標示於各自的測量值位置，並顯示其數值及連到感測器曲線的點線，方便比較
 * 設定檔中定義或由臨時目標調整的目標值：淡灰色色帶
@@ -309,7 +336,8 @@
 
 * 循環狀態：當[運作模式](#AapsScreens-loop-status)不是閉迴路時，會以較淺的顏色顯示：藍色 = 開放迴路、紫色 = LGS、紅色 = 循環已停用、黃色 = 循環已暫停、灰色 = 幫浦已中斷連線、橘色 = 超級注射。這些狀態變更的紀錄列在[執行模式](#AapsScreens-running-mode)中。
 * 公告、運動或備註等事件，以灰色圖示表示。若圖示會彼此重疊，便會合併成一個圖示，並顯示事件數量。點選圖示或顏色即可查看其代表的內容。
-* 區域底部的點表示 **AAPS** 必須推算碳水吸收量的位置（COB 備援，請參閱[COB 計算](../DailyLifeWithAaps/CobCalculation.md)）
+
+The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
 
 點按圖表中的**血糖檢查**，即可查看讀取值和你輸入的備註。
 
@@ -411,7 +439,7 @@ AAPS 不會只根據目前的血糖值決定胰島素劑量；每次循環（約
 
 #### 基礎率
 
-基礎率以較淡的藍色顯示在血糖圖表底部，位於低值色帶下方：畫面中最高的基礎率會略高於低值標示的一半。
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
 
 一條**實心藍色**線顯示你的幫浦基礎胰島素輸送，並反應實際的輸送時間。其下方區域會以淡色填滿。
 
@@ -575,7 +603,7 @@ AAPS 不會只根據目前的血糖值決定胰島素劑量；每次循環（約
     
     ![治療工作表](../images/v4/Screens/treatments_sheet.png)
 
-* **情境** — 只有在您至少有一個[情境](../DailyLifeWithAaps/Scenes.md)，或有一條標記為**使用者操作**的**自動化**規則時，才會顯示。它會開啟一個面板，您可以從中啟動項目；目前無法啟動的項目會以灰色顯示，並附上原因。工作表頂端的**鉛筆**圖示會開啟**管理 → 情境**。
+* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. 工作表頂端的**鉛筆**圖示會開啟**管理 → 情境**。
 
 * **管理** — 集中管理**AAPS**各項設定的入口：設定檔、胰島素設定、臨時目標、快速嚮導、情境、自動化、食物、注射部位輪替、幫浦及已授權用戶端。下方還有裝置與基礎率相關操作，例如感測器安裝和臨時基礎率。部分項目只會在適用於您的設定時顯示，例如灌注／填充和更換電池會依幫浦而異；在[簡易模式](#preferences-simple-mode)中，臨時基礎率、延長注射和照護入口項目則會隱藏：
     
@@ -593,9 +621,7 @@ AAPS 不會只根據目前的血糖值決定胰島素劑量；每次循環（約
 
 點選泡泡即可開啟**通知**面板。每則訊息都會顯示發出時間。按下訊息下方的**關閉**即可移除該訊息；有些訊息會顯示其他按鈕，按下後會帶您前往需要處理的設定。
 
-![顯示一則訊息及其「關閉」按鈕的通知面板](../images/main/notification_panel.png)
-
-![通知面板](../images/main/main_notification_panel.png)
+![顯示一則訊息及其「關閉」按鈕的通知面板](../images/main/main_notification_panel.png)
 
 (bolus-wizard)= (aaps-screens-bolus-wizard)=
 
