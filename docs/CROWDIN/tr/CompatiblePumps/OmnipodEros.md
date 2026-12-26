@@ -87,7 +87,7 @@ Seçildiğinde **Omnipod Eros** kartında iki düğme görünür: **Ayarlar** ve
 
 ![Eşleştirmeden önce Omnipod pompa ekranı](../images/v4/Pumps/omnipod_pump_screen.png)
 
-### Verification of Omnipod Driver Selection
+### Omnipod Sürücü Seçiminin Doğrulanması
 
 Omnipod sürücüsünü etkinleştirdiğinizi doğrulamak için ana ekrandan **Yönet** > **Pompa** bölümünü açın. Yukarıda gösterilen **Omnipod Eros** pompa ekranını görmelisiniz. Henüz bir RileyLink eşleştirmediyseniz, **RileyLink Durumu** **Başlatılmadı**, **Pod Durumu** ise **Aktif Pod Yok** gösterir.
 
@@ -325,7 +325,7 @@ Etkin ve şu anda askıya alınmış Pod'a insülin iletimine devam etmesini bil
 
 Komut başarısız olursa, bir **Uyarı** penceresi nedeniyle birlikte "İletim devam ettirilemedi" mesajını gösterir. RileyLink bağlantısını kontrol edin ve tekrar deneyin.
 
-### Silencing Pod Alerts
+### Pod Alarmlarını Susturma
 
 *NOT - **Alarmları Sustur** düğmesi Omnipod pompa ekranında yalnızca Pod'da etkin bir uyarı varken (örneğin Pod süre sonu veya düşük rezervuar uyarısı) ve yalnızca **Pod uyarılarını otomatik olarak sustur** kapalıysa gösterilir.*
 
@@ -482,7 +482,7 @@ Bu sekme, RileyLink'in veya şu anda bağlı Pod'un her durumunu veya işlemini 
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
-##### Fields
+##### Alanlar
 
 Her kayıt şunları gösterir:
 
@@ -509,7 +509,7 @@ Sağ üstteki dişli simgesi [Omnipod ayarlarını](#OmnipodEros-omnipod-setting
 Yukarıdaki ekran görüntüsü, bu ekranın **Omnipod (POD)** sekmesi olduğu daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te bu ekran Omnipod pompa ekranıdır ve bazı alan adları ile düğmeler farklıdır.
 ```
 
-### Fields
+### Alanlar
 
 - **RileyLink Durumu:** RileyLink'in mevcut bağlantı durumunu görüntüler. Hatalar kırmızı renkte gösterilir.
 
@@ -756,7 +756,7 @@ Bolus, bazal, SMB ve GBO iletimi ve değişiklikleri için Pod'dan onay bip sesl
 - **\*SMB bip seslerini etkinleştir:** Bir SMB iletildiğinde onay biplerini etkinleştirin veya devre dışı bırakın.
 - **GBO (TBR) bip seslerini etkinleştir:** Bir GBO ayarlandığında veya iptal edildiğinde onay biplerini etkinleştirin veya devre dışı bırakın.
 
-### Alerts
+### Alarmlar
 
 Tanımlanan eşik birimlerine dayalı olarak pod sona erme, kapatma, düşük rezervuar için AAPS uyarıları ve Nightscout duyuruları sağlar.
 
@@ -768,11 +768,11 @@ Tanımlanan eşik birimlerine dayalı olarak pod sona erme, kapatma, düşük re
 - **Ünite sayısı:** Pod düşük rezervuar uyarısının tetikleneceği ünite sayısı (5 ile 50 arası, varsayılan 20).
 - **Pod uyarılarını otomatik olarak sustur:** Etkinleştirildiğinde yine de bir bildirim verilir, ancak uyarı, başladıktan sonra Pod ile ilk iletişimde otomatik olarak susturulur.
 
-### Notifications
+### Bildirimler
 
 GBO, SMB veya bolus işlemlerinin başarılı olup olmadığı belirsiz olduğunda AAPS bildirimleri ve sesli telefon uyarıları verir.
 
-*NOTE: These are notifications only, no audible beep alerts are made.*
+*NOT: Bunlar yalnızca bildirimlerdir, sesli uyarı yapılmaz.*
 
 - **\*Belirsiz GBO bildirimleri için sesi etkinleştir:** AAPS bir GBO'nun başarıyla ayarlanıp ayarlanmadığından emin olmadığında sesli bir uyarı ve görsel bildirim vermek için bu ayarı etkinleştirin veya devre dışı bırakın.
 - **\*Belirsiz SMB bildirimleri için sesi etkinleştir:** AAPS bir SMB'nin başarıyla iletilip iletilmediğinden emin olmadığında sesli bir uyarı ve görsel bildirim vermek için bu ayarı etkinleştirin veya devre dışı bırakın.
@@ -832,7 +832,7 @@ Ana ekranın [durum satırındaki](#screens-sensor-level-battery) **insülin** v
 
 ### Dolum seviyeleri
 
-**Insulin Level**
+**İnsülin Seviyesi**
 
 Omnipod Eros Pod'daki insülin miktarının bildirimi kesin değildir. Bunun nedeni, Pod'a tam olarak ne kadar insülin konduğunun bilinmemesidir; yalnızca Pod doldurulurken 2 bip sesi duyulduğunda en az 80 ünite doldurulmuş olduğu bilinir. Bir Pod en fazla 200 ünite alabilir. Hazırlama (prime) kesin bir işlem olmadığı için o da farklılık yaratabilir. Bu faktörlerin her ikisiyle birlikte, Omnipod sürücüsü rezervuarda kalan insülinin en iyi yaklaşık değerini verecek şekilde yazılmıştır.
 
@@ -854,17 +854,17 @@ Pil seviyesi bildirimi, OrangeLink, EmaLink veya DiaLink gibi pod iletişim ciha
 
 (OmnipodEros-troubleshooting)=
 
-## Troubleshooting
+## Sorun giderme
 
-### Pod Failures
+### Pod Hataları
 
-Pod'lar, Pod'un kendi donanım sorunları da dahil olmak üzere çeşitli nedenlerle ara sıra arızalanabilir. It is best practice not to call these into Insulet, since AAPS is not an approved use case. Nedeni belirlemeye yardımcı olması için [burada](https://github.com/openaps/openomni/wiki/Fault-event-codes) hata kodlarının bir listesi bulunmaktadır.
+Pod'lar, Pod'un kendi donanım sorunları da dahil olmak üzere çeşitli nedenlerle ara sıra arızalanabilir. AAPS onaylanmış bir kullanım şekli olmadığından, bunları Insulet'e bildirmemek en iyi seçenektir. Nedeni belirlemeye yardımcı olması için [burada](https://github.com/openaps/openomni/wiki/Fault-event-codes) hata kodlarının bir listesi bulunmaktadır.
 
-### Preventing error 49 pod failures
+### 49 numaralı Pod hatasını önleme
 
-Bu hata, bir komut için yanlış Pod durumu veya bir insülin iletim komutu sırasında oluşan bir hata ile ilgilidir. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
+Bu hata, bir komut için yanlış Pod durumu veya bir insülin iletim komutu sırasında oluşan bir hata ile ilgilidir. Eskiden olası hataları önlemek için Nightscout senkronizasyonunu *yalnızca yükleme* olarak ayarlamanızı öneriyorduk. **AAPS** 4.0.2'den itibaren bu her zaman böyledir ve ayarlanacak bir şey yoktur (bkz. [Nightscout](../SettingUpAaps/Nightscout.md)).
 
-### Pump Unreachable Alerts
+### Pompaya Ulaşılamıyor Uyarıları
 
 Pompaya ulaşılamıyor uyarılarını **120 dakika** olarak ayarlamanızı öneririz. Ana ekranın sağ üstündeki **Ayarlar** (dişli) simgesine basın, **Yerel uyarılar** > **Pompa ulaşılamaz eşiği** seçin ve **120** olarak ayarlayın.
 
@@ -884,9 +884,9 @@ Pod'u zaten çalıştıran telefonda **Pompa ayarlarını da değiştir** seçen
 4. AAPS'in yeni sürümünü yükleyin ve etkin bir Pod oturumunuz olmadığını doğrulayın.
 5. Ayarlarınızı içe aktarın ve yeni podunuzu etkinleştirin.
 
-### Omnipod driver alerts
+### Omnipod sürücü uyarıları
 
-Omnipod sürücüsünün **ana ekranda** çeşitli özel uyarılar gösterdiğini unutmayın. Bunların çoğu bilgilendirme amaçlıdır ve kapatılabilir; bazıları ise uyarının nedenini gidermek için kullanıcıya yapması gereken bir işlem bildirir. A summary of the main alerts that you may encounter is listed below:
+Omnipod sürücüsünün **ana ekranda** çeşitli özel uyarılar gösterdiğini unutmayın. Bunların çoğu bilgilendirme amaçlıdır ve kapatılabilir; bazıları ise uyarının nedenini gidermek için kullanıcıya yapması gereken bir işlem bildirir. Karşılaşabileceğiniz başlıca uyarıların bir özeti aşağıda listelenmiştir:
 
 #### Aktif Pod Yok
 
