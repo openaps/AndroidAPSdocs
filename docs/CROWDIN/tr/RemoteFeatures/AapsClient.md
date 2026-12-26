@@ -115,7 +115,7 @@ Ana birim, bu telefonun neler yapabileceğine telefonun **[rolü](#client-master
 ![AAPSClient ana ekranı](../images/v4/AapsClient/aapsclient_home.png)
 
 - **KŞ, grafikler, AİNS/AKRB ve profil**, ana birimin yüklediği şekliyle Nightscout'tan gelir.
-- Gösterilen **döngü durumu** **ana birimin** döngü durumudur (istemcinin kendi döngüsü yoktur). İstemci, ana birimin çalışma modunu Nightscout'tan alana kadar çalışma modu çipi bir **soru işareti** (bilinmiyor) gösterir.
+- Gösterilen **döngü durumu** **ana birimin** döngü durumudur (istemcinin kendi döngüsü yoktur). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - **Durum kartı**, Nightscout cihaz durumundan alınan **takip edilen pompanın** rezervuarını ve pilini ve uploader pilini gösterir; istemcinin pompası yoktur, bu yüzden uygulamanın hiçbir yerinde yerel pompa durumu ve pompa yönetimi yoktur.
 - İstemci eşleştirildikten sonra alt çubukta **Tedaviler**, **Senaryolar** ve **Yönet** bulunur (eşleştirmeden önce yalnızca **Yönet**); pompa veya görev sekmeleri yoktur.
 
