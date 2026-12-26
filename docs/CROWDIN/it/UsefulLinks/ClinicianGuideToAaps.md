@@ -1,6 +1,6 @@
 (for-clinicians-a-general-introduction-and-guide-to-aaps)=
 
-# For clinicians: an introduction and guide to AAPS
+# Per i clinici: introduzione e guida ad AAPS
 
 ```{note}
 Questa pagina è un'introduzione di alto livello per i clinici. È stata rivista l'ultima volta a giugno 2026. AAPS si sviluppa di continuo: per i dettagli più precisi e aggiornati consulta sempre la [documentazione principale di AAPS](../index.md).
@@ -22,7 +22,7 @@ Per iniziare a usare AAPS vanno fatti questi passi:
 
 Senza un sistema a loop chiuso, una persona con diabete raccoglie i dati dal micro e dal CGM, decide cosa fare e agisce.
 
-With automated insulin delivery, the system does the same thing: it gathers data from the pump, the CGM and what the user enters, uses this information to do the maths and decide how much more or less insulin is needed (above or below the underlying basal rate), and uses temporary basal rates to make the necessary adjustments to keep or eventually bring BGs into target range.
+Con l'erogazione automatizzata di insulina, il sistema fa la stessa cosa: raccoglie i dati dal micro, dal CGM e da quello che l'utente inserisce, usa queste informazioni per fare i calcoli e decidere quanta insulina in più o in meno serve (sopra o sotto la velocità basale di base), e usa velocità basali temporanee per fare le regolazioni necessarie a mantenere la glicemia nell'intervallo target o a riportarcela col tempo.
 
 Se il dispositivo su cui gira AAPS si rompe o va fuori dalla portata del micro, quando finisce l'ultima basale temporanea il micro torna a funzionare come un micro normale, con le velocità basali preprogrammate.
 
@@ -37,7 +37,7 @@ Il dispositivo Android deve:
 
 Quando il dispositivo ha raccolto questi dati, l'algoritmo viene eseguito e prende le decisioni in base alle impostazioni (ISF, rapporto CHO, DIA, target, ecc.). Se serve, invia poi comandi al micro per cambiare la velocità di erogazione dell'insulina.
 
-It will also gather any information about boluses, carbohydrate consumption, and temporary target adjustments from the pump and from what the user enters (in AAPS, or on a paired follower phone) to use it for the calculation of insulin delivery rates.
+Raccoglie anche tutte le informazioni su boli, consumo di carboidrati e regolazioni dei target temporanei dal micro e da quello che l'utente inserisce (in AAPS, o su un telefono che segue accoppiato) per usarle nel calcolo delle velocità di erogazione dell'insulina.
 
 ## Come fa a sapere cosa fare?
 
