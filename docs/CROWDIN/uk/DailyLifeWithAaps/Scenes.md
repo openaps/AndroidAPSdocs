@@ -16,7 +16,7 @@
 
 - **Перемикання профілю** — перемкнути профіль і/або змінити його на відсоток (наприклад, 70 %).
 - **Тимчасова ціль** — задати тимчасову ціль (наприклад, *Активність*, *Очікуваний прийом їжі* або власне значення).
-- **SMB увімк./вимк.** — увімкнути або вимкнути супермікроболюси, поки сцена активна.
+- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
 - **Режим петлі** — змінити робочий режим (наприклад, на більш обережний).
 - **Запис Careportal** — записати подію (наприклад, *Тренування*, *Хвороба*), щоб її було видно на графіку та в Nightscout.
 
@@ -63,7 +63,7 @@
 
 Кожен крок починається з короткого пояснення, що робить ця дія. Кроки виглядають так, тут із шаблоном *Тренування*:
 
-**Тимчасова ціль** — виберіть один із ваших шаблонів тимчасових цілей:
+**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
 
 ![Крок «Тимчасова ціль»](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@
 
 Завершення сцени **скасовує** зміни, які вона зробила (наприклад, перемикання профілю та тимчасову ціль, які вона запустила). Діалог **Завершити сцену** показує, що буде скасовано, наприклад *Скасувати тимчасову ціль*, *Скасувати зміну профілю*, *Знову увімкнути SMB* або *Скасувати зміну робочого режиму*. Записи Careportal, створені сценою, залишаються: тоді діалог показує *Записи CarePortal не буде скасовано*. Підтвердження питає *Завершити сцену «...» і скасувати зміни?* і показує, що буде скасовано, по одному рядку на кожну зміну: наприклад, *Скасувати тимчасову ціль*, *Скасувати зміну профілю*, *Знову увімкнути SMB* або *Скасувати зміну робочого режиму*. Записи Careportal залишаються: тоді список закінчується рядком *Записи CarePortal не буде скасовано*. Ви бачите те саме підтвердження, завершуєте ви сцену з банера на головному екрані чи з екрана «Сцени».
 
-Поки сцена активна, профіль і ціль на головному екрані мають маленький значок сцени, якщо їх задала сцена. Панель **Сцени** нижньої навігації залишається доступною, щоб запустити іншу сцену:
+While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
 
 ![Панель «Сцени», коли сцена активна](../images/v4/Scenes/scenes_sheet_active.png)
 
 Коли тривалість закінчується сама, зміни одразу скасовуються, а банер змінюється на **Сцену завершено** з кнопкою **Закрити**. Закриття лише прибирає банер з екрана — сама сцена вже закінчилася, тому правила автоматизації та наступна сцена працюють далі й не чекають на це.
+
+(scenes-change-running)=
+### Changing the running scene
+
+You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+
+- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
+- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
+- **End** ends the scene.
+
+A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+
+(scenes-ongoing)=
+### The Ongoing scene
+
+When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+
+- It is not saved in your list of scenes.
+- It always has an end. The card proposes one hour from now; move it as you need.
+- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+
+Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+
+(scenes-locks)=
+### What you cannot change while a scene runs
+
+A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+
+- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
+- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
+- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
+- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
+- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
+- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
 
 ---
 
@@ -139,11 +173,14 @@
 Сцену не обов'язково запускати вручну — **Автоматизація** може запустити її за вас. Коли ви додаєте дію до правила автоматизації (**Керувати → Автоматизація**), у виборі дій є категорія **Сцени**:
 
 - **Запустити сцену** — активувати сцену, коли спрацьовують тригери правила (наприклад, у заданий час, коли ви приходите кудись або коли глюкоза перетинає поріг).
+- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
 - **Увімкнути сцену** / **Вимкнути сцену** — зробити сцену доступною (або недоступною), не активуючи її.
 
 ![Дії «Сцени» у виборі дій автоматизації](../images/v4/Scenes/automation_scene_action.png)
 
 Автоматизація також може **реагувати на** сцену: у списку тригерів є тригер **Сцена**, тож правило може працювати лише тоді, коли активна певна сцена. Разом із **дією в кінці** сцени (скасування змін, сповіщення або перехід до іншої сцени) це дозволяє сценам автоматично починатися, переходити одна в одну й завершуватися.
+
+While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@
 
 **Поточна активна сцена синхронізується** на всіх ваших спарених пристроях — активуйте її на одному телефоні, і інші теж її покажуть.
 
-Спарений **клієнт** (**AAPSClient**) також може активувати або завершити сцену: запит надсилається на **основний телефон**, який створює підтвердження й застосовує сцену до свого стану. Як це працює, див. [Керування «основний телефон ↔ клієнт»](../RemoteFeatures/ClientMasterControl.md).
+A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Як це працює, див. [Керування «основний телефон ↔ клієнт»](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### З годинника з Wear OS
