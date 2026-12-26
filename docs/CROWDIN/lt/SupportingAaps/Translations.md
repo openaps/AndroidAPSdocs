@@ -97,7 +97,7 @@ Korektoriai turi į tai atkreipti ypatingą dėmesį!
     
     ![Dokumentacijos korektūros režimas](../images/translation_WikiProofreadingmode.png)
     
-    and approve translated texts
+    ir patvirtinti išverstus tekstus
     
     ![patvirtinti tekstą](../images/translations-proofreading.png)
 
