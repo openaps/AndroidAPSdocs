@@ -31,7 +31,7 @@
 
 אחרי מתן ההרשאות, החלון נסגר ובמסך הפתיחה מופיע הלחצן "**הבא**". יש ללחוץ על "**הבא**" כדי להמשיך:
 
-![Welcome](../images/setup-wizard/Wizard-Welcome.png)
+![ברוכים הבאים](../images/setup-wizard/Wizard-Welcome.png)
 
 ## הרשאות נדרשות
 
@@ -150,7 +150,7 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
 ![ההרשאות ניתנו](../images/setup-wizard/Wizard-Permissions-Granted.png)
 
-## Master password
+## סיסמה ראשית
 
 התצורה של **AAPS** כוללת נתונים רגישים (_למשל_ אסימון הגישה לשרת ה-Nightscout שלכם), ולכן היא מוצפנת בסיסמה שמגדירים כאן.
 
@@ -191,7 +191,7 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
 יש לבחור אם ערכי הסוכר שלכם הם ב-mg/dL או ב-mmol/L, ואז ללחוץ על הלחצן "**הבא**":
 
-![Units](../images/setup-wizard/Wizard-Units.png)
+![יחידות](../images/setup-wizard/Wizard-Units.png)
 
 ## הגדרות תצוגה
 
@@ -249,7 +249,7 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
 **הגדרות חיבור** — בחירה איך הנתונים מועברים. מטפלים חייבים להפעיל את "**שימוש בנתונים סלולריים**", אחרת הטלפון של מי שהם מטפלים בו (_למשל_ ילד) לא יכול להעלות נתונים מחוץ לטווח ה-Wi-Fi, _למשל_ בדרך לבית הספר. משתמשים אחרים יכולים להשבית העברה בנתונים סלולריים כדי לחסוך בנתונים או בסוללה. אם יש ספק, יש להשאיר הכול מופעל.
 
-![Connection settings](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
+![הגדרות חיבור](../images/setup-wizard/Wizard-NSClientV3-Connection.png)
 
 **הגדרות מתקדמות** — יש להפעיל את "**רישום אירוע הפעלת האפליקציה**" כדי לראות ב-Nightscout מתי האפליקציה מופעלת מחדש (שימושי למטפלים). יש להשאיר את "**יצירת הכרזות משגיאות**" ואת "**יצירת הכרזות מדרישות לפחמימות**" מופעלים. יש להשאיר את "**שימוש בסנכרון איטי**" כבוי; משתמשים בו רק אם שרת ה-Nightscout איטי בעיבוד של כמות גדולה של נתונים.
 
@@ -261,11 +261,11 @@ Android דורש הרשאה מיוחדת מאפליקציות המבקשות ל�
 
 החל מגרסה 4 של **AAPS**, מכשירי לקוח שמריצים את **AAPSClient** יכולים להיות **מצומדים** לטלפון הזה (**המכשיר הראשי**) ולשלוט בו בעזרת פקודות חתומות שנשלחות דרך Nightscout. זו הדרך החדשה והמומלצת לשלוט ב-**AAPS** מרחוק — ההסבר המלא וההגדרה נמצאים ב-[שליטה בין מכשיר ראשי ↔ מכשיר לקוח](../RemoteFeatures/ClientMasterControl.md).
 
-אין צורך להגדיר דבר במסך הזה עכשיו; אפשר לצמד מכשירי לקוח בכל זמן מאוחר יותר דרך **ניהול ← לקוחות מורשים**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+אין צורך להגדיר דבר במסך הזה עכשיו; אפשר לצמד מכשירי לקוח בכל זמן מאוחר יותר דרך **ניהול ← לקוחות מורשים**. השליטה ממכשיר לקוח כבויה עד שמפעילים שם את **מתן אפשרות לשליטה ממכשיר לקוח**. לאחר מכן מוסיפים מכשיר לקוח עם **קוד QR** (הוא מגדיר גם את Nightscout במכשיר הלקוח) או עם **PIN**, ונותנים לו **תפקיד**.
 
 - "**לקוחות מורשים**" — ניהול מכשירי הלקוח המצומדים שמורשים לשלוט במכשיר הראשי הזה.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+המסך גם מסביר מה הטלפון הזה עושה עם Nightscout: הוא מקבל שינויים מטלפונים אחרים רק דרך שליטה ממכשיר לקוח, לא מאתר Nightscout או מאפליקציות אחרות, והוא מעלה את כל הנתונים שלו ל-Nightscout. כדי לטעון את ההיסטוריה בטלפון חדש, יש להשתמש ב**סנכרון מלא** ב-NSClient. ראו [מה המכשיר הראשי לוקח מ-Nightscout](#client-master-control-hardened-mode).
 
 ![שליטה ממכשיר לקוח](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -280,7 +280,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 יש ללחוץ על "**הבא**" כדי לעבור למסך הבא.
 
-![Name](../images/setup-wizard/Wizard-Name.png)
+![שם](../images/setup-wizard/Wizard-Name.png)
 
 ## סוג מטופל
 
@@ -334,7 +334,7 @@ The screen also explains what this phone does with Nightscout: it takes changes 
 
 ![מקור ערכי הסוכר](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". בדוגמה שלמטה נבחר **BYODA**. בחלק מהמקורות אין מה להגדיר בשלב הזה, ולכן בדרך כלל אפשר לעבור ישר למסך הבא:
+אחרי שבוחרים מקור, הכרטיס שלו מתרחב ומציג "**פתיחת תוסף**" לפתיחת המסך של המקור עצמו. מקור שיש לו הגדרות (לדוגמה **xDrip+** או **BYODA**) מציג גם "**הגדרות**". בדוגמה שלמטה נבחר **BYODA**. בחלק מהמקורות אין מה להגדיר בשלב הזה, ולכן בדרך כלל אפשר לעבור ישר למסך הבא:
 
 ![הגדרות מקור ערכי הסוכר](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
@@ -405,7 +405,7 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 
 יש לסגור את העורך עם ה-"**X**" בפינה העליונה של המסך. אחר כך סיכום הפרופיל מציג את השם שלו, את סך הבזאלי היומי (∑), את היחידות ואת ערכי ה-IC וה-ISF עם הגרפים שלהם:
 
-![Save](../images/setup-wizard/Wizard-Profile-Save.png)
+![שמירה](../images/setup-wizard/Wizard-Profile-Save.png)
 
 ```{admonition} Several defined but only one active profile
 :class: note
@@ -431,13 +431,13 @@ Once you select a source, its card expands and shows "**Open plugin**" to open t
 
 הפרופיל שלכם פעיל עכשיו. יש ללחוץ על "**הבא**" כדי לעבור למסך הבא.
 
-## Insulin pump
+## משאבת אינסולין
 
 עכשיו בוחרים את משאבת האינסולין. קראו את התיעוד של [משאבת האינסולין](../Getting-Started/CompatiblePumps.md) שלכם.
 
 יש לגלול ברשימה ולבחור את המשאבה שלכם. בדוגמה הזו משתמשים ב"**משאבה וירטואלית**". היא שימושית כל עוד אתם לומדים ועדיין לא חיברתם משאבה אמיתית:
 
-![Pump](../images/setup-wizard/Wizard-Pump.png)
+![משאבה](../images/setup-wizard/Wizard-Pump.png)
 
 יש תמיכה במשאבות רבות — יש לגלול למטה כדי למצוא את שלכם:
 
@@ -480,7 +480,7 @@ OpenAPS AMA הוא האלגוריתם הבסיסי ביותר, והוא לא ת�
 
 יש להשאיר את "**רגישות Oref1**" מסומן כתוסף הרגישות הרגיל:
 
-![Sensitivity](../images/setup-wizard/Wizard-Sensitivity.png)
+![רגישות](../images/setup-wizard/Wizard-Sensitivity.png)
 
 אם לוחצים על "**הגדרות**" אפשר לבדוק את הגדרות הספיגה; ערכי ברירת המחדל (_למשל_ סף הפסקת חישוב ספיגה של 6 שעות) מתאימים בינתיים.
 
