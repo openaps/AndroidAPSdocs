@@ -157,7 +157,7 @@ Ne koristite **AAPS** ako uzimate inhibitore SGLT-2 (glifozine), jer oni snižav
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Pametni satovi s Wear OS-om
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
