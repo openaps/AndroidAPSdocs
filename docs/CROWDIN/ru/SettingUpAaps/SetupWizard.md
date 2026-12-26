@@ -494,7 +494,7 @@ OpenAPS AMA — самый простой алгоритм, он не подде
 
 Нажмите «**Открыть Цели**»:
 
-![Objectives](../images/setup-wizard/Wizard-Objectives.png)
+![Цели](../images/setup-wizard/Wizard-Objectives.png)
 
 Здесь мы запускаем цель 1, даже если на данный момент наши настройки не полностью готовы к завершению этой цели. Но это – начало.
 
