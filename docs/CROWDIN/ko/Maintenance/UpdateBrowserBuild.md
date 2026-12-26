@@ -104,7 +104,7 @@
 
 (update-browser-build-troubleshooting)=
 
-## Troubleshooting
+## 문제 해결
 
 문제가 생겨도 당황하지 마십시오.
 
