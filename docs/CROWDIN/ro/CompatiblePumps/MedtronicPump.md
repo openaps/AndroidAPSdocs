@@ -41,8 +41,8 @@ Un grafic de comparație pentru diferitele dispozitive compatibile RileyLink poa
 Următoarele setări trebuie să fie configurate în pompă pentru ca AAPS să trimită comenzi de la distanță. Etapele necesare pentru a face fiecare modificare pe un Medtronic 715 sunt indicate în paranteze pentru fiecare setare. Etapele exacte pot varia în funcție de tipul pompei și/sau versiunea firmware.
 
 - **Activează modul de la distanță în pompa** (Pe pompă apasă Act și mergi la utilități -> Opțiuni de distanță, Selectați Activat, și pe ecranul următor să adăugați ID și să adăugați orice ID aleatoriu cum ar fi 111111). Cel puțin un ID trebuie să fie pe lista de ID-uri la distanță pentru ca pompa să se aștepte la comunicarea la distanță.
-- **Set Max Basal** (On the pump press Act and go to Basal and then select Max Basal Rate) As an example setting this value to four times your maximum standard basal rate would allow a 400% Temporary Basal Rate. Valoarea maximă permisă de pompă este de 34,9 unități pe oră.
-- **Set Max Bolus** (On the pump press Act and go to Bolus and then select Max Bolus) This is the largest bolus that the pump will accept. Valoarea maximă permisă de pompă este 25.
+- **Setați Max Basal** (Pe pompă apăsați Act și mergeți la Basal, apoi selectați Max Basal Rate). De exemplu, setarea acestei valori la de patru ori rata bazală standard maximă ar permite o rată bazală temporară de 400%. Valoarea maximă permisă de pompă este de 34,9 unități pe oră.
+- **Setați Max Bolus** (Pe pompă apăsați Act și mergeți la Bolus, apoi selectați Max Bolus). Aceasta este cel mai mare bolus pe care îl va accepta pompa. Valoarea maximă permisă de pompă este 25.
 - **Setați profilul la Standard**. (Pe pompă apăsați Act și mergeți la Basal, apoi la Select Patterns) Pompa are nevoie de un singur profil, deoarece AAPS va gestiona profilurile diferite pe telefonul dumneavoastră. Nu sunt necesare alte tipare.
 - **Setați tipul de rată bazală temporară** (Pe pompă apăsați Act și mergeți la Basal, apoi la Temp Basal Type). Selectați Absolute (nu Percent).
 
@@ -55,9 +55,9 @@ Următoarele setări trebuie să fie configurate în pompă pentru ca AAPS să t
 1. Utilizarea asistentului de configurare ca parte a unei noi instalări
 2. În **Configurație** > **Pompă**, selectând **Medtronic**
     
-    ![Configuration > Pump with the Medtronic plugin](../images/v4/Configuration/configuration_pump_list_3.png)
+    ![Configurație > Pompă, cu modulul Medtronic](../images/v4/Configuration/configuration_pump_list_3.png)
     
-    Once it is selected, the **Medtronic** card shows two buttons, **Settings** and **Open plugin**:
+    După selectare, cardul **Medtronic** afișează două butoane, **Setări** și **Deschideți modulul**:
     
     ![Modulul Medtronic selectat în Configurație > Pompă](../images/v4/Pumps/medtronic_enabled.png)
     
@@ -65,13 +65,13 @@ Următoarele setări trebuie să fie configurate în pompă pentru ca AAPS să t
     
     ![Setările driverului Medtronic](../images/v4/Pumps/medtronic_settings.png)
     
-    **Deschideți modulul** (sau **Gestionați** > **Pompă**) deschide ecranul pompei Medtronic. Before a pump is paired it looks like this:
+    **Deschideți modulul** (sau **Gestionați** > **Pompă**) deschide ecranul pompei Medtronic. Înainte de asocierea pompei, ecranul arată astfel:
     
     ![Ecranul pompei Medtronic înainte de asociere](../images/v4/Pumps/medtronic_pump_screen.png)
 
 Când configurați pompa Medtronic cu ajutorul asistentului de configurare, este posibil să nu puteți finaliza configurarea din cauza problemelor Bluetooth (spre exemplu nu vă puteți conecta cu succes la pompă). Dacă se întâmplă acest lucru, trebuie să selectați opțiunea pompei virtuale pentru a finaliza configurația și pentru a permite depanarea ulterioară folosind opțiunea 2.
 
-While setting up AAPS to work with your medtronic pump you need to set the following items in **Settings** (see the settings picture above):
+La configurarea AAPS pentru a funcționa cu pompa dumneavoastră Medtronic, trebuie să setați următoarele elemente în **Setări** (vedeți imaginea setărilor de mai sus):
 
 - **Număr de serie pompă**: Afișat pe spatele pompei, începe cu SN. Ar trebui să introduceți doar cele 6 numere afișate fără nici un caracter alfabetic (de exemplu 123456).
 - **Tip pompă**: Modelul de pompă pe care îl folosiți (de exemplu 522). 
@@ -89,29 +89,29 @@ While setting up AAPS to work with your medtronic pump you need to set the follo
     - Litiu (Afișare extinsă)
     - NiZn (Afișare extinsă)
     - NiMH (Afișare extinsă)
-- **Use Scanning**: Activates Bluetooth scanning before connecting with your Rileylink Compatible devices. Acest lucru ar trebui să îmbunătățească fiabilitatea conexiunii dumneavoastră la dispozitiv.
+- **Folosiți scanarea**: Activează scanarea Bluetooth înainte de conectarea la dispozitivele dumneavoastră compatibile Rileylink. Acest lucru ar trebui să îmbunătățească fiabilitatea conexiunii dumneavoastră la dispozitiv.
 
-- **Show battery level reported by OrangeLink/EmaLink/DiaLink**: This feature is only supported on newer link devices such as the EmaLink or OrangeLink. Valoarea este afișată ca **Baterie RileyLink** pe ecranul pompei Medtronic.
-- **Set neutral temp basals**: By default Medtronic pumps beep on the hour when a temporary basal rate is active. Activarea acestei opțiuni poate ajuta la reducerea numărului de semnale sonore auzite prin întreruperea unei bazale temporare la schimbarea orei pentru a suprima semnalul sonor.
+- **Afișați nivel baterie raportat de OrangeLink/EmaLink/DiaLink**: Această funcție este acceptată doar de dispozitivele link mai noi, precum EmaLink sau OrangeLink. Valoarea este afișată ca **Baterie RileyLink** pe ecranul pompei Medtronic.
+- **Setați bazale temporare neutre**: În mod implicit, pompele Medtronic emit un semnal sonor la oră fixă cât timp o rată bazală temporară este activă. Activarea acestei opțiuni poate ajuta la reducerea numărului de semnale sonore auzite prin întreruperea unei bazale temporare la schimbarea orei pentru a suprima semnalul sonor.
 
 (pairing-your-rileylink-compatible-device)=
 
 ### Asocierea dispozitivului compatibil RileyLink
 
-Your RileyLink compatible device is paired from the Medtronic pump screen, not from the Bluetooth menu of your phone:
+Dispozitivul dumneavoastră compatibil RileyLink se asociază de pe ecranul pompei Medtronic, nu din meniul Bluetooth al telefonului:
 
 - Deschideți ecranul pompei (**Gestionați** > **Pompă** sau **Deschideți modulul** pe cardul Medtronic din **Configurație** > **Pompă**).
-- Tap **Pair RileyLink**. **AAPS** scans for nearby RileyLink compatible devices.
-- Tap your device in the list. When **RileyLink paired successfully** is shown, tap **OK**.
+- Atingeți **Asociați RileyLink**. **AAPS** caută dispozitivele compatibile RileyLink din apropiere.
+- Apăsați dispozitivul dumneavoastră în listă. Când se afișează **RileyLink asociat cu succes**, apăsați **OK**.
 
 ## Ecranul pompei Medtronic
 
-Pentru a deschide ecranul pompei Medtronic, mergeți la **Gestionați** > **Pompă**. The pump screen displays the current pump status information along with some Medtronic specific actions (see the pump screen picture above).
+Pentru a deschide ecranul pompei Medtronic, mergeți la **Gestionați** > **Pompă**. Ecranul pompei afișează informațiile despre starea curentă a pompei, împreună cu unele acțiuni specifice Medtronic (vedeți imaginea ecranului pompei de mai sus).
 
 - **Stare RileyLink**: Starea curentă a conexiunii dintre telefon și dispozitivul compatibil RileyLink. Ar trebui să apară permanent drept conectat. Orice altă stare poate necesita intervenția utilizatorului. 
-- **Baterie RileyLink**: Nivelul actual al bateriei dispozitivului dumneavoastră EmaLink sau OrangeLink. Only shown if **Show battery level reported by OrangeLink/EmaLink/DiaLink** is enabled in the Medtronic settings.
+- **Baterie RileyLink**: Nivelul actual al bateriei dispozitivului dumneavoastră EmaLink sau OrangeLink. Se afișează doar dacă **Afișați nivel baterie raportat de OrangeLink/EmaLink/DiaLink** este activat în setările Medtronic.
 - **Stare pompă**: Starea curentă a conexiunii cu pompa. Deoarece pompa nu va fi conectată în mod constant, aceasta va arăta în general pictograma de somn. Există o serie de posibile alte stări, inclusiv "Trezire" când AAPS încearcă să emită o comandă sau alte posibile comenzi de pompă cum ar fi "Obțineți timpul", "Setați o rată bazală temporară", șamd.
-- **Battery**: Shows battery status based on the value chosen for **Battery Type (Power View)** in the Medtronic settings.
+- **Baterie**: Afișează starea bateriei pe baza valorii alese pentru **Tipul bateriei (Afișare avansată)** în setările Medtronic.
 - **Ultima conexiune**: Cu cât timp în urmă a avut loc ultima conexiune reușită la pompă.
 - **Ultimul Bolus**: În urmă cu cât timp a fost administrat ultimul bolus cu succes.
 - **Rata bazală de bază**: Aceasta este rata bazală de bază care rulează în pompă la această oră în profilul activ.
@@ -119,24 +119,24 @@ Pentru a deschide ecranul pompei Medtronic, mergeți la **Gestionați** > **Pomp
 - **Rezervor**: Câtă insulină este în rezervor (actualizată cel puțin o dată pe oră).
 - **Erori**: Șirul de eroare în cazul în care există probleme (în principal arată dacă există eroare în configurație).
 
-At the bottom of the screen there are these buttons:
+În partea de jos a ecranului există aceste butoane:
 
 - **Reîmprospătați** este pentru reîmprospătarea stării curente a pompei. Această acțiune trebuie folosită numai dacă conexiunea a fost pierdută pentru o perioadă lungă, deoarece necesită o actualizare completă a datelor (preluare istoric, obținere/setare oră, obținere profil, obținere stare baterie etc.).
-- **Pair RileyLink**: Finds and pairs your RileyLink compatible device (see [above](#pairing-your-rileylink-compatible-device)).
+- **Asociați RileyLink**: Găsește și asociază dispozitivul dumneavoastră compatibil RileyLink (vedeți [mai sus](#pairing-your-rileylink-compatible-device)).
 - **Istoric pompă**: Afișează istoricul pompei (vedeți [mai jos](#MedtronicPump-pump-history)).
 - **Statistici RL**: Afișează statisticile RL (vedeți [mai jos](#MedtronicPump-rl-status-rileylink-status)).
 - **Porniți și reglați** și **Resetați RileyLink**: Vedeți [Acțiuni](#medtronic-actions) mai jos.
-- **Clear Bolus Block**: Only shown for a short time after a bolus, while **AAPS** waits for the pump to finish delivering it. Tapping it ends this wait.
+- **Ștergeți blocajul de bolus**: Se afișează doar pentru scurt timp după un bolus, cât timp **AAPS** așteaptă ca pompa să termine administrarea lui. Atingerea lui încheie această așteptare.
 
 (MedtronicPump-pump-history)=
 
 ## Istoric pompă
 
-![Pump history screen with its filter buttons](../images/Medtronic03.png)
+![Ecranul istoricului pompei, cu butoanele sale de filtrare](../images/Medtronic03.png)
 
-Istoricul pompei este preluat la fiecare 5 minute și păstrat local. Se stochează doar istoricul ultimelor 24 de ore. This allows for a convenient way to see pump behavior should that be required. The only items stored are those relevant to AAPS and will not include a configuration function that has no relevance.
+Istoricul pompei este preluat la fiecare 5 minute și păstrat local. Se stochează doar istoricul ultimelor 24 de ore. Aceasta oferă o modalitate comodă de a vedea comportamentul pompei, dacă este nevoie. Sunt stocate doar elementele relevante pentru AAPS; nu sunt incluse funcțiile de configurare fără relevanță.
 
-Tap **Pump history** on the pump screen to open it. By default **All** is selected. Tap one of the filter buttons at the top (for example **Boluses**, **Basals** or **Alarms**) to show only one type of entry.
+Atingeți **Istoric pompă** pe ecranul pompei pentru a-l deschide. În mod implicit este selectat **All**. Apăsați unul dintre butoanele de filtrare din partea de sus (de exemplu **Boluses**, **Basals** sau **Alarms**) pentru a afișa un singur tip de intrări.
 
 (MedtronicPump-rl-status-rileylink-status)=
 
@@ -153,10 +153,10 @@ Dialogul de stare RL are două file:
 
 ## Acțiuni
 
-When the Medtronic driver is used, two additional actions are available on the pump screen (**Manage** > **Pump**):
+Când este folosit driverul Medtronic, sunt disponibile două acțiuni suplimentare pe ecranul pompei (**Gestionați** > **Pompă**):
 
-- **Treziți și reinițializați** - În cazul în care AAPS nu s-a conectat la pompă pentru o perioadă îndelungată (ar trebui să se conecteze la fiecare 5 minute), puteți forța o reinițializare. Se va încerca contactarea pompei prin căutarea pe toate frecvențele radio posibile folosite de pompă. În cazul în care o conexiune reușită are loc, frecvența care a reușit va fi setată ca implicită. While the tune-up runs, the RileyLink status on the pump screen shows it. If a tune-up fails (for example because the pump was out of range), **AAPS** tries again by itself about every 10 minutes.
-- **Reset RileyLink** - If you reset your RileyLink compatible device you may need to use this action so that device can be reconfigured (frequency set, frequency type set, encoding configured).
+- **Treziți și reinițializați** - În cazul în care AAPS nu s-a conectat la pompă pentru o perioadă îndelungată (ar trebui să se conecteze la fiecare 5 minute), puteți forța o reinițializare. Se va încerca contactarea pompei prin căutarea pe toate frecvențele radio posibile folosite de pompă. În cazul în care o conexiune reușită are loc, frecvența care a reușit va fi setată ca implicită. Cât timp rulează reglarea, starea RileyLink de pe ecranul pompei o arată. Dacă o reglare eșuează (de exemplu pentru că pompa era în afara razei de acțiune), **AAPS** încearcă din nou singur, la aproximativ fiecare 10 minute.
+- **Resetați RileyLink** - Dacă resetați dispozitivul dumneavoastră compatibil RileyLink, poate fi nevoie să folosiți această acțiune pentru ca dispozitivul să poată fi reconfigurat (frecvență setată, tip de frecvență setat, codificare configurată).
 
 ## Note importante
 
@@ -166,7 +166,7 @@ AAPS utilizează un număr de serie pentru sincronizare și numărul de serie es
 
 ### OpenAPS users
 
-Utilizatorii OpenAPS ar trebui să ia aminte că AAPS cu Medtronic utilizează o abordare complet diferită față cea de la OpenAPS. Prin folosirea AAPS, principala metodă de a interacționa cu pompa este prin telefonul dumneavoastră. In normal use cases it is likely that the only time it is required to use the pump menu is when changing reservoirs. Acest lucru este foarte diferit atunci când se utilizează OpenAPS, unde cel puțin o parte din bolus este administrată, de obicei, prin intermediul butoanelor rapide pentru bolus. În cazul în care pompa este folosită pentru a livra manual un bolus, pot apărea probleme dacă AAPS încearcă să livreze unul în același timp. În astfel de cazuri există controale care încearcă să prevină problemele, dar acest lucru trebuie evitat pe cât posibil.
+Utilizatorii OpenAPS ar trebui să ia aminte că AAPS cu Medtronic utilizează o abordare complet diferită față cea de la OpenAPS. Prin folosirea AAPS, principala metodă de a interacționa cu pompa este prin telefonul dumneavoastră. În utilizarea normală, probabil singura dată când este necesar să folosiți meniul pompei este la schimbarea rezervoarelor. Acest lucru este foarte diferit atunci când se utilizează OpenAPS, unde cel puțin o parte din bolus este administrată, de obicei, prin intermediul butoanelor rapide pentru bolus. În cazul în care pompa este folosită pentru a livra manual un bolus, pot apărea probleme dacă AAPS încearcă să livreze unul în același timp. În astfel de cazuri există controale care încearcă să prevină problemele, dar acest lucru trebuie evitat pe cât posibil.
 
 ### Jurnalizare
 
@@ -184,9 +184,9 @@ Trebuie să evitați bolusarea manuală sau configurarea ratelor bazale temporar
 
 AAPS va detecta automat modificările de fus orar și va actualiza pompa atunci când telefonul se schimbă la noua oră.
 
-Călătoria spre est înseamnă că adăugați ore la ora curentă (de ex. from GMT+0 to GMT+2), which will not result in any issues as there will be no overlap (e.g. it won't be possible to have the same hour twice). Traveling west, however, can result in issues as you are effectively going back in time, which can result in incorrect IOB data.
+Călătoria spre est înseamnă că adăugați ore la ora curentă (de ex. de la GMT+0 la GMT+2), ceea ce nu produce probleme, deoarece nu există suprapunere (adică nu este posibil să aveți aceeași oră de două ori). Călătoria spre vest, în schimb, poate produce probleme, deoarece, practic, vă întoarceți în timp, ceea ce poate duce la date IOB incorecte.
 
-The issues seen when traveling west are known to the developers and work on a possible solution is ongoing. Vedeți https://github.com/andyrozman/RileyLinkAAPS/issues/145 pentru mai multe detalii. Pentru moment, vă rugăm să rețineți că această problemă poate apărea și să monitorizați cu atenție atunci când se schimbă fusele orare.
+Problemele întâlnite la călătoria spre vest sunt cunoscute dezvoltatorilor și se lucrează la o posibilă soluție. Vedeți https://github.com/andyrozman/RileyLinkAAPS/issues/145 pentru mai multe detalii. Pentru moment, vă rugăm să rețineți că această problemă poate apărea și să monitorizați cu atenție atunci când se schimbă fusele orare.
 
 ### Este GNARL este un dispozitiv complet compatibil Rileylink?
 
@@ -200,13 +200,13 @@ Codul GNARL acceptă pe deplin toate funcțiile folosite de driverul Medtronic �
 
 (MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump)=
 
-### What to do if I lose connection to RileyLink and/or pump?
+### Ce să fac dacă pierd conexiunea la RileyLink și/sau la pompă?
 
 Există o serie de opțiuni pentru încercarea rezolvării problemelor de conectivitate.
 
-- Tap **Wake and Tune Up** on the pump screen (**Manage** > **Pump**) as detailed above.
+- Apăsați **Porniți și reglați** pe ecranul pompei (**Gestionați** > **Pompă**), așa cum este detaliat mai sus.
 - Dezactivați Bluetooth de pe telefon, așteptați 10 secunde și apoi activați din nou. Acest lucru va forța dispozitivul RileyLink să se reconecteze la telefon.
-- Resetați dispozitivul RileyLink. You must then tap **Reset RileyLink** on the pump screen (**Manage** > **Pump**).
+- Resetați dispozitivul RileyLink. Apoi trebuie să atingeți **Resetați RileyLink** pe ecranul pompei (**Gestionați** > **Pompă**).
 - Alți utilizatori consideră că următorii pași sunt eficienți în restabilirea conectivității atunci când alte metode nu au fost: 
     1. Reporniți telefonul
     2. *În timp ce* telefonul repornește reporniți dispozitivul RileyLink
@@ -220,23 +220,23 @@ Pe spatele pompei veți găsi o linie care detaliază numărul modelului dumneav
 
 - NA - America de Nord (la selecția frecvenței trebuie să selectați "SUA & Canada (916 MHz)")
 - CA - Canada (la selecția frecvenței trebuie să selectați "SUA & Canada (916 MHz)")
-- WW - Worldwide (in frequency selection you need to select "Worldwide (868 MHz)")
+- WW - Worldwide (la selecția frecvenței trebuie să selectați „Worldwide (868 MHz)”)
 
 (MedtronicPump-pump-unreachable)=
 
-### How to fix the "pump unreachable" error
+### Cum se remediază eroarea „pompă inaccesibilă” (pump unreachable)
 
-Some Medtronic pumps report a "pump unreachable" error after an **AAPS** update. To fix it, change the encoding type:
+Unele pompe Medtronic raportează eroarea „pompă inaccesibilă” (pump unreachable) după o actualizare **AAPS**. Pentru a o remedia, schimbați tipul de codificare:
 
-1. Go to **Configuration** > **Pump** and tap **Settings** on the **Medtronic** card.
+1. Mergeți la **Configurație** > **Pompă** și atingeți **Setări** pe cardul **Medtronic**.
 2. Setați **Codificare Medtronic** la **Codificare hardware 4b6b**.
 
 ## Unde să obțineți ajutor
 
-Development of the Medtronic driver is done by the community on a **volunteer** basis. Înainte de a cere ajutor, vă rugăm:
+Dezvoltarea driverului Medtronic este realizată de comunitate, pe bază de **voluntariat**. Înainte de a cere ajutor, vă rugăm:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
+1. **Citiți** secțiunea relevantă din această documentație pentru a confirma cum este destinată să funcționeze funcția.
 2. **Întrebați** pe canalul *#AAPS* de pe [Discord](https://discord.gg/4fQUWHZ4Mw) sau pe unul dintre celelalte [canale ale comunității](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+3. **Raportați o eroare** căutând printre [problemele existente](https://github.com/nightscout/AndroidAPS/issues); dacă a dumneavoastră nu este listată, deschideți o [problemă nouă](https://github.com/nightscout/AndroidAPS/issues) și atașați [fișierele de jurnal](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Când cereți ajutor, includeți marca și modelul telefonului, versiunea de Android, versiunea **AAPS** și o descriere simplă a problemei (ce s-a schimbat, când a funcționat ultima dată).
