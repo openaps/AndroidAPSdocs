@@ -1,7 +1,7 @@
 (quickwizards)=
-# QuickWizards (one-tap boluses)
+# Asistenți Rapizi (bolusuri cu o singură apăsare)
 
-A **QuickWizard** is a saved one-tap button for a recurring meal or situation. It carries a fixed amount of **carbs** (and how to dose for them), so you can deliver a bolus — or just log carbs — with a single tap and a confirmation, instead of opening the full bolus calculator every time.
+Un **Asistent Rapid** este un buton salvat, cu o singură apăsare, pentru o masă sau o situație care se repetă. Conține o cantitate fixă de **carbohidrați** (și modul de dozare pentru ei), astfel încât să puteți administra un bolus — sau doar să înregistrați carbohidrații — cu o singură apăsare și o confirmare, în loc să deschideți de fiecare dată calculatorul complet de bolus.
 
 ```{contents} Table of contents
 :depth: 2
@@ -10,96 +10,96 @@ A **QuickWizard** is a saved one-tap button for a recurring meal or situation. I
 
 ---
 
-## Opening QuickWizards
+## Deschiderea Asistenților Rapizi
 
-Open the **Manage** screen (bottom navigation) and choose **QuickWizard** (*“Manage quick wizard presets”*).
+Deschideți ecranul **Gestionați** (navigarea de jos) și alegeți **Asistent Rapid** (*„Gestionați presetările asistentului rapid”*).
 
 ---
 
-## Managing QuickWizards
+## Gestionarea Asistenților Rapizi
 
-Your QuickWizards are shown as a **swipeable card carousel** (each card shows the button text, carbs and valid time range). The editor below configures the **selected** one; the bottom action bar has **➕ add**, **⧉ clone**, **🗑️ delete** and a **▶** button to run the selected QuickWizard.
+Asistenții Rapizi sunt afișați ca un **carusel de carduri care se derulează prin glisare** (fiecare card arată textul butonului, carbohidrații și intervalul de timp valid). Editorul de mai jos configurează Asistentul Rapid **selectat**; bara de acțiuni de jos are butoanele **➕ adăugare**, **⧉ clonare**, **🗑️ ștergere** și un buton **▶** pentru a rula Asistentul Rapid selectat.
 
-![The QuickWizard editor — mode, carbs, carb time and valid time range](../images/v4/QuickWizard/quickwizard_editor.png)
+![Editorul Asistentului Rapid — mod, carbohidrați, timpul carbohidraților și intervalul de timp valid](../images/v4/QuickWizard/quickwizard_editor.png)
 
 Câmpurile principale ale editorului sunt:
 
 - **Text buton** — eticheta afișată pe buton.
 - **Carbohidrați** și **Timp carbohidrați** — cantitatea de carbohidrați și decalajul ei în timp.
-- **Valid Time Range** — see [Validity](#quickwizard_validity).
-- **Calculator Options** and **Device Selection** — see below.
+- **Interval de timp valid** — vezi [Valabilitate](#quickwizard_validity).
+- **Opțiuni calculator** și **Selectare dispozitiv** — vezi mai jos.
 
 ---
 
 ## Cele trei moduri
 
-The selector at the top of the editor — **Wizard / Insulin / Carbs** — decides **what the button does** when tapped:
+Selectorul din partea de sus a editorului — **Asistent / Insulină / Carbohidrați** — stabilește **ce face butonul** când este apăsat:
 
-- **Wizard** — runs the full **bolus calculator** for the configured carbs, using your current **BG, IOB, COB and trend** (per the *Calculator Options* below). Administrează bolusul *calculat* și înregistrează carbohidrații. Acesta este asistentul rapid clasic.
-- **Insulin** — delivers a **fixed, preset insulin amount** that you set — no calculation.
+- **Asistent** — rulează **calculatorul complet de bolus** pentru carbohidrații configurați, folosind **glicemia, IOB, COB și tendința** curente (conform *Opțiunilor calculator* de mai jos). Administrează bolusul *calculat* și înregistrează carbohidrații. Acesta este asistentul rapid clasic.
+- **Insulină** — administrează o **cantitate fixă de insulină, presetată**, setată de dumneavoastră — fără calcul.
 - **Carbohidrați** — înregistrează **doar carbohidrații** configurați, **fără bolus**.
 
 ---
 
 ## Opțiuni calculator (modul Asistent)
 
-For a **Wizard**-mode button you choose which inputs the calculation uses:
+Pentru un buton în modul **Asistent**, alegeți ce date folosește calculul:
 
 - **Utilizați glicemia**, **Utilizați COB**, **Utilizați IOB** (cu *Doar IOB pozitiv*), **Utilizați tendința** (*Toate / Doar pozitiv / Doar negativ*), **Utilizați Ținta Temporară**, **Utilizați alarma**.
-- **Bolus percentage** — scale the calculated bolus.
+- **Procentaj bolus** — modifică proporțional bolusul calculat.
 - **Adăugați carbohidrați extinși** — programează și carbohidrați extinși.
 
-![Calculator Options, Bolus percentage and Device Selection](../images/v4/QuickWizard/quickwizard_options.png)
+![Opțiuni calculator, procentaj bolus și selectare dispozitiv](../images/v4/QuickWizard/quickwizard_options.png)
 
 ---
 
 ## Valabilitate — când apare butonul
 
-(quickwizard_validity)= The **Valid Time Range** (*From / To*) controls **when** a QuickWizard is shown and usable. A button set to, say, **06:00–10:00** only appears in the morning — so a *Breakfast* QuickWizard does not clutter your screen (or get tapped by mistake) at dinner. Outside its window the button is hidden from the **Treatments** sheet and from the [QuickLaunch toolbar](QuickLaunch.md). A toolbar button is not deleted: it comes back when the window opens again.
+(quickwizard_validity)= **Intervalul de timp valid** (*De la / Până la*) controlează **când** este afișat și poate fi folosit un Asistent Rapid. Un buton setat, de exemplu, la **06:00–10:00** apare doar dimineața — astfel, un Asistent Rapid *Mic dejun* nu aglomerează ecranul (și nu este apăsat din greșeală) la cină. În afara intervalului, butonul este ascuns din foaia **Tratamente** și din [bara Lansare rapidă](QuickLaunch.md). Un buton din bară nu este șters: reapare când intervalul se deschide din nou.
 
-When the valid time range is shorter than 4 hours, the button is also hidden for 30 minutes after you use it, so that the same meal is not entered twice by mistake.
+Când intervalul de timp valid este mai scurt de 4 ore, butonul este ascuns și timp de 30 de minute după ce îl folosiți, pentru ca aceeași masă să nu fie introdusă de două ori din greșeală.
 
 ---
 
-## Invocation points — where you use it
+## Puncte de apelare — unde îl folosiți
 
-The **Device Selection** toggles decide where each QuickWizard appears:
+Comutatoarele **Selectare dispozitiv** stabilesc unde apare fiecare Asistent Rapid:
 
-- **Show on Phone** — it appears in the **[Treatments](../Maintenance/V4Changes.md) sheet** (with the calculated dose shown right on the button). A QuickWizard shown on the phone can also be **pinned as a quick-action button on the overview**: open *Configure QuickLaunch* (the ⚙ on the [QuickLaunch](QuickLaunch.md) toolbar) and add it from the **Quick Wizard** category.
-- **Show on Watch** — it appears on the **Wear OS QuickWizard tile** (swipe to it in the watch's tile carousel, then tap a button to run it — just like the [Scene tile](#scenes-from-watch)).
+- **Afișați pe telefon** — apare în **foaia [Tratamente](../Maintenance/V4Changes.md)** (cu doza calculată afișată chiar pe buton). Un Asistent Rapid afișat pe telefon poate fi și **fixat ca buton cu acțiune rapidă în vederea de ansamblu**: deschideți *Configurați Lansarea Rapidă* (⚙ din bara [Lansare rapidă](QuickLaunch.md)) și adăugați-l din categoria **Asistent Rapid**.
+- **Afișați pe ceas** — apare pe **panoul (tile) Asistent Rapid de pe Wear OS** (glisați până la el în caruselul de panouri al ceasului, apoi apăsați un buton pentru a-l rula — la fel ca [panoul Scenariu](#scenes-from-watch)).
 
 ```{admonition} Don't see Device Selection?
 :class: note
-The **Device Selection** section only appears in the editor when the **Wear** plugin is enabled and its **Wear control** preference is on. Without it, every QuickWizard simply shows on the phone.
+Secțiunea **Selectare dispozitiv** apare în editor doar când modulul **Ceas** este activat și preferința **Control Wear** este pornită. Fără aceasta, fiecare Asistent Rapid se afișează pur și simplu pe telefon.
 ```
 
-On the phone the QuickWizards appear at the top of the **Treatments** bottom sheet:
+Pe telefon, Asistenții Rapizi apar în partea de sus a foii de jos **Tratamente**:
 
-![QuickWizards (top) in the open Treatments bottom sheet](../images/v4/QuickWizard/quickwizard_in_treatments.png)
+![Asistenții Rapizi (sus) în foaia de jos Tratamente deschisă](../images/v4/QuickWizard/quickwizard_in_treatments.png)
 
-…and as a quick-action button on the overview:
+…și ca buton cu acțiune rapidă în vederea de ansamblu:
 
-![A QuickWizard quick-action button on the overview](../images/v4/QuickWizard/quickwizard_overview.png)
+![Un buton cu acțiune rapidă Asistent Rapid în vederea de ansamblu](../images/v4/QuickWizard/quickwizard_overview.png)
 
-![The QuickWizard tile on a Wear OS watch](../images/v4/QuickWizard/quickwizard_watch_tile.png)
+![Panoul Asistent Rapid pe un ceas Wear OS](../images/v4/QuickWizard/quickwizard_watch_tile.png)
 
-A paired **client** (**AAPSClient**) can also trigger a QuickWizard — the **master** computes and delivers it (see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md)).
+Un **client** asociat (**AAPSClient**) poate declanșa și el un Asistent Rapid — **dispozitivul principal** îl calculează și îl administrează (vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md)).
 
-Wherever it is triggered, tapping a QuickWizard always shows a **confirmation** (the master-authored confirmation, when triggered from a client or watch) before anything is delivered.
+Oriunde este declanșat, apăsarea unui Asistent Rapid arată întotdeauna o **confirmare** (confirmarea creată de dispozitivul principal, când este declanșat de pe un client sau de pe ceas) înainte de a se administra ceva.
 
-A QuickWizard is refused when its dose is above your max bolus, or when its carbs or eCarbs are above your max carbs (for example after you lowered the limit). When the carbs are above the limit, the button in the **Treatments** sheet is disabled. Edit the QuickWizard or the limit.
+Un Asistent Rapid este refuzat când doza lui depășește bolusul maxim sau când carbohidrații sau carbohidrații extinși depășesc maximul de carbohidrați (de exemplu, după ce ați coborât limita). Când carbohidrații depășesc limita, butonul din foaia **Tratamente** este dezactivat. Editați Asistentul Rapid sau limita.
 
 ---
 
-## Adding and removing
+## Adăugare și eliminare
 
-- **➕ Add** — create a new QuickWizard.
-- **⧉ Clone** — duplicate one as a starting point.
+- **➕ Adăugați** — creați un Asistent Rapid nou.
+- **⧉ Clonați** — duplicați unul ca punct de plecare.
 - **🗑️ Ștergeți** — eliminați unul.
 
-With two or more QuickWizards you can also change their order in the carousel: tap the **Reorder** icon (⇅) in the top bar, step the centred card with the **◀ / ▶ move buttons**, then confirm with **✓**. (Comenzile arată la fel ca la [reordonarea profilurilor](ProfileSwitch-ProfilePercentage.md).)
+Dacă aveți doi sau mai mulți Asistenți Rapizi, le puteți schimba și ordinea în carusel: apăsați pictograma **Reordonați** (⇅) din bara de sus, mutați cardul din centru cu **butoanele de mutare ◀ / ▶**, apoi confirmați cu **✓**. (Comenzile arată la fel ca la [reordonarea profilurilor](ProfileSwitch-ProfilePercentage.md).)
 
-QuickWizards are part of the synced configuration, so they are shared across your master and paired clients.
+Asistenții Rapizi fac parte din configurația sincronizată, deci sunt partajați între dispozitivul principal și clienții asociați.
 
 ---
 
