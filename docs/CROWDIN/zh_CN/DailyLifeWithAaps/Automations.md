@@ -272,11 +272,25 @@
 
 * 无。当带有此动作的规则的条件为真时，**AAPS** 不会检查列表中位于其下方的规则。一旦其条件再次为假，下方的规则就会照常检查。把它添加到一条必须优先于其下方规则的规则中（请参阅[自动化的顺序](#Automations-the-order-of-the-automations-in-the-list-matters)）。
 
-**操作：****运行情景**、**开启情景**、**禁用情景**（在**情景**组中）
+**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
 **选项：**
 
-* 选择要运行、开启或禁用的[情景](Scenes.md)。
+* select the [scene](Scenes.md) to run, stop, enable or disable.
+* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+
+(Automations-order-of-actions)=
+### The order of the actions in a rule
+
+The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+
+The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+
+* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
+* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+
+The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
 
 添加“操作”后，必须点击并调整默认值以更改为所需的数字。
 
@@ -366,6 +380,8 @@
 
 注：所有导出操作均记录在护理记录中
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### 无人值守导出模式：Pod激活触发导出​（仅限贴敷式胰岛素泵）
 
 自动化触发配置截图说明​：
@@ -377,6 +393,7 @@
 注：导出操作将被记录在护理记录中。重要提示：如果您之前未执行过手动设置导出，自动化功能将**完全**不会触发。有关正确启用无人值守设置导出的方法，请参阅[设置 → 维护](#preferences-maintenance-settings)。
 
 
+(Automations-automation-logs)=
 ## 自动化的日志
 
 **AAPS** 会在**自动化**界面底部、规则下方显示最近的**自动化**事件日志。用它来确认您的规则是否在您预期的时间触发。
