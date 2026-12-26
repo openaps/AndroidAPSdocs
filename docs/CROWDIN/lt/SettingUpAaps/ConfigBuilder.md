@@ -14,12 +14,12 @@
 
 ![Viršutinis kairysis meniu su punktu Konfigūracija](../images/v4/Configuration/configuration_menu.png)
 
-Įskiepiai sugrupuoti pagal **kategorijas**, pavyzdžiui, _Glodinimas_, _Kalibravimas_, _Jautrumo nustatymas_, _DKS_, _Ryšys_ ir _Bendrieji_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Įskiepiai sugrupuoti pagal **kategorijas**, pavyzdžiui, _Glodinimas_, _Kalibravimas_, _Jautrumo nustatymas_, _DKS_, _Ryšys_ ir _Bendrieji_. Kiekvienoje eilutėje rodomas kategorijos pavadinimas, o po juo – **įjungti** įskiepiai kaip maži ženkleliai (pvz., _DKS → OpenAPS SMB_). Kai įjungti daugiau nei trys įskiepiai, ženklelis **+N** rodo, kiek jų yra dar.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Bakstelėkite **įskiepio ženklelį**, kad atidarytumėte tą įskiepį tiesiogiai: jo ekraną arba jo nustatymus, jei ekrano jis neturi.
+- Bakstelėkite **likusią eilutės dalį**, kad atidarytumėte kategoriją, kurioje įjungiate arba išjungiate įskiepius.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Ekranas **Konfigūracija** atidaromas be jūsų nustatymų slaptažodžio. Jei jūsų nustatymai yra [apsaugoti](#Preferences-settings-protection), slaptažodžio prašoma atidarant kategoriją, nes būtent ten perjungiami įskiepiai.
 
 ![Konfigūracijos ekranas su įskiepių kategorijomis](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Ta pati piktograma rodoma ir **nustatymuose**, šalia atskirų sinchronizuojamų
 
 ![Įskiepio nustatymai – telefono piktograma žymi sinchronizuojamus nustatymus](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. Svarbiausias pavyzdys – pats **NSClientV3 (Ryšys)** ryšys: **Nightscout URL** ir **prieigos raktas** kiekviename telefone nustatomi atskirai, todėl jie telefono piktograma **nežymimi**.
 
 ---
 
@@ -50,7 +50,7 @@ Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. The m
 
 Kiekvieną įskiepio ekraną galima atidaryti vienu iš šių būdų (**AAPS** v3 skirtukų ir akies žymimojo langelio nebėra, žr. [Kas pasikeitė AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Konfigūracija** → bakstelėkite įskiepio ženklelį po jo kategorija arba atidarykite kategoriją ir bakstelėkite **Atidaryti įskiepį**,
 - apatinės navigacijos meniu **Valdymas** – dažniausiai naudojamiems ekranams (Profilis, Insulino nustatymai, Pompa, Automatizacija, Maistas...),
 - [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) mygtukas, kurį pridedate patys,
 - **paieškos juosta** pagrindiniame ekrane.
@@ -287,7 +287,7 @@ Klaidinga matavimo iš piršto reikšmė lemia klaidingas gliukozės reikšmes, 
 ![Konfigūracija > Kalibravimas](../images/v4/Configuration/configuration_calibration.png)
 
 (Config-Builder-pump)=
-## Pump
+## Pompa
 Select the pump you are using. Daugiau informacijos apie nustatymą rasite puslapyje [Suderinamos pompos](../Getting-Started/CompatiblePumps.md).
 
 ![Konfigūracija > Pompa](../images/v4/Configuration/configuration_pump_list_1.png)
