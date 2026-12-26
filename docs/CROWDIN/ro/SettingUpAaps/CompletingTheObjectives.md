@@ -53,7 +53,7 @@ Sarcinile pentru îndeplinirea **Obiectivului 2** sunt:
   - _Indiciu_: Apăsați numele profilului pe ecranul principal pentru a deschide ecranul **Profil**, apoi folosiți butonul **Activați** (▶) și setați procentajul și durata. Mai multe informații în [Schimbarea de profil și procentajul profilului](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Notă_: **AAPS** nu acceptă rate bazale sub 0,05 U/h. Dacă **Profilul** dumneavoastră are rate de 0,05 U/h sau mai mici, trebuie să creați un **Profil** temporar cu rate bazale mai mari înainte de a îndeplini această sarcină. După îndeplinirea acestei sarcini, reveniți la **Profilul** dumneavoastră obișnuit.
 - Simulați „efectuarea dușului” [deconectând pompa](#AapsScreens-loop-status) în **AAPS** pentru o durată de 1 oră.
-  - _Indiciu_: apăsați pictograma buclei de pe ecranul principal pentru a deschide dialogul Buclă, apoi alegeți o durată la **Deconectați pompa**.
+  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
 - Încheiați "efectuarea dușului" prin reconectarea pompei dumneavoastră.
   - _Indiciu_: apăsați pictograma „deconectat” pentru a deschide din nou dialogul buclei și alegeți **Reconectați pompa**.
 - Setați o [**țintă temporară**](../DailyLifeWithAaps/TempTargets.md) personalizată cu o durată de 10 minute.
@@ -89,7 +89,7 @@ Scopul **Obiectivului 4** este să recunoașteți cât de des evaluează **AAPS*
 
 Timpul minim pentru îndeplinirea acestui obiectiv: **7 zile**. Acesta este un timp de așteptare obligatoriu. Nu se poate trece la următorul **Obiectiv** nici dacă toate modificările ratei bazale au fost deja aplicate.
 
-- Selectați Buclă deschisă apăsând [pictograma Buclă](#AapsScreens-loop-status) de pe ecranul principal și alegând **Buclă deschisă** ca mod de funcționare.
+- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
 - Implementați manual cel puțin 20 de sugestii de rată bazală temporară pe o perioadă de 7 zile; introduceți-le în pompa dumneavoastră (fizică) și confirmați în AAPS că le-ați acceptat. Asigurați-vă că aceste ajustări ale ratei bazale apar în **AAPS** și în **Nightscout**.
 - Folosiți [**țintele temporare**](../DailyLifeWithAaps/TempTargets.md) când este nevoie. După tratarea unei hipoglicemii, utilizați "ținta temporară de hipoglicemie" predefinită pentru a preveni supracorectarea sistemului la saltul înapoi al glicemiei.
 - Dacă sunteți încă în [Modul simplu](#preferences-simple-mode), acum este probabil un bun moment să îl dezactivați.
@@ -154,7 +154,7 @@ Aceasta înseamnă că, atunci când sunteți la **Obiectivul 6**, dacă glicemi
 ![Exemplu de IOB negativ](../images/objectives/Objective6_negIOB.png)
 
 - Stabiliți intervalul țintă puțin mai mare decât de obicei ați intenționa, doar pentru a fi în siguranță și pentru a adăuga un tampon de siguranță.
-- Activați modul „Suspendare la glicemie scăzută” apăsând pictograma Buclă de pe ecranul principal și alegând **Suspendare la glicemie scăzută** ca mod de funcționare.
+- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
 - Urmăriți bazalele active temporare uitându-vă la textul bazal turcoaz pe ecranul VEDERE DE ANSAMBLU sau la randarea turcoaz a bazalei ca parte a graficului VEDERE DE ANSAMBLU.
 - Este posibil să aveți parte temporar de valori crescute în urma tratării hipoglicemiilor fără a fi în măsură să creșteți bazalele la revenire.
 
@@ -165,7 +165,7 @@ Pentru a îndeplini **Obiectivul 7**, trebuie să închideți bucla și să cre�
 
 Timpul minim pentru îndeplinirea acestui obiectiv: **1 zi**. Acesta este un timp de așteptare obligatoriu. Nu se poate trece la următorul **Obiectiv** până nu a expirat această perioadă.
 
-- Selectați **Buclă închisă** apăsând [pictograma Buclă](#AapsScreens-loop-status) de pe ecranul principal și alegând **Buclă închisă** ca mod de funcționare. Rămâneți în **Buclă închisă** timp de 1 zi.
+- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Rămâneți în **Buclă închisă** timp de 1 zi.
 
 - Creșteți încet „IOB maxim pentru SMB” (numit în OpenAPS „max-iob”) peste 0, până când găsiți setările care vi se potrivesc cel mai bine.
 
