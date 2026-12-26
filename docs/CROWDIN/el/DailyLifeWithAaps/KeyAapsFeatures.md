@@ -180,7 +180,7 @@
 
 ### Ενεργοποίηση SMB
 
-Ενεργοποιήστε το για να χρησιμοποιήσετε τη λειτουργία SMB. Αν είναι ανενεργό, δεν θα δοθούν **SMB**.
+Ενεργοποιήστε το για να χρησιμοποιήσετε τη λειτουργία SMB. Αν είναι ανενεργό, δεν θα δοθούν **SMB**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
 
 Όταν είναι ενεργή, εμφανίζονται νέες ρυθμίσεις.
 
