@@ -261,11 +261,11 @@ Vuelve a la lista de complementos y pulsa «**SIGUIENTE**» para ir a la siguien
 
 Desde la versión 4 de **AAPS**, los dispositivos cliente con **AAPSClient** se pueden **emparejar** con este teléfono (el **máster**) y controlarlo con comandos firmados enviados a través de Nightscout. Esta es la nueva forma recomendada de controlar **AAPS** a distancia. Consulta [Control máster ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para ver la explicación completa y la configuración.
 
-No tienes que configurar nada en esta pantalla ahora. Puedes emparejar clientes en cualquier momento más tarde desde **Administrar → Clientes autorizados**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+No tienes que configurar nada en esta pantalla ahora. Puedes emparejar clientes en cualquier momento más tarde desde **Administrar → Clientes autorizados**. El control de clientes está desactivado hasta que activas allí **Permitir control del cliente**. Después añades un cliente con un **código QR** (también configura Nightscout en el cliente) o con un **PIN**, y le das un **rol**.
 
 - «**Clientes autorizados**»: administra los dispositivos cliente emparejados que pueden controlar este máster.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+La pantalla también explica qué hace este teléfono con Nightscout: solo toma cambios de otros teléfonos a través del control de clientes, no de la web de Nightscout ni de otras apps, y sube todos sus datos a Nightscout. Para cargar el historial en un teléfono nuevo, usa la **Sincronización completa** en NSClient. Consulta [Qué toma el máster de Nightscout](#client-master-control-hardened-mode).
 
 ![Control de clientes](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Hay muchas fuentes disponibles. Desplázate por la lista y selecciona la que usa
 
 ![Fuente de glucosa](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". En el ejemplo de abajo está seleccionado **Dexcom (BYODA)**. Algunas fuentes no tienen nada que configurar en este paso, así que normalmente puedes pasar directamente a la siguiente pantalla:
+Cuando seleccionas una fuente, su tarjeta se amplía y muestra «**Abrir complemento**» para abrir la pantalla propia de la fuente. Una fuente que tiene ajustes (por ejemplo **xDrip+** o **BYODA**) también muestra «**Ajustes**». En el ejemplo de abajo está seleccionado **Dexcom (BYODA)**. Algunas fuentes no tienen nada que configurar en este paso, así que normalmente puedes pasar directamente a la siguiente pantalla:
 
 ![Ajustes de la fuente de glucosa](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
