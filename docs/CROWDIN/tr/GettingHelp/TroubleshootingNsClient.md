@@ -8,7 +8,7 @@ Nightscout'ta kimse sizi takip etmiyorsa, pil ömründen tasarruf etmek için NS
 
 * Kararsız bir bağlantı nasıl tespit edilir?
 
-NSClient ekranını açın (**Konfigürasyon** > **İletişim** > **NSClientV3** > **Eklentiyi aç**) ve **Durum** alanını ve günlüğü izleyin. While a websocket is used (always on **AAPSClient**; on the main phone while **Allow client control** is on or Nightscout is the BG source), the status should stay "connected", with almost no reconnection messages in the log. Without a websocket the main phone checks Nightscout every 5 minutes. Çok sayıda yeniden bağlantı bildirimi görüyorsanız, bir sorun var demektir.
+NSClient ekranını açın (**Konfigürasyon** > **İletişim** > **NSClientV3** > **Eklentiyi aç**) ve **Durum** alanını ve günlüğü izleyin. Bir websocket kullanılırken (**AAPSClient**'ta her zaman; ana telefonda ise **İstemci kontrolüne izin ver** açıkken veya KŞ kaynağı Nightscout iken) durum "Bağlandı" olarak kalmalı ve günlükte neredeyse hiç yeniden bağlanma mesajı olmamalıdır. Websocket olmadan ana telefon Nightscout'u 5 dakikada bir kontrol eder. Çok sayıda yeniden bağlantı bildirimi görüyorsanız, bir sorun var demektir.
 
 * Yeniden başlat
 
@@ -34,17 +34,17 @@ Azure'daki bağlantı sorunlarına geçici bir çözüm: Uygulama ayarlarında (
 
     {admonition} Uzaktan kontrol için websockets gerekir
     :class: important
-    **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. The main phone uses one only while **Allow client control** is on. Websocket bağlantısı sürekli koparsa uzaktan kontrol çalışmaz. Veri senkronizasyonu yine çalışır, ancak daha yavaş. Nightscout sunucunuz websockets desteklemelidir.
+    **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. Ana telefon yalnızca **İstemci kontrolüne izin ver** açıkken websocket kullanır. Websocket bağlantısı sürekli koparsa uzaktan kontrol çalışmaz. Veri senkronizasyonu yine çalışır, ancak daha yavaş. Nightscout sunucunuz websockets desteklemelidir.
 
 * Nightscout'tan KŞ okunamıyor
 
-If **AAPS** connects to Nightscout correctly but BG displays as N/A: check that **NSClient BG** is selected in **Configuration** → **BG Source**. **AAPS** takes BG from Nightscout only then.
+**AAPS** Nightscout'a doğru bağlanıyor ancak KŞ N/A olarak görünüyorsa: **Konfigürasyon** → **KŞ kaynağı** içinde **NSClient KŞ**'nin seçili olduğunu kontrol edin. **AAPS**, KŞ'yi Nightscout'tan yalnızca o zaman alır.
 
 (troubleshooting-nsclient-full-sync-nothing)=
 
-* Full sync loads nothing, or only food
+* Tam senkronizasyon hiçbir şey yüklemiyor veya yalnızca yiyecekleri yüklüyor
 
-**Full sync** takes only the data that an **AAPS** master wrote to Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). If it finds no such data, the NSClient log says "*No records of an AAPS master found, only food is taken*". This happens when your data was written by other apps, or through the old Nightscout API v1. To take everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`) and start **Full sync** again. **AAPS** uses the file for this one Full sync and then deletes it.
+**Tam senkronizasyon** yalnızca bir **AAPS** ana biriminin Nightscout'a yazdığı verileri alır (bkz. [Ana birimin Nightscout'tan aldıkları](#client-master-control-hardened-mode)). Böyle bir veri bulamazsa NSClient günlüğünde "*No records of an AAPS master found, only food is taken*" (AAPS ana birimine ait kayıt bulunamadı, yalnızca yiyecekler alındı) yazar. Bu, verileriniz başka uygulamalar tarafından veya eski Nightscout API v1 üzerinden yazıldığında olur. Nightscout'taki her şeyi almak için AAPS dizininizin `extra` alt klasörüne (genellikle `AAPS/extra`) `full_sync_all` adlı boş bir dosya (dosya uzantısı olmadan) koyun ve **Tam senkronizasyon**'u yeniden başlatın. **AAPS** dosyayı bu tek Tam senkronizasyon için kullanır ve ardından siler.
 
 * Hâlâ hata alıyorsanız...
 
