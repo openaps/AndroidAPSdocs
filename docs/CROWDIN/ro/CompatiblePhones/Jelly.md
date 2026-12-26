@@ -10,7 +10,7 @@
 **Avantaje**
 
 * E foarte mic.
-* Even if you tell people, they might not consider it as a normal smartphone and will accept it more easily as an exception when phones are normally not allowed.
+* Chiar dacă le spuneți oamenilor, este posibil să nu îl considere un smartphone obișnuit și să îl accepte mai ușor ca excepție acolo unde telefoanele nu sunt permise în mod normal.
 
 **Dezavantaje**
 
@@ -19,7 +19,7 @@
 
 ### Optimizarea vieții bateriei
 
-The Jelly comes with strong optimization features that **must** be disabled for AAPS (and other DIY apps like BYODA, xDrip, OOP2, Juggluco, etc...).
+Telefonul Jelly are funcții puternice de optimizare care **trebuie** dezactivate pentru AAPS (și pentru alte aplicații DIY precum BYODA, xDrip, OOP2, Juggluco etc.).
 
 ![](../images/Jelly_Settings1.png)
 
@@ -33,7 +33,7 @@ Puteți activa NFC pentru senzorii Libre.
 
 ### Optimizarea vieții bateriei
 
-To avoid interference with **AAPS**, the Jelly Star 'battery usage' should be disabled by selecting 'unrestricted' for **AAPS** (and for other **DIY apps** like BYODA, xDrip, OOP2, Juggluco, etc...).
+Pentru a evita interferențele cu **AAPS**, „utilizarea bateriei” pentru Jelly Star trebuie dezactivată prin selectarea opțiunii „fără restricții” („unrestricted”) pentru **AAPS** (și pentru alte **aplicații DIY** precum BYODA, xDrip, OOP2, Juggluco etc.).
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
@@ -43,8 +43,8 @@ Nu uitați să dezactivați atât „Play Protect” de la Google (de obicei se 
 
 Aceste funcții pot afecta funcționarea fișierelor apk **AAPS** și **CGM**.
 
-### Remote Connection for Wear apk
+### Conexiune la distanță pentru Wear apk
 
 Pentru unele ceasuri inteligente, ca Samsung Galaxy, opțiunea „Remote connection” din Advanced features în aplicația Galaxy Wearable trebuie să fie **activată** pentru a folosi telefonul Jelly, **Wear.apk** și **AAPS** de la distanță prin Wi-Fi.
 
-![Galaxy Wearable, Advanced features, Remote connection switched on](../images/wearos/galaxy_wearable_remote_connection.png)
+![Galaxy Wearable, Funcții avansate, Conexiune la distanță activată](../images/wearos/galaxy_wearable_remote_connection.png)
