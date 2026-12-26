@@ -381,9 +381,9 @@ Bij gebruik van NSClientV3 moeten alle uploaders de Nightscout API v3 gebruiken.
 (Preferences-nsclient-synchronization)=
 ### Synchronisatie
 
-From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Vanaf **AAPS** 4.0.2 zijn er geen instellingen voor synchronisatie meer. **AAPS** uploadt al zijn gegevens naar Nightscout en neemt daarvan alleen de BG over (als Nightscout je BG-bron is), de lijst met voeding en de gegevens van een **Volledige synchronisatie**. Zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode).
 
-A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
+Een websocket houdt de verbinding met Nightscout open, zodat gegevens en opdrachten meteen aankomen. **AAPSClient** gebruikt er altijd een. De mastertelefoon gebruikt er alleen een zolang **Sta bediening door clients toe** aan staat of Nightscout zijn BG-bron is; anders controleert hij Nightscout elke 5 minuten.
 
 ### Alarm opties
 
@@ -392,14 +392,14 @@ A websocket keeps the connection to Nightscout open, so data and commands arrive
 - Met Alarm opties kies je welke Nightscout-alarmen je via de app wilt gebruiken. **AAPS** geeft een alarm als er een Nightscout-alarm afgaat.
 - Om de alarmen te laten klinken, moet je de alarmwaarden Urgent High, High, Low en Urgent Low instellen in je [Nightscout-variabelen](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Ze werken alleen als je verbinding hebt met Nightscout en zijn bedoeld voor ouders/verzorgers.
-- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
+- Op de mastertelefoon werken ze alleen zolang **Sta bediening door clients toe** aan staat of Nightscout de BG-bron is, omdat de telefoon alleen dan een websocket open houdt.
 - Heb je de **CGM**-bron op je telefoon (bijv. xDrip of BYODA)? Gebruik dan die alarmen in plaats van de Nightscout-alarmen.
 - NS meldingen toont Nightscout-[aankondigingen](https://nightscout.github.io/nightscout/discover/#announcement) als meldingen in **AAPS**.
 - Je kunt de drempels voor de alarmen voor oude gegevens en dringend oude gegevens aanpassen. Deze alarmen gaan af als er na een bepaalde tijd geen gegevens van Nightscout zijn ontvangen.
 
 ### Afstandsbediening
 
-**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
+Met **Sta bediening door clients toe** kunnen gekoppelde **AAPSClient**-telefoons opdrachten naar deze telefoon sturen. Het staat standaard uit, ook in de eenvoudige modus. Dezelfde schakelaar staat bovenaan in **Beheren → Geautoriseerde clients**, waar je de gekoppelde clients beheert. Zolang hij aan staat, houdt de telefoon een websocket naar Nightscout open, wat iets meer batterij verbruikt. De schakelaar wordt niet getoond op **AAPSClient**. Zie de aparte pagina [Master ↔ client: bediening op afstand](../RemoteFeatures/ClientMasterControl.md).
 
 ### Verbindings instellingen
 
