@@ -14,12 +14,12 @@ V **AAPS** v4 ťuknite na **ponuku** (☰) v **ľavom hornom** rohu hlavnej obra
 
 ![Ponuka vľavo hore s položkou Konfigurácia](../images/v4/Configuration/configuration_menu.png)
 
-Pluginy sú zoskupené podľa **kategórie** – napríklad _Vyhladzovanie_, _Kalibrácia_, _Detekcia citlivosti_, _APS_, _Komunikácia_ a _Všeobecné_. Each row shows the category name and, under it, the **enabled** plugins as small chips (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** chip shows how many more there are.
+Pluginy sú zoskupené podľa **kategórie** – napríklad _Vyhladzovanie_, _Kalibrácia_, _Detekcia citlivosti_, _APS_, _Komunikácia_ a _Všeobecné_. Každý riadok ukazuje názov kategórie a pod ním **povolené** pluginy ako malé štítky (napr. _APS → OpenAPS SMB_). Keď sú povolené viac ako tri pluginy, štítok **+N** ukazuje, koľko ich je navyše.
 
-- Tap a **plugin chip** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **rest of the row** to open the category, where you switch plugins on or off.
+- Ťuknutím na **štítok pluginu** otvoríte priamo tento plugin: jeho vlastnú obrazovku, alebo jeho nastavenia, ak obrazovku nemá.
+- Ťuknutím na **zvyšok riadka** otvoríte kategóriu, kde pluginy zapínate alebo vypínate.
 
-The **Configuration** screen opens without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you open a category, because that is where plugins are switched.
+Obrazovka **Konfigurácia** sa otvorí bez vášho hesla pre nastavenia. Ak sú vaše nastavenia [chránené](#Preferences-settings-protection), heslo sa vyžiada pri otvorení kategórie, pretože práve tam sa pluginy prepínajú.
 
 ![Obrazovka Konfigurácia so zoznamom kategórií pluginov](../images/v4/Configuration/configuration_plugins.png)
 
@@ -41,7 +41,7 @@ Rovnaká ikona sa zobrazuje aj **v nastaveniach**, pri jednotlivých nastaveniac
 
 ![Nastavenia pluginu – ikona mobilu označuje synchronizované nastavenia](../images/v4/ClientMaster/preferences_synced_icon.png)
 
-Položky **bez** ikony sa nastavujú **na každom zariadení zvlášť**. The most important example is the **NSClientV3 (Communication)** connection itself — the **Nightscout URL** and **access token** are set on each phone individually, so they do **not** show the mobile icon.
+Položky **bez** ikony sa nastavujú **na každom zariadení zvlášť**. Najdôležitejším príkladom je samotné pripojenie **NSClientV3 (Komunikácia)** – **Adresa Nightscoutu** a **prístupový token** sa nastavujú v každom telefóne zvlášť, takže ikonu mobilu **nemajú**.
 
 ---
 
@@ -50,7 +50,7 @@ Položky **bez** ikony sa nastavujú **na každom zariadení zvlášť**. The mo
 
 Obrazovku pluginu otvoríte jedným z týchto spôsobov (karty a zaškrtávacie políčko s okom z **AAPS** v3 už nie sú, pozrite [Čo sa zmenilo v AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's chip under its category, or open the category and tap **Open plugin**,
+- **Konfigurácia** → ťuknite na štítok pluginu pod jeho kategóriou, alebo otvorte kategóriu a ťuknite na **Otvoriť plugin**,
 - panel **Spravovať** v dolnej navigácii, pre obrazovky, ktoré používate najčastejšie (Profil, Nastavenia inzulínu, Pumpa, Automatizácia, Jedlo...),
 - tlačidlo [Rýchleho spustenia](../DailyLifeWithAaps/QuickLaunch.md), ktoré si pridáte sami,
 - **vyhľadávacie pole** na hlavnej obrazovke.
