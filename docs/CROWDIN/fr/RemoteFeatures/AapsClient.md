@@ -115,7 +115,7 @@ L'écran d'accueil du client reflète la boucle suivie :
 ![Écran d'accueil d'AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **Glycémie, graphiques, IA/GA et profil** viennent de Nightscout, tels que le maître les a envoyés.
-- L'**état de la boucle** affiché est celui du **maître** (un client n'a pas de boucle propre). Tant que le client n'a pas reçu de Nightscout le mode de fonctionnement du maître, la puce du mode de fonctionnement affiche un **point d'interrogation** (inconnu).
+- L'**état de la boucle** affiché est celui du **maître** (un client n'a pas de boucle propre). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - La **carte d'état** affiche le réservoir et la pile de la **pompe suivie** ainsi que la batterie du téléphone qui envoie les données, d'après le statut de l'appareil dans Nightscout. Un client n'a pas de pompe : il n'y a donc nulle part dans l'application d'état de pompe local ni de gestion de pompe.
 - La barre du bas propose **Traitements**, **Scénarii** et **Gestion** une fois le client appairé (seulement **Gestion** avant l'appairage). Il n'y a pas d'onglets pompe ou objectifs.
 
