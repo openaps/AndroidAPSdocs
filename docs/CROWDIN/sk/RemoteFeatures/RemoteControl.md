@@ -7,8 +7,8 @@
 
 Na ovládanie **AAPS** na diaľku existujú štyri veľmi účinné nástroje:
 
-1) [SMS commands](#RemoteControl_SMS-Commands) (follower phone can be either Android or iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (follower device is an Android phone or tablet, or a Windows, Mac or Linux computer; on an iPhone you [build the app yourself](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS or other computer/device), for following only: see the note on [client control](#client-master-control) in that section.  
-4) [Smartwatches](#RemoteControl_smartwatches) (Android)
+1) [SMS príkazy](#RemoteControl_SMS-Commands) (telefón sledujúceho môže mať Android alebo iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (zariadenie sledujúceho je telefón alebo tablet s Androidom, alebo počítač s Windows, Mac alebo Linux; na iPhone si [aplikáciu zostavíte sami](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS alebo iný počítač/zariadenie), iba na sledovanie: pozrite poznámku o [ovládaní z klienta](#client-master-control) v tejto časti.  
+4) [Inteligentné hodinky](#RemoteControl_smartwatches) (Android)
 
 Prvé tri sú vhodné najmä pre opatrovateľov/rodičov, ale inteligentné hodinky sú veľmi užitočné pre opatrovateľov/rodičov **aj** pre samotných dospelých s diabetom.
 
@@ -74,11 +74,11 @@ Používateľ musí zabezpečiť, aby boli telefóny s AAPS a AAPS Client __oba_
 
 - V tých istých nastaveniach zadajte **Nightscout prístupový token**. Postupujte prosím podľa pokynov [tu](https://nightscout.github.io/nightscout/security/#create-a-token). V telefóne s **AAPS** použite **token s rolou Admin**: s ním **AAPS** vytvorí vlastný token pre každý telefón sledujúceho.
 
-- Websockety sú pre vzdialené ovládanie z **AAPSClient** **povinné**. There is no setting for them: **AAPSClient** always uses one, and the **AAPS** phone uses one while **Allow client control** is on. They also make synchronization faster, at the cost of slightly higher battery use.
+- Websockety sú pre vzdialené ovládanie z **AAPSClient** **povinné**. Nie je pre ne žiadne nastavenie: **AAPSClient** ho používa vždy a telefón s **AAPS** ho používa, keď je zapnuté **Povoliť ovládanie klientom**. Zároveň zrýchľujú synchronizáciu, za cenu o niečo vyššej spotreby batérie.
 
   Váš hosting Nightscoutu musí podporovať websockety. Ak sa spojenie cez websockety stále prerušuje, vzdialené ovládanie nefunguje. Pozrite [Riešenie problémov s NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
-![Settings > NSClientV3 with Nightscout URL and Nightscout access token](../images/preferences/settings_nsclient.png)
+![Nastavenia > NSClientV3 s adresou Nightscoutu a prístupovým tokenom Nightscoutu](../images/preferences/settings_nsclient.png)
 
 
 Používateľ by sa mal uistiť, že __AAPSClient__ aj __AAPS__ ukazujú na obrazovke **NSClientV3** v každom telefóne stav  „Pripojené“. V tomto bode **AAPSClient** sleduje **AAPS** (glykémiu, ošetrenia, profil), ale ešte ho nemôže ovládať: spárujte oba telefóny, ako je popísané nižšie.
@@ -88,7 +88,7 @@ Používateľ by sa mal uistiť, že __AAPSClient__ aj __AAPS__ ukazujú na obra
 
 Od verzie **AAPS** 4 ovláda **AAPSClient** systém **AAPS** cez zabezpečené **spárované** spojenie. Samotná synchronizácia nestačí: kým nie sú telefóny spárované, **AAPSClient** zobrazuje iba **Spravovať** s **Profilom** iba na čítanie a **Spárovanie s hlavným zariadením**.
 
-1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).
+1. V telefóne s **AAPS** otvorte **Spravovať → Autorizovaní klienti** a zapnite **Povoliť ovládanie klientom** (predvolene je vypnuté, aj v Jednoduchom móde).
 2. Ťuknite na **+**, zadajte názov telefónu sledujúceho, zvoľte spôsob nastavenia a jeho **rolu**:
    - **QR kód: Nightscout a párovanie** — **AAPS** zobrazí QR kód, ktorý jedným naskenovaním nastaví Nightscout v telefóne sledujúceho a spáruje ho. Vyžaduje to token s rolou Admin v nastaveniach NSClientV3 v telefóne s **AAPS**.
    - **PIN** — pre telefón sledujúceho bez fotoaparátu, ktorý je už pripojený k Nightscoutu: poznačte si jednorazový **PIN** (platí asi dve minúty).
@@ -119,7 +119,7 @@ V **AAPSClient** nie je pumpa ani ciele. Podrobný popis nájdete na stránke [A
 
 **AAPSClient** umožňuje opatrovateľovi na diaľku cez mobilnú sieť alebo internet urobiť väčšinu úprav, ktoré sú povolené priamo v **AAPS**, **vrátane bolusov inzulínu**. Každý príkaz je podpísaný a poslaný cez Nightscout do telefónu s **AAPS**, ktorý ho overí podľa vlastných dát, obmedzí ho, zobrazí vám vlastné potvrdenie a až potom ho vykoná. **AAPSClient** _môže_ byť oveľa rýchlejší než [SMS príkazy](../RemoteFeatures/SMSCommands.md), najmä pri príkazoch, ktoré by vyžadovali overenie.
 
-Treatments entered in Nightscout by other means (for example the Nightscout website) are not applied: **AAPS** takes changes only from paired clients (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
+Ošetrenia zadané do Nightscoutu inak (napríklad na webovej stránke Nightscoutu) sa nepoužijú: **AAPS** preberá zmeny iba od spárovaných klientov (pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode)).
 
 ### AAPSClient s možnosťami pre inteligentné hodinky
 
@@ -163,7 +163,7 @@ Po stlačení „save“ sa aplikácia vráti na hlavnú obrazovku Nightscoutu, 
 3. Nedávny priebeh glykémie so zobrazenými ošetreniami (sacharidy, bolusy)
 4. Dlhodobejší priebeh glykémie
 5. Ponuka „hamburger“ na nastavenie možností zobrazenia, vytváranie reportov, úpravu profilov a nástroje správcu Nightscoutu
-6. "**+**" menu for entering treatments (**AAPS** does not apply them, see [below](#RemoteControl_nightscout-treatments)).
+6. Ponuka „**+**“ na zadávanie ošetrení (**AAPS** ich nepoužije, pozrite [nižšie](#RemoteControl_nightscout-treatments)).
 7. Výber iného zobrazeného časového obdobia
 8. Profil bazálneho inzulínu
 9. Zelená čiara = glykémia v minulosti Modré čiary = predpovedaná glykémia
@@ -175,7 +175,7 @@ Podrobnejší pohľad na ponuku vľavo hore v aplikácii Nightscout:
 1. Spätná úprava v Careportal
 2. Zapnutie/vypnutie alarmov
 3. Hamburger – nastavenie predvolieb
-4. Careportal - Log treatment (**AAPS** does not apply these, see [below](#RemoteControl_nightscout-treatments))
+4. Careportal – záznam ošetrenia (**AAPS** ich nepoužije, pozrite [nižšie](#RemoteControl_nightscout-treatments))
 
 ![Horná lišta Nightscoutu](../images/remote_control_and_following/remote-control-29.png)
 
@@ -200,9 +200,9 @@ V sivých kartách na tejto obrazovke je obrovské množstvo informácií o stav
 Vyskakovacie okno zatvoríte stlačením „refresh“ v dolnej časti stránky.
 
 (RemoteControl_nightscout-treatments)=
-### Treatments entered in the Nightscout app are not sent to AAPS
+### Ošetrenia zadané v aplikácii Nightscout sa do AAPS neposielajú
 
-V **AAPS** 4 je podporovaným spôsobom vzdialeného ovládania **AAPS** **spárovaný AAPSClient**, pozrite [Ovládanie Master ↔ Client](#client-master-control): každý klient má [rolu](#client-master-control-roles), ktorá obmedzuje, čo smie robiť, a každý príkaz klient podpíše, potom ho telefón s **AAPS** overí a potvrdí. Treatments, temporary targets and profile switches entered on the Nightscout website or in the Nightscout app are **not** applied by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). The Nightscout app is a tool for following only.
+V **AAPS** 4 je podporovaným spôsobom vzdialeného ovládania **AAPS** **spárovaný AAPSClient**, pozrite [Ovládanie Master ↔ Client](#client-master-control): každý klient má [rolu](#client-master-control-roles), ktorá obmedzuje, čo smie robiť, a každý príkaz klient podpíše, potom ho telefón s **AAPS** overí a potvrdí. Ošetrenia, dočasné ciele a prepnutia profilu zadané na webovej stránke Nightscoutu alebo v aplikácii Nightscout **AAPS** **nepoužije** (pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode)). Aplikácia Nightscout je nástroj iba na sledovanie.
 
 Viac o možnostiach **Nightscoutu** si prečítajte [tu](https://nightscout.github.io/)
 
@@ -218,7 +218,7 @@ Ceruzkou na úpravy môžete (technicky) presúvať alebo mazať bolusy alebo ko
 
 Viac o tom [tu](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-**AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
+**AAPS** tieto zmeny z Nightscoutu nepreberá. Takéto zmeny robte priamo v aplikácii **AAPS**, alebo na spárovanom **AAPSClient**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 
