@@ -62,7 +62,7 @@
 
 (ConfigBuilder_Profile)=
 
-## Profile
+## 프로파일
 
 이 모듈은 **AAPS**의 핵심 부분이므로 비활성화할 수 없습니다.
 
@@ -369,11 +369,11 @@ AMA에서 SMB 알고리즘으로 바꾸는 경우, [설정 → 흡수 설정](#P
 
 ![구성 > 루프](../images/v4/Configuration/configuration_loop.png)
 
-## Constraints
+## 제한
 
 ![구성 > 제한](../images/v4/Configuration/configuration_constraints.png)
 
-### Objectives
+### 목표
 
 **AAPS**에는 단계별로 완료해야 하는 학습 프로그램(일련의 목표)이 있습니다. 이 프로그램은 폐쇄 루프 시스템을 안전하게 설정하도록 안내합니다.
 
@@ -410,7 +410,7 @@ NSClientV3 동기화를 설정하려면 [리포팅 서버와 동기화](#SetupWi
 [Open Humans](../SupportingAaps/OpenHumans.md)를 참조하십시오.
 
 (Config-Builder-wear)=
-### Wear
+### 워치
 Wear OS 워치에서 **AAPS**를 모니터링하고 제어합니다. 워치 설정 방법은 [Wear OS 스마트워치](../WearOS/WearOsSmartwatch.md)에 설명되어 있습니다. 플러그인을 활성화한 후 [설정 > 워치](#preferences-wear)에서 옵션을 선택하십시오. 워치 사용 방법은 [Wear OS 스마트워치로 AAPS 사용하기](../RemoteFeatures/RemoteControlWearOS.md)에 설명되어 있습니다.
 
 (external-companion-apps)=
@@ -451,17 +451,17 @@ Garmin 기기(Fenix, Edge...)와 연결
 ### SMS 통신기
 원격 보호자가 SMS로 일부 **AAPS** 기능을 제어할 수 있게 합니다. 자세한 설정 정보는 [SMS 명령](../RemoteFeatures/SMSCommands.md)을 참조하십시오.
 
-### Food
+### 음식
 **관리 → 음식**에는 Nightscout 음식 데이터베이스에 정의된 음식 프리셋이 표시됩니다. 자세한 설정 정보는 [Nightscout Readme](https://github.com/nightscout/cgm-remote-monitor#food-custom-foods)를 참조하십시오.
 
-참고: 입력 항목은 **AAPS** 계산기에서 사용할 수 없습니다. (View only)
+참고: 입력 항목은 **AAPS** 계산기에서 사용할 수 없습니다. (보기 전용)
 
 (Config-Builder-autotune)=
 ### Autotune
 
 Autotune을 활성화할 수 있습니다. [여기](../AdvancedOptions/Autotune.md)를 참조하십시오.
 
-### Maintenance
+### 정비
 
 **메뉴**(☰)를 열고 **정비**를 선택하면 설정을 내보내기 / 가져오기하고 로그 파일을 관리할 수 있습니다.
 
