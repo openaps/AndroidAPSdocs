@@ -46,6 +46,6 @@ Jei norite padovanoti išmaniųjų telefonų ar išmaniųjų laikrodžių modeli
 
 Jei norite papuošti telefoną **AAPS** tematika, fono paveikslėlį galite atsisiųsti [čia](../images/bg_phone.jpg)!
 
-![phone background](../images/bg_phone_thump.jpg)
+![ekrano fonas](../images/bg_phone_thump.jpg)
 
 Dizainas: Thiago :)
