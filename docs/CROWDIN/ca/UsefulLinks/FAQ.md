@@ -397,7 +397,7 @@ Primer proveu el botó **Restablir RileyLink** a la pantalla de la bomba (vegeu 
 
 #### Els tractaments que introdueixo al lloc web de Nightscout no s'apliquen
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Introduïu-los en un **AAPSClient** emparellat.
+**AAPS** només agafa canvis dels clients emparellats, no del lloc web de Nightscout ni d'altres aplicacions (vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode)). Introduïu-los en un **AAPSClient** emparellat.
 
 ### Alertes i avisos
 
