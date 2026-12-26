@@ -423,7 +423,7 @@ NSClientV3를 사용할 때는 모든 업로더가 Nightscout API v3를 사용�
 자세한 내용은 [SMS 명령](../RemoteFeatures/SMSCommands.md) 페이지에 있습니다.
 
 (preferences-wear)=
-## Wear
+## 워치
 
 이 섹션은 [구성 > 통신](#Config-Builder-wear)에서 **워치** 플러그인을 활성화하면 표시됩니다. 자세한 내용은 [Wear OS 스마트워치](../WearOS/WearOsSmartwatch.md) 페이지와 [Wear OS 스마트워치로 AAPS 사용하기](../RemoteFeatures/RemoteControlWearOS.md) 페이지에 있습니다.
 
