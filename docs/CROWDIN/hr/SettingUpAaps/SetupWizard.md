@@ -261,11 +261,11 @@ Vratite se na popis dodataka i pritisnite „**SLJEDEĆI**“ za prijelaz na slj
 
 Od verzije 4 **AAPS-a** klijentski uređaji s aplikacijom **AAPSClient** mogu se **upariti** s ovim telefonom (**glavni uređaj**) i upravljati njime potpisanim naredbama koje se šalju putem Nightscouta. To je novi preporučeni način daljinskog upravljanja **AAPS-om** — za potpuno objašnjenje i postavljanje pogledajte [Upravljanje glavni uređaj ↔ klijent](../RemoteFeatures/ClientMasterControl.md).
 
-Na ovom zaslonu sada ne morate ništa konfigurirati. Klijente možete upariti bilo kada kasnije u **Upravljanje → Ovlašteni klijenti**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+Na ovom zaslonu sada ne morate ništa konfigurirati. Klijente možete upariti bilo kada kasnije u **Upravljanje → Ovlašteni klijenti**. Upravljanje s klijenta isključeno je dok ondje ne uključite **Dopusti upravljanje s klijenta**. Zatim dodajete klijenta pomoću **QR koda** (on na klijentu postavlja i Nightscout) ili pomoću **PIN-a** i dodjeljujete mu **ulogu**.
 
 - „**Ovlašteni klijenti**“ — upravljanje uparenim klijentskim uređajima kojima je dopušteno upravljati ovim glavnim uređajem.
 
-The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
+Zaslon objašnjava i što ovaj telefon radi s Nightscoutom: promjene s drugih telefona prihvaća samo putem upravljanja s klijenta, a ne s web stranice Nightscouta ili iz drugih aplikacija, i šalje sve svoje podatke u Nightscout. Da biste učitali povijest na novom telefonu, koristite **Potpuna sinkronizacija** u NSClientu. Pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode).
 
 ![Upravljanje s klijenta](../images/setup-wizard/Wizard-ClientControl.png)
 
@@ -334,7 +334,7 @@ Dostupni su mnogi izvori — pomičite se kroz popis i odaberite onaj koji koris
 
 ![Izvor GUK-a](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". U primjeru ispod odabran je **BYODA**. Neki izvori u ovoj fazi nemaju ništa za konfigurirati, pa obično možete odmah prijeći na sljedeći zaslon:
+Kada odaberete izvor, njegova se kartica proširi i prikazuje „**Otvori dodatak**“ za otvaranje vlastitog zaslona izvora. Izvor koji ima postavke (na primjer **xDrip+** ili **BYODA**) prikazuje i „**Postavke**“. U primjeru ispod odabran je **BYODA**. Neki izvori u ovoj fazi nemaju ništa za konfigurirati, pa obično možete odmah prijeći na sljedeći zaslon:
 
 ![Postavke izvora GUK-a](../images/setup-wizard/Wizard-BGSource-Settings.png)
 
