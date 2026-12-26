@@ -272,11 +272,25 @@
 
 * 없음. 이 동작이 있는 규칙의 조건이 참인 동안, **AAPS**는 목록에서 그 아래에 있는 규칙을 확인하지 않습니다. 조건이 다시 거짓이 되면, 아래 규칙들은 평소처럼 확인됩니다. 아래쪽 규칙보다 우선해야 하는 규칙에 추가하십시오 ([자동화의 순서](#Automations-the-order-of-the-automations-in-the-list-matters) 참조).
 
-**동작:** **장면 실행**, **장면 활성화**, **장면 비활성화** (**장면** 그룹)
+**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
 **옵션:**
 
-* 실행, 활성화 또는 비활성화할 [장면](Scenes.md)을 선택하십시오.
+* select the [scene](Scenes.md) to run, stop, enable or disable.
+* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+
+(Automations-order-of-actions)=
+### The order of the actions in a rule
+
+The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+
+The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+
+* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
+* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+
+The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
 
 ‘동작’을 추가한 후에는 기본값을 눌러 원하는 숫자로 바꿔야 합니다.
 
@@ -366,6 +380,8 @@
 
 참고: 내보내기 실행은 케어포털에 기록됩니다
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### 자동 내보내기: Pod 활성화 (패치 펌프만)
 
 자동화 트리거를 자세히 보여주는 스크린샷:
@@ -377,6 +393,7 @@
 참고: 내보내기 실행은 케어포털에 기록됩니다. 참고: 이전에 설정을 직접 내보낸 적이 없으면 자동화는 **전혀** 실행되지 않습니다. 자동 설정 내보내기를 올바르게 활성화하는 방법은 [설정 → 정비](#preferences-maintenance-settings)를 참조하십시오.
 
 
+(Automations-automation-logs)=
 ## 자동화 로그
 
 **AAPS**는 **자동화** 화면 아래쪽, 규칙 아래에 최근 **자동화** 이벤트 로그를 표시합니다. 이 로그로 규칙이 예상한 때에 실행되었는지 확인하십시오.
