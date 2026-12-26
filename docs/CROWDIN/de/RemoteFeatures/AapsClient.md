@@ -115,7 +115,7 @@ Der Startbildschirm des Clients spiegelt den Loop, dem er folgt:
 ![AAPSClient home screen](../images/v4/AapsClient/aapsclient_home.png)
 
 - **BZ, Diagramme, IOB/COB und Profil** kommen aus Nightscout, so wie der Master sie hochgeladen hat.
-- Der angezeigte **Loop-Status** ist der des **Masters** (ein Client hat keinen eigenen Loop). Bis der Client den AAPS-Modus des Masters aus Nightscout bekommen hat, zeigt die Anzeige des AAPS-Modus ein **Fragezeichen** (unbekannt).
+- Der angezeigte **Loop-Status** ist der des **Masters** (ein Client hat keinen eigenen Loop). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - Die **Statuskarte** zeigt Reservoir und Batterie der **Pumpe, der gefolgt wird**, sowie die Batterie des Uploaders aus dem Gerätestatus in Nightscout. Ein Client hat keine Pumpe, deshalb gibt es in der App keinen lokalen Pumpenstatus und nirgends eine Pumpenverwaltung.
 - Die untere Navigationsleiste bietet **Behandlungen**, **Szenen** und **Verwalten**, sobald der Client gekoppelt ist (vor der Kopplung nur **Verwalten**). Reiter für Pumpe oder Ziele gibt es nicht.
 
