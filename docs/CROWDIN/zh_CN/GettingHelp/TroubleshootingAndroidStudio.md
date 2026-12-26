@@ -259,7 +259,7 @@ APK 已成功生成，可传输至手机安装。
 
 1. [导出设置](../Maintenance/ExportImportSettings.md)（在已安装的 AAPS 中）
 
-2. Have your key password and key store password ready.
+2. 准备好密钥密码和密钥库密码。
 
     或创建新密钥库
 
