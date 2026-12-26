@@ -115,7 +115,7 @@ Het startscherm van de client is een kopie van de gevolgde loop:
 ![Startscherm van AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **BG, grafieken, IOB/COB en profiel** komen van Nightscout, precies zoals de master ze heeft geüpload.
-- De getoonde **loopstatus** is die van de **master** (een client heeft geen eigen loop). Zolang de client de bedrijfsmodus van de master nog niet van Nightscout heeft ontvangen, toont de chip voor de bedrijfsmodus een **vraagteken** (onbekend).
+- De getoonde **loopstatus** is die van de **master** (een client heeft geen eigen loop). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - De **statuskaart** toont het reservoir en de batterij van de **gevolgde pomp** en de batterij van de uploader, uit de apparaatstatus in Nightscout. Een client heeft geen pomp, dus er is nergens in de app een eigen pompstatus of pompbeheer.
 - De onderste balk toont **Behandelingen**, **Scènes** en **Beheren** zodra de client gekoppeld is (vóór het koppelen alleen **Beheren**). Er zijn geen tabbladen voor de pomp of de leerdoelen.
 
