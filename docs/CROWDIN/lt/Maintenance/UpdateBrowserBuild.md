@@ -104,7 +104,7 @@ Tęskite [čia](#Update-to-new-version-check-aaps-version-on-phone)
 
 (update-browser-build-troubleshooting)=
 
-## Troubleshooting
+## Trikčių šalinimas
 
 Jei kas nors nepavyksta, nepanikuokite.
 
