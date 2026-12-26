@@ -197,7 +197,7 @@ W **AAPS** v4 ta zmiana jest widoczna. Zamknięta pętla przełącza się w tryb
 :class: important
 Znajdź i usuń zduplikowane odczyty – zobacz [Znak ostrzeżenia BG](#aaps-screens-bg-warning-sign).
 
-Gdy znikną, **AAPS** zostaje w trybie **Zawieszenie przy niskiej glikemii**. Nie wraca sam do **Zamknięta pętla**: naciśnij i przytrzymaj ikonę pętli i wybierz ponownie **Zamknięta pętla**.
+Gdy znikną, **AAPS** zostaje w trybie **Zawieszenie przy niskiej glikemii**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
