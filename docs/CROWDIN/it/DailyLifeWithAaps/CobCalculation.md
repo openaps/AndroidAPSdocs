@@ -65,13 +65,14 @@ Nello screenshot qui sopra, per il 66% del tempo l'assorbimento dei carboidrati 
 - Attenzione a non fare un sovradosaggio e a non accumulare insulina!
 
 
+(cob-calculation-why-not-detected)=
 ### Perché l'algoritmo non rileva correttamente i COB?
 
 Può succedere perché:
 - Forse hai sovrastimato i carboidrati quando li hai inseriti.
 - Attività fisica dopo il pasto precedente.
 - Il rapporto I:C va regolato.
-- Il valore di min_5m_carbimpact è sbagliato (si consiglia 8 con SMB, 3 con AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
 
 
 ## Correzione manuale dei carboidrati inseriti
