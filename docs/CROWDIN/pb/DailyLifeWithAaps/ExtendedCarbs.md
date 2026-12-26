@@ -81,7 +81,7 @@ Insira a quantidade de **Insulina** e a **Duração**, depois toque no botão de
 
 Na bomba Insight, o bólus estendido *não está disponível* se a [emulação TBR](#Accu-Chek-Insight-Pump-settings-in-aaps) for usada.
 
-Enquanto o bólus estendido estiver em andamento, o loop funciona no modo **Loop Aberto** (o ícone do loop na tela principal muda), e o loop fechado é ligado de novo automaticamente quando o bólus estendido termina:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Ícone de Loop Aberto na tela principal enquanto um bólus estendido está em andamento](../images/extended_bolus_main_screen.png)
 
