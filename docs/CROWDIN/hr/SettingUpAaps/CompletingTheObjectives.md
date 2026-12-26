@@ -53,7 +53,7 @@ Zadaci za ispunjenje **Cilja 2** su:
   - _Savjet_: dodirnite naziv profila na glavnom zaslonu da otvorite zaslon **Profil**, zatim koristite gumb **Aktiviraj** (▶) i postavite postotak i trajanje. Više informacija u [Zamjena profila i postotak profila](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Napomena_: **AAPS** ne prihvaća bazalne stope niže od 0,05 J/h. Ako vaš **profil** ima stope od 0,05 J/h ili niže, prije ovog zadatka morate napraviti privremeni **profil** s višim bazalnim stopama. Nakon ovog zadatka vratite se na svoj uobičajeni **profil**.
 - Simulirajte „tuširanje” tako da u **AAPS-u** [odspojite pumpu](#AapsScreens-loop-status) na 1 h.
-  - _Savjet_: pritisnite ikonu petlje na glavnom zaslonu da otvorite dijalog petlje, zatim odaberite trajanje pod **Odspoji pumpu**.
+  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
 - Završite „tuširanje” tako da ponovno spojite pumpu.
   - _Savjet_: pritisnite ikonu „odspojeno” da ponovno otvorite dijalog petlje i odaberite **Ponovno spoji pumpu**.
 - Postavite prilagođeni [**privremeni cilj**](../DailyLifeWithAaps/TempTargets.md) u trajanju od 10 min.
@@ -89,7 +89,7 @@ Svrha **Cilja 4** je shvatiti koliko često **AAPS** uspoređuje korisnikovu baz
 
 Najkraće vrijeme za ovaj cilj: **7 dana**. To je obavezno vrijeme čekanja. Ne možete prijeći na sljedeći **cilj**, čak i ako ste već primijenili sve promjene bazalne stope.
 
-- Odaberite otvorenu petlju: pritisnite [ikonu petlje](#AapsScreens-loop-status) na glavnom zaslonu i kao način rada odaberite **Otvorena petlja**.
+- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
 - Ručno primijenite barem 20 prijedloga privremene bazalne stope tijekom 7 dana: unesite ih u svoju (fizičku) pumpu i u AAPS-u potvrdite da ste ih prihvatili. Provjerite prikazuju li se te promjene bazalne stope u **AAPS-u** i **Nightscoutu**.
 - Koristite [**privremene ciljeve**](../DailyLifeWithAaps/TempTargets.md) kada je potrebno. Nakon liječenja hipoglikemije koristite unaprijed postavljeni privremeni cilj „Hipo” kako sustav ne bi previše korigirao pri ponovnom porastu.
 - Ako ste u ovom trenutku još u [jednostavnom načinu rada](#preferences-simple-mode), sada je vjerojatno dobro vrijeme da ga isključite.
@@ -154,7 +154,7 @@ To znači da u **Cilju 6**, kada razina glukoze sa senzora pada, **AAPS** smanju
 ![Primjer negativnog aktivnog inzulina](../images/objectives/Objective6_negIOB.png)
 
 - Postavite ciljni raspon malo više nego inače, radi sigurnosti i dodatne zaštite.
-- Uključite način „Zaštita od niske razine glukoze”: pritisnite ikonu petlje na glavnom zaslonu i kao način rada odaberite **Zaštita od niske razine glukoze**.
+- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
 - Aktivne privremene bazale pratite preko tirkiznog teksta bazala na zaslonu PREGLED ili tirkizne krivulje bazala na grafu PREGLED.
 - Nakon liječenih hipoglikemija možete privremeno imati skokove, jer se bazal pri ponovnom porastu ne može povećati.
 
@@ -165,7 +165,7 @@ Za ispunjenje **Cilja 7** morate zatvoriti petlju i povećati [maxIOB](#Open-APS
 
 Najkraće vrijeme za ovaj cilj: **1 dan**. To je obavezno vrijeme čekanja. Ne možete prijeći na sljedeći **cilj** dok to vrijeme ne prođe.
 
-- Odaberite **Zatvorena petlja**: pritisnite [ikonu petlje](#AapsScreens-loop-status) na glavnom zaslonu i kao način rada odaberite **Zatvorena petlja**. Ostanite u **zatvorenoj petlji** 1 dan.
+- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Ostanite u **zatvorenoj petlji** 1 dan.
 
 - Polako povećavajte „Maks. aktivni inzulin (IOB) za SMB” (u OpenAPS-u se zove „max-iob”) iznad 0, dok ne nađete postavke koje vam najbolje odgovaraju.
 
