@@ -50,7 +50,7 @@
 
 מחקר מידול (לפרטים ראו LINK FullLoop V2/March2023; סעיף 2.2 שם) יכול להראות באופן כמותי ש*אינסולינים מהירים יותר*
 
-Source:
+מקור:
 
 ![IEEEControlSystemsMagazine](../images/IEEE_Control_Systems_Society_Logo_RGB.jpg) ![ResearchGate](../images/researchgate-logo-white.svg)
 
