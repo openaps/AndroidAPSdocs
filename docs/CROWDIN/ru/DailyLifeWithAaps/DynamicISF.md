@@ -121,19 +121,19 @@ TDD использует комбинацию следующих значени�
 
 ### DynamicISF корректирует чувствительность
 
-With DynamicISF, **ISF** is always calculated dynamically from **TDD** and current BG, whether this setting is on or off.
+С DynamicISF **ISF** всегда рассчитывается динамически по **TDD** и текущей ГК, независимо от того, включена эта настройка или выключена.
 
-This setting (*"Adjust sensitivity calculations when using DynamicISF"*) replaces Autosens for basal and target only. It uses the ratio of the last 24h **TDD** to the 7-day average **TDD** to increase or decrease the basal rate, the same way Autosens does. If the options to adjust target with sensitivity are enabled, this ratio also adjusts the target.
+Эта настройка (*«Корректировать расчеты чувствительности при использовании DynamicISF»*) заменяет Autosens только для базала и цели. Она использует отношение **TDD** за последние 24 ч к средней **TDD** за 7 дней, чтобы увеличить или уменьшить базальную скорость, так же, как это делает Autosens. Если включены опции корректировки цели по чувствительности, это отношение корректирует и цель.
 
-The ratio is not applied to **ISF**, because the DynamicISF formula already uses **TDD**. Applying it again would count the same change in sensitivity twice.
+Отношение не применяется к **ISF**, потому что формула DynamicISF уже использует **TDD**. Повторное применение учло бы одно и то же изменение чувствительности дважды.
 
-When this setting is off, neither basal nor target is adjusted for sensitivity. Autosens stays disabled while DynamicISF is active.
+Когда эта настройка выключена, ни базал, ни цель не корректируются по чувствительности. Autosens остается отключенным, пока активен DynamicISF.
 
-If no insulin was given in the last 24 hours (for example, the pump was off or on a zero temp basal for a whole day), the 24h **TDD** is 0. In that case no adjustment is made and the loop keeps running.
+Если за последние 24 часа инсулин не подавался (например, помпа была выключена или целый день работала на нулевом временном базале), **TDD** за 24 ч равна 0. В этом случае корректировка не выполняется, и цикл продолжает работать.
 
 ```{admonition} High-carb days
 :class: note
-A day with more carbs than usual raises the 24h **TDD**. The ratio then reads this as resistance and raises basal, even if your sensitivity hasn't actually changed.
+День с большим, чем обычно, количеством углеводов повышает **TDD** за 24 ч. Тогда отношение воспринимает это как резистентность и повышает базал, даже если ваша чувствительность на самом деле не изменилась.
 ```
 
 (dyn-isf-things-to consider-when-activating-dynamicisf)=
