@@ -133,7 +133,7 @@ The minimum compatible Gradle version is 8.5.
 The maximum compatible Gradle JVM version is 19.
 ```
 
-Or:
+Или:
 
 ```
 Cause: error: invalid source release: 21
@@ -160,13 +160,13 @@ Cause: error: invalid source release: 21
 6. Теперь нужно снова запустить синхронизацию Gradle (Gradle Sync). Выполните инструкции из раздела [Повторная синхронизация Gradle](#gradle-resync).
 
 (incompatible-version-of-android-gradle-plugin)=
-### Incompatible version of Android Gradle plugin
+### Несовместимая версия плагина Android Gradle
 
   Если вы сталкиваетесь со следующими ошибками
 
 `The project is using an incompatible version (AGP x.x.x) of the Android Gradle plugin. Latest supported version is AGP x.x.x`
 
-  ![Incompatible version of Android Gradle plugin](../images/studioTroubleshooting/15_InkompatibelAndroidGradlePlugin.png)
+  ![Несовместимая версия плагина Android Gradle](../images/studioTroubleshooting/15_InkompatibelAndroidGradlePlugin.png)
 
   Вы используете устаревшую версию Android Studio. В меню выберите Help > Check for updates и установите все найденные обновления Android Studio и ее плагинов.
 
@@ -175,7 +175,7 @@ Cause: error: invalid source release: 21
 
   Вы можете столкнуться с этой ошибкой:
 
-![Could not resolve... Нет кэшированной версии](../images/studioTroubleshooting/08_NoCachedVersion.png)
+![Не удалось разрешить... Нет кэшированной версии](../images/studioTroubleshooting/08_NoCachedVersion.png)
 
   * С правой стороны откройте вкладку Gradle (1).
 
@@ -260,7 +260,7 @@ Cause: error: invalid source release: 21
 
 1. [Экспорт настроек](../Maintenance/ExportImportSettings.md) (в версии AAPS, которая уже установлена на телефоне)
 
-2. Have your key password and key store password ready.
+2. Подготовьте пароль ключа и пароль хранилища.
 
     Или просто создайте новый файл хранения ключей.
 
