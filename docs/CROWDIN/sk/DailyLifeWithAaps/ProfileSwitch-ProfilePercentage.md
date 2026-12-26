@@ -62,7 +62,7 @@ Keď beží dočasné prepnutie, karta **AKTÍVNY** ukazuje jeho percento a posu
 
 Tlačidlá dole pracujú s **vybraným** profilom: **➕ Pridať**, **✏️ Upraviť**, **⧉ Klonovať** a **Vymazať**, a vpravo okrúhle tlačidlo **▶ Aktivovať**. Ako vyplniť štyri rozpisy v editore (I:C / ISF / BAZ / CIEĽ), nájdete v časti [Vytvorenie a úprava profilov](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Klonovať** používa ikonu dvoch štvorcov, ktorá sa často používa na *kopírovanie*, ale nič sa nevkladá: kópia sa vytvorí v jednom kroku. Potvrďte *Klonovať profil "Normal"?* a na koniec karuselu sa pridá a vyberie nový profil s názvom *Normal copy*, pripravený na **✏️ Upraviť** (kde ho môžete aj premenovať). Nie je to to isté ako klonovanie staršieho **prepnutia profilu** z histórie ošetrení, ktoré vytvorí nový profil *s použitým percentom a posunom času*. Pozrite [Uloženie prepnutia profilu na neskoršie použitie](#ProfileSwitch-keep-for-later).
+**⧉ Klonovať** používa ikonu dvoch štvorcov, ktorá sa často používa na *kopírovanie*, ale nič sa nevkladá: kópia sa vytvorí v jednom kroku. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). Nie je to to isté ako klonovanie staršieho **prepnutia profilu** z histórie ošetrení, ktoré vytvorí nový profil *s použitým percentom a posunom času*. Pozrite [Uloženie prepnutia profilu na neskoršie použitie](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Iba tlačidlo ▶ Aktivovať?** Vaše nastavenia sú chránené, preto sa obrazovka otvorí iba na čítanie. Ťuknite na **✏️ ceruzku** v hornom paneli a zadajte heslo k nastaveniam. Pozrite si [Ochrana nastavení teraz zamyká aj obrazovky správy](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Ak pumpa hlási bazál, ktorý je ďaleko od vášho **profilu**, **AAPS** ponec
     
 
 Prepnutie profilu nie je obmedzené len na túto obrazovku. Rovnaké prepnutie môžete spustiť aj z **hodiniek s Wear OS**, zo spárovaného **klienta** (pozrite [Ovládanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md)), zo **[scény](Scenes.md)** alebo pravidlom **Automatizácie**.
+
+While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
