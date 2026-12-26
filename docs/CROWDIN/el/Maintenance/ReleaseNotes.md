@@ -71,6 +71,13 @@ UpdateAaps3204.md
 Το κύριο τηλέφωνο δεν παίρνει πια θεραπείες, προσωρινούς στόχους, αλλαγές προφίλ ή αλλαγές του τρόπου λειτουργίας που καταχωρίστηκαν στον ιστότοπο του Nightscout ή σε άλλες εφαρμογές. Για να κάνετε αλλαγές από άλλο τηλέφωνο, χρησιμοποιήστε ένα συζευγμένο [AAPSClient](../RemoteFeatures/ClientMasterControl.md) και ενεργοποιήστε το **Να επιτρέπεται ο έλεγχος από πελάτες** στο κύριο τηλέφωνο.
 ```
 
+**Νέα**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+
 **Τροποποίηση**
 
 - Nightscout @MilosKozak:
@@ -88,7 +95,7 @@ UpdateAaps3204.md
 
 **Συνεισφέροντες**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Πλήρης λίστα αλλαγών: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
