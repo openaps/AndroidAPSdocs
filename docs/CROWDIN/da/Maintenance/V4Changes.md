@@ -197,7 +197,7 @@ I **AAPS** v4 kan du se ændringen. Et lukket loop skiftes til tilstanden **Stop
 :class: important
 Find og fjern de dobbelte målinger – se [BS-advarselstegn](#aaps-screens-bg-warning-sign).
 
-Når de er væk, bliver **AAPS** i **Stop ved lavt BS**. Den går ikke selv tilbage til **Lukket loop**: tryk og hold på loop-ikonet, og vælg **Lukket loop** igen.
+Når de er væk, bliver **AAPS** i **Stop ved lavt BS**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
