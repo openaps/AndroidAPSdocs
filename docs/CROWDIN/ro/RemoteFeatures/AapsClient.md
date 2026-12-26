@@ -115,7 +115,7 @@ Ecranul principal al clientului reflectă bucla urmărită:
 ![Ecranul principal AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **Glicemia, graficele, IOB/COB și profilul** provin din Nightscout, exact așa cum le-a încărcat dispozitivul principal.
-- **Starea buclei** afișată este cea a **dispozitivului principal** (un client nu are o buclă proprie). Până când clientul primește din Nightscout modul de funcționare al dispozitivului principal, chipul modului de funcționare afișează un **semn de întrebare** (necunoscut).
+- **Starea buclei** afișată este cea a **dispozitivului principal** (un client nu are o buclă proprie). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
 - **Cardul de stare** afișează rezervorul și bateria **pompei urmărite**, precum și bateria dispozitivului de încărcare, preluate din starea dispozitivului din Nightscout — un client nu are pompă, deci nu există stare locală a pompei și nici gestionare a pompei nicăieri în aplicație.
 - Bara de jos oferă **Tratamente**, **Scenarii** și **Gestionați** după ce clientul este asociat (înainte de asociere doar **Gestionați**) — nu există file pentru pompă sau obiective.
 
