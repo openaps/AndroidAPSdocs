@@ -19,27 +19,36 @@ Dette er det første skjermbildet du møter når du åpner **AAPS**, og det inne
 * **Søkefeltet** finner innstillinger, dialoger og dokumentasjon — bare begynn å skrive (se [Globalt søk](../DailyLifeWithAaps/GlobalSearch.md)).
 * Ikonet **Innstillinger** (tannhjul) til høyre åpner alle [Innstillinger](../SettingUpAaps/Preferences.md).
 
-På en telefon som holdes stående, vises topplinjen når **AAPS** starter, og skjules deretter for å gi mer plass til BS og grafene:
+The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
 
 * **Dra ned** øverst på skjermen for å vise den igjen, og **skyv opp** for å skjule den. Den blir stående mens et søk er åpent.
-* Mens den er skjult, står en liten **meny**-knapp (☰) til venstre på versjonslinjen, over BS-sirkelen. Trykk på den for å åpne menyen: topplinjen kommer tilbake bak menyen, så søk og innstillinger er der når du lukker den.
+* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
 * Menyen åpnes bare med menyknappen. Et sveip fra venstre kant av skjermen åpner den ikke, så du kan dra grafen bakover i tid uten å åpne menyen ved en feil.
 
-På en telefon som holdes stående, blir BS, brikkene ved siden av, statuskortet for [AAPSClient](../RemoteFeatures/AapsClient.md) og [statuslysene](#aaps-screens-status-lights) stående øverst på skjermen. Bare grafene ruller under dem.
+On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Bare grafene ruller under dem.
 
-I liggende format eller i et lite vindu (delt skjerm) skjules linjene av seg selv etter en stund. Dra ned øverst for å vise dem, eller trykk på den lille menyknappen øverst til venstre i BS-kolonnen.
+In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
 
 (aaps-screens-profile--target)=
 
 ### Del B - Statusblokken
 
+The status block is the top of the main screen:
+
+* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
+* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
+* Beside BG, **IOB** and **COB** are shown as big numbers.
+* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+
+On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+
 #### Gjeldende blodsukker
 
-Den siste blodsukkermålingen fra CGM-en din vises i den store sirkelen til venstre, sammen med forskjellen fra forrige måling (delta) og hvor gammel målingen er.
+Den siste blodsukkermålingen fra CGM-en din vises i den store sirkelen til venstre, sammen med forskjellen fra forrige måling (delta) og hvor gammel målingen er. When the reading is too old, the BG value is struck through.
+
+The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
 
 Når en ny måling kommer, vokser en tynn grå ring inni BS-ringen med klokken fra toppen mens **AAPS** beregner. Når den er hel, er IOB, COB og prediksjonene oppdatert med denne målingen.
-
-Brikkene ved siden av BS-sirkelen har ingen farget bakgrunn: tilstanden vises med ikonet og teksten. En brikke med sluttid (en midlertidig kjøremodus, et profilbytte, et midlertidig mål, en midlertidig basal) får et svakt spor, og en mørkere nyanse vokser over det etter hvert som tiden går, som en fremdriftslinje. Bare et problem vises på farget bakgrunn: ingen profil, en pauset loop eller en frakoblet pumpe.
 
 Fargen på BS-verdien viser hvor den ligger i forhold til det definerte [målområdet](#Preferences-range-for-visualization).
 
@@ -55,18 +64,27 @@ Fargen på BS-verdien viser hvor den ligger i forhold til det definerte [målomr
 
 ![Loopstatus](../images/main/main_loop_status.png)
 
-Ved siden av BS-sirkelen viser et ikon kjøremodusen til loopen (ovenfra og ned på bildet):
+The running mode of the loop is shown in two places:
 
-1. Grønn sirkel = [lukket loop](#KeyAapsFeatures-ClosedLoop), loopen kjører
-2. Lilla sirkel med prikket linje = [stopp ved lavt BS (LGS)](#KeyAapsFeatures-LGS)
-3. Blå sirkel med prikket linje = [åpen loop](#KeyAapsFeatures-OpenLoop)
-4. Rød sirkel med kryss = loop deaktivert (virker ikke, permanent)
-5. Rødt pauseikon = loop pauset (midlertidig pause, men basalinsulin gis) - gjenværende tid vises ved siden av ikonet
-6. Grå sirkel med støpsel = pumpe frakoblet (midlertidig ingen insulindosering i det hele tatt) - gjenværende tid vises ved siden av ikonet
+* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
+* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
 
-Når [SMB](#Open-APS-features-super-micro-bolus-smb) er på, tegnes en liten blå trekant i hjørnet av kjøremodusikonet.
+The colors of the running modes:
 
-Trykk på ikonet for å åpne Loop-dialogen. Innholdet i dialogen avhenger av gjeldende tilstand:
+1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
+2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
+3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
+4. Red = loop disabled (not working permanently)
+5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
+6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+
+In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+
+* **filled** triangle: SMB is on and can be given now
+* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
+* **no** triangle: SMB is off
+
+Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. Innholdet i dialogen avhenger av gjeldende tilstand:
 
 * Mens loopen **kjører** (lukket, åpen eller LGS), kan du bytte kjøremodus (Lukket loop, Stopp ved lavt BS, Åpen loop eller Deaktiver loop), **pause** loopen eller **koble fra** pumpen for en valgt varighet.
 * Mens loopen er **deaktivert**, kan du aktivere den igjen ved å velge en kjøremodus, eller koble fra pumpen.
@@ -109,11 +127,11 @@ Loop deaktivert:
 
 ![Hovedskjermen med loopen deaktivert](../images/main/main_screen_loop_disabled.png)
 
-Loop pauset — den gjenværende tiden vises ved siden av ikonet:
+Loop suspended — the remaining time is shown in the pill:
 
 ![Hovedskjermen med loopen pauset](../images/main/main_screen_loop_suspended.png)
 
-Pumpe frakoblet — den gjenværende tiden vises ved siden av ikonet. Behandlingsknappene blir værende på Hurtigstart-verktøylinjen, så du kan fortsatt registrere insulin gitt med penn eller karbohydrater:
+Pump disconnected — the remaining time is shown in the pill. Behandlingsknappene blir værende på Hurtigstart-verktøylinjen, så du kan fortsatt registrere insulin gitt med penn eller karbohydrater:
 
 ![Hovedskjermen med pumpen frakoblet](../images/main/main_screen_pump_disconnected.png)
 
@@ -132,11 +150,11 @@ Du må bekrefte etter hvert valg.
     
     Det røde varselskiltet sier at du må handle med en gang: Du mottar **dupliserte BS-data**, og det hindrer loopen i å gjøre jobben sin riktig. **AAPS** kan ikke beregne BS-trenden din pålitelig fra dupliserte målinger, så den slutter å korrigere.
     
-    Hvis loopen din var lukket, bytter **AAPS** den til modusen [Stopp ved lavt BS (LGS)](#KeyAapsFeatures-LGS): loop-ikonet blir lilla.
+    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
     
-      ![Dupliserte BS-data: LGS-loop-ikon og BS-kildesnarveien med et rødt varselmerke](../images/bg_warn_red.png)
+      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
     
-    Trykk på loop-ikonet: kortet **Begrensninger** øverst forteller deg hvorfor: «BgQualityCheck: LGS-modus på grunn av doble verdier fra BS-kilden».
+    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
     
       ![Kjøremodus-dialog: LGS på grunn av doble verdier](../images/main/bg_doubled_constraint.png)
     
@@ -163,7 +181,7 @@ Men når det er mange duplikater, kan det være enklere å
 
     {admonition} Bytt tilbake til Lukket loop selv
     :class: important
-    **AAPS** går ikke tilbake til **Lukket loop** av seg selv når duplikatene er borte. Trykk på loop-ikonet på hovedskjermen og velg **Lukket loop** igjen.
+    **AAPS** går ikke tilbake til **Lukket loop** av seg selv når duplikatene er borte. Tap the BG circle on the main screen and select **Closed Loop** again.
 
 ##### Flate BS-data
 
@@ -173,30 +191,36 @@ Med noen BS-kilder (Libre 1, AiDEX, Glutec, Medtronic og kilder som ikke oppgir 
 
 Når målinger kommer med uregelmessige mellomrom eller noen mangler, beregner **AAPS** 5-minuttsverdier på nytt fra målingene den har. Dette skjer for eksempel etter et sensorbytte, eller med Libre-sensorer, der tidspunktene forskyver seg et minutt eller to med noen timers mellomrom. Loopen fortsetter å virke, og du trenger ikke å gjøre noe. **AAPS** 4 viser ikke lenger et gult varselskilt for dette.
 
+(aaps-screens-current-profile)=
+
 #### Gjeldende profil
 
-Den gjeldende profilen vises ved siden av stjerneikonet.
+The current profile is displayed in the pill at the top, next to the star icon.
 
-Trykk på profilnavnet for å åpne [Profil-skjermen](#aaps-screens-profile), der du kan se profildetaljene og [bytte mellom ulike profiler](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Trykk på profilnavnet for å åpne [Profil-skjermen](#aaps-screens-profile), der du kan se profildetaljene og [bytte mellom ulike profiler](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
 
 For å **endre profilprosenten** (og varigheten), trykk på profilnavnet og deretter på den runde **▶**-knappen (Aktiver) nederst til høyre på Profil-skjermen. I **AAPS** 3.x åpnet du dette skjermbildet ved å trykke og holde på profilnavnet; i **AAPS** 4 gjør trykk og hold ingenting. Steg for steg: [Endre profilprosenten](#ProfileSwitch-change-percentage).
 
 ![Profil med et aktivt profilbytte](../images/main/main_profile_switch.png)
 
 1. Vanlig visning med en standard profilaktivering.
-2. Profilbytte med en bestemt prosent på 90 % og en gjenværende varighet på 9 minutter — stjerneikonet blir gult mens et midlertidig profilbytte kjører, og en mørkere nyanse vokser over brikken etter hvert som tiden går.
+2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
 3. Profilbytte med en tidsforskyving på 1 time og en gjenværende varighet på 9 minutter.
+
+(aaps-screens-target)=
 
 #### Mål
 
 ![Gjenværende varighet for midlertidig mål](../images/main/main_temp_target.png)
 
-Det gjeldende blodsukkermålet vises under profilnavnet.
+The current target blood glucose level is shown in the target chip, under IOB and COB.
 
-Trykk kort på målet for å åpne skjermen **[Midlertidig mål](../DailyLifeWithAaps/TempTargets.md)**.
+Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
 
 1. Vanlig visning: målområdet som er definert i profilen din.
 2. Hvis et midlertidig mål er satt, viser brikken ikonet til den brukte forhåndsinnstillingen i dens farge, og den gjenværende tiden i minutter i parentes.
+
+The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -217,19 +241,21 @@ Hvis **AAPS** oppdager resistens eller sensitivitet, endres målet fra det som e
 
 ![IOB, COB, basal og sensitivitet](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Sprøyte**: aktivt insulin (IOB) - mengden aktivt insulin i kroppen din  
-    Tallet for aktivt insulin ville vært null hvis bare standardbasalen din kjørte og det ikke var noe insulin igjen fra tidligere boluser. 
+1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
+    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
     * IOB kan være negativ hvis det nylig har vært perioder med redusert basal.
-    * Trykk på brikken for å se fordelingen mellom bolus- og basalinsulin (første dialog på bildet — her med negativ IOB etter en periode med redusert basal)
-2. **Korn**: [aktive karbohydrater (COB)](../DailyLifeWithAaps/CobCalculation.md) - karbohydrater du har spist som ennå ikke er tatt opp
-3. Brikken for **midlertidig basal** viser basalen **AAPS** gir nå: bare ikonet når profilbasalen kjører, eller en prosent av profilbasalen din (for eksempel **140%**) mens en midlertidig basal er aktiv
-4. **Prosentraden** viser gjeldende sensitivitet ([Autosens](#Open-APS-features-autosens) / [Dynamisk ISF (DynISF)](../DailyLifeWithAaps/DynamicISF.md)). Når loopen endrer ISF-en din, viser raden også profil-ISF, en pil og den ISF-en loopen bruker nå, for eksempel «80 % 2,0 ↗ 2,5». Trykk på den for å se Autosens-verdien og den effektive ISF-en (andre dialog på bildet). Hvis loopen bruker en annen verdi enn det siste Autosens-resultatet (for eksempel fordi et midlertidig mål endrer sensitiviteten din), viser dialogen også den verdien som **Algoritmens sensitivitet**. Når Autosens er av, beholder loopen profil-ISF-en din, og ingen effektiv ISF vises.
+    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
+2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
+    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
+    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
+3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
+4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. Hvis loopen bruker en annen verdi enn det siste Autosens-resultatet (for eksempel fordi et midlertidig mål endrer sensitiviteten din), viser dialogen også den verdien som **Algoritmens sensitivitet**.
 
-IOB-dialogen, som åpnes ved å trykke på IOB-brikken:
+The IOB dialog, opened by tapping IOB:
 
 ![IOB-dialog med bolus-IOB og basal-IOB](../images/main/main_chip_iob.png)
 
-Trykk på brikken for midlertidig basal for å se den midlertidige basalen som kjører, når den startet og hvor lenge den har kjørt:
+Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
 
 ![Dialog for midlertidig basal](../images/main/main_chip_temp_basal.png)
 
@@ -237,9 +263,9 @@ Trykk på brikken for midlertidig basal for å se den midlertidige basalen som k
 
 #### Karbohydrater kreves
 
-![Karbohydrater kreves, vist i COB-brikken](../images/main/main_screen_carbs_required.png)
+![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
 
-Forslag om karbohydrater gis når algoritmen oppdager at det trengs karbohydrater.
+Forslag om karbohydrater gis når algoritmen oppdager at det trengs karbohydrater. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
 
 Dette skjer når oref-algoritmen mener at den ikke kan redde deg med null midlertidig basal, og du trenger karbohydrater for å rette opp.
 
@@ -292,14 +318,15 @@ Grafen viser blodsukkeret ditt (BS) slik det leses av glukosemåleren din (CGM).
 
 Bruk rulling og knip for å zoome på grafen for å endre tidsrommet som vises.
 
-**Lav verdi** og **Høy verdi** i [Område for visualisering](#Preferences-range-for-visualization) vises som svakt røde og gule bånd. Rutenettet tegnes som svake prikker.
+The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. Rutenettet tegnes som svake prikker. A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
 
 Denne informasjonen vises også på denne grafen:
 
-* Basal: tegnes nederst i grafen, under båndet for Lav verdi (se [Basaldoser](#aaps-screens-basals) nedenfor)
+* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
 * Manuelle boluser: blå trekant rett over BS-kurven, som peker ned mot målingen på det tidspunktet, med insulinmengden
 * Karboregistreringer: oransje trekant rett under BS-kurven, som peker opp mot målingen, med karbohydratmengden. Et måltid som er registrert sammen med bolusen, ser ut som ett merke, delt av målingen.
 * Trekantene finnes i tre størrelser (liten, middels, stor), etter mengden sammenlignet med dagens største. Hvis det ikke finnes noen BS-måling på det tidspunktet (hull i sensordata), tegnes trekanten nederst i grafen.
+* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
 * [SMB-er](#Open-APS-features-super-micro-bolus-smb): små, blekere blå trekanter som står på nederste kant av grafen og peker opp
 * BS-kontroller og kalibreringer: tegnes ved sin egen målte verdi, med verdien og en prikket linje til sensorkurven, så du kan sammenligne dem
 * Mål slik det er definert i profilen eller endret av et midlertidig mål: svakt grått bånd
@@ -309,7 +336,8 @@ En smal stripe over BS-grafen viser:
 
 * Loopstatus: en lys farge når [kjøremodusen](#AapsScreens-loop-status) er noe annet enn lukket loop: blå = åpen loop, lilla = LGS, rød = loop deaktivert, gul = loop pauset, grå = pumpe frakoblet, oransje = superbolus. Historikken over disse endringene finner du under [Kjøremodus](#AapsScreens-running-mode)
 * Hendelser som meldinger, trening eller merknader, som grå ikoner. Ikoner som ville overlappet, blir til ett ikon med antall hendelser. Trykk på et ikon eller en farge for å se hva det er.
-* Prikker langs bunnen av stripen der **AAPS** måtte gjette karbohydratabsorpsjonen (COB failover, se [COB-beregning](../DailyLifeWithAaps/CobCalculation.md))
+
+The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
 
 Trykk på en **BS-kontroll** i grafen for å se verdien, og merknaden hvis du skrev en.
 
@@ -411,7 +439,7 @@ For gjennomgåtte eksempler på denne beslutningslogikken med ekte skjermbilder,
 
 #### Basaldoser
 
-Basalen tegnes nederst i BS-grafen, i en blekere blå, slik at den holder seg under båndet for Lav verdi: den høyeste basalen som vises, når litt over halvparten av Lav verdi.
+The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
 
 En **heltrukket blå** linje viser basalleveringen fra pumpen din og gjenspeiler den faktiske leveringen over tid. Området under den er lett fylt.
 
@@ -575,7 +603,7 @@ Navigasjonslinjen nederst gir tilgang til:
     
     ![Arket Behandlinger](../images/v4/Screens/treatments_sheet.png)
 
-* **Scener** — vises bare når du har minst én [scene](../DailyLifeWithAaps/Scenes.md) eller en **Automasjon**-regel merket som **Brukerhandling**. Den åpner et ark der du kan starte dem; elementer som ikke kan starte akkurat nå, er nedtonet, med årsaken. **Blyanten** øverst i arket åpner **Administrer → Scener**.
+* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. **Blyanten** øverst i arket åpner **Administrer → Scener**.
 
 * **Administrer** — samlingspunktet for alt du administrerer i **AAPS**: Profil, Insulininnstillinger, Midlertidig mål, Hurtigknapp, Scener, Automasjon, Mat, Rotasjon av sted, Pumpe og Autoriserte klienter. Under dem finner du enhets- og basalhandlinger som Sensorbytte og Midlertidig basal. Noen elementer vises bare når de gjelder for oppsettet ditt — for eksempel avhenger Prime/fylling og batteribytte av pumpen din, og Midlertidig basal, Forlenget bolus og Helseportal-oppføringene er skjult i [Enkelmodus](#preferences-simple-mode):
     
@@ -593,9 +621,7 @@ En **varslingsboble** kan vises over linjen nederst, til høyre. Den samler de a
 
 Trykk på boblen for å åpne **Varsling**-panelet. Hver melding viser tidspunktet den ble utløst. Trykk på **Forkast** under en melding for å fjerne den; noen meldinger har en annen knapp i stedet, som tar deg til innstillingen som trenger oppmerksomhet.
 
-![Varslingspanel med én melding og Forkast-knappen](../images/main/notification_panel.png)
-
-![Varslingspanel](../images/main/main_notification_panel.png)
+![Varslingspanel med én melding og Forkast-knappen](../images/main/main_notification_panel.png)
 
 (bolus-wizard)= (aaps-screens-bolus-wizard)=
 
