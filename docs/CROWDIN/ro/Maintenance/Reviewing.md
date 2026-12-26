@@ -1,20 +1,20 @@
-# Reviewing your data
+# Revizuirea datelor dumneavoastră
 
-## AAPS History Browser
+## Vizualizare istoric AAPS
 
-**AAPS** keeps all your history (**BG**, treatments, basal, targets, **Profile Switch**, …) in a local database on the phone. This database is not part of the [settings export](../Maintenance/ExportImportSettings.md). You can review it in **AAPS** itself with the **History browser** and the **Statistics** screen described below. For long-term reviews and reports, upload your data to [Nightscout](../SettingUpAaps/Nightscout.md) or [Tidepool](../SettingUpAaps/Tidepool.md).
+**AAPS** păstrează tot istoricul dumneavoastră (**glicemie**, tratamente, bazală, ținte, **schimbări de profil**, …) într-o bază de date locală pe telefon. Această bază de date nu face parte din [exportul de setări](../Maintenance/ExportImportSettings.md). O puteți consulta chiar în **AAPS**, cu **Vizualizare istoric** și cu ecranul **Statistici** descrise mai jos. Pentru revizuiri și rapoarte pe termen lung, încărcați datele în [Nightscout](../SettingUpAaps/Nightscout.md) sau în [Tidepool](../SettingUpAaps/Tidepool.md).
 
-**AAPS** history can be reviewed in the **History browser**: open the **menu** (☰) and select **History browser**.
+Istoricul **AAPS** poate fi consultat în **Vizualizare istoric**: deschideți **meniul** (☰) și selectați **Vizualizare istoric**.
 
 ![Vizualizare istoric](../images/v4/Screens/history_browser.png)
 
-- Tap the **date card** to pick the day you want to review.
-- The graphs open zoomed out to show the **whole selected day**. Pinch to zoom in on part of it.
+- Apăsați **cardul cu data** pentru a alege ziua pe care doriți să o revizuiți.
+- Graficele se deschid micșorate, pentru a arăta **toată ziua selectată**. Apropiați degetele (ciupire) pentru a mări o parte din grafic.
 - Folosiți săgețile **<** și **>** pentru a merge o zi înapoi sau înainte și **Acum** pentru a reveni la ziua curentă.
 - Graficele arată aceleași date ca graficele de pe ecranul principal (glicemie, tratamente, bazală, IOB, COB, activitate, deviații...).
 
 (reviewing-statistics)=
-## AAPS Statistics
+## Statisticile AAPS
 
 **AAPS** oferă statistici de bază pentru monitorizare.
 
@@ -22,158 +22,158 @@ Majoritatea valorilor se bazează pe [recomandările](https://diabetesjournals.o
 
 Pentru a le deschide, deschideți **meniul** (☰) și selectați **Statistici**.
 
-![Menu with Statistics](../images/Maintenance/statistics.png)
+![Meniu cu Statistici](../images/Maintenance/statistics.png)
 
-Ecranul **Statistici** are patru file: **Insulină**, **Timp în interval**, **Glicemie** și **Ciclu**. Tap a tab, or swipe left or right to move between them.
+Ecranul **Statistici** are patru file: **Insulină**, **Timp în interval**, **Glicemie** și **Ciclu**. Apăsați o filă sau glisați la stânga ori la dreapta pentru a trece de la una la alta.
 
 (reviewing-tdd)=
-### Insulin tab: Total Daily Dose
+### Fila Insulină: doza zilnică totală
 
-The **Total Daily Dose** card shows one line per day for the previous days (up to one week) for which **AAPS** has insulin data, then their **Average**, then **Today** so far. Imediat după instalarea **AAPS**, este afișat doar **Astăzi**. Coloanele sunt:
+Cardul **Doza zilnică totală** afișează câte un rând pentru fiecare zi anterioară (până la o săptămână) pentru care **AAPS** are date despre insulină, apoi **Media** lor și, la final, **Astăzi** până în acest moment. Imediat după instalarea **AAPS**, este afișat doar **Astăzi**. Coloanele sunt:
 
 - **Bazală**: doar bazala.
-- **Bolus**: the sum of bolus treatments and SMBs.
-- **TDD Total**: the Total Daily Dose of insulin (**TDD**), the sum of bolus and basal insulin delivered during the day.
-- **Carbs**: declared carbs and eCarbs treatments.
+- **Bolus**: suma bolusurilor și a SMB-urilor.
+- **Total DZT**: doza zilnică totală de insulină (**DZT**), suma insulinei de bolus și bazală administrate în cursul zilei.
+- **Carbohidrați**: carbohidrații declarați și tratamentele cu carbohidrați extinși (eCarbs).
 
-The **TDD** section is calculated when you open the page and takes a few seconds to compute. Apăsați **Recalculați** pentru a o calcula din nou.
+Secțiunea **DZT** este calculată când deschideți pagina și durează câteva secunde. Apăsați **Recalculați** pentru a o calcula din nou.
 
-![Statistics: the Insulin tab with the Total Daily Dose](../images/Maintenance/statistics2.png)
+![Statistici: fila Insulină cu doza zilnică totală](../images/Maintenance/statistics2.png)
 
-The **TDD** is your bolus plus basal insulin per day. Some doctors use - especially for new pumpers - a basal-bolus ratio of 50:50: the total base basal (**TBB**, the sum of your basal rates over 24 hours) should then be about half of the TDD. Alții preferă o TBB de 32 % până la 37 % din DZT.
+**DZT** reprezintă insulina de bolus plus cea bazală pe zi. Unii medici folosesc - mai ales pentru cei care abia au început să folosească pompa - un raport bazală-bolus de 50:50: bazala totală de bază (**TBB**, suma ratelor bazale pe 24 de ore) ar trebui atunci să fie de aproximativ jumătate din DZT. Alții preferă o TBB de 32 % până la 37 % din DZT.
 
-Like most rules of thumb, this is of limited real validity. Diabetul dumneavoastră poate fi diferit!
+Ca majoritatea regulilor empirice, aceasta are o valabilitate reală limitată. Diabetul dumneavoastră poate fi diferit!
 
 ### Fila Timp în interval
 
-Time In Range (**TIR**): 70-180 mg/dL or 3.9-10 mmol/L.
+Timp în interval (**TIR**): 70-180 mg/dl sau 3,9-10 mmol/l.
 
-**TIR** information is available for 7 and 30 days, depending on the amount of data available within the **AAPS** database.
+Informațiile **TIR** sunt disponibile pentru 7 și 30 de zile, în funcție de cantitatea de date din baza de date **AAPS**.
 
-Time In Tight Range (TITR) 70-140 mg/dL or 3.9-7.8 mmol/L statistics are available below (the screen shows this range as 70-141).
+Statisticile Timp în interval strâns (TITR) 70-140 mg/dl sau 3,9-7,8 mmol/l sunt disponibile mai jos (ecranul afișează acest interval ca 70-141).
 
-**Discuss targets with your endo**
+**Discutați țintele cu medicul diabetolog**
 
-Diabetul dumneavoastră poate fi diferit. Any suggested targets should be discussed with your endocrinologist or supporting medical team. Folosite corect, statisticile AAPS pot fi un instrument eficient pentru a urmări tendințele __glicemiei__ și progresul.
+Diabetul dumneavoastră poate fi diferit. Orice țintă sugerată trebuie discutată cu medicul endocrinolog sau cu echipa medicală care vă îngrijește. Folosite corect, statisticile AAPS pot fi un instrument eficient pentru a urmări tendințele __glicemiei__ și progresul.
 
 ![Statistici](../images/Maintenance/statistics3.png)
 
-Below, the **Dexcom TIR** card shows detailed 14 days **TIR** statistics.
+Mai jos, cardul **Dexcom TIR** afișează statistici **TIR** detaliate pe 14 zile.
 
-**SD**: Standard Deviation, an [indicator](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3125941/) of BG variability (the highest = the worst).
+**SD**: abaterea standard, un [indicator](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3125941/) al variabilității glicemiei (cu cât este mai mare, cu atât este mai rău).
 
-HbA1c: estimarea hemoglobinei glicate rezultate, pe baza mediei măsurătorilor CGM. This is an indicative value that might not match blood HbA1c tests.
+HbA1c: estimarea hemoglobinei glicate rezultate, pe baza mediei măsurătorilor CGM. Aceasta este o valoare orientativă, care poate să nu corespundă analizelor de HbA1c din sânge.
 
 ![Statistici](../images/Maintenance/statistics4.png)
 
 (reviewing-statistics-agp)=
-### Glucose tab: Ambulatory Glucose Profile (AGP)
+### Fila Glicemie: profilul ambulatoriu al glicemiei (AGP)
 
-The **Ambulatory Glucose Profile** (**AGP**) shows how your glucose usually moves over the day. Choose the period with the buttons at the top: **Today**, **24h**, **7d**, **30d** or **90d**.
+**Profilul ambulatoriu al glicemiei** (**AGP**) arată cum variază de obicei glicemia dumneavoastră în cursul zilei. Alegeți perioada cu butoanele din partea de sus: **Astăzi**, **24h**, **7d**, **30d** sau **90d**.
 
-- **The chart**: one day from midnight to midnight. The line is the **Median** (half of your readings at that hour were lower, half were higher). Around it, one band holds the middle half of your readings (**25–75%**) and a wider band most of them (**10–90%**). A narrow band means your glucose is similar from day to day at that hour. Dashed lines mark your **LOW mark**, 140 mg/dL (7.8 mmol/L) and your **HIGH mark**.
-- **Glycemic overview**: the time spent in your range, in the tight range (70–140 mg/dL or 3.9–7.8 mmol/L), above your range and below it, then your **Average** and **Median** glucose. Your range is the **LOW mark** and **HIGH mark** set in [Range for visualization](#Preferences-range-for-visualization).
-- **eA1c** and **GMI**: two estimates of HbA1c calculated from your CGM readings, shown in % with the same value in mmol/mol below it. Like the HbA1c above, they might not match your blood HbA1c tests.
-- **SD** (standard deviation) and **CV** (coefficient of variation): how much your glucose varies. O valoare mai mică înseamnă o glicemie mai stabilă.
+- **Graficul**: o zi, de la miezul nopții până la miezul nopții. Linia este **Mediana** (jumătate dintre valorile dumneavoastră de la acea oră au fost mai mici, jumătate au fost mai mari). În jurul ei, o bandă conține jumătatea din mijloc a valorilor dumneavoastră (**25–75%**), iar o bandă mai largă conține cea mai mare parte a lor (**10–90%**). O bandă îngustă înseamnă că glicemia dumneavoastră este asemănătoare de la o zi la alta la acea oră. Liniile punctate marchează **Marcajul HIPO**, 140 mg/dl (7,8 mmol/l) și **Marcajul HIPER**.
+- **Prezentare generală a glicemiei**: timpul petrecut în intervalul dumneavoastră, în intervalul strâns (70–140 mg/dl sau 3,9–7,8 mmol/l), deasupra intervalului și sub el, apoi glicemia **Medie** și **Mediană**. Intervalul dumneavoastră este format din **Marcajul HIPO** și **Marcajul HIPER** stabilite în [Intervalul pentru vizualizare](#Preferences-range-for-visualization).
+- **eA1c** și **GMI**: două estimări ale HbA1c calculate din valorile CGM, afișate în %, cu aceeași valoare în mmol/mol dedesubt. Ca și HbA1c de mai sus, ele pot să nu corespundă analizelor de HbA1c din sânge.
+- **SD** (abaterea standard) și **CV** (coeficientul de variație): cât de mult variază glicemia dumneavoastră. O valoare mai mică înseamnă o glicemie mai stabilă.
 - **Zile**: câte zile de date CGM au fost folosite.
 
-![Statistici: fila Glicemie cu graficul AGP](../images/Maintenance/statistics_agp.png) ![Statistics: Glycemic overview and glucose metrics](../images/Maintenance/statistics_agp2.png)
+![Statistici: fila Glicemie cu graficul AGP](../images/Maintenance/statistics_agp.png) ![Statistici: prezentarea generală a glicemiei și indicatorii glicemiei](../images/Maintenance/statistics_agp2.png)
 
-Below the AGP, the **Glucose Pentagon (CGP)** card draws five measures of your last 14 days of glucose as a pentagon. Un pentagon mai mic înseamnă un control mai bun al glicemiei.
+Sub AGP, cardul **Pentagon glicemie (CGP)** desenează sub formă de pentagon cinci indicatori ai glicemiei din ultimele 14 zile. Un pentagon mai mic înseamnă un control mai bun al glicemiei.
 
-![Statistics: the Glucose Pentagon](../images/Maintenance/statistics_cgp.png)
+![Statistici: pentagonul glicemiei](../images/Maintenance/statistics_cgp.png)
 
-### Cycle tab: TDD Cycle Pattern
+### Fila Ciclu: tiparul ciclului DZT
 
-**TDD Cycle Pattern** overlays your daily insulin totals in 28-day cycles, to help you spot recurring patterns. Fiecare ciclu este desenat ca o linie (**Cicluri individuale**), împreună cu media lor.
+**Tipar ciclu DZT** suprapune totalurile zilnice de insulină în cicluri de 28 de zile, pentru a vă ajuta să observați tipare care se repetă. Fiecare ciclu este desenat ca o linie (**Cicluri individuale**), împreună cu media lor.
 
-- **Raw TDD** / **Cleaned TDD**: choose the total daily dose as delivered, or the TDD minus insulin for carbs.
-- **Cycle offset**: moves the start of the cycle (0 to 27 days).
+- **DZT brută** / **DZT curățată**: alegeți doza zilnică totală așa cum a fost administrată sau DZT minus insulina pentru carbohidrați.
+- **Decalaj de ciclu**: mută începutul ciclului (0 până la 27 de zile).
 
 ![Statistici: fila Ciclu cu tiparul ciclului DZT](../images/Maintenance/statistics_cycle.png)
 
-At least 56 days of data (2 cycles) are needed. Cu mai puține date, cardul afișează **Date insuficiente (necesită cel puțin 56 de zile pentru 2 cicluri)**. The pattern is calculated only when you open the **Cycle** tab, because it reads 168 days of data.
+Sunt necesare date pentru cel puțin 56 de zile (2 cicluri). Cu mai puține date, cardul afișează **Date insuficiente (necesită cel puțin 56 de zile pentru 2 cicluri)**. Tiparul este calculat numai când deschideți fila **Ciclu**, deoarece citește date din 168 de zile.
 
 (aaps-screens-treatments)=
 ## Istoricul tratamentelor
 
-Deschideți **meniul** (☰) din colțul din stânga sus al ecranului principal și selectați **Istoricul tratamentelor**. In this view, you can view and alter the history of the following treatments, each on its own tab (swipe the tab row to see all of them):
+Deschideți **meniul** (☰) din colțul din stânga sus al ecranului principal și selectați **Istoricul tratamentelor**. În această vizualizare puteți vedea și modifica istoricul următoarelor tratamente, fiecare pe propria filă (glisați rândul de file pentru a le vedea pe toate):
 
 * Carbohidrați și bolusuri
 * [Bolus extins](#Extended-Carbs-extended-bolus-and-switch-to-open-loop-dana-and-insight-pump-only)
 * Bazală temporară
 * [Țintă temporară](../DailyLifeWithAaps/TempTargets.md)
 * [Schimbare de profil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md)
-* Careportal: notes and careportal entries
+* Careportal: notițe și înregistrări din careportal
 * Mod de funcționare: istoricul stării buclei
-* User entry: other notes that are not sent to Nightscout
+* Înregistrare utilizator: alte notițe care nu sunt trimise la Nightscout
 
-At the end of each line, small icons show where the data comes from or has been sent to:
-* **Nightscout** icon (the Nightscout logo): the data comes from or has been recorded to Nightscout
-* **Pump** icon: the data comes from the pump history (it has been processed by the pump)
-* **Trash can** icon: the entry has been deleted (it is shown only when you display deleted entries with the **eye** icon at the top right)
+La sfârșitul fiecărui rând, pictograme mici arată de unde provin datele sau unde au fost trimise:
+* Pictograma **Nightscout** (sigla Nightscout): datele provin din Nightscout sau au fost înregistrate în Nightscout
+* Pictograma **Pompă**: datele provin din istoricul pompei (au fost procesate de pompă)
+* Pictograma **Coș de gunoi**: înregistrarea a fost ștearsă (apare numai când afișați înregistrările șterse cu pictograma **ochi** din dreapta sus)
 
 (screens-bolus-carbs)=
 ### Carbohidrați și bolusuri
 
-![Carbs & bolus](../images/Maintenance/TreatmentsView1.png)
+![Carbohidrați și bolus](../images/Maintenance/TreatmentsView1.png)
 
-On this tab you can view the bolus and carbs log. Each bolus (line **1**) shows the remaining associated IOB next to the insulin amount. Originea bolusului poate fi:
+În această filă puteți vedea jurnalul de bolusuri și carbohidrați. Pentru fiecare bolus (linia **1**) este afișat IOB-ul asociat rămas, lângă cantitatea de insulină. Originea bolusului poate fi:
 * Masă (introdusă manual prin butoanele Insulină, Asistent Rapid sau Asistent bolusare)
-* SMB, when using the SMB Functionality
+* SMB, când se folosește funcția SMB
 
-The carbs entries (line **2**) are shown with their amount in grams.
+Înregistrările de carbohidrați (linia **2**) sunt afișate cu cantitatea lor în grame.
 
-If you have used the [Bolus Wizard](#aaps-screens-bolus-wizard) to calculate insulin dosage, you can press the “Calc” text on the bolus line to show the details of how the bolus was calculated.
+Dacă ați folosit [Asistentul bolusare](#aaps-screens-bolus-wizard) pentru a calcula doza de insulină, puteți apăsa textul „Calculator” de pe linia bolusului pentru a vedea detaliile calculului bolusului.
 
 În funcție de pompa folosită, insulina și carbohidrații pot fi afișați pe un singur rând sau pe mai multe rânduri: unul pentru detaliile calculului, unul pentru carbohidrați și unul pentru bolusul propriu-zis.
 
-The Treatments history can be used to correct faulty carb entries (_i.e._ you over- or underestimated carbs). Note that it is not possible to edit an existing entry, you need to follow the following process:
+Istoricul tratamentelor poate fi folosit pentru a corecta înregistrările greșite de carbohidrați (_de ex._ ați supraestimat sau subestimat carbohidrații). Rețineți că nu este posibil să modificați o înregistrare existentă; trebuie să urmați procedura de mai jos:
 
-1. Check and remember actual COB and IOB on the main screen.
-2. Depending on pump, carbs might be shown together with insulin in one line or as a separate entry (i.e. with Dana RS).
-3. Remove the entry with the faulty carb amount: press the trashcan icon, select the lines to remove, and then press the trashcan icon again to finalize.
-4. Make sure carbs are removed successfully by checking COB on the main screen again.
-5. Do the same for IOB if there is just one line including carbs and insulin.
+1. Verificați și rețineți COB și IOB actuale de pe ecranul principal.
+2. În funcție de pompă, carbohidrații pot fi afișați împreună cu insulina pe un singur rând sau ca înregistrare separată (de ex. la Dana RS).
+3. Eliminați înregistrarea cu cantitatea greșită de carbohidrați: apăsați pictograma coș de gunoi, selectați rândurile de eliminat, apoi apăsați din nou pictograma coș de gunoi pentru a finaliza.
+4. Asigurați-vă că carbohidrații au fost eliminați, verificând din nou COB pe ecranul principal.
+5. Faceți la fel pentru IOB dacă există un singur rând care conține carbohidrați și insulină.
 
-   → If carbs are not removed as intended, and you add additional carbs as explained here (6.), COB will be too high and that might lead to too high insulin delivery.
+   → Dacă carbohidrații nu sunt eliminați așa cum trebuie și adăugați carbohidrați suplimentari, așa cum se explică aici (6.), COB va fi prea mare și acest lucru poate duce la administrarea unei cantități prea mari de insulină.
 
-6. Enter the correct carb amount again (**Treatments → Carbs** in the bottom navigation, or a [QuickLaunch](#quicklaunch) **Carbs** button) and make sure to set the correct event time.
-7. If there is just one line including carbs and insulin you have to add also the amount of insulin. Make sure to set the correct event time and check IOB on the main screen after confirming the new entry.
+6. Introduceți din nou cantitatea corectă de carbohidrați (**Tratamente → Carbohidrați** în navigarea de jos sau un buton **Carbohidrați** din [Lansare rapidă](#quicklaunch)) și asigurați-vă că setați ora corectă a evenimentului.
+7. Dacă există un singur rând care conține carbohidrați și insulină, trebuie să adăugați și cantitatea de insulină. Asigurați-vă că setați ora corectă a evenimentului și verificați IOB pe ecranul principal după confirmarea noii înregistrări.
 
 ### Bazală temporară
 
 ![Bazală temporară](../images/Maintenance/TreatmentsView2.png)
 
-The **temp basals** applied by the loop are shown here. When there is still an impact on the IOB for an entry, the information is shown next to the rate (line **1**). It can be:
-* Positive IOB if the temp basal was higher than the one set in the Profile
-* Negative IOB for a zero-temp (as on line **1**) or if the temp basal was lower than the one set in the Profile
+**Bazalele temporare** aplicate de buclă sunt afișate aici. Când o înregistrare mai are un impact asupra IOB, informația este afișată lângă rată (linia **1**). Poate fi:
+* IOB pozitiv dacă bazala temporară a fost mai mare decât cea setată în profil
+* IOB negativ pentru o bazală temporară zero (ca la linia **1**) sau dacă bazala temporară a fost mai mică decât cea setată în profil
 
 Ștergerea înregistrărilor afectează doar rapoartele dumneavoastră din Nightscout și probabil va denatura IOB-ul real - nu este recomandată.
 
-În stânga unui rând, un S roșu înseamnă „Suspendare”: apare când bazala nu este administrată în acel moment. This is a normal situation when in the process of changing a pod, for example.
+În stânga unui rând, un S roșu înseamnă „Suspendare”: apare când bazala nu este administrată în acel moment. Aceasta este o situație normală, de exemplu, când se schimbă pompa.
 
 ### Țintă temporară
 
 ![Țintă temporară](../images/Maintenance/TreatmentsView3.png)
 
-The history of temporary targets can be seen here.
+Istoricul țintelor temporare poate fi consultat aici.
 
 ### Schimbare de profil
 
 ![Schimbare de profil](../images/Maintenance/TreatmentsView4.png)
 
-The history of profile switches can be seen here. You may see multiple entries each time you switch profile : line **1**, stored both in NS and Pump History, corresponds to the actual switch. Line **2**, stored in Nightscout but not in Pump History, corresponds to the request of a profile switch made by the user.
+Istoricul schimbărilor de profil poate fi consultat aici. La fiecare schimbare de profil pot apărea mai multe înregistrări: linia **1**, stocată atât în istoricul NS, cât și în istoricul pompei, corespunde schimbării efective. Linia **2**, stocată în Nightscout dar nu în istoricul pompei, corespunde cererii de schimbare de profil făcută de utilizator.
 
 Ștergerea înregistrărilor afectează doar rapoartele dumneavoastră din Nightscout și nu va schimba niciodată profilul curent.
 
-You can use the **Clone** button shown on line **2** to make a copy of a **Profile Switch**. See [Your AAPS Profile > Manage your profiles](#your-aaps-profile-clone-profile-switch) for more information.
+Puteți folosi butonul **Clonați** afișat pe linia **2** pentru a face o copie a unei **schimbări de profil**. Consultați [Profilul dumneavoastră AAPS > Gestionarea profilurilor](#your-aaps-profile-clone-profile-switch) pentru mai multe informații.
 
 ### Careportal
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-This tab shows all notes and careportal entries recorded in **AAPS**.
+Această filă afișează toate notițele și înregistrările din careportal salvate în **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Mod de funcționare
@@ -192,6 +192,6 @@ Această filă listează acțiunile făcute în **AAPS** de utilizator sau de o 
 
 ## Care este diferența dintre Nightscout și Tidepool?
 
-Nightscout can facilitate the user’s storage of **AAPS’** data and offers a wide range of [reporting tools](https://nightscout.github.io/nightscout/reports/).
+Nightscout îl poate ajuta pe utilizator să stocheze datele **AAPS** și oferă o gamă largă de [instrumente de raportare](https://nightscout.github.io/nightscout/reports/).
 
-Whereas, Tidepool allows the user to [review their data](https://www.tidepool.org/viewing-your-data) and provides [simple sharing with your endo team](https://www.tidepool.org/providers/how-it-works#tidepool-data-platform).
+În schimb, Tidepool îi permite utilizatorului să [își consulte datele](https://www.tidepool.org/viewing-your-data) și oferă o [partajare simplă cu echipa medicală](https://www.tidepool.org/providers/how-it-works#tidepool-data-platform).
