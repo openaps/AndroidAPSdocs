@@ -15,11 +15,11 @@ __AAPS__ 提供多項功能，可遠端監測第 1 型糖尿病兒童的狀況�
 ## 遠端監控的工具和應用程式
 
 - 網頁瀏覽器中的 [Nightscout](https://nightscout.github.io/)（僅顯示資料）。
-- [__AAPSClient__](AapsClient.md) 是精簡版的 __AAPS__，可追蹤主控端 __AAPS__ 的狀態。與主控端**配對**後，還能傳送遠端指令，包括碳水化合物、__臨時目標__、__設定檔切換</strong)，甚至注射（請參閱[主控端 ↔ 用戶端控制](#client-master-control)）。共有 3 個應用程式可供下載：[AAPSClient、AAPSClient2 和 AAPSClient3](https://github.com/nightscout/AndroidAPS/releases/)。因此，照護者可以在同一支手機上追蹤最多 3 位不同對象（例如，照護兩位各自患有第 1 型糖尿病的孩子，且每位孩子都有自己的 Nightscout 帳號和主控端 __AAPS__）。</li>
+- [__AAPSClient__](AapsClient.md) 是精簡版的 __AAPS__，可追蹤主控端 __AAPS__ 的狀態。與主控端**配對**後，還能傳送遠端指令，包括碳水化合物、__臨時目標__、__設定檔切換__，甚至注射（請參閱[主控端 ↔ 用戶端控制](#client-master-control)）。共有 3 個應用程式可供下載：[AAPSClient、AAPSClient2 和 AAPSClient3](https://github.com/nightscout/AndroidAPS/releases/)。因此，照護者可以在同一支手機上追蹤最多 3 位不同對象（例如，照護兩位各自患有第 1 型糖尿病的孩子，且每位孩子都有自己的 Nightscout 帳號和主控端 __AAPS__）。
 - 如果您使用原版 Dexcom 應用程式，可以使用 Dexcom Follow（僅顯示血糖值）。
 - 使用追蹤者模式的 [xDrip](../CompatibleCgms/xDrip.md)（主要顯示血糖值和**警示**）。
 - 在 iOS 上使用 [Sugarmate](https://sugarmate.io/) 或 [Spike](https://spike-app.com/)（主要顯示血糖值和**警示**）。
-- 一些用戶發現像[TeamViewer](https://www.teamviewer.com/)這樣的完整遠端桌面工具對於進行進階的遠端問題排除非常有幫助。</ul>
+- 一些用戶發現像[TeamViewer](https://www.teamviewer.com/)這樣的完整遠端桌面工具對於進行進階的遠端問題排除非常有幫助。
 
 ## 智慧型手錶選項
 
