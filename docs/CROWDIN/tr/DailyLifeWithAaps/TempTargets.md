@@ -140,6 +140,8 @@ Geçici hedef bu ekranı açmadan da ayarlanabilir:
 - bir **[senaryonun](Scenes.md)** parçası olarak (*Geçici hedef* eylemi) veya
 - bir **Otomasyon** kuralından (*Geçici hedefi başlat* / *Geçici hedefi durdur*).
 
+While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=
