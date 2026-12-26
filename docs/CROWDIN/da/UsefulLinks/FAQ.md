@@ -397,7 +397,7 @@ Prøv først knappen **Nulstil RileyLink** på pumpeskærmen (se siden for din p
 
 #### Behandlinger, som jeg indtaster på Nightscout-hjemmesiden, bliver ikke brugt
 
-**AAPS** takes changes only from paired clients, not from the Nightscout website or other apps (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Indtast dem i stedet på en parret **AAPSClient**.
+**AAPS** tager kun imod ændringer fra parrede klienter, ikke fra Nightscout-webstedet eller andre apps (se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode)). Indtast dem i stedet på en parret **AAPSClient**.
 
 ### Alarmer og advarsler
 
