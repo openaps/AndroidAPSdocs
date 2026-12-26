@@ -196,7 +196,7 @@
 :class: important
 請找出並移除重複的讀取值 — 請參閱[血糖警告標記](#aaps-screens-bg-warning-sign)。
 
-重複資料移除後，**AAPS** 仍會維持在**低血糖暫停**模式。系統不會自行切回**閉環**：請長按循環圖示，然後再次選取**閉環**。
+重複資料移除後，**AAPS** 仍會維持在**低血糖暫停**模式。 It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
 ---
