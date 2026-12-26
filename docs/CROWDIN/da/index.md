@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Se [udgivelsesnoterne](#latestrelease) for at se, hvad der er nyt, og følg vejledningen i [opdateringsvejledningen](./Maintenance/UpdateToNewVersion.md) for at opdatere.
+30. november 2026: Version 4.0.1 er udkommet. Se [udgivelsesnoterne](#latestrelease) for at se, hvad der er nyt, og følg vejledningen i [opdateringsvejledningen](./Maintenance/UpdateToNewVersion.md) for at opdatere.
 
 ```
 
@@ -69,7 +69,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 
 ## AAPS-dokumentationens indeks
 
-### Using this documentation
+### Sådan bruger du denne dokumentation
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Kom godt i gang
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Byg appen
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Opsætning af rapporteringsserveren
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Konfigurer AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Hverdagen med AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) AAPS-fjernfunktioner
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Wear OS-smarture
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Vedligeholdelse af AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Hjælp og fejlfinding
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Avancerede AAPS-indstillinger
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Sådan støtter du AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Brug ikke **AAPS**, hvis du tager SGLT-2-hæmmere (gliflozin), da de sænker blo
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Ressourcer
 
 ```{toctree}
 ./UsefulLinks/Glossary.md
