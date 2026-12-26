@@ -81,7 +81,7 @@ Wpisz ilość **Insulina** i **Czas trwania**, potem naciśnij przycisk potwierd
 
 W pompie Insight bolus przedłużony *nie jest dostępny*, jeśli używasz [emulacji TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Gdy trwa bolus przedłużony, pętla działa w trybie **Otwarta pętla** (zmienia się ikona pętli na ekranie głównym). Zamknięta pętla włącza się znowu automatycznie, gdy bolus przedłużony się skończy:
+While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
 
 ![Ikona otwartej pętli na ekranie głównym, gdy trwa bolus przedłużony](../images/extended_bolus_main_screen.png)
 
