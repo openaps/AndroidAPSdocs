@@ -140,6 +140,8 @@ AAPS는 1시간 동안 160 mg/dL 또는 8.9 mmol/L에 도달하려고 합니다
 - **[장면](Scenes.md)**의 일부로(*임시 목표* 동작), 또는
 - **자동화** 규칙으로(*임시 목표 시작* / *임시 목표 중지*).
 
+While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=
