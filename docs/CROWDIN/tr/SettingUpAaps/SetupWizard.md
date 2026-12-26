@@ -341,7 +341,7 @@ Bir kaynak seçtiğinizde kartı genişler ve kaynağın kendi ekranını açmak
 Seçiminizi yaptıktan sonra bir sonraki ekrana geçmek için "**İLERİ**" düğmesine basın.
 
 (setup-wizard-profile)=
-## Profile
+## Profil
 
 Şimdi Kurulum Sihirbazı'nın çok önemli bir bölümüne giriyoruz.
 
@@ -358,7 +358,7 @@ Bir robota yanlış veri girilirse başarısız olur - her seferinde. **AAPS** y
 
 Profil düzenleyicisini açmak için "**Profil**" düğmesine basın:
 
-![Profile](../images/setup-wizard/Wizard-Profile.png)
+![Profil](../images/setup-wizard/Wizard-Profile.png)
 
 Düzenleyici boş açılır ("Kayıt mevcut değil"). Yeni bir profil oluşturmak için alttaki "**+**" düğmesine basın:
 
@@ -494,7 +494,7 @@ Bir sonraki ekrana geçmek için "**İLERİ**" düğmesine basın.
 
 "**Görevleri Aç**" düğmesine basın:
 
-![Objectives](../images/setup-wizard/Wizard-Objectives.png)
+![Görevler](../images/setup-wizard/Wizard-Objectives.png)
 
 Kurulumumuz şu anda bu Görev'i başarıyla tamamlamak için tam olarak hazır olmasa bile burada 1. Görev'i başlatıyoruz. Ama bu bir başlangıç.
 
