@@ -531,7 +531,7 @@ SMB 在[血糖图表](#aaps-screens-main-graph)底边上显示为蓝色小三角
 
 ![胰岛素对话框](../images/v4/Screens/insulin_dialog.png)
 
-To give a certain amount of insulin without using the [bolus calculator](#aaps-screens-bolus-wizard).
+在不使用[大剂量计算器](#aaps-screens-bolus-wizard)的情况下给予一定量的胰岛素。
 
 启用**开始“马上吃饭”临时目标**后，您可以自动启动[马上吃饭临时目标](#TempTargets-eating-soon-temp-target)。
 
@@ -585,7 +585,7 @@ To give a certain amount of insulin without using the [bolus calculator](#aaps-s
 
 (aaps-screens-notifications)=
 
-#### Notifications
+#### 通知
 
 底部栏上方右侧可能会出现一个**通知气泡**。它汇集了 **AAPS** 的当前通知；小数字表示通知的数量。它的颜色跟随最重要的一条通知：紧急消息为红色，普通讯息为绿色。
 
