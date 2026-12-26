@@ -55,10 +55,10 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 Метка посреди [пустоты](#sandbox1-in-the-middle-of-nowhere) А это метка для [](#sandbox1-this-is-another-test), и она должна показать свое название
 
 Ссылки с якорем:
-- [how long will it take?](#preparing-how-long-will-it-take)
+- [сколько времени это займет?](#preparing-how-long-will-it-take)
 - [Настройки клиента NS в разделе «Настройки»](#Preferences-nsclient).
 - [линии прогноза на главном экране AAPS](#aaps-screens-prediction-lines) к заголовку уровня 4
-- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
+- [Снимки экрана](../DailyLifeWithAaps/AapsScreens.md)
 - [Снимок экрана основного графика](#aaps-screens-main-graph) к заголовку уровня 3
 - [Функции OpenAPS](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
 - [макс. IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
