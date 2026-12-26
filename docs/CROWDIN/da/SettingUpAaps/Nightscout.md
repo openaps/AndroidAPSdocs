@@ -6,7 +6,7 @@
 
 Nightscout er rapporterings- og overvågningsserveren for **AAPS**: **AAPS** uploader dine data til den, og du eller dine omsorgspersoner ser dem på Nightscout-hjemmesiden eller i følger-apps. Den indeholder dine medicinske data, profiler og behandlinger, så det er en god idé at tænke over, hvordan du beskytter din Nightscout-hjemmeside.
 
-I **AAPS** 4 går fjernstyring ikke gennem Nightscout-hjemmesiden. Treatments or targets typed directly into Nightscout are **not applied** by **AAPS** (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Fjernkommandoer kommer i stedet fra en parret **AAPSClient** - se [Styring mellem hovedenhed ↔ klient](#client-master-control).
+I **AAPS** 4 går fjernstyring ikke gennem Nightscout-hjemmesiden. Behandlinger eller mål, der er skrevet direkte i Nightscout, **anvendes ikke** af **AAPS** (se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode)). Fjernkommandoer kommer i stedet fra en parret **AAPSClient** - se [Styring mellem hovedenhed ↔ klient](#client-master-control).
 
 Vær meget forsigtig, hvis du bruger Nightscout som BS-kilde i AAPS.
 
@@ -20,12 +20,12 @@ Nightscout `API_SECRET` er hovedadgangskoden til din side: del den ikke offentli
 
 ### AAPS-indstillinger
 
-From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
+Fra **AAPS** 4.0.2 er der ingen indstillinger for, hvad **AAPS** sender til Nightscout eller henter derfra:
 
-* **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.
-* **AAPS** takes from Nightscout only BG (when Nightscout is your BG source), the food list, and the data of a **Full sync** (only what an **AAPS** master wrote). Profile changes, treatments and temp targets entered in Nightscout are not used.
+* **AAPS** uploader alle sine data til Nightscout, også BS. Hvis Nightscout er din BS-kilde, uploades BS ikke igen.
+* **AAPS** henter kun BS (når Nightscout er din BS-kilde), madlisten og data fra en **Fuld synkronisering** (kun det, en **AAPS**-hovedenhed har skrevet) fra Nightscout. Profilændringer, behandlinger og midlertidige mål, der er indtastet i Nightscout, bruges ikke.
 
-See [What the master takes from Nightscout](#client-master-control-hardened-mode) for the details.
+Se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode) for detaljerne.
 
 ### Flere sikkerhedsindstillinger
 
