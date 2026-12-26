@@ -16,7 +16,7 @@ Zamiast zmieniać kilka rzeczy ręcznie za każdym razem, gdy powtarza się ta s
 
 - **Zmiana profilu** — przełącza profil i/lub zmienia go o procent (np. 70%).
 - **Cel tymczasowy** — ustawia cel tymczasowy (np. *Aktywność*, *Wkrótce posiłek* lub własną wartość).
-- **SMB wł./wył.** — włącza lub wyłącza super mikro bolusy (SMB), gdy scena jest aktywna.
+- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
 - **Tryb pętli** — zmienia tryb pracy (np. na bardziej ostrożny tryb).
 - **Wpis w portalu opieki** — zapisuje zdarzenie (np. *Ćwiczenia*, *Choroba*), aby było widoczne na wykresie i w Nightscout.
 
@@ -63,7 +63,7 @@ Przechodź przez kroki przyciskami **Dalej**/**Wstecz**: *Zmiana profilu*, *Cel 
 
 Każdy krok zaczyna się od krótkiego wyjaśnienia, co robi dana akcja. Kroki wyglądają tak, tutaj z szablonem *Ćwiczenia*:
 
-**Cel tymczasowy** — wybierz jeden ze swoich presetów celu tymczasowego:
+**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
 
 ![Krok Cel tymczasowy](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Scena bez następnej sceny prosi tylko o potwierdzenie:
 
 Zakończenie sceny **cofa** zmiany, które zrobiła (na przykład zmianę profilu i cel tymczasowy, które uruchomiła). Okno **Zakończ scenę** pokazuje, co zostanie cofnięte, np. *Anuluj cel tymczasowy*, *Cofnij zmianę profilu*, *Ponownie włącz SMB* lub *Anuluj aktywne nadpisanie trybu*. Wpisy w portalu opieki utworzone przez scenę pozostają: okno pokazuje wtedy *Wpisy z portalu opieki nie zostaną cofnięte*. Potwierdzenie pyta *Czy na pewno zakończyć scenę „...” i cofnąć zmiany?* i wymienia, co zostanie cofnięte, jeden wiersz na każdą zmianę: na przykład *Anuluj cel tymczasowy*, *Cofnij zmianę profilu*, *Ponownie włącz SMB* lub *Anuluj aktywne nadpisanie trybu*. Wpisy w portalu opieki pozostają: lista kończy się wtedy wierszem *Wpisy z portalu opieki nie zostaną cofnięte*. Dostajesz to samo potwierdzenie niezależnie od tego, czy kończysz scenę z banera na ekranie głównym, czy z ekranu Sceny.
 
-Gdy scena jest aktywna, profil i cel na ekranie głównym mają małą ikonę sceny, jeśli ustawiła je scena. Panel **Sceny** na dolnym pasku nawigacji jest nadal dostępny, aby uruchomić inną scenę:
+While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
 
 ![Panel Sceny, gdy scena jest aktywna](../images/v4/Scenes/scenes_sheet_active.png)
 
 Gdy czas trwania sam się skończy, zmiany są od razu cofane, a baner zmienia się na **Scena zakończona** z przyciskiem **Zamknij**. Zamknięcie usuwa tylko baner z ekranu — sama scena już się skończyła, więc reguły automatyzacji i następna scena działają dalej i nie czekają na to.
+
+(scenes-change-running)=
+### Changing the running scene
+
+You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+
+- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
+- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
+- **End** ends the scene.
+
+A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+
+(scenes-ongoing)=
+### The Ongoing scene
+
+When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+
+- It is not saved in your list of scenes.
+- It always has an end. The card proposes one hour from now; move it as you need.
+- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+
+Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+
+(scenes-locks)=
+### What you cannot change while a scene runs
+
+A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+
+- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
+- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
+- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
+- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
+- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
+- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Gdy czas trwania sam się skończy, zmiany są od razu cofane, a baner zmienia s
 Nie musisz uruchamiać sceny ręcznie — może to za Ciebie zrobić **Automatyzacja**. Gdy dodajesz akcję do reguły automatyzacji (**Zarządzaj → Automatyzacja**), lista akcji ma kategorię **Sceny**:
 
 - **Uruchom scenę** — aktywuje scenę, gdy spełnią się wyzwalacze reguły (na przykład o ustalonej godzinie, gdy dotrzesz w jakieś miejsce albo gdy glukoza przekroczy próg).
+- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
 - **Włącz scenę** / **Wyłącz scenę** — sprawia, że scena jest dostępna (lub niedostępna), bez jej aktywowania.
 
 ![Akcje „Sceny” na liście akcji automatyzacji](../images/v4/Scenes/automation_scene_action.png)
 
 Automatyzacja może też **reagować na** scenę: lista wyzwalaczy zawiera wyzwalacz **Scena**, więc reguła może działać tylko wtedy, gdy aktywna jest określona scena. Razem z **akcją końcową** sceny (cofnięcie, powiadomienie lub przejście w inną scenę) pozwala to scenom zaczynać się, następować po sobie i kończyć automatycznie.
+
+While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ Automatyzacja może też **reagować na** scenę: lista wyzwalaczy zawiera wyzwa
 
 **Aktualnie aktywna scena jest synchronizowana** na wszystkich sparowanych urządzeniach — aktywuj ją na jednym telefonie, a pozostałe też ją pokażą.
 
-Sparowane **urządzenie opiekuna** (**AAPSClient**) też może aktywować lub zakończyć scenę: prośba jest wysyłana do **urządzenia pacjenta**, które przygotowuje potwierdzenie i wykonuje scenę na swoich danych. Zobacz [Sterowanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md), aby dowiedzieć się, jak to działa.
+A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Zobacz [Sterowanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md), aby dowiedzieć się, jak to działa.
 
 (scenes-from-watch)=
 ### Ze smartwatcha z Wear OS
