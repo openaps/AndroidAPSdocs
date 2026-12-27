@@ -155,12 +155,12 @@ Ennen kuin voit aktivoida podin, varmista, että RileyLink on yhdistetty ja **Ri
 
     Jos et ole koskaan aktivoinut profiilia, ensin tulee näkyviin **Profiili vaaditaan** -vaihe. Valitse profiili, jota käytetään aktivoinnissa.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Aktivoi podi** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Aktivoi podi** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+    ```
 
 02. Näkyviin tulee **Täytä podi** -näyttö. Täytä uusi podi 3 päivän tarvetta vastaavalla insuliinimäärällä ja kuuntele kahta piippausta. Ne tarkoittavat, että vähimmäismäärä 80 yksikköä on täytetty. Tyhjennä täyttöruisku kokonaan, vaikka olisit jo kuullut kaksi piippausta. Kun lasket 3 päivän insuliinin kokonaistarvetta, huomioi, että podin esitäyttö kuluttaa 12–15 yksikköä. Älä vielä poista podin neulansuojusta.
 
@@ -206,12 +206,12 @@ Ennen kuin voit aktivoida podin, varmista, että RileyLink on yhdistetty ja **Ri
 
 11. Näkyviin tulee **Podi aktivoitu** -näyttö. Tarkista, että kanyyli on asettunut oikein, ja vaihda podi, jos epäilet, ettei se ole. Paina **Valmis**. Onnittelut! Olet nyt aloittanut uuden aktiivisen podin käyttöjakson.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Vaiheiden 2–11 kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta, ja ne voivat näyttää erilaisilta **AAPS** 4:ssä. Vaiheet **Valitse insuliini** ja **Pistokohdan sijainti** eivät näy kuvissa.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Vaiheiden 2–11 kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta, ja ne voivat näyttää erilaisilta **AAPS** 4:ssä. Vaiheet **Valitse insuliini** ja **Pistokohdan sijainti** eivät näy kuvissa.
+    ```
 
 12. Palaat Omnipod-pumppunäkymään. **Aktivoi podi** -painikkeen tilalle tulee **Deaktivoi podi**, koska et voi aktivoida toista podia deaktivoimatta ensin aktiivista podia.
 
@@ -236,12 +236,12 @@ Podin deaktivointi (joko vanhenemisen tai podin vian vuoksi):
 
 1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Deaktivoi podi**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Deaktivoi podi** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Deaktivoi podi** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+   ```
 
 2. Varmista **Deaktivoi podi** -näytössä ensin, että RileyLink on lähellä podia mutta ei podin päällä tai aivan sen vieressä. Paina sitten **Seuraava**. Ikkunassa kysytään *Deaktivoitua podia ei voi käyttää uudelleen. Deaktivoidaanko tämä podi nyt?* Paina **OK** aloittaaksesi podin deaktivoinnin tai **Peruuta** säilyttääksesi sen. Deaktivointi keskeyttää kaiken insuliinin annostelun, eikä sitä voi perua.
 
@@ -261,21 +261,21 @@ Podin deaktivointi (joko vanhenemisen tai podin vian vuoksi):
 
 5. Palaa Omnipod-pumppunäkymään painamalla **Valmis**.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Vaiheiden 2–5 kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta, ja ne voivat näyttää erilaisilta **AAPS** 4:ssä.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Vaiheiden 2–5 kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta, ja ne voivat näyttää erilaisilta **AAPS** 4:ssä.
+   ```
 
 6. Tarkista Omnipod-pumppunäkymässä, että **RileyLinkin tila** -kentässä lukee **Yhdistetty** ja **Podin tila** -kentässä **Ei aktiivista podia**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Valmis** palauttaa sinut suoraan Omnipod-pumppunäkymään; Pod Management -valikkoa tai **Omnipod (POD)** -välilehteä ei ole.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Valmis** palauttaa sinut suoraan Omnipod-pumppunäkymään; Pod Management -valikkoa tai **Omnipod (POD)** -välilehteä ei ole.
+   ```
 
 ### Insuliinin annostelun keskeyttäminen ja jatkaminen
 
@@ -291,16 +291,16 @@ Tällä komennolla asetat aktiivisen podin keskeytettyyn tilaan. Keskeytetyssä 
 
 2. Kun podi on keskeyttänyt kaiken insuliinin annostelun, **Podin tila** -kentässä lukee **Keskeytetty** ja **Keskeytä**-painikkeen tilalle tulee **Jatka annostelua**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä nämä vaiheet tehdään Omnipod-pumppunäkymässä eikä **Omnipod (POD)** -välilehdellä, ja tulos näkyy **Podin tila** -kentässä.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä nämä vaiheet tehdään Omnipod-pumppunäkymässä eikä **Omnipod (POD)** -välilehdellä, ja tulos näkyy **Podin tila** -kentässä.
+   ```
 
 Jos komento epäonnistuu, **Varoitus**-ikkunassa näkyy ”Annostelun keskeyttäminen epäonnistui” ja syy. Tarkista RileyLinkin yhteys ja yritä uudelleen.
 
@@ -312,16 +312,16 @@ Tällä komennolla käsket aktiivista, tällä hetkellä keskeytettyä podia jat
 
 2. Kun komento onnistuu, **Podin tila** -kentässä lukee taas **Käynnissä** ja **Jatka annostelua** -painike katoaa (**Keskeytä**-painike näkyy taas, jos olet ottanut sen käyttöön).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä nämä vaiheet tehdään Omnipod-pumppunäkymässä eikä **Omnipod (POD)** -välilehdellä, ja tulos näkyy **Podin tila** -kentässä.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä nämä vaiheet tehdään Omnipod-pumppunäkymässä eikä **Omnipod (POD)** -välilehdellä, ja tulos näkyy **Podin tila** -kentässä.
+   ```
 
 Jos komento epäonnistuu, **Varoitus**-ikkunassa näkyy ”Annostelun jatkaminen epäonnistui” ja syy. Tarkista RileyLinkin yhteys ja yritä uudelleen.
 
@@ -335,30 +335,30 @@ Alla kuvataan, miten vaiennat podin piippaukset, jotka alkavat, kun podi saavutt
 
 1. Kun varoitusaika saavutetaan, podi piippaa kertoakseen, että se vanhenee pian ja on vaihdettava. Omnipod-pumppunäkymän **Podi vanhenee** -kenttä näyttää podin tarkan vanhenemisajan (72 tuntia aktivoinnin jälkeen); se muuttuu **keltaiseksi** 4 tuntia ennen sitä. **Podin ehdoton päättymisaika** näyttää, milloin podi lopettaa insuliinin annostelun. **Podin aktiiviset hälytykset** -kentässä lukee **Podi vanhenee pian**, ja **Hiljennä hälytykset** -painike tulee näkyviin. **AAPS** näyttää myös ilmoituksen podin lähestyvästä vanhenemisesta.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **ACK ALERTS** -painikkeen nimi on **Hiljennä hälytykset**, ja se on Omnipod-pumppunäkymässä.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **ACK ALERTS** -painikkeen nimi on **Hiljennä hälytykset**, ja se on Omnipod-pumppunäkymässä.
+   ```
 
 2. Paina **Hiljennä hälytykset**. RileyLink lähettää podille komennon lopettaa vanhenemisvaroituksen piippaukset.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä painikkeen nimi on **Hiljennä hälytykset**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä painikkeen nimi on **Hiljennä hälytykset**.
+   ```
 
 3. Kun hälytykset on vaiennettu, podi piippaa kahdesti. **Podin aktiiviset hälytykset** -kentässä ei enää näy varoitusta, **Hiljennä hälytykset** -painike katoaa ja podi lopettaa vanhenemisvaroituksen piippaukset.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä tulos näkyy Omnipod-pumppunäkymässä: varoitus katoaa **Podin aktiiviset hälytykset** -kentästä.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta. **AAPS** 4:ssä tulos näkyy Omnipod-pumppunäkymässä: varoitus katoaa **Podin aktiiviset hälytykset** -kentästä.
+   ```
 
 Jos komento epäonnistuu (esimerkiksi RileyLink on podin kantaman ulkopuolella), **Varoitus**-ikkunassa näkyy ”Hälytysten hiljentäminen epäonnistui” ja syy. Siirrä RileyLink lähemmäs podia ja yritä uudelleen.
 
@@ -381,23 +381,23 @@ Tämä toiminto on hyödyllinen, kun haluat tarkistaa annetut bolukset, TBR:t ja
 
 1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **Podin historia**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Podin historia** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **Podin historia** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+   ```
 
 2. **Podin historia** -näytössä luetellaan kaikki podin toiminnot ja niiden tulokset uusimmasta alkaen päivittäin ryhmiteltyinä. Oletuksena on valittuna **Kaikki**. Napauta jotakin yläreunan suodatinpainikkeista, jos haluat näyttää vain yhden luokan. Palaa Omnipod-pumppunäkymään vasemman yläkulman takaisin-nuolella.
 
    > ![Podin historia -näyttö ja suodatinpainikkeet](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Toinen kuvakaappaus on **AAPS**:n aiemmasta versiosta, ja se voi näyttää erilaiselta **AAPS** 4:ssä.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Toinen kuvakaappaus on **AAPS**:n aiemmasta versiosta, ja se voi näyttää erilaiselta **AAPS** 4:ssä.
+   ```
 
 ### RileyLinkin asetusten ja historian tarkastelu
 
@@ -438,12 +438,12 @@ Tämä näkymä näyttää tiedot ja tilan sekä tällä hetkellä pariksi yhdis
 
 1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**) ja paina **RileyLink-tilastot**. **Asetukset**-välilehdellä näkyvät tällä hetkellä yhdistetty **RileyLink** ja aktiivinen podi (**Laite**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Tällä välilehdellä luetellaan uusimmasta alkaen RileyLinkin tai tällä hetk
 
 1. Avaa Omnipod-pumppunäkymä (**Hallinta** > **Pumppu**), paina **RileyLink-tilastot** ja napauta sitten **Historia**-välilehteä.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yllä olevat kuvakaappaukset ovat **AAPS**:n aiemmasta versiosta. **AAPS** 4:ssä **RileyLink-tilastot** on painike Omnipod-pumppunäkymässä eikä **POD MGMT** -valikossa.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
