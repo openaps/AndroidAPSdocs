@@ -53,7 +53,7 @@ Poznámka: *Možná budete muset počkat na další hodnotu glykémie ze senzoru
   - _Nápověda_: Klepnutím na název profilu na hlavní obrazovce otevřete obrazovku **Profil**, potom použijte tlačítko **Aktivovat** (▶) a nastavte procento a dobu trvání. Více informací najdete v části [Přepnutí profilu a procento profilu](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Poznámka_: **AAPS** nepřijímá bazální dávky nižší než 0,05 U/h. Pokud váš **Profil** obsahuje dávky 0,05 U/h nebo nižší, musíte před splněním tohoto úkolu vytvořit dočasný **Profil** s vyššími bazálními dávkami. Po splnění tohoto úkolu přepněte zpět na svůj běžný **Profil**.
 - Simulujte „sprchování“ tím, že v **AAPS** na 1 h [odpojíte pumpu](#AapsScreens-loop-status).
-  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
+  - _Nápověda_: klepnutím na kruh glykémie na hlavní obrazovce otevřete dialog smyčky a potom zvolte dobu pod **Odpojit pumpu**.
 - Ukončete „sprchování“ tím, že pumpu znovu připojíte.
   - _Nápověda_: stiskněte ikonu „odpojeno“, znovu se otevře dialog smyčky, a vyberte **Znovu připojit pumpu**.
 - Nastavte vlastní [**Dočasný cíl**](../DailyLifeWithAaps/TempTargets.md) na dobu 10 min.
@@ -89,7 +89,7 @@ Do **AAPS** se čas od času přidávají nové funkce, kvůli kterým může b�
 
 Minimální doba pro splnění tohoto cíle: **7 dní**. To je povinná čekací doba. K dalšímu **Cíli** nemůžete přejít dříve, i když už byly všechny změny bazální dávky provedeny.
 
-- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
+- Vyberte otevřenou smyčku: klepněte na kruh glykémie na hlavní obrazovce (viz [Stav smyčky](#AapsScreens-loop-status)) a jako režim smyčky zvolte **Otevřená smyčka**.
 - Během 7 dní ručně proveďte alespoň 20 návrhů dočasného bazálu; zadejte je do své (fyzické) pumpy a v AAPS potvrďte, že jste je přijali. Ověřte, že se tyto změny bazální dávky zobrazují v **AAPS** i v **Nightscoutu**.
 - V případě potřeby použijte [**Dočasné cíle**](../DailyLifeWithAaps/TempTargets.md). Po léčbě hypoglykémie použijte předdefinovaný dočasný cíl „Hypoglykémie“, aby systém při následném vzestupu glykémie nepodal příliš mnoho inzulínu.
 - Pokud stále používáte [Zjednodušený režim](#preferences-simple-mode), je teď pravděpodobně vhodná doba ho vypnout.
@@ -154,7 +154,7 @@ To znamená, že když jste v **Cíli 6** a glykémie ze senzoru klesá, **AAPS*
 ![Příklad záporného IOB](../images/objectives/Objective6_negIOB.png)
 
 - Nastavte cílový rozsah o něco výše než by byl obvyklý cíl, tak abyste měli jistotu a vytvořili si bezpečnostní rezervu.
-- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Povolte režim „Ochrana před nízkou glykémií“: klepněte na kruh glykémie na hlavní obrazovce a jako režim smyčky zvolte **Ochrana před nízkou glykémií**.
 - Sledujte aktivní dočasné bazály podle tyrkysového textu bazálu na obrazovce Přehled nebo podle tyrkysové křivky bazálu v grafu na obrazovce Přehled.
 - Může dočasně docházet k výskytu nárůstů v důsledku reakce na hypo, bez možnosti zpětného zvýšení bazálů.
 
@@ -165,7 +165,7 @@ Pro splnění **Cíle 7** musíte uzavřít smyčku a zvýšit [maxIOB](#Open-AP
 
 Minimální doba pro splnění tohoto cíle: **1 den**. To je povinná čekací doba. K dalšímu **Cíli** nemůžete přejít, dokud tato doba neuplyne.
 
-- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Zůstaňte v režimu **Uzavřená smyčka** po dobu 1 dne.
+- Vyberte **Uzavřená smyčka**: klepněte na kruh glykémie na hlavní obrazovce (viz [Stav smyčky](#AapsScreens-loop-status)) a jako režim smyčky zvolte **Uzavřená smyčka**. Zůstaňte v režimu **Uzavřená smyčka** po dobu 1 dne.
 
 - Pomalu zvyšujte „Max IOB pro SMB“ (v OpenAPS nazývané „max-iob“) nad 0, dokud nenajdete nastavení, které vám vyhovuje nejlépe.
 
