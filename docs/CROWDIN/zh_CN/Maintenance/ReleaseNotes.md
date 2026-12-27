@@ -77,6 +77,7 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
   - [主界面表盘](#wearos-overview-watchface)：一个简单的表盘，外观与手机上的主界面类似
   - 在手机的**手表**（Wear）界面上，表盘以带预览的卡片形式显示（[AAPS 安装的表盘](#wearos-aaps-v4-watchface)）
   - 新的小工具**储药器**（[小工具](#Watchfaces-complications)）
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **已更改**
 
