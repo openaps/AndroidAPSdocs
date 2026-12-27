@@ -46,7 +46,7 @@ AAPS 用來控制你的幫浦並提供胰島素。根據歐洲現行法規，所
 
 如果你因淋浴、沐浴、游泳、運動或其他活動而取下幫浦，你必須讓 AAPS 知道未輸送胰島素，以保持 IOB 的正確性。
 
-The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. 如需了解如何避免長時間中斷連線期間胰島素不足，請參閱[淋浴或活動時中斷幫浦連線](#pumps-cannulas-disconnecting)。
+你可以在 AAPS 主畫面上，從[執行模式](#AapsScreens-loop-status)中中斷幫浦連線：點選血糖圓圈，選擇**中斷幫浦連線**，並設定所需的持續時間。如果活動持續時間比預期長，再次點選該活動並選擇新的持續時間即可：不必先重新連線。如需了解如何避免長時間中斷連線期間胰島素不足，請參閱[淋浴或活動時中斷幫浦連線](#pumps-cannulas-disconnecting)。
 
 #### 建議不是僅基於單一 CGM 讀取值
 
@@ -407,7 +407,7 @@ NSClient 狀態會說明為何沒有傳送資料：
 
 底部列的血糖來源捷徑上出現紅色警告徽章（舊版中的紅色三角形），表示有重複的血糖資料，因此 AAPS 無法精確計算變化值。閉環模式會切換至**低血糖停用**模式：系統仍會降低或暫停基礎胰島素，以避免您血糖過低，但不會給予校正胰島素。請刪除每組重複血糖值中的其中一筆，才能清除警告。點選捷徑以開啟[血糖來源畫面](#aaps-screens-bg-source)：重複的資料會以紅色標示。長按要刪除的其中一列，勾選每組重複資料中的其中一筆，再點選垃圾桶圖示。如果重複的血糖資料過多，你可能需要重置 AAPS 資料庫。這種情況下，您也會失去統計資料、活性胰島素、活性碳水化合物和已選取的設定檔。
 
-警告消失後，AAPS 不會自動恢復**閉環模式**。 Tap the BG circle on the main screen and select **Closed Loop** again.
+警告消失後，AAPS 不會自動恢復**閉環模式**。在主畫面上點選血糖圓圈，然後再次選擇**閉環**。
 
 問題的可能來源：xDrip 和/或 Nightscout 回填血糖資料。
 
