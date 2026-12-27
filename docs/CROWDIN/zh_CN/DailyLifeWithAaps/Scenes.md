@@ -16,7 +16,7 @@
 
 - **配置文件切换**：切换配置文件和/或按百分比调整（例如 70%）。
 - **临时目标**：设置一个临时目标（例如*活动*、*马上吃饭*或自定义值）。
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB 开/关**——在情景激活期间开启或关闭 SMB（微型大剂量）。情景不会更改您的**启用 SMB** 设置：情景运行期间由情景决定，情景结束后，该设置会重新生效。
 - **闭环模式**：更改运行模式（例如改为更保守的模式）。
 - **护理记录备注**：记录一个事件（例如*运动*、*生病*），使它显示在图表和 Nightscout 中。
 
@@ -63,7 +63,7 @@
 
 每一步开头都有一段简短说明，介绍该动作的作用。各步骤如下所示，这里以*运动*模板为例：
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**临时目标**——输入目标值。它下方的**从以下来源加载目标**按钮可复制您的某个临时目标预设的目标。情景会保留自己的数值：如果您之后更改了预设，情景不会改变。
 
 ![临时目标步骤](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@
 
 结束情景会**撤销**它所做的更改（例如它启动的配置文件切换和临时目标）。**结束情景**对话框会列出将被撤销的内容，例如*取消临时目标*、*撤销配置文件更改*、*重新启用 SMB*或*取消运行模式强制覆盖*。情景创建的护理记录条目会保留：此时对话框会显示*护理记录不会被还原*。确认会询问*结束情景 "..." 并恢复更改？*，并列出将被撤销的内容，每项更改一行：例如*取消临时目标*、*撤销配置文件更改*、*重新启用 SMB*或*取消运行模式强制覆盖*。护理记录备注会保留：此时列表最后会显示*护理记录不会被还原*。无论您是从主界面上的横幅还是从情景界面结束情景，都会看到相同的确认。
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+情景激活期间，底部导航栏的**情景**面板仍然可用，可以启动另一个情景：
 
 ![情景激活时的情景面板](../images/v4/Scenes/scenes_sheet_active.png)
 
 当持续时间自行结束时，更改会立即撤销，横幅变为**情景已结束**，并带有一个**关闭**按钮。关闭只会把横幅从屏幕上移除。情景本身已经结束，因此自动化规则和衔接的情景会继续运行，不会等待它。
 
 (scenes-change-running)=
-### Changing the running scene
+### 更改正在运行的情景
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+您不必结束情景就可以调整它。情景运行期间，**情景**面板顶部的卡片会显示它当前的作用：**配置文件百分比**、**目标**、**SMB** 和**结束**时间。要打开该面板，请点击底部导航栏中的**情景**，或点击主界面上的情景横幅。
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- 用 **−** 和 **+** 更改数值。配置文件百分比以 5 为步长调整。更改过的数值以强调色显示。
+- 点击**应用**。与启动情景时一样，在应用任何更改之前，您会看到一个列出该更改的确认。
+- **结束**会结束该情景。
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+情景没有设置的数值会显示当前生效的值。如果您更改它，它就会成为情景的一部分，并随情景一起结束。没有结束时间的情景会显示*直到你结束它为止*：它的结束时间无法移动。更改结束时间不会向泵发送任何新内容；后续情景会随新的结束时间一起移动。
 
 (scenes-ongoing)=
-### The Ongoing scene
+### “进行中”情景
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+没有情景正在运行时，**情景**面板顶部的卡片名为**进行中**（*临时更改配置文件百分比、目标或SMB一段时间*）。点击它可将其打开，设置您需要的数值和结束时间，然后点击**开始**。这会启动一个只包含这些数值的情景：
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- 它不会保存到您的情景列表中。
+- 它始终有结束时间。卡片建议的结束时间是从现在起一小时后；您可以按需要移动它。
+- 开始运行后，它与任何其他情景一样：您可以在同一张卡片中更改或结束它。
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+由于有“进行中”情景，即使您没有创建任何情景，底部导航栏中也会有**情景**按钮。
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### 情景运行期间不能更改的内容
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+正在运行的情景控制临时目标和配置文件，这样它结束时才能撤销它所做的设置。情景运行期间：
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- 单独的**配置文件切换**或**临时目标**会被拒绝，并显示消息*情景“…”正在运行。请在情景中更改它，或先结束该情景。*无论是从手机、**AAPSClient**、短信指令还是手表操作，都是如此。请改为在情景中更改该数值（见上文），或结束该情景。
+- 在主界面上，点击配置文件或目标会打开**情景**面板，而不是配置文件界面或临时目标界面。
+- **低血糖**临时目标始终允许启动，也始终允许结束。低血糖临时目标运行期间，点击主界面上的目标会照常打开临时目标界面。
+- 带有*马上吃饭*临时目标的大剂量仍会输注。只有临时目标不会设置，确认中会显示*未设置临时目标：情景“…”正在运行*。
+- [Autotune](../AdvancedOptions/Autotune.md) 会保留其调整后的配置文件，但会等到情景结束后才进行配置文件切换。
+- **运行模式**和**启用 SMB** 设置不会被锁定。当由情景决定 SMB 时，**启用 SMB** 下方会有一条说明，例如*情景Sport会关闭SMB。该设置会在情景结束时重新生效。*当情景关闭 SMB 时，闭环结果中会显示 *SMB已由情景…关闭*。情景也可以开启 SMB，但您的目标（Objectives）进度、您的泵、运行模式和最大 IOB 仍可能禁止 SMB。
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 情景不一定要手动启动，**自动化**可以为您运行它。当您向自动化规则添加动作时（**管理 → 自动化**），动作选择器中有一个**情景**类别：
 
 - **运行情景**：当规则的触发器触发时激活一个情景（例如在设定的时间、当您到达某个地点时，或当血糖越过某个阈值时）。
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **停止情景**——在情景的持续时间结束之前结束它，例如当您离开某个地点时。只有当所选情景是当前正在运行的情景时，它才会结束该情景，并且不会启动后续情景。
 - **开启情景** / **禁用情景**：让一个情景可用（或不可用），但不激活它。
 
 ![自动化动作选择器中的“情景”动作](../images/v4/Scenes/automation_scene_action.png)
 
 自动化也可以**响应**情景：触发器列表中有一个**情景**触发器，因此规则可以只在某个情景激活时运行。再结合情景的**结束动作**（撤销、通知或衔接到另一个情景），情景就可以自动开始、接续和结束。
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+情景运行期间，启动或停止临时目标、切换配置文件或更改配置文件百分比的自动化动作不会运行，因为这些数值由该情景控制。要让一条规则从一个情景切换到下一个情景，或在情景之后设置临时目标，请把**停止情景**放在规则动作列表的第一位——请参阅[动作的顺序](#Automations-order-of-actions)。
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 **当前激活的情景会同步**到您所有已配对的设备：在一部手机上激活它，其他设备也会显示。
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. 具体方法请参阅[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
+已配对的**客户端**（**AAPSClient**）也可以激活、更改或结束情景，并启动“进行中”情景：请求会发送到**主机**，由主机生成确认，并在主机自身的状态上执行。这需要*照护者*或更高的[角色](#client-master-control-roles)，并且两部手机上的 **AAPS** 版本必须相同。具体方法请参阅[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)。
 
 (scenes-from-watch)=
 ### 在 Wear OS 手表上
