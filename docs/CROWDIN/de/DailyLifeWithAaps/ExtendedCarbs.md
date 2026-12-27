@@ -81,7 +81,7 @@ Gib die **Insulin**-Menge und die **Dauer** ein, tippe dann unten auf den Bestä
 
 Bei der Insight-Pumpe ist der verzögerte Bolus *nicht verfügbar*, wenn die [TBR-Emulation](#Accu-Chek-Insight-Pump-settings-in-aaps) verwendet wird.
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+Solange der verzögerte Bolus läuft, läuft der Loop im Modus **Open Loop** (der Startbildschirm zeigt **Open Loop** in der Profil-Pille, und der Pfeil um den BZ-Kreis wird blau). Wenn der verzögerte Bolus endet, wird der Closed Loop automatisch wieder eingeschaltet:
 
 ![Open Loop icon on the main screen while an extended bolus is running](../images/extended_bolus_main_screen.png)
 
