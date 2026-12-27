@@ -272,25 +272,25 @@ cap
 
 * cap. Mentre les condicions d'una tasca amb aquesta acció es compleixen, **AAPS** no comprova les tasques que hi ha a sota a la llista. Quan les seves condicions tornen a no complir-se, les tasques de sota es comproven com sempre. Afegiu-la a una tasca que ha de tenir prioritat sobre les tasques que té a sota (vegeu [l'ordre de les automatitzacions](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Accions:** **Executar escena**, **Aturar escena**, **Activar escena**, **Desactivar escena** (al grup **Escenes**)
 
 **Opcions:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* seleccioneu l'[escena](Scenes.md) que voleu executar, aturar, activar o desactivar.
+* **Aturar escena** només finalitza l'escena seleccionada si és l'escena que està en marxa ara. Si hi ha una altra escena en marxa, no es toca, i la tasca s'omet mentre l'escena seleccionada no està en marxa. L'escena acaba com si l'haguéssiu aturat vosaltres mateixos: la seva escena següent no s'inicia.
+* Mentre hi ha una [escena](Scenes.md) en marxa, l'objectiu temporal i el perfil són de l'escena. Les accions que inicien o aturen un objectiu temporal, canvien el perfil o canvien el percentatge del perfil necessiten llavors «cap escena en marxa», tret que una acció **Aturar escena** vagi abans que elles a la mateixa tasca.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### L'ordre de les accions en una tasca
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Les accions d'una tasca s'executen en l'ordre de la llista. Quan una tasca té més d'una acció, cada acció té una nansa: manteniu-la premuda per arrossegar l'acció cap amunt o cap avall.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+L'ordre és important per a les **Precondicions** que **AAPS** afegeix a una tasca. Una acció anterior pot finalitzar allò que una acció posterior necessita que estigui finalitzat:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Aturar objectiu temporal* i després *Iniciar objectiu temporal*: la tasca també s'executa mentre hi ha un objectiu temporal en marxa, perquè la primera acció el finalitza.
+* *Aturar escena* i després *Executar escena* (o una acció d'objectiu temporal o de perfil): la tasca també s'executa mentre la primera escena està en marxa. Això permet que una sola tasca canviï d'escena.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Les precondicions que es mostren sota la tasca s'actualitzen amb cada moviment. Cada precondició es torna a comprovar just abans que s'executi la seva acció. Si una acció anterior no ha aconseguit el que calia, la tasca s'atura allà i el [registre de l'automatització](#Automations-automation-logs) diu per què, per exemple *Aturat, ara no es compleix: L'Objectiu Temporal no existeix*.
 
 Un cop afegida l'«Acció», cal canviar els valors per defecte pel número que voleu: feu clic als valors per defecte i ajusteu-los.
 
@@ -380,7 +380,7 @@ Captures de pantalla amb el detall dels activadors de l'automatització:
 
 Nota: l'execució de l'exportació es registra al Portal de cures
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+L'acció espera fins que l'exportació ha arribat a tots els llocs que heu triat (local, emmagatzematge al núvol o tots dos). Si un lloc falla, l'acció falla i el missatge diu quin, per exemple «*La configuració s'ha exportat localment, però l'exportació a l'emmagatzematge al núvol HA FALLAT!*».
 
 ### Exportacions automàtiques: Activació del pod (només bombes patch)
 
