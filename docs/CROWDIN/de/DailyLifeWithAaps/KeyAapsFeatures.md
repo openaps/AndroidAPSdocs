@@ -48,7 +48,9 @@ Der Closed Loop arbeitet im Rahmen zahlreicher Sicherheitsgrenzen, die Du indivi
 
 Der Closed Loop steht ab dem **[Ziel 7](#objectives-objective7)** (oder darüber) zur Verfügung und setzt eine kompatible Pumpe voraus.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Nach der Auswahl enthalten die **Einstellungen** die Einstellungen von OpenAPS S
 - **SMB max. Bereichserweiterung**: um welchen Faktor die übliche SMB-Größengrenze ([SMB Basal-Limit in Minuten](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), standardmäßig 30 Minuten) überschritten werden darf. Der Standardwert 1 ändert nichts, möglich sind Werte bis 5. Erhöhe diesen experimentellen Wert langsam und mit Vorsicht.
 - **IOB-Schwellenwert Prozent**: der Prozentsatz des maximalen IOB, oberhalb dessen SMBs deaktiviert werden.
 
-    {admonition} Nur für erfahrene Nutzer
-    :class: danger
-    Mit seinen Standardwerten ändert Auto ISF nichts. Jeder Wert, den Du erhöhst, macht **AAPS** aggressiver. Ändere immer nur einen Wert, in kleinen Schritten, und beobachte das Ergebnis über mehrere Tage. Sei äußerst vorsichtig mit einem **AutoISF max** über 2,5.
+```{danger}
+**Nur für erfahrene Nutzer**
+
+Mit seinen Standardwerten ändert Auto ISF nichts. Jeder Wert, den Du erhöhst, macht **AAPS** aggressiver. Ändere immer nur einen Wert, in kleinen Schritten, und beobachte das Ergebnis über mehrere Tage. Sei äußerst vorsichtig mit einem **AutoISF max** über 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 
