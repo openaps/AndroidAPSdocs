@@ -74,9 +74,9 @@ De mastertelefoon neemt geen behandelingen, tijdelijke streefdoelen, profielwijz
 **Nieuw**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [Wijzerplaat Overzicht](#wearos-overview-watchface): een eenvoudige wijzerplaat die lijkt op het overzicht op de telefoon
+  - De wijzerplaten zijn kaarten met een voorbeeld op het scherm **Wear** van de telefoon ([de wijzerplaat die AAPS installeert](#wearos-aaps-v4-watchface))
+  - Nieuwe complicatie **Reservoir** ([Complicaties](#Watchfaces-complications))
 
 **Verwisseld**
 
@@ -91,21 +91,21 @@ De mastertelefoon neemt geen behandelingen, tijdelijke streefdoelen, profielwijz
 - Voeding @MilosKozak:
   - Een voedingsmiddel dat in Nightscout wordt toegevoegd of gewijzigd, komt zonder volledige synchronisatie in AAPS (#5675)
   - De mastertelefoon uploadt zijn wijzigingen in voedingsmiddelen naar Nightscout. Een gekoppelde AAPSClient met de rol Verzorger wijzigt voedingsmiddelen via de mastertelefoon ([Voeding wordt gedeeld via Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Scènes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Een lopende scène is de eigenaar van het tijdelijke streefdoel en het profiel: je kunt ze niet buiten de scène wijzigen, behalve met een tijdelijk streefdoel Hypo ([Wat je niet kunt wijzigen zolang een scène loopt](#scenes-locks))
+  - De lopende scène kan worden gewijzigd terwijl hij loopt; het profielpercentage verandert in stappen van 5 ([De lopende scène wijzigen](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Een scène houdt zijn eigen streefwaarde. **Streefdoel overnemen uit** kopieert het streefdoel van een voorinstelling voor tijdelijke streefdoelen
+- [Automatisering](../DailyLifeWithAaps/Automations.md): nieuwe actie **Stop scène** @olorinmaia
+- Hoofdscherm @MilosKozak:
+  - Nieuw statusblok: de loopmodus is rond de BG-cirkel getekend, en chips tonen wat de loop nu met insuline doet en de gevoeligheid in woorden ([Statusblok](#aaps-screens-profile--target))
+  - De bovenste balk verdwijnt in elke indeling. Een menuknop en een instellingenknop blijven naast de profielpil staan
+  - De [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS-widget** en **AAPS-glucosecirkel** lijken op het statusblok van het hoofdscherm
+- [Configuratie](#configuration-v4): één kaart per categorie. Een tik op een plug-in opent hem, de wisselknop verandert hem @MilosKozak
+- Instellingen: een banner meldt wanneer de Eenvoudige modus instellingen verbergt ([Eenvoudige modus](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS controleert bij het koppelen het serienummer en de firmware van de pomp @MilosKozak
+- Export van instellingen door [Automatisering](../DailyLifeWithAaps/Automations.md): de actie wacht op de upload naar de cloud en mislukt als een gekozen plaats mislukt @MilosKozak
+- Profielhulp: een leeftijd boven 18 krijgt het profiel van leeftijd 18 (#5689) @MilosKozak
 
 **Bijdragers**
 
