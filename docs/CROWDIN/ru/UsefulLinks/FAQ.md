@@ -62,7 +62,9 @@ AAPS используется для управления помпой и под
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archived copy)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Какое запасное оборудование рекомендуется брать с собой?
 
@@ -304,9 +306,11 @@ AAPS используется для управления помпой и под
 
 Сбрасывается только главный пароль. Пароль или PIN-код для настроек, приложения или болюса не сбрасывается, но вместо них всегда можно использовать главный пароль.
 
-    {admonition} Старые файлы настроек
-    :class: warning
-    Файлы настроек, экспортированные со старым главным паролем, можно импортировать только с этим старым паролем.
+```{warning}
+**Старые файлы настроек**
+
+Файлы настроек, экспортированные со старым главным паролем, можно импортировать только с этим старым паролем.
+```
 
 (FAQ-where-are-settings-files)=
 
