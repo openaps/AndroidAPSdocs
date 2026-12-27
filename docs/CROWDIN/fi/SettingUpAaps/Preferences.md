@@ -37,7 +37,9 @@
 - Android 12:ssa tätä asetusta ei näytetä: **AAPS** käyttää aina puhelimen kieltä.
 - Asetus on piilotettu [yksinkertaisessa tilassa](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Yksinkertainen tila**
+(preferences-simple-mode)=
+
+**Yksinkertainen tila**
 
 **Yksinkertainen tila** on oletuksena käytössä, kun asennat **AAPS**:n ensimmäisen kerran. Kun **Yksinkertainen tila** on käytössä, suuri osa asetuksista on piilotettu, ja ne korvataan ennalta määritetyillä arvoilla. Poista yksinkertainen tila käytöstä, kun olet tutustunut **AAPS**:n käyttöliittymään ja asetuksiin.
 
