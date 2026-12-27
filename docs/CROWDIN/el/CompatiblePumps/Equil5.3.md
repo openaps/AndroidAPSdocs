@@ -16,17 +16,17 @@
 * Τις αλλαγές θερινής ώρας και ζώνης ώρας πρέπει να τις κάνετε χειροκίνητα.
 
 ## Απαιτήσεις υλικού και λογισμικού
-* **Compatible Equil hardware**
+* **Συμβατό υλικό Equil**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  Το **AAPS** υποστηρίζει τις αντλίες αυτού του πίνακα. Ελέγχει τον σειριακό αριθμό και την έκδοση firmware όταν κάνετε σύζευξη της αντλίας:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Ο σειριακός αριθμός αρχίζει με | Firmware      |
+  | ------------------------------ | ------------- |
+  | A, D, 0, 1 ή 3                 | 5.3 ή νεότερη |
+  | A                              | 2.x           |
+  | 6, 7, 8 ή 9                    | 1.0 ή νεότερη |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Κάθε άλλη αντλία απορρίπτεται στη σύζευξη με το μήνυμα «*Το AAPS δεν υποστηρίζει αυτή την αντλία ή την έκδοση υλικολογισμικού της*». Αν μια τέτοια αντλία έχει ήδη συζευχθεί, συνεχίζει να λειτουργεί, αλλά το **AAPS** δείχνει το ίδιο μήνυμα όταν ξεκινάτε μια αλλαγή δεξαμενής και δεν ξεκινά την πλήρωση.
 
 * Το **AAPS** έχει δημιουργηθεί και εγκατασταθεί σύμφωνα με τις οδηγίες [Δημιουργία του AAPS](../SettingUpAaps/BuildingAaps.md)
 
