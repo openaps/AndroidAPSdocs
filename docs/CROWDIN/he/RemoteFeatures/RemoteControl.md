@@ -220,7 +220,9 @@
 
 **AAPS** לא מקבל את השינויים האלה מ-Nightscout. שינויים כאלה יש לבצע ישירות באפליקציית **AAPS**, או ב-**AAPSClient** מצומד.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) שעונים חכמים
 
