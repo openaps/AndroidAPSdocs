@@ -11,7 +11,7 @@ Fizycznej wymiany wkładu/zbiornika nie da się wykonać przez **AAPS**. Trzeba 
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Instrukcja wymiany zbiornika pompy i kaniuli
 
-1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
+1. W **AAPS** odłącz pompę: dotknij koła BG na ekranie głównym, aby otworzyć [tryb pracy](#AapsScreens-loop-status), i wybierz **Odłącz pompę** na 1 godzinę. Strzałka wokół koła BG robi się szara ze znakiem pauzy, a pastylka profilu pokazuje, że pompa jest odłączona.
 
 2. Fizycznie wymień zbiornik insuliny: odłącz pompę od ciała i wymień zbiornik/wkład oraz kaniulę zgodnie z instrukcją producenta.
 
@@ -51,7 +51,7 @@ W mniej oczywistych przypadkach problemów z podawaniem insuliny, _np._ przy wyc
 (pumps-cannulas-disconnecting)=
 ## Odłączanie pompy na czas prysznica lub aktywności
 
-Jeśli zdejmujesz pompę na czas prysznica, kąpieli, pływania, sportów kontaktowych lub innych aktywności, musisz poinformować **AAPS**, że insulina nie jest podawana, aby IOB było poprawne. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Jeśli aktywność trwa dłużej niż planowano, otwórz to samo okno jeszcze raz i wybierz nowy czas w **Odłącz pompę**: odłączenie zostanie przedłużone, a nowy czas liczy się od teraz. Nie musisz najpierw ponownie podłączać pompy.
+Jeśli zdejmujesz pompę na czas prysznica, kąpieli, pływania, sportów kontaktowych lub innych aktywności, musisz poinformować **AAPS**, że insulina nie jest podawana, aby IOB było poprawne. Pompę można odłączyć w [trybie pracy](#AapsScreens-loop-status) na ekranie głównym: dotknij koła BG i wybierz **Odłącz pompę** z potrzebnym czasem trwania. Jeśli aktywność trwa dłużej niż planowano, otwórz to samo okno jeszcze raz i wybierz nowy czas w **Odłącz pompę**: odłączenie zostanie przedłużone, a nowy czas liczy się od teraz. Nie musisz najpierw ponownie podłączać pompy.
 
 Gdy pompa jest odłączona, nie dostajesz insuliny, więc co dwie godziny podłącz ją ponownie, aby uzupełnić brakującą bazę. Możesz to zrobić tak: podłącz pompę, podaj bolusem brakującą dawkę bazową (_np._ z ostatnich dwóch godzin) i znowu ją odłącz. Pomaga to uniknąć dużego braku insuliny, który może prowadzić do cukrzycowej kwasicy ketonowej (DKA). Jeśli ponowne podłączenie pompy w czasie aktywności jest niewygodne (miejsce wkłucia jest zakryte _np._ piankowym kombinezonem), rozważ zamiast tego wstrzyknięcie penem. To ręczne wstrzyknięcie możesz zapisać w **AAPS**. Nie musisz tego robić w chwili wstrzyknięcia (zapamiętaj tylko jego godzinę), bo po ponownym podłączeniu pompy możesz zapisać insulinę z wcześniejszą godziną, o której naprawdę ją podano.
 
