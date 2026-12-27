@@ -74,9 +74,9 @@ Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de pro
 **Noutăți**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [Cadran cu prezentare generală](#wearos-overview-watchface): un cadran simplu care arată ca prezentarea generală de pe telefon
+  - Cadranele sunt carduri cu o previzualizare pe ecranul **Ceas** al telefonului ([cadranul pe care îl instalează AAPS](#wearos-aaps-v4-watchface))
+  - Complicație nouă **Rezervor** ([Complicații](#Watchfaces-complications))
 
 **Schimbat**
 
@@ -91,21 +91,21 @@ Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de pro
 - Alimente @MilosKozak:
   - Un aliment adăugat sau modificat în Nightscout ajunge în AAPS fără Sincronizare completă (#5675)
   - Telefonul principal încarcă în Nightscout modificările sale de alimente. Un AAPSClient asociat, cu rolul Îngrijitor, modifică alimentele prin telefonul principal ([Alimentele sunt partajate prin Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Scenarii](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Ținta temporară și profilul aparțin scenariului care rulează: ele nu pot fi schimbate în afara scenariului, cu excepția unei ținte temporare Hipo ([Ce nu puteți schimba cât timp rulează un scenariu](#scenes-locks))
+  - Scenariul care rulează poate fi schimbat cât timp rulează; procentajul lui de profil se schimbă în pași de 5 ([Schimbarea scenariului care rulează](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Un scenariu își păstrează propria valoare a țintei. **Încărcați ținta de la** copiază ținta unei presetări de țintă temporară
+- [Automatizare](../DailyLifeWithAaps/Automations.md): acțiune nouă **Opriți scenariul** @olorinmaia
+- Ecranul principal @MilosKozak:
+  - Bloc de stare nou: modul de funcționare este desenat în jurul cercului glicemiei, iar etichetele arată ce face bucla cu insulina acum și sensibilitatea în cuvinte ([Blocul de stare](#aaps-screens-profile--target))
+  - Bara de sus se ascunde în orice aspect al ecranului. Un buton de meniu și un buton de setări rămân lângă pastila de profil
+  - [Widgeturile](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** și **Cerc glicemie AAPS** arată ca blocul de stare al ecranului principal
+- [Configurație](#configuration-v4): un card pentru fiecare categorie. O apăsare pe un modul îl deschide, butonul de schimbare îl schimbă @MilosKozak
+- Setări: un banner anunță când Modul simplu ascunde setări ([Modul simplu](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS verifică numărul de serie și firmware-ul pompei la asociere @MilosKozak
+- Exportul setărilor prin [Automatizare](../DailyLifeWithAaps/Automations.md): acțiunea așteaptă încărcarea în cloud și eșuează când un loc ales eșuează @MilosKozak
+- Ajutor de profil: o vârstă peste 18 ani primește profilul pentru vârsta de 18 ani (#5689) @MilosKozak
 
 **Contribuitori**
 
