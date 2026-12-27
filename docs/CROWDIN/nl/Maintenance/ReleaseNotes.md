@@ -94,7 +94,7 @@ De mastertelefoon neemt geen behandelingen, tijdelijke streefdoelen, profielwijz
 - [Scènes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Een lopende scène is de eigenaar van het tijdelijke streefdoel en het profiel: je kunt ze niet buiten de scène wijzigen, behalve met een tijdelijk streefdoel Hypo ([Wat je niet kunt wijzigen zolang een scène loopt](#scenes-locks))
   - De lopende scène kan worden gewijzigd terwijl hij loopt; het profielpercentage verandert in stappen van 5 ([De lopende scène wijzigen](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - De kaart **Actief** start een scène met waarden die je voor een tijdje instelt, zonder die scène op te slaan in je lijst met scènes ([De scène Actief](#scenes-ongoing))
   - Een scène houdt zijn eigen streefwaarde. **Streefdoel overnemen uit** kopieert het streefdoel van een voorinstelling voor tijdelijke streefdoelen
 - [Automatisering](../DailyLifeWithAaps/Automations.md): nieuwe actie **Stop scène** @olorinmaia
 - Hoofdscherm @MilosKozak:
