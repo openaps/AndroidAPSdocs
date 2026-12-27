@@ -53,7 +53,7 @@ Les tâches pour compléter l'**Objectif 2** sont :
   - _Astuce_ : touchez le nom de votre profil sur l'écran principal pour ouvrir l'écran **Profil**, puis utilisez le bouton **Activer** (▶) et réglez le pourcentage et la durée. Plus d'informations dans [Changement de profil et pourcentage de profil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Remarque_ : **AAPS** n'accepte pas de débits basaux inférieurs à 0,05 U/h. Si votre **Profil** contient des débits de 0,05 U/h ou moins, vous devez créer un **Profil** temporaire avec des débits de basal plus élevés avant de terminer cette tâche. Revenez à votre **Profil** normal après avoir fait cette tâche.
 - Simulez « prendre une douche » en [déconnectant votre pompe](#AapsScreens-loop-status) dans **AAPS** pour une durée de 1 h.
-  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
+  - _Astuce_ : appuyez sur le cercle de glycémie de l'écran principal pour ouvrir la boîte de dialogue Boucle, puis choisissez une durée sous **Déconnecter la pompe**.
 - Terminez la « douche » en reconnectant votre pompe.
   - _Astuce_ : appuyez sur l'icône « déconnectée » pour ouvrir à nouveau la fenêtre de la boucle et choisissez **Reconnecter la pompe**.
 - Réglez une [**Cible temporaire**](../DailyLifeWithAaps/TempTargets.md) personnalisée avec une durée de 10 min.
@@ -89,7 +89,7 @@ Le but de l'**Objectif 4** est de voir à quelle fréquence **AAPS** évalue le 
 
 Temps minimum pour compléter cet objectif : **7 jours**. Vous serez obligé d'attendre que ce temps soit écoulé. Il n'est pas possible de passer à l'**Objectif** suivant, même si tous les changements de débit basal ont déjà été appliqués.
 
-- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
+- Sélectionnez la boucle ouverte en appuyant sur le cercle de glycémie de l'écran principal (voir [État de la boucle](#AapsScreens-loop-status)) et en choisissant **Boucle Ouverte** comme mode de fonctionnement.
 - Acceptez manuellement au moins 20 suggestions de débits de base temporaires sur une période de 7 jours ; entrez-les dans votre pompe (réelle) et confirmez dans AAPS que vous les avez acceptés. Vérifiez que ces ajustements du débit basal apparaissent dans **AAPS** et dans **Nightscout**.
 - Utilisez des [**Cibles temporaires**](../DailyLifeWithAaps/TempTargets.md) si nécessaire. Après avoir traité une hypo, utilisez la « cible temporaire Hypo » prédéfinie pour éviter que le système corrige trop fort quand la glycémie remonte.
 - Si vous êtes encore en [Mode simple](#preferences-simple-mode) à ce stade, c'est sans doute le bon moment pour le désactiver.
@@ -154,7 +154,7 @@ Cela veut dire que pendant l'**Objectif 6**, si la glycémie du capteur baisse, 
 ![Exemple d'IA négative](../images/objectives/Objective6_negIOB.png)
 
 - Définissez votre cible légèrement plus haute que d'habitude, par pure précaution et pour avoir un peu plus de marge de sécurité.
-- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Activez le mode « Arrêt Glycémie Basse » en appuyant sur le cercle de glycémie de l'écran principal et en choisissant **Arrêt Glycémie Basse** comme mode de fonctionnement.
 - Vous pouvez voir le basal temporaire actif sur l'écran d'accueil grâce au texte de basal turquoise, et en voir l'historique avec la courbe de basal turquoise du graphique.
 - Vous pouvez subir temporairement des pics de glycémie à la suite d'hypos sans pouvoir augmenter le débit de base sur le rebond.
 
@@ -165,7 +165,7 @@ Pour compléter l'**Objectif 7**, vous devez fermer votre boucle et augmenter vo
 
 Temps minimum pour compléter cet objectif : **1 jour**. Vous serez obligé d'attendre que ce temps soit écoulé. Il n'est pas possible de passer à l'**Objectif** suivant avant la fin de cette période.
 
-- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Restez en **Boucle Fermée** pendant 1 jour.
+- Sélectionnez **Boucle Fermée** en appuyant sur le cercle de glycémie de l'écran principal (voir [État de la boucle](#AapsScreens-loop-status)) et en choisissant **Boucle Fermée** comme mode de fonctionnement. Restez en **Boucle Fermée** pendant 1 jour.
 
 - Augmentez lentement votre « IA max pour SMB » (appelé « max-iob » dans OpenAPS) au-dessus de 0, jusqu'à trouver les réglages qui vous conviennent le mieux.
 
