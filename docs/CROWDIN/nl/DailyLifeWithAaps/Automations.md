@@ -272,25 +272,25 @@ geen
 
 * geen. Zolang de voorwaarden van een regel met deze actie waar zijn, controleert **AAPS** de regels eronder in de lijst niet. Zodra de voorwaarden weer onwaar zijn, worden de regels eronder weer zoals gewoonlijk gecontroleerd. Voeg deze actie toe aan een regel die voorrang moet krijgen op de regels eronder (zie [de volgorde van de automatiseringen](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Acties:** **Scène uitvoeren**, **Stop scène**, **Scène inschakelen**, **Scène uitschakelen** (in de groep **Scènes**)
 
 **Opties:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* selecteer de [scène](Scenes.md) die je wilt uitvoeren, stoppen, inschakelen of uitschakelen.
+* **Stop scène** beëindigt de geselecteerde scène alleen als dat de scène is die nu loopt. Als er een andere scène loopt, blijft die ongemoeid, en de regel wordt overgeslagen zolang de geselecteerde scène niet loopt. De scène eindigt alsof je hem zelf had gestopt: de vervolgscène wordt niet gestart.
+* Zolang een [scène](Scenes.md) loopt, is die de eigenaar van het tijdelijke streefdoel en het profiel. De acties die een tijdelijk streefdoel starten of stoppen, het profiel wisselen of het profielpercentage wijzigen, hebben dan "geen scène actief" nodig, tenzij er in dezelfde regel een actie **Stop scène** vóór staat.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### De volgorde van de acties in een regel
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+De acties van een regel worden uitgevoerd in de volgorde van de lijst. Als een regel meer dan één actie heeft, heeft elke actie een greep: houd hem ingedrukt om de actie omhoog of omlaag te slepen.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+De volgorde is belangrijk voor de **Voorwaarden** die **AAPS** aan een regel toevoegt. Een eerdere actie kan beëindigen wat voor een latere actie beëindigd moet zijn:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Stop tijdelijk streefdoel*, daarna *Start tijdelijk streefdoel*: de regel wordt ook uitgevoerd terwijl er een tijdelijk streefdoel loopt, omdat de eerste actie het beëindigt.
+* *Stop scène*, daarna *Scène uitvoeren* (of een actie voor een tijdelijk streefdoel of een profiel): de regel wordt ook uitgevoerd terwijl de eerste scène loopt. Zo kan één regel van scène wisselen.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+De voorwaarden die onder de regel staan, volgen elke verplaatsing. Elke voorwaarde wordt opnieuw gecontroleerd vlak voordat de bijbehorende actie wordt uitgevoerd. Als een eerdere actie niet heeft bereikt wat nodig was, stopt de regel daar en zegt het [logboek van Automatisering](#Automations-automation-logs) waarom, bijvoorbeeld *Gestopt, omdat niet aan de voorwaarde wordt voldaan: Tijdelijk streefdoel bestaat niet*.
 
 Als de ‘Actie’ is toegevoegd, moet je de standaardwaarden veranderen in de gewenste waarde door erop te klikken en ze aan te passen.
 
@@ -380,7 +380,7 @@ Schermafbeeldingen met de triggers van de Automatisering:
 
 Let op: het exporteren wordt vastgelegd in Careportal
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+De actie wacht tot de export elke plaats heeft bereikt die je hebt gekozen (lokaal, cloudopslag of beide). Als één plaats mislukt, mislukt de actie en zegt de melding welke, bijvoorbeeld "*De instellingen zijn lokaal geëxporteerd, maar het opslaan in de cloud is MISLUKT!*".
 
 ### Automatisch exporteren: Pod activering (alleen patchpomp)
 
