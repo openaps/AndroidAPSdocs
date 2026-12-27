@@ -14,12 +14,12 @@ Dans **AAPS** v4, touchez le **menu** (☰) en **haut à gauche** de l'écran pr
 
 ![Le menu en haut à gauche avec l'entrée Configuration](../images/v4/Configuration/configuration_menu.png)
 
-Les plugins sont regroupés par **catégorie**, par exemple _Lissage_, _Calibration_, _Calcul de Sensibilité_, _APS_, _Communication_ et _Général_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
+Les plugins sont regroupés par **catégorie**, par exemple _Lissage_, _Calibration_, _Calcul de Sensibilité_, _APS_, _Communication_ et _Général_. Chaque catégorie est une carte. Le nom de la catégorie est une petite étiquette en haut de la carte, et chaque plugin **activé** a sa propre ligne en grand texte en dessous (par ex. _APS → OpenAPS SMB_). Quand plus de trois plugins sont activés, une ligne **+N** indique combien il y en a en plus. Une catégorie sans plugin activé affiche _Aucun_.
 
-- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
+- Appuyez sur la **ligne d'un plugin** pour ouvrir directement ce plugin : son propre écran, ou ses paramètres s'il n'a pas d'écran.
+- Appuyez sur le **bouton d'échange** de la carte pour ouvrir la catégorie, où vous activez ou désactivez des plugins.
 
-The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
+L'écran **Configuration** et les plugins s'ouvrent sans votre mot de passe des paramètres. Si vos paramètres sont [protégés](#Preferences-settings-protection), le mot de passe est demandé quand vous appuyez sur le bouton d'échange, car c'est là que l'on change de plugin.
 
 ![L'écran Configuration, avec la liste des catégories de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Les éléments **sans** icône sont configurés **sur chaque appareil**. L'exemp
 
 Chaque écran de plugin s'ouvre de l'une de ces façons (les onglets et la case à cocher en forme d'œil d'**AAPS** v3 n'existent plus, voir [Ce qui a changé dans AAPS v4](#v4-changes)) :
 
-- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
+- **Configuration** → appuyez sur la ligne du plugin dans la carte de sa catégorie, ou ouvrez la catégorie avec le bouton d'échange et appuyez sur **Ouvrir le plugin**,
 - le panneau **Gestion** de la barre de navigation du bas, pour les écrans que vous utilisez le plus (Profil, Paramètres Insuline, Pompe, Automatisation, Aliments...),
 - un bouton [QuickLaunch (lancement rapide)](../DailyLifeWithAaps/QuickLaunch.md) que vous ajoutez vous-même,
 - la **barre de recherche** de l'écran principal.
@@ -343,7 +343,7 @@ Sélectionnez le type de calcul de sensibilité. Pour plus de détails sur les d
 Vous pouvez voir votre sensibilité sur l'écran principal dans un [graphique supplémentaire](#AapsScreens-section-g-additional-graphs), en sélectionnant SENS% et en regardant la ligne blanche. Remarque : vous devez être à l'[Objectif 8](#objectives-objective8) pour que le calcul de sensibilité/[Autosens](#Open-APS-features-autosens) puisse ajuster automatiquement la quantité d'insuline délivrée. Avant d'atteindre cet objectif, le pourcentage Autosens et la ligne dans votre graphique sont affichés uniquement pour information.
 
 ### Paramètres d’absorption
-**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Cette valeur est utilisée seulement pendant les interruptions des données du **MGC**, ou quand l'activité physique « consomme » toute la hausse de glycémie qui, sinon, permettrait à **AAPS** de faire baisser les GA. Quand l'[absorption des glucides](../DailyLifeWithAaps/CobCalculation.md) ne peut pas être calculée de façon dynamique à partir des réactions de votre glycémie, une absorption par défaut est appliquée à vos glucides. En résumé, c'est une sécurité.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Vous n'avez rien à changer à la main quand vous changez de plugin de sensibilité ou d'algorithme. Voir [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Quand l'[absorption des glucides](../DailyLifeWithAaps/CobCalculation.md) ne peut pas être calculée de façon dynamique à partir des réactions de votre glycémie, une absorption par défaut est appliquée à vos glucides. En résumé, c'est une sécurité.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Sélectionnez l'algorithme APS souhaité pour les ajustements de thérapie. Vous
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Algorithme expérimental pour utilisateurs avancés. Il n'apparaît dans la liste qu'une fois les objectifs terminés.
 
-If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Si vous passez de l'algorithme AMA à SMB, vous n'avez pas besoin de changer _min_5m_carbimpact_ à la main : le paramètre SMB est un paramètre séparé, avec sa propre valeur par défaut de **8**. Vous le trouvez dans [Paramètres → Paramètres d’absorption](#Preferences-min_5m_carbimpact).
 
 ## Boucle
 
