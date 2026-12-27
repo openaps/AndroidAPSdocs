@@ -11,7 +11,7 @@ Fysisk skift af ampul/reservoir kan ikke gøres via **AAPS**. Det skal gøres di
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Vejledning i at skifte både pumpens reservoir og kanyle
 
-1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
+1. Afbryd pumpen i **AAPS**: tryk på BS-cirklen på hovedskærmen for at åbne [loop-tilstanden](#AapsScreens-loop-status), og vælg **Afbryd pumpe** i 1 time. Pilen omkring BS-cirklen bliver grå med et pausemærke, og profilpillen viser, at pumpen er afbrudt.
 
 2. Skift insulinreservoiret fysisk: tag pumpen af kroppen, og skift reservoir/ampul og kanyle efter producentens vejledning.
 
@@ -51,7 +51,7 @@ I mindre tydelige tilfælde af problemer med insulintilførslen, _f.eks._ lækag
 (pumps-cannulas-disconnecting)=
 ## Afbryd pumpen ved bad eller aktivitet
 
-Hvis du tager pumpen af ved brusebad, karbad, svømning, kontaktsport eller andre aktiviteter, skal du fortælle **AAPS**, at der ikke bliver leveret insulin. Så forbliver IOB korrekt. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Hvis aktiviteten varer længere end planlagt, så åbn den samme dialog igen og vælg en ny varighed under **Afbryd pumpe**: afbrydelsen bliver forlænget, og den nye varighed starter fra nu. Du behøver ikke genforbinde først.
+Hvis du tager pumpen af ved brusebad, karbad, svømning, kontaktsport eller andre aktiviteter, skal du fortælle **AAPS**, at der ikke bliver leveret insulin. Så forbliver IOB korrekt. Pumpen kan afbrydes fra [loop-tilstanden](#AapsScreens-loop-status) på hovedskærmen: tryk på BS-cirklen, og vælg **Afbryd pumpe** med den varighed, du har brug for. Hvis aktiviteten varer længere end planlagt, så åbn den samme dialog igen og vælg en ny varighed under **Afbryd pumpe**: afbrydelsen bliver forlænget, og den nye varighed starter fra nu. Du behøver ikke genforbinde først.
 
 Da du ikke får insulin, mens pumpen er frakoblet, bør du koble den til igen hver anden time for at indhente den manglende basal. Det kan du gøre ved at koble pumpen til, give en bolus med de manglende basalmængder (_f.eks._ for de sidste to timer) og så koble den fra igen. Det hjælper med at undgå alvorlig insulinmangel, som kan føre til diabetisk ketoacidose (DKA). Hvis det er besværligt at koble pumpen til under aktiviteten (indstiksstedet er f.eks. dækket af en våddragt _osv._), så overvej i stedet en injektion med pen. Denne manuelle injektion kan registreres i **AAPS**. Den behøver ikke at blive registreret, når du tager injektionen (skriv bare tidspunktet ned), for du kan registrere insulinen og sætte tidspunktet tilbage til, hvornår insulinen faktisk blev givet, når du genforbinder pumpen.
 
