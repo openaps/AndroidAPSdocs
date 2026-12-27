@@ -14,12 +14,12 @@
 
 ![Менюто горе вляво с елемента Конфигурация](../images/v4/Configuration/configuration_menu.png)
 
-Плъгините са групирани по **категории** – например _Изглаждане_, _Калибрация_, _Определяне на чувствителност_, _APS_, _Комуникация_ и _Основни_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
+Плъгините са групирани по **категории** – например _Изглаждане_, _Калибрация_, _Определяне на чувствителност_, _APS_, _Комуникация_ и _Основни_. Всяка категория е карта. Името на категорията е малък надпис в горната част на картата, а всеки **включен** плъгин има собствен ред с голям текст под него (напр. _APS → OpenAPS SMB_). Когато са включени повече от три плъгина, ред **+N** показва колко още има. Категория без включен плъгин показва _Няма_.
 
-- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
+- Докоснете **реда на плъгин**, за да отворите директно този плъгин: неговия собствен екран или настройките му, ако няма екран.
+- Докоснете **бутона за смяна** на картата, за да отворите категорията, където включвате или изключвате плъгини.
 
-The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
+Екранът **Конфигурация** и плъгините се отварят без паролата ви за настройките. Ако настройките ви са [защитени](#Preferences-settings-protection), паролата се иска, когато докоснете бутона за смяна, защото там се превключват плъгините.
 
 ![Екранът Конфигурация със списъка на категориите плъгини](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ The **Configuration** screen and the plugins open without your settings password
 
 Всеки екран на плъгин се отваря по един от тези начини (разделите и отметката с око от **AAPS** v3 вече ги няма, вижте [Какво се промени в AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
+- **Конфигурация** → докоснете реда на плъгина в картата на неговата категория или отворете категорията с бутона за смяна и докоснете **Отвори плъгин**,
 - листът **Управление** в долната навигация – за екраните, които използвате най-често (Профил, Настройки на инсулина, Помпа, Автоматизация, Храна...),
 - бутон [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md), който добавяте сами,
 - **лентата за търсене** на главния екран.
@@ -343,7 +343,7 @@ xDrip+ има собствена калибрация. Калибрирайте 
 Можете да видите чувствителността си на главния екран в [допълнителна графика](#AapsScreens-section-g-additional-graphs), като изберете ЧУВСТВ% и следите бялата линия. Имайте предвид, че трябва да сте стигнали до [Цел 8](#objectives-objective8), за да може определянето на чувствителност/[Autosens](#Open-APS-features-autosens) автоматично да променя количеството подаван инсулин. Преди да стигнете до тази цел, процентът на Autosens / линията на графиката се показва само за информация.
 
 ### Настройки за абсорбция
-**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Стойността се използва само при прекъсвания в стойностите от **CGM** или когато физическата активност „изразходва“ цялото покачване на кръвната захар, което иначе би накарало **AAPS** да намали COB. Когато [абсорбцията на въглехидратите](../DailyLifeWithAaps/CobCalculation.md) не може да се изчисли динамично според реакцията на кръвната ви захар, се прилага стандартна скорост на намаляване на въглехидратите. По същество това е защитен механизъм.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Не е нужно да променяте нищо ръчно, когато смените плъгина за чувствителност или алгоритъма. Вижте [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Когато [абсорбцията на въглехидратите](../DailyLifeWithAaps/CobCalculation.md) не може да се изчисли динамично според реакцията на кръвната ви захар, се прилага стандартна скорост на намаляване на въглехидратите. По същество това е защитен механизъм.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ xDrip+ има собствена калибрация. Калибрирайте 
 - [Автом ISF](#Open-APS-features-auto-isf)
   - Експериментален алгоритъм за напреднали потребители. Показва се в списъка само след като целите са изпълнени.
 
-If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Ако преминавате от алгоритъма AMA към SMB, не е нужно да променяте ръчно _min_5m_carbimpact_: настройката за SMB е отделна, със собствена стойност по подразбиране **8**. Ще я намерите в [Настройки → Настройки за абсорбция](#Preferences-min_5m_carbimpact).
 
 ## Кръг
 
