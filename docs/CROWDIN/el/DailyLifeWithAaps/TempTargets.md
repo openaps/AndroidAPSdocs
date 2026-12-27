@@ -140,7 +140,7 @@
 - ως μέρος ενός **[σεναρίου](Scenes.md)** (η ενέργεια *Προσωρινός στόχος*) ή
 - από έναν κανόνα **Αυτοματισμού** (*Έναρξη προσ. στόχου* / *Λήξη προσ. στόχου*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Όσο εκτελείται ένα [σενάριο](Scenes.md), το σενάριο ελέγχει τον προσωρινό στόχο: ένας νέος προσωρινός στόχος απορρίπτεται με όλους αυτούς τους τρόπους, εκτός από έναν προσωρινό στόχο **Υπογλυκαιμία**. Αλλάξτε αντί γι' αυτό τον στόχο μέσα στο σενάριο — δείτε [Τι δεν μπορείτε να αλλάξετε όσο εκτελείται ένα σενάριο](#scenes-locks).
 
 * * *
 
