@@ -37,7 +37,9 @@
 - Android 12 šis nustatymas nerodomas: **AAPS** visada naudoja telefono kalbą.
 - Nustatymas paslėptas [paprastajame režime](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Paprastasis režimas**
+(preferences-simple-mode)=
+
+**Paprastasis režimas**
 
 **Paprastasis režimas** įjungiamas automatiškai, kai pirmą kartą įdiegiate **AAPS**. **Paprastajame režime** daug nustatymų yra paslėpta, o jų vietoje naudojamos iš anksto nustatytos reikšmės. Kai susipažinsite su **AAPS** naudotojo sąsaja ir nustatymais, paprastąjį režimą turėtumėte išjungti.
 
