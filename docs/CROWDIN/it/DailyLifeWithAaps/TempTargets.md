@@ -140,7 +140,7 @@ Un target temporaneo si può impostare anche senza aprire questa schermata:
 - come parte di una **[scena](Scenes.md)** (l'azione *Target temporaneo*), oppure
 - da una regola di **Automazione** (*Avvia target temporaneo* / *Ferma target temporaneo*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Mentre una [scena](Scenes.md) è in esecuzione, è la scena a gestire il Target Temporaneo: un nuovo Target Temporaneo viene rifiutato in tutti questi modi, tranne un Target Temporaneo **Ipoglicemia**. Cambia invece il target nella scena — vedi [Cosa non puoi cambiare mentre una scena è in esecuzione](#scenes-locks).
 
 * * *
 
