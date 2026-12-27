@@ -48,7 +48,9 @@ Lukket loop arbejder inden for mange sikkerhedsgrænser, som kan indstilles indi
 
 Lukket loop er kun muligt, hvis du er i **[læringsmål 7](#objectives-objective7)** eller højere og bruger en understøttet pumpe.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Når du har valgt den, indeholder dens **Indstillinger** indstillingerne for Ope
 - **SMB maks. udvidelse af område**: med hvilken faktor den normale grænse for SMB-størrelse ([maks. minutter basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutter som standard) må overskrides. Standardværdien 1 ændrer intet; op til 5 er muligt. Øg denne eksperimentelle værdi langsomt og forsigtigt.
 - **IOB-grænse i procent**: den procentdel af maks. IOB, over hvilken SMB'er deaktiveres.
 
-    {admonition} Kun for erfarne brugere
-    :class: danger
-    Med standardværdierne ændrer Auto ISF intet. Hver værdi, du hæver, gør **AAPS** mere aggressiv. Ændr én værdi ad gangen, i små trin, og se på resultatet i flere dage. Vær meget forsigtig med en **AutoISF maks.** over 2,5.
+```{danger}
+**Kun for erfarne brugere**
+
+Med standardværdierne ændrer Auto ISF intet. Hver værdi, du hæver, gør **AAPS** mere aggressiv. Ændr én værdi ad gangen, i små trin, og se på resultatet i flere dage. Vær meget forsigtig med en **AutoISF maks.** over 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 
