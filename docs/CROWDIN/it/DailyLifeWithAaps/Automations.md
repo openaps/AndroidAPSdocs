@@ -272,25 +272,25 @@ nessuno
 
 * nessuna. Finché le condizioni di una regola con questa azione sono vere, **AAPS** non controlla le regole sotto di essa nell'elenco. Appena le sue condizioni tornano false, le regole sotto vengono controllate come di consueto. Aggiungila a una regola che deve avere la precedenza sulle regole sotto di essa (vedi [l'ordine delle Automazioni](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Azioni:** **Esegui scena**, **Ferma scena**, **Abilita scena**, **Disabilita scena** (nel gruppo **Scene**)
 
 **Opzioni:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* seleziona la [scena](Scenes.md) da eseguire, fermare, abilitare o disabilitare.
+* **Ferma scena** termina la scena selezionata solo se è la scena in esecuzione in quel momento. Se è in esecuzione un'altra scena, questa non viene toccata, e la regola viene saltata finché la scena selezionata non è in esecuzione. La scena termina come se l'avessi fermata tu: la sua scena successiva non viene avviata.
+* Mentre una [scena](Scenes.md) è in esecuzione, è lei a gestire il Target Temporaneo e il profilo. Le azioni che avviano o fermano un Target Temporaneo, cambiano il profilo o cambiano la percentuale del profilo richiedono allora "nessuna scena in esecuzione", a meno che un'azione **Ferma scena** venga prima di loro nella stessa regola.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### L'ordine delle azioni in una regola
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Le azioni di una regola vengono eseguite nell'ordine dell'elenco. Quando una regola ha più di un'azione, ogni azione ha una maniglia: tienila premuta per trascinare l'azione in alto o in basso.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+L'ordine conta per i **Presupposti** che **AAPS** aggiunge a una regola. Un'azione precedente può terminare ciò che un'azione successiva ha bisogno di trovare terminato:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Ferma target temporaneo*, poi *Avvia target temporaneo*: la regola viene eseguita anche mentre un Target Temporaneo è in corso, perché la prima azione lo termina.
+* *Ferma scena*, poi *Esegui scena* (o un'azione di Target Temporaneo o di profilo): la regola viene eseguita anche mentre la prima scena è in esecuzione. Così una sola regola può passare da una scena a un'altra.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+I presupposti mostrati sotto la regola seguono ogni spostamento. Ogni presupposto viene controllato di nuovo subito prima che la sua azione venga eseguita. Se un'azione precedente non è riuscita a fare ciò che serviva, la regola si ferma lì e il [Registro delle Automazioni](#Automations-automation-logs) dice il perché, per esempio *Fermato, non vero adesso: Il target temporaneo non è impostato*.
 
 Dopo aver aggiunto l'"Azione", devi cambiare i valori predefiniti con quelli che vuoi, toccandoli e modificandoli.
 
@@ -380,7 +380,7 @@ Screenshot con i dettagli dei trigger delle Automazioni:
 
 Nota: l'esecuzione dell'esportazione viene registrata nel Careportal
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+L'azione aspetta che l'esportazione abbia raggiunto ogni posto che hai scelto (locale, archiviazione cloud o entrambi). Se un posto fallisce, l'azione fallisce e il messaggio dice quale, per esempio "*Impostazioni esportate localmente, ma l'esportazione su cloud è FALLITA!*".
 
 ### Esportazioni automatiche: attivazione del Pod (solo micro patch)
 
