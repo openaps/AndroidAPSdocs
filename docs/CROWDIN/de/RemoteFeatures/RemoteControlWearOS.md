@@ -206,7 +206,7 @@ AAPS stellt die folgenden Komplikationen bereit. „Öffnet“ beschreibt, was e
 * **Basalrate** (`SHORT TEXT`, öffnet *Menü*): die aktuelle Basalrate.
 * **BR & IoB** (`SHORT TEXT`, öffnet *Menü*): aktives Insulin in der ersten Zeile, die Basalrate in der zweiten.
 * **BR & Zielwert** (`SHORT TEXT`, öffnet *Temporäres Ziel*): der Zielwert in der ersten Zeile, bei laufendem temporärem Ziel mit der verbleibenden Zeit, und die Basalrate in der zweiten.
-* **Ziel** (`SHORT TEXT`, öffnet *Temporäres Ziel*): der Zielwert in der ersten Zeile und, solange ein temporäres Ziel läuft, dessen verbleibende Zeit in der zweiten.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, COB & IOB** (`SHORT TEXT`, öffnet *Menü*): die Basalrate in der ersten Zeile, aktive Kohlenhydrate und aktives Insulin in der zweiten.
 
 **Loop und Smartphone**
