@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Guía de ajuste del perfil
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Significa que la comida está digerida y ya no quedan carbohidratos en tu cuerpo
 
 **AAPS** puede mostrar [COB=0 aunque todavía tengas carbohidratos activos](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **Los COB llegan a 0 demasiado pronto**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Si los COB llegan a 0 mientras tu glucosa todavía sube por la comida, y ves puntos naranjas en el gráfico de COB, **AAPS** ha restado los carbohidratos con la [absorción mínima de carbohidratos](#cob-calculation-oref1), más rápido de lo que tú los absorbías.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Comprueba primero tu I:C y tu ISF: consulta [¿Por qué el algoritmo no detecta correctamente los carbohidratos (COB)?](#cob-calculation-why-not-detected).
 - Para una comida que se absorbe despacio, los [carbohidratos extendidos](../DailyLifeWithAaps/ExtendedCarbs.md) reparten los carbohidratos en varias horas.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Puedes bajar el **Impacto mínimo de carbohidratos en 5m para SMB** (consulta [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lee primero la advertencia de abajo.
+- **Sensibilidad AAPS** y **Sensibilidad promedio ponderada** calculan el mínimo a partir del tamaño de cada comida. Pero solo **Sensibilidad Oref1** detecta las comidas no anunciadas (UAM): consulta [Detección de sensibilidad](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning
