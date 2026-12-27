@@ -22,9 +22,11 @@ Neleiskite jokiai kitai programėlei siųsti duomenų (gliukozės ir terapijos �
 
 Spauskite `Extra Options`(8)
 
-    {admonition} Saugumo įspėjimas
-    :class: warning
-    Programėlėje xDrip privalote išjungti "Upload treatments", kitaip terapijos įrašai Nightscout ir AAPSClient gali būti dubliuojami, o AAO ir AIO ten bus rodomi klaidingai.
+```{warning}
+**Saugumo įspėjimas**
+
+Programėlėje xDrip privalote išjungti "Upload treatments", kitaip terapijos įrašai Nightscout ir AAPSClient gali būti dubliuojami, o AAO ir AIO ten bus rodomi klaidingai. 
+```
 
 Išjunkite `Upload treatments`(9) ir įsitikinkite, kad **NENAUDOSITE** `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Vadovaukitės šiomis instrukcijomis:
 
 - Paleiskite jutiklį xDrip programėlėje.
     
-        {admonition} Saugos įspėjimas
-        :class: warning
-        Nenaudokite jutiklio duomenų, kol nesibaigė vienos valandos įšilimo laikas: reikšmės gali būti labai didelės, o AAPS gali priimti klaidingus sprendimus.
+    ```{warning}
+    **Saugos įspėjimas**
+    
+    Nenaudokite jutiklio duomenų, kol nesibaigė vienos valandos įšilimo laikas: reikšmės gali būti labai didelės, o AAPS gali priimti klaidingus sprendimus.  
+    ```
     
     → Meniu ☰ (1) → Start sensor (2) → Start sensor (3) → Nustatykite tikslų laiką, kada paleidote jutiklį skaitytuvu ar gamintojo programėle. Jei jį paleidote ne šiandien, atsakykite „Not Today“ (4).
 
