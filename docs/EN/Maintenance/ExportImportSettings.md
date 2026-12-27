@@ -110,9 +110,9 @@ To export or import settings, open the **menu** (☰) and select **Maintenance**
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automating Settings Export ###
 
-To automate settings exports [(**see Automation**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) open [**Settings** > **Maintenance**](#preferences-maintenance-settings), expand **Unattended Settings Export** and switch on **Enable automated settings export**.
+To automate settings exports [(**see Automation**)](#automating-preference-settings-export) open [**Settings** > **Maintenance**](#preferences-maintenance-settings), expand **Unattended Settings Export** and switch on **Enable automated settings export**.
 
-You can now configure [Automation](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) to export settings, either on a regular basis (_i.e._ each week), or after a pod change.
+You can now configure [Automation](#automating-preference-settings-export) to export settings, either on a regular basis (_i.e._ each week), or after a pod change.
 
 _**Note:** On importing settings, the user always needs to enter the AAPS master password!_
 
@@ -194,6 +194,7 @@ If the file selected a pump that this version of **AAPS** does not have, **AAPS*
 **Troubleshooting:** if you are unable to get an active profile set from the **AAPS** main screen, open the **menu** (☰) in the top left > **Configuration** > **Pump** > switch to **Virtual Pump** > then switch back to your pump type
 
 (ExportImportSettings-import-from-aaps-3)=
+
 ### Importing a settings file from AAPS 3.x
 
 You can import a settings file exported from **AAPS** 3.3 or 3.4 with the same steps. The file must be an encrypted export (protected with your master password).

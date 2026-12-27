@@ -138,7 +138,11 @@ You will need all three if you ever build AAPS another way, e.g. with Android St
 
 ## Step 3 – Give the key to your repository
 
-<span id="aapsb-s3wait">Finish step 2 first.</span>
+<div id="aapsb-s3wait">
+
+Finish step 2 first.
+
+</div>
 
 <div id="aapsb-s3ready" hidden>
 
