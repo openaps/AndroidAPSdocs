@@ -197,7 +197,7 @@
 :class: important
 יש למצוא ולהסיר את הערכים הכפולים — ראו [סימן אזהרה של ערכי הסוכר](#aaps-screens-bg-warning-sign).
 
-אחרי שהם הוסרו, **AAPS** נשאר במצב **השהיה עקב ערך סוכר נמוך**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+אחרי שהם הוסרו, **AAPS** נשאר במצב **השהיה עקב ערך סוכר נמוך**. היא לא חוזרת ל**לולאה סגורה** מעצמה: יש להקיש על מעגל הסוכר במסך הראשי ולבחור שוב **לולאה סגורה**.
 ```
 
 ---
