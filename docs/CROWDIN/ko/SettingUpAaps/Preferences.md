@@ -41,7 +41,7 @@
 
 **AAPS**를 처음 설치하면 **간단 모드**가 기본으로 켜져 있습니다. **간단 모드**에서는 많은 설정이 숨겨지고, 설정값이 미리 정해진 값으로 바뀝니다. **AAPS** 사용자 인터페이스와 설정에 익숙해지면 간단 모드를 꺼야 합니다.
 
-While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+간단 모드가 설정 목록에서 무언가를 숨기는 동안에는 목록 맨 위의 배너에 "*간단 모드가 켜져 있어 일부 설정이 숨겨져 있습니다*"라고 표시됩니다. 배너를 탭하면 **일반**의 스위치로 이동합니다.
 
 **인슐린 농도 지원**
 
@@ -319,32 +319,26 @@ OpenAPS SMB의 모든 설정은 [AAPS 주요 기능 > 슈퍼 마이크로 볼러
 
 알고리즘은 BGI(혈당 영향)를 사용하여 [탄수화물이 흡수되는](../DailyLifeWithAaps/CobCalculation.md) 때를 판단합니다.
 
-혈당 반응으로 탄수화물 흡수를 동적으로 계산할 수 없을 때는 **AAPS**가 탄수화물에 기본 감소량을 적용합니다. 기본적으로 이것은 안전 장치입니다. 이 값은 **CGM** 값이 끊긴 동안, 또는 신체 활동이 혈당 상승을 모두 "써 버려서" **AAPS**가 COB를 줄일 근거가 없을 때만 사용됩니다.
+혈당 반응으로 탄수화물 흡수를 동적으로 계산할 수 없을 때는 **AAPS**가 탄수화물에 기본 감소량을 적용합니다. 기본적으로 이것은 안전 장치입니다. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
 
 간단히 말하면: 알고리즘은 현재 인슐린 용량 등의 영향을 받을 때 혈당이 어떻게 변해야 *하는지* "알고" 있습니다. 예상한 변화보다 양의 편차가 있을 때마다 일부 탄수화물이 흡수된 것(감소한 것)으로 봅니다. 큰 변화 = 많은 탄수화물 등.
 
-The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
+min_5m_carbimpact는 탄수화물이 혈당에 미치는 최소 영향이며, 단위는 5분당 mg/dL입니다(mmol/L를 사용할 때도 같습니다). COB가 있는 동안 **AAPS**는 혈당에 나타나지 않더라도 5분마다 적어도 이만큼을 COB에서 뺍니다.
 
-To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+이 값이 탄수화물 몇 그램을 뜻하는지 보려면, 값을 탄수화물 민감도로 나누고 12를 곱하십시오. 탄수화물 민감도는 ISF를 IC로 나눈 값입니다: 탄수화물 1 g이 혈당을 얼마나 올리는지 알려 줍니다. 결과는 시간당 COB에서 빠지는 탄수화물의 최소량입니다.
 
-For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+예를 들어 ISF가 단위당 40 mg/dL이고 IC가 단위당 10 g이면, 탄수화물 1 g은 혈당을 4 mg/dL 올립니다. 이때 값이 8이면 COB가 시간당 적어도 8 ÷ 4 × 12 = 24 g씩 줄어든다는 뜻입니다.
 
-There are two settings, each with its own default. Both take values from 1 to 12:
+Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
-- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
 
-You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
 
-```{admonition} Be careful when you change this value
-:class: warning
-- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
-- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. 기본값은 알고리즘 개발자들이 안전 장치로 선택한 값입니다. 임상적으로 검증된 값이 아닙니다. 출처는 [OpenAPS의 설정 및 안전 설정 문서](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)입니다.
 
-Change the value in small steps, and watch your COB and BG after meals for several days.
-```
-
-If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
+For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
 
 메인 화면의 COB 그래프는 min_5m_carbimpact가 사용될 때 COB 곡선 위쪽에 주황색 점을 표시합니다.
 
@@ -373,7 +367,7 @@ If COB often goes to zero too early, or if you often see the orange dots describ
 
 여기의 옵션은 [구성 > 펌프](#Config-Builder-pump)에서 선택한 펌프 드라이버에 따라 다릅니다. [펌프별 안내](../Getting-Started/CompatiblePumps.md)에 따라 펌프를 페어링하고 설정하십시오.
 
-예를 들어 **가상 펌프**의 경우 섹션 이름은 **가상 펌프 설정**입니다. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
+예를 들어 **가상 펌프**의 경우 섹션 이름은 **가상 펌프 설정**입니다. 가상 펌프가 흉내 낼 **펌프 종류**를 선택합니다. 펌프 상태는 항상 Nightscout에 업로드되므로 "NS에 펌프 상태 업로드" 스위치는 없어졌습니다:
 
 ![설정 > 가상 펌프 설정](../images/preferences/settings_virtual_pump.png)
 
@@ -416,7 +410,7 @@ NSClientV3를 사용할 때는 모든 업로더가 Nightscout API v3를 사용�
 - 메인 휴대폰에서는 **클라이언트 제어 허용**이 켜져 있거나 Nightscout가 혈당 출처일 때만 작동합니다. 그때에만 휴대폰이 웹소켓을 열어 두기 때문입니다.
 - 휴대폰에 **CGM** 출처(예: xDrip 또는 BYODA)가 있다면 Nightscout 알람 대신 그 앱의 알람을 사용하십시오.
 - NS 공지는 Nightscout [공지](https://nightscout.github.io/nightscout/discover/#announcement)를 **AAPS** 알림으로 보여 줍니다.
-- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
+- Nightscout 알람과 공지는 웹소켓 연결을 통해 도착합니다. 메인 휴대폰에서는 **클라이언트 제어 허용**이 켜져 있거나 Nightscout가 혈당 출처일 때만 작동합니다. 그렇지 않으면 두 스위치 아래의 안내에 그 내용이 표시됩니다.
 - 일정 시간 동안 Nightscout에서 데이터를 받지 못할 때 울리는 오래된 데이터 알람과 긴급 오래된 데이터 알람의 기준값을 바꿀 수 있습니다.
 
 ### 원격 제어
