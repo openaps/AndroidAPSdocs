@@ -272,25 +272,25 @@ nema
 
 * nema. Dok su uvjeti pravila s ovom radnjom ispunjeni, **AAPS** ne provjerava pravila ispod njega na popisu. Čim uvjeti opet nisu ispunjeni, pravila ispod provjeravaju se kao i obično. Dodajte je pravilu koje mora imati prednost pred pravilima ispod njega (pogledajte [redoslijed automatizacija](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Radnje:** **Pokreni scenu**, **Zaustavi scenu**, **Omogući scenu**, **Onemogući scenu** (u skupini **Scene**)
 
 **Opcije:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* odaberite [scenu](Scenes.md) koju želite pokrenuti, zaustaviti, omogućiti ili onemogućiti.
+* **Zaustavi scenu** završava odabranu scenu samo ako je to scena koja je sada aktivna. Ako je aktivna druga scena, ona se ne dira, a pravilo se preskače dok odabrana scena nije aktivna. Scena završava kao da ste je sami zaustavili: njezina sljedeća scena se ne pokreće.
+* Dok je [scena](Scenes.md) aktivna, ona upravlja privremenim ciljem i profilom. Radnje koje pokreću ili zaustavljaju privremeni cilj, mijenjaju profil ili mijenjaju postotak profila tada trebaju uvjet „nijedna scena nije aktivna“, osim ako je u istom pravilu prije njih radnja **Zaustavi scenu**.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Redoslijed radnji u pravilu
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Radnje pravila izvršavaju se redoslijedom s popisa. Kada pravilo ima više od jedne radnje, svaka radnja ima ručku: dodirnite je i držite da povučete radnju gore ili dolje.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Redoslijed je važan za **Preduvjete** koje **AAPS** dodaje pravilu. Ranija radnja može završiti ono što kasnijoj treba biti završeno:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Zaustavi privremeni cilj*, zatim *Pokreni privremeni cilj*: pravilo se izvršava i dok je privremeni cilj aktivan, jer ga prva radnja završava.
+* *Zaustavi scenu*, zatim *Pokreni scenu* (ili radnja privremenog cilja ili profila): pravilo se izvršava i dok je prva scena aktivna. Tako jedno pravilo može mijenjati scene.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Preduvjeti prikazani ispod pravila prate svaki pomak. Svaki preduvjet ponovno se provjerava neposredno prije izvršavanja njegove radnje. Ako ranija radnja nije postigla ono što je bilo potrebno, pravilo se tu zaustavlja, a [dnevnik automatizacije](#Automations-automation-logs) navodi razlog, na primjer *Zaustavljeno, trenutačno nije ispunjeno: Privremeni cilj ne postoji*.
 
 Kada je „Radnja“ dodana, zadane vrijednosti morate promijeniti u željeni broj tako da ih kliknete i podesite.
 
@@ -380,7 +380,7 @@ Snimke zaslona s pojedinostima o okidačima automatizacije:
 
 Napomena: izvršenje izvoza bit će zabilježeno u Careportalu
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Radnja čeka dok izvoz ne stigne na svako mjesto koje ste odabrali (lokalno, pohrana u oblaku ili oboje). Ako jedno mjesto ne uspije, radnja ne uspijeva, a poruka navodi koje, na primjer „*Postavke su izvezene lokalno, ali izvoz u pohranu u oblaku NIJE USPIO!*“.
 
 ### Izvoz bez nadzora: Aktivacija Pod-a (samo pumpe bez katetera)
 
