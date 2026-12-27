@@ -206,7 +206,7 @@ AAPS fournit les complications ci-dessous. « Ouvre » indique ce que fait un 
 * **Débit Basal** (`SHORT TEXT`, ouvre *Menu*) : le débit basal actuel.
 * **Basal & IA** (`SHORT TEXT`, ouvre *Menu*) : l'insuline active sur la première ligne, le débit basal sur la deuxième.
 * **DB & Cible** (`SHORT TEXT`, ouvre *Cible Temp*) : la cible sur la première ligne, avec le temps restant quand une cible temporaire est en cours, et le débit basal sur la deuxième.
-* **Cible** (`SHORT TEXT`, ouvre *Cible Temp*) : la cible sur la première ligne et, pendant une cible temporaire, son temps restant sur la deuxième.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **DB, GA & IA** (`SHORT TEXT`, ouvre *Menu*) : le débit basal sur la première ligne, les glucides actifs et l'insuline active sur la deuxième.
 
 **Boucle et téléphone**
