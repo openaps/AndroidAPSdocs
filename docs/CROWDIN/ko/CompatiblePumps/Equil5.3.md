@@ -16,17 +16,17 @@
 * 서머타임(DST)과 시간대 변경은 수동으로 처리해야 합니다.
 
 ## 하드웨어와 소프트웨어의 필요 요건
-* **Compatible Equil hardware**
+* **호환되는 Equil 하드웨어**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS**는 이 표에 있는 펌프를 지원합니다. 펌프를 페어링할 때 일련번호와 펌웨어 버전을 확인합니다:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | 일련번호의 첫 글자      | 펌웨어    |
+  | --------------- | ------ |
+  | A, D, 0, 1 또는 3 | 5.3 이상 |
+  | A               | 2.x    |
+  | 6, 7, 8 또는 9    | 1.0 이상 |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  다른 펌프는 페어링할 때 "*AAPS가 이 펌프 또는 펌프의 펌웨어 버전을 지원하지 않습니다*"라는 메시지와 함께 거부됩니다. 그런 펌프가 이미 페어링되어 있으면 계속 작동하지만, 레저버 교체를 시작할 때 **AAPS**가 같은 메시지를 표시하고 채우기를 시작하지 않습니다.
 
 * [APK 빌드](../SettingUpAaps/BuildingAaps.md) 안내에 따라 빌드하고 설치한 **AAPS**
 
