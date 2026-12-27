@@ -297,7 +297,7 @@ Na klientovi, který **není spárovaný**, je obrazovka Profil stále dostupná
 
 Část **předvoleb** je **obousměrná**: můžete je změnit na **hlavním zařízení nebo na spárovaném klientovi** a změna se synchronizuje na druhou stranu. Když takovou předvolbu změníte na klientovi, pošle se podepsaným kanálem na hlavní zařízení, tam se použije a platná hodnota se pošle zpět — takže na klientovi vždy vidíte to, co hlavní zařízení uložilo. Pokud se stejná předvolba změní na dvou zařízeních téměř ve stejnou chvíli, **platí poslední změna**. U nastavení s posuvníkem se nová hodnota pošle, když zvednete prst.
 
-V nastavení označuje stejná malá **ikona mobilu** jednotlivé předvolby, které se synchronizují. V příkladu níže se synchronizuje *Doba absorpce* (ikona mobilu), zatímco nastavení bez ikony platí jen pro dané zařízení:
+V nastavení označuje stejná malá **ikona mobilu** jednotlivé předvolby, které se synchronizují. V příkladu níže se synchronizuje *Mezní čas absorpce* (ikona mobilu), zatímco nastavení bez ikony platí jen pro dané zařízení:
 
 ![Nastavení pluginu — ikona mobilu označuje synchronizované předvolby](../images/v4/ClientMaster/preferences_synced_icon.png)
 
