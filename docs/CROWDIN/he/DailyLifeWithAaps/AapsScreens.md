@@ -19,34 +19,34 @@
 * **שורת החיפוש** מוצאת הגדרות, חלונות ותיעוד - פשוט מתחילים להקליד (ראו [חיפוש כללי](../DailyLifeWithAaps/GlobalSearch.md)).
 * סמל **הגדרות** (גלגל שיניים) בסוף הסרגל העליון פותח את כל [ההגדרות](../SettingUpAaps/Preferences.md).
 
-The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+הסרגל העליון מוצג כאשר **AAPS** מופעל, ולאחר מכן מוסתר כדי להשאיר יותר מקום לערך הסוכר ולגרפים:
 
 * **משיכה מטה** בראש המסך מציגה אותו שוב, **דחיפה מעלה** מסתירה אותו. הוא נשאר מוצג כל עוד חיפוש פתוח.
-* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
+* כל עוד הוא מוסתר, לחצן **תפריט** קטן (☰) נשאר לפני תגית הפרופיל, ולחצן **הגדרות** קטן (גלגל שיניים) נשאר אחריה. יש להקיש על לחצן התפריט כדי לפתוח את התפריט: הסרגל העליון חוזר מאחורי התפריט, כך שהחיפוש זמין כשסוגרים את התפריט.
 * התפריט נפתח רק בעזרת לחצן התפריט. החלקה מקצה המסך לא פותחת אותו, כך שאפשר לגרור את הגרף אחורה בזמן בלי לפתוח את התפריט בטעות.
 
-On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. רק הגרפים נגללים מתחתיהם.
+בטלפון שמוחזק לאורך, ערך הסוכר, הערכים שלידו, כרטיס הסטטוס של [AAPSClient](../RemoteFeatures/AapsClient.md) ו[אורות החיווי](#aaps-screens-status-lights) נשארים בחלק העליון של המסך. רק הגרפים נגללים מתחתיהם.
 
-In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
+במצב לרוחב או בחלון קטן (מסך מפוצל), גם הסרגל העליון מוסתר מעצמו אחרי זמן מה. משיכה כלפי מטה בראש עמודה מציגה אותו שוב.
 
 (aaps-screens-profile--target)=
 
 ### חלק B - אזור המצב
 
-The status block is the top of the main screen:
+אזור המצב הוא החלק העליון של המסך הראשי:
 
-* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
-* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
-* Beside BG, **IOB** and **COB** are shown as big numbers.
-* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+* **תגית הפרופיל** בחלק העליון מציגה את [מצב ההפעלה](#AapsScreens-loop-status) ואת [הפרופיל הנוכחי](#aaps-screens-current-profile) שלכם.
+* **מעגל הסוכר** מציג את ערך הסוכר האחרון שלכם, ומצב ההפעלה מצויר סביב הצד השמאלי שלו.
+* ליד ערך הסוכר, **IOB** ו-**COB** מוצגים כמספרים גדולים.
+* מתחתיהם, שבבים קטנים יותר מציגים מה הלולאה עושה עם ה[אינסולין עכשיו](#aaps-screens-iob-cob-basal-sens), את ה[יעד](#aaps-screens-target) ואת ה[רגישות](#aaps-screens-iob-cob-basal-sens).
 
-On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+במסך צר או עם גופן מערכת גדול, IOB, COB והשבבים עוברים אל מתחת למעגל הסוכר. השבבים תמיד שומרים על הטקסט המלא שלהם: כשאין להם מקום ליד ערך הסוכר, הם עוברים לשורה שמתחתיו.
 
 #### ערך הסוכר הנוכחי בדם
 
-ערך הסוכר האחרון מה-CGM מוצג בעיגול הגדול, יחד עם ההפרש מהערך הקודם (דלתא) והזמן שעבר מאז הקריאה. When the reading is too old, the BG value is struck through.
+ערך הסוכר האחרון מה-CGM מוצג בעיגול הגדול, יחד עם ההפרש מהערך הקודם (דלתא) והזמן שעבר מאז הקריאה. כאשר הקריאה ישנה מדי, ערך הסוכר מוצג עם קו חוצה.
 
-The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
+הטבעת שסביב הערך מציגה את המגמה: היא מתחדדת לנקודה בכיוון שבו הסוכר נע. עלייה או ירידה מהירה (חץ כפול או משולש) מצוירת כשני קווים.
 
 כשמגיע ערך חדש, טבעת אפורה דקה בתוך טבעת הסוכר גדלה בכיוון השעון מלמעלה בזמן ש-**AAPS** מחשב. כשהיא שלמה, ה-IOB, ה-COB והתחזיות מעודכנים לפי הערך הזה.
 
@@ -64,27 +64,27 @@ The ring around the value shows the trend: it rises to a point in the direction 
 
 ![מצב הלולאה](../images/main/main_loop_status.png)
 
-The running mode of the loop is shown in two places:
+מצב ההפעלה של הלולאה מוצג בשני מקומות:
 
-* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
-* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
+* **סביב מעגל הסוכר**: חץ מקווקו עולה לאורך הצד השמאלי של המעגל, בצבע של המצב. כאשר הלולאה לא פועלת (מושהית, מנותקת או מושבתת), סימן השהיה מחליף את ראש החץ. בזמן ש-**AAPS** מחשב אחרי קריאה חדשה, אור נע לאורך החץ.
+* **בתחילת תגית הפרופיל**: ב[לולאה סגורה](#KeyAapsFeatures-ClosedLoop) התגית מציגה רק את הפרופיל שלכם, כי מעגל הסוכר כבר מציג את הלולאה. בכל מצב אחר מוצגים שם המצב, הזמן שנותר לו אם יש לו כזה, ותג [תרחיש](../DailyLifeWithAaps/Scenes.md) אם תרחיש הפעיל אותו. לולאה מושהית או משאבה מנותקת מוצגות על רקע צבעוני.
 
-The colors of the running modes:
+הצבעים של מצבי ההפעלה:
 
-1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
-2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
-3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
-4. Red = loop disabled (not working permanently)
-5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
-6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+1. ירוק = [לולאה סגורה](#KeyAapsFeatures-ClosedLoop), הלולאה פועלת
+2. סגול = [השהיה עקב ערך סוכר נמוך (LGS)](#KeyAapsFeatures-LGS)
+3. כחול = [לולאה פתוחה](#KeyAapsFeatures-OpenLoop)
+4. אדום = הלולאה מושבתת (לא פועלת באופן קבוע)
+5. אדום, עם סימן השהיה = הלולאה מושהית (מופסקת זמנית, אבל אינסולין בזאלי יינתן) - הזמן שנותר מוצג בתגית
+6. אפור, עם סימן השהיה = המשאבה מנותקת (זמנית לא ניתן אינסולין בכלל) - הזמן שנותר מוצג בתגית
 
-In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+בלולאה סגורה, משולש קטן בקצה התחתון של החץ שסביב מעגל הסוכר מציג את המצב של [SMB](#Open-APS-features-super-micro-bolus-smb). זהו אותו משולש כמו של ה-SMB בגרף:
 
-* **filled** triangle: SMB is on and can be given now
-* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
-* **no** triangle: SMB is off
+* משולש **מלא**: SMB מופעל וניתן לתת אותו עכשיו
+* משולש עם **קו מתאר בלבד**: SMB מופעל בהגדרות שלכם, אבל משהו לא מאפשר אותו עכשיו (למשל משימה שעדיין לא הושלמה, או משאבה שלא יכולה לתת SMB)
+* **אין** משולש: SMB כבוי
 
-Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. תוכן החלון תלוי במצב הנוכחי:
+יש להקיש על **מעגל הסוכר**, או על מצב ההפעלה בתחילת התגית, כדי לפתוח את חלון הלולאה. תוכן החלון תלוי במצב הנוכחי:
 
 * כאשר הלולאה **פועלת** (סגורה, פתוחה או LGS), אפשר להחליף את מצב ההפעלה (לולאה סגורה, השהיה עקב ערך סוכר נמוך, לולאה פתוחה או השבתת לולאה), **להשהות** את הלולאה או **לנתק** את המשאבה למשך זמן לבחירה.
 * כאשר הלולאה **מושבתת**, אפשר להפעיל אותה מחדש על ידי בחירת מצב הפעלה, או לנתק את המשאבה.
@@ -127,11 +127,11 @@ Tap the **BG circle**, or the running mode at the start of the pill, to open the
 
 ![המסך הראשי כאשר הלולאה מושבתת](../images/main/main_screen_loop_disabled.png)
 
-Loop suspended — the remaining time is shown in the pill:
+הלולאה מושהית — הזמן שנותר מוצג בתגית:
 
 ![המסך הראשי כאשר הלולאה מושהית](../images/main/main_screen_loop_suspended.png)
 
-Pump disconnected — the remaining time is shown in the pill. לחצני הטיפול נשארים בסרגל ההפעלה המהירה (QuickLaunch), כך שעדיין אפשר לרשום אינסולין שניתן בעט או פחמימות:
+המשאבה מנותקת — הזמן שנותר מוצג בתגית. לחצני הטיפול נשארים בסרגל ההפעלה המהירה (QuickLaunch), כך שעדיין אפשר לרשום אינסולין שניתן בעט או פחמימות:
 
 ![המסך הראשי כאשר המשאבה מנותקת](../images/main/main_screen_pump_disconnected.png)
 
@@ -150,11 +150,11 @@ Pump disconnected — the remaining time is shown in the pill. לחצני הטי
     
     סימן האזהרה האדום מסמן שיש לפעול מיד: מתקבלים **ערכי סוכר כפולים**, ובגללם הלולאה לא יכולה לעבוד כראוי. **AAPS** לא יכול לחשב את מגמת הסוכר באופן אמין מקריאות כפולות, ולכן הוא מפסיק לבצע תיקונים.
     
-    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
+    אם הלולאה שלכם הייתה סגורה, **AAPS** מעביר אותה למצב [השהיה עקב ערך סוכר נמוך (LGS)](#KeyAapsFeatures-LGS): החץ שסביב מעגל הסוכר הופך לסגול והתגית מציגה **LGS**.
     
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+      ![נתוני סוכר כפולים: סמל לולאה במצב LGS וקיצור הדרך של מקור ערכי הסוכר עם תג אזהרה אדום](../images/bg_warn_red.png)
     
-    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
+    יש להקיש על מעגל הסוכר: הכרטיס **מגבלות** בחלק העליון מסביר את הסיבה: "BgQualityCheck: מצב LGS עקב ערכים כפולים במקור נתוני הסוכר".
     
       ![חלון מצב ההפעלה: LGS עקב ערכים כפולים](../images/main/bg_doubled_constraint.png)
     
@@ -181,7 +181,7 @@ Pump disconnected — the remaining time is shown in the pill. לחצני הטי
 
     {admonition} יש לחזור ללולאה סגורה באופן ידני
     :class: important
-    **AAPS** לא חוזר ל**לולאה סגורה** בעצמו אחרי שהקריאות הכפולות נמחקו. Tap the BG circle on the main screen and select **Closed Loop** again.
+    **AAPS** לא חוזר ל**לולאה סגורה** בעצמו אחרי שהקריאות הכפולות נמחקו. יש להקיש על מעגל הסוכר במסך הראשי ולבחור שוב **לולאה סגורה**.
 
 ##### ערכי סוכר שטוחים
 
@@ -195,16 +195,16 @@ Pump disconnected — the remaining time is shown in the pill. לחצני הטי
 
 #### הפרופיל הנוכחי
 
-The current profile is displayed in the pill at the top, next to the star icon.
+הפרופיל הנוכחי מוצג בתגית שבחלק העליון, ליד סמל הכוכב.
 
-הקשה על שם הפרופיל פותחת את [מסך הפרופיל](#aaps-screens-profile), שבו אפשר לראות את פרטי הפרופיל ול[החליף בין פרופילים שונים](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
+הקשה על שם הפרופיל פותחת את [מסך הפרופיל](#aaps-screens-profile), שבו אפשר לראות את פרטי הפרופיל ול[החליף בין פרופילים שונים](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). כל עוד [תרחיש](../DailyLifeWithAaps/Scenes.md) פועל, ההקשה פותחת במקום זה את חלון **תרחישים**, שבו משנים את אחוז הפרופיל של התרחיש (ראו [שינוי התרחיש שפועל](#scenes-change-running)).
 
 כדי **לשנות את אחוז הפרופיל** (ואת משך הזמן שלו), יש להקיש על שם הפרופיל, ואז להקיש על הלחצן העגול **▶** (הפעלה) בפינה התחתונה של מסך הפרופיל. ב-**AAPS** 3.x המסך הזה נפתח בלחיצה ארוכה על שם הפרופיל; ב-**AAPS** 4 לחיצה ארוכה לא עושה דבר. שלב אחר שלב: [שינוי אחוז הפרופיל](#ProfileSwitch-change-percentage).
 
 ![פרופיל עם החלפת פרופיל פעילה](../images/main/main_profile_switch.png)
 
 1. תצוגה רגילה עם הפעלת פרופיל רגילה.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
+2. החלפת פרופיל עם אחוז מסוים של 90% ומשך זמן נותר של 9 דקות — הכוכב ושם הפרופיל הופכים לצהובים כל עוד החלפת פרופיל זמנית פועלת, וגוון כהה יותר מתפשט על התגית ככל שהזמן שלה עובר.
 3. החלפת פרופיל עם היסט זמן של שעה אחת וזמן שנותר של 9 דקות.
 
 (aaps-screens-target)=
@@ -213,14 +213,14 @@ The current profile is displayed in the pill at the top, next to the star icon.
 
 ![הזמן שנותר ליעד הזמני](../images/main/main_temp_target.png)
 
-The current target blood glucose level is shown in the target chip, under IOB and COB.
+יעד הסוכר הנוכחי מוצג בשבב היעד, מתחת ל-IOB ול-COB.
 
-Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
+יש להקיש על שבב היעד כדי לפתוח את המסך **[יעד זמני](../DailyLifeWithAaps/TempTargets.md)**. כל עוד [תרחיש](../DailyLifeWithAaps/Scenes.md) פועל, ההקשה פותחת במקום זה את חלון **תרחישים**, שבו משנים את היעד של התרחיש (ראו [שינוי התרחיש שפועל](#scenes-change-running)).
 
 1. תצוגה רגילה: טווח היעד שהוגדר בפרופיל.
 2. אם הוגדר יעד זמני, השבב מציג את הסמל של ההגדרה המוכנה שבשימוש בצבע שלה, ואת הזמן שנותר בדקות בסוגריים.
 
-The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
+לשבבים אין רקע צבעוני. כל עוד יעד זמני פועל, שבב היעד הזמני מקבל פס רקע עדין, וגוון כהה יותר מתפשט עליו ככל שהזמן עובר, כמו פס התקדמות.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -241,21 +241,21 @@ The chips have no colored background. The temp target chip gets a faint track wh
 
 ![IOB, COB, בזאלי ורגישות](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
-    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
+1. **אינ' פעיל**: אינסולין פעיל - כמות האינסולין הפעיל בגוף, מוצגת כמספר גדול ליד ערך הסוכר  
+    ערך האינסולין הפעיל היה אפס אילו פעל רק הבזאלי הרגיל שלכם ולא נותר אינסולין מבולוסים קודמים. 
     * האינסולין הפעיל עשוי להיות שלילי אם היו לאחרונה תקופות של ירידה בקצב הבזאלי.
-    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
-    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
-    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
-3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
-4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. אם הלולאה עובדת עם ערך שונה מתוצאת Autosens האחרונה (למשל כי יעד זמני משנה את הרגישות), החלון מציג את הערך הזה גם בתור **ערך Autosens באלגוריתם**.
+    * יש להקיש על IOB כדי לראות את החלוקה בין אינסולין מבולוס לאינסולין בזאלי (החלון הראשון בתמונה — כאן עם IOB שלילי אחרי תקופה של בזאלי מופחת)
+2. **פחמ' פעילות**: [פחמימות פעילות](../DailyLifeWithAaps/CobCalculation.md) - פחמימות שאכלתם קודם ועדיין לא נספגו, מוצגות כמספר גדול ליד IOB 
+    * פחמימות שהזנתם למועד מאוחר יותר עדיין לא נספרות ב-COB. הן מוצגות במקום השם COB, למשל **50 g מאוחר יותר**.
+    * **ספיגה איטית** מתחת לערך ה-COB אומר שהפחמימות שלכם נספגו לאט יותר מכפי ש-**AAPS** מצפה במשך יותר מרבע מהשעה האחרונה, ולכן ייתכן ש-COB גבוה מדי. זהו אותו כלל כמו ב[אזהרה של מחשבון הבולוס](#AapsScreens-wrong-cob-detection).
+3. השבב **אינסולין עכשיו** מציג מה הלולאה עושה עם האינסולין עכשיו: סמל קטן, הבזאלי הזמני כאחוז מהבזאלי של הפרופיל (**100%** כאשר הבזאלי של הפרופיל פועל), וה-SMB שניתן בהרצה האחרונה של הלולאה, למשל **0% +0.4 U**. הסמל הוא שטח IOB קטן ולידו חץ. כאשר הלולאה מוסיפה אינסולין (יותר בזאלי, או SMB), השטח עולה והחץ מצביע **למעלה**. כאשר הלולאה מפחיתה אינסולין (פחות בזאלי), השטח יורד והחץ מצביע **למטה**. כשאין שינוי, השטח שטוח ועדין, וסימן שוויון מחליף את החץ.
+4. השבב **רגישות** מציג במילים את התוצאה של [Autosens](#Open-APS-features-autosens): **תנגודת +5%** כאשר האינסולין פועל חלש יותר מהצפוי לפי הפרופיל שלכם (הלולאה משתמשת ביותר אינסולין), **רגיש −10%** כאשר הוא פועל חזק יותר (הלולאה משתמשת בפחות אינסולין), **רגיל** כאשר ההפרש מהפרופיל שלכם קטן מ-5%, ו-**כבוי** כאשר Autosens כבוי או שעדיין אין לו תוצאה. יש להקיש עליו כדי לראות את הפרטים (החלון השני בתמונה): החלון מתחיל במשפט פשוט, למשל *האינסולין פועל חלש יותר בכ-5% מהצפוי לפי הפרופיל שלכם. הלולאה משתמשת בכ-5% יותר אינסולין.*, ואחר כך מציג את ערך ה-Autosens, את ה-ISF של הפרופיל ואת ה-ISF בפועל. עם [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) הוא מזכיר לכם שה-ISF שבשימוש משתנה גם לפי ערך הסוכר. אם הלולאה עובדת עם ערך שונה מתוצאת Autosens האחרונה (למשל כי יעד זמני משנה את הרגישות), החלון מציג את הערך הזה גם בתור **ערך Autosens באלגוריתם**.
 
-The IOB dialog, opened by tapping IOB:
+חלון ה-IOB, שנפתח בהקשה על IOB:
 
 ![חלון IOB עם IOB מבולוס ו-IOB בזאלי](../images/main/main_chip_iob.png)
 
-Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
+יש להקיש על השבב אינסולין עכשיו כדי לראות את הקצב הבזאלי הזמני שפועל, מתי הוא התחיל וכמה זמן הוא כבר פועל:
 
 ![חלון הבזאלי הזמני](../images/main/main_chip_temp_basal.png)
 
@@ -263,9 +263,9 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 #### דרושות פחמימות
 
-![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
+![פחמימות דרושות מוצגות מעל ערך ה-COB](../images/main/main_screen_carbs_required.png)
 
-בקשות לפחמימות ניתנות כאשר המערכת מזהה שנדרשות פחמימות. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
+בקשות לפחמימות ניתנות כאשר המערכת מזהה שנדרשות פחמימות. הכמות, למשל **דרושים 45 g**, מוצגת במקום השם COB מעל ערך ה-COB. אם הזנתם גם פחמימות למועד מאוחר יותר, מוצגות הפחמימות הדרושות, כי הן מה שצריך לעשות עכשיו.
 
 זה קורה כשאלגוריתם oref סבור שאינו יכול להציל את המצב באמצעות בזאלי זמני אפס, ותצטרכו פחמימות לתיקון.
 
@@ -318,15 +318,15 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 אפשר לגלול ולצבוט לזום בגרף כדי לשנות את טווח הזמן המוצג.
 
-The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. הרשת מצוירת כנקודות עדינות. A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
+השטח הירוק מציג את ה[טווח להצגה](#Preferences-range-for-visualization) שלכם, בין הסימון הנמוך לסימון הגבוה. הרשת מצוירת כנקודות עדינות. ערך סוכר שמצויר כטבעת, ולא כנקודה מלאה, הוא הערכה ש-**AAPS** הוסיף כדי למלא פער בין שתי קריאות; הצבע שלו עדיין מראה אם הערך נמוך, בטווח או גבוה.
 
 גם המידע הבא מוצג בגרף זה:
 
-* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
+* בזאלי: מצויר בתחתית הגרף, מתחת לסימון הנמוך (ראו [בזאלים](#aaps-screens-basals) בהמשך)
 * בולוסים ידניים: משולש כחול ממש מעל עקומת הסוכר, שמצביע למטה אל הקריאה של אותו רגע, עם כמות האינסולין
 * רשומות פחמימות: משולש כתום ממש מתחת לעקומת הסוכר, שמצביע למעלה אל הקריאה, עם כמות הפחמימות. ארוחה שהוזנה יחד עם הבולוס שלה נראית כמו סימון אחד, שהקריאה מחלקת לשניים.
 * למשולשים יש שלושה גדלים (קטן, בינוני, גדול), לפי הכמות ביחס לכמות הגדולה ביותר של היום. אם אין קריאת סוכר באותו זמן (פער בנתוני החיישן), המשולש מצויר בתחתית הגרף.
-* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
+* כמות הבולוס כתובה מעל המשולש שלו, וכמות הפחמימות מתחת למשולש שלהן. כאשר הסימונים קרובים מדי זה לזה, ייתכן שכמות לא תוצג: לחיצה ארוכה על הגרף מציגה אותה.
 * [SMB](#Open-APS-features-super-micro-bolus-smb): משולשים קטנים בכחול בהיר יותר שעומדים על הקצה התחתון של הגרף ומצביעים כלפי מעלה
 * בדיקות סוכר וכיולים: מצוירים בערך שנמדד בהם, עם הערך שלהם וקו מנוקד אל עקומת החיישן, כדי שאפשר יהיה להשוות ביניהם
 * יעד כפי שהוגדר בפרופיל או שונה על ידי יעד זמני: רצועה בצבע אפור רך
@@ -337,7 +337,7 @@ The green area shows your [range for visualization](#Preferences-range-for-visua
 * סטטוס הלולאה: צבע בהיר כאשר [מצב ההפעלה](#AapsScreens-loop-status) אינו לולאה סגורה: כחול = לולאה פתוחה, סגול = LGS, אדום = לולאה מושבתת, צהוב = לולאה מושהית, אפור = משאבה מנותקת, כתום = סופר בולוס. ההיסטוריה של השינויים האלה מופיעה ב[מצב הפעלה](#AapsScreens-running-mode)
 * אירועים כמו הכרזות, פעילות גופנית או הערות, כסמלים אפורים. סמלים שהיו חופפים זה לזה הופכים לסמל אחד עם מספר האירועים. לחיצה על סמל או על צבע מציגה מה הוא מסמן.
 
-The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
+הנקודות שמראות היכן **AAPS** נאלץ לנחש את ספיגת הפחמימות (COB failover, ראו [חישוב פחמימות פעילות (COB)](../DailyLifeWithAaps/CobCalculation.md)) נמצאות על קו ה-COB בגרף ה-COB.
 
 הקשה על **בדיקת רמת סוכר בדם** בגרף מציגה את הערך שלה, ואת ההערה שלה אם נכתבה.
 
@@ -439,7 +439,7 @@ AAPS לא נותן אינסולין לפי ערך הסוכר הנוכחי בלב
 
 #### בזאלי
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
+הבזאלי מצויר בתחתית גרף הסוכר, בכחול בהיר יותר, כך שהוא נשאר מתחת לסימון הנמוך: הבזאלי הגבוה ביותר שמוצג מגיע למעט יותר מחצי הגובה של הסימון הנמוך.
 
 הקו ה**כחול המקווקו** הוא הקצב הבזאלי אם לא היה בזאלי זמני (TBR). השטח שמתחתיו ממולא בצבע עדין.
 
@@ -603,7 +603,7 @@ The basal is drawn at the bottom of the BG graph, in a paler blue, so that it st
     
     ![חלון הטיפולים](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. **העיפרון** בחלק העליון של החלון פותח את **ניהול ← תרחישים**.
+* **תרחישים** — פותח חלון שבראשו התרחיש שפועל או [התרחיש המתמשך](#scenes-ongoing), ואחריו ה[תרחישים](../DailyLifeWithAaps/Scenes.md) שלכם וכללי ה**אוטומציה** שמסומנים כ**פעולות משתמש**. מפעילים אותם מכאן; פריטים שלא ניתן להפעיל כרגע מוצגים מעומעמים, עם הסיבה. **העיפרון** בחלק העליון של החלון פותח את **ניהול ← תרחישים**.
 
 * **ניהול** - המרכז לכל מה שמנהלים ב-**AAPS**: פרופיל, הגדרות אינסולין, יעד זמני, אשף מהיר, תרחישים, אוטומציה, מזון, סבב אתרי עירוי, משאבה ולקוחות מורשים. מתחתם נמצאות פעולות של מכשירים ושל בזאלי, כמו הכנסת חיישן ובזאלי זמני. חלק מהפריטים מופיעים רק כאשר הם מתאימים למערכת שלכם - למשל תיחול/מילוי והחלפת סוללה תלויים במשאבה, ובזאלי זמני, בולוס ממושך ורשומות פורטל הטיפולים מוסתרים ב[מצב פשוט](#preferences-simple-mode):
     
