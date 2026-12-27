@@ -55,11 +55,39 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 Etikett midt i [ingenting](#sandbox1-in-the-middle-of-nowhere) Dette er derimot etiketten til [](#sandbox1-this-is-another-test), og den skal vise navnet sitt
 
 Lenker med anker:
-- [hvor lang tid tar det?](#preparing-how-long-will-it-take)
-- [NSClient-innstillingene under Innstillinger](#Preferences-nsclient).
-- [prediksjonslinjer i AAPS-OVERSIKTEN](#aaps-screens-prediction-lines) til overskrift på nivå 4
-- [AAPS-skjermbilder](../DailyLifeWithAaps/AapsScreens.md)
-- [Skjermbilde av hovedgrafen](#aaps-screens-main-graph) til overskrift på nivå 3
-- [OpenAPS-funksjoner](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
-- [maks IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
-- [SMB-delen i denne dokumentasjonen](#Open-APS-features-super-micro-bolus-smb)
+- [how long will it take?](#preparing-how-long-will-it-take)
+- [NSClient settings in Preferences](#Preferences-nsclient).
+- [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4
+- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
+- [Screenshot main graph](#aaps-screens-main-graph) to header level 3
+- [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
+- [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
+- [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+
+(sandbox1-version-badges)=
+## Version badge test
+```{versionadded} 4.0
+```
+
+A badge with no text, directly under a heading.
+
+### Badge with text
+
+```{versionchanged} 4.0.2
+This sentence says what changed and must be translated.
+```
+
+Text after the badge.
+
+### Badges in a list
+
+- First item, no badge.
+- Second item, with a badge.
+```{versionadded} 3.4
+  ```
+
+- Third item, with a badge and text.
+
+  ```{versionchanged} 4.0.1
+  This sentence is inside a list item.
+  ```
