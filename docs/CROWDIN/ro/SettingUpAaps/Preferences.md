@@ -319,7 +319,7 @@ Setare ascunsă în [modul simplu](#preferences-simple-mode).
 
 Algoritmul folosește BGI (impactul asupra glicemiei) pentru a determina când sunt [absorbiți carbohidrații](../DailyLifeWithAaps/CobCalculation.md).
 
-În momentele în care absorbția carbohidraților nu poate fi stabilită dinamic pe baza reacțiilor glicemiei dumneavoastră, **AAPS** introduce o degradare implicită a carbohidraților. Practic, este un sistem de siguranță. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+În momentele în care absorbția carbohidraților nu poate fi stabilită dinamic pe baza reacțiilor glicemiei dumneavoastră, **AAPS** introduce o degradare implicită a carbohidraților. Practic, este un sistem de siguranță. Cât timp aveți COB, **AAPS** compară, la fiecare 5 minute, efectul carbohidraților pe care îl vede în glicemia dumneavoastră cu acest minim și folosește valoarea mai mare dintre cele două.
 
 Pentru a spune mai simplu: Algoritmul "știe" cum *ar trebui* să se comporte glicemia ta atunci când este afectată de doza actuală de insulină șamd. Ori de câte ori există o abatere pozitivă față de comportamentul așteptat, o parte din carbohidrați este absorbită/degradată. Schimbare mare=mulți carbohidrați etc.
 
@@ -329,16 +329,16 @@ Pentru a vedea ce înseamnă valoarea în grame de carbohidrați, împărțiți-
 
 De exemplu, cu un ISF de 40 mg/dL pe unitate și un IC de 10 g pe unitate, 1 g de carbohidrați ridică glicemia cu 4 mg/dL. O valoare de 8 înseamnă atunci că COB scade cu cel puțin 8 ÷ 4 × 12 = 24 g pe oră.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+De unde provine minimul depinde de [modulul de sensibilitate](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Sensibilitate Oref1** folosește setarea fixă **Impactul minim al carbohidraților pe 5 minute (SMB)**. Valoarea implicită este 8, iar setarea acceptă valori de la 1 la 12. Carbohidrații rămași după timpul din **Limită de absorbție** sunt eliminați.
+- **Sensibilitate AAPS** și **Sensibilitate estimată prin mediere** nu folosesc o valoare fixă. Pentru fiecare masă, **AAPS** împarte carbohidrații la **Timpul maxim de absorbție**, astfel încât COB ajunge la zero cel târziu la sfârșitul acestui timp.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Setarea **Impactul minim al carbohidraților pe 5 minute (Advanced Meal Assist - AMA)** (implicit 3) aparține algoritmului OpenAPS AMA. Acest calcul COB nu o folosește.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Valorile implicite au fost alese de dezvoltatorii algoritmului ca măsură de siguranță. Ele nu sunt valori testate clinic. Sursa este [documentația OpenAPS despre preferințe și setări de siguranță](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Nu trebuie să schimbați manual nicio setare când schimbați modulul de sensibilitate sau algoritmul. Valorile implicite au fost alese de dezvoltatorii algoritmului ca măsură de siguranță. Ele nu sunt valori testate clinic. Sursa este [documentația OpenAPS despre preferințe și setări de siguranță](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Pentru ce înseamnă acest lucru pentru COB de la o masă, vedeți [Calcul COB](#cob-calculation-oref1). Pentru ce este de făcut când COB ajunge la zero prea devreme, vedeți [Ghid de ajustare a profilului](#profiletuning-cob-zero-early).
 
 Graficul COB de pe ecranul principal indică momentele în care se folosește min_5m_carbimpact prin puncte portocalii de-a lungul părții de sus a curbei COB.
 
