@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Controllo Master ↔ Client
 
 Da **AAPS** versione 4, un telefono che segue, con **AAPSClient**, può fare molto più che *annunciare* i trattamenti tramite Nightscout: dopo essere stato **accoppiato** con il telefono principale, può inviare **comandi firmati** che il telefono principale (il **master**) controlla, conferma ed esegue, compresa l'erogazione di un **bolo di insulina** con il micro del master.
