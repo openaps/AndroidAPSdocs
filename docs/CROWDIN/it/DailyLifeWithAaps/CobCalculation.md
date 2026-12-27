@@ -22,6 +22,7 @@ Per esempio, se nel tuo **Profilo** l'**ISF** è 100 e l'**I:C** è 5, il tuo fa
 
 I carboidrati vengono assorbiti anche con i metodi descritti qui sotto, a seconda dell'algoritmo di sensibilità scelto in **AAPS**.
 
+(cob-calculation-oref1)=
 ## Sensibilità ai carboidrati - Oref1
 
 I carboidrati non assorbiti vengono tagliati dopo il tempo indicato:
@@ -35,12 +36,17 @@ I carboidrati non assorbiti vengono tagliati dopo il tempo indicato:
 Lo screenshot qui sopra è di una versione precedente di **AAPS**: in **AAPS** 4 i grafici sono leggermente diversi, ma il grafico dei **COB** mostra le stesse informazioni.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Sensibilità ai carboidrati - WeightedAverage
 
 L'assorbimento viene calcolato in modo da avere COB = 0 dopo il tempo indicato:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Se si usa l'assorbimento minimo dei carboidrati (min_5m_carbimpact) al posto del valore calcolato dalle differenze di **glicemia**, nel grafico dei **COB** compare un punto arancione.
 
@@ -72,7 +78,8 @@ Può succedere perché:
 - Forse hai sovrastimato i carboidrati quando li hai inseriti.
 - Attività fisica dopo il pasto precedente.
 - Il rapporto I:C va regolato.
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Il valore di [min_5m_carbimpact](#Preferences-min_5m_carbimpact) è sbagliato (il valore predefinito è 8 con SMB, 3 con AMA).
 
 
 ## Correzione manuale dei carboidrati inseriti
