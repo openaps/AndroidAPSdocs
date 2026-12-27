@@ -94,7 +94,7 @@ Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de pro
 - [Scenarii](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Ținta temporară și profilul aparțin scenariului care rulează: ele nu pot fi schimbate în afara scenariului, cu excepția unei ținte temporare Hipo ([Ce nu puteți schimba cât timp rulează un scenariu](#scenes-locks))
   - Scenariul care rulează poate fi schimbat cât timp rulează; procentajul lui de profil se schimbă în pași de 5 ([Schimbarea scenariului care rulează](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Cardul **În desfășurare** pornește un scenariu din valori pe care le setați pentru o vreme, fără să îl salveze în lista dumneavoastră de scenarii ([Scenariul În desfășurare](#scenes-ongoing))
   - Un scenariu își păstrează propria valoare a țintei. **Încărcați ținta de la** copiază ținta unei presetări de țintă temporară
 - [Automatizare](../DailyLifeWithAaps/Automations.md): acțiune nouă **Opriți scenariul** @olorinmaia
 - Ecranul principal @MilosKozak:
