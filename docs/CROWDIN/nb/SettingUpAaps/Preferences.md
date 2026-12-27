@@ -37,7 +37,9 @@ I **AAPS** v4 finner du innstillingene på skjermen **Innstillinger**. Det er tr
 - På Android 12 vises ikke denne innstillingen: **AAPS** bruker alltid språket på telefonen.
 - Innstillingen er skjult i [enkelmodus](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Enkelmodus**
+(preferences-simple-mode)=
+
+**Enkelmodus**
 
 **Enkelmodus** er aktivert som standard når du installerer **AAPS** første gang. I **enkelmodus** er mange innstillinger skjult, og innstillingene er erstattet av forhåndsdefinerte verdier. Du bør slå av Enkelmodus når du har blitt kjent med brukergrensesnittet og innstillingene i **AAPS**.
 
