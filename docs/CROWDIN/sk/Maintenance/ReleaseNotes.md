@@ -94,7 +94,7 @@ Hlavný telefón už nepreberá ošetrenia, dočasné ciele, zmeny profilu ani z
 - [Scény](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Bežiacej scéne patrí dočasný cieľ a profil: mimo scény sa nedajú zmeniť, okrem dočasného cieľa Hypo ([Čo nemôžete zmeniť, kým scéna beží](#scenes-locks))
   - Bežiacu scénu možno zmeniť počas behu; jej percento profilu sa mení po krokoch 5 ([Zmena bežiacej scény](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Karta **Prebiehajúca** spustí scénu z hodnôt, ktoré si nastavíte na chvíľu, bez toho, aby ju uložila do vášho zoznamu scén ([Scéna Prebiehajúca](#scenes-ongoing))
   - Scéna si uchováva vlastnú hodnotu cieľa. **Načítať cieľ z** skopíruje cieľ z predvoľby dočasného cieľa
 - [Automatizácia](../DailyLifeWithAaps/Automations.md): nová akcia **Zastaviť scénu** @olorinmaia
 - Hlavná obrazovka @MilosKozak:
