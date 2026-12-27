@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Handleiding voor het afstellen van je profiel
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Dit betekent dat de maaltijd verteerd is en dat er geen koolhydraten meer in je 
 
 **AAPS** kan [COB=0 tonen terwijl je nog actieve koolhydraten hebt](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB komt te vroeg op 0**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Als COB naar 0 gaat terwijl je BG nog stijgt door de maaltijd, en je oranje stippen in de COB-grafiek ziet, dan heeft **AAPS** de koolhydraten met de [minimale koolhydraatopname](#cob-calculation-oref1) van COB afgehaald, sneller dan je ze hebt opgenomen.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Controleer eerst je IC en ISF: zie [Waarom detecteert het algoritme COB niet goed?](#cob-calculation-why-not-detected).
 - Bij een maaltijd die langzaam wordt opgenomen, verdelen [verlengde koolhydraten](../DailyLifeWithAaps/ExtendedCarbs.md) de koolhydraten over meerdere uren.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Je kunt **SMB minimale koolhydraatimpact per 5 min** verlagen (zie [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lees eerst de waarschuwing hieronder.
+- **Gevoeligheid AAPS** en **Gevoeligheid: gewogen gemiddelde** berekenen het minimum uit de grootte van elke maaltijd. Maar alleen **Gevoeligheid Oref1** detecteert onaangekondigde maaltijden (UAM): zie [Gevoeligheidsdetectie (Autosens)](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning
