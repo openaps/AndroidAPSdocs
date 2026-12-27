@@ -1,4 +1,5 @@
-# Βελτίωση του προφίλ του AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@
 Αυτό σημαίνει ότι το γεύμα έχει χωνευτεί και δεν υπάρχουν πια υδατάνθρακες στον οργανισμό σας.
 
 Το **AAPS** μπορεί να δείχνει [COB=0 ενώ έχετε ακόμη ενεργούς υδατάνθρακες](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Για ένα γεύμα που απορροφάται αργά, οι [εκτεταμένοι υδατάνθρακες](../DailyLifeWithAaps/ExtendedCarbs.md) μοιράζουν τους υδατάνθρακες σε αρκετές ώρες.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Μια τιμή που είναι **πολύ υψηλή** μηδενίζει τους COB πολύ νωρίς. Το κύκλωμα δίνει τότε λιγότερη ινσουλίνη, και η BG σας μπορεί να μείνει υψηλή για κάποιο διάστημα.
+- Μια τιμή που είναι **πολύ χαμηλή** κρατά COB για ώρες αφού οι υδατάνθρακες έχουν απορροφηθεί. Το κύκλωμα δίνει τότε ινσουλίνη για υδατάνθρακες που δεν υπάρχουν πια, κάτι που μπορεί να προκαλέσει υπογλυκαιμία. Αυτή είναι η πιο επικίνδυνη πλευρά.
+
+Αλλάζετε την τιμή με μικρά βήματα και παρακολουθείτε τους COB και τη BG σας μετά τα γεύματα για αρκετές ημέρες.
+```
 
 ## Ορισμοί του [Προφίλ](../SettingUpAaps/YourAapsProfile.md)
 
