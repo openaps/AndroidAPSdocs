@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Ghid de ajustare a profilului
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Adică masa a fost digerată și nu mai sunt carbohidrați în corpul dumneavoas
 
 **AAPS** poate indica [COB=0 deși mai aveți carbohidrați la bord](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB ajunge la 0 prea devreme**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Dacă COB ajunge la 0 în timp ce glicemia dumneavoastră încă crește din cauza mesei și vedeți puncte portocalii pe graficul COB, **AAPS** a scăzut carbohidrații folosind [absorbția minimă de carbohidrați](#cob-calculation-oref1), mai repede decât i-ați absorbit.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Verificați mai întâi I:C și ISF: vedeți [De ce algoritmul nu detectează corect COB?](#cob-calculation-why-not-detected).
 - Pentru o masă care se absoarbe lent, [carbohidrații extinși](../DailyLifeWithAaps/ExtendedCarbs.md) distribuie carbohidrații pe mai multe ore.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Puteți micșora valoarea **Impactul minim al carbohidraților pe 5 minute (SMB)** (vedeți [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Citiți mai întâi avertismentul de mai jos.
+- **Sensibilitate AAPS** și **Sensibilitate estimată prin mediere** calculează minimul în funcție de mărimea fiecărei mese. Dar numai **Sensibilitate Oref1** detectează mesele neanunțate (UAM): vedeți [Detectare sensibilitate](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning
