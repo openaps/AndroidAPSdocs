@@ -16,17 +16,17 @@
 * Vasaros laiko ir laiko juostos pakeitimus reikia tvarkyti rankiniu būdu.
 
 ## Reikalavimai techninei ir programinei įrangai
-* **Compatible Equil hardware**
+* **Suderinama Equil įranga**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** palaiko šioje lentelėje nurodytas pompas. Susiejant pompą, tikrinamas serijos numeris ir programinės įrangos versija:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Serijos numeris prasideda | Programinės įrangos versija |
+  | ------------------------- | --------------------------- |
+  | A, D, 0, 1 arba 3         | 5.3 arba naujesnė           |
+  | A                         | 2.x                         |
+  | 6, 7, 8 arba 9            | 1.0 arba naujesnė           |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Bet kuri kita pompa susiejant atmetama su pranešimu „*AAPS nepalaiko šios pompos arba jos programinės įrangos versijos*“. Jei tokia pompa jau susieta, ji veikia toliau, bet pradėjus rezervuaro keitimą **AAPS** rodo tą patį pranešimą ir pildymo nepradeda.
 
 * **AAPS**, sukurta ir įdiegta pagal [APK kūrimo](../SettingUpAaps/BuildingAaps.md) instrukcijas
 
