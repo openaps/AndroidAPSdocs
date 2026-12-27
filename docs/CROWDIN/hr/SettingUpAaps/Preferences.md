@@ -41,7 +41,7 @@ U **AAPS**-u v4 postavke se nalaze na zaslonu **Postavke**. Do njih vode tri put
 
 **Jednostavni način rada** zadano je uključen kada prvi put instalirate **AAPS**. U **jednostavnom načinu rada** skriven je velik broj postavki, a postavke su zamijenjene unaprijed zadanim vrijednostima. Jednostavni način rada trebali biste isključiti kada se upoznate s korisničkim sučeljem i postavkama **AAPS**-a.
 
-While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+Dok jednostavni način rada skriva nešto na popisu postavki, natpis na vrhu popisa navodi „*Jednostavni način rada je uključen, pa su neke postavke skrivene*“. Dodirnite natpis da prijeđete na prekidač u odjeljku **Općenito**.
 
 **Podrška za koncentraciju inzulina**
 
@@ -319,32 +319,26 @@ Postavka je skrivena u [jednostavnom načinu rada](#preferences-simple-mode).
 
 Algoritam koristi BGI (blood glucose impact, utjecaj na glukozu u krvi) da odredi kada se [ugljikohidrati apsorbiraju](../DailyLifeWithAaps/CobCalculation.md).
 
-Kada se apsorpcija ugljikohidrata ne može dinamički izračunati iz reakcija vaše krvi, **AAPS** za vaše ugljikohidrate koristi zadano opadanje. U osnovi, to je sigurnosna zaštita. Ova vrijednost koristi se samo za vrijeme praznina u očitanjima **CGM**-a ili kada tjelesna aktivnost „potroši“ sav porast glukoze u krvi zbog kojeg bi **AAPS** inače smanjivao aktivne ugljikohidrate (COB).
+Kada se apsorpcija ugljikohidrata ne može dinamički izračunati iz reakcija vaše krvi, **AAPS** za vaše ugljikohidrate koristi zadano opadanje. U osnovi, to je sigurnosna zaštita. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
 
 Jednostavno rečeno: algoritam „zna“ kako bi se vaš GUK *trebao* ponašati pod utjecajem trenutne doze inzulina itd. Kad god postoji pozitivno odstupanje od očekivanog ponašanja, dio ugljikohidrata se apsorbira/smanji. Velika promjena = mnogo ugljikohidrata itd.
 
-The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
+min_5m_carbimpact je minimalni učinak ugljikohidrata na vaš GUK, u mg/dL po 5 minuta (i kada koristite mmol/L). Dok imate COB, **AAPS** oduzima od COB-a barem toliko svakih 5 minuta, čak i kada vaš GUK to ne pokazuje.
 
-To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+Da vidite što vrijednost znači u gramima ugljikohidrata, podijelite je sa svojom osjetljivošću na ugljikohidrate i pomnožite s 12. Osjetljivost na ugljikohidrate je vaš ISF podijeljen s vašim IC-om: govori koliko 1 g ugljikohidrata podiže vaš GUK. Rezultat je minimalna količina ugljikohidrata koja se oduzima od COB-a po satu.
 
-For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+Na primjer, uz ISF od 40 mg/dL po jedinici i IC od 10 g po jedinici, 1 g ugljikohidrata podiže GUK za 4 mg/dL. Vrijednost 8 tada znači da se COB smanjuje za najmanje 8 ÷ 4 × 12 = 24 g po satu.
 
-There are two settings, each with its own default. Both take values from 1 to 12:
+Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
-- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
 
-You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
 
-```{admonition} Be careful when you change this value
-:class: warning
-- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
-- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Zadane vrijednosti odabrali su razvojni programeri algoritma kao sigurnosnu mjeru. To nisu klinički ispitane vrijednosti. Izvor je [dokumentacija OpenAPS-a o preferencijama i sigurnosnim postavkama](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-Change the value in small steps, and watch your COB and BG after meals for several days.
-```
-
-If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
+For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
 
 Graf aktivnih ugljikohidrata (COB) na glavnom zaslonu pokazuje kada se koristi min_5m_carbimpact: narančaste točke prikazuju se uz vrh krivulje COB.
 
@@ -373,7 +367,7 @@ Ako je potrebno, uključite BT Watchdog (npr. za pumpe Dana). Isključuje Blueto
 
 Opcije ovdje ovise o tome koji ste upravljački program pumpe odabrali u [Konfiguracija > Pumpa](#Config-Builder-pump). Uparite i postavite pumpu prema [uputama za svoju pumpu](../Getting-Started/CompatiblePumps.md).
 
-Na primjer, uz **Virtualnu pumpu** odjeljak se zove **Postavke virtualne pumpe**. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
+Na primjer, uz **Virtualnu pumpu** odjeljak se zove **Postavke virtualne pumpe**. Birate **Tip pumpe** koji virtualna pumpa oponaša. Status pumpe uvijek se šalje u Nightscout, pa prekidača „Upload pump status to NS“ (Šalji status pumpe u NS) više nema:
 
 ![Postavke > Postavke virtualne pumpe](../images/preferences/settings_virtual_pump.png)
 
@@ -416,7 +410,7 @@ Websocket drži vezu s Nightscoutom otvorenom, pa podaci i naredbe stižu odmah.
 - Na glavnom telefonu rade samo dok je uključeno **Dopusti upravljanje s klijenta** ili je Nightscout izvor GUK-a, jer samo tada telefon drži websocket otvorenim.
 - Ako imate izvor **CGM**-a na telefonu (npr. xDrip ili BYODA), koristite te alarme umjesto alarma Nightscouta.
 - NS najave prikazat će [najave](https://nightscout.github.io/nightscout/discover/#announcement) iz Nightscouta u obavijestima **AAPS**-a.
-- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
+- Alarmi i najave Nightscouta stižu putem websocket veze. Na glavnom telefonu rade samo dok je uključeno **Dopusti upravljanje s klijenta** ili dok je Nightscout izvor GUK-a; inače to navodi napomena ispod oba prekidača.
 - Možete promijeniti prag alarma zastarjelih podataka i hitnog alarma zastarjelih podataka, koji se oglase kada se iz Nightscouta neko vrijeme ne prime podaci.
 
 ### Daljinsko upravljanje
