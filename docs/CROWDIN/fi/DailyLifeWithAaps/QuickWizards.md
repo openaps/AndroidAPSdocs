@@ -55,7 +55,9 @@ Editorin yläreunan valitsin — **Laskuri / Insuliini / Hiilihydraatit** — m�
 
 ## Voimassaolo — milloin painike näkyy
 
-(quickwizard_validity)= **Voimassaoloaika** (*Alkaen / Asti*) määrää, **milloin** pikalaskuri näytetään ja on käytettävissä. Esimerkiksi aikavälille **06:00–10:00** asetettu painike näkyy vain aamulla — joten *Breakfast*-pikalaskuri ei sotke näyttöäsi (eikä tule napautetuksi vahingossa) päivällisellä. Aikavälin ulkopuolella painike on piilotettu **Hoidot**-valikosta ja [pikatoimintopalkista](QuickLaunch.md). Työkalupalkin painiketta ei poisteta: se palaa, kun aikaväli alkaa uudelleen.
+(quickwizard_validity)=
+
+**Voimassaoloaika** (*Alkaen / Asti*) määrää, **milloin** pikalaskuri näytetään ja on käytettävissä. Esimerkiksi aikavälille **06:00–10:00** asetettu painike näkyy vain aamulla — joten *Breakfast*-pikalaskuri ei sotke näyttöäsi (eikä tule napautetuksi vahingossa) päivällisellä. Aikavälin ulkopuolella painike on piilotettu **Hoidot**-valikosta ja [pikatoimintopalkista](QuickLaunch.md). Työkalupalkin painiketta ei poisteta: se palaa, kun aikaväli alkaa uudelleen.
 
 Kun voimassaoloaika on alle 4 tuntia, painike piilotetaan myös 30 minuutiksi käytön jälkeen, jotta samaa ateriaa ei syötetä vahingossa kahdesti.
 
