@@ -92,20 +92,25 @@ Het scherm heeft drie delen:
 
 Als je een kaart met een voorinstelling kiest, worden het **streefdoel** en de **tijdsduur** ervan in de editor geladen.
 
-```{admonition} Ingebouwde en eigen voorinstellingen :class: note De ingebouwde voorinstellingen — **Eet Binnenkort**, **Activiteit** en **Hypo** — zijn er altijd en **kunnen niet worden verwijderd** (je kunt wel hun waarden veranderen en opslaan). Voorinstellingen die je zelf maakt, zijn **eigen** voorinstellingen. Die kun je vrij bewerken of verwijderen.
+```{note}
+**Ingebouwde en eigen voorinstellingen**
 
-    <br />### Een tijdelijk streefdoel activeren
-    
-    Veeg naar de voorinstelling die je wilt (de waarden worden in de editor geladen), pas als je wilt het **streefdoel**/de **tijdsduur** aan in de editor en tik dan op **▶ Activeer**. Een bevestiging toont het precieze streefdoel, de tijdsduur en de reden, voordat er iets begint:
-    
-    ![Bevestiging bij activeren](../images/v4/TempTarget/TempTarget8.png)
-    
-    Nadat je hebt bevestigd, begint het tijdelijk streefdoel direct (of op de gekozen tijd bij **Activatie**) en loopt het gedurende de ingestelde **tijdsduur**.
-    
-    ```{admonition} De getallen bewerken geldt maar één keer — de voorinstelling verandert niet
-    :class: important
-    Het **streefdoel** en de **tijdsduur** in de editor zijn de waarden die **Activeer** *nu* gebruikt. Als je ze verandert, is die wijziging **tijdelijk**: ze geldt alleen voor deze activatie en **verandert de opgeslagen voorinstelling niet**. Zo kun je een TT voor één keer "aanpassen en activeren" (bijvoorbeeld vandaag *Activiteit* met een iets ander streefdoel activeren), zonder de voorinstelling blijvend te veranderen.
-    
+De ingebouwde voorinstellingen — **Eet Binnenkort**, **Activiteit** en **Hypo** — zijn er altijd en **kunnen niet worden verwijderd** (je kunt wel hun waarden veranderen en opslaan). Voorinstellingen die je zelf maakt, zijn **eigen** voorinstellingen. Die kun je vrij bewerken of verwijderen.
+```
+
+### Een tijdelijk streefdoel activeren
+
+Veeg naar de voorinstelling die je wilt (de waarden worden in de editor geladen), pas als je wilt het **streefdoel**/de **tijdsduur** aan in de editor en tik dan op **▶ Activeer**. Een bevestiging toont het precieze streefdoel, de tijdsduur en de reden, voordat er iets begint:
+
+![Bevestiging bij activeren](../images/v4/TempTarget/TempTarget8.png)
+
+Nadat je hebt bevestigd, begint het tijdelijk streefdoel direct (of op de gekozen tijd bij **Activatie**) en loopt het gedurende de ingestelde **tijdsduur**.
+
+```{important}
+**De getallen bewerken geldt maar één keer — de voorinstelling verandert niet**
+
+Het **streefdoel** en de **tijdsduur** in de editor zijn de waarden die **Activeer** *nu* gebruikt. Als je ze verandert, is die wijziging **tijdelijk**: ze geldt alleen voor deze activatie en **verandert de opgeslagen voorinstelling niet**. Zo kun je een TT voor één keer "aanpassen en activeren" (bijvoorbeeld vandaag *Activiteit* met een iets ander streefdoel activeren), zonder de voorinstelling blijvend te veranderen.
+```
 
 ### Wijzigingen in een voorinstelling opslaan
 
@@ -154,13 +159,17 @@ De snelste manier is tikken op de **streefdoel-chip** op het hoofdscherm (die to
 
 Dit opent het hierboven beschreven scherm **Tijdelijk streefdoel** — veeg naar een voorinstelling en tik op **▶ Activeer**. Hetzelfde scherm is ook te openen via **Beheren** → **Tijdelijk streefdoel**.
 
-(TempTargets-carbs-dialog)= Als je koolhydraten invoert, hoef je het scherm **Tijdelijk streefdoel** helemaal niet te openen: het **venster Koolhydraten** (**Behandelingen** → **Koolhydraten**) heeft bovenaan de schakelaars **Start Hypo TT**, **Start binnenkort eten TT** en **Start inspanning TT**. Zet er een aan, dan wordt de bijbehorende voorinstelling samen met de koolhydraten geactiveerd:
+(TempTargets-carbs-dialog)=
+
+Als je koolhydraten invoert, hoef je het scherm **Tijdelijk streefdoel** helemaal niet te openen: het **venster Koolhydraten** (**Behandelingen** → **Koolhydraten**) heeft bovenaan de schakelaars **Start Hypo TT**, **Start binnenkort eten TT** en **Start inspanning TT**. Zet er een aan, dan wordt de bijbehorende voorinstelling samen met de koolhydraten geactiveerd:
 
 ![TT-schakelaars in het venster Koolhydraten](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatisch Hypo TT
-    :class: note
-    Als je het **venster Koolhydraten** opent terwijl je glucose lager is dan 72 mg/dl (4 mmol/l), kiest **AAPS** de schakelaar **Start Hypo TT** alvast voor je (behalve als er al een hoger tijdelijk streefdoel loopt dat nog langer duurt).
+```{note}
+**Automatisch Hypo TT**
+
+Als je het **venster Koolhydraten** opent terwijl je glucose lager is dan 72 mg/dl (4 mmol/l), kiest **AAPS** de schakelaar **Start Hypo TT** alvast voor je (behalve als er al een hoger tijdelijk streefdoel loopt dat nog langer duurt).
+```
 
 (TempTargets-change-preset-defaults)=
 
