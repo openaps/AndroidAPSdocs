@@ -22,6 +22,7 @@ Ist zum Beispiel im **Profil** der **ISF** 100 und das **I:C** 5,0 dann beträgt
 
 In Abhängigkeit vom von Dir in **AAPS** gewählten Empfindlichkeits-Algorithmus, werden auch Kohlenhydrate nach dem unten beschriebenen Verfahren aufgenommen (absorbiert).
 
+(cob-calculation-oref1)=
 ## Kohlenhydrat-Empfindlichkeit (Carb Sensitivity) - Oref1
 
 Nicht absorbierte Kohlenhydrate werden nach der eingestellten Zeit verworfen, werden also bei Berechnungen nicht mehr berücksichtigt:
@@ -35,12 +36,17 @@ Nicht absorbierte Kohlenhydrate werden nach der eingestellten Zeit verworfen, we
 Der Screenshot oben stammt aus einer älteren **AAPS**-Version. In **AAPS** 4 sehen die Diagramme etwas anders aus, das **COB**-Diagramm enthält aber dieselben Informationen.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Kohlenhydrat-Empfindlichkeit - Gewichteter Mittelwert
 
 Die Kohlenhydrat-Aufnahme wird so berechnet, dass nach einer vorgegebener Zeit COB = 0 ist:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 In der **COB**-Kurve wird ein orangener Punkt angezeigt, wenn die minimale Kohlenhydrat-Aufnahme (min_5m_carbimpact) anstelle eines aus den Entwicklungen des **Glukosewertes** berechneten Wertes verwendet wird.
 
@@ -72,7 +78,8 @@ Das kann folgende Gründe haben:
 - Die Kohlenhydratmenge wurde bei der Eingabe potenziell überschätzt.
 - Sportliche Aktivität oder Bewegung nach der vorangegangenen Mahlzeit.
 - Dein IC-Wert (dt. KH-Faktor) muss angepasst werden.
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Der Wert für [min_5m_carbimpact](#Preferences-min_5m_carbimpact) ist falsch (Standard ist 8 mit SMB, 3 mit AMA).
 
 
 ## Manuelle Korrektur der eingegebenen Kohlenhydrate
