@@ -14,12 +14,12 @@ Tippe in **AAPS** v4 **oben links** auf dem Startbildschirm auf das **Menü** (�
 
 ![The top-left menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
 
-Die Module sind nach **Kategorien** gruppiert, zum Beispiel _Glättung_, _Kalibrierung_, _Erkennung der Insulinempfindlichkeit_, _APS_, _Kommunikation_ und _Allgemeines_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
+Die Module sind nach **Kategorien** gruppiert, zum Beispiel _Glättung_, _Kalibrierung_, _Erkennung der Insulinempfindlichkeit_, _APS_, _Kommunikation_ und _Allgemeines_. Jede Kategorie ist eine Karte. Der Name der Kategorie steht als kleine Beschriftung oben auf der Karte, und jedes **aktivierte** Modul hat darunter eine eigene Zeile in großer Schrift (z. B. _APS → OpenAPS SMB_). Sind mehr als drei Module aktiviert, zeigt eine Zeile **+N**, wie viele es noch gibt. Eine Kategorie ohne aktiviertes Modul zeigt _Keine_.
 
-- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
+- Tippe auf die **Zeile eines Moduls**, um dieses Modul direkt zu öffnen: seinen eigenen Bildschirm oder, wenn es keinen Bildschirm hat, seine Einstellungen.
+- Tippe auf den **Wechsel-Knopf** der Karte, um die Kategorie zu öffnen. Dort schaltest Du Module ein oder aus.
 
-The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
+Der Bildschirm **Konfiguration** und die Module öffnen sich ohne Dein Passwort für die Einstellungen. Wenn Deine Einstellungen [geschützt](#Preferences-settings-protection) sind, wird das Passwort abgefragt, wenn Du auf den Wechsel-Knopf tippst, denn dort werden Module gewechselt.
 
 ![The Configuration screen, listing plugin categories](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Einträge **ohne** das Symbol werden **pro Gerät** festgelegt. Das wichtigste B
 
 Jeder Modul-Bildschirm lässt sich auf einem dieser Wege öffnen (die Reiter und das Augen-Kästchen aus **AAPS** v3 gibt es nicht mehr, siehe [Änderungen mit AAPS Version 4](#v4-changes)):
 
-- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
+- **Konfiguration** → tippe auf die Zeile des Moduls in der Karte seiner Kategorie, oder öffne die Kategorie mit dem Wechsel-Knopf und tippe auf **Plugin öffnen**,
 - das Fenster **Verwalten** in der unteren Navigationsleiste, für die Bildschirme, die Du am häufigsten nutzt (Profil, Insulineinstellungen, Pumpe, Automatisierung, Lebensmittel …),
 - ein [Schnellstart](../DailyLifeWithAaps/QuickLaunch.md)-Knopf, den Du selbst hinzufügst,
 - das **Suchfeld** auf dem Startbildschirm.
@@ -343,7 +343,7 @@ Hier kannst du auswählen, nach welchem Algorythmus AAPS die Insulinempfindlichk
 Deine Insulinempfindlichkeit kannst Du auf dem Startbildschirm in einem [zusätzlichen Diagramm](#AapsScreens-section-g-additional-graphs) ansehen, indem Du SENS% auswählst und die weiße Linie beobachtest. Hinweis: Du musst im [Ziel 8](#objectives-objective8) sein, um durch die Empfindlichkeitserkennung/[Autosens](#Open-APS-features-autosens) die abzugebende Insulinmenge automatisch anpassen zu lassen. So lange Du diese Ziel (objective) noch nicht erreicht hast, wird der Autosens-Prozentsatz bzw. die Autosens-Kurve nur zu Deiner Information angezeigt. AAPS nimmt keine Änderungen vor.
 
 ### Resorptions-Einstellungen
-**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Dieser Wert wird nur dann verwendet, wenn keine **CGM**-Werte empfangen werden oder körperliche Aktivitäten den Glukosewert-Anstieg „kompensieren“, den **AAPS** normalerweise zur Berechnung des Kohlenhydratabbaus verwendet. So lange der [Kohlenhydratabbau](../DailyLifeWithAaps/CobCalculation.md) nicht dynamisch aus den Veränderungen des Glukosewerts ermittelt werden kann, wird ein Standardwert für den Abbau angesetzt. Im Prinzip ist es eine Notlauffunktion.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Du musst nichts von Hand ändern, wenn Du das Sensitivitäts-Modul oder den Algorithmus wechselst. Siehe [min_5m_carbimpact](#Preferences-min_5m_carbimpact). So lange der [Kohlenhydratabbau](../DailyLifeWithAaps/CobCalculation.md) nicht dynamisch aus den Veränderungen des Glukosewerts ermittelt werden kann, wird ein Standardwert für den Abbau angesetzt. Im Prinzip ist es eine Notlauffunktion.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Wähle den gewünschten APS-Algorithmus für Therapie-Anpassungen. Mit **Plugin 
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Experimenteller Algorithmus für fortgeschrittene Anwender. Er wird erst angezeigt, wenn die Ziele abgeschlossen sind.
 
-If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Beim Wechsel vom AMA- zum SMB-Algorithmus musst Du _min_5m_carbimpact_ nicht von Hand ändern: Die SMB-Einstellung ist eine eigene Einstellung mit dem eigenen Standardwert **8**. Du findest sie unter [Einstellungen → Resorptions-Einstellungen](#Preferences-min_5m_carbimpact).
 
 ## Loop
 
