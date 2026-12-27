@@ -20,12 +20,12 @@ Dotyczy to tylko **tarcz zegarka** – **komplikacje**, kafelki i funkcje zdalne
 
 Tabela poniżej pokazuje, jak zmiana Google wpływa na tarcze AAPS (stary silnik) w poszczególnych wersjach Wear OS:
 
-| Wersja Wear OS          | Bazowy Android | Poziom API | Wpływ na tarcze AAPS (stary silnik)                                                                                                                                                                                |
-| ----------------------- | -------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wear OS 6               | Android 16     | 36         | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
-| Wear OS 5               | Android 14     | 34         | **Poważny** – tryb aktywny (interaktywny) często nie działa, komplikacje się zawieszają, animacje się zatrzymują                                                                                                   |
-| Wear OS 4               | Android 13     | 33         | **Umiarkowany** – ograniczanie działania, pominięte aktualizacje, częściowe awarie                                                                                                                                 |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11     | 30         | **Niski** – stary silnik jest nadal obsługiwany                                                                                                                                                                    |
+| Wersja Wear OS          | Bazowy Android | Poziom API | Wpływ na tarcze AAPS (stary silnik)                                                                                                                                                                                 |
+| ----------------------- | -------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16     | 36         | **Starsze tarcze nie są już dostępne** — AAPS instaluje zamiast nich [tarczę w formacie Watch Face Format](#wearos-aaps-v4-watchface): twoją własną tarczę, tarczę z komplikacjami AAPS V4 albo tarczę z przeglądem |
+| Wear OS 5               | Android 14     | 34         | **Poważny** – tryb aktywny (interaktywny) często nie działa, komplikacje się zawieszają, animacje się zatrzymują                                                                                                    |
+| Wear OS 4               | Android 13     | 33         | **Umiarkowany** – ograniczanie działania, pominięte aktualizacje, częściowe awarie                                                                                                                                  |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11     | 30         | **Niski** – stary silnik jest nadal obsługiwany                                                                                                                                                                     |
 
 Jeśli Twój zegarek ma wersję, na której tarcze AAPS działają niepewnie, możesz zamiast tego pokazywać dane AAPS przez **komplikacje** na zgodnej tarczy albo użyć [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) z komplikacją, zasilanego przez wtyczkę [Zewnętrzne aplikacje towarzyszące](#external-companion-apps) w **AAPS**. Na **Wear OS 6 i nowszych** AAPS instaluje zastępczą tarczę zbudowaną w nowym formacie – zobacz poniżej.
 
@@ -33,21 +33,21 @@ Jeśli Twój zegarek ma wersję, na której tarcze AAPS działają niepewnie, mo
 
 ### Wear OS 6 i nowsze – tarcza instalowana przez AAPS
 
-Zegarki z **Wear OS 6 lub nowszym** nie mogą używać klasycznych tarcz AAPS jako tarcz zegarka. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
+Zegarki z **Wear OS 6 lub nowszym** nie mogą używać klasycznych tarcz AAPS jako tarcz zegarka. Dla tych zegarków aplikacja AAPS na zegarek ma trzy tarcze zbudowane w nowym formacie Google **Watch Face Format**. Wear OS pozwala aplikacji zainstalować tylko **jedną** tarczę, więc wybierasz, która jest na zegarku:
 
 - **Własna tarcza** (domyślnie): pokazuje własną tarczę załadowaną z telefonu przyciskiem **Załaduj Tarczę** (zobacz [Zmiana na tarczę AAPS](#WearOS_changing-to-AAPS-watchface)). Zegarek rysuje Twój projekt jako obrazek, więc każda istniejąca własna tarcza działa. Miejsca na komplikacje, które może mieć własna tarcza, **nie są dostępne** na tym obrazku, bo Wear OS przekazuje dane komplikacji tylko do prawdziwej tarczy zegarka. Przytrzymaj tarczę, aby dojść do jej jedynego ustawienia: czy wyświetlacz zawsze włączony (always-on) pokazuje zwykły zegar, czy Twój przyciemniony projekt.
 - **Tarcza z komplikacjami** (tarcza **AAPS V4**): jej **siedem miejsc na komplikacje** jest **wstępnie ustawionych z danymi AAPS**: wartość glikemii, IOB, COB, [komplikacja Wykres glikemii](#Watchfaces-complications), dawka bazowa / cel tymczasowy oraz ikona **Tryb pracy** w lewym górnym miejscu (stuknij ją, aby zmienić tryb pętli z zegarka). Stuknij godzinę na górze, aby otworzyć aplikację alarmów zegarka. W edytorze tarczy możesz zmienić, co pokazuje każde miejsce.
-- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
+- **Tarcza z przeglądem** {bdg-info}`AAPS 4.0.2+`: prosta, czytelna tarcza, która wygląda jak ekran główny na telefonie. Pokazuje koło BG, IOB, COB i jeden wiersz o tym, co pętla robi teraz z insuliną. Zobacz [Tarcza z przeglądem](#wearos-overview-watchface).
 
-You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. Ta karta jest widoczna tylko wtedy, gdy połączony jest zegarek z Wear OS 6 lub nowszym.
+Wybierasz na telefonie: otwórz wtyczkę **Wear** i spójrz pod **Tarcza zainstalowana na zegarku**. Ta karta jest widoczna tylko wtedy, gdy połączony jest zegarek z Wear OS 6 lub nowszym.
 
-{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+{bdg-info}`AAPS 4.0.2+` Każda tarcza ma kartę z obrazkiem podglądu i krótkim opisem. Przesuń palcem w bok, aby zobaczyć pozostałe karty. Karta tarczy, która jest na zegarku, ma ramkę i tekst **Na zegarku**. Aby zmienić tarczę, dotknij **Użyj na zegarku** na innej karcie. (**AAPS** 4.0.1 i starsze pokazują listę z dwiema pierwszymi tarczami.)
 
-![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+![Wtyczka Wear z kartami tarcz, na zegarku jest Tarcza z przeglądem](../images/wearos/wear_plugin_watchface_cards.png)
 
-**AAPS** prosi o potwierdzenie, bo zegarek od razu zmienia tarczę. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+**AAPS** prosi o potwierdzenie, bo zegarek od razu zmienia tarczę. Gdy zmieniasz **Tarczę z komplikacjami** lub **Tarczę z przeglądem** na inną tarczę, komplikacje zmienione w edytorze tarczy wracają do ustawień domyślnych. Potwierdzenie o tym informuje. Przyciski własnej tarczy (**Załaduj Tarczę** i pozostałe) są widoczne tylko wtedy, gdy widoczna jest karta **Własna tarcza**. Jeśli załadujesz własną tarczę, gdy na zegarku jest inna tarcza, **AAPS** przypomni ci, aby wybrać **Własna tarcza**.
 
-A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
+Karta może pokazywać **Zaktualizuj AAPS na zegarku, aby używać tej tarczy** w miejscu przycisku. Wtedy aplikacja **AAPS** na zegarku jest starsza niż ta na telefonie. Zainstaluj na zegarku tę samą wersję **AAPS Wear**.
 
 - Wybrana tarcza jest **instalowana i włączana automatycznie** przy pierwszym uruchomieniu aplikacji AAPS na takim zegarku i jest **aktualizowana automatycznie** razem z aplikacją na zegarek.
 - Jeśli usuniesz tarczę, na dole **menu głównego** aplikacji AAPS na zegarku pojawi się pozycja **Zainstaluj tarczę** – stuknij ją, aby zainstalować tarczę ponownie.
@@ -87,40 +87,40 @@ Jeśli w **Ustawienia** > **Bezpieczeństwo i prywatność** jest ustawiony **Ty
 
 (wearos-overview-watchface)=
 
-### Overview watchface
+### Tarcza z przeglądem
 
 {bdg-info}`AAPS 4.0.2+`
 
-The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+**Tarcza z przeglądem** to prosta, czytelna tarcza. Wygląda jak ekran główny na telefonie, więc nie musisz uczyć się dwóch różnych widoków. Jak umieścić ją na zegarku, zobacz [tarcza instalowana przez AAPS](#wearos-aaps-v4-watchface).
 
-| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+| Tarcza                                                          | Węglowodany na później                                                                                 | Ekran zawsze włączony                                                                                 |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| ![Tarcza z przeglądem](../images/wearos/overview_watchface.png) | ![Tarcza z przeglądem z węglowodanami na później](../images/wearos/overview_watchface_carbs_later.png) | ![Tarcza z przeglądem na ekranie zawsze włączonym](../images/wearos/overview_watchface_always_on.png) |
 
-What it shows:
+Co pokazuje:
 
-- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
-- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
-- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
-- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+- **Koło BG** z ekranu głównego: wartość glukozy, delta, wiek odczytu i trend. Strzałka trybu pracy i znacznik SMB są na pierścieniu, tak jak na telefonie.
+- **IOB** i **COB** pod kołem. Węglowodany wpisane na późniejszy czas są pokazane w miejscu nazwy **COB**, na przykład „32 g później”.
+- **Insulina teraz**: jeden wiersz o tym, co pętla robi teraz z insuliną. Pokazuje bazę tymczasową w % i ostatni SMB. Gdy pętla nie działa (wstrzymana, odłączona lub wyłączona), pokazuje pozostały czas. Dla trybu bez końca pokazuje nazwę trybu.
+- **Dwa paski boczne** przy krawędzi ekranu. Domyślnie lewy pasek pokazuje baterię telefonu z **AAPS**, a prawy pasek insulinę pozostałą w zbiorniku.
 
-A tap opens the related screen of the watch app:
+Dotknięcie otwiera odpowiedni ekran aplikacji na zegarku:
 
-| Tap on                 | Opens                 |
-| ---------------------- | --------------------- |
-| The BG circle          | _Wykres glikemii_     |
-| The running mode arrow | _Running mode picker_ |
-| IOB                    | _Bolus_               |
-| COB                    | _Wizard_              |
-| The insulin now line   | _Loop Status_         |
+| Dotknięcie            | Otwiera                   |
+| --------------------- | ------------------------- |
+| Koło BG               | _Wykres glikemii_         |
+| Strzałka trybu pracy  | _Okno wyboru trybu pracy_ |
+| IOB                   | _Bolus_                   |
+| Węgle                 | _Kreator_                 |
+| Wiersz insulina teraz | _Status pętli_            |
 
-These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+Tak działają dotknięcia, gdy **Akcja po kliknięciu komplikacji** ma wartość **Domyślnie**, zobacz [Ustawienia komplikacji](#WearOsSmartwatch-complication-settings). Gdy **Sterowanie z zegarka** jest wyłączone w telefonie, strzałka trybu pracy, IOB i COB otwierają menu główne.
 
-**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+**Paski boczne.** Przytrzymaj tarczę, dotknij **Dostosuj** i wybierz źródło danych dla **Po lewej stronie koła** i **Po prawej stronie koła**. Pasek boczny pokazuje komplikację, która ma wskaźnik, na przykład [Bateria uploadera/telefonu lub Zbiornik](#Watchfaces-complications). Działa też wskaźnik samego zegarka, na przykład bateria zegarka. Zmienić można tylko dwa paski boczne. Pozostałe części tarczy są stałe.
 
-**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+**Ekran zawsze włączony.** Ekran zawsze włączony pokazuje godzinę i to samo koło BG, przyciemnione, z odczytem w kolorze białym. Dwa przełączniki w edytorze tarczy pokazują lub ukrywają pozostałe części: **Zawsze włączony: IOB i COB** oraz **Zawsze włączony: insulina teraz**. Oba są domyślnie włączone. Paski boczne nie są pokazywane na ekranie zawsze włączonym. Wiek odczytu rośnie sam, także gdy zegarek śpi.
 
-**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
+**Stare dane.** Odczyt starszy niż 12 minut jest przekreślony. Gdy zegarek przez 12 minut nie dostał danych z telefonu, strzałka trybu pracy i znacznik SMB znikają. Wiersz insulina teraz jest wtedy pusty, a IOB i COB pokazują „--”.
 
 ### Wear OS 3
 
