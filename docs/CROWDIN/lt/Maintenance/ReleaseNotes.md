@@ -741,7 +741,9 @@ Išleidimo data: 23-10-2023
 - testų sutvarkymas @ryanhaining @MilosKozak
 - daugiau kaip 110 tūkst. naujų kodo eilučių, pakeista 240 tūkst. eilučių, pakeisti 6884 failai
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Svarbios pastabos apie v3 ir v1 API naudojimą Nightscout su AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Svarbios pastabos apie v3 ir v1 API naudojimą Nightscout su AAPS**
 
 v1 yra senasis protokolas, naudojamas duomenims tarp NS svetainės ir NS serverio keistis. Jis turi daug apribojimų
 - v1 siunčia tik 2 dienų duomenis
@@ -806,7 +808,9 @@ Išleidimo data: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Versija 2.8.1.1**
 
