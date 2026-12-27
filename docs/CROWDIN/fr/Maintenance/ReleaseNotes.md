@@ -94,7 +94,7 @@ Le téléphone principal ne prend plus les traitements, les cibles temporaires, 
 - [Scénarios](../DailyLifeWithAaps/Scenes.md) @MilosKozak :
   - Un scénario en cours gère la cible temporaire et le profil : ils ne peuvent pas être changés en dehors du scénario, sauf une cible temporaire Hypo ([Ce que vous ne pouvez pas changer pendant qu'un scénario est en cours](#scenes-locks))
   - Le scénario en cours peut être modifié pendant qu'il fonctionne ; son pourcentage du profil change par pas de 5 ([Modifier le scénario en cours](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - La carte **Temporaire** démarre un scénario à partir de valeurs que vous réglez pour un certain temps, sans l'enregistrer dans votre liste de scénarios ([Le scénario Temporaire](#scenes-ongoing))
   - Un scénario garde sa propre valeur cible. **Charger la cible depuis** copie la cible d'un préréglage de cible temporaire
 - [Automatisation](../DailyLifeWithAaps/Automations.md) : nouvelle action **Arrêter le scénario** @olorinmaia
 - Écran principal @MilosKozak :
