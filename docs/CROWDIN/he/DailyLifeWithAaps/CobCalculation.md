@@ -22,6 +22,7 @@
 
 פחמימות ייספגו גם בשיטות המתוארות להלן, בהתאם לאלגוריתם הרגישות שנבחר ב-**AAPS** של המשתמש.
 
+(cob-calculation-oref1)=
 ## רגישות לפחמימות - Oref1
 
 פחמימות שלא נספגו מוסרות לאחר הזמן שנקבע:
@@ -35,12 +36,17 @@
 צילום המסך שלמעלה הוא מגרסה קודמת של **AAPS**. ב-**AAPS** 4 הגרפים נראים מעט שונה, אבל גרף ה-**COB** מציג את אותו המידע.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## רגישות לפחמימות - WeightedAverage
 
 הספיגה מחושבת כך ש-COB = 0 לאחר הזמן שנקבע:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 אם נעשה שימוש בספיגת פחמימות מזערית (min_5m_carbimpact) במקום בערך המחושב מסטיות **הסוכר בדם (BG)**, מופיעה נקודה כתומה בגרף ה-**COB**.
 
@@ -72,7 +78,8 @@
 - ייתכן שהמשתמש העריך את כמות הפחמימות ביתר בעת הזנתן.
 - פעילות או אימון לאחר הארוחה הקודמת שלכם.
 - נדרשת התאמה של I:C.
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- הערך של [min_5m_carbimpact](#Preferences-min_5m_carbimpact) שגוי (ברירת המחדל היא 8 עם SMB, ו-3 עם AMA).
 
 
 ## תיקון ידני של פחמימות שנרשמו
