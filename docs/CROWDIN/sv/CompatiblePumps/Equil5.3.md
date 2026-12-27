@@ -16,17 +16,17 @@ De här instruktionerna beskriver hur du ställer in insulinpumpen Equil.
 * Byte till/från sommartid och byte av tidszon måste du göra manuellt.
 
 ## Krav på hårdvara och programvara
-* **Compatible Equil hardware**
+* **Kompatibel Equil-hårdvara**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** stöder pumparna i den här tabellen. Serienumret och firmwareversionen kontrolleras när du parkopplar pumpen:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Serienumret börjar med | Firmware        |
+  | ---------------------- | --------------- |
+  | A, D, 0, 1 eller 3     | 5.3 eller högre |
+  | A                      | 2.x             |
+  | 6, 7, 8 eller 9        | 1.0 eller högre |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Alla andra pumpar nekas vid parkopplingen med meddelandet ”*AAPS stödjer inte denna pump eller denna firmwareversion*”. Om en sådan pump redan är parkopplad fortsätter den att gå, men **AAPS** visar samma meddelande när du startar ett reservoarbyte och startar inte fyllningen.
 
 * **AAPS** byggd och installerad enligt instruktionerna i [Bygga APK](../SettingUpAaps/BuildingAaps.md)
 
