@@ -32,9 +32,11 @@ Ako je vaša stranica smještena na Azureu, mnogi su primijetili da su se proble
 
 Zaobilazno rješenje za probleme s vezom na Azureu je da u Application settings postavite HTTP protocol na 2.0 i Websockets na ON
 
-    {admonition} Daljinsko upravljanje treba WebSockets
-    :class: important
-    WebSockets su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona. Glavni telefon koristi ga samo dok je uključeno **Dopusti upravljanje s klijenta**. Ako se WebSocket veza stalno prekida, daljinsko upravljanje ne radi. Sinkronizacija podataka i dalje radi, ali sporije. Vaš Nightscout poslužitelj mora podržavati WebSockets.
+```{important}
+**Daljinsko upravljanje treba WebSockets**
+
+WebSockets su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona. Glavni telefon koristi ga samo dok je uključeno **Dopusti upravljanje s klijenta**. Ako se WebSocket veza stalno prekida, daljinsko upravljanje ne radi. Sinkronizacija podataka i dalje radi, ali sporije. Vaš Nightscout poslužitelj mora podržavati WebSockets.
+```
 
 * Nema očitanja GUK-a iz Nightscouta
 
