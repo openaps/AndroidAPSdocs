@@ -11,7 +11,7 @@ Le changement physique de la cartouche ou du réservoir ne peut pas se faire dep
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Guide pour changer à la fois le réservoir de la pompe et la canule
 
-1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
+1. Dans **AAPS**, déconnectez la pompe : appuyez sur le cercle de glycémie de l'écran principal pour ouvrir le [mode de fonctionnement](#AapsScreens-loop-status) et choisissez **Déconnecter la pompe** pour 1 heure. La flèche autour du cercle de glycémie devient grise avec un symbole pause, et la pilule de profil indique que la pompe est déconnectée.
 
 2. Changez physiquement le réservoir d'insuline : déconnectez physiquement votre pompe du corps, puis changez le réservoir/la cartouche et la canule selon les instructions du fabricant.
 
@@ -51,7 +51,7 @@ Dans les cas moins évidents de problèmes de délivrance d'insuline, _par ex._ 
 (pumps-cannulas-disconnecting)=
 ## Déconnecter la pompe pour la douche ou une activité
 
-Si vous retirez votre pompe pour la douche, le bain, la natation, un sport de contact ou d'autres activités, vous devez indiquer à **AAPS** qu'aucune insuline n'est délivrée, pour que l'IA reste correcte. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Si l'activité dure plus longtemps que prévu, ouvrez à nouveau la même boîte de dialogue et choisissez une nouvelle durée sous **Déconnecter la pompe** : la déconnexion est prolongée et la nouvelle durée commence maintenant. Vous n'avez pas besoin de reconnecter d'abord.
+Si vous retirez votre pompe pour la douche, le bain, la natation, un sport de contact ou d'autres activités, vous devez indiquer à **AAPS** qu'aucune insuline n'est délivrée, pour que l'IA reste correcte. La pompe peut être déconnectée depuis le [mode de fonctionnement](#AapsScreens-loop-status) de l'écran principal : appuyez sur le cercle de glycémie et choisissez **Déconnecter la pompe** avec la durée voulue. Si l'activité dure plus longtemps que prévu, ouvrez à nouveau la même boîte de dialogue et choisissez une nouvelle durée sous **Déconnecter la pompe** : la déconnexion est prolongée et la nouvelle durée commence maintenant. Vous n'avez pas besoin de reconnecter d'abord.
 
 Comme vous ne recevez pas d'insuline pendant que la pompe est déconnectée, vous devez la reconnecter toutes les deux heures pour rattraper le basal manquant. Vous pouvez le faire en vous reconnectant et en faisant un bolus des quantités de basal manquantes (_par ex._ des deux dernières heures) avant de vous déconnecter à nouveau. Cela aide à éviter un manque d'insuline grave, qui pourrait provoquer une acidocétose diabétique (ACD). S'il n'est pas pratique de reconnecter la pompe pendant l'activité (site de la canule couvert par une combinaison de plongée, _etc._), pensez plutôt à une injection au stylo. Cette injection manuelle peut être enregistrée dans **AAPS**, et pas forcément au moment de l'injection (notez simplement l'heure de l'injection) : vous pouvez déclarer l'insuline et indiquer l'heure réelle de l'injection quand vous reconnectez la pompe.
 
