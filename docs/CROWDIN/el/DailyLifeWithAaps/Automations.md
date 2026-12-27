@@ -272,25 +272,25 @@
 
 * καμία. Όσο οι συνθήκες ενός κανόνα με αυτή την ενέργεια ισχύουν, το **AAPS** δεν ελέγχει τους κανόνες που βρίσκονται κάτω από αυτόν στη λίστα. Μόλις οι συνθήκες του δεν ισχύουν πια, οι κανόνες από κάτω ελέγχονται κανονικά. Προσθέστε την σε έναν κανόνα που πρέπει να έχει προτεραιότητα από τους κανόνες κάτω από αυτόν (δείτε [τη σειρά των Αυτοματισμών](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Ενέργειες:** **Εκτέλεση σεναρίου**, **Διακοπή σεναρίου**, **Ενεργοποίηση σεναρίου**, **Απενεργοποίηση σεναρίου** (στην ομάδα **Σενάρια**)
 
 **Επιλογές:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* επιλέξτε το [σενάριο](Scenes.md) που θα εκτελεστεί, θα διακοπεί, θα ενεργοποιηθεί ή θα απενεργοποιηθεί.
+* Η **Διακοπή σεναρίου** τερματίζει το επιλεγμένο σενάριο μόνο αν είναι το σενάριο που εκτελείται τώρα. Αν εκτελείται άλλο σενάριο, αυτό μένει ως έχει, και ο κανόνας παραλείπεται όσο το επιλεγμένο σενάριο δεν εκτελείται. Το σενάριο τερματίζεται σαν να το είχατε σταματήσει εσείς: το επόμενο σενάριό του δεν ξεκινά.
+* Όσο εκτελείται ένα [σενάριο](Scenes.md), αυτό ελέγχει τον προσωρινό στόχο και το προφίλ. Οι ενέργειες που ξεκινούν ή σταματούν έναν προσωρινό στόχο, αλλάζουν το προφίλ ή αλλάζουν το ποσοστό προφίλ χρειάζονται τότε «δεν εκτελείται σενάριο», εκτός αν μια ενέργεια **Διακοπή σεναρίου** βρίσκεται πριν από αυτές στον ίδιο κανόνα.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Η σειρά των ενεργειών σε έναν κανόνα
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Οι ενέργειες ενός κανόνα εκτελούνται με τη σειρά της λίστας. Όταν ένας κανόνας έχει περισσότερες από μία ενέργειες, κάθε ενέργεια έχει μια λαβή: πατήστε την παρατεταμένα για να σύρετε την ενέργεια πάνω ή κάτω.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Η σειρά έχει σημασία για τις **Προϋποθέσεις** που προσθέτει το **AAPS** σε έναν κανόνα. Μια προηγούμενη ενέργεια μπορεί να τερματίσει αυτό που μια επόμενη χρειάζεται να έχει τερματιστεί:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Λήξη προσ. στόχου* και μετά *Έναρξη προσ. στόχου*: ο κανόνας εκτελείται και όσο εκτελείται ένας προσωρινός στόχος, επειδή η πρώτη ενέργεια τον τερματίζει.
+* *Διακοπή σεναρίου* και μετά *Εκτέλεση σεναρίου* (ή μια ενέργεια προσωρινού στόχου ή προφίλ): ο κανόνας εκτελείται και όσο εκτελείται το πρώτο σενάριο. Έτσι ένας κανόνας μπορεί να αλλάζει σενάρια.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Οι προϋποθέσεις που φαίνονται κάτω από τον κανόνα ακολουθούν κάθε μετακίνηση. Κάθε προϋπόθεση ελέγχεται ξανά ακριβώς πριν εκτελεστεί η ενέργειά της. Αν μια προηγούμενη ενέργεια δεν πέτυχε αυτό που χρειαζόταν, ο κανόνας σταματά εκεί και το [Ημερολόγιο Αυτοματισμού](#Automations-automation-logs) αναφέρει τον λόγο, για παράδειγμα *Σταμάτησε, δεν είναι αληθής τώρα: Δεν υπάρχει Προσωρινός Στόχος*.
 
 Αφού προσθέσετε την «Ενέργεια», πρέπει να αλλάξετε τις προεπιλεγμένες τιμές στον αριθμό που θέλετε, πατώντας πάνω τους και αλλάζοντάς τες.
 
@@ -380,7 +380,7 @@ The preconditions shown under the rule follow each move. Each precondition is ch
 
 Σημείωση: Η εκτέλεση της εξαγωγής καταγράφεται στο Careportal
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Η ενέργεια περιμένει μέχρι η εξαγωγή να φτάσει σε κάθε θέση που επιλέξατε (τοπικά, αποθήκευση cloud ή και τα δύο). Αν μια θέση αποτύχει, η ενέργεια αποτυγχάνει και το μήνυμα αναφέρει ποια, για παράδειγμα «*Οι ρυθμίσεις εξήχθησαν τοπικά, αλλά η εξαγωγή στο cloud ΑΠΕΤΥΧΕ!*».
 
 ### Αυτόματες εξαγωγές: Ενεργοποίηση Pod (μόνο για αντλίες patch)
 
