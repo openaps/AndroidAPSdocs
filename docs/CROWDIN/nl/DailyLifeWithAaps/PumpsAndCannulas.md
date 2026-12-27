@@ -11,7 +11,7 @@ Een ampul/reservoir fysiek wisselen kan niet via **AAPS** en moet direct op de p
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Handleiding voor het wisselen van zowel het pompreservoir als de canule
 
-1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
+1. Koppel de pomp af in **AAPS**: tik op de BG-cirkel op het hoofdscherm om de [loopmodus](#AapsScreens-loop-status) te openen en selecteer **Verbreek verbinding met de pomp** voor 1 uur. De pijl rond de BG-cirkel wordt grijs met een pauzeteken, en de profielpil toont dat de pomp is ontkoppeld.
 
 2. Wissel het insulinereservoir fysiek: koppel je pomp fysiek af van je lichaam en wissel het reservoir/de ampul en de canule volgens de instructies van de fabrikant.
 
@@ -51,7 +51,7 @@ Bij minder duidelijke problemen met de insulinetoediening, _bijv._ lekkage, vers
 (pumps-cannulas-disconnecting)=
 ## De pomp afkoppelen om te douchen of te sporten
 
-Als je je pomp afkoppelt om te douchen, in bad te gaan, te zwemmen, voor contactsporten of andere activiteiten, moet je **AAPS** laten weten dat er geen insuline wordt gegeven, zodat de IOB juist blijft. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Duurt de activiteit langer dan gepland, open dan hetzelfde venster opnieuw en kies een nieuwe tijdsduur onder **Verbreek verbinding met de pomp**: de afkoppeling wordt verlengd en de nieuwe tijdsduur begint vanaf nu. Je hoeft de pomp niet eerst weer aan te koppelen.
+Als je je pomp afkoppelt om te douchen, in bad te gaan, te zwemmen, voor contactsporten of andere activiteiten, moet je **AAPS** laten weten dat er geen insuline wordt gegeven, zodat de IOB juist blijft. Je kunt de pomp afkoppelen via de [loopmodus](#AapsScreens-loop-status) op het hoofdscherm: tik op de BG-cirkel en selecteer **Verbreek verbinding met de pomp** met de duur die je nodig hebt. Duurt de activiteit langer dan gepland, open dan hetzelfde venster opnieuw en kies een nieuwe tijdsduur onder **Verbreek verbinding met de pomp**: de afkoppeling wordt verlengd en de nieuwe tijdsduur begint vanaf nu. Je hoeft de pomp niet eerst weer aan te koppelen.
 
 Je krijgt geen insuline zolang de pomp is afgekoppeld. Koppel de pomp daarom elke twee uur weer aan om de gemiste basaal in te halen. Je kunt dit doen door de pomp aan te sluiten, de gemiste basaal (_bijv._ van de laatste twee uur) als bolus te geven en daarna weer af te koppelen. Dit helpt om een ernstig tekort aan insuline te voorkomen, dat kan leiden tot diabetische ketoacidose (DKA). Als het lastig is om de pomp tijdens de activiteit weer aan te sluiten (de plek van de canule zit bijvoorbeeld onder een wetsuit _enz._), overweeg dan een injectie met een pen. Deze injectie met de hand kun je vastleggen in **AAPS**. Dat hoeft niet op het moment van de injectie (schrijf alleen de tijd van de injectie op), want je kunt de insuline vastleggen en de tijd terugzetten naar het echte tijdstip als je de pomp weer aankoppelt.
 
