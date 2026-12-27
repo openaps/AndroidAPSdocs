@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Pagrindinis ekranas
 
@@ -58,7 +60,9 @@ KG reikšmės spalva rodo, ar ji yra nustatytame [intervale](#Preferences-range-
 
 ![KG apskritimas tikslinėse ribose, žalias](../images/main/Home_Delta.png) ![KG apskritimas virš ribų, geltonas](../images/main/Home_Delta_high.png) ![KG apskritimas žemiau ribų, raudonas](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Ciklo būsena
 
@@ -137,31 +141,37 @@ Pompa atjungta – likęs laikas rodomas juostelėje. Terapijos mygtukai lieka Q
 
 Po kiekvieno pasirinkimo reikia patvirtinimo.
 
-```{admonition} Aliarmas: pompa nepriėmė nulinės laikinos bazės :class: warning Kol pompa atjungta, **AAPS** pompoje palaiko nulinę laikiną bazę ir vėl ją nustato, jei jos nėra. Jei po 10 minučių to vis dar nepavyksta, **AAPS** įjungia skubų aliarmą: *„Pompa nepriėmė nulinės laikinos bazės. Bazinis insulinas vis dar gali būti tiekiamas. Patikrinkite pompą.“* Aliarmas kartojamas kas 15 minučių, kol nulinė laikina bazė nustatoma arba atjungimas baigiasi. Jei jį matote, patikrinkite pompą: ji gali tiekti valandinės bazės insuliną, nors **AAPS** rodo, kad ji atjungta.
+```{warning}
+**Aliarmas: pompa nepriėmė nulinės laikinos bazės**
 
-    <br />Pastaba: siūlomi režimai priklauso nuo jūsų pažangos [Mokymo etapuose](../SettingUpAaps/CompletingTheObjectives.md) – Uždaras ciklas ir LGS tampa prieinami tik juos įvykdžius.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### KG įspėjamasis ženklas
-    
-    Jei **AAPS** aptinka gaunamų KG rodmenų problemą, pagrindinio ekrano apatinėje juostoje atsiranda nuoroda į jūsų glikemijos šaltinį (pavadinta jo vardu, pvz., **xDrip+**) su raudonu įspėjimo ženkleliu. Bakstelėkite ją, kad atidarytumėte [glikemijos šaltinio ekraną](#aaps-screens-bg-source).
-    
-    ##### Pasikartojantys KG duomenys
-    
-    Raudonas įspėjamasis ženklas reiškia, kad turite nedelsdami imtis veiksmų: gaunate **pasikartojančius KG duomenis**, dėl kurių ciklas negali tinkamai veikti. Iš pasikartojančių rodmenų **AAPS** negali patikimai apskaičiuoti jūsų KG tendencijos, todėl nustoja koreguoti.
-    
-    Jei jūsų ciklas buvo uždaras, **AAPS** perjungia jį į režimą [Stabdymas esant žemai glikemijai (LGS)](#KeyAapsFeatures-LGS): rodyklė aplink KG apskritimą tampa violetinė, o juostelėje rodoma **LGS**.
-    
-      ![Dubliuojami KG duomenys: LGS ciklo piktograma ir glikemijos šaltinio spartusis mygtukas su raudonu įspėjamuoju ženkleliu](../images/bg_warn_red.png)
-    
-    Bakstelėkite KG apskritimą: viršuje esanti kortelė **Apribojimai** nurodo priežastį: „BgQualityCheck: Įjungtas LGS režimas dėl dubliuojamų gliukozės duomenų“.
-    
-      ![Veikimo režimo langas: LGS dėl dubliuojamų reikšmių](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Jūsų ciklas veikia stabdymo esant žemai glikemijai režimu
-    :class: note
-    Ciklas toliau veikia, bet tik saugo jus nuo hipoglikemijos: **AAPS** vis dar gali sumažinti arba sustabdyti valandinę bazę, bet neleis jokio korekcinio insulino, kol neišspręsite šios problemos!
-    
+Kol pompa atjungta, **AAPS** pompoje palaiko nulinę laikiną bazę ir vėl ją nustato, jei jos nėra. Jei po 10 minučių to vis dar nepavyksta, **AAPS** įjungia skubų aliarmą: *„Pompa nepriėmė nulinės laikinos bazės. Bazinis insulinas vis dar gali būti tiekiamas. Patikrinkite pompą.“* Aliarmas kartojamas kas 15 minučių, kol nulinė laikina bazė nustatoma arba atjungimas baigiasi. Jei jį matote, patikrinkite pompą: ji gali tiekti valandinės bazės insuliną, nors **AAPS** rodo, kad ji atjungta.
+```
+
+Pastaba: siūlomi režimai priklauso nuo jūsų pažangos [Mokymo etapuose](../SettingUpAaps/CompletingTheObjectives.md) – Uždaras ciklas ir LGS tampa prieinami tik juos įvykdžius.
+
+(aaps-screens-bg-warning-sign)=
+
+#### KG įspėjamasis ženklas
+
+Jei **AAPS** aptinka gaunamų KG rodmenų problemą, pagrindinio ekrano apatinėje juostoje atsiranda nuoroda į jūsų glikemijos šaltinį (pavadinta jo vardu, pvz., **xDrip+**) su raudonu įspėjimo ženkleliu. Bakstelėkite ją, kad atidarytumėte [glikemijos šaltinio ekraną](#aaps-screens-bg-source).
+
+##### Pasikartojantys KG duomenys
+
+Raudonas įspėjamasis ženklas reiškia, kad turite nedelsdami imtis veiksmų: gaunate **pasikartojančius KG duomenis**, dėl kurių ciklas negali tinkamai veikti. Iš pasikartojančių rodmenų **AAPS** negali patikimai apskaičiuoti jūsų KG tendencijos, todėl nustoja koreguoti.
+
+Jei jūsų ciklas buvo uždaras, **AAPS** perjungia jį į režimą [Stabdymas esant žemai glikemijai (LGS)](#KeyAapsFeatures-LGS): rodyklė aplink KG apskritimą tampa violetinė, o juostelėje rodoma **LGS**.
+
+![Dubliuojami KG duomenys: LGS ciklo piktograma ir glikemijos šaltinio spartusis mygtukas su raudonu įspėjamuoju ženkleliu](../images/bg_warn_red.png)
+
+Bakstelėkite KG apskritimą: viršuje esanti kortelė **Apribojimai** nurodo priežastį: „BgQualityCheck: Įjungtas LGS režimas dėl dubliuojamų gliukozės duomenų“.
+
+![Veikimo režimo langas: LGS dėl dubliuojamų reikšmių](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Jūsų ciklas veikia stabdymo esant žemai glikemijai režimu**
+
+Ciklas toliau veikia, bet tik saugo jus nuo hipoglikemijos: **AAPS** vis dar gali sumažinti arba sustabdyti valandinę bazę, bet neleis jokio korekcinio insulino, kol neišspręsite šios problemos!
+```
 
 Turite išsiaiškinti, kodėl gaunate pasikartojančias KG reikšmes:
 
@@ -179,9 +189,11 @@ Tačiau kai dublikatų daug, gali būti paprasčiau
 * atkurkite pradinę duomenų bazę (reset) meniu Servisas ir
 * vėl [importuokite savo nustatymus](../Maintenance/ExportImportSettings.md)
 
-    {admonition} Patys vėl įjunkite uždarą ciklą
-    :class: important
-    Kai dublikatų nebelieka, **AAPS** pats negrįžta į **Uždaro ciklo** režimą. Pagrindiniame ekrane bakstelėkite KG apskritimą ir vėl pasirinkite **Uždaras ciklas**.
+```{important}
+**Patys vėl įjunkite uždarą ciklą**
+
+Kai dublikatų nebelieka, **AAPS** pats negrįžta į **Uždaro ciklo** režimą. Pagrindiniame ekrane bakstelėkite KG apskritimą ir vėl pasirinkite **Uždaras ciklas**.
+```
 
 ##### Nekintantys KG duomenys
 
@@ -451,7 +463,9 @@ Bazė piešiama KG grafiko apačioje blyškesne mėlyna spalva, kad liktų po ž
 
 Ji pagrįsta tikėtinu glikemijos sumažėjimu dėl jūsų organizme esančio insulino, jei nebūtų kitų veiksnių (pvz., angliavandenių).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Skiltis E – papildomi grafikai
 
@@ -623,7 +637,9 @@ Bakstelėkite burbulą, kad atidarytumėte skydelį **Pranešimas**. Prie kiekvi
 
 ![Pranešimų skydelis su vienu pranešimu ir jo mygtuku Atmesti](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Boluso patarėjas
 
