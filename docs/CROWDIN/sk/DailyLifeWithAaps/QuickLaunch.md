@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Rýchle spustenie (panel rýchlych akcií v prehľade)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Lišta Rýchleho spustenia
 
 **Rýchle spustenie** je malý **panel rýchlych akcií**, ktorý sa vznáša v dolnej časti prehľadu **AAPS**, tesne nad dolnou navigáciou. Je to prispôsobiteľný rad tlačidiel na jedno ťuknutie: sami rozhodnete, ktoré akcie tam budú a v akom poradí, takže to, čo robíte najčastejšie, máte na hlavnej obrazovke vždy na jedno ťuknutie.
 
