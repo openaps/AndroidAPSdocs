@@ -37,7 +37,9 @@ I **AAPS** v4 finder du indstillingerne på skærmen **Indstillinger**. Der er t
 - På Android 12 vises denne indstilling ikke: **AAPS** bruger altid telefonens sprog.
 - Indstillingen er skjult i [simpel tilstand](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Simpel tilstand**
+(preferences-simple-mode)=
+
+**Simpel tilstand**
 
 **Simpel tilstand** er aktiveret som standard, når du installerer **AAPS** første gang. I **simpel tilstand** er mange indstillinger skjult, og indstillingerne er erstattet af forudindstillede værdier. Du bør slå simpel tilstand fra, når du er blevet fortrolig med brugerfladen og indstillingerne i **AAPS**.
 
