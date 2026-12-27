@@ -62,7 +62,7 @@ Når et midlertidigt skift kører, viser kortet **AKTIV** dets procent og tidsfo
 
 Knapperne nederst virker på den **valgte** profil: **➕ Tilføj**, **✏️ Rediger**, **⧉ Klon** og **Slet**, og den runde knap **▶ Aktiver** til højre. Se [Opret og rediger profiler](#your-aaps-profile-create-and-edit-profiles) for, hvordan du udfylder de fire skemaer i editoren (IC / ISF / BAS / TARG).
 
-**⧉ Klon** bruger ikonet med to firkanter, som ofte bruges til *kopier*, men der er intet at indsætte: Den laver kopien i ét trin. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). Det er ikke det samme som at klone et tidligere **profilskift** fra behandlingshistorikken, hvilket opretter en ny profil *med procent og tidsforskydning lagt ind*. Se [Gem et profilskift til senere brug](#ProfileSwitch-keep-for-later).
+**⧉ Klon** bruger ikonet med to firkanter, som ofte bruges til *kopier*, men der er intet at indsætte: Den laver kopien i ét trin. Bekræft *Klon profilen "Normal"?*, og en ny profil med navnet *Normal kopi* (eller *Normal kopi 2*, hvis det navn allerede er brugt) tilføjes sidst i karrusellen og vælges, klar til **✏️ Rediger** (hvor du også kan omdøbe den). Det er ikke det samme som at klone et tidligere **profilskift** fra behandlingshistorikken, hvilket opretter en ny profil *med procent og tidsforskydning lagt ind*. Se [Gem et profilskift til senere brug](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Kun knappen ▶ Aktiver?** Dine indstillinger er beskyttet, så skærmen åbner skrivebeskyttet. Tryk på **✏️ blyanten** i den øverste linje, og indtast din adgangskode til indstillingerne. Se [Beskyttelse af indstillinger låser nu også administrationsskærmene](#v4changes-read-only-management).
 
@@ -107,7 +107,7 @@ Hvis pumpen rapporterer en basal, der ligger langt fra din **profil**, beholder 
 
 Et profilskift er ikke begrænset til denne skærm. Det samme skift kan også startes fra et **Wear OS-ur**, en parret **klient** (se [Styring mellem hovedenhed ↔ klient](../RemoteFeatures/ClientMasterControl.md)), en **[scene](Scenes.md)** eller en **automatiseringsregel**.
 
-While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
+Mens en [scene](Scenes.md) kører, ejer scenen profilen: et profilskift afvises, indtil scenen slutter. Hvis du vil ændre procenten, så ændr den i scenen — se [Ændring af den kørende scene](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
