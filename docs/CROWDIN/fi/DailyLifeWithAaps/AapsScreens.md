@@ -19,34 +19,34 @@ Tämä on ensimmäinen näkymä, jonka näet avatessasi **AAPS**:n, ja siinä on
 * **Hakupalkki** löytää asetukset, valintaikkunat ja dokumentaation — ala vain kirjoittaa (katso [Yleinen haku](../DailyLifeWithAaps/GlobalSearch.md)).
 * Oikealla oleva **Asetukset**-kuvake (ratas) avaa kaikki [asetukset](../SettingUpAaps/Preferences.md).
 
-The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Yläpalkki näkyy, kun **AAPS** käynnistyy. Sitten se piiloutuu, jotta verensokerille ja kuvaajille jää enemmän tilaa:
 
 * **Vedä alas** näytön yläreunasta, niin palkki näkyy taas. **Työnnä ylös**, niin se piiloutuu. Se pysyy näkyvissä, kun haku on auki.
-* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
+* Kun palkki on piilossa, pieni **valikko**painike (☰) pysyy profiilipainikkeen vasemmalla puolella ja pieni **asetukset**-painike (ratas) sen oikealla puolella. Avaa valikko napauttamalla valikkopainiketta: yläpalkki palaa valikon taakse, joten haku on näkyvissä, kun suljet valikon.
 * Valikko avautuu vain valikkopainikkeesta. Pyyhkäisy näytön vasemmasta reunasta ei avaa sitä, joten voit vetää kuvaajaa ajassa taaksepäin avaamatta valikkoa vahingossa.
 
-On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Vain kuvaajat vierivät niiden alla.
+Kun puhelin on pystyasennossa, verensokerisi, sen vieressä olevat arvot, [AAPSClientin](../RemoteFeatures/AapsClient.md) tilakortti ja [tilavalot](#aaps-screens-status-lights) pysyvät näytön yläosassa. Vain kuvaajat vierivät niiden alla.
 
-In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
+Vaaka-asennossa tai pienessä ikkunassa (jaettu näyttö) yläpalkki piiloutuu myös itsestään hetken kuluttua. Saat sen taas näkyviin vetämällä alas sarakkeen yläreunasta.
 
 (aaps-screens-profile--target)=
 
 ### Osio B - Tilalohko
 
-The status block is the top of the main screen:
+Tilalohko on päänäkymän yläosa:
 
-* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
-* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
-* Beside BG, **IOB** and **COB** are shown as big numbers.
-* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+* Yläreunan **profiilipainike** näyttää [käyttötilan](#AapsScreens-loop-status) ja [nykyisen profiilisi](#aaps-screens-current-profile).
+* **Verensokeriympyrä** näyttää viimeisimmän verensokerisi, ja käyttötila on piirretty sen vasemman reunan ympärille.
+* Verensokerin vieressä **IOB** ja **COB** näkyvät suurina lukuina.
+* Niiden alla pienemmät painikkeet näyttävät, mitä loop tekee [insuliinille nyt](#aaps-screens-iob-cob-basal-sens), sekä [tavoitteen](#aaps-screens-target) ja [herkkyyden](#aaps-screens-iob-cob-basal-sens).
 
-On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+Kapealla näytöllä tai suurella järjestelmän fontilla IOB, COB ja painikkeet siirtyvät verensokeriympyrän alle. Painikkeissa näkyy aina koko teksti: jos ne eivät mahdu verensokerin viereen, ne siirtyvät sen alla olevalle riville.
 
 #### Nykyinen verensokeri
 
-CGM:n viimeisin verensokerilukema näkyy vasemmalla suuressa ympyrässä. Sen yhteydessä näkyvät myös ero edelliseen lukemaan (delta) ja lukeman ikä. When the reading is too old, the BG value is struck through.
+CGM:n viimeisin verensokerilukema näkyy vasemmalla suuressa ympyrässä. Sen yhteydessä näkyvät myös ero edelliseen lukemaan (delta) ja lukeman ikä. Kun lukema on liian vanha, verensokeriarvo on yliviivattu.
 
-The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
+Arvon ympärillä oleva rengas näyttää trendin: se kohoaa kärjeksi siihen suuntaan, johon verensokeri on menossa. Nopea nousu tai lasku (kaksois- tai kolmoisnuoli) piirretään kahtena viivana.
 
 Kun uusi lukema saapuu, verensokerirenkaan sisällä oleva ohut harmaa rengas täyttyy ylhäältä myötäpäivään sen aikaa, kun **AAPS** laskee. Kun rengas on täynnä, IOB, COB ja ennusteet ovat ajan tasalla tämän lukeman kanssa.
 
@@ -64,27 +64,27 @@ Verensokeriarvon väri kertoo, missä arvo on suhteessa määritettyyn [alueesee
 
 ![Loopin tila](../images/main/main_loop_status.png)
 
-The running mode of the loop is shown in two places:
+Loopin käyttötila näkyy kahdessa paikassa:
 
-* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
-* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
+* **Verensokeriympyrän ympärillä**: ympyrän vasenta reunaa pitkin kulkee ylöspäin katkoviivasta muodostuva nuoli, jolla on tilan väri. Kun loop ei ole käynnissä (loop keskeytetty, pumppu irrotettu tai loop poistettu käytöstä), nuolen kärjen tilalla on taukomerkki. Kun **AAPS** laskee uuden lukeman jälkeen, nuolta pitkin liikkuu valo.
+* **Profiilipainikkeen alussa**: [closed loop](#KeyAapsFeatures-ClosedLoop) -tilassa painikkeessa näkyy vain profiilisi, koska verensokeriympyrä näyttää loopin jo. Kaikissa muissa tiloissa näet tilan nimen, sen jäljellä olevan ajan, jos sellainen on, sekä [tilanteen](../DailyLifeWithAaps/Scenes.md) merkin, jos tilanne käynnisti sen. Keskeytetty loop tai irrotettu pumppu näytetään värillisellä taustalla.
 
-The colors of the running modes:
+Käyttötilojen värit:
 
-1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
-2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
-3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
-4. Red = loop disabled (not working permanently)
-5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
-6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+1. Vihreä = [closed loop](#KeyAapsFeatures-ClosedLoop), loop käynnissä
+2. Violetti = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
+3. Sininen = [open loop](#KeyAapsFeatures-OpenLoop)
+4. Punainen = loop poistettu käytöstä (ei toimi pysyvästi)
+5. Punainen, jossa taukomerkki = loop keskeytetty (tilapäisesti tauolla, mutta basaali-insuliinia annetaan) - jäljellä oleva aika näkyy profiilipainikkeessa
+6. Harmaa, jossa taukomerkki = pumppu irrotettu (tilapäisesti ei lainkaan insuliinin annostelua) - jäljellä oleva aika näkyy profiilipainikkeessa
 
-In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+Closed loop -tilassa pieni kolmio verensokeriympyrän ympärillä olevan nuolen alapäässä näyttää [SMB:n](#Open-APS-features-super-micro-bolus-smb) tilan. Se on sama kolmio kuin SMB:illä kuvaajassa:
 
-* **filled** triangle: SMB is on and can be given now
-* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
-* **no** triangle: SMB is off
+* **täytetty** kolmio: SMB on päällä ja sen voi antaa nyt
+* **ääriviivakolmio**: SMB on päällä asetuksissasi, mutta jokin estää sen nyt (esimerkiksi tehtävä, jota et ole vielä saavuttanut, tai pumppu, joka ei voi antaa SMB:itä)
+* **ei** kolmiota: SMB on pois
 
-Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. Valintaikkunan sisältö riippuu nykyisestä tilasta:
+Avaa Loop-valintaikkuna napauttamalla **verensokeriympyrää** tai profiilipainikkeen alussa olevaa käyttötilaa. Valintaikkunan sisältö riippuu nykyisestä tilasta:
 
 * Kun loop on **käynnissä** (closed, open tai LGS), voit vaihtaa käyttötilaa (Closed Loop, Low Glucose Suspend, Open Loop tai Poista loop käytöstä), **keskeyttää** loopin tai **irrottaa** pumpun valitsemaksesi ajaksi.
 * Kun loop on **poistettu käytöstä**, voit ottaa sen uudelleen käyttöön valitsemalla käyttötilan tai irrottaa pumpun.
@@ -127,11 +127,11 @@ Loop poistettu käytöstä:
 
 ![Päänäkymä, kun loop on poistettu käytöstä](../images/main/main_screen_loop_disabled.png)
 
-Loop suspended — the remaining time is shown in the pill:
+Loop keskeytetty — jäljellä oleva aika näkyy profiilipainikkeessa:
 
 ![Päänäkymä, kun loop on keskeytetty](../images/main/main_screen_loop_suspended.png)
 
-Pump disconnected — the remaining time is shown in the pill. Hoitopainikkeet pysyvät pikatoimintopalkissa, joten voit edelleen kirjata kynällä annetun insuliinin tai hiilihydraatit:
+Pumppu irrotettu — jäljellä oleva aika näkyy profiilipainikkeessa. Hoitopainikkeet pysyvät pikatoimintopalkissa, joten voit edelleen kirjata kynällä annetun insuliinin tai hiilihydraatit:
 
 ![Päänäkymä, kun pumppu on irrotettu](../images/main/main_screen_pump_disconnected.png)
 
@@ -150,11 +150,11 @@ Jokainen valinta on vahvistettava.
     
     Punainen varoitusmerkki kehottaa sinua toimimaan heti: saat **kaksinkertaisia verensokeritietoja**, mikä estää loopia toimimasta oikein. **AAPS** ei pysty laskemaan verensokerisi trendiä luotettavasti kaksinkertaisista lukemista, joten se lopettaa korjaukset.
     
-    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
+    Jos loopisi oli closed loop -tilassa, **AAPS** vaihtaa sen [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) -tilaan: verensokeriympyrän ympärillä oleva nuoli muuttuu violetiksi, ja profiilipainikkeessa näkyy **LGS**.
     
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+      ![Kaksinkertaiset verensokeritiedot: LGS-loop-kuvake ja verensokerilähteen pikakuvake punaisella varoitusmerkillä](../images/bg_warn_red.png)
     
-    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
+    Napauta verensokeriympyrää: yläreunan **Rajoitukset**-kortti kertoo syyn: ”BgQualityCheck: LGS-tila verensokerilähteen kaksoisarvojen vuoksi”.
     
       ![Käyttötilan valintaikkuna: LGS kaksinkertaisten arvojen vuoksi](../images/main/bg_doubled_constraint.png)
     
@@ -181,7 +181,7 @@ Jos kaksoisarvoja on kuitenkin paljon, voi olla helpompaa
 
     {admonition} Vaihda takaisin Closed Loop -tilaan itse
     :class: important
-    **AAPS** ei palaa **Closed Loop** -tilaan itsestään, kun kaksinkertaiset arvot on poistettu. Tap the BG circle on the main screen and select **Closed Loop** again.
+    **AAPS** ei palaa **Closed Loop** -tilaan itsestään, kun kaksinkertaiset arvot on poistettu. Napauta päänäkymän verensokeriympyrää ja valitse uudelleen **Closed Loop**.
 
 ##### Tasaiset verensokeritiedot
 
@@ -195,16 +195,16 @@ Kun lukemia tulee epäsäännöllisin välein tai osa puuttuu, **AAPS** laskee 5
 
 #### Nykyinen profiili
 
-The current profile is displayed in the pill at the top, next to the star icon.
+Nykyinen profiili näkyy yläreunan profiilipainikkeessa tähtikuvakkeen vieressä.
 
-Napauta profiilin nimeä avataksesi [Profiili-näkymän](#aaps-screens-profile), jossa voit katsoa profiilin tiedot ja [vaihtaa profiilista toiseen](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
+Napauta profiilin nimeä avataksesi [Profiili-näkymän](#aaps-screens-profile), jossa voit katsoa profiilin tiedot ja [vaihtaa profiilista toiseen](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Kun [tilanne](../DailyLifeWithAaps/Scenes.md) on käynnissä, napautus avaa sen sijaan **Tilanteet**-paneelin, jossa voit muuttaa tilanteen profiilin prosenttiosuutta (katso [Aktiivisen tilanteen muuttaminen](#scenes-change-running)).
 
 Jos haluat **muuttaa profiilin prosenttiosuutta** (ja sen kestoa), napauta profiilin nimeä ja napauta sitten Profiili-näkymän oikeassa alakulmassa olevaa pyöreää **▶** (Aktivoi) -painiketta. **AAPS** 3.x:ssä tämä näkymä avautui painamalla profiilin nimeä pitkään; **AAPS** 4:ssä pitkä painallus ei tee mitään. Vaihe vaiheelta: [Profiilin prosenttiosuuden muuttaminen](#ProfileSwitch-change-percentage).
 
 ![Profiili, jossa on aktiivinen profiilin vaihto](../images/main/main_profile_switch.png)
 
 1. Tavallinen näkymä, kun profiili on aktivoitu normaalisti.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
+2. Profiilin vaihto, jonka prosenttiosuus on 90 % ja jäljellä oleva kesto 9 minuuttia — tähti ja profiilin nimi muuttuvat keltaisiksi, kun tilapäinen profiilin vaihto on käynnissä, ja tummempi sävy täyttää painiketta ajan kuluessa.
 3. Profiilin vaihto, jossa on 1 tunnin ajansiirto ja jäljellä oleva kesto 9 minuuttia.
 
 (aaps-screens-target)=
@@ -213,14 +213,14 @@ Jos haluat **muuttaa profiilin prosenttiosuutta** (ja sen kestoa), napauta profi
 
 ![Tilapäisen tavoitteen jäljellä oleva kesto](../images/main/main_temp_target.png)
 
-The current target blood glucose level is shown in the target chip, under IOB and COB.
+Nykyinen verensokerin tavoitetaso näkyy tavoitepainikkeessa IOB:n ja COB:n alla.
 
-Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
+Avaa **[Tilapäinen tavoite](../DailyLifeWithAaps/TempTargets.md)** -näkymä napauttamalla tavoitepainiketta. Kun [tilanne](../DailyLifeWithAaps/Scenes.md) on käynnissä, napautus avaa sen sijaan **Tilanteet**-paneelin, jossa voit muuttaa tilanteen tavoitetta (katso [Aktiivisen tilanteen muuttaminen](#scenes-change-running)).
 
 1. Tavallinen näkymä: profiilissasi määritetty tavoitealue.
 2. Jos tilapäinen tavoite on asetettu, painikkeessa näkyy käytetyn esiasetuksen kuvake omassa värissään ja jäljellä oleva aika minuutteina suluissa.
 
-The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
+Painikkeilla ei ole värillistä taustaa. Kun tilapäinen tavoite on käynnissä, sen painikkeessa on haalea palkki. Tummempi sävy täyttää palkkia ajan kuluessa, kuten edistymispalkissa.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -241,21 +241,21 @@ Jos **AAPS** havaitsee resistenssiä tai herkkyyttä, tavoite muuttuu profiiliss
 
 ![IOB, COB, basaali ja herkkyys](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
-    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
+1. **IOB**: aktiivinen insuliini - elimistössäsi vaikuttavan insuliinin määrä, näytetään suurena lukuna verensokerin vieressä  
+    Aktiivisen insuliinin määrä olisi nolla, jos käynnissä olisi vain tavallinen basaalisi eikä aiemmista boluksista olisi jäljellä insuliinia. 
     * IOB voi olla negatiivinen, jos basaalia on äskettäin annosteltu tavallista vähemmän.
-    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
-    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
-    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
-3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
-4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. Jos loop käyttää eri arvoa kuin viimeisin Autosens-tulos (esimerkiksi koska tilapäinen tavoite muuttaa herkkyyttäsi), valintaikkuna näyttää myös tämän arvon nimellä **Autosens algoritmissa**.
+    * Napauta IOB:tä nähdäksesi bolus- ja basaali-insuliinin jaon (kuvan ensimmäinen valintaikkuna — tässä negatiivinen IOB jakson jälkeen, jolloin basaalia annettiin vähemmän)
+2. **COB**: [aktiiviset hiilihydraatit](../DailyLifeWithAaps/CobCalculation.md) - aiemmin syömäsi hiilihydraatit, jotka eivät ole vielä imeytyneet, näytetään suurena lukuna IOB:n vieressä 
+    * Hiilihydraatteja, jotka syötit myöhempään ajankohtaan, ei vielä lasketa COB:hen. Ne näytetään COB-nimen paikalla, esimerkiksi **50 g myöhemmin**.
+    * COB-arvon alla oleva teksti **hidas imeytyminen** tarkoittaa, että hiilihydraattisi imeytyivät hitaammin kuin **AAPS** olettaa yli neljänneksen ajan viime tunnista, joten COB voi olla liian suuri. Sääntö on sama kuin [boluslaskurin varoituksessa](#AapsScreens-wrong-cob-detection).
+3. **Insuliini nyt** -painike näyttää, mitä loop tekee insuliinille nyt: pieni kuvake, tilapäinen basaali prosenttiosuutena profiilisi basaalista (**100 %**, kun profiilin basaali on käynnissä) ja viimeisimmän loop-kierroksen antama SMB, esimerkiksi **0 % +0,4 U**. Kuvake on pieni IOB-alue, jonka vieressä on nuoli. Kun loop lisää insuliinia (enemmän basaalia tai SMB), alue nousee ja nuoli osoittaa **ylös**. Kun loop vähentää insuliinia (vähemmän basaalia), alue laskee ja nuoli osoittaa **alas**. Jos muutosta ei ole, alue on tasainen ja haalea, ja nuolen tilalla on yhtäsuuruusmerkki.
+4. **Herkkyys**-painike näyttää [Autosensin](#Open-APS-features-autosens) tuloksen sanoin: **Resistentti +5 %**, kun insuliini vaikuttaa heikommin kuin profiilisi olettaa (loop käyttää enemmän), **Herkkä −10 %**, kun se vaikuttaa vahvemmin (loop käyttää vähemmän), **Normaali**, kun ero profiiliisi on alle 5 %, ja **Pois**, kun Autosens ei ole käytössä tai sillä ei ole vielä tulosta. Napauta sitä nähdäksesi tiedot (kuvan toinen valintaikkuna): valintaikkunan alussa on selkeä lause, esimerkiksi *Insuliini vaikuttaa noin 5 % heikommin kuin profiilisi olettaa. Loop käyttää noin 5 % enemmän.*, ja sen jälkeen näytetään Autosens-arvo sekä profiilin ISF ja tehollinen ISF. Kun [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) on käytössä, valintaikkuna muistuttaa, että käytettävä ISF muuttuu myös verensokerisi mukaan. Jos loop käyttää eri arvoa kuin viimeisin Autosens-tulos (esimerkiksi koska tilapäinen tavoite muuttaa herkkyyttäsi), valintaikkuna näyttää myös tämän arvon nimellä **Autosens algoritmissa**.
 
-The IOB dialog, opened by tapping IOB:
+IOB-valintaikkuna, joka avautuu IOB:tä napauttamalla:
 
 ![IOB-valintaikkuna, jossa bolusten IOB ja basaalin IOB](../images/main/main_chip_iob.png)
 
-Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Napauta Insuliini nyt -painiketta nähdäksesi käynnissä olevan tilapäisen basaalitason, sen alkamisajan ja sen, kuinka kauan se on ollut käynnissä:
 
 ![Tilapäisen basaalin valintaikkuna](../images/main/main_chip_temp_basal.png)
 
@@ -263,9 +263,9 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 #### Hiilihydraattitarve
 
-![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
+![Hiilihydraattitarve näkyy COB-arvon yläpuolella](../images/main/main_screen_carbs_required.png)
 
-Hiilihydraattiehdotuksia annetaan, kun algoritmi havaitsee, että tarvitaan hiilihydraatteja. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
+Hiilihydraattiehdotuksia annetaan, kun algoritmi havaitsee, että tarvitaan hiilihydraatteja. Määrä, esimerkiksi **Tarvitaan 45 g**, näkyy COB-nimen paikalla COB-arvon yläpuolella. Jos syötit myös hiilihydraatteja myöhempään ajankohtaan, näytetään tarvittavat hiilihydraatit, koska niihin on reagoitava nyt.
 
 Näin käy, kun oref-algoritmi arvioi, ettei se pysty estämään matalaa verensokeria nollabasaalilla (tilapäinen basaali 0 %), ja tarvitset hiilihydraatteja korjaamiseen.
 
@@ -318,15 +318,15 @@ Kuvaaja näyttää verensokerisi (VS) sellaisena kuin glukoosisensorisi (CGM) se
 
 Voit muuttaa näkyvää aikaväliä vierittämällä kuvaajaa ja zoomaamalla nipistyseleellä.
 
-The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. Ruudukko piirretään haaleina pisteinä. A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
+Vihreä alue näyttää [näytettävän alueesi](#Preferences-range-for-visualization) ALARAJAN ja YLÄRAJAN välissä. Ruudukko piirretään haaleina pisteinä. Verensokeriarvo, joka on piirretty renkaana eikä täytettynä pisteenä, on arvio, jonka **AAPS** lisäsi täyttämään kahden lukeman välisen aukon. Sen väri kertoo silti, onko arvo matala, tavoitealueella vai korkea.
 
 Kuvaajassa näytetään myös nämä tiedot:
 
-* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
+* Basaali: piirretään kuvaajan alareunaan, ALARAJAN alle (katso [Basaalit](#aaps-screens-basals) alla)
 * Käsin annetut bolukset: sininen kolmio heti verensokerikäyrän yläpuolella, kärki alaspäin kohti sen hetken lukemaa, ja insuliinimäärä
 * Hiilihydraattimerkinnät: oranssi kolmio heti verensokerikäyrän alapuolella, kärki ylöspäin kohti lukemaa, ja hiilihydraattimäärä. Ateria, joka on syötetty boluksen kanssa, näyttää yhdeltä merkiltä, jonka lukema jakaa kahtia.
 * Kolmioita on kolmea kokoa (pieni, keskikokoinen, suuri) sen mukaan, miten suuri määrä on verrattuna päivän suurimpaan. Jos sillä hetkellä ei ole verensokerilukemaa (sensorikatko), kolmio piirretään kuvaajan alareunaan.
-* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
+* Boluksen määrä on kirjoitettu kolmion yläpuolelle ja hiilihydraattien määrä kolmion alapuolelle. Kun merkit ovat liian lähellä toisiaan, jokin määrä voi jäädä pois: paina kuvaajaa pitkään nähdäksesi sen.
 * [SMB:t](#Open-APS-features-super-micro-bolus-smb): pienet, vaaleammat siniset kolmiot, jotka seisovat kuvaajan alareunalla ja osoittavat ylös
 * Verensokerin mittaukset ja kalibroinnit: piirretään omaan mitattuun arvoonsa. Niissä näkyy arvo ja pisteviiva sensorikäyrään, joten voit verrata niitä
 * Profiilissa määritetty tai tilapäisellä tavoitteella muutettu tavoite: vaaleanharmaa vyöhyke
@@ -337,7 +337,7 @@ VS-kuvaajan yläpuolella oleva ohut kaista näyttää:
 * Loopin tila: vaalea väri, kun [käyttötila](#AapsScreens-loop-status) on jokin muu kuin closed loop: sininen = open loop, violetti = LGS, punainen = loop poistettu käytöstä, keltainen = loop keskeytetty, harmaa = pumppu irrotettu, oranssi = superbolus. Näiden muutosten historia on luettelossa [Käyttötila](#AapsScreens-running-mode)
 * Tapahtumat, kuten tiedotteet, liikunnan tai muistiinpanot, harmaina kuvakkeina. Kuvakkeet, jotka menisivät päällekkäin, yhdistetään yhdeksi kuvakkeeksi, jossa on tapahtumien määrä. Napauta kuvaketta tai väriä nähdäksesi, mikä se on.
 
-The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
+Pisteet, jotka osoittavat, missä **AAPS**:n oli arvattava hiilihydraattien imeytyminen (COB failover, katso [COB-laskenta](../DailyLifeWithAaps/CobCalculation.md)), ovat COB-kuvaajan COB-viivalla.
 
 Napauta kuvaajassa **Verensokerin mittaus** -merkintää nähdäksesi sen arvon ja muistiinpanon, jos kirjoitit sellaisen.
 
@@ -439,7 +439,7 @@ Esimerkkejä tästä päätöslogiikasta oikeiden kuvakaappausten kera on [Terve
 
 #### Basaalit
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
+Basaali piirretään VS-kuvaajan alareunaan vaaleammalla sinisellä niin, että se pysyy ALARAJAN alla: näkyvissä oleva suurin basaali ulottuu hieman yli puoliväliin ALARAJASTA.
 
 **Yhtenäinen sininen** viiva näyttää pumpun basaalin annostelun ja kuvaa todellista annostelua ajan kuluessa. Sen alla oleva alue on täytetty kevyesti.
 
@@ -603,7 +603,7 @@ Alanavigointipalkista pääset seuraaviin:
     
     ![Hoidot-paneeli](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. Paneelin yläreunan **kynä** avaa kohdan **Hallinta → Tilanteet**.
+* **Tilanteet** — avaa paneelin, jonka yläosassa on aktiivinen tilanne tai [”Käynnissä oleva” -tilanne](#scenes-ongoing) ja sen alla [tilanteesi](../DailyLifeWithAaps/Scenes.md) sekä **Automaatio**-säännöt, jotka on merkitty valinnalla **Käyttäjän toiminto**. Käynnistät ne tästä. Kohteet, joita ei voi käynnistää juuri nyt, näkyvät himmennettyinä, ja niiden kohdalla kerrotaan syy. Paneelin yläreunan **kynä** avaa kohdan **Hallinta → Tilanteet**.
 
 * **Hallinta** — keskus kaikelle, mitä hallinnoit **AAPS**:ssä: Profiili, Insuliiniasetukset, Tilapäinen tavoite, Pikalaskuri, Tilanteet, Automaatio, Ruoka, Pistokohtien kierto, Pumppu ja Valtuutetut clientit. Niiden alla ovat laite- ja basaalitoiminnot, kuten Sensorin asetus ja Tilapäinen basaali. Jotkin kohdat näkyvät vain, kun ne koskevat kokoonpanoasi — esimerkiksi Esitäyttö/täyttö ja pariston vaihto riippuvat pumpustasi, ja Tilapäinen basaali, Jatkettu bolus sekä Careportal-merkinnät on piilotettu [yksinkertaisessa tilassa](#preferences-simple-mode):
     
