@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Hızlı Başlatma (genel bakış ekranındaki hızlı işlem araç çubuğu)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Hızlı Başlatma araç çubuğu
 
 **Hızlı Başlatma**, **AAPS** genel bakış ekranının altında, alt gezinme çubuğunun hemen üstünde duran küçük **hızlı işlem araç çubuğudur**. Tek dokunuşla çalışan düğmelerden oluşan, özelleştirilebilir bir satırdır: hangi eylemlerin burada olacağına ve sıralarına siz karar verirsiniz. Böylece en sık yaptığınız işler ana ekranda her zaman tek dokunuş uzaklıktadır.
 
