@@ -77,6 +77,7 @@ Hovedenheden henter ikke længere behandlinger, midlertidige mål, profilændrin
   - [Urskive med oversigt](#wearos-overview-watchface): en enkel urskive, der ligner oversigten på telefonen
   - Urskiverne er kort med et eksempelbillede på skærmen **Ur** på telefonen ([urskiven, som AAPS installerer](#wearos-aaps-v4-watchface))
   - Ny komplikation **Reservoir** ([Komplikationer](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Ændret**
 
