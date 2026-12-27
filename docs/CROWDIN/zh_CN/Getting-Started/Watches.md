@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # 智能手表与AAPS
 
 各种智能手表可用于显示**AAPS**中的一些信息或执行远程操作。
@@ -96,7 +97,9 @@
 
 有关表盘以及日常使用的更多详细信息，包括如何制作（和分享）您自己的自定义表盘，可以在[在智能手表上操作Wear AAPS](../WearOS/WearOsSmartwatch.md)部分中找到。
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## 外部配套应用
 
