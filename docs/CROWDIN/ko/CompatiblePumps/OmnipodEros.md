@@ -155,12 +155,12 @@ Pod를 활성화하기 전에 RileyLink가 페어링되어 있고 **RileyLink �
 
     프로파일을 한 번도 활성화한 적이 없다면 **프로파일 필요** 단계가 먼저 나타납니다. 활성화할 때 적용할 프로파일을 선택하십시오.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **Pod 활성화**는 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **Pod 활성화**는 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
+    ```
 
 02. **Pod 채우기** 화면이 표시됩니다. 3일 동안 사용할 수 있는 충분한 인슐린으로 새 Pod를 채우고 두 번의 신호음을 들으십시오. 이 신호음은 최소량인 80 U가 채워졌다는 뜻입니다. 두 번의 신호음을 들은 후에도 채우기용 주사기를 완전히 비우십시오. 3일 동안 필요한 인슐린 총량을 계산할 때, Pod 프라임에 12~15 U가 사용된다는 점을 고려하십시오. 아직 Pod의 바늘 캡을 제거하지 마십시오.
 
@@ -206,12 +206,12 @@ Pod를 활성화하기 전에 RileyLink가 페어링되어 있고 **RileyLink �
 
 11. **Pod 활성화됨** 화면이 표시됩니다. 캐뉼라가 올바르게 삽입되었는지 확인하고, 그렇지 않다고 생각되면 Pod를 교체하십시오. **완료**를 누르십시오. 축하합니다! 이제 새 Pod 세션을 시작했습니다.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     2~11단계의 스크린샷은 이전 **AAPS** 버전의 것이며 **AAPS** 4에서는 다르게 보일 수 있습니다. **인슐린 선택**과 **부위 위치** 단계는 그림에 없습니다.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    2~11단계의 스크린샷은 이전 **AAPS** 버전의 것이며 **AAPS** 4에서는 다르게 보일 수 있습니다. **인슐린 선택**과 **부위 위치** 단계는 그림에 없습니다.
+    ```
 
 12. Omnipod 펌프 화면으로 돌아갑니다. 활성 Pod를 먼저 비활성화하지 않으면 다른 Pod를 활성화할 수 없으므로, **Pod 활성화** 버튼이 **Pod 비활성화**로 바뀝니다.
 
@@ -236,12 +236,12 @@ Pod를 비활성화하려면 (만료되었거나 Pod 고장이 났을 때):
 
 1. Omnipod 펌프 화면(**관리** > **펌프**)을 열고 **Pod 비활성화**를 누르십시오.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **Pod 비활성화**는 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **Pod 비활성화**는 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
+   ```
 
 2. **Pod 비활성화** 화면에서 먼저 RileyLink가 Pod 가까이 있되 Pod 바로 위나 바로 옆에는 있지 않은지 확인하십시오. 그런 다음 **다음**을 누르십시오. 대화 상자가 다음과 같이 묻습니다: *비활성화된 Pod는 다시 사용할 수 없습니다. 지금 이 Pod를 비활성화하시겠습니까?* Pod 비활성화를 시작하려면 **확인**을, Pod를 유지하려면 **취소**를 누르십시오. 비활성화하면 모든 인슐린 주입이 중지되며 되돌릴 수 없습니다.
 
@@ -261,21 +261,21 @@ Pod를 비활성화하려면 (만료되었거나 Pod 고장이 났을 때):
 
 5. **완료**를 눌러 Omnipod 펌프 화면으로 돌아가십시오.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    2~5단계의 스크린샷은 이전 **AAPS** 버전의 것이며 **AAPS** 4에서는 다르게 보일 수 있습니다.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   2~5단계의 스크린샷은 이전 **AAPS** 버전의 것이며 **AAPS** 4에서는 다르게 보일 수 있습니다.
+   ```
 
 6. Omnipod 펌프 화면에서 **RileyLink 상태**에 **연결됨**이, **Pod 상태**에 **활성화된 Pod 없음**이 표시되는지 확인하십시오.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 **완료**를 누르면 바로 Omnipod 펌프 화면으로 돌아갑니다. Pod 관리 메뉴나 **Omnipod (POD)** 탭은 없습니다.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 **완료**를 누르면 바로 Omnipod 펌프 화면으로 돌아갑니다. Pod 관리 메뉴나 **Omnipod (POD)** 탭은 없습니다.
+   ```
 
 ### 인슐린 주입 중지 및 재개
 
@@ -291,16 +291,16 @@ Pod를 비활성화하려면 (만료되었거나 Pod 고장이 났을 때):
 
 2. Pod가 모든 인슐린 주입을 중지하면 **Pod 상태**에 **중지됨**이 표시되고, **중지** 버튼이 **주입 재개**로 바뀝니다.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 이 단계가 **Omnipod (POD)** 탭 대신 Omnipod 펌프 화면에서 이루어지며, 결과는 **Pod 상태**에 표시됩니다.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 이 단계가 **Omnipod (POD)** 탭 대신 Omnipod 펌프 화면에서 이루어지며, 결과는 **Pod 상태**에 표시됩니다.
+   ```
 
 명령이 실패하면 **경고** 대화 상자에 "주입 중지 실패함"과 그 이유가 표시됩니다. RileyLink 연결을 확인하고 다시 시도하십시오.
 
@@ -312,16 +312,16 @@ Pod를 비활성화하려면 (만료되었거나 Pod 고장이 났을 때):
 
 2. 명령이 성공하면 **Pod 상태**에 다시 **실행 중**이 표시되고 **주입 재개** 버튼이 사라집니다 (설정에서 켰다면 **중지** 버튼이 다시 표시됩니다).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 이 단계가 **Omnipod (POD)** 탭 대신 Omnipod 펌프 화면에서 이루어지며, 결과는 **Pod 상태**에 표시됩니다.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 이 단계가 **Omnipod (POD)** 탭 대신 Omnipod 펌프 화면에서 이루어지며, 결과는 **Pod 상태**에 표시됩니다.
+   ```
 
 명령이 실패하면 **경고** 대화 상자에 "주입 재개 실패함"과 그 이유가 표시됩니다. RileyLink 연결을 확인하고 다시 시도하십시오.
 
@@ -335,30 +335,30 @@ Pod를 비활성화하려면 (만료되었거나 Pod 고장이 났을 때):
 
 1. 경고 시간이 되면 Pod가 곧 만료되어 교체해야 한다는 것을 알리기 위해 신호음을 냅니다. Omnipod 펌프 화면에서 **Pod 만료**는 Pod가 만료되는 정확한 시간(활성화 후 72시간)을 표시하며, 4시간 전에 **노란색**으로 바뀝니다. **Pod 최종 종료**는 Pod가 인슐린 주입을 멈추는 시간을 표시합니다. **활성 Pod 경고**에 **Pod가 곧 만료됩니다.**가 표시되고 **경고 음소거** 버튼이 나타납니다. **AAPS**도 곧 다가오는 Pod 만료에 대한 알림을 표시합니다.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **ACK ALERTS** 버튼은 **경고 음소거**라고 불리며 Omnipod 펌프 화면에 있습니다.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **ACK ALERTS** 버튼은 **경고 음소거**라고 불리며 Omnipod 펌프 화면에 있습니다.
+   ```
 
 2. **경고 음소거**를 누르십시오. RileyLink가 Pod에 만료 경고 신호음을 멈추라는 명령을 보냅니다.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 이 버튼은 **경고 음소거**라고 불립니다.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 이 버튼은 **경고 음소거**라고 불립니다.
+   ```
 
 3. 경고가 음소거되면 Pod가 신호음을 두 번 냅니다. **활성 Pod 경고**에 더 이상 경고가 표시되지 않고, **경고 음소거** 버튼이 사라지며, Pod가 만료 경고 신호음을 멈춥니다.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 결과가 Omnipod 펌프 화면에 표시됩니다: 경고가 **활성 Pod 경고**에서 사라집니다.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 결과가 Omnipod 펌프 화면에 표시됩니다: 경고가 **활성 Pod 경고**에서 사라집니다.
+   ```
 
 명령이 실패하면 (예: RileyLink가 Pod와 통신할 수 있는 거리 밖에 있는 경우) **경고** 대화 상자에 "경고 음소거 실패함"과 그 이유가 표시됩니다. RileyLink를 Pod에 더 가까이 옮기고 다시 시도하십시오.
 
@@ -381,23 +381,23 @@ Pod를 비활성화하려면 (만료되었거나 Pod 고장이 났을 때):
 
 1. Omnipod 펌프 화면(**관리** > **펌프**)을 열고 **Pod 이력**을 누르십시오.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **Pod 이력**은 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **Pod 이력**은 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
+   ```
 
 2. **Pod 이력** 화면에는 모든 Pod 동작과 그 결과가 날짜별로 묶여 최신 항목부터 표시됩니다. 기본적으로 **전체**가 선택되어 있습니다. 위쪽의 필터 버튼 중 하나를 누르면 한 범주만 표시됩니다. 왼쪽 위의 뒤로 화살표를 눌러 Omnipod 펌프 화면으로 돌아가십시오.
 
    > ![필터 버튼이 있는 Pod 이력 화면](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    두 번째 스크린샷은 이전 **AAPS** 버전의 것이며 **AAPS** 4에서는 다르게 보일 수 있습니다.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   두 번째 스크린샷은 이전 **AAPS** 버전의 것이며 **AAPS** 4에서는 다르게 보일 수 있습니다.
+   ```
 
 ### RileyLink 설정과 이력 보기
 
@@ -438,12 +438,12 @@ Pod 통신 장치가 한동안 휴대폰의 블루투스 범위 밖에 있었다
 
 1. Omnipod 펌프 화면(**관리** > **펌프**)을 열고 **RileyLink 통계**를 누르십시오. **설정** 탭에는 현재 페어링된 **RileyLink**와 활성 Pod(**장치**)가 표시됩니다.
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **RileyLink 통계**는 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **RileyLink 통계**는 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Pod 통신 장치가 한동안 휴대폰의 블루투스 범위 밖에 있었다
 
 1. Omnipod 펌프 화면(**관리** > **펌프**)을 열고 **RileyLink 통계**를 누른 다음 **이력** 탭을 누르십시오.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **RileyLink 통계**는 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서 **RileyLink 통계**는 **POD MGMT** 메뉴 대신 Omnipod 펌프 화면의 버튼입니다.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
