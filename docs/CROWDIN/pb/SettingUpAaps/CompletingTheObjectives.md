@@ -53,7 +53,7 @@ As tarefas para concluir o **Objetivo 2** são:
   - _Dica_: toque no nome do seu perfil na tela principal para abrir a tela **Perfil**, depois use o botão **Ativar** (▶) e defina a porcentagem e a duração. Mais informações em [Troca de perfil e porcentagem do perfil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Observação_: o **AAPS** não aceita taxas basais abaixo de 0,05 U/h. Se o seu **Perfil** tem taxas de 0,05 U/h ou menos, você precisa criar um **Perfil** temporário com taxas basais mais altas antes de concluir esta tarefa. Volte ao seu **Perfil** normal depois de concluir esta tarefa.
 - Simule "tomar um banho" [desconectando a sua bomba](#AapsScreens-loop-status) no **AAPS** por 1 h.
-  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
+  - _Dica_: toque no círculo de glicose na tela principal para abrir o diálogo do Loop e escolha uma duração em **Desconectar bomba**.
 - Termine o "banho" reconectando a sua bomba.
   - _Dica_: toque no ícone "desconectado" para abrir de novo o diálogo do loop e escolha **Reconectar Bomba**.
 - Defina um [**Alvo temporário**](../DailyLifeWithAaps/TempTargets.md) personalizado com duração de 10 min.
@@ -89,7 +89,7 @@ O propósito do **Objetivo 4** é perceber com que frequência o **AAPS** avalia
 
 Tempo mínimo para concluir este objetivo: **7 dias**. Este é um tempo de espera obrigatório. Não é possível passar para o próximo **Objetivo** antes disso, mesmo que todas as alterações da taxa basal já tenham sido executadas.
 
-- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
+- Selecione o loop aberto tocando no círculo de glicose na tela principal (veja [Status do loop](#AapsScreens-loop-status)) e escolhendo **Loop Aberto** como modo de operação.
 - Execute manualmente pelo menos 20 das sugestões de taxa basal temporária durante 7 dias: digite-as na sua bomba (física) e confirme no AAPS que você as aceitou. Verifique se esses ajustes da taxa basal aparecem no **AAPS** e no **Nightscout**.
 - Use [**Alvos temporários**](../DailyLifeWithAaps/TempTargets.md) quando necessário. Depois de tratar uma hipoglicemia, use o "Alvo Temporário para hipoglicemia" predefinido para evitar que o sistema corrija demais quando a glicose voltar a subir.
 - Se você ainda estiver no [Modo simples](#preferences-simple-mode) neste ponto, agora provavelmente é um bom momento para desativá-lo.
@@ -154,7 +154,7 @@ Isso significa que, no **Objetivo 6**, se a glicose do sensor estiver caindo, o 
 ![Exemplo de IOB negativo](../images/objectives/Objective6_negIOB.png)
 
 - Defina a sua faixa-alvo um pouco mais alta do que você normalmente usaria, só por segurança e para ter uma margem de segurança.
-- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Ative o modo 'Suspensão por glicose baixa' tocando no círculo de glicose na tela principal e escolhendo **Suspensão por glicose baixa** como modo de operação.
 - Acompanhe as basais temporárias ativas pelo texto turquesa da basal na tela de Visão geral ou pela basal turquesa desenhada no gráfico da Visão geral.
 - Depois de tratar uma hipoglicemia, você pode ter picos temporários, porque a basal não pode ser aumentada quando a glicose volta a subir.
 
@@ -165,7 +165,7 @@ Para concluir o **Objetivo 7**, você precisa fechar o loop e aumentar o seu [ma
 
 Tempo mínimo para concluir este objetivo: **1 dia**. Este é um tempo de espera obrigatório. Não é possível passar para o próximo **Objetivo** antes de terminar esse período.
 
-- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Fique em **Loop Fechado** por um período de 1 dia.
+- Selecione **Loop Fechado** tocando no círculo de glicose na tela principal (veja [Status do loop](#AapsScreens-loop-status)) e escolhendo **Loop Fechado** como modo de operação. Fique em **Loop Fechado** por um período de 1 dia.
 
 - Aumente devagar o seu 'Max IOB para SMB' (no OpenAPS chamado 'max-iob') acima de 0, até encontrar as configurações que funcionam melhor para você.
 
