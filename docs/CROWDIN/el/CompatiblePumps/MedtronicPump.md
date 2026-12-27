@@ -13,9 +13,10 @@
 
 Μπορείτε να δείτε πώς ελέγχετε το firmware στις αντλίες στα [OpenAPS docs](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) ή στα [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Περιεχόμενα
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Δυνατότητες της αντλίας με το AAPS
 
