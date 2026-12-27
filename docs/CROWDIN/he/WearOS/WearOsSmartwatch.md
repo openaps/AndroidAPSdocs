@@ -20,12 +20,12 @@
 
 הטבלה שלהלן מסכמת איך השינוי של Google משפיע על פני השעון של AAPS (במנוע הישן), לפי גרסת Wear OS:
 
-| גרסת Wear OS            | גרסת Android בבסיס | רמת API | ההשפעה על פני השעון של AAPS (הישנים)                                                                                                                                                                               |
-| ----------------------- | ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wear OS 6               | Android 16         | 36      | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
-| Wear OS 5               | Android 14         | 34      | **חמורה** — מצב פעיל (אינטראקטיבי) נכשל לעיתים קרובות, רכיבים קופאים, אנימציות נעצרות                                                                                                                              |
-| Wear OS 4               | Android 13         | 33      | **בינונית** — האטה (throttling), עדכונים שלא מתקבלים, כשלים חלקיים                                                                                                                                                 |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11         | 30      | **נמוכה** — המנוע הישן עדיין נתמך                                                                                                                                                                                  |
+| גרסת Wear OS            | גרסת Android בבסיס | רמת API | ההשפעה על פני השעון של AAPS (הישנים)                                                                                                                                                                                            |
+| ----------------------- | ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16         | 36      | **פני השעון הישנים כבר לא זמינים** — AAPS מתקין במקומם [פני שעון בפורמט Watch Face Format](#wearos-aaps-v4-watchface): פני השעון המותאמים אישית שלכם, פני השעון עם רכיבים (Complications) של AAPS V4 או פני השעון של המסך הראשי |
+| Wear OS 5               | Android 14         | 34      | **חמורה** — מצב פעיל (אינטראקטיבי) נכשל לעיתים קרובות, רכיבים קופאים, אנימציות נעצרות                                                                                                                                           |
+| Wear OS 4               | Android 13         | 33      | **בינונית** — האטה (throttling), עדכונים שלא מתקבלים, כשלים חלקיים                                                                                                                                                              |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11         | 30      | **נמוכה** — המנוע הישן עדיין נתמך                                                                                                                                                                                               |
 
 אם השעון שלכם פועל בגרסה שבה פני השעון של AAPS אינם אמינים, ניתן במקום זאת להציג את נתוני AAPS באמצעות **רכיבים** (complications) בפני שעון תואמים, או להשתמש ב-[GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) עם רכיב, שמקבל נתונים מהתוסף [אפליקציות נלוות חיצוניות](#external-companion-apps) של **AAPS**. ב-**Wear OS 6 ומעלה**, AAPS מתקין פני שעון חלופיים שבנויים בפורמט החדש - ראו להלן.
 
@@ -33,21 +33,21 @@
 
 ### Wear OS 6 ומעלה — פני השעון ש-AAPS מתקין
 
-שעונים עם **Wear OS 6 ומעלה** לא יכולים להפעיל את פני השעון הקלאסיים של AAPS כפני שעון. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
+שעונים עם **Wear OS 6 ומעלה** לא יכולים להפעיל את פני השעון הקלאסיים של AAPS כפני שעון. עבור השעונים האלה, אפליקציית השעון של AAPS כוללת שלושה עיצובים של פני שעון שנבנו בפורמט החדש של Google, **Watch Face Format**. Wear OS מאפשר לאפליקציה להתקין רק עיצוב **אחד** של פני שעון, ולכן בוחרים איזה מהם יהיה בשעון:
 
 - **פני שעון מותאמים אישית** (ברירת מחדל): מציגים את פני השעון המותאמים אישית שטענתם מהטלפון בעזרת **טעינת פני שעון** (ראו [מעבר לפני שעון של AAPS](#WearOS_changing-to-AAPS-watchface)). השעון מצייר את העיצוב שלכם כתמונה, ולכן כל פני השעון המותאמים אישית הקיימים עובדים. משבצות הרכיבים שפני שעון מותאמים אישית יכולים להגדיר **אינן זמינות** בתמונה הזו, כי Wear OS מעבירה נתוני רכיבים רק לפני שעון אמיתיים. לחיצה ארוכה על פני השעון פותחת את ההגדרה היחידה שלהם: האם התצוגה הקבועה (always-on) מציגה שעון פשוט או את העיצוב שלכם, מעומעם.
 - **פני שעון עם רכיבים (Complications)** (פני השעון **AAPS V4**): **שבע משבצות הרכיבים** שלהם מגיעות **מוגדרות מראש עם נתוני AAPS**: ערך הסוכר, IOB, COB, [רכיב גרף הסוכר](#Watchfaces-complications), קצב בזאלי / יעד זמני, והסמל **מצב הפעלה** במשבצת השמאלית העליונה (הקשה עליו משנה את מצב הלולאה מהשעון). הקשה על השעה בחלק העליון פותחת את אפליקציית השעון המעורר בשעון. ניתן לשנות את מה שכל משבצת מציגה בעורך פני השעון.
-- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
+- **פני שעון של המסך הראשי** {bdg-info}`AAPS 4.0.2+`: פני שעון פשוטים שקל לקרוא, ושנראים כמו המסך הראשי בטלפון. הם מציגים את מעגל הסוכר, IOB, COB ושורה אחת עבור מה שהלולאה עושה עם האינסולין עכשיו. ראו [פני שעון של המסך הראשי](#wearos-overview-watchface).
 
-You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. כרטיס זה מוצג רק כאשר מחובר שעון עם Wear OS 6 ומעלה.
+הבחירה נעשית בטלפון: יש לפתוח את התוסף **Wear** ולחפש תחת **פני השעון שמותקנים בשעון**. כרטיס זה מוצג רק כאשר מחובר שעון עם Wear OS 6 ומעלה.
 
-{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+{bdg-info}`AAPS 4.0.2+` לכל עיצוב של פני שעון יש כרטיס עם תמונת תצוגה מקדימה ותיאור קצר. החלקה הצידה מציגה את הכרטיסים האחרים. הכרטיס של פני השעון שנמצאים בשעון מסומן במסגרת ובטקסט **מוצגים בשעון**. כדי להחליף את פני השעון, יש להקיש על **הפעלה בשעון** בכרטיס אחר. (**AAPS** 4.0.1 וגרסאות ישנות יותר מציגות רשימה עם שני העיצובים הראשונים של פני השעון.)
 
-![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+![התוסף Wear עם כרטיסי פני השעון, פני השעון של המסך הראשי נמצאים בשעון](../images/wearos/wear_plugin_watchface_cards.png)
 
-**AAPS** מבקש אישור, כי השעון מחליף את פני השעון מיד. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+**AAPS** מבקש אישור, כי השעון מחליף את פני השעון מיד. כאשר עוברים מ**פני שעון עם רכיבים (Complications)** או מ**פני שעון של המסך הראשי** לפני שעון אחרים, רכיבי ה-complications ששיניתם בעורך פני השעון חוזרים לברירות המחדל. הודעת האישור מציינת זאת. הלחצנים של פני שעון מותאמים אישית (**טעינת פני שעון** והאחרים) מוצגים רק כאשר הכרטיס **פני שעון מותאמים אישית** מוצג על המסך. אם טוענים פני שעון מותאמים אישית כאשר פני שעון אחרים נמצאים בשעון, **AAPS** מזכיר לכם לבחור **פני שעון מותאמים אישית**.
 
-A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
+כרטיס יכול להציג **יש לעדכן את AAPS בשעון כדי להשתמש בפני שעון אלה** במקום הלחצן. במקרה כזה, האפליקציה **AAPS** בשעון ישנה יותר מזו שבטלפון. יש להתקין בשעון את אותה גרסה של **AAPS Wear**.
 
 - פני השעון שנבחרו **מותקנים ומופעלים אוטומטית** בפעם הראשונה שאפליקציית השעון של AAPS פועלת בשעון כזה, והם **מתעדכנים אוטומטית** יחד עם אפליקציית השעון.
 - אם הסרתם את פני השעון, בתחתית ה**תפריט הראשי** של AAPS בשעון מופיעה האפשרות **התקנת פני שעון** — הקישו עליה כדי להתקין אותם מחדש.
@@ -87,40 +87,40 @@ A card can show **Update AAPS on the watch to use this watchface** in the place 
 
 (wearos-overview-watchface)=
 
-### Overview watchface
+### פני שעון של המסך הראשי
 
 {bdg-info}`AAPS 4.0.2+`
 
-The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+**פני שעון של המסך הראשי** הם פני שעון פשוטים שקל לקרוא. הם נראים כמו המסך הראשי בטלפון, כך שאין צורך ללמוד שתי תצוגות. כדי להעביר אותם לשעון, ראו [פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface).
 
-| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+| פני השעון                                                          | פחמימות למועד מאוחר יותר                                                                                   | תצוגה פעילה תמיד                                                                                |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| ![פני שעון של המסך הראשי](../images/wearos/overview_watchface.png) | ![פני שעון של המסך הראשי עם פחמימות למועד מאוחר יותר](../images/wearos/overview_watchface_carbs_later.png) | ![פני שעון של המסך הראשי בתצוגה הפעילה תמיד](../images/wearos/overview_watchface_always_on.png) |
 
-What it shows:
+מה מוצג:
 
-- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
-- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
-- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
-- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+- **מעגל הסוכר** של המסך הראשי: ערך הסוכר, הדלתא, הגיל של הקריאה והמגמה. חץ מצב ההפעלה וסימן ה-SMB נמצאים על הטבעת, כמו בטלפון.
+- **IOB** ו-**COB** מתחת למעגל. פחמימות שהזנתם למועד מאוחר יותר מוצגות במקום השם **COB**, למשל "32 g מאוחר יותר".
+- **אינסולין עכשיו**: שורה אחת עבור מה שהלולאה עושה עם האינסולין עכשיו. היא מציגה את הבזאלי הזמני ב-% ואת ה-SMB האחרון. כל עוד הלולאה לא פועלת (מושהית, מנותקת או מושבתת), היא מציגה את הזמן שנותר. עבור מצב בלי סיום היא מציגה את שם המצב.
+- **שני פסים צדדיים** בקצה המסך. כברירת מחדל, הפס השמאלי מציג את הסוללה של הטלפון עם **AAPS** והפס הימני מציג את האינסולין שנותר במכל.
 
-A tap opens the related screen of the watch app:
+הקשה פותחת את המסך המתאים באפליקציית השעון:
 
-| Tap on                 | Opens                 |
-| ---------------------- | --------------------- |
-| The BG circle          | _גרף סוכר_            |
-| The running mode arrow | _Running mode picker_ |
-| IOB                    | _בולוס_               |
-| COB                    | _Wizard_              |
-| The insulin now line   | _Loop Status_         |
+| הקשה על              | פותחת את          |
+| -------------------- | ----------------- |
+| מעגל הסוכר           | _גרף סוכר_        |
+| חץ מצב ההפעלה        | _בורר מצב ההפעלה_ |
+| אינ' פעיל            | _בולוס_           |
+| פחמ' פעילות          | _אשף_             |
+| שורת האינסולין עכשיו | _סטטוס הלולאה_    |
 
-These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+אלה ההקשות כאשר **פעולת הקשה על רכיב** נשארת על **ברירת מחדל**, ראו [הגדרות הקשורות ל-complications](#WearOsSmartwatch-complication-settings). כל עוד **שליטה באמצעות Wear** כבויה בטלפון, חץ מצב ההפעלה, IOB ו-COB פותחים את התפריט הראשי.
 
-**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+**פסים צדדיים.** יש ללחוץ לחיצה ארוכה על פני השעון, להקיש על **Customize** ולבחור מקור נתונים עבור **משמאל למעגל** ועבור **מימין למעגל**. פס צדדי מציג רכיב complication שיש לו מד, כמו [סוללת המעלה/הטלפון או מכל](#Watchfaces-complications). גם מד של השעון עצמו, למשל סוללת השעון, עובד. ניתן לשנות רק את שני הפסים הצדדיים. שאר החלקים של פני השעון קבועים.
 
-**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+**תצוגה פעילה תמיד.** התצוגה הפעילה תמיד מציגה את השעה ואת אותו מעגל סוכר, מעומעם יותר, עם הקריאה בלבן. שני מתגים בעורך פני השעון מציגים או מסתירים את שאר החלקים: **תצוגה פעילה תמיד: IOB ו-COB** ו-**תצוגה פעילה תמיד: אינסולין עכשיו**. שניהם מופעלים כברירת מחדל. הפסים הצדדיים לא מוצגים בתצוגה הפעילה תמיד. הגיל של הקריאה ממשיך להיספר מעצמו, גם כשהשעון במצב שינה.
 
-**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
+**נתונים ישנים.** קריאה בת יותר מ-12 דקות מוצגת עם קו חוצה. כאשר השעון לא קיבל נתונים מהטלפון במשך 12 דקות, חץ מצב ההפעלה וסימן ה-SMB נעלמים. שורת האינסולין עכשיו ריקה אז, ו-IOB ו-COB מציגים "--".
 
 ### Wear OS 3
 
