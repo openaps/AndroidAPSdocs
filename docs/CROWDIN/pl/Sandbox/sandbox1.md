@@ -55,11 +55,39 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 Etykieta w środku [niczego](#sandbox1-in-the-middle-of-nowhere) A to jest etykieta do [](#sandbox1-this-is-another-test) i powinna wyświetlić swoją nazwę
 
 Linki z kotwicą:
-- [ile to potrwa?](#preparing-how-long-will-it-take)
-- [Ustawienia NSClient w Ustawieniach](#Preferences-nsclient).
-- [linie prognozy na ekranie głównym AAPS](#aaps-screens-prediction-lines) do nagłówka poziomu 4
-- [Zrzuty ekranów](../DailyLifeWithAaps/AapsScreens.md)
-- [Zrzut ekranu głównego wykresu](#aaps-screens-main-graph) do nagłówka poziomu 3
+- [how long will it take?](#preparing-how-long-will-it-take)
+- [NSClient settings in Preferences](#Preferences-nsclient).
+- [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4
+- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
+- [Screenshot main graph](#aaps-screens-main-graph) to header level 3
 - [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
 - [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
-- [sekcja SMB w tej dokumentacji](#Open-APS-features-super-micro-bolus-smb)
+- [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+
+(sandbox1-version-badges)=
+## Version badge test
+```{versionadded} 4.0
+```
+
+A badge with no text, directly under a heading.
+
+### Badge with text
+
+```{versionchanged} 4.0.2
+This sentence says what changed and must be translated.
+```
+
+Text after the badge.
+
+### Badges in a list
+
+- First item, no badge.
+- Second item, with a badge.
+```{versionadded} 3.4
+  ```
+
+- Third item, with a badge and text.
+
+  ```{versionchanged} 4.0.1
+  This sentence is inside a list item.
+  ```
