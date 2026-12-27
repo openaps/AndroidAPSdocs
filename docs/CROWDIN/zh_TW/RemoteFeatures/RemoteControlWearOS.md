@@ -206,7 +206,7 @@ AAPS 提供以下錶盤資訊。「開啟項目」是指將 **錶盤資訊點擊
 * **基礎率**（`SHORT TEXT`，開啟 *選單*）：目前的基礎率。
 * **基礎率與活性胰島素**（`SHORT TEXT`，開啟 *選單*）：第一行顯示活性胰島素，第二行顯示基礎率。
 * **基礎率與目標**（`SHORT TEXT`，開啟 *臨時目標*）：第一行顯示目標；設定臨時目標時，也會顯示剩餘時間。第二行顯示基礎率。
-* **目標**（`SHORT TEXT`，開啟 *臨時目標*）：第一行顯示目標；設定臨時目標時，第二行會顯示剩餘時間。
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **基礎率、活性碳水化合物與活性胰島素**（`SHORT TEXT`，開啟 *選單*）：第一行顯示基礎率，第二行顯示活性碳水化合物和活性胰島素。
 
 **循環和手機**
