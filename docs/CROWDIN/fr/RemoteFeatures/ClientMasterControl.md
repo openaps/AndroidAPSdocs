@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Contrôle maître ↔ client
 
 Depuis la version 4 d'**AAPS**, un téléphone suiveur avec **AAPSClient** peut faire beaucoup plus qu'*annoncer* des traitements via Nightscout : une fois **appairé** avec le téléphone principal, il peut envoyer des **commandes signées** que le téléphone principal (le **maître**) vérifie, confirme et exécute — y compris un **bolus d'insuline** sur la pompe du maître.
