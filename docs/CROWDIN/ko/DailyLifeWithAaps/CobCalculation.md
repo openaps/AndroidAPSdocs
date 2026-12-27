@@ -36,9 +36,9 @@
 위의 스크린샷은 이전 **AAPS** 버전의 것입니다. **AAPS** 4에서는 그래프가 조금 다르게 보이지만, **COB** 그래프는 같은 정보를 보여줍니다.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+Oref1을 사용하면 **AAPS**는 5분마다 적어도 [min_5m_carbimpact](#Preferences-min_5m_carbimpact)만큼을 COB에서 뺍니다. 따라서 식사의 COB는 늦어도 다음 시간이 지나면 0이 됩니다: 탄수화물 × 탄수화물 민감도 계수 ÷ min_5m_carbimpact × 5분.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+예를 들어 탄수화물이 15 g이고, 탄수화물 민감도 계수가 그램당 6.4 mg/dL이고, min_5m_carbimpact가 8이면, COB는 늦어도 15 × 6.4 ÷ 8 × 5 = 60분 뒤에 0이 됩니다. 식사가 이보다 느리게 흡수되면, 탄수화물이 모두 흡수되기 전에 COB가 0으로 표시됩니다.
 
 ## 탄수화물 민감도 - WeightedAverage
 
@@ -46,7 +46,7 @@ For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+민감도 AAPS와 민감도 가중평균에서는 최소 탄수화물 흡수가 고정된 값이 아닙니다. **AAPS**는 각 식사의 탄수화물을 **최대 흡수 시간**으로 나눕니다. 예를 들어 **최대 흡수 시간**이 6시간이면 탄수화물 15 g은 시간당 적어도 2.5 g씩 줄어듭니다.
 
 **혈당** 편차에서 계산한 값 대신 최소 탄수화물 흡수(min_5m_carbimpact)를 사용하면, **COB** 그래프에 주황색 점이 나타납니다.
 
@@ -78,8 +78,8 @@ With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorpt
 - 사용자가 탄수화물을 입력할 때 양을 너무 많게 추정했을 수 있습니다.
 - 이전 식사 후의 활동 / 운동.
 - I:C 조정이 필요합니다.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- [min_5m_carbimpact](#Preferences-min_5m_carbimpact) 값이 잘못되었습니다(기본값은 SMB에서 8, AMA에서 3).
+- 식사가 최소 탄수화물 흡수보다 느리게 흡수됩니다([탄수화물 민감도 - Oref1](#cob-calculation-oref1) 참조).
+- [min_5m_carbimpact](#Preferences-min_5m_carbimpact) 값이 잘못되었습니다(기본값은 8이며, **민감도 Oref1**에서만 사용됨).
 
 
 ## 입력한 탄수화물의 수동 수정
