@@ -115,7 +115,7 @@ Ekran główny urządzenia opiekuna odzwierciedla obserwowaną pętlę:
 ![Ekran główny AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **BG, wykresy, IOB/COB i profil** pochodzą z Nightscout, dokładnie tak, jak wysłało je urządzenie pacjenta.
-- Pokazywany **stan pętli** to stan **urządzenia pacjenta** (urządzenie opiekuna nie ma własnej pętli). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
+- Pokazywany **stan pętli** to stan **urządzenia pacjenta** (urządzenie opiekuna nie ma własnej pętli). Dopóki urządzenie opiekuna nie otrzyma z Nightscout trybu pracy urządzenia pacjenta, pastylka profilu pokazuje **znak zapytania** (tryb nieznany) w miejscu trybu pracy.
 - **Karta stanu** pokazuje zbiornik i baterię **obserwowanej pompy** oraz baterię uploadera, pobrane ze stanu urządzenia w Nightscout – urządzenie opiekuna nie ma pompy, więc w aplikacji nie ma lokalnego stanu pompy ani zarządzania pompą.
 - Dolny pasek oferuje **Leczenie**, **Sceny** i **Zarządzaj**, gdy urządzenie opiekuna jest sparowane (przed sparowaniem tylko **Zarządzaj**) – nie ma zakładek pompy ani zadań.
 
