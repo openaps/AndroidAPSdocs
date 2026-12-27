@@ -180,7 +180,7 @@ Bu ayar, "Dinamik hassasiyet kullanın" veya "Otoduyarlılık kullanın" seçene
 
 ### SMB etkinleştir
 
-SMB işlevini kullanmak için bunu etkinleştirin. Devre dışıysa hiç **SMB** verilmez. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
+SMB işlevini kullanmak için bunu etkinleştirin. Devre dışıysa hiç **SMB** verilmez. SMB'yi ayarlayan bir [senaryo](Scenes.md) çalışırken kararı senaryo verir ve bu ayarın altındaki bir not bunu bildirir; senaryo bittiğinde ayar yeniden geçerli olur.
 
 Etkinleştirildiğinde yeni ayarlar kullanılabilir hale gelir.
 
