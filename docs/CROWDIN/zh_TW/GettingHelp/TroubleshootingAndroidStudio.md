@@ -70,7 +70,7 @@ Gradle 同步可能因多種原因失敗。當你收到“gradle 同步失敗”
 
   * 重新啟動 Android Studio。
 
-(問題排除-檢查 Android Studio 是否有未提交的更改)=
+(troubleshooting-android-studio-check-for-uncommitted-changes)=
 #### 步驟 2：檢查未提交的更改。
 
   * 在 Android Studio 中，打開左側的“提交”選項卡 (1)。 ![提交標籤：未提交的更改](../images/studioTroubleshooting/04_CommitTabWithChanges.png)
