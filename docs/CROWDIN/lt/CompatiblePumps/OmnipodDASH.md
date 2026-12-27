@@ -189,7 +189,7 @@ Mygtukai pompos ekrano apačioje keičiasi pagal Pod būseną. Rodomi tik tie my
 - **Nutildyti perspėjimus:** Sustabdo Pod perspėjimų pypsėjimą (pavyzdžiui, dėl Pod naudojimo pabaigos ar senkančio rezervuaro). Rodomas tik tada, kai Pod turi aktyvų perspėjimą. Žr. [Pod perspėjimų nutildymas](#omnipod-dash-silencing-pod-alerts).
 
 - **Atnaujinti insulino tiekimą:** Atnaujina insulino tiekimą sustabdytame Pod. Rodomas tik tada, kai insulino tiekimas sustabdytas. Žr. [Insulino tiekimo atnaujinimas](#omnipod-dash-resuming-insulin-delivery).
-  - *Mygtuko **Sustabdyti** nėra. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Mygtuko **Sustabdyti** nėra. Norėdami kuriam laikui sustabdyti insulino tiekimą, pagrindiniame ekrane naudokite **Atjungti pompą** lange [veikimo režimas](#AapsScreens-loop-status) (bakstelėkite KG apskritimą): žr. [Pompos atjungimas](#pumps-cannulas-disconnecting).*
 
 - **Nustatyti laiką:** Pakeičia Pod laiko juostą į telefono laiko juostą, iš naujo išsiųsdamas jūsų valandinės bazės **profilį**. Rodomas tik tada, kai Pod laiko juosta skiriasi nuo telefono laiko juostos.
 
@@ -533,7 +533,7 @@ Dėl žinomų Bluetooth ryšio problemų, pompos / Pod ryšio nutrūkimų arba a
 
 ### Insulino tiekimas sustabdytas
 
-  - DASH pompos ekrane nėra mygtuko **Sustabdyti**. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** nustato Pod nulinę laikiną bazę (**TBR**) ir išlaiko teisingą **AIO**. Žr. [Pompos atjungimas](#pumps-cannulas-disconnecting).
+  - DASH pompos ekrane nėra mygtuko **Sustabdyti**. Norėdami kuriam laikui sustabdyti insulino tiekimą, pagrindiniame ekrane bakstelėkite KG apskritimą, kad atidarytumėte [veikimo režimą](#AapsScreens-loop-status), ir pasirinkite **Atjungti pompą** bei reikiamą trukmę. **AAPS** nustato Pod nulinę laikiną bazę (**TBR**) ir išlaiko teisingą **AIO**. Žr. [Pompos atjungimas](#pumps-cannulas-disconnecting).
   - **Profilio keitimo** metu DASH turi sustabdyti insulino tiekimą prieš nustatydamas naują valandinės bazės **profilį**. Jei tarp šių dviejų komandų nutrūksta ryšys, insulino tiekimas gali likti sustabdytas. Kai taip atsitinka:
      - Insulinas visai netiekiamas: nėra valandinės bazės, SMB, rankinių bolusų ir pan.
      - Gali būti rodomas pranešimas, kad viena iš komandų nepatvirtinta: tai priklauso nuo to, kada įvyko klaida.
