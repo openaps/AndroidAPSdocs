@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Baza produktów
 
 Baza **Żywność** to Twoja osobista lista zapisanych produktów. Każdy wpis zapisuje **węglowodany** produktu (i opcjonalnie jego tłuszcz, białko, energię i kategorię). Dzięki temu produkty, które często jesz, masz w jednym miejscu i możesz zacząć bolus od zapisanego produktu z już wpisanymi węglowodanami.
