@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Hovedskærmen
 
@@ -58,7 +60,9 @@ Farven på BS-værdien viser status i forhold til det fastsatte [område](#Prefe
 
 ![BS-cirkel i området, grøn](../images/main/Home_Delta.png) ![BS-cirkel over området, gul](../images/main/Home_Delta_high.png) ![BS-cirkel under området, rød](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Loop-status
 
@@ -137,31 +141,37 @@ Pumpe afbrudt — den resterende tid vises i pillen. Behandlingsknapperne bliver
 
 Hvert valg skal bekræftes.
 
-```{admonition} Alarm: pumpen accepterede ikke nul-basalen :class: warning Mens pumpen er afbrudt, holder **AAPS** en midlertidig nul-basal på pumpen og sætter den igen, hvis den mangler. Hvis det stadig ikke lykkes efter 10 minutter, giver **AAPS** en akut alarm: *»Pumpen accepterede ikke nul-basalen. Den giver måske stadig basalinsulin. Tjek pumpen.«* Alarmen gentages hvert 15. minut, indtil den midlertidige nul-basal er sat, eller afbrydelsen slutter. Hvis du ser den, så tjek din pumpe: den giver måske basalinsulin, selv om **AAPS** viser den som afbrudt.
+```{warning}
+**Alarm: pumpen accepterede ikke nul-basalen**
 
-    <br />Bemærk: hvilke tilstande der tilbydes, afhænger af, hvor langt du er nået i [læringsmålene](../SettingUpAaps/CompletingTheObjectives.md) - Lukket loop og LGS bliver først tilgængelige, når du gennemfører dem.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### BS-advarselstegn
-    
-    Hvis **AAPS** opdager et problem med de BS-målinger, den modtager, vises en genvej til din BS-kilde (med kildens navn, f.eks. **xDrip+ BG**) i den nederste bjælke på hovedskærmen med et rødt advarselsmærke. Tryk på den for at åbne [skærmen for BS-kilden](#aaps-screens-bg-source).
-    
-    ##### Dobbelte BS-data
-    
-    Det røde advarselstegn betyder, at du skal handle med det samme: Du modtager **dobbelte BS-data**, og det forhindrer loopet i at gøre sit arbejde rigtigt. **AAPS** kan ikke beregne din BS-tendens sikkert ud fra dobbelte målinger, så den holder op med at korrigere.
-    
-    Hvis dit loop var lukket, skifter **AAPS** det til tilstanden [Stop ved lavt BS (LGS)](#KeyAapsFeatures-LGS): pilen omkring BS-cirklen bliver lilla, og pillen viser **LGS**.
-    
-      ![Dobbelte BS-data: LGS-loopikon og genvejen til BS-kilden med et rødt advarselsmærke](../images/bg_warn_red.png)
-    
-    Tryk på BS-cirklen: kortet **Begrænsninger** øverst fortæller dig hvorfor: »BgQualityCheck: LGS-tilstand på grund af dobbelte værdier i BS-kilden«.
-    
-      ![Dialog for loop-tilstand: LGS på grund af dobbelte værdier](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Dit loop kører i Stop ved lavt BS
-    :class: note
-    Dit loop kører stadig, men kun for at beskytte dig mod lave værdier: **AAPS** kan stadig sænke eller stoppe din basal, men den giver ingen korrektionsinsulin, før du har løst dette problem!
-    
+Mens pumpen er afbrudt, holder **AAPS** en midlertidig nul-basal på pumpen og sætter den igen, hvis den mangler. Hvis det stadig ikke lykkes efter 10 minutter, giver **AAPS** en akut alarm: *»Pumpen accepterede ikke nul-basalen. Den giver måske stadig basalinsulin. Tjek pumpen.«* Alarmen gentages hvert 15. minut, indtil den midlertidige nul-basal er sat, eller afbrydelsen slutter. Hvis du ser den, så tjek din pumpe: den giver måske basalinsulin, selv om **AAPS** viser den som afbrudt.
+```
+
+Bemærk: hvilke tilstande der tilbydes, afhænger af, hvor langt du er nået i [læringsmålene](../SettingUpAaps/CompletingTheObjectives.md) - Lukket loop og LGS bliver først tilgængelige, når du gennemfører dem.
+
+(aaps-screens-bg-warning-sign)=
+
+#### BS-advarselstegn
+
+Hvis **AAPS** opdager et problem med de BS-målinger, den modtager, vises en genvej til din BS-kilde (med kildens navn, f.eks. **xDrip+ BG**) i den nederste bjælke på hovedskærmen med et rødt advarselsmærke. Tryk på den for at åbne [skærmen for BS-kilden](#aaps-screens-bg-source).
+
+##### Dobbelte BS-data
+
+Det røde advarselstegn betyder, at du skal handle med det samme: Du modtager **dobbelte BS-data**, og det forhindrer loopet i at gøre sit arbejde rigtigt. **AAPS** kan ikke beregne din BS-tendens sikkert ud fra dobbelte målinger, så den holder op med at korrigere.
+
+Hvis dit loop var lukket, skifter **AAPS** det til tilstanden [Stop ved lavt BS (LGS)](#KeyAapsFeatures-LGS): pilen omkring BS-cirklen bliver lilla, og pillen viser **LGS**.
+
+![Dobbelte BS-data: LGS-loopikon og genvejen til BS-kilden med et rødt advarselsmærke](../images/bg_warn_red.png)
+
+Tryk på BS-cirklen: kortet **Begrænsninger** øverst fortæller dig hvorfor: »BgQualityCheck: LGS-tilstand på grund af dobbelte værdier i BS-kilden«.
+
+![Dialog for loop-tilstand: LGS på grund af dobbelte værdier](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Dit loop kører i Stop ved lavt BS**
+
+Dit loop kører stadig, men kun for at beskytte dig mod lave værdier: **AAPS** kan stadig sænke eller stoppe din basal, men den giver ingen korrektionsinsulin, før du har løst dette problem!
+```
 
 Du skal finde ud af, hvorfor du får dobbelte BS-værdier:
 
@@ -179,9 +189,11 @@ Men når der er mange dubletter, kan det være lettere at
 * nulstille din database i menuen Vedligeholdelse og
 * [importere dine indstillinger](../Maintenance/ExportImportSettings.md) igen
 
-    {admonition} Skift selv tilbage til Lukket loop
-    :class: important
-    **AAPS** går ikke selv tilbage til **Lukket loop**, når dubletterne er væk. Tryk på BS-cirklen på hovedskærmen, og vælg **Lukket loop** igen.
+```{important}
+**Skift selv tilbage til Lukket loop**
+
+**AAPS** går ikke selv tilbage til **Lukket loop**, når dubletterne er væk. Tryk på BS-cirklen på hovedskærmen, og vælg **Lukket loop** igen.
+```
 
 ##### Flade BS-data
 
@@ -451,7 +463,9 @@ Den **tynde gule** linje viser insulinens aktivitet.
 
 Den er baseret på det forventede fald i BS fra insulinen i din krop, hvis der ikke var andre faktorer (som kulhydrater).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Sektion E - Ekstra grafer
 
@@ -623,7 +637,9 @@ Tryk på boblen for at åbne panelet **Notifikation**. Hver besked viser det tid
 
 ![Notifikationspanel med én besked og knappen Afvis](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Bolusberegner
 
