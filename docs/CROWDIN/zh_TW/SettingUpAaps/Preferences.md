@@ -334,17 +334,17 @@ min_5m_carbimpact 是碳水化合物對血糖的最小影響量，單位為每 5
 - **微量注射最小 5 分鐘碳水化合物影響**，預設值為 8：搭配敏感度外掛 **Sensitivity Oref1** 使用。
 - **AMA 最小 5 分鐘碳水化合物影響**，預設值為 3：搭配其他敏感度外掛使用。
 
-更換敏感度外掛或演算法時，不需要手動修改其中一項設定。這些預設值是由演算法開發人員選定，作為安全保障。這些數值未經臨床測試。 The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+更換敏感度外掛或演算法時，不需要手動修改其中一項設定。這些預設值是由演算法開發人員選定，作為安全保障。這些數值未經臨床測試。來源是 [OpenAPS 的偏好設定與安全設定文件](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)。
 
 ```{admonition} Be careful when you change this value
 :class: warning
-- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
-- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+- 數值**過高**會讓活性碳水化合物過早降至零。接著，循環會減少胰島素用量，而你的血糖可能會維持偏高一段時間。
+- 數值**過低**會讓活性碳水化合物在碳水化合物吸收完後仍保留數小時。接著，循環會針對已不存在的碳水化合物注射胰島素，可能導致低血糖。這一側的風險較高。
 
-Change the value in small steps, and watch your COB and BG after meals for several days.
+請小幅調整數值，並連續幾天在用餐後觀察活性碳水化合物和血糖。
 ```
 
-If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
+如果活性碳水化合物經常過早降至零，或經常看到下文所述的橘色圓點，請先檢查 IC 和 ISF：請參閱 [為什麼演算法無法正確偵測活性碳水化合物？](#cob-calculation-why-not-detected)。若一餐需要較長時間吸收，[延長碳水化合物](../DailyLifeWithAaps/ExtendedCarbs.md)可將碳水化合物分散到數小時內。
 
 主畫面上的 COB 圖表會在 COB 曲線上方以橘色圓點標示正在使用 min_5m_carbimpact 的時段。
 
@@ -373,7 +373,7 @@ If COB often goes to zero too early, or if you often see the orange dots describ
 
 此處的選項會依您在 [組態設定 > 幫浦](#Config-Builder-pump) 中選擇的幫浦驅動程式而有所不同。請依照[幫浦相關說明](../Getting-Started/CompatiblePumps.md)，配對並設定您的幫浦。
 
-例如，使用 **虛擬幫浦**時，這個區段會稱為**虛擬幫浦設定**。 You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
+例如，使用 **虛擬幫浦**時，這個區段會稱為**虛擬幫浦設定**。你可以選擇虛擬幫浦要模擬的**幫浦類型**。幫浦狀態一律會上傳至 Nightscout，因此「將幫浦狀態上傳至 NS」開關已移除：
 
 ![設定 > 虛擬幫浦設定](../images/preferences/settings_virtual_pump.png)
 
@@ -416,7 +416,7 @@ WebSocket 會讓 Nightscout 連線保持開啟，因此資料和指令都能立�
 - 在主手機上，只有在**允許用戶端控制**已開啟，或 Nightscout 是血糖來源時，這些功能才會運作，因為只有在這種情況下，手機才會保持 WebSocket 連線開啟。
 - 如果您的手機上有 **CGM** 資料來源（例如 xDrip 或 BYODA），請使用那些應用程式的警示，而不要使用 Nightscout 警示。
 - NS 公告會將 Nightscout 的[公告](https://nightscout.github.io/nightscout/discover/#announcement)轉傳至 **AAPS** 通知。
-- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
+- Nightscout 的警示和公告會透過 WebSocket 連線傳送。在主手機上，只有啟用**允許用戶端控制**，或將 Nightscout 設為血糖來源時，這些功能才會運作；否則，兩個開關下方都會顯示說明。
 - 當在一定時間內未從 Nightscout 收到資料時，你可以更改過時資料和緊急過時資料警報的門檻值。
 
 ### 遠端控制
