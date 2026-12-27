@@ -62,7 +62,9 @@ Istnieje kilka blogów z dobrymi radami, które pomogą ci zrozumieć praktyczne
     * [Hormony i Autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (kopia archiwalna)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Jaki sprzęt awaryjny warto mieć przy sobie?
 
@@ -304,9 +306,11 @@ Jeśli AAPS nie połączy się z pompą na czas, nic się nie zmieni: sprawdź p
 
 Resetowane jest tylko hasło główne. Hasło lub PIN do ustawień, aplikacji lub bolusa nie są resetowane, ale zawsze możesz zamiast nich użyć hasła głównego.
 
-    {admonition} Stare pliki ustawień
-    :class: warning
-    Pliki ustawień wyeksportowane ze starym hasłem głównym można zaimportować tylko z tym starym hasłem.
+```{warning}
+**Stare pliki ustawień**
+
+Pliki ustawień wyeksportowane ze starym hasłem głównym można zaimportować tylko z tym starym hasłem.
+```
 
 (FAQ-where-are-settings-files)=
 
