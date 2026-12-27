@@ -272,25 +272,25 @@ yok
 
 * yok. Bu eylemi içeren bir kuralın koşulları doğru olduğu sürece, **AAPS** listede bu kuralın altındaki kuralları kontrol etmez. Koşulları yeniden yanlış olduğunda, alttaki kurallar her zamanki gibi kontrol edilir. Bu eylemi, altındaki kurallardan öncelikli olması gereken bir kurala ekleyin (bkz. [Otomasyonların sırası](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Eylemler:** **Senaryoyu çalıştır**, **Senaryoyu durdur**, **Senaryoyu etkinleştir**, **Senaryoyu devre dışı bırak** (**Senaryolar** grubunda)
 
 **Seçenekler:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* çalıştırılacak, durdurulacak, etkinleştirilecek veya devre dışı bırakılacak [senaryoyu](Scenes.md) seçin.
+* **Senaryoyu durdur**, seçilen senaryoyu yalnızca şu anda çalışan senaryo oysa sonlandırır. Başka bir senaryo çalışıyorsa ona dokunulmaz ve seçilen senaryo çalışmıyorken kural atlanır. Senaryo, onu kendiniz durdurmuşsunuz gibi sona erer: devam senaryosu başlatılmaz.
+* Bir [senaryo](Scenes.md) çalışırken geçici hedefin ve profilin sahibi odur. Bu durumda geçici hedef başlatan veya durduran, profili değiştiren veya profil yüzdesini değiştiren eylemler "çalışan senaryo yok" koşulunu gerektirir; aynı kuralda onlardan önce bir **Senaryoyu durdur** eylemi varsa bu gerekmez.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Bir kuraldaki eylemlerin sırası
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Bir kuralın eylemleri listedeki sırayla çalışır. Bir kuralda birden fazla eylem varsa her eylemin bir tutamacı olur: eylemi yukarı veya aşağı sürüklemek için tutamaca dokunup basılı tutun.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Sıra, **AAPS**'in bir kurala eklediği **Ön koşullar** için önemlidir. Önceki bir eylem, sonraki bir eylemin sona ermiş olmasını gerektirdiği şeyi sona erdirebilir:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Geçici hedefi durdur*, sonra *Geçici hedefi başlat*: kural, bir geçici hedef çalışırken de çalışır, çünkü ilk eylem onu sona erdirir.
+* *Senaryoyu durdur*, sonra *Senaryoyu çalıştır* (veya bir geçici hedef ya da profil eylemi): kural, ilk senaryo çalışırken de çalışır. Bu, tek bir kuralın senaryo değiştirmesini sağlar.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Kuralın altında gösterilen ön koşullar her taşımaya göre güncellenir. Her ön koşul, eylemi çalışmadan hemen önce yeniden kontrol edilir. Önceki bir eylem gerekeni başaramadıysa kural orada durur ve [Otomasyon günlüğü](#Automations-automation-logs) nedenini söyler, örneğin *Durduruldu, artık geçerli değil: Geçici Hedef mevcut değil*.
 
 ‘Eylem’ eklendikten sonra, varsayılan değerlere tıklayıp onları ayarlayarak istenen sayıya değiştirmeniz gerekir.
 
@@ -380,7 +380,7 @@ Otomasyon tetikleyicilerini ayrıntılı gösteren ekran görüntüleri:
 
 Not: Dışa aktarma işlemi Careportal'a kaydedilir
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Eylem, dışa aktarma seçtiğiniz her yere (yerel, bulut depolama veya ikisi de) ulaşana kadar bekler. Bir yer başarısız olursa eylem başarısız olur ve mesaj hangisi olduğunu söyler, örneğin "*Ayarlar yerel olarak dışa aktarıldı, ancak bulut depolama alanına aktarma BAŞARISIZ!*".
 
 ### Gözetimsiz Dışa Aktarmalar: Pod aktivasyonu (yalnızca Patch pompa)
 
