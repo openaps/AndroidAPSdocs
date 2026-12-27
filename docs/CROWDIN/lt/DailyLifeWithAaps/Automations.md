@@ -272,25 +272,25 @@ nėra
 
 * nėra. Kol taisyklės su šiuo veiksmu sąlygos tenkinamos, **AAPS** netikrina žemiau sąraše esančių taisyklių. Kai tik jos sąlygos vėl nebetenkinamos, žemiau esančios taisyklės tikrinamos kaip įprasta. Pridėkite jį prie taisyklės, kuri turi turėti pirmenybę prieš žemiau esančias taisykles (žr. [automatizacijų tvarka](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Veiksmai:** **Paleisti scenarijų**, **Sustabdyti scenarijų**, **Įjungti scenarijų**, **Išjungti scenarijų** (grupėje **Scenarijai**)
 
 **Parinktys:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* pasirinkite [scenarijų](Scenes.md), kurį reikia paleisti, sustabdyti, įjungti arba išjungti.
+* **Sustabdyti scenarijų** baigia pasirinktą scenarijų tik tada, jei būtent jis dabar veikia. Jei veikia kitas scenarijus, jis paliekamas, o taisyklė praleidžiama, kol pasirinktas scenarijus neveikia. Scenarijus baigiasi taip, lyg būtumėte jį sustabdę patys: tolesnis scenarijus nepaleidžiamas.
+* Kol veikia [scenarijus](Scenes.md), laikinas tikslas ir profilis priklauso jam. Veiksmams, kurie pradeda arba sustabdo laikiną tikslą, keičia profilį arba profilio procentą, tada reikia sąlygos „neveikia joks scenarijus“, nebent toje pačioje taisyklėje prieš juos yra veiksmas **Sustabdyti scenarijų**.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Veiksmų tvarka taisyklėje
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Taisyklės veiksmai vykdomi sąrašo tvarka. Kai taisyklė turi daugiau nei vieną veiksmą, kiekvienas veiksmas turi rankenėlę: palieskite ir palaikykite ją, kad nutemptumėte veiksmą aukštyn arba žemyn.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Tvarka svarbi išankstinėms sąlygoms (**Išankstinės sąlygos**), kurias **AAPS** prideda prie taisyklės. Ankstesnis veiksmas gali užbaigti tai, kas turi būti užbaigta vėlesniam veiksmui:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Sustabdyti laikiną tikslą*, tada *Pradėti laikiną tikslą*: taisyklė vykdoma ir tada, kai veikia laikinas tikslas, nes pirmasis veiksmas jį užbaigia.
+* *Sustabdyti scenarijų*, tada *Paleisti scenarijų* (arba laikino tikslo ar profilio veiksmas): taisyklė vykdoma ir tada, kai veikia pirmasis scenarijus. Taip viena taisyklė gali perjungti scenarijus.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Po taisykle rodomos išankstinės sąlygos atnaujinamos po kiekvieno perkėlimo. Kiekviena išankstinė sąlyga dar kartą patikrinama prieš pat vykdant jos veiksmą. Jei ankstesniam veiksmui nepavyko atlikti to, ko reikėjo, taisyklė ten sustoja, o [automatizacijos žurnale](#Automations-automation-logs) nurodoma priežastis, pavyzdžiui, *Sustabdyta, sąlyga dabar neįvykdyta: Laikinas tikslas neegzistuoja*.
 
 Pridėjus veiksmą, numatytąsias reikšmes reikia pakeisti norimomis: spustelėkite jas ir pakoreguokite.
 
@@ -380,7 +380,7 @@ Ekrano kopijos su automatizacijos sąlygomis:
 
 Pastaba: eksportavimas bus įrašytas terapijos įrašuose (Careportal)
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Veiksmas laukia, kol eksportas pasieks visas jūsų pasirinktas vietas (vietinę saugyklą, debesies saugyklą arba abi). Jei viena vieta nepavyksta, veiksmas nepavyksta, o pranešime nurodoma, kuri, pavyzdžiui, „*Nustatymai eksportuoti į vietinę saugyklą, bet eksportuoti į debesies saugyklą NEPAVYKO!*“.
 
 ### Automatinis eksportavimas: Pod aktyvavimas (tik pompoms be vamzdelio)
 
