@@ -53,7 +53,7 @@ Les tasques per completar l'**Objectiu 2** són:
   - _Pista_: premeu el nom del perfil a la pantalla principal per obrir la pantalla **Perfil**, després feu servir el botó **Activar** (▶) i poseu el percentatge i la durada. Més informació a [Canvi de perfil i percentatge del perfil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Nota_: **AAPS** no accepta taxes basals per sota de 0,05 U/h. Si el vostre **perfil** té taxes de 0,05 U/h o menys, haureu de crear un **perfil** temporal amb taxes basals més altes abans de completar aquesta tasca. Després de completar aquesta tasca, torneu al vostre **perfil** normal.
 - Simuleu una «dutxa» [desconnectant la bomba](#AapsScreens-loop-status) a **AAPS** durant 1 h.
-  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
+  - _Pista_: toqueu el cercle de glucèmia a la pantalla principal per obrir el diàleg del llaç i després trieu una durada sota **Desconnectar bomba**.
 - Acabeu la «dutxa» tornant a connectar la bomba.
   - _Pista_: premeu la icona «desconnectat» per tornar a obrir el diàleg del llaç i trieu **Reconnectar bomba**.
 - Establiu un [**objectiu temporal**](../DailyLifeWithAaps/TempTargets.md) personalitzat amb una durada de 10 min.
@@ -89,7 +89,7 @@ L'**Objectiu 4** serveix per veure amb quina freqüència **AAPS** compara la ta
 
 Temps mínim per completar aquest objectiu: **7 dies**. És un temps d'espera obligatori. No podeu passar a l'**Objectiu** següent, encara que ja hàgiu aplicat tots els canvis de taxa basal.
 
-- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
+- Seleccioneu el llaç obert tocant el cercle de glucèmia a la pantalla principal (vegeu [Estat del llaç](#AapsScreens-loop-status)) i triant **Llaç obert** com a mode de funcionament.
 - Apliqueu manualment almenys 20 de les propostes de taxa basal temporal durant un període de 7 dies: introduïu-les a la vostra bomba (física) i confirmeu a AAPS que les heu acceptat. Comproveu que aquests canvis de taxa basal apareixen a **AAPS** i a **Nightscout**.
 - Feu servir [**objectius temporals**](../DailyLifeWithAaps/TempTargets.md) quan calgui. Després de tractar una hipo, feu servir l'objectiu temporal predefinit «Hipo» perquè el sistema no corregeixi massa quan la glucèmia torni a pujar.
 - Si en aquest moment encara feu servir el [Mode simple](#preferences-simple-mode), ara és probablement un bon moment per desactivar-lo.
@@ -154,7 +154,7 @@ Això vol dir que a l'**Objectiu 6**, si la glucèmia del sensor baixa, **AAPS**
 ![Exemple d'IOB negativa](../images/objectives/Objective6_negIOB.png)
 
 - Poseu el rang objectiu una mica més alt del que faríeu normalment, per seguretat i per tenir un marge de seguretat.
-- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Activeu el mode «Suspensió per glucèmia baixa (LGS)» tocant el cercle de glucèmia a la pantalla principal i triant **Suspensió per glucèmia baixa (LGS)** com a mode de funcionament.
 - Seguiu les basals temporals actives mirant el text turquesa de la basal a la pantalla RESUM o la basal turquesa dibuixada al gràfic del RESUM.
 - Pot ser que temporalment tingueu pics després de tractar una hipo, perquè el sistema no pot augmentar la basal quan la glucèmia torna a pujar.
 
@@ -165,7 +165,7 @@ Per completar l'**Objectiu 7** heu de tancar el llaç i augmentar la [maxIOB](#O
 
 Temps mínim per completar aquest objectiu: **1 dia**. És un temps d'espera obligatori. No podeu passar a l'**Objectiu** següent fins que no hagi passat aquest temps.
 
-- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Quedeu-vos en **llaç tancat** durant 1 dia.
+- Seleccioneu **Llaç tancat** tocant el cercle de glucèmia a la pantalla principal (vegeu [Estat del llaç](#AapsScreens-loop-status)) i triant **Llaç tancat** com a mode de funcionament. Quedeu-vos en **llaç tancat** durant 1 dia.
 
 - Augmenteu a poc a poc la «IOB màxima per a SMB» (a OpenAPS es diu «max-iob») per sobre de 0, fins que trobeu la configuració que us funciona millor.
 
