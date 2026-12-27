@@ -46,7 +46,7 @@ Jos annat bolukset tai muutat asetuksia AAPS:n kellosovelluksella, jokainen pyyn
 
 Jos irrotat pumpun suihkun, kylvyn, uinnin, liikunnan tai muun toiminnan ajaksi, sinun on kerrottava AAPS:lle, ettei insuliinia anneta, jotta IOB pysyy oikeana.
 
-The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Katso kohdasta [Pumpun irrottaminen suihkun tai liikunnan ajaksi](#pumps-cannulas-disconnecting), miten vältät insuliinin puutteen pitkien irrotusten aikana.
+Pumpun voi irrottaa AAPS:n päänäkymän [käyttötilasta](#AapsScreens-loop-status): napauta verensokeriympyrää ja valitse **Irrota pumppu** ja tarvitsemasi kesto. Jos toiminta kestää suunniteltua kauemmin, napauta ympyrää uudelleen ja valitse uusi kesto: pumppua ei tarvitse ensin yhdistää uudelleen. Katso kohdasta [Pumpun irrottaminen suihkun tai liikunnan ajaksi](#pumps-cannulas-disconnecting), miten vältät insuliinin puutteen pitkien irrotusten aikana.
 
 #### Suositukset eivät perustu vain yhteen CGM-lukemaan
 
@@ -407,7 +407,7 @@ Verensokerilähteen pikakuvakkeen punainen varoitusmerkki on AAPS:n turvaominais
 
 Alapalkin verensokerilähteen pikakuvakkeessa oleva punainen varoitusmerkki (vanhempien versioiden punainen kolmio) tarkoittaa, että sinulla on kaksinkertaisia verensokeriarvoja eikä AAPS pysty laskemaan muutoksia (delta) tarkasti. Closed loop vaihtuu **Low Glucose Suspend** -tilaan: se edelleen pienentää tai keskeyttää basaaliasi suojatakseen sinua matalilta arvoilta, mutta ei anna korjausinsuliinia. Varoituksen poistamiseksi sinun on poistettava yksi verensokeriarvo jokaisesta kaksinkertaisesta arvosta. Avaa [verensokerilähteen näkymä](#aaps-screens-bg-source) napauttamalla pikakuvaketta: kaksoiskappale on korostettu punaisella. Paina pitkään yhtä poistettavaa riviä, valitse yksi rivi kustakin kaksinkertaisesta parista ja napauta roskakorikuvaketta. Sinun on ehkä nollattava AAPS:n tietokannat, jos kaksinkertaisia verensokeriarvoja on liikaa. Tässä tapauksessa menetät myös tilastot, IOB:n, COB:n ja valitun profiilin.
 
-Kun varoitus on poistunut, AAPS ei palaa itsestään **Closed Loop** -tilaan. Tap the BG circle on the main screen and select **Closed Loop** again.
+Kun varoitus on poistunut, AAPS ei palaa itsestään **Closed Loop** -tilaan. Napauta päänäkymän verensokeriympyrää ja valitse uudelleen **Closed Loop**.
 
 Ongelman mahdollinen syy: xDrip ja/tai NS täydentää verensokeriarvoja jälkikäteen (backfill).
 
