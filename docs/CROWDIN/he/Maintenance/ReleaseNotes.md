@@ -94,7 +94,7 @@ UpdateAaps3204.md
 - [תרחישים](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - תרחיש שפועל שולט ביעד הזמני ובפרופיל: לא ניתן לשנות אותם מחוץ לתרחיש, חוץ מיעד זמני להיפוגליקמיה ([מה לא ניתן לשנות כל עוד תרחיש פועל](#scenes-locks))
   - ניתן לשנות את התרחיש שפועל בזמן שהוא פועל; אחוז הפרופיל שלו משתנה בצעדים של 5 ([שינוי התרחיש שפועל](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - הכרטיס **מתמשך** מפעיל תרחיש מערכים שאתם מגדירים לזמן מוגבל, בלי לשמור אותו ברשימת התרחישים שלכם ([התרחיש המתמשך](#scenes-ongoing))
   - תרחיש שומר ערך יעד משלו. **טעינת יעד מתוך** מעתיק את היעד של הגדרה מוכנה של יעד זמני
 - [אוטומציה](../DailyLifeWithAaps/Automations.md): פעולה חדשה **עצירת תרחיש** @olorinmaia
 - המסך הראשי @MilosKozak:
