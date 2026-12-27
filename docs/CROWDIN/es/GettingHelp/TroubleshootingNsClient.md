@@ -32,9 +32,11 @@ Si tu sitio está alojado en Azure, muchas personas han encontrado que los probl
 
 Una solución temporal para los problemas de conexión en Azure es configurar en la configuración de la aplicación el protocolo HTTP en 2.0 y habilitar Websockets.
 
-    {admonition} El control remoto necesita websockets
-    :class: important
-    Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos. El teléfono principal solo usa uno mientras **Permitir control del cliente** está activado. Si la conexión websocket se corta una y otra vez, el control remoto no funciona. La sincronización de datos sigue funcionando, pero más despacio. Tu servidor de Nightscout debe admitir websockets.
+```{important}
+**El control remoto necesita websockets**
+
+Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos. El teléfono principal solo usa uno mientras **Permitir control del cliente** está activado. Si la conexión websocket se corta una y otra vez, el control remoto no funciona. La sincronización de datos sigue funcionando, pero más despacio. Tu servidor de Nightscout debe admitir websockets.
+```
 
 * No hay lectura de glucosa en sangre de Nightscout
 
