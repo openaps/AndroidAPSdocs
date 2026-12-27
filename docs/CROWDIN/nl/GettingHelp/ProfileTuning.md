@@ -53,7 +53,9 @@ Dit betekent dat de maaltijd verteerd is en dat er geen koolhydraten meer in je 
 
 **AAPS** kan [COB=0 tonen terwijl je nog actieve koolhydraten hebt](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB komt te vroeg op 0**
+(profiletuning-cob-zero-early)=
+
+**COB komt te vroeg op 0**
 
 Als COB naar 0 gaat terwijl je BG nog stijgt door de maaltijd, en je oranje stippen in de COB-grafiek ziet, dan heeft **AAPS** de koolhydraten met de [minimale koolhydraatopname](#cob-calculation-oref1) van COB afgehaald, sneller dan je ze hebt opgenomen.
 
