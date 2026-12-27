@@ -3,7 +3,7 @@
 - [aaps-ci-preparation.html](https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html)
 
 ````{admonition} Note
-:class: 注意
+:class: note
 
 1. 如果你是從應用程式內開啟此頁面（透過 Web View），HTML 檔案可能無法下載。請複製網址，並在瀏覽器中開啟：
 ```text
