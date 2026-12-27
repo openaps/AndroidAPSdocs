@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Chytré hodinky a AAPS
 
 Různé chytré hodinky mohou zobrazovat některé informace z **AAPS** nebo provádět akce na dálku.
@@ -96,7 +97,9 @@ Toto jsou základní obrazovky zabudované v **AAPS**. Existují i [další cife
 
 Další podrobnosti o cifernících a každodenním používání, včetně toho, jak vytvořit (a sdílet) vlastní ciferník, najdete v části [Používání Wear AAPS na chytrých hodinkách](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Externí aplikace
 
