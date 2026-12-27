@@ -2,9 +2,11 @@
 
 **Mitä puhelimia tämä sivu koskee:** Huawei-puhelimia, joissa on **EMUI 12–EMUI 15**. Ne kaikki perustuvat Android 12:een, joka on **AAPS**:n nykyisen version vähimmäisvaatimus. Puhelimessa, jossa on vanhempi EMUI-versio, voit käyttää vain [vanhempaa AAPS-versiota](#maintenance-android-version-aaps-version).
 
-```{admonition} HarmonyOS NEXT- / HarmonyOS 5 -puhelimet :class: warning
+```{warning}
+**HarmonyOS NEXT- / HarmonyOS 5 -puhelimet**
 
-Uusimmissa Kiinassa myytävissä Huawei-puhelimissa on HarmonyOS NEXT (HarmonyOS 5 ja uudemmat). Tämä järjestelmä ei ole enää Android, eikä sillä voi käyttää **AAPS**:ää. ```
+Uusimmissa Kiinassa myytävissä Huawei-puhelimissa on HarmonyOS NEXT (HarmonyOS 5 ja uudemmat). Tämä järjestelmä ei ole enää Android, eikä sillä voi käyttää **AAPS**:ää.
+```
 
 Huawei-puhelimet sulkevat taustalla toimivia sovelluksia hyvin herkästi. Tee kaikki alla olevat asetukset sekä **AAPS**:lle että CGM-sovelluksellesi (esimerkiksi xDrip+ tai Juggluco), muuten loop ja glukoosilukemat voivat pysähtyä, kun näyttö on sammuksissa.
 
