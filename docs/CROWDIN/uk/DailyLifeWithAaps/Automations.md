@@ -272,25 +272,25 @@
 
 * немає. Поки умови правила з цією дією виконуються, **AAPS** не перевіряє правила, розташовані нижче в списку. Щойно його умови знову не виконуються, правила нижче перевіряються як зазвичай. Додайте її до правила, яке має мати перевагу над правилами нижче (див. [порядок правил автоматизації](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Дії:** **Запустити сцену**, **Зупинити сцену**, **Увімкнути сцену**, **Вимкнути сцену** (у групі **Сцени**)
 
 **Варіанти:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* виберіть [сцену](Scenes.md), яку потрібно запустити, зупинити, увімкнути або вимкнути.
+* **Зупинити сцену** завершує вибрану сцену, лише якщо саме вона активна зараз. Якщо активна інша сцена, її не буде змінено. Поки вибрана сцена не активна, правило пропускається. Сцена завершується так, ніби ви зупинили її самі: її наступна сцена не запускається.
+* Поки [сцена](Scenes.md) активна, вона керує тимчасовою ціллю і профілем. Тому дії, які запускають або зупиняють тимчасову ціль, перемикають профіль або змінюють відсоток профілю, потребують, щоб «жодна сцена не була активна», якщо тільки перед ними в тому самому правилі немає дії **Зупинити сцену**.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Порядок дій у правилі
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Дії правила виконуються в порядку списку. Коли правило має більше ніж одну дію, кожна дія має маркер: торкніться його й утримуйте, щоб перетягнути дію вгору або вниз.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Порядок важливий для **передумов**, які **AAPS** додає до правила. Попередня дія може завершити те, що має бути завершено для наступної:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Скасувати тимчасову ціль*, потім *Запустити тимчасову ціль*: правило виконується і тоді, коли діє тимчасова ціль, бо перша дія її завершує.
+* *Зупинити сцену*, потім *Запустити сцену* (або дія з тимчасовою ціллю чи профілем): правило виконується і тоді, коли активна перша сцена. Так одне правило може перемикати сцени.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Передумови, показані під правилом, оновлюються після кожного переміщення. Кожна передумова перевіряється ще раз безпосередньо перед виконанням її дії. Якщо попередній дії не вдалося зробити те, що було потрібно, правило на цьому зупиняється, а [журнал автоматизації](#Automations-automation-logs) показує причину, наприклад *Зупинено, зараз не виконується: Тимчасова ціль відсутня*.
 
 Після додавання «Дії» потрібно змінити значення за замовчуванням на потрібне число: натисніть на значення і змініть його.
 
@@ -380,7 +380,7 @@ Wi-Fi SSID - добрий спосіб запускати **автоматиза
 
 Примітка: виконання експорту записується в Careportal
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Дія чекає, доки експорт не надійде в кожне вибране вами місце (локально, у хмарне сховище або в обидва). Якщо в одне з місць експорт не вдався, дія завершується помилкою, а повідомлення показує, в яке саме, наприклад «*Налаштування експортовано локально, але експорт у хмарне сховище НЕ ВДАВСЯ!*».
 
 ### Фоновий експорт: активація Pod (лише для патч-помп)
 
