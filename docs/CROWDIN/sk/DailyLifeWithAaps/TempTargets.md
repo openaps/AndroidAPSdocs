@@ -92,20 +92,25 @@ Obrazovka má tri časti:
 
 Keď vyberiete kartu predvoľby, jej **cieľ** a **trvanie** sa načítajú do editora.
 
-```{admonition} Vstavané a vlastné predvoľby :class: note Vstavané predvoľby – **Pred jedlom**, **Aktivita** a **Hypoglykémia** – existujú vždy a **nedajú sa vymazať** (ich hodnoty však môžete zmeniť a uložiť). Všetky predvoľby, ktoré si vytvoríte sami, sú **vlastné** a môžete ich ľubovoľne upravovať alebo vymazať.
+```{note}
+**Vstavané a vlastné predvoľby**
 
-    <br />### Aktivácia dočasného cieľa
-    
-    Potiahnite prstom na požadovanú predvoľbu (jej hodnoty sa načítajú do editora), podľa potreby upravte **cieľ**/**trvanie** v editore a potom ťuknite na **▶ Aktivovať**. Pred spustením sa zobrazí potvrdenie s presným cieľom, trvaním a dôvodom:
-    
-    ![Potvrdenie aktivácie](../images/v4/TempTarget/TempTarget8.png)
-    
-    Po potvrdení sa dočasný cieľ spustí hneď (alebo v zvolenom čase **Aktivácie**) a beží počas nastaveného **trvania**.
-    
-    ```{admonition} Úprava čísel platí len raz – predvoľbu nezmení
-    :class: important
-    **Cieľ** a **trvanie** v editore sú hodnoty, ktoré **Aktivovať** použije *práve teraz*. Ak ich zmeníte, zmena je **dočasná**: platí len pre túto aktiváciu a **uloženú predvoľbu nezmení**. Môžete tak „upraviť a aktivovať“ jednorazový DC (napríklad dnes aktivovať *Aktivitu* s trochu iným cieľom) bez trvalej zmeny predvoľby.
-    
+Vstavané predvoľby – **Pred jedlom**, **Aktivita** a **Hypoglykémia** – existujú vždy a **nedajú sa vymazať** (ich hodnoty však môžete zmeniť a uložiť). Všetky predvoľby, ktoré si vytvoríte sami, sú **vlastné** a môžete ich ľubovoľne upravovať alebo vymazať.
+```
+
+### Aktivácia dočasného cieľa
+
+Potiahnite prstom na požadovanú predvoľbu (jej hodnoty sa načítajú do editora), podľa potreby upravte **cieľ**/**trvanie** v editore a potom ťuknite na **▶ Aktivovať**. Pred spustením sa zobrazí potvrdenie s presným cieľom, trvaním a dôvodom:
+
+![Potvrdenie aktivácie](../images/v4/TempTarget/TempTarget8.png)
+
+Po potvrdení sa dočasný cieľ spustí hneď (alebo v zvolenom čase **Aktivácie**) a beží počas nastaveného **trvania**.
+
+```{important}
+**Úprava čísel platí len raz – predvoľbu nezmení**
+
+**Cieľ** a **trvanie** v editore sú hodnoty, ktoré **Aktivovať** použije *práve teraz*. Ak ich zmeníte, zmena je **dočasná**: platí len pre túto aktiváciu a **uloženú predvoľbu nezmení**. Môžete tak „upraviť a aktivovať“ jednorazový DC (napríklad dnes aktivovať *Aktivitu* s trochu iným cieľom) bez trvalej zmeny predvoľby.
+```
 
 ### Uloženie zmien do predvoľby
 
@@ -154,13 +159,17 @@ Najrýchlejšie je ťuknúť na **rámček cieľa** na hlavnej obrazovke (zobraz
 
 Otvorí sa obrazovka **Dočasný cieľ** opísaná vyššie – potiahnite prstom na predvoľbu a ťuknite na **▶ Aktivovať**. Na rovnakú obrazovku sa dostanete aj cez **Spravovať** → **Dočasný cieľ**.
 
-(TempTargets-carbs-dialog)= Pri zadávaní sacharidov nemusíte obrazovku **Dočasný cieľ** vôbec otvárať: **dialóg Sacharidy** (**Ošetrenia** → **Sacharidy**) má hore prepínače **Spustiť dočasný cieľ Hypo**, **Spustiť dočasný cieľ Pred jedlom** a **Spustiť dočasný cieľ Aktivita**. Keď jeden z nich zapnete, príslušná predvoľba sa aktivuje spolu so záznamom sacharidov:
+(TempTargets-carbs-dialog)=
+
+Pri zadávaní sacharidov nemusíte obrazovku **Dočasný cieľ** vôbec otvárať: **dialóg Sacharidy** (**Ošetrenia** → **Sacharidy**) má hore prepínače **Spustiť dočasný cieľ Hypo**, **Spustiť dočasný cieľ Pred jedlom** a **Spustiť dočasný cieľ Aktivita**. Keď jeden z nich zapnete, príslušná predvoľba sa aktivuje spolu so záznamom sacharidov:
 
 ![Prepínače DC v dialógu Sacharidy](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatický DC Hypo
-    :class: note
-    Ak otvoríte **dialóg Sacharidy**, keď je vaša glykémia pod 72 mg/dl (4 mmol/l), **AAPS** vám vopred zapne prepínač **Spustiť dočasný cieľ Hypo** (okrem prípadu, keď už beží vyšší dočasný cieľ s dlhším zostávajúcim trvaním).
+```{note}
+**Automatický DC Hypo**
+
+Ak otvoríte **dialóg Sacharidy**, keď je vaša glykémia pod 72 mg/dl (4 mmol/l), **AAPS** vám vopred zapne prepínač **Spustiť dočasný cieľ Hypo** (okrem prípadu, keď už beží vyšší dočasný cieľ s dlhším zostávajúcim trvaním).
+```
 
 (TempTargets-change-preset-defaults)=
 
