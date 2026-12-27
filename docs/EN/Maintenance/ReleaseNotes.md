@@ -94,7 +94,7 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
 - [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
   - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
   - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
 - [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
 - Main screen @MilosKozak:
