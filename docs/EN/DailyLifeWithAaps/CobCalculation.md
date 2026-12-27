@@ -79,7 +79,7 @@ This could be because:
 - Activity / exercise after your previous meal.
 - I:C needs adjustment.
 - The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8, only used with **Sensitivity Oref1**).
 
 
 ## Manual correction of carbs entered
