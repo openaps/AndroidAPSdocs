@@ -140,7 +140,7 @@ AAPS будет стремиться к 160 мг/дл или 8,9 ммоль/л �
 - как часть **[сценария](Scenes.md)** (действие *Временная цель*), или
 - правилом **Автоматизации** (*Начать врем цель* / *Остановить врем цель*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Пока выполняется [сценарий](Scenes.md), временной целью управляет сценарий: новая временная цель отклоняется при любом из этих способов, кроме временной цели **Гипо**. Вместо этого измените цель в сценарии – см. [Что нельзя изменить, пока выполняется сценарий](#scenes-locks).
 
 * * *
 
