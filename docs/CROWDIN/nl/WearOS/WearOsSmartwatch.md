@@ -99,10 +99,10 @@ De **Wijzerplaat Overzicht** is een eenvoudige wijzerplaat die makkelijk te leze
 
 Wat hij toont:
 
-- **De BG-cirkel** van het overzicht: de glucosewaarde, de delta, de leeftijd van de meting en de trend. De pijl van de loopmodus en het SMB-teken staan op de ring, zoals op de telefoon.
+- **De BG-cirkel** van het overzicht: de glucosewaarde, de delta, de leeftijd van de meting en de trend. De pijl van de loopmodus en het SMB-teken staan op de ring, zoals op de telefoon. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - **IOB** en **COB** onder de cirkel. Koolhydraten die je voor een later tijdstip hebt ingevoerd, staan op de plaats van de naam **COB**, bijvoorbeeld "32 g later".
 - **Insuline nu**: één regel voor wat de loop nu met insuline doet. Hij toont de tijdelijke basaalstand in % en de laatste SMB. Zolang de loop niet werkt (onderbroken, pomp ontkoppeld of gedeactiveerd), toont hij de resterende tijd. Bij een modus zonder einde toont hij de naam van de modus.
-- **Twee zijbalken** aan de rand van het scherm. Standaard toont de linkerbalk de batterij van de **AAPS**-telefoon en de rechterbalk de insuline die nog in het reservoir zit.
+- **Twee zijbalken** aan de rand van het scherm. Standaard toont de linkerbalk de batterij van de **AAPS**-telefoon en de rechterbalk de insuline die nog in het reservoir zit. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 Een tik opent het bijbehorende scherm van de horloge-app:
 
@@ -116,7 +116,31 @@ Een tik opent het bijbehorende scherm van de horloge-app:
 
 Dit zijn de tikken als **Tikactie voor complicatie** op **Standaard** staat, zie [Instellingen voor complicaties](#WearOsSmartwatch-complication-settings). Zolang **Bediening via smartwatch** op de telefoon uit staat, openen de pijl van de loopmodus, IOB en COB het hoofdmenu.
 
-**Zijbalken.** Druk lang op de wijzerplaat, tik op **Aanpassen** en kies een gegevensbron voor **Links van de cirkel** (Left of the circle) en **Rechts van de cirkel** (Right of the circle). Een zijbalk toont een complicatie die een meter heeft, zoals [Uploader-/telefoonbatterij of Reservoir](#Watchfaces-complications). Een meter van het horloge zelf, bijvoorbeeld de batterij van het horloge, werkt ook. Alleen de twee zijbalken kunnen worden gewijzigd. De andere delen van de wijzerplaat liggen vast.
+(wearos-overview-watchface-side-bars)=
+
+**Zijbalken.** Druk lang op de wijzerplaat, tik op **Aanpassen** en kies een gegevensbron voor **Links van de cirkel** (Left of the circle) en **Rechts van de cirkel** (Right of the circle). Alleen de twee zijbalken kunnen worden gewijzigd. De andere delen van de wijzerplaat liggen vast.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **Altijd-aan-weergave.** De altijd-aan-weergave toont de tijd en dezelfde BG-cirkel, gedimd, met de meting in het wit. Twee schakelaars in de wijzerplaateditor tonen of verbergen de andere delen: **Altijd aan: IOB en COB** (Always-on: IOB and COB) en **Altijd aan: insuline nu** (Always-on: insulin now). Beide staan standaard aan. De zijbalken worden niet getoond op de altijd-aan-weergave. De leeftijd van de meting telt vanzelf op, ook terwijl het horloge slaapt.
 
