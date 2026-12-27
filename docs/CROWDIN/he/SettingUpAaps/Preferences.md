@@ -319,7 +319,7 @@
 
 האלגוריתם משתמש ב־BGI (השפעת רמת הסוכר בדם) כדי לקבוע מתי [פחמימות נספגות](../DailyLifeWithAaps/CobCalculation.md).
 
-כאשר לא ניתן לחשב באופן דינמי את ספיגת הפחמימות לפי תגובות הסוכר בדם, **AAPS** מחיל הפחתת ברירת מחדל בפחמימות שלכם. בעיקרון, זהו מנגנון בטיחות. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+כאשר לא ניתן לחשב באופן דינמי את ספיגת הפחמימות לפי תגובות הסוכר בדם, **AAPS** מחיל הפחתת ברירת מחדל בפחמימות שלכם. בעיקרון, זהו מנגנון בטיחות. כל עוד יש לכם COB, **AAPS** משווה כל 5 דקות בין השפעת הפחמימות שהוא רואה ברמת הסוכר שלכם לבין המינימום הזה, ומשתמש בערך הגדול מבין השניים.
 
 במילים פשוטות: האלגוריתם "יודע" כיצד ערכי הסוכר שלכם *אמורים* להתנהג בהשפעת מינון האינסולין הנוכחי וכדומה. בכל פעם שיש סטייה חיובית מההתנהגות הצפויה, חלק מהפחמימות נחשבות כנספגות. שינוי גדול=הרבה פחמימות וכו'.
 
@@ -329,16 +329,16 @@
 
 לדוגמה, עם ISF של 40 mg/dL ליחידה ו-IC של 10 g ליחידה, 1 g של פחמימות מעלה את רמת הסוכר ב-4 mg/dL. במקרה כזה, ערך של 8 אומר ש-COB יורד בלפחות 8 ÷ 4 × 12 = 24 g בשעה.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+מקור המינימום תלוי ב[תוסף הרגישות](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **רגישות Oref1** משתמשת בהגדרה הקבועה **השפעת פחמימות מינימלית ל־5 דקות ב־SMB**. ברירת המחדל היא 8, וניתן להגדיר ערכים מ-1 עד 12. פחמימות שנותרו אחרי הזמן שהוגדר ב**סף הפסקת חישוב ספיגה** מוסרות.
+- **רגישות AAPS** ו**רגישות משוקללת ממוצעת** לא משתמשות בערך קבוע. בכל ארוחה, **AAPS** מחלק את הפחמימות ב**זמן ספיגה מרבי**, כך שה-COB מגיע לאפס לכל המאוחר בסוף הזמן הזה.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+ההגדרה **השפעת פחמימות מינימלית ל־5 דקות ב־AMA** (ברירת המחדל היא 3) שייכת לאלגוריתם OpenAPS AMA. חישוב ה-COB הזה לא משתמש בה.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. ערכי ברירת המחדל נבחרו על ידי מפתחי האלגוריתם כמנגנון בטיחות. אלה אינם ערכים שנבדקו קלינית. המקור הוא [התיעוד של OpenAPS על העדפות והגדרות בטיחות](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+אין צורך לשנות הגדרה ידנית כשמחליפים את תוסף הרגישות או את האלגוריתם. ערכי ברירת המחדל נבחרו על ידי מפתחי האלגוריתם כמנגנון בטיחות. אלה אינם ערכים שנבדקו קלינית. המקור הוא [התיעוד של OpenAPS על העדפות והגדרות בטיחות](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+למידע על המשמעות של זה עבור ה-COB של ארוחה, ראו [חישוב פחמימות פעילות (COB)](#cob-calculation-oref1). למידע על מה לעשות כשה-COB מגיע לאפס מוקדם מדי, ראו [מדריך לכוונון הפרופיל](#profiletuning-cob-zero-early).
 
 גרף הפחמימות הפעילות (COB) במסך הראשי מראה מתי נעשה שימוש ב-min_5m_carbimpact, באמצעות נקודות כתומות לאורך החלק העליון של עקומת ה-COB.
 
