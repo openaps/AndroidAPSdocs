@@ -99,10 +99,10 @@ Google 於 2025 年 6 月[宣布變更](https://android-developers.googleblog.co
 
 顯示內容：
 
-- **總覽畫面中的血糖圓圈**：血糖值、變化量、讀取值的時間和趨勢。運作模式箭頭和 SMB 標記會顯示在圓環上，與手機上的畫面相同。
+- **總覽畫面中的血糖圓圈**：血糖值、變化量、讀取值的時間和趨勢。運作模式箭頭和 SMB 標記會顯示在圓環上，與手機上的畫面相同。 The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - 圓圈下方顯示 **IOB** 和 **COB**。你輸入的稍後要攝取的碳水化合物會取代 **COB** 名稱顯示，例如「稍後 32 g」。
 - **目前的胰島素**：以一行文字說明循環目前如何處理胰島素。顯示臨時基礎率（%）和最近一次的 SMB。循環未執行時（已暫停、中斷連線或停用），會顯示剩餘時間。沒有結束時間的模式會顯示模式名稱。
-- 螢幕邊緣的**兩個側邊欄**。預設情況下，左側欄會顯示 **AAPS** 手機的電池電量，右側欄則會顯示儲液槽中剩餘的胰島素量。
+- 螢幕邊緣的**兩個側邊欄**。預設情況下，左側欄會顯示 **AAPS** 手機的電池電量，右側欄則會顯示儲液槽中剩餘的胰島素量。 You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 點按後會開啟手錶 App 中對應的畫面：
 
@@ -116,7 +116,31 @@ Google 於 2025 年 6 月[宣布變更](https://android-developers.googleblog.co
 
 以下是將**複雜功能點按動作**保留為**預設**時的點按動作，請參閱[複雜功能相關設定](#WearOsSmartwatch-complication-settings)。手機上的**穿戴裝置控制**關閉時，點按運作模式箭頭、IOB 和 COB 會開啟主選單。
 
-**側邊欄。**長按錶盤，點按**自訂**，然後為**圓圈左側**和**圓圈右側**選擇資料來源。側邊欄會顯示帶有儀表的複雜功能，例如[上傳器／手機電池或儲液槽](#Watchfaces-complications)。手錶本身的儀表也能運作，例如手錶電池電量。只有兩個側邊欄可以變更。錶盤的其他部分都是固定的。
+(wearos-overview-watchface-side-bars)=
+
+**側邊欄。**長按錶盤，點按**自訂**，然後為**圓圈左側**和**圓圈右側**選擇資料來源。只有兩個側邊欄可以變更。錶盤的其他部分都是固定的。
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **永遠顯示畫面。**永遠顯示畫面會顯示時間和相同的血糖圓圈，但亮度較低，讀取值則以白色顯示。手錶錶面編輯器中的兩個開關可用來顯示或隱藏其他部分：**永遠顯示：IOB 和 COB** 以及 **永遠顯示：目前胰島素**。這兩個開關預設都已開啟。永遠顯示畫面不會顯示側邊欄。讀取值的時間會自行累加，手錶進入休眠時也一樣。
 
