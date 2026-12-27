@@ -37,7 +37,9 @@
 - Android 12'de bu ayar gösterilmez: **AAPS** her zaman telefonun dilini kullanır.
 - Ayar, [basit modda](#preferences-simple-mode) gizlidir.
 
-(preferences-simple-mode)= **Basit mod**
+(preferences-simple-mode)=
+
+**Basit mod**
 
 **AAPS**'i ilk kez kurduğunuzda **basit mod** varsayılan olarak etkindir. **Basit modda** ayarların önemli bir kısmı gizlenir ve tercihlerin yerine önceden tanımlanmış değerler kullanılır. **AAPS** kullanıcı arayüzünü ve ayarlarını tanıdıktan sonra basit modu kapatmalısınız.
 
