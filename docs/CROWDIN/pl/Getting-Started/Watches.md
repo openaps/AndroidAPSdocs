@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smartwatche i AAPS
 
 Różne smartwatche mogą pokazywać część informacji dostępnych w **AAPS** albo wykonywać działania zdalne.
@@ -96,7 +97,9 @@ To podstawowe ekrany wbudowane w **AAPS**. Jest też [więcej tarcz zegarka](#We
 
 Więcej informacji o tarczach zegarka i codziennym używaniu, w tym o tym, jak stworzyć (i udostępnić) własną tarczę, znajdziesz w sekcji [Smartwatch z Wear OS](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Zewnętrzne aplikacje towarzyszące
 
