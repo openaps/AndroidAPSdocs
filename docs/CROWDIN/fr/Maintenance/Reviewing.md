@@ -175,7 +175,9 @@ Vous pouvez utiliser le bouton **Dupliquer** affiché sur la ligne **2** pour fa
 
 Cet onglet affiche toutes les notes et saisies du careportal enregistrées dans **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Mode de fonctionnement
 
 ![Mode de fonctionnement](../images/Maintenance/TreatmentsView6.png)
