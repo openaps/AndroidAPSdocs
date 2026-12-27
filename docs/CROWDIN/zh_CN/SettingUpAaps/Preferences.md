@@ -37,7 +37,9 @@
 - 在 Android 12 上不显示此设置：**AAPS** 始终使用手机的语言。
 - 该设置在[简单模式](#preferences-simple-mode)下被隐藏。
 
-(preferences-simple-mode)= **简单模式**
+(preferences-simple-mode)=
+
+**简单模式**
 
 **简单模式**在首次安装**AAPS**时默认启用。在**简单模式**下，大量设置项将被隐藏，首选项将替换为预设值。当您熟悉**AAPS**界面及设置后，应关闭简单模式。
 
