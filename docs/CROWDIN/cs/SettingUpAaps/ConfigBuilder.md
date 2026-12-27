@@ -37,7 +37,7 @@ Malá **ikona mobilu (telefonu)** vedle kategorie nebo nastavení znamená, že 
 
 Na **klientovi** (**AAPSClient**) se tyto položky **udržují v souladu s masterem**. Ikona se zobrazuje jen na klientovi, proto ji nevidíte na snímku obrazovky výše, který byl pořízen v hlavní aplikaci **AAPS**. Na klientovi se obvykle objevuje u kategorií _Vyhlazování_, _Kalibrace_, _Detekce citlivosti_ a _APS_. Jak přesně se master a klienti udržují v souladu – a která nastavení můžete měnit na které straně – popisuje stránka [Ovládání master ↔ klient](#client-master-config-prefs).
 
-Stejná ikona se zobrazuje také **uvnitř nastavení**, vedle jednotlivých předvoleb, které se synchronizují. V příkladu níže má ikonu _Doba absorpce_; nastavení bez ikony se nastavují zvlášť v každém zařízení:
+Stejná ikona se zobrazuje také **uvnitř nastavení**, vedle jednotlivých předvoleb, které se synchronizují. V příkladu níže má ikonu _Mezní čas absorpce_; nastavení bez ikony se nastavují zvlášť v každém zařízení:
 
 ![Nastavení pluginu – ikona mobilu označuje synchronizované předvolby](../images/v4/ClientMaster/preferences_synced_icon.png)
 
@@ -343,7 +343,7 @@ Vyberte typ detekce citlivosti. Podrobnosti o jednotlivých variantách si [pře
 Svou citlivost můžete sledovat na hlavní obrazovce v [doplňkovém grafu](#AapsScreens-section-g-additional-graphs): vyberte SENZ% a sledujte bílou křivku. Pozor: aby Detekce citlivosti/[Autosens](#Open-APS-features-autosens) mohla automaticky upravovat množství podaného inzulínu, musíte být v [Cíli 8](#objectives-objective8). Před dosažením tohoto cíle se procento Autosens / čára ve vašem grafu zobrazuje pouze pro informaci.
 
 ### Nastavení absorpce sacharidů
-With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Když změníte plugin citlivosti nebo algoritmus, nemusíte nic měnit ručně. Viz [min_5m_carbimpact](#Preferences-min_5m_carbimpact). V době, kdy nelze [vstřebávání sacharidů](../DailyLifeWithAaps/CobCalculation.md) dynamicky určit podle reakce vaší glykémie, použije pro vaše sacharidy výchozí rychlost vstřebávání. V podstatě jde o bezpečnostní pojistku.
+U pluginu **Sensitivita Oref1** je minimální vliv sacharidů pevné nastavení **SMB min 5m dopad sacharidů** (výchozí hodnota 8). U pluginů **Sensitivita AAPS** a **Sensitivita vážený průměr** ho **AAPS** počítá z každého jídla a z hodnoty **Maximální doba absorpce**. Když změníte plugin citlivosti nebo algoritmus, nemusíte nic měnit ručně. Viz [min_5m_carbimpact](#Preferences-min_5m_carbimpact). V době, kdy nelze [vstřebávání sacharidů](../DailyLifeWithAaps/CobCalculation.md) dynamicky určit podle reakce vaší glykémie, použije pro vaše sacharidy výchozí rychlost vstřebávání. V podstatě jde o bezpečnostní pojistku.
 
 (Config-Builder-aps)=
 ## APS
