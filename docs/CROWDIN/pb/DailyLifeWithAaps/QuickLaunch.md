@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Acesso rápido (barra de ações rápidas da visão geral)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Barra de acesso rápido
 
 O **acesso rápido** é a pequena **barra de ações rápidas** que fica na parte de baixo da tela de visão geral do **AAPS**, logo acima da navegação inferior. É uma linha de botões de um toque que você pode personalizar: você decide quais ações ficam ali e em que ordem, assim o que você faz com mais frequência está sempre a um toque na tela principal.
 
