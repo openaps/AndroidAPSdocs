@@ -228,6 +228,7 @@ More about this [here](https://nightscout.github.io/nightscout/discover/#edit-mo
 **AAPS** does not take these changes from Nightscout. Make changes like this in the **AAPS** app directly, or on a paired **AAPSClient**.
 
 (RemoteControl_smartwatches)=
+
 (remotecontrol-smartwatches)=
 
 ## 4) Smartwatches

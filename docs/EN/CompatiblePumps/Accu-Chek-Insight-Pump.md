@@ -8,8 +8,8 @@ if you're willing to put in the time required. Don't rush into it,
 but allow yourself time to learn. You alone are responsible for what
 you do with it.**
 
-```{admonition} Accu-Chek Insight is being phased out
-:class: note
+```{note}
+**Accu-Chek Insight is being phased out**
 
 Roche is withdrawing from the insulin pump market to refocus its diabetes portfolio on the Accu-Chek SmartGuide CGM. It has communicated the end of sales of both the Accu-Chek Combo and Accu-Chek Insight pumps; its remaining Accu-Chek Solo micropump is also being wound down (last deliveries in Germany at the end of 2025). The change is being rolled out by region, starting in Germany, with other European markets expected to follow. Support for the Insight is already listed as ended (see [Pumps no longer sold](./Future-possible-Pump-Drivers.md)). If you rely on this pump, plan ahead for a transition to a supported pump.
 ```
@@ -18,7 +18,7 @@ Roche is withdrawing from the insulin pump market to refocus its diabetes portfo
 Before **AAPS** had a native Insight driver, the Insight was controlled through the separate [SightRemote](https://github.com/TebbeUbben/SightRemote) app. SightRemote is no longer needed or maintained: if you still have it installed from those days, uninstall it and use a current version of **AAPS** instead.
 ```
 
-```{contents} Table of contents
+```{contents}
 :depth: 1
 :local: true
 ```
@@ -80,8 +80,9 @@ Note: AAPS will write data always in **first basal rate profile in the pump**.
 
    ![Screenshot of Insight Pairing Information](../images/Insight_PairingInformation.png)
 
-   ```{admonition} Older screenshot
-   :class: note
+   ```{note}
+   **Older screenshot**
+
    Apart from the top of the first picture, the pairing screenshots above are from an earlier **AAPS** version and may look different in **AAPS** 4.
    ```
 
@@ -141,8 +142,9 @@ The Accu-Chek Insight pump screen (**Manage → Pump**) shows the current status
 
 ![Screenshot of Insight Status](../images/Insight_Status2.png)
 
-```{admonition} Older screenshot
-:class: note
+```{note}
+**Older screenshot**
+
 The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump screen looks different and also has an **Unpair** button.
 ```
 

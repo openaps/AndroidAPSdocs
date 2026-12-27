@@ -6,6 +6,7 @@
 ```
 
 (the-homescreen)=
+
 (AapsScreens-the-homescreen)=
 ## The main screen
 
@@ -55,6 +56,7 @@ The color of the BG value reflects the status to the defined [range](#Preference
 ![BG circle in range, green](../images/main/Home_Delta.png) ![BG circle above range, yellow](../images/main/Home_Delta_high.png) ![BG circle below range, red](../images/main/Home_Delta_low.png)
 
 (loop-status)=
+
 (AapsScreens-loop-status)=
 #### Loop status
 
@@ -130,8 +132,9 @@ Pump disconnected — the remaining time is shown in the pill. The treatment but
 
 A validation is required after each selection.
 
-```{admonition} Alarm: the pump did not accept the zero temp basal
-:class: warning
+```{warning}
+**Alarm: the pump did not accept the zero temp basal**
+
 While the pump is disconnected, **AAPS** keeps a zero temporary basal on the pump and sets it again if it is missing. If this still fails after 10 minutes, **AAPS** raises an urgent alarm: *"The pump did not accept the zero temp basal. It may still be giving basal insulin. Check the pump."* The alarm repeats every 15 minutes until the zero temporary basal is set or the disconnection ends. If you see it, check your pump: it may be delivering basal insulin although **AAPS** shows it as disconnected.
 ```
 
@@ -154,8 +157,9 @@ Tap the BG circle: the **Constraints** card at the top tells you why: "BgQuality
 
   ![Running mode dialog: LGS due to doubled values](../images/main/bg_doubled_constraint.png)
 
-```{admonition} Your loop is running in Low Glucose Suspend
-:class: note
+```{note}
+**Your loop is running in Low Glucose Suspend**
+
 Your loop keeps running, but only to protect you against lows: **AAPS** can still reduce or suspend your basal, and it will not give any correction insulin until you solve this issue !
 ```
 
@@ -173,8 +177,9 @@ However, when there are a lot of duplicates, it might be easier to
 * reset your database in the maintenance menu and
 * [import your settings](../Maintenance/ExportImportSettings.md) again
 
-```{admonition} Switch back to Closed Loop yourself
-:class: important
+```{important}
+**Switch back to Closed Loop yourself**
+
 **AAPS** does not return to **Closed Loop** on its own once the duplicates are gone. Tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
@@ -426,6 +431,7 @@ The **thin yellow** line shows the activity of Insulin.
 It is based on the expected drop in BG of the insulin in your system if no other factors (like carbs) were present.
 
 (AapsScreens-section-g-additional-graphs)=
+
 (aaps-screens-additional-graphs)=
 ### Section E - Additional graphs
 
@@ -592,6 +598,7 @@ Tap the bubble to open the **Notification** panel. Each message shows the time i
 ![Notification panel with one message and its Dismiss button](../images/main/main_notification_panel.png)
 
 (bolus-wizard)=
+
 (aaps-screens-bolus-wizard)=
 ## Bolus Wizard
 

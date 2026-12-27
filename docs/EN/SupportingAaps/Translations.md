@@ -6,8 +6,8 @@
 
 * Send a join request to the docs team. To do so click on the flag of the desired language and then the button "Join" on the top right corner of the next page. Please specify language, give some information about you and your AAPS experience and if you want to be a translator or proofreader (only people skilled in translating + advanced AAPS users).
 
-```{admonition} Time for Approval
-:class: note
+```{note}
+**Time for Approval**
 
 The approval is a manual step. As non profit organization we don't provide SLAs but in general the approval will be done in < 1 day. If not please contact the Doc team via Facebook or Discord.
 ```
@@ -83,8 +83,8 @@ In general this needs 1 - 3 days but might during holiday take a little bit long
 
 ### Translating links
 
-```{admonition} Links are not translated anymore
-:class: note
+```{note}
+**Links are not translated anymore**
 
 Links are not translated anymore. In the past we had a topic here but this is gone as through migration to Markdown and the myst_parser we explicitly create labels in the english text and propagate these labels under the hood to the languages.
 

@@ -38,6 +38,7 @@ In **AAPS** v4 the preferences are found on the **Settings** screen. There are t
 - Setting hidden in [simple mode](#preferences-simple-mode).
 
 (preferences-simple-mode)=
+
 **Simple mode**
 
 The **simple mode** is activated by default when you first install **AAPS**. In **simple mode**, a significant amount of settings is hidden and preferences are replaced by predefined values. You should switch off Simple mode once you become familiar with **AAPS** user interface and settings.

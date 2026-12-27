@@ -102,6 +102,7 @@ These are the basic screens embedded in **AAPS**, there are [more watchfaces](#W
 Further details about the watchfaces, and day-to-day use, including how to make (and share) your own customized watchface, can be found in the section [Operation of Wear AAPS on a Smartwatch](../WearOS/WearOsSmartwatch.md).
 
 (Watchfaces-tizen)=
+
 (watches-external-companion-apps)=
 
 ## External Companion Apps

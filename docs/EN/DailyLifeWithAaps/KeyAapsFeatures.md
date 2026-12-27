@@ -45,6 +45,7 @@ The Closed Loop works within numerous safety limits, which can be set individual
 Closed Loop is only possible if you are in **[Objective 7](#objectives-objective7)** or higher and use a supported pump.
 
 (autosens)=
+
 (Open-APS-features-autosens)=
 ## Autosens
 * Autosens is an algorithm which looks at blood glucose deviations (positive/negative/neutral).
@@ -288,8 +289,9 @@ After selecting it, its **Settings** contain the OpenAPS SMB settings plus an **
 - **SMB max range extension**: by what factor the usual SMB size limit ([max minutes of basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutes by default) may be exceeded. The default value 1 changes nothing; up to 5 is possible. Increase this experimental value slowly and with caution.
 - **IOB threshold percent**: the percentage of max IOB above which SMBs are disabled.
 
-```{admonition} Only for experienced users
-:class: danger
+```{danger}
+**Only for experienced users**
+
 With its default values Auto ISF changes nothing. Every value you raise makes **AAPS** more aggressive. Change one value at a time, in small steps, and watch the result for several days. Be extremely careful with an **AutoISF max** above 2.5.
 ```
 

@@ -155,7 +155,7 @@ Before you can activate a pod, make sure your RileyLink is paired and **RileyLin
 
     If you have never activated a profile, a **Profile required** step appears first. Select the profile to apply on activation.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
 
     ```{admonition} Older screenshot
     :class: note
@@ -206,7 +206,7 @@ Before you can activate a pod, make sure your RileyLink is paired and **RileyLin
 
 11. The **Pod Activated** screen is displayed. Check that the cannula has been inserted correctly, and change your pod if you think it has not. Press **Finish**. Congratulations! You have now started a new active pod session.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
 
     ```{admonition} Older screenshot
     :class: note
@@ -236,7 +236,7 @@ To deactivate a pod (either from expiration or from a pod failure):
 
 1. Open the Omnipod pump screen (**Manage** > **Pump**) and press **Deactivate Pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -261,7 +261,7 @@ To deactivate a pod (either from expiration or from a pod failure):
 
 5. Press **Finish** to return to the Omnipod pump screen.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -270,7 +270,7 @@ To deactivate a pod (either from expiration or from a pod failure):
 
 6. On the Omnipod pump screen, check that **RileyLink Status** shows **Connected** and **Pod Status** shows **No Active Pod**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -291,11 +291,11 @@ Use this command to put the active pod into a suspended state. In this suspended
 
 2. When the pod has suspended all insulin delivery, **Pod Status** shows **Suspended** and the **Suspend** button is replaced by **Resume Delivery**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   >
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   >
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -312,11 +312,11 @@ Use this command to instruct the active, currently suspended pod to resume insul
 
 2. When the command succeeds, **Pod Status** shows **Running** again and the **Resume Delivery** button disappears (the **Suspend** button is shown again if you have enabled it).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   >
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   >
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -335,7 +335,7 @@ The process below shows you how to silence pod beeps that start when the pod rea
 
 1. When the warning time is reached, the pod beeps to tell you that it will soon expire and needs to be changed. On the Omnipod pump screen, **Pod Expires** shows the exact time the pod expires (72 hours after activation); it turns **yellow** 4 hours before. **Pod Hard End** shows when the pod stops delivering insulin. **Active Pod Alerts** shows **Pod will expire soon**, and the **Silence Alerts** button appears. **AAPS** also shows a notification about the upcoming pod expiration.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -344,7 +344,7 @@ The process below shows you how to silence pod beeps that start when the pod rea
 
 2. Press **Silence Alerts**. The RileyLink sends the command to the pod to stop the expiration warning beeps.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -353,7 +353,7 @@ The process below shows you how to silence pod beeps that start when the pod rea
 
 3. When the alerts are silenced, the pod beeps twice. **Active Pod Alerts** no longer shows the warning, the **Silence Alerts** button disappears and the pod stops its expiration warning beeps.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -382,7 +382,7 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
 1. Open the Omnipod pump screen (**Manage** > **Pump**) and press **Pod History**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -393,7 +393,7 @@ This feature is useful for verifying boluses, TBRs, basal changes that were give
 
    > ![Pod History screen with the filter buttons](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -439,7 +439,7 @@ This screen shows information and status for both the currently paired pod commu
 
 1. Open the Omnipod pump screen (**Manage** > **Pump**) and press **RileyLink Stats**. The **Settings** tab shows your currently paired **RileyLink** and the active pod (**Device**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
 
    ```{admonition} Older screenshot
    :class: note
@@ -474,7 +474,7 @@ This tab lists, newest first, each state or action of the RileyLink or the curre
 
 1. Open the Omnipod pump screen (**Manage** > **Pump**), press **RileyLink Stats** and then tap the **History** tab.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
 
    ```{admonition} Older screenshot
    :class: note

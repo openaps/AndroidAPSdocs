@@ -54,6 +54,7 @@ Meaning that the meal is digested, and there are no more carbs in your body.
 **AAPS** might indicate [COB=0 while you still have carbs on board](../DailyLifeWithAaps/CobCalculation.md).
 
 (profiletuning-cob-zero-early)=
+
 **COB reaches 0 too early**
 
 If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.

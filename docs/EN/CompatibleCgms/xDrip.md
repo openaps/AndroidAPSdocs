@@ -23,8 +23,9 @@ If the checkbox for `Automatic Calibration` is checked, activate `Download treat
 
 Tap `Extra Options`(8)
 
-```{admonition} Safety warning
-:class: warning
+```{warning}
+**Safety warning**
+
 You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there. 
 ```
 
@@ -172,8 +173,9 @@ Follow the instructions:
 
 - Start the sensor in xDrip.
 
-  ```{admonition} Safety warning
-  :class: warning
+  ```{warning}
+  **Safety warning**
+
   Do not use sensor data before the one hour warm-up is over: the values can be extremely high and cause wrong decisions in AAPS.  
   ```
 

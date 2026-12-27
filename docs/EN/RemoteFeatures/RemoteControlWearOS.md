@@ -117,8 +117,9 @@ The running total is shown on the result page, so you always see the amount you 
 
 If **AAPS** had to limit the dose, for example because the calculated bolus is above your **max bolus** setting, a warning line in amber below the total says so (for example *"Bolus constraint applied"*). The same applies to a limited carbs amount.
 
-```{admonition} This is not the same as Calculator Percentage
-:class: note
+```{note}
+**This is not the same as Calculator Percentage**
+
 The **Calculator Percentage** setting lets you enter a *percentage* of the calculated bolus **before** the result page appears. The **−** and **+** buttons adjust the *final amount* **on** the result page. You can use both.
 ```
 
@@ -458,8 +459,9 @@ The zip holds four files:
 * `README.txt`: the two recommended complication setups, the same as on the [Wear OS page](#wearos-complications-watchface-setup).
 * `AAPS V4.png`: a preview.
 
-```{admonition} This is not a custom watchface
-:class: note
+```{note}
+**This is not a custom watchface**
+
 The zip is not a custom watchface for **Load Watchface** in the **Wear** plugin, and the phone cannot install it. It must be unzipped and installed on the watch with Watch Face Studio or adb, as above.
 ```
 
