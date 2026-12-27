@@ -140,7 +140,7 @@ AAPS 會以 160 mg/dL 或 8.9 mmol/L 為目標，持續 1 小時。
 - 將其設為**[情境](Scenes.md)**的一部分（「*臨時目標*」動作），或
 - 使用**自動化**規則（「*開始臨時目標*」／「*停止臨時目標*」）。
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+[場景](Scenes.md)執行期間，臨時目標由場景控制：除了**低血糖**臨時目標以外，所有這些方式都無法設定新的臨時目標。請改為變更場景中的目標 — 請參閱[場景執行期間無法變更的項目](#scenes-locks)。
 
 * * *
 
