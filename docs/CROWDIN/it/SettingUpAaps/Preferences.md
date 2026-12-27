@@ -319,7 +319,7 @@ Impostazione nascosta in [modalità semplice](#preferences-simple-mode).
 
 L'algoritmo usa il BGI (impatto sulla glicemia) per stabilire quando i [carboidrati sono assorbiti](../DailyLifeWithAaps/CobCalculation.md).
 
-Quando l'assorbimento dei carboidrati non può essere calcolato in modo dinamico dalle reazioni del tuo sangue, **AAPS** applica ai tuoi carboidrati un decadimento predefinito. In pratica è una misura di sicurezza. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Quando l'assorbimento dei carboidrati non può essere calcolato in modo dinamico dalle reazioni del tuo sangue, **AAPS** applica ai tuoi carboidrati un decadimento predefinito. In pratica è una misura di sicurezza. Finché hai dei COB, **AAPS** confronta, ogni 5 minuti, l'effetto dei carboidrati che vede nella tua glicemia con questo minimo, e usa il maggiore dei due.
 
 In parole semplici: l'algoritmo "sa" come *dovrebbero* comportarsi le tue glicemie sotto l'effetto della dose di insulina attuale e così via. Ogni volta che c'è una deviazione positiva rispetto al comportamento previsto, una parte dei carboidrati viene assorbita/decade. Grande variazione = molti carboidrati, e così via.
 
@@ -329,16 +329,16 @@ Per capire cosa significa il valore in grammi di carboidrati, dividilo per la tu
 
 Per esempio, con un ISF di 40 mg/dL per unità e un IC di 10 g per unità, 1 g di carboidrati alza la glicemia di 4 mg/dL. Un valore di 8 significa allora che i COB scendono di almeno 8 ÷ 4 × 12 = 24 g all'ora.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Da dove viene il minimo dipende dal [plugin di sensibilità](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Sensibilità Oref1** usa l'impostazione fissa **SMB impatto min CHO in 5m**. Il valore predefinito è 8, e accetta valori da 1 a 12. I carboidrati che restano dopo il tempo di **Taglio di assorbimento** vengono rimossi.
+- **Sensibilità AAPS** e **Sensibilità WeightedAverage** non usano un valore fisso. Per ogni pasto, **AAPS** divide i carboidrati per il **Tempo massimo di assorbimento**, così i COB arrivano a zero al più tardi alla fine di quel tempo.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+L'impostazione **AMA impatto min CHO in 5m** (valore predefinito 3) appartiene all'algoritmo OpenAPS AMA. Questo calcolo dei COB non la usa.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. I valori predefiniti sono stati scelti dagli sviluppatori dell'algoritmo come misura di sicurezza. Non sono valori testati clinicamente. La fonte è la [documentazione di OpenAPS su preferenze e impostazioni di sicurezza](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Non devi cambiare nessuna impostazione a mano quando cambi il plugin di sensibilità o l'algoritmo. I valori predefiniti sono stati scelti dagli sviluppatori dell'algoritmo come misura di sicurezza. Non sono valori testati clinicamente. La fonte è la [documentazione di OpenAPS su preferenze e impostazioni di sicurezza](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Per sapere cosa significa questo per i COB di un pasto, vedi [Calcolo COB](#cob-calculation-oref1). Per sapere cosa fare quando i COB arrivano a zero troppo presto, vedi la [Guida alla messa a punto del profilo](#profiletuning-cob-zero-early).
 
 Il grafico dei CHO attivi nella schermata principale indica quando viene usato min_5m_carbimpact, mettendo dei puntini arancioni lungo la parte alta della curva dei CHO attivi.
 
