@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Ekran główny
 
@@ -58,7 +60,9 @@ Kolor wartości BG pokazuje jej położenie względem ustawionego [zakresu](#Pre
 
 ![Koło BG w zakresie, zielone](../images/main/Home_Delta.png) ![Koło BG powyżej zakresu, żółte](../images/main/Home_Delta_high.png) ![Koło BG poniżej zakresu, czerwone](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Status pętli
 
@@ -137,31 +141,37 @@ Pompa odłączona — pozostały czas jest pokazany w pastylce. Przyciski leczen
 
 Po każdym wyborze trzeba potwierdzić.
 
-```{admonition} Alarm: pompa nie zaakceptowała zerowej bazy tymczasowej :class: warning Gdy pompa jest odłączona, **AAPS** utrzymuje na pompie zerową bazę tymczasową i ustawia ją ponownie, jeśli jej brakuje. Jeśli to nadal się nie udaje po 10 minutach, **AAPS** włącza pilny alarm: *"Pompa nie zaakceptowała zerowej bazy tymczasowej (TBR). Może nadal podawać insulinę bazową. Sprawdź pompę."* Alarm powtarza się co 15 minut, aż zerowa baza tymczasowa zostanie ustawiona albo odłączenie się skończy. Jeśli go zobaczysz, sprawdź pompę: może ona podawać insulinę bazową, chociaż **AAPS** pokazuje ją jako odłączoną.
+```{warning}
+**Alarm: pompa nie zaakceptowała zerowej bazy tymczasowej**
 
-    <br />Uwaga: dostępne tryby zależą od postępu w [Zadaniach](../SettingUpAaps/CompletingTheObjectives.md) – Zamknięta pętla i LGS stają się dostępne dopiero po ich ukończeniu.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Znak ostrzeżenia BG
-    
-    Jeśli **AAPS** wykryje problem z odczytami BG, które otrzymuje, na dolnym pasku ekranu głównego pojawia się skrót do Twojego źródła BG (nazwany jak to źródło, np. **xDrip+ BG**) z czerwonym znakiem ostrzeżenia. Dotknij go, aby otworzyć [ekran źródła BG](#aaps-screens-bg-source).
-    
-    ##### Zduplikowane dane BG
-    
-    Czerwony znak ostrzeżenia oznacza, że musisz natychmiast działać: otrzymujesz **zduplikowane dane BG**, przez co pętla nie może dobrze pracować. **AAPS** nie może wiarygodnie obliczyć trendu BG ze zduplikowanych odczytów, więc przestaje robić korekty.
-    
-    Jeśli twoja pętla była zamknięta, **AAPS** przełącza ją w tryb [zawieszenia przy niskiej glikemii (LGS)](#KeyAapsFeatures-LGS): strzałka wokół koła BG robi się fioletowa, a pastylka pokazuje **LGS**.
-    
-      ![Zduplikowane dane BG: ikona pętli LGS i skrót do źródła BG z czerwonym znakiem ostrzeżenia](../images/bg_warn_red.png)
-    
-    Dotknij koła BG: karta **Ograniczenia** na górze podaje powód: „BgQualityCheck: Tryb LGS z powodu zduplikowanych wartości w źródle glikemii”.
-    
-      ![Okno trybu pracy: LGS z powodu zduplikowanych wartości](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Twoja pętla działa w trybie zawieszenia przy niskiej glikemii
-    :class: note
-    Pętla nadal działa, ale tylko po to, by chronić Cię przed niskim poziomem: **AAPS** może nadal zmniejszać lub wstrzymywać bazę, ale nie poda żadnej insuliny korekcyjnej, dopóki nie rozwiążesz tego problemu!
-    
+Gdy pompa jest odłączona, **AAPS** utrzymuje na pompie zerową bazę tymczasową i ustawia ją ponownie, jeśli jej brakuje. Jeśli to nadal się nie udaje po 10 minutach, **AAPS** włącza pilny alarm: *"Pompa nie zaakceptowała zerowej bazy tymczasowej (TBR). Może nadal podawać insulinę bazową. Sprawdź pompę."* Alarm powtarza się co 15 minut, aż zerowa baza tymczasowa zostanie ustawiona albo odłączenie się skończy. Jeśli go zobaczysz, sprawdź pompę: może ona podawać insulinę bazową, chociaż **AAPS** pokazuje ją jako odłączoną.
+```
+
+Uwaga: dostępne tryby zależą od postępu w [Zadaniach](../SettingUpAaps/CompletingTheObjectives.md) – Zamknięta pętla i LGS stają się dostępne dopiero po ich ukończeniu.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Znak ostrzeżenia BG
+
+Jeśli **AAPS** wykryje problem z odczytami BG, które otrzymuje, na dolnym pasku ekranu głównego pojawia się skrót do Twojego źródła BG (nazwany jak to źródło, np. **xDrip+ BG**) z czerwonym znakiem ostrzeżenia. Dotknij go, aby otworzyć [ekran źródła BG](#aaps-screens-bg-source).
+
+##### Zduplikowane dane BG
+
+Czerwony znak ostrzeżenia oznacza, że musisz natychmiast działać: otrzymujesz **zduplikowane dane BG**, przez co pętla nie może dobrze pracować. **AAPS** nie może wiarygodnie obliczyć trendu BG ze zduplikowanych odczytów, więc przestaje robić korekty.
+
+Jeśli twoja pętla była zamknięta, **AAPS** przełącza ją w tryb [zawieszenia przy niskiej glikemii (LGS)](#KeyAapsFeatures-LGS): strzałka wokół koła BG robi się fioletowa, a pastylka pokazuje **LGS**.
+
+![Zduplikowane dane BG: ikona pętli LGS i skrót do źródła BG z czerwonym znakiem ostrzeżenia](../images/bg_warn_red.png)
+
+Dotknij koła BG: karta **Ograniczenia** na górze podaje powód: „BgQualityCheck: Tryb LGS z powodu zduplikowanych wartości w źródle glikemii”.
+
+![Okno trybu pracy: LGS z powodu zduplikowanych wartości](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Twoja pętla działa w trybie zawieszenia przy niskiej glikemii**
+
+Pętla nadal działa, ale tylko po to, by chronić Cię przed niskim poziomem: **AAPS** może nadal zmniejszać lub wstrzymywać bazę, ale nie poda żadnej insuliny korekcyjnej, dopóki nie rozwiążesz tego problemu!
+```
 
 Musisz sprawdzić, skąd biorą się zduplikowane BG:
 
@@ -179,9 +189,11 @@ Jednak gdy duplikatów jest dużo, łatwiej może być
 * zresetować bazę danych w menu konserwacji i
 * ponownie [zaimportować ustawienia](../Maintenance/ExportImportSettings.md)
 
-    {admonition} Sam przełącz z powrotem na zamkniętą pętlę
-    :class: important
-    **AAPS** nie wraca sam do trybu **Zamknięta pętla**, gdy duplikaty znikną. Dotknij koła BG na ekranie głównym i ponownie wybierz **Zamknięta pętla**.
+```{important}
+**Sam przełącz z powrotem na zamkniętą pętlę**
+
+**AAPS** nie wraca sam do trybu **Zamknięta pętla**, gdy duplikaty znikną. Dotknij koła BG na ekranie głównym i ponownie wybierz **Zamknięta pętla**.
+```
 
 ##### Płaskie dane BG
 
@@ -451,7 +463,9 @@ Baza jest narysowana na dole wykresu BG, w bledszym niebieskim kolorze, tak aby 
 
 Opiera się na oczekiwanym spadku BG przez insulinę w Twoim organizmie, gdyby nie było innych czynników (np. węglowodanów).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Sekcja E – Dodatkowe wykresy
 
@@ -623,7 +637,9 @@ Dotknij dymka, aby otworzyć panel **Powiadomienie**. Każda wiadomość pokazuj
 
 ![Panel powiadomień z jedną wiadomością i przyciskiem Zamknij](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Kalkulator bolusa
 
