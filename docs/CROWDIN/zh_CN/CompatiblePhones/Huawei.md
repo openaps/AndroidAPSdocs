@@ -2,9 +2,11 @@
 
 **本页适用的手机：**运行 **EMUI 12 至 EMUI 15** 的华为手机。这些版本都基于 Android 12，这是当前版本 **AAPS** 的最低要求。如果手机的 EMUI 版本较旧，您只能使用[较旧的 AAPS 版本](#maintenance-android-version-aaps-version)。
 
-```{admonition} HarmonyOS NEXT / HarmonyOS 5 手机 :class: warning
+```{warning}
+**HarmonyOS NEXT / HarmonyOS 5 手机**
 
-在中国销售的较新的华为手机运行 HarmonyOS NEXT（鸿蒙 HarmonyOS 5 及更高版本）。这个系统已经不是 Android，无法运行 **AAPS**。 ```
+在中国销售的较新的华为手机运行 HarmonyOS NEXT（鸿蒙 HarmonyOS 5 及更高版本）。这个系统已经不是 Android，无法运行 **AAPS**。
+```
 
 华为手机会非常积极地关闭在后台运行的应用。请对 **AAPS** 和您的 CGM 应用（例如 xDrip+ 或 Juggluco）应用以下所有设置，否则在屏幕关闭时，闭环和血糖读数可能会停止。
 
