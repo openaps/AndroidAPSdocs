@@ -14,7 +14,7 @@
 
 ---
 
-(Рекомендуемые спецификации компьютеров для сборки файла apk)=
+(Building-APK-recommended-specification-of-computer-for-building-apk-file)=
 ## Требования к компьютеру и программам для сборки AAPS
 
 * Для сборки apk может понадобиться определенная версия **[Android Studio](https://developer.android.com/studio/)**. См. таблицу ниже:
@@ -118,7 +118,7 @@ Git – это программа, которая позволяет отсле�
 
 **Примечание для пользователей Mac:** сайт Git также предложит вам установить дополнительную программу «homebrew», которая помогает при установке. Если вы устанавливаете Git через homebrew, то нет необходимости изменять настройки.
 
-(Запомните_путь_к_Git)=
+(Make_a_note_of_Git_path)=
 
 * Во время установки, когда вас попросят выбрать папку установки («select destination location»), запишите, _куда_ устанавливается Git («**путь установки**»). Он понадобится вам на следующем шаге. Это будет что-то вроде "C:\Program Files\Git\cmd\git.exe"
 
@@ -128,7 +128,7 @@ Git – это программа, которая позволяет отсле�
 
 * Перезагрузите компьютер перед следующим шагом.
 
-(Сборка-APK-установка-android-studio)=
+(Building-APK-install-android-studio)=
 ### Установите Android Studio
 
 - **Во время следующих шагов компьютер все время должен быть подключен к интернету, так как Android Studio скачивает несколько обновлений.**
@@ -208,7 +208,7 @@ Android Studio – это программа, которая работает н
 ![Welcome_to_Android_Studio](../images/Building-the-App/031_WelcomeAndroidStudio.png)
 
 
-(Сборка-APK-загрузка-AAPS-кода)=
+(Building-APK-download-AAPS-code)=
 ### Загрузите код AAPS
 
 ```{admonition} Why can it take a long time to download the AAPS code?
@@ -294,7 +294,7 @@ Android Studio может предложить обновить систему g
 
 Можно оставить синхронизацию gradle работать и уже выполнять следующие шаги.
 
-(Сборка-APK-задать-путь-к-git-в-настройках) =
+(Building-APK-set-git-path-in-preferences)=
 ### Укажите путь к Git в настройках Android Studio
 
 Теперь укажем Android Studio, где найти Git, который вы установили [ранее](#install-git-if-you-dont-have-it).
@@ -322,7 +322,7 @@ Android Studio может предложить обновить систему g
 
   ![Git не найден](../images/Building-the-App/039_GitTestError.png)
 
-(Сборка-APK-генерировать-подписанный-apk)=
+(Building-APK-generate-signed-apk)=
 ### Соберите «подписанный» APK AAPS
 
 ```{admonition} Why does the AAPS app need to be "signed"?
