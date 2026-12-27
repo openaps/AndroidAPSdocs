@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Glavni zaslon
 
@@ -58,7 +60,9 @@ Boja vrijednosti GUK-a pokazuje odnos prema zadanom [rasponu](#Preferences-range
 
 ![Krug GUK-a u rasponu, zelen](../images/main/Home_Delta.png) ![Krug GUK-a iznad raspona, žut](../images/main/Home_Delta_high.png) ![Krug GUK-a ispod raspona, crven](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Status petlje
 
@@ -137,31 +141,37 @@ Pumpa odspojena — preostalo vrijeme prikazano je u ovalu. Gumbi za tretmane os
 
 Nakon svakog odabira potrebna je potvrda.
 
-```{admonition} Alarm: pumpa nije prihvatila nulti privremeni bazal :class: warning Dok je pumpa odspojena, **AAPS** održava nulti privremeni bazal na pumpi i ponovno ga postavlja ako nedostaje. Ako to i nakon 10 minuta ne uspije, **AAPS** pokreće hitni alarm: *„Pumpa nije prihvatila nulti privremeni bazal. Možda još uvijek daje bazalni inzulin. Provjerite pumpu.“* Alarm se ponavlja svakih 15 minuta dok se nulti privremeni bazal ne postavi ili dok odspajanje ne završi. Ako ga vidite, provjerite pumpu: možda daje bazalni inzulin iako je **AAPS** prikazuje kao odspojenu.
+```{warning}
+**Alarm: pumpa nije prihvatila nulti privremeni bazal**
 
-    <br />Napomena: ponuđeni načini rada ovise o vašem napretku u [ciljevima](../SettingUpAaps/CompletingTheObjectives.md) — Zatvorena petlja i LGS postaju dostupni tek kada ih ispunite.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Znak upozorenja za GUK
-    
-    Ako **AAPS** otkrije problem s očitanjima GUK-a koja prima, na donjoj traci glavnog zaslona pojavljuje se prečac do vašeg izvora GUK-a (nazvan po njemu, na primjer **xDrip+ BG**) s crvenom oznakom upozorenja. Dodirnite ga da otvorite [zaslon izvora GUK-a](#aaps-screens-bg-source).
-    
-    ##### Dvostruki podaci GUK-a
-    
-    Crveni znak upozorenja znači da morate odmah reagirati: primate **dvostruke podatke GUK-a**, što sprječava petlju da ispravno radi. **AAPS** ne može pouzdano izračunati trend GUK-a iz dvostrukih očitanja, pa prestaje s korekcijama.
-    
-    Ako je vaša petlja bila zatvorena, **AAPS** je prebacuje u način rada [Zaštita od niske razine glukoze (LGS)](#KeyAapsFeatures-LGS): strelica oko kruga GUK-a postaje ljubičasta, a oval prikazuje **LGS**.
-    
-      ![Dvostruki podaci GUK-a: ikona petlje LGS i prečac izvora GUK-a s crvenom oznakom upozorenja](../images/bg_warn_red.png)
-    
-    Dodirnite krug GUK-a: kartica **Ograničenja** na vrhu navodi razlog: „BgQualityCheck: Način LGS zbog dvostrukih vrijednosti u izvoru GUK-a“.
-    
-      ![Dijalog načina rada: LGS zbog dvostrukih vrijednosti](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Vaša petlja radi u načinu Zaštita od niske razine glukoze
-    :class: note
-    Vaša petlja i dalje radi, ali samo da vas zaštiti od niskih vrijednosti: **AAPS** i dalje može smanjiti ili zaustaviti vaš bazal, ali neće dati nikakav korekcijski inzulin dok ne riješite ovaj problem!
-    
+Dok je pumpa odspojena, **AAPS** održava nulti privremeni bazal na pumpi i ponovno ga postavlja ako nedostaje. Ako to i nakon 10 minuta ne uspije, **AAPS** pokreće hitni alarm: *„Pumpa nije prihvatila nulti privremeni bazal. Možda još uvijek daje bazalni inzulin. Provjerite pumpu.“* Alarm se ponavlja svakih 15 minuta dok se nulti privremeni bazal ne postavi ili dok odspajanje ne završi. Ako ga vidite, provjerite pumpu: možda daje bazalni inzulin iako je **AAPS** prikazuje kao odspojenu.
+```
+
+Napomena: ponuđeni načini rada ovise o vašem napretku u [ciljevima](../SettingUpAaps/CompletingTheObjectives.md) — Zatvorena petlja i LGS postaju dostupni tek kada ih ispunite.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Znak upozorenja za GUK
+
+Ako **AAPS** otkrije problem s očitanjima GUK-a koja prima, na donjoj traci glavnog zaslona pojavljuje se prečac do vašeg izvora GUK-a (nazvan po njemu, na primjer **xDrip+ BG**) s crvenom oznakom upozorenja. Dodirnite ga da otvorite [zaslon izvora GUK-a](#aaps-screens-bg-source).
+
+##### Dvostruki podaci GUK-a
+
+Crveni znak upozorenja znači da morate odmah reagirati: primate **dvostruke podatke GUK-a**, što sprječava petlju da ispravno radi. **AAPS** ne može pouzdano izračunati trend GUK-a iz dvostrukih očitanja, pa prestaje s korekcijama.
+
+Ako je vaša petlja bila zatvorena, **AAPS** je prebacuje u način rada [Zaštita od niske razine glukoze (LGS)](#KeyAapsFeatures-LGS): strelica oko kruga GUK-a postaje ljubičasta, a oval prikazuje **LGS**.
+
+![Dvostruki podaci GUK-a: ikona petlje LGS i prečac izvora GUK-a s crvenom oznakom upozorenja](../images/bg_warn_red.png)
+
+Dodirnite krug GUK-a: kartica **Ograničenja** na vrhu navodi razlog: „BgQualityCheck: Način LGS zbog dvostrukih vrijednosti u izvoru GUK-a“.
+
+![Dijalog načina rada: LGS zbog dvostrukih vrijednosti](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Vaša petlja radi u načinu Zaštita od niske razine glukoze**
+
+Vaša petlja i dalje radi, ali samo da vas zaštiti od niskih vrijednosti: **AAPS** i dalje može smanjiti ili zaustaviti vaš bazal, ali neće dati nikakav korekcijski inzulin dok ne riješite ovaj problem!
+```
 
 Morate otkriti zašto dobivate dvostruke vrijednosti GUK-a:
 
@@ -179,9 +189,11 @@ Međutim, kada ima puno duplikata, možda će biti lakše
 * resetirajte bazu podataka u izborniku Održavanje i
 * ponovno [uvezite svoje postavke](../Maintenance/ExportImportSettings.md)
 
-    {admonition} Sami se vratite na zatvorenu petlju
-    :class: important
-    **AAPS** se ne vraća sam na **Zatvorenu petlju** kada duplikati nestanu. Dodirnite krug GUK-a na glavnom zaslonu i ponovno odaberite **Zatvorena petlja**.
+```{important}
+**Sami se vratite na zatvorenu petlju**
+
+**AAPS** se ne vraća sam na **Zatvorenu petlju** kada duplikati nestanu. Dodirnite krug GUK-a na glavnom zaslonu i ponovno odaberite **Zatvorena petlja**.
+```
 
 ##### Ravni podaci GUK-a
 
@@ -451,7 +463,9 @@ Bazal je nacrtan na dnu GUK grafa, u bljeđoj plavoj boji, tako da ostane ispod 
 
 Temelji se na očekivanom padu GUK-a zbog inzulina u vašem tijelu, kad ne bi bilo drugih čimbenika (npr. ugljikohidrata).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Odjeljak E - Dodatni grafovi
 
@@ -623,7 +637,9 @@ Dodirnite oblačić da otvorite panel **Obavijest**. Svaka poruka prikazuje vrij
 
 ![Panel obavijesti s jednom porukom i njezinim gumbom Odbaci](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Bolus kalkulator
 
