@@ -36,9 +36,9 @@ Los carbohidratos no absorbidos se eliminarán después del tiempo especificado:
 La captura de pantalla de arriba es de una versión anterior de **AAPS**. En **AAPS** 4 los gráficos se ven un poco distintos, pero el gráfico de **COB** muestra la misma información.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+Con Oref1, **AAPS** resta de los COB al menos el [min_5m_carbimpact](#Preferences-min_5m_carbimpact) cada 5 minutos. Por eso, los COB de una comida llegan a cero, como muy tarde, después de: carbohidratos × factor de sensibilidad a los carbohidratos ÷ min_5m_carbimpact × 5 minutos.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Por ejemplo, con 15 g de carbohidratos, un factor de sensibilidad a los carbohidratos de 6,4 mg/dl por gramo y un min_5m_carbimpact de 8, los COB llegan a cero, como muy tarde, después de 15 × 6,4 ÷ 8 × 5 = 60 minutos. Si la comida se absorbe más despacio que eso, los COB muestran 0 antes de que se hayan absorbido todos los carbohidratos.
 
 ## Sensibilidad de carbohidratos - WeightedAverage
 
@@ -46,7 +46,7 @@ La absorción se calcula de forma que los COB sean 0 después del tiempo indicad
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+Con Sensibilidad AAPS y Sensibilidad promedio ponderada, la absorción mínima de carbohidratos no es un valor fijo. **AAPS** divide los carbohidratos de cada comida entre el **Tiempo máximo de absorción**. Por ejemplo, 15 g de carbohidratos con un **Tiempo máximo de absorción** de 6 horas bajan al menos 2,5 g por hora.
 
 Si se usa la absorción mínima de carbohidratos (min_5m_carbimpact) en lugar del valor calculado a partir de las desviaciones de **glucosa**, aparece un punto naranja en el gráfico de **COB**.
 
@@ -78,8 +78,8 @@ Las causas pueden ser:
 - Puede que hayas sobrestimado los carbohidratos al introducirlos.
 - Actividad o ejercicio después de tu comida anterior.
 - El I:C necesita un ajuste.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- El valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) es incorrecto (por defecto es 8 con SMB y 3 con AMA).
+- La comida se absorbe más despacio que la absorción mínima de carbohidratos (consulta [Sensibilidad de carbohidratos - Oref1](#cob-calculation-oref1)).
+- El valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) es incorrecto (por defecto es 8, solo se usa con **Sensibilidad Oref1**).
 
 
 ## Corrección manual de los carbohidratos introducidos

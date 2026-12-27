@@ -36,9 +36,9 @@ Les glucides non absorbés sont supprimés après le temps défini :
 La capture d'écran ci-dessus vient d'une version plus ancienne d'**AAPS**. Dans **AAPS** 4, les graphiques sont un peu différents, mais le graphique des **GA** montre les mêmes informations.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+Avec Oref1, **AAPS** retire des GA au moins le [min_5m_carbimpact](#Preferences-min_5m_carbimpact) toutes les 5 minutes. Les GA d'un repas arrivent donc à zéro au plus tard après : glucides × facteur de sensibilité aux glucides ÷ min_5m_carbimpact × 5 minutes.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Par exemple, avec 15 g de glucides, un facteur de sensibilité aux glucides de 6,4 mg/dl par gramme et un min_5m_carbimpact de 8, les GA arrivent à zéro au plus tard après 15 × 6,4 ÷ 8 × 5 = 60 minutes. Si le repas est absorbé plus lentement que cela, les GA affichent 0 avant que tous les glucides soient absorbés.
 
 ## Sensibilité aux glucides - WeightedAverage
 
@@ -46,7 +46,7 @@ L'absorption est calculée pour avoir GA = 0 après le temps défini :
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+Avec Sensibilité AAPS et Sensibilité avec moyenne pondérée, l'absorption minimale des glucides n'est pas une valeur fixe. **AAPS** divise les glucides de chaque repas par le **Temps max d'absorption**. Par exemple, 15 g de glucides avec un **Temps max d'absorption** de 6 heures diminuent d'au moins 2,5 g par heure.
 
 Si l'absorption minimale des glucides (min_5m_carbimpact) est utilisée à la place de la valeur calculée à partir des écarts de **glycémie**, un point orange apparaît sur le graphique des **GA**.
 
@@ -78,8 +78,8 @@ Les raisons possibles :
 - L'utilisateur a peut-être surestimé les glucides lors de la saisie.
 - Activité / exercice après votre repas précédent.
 - Le G/I doit être ajusté.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- La valeur de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) est incorrecte (la valeur par défaut est 8 avec SMB, 3 avec AMA).
+- Le repas est absorbé plus lentement que l'absorption minimale des glucides (voir [Sensibilité aux glucides - Oref1](#cob-calculation-oref1)).
+- La valeur de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) est incorrecte (la valeur par défaut est 8, utilisée uniquement avec **Sensibilité Oref1**).
 
 
 ## Correction manuelle des glucides

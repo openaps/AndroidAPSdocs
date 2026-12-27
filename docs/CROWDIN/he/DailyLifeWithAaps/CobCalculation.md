@@ -36,9 +36,9 @@
 צילום המסך שלמעלה הוא מגרסה קודמת של **AAPS**. ב-**AAPS** 4 הגרפים נראים מעט שונה, אבל גרף ה-**COB** מציג את אותו המידע.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+עם Oref1, **AAPS** מוריד מ-COB לפחות את הערך [min_5m_carbimpact](#Preferences-min_5m_carbimpact) כל 5 דקות. לכן ה-COB של ארוחה מגיע לאפס לכל המאוחר אחרי: פחמימות × גורם הרגישות לפחמימות ÷ min_5m_carbimpact × 5 דקות.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+לדוגמה, עם 15 g של פחמימות, גורם רגישות לפחמימות של 6.4 mg/dL לגרם ו-min_5m_carbimpact של 8, ה-COB מגיע לאפס אחרי 15 × 6.4 ÷ 8 × 5 = 60 דקות לכל המאוחר. אם הארוחה נספגת לאט יותר מזה, ה-COB מציג 0 לפני שכל הפחמימות נספגו.
 
 ## רגישות לפחמימות - WeightedAverage
 
@@ -46,7 +46,7 @@ For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+עם רגישות AAPS ועם רגישות משוקללת ממוצעת, ספיגת הפחמימות המינימלית אינה ערך קבוע. **AAPS** מחלק את הפחמימות של כל ארוחה ב**זמן ספיגה מרבי**. לדוגמה, 15 g של פחמימות עם **זמן ספיגה מרבי** של 6 שעות יורדים בלפחות 2.5 g בשעה.
 
 אם נעשה שימוש בספיגת פחמימות מזערית (min_5m_carbimpact) במקום בערך המחושב מסטיות **הסוכר בדם (BG)**, מופיעה נקודה כתומה בגרף ה-**COB**.
 
@@ -78,8 +78,8 @@ With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorpt
 - ייתכן שהמשתמש העריך את כמות הפחמימות ביתר בעת הזנתן.
 - פעילות או אימון לאחר הארוחה הקודמת שלכם.
 - נדרשת התאמה של I:C.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- הערך של [min_5m_carbimpact](#Preferences-min_5m_carbimpact) שגוי (ברירת המחדל היא 8 עם SMB, ו-3 עם AMA).
+- הארוחה נספגת לאט יותר מספיגת הפחמימות המינימלית (ראו [רגישות לפחמימות - Oref1](#cob-calculation-oref1)).
+- הערך של [min_5m_carbimpact](#Preferences-min_5m_carbimpact) שגוי (ברירת המחדל היא 8, בשימוש רק עם **רגישות Oref1**).
 
 
 ## תיקון ידני של פחמימות שנרשמו

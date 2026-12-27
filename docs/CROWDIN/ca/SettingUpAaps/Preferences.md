@@ -319,7 +319,7 @@ Opció amagada en [mode simple](#preferences-simple-mode).
 
 L'algoritme fa servir el BGI (impacte en la glucèmia) per determinar quan [s'absorbeixen els carbohidrats](../DailyLifeWithAaps/CobCalculation.md).
 
-Quan l'absorció de carbohidrats no es pot calcular de manera dinàmica a partir de la reacció de la vostra glucèmia, **AAPS** aplica als carbohidrats una disminució per defecte. Bàsicament, és una mesura de seguretat. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Quan l'absorció de carbohidrats no es pot calcular de manera dinàmica a partir de la reacció de la vostra glucèmia, **AAPS** aplica als carbohidrats una disminució per defecte. Bàsicament, és una mesura de seguretat. Mentre teniu COB, **AAPS** compara, cada 5 minuts, l'efecte dels carbohidrats que veu en la vostra glucèmia amb aquest mínim, i fa servir el més gran dels dos.
 
 Dit de manera senzilla: l'algoritme «sap» com *hauria* de comportar-se la vostra glucèmia sota l'efecte de la dosi actual d'insulina, etc. Sempre que hi ha una desviació positiva respecte del comportament esperat, es considera que s'han absorbit/reduït alguns carbohidrats. Canvi gran = molts carbohidrats, etc.
 
@@ -329,16 +329,16 @@ Per veure què vol dir el valor en grams de carbohidrats, dividiu-lo per la vost
 
 Per exemple, amb un ISF de 40 mg/dl per unitat i una ràtio I:C de 10 g per unitat, 1 g de carbohidrats puja la glucèmia 4 mg/dl. Un valor de 8 vol dir llavors que el COB baixa com a mínim 8 ÷ 4 × 12 = 24 g per hora.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+D'on surt el mínim depèn del [plugin de sensibilitat](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Sensibilitat Oref1** fa servir el valor fix de l'opció **Impacte mínim de carbohidrats en 5 min per a SMB**. El valor per defecte és 8, i admet valors d'1 a 12. Els carbohidrats que queden després del temps definit a **Límit d'absorció** s'eliminen.
+- **Sensibilitat AAPS** i **Sensibilitat: mitjana ponderada** no fan servir un valor fix. Per a cada àpat, **AAPS** divideix els carbohidrats pel **Temps màxim d'absorció**, de manera que el COB arriba a zero, com a molt tard, al final d'aquest temps.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+L'opció **Impacte mínim de carbohidrats en 5 min per a AMA** (per defecte, 3) pertany a l'algoritme OpenAPS AMA. Aquest càlcul del COB no la fa servir.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Els desenvolupadors de l'algoritme van triar els valors per defecte com a mesura de seguretat. No són valors provats clínicament. La font és la [documentació d'OpenAPS sobre preferències i opcions de seguretat](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+No cal que canvieu cap opció a mà quan canvieu el plugin de sensibilitat o l'algoritme. Els desenvolupadors de l'algoritme van triar els valors per defecte com a mesura de seguretat. No són valors provats clínicament. La font és la [documentació d'OpenAPS sobre preferències i opcions de seguretat](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Per saber què vol dir això per al COB d'un àpat, vegeu [Càlcul del COB](#cob-calculation-oref1). Per saber què cal fer quan el COB arriba a zero massa aviat, vegeu la [Guia d'ajust del perfil](#profiletuning-cob-zero-early).
 
 El gràfic de COB de la pantalla principal indica quan es fa servir min_5m_carbimpact posant punts taronja a la part superior de la corba de COB.
 

@@ -319,7 +319,7 @@ Nastavení je skryté v [zjednodušeném režimu](#preferences-simple-mode).
 
 Algoritmus používá BGI (vliv na glykémii), aby určil, kdy se [sacharidy vstřebávají](../DailyLifeWithAaps/CobCalculation.md).
 
-Když nelze vstřebávání sacharidů dynamicky určit z reakcí vaší glykémie, použije **AAPS** pro vaše sacharidy výchozí rychlost úbytku. V podstatě jde o bezpečnostní pojistku. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Když nelze vstřebávání sacharidů dynamicky určit z reakcí vaší glykémie, použije **AAPS** pro vaše sacharidy výchozí rychlost úbytku. V podstatě jde o bezpečnostní pojistku. Dokud máte COB, porovnává **AAPS** každých 5 minut vliv sacharidů, který vidí na vaší glykémii, s tímto minimem a použije větší z obou hodnot.
 
 Zjednodušeně řečeno: algoritmus „ví“, jak by se vaše glykémie *měla* chovat, když je ovlivněna aktuální dávkou inzulínu apod. Kdykoli dojde ke kladné odchylce od očekávaného průběhu, část sacharidů se považuje za vstřebanou. Velká změna = více sacharidů atp.
 
@@ -329,22 +329,22 @@ Abyste viděli, co hodnota znamená v gramech sacharidů, vydělte ji svou citli
 
 Například při ISF 40 mg/dl na jednotku a IC 10 g na jednotku zvýší 1 g sacharidů glykémii o 4 mg/dl. Hodnota 8 pak znamená, že COB klesá alespoň o 8 ÷ 4 × 12 = 24 g za hodinu.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Odkud se toto minimum bere, závisí na [pluginu citlivosti](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Sensitivita Oref1** používá pevné nastavení **SMB min 5m dopad sacharidů**. Výchozí hodnota je 8 a lze nastavit hodnoty od 1 do 12. Sacharidy, které zbývají po uplynutí času nastaveného v **Mezní čas absorpce**, se odstraní.
+- **Sensitivita AAPS** a **Sensitivita vážený průměr** nepoužívají pevnou hodnotu. U každého jídla vydělí **AAPS** sacharidy hodnotou **Maximální doba absorpce**, takže COB klesne na nulu nejpozději na konci této doby.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Nastavení **AMA min 5m dopad sacharidů** (výchozí hodnota 3) patří k algoritmu OpenAPS AMA. Tento výpočet COB ho nepoužívá.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Výchozí hodnoty zvolili vývojáři algoritmu jako bezpečnostní pojistku. Nejsou to klinicky testované hodnoty. Zdrojem je [dokumentace OpenAPS k předvolbám a bezpečnostním nastavením](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Když změníte plugin citlivosti nebo algoritmus, nemusíte žádné nastavení měnit ručně. Výchozí hodnoty zvolili vývojáři algoritmu jako bezpečnostní pojistku. Nejsou to klinicky testované hodnoty. Zdrojem je [dokumentace OpenAPS k předvolbám a bezpečnostním nastavením](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Co to znamená pro COB jídla, najdete na stránce [Kalkulace COB](#cob-calculation-oref1). Co dělat, když COB klesne na nulu příliš brzy, najdete na stránce [Návod na ladění profilu](#profiletuning-cob-zero-early).
 
 Graf COB na hlavní obrazovce ukazuje, kdy se používá min_5m_carbimpact, oranžovými tečkami podél horní části křivky COB.
 
 ![COB graf](../images/main/cob_graph_min_5m_carbimpact.png)
 
-### Doba absorpce
+### Mezní čas absorpce
 
 Doba, po které se každé jídlo považuje za vstřebané; zbývající sacharidy budou odříznuty. Pokud často jíte jídla s vysokým obsahem tuků nebo bílkovin, budete si muset nastavit delší čas absorpce jídla.
 

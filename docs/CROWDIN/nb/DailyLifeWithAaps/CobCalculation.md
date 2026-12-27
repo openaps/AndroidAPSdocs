@@ -79,7 +79,7 @@ Dette kan skyldes:
 - Aktivitet / trening etter forrige måltid.
 - I:C må justeres.
 - Måltidet absorberes langsommere enn det minste karbohydratopptaket (se [Karbohydratsensitivitet – Oref1](#cob-calculation-oref1)).
-- Verdien for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) er feil (standard er 8 med SMB, 3 med AMA).
+- Verdien for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) er feil (standard er 8, brukes bare med **Sensitivitet Oref1**).
 
 
 ## Manuell korrigering av registrerte karbohydrater

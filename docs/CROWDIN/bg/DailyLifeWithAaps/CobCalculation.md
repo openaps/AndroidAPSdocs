@@ -36,9 +36,9 @@
 Екранната снимка по-горе е от по-стара версия на **AAPS** – в **AAPS** 4 графиките изглеждат малко по-различно, но графиката на **COB** съдържа същата информация.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+При Oref1 **AAPS** изважда от COB поне [min_5m_carbimpact](#Preferences-min_5m_carbimpact) на всеки 5 минути. Затова COB от едно хранене стига до нула най-късно след: въглехидрати × фактор на чувствителност към въглехидрати ÷ min_5m_carbimpact × 5 минути.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Например при 15 г въглехидрати, фактор на чувствителност към въглехидрати 6,4 mg/dl на грам и min_5m_carbimpact 8, COB стига до нула най-късно след 15 × 6,4 ÷ 8 × 5 = 60 минути. Ако храната се усвоява по-бавно от това, COB показва 0, преди да са усвоени всички въглехидрати.
 
 ## Чувствителност към въглехидрати – WeightedAverage
 
@@ -46,7 +46,7 @@ For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+При „Чрез AAPS“ и „Чрез среднопретеглената стойност“ минималното усвояване на въглехидрати не е фиксирана стойност. **AAPS** разделя въглехидратите от всяко хранене на **Максимално Време за абсорбция**. Например 15 г въглехидрати при **Максимално Време за абсорбция** 6 часа намаляват с поне 2,5 г на час.
 
 Ако вместо стойността, изчислена от отклоненията на **КЗ**, се използва минималното усвояване на въглехидрати (min_5m_carbimpact), на графиката на **COB** се появява оранжева точка.
 
@@ -78,8 +78,8 @@ With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorpt
 - Възможно е потребителят да е надценил въглехидратите при въвеждането им.
 - Физическа активност / упражнения след предишното хранене.
 - I:C трябва да се коригира.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- Стойността за [min_5m_carbimpact](#Preferences-min_5m_carbimpact) е грешна (по подразбиране е 8 при SMB и 3 при AMA).
+- Храната се усвоява по-бавно от минималното усвояване на въглехидрати (вижте [Чувствителност към въглехидрати – Oref1](#cob-calculation-oref1)).
+- Стойността за [min_5m_carbimpact](#Preferences-min_5m_carbimpact) е грешна (по подразбиране е 8, използва се само при **Чрез Oref1**).
 
 
 ## Ръчна корекция на въведените въглехидрати

@@ -319,7 +319,7 @@ Nustatymas paslėptas [paprastajame režime](#preferences-simple-mode).
 
 Algoritmas naudoja KGĮ (glikemijos įtaką), kad nustatytų, kada [angliavandeniai įsisavinami](../DailyLifeWithAaps/CobCalculation.md).
 
-Kai angliavandenių įsisavinimo negalima dinamiškai apskaičiuoti pagal jūsų kraujo reakcijas, **AAPS** jūsų angliavandeniams taiko numatytąjį mažėjimą. Iš esmės tai yra atsarginis saugiklis. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Kai angliavandenių įsisavinimo negalima dinamiškai apskaičiuoti pagal jūsų kraujo reakcijas, **AAPS** jūsų angliavandeniams taiko numatytąjį mažėjimą. Iš esmės tai yra atsarginis saugiklis. Kol turite AAO, **AAPS** kas 5 minutes palygina angliavandenių poveikį, kurį mato jūsų KG, su šiuo minimumu ir naudoja didesnę iš šių dviejų reikšmių.
 
 Paprastai tariant: algoritmas „žino“, kaip jūsų KG *turėtų* kisti veikiant dabartinei insulino dozei ir pan. Kai tik atsiranda teigiamas nuokrypis nuo tikėtinos eigos, laikoma, kad dalis angliavandenių įsisavinta. Didelis pokytis = daug angliavandenių ir pan.
 
@@ -329,16 +329,16 @@ Kad suprastumėte, ką ši reikšmė reiškia angliavandenių gramais, padalykit
 
 Pavyzdžiui, kai JIF yra 40 mg/dL vienetui, o IA – 10 g vienetui, 1 g angliavandenių pakelia KG 4 mg/dL. Tada reikšmė 8 reiškia, kad AAO mažėja bent 8 ÷ 4 × 12 = 24 g per valandą.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Iš kur gaunamas minimumas, priklauso nuo [jautrumo įskiepio](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Jautrumo nustatymo algoritmas Oref1** naudoja fiksuotą nustatymą **SMB minimalus 5 min angliavandenių poveikis**. Numatytoji reikšmė yra 8, galimos reikšmės nuo 1 iki 12. Angliavandeniai, likę praėjus nustatyme **Įsisavinimo ribinis laikas** nurodytam laikui, pašalinami.
+- **Jautrumo nustatymo algoritmas AAPS** ir **Jautrumas pagal svertinį vidurkį** nenaudoja fiksuotos reikšmės. Kiekvieno valgio angliavandenius **AAPS** padalija iš nustatymo **Ilgiausia įsisavinimo trukmė** reikšmės, kad AAO pasiektų nulį vėliausiai šio laiko pabaigoje.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Nustatymas **AMA minimalus 5 min angliavandenių poveikis** (numatytoji reikšmė 3) priklauso OpenAPS AMA algoritmui. Šis AAO skaičiavimas jo nenaudoja.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Numatytąsias reikšmes algoritmo kūrėjai pasirinko kaip atsarginį saugiklį. Tai nėra kliniškai patikrintos reikšmės. Šaltinis – [OpenAPS nustatymų ir saugos parametrų dokumentacija](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Keičiant jautrumo įskiepį arba algoritmą, nustatymo keisti rankiniu būdu nereikia. Numatytąsias reikšmes algoritmo kūrėjai pasirinko kaip atsarginį saugiklį. Tai nėra kliniškai patikrintos reikšmės. Šaltinis – [OpenAPS nustatymų ir saugos parametrų dokumentacija](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Ką tai reiškia valgio AAO, žr. [AAO apskaičiavimas](#cob-calculation-oref1). Ką daryti, kai AAO per anksti pasiekia nulį, žr. [Profilio derinimo vadovas](#profiletuning-cob-zero-early).
 
 AAO grafikas pagrindiniame ekrane parodo, kada naudojamas min_5m_carbimpact: AAO kreivės viršuje rodomi oranžiniai taškai.
 

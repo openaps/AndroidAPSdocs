@@ -343,7 +343,7 @@ AAPS מתאר את ציר הזמן של פעולת האינסולין בנוסח
 אפשר לראות את הרגישות שלכם במסך הראשי ב[גרף נוסף](#AapsScreens-section-g-additional-graphs), על ידי בחירת SENS% וצפייה בקו הלבן. שימו לב שעליכם להיות ב[משימה 8](#objectives-objective8) כדי לאפשר לזיהוי הרגישות/[Autosens](#Open-APS-features-autosens) להתאים אוטומטית את כמות האינסולין הניתנת. לפני ההגעה למשימה זו, אחוז Autosens / הקו בגרף שלכם מוצגים למידע בלבד.
 
 ### הגדרות ספיגה
-With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. אין צורך לשנות שום דבר ידנית כשמחליפים את תוסף הרגישות או את האלגוריתם. ראו [min_5m_carbimpact](#Preferences-min_5m_carbimpact). כאשר לא ניתן לחשב באופן דינמי את [ספיגת הפחמימות](../DailyLifeWithAaps/CobCalculation.md) לפי תגובות הסוכר בדם, הוא מחיל הפחתת ברירת מחדל בפחמימות שלכם. בעיקרון, זהו מנגנון בטיחות.
+עם **רגישות Oref1**, השפעת הפחמימות המינימלית היא ההגדרה הקבועה **השפעת פחמימות מינימלית ל־5 דקות ב־SMB** (ברירת המחדל היא 8). עם **רגישות AAPS** ועם **רגישות משוקללת ממוצעת**, **AAPS** מחשב אותה לפי כל ארוחה ולפי **זמן ספיגה מרבי**. אין צורך לשנות שום דבר ידנית כשמחליפים את תוסף הרגישות או את האלגוריתם. ראו [min_5m_carbimpact](#Preferences-min_5m_carbimpact). כאשר לא ניתן לחשב באופן דינמי את [ספיגת הפחמימות](../DailyLifeWithAaps/CobCalculation.md) לפי תגובות הסוכר בדם, הוא מחיל הפחתת ברירת מחדל בפחמימות שלכם. בעיקרון, זהו מנגנון בטיחות.
 
 (Config-Builder-aps)=
 ## APS

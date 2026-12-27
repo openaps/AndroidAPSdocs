@@ -319,7 +319,7 @@ Toto nastavenie je skryté v [Jednoduchom móde](#preferences-simple-mode).
 
 Algoritmus používa BGI (vplyv na glykémiu) na určenie, kedy sa [sacharidy vstrebávajú](../DailyLifeWithAaps/CobCalculation.md).
 
-V prípadoch, keď absorpciu sacharidov nie je možné dynamicky vypočítať na základe reakcií vašej glykémie, **AAPS** vloží do vašich sacharidov predvolený rozklad. V podstate je to niečo ako poistka. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+V prípadoch, keď absorpciu sacharidov nie je možné dynamicky vypočítať na základe reakcií vašej glykémie, **AAPS** vloží do vašich sacharidov predvolený rozklad. V podstate je to niečo ako poistka. Kým máte COB, **AAPS** každých 5 minút porovnáva vplyv sacharidov, ktorý vidí na vašej glykémii, s týmto minimom a použije väčšiu z oboch hodnôt.
 
 Jednoducho povedané: Algoritmus „vie“, ako by sa vaše glykémie *mali* správať, keď sú ovplyvnené aktuálnou dávkou inzulínu atď. Vždy keď nastane kladná odchýlka od očakávaného priebehu, časť sacharidov sa považuje za vstrebanú/rozloženú. Veľká zmena = veľa sacharidov atď.
 
@@ -329,16 +329,16 @@ Aby ste videli, čo hodnota znamená v gramoch sacharidov, vydeľte ju svojou ci
 
 Napríklad pri ISF 40 mg/dl na jednotku a IC 10 g na jednotku zvýši 1 g sacharidov glykémiu o 4 mg/dl. Hodnota 8 potom znamená, že COB klesá aspoň o 8 ÷ 4 × 12 = 24 g za hodinu.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Odkiaľ sa toto minimum berie, závisí od [pluginu citlivosti](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Citlivosť Oref1** používa pevné nastavenie **SMB min 5m dopad sacharidov**. Predvolená hodnota je 8 a dajú sa nastaviť hodnoty od 1 do 12. Sacharidy, ktoré zostanú po uplynutí času nastaveného v **Hraničný čas absorpcie (vstrebávania)**, sa odstránia.
+- **Citlivosť AAPS** a **Citlivosť vážený priemer** nepoužívajú pevnú hodnotu. Pri každom jedle vydelí **AAPS** sacharidy hodnotou **Maximálna doba absorpcie (vstrebávania)**, takže COB klesne na nulu najneskôr na konci tohto času.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Nastavenie **AMA min 5m dopad sacharidov** (predvolená hodnota 3) patrí k algoritmu OpenAPS AMA. Tento výpočet COB ho nepoužíva.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Predvolené hodnoty zvolili vývojári algoritmu ako poistku. Nie sú to klinicky testované hodnoty. Zdrojom je [dokumentácia OpenAPS k predvoľbám a bezpečnostným nastaveniam](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Keď zmeníte plugin citlivosti alebo algoritmus, nemusíte žiadne nastavenie meniť ručne. Predvolené hodnoty zvolili vývojári algoritmu ako poistku. Nie sú to klinicky testované hodnoty. Zdrojom je [dokumentácia OpenAPS k predvoľbám a bezpečnostným nastaveniam](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Čo to znamená pre COB jedla, nájdete na stránke [Výpočet COB](#cob-calculation-oref1). Čo robiť, keď COB klesne na nulu príliš skoro, nájdete na stránke [Návod na ladenie profilu](#profiletuning-cob-zero-early).
 
 Graf COB na hlavnej obrazovke ukazuje, kedy sa používa min_5m_carbimpact: na hornom okraji krivky COB sa zobrazia oranžové bodky.
 

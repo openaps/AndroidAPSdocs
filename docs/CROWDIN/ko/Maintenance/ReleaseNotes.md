@@ -94,7 +94,7 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 - [장면](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - 실행 중인 장면이 임시 목표와 프로파일을 관리합니다: 저혈당 임시 목표를 제외하고는 장면 밖에서 변경할 수 없습니다([장면이 실행되는 동안 변경할 수 없는 것](#scenes-locks))
   - 실행 중인 장면을 실행 중에 변경할 수 있습니다. 프로파일 퍼센트는 5 단위로 바뀝니다([실행 중인 장면 변경하기](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - **진행 중** 카드는 잠시 사용할 값을 설정하여 장면을 시작합니다. 이 장면은 장면 목록에 저장되지 않습니다([진행 중 장면](#scenes-ongoing))
   - 장면은 자체 목표 값을 유지합니다. **목표 불러오기**는 임시 목표 프리셋의 목표를 복사합니다
 - [자동화](../DailyLifeWithAaps/Automations.md): 새 동작 **장면 중지** @olorinmaia
 - 메인 화면 @MilosKozak:

@@ -319,7 +319,7 @@ Postavka je skrivena u [jednostavnom načinu rada](#preferences-simple-mode).
 
 Algoritam koristi BGI (blood glucose impact, utjecaj na glukozu u krvi) da odredi kada se [ugljikohidrati apsorbiraju](../DailyLifeWithAaps/CobCalculation.md).
 
-Kada se apsorpcija ugljikohidrata ne može dinamički izračunati iz reakcija vaše krvi, **AAPS** za vaše ugljikohidrate koristi zadano opadanje. U osnovi, to je sigurnosna zaštita. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Kada se apsorpcija ugljikohidrata ne može dinamički izračunati iz reakcija vaše krvi, **AAPS** za vaše ugljikohidrate koristi zadano opadanje. U osnovi, to je sigurnosna zaštita. Dok imate COB, **AAPS** svakih 5 minuta uspoređuje učinak ugljikohidrata koji vidi u vašem GUK-u s ovim minimumom i koristi veću od te dvije vrijednosti.
 
 Jednostavno rečeno: algoritam „zna“ kako bi se vaš GUK *trebao* ponašati pod utjecajem trenutne doze inzulina itd. Kad god postoji pozitivno odstupanje od očekivanog ponašanja, dio ugljikohidrata se apsorbira/smanji. Velika promjena = mnogo ugljikohidrata itd.
 
@@ -329,16 +329,16 @@ Da vidite što vrijednost znači u gramima ugljikohidrata, podijelite je sa svoj
 
 Na primjer, uz ISF od 40 mg/dL po jedinici i IC od 10 g po jedinici, 1 g ugljikohidrata podiže GUK za 4 mg/dL. Vrijednost 8 tada znači da se COB smanjuje za najmanje 8 ÷ 4 × 12 = 24 g po satu.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Odakle dolazi minimum, ovisi o [dodatku za osjetljivost](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Osjetljivost Oref1** koristi fiksnu postavku **SMB min. utjecaj ugljikohidrata u 5 min**. Zadana vrijednost je 8, a mogu se postaviti vrijednosti od 1 do 12. Ugljikohidrati koji preostanu nakon isteka vremena postavljenog u **Granično vrijeme apsorpcije** uklanjaju se.
+- **Osjetljivost AAPS** i **Osjetljivost ponderirani prosjek** ne koriste fiksnu vrijednost. Za svaki obrok **AAPS** dijeli ugljikohidrate s vrijednošću **Maks. vrijeme apsorpcije**, tako da COB padne na nulu najkasnije na kraju tog vremena.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Postavka **AMA min. utjecaj ugljikohidrata u 5 min** (zadano 3) pripada algoritmu OpenAPS AMA. Ovaj izračun COB-a ne koristi tu postavku.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Zadane vrijednosti odabrali su razvojni programeri algoritma kao sigurnosnu mjeru. To nisu klinički ispitane vrijednosti. Izvor je [dokumentacija OpenAPS-a o preferencijama i sigurnosnim postavkama](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Ne morate ručno mijenjati nijednu postavku kada promijenite dodatak za osjetljivost ili algoritam. Zadane vrijednosti odabrali su razvojni programeri algoritma kao sigurnosnu mjeru. To nisu klinički ispitane vrijednosti. Izvor je [dokumentacija OpenAPS-a o preferencijama i sigurnosnim postavkama](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Što to znači za COB obroka, pogledajte na stranici [Izračun aktivnih ugljikohidrata (COB)](#cob-calculation-oref1). Što učiniti kada COB prerano padne na nulu, pogledajte na stranici [Vodič za podešavanje profila](#profiletuning-cob-zero-early).
 
 Graf aktivnih ugljikohidrata (COB) na glavnom zaslonu pokazuje kada se koristi min_5m_carbimpact: narančaste točke prikazuju se uz vrh krivulje COB.
 

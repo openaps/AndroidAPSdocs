@@ -36,9 +36,9 @@ Niet-opgenomen koolhydraten worden na de ingestelde tijd afgekapt:
 De schermafbeelding hierboven komt uit een oudere **AAPS**-versie. In **AAPS** 4 zien de grafieken er iets anders uit, maar de **COB**-grafiek geeft dezelfde informatie.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+Met Oref1 haalt **AAPS** elke 5 minuten minstens de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) van COB af. De COB van een maaltijd komt dus op nul na uiterlijk: koolhydraten × koolhydraatgevoeligheidsfactor ÷ min_5m_carbimpact × 5 minuten.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Bijvoorbeeld: met 15 g koolhydraten, een koolhydraatgevoeligheidsfactor van 6,4 mg/dl per gram en een min_5m_carbimpact van 8 komt COB uiterlijk na 15 × 6,4 ÷ 8 × 5 = 60 minuten op nul. Als de maaltijd langzamer wordt opgenomen dan dat, toont COB 0 voordat alle koolhydraten zijn opgenomen.
 
 ## Koolhydraatgevoeligheid - WeightedAverage
 
@@ -46,7 +46,7 @@ De opname wordt zo berekend dat COB = 0 is na de ingestelde tijd:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+Met ‘Gevoeligheid AAPS’ en ‘Gevoeligheid: gewogen gemiddelde’ is de minimale koolhydraatopname geen vaste waarde. **AAPS** deelt de koolhydraten van elke maaltijd door de **Maximale absorptietijd koolhydraten**. Bijvoorbeeld: van 15 g koolhydraten gaat bij een **Maximale absorptietijd koolhydraten** van 6 uur minstens 2,5 g per uur af.
 
 Als de minimale koolhydraatopname (min_5m_carbimpact) wordt gebruikt in plaats van de waarde die uit de **BG**-afwijkingen is berekend, verschijnt er een oranje stip in de **COB**-grafiek.
 
@@ -78,8 +78,8 @@ Mogelijke oorzaken:
 - Misschien heeft de gebruiker de koolhydraten bij het invoeren overschat.
 - Activiteit / sport na je vorige maaltijd.
 - De I:C moet worden aangepast.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- De waarde voor [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is verkeerd (standaard is 8 met SMB, 3 met AMA).
+- De maaltijd wordt langzamer opgenomen dan de minimale koolhydraatopname (zie [Koolhydraatgevoeligheid - Oref1](#cob-calculation-oref1)).
+- De waarde voor [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is verkeerd (standaard is 8, alleen gebruikt met **Gevoeligheid Oref1**).
 
 
 ## Handmatige correctie van ingevoerde koolhydraten

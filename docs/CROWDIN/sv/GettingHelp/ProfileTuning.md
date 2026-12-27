@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Guide för att finjustera profilen
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Det betyder att måltiden är smält och att det inte finns fler kolhydrater kva
 
 **AAPS** kan visa [COB=0 trots att du fortfarande har aktiva kolhydrater](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB når 0 för tidigt**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Om COB går till 0 medan ditt BG fortfarande stiger av måltiden, och du ser orange punkter i COB-grafen, har **AAPS** tagit bort kolhydraterna med den [minimala kolhydratupptagningen](#cob-calculation-oref1), snabbare än du tog upp dem.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Kontrollera först din IC och ISF: se [Varför upptäcker inte algoritmen COB korrekt?](#cob-calculation-why-not-detected).
 - För en måltid som tas upp långsamt sprider [förlängda kolhydrater](../DailyLifeWithAaps/ExtendedCarbs.md) ut kolhydraterna över flera timmar.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Du kan sänka **SMB KH-absorption per 5 min** (se [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Läs först varningen nedan.
+- Känslighetspluginen **AAPS** och **WeightedAverage** beräknar minimivärdet utifrån storleken på varje måltid. Men bara **Oref1** upptäcker oannonserade måltider (UAM): se [Känslighetsdetektering](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning

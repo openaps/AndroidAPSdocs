@@ -94,7 +94,7 @@ Huvudtelefonen tar inte längre emot behandlingar, tillfälliga målvärden, pro
 - [Scener](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - En scen som körs äger det tillfälliga målvärdet och profilen: de kan inte ändras utanför scenen, utom ett tillfälligt målvärde Hypo ([Det här kan du inte ändra medan en scen körs](#scenes-locks))
   - Scenen som körs kan ändras medan den körs; dess procent av profil ändras i steg om 5 ([Ändra scenen som körs](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Kortet **Pågående** startar en scen med värden som du ställer in för en tid, utan att spara den i din lista över scener ([Scenen Pågående](#scenes-ongoing))
   - En scen behåller sitt eget målvärde. **Hämta målvärde från** kopierar målvärdet från en förinställning för tillfälligt målvärde
 - [Automation](../DailyLifeWithAaps/Automations.md): ny åtgärd **Stoppa scen** @olorinmaia
 - Huvudskärmen @MilosKozak:

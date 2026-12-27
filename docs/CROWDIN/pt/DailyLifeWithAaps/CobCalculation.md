@@ -79,7 +79,7 @@ Isto pode acontecer porque:
 - Atividade / exercício depois da refeição anterior.
 - O IHC precisa de ser ajustado.
 - A refeição é absorvida mais devagar do que a absorção mínima dos hidratos de carbono (veja [Sensibilidade aos hidratos de carbono - Oref1](#cob-calculation-oref1)).
-- O valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) está errado (o valor predefinido é 8 com SMB e 3 com AMA).
+- O valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) está errado (o valor predefinido é 8, usado apenas com **Sensibilidade Oref1**).
 
 
 ## Correção manual dos hidratos de carbono introduzidos

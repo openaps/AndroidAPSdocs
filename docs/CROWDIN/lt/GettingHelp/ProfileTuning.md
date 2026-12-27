@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Profilio derinimo vadovas
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Tai reiškia, kad maistas suvirškintas ir jūsų organizme nebėra angliavanden
 
 **AAPS** gali rodyti [AAO=0, nors organizme dar yra angliavandenių](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **AAO per anksti pasiekia 0**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Jei AAO pasiekia 0, kai jūsų KG po valgio dar kyla, ir AAO grafike matote oranžinius taškus, **AAPS** pašalino angliavandenius pagal [minimalų angliavandenių įsisavinimą](#cob-calculation-oref1) greičiau, nei jūs juos įsisavinote.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Pirmiausia patikrinkite savo IA ir JIF: žr. [Kodėl algoritmas nenustato AAO teisingai?](#cob-calculation-why-not-detected).
 - Lėtai įsisavinamam maistui [ištęsti angliavandeniai](../DailyLifeWithAaps/ExtendedCarbs.md) paskirsto angliavandenius per kelias valandas.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Galite sumažinti nustatymą **SMB minimalus 5 min angliavandenių poveikis** (žr. [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Pirmiausia perskaitykite toliau pateiktą įspėjimą.
+- **Jautrumo nustatymo algoritmas AAPS** ir **Jautrumas pagal svertinį vidurkį** apskaičiuoja minimumą pagal kiekvieno valgio dydį. Tačiau tik **Jautrumo nustatymo algoritmas Oref1** aptinka nedeklaruotą maistą (NDM): žr. [Jautrumo nustatymas](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning

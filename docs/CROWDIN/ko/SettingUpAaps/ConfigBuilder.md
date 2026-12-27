@@ -343,7 +343,7 @@ xDrip+에도 자체 보정 기능이 있습니다. 센서 값이 두 번 보정�
 메인 화면의 [추가 그래프](#AapsScreens-section-g-additional-graphs)에서 SENS%를 선택하고 흰색 선을 보면 민감도를 확인할 수 있습니다. 민감도 감지/[Autosens](#Open-APS-features-autosens)가 주입되는 인슐린 양을 자동으로 조정하게 하려면 [목표 8](#objectives-objective8)에 있어야 합니다. 그 목표에 도달하기 전에는 Autosens 퍼센트 / 그래프의 선은 정보로만 표시됩니다.
 
 ### 흡수 설정
-With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. 민감도 플러그인이나 알고리즘을 바꿀 때 직접 바꿀 것은 없습니다. [min_5m_carbimpact](#Preferences-min_5m_carbimpact)를 참조하십시오. 혈당 반응을 바탕으로 [탄수화물 흡수](../DailyLifeWithAaps/CobCalculation.md)를 동적으로 계산할 수 없을 때, 탄수화물에 기본 감소율을 적용합니다. 기본적으로 이것은 안전 장치입니다.
+**민감도 Oref1**에서는 최소 탄수화물 영향이 고정된 설정인 **SMB 최소 5분 탄수화물 영향**입니다(기본값 8). **민감도 AAPS**와 **민감도 가중평균**에서는 **AAPS**가 각 식사와 **최대 흡수 시간**으로 이 값을 계산합니다. 민감도 플러그인이나 알고리즘을 바꿀 때 직접 바꿀 것은 없습니다. [min_5m_carbimpact](#Preferences-min_5m_carbimpact)를 참조하십시오. 혈당 반응을 바탕으로 [탄수화물 흡수](../DailyLifeWithAaps/CobCalculation.md)를 동적으로 계산할 수 없을 때, 탄수화물에 기본 감소율을 적용합니다. 기본적으로 이것은 안전 장치입니다.
 
 (Config-Builder-aps)=
 ## APS

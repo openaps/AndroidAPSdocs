@@ -94,7 +94,7 @@ Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian
 - [Sceny](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Działająca scena zarządza celem tymczasowym i profilem: nie można ich zmienić poza sceną, z wyjątkiem celu tymczasowego Hipo ([Czego nie możesz zmienić, gdy działa scena](#scenes-locks))
   - Działającą scenę można zmienić w trakcie jej działania; jej procent profilu zmienia się w krokach co 5 ([Zmiana działającej sceny](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Karta **Bieżąca** uruchamia scenę z wartości ustawionych na pewien czas, bez zapisywania jej na twojej liście scen ([Scena Bieżąca](#scenes-ongoing))
   - Scena zachowuje własną wartość celu. **Wczytaj cel z** kopiuje cel z presetu celu tymczasowego
 - [Automatyzacja](../DailyLifeWithAaps/Automations.md): nowa akcja **Zatrzymaj scenę** @olorinmaia
 - Ekran główny @MilosKozak:

@@ -79,7 +79,7 @@
 - 先前餐點後的活動/運動.
 - I:C 需要調整.
 - 這一餐的吸收速度比最小碳水化合物吸收量更慢（請參閱[碳水化合物敏感因子 - Oref1](#cob-calculation-oref1)）。
-- [min_5m_carbimpact](#Preferences-min_5m_carbimpact) 的數值不正確（預設值為使用微量注射時 8，使用 AMA 時 3）。
+- [min_5m_carbimpact](#Preferences-min_5m_carbimpact) 的數值不正確（預設值為 8，僅在使用 **敏感度 Oref1** 時使用）。
 
 
 ## 手動修正輸入的碳水化合物

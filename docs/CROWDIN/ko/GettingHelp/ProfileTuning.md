@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# 프로파일 조정 가이드
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@
 
 **AAPS**는 [아직 활성 탄수화물이 있는데도 COB=0](../DailyLifeWithAaps/CobCalculation.md)으로 표시할 수 있습니다.
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB가 너무 일찍 0이 됨**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+식사 때문에 혈당이 아직 오르고 있는데 COB가 0이 되고 COB 그래프에 주황색 점이 보이면, **AAPS**가 [최소 탄수화물 흡수](#cob-calculation-oref1)를 사용하여 실제로 흡수된 것보다 더 빠르게 탄수화물을 뺀 것입니다.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- 먼저 IC와 ISF를 확인하십시오: [알고리즘이 COB를 올바르게 감지하지 못하는 이유는 무엇입니까?](#cob-calculation-why-not-detected)를 참조하십시오.
 - 천천히 흡수되는 식사의 경우 [확장 탄수화물](../DailyLifeWithAaps/ExtendedCarbs.md)이 탄수화물을 여러 시간에 걸쳐 나눕니다.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- **SMB 최소 5분 탄수화물 영향** 값을 낮출 수 있습니다([min_5m_carbimpact](#Preferences-min_5m_carbimpact) 참조). 먼저 아래의 경고를 읽으십시오.
+- **민감도 AAPS**와 **민감도 가중평균**은 각 식사의 양으로 최솟값을 계산합니다. 하지만 **민감도 Oref1**만 미입력 식사(UAM)를 감지합니다: [민감도 감지](../DailyLifeWithAaps/SensitivityDetectionAndCob.md)를 참조하십시오.
 
 ```{admonition} Be careful when you change this value
 :class: warning

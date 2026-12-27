@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Návod na ladenie profilu
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ To znamená, že jedlo je strávené a v tele už nie sú žiadne sacharidy.
 
 **AAPS** môže ukazovať [COB=0, aj keď ešte máte aktívne sacharidy](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB klesne na 0 príliš skoro**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Ak COB klesne na 0, kým vaša glykémia po jedle ešte stúpa, a na grafe COB vidíte oranžové bodky, **AAPS** odpočítal sacharidy podľa [minimálneho vstrebávania sacharidov](#cob-calculation-oref1), a to rýchlejšie, ako ste ich vstrebali.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Najprv skontrolujte svoje hodnoty I:C a ISF: pozrite [Prečo algoritmus správne nedetekuje COB?](#cob-calculation-why-not-detected).
 - Pri jedle, ktoré sa vstrebáva pomaly, rozložia [predĺžené sacharidy](../DailyLifeWithAaps/ExtendedCarbs.md) sacharidy na niekoľko hodín.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Môžete znížiť **SMB min 5m dopad sacharidov** (pozrite [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Najprv si prečítajte varovanie nižšie.
+- **Citlivosť AAPS** a **Citlivosť vážený priemer** počítajú minimum z veľkosti každého jedla. Neohlásené jedlá (UAM) však zistí iba **Citlivosť Oref1**: pozrite [Detekcia citlivosti](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning

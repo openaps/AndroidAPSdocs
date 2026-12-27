@@ -79,7 +79,7 @@ Syitä voivat olla:
 - Aktiivisuus tai liikunta edellisen aterian jälkeen.
 - I:C-suhdetta on säädettävä.
 - Ateria imeytyy hitaammin kuin hiilihydraattien vähimmäisimeytyminen (katso [Hiilihydraattiherkkyys - Oref1](#cob-calculation-oref1)).
-- Asetuksen [min_5m_carbimpact](#Preferences-min_5m_carbimpact) arvo on väärä (oletus on 8 SMB:n kanssa, 3 AMA:n kanssa).
+- Asetuksen [min_5m_carbimpact](#Preferences-min_5m_carbimpact) arvo on väärä (oletus on 8, käytössä vain, kun lisäosa on **Sensitivity Oref1**).
 
 
 ## Syötettyjen hiilihydraattien korjaaminen käsin

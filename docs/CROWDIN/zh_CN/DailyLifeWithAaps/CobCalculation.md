@@ -79,7 +79,7 @@
 - 上一餐后进行了活动/锻炼。
 - 碳水系数需要调整了
 - 这一餐的吸收速度比最小碳水吸收量更慢（请参阅[碳水化合物敏感性 - Oref1](#cob-calculation-oref1)）。
-- [min_5m_carbimpact](#Preferences-min_5m_carbimpact) 的值设置错误（使用 SMB 时默认为 8，使用 AMA 时默认为 3）。
+- [min_5m_carbimpact](#Preferences-min_5m_carbimpact) 的值设置错误（默认为 8，仅在使用 **灵敏度 Oref1** 时使用）。
 
 
 ## 手动校正输入的碳水化合物

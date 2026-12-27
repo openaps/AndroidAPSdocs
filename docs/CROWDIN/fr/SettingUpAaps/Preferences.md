@@ -313,13 +313,13 @@ Les **Paramètres Avancés**, en bas de la section, contiennent des valeurs que 
 ![Paramètres > Paramètres d’absorption](../images/preferences/settings_absorption.png)
 
 (Preferences-min_5m_carbimpact)=
-### SMB min 5m carbs impact (min_5m_carbimpact)
+### SMB impact min des glucides sur 5 min (min_5m_carbimpact)
 
 Paramètre masqué en [mode simple](#preferences-simple-mode).
 
 L'algorithme utilise le BGI (impact sur la glycémie) pour déterminer quand [les glucides sont absorbés](../DailyLifeWithAaps/CobCalculation.md).
 
-Quand l'absorption des glucides ne peut pas être calculée de façon dynamique à partir des réactions de votre glycémie, **AAPS** applique une décroissance par défaut à vos glucides. En résumé, c'est une sécurité. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Quand l'absorption des glucides ne peut pas être calculée de façon dynamique à partir des réactions de votre glycémie, **AAPS** applique une décroissance par défaut à vos glucides. En résumé, c'est une sécurité. Tant que vous avez des GA, **AAPS** compare, toutes les 5 minutes, l'effet des glucides qu'il voit dans votre glycémie avec ce minimum, et utilise la plus grande des deux valeurs.
 
 Pour le dire simplement : L'algorithme "sait" comment vos glycémies *devraient* se comporter quand elles sont affectées par la dose actuelle d'insuline, etc. Chaque fois qu'il y a un écart positif par rapport au comportement attendu, une partie des glucides est considérée comme absorbée. Gros changement = beaucoup de glucides, etc.
 
@@ -329,16 +329,16 @@ Pour voir ce que la valeur signifie en grammes de glucides, divisez-la par votre
 
 Par exemple, avec une SI de 40 mg/dl par unité et un G/I de 10 g par unité, 1 g de glucides fait monter la glycémie de 4 mg/dl. Une valeur de 8 signifie alors que les GA baissent d'au moins 8 ÷ 4 × 12 = 24 g par heure.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+L'origine de ce minimum dépend du [plugin de sensibilité](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) :
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Sensibilité Oref1** utilise le paramètre fixe **SMB impact min des glucides sur 5 min**. La valeur par défaut est 8, et le paramètre accepte des valeurs de 1 à 12. Les glucides qui restent après le temps de **Coupure d'absorption** sont supprimés.
+- **Sensibilité AAPS** et **Sensibilité avec moyenne pondérée** n'utilisent pas de valeur fixe. Pour chaque repas, **AAPS** divise les glucides par le **Temps max d'absorption**, pour que les GA arrivent à zéro au plus tard à la fin de ce temps.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Le paramètre **AMA impact min des glucides sur 5 min** (3 par défaut) appartient à l'algorithme OpenAPS AMA. Ce calcul des GA ne l'utilise pas.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Les valeurs par défaut ont été choisies par les développeurs de l'algorithme comme une sécurité. Ce ne sont pas des valeurs testées cliniquement. La source est la [documentation d'OpenAPS sur les préférences et les paramètres de sécurité](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Vous n'avez aucun paramètre à changer à la main quand vous changez de plugin de sensibilité ou d'algorithme. Les valeurs par défaut ont été choisies par les développeurs de l'algorithme comme une sécurité. Ce ne sont pas des valeurs testées cliniquement. La source est la [documentation d'OpenAPS sur les préférences et les paramètres de sécurité](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Pour savoir ce que cela signifie pour les GA d'un repas, voir [Calcul GA](#cob-calculation-oref1). Pour savoir quoi faire quand les GA arrivent à zéro trop tôt, voir le [Guide d'ajustement du profil](#profiletuning-cob-zero-early).
 
 Le graphique GA sur l'écran principal montre quand min_5m_carbimpact est utilisé : des points orange apparaissent en haut de la courbe des GA.
 

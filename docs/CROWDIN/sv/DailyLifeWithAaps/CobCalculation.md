@@ -36,9 +36,9 @@ Kolhydrater som inte har tagits upp tas bort efter angiven tid:
 Skärmbilden ovan är från en äldre version av **AAPS**. I **AAPS** 4 ser graferna lite annorlunda ut, men **COB**-grafen visar samma information.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+Med Oref1 tar **AAPS** bort minst [min_5m_carbimpact](#Preferences-min_5m_carbimpact) från COB var 5:e minut. COB för en måltid når alltså noll senast efter: kolhydrater × kolhydratkänslighetsfaktor ÷ min_5m_carbimpact × 5 minuter.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Till exempel: med 15 g kolhydrater, en kolhydratkänslighetsfaktor på 6,4 mg/dl per gram och min_5m_carbimpact på 8 når COB noll senast efter 15 × 6,4 ÷ 8 × 5 = 60 minuter. Om måltiden tas upp långsammare än så visar COB 0 innan alla kolhydrater har tagits upp.
 
 ## Kolhydratkänslighet - WeightedAverage
 
@@ -46,7 +46,7 @@ Upptagningen beräknas så att COB = 0 efter angiven tid:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+Med känslighetspluginen AAPS och WeightedAverage är den minimala kolhydratupptagningen inte ett fast värde. **AAPS** delar kolhydraterna i varje måltid med **Max absorptionstid**. Till exempel minskar 15 g kolhydrater med minst 2,5 g per timme när **Max absorptionstid** är 6 timmar.
 
 Om minimal kolhydratupptagning (min_5m_carbimpact) används i stället för ett värde som beräknats från avvikelser i **BG**, visas en orange punkt i **COB**-grafen.
 
@@ -78,8 +78,8 @@ Det kan bero på:
 - Kanske har du överskattat kolhydraterna när du angav dem.
 - Aktivitet / träning efter din förra måltid.
 - KH-kvoten (I:C) behöver justeras.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- Värdet för [min_5m_carbimpact](#Preferences-min_5m_carbimpact) är fel (standard är 8 med SMB, 3 med AMA).
+- Måltiden tas upp långsammare än den minimala kolhydratupptagningen (se [Kolhydratkänslighet - Oref1](#cob-calculation-oref1)).
+- Värdet för [min_5m_carbimpact](#Preferences-min_5m_carbimpact) är fel (standard är 8, används bara med känslighetspluginet **Oref1**).
 
 
 ## Manuell korrigering av angivna kolhydrater

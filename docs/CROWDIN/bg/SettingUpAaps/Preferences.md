@@ -319,7 +319,7 @@
 
 Алгоритъмът използва BGI (blood glucose impact – въздействие върху кръвната захар), за да определи кога [въглехидратите се абсорбират](../DailyLifeWithAaps/CobCalculation.md).
 
-Когато абсорбцията на въглехидратите не може да се изчисли динамично според реакцията на кръвната ви захар, **AAPS** прилага стандартна скорост на намаляване на въглехидратите. По същество това е защитен механизъм. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Когато абсорбцията на въглехидратите не може да се изчисли динамично според реакцията на кръвната ви захар, **AAPS** прилага стандартна скорост на намаляване на въглехидратите. По същество това е защитен механизъм. Докато имате COB, **AAPS** на всеки 5 минути сравнява ефекта на въглехидратите, който вижда във вашата КЗ, с този минимум и използва по-голямата от двете стойности.
 
 Казано просто: алгоритъмът „знае“ как *би трябвало* да се държи кръвната ви захар под влиянието на текущата доза инсулин и т.н. Винаги когато има положително отклонение от очакваното поведение, част от въглехидратите се смятат за абсорбирани. Голяма промяна = много въглехидрати и т.н.
 
@@ -329,22 +329,22 @@ min_5m_carbimpact е минималният ефект на въглехидра
 
 Например при ISF 40 mg/dl на единица и IC 10 г на единица 1 г въглехидрати повишава КЗ с 4 mg/dl. Тогава стойност 8 означава, че COB намалява с поне 8 ÷ 4 × 12 = 24 г на час.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Откъде идва минимумът, зависи от [плъгина за чувствителност](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Чрез Oref1** използва фиксираната настройка **SMB мин. въздействие на въглехидратите за 5 мин**. Стойността по подразбиране е 8, а допустимите стойности са от 1 до 12. Въглехидратите, които са останали след времето, зададено в **Гранично време за абсорбция**, се премахват.
+- **Чрез AAPS** и **Чрез среднопретеглената стойност** не използват фиксирана стойност. За всяко хранене **AAPS** разделя въглехидратите на **Максимално Време за абсорбция**, така че COB да стигне до нула най-късно в края на това време.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Настройката **AMA мин. въздействие на въглехидратите за 5 мин** (по подразбиране 3) е част от алгоритъма OpenAPS AMA. Това изчисление на COB не я използва.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Стойностите по подразбиране са избрани от разработчиците на алгоритъма като предпазна мярка. Те не са клинично тествани стойности. Източникът е [документацията на OpenAPS за предпочитанията и настройките за безопасност](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Не е нужно да променяте настройка ръчно, когато смените плъгина за чувствителност или алгоритъма. Стойностите по подразбиране са избрани от разработчиците на алгоритъма като предпазна мярка. Те не са клинично тествани стойности. Източникът е [документацията на OpenAPS за предпочитанията и настройките за безопасност](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Какво означава това за COB от едно хранене, вижте в [Калкулиране на COB](#cob-calculation-oref1). Какво да направите, когато COB стига до нула твърде рано, вижте в [Ръководство за настройване на профила](#profiletuning-cob-zero-early).
 
 Графиката на COB на главния екран показва кога се използва min_5m_carbimpact с оранжеви точки по горния край на кривата на COB.
 
 ![Графика на COB](../images/main/cob_graph_min_5m_carbimpact.png)
 
-### Максимална абсорбция
+### Гранично време за абсорбция
 
 Време, след което всяко хранене се смята за абсорбирано; оставащите въглехидрати се отрязват. Ако често ядете храни с много мазнини или протеини, ще трябва да увеличите времето за абсорбция на храната.
 

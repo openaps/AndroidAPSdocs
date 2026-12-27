@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Οδηγός βελτίωσης του προφίλ
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@
 
 Το **AAPS** μπορεί να δείχνει [COB=0 ενώ έχετε ακόμη ενεργούς υδατάνθρακες](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **Οι COB φτάνουν στο 0 πολύ νωρίς**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Αν οι COB φτάσουν στο 0 ενώ η BG σας ανεβαίνει ακόμα από το γεύμα και βλέπετε πορτοκαλί κουκκίδες στο γράφημα COB, το **AAPS** αφαίρεσε τους υδατάνθρακες με την [ελάχιστη απορρόφηση υδατανθράκων](#cob-calculation-oref1), πιο γρήγορα από όσο τους απορροφήσατε.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Ελέγξτε πρώτα τον IC και τον ISF σας: δείτε [Γιατί ο αλγόριθμος δεν ανιχνεύει σωστά τους COB;](#cob-calculation-why-not-detected).
 - Για ένα γεύμα που απορροφάται αργά, οι [εκτεταμένοι υδατάνθρακες](../DailyLifeWithAaps/ExtendedCarbs.md) μοιράζουν τους υδατάνθρακες σε αρκετές ώρες.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Μπορείτε να μειώσετε τη ρύθμιση **SMB ελάχιστη επίδραση υδατανθράκων ανά 5 λεπ.** (δείτε [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Διαβάστε πρώτα την παρακάτω προειδοποίηση.
+- Η **Ευαισθησία AAPS** και η **Ευαισθησία WeightedAverage** υπολογίζουν το ελάχιστο από το μέγεθος κάθε γεύματος. Όμως μόνο η **Ευαισθησία Oref1** ανιχνεύει γεύματα χωρίς ανακοίνωση (UAM): δείτε [Ανίχνευση ευαισθησίας](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning

@@ -319,7 +319,7 @@ Einstellung ist im [einfachen Modus](#preferences-simple-mode) versteckt.
 
 Der Algorithmus verwendet die Auswirkungen auf den Blutzuckerspiegel (BGI - blood glucose impact), um zu bestimmen, wann [Kohlenhydrate absorbiert werden](../DailyLifeWithAaps/CobCalculation.md).
 
-So lange der Kohlenhydratabbau nicht dynamisch aus den Veränderungen des Glukosewertes ermittelt werden kann, setzt **AAPS** für den Abbau einen Standardwert an. Im Prinzip ist es eine Notlauffunktion. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+So lange der Kohlenhydratabbau nicht dynamisch aus den Veränderungen des Glukosewertes ermittelt werden kann, setzt **AAPS** für den Abbau einen Standardwert an. Im Prinzip ist es eine Notlauffunktion. Solange Du COB hast, vergleicht **AAPS** alle 5 Minuten die Wirkung der Kohlenhydrate, die es an Deinem BZ erkennt, mit diesem Minimum und verwendet den größeren der beiden Werte.
 
 Einfach gesagt: Der Algorithmus „weiß“, wie sich Deine Glukosewerte unter Berücksichtigung der aktuellen Insulindosis etc. *entwickeln sollten*. Immer wenn es eine positive Abweichung vom erwarteten Verhalten gibt, werden einige Kohlenhydrate als resorbiert betrachtet. Große Abweichung = viele Kohlenhydrate etc.
 
@@ -329,16 +329,16 @@ Um zu sehen, was der Wert in Gramm Kohlenhydraten bedeutet, teile ihn durch Dein
 
 Ein Beispiel: Mit einem ISF von 40 mg/dl pro Einheit und einem IC von 10 g pro Einheit hebt 1 g Kohlenhydrate den BZ um 4 mg/dl an. Ein Wert von 8 bedeutet dann, dass COB um mindestens 8 ÷ 4 × 12 = 24 g pro Stunde sinkt.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Woher das Minimum kommt, hängt vom [Sensitivitäts-Modul](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) ab:
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Sensitivität Oref1** verwendet die feste Einstellung **SMB: minimale KH-Wirkung pro 5 Minuten**. Der Standardwert ist 8, möglich sind Werte von 1 bis 12. Kohlenhydrate, die nach der unter **Absorptionscutoff** eingestellten Zeit noch übrig sind, werden entfernt.
+- **Sensitivität AAPS** und **Durchschnittliche Sensitivität** verwenden keinen festen Wert. Für jede Mahlzeit teilt **AAPS** die Kohlenhydrate durch die **Maximale Absorptionsdauer**, sodass das COB spätestens am Ende dieser Zeit null erreicht.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Die Einstellung **AMA: minimale KH-Wirkung pro 5 Minuten** (Standard: 3) gehört zum Algorithmus OpenAPS AMA. Diese COB-Berechnung verwendet sie nicht.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Die Standardwerte wurden von den Entwicklern des Algorithmus als Sicherheitsnetz gewählt. Es sind keine klinisch getesteten Werte. Die Quelle ist die [OpenAPS-Dokumentation zu Einstellungen und Sicherheitseinstellungen](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Du musst keine Einstellung von Hand ändern, wenn Du das Sensitivitäts-Modul oder den Algorithmus wechselst. Die Standardwerte wurden von den Entwicklern des Algorithmus als Sicherheitsnetz gewählt. Es sind keine klinisch getesteten Werte. Die Quelle ist die [OpenAPS-Dokumentation zu Einstellungen und Sicherheitseinstellungen](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Was das für das COB einer Mahlzeit bedeutet, steht unter [Berechnung der aktiven Kohlenhydrate (COB)](#cob-calculation-oref1). Was Du tun kannst, wenn das COB zu früh null erreicht, steht hier: [Anleitung zum Abstimmen des Profils](#profiletuning-cob-zero-early).
 
 Das COB-Diagramm auf dem Startbildschirm zeigt mit orangefarbenen Punkten oben an der COB-Kurve an, wann min_5m_carbimpact verwendet wird.
 

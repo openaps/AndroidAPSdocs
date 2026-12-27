@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Anleitung zum Abstimmen des Profils
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Das bedeutet, dass das Essen vollständig verdaut ist, und es keine aktiven Kohl
 
 **AAPS** zeigt eventuell [COB=0 an, obwohl noch Kohlenhydrate aktiv sind](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB erreicht zu früh 0**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Wenn das COB auf 0 geht, während Dein BZ durch die Mahlzeit noch steigt, und Du orangefarbene Punkte im COB-Diagramm siehst, hat **AAPS** die Kohlenhydrate mit der [minimalen Kohlenhydrat-Aufnahme](#cob-calculation-oref1) abgezogen, und zwar schneller, als Du sie aufgenommen hast.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Prüfe zuerst Deinen IC und Deinen ISF: siehe [Warum erkennt der Algorithmus COB nicht richtig?](#cob-calculation-why-not-detected).
 - Bei einer Mahlzeit, die langsam aufgenommen wird, verteilen [verzögerte Kohlenhydrate](../DailyLifeWithAaps/ExtendedCarbs.md) die Kohlenhydrate über mehrere Stunden.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Du kannst **SMB: minimale KH-Wirkung pro 5 Minuten** verringern (siehe [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lies zuerst die Warnung weiter unten.
+- **Sensitivität AAPS** und **Durchschnittliche Sensitivität** berechnen das Minimum aus der Größe jeder Mahlzeit. Aber nur **Sensitivität Oref1** erkennt unangekündigte Mahlzeiten (UAM): siehe [Empfindlichkeitserkennung](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning

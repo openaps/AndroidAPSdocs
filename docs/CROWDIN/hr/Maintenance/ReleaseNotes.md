@@ -94,7 +94,7 @@ Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila
 - [Scene](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Aktivna scena upravlja privremenim ciljem i profilom: ne mogu se mijenjati izvan scene, osim privremenog cilja Hipo ([Što ne možete mijenjati dok je scena aktivna](#scenes-locks))
   - Aktivna scena može se mijenjati dok traje; njezin postotak profila mijenja se u koracima od 5 ([Promjena aktivne scene](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Kartica **Privremena** pokreće scenu od vrijednosti koje postavite na neko vrijeme, bez spremanja na vaš popis scena ([Scena Privremena](#scenes-ongoing))
   - Scena zadržava vlastitu ciljnu vrijednost. **Učitaj cilj iz predloška** kopira cilj iz predloška privremenog cilja
 - [Automatizacija](../DailyLifeWithAaps/Automations.md): nova radnja **Zaustavi scenu** @olorinmaia
 - Glavni zaslon @MilosKozak:

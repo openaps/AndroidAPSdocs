@@ -36,9 +36,9 @@
 Снимок экрана выше сделан в более ранней версии **AAPS**. В **AAPS** 4 графики выглядят немного иначе, но график **COB** показывает ту же информацию.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+С Oref1 **AAPS** каждые 5 минут вычитает из COB не меньше, чем [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Поэтому COB приема пищи доходит до нуля самое позднее через: углеводы × фактор чувствительности к углеводам ÷ min_5m_carbimpact × 5 минут.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Например, если углеводов 15 г, фактор чувствительности к углеводам 6,4 мг/дл на грамм, а min_5m_carbimpact равен 8, COB доходит до нуля самое позднее через 15 × 6,4 ÷ 8 × 5 = 60 минут. Если еда усваивается медленнее, чем здесь рассчитано, COB показывает 0 раньше, чем усвоятся все углеводы.
 
 ## Чувствительность к углеводам - средневзвешенная
 
@@ -46,7 +46,7 @@ For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram
 
 ![AAPS, Средневзвешенное значение](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+С модулями «Чувствительность AAPS» и «Средневзвешенная чувствительность» минимальное усвоение углеводов не является фиксированным значением. **AAPS** делит углеводы каждого приема пищи на **Макс. время усвоения**. Например, 15 г углеводов при значении **Макс. время усвоения** 6 часов уменьшаются не меньше чем на 2,5 г в час.
 
 Если вместо значения, рассчитанного на основе отклонений **ГК**, используется минимальное поглощение углеводов (min_5m_carbimpact), на графике **COB** появится оранжевая точка.
 
@@ -78,8 +78,8 @@ With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorpt
 - Пользователь мог переоценить количество углеводов при вводе записи.
 - После предыдущего приема пищи происходила физическая активность или нагрузка.
 - -Углеводный коэффициент I:C нуждается в корректировке.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- Значение [min_5m_carbimpact](#Preferences-min_5m_carbimpact) неверное (по умолчанию 8 для SMB и 3 для AMA).
+- Еда усваивается медленнее, чем минимальное усвоение углеводов (см. [Чувствительность к углеводам - Oref1](#cob-calculation-oref1)).
+- Значение [min_5m_carbimpact](#Preferences-min_5m_carbimpact) неверное (по умолчанию 8, используется только с модулем **Чувствительность Oref1**).
 
 
 ## Ручная коррекция введенных углеводов

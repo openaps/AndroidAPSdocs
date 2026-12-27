@@ -319,7 +319,7 @@ OpenAPS SMB의 모든 설정은 [AAPS 주요 기능 > 슈퍼 마이크로 볼러
 
 알고리즘은 BGI(혈당 영향)를 사용하여 [탄수화물이 흡수되는](../DailyLifeWithAaps/CobCalculation.md) 때를 판단합니다.
 
-혈당 반응으로 탄수화물 흡수를 동적으로 계산할 수 없을 때는 **AAPS**가 탄수화물에 기본 감소량을 적용합니다. 기본적으로 이것은 안전 장치입니다. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+혈당 반응으로 탄수화물 흡수를 동적으로 계산할 수 없을 때는 **AAPS**가 탄수화물에 기본 감소량을 적용합니다. 기본적으로 이것은 안전 장치입니다. COB가 있는 동안 **AAPS**는 5분마다 혈당에 나타난 탄수화물 영향을 이 최솟값과 비교하고, 둘 중 더 큰 값을 사용합니다.
 
 간단히 말하면: 알고리즘은 현재 인슐린 용량 등의 영향을 받을 때 혈당이 어떻게 변해야 *하는지* "알고" 있습니다. 예상한 변화보다 양의 편차가 있을 때마다 일부 탄수화물이 흡수된 것(감소한 것)으로 봅니다. 큰 변화 = 많은 탄수화물 등.
 
@@ -329,16 +329,16 @@ min_5m_carbimpact는 탄수화물이 혈당에 미치는 최소 영향이며, �
 
 예를 들어 ISF가 단위당 40 mg/dL이고 IC가 단위당 10 g이면, 탄수화물 1 g은 혈당을 4 mg/dL 올립니다. 이때 값이 8이면 COB가 시간당 적어도 8 ÷ 4 × 12 = 24 g씩 줄어든다는 뜻입니다.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+최솟값을 어디에서 가져오는지는 [민감도 플러그인](../DailyLifeWithAaps/SensitivityDetectionAndCob.md)에 따라 다릅니다:
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **민감도 Oref1**은 고정된 설정인 **SMB 최소 5분 탄수화물 영향**을 사용합니다. 기본값은 8이며, 1부터 12까지의 값을 설정할 수 있습니다. **흡수 종료 시간**이 지난 뒤에 남은 탄수화물은 제거됩니다.
+- **민감도 AAPS**와 **민감도 가중평균**은 고정된 값을 사용하지 않습니다. **AAPS**는 식사마다 탄수화물을 **최대 흡수 시간**으로 나눕니다. 따라서 COB는 늦어도 그 시간이 끝날 때 0이 됩니다.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+**AMA 최소 5분 탄수화물 영향** 설정(기본값 3)은 OpenAPS AMA 알고리즘에 속합니다. 이 COB 계산에서는 그 설정을 사용하지 않습니다.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. 기본값은 알고리즘 개발자들이 안전 장치로 선택한 값입니다. 임상적으로 검증된 값이 아닙니다. 출처는 [OpenAPS의 설정 및 안전 설정 문서](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)입니다.
+민감도 플러그인이나 알고리즘을 바꿀 때 설정을 직접 바꿀 필요가 없습니다. 기본값은 알고리즘 개발자들이 안전 장치로 선택한 값입니다. 임상적으로 검증된 값이 아닙니다. 출처는 [OpenAPS의 설정 및 안전 설정 문서](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)입니다.
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+이것이 식사의 COB에 어떤 의미인지는 [COB 계산](#cob-calculation-oref1)을 참조하십시오. COB가 너무 일찍 0이 될 때 해야 할 일은 [프로파일 조정 가이드](#profiletuning-cob-zero-early)를 참조하십시오.
 
 메인 화면의 COB 그래프는 min_5m_carbimpact가 사용될 때 COB 곡선 위쪽에 주황색 점을 표시합니다.
 

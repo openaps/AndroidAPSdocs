@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Guide til justering af din profil
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Det betyder, at måltidet er fordøjet, og at der ikke er flere kulhydrater i di
 
 **AAPS** kan vise [COB=0, selv om du stadig har kulhydrater om bord](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB når 0 for tidligt**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Hvis COB går til 0, mens dit BS stadig stiger på grund af måltidet, og du ser orange prikker på COB-grafen, har **AAPS** fjernet kulhydraterne med den [minimale kulhydratabsorption](#cob-calculation-oref1), hurtigere end du absorberede dem.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Kontroller først din IC og ISF: se [Hvorfor registrerer algoritmen ikke COB korrekt?](#cob-calculation-why-not-detected).
 - Til et måltid, der optages langsomt, fordeler [forlængede kulhydrater](../DailyLifeWithAaps/ExtendedCarbs.md) kulhydraterne over flere timer.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Du kan sænke **SMB min. kulhydratpåvirkning pr. 5 min** (se [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Læs først advarslen nedenfor.
+- **Følsomhed AAPS** og **Følsomhed Vægtet Gennemsnit** beregner minimumsværdien ud fra størrelsen på hvert måltid. Men kun **Følsomhed Oref1** registrerer uanmeldte måltider (UAM): se [Detektering af følsomhed](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning

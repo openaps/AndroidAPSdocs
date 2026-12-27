@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Ръководство за настройване на профила
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@
 
 **AAPS** може да показва [COB=0, въпреки че все още имате активни въглехидрати](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB стига до 0 твърде рано**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Ако COB стигне до 0, докато КЗ все още се покачва от храненето, и виждате оранжеви точки на графиката на COB, **AAPS** е извадил въглехидратите чрез [минималното усвояване на въглехидрати](#cob-calculation-oref1) по-бързо, отколкото сте ги усвоили.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Първо проверете своите IC и ISF: вижте [Защо алгоритъмът не открива правилно COB?](#cob-calculation-why-not-detected).
 - За храна, която се усвоява бавно, [удължените въглехидрати](../DailyLifeWithAaps/ExtendedCarbs.md) разпределят въглехидратите за няколко часа.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Можете да намалите **SMB мин. въздействие на въглехидратите за 5 мин** (вижте [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Първо прочетете предупреждението по-долу.
+- **Чрез AAPS** и **Чрез среднопретеглената стойност** изчисляват минимума според размера на всяко хранене. Но само **Чрез Oref1** открива необявени хранения (UAM): вижте [Определяне на чувствителност](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning

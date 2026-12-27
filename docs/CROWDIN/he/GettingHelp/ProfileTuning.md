@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# מדריך לכוונון הפרופיל
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@
 
 **AAPS** עשוי להציג [COB=0 גם כשעדיין יש פחמימות פעילות](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **ה-COB מגיע ל-0 מוקדם מדי**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+אם ה-COB יורד ל-0 בזמן שרמת הסוכר שלכם עדיין עולה בגלל הארוחה, ומופיעות נקודות כתומות בגרף ה-COB, **AAPS** הוריד את הפחמימות לפי [ספיגת הפחמימות המינימלית](#cob-calculation-oref1), מהר יותר מכפי שספגתם אותן.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- בדקו קודם את ה-IC ואת ה-ISF שלכם: ראו [מדוע האלגוריתם אינו מזהה נכונה את COB?](#cob-calculation-why-not-detected).
 - בארוחה שנספגת לאט, [פחמימות ממושכות](../DailyLifeWithAaps/ExtendedCarbs.md) מפזרות את הפחמימות על פני כמה שעות.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- ניתן להקטין את **השפעת פחמימות מינימלית ל־5 דקות ב־SMB** (ראו [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). קראו קודם את האזהרה שלמטה.
+- **רגישות AAPS** ו**רגישות משוקללת ממוצעת** מחשבות את המינימום לפי הגודל של כל ארוחה. אבל רק **רגישות Oref1** מזהה ארוחות לא מוכרזות (UAM): ראו [זיהוי רגישות](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning

@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Vodič za podešavanje profila
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ To znači da je obrok probavljen i da u tijelu više nema ugljikohidrata.
 
 **AAPS** može pokazivati [COB=0 iako još imate ugljikohidrata u tijelu](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **COB prerano pada na 0**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Ako COB padne na 0 dok vaš GUK još raste od obroka, a na grafu COB vidite narančaste točke, **AAPS** je oduzeo ugljikohidrate prema [minimalnoj apsorpciji ugljikohidrata](#cob-calculation-oref1), brže nego što ste ih apsorbirali.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Najprije provjerite svoj IC i ISF: pogledajte [Zašto algoritam ne otkriva COB ispravno?](#cob-calculation-why-not-detected).
 - Za obrok koji se sporo apsorbira, [produženi ugljikohidrati](../DailyLifeWithAaps/ExtendedCarbs.md) raspoređuju ugljikohidrate na nekoliko sati.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Možete smanjiti **SMB min. utjecaj ugljikohidrata u 5 min** (pogledajte [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Najprije pročitajte upozorenje u nastavku.
+- **Osjetljivost AAPS** i **Osjetljivost ponderirani prosjek** izračunavaju minimum iz veličine svakog obroka. No samo **Osjetljivost Oref1** otkriva nenajavljene obroke (UAM): pogledajte [Detekcija osjetljivosti](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning
