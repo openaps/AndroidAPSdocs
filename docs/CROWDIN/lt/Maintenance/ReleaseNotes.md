@@ -94,7 +94,7 @@ Pagrindinis telefonas nebepriima terapijos įrašų, laikinų tikslų, profilio 
 - [Scenarijai](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Veikiančiam scenarijui priklauso laikinas tikslas ir profilis: jų negalima keisti už scenarijaus ribų, išskyrus laikiną tikslą „Hipo“ ([Ko negalima keisti, kol veikia scenarijus](#scenes-locks))
   - Veikiantį scenarijų galima keisti, kol jis veikia; jo profilio procentas keičiasi žingsniais po 5 ([Veikiančio scenarijaus keitimas](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Kortelė **Vienkartinis** paleidžia scenarijų iš reikšmių, kurias nustatote tam tikram laikui, ir neišsaugo jo jūsų scenarijų sąraše ([Vienkartinis scenarijus](#scenes-ongoing))
   - Scenarijus išlaiko savo tikslo reikšmę. **Įkelti tikslą iš** nukopijuoja laikino tikslo ruošinio tikslą
 - [Automatizacija](../DailyLifeWithAaps/Automations.md): naujas veiksmas **Sustabdyti scenarijų** @olorinmaia
 - Pagrindinis ekranas @MilosKozak:
