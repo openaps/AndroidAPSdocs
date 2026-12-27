@@ -272,25 +272,25 @@ brak
 
 * brak. Dopóki warunki reguły z tą akcją są spełnione, **AAPS** nie sprawdza reguł znajdujących się niżej na liście. Gdy tylko jej warunki przestaną być spełnione, reguły niżej są znowu sprawdzane jak zwykle. Dodaj ją do reguły, która musi mieć pierwszeństwo przed regułami poniżej (zobacz [kolejność Automatyzacji](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Akcje:** **Uruchom scenę**, **Zatrzymaj scenę**, **Włącz scenę**, **Wyłącz scenę** (w grupie **Sceny**)
 
 **Opcje:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* wybierz [scenę](Scenes.md) do uruchomienia, zatrzymania, włączenia lub wyłączenia.
+* **Zatrzymaj scenę** kończy wybraną scenę tylko wtedy, gdy to ona teraz działa. Jeśli działa inna scena, nic się z nią nie dzieje, a reguła jest pomijana, dopóki wybrana scena nie działa. Scena kończy się tak, jak przy ręcznym zatrzymaniu: jej następna scena nie jest uruchamiana.
+* Gdy działa [scena](Scenes.md), to ona zarządza celem tymczasowym i profilem. Akcje, które uruchamiają lub zatrzymują cel tymczasowy, zmieniają profil lub zmieniają procent profilu, wymagają wtedy warunku „żadna scena nie działa”, chyba że przed nimi w tej samej regule jest akcja **Zatrzymaj scenę**.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Kolejność akcji w regule
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Akcje reguły są wykonywane w kolejności z listy. Gdy reguła ma więcej niż jedną akcję, każda akcja ma uchwyt: dotknij go i przytrzymaj, aby przeciągnąć akcję w górę lub w dół.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Kolejność ma znaczenie dla **warunków wstępnych**, które **AAPS** dodaje do reguły. Wcześniejsza akcja może zakończyć to, co dla późniejszej akcji musi być zakończone:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Zatrzymaj cel tymczasowy*, potem *Rozpocznij cel tymczasowy*: reguła jest wykonywana także wtedy, gdy działa cel tymczasowy, bo pierwsza akcja go kończy.
+* *Zatrzymaj scenę*, potem *Uruchom scenę* (albo akcja celu tymczasowego lub profilu): reguła jest wykonywana także wtedy, gdy działa pierwsza scena. Dzięki temu jedna reguła może przełączać sceny.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Warunki wstępne pokazane pod regułą zmieniają się po każdym przesunięciu. Każdy warunek wstępny jest sprawdzany jeszcze raz tuż przed wykonaniem jego akcji. Jeśli wcześniejsza akcja nie zrobiła tego, co było potrzebne, reguła zatrzymuje się w tym miejscu, a [log automatyzacji](#Automations-automation-logs) podaje powód, na przykład *Zatrzymano, warunek nie jest teraz spełniony: Cel tymczasowy nie istnieje*.
 
 Po dodaniu „Akcji” musisz zmienić wartości domyślne na wybrane, klikając je i dostosowując.
 
@@ -380,7 +380,7 @@ Zrzuty ekranu z wyzwalaczami Automatyzacji:
 
 Uwaga: wykonanie eksportu zostanie zapisane w Portalu opieki
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Akcja czeka, aż eksport dotrze do każdego wybranego przez ciebie miejsca (lokalnie, chmura lub oba). Jeśli jedno miejsce zawiedzie, akcja kończy się błędem, a komunikat mówi które, na przykład „*Ustawienia wyeksportowane lokalnie, ale eksport do chmury NIE POWIÓDŁ SIĘ!*”.
 
 ### Eksport bez nadzoru: Aktywacja poda (tylko pompy typu patch)
 
