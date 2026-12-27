@@ -11,7 +11,7 @@ El canvi físic del cartutx o reservori no es pot fer amb **AAPS**: s'ha de fer 
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Guia per canviar el reservori de la bomba i la cànula
 
-1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
+1. A **AAPS**, desconnecteu la bomba: toqueu el cercle de glucèmia a la pantalla principal per obrir el [mode de funcionament](#AapsScreens-loop-status) i seleccioneu **Desconnectar bomba** durant 1 hora. La fletxa al voltant del cercle de glucèmia es torna grisa amb un símbol de pausa, i la píndola del perfil mostra que la bomba està desconnectada.
 
 2. Canvieu físicament el reservori d'insulina: desconnecteu la bomba del cos i canvieu el reservori/cartutx i la cànula segons les instruccions del fabricant.
 
@@ -51,7 +51,7 @@ En casos menys clars de problemes de lliurament d'insulina, _p. ex._ fuites, ocl
 (pumps-cannulas-disconnecting)=
 ## Desconnectar la bomba per dutxar-se o fer activitat
 
-Si us traieu la bomba per dutxar-vos, banyar-vos, nedar, fer esports de contacte o altres activitats, heu d'indicar a **AAPS** que no s'està lliurant insulina, perquè l'IOB sigui correcte. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Si l'activitat dura més del previst, torneu a obrir el mateix diàleg i trieu una nova durada a **Desconnectar bomba**: la desconnexió s'allarga i la nova durada compta des d'ara. No cal reconnectar primer.
+Si us traieu la bomba per dutxar-vos, banyar-vos, nedar, fer esports de contacte o altres activitats, heu d'indicar a **AAPS** que no s'està lliurant insulina, perquè l'IOB sigui correcte. La bomba es pot desconnectar des del [mode de funcionament](#AapsScreens-loop-status) de la pantalla principal: toqueu el cercle de glucèmia i seleccioneu **Desconnectar bomba** amb la durada que necessiteu. Si l'activitat dura més del previst, torneu a obrir el mateix diàleg i trieu una nova durada a **Desconnectar bomba**: la desconnexió s'allarga i la nova durada compta des d'ara. No cal reconnectar primer.
 
 Com que no rebeu insulina mentre la bomba està desconnectada, us hauríeu de reconnectar cada dues hores per recuperar la basal que falta. Per fer-ho, connecteu la bomba i feu un bolus amb la basal que falta (_p. ex._ de les últimes dues hores) abans de tornar a desconnectar-la. Això ajuda a evitar una manca greu d'insulina, que podria provocar una cetoacidosi diabètica (CAD). Si és incòmode reconnectar la bomba durant l'activitat (el punt de la cànula queda tapat per un vestit de neoprè, _etc._), considereu fer una injecció amb ploma. Podeu anotar aquesta injecció manual a **AAPS**, i no cal fer-ho en el moment de la injecció (només apunteu l'hora), perquè quan reconnecteu la bomba podeu anotar la insulina i posar-hi l'hora real en què es va administrar.
 
