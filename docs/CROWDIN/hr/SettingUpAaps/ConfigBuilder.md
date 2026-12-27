@@ -14,12 +14,12 @@ U **AAPS-u** v4 dodirnite **izbornik** (☰) u **gornjem lijevom** kutu glavnog 
 
 ![Gornji lijevi izbornik sa stavkom Konfiguracija](../images/v4/Configuration/configuration_menu.png)
 
-Dodaci su grupirani po **kategorijama** – na primjer _Zaglađivanje_, _Kalibracija_, _Detekcija osjetljivosti_, _APS_, _Komunikacija_ i _Općenito_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
+Dodaci su grupirani po **kategorijama** – na primjer _Zaglađivanje_, _Kalibracija_, _Detekcija osjetljivosti_, _APS_, _Komunikacija_ i _Općenito_. Svaka kategorija je kartica. Naziv kategorije mala je oznaka na vrhu kartice, a svaki **omogućeni** dodatak ima ispod nje vlastiti redak velikim tekstom (npr. _APS → OpenAPS SMB_). Kada je omogućeno više od tri dodatka, redak **+N** pokazuje koliko ih još ima. Kategorija bez omogućenog dodatka prikazuje _Nijedan_.
 
-- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
+- Dodirnite **redak dodatka** da izravno otvorite taj dodatak: njegov vlastiti zaslon ili njegove postavke ako nema zaslon.
+- Dodirnite **gumb za zamjenu** na kartici da otvorite kategoriju, gdje uključujete ili isključujete dodatke.
 
-The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
+Zaslon **Konfiguracija** i dodaci otvaraju se bez lozinke za postavke. Ako su vaše postavke [zaštićene](#Preferences-settings-protection), lozinka se traži kada dodirnete gumb za zamjenu, jer se tamo uključuju i isključuju dodaci.
 
 ![Zaslon Konfiguracija s popisom kategorija dodataka](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Stavke **bez** ikone postavljaju se **na svakom uređaju zasebno**. Najvažniji 
 
 Svaki zaslon dodatka otvara se na jedan od ovih načina (kartice i potvrdni okvir s okom iz **AAPS-a** v3 više ne postoje, pogledajte [Što se promijenilo u AAPS-u v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
+- **Konfiguracija** → dodirnite redak dodatka na kartici njegove kategorije ili otvorite kategoriju gumbom za zamjenu i dodirnite **Otvori dodatak**,
 - izbornik **Upravljanje** u donjoj navigaciji, za zaslone koje najčešće koristite (Profil, Postavke inzulina, Pumpa, Automatizacija, Hrana...),
 - gumb [Brzog pokretanja](../DailyLifeWithAaps/QuickLaunch.md) koji sami dodate,
 - **traka za pretraživanje** na glavnom zaslonu.
@@ -343,7 +343,7 @@ Odaberite vrstu detekcije osjetljivosti. Više detalja o različitim načinima [
 Svoju osjetljivost možete vidjeti na glavnom zaslonu u [dodatnom grafu](#AapsScreens-section-g-additional-graphs) ako odaberete SENS% i pratite bijelu liniju. Napomena: morate biti na [Cilju 8](#objectives-objective8) da bi detekcija osjetljivosti/[Autosens](#Open-APS-features-autosens) mogla automatski prilagođavati količinu isporučenog inzulina. Prije nego dosegnete taj cilj, postotak Autosensa / linija na grafu prikazuju se samo informativno.
 
 ### Postavke apsorpcije
-**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Vrijednost se koristi samo tijekom praznina u očitanjima **CGM-a** ili kada tjelesna aktivnost „potroši“ sav porast glukoze u krvi koji bi inače naveo **AAPS** da smanjuje aktivne ugljikohidrate (COB). Kada se [apsorpcija ugljikohidrata](../DailyLifeWithAaps/CobCalculation.md) ne može dinamički izračunati na temelju reakcija vaše glukoze, primjenjuje se zadano opadanje vaših ugljikohidrata. U osnovi, to je sigurnosna zaštita.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Ne morate ništa mijenjati ručno kada promijenite dodatak za osjetljivost ili algoritam. Pogledajte [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Kada se [apsorpcija ugljikohidrata](../DailyLifeWithAaps/CobCalculation.md) ne može dinamički izračunati na temelju reakcija vaše glukoze, primjenjuje se zadano opadanje vaših ugljikohidrata. U osnovi, to je sigurnosna zaštita.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Odaberite željeni APS algoritam za prilagodbu terapije. Aktivne detalje odabran
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Eksperimentalni algoritam za napredne korisnike. Prikazuje se tek kada su ciljevi ispunjeni.
 
-If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Pri prelasku s algoritma AMA na SMB ne morate ručno mijenjati _min_5m_carbimpact_: postavka za SMB je zasebna, s vlastitom zadanom vrijednošću **8**. Naći ćete je u [Postavke → Postavke apsorpcije](#Preferences-min_5m_carbimpact).
 
 ## Petlja
 
