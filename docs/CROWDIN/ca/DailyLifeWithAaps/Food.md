@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Base de dades d'aliments
 
 La base de dades d'**Aliments** és la vostra llista personal d'aliments desats. Cada entrada guarda els **carbohidrats** d'un aliment (i, si voleu, els greixos, les proteïnes, l'energia i una categoria). Així podeu tenir en un sol lloc el que mengeu sovint i iniciar un bolus des d'un aliment desat amb els carbohidrats ja omplerts.
