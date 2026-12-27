@@ -41,7 +41,7 @@
 
 Η **απλή λειτουργία** είναι ενεργή από προεπιλογή όταν εγκαθιστάτε για πρώτη φορά το **AAPS**. Στην **απλή λειτουργία**, πολλές ρυθμίσεις είναι κρυμμένες και οι επιλογές αντικαθίστανται από προκαθορισμένες τιμές. Πρέπει να απενεργοποιήσετε την απλή λειτουργία μόλις εξοικειωθείτε με το περιβάλλον χρήσης και τις ρυθμίσεις του **AAPS**.
 
-While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+Όσο η Απλή λειτουργία κρύβει κάτι σε μια λίστα ρυθμίσεων, ένα banner στο πάνω μέρος της λίστας γράφει «*Η απλή λειτουργία είναι ενεργή, γι' αυτό κάποιες ρυθμίσεις δεν εμφανίζονται*». Πατήστε το banner για να πάτε στον διακόπτη στα **Γενικά**.
 
 **Υποστήριξη συγκέντρωσης ινσουλίνης**
 
@@ -319,32 +319,26 @@ While Simple mode hides something in a settings list, a banner at the top of the
 
 Ο αλγόριθμος χρησιμοποιεί το BGI (επίδραση στη γλυκόζη αίματος) για να καθορίσει πότε [απορροφώνται οι υδατάνθρακες](../DailyLifeWithAaps/CobCalculation.md).
 
-Όταν η απορρόφηση των υδατανθράκων δεν μπορεί να υπολογιστεί δυναμικά από την αντίδραση του αίματός σας, το **AAPS** εφαρμόζει μια προεπιλεγμένη μείωση στους υδατάνθρακές σας. Ουσιαστικά είναι μια βαλβίδα ασφαλείας. Αυτή η τιμή χρησιμοποιείται μόνο όταν λείπουν μετρήσεις του **CGM** ή όταν η σωματική άσκηση «καταναλώνει» όλη την άνοδο της γλυκόζης που αλλιώς θα έκανε το **AAPS** να μειώσει τους COB.
+Όταν η απορρόφηση των υδατανθράκων δεν μπορεί να υπολογιστεί δυναμικά από την αντίδραση του αίματός σας, το **AAPS** εφαρμόζει μια προεπιλεγμένη μείωση στους υδατάνθρακές σας. Ουσιαστικά είναι μια βαλβίδα ασφαλείας. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
 
 Με απλά λόγια: ο αλγόριθμος «ξέρει» πώς *πρέπει* να συμπεριφέρεται η γλυκόζη αίματός σας υπό την επίδραση της τρέχουσας δόσης ινσουλίνης κ.λπ. Κάθε φορά που υπάρχει θετική απόκλιση από την αναμενόμενη συμπεριφορά, θεωρείται ότι κάποιοι υδατάνθρακες απορροφήθηκαν/μειώθηκαν. Μεγάλη αλλαγή = πολλοί υδατάνθρακες κ.λπ.
 
-The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
+Το min_5m_carbimpact είναι η ελάχιστη επίδραση των υδατανθράκων στη BG σας, σε mg/dl ανά 5 λεπτά (και όταν χρησιμοποιείτε mmol/l). Όσο έχετε COB, το **AAPS** αφαιρεί τουλάχιστον τόσο από τους COB κάθε 5 λεπτά, ακόμα και όταν η BG σας δεν το δείχνει.
 
-To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+Για να δείτε τι σημαίνει η τιμή σε γραμμάρια υδατανθράκων, διαιρέστε την με την ευαισθησία σας στους υδατάνθρακες και πολλαπλασιάστε επί 12. Η ευαισθησία στους υδατάνθρακες είναι ο ISF σας διά του IC σας: δείχνει πόσο ανεβάζει τη BG σας 1 g υδατανθράκων. Το αποτέλεσμα είναι η ελάχιστη ποσότητα υδατανθράκων που φεύγει από τους COB ανά ώρα.
 
-For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+Για παράδειγμα, με ISF 40 mg/dl ανά μονάδα και IC 10 g ανά μονάδα, 1 g υδατανθράκων ανεβάζει τη BG κατά 4 mg/dl. Μια τιμή 8 σημαίνει τότε ότι οι COB μειώνονται κατά τουλάχιστον 8 ÷ 4 × 12 = 24 g ανά ώρα.
 
-There are two settings, each with its own default. Both take values from 1 to 12:
+Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
-- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
 
-You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
 
-```{admonition} Be careful when you change this value
-:class: warning
-- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
-- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Οι προεπιλογές επιλέχθηκαν από τους προγραμματιστές του αλγορίθμου ως βαλβίδα ασφαλείας. Δεν είναι κλινικά ελεγμένες τιμές. Η πηγή είναι η [τεκμηρίωση του OpenAPS για τις προτιμήσεις και τις ρυθμίσεις ασφαλείας](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-Change the value in small steps, and watch your COB and BG after meals for several days.
-```
-
-If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
+For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
 
 Το γράφημα COB στην κύρια οθόνη δείχνει πότε χρησιμοποιείται το min_5m_carbimpact, με πορτοκαλί κουκκίδες στο πάνω μέρος της καμπύλης COB.
 
@@ -373,7 +367,7 @@ If COB often goes to zero too early, or if you often see the orange dots describ
 
 Οι επιλογές εδώ διαφέρουν ανάλογα με τον οδηγό αντλίας που έχετε επιλέξει στο [Διαμόρφωση > Αντλία](#Config-Builder-pump). Κάντε σύζευξη και ρύθμιση της αντλίας σας σύμφωνα με τις [οδηγίες για τις αντλίες](../Getting-Started/CompatiblePumps.md).
 
-Για παράδειγμα με την **Εικονική Αντλία**, η ενότητα λέγεται **Ρυθμίσεις Εικονικής αντλίας**. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
+Για παράδειγμα με την **Εικονική Αντλία**, η ενότητα λέγεται **Ρυθμίσεις Εικονικής αντλίας**. Επιλέγετε τον **Τύπο αντλίας** που μιμείται η εικονική αντλία. Η κατάσταση της αντλίας ανεβαίνει πάντα στο Nightscout, γι' αυτό ο διακόπτης «Αποστολή κατάστασης αντλίας στο NS» δεν υπάρχει πια:
 
 ![Ρυθμίσεις > Ρυθμίσεις Εικονικής αντλίας](../images/preferences/settings_virtual_pump.png)
 
@@ -416,7 +410,7 @@ If COB often goes to zero too early, or if you often see the orange dots describ
 - Στο κύριο τηλέφωνο λειτουργούν μόνο όσο το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ενεργό ή το Nightscout είναι η πηγή BG, επειδή μόνο τότε το τηλέφωνο κρατά ένα websocket ανοιχτό.
 - Αν η πηγή **CGM** είναι στο τηλέφωνό σας (π.χ. xDrip ή BYODA), τότε χρησιμοποιήστε τους συναγερμούς της αντί για τους συναγερμούς του Nightscout.
 - Οι Ανακοινώσεις NS εμφανίζουν τις [ανακοινώσεις](https://nightscout.github.io/nightscout/discover/#announcement) του Nightscout στις ειδοποιήσεις του **AAPS**.
-- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
+- Οι συναγερμοί και οι ανακοινώσεις του Nightscout φτάνουν μέσω της σύνδεσης websocket. Σε ένα κύριο τηλέφωνο λειτουργούν μόνο όσο το **Να επιτρέπεται ο έλεγχος από πελάτες** είναι ενεργό ή το Nightscout είναι η πηγή BG· αλλιώς μια σημείωση κάτω από τους δύο διακόπτες το αναφέρει.
 - Μπορείτε να αλλάξετε τα όρια των συναγερμών για παλιά δεδομένα και για επείγοντα παλιά δεδομένα, όταν δεν λαμβάνονται δεδομένα από το Nightscout για ορισμένο χρόνο.
 
 ### Απομακρυσμένος έλεγχος
