@@ -62,7 +62,9 @@ Postoji nekoliko blogova s dobrim savjetima koji vam pomažu razumjeti praktičn
     * [Hormoni i Autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arhivirana kopija)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Koju opremu za hitne slučajeve se preporučuje imati sa sobom?
 
@@ -304,9 +306,11 @@ Ako se pumpa ne dosegne na vrijeme, ništa se ne mijenja: provjerite vezu s pump
 
 Ovo resetira samo glavnu lozinku. Lozinka ili PIN za postavke, aplikaciju ili bolus ne resetira se, ali umjesto njih uvijek možete koristiti glavnu lozinku.
 
-    {admonition} Stare datoteke postavki
-    :class: warning
-    Datoteke postavki izvezene sa starom glavnom lozinkom mogu se uvesti samo s tom starom lozinkom.
+```{warning}
+**Stare datoteke postavki**
+
+Datoteke postavki izvezene sa starom glavnom lozinkom mogu se uvesti samo s tom starom lozinkom.
+```
 
 (FAQ-where-are-settings-files)=
 
