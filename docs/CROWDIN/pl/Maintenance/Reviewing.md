@@ -175,7 +175,9 @@ Przyciskiem **Sklonuj** w wierszu **2** możesz utworzyć kopię **Zmiany profil
 
 Ta karta pokazuje wszystkie notatki i wpisy portalu opieki zapisane w **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Tryb pracy
 
 ![Tryb pracy](../images/Maintenance/TreatmentsView6.png)
