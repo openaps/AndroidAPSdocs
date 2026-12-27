@@ -36,9 +36,9 @@ Nevstřebané sacharidy se po zadané době odříznou:
 Snímek obrazovky výše je ze starší verze **AAPS** – v **AAPS** 4 vypadají grafy trochu jinak, ale graf **COB** obsahuje stejné informace.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+S Oref1 odečte **AAPS** z COB každých 5 minut alespoň [min_5m_carbimpact](#Preferences-min_5m_carbimpact). COB jídla tedy klesne na nulu nejpozději za: sacharidy × faktor citlivosti na sacharidy ÷ min_5m_carbimpact × 5 minut.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Například při 15 g sacharidů, faktoru citlivosti na sacharidy 6,4 mg/dl na gram a min_5m_carbimpact 8 klesne COB na nulu nejpozději za 15 × 6,4 ÷ 8 × 5 = 60 minut. Pokud se jídlo vstřebává pomaleji, než vychází z tohoto výpočtu, ukáže COB hodnotu 0 dřív, než se všechny sacharidy vstřebají.
 
 ## Citlivost sacharidů – WeightedAverage
 
@@ -46,7 +46,7 @@ Vstřebávání se počítá tak, aby po zadané době bylo COB = 0:
 
 ![AAPS, Vážený průměr](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+U pluginů Sensitivita AAPS a Sensitivita vážený průměr není minimální vstřebávání sacharidů pevná hodnota. **AAPS** vydělí sacharidy každého jídla hodnotou **Maximální doba absorpce**. Například když je **Maximální doba absorpce** 6 hodin, z 15 g sacharidů ubude každou hodinu alespoň 2,5 g.
 
 Pokud se místo hodnoty vypočtené z odchylek **glykémie** použije minimální vstřebávání sacharidů (min_5m_carbimpact), objeví se v grafu **COB** oranžová tečka.
 
@@ -78,8 +78,8 @@ Může to být proto, že:
 - Uživatel možná při zadávání sacharidů jejich množství přecenil.
 - Aktivita / cvičení po předchozím jídle.
 - Inzulínosacharidový poměr (I:C) je potřeba upravit.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- Hodnota [min_5m_carbimpact](#Preferences-min_5m_carbimpact) je špatná (výchozí hodnota je 8 s SMB, 3 s AMA).
+- Jídlo se vstřebává pomaleji, než je minimální vstřebávání sacharidů (viz [Citlivost sacharidů – Oref1](#cob-calculation-oref1)).
+- Hodnota [min_5m_carbimpact](#Preferences-min_5m_carbimpact) je špatná (výchozí hodnota je 8, používá se jen s pluginem **Sensitivita Oref1**).
 
 
 ## Ruční korekce zadaných sacharidů
