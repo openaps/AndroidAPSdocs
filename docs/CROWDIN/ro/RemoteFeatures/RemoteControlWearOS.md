@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Controlul de la distanță de pe un ceas Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@ Dacă **AAPS** a trebuit să limiteze doza, de exemplu pentru că bolusul calcul
     **Buclă și telefon**
     
     * **Mod de funcționare** (`SMALL IMAGE` / `ICON`, deschide _selectorul Mod de funcționare_): modul curent al buclei sub formă de pictogramă: buclă închisă, buclă deschisă, suspendare la glicemie scăzută, suspendat, deconectat sau dezactivat. O apăsare deschide un selector cu schimbările de mod permise în acel moment, de exemplu **Suspendați bucla**, **Deconectați pompa**, **Reluați bucla** sau **Reconectați pompa**. Același selector se află în meniul principal **AAPS**, la **Mod de funcționare**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Se actualizează odată cu celelalte date **AAPS**, de obicei la fiecare 5 minute, cu o nouă valoare citită.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Baterie dispozitiv/telefon** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, deschide _Meniu_): bateria telefonului **AAPS**, ca indicator cu o pictogramă de baterie, ca număr sau doar ca pictogramă. Se actualizează odată cu celelalte date **AAPS**, de obicei la fiecare 5 minute, cu o nouă valoare citită.
+    * **Rezervor** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, deschide _Meniu_): insulina rămasă în pompă, ca indicator cu o pictogramă de rezervor sau ca număr. O pompă plasture își măsoară rezervorul doar până la o limită. O pompă Omnipod afișează „50+ U” cu indicatorul plin până când are mai puțin de 50 U. Pentru alte pompe, indicatorul este plin la 200 U sau mai mult.
     
     Selectorul **Mod de funcționare**, așa cum se deschide din complicație, din meniul principal sau din panoul Mod de funcționare:
     
