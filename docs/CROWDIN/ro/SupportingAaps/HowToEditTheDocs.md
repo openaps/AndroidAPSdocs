@@ -156,7 +156,9 @@ Imaginile se află în folderul images pentru limba engleză și sunt propagate 
 
 Momentan nu traducem imaginile: imaginile trebuie să conțină **cât mai puțin text posibil**, pentru a fi accesibile cititorilor care nu vorbesc engleza.
 
-(make-a-PR-image-size)= Utilizați o dimensiune rezonabilă pentru imaginile care trebuie să poată fi citite pe PC, tablete și mobile.
+(make-a-PR-image-size)=
+
+Utilizați o dimensiune rezonabilă pentru imaginile care trebuie să poată fi citite pe PC, tablete și mobile.
 
 - Capturile de ecran ale paginilor web trebuie să aibă lățimea de cel mult **1050 de pixeli**.
 - Diagramele fluxurilor de proces trebuie să aibă lățimea de cel mult **1050 de pixeli**.
@@ -191,6 +193,8 @@ De aceea, este o practică bună să începeți cu numele fișierului, apoi cu n
 
 Folosiți doar litere mici și separați cuvintele prin cratimă.
 
+Lăsați un rând gol după referința cu nume. Fără acesta, Crowdin poate uni referința cu rândul următor, iar linkul nu funcționează în paginile traduse. Dacă aveți nevoie de două referințe în același loc, puneți un rând gol și între ele.
+
 Apoi faceți linkul către această referință în textul pe care îl scrieți, cu următorul tip de link.
 
 - Linkuri interne către referințe inline cu nume: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Puteți adăuga în documentație casete cu note și avertismente.
 
 #### Note
 
-    ```{admonition} Titlul notei
-    :class: note
+Scrieți o notă astfel:
+
+    ```{note}
+    **Titlul notei**
+    
     Aceasta este o notă.
     ```
     
 
-```{admonition} Titlul notei :class: note Aceasta este o notă.
+Arată astfel:
 
-    <br />#### Avertismente
-    
-    ````
-    ```{admonition} Warning
-    :class: warning
-    Acesta este un avertisment.
-    
+```{note}
+**Titlul notei**
 
-    ```{admonition} Titlul avertismentului
-    :class: warning
+Aceasta este o notă.
+```
+
+#### Atenționări
+
+Scrieți un avertisment astfel:
+
+    ```{warning}
+    **Titlul avertismentului**
+    
     Acesta este un avertisment.
     ```
     
-    #### Note restrânse
-    
-    
 
-    {admonition} mai multe lecturi detaliate pentru cititorii interesați
+Arată astfel:
+
+```{warning}
+**Titlul avertismentului**
+
+Acesta este un avertisment.
+```
+
+Puteți folosi și `{tip}`, `{important}` și `{danger}`.
+
+Puneți titlul cu aldine pe primul rând din interiorul casetei, nu pe rândul cu apostrofurile inverse (backticks). Pe unele pagini mai vechi, Crowdin strică o casetă care are titlul lângă apostrofurile inverse, iar pagina tradusă își pierde apoi aspectul.
+
+#### Note restrânse
+
+Scrieți o notă restrânsă astfel:
+
+    ```{admonition} mai multe lecturi detaliate pentru cititorii interesați
     :class: dropdown
     
     Această casetă a fost restrânsă,
     ceea ce înseamnă că puteți adăuga aici conținut mai lung,
     fără ca acesta să ocupe prea mult spațiu pe pagină.
+    ```
     
 
-````
-
-```{admonition} mai multe citiri detaliate pentru cititorii interesați :class: dropdown Această admoniție a fost prăbușită, însemnând că poți adăuga conținut sub formă mai lungă aici, fără ca acesta să preia prea mult spațiu pe pagină.
-
-```
+Nu folosiți o notă restrânsă pe o pagină mai veche fără să verificați apoi pagina tradusă.
 
 ## Tabele
 
