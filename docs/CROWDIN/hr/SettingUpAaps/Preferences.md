@@ -37,7 +37,9 @@ U **AAPS**-u v4 postavke se nalaze na zaslonu **Postavke**. Do njih vode tri put
 - Na Androidu 12 ova se postavka ne prikazuje: **AAPS** uvijek koristi jezik telefona.
 - Postavka je skrivena u [jednostavnom načinu rada](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Jednostavni način rada**
+(preferences-simple-mode)=
+
+**Jednostavni način rada**
 
 **Jednostavni način rada** zadano je uključen kada prvi put instalirate **AAPS**. U **jednostavnom načinu rada** skriven je velik broj postavki, a postavke su zamijenjene unaprijed zadanim vrijednostima. Jednostavni način rada trebali biste isključiti kada se upoznate s korisničkim sučeljem i postavkama **AAPS**-a.
 
