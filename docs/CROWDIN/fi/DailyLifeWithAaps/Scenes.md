@@ -16,7 +16,7 @@ Sen sijaan, että muuttaisit useita asioita käsin aina toistuvan tilanteen tull
 
 - **Profiilin vaihto** — vaihda profiilia ja/tai skaalaa sitä prosentilla (esim. 70 %).
 - **Tilapäinen tavoite** — aseta tilapäinen tavoite (esim. *Aktiivisuus*, *Ateria pian* tai oma arvo).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB päälle/pois** — kytke SMB:t (Super Micro Bolus) päälle tai pois, kun tilanne on aktiivinen. Tilanne ei muuta **Ota SMB käyttöön** -asetustasi: kun tilanne on käynnissä, tilanne päättää, ja asetus on taas voimassa, kun tilanne päättyy.
 - **Käyttötila** — vaihda käyttötilaa, esim. varovaisempaan tilaan.
 - **Careportal-merkintä** — kirjaa tapahtuma (esim. *Liikunta*, *Sairaus*), jotta se näkyy kuvaajassa ja Nightscoutissa.
 
@@ -63,7 +63,7 @@ Käy vaiheet läpi **Seuraava**/**Takaisin**-painikkeilla: *Profiilin vaihto*, *
 
 Jokainen vaihe alkaa lyhyellä selityksellä siitä, mitä toiminto tekee. Vaiheet näyttävät tältä, tässä *Liikunta*-mallilla:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Tilapäinen tavoite** — syötä tavoitearvo. Sen alla olevat **Lataa tavoite lähteestä** -painikkeet kopioivat jonkin tilapäisen tavoitteen esiasetuksesi tavoitteen. Tilanne säilyttää oman arvonsa: jos muutat esiasetusta myöhemmin, tilanne ei muutu.
 
 ![Tilapäinen tavoite -vaihe](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@ Tilanne, jolla ei ole jatkotilannetta, pyytää vain vahvistuksen:
 
 Tilanteen lopettaminen **peruu** sen tekemät muutokset (esimerkiksi sen käynnistämän profiilin vaihdon ja tilapäisen tavoitteen). **Lopeta tilanne** -dialogi luettelee, mitä perutaan, esimerkiksi *Peru tilapäinen tavoite*, *Peru profiilin muutos*, *Ota SMB uudelleen käyttöön* tai *Peru käyttötilan muutos*. Tilanteen tekemät Careportal-merkinnät jäävät: valintaikkunassa lukee silloin *Careportal-merkintöjä ei peruta*. Vahvistus kysyy *Lopetetaanko tilanne "..." ja perutaanko muutokset?* ja luettelee, mitä perutaan, yksi rivi muutosta kohden: esimerkiksi *Peru tilapäinen tavoite*, *Peru profiilin muutos*, *Ota SMB uudelleen käyttöön* tai *Peru käyttötilan muutos*. Care portal -merkinnät jäävät: luettelon lopussa lukee silloin *Careportal-merkintöjä ei peruta*. Saat saman vahvistuksen, lopetitpa tilanteen päänäkymän ilmoituspalkista tai Tilanteet-näkymästä.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Kun tilanne on aktiivinen, alanavigoinnin **Tilanteet**-paneeli on edelleen käytettävissä toisen tilanteen käynnistämiseen:
 
 ![Tilanteet-paneeli, kun tilanne on aktiivinen](../images/v4/Scenes/scenes_sheet_active.png)
 
 Kun kesto päättyy itsestään, muutokset perutaan heti ja ilmoituspalkki muuttuu muotoon **Tilanne päättyi**, jossa on **Hylkää**-painike. Kuittaaminen vain poistaa ilmoituspalkin näytöltä — tilanne itse on jo päättynyt, joten automaatiosäännöt ja ketjutettu tilanne jatkavat odottamatta sitä.
 
 (scenes-change-running)=
-### Changing the running scene
+### Aktiivisen tilanteen muuttaminen
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Sinun ei tarvitse lopettaa tilannetta, jos haluat säätää sitä. Kun tilanne on käynnissä, **Tilanteet**-paneelin yläosassa oleva kortti näyttää, mitä se tekee nyt: **profiilin prosenttiosuus**, **tavoite**, **SMB** ja **päättymisaika**. Avaa paneeli napauttamalla alanavigoinnin kohtaa **Tilanteet** tai päänäkymässä olevaa tilanteen ilmoituspalkkia.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Muuta arvoa painikkeilla **−** ja **+**. Profiilin prosenttiosuus muuttuu 5 prosenttiyksikön askelin. Muutettu arvo näytetään korostusvärillä.
+- Napauta **Ota käyttöön**. Kuten tilannetta käynnistäessäsi, saat vahvistuksen, jossa muutos luetellaan, ennen kuin mitään otetaan käyttöön.
+- **Lopeta** lopettaa tilanteen.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+Jos tilanne ei aseta jotakin arvoa, sen kohdalla näkyy, mikä on nyt voimassa. Jos muutat sitä, siitä tulee osa tilannetta, ja sen voimassaolo päättyy tilanteen mukana. Tilanteessa, jolla ei ole päättymisaikaa, lukee *Kunnes lopetat sen*: sen päättymisaikaa ei voi siirtää. Päättymisajan muuttaminen ei lähetä pumppuun mitään uutta. Jatkotilanne siirtyy uuden päättymisajan mukana.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### ”Käynnissä oleva” -tilanne
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Kun mikään tilanne ei ole käynnissä, **Tilanteet**-paneelin yläosassa olevan kortin nimi on **Käynnissä oleva** (*Muuta profiilin prosenttiosuutta, tavoitetta tai SMB:tä joksikin aikaa*). Avaa se napauttamalla, aseta haluamasi arvot ja päättymisaika ja napauta sitten **Aloita**. Tämä käynnistää tilanteen, jossa on vain nämä arvot:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Sitä ei tallenneta tilanteidesi luetteloon.
+- Sillä on aina päättymisaika. Kortti ehdottaa ajaksi tuntia tästä hetkestä. Siirrä sitä tarpeesi mukaan.
+- Kun se on käynnissä, se toimii kuten mikä tahansa muu tilanne: voit muuttaa sitä tai lopettaa sen samasta kortista.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+”Käynnissä oleva” -tilanteen ansiosta alanavigoinnin **Tilanteet**-painike on näkyvissä, vaikka et olisi luonut yhtään tilannetta.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Mitä et voi muuttaa, kun tilanne on käynnissä
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+Käynnissä oleva tilanne hallitsee tilapäistä tavoitetta ja profiilia, jotta se voi päättyessään perua asettamansa arvot. Kun tilanne on käynnissä:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Erillinen **profiilin vaihto** tai **tilapäinen tavoite** hylätään, ja näkyviin tulee viesti *Tilanne ”…” on käynnissä. Muuta sitä tilanteessa tai lopeta tilanne ensin.* Tämä toimii samoin puhelimessa, **AAPSClientissa**, SMS-komennoilla ja kellossa. Muuta arvoa sen sijaan tilanteessa (katso yllä) tai lopeta tilanne.
+- Päänäkymässä profiilin tai tavoitteen napauttaminen avaa **Tilanteet**-paneelin Profiili- tai Tilapäinen tavoite -näkymän sijaan.
+- Tilapäinen **Hypo**-tavoite on aina sallittu, ja sen saa myös aina lopettaa. Kun tilapäinen Hypo-tavoite on käynnissä, päänäkymän tavoite avaa Tilapäinen tavoite -näkymän kuten tavallisesti.
+- Bolus, jonka kanssa on valittu tilapäinen *Ateria pian* -tavoite, annetaan silti. Vain tilapäinen tavoite jätetään pois, ja vahvistuksessa lukee *Tilapäistä tavoitetta ei asetettu: tilanne ”…” on käynnissä*.
+- [Autotune](../AdvancedOptions/Autotune.md) säilyttää säätämänsä profiilin, mutta odottaa profiilin vaihdon kanssa, kunnes tilanne on päättynyt.
+- **Käyttötilaa** ja **Ota SMB käyttöön** -asetusta ei ole lukittu. Asetuksen **Ota SMB käyttöön** alla oleva huomautus kertoo, milloin tilanne päättää SMB:stä, esimerkiksi *Tilanne Urheilu kytkee SMB:n pois. Tämä asetus on taas voimassa, kun tilanne päättyy.* Kun tilanne kytkee SMB:n pois, loopin tuloksessa lukee *SMB on kytketty pois tilanteessa …*. Tilanne voi myös kytkeä SMB:n päälle, mutta tehtäväsi, pumppusi, käyttötila ja max IOB voivat silti estää SMB:n.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 Tilannetta ei tarvitse käynnistää käsin — **automaatio** voi käynnistää sen puolestasi. Kun lisäät toiminnon automaatiosääntöön (**Hallinta → Automaatio**), toimintojen valitsimessa on **Tilanteet**-luokka:
 
 - **Suorita tilanne** — käynnistä tilanne, kun säännön laukaisimet täyttyvät (esimerkiksi tiettyyn aikaan, kun saavut johonkin paikkaan tai kun glukoosiarvo ylittää kynnysarvon).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Lopeta tilanne** — lopeta tilanne ennen kuin sen kesto päättyy, esimerkiksi kun lähdet jostakin paikasta. Se lopettaa valitun tilanteen vain, jos juuri se on nyt käynnissä, eikä se käynnistä jatkotilannetta.
 - **Ota tilanne käyttöön** / **Poista tilanne käytöstä** — tee tilanteesta käytettävissä oleva (tai ei käytettävissä oleva) käynnistämättä sitä.
 
 ![”Tilanteet”-toiminnot automaation toimintojen valitsimessa](../images/v4/Scenes/automation_scene_action.png)
 
 Automaatio voi myös **reagoida** tilanteeseen: laukaisinluettelossa on **Tilanne**-laukaisin, joten sääntö voi toimia vain, kun tietty tilanne on aktiivinen. Yhdessä tilanteen **lopetustoiminnon** (peruminen, ilmoitus tai ketjutus toiseen tilanteeseen) kanssa tämä antaa tilanteiden alkaa, jatkua ja päättyä automaattisesti.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Kun tilanne on käynnissä, niitä automaation toimintoja, jotka aloittavat tai lopettavat tilapäisen tavoitteen, vaihtavat profiilin tai muuttavat profiilin prosenttiosuutta, ei suoriteta, koska tilanne hallitsee näitä arvoja. Jos haluat, että yksi sääntö vaihtaa tilanteesta seuraavaan tai asettaa tilapäisen tavoitteen tilanteen jälkeen, laita **Lopeta tilanne** ensimmäiseksi säännön toimintoluetteloon — katso [toimintojen järjestys](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 **Parhaillaan aktiivinen tilanne synkronoidaan** kaikkiin yhdistettyihin laitteisiisi — käynnistä se yhdessä puhelimessa, niin muutkin näyttävät sen.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Katso, miten se toimii: [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
+Pariksi yhdistetty **client** (**AAPSClient**) voi myös käynnistää, muuttaa tai lopettaa tilanteen ja aloittaa ”Käynnissä oleva” -tilanteen: pyyntö lähetetään **masterille**, joka laatii vahvistuksen ja ottaa muutoksen käyttöön omassa tilassaan. Tämä vaatii [roolin](#client-master-control-roles) *Omainen* tai sitä korkeamman roolin sekä saman **AAPS**-version molemmissa puhelimissa. Katso, miten se toimii: [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### Wear OS -kellosta
