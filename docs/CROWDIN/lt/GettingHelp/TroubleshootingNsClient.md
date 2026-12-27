@@ -32,9 +32,11 @@ Jei jūsų svetainė veikia Azure, daugelio žmonių ryšio problemos sumažėjo
 
 Ryšio problemas Azure galima apeiti taip: Application settings nustatykite HTTP protocol į 2.0 ir Websockets į ON
 
-    {admonition} Nuotoliniam valdymui reikia websockets
-    :class: important
-    Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. Pagrindinis telefonas jį naudoja tik tol, kol įjungta **Leisti valdyti iš kliento**. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Duomenų sinchronizacija vis tiek veikia, bet lėčiau. Jūsų Nightscout talpinimo paslauga turi palaikyti websockets.
+```{important}
+**Nuotoliniam valdymui reikia websockets**
+
+Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. Pagrindinis telefonas jį naudoja tik tol, kol įjungta **Leisti valdyti iš kliento**. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Duomenų sinchronizacija vis tiek veikia, bet lėčiau. Jūsų Nightscout talpinimo paslauga turi palaikyti websockets.
+```
 
 * Iš Nightscout negaunama KG rodmenų
 
