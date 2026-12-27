@@ -62,7 +62,9 @@ Existem vários blogs com boas dicas para ajudar você a entender os aspectos pr
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (cópia arquivada)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Que equipamento de emergência devo levar comigo?
 
@@ -304,9 +306,11 @@ Se a bomba não for alcançada a tempo, nada muda: verifique a conexão com a bo
 
 Isso redefine apenas a senha mestra. Uma senha ou PIN de configurações, do aplicativo ou de bólus não é redefinido, mas você sempre pode usar a senha mestra no lugar deles.
 
-    {admonition} Arquivos de configurações antigos
-    :class: warning
-    Arquivos de configurações exportados com a senha mestra antiga só podem ser importados com essa senha antiga.
+```{warning}
+**Arquivos de configurações antigos**
+
+Arquivos de configurações exportados com a senha mestra antiga só podem ser importados com essa senha antiga.
+```
 
 (FAQ-where-are-settings-files)=
 
