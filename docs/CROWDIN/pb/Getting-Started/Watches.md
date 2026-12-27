@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smartwatches e o AAPS
 
 Vários smartwatches podem mostrar parte das informações do **AAPS** ou fazer ações remotas.
@@ -96,7 +97,9 @@ Estas são as telas básicas incluídas no **AAPS**; há [mais mostradores](#Wea
 
 Mais detalhes sobre os mostradores e o uso no dia a dia, incluindo como criar (e compartilhar) o seu próprio mostrador personalizado, estão na página [Configurar o AAPS no seu relógio Wear OS](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Apps companheiros externos
 
