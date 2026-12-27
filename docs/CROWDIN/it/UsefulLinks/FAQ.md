@@ -62,7 +62,9 @@ Ci sono diversi blog con buoni consigli per capire gli aspetti pratici del loop.
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (copia archiviata)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Quale equipaggiamento di emergenza è consigliato portare con me?
 
@@ -304,9 +306,11 @@ Se il micro non viene raggiunto in tempo, non cambia nulla: controlla la conness
 
 Questo reimposta solo la password master. La password o il PIN delle impostazioni, dell'applicazione o del bolo non viene reimpostata, ma puoi sempre usare la password master al loro posto.
 
-    {admonition} Vecchi file delle impostazioni
-    :class: warning
-    I file delle impostazioni esportati con la vecchia password master si possono importare solo con quella vecchia password.
+```{warning}
+**Vecchi file delle impostazioni**
+
+I file delle impostazioni esportati con la vecchia password master si possono importare solo con quella vecchia password.
+```
 
 (FAQ-where-are-settings-files)=
 
