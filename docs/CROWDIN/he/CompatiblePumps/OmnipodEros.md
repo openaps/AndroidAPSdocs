@@ -155,12 +155,12 @@
 
     אם מעולם לא הפעלתם פרופיל, יופיע קודם השלב **נדרש פרופיל**. בחרו את הפרופיל שיוחל בעת ההפעלה.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **הפעלת פוד** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **הפעלת פוד** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
+    ```
 
 02. מסך **מילוי פוד** מוצג. יש למלא פוד חדש באינסולין שיספיק ל-3 ימים ולהקשיב לשני צפצופים. הם מציינים שהוכנסה הכמות המינימלית של 80 יחידות. יש לרוקן את מזרק המילוי לגמרי, גם לאחר שמיעת שני הצפצופים. בעת חישוב כמות האינסולין הכוללת הדרושה לכם ל-3 ימים, הביאו בחשבון שתיחול הפוד יצרוך 12 עד 15 יחידות. אין להסיר עדיין את מכסה המחט של הפוד.
 
@@ -206,12 +206,12 @@
 
 11. מוצג המסך **הפוד הופעל**. יש לבדוק שהצינורית הוחדרה כראוי, ולהחליף את הפוד אם נראה לכם שלא. יש ללחוץ על **סיום**. מזל טוב! הפעלתם את הפוד.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     צילומי המסך בשלבים 2 עד 11 הם מגרסה קודמת של **AAPS**, וייתכן שהם נראים אחרת ב-**AAPS** 4. השלבים **בחירת אינסולין** ו-**מיקום האתר** אינם מוצגים בתמונות.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    צילומי המסך בשלבים 2 עד 11 הם מגרסה קודמת של **AAPS**, וייתכן שהם נראים אחרת ב-**AAPS** 4. השלבים **בחירת אינסולין** ו-**מיקום האתר** אינם מוצגים בתמונות.
+    ```
 
 12. אתם חוזרים למסך המשאבה Omnipod. הלחצן **הפעלת פוד** מוחלף בלחצן **השבתת פוד**, כי אי אפשר להפעיל פוד נוסף בלי להשבית קודם את הפוד הפעיל.
 
@@ -236,12 +236,12 @@
 
 1. יש לפתוח את מסך המשאבה Omnipod (**ניהול** > **משאבה**) וללחוץ על **השבתת פוד**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **השבתת פוד** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **השבתת פוד** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
+   ```
 
 2. במסך **השבתת פוד**, יש לוודא קודם שה-RileyLink קרוב לפוד, אבל לא מעליו ולא צמוד אליו. אחר כך יש ללחוץ על **הבא**. חלון שואל *לא ניתן להשתמש שוב בפוד שהושבת. להשבית את הפוד הזה עכשיו?* יש ללחוץ על **אישור** כדי להתחיל בהשבתת הפוד, או על **ביטול** כדי להשאיר אותו פעיל. ההשבתה עוצרת את כל מתן האינסולין ולא ניתן לבטל אותה.
 
@@ -261,21 +261,21 @@
 
 5. יש ללחוץ על **סיום** כדי לחזור למסך המשאבה Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך בשלבים 2 עד 5 הם מגרסה קודמת של **AAPS**, וייתכן שהם נראים אחרת ב-**AAPS** 4.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך בשלבים 2 עד 5 הם מגרסה קודמת של **AAPS**, וייתכן שהם נראים אחרת ב-**AAPS** 4.
+   ```
 
 6. במסך המשאבה Omnipod, יש לבדוק שהשדה **מצב ריילילינק** מציג **מחובר** ושהשדה **סטטוס הפוד** מציג **אין פוד פעיל**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 הלחצן **סיום** מחזיר אתכם ישירות למסך המשאבה Omnipod; אין תפריט ניהול הפוד ואין לשונית **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 הלחצן **סיום** מחזיר אתכם ישירות למסך המשאבה Omnipod; אין תפריט ניהול הפוד ואין לשונית **Omnipod (POD)**.
+   ```
 
 ### השהיה וחידוש של מתן האינסולין
 
@@ -291,16 +291,16 @@
 
 2. כאשר הפוד השהה את כל מתן האינסולין, השדה **סטטוס הפוד** מציג **מושהה**, והלחצן **השהיה** מוחלף בלחצן **חידוש הזרקה**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 השלבים האלה מתבצעים במסך המשאבה Omnipod במקום בלשונית **Omnipod (POD)**, והתוצאה מוצגת בשדה **סטטוס הפוד**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 השלבים האלה מתבצעים במסך המשאבה Omnipod במקום בלשונית **Omnipod (POD)**, והתוצאה מוצגת בשדה **סטטוס הפוד**.
+   ```
 
 אם הפקודה נכשלת, מופיע חלון **אזהרה** עם ההודעה "השהיית ההזרקה נכשלה" והסיבה. יש לבדוק את החיבור ל-RileyLink ולנסות שוב.
 
@@ -312,16 +312,16 @@
 
 2. כאשר הפקודה מצליחה, השדה **סטטוס הפוד** מציג שוב **פועל** והלחצן **חידוש הזרקה** נעלם (הלחצן **השהיה** מוצג שוב אם הפעלתם אותו).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 השלבים האלה מתבצעים במסך המשאבה Omnipod במקום בלשונית **Omnipod (POD)**, והתוצאה מוצגת בשדה **סטטוס הפוד**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 השלבים האלה מתבצעים במסך המשאבה Omnipod במקום בלשונית **Omnipod (POD)**, והתוצאה מוצגת בשדה **סטטוס הפוד**.
+   ```
 
 אם הפקודה נכשלת, מופיע חלון **אזהרה** עם ההודעה "חידוש ההזרקה נכשל" והסיבה. יש לבדוק את החיבור ל-RileyLink ולנסות שוב.
 
@@ -335,30 +335,30 @@
 
 1. כאשר מגיע זמן האזהרה, הפוד מצפצף כדי להודיע שתוקפו יפוג בקרוב ושיש להחליף אותו. במסך המשאבה Omnipod, השדה **תפוגת הפוד** מציג את השעה המדויקת שבה יפוג תוקף הפוד (72 שעות לאחר ההפעלה); 4 שעות לפני כן הוא הופך ל**צהוב**. השדה **מועד הסיום הסופי של הפוד** מציג מתי הפוד יפסיק לתת אינסולין. השדה **התראות פוד פעילות** מציג **תוקף הפוד יפוג בקרוב**, והלחצן **השתקת התראות** מופיע. **AAPS** מציג גם הודעה על תפוגת הפוד הקרובה.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 הלחצן **ACK ALERTS** נקרא **השתקת התראות** והוא נמצא במסך המשאבה Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 הלחצן **ACK ALERTS** נקרא **השתקת התראות** והוא נמצא במסך המשאבה Omnipod.
+   ```
 
 2. יש ללחוץ על **השתקת התראות**. ה-RileyLink שולח לפוד את הפקודה להפסיק את צפצופי האזהרה על התפוגה.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילום המסך למעלה הוא מגרסה קודמת של **AAPS**. ב-**AAPS** 4 הלחצן נקרא **השתקת התראות**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילום המסך למעלה הוא מגרסה קודמת של **AAPS**. ב-**AAPS** 4 הלחצן נקרא **השתקת התראות**.
+   ```
 
 3. כאשר ההתראות מושתקות, הפוד מצפצף פעמיים. השדה **התראות פוד פעילות** כבר לא מציג את האזהרה, הלחצן **השתקת התראות** נעלם והפוד מפסיק את צפצופי האזהרה על התפוגה.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילום המסך למעלה הוא מגרסה קודמת של **AAPS**. ב-**AAPS** 4 התוצאה מוצגת במסך המשאבה Omnipod: האזהרה נעלמת מהשדה **התראות פוד פעילות**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילום המסך למעלה הוא מגרסה קודמת של **AAPS**. ב-**AAPS** 4 התוצאה מוצגת במסך המשאבה Omnipod: האזהרה נעלמת מהשדה **התראות פוד פעילות**.
+   ```
 
 אם הפקודה נכשלת (למשל, ה-RileyLink מחוץ לטווח של הפוד), מופיע חלון **אזהרה** עם ההודעה "השתקת ההתראות נכשלה" והסיבה. יש לקרב את ה-RileyLink לפוד ולנסות שוב.
 
@@ -381,23 +381,23 @@
 
 1. יש לפתוח את מסך המשאבה Omnipod (**ניהול** > **משאבה**) וללחוץ על **היסטוריית הפוד**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **היסטוריית הפוד** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **היסטוריית הפוד** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
+   ```
 
 2. המסך **היסטוריית הפוד** מציג את כל פעולות הפוד ואת התוצאות שלהן, מהחדשה לישנה, מקובצות לפי יום. כברירת מחדל נבחר **הכול**. יש להקיש על אחד מלחצני הסינון בחלק העליון כדי להציג רק קטגוריה אחת. יש להשתמש בחץ החזרה בפינה העליונה כדי לחזור למסך המשאבה Omnipod.
 
    > ![המסך היסטוריית הפוד עם לחצני הסינון](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילום המסך השני הוא מגרסה קודמת של **AAPS**, וייתכן שהוא נראה אחרת ב-**AAPS** 4.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילום המסך השני הוא מגרסה קודמת של **AAPS**, וייתכן שהוא נראה אחרת ב-**AAPS** 4.
+   ```
 
 ### צפייה בהגדרות ובהיסטוריית RileyLink
 
@@ -438,12 +438,12 @@
 
 1. יש לפתוח את מסך המשאבה Omnipod (**ניהול** > **משאבה**) וללחוץ על **סטטיסטיקת ריילילינק**. הלשונית **הגדרות** מציגה את ה-**RileyLink** שמצומד כעת ואת הפוד הפעיל (**מכשיר**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **סטטיסטיקת ריילילינק** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **סטטיסטיקת ריילילינק** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@
 
 1. יש לפתוח את מסך המשאבה Omnipod (**ניהול** > **משאבה**), ללחוץ על **סטטיסטיקת ריילילינק** ואז להקיש על הלשונית **היסטוריה**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **סטטיסטיקת ריילילינק** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   צילומי המסך למעלה הם מגרסה קודמת של **AAPS**. ב-**AAPS** 4 **סטטיסטיקת ריילילינק** הוא לחצן במסך המשאבה Omnipod, ולא בתפריט **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
