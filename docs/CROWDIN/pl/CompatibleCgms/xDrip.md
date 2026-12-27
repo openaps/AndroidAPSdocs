@@ -22,9 +22,11 @@ Upewnij się, że `Automatic Calibration` (7) jest wyłączone. Jeśli pole `Aut
 
 Dotknij `Extra Options`(8)
 
-    {admonition} Ostrzeżenie dotyczące bezpieczeństwa
-    :class: warning
-    Musisz wyłączyć „Upload treatments” (wysyłanie wpisów leczenia) w xDrip, inaczej wpisy leczenia mogą się podwoić w Nightscout i w AAPSClient, co daje tam błędne COB i IOB.
+```{warning}
+**Ostrzeżenie dotyczące bezpieczeństwa**
+
+Musisz wyłączyć „Upload treatments” (wysyłanie wpisów leczenia) w xDrip, inaczej wpisy leczenia mogą się podwoić w Nightscout i w AAPSClient, co daje tam błędne COB i IOB. 
+```
 
 Wyłącz `Upload treatments`(9) i upewnij się, że **NIE** będziesz używać `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Postępuj według instrukcji:
 
 - Uruchom sensor w xDrip.
     
-        {admonition} Ostrzeżenie dotyczące bezpieczeństwa
-        :class: warning
-        Nie używaj danych z sensora, zanim minie godzinna rozgrzewka: wartości mogą być bardzo wysokie i powodować złe decyzje AAPS.
+    ```{warning}
+    **Ostrzeżenie dotyczące bezpieczeństwa**
+    
+    Nie używaj danych z sensora, zanim minie godzinna rozgrzewka: wartości mogą być bardzo wysokie i powodować złe decyzje AAPS.  
+    ```
     
     → Hamburger Menu (1) → Start sensor (2) → Start sensor (3) → ustaw dokładny czas, w którym uruchomiono sensor czytnikiem lub aplikacją producenta. Jeśli nie uruchomiono go dzisiaj, odpowiedz „Not Today” (4).
 
