@@ -272,25 +272,25 @@ kein(e)
 
 * keine. Solange die Bedingungen einer Regel mit dieser Aktion erfüllt sind, prüft **AAPS** die Regeln darunter in der Liste nicht. Sobald ihre Bedingungen nicht mehr erfüllt sind, werden die Regeln darunter wie gewohnt geprüft. Füge sie einer Regel hinzu, die Vorrang vor den Regeln darunter haben soll (siehe [die Reihenfolge der Automatisierungen](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Aktionen:** **Szene ausführen**, **Szene stoppen**, **Szene aktivieren**, **Szene deaktivieren** (in der Gruppe **Szenen**)
 
 **Optionen:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* wähle die [Szene](Scenes.md), die ausgeführt, gestoppt, aktiviert oder deaktiviert werden soll.
+* **Szene stoppen** beendet die gewählte Szene nur, wenn genau diese Szene gerade läuft. Läuft eine andere Szene, bleibt sie unberührt. Die Regel wird übersprungen, solange die gewählte Szene nicht läuft. Die Szene endet so, als hättest Du sie selbst gestoppt: Ihre Folgeszene wird nicht gestartet.
+* Solange eine [Szene](Scenes.md) läuft, gehören ihr das temporäre Ziel und das Profil. Die Aktionen, die ein temporäres Ziel starten oder stoppen, das Profil wechseln oder den Profil-Prozentsatz ändern, brauchen dann „keine Szene läuft“, außer wenn in derselben Regel eine Aktion **Szene stoppen** vor ihnen steht.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Die Reihenfolge der Aktionen in einer Regel
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Die Aktionen einer Regel werden in der Reihenfolge der Liste ausgeführt. Hat eine Regel mehr als eine Aktion, hat jede Aktion einen Griff: Halte ihn gedrückt, um die Aktion nach oben oder unten zu ziehen.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Die Reihenfolge ist wichtig für die **Voraussetzungen**, die **AAPS** zu einer Regel hinzufügt. Eine frühere Aktion kann beenden, was für eine spätere beendet sein muss:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Temporäres Ziel (TT) stoppen*, dann *Temporäres Ziel (TT) starten*: Die Regel läuft auch, während ein temporäres Ziel läuft, weil die erste Aktion es beendet.
+* *Szene stoppen*, dann *Szene ausführen* (oder eine Aktion für ein temporäres Ziel oder ein Profil): Die Regel läuft auch, während die erste Szene läuft. So kann eine einzige Regel zwischen Szenen wechseln.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Die unter der Regel angezeigten Voraussetzungen passen sich bei jedem Verschieben an. Jede Voraussetzung wird direkt vor der Ausführung ihrer Aktion noch einmal geprüft. Hat eine frühere Aktion nicht erreicht, was nötig war, hält die Regel dort an und das [Automatisierungsprotokoll](#Automations-automation-logs) nennt den Grund, zum Beispiel *Beendet, jetzt nicht wahr: Kein temporäres Ziel vorhanden*.
 
 Sobald die Aktion hinzugefügt wurde, müssen die voreingestellten Werte durch Klicken auf Deine Wünsche angepasst werden.
 
@@ -380,7 +380,7 @@ Screenshots, die die Auslöser für diese Automatisierung im Detail zeigen:
 
 Hinweis: Der Export wird im Careportal protokolliert
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Die Aktion wartet, bis der Export jeden von Dir gewählten Ort erreicht hat (lokal, Cloud-Speicher oder beides). Schlägt ein Ort fehl, schlägt die Aktion fehl und die Meldung nennt ihn, zum Beispiel „*Einstellungen wurden lokal exportiert, aber Export in den Cloud-Speicher ist FEHLGESCHLAGEN!*“.
 
 ### Automatischer Export der Einstellungen bei Pod-Aktivierung (nur für Patchpumpen)
 
