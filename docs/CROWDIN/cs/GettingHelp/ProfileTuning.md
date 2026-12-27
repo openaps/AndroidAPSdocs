@@ -53,7 +53,9 @@ To znamená, že jídlo je strávené a v těle už nejsou žádné sacharidy.
 
 **AAPS** může ukazovat [COB=0, i když ještě máte v těle sacharidy](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB klesne na 0 příliš brzy**
+(profiletuning-cob-zero-early)=
+
+**COB klesne na 0 příliš brzy**
 
 Pokud COB klesne na 0, zatímco vaše glykémie po jídle ještě stoupá, a v grafu COB vidíte oranžové tečky, odečetl **AAPS** sacharidy podle [minimálního vstřebávání sacharidů](#cob-calculation-oref1), a to rychleji, než jste je vstřebali.
 
