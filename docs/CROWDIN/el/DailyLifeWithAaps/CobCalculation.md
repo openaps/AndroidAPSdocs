@@ -22,6 +22,7 @@
 
 Οι υδατάνθρακες απορροφώνται επίσης με τους τρόπους που περιγράφονται παρακάτω, ανάλογα με τον αλγόριθμο ευαισθησίας που έχει επιλέξει ο χρήστης στο **AAPS**.
 
+(cob-calculation-oref1)=
 ## Ευαισθησία υδατανθράκων - Oref1
 
 Οι υδατάνθρακες που δεν απορροφήθηκαν μηδενίζονται μετά από ορισμένο χρόνο:
@@ -35,12 +36,17 @@
 Η παραπάνω εικόνα είναι από παλαιότερη έκδοση του **AAPS** — στο **AAPS** 4 τα γραφήματα φαίνονται λίγο διαφορετικά, αλλά το γράφημα **COB** δείχνει τις ίδιες πληροφορίες.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Ευαισθησία υδατανθράκων - WeightedAverage
 
 Η απορρόφηση υπολογίζεται έτσι ώστε COB = 0 μετά από ορισμένο χρόνο:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Αν χρησιμοποιείται η ελάχιστη απορρόφηση υδατανθράκων (min_5m_carbimpact) αντί για την τιμή που υπολογίζεται από τις αποκλίσεις της **BG**, εμφανίζεται μια πορτοκαλί κουκκίδα στο γράφημα **COB**.
 
@@ -72,7 +78,8 @@
 - Ίσως ο χρήστης υπολόγισε περισσότερους υδατάνθρακες από όσους έφαγε, όταν τους καταχώρισε.
 - Δραστηριότητα / άσκηση μετά το προηγούμενο γεύμα σας.
 - Ο λόγος I:C χρειάζεται διόρθωση.
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Η τιμή του [min_5m_carbimpact](#Preferences-min_5m_carbimpact) είναι λάθος (η προεπιλογή είναι 8 με SMB, 3 με AMA).
 
 
 ## Χειροκίνητη διόρθωση των υδατανθράκων που καταχωρίσατε
