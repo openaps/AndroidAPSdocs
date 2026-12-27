@@ -13,9 +13,10 @@ Poniższe kombinacje modeli i oprogramowania są kompatybilne:
 
 Możesz dowiedzieć się, jak sprawdzić wersję oprogramowania pompy w [dokumentacji OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) lub [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Spis treści
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Funkcje pompy w AAPS
 
