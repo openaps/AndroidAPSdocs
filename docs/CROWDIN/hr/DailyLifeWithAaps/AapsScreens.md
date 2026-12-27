@@ -19,34 +19,34 @@ Ovo je prvi zaslon koji vidite kada otvorite **AAPS** i sadrži većinu informac
 * **Traka za pretraživanje** pronalazi postavke, dijaloge i dokumentaciju — samo počnite tipkati (pogledajte [Globalno pretraživanje](../DailyLifeWithAaps/GlobalSearch.md)).
 * Ikona **Postavke** (zupčanik) desno otvara sve [postavke](../SettingUpAaps/Preferences.md).
 
-The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Gornja traka prikazuje se kada se **AAPS** pokrene, a zatim se sakrije kako bi ostalo više mjesta za GUK i grafove:
 
 * **Povucite prema dolje** na vrhu zaslona da je ponovno prikažete, **gurnite prema gore** da je sakrijete. Ostaje vidljiva dok je pretraživanje otvoreno.
-* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
+* Dok je skrivena, mali gumb **izbornika** (☰) ostaje lijevo od ovala profila, a mali gumb **postavki** (zupčanik) desno od njega. Dodirnite gumb izbornika da otvorite izbornik: gornja traka vraća se iza izbornika, pa je pretraživanje dostupno kada ga zatvorite.
 * Izbornik se otvara samo gumbom izbornika. Povlačenje prstom s lijevog ruba zaslona ne otvara ga, pa graf možete povlačiti unatrag kroz vrijeme, a da pritom slučajno ne otvorite izbornik.
 
-On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Ispod njih pomiču se samo grafovi.
+Na telefonu koji držite uspravno, vaš GUK, vrijednosti pored njega, kartica statusa [AAPSClienta](../RemoteFeatures/AapsClient.md) i [statusna svjetla](#aaps-screens-status-lights) ostaju na vrhu zaslona. Ispod njih pomiču se samo grafovi.
 
-In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
+U vodoravnom položaju ili u malom prozoru (podijeljeni zaslon) gornja traka se nakon nekog vremena također sama sakrije. Povucite prema dolje na vrhu stupca da je ponovno prikažete.
 
 (aaps-screens-profile--target)=
 
 ### Odjeljak B - Blok statusa
 
-The status block is the top of the main screen:
+Blok statusa je gornji dio glavnog zaslona:
 
-* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
-* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
-* Beside BG, **IOB** and **COB** are shown as big numbers.
-* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+* **Oval profila** na vrhu prikazuje [način rada](#AapsScreens-loop-status) i vaš [trenutačni profil](#aaps-screens-current-profile).
+* **Krug GUK-a** prikazuje vaš zadnji GUK, a način rada nacrtan je oko njegove lijeve strane.
+* Pored GUK-a prikazuju se **IOB** i **COB** kao veliki brojevi.
+* Ispod njih manje oznake prikazuju što petlja radi s [inzulinom sada](#aaps-screens-iob-cob-basal-sens), [cilj](#aaps-screens-target) i [osjetljivost](#aaps-screens-iob-cob-basal-sens).
 
-On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+Na uskom zaslonu ili uz velik font sustava, IOB, COB i oznake pomiču se ispod kruga GUK-a. Oznake uvijek zadržavaju cijeli tekst: kada ne stanu pored GUK-a, prelaze u redak ispod njega.
 
 #### Trenutna glukoza u krvi
 
-Zadnje očitanje glukoze u krvi s vašeg CGM-a prikazuje se u velikom krugu lijevo, zajedno s razlikom prema prethodnom očitanju (delta) i starošću očitanja. When the reading is too old, the BG value is struck through.
+Zadnje očitanje glukoze u krvi s vašeg CGM-a prikazuje se u velikom krugu lijevo, zajedno s razlikom prema prethodnom očitanju (delta) i starošću očitanja. Kada je očitanje prestaro, vrijednost GUK-a je precrtana.
 
-The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
+Prsten oko vrijednosti prikazuje trend: izdiže se u vrh u smjeru u kojem se GUK kreće. Brz porast ili pad (dvostruka ili trostruka strelica) crta se kao dvije linije.
 
 Kada stigne novo očitanje, tanki sivi prsten unutar prstena GUK-a raste u smjeru kazaljke na satu od vrha dok **AAPS** računa. Kada je prsten potpun, IOB, COB i predviđanja usklađeni su s tim očitanjem.
 
@@ -64,27 +64,27 @@ Boja vrijednosti GUK-a pokazuje odnos prema zadanom [rasponu](#Preferences-range
 
 ![Status petlje](../images/main/main_loop_status.png)
 
-The running mode of the loop is shown in two places:
+Način rada petlje prikazuje se na dva mjesta:
 
-* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
-* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
+* **Oko kruga GUK-a**: strelica od crtica ide uz lijevu stranu kruga prema gore, u boji načina rada. Kada petlja ne radi (suspendirana, odspojena ili onemogućena), znak pauze zamjenjuje vrh strelice. Dok **AAPS** računa nakon novog očitanja, svjetlo se kreće duž strelice.
+* **Na početku ovala profila**: u [zatvorenoj petlji](#KeyAapsFeatures-ClosedLoop) oval prikazuje samo vaš profil, jer krug GUK-a već prikazuje petlju. U svakom drugom načinu rada vidite naziv načina rada, njegovo preostalo vrijeme ako ga ima i oznaku [scene](../DailyLifeWithAaps/Scenes.md) ako ga je pokrenula scena. Suspendirana petlja ili odspojena pumpa prikazuju se na obojenoj pozadini.
 
-The colors of the running modes:
+Boje načina rada:
 
-1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
-2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
-3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
-4. Red = loop disabled (not working permanently)
-5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
-6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+1. Zelena = [zatvorena petlja](#KeyAapsFeatures-ClosedLoop), petlja radi
+2. Ljubičasta = [zaštita od niske razine glukoze (LGS)](#KeyAapsFeatures-LGS)
+3. Plava = [otvorena petlja](#KeyAapsFeatures-OpenLoop)
+4. Crvena = petlja onemogućena (trajno ne radi)
+5. Crvena, sa znakom pauze = petlja suspendirana (privremeno pauzirana, ali bazalni inzulin se isporučuje) - preostalo vrijeme prikazano je u ovalu
+6. Siva, sa znakom pauze = pumpa odspojena (privremeno nema nikakve isporuke inzulina) - preostalo vrijeme prikazano je u ovalu
 
-In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+U zatvorenoj petlji mali trokut na donjem kraju strelice oko kruga GUK-a prikazuje stanje [SMB-a](#Open-APS-features-super-micro-bolus-smb). To je isti trokut kao SMB-ovi na grafu:
 
-* **filled** triangle: SMB is on and can be given now
-* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
-* **no** triangle: SMB is off
+* **ispunjen** trokut: SMB je uključen i može se isporučiti sada
+* **obrubljen** trokut (samo obris): SMB je uključen u vašim postavkama, ali ga nešto trenutačno ne dopušta (na primjer Cilj koji još nije ispunjen ili pumpa koja ne može davati SMB-ove)
+* **bez** trokuta: SMB je isključen
 
-Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. Sadržaj dijaloga ovisi o trenutnom stanju:
+Dodirnite **krug GUK-a** ili način rada na početku ovala da otvorite dijalog petlje. Sadržaj dijaloga ovisi o trenutnom stanju:
 
 * Dok petlja **radi** (zatvorena, otvorena ili LGS), možete promijeniti način rada (Zatvorena petlja, Zaštita od niske razine glukoze, Otvorena petlja ili Onemogući petlju), **suspendirati** petlju ili **odspojiti** pumpu na odabrano trajanje.
 * Dok je petlja **onemogućena**, možete je ponovno omogućiti odabirom načina rada ili odspojiti pumpu.
@@ -127,11 +127,11 @@ Petlja onemogućena:
 
 ![Glavni zaslon s onemogućenom petljom](../images/main/main_screen_loop_disabled.png)
 
-Loop suspended — the remaining time is shown in the pill:
+Petlja suspendirana — preostalo vrijeme prikazano je u ovalu:
 
 ![Glavni zaslon sa suspendiranom petljom](../images/main/main_screen_loop_suspended.png)
 
-Pump disconnected — the remaining time is shown in the pill. Gumbi za tretmane ostaju na alatnoj traci Brzo pokretanje, pa i dalje možete zabilježiti inzulin dan inzulinskom olovkom ili ugljikohidrate:
+Pumpa odspojena — preostalo vrijeme prikazano je u ovalu. Gumbi za tretmane ostaju na alatnoj traci Brzo pokretanje, pa i dalje možete zabilježiti inzulin dan inzulinskom olovkom ili ugljikohidrate:
 
 ![Glavni zaslon s odspojenom pumpom](../images/main/main_screen_pump_disconnected.png)
 
@@ -150,11 +150,11 @@ Nakon svakog odabira potrebna je potvrda.
     
     Crveni znak upozorenja znači da morate odmah reagirati: primate **dvostruke podatke GUK-a**, što sprječava petlju da ispravno radi. **AAPS** ne može pouzdano izračunati trend GUK-a iz dvostrukih očitanja, pa prestaje s korekcijama.
     
-    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
+    Ako je vaša petlja bila zatvorena, **AAPS** je prebacuje u način rada [Zaštita od niske razine glukoze (LGS)](#KeyAapsFeatures-LGS): strelica oko kruga GUK-a postaje ljubičasta, a oval prikazuje **LGS**.
     
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+      ![Dvostruki podaci GUK-a: ikona petlje LGS i prečac izvora GUK-a s crvenom oznakom upozorenja](../images/bg_warn_red.png)
     
-    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
+    Dodirnite krug GUK-a: kartica **Ograničenja** na vrhu navodi razlog: „BgQualityCheck: Način LGS zbog dvostrukih vrijednosti u izvoru GUK-a“.
     
       ![Dijalog načina rada: LGS zbog dvostrukih vrijednosti](../images/main/bg_doubled_constraint.png)
     
@@ -181,7 +181,7 @@ Međutim, kada ima puno duplikata, možda će biti lakše
 
     {admonition} Sami se vratite na zatvorenu petlju
     :class: important
-    **AAPS** se ne vraća sam na **Zatvorenu petlju** kada duplikati nestanu. Tap the BG circle on the main screen and select **Closed Loop** again.
+    **AAPS** se ne vraća sam na **Zatvorenu petlju** kada duplikati nestanu. Dodirnite krug GUK-a na glavnom zaslonu i ponovno odaberite **Zatvorena petlja**.
 
 ##### Ravni podaci GUK-a
 
@@ -195,16 +195,16 @@ Kada očitanja stižu u nepravilnim razmacima ili neka nedostaju, **AAPS** ponov
 
 #### Trenutni profil
 
-The current profile is displayed in the pill at the top, next to the star icon.
+Trenutačni profil prikazan je u ovalu na vrhu, pored ikone zvjezdice.
 
-Dodirnite naziv profila da otvorite [zaslon Profil](#aaps-screens-profile), gdje možete vidjeti detalje profila i [mijenjati profile](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
+Dodirnite naziv profila da otvorite [zaslon Profil](#aaps-screens-profile), gdje možete vidjeti detalje profila i [mijenjati profile](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Dok je [scena](../DailyLifeWithAaps/Scenes.md) aktivna, dodir umjesto toga otvara ploču **Scene**, gdje mijenjate postotak profila scene (pogledajte [Promjena aktivne scene](#scenes-change-running)).
 
 Da **promijenite postotak profila** (i njegovo trajanje), dodirnite naziv profila, a zatim dodirnite okrugli gumb **▶** (Aktiviraj) dolje desno na zaslonu Profil. U **AAPS-u** 3.x ovaj zaslon otvarao se dugim pritiskom na naziv profila; u **AAPS-u** 4 dugi pritisak ne radi ništa. Korak po korak: [Promjena postotka profila](#ProfileSwitch-change-percentage).
 
 ![Profil s aktivnom zamjenom profila](../images/main/main_profile_switch.png)
 
 1. Uobičajeni prikaz s aktivacijom standardnog profila.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
+2. Zamjena profila s postotkom od 90 % i preostalim trajanjem od 9 minuta — zvjezdica i naziv profila postaju žuti dok je privremena zamjena profila aktivna, a tamnija nijansa širi se preko ovala kako njezino vrijeme prolazi.
 3. Zamjena profila s vremenskim pomakom od 1 sata i preostalim trajanjem od 9 minuta.
 
 (aaps-screens-target)=
@@ -213,14 +213,14 @@ Da **promijenite postotak profila** (i njegovo trajanje), dodirnite naziv profil
 
 ![Preostalo trajanje privremenog cilja](../images/main/main_temp_target.png)
 
-The current target blood glucose level is shown in the target chip, under IOB and COB.
+Trenutačna ciljna razina glukoze u krvi prikazana je u oznaci cilja, ispod IOB-a i COB-a.
 
-Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
+Dodirnite oznaku cilja da otvorite zaslon **[Privremeni cilj](../DailyLifeWithAaps/TempTargets.md)**. Dok je [scena](../DailyLifeWithAaps/Scenes.md) aktivna, dodir umjesto toga otvara ploču **Scene**, gdje mijenjate cilj scene (pogledajte [Promjena aktivne scene](#scenes-change-running)).
 
 1. Uobičajeni prikaz: ciljni raspon zadan u vašem profilu.
 2. Ako je postavljen privremeni cilj, čip prikazuje ikonu korištenog predloška u njegovoj boji i preostalo vrijeme u minutama u zagradama.
 
-The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
+Oznake nemaju obojenu pozadinu. Oznaka privremenog cilja dobiva blijedu traku dok je privremeni cilj aktivan, a tamnija nijansa širi se preko nje kako vrijeme prolazi, kao traka napretka.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -241,21 +241,21 @@ Ako **AAPS** otkrije rezistenciju ili osjetljivost, cilj će se promijeniti u od
 
 ![Aktivni inzulin (IOB), aktivni ugljikohidrati (COB), bazal i osjetljivost](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
-    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
+1. **Aktivni inzulin**: aktivni inzulin (insulin on board) - količina aktivnog inzulina u vašem tijelu, prikazana kao velik broj pored GUK-a  
+    Vrijednost aktivnog inzulina bila bi nula kada bi radio samo vaš standardni bazal i kada ne bi bilo preostalog inzulina iz prethodnih bolusa. 
     * Aktivni inzulin može biti negativan ako je nedavno bilo razdoblja smanjenog bazala.
-    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
-    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
-    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
-3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
-4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. Ako petlja radi s drugom vrijednošću od zadnjeg rezultata Autosensa (na primjer zato što privremeni cilj mijenja vašu osjetljivost), dijalog prikazuje i tu vrijednost kao **Autosens u algoritmu**.
+    * Dodirnite IOB da vidite podjelu na inzulin iz bolusa i bazalni inzulin (prvi dijalog na slici — ovdje s negativnim IOB-om nakon razdoblja smanjenog bazala)
+2. **Aktivni UGH**: [aktivni ugljikohidrati (carbs on board)](../DailyLifeWithAaps/CobCalculation.md) - još neapsorbirani ugljikohidrati koje ste ranije pojeli, prikazani kao velik broj pored IOB-a 
+    * Ugljikohidrati koje ste unijeli za kasnije vrijeme još se ne računaju u COB. Prikazuju se na mjestu naziva COB, na primjer **50 g kasnije**.
+    * **spora apsorpcija** ispod vrijednosti COB-a znači da su se vaši ugljikohidrati tijekom više od četvrtine zadnjeg sata apsorbirali sporije nego što **AAPS** očekuje, pa COB može biti previsok. To je isto pravilo kao [upozorenje bolus kalkulatora](#AapsScreens-wrong-cob-detection).
+3. Oznaka **inzulin sada** prikazuje što petlja sada radi s inzulinom: malu ikonu, privremeni bazal kao postotak bazala iz vašeg profila (**100 %** kada radi bazal iz profila) i SMB isporučen u zadnjem izvođenju petlje, na primjer **0 % +0,4 J**. Ikona je malo područje IOB-a sa strelicom pored njega. Kada petlja dodaje inzulin (više bazala ili SMB), područje raste i strelica pokazuje **prema gore**. Kada petlja oduzima inzulin (manje bazala), područje pada i strelica pokazuje **prema dolje**. Bez promjene područje je ravno i blijedo, a znak jednakosti zamjenjuje strelicu.
+4. Oznaka **osjetljivosti** prikazuje rezultat [Autosensa](#Open-APS-features-autosens) riječima: **Rezistentno +5%** kada inzulin djeluje slabije nego što vaš profil očekuje (petlja koristi više), **Osjetljivo −10%** kada djeluje jače (petlja koristi manje), **Normalno** kada je razlika od vašeg profila manja od 5 % i **Isključeno** kada je Autosens isključen ili još nema rezultat. Dodirnite je za detalje (drugi dijalog na slici): dijalog počinje jednostavnom rečenicom, na primjer *Inzulin djeluje oko 5% slabije nego što vaš profil očekuje. Petlja koristi oko 5% više.*, a zatim prikazuje vrijednost Autosensa te ISF iz profila i efektivni ISF. Uz [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) podsjeća vas da se ISF koji se koristi mijenja i s vašim GUK-om. Ako petlja radi s drugom vrijednošću od zadnjeg rezultata Autosensa (na primjer zato što privremeni cilj mijenja vašu osjetljivost), dijalog prikazuje i tu vrijednost kao **Autosens u algoritmu**.
 
-The IOB dialog, opened by tapping IOB:
+Dijalog IOB, otvoren dodirom na IOB:
 
 ![Dijalog aktivnog inzulina s bolusnim i bazalnim aktivnim inzulinom](../images/main/main_chip_iob.png)
 
-Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Dodirnite oznaku inzulin sada da vidite privremenu bazalnu stopu koja je aktivna, kada je počela i koliko dugo traje:
 
 ![Dijalog privremenog bazala](../images/main/main_chip_temp_basal.png)
 
@@ -263,9 +263,9 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 #### Potrebni ugljikohidrati
 
-![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
+![Potrebni ugljikohidrati prikazani iznad vrijednosti COB-a](../images/main/main_screen_carbs_required.png)
 
-Prijedlozi za ugljikohidrate prikazuju se kada referentni dizajn otkrije da su potrebni ugljikohidrati. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
+Prijedlozi za ugljikohidrate prikazuju se kada referentni dizajn otkrije da su potrebni ugljikohidrati. Količina, na primjer **Potrebno 45 g**, zauzima mjesto naziva COB iznad vrijednosti COB-a. Ako ste unijeli i ugljikohidrate za kasnije vrijeme, prikazuju se potrebni ugljikohidrati, jer su oni ono što treba učiniti sada.
 
 To je situacija kada algoritam oref misli da vas ne može spasiti nultim privremenim bazalom i trebate ugljikohidrate da to popravite.
 
@@ -318,15 +318,15 @@ Graf prikazuje vašu glukozu u krvi (GUK) kako je očitana s vašeg uređaja za 
 
 Pomicanjem i zumiranjem s dva prsta na grafu mijenjate prikazano vremensko razdoblje.
 
-The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. Mreža se crta blijedim točkama. A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
+Zeleno područje prikazuje vaš [raspon za prikaz](#Preferences-range-for-visualization), između oznaka NISKO i VISOKO. Mreža se crta blijedim točkama. Vrijednost GUK-a nacrtana kao prsten, a ne kao ispunjena točka, procjena je koju je **AAPS** dodao da popuni prazninu između dva očitanja; njezina boja i dalje pokazuje nisko, u rasponu ili visoko.
 
 Ova informacija prikazuje se i na ovom grafu:
 
-* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
+* Bazal: nacrtan na dnu grafa, ispod oznake NISKO (pogledajte [Bazali](#aaps-screens-basals) u nastavku)
 * Ručni bolusi: plavi trokut tik iznad krivulje GUK-a, okrenut prema dolje na očitanje iz tog trenutka, s količinom inzulina
 * Unosi ugljikohidrata: narančasti trokut tik ispod krivulje GUK-a, okrenut prema gore na očitanje, s količinom ugljikohidrata. Obrok unesen s bolusom izgleda kao jedna oznaka koju očitanje dijeli na dva dijela.
 * Trokuti dolaze u tri veličine (mala, srednja, velika), ovisno o količini u usporedbi s najvećom u tom danu. Ako u to vrijeme nema očitanja GUK-a (prekid senzora), trokut se crta na dnu grafa.
-* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
+* Količina bolusa napisana je iznad njegova trokuta, a količina ugljikohidrata ispod njihova trokuta. Kada su oznake preblizu jedna drugoj, količina se može izostaviti: pritisnite i držite graf da je vidite.
 * [SMB-ovi](#Open-APS-features-super-micro-bolus-smb): mali, blijedoplavi trokuti koji stoje na donjem rubu grafa, okrenuti prema gore
 * Provjere GUK-a i kalibracije: crtaju se na svojoj izmjerenoj vrijednosti, s tom vrijednošću i točkastom linijom do krivulje senzora, tako da ih možete usporediti
 * Cilj kako je određen u profilu ili promijenjen privremenim ciljem: blaga siva traka
@@ -337,7 +337,7 @@ Tanka traka iznad grafa GUK-a prikazuje:
 * Status petlje: svijetla boja kada je [način rada](#AapsScreens-loop-status) bilo što osim zatvorene petlje: plava = otvorena petlja, ljubičasta = LGS, crvena = petlja onemogućena, žuta = petlja suspendirana, siva = pumpa odspojena, narančasta = superbolus. Povijest ovih promjena navedena je u [Načinu rada](#AapsScreens-running-mode)
 * Događaje kao što su najave, tjelovježba ili bilješke, kao sive ikone. Ikone koje bi se preklapale postaju jedna ikona s brojem događaja. Dodirnite ikonu ili boju da vidite što je to.
 
-The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
+Točke koje pokazuju gdje je **AAPS** morao pogađati apsorpciju ugljikohidrata (COB failover, pogledajte [Izračun aktivnih ugljikohidrata (COB)](../DailyLifeWithAaps/CobCalculation.md)) nalaze se na liniji COB-a na grafu COB-a.
 
 Dodirnite **provjeru GUK-a** na grafu da vidite njezinu vrijednost i bilješku, ako ste je napisali.
 
@@ -439,7 +439,7 @@ Za primjere ove logike odlučivanja sa stvarnim snimkama zaslona pogledajte [sce
 
 #### Bazali
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
+Bazal je nacrtan na dnu GUK grafa, u bljeđoj plavoj boji, tako da ostane ispod oznake NISKO: najviši bazal u prikazu doseže malo više od polovice visine oznake NISKO.
 
 **Puna plava** linija prikazuje isporuku bazala vaše pumpe i stvarnu isporuku kroz vrijeme. Područje ispod njega lagano je ispunjeno.
 
@@ -603,7 +603,7 @@ Donja navigacijska traka daje pristup sljedećem:
     
     ![Ploča Tretmani](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. **Olovka** na vrhu ploče otvara **Upravljanje → Scene**.
+* **Scene** — otvara ploču s aktivnom scenom ili [scenom Privremena](#scenes-ongoing) na vrhu, zatim s vašim [scenama](../DailyLifeWithAaps/Scenes.md) i pravilima **Automatizacije** označenima kao **Radnja korisnika**. Pokrećete ih odavde; stavke koje se trenutačno ne mogu pokrenuti zasivljene su, uz navedeni razlog. **Olovka** na vrhu ploče otvara **Upravljanje → Scene**.
 
 * **Upravljanje** — središte za sve čime upravljate u **AAPS-u**: Profil, Postavke inzulina, Privremeni cilj, Brzi kalkulator, Scene, Automatizacija, Hrana, Rotacija mjesta primjene, Pumpa i Ovlašteni klijenti. Ispod njih su radnje za uređaje i bazal, kao što su Umetanje senzora i Privremeni bazal. Neke se stavke pojavljuju samo kada vrijede za vašu postavu — na primjer, Punjenje i zamjena baterije ovise o vašoj pumpi, a Privremeni bazal, Produženi bolus i unosi Careportala skriveni su u [jednostavnom načinu rada](#preferences-simple-mode):
     
