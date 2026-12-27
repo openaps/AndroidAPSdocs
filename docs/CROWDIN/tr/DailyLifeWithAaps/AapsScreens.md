@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Ana ekran
 
@@ -58,7 +60,9 @@ KŞ değerinin rengi, tanımlanan [aralığa](#Preferences-range-for-visualizati
 
 ![Aralık içinde KŞ dairesi, yeşil](../images/main/Home_Delta.png) ![Aralığın üstünde KŞ dairesi, sarı](../images/main/Home_Delta_high.png) ![Aralığın altında KŞ dairesi, kırmızı](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Döngü durumu
 
@@ -137,31 +141,37 @@ Pompa bağlantısı kesildi — kalan süre çubukta gösterilir. Tedavi düğme
 
 Her seçimden sonra bir onay gerekir.
 
-```{admonition} Alarm: pompa sıfır geçici bazalı kabul etmedi :class: warning Pompanın bağlantısı kesilmişken **AAPS** pompada sıfır geçici bazal tutar ve eksikse yeniden ayarlar. Bu 10 dakika sonra hâlâ başarısız olursa **AAPS** acil bir alarm verir: *"Pompa sıfır geçici bazalı kabul etmedi. Hâlâ bazal insülin veriyor olabilir. Pompayı kontrol edin."* Alarm, sıfır geçici bazal ayarlanana veya bağlantı kesme bitene kadar her 15 dakikada bir tekrarlanır. Bu alarmı görürseniz pompanızı kontrol edin: **AAPS** bağlantının kesildiğini gösterse de pompa bazal insülin veriyor olabilir.
+```{warning}
+**Alarm: pompa sıfır geçici bazalı kabul etmedi**
 
-    <br />Not: Sunulan modlar [Görevler](../SettingUpAaps/CompletingTheObjectives.md) içindeki ilerlemenize bağlıdır — Kapalı Döngü ve LGS ancak görevleri tamamladıkça kullanılabilir hale gelir.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### KŞ uyarı işareti
-    
-    **AAPS** aldığı KŞ ölçümlerinde bir sorun algılarsa, ana ekranın alt çubuğunda KŞ kaynağınıza giden bir kısayol (kaynağın adını taşır, örneğin **xDrip+ KŞ**) kırmızı bir uyarı rozetiyle görünür. [KŞ kaynağı ekranını](#aaps-screens-bg-source) açmak için ona dokunun.
-    
-    ##### Yinelenen KŞ verileri
-    
-    Kırmızı uyarı işareti, hemen harekete geçmeniz gerektiğini bildirir: **Yinelenen KŞ verileri** alıyorsunuz ve bu, döngünün işini doğru yapmasını engeller. **AAPS** yinelenen ölçümlerden KŞ eğiliminizi güvenilir şekilde hesaplayamaz, bu yüzden düzeltme yapmayı durdurur.
-    
-    Döngünüz kapalıysa **AAPS** onu [Düşük Glikoz Duraklatma (LGS)](#KeyAapsFeatures-LGS) moduna geçirir: KŞ dairesinin çevresindeki ok mora döner ve çubukta **LGS** görünür.
-    
-      ![Yinelenen KŞ verisi: LGS döngü simgesi ve kırmızı uyarı rozetli KŞ kaynağı kısayolu](../images/bg_warn_red.png)
-    
-    KŞ dairesine dokunun: en üstteki **Kısıtlamalar** kartı nedenini söyler: "BgQualityCheck: KŞ kaynağında yinelenen değerler nedeniyle LGS modu".
-    
-      ![Çalışma modu iletişim kutusu: iki katına çıkmış değerler nedeniyle LGS](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Döngünüz Düşük Glikoz Duraklatma modunda çalışıyor
-    :class: note
-    Döngünüz çalışmaya devam eder, ancak yalnızca sizi düşük şekerlere karşı korumak için: **AAPS** bazalınızı yine azaltabilir veya durdurabilir, ancak bu sorunu çözene kadar hiç düzeltme insülini vermez!
-    
+Pompanın bağlantısı kesilmişken **AAPS** pompada sıfır geçici bazal tutar ve eksikse yeniden ayarlar. Bu 10 dakika sonra hâlâ başarısız olursa **AAPS** acil bir alarm verir: *"Pompa sıfır geçici bazalı kabul etmedi. Hâlâ bazal insülin veriyor olabilir. Pompayı kontrol edin."* Alarm, sıfır geçici bazal ayarlanana veya bağlantı kesme bitene kadar her 15 dakikada bir tekrarlanır. Bu alarmı görürseniz pompanızı kontrol edin: **AAPS** bağlantının kesildiğini gösterse de pompa bazal insülin veriyor olabilir.
+```
+
+Not: Sunulan modlar [Görevler](../SettingUpAaps/CompletingTheObjectives.md) içindeki ilerlemenize bağlıdır — Kapalı Döngü ve LGS ancak görevleri tamamladıkça kullanılabilir hale gelir.
+
+(aaps-screens-bg-warning-sign)=
+
+#### KŞ uyarı işareti
+
+**AAPS** aldığı KŞ ölçümlerinde bir sorun algılarsa, ana ekranın alt çubuğunda KŞ kaynağınıza giden bir kısayol (kaynağın adını taşır, örneğin **xDrip+ KŞ**) kırmızı bir uyarı rozetiyle görünür. [KŞ kaynağı ekranını](#aaps-screens-bg-source) açmak için ona dokunun.
+
+##### Yinelenen KŞ verileri
+
+Kırmızı uyarı işareti, hemen harekete geçmeniz gerektiğini bildirir: **Yinelenen KŞ verileri** alıyorsunuz ve bu, döngünün işini doğru yapmasını engeller. **AAPS** yinelenen ölçümlerden KŞ eğiliminizi güvenilir şekilde hesaplayamaz, bu yüzden düzeltme yapmayı durdurur.
+
+Döngünüz kapalıysa **AAPS** onu [Düşük Glikoz Duraklatma (LGS)](#KeyAapsFeatures-LGS) moduna geçirir: KŞ dairesinin çevresindeki ok mora döner ve çubukta **LGS** görünür.
+
+![Yinelenen KŞ verisi: LGS döngü simgesi ve kırmızı uyarı rozetli KŞ kaynağı kısayolu](../images/bg_warn_red.png)
+
+KŞ dairesine dokunun: en üstteki **Kısıtlamalar** kartı nedenini söyler: "BgQualityCheck: KŞ kaynağında yinelenen değerler nedeniyle LGS modu".
+
+![Çalışma modu iletişim kutusu: iki katına çıkmış değerler nedeniyle LGS](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Döngünüz Düşük Glikoz Duraklatma modunda çalışıyor**
+
+Döngünüz çalışmaya devam eder, ancak yalnızca sizi düşük şekerlere karşı korumak için: **AAPS** bazalınızı yine azaltabilir veya durdurabilir, ancak bu sorunu çözene kadar hiç düzeltme insülini vermez!
+```
 
 Neden yinelenen KŞ verileri aldığınızı bulmanız gerekiyor:
 
@@ -179,9 +189,11 @@ Ancak, çok sayıda kopya olduğunda, aşağıdakileri yapmak daha kolay olabili
 * bakım menüsünde veritabanınızı sıfırlayın ve
 * [ayarlarınızı](../Maintenance/ExportImportSettings.md) tekrar içe aktarın
 
-    {admonition} Kapalı Döngü'ye kendiniz geri dönün
-    :class: important
-    Yinelenen veriler gittikten sonra **AAPS** kendiliğinden **Kapalı Döngü**'ye geri dönmez. Ana ekranda KŞ dairesine dokunun ve yeniden **Kapalı Döngü** seçin.
+```{important}
+**Kapalı Döngü'ye kendiniz geri dönün**
+
+Yinelenen veriler gittikten sonra **AAPS** kendiliğinden **Kapalı Döngü**'ye geri dönmez. Ana ekranda KŞ dairesine dokunun ve yeniden **Kapalı Döngü** seçin.
+```
 
 ##### Düz KŞ verileri
 
@@ -451,7 +463,9 @@ Bazal, KŞ grafiğinin altında daha soluk bir mavi ile çizilir ve böylece DÜ
 
 Başka hiçbir etken (karbonhidrat gibi) yoksa, vücudunuzdaki insülinin KŞ'de yol açması beklenen düşüşe dayanır.
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Bölüm E - Ek grafikler
 
@@ -623,7 +637,9 @@ Alt çubuğun üstünde, sağda bir **bildirim balonu** görünebilir. Balon **A
 
 ![Bir mesaj ve Kapat düğmesi olan bildirim paneli](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Bolus Sihirbazı
 
