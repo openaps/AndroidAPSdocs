@@ -77,6 +77,7 @@ O telefone principal já não aceita tratamentos, alvos temporários, alteraçõ
   - [Watchface de visão geral](#wearos-overview-watchface): uma watchface simples, parecida com o ecrã principal do telefone
   - As watchfaces são cartões com uma pré-visualização no ecrã **Android Wear** do telefone ([a watchface que o AAPS instala](#wearos-aaps-v4-watchface))
   - Nova complicação **Reservatório** ([Complicações](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Alterado**
 
