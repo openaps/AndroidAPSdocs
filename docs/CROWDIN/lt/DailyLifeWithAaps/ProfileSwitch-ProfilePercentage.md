@@ -18,35 +18,42 @@ Kodėl verta naudoti **profilio procentą**, o ne laikiną valandinę bazę? Kad
 
 Turite turėti bent vieną išsaugotą **profilį**. **Profilio procentas** visada taikomas per **profilio keitimą**: dar kartą aktyvuojate **profilį**, šįkart nurodydami procentą.
 
-```{admonition} Pereinate iš AAPS 3? :class: note Ilgai paspaudus profilio pavadinimą, profilio keitimo dialogas nebeatsidaro. **Bakstelėkite** profilio pavadinimą, tada apačioje dešinėje esantį apvalų **▶** mygtuką: atsidarys tie patys nustatymai (procentas, trukmė, laikinas tikslas „Sportas“).
+```{note}
+**Pereinate iš AAPS 3?**
 
-    <br />1. Pagrindiniame ekrane **bakstelėkite profilio pavadinimą** (šalia žvaigždutės piktogramos). Atsidarys [profilio ekranas](#ProfileSwitch-manage-v4) su veikiančio **profilio** kortele, pažymėta **AKTYVUS**.
+Ilgai paspaudus profilio pavadinimą, profilio keitimo dialogas nebeatsidaro. **Bakstelėkite** profilio pavadinimą, tada apačioje dešinėje esantį apvalų **▶** mygtuką: atsidarys tie patys nustatymai (procentas, trukmė, laikinas tikslas „Sportas“).
+```
+
+1. Pagrindiniame ekrane **bakstelėkite profilio pavadinimą** (šalia žvaigždutės piktogramos). Atsidarys [profilio ekranas](#ProfileSwitch-manage-v4) su veikiančio **profilio** kortele, pažymėta **AKTYVUS**.
     
-       ![Bakstelėkite profilio pavadinimą pagrindiniame ekrane, kad atidarytumėte profilio ekraną](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Bakstelėkite profilio pavadinimą pagrindiniame ekrane, kad atidarytumėte profilio ekraną](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Jei norite palikti tą patį **profilį**, palikite pasirinktą kortelę **AKTYVUS**. Jei tuo pačiu metu norite pakeisti **profilį**, perbraukite iki kitos kortelės.
+
+3. Apačioje dešinėje bakstelėkite apvalų **▶** mygtuką (**Aktyvuoti**). Atsidarys ekranas **Aktyvuoti**.
+4. Lauke **Procentais** nustatykite reikšmę mygtukais **−** / **+** (po 5 %) arba įrašykite ją (nuo 30 iki 250 %). Lauke iš pradžių visada rodoma **100 %**: jis nerodo dabar taikomo procento. Pavyzdžiui, įrašykite **80**, kad insulino būtų 20 % mažiau, arba **120**, kad jo būtų 20 % daugiau.
+5. Lauke **Trukmė** nustatykite laiką minutėmis:
     
-    2. Jei norite palikti tą patį **profilį**, palikite pasirinktą kortelę **AKTYVUS**. Jei tuo pačiu metu norite pakeisti **profilį**, perbraukite iki kitos kortelės.
-    3. Apačioje dešinėje bakstelėkite apvalų **▶** mygtuką (**Aktyvuoti**). Atsidarys ekranas **Aktyvuoti**.
-    4. Lauke **Procentais** nustatykite reikšmę mygtukais **−** / **+** (po 5 %) arba įrašykite ją (nuo 30 iki 250 %). Lauke iš pradžių visada rodoma **100 %**: jis nerodo dabar taikomo procento. Pavyzdžiui, įrašykite **80**, kad insulino būtų 20 % mažiau, arba **120**, kad jo būtų 20 % daugiau.
-    5. Lauke **Trukmė** nustatykite laiką minutėmis:
-       * **0** palieka naują procentą galioti, kol dar kartą atliksite **profilio keitimą**;
-       * bet kuri kita reikšmė nutraukia pakeitimą po nurodyto laiko, ir **AAPS** grįžta prie anksčiau veikusio **profilio**.
+    - **0** palieka naują procentą galioti, kol dar kartą atliksite **profilio keitimą**;
+    - bet kuri kita reikšmė nutraukia pakeitimą po nurodyto laiko, ir **AAPS** grįžta prie anksčiau veikusio **profilio**.
     
-       ![Ekrane Aktyvuoti nustatyta 80 % 60 minučių](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Ekrane Aktyvuoti nustatyta 80 % 60 minučių](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Ekrano apačioje bakstelėkite **▶ Aktyvuoti**. Patikrinkite suvestinę dialoge **Profilio keitimas** ir bakstelėkite **OK**.
     
-    6. Ekrano apačioje bakstelėkite **▶ Aktyvuoti**. Patikrinkite suvestinę dialoge **Profilio keitimas** ir bakstelėkite **OK**.
-    
-       ![Patvirtinimo dialogas – profilis, procentas ir trukmė](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Grįžus į pagrindinį ekraną, prie profilio pavadinimo rodomas procentas ir likęs laikas, pavyzdžiui, *Normal (80%) (59')*. Kol vyksta ribotos trukmės profilio keitimas, pavadinimas būna geltonas. Žvaigždutė gliukozės grafike žymi šį profilio keitimą. Žr. [pagrindinį ekraną](#aaps-screens-profile--target).
-    
-    ![Pagrindinis ekranas, kai taikomas 80 % profilio keitimas](../images/v4/Profiles/profile_switch_running.png)
-    
-    Jei norite **grįžti prie 100 %** anksčiau, pakartokite veiksmus: lauke **Procentais** palikite 100, o lauke **Trukmė** – 0.
-    
-    ```{admonition} Procentai vienu bakstelėjimu
-    :class: tip
-    Jei dažnai naudojate tą patį procentą (sportuodami, sirgdami), pridėkite [profilio spartųjį mygtuką](#profile-shortcuts) į QuickLaunch įrankių juostą arba sukurkite [scenarijų](Scenes.md). Abu būdai vienu bakstelėjimu pritaiko profilį su iš anksto nustatytu procentu ir trukme.
-    
+    ![Patvirtinimo dialogas – profilis, procentas ir trukmė](../images/v4/Profiles/profile_activate_confirm.png)
+
+Grįžus į pagrindinį ekraną, prie profilio pavadinimo rodomas procentas ir likęs laikas, pavyzdžiui, *Normal (80%) (59')*. Kol vyksta ribotos trukmės profilio keitimas, pavadinimas būna geltonas. Žvaigždutė gliukozės grafike žymi šį profilio keitimą. Žr. [pagrindinį ekraną](#aaps-screens-profile--target).
+
+![Pagrindinis ekranas, kai taikomas 80 % profilio keitimas](../images/v4/Profiles/profile_switch_running.png)
+
+Jei norite **grįžti prie 100 %** anksčiau, pakartokite veiksmus: lauke **Procentais** palikite 100, o lauke **Trukmė** – 0.
+
+```{tip}
+**Procentai vienu bakstelėjimu**
+
+Jei dažnai naudojate tą patį procentą (sportuodami, sirgdami), pridėkite [profilio spartųjį mygtuką](#profile-shortcuts) į QuickLaunch įrankių juostą arba sukurkite [scenarijų](Scenes.md). Abu būdai vienu bakstelėjimu pritaiko profilį su iš anksto nustatytu procentu ir trukme.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Apačioje yra **pasirinktam** profiliui skirti mygtukai **➕ Pridėti**, **✏�
 
 **⧉ Klonuoti** naudoja dviejų kvadratų piktogramą, dažnai reiškiančią *kopijavimą*, tačiau čia nieko įklijuoti nereikia: kopija sukuriama vienu veiksmu. Patvirtinkite *Klonuoti profilį „Normal“?*, ir naujas profilis pavadinimu *Normal kopija* (arba *Normal kopija 2*, jei toks pavadinimas jau naudojamas) pridedamas karuselės gale ir pasirenkamas – jį galima iš karto **✏️ Redaguoti** (ten galite jį ir pervadinti). Tai nėra tas pats, kas ankstesnio **profilio keitimo** klonavimas iš terapijos istorijos: tada sukuriamas naujas profilis, *kuriam jau pritaikytas procentas ir laiko perstūmimas*. Žr. [Išsaugoti profilio keitimą vėlesniam naudojimui](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Matote tik mygtuką ▶ Aktyvuoti?** Jūsų nustatymai apsaugoti, todėl ekranas atidaromas tik skaitymo režimu. Viršutinėje juostoje bakstelėkite **✏️ pieštuko** piktogramą ir įveskite nustatymų slaptažodį. Žr. [Nustatymų apsauga dabar užrakina ir valdymo ekranus](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Matote tik mygtuką ▶ Aktyvuoti?** Jūsų nustatymai apsaugoti, todėl ekranas atidaromas tik skaitymo režimu. Viršutinėje juostoje bakstelėkite **✏️ pieštuko** piktogramą ir įveskite nustatymų slaptažodį. Žr. [Nustatymų apsauga dabar užrakina ir valdymo ekranus](#v4changes-read-only-management).
 
 ### Profilių eilės keitimas
 
@@ -96,14 +105,19 @@ Jei pasirinktu procentu apskaičiuota valandinė bazė nesuderinama su jūsų po
 
 Bakstelėkite **▶ Aktyvuoti**, tada patvirtinimo dialoge – **OK**. Veikiančio profilio kortelė tada pažymima žyma **AKTYVUS**.
 
-```{admonition} Pompa gali apvalinti valandinę bazę :class: note Kiekviena pompa valandinę bazę gali tiekti tik savo žingsniais (pavyzdžiui, po 0,05 V/val.), todėl ji apvalina jūsų **profilio** valandinę bazę. Tada **AAPS** naudoja valandinę bazę, kurią pompa iš tikrųjų tiekia, todėl AIO ir BPD lieka teisingi. Jei per parą pompa tiekia šiek tiek daugiau arba mažiau insulino nei nurodyta jūsų **profilyje**, pranešimas *„Bazės profilis pompoje atnaujintas“* parodo skirtumą, pavyzdžiui, *„per parą suleis 10,00 V vietoj 10,12 V“*.
+```{note}
+**Pompa gali apvalinti valandinę bazę**
+
+Kiekviena pompa valandinę bazę gali tiekti tik savo žingsniais (pavyzdžiui, po 0,05 V/val.), todėl ji apvalina jūsų **profilio** valandinę bazę. Tada **AAPS** naudoja valandinę bazę, kurią pompa iš tikrųjų tiekia, todėl AIO ir BPD lieka teisingi. Jei per parą pompa tiekia šiek tiek daugiau arba mažiau insulino nei nurodyta jūsų **profilyje**, pranešimas *„Bazės profilis pompoje atnaujintas“* parodo skirtumą, pavyzdžiui, *„per parą suleis 10,00 V vietoj 10,12 V“*.
 
 Jei pompa praneša valandinę bazę, kuri labai skiriasi nuo jūsų **profilio**, **AAPS** palieka **profilio** valandinę bazę ir paprašo patikrinti valandinę bazę pompoje.
+```
 
-    <br />```{admonition} Su procentu ir laiko perstūmimu vieno profilio pakanka daugeliui situacijų
-    :class: note
-    Užuot kūrę daug panašių profilių, turėkite vieną pagrindinį profilį ir pasikartojančioms situacijoms (ligai, sportui, kelionėms) taikykite kitokį **procentą** arba **laiko perstūmimą**. Būtent tai automatizuoja [scenarijai](Scenes.md).
-    
+```{note}
+**Su procentu ir laiko perstūmimu vieno profilio pakanka daugeliui situacijų**
+
+Užuot kūrę daug panašių profilių, turėkite vieną pagrindinį profilį ir pasikartojančioms situacijoms (ligai, sportui, kelionėms) taikykite kitokį **procentą** arba **laiko perstūmimą**. Būtent tai automatizuoja [scenarijai](Scenes.md).
+```
 
 Profilį galima pakeisti ne tik šiame ekrane. Tą patį profilio keitimą taip pat galima pradėti **Wear OS laikrodžiu**, susietu **klientu** (žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md)), **[scenarijumi](Scenes.md)** arba **Automatizacijos** taisykle.
 
