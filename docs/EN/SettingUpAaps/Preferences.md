@@ -531,7 +531,7 @@ After 4 weeks you will be notified the password is about to expire. During a gra
 manually exporting settings from the maintenance menu.
 
 After the grace period of 1 week has passed the stored password expires and any automated settings export will abort while notifying the user, asking
-to reenter the password. [(**Automated settings exports**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) will be logged
+to reenter the password. [(**Automated settings exports**)](#automating-preference-settings-export) will be logged
 to the **AAPS** 'Careportal' and 'User entry' lists under Treatments.
 
 After enabling this option, make sure to perform a manual settings export, where you will be requested for your password, so that **AAPS** can store it.
