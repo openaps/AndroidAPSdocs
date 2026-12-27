@@ -32,9 +32,11 @@ Android可能会将手机置于睡眠模式。检查你的手机电源选项中�
 
 针对Azure连接问题的临时解决方案：在应用设置中将HTTP协议设为2.0，并启用Websockets
 
-    {admonition} 远程控制需要 websockets
-    :class: important
-    在两部手机上，websockets 都是 **AAPSClient** 远程控制的**必要条件**。主手机仅在**允许客户端控制**开启时使用 websocket。如果 websocket 连接不断断开，远程控制就无法工作。数据同步仍然可以进行，但会更慢。您的 Nightscout 主机服务必须支持 websockets。
+```{important}
+**远程控制需要 websockets**
+
+在两部手机上，websockets 都是 **AAPSClient** 远程控制的**必要条件**。主手机仅在**允许客户端控制**开启时使用 websocket。如果 websocket 连接不断断开，远程控制就无法工作。数据同步仍然可以进行，但会更慢。您的 Nightscout 主机服务必须支持 websockets。
+```
 
 * Nightscout中无血糖读数
 
