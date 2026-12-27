@@ -55,7 +55,9 @@ Per a un botó en mode **Calculadora**, trieu quines dades fa servir el càlcul:
 
 ## Validesa: quan apareix el botó
 
-(quickwizard_validity)= L'**Interval de temps vàlid** (*Des de / Fins a*) controla **quan** es mostra i es pot fer servir un assistent ràpid. Un botó configurat, per exemple, de **06:00–10:00** només apareix al matí. Així un assistent ràpid d'*Esmorzar* no omple la pantalla (ni es prem per error) a l'hora de sopar. Fora del seu interval, el botó s'amaga del full **Tractaments** i de la barra [Accés ràpid](QuickLaunch.md). Un botó de la barra no s'elimina: torna a aparèixer quan l'interval torna a començar.
+(quickwizard_validity)=
+
+L'**Interval de temps vàlid** (*Des de / Fins a*) controla **quan** es mostra i es pot fer servir un assistent ràpid. Un botó configurat, per exemple, de **06:00–10:00** només apareix al matí. Així un assistent ràpid d'*Esmorzar* no omple la pantalla (ni es prem per error) a l'hora de sopar. Fora del seu interval, el botó s'amaga del full **Tractaments** i de la barra [Accés ràpid](QuickLaunch.md). Un botó de la barra no s'elimina: torna a aparèixer quan l'interval torna a començar.
 
 Quan l'interval de temps vàlid és de menys de 4 hores, el botó també s'amaga durant 30 minuts després de fer-lo servir, perquè no s'introdueixi el mateix àpat dues vegades per error.
 
