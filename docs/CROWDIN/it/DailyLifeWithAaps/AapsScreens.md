@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## La schermata principale
 
@@ -58,7 +60,9 @@ Il colore del valore di glicemia indica lo stato rispetto all'[intervallo](#Pref
 
 ![Cerchio della glicemia nell'intervallo, verde](../images/main/Home_Delta.png) ![Cerchio della glicemia sopra l'intervallo, giallo](../images/main/Home_Delta_high.png) ![Cerchio della glicemia sotto l'intervallo, rosso](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Stato loop
 
@@ -137,31 +141,37 @@ Micro disconnesso — il tempo che resta è mostrato nella pillola. I pulsanti d
 
 Dopo ogni selezione serve una conferma.
 
-```{admonition} Allarme: il micro non ha accettato la basale temporanea a zero :class: warning Mentre il micro è disconnesso, **AAPS** mantiene sul micro una basale temporanea a zero e la imposta di nuovo se manca. Se dopo 10 minuti non funziona ancora, **AAPS** lancia un allarme urgente: *"Il micro non ha accettato la basale temporanea pari a zero. Potrebbe ancora erogare insulina basale. Controlla il micro."* L'allarme si ripete ogni 15 minuti finché la basale temporanea a zero non è impostata o la disconnessione non termina. Se lo vedi, controlla il micro: potrebbe erogare insulina basale anche se **AAPS** lo mostra come disconnesso.
+```{warning}
+**Allarme: il micro non ha accettato la basale temporanea a zero**
 
-    <br />Nota: le modalità offerte dipendono dai tuoi progressi negli [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md): Loop chiuso e LGS diventano disponibili solo man mano che li completi.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Segnale di avviso della glicemia
-    
-    Se **AAPS** rileva un problema nelle glicemie che riceve, nella barra in basso della schermata principale compare, con un badge rosso di avviso, una scorciatoia alla tua sorgente glicemia (con il suo nome, per esempio **BG xDrip+**). Toccala per aprire la [schermata della Sorgente Glicemia](#aaps-screens-bg-source).
-    
-    ##### Dati glicemici duplicati
-    
-    Il segnale rosso di avviso ti chiede di agire subito: stai ricevendo **dati glicemici duplicati**, che impediscono al loop di lavorare bene. **AAPS** non riesce a calcolare in modo affidabile l'andamento della glicemia con letture duplicate, quindi smette di correggere.
-    
-    Se il tuo loop era chiuso, **AAPS** lo passa alla modalità [Sospensione a glicemia bassa (LGS)](#KeyAapsFeatures-LGS): la freccia intorno al cerchio della glicemia diventa viola e la pillola mostra **LGS**.
-    
-      ![Dati della glicemia duplicati: icona del loop LGS e scorciatoia della sorgente glicemia con un badge di avviso rosso](../images/bg_warn_red.png)
-    
-    Tocca il cerchio della glicemia: la scheda **Vincoli** in alto ti dice il perché: "BgQualityCheck: Modalità LGS a causa di valori raddoppiati nella sorgente di glicemia".
-    
-      ![Finestra della modalità di esecuzione: LGS per valori doppi](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Il tuo loop è in Sospensione a glicemia bassa
-    :class: note
-    Il tuo loop continua a funzionare, ma solo per proteggerti dalle ipoglicemie: **AAPS** può ancora ridurre o sospendere la tua basale, ma non erogherà insulina di correzione finché non risolvi il problema!
-    
+Mentre il micro è disconnesso, **AAPS** mantiene sul micro una basale temporanea a zero e la imposta di nuovo se manca. Se dopo 10 minuti non funziona ancora, **AAPS** lancia un allarme urgente: *"Il micro non ha accettato la basale temporanea pari a zero. Potrebbe ancora erogare insulina basale. Controlla il micro."* L'allarme si ripete ogni 15 minuti finché la basale temporanea a zero non è impostata o la disconnessione non termina. Se lo vedi, controlla il micro: potrebbe erogare insulina basale anche se **AAPS** lo mostra come disconnesso.
+```
+
+Nota: le modalità offerte dipendono dai tuoi progressi negli [Obiettivi](../SettingUpAaps/CompletingTheObjectives.md): Loop chiuso e LGS diventano disponibili solo man mano che li completi.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Segnale di avviso della glicemia
+
+Se **AAPS** rileva un problema nelle glicemie che riceve, nella barra in basso della schermata principale compare, con un badge rosso di avviso, una scorciatoia alla tua sorgente glicemia (con il suo nome, per esempio **BG xDrip+**). Toccala per aprire la [schermata della Sorgente Glicemia](#aaps-screens-bg-source).
+
+##### Dati glicemici duplicati
+
+Il segnale rosso di avviso ti chiede di agire subito: stai ricevendo **dati glicemici duplicati**, che impediscono al loop di lavorare bene. **AAPS** non riesce a calcolare in modo affidabile l'andamento della glicemia con letture duplicate, quindi smette di correggere.
+
+Se il tuo loop era chiuso, **AAPS** lo passa alla modalità [Sospensione a glicemia bassa (LGS)](#KeyAapsFeatures-LGS): la freccia intorno al cerchio della glicemia diventa viola e la pillola mostra **LGS**.
+
+![Dati della glicemia duplicati: icona del loop LGS e scorciatoia della sorgente glicemia con un badge di avviso rosso](../images/bg_warn_red.png)
+
+Tocca il cerchio della glicemia: la scheda **Vincoli** in alto ti dice il perché: "BgQualityCheck: Modalità LGS a causa di valori raddoppiati nella sorgente di glicemia".
+
+![Finestra della modalità di esecuzione: LGS per valori doppi](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Il tuo loop è in Sospensione a glicemia bassa**
+
+Il tuo loop continua a funzionare, ma solo per proteggerti dalle ipoglicemie: **AAPS** può ancora ridurre o sospendere la tua basale, ma non erogherà insulina di correzione finché non risolvi il problema!
+```
 
 Devi capire perché ricevi glicemie duplicate:
 
@@ -179,9 +189,11 @@ Tuttavia, quando i duplicati sono molti, può essere più facile
 * reimposta il database nel menu Manutenzione e
 * [importa di nuovo le tue impostazioni](../Maintenance/ExportImportSettings.md)
 
-    {admonition} Torna tu al Loop chiuso
-    :class: important
-    **AAPS** non torna da solo al **Loop chiuso** quando i duplicati sono spariti. Tocca il cerchio della glicemia nella schermata principale e seleziona di nuovo **Loop chiuso**.
+```{important}
+**Torna tu al Loop chiuso**
+
+**AAPS** non torna da solo al **Loop chiuso** quando i duplicati sono spariti. Tocca il cerchio della glicemia nella schermata principale e seleziona di nuovo **Loop chiuso**.
+```
 
 ##### Dati glicemici piatti
 
@@ -451,7 +463,9 @@ La linea **gialla sottile** mostra l'attività dell'insulina.
 
 Si basa sul calo di glicemia atteso dall'insulina presente nel tuo corpo, se non ci fossero altri fattori (come i carboidrati).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Sezione E - Grafici aggiuntivi
 
@@ -623,7 +637,9 @@ Tocca la bolla per aprire il pannello delle **Notifiche**. Ogni messaggio mostra
 
 ![Pannello delle notifiche con un messaggio e il suo pulsante Ignora](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Calcolatore
 
