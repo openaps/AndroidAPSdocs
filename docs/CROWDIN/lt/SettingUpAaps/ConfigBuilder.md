@@ -14,12 +14,12 @@
 
 ![Viršutinis kairysis meniu su punktu Konfigūracija](../images/v4/Configuration/configuration_menu.png)
 
-Įskiepiai sugrupuoti pagal **kategorijas**, pavyzdžiui, _Glodinimas_, _Kalibravimas_, _Jautrumo nustatymas_, _DKS_, _Ryšys_ ir _Bendrieji_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
+Įskiepiai sugrupuoti pagal **kategorijas**, pavyzdžiui, _Glodinimas_, _Kalibravimas_, _Jautrumo nustatymas_, _DKS_, _Ryšys_ ir _Bendrieji_. Kiekviena kategorija yra kortelė. Kategorijos pavadinimas yra maža etiketė kortelės viršuje, o kiekvienas **įjungtas** įskiepis po ja turi savo eilutę dideliu tekstu (pvz., _DKS → OpenAPS SMB_). Kai įjungta daugiau nei trys įskiepiai, eilutė **+N** rodo, kiek jų yra daugiau. Kategorijoje be įjungto įskiepio rodoma _Nėra_.
 
-- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
+- Bakstelėkite **įskiepio eilutę**, kad iš karto atidarytumėte tą įskiepį: jo ekraną arba, jei ekrano jis neturi, jo nustatymus.
+- Bakstelėkite kortelės **keitimo mygtuką**, kad atidarytumėte kategoriją, kurioje įjungiate arba išjungiate įskiepius.
 
-The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
+Ekranas **Konfigūracija** ir įskiepiai atidaromi be nustatymų slaptažodžio. Jei jūsų nustatymai [apsaugoti](#Preferences-settings-protection), slaptažodžio prašoma bakstelėjus keitimo mygtuką, nes būtent ten perjungiami įskiepiai.
 
 ![Konfigūracijos ekranas su įskiepių kategorijomis](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Punktai **be** piktogramos nustatomi **kiekviename įrenginyje atskirai**. Svarb
 
 Kiekvieną įskiepio ekraną galima atidaryti vienu iš šių būdų (**AAPS** v3 skirtukų ir akies žymimojo langelio nebėra, žr. [Kas pasikeitė AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
+- **Konfigūracija** → bakstelėkite įskiepio eilutę jo kategorijos kortelėje arba atidarykite kategoriją keitimo mygtuku ir bakstelėkite **Atidaryti įskiepį**,
 - apatinės navigacijos meniu **Valdymas** – dažniausiai naudojamiems ekranams (Profilis, Insulino nustatymai, Pompa, Automatizacija, Maistas...),
 - [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) mygtukas, kurį pridedate patys,
 - **paieškos juosta** pagrindiniame ekrane.
@@ -343,7 +343,7 @@ Pasirinkite jautrumo nustatymo tipą. Daugiau apie skirtingus variantus [skaityk
 Savo jautrumą galite matyti pagrindiniame ekrane [papildomame grafike](#AapsScreens-section-g-additional-graphs): pasirinkite SENS% ir stebėkite baltą liniją. Atminkite: kad jautrumo nustatymas / [Autosens](#Open-APS-features-autosens) galėtų automatiškai koreguoti suleidžiamo insulino kiekį, turite būti pasiekę [8 mokymo etapą](#objectives-objective8). Kol nepasiekėte šio mokymo etapo, Autosens procentas / linija grafike rodomi tik informacijai.
 
 ### Angliavandenių įsisavinimo parametrai
-**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą glikemijos kilimą, dėl kurio **AAPS** kitu atveju mažintų AAO. Kai [angliavandenių įsisavinimo](../DailyLifeWithAaps/CobCalculation.md) negalima dinamiškai apskaičiuoti pagal jūsų glikemijos pokyčius, angliavandeniams taikomas numatytasis mažėjimo greitis. Iš esmės tai yra atsarginis saugiklis.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Keičiant jautrumo įskiepį arba algoritmą, nieko keisti rankiniu būdu nereikia. Žr. [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Kai [angliavandenių įsisavinimo](../DailyLifeWithAaps/CobCalculation.md) negalima dinamiškai apskaičiuoti pagal jūsų glikemijos pokyčius, angliavandeniams taikomas numatytasis mažėjimo greitis. Iš esmės tai yra atsarginis saugiklis.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Pasirinkite norimą APS algoritmą terapijos koregavimui. Pasirinkto algoritmo v
 - [Automatinis JIF](#Open-APS-features-auto-isf)
   - Eksperimentinis algoritmas patyrusiems naudotojams. Jis rodomas sąraše tik baigus mokymo etapus.
 
-If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Pereinant nuo AMA prie SMB algoritmo, _min_5m_carbimpact_ keisti rankiniu būdu nereikia: SMB nustatymas yra atskiras, su savo numatytąja reikšme **8**. Jį rasite čia: [Nustatymai → Angliavandenių įsisavinimo parametrai](#Preferences-min_5m_carbimpact).
 
 ## Ciklas
 
