@@ -343,7 +343,7 @@ xDrip+ 有自己的校正功能。請只在一個地方進行校正，以免感�
 您可以在主畫面選取 SENS%，並查看白線，在[額外圖表](#AapsScreens-section-g-additional-graphs)中檢視您的敏感度。請注意，您必須達到[目標 8](#objectives-objective8)，才能讓敏感度偵測／[Autosens](#Open-APS-features-autosens)自動調整胰島素輸注量。在達到該目標之前，Autosens 的百分比/圖表中的線僅供參考。
 
 ### 吸收設定
-**AAPS** 有兩個最低碳水化合物影響量設定，各自使用不同的預設值：**SMB 最低 5 分鐘碳水化合物影響量**（預設值 8）搭配 **Sensitivity Oref1** 使用；其他敏感度外掛則使用 **AMA 最低 5 分鐘碳水化合物影響量**（預設值 3）。變更敏感度外掛或演算法時，不需要手動變更任何設定。請參閱 [min_5m_carbimpact](#Preferences-min_5m_carbimpact)。此數值僅會在 **CGM** 讀取值出現間隔時使用，或是在身體活動「消耗掉」所有原本會使 **AAPS** 降低 COB 的血糖升幅時使用。當無法根據血糖反應動態計算[碳水化合物吸收](../DailyLifeWithAaps/CobCalculation.md)時，系統會為碳水化合物套用預設衰減。基本上，這是一個安全保護機制。
+使用**敏感度 Oref1** 時，最小碳水化合物影響是固定設定值 **SMB 最小每 5 分鐘碳水影響**（預設值 8）。使用**敏感度 AAPS** 和**敏感度 加權平均**時，**AAPS** 會依據每一餐和**最大吸收時間**來計算。變更敏感度外掛或演算法時，不需要手動變更任何設定。請參閱 [min_5m_carbimpact](#Preferences-min_5m_carbimpact)。當無法根據血糖反應動態計算[碳水化合物吸收](../DailyLifeWithAaps/CobCalculation.md)時，系統會為碳水化合物套用預設衰減。基本上，這是一個安全保護機制。
 
 (Config-Builder-aps)=
 ## APS
