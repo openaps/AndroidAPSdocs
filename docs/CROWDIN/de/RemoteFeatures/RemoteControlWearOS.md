@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Remote-Steuerung über eine Wear OS-Smartwatch
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@ Musste **AAPS** die Dosis begrenzen, zum Beispiel weil der berechnete Bolus übe
     **Loop und Smartphone**
     
     * **AAPS-Modus** (`SMALL IMAGE` / `ICON`, öffnet die _Auswahl AAPS-Modus_): der aktuelle Loop-Modus als Symbol: Closed Loop, Open Loop, Unterbrechung bei niedrigem BZ, pausiert, getrennt oder deaktiviert. Ein Tippen öffnet eine Auswahl mit den gerade erlaubten Moduswechseln, zum Beispiel **Loop pausieren**, **Pumpe trennen**, **Loop fortsetzen** oder **Pumpe erneut verbinden**. Dieselbe Auswahl findest Du im **AAPS**-Hauptmenü unter **AAPS-Modus**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Er wird zusammen mit den anderen **AAPS**-Daten aktualisiert, meist alle 5 Minuten mit einem neuen Wert.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Uploader/Smartphone-Akkustand** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, öffnet _Menü_): der Akku des **AAPS**-Smartphones, als Füllstandsanzeige mit Akku-Symbol, als Zahl oder nur als Symbol. Er wird zusammen mit den anderen **AAPS**-Daten aktualisiert, meist alle 5 Minuten mit einem neuen Wert.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, öffnet _Menü_): das restliche Insulin in der Pumpe, als Füllstandsanzeige mit Reservoir-Symbol oder als Zahl. Eine Patch-Pumpe misst ihr Reservoir nur bis zu einer Grenze. Ein Pod zeigt „50+ IE“ mit voller Füllstandsanzeige, bis er weniger als 50 IE enthält. Bei anderen Pumpen ist die Anzeige ab 200 IE voll.
     
     Die Auswahl **AAPS-Modus**, wie sie über die Komplikation, das Hauptmenü oder die Kachel AAPS-Modus geöffnet wird:
     
