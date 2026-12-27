@@ -175,7 +175,9 @@ Gumbom **Kloniraj** u retku **2** možete napraviti kopiju **zamjene profila**. 
 
 Ova kartica prikazuje sve bilješke i unose Careportala zabilježene u **AAPS-u**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Način rada
 
 ![Način rada](../images/Maintenance/TreatmentsView6.png)
