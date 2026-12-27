@@ -319,7 +319,7 @@
 
 Ο αλγόριθμος χρησιμοποιεί το BGI (επίδραση στη γλυκόζη αίματος) για να καθορίσει πότε [απορροφώνται οι υδατάνθρακες](../DailyLifeWithAaps/CobCalculation.md).
 
-Όταν η απορρόφηση των υδατανθράκων δεν μπορεί να υπολογιστεί δυναμικά από την αντίδραση του αίματός σας, το **AAPS** εφαρμόζει μια προεπιλεγμένη μείωση στους υδατάνθρακές σας. Ουσιαστικά είναι μια βαλβίδα ασφαλείας. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Όταν η απορρόφηση των υδατανθράκων δεν μπορεί να υπολογιστεί δυναμικά από την αντίδραση του αίματός σας, το **AAPS** εφαρμόζει μια προεπιλεγμένη μείωση στους υδατάνθρακές σας. Ουσιαστικά είναι μια βαλβίδα ασφαλείας. Όσο έχετε COB, το **AAPS** συγκρίνει κάθε 5 λεπτά την επίδραση των υδατανθράκων που βλέπει στη BG σας με αυτό το ελάχιστο και χρησιμοποιεί τη μεγαλύτερη από τις δύο τιμές.
 
 Με απλά λόγια: ο αλγόριθμος «ξέρει» πώς *πρέπει* να συμπεριφέρεται η γλυκόζη αίματός σας υπό την επίδραση της τρέχουσας δόσης ινσουλίνης κ.λπ. Κάθε φορά που υπάρχει θετική απόκλιση από την αναμενόμενη συμπεριφορά, θεωρείται ότι κάποιοι υδατάνθρακες απορροφήθηκαν/μειώθηκαν. Μεγάλη αλλαγή = πολλοί υδατάνθρακες κ.λπ.
 
@@ -329,16 +329,16 @@
 
 Για παράδειγμα, με ISF 40 mg/dl ανά μονάδα και IC 10 g ανά μονάδα, 1 g υδατανθράκων ανεβάζει τη BG κατά 4 mg/dl. Μια τιμή 8 σημαίνει τότε ότι οι COB μειώνονται κατά τουλάχιστον 8 ÷ 4 × 12 = 24 g ανά ώρα.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Από πού προκύπτει το ελάχιστο εξαρτάται από το [πρόσθετο ευαισθησίας](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- Η **Ευαισθησία Oref1** χρησιμοποιεί τη σταθερή ρύθμιση **SMB ελάχιστη επίδραση υδατανθράκων ανά 5 λεπ.** Η προεπιλογή είναι 8 και δέχεται τιμές από 1 έως 12. Οι υδατάνθρακες που απομένουν μετά τον χρόνο της ρύθμισης **Όριο απορρόφησης** αφαιρούνται.
+- Η **Ευαισθησία AAPS** και η **Ευαισθησία WeightedAverage** δεν χρησιμοποιούν σταθερή τιμή. Για κάθε γεύμα, το **AAPS** διαιρεί τους υδατάνθρακες με την τιμή της ρύθμισης **Μέγιστος χρόνος απορρόφησης**, ώστε οι COB να μηδενιστούν το αργότερο στο τέλος αυτού του χρόνου.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Η ρύθμιση **AMA ελάχιστη επίδραση υδατανθράκων ανά 5 λεπ.** (προεπιλογή 3) ανήκει στον αλγόριθμο OpenAPS AMA. Αυτός ο υπολογισμός των COB δεν τη χρησιμοποιεί.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Οι προεπιλογές επιλέχθηκαν από τους προγραμματιστές του αλγορίθμου ως βαλβίδα ασφαλείας. Δεν είναι κλινικά ελεγμένες τιμές. Η πηγή είναι η [τεκμηρίωση του OpenAPS για τις προτιμήσεις και τις ρυθμίσεις ασφαλείας](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Δεν χρειάζεται να αλλάξετε κάποια ρύθμιση με το χέρι όταν αλλάζετε το πρόσθετο ευαισθησίας ή τον αλγόριθμο. Οι προεπιλογές επιλέχθηκαν από τους προγραμματιστές του αλγορίθμου ως βαλβίδα ασφαλείας. Δεν είναι κλινικά ελεγμένες τιμές. Η πηγή είναι η [τεκμηρίωση του OpenAPS για τις προτιμήσεις και τις ρυθμίσεις ασφαλείας](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Για το τι σημαίνει αυτό για τους COB ενός γεύματος, δείτε [Υπολογισμός COB (ενεργοί υδατάνθρακες)](#cob-calculation-oref1). Για το τι να κάνετε όταν οι COB μηδενίζονται πολύ νωρίς, δείτε: [Οδηγός βελτίωσης του προφίλ](#profiletuning-cob-zero-early).
 
 Το γράφημα COB στην κύρια οθόνη δείχνει πότε χρησιμοποιείται το min_5m_carbimpact, με πορτοκαλί κουκκίδες στο πάνω μέρος της καμπύλης COB.
 
