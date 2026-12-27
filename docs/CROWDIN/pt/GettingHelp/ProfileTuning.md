@@ -53,7 +53,9 @@ Quer dizer que a refeição foi digerida e já não há hidratos de carbono no s
 
 O **AAPS** pode indicar [HCA=0 quando ainda tem hidratos de carbono ativos](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **Os HCA chegam a 0 demasiado cedo**
+(profiletuning-cob-zero-early)=
+
+**Os HCA chegam a 0 demasiado cedo**
 
 Se os HCA chegarem a 0 enquanto a sua glicose ainda sobe por causa da refeição, e vir pontos cor de laranja no gráfico de HCA, o **AAPS** retirou os hidratos de carbono com a [absorção mínima dos hidratos de carbono](#cob-calculation-oref1), mais depressa do que o seu corpo os absorveu.
 
