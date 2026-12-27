@@ -53,7 +53,7 @@ Uppgifterna för att slutföra **Mål 2** är:
   - _Ledtråd_: Tryck på namnet på din profil på huvudskärmen för att öppna skärmen **Profil**. Använd sedan knappen **Aktivera** (▶) och ställ in procent och varaktighet. Mer information finns i [Profilbyte och procent av profil](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Obs!_ **AAPS** accepterar inte basaldoser under 0,05 U/h. Om din **profil** har doser på 0,05 U/h eller lägre måste du skapa en tillfällig **profil** med högre basaldoser innan du utför den här uppgiften. Byt tillbaka till din vanliga **profil** när du har utfört uppgiften.
 - Simulera att du ”duschar” genom att [koppla från pumpen](#AapsScreens-loop-status) i **AAPS** under 1 timme.
-  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
+  - _Ledtråd_: tryck på BG-cirkeln på huvudskärmen för att öppna dialogrutan för loopen och välj sedan en tid under **Koppla från pumpen**.
 - Avsluta "duschen" genom att återansluta pumpen.
   - _Ledtråd_: tryck på ikonen för ”frånkopplad” för att öppna dialogrutan för loopen igen och välj **Återanslut pump**.
 - Ställ in ett eget [**Tillfälligt målvärde**](../DailyLifeWithAaps/TempTargets.md) med en varaktighet på 10 min.
@@ -89,7 +89,7 @@ Syftet med **Mål 4** är att du ska förstå hur ofta **AAPS** jämför din bas
 
 Minsta tid för att slutföra det här målet: **7 dagar**. Det här är en obligatorisk väntetid. Du kan inte gå vidare till nästa **Mål**, även om alla ändringar av basaldosen redan har utförts.
 
-- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
+- Välj öppen loop genom att trycka på BG-cirkeln på huvudskärmen (se [Loopstatus](#AapsScreens-loop-status)) och välja **Öppen loop** som körläge.
 - Utför minst 20 av förslagen på tillfällig basaldos manuellt under en period på 7 dagar: ställ in dem på din (fysiska) pump och bekräfta i AAPS att du har accepterat dem. Kontrollera att de här ändringarna av basaldosen visas i **AAPS** och **Nightscout**.
 - Använd [**Tillfälliga målvärden**](../DailyLifeWithAaps/TempTargets.md) vid behov. Efter att du har behandlat en hypoglykemi kan du använda det förinställda "Tillfälligt målvärde för hypo" så att systemet inte överkorrigerar när blodsockret studsar tillbaka.
 - Om du fortfarande använder [Enkelt läge](#preferences-simple-mode) nu, är det troligen ett bra tillfälle att stänga av det.
@@ -154,7 +154,7 @@ Det betyder att när du är på **Mål 6** och sensorns glukosvärden sjunker, s
 ![Exempel på negativ IOB](../images/objectives/Objective6_negIOB.png)
 
 - Ställ in ditt målområde lite högre än du brukar sikta på, bara för säkerhets skull och för att få en säkerhetsmarginal.
-- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Aktivera läget ”Paus vid lågt blodsocker” genom att trycka på BG-cirkeln på huvudskärmen och välja **Paus vid lågt blodsocker** som körläge.
 - Följ aktiva tillfälliga basaler genom att titta på den turkosa basaltexten på skärmen Översikt eller den turkosa basalkurvan i grafen på Översikt.
 - Du kan tillfälligt få toppar efter behandlade hypoglykemier, eftersom basalen inte kan höjas när blodsockret studsar tillbaka.
 
@@ -165,7 +165,7 @@ För att slutföra **Mål 7** måste du stänga loopen och höja din [maxIOB](#O
 
 Minsta tid för att slutföra det här målet: **1 dag**. Det här är en obligatorisk väntetid. Du kan inte gå vidare till nästa **Mål** förrän den här tiden har gått.
 
-- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Stanna i **Sluten loop** under 1 dag.
+- Välj **Sluten loop** genom att trycka på BG-cirkeln på huvudskärmen (se [Loopstatus](#AapsScreens-loop-status)) och välja **Sluten loop** som körläge. Stanna i **Sluten loop** under 1 dag.
 
 - Höj långsamt ditt 'Max IOB för SMB' (i OpenAPS kallat 'max-iob') över 0, tills du hittar de inställningar som fungerar bäst för dig.
 
