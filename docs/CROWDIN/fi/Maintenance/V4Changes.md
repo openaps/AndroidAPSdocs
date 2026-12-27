@@ -197,7 +197,7 @@ Kun **AAPS** saa saman verensokerilukeman kahdesti (punainen varoitusmerkki alap
 :class: important
 Etsi ja poista päällekkäiset lukemat – katso [Verensokerin varoitusmerkki](#aaps-screens-bg-warning-sign).
 
-Kun ne on poistettu, **AAPS** pysyy **Low Glucose Suspend** -tilassa. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+Kun ne on poistettu, **AAPS** pysyy **Low Glucose Suspend** -tilassa. Se ei palaa itsestään **Closed Loop** -tilaan: napauta päänäkymän verensokeriympyrää ja valitse uudelleen **Closed Loop**.
 ```
 
 ---
