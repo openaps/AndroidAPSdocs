@@ -62,7 +62,9 @@ Döngünün pratik yönlerini anlamanıza yardımcı olacak iyi ipuçları içer
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arşiv kopyası)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Yanımda hangi acil durum ekipmanını bulundurmam önerilir?
 
@@ -304,9 +306,11 @@ Pompaya zamanında ulaşılamazsa hiçbir şey değişmez: pompa bağlantısın�
 
 Bu yalnızca ana parolayı sıfırlar. Ayar, uygulama veya bolus parolası ya da PIN'i sıfırlanmaz, ancak bunların yerine her zaman ana parolayı kullanabilirsiniz.
 
-    {admonition} Eski ayar dosyaları
-    :class: warning
-    Eski ana parolayla dışa aktarılan ayar dosyaları yalnızca o eski parolayla içe aktarılabilir.
+```{warning}
+**Eski ayar dosyaları**
+
+Eski ana parolayla dışa aktarılan ayar dosyaları yalnızca o eski parolayla içe aktarılabilir.
+```
 
 (FAQ-where-are-settings-files)=
 
