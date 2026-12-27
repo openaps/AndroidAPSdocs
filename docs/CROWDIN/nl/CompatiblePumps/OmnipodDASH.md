@@ -189,7 +189,7 @@ De knoppen onderaan het pompscherm veranderen met de status van de Pod. Alleen d
 - **Alarmen dempen:** Stopt de piepjes van Pod-waarschuwingen (bijvoorbeeld Pod verloopt of laag reservoir). Alleen getoond als de Pod een actieve waarschuwing heeft. Zie [Pod-alarmen dempen](#omnipod-dash-silencing-pod-alerts).
 
 - **Toediening hervatten:** Hervat de insulinetoediening op een onderbroken Pod. Alleen getoond als de toediening onderbroken is. Zie [Insulinetoediening hervatten](#omnipod-dash-resuming-insulin-delivery).
-  - *Er is geen knop **Onderbreken**. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Er is geen knop **Onderbreken**. Om de insulinetoediening een tijdje te stoppen, gebruik je **Verbreek verbinding met de pomp** in de [loopmodus](#AapsScreens-loop-status) op het hoofdscherm (tik op de BG-cirkel): zie [De pomp afkoppelen](#pumps-cannulas-disconnecting).*
 
 - **Tijd instellen:** Zet de Pod op de tijdzone van je telefoon door je basale **Profiel** opnieuw te sturen. Alleen getoond als de tijdzone van de Pod anders is dan de tijdzone van je telefoon.
 
@@ -533,7 +533,7 @@ Voor bekende problemen met Bluetooth-verbindingen, het wegvallen van pomp/Pods, 
 
 ### Toediening onderbroken
 
-  - Het DASH-pompscherm heeft geen knop **Onderbreken**. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** zet een **TBR** van nul op de Pod en houdt je **IOB** juist. Zie [De pomp afkoppelen om te douchen of te sporten](#pumps-cannulas-disconnecting).
+  - Het DASH-pompscherm heeft geen knop **Onderbreken**. Om de insulinetoediening een tijdje te stoppen, tik je op de BG-cirkel op het hoofdscherm om de [loopmodus](#AapsScreens-loop-status) te openen en selecteer je **Verbreek verbinding met de pomp** met de duur die je nodig hebt. **AAPS** zet een **TBR** van nul op de Pod en houdt je **IOB** juist. Zie [De pomp afkoppelen om te douchen of te sporten](#pumps-cannulas-disconnecting).
   - Bij **Profielwisselingen** moet DASH de toediening onderbreken voordat het nieuwe basale **Profiel** wordt ingesteld. Als de communicatie tussen de twee opdrachten mislukt, kan de toediening onderbroken blijven. Als dit gebeurt:
      - Er wordt geen insuline toegediend, ook geen basaal, SMB, handmatige bolus enz.
      - Je kunt een melding krijgen dat een van de opdrachten niet bevestigd is: dit hangt af van het moment waarop de fout gebeurde.
