@@ -53,7 +53,7 @@ Poznámka: *Možno budete musieť počkať na ďalšiu hodnotu glykémie zo senz
   - _Nápoveda_: Ťuknite na názov profilu na hlavnej obrazovke, otvorí sa obrazovka **Profil**. Potom použite tlačidlo **Aktivovať** (▶) a nastavte percento a trvanie. Viac informácií nájdete v časti [Prepnutie profilu a percento profilu](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Poznámka_: **AAPS** neprijíma bazálne dávky nižšie ako 0,05 U/h. Ak váš **Profil** obsahuje dávky 0,05 U/h alebo nižšie, musíte pred splnením tejto úlohy vytvoriť dočasný **Profil** s vyššími bazálnymi dávkami. Po splnení tejto úlohy sa prepnite späť na svoj bežný **Profil**.
 - Simulujte „sprchovanie“ tak, že v **AAPS** na 1 hodinu [odpojíte pumpu](#AapsScreens-loop-status).
-  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
+  - _Nápoveda_: ťuknutím na kruh glykémie na hlavnej obrazovke otvorte dialóg okruhu a potom zvoľte trvanie pod **Odpojiť pumpu**.
 - „Sprchovanie“ ukončite opätovným pripojením pumpy.
   - _Nápoveda_: stlačte ikonu „odpojené“, znova sa otvorí dialóg okruhu, a vyberte **Znovu pripojiť pumpu**.
 - Nastavte vlastný [**Dočasný cieľ**](../DailyLifeWithAaps/TempTargets.md) na dobu 10 minút.
@@ -89,7 +89,7 @@ Do **AAPS** sa z času na čas pridávajú nové funkcie, pre ktoré môže byť
 
 Minimálny čas na splnenie tohto cieľa: **7 dní**. Je to povinná čakacia doba. Na ďalší **Cieľ** nemôžete prejsť skôr, ani keď už boli všetky zmeny bazálnej dávky vykonané.
 
-- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
+- Vyberte otvorený okruh: ťuknite na kruh glykémie na hlavnej obrazovke (pozrite [Stav okruhu](#AapsScreens-loop-status)) a ako režim prevádzky zvoľte **Otvorený okruh**.
 - Počas 7 dní ručne vykonajte aspoň 20 návrhov dočasného bazálu: zadajte ich do svojej (fyzickej) pumpy a v AAPS potvrďte, že ste ich prijali. Skontrolujte, že sa tieto úpravy bazálnej dávky zobrazujú v **AAPS** aj v **Nightscoute**.
 - Keď je to potrebné, používajte [**Dočasné ciele**](../DailyLifeWithAaps/TempTargets.md). Po liečbe hypoglykémie použite preddefinovaný „dočasný cieľ Hypo“, aby systém pri opätovnom vzostupe glykémie nekorigoval príliš.
 - Ak ste v tejto chvíli ešte v [Jednoduchom móde](#preferences-simple-mode), teraz je asi vhodný čas ho vypnúť.
@@ -154,7 +154,7 @@ To znamená, že keď ste v **Cieli 6** a glykémia zo senzora klesá, **AAPS** 
 ![Príklad záporného IOB](../images/objectives/Objective6_negIOB.png)
 
 - Nastavte si cieľový rozsah o niečo vyššie, než by ste bežne chceli, len pre istotu a ako bezpečnostnú rezervu.
-- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Zapnite režim „Ochrana pred nízkou glykémiou“: ťuknite na kruh glykémie na hlavnej obrazovke a ako režim prevádzky zvoľte **Ochrana pred nízkou glykémiou**.
 - Aktívne dočasné bazály sledujte podľa tyrkysového textu bazálu na obrazovke PREHĽAD alebo podľa tyrkysového zobrazenia bazálu v grafe na obrazovke PREHĽAD.
 - Po liečbe hypoglykémie môžete dočasne zažiť prudké vzostupy glykémie, pretože pri opätovnom vzostupe nie je možné zvýšiť bazály.
 
@@ -165,7 +165,7 @@ Na splnenie **Cieľa 7** musíte uzavrieť okruh a zvýšiť [maxIOB](#Open-APS-
 
 Minimálny čas na splnenie tohto cieľa: **1 deň**. Je to povinná čakacia doba. Na ďalší **Cieľ** nemôžete prejsť, kým tento čas neuplynie.
 
-- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. Zostaňte v režime **Uzavretý okruh** počas 1 dňa.
+- Vyberte **Uzavretý okruh**: ťuknite na kruh glykémie na hlavnej obrazovke (pozrite [Stav okruhu](#AapsScreens-loop-status)) a ako režim prevádzky zvoľte **Uzavretý okruh**. Zostaňte v režime **Uzavretý okruh** počas 1 dňa.
 
 - Pomaly zvyšujte „Max IOB pre SMB“ (v OpenAPS nazývané „max-iob“) nad 0, kým nenájdete nastavenie, ktoré vám vyhovuje najlepšie.
 
