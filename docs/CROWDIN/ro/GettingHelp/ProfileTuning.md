@@ -1,4 +1,5 @@
-# Ajustarea profilului AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ De reținut și:
 Adică masa a fost digerată și nu mai sunt carbohidrați în corpul dumneavoastră.
 
 **AAPS** poate indica [COB=0 deși mai aveți carbohidrați la bord](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Pentru o masă care se absoarbe lent, [carbohidrații extinși](../DailyLifeWithAaps/ExtendedCarbs.md) distribuie carbohidrații pe mai multe ore.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- O valoare **prea mare** aduce COB la zero prea devreme. Bucla administrează atunci mai puțină insulină, iar glicemia dumneavoastră poate rămâne ridicată o vreme.
+- O valoare **prea mică** păstrează COB ore întregi după ce carbohidrații au fost absorbiți. Bucla administrează atunci insulină pentru carbohidrați care nu mai există, ceea ce poate provoca hipoglicemie. Aceasta este partea mai periculoasă.
+
+Schimbați valoarea în pași mici și urmăriți-vă COB și glicemia după mese timp de mai multe zile.
+```
 
 ## Definiții ale [profilului](../SettingUpAaps/YourAapsProfile.md)
 
