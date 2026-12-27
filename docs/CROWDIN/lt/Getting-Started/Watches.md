@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Išmanieji laikrodžiai ir AAPS
 
 Įvairius išmaniuosius laikrodžius galima naudoti kai kuriai **AAPS** informacijai rodyti arba nuotoliniams veiksmams atlikti.
@@ -96,7 +97,9 @@ Tai yra pagrindiniai į **AAPS** įtraukti ekranai. Yra ir [daugiau ciferblatų]
 
 Daugiau informacijos apie ciferblatus ir kasdienį naudojimą, taip pat kaip susikurti (ir bendrinti) savo ciferblatą, rasite skyriuje [Wear AAPS naudojimas išmaniajame laikrodyje](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Išorinės susietos programėlės
 
