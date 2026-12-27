@@ -48,7 +48,9 @@
 
 폐쇄 루프는 **[목표 7](#objectives-objective7)** 이상에 있고 지원되는 펌프를 사용할 때만 가능합니다.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ SMB 기능을 사용하려면 이 옵션을 활성화하십시오. 비활성화�
 - **SMB 최대 범위 확장**: 일반적인 SMB 크기 제한([최대 기저 시간(분)](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 기본값 30분)을 몇 배까지 넘을 수 있는지 정합니다. 기본값 1은 아무것도 바꾸지 않으며, 최대 5까지 가능합니다. 이 실험적인 값은 천천히, 주의하며 늘리십시오.
 - **IOB 임계 백분율**: max IOB의 몇 퍼센트를 넘으면 SMB가 비활성화되는지 정합니다.
 
-    {admonition} 숙련된 사용자 전용
-    :class: danger
-    기본값에서는 Auto ISF가 아무것도 바꾸지 않습니다. 값을 올릴 때마다 **AAPS**가 더 공격적으로 작동합니다. 한 번에 하나의 값만 조금씩 바꾸고, 며칠 동안 결과를 지켜보십시오. **AutoISF 최대**를 2.5보다 높게 설정할 때는 매우 조심하십시오.
+```{danger}
+**숙련된 사용자 전용**
+
+기본값에서는 Auto ISF가 아무것도 바꾸지 않습니다. 값을 올릴 때마다 **AAPS**가 더 공격적으로 작동합니다. 한 번에 하나의 값만 조금씩 바꾸고, 며칠 동안 결과를 지켜보십시오. **AutoISF 최대**를 2.5보다 높게 설정할 때는 매우 조심하십시오.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 
