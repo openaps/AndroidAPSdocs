@@ -36,9 +36,9 @@
 Η παραπάνω εικόνα είναι από παλαιότερη έκδοση του **AAPS** — στο **AAPS** 4 τα γραφήματα φαίνονται λίγο διαφορετικά, αλλά το γράφημα **COB** δείχνει τις ίδιες πληροφορίες.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+Με το Oref1, το **AAPS** αφαιρεί από τους COB τουλάχιστον το [min_5m_carbimpact](#Preferences-min_5m_carbimpact) κάθε 5 λεπτά. Έτσι οι COB ενός γεύματος μηδενίζονται το αργότερο μετά από: υδατάνθρακες × συντελεστής ευαισθησίας υδατανθράκων ÷ min_5m_carbimpact × 5 λεπτά.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Για παράδειγμα, με 15 g υδατανθράκων, συντελεστή ευαισθησίας υδατανθράκων 6,4 mg/dl ανά γραμμάριο και min_5m_carbimpact 8, οι COB μηδενίζονται το αργότερο μετά από 15 × 6,4 ÷ 8 × 5 = 60 λεπτά. Αν το γεύμα απορροφάται πιο αργά από αυτό, οι COB δείχνουν 0 πριν απορροφηθούν όλοι οι υδατάνθρακες.
 
 ## Ευαισθησία υδατανθράκων - WeightedAverage
 
@@ -46,7 +46,7 @@ For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+Με την Ευαισθησία AAPS και την Ευαισθησία WeightedAverage, η ελάχιστη απορρόφηση υδατανθράκων δεν είναι σταθερή τιμή. Το **AAPS** διαιρεί τους υδατάνθρακες κάθε γεύματος με την τιμή της ρύθμισης **Μέγιστος χρόνος απορρόφησης**. Για παράδειγμα, όταν ο **Μέγιστος χρόνος απορρόφησης** είναι 6 ώρες, 15 g υδατανθράκων μειώνονται κατά τουλάχιστον 2,5 g ανά ώρα.
 
 Αν χρησιμοποιείται η ελάχιστη απορρόφηση υδατανθράκων (min_5m_carbimpact) αντί για την τιμή που υπολογίζεται από τις αποκλίσεις της **BG**, εμφανίζεται μια πορτοκαλί κουκκίδα στο γράφημα **COB**.
 
@@ -78,8 +78,8 @@ With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorpt
 - Ίσως ο χρήστης υπολόγισε περισσότερους υδατάνθρακες από όσους έφαγε, όταν τους καταχώρισε.
 - Δραστηριότητα / άσκηση μετά το προηγούμενο γεύμα σας.
 - Ο λόγος I:C χρειάζεται διόρθωση.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- Η τιμή του [min_5m_carbimpact](#Preferences-min_5m_carbimpact) είναι λάθος (η προεπιλογή είναι 8 με SMB, 3 με AMA).
+- Το γεύμα απορροφάται πιο αργά από την ελάχιστη απορρόφηση υδατανθράκων (δείτε [Ευαισθησία υδατανθράκων - Oref1](#cob-calculation-oref1)).
+- Η τιμή του [min_5m_carbimpact](#Preferences-min_5m_carbimpact) είναι λάθος (η προεπιλογή είναι 8, χρησιμοποιείται μόνο με **Ευαισθησία Oref1**).
 
 
 ## Χειροκίνητη διόρθωση των υδατανθράκων που καταχωρίσατε
