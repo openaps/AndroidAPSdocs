@@ -53,7 +53,9 @@ Cela veut dire que le repas est digéré et qu'il n'y a plus de glucides dans vo
 
 **AAPS** peut indiquer [GA=0 alors que vous avez encore des glucides actifs](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **Les GA arrivent à 0 trop tôt**
+(profiletuning-cob-zero-early)=
+
+**Les GA arrivent à 0 trop tôt**
 
 Si les GA passent à 0 alors que votre glycémie monte encore à cause du repas, et que vous voyez des points orange sur le graphique des GA, **AAPS** a retiré les glucides avec l'[absorption minimale des glucides](#cob-calculation-oref1), plus vite que vous ne les avez absorbés.
 
