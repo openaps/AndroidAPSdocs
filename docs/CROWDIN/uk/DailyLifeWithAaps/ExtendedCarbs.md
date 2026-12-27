@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 На помпі Insight подовжений болюс *недоступний*, якщо використовується [емуляція TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+Поки триває подовжений болюс, петля працює в режимі **Відкрита петля** (головний екран показує **Відкрита петля** у плашці профілю, а стрілка навколо кола ГК стає синьою). Коли подовжений болюс закінчується, закрита петля знову вмикається автоматично:
 
 ![Значок «Відкрита петля» на головному екрані, поки триває подовжений болюс](../images/extended_bolus_main_screen.png)
 
