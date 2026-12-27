@@ -189,7 +189,7 @@ DASH 泵界面是管理 Pod 的地方：激活和停用 Pod、刷新 Pod 状态�
 - **静默警报：**停止 Pod 的警报蜂鸣（例如 Pod 过期或低药量）。只在 Pod 有生效的警报时显示。参见[静默 Pod 警报](#omnipod-dash-silencing-pod-alerts)。
 
 - **恢复输注：**在已暂停的 Pod 上恢复胰岛素输注。只在输注暂停时显示。参见[恢复胰岛素输注](#omnipod-dash-resuming-insulin-delivery)。
-  - *没有**暂停**按钮。 To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *没有**暂停**按钮。如需暂时停止胰岛素输注，请使用主界面上[运行模式](#AapsScreens-loop-status)中的**断开泵连接**（点击血糖圆圈）：参见[断开泵连接](#pumps-cannulas-disconnecting)。*
 
 - **设置时间：**通过重新发送您的基础率**配置文件**，把 Pod 更新为手机的时区。只在 Pod 的时区与手机的时区不同时显示。
 
@@ -533,7 +533,7 @@ DASH 泵界面按以下方式显示余量：
 
 ### 输注暂停
 
-  - DASH 泵界面上没有**暂停**按钮。 To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** 会在 Pod 上设置零 **TBR**，并保持您的 **IOB** 正确。参见[断开泵连接](#pumps-cannulas-disconnecting)。
+  - DASH 泵界面上没有**暂停**按钮。如需暂时停止胰岛素输注，请点击主界面上的血糖圆圈，打开[运行模式](#AapsScreens-loop-status)，然后选择**断开泵连接**以及您需要的时长。 **AAPS** 会在 Pod 上设置零 **TBR**，并保持您的 **IOB** 正确。参见[断开泵连接](#pumps-cannulas-disconnecting)。
   - 在执行**配置文件切换**时，DASH必须在设置新的基础率**配置文件**前暂停胰岛素输注。若两条指令间通讯失败，输注可能保持暂停状态。当发生此情况时：
      - 胰岛素输注将完全停止，包括基础率、超微大剂量(SMB)、手动大剂量等所有输注功能。
      - 系统可能显示某条指令未确认的通知（具体取决于通讯失败发生的时机）。
