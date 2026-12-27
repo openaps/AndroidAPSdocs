@@ -1,5 +1,7 @@
 (quicklaunch)=
-# QuickLaunch (pasek szybkich akcji na ekranie głównym)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Pasek QuickLaunch
 
 **QuickLaunch** to mały **pasek szybkich akcji**, który unosi się na dole ekranu głównego **AAPS**, tuż nad dolnym paskiem nawigacji. To rząd przycisków, które możesz dostosować i które działają po jednym dotknięciu: sam decydujesz, jakie akcje się tu znajdą i w jakiej kolejności. Dzięki temu to, czego używasz najczęściej, masz na ekranie głównym zawsze pod ręką.
 
