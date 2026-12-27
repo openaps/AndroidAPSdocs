@@ -290,7 +290,7 @@
 
 **„Профил съветник“ (Profile helper) е предназначен да ви помогне да намерите началния профил за вашето дете. Въпреки че се базира на данни от две различни болници, винаги обсъждайте новия профил с вашия медицински екип, преди да го използвате!**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
+„Профил съветник“ предлага данни от две различни болници, за да намерите начален профил за дете до 18 години. Ако въведете възраст над 18 години, се използва профилът за 18 години и теглото не се пита: въведете общата дневна доза (TDD).
 
 ![Профил съветник – деца 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
