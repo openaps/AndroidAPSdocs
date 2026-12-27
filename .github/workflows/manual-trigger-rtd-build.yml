@@ -107,16 +107,19 @@ jobs:
       uses: wei/curl@v1
       with:
         args: -X POST -d "branches=${{ steps.extract_branch.outputs.branch }}" -d "token=${{ secrets.RTD_WEBHOOK_KEY_HR }}" https://readthedocs.org/api/v2/webhook/androidaps-hr/336799/
-    # Stub steps for new languages: uncomment each one once its RTD project exists and the real webhook ID replaces TODO.
-#    - name: curl
-#      uses: wei/curl@v1
-#      with:
-#        args: -X POST -d "branches=${{ steps.extract_branch.outputs.branch }}" -d "token=${{ secrets.RTD_WEBHOOK_KEY_PT_PT }}" https://readthedocs.org/api/v2/webhook/androidaps-pt-pt/TODO/
-#    - name: curl
-#      uses: wei/curl@v1
-#      with:
-#        args: -X POST -d "branches=${{ steps.extract_branch.outputs.branch }}" -d "token=${{ secrets.RTD_WEBHOOK_KEY_UK }}" https://readthedocs.org/api/v2/webhook/androidaps-uk/TODO/
-#    - name: curl
-#      uses: wei/curl@v1
-#      with:
-#        args: -X POST -d "branches=${{ steps.extract_branch.outputs.branch }}" -d "token=${{ secrets.RTD_WEBHOOK_KEY_PT_BR }}" https://readthedocs.org/api/v2/webhook/androidaps-pt-br/TODO/
+    - name: curl
+      uses: wei/curl@v1
+      with:
+        args: -X POST -d "branches=${{ steps.extract_branch.outputs.branch }}" -d "token=${{ secrets.RTD_WEBHOOK_KEY_UK }}" https://readthedocs.org/api/v2/webhook/androidaps-uk/338649/
+    - name: curl
+      uses: wei/curl@v1
+      with:
+        args: -X POST -d "branches=${{ steps.extract_branch.outputs.branch }}" -d "token=${{ secrets.RTD_WEBHOOK_KEY_FI }}" https://readthedocs.org/api/v2/webhook/androidaps-fi/338650/
+    - name: curl
+      uses: wei/curl@v1
+      with:
+        args: -X POST -d "branches=${{ steps.extract_branch.outputs.branch }}" -d "token=${{ secrets.RTD_WEBHOOK_KEY_PT_PT }}" https://readthedocs.org/api/v2/webhook/androidaps-pt/338651/
+    - name: curl
+      uses: wei/curl@v1
+      with:
+        args: -X POST -d "branches=${{ steps.extract_branch.outputs.branch }}" -d "token=${{ secrets.RTD_WEBHOOK_KEY_PT_BR }}" https://readthedocs.org/api/v2/webhook/androidaps-pt-br/338652/
