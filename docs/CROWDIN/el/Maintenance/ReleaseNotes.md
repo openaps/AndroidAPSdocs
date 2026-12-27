@@ -74,9 +74,9 @@ UpdateAaps3204.md
 **Νέα**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [Watchface Επισκόπησης](#wearos-overview-watchface): ένα απλό watchface που μοιάζει με την επισκόπηση στο τηλέφωνο
+  - Τα watchface είναι κάρτες με προεπισκόπηση στην οθόνη **Wear** του τηλεφώνου ([το watchface που εγκαθιστά το AAPS](#wearos-aaps-v4-watchface))
+  - Νέα επιπλοκή **Δεξαμενή** ([Επιπλοκές](#Watchfaces-complications))
 
 **Τροποποίηση**
 
@@ -91,21 +91,21 @@ UpdateAaps3204.md
 - Τρόφιμα @MilosKozak:
   - Ένα τρόφιμο που προστίθεται ή αλλάζει στο Nightscout έρχεται στο AAPS χωρίς Πλήρη συγχρονισμό (#5675)
   - Το κύριο τηλέφωνο ανεβάζει τις δικές του αλλαγές τροφίμων στο Nightscout. Ένα συζευγμένο AAPSClient με τον ρόλο Φροντιστής αλλάζει τα τρόφιμα μέσω του κύριου τηλεφώνου ([Τα τρόφιμα μοιράζονται μέσω του Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Σενάρια](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Ένα σενάριο που εκτελείται ελέγχει τον προσωρινό στόχο και το προφίλ: δεν μπορούν να αλλάξουν έξω από το σενάριο, εκτός από έναν προσωρινό στόχο υπογλυκαιμίας ([Τι δεν μπορείτε να αλλάξετε όσο εκτελείται ένα σενάριο](#scenes-locks))
+  - Το σενάριο που εκτελείται μπορεί να αλλάξει όσο εκτελείται· το ποσοστό προφίλ του αλλάζει με βήματα των 5 ([Αλλαγή του σεναρίου που εκτελείται](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Ένα σενάριο κρατά τη δική του τιμή στόχου. Το **Φόρτωση στόχου από** αντιγράφει τον στόχο μιας προεπιλογής προσωρινού στόχου
+- [Αυτοματισμός](../DailyLifeWithAaps/Automations.md): νέα ενέργεια **Διακοπή σεναρίου** @olorinmaia
+- Κύρια οθόνη @MilosKozak:
+  - Νέα περιοχή κατάστασης: ο τρόπος λειτουργίας σχεδιάζεται γύρω από τον κύκλο BG, και chip δείχνουν τι κάνει το κύκλωμα με την ινσουλίνη τώρα και την ευαισθησία με λέξεις ([Περιοχή κατάστασης](#aaps-screens-profile--target))
+  - Η πάνω γραμμή κρύβεται σε κάθε διάταξη. Ένα κουμπί μενού και ένα κουμπί ρυθμίσεων μένουν δίπλα στην κάψουλα προφίλ
+  - Τα [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** και **Κύκλος γλυκόζης AAPS** μοιάζουν με την περιοχή κατάστασης της κύριας οθόνης
+- [Διαμόρφωση](#configuration-v4): μία κάρτα ανά κατηγορία. Ένα πάτημα σε ένα πρόσθετο το ανοίγει, το κουμπί εναλλαγής το αλλάζει @MilosKozak
+- Ρυθμίσεις: ένα banner ενημερώνει όταν η Απλή λειτουργία κρύβει ρυθμίσεις ([Απλή λειτουργία](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): το AAPS ελέγχει τον σειριακό αριθμό και το firmware της αντλίας κατά τη σύζευξη @MilosKozak
+- Εξαγωγή ρυθμίσεων από τον [Αυτοματισμό](../DailyLifeWithAaps/Automations.md): η ενέργεια περιμένει το ανέβασμα στο cloud και αποτυγχάνει όταν αποτύχει μια επιλεγμένη θέση @MilosKozak
+- Βοηθός ρύθμισης προφίλ: μια ηλικία πάνω από 18 παίρνει το προφίλ της ηλικίας 18 (#5689) @MilosKozak
 
 **Συνεισφέροντες**
 
