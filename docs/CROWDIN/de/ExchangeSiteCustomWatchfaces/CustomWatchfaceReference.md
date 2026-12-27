@@ -1289,6 +1289,8 @@ Hinweis: Alle Schlüssel, die `_Ext1` oder `_Ext2` am Ende enthalten sind neu un
 | `"leftOffsetTwinHidden"` |         | Anzahl der Pixel, um die die Ansicht horizontal verschoben werden soll, wenn die Zwillingsansicht (twinView) ausgeblendet ist (positiver oder negativer Wert)<br />topOffsetTwinHidden = (topOffset twinView - topOffset thisView)/2 |
 | `"dynPref"`              | string  | Schlüsselblockname, der die dynamischen Einstellungen zur Verknüpfung mit der zugehörigen Animation (Farben, Bild, Verschiebung, Drehung) spezifiziert<br />`"dynPref": "customName",` (siehe unten)                                 |
 
+(cwf-reference-textview-keys)=
+
 #### TextView-Schlüssel
 
 | Key            | Typ     | comment                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
