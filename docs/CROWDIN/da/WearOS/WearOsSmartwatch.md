@@ -20,12 +20,12 @@ Det gælder specifikt **urskiverne** – AAPS-**komplikationer**, felter og fjer
 
 Tabellen herunder viser, hvordan Googles ændring påvirker AAPS-urskiverne (med den gamle motor) for hver Wear OS-version:
 
-| Wear OS-version         | Android-grundversion | API-niveau | Virkning på AAPS-urskiver (gamle)                                                                                                                                                                                  |
-| ----------------------- | -------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wear OS 6               | Android 16           | 36         | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
-| Wear OS 5               | Android 14           | 34         | **Alvorlig** – aktiv (interaktiv) tilstand fejler ofte, komplikationer fryser, animationer stopper                                                                                                                 |
-| Wear OS 4               | Android 13           | 33         | **Middel** – begrænsning, manglende opdateringer, delvise fejl                                                                                                                                                     |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11           | 30         | **Lav** – den gamle motor understøttes stadig                                                                                                                                                                      |
+| Wear OS-version         | Android-grundversion | API-niveau | Virkning på AAPS-urskiver (gamle)                                                                                                                                                                                                |
+| ----------------------- | -------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16           | 36         | **De gamle urskiver findes ikke længere** — AAPS installerer i stedet en [urskive i Watch Face Format](#wearos-aaps-v4-watchface): din brugerdefinerede urskive, AAPS V4-urskiven med komplikationer eller urskiven med oversigt |
+| Wear OS 5               | Android 14           | 34         | **Alvorlig** – aktiv (interaktiv) tilstand fejler ofte, komplikationer fryser, animationer stopper                                                                                                                               |
+| Wear OS 4               | Android 13           | 33         | **Middel** – begrænsning, manglende opdateringer, delvise fejl                                                                                                                                                                   |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11           | 30         | **Lav** – den gamle motor understøttes stadig                                                                                                                                                                                    |
 
 Hvis dit ur kører en version, hvor AAPS-urskiver ikke er pålidelige, kan du i stedet vise AAPS-data med **komplikationer** på en kompatibel urskive, eller bruge [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) med en komplikation, som får data fra pluginet [Eksterne ledsagerapps](#external-companion-apps) i **AAPS**. På **Wear OS 6 og nyere** installerer AAPS en erstatningsurskive, der er bygget i det nye format – se nedenfor.
 
@@ -33,21 +33,21 @@ Hvis dit ur kører en version, hvor AAPS-urskiver ikke er pålidelige, kan du i 
 
 ### Wear OS 6 og nyere – den urskive, AAPS installerer
 
-Ure med **Wear OS 6 eller nyere** kan ikke køre de klassiske AAPS-urskiver som urskiver. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
+Ure med **Wear OS 6 eller nyere** kan ikke køre de klassiske AAPS-urskiver som urskiver. Til disse ure har AAPS-urappen tre urskiver, der er bygget i Googles nye **Watch Face Format**. Wear OS lader kun en app installere **én** urskive, så du vælger, hvilken der er på uret:
 
 - **Brugerdefineret urskive** (standard): viser den brugerdefinerede urskive, du har indlæst fra telefonen med **Indlæs urskive** (se [Skift til en AAPS-urskive](#WearOS_changing-to-AAPS-watchface)). Uret tegner dit design som et billede, så alle eksisterende brugerdefinerede urskiver virker. De komplikationspladser, som en brugerdefineret urskive kan have, er **ikke tilgængelige** i dette billede, fordi Wear OS kun sender komplikationsdata til en rigtig urskive. Tryk længe på urskiven for at komme til dens ene indstilling: om skærmen, der altid er tændt, viser et almindeligt ur eller dit eget design, dæmpet.
 - **Urskive med komplikationer** (urskiven **AAPS V4**): dens **syv komplikationspladser** er **sat op på forhånd med AAPS-data**: BS-værdi, IOB, COB, [komplikationen BS-graf](#Watchfaces-complications), basalrate / midlertidigt mål og ikonet for **Loop-tilstand** i pladsen øverst til venstre (tryk på det for at skifte loop-tilstand fra uret). Tryk på klokkeslættet øverst for at åbne urets alarm-app. Du kan ændre, hvad hver plads viser, i urets editor til urskiver.
-- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
+- **Urskive med oversigt** {bdg-info}`AAPS 4.0.2+`: en enkel urskive, der er let at læse og ligner oversigten på telefonen. Den viser BS-cirklen, IOB, COB og én linje for, hvad loopet gør med insulin nu. Se [Urskive med oversigt](#wearos-overview-watchface).
 
-You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. Dette kort vises kun, mens et ur med Wear OS 6 eller nyere er forbundet.
+Du vælger på telefonen: åbn pluginet **Ur**, og se under **Urskive installeret på uret**. Dette kort vises kun, mens et ur med Wear OS 6 eller nyere er forbundet.
 
-{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+{bdg-info}`AAPS 4.0.2+` Hver urskive har et kort med et eksempelbillede og en kort beskrivelse. Stryg til siden for at se de andre kort. Kortet for den urskive, der er på uret, har en ramme og teksten **På uret**. For at skifte urskive skal du trykke på **Brug på uret** på et andet kort. (**AAPS** 4.0.1 og ældre viser en liste med de to første urskiver.)
 
-![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+![Pluginet Ur med urskivekortene; urskiven med oversigt er på uret](../images/wearos/wear_plugin_watchface_cards.png)
 
-**AAPS** beder dig bekræfte, fordi uret skifter sin urskive med det samme. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+**AAPS** beder dig bekræfte, fordi uret skifter sin urskive med det samme. Når du skifter fra **Urskive med komplikationer** eller **Urskive med oversigt** til en anden urskive, går de komplikationer, du har ændret i urets editor til urskiver, tilbage til standardværdierne. Bekræftelsen siger det. Knapperne til en brugerdefineret urskive (**Indlæs urskive** og de andre) vises kun, mens kortet **Brugerdefineret urskive** er synligt. Hvis du indlæser en brugerdefineret urskive, mens en anden urskive er på uret, minder **AAPS** dig om at vælge **Brugerdefineret urskive**.
 
-A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
+Et kort kan vise **Opdater AAPS på uret for at bruge denne urskive** på knappens plads. Så er **AAPS**-appen på uret ældre end den på telefonen. Installer den samme version af **AAPS Wear** på uret.
 
 - Den valgte urskive bliver **installeret og aktiveret automatisk**, første gang AAPS-urappen kører på sådan et ur, og den bliver **opdateret automatisk** sammen med urappen.
 - Hvis du har fjernet urskiven, vises punktet **Installer urskive** nederst i urets AAPS-**hovedmenu** – tryk på det for at installere den igen.
@@ -87,40 +87,40 @@ Hvis der er valgt en **Lock type** (låsetype) under **Settings** > **Security a
 
 (wearos-overview-watchface)=
 
-### Overview watchface
+### Urskive med oversigt
 
 {bdg-info}`AAPS 4.0.2+`
 
-The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+**Urskive med oversigt** er en enkel urskive, der er let at læse. Den ligner oversigten på telefonen, så du ikke skal lære to forskellige billeder. Se [urskiven, som AAPS installerer](#wearos-aaps-v4-watchface) for at få den på uret.
 
-| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+| Urskive                                                          | Kulhydrater til senere                                                                                  | Altid tændt-skærm                                                                                 |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| ![Urskive med oversigt](../images/wearos/overview_watchface.png) | ![Urskive med oversigt med kulhydrater til senere](../images/wearos/overview_watchface_carbs_later.png) | ![Urskive med oversigt på altid tændt-skærmen](../images/wearos/overview_watchface_always_on.png) |
 
-What it shows:
+Hvad den viser:
 
-- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
-- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
-- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
-- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+- **BS-cirklen** fra oversigten: glukoseværdien, delta, målingens alder og tendensen. Pilen for loop-tilstand og SMB-mærket er på ringen, som på telefonen.
+- **IOB** og **COB** under cirklen. Kulhydrater, du har indtastet til et senere tidspunkt, vises på pladsen for navnet **COB**, f.eks. »32 g senere«.
+- **Insulin nu**: én linje for, hvad loopet gør med insulin nu. Den viser den midlertidige basal i % og den seneste SMB. Mens loopet ikke kører (suspenderet, afbrudt eller deaktiveret), viser den den resterende tid. For en tilstand uden sluttidspunkt viser den tilstandens navn.
+- **To sidebjælker** ved skærmens kant. Som standard viser den venstre bjælke batteriet på telefonen med **AAPS**, og den højre bjælke viser den insulin, der er tilbage i reservoiret.
 
-A tap opens the related screen of the watch app:
+Et tryk åbner den tilhørende skærm i urappen:
 
-| Tap on                 | Opens                 |
-| ---------------------- | --------------------- |
-| The BG circle          | _BS-graf_             |
-| The running mode arrow | _Running mode picker_ |
-| IOB                    | _Bolus_               |
-| COB                    | _Wizard_              |
-| The insulin now line   | _Loop Status_         |
+| Tryk på                 | Åbner                      |
+| ----------------------- | -------------------------- |
+| BS-cirklen              | _BS-graf_                  |
+| Pilen for loop-tilstand | _Vælger for loop-tilstand_ |
+| IOB                     | _Bolus_                    |
+| COB                     | _Beregner_                 |
+| Linjen insulin nu       | _Loop-status_              |
 
-These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+Det er de tryk, der gælder, når **Komplikation: handling ved tryk** står på **Standard**, se [Indstillinger for komplikationer](#WearOsSmartwatch-complication-settings). Mens **Styring fra ur** er slået fra på telefonen, åbner pilen for loop-tilstand, IOB og COB hovedmenuen.
 
-**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+**Sidebjælker.** Tryk længe på urskiven, tryk på **Tilpas**, og vælg en datakilde til **Venstre for cirklen** og **Højre for cirklen**. En sidebjælke viser en komplikation, der har en måler, f.eks. [Uploader-/telefonbatteri eller Reservoir](#Watchfaces-complications). En måler fra selve uret, f.eks. urets batteri, virker også. Kun de to sidebjælker kan ændres. De andre dele af urskiven er faste.
 
-**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+**Altid tændt-skærm.** Altid tændt-skærmen viser klokkeslættet og den samme BS-cirkel, mere dæmpet, med målingen i hvid. To kontakter i urets editor til urskiver viser eller skjuler de andre dele: **Altid tændt: IOB og COB** og **Altid tændt: insulin nu**. Begge er slået til som standard. Sidebjælkerne vises ikke på altid tændt-skærmen. Målingens alder tæller op af sig selv, også mens uret sover.
 
-**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
+**Gamle data.** En måling, der er ældre end 12 minutter, er streget over. Når uret ikke har fået data fra telefonen i 12 minutter, forsvinder pilen for loop-tilstand og SMB-mærket. Linjen insulin nu er så tom, og IOB og COB viser »--«.
 
 ### Wear OS 3
 
