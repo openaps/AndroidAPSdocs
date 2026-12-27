@@ -14,12 +14,12 @@
 
 ![左上角的選單，其中有「設定」項目](../images/v4/Configuration/configuration_menu.png)
 
-外掛會依**類別**分組，例&#x5982;_&#x5E73;滑處理_、_校正_、_敏感度偵測_、_APS_、_通&#x8A0A;_&#x548C;_一般_。 Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
+外掛會依**類別**分組，例&#x5982;_&#x5E73;滑處理_、_校正_、_敏感度偵測_、_APS_、_通&#x8A0A;_&#x548C;_一般_。每個類別都是一張卡片。類別名稱會以小字顯示在卡片頂端；每個**已啟用**的外掛則會以大字顯示在下方各自的列中（例如 _APS → OpenAPS SMB_）。啟用的外掛超過三個時，會顯示 **+N** 列，標示其餘外掛的數量。沒有啟用外掛的類別會顯示 _無_。
 
-- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
+- 點選**外掛列**可直接開啟該外掛：若有專屬畫面就開啟該畫面，否則開啟其設定。
+- 點選卡片上的**切換按鈕**可開啟該類別，並在其中切換外掛的啟用或停用。
 
-The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
+開啟**組態設定**畫面和外掛時，不需要輸入設定密碼。如果您的設定有[密碼保護](#Preferences-settings-protection)，點選切換按鈕時會要求輸入密碼，因為外掛是在這裡切換。
 
 ![列出外掛類別的設定畫面](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ The **Configuration** screen and the plugins open without your settings password
 
 外掛畫面可透過以下其中一種方式開啟（**AAPS** v3 的分頁和眼睛核取方塊已移除，請參閱[ AAPS v4 的變更](#v4-changes)）：
 
-- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
+- **組態設定** → 點選卡片中所屬類別的外掛列，或使用切換按鈕開啟類別後，點選**開啟外掛**，
 - 底部導覽列的**管理**面板，可開啟您最常使用的畫面（設定檔、胰島素設定、幫浦、自動化、食物等），
 - 您自行新增的 [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) 按鈕，
 - 主畫面上的**搜尋列**。
@@ -343,7 +343,7 @@ xDrip+ 有自己的校正功能。請只在一個地方進行校正，以免感�
 您可以在主畫面選取 SENS%，並查看白線，在[額外圖表](#AapsScreens-section-g-additional-graphs)中檢視您的敏感度。請注意，您必須達到[目標 8](#objectives-objective8)，才能讓敏感度偵測／[Autosens](#Open-APS-features-autosens)自動調整胰島素輸注量。在達到該目標之前，Autosens 的百分比/圖表中的線僅供參考。
 
 ### 吸收設定
-**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). 此數值僅會在 **CGM** 讀取值出現間隔時使用，或是在身體活動「消耗掉」所有原本會使 **AAPS** 降低 COB 的血糖升幅時使用。當無法根據血糖反應動態計算[碳水化合物吸收](../DailyLifeWithAaps/CobCalculation.md)時，系統會為碳水化合物套用預設衰減。基本上，這是一個安全保護機制。
+**AAPS** 有兩個最低碳水化合物影響量設定，各自使用不同的預設值：**SMB 最低 5 分鐘碳水化合物影響量**（預設值 8）搭配 **Sensitivity Oref1** 使用；其他敏感度外掛則使用 **AMA 最低 5 分鐘碳水化合物影響量**（預設值 3）。變更敏感度外掛或演算法時，不需要手動變更任何設定。請參閱 [min_5m_carbimpact](#Preferences-min_5m_carbimpact)。此數值僅會在 **CGM** 讀取值出現間隔時使用，或是在身體活動「消耗掉」所有原本會使 **AAPS** 降低 COB 的血糖升幅時使用。當無法根據血糖反應動態計算[碳水化合物吸收](../DailyLifeWithAaps/CobCalculation.md)時，系統會為碳水化合物套用預設衰減。基本上，這是一個安全保護機制。
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ xDrip+ 有自己的校正功能。請只在一個地方進行校正，以免感�
 - [Auto ISF](#Open-APS-features-auto-isf)
   - 供進階使用者使用的實驗性演算法。完成各項目標後，此演算法才會出現在清單中。
 
-If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+從 AMA 切換至 SMB 演算法時，不需要手動變更 _min_5m_carbimpact_：SMB 使用獨立的設定，其預設值為 **8**。可在 [設定 → 吸收設定](#Preferences-min_5m_carbimpact) 中找到。
 
 ## 循環
 
