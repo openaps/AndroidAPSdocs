@@ -434,7 +434,7 @@
 
 *注意：FSL 2 在手動校準時不被視為可信的資料來源。*
 
-將 [OOP2 校準](#minimallooper-OOP設定) 策略設置為「不校準」，直到一切正常運作。
+將 [OOP2 校準](#minimallooper-OOPsettings) 策略設置為「不校準」，直到一切正常運作。
 
 然後你可以決定是否要校準。
 
@@ -448,7 +448,7 @@
 
 #### 與傳感器的連線失敗
 
-- 驗證 OOP1 是否已停用（請見 [這裡](#minimallooper-OOP設定)）
+- 驗證 OOP1 是否已停用（請見 [這裡](#minimallooper-OOPsettings)）
 
 ![xDrip 掃描](../images/minimal00per/xdripstreamfail.png)
 
