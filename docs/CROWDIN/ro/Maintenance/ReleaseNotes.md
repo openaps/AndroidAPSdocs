@@ -77,6 +77,7 @@ Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de pro
   - [Cadran cu prezentare generală](#wearos-overview-watchface): un cadran simplu care arată ca prezentarea generală de pe telefon
   - Cadranele sunt carduri cu o previzualizare pe ecranul **Ceas** al telefonului ([cadranul pe care îl instalează AAPS](#wearos-aaps-v4-watchface))
   - Complicație nouă **Rezervor** ([Complicații](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Schimbat**
 
