@@ -2,9 +2,10 @@
 
 Questa è una lista di alcuni micro in commercio, con lo stato del loro supporto in altri sistemi di loop e il loro stato in AAPS. Alla fine ci sono alcune informazioni su cosa serve perché un micro sia "utilizzabile con il loop".
 
-    {contents} Indice
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Micro in fase di integrazione in AAPS
 
