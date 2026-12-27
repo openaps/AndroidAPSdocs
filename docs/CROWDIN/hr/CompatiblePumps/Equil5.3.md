@@ -16,17 +16,17 @@ Ove upute služe za konfiguraciju inzulinske pumpe Equil.
 * Promjene ljetnog računanja vremena i vremenske zone morate obaviti ručno.
 
 ## Zahtjevi za hardver i softver
-* **Compatible Equil hardware**
+* **Kompatibilni hardver Equil**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** podržava pumpe iz ove tablice. Pri uparivanju pumpe provjerava serijski broj i verziju firmwarea:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Serijski broj počinje s | Firmware       |
+  | ----------------------- | -------------- |
+  | A, D, 0, 1 ili 3        | 5.3 ili novija |
+  | A                       | 2.x            |
+  | 6, 7, 8 ili 9           | 1.0 ili novija |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Svaka druga pumpa odbija se pri uparivanju uz poruku „*AAPS ne podržava ovu pumpu ili njezinu verziju firmwarea*“. Ako je takva pumpa već uparena, nastavlja raditi, ali **AAPS** prikazuje istu poruku kada pokrenete zamjenu spremnika i ne započinje punjenje.
 
 * **AAPS** izrađen i instaliran prema uputama [Izrada AAPS-a](../SettingUpAaps/BuildingAaps.md)
 
