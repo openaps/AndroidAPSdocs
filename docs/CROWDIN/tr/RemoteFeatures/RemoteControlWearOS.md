@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Wear OS saatten uzaktan kontrol
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@ Güncel toplam sonuç sayfasında gösterilir; böylece onaylamak üzere olduğu
     **Döngü ve telefon**
     
     * **Çalışma modu** (`SMALL IMAGE` / `ICON`, _Çalışma modu seçicisini_ açar): geçerli döngü modu simge olarak: kapalı döngü, açık döngü, düşük glikozda askıya alma, askıya alındı, bağlantı kesildi veya devre dışı. Dokunma, o anda izin verilen mod değişikliklerini içeren bir seçici açar, örneğin **Döngüyü askıya al**, **Pompa bağlantısını kes**, **Döngüyü devam ettir** veya **Pompayı tekrar bağla**. Aynı seçici **AAPS** ana menüsünde **Çalışma modu** altında da bulunur.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Diğer **AAPS** verileriyle birlikte, genellikle her 5 dakikada bir yeni okumayla güncellenir.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Yükleyici/Telefon Pili** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, _Menü_'yü açar): **AAPS** telefonunun pili; pil simgeli bir gösterge, bir sayı veya yalnızca simge olarak. Diğer **AAPS** verileriyle birlikte, genellikle her 5 dakikada bir yeni okumayla güncellenir.
+    * **Rezervuar** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, _Menü_'yü açar): pompada kalan insülin; rezervuar simgeli bir gösterge veya bir sayı olarak. Bir Patch pompa rezervuarını yalnızca bir sınıra kadar ölçer. Bir pod, 50 Ü'den azı kalana kadar dolu bir göstergeyle "50+ Ü" gösterir. Diğer pompalarda gösterge 200 Ü veya daha fazlasında doludur.
     
     Komplikasyondan, ana menüden veya Çalışma modu panelinden açılan **Çalışma modu** seçicisi:
     
