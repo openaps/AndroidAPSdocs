@@ -77,6 +77,7 @@ Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profilän
   - [Zifferblatt Übersicht](#wearos-overview-watchface): ein einfaches Watchface, das wie die Übersicht auf dem Smartphone aussieht
   - Die Watchfaces sind Karten mit einer Vorschau auf dem Bildschirm **Wear** des Smartphones ([das Watchface, das AAPS installiert](#wearos-aaps-v4-watchface))
   - Neue Komplikation **Reservoir** ([Komplikationen](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Geändert**
 
