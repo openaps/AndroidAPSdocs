@@ -77,6 +77,7 @@ Hlavný telefón už nepreberá ošetrenia, dočasné ciele, zmeny profilu ani z
   - [Ciferník Prehľad](#wearos-overview-watchface): jednoduchý ciferník, ktorý vyzerá ako prehľad v telefóne
   - Ciferníky sú karty s náhľadom na obrazovke **Wear** v telefóne ([ciferník, ktorý AAPS nainštaluje](#wearos-aaps-v4-watchface))
   - Nová komplikácia **Zásobník** ([Komplikácie](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Zmenené**
 
