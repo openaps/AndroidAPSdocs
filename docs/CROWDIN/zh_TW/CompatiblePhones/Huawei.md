@@ -2,9 +2,11 @@
 
 **本頁適用的手機：**搭載 **EMUI 12 至 EMUI 15** 的 Huawei 手機。這些版本皆以 Android 12 為基礎，而 Android 12 是目前版本 **AAPS** 的最低需求。如果手機搭載較舊版本的 EMUI，您只能使用[較舊版本的 AAPS](#maintenance-android-version-aaps-version)。
 
-```{admonition} HarmonyOS NEXT / HarmonyOS 5 手機 :class: warning
+```{warning}
+**HarmonyOS NEXT / HarmonyOS 5 手機**
 
-近期在中國販售的 Huawei 手機搭載 HarmonyOS NEXT（HarmonyOS 5 及以上版本）。這個系統已不再是 Android，因此無法執行 **AAPS**。 ```
+近期在中國販售的 Huawei 手機搭載 HarmonyOS NEXT（HarmonyOS 5 及以上版本）。這個系統已不再是 Android，因此無法執行 **AAPS**。
+```
 
 Huawei 手機會非常積極地關閉在背景執行的應用程式。請將下列所有設定套用至 **AAPS** 和您的 CGM 應用程式（例如 xDrip+ 或 Juggluco），否則螢幕關閉時，循環功能和血糖讀取值可能會停止更新。
 
