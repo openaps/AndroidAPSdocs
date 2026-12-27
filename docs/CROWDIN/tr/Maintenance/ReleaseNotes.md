@@ -74,9 +74,9 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
 **Yeni**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [Saat arayüzüne genel bakış](#wearos-overview-watchface): telefondaki genel bakışa benzeyen basit bir saat arayüzü
+  - Saat arayüzleri, telefonun **Wear** ekranında önizlemeli kartlar olarak gösterilir ([AAPS'in yüklediği saat arayüzü](#wearos-aaps-v4-watchface))
+  - Yeni komplikasyon **Rezervuar** ([Komplikasyonlar](#Watchfaces-complications))
 
 **Değiştir**
 
@@ -91,21 +91,21 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
 - Yiyecek @MilosKozak:
   - Nightscout'ta eklenen veya değiştirilen bir yiyecek, Tam senkronizasyon olmadan AAPS'e gelir (#5675)
   - Ana telefon, yiyecek değişikliklerini Nightscout'a yükler. Bakıcı rolündeki eşleştirilmiş bir AAPSClient, yiyecekleri ana telefon üzerinden değiştirir ([Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Senaryolar](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Çalışan bir senaryo geçici hedefin ve profilin sahibidir: Hipo geçici hedefi dışında, bunlar senaryonun dışında değiştirilemez ([Bir senaryo çalışırken değiştiremeyeceğiniz şeyler](#scenes-locks))
+  - Çalışan senaryo çalışırken değiştirilebilir; profil yüzdesi 5'lik adımlarla değişir ([Çalışan senaryoyu değiştirme](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Bir senaryo kendi hedef değerini korur. **Hedefi şuradan yükle**, bir geçici hedef ön ayarının hedefini kopyalar
+- [Otomasyon](../DailyLifeWithAaps/Automations.md): yeni eylem **Senaryoyu durdur** @olorinmaia
+- Ana ekran @MilosKozak:
+  - Yeni durum bloğu: çalışma modu KŞ dairesinin çevresine çizilir; çipler döngünün şu anda insülin ile ne yaptığını ve duyarlılığı sözcüklerle gösterir ([Durum bloğu](#aaps-screens-profile--target))
+  - Üst çubuk her düzende gizlenir. Profil çubuğunun yanında bir menü düğmesi ve bir ayarlar düğmesi kalır
+  - [Widget'lar](../DailyLifeWithAaps/Widgets.md) **AAPS widget'ı** ve **AAPS glikoz dairesi**, ana ekranın durum bloğuna benzer
+- [Konfigürasyon](#configuration-v4): her kategori için bir kart. Bir eklentiye dokunmak onu açar, değiştirme düğmesi onu değiştirir @MilosKozak
+- Ayarlar: Basit mod ayarları gizlediğinde bir şerit bunu bildirir ([Basit mod](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS eşleştirme sırasında pompanın seri numarasını ve aygıt yazılımını kontrol eder @MilosKozak
+- [Otomasyon](../DailyLifeWithAaps/Automations.md) ile ayarları dışa aktarma: eylem bulut yüklemesini bekler ve seçilen bir yer başarısız olduğunda başarısız olur @MilosKozak
+- Profil yardımcısı: 18'in üzerindeki bir yaş, 18 yaşın profilini alır (#5689) @MilosKozak
 
 **Katkıda bulunanlar**
 
