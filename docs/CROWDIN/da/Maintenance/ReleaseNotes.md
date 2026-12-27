@@ -74,9 +74,9 @@ Hovedenheden henter ikke længere behandlinger, midlertidige mål, profilændrin
 **Nyt**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [Urskive med oversigt](#wearos-overview-watchface): en enkel urskive, der ligner oversigten på telefonen
+  - Urskiverne er kort med et eksempelbillede på skærmen **Ur** på telefonen ([urskiven, som AAPS installerer](#wearos-aaps-v4-watchface))
+  - Ny komplikation **Reservoir** ([Komplikationer](#Watchfaces-complications))
 
 **Ændret**
 
@@ -91,21 +91,21 @@ Hovedenheden henter ikke længere behandlinger, midlertidige mål, profilændrin
 - Mad @MilosKozak:
   - En madvare, der bliver tilføjet eller ændret i Nightscout, kommer til AAPS uden en Fuld synkronisering (#5675)
   - Den primære telefon uploader sine ændringer af mad til Nightscout. En parret AAPSClient med rollen Omsorgsperson ændrer mad via den primære telefon ([Mad deles via Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Scener](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - En kørende scene ejer det midlertidige mål og profilen: de kan ikke ændres uden for scenen, undtagen et midlertidigt mål Hypo ([Det kan du ikke ændre, mens en scene kører](#scenes-locks))
+  - Den kørende scene kan ændres, mens den kører; dens profilprocent ændres i trin på 5 ([Ændring af den kørende scene](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - En scene beholder sin egen målværdi. **Hent målværdi fra** kopierer målværdien fra et forvalg for midlertidige mål
+- [Automatisering](../DailyLifeWithAaps/Automations.md): ny handling **Stop scene** @olorinmaia
+- Hovedskærm @MilosKozak:
+  - Ny statusblok: loop-tilstanden er tegnet rundt om BS-cirklen, og chips viser, hvad loopet gør med insulin nu, og følsomheden med ord ([Statusblok](#aaps-screens-profile--target))
+  - Topbjælken skjules i alle layouts. En menuknap og en indstillingsknap bliver stående ved siden af profilpillen
+  - [Widgettene](../DailyLifeWithAaps/Widgets.md) **AAPS widget** og **AAPS glukosecirkel** ligner statusblokken på hovedskærmen
+- [Konfiguration](#configuration-v4): ét kort pr. kategori. Et tryk på et plugin åbner det, skifteknappen skifter det @MilosKozak
+- Indstillinger: et banner fortæller, når Simpel tilstand skjuler indstillinger ([Simpel tilstand](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS tjekker pumpens serienummer og firmware ved parringen @MilosKozak
+- Eksport af indstillinger med [Automatisering](../DailyLifeWithAaps/Automations.md): handlingen venter på upload til skyen og fejler, når et valgt sted fejler @MilosKozak
+- Profilhjælper: en alder over 18 år får profilen for 18 år (#5689) @MilosKozak
 
 **Bidragydere**
 
