@@ -2,9 +2,11 @@
 
 **Za koje telefone vrijedi ova stranica:** Huawei telefoni s **EMUI 12 do EMUI 15**. Svi se temelje na Androidu 12, što je minimum za trenutnu verziju **AAPS-a**. Na telefonu sa starijom verzijom EMUI-ja možete koristiti samo [stariju verziju AAPS-a](#maintenance-android-version-aaps-version).
 
-```{admonition} Telefoni s HarmonyOS NEXT / HarmonyOS 5 :class: warning
+```{warning}
+**Telefoni s HarmonyOS NEXT / HarmonyOS 5**
 
-Noviji Huawei telefoni koji se prodaju u Kini rade na HarmonyOS NEXT (HarmonyOS 5 i noviji). Taj sustav više nije Android i na njemu ne može raditi **AAPS**. ```
+Noviji Huawei telefoni koji se prodaju u Kini rade na HarmonyOS NEXT (HarmonyOS 5 i noviji). Taj sustav više nije Android i na njemu ne može raditi **AAPS**.
+```
 
 Huawei telefoni vrlo agresivno zatvaraju aplikacije koje rade u pozadini. Primijenite sve postavke u nastavku na **AAPS** i na svoju CGM aplikaciju (na primjer xDrip+ ili Juggluco), inače se petlja i očitanja glukoze mogu zaustaviti kad je zaslon isključen.
 
