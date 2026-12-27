@@ -206,7 +206,7 @@
 * **Βασικός Ρυθμός** (`SHORT TEXT`, ανοίγει *Μενού*): ο τρέχων βασικός ρυθμός.
 * **BR & IoB** (`SHORT TEXT`, ανοίγει *Μενού*): ενεργή ινσουλίνη στην πρώτη γραμμή, ο βασικός ρυθμός στη δεύτερη.
 * **BR & Στόχος** (`SHORT TEXT`, ανοίγει *Προσωρινός στόχος*): ο στόχος στην πρώτη γραμμή, με τον χρόνο που απομένει όταν τρέχει προσωρινός στόχος, και ο βασικός ρυθμός στη δεύτερη.
-* **Στόχος** (`SHORT TEXT`, ανοίγει *Προσωρινός στόχος*): ο στόχος στην πρώτη γραμμή και, όσο τρέχει προσωρινός στόχος, ο χρόνος που του απομένει στη δεύτερη.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, ανοίγει *Μενού*): ο βασικός ρυθμός στην πρώτη γραμμή, ενεργοί υδατάνθρακες και ενεργή ινσουλίνη στη δεύτερη.
 
 **Κύκλωμα και τηλέφωνο**
