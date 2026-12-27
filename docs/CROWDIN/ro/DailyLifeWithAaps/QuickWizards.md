@@ -55,7 +55,9 @@ Pentru un buton în modul **Asistent**, alegeți ce date folosește calculul:
 
 ## Valabilitate — când apare butonul
 
-(quickwizard_validity)= **Intervalul de timp valid** (*De la / Până la*) controlează **când** este afișat și poate fi folosit un Asistent Rapid. Un buton setat, de exemplu, la **06:00–10:00** apare doar dimineața — astfel, un Asistent Rapid *Mic dejun* nu aglomerează ecranul (și nu este apăsat din greșeală) la cină. În afara intervalului, butonul este ascuns din foaia **Tratamente** și din [bara Lansare rapidă](QuickLaunch.md). Un buton din bară nu este șters: reapare când intervalul se deschide din nou.
+(quickwizard_validity)=
+
+**Intervalul de timp valid** (*De la / Până la*) controlează **când** este afișat și poate fi folosit un Asistent Rapid. Un buton setat, de exemplu, la **06:00–10:00** apare doar dimineața — astfel, un Asistent Rapid *Mic dejun* nu aglomerează ecranul (și nu este apăsat din greșeală) la cină. În afara intervalului, butonul este ascuns din foaia **Tratamente** și din [bara Lansare rapidă](QuickLaunch.md). Un buton din bară nu este șters: reapare când intervalul se deschide din nou.
 
 Când intervalul de timp valid este mai scurt de 4 ore, butonul este ascuns și timp de 30 de minute după ce îl folosiți, pentru ca aceeași masă să nu fie introdusă de două ori din greșeală.
 
