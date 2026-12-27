@@ -53,7 +53,7 @@ Not: ***AAPS**'in sensörü tanıması için bir sonraki sensör glikoz değerin
   - _İpucu_: **Profil** ekranını açmak için ana ekranda profil adınıza dokunun, ardından **Etkinleştir** (▶) düğmesini kullanın ve yüzdeyi ve süreyi ayarlayın. Daha fazla bilgi: [Profil değişimi ve profil yüzdesi](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Not_: **AAPS**, 0,05 Ü/sa altındaki bazal oranları kabul etmez. **Profil**'iniz 0,05 Ü/sa veya daha düşük oranlar içeriyorsa, bu işi tamamlamadan önce daha yüksek bazal oranları olan geçici bir **Profil** oluşturmanız gerekir. Bu işi tamamladıktan sonra normal **Profil**'inize geri dönün.
 - **AAPS**'te 1 saat süreyle [pompanızın bağlantısını keserek](#AapsScreens-loop-status) "duş almayı" taklit edin.
-  - _Hint_: tap the BG circle on the main screen to open the Loop dialog, then choose a duration under **Disconnect pump**.
+  - _İpucu_: döngü iletişim kutusunu açmak için ana ekrandaki KŞ dairesine dokunun, sonra **Pompa bağlantısını kes** altında bir süre seçin.
 - "Duş alma"yı pompanızı yeniden bağlayarak bitirin.
   - _İpucu_: Döngü iletişim kutusunu yeniden açmak için "bağlantı kesildi" simgesine basın ve **Pompayı tekrar bağla**'yı seçin.
 - 10 dakika süreli özel bir [**Geçici Hedef**](../DailyLifeWithAaps/TempTargets.md) ayarlayın.
@@ -89,7 +89,7 @@ Zaman zaman **AAPS**'e yeni özellikler eklenir. Bu da **Görevler**'e, özellik
 
 Bu görevi tamamlamak için en kısa süre: **7 gün**. Bu zorunlu bir bekleme süresidir. Tüm bazal oran değişiklikleri zaten uygulanmış olsa bile bir sonraki **Görev**'e geçmek mümkün değildir.
 
-- Select Open Loop by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Open Loop** as running mode.
+- Ana ekrandaki KŞ dairesine dokunarak (bkz. [Döngü durumu](#AapsScreens-loop-status)) ve çalışma modu olarak **Açık Döngü**'yü seçerek Açık Döngü'yü seçin.
 - 7 gün içinde en az 20 geçici bazal oran önerisini elle uygulayın; bunları (fiziksel) pompanıza girin ve AAPS'te kabul ettiğinizi onaylayın. Bu bazal oran ayarlamalarının **AAPS**'te ve **Nightscout**'ta göründüğünden emin olun.
 - Gerektiğinde [**Geçici Hedefler**](../DailyLifeWithAaps/TempTargets.md)'i kullanın. Bir hipoyu tedavi ettikten sonra, sistemin geri sıçrama sırasında aşırı düzeltme yapmasını önlemek için önceden tanımlı "hipo geçici hedefini" kullanın.
 - Bu noktada hâlâ [Basit mod](#preferences-simple-mode)'daysanız, şimdi onu kapatmak için muhtemelen iyi bir zamandır.
@@ -154,7 +154,7 @@ Bu, **6. Görev**'deyken sensör glikoz değerleri düşüyorsa **AAPS**'in baza
 ![Negatif AİNS örneği](../images/objectives/Objective6_negIOB.png)
 
 - Güvenli olmak ve bir güvenlik payı eklemek için hedef aralığınızı normalde hedeflediğinizden biraz daha yüksek ayarlayın.
-- Enable 'Low Glucose Suspend' mode by tapping the BG circle on the main screen and choosing **Low Glucose Suspend** as running mode.
+- Ana ekrandaki KŞ dairesine dokunarak ve çalışma modu olarak **Düşük Glikoz Duraklatma (LGS)** seçerek 'Düşük Glikoz Duraklatma' modunu etkinleştirin.
 - Etkin geçici bazalları GENEL BAKIŞ ekranındaki turkuaz bazal metnine veya GENEL BAKIŞ grafiğindeki turkuaz bazal çizimine bakarak izleyin.
 - Tedavi edilen hipolardan sonra, geri sıçrama sırasında bazallar artırılamadığı için geçici olarak ani yükselmeler yaşayabilirsiniz.
 
@@ -165,7 +165,7 @@ Bu, **6. Görev**'deyken sensör glikoz değerleri düşüyorsa **AAPS**'in baza
 
 Bu görevi tamamlamak için en kısa süre: **1 gün**. Bu zorunlu bir bekleme süresidir. Bu süre dolana kadar bir sonraki **Görev**'e geçmek mümkün değildir.
 
-- Select **Closed Loop** by tapping the BG circle on the main screen (see [Loop status](#AapsScreens-loop-status)) and choosing **Closed Loop** as running mode. 1 gün boyunca **Kapalı Döngü**'de kalın.
+- Ana ekrandaki KŞ dairesine dokunarak (bkz. [Döngü durumu](#AapsScreens-loop-status)) ve çalışma modu olarak **Kapalı Döngü**'yü seçerek **Kapalı Döngü**'yü seçin. 1 gün boyunca **Kapalı Döngü**'de kalın.
 
 - En iyi çalışan ayarları bulana kadar 'SMB için maks AİNS' değerinizi (OpenAPS'te 'max-iob') yavaş yavaş 0'ın üzerine çıkarın.
 
