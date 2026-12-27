@@ -2,9 +2,11 @@
 
 **Bu sayfanın kapsadığı telefonlar:** **EMUI 12 ile EMUI 15** arası sürümleri çalıştıran Huawei telefonlar. Bunların tümü, **AAPS**'in güncel sürümü için en düşük gereksinim olan Android 12'ye dayanır. Daha eski EMUI sürümüne sahip bir telefonda yalnızca [daha eski bir AAPS sürümü](#maintenance-android-version-aaps-version) kullanabilirsiniz.
 
-```{admonition} HarmonyOS NEXT / HarmonyOS 5 telefonlar :class: warning
+```{warning}
+**HarmonyOS NEXT / HarmonyOS 5 telefonlar**
 
-Çin'de satılan yeni Huawei telefonlar HarmonyOS NEXT (HarmonyOS 5 ve üstü) çalıştırır. Bu sistem artık Android değildir ve **AAPS**'i çalıştıramaz. ```
+Çin'de satılan yeni Huawei telefonlar HarmonyOS NEXT (HarmonyOS 5 ve üstü) çalıştırır. Bu sistem artık Android değildir ve **AAPS**'i çalıştıramaz.
+```
 
 Huawei telefonlar arka planda çalışan uygulamaları çok agresif şekilde kapatır. Aşağıdaki tüm ayarları **AAPS**'e ve CGM uygulamanıza (örneğin xDrip+ veya Juggluco) uygulayın. Aksi halde ekran kapalıyken döngü ve glikoz ölçümleri durabilir.
 
