@@ -37,7 +37,9 @@ I **AAPS** v4 finns inställningarna på skärmen **Inställningar**. Det finns 
 - På Android 12 visas inte den här inställningen: **AAPS** använder alltid telefonens språk.
 - Inställningen är dold i [enkelt läge](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Enkelt läge**
+(preferences-simple-mode)=
+
+**Enkelt läge**
 
 **Enkelt läge** är aktiverat som standard när du installerar **AAPS** första gången. I **enkelt läge** är många inställningar dolda och ersatta av förinställda värden. Du bör stänga av Enkelt läge när du har blivit van vid gränssnittet och inställningarna i **AAPS**.
 
