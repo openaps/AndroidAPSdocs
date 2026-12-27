@@ -19,34 +19,34 @@
 * **Строка поиска** находит настройки, диалоги и документацию — просто начните вводить текст (см. [Глобальный поиск](../DailyLifeWithAaps/GlobalSearch.md)).
 * Значок **Настройки** (шестеренка) справа открывает все [настройки](../SettingUpAaps/Preferences.md).
 
-The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Верхняя панель видна при запуске **AAPS**, затем она скрывается, чтобы оставить больше места для ГК и графиков:
 
 * **Потяните вниз** в верхней части экрана, чтобы снова показать ее, и **сдвиньте вверх**, чтобы скрыть. Она остается на экране, пока открыт поиск.
-* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
+* Пока она скрыта, слева от плашки профиля остается маленькая кнопка **меню** (☰), а справа от нее – маленькая кнопка **настроек** (шестеренка). Нажмите кнопку меню, чтобы открыть меню: верхняя панель возвращается позади меню, поэтому поиск будет на месте, когда вы закроете меню.
 * Меню открывается только кнопкой меню. Смахивание от левого края экрана его не открывает, поэтому можно сдвигать график назад во времени и не открыть меню по ошибке.
 
-On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Под ними прокручиваются только графики.
+На телефоне в вертикальном положении ГК, значения рядом с ней, карточка состояния [AAPSClient](../RemoteFeatures/AapsClient.md) и [индикаторы состояния](#aaps-screens-status-lights) остаются в верхней части экрана. Под ними прокручиваются только графики.
 
-In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
+В горизонтальном положении или в маленьком окне (разделенный экран) верхняя панель тоже сама скрывается через некоторое время. Потяните вниз в верхней части колонки, чтобы снова показать ее.
 
 (aaps-screens-profile--target)=
 
 ### Раздел B - Блок состояния
 
-The status block is the top of the main screen:
+Блок состояния – это верхняя часть главного экрана:
 
-* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
-* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
-* Beside BG, **IOB** and **COB** are shown as big numbers.
-* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+* **Плашка профиля** вверху показывает [режим работы](#AapsScreens-loop-status) и ваш [текущий профиль](#aaps-screens-current-profile).
+* **Круг ГК** показывает последнее значение ГК, а режим работы нарисован вокруг его левой стороны.
+* Рядом с ГК крупными числами показаны **IOB** и **COB**.
+* Под ними чипы поменьше показывают, что цикл делает с [инсулином сейчас](#aaps-screens-iob-cob-basal-sens), [цель](#aaps-screens-target) и [чувствительность](#aaps-screens-iob-cob-basal-sens).
 
-On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+На узком экране или при крупном системном шрифте IOB, COB и чипы переходят под круг ГК. Чипы всегда сохраняют весь свой текст: когда они не помещаются рядом с ГК, они переходят на строку под ней.
 
 #### Текущий уровень глюкозы крови
 
-Последнее значение ГК с вашего CGM показано в большом круге слева, вместе с разницей с предыдущим значением (дельта) и возрастом этого значения. When the reading is too old, the BG value is struck through.
+Последнее значение ГК с вашего CGM показано в большом круге слева, вместе с разницей с предыдущим значением (дельта) и возрастом этого значения. Когда показание слишком старое, значение ГК зачеркнуто.
 
-The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
+Кольцо вокруг значения показывает тренд: оно вытягивается в острие в ту сторону, куда движется ГК. Быстрый рост или падение (двойная или тройная стрелка) рисуется двумя линиями.
 
 Когда приходит новое показание, тонкое серое кольцо внутри кольца ГК растет по часовой стрелке от верхней точки, пока **AAPS** выполняет расчет. Когда оно замкнулось, IOB, COB и прогнозы рассчитаны с учетом этого показания.
 
@@ -64,27 +64,27 @@ The ring around the value shows the trend: it rises to a point in the direction 
 
 ![Статус контура](../images/main/main_loop_status.png)
 
-The running mode of the loop is shown in two places:
+Режим работы цикла показан в двух местах:
 
-* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
-* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
+* **Вокруг круга ГК**: стрелка из штрихов идет вверх по левой стороне круга, в цвете режима. Когда цикл не работает (приостановлен, помпа отключена или цикл деактивирован), наконечник стрелки заменяется знаком паузы. Пока **AAPS** выполняет расчет после нового показания, вдоль стрелки движется огонек.
+* **В начале плашки профиля**: в [замкнутом цикле](#KeyAapsFeatures-ClosedLoop) плашка показывает только ваш профиль, потому что цикл уже показан на круге ГК. В любом другом режиме вы видите название режима, оставшееся время, если оно есть, и значок [сценария](../DailyLifeWithAaps/Scenes.md), если режим запущен сценарием. Приостановленный цикл или отключенная помпа показаны на цветном фоне.
 
-The colors of the running modes:
+Цвета режимов работы:
 
-1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
-2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
-3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
-4. Red = loop disabled (not working permanently)
-5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
-6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+1. Зеленый = [замкнутый цикл](#KeyAapsFeatures-ClosedLoop), цикл работает
+2. Фиолетовый = [приостановка на низкой ГК (LGS)](#KeyAapsFeatures-LGS)
+3. Синий = [открытый цикл](#KeyAapsFeatures-OpenLoop)
+4. Красный = цикл деактивирован (не работает постоянно)
+5. Красный, со знаком паузы = цикл приостановлен (временная пауза, но базальный инсулин подается) – оставшееся время показано в плашке
+6. Серый, со знаком паузы = помпа отключена (временно инсулин не подается совсем) – оставшееся время показано в плашке
 
-In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+В замкнутом цикле маленький треугольник у нижнего конца стрелки вокруг круга ГК показывает состояние [SMB](#Open-APS-features-super-micro-bolus-smb). Это такой же треугольник, как у SMB на графике:
 
-* **filled** triangle: SMB is on and can be given now
-* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
-* **no** triangle: SMB is off
+* **закрашенный** треугольник: SMB включен и может быть подан сейчас
+* **контурный** треугольник: SMB включен в ваших настройках, но что-то сейчас его не разрешает (например, еще не пройденная цель (Objective) или помпа, которая не может подавать SMB)
+* треугольника **нет**: SMB выключен
 
-Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. Содержимое окна зависит от текущего состояния:
+Нажмите на **круг ГК** или на режим работы в начале плашки, чтобы открыть окно цикла. Содержимое окна зависит от текущего состояния:
 
 * Пока цикл **работает** (замкнутый, открытый или LGS), вы можете сменить режим работы (Замкнутый цикл, Приостановка помпы на низкой ГК, Открытый цикл или Деактивировать цикл), **приостановить** цикл или **отключить** помпу на выбранное время.
 * Пока цикл **деактивирован**, вы можете снова включить его, выбрав режим работы, или отключить помпу.
@@ -127,11 +127,11 @@ Tap the **BG circle**, or the running mode at the start of the pill, to open the
 
 ![Главный экран, когда цикл деактивирован](../images/main/main_screen_loop_disabled.png)
 
-Loop suspended — the remaining time is shown in the pill:
+Цикл приостановлен – оставшееся время показано в плашке:
 
 ![Главный экран, когда цикл приостановлен](../images/main/main_screen_loop_suspended.png)
 
-Pump disconnected — the remaining time is shown in the pill. Кнопки терапии остаются на панели быстрого запуска, поэтому вы по-прежнему можете записать инсулин, введенный шприц-ручкой, или углеводы:
+Помпа отключена – оставшееся время показано в плашке. Кнопки терапии остаются на панели быстрого запуска, поэтому вы по-прежнему можете записать инсулин, введенный шприц-ручкой, или углеводы:
 
 ![Главный экран, когда помпа отключена](../images/main/main_screen_pump_disconnected.png)
 
@@ -150,11 +150,11 @@ Pump disconnected — the remaining time is shown in the pill. Кнопки те
     
     Красный предупреждающий знак требует от вас немедленных действий: вы получаете **дублированные данные ГК**, из-за которых цикл не может работать правильно. **AAPS** не может надежно рассчитать тренд ГК по дублированным значениям, поэтому прекращает коррекцию.
     
-    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
+    Если ваш цикл был замкнутым, **AAPS** переключает его в режим [Приостановка на низкой ГК (LGS)](#KeyAapsFeatures-LGS): стрелка вокруг круга ГК становится фиолетовой, а плашка показывает **LGS**.
     
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+      ![Повторяющиеся данные ГК: значок цикла LGS и ярлык источника ГК с красным предупреждающим значком](../images/bg_warn_red.png)
     
-    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
+    Нажмите на круг ГК: карточка **Ограничения** вверху объясняет причину: «BgQualityCheck: Режим LGS из-за повторяющихся значений в источнике ГК».
     
       ![Окно режима работы: LGS из-за повторяющихся значений](../images/main/bg_doubled_constraint.png)
     
@@ -181,7 +181,7 @@ Pump disconnected — the remaining time is shown in the pill. Кнопки те
 
     {admonition} Вернитесь в замкнутый цикл сами
     :class: important
-    **AAPS** не возвращается в режим **Замкнутый цикл** сам, когда дубликаты удалены. Tap the BG circle on the main screen and select **Closed Loop** again.
+    **AAPS** не возвращается в режим **Замкнутый цикл** сам, когда дубликаты удалены. Нажмите на круг ГК на главном экране и снова выберите **Замкнутый цикл**.
 
 ##### Неизменные данные ГК
 
@@ -195,16 +195,16 @@ Pump disconnected — the remaining time is shown in the pill. Кнопки те
 
 #### Текущий профиль
 
-The current profile is displayed in the pill at the top, next to the star icon.
+Текущий профиль показан в плашке вверху, рядом со значком звезды.
 
-Нажмите на название профиля, чтобы открыть [экран профиля](#aaps-screens-profile), где можно посмотреть данные профиля и [переключаться между профилями](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
+Нажмите на название профиля, чтобы открыть [экран профиля](#aaps-screens-profile), где можно посмотреть данные профиля и [переключаться между профилями](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Пока выполняется [сценарий](../DailyLifeWithAaps/Scenes.md), нажатие вместо этого открывает панель **Сценарии**, где вы меняете процент профиля в сценарии (см. [Изменение активного сценария](#scenes-change-running)).
 
 Чтобы **изменить процент профиля** (и его длительность), нажмите на название профиля, затем нажмите круглую кнопку **▶** (Активировать) внизу справа на экране профиля. В **AAPS** 3.x этот экран открывался долгим нажатием на название профиля; в **AAPS** 4 долгое нажатие ничего не делает. Пошагово: [Изменить процент профиля](#ProfileSwitch-change-percentage).
 
 ![Профиль с активным переключением профиля](../images/main/main_profile_switch.png)
 
 1. Обычный вид с активацией стандартного профиля.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
+2. Переключение профиля с заданным процентом 90% и оставшейся длительностью 9 минут – звезда и название профиля становятся желтыми, пока действует временное переключение профиля, а по мере истечения времени плашку постепенно закрывает более темный оттенок.
 3. Переключение профиля со сдвигом по времени на 1 час и оставшимся временем 9 минут.
 
 (aaps-screens-target)=
@@ -213,14 +213,14 @@ The current profile is displayed in the pill at the top, next to the star icon.
 
 ![Оставшаяся продолжительность временной цели](../images/main/main_temp_target.png)
 
-The current target blood glucose level is shown in the target chip, under IOB and COB.
+Текущее целевое значение ГК показано в чипе цели, под IOB и COB.
 
-Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
+Нажмите на чип цели, чтобы открыть экран **[Временная цель](../DailyLifeWithAaps/TempTargets.md)**. Пока выполняется [сценарий](../DailyLifeWithAaps/Scenes.md), нажатие вместо этого открывает панель **Сценарии**, где вы меняете цель сценария (см. [Изменение активного сценария](#scenes-change-running)).
 
 1. Обычный вид: целевой диапазон, заданный в вашем профиле.
 2. Если задана временная цель, чип показывает значок использованной предустановки в ее цвете и оставшееся время в минутах в скобках.
 
-The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
+У чипов нет цветного фона. Пока действует временная цель, чип временной цели получает бледную полосу, а по мере истечения времени его постепенно закрывает более темный оттенок, как индикатор выполнения.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -241,21 +241,21 @@ The chips have no colored background. The temp target chip gets a faint track wh
 
 ![IOB, COB, базал и чувствительность](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
-    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
+1. **IOB (актИнс)**: активный инсулин (insulin on board) – количество активного инсулина в вашем организме, показано крупным числом рядом с ГК  
+    Активный инсулин был бы равен нулю, если бы работал только ваш стандартный базал и не оставалось инсулина от предыдущих болюсов. 
     * IOB может быть отрицательным если был период с пониженным относительно текущего профиля базалом.
-    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
-    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
-    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
-3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
-4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. Если цикл работает с другим значением, чем последний результат Autosens (например, потому что временная цель меняет вашу чувствительность), окно также показывает это значение как **Autosens в алгоритме**.
+    * Нажмите на IOB, чтобы увидеть разделение на болюсный и базальный инсулин (первое окно на картинке – здесь с отрицательным IOB после периода сниженного базала)
+2. **COB / АктУгл **: [активные углеводы](../DailyLifeWithAaps/CobCalculation.md) – еще не усвоенные углеводы, которые вы съели раньше, показаны крупным числом рядом с IOB 
+    * Углеводы, которые вы ввели на более позднее время, пока не учитываются в COB. Они показаны на месте названия COB, например **50 г позже**.
+    * **медленное усвоение** под значением COB означает, что ваши углеводы усваивались медленнее, чем ожидает **AAPS**, в течение более чем четверти последнего часа, поэтому COB может быть завышен. Это то же правило, что и у [предупреждения калькулятора болюса](#AapsScreens-wrong-cob-detection).
+3. Чип **инсулин сейчас** показывает, что цикл делает с инсулином сейчас: маленький значок, временный базал в процентах от базала вашего профиля (**100%**, когда работает базал профиля) и SMB, поданный при последнем запуске цикла, например **0% +0,4 ед**. Значок – это маленькая область IOB со стрелкой рядом. Когда цикл добавляет инсулин (больше базала или SMB), область поднимается, а стрелка показывает **вверх**. Когда цикл убирает инсулин (меньше базала), область опускается, а стрелка показывает **вниз**. Когда изменений нет, область ровная и бледная, а стрелку заменяет знак равенства.
+4. Чип **чувствительности** показывает результат [Autosens](#Open-APS-features-autosens) словами: **Резистентен +5%**, когда инсулин действует слабее, чем ожидает ваш профиль (цикл использует больше), **Чувствителен −10%**, когда он действует сильнее (цикл использует меньше), **Норма**, когда отличие от вашего профиля меньше 5%, и **Выкл.**, когда Autosens выключен или результата пока нет. Нажмите на него, чтобы увидеть подробности (второе окно на картинке): окно начинается с простого предложения, например *Инсулин действует примерно на 5% слабее, чем ожидает ваш профиль. Цикл использует примерно на 5% больше.*, затем показывает значение Autosens, ISF профиля и действующий ISF. При использовании [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) оно напоминает, что используемый ISF меняется также вместе с вашей ГК. Если цикл работает с другим значением, чем последний результат Autosens (например, потому что временная цель меняет вашу чувствительность), окно также показывает это значение как **Autosens в алгоритме**.
 
-The IOB dialog, opened by tapping IOB:
+Окно IOB, которое открывается нажатием на IOB:
 
 ![Окно IOB с болюсным IOB и базальным IOB](../images/main/main_chip_iob.png)
 
-Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Нажмите на чип «инсулин сейчас», чтобы увидеть работающую временную базальную скорость, когда она началась и как долго она работает:
 
 ![Окно временного базала](../images/main/main_chip_temp_basal.png)
 
@@ -263,9 +263,9 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 #### Требуются углеводы
 
-![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
+![Необходимые углеводы показаны над значением COB](../images/main/main_screen_carbs_required.png)
 
-Требование углеводов появляется, когда расчеты определяют их недостаток. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
+Требование углеводов появляется, когда расчеты определяют их недостаток. Количество, например **Нужно 45 г**, занимает место названия COB над значением COB. Если вы также ввели углеводы на более позднее время, показываются необходимые углеводы, потому что именно их нужно принять сейчас.
 
 Это происходит, когда алгоритм Oref решает, что не сможет помочь простым отключением подачи инсулина и во избежание гипогликемии необходимы углеводы.
 
@@ -318,15 +318,15 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 Прокручивайте график и меняйте масштаб двумя пальцами, чтобы изменить видимый период времени.
 
-The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. Сетка нарисована бледными точками. A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
+Зеленая область показывает ваш [диапазон для визуализации](#Preferences-range-for-visualization), между отметками НИЗКИЙ и ВЫСОКИЙ. Сетка нарисована бледными точками. Значение ГК, нарисованное кольцом, а не закрашенной точкой, – это оценка, которую **AAPS** добавил, чтобы заполнить пропуск между двумя показаниями; его цвет по-прежнему показывает: низкое, в диапазоне или высокое.
 
 На этом графике также отображается:
 
-* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
+* Базал: рисуется в нижней части графика, под отметкой НИЗКИЙ (см. [Базал](#aaps-screens-basals) ниже)
 * Ручные болюсы: синий треугольник прямо над кривой ГК, направленный вниз на значение в этот момент, с количеством инсулина
 * Записи углеводов: оранжевый треугольник прямо под кривой ГК, направленный вверх на значение, с количеством углеводов. Прием пищи, введенный вместе с болюсом, выглядит как один маркер, разделенный значением ГК.
 * Треугольники бывают трех размеров (маленький, средний, большой) в зависимости от количества по сравнению с самым большим за день. Если в это время нет значения ГК (пропуск сенсора), треугольник рисуется внизу графика.
-* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
+* Количество болюса написано над его треугольником, а количество углеводов – под его треугольником. Когда метки находятся слишком близко друг к другу, количество может быть пропущено: нажмите и удерживайте график, чтобы увидеть его.
 * [SMB](#Open-APS-features-super-micro-bolus-smb): маленькие бледно-синие треугольники, которые стоят на нижнем крае графика и направлены вверх
 * Проверки ГК и калибровки: рисуются на уровне своего измеренного значения, со значением и пунктирной линией до кривой сенсора, чтобы их можно было сравнить
 * Цель, заданная в профиле или измененная временной целью: мягкая серая полоса
@@ -337,7 +337,7 @@ The green area shows your [range for visualization](#Preferences-range-for-visua
 * Статус цикла: светлый цвет, когда [режим работы](#AapsScreens-loop-status) — любой, кроме замкнутого цикла: синий = открытый цикл, фиолетовый = LGS, красный = цикл выключен, желтый = цикл приостановлен, серый = помпа отключена, оранжевый = суперболюс. История этих изменений показана в разделе [Режим работы](#AapsScreens-running-mode)
 * События, например оповещения, нагрузку или заметки, в виде серых значков. Значки, которые наложились бы друг на друга, становятся одним значком с числом событий. Нажмите значок или цвет, чтобы увидеть, что это.
 
-The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
+Точки, которые показывают, где **AAPS** пришлось оценивать усвоение углеводов приблизительно (COB failover, см. [Подсчет активных углеводов COB](../DailyLifeWithAaps/CobCalculation.md)), находятся на линии COB графика COB.
 
 Нажмите на **Проверку ГК** на графике, чтобы увидеть ее значение и примечание, если вы его написали.
 
@@ -439,7 +439,7 @@ AAPS не дозирует инсулин только по текущей ГК 
 
 #### Базал
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
+Базал рисуется в нижней части графика ГК, более бледным синим цветом, так, чтобы он оставался под отметкой НИЗКИЙ: самый высокий видимый базал достигает чуть больше половины отметки НИЗКИЙ.
 
 **Сплошная синяя** линия показывает базальную скорость помпы и отражает фактическую подачу инсулина с течением времени. Область под ним слегка закрашена.
 
@@ -603,7 +603,7 @@ IOB может быть отрицательным, если у вас не ос
     
     ![Панель «Терапия»](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. **Карандаш** вверху панели открывает **Управление → Сценарии**.
+* **Сценарии** – открывает панель, где вверху находится активный сценарий или [сценарий «Разовый»](#scenes-ongoing), затем ваши [сценарии](../DailyLifeWithAaps/Scenes.md) и правила **Автоматизации**, отмеченные как **Действия пользователя**. Вы запускаете их отсюда; пункты, которые сейчас нельзя запустить, затемнены, и указана причина. **Карандаш** вверху панели открывает **Управление → Сценарии**.
 
 * **Управление** — центр для всего, чем вы управляете в **AAPS**: Профиль, Настройки инсулина, Временная цель, Мастер быстрых настроек, Сценарии, Автоматизация, Еда, Места установки, Помпа и Авторизованные клиенты. Под ними находятся действия с устройствами и базалом, например Установка сенсора и Временный базал. Некоторые пункты появляются, только если они подходят к вашей системе — например, Прайм/заполнение и замена батареи зависят от помпы, а Временный базал, Пролонгированный болюс и записи Портала терапии скрыты в [Простом режиме](#preferences-simple-mode):
     
