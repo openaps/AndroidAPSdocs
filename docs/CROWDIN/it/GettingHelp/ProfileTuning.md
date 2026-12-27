@@ -53,7 +53,9 @@ Significa che il pasto è stato digerito e nel tuo corpo non ci sono più carboi
 
 **AAPS** potrebbe indicare [COB=0 anche se hai ancora carboidrati attivi](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **I COB arrivano a 0 troppo presto**
+(profiletuning-cob-zero-early)=
+
+**I COB arrivano a 0 troppo presto**
 
 Se i COB vanno a 0 mentre la tua glicemia sale ancora per il pasto, e vedi punti arancioni nel grafico dei COB, **AAPS** ha tolto i carboidrati con l'[assorbimento minimo dei carboidrati](#cob-calculation-oref1), più velocemente di quanto tu li abbia assorbiti.
 
