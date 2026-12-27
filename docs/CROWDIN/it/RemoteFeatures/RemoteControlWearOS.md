@@ -1,4 +1,6 @@
-# Controllo di AAPS con il tuo smartwatch Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Controllo remoto da un orologio Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Se **AAPS** ha dovuto limitare la dose, per esempio perché il bolo calcolato su
     **Loop e telefono**
     
     * **Modalità esecuzione** (`SMALL IMAGE` / `ICON`, apre _Selettore della modalità esecuzione_): la modalità attuale del loop come icona: loop chiuso, loop aperto, sospensione per glicemia bassa, sospeso, disconnesso o disabilitato. Un tocco apre un selettore con i cambi di modalità consentiti in quel momento, per esempio **Sospendi loop**, **Disconnetti micro**, **Riprendi loop** o **Riconnetti micro**. Lo stesso selettore è nel menu principale di **AAPS**, sotto **Modalità esecuzione**.
-    * **Batteria uploader/telefono** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, apre _Stato_): la batteria del telefono con **AAPS**, come indicatore con un'icona di batteria, come numero, oppure solo come icona. Si aggiorna insieme agli altri dati di **AAPS**, di solito ogni 5 minuti con una nuova lettura.
+    * **Batteria uploader/telefono** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, apre _Menu_): la batteria del telefono con **AAPS**, come indicatore con un'icona della batteria, come numero, o come sola icona. Si aggiorna insieme agli altri dati di **AAPS**, di solito ogni 5 minuti con una nuova lettura.
+    * **Serbatoio** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, apre _Menu_): l'insulina rimasta nel micro, come indicatore con un'icona del serbatoio o come numero. Un micro patch misura il suo serbatoio solo fino a un limite. Un pod mostra "50+ U" con l'indicatore pieno finché non ha meno di 50 U. Per gli altri micro l'indicatore è pieno a 200 U o più.
     
     Il selettore della **Modalità esecuzione**, aperto dalla complicazione, dal menu principale o dal tile Modalità esecuzione:
     

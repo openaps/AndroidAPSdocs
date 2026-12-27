@@ -1,4 +1,5 @@
-# Mettere a punto il Profilo di AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Tieni presente anche che:
 Significa che il pasto è stato digerito e nel tuo corpo non ci sono più carboidrati.
 
 **AAPS** potrebbe indicare [COB=0 anche se hai ancora carboidrati attivi](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Per un pasto che viene assorbito lentamente, i [carboidrati estesi](../DailyLifeWithAaps/ExtendedCarbs.md) distribuiscono i carboidrati su più ore.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Un valore **troppo alto** porta i COB a zero troppo presto. Il loop allora dà meno insulina, e la tua glicemia può restare alta per un po' di tempo.
+- Un valore **troppo basso** mantiene i COB per ore dopo che i carboidrati sono stati assorbiti. Il loop allora dà insulina per carboidrati che non ci sono più, e questo può causare ipoglicemia. Questo è il lato più pericoloso.
+
+Cambia il valore a piccoli passi, e osserva i tuoi COB e la tua glicemia dopo i pasti per diversi giorni.
+```
 
 ## Definizioni del [Profilo](../SettingUpAaps/YourAapsProfile.md)
 

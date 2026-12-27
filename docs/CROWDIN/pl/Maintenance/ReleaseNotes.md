@@ -71,6 +71,13 @@ Wersja 4.0.2 wymaga **Nightscout 15.0.9** lub nowszego. Najpierw zaktualizuj Nig
 Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian profilu ani zmian trybu pracy wprowadzonych na stronie Nightscout lub w innych aplikacjach. Aby wprowadzać zmiany z innego telefonu, użyj sparowanego [AAPSClient](../RemoteFeatures/ClientMasterControl.md) i włącz **Zezwalaj na sterowanie z urządzenia opiekuna** na głównym telefonie.
 ```
 
+**Nowości**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Tarcza z przeglądem](#wearos-overview-watchface): prosta tarcza, która wygląda jak ekran główny na telefonie
+  - Tarcze są kartami z podglądem na ekranie **Wear** w telefonie ([tarcza instalowana przez AAPS](#wearos-aaps-v4-watchface))
+  - Nowa komplikacja **Zbiornik** ([Komplikacje](#Watchfaces-complications))
+
 **Zmieniono**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian
 - Żywność @MilosKozak:
   - Produkt dodany lub zmieniony w Nightscout trafia do AAPS bez pełnej synchronizacji (#5675)
   - Główny telefon wysyła swoje zmiany żywności do Nightscout. Sparowany AAPSClient z rolą Opiekun zmienia żywność przez główny telefon ([Żywność jest udostępniana przez Nightscout](#v4changes-food-sync))
-- [Sceny](../DailyLifeWithAaps/Scenes.md): procent profilu działającej sceny zmienia się w krokach co 5 @MilosKozak
+- [Sceny](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Działająca scena zarządza celem tymczasowym i profilem: nie można ich zmienić poza sceną, z wyjątkiem celu tymczasowego Hipo ([Czego nie możesz zmienić, gdy działa scena](#scenes-locks))
+  - Działającą scenę można zmienić w trakcie jej działania; jej procent profilu zmienia się w krokach co 5 ([Zmiana działającej sceny](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Scena zachowuje własną wartość celu. **Wczytaj cel z** kopiuje cel z presetu celu tymczasowego
+- [Automatyzacja](../DailyLifeWithAaps/Automations.md): nowa akcja **Zatrzymaj scenę** @olorinmaia
+- Ekran główny @MilosKozak:
+  - Nowy blok stanu: tryb pracy jest narysowany wokół koła BG, a elementy pokazują, co pętla robi teraz z insuliną, oraz wrażliwość słowami ([Blok stanu](#aaps-screens-profile--target))
+  - Górny pasek chowa się w każdym układzie. Przycisk menu i przycisk ustawień zostają obok pastylki profilu
+  - [Widżety](../DailyLifeWithAaps/Widgets.md) **Widżet AAPS** i **Koło glikemii AAPS** wyglądają jak blok stanu ekranu głównego
+- [Konfiguracja](#configuration-v4): jedna karta na kategorię. Dotknięcie wtyczki ją otwiera, przycisk zamiany ją zmienia @MilosKozak
+- Ustawienia: baner informuje, kiedy Tryb uproszczony ukrywa ustawienia ([Tryb uproszczony](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS sprawdza numer seryjny i firmware pompy podczas parowania @MilosKozak
+- Eksport ustawień przez [Automatyzację](../DailyLifeWithAaps/Automations.md): akcja czeka na wysłanie do chmury i kończy się błędem, gdy wybrane miejsce zawiedzie @MilosKozak
+- Pomocnik profilu: wiek powyżej 18 lat dostaje profil dla wieku 18 lat (#5689) @MilosKozak
 
 **Współtwórcy**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Pełna lista zmian: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

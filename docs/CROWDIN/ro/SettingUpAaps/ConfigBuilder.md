@@ -14,12 +14,12 @@
 
 ![Meniul din stânga sus cu intrarea Configurație](../images/v4/Configuration/configuration_menu.png)
 
-Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Fiecare rând arată numele categoriei și, sub el, modulele **activate** ca etichete mici (de ex. _APS → OpenAPS SMB_). Când sunt activate mai mult de trei module, o etichetă **+N** arată câte mai sunt.
+Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Fiecare categorie este un card. Numele categoriei este o etichetă mică în partea de sus a cardului, iar fiecare modul **activat** are propriul rând, cu text mare, sub ea (de ex. _APS → OpenAPS SMB_). Când sunt activate mai mult de trei module, un rând **+N** arată câte mai sunt. O categorie fără niciun modul activat afișează _Niciuna_.
 
-- Apăsați **eticheta unui modul** pentru a deschide direct acel modul: ecranul lui propriu sau setările lui, dacă nu are ecran.
-- Apăsați **restul rândului** pentru a deschide categoria, unde activați sau dezactivați modulele.
+- Apăsați **rândul unui modul** pentru a deschide direct acel modul: ecranul lui propriu sau setările lui, dacă nu are ecran.
+- Apăsați **butonul de schimbare** al cardului pentru a deschide categoria, unde porniți sau opriți module.
 
-Ecranul **Configurație** se deschide fără parola pentru setări. Dacă setările dumneavoastră sunt [protejate](#Preferences-settings-protection), parola este cerută când deschideți o categorie, deoarece acolo se comută modulele.
+Ecranul **Configurație** și modulele se deschid fără parola dumneavoastră pentru setări. Dacă setările dumneavoastră sunt [protejate](#Preferences-settings-protection), parola este cerută când apăsați butonul de schimbare, deoarece acolo se schimbă modulele.
 
 ![Ecranul Configurație, cu lista categoriilor de module](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. Ce
 
 Ecranul fiecărui modul se deschide în unul dintre aceste moduri (filele și căsuța cu ochi din **AAPS** v3 nu mai există, vedeți [Ce s-a schimbat în AAPS v4](#v4-changes)):
 
-- **Configurație** → apăsați eticheta modulului de sub categoria lui sau deschideți categoria și apăsați **Deschideți modulul**,
+- **Configurație** → apăsați rândul modulului în cardul categoriei lui sau deschideți categoria cu butonul de schimbare și apăsați **Deschideți modulul**,
 - panoul **Gestionați** din bara de navigare de jos, pentru ecranele pe care le folosiți cel mai des (Profil, Setări insulină, Pompă, Automatizare, Mâncare...),
 - un buton [Lansare rapidă](../DailyLifeWithAaps/QuickLaunch.md) pe care îl adăugați singur,
 - **bara de căutare** de pe ecranul principal.
@@ -343,7 +343,7 @@ Alegeți tipul de detecție a sensibilității. Pentru mai multe detalii despre 
 Puteți vedea sensibilitatea pe ecranul principal într-un [grafic suplimentar](#AapsScreens-section-g-additional-graphs), selectând SENS% și urmărind linia albă. Rețineți că trebuie să fiți la [Obiectivul 8](#objectives-objective8) pentru ca detectarea sensibilității/[Autosens](#Open-APS-features-autosens) să poată ajusta automat cantitatea de insulină administrată. Înainte de a ajunge la acest obiectiv, procentajul Autosens / linia din grafic este afișată doar pentru informare.
 
 ### Setări absorbție
-Dacă folosiți Oref1 cu **SMB**, trebuie să schimbați **min_5m_carbimpact** la 8. Valoarea este folosită doar în timpul golurilor dintre valorile **CGM** sau când activitatea fizică „consumă” toată creșterea glicemiei care altfel ar face ca **AAPS** să scadă COB. Atunci când [absorbția carbohidraților](../DailyLifeWithAaps/CobCalculation.md) nu poate fi calculată dinamic pe baza reacțiilor glicemiei dumneavoastră, se aplică o scădere implicită a carbohidraților. Practic, este un sistem de siguranță.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Nu trebuie să schimbați nimic manual când schimbați modulul de sensibilitate sau algoritmul. Vedeți [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Atunci când [absorbția carbohidraților](../DailyLifeWithAaps/CobCalculation.md) nu poate fi calculată dinamic pe baza reacțiilor glicemiei dumneavoastră, se aplică o scădere implicită a carbohidraților. Practic, este un sistem de siguranță.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Selectați algoritmul APS dorit pentru ajustări ale terapiei. Puteți vedea det
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Algoritm experimental, pentru utilizatori avansați. Apare în listă doar după ce obiectivele sunt îndeplinite.
 
-Dacă treceți de la algoritmul AMA la SMB, _min_5m_carbimpact_ trebuie schimbat manual la **8** (valoarea implicită pentru SMB) în [Setări → Setări absorbție](#Preferences-min_5m_carbimpact).
+Dacă treceți de la algoritmul AMA la SMB, nu trebuie să schimbați manual _min_5m_carbimpact_: setarea pentru SMB este una separată, cu propria valoare implicită de **8**. O găsiți în [Setări → Setări absorbție](#Preferences-min_5m_carbimpact).
 
 ## Buclă
 

@@ -11,7 +11,7 @@ A mudança física do cartucho/reservatório não pode ser feita através do **A
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Guia para mudar o reservatório da bomba e a cânula
 
-1. No **AAPS**, desligue a bomba: prima o [ícone do loop](#AapsScreens-loop-status) no ecrã principal e selecione **Desligar bomba** durante 1 hora. O ícone muda para uma ficha cinzenta, que indica que a bomba está desligada.
+1. No **AAPS**, desligue a bomba: toque no círculo da glicose no ecrã principal para abrir o [modo de funcionamento](#AapsScreens-loop-status) e selecione **Desligar bomba** durante 1 hora. A seta à volta do círculo da glicose fica cinzenta, com um sinal de pausa, e a cápsula do perfil mostra que a bomba está desligada.
 
 2. Mudar fisicamente o reservatório de insulina: desligue fisicamente a bomba do corpo e mude o reservatório/cartucho e a cânula conforme as instruções do fabricante.
 
@@ -51,7 +51,7 @@ Em casos menos óbvios de problemas na administração de insulina, _p. ex._ fug
 (pumps-cannulas-disconnecting)=
 ## Desligar a bomba para tomar duche ou fazer uma atividade
 
-Se tirar a bomba para tomar duche, banho, nadar, praticar desportos de contacto ou outras atividades, tem de informar o **AAPS** de que não está a ser administrada insulina, para manter a IA correta. A bomba pode ser desligada com o [ícone do loop](#AapsScreens-loop-status) no ecrã principal: prima-o e selecione **Desligar bomba** com a duração de que precisa. Se a atividade demorar mais do que o previsto, abra novamente a mesma janela e escolha uma nova duração em **Desligar bomba**: o período desligado é prolongado e a nova duração começa a contar a partir de agora. Não precisa de voltar a ligar primeiro.
+Se tirar a bomba para tomar duche, banho, nadar, praticar desportos de contacto ou outras atividades, tem de informar o **AAPS** de que não está a ser administrada insulina, para manter a IA correta. A bomba pode ser desligada no [modo de funcionamento](#AapsScreens-loop-status) do ecrã principal: toque no círculo da glicose e selecione **Desligar bomba** com a duração de que precisa. Se a atividade demorar mais do que o previsto, abra novamente a mesma janela e escolha uma nova duração em **Desligar bomba**: o período desligado é prolongado e a nova duração começa a contar a partir de agora. Não precisa de voltar a ligar primeiro.
 
 Como não recebe insulina enquanto a bomba está desligada, deve voltar a ligá-la a cada duas horas para compensar a basal em falta. Pode fazê-lo ligando a bomba e administrando em bólus as quantidades de basal em falta (_p. ex._ das últimas duas horas) antes de a desligar novamente. Isto ajuda a evitar uma falta grave de insulina, que pode causar cetoacidose diabética (CAD). Se não for prático voltar a ligar a bomba durante a atividade (o local da cânula está tapado por um fato de mergulho, _etc._), considere uma injeção com caneta. Esta injeção manual pode ser registada no **AAPS**, e não tem de ser registada no momento da injeção (basta anotar a hora da injeção), porque pode registar a insulina e indicar a hora real em que foi dada quando voltar a ligar a bomba.
 

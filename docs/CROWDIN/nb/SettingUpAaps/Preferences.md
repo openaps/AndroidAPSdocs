@@ -41,6 +41,8 @@ I **AAPS** v4 finner du innstillingene på skjermen **Innstillinger**. Det er tr
 
 **Enkelmodus** er aktivert som standard når du installerer **AAPS** første gang. I **enkelmodus** er mange innstillinger skjult, og innstillingene er erstattet av forhåndsdefinerte verdier. Du bør slå av Enkelmodus når du har blitt kjent med brukergrensesnittet og innstillingene i **AAPS**.
 
+Når Enkelmodus skjuler noe i en innstillingsliste, viser et banner øverst i listen «*Enkelmodus er på, så noen innstillinger er skjult*». Trykk på banneret for å gå til bryteren i **Generelt**.
+
 **Støtte for insulinkonsentrasjon**
 
 - Slår på støtte for andre insulinkonsentrasjoner (U50, U200 ...). Slå dette på bare hvis du virkelig bruker en annen konsentrasjon enn U100, og les advarslene nøye.
@@ -317,13 +319,26 @@ Innstillingen er skjult i [enkelmodus](#preferences-simple-mode).
 
 Algoritmen bruker BGI (blodsukkerpåvirkning) for å avgjøre når [karbohydrater er absorbert](../DailyLifeWithAaps/CobCalculation.md).
 
-Når karbohydratabsorpsjonen ikke kan beregnes dynamisk ut fra hvordan blodsukkeret ditt reagerer, legger **AAPS** inn en standard nedbrytning av karbohydratene dine. Det er altså en sikkerhetsmekanisme. Denne verdien brukes bare ved hull i **CGM**-målingene, eller når fysisk aktivitet «bruker opp» hele blodsukkerstigningen som ellers ville fått **AAPS** til å bryte ned COB.
+Når karbohydratabsorpsjonen ikke kan beregnes dynamisk ut fra hvordan blodsukkeret ditt reagerer, legger **AAPS** inn en standard nedbrytning av karbohydratene dine. Det er altså en sikkerhetsmekanisme. Så lenge du har COB, sammenligner **AAPS** hvert 5. minutt karbohydrateffekten den ser i BS, med denne minimumsverdien, og bruker den største av de to.
 
 Enkelt sagt: Algoritmen «vet» hvordan BS-verdiene dine *burde* oppføre seg med den gjeldende insulindosen osv. Hver gang det er et positivt avvik fra forventet oppførsel, regnes noen karbohydrater som absorbert/nedbrutt. Stor endring = mange karbohydrater osv.
 
-min_5m_carbimpact angir standard karbohydratabsorpsjon per 5 minutter. Den fullstendige beskrivelsen av parameteren finner du i [OpenAPS-dokumentasjonen om innstillinger og sikkerhetsinnstillinger](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+min_5m_carbimpact er den minste effekten karbohydrater har på BS, i mg/dL per 5 minutter (også når du bruker mmol/L). Så lenge du har COB, trekker **AAPS** minst så mye fra COB hvert 5. minutt, selv når BS ikke viser det.
 
-Standardverdien for AMA er 3, for SMB er den 8.
+For å se hva verdien betyr i gram karbohydrater, deler du den på karbohydratsensitiviteten din og ganger med 12. Karbohydratsensitiviteten er ISF delt på IK: den forteller hvor mye 1 g karbohydrater øker BS. Resultatet er den minste mengden karbohydrater som trekkes fra COB per time.
+
+For eksempel, med en ISF på 40 mg/dL per enhet og en IK på 10 g per enhet øker 1 g karbohydrater BS med 4 mg/dL. En verdi på 8 betyr da at COB går ned med minst 8 ÷ 4 × 12 = 24 g per time.
+
+Hvor minimumsverdien kommer fra, avhenger av [sensitivitetspluginen](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Sensitivitet Oref1** bruker den faste innstillingen **SMB min 5 min karboabsorpsjonsvirkning**. Standard er 8, og den tar verdier fra 1 til 12. Karbohydrater som er igjen etter tiden i **Absorpsjonsgrense**, fjernes.
+- **Sensitivitet AAPS** og **Sensitivitet vektet middelverdi** bruker ikke en fast verdi. For hvert måltid deler **AAPS** karbohydratene på **Maks absorpsjonstid**, slik at COB når null senest ved slutten av denne tiden.
+
+Innstillingen **AMA min 5 min karboabsorpsjonsvirkning** (standard 3) hører til OpenAPS AMA-algoritmen. Den brukes ikke i denne COB-beregningen.
+
+Du trenger ikke å endre noen innstilling manuelt når du bytter sensitivitetsplugin eller algoritme. Standardverdiene ble valgt av utviklerne av algoritmen som en sikkerhetsmekanisme. De er ikke klinisk testede verdier. Kilden er [OpenAPS-dokumentasjonen om innstillinger og sikkerhetsinnstillinger](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Hva dette betyr for COB for et måltid, kan du lese under [COB-beregning](#cob-calculation-oref1). Hva du kan gjøre når COB når null for tidlig, kan du lese i [Veiledning for justering av profilen](#profiletuning-cob-zero-early).
 
 COB-grafen på hovedskjermen viser når min_5m_carbimpact er i bruk, med oransje prikker langs toppen av COB-kurven.
 
@@ -352,7 +367,7 @@ Aktiver Bluetooth-overvåker (BT watchdog) om nødvendig (f.eks. for Dana-pumper
 
 Valgene her varierer etter hvilken pumpedriver du har valgt i [Konfigurasjon > Pumpe](#Config-Builder-pump). Par og sett opp pumpen din etter [veiledningen for pumpen din](../Getting-Started/CompatiblePumps.md).
 
-For eksempel med **Virtuell pumpe** heter seksjonen **Innstillinger for virtuell pumpe**. Du velger hvilken **Pumpetype** den virtuelle pumpen skal etterligne, og om statusen skal lastes opp til Nightscout:
+For eksempel med **Virtuell pumpe** heter seksjonen **Innstillinger for virtuell pumpe**. Du velger hvilken **Pumpetype** den virtuelle pumpen skal etterligne. Pumpestatusen lastes alltid opp til Nightscout, så bryteren «Last opp pumpestatus til NS» er borte:
 
 ![Innstillinger > Innstillinger for virtuell pumpe](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +410,7 @@ En websocket holder forbindelsen til Nightscout åpen, slik at data og kommandoe
 - På hovedtelefonen virker de bare mens **Tillat klientstyring** er på eller Nightscout er BS-kilden, for bare da holder telefonen en websocket åpen.
 - Hvis du har **CGM**-kilden på telefonen din (f.eks. xDrip eller BYODA), bruk heller alarmene der i stedet for Nightscout-alarmer.
 - NS-kunngjøringer gjentar [kunngjøringer](https://nightscout.github.io/nightscout/discover/#announcement) fra Nightscout i **AAPS**-varslene.
+- Alarmer og kunngjøringer fra Nightscout kommer gjennom websocket-tilkoblingen. På en hovedtelefon virker de bare når **Tillat klientstyring** er på eller Nightscout er BS-kilden. Ellers sier en merknad under begge bryterne fra om dette.
 - Du kan endre terskelen for alarmene «gamle data» og «svært gamle data», som gis når det ikke er mottatt data fra Nightscout på en viss tid.
 
 ### Fjernstyring

@@ -272,11 +272,25 @@ brak
 
 * brak. Dopóki warunki reguły z tą akcją są spełnione, **AAPS** nie sprawdza reguł znajdujących się niżej na liście. Gdy tylko jej warunki przestaną być spełnione, reguły niżej są znowu sprawdzane jak zwykle. Dodaj ją do reguły, która musi mieć pierwszeństwo przed regułami poniżej (zobacz [kolejność Automatyzacji](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Akcje:** **Uruchom scenę**, **Włącz scenę**, **Wyłącz scenę** (w grupie **Sceny**)
+**Akcje:** **Uruchom scenę**, **Zatrzymaj scenę**, **Włącz scenę**, **Wyłącz scenę** (w grupie **Sceny**)
 
 **Opcje:**
 
-* wybierz [scenę](Scenes.md) do uruchomienia, włączenia lub wyłączenia.
+* wybierz [scenę](Scenes.md) do uruchomienia, zatrzymania, włączenia lub wyłączenia.
+* **Zatrzymaj scenę** kończy wybraną scenę tylko wtedy, gdy to ona teraz działa. Jeśli działa inna scena, nic się z nią nie dzieje, a reguła jest pomijana, dopóki wybrana scena nie działa. Scena kończy się tak, jak przy ręcznym zatrzymaniu: jej następna scena nie jest uruchamiana.
+* Gdy działa [scena](Scenes.md), to ona zarządza celem tymczasowym i profilem. Akcje, które uruchamiają lub zatrzymują cel tymczasowy, zmieniają profil lub zmieniają procent profilu, wymagają wtedy warunku „żadna scena nie działa”, chyba że przed nimi w tej samej regule jest akcja **Zatrzymaj scenę**.
+
+(Automations-order-of-actions)=
+### Kolejność akcji w regule
+
+Akcje reguły są wykonywane w kolejności z listy. Gdy reguła ma więcej niż jedną akcję, każda akcja ma uchwyt: dotknij go i przytrzymaj, aby przeciągnąć akcję w górę lub w dół.
+
+Kolejność ma znaczenie dla **warunków wstępnych**, które **AAPS** dodaje do reguły. Wcześniejsza akcja może zakończyć to, co dla późniejszej akcji musi być zakończone:
+
+* *Zatrzymaj cel tymczasowy*, potem *Rozpocznij cel tymczasowy*: reguła jest wykonywana także wtedy, gdy działa cel tymczasowy, bo pierwsza akcja go kończy.
+* *Zatrzymaj scenę*, potem *Uruchom scenę* (albo akcja celu tymczasowego lub profilu): reguła jest wykonywana także wtedy, gdy działa pierwsza scena. Dzięki temu jedna reguła może przełączać sceny.
+
+Warunki wstępne pokazane pod regułą zmieniają się po każdym przesunięciu. Każdy warunek wstępny jest sprawdzany jeszcze raz tuż przed wykonaniem jego akcji. Jeśli wcześniejsza akcja nie zrobiła tego, co było potrzebne, reguła zatrzymuje się w tym miejscu, a [log automatyzacji](#Automations-automation-logs) podaje powód, na przykład *Zatrzymano, warunek nie jest teraz spełniony: Cel tymczasowy nie istnieje*.
 
 Po dodaniu „Akcji” musisz zmienić wartości domyślne na wybrane, klikając je i dostosowując.
 
@@ -366,6 +380,8 @@ Zrzuty ekranu z wyzwalaczami Automatyzacji:
 
 Uwaga: wykonanie eksportu zostanie zapisane w Portalu opieki
 
+Akcja czeka, aż eksport dotrze do każdego wybranego przez ciebie miejsca (lokalnie, chmura lub oba). Jeśli jedno miejsce zawiedzie, akcja kończy się błędem, a komunikat mówi które, na przykład „*Ustawienia wyeksportowane lokalnie, ale eksport do chmury NIE POWIÓDŁ SIĘ!*”.
+
 ### Eksport bez nadzoru: Aktywacja poda (tylko pompy typu patch)
 
 Zrzuty ekranu z wyzwalaczami Automatyzacji:
@@ -377,6 +393,7 @@ Zrzuty ekranu z wyzwalaczami Automatyzacji:
 Uwaga: wykonanie eksportu zostanie zapisane w Portalu opieki. Uwaga: Automatyzacja **w ogóle** się nie uruchomi, jeśli wcześniej nie wykonasz ręcznie eksportu ustawień. Aby poprawnie włączyć eksport ustawień bez nadzoru, zobacz [Ustawienia → Konserwacja](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Logi Automatyzacji
 
 **AAPS** pokazuje log ostatnich zdarzeń **Automatyzacji** na dole ekranu **Automatyzacja**, pod regułami. Sprawdzisz w nim, czy Twoje reguły uruchomiły się wtedy, kiedy oczekiwałeś.

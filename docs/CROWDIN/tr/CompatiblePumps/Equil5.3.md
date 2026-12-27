@@ -18,7 +18,15 @@ Bu talimatlar Equil insülin pompasının yapılandırılması içindir.
 ## Donanım ve yazılım gereksinimleri
 * **Uyumlu Equil donanımı**
 
-  Şu anda Equil 5.3 ve 5.4 desteklenmektedir.
+  **AAPS** bu tablodaki pompaları destekler. Pompayı eşleştirdiğinizde seri numarasını ve aygıt yazılımı sürümünü kontrol eder:
+
+  | Seri numarasının başlangıcı | Aygıt Yazılımı |
+  | --------------------------- | -------------- |
+  | A, D, 0, 1 veya 3           | 5.3 veya üstü  |
+  | A                           | 2.x            |
+  | 6, 7, 8 veya 9              | 1.0 veya üstü  |
+
+  Başka herhangi bir pompa eşleştirme sırasında "*AAPS, bu pompayı veya yazılımını desteklemez*" mesajıyla reddedilir. Böyle bir pompa zaten eşleştirilmişse çalışmaya devam eder, ancak bir rezervuar değişimi başlattığınızda **AAPS** aynı mesajı gösterir ve doldurmayı başlatmaz.
 
 * [APK oluşturma](../SettingUpAaps/BuildingAaps.md) talimatlarına göre oluşturulmuş ve kurulmuş **AAPS**
 

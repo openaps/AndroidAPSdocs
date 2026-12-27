@@ -18,7 +18,15 @@ Ta instrukcja opisuje konfigurację pompy insulinowej Equil.
 ## Wymagania sprzętowe i programowe
 * **Kompatybilny sprzęt Equil**
 
-  Obecnie obsługiwane są Equil 5.3 i 5.4.
+  **AAPS** obsługuje pompy z tej tabeli. Podczas parowania pompy sprawdza numer seryjny i wersję firmware'u:
+
+  | Numer seryjny zaczyna się od | Firmware       |
+  | ---------------------------- | -------------- |
+  | A, D, 0, 1 lub 3             | 5.3 lub nowsza |
+  | A                            | 2.x            |
+  | 6, 7, 8 lub 9                | 1.0 lub nowsza |
+
+  Każda inna pompa jest odrzucana podczas parowania z komunikatem „*AAPS nie obsługuje tej pompy lub jej wersji firmware'u*”. Jeśli taka pompa jest już sparowana, działa dalej, ale **AAPS** pokazuje ten sam komunikat, gdy zaczynasz wymianę zbiornika, i nie rozpoczyna napełniania.
 
 * **AAPS** zbudowany i zainstalowany zgodnie z instrukcją [Budowanie AAPS](../SettingUpAaps/BuildingAaps.md)
 

@@ -272,11 +272,25 @@ ninguno
 
 * ninguno. Mientras las condiciones de una regla con esta acción se cumplen, **AAPS** no comprueba las reglas que están debajo en la lista. En cuanto sus condiciones dejan de cumplirse, las reglas de debajo se comprueban como siempre. Añádela a una regla que deba tener prioridad sobre las reglas de debajo (consulta [el orden de las automatizaciones](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Acciones:** **Ejecutar escena**, **Activar escena**, **Desactivar escena** (en el grupo **Escenas**)
+**Acciones:** **Ejecutar escena**, **Detener escena**, **Activar escena**, **Desactivar escena** (en el grupo **Escenas**)
 
 **Opciones:**
 
-* selecciona la [escena](Scenes.md) que quieres ejecutar, activar o desactivar.
+* selecciona la [escena](Scenes.md) que quieres ejecutar, detener, activar o desactivar.
+* **Detener escena** finaliza la escena seleccionada solo si es la escena que está en marcha ahora. Si hay otra escena en marcha, no se toca, y la regla se omite mientras la escena seleccionada no está en marcha. La escena finaliza como si la hubieras detenido tú: su escena de seguimiento no se inicia.
+* Mientras una [escena](Scenes.md) está en marcha, el objetivo temporal y el perfil son suyos. Las acciones que inician o detienen un objetivo temporal, cambian el perfil o cambian el porcentaje de perfil necesitan entonces «ninguna escena en marcha», salvo que una acción **Detener escena** vaya antes que ellas en la misma regla.
+
+(Automations-order-of-actions)=
+### El orden de las acciones en una regla
+
+Las acciones de una regla se ejecutan en el orden de la lista. Cuando una regla tiene más de una acción, cada acción tiene un tirador: mantenlo pulsado para arrastrar la acción hacia arriba o hacia abajo.
+
+El orden importa para las **Precondiciones** que **AAPS** añade a una regla. Una acción anterior puede finalizar lo que una acción posterior necesita que esté finalizado:
+
+* *Detener objetivo temporal* y después *Iniciar objetivo temporal*: la regla también se ejecuta mientras hay un objetivo temporal en marcha, porque la primera acción lo finaliza.
+* *Detener escena* y después *Ejecutar escena* (o una acción de objetivo temporal o de perfil): la regla también se ejecuta mientras la primera escena está en marcha. Así una sola regla puede cambiar de escena.
+
+Las precondiciones que se muestran debajo de la regla se actualizan con cada movimiento. Cada precondición se vuelve a comprobar justo antes de que se ejecute su acción. Si una acción anterior no ha conseguido lo que hacía falta, la regla se detiene ahí y el [registro de la automatización](#Automations-automation-logs) dice por qué, por ejemplo *Detenido, ya no se cumple: El objetivo temporal no existe*.
 
 Después de añadir la «Acción», hay que cambiar los valores por defecto al número deseado: tócalos y ajústalos.
 
@@ -366,6 +380,8 @@ Capturas de pantalla con los activadores de la automatización:
 
 Nota: la ejecución de la exportación se registra en el Portal de cuidados
 
+La acción espera hasta que la exportación ha llegado a todos los sitios que has elegido (local, almacenamiento en la nube o ambos). Si un sitio falla, la acción falla y el mensaje dice cuál, por ejemplo «*Los ajustes se exportaron localmente, pero ¡la exportación al almacenamiento en la nube FALLÓ!*».
+
 ### Exportaciones automáticas: Activación del POD (solo bombas parche)
 
 Capturas de pantalla con los activadores de la automatización:
@@ -377,6 +393,7 @@ Capturas de pantalla con los activadores de la automatización:
 Nota: la ejecución de la exportación se registra en el Portal de cuidados. Nota: la automatización no se ejecutará **en absoluto** si antes no has hecho una exportación manual de los ajustes. Consulta [Ajustes → Mantenimiento](#preferences-maintenance-settings) para activar correctamente la exportación automática de los ajustes.
 
 
+(Automations-automation-logs)=
 ## Registro de la automatización
 
 **AAPS** muestra un registro de los eventos más recientes de **Automatización** en la parte inferior de la pantalla **Automatización**, debajo de las reglas. Úsalo para comprobar que tus reglas se activaron cuando esperabas.

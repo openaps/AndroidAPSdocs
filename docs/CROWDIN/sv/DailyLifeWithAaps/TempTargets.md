@@ -140,6 +140,8 @@ Du kan också ställa in ett tillfälligt målvärde utan att öppna denna skär
 - som en del av en **[scen](Scenes.md)** (åtgärden *Tillfälligt målvärde*), eller
 - från en regel i **Automation** (*Starta tillfälligt målvärde* / *Avbryt tillfälligt målvärde*).
 
+Medan en [scen](Scenes.md) körs äger scenen det tillfälliga målvärdet: ett nytt tillfälligt målvärde nekas på alla dessa sätt, utom ett tillfälligt målvärde **Hypo**. Ändra målvärdet i scenen i stället – se [Det här kan du inte ändra medan en scen körs](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

@@ -140,6 +140,8 @@ Privremeni cilj može se postaviti i bez otvaranja ovog zaslona:
 - kao dio **[scene](Scenes.md)** (radnja *Privremeni cilj*) ili
 - pravilom **automatizacije** (*Pokreni privremeni cilj* / *Zaustavi privremeni cilj*).
 
+Dok je [scena](Scenes.md) aktivna, scena upravlja privremenim ciljem: novi privremeni cilj odbija se na svaki od ovih načina, osim privremenog cilja **Hipo**. Umjesto toga promijenite cilj u sceni — pogledajte [Što ne možete mijenjati dok je scena aktivna](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

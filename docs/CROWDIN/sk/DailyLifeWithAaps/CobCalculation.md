@@ -22,6 +22,7 @@ Ak má napríklad váš **profil** **ISF** 100 a **I:C** 5, váš faktor citlivo
 
 Sacharidy sa vstrebávajú aj spôsobmi opísanými nižšie, podľa toho, ktorý algoritmus citlivosti si používateľ v **AAPS** vybral.
 
+(cob-calculation-oref1)=
 ## Citlivosť na sacharidy – Oref1
 
 Nevstrebané sacharidy sa po určitom čase odstránia z výpočtov:
@@ -35,12 +36,17 @@ Nevstrebané sacharidy sa po určitom čase odstránia z výpočtov:
 Snímka obrazovky vyššie je zo staršej verzie **AAPS** – v **AAPS** 4 vyzerajú grafy trochu inak, ale graf **COB** obsahuje rovnaké informácie.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Citlivosť na sacharidy – vážený priemer (WeightedAverage)
 
 Vstrebávanie sa počíta tak, aby po určenom čase bolo COB = 0:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Ak sa namiesto hodnoty vypočítanej z odchýlok **glykémie** použije minimálne vstrebávanie sacharidov (min_5m_carbimpact), na grafe **COB** sa zobrazí oranžová bodka.
 
@@ -65,13 +71,15 @@ Na obrázku vyššie bola v 66 % času absorpcia sacharidov vypočítaná pomoco
 - Dávajte pozor, aby ste sa nepredávkovali a nekumulovali inzulín!
 
 
+(cob-calculation-why-not-detected)=
 ### Prečo algoritmus správne nedetekuje COB?
 
 Môže to byť preto, lebo:
 - Používateľ možno pri zadávaní nadhodnotil množstvo sacharidov.
 - Aktivita/cvičenie po predchádzajúcom jedle.
 - I:C treba upraviť.
-- Hodnota min_5m_carbimpact je nesprávna (odporúčaná hodnota je 8 so SMB a 3 s AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Hodnota [min_5m_carbimpact](#Preferences-min_5m_carbimpact) je nesprávna (predvolená hodnota je 8 s SMB, 3 s AMA).
 
 
 ## Ručná oprava zadaných sacharidov

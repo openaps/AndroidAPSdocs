@@ -189,7 +189,7 @@ Knapperne nederst på pumpeskærmen skifter efter podens tilstand. Kun de knappe
 - **Gør alarmer lydløse:** Stopper podens alarmbip (f.eks. når poden udløber eller reservoiret er lavt). Vises kun, mens poden har en aktiv alarm. Se [Gør pod-alarmer lydløse](#omnipod-dash-silencing-pod-alerts).
 
 - **Genoptag insulinafgivelse:** Genoptager insulintilførslen på en suspenderet pod. Vises kun, når tilførslen er suspenderet. Se [Genoptagelse af insulintilførsel](#omnipod-dash-resuming-insulin-delivery).
-  - *Der er ingen knap **Suspendér**. For at stoppe insulintilførslen et stykke tid skal du bruge **Afbryd pumpe** fra [loop-ikonet](#AapsScreens-loop-status) på hovedskærmen: se [Afbrydelse af pumpen](#pumps-cannulas-disconnecting).*
+  - *Der er ingen knap **Suspendér**. Hvis du vil stoppe insulintilførslen i et stykke tid, så brug **Afbryd pumpe** fra [loop-tilstanden](#AapsScreens-loop-status) på hovedskærmen (tryk på BS-cirklen): se [Afbrydelse af pumpen](#pumps-cannulas-disconnecting).*
 
 - **Sæt tid:** Opdaterer poden til din telefons tidszone ved at sende din basal-**profil** igen. Vises kun, når podens tidszone er en anden end telefonens tidszone.
 
@@ -533,7 +533,7 @@ Kendte problemer med Bluetooth-forbindelser, afbrydelser af pumper/pods eller pr
 
 ### Insulintilførsel suspenderet
 
-  - DASH-pumpeskærmen har ingen knap **Suspendér**. For at stoppe insulintilførslen et stykke tid skal du trykke på [loop-ikonet](#AapsScreens-loop-status) på hovedskærmen og vælge **Afbryd pumpe** med den varighed, du har brug for. **AAPS** sætter en **TBR** på nul på poden og holder din **IOB** korrekt. Se [Afbrydelse af pumpen](#pumps-cannulas-disconnecting).
+  - DASH-pumpeskærmen har ingen knap **Suspendér**. Hvis du vil stoppe insulintilførslen i et stykke tid, så tryk på BS-cirklen på hovedskærmen for at åbne [loop-tilstanden](#AapsScreens-loop-status), og vælg **Afbryd pumpe** med den varighed, du har brug for. **AAPS** sætter en **TBR** på nul på poden og holder din **IOB** korrekt. Se [Afbrydelse af pumpen](#pumps-cannulas-disconnecting).
   - Ved **profilskift** skal DASH suspendere tilførslen, før den nye basal-**profil** sættes. Hvis kommunikationen fejler mellem de to kommandoer, kan tilførslen forblive suspenderet. Når det sker:
      - Der bliver ikke tilført insulin. Det gælder basal, SMB, manuel bolus osv.
      - Der kan komme en notifikation om, at en af kommandoerne ikke er bekræftet. Det afhænger af, hvornår fejlen skete.

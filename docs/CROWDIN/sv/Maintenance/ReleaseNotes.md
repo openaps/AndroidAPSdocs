@@ -71,6 +71,13 @@ Utgivningsdatum: XX-12-2026
 Huvudtelefonen tar inte längre emot behandlingar, tillfälliga målvärden, profiländringar eller ändringar av körläge som har lagts in på Nightscouts webbplats eller i andra appar. För att göra ändringar från en annan telefon använder du en parkopplad [AAPSClient](../RemoteFeatures/ClientMasterControl.md) och slår på **Tillåt klientstyrning** på huvudtelefonen.
 ```
 
+**Nytt**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Urtavla med översikt](#wearos-overview-watchface): en enkel urtavla som ser ut som huvudskärmen på telefonen
+  - Urtavlorna är kort med en förhandsvisning på skärmen **Klocka (Wear)** på telefonen ([urtavlan som AAPS installerar](#wearos-aaps-v4-watchface))
+  - Ny komplikation **Reservoar** ([Komplikationer](#Watchfaces-complications))
+
 **Ändrad**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ Huvudtelefonen tar inte längre emot behandlingar, tillfälliga målvärden, pro
 - Mat @MilosKozak:
   - Ett livsmedel som läggs till eller ändras i Nightscout kommer till AAPS utan en Full synkronisering (#5675)
   - Huvudtelefonen laddar upp sina ändringar av livsmedel till Nightscout. En parkopplad AAPSClient med rollen Vårdgivare ändrar livsmedel via huvudtelefonen ([Mat delas via Nightscout](#v4changes-food-sync))
-- [Scener](../DailyLifeWithAaps/Scenes.md): profilprocenten för en scen som körs ändras i steg om 5 @MilosKozak
+- [Scener](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - En scen som körs äger det tillfälliga målvärdet och profilen: de kan inte ändras utanför scenen, utom ett tillfälligt målvärde Hypo ([Det här kan du inte ändra medan en scen körs](#scenes-locks))
+  - Scenen som körs kan ändras medan den körs; dess procent av profil ändras i steg om 5 ([Ändra scenen som körs](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - En scen behåller sitt eget målvärde. **Hämta målvärde från** kopierar målvärdet från en förinställning för tillfälligt målvärde
+- [Automation](../DailyLifeWithAaps/Automations.md): ny åtgärd **Stoppa scen** @olorinmaia
+- Huvudskärmen @MilosKozak:
+  - Nytt statusblock: körläget ritas runt BG-cirkeln, och chip visar vad loopen gör med insulin just nu och känsligheten i ord ([Statusblocket](#aaps-screens-profile--target))
+  - Det övre fältet döljs i alla layouter. En menyknapp och en inställningsknapp finns kvar bredvid profilkapseln
+  - [Widgetarna](../DailyLifeWithAaps/Widgets.md) **AAPS-widget** och **AAPS glukoscirkel** ser ut som huvudskärmens statusblock
+- [Konfiguration](#configuration-v4): ett kort per kategori. Ett tryck på ett plugin öppnar det, bytesknappen byter det @MilosKozak
+- Inställningar: en banderoll talar om när Enkelt läge döljer inställningar ([Enkelt läge](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS kontrollerar pumpens serienummer och firmware vid parkopplingen @MilosKozak
+- Export av inställningar via [Automation](../DailyLifeWithAaps/Automations.md): åtgärden väntar på uppladdningen till molnet och misslyckas när en vald plats misslyckas @MilosKozak
+- Profilguide: en ålder över 18 får profilen för 18 år (#5689) @MilosKozak
 
 **Bidragsgivare**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Fullständig ändringslogg: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

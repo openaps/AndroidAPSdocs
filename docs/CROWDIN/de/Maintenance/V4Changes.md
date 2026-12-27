@@ -197,7 +197,7 @@ In **AAPS** v4 siehst Du diesen Wechsel. Ein Closed Loop wird auf **Unterbrechun
 :class: important
 Suche die doppelten Werte und entferne sie – siehe [BZ-Warnzeichen](#aaps-screens-bg-warning-sign).
 
-Auch wenn sie entfernt sind, bleibt **AAPS** in **Unterbrechung bei niedrigem BZ (LGS)**. Es kehrt nicht von selbst zu **Closed Loop** zurück: Drücke lange auf das Loop-Symbol und wähle wieder **Closed Loop**.
+Auch wenn sie entfernt sind, bleibt **AAPS** in **Unterbrechung bei niedrigem BZ (LGS)**. Er wechselt nicht von selbst zurück in den **Closed Loop**: Tippe auf dem Startbildschirm auf den BZ-Kreis und wähle wieder **Closed Loop**.
 ```
 
 ---

@@ -1,4 +1,5 @@
-# AAPS 프로파일 조정
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@
 식사가 소화되어 몸에 탄수화물이 더 이상 남아 있지 않다는 뜻입니다.
 
 **AAPS**는 [아직 활성 탄수화물이 있는데도 COB=0](../DailyLifeWithAaps/CobCalculation.md)으로 표시할 수 있습니다.
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- 천천히 흡수되는 식사의 경우 [확장 탄수화물](../DailyLifeWithAaps/ExtendedCarbs.md)이 탄수화물을 여러 시간에 걸쳐 나눕니다.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- 값이 **너무 높으면** COB가 너무 일찍 0이 됩니다. 그러면 루프가 인슐린을 더 적게 주입하고, 혈당이 한동안 높게 유지될 수 있습니다.
+- 값이 **너무 낮으면** 탄수화물이 흡수된 뒤에도 COB가 몇 시간 동안 남습니다. 그러면 루프가 더 이상 없는 탄수화물에 대해 인슐린을 주입하며, 이는 저혈당을 일으킬 수 있습니다. 이쪽이 더 위험합니다.
+
+값은 조금씩 바꾸고, 며칠 동안 식사 후의 COB와 혈당을 지켜보십시오.
+```
 
 ## [프로파일](../SettingUpAaps/YourAapsProfile.md) 정의
 

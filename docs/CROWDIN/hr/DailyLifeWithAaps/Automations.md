@@ -272,11 +272,25 @@ nema
 
 * nema. Dok su uvjeti pravila s ovom radnjom ispunjeni, **AAPS** ne provjerava pravila ispod njega na popisu. Čim uvjeti opet nisu ispunjeni, pravila ispod provjeravaju se kao i obično. Dodajte je pravilu koje mora imati prednost pred pravilima ispod njega (pogledajte [redoslijed automatizacija](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Radnje:** **Pokreni scenu**, **Omogući scenu**, **Onemogući scenu** (u skupini **Scene**)
+**Radnje:** **Pokreni scenu**, **Zaustavi scenu**, **Omogući scenu**, **Onemogući scenu** (u skupini **Scene**)
 
 **Opcije:**
 
-* odaberite [scenu](Scenes.md) koju želite pokrenuti, omogućiti ili onemogućiti.
+* odaberite [scenu](Scenes.md) koju želite pokrenuti, zaustaviti, omogućiti ili onemogućiti.
+* **Zaustavi scenu** završava odabranu scenu samo ako je to scena koja je sada aktivna. Ako je aktivna druga scena, ona se ne dira, a pravilo se preskače dok odabrana scena nije aktivna. Scena završava kao da ste je sami zaustavili: njezina sljedeća scena se ne pokreće.
+* Dok je [scena](Scenes.md) aktivna, ona upravlja privremenim ciljem i profilom. Radnje koje pokreću ili zaustavljaju privremeni cilj, mijenjaju profil ili mijenjaju postotak profila tada trebaju uvjet „nijedna scena nije aktivna“, osim ako je u istom pravilu prije njih radnja **Zaustavi scenu**.
+
+(Automations-order-of-actions)=
+### Redoslijed radnji u pravilu
+
+Radnje pravila izvršavaju se redoslijedom s popisa. Kada pravilo ima više od jedne radnje, svaka radnja ima ručku: dodirnite je i držite da povučete radnju gore ili dolje.
+
+Redoslijed je važan za **Preduvjete** koje **AAPS** dodaje pravilu. Ranija radnja može završiti ono što kasnijoj treba biti završeno:
+
+* *Zaustavi privremeni cilj*, zatim *Pokreni privremeni cilj*: pravilo se izvršava i dok je privremeni cilj aktivan, jer ga prva radnja završava.
+* *Zaustavi scenu*, zatim *Pokreni scenu* (ili radnja privremenog cilja ili profila): pravilo se izvršava i dok je prva scena aktivna. Tako jedno pravilo može mijenjati scene.
+
+Preduvjeti prikazani ispod pravila prate svaki pomak. Svaki preduvjet ponovno se provjerava neposredno prije izvršavanja njegove radnje. Ako ranija radnja nije postigla ono što je bilo potrebno, pravilo se tu zaustavlja, a [dnevnik automatizacije](#Automations-automation-logs) navodi razlog, na primjer *Zaustavljeno, trenutačno nije ispunjeno: Privremeni cilj ne postoji*.
 
 Kada je „Radnja“ dodana, zadane vrijednosti morate promijeniti u željeni broj tako da ih kliknete i podesite.
 
@@ -366,6 +380,8 @@ Snimke zaslona s pojedinostima o okidačima automatizacije:
 
 Napomena: izvršenje izvoza bit će zabilježeno u Careportalu
 
+Radnja čeka dok izvoz ne stigne na svako mjesto koje ste odabrali (lokalno, pohrana u oblaku ili oboje). Ako jedno mjesto ne uspije, radnja ne uspijeva, a poruka navodi koje, na primjer „*Postavke su izvezene lokalno, ali izvoz u pohranu u oblaku NIJE USPIO!*“.
+
 ### Izvoz bez nadzora: Aktivacija Pod-a (samo pumpe bez katetera)
 
 Snimke zaslona s pojedinostima o okidačima automatizacije:
@@ -377,6 +393,7 @@ Snimke zaslona s pojedinostima o okidačima automatizacije:
 Napomena: izvršenje izvoza bit će zabilježeno u Careportalu. Napomena: automatizacija se **uopće** neće pokrenuti ako prije toga niste barem jednom ručno izvezli postavke. Za pravilno uključivanje izvoza postavki bez nadzora pogledajte [Postavke → Održavanje](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Dnevnik automatizacije
 
 **AAPS** prikazuje dnevnik zadnjih događaja **automatizacije** na dnu zaslona **Automatizacija**, ispod pravila. Pomoću njega provjerite jesu li se vaša pravila pokrenula kada ste očekivali.

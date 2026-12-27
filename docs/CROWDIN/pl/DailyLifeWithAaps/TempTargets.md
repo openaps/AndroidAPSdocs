@@ -140,6 +140,8 @@ Cel tymczasowy możesz też ustawić bez otwierania tego ekranu:
 - jako część **[sceny](Scenes.md)** (akcja *Cel tymczasowy*) lub
 - z reguły **Automatyzacji** (*Rozpocznij cel tymczasowy* / *Zatrzymaj cel tymczasowy*).
 
+Gdy działa [scena](Scenes.md), to ona zarządza celem tymczasowym: nowy cel tymczasowy jest odrzucany przy każdym z tych sposobów, z wyjątkiem celu tymczasowego **Hipo**. Zamiast tego zmień cel w scenie — zobacz [Czego nie możesz zmienić, gdy działa scena](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

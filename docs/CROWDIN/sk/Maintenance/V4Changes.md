@@ -197,7 +197,7 @@ V **AAPS** v4 je táto zmena viditeľná. Uzavretý okruh sa prepne do režimu *
 :class: important
 Nájdite a odstráňte duplicitné hodnoty – pozrite [Varovný znak glykémie](#aaps-screens-bg-warning-sign).
 
-Keď zmiznú, **AAPS** zostane v režime **Ochrana pred nízkou glykémiou (LGS)**. Do režimu **Uzavretý okruh** sa sám nevráti: stlačte a podržte ikonu okruhu a znova vyberte **Uzavretý okruh**.
+Keď zmiznú, **AAPS** zostane v režime **Ochrana pred nízkou glykémiou (LGS)**. Sám sa do režimu **Uzavretý okruh** nevráti: ťuknite na kruh glykémie na hlavnej obrazovke a znova vyberte **Uzavretý okruh**.
 ```
 
 ---

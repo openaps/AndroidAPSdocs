@@ -140,6 +140,8 @@ Tilapäisen tavoitteen voi asettaa myös avaamatta tätä näkymää:
 - osana **[tilannetta](Scenes.md)** (*Tilapäinen tavoite* -toiminto), tai
 - **Automaatio**-säännöllä (*Aloita tilapäinen tavoite* / *Lopeta tilapäinen tavoite*).
 
+Kun [tilanne](Scenes.md) on käynnissä, se hallitsee tilapäistä tavoitetta: uusi tilapäinen tavoite hylätään kaikilla näillä tavoilla, paitsi tilapäinen **Hypo**-tavoite. Muuta tavoitetta sen sijaan tilanteessa — katso [Mitä et voi muuttaa, kun tilanne on käynnissä](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

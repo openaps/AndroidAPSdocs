@@ -197,7 +197,7 @@ I **AAPS** v4 syns ändringen. En sluten loop växlas till läget **Paus vid lå
 :class: important
 Hitta och ta bort de dubbla värdena – se [Varningstecken för BG](#aaps-screens-bg-warning-sign).
 
-När de är borta stannar **AAPS** i **Paus vid lågt blodsocker**. AAPS går inte tillbaka till **Sluten loop** av sig själv: tryck och håll på loopikonen och välj **Sluten loop** igen.
+När de är borta stannar **AAPS** i **Paus vid lågt blodsocker**. Den går inte tillbaka till **Sluten loop** av sig själv: tryck på BG-cirkeln på huvudskärmen och välj **Sluten loop** igen.
 ```
 
 ---

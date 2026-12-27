@@ -20,12 +20,12 @@ Tai liečia tik **ciferblatus** – AAPS **ekrano elementai**, plytelės ir nuot
 
 Toliau esančioje lentelėje parodyta, kaip Google pakeitimas paveikia AAPS (senojo variklio) ciferblatus pagal Wear OS versiją:
 
-| Wear OS versija         | Bazinė Android versija | API lygis | Poveikis AAPS (seniesiems) ciferblatams                                                                                                                                                 |
-| ----------------------- | ---------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16             | 36        | **Senieji ciferblatai nebeprieinami** – vietoj jų AAPS įdiegia [Watch Face Format ciferblatą](#wearos-aaps-v4-watchface): jūsų pasirinktinį ciferblatą arba AAPS V4 elementų ciferblatą |
-| Wear OS 5               | Android 14             | 34        | **Didelis** – aktyvusis (interaktyvusis) režimas dažnai neveikia, ekrano elementai sustingsta, animacijos sustoja                                                                       |
-| Wear OS 4               | Android 13             | 33        | **Vidutinis** – ribojimas, praleisti atnaujinimai, daliniai gedimai                                                                                                                     |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11             | 30        | **Mažas** – senasis variklis dar palaikomas                                                                                                                                             |
+| Wear OS versija         | Bazinė Android versija | API lygis | Poveikis AAPS (seniesiems) ciferblatams                                                                                                                                                                                 |
+| ----------------------- | ---------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16             | 36        | **Senieji ciferblatai nebepasiekiami** – vietoj jų AAPS įdiegia [Watch Face Format ciferblatą](#wearos-aaps-v4-watchface): jūsų pasirinktinį ciferblatą, AAPS V4 elementų ciferblatą arba pagrindinio ekrano ciferblatą |
+| Wear OS 5               | Android 14             | 34        | **Didelis** – aktyvusis (interaktyvusis) režimas dažnai neveikia, ekrano elementai sustingsta, animacijos sustoja                                                                                                       |
+| Wear OS 4               | Android 13             | 33        | **Vidutinis** – ribojimas, praleisti atnaujinimai, daliniai gedimai                                                                                                                                                     |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11             | 30        | **Mažas** – senasis variklis dar palaikomas                                                                                                                                                                             |
 
 Jei jūsų laikrodžio versijoje AAPS ciferblatai veikia nepatikimai, AAPS duomenis galite rodyti per **ekrano elementus** suderinamame ciferblate arba naudoti [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) su ekrano elementu. Duomenis jam siunčia **AAPS** įskiepis [Išorinės susietos programėlės](#external-companion-apps). Laikrodžiuose su **Wear OS 6 ir naujesne** AAPS įdiegia pakaitinį ciferblatą, sukurtą nauju formatu – žr. toliau.
 
@@ -33,12 +33,21 @@ Jei jūsų laikrodžio versijoje AAPS ciferblatai veikia nepatikimai, AAPS duome
 
 ### Wear OS 6 ir naujesnė – AAPS įdiegiamas ciferblatas
 
-Laikrodžiai su **Wear OS 6 arba naujesne** negali naudoti klasikinių AAPS ciferblatų kaip ciferblatų. Šiems laikrodžiams AAPS laikrodžio programėlė turi du ciferblatus, sukurtus naujuoju Google formatu **Watch Face Format**. Wear OS leidžia programėlei įdiegti tik **vieną** ciferblatą, todėl jūs pasirenkate, kuris iš dviejų bus laikrodyje:
+Laikrodžiai su **Wear OS 6 arba naujesne** negali naudoti klasikinių AAPS ciferblatų kaip ciferblatų. Šiems laikrodžiams AAPS laikrodžio programėlė turi tris ciferblatus, sukurtus naujuoju Google **Watch Face Format** formatu. Wear OS leidžia programėlei įdiegti tik **vieną** ciferblatą, todėl pasirenkate, kuris bus laikrodyje:
 
 - **Pasirinktinis ciferblatas** (numatytasis): rodo pasirinktinį ciferblatą, kurį įkėlėte iš telefono mygtuku **Įkelti ciferblatą** (žr. [AAPS ciferblato pasirinkimas](#WearOS_changing-to-AAPS-watchface)). Laikrodis jūsų dizainą piešia kaip paveikslėlį, todėl veikia visi esami pasirinktiniai ciferblatai. Ekrano elementų vietos, kurias gali turėti pasirinktinis ciferblatas, šiame paveikslėlyje **neprieinamos**, nes Wear OS elementų duomenis perduoda tik tikram ciferblatui. Ilgai spauskite ciferblatą, kad pasiektumėte vienintelį jo nustatymą: ar visada įjungtas ekranas rodo paprastą laikrodį, ar jūsų pritemdytą dizainą.
 - **Elementų ciferblatas** (**AAPS V4** ciferblatas): jo **septynios ekrano elementų vietos** jau **iš anksto nustatytos su AAPS duomenimis**: KG reikšmė, AIO, AAO, [KG grafiko ekrano elementas](#Watchfaces-complications), valandinė bazė / laikinas tikslas ir **Veikimo režimas** piktograma viršutinėje kairėje vietoje (palieskite ją, kad pakeistumėte ciklo režimą iš laikrodžio). Palieskite laiką viršuje, kad atidarytumėte laikrodžio žadintuvo programėlę. Ką rodo kiekviena vieta, galite pakeisti ciferblato redaktoriuje.
+- **Pagrindinio ekrano ciferblatas** {bdg-info}`AAPS 4.0.2+`: paprastas, lengvai įskaitomas ciferblatas, atrodantis kaip pagrindinis ekranas telefone. Jis rodo KG apskritimą, AIO, AAO ir vieną eilutę apie tai, ką ciklas dabar daro su insulinu. Žr. [Pagrindinio ekrano ciferblatas](#wearos-overview-watchface).
 
-Pasirenkate telefone: atidarykite įskiepį **Išmanieji laikrodžiai** ir skiltyje **Ciferblatas įdiegtas laikrodyje** pasirinkite vieną iš dviejų. Ši kortelė rodoma tik tada, kai prijungtas laikrodis su Wear OS 6 arba naujesne. **AAPS** paprašo patvirtinti, nes laikrodis ciferblatą pakeičia iš karto. Pakeitus **Elementų ciferblatą** kitu, ciferblato redaktoriuje pakeisti ekrano elementai taip pat grąžinami į numatytuosius. Patvirtinimo pranešime tai nurodyta. Kol pasirinktas **Elementų ciferblatas**, pasirinktinio ciferblato mygtukai paslėpti, o vietoj jų rodoma ciferblato peržiūra. Jei įkeliate pasirinktinį ciferblatą, kai pasirinktas **Elementų ciferblatas**, **AAPS** primena, kad reikia pasirinkti **Pasirinktinis ciferblatas**, kad jį matytumėte laikrodyje.
+Pasirenkate telefone: atidarykite įskiepį **Išmanieji laikrodžiai** ir žiūrėkite skiltį **Ciferblatas įdiegtas laikrodyje**. Ši kortelė rodoma tik tada, kai prijungtas laikrodis su Wear OS 6 arba naujesne.
+
+{bdg-info}`AAPS 4.0.2+` Kiekvienas ciferblatas turi kortelę su peržiūros paveikslėliu ir trumpu aprašu. Braukite į šoną, kad pamatytumėte kitas korteles. Laikrodyje esančio ciferblato kortelė turi rėmelį ir tekstą **Laikrodyje**. Norėdami pakeisti ciferblatą, kitoje kortelėje bakstelėkite **Naudoti laikrodyje**. (**AAPS** 4.0.1 ir senesnės versijos rodo sąrašą su pirmaisiais dviem ciferblatais.)
+
+![Išmaniųjų laikrodžių įskiepis su ciferblatų kortelėmis, laikrodyje yra pagrindinio ekrano ciferblatas](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** paprašo patvirtinti, nes laikrodis ciferblatą pakeičia iš karto. Kai nuo **Elementų ciferblatas** arba **Pagrindinio ekrano ciferblatas** pereinate prie kito ciferblato, ciferblato redaktoriuje pakeisti ekrano elementai grįžta į numatytuosius. Tai nurodoma patvirtinime. Pasirinktinio ciferblato mygtukai (**Įkelti ciferblatą** ir kiti) rodomi tik tada, kai matoma kortelė **Pasirinktinis ciferblatas**. Jei įkeliate pasirinktinį ciferblatą, kai laikrodyje yra kitas ciferblatas, **AAPS** primena pasirinkti **Pasirinktinis ciferblatas**.
+
+Kortelėje vietoj mygtuko gali būti rodoma **Norėdami naudoti šį ciferblatą, atnaujinkite AAPS laikrodyje**. Tai reiškia, kad **AAPS** programėlė laikrodyje yra senesnė nei telefone. Laikrodyje įdiekite tą pačią **AAPS Wear** versiją.
 
 - Pasirinktas ciferblatas **įdiegiamas ir įjungiamas automatiškai**, kai AAPS laikrodžio programėlė pirmą kartą paleidžiama tokiame laikrodyje, ir **atnaujinamas automatiškai** kartu su laikrodžio programėle.
 - Jei ciferblatą pašalinote, laikrodžio AAPS **Pagrindinis meniu** apačioje atsiranda punktas **Įdiegti ciferblatą** – palieskite jį, kad įdiegtumėte iš naujo.
@@ -75,6 +84,43 @@ Laikrodyje įjunkite **Visada įjungtas ekranas** (Always-on display) (**Nustaty
 :class: note
 Jei skiltyje **Nustatymai** > **Sauga ir privatumas** nustatytas **Užrakto tipas** (Lock type), užrakintas laikrodis slepia ekrano elementų duomenis, o ciferblatas rodo tuščias vietas, kol jo neatrakinsite. Kad duomenys liktų matomi, tame pačiame meniu išjunkite **Slėpti informaciją** (Hide information).
 ```
+
+(wearos-overview-watchface)=
+
+### Pagrindinio ekrano ciferblatas
+
+{bdg-info}`AAPS 4.0.2+`
+
+**Pagrindinio ekrano ciferblatas** yra paprastas, lengvai įskaitomas ciferblatas. Jis atrodo kaip pagrindinis ekranas telefone, todėl nereikia mokytis dviejų skirtingų vaizdų. Kaip jį įdiegti laikrodyje, žr. [AAPS įdiegiamas ciferblatas](#wearos-aaps-v4-watchface).
+
+| Ciferblatas                                                                | Angliavandeniai vėlesniam laikui                                                                                            | Visada įjungtas ekranas                                                                                      |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| ![Pagrindinio ekrano ciferblatas](../images/wearos/overview_watchface.png) | ![Pagrindinio ekrano ciferblatas su angliavandeniais vėlesniam laikui](../images/wearos/overview_watchface_carbs_later.png) | ![Pagrindinio ekrano ciferblatas visada įjungtame ekrane](../images/wearos/overview_watchface_always_on.png) |
+
+Ką rodo:
+
+- Pagrindinio ekrano **KG apskritimas**: gliukozės reikšmė, pokytis, rodmens amžius ir tendencija. Veikimo režimo rodyklė ir SMB ženklas yra ant žiedo, kaip telefone.
+- **AIO** ir **AAO** po apskritimu. Angliavandeniai, kuriuos įvedėte vėlesniam laikui, rodomi pavadinimo **AAO** vietoje, pavyzdžiui, „32 g vėliau“.
+- **Insulinas dabar**: viena eilutė apie tai, ką ciklas dabar daro su insulinu. Joje rodoma laikina bazė procentais ir paskutinis SMB. Kol ciklas neveikia (sustabdytas, pompa atjungta arba ciklas išjungtas), joje rodomas likęs laikas. Režimui be pabaigos joje rodomas režimo pavadinimas.
+- **Dvi šoninės juostos** ekrano krašte. Pagal numatytuosius nustatymus kairioji juosta rodo **AAPS** telefono bateriją, o dešinioji – rezervuare likusį insuliną.
+
+Bakstelėjus atidaromas susijęs laikrodžio programėlės ekranas:
+
+| Bakstelėjus              | Atidaroma                            |
+| ------------------------ | ------------------------------------ |
+| KG apskritimas           | _KG grafikas_                        |
+| Veikimo režimo rodyklė   | _Veikimo režimo pasirinkimų sąrašas_ |
+| AIO                      | _Bolusas_                            |
+| AAO                      | _Vedlys_                             |
+| Eilutė „Insulinas dabar“ | _Ciklo būsena_                       |
+
+Taip veikia bakstelėjimai, kai **Veiksmas palietus elementą** palikta **Numatytasis**, žr. [Su ekrano elementais susiję nustatymai](#WearOsSmartwatch-complication-settings). Kol telefone išjungta **Valdymas per Wear**, veikimo režimo rodyklė, AIO ir AAO atidaro pagrindinį meniu.
+
+**Šoninės juostos.** Ilgai palaikykite ciferblatą, bakstelėkite **Tinkinti** ir pasirinkite duomenų šaltinį vietoms **Kairėje apskritimo pusėje** ir **Dešinėje apskritimo pusėje**. Šoninė juosta rodo ekrano elementą, turintį skalę, pvz., [Telefono baterija arba Rezervuaras](#Watchfaces-complications). Tinka ir paties laikrodžio skalė, pavyzdžiui, laikrodžio baterija. Keisti galima tik dvi šonines juostas. Kitos ciferblato dalys yra fiksuotos.
+
+**Visada įjungtas ekranas.** Visada įjungtame ekrane rodomas laikas ir tas pats KG apskritimas, tik blankesnis, o rodmuo – baltas. Du jungikliai ciferblato redaktoriuje rodo arba slepia kitas dalis: **Visada įjungtas ekranas: AIO ir AAO** ir **Visada įjungtas ekranas: insulinas dabar**. Pagal numatytuosius nustatymus abu įjungti. Šoninės juostos visada įjungtame ekrane nerodomos. Rodmens amžius skaičiuojamas pats, taip pat ir tada, kai laikrodis miega.
+
+**Seni duomenys.** Senesnis nei 12 minučių rodmuo yra perbrauktas. Kai laikrodis 12 minučių negauna duomenų iš telefono, veikimo režimo rodyklė ir SMB ženklas dingsta. Tada eilutė „Insulinas dabar“ yra tuščia, o AIO ir AAO rodo „--“.
 
 ### Wear OS 3
 

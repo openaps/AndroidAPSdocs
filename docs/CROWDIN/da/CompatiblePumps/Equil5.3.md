@@ -18,7 +18,15 @@ Denne vejledning beskriver, hvordan du konfigurerer insulinpumpen Equil.
 ## Krav til hardware og software
 * **Kompatibel Equil-hardware**
 
-  I øjeblikket understøttes Equil 5.3 og 5.4.
+  **AAPS** understøtter pumperne i denne tabel. Den tjekker serienummeret og firmwareversionen, når du parrer pumpen:
+
+  | Serienummeret begynder med | Firmware         |
+  | -------------------------- | ---------------- |
+  | A, D, 0, 1 eller 3         | 5.3 eller højere |
+  | A                          | 2.x              |
+  | 6, 7, 8 eller 9            | 1.0 eller højere |
+
+  Alle andre pumper afvises ved parringen med beskeden »*AAPS understøtter ikke denne pumpe eller dens firmwareversion*«. Hvis en sådan pumpe allerede er parret, kører den videre, men **AAPS** viser den samme besked, når du starter et reservoirskift, og starter ikke fyldningen.
 
 * **AAPS** bygget og installeret efter vejledningen [Byg AAPS](../SettingUpAaps/BuildingAaps.md)
 

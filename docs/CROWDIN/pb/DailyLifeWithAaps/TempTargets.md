@@ -140,6 +140,8 @@ Um alvo temporário também pode ser definido sem abrir esta tela:
 - como parte de um **[cenário](Scenes.md)** (a ação *Alvo Temporário*), ou
 - a partir de uma regra de **Automação** (*Iniciar alvo temporário* / *Parar alvo temporário*).
 
+Enquanto um [cenário](Scenes.md) está em execução, o cenário controla o alvo temporário: um novo alvo temporário é recusado em todas estas formas, exceto um alvo temporário **Hipo**. Em vez disso, mude o alvo no cenário — veja [O que você não pode mudar enquanto um cenário está em execução](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

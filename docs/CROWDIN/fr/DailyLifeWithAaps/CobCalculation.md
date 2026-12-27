@@ -22,6 +22,7 @@ Par exemple, si la **SI** du **Profil** de l'utilisateur est de 100 et le **G/I*
 
 Les glucides sont aussi absorbés selon les méthodes décrites ci-dessous, en fonction de l'algorithme de sensibilité choisi dans **AAPS**.
 
+(cob-calculation-oref1)=
 ## Sensibilité aux glucides - Oref1
 
 Les glucides non absorbés sont supprimés après le temps défini :
@@ -35,12 +36,17 @@ Les glucides non absorbés sont supprimés après le temps défini :
 La capture d'écran ci-dessus vient d'une version plus ancienne d'**AAPS**. Dans **AAPS** 4, les graphiques sont un peu différents, mais le graphique des **GA** montre les mêmes informations.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Sensibilité aux glucides - WeightedAverage
 
 L'absorption est calculée pour avoir GA = 0 après le temps défini :
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Si l'absorption minimale des glucides (min_5m_carbimpact) est utilisée à la place de la valeur calculée à partir des écarts de **glycémie**, un point orange apparaît sur le graphique des **GA**.
 
@@ -65,13 +71,15 @@ Dans la capture d'écran ci-dessus, l'absorption des glucides a été calculée 
 - Attention à ne pas faire de surdosage ni d'empilement d'insuline !
 
 
+(cob-calculation-why-not-detected)=
 ### Pourquoi l'algorithme ne détecte-t-il pas correctement les GA ?
 
 Les raisons possibles :
 - L'utilisateur a peut-être surestimé les glucides lors de la saisie.
 - Activité / exercice après votre repas précédent.
 - Le G/I doit être ajusté.
-- La valeur de min_5m_carbimpact est incorrecte (valeur recommandée : 8 avec SMB, 3 avec AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- La valeur de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) est incorrecte (la valeur par défaut est 8 avec SMB, 3 avec AMA).
 
 
 ## Correction manuelle des glucides

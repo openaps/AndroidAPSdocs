@@ -140,6 +140,8 @@ També es pot establir un objectiu temporal sense obrir aquesta pantalla:
 - com a part d'una **[escena](Scenes.md)** (l'acció *Objectiu temporal*), o
 - des d'una regla d'**Automatització** (*Iniciar objectiu temporal* / *Aturar objectiu temporal*).
 
+Mentre hi ha una [escena](Scenes.md) en marxa, l'objectiu temporal és de l'escena: un objectiu temporal nou es rebutja per totes aquestes vies, excepte un objectiu temporal **Hipo**. En lloc d'això, canvieu l'objectiu a l'escena — vegeu [Què no podeu canviar mentre hi ha una escena en marxa](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

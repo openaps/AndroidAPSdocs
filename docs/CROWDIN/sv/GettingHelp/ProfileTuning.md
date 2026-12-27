@@ -1,4 +1,5 @@
-# Finjustera AAPS-profilen
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Observera också:
 Det betyder att måltiden är smält och att det inte finns fler kolhydrater kvar i kroppen.
 
 **AAPS** kan visa [COB=0 trots att du fortfarande har aktiva kolhydrater](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- För en måltid som tas upp långsamt sprider [förlängda kolhydrater](../DailyLifeWithAaps/ExtendedCarbs.md) ut kolhydraterna över flera timmar.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Ett **för högt** värde tar COB till noll för tidigt. Loopen ger då mindre insulin, och ditt BG kan ligga högt en tid.
+- Ett **för lågt** värde behåller COB i timmar efter att kolhydraterna har tagits upp. Loopen ger då insulin för kolhydrater som inte längre finns, vilket kan orsaka hypoglykemi. Det här är den farligare sidan.
+
+Ändra värdet i små steg, och följ ditt COB och BG efter måltider under flera dagar.
+```
 
 ## Definitioner för [profilen](../SettingUpAaps/YourAapsProfile.md)
 

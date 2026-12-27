@@ -71,6 +71,13 @@ Julkaisupäivä: XX-12-2026
 Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimuutoksia tai käyttötilan muutoksia, jotka on syötetty Nightscout-verkkosivustolla tai muissa sovelluksissa. Jos haluat tehdä muutoksia toisesta puhelimesta, käytä pariksi yhdistettyä [AAPSClientia](../RemoteFeatures/ClientMasterControl.md) ja kytke pääpuhelimessa päälle **Salli client-ohjaus**.
 ```
 
+**Uutta**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Yleisnäkymäkellotaulu](#wearos-overview-watchface): yksinkertainen kellotaulu, joka näyttää samalta kuin puhelimen yleisnäkymä
+  - Kellotaulut ovat kortteja, joissa on esikatselu, puhelimen **Wear**-näkymässä ([AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface))
+  - Uusi komplikaatio **Säiliö** ([Komplikaatiot](#Watchfaces-complications))
+
 **Muutettu**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimu
 - Ruoka @MilosKozak:
   - Nightscoutissa lisätty tai muutettu ruoka tulee AAPS:ään ilman täyttä synkronointia (#5675)
   - Pääpuhelin lähettää ruokamuutoksensa Nightscoutiin. Pariksi yhdistetty AAPSClient, jonka rooli on Omainen, muuttaa ruokia pääpuhelimen kautta ([Ruoka jaetaan Nightscoutin kautta](#v4changes-food-sync))
-- [Tilanteet](../DailyLifeWithAaps/Scenes.md): käynnissä olevan tilanteen profiilin prosenttiosuus muuttuu 5:n askelin @MilosKozak
+- [Tilanteet](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Käynnissä oleva tilanne hallitsee tilapäistä tavoitetta ja profiilia: niitä ei voi muuttaa tilanteen ulkopuolella, paitsi tilapäinen Hypo-tavoite ([Mitä et voi muuttaa, kun tilanne on käynnissä](#scenes-locks))
+  - Aktiivista tilannetta voi muuttaa sen ollessa käynnissä. Sen profiilin prosenttiosuus muuttuu 5 prosenttiyksikön askelin ([Aktiivisen tilanteen muuttaminen](#scenes-change-running))
+  - **Käynnissä oleva** -kortti käynnistää joksikin aikaa tilanteen asettamillasi arvoilla tallentamatta sitä tilanteidesi luetteloon ([”Käynnissä oleva” -tilanne](#scenes-ongoing))
+  - Tilanne säilyttää oman tavoitearvonsa. **Lataa tavoite lähteestä** kopioi tilapäisen tavoitteen esiasetuksen tavoitteen
+- [Automaatio](../DailyLifeWithAaps/Automations.md): uusi toiminto **Lopeta tilanne** @olorinmaia
+- Päänäkymä @MilosKozak:
+  - Uusi tilalohko: käyttötila on piirretty verensokeriympyrän ympärille, ja painikkeet näyttävät, mitä loop tekee insuliinille nyt, sekä herkkyyden sanoin ([Tilalohko](#aaps-screens-profile--target))
+  - Yläpalkki piiloutuu kaikissa asetteluissa. Valikkopainike ja asetuspainike pysyvät profiilipainikkeen vieressä
+  - [Widgetit](../DailyLifeWithAaps/Widgets.md) **AAPS-widget** ja **AAPS-glukoosiympyrä** näyttävät samalta kuin päänäkymän tilalohko
+- [Kokoonpano](#configuration-v4): yksi kortti luokkaa kohden. Lisäosan napauttaminen avaa sen, vaihtopainike vaihtaa sen @MilosKozak
+- Asetukset: ilmoituspalkki kertoo, kun yksinkertainen tila piilottaa asetuksia ([Yksinkertainen tila](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS tarkistaa pumpun sarjanumeron ja laiteohjelmiston pariksi yhdistämisen yhteydessä @MilosKozak
+- Asetusten vienti [automaatiolla](../DailyLifeWithAaps/Automations.md): toiminto odottaa pilveen lähettämistä ja epäonnistuu, jos jokin valittu paikka epäonnistuu @MilosKozak
+- Profiiliapuri: yli 18 vuoden iälle käytetään 18-vuotiaan profiilia (#5689) @MilosKozak
 
 **Tekijät**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Täydellinen muutosloki: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

@@ -19,27 +19,36 @@ Tai pirmasis ekranas, kurį matote atidarę **AAPS**. Jame yra didžioji dalis i
 * **Paieškos juosta** randa nustatymus, langus ir dokumentaciją – tiesiog pradėkite rašyti (žr. [Visuotinė paieška](../DailyLifeWithAaps/GlobalSearch.md)).
 * Dešinėje esanti **Nustatymų** (krumpliaračio) piktograma atidaro visus [nustatymus](../SettingUpAaps/Preferences.md).
 
-Kai telefonas laikomas vertikaliai, viršutinė juosta rodoma paleidžiant **AAPS**, o tada pasislepia, kad liktų daugiau vietos jūsų KG ir grafikams:
+Viršutinė juosta rodoma, kai **AAPS** paleidžiama, o paskui pasislepia, kad liktų daugiau vietos jūsų KG ir grafikams:
 
 * **Patraukite žemyn** ekrano viršuje, kad ji vėl būtų rodoma, **pastumkite aukštyn**, kad ją paslėptumėte. Ji lieka matoma, kol atidaryta paieška.
-* Kol ji paslėpta, versijos eilutės kairėje, virš KG apskritimo, lieka mažas **meniu** mygtukas (☰). Bakstelėkite jį, kad atidarytumėte meniu: viršutinė juosta vėl atsiranda už meniu, todėl uždarę meniu rasite paiešką ir nustatymus.
+* Kol ji paslėpta, profilio juostelės kairėje lieka mažas **meniu** mygtukas (☰), o dešinėje – mažas **nustatymų** mygtukas (krumpliaratis). Bakstelėkite meniu mygtuką, kad atidarytumėte meniu: viršutinė juosta vėl atsiranda už meniu, todėl uždarius meniu paieška yra čia pat.
 * Meniu atidaromas tik meniu mygtuku. Braukiant nuo kairiojo ekrano krašto meniu neatidaromas, todėl galite slinkti grafiką atgal laike per klaidą neatidarydami meniu.
 
-Kai telefonas laikomas vertikaliai, jūsų KG, šalia esantys ženkleliai, [AAPSClient](../RemoteFeatures/AapsClient.md) būsenos kortelė ir [būklės indikatoriai](#aaps-screens-status-lights) lieka ekrano viršuje. Po jais slenka tik grafikai.
+Stačiai laikomame telefone jūsų KG, šalia jos esančios reikšmės, [AAPSClient](../RemoteFeatures/AapsClient.md) būsenos kortelė ir [būklės indikatoriai](#aaps-screens-status-lights) lieka ekrano viršuje. Po jais slenka tik grafikai.
 
-Gulsčioje padėtyje arba mažame lange (padalytas ekranas) juostos po kurio laiko pasislepia pačios. Patraukite žemyn ekrano viršuje, kad jos būtų rodomos, arba bakstelėkite mažą meniu mygtuką KG stulpelio viršuje kairėje.
+Gulsčioje padėtyje arba mažame lange (padalytame ekrane) viršutinė juosta po kurio laiko taip pat pasislepia pati. Kad ji vėl pasirodytų, patraukite žemyn stulpelio viršuje.
 
 (aaps-screens-profile--target)=
 
 ### Skiltis B – būsenos blokas
 
+Būsenos blokas yra pagrindinio ekrano viršuje:
+
+* **Profilio juostelė** viršuje rodo [veikimo režimą](#AapsScreens-loop-status) ir jūsų [dabartinį profilį](#aaps-screens-current-profile).
+* **KG apskritimas** rodo naujausią KG, o aplink jo kairę pusę nupieštas veikimo režimas.
+* Šalia KG dideliais skaičiais rodomi **AIO** ir **AAO**.
+* Po jais mažesni ženkleliai rodo, ką ciklas daro su [insulinu dabar](#aaps-screens-iob-cob-basal-sens), [tikslą](#aaps-screens-target) ir [jautrumą](#aaps-screens-iob-cob-basal-sens).
+
+Siaurame ekrane arba naudojant didelį sistemos šriftą AIO, AAO ir ženkleliai persikelia po KG apskritimu. Ženkleliuose visada rodomas visas tekstas: kai jie netelpa šalia KG, jie perkeliami į eilutę po ja.
+
 #### Dabartinis gliukozės kiekis kraujyje
 
-Paskutinis NGJ glikemijos rodmuo rodomas dideliame apskritime kairėje kartu su skirtumu nuo ankstesnio rodmens (pokytis) ir rodmens amžiumi.
+Paskutinis NGJ glikemijos rodmuo rodomas dideliame apskritime kairėje kartu su skirtumu nuo ankstesnio rodmens (pokytis) ir rodmens amžiumi. Kai rodmuo per senas, KG reikšmė perbraukiama.
+
+Žiedas aplink reikšmę rodo tendenciją: jis išsikiša smaigaliu ta kryptimi, kuria keičiasi KG. Greitas kilimas arba kritimas (dviguba arba triguba rodyklė) piešiamas dviem linijomis.
 
 Gavus naują rodmenį, KG žiedo viduje plonas pilkas žiedas auga pagal laikrodžio rodyklę nuo viršaus, kol **AAPS** skaičiuoja. Kai jis užsipildo, AIO, AAO ir prognozės yra atnaujinti pagal šį rodmenį.
-
-Ženkleliai šalia KG apskritimo neturi spalvoto fono: būseną rodo piktograma ir tekstas. Ženklelis, turintis pabaigos laiką (laikinas veikimo režimas, profilio keitimas, laikinas tikslas, laikina bazė), gauna blankų takelį, o laikui bėgant jį dengia vis didesnis tamsesnis atspalvis, kaip eigos juostoje. Spalvotame fone rodoma tik problema: nėra profilio, ciklas sustabdytas arba pompa atjungta.
 
 KG reikšmės spalva rodo, ar ji yra nustatytame [intervale](#Preferences-range-for-visualization).
 
@@ -55,18 +64,27 @@ KG reikšmės spalva rodo, ar ji yra nustatytame [intervale](#Preferences-range-
 
 ![Ciklo būsena](../images/main/main_loop_status.png)
 
-Šalia KG apskritimo esanti piktograma rodo ciklo veikimo režimą (paveikslėlyje iš viršaus į apačią):
+Ciklo veikimo režimas rodomas dviejose vietose:
 
-1. Žalias apskritimas = [uždaras ciklas](#KeyAapsFeatures-ClosedLoop), ciklas veikia
-2. Violetinis apskritimas su punktyrine linija = [stabdymas esant žemai glikemijai (LGS)](#KeyAapsFeatures-LGS)
-3. Mėlynas apskritimas su punktyrine linija = [atviras ciklas](#KeyAapsFeatures-OpenLoop)
-4. Raudonas apskritimas su kryžiumi = ciklas išjungtas (ilgam neveikia)
-5. Raudona pauzės piktograma = ciklas sustabdytas (laikinai pristabdytas, bet valandinė bazė tiekiama) – likęs laikas rodomas šalia piktogramos
-6. Pilkas apskritimas su kištuku = pompa atjungta (laikinai insulinas visai netiekiamas) – likęs laikas rodomas šalia piktogramos
+* **Aplink KG apskritimą**: kairiąja apskritimo puse aukštyn eina brūkšnelių rodyklė, nuspalvinta režimo spalva. Kai ciklas neveikia (sustabdytas, pompa atjungta arba ciklas išjungtas), rodyklės smaigalį pakeičia pauzės ženklas. Kol **AAPS** skaičiuoja gavusi naują rodmenį, rodykle juda šviesa.
+* **Profilio juostelės pradžioje**: [uždaro ciklo](#KeyAapsFeatures-ClosedLoop) režimu juostelėje rodomas tik jūsų profilis, nes ciklą jau rodo KG apskritimas. Bet kuriuo kitu režimu matote režimo pavadinimą, likusį laiką, jei režimas jį turi, ir [scenarijaus](../DailyLifeWithAaps/Scenes.md) ženklelį, jei režimą įjungė scenarijus. Sustabdytas ciklas arba atjungta pompa rodomi spalvotame fone.
 
-Kai [SMB](#Open-APS-features-super-micro-bolus-smb) įjungtas, veikimo režimo piktogramos kampe nupiešiamas mažas mėlynas trikampis.
+Veikimo režimų spalvos:
 
-Paspauskite piktogramą, kad atidarytumėte ciklo langą. Lango turinys priklauso nuo dabartinės būsenos:
+1. Žalia = [uždaras ciklas](#KeyAapsFeatures-ClosedLoop), ciklas veikia
+2. Violetinė = [stabdymas esant žemai glikemijai (LGS)](#KeyAapsFeatures-LGS)
+3. Mėlyna = [atviras ciklas](#KeyAapsFeatures-OpenLoop)
+4. Raudona = ciklas išjungtas (neveikia nuolat)
+5. Raudona su pauzės ženklu = ciklas sustabdytas (laikinai pristabdytas, bet bazinis insulinas bus tiekiamas) – likęs laikas rodomas juostelėje
+6. Pilka su pauzės ženklu = pompa atjungta (laikinai visai netiekiamas insulinas) – likęs laikas rodomas juostelėje
+
+Uždaro ciklo režimu mažas trikampis apatiniame rodyklės aplink KG apskritimą gale rodo [SMB](#Open-APS-features-super-micro-bolus-smb) būseną. Tai toks pat trikampis kaip SMB grafike:
+
+* **užpildytas** trikampis: SMB įjungtas ir gali būti suleistas dabar
+* **tuščiaviduris** trikampis: SMB jūsų nustatymuose įjungtas, bet kažkas dabar jo neleidžia (pavyzdžiui, dar nepasiektas mokymo etapas arba pompa negali leisti SMB)
+* trikampio **nėra**: SMB išjungtas
+
+Bakstelėkite **KG apskritimą** arba veikimo režimą juostelės pradžioje, kad atidarytumėte ciklo langą. Lango turinys priklauso nuo dabartinės būsenos:
 
 * Kai ciklas **veikia** (uždaras, atviras ar LGS), galite pakeisti veikimo režimą (Uždaras ciklas, Stabdymas esant žemai glikemijai, Atviras ciklas arba Išjungti ciklą), **sustabdyti** ciklą arba **atjungti** pompą pasirinktam laikui.
 * Kai ciklas **išjungtas**, galite jį vėl įjungti pasirinkdami veikimo režimą arba atjungti pompą.
@@ -109,11 +127,11 @@ Ciklas išjungtas:
 
 ![Pagrindinis ekranas, kai ciklas išjungtas](../images/main/main_screen_loop_disabled.png)
 
-Ciklas sustabdytas – likęs laikas rodomas šalia piktogramos:
+Ciklas sustabdytas – likęs laikas rodomas juostelėje:
 
 ![Pagrindinis ekranas, kai ciklas sustabdytas](../images/main/main_screen_loop_suspended.png)
 
-Pompa atjungta – likęs laikas rodomas šalia piktogramos. Terapijos mygtukai lieka QuickLaunch įrankių juostoje, todėl vis tiek galite įrašyti švirkštikliu suleistą insuliną arba angliavandenius:
+Pompa atjungta – likęs laikas rodomas juostelėje. Terapijos mygtukai lieka QuickLaunch įrankių juostoje, todėl vis tiek galite įrašyti švirkštikliu suleistą insuliną arba angliavandenius:
 
 ![Pagrindinis ekranas, kai pompa atjungta](../images/main/main_screen_pump_disconnected.png)
 
@@ -132,11 +150,11 @@ Po kiekvieno pasirinkimo reikia patvirtinimo.
     
     Raudonas įspėjamasis ženklas reiškia, kad turite nedelsdami imtis veiksmų: gaunate **pasikartojančius KG duomenis**, dėl kurių ciklas negali tinkamai veikti. Iš pasikartojančių rodmenų **AAPS** negali patikimai apskaičiuoti jūsų KG tendencijos, todėl nustoja koreguoti.
     
-    Jei jūsų ciklas buvo uždaras, **AAPS** perjungia jį į [stabdymo esant žemai glikemijai (LGS)](#KeyAapsFeatures-LGS) režimą: ciklo piktograma tampa violetinė.
+    Jei jūsų ciklas buvo uždaras, **AAPS** perjungia jį į režimą [Stabdymas esant žemai glikemijai (LGS)](#KeyAapsFeatures-LGS): rodyklė aplink KG apskritimą tampa violetinė, o juostelėje rodoma **LGS**.
     
-      ![Pasikartojantys KG duomenys: LGS ciklo piktograma ir glikemijos šaltinio nuoroda su raudonu įspėjimo ženkleliu](../images/bg_warn_red.png)
+      ![Dubliuojami KG duomenys: LGS ciklo piktograma ir glikemijos šaltinio spartusis mygtukas su raudonu įspėjamuoju ženkleliu](../images/bg_warn_red.png)
     
-    Paspauskite ciklo piktogramą: kortelė **Apribojimai** viršuje paaiškina priežastį: „BgQualityCheck: Įjungtas LGS režimas dėl dubliuojamų gliukozės duomenų“.
+    Bakstelėkite KG apskritimą: viršuje esanti kortelė **Apribojimai** nurodo priežastį: „BgQualityCheck: Įjungtas LGS režimas dėl dubliuojamų gliukozės duomenų“.
     
       ![Veikimo režimo langas: LGS dėl dubliuojamų reikšmių](../images/main/bg_doubled_constraint.png)
     
@@ -163,7 +181,7 @@ Tačiau kai dublikatų daug, gali būti paprasčiau
 
     {admonition} Patys vėl įjunkite uždarą ciklą
     :class: important
-    Kai dublikatų nebelieka, **AAPS** pats negrįžta į **Uždaro ciklo** režimą. Paspauskite ciklo piktogramą pagrindiniame ekrane ir vėl pasirinkite **Uždaras ciklas**.
+    Kai dublikatų nebelieka, **AAPS** pats negrįžta į **Uždaro ciklo** režimą. Pagrindiniame ekrane bakstelėkite KG apskritimą ir vėl pasirinkite **Uždaras ciklas**.
 
 ##### Nekintantys KG duomenys
 
@@ -173,30 +191,36 @@ Su kai kuriais glikemijos šaltiniais (Libre 1, AiDEX, Glutec, Medtronic ir šal
 
 Kai rodmenys gaunami nereguliariais intervalais arba kai kurių trūksta, **AAPS** iš turimų rodmenų perskaičiuoja 5 minučių reikšmes. Taip būna, pavyzdžiui, pakeitus jutiklį arba su Libre jutikliais, kurių laikas kas kelias valandas pasislenka minute ar dviem. Ciklas toliau veikia, ir jums nieko daryti nereikia. **AAPS** 4 dėl to neberodo geltono įspėjamojo ženklo.
 
+(aaps-screens-current-profile)=
+
 #### Dabartinis profilis
 
-Dabartinis profilis rodomas šalia žvaigždutės piktogramos.
+Dabartinis profilis rodomas juostelėje viršuje, šalia žvaigždutės piktogramos.
 
-Bakstelėkite profilio pavadinimą, kad atidarytumėte [Profilio ekraną](#aaps-screens-profile), kuriame galite peržiūrėti profilio duomenis ir [perjungti skirtingus profilius](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Bakstelėkite profilio pavadinimą, kad atidarytumėte [Profilio ekraną](#aaps-screens-profile), kuriame galite peržiūrėti profilio duomenis ir [perjungti skirtingus profilius](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Kol veikia [scenarijus](../DailyLifeWithAaps/Scenes.md), bakstelėjus vietoj to atidaromas langas **Scenarijai**, kuriame keičiate scenarijaus profilio procentą (žr. [Veikiančio scenarijaus keitimas](#scenes-change-running)).
 
 Norėdami **pakeisti profilio procentą** (ir jo trukmę), bakstelėkite profilio pavadinimą, tada bakstelėkite apvalų mygtuką **▶** (Aktyvuoti) Profilio ekrano apačioje dešinėje. **AAPS** 3.x šis ekranas atsidarydavo ilgai paspaudus profilio pavadinimą; **AAPS** 4 ilgas paspaudimas nieko nedaro. Žingsnis po žingsnio: [Profilio procento keitimas](#ProfileSwitch-change-percentage).
 
 ![Profilis su aktyviu profilio keitimu](../images/main/main_profile_switch.png)
 
 1. Įprastas rodinys, kai aktyvuotas standartinis profilis.
-2. Profilio keitimas su konkrečiu 90% procentu ir likusia 9 minučių trukme – kol veikia laikinas profilio keitimas, žvaigždutės piktograma tampa geltona, o laikui bėgant ženklelį dengia vis didesnis tamsesnis atspalvis.
+2. Profilio keitimas su konkrečiu 90% procentu ir likusia 9 minučių trukme – kol veikia laikinas profilio keitimas, žvaigždutė ir profilio pavadinimas tampa geltoni, o laikui bėgant juostelę vis labiau dengia tamsesnis atspalvis.
 3. Profilio keitimas su 1 valandos laiko perstūmimu ir likusia 9 minučių trukme.
+
+(aaps-screens-target)=
 
 #### Tikslas
 
 ![Likęs laikino tikslo laikas](../images/main/main_temp_target.png)
 
-Dabartinis tikslinis glikemijos lygis rodomas po profilio pavadinimu.
+Dabartinis tikslinis gliukozės kraujyje lygis rodomas tikslo ženklelyje, po AIO ir AAO.
 
-Trumpai paspauskite tikslą, kad atidarytumėte ekraną **[Laikinas tikslas](../DailyLifeWithAaps/TempTargets.md)**.
+Bakstelėkite tikslo ženklelį, kad atidarytumėte ekraną **[Laikinas tikslas](../DailyLifeWithAaps/TempTargets.md)**. Kol veikia [scenarijus](../DailyLifeWithAaps/Scenes.md), bakstelėjus vietoj to atidaromas langas **Scenarijai**, kuriame keičiate scenarijaus tikslą (žr. [Veikiančio scenarijaus keitimas](#scenes-change-running)).
 
 1. Įprastas rodinys: jūsų profilyje nustatytas tikslinis intervalas.
 2. Jei nustatytas laikinas tikslas, ženklelyje rodoma naudojamo ruošinio piktograma jo spalva, o skliaustuose – likęs laikas minutėmis.
+
+Ženkleliai neturi spalvoto fono. Kol veikia laikinas tikslas, laikino tikslo ženklelyje atsiranda blankus takelis, o laikui bėgant jį vis labiau dengia tamsesnis atspalvis, kaip eigos juostoje.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -217,19 +241,21 @@ Jei **AAPS** aptinka rezistenciją ar jautrumą, tikslas skirsis nuo nustatyto p
 
 ![AIO, AAO, valandinė bazė ir jautrumas](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Švirkštas**: aktyvus insulinas organizme (AIO) – aktyvaus insulino kiekis jūsų kūne  
-    AIO būtų lygus nuliui, jei veiktų tik jūsų standartinė valandinė bazė ir nebūtų likę insulino iš ankstesnių bolusų. 
+1. **AIO**: aktyvus insulinas organizme – jūsų organizme veikiančio insulino kiekis, rodomas dideliu skaičiumi šalia KG  
+    Aktyvaus insulino reikšmė būtų lygi nuliui, jei veiktų tik jūsų įprasta bazė ir nebūtų likę insulino iš ankstesnių bolusų. 
     * AIO gali būti neigiamas, jei pastaruoju metu valandinė bazė buvo sumažinta.
-    * Paspauskite šį ženklelį, kad pamatytumėte, kiek yra boluso ir valandinės bazės insulino (pirmasis langas paveikslėlyje – čia AIO neigiamas po sumažintos valandinės bazės laikotarpio)
-2. **Grūdas**: [aktyvūs angliavandeniai organizme (AAO)](../DailyLifeWithAaps/CobCalculation.md) – anksčiau suvalgyti, dar neįsisavinti angliavandeniai
-3. **Laikinos bazės** ženklelis rodo valandinę bazę, kurią **AAPS** tiekia dabar: tik piktogramą, kai veikia profilio valandinė bazė, arba jūsų profilio valandinės bazės procentą (pavyzdžiui, **140%**), kol aktyvi laikina bazė
-4. **Procentų eilutė** rodo dabartinį jautrumą ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Kai ciklas keičia jūsų JIF, eilutėje taip pat rodomas profilio JIF, rodyklė ir JIF, kurį ciklas naudoja dabar, pavyzdžiui, „80% 2,0 ↗ 2,5“. Paspauskite ją, kad pamatytumėte Autosens reikšmę ir faktinį JIF (antrasis langas paveikslėlyje). Jei ciklas naudoja kitą reikšmę nei paskutinis Autosens rezultatas (pavyzdžiui, nes laikinas tikslas keičia jūsų jautrumą), lange ši reikšmė taip pat rodoma kaip **Autosens algoritme**. Kai Autosens išjungtas, ciklas naudoja jūsų profilio JIF ir faktinis JIF nerodomas.
+    * Bakstelėkite AIO, kad matytumėte, kiek insulino yra iš bolusų ir kiek iš bazės (pirmas langas paveikslėlyje – čia su neigiamu AIO po sumažintos bazės laikotarpio)
+2. **AAO**: [aktyvūs angliavandeniai organizme](../DailyLifeWithAaps/CobCalculation.md) – anksčiau suvalgyti, bet dar neįsisavinti angliavandeniai, rodomi dideliu skaičiumi šalia AIO 
+    * Angliavandeniai, kuriuos įvedėte vėlesniam laikui, į AAO dar neįskaičiuojami. Jie rodomi AAO pavadinimo vietoje, pavyzdžiui, **50 g vėliau**.
+    * **lėtas įsisavinimas** po AAO reikšme reiškia, kad daugiau nei ketvirtį paskutinės valandos jūsų angliavandeniai buvo įsisavinami lėčiau, nei tikisi **AAPS**, todėl AAO gali būti per didelis. Tai ta pati taisyklė kaip ir [boluso skaičiuotuvo įspėjime](#AapsScreens-wrong-cob-detection).
+3. Ženklelis **insulinas dabar** rodo, ką ciklas dabar daro su insulinu: mažą piktogramą, laikiną bazę procentais nuo jūsų profilio bazės (**100%**, kai veikia profilio bazė) ir SMB, suleistą per paskutinį ciklo paleidimą, pavyzdžiui, **0% +0,4 V**. Piktograma – tai mažas AIO plotas su rodykle šalia. Kai ciklas prideda insulino (daugiau bazės arba SMB), plotas kyla, o rodyklė rodo **aukštyn**. Kai ciklas mažina insuliną (mažiau bazės), plotas leidžiasi, o rodyklė rodo **žemyn**. Kai pokyčio nėra, plotas yra plokščias ir blankus, o vietoj rodyklės rodomas lygybės ženklas.
+4. Ženklelis **jautrumas** žodžiais rodo [Autosens](#Open-APS-features-autosens) rezultatą: **Atsparus +5%**, kai insulinas veikia silpniau, nei numato jūsų profilis (ciklas naudoja daugiau), **Jautrus −10%**, kai jis veikia stipriau (ciklas naudoja mažiau), **Normalu**, kai skirtumas nuo jūsų profilio mažesnis nei 5%, ir **Išj.**, kai Autosens išjungtas arba dar neturi rezultato. Bakstelėkite jį, kad matytumėte išsamią informaciją (antras langas paveikslėlyje): langas prasideda paprastu sakiniu, pavyzdžiui, *Insulinas veikia maždaug 5% silpniau, nei numato jūsų profilis. Ciklas naudoja maždaug 5% daugiau.*, tada rodoma Autosens reikšmė bei profilio ir faktinis JIF. Naudojant [„Dinaminis JIF“](../DailyLifeWithAaps/DynamicISF.md), jis primena, kad naudojamas JIF keičiasi ir pagal jūsų KG. Jei ciklas naudoja kitą reikšmę nei paskutinis Autosens rezultatas (pavyzdžiui, nes laikinas tikslas keičia jūsų jautrumą), lange ši reikšmė taip pat rodoma kaip **Autosens algoritme**.
 
-AIO langas, atidaromas paspaudus AIO ženklelį:
+AIO langas, atidaromas bakstelėjus AIO:
 
 ![AIO langas su boluso AIO ir valandinės bazės AIO](../images/main/main_chip_iob.png)
 
-Paspauskite laikinos bazės ženklelį, kad pamatytumėte veikiančią laikiną bazę, kada ji pradėta ir kiek laiko veikia:
+Bakstelėkite ženklelį „insulinas dabar“, kad matytumėte veikiančią laikiną bazę, kada ji prasidėjo ir kiek laiko veikia:
 
 ![Laikinos bazės langas](../images/main/main_chip_temp_basal.png)
 
@@ -237,9 +263,9 @@ Paspauskite laikinos bazės ženklelį, kad pamatytumėte veikiančią laikiną 
 
 #### Reikalingi angliavandeniai
 
-![Reikalingi angliavandeniai, rodomi AAO ženklelyje](../images/main/main_screen_carbs_required.png)
+![Reikalingi angliavandeniai rodomi virš AAO reikšmės](../images/main/main_screen_carbs_required.png)
 
-Angliavandenių pasiūlymai pateikiami, kai algoritmas nustato, kad reikia papildomų angliavandenių.
+Angliavandenių pasiūlymai pateikiami, kai algoritmas nustato, kad reikia papildomų angliavandenių. Kiekis, pavyzdžiui, **Reikia 45 g**, rodomas AAO pavadinimo vietoje virš AAO reikšmės. Jei taip pat įvedėte angliavandenių vėlesniam laikui, rodomi reikalingi angliavandeniai, nes tai yra tai, ką reikia padaryti dabar.
 
 Taip būna, kai oref algoritmas mano, kad negali jūsų apsaugoti nuline laikina baze ir jums reikia suvalgyti angliavandenių.
 
@@ -292,14 +318,15 @@ Grafike rodoma jūsų glikemija (KG), gauta iš gliukozės matuoklio (NGJ).
 
 Naudokite slinkimo ir suspaudimo (priartinimo) gestus grafike, kad pakeistumėte matomą laikotarpį.
 
-Jūsų [vizualizacijos diapazono](#Preferences-range-for-visualization) **Žemoji** ir **Aukštoji** ribos rodomos kaip švelniai raudona ir geltona juostos. Tinklelis piešiamas blankiais taškais.
+Žalias plotas rodo jūsų [vizualizacijos diapazoną](#Preferences-range-for-visualization) tarp žemosios ir aukštosios ribų. Tinklelis piešiamas blankiais taškais. KG reikšmė, nupiešta žiedu, o ne užpildytu tašku, yra įvertis, kurį **AAPS** pridėjo, kad užpildytų tarpą tarp dviejų rodmenų; jos spalva vis tiek rodo, ar reikšmė žema, ribose, ar aukšta.
 
 Šiame grafike taip pat rodoma:
 
-* Valandinė bazė: piešiama grafiko apačioje, po žemosios ribos juosta (žr. [Bazė](#aaps-screens-basals) toliau)
+* Bazė: piešiama grafiko apačioje, po žemąja riba (žr. [Bazė](#aaps-screens-basals) toliau)
 * Rankiniai bolusai: mėlynas trikampis tiesiai virš KG kreivės, smaigaliu žemyn į to momento rodmenį, su insulino kiekiu
 * Angliavandenių įrašai: oranžinis trikampis tiesiai po KG kreive, smaigaliu aukštyn į rodmenį, su angliavandenių kiekiu. Valgis, įvestas kartu su bolusu, atrodo kaip vienas žymeklis, kurį perskiria rodmuo.
 * Trikampiai būna trijų dydžių (maži, vidutiniai, dideli), priklausomai nuo kiekio, palyginti su didžiausiu tos dienos kiekiu. Jei tuo metu nėra KG rodmens (jutiklio duomenų spraga), trikampis piešiamas grafiko apačioje.
+* Boluso kiekis rašomas virš jo trikampio, o angliavandenių kiekis – po trikampiu. Kai žymekliai yra per arti vienas kito, kiekis gali būti nerodomas: paspauskite ir palaikykite grafiką, kad jį pamatytumėte.
 * [SMB](#Open-APS-features-super-micro-bolus-smb): maži, blankesni mėlyni trikampiai, stovintys ant apatinio grafiko krašto ir nukreipti aukštyn
 * KG matavimai ir kalibravimai: piešiami ties savo išmatuota reikšme, su reikšme ir punktyrine linija iki jutiklio kreivės, kad galėtumėte juos palyginti
 * Tikslas, nustatytas profilyje arba pakeistas laikinu tikslu: švelniai pilka juosta
@@ -309,7 +336,8 @@ Siaura juostelė virš KG grafiko rodo:
 
 * Ciklo būsena: šviesi spalva, kai [veikimo režimas](#AapsScreens-loop-status) yra bet kuris kitas, o ne uždaras ciklas: mėlyna = atviras ciklas, violetinė = LGS, raudona = ciklas išjungtas, geltona = ciklas sustabdytas, pilka = pompa atjungta, oranžinė = superbolusas. Šių pakeitimų istorija pateikiama skiltyje [Veikimo režimas](#AapsScreens-running-mode)
 * Įvykius, pavyzdžiui, pranešimus, sportą ar pastabas, kaip pilkas piktogramas. Piktogramos, kurios persidengtų, tampa viena piktograma su įvykių skaičiumi. Bakstelėkite piktogramą arba spalvą, kad pamatytumėte, kas tai.
-* Taškus juostelės apačioje ten, kur **AAPS** turėjo spėti angliavandenių įsisavinimą (atsarginis AAO skaičiavimas, žr. [AAO apskaičiavimas](../DailyLifeWithAaps/CobCalculation.md))
+
+Taškai, rodantys, kur **AAPS** turėjo spėti angliavandenių įsisavinimą (atsarginis AAO skaičiavimas, žr. [AAO apskaičiavimas](../DailyLifeWithAaps/CobCalculation.md)), yra ant AAO linijos AAO grafike.
 
 Bakstelėkite **KG matavimą** grafike, kad pamatytumėte jo reikšmę ir pastabą, jei ją parašėte.
 
@@ -411,7 +439,7 @@ Kai saugu leisti daugiau insulino, AAPS žiūri, kur galiausiai turėtų atsidur
 
 #### Bazė
 
-Valandinė bazė piešiama KG grafiko apačioje blankesne mėlyna spalva, kad liktų po žemosios ribos juosta: didžiausia matoma valandinė bazė siekia šiek tiek daugiau nei pusę žemosios ribos aukščio.
+Bazė piešiama KG grafiko apačioje blyškesne mėlyna spalva, kad liktų po žemąja riba: didžiausia matoma bazė siekia šiek tiek daugiau nei pusę žemosios ribos aukščio.
 
 **Vientisa mėlyna** linija rodo pompos tiekiamą valandinę bazę ir atspindi faktinį insulino tiekimą per laiką. Plotas po ja lengvai užpildytas.
 
@@ -575,7 +603,7 @@ Apatinė navigacijos juosta suteikia prieigą prie:
     
     ![Meniu Terapija](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenarijai** – rodoma tik tada, kai turite bent vieną [scenarijų](../DailyLifeWithAaps/Scenes.md) arba **Automatizacijos** taisyklę, pažymėtą kaip **Naudotojo veiksmas**. Atidaromas meniu, iš kurio galite juos paleisti; elementai, kurių dabar paleisti negalima, rodomi blankiai ir nurodoma priežastis. **Pieštukas** meniu viršuje atidaro **Valdymas → Scenarijai**.
+* **Scenarijai** – atidaro langą, kurio viršuje yra veikiantis scenarijus arba [Vienkartinis scenarijus](#scenes-ongoing), toliau – jūsų [scenarijai](../DailyLifeWithAaps/Scenes.md) ir **Automatizacija** taisyklės, pažymėtos kaip **Naudotojo veiksmas**. Juos paleidžiate iš čia; elementai, kurių dabar paleisti negalima, yra pritemdyti ir nurodyta priežastis. **Pieštukas** meniu viršuje atidaro **Valdymas → Scenarijai**.
 
 * **Valdymas** – vieta viskam, ką valdote **AAPS**: Profilis, Insulino nustatymai, Laikinas tikslas, Greitasis vedlys, Scenarijai, Automatizacija, Maistas, Vietų rotacija, Pompa ir Autorizuoti klientai. Po jais yra įrenginių ir valandinės bazės veiksmai, pavyzdžiui, Jutiklio įvedimas ir Laikina bazė. Kai kurie punktai rodomi tik tada, kai jie tinka jūsų sistemai – pavyzdžiui, Užpildymas ir baterijos keitimas priklauso nuo jūsų pompos, o Laikina bazė, Ištęstas bolusas ir terapijos įrašai [Paprastajame režime](#preferences-simple-mode) paslėpti:
     
@@ -593,9 +621,7 @@ Virš apatinės juostos dešinėje gali atsirasti **pranešimų burbulas**. Jame
 
 Bakstelėkite burbulą, kad atidarytumėte skydelį **Pranešimas**. Prie kiekvieno pranešimo rodomas laikas, kada jis atsirado. Paspauskite **Atmesti** po pranešimu, kad jį pašalintumėte; kai kurie pranešimai vietoj to turi kitą mygtuką, kuris nuveda prie nustatymo, kuriam reikia jūsų dėmesio.
 
-![Pranešimų skydelis su vienu pranešimu ir jo mygtuku Atmesti](../images/main/notification_panel.png)
-
-![Pranešimų skydelis](../images/main/main_notification_panel.png)
+![Pranešimų skydelis su vienu pranešimu ir jo mygtuku Atmesti](../images/main/main_notification_panel.png)
 
 (bolus-wizard)= (aaps-screens-bolus-wizard)=
 

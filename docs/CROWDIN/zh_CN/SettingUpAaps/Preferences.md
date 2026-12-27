@@ -41,6 +41,8 @@
 
 **简单模式**在首次安装**AAPS**时默认启用。在**简单模式**下，大量设置项将被隐藏，首选项将替换为预设值。当您熟悉**AAPS**界面及设置后，应关闭简单模式。
 
+当简单模式隐藏了设置列表中的某些内容时，列表顶部会有横幅显示“*简单模式已开启，因此部分设置被隐藏*”。点击该横幅可转到**一般**中的开关。
+
 **胰岛素浓度支持**
 
 - 启用对不同胰岛素浓度（U50、U200 等）的支持。只有当您真的使用 U100 以外的浓度时才启用此功能，并请仔细阅读警告。
@@ -317,13 +319,26 @@ OpenAPS SMB的所有设置均在[AAPS关键功能>超级微小大剂量（SMB）
 
 该算法使用BGI（血糖影响）来确定[碳水化合物何时被吸收](../DailyLifeWithAaps/CobCalculation.md)。
 
-有时，基于血糖反应无法动态计算出碳水化合物的吸收情况，**AAPS**会为你的碳水化合物插入一个默认衰减。基本上，它是一个故障保护机制。这个值只在两种情况下起效，一是**CGM**读数缺失时，二是运动“消耗了”本该由**AAPS**的COB来覆盖的血糖时。
+有时，基于血糖反应无法动态计算出碳水化合物的吸收情况，**AAPS**会为你的碳水化合物插入一个默认衰减。基本上，它是一个故障保护机制。当您有 COB 时，**AAPS** 每 5 分钟会将从您的血糖中观察到的碳水影响与这个最小值进行比较，并使用两者中较大的一个。
 
 简而言之：算法“知道”在当前剂量胰岛素等的影响下，你的血糖*应该*如何变化。每当血糖相对于预期出现正偏差时，就认为有一些碳水化合物被吸收/衰减。数值越大=吸收越多的碳水化合物。
 
-min_5m_carbimpact定义了每5分钟的默认碳水化合物吸收影响。完整的参数说明请参阅 [OpenAPS 首选项和安全设置文档](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)。
+min_5m_carbimpact 是碳水化合物对您血糖的最小影响，单位为 mg/dL 每 5 分钟（使用 mmol/L 时也是如此）。当您有 COB 时，**AAPS** 每 5 分钟至少会从 COB 中减去这么多，即使您的血糖没有表现出来。
 
-AMA 的标准值为 3，SMB 的标准值为 8。
+要了解该值相当于多少克碳水化合物，请将它除以您的碳水敏感系数，再乘以 12。碳水敏感系数等于您的 ISF 除以您的 IC：它表示 1 g 碳水化合物会使您的血糖升高多少。结果就是每小时从 COB 中减去的最少碳水化合物量。
+
+例如，ISF 为每单位 40 mg/dL、IC 为每单位 10 g 时，1 g 碳水化合物会使血糖升高 4 mg/dL。此时，数值 8 表示 COB 每小时至少减少 8 ÷ 4 × 12 = 24 g。
+
+最小值的来源取决于[灵敏度插件](../DailyLifeWithAaps/SensitivityDetectionAndCob.md)：
+
+- **灵敏度 Oref1** 使用固定设置 **SMB 5 分钟最小碳水影响**。默认值为 8，取值范围为 1 至 12。超过**吸收截止时间**后，剩余的碳水化合物会被移除。
+- **灵敏度 AAPS** 和**灵敏度 WeightedAverage** 不使用固定值。对于每一餐，**AAPS** 将碳水化合物除以**吸收最长时间**，因此 COB 最迟在该时间结束时降为零。
+
+设置 **AMA 5 分钟最小碳水影响**（默认 3）属于 OpenAPS AMA 算法。此处的 COB 计算不使用它。
+
+更改灵敏度插件或算法时，您不需要手动更改任何设置。这些默认值由算法的开发者选定，作为故障保护机制。它们不是经过临床测试的数值。来源是 [OpenAPS 首选项和安全设置文档](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)。
+
+关于这对一餐的 COB 意味着什么，请参阅[活性碳水（COB）计算](#cob-calculation-oref1)。关于 COB 过早降为零时该怎么做，请参阅[配置文件调整指南](#profiletuning-cob-zero-early)。
 
 主界面上的 COB 图会在 COB 曲线顶部显示橙色圆点，表示正在使用 min_5m_carbimpact。
 
@@ -352,7 +367,7 @@ AMA 的标准值为 3，SMB 的标准值为 8。
 
 这里的选项取决于您在[配置 > 胰岛素泵](#Config-Builder-pump)中选择的泵驱动程序。请按照[泵的相关说明](../Getting-Started/CompatiblePumps.md)配对和设置您的泵。
 
-例如使用 **虚拟泵** 时，这一部分叫做 **虚拟泵设置**。您可以选择虚拟泵模拟的 **泵类型**，以及是否把它的状态上传到 Nightscout：
+例如使用 **虚拟泵** 时，这一部分叫做 **虚拟泵设置**。您可以选择虚拟泵模拟的**泵类型**。泵状态始终会上传到 Nightscout，因此“上传泵状态到 NS”开关已取消：
 
 ![设置 > 虚拟泵设置](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +410,7 @@ websocket 会保持与 Nightscout 的连接，因此数据和命令会立即到�
 - 在主手机上，只有**允许客户端控制**开启或 Nightscout 是血糖来源时，它们才有效，因为只有这样手机才会保持 websocket 连接。
 - 如果您的手机上有 **CGM** 来源（例如 xDrip 或 BYODA），请使用这些应用的警报，而不是 Nightscout 警报。
 - NS 通知会把 Nightscout 的[通告](https://nightscout.github.io/nightscout/discover/#announcement)显示在 **AAPS** 的通知中。
+- Nightscout 警报和通告通过 websocket 连接到达。在主手机上，只有**允许客户端控制**开启或 Nightscout 是血糖来源时，它们才有效；否则，两个开关下方都会有一条说明。
 - 当一段时间没有从Nightscout接收到数据时，您可以更改数据超时警报和紧急数据超时警报的阈值。
 
 ### 远程控制

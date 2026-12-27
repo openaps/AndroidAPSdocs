@@ -1,4 +1,6 @@
-# Usar o AAPS com o seu smartwatch Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Controlo remoto a partir de um relógio Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Se o **AAPS** tiver de limitar a dose, por exemplo porque o bólus calculado est
     **Loop e telefone**
     
     * **Modo de funcionamento** (`SMALL IMAGE` / `ICON`, abre _seletor do modo de funcionamento_): o modo atual do loop como ícone: loop fechado, loop aberto, suspensão por glicose baixa, suspenso, desligado ou desativado. Um toque abre um seletor com as mudanças de modo permitidas nesse momento, por exemplo **Suspender loop**, **Desligar bomba**, **Retomar loop** ou **Religar bomba**. O mesmo seletor está no menu principal do **AAPS**, em **Modo de funcionamento**.
-    * **Bateria do uploader/telefone** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, abre _Estado_): a bateria do telefone com o **AAPS**, como indicador com um ícone de bateria, como número, ou só como ícone. Atualiza-se com os outros dados do **AAPS**, normalmente a cada 5 minutos, com uma nova leitura.
+    * **Bateria do uploader/telefone** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, abre _Menu_): a bateria do telefone com o **AAPS**, como indicador com um ícone de bateria, como número, ou só como ícone. Atualiza-se com os outros dados do **AAPS**, normalmente a cada 5 minutos, com uma nova leitura.
+    * **Reservatório** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, abre _Menu_): a insulina que resta na bomba, como indicador com um ícone de reservatório ou como número. Uma bomba patch só mede o seu reservatório até um certo limite. Um Pod mostra "50+ U" com o indicador cheio até ter menos de 50 U. Nas outras bombas, o indicador está cheio a partir de 200 U.
     
     O seletor do **Modo de funcionamento**, aberto a partir da complicação, do menu principal ou do mosaico Modo de funcionamento:
     

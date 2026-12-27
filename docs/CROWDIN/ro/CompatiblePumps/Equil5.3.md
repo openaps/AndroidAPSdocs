@@ -18,7 +18,15 @@ Aceste instrucțiuni sunt pentru configurarea pompei de insulină Equil.
 ## Cerințe hardware și software
 * **Echipament compatibil Equil**
 
-  În prezent sunt acceptate Equil 5.3 și 5.4.
+  **AAPS** acceptă pompele din acest tabel. La asocierea pompei, verifică numărul de serie și versiunea de firmware:
+
+  | Numărul de serie începe cu | Firmware         |
+  | -------------------------- | ---------------- |
+  | A, D, 0, 1 sau 3           | 5.3 sau mai nouă |
+  | A                          | 2.x              |
+  | 6, 7, 8 sau 9              | 1.0 sau mai nouă |
+
+  Orice altă pompă este refuzată la asociere, cu mesajul „*AAPS nu acceptă această pompă sau versiunea de firmware*”. Dacă o astfel de pompă este deja asociată, ea continuă să funcționeze, dar **AAPS** afișează același mesaj când începeți o schimbare de rezervor și nu pornește umplerea.
 
 * **AAPS** construit și instalat conform instrucțiunilor [Construire AAPS](../SettingUpAaps/BuildingAaps.md)
 

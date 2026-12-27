@@ -71,6 +71,13 @@ Yayınlanma tarihi: XX-12-2026
 Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavileri, geçici hedefleri, profil değişikliklerini veya çalışma modu değişikliklerini artık almaz. Başka bir telefondan değişiklik yapmak için eşleştirilmiş bir [AAPSClient](../RemoteFeatures/ClientMasterControl.md) kullanın ve ana telefonda **İstemci kontrolüne izin ver** seçeneğini açın.
 ```
 
+**Yeni**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Saat arayüzüne genel bakış](#wearos-overview-watchface): telefondaki genel bakışa benzeyen basit bir saat arayüzü
+  - Saat arayüzleri, telefonun **Wear** ekranında önizlemeli kartlar olarak gösterilir ([AAPS'in yüklediği saat arayüzü](#wearos-aaps-v4-watchface))
+  - Yeni komplikasyon **Rezervuar** ([Komplikasyonlar](#Watchfaces-complications))
+
 **Değiştir**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
 - Yiyecek @MilosKozak:
   - Nightscout'ta eklenen veya değiştirilen bir yiyecek, Tam senkronizasyon olmadan AAPS'e gelir (#5675)
   - Ana telefon, yiyecek değişikliklerini Nightscout'a yükler. Bakıcı rolündeki eşleştirilmiş bir AAPSClient, yiyecekleri ana telefon üzerinden değiştirir ([Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync))
-- [Senaryolar](../DailyLifeWithAaps/Scenes.md): çalışan bir senaryonun profil yüzdesi 5'lik adımlarla değişir @MilosKozak
+- [Senaryolar](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Çalışan bir senaryo geçici hedefin ve profilin sahibidir: Hipo geçici hedefi dışında, bunlar senaryonun dışında değiştirilemez ([Bir senaryo çalışırken değiştiremeyeceğiniz şeyler](#scenes-locks))
+  - Çalışan senaryo çalışırken değiştirilebilir; profil yüzdesi 5'lik adımlarla değişir ([Çalışan senaryoyu değiştirme](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Bir senaryo kendi hedef değerini korur. **Hedefi şuradan yükle**, bir geçici hedef ön ayarının hedefini kopyalar
+- [Otomasyon](../DailyLifeWithAaps/Automations.md): yeni eylem **Senaryoyu durdur** @olorinmaia
+- Ana ekran @MilosKozak:
+  - Yeni durum bloğu: çalışma modu KŞ dairesinin çevresine çizilir; çipler döngünün şu anda insülin ile ne yaptığını ve duyarlılığı sözcüklerle gösterir ([Durum bloğu](#aaps-screens-profile--target))
+  - Üst çubuk her düzende gizlenir. Profil çubuğunun yanında bir menü düğmesi ve bir ayarlar düğmesi kalır
+  - [Widget'lar](../DailyLifeWithAaps/Widgets.md) **AAPS widget'ı** ve **AAPS glikoz dairesi**, ana ekranın durum bloğuna benzer
+- [Konfigürasyon](#configuration-v4): her kategori için bir kart. Bir eklentiye dokunmak onu açar, değiştirme düğmesi onu değiştirir @MilosKozak
+- Ayarlar: Basit mod ayarları gizlediğinde bir şerit bunu bildirir ([Basit mod](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS eşleştirme sırasında pompanın seri numarasını ve aygıt yazılımını kontrol eder @MilosKozak
+- [Otomasyon](../DailyLifeWithAaps/Automations.md) ile ayarları dışa aktarma: eylem bulut yüklemesini bekler ve seçilen bir yer başarısız olduğunda başarısız olur @MilosKozak
+- Profil yardımcısı: 18'in üzerindeki bir yaş, 18 yaşın profilini alır (#5689) @MilosKozak
 
 **Katkıda bulunanlar**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Tam değişiklik listesi: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

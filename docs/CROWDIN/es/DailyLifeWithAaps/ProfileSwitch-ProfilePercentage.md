@@ -62,7 +62,7 @@ Cuando hay un cambio temporal en curso, la tarjeta **ACTIVO** muestra su porcent
 
 Los botones de abajo actúan sobre el perfil **seleccionado**: **➕ Añadir**, **✏️ Editar**, **⧉ Clonar** y **Borrar**, y el botón redondo **▶ Activar** a la derecha. Para saber cómo rellenar los cuatro horarios en el editor (IC / ISF / BAS / OBJ), consulta [Crear y editar perfiles](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Duplicar** usa el icono de dos cuadrados que se usa a menudo para *copiar*, pero no hay nada que pegar: crea la copia en un solo paso. Confirma *¿Duplicar el perfil "Normal"?* y se añade un nuevo perfil llamado *Normal copy* al final del carrusel. Queda seleccionado y listo para **✏️ Editar** (donde también puedes cambiarle el nombre). No es lo mismo que duplicar un **Cambio de perfil** pasado desde el Historial de tratamientos, que crea un nuevo perfil *con el porcentaje y el desplazamiento de hora aplicados*. Consulta [Guardar un cambio de perfil para usarlo más tarde](#ProfileSwitch-keep-for-later).
+**⧉ Duplicar** usa el icono de dos cuadrados que se usa a menudo para *copiar*, pero no hay nada que pegar: crea la copia en un solo paso. Confirma *¿Duplicar el perfil "Normal"?* y se añade un perfil nuevo llamado *Copia de Normal* (o *Copia 2 de Normal* si ese nombre ya está en uso) al final del carrusel, ya seleccionado y listo para **✏️ Editar** (donde también puedes cambiarle el nombre). No es lo mismo que duplicar un **Cambio de perfil** pasado desde el Historial de tratamientos, que crea un nuevo perfil *con el porcentaje y el desplazamiento de hora aplicados*. Consulta [Guardar un cambio de perfil para usarlo más tarde](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **¿Solo ves el botón ▶ Activar?** Tus ajustes están protegidos, por eso la pantalla se abre en modo de solo lectura. Toca el **✏️ lápiz** en la barra superior e introduce tu contraseña de ajustes. Consulta [La protección de ajustes ahora también bloquea las pantallas de gestión](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Si la bomba informa de una basal muy distinta de tu **Perfil**, **AAPS** mantien
     
 
 Un cambio de perfil no se limita a esta pantalla. El mismo cambio también se puede iniciar desde un **reloj Wear OS**, un **cliente** emparejado (consulta [Control máster ↔ cliente](../RemoteFeatures/ClientMasterControl.md)), una **[escena](Scenes.md)** o una regla de **Automatización**.
+
+Mientras una [escena](Scenes.md) está en marcha, el perfil es de la escena: un cambio de perfil se rechaza hasta que la escena finaliza. Para cambiar el porcentaje, cámbialo en la escena: consulta [Cambiar la escena en marcha](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

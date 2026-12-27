@@ -22,6 +22,7 @@ Hvis for eksempel **ISF** i **profilen** din er 100 og **IK** er 5, blir karbohy
 
 Karbohydrater tas også opp etter metodene beskrevet nedenfor, avhengig av hvilken sensitivitetsalgoritme som er valgt i **AAPS**.
 
+(cob-calculation-oref1)=
 ## Karbohydratsensitivitet – Oref1
 
 Karbohydrater som ikke er tatt opp, fjernes etter en angitt tid:
@@ -35,12 +36,17 @@ Karbohydrater som ikke er tatt opp, fjernes etter en angitt tid:
 Skjermbildet ovenfor er fra en eldre **AAPS**-versjon – i **AAPS** 4 ser grafene litt annerledes ut, men **COB**-grafen viser den samme informasjonen.
 ```
 
+Med Oref1 fjerner **AAPS** minst [min_5m_carbimpact](#Preferences-min_5m_carbimpact) fra COB hvert 5. minutt. Derfor når COB for et måltid null senest etter: karbohydrater × karbohydratsensitivitetsfaktor ÷ min_5m_carbimpact × 5 minutter.
+
+For eksempel, med 15 g karbohydrater, en karbohydratsensitivitetsfaktor på 6,4 mg/dL per gram og en min_5m_carbimpact på 8, når COB null senest etter 15 × 6,4 ÷ 8 × 5 = 60 minutter. Hvis måltidet absorberes langsommere enn dette, viser COB 0 før alle karbohydratene er absorbert.
 
 ## Karbohydratsensitivitet – WeightedAverage
 
 Opptaket beregnes slik at COB = 0 etter en angitt tid:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Med Sensitivitet AAPS og Sensitivitet vektet middelverdi er det minste karbohydratopptaket ikke en fast verdi. **AAPS** deler karbohydratene i hvert måltid på **Maks absorpsjonstid**. For eksempel går 15 g karbohydrater med en **Maks absorpsjonstid** på 6 timer ned med minst 2,5 g per time.
 
 Hvis minimalt karbohydratopptak (min_5m_carbimpact) brukes i stedet for verdien beregnet fra **BS**-avvik, vises en oransje prikk på **COB**-grafen.
 
@@ -65,13 +71,15 @@ I skjermbildet ovenfor ble karbohydratopptaket 66 % av tiden beregnet med min_5m
 - Vær forsiktig så du ikke gir for mye insulin eller stabler insulin!
 
 
+(cob-calculation-why-not-detected)=
 ### Hvorfor beregner ikke algoritmen COB riktig?
 
 Dette kan skyldes:
 - Du kan ha overvurdert karbohydratene da du registrerte dem.
 - Aktivitet / trening etter forrige måltid.
 - I:C må justeres.
-- Verdien for min_5m_carbimpact er feil (anbefalt er 8 med SMB, 3 med AMA).
+- Måltidet absorberes langsommere enn det minste karbohydratopptaket (se [Karbohydratsensitivitet – Oref1](#cob-calculation-oref1)).
+- Verdien for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) er feil (standard er 8 med SMB, 3 med AMA).
 
 
 ## Manuell korrigering av registrerte karbohydrater

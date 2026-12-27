@@ -20,12 +20,12 @@ To se odnosi posebno na **Watchfaceove** – **komplikacije**, pločice i funkci
 
 Tablica u nastavku sažima kako Googleova promjena utječe na AAPS Watchfaceove (stari pogon) po verziji Wear OS-a:
 
-| Verzija Wear OS-a       | Osnovni Android | Razina API-ja | Utjecaj na AAPS (stare) Watchfaceove                                                                                                                                                                         |
-| ----------------------- | --------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wear OS 6               | Android 16      | 36            | **Stari Watchfaceovi više nisu dostupni** – AAPS umjesto njih instalira [Watchface u formatu Watch Face Format](#wearos-aaps-v4-watchface): vaš prilagođeni Watchface ili Watchface s komplikacijama AAPS V4 |
-| Wear OS 5               | Android 14      | 34            | **Ozbiljan** – aktivni (interaktivni) način rada često ne radi, komplikacije se zamrzavaju, animacije se zaustavljaju                                                                                        |
-| Wear OS 4               | Android 13      | 33            | **Umjeren** – usporavanje, propuštena ažuriranja, djelomični kvarovi                                                                                                                                         |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11      | 30            | **Nizak** – stari pogon je još podržan                                                                                                                                                                       |
+| Verzija Wear OS-a       | Osnovni Android | Razina API-ja | Utjecaj na AAPS (stare) Watchfaceove                                                                                                                                                                                            |
+| ----------------------- | --------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16      | 36            | **Stari Watchfaceovi više nisu dostupni** — AAPS umjesto njih instalira [Watchface u formatu Watch Face Format](#wearos-aaps-v4-watchface): vaš prilagođeni Watchface, AAPS V4 Watchface s komplikacijama ili Watchface Pregled |
+| Wear OS 5               | Android 14      | 34            | **Ozbiljan** – aktivni (interaktivni) način rada često ne radi, komplikacije se zamrzavaju, animacije se zaustavljaju                                                                                                           |
+| Wear OS 4               | Android 13      | 33            | **Umjeren** – usporavanje, propuštena ažuriranja, djelomični kvarovi                                                                                                                                                            |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11      | 30            | **Nizak** – stari pogon je još podržan                                                                                                                                                                                          |
 
 Ako vaš sat ima verziju na kojoj AAPS Watchfaceovi nisu pouzdani, podatke AAPS-a možete umjesto toga prikazati pomoću **komplikacija** na kompatibilnom Watchfaceu ili koristiti [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) s komplikacijom, koji dobiva podatke od dodatka [Vanjske prateće aplikacije](#external-companion-apps) u **AAPS-u**. Na **Wear OS 6 i novijem** AAPS instalira zamjenski Watchface izrađen u novom formatu – pogledajte niže.
 
@@ -33,12 +33,21 @@ Ako vaš sat ima verziju na kojoj AAPS Watchfaceovi nisu pouzdani, podatke AAPS-
 
 ### Wear OS 6 i noviji – Watchface koji instalira AAPS
 
-Satovi s **Wear OS 6 ili novijim** ne mogu pokretati klasične AAPS Watchfaceove kao Watchfaceove. Za te satove aplikacija AAPS na satu donosi dva Watchfacea izrađena u Googleovom novom formatu **Watch Face Format**. Wear OS dopušta aplikaciji da instalira samo **jedan** Watchface, pa birate koji će od ta dva biti na satu:
+Satovi s **Wear OS 6 ili novijim** ne mogu pokretati klasične AAPS Watchfaceove kao Watchfaceove. Za te satove aplikacija AAPS za sat donosi tri Watchfacea izrađena u novom Googleovom formatu **Watch Face Format**. Wear OS dopušta aplikaciji da instalira samo **jedan** Watchface, pa birate koji je na satu:
 
 - **Prilagođeni Watchface** (zadano): prikazuje prilagođeni Watchface koji ste učitali s telefona pomoću **Učitaj Watchface** (pogledajte [Odabir AAPS Watchfacea](#WearOS_changing-to-AAPS-watchface)). Sat crta vaš dizajn kao sliku, pa radi svaki postojeći prilagođeni Watchface. Mjesta za komplikacije koja prilagođeni Watchface može definirati **nisu dostupna** na toj slici, jer Wear OS šalje podatke komplikacija samo pravom Watchfaceu. Dugo pritisnite Watchface kako biste došli do njegove jedine postavke: prikazuje li uvijek uključen zaslon običan sat ili vaš dizajn, zatamnjen.
 - **Watchface s komplikacijama** (Watchface **AAPS V4**): njegovih **sedam mjesta za komplikacije** dolazi **unaprijed postavljeno s podacima AAPS-a**: vrijednost GUK-a, aktivni inzulin (IOB), aktivni ugljikohidrati (COB), [komplikacija GUK graf](#Watchfaces-complications), bazalna stopa / privremeni cilj i ikona **Način rada** u gornjem lijevom mjestu (dodirnite je kako biste sa sata promijenili način rada petlje). Dodirnite vrijeme na vrhu kako biste otvorili aplikaciju za alarme na satu. U uređivaču Watchfacea možete promijeniti što prikazuje svako mjesto.
+- **Watchface Pregled** {bdg-info}`AAPS 4.0.2+`: jednostavan Watchface koji se lako čita i izgleda kao Pregled na telefonu. Prikazuje krug GUK-a, IOB, COB i jedan redak za ono što petlja sada radi s inzulinom. Pogledajte [Watchface Pregled](#wearos-overview-watchface).
 
-Birate na telefonu: otvorite dodatak **Wear** i pod **Watchface instaliran na satu** odaberite jedan od ta dva. Ova kartica prikazuje se samo dok je spojen sat s Wear OS 6 ili novijim. **AAPS** traži da potvrdite, jer sat odmah mijenja Watchface. Prelazak s **Watchface s komplikacijama** na drugi Watchface također vraća komplikacije koje ste promijenili u uređivaču Watchfacea na zadane, i potvrda to navodi. Dok je odabran **Watchface s komplikacijama**, gumbi za prilagođeni Watchface su skriveni, a umjesto njih prikazuje se pregled Watchfacea. Ako učitate prilagođeni Watchface dok je odabran **Watchface s komplikacijama**, **AAPS** vas podsjeća da prijeđete na **Prilagođeni Watchface** kako biste ga vidjeli na satu.
+Birate na telefonu: otvorite dodatak **Wear** i pogledajte pod **Watchface instaliran na satu**. Ova kartica prikazuje se samo dok je spojen sat s Wear OS 6 ili novijim.
+
+{bdg-info}`AAPS 4.0.2+` Svaki Watchface ima karticu sa slikom pretpregleda i kratkim opisom. Prijeđite prstom u stranu da vidite ostale kartice. Kartica Watchfacea koji je na satu ima okvir i tekst **Na satu**. Da promijenite Watchface, dodirnite **Koristi na satu** na drugoj kartici. (**AAPS** 4.0.1 i stariji prikazuju popis s prva dva Watchfacea.)
+
+![Dodatak Wear s karticama Watchfaceova, na satu je Watchface Pregled](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** traži da potvrdite, jer sat odmah mijenja Watchface. Kada s **Watchfacea s komplikacijama** ili **Watchfacea Pregled** prijeđete na drugi Watchface, komplikacije koje ste promijenili u uređivaču Watchfacea vraćaju se na zadane. Potvrda to navodi. Gumbi za prilagođeni Watchface (**Učitaj Watchface** i ostali) prikazuju se samo dok je vidljiva kartica **Prilagođeni Watchface**. Ako učitate prilagođeni Watchface dok je na satu drugi Watchface, **AAPS** vas podsjeća da odaberete **Prilagođeni Watchface**.
+
+Kartica može prikazati **Ažurirajte AAPS na satu za korištenje ovog Watchfacea** na mjestu gumba. Tada je aplikacija **AAPS** na satu starija od one na telefonu. Instalirajte istu verziju **AAPS Weara** na sat.
 
 - Odabrani Watchface **instalira se i aktivira automatski** kada se aplikacija AAPS prvi put pokrene na takvom satu, a **ažurira se automatski** zajedno s aplikacijom na satu.
 - Ako ste uklonili Watchface, na dnu **glavnog izbornika** AAPS-a na satu pojavljuje se stavka **Instaliraj watchface** – dodirnite je za ponovnu instalaciju.
@@ -75,6 +84,43 @@ Uključite **Uvijek uključen zaslon** (Always-on display) na satu (**Postavke**
 :class: note
 Ako je postavljena **Vrsta zaključavanja** pod **Postavke** > **Sigurnost i privatnost**, sat skriva podatke komplikacija dok je zaključan, a Watchface prikazuje prazna mjesta dok ga ne otključate. Kako bi podaci ostali vidljivi, isključite **Sakrij informacije** (Hide information) u istom izborniku.
 ```
+
+(wearos-overview-watchface)=
+
+### Watchface Pregled
+
+{bdg-info}`AAPS 4.0.2+`
+
+**Watchface Pregled** jednostavan je Watchface koji se lako čita. Izgleda kao Pregled na telefonu, pa ne morate učiti dva različita prikaza. Kako ga staviti na sat, pogledajte [Watchface koji AAPS instalira](#wearos-aaps-v4-watchface).
+
+| Watchface                                                     | Ugljikohidrati za kasnije                                                                               | Stalno uključen zaslon                                                                               |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| ![Watchface Pregled](../images/wearos/overview_watchface.png) | ![Watchface Pregled s ugljikohidratima za kasnije](../images/wearos/overview_watchface_carbs_later.png) | ![Watchface Pregled na stalno uključenom zaslonu](../images/wearos/overview_watchface_always_on.png) |
+
+Što prikazuje:
+
+- **Krug GUK-a** iz Pregleda: vrijednost glukoze, delta, starost očitanja i trend. Strelica načina rada i oznaka SMB-a nalaze se na prstenu, kao na telefonu.
+- **IOB** i **COB** ispod kruga. Ugljikohidrati koje ste unijeli za kasnije vrijeme prikazuju se na mjestu naziva **COB**, na primjer „32 g kasnije“.
+- **Inzulin sada**: jedan redak za ono što petlja sada radi s inzulinom. Prikazuje privremeni bazal u % i zadnji SMB. Dok petlja ne radi (suspendirana, odspojena ili onemogućena), prikazuje preostalo vrijeme. Za način rada bez završetka prikazuje naziv načina rada.
+- **Dvije bočne trake** na rubu zaslona. Zadano lijeva traka prikazuje bateriju telefona s **AAPS-om**, a desna traka inzulin preostao u spremniku.
+
+Dodir otvara odgovarajući zaslon aplikacije na satu:
+
+| Dodir na             | Otvara                |
+| -------------------- | --------------------- |
+| Krug GUK-a           | _GUK graf_            |
+| Strelica načina rada | _Izbornik Način rada_ |
+| Aktivni inzulin      | _Bolus_               |
+| Aktivni UGH          | _Kalkulator_          |
+| Redak inzulin sada   | _Status petlje_       |
+
+Ovo su dodiri kada je **Radnja pri dodiru komplikacije** ostavljena na **Zadano**, pogledajte [Postavke komplikacija](#WearOsSmartwatch-complication-settings). Dok je **Upravljanje sa sata** isključeno na telefonu, strelica načina rada, IOB i COB otvaraju glavni izbornik.
+
+**Bočne trake.** Dugo pritisnite Watchface, dodirnite **Prilagodi** i odaberite izvor podataka za **Lijevo od kruga** i **Desno od kruga**. Bočna traka prikazuje komplikaciju koja ima mjerač, kao što su [Baterija uploadera/telefona ili Spremnik](#Watchfaces-complications). Radi i mjerač samog sata, na primjer baterija sata. Mogu se mijenjati samo dvije bočne trake. Ostali dijelovi Watchfacea su nepromjenjivi.
+
+**Stalno uključen zaslon.** Stalno uključen zaslon prikazuje vrijeme i isti krug GUK-a, prigušen, s očitanjem u bijeloj boji. Dva prekidača u uređivaču Watchfacea prikazuju ili skrivaju ostale dijelove: **Stalno uključen zaslon: IOB i COB** i **Stalno uključen zaslon: inzulin sada**. Oba su zadano uključena. Bočne trake ne prikazuju se na stalno uključenom zaslonu. Starost očitanja povećava se sama, i dok sat spava.
+
+**Stari podaci.** Očitanje starije od 12 minuta je precrtano. Kada sat 12 minuta nije dobio podatke s telefona, strelica načina rada i oznaka SMB-a nestaju. Redak inzulin sada tada je prazan, a IOB i COB prikazuju „--“.
 
 ### Wear OS 3
 

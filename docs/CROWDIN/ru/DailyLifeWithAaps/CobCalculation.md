@@ -22,6 +22,7 @@
 
 Усвоение углеводов также будет рассчитываться с помощью методов, описанных ниже, в зависимости от выбора алгоритма чувствительности в настройках **AAPS**.
 
+(cob-calculation-oref1)=
 ## Чувствительность к углеводам - Oref1
 
 Непоглощенные углеводы отбрасываются после указанного времени:
@@ -35,12 +36,17 @@
 Снимок экрана выше сделан в более ранней версии **AAPS**. В **AAPS** 4 графики выглядят немного иначе, но график **COB** показывает ту же информацию.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Чувствительность к углеводам - средневзвешенная
 
 Усвоение принимается из рассчета, что активные углеводы COB = 0 по истечении указанного времени:
 
 ![AAPS, Средневзвешенное значение](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Если вместо значения, рассчитанного на основе отклонений **ГК**, используется минимальное поглощение углеводов (min_5m_carbimpact), на графике **COB** появится оранжевая точка.
 
@@ -65,13 +71,15 @@
 - Будьте осторожны, чтобы не ввести слишком много инсулина и не допустить его накопления!
 
 
+(cob-calculation-why-not-detected)=
 ### Почему алгоритм неправильно распознает активные углеводы COB?
 
 Это может быть вызвано тем, что:
 - Пользователь мог переоценить количество углеводов при вводе записи.
 - После предыдущего приема пищи происходила физическая активность или нагрузка.
 - -Углеводный коэффициент I:C нуждается в корректировке.
-- Значение для min_5m_carbimpact неверно (рекомендуется 8 для алгоритма SMB, 3 для OpenAPS AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Значение [min_5m_carbimpact](#Preferences-min_5m_carbimpact) неверное (по умолчанию 8 для SMB и 3 для AMA).
 
 
 ## Ручная коррекция введенных углеводов

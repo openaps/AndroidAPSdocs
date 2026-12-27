@@ -16,7 +16,7 @@ Em vez de alterar várias coisas à mão sempre que surge uma situação que se 
 
 - **Troca de Perfil** — troca o perfil e/ou ajusta-o por uma percentagem (p. ex. 70 %).
 - **Alvo Temporário** — define um alvo temporário (p. ex. *Atividade*, *Comer Brevemente* ou um valor personalizado).
-- **SMB ligado/desligado** — ativa ou desativa os super micro bólus enquanto a cena está ativa.
+- **SMB ligado/desligado** — liga ou desliga os super micro bólus enquanto a cena está ativa. A cena não altera a sua definição **Ativar SMB**: enquanto está em curso, é a cena que decide, e a definição volta a aplicar-se quando a cena terminar.
 - **Modo do loop** — altera o modo de funcionamento (p. ex. para um modo mais conservador).
 - **Nota do Careportal** — regista um evento (p. ex. *Exercício*, *Doença*) para que apareça no gráfico e no Nightscout.
 
@@ -63,7 +63,7 @@ Percorra os passos com **Seguinte**/**Voltar**: *Troca de Perfil*, *Alvo Tempor�
 
 Cada passo começa com uma explicação curta do que a ação faz. Os passos são assim, aqui com o modelo *Exercício*:
 
-**Alvo Temporário** — escolha uma das suas predefinições de alvo temporário:
+**Alvo temporário** — introduza o valor do alvo. Os botões **Carregar alvo de** por baixo copiam o alvo de uma das suas predefinições de alvo temporário. A cena guarda o seu próprio valor: se alterar a predefinição mais tarde, a cena não muda.
 
 ![O passo Alvo Temporário](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Uma cena sem cena seguinte apenas pede que confirme:
 
 Terminar uma cena **reverte** as alterações que ela fez (por exemplo, a troca de perfil e o alvo temporário que iniciou). A caixa de diálogo **Terminar cena** mostra o que vai ser desfeito, por exemplo *Cancelar alvo temporário*, *Reverter a alteração de perfil*, *Reativar SMB* ou *Cancelar a alteração do modo de funcionamento*. As entradas do Careportal criadas pela cena ficam: a caixa de diálogo diz então *As entradas do CarePortal não serão revertidas*. A confirmação pergunta *Terminar a cena "..." e reverter as alterações?* e mostra o que vai ser desfeito, uma linha por alteração: por exemplo *Cancelar alvo temporário*, *Reverter a alteração de perfil*, *Reativar SMB* ou *Cancelar a alteração do modo de funcionamento*. As notas do Careportal ficam: a lista termina então com *As entradas do CarePortal não serão revertidas*. Recebe a mesma confirmação quer termine a cena a partir do banner no ecrã principal, quer a partir do ecrã Cenas.
 
-Enquanto uma cena está ativa, o perfil e o alvo no ecrã principal mostram um pequeno ícone de cena quando foi a cena que os definiu. O painel **Cenas** da navegação inferior continua disponível para iniciar outra cena:
+Enquanto uma cena está ativa, o painel **Cenas** da navegação inferior continua disponível para iniciar outra cena:
 
 ![O painel Cenas enquanto uma cena está ativa](../images/v4/Scenes/scenes_sheet_active.png)
 
 Quando a duração termina por si, as alterações são revertidas de imediato e a faixa muda para **Cena terminada** com um botão **Fechar**. Fechar apenas remove a faixa do ecrã — a cena em si já terminou, por isso as regras de automatização e uma cena encadeada continuam sem esperar por isso.
+
+(scenes-change-running)=
+### Alterar a cena em curso
+
+Não precisa de terminar uma cena para a ajustar. Enquanto uma cena está em curso, um cartão no topo do painel **Cenas** mostra o que ela faz agora: a **percentagem do perfil**, o **alvo**, o **SMB** e a hora do **fim**. Para abrir o painel, toque em **Cenas** na navegação inferior ou toque na faixa da cena no ecrã principal.
+
+- Altere um valor com **−** e **+**. A percentagem do perfil muda em passos de 5. Um valor alterado é mostrado na cor de destaque.
+- Toque em **Aplicar**. Tal como quando inicia uma cena, recebe uma confirmação que lista a alteração antes de qualquer coisa ser aplicada.
+- **Terminar** termina a cena.
+
+Um valor que a cena não define mostra o que se aplica agora. Se o alterar, passa a fazer parte da cena e termina com ela. Uma cena sem fim mostra *Até a terminar*: não é possível mudar a hora do seu fim. Alterar o fim não envia nada de novo para a bomba; uma cena seguinte muda de hora com o novo fim.
+
+(scenes-ongoing)=
+### A cena Em curso
+
+Quando nenhuma cena está em curso, o cartão no topo do painel **Cenas** chama-se **Em curso** (*Alterar durante algum tempo a percentagem do perfil, o alvo ou o SMB*). Toque nele para o abrir, defina os valores que quer e a hora do fim e depois toque em **Iniciar**. Isto inicia uma cena feita só com estes valores:
+
+- Não é guardada na sua lista de cenas.
+- Tem sempre um fim. O cartão propõe um fim daqui a uma hora; mude-o conforme precisar.
+- Depois de iniciada, comporta-se como qualquer outra cena: pode alterá-la ou terminá-la no mesmo cartão.
+
+Por causa da cena Em curso, o botão **Cenas** da navegação inferior aparece mesmo que não tenha criado nenhuma cena.
+
+(scenes-locks)=
+### O que não pode alterar enquanto uma cena está em curso
+
+Uma cena em curso controla o alvo temporário e o perfil, para que o seu fim possa desfazer o que ela definiu. Enquanto uma cena está em curso:
+
+- Uma **troca de perfil** ou um **alvo temporário** feitos à parte são recusados, com a mensagem *A cena "…" está em curso. Faça a alteração na cena ou termine primeiro a cena.* É igual a partir do telefone, do **AAPSClient**, dos comandos SMS e do relógio. Em vez disso, altere o valor na cena (veja acima) ou termine a cena.
+- No ecrã principal, um toque no perfil ou no alvo abre o painel **Cenas** em vez do ecrã Perfil ou Alvo temporário.
+- Um alvo temporário **Hipo** é sempre permitido, e terminá-lo também. Enquanto um alvo temporário Hipo está ativo, o alvo no ecrã principal abre o ecrã Alvo temporário, como de costume.
+- Um bólus com um alvo temporário *Comer Brevemente* continua a ser dado. Só o alvo temporário não é definido, e a confirmação diz *Alvo temporário não definido: a cena "…" está em curso*.
+- O [Autoajuste](../AdvancedOptions/Autotune.md) guarda o seu perfil ajustado, mas espera com a troca de perfil até a cena ter terminado.
+- O **modo de funcionamento** e a definição **Ativar SMB** não estão bloqueados. Por baixo de **Ativar SMB**, uma nota diz-lhe quando é uma cena que decide sobre o SMB, por exemplo *A cena Exercício desliga o SMB. Esta definição volta a aplicar-se quando a cena terminar.* Quando uma cena desliga o SMB, o resultado do loop diz *SMB desligado pela cena …*. Uma cena também pode ligar o SMB, mas os seus objetivos, a sua bomba, o modo de funcionamento e a IA máxima ainda podem impedir o SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Quando a duração termina por si, as alterações são revertidas de imediato e
 Uma cena não tem de ser iniciada à mão — a **Automatização** pode executá-la por si. Quando adiciona uma ação a uma regra de automatização (**Gerir → Automatização**), a lista de ações tem uma categoria **Cenas**:
 
 - **Executar cena** — ativa uma cena quando as condições da regra são cumpridas (por exemplo, a uma hora definida, quando chega a um local ou quando a glicose passa um limiar).
+- **Parar cena** — termina uma cena antes de a sua duração acabar, por exemplo quando sai de um local. Só termina a cena selecionada se essa for a cena que está em curso agora, e não inicia a cena seguinte.
 - **Ativar cena** / **Desativar cena** — torna uma cena disponível (ou indisponível) sem a ativar.
 
 ![As ações «Cenas» na lista de ações da Automatização](../images/v4/Scenes/automation_scene_action.png)
 
 A Automatização também pode **reagir a** uma cena: a lista de condições inclui uma condição **Cena**, para que uma regra só seja executada enquanto uma determinada cena está ativa. Junto com a **ação final** de uma cena (reverter, notificar ou encadear outra cena), isto permite que as cenas comecem, continuem e terminem automaticamente.
+
+Enquanto uma cena está em curso, as ações da Automatização que iniciam ou param um alvo temporário, trocam o perfil ou alteram a percentagem do perfil não são executadas, porque é a cena que controla estes valores. Para deixar uma só regra mudar de uma cena para a seguinte, ou definir um alvo temporário depois de uma cena, ponha **Parar cena** em primeiro lugar na lista de ações da regra — veja [a ordem das ações](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ A Automatização também pode **reagir a** uma cena: a lista de condições inc
 
 A **cena ativa é sincronizada** entre todos os seus dispositivos emparelhados — ative-a num telefone e os outros também a mostram.
 
-Um **cliente** emparelhado (**AAPSClient**) também pode ativar ou terminar uma cena: o pedido é enviado para o **telefone principal**, que cria a confirmação e aplica a cena no seu próprio estado. Veja [Controlo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para saber como funciona.
+Um **cliente** emparelhado (**AAPSClient**) também pode ativar, alterar ou terminar uma cena, e iniciar a cena Em curso: o pedido é enviado para o **telefone principal**, que cria a confirmação e o aplica no seu próprio estado. Isto precisa da [função](#client-master-control-roles) *Cuidador* ou superior, e da mesma versão do **AAPS** nos dois telefones. Veja [Controlo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para saber como funciona.
 
 (scenes-from-watch)=
 ### A partir de um relógio Wear OS

@@ -18,7 +18,15 @@ Queste istruzioni servono per configurare il micro Equil.
 ## Requisiti hardware e software
 * **Hardware Equil compatibile**
 
-  Al momento sono supportati Equil 5.3 e 5.4.
+  **AAPS** supporta i micro di questa tabella. Controlla il numero seriale e la versione del firmware quando accoppi il micro:
+
+  | Il numero seriale inizia con | Firmware        |
+  | ---------------------------- | --------------- |
+  | A, D, 0, 1 o 3               | 5.3 o superiore |
+  | A                            | 2.x             |
+  | 6, 7, 8 o 9                  | 1.0 o superiore |
+
+  Qualsiasi altro micro viene rifiutato all'accoppiamento con il messaggio "*AAPS non supporta questo micro o la sua versione firmware*". Se un micro di questo tipo è già accoppiato, continua a funzionare, ma **AAPS** mostra lo stesso messaggio quando avvii un cambio del serbatoio e non avvia il riempimento.
 
 * **AAPS** creato e installato seguendo le istruzioni della pagina [Creare AAPS](../SettingUpAaps/BuildingAaps.md)
 

@@ -62,7 +62,7 @@ Quan hi ha en ús un canvi temporal, la targeta **ACTIU** mostra el seu percenta
 
 Els botons de baix actuen sobre el perfil **seleccionat**: **➕ Afegir**, **✏️ Editar**, **⧉ Duplicar** i **Eliminar**, i el botó rodó **▶ Activar** a la dreta. Per saber com omplir els quatre horaris a l'editor (IC / ISF / BAS / TARG), vegeu [Crear i editar perfils](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Duplicar** fa servir la icona de dos quadrats que sovint vol dir *copiar*, però no hi ha res per enganxar: fa el duplicat en un sol pas. Confirmeu *Duplicar el perfil "Normal"?* i s'afegeix un perfil nou anomenat *Còpia de Normal* al final del carrusel. Queda seleccionat i a punt per a **✏️ Editar** (on també el podeu canviar de nom). No és el mateix que duplicar un **Canvi de perfil** antic des de l'historial de tractaments, que crea un perfil nou *amb el percentatge i el desplaçament horari aplicats*. Vegeu [Guardar un canvi de perfil per fer-lo servir més tard](#ProfileSwitch-keep-for-later).
+**⧉ Duplicar** fa servir la icona de dos quadrats que sovint vol dir *copiar*, però no hi ha res per enganxar: fa el duplicat en un sol pas. Confirmeu *Duplicar el perfil "Normal"?* i s'afegeix un perfil nou anomenat *Còpia de Normal* (o *Còpia 2 de Normal* si aquest nom ja es fa servir) al final del carrusel, i queda seleccionat, a punt per a **✏️ Editar** (on també el podeu canviar de nom). No és el mateix que duplicar un **Canvi de perfil** antic des de l'historial de tractaments, que crea un perfil nou *amb el percentatge i el desplaçament horari aplicats*. Vegeu [Guardar un canvi de perfil per fer-lo servir més tard](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Només hi ha el botó ▶ Activar?** La vostra configuració està protegida, i per això la pantalla s'obre només de lectura. Toqueu el **✏️ llapis** a la barra superior i introduïu la contrasenya de la configuració. Vegeu [La protecció de la configuració ara també bloqueja les pantalles de gestió](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Si la bomba informa d'una basal molt diferent del vostre **Perfil**, **AAPS** ma
     
 
 Un canvi de perfil no es limita a aquesta pantalla. El mateix canvi també es pot fer des d'un **rellotge Wear OS**, des d'un **client** emparellat (vegeu [Control principal ↔ client](../RemoteFeatures/ClientMasterControl.md)), des d'una **[escena](Scenes.md)** o amb una tasca d'**Automatització**.
+
+Mentre hi ha una [escena](Scenes.md) en marxa, el perfil és de l'escena: un canvi de perfil es rebutja fins que l'escena finalitza. Per canviar el percentatge, canvieu-lo a l'escena — vegeu [Canviar l'escena en marxa](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

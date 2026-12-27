@@ -1,4 +1,6 @@
-# Controlar AAPS amb el vostre rellotge Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Control remot des d'un rellotge Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Si **AAPS** ha hagut de limitar la dosi, per exemple perquè el bolus calculat s
     **Llaç i telèfon**
     
     * **Mode de funcionament** (`SMALL IMAGE` / `ICON`, obre _Selector de mode de funcionament_): el mode actual del llaç com a icona: llaç tancat, llaç obert, suspensió per glucèmia baixa, suspès, desconnectat o desactivat. Un toc obre un selector amb els canvis de mode permesos en aquell moment, per exemple **Suspendre el llaç**, **Desconnectar bomba**, **Reprendre llaç** o **Reconnectar bomba**. El mateix selector és al menú principal d'**AAPS**, a **Mode de funcionament**.
-    * **Bateria uploader/telèfon** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, obre _Estat_): la bateria del telèfon amb **AAPS**, com a indicador amb una icona de bateria, com a número o només com a icona. S'actualitza juntament amb les altres dades d'**AAPS**, normalment cada 5 minuts amb una lectura nova.
+    * **Bateria uploader/telèfon** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, obre _Menú_): la bateria del telèfon amb **AAPS**, com un indicador amb una icona de bateria, com un número o només amb la icona. S'actualitza juntament amb les altres dades d'**AAPS**, normalment cada 5 minuts amb una lectura nova.
+    * **Reservori** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, obre _Menú_): la insulina que queda a la bomba, com un indicador amb una icona de reservori o com un número. Una bomba patch només mesura el seu reservori fins a un límit. Un pod mostra «50+ U» amb l'indicador ple fins que té menys de 50 U. Per a les altres bombes, l'indicador és ple amb 200 U o més.
     
     El selector de **Mode de funcionament**, tal com s'obre des de la complicació, el menú principal o el mosaic Mode de funcionament:
     

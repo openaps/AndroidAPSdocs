@@ -140,6 +140,8 @@ Dočasný cíl lze nastavit i bez otevření této obrazovky:
 - jako součást **[scény](Scenes.md)** (akce *Dočasný cíl*), nebo
 - pravidlem **Automatizace** (*Start dočasného cíle* / *Stop dočasného cíle*).
 
+Když běží [scéna](Scenes.md), patří dočasný cíl scéně: nový dočasný cíl je všemi těmito způsoby odmítnut, kromě dočasného cíle **Hypo**. Změňte cíl raději ve scéně – viz [Co nemůžete změnit, dokud scéna běží](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

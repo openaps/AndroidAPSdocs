@@ -53,7 +53,7 @@ Taken om **Leerdoel 2** te voltooien:
   - _Tip_: tik op de naam van je profiel in het hoofdscherm om het scherm **Profiel** te openen. Gebruik daarna de knop **Activeer** (▶) en stel het percentage en de duur in. Meer informatie in [Profiel wissel & Profiel percentage](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Let op_: **AAPS** accepteert geen basaalstanden lager dan 0,05 E/u. Als je **Profiel** standen van 0,05 E/u of lager heeft, moet je eerst een tijdelijk **Profiel** met hogere basaalstanden maken voordat je deze taak doet. Ga na het voltooien van deze taak terug naar je normale **Profiel**.
 - Doe alsof je "gaat douchen" door in **AAPS** [de verbinding met je pomp te verbreken](#AapsScreens-loop-status) voor een duur van 1 uur.
-  - _Tip_: druk op het loop-pictogram in het hoofdscherm om het Loop-venster te openen. Kies dan een duur onder **Verbreek verbinding met de pomp**.
+  - _Tip_: tik op de BG-cirkel op het hoofdscherm om het Loop-dialoogvenster te openen, en kies daarna een duur onder **Verbreek verbinding met de pomp**.
 - Beëindig "douchen" door je pomp weer aan te sluiten.
   - _Tip_: druk op het pictogram "verbinding verbroken" om het Loop-venster weer te openen en kies **Opnieuw verbinden met pomp**.
 - Stel een eigen [**Tijdelijk streefdoel**](../DailyLifeWithAaps/TempTargets.md) in met een duur van 10 min.
@@ -89,7 +89,7 @@ Het doel van **Leerdoel 4** is dat je ziet hoe vaak **AAPS** je basaal vergelijk
 
 De minimale tijd om dit leerdoel te voltooien: **7 dagen**. Dit is een verplichte wachttijd. Je kunt niet eerder naar het volgende **leerdoel**, ook niet als alle wijzigingen van de basaal al zijn uitgevoerd.
 
-- Kies open loop door op het [Loop-pictogram](#AapsScreens-loop-status) in het hoofdscherm te drukken en **Open loop** als bedrijfsmodus te kiezen.
+- Selecteer Open loop door op de BG-cirkel op het hoofdscherm te tikken (zie [Loopstatus](#AapsScreens-loop-status)) en **Open loop** als loopmodus te kiezen.
 - Voer in 7 dagen minstens 20 van de voorgestelde tijdelijke basaalstanden handmatig uit: stel ze in op je (fysieke) pomp en bevestig in AAPS dat je ze hebt uitgevoerd. Controleer dat deze aanpassingen van de basaal te zien zijn in **AAPS** en **Nightscout**.
 - Gebruik [**Tijdelijke streefdoelen**](../DailyLifeWithAaps/TempTargets.md) als dat nodig is. Gebruik na het behandelen van een hypo het vooraf ingestelde "tijdelijk streefdoel Hypo", zodat het systeem bij het terugveren niet te veel corrigeert.
 - Als je nu nog in [Eenvoudige modus](#preferences-simple-mode) staat, is dit waarschijnlijk een goed moment om die uit te zetten.
@@ -154,7 +154,7 @@ Dit betekent: als je in **Leerdoel 6** zit en je sensorglucose daalt, verlaagt *
 ![Voorbeeld negatieve IOB](../images/objectives/Objective6_negIOB.png)
 
 - Stel je streefbereik iets hoger in dan je normaal zou doen, voor de zekerheid en als extra veiligheidsmarge.
-- Zet de modus 'Stop bij laag' aan door op het Loop-pictogram in het hoofdscherm te drukken en **Stop bij laag** als bedrijfsmodus te kiezen.
+- Zet de modus 'Stop bij laag' aan door op de BG-cirkel op het hoofdscherm te tikken en **Stop bij laag** als loopmodus te kiezen.
 - Bekijk actieve tijdelijke basaalstanden via de turquoise basaaltekst op het scherm OVERZICHT of de turquoise basaallijn in de grafiek op het OVERZICHT.
 - Na een behandelde hypo kun je tijdelijk pieken krijgen, omdat het basaal bij het herstel niet verhoogd kan worden.
 
@@ -165,7 +165,7 @@ Om **Leerdoel 7** te voltooien moet je je loop sluiten en je [maxIOB](#Open-APS-
 
 Minimale tijd om dit leerdoel te voltooien: **1 dag**. Dit is een verplichte wachttijd. Je kunt niet naar het volgende **leerdoel** voordat deze tijd voorbij is.
 
-- Kies **Closed loop** door op het [Loop-pictogram](#AapsScreens-loop-status) in het hoofdscherm te drukken en **Closed loop** als bedrijfsmodus te kiezen. Blijf 1 dag lang in **Closed loop**.
+- Selecteer **Closed loop** door op de BG-cirkel op het hoofdscherm te tikken (zie [Loopstatus](#AapsScreens-loop-status)) en **Closed loop** als loopmodus te kiezen. Blijf 1 dag lang in **Closed loop**.
 
 - Verhoog je 'Max. IOB voor SMB' (in OpenAPS 'max-iob' genoemd) langzaam boven 0, tot je de instellingen vindt die het beste voor je werken.
 

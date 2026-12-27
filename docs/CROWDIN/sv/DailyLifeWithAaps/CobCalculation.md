@@ -22,6 +22,7 @@ Exempel: om **ISF** i din **Profil** är 100 och **I:C** är 5, blir din kolhydr
 
 Kolhydrater tas också upp enligt metoderna nedan, beroende på vilken känslighetsalgoritm du har valt i **AAPS**.
 
+(cob-calculation-oref1)=
 ## Kolhydratkänslighet - Oref1
 
 Kolhydrater som inte har tagits upp tas bort efter angiven tid:
@@ -35,12 +36,17 @@ Kolhydrater som inte har tagits upp tas bort efter angiven tid:
 Skärmbilden ovan är från en äldre version av **AAPS**. I **AAPS** 4 ser graferna lite annorlunda ut, men **COB**-grafen visar samma information.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Kolhydratkänslighet - WeightedAverage
 
 Upptagningen beräknas så att COB = 0 efter angiven tid:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Om minimal kolhydratupptagning (min_5m_carbimpact) används i stället för ett värde som beräknats från avvikelser i **BG**, visas en orange punkt i **COB**-grafen.
 
@@ -65,13 +71,15 @@ I skärmbilden ovan beräknades kolhydratupptagningen 66 % av tiden med min_5m_c
 - Var försiktig så att du inte överdoserar eller staplar insulin!
 
 
+(cob-calculation-why-not-detected)=
 ### Varför upptäcker inte algoritmen COB korrekt?
 
 Det kan bero på:
 - Kanske har du överskattat kolhydraterna när du angav dem.
 - Aktivitet / träning efter din förra måltid.
 - KH-kvoten (I:C) behöver justeras.
-- Värdet för min_5m_carbimpact är fel (rekommenderat är 8 med SMB, 3 med AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Värdet för [min_5m_carbimpact](#Preferences-min_5m_carbimpact) är fel (standard är 8 med SMB, 3 med AMA).
 
 
 ## Manuell korrigering av angivna kolhydrater

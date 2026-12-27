@@ -22,6 +22,7 @@ Hvis brugerens **profil**-**ISF** f.eks. er 100 og **I:C** er 5, vil brugerens k
 
 Kulhydrater bliver også absorberet efter de metoder, der er beskrevet nedenfor. Det afhænger af, hvilken følsomhedsalgoritme brugeren har valgt i **AAPS**.
 
+(cob-calculation-oref1)=
 ## Kulhydratfølsomhed – Oref1
 
 Kulhydrater, der ikke er absorberet, bliver skåret af efter en bestemt tid:
@@ -35,12 +36,17 @@ Kulhydrater, der ikke er absorberet, bliver skåret af efter en bestemt tid:
 Skærmbilledet ovenfor er fra en tidligere version af **AAPS** – i **AAPS** 4 ser graferne lidt anderledes ud, men **COB**-grafen viser de samme oplysninger.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Kulhydratfølsomhed – WeightedAverage
 
 Absorptionen bliver beregnet, så COB = 0 efter en bestemt tid:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Hvis den minimale kulhydratabsorption (min_5m_carbimpact) bliver brugt i stedet for en værdi, der er beregnet ud fra **BS**-afvigelser, vises en orange prik på **COB**-grafen.
 
@@ -65,13 +71,15 @@ På skærmbilledet ovenfor blev kulhydratabsorptionen 66% af tiden beregnet med 
 - Pas på, at du ikke overdoserer eller stabler insulin!
 
 
+(cob-calculation-why-not-detected)=
 ### Hvorfor registrerer algoritmen ikke COB korrekt?
 
 Det kan skyldes:
 - Måske har brugeren overvurderet kulhydraterne, da de blev indtastet.
 - Aktivitet / motion efter dit forrige måltid.
 - I:C skal justeres.
-- Værdien for min_5m_carbimpact er forkert (anbefalet er 8 med SMB, 3 med AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Værdien for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) er forkert (standard er 8 med SMB og 3 med AMA).
 
 
 ## Manuel rettelse af indtastede kulhydrater

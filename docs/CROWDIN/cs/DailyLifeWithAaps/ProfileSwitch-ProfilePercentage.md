@@ -62,7 +62,7 @@ Když běží dočasné přepnutí, karta **AKTIVNÍ** ukazuje jeho procento a p
 
 Tlačítka dole pracují s **vybraným** profilem: **➕ Přidat**, **✏️ Upravit**, **⧉ Klonovat** a **Smazat**, a vpravo kulaté tlačítko **▶ Aktivovat**. Jak vyplnit čtyři rozpisy v editoru (I:C / ISF / BAS / CÍL), najdete v části [Vytvoření a úprava profilů](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Klonovat** používá ikonu dvou čtverečků, která často znamená *kopírovat*, ale nic se nevkládá: kopie vznikne v jednom kroku. Potvrďte *Klonovat profil "Normal"?* a na konec karuselu se přidá nový profil s názvem *Normal copy*. Je vybraný a připravený k **✏️ úpravě** (kde ho můžete také přejmenovat). Není to totéž jako klonování dřívějšího **přepnutí profilu** z historie ošetření, které vytvoří nový profil *s použitým procentem a posunem času*. Viz [Uložení přepnutí profilu pro pozdější použití](#ProfileSwitch-keep-for-later).
+**⧉ Klonovat** používá ikonu dvou čtverečků, která často znamená *kopírovat*, ale nic se nevkládá: kopie vznikne v jednom kroku. Potvrďte *Klonovat profil "Normal"?* a na konec karuselu se přidá nový profil s názvem *Normal kopie* (nebo *Normal kopie 2*, pokud se tento název už používá) a vybere se, připravený pro **✏️ Upravit** (kde ho můžete také přejmenovat). Není to totéž jako klonování dřívějšího **přepnutí profilu** z historie ošetření, které vytvoří nový profil *s použitým procentem a posunem času*. Viz [Uložení přepnutí profilu pro pozdější použití](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Jen tlačítko ▶ Aktivovat?** Vaše nastavení jsou chráněná, takže se obrazovka otevře jen pro čtení. Klepněte na **✏️ tužku** na horní liště a zadejte heslo k nastavení. Viz [Ochrana nastavení nyní zamyká i obrazovky pro správu](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Pokud pumpa hlásí bazál, který se od vašeho **profilu** hodně liší, **AA
     
 
 Přepnutí profilu není omezeno jen na tuto obrazovku. Stejné přepnutí lze spustit také z **hodinek Wear OS**, ze spárovaného **klienta** (viz [Ovládání master ↔ klient](../RemoteFeatures/ClientMasterControl.md)), ze **[scény](Scenes.md)** nebo pravidlem **Automatizace**.
+
+Když běží [scéna](Scenes.md), patří profil scéně: přepnutí profilu je odmítnuto, dokud scéna neskončí. Chcete-li změnit procento, změňte ho ve scéně – viz [Změna běžící scény](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

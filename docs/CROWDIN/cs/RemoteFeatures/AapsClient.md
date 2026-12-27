@@ -115,7 +115,7 @@ Hlavní obrazovka klienta zrcadlí sledovanou smyčku:
 ![Domovská obrazovka AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **Glykémie, grafy, IOB/COB a profil** přicházejí z Nightscoutu přesně tak, jak je nahrálo hlavní zařízení.
-- Zobrazený **stav smyčky** je stav **hlavního zařízení** (klient nemá vlastní smyčku). Dokud klient nedostane z Nightscoutu režim smyčky hlavního zařízení, ukazuje štítek režimu smyčky **otazník** (neznámý).
+- Zobrazený **stav smyčky** je stav **hlavního zařízení** (klient nemá vlastní smyčku). Dokud klient nedostane z Nightscoutu režim smyčky hlavního zařízení, ukazuje pilulka profilu místo režimu smyčky **otazník** (neznámý).
 - **Stavová karta** ukazuje zásobník a baterii **sledované pumpy** a baterii nahrávajícího telefonu, převzaté ze stavu zařízení v Nightscoutu – klient nemá pumpu, takže v aplikaci nikde není místní stav pumpy ani správa pumpy.
 - Spodní lišta nabízí **Ošetření**, **Scény** a **Spravovat**, jakmile je klient spárovaný (před spárováním jen **Spravovat**) – záložky pumpy ani cílů zde nejsou.
 

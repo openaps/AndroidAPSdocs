@@ -71,6 +71,13 @@ A versão 4.0.2 precisa do **Nightscout 15.0.9** ou mais recente. Atualize prime
 O telefone principal não aceita mais tratamentos, alvos temporários, mudanças de perfil nem mudanças do modo de operação inseridos no site do Nightscout ou em outros apps. Para fazer alterações a partir de outro telefone, use um [AAPSClient](../RemoteFeatures/ClientMasterControl.md) pareado e ative **Permitir controle pelo cliente** no telefone principal.
 ```
 
+**Novo**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Mostrador Visão geral](#wearos-overview-watchface): um mostrador simples, parecido com a visão geral do telefone
+  - Os mostradores são cartões com uma prévia na tela **Wear** do telefone ([o mostrador que o AAPS instala](#wearos-aaps-v4-watchface))
+  - Nova complicação **Reservatório** ([Complicações](#Watchfaces-complications))
+
 **Alterado**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ O telefone principal não aceita mais tratamentos, alvos temporários, mudanças
 - Alimentos @MilosKozak:
   - Um alimento adicionado ou alterado no Nightscout chega ao AAPS sem uma Sincronização completa (#5675)
   - O telefone principal envia as suas alterações de alimentos para o Nightscout. Um AAPSClient pareado com a função Cuidador altera os alimentos pelo telefone principal ([Os alimentos são compartilhados pelo Nightscout](#v4changes-food-sync))
-- [Cenários](../DailyLifeWithAaps/Scenes.md): a porcentagem do perfil de um cenário em execução muda em passos de 5 @MilosKozak
+- [Cenários](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Um cenário em execução controla o alvo temporário e o perfil: eles não podem ser mudados fora do cenário, exceto um alvo temporário Hipo ([O que você não pode mudar enquanto um cenário está em execução](#scenes-locks))
+  - O cenário em execução pode ser mudado durante a execução; a porcentagem do perfil dele muda em passos de 5 ([Mudar o cenário em execução](#scenes-change-running))
+  - O cartão **Em andamento** inicia um cenário com valores que você define por um tempo, sem salvá-lo na sua lista de cenários ([O cenário Em andamento](#scenes-ongoing))
+  - Um cenário guarda o seu próprio valor de alvo. **Carregar alvo de** copia o alvo de uma predefinição de alvo temporário
+- [Automação](../DailyLifeWithAaps/Automations.md): nova ação **Parar cenário** @olorinmaia
+- Tela principal @MilosKozak:
+  - Novo bloco de status: o modo de operação é desenhado em volta do círculo de glicose, e chips mostram o que o loop faz com a insulina agora e a sensibilidade em palavras ([Bloco de status](#aaps-screens-profile--target))
+  - A barra superior se oculta em todos os layouts. Um botão de menu e um botão de configurações ficam ao lado da etiqueta do perfil
+  - Os [widgets](../DailyLifeWithAaps/Widgets.md) **Widget do AAPS** e **Círculo de glicose do AAPS** têm a mesma aparência do bloco de status da tela principal
+- [Configuração](#configuration-v4): um cartão por categoria. Um toque em um plugin o abre, o botão de troca o muda @MilosKozak
+- Configurações: um aviso informa quando o Modo simples oculta configurações ([Modo simples](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): o AAPS verifica o número de série e o firmware da bomba no pareamento @MilosKozak
+- Exportação de configurações pela [Automação](../DailyLifeWithAaps/Automations.md): a ação espera o envio para a nuvem e falha quando um lugar escolhido falha @MilosKozak
+- Assistente de perfil: uma idade acima de 18 anos recebe o perfil de 18 anos (#5689) @MilosKozak
 
 **Colaboradores**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Lista completa de mudanças: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

@@ -1,4 +1,5 @@
-# Ajuster le profil AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Notez aussi :
 Cela veut dire que le repas est digéré et qu'il n'y a plus de glucides dans votre corps.
 
 **AAPS** peut indiquer [GA=0 alors que vous avez encore des glucides actifs](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Pour un repas absorbé lentement, les [glucides étendus](../DailyLifeWithAaps/ExtendedCarbs.md) répartissent les glucides sur plusieurs heures.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Une valeur **trop élevée** amène les GA à zéro trop tôt. La boucle donne alors moins d'insuline, et votre glycémie peut rester haute pendant un certain temps.
+- Une valeur **trop basse** garde des GA pendant des heures après l'absorption des glucides. La boucle donne alors de l'insuline pour des glucides qui ne sont plus là, ce qui peut causer une hypoglycémie. C'est le côté le plus dangereux.
+
+Changez la valeur par petits pas, et surveillez vos GA et votre glycémie après les repas pendant plusieurs jours.
+```
 
 ## Définitions du [Profil](../SettingUpAaps/YourAapsProfile.md)
 

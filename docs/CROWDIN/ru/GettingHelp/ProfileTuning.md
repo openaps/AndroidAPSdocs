@@ -1,4 +1,5 @@
-# Настройка профиля AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@
 Это значит, что еда переварена и углеводов в организме больше нет.
 
 **AAPS** может показывать [COB=0, хотя активные углеводы у вас еще есть](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Для еды, которая усваивается медленно, [растянутые углеводы](../DailyLifeWithAaps/ExtendedCarbs.md) распределяют углеводы на несколько часов.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- **Слишком высокое** значение слишком рано сводит COB к нулю. Тогда цикл подает меньше инсулина, и ваша ГК может некоторое время оставаться высокой.
+- **Слишком низкое** значение сохраняет COB еще несколько часов после того, как углеводы усвоены. Тогда цикл подает инсулин на углеводы, которых уже нет, что может вызвать гипогликемию. Это более опасная сторона.
+
+Меняйте значение маленькими шагами и несколько дней наблюдайте за COB и ГК после еды.
+```
 
 ## Определения [профиля](../SettingUpAaps/YourAapsProfile.md)
 

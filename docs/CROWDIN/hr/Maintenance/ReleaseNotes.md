@@ -71,6 +71,13 @@ Verzija 4.0.2 treba **Nightscout 15.0.9** ili noviji. Najprije ažurirajte Night
 Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila ni promjene načina rada koji su uneseni na web stranici Nightscouta ili u drugim aplikacijama. Za promjene s drugog telefona koristite upareni [AAPSClient](../RemoteFeatures/ClientMasterControl.md) i uključite **Dopusti upravljanje s klijenta** na glavnom telefonu.
 ```
 
+**Novo**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Watchface Pregled](#wearos-overview-watchface): jednostavan Watchface koji izgleda kao Pregled na telefonu
+  - Watchfaceovi su kartice s pretpregledom na zaslonu **Wear** na telefonu ([Watchface koji AAPS instalira](#wearos-aaps-v4-watchface))
+  - Nova komplikacija **Spremnik** ([Komplikacije](#Watchfaces-complications))
+
 **Promijenjeno**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila
 - Hrana @MilosKozak:
   - Hrana koja je dodana ili promijenjena u Nightscoutu dolazi u AAPS bez potpune sinkronizacije (#5675)
   - Glavni telefon prenosi svoje promjene hrane u Nightscout. Upareni AAPSClient s ulogom Njegovatelj mijenja hranu putem glavnog telefona ([Hrana se dijeli putem Nightscouta](#v4changes-food-sync))
-- [Scene](../DailyLifeWithAaps/Scenes.md): postotak profila aktivne scene mijenja se u koracima od 5 @MilosKozak
+- [Scene](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Aktivna scena upravlja privremenim ciljem i profilom: ne mogu se mijenjati izvan scene, osim privremenog cilja Hipo ([Što ne možete mijenjati dok je scena aktivna](#scenes-locks))
+  - Aktivna scena može se mijenjati dok traje; njezin postotak profila mijenja se u koracima od 5 ([Promjena aktivne scene](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Scena zadržava vlastitu ciljnu vrijednost. **Učitaj cilj iz predloška** kopira cilj iz predloška privremenog cilja
+- [Automatizacija](../DailyLifeWithAaps/Automations.md): nova radnja **Zaustavi scenu** @olorinmaia
+- Glavni zaslon @MilosKozak:
+  - Novi blok statusa: način rada nacrtan je oko kruga GUK-a, a oznake prikazuju što petlja sada radi s inzulinom i osjetljivost riječima ([Blok statusa](#aaps-screens-profile--target))
+  - Gornja traka skriva se u svakom rasporedu. Gumb izbornika i gumb postavki ostaju pored ovala profila
+  - [Widgeti](../DailyLifeWithAaps/Widgets.md) **AAPS widget** i **AAPS krug glukoze** izgledaju kao blok statusa glavnog zaslona
+- [Konfiguracija](#configuration-v4): jedna kartica po kategoriji. Dodir na dodatak otvara ga, gumb za zamjenu mijenja ga @MilosKozak
+- Postavke: natpis javlja kada jednostavni način rada skriva postavke ([Jednostavni način rada](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS pri uparivanju provjerava serijski broj i firmware pumpe @MilosKozak
+- Izvoz postavki putem [Automatizacije](../DailyLifeWithAaps/Automations.md): radnja čeka prijenos u oblak i ne uspijeva kada odabrano mjesto ne uspije @MilosKozak
+- Pomoćnik profila: dob iznad 18 godina dobiva profil za dob od 18 godina (#5689) @MilosKozak
 
 **Suradnici**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Potpuni popis promjena: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

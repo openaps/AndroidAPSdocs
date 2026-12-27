@@ -189,7 +189,7 @@ Los botones de la parte inferior de la pantalla de la bomba cambian según el es
 - **Silenciar alertas:** Para los pitidos de alerta del pod (por ejemplo, caducidad del pod o reservorio bajo). Solo se muestra mientras el pod tiene una alerta activa. Consulta [Silenciar alertas del pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Reanudar la entrega:** Reanuda la administración de insulina en un pod suspendido. Solo se muestra cuando la administración está suspendida. Consulta [Reanudar la administración de insulina](#omnipod-dash-resuming-insulin-delivery).
-  - *No hay botón **Suspender**. Para detener la administración de insulina durante un tiempo, usa **Desconectar bomba** desde el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal: consulta [Desconectar la bomba](#pumps-cannulas-disconnecting).*
+  - *No hay botón **Suspender**. Para detener la administración de insulina durante un tiempo, usa **Desconectar bomba** desde el [modo de funcionamiento](#AapsScreens-loop-status) de la pantalla principal (toca el círculo de glucosa): consulta [Desconectar la bomba](#pumps-cannulas-disconnecting).*
 
 - **Ajustar la hora:** Pone el pod en la zona horaria de tu teléfono enviando otra vez tu **Perfil** basal. Solo se muestra cuando la zona horaria del pod es distinta de la de tu teléfono.
 
@@ -533,7 +533,7 @@ Para problemas conocidos con conexiones Bluetooth, cortes de conexión de la bom
 
 ### Administración suspendida
 
-  - La pantalla de la bomba DASH no tiene botón **Suspender**. Para detener la administración de insulina durante un tiempo, pulsa el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal y selecciona **Desconectar bomba** con la duración que necesites. **AAPS** pone una **TBR** de cero en el pod y mantiene correcta tu **IOB**. Consulta [Desconectar la bomba](#pumps-cannulas-disconnecting).
+  - La pantalla de la bomba DASH no tiene botón **Suspender**. Para detener la administración de insulina durante un tiempo, toca el círculo de glucosa en la pantalla principal para abrir el [modo de funcionamiento](#AapsScreens-loop-status) y selecciona **Desconectar bomba** con la duración que necesites. **AAPS** pone una **TBR** de cero en el pod y mantiene correcta tu **IOB**. Consulta [Desconectar la bomba](#pumps-cannulas-disconnecting).
   - Durante los **Cambios de perfil**, DASH debe suspender la administración antes de poner el nuevo **Perfil** basal. Si la comunicación falla entre los dos comandos, la administración puede quedar suspendida. Cuando esto pasa:
      - No habrá administración de insulina: ni basal, ni SMB, ni bolo manual, etc.
      - Puede aparecer una notificación de que uno de los comandos no está confirmado: depende de cuándo ocurrió el fallo.

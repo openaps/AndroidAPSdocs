@@ -1,4 +1,6 @@
-# AAPS valdymas Wear OS išmaniuoju laikrodžiu
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Nuotolinis valdymas iš Wear OS laikrodžio
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Jei **AAPS** turėjo apriboti dozę, pavyzdžiui, nes apskaičiuotas bolusas vir
     **Ciklas ir telefonas**
     
     * **Veikimo režimas** (`SMALL IMAGE` / `ICON`, atidaro _Veikimo režimo pasirinkimą_): dabartinis ciklo režimas kaip piktograma: uždaras ciklas, atviras ciklas, stabdymas esant žemai glikemijai, sustabdytas, atjungtas arba išjungtas. Bakstelėjus atidaromas pasirinkimų sąrašas su šiuo metu leidžiamais režimo pakeitimais, pavyzdžiui, **Sustabdyti ciklą**, **Atjungti pompą**, **Atnaujinti ciklą** arba **Iš naujo prijungti pompą**. Tas pats pasirinkimų sąrašas yra **AAPS** pagrindiniame meniu, punkte **Veikimo režimas**.
-    * **Telefono baterija** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, atidaro _Būklė_): **AAPS** telefono baterija kaip skalė su baterijos piktograma, kaip skaičius arba tik kaip piktograma. Ji atnaujinama kartu su kitais **AAPS** duomenimis, paprastai kas 5 minutes gavus naują rodmenį.
+    * **Telefono baterija** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, atidaro _Meniu_): **AAPS** telefono baterija – kaip skalė su baterijos piktograma, kaip skaičius arba vien piktograma. Ji atnaujinama kartu su kitais **AAPS** duomenimis, paprastai kas 5 minutes gavus naują rodmenį.
+    * **Rezervuaras** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, atidaro _Meniu_): pompoje likęs insulinas – kaip skalė su rezervuaro piktograma arba kaip skaičius. Patch pompa savo rezervuarą matuoja tik iki tam tikros ribos. Pod rodo „50+ V“ su pilna skale, kol jame lieka mažiau nei 50 V. Kitų pompų skalė pilna, kai yra 200 V arba daugiau.
     
     **Veikimo režimas** pasirinkimų sąrašas, atidarytas iš ekrano elemento, pagrindinio meniu arba plytelės Veikimo režimas:
     

@@ -62,7 +62,7 @@ Geçici bir değişim çalışırken **AKTİF** kart, bir ilerleme çubuğunun �
 
 Alttaki düğmeler **seçili** profil üzerinde çalışır: **➕ Ekle**, **✏️ Düzenle**, **⧉ Klon** ve **Sil**, sağda ise yuvarlak **▶ Etkinleştir** düğmesi. Düzenleyicide dört programın (IC / İDF / BAZAL / HDF) nasıl doldurulacağı için [Profil oluşturma ve düzenleme](#your-aaps-profile-create-and-edit-profiles) bölümüne bakın.
 
-**⧉ Klon**, genellikle *kopyalama* için kullanılan iki kare simgesini kullanır, ancak yapıştırılacak bir şey yoktur: kopyayı tek adımda oluşturur. *"Normal" profili kopyalansın mı?* sorusunu onaylayın. *Normal kopya* adlı yeni bir profil karuselin sonuna eklenir ve seçilir; **✏️ Düzenle** ile düzenlemeye hazırdır (burada adını da değiştirebilirsiniz). Bu, Tedavi geçmişinden geçmiş bir **Profil değişimi**'ni kopyalamakla aynı şey değildir. O işlem *yüzde ve zaman kaydırma uygulanmış* yeni bir profil oluşturur. Bkz. [Bir profil değişimini daha sonra kullanmak üzere saklama](#ProfileSwitch-keep-for-later).
+**⧉ Klon**, genellikle *kopyalama* için kullanılan iki kare simgesini kullanır, ancak yapıştırılacak bir şey yoktur: kopyayı tek adımda oluşturur. *"Normal" profili kopyalansın mı?* sorusunu onaylayın; *Normal kopya* (bu ad zaten kullanılıyorsa *Normal kopya 2*) adlı yeni bir profil karuselin sonuna eklenir ve seçilir; **✏️ Düzenle** için hazırdır (orada adını da değiştirebilirsiniz). Bu, Tedavi geçmişinden geçmiş bir **Profil değişimi**'ni kopyalamakla aynı şey değildir. O işlem *yüzde ve zaman kaydırma uygulanmış* yeni bir profil oluşturur. Bkz. [Bir profil değişimini daha sonra kullanmak üzere saklama](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Yalnızca ▶ Etkinleştir düğmesi mi var?** Ayarlarınız korunuyor, bu yüzden ekran salt okunur açılır. Üst çubuktaki **✏️ kaleme** dokunun ve ayarlar parolanızı girin. Bkz. [Ayar koruması artık yönetim ekranlarını da kilitler](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Pompa **Profil**'inizden çok farklı bir bazal bildirirse, **AAPS** **Profil** 
     
 
 Profil değişimi yalnızca bu ekranla sınırlı değildir. Aynı değişim bir **Wear OS saatinden**, eşleştirilmiş bir **istemciden** (bkz. [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md)), bir **[senaryodan](Scenes.md)** veya bir **Otomasyon** kuralından da başlatılabilir.
+
+Bir [senaryo](Scenes.md) çalışırken profilin sahibi senaryodur: senaryo bitene kadar profil değişimi reddedilir. Yüzdeyi değiştirmek için onu senaryoda değiştirin — bkz. [Çalışan senaryoyu değiştirme](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

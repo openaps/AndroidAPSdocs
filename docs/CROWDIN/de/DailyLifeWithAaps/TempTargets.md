@@ -140,6 +140,8 @@ Ein temporäres Ziel lässt sich auch setzen, ohne diesen Bildschirm zu öffnen:
 - als Teil einer **[Szene](Scenes.md)** (die Aktion *Temporäres Ziel*) oder
 - über eine **Automatisierungsregel** (*Temporäres Ziel (TT) starten* / *Temporäres Ziel (TT) stoppen*).
 
+Solange eine [Szene](Scenes.md) läuft, gehört das temporäre Ziel der Szene: Ein neues temporäres Ziel wird auf allen diesen Wegen abgelehnt, außer einem temporären Ziel **Hypo**. Ändere stattdessen das Ziel in der Szene — siehe [Was Du nicht ändern kannst, solange eine Szene läuft](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

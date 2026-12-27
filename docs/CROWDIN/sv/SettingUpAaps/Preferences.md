@@ -41,6 +41,8 @@ I **AAPS** v4 finns inställningarna på skärmen **Inställningar**. Det finns 
 
 **Enkelt läge** är aktiverat som standard när du installerar **AAPS** första gången. I **enkelt läge** är många inställningar dolda och ersatta av förinställda värden. Du bör stänga av Enkelt läge när du har blivit van vid gränssnittet och inställningarna i **AAPS**.
 
+Medan Enkelt läge döljer något i en lista med inställningar säger en banderoll högst upp i listan ”*Enkelt läge är påslaget, så några inställningar är dolda*”. Tryck på banderollen för att gå till reglaget i **Generellt**.
+
 **Stöd för insulinkoncentration**
 
 - Aktiverar stöd för olika insulinkoncentrationer (U50, U200, ...). Aktivera detta bara om du verkligen använder en annan koncentration än U100, och läs varningarna noga.
@@ -317,13 +319,26 @@ Inställningen är dold i [enkelt läge](#preferences-simple-mode).
 
 Algoritmen använder BGI (blodglukospåverkan) för att avgöra när [kolhydraterna tas upp](../DailyLifeWithAaps/CobCalculation.md).
 
-När kolhydratabsorptionen inte kan beräknas dynamiskt utifrån hur ditt blodsocker reagerar, använder **AAPS** en förinställd minskning av dina kolhydrater. Det är alltså en säkerhetsspärr. Det här värdet används bara när det saknas **CGM**-värden, eller när fysisk aktivitet "förbrukar" hela den blodsockerstigning som annars skulle få **AAPS** att minska COB.
+När kolhydratabsorptionen inte kan beräknas dynamiskt utifrån hur ditt blodsocker reagerar, använder **AAPS** en förinställd minskning av dina kolhydrater. Det är alltså en säkerhetsspärr. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
 
 Enkelt uttryckt: Algoritmen "vet" hur ditt BG *borde* bete sig när det påverkas av den aktuella insulindosen osv. När det finns en positiv avvikelse från det förväntade förloppet har en del kolhydrater tagits upp eller minskat. Stor ändring = mycket kolhydrater osv.
 
-min_5m_carbimpact anger den förinställda påverkan från kolhydratabsorptionen per 5 minuter. En fullständig beskrivning av parametrarna finns i [OpenAPS-dokumentationen om inställningar och säkerhetsinställningar](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+min_5m_carbimpact är kolhydraternas lägsta påverkan på ditt BG, i mg/dl per 5 minuter (även när du använder mmol/l). Medan du har COB tar **AAPS** bort minst så här mycket från COB var 5:e minut, även när ditt BG inte visar det.
 
-Standardvärdet för AMA är 3, för SMB är det 8.
+För att se vad värdet betyder i gram kolhydrater delar du det med din kolhydratkänslighet och multiplicerar med 12. Kolhydratkänsligheten är din ISF delad med din IC: den talar om hur mycket 1 g kolhydrater höjer ditt BG. Resultatet är den minsta mängd kolhydrater som lämnar COB per timme.
+
+Till exempel: med en ISF på 40 mg/dl per enhet och en IC på 10 g per enhet höjer 1 g kolhydrater BG med 4 mg/dl. Värdet 8 betyder då att COB minskar med minst 8 ÷ 4 × 12 = 24 g per timme.
+
+Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+
+The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+
+You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Standardvärdena valdes av algoritmens utvecklare som en säkerhetsspärr. De är inte kliniskt testade värden. Källan är [OpenAPS dokumentation om inställningar och säkerhetsinställningar](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
 
 COB-grafen på huvudskärmen visar när min_5m_carbimpact används genom att sätta orange punkter längs toppen av COB-kurvan.
 
@@ -352,7 +367,7 @@ Aktivera BT Watchdog vid behov (t.ex. för Dana-pumpar). Den stänger av Bluetoo
 
 Alternativen här beror på vilken pumpdrivrutin du har valt i [Konfiguration > Pump](#Config-Builder-pump). Parkoppla och ställ in din pump enligt [instruktionerna för din pump](../Getting-Started/CompatiblePumps.md).
 
-Till exempel med **Virtuell pump** heter avsnittet **Inställningar för Virtuell pump**. Du väljer vilken **Pumptyp** den virtuella pumpen ska efterlikna, och om dess status ska laddas upp till Nightscout:
+Till exempel med **Virtuell pump** heter avsnittet **Inställningar för Virtuell pump**. Du väljer den **Pumptyp** som den virtuella pumpen efterliknar. Pumpstatus laddas alltid upp till Nightscout, så reglaget ”Ladda upp pumpstatus till NS” är borta:
 
 ![Inställningar > Inställningar för Virtuell pump](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +410,7 @@ En websocket håller anslutningen till Nightscout öppen, så data och kommandon
 - På huvudtelefonen fungerar de bara medan **Tillåt klientstyrning** är på eller Nightscout är BG-källa, eftersom telefonen bara då håller en websocket öppen.
 - Om du har **CGM**-källan på din telefon (t.ex. xDrip eller BYODA) ska du använda de larmen i stället för Nightscout-larmen.
 - NS-notiser visar [meddelanden](https://nightscout.github.io/nightscout/discover/#announcement) från Nightscout bland aviseringarna i **AAPS**.
+- Larm och meddelanden från Nightscout kommer via websocket-anslutningen. På en huvudtelefon fungerar de bara medan **Tillåt klientstyrning** är på eller Nightscout är BG-källan; annars säger en anmärkning under båda reglagen det.
 - Du kan ändra tröskelvärdena för larmen om inaktuell data och akut inaktuell data, som ljuder när inga data har kommit från Nightscout under en viss tid.
 
 ### Fjärrstyrning

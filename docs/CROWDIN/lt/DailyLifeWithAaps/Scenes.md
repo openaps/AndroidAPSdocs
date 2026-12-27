@@ -16,7 +16,7 @@ Užuot kaskart rankiniu būdu keitę kelis dalykus, kai pasikartoja ta pati situ
 
 - **Profilio keitimas** – pakeisti profilį ir (arba) pakeisti jo procentą (pvz., 70 %).
 - **Laikinas tikslas** – nustatyti laikiną tikslą (pvz., *Sportas*, *Netrukus valgysiu* arba savo reikšmę).
-- **SMB įjungti / išjungti** – įjungti arba išjungti super mikro bolusus, kol scenarijus aktyvus.
+- **SMB įjungimas / išjungimas** – įjunkite arba išjunkite super mikro bolusus, kol scenarijus aktyvus. Scenarijus nekeičia jūsų nustatymo **Naudoti SMB**: kol jis veikia, sprendžia scenarijus, o nustatymas vėl galioja, kai scenarijus baigiasi.
 - **Veikimo režimas** – pakeisti veikimo režimą (pvz., į atsargesnį režimą).
 - **Terapijos įrašas** – įrašyti įvykį (pvz., *Sportas*, *Liga*), kad jis būtų rodomas grafike ir Nightscout.
 
@@ -63,7 +63,7 @@ Eikite per žingsnius mygtukais **Toliau** / **Atgal**: *Profilio keitimas*, *La
 
 Kiekvienas žingsnis prasideda trumpu paaiškinimu, ką veiksmas daro. Žingsniai atrodo taip (čia su ruošiniu *Sportas*):
 
-**Laikinas tikslas** – pasirinkite vieną iš savo laikinų tikslų ruošinių:
+**Laikinas tikslas** – įveskite tikslo reikšmę. Po juo esantys mygtukai **Įkelti tikslą iš** nukopijuoja vieno iš jūsų laikino tikslo ruošinių tikslą. Scenarijus išlaiko savo reikšmę: jei vėliau pakeisite ruošinį, scenarijus nepasikeis.
 
 ![Žingsnis Laikinas tikslas](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Scenarijus be tolesnio scenarijaus tik paprašo patvirtinti:
 
 Baigiant scenarijų, jo atlikti pakeitimai **atšaukiami** (pavyzdžiui, jo pradėtas profilio keitimas ir laikinas tikslas). Dialoge **Baigti scenarijų** išvardijama, kas bus atšaukta, pvz., *Atšaukti laikiną tikslą*, *Atšaukti profilio keitimą*, *Vėl įjungti SMB* arba *Atšaukti veikimo režimo pakeitimą*. Scenarijaus sukurti terapijos įrašai lieka: tada dialoge rodoma *Terapijos įrašai nebus atšaukti*. Patvirtinimo lange klausiama *Baigti scenarijų „...“ ir atšaukti pakeitimus?* ir išvardijama, kas bus atšaukta, po vieną eilutę kiekvienam pakeitimui: pavyzdžiui, *Atšaukti laikiną tikslą*, *Atšaukti profilio keitimą*, *Vėl įjungti SMB* arba *Atšaukti veikimo režimo pakeitimą*. Terapijos pastabos lieka: tada sąrašo pabaigoje rodoma *Terapijos įrašai nebus atšaukti*. Tą patį patvirtinimo langą matysite, nesvarbu, ar scenarijų baigiate per juostą pagrindiniame ekrane, ar ekrane Scenarijai.
 
-Kol scenarijus aktyvus, prie profilio ir tikslo pagrindiniame ekrane rodoma maža scenarijaus piktograma, jei juos nustatė scenarijus. Apatinės navigacijos langas **Scenarijai** lieka pasiekiamas, kad galėtumėte paleisti kitą scenarijų:
+Kol scenarijus aktyvus, apatinės navigacijos langas **Scenarijai** lieka pasiekiamas, kad galėtumėte paleisti kitą scenarijų:
 
 ![Langas Scenarijai, kai scenarijus aktyvus](../images/v4/Scenes/scenes_sheet_active.png)
 
 Kai trukmė baigiasi savaime, pakeitimai iš karto atšaukiami, o juosta pasikeičia į **Scenarijus baigtas** su mygtuku **Atmesti**. Atmetimas tik pašalina juostą iš ekrano – pats scenarijus jau baigtas, todėl automatizacijos taisyklės ir tolesnis scenarijus veikia jo nelaukdami.
+
+(scenes-change-running)=
+### Veikiančio scenarijaus keitimas
+
+Norint pakoreguoti scenarijų, jo baigti nereikia. Kol scenarijus veikia, kortelė lango **Scenarijai** viršuje rodo, ką jis dabar daro: **profilio procentą**, **tikslą**, **SMB** ir **pabaigos** laiką. Norėdami atidaryti langą, apatinėje navigacijoje bakstelėkite **Scenarijai** arba pagrindiniame ekrane bakstelėkite scenarijaus juostą.
+
+- Reikšmę keiskite mygtukais **−** ir **+**. Profilio procentas keičiasi žingsniais po 5. Pakeista reikšmė rodoma akcento spalva.
+- Bakstelėkite **Taikyti**. Kaip ir paleidžiant scenarijų, prieš ką nors taikant gausite patvirtinimą, kuriame nurodytas pakeitimas.
+- **Baigti** užbaigia scenarijų.
+
+Reikšmė, kurios scenarijus nenustato, rodo tai, kas galioja dabar. Jei ją pakeisite, ji taps scenarijaus dalimi ir baigsis kartu su juo. Scenarijus be pabaigos rodo *Kol patys baigsite*: jo pabaigos perkelti negalima. Pabaigos pakeitimas nieko naujo į pompą nesiunčia; tolesnis scenarijus persikelia kartu su nauja pabaiga.
+
+(scenes-ongoing)=
+### Vienkartinis scenarijus
+
+Kai neveikia joks scenarijus, kortelė lango **Scenarijai** viršuje vadinasi **Vienkartinis** (*Laikinai pakeisti profilio procentą, tikslą arba SMB*). Bakstelėkite ją, kad atidarytumėte, nustatykite norimas reikšmes ir pabaigos laiką, tada bakstelėkite **Pradėti**. Taip paleidžiamas scenarijus, sudarytas tik iš šių reikšmių:
+
+- Jis neišsaugomas jūsų scenarijų sąraše.
+- Jis visada turi pabaigą. Kortelė siūlo vieną valandą nuo dabar; pakeiskite ją pagal poreikį.
+- Paleistas jis elgiasi kaip bet kuris kitas scenarijus: galite jį keisti arba baigti toje pačioje kortelėje.
+
+Dėl vienkartinio scenarijaus apatinės navigacijos mygtukas **Scenarijai** rodomas net tada, kai nesate sukūrę jokio scenarijaus.
+
+(scenes-locks)=
+### Ko negalima keisti, kol veikia scenarijus
+
+Veikiančiam scenarijui priklauso laikinas tikslas ir profilis, kad jam pasibaigus būtų galima atšaukti tai, ką jis nustatė. Kol veikia scenarijus:
+
+- Atskiras **profilio keitimas** arba **laikinas tikslas** atmetamas su pranešimu *Vykdomas scenarijus „…“. Pakeiskite tai scenarijuje arba pirmiausia baikite scenarijų.* Taip yra ir telefone, ir **AAPSClient**, ir SMS komandose, ir laikrodyje. Vietoj to pakeiskite reikšmę scenarijuje (žr. aukščiau) arba baikite scenarijų.
+- Pagrindiniame ekrane bakstelėjus profilį arba tikslą, vietoj profilio arba laikino tikslo ekrano atidaromas langas **Scenarijai**.
+- Laikinas tikslas **Hipo** leidžiamas visada, taip pat ir jo užbaigimas. Kol veikia laikinas tikslas „Hipo“, tikslas pagrindiniame ekrane kaip įprasta atidaro laikino tikslo ekraną.
+- Bolusas su laikinu tikslu *Netrukus valgysiu* vis tiek suleidžiamas. Praleidžiamas tik laikinas tikslas, o patvirtinime rašoma *Laikinas tikslas nenustatytas: vykdomas scenarijus „…“*.
+- [Autotune](../AdvancedOptions/Autotune.md) išsaugo suderintą profilį, bet su profilio keitimu laukia, kol scenarijus baigsis.
+- **Veikimo režimas** ir nustatymas **Naudoti SMB** neužrakinami. Po nustatymu **Naudoti SMB** pastaba nurodo, kada SMB sprendžia scenarijus, pavyzdžiui, *Scenarijus Sportas išjungia SMB. Šis nustatymas vėl galios, kai scenarijus baigsis.* Kai scenarijus išjungia SMB, ciklo rezultate rašoma *SMB išjungė scenarijus …*. Scenarijus gali ir įjungti SMB, bet jūsų mokymo etapai, pompa, veikimo režimas ir maks. AIO vis tiek gali uždrausti SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Kai trukmė baigiasi savaime, pakeitimai iš karto atšaukiami, o juosta pasikei
 Scenarijaus nebūtina paleisti rankiniu būdu – jį už jus gali paleisti **Automatizacija**. Kai automatizacijos taisyklei pridedate veiksmą (**Valdymas → Automatizacija**), veiksmų pasirinkime yra kategorija **Scenarijai**:
 
 - **Paleisti scenarijų** – aktyvuoti scenarijų, kai įvykdomos taisyklės sąlygos (pavyzdžiui, nustatytu laiku, kai kur nors atvykstate arba kai gliukozė peržengia ribą).
+- **Sustabdyti scenarijų** – baigti scenarijų, kol nepasibaigė jo trukmė, pavyzdžiui, kai išvykstate iš kurios nors vietos. Jis baigia pasirinktą scenarijų tik tada, jei būtent tas scenarijus dabar veikia, ir nepaleidžia tolesnio scenarijaus.
 - **Įjungti scenarijų** / **Išjungti scenarijų** – padaryti scenarijų pasiekiamą (arba nepasiekiamą) jo neaktyvuojant.
 
 ![Kategorijos „Scenarijai“ veiksmai automatizacijos veiksmų pasirinkime](../images/v4/Scenes/automation_scene_action.png)
 
 Automatizacija taip pat gali **reaguoti į** scenarijų: sąlygų sąraše yra sąlyga **Scenarijus**, todėl taisyklė gali veikti tik tada, kai aktyvus tam tikras scenarijus. Kartu su scenarijaus **pabaigos veiksmu** (atšaukti, pranešti arba pereiti į kitą scenarijų) tai leidžia scenarijams automatiškai prasidėti, tęstis ir baigtis.
+
+Kol veikia scenarijus, automatizacijos veiksmai, kurie pradeda arba sustabdo laikiną tikslą, keičia profilį arba profilio procentą, nevykdomi, nes šios reikšmės priklauso scenarijui. Kad viena taisyklė galėtų perjungti iš vieno scenarijaus į kitą arba po scenarijaus nustatyti laikiną tikslą, taisyklės veiksmų sąraše pirmuoju įrašykite **Sustabdyti scenarijų** – žr. [veiksmų tvarka](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ Automatizacija taip pat gali **reaguoti į** scenarijų: sąlygų sąraše yra s
 
 **Šiuo metu aktyvus scenarijus sinchronizuojamas** visuose jūsų susietuose įrenginiuose – aktyvuokite jį viename telefone, ir kiti jį taip pat parodys.
 
-Susietas **klientas** (**AAPSClient**) taip pat gali aktyvuoti arba baigti scenarijų: užklausa siunčiama **pagrindiniam įrenginiui**, kuris sudaro patvirtinimą ir pritaiko scenarijų savo būsenai. Kaip tai veikia, žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md).
+Susietas **klientas** (**AAPSClient**) taip pat gali aktyvuoti, keisti arba baigti scenarijų ir paleisti vienkartinį scenarijų: užklausa siunčiama **pagrindiniam įrenginiui**, kuris parengia patvirtinimą ir pritaiko jį savo būsenai. Tam reikia [vaidmens](#client-master-control-roles) *Prižiūrintis asmuo* arba aukštesnio ir tos pačios **AAPS** versijos abiejuose telefonuose. Kaip tai veikia, žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### Iš Wear OS laikrodžio

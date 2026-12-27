@@ -140,6 +140,8 @@ Laikiną tikslą galima nustatyti ir neatidarius šio ekrano:
 - kaip **[scenarijaus](Scenes.md)** dalį (veiksmas *Laikinas tikslas*) arba
 - naudojant taisyklę skiltyje **Automatizacija** (veiksmai *Pradėti laikiną tikslą* / *Sustabdyti laikiną tikslą*).
 
+Kol veikia [scenarijus](Scenes.md), laikinas tikslas priklauso scenarijui: naujas laikinas tikslas atmetamas visais šiais būdais, išskyrus laikiną tikslą **Hipo**. Vietoj to pakeiskite tikslą scenarijuje – žr. [Ko negalima keisti, kol veikia scenarijus](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

@@ -19,27 +19,36 @@ To pierwszy ekran, który zobaczysz po otwarciu **AAPS**. Zawiera większość i
 * **Pasek wyszukiwania** znajduje ustawienia, okna i dokumentację – po prostu zacznij pisać (zobacz [Wyszukiwanie globalne](../DailyLifeWithAaps/GlobalSearch.md)).
 * Ikona **Ustawienia** (koło zębate) po prawej otwiera wszystkie [ustawienia](../SettingUpAaps/Preferences.md).
 
-Na telefonie trzymanym pionowo górny pasek jest widoczny po uruchomieniu **AAPS**, a potem chowa się, aby zostawić więcej miejsca na BG i wykresy:
+Górny pasek jest widoczny, gdy **AAPS** się uruchamia, a potem się chowa, aby zostawić więcej miejsca na BG i wykresy:
 
 * **Pociągnij w dół** na górze ekranu, aby pokazać go ponownie, **przesuń w górę**, aby go ukryć. Pasek pozostaje widoczny, gdy otwarte jest wyszukiwanie.
-* Gdy jest ukryty, mały przycisk **menu** (☰) pozostaje po lewej stronie wiersza z wersją, nad kołem BG. Dotknij go, aby otworzyć menu: górny pasek wraca za menu, więc wyszukiwanie i ustawienia są dostępne, gdy je zamkniesz.
+* Gdy jest schowany, mały przycisk **menu** (☰) zostaje po lewej stronie pastylki profilu, a mały przycisk **ustawień** (koło zębate) po jej prawej stronie. Dotknij przycisku menu, aby otworzyć menu: górny pasek wraca za menu, więc wyszukiwanie jest dostępne, gdy je zamkniesz.
 * Menu otwiera się tylko przyciskiem menu. Przesunięcie palcem od lewej krawędzi ekranu go nie otwiera, więc możesz przesuwać wykres wstecz w czasie bez otwierania menu przez pomyłkę.
 
-Na telefonie trzymanym pionowo BG, elementy obok niej, karta stanu [AAPSClient](../RemoteFeatures/AapsClient.md) i [wskaźniki stanu](#aaps-screens-status-lights) pozostają na górze ekranu. Pod nimi przewijają się tylko wykresy.
+Na telefonie trzymanym pionowo BG, wartości obok niej, karta stanu [AAPSClient](../RemoteFeatures/AapsClient.md) i [wskaźniki stanu](#aaps-screens-status-lights) zostają na górze ekranu. Pod nimi przewijają się tylko wykresy.
 
-W układzie poziomym albo w małym oknie (podzielony ekran) paski chowają się same po chwili. Pociągnij w dół na górze ekranu, aby je pokazać, albo dotknij małego przycisku menu w lewym górnym rogu kolumny BG.
+W układzie poziomym lub w małym oknie (podzielony ekran) górny pasek też chowa się sam po chwili. Przeciągnij w dół na górze kolumny, aby znów go pokazać.
 
 (aaps-screens-profile--target)=
 
 ### Sekcja B – Blok stanu
 
+Blok stanu to górna część ekranu głównego:
+
+* **Pastylka profilu** na górze pokazuje [tryb pracy](#AapsScreens-loop-status) i twój [bieżący profil](#aaps-screens-current-profile).
+* **Koło BG** pokazuje twoją ostatnią BG, a tryb pracy jest narysowany wokół jego lewej strony.
+* Obok BG widać **IOB** i **COB** jako duże liczby.
+* Pod nimi mniejsze elementy pokazują, co pętla robi z [insuliną teraz](#aaps-screens-iob-cob-basal-sens), [cel](#aaps-screens-target) i [wrażliwość](#aaps-screens-iob-cob-basal-sens).
+
+Na wąskim ekranie lub przy dużej czcionce systemowej IOB, COB i elementy przechodzą pod koło BG. Elementy zawsze pokazują cały swój tekst: gdy nie mieszczą się obok BG, przechodzą do wiersza poniżej.
+
 #### Aktualna glikemia
 
-Ostatni odczyt glikemii z CGM jest pokazany w dużym kole po lewej, razem z różnicą do poprzedniego odczytu (delta) i wiekiem odczytu.
+Ostatni odczyt glikemii z CGM jest pokazany w dużym kole po lewej, razem z różnicą do poprzedniego odczytu (delta) i wiekiem odczytu. Gdy odczyt jest zbyt stary, wartość BG jest przekreślona.
+
+Pierścień wokół wartości pokazuje trend: tworzy szpic w kierunku, w którym zmienia się BG. Szybki wzrost lub spadek (podwójna lub potrójna strzałka) jest rysowany jako dwie linie.
 
 Gdy przychodzi nowy odczyt, cienki szary pierścień wewnątrz pierścienia BG rośnie od góry zgodnie z ruchem wskazówek zegara, gdy **AAPS** wykonuje obliczenia. Gdy pierścień jest pełny, IOB, COB i prognozy uwzględniają już ten odczyt.
-
-Elementy obok koła BG nie mają kolorowego tła: stan pokazują ikona i tekst. Element z czasem zakończenia (tymczasowy tryb pracy, zmiana profilu, cel tymczasowy, baza tymczasowa) ma jasny pasek tła, na którym z upływem czasu rośnie ciemniejszy odcień, jak pasek postępu. Na kolorowym tle pokazywany jest tylko problem: brak profilu, wstrzymana pętla albo odłączona pompa.
 
 Kolor wartości BG pokazuje jej położenie względem ustawionego [zakresu](#Preferences-range-for-visualization).
 
@@ -55,18 +64,27 @@ Kolor wartości BG pokazuje jej położenie względem ustawionego [zakresu](#Pre
 
 ![Status pętli](../images/main/main_loop_status.png)
 
-Obok koła BG ikona pokazuje tryb pracy pętli (na obrazku od góry do dołu):
+Tryb pracy pętli jest pokazany w dwóch miejscach:
 
-1. Zielone koło = [zamknięta pętla](#KeyAapsFeatures-ClosedLoop), pętla działa
-2. Fioletowe koło z kropkowaną linią = [zawieszenie przy niskiej glikemii (LGS)](#KeyAapsFeatures-LGS)
-3. Niebieskie koło z kropkowaną linią = [otwarta pętla](#KeyAapsFeatures-OpenLoop)
-4. Czerwone koło z krzyżykiem = pętla wyłączona (nie działa na stałe)
-5. Czerwona ikona pauzy = pętla wstrzymana (czasowo zatrzymana, ale insulina bazowa jest podawana) – pozostały czas jest pokazany obok ikony
-6. Szare koło z wtyczką = pompa odłączona (czasowo brak jakiegokolwiek podawania insuliny) – pozostały czas jest pokazany obok ikony
+* **Wokół koła BG**: strzałka z kresek biegnie w górę po lewej stronie koła, w kolorze trybu. Gdy pętla nie działa (wstrzymana, odłączona lub wyłączona), znak pauzy zastępuje grot strzałki. Gdy **AAPS** wykonuje obliczenia po nowym odczycie, wzdłuż strzałki przesuwa się światełko.
+* **Na początku pastylki profilu**: w [zamkniętej pętli](#KeyAapsFeatures-ClosedLoop) pastylka pokazuje tylko twój profil, bo koło BG już pokazuje pętlę. W każdym innym trybie widzisz nazwę trybu, pozostały czas, jeśli tryb go ma, oraz oznaczenie [sceny](../DailyLifeWithAaps/Scenes.md), jeśli uruchomiła go scena. Wstrzymana pętla lub odłączona pompa są pokazane na kolorowym tle.
 
-Gdy [SMB](#Open-APS-features-super-micro-bolus-smb) jest włączone, w rogu ikony trybu pracy rysowany jest mały niebieski trójkąt.
+Kolory trybów pracy:
 
-Naciśnij ikonę, aby otworzyć okno pętli. Zawartość okna zależy od aktualnego stanu:
+1. Zielony = [zamknięta pętla](#KeyAapsFeatures-ClosedLoop), pętla działa
+2. Fioletowy = [zawieszenie przy niskiej glikemii (LGS)](#KeyAapsFeatures-LGS)
+3. Niebieski = [otwarta pętla](#KeyAapsFeatures-OpenLoop)
+4. Czerwony = pętla wyłączona (nie działa na stałe)
+5. Czerwony, ze znakiem pauzy = pętla wstrzymana (chwilowa przerwa, ale insulina bazowa będzie podawana) - pozostały czas jest pokazany w pastylce
+6. Szary, ze znakiem pauzy = pompa odłączona (chwilowo nie jest podawana żadna insulina) - pozostały czas jest pokazany w pastylce
+
+W zamkniętej pętli mały trójkąt na dolnym końcu strzałki wokół koła BG pokazuje stan [SMB](#Open-APS-features-super-micro-bolus-smb). To ten sam trójkąt, co SMB na wykresie:
+
+* **wypełniony** trójkąt: SMB jest włączone i może być teraz podane
+* **pusty** trójkąt (sam kontur): SMB jest włączone w twoich ustawieniach, ale coś teraz na nie nie pozwala (na przykład nieukończone jeszcze zadanie albo pompa, która nie może podawać SMB)
+* **brak** trójkąta: SMB jest wyłączone
+
+Dotknij **koła BG** albo trybu pracy na początku pastylki, aby otworzyć okno pętli. Zawartość okna zależy od aktualnego stanu:
 
 * Gdy pętla **działa** (zamknięta, otwarta lub LGS), możesz zmienić tryb pracy (Zamknięta pętla, Zawieszenie przy niskiej glikemii, Otwarta pętla lub Wyłącz pętlę), **wstrzymać** pętlę albo **odłączyć** pompę na wybrany czas.
 * Gdy pętla jest **wyłączona**, możesz ją znowu włączyć, wybierając tryb pracy, albo odłączyć pompę.
@@ -109,11 +127,11 @@ Pętla wyłączona:
 
 ![Ekran główny z wyłączoną pętlą](../images/main/main_screen_loop_disabled.png)
 
-Pętla wstrzymana – pozostały czas jest pokazany obok ikony:
+Pętla wstrzymana — pozostały czas jest pokazany w pastylce:
 
 ![Ekran główny ze wstrzymaną pętlą](../images/main/main_screen_loop_suspended.png)
 
-Pompa odłączona – pozostały czas jest pokazany obok ikony. Przyciski leczenia zostają na pasku QuickLaunch, więc nadal możesz zapisać insulinę podaną penem lub węglowodany:
+Pompa odłączona — pozostały czas jest pokazany w pastylce. Przyciski leczenia zostają na pasku QuickLaunch, więc nadal możesz zapisać insulinę podaną penem lub węglowodany:
 
 ![Ekran główny z odłączoną pompą](../images/main/main_screen_pump_disconnected.png)
 
@@ -132,11 +150,11 @@ Po każdym wyborze trzeba potwierdzić.
     
     Czerwony znak ostrzeżenia oznacza, że musisz natychmiast działać: otrzymujesz **zduplikowane dane BG**, przez co pętla nie może dobrze pracować. **AAPS** nie może wiarygodnie obliczyć trendu BG ze zduplikowanych odczytów, więc przestaje robić korekty.
     
-    Jeśli Twoja pętla była zamknięta, **AAPS** przełącza ją w tryb [zawieszenia przy niskiej glikemii (LGS)](#KeyAapsFeatures-LGS): ikona pętli staje się fioletowa.
+    Jeśli twoja pętla była zamknięta, **AAPS** przełącza ją w tryb [zawieszenia przy niskiej glikemii (LGS)](#KeyAapsFeatures-LGS): strzałka wokół koła BG robi się fioletowa, a pastylka pokazuje **LGS**.
     
       ![Zduplikowane dane BG: ikona pętli LGS i skrót do źródła BG z czerwonym znakiem ostrzeżenia](../images/bg_warn_red.png)
     
-    Naciśnij ikonę pętli: karta **Ograniczenia** na górze powie Ci dlaczego: "BgQualityCheck: Tryb LGS z powodu zduplikowanych wartości w źródle glikemii".
+    Dotknij koła BG: karta **Ograniczenia** na górze podaje powód: „BgQualityCheck: Tryb LGS z powodu zduplikowanych wartości w źródle glikemii”.
     
       ![Okno trybu pracy: LGS z powodu zduplikowanych wartości](../images/main/bg_doubled_constraint.png)
     
@@ -163,7 +181,7 @@ Jednak gdy duplikatów jest dużo, łatwiej może być
 
     {admonition} Sam przełącz z powrotem na zamkniętą pętlę
     :class: important
-    **AAPS** nie wraca sam do trybu **Zamknięta pętla**, gdy duplikaty znikną. Naciśnij ikonę pętli na ekranie głównym i znowu wybierz **Zamknięta pętla**.
+    **AAPS** nie wraca sam do trybu **Zamknięta pętla**, gdy duplikaty znikną. Dotknij koła BG na ekranie głównym i ponownie wybierz **Zamknięta pętla**.
 
 ##### Płaskie dane BG
 
@@ -173,30 +191,36 @@ Przy niektórych źródłach BG (Libre 1, AiDEX, Glutec, Medtronic i źródła, 
 
 Gdy odczyty przychodzą w nieregularnych odstępach lub części brakuje, **AAPS** oblicza wartości 5-minutowe z odczytów, które ma. Dzieje się tak np. po zmianie sensora albo przy sensorach Libre, których czas przesuwa się o minutę lub dwie co kilka godzin. Pętla działa dalej i nie musisz nic robić. **AAPS** 4 nie pokazuje już z tego powodu żółtego znaku ostrzeżenia.
 
+(aaps-screens-current-profile)=
+
 #### Aktualny profil
 
-Aktualny profil jest pokazany obok ikony gwiazdki.
+Bieżący profil jest pokazany w pastylce na górze, obok ikony gwiazdki.
 
-Dotknij nazwy profilu, aby otworzyć [ekran profilu](#aaps-screens-profile), gdzie możesz zobaczyć szczegóły profilu i [przełączać się między profilami](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Dotknij nazwy profilu, aby otworzyć [ekran profilu](#aaps-screens-profile), gdzie możesz zobaczyć szczegóły profilu i [przełączać się między profilami](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Gdy działa [scena](../DailyLifeWithAaps/Scenes.md), dotknięcie otwiera zamiast tego panel **Sceny**, w którym zmieniasz procent profilu sceny (zobacz [Zmiana działającej sceny](#scenes-change-running)).
 
 Aby **zmienić procent profilu** (i czas jego trwania), dotknij nazwy profilu, a potem okrągłego przycisku **▶** (Aktywuj) w prawym dolnym rogu ekranu profilu. W **AAPS** 3.x ten ekran otwierał się po przytrzymaniu nazwy profilu; w **AAPS** 4 przytrzymanie nic nie robi. Krok po kroku: [Zmiana procentu profilu](#ProfileSwitch-change-percentage).
 
 ![Profil z aktywną zmianą profilu](../images/main/main_profile_switch.png)
 
 1. Zwykły widok przy aktywacji standardowego profilu.
-2. Zmiana profilu z określonym procentem 90% i pozostałym czasem 9 minut — ikona gwiazdki zmienia kolor na żółty, gdy działa tymczasowa zmiana profilu, a z upływem czasu na elemencie rośnie ciemniejszy odcień.
+2. Zmiana profilu z procentem 90% i pozostałym czasem 9 minut — gwiazdka i nazwa profilu robią się żółte, gdy działa tymczasowa zmiana profilu, a ciemniejszy odcień rośnie na pastylce w miarę upływu jej czasu.
 3. Zmiana profilu z przesunięciem czasu o 1 godzinę i pozostałym czasem 9 minut.
+
+(aaps-screens-target)=
 
 #### Cel
 
 ![Pozostały czas celu tymczasowego](../images/main/main_temp_target.png)
 
-Aktualny docelowy poziom glikemii jest pokazany pod nazwą profilu.
+Bieżący docelowy poziom glukozy jest pokazany w elemencie celu, pod IOB i COB.
 
-Krótko naciśnij cel, aby otworzyć ekran **[Cel tymczasowy](../DailyLifeWithAaps/TempTargets.md)**.
+Dotknij elementu celu, aby otworzyć ekran **[Cel tymczasowy](../DailyLifeWithAaps/TempTargets.md)**. Gdy działa [scena](../DailyLifeWithAaps/Scenes.md), dotknięcie otwiera zamiast tego panel **Sceny**, w którym zmieniasz cel sceny (zobacz [Zmiana działającej sceny](#scenes-change-running)).
 
 1. Zwykły widok: zakres docelowy ustawiony w Twoim profilu.
 2. Jeśli ustawiony jest cel tymczasowy, element pokazuje ikonę użytego presetu w jego kolorze oraz pozostały czas w minutach w nawiasie.
+
+Elementy nie mają kolorowego tła. Element celu tymczasowego dostaje blady pasek, gdy działa cel tymczasowy, a ciemniejszy odcień rośnie na nim w miarę upływu czasu, jak pasek postępu.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -217,19 +241,21 @@ Jeśli **AAPS** wykryje oporność lub wrażliwość, cel zmieni się w stosunku
 
 ![IOB, COB, baza i wrażliwość](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Strzykawka**: insulina aktywna (IOB) – ilość aktywnej insuliny w Twoim organizmie  
-    Insulina aktywna wynosiłaby zero, gdyby działała tylko standardowa baza i nie zostało nic insuliny z wcześniejszych bolusów. 
+1. **IOB**: aktywna insulina (insulin on board) - ilość aktywnej insuliny w twoim organizmie, pokazana jako duża liczba obok BG  
+    Wartość aktywnej insuliny wynosiłaby zero, gdyby działała tylko twoja standardowa baza i nie było już insuliny z poprzednich bolusów. 
     * IOB może być ujemne, jeśli niedawno były okresy zmniejszonej bazy.
-    * Naciśnij ten element, aby zobaczyć podział na insulinę z bolusa i z bazy (pierwsze okno na obrazku – tu z ujemnym IOB po okresie zmniejszonej bazy)
-2. **Kłos**: [węglowodany aktywne (COB)](../DailyLifeWithAaps/CobCalculation.md) – jeszcze niewchłonięte węglowodany, które zjadłeś wcześniej
-3. Element **bazy tymczasowej** pokazuje bazę, którą **AAPS** podaje teraz: tylko ikonę, gdy działa baza z profilu, albo procent bazy z profilu (na przykład **140%**), gdy aktywna jest baza tymczasowa
-4. **Wiersz procentów** pokazuje aktualną wrażliwość ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Gdy pętla zmienia Twój ISF, wiersz pokazuje też ISF z profilu, strzałkę i ISF, którego pętla używa teraz, np. "80% 2.0 ↗ 2.5". Naciśnij go, aby zobaczyć wartość Autosens i efektywny ISF (drugie okno na obrazku). Jeśli pętla pracuje z inną wartością niż ostatni wynik Autosens (np. dlatego, że cel tymczasowy zmienia Twoją wrażliwość), okno pokazuje też tę wartość jako **Autosens w algorytmie**. Gdy Autosens jest wyłączony, pętla używa ISF z profilu i efektywny ISF nie jest pokazany.
+    * Dotknij IOB, aby zobaczyć podział na insulinę z bolusów i insulinę bazową (pierwsze okno na obrazku — tutaj z ujemnym IOB po okresie zmniejszonej bazy)
+2. **Węgle**: [aktywne węglowodany (carbs on board)](../DailyLifeWithAaps/CobCalculation.md) - zjedzone wcześniej, jeszcze niewchłonięte węglowodany, pokazane jako duża liczba obok IOB 
+    * Węglowodany wpisane na późniejszy czas nie są jeszcze liczone w COB. Są pokazane w miejscu nazwy COB, na przykład **50 g później**.
+    * **wolne wchłanianie** pod wartością COB oznacza, że przez ponad kwadrans ostatniej godziny twoje węglowodany wchłaniały się wolniej, niż oczekuje **AAPS**, więc COB może być za wysokie. To ta sama reguła, co [ostrzeżenie kalkulatora bolusa](#AapsScreens-wrong-cob-detection).
+3. Element **insulina teraz** pokazuje, co pętla robi teraz z insuliną: małą ikonę, bazę tymczasową jako procent twojej bazy z profilu (**100%**, gdy działa baza z profilu) oraz SMB podany w ostatnim przebiegu pętli, na przykład **0% +0,4 U**. Ikona to mały obszar IOB ze strzałką obok. Gdy pętla dodaje insulinę (więcej bazy albo SMB), obszar rośnie, a strzałka wskazuje **w górę**. Gdy pętla odejmuje insulinę (mniej bazy), obszar opada, a strzałka wskazuje **w dół**. Bez zmiany obszar jest płaski i blady, a znak równości zastępuje strzałkę.
+4. Element **wrażliwości** pokazuje wynik [Autosens](#Open-APS-features-autosens) słowami: **Oporny +5%**, gdy insulina działa słabiej, niż zakłada twój profil (pętla używa jej więcej), **Wrażliwy −10%**, gdy działa silniej (pętla używa jej mniej), **Norma**, gdy różnica względem twojego profilu jest mniejsza niż 5%, oraz **Wył.**, gdy Autosens jest wyłączony lub nie ma jeszcze wyniku. Dotknij go, aby zobaczyć szczegóły (drugie okno na obrazku): okno zaczyna się od prostego zdania, na przykład *Insulina działa o około 5% słabiej, niż zakłada twój profil. Pętla używa o około 5% więcej insuliny.*, a potem pokazuje wartość Autosens oraz ISF z profilu i efektywny ISF. Przy [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) przypomina, że używany ISF zmienia się też razem z twoją BG. Jeśli pętla pracuje z inną wartością niż ostatni wynik Autosens (np. dlatego, że cel tymczasowy zmienia Twoją wrażliwość), okno pokazuje też tę wartość jako **Autosens w algorytmie**.
 
-Okno IOB, otwarte przez naciśnięcie elementu IOB:
+Okno IOB, otwierane dotknięciem IOB:
 
 ![Okno IOB z IOB z bolusa i IOB z bazy](../images/main/main_chip_iob.png)
 
-Naciśnij element bazy tymczasowej, aby zobaczyć działającą bazę tymczasową, kiedy się zaczęła i jak długo działa:
+Dotknij elementu insulina teraz, aby zobaczyć działającą bazę tymczasową, kiedy się zaczęła i jak długo działa:
 
 ![Okno bazy tymczasowej](../images/main/main_chip_temp_basal.png)
 
@@ -237,9 +263,9 @@ Naciśnij element bazy tymczasowej, aby zobaczyć działającą bazę tymczasow�
 
 #### Potrzebne węglowodany
 
-![Potrzebne węglowodany pokazane w elemencie COB](../images/main/main_screen_carbs_required.png)
+![Potrzebne węglowodany pokazane nad wartością COB](../images/main/main_screen_carbs_required.png)
 
-Sugestie węglowodanów pojawiają się, gdy algorytm uzna, że potrzebujesz węglowodanów.
+Sugestie węglowodanów pojawiają się, gdy algorytm uzna, że potrzebujesz węglowodanów. Ilość, na przykład **Potrzeba 45 g**, zajmuje miejsce nazwy COB nad wartością COB. Jeśli masz też węglowodany wpisane na późniejszy czas, pokazane są potrzebne węglowodany, bo to nimi trzeba zająć się teraz.
 
 Dzieje się tak, gdy algorytm oref uzna, że nie może Cię uratować zerową bazą tymczasową i potrzebujesz węglowodanów.
 
@@ -292,14 +318,15 @@ Wykres pokazuje Twoją glikemię (BG) odczytaną z systemu monitorowania glukozy
 
 Przewijaj wykres i rozsuwaj go dwoma palcami, aby zmienić widoczny zakres czasu.
 
-Znaczniki **NISKI** i **WYSOKI** Twojego [zakresu do wizualizacji](#Preferences-range-for-visualization) to delikatne pasy: czerwony i żółty. Siatka jest rysowana jako jasne kropki.
+Zielony obszar pokazuje twój [zakres do wizualizacji](#Preferences-range-for-visualization), między znacznikami NISKI i WYSOKI. Siatka jest rysowana jako jasne kropki. Wartość BG narysowana jako pierścień, a nie jako wypełniona kropka, to wartość szacunkowa, którą **AAPS** dodał, aby wypełnić lukę między dwoma odczytami; jej kolor nadal pokazuje: nisko, w zakresie lub wysoko.
 
 Ten wykres pokazuje też:
 
-* Baza: rysowana na dole wykresu, pod pasem NISKI (zobacz [Bazy](#aaps-screens-basals) poniżej)
+* Baza: narysowana na dole wykresu, pod znacznikiem NISKI (zobacz [Dawki Bazowe](#aaps-screens-basals) poniżej)
 * Ręczne bolusy: niebieski trójkąt tuż nad krzywą BG, skierowany w dół na odczyt z tej chwili, z ilością insuliny
 * Wpisy węglowodanów: pomarańczowy trójkąt tuż pod krzywą BG, skierowany w górę na odczyt, z ilością węglowodanów. Posiłek wpisany razem z bolusem wygląda jak jeden znacznik, przedzielony odczytem.
 * Trójkąty mają trzy rozmiary (mały, średni, duży), zależnie od ilości w porównaniu z największą tego dnia. Jeśli w tym czasie nie ma odczytu BG (przerwa w danych sensora), trójkąt jest rysowany na dole wykresu.
+* Ilość bolusa jest napisana nad jego trójkątem, a ilość węglowodanów pod ich trójkątem. Gdy znaczniki są zbyt blisko siebie, ilość może zostać pominięta: przytrzymaj wykres, aby ją zobaczyć.
 * [SMB](#Open-APS-features-super-micro-bolus-smb): małe, jaśniejsze niebieskie trójkąty stojące na dolnej krawędzi wykresu, skierowane w górę
 * Pomiary BG i kalibracje: rysowane na wysokości zmierzonej wartości, z tą wartością i kropkowaną linią do krzywej sensora, aby można je było porównać
 * Cel określony w profilu lub zmieniony przez cel tymczasowy: delikatny szary pas
@@ -309,7 +336,8 @@ Cienki pasek nad wykresem BG pokazuje:
 
 * Stan pętli: jasny kolor, gdy [tryb pracy](#AapsScreens-loop-status) jest inny niż zamknięta pętla: niebieski = otwarta pętla, fioletowy = LGS, czerwony = pętla wyłączona, żółty = pętla wstrzymana, szary = pompa odłączona, pomarańczowy = superbolus. Historia tych zmian jest pokazana w [Trybie pracy](#AapsScreens-running-mode)
 * Zdarzenia, takie jak ogłoszenia, ćwiczenia lub notatki, jako szare ikony. Ikony, które nachodziłyby na siebie, stają się jedną ikoną z liczbą zdarzeń. Dotknij ikony lub koloru, aby zobaczyć, co oznacza.
-* Kropki wzdłuż dolnej krawędzi paska w miejscach, gdzie **AAPS** musiał oszacować wchłanianie węglowodanów (COB failover, zobacz [Obliczanie COB](../DailyLifeWithAaps/CobCalculation.md))
+
+Kropki pokazujące, gdzie **AAPS** musiał zgadywać wchłanianie węglowodanów (COB failover, zobacz [Obliczanie COB](../DailyLifeWithAaps/CobCalculation.md)), są na linii COB na wykresie COB.
 
 Dotknij **pomiaru BG** na wykresie, aby zobaczyć jego wartość i notatkę, jeśli ją napisałeś.
 
@@ -411,7 +439,7 @@ Przykłady tej logiki decyzji z prawdziwymi zrzutami ekranu znajdziesz w [scenar
 
 #### Dawki Bazowe
 
-Baza jest rysowana na dole wykresu BG, jaśniejszym niebieskim kolorem, tak aby pozostawała pod pasem NISKI: najwyższa widoczna baza sięga trochę ponad połowę wysokości znacznika NISKI.
+Baza jest narysowana na dole wykresu BG, w bledszym niebieskim kolorze, tak aby została pod znacznikiem NISKI: najwyższa widoczna baza sięga trochę ponad połowę wysokości znacznika NISKI.
 
 **Ciągła niebieska** linia pokazuje bazę podawaną przez pompę, czyli rzeczywiste podawanie w czasie. Obszar pod nią jest lekko wypełniony.
 
@@ -575,7 +603,7 @@ Dolny pasek nawigacji daje dostęp do:
     
     ![Panel Leczenie](../images/v4/Screens/treatments_sheet.png)
 
-* **Sceny** – widoczne tylko wtedy, gdy masz co najmniej jedną [scenę](../DailyLifeWithAaps/Scenes.md) albo regułę **Automatyzacji** oznaczoną jako **Akcja użytkownika**. Otwiera panel, z którego możesz je uruchomić; elementy, których nie można teraz uruchomić, są wyszarzone, z podanym powodem. **Ołówek** na górze panelu otwiera **Zarządzaj → Sceny**.
+* **Sceny** — otwiera panel z działającą sceną albo [sceną Bieżąca](#scenes-ongoing) na górze, a pod nią z twoimi [scenami](../DailyLifeWithAaps/Scenes.md) i regułami **Automatyzacji** oznaczonymi jako **Akcja użytkownika**. Uruchamiasz je stąd; pozycje, których nie można teraz uruchomić, są wyszarzone i mają podany powód. **Ołówek** na górze panelu otwiera **Zarządzaj → Sceny**.
 
 * **Zarządzaj** – miejsce na wszystko, czym zarządzasz w **AAPS**: Profil, Ustawienia insuliny, Cel tymczasowy, Szybki kalkulator, Sceny, Automatyzacja, Żywność, Zmiana miejsca, Pompa i Autoryzowani opiekunowie. Pod nimi są akcje urządzeń i bazy, np. Założenie sensora i Baza tymczasowa. Niektóre pozycje pojawiają się tylko wtedy, gdy pasują do Twojego zestawu – np. Napełnij/Wypełnij i zmiana baterii zależą od pompy, a Baza tymczasowa, Bolus Przedłużony i wpisy portalu opieki są ukryte w [trybie uproszczonym](#preferences-simple-mode):
     
@@ -593,9 +621,7 @@ Nad dolnym paskiem, po prawej, może pojawić się **dymek powiadomień**. Zbier
 
 Dotknij dymka, aby otworzyć panel **Powiadomienie**. Każda wiadomość pokazuje czas, kiedy się pojawiła. Naciśnij **Zamknij** pod wiadomością, aby ją usunąć; niektóre wiadomości mają zamiast tego inny przycisk, który zabiera Cię do ustawienia wymagającego Twojej uwagi.
 
-![Panel powiadomień z jedną wiadomością i przyciskiem Zamknij](../images/main/notification_panel.png)
-
-![Panel powiadomień](../images/main/main_notification_panel.png)
+![Panel powiadomień z jedną wiadomością i przyciskiem Zamknij](../images/main/main_notification_panel.png)
 
 (bolus-wizard)= (aaps-screens-bolus-wizard)=
 

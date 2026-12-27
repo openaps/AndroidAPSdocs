@@ -272,11 +272,25 @@ aucun
 
 * aucun. Tant que les conditions d'une règle avec cette action sont vraies, **AAPS** ne vérifie pas les règles situées en dessous dans la liste. Dès que ses conditions sont de nouveau fausses, les règles en dessous sont vérifiées comme d'habitude. Ajoutez-la à une règle qui doit être prioritaire sur les règles situées en dessous (voir [l'ordre des Automatisations](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions :** **Exécuter le scénario**, **Activer le scénario**, **Désactiver le scénario** (dans le groupe **Scénarii**)
+**Actions :** **Exécuter le scénario**, **Arrêter le scénario**, **Activer le scénario**, **Désactiver le scénario** (dans le groupe **Scénarii**)
 
 **Options :**
 
-* choisissez le [scénario](Scenes.md) à exécuter, activer ou désactiver.
+* choisissez le [scénario](Scenes.md) à exécuter, arrêter, activer ou désactiver.
+* **Arrêter le scénario** termine le scénario choisi seulement si c'est le scénario en cours maintenant. Si un autre scénario est en cours, il n'est pas touché, et la règle est ignorée tant que le scénario choisi n'est pas en cours. Le scénario se termine comme si vous l'aviez arrêté vous-même : son scénario suivant n'est pas démarré.
+* Pendant qu'un [scénario](Scenes.md) est en cours, c'est lui qui gère la cible temporaire et le profil. Les actions qui démarrent ou arrêtent une cible temporaire, changent de profil ou changent le pourcentage du profil ont alors besoin de « aucun scénario en cours », sauf si une action **Arrêter le scénario** est placée avant elles dans la même règle.
+
+(Automations-order-of-actions)=
+### L'ordre des actions dans une règle
+
+Les actions d'une règle s'exécutent dans l'ordre de la liste. Quand une règle a plus d'une action, chaque action a une poignée : maintenez le doigt dessus pour faire glisser l'action vers le haut ou vers le bas.
+
+L'ordre compte pour les **Conditions préalables** qu'**AAPS** ajoute à une règle. Une action placée avant peut terminer ce qu'une action placée après a besoin de voir terminé :
+
+* *Arrêter la cible temp*, puis *Démarrer la cible temp* : la règle s'exécute aussi pendant qu'une cible temporaire est en cours, car la première action la termine.
+* *Arrêter le scénario*, puis *Exécuter le scénario* (ou une action de cible temporaire ou de profil) : la règle s'exécute aussi pendant que le premier scénario est en cours. Une seule règle peut ainsi passer d'un scénario à un autre.
+
+Les conditions préalables affichées sous la règle suivent chaque déplacement. Chaque condition préalable est vérifiée à nouveau juste avant l'exécution de son action. Si une action placée avant n'a pas réussi à faire ce qu'il fallait, la règle s'arrête là et le [Journal des Automatisations](#Automations-automation-logs) dit pourquoi, par exemple *Arrêté, plus le cas maintenant : Il n'y a pas de Cible Temp*.
 
 Une fois l'« Action » ajoutée, vous devez remplacer les valeurs par défaut par les valeurs voulues : touchez les valeurs par défaut et ajustez-les.
 
@@ -366,6 +380,8 @@ Captures d'écran qui détaillent les déclencheurs de l'Automatisation :
 
 Remarque : l'exécution de l'export est enregistrée dans le Careportal
 
+L'action attend que l'export soit arrivé à chaque emplacement que vous avez choisi (local, stockage cloud ou les deux). Si un emplacement échoue, l'action échoue et le message dit lequel, par exemple « *Les paramètres ont été exportés localement, mais l'exportation vers le cloud a échoué !* ».
+
 ### Exports automatiques : Activation du pod (pompe patch seulement)
 
 Captures d'écran qui détaillent les déclencheurs de l'Automatisation :
@@ -377,6 +393,7 @@ Captures d'écran qui détaillent les déclencheurs de l'Automatisation :
 Remarque : l'exécution de l'export est enregistrée dans le Careportal. Remarque : l'Automatisation ne se déclenche **pas du tout** si vous n'avez jamais fait d'export manuel des paramètres avant. Voir [Paramètres → Maintenance](#preferences-maintenance-settings) pour bien activer l'export automatique des paramètres.
 
 
+(Automations-automation-logs)=
 ## Journal des Automatisations
 
 **AAPS** affiche un journal des derniers événements d'**Automatisation** en bas de l'écran **Automatisation**, sous les règles. Utilisez-le pour vérifier que vos règles se sont déclenchées au moment attendu.

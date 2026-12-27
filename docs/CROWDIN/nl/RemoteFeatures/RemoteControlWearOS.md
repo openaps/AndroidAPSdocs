@@ -1,4 +1,6 @@
-# AAPS bedienen via je Wear OS smartwatch
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Bediening op afstand vanaf een Wear OS-horloge
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Als **AAPS** de dosis moest beperken, bijvoorbeeld omdat de berekende bolus bove
     **Loop en telefoon**
     
     * **Bedrijfsmodus** (`SMALL IMAGE` / `ICON`, opent _keuzelijst Bedrijfsmodus_): de huidige loop-modus als pictogram: gesloten loop, open loop, stop bij laag, onderbroken, verbinding verbroken of uitgeschakeld. Een tik opent een keuzelijst met de moduswijzigingen die nu mogen, bijvoorbeeld **Onderbreek loop**, **Verbreek verbinding met de pomp**, **Hervat loop** of **Pomp opnieuw verbinden**. Dezelfde keuzelijst staat in het hoofdmenu van **AAPS** onder **Bedrijfsmodus**.
-    * **Uploader/Telefoon Batterij** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opent _Status_): de batterij van de **AAPS**-telefoon, als meter met een batterijpictogram, als getal, of alleen als pictogram. Deze wordt samen met de andere **AAPS**-gegevens bijgewerkt, meestal elke 5 minuten bij een nieuwe meting.
+    * **Uploader-/telefoonbatterij** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opent _Menu_): de batterij van de **AAPS**-telefoon, als meter met een batterijpictogram, als getal, of alleen als pictogram. Deze wordt samen met de andere **AAPS**-gegevens bijgewerkt, meestal elke 5 minuten bij een nieuwe meting.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opent _Menu_): de insuline die nog in de pomp zit, als meter met een reservoirpictogram of als getal. Een patchpomp meet zijn reservoir maar tot een grens. Een Pod toont "50+ E" met een volle meter totdat hij minder dan 50 E heeft. Bij andere pompen is de meter vol bij 200 E of meer.
     
     De keuzelijst **Bedrijfsmodus**, zoals die opent vanuit de complicatie, het hoofdmenu of de tegel Bedrijfsmodus:
     

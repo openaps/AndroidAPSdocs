@@ -1,4 +1,6 @@
-# Styring av AAPS fra Wear OS-smartklokken din
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Fjernstyring fra en Wear OS-klokke
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Hvis **AAPS** måtte begrense dosen, for eksempel fordi den beregnede bolusen er
     **Loop og telefon**
     
     * **Kjøremodus** (`SMALL IMAGE` / `ICON`, åpner _Kjøremodus-velgeren_): gjeldende loop-modus som et ikon: lukket loop, åpen loop, stopp ved lavt BS, pauset, frakoblet eller deaktivert. Et trykk åpner en velger med modusbyttene som er tillatt akkurat nå, for eksempel **Pause loop**, **Koble fra pumpen**, **Gjenoppta loop** eller **Koble til pumpen på nytt**. Den samme velgeren finnes i hovedmenyen i **AAPS** under **Kjøremodus**.
-    * **Opplaster/mobilbatteri** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, åpner _Status_): batteriet på **AAPS**-telefonen, som en måler med et batteriikon, som et tall, eller bare som ikonet. Den oppdateres sammen med de andre **AAPS**-dataene, vanligvis hvert 5. minutt med en ny måling.
+    * **Opplaster/telefonbatteri** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, åpner _Meny_): batteriet på **AAPS**-telefonen, som en måler med et batteriikon, som et tall, eller bare som ikonet. Den oppdateres sammen med de andre **AAPS**-dataene, vanligvis hvert 5. minutt med en ny måling.
+    * **Reservoar** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, åpner _Meny_): insulinet som er igjen i pumpen, som en måler med et reservoarikon eller som et tall. En patch-pumpe måler reservoaret sitt bare opp til en grense. En pod viser «50+ E» med full måler til den har mindre enn 50 E. For andre pumper er måleren full ved 200 E eller mer.
     
     **Kjøremodus**-velgeren, slik den åpnes fra komplikasjonen, hovedmenyen eller Kjøremodus-flisen:
     

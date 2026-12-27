@@ -18,7 +18,15 @@ Nämä ohjeet koskevat Equil-insuliinipumpun määrittämistä.
 ## Laitteisto- ja ohjelmistovaatimukset
 * **Yhteensopivat Equil-laitteet**
 
-  Tällä hetkellä Equil 5.3 ja 5.4 ovat tuettuja.
+  **AAPS** tukee tämän taulukon pumppuja. Se tarkistaa sarjanumeron ja laiteohjelmiston version, kun yhdistät pumpun pariksi:
+
+  | Sarjanumeron alku | Laiteohjelmisto |
+  | ----------------- | --------------- |
+  | A, D, 0, 1 tai 3  | 5.3 tai uudempi |
+  | A                 | 2.x             |
+  | 6, 7, 8 tai 9     | 1.0 tai uudempi |
+
+  Kaikki muut pumput hylätään pariksi yhdistämisen yhteydessä, ja näkyviin tulee viesti ”*AAPS ei tue tätä pumppua tai sen laiteohjelmiston versiota*”. Jos tällainen pumppu on jo yhdistetty pariksi, se toimii edelleen, mutta **AAPS** näyttää saman viestin, kun aloitat säiliön vaihdon, eikä aloita täyttöä.
 
 * **AAPS** rakennettuna ja asennettuna [AAPS:n rakentaminen](../SettingUpAaps/BuildingAaps.md) -ohjeiden mukaan
 

@@ -1,4 +1,5 @@
-# Feinjustierung des AAPS-Profils
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Beachte außerdem:
 Das bedeutet, dass das Essen vollständig verdaut ist, und es keine aktiven Kohlenhydrate mehr in Deinem Körper gibt.
 
 **AAPS** zeigt eventuell [COB=0 an, obwohl noch Kohlenhydrate aktiv sind](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Bei einer Mahlzeit, die langsam aufgenommen wird, verteilen [verzögerte Kohlenhydrate](../DailyLifeWithAaps/ExtendedCarbs.md) die Kohlenhydrate über mehrere Stunden.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Ein **zu hoher** Wert bringt COB zu früh auf null. Der Loop gibt dann weniger Insulin, und Dein BZ kann einige Zeit hoch bleiben.
+- Ein **zu niedriger** Wert hält COB noch Stunden, nachdem die Kohlenhydrate aufgenommen sind. Der Loop gibt dann Insulin für Kohlenhydrate, die nicht mehr da sind. Das kann eine Unterzuckerung (Hypoglykämie) verursachen. Das ist die gefährlichere Seite.
+
+Ändere den Wert in kleinen Schritten und beobachte Dein COB und Deinen BZ nach den Mahlzeiten über mehrere Tage.
+```
 
 ## [Profil](../SettingUpAaps/YourAapsProfile.md)-Definitionen
 

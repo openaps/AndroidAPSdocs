@@ -53,7 +53,7 @@ Pastaba: *gali tekti palaukti, kol ateis kitas jutiklio gliukozės rodmuo, kad *
   - _Užuomina_: pagrindiniame ekrane palieskite savo profilio pavadinimą, kad atvertumėte ekraną **Profilis**, tada naudokite mygtuką **Aktyvuoti** (▶) ir nustatykite procentą bei trukmę. Daugiau informacijos puslapyje [Profilio keitimas ir profilio procentas](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Pastaba_: **AAPS** nepriima valandinės bazės, mažesnės nei 0,05 V/val. Jei jūsų **profilyje** yra 0,05 V/val. ar mažesnių valandinių bazių, prieš atlikdami šią užduotį turėsite sukurti laikiną **profilį** su didesnėmis valandinėmis bazėmis. Atlikę šią užduotį, grįžkite prie savo įprasto **profilio**.
 - Imituokite „dušą“ – [atjunkite pompą](#AapsScreens-loop-status) **AAPS** programėlėje 1 val. trukmei.
-  - _Užuomina_: pagrindiniame ekrane paspauskite ciklo piktogramą, kad atvertumėte ciklo langą, tada skiltyje **Atjungti pompą** pasirinkite trukmę.
+  - _Užuomina_: pagrindiniame ekrane bakstelėkite KG apskritimą, kad atidarytumėte ciklo langą, tada pasirinkite trukmę skiltyje **Atjungti pompą**.
 - „Dušą“ užbaikite vėl prijungdami pompą.
   - _Užuomina_: paspauskite piktogramą „atjungta“, kad vėl atvertumėte ciklo langą, ir pasirinkite **Prijungti pompą**.
 - Nustatykite pasirinktinį [**laikiną tikslą**](../DailyLifeWithAaps/TempTargets.md) 10 min. trukmei.
@@ -89,7 +89,7 @@ Kartais į **AAPS** pridedamos naujos funkcijos, dėl kurių prie **mokymo etap�
 
 Trumpiausias laikas šiam mokymo etapui atlikti: **7 dienos**. Tai privalomas laukimo laikas. Pereiti prie kito **mokymo etapo** negalima, net jei visi valandinės bazės pakeitimai jau buvo įvykdyti.
 
-- Atvirą ciklą pasirinkite pagrindiniame ekrane paspausdami [ciklo piktogramą](#AapsScreens-loop-status) ir kaip veikimo režimą pasirinkdami **Atviras ciklas**.
+- Pasirinkite atvirą ciklą: pagrindiniame ekrane bakstelėkite KG apskritimą (žr. [Ciklo būsena](#AapsScreens-loop-status)) ir kaip veikimo režimą pasirinkite **Atviras ciklas**.
 - Per 7 dienas rankiniu būdu įvykdykite bent 20 laikinos valandinės bazės pasiūlymų: įveskite juos savo (fizinėje) pompoje ir AAPS patvirtinkite, kad juos priėmėte. Įsitikinkite, kad šie valandinės bazės pakeitimai rodomi **AAPS** ir **Nightscout**.
 - Prireikus naudokite [**laikinus tikslus**](../DailyLifeWithAaps/TempTargets.md). Išgydę hipoglikemiją, naudokite iš anksto nustatytą „Hipo laikinas tikslas“, kad sistema neperkoreguotų, kai gliukozė vėl kils.
 - Jei šiuo metu vis dar naudojate [paprastąjį režimą](#preferences-simple-mode), dabar turbūt tinkamas laikas jį išjungti.
@@ -154,7 +154,7 @@ Tai reiškia, kad **6 mokymo etape**, jei jutiklio gliukozės reikšmės krinta,
 ![Neigiamo AIO pavyzdys](../images/objectives/Objective6_negIOB.png)
 
 - Saugumo dėlei nustatykite tikslinį intervalą šiek tiek aukštesnį nei įprastai – taip turėsite papildomą saugos atsargą.
-- Įjunkite režimą „Stabdymas esant žemai glikemijai“: pagrindiniame ekrane paspauskite ciklo piktogramą ir kaip veikimo režimą pasirinkite **Stabdymas esant žemai glikemijai**.
+- Įjunkite režimą „Stabdymas esant žemai glikemijai“: pagrindiniame ekrane bakstelėkite KG apskritimą ir kaip veikimo režimą pasirinkite **Stabdymas esant žemai glikemijai**.
 - Stebėkite aktyvias laikinas valandines bazes: žiūrėkite turkio spalvos bazės tekstą PAGRINDINIAME ekrane arba turkio spalvos bazės liniją PAGRINDINIO ekrano grafike.
 - Po hipoglikemijos gydymo laikinai galite matyti gliukozės šuolius, nes atšokimo metu bazės padidinti negalima.
 
@@ -165,7 +165,7 @@ Kad atliktumėte **7 mokymo etapą**, turite uždaryti ciklą ir padidinti [maxI
 
 Trumpiausias laikas šiam mokymo etapui atlikti: **1 diena**. Tai privalomas laukimo laikas. Kol šis laikas nepraėjo, pereiti prie kito **mokymo etapo** negalima.
 
-- **Uždarą ciklą** pasirinkite pagrindiniame ekrane paspausdami [ciklo piktogramą](#AapsScreens-loop-status) ir kaip veikimo režimą pasirinkdami **Uždaras ciklas**. Būkite **uždaro ciklo** režimu 1 dieną.
+- Pasirinkite **Uždaras ciklas**: pagrindiniame ekrane bakstelėkite KG apskritimą (žr. [Ciklo būsena](#AapsScreens-loop-status)) ir kaip veikimo režimą pasirinkite **Uždaras ciklas**. Būkite **uždaro ciklo** režimu 1 dieną.
 
 - Pamažu didinkite „Didžiausias AIO naudojant SMB“ (OpenAPS vadinamas „max-iob“) virš 0, kol rasite jums geriausiai tinkančius nustatymus.
 

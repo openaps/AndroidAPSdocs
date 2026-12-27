@@ -180,7 +180,7 @@ Toto nastavenie je dostupné, keď je zapnutá jedna z možností „Použiť dy
 
 ### Povoliť SMB
 
-Povoľte túto možnosť, ak chcete používať funkcie SMB. Ak je vypnutá, nebudú sa podávať žiadne **SMB**.
+Povoľte túto možnosť, ak chcete používať funkcie SMB. Ak je vypnutá, nebudú sa podávať žiadne **SMB**. Kým beží [scéna](Scenes.md), ktorá nastavuje SMB, rozhoduje scéna a poznámka pod týmto nastavením to uvádza; nastavenie začne znova platiť, keď sa scéna skončí.
 
 Po povolení sa sprístupnia nové nastavenia.
 

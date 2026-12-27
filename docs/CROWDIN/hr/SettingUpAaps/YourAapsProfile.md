@@ -290,7 +290,7 @@ Ako mijenjate svoj **Profil**, provjerite uređujete li ispravan **Profil**: kar
 
 **Pomoćnik profila namijenjen je kao pomoć pri pronalaženju početnog profila za vaše dijete. Iako se temelji na skupovima podataka dviju različitih bolnica, uvijek se posavjetujte sa svojim medicinskim timom prije korištenja novog profila!**
 
-Pomoćnik profila nudi skupove podataka dviju različitih bolnica za djecu, kako biste pronašli početni profil za svoje dijete do 18 godina.
+Pomoćnik profila nudi skupove podataka dviju različitih bolnica za djecu, kako biste pronašli početni profil za svoje dijete do 18 godina. Ako unesete dob iznad 18 godina, koristi se profil za dob od 18 godina, a težina se ne traži: unesite TDD.
 
 ![Pomoćnik profila za djecu 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

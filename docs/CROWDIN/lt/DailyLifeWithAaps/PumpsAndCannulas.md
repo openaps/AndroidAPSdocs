@@ -11,7 +11,7 @@ Fiziškai pakeisti kasetės ar rezervuaro per **AAPS** negalima — tai reikia a
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Kaip pakeisti pompos rezervuarą ir kaniulę
 
-1. **AAPS** atjunkite pompą: pagrindiniame ekrane paspauskite [ciklo piktogramą](#AapsScreens-loop-status) ir pasirinkite **Atjungti pompą** 1 valandai. Piktograma pasikeičia į pilką kištuką – tai reiškia, kad pompa atjungta.
+1. **AAPS** programoje atjunkite pompą: pagrindiniame ekrane bakstelėkite KG apskritimą, kad atidarytumėte [veikimo režimą](#AapsScreens-loop-status), ir pasirinkite **Atjungti pompą** 1 valandai. Rodyklė aplink KG apskritimą tampa pilka su pauzės ženklu, o profilio juostelėje rodoma, kad pompa atjungta.
 
 2. Fiziškai pakeiskite insulino rezervuarą: atjunkite pompą nuo kūno ir pagal gamintojo instrukcijas pakeiskite rezervuarą ar kasetę bei kaniulę.
 
@@ -51,7 +51,7 @@ Esant ne tokioms aiškioms insulino tiekimo problemoms, _pavyzdžiui_, nuotėkiu
 (pumps-cannulas-disconnecting)=
 ## Pompos atjungimas prausiantis duše arba užsiimant kita veikla
 
-Jei nusiimate pompą prausdamiesi duše, maudydamiesi vonioje, plaukiodami, užsiimdami kontaktiniu sportu ar kita veikla, privalote pranešti **AAPS**, kad insulinas netiekiamas. Taip AIO reikšmė išliks teisinga. Pompą galima atjungti pagrindinio ekrano [ciklo piktograma](#AapsScreens-loop-status): paspauskite ją ir pasirinkite **Atjungti pompą** norimai trukmei. Jei veikla trunka ilgiau nei planuota, vėl atidarykite tą patį dialogą ir parinkite naują **Atjungti pompą** trukmę: atjungimo laikas pratęsiamas, o naujoji trukmė pradedama skaičiuoti nuo dabar. Pirmiau iš naujo prijungti pompos nereikia.
+Jei nusiimate pompą prausdamiesi duše, maudydamiesi vonioje, plaukiodami, užsiimdami kontaktiniu sportu ar kita veikla, privalote pranešti **AAPS**, kad insulinas netiekiamas. Taip AIO reikšmė išliks teisinga. Pompą galima atjungti per [veikimo režimą](#AapsScreens-loop-status) pagrindiniame ekrane: bakstelėkite KG apskritimą ir pasirinkite **Atjungti pompą** bei reikiamą trukmę. Jei veikla trunka ilgiau nei planuota, vėl atidarykite tą patį dialogą ir parinkite naują **Atjungti pompą** trukmę: atjungimo laikas pratęsiamas, o naujoji trukmė pradedama skaičiuoti nuo dabar. Pirmiau iš naujo prijungti pompos nereikia.
 
 Kol pompa atjungta, negaunate jokio insulino, todėl turėtumėte ją prijungti kas dvi valandas ir kompensuoti trūkstamą bazinį insuliną. Tai galite padaryti prijungę pompą ir prieš vėl ją atjungdami bolusu suleidę trūkstamą bazinio insulino kiekį (_pavyzdžiui_, už pastarąsias dvi valandas). Tai turėtų padėti išvengti didelio insulino trūkumo, dėl kurio gali išsivystyti diabetinė ketoacidozė (DKA). Jei užsiimant veikla nepatogu vėl prijungti pompą (kaniulės vietą dengia hidrokostiumas ar _pan._), apsvarstykite galimybę vietoj to suleisti insuliną švirkštikliu. Šią rankiniu būdu atliktą injekciją galima užregistruoti **AAPS** ir vėliau, ne būtinai injekcijos metu. Tik pasižymėkite jos laiką: vėl prijungę pompą galėsite užregistruoti insuliną ir nurodyti tikrąjį ankstesnį suleidimo laiką.
 

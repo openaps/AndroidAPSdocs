@@ -14,12 +14,12 @@
 
 ![왼쪽 위 메뉴와 구성 항목](../images/v4/Configuration/configuration_menu.png)
 
-플러그인은 **분류**별로 묶여 있습니다. 예: _평활화_, _보정_, _민감도 감지_, _APS_, _통신_, _일반_. 각 행에는 분류 이름이 표시되고, 그 아래에 **활성화된** 플러그인이 작은 칩으로 표시됩니다(예: _APS → OpenAPS SMB_). 플러그인이 세 개 넘게 활성화되어 있으면 **+N** 칩이 몇 개가 더 있는지 보여 줍니다.
+플러그인은 **분류**별로 묶여 있습니다. 예: _평활화_, _보정_, _민감도 감지_, _APS_, _통신_, _일반_. 각 분류는 하나의 카드입니다. 분류 이름은 카드 맨 위의 작은 라벨이고, **활성화된** 플러그인마다 그 아래에 큰 글자로 된 줄이 하나씩 있습니다(예: _APS → OpenAPS SMB_). 활성화된 플러그인이 세 개보다 많으면 **+N** 줄이 몇 개가 더 있는지 보여 줍니다. 활성화된 플러그인이 없는 분류에는 _없&#xC74C;_&#xC774; 표시됩니다.
 
-- **플러그인 칩**을 누르면 그 플러그인이 바로 열립니다: 플러그인 자체 화면이 열리거나, 화면이 없으면 설정이 열립니다.
-- **행의 나머지 부분**을 누르면 분류가 열리며, 여기에서 플러그인을 켜거나 끕니다.
+- **플러그인 줄**을 탭하면 그 플러그인이 바로 열립니다: 플러그인의 자체 화면이 열리고, 화면이 없으면 설정이 열립니다.
+- 카드의 **교체 버튼**을 탭하면 분류가 열리며, 거기에서 플러그인을 켜거나 끕니다.
 
-**구성** 화면은 설정 비밀번호 없이 열립니다. 설정이 [보호되어](#Preferences-settings-protection) 있으면 분류를 열 때 비밀번호를 묻습니다. 플러그인을 전환하는 곳이 그곳이기 때문입니다.
+**구성** 화면과 플러그인은 설정 비밀번호 없이 열립니다. 설정이 [보호](#Preferences-settings-protection)되어 있으면 교체 버튼을 탭할 때 비밀번호를 묻습니다. 플러그인을 바꾸는 곳이 거기이기 때문입니다.
 
 ![플러그인 분류 목록이 있는 구성 화면](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@
 
 각 플러그인 화면은 다음 방법 중 하나로 엽니다(**AAPS** v3의 탭과 눈 모양 체크박스는 없어졌습니다. [AAPS v4의 변경 사항](#v4-changes) 참조):
 
-- **구성** → 해당 분류 아래의 플러그인 칩을 누르거나, 분류를 열고 **플러그인 열기**를 누릅니다,
+- **구성** → 해당 분류의 카드에서 플러그인 줄을 탭하거나, 교체 버튼으로 분류를 열고 **플러그인 열기**를 탭합니다,
 - 자주 사용하는 화면(프로파일, 인슐린 설정, 펌프, 자동화, 음식 등)은 하단 내비게이션의 **관리** 시트,
 - 직접 추가하는 [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) 버튼,
 - 메인 화면의 **검색 창**.
@@ -343,7 +343,7 @@ xDrip+에도 자체 보정 기능이 있습니다. 센서 값이 두 번 보정�
 메인 화면의 [추가 그래프](#AapsScreens-section-g-additional-graphs)에서 SENS%를 선택하고 흰색 선을 보면 민감도를 확인할 수 있습니다. 민감도 감지/[Autosens](#Open-APS-features-autosens)가 주입되는 인슐린 양을 자동으로 조정하게 하려면 [목표 8](#objectives-objective8)에 있어야 합니다. 그 목표에 도달하기 전에는 Autosens 퍼센트 / 그래프의 선은 정보로만 표시됩니다.
 
 ### 흡수 설정
-**SMB**와 함께 Oref1을 사용하는 경우 **min_5m_carbimpact**를 8로 바꿔야 합니다. 이 값은 **CGM** 값이 끊긴 동안이나, 신체 활동이 원래라면 **AAPS**가 COB를 줄이게 했을 혈당 상승을 모두 "써 버릴" 때만 사용됩니다. 혈당 반응을 바탕으로 [탄수화물 흡수](../DailyLifeWithAaps/CobCalculation.md)를 동적으로 계산할 수 없을 때, 탄수화물에 기본 감소율을 적용합니다. 기본적으로 이것은 안전 장치입니다.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. 민감도 플러그인이나 알고리즘을 바꿀 때 직접 바꿀 것은 없습니다. [min_5m_carbimpact](#Preferences-min_5m_carbimpact)를 참조하십시오. 혈당 반응을 바탕으로 [탄수화물 흡수](../DailyLifeWithAaps/CobCalculation.md)를 동적으로 계산할 수 없을 때, 탄수화물에 기본 감소율을 적용합니다. 기본적으로 이것은 안전 장치입니다.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ xDrip+에도 자체 보정 기능이 있습니다. 센서 값이 두 번 보정�
 - [자동 ISF](#Open-APS-features-auto-isf)
   - 고급 사용자를 위한 실험적 알고리즘입니다. 목표를 완료한 후에만 목록에 표시됩니다.
 
-AMA에서 SMB 알고리즘으로 바꾸는 경우, [설정 → 흡수 설정](#Preferences-min_5m_carbimpact)에서 _min_5m_carbimpact_ 값을 직접 **8**(SMB 기본값)로 바꿔야 합니다.
+AMA에서 SMB 알고리즘으로 바꾸는 경우 _min_5m_carbimpact_ 를 직접 바꿀 필요는 없습니다: SMB 설정은 별도의 설정이며 자체 기본값은 **8**입니다. [설정 → 흡수 설정](#Preferences-min_5m_carbimpact)에서 찾을 수 있습니다.
 
 ## 루프
 

@@ -1,4 +1,6 @@
-# Manejo de AAPS con tu reloj inteligente Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Control remoto desde un reloj Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Si **AAPS** tuvo que limitar la dosis, por ejemplo porque el bolo calculado supe
     **Lazo y teléfono**
     
     * **Modo de funcionamiento** (`SMALL IMAGE` / `ICON`, abre _Selector de modo de funcionamiento_): el modo actual del lazo como icono: lazo cerrado, lazo abierto, suspensión por glucosa baja, suspendido, desconectado o desactivado. Un toque abre un selector con los cambios de modo permitidos en ese momento, por ejemplo **Suspender lazo**, **Desconectar bomba**, **Reanudar lazo** o **Reconectar bomba**. El mismo selector está en el menú principal de **AAPS**, en **Modo de funcionamiento**.
-    * **Batería de teléfono que sube los datos** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, abre _Estado_): la batería del teléfono con **AAPS**, como indicador con un icono de batería, como número o solo como icono. Se actualiza junto con los demás datos de **AAPS**, normalmente cada 5 minutos con una nueva lectura.
+    * **Batería de teléfono que sube los datos** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, abre _Menú_): la batería del teléfono con **AAPS**, como indicador con un icono de batería, como número o solo como icono. Se actualiza junto con los demás datos de **AAPS**, normalmente cada 5 minutos con una nueva lectura.
+    * **Reservorio** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, abre _Menú_): la insulina que queda en la bomba, como indicador con un icono de reservorio o como número. Una bomba parche solo mide su reservorio hasta un límite. Un pod muestra «50+ U» con el indicador lleno hasta que tiene menos de 50 U. En las demás bombas, el indicador está lleno con 200 U o más.
     
     El selector de **Modo de funcionamiento**, abierto desde la complicación, el menú principal o el mosaico Modo de funcionamiento:
     

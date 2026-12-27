@@ -1,4 +1,5 @@
-# Ladění profilu AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Dále si všimněte:
 To znamená, že jídlo je strávené a v těle už nejsou žádné sacharidy.
 
 **AAPS** může ukazovat [COB=0, i když ještě máte v těle sacharidy](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- U jídla, které se vstřebává pomalu, rozloží [rozložené sacharidy](../DailyLifeWithAaps/ExtendedCarbs.md) sacharidy do několika hodin.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- **Příliš vysoká** hodnota sníží COB na nulu příliš brzy. Smyčka pak podá méně inzulínu a vaše glykémie může nějakou dobu zůstat vysoká.
+- **Příliš nízká** hodnota ponechá COB ještě hodiny poté, co se sacharidy vstřebaly. Smyčka pak podává inzulín na sacharidy, které už v těle nejsou, což může způsobit hypoglykémii. To je nebezpečnější strana.
+
+Hodnotu měňte po malých krocích a několik dní sledujte své COB a glykémii po jídle.
+```
 
 ## Definice [profilu](../SettingUpAaps/YourAapsProfile.md)
 

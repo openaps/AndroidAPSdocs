@@ -19,27 +19,36 @@ Ceci est le premier écran que vous verrez quand vous ouvrirez **AAPS**, il cont
 * La **barre de recherche** trouve les paramètres, les boîtes de dialogue et la documentation. Commencez simplement à taper (voir [Recherche globale](../DailyLifeWithAaps/GlobalSearch.md)).
 * L'icône **Paramètres** (roue dentée) à droite ouvre tous les [paramètres](../SettingUpAaps/Preferences.md).
 
-Sur un téléphone tenu à la verticale, la barre supérieure s'affiche au démarrage d'**AAPS**, puis se masque pour laisser plus de place à votre glycémie et aux graphiques :
+La barre du haut s'affiche quand **AAPS** démarre, puis se masque pour laisser plus de place à votre glycémie et aux graphiques :
 
 * **Tirez vers le bas** en haut de l'écran pour l'afficher à nouveau, **poussez vers le haut** pour la masquer. Elle reste affichée tant qu'une recherche est ouverte.
-* Quand elle est masquée, un petit bouton **menu** (☰) reste à gauche de la ligne de version, au-dessus du cercle de glycémie. Appuyez dessus pour ouvrir le menu : la barre supérieure revient derrière le menu, la recherche et les paramètres sont donc là quand vous le fermez.
+* Pendant qu'elle est masquée, un petit bouton **menu** (☰) reste à gauche de la pilule de profil, et un petit bouton **paramètres** (engrenage) à sa droite. Appuyez sur le bouton menu pour ouvrir le menu : la barre du haut revient derrière le menu, la recherche est donc là quand vous le fermez.
 * Le menu s'ouvre uniquement avec le bouton menu. Un balayage depuis le bord gauche de l'écran ne l'ouvre pas : vous pouvez ainsi faire glisser le graphique en arrière dans le temps sans ouvrir le menu par erreur.
 
-Sur un téléphone tenu à la verticale, votre glycémie, les puces à côté, la carte d'état [AAPSClient](../RemoteFeatures/AapsClient.md) et les [voyants d'état](#aaps-screens-status-lights) restent en haut de l'écran. Seuls les graphiques défilent en dessous.
+Sur un téléphone tenu à la verticale, votre glycémie, les valeurs à côté, la carte d'état [AAPSClient](../RemoteFeatures/AapsClient.md) et les [voyants d'état](#aaps-screens-status-lights) restent en haut de l'écran. Seuls les graphiques défilent en dessous.
 
-En mode paysage ou dans une petite fenêtre (écran partagé), les barres se masquent d'elles-mêmes après un moment. Tirez vers le bas en haut de l'écran pour les afficher, ou appuyez sur le petit bouton menu en haut à gauche de la colonne de glycémie.
+En mode paysage ou dans une petite fenêtre (écran partagé), la barre du haut se masque aussi d'elle-même après un moment. Tirez vers le bas en haut d'une colonne pour l'afficher à nouveau.
 
 (aaps-screens-profile--target)=
 
 ### Section B - Bloc d'état
 
+Le bloc d'état est le haut de l'écran principal :
+
+* La **pilule de profil** en haut affiche le [mode de fonctionnement](#AapsScreens-loop-status) et votre [profil actuel](#aaps-screens-current-profile).
+* Le **cercle de glycémie** affiche votre dernière glycémie, avec le mode de fonctionnement dessiné autour de son côté gauche.
+* À côté de la glycémie, l'**IA** et les **GA** sont affichés en grands chiffres.
+* En dessous, des pastilles plus petites montrent ce que la boucle fait avec l'[insuline maintenant](#aaps-screens-iob-cob-basal-sens), la [cible](#aaps-screens-target) et la [sensibilité](#aaps-screens-iob-cob-basal-sens).
+
+Sur un écran étroit ou avec une grande police système, l'IA, les GA et les pastilles passent sous le cercle de glycémie. Les pastilles gardent toujours leur texte entier : quand elles ne tiennent pas à côté de la glycémie, elles passent sur la ligne en dessous.
+
 #### Glycémie actuelle
 
-La dernière glycémie lue par votre MGC est affichée dans le grand cercle à gauche, avec la différence par rapport à la valeur précédente (delta) et l'âge de la valeur.
+La dernière glycémie lue par votre MGC est affichée dans le grand cercle à gauche, avec la différence par rapport à la valeur précédente (delta) et l'âge de la valeur. Quand la mesure est trop ancienne, la valeur de glycémie est barrée.
+
+L'anneau autour de la valeur montre la tendance : il forme une pointe dans la direction où va la glycémie. Une montée ou une baisse rapide (flèche double ou triple) est dessinée avec deux traits.
 
 Quand une nouvelle mesure arrive, un fin anneau gris à l'intérieur de l'anneau de glycémie grandit dans le sens des aiguilles d'une montre à partir du haut pendant qu'**AAPS** calcule. Quand il est complet, l'IA, les GA et les prédictions sont à jour avec cette mesure.
-
-Les puces à côté du cercle de glycémie n'ont pas de fond coloré : l'état est indiqué par l'icône et le texte. Une puce avec une heure de fin (un mode de fonctionnement temporaire, un changement de profil, une cible temporaire, un débit basal temporaire) reçoit une piste pâle, et une teinte plus foncée la recouvre à mesure que le temps passe, comme une barre de progression. Seul un problème est affiché sur un fond coloré : pas de profil, boucle suspendue ou pompe déconnectée.
 
 La couleur de la glycémie reflète sa position par rapport à la [fourchette](#Preferences-range-for-visualization) définie.
 
@@ -55,18 +64,27 @@ La couleur de la glycémie reflète sa position par rapport à la [fourchette](#
 
 ![État de la boucle](../images/main/main_loop_status.png)
 
-À côté du cercle de glycémie, une icône montre le mode de fonctionnement de la boucle (de haut en bas sur l'image) :
+Le mode de fonctionnement de la boucle est affiché à deux endroits :
 
-1. Cercle vert = [boucle fermée](#KeyAapsFeatures-ClosedLoop), la boucle fonctionne
-2. Cercle violet avec ligne pointillée = [arrêt glycémie basse (AGB)](#KeyAapsFeatures-LGS)
-3. Cercle bleu avec ligne pointillée = [boucle ouverte](#KeyAapsFeatures-OpenLoop)
-4. Cercle rouge avec une croix = boucle désactivée (arrêtée de façon permanente)
-5. Icône pause rouge = boucle suspendue (arrêtée temporairement, mais l'insuline basale est injectée) - le temps restant est affiché à côté de l'icône
-6. Cercle gris avec une prise = pompe déconnectée (temporairement aucune insuline injectée) - le temps restant est affiché à côté de l'icône
+* **Autour du cercle de glycémie** : une flèche en tirets monte le long du côté gauche du cercle, dans la couleur du mode. Quand la boucle ne fonctionne pas (suspendue, déconnectée ou désactivée), un symbole pause remplace la pointe de la flèche. Pendant qu'**AAPS** calcule après une nouvelle mesure, une lumière se déplace le long de la flèche.
+* **Au début de la pilule de profil** : en [boucle fermée](#KeyAapsFeatures-ClosedLoop), la pilule n'affiche rien de plus que votre profil, car le cercle de glycémie montre déjà la boucle. Dans tout autre mode, vous voyez le nom du mode, son temps restant s'il en a un, et un badge de [scénario](../DailyLifeWithAaps/Scenes.md) si un scénario l'a démarré. Une boucle suspendue ou une pompe déconnectée est affichée sur un fond coloré.
 
-Quand les [SMB](#Open-APS-features-super-micro-bolus-smb) sont activés, un petit triangle bleu est dessiné dans le coin de l'icône du mode de fonctionnement.
+Les couleurs des modes de fonctionnement :
 
-Appuyez sur l'icône pour ouvrir la boîte de dialogue Boucle. Le contenu de la boîte de dialogue dépend de l'état actuel :
+1. Vert = [boucle fermée](#KeyAapsFeatures-ClosedLoop), la boucle fonctionne
+2. Violet = [arrêt glycémie basse (AGB)](#KeyAapsFeatures-LGS)
+3. Bleu = [boucle ouverte](#KeyAapsFeatures-OpenLoop)
+4. Rouge = boucle désactivée (ne fonctionne pas, de façon permanente)
+5. Rouge, avec un symbole pause = boucle suspendue (mise en pause temporaire, mais l'insuline basale est injectée) - le temps restant est affiché dans la pilule
+6. Gris, avec un symbole pause = pompe déconnectée (temporairement aucune injection d'insuline) - le temps restant est affiché dans la pilule
+
+En boucle fermée, un petit triangle en bas de la flèche autour du cercle de glycémie montre l'état des [SMB](#Open-APS-features-super-micro-bolus-smb). C'est le même triangle que celui des SMB dans le graphique :
+
+* triangle **plein** : les SMB sont activés et peuvent être injectés maintenant
+* triangle **vide (contour seul)** : les SMB sont activés dans vos paramètres, mais quelque chose ne les autorise pas maintenant (par exemple un objectif pas encore atteint, ou une pompe qui ne peut pas injecter de SMB)
+* **pas de** triangle : les SMB sont désactivés
+
+Appuyez sur le **cercle de glycémie**, ou sur le mode de fonctionnement au début de la pilule, pour ouvrir la boîte de dialogue Boucle. Le contenu de la boîte de dialogue dépend de l'état actuel :
 
 * Quand la boucle est **en cours d'exécution** (fermée, ouverte ou AGB), vous pouvez changer le mode de fonctionnement (Boucle Fermée, Arrêt Glycémie Basse, Boucle Ouverte ou Désactiver la Boucle), **suspendre** la boucle ou **déconnecter** la pompe pour une durée choisie.
 * Quand la boucle est **désactivée**, vous pouvez la réactiver en choisissant un mode de fonctionnement, ou déconnecter la pompe.
@@ -109,11 +127,11 @@ Boucle Désactivée :
 
 ![Écran principal avec la boucle désactivée](../images/main/main_screen_loop_disabled.png)
 
-Boucle suspendue (le temps restant est affiché à côté de l'icône) :
+Boucle suspendue — le temps restant est affiché dans la pilule :
 
 ![Écran principal avec la boucle suspendue](../images/main/main_screen_loop_suspended.png)
 
-Pompe déconnectée (le temps restant est affiché à côté de l'icône). Les boutons de traitement restent dans la barre QuickLaunch, vous pouvez donc toujours enregistrer de l'insuline injectée avec un stylo ou des glucides :
+Pompe déconnectée — le temps restant est affiché dans la pilule. Les boutons de traitement restent dans la barre QuickLaunch, vous pouvez donc toujours enregistrer de l'insuline injectée avec un stylo ou des glucides :
 
 ![Écran principal avec la pompe déconnectée](../images/main/main_screen_pump_disconnected.png)
 
@@ -132,11 +150,11 @@ Une confirmation est demandée après chaque choix.
     
     Le signe d'avertissement rouge vous demande d'agir tout de suite : vous recevez des **données de glycémie en double**, ce qui empêche la boucle de bien faire son travail. **AAPS** ne peut pas calculer la tendance de votre glycémie de façon fiable avec des valeurs en double, il arrête donc les corrections.
     
-    Si votre boucle était fermée, **AAPS** la passe en mode [Arrêt Glycémie Basse (AGB)](#KeyAapsFeatures-LGS) : l'icône de la boucle devient violette.
+    Si votre boucle était fermée, **AAPS** la passe en mode [Arrêt Glycémie Basse (AGB)](#KeyAapsFeatures-LGS) : la flèche autour du cercle de glycémie devient violette et la pilule affiche **AGB**.
     
       ![Données de glycémie en double : icône de boucle AGB et raccourci de la source de glycémie avec un badge d'avertissement rouge](../images/bg_warn_red.png)
     
-    Appuyez sur l'icône de la boucle : la carte **Restrictions** en haut vous en donne la raison : « BgQualityCheck : Mode AGB en raison des valeurs en double dans la source de glycémie ».
+    Appuyez sur le cercle de glycémie : la carte **Restrictions** en haut vous dit pourquoi : « BgQualityCheck: Mode AGB en raison des valeurs en double dans la source de glycémie ».
     
       ![Boîte de dialogue du mode de fonctionnement : AGB en raison des valeurs en double](../images/main/bg_doubled_constraint.png)
     
@@ -163,7 +181,7 @@ Cependant, quand il y a beaucoup de doublons, il peut être plus facile de
 
     {admonition} Repassez vous-même en Boucle Fermée
     :class: important
-    **AAPS** ne revient pas tout seul en **Boucle Fermée** une fois les doublons supprimés. Appuyez sur l'icône de la boucle sur l'écran principal et choisissez à nouveau **Boucle Fermée**.
+    **AAPS** ne revient pas tout seul en **Boucle Fermée** une fois les doublons supprimés. Appuyez sur le cercle de glycémie de l'écran principal et choisissez à nouveau **Boucle Fermée**.
 
 ##### Données de glycémie plates
 
@@ -173,30 +191,36 @@ Avec certaines sources de glycémie (Libre 1, AiDEX, Glutec, Medtronic et les so
 
 Quand les valeurs arrivent à des intervalles irréguliers ou que certaines manquent, **AAPS** recalcule des valeurs toutes les 5 minutes à partir des valeurs qu'il a. Cela arrive par exemple après un changement de capteur, ou avec les capteurs Libre, dont l'horaire se décale d'une ou deux minutes toutes les quelques heures. La boucle continue de fonctionner et vous n'avez rien à faire. **AAPS** 4 n'affiche plus de signe d'avertissement jaune pour cela.
 
+(aaps-screens-current-profile)=
+
 #### Profil actuel
 
-Le profil actuel est affiché à côté de l'icône en forme d'étoile.
+Le profil actuel est affiché dans la pilule en haut, à côté de l'icône étoile.
 
-Appuyez sur le nom du profil pour ouvrir l'[écran Profil](#aaps-screens-profile), où vous pouvez voir les détails du profil et [passer d'un profil à un autre](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Appuyez sur le nom du profil pour ouvrir l'[écran Profil](#aaps-screens-profile), où vous pouvez voir les détails du profil et [passer d'un profil à un autre](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Pendant qu'un [scénario](../DailyLifeWithAaps/Scenes.md) est en cours, l'appui ouvre à la place le panneau **Scénarii**, où vous changez le pourcentage du profil du scénario (voir [Modifier le scénario en cours](#scenes-change-running)).
 
 Pour **changer le pourcentage du profil** (et sa durée), appuyez sur le nom du profil, puis sur le bouton rond **▶** (Activer) en bas à droite de l'écran Profil. Dans **AAPS** 3.x, cet écran s'ouvrait avec un appui long sur le nom du profil ; dans **AAPS** 4, un appui long ne fait rien. Étape par étape : [Changer le pourcentage du profil](#ProfileSwitch-change-percentage).
 
 ![Profil avec un changement de profil actif](../images/main/main_profile_switch.png)
 
 1. Affichage classique avec activation standard du profil.
-2. Changement de profil avec un pourcentage spécifique de 90 % et une durée restante de 9 minutes — l'icône étoile devient jaune pendant qu'un changement de profil temporaire est en cours, et une teinte plus foncée recouvre la puce à mesure que son temps passe.
+2. Changement de profil avec un pourcentage de 90 % et une durée restante de 9 minutes — l'étoile et le nom du profil deviennent jaunes pendant qu'un changement de profil temporaire est en cours, et une teinte plus sombre avance sur la pilule à mesure que son temps passe.
 3. Changement de profil avec un décalage horaire de 1 heure et une durée restante de 9 minutes.
+
+(aaps-screens-target)=
 
 #### Cible
 
 ![Durée restante de la Cible temporaire](../images/main/main_temp_target.png)
 
-La glycémie cible actuelle est affichée sous le nom du profil.
+La glycémie cible actuelle est affichée dans la pastille de cible, sous l'IA et les GA.
 
-Un appui court sur la cible ouvre l'écran **[Cible temporaire](../DailyLifeWithAaps/TempTargets.md)**.
+Appuyez sur la pastille de cible pour ouvrir l'écran **[Cible Temp](../DailyLifeWithAaps/TempTargets.md)**. Pendant qu'un [scénario](../DailyLifeWithAaps/Scenes.md) est en cours, l'appui ouvre à la place le panneau **Scénarii**, où vous changez la cible du scénario (voir [Modifier le scénario en cours](#scenes-change-running)).
 
 1. Affichage normal : la plage cible définie dans votre profil.
 2. Si une cible temporaire est définie, la puce affiche l'icône du préréglage utilisé dans sa couleur, et le temps restant en minutes entre parenthèses.
+
+Les pastilles n'ont pas de fond coloré. La pastille de cible temporaire prend un fond léger pendant qu'une cible temporaire est en cours, et une teinte plus sombre avance dessus à mesure que le temps passe, comme une barre de progression.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -217,19 +241,21 @@ Si **AAPS** détecte une résistance ou une sensibilité, la cible change par ra
 
 ![IA, GA, basal et sensibilité](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Seringue**: insuline active (IA) - quantité d'insuline active dans votre corps  
-    L'insuline active serait à zéro si seule votre basale standard était en cours et qu'il ne restait pas d'insuline des bolus précédents. 
+1. **IA**: insuline active - quantité d'insuline active dans votre corps, affichée en grand chiffre à côté de la glycémie  
+    La valeur d'insuline active serait de zéro si seul votre débit basal standard fonctionnait et qu'il ne restait pas d'insuline des bolus précédents. 
     * L'IA peut être négative s’il y a eu récemment des périodes de basal réduit.
-    * Appuyez sur la puce pour voir la répartition entre l'insuline des bolus et l'insuline basale (première boîte de dialogue sur l'image, ici avec une IA négative après une période de basale réduite)
-2. **Épi** : [glucides actifs (GA)](../DailyLifeWithAaps/CobCalculation.md) - glucides que vous avez mangés et qui ne sont pas encore absorbés
-3. La puce **débit basal temporaire** affiche le basal qu'**AAPS** délivre actuellement : seulement son icône quand le basal du profil est en cours, ou un pourcentage du basal de votre profil (par exemple **140 %**) quand un débit basal temporaire est actif
-4. La **ligne du pourcentage** montre la sensibilité actuelle ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Quand la boucle change votre SI, la ligne montre aussi la SI du profil, une flèche et la SI que la boucle utilise maintenant, par exemple « 80% 2.0 ↗ 2.5 ». Appuyez dessus pour voir la valeur Autosens et la SI effective (deuxième boîte de dialogue sur l'image). Si la boucle utilise une autre valeur que le dernier résultat d'Autosens (par exemple parce qu'une cible temporaire change votre sensibilité), la boîte de dialogue affiche aussi cette valeur comme **Autosens dans l'algorithme**. Quand Autosens est désactivé, la boucle garde la SI de votre profil et aucune SI effective n'est affichée.
+    * Appuyez sur l'IA pour voir la répartition entre insuline de bolus et insuline basale (première boîte de dialogue de l'image — ici avec une IA négative après une période de basal réduit)
+2. **GA**: [glucides actifs](../DailyLifeWithAaps/CobCalculation.md) - glucides que vous avez mangés et qui ne sont pas encore absorbés, affichés en grand chiffre à côté de l'IA 
+    * Les glucides que vous avez saisis pour plus tard ne sont pas encore comptés dans les GA. Ils sont affichés à la place du nom GA, par exemple **50 g plus tard**.
+    * **absorption lente** sous la valeur de GA signifie que vos glucides ont été absorbés plus lentement que ce qu'**AAPS** attend pendant plus d'un quart de la dernière heure ; les GA peuvent donc être trop élevés. C'est la même règle que l'[avertissement de l'assistant bolus](#AapsScreens-wrong-cob-detection).
+3. La pastille **insuline maintenant** montre ce que la boucle fait avec l'insuline maintenant : une petite icône, le débit basal temporaire en pourcentage du débit basal de votre profil (**100%** quand le débit basal du profil est en cours), et le SMB injecté par la dernière exécution de la boucle, par exemple **0% +0,4 U**. L'icône est une petite zone d'IA avec une flèche à côté. Quand la boucle ajoute de l'insuline (plus de basal, ou un SMB), la zone monte et la flèche pointe vers le **haut**. Quand la boucle retire de l'insuline (moins de basal), la zone descend et la flèche pointe vers le **bas**. Sans changement, la zone est plate et pâle, et un signe égal remplace la flèche.
+4. La pastille **sensibilité** affiche le résultat d'[Autosens](#Open-APS-features-autosens) en mots : **Résistant +5%** quand l'insuline agit moins fort que ce que votre profil attend (la boucle en utilise plus), **Sensible −10%** quand elle agit plus fort (la boucle en utilise moins), **Normal** quand l'écart avec votre profil est de moins de 5 %, et **Désactivé** quand Autosens est désactivé ou n'a pas encore de résultat. Appuyez dessus pour les détails (deuxième boîte de dialogue de l'image) : la boîte de dialogue commence par une phrase simple, par exemple *L'effet de l'insuline est environ 5% plus faible que ce que votre profil attend. La boucle utilise environ 5% de plus.*, puis affiche la valeur Autosens, la SI du profil et la SI effective. Avec la [SI dynamique](../DailyLifeWithAaps/DynamicISF.md), elle vous rappelle que la SI utilisée change aussi avec votre glycémie. Si la boucle utilise une autre valeur que le dernier résultat d'Autosens (par exemple parce qu'une cible temporaire change votre sensibilité), la boîte de dialogue affiche aussi cette valeur comme **Autosens dans l'algorithme**.
 
-La boîte de dialogue IA, ouverte en appuyant sur la puce IA :
+La boîte de dialogue IA, ouverte en appuyant sur l'IA :
 
 ![Boîte de dialogue IA avec l'IA des bolus et l'IA de la basale](../images/main/main_chip_iob.png)
 
-Appuyez sur la puce débit basal temporaire pour voir le débit basal temporaire en cours, quand il a démarré et depuis combien de temps il est en cours :
+Appuyez sur la pastille insuline maintenant pour voir le débit basal temporaire en cours, quand il a démarré et depuis combien de temps il fonctionne :
 
 ![Boîte de dialogue Basale temporaire](../images/main/main_chip_temp_basal.png)
 
@@ -237,9 +263,9 @@ Appuyez sur la puce débit basal temporaire pour voir le débit basal temporaire
 
 #### Glucides requis
 
-![Glucides requis affichés dans la puce GA](../images/main/main_screen_carbs_required.png)
+![Glucides requis affichés au-dessus de la valeur de GA](../images/main/main_screen_carbs_required.png)
 
-Des suggestions de glucides sont données lorsque l'algorithme détecte que des glucides supplémentaires sont nécessaires.
+Des suggestions de glucides sont données lorsque l'algorithme détecte que des glucides supplémentaires sont nécessaires. La quantité, par exemple **45 g requis**, prend la place du nom GA au-dessus de la valeur de GA. Si vous avez aussi saisi des glucides pour plus tard, ce sont les glucides requis qui sont affichés, car c'est ce qu'il faut faire maintenant.
 
 Cela se produit quand l'algorithme oref pense qu'il ne suffira pas de mettre la basale à zéro et que vous aurez besoin de vous resucrer.
 
@@ -292,14 +318,15 @@ Le graphique montre votre glycémie telle qu'elle est lue par votre capteur de g
 
 Faites glisser et pincez le graphique pour zoomer, afin de changer la période visible.
 
-La **Ligne BASSE** et la **Ligne HAUTE** de votre [fourchette de visualisation](#Preferences-range-for-visualization) sont des bandes rouge et jaune douces. La grille est dessinée en points pâles.
+La zone verte montre votre [fourchette de visualisation](#Preferences-range-for-visualization), entre la Ligne BASSE et la Ligne HAUTE. La grille est dessinée en points pâles. Une valeur de glycémie dessinée comme un anneau, et non comme un point plein, est une estimation qu'**AAPS** a ajoutée pour combler un trou entre deux mesures ; sa couleur montre toujours si elle est basse, dans la cible ou haute.
 
 Ces informations sont aussi affichées sur ce graphique :
 
-* Basal : dessiné en bas du graphique, sous la bande BASSE (voir [Basales](#aaps-screens-basals) ci-dessous)
+* Basal : dessiné en bas du graphique, sous la Ligne BASSE (voir [Basales](#aaps-screens-basals) ci-dessous)
 * Bolus manuels : triangle bleu juste au-dessus de la courbe de glycémie, pointé vers le bas sur la valeur de ce moment, avec la quantité d'insuline
 * Saisies de glucides : triangle orange juste sous la courbe de glycémie, pointé vers le haut sur la valeur, avec la quantité de glucides. Un repas saisi avec son bolus ressemble à un seul repère, coupé en deux par la valeur.
 * Les triangles ont trois tailles (petit, moyen, grand), selon la quantité comparée à la plus grande de la journée. S'il n'y a pas de valeur de glycémie à ce moment (trou du capteur), le triangle est dessiné en bas du graphique.
+* La quantité d'un bolus est écrite au-dessus de son triangle, et la quantité de glucides sous son triangle. Quand les marqueurs sont trop proches les uns des autres, une quantité peut ne pas être affichée : faites un appui long sur le graphique pour la voir.
 * [SMB](#Open-APS-features-super-micro-bolus-smb) : petits triangles d'un bleu plus pâle, posés sur le bord inférieur du graphique et pointant vers le haut
 * Contrôles de glycémie et étalonnages : dessinés à leur propre valeur mesurée, avec leur valeur et une ligne pointillée jusqu'à la courbe du capteur, pour que vous puissiez les comparer
 * Cible définie dans le profil ou modifiée par une cible temporaire : bande gris doux
@@ -309,7 +336,8 @@ Une fine bande au-dessus du graphique de glycémie affiche :
 
 * État de la boucle : une couleur claire quand le [mode de fonctionnement](#AapsScreens-loop-status) est autre que la boucle fermée : bleu = boucle ouverte, violet = AGB, rouge = boucle désactivée, jaune = boucle suspendue, gris = pompe déconnectée, orange = superbolus. L'historique de ces changements est listé dans [Mode de fonctionnement](#AapsScreens-running-mode)
 * Les événements tels que les notifications, l'activité physique ou les remarques, sous forme d'icônes grises. Les icônes qui se chevaucheraient deviennent une seule icône avec le nombre d'événements. Appuyez sur une icône ou une couleur pour voir de quoi il s'agit.
-* Des points le long du bas de la bande, là où **AAPS** a dû estimer l'absorption des glucides (repli du calcul des GA, voir [Calcul GA](../DailyLifeWithAaps/CobCalculation.md))
+
+Les points qui montrent où **AAPS** a dû estimer l'absorption des glucides (solution de repli des GA, voir [Calcul GA](../DailyLifeWithAaps/CobCalculation.md)) sont sur la ligne des GA du graphique GA.
 
 Appuyez sur un **contrôle de glycémie** dans le graphique pour voir sa valeur, et sa remarque si vous en avez écrit une.
 
@@ -411,7 +439,7 @@ Pour des exemples concrets de cette logique de décision avec de vraies captures
 
 #### Basales
 
-Le basal est dessiné en bas du graphique de glycémie, dans un bleu plus pâle, de façon à rester sous la bande BASSE : le basal le plus élevé visible atteint un peu plus de la moitié de la Ligne BASSE.
+Le basal est dessiné en bas du graphique de glycémie, dans un bleu plus pâle, pour qu'il reste sous la Ligne BASSE : le basal le plus élevé affiché arrive un peu au-dessus de la moitié de la Ligne BASSE.
 
 Une ligne **bleue continue** indique le débit de basal de votre pompe et reflète l'injection réelle au fil du temps. La zone en dessous est légèrement remplie.
 
@@ -575,7 +603,7 @@ La barre de navigation du bas donne accès à :
     
     ![Feuille Traitements](../images/v4/Screens/treatments_sheet.png)
 
-* **Scénarii** : affiché seulement si vous avez au moins un [scénario](../DailyLifeWithAaps/Scenes.md) ou une règle d'**Automatisation** marquée comme **Actions utilisateur**. Il ouvre une feuille depuis laquelle vous pouvez les démarrer ; les éléments qui ne peuvent pas démarrer maintenant sont grisés, avec la raison. Le **crayon** en haut de la feuille ouvre **Gestion → Scénarii**.
+* **Scénarii** — ouvre un panneau avec le scénario en cours ou le [scénario Temporaire](#scenes-ongoing) en haut, puis vos [scénarios](../DailyLifeWithAaps/Scenes.md) et les règles d'**Automatisation** marquées **Actions utilisateur**. Vous les démarrez depuis ici ; les éléments qui ne peuvent pas démarrer maintenant sont grisés, avec la raison. Le **crayon** en haut de la feuille ouvre **Gestion → Scénarii**.
 
 * **Gestion** : le centre de tout ce que vous gérez dans **AAPS** : Profil, Paramètres Insuline, Cible Temp, Assistant Rapide, Scénarii, Automatisation, Aliments, Rotation du site, Pompe et Clients autorisés. En dessous se trouvent les actions sur les appareils et la basale, comme Insertion Capteur et Basal Temp. Certains éléments apparaissent seulement s'ils concernent votre configuration. Par exemple, Amorcer/Remplir et le changement de pile dépendent de votre pompe, et Basal Temp, Bolus Étendu et les saisies Careportal sont masqués en [Mode simple](#preferences-simple-mode) :
     
@@ -593,9 +621,7 @@ Une **bulle de notification** peut apparaître au-dessus de la barre du bas, à 
 
 Appuyez sur la bulle pour ouvrir le panneau **Notification**. Chaque message affiche l'heure à laquelle il est apparu. Appuyez sur **Fermer** sous un message pour le supprimer ; certains messages ont un autre bouton à la place, qui vous amène au paramètre qui demande votre attention.
 
-![Panneau de notification avec un message et son bouton Fermer](../images/main/notification_panel.png)
-
-![Panneau de notification](../images/main/main_notification_panel.png)
+![Panneau de notification avec un message et son bouton Fermer](../images/main/main_notification_panel.png)
 
 (bolus-wizard)= (aaps-screens-bolus-wizard)=
 

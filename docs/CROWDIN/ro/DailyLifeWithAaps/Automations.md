@@ -272,11 +272,25 @@ niciunul
 
 * niciunul. Cât timp condițiile unei reguli cu această acțiune sunt adevărate, **AAPS** nu verifică regulile aflate sub ea în listă. Imediat ce condițiile ei sunt din nou false, regulile de dedesubt sunt verificate ca de obicei. Adăugați-o la o regulă care trebuie să aibă prioritate față de regulile de sub ea (vedeți [ordinea Automatizărilor](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Acțiuni:** **Rulați scenariul**, **Activați scenariul**, **Dezactivați scenariul** (în grupul **Scenarii**)
+**Acțiuni:** **Rulați scenariul**, **Opriți scenariul**, **Activați scenariul**, **Dezactivați scenariul** (în grupul **Scenarii**)
 
 **Opțiuni:**
 
-* selectați [scenariul](Scenes.md) de rulat, de activat sau de dezactivat.
+* selectați [scenariul](Scenes.md) de rulat, oprit, activat sau dezactivat.
+* **Opriți scenariul** încheie scenariul selectat numai dacă el este scenariul care rulează acum. Dacă rulează alt scenariu, acesta nu este atins, iar regula este sărită cât timp scenariul selectat nu rulează. Scenariul se încheie ca și cum l-ați fi oprit dumneavoastră: scenariul lui de continuare nu este pornit.
+* Cât timp rulează un [scenariu](Scenes.md), ținta temporară și profilul îi aparțin. Acțiunile care pornesc sau opresc o țintă temporară, schimbă profilul sau schimbă procentajul profilului au atunci nevoie de „niciun scenariu nu rulează”, cu excepția cazului în care o acțiune **Opriți scenariul** se află înaintea lor în aceeași regulă.
+
+(Automations-order-of-actions)=
+### Ordinea acțiunilor într-o regulă
+
+Acțiunile unei reguli rulează în ordinea din listă. Când o regulă are mai multe acțiuni, fiecare acțiune are un mâner: apăsați-l și țineți-l apăsat pentru a trage acțiunea în sus sau în jos.
+
+Ordinea contează pentru **Precondițiile** pe care **AAPS** le adaugă unei reguli. O acțiune anterioară poate încheia ceea ce o acțiune ulterioară are nevoie să fie încheiat:
+
+* *Opriți ținta temporară*, apoi *Porniți o țintă temporară*: regula rulează și cât timp o țintă temporară este activă, deoarece prima acțiune o încheie.
+* *Opriți scenariul*, apoi *Rulați scenariul* (sau o acțiune de țintă temporară sau de profil): regula rulează și cât timp rulează primul scenariu. Astfel, o singură regulă poate trece de la un scenariu la altul.
+
+Precondițiile afișate sub regulă se actualizează la fiecare mutare. Fiecare precondiție este verificată din nou chiar înainte de rularea acțiunii ei. Dacă o acțiune anterioară nu a reușit ce era necesar, regula se oprește acolo, iar [jurnalul Automatizării](#Automations-automation-logs) spune de ce, de exemplu *Oprit, nu este adevărat acum: Ținta temporară nu există*.
 
 După adăugarea „Acțiunii”, valorile implicite trebuie schimbate la numărul dorit, apăsând pe ele și ajustându-le.
 
@@ -366,6 +380,8 @@ Capturi de ecran care detaliază declanșatoarele automatizării:
 
 Notă: execuția exportului va fi înregistrată în Careportal
 
+Acțiunea așteaptă până când exportul a ajuns în fiecare loc pe care l-ați ales (local, stocare cloud sau ambele). Dacă un loc eșuează, acțiunea eșuează, iar mesajul spune care, de exemplu „*Setările au fost exportate local, dar exportul în stocarea cloud A EȘUAT!*”.
+
 ### Exporturi fără intervenție: activarea pompei (doar pompe de tip patch)
 
 Capturi de ecran care detaliază declanșatoarele automatizării:
@@ -377,6 +393,7 @@ Capturi de ecran care detaliază declanșatoarele automatizării:
 Notă: execuția exportului va fi înregistrată în Careportal. Notă: Automatizarea nu se va declanșa **deloc** dacă nu ați făcut mai întâi un export manual al setărilor. Vedeți [Setări → Mentenanță](#preferences-maintenance-settings) pentru activarea corectă a exportului setărilor fără intervenție.
 
 
+(Automations-automation-logs)=
 ## Jurnalele Automatizării
 
 **AAPS** afișează un jurnal al celor mai recente evenimente **Automatizare** în partea de jos a ecranului **Automatizare**, sub reguli. Folosiți-l pentru a verifica dacă regulile dumneavoastră s-au declanșat când v-ați așteptat.

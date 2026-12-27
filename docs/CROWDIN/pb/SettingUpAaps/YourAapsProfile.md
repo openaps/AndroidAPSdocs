@@ -290,7 +290,7 @@ O [Assistente de perfil](#aaps-screens-profile-helper) (menu ☰ → **Assistent
 
 **O Assistente de perfil serve para ajudar você a encontrar o perfil inicial para a sua criança. Mesmo sendo baseado em conjuntos de dados de dois hospitais diferentes, converse sempre com a sua equipe médica antes de usar um novo perfil!**
 
-O Assistente de perfil oferece conjuntos de dados de dois hospitais diferentes para encontrar o perfil inicial para a sua criança, até 18 anos.
+O Assistente de perfil oferece conjuntos de dados de dois hospitais diferentes para encontrar o perfil inicial para a sua criança, até 18 anos. Se você informar uma idade acima de 18 anos, é usado o perfil de 18 anos, e o peso não é pedido: informe a TDD.
 
 ![Assistente de perfil para crianças 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

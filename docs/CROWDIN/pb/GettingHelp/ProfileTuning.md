@@ -1,4 +1,5 @@
-# Ajustar o perfil do AAPS
+(tweaking-the-aaps-profile)=
+# Guia de ajuste do perfil
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Observe também:
 Significa que a refeição foi digerida e que não há mais carboidratos no seu corpo.
 
 O **AAPS** pode indicar [COB=0 enquanto você ainda tem carboidratos ativos](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **O COB chega a 0 cedo demais**
+
+Se o COB chega a 0 enquanto a sua glicose ainda sobe por causa da refeição, e você vê pontos laranja no gráfico de COB, o **AAPS** retirou os carboidratos com a [absorção mínima de carboidratos](#cob-calculation-oref1), mais rápido do que você os absorveu.
+
+- Verifique primeiro o seu IC e o seu ISF: veja [Por que o algoritmo não detecta o COB corretamente?](#cob-calculation-why-not-detected).
+- Para uma refeição de absorção lenta, os [carboidratos estendidos](../DailyLifeWithAaps/ExtendedCarbs.md) distribuem os carboidratos ao longo de várias horas.
+- Você pode diminuir o **Impacto mínimo de carboidratos em 5 min do SMB** (veja [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Leia primeiro o aviso abaixo.
+- **Sensibilidade AAPS** e **Média ponderada da Sensibilidade** calculam o mínimo a partir do tamanho de cada refeição. Mas só a **Sensibilidade Oref1** detecta refeições não anunciadas (UAM): veja [Detecção de sensibilidade](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Um valor **alto demais** leva o COB a zero cedo demais. O loop então dá menos insulina, e a sua glicose pode ficar alta por algum tempo.
+- Um valor **baixo demais** mantém o COB por horas depois que os carboidratos já foram absorvidos. O loop então dá insulina para carboidratos que não existem mais, o que pode causar hipoglicemia. Este é o caso mais perigoso.
+
+Mude o valor em passos pequenos e observe o seu COB e a sua glicose depois das refeições por vários dias.
+```
 
 ## Definições do [Perfil](../SettingUpAaps/YourAapsProfile.md)
 

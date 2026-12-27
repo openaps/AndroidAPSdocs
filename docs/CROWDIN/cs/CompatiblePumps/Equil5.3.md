@@ -18,7 +18,15 @@ Tento návod popisuje nastavení inzulínové pumpy Equil.
 ## Hardwarové a softwarové požadavky
 * **Kompatibilní hardware Equil**
 
-  Aktuálně jsou podporovány verze Equil 5.3 a 5.4.
+  **AAPS** podporuje pumpy uvedené v této tabulce. Při párování pumpy kontroluje sériové číslo a verzi firmwaru:
+
+  | Sériové číslo začíná na | Firmware       |
+  | ----------------------- | -------------- |
+  | A, D, 0, 1 nebo 3       | 5.3 nebo vyšší |
+  | A                       | 2.x            |
+  | 6, 7, 8 nebo 9          | 1.0 nebo vyšší |
+
+  Každá jiná pumpa je při párování odmítnuta se zprávou „*AAPS nepodporuje tuto pumpu nebo verzi jejího firmwaru*“. Pokud je taková pumpa už spárovaná, běží dál, ale **AAPS** zobrazí stejnou zprávu, když zahájíte výměnu zásobníku, a plnění nespustí.
 
 * **AAPS** sestavené a nainstalované podle návodu [Sestavení AAPS](../SettingUpAaps/BuildingAaps.md)
 

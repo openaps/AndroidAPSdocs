@@ -22,6 +22,7 @@
 
 Въглехидратите се усвояват и по описаните по-долу методи, в зависимост от това кой алгоритъм за чувствителност е избран в **AAPS** на потребителя.
 
+(cob-calculation-oref1)=
 ## Чувствителност към въглехидрати – Oref1
 
 Неусвоените въглехидрати се премахват след зададеното време:
@@ -35,12 +36,17 @@
 Екранната снимка по-горе е от по-стара версия на **AAPS** – в **AAPS** 4 графиките изглеждат малко по-различно, но графиката на **COB** съдържа същата информация.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Чувствителност към въглехидрати – WeightedAverage
 
 Усвояването се изчислява така, че след зададеното време COB = 0:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Ако вместо стойността, изчислена от отклоненията на **КЗ**, се използва минималното усвояване на въглехидрати (min_5m_carbimpact), на графиката на **COB** се появява оранжева точка.
 
@@ -65,13 +71,15 @@
 - Внимавайте да не предозирате и да не натрупвате инсулин!
 
 
+(cob-calculation-why-not-detected)=
 ### Защо алгоритъмът не открива правилно COB?
 
 Причината може да е:
 - Възможно е потребителят да е надценил въглехидратите при въвеждането им.
 - Физическа активност / упражнения след предишното хранене.
 - I:C трябва да се коригира.
-- Стойността на min_5m_carbimpact е грешна (препоръчителната е 8 при SMB, 3 при AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Стойността за [min_5m_carbimpact](#Preferences-min_5m_carbimpact) е грешна (по подразбиране е 8 при SMB и 3 при AMA).
 
 
 ## Ръчна корекция на въведените въглехидрати

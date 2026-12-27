@@ -22,6 +22,7 @@ Jos esimerkiksi käyttäjän **profiilin** **ISF** on 100 ja **I:C** on 5, käyt
 
 Hiilihydraatit imeytyvät myös alla kuvatuilla tavoilla sen mukaan, mikä herkkyysalgoritmi käyttäjän **AAPS**:ssä on valittu.
 
+(cob-calculation-oref1)=
 ## Hiilihydraattiherkkyys - Oref1
 
 Imeytymättömät hiilihydraatit poistetaan laskennasta määritetyn ajan jälkeen:
@@ -35,12 +36,17 @@ Imeytymättömät hiilihydraatit poistetaan laskennasta määritetyn ajan jälke
 Yllä oleva kuvakaappaus on aiemmasta **AAPS**-versiosta - **AAPS** 4:ssä kuvaajat näyttävät hieman erilaisilta, mutta **COB**-kuvaaja näyttää samat tiedot.
 ```
 
+Kun käytössä on Oref1, **AAPS** vähentää COB:stä 5 minuutin välein vähintään [min_5m_carbimpact](#Preferences-min_5m_carbimpact)-arvon verran. Aterian COB on siis nollassa viimeistään tämän ajan kuluttua: hiilihydraatit × hiilihydraattiherkkyyskerroin ÷ min_5m_carbimpact × 5 minuuttia.
+
+Jos esimerkiksi hiilihydraatteja on 15 g, hiilihydraattiherkkyyskerroin on 6,4 mg/dL grammaa kohden ja min_5m_carbimpact on 8, COB on nollassa viimeistään 15 × 6,4 ÷ 8 × 5 = 60 minuutin kuluttua. Jos ateria imeytyy tätä hitaammin, COB näyttää arvoa 0 ennen kuin kaikki hiilihydraatit ovat imeytyneet.
 
 ## Hiilihydraattiherkkyys - WeightedAverage
 
 Imeytyminen lasketaan niin, että COB = 0 määritetyn ajan jälkeen:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Kun käytössä on Sensitivity AAPS tai Sensitivity WeightedAverage, hiilihydraattien vähimmäisimeytyminen ei ole kiinteä arvo. **AAPS** jakaa kunkin aterian hiilihydraatit asetuksella **Imeytymisen enimmäisaika**. Jos esimerkiksi hiilihydraatteja on 15 g ja **Imeytymisen enimmäisaika** on 6 tuntia, hiilihydraatit vähenevät vähintään 2,5 g tunnissa.
 
 Jos **verensokerin** poikkeamista lasketun arvon sijaan käytetään hiilihydraattien vähimmäisimeytymistä (min_5m_carbimpact), **COB**-kuvaajaan ilmestyy oranssi piste.
 
@@ -65,13 +71,15 @@ Yllä olevassa kuvakaappauksessa hiilihydraattien imeytyminen laskettiin 66 %:ss
 - Varo yliannostusta ja insuliinin kasautumista!
 
 
+(cob-calculation-why-not-detected)=
 ### Miksi algoritmi ei tunnista COB-arvoa oikein?
 
 Syitä voivat olla:
 - Käyttäjä on ehkä arvioinut hiilihydraatit liian suuriksi syöttäessään ne.
 - Aktiivisuus tai liikunta edellisen aterian jälkeen.
 - I:C-suhdetta on säädettävä.
-- Asetuksen min_5m_carbimpact arvo on väärä (suositus on 8 SMB:n kanssa, 3 AMA:n kanssa).
+- Ateria imeytyy hitaammin kuin hiilihydraattien vähimmäisimeytyminen (katso [Hiilihydraattiherkkyys - Oref1](#cob-calculation-oref1)).
+- Asetuksen [min_5m_carbimpact](#Preferences-min_5m_carbimpact) arvo on väärä (oletus on 8 SMB:n kanssa, 3 AMA:n kanssa).
 
 
 ## Syötettyjen hiilihydraattien korjaaminen käsin

@@ -1,4 +1,5 @@
-# Ajustar el perfil d'AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Tingueu en compte també:
 Vol dir que l'àpat ja s'ha digerit i que ja no queden carbohidrats al vostre cos.
 
 **AAPS** pot indicar [COB=0 quan encara teniu carbohidrats a bord](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Per a un àpat que s'absorbeix a poc a poc, els [carbohidrats estesos](../DailyLifeWithAaps/ExtendedCarbs.md) reparteixen els carbohidrats durant unes quantes hores.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Un valor **massa alt** porta el COB a zero massa aviat. Llavors el llaç dona menys insulina, i la vostra glucèmia pot quedar alta durant un temps.
+- Un valor **massa baix** manté el COB durant hores després que els carbohidrats s'hagin absorbit. Llavors el llaç dona insulina per a carbohidrats que ja no hi són, cosa que pot causar una hipoglucèmia. Aquest és el costat més perillós.
+
+Canvieu el valor en passos petits, i observeu el vostre COB i la vostra glucèmia després dels àpats durant uns quants dies.
+```
 
 ## Definicions del [perfil](../SettingUpAaps/YourAapsProfile.md)
 

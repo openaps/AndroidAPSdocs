@@ -71,6 +71,13 @@ La version 4.0.2 a besoin de **Nightscout 15.0.9** ou plus récent. Mettez d'abo
 Le téléphone principal ne prend plus les traitements, les cibles temporaires, les changements de profil ni les changements de mode de fonctionnement saisis sur le site web Nightscout ou dans d'autres applications. Pour faire des modifications depuis un autre téléphone, utilisez un [AAPSClient](../RemoteFeatures/ClientMasterControl.md) appairé et activez **Autoriser le contrôle client** sur le téléphone principal.
 ```
 
+**Nouveautés**
+
+- Wear OS 6 @olorinmaia @t1dude :
+  - [Cadran Aperçu](#wearos-overview-watchface) : un cadran simple qui ressemble à l'écran principal du téléphone
+  - Les cadrans sont des cartes avec un aperçu sur l'écran **Montre** du téléphone ([le cadran installé par AAPS](#wearos-aaps-v4-watchface))
+  - Nouvelle complication **Réservoir** ([Complications](#Watchfaces-complications))
+
 **Modifié**
 
 - Nightscout @MilosKozak :
@@ -84,11 +91,25 @@ Le téléphone principal ne prend plus les traitements, les cibles temporaires, 
 - Aliments @MilosKozak :
   - Un aliment ajouté ou modifié dans Nightscout arrive dans AAPS sans Synchronisation complète (#5675)
   - Le téléphone principal envoie ses modifications d'aliments vers Nightscout. Un AAPSClient appairé avec le rôle Aidant modifie les aliments par le téléphone principal ([Les aliments sont partagés via Nightscout](#v4changes-food-sync))
-- [Scénarios](../DailyLifeWithAaps/Scenes.md) : le pourcentage de profil d'un scénario en cours varie par pas de 5 @MilosKozak
+- [Scénarios](../DailyLifeWithAaps/Scenes.md) @MilosKozak :
+  - Un scénario en cours gère la cible temporaire et le profil : ils ne peuvent pas être changés en dehors du scénario, sauf une cible temporaire Hypo ([Ce que vous ne pouvez pas changer pendant qu'un scénario est en cours](#scenes-locks))
+  - Le scénario en cours peut être modifié pendant qu'il fonctionne ; son pourcentage du profil change par pas de 5 ([Modifier le scénario en cours](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Un scénario garde sa propre valeur cible. **Charger la cible depuis** copie la cible d'un préréglage de cible temporaire
+- [Automatisation](../DailyLifeWithAaps/Automations.md) : nouvelle action **Arrêter le scénario** @olorinmaia
+- Écran principal @MilosKozak :
+  - Nouveau bloc d'état : le mode de fonctionnement est dessiné autour du cercle de glycémie, et des pastilles montrent ce que la boucle fait avec l'insuline maintenant et la sensibilité en mots ([Bloc d'état](#aaps-screens-profile--target))
+  - La barre du haut se masque dans toutes les dispositions. Un bouton menu et un bouton paramètres restent à côté de la pilule de profil
+  - Les [widgets](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** et **Cercle de glycémie AAPS** ressemblent au bloc d'état de l'écran principal
+- [Configuration](#configuration-v4) : une carte par catégorie. Un appui sur un plugin l'ouvre, le bouton d'échange le change @MilosKozak
+- Paramètres : une bannière indique quand le mode simple masque des paramètres ([Mode simple](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) : AAPS vérifie le numéro de série et le firmware de la pompe à l'appairage @MilosKozak
+- Export des paramètres par [Automatisation](../DailyLifeWithAaps/Automations.md) : l'action attend l'envoi vers le cloud et échoue quand un emplacement choisi échoue @MilosKozak
+- Assistant Profil : un âge supérieur à 18 ans reçoit le profil de 18 ans (#5689) @MilosKozak
 
 **Contributeurs**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Liste complète des changements : <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

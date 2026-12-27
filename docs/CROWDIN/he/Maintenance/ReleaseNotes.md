@@ -71,6 +71,13 @@ UpdateAaps3204.md
 הטלפון הראשי כבר לא מקבל טיפולים, יעדים זמניים, שינויי פרופיל או שינויים במצב ההפעלה שהוזנו באתר Nightscout או באפליקציות אחרות. כדי לבצע שינויים מטלפון אחר, יש להשתמש ב-[AAPSClient](../RemoteFeatures/ClientMasterControl.md) מצומד ולהפעיל את **מתן אפשרות לשליטה ממכשיר לקוח** בטלפון הראשי.
 ```
 
+**חדש**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [פני שעון של המסך הראשי](#wearos-overview-watchface): פני שעון פשוטים שנראים כמו המסך הראשי בטלפון
+  - פני השעון מוצגים ככרטיסים עם תצוגה מקדימה במסך **Wear** בטלפון ([פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface))
+  - רכיב complication חדש **מכל** ([רכיבי complications](#Watchfaces-complications))
+
 **שינויים**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ UpdateAaps3204.md
 - מזון @MilosKozak:
   - מזון שנוסף או השתנה ב-Nightscout מגיע ל-AAPS בלי סנכרון מלא (#5675)
   - הטלפון הראשי מעלה את שינויי המזון שלו ל-Nightscout. AAPSClient מצומד עם התפקיד 'טיפול' משנה מזון דרך הטלפון הראשי ([המזון משותף דרך Nightscout](#v4changes-food-sync))
-- [תרחישים](../DailyLifeWithAaps/Scenes.md): אחוז הפרופיל של תרחיש פועל משתנה בצעדים של 5 @MilosKozak
+- [תרחישים](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - תרחיש שפועל שולט ביעד הזמני ובפרופיל: לא ניתן לשנות אותם מחוץ לתרחיש, חוץ מיעד זמני להיפוגליקמיה ([מה לא ניתן לשנות כל עוד תרחיש פועל](#scenes-locks))
+  - ניתן לשנות את התרחיש שפועל בזמן שהוא פועל; אחוז הפרופיל שלו משתנה בצעדים של 5 ([שינוי התרחיש שפועל](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - תרחיש שומר ערך יעד משלו. **טעינת יעד מתוך** מעתיק את היעד של הגדרה מוכנה של יעד זמני
+- [אוטומציה](../DailyLifeWithAaps/Automations.md): פעולה חדשה **עצירת תרחיש** @olorinmaia
+- המסך הראשי @MilosKozak:
+  - אזור מצב חדש: מצב ההפעלה מצויר סביב מעגל הסוכר, ושבבים מציגים במילים מה הלולאה עושה עם האינסולין עכשיו ואת הרגישות ([אזור המצב](#aaps-screens-profile--target))
+  - הסרגל העליון מוסתר בכל פריסה. לחצן תפריט ולחצן הגדרות נשארים ליד תגית הפרופיל
+  - ה[ווידג'טים](../DailyLifeWithAaps/Widgets.md) **ווידג'ט AAPS** ו**מעגל סוכר AAPS** נראים כמו אזור המצב של המסך הראשי
+- [הגדרות תצורה](#configuration-v4): כרטיס אחד לכל קטגוריה. הקשה על תוסף פותחת אותו, לחצן ההחלפה מחליף אותו @MilosKozak
+- הגדרות: באנר מודיע כאשר המצב הפשוט מסתיר הגדרות ([מצב פשוט](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS בודק את המספר הסידורי ואת הקושחה של המשאבה בזמן הצימוד @MilosKozak
+- ייצוא הגדרות באמצעות [אוטומציה](../DailyLifeWithAaps/Automations.md): הפעולה ממתינה להעלאה לענן ונכשלת כאשר מקום שנבחר נכשל @MilosKozak
+- עוזר הפרופילים: גיל מעל 18 מקבל את הפרופיל של גיל 18 (#5689) @MilosKozak
 
 **תורמים**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 רשימת השינויים המלאה: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

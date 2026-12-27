@@ -290,7 +290,7 @@ Her çizelge bir **zaman blokları** listesidir: bir blok ekleyin, başlangıç 
 
 **Profil Yardımcısı, çocuğunuz için ilk profili bulmanıza yardımcı olmak için tasarlanmıştır. İki farklı hastanenin veri setlerine dayalı olsa bile, yeni bir profil kullanmadan önce her zaman tıbbi ekibinizle görüşün!**
 
-Profil yardımcısı, 18 yaşına kadar olan çocuğunuzun ilk profilini bulması için çocuklar için iki farklı hastaneden veri seti sunar.
+Profil yardımcısı, 18 yaşına kadar olan çocuğunuzun ilk profilini bulması için çocuklar için iki farklı hastaneden veri seti sunar. 18'den büyük bir yaş girerseniz 18 yaşın profili kullanılır ve kilo sorulmaz: GTD'yi girin.
 
 ![Çocuk Profil Yardımcısı 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

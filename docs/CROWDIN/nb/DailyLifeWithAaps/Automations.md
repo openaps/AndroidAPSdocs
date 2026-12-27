@@ -272,11 +272,25 @@ ingen
 
 * ingen. Så lenge betingelsene i en regel med denne handlingen er sanne, sjekker **AAPS** ikke reglene under den i listen. Så snart betingelsene er usanne igjen, sjekkes reglene under som vanlig. Legg den til i en regel som skal ha prioritet over reglene under seg (se [rekkefølgen på automasjonene](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Handlinger:** **Kjør scene**, **Aktiver scene**, **Deaktiver scene** (i gruppen **Scener**)
+**Handlinger:** **Kjør scene**, **Avslutt scene**, **Aktiver scene**, **Deaktiver scene** (i gruppen **Scener**)
 
 **Alternativer:**
 
-* velg [scenen](Scenes.md) som skal kjøres, aktiveres eller deaktiveres.
+* velg [scenen](Scenes.md) som skal kjøres, avsluttes, aktiveres eller deaktiveres.
+* **Avslutt scene** avslutter den valgte scenen bare hvis det er den som kjører nå. Hvis en annen scene kjører, blir den ikke berørt, og regelen hoppes over så lenge den valgte scenen ikke kjører. Scenen avsluttes som om du hadde avsluttet den selv: oppfølgingsscenen startes ikke.
+* Mens en [scene](Scenes.md) kjører, styrer den det midlertidige målet og profilen. Handlingene som starter eller avbryter et midlertidig mål, bytter profil eller endrer profilprosenten, krever da at ingen scene kjører, med mindre en **Avslutt scene**-handling kommer før dem i den samme regelen.
+
+(Automations-order-of-actions)=
+### Rekkefølgen på handlingene i en regel
+
+Handlingene i en regel kjøres i samme rekkefølge som i listen. Når en regel har mer enn én handling, har hver handling et håndtak: trykk og hold på det for å dra handlingen opp eller ned.
+
+Rekkefølgen har betydning for **forutsetningene** som **AAPS** legger til i en regel. En tidligere handling kan avslutte det en senere handling trenger å få avsluttet:
+
+* *Avbryt midlertidig mål*, deretter *Start midlertidig mål*: regelen kjører også mens et midlertidig mål er aktivt, fordi den første handlingen avslutter det.
+* *Avslutt scene*, deretter *Kjør scene* (eller en handling for midlertidig mål eller profil): regelen kjører også mens den første scenen kjører. Dermed kan én regel bytte mellom scener.
+
+Forutsetningene som vises under regelen, oppdateres etter hver flytting. Hver forutsetning sjekkes på nytt rett før handlingen den gjelder for, kjøres. Hvis en tidligere handling ikke klarte det som trengtes, stopper regelen der, og [Automasjonsloggen](#Automations-automation-logs) sier hvorfor, for eksempel *Stoppet, stemmer ikke nå: Midlertidig mål finnes ikke*.
 
 Når «Handlingen» er lagt til, må du endre standardverdiene til det tallet du ønsker, ved å trykke på dem og justere.
 
@@ -366,6 +380,8 @@ Skjermbilder som viser utløserne for automasjonen:
 
 Merk: Eksporten blir loggført i Helseportal
 
+Handlingen venter til eksporten har nådd alle stedene du har valgt (lokalt, skylagring eller begge). Hvis ett sted mislykkes, mislykkes handlingen, og meldingen sier hvilket, for eksempel «*Innstillinger eksportert lokalt, men eksport til skylagring MISLYKTES!*».
+
 ### Uovervåket eksport: Pod-aktivering (bare patch-pumper)
 
 Skjermbilder som viser utløserne for automasjonen:
@@ -377,6 +393,7 @@ Skjermbilder som viser utløserne for automasjonen:
 Merk: Eksporten blir loggført i Helseportal. Merk: Automasjonen vil **ikke** utløses i det hele tatt hvis du ikke har gjort en manuell eksport av innstillingene først. Se [Innstillinger → Vedlikehold](#preferences-maintenance-settings) for hvordan du aktiverer uovervåket eksport av innstillinger riktig.
 
 
+(Automations-automation-logs)=
 ## Automasjonslogg
 
 **AAPS** viser en logg over de siste **automasjonshendelsene** nederst på **Automasjon**-skjermen, under reglene. Bruk den til å sjekke at reglene dine ble utløst når du forventet det.

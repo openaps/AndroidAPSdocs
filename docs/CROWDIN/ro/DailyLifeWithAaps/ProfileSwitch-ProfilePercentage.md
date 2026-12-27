@@ -62,7 +62,7 @@ Când rulează o schimbare temporară de profil, cardul **ACTIV** arată procent
 
 Butoanele din partea de jos acționează asupra profilului **selectat**: **➕ Adăugați**, **✏️ Editați**, **⧉ Clonați** și **Ștergeți**, precum și butonul rotund **▶ Activați** din dreapta. Pentru modul de completare a celor patru programe din editor (IC / ISF / BAS / ȚINTĂ), vezi [Crearea și editarea profilurilor](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Clonați** folosește pictograma cu două pătrate, des folosită pentru *copiere*, dar nu există nimic de lipit: duplicatul se face dintr-un singur pas. Confirmați *Clonați profilul „Normal”?* și un profil nou numit *Normal copy* este adăugat la sfârșitul caruselului și selectat, gata pentru **✏️ Editați** (unde îl puteți și redenumi). Aceasta nu este același lucru cu clonarea unei **schimbări de profil** din trecut din Istoricul tratamentelor, care creează un profil nou *cu procentajul și decalajul orar aplicate*. Vezi [Păstrați o schimbare de profil pentru utilizare ulterioară](#ProfileSwitch-keep-for-later).
+**⧉ Clonați** folosește pictograma cu două pătrate, des folosită pentru *copiere*, dar nu există nimic de lipit: duplicatul se face dintr-un singur pas. Confirmați *Clonați profilul "Normal"?* și un profil nou numit *Normal copie* (sau *Normal copie 2* dacă acest nume este deja folosit) este adăugat la sfârșitul caruselului și selectat, gata pentru **✏️ Editați** (unde îl puteți și redenumi). Aceasta nu este același lucru cu clonarea unei **schimbări de profil** din trecut din Istoricul tratamentelor, care creează un profil nou *cu procentajul și decalajul orar aplicate*. Vezi [Păstrați o schimbare de profil pentru utilizare ulterioară](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Doar butonul ▶ Activați?** Setările dumneavoastră sunt protejate, deci ecranul se deschide doar pentru citire. Apăsați **✏️ creionul** din bara de sus și introduceți parola pentru setări. Consultați [Protecția setărilor blochează acum și ecranele de gestionare](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Dacă pompa raportează o bazală mult diferită de **Profilul** dumneavoastră,
     
 
 O schimbare de profil nu se limitează la acest ecran. Aceeași schimbare poate fi declanșată și de pe un **ceas Wear OS**, de pe un **client** asociat (vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md)), dintr-un **[scenariu](Scenes.md)** sau printr-o regulă de **Automatizare**.
+
+Cât timp rulează un [scenariu](Scenes.md), profilul aparține scenariului: o schimbare de profil este refuzată până când scenariul se încheie. Pentru a schimba procentajul, schimbați-l în scenariu — vedeți [Schimbarea scenariului care rulează](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

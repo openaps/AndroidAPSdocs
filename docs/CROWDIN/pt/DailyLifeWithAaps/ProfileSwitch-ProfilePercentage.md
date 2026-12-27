@@ -62,7 +62,7 @@ Quando há uma troca temporária em curso, o cartão **ATIVO** mostra a percenta
 
 Os botões em baixo atuam sobre o perfil **selecionado**: **➕ Adicionar**, **✏️ Editar**, **⧉ Clonar** e **Eliminar**, e o botão redondo **▶ Ativar** à direita. Para saber como preencher os quatro horários no editor (IHC / FSI / BAS / ALV), consulte [Criar e editar perfis](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Clonar** usa o ícone de dois quadrados, muitas vezes usado para *copiar*, mas não há nada para colar: cria a cópia num só passo. Confirme *Clonar o perfil "Normal"?* e é adicionado um novo perfil chamado *Cópia de Normal* no fim do carrossel, já selecionado e pronto para **✏️ Editar** (onde também o pode renomear). Isto não é o mesmo que clonar uma **Troca de Perfil** anterior a partir do histórico de Tratamentos, que cria um novo perfil *com a percentagem e o deslocamento temporal aplicados*. Ver [Guardar uma troca de perfil para usar mais tarde](#ProfileSwitch-keep-for-later).
+**⧉ Clonar** usa o ícone de dois quadrados, muitas vezes usado para *copiar*, mas não há nada para colar: cria a cópia num só passo. Confirme *Clonar o perfil "Normal"?* e é adicionado um novo perfil chamado *Cópia de Normal* (ou *Cópia 2 de Normal*, se esse nome já estiver usado) no fim do carrossel, já selecionado e pronto para **✏️ Editar** (onde também o pode renomear). Isto não é o mesmo que clonar uma **Troca de Perfil** anterior a partir do histórico de Tratamentos, que cria um novo perfil *com a percentagem e o deslocamento temporal aplicados*. Ver [Guardar uma troca de perfil para usar mais tarde](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Só aparece o botão ▶ Ativar?** As suas definições estão protegidas, por isso o ecrã abre só para leitura. Toque no **✏️ lápis** na barra superior e introduza a senha das definições. Veja [A proteção das definições agora também bloqueia os ecrãs de gestão](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Se a bomba indicar uma basal muito diferente do seu **Perfil**, o **AAPS** mant�
     
 
 Uma troca de perfil não está limitada a este ecrã. A mesma troca também pode ser feita a partir de um **relógio Wear OS**, de um **cliente** emparelhado (ver [Controlo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md)), de uma **[cena](Scenes.md)** ou de uma regra de **Automatização**.
+
+Enquanto uma [cena](Scenes.md) está em curso, é a cena que controla o perfil: uma troca de perfil é recusada até a cena terminar. Para mudar a percentagem, mude-a na cena — veja [Alterar a cena em curso](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

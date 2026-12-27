@@ -180,7 +180,7 @@ Esta definição está disponível quando «Usar sensibilidade dinâmica» ou «
 
 ### Ativar SMB
 
-Ative esta opção para usar a funcionalidade SMB. Se estiver desativada, não são dados **SMB**.
+Ative esta opção para usar a funcionalidade SMB. Se estiver desativada, não são dados **SMB**. Enquanto está em curso uma [cena](Scenes.md) que define o SMB, é a cena que decide, e uma nota por baixo desta definição indica isso; a definição volta a aplicar-se quando a cena terminar.
 
 Quando está ativada, ficam disponíveis novas definições.
 

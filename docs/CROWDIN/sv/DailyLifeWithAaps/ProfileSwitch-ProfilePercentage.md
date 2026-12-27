@@ -62,7 +62,7 @@ När ett tillfälligt profilbyte pågår visar kortet **AKTIV** dess procent och
 
 Knapparna längst ner gäller den **valda** profilen: **➕ Lägg till**, **✏️ Redigera**, **⧉ Klona** och **Radera**, och den runda knappen **▶ Aktivera** till höger. Hur du fyller i de fyra schemana i redigeraren (IC / ISF / BAS / TARG) beskrivs i [Skapa och redigera profiler](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Klona** använder ikonen med två rutor som ofta betyder *kopiera*, men det finns inget att klistra in: den skapar kopian i ett enda steg. Bekräfta *Klona profil "Normal"?* så läggs en ny profil med namnet *Normal kopia* till sist i karusellen och väljs, redo för **✏️ Redigera** (där du också kan byta namn på den). Det är inte samma sak som att klona ett tidigare **Profilbyte** från behandlingshistoriken, vilket skapar en ny profil *där procenten och tidsförskjutningen redan är inräknade*. Se [Spara ett profilbyte för senare användning](#ProfileSwitch-keep-for-later).
+**⧉ Klona** använder ikonen med två rutor som ofta betyder *kopiera*, men det finns inget att klistra in: den skapar kopian i ett enda steg. Bekräfta *Klona profil ”Normal”?* så läggs en ny profil med namnet *Normal kopia* (eller *Normal kopia 2* om det namnet redan används) till sist i karusellen och väljs, klar för **✏️ Redigera** (där du också kan byta namn på den). Det är inte samma sak som att klona ett tidigare **Profilbyte** från behandlingshistoriken, vilket skapar en ny profil *där procenten och tidsförskjutningen redan är inräknade*. Se [Spara ett profilbyte för senare användning](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Bara knappen ▶ Aktivera?** Dina inställningar är skyddade, så skärmen öppnas skrivskyddad. Tryck på **✏️ pennan** i det övre fältet och ange ditt lösenord för inställningar. Se [Skydd för inställningar låser nu också hanteringsskärmarna](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Om pumpen rapporterar en basal som skiljer sig mycket från din **Profil** behå
     
 
 Ett profilbyte kan göras på fler ställen än den här skärmen. Samma byte kan också startas från en **Wear OS-klocka**, en parkopplad **klient** (se [Styrning huvudenhet ↔ klient](../RemoteFeatures/ClientMasterControl.md)), en **[scen](Scenes.md)** eller en regel i **Automation**.
+
+Medan en [scen](Scenes.md) körs äger scenen profilen: ett profilbyte nekas tills scenen har avslutats. Om du vill ändra procenten ändrar du den i scenen – se [Ändra scenen som körs](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

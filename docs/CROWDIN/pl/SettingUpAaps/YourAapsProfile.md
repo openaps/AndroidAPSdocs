@@ -290,7 +290,7 @@ Gdy zmieniasz swój **Profil**, upewnij się, że edytujesz właściwy **Profil*
 
 **Pomocnik profilu ma pomóc Ci znaleźć początkowy profil dla dziecka. Chociaż opiera się na danych z dwóch różnych szpitali, zawsze porozmawiaj z zespołem medycznym, zanim użyjesz nowego profilu!**
 
-Pomocnik profilu oferuje dane dzieci z dwóch różnych szpitali, aby znaleźć początkowy profil dla dziecka w wieku do 18 lat.
+Pomocnik profilu oferuje dane dzieci z dwóch różnych szpitali, aby znaleźć początkowy profil dla dziecka w wieku do 18 lat. Jeśli wpiszesz wiek powyżej 18 lat, używany jest profil dla wieku 18 lat, a pytanie o wagę się nie pojawia: wpisz TDD.
 
 ![Pomocnik profilu – dzieci 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

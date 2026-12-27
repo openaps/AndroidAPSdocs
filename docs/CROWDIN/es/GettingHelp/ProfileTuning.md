@@ -1,4 +1,5 @@
-# Ajustar el perfil de AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Ten en cuenta también:
 Significa que la comida está digerida y ya no quedan carbohidratos en tu cuerpo.
 
 **AAPS** puede mostrar [COB=0 aunque todavía tengas carbohidratos activos](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Para una comida que se absorbe despacio, los [carbohidratos extendidos](../DailyLifeWithAaps/ExtendedCarbs.md) reparten los carbohidratos en varias horas.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Un valor **demasiado alto** lleva el COB a cero demasiado pronto. El lazo administra entonces menos insulina, y tu glucosa puede quedarse alta durante un tiempo.
+- Un valor **demasiado bajo** mantiene el COB durante horas después de que los carbohidratos se hayan absorbido. El lazo administra entonces insulina para carbohidratos que ya no están, lo que puede causar una hipoglucemia. Este es el lado más peligroso.
+
+Cambia el valor en pasos pequeños y observa tu COB y tu glucosa después de las comidas durante varios días.
+```
 
 ## Definiciones del [perfil](../SettingUpAaps/YourAapsProfile.md)
 

@@ -18,7 +18,15 @@ Aquestes instruccions serveixen per configurar la bomba d'insulina Equil.
 ## Requisits de maquinari i programari
 * **Maquinari Equil compatible**
 
-  Actualment són compatibles les versions Equil 5.3 i 5.4.
+  **AAPS** és compatible amb les bombes d'aquesta taula. Comprova el número de sèrie i la versió del firmware quan emparelleu la bomba:
+
+  | El número de sèrie comença per | Firmware       |
+  | ------------------------------ | -------------- |
+  | A, D, 0, 1 o 3                 | 5.3 o superior |
+  | A                              | 2.x            |
+  | 6, 7, 8 o 9                    | 1.0 o superior |
+
+  Qualsevol altra bomba es rebutja en l'emparellament amb el missatge «*AAPS no és compatible amb aquesta bomba o amb la seva versió del firmware*». Si una bomba així ja està emparellada, continua funcionant, però **AAPS** mostra el mateix missatge quan inicieu un canvi de reservori i no comença l'ompliment.
 
 * **AAPS** compilat i instal·lat seguint les instruccions de [Compilar AAPS](../SettingUpAaps/BuildingAaps.md)
 

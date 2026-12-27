@@ -41,6 +41,8 @@ No **AAPS** v4, as preferências ficam na tela **Configurações**. Há três ca
 
 O **Modo simples** é ativado por padrão quando você instala o **AAPS** pela primeira vez. No **Modo simples**, muitas configurações ficam ocultas e as preferências são substituídas por valores predefinidos. Você deve desativar o Modo simples quando estiver familiarizado com a interface e as configurações do **AAPS**.
 
+Enquanto o Modo simples oculta algo em uma lista de configurações, um aviso no topo da lista diz "*O Modo simples está ativado, por isso algumas configurações estão ocultas*". Toque no aviso para ir até a chave em **Geral**.
+
 **Suporte a concentrações de insulina**
 
 - Ativa o suporte a diferentes concentrações de insulina (U50, U200, ...). Só ative isto se você realmente usa uma concentração diferente de U100, e leia os avisos com atenção.
@@ -317,13 +319,26 @@ Configuração oculta no [Modo simples](#preferences-simple-mode).
 
 O algoritmo usa o BGI (impacto na glicose) para determinar quando os [carboidratos são absorvidos](../DailyLifeWithAaps/CobCalculation.md).
 
-Quando a absorção de carboidratos não pode ser calculada dinamicamente com base nas reações da sua glicose, o **AAPS** aplica uma redução padrão aos seus carboidratos. Basicamente, é uma medida de segurança. Este valor só é usado durante falhas nas leituras do **CGM** ou quando a atividade física “consome” toda a subida da glicose que, de outra forma, faria o **AAPS** reduzir os COB.
+Quando a absorção de carboidratos não pode ser calculada dinamicamente com base nas reações da sua glicose, o **AAPS** aplica uma redução padrão aos seus carboidratos. Basicamente, é uma medida de segurança. Enquanto você tem COB, o **AAPS** compara, a cada 5 minutos, o efeito dos carboidratos que ele vê na sua glicose com este mínimo, e usa o maior dos dois.
 
 Em termos simples: o algoritmo "sabe" como a sua glicose *deveria* se comportar sob o efeito da dose atual de insulina etc. Sempre que há um desvio positivo em relação ao comportamento esperado, alguns carboidratos são considerados absorvidos. Grande mudança = muitos carboidratos etc.
 
-O min_5m_carbimpact define o impacto padrão da absorção de carboidratos a cada 5 minutos. Para a referência completa do parâmetro, veja a [documentação de preferências e configurações de segurança do OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+O min_5m_carbimpact é o efeito mínimo dos carboidratos na sua glicose, em mg/dl a cada 5 minutos (também quando você usa mmol/l). Enquanto você tem COB, o **AAPS** desconta pelo menos essa quantidade do COB a cada 5 minutos, mesmo quando a sua glicose não mostra isso.
 
-O valor padrão para o AMA é 3, para o SMB é 8.
+Para ver o que o valor significa em gramas de carboidratos, divida-o pela sua sensibilidade aos carboidratos e multiplique por 12. A sensibilidade aos carboidratos é o seu ISF dividido pelo seu IC: ela diz quanto 1 g de carboidratos aumenta a sua glicose. O resultado é a quantidade mínima de carboidratos que sai do COB por hora.
+
+Por exemplo, com um ISF de 40 mg/dl por unidade e um IC de 10 g por unidade, 1 g de carboidratos aumenta a glicose em 4 mg/dl. Um valor de 8 significa então que o COB diminui pelo menos 8 ÷ 4 × 12 = 24 g por hora.
+
+A origem do mínimo depende do [plugin de sensibilidade](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Sensibilidade Oref1** usa a configuração fixa **Impacto mínimo de carboidratos em 5 min do SMB**. O padrão é 8, e ela aceita valores de 1 a 12. Os carboidratos que restam depois do tempo definido em **Limite de absorção** são retirados.
+- **Sensibilidade AAPS** e **Média ponderada da Sensibilidade** não usam um valor fixo. Para cada refeição, o **AAPS** divide os carboidratos pelo **Tempo máximo de absorção**, para que o COB chegue a zero, no máximo, ao fim desse tempo.
+
+A configuração **Impacto mínimo de carboidratos em 5 min do AMA** (padrão 3) pertence ao algoritmo OpenAPS AMA. Este cálculo de COB não a usa.
+
+Você não precisa mudar nenhuma configuração manualmente quando muda o plugin de sensibilidade ou o algoritmo. Os valores padrão foram escolhidos pelos desenvolvedores do algoritmo como medida de segurança. Eles não são valores testados clinicamente. A fonte é a [documentação de preferências e configurações de segurança do OpenAPS](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Para saber o que isso significa para o COB de uma refeição, veja [Cálculo de COB](#cob-calculation-oref1). Para saber o que fazer quando o COB chega a zero cedo demais, veja o [Guia de ajuste do perfil](#profiletuning-cob-zero-early).
 
 O gráfico de COB na tela principal mostra quando o min_5m_carbimpact está sendo usado, colocando pontos laranja ao longo do topo da curva de COB.
 
@@ -352,7 +367,7 @@ Ative o Monitor BT se necessário (por exemplo, para bombas Dana). Ele desliga o
 
 As opções aqui variam conforme o driver de bomba que você selecionou em [Configuração > Bomba](#Config-Builder-pump). Pareie e configure a sua bomba conforme as [instruções da sua bomba](../Getting-Started/CompatiblePumps.md).
 
-Por exemplo, com a **Bomba virtual**, a seção se chama **Configurações da bomba virtual**. Você escolhe o **Tipo de bomba** que a bomba virtual imita, e se o status dela é enviado ao Nightscout:
+Por exemplo, com a **Bomba virtual**, a seção se chama **Configurações da bomba virtual**. Você escolhe o **Tipo de bomba** que a bomba virtual imita. O status da bomba é sempre enviado ao Nightscout, por isso a chave "Enviar status da bomba para o NS" não existe mais:
 
 ![Configurações > Configurações da bomba virtual](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +410,7 @@ Um websocket mantém aberta a conexão com o Nightscout, e assim os dados e os c
 - No telefone principal, eles funcionam apenas enquanto **Permitir controle pelo cliente** está ativado ou o Nightscout é a fonte de BG, porque só assim o telefone mantém um websocket aberto.
 - Se você tem a fonte do **CGM** no seu telefone (por exemplo, xDrip ou BYODA), use esses alarmes em vez dos alarmes do Nightscout.
 - Anúncios do NS repete os [anúncios](https://nightscout.github.io/nightscout/discover/#announcement) do Nightscout nas notificações do **AAPS**.
+- Os alarmes e anúncios do Nightscout chegam pela conexão websocket. Em um telefone principal, eles só funcionam enquanto **Permitir controle pelo cliente** está ativado ou o Nightscout é a fonte de BG; caso contrário, uma nota abaixo das duas chaves informa isso.
 - Você pode mudar o limite dos alarmes de dados obsoletos e de dados obsoletos urgentes, quando nenhum dado é recebido do Nightscout depois de um certo tempo.
 
 ### Controle remoto

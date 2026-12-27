@@ -189,7 +189,7 @@ Tlačítka ve spodní části obrazovky pumpy se mění podle stavu podu. Zobraz
 - **Ztišit výstrahy:** Zastaví pípání výstrah podu (například při konci životnosti podu nebo nízkém stavu zásobníku). Zobrazuje se jen tehdy, když má pod aktivní výstrahu. Viz [Ztišení výstrah podu](#omnipod-dash-silencing-pod-alerts).
 
 - **Obnovit dodávání inzulínu:** Obnoví výdej inzulínu na pozastaveném podu. Zobrazuje se jen tehdy, když je výdej pozastavený. Viz [Obnovení výdeje inzulínu](#omnipod-dash-resuming-insulin-delivery).
-  - *Tlačítko **Pozastavit** zde není. Chcete-li na chvíli zastavit výdej inzulínu, použijte **Odpojit pumpu** z [ikony smyčky](#AapsScreens-loop-status) na hlavní obrazovce: viz [Odpojení pumpy](#pumps-cannulas-disconnecting).*
+  - *Tlačítko **Pozastavit** zde není. Chcete-li na nějakou dobu zastavit výdej inzulínu, použijte **Odpojit pumpu** v [režimu smyčky](#AapsScreens-loop-status) na hlavní obrazovce (klepněte na kruh glykémie): viz [Odpojení pumpy](#pumps-cannulas-disconnecting).*
 
 - **Nastavit čas:** Nastaví pod na časové pásmo vašeho telefonu tak, že znovu odešle váš bazální **profil**. Zobrazuje se jen tehdy, když se časové pásmo podu liší od časového pásma vašeho telefonu.
 
@@ -533,7 +533,7 @@ Známé problémy s připojením Bluetooth, výpadky pump nebo podů a problémy
 
 ### Výdej pozastaven
 
-  - Obrazovka pumpy DASH nemá tlačítko **Pozastavit**. Chcete-li na chvíli zastavit výdej inzulínu, stiskněte na hlavní obrazovce [ikonu smyčky](#AapsScreens-loop-status) a vyberte **Odpojit pumpu** s potřebnou dobou. **AAPS** nastaví v podu nulový **TBR** a vaše **IOB** zůstane správné. Viz [Odpojení pumpy](#pumps-cannulas-disconnecting).
+  - Obrazovka pumpy DASH nemá tlačítko **Pozastavit**. Chcete-li na nějakou dobu zastavit výdej inzulínu, klepnutím na kruh glykémie na hlavní obrazovce otevřete [režim smyčky](#AapsScreens-loop-status) a vyberte **Odpojit pumpu** s dobou, kterou potřebujete. **AAPS** nastaví v podu nulový **TBR** a vaše **IOB** zůstane správné. Viz [Odpojení pumpy](#pumps-cannulas-disconnecting).
   - Během **přepnutí profilu** musí DASH pozastavit výdej, než nastaví nový bazální **profil**. Pokud komunikace mezi oběma příkazy selže, výdej může zůstat pozastavený. Když se to stane:
      - Nebude se vydávat žádný inzulín, to zahrnuje bazál, SMB, ruční bolusy atd.
      - Může se zobrazit oznámení, že jeden z příkazů není potvrzený: záleží na tom, kdy k selhání došlo.

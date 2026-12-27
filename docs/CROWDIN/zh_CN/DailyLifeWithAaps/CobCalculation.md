@@ -22,6 +22,7 @@
 
 根据用户在**AAPS**中选择的敏感性算法，碳水化合物也会通过以下描述的方法被吸收。
 
+(cob-calculation-oref1)=
 ## 碳水化合物敏感性 - Oref1
 
 指定时间后，未吸收的碳水化合物将被切断：
@@ -35,12 +36,17 @@
 上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中图表看起来略有不同，但 **COB** 图表显示的信息相同。
 ```
 
+使用 Oref1 时，**AAPS** 每 5 分钟至少从 COB 中减去 [min_5m_carbimpact](#Preferences-min_5m_carbimpact) 对应的量。因此，一餐的 COB 最迟在以下时间后降为零：碳水化合物 × 碳水敏感系数 ÷ min_5m_carbimpact × 5 分钟。
+
+例如，碳水化合物为 15 g、碳水敏感系数为每克 6.4 mg/dL、min_5m_carbimpact 为 8 时，COB 最迟在 15 × 6.4 ÷ 8 × 5 = 60 分钟后降为零。如果这一餐的吸收速度比这更慢，在碳水化合物全部吸收完之前，COB 就会显示 0。
 
 ## 碳水化合物敏感性 - 加权平均（WeightedAverage）
 
 吸收计算使得在指定时间后COB = 0：
 
 ![AAPS，WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+使用灵敏度 AAPS 和灵敏度 WeightedAverage 时，最小碳水吸收量不是固定值。 **AAPS** 将每一餐的碳水化合物除以**吸收最长时间**。例如，15 g 碳水化合物在**吸收最长时间**为 6 小时的情况下，每小时至少减少 2.5 g。
 
 如果采用最小碳水化合物吸收（min_5m_carbimpact）而非根据**血糖（BG）**偏差计算得出的值，那么在**活性碳水（COB）**图上会出现一个橙色的点。
 
@@ -65,13 +71,15 @@
 - 请注意不要过量用药或叠加胰岛素！
 
 
+(cob-calculation-why-not-detected)=
 ### 为什么算法不能正确检测COB？
 
 这可能是因为：
 - 用户可能在输入时高估了碳水化合物量。
 - 上一餐后进行了活动/锻炼。
 - 碳水系数需要调整了
-- min_5m_carbimpact的值设置错误（建议使用SMB时为8，使用AMA时为3）。
+- 这一餐的吸收速度比最小碳水吸收量更慢（请参阅[碳水化合物敏感性 - Oref1](#cob-calculation-oref1)）。
+- [min_5m_carbimpact](#Preferences-min_5m_carbimpact) 的值设置错误（使用 SMB 时默认为 8，使用 AMA 时默认为 3）。
 
 
 ## 手动校正输入的碳水化合物

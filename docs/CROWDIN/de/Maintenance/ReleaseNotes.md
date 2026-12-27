@@ -71,6 +71,13 @@ Erscheinungsdatum: XX.12.2026
 Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profiländerungen oder Änderungen des Betriebsmodus mehr, die auf der Nightscout-Website oder in anderen Apps eingegeben wurden. Um Änderungen von einem anderen Smartphone aus vorzunehmen, nutze einen gekoppelten [AAPSClient](../RemoteFeatures/ClientMasterControl.md) und schalte auf dem Haupt-Smartphone **Client-Steuerung erlauben** ein.
 ```
 
+**Neu**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Zifferblatt Übersicht](#wearos-overview-watchface): ein einfaches Watchface, das wie die Übersicht auf dem Smartphone aussieht
+  - Die Watchfaces sind Karten mit einer Vorschau auf dem Bildschirm **Wear** des Smartphones ([das Watchface, das AAPS installiert](#wearos-aaps-v4-watchface))
+  - Neue Komplikation **Reservoir** ([Komplikationen](#Watchfaces-complications))
+
 **Geändert**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profilän
 - Lebensmittel @MilosKozak:
   - Ein Lebensmittel, das in Nightscout hinzugefügt oder geändert wird, kommt ohne vollständige Synchronisierung zu AAPS (#5675)
   - Das Haupt-Smartphone lädt seine Änderungen an Lebensmitteln zu Nightscout hoch. Ein gekoppelter AAPSClient mit der Rolle Betreuer ändert Lebensmittel über das Haupt-Smartphone ([Lebensmittel werden über Nightscout geteilt](#v4changes-food-sync))
-- [Szenen](../DailyLifeWithAaps/Scenes.md): Der Profil-Prozentsatz einer laufenden Szene ändert sich in Schritten von 5 @MilosKozak
+- [Szenen](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Einer laufenden Szene gehören das temporäre Ziel und das Profil: Sie können außerhalb der Szene nicht geändert werden, außer durch ein temporäres Ziel Hypo ([Was Du nicht ändern kannst, solange eine Szene läuft](#scenes-locks))
+  - Die laufende Szene kann geändert werden, während sie läuft; ihr Profil-Prozentsatz ändert sich in Schritten von 5 ([Die laufende Szene ändern](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Eine Szene behält ihren eigenen Zielwert. **Lade Ziel von** kopiert das Ziel einer Vorlage für temporäre Ziele
+- [Automatisierung](../DailyLifeWithAaps/Automations.md): neue Aktion **Szene stoppen** @olorinmaia
+- Startbildschirm @MilosKozak:
+  - Neuer Statusbereich: Der AAPS-Modus ist um den BZ-Kreis gezeichnet, und Chips zeigen, was der Loop gerade mit dem Insulin macht, sowie die Empfindlichkeit in Worten ([Statusbereich](#aaps-screens-profile--target))
+  - Die obere Leiste wird in jedem Layout ausgeblendet. Ein Menü-Knopf und ein Einstellungen-Knopf bleiben neben der Profil-Pille
+  - Die [Widgets](../DailyLifeWithAaps/Widgets.md) **AAPS Widget** und **AAPS Glukoseanzeige (Kreis)** sehen wie der Statusbereich des Startbildschirms aus
+- [Konfiguration](#configuration-v4): eine Karte pro Kategorie. Ein Tippen auf ein Modul öffnet es, der Wechsel-Knopf ändert es @MilosKozak
+- Einstellungen: Ein Hinweis zeigt an, wenn der Einfache Modus Einstellungen ausblendet ([Einfacher Modus](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS prüft beim Koppeln die Seriennummer und die Firmware der Pumpe @MilosKozak
+- Export der Einstellungen per [Automatisierung](../DailyLifeWithAaps/Automations.md): Die Aktion wartet auf den Cloud-Upload und schlägt fehl, wenn ein gewählter Ort fehlschlägt @MilosKozak
+- Profil-Helfer: Ein Alter über 18 bekommt das Profil für das Alter 18 (#5689) @MilosKozak
 
 **Beitragende**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Vollständiges Änderungsprotokoll: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

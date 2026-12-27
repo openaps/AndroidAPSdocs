@@ -53,7 +53,7 @@ Oppgavene for å fullføre **Opplæringsmål 2** er:
   - _Hint_: Trykk på profilnavnet på hovedskjermen for å åpne **Profil**-skjermen, bruk så **Aktiver**-knappen (▶) og sett prosent og varighet. Mer informasjon i [Profilbytte og profilprosent](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Merk_: **AAPS** godtar ikke basaldoser under 0,05 E/t. Hvis **Profilen** din har doser på 0,05 E/t eller lavere, må du lage en midlertidig **Profil** med høyere basaldoser før du fullfører denne oppgaven. Bytt tilbake til den vanlige **Profilen** din etter at du har fullført denne oppgaven.
 - Simuler «å ta en dusj» ved å [koble fra pumpen](#AapsScreens-loop-status) i **AAPS** i 1 time.
-  - _Hint_: trykk på loop-ikonet på hovedskjermen for å åpne Loop-dialogen, og velg så en varighet under **Koble fra pumpen**.
+  - _Hint_: trykk på BS-sirkelen på hovedskjermen for å åpne Loop-dialogen, og velg så en varighet under **Koble fra pumpen**.
 - Avslutt «å ta en dusj» ved å koble til pumpen igjen.
   - _Hint_: trykk på «frakoblet»-ikonet for å åpne loop-dialogen igjen, og velg **Koble til pumpen på nytt**.
 - Sett et egendefinert [**Midlertidig mål**](../DailyLifeWithAaps/TempTargets.md) med en varighet på 10 min.
@@ -89,7 +89,7 @@ Hensikten med **Opplæringsmål 4** er å se hvor ofte **AAPS** vurderer basaldo
 
 Minste tid for å fullføre dette opplæringsmålet: **7 dager**. Dette er en obligatorisk ventetid. Det er ikke mulig å gå videre til neste **Opplæringsmål**, selv om alle basalendringene allerede er utført.
 
-- Velg åpen loop ved å trykke på [Loop-ikonet](#AapsScreens-loop-status) på hovedskjermen og velge **Åpen Loop** som kjøremodus.
+- Velg åpen loop ved å trykke på BS-sirkelen på hovedskjermen (se [Loopstatus](#AapsScreens-loop-status)) og velge **Åpen loop** som kjøremodus.
 - Utfør manuelt minst 20 av forslagene om midlertidig basal over en periode på 7 dager: legg dem inn i den (fysiske) pumpen din og bekreft i AAPS at du har godtatt dem. Sjekk at disse basalendringene vises i **AAPS** og **Nightscout**.
 - Bruk [**Midlertidige mål**](../DailyLifeWithAaps/TempTargets.md) når det trengs. Etter at du har behandlet en føling, bruk det forhåndsinnstilte midlertidige målet «Hypo» for å hindre at systemet overkorrigerer når blodsukkeret stiger igjen.
 - Hvis du fortsatt er i [Enkelmodus](#preferences-simple-mode) nå, er dette sannsynligvis et godt tidspunkt for å slå den av.
@@ -154,7 +154,7 @@ Det betyr at når du er på **Opplæringsmål 6** og sensorverdiene faller, redu
 ![Eksempel på negativ IOB](../images/objectives/Objective6_negIOB.png)
 
 - Sett målområdet ditt litt høyere enn du vanligvis ville siktet mot, bare for å være på den sikre siden og legge inn en sikkerhetsmargin.
-- Slå på modusen «Stopp ved lavt BS» ved å trykke på Loop-ikonet på hovedskjermen og velge **Stopp ved lavt BS** som kjøremodus.
+- Slå på modusen «Stopp ved lavt BS» ved å trykke på BS-sirkelen på hovedskjermen og velge **Stopp ved lavt BS** som kjøremodus.
 - Følg med på aktive midlertidige basaler ved å se på den turkise basalteksten på skjermen OVERSIKT eller den turkise basalvisningen som er en del av grafen på OVERSIKT.
 - Du kan i en periode oppleve topper etter behandlede følinger uten å kunne øke basalen når blodsukkeret stiger igjen.
 
@@ -165,7 +165,7 @@ For å fullføre **Opplæringsmål 7** må du lukke loopen og øke [maxIOB](#Ope
 
 Minste tid for å fullføre dette opplæringsmålet: **1 dag**. Dette er en obligatorisk ventetid. Det er ikke mulig å gå videre til neste **Opplæringsmål** før denne tiden er gått.
 
-- Velg **Lukket Loop** ved å trykke på [Loop-ikonet](#AapsScreens-loop-status) på hovedskjermen og velge **Lukket Loop** som kjøremodus. Bli i **Lukket loop** i 1 dag.
+- Velg **Lukket loop** ved å trykke på BS-sirkelen på hovedskjermen (se [Loopstatus](#AapsScreens-loop-status)) og velge **Lukket loop** som kjøremodus. Bli i **Lukket loop** i 1 dag.
 
 - Øk sakte «Maks IOB for SMB» (i OpenAPS kalt «max-iob») over 0, til du finner innstillingene som fungerer best for deg.
 

@@ -8,9 +8,9 @@ Zu Beginn Deiner **AAPS**-Reise, musst Du ein **Profil** erstellen, verstehen, w
 
 - Bewegung/Sport - eine prozentuale Anpassung innerhalb eines **Profils** kann im Reiter **Automatisierung** eingerichtet werden, um so für sportliche Aktivität die Abgabe des Basalinsulins zu reduzieren.
 
-- Schichtarbeitende - Du kannst Dein Profil im Reiter **Profil** zeitlich verschieben. Im Feld 'Zeitverschiebung', kannst Du die Anzahl der Stunden angeben, die später/früher ins Bett gegangen oder aufgestanden wird.
+- Schichtarbeitende - Du kannst Dein **Profil** im Reiter **Profil** zeitlich verschieben. Im Feld 'Zeitverschiebung', kannst Du die Anzahl der Stunden angeben, die später/früher ins Bett gegangen oder aufgestanden wird.
 
-Warum einen **Prozentsatz des Profils** statt einer temporären Basalrate verwenden? Um wirksamer zu sein, wendet ein **Prozentsatz des Profils** eine anteilige Verringerung oder Erhöhung auf Basalrate, ISF und I:C an. Damit erreicht man, dass **AAPS** bei der Berechnung der benötigten Insulinmenge berechnet wird, ausgewogen und gut balanciert vorgeht. Eine Reduktion lediglich des Basalinsulin im **AAPS-Profil** führt dazu, dass der Algorithmus weiterhin die bestehenden Faktoren für Korrekturen und Mahlzeiten berücksichtigt.
+Warum einen **Prozentsatz des Profils** statt einer temporären Basalrate verwenden? Um wirksamer zu sein, wendet ein **Prozentsatz des Profils** eine anteilige Verringerung oder Erhöhung auf Basalrate, ISF und I:C an. Damit erreicht man, dass **AAPS** bei der Berechnung der benötigten Insulinmenge berechnet wird, ausgewogen und gut balanciert vorgeht. Eine Reduktion lediglich des Basalinsulin im **AAPS**-**Profil** führt dazu, dass der Algorithmus weiterhin die bestehenden Faktoren für Korrekturen und Mahlzeiten berücksichtigt.
 
 (ProfileSwitch-change-percentage)=
 
@@ -62,7 +62,7 @@ Läuft ein temporärer Wechsel, zeigt die Karte **AKTIV** seinen Prozentsatz und
 
 Die Knöpfe unten wirken auf das **ausgewählte** Profil: **➕ Hinzufügen**, **✏️ Bearbeiten**, **⧉ Klonen** und **Löschen** sowie rechts der runde Knopf **▶ Aktivieren**. Wie Du im Editor die vier Zeitpläne (IC / ISF / BAS / TARG) ausfüllst, erfährst Du unter [Profile erstellen und bearbeiten](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Klonen** verwendet das Symbol mit zwei Quadraten, das oft für *Kopieren* steht, aber es gibt nichts einzufügen: Die Kopie entsteht in einem Schritt. Bestätige *Profil „Normal“ klonen?*, dann wird am Ende des Karussells ein neues Profil namens *Normal Kopie* hinzugefügt und ausgewählt, bereit für **✏️ Bearbeiten** (dort kannst Du es auch umbenennen). Das ist nicht dasselbe wie das Klonen eines früheren **Profilwechsels** aus der Behandlungshistorie: Dabei entsteht ein neues Profil *mit angewendetem Prozentsatz und angewendeter Zeitverschiebung*. Siehe [Speichere den Profilwechsel, falls Du ihn später nutzen willst](#ProfileSwitch-keep-for-later).
+**⧉ Klonen** verwendet das Symbol mit zwei Quadraten, das oft für *Kopieren* steht, aber es gibt nichts einzufügen: Die Kopie entsteht in einem Schritt. Bestätige *Profil „Normal“ klonen?*. Dann wird ein neues Profil mit dem Namen *Normal Kopie* (oder *Normal Kopie 2*, wenn dieser Name schon vergeben ist) am Ende des Karussells hinzugefügt und ausgewählt, bereit für **✏️ Bearbeiten** (dort kannst Du es auch umbenennen). Das ist nicht dasselbe wie das Klonen eines früheren **Profilwechsels** aus der Behandlungshistorie: Dabei entsteht ein neues Profil *mit angewendetem Prozentsatz und angewendeter Zeitverschiebung*. Siehe [Speichere den Profilwechsel, falls Du ihn später nutzen willst](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Nur der Knopf ▶ Aktivieren?** Deine Einstellungen sind geschützt, deshalb öffnet sich der Bildschirm schreibgeschützt. Tippe oben in der Leiste auf den **✏️ Stift** und gib Dein Passwort für Einstellungen ein. Siehe [Schutz der Einstellungen sperrt jetzt auch die Verwaltungsbildschirme](#v4changes-read-only-management).
 
@@ -107,6 +107,8 @@ Meldet die Pumpe eine Basalrate, die weit von Deinem **Profil** abweicht, behäl
 
 Ein Profilwechsel ist nicht auf diesen Bildschirm beschränkt. Derselbe Wechsel kann auch von einer **Wear OS-Smartwatch**, einem gekoppelten **Client** (siehe [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md)), einer **[Szene](Scenes.md)** oder einer **Automatisierungs**regel ausgelöst werden.
 
+Solange eine [Szene](Scenes.md) läuft, gehört das Profil der Szene: Ein Profilwechsel wird abgelehnt, bis die Szene endet. Um den Prozentsatz zu ändern, ändere ihn in der Szene — siehe [Die laufende Szene ändern](#scenes-change-running).
+
 (ProfileSwitch-profile-percentage)=
 
 ## Prozentsatz des Profils
@@ -121,7 +123,7 @@ Zum Beispiel: ein **Profilwechsel** auf 130% (bedeutet, dass Du 30% insulinresis
 
 Hab' im Hinterkopf, das eine Abschwächung des **ISF** oder des **IC** heißt, dass mehr Insulin abgegeben wird, da die Verhältniswerte größer werden. Dies wird insbesondere dann, wenn Du noch neu in der **AAPS**-Welt bist, leicht übersehen bzw. verwechselt.
 
-Nach der Auswahl passt **AAPS** die Basalrate entsprechend an, und wird von da an sowohl im Closed Loop als auch im Open Loop mit der neu berechneten Basalrate des prozentual erhöhten **Profils** arbeiten.
+Nach der Auswahl passt **AAPS** die Basalrate entsprechend an, und **AAPS** wird von da an sowohl im Closed Loop als auch im Open Loop mit der neu berechneten Basalrate des prozentual erhöhten **Profils** arbeiten.
 
 Die Wirkung einer prozentualen **Profil**anpassung wird in der unten stehenden Tabelle zusammengefasst:
 
@@ -153,7 +155,7 @@ mg/dl/IE         | IE zum Senken um
 
 ## Zeitliche Verschiebung des prozentual angepassten zirkadianen Profils
 
-Die Funktion 'Zeitverschiebung' verschiebt das gesamte, der inneren Uhr angepasste (zirkadiane), **Profil** um die angegebene Stundenanzahl. Dies kann in folgenden Situationen oder für Personengruppen hilfreich sein:
+Die Funktion 'Zeitverschiebung' im **Profil** verschiebt das gesamte, der inneren Uhr angepasste (zirkadiane), **Profil** um die angegebene Stundenanzahl. Dies kann in folgenden Situationen oder für Personengruppen hilfreich sein:
 
 - **Nacht- oder Schichtarbeitende**: Bei Nachtschichten verschiebst Du das **Profil** um so viele Stunden, wie Du später oder früher schlafen gehst oder aufwachst; 
 - **Reisen über und durch Zeitzonen**; oder

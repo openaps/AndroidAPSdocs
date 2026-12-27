@@ -41,6 +41,8 @@
 
 **Modul simplu** este activat implicit când instalați prima dată **AAPS**. În **modul simplu**, o parte importantă a setărilor este ascunsă, iar preferințele sunt înlocuite cu valori predefinite. Ar trebui să dezactivați modul simplu după ce vă familiarizați cu interfața și setările **AAPS**.
 
+Cât timp Modul simplu ascunde ceva într-o listă de setări, un banner din partea de sus a listei spune „*Modul simplu este activat, astfel încât unele setări sunt ascunse*”. Apăsați bannerul pentru a ajunge la comutatorul din **General**.
+
 **Suport pentru concentrația insulinei**
 
 - Activează suportul pentru diferite concentrații de insulină (U50, U200, ...). Activați această opțiune doar dacă folosiți cu adevărat o altă concentrație decât U100 și citiți cu atenție avertismentele.
@@ -317,13 +319,26 @@ Setare ascunsă în [modul simplu](#preferences-simple-mode).
 
 Algoritmul folosește BGI (impactul asupra glicemiei) pentru a determina când sunt [absorbiți carbohidrații](../DailyLifeWithAaps/CobCalculation.md).
 
-În momentele în care absorbția carbohidraților nu poate fi stabilită dinamic pe baza reacțiilor glicemiei dumneavoastră, **AAPS** introduce o degradare implicită a carbohidraților. Practic, este un sistem de siguranță. Această valoare este folosită doar în timpul întreruperilor citirilor **CGM** sau când activitatea fizică „consumă” toată creșterea glicemiei care altfel ar determina **AAPS** să reducă COB.
+În momentele în care absorbția carbohidraților nu poate fi stabilită dinamic pe baza reacțiilor glicemiei dumneavoastră, **AAPS** introduce o degradare implicită a carbohidraților. Practic, este un sistem de siguranță. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
 
 Pentru a spune mai simplu: Algoritmul "știe" cum *ar trebui* să se comporte glicemia ta atunci când este afectată de doza actuală de insulină șamd. Ori de câte ori există o abatere pozitivă față de comportamentul așteptat, o parte din carbohidrați este absorbită/degradată. Schimbare mare=mulți carbohidrați etc.
 
-Algoritmul min_5m_carbimpact definește impactul implicit al absorbției carbohidraților per 5 minute. Pentru referința completă a parametrilor consultați [documentația OpenAPS despre preferințe și setări de siguranță](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+min_5m_carbimpact este efectul minim al carbohidraților asupra glicemiei dumneavoastră, în mg/dL la 5 minute (și atunci când folosiți mmol/L). Cât timp aveți COB, **AAPS** scade din COB cel puțin această cantitate la fiecare 5 minute, chiar și când glicemia dumneavoastră nu arată acest lucru.
 
-Valoarea standard pentru AMA este 3, pentru SMB este 8.
+Pentru a vedea ce înseamnă valoarea în grame de carbohidrați, împărțiți-o la sensibilitatea dumneavoastră la carbohidrați și înmulțiți cu 12. Sensibilitatea la carbohidrați este ISF împărțit la IC: ea arată cu cât ridică glicemia 1 g de carbohidrați. Rezultatul este cantitatea minimă de carbohidrați care iese din COB pe oră.
+
+De exemplu, cu un ISF de 40 mg/dL pe unitate și un IC de 10 g pe unitate, 1 g de carbohidrați ridică glicemia cu 4 mg/dL. O valoare de 8 înseamnă atunci că COB scade cu cel puțin 8 ÷ 4 × 12 = 24 g pe oră.
+
+Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+
+The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+
+You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Valorile implicite au fost alese de dezvoltatorii algoritmului ca măsură de siguranță. Ele nu sunt valori testate clinic. Sursa este [documentația OpenAPS despre preferințe și setări de siguranță](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
 
 Graficul COB de pe ecranul principal indică momentele în care se folosește min_5m_carbimpact prin puncte portocalii de-a lungul părții de sus a curbei COB.
 
@@ -352,7 +367,7 @@ Activați BT watchdog dacă este necesar (de exemplu pentru pompele Dana). Opre�
 
 Opțiunile de aici vor varia în funcție de driverul de pompă pe care l-ați selectat în [Configurație > Pompă](#Config-Builder-pump). Asociați și configurați pompa conform [instrucțiunilor legate de pompă](../Getting-Started/CompatiblePumps.md).
 
-De exemplu, cu **Pompa virtuală**, secțiunea se numește **Setări pompă virtuală**. Alegeți **Tip pompă** pe care o imită pompa virtuală și dacă starea ei este încărcată în Nightscout:
+De exemplu, cu **Pompa virtuală**, secțiunea se numește **Setări pompă virtuală**. Dumneavoastră alegeți **Tip pompă**, adică pompa pe care o imită pompa virtuală. Starea pompei este întotdeauna încărcată în Nightscout, așa că comutatorul „Încărcați starea pompei în NS” a dispărut:
 
 ![Setări > Setări pompă virtuală](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +410,7 @@ Un websocket păstrează deschisă conexiunea cu Nightscout, astfel încât date
 - Pe telefonul principal ele funcționează numai cât timp **Permiteți controlul clientului** este activat sau Nightscout este sursa de glicemie, deoarece numai atunci telefonul păstrează un websocket deschis.
 - Dacă aveți sursa **CGM** pe telefon (de exemplu xDrip sau BYODA), folosiți acele alarme în loc de alarmele Nightscout.
 - Anunțuri NS va repeta [anunțurile](https://nightscout.github.io/nightscout/discover/#announcement) Nightscout în notificările **AAPS**.
+- Alarmele și anunțurile Nightscout sosesc prin conexiunea websocket. Pe un telefon principal ele funcționează numai cât timp **Permiteți controlul clientului** este activat sau Nightscout este sursa de glicemie; altfel, o notă sub ambele comutatoare spune acest lucru.
 - Puteți schimba pragurile alarmelor pentru date vechi și date vechi urgente, atunci când nu se primesc date de la Nightscout după un anumit timp.
 
 ### Control de la distanță

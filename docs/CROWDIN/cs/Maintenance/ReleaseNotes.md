@@ -71,6 +71,13 @@ Verze 4.0.2 potřebuje **Nightscout 15.0.9** nebo novější. Nejprve aktualizuj
 Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu ani změny režimu smyčky, které byly zadány na webu Nightscoutu nebo v jiných aplikacích. Chcete-li dělat změny z jiného telefonu, použijte spárovaný [AAPSClient](../RemoteFeatures/ClientMasterControl.md) a na hlavním telefonu zapněte **Povolit ovládání z klienta**.
 ```
 
+**Novinky**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Ciferník Přehled](#wearos-overview-watchface): jednoduchý ciferník, který vypadá jako přehled v telefonu
+  - Ciferníky jsou karty s náhledem na obrazovce **Wear** v telefonu ([ciferník, který AAPS instaluje](#wearos-aaps-v4-watchface))
+  - Nová komplikace **Zásobník** ([Komplikace](#Watchfaces-complications))
+
 **Změněno**
 
 - Nightscout @MilosKozak:
@@ -84,11 +91,25 @@ Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu an
 - Potraviny @MilosKozak:
   - Potravina přidaná nebo změněná v Nightscoutu se dostane do AAPS bez plné synchronizace (#5675)
   - Hlavní telefon nahrává své změny potravin do Nightscoutu. Spárovaný AAPSClient s rolí Pečovatel mění potraviny přes hlavní telefon ([Potraviny se sdílejí přes Nightscout](#v4changes-food-sync))
-- [Scény](../DailyLifeWithAaps/Scenes.md): procento profilu běžící scény se mění v krocích po 5 @MilosKozak
+- [Scény](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Běžící scéně patří dočasný cíl a profil: mimo scénu je nelze změnit, kromě dočasného cíle Hypo ([Co nemůžete změnit, dokud scéna běží](#scenes-locks))
+  - Běžící scénu lze změnit za běhu; její procento profilu se mění po krocích 5 ([Změna běžící scény](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Scéna si uchovává vlastní hodnotu cíle. **Načíst cíl z** zkopíruje cíl z předvolby dočasného cíle
+- [Automatizace](../DailyLifeWithAaps/Automations.md): nová akce **Zastavit scénu** @olorinmaia
+- Hlavní obrazovka @MilosKozak:
+  - Nový stavový blok: režim smyčky je nakreslen kolem kruhu glykémie a štítky ukazují, co smyčka právě dělá s inzulínem, a citlivost slovy ([Stavový blok](#aaps-screens-profile--target))
+  - Horní lišta se skrývá v každém rozložení. Vedle pilulky profilu zůstávají tlačítko nabídky a tlačítko nastavení
+  - [Widgety](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** a **Kruh glykémie AAPS** vypadají jako stavový blok hlavní obrazovky
+- [Konfigurace](#configuration-v4): jedna karta pro každou kategorii. Klepnutí na plugin ho otevře, tlačítko pro přepnutí ho změní @MilosKozak
+- Nastavení: banner upozorní, když Zjednodušený režim skrývá nastavení ([Zjednodušený režim](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS při párování kontroluje sériové číslo a firmware pumpy @MilosKozak
+- Export nastavení pomocí [automatizace](../DailyLifeWithAaps/Automations.md): akce čeká na nahrání do cloudu a selže, když selže některé zvolené místo @MilosKozak
+- Pomocník s profilem: věk nad 18 let dostane profil pro věk 18 let (#5689) @MilosKozak
 
 **Přispěvatelé**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Úplný seznam změn: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

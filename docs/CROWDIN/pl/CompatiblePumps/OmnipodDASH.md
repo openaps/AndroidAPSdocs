@@ -189,7 +189,7 @@ Przyciski na dole ekranu pompy zmieniają się zależnie od stanu Poda. Widoczne
 - **Wycisz alarmy:** Zatrzymuje sygnały dźwiękowe alarmów Poda (na przykład o końcu ważności Poda lub niskim poziomie w zbiorniku). Widoczny tylko wtedy, gdy Pod ma aktywny alarm. Zobacz [Wyciszanie alarmów Poda](#omnipod-dash-silencing-pod-alerts).
 
 - **Wznów podawanie:** Wznawia podawanie insuliny we wstrzymanym Podzie. Widoczny tylko wtedy, gdy podawanie jest wstrzymane. Zobacz [Wznowienie podawania insuliny](#omnipod-dash-resuming-insulin-delivery).
-  - *Nie ma przycisku **Wstrzymaj**. Aby na jakiś czas zatrzymać podawanie insuliny, użyj opcji **Odłącz pompę** z [ikony pętli](#AapsScreens-loop-status) na ekranie głównym: zobacz [Odłączanie pompy](#pumps-cannulas-disconnecting).*
+  - *Nie ma przycisku **Wstrzymaj**. Aby na pewien czas zatrzymać podawanie insuliny, użyj **Odłącz pompę** w [trybie pracy](#AapsScreens-loop-status) na ekranie głównym (dotknij koła BG): zobacz [Odłączanie pompy](#pumps-cannulas-disconnecting).*
 
 - **Ustaw czas:** Ustawia w Podzie strefę czasową Twojego telefonu, wysyłając ponownie Twój **Profil** bazowy. Widoczny tylko wtedy, gdy strefa czasowa Poda różni się od strefy czasowej telefonu.
 
@@ -533,7 +533,7 @@ Znane problemy z połączeniami Bluetooth, zanikami połączenia z pompą/Podem 
 
 ### Podawanie wstrzymane
 
-  - Ekran pompy DASH nie ma przycisku **Wstrzymaj**. Aby na jakiś czas zatrzymać podawanie insuliny, naciśnij [ikonę pętli](#AapsScreens-loop-status) na ekranie głównym i wybierz **Odłącz pompę** na potrzebny czas. **AAPS** ustawia na Podzie zerową **TBR** i utrzymuje poprawne **IOB**. Zobacz [Odłączanie pompy](#pumps-cannulas-disconnecting).
+  - Ekran pompy DASH nie ma przycisku **Wstrzymaj**. Aby na pewien czas zatrzymać podawanie insuliny, dotknij koła BG na ekranie głównym, aby otworzyć [tryb pracy](#AapsScreens-loop-status), i wybierz **Odłącz pompę** z potrzebnym czasem trwania. **AAPS** ustawia na Podzie zerową **TBR** i utrzymuje poprawne **IOB**. Zobacz [Odłączanie pompy](#pumps-cannulas-disconnecting).
   - Podczas **Zmian Profilu** DASH musi wstrzymać podawanie przed ustawieniem nowego **Profilu** bazowego. Jeśli komunikacja zawiedzie między tymi dwoma poleceniami, podawanie może pozostać wstrzymane. Gdy tak się stanie:
      - Insulina nie będzie podawana. Dotyczy to bazy, SMB, bolusów ręcznych itd.
      - Może pojawić się powiadomienie, że jedno z poleceń nie zostało potwierdzone: zależy to od chwili, w której wystąpił błąd.

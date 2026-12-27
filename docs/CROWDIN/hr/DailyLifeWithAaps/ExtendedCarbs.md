@@ -81,7 +81,7 @@ Unesite količinu **Inzulin** i **Trajanje**, zatim dodirnite gumb za potvrdu na
 
 Na pumpi Insight produženi bolus *nije dostupan* ako se koristi [emulacija TBR-a](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Dok traje produženi bolus, petlja radi u načinu **Otvorena petlja** (ikona petlje na glavnom zaslonu se mijenja), a zatvorena petlja se automatski ponovno uključuje kada produženi bolus završi:
+Dok produženi bolus traje, petlja radi u načinu rada **Otvorena petlja** (glavni zaslon prikazuje **Otvorena petlja** u ovalu profila, a strelica oko kruga GUK-a postaje plava), a zatvorena petlja automatski se ponovno uključuje kada produženi bolus završi:
 
 ![Ikona otvorene petlje na glavnom zaslonu dok traje produženi bolus](../images/extended_bolus_main_screen.png)
 

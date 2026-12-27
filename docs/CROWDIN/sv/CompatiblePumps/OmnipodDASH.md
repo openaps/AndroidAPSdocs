@@ -189,7 +189,7 @@ Knapparna längst ner på pumpskärmen ändras med poddens tillstånd. Bara de k
 - **Kvittera larm:** Stoppar poddens varningspip (till exempel när podden går ut eller vid låg reservoar). Visas bara när podden har en aktiv varning. Se [Kvittera podvarningar](#omnipod-dash-silencing-pod-alerts).
 
 - **Återuppta insulintillförsel:** Återupptar insulinleveransen på en pausad pod. Visas bara när leveransen är pausad. Se [Återuppta insulinleveransen](#omnipod-dash-resuming-insulin-delivery).
-  - *Det finns ingen knapp **Pausa**. Om du vill stoppa insulintillförseln en stund använder du **Koppla från pumpen** via [loopikonen](#AapsScreens-loop-status) på huvudskärmen: se [Koppla från pumpen](#pumps-cannulas-disconnecting).*
+  - *Det finns ingen knapp **Pausa**. Om du vill stoppa insulintillförseln en stund använder du **Koppla från pumpen** i [körläget](#AapsScreens-loop-status) på huvudskärmen (tryck på BG-cirkeln): se [Koppla från pumpen](#pumps-cannulas-disconnecting).*
 
 - **Ställ in tid:** Ställer in podden på telefonens tidszon genom att skicka din **profil** för basal igen. Visas bara när poddens tidszon skiljer sig från telefonens tidszon.
 
@@ -533,7 +533,7 @@ För kända problem med Bluetooth-anslutningar, avbrott mot pumpar/poddar eller 
 
 ### Leverans pausad
 
-  - DASH-pumpskärmen har ingen knapp **Pausa**. Om du vill stoppa insulintillförseln en stund trycker du på [loopikonen](#AapsScreens-loop-status) på huvudskärmen och väljer **Koppla från pumpen** med den tid du behöver. **AAPS** ställer in en **TBR** på noll i podden och håller ditt **IOB** korrekt. Se [Koppla från pumpen](#pumps-cannulas-disconnecting).
+  - DASH-pumpskärmen har ingen knapp **Pausa**. Om du vill stoppa insulintillförseln en stund trycker du på BG-cirkeln på huvudskärmen för att öppna [körläget](#AapsScreens-loop-status) och väljer **Koppla från pumpen** med den tid du behöver. **AAPS** ställer in en **TBR** på noll i podden och håller ditt **IOB** korrekt. Se [Koppla från pumpen](#pumps-cannulas-disconnecting).
   - Vid **profilbyten** måste DASH pausa leveransen innan den nya **profilen** för basal ställs in. Om kommunikationen misslyckas mellan de två kommandona kan leveransen förbli pausad. När detta händer:
      - Inget insulin levereras, det gäller basal, SMB, manuell bolus osv.
      - Det kan komma en avisering om att ett av kommandona är obekräftat: det beror på när felet inträffade.

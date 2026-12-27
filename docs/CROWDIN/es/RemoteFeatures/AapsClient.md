@@ -115,7 +115,7 @@ La pantalla principal del cliente refleja el lazo seguido:
 ![Pantalla principal de AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **La glucosa, los gráficos, la IOB/COB y el perfil** vienen de Nightscout, tal como los subió el máster.
-- El **estado del lazo** que se muestra es el **del máster** (un cliente no tiene lazo propio). Hasta que el cliente recibe de Nightscout el modo de funcionamiento del máster, el chip del modo de funcionamiento muestra un **signo de interrogación** (desconocido).
+- El **estado del lazo** que se muestra es el **del máster** (un cliente no tiene lazo propio). Hasta que el cliente recibe de Nightscout el modo de funcionamiento del máster, la píldora del perfil muestra un **signo de interrogación** (desconocido) en lugar del modo de funcionamiento.
 - La **tarjeta de estado** muestra el reservorio y la batería de la **bomba seguida** y la batería del teléfono que sube los datos, tomados del estado del dispositivo en Nightscout; un cliente no tiene bomba, así que en la app no hay estado local de la bomba ni gestión de la bomba.
 - La barra inferior ofrece **Tratamientos**, **Escenas** y **Administrar** cuando el cliente está emparejado (antes de emparejar, solo **Administrar**); no hay pestañas de bomba ni de objetivos.
 

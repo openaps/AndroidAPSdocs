@@ -140,6 +140,8 @@ Une cible temporaire peut aussi être définie sans ouvrir cet écran :
 - dans un **[scénario](Scenes.md)** (l'action *Cible Temp*), ou
 - depuis une règle d'**Automatisation** (*Démarrer la cible temp* / *Arrêter la cible temp*).
 
+Pendant qu'un [scénario](Scenes.md) est en cours, c'est le scénario qui gère la cible temporaire : une nouvelle cible temporaire est refusée par tous ces moyens, sauf une cible temporaire **Hypo**. Changez plutôt la cible dans le scénario — voir [Ce que vous ne pouvez pas changer pendant qu'un scénario est en cours](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

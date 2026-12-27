@@ -62,7 +62,7 @@ Quand un changement temporaire est en cours, la carte **ACTIF** affiche son pour
 
 Les boutons du bas agissent sur le profil **sélectionné** : **➕ Ajouter**, **✏️ Éditer**, **⧉ Dupliquer** et **Supprimer**, ainsi que le bouton rond **▶ Activer** à droite. Pour remplir les quatre programmes dans l'éditeur (G/I / SI / BAS / CIBLE), voir [Créer et modifier des profils](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Dupliquer** utilise l'icône à deux carrés, souvent utilisée pour *copier*, mais il n'y a rien à coller : le double est créé en une seule étape. Confirmez *Cloner le profil "Normal" ?* et un nouveau profil nommé *Normal copy* est ajouté à la fin du carrousel et sélectionné, prêt pour **✏️ Éditer** (où vous pouvez aussi le renommer). Ce n'est pas la même chose que dupliquer un ancien **Changement de profil** depuis l'historique des traitements, qui crée un nouveau profil *avec le pourcentage et le décalage horaire appliqués*. Voir [Garder un changement de profil pour plus tard](#ProfileSwitch-keep-for-later).
+**⧉ Dupliquer** utilise l'icône à deux carrés, souvent utilisée pour *copier*, mais il n'y a rien à coller : le double est créé en une seule étape. Confirmez *Cloner le profil "Normal" ?* et un nouveau profil nommé *Normal copie* (ou *Normal copie 2* si ce nom est déjà utilisé) est ajouté à la fin du carrousel et sélectionné, prêt pour **✏️ Éditer** (où vous pouvez aussi le renommer). Ce n'est pas la même chose que dupliquer un ancien **Changement de profil** depuis l'historique des traitements, qui crée un nouveau profil *avec le pourcentage et le décalage horaire appliqués*. Voir [Garder un changement de profil pour plus tard](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Seulement le bouton ▶ Activer ?** Vos paramètres sont protégés, l'écran s'ouvre donc en lecture seule. Appuyez sur le **✏️ crayon** dans la barre du haut et saisissez votre mot de passe des paramètres. Voir [La protection des paramètres verrouille maintenant aussi les écrans de gestion](#v4changes-read-only-management).
 
@@ -106,6 +106,8 @@ Si la pompe indique un basal très différent de votre **Profil**, **AAPS** gard
     
 
 Un changement de profil ne se limite pas à cet écran. Le même changement peut aussi être lancé depuis une **montre Wear OS**, un **client** associé (voir [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md)), un **[scénario](Scenes.md)** ou une règle d'**Automatisation**.
+
+Pendant qu'un [scénario](Scenes.md) est en cours, c'est le scénario qui gère le profil : un changement de profil est refusé jusqu'à la fin du scénario. Pour changer le pourcentage, changez-le dans le scénario — voir [Modifier le scénario en cours](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

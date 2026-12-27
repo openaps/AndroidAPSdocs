@@ -272,11 +272,25 @@ nessuno
 
 * nessuna. Finché le condizioni di una regola con questa azione sono vere, **AAPS** non controlla le regole sotto di essa nell'elenco. Appena le sue condizioni tornano false, le regole sotto vengono controllate come di consueto. Aggiungila a una regola che deve avere la precedenza sulle regole sotto di essa (vedi [l'ordine delle Automazioni](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Azioni:** **Esegui scena**, **Abilita scena**, **Disabilita scena** (nel gruppo **Scene**)
+**Azioni:** **Esegui scena**, **Ferma scena**, **Abilita scena**, **Disabilita scena** (nel gruppo **Scene**)
 
 **Opzioni:**
 
-* seleziona la [scena](Scenes.md) da eseguire, abilitare o disabilitare.
+* seleziona la [scena](Scenes.md) da eseguire, fermare, abilitare o disabilitare.
+* **Ferma scena** termina la scena selezionata solo se è la scena in esecuzione in quel momento. Se è in esecuzione un'altra scena, questa non viene toccata, e la regola viene saltata finché la scena selezionata non è in esecuzione. La scena termina come se l'avessi fermata tu: la sua scena successiva non viene avviata.
+* Mentre una [scena](Scenes.md) è in esecuzione, è lei a gestire il Target Temporaneo e il profilo. Le azioni che avviano o fermano un Target Temporaneo, cambiano il profilo o cambiano la percentuale del profilo richiedono allora "nessuna scena in esecuzione", a meno che un'azione **Ferma scena** venga prima di loro nella stessa regola.
+
+(Automations-order-of-actions)=
+### L'ordine delle azioni in una regola
+
+Le azioni di una regola vengono eseguite nell'ordine dell'elenco. Quando una regola ha più di un'azione, ogni azione ha una maniglia: tienila premuta per trascinare l'azione in alto o in basso.
+
+L'ordine conta per i **Presupposti** che **AAPS** aggiunge a una regola. Un'azione precedente può terminare ciò che un'azione successiva ha bisogno di trovare terminato:
+
+* *Ferma target temporaneo*, poi *Avvia target temporaneo*: la regola viene eseguita anche mentre un Target Temporaneo è in corso, perché la prima azione lo termina.
+* *Ferma scena*, poi *Esegui scena* (o un'azione di Target Temporaneo o di profilo): la regola viene eseguita anche mentre la prima scena è in esecuzione. Così una sola regola può passare da una scena a un'altra.
+
+I presupposti mostrati sotto la regola seguono ogni spostamento. Ogni presupposto viene controllato di nuovo subito prima che la sua azione venga eseguita. Se un'azione precedente non è riuscita a fare ciò che serviva, la regola si ferma lì e il [Registro delle Automazioni](#Automations-automation-logs) dice il perché, per esempio *Fermato, non vero adesso: Il target temporaneo non è impostato*.
 
 Dopo aver aggiunto l'"Azione", devi cambiare i valori predefiniti con quelli che vuoi, toccandoli e modificandoli.
 
@@ -366,6 +380,8 @@ Screenshot con i dettagli dei trigger delle Automazioni:
 
 Nota: l'esecuzione dell'esportazione viene registrata nel Careportal
 
+L'azione aspetta che l'esportazione abbia raggiunto ogni posto che hai scelto (locale, archiviazione cloud o entrambi). Se un posto fallisce, l'azione fallisce e il messaggio dice quale, per esempio "*Impostazioni esportate localmente, ma l'esportazione su cloud è FALLITA!*".
+
 ### Esportazioni automatiche: attivazione del Pod (solo micro patch)
 
 Screenshot con i dettagli dei trigger delle Automazioni:
@@ -377,6 +393,7 @@ Screenshot con i dettagli dei trigger delle Automazioni:
 Nota: l'esecuzione dell'esportazione viene registrata nel Careportal. Nota: l'Automazione **non scatta affatto** se prima non hai fatto un'esportazione manuale delle impostazioni. Vedi [Impostazioni → Manutenzione](#preferences-maintenance-settings) per attivare correttamente l'esportazione automatica delle impostazioni.
 
 
+(Automations-automation-logs)=
 ## Registro delle Automazioni
 
 **AAPS** mostra un registro degli eventi di **Automazione** più recenti in fondo alla schermata **Automazione**, sotto le regole. Usalo per verificare che le tue regole siano scattate come ti aspettavi.

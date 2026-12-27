@@ -18,7 +18,15 @@ Ove upute služe za konfiguraciju inzulinske pumpe Equil.
 ## Zahtjevi za hardver i softver
 * **Kompatibilni hardver Equil**
 
-  Trenutno su podržani Equil 5.3 i 5.4.
+  **AAPS** podržava pumpe iz ove tablice. Pri uparivanju pumpe provjerava serijski broj i verziju firmwarea:
+
+  | Serijski broj počinje s | Firmware       |
+  | ----------------------- | -------------- |
+  | A, D, 0, 1 ili 3        | 5.3 ili novija |
+  | A                       | 2.x            |
+  | 6, 7, 8 ili 9           | 1.0 ili novija |
+
+  Svaka druga pumpa odbija se pri uparivanju uz poruku „*AAPS ne podržava ovu pumpu ili njezinu verziju firmwarea*“. Ako je takva pumpa već uparena, nastavlja raditi, ali **AAPS** prikazuje istu poruku kada pokrenete zamjenu spremnika i ne započinje punjenje.
 
 * **AAPS** izrađen i instaliran prema uputama [Izrada AAPS-a](../SettingUpAaps/BuildingAaps.md)
 

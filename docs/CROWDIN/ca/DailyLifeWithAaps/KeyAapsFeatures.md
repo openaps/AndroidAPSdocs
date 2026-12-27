@@ -180,7 +180,7 @@ Aquesta configuració està disponible quan «Utilitzar sensibilitat dinàmica»
 
 ### Activar SMB
 
-Activeu-ho per fer servir la funció SMB. Si està desactivat, no s'administrarà cap **SMB**.
+Activeu-ho per fer servir la funció SMB. Si està desactivat, no s'administrarà cap **SMB**. Mentre hi ha en marxa una [escena](Scenes.md) que defineix SMB, decideix l'escena i una nota sota aquesta opció ho indica; l'opció es torna a aplicar quan l'escena finalitza.
 
 Quan s'activa, hi ha configuracions noves disponibles.
 

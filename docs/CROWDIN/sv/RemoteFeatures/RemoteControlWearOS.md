@@ -1,4 +1,6 @@
-# Styra AAPS från din smartklocka med Wear OS
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Fjärrstyrning från en Wear OS-klocka
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Om **AAPS** var tvungen att begränsa dosen, till exempel för att den beräknad
     **Loop och telefon**
     
     * **Körläge** (`SMALL IMAGE` / `ICON`, öppnar _väljaren för Körläge_): det aktuella loopläget som ikon: sluten loop, öppen loop, paus vid lågt blodsocker, pausad, frånkopplad eller inaktiverad. Ett tryck öppnar en väljare med de lägesändringar som är tillåtna just nu, till exempel **Pausa loop**, **Koppla från pumpen**, **Återuppta loop** eller **Återanslut pump**. Samma väljare finns i huvudmenyn i **AAPS** under **Körläge**.
-    * **Uppladdare/telefonbatteri** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, öppnar _Status_): batterinivån i **AAPS**-telefonen, som en mätare med en batteriikon, som en siffra eller bara som ikonen. Den uppdateras tillsammans med övriga data från **AAPS**, oftast var 5:e minut med ett nytt värde.
+    * **Uppladdare/telefonbatteri** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, öppnar _Meny_): batteriet i telefonen med **AAPS**, som en mätare med en batteriikon, som en siffra eller som bara ikonen. Den uppdateras tillsammans med övriga data från **AAPS**, oftast var 5:e minut med ett nytt värde.
+    * **Reservoar** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, öppnar _Meny_): insulinet som är kvar i pumpen, som en mätare med en reservoarikon eller som en siffra. En slanglös pump mäter sin reservoar bara upp till en gräns. En pod visar ”50+ U” med full mätare tills den har mindre än 50 U. För andra pumpar är mätaren full vid 200 U eller mer.
     
     Väljaren för **Körläge**, så som den öppnas från komplikationen, huvudmenyn eller brickan Körläge:
     

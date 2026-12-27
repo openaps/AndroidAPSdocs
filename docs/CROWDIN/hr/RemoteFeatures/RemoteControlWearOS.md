@@ -1,4 +1,6 @@
-# Upravljanje AAPS-om putem pametnog sata s Wear OS-om
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Daljinsko upravljanje sa sata s Wear OS-om
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -206,7 +208,8 @@ Ako je **AAPS** morao ograničiti dozu, na primjer zato što je izračunati bolu
     **Petlja i telefon**
     
     * **Način rada** (`SMALL IMAGE` / `ICON`, otvara _izbornik Način rada_): trenutni način rada petlje kao ikona: zatvorena petlja, otvorena petlja, zaštita od niske razine glukoze, suspendirano, odspojeno ili onemogućeno. Dodir otvara izbornik s promjenama načina rada koje su trenutno dopuštene, na primjer **Suspendiraj petlju**, **Odspoji pumpu**, **Nastavi petlju** ili **Ponovno spoji pumpu**. Isti izbornik nalazi se u glavnom izborniku **AAPS-a** pod **Način rada**.
-    * **Baterija uploadera/telefona** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, otvara _Status_): baterija telefona s **AAPS-om**, kao pokazivač s ikonom baterije, kao broj ili samo kao ikona. Osvježava se zajedno s ostalim podacima **AAPS-a**, obično svakih 5 minuta s novim očitanjem.
+    * **Baterija uploadera/telefona** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, otvara _Izbornik_): baterija telefona s **AAPS-om**, kao mjerač s ikonom baterije, kao broj ili samo kao ikona. Osvježava se zajedno s ostalim podacima **AAPS-a**, obično svakih 5 minuta s novim očitanjem.
+    * **Spremnik** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, otvara _Izbornik_): inzulin preostao u pumpi, kao mjerač s ikonom spremnika ili kao broj. Pumpa bez katetera mjeri svoj spremnik samo do određene granice. Pod prikazuje „50+ J“ s punim mjeračem dok nema manje od 50 J. Kod drugih pumpi mjerač je pun pri 200 J ili više.
     
     Izbornik **Način rada**, otvoren iz komplikacije, glavnog izbornika ili pločice Način rada:
     

@@ -140,6 +140,8 @@ Geçici hedef bu ekranı açmadan da ayarlanabilir:
 - bir **[senaryonun](Scenes.md)** parçası olarak (*Geçici hedef* eylemi) veya
 - bir **Otomasyon** kuralından (*Geçici hedefi başlat* / *Geçici hedefi durdur*).
 
+Bir [senaryo](Scenes.md) çalışırken geçici hedefin sahibi senaryodur: **Hipo** geçici hedefi dışında, yeni bir geçici hedef bu yolların hepsinde reddedilir. Bunun yerine hedefi senaryoda değiştirin — bkz. [Bir senaryo çalışırken değiştiremeyeceğiniz şeyler](#scenes-locks).
+
 * * *
 
 (TempTargets-where-can-i-select-a-temp-target)=

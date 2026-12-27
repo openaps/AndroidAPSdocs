@@ -46,7 +46,7 @@ Se usi l'app AAPS sull'orologio per fare un bolo o cambiare impostazioni, ogni r
 
 Se togli il micro per la doccia, il bagno, il nuoto, lo sport o altre attività, devi far sapere ad AAPS che non viene erogata insulina, per mantenere corretto l'IOB.
 
-Puoi disconnettere il micro con l'[icona del loop](#AapsScreens-loop-status) nella schermata principale di AAPS: premila e seleziona **Disconnetti micro** con la durata che ti serve. Se l'attività dura più del previsto, premi di nuovo l'icona e scegli una nuova durata: non serve riconnettere prima. Vedi [Disconnettere il micro per la doccia o per un'attività](#pumps-cannulas-disconnecting) per evitare una mancanza di insulina durante le disconnessioni lunghe.
+Il micro può essere disconnesso dalla [modalità di esecuzione](#AapsScreens-loop-status) nella schermata principale di AAPS: tocca il cerchio della glicemia e seleziona **Disconnetti micro** con la durata che ti serve. Se l'attività dura più del previsto, toccalo di nuovo e scegli una nuova durata: non devi prima riconnettere. Vedi [Disconnettere il micro per la doccia o per un'attività](#pumps-cannulas-disconnecting) per evitare una mancanza di insulina durante le disconnessioni lunghe.
 
 #### Consigli non basati su una sola lettura del CGM
 
@@ -407,7 +407,7 @@ Il badge di avviso rosso sul collegamento alla sorgente glicemia è una funzione
 
 Un badge di avviso rosso sul collegamento alla sorgente glicemia nella barra in basso (il triangolo rosso delle versioni precedenti) significa che hai glicemie duplicate e AAPS non può calcolare con precisione i delta. Un loop chiuso passa alla modalità **Sospensione a glicemia bassa (LGS)**: riduce o sospende comunque la basale per proteggerti dalle ipoglicemie, ma non eroga insulina di correzione. Devi eliminare una glicemia per ogni valore duplicato, per far sparire l'avviso. Tocca il collegamento per aprire la [schermata della sorgente glicemia](#aaps-screens-bg-source): il duplicato è evidenziato in rosso. Tieni premuta una riga da eliminare, seleziona una per ogni coppia di righe doppie e tocca l'icona del cestino. Se ci sono troppe glicemie doppie, potrebbe essere necessario reimpostare i database di AAPS. In questo caso perderai anche statistiche, IOB, CHO attivi e profilo selezionato.
 
-Quando l'avviso sparisce, AAPS non torna da sola al **Loop chiuso**. Premi l'icona del loop nella schermata principale e seleziona di nuovo **Loop chiuso**.
+Quando l'avviso sparisce, AAPS non torna da sola al **Loop chiuso**. Tocca il cerchio della glicemia nella schermata principale e seleziona di nuovo **Loop chiuso**.
 
 Possibile origine del problema: xDrip e/o NS che riempiono a ritroso le glicemie.
 

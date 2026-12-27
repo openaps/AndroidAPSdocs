@@ -180,7 +180,7 @@ Jei tikslas pakeistas dėl jautrumo nustatymo, pagrindiniame ekrane jis rodomas 
 
 ### Naudoti SMB
 
-Įjunkite šią parinktį, kad būtų naudojama SMB funkcija. Jei ji išjungta, **SMB** nebus suleidžiami.
+Įjunkite šią parinktį, kad būtų naudojama SMB funkcija. Jei ji išjungta, **SMB** nebus suleidžiami. Kol veikia [scenarijus](Scenes.md), kuris nustato SMB, sprendžia scenarijus, ir tai nurodo pastaba po šiuo nustatymu; nustatymas vėl galioja, kai scenarijus baigiasi.
 
 Ją įjungus atsiranda naujų nustatymų.
 

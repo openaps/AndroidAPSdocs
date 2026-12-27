@@ -272,11 +272,25 @@ cap
 
 * cap. Mentre les condicions d'una tasca amb aquesta acció es compleixen, **AAPS** no comprova les tasques que hi ha a sota a la llista. Quan les seves condicions tornen a no complir-se, les tasques de sota es comproven com sempre. Afegiu-la a una tasca que ha de tenir prioritat sobre les tasques que té a sota (vegeu [l'ordre de les automatitzacions](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Accions:** **Executar escena**, **Activar escena**, **Desactivar escena** (al grup **Escenes**)
+**Accions:** **Executar escena**, **Aturar escena**, **Activar escena**, **Desactivar escena** (al grup **Escenes**)
 
 **Opcions:**
 
-* seleccioneu l'[escena](Scenes.md) que voleu executar, activar o desactivar.
+* seleccioneu l'[escena](Scenes.md) que voleu executar, aturar, activar o desactivar.
+* **Aturar escena** només finalitza l'escena seleccionada si és l'escena que està en marxa ara. Si hi ha una altra escena en marxa, no es toca, i la tasca s'omet mentre l'escena seleccionada no està en marxa. L'escena acaba com si l'haguéssiu aturat vosaltres mateixos: la seva escena següent no s'inicia.
+* Mentre hi ha una [escena](Scenes.md) en marxa, l'objectiu temporal i el perfil són de l'escena. Les accions que inicien o aturen un objectiu temporal, canvien el perfil o canvien el percentatge del perfil necessiten llavors «cap escena en marxa», tret que una acció **Aturar escena** vagi abans que elles a la mateixa tasca.
+
+(Automations-order-of-actions)=
+### L'ordre de les accions en una tasca
+
+Les accions d'una tasca s'executen en l'ordre de la llista. Quan una tasca té més d'una acció, cada acció té una nansa: manteniu-la premuda per arrossegar l'acció cap amunt o cap avall.
+
+L'ordre és important per a les **Precondicions** que **AAPS** afegeix a una tasca. Una acció anterior pot finalitzar allò que una acció posterior necessita que estigui finalitzat:
+
+* *Aturar objectiu temporal* i després *Iniciar objectiu temporal*: la tasca també s'executa mentre hi ha un objectiu temporal en marxa, perquè la primera acció el finalitza.
+* *Aturar escena* i després *Executar escena* (o una acció d'objectiu temporal o de perfil): la tasca també s'executa mentre la primera escena està en marxa. Això permet que una sola tasca canviï d'escena.
+
+Les precondicions que es mostren sota la tasca s'actualitzen amb cada moviment. Cada precondició es torna a comprovar just abans que s'executi la seva acció. Si una acció anterior no ha aconseguit el que calia, la tasca s'atura allà i el [registre de l'automatització](#Automations-automation-logs) diu per què, per exemple *Aturat, ara no es compleix: L'Objectiu Temporal no existeix*.
 
 Un cop afegida l'«Acció», cal canviar els valors per defecte pel número que voleu: feu clic als valors per defecte i ajusteu-los.
 
@@ -366,6 +380,8 @@ Captures de pantalla amb el detall dels activadors de l'automatització:
 
 Nota: l'execució de l'exportació es registra al Portal de cures
 
+L'acció espera fins que l'exportació ha arribat a tots els llocs que heu triat (local, emmagatzematge al núvol o tots dos). Si un lloc falla, l'acció falla i el missatge diu quin, per exemple «*La configuració s'ha exportat localment, però l'exportació a l'emmagatzematge al núvol HA FALLAT!*».
+
 ### Exportacions automàtiques: Activació del pod (només bombes patch)
 
 Captures de pantalla amb el detall dels activadors de l'automatització:
@@ -377,6 +393,7 @@ Captures de pantalla amb el detall dels activadors de l'automatització:
 Nota: l'execució de l'exportació es registra al Portal de cures. Nota: l'automatització **no s'activarà mai** si abans no heu fet una exportació manual de la configuració. Vegeu [Configuració → Manteniment](#preferences-maintenance-settings) per activar correctament l'exportació automàtica de la configuració.
 
 
+(Automations-automation-logs)=
 ## Registre de l'automatització
 
 **AAPS** mostra un registre dels esdeveniments d'**Automatització** més recents a la part de baix de la pantalla **Automatització**, sota les tasques. Feu-lo servir per comprovar que les vostres tasques s'han activat quan esperàveu.
