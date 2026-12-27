@@ -180,7 +180,7 @@ Ce paramètre est disponible quand « Activer la sensibilité dynamique » ou 
 
 ### Activer SMB
 
-Activez cette option pour utiliser la fonctionnalité SMB. Si elle est désactivée, aucun **SMB** ne sera donné. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
+Activez cette option pour utiliser la fonctionnalité SMB. Si elle est désactivée, aucun **SMB** ne sera donné. Pendant qu'un [scénario](Scenes.md) qui règle les SMB est en cours, c'est le scénario qui décide et une note sous ce paramètre le dit ; le paramètre s'applique à nouveau quand le scénario se termine.
 
 Quand elle est activée, de nouveaux paramètres apparaissent.
 
