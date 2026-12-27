@@ -94,7 +94,7 @@ Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profilän
 - [Szenen](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Einer laufenden Szene gehören das temporäre Ziel und das Profil: Sie können außerhalb der Szene nicht geändert werden, außer durch ein temporäres Ziel Hypo ([Was Du nicht ändern kannst, solange eine Szene läuft](#scenes-locks))
   - Die laufende Szene kann geändert werden, während sie läuft; ihr Profil-Prozentsatz ändert sich in Schritten von 5 ([Die laufende Szene ändern](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Die Karte **Fortlaufend** startet eine Szene mit Werten, die Du für eine Weile einstellst, ohne sie in Deiner Liste der Szenen zu speichern ([Die fortlaufende Szene](#scenes-ongoing))
   - Eine Szene behält ihren eigenen Zielwert. **Lade Ziel von** kopiert das Ziel einer Vorlage für temporäre Ziele
 - [Automatisierung](../DailyLifeWithAaps/Automations.md): neue Aktion **Szene stoppen** @olorinmaia
 - Startbildschirm @MilosKozak:
