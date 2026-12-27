@@ -8,9 +8,9 @@ Zu Beginn Deiner **AAPS**-Reise, musst Du ein **Profil** erstellen, verstehen, w
 
 - Bewegung/Sport - eine prozentuale Anpassung innerhalb eines **Profils** kann im Reiter **Automatisierung** eingerichtet werden, um so für sportliche Aktivität die Abgabe des Basalinsulins zu reduzieren.
 
-- Schichtarbeitende - Du kannst Dein Profil im Reiter **Profil** zeitlich verschieben. Im Feld 'Zeitverschiebung', kannst Du die Anzahl der Stunden angeben, die später/früher ins Bett gegangen oder aufgestanden wird.
+- Schichtarbeitende - Du kannst Dein **Profil** im Reiter **Profil** zeitlich verschieben. Im Feld 'Zeitverschiebung', kannst Du die Anzahl der Stunden angeben, die später/früher ins Bett gegangen oder aufgestanden wird.
 
-Warum einen **Prozentsatz des Profils** statt einer temporären Basalrate verwenden? Um wirksamer zu sein, wendet ein **Prozentsatz des Profils** eine anteilige Verringerung oder Erhöhung auf Basalrate, ISF und I:C an. Damit erreicht man, dass **AAPS** bei der Berechnung der benötigten Insulinmenge berechnet wird, ausgewogen und gut balanciert vorgeht. Eine Reduktion lediglich des Basalinsulin im **AAPS-Profil** führt dazu, dass der Algorithmus weiterhin die bestehenden Faktoren für Korrekturen und Mahlzeiten berücksichtigt.
+Warum einen **Prozentsatz des Profils** statt einer temporären Basalrate verwenden? Um wirksamer zu sein, wendet ein **Prozentsatz des Profils** eine anteilige Verringerung oder Erhöhung auf Basalrate, ISF und I:C an. Damit erreicht man, dass **AAPS** bei der Berechnung der benötigten Insulinmenge berechnet wird, ausgewogen und gut balanciert vorgeht. Eine Reduktion lediglich des Basalinsulin im **AAPS**-**Profil** führt dazu, dass der Algorithmus weiterhin die bestehenden Faktoren für Korrekturen und Mahlzeiten berücksichtigt.
 
 (ProfileSwitch-change-percentage)=
 
@@ -123,7 +123,7 @@ Zum Beispiel: ein **Profilwechsel** auf 130% (bedeutet, dass Du 30% insulinresis
 
 Hab' im Hinterkopf, das eine Abschwächung des **ISF** oder des **IC** heißt, dass mehr Insulin abgegeben wird, da die Verhältniswerte größer werden. Dies wird insbesondere dann, wenn Du noch neu in der **AAPS**-Welt bist, leicht übersehen bzw. verwechselt.
 
-Nach der Auswahl passt **AAPS** die Basalrate entsprechend an, und wird von da an sowohl im Closed Loop als auch im Open Loop mit der neu berechneten Basalrate des prozentual erhöhten **Profils** arbeiten.
+Nach der Auswahl passt **AAPS** die Basalrate entsprechend an, und **AAPS** wird von da an sowohl im Closed Loop als auch im Open Loop mit der neu berechneten Basalrate des prozentual erhöhten **Profils** arbeiten.
 
 Die Wirkung einer prozentualen **Profil**anpassung wird in der unten stehenden Tabelle zusammengefasst:
 
@@ -155,7 +155,7 @@ mg/dl/IE         | IE zum Senken um
 
 ## Zeitliche Verschiebung des prozentual angepassten zirkadianen Profils
 
-Die Funktion 'Zeitverschiebung' verschiebt das gesamte, der inneren Uhr angepasste (zirkadiane), **Profil** um die angegebene Stundenanzahl. Dies kann in folgenden Situationen oder für Personengruppen hilfreich sein:
+Die Funktion 'Zeitverschiebung' im **Profil** verschiebt das gesamte, der inneren Uhr angepasste (zirkadiane), **Profil** um die angegebene Stundenanzahl. Dies kann in folgenden Situationen oder für Personengruppen hilfreich sein:
 
 - **Nacht- oder Schichtarbeitende**: Bei Nachtschichten verschiebst Du das **Profil** um so viele Stunden, wie Du später oder früher schlafen gehst oder aufwachst; 
 - **Reisen über und durch Zeitzonen**; oder
