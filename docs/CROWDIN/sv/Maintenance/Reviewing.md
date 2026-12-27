@@ -175,7 +175,9 @@ Du kan använda knappen **Klona** på rad **2** för att göra en kopia av ett *
 
 Den här fliken visar alla anteckningar och Careportal-poster som har registrerats i **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Körläge
 
 ![Körläge](../images/Maintenance/TreatmentsView6.png)
