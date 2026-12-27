@@ -48,7 +48,9 @@ Zamknięta pętla działa w ramach wielu limitów bezpieczeństwa, które można
 
 Zamknięta pętla jest możliwa tylko wtedy, gdy jesteś na **[Zadaniu 7](#objectives-objective7)** lub wyższym i używasz obsługiwanej pompy.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Po jej wybraniu jej **Ustawienia** zawierają ustawienia OpenAPS SMB oraz grupę
 - **Rozszerzenie maks. zakresu SMB**: o jaki mnożnik można przekroczyć zwykły limit wielkości SMB ([maks. minut bazy](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), domyślnie 30 minut). Wartość domyślna 1 niczego nie zmienia; możliwe jest do 5. Zwiększaj tę eksperymentalną wartość powoli i ostrożnie.
 - **Procent progu IOB**: procent max IOB, powyżej którego SMB są wyłączone.
 
-    {admonition} Tylko dla doświadczonych użytkowników
-    :class: danger
-    Przy wartościach domyślnych Auto ISF niczego nie zmienia. Każda zwiększona wartość sprawia, że **AAPS** działa bardziej agresywnie. Zmieniaj jedną wartość naraz, małymi krokami, i obserwuj wynik przez kilka dni. Bądź bardzo ostrożny z wartością **AutoISF maks.** powyżej 2,5.
+```{danger}
+**Tylko dla doświadczonych użytkowników**
+
+Przy wartościach domyślnych Auto ISF niczego nie zmienia. Każda zwiększona wartość sprawia, że **AAPS** działa bardziej agresywnie. Zmieniaj jedną wartość naraz, małymi krokami, i obserwuj wynik przez kilka dni. Bądź bardzo ostrożny z wartością **AutoISF maks.** powyżej 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 
