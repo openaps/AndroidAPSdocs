@@ -206,7 +206,7 @@ AAPS надає такі віджети. «Відкриває» – це те, �
 * **Базальна швидкість** (`SHORT TEXT`, відкриває *Меню*): поточна базальна швидкість.
 * **BR & IoB** (`SHORT TEXT`, відкриває *Меню*): активний інсулін у першому рядку, базальна швидкість – у другому.
 * **BR & ціль** (`SHORT TEXT`, відкриває *Тимчасова ціль*): ціль у першому рядку, з часом, що залишився, коли діє тимчасова ціль, і базальна швидкість – у другому.
-* **Ціль** (`SHORT TEXT`, відкриває *Тимчасова ціль*): ціль у першому рядку і, поки діє тимчасова ціль, час, що залишився, – у другому.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, відкриває *Меню*): базальна швидкість у першому рядку, активні вуглеводи й активний інсулін – у другому.
 
 **Петля і телефон**
