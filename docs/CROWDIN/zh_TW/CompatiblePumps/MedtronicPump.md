@@ -13,9 +13,10 @@
 
 你可以查看如何在[OpenAPS 文件](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect)或[LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware)中檢查幫浦韌體。
 
-    {contents} 目錄
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## 幫浦與AAPS的功能
 
@@ -186,7 +187,7 @@ OpenAPS 用戶應注意，AAPS 與美敦力的使用方式與 OpenAPS 完全不�
 
 向東旅行表示您需要在目前時間上增加時數（例如從 GMT+0 到 GMT+2），這不會造成任何問題，因為時間不會重疊（例如，不會出現同一個小時重複兩次的情況）。不過，向西旅行可能會造成問題，因為實際上您是回到過去的時間，這可能導致 IOB 資料不正確。
 
-開發人員已知向西旅行時會出現這些問題，目前正持續研究可能的解決方案。目前，請注意此問題可能會發生，並在更改時區時仔細監控。目前請注意，這個問題可能會發生，並在更改時區時仔細監控。
+開發人員已知向西旅行時會出現這些問題，目前正持續研究可能的解決方案。如需更多詳細資訊，請參閱 https://github.com/andyrozman/RileyLinkAAPS/issues/145 。目前請注意，這個問題可能會發生，並在更改時區時仔細監控。
 
 ### GNARL 是否為完全相容的 Rileylink 相容裝置？
 
