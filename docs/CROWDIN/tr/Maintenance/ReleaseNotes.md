@@ -94,7 +94,7 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
 - [Senaryolar](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Çalışan bir senaryo geçici hedefin ve profilin sahibidir: Hipo geçici hedefi dışında, bunlar senaryonun dışında değiştirilemez ([Bir senaryo çalışırken değiştiremeyeceğiniz şeyler](#scenes-locks))
   - Çalışan senaryo çalışırken değiştirilebilir; profil yüzdesi 5'lik adımlarla değişir ([Çalışan senaryoyu değiştirme](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - **Sürüyor** kartı, bir süreliğine ayarladığınız değerlerle bir senaryo başlatır ve bunu senaryo listenize kaydetmez ([Sürüyor senaryosu](#scenes-ongoing))
   - Bir senaryo kendi hedef değerini korur. **Hedefi şuradan yükle**, bir geçici hedef ön ayarının hedefini kopyalar
 - [Otomasyon](../DailyLifeWithAaps/Automations.md): yeni eylem **Senaryoyu durdur** @olorinmaia
 - Ana ekran @MilosKozak:
