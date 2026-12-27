@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## 主畫面
 
@@ -58,7 +60,9 @@
 
 ![血糖圓圈顯示在目標範圍內，呈綠色](../images/main/Home_Delta.png) ![血糖圓圈顯示高於目標範圍，呈黃色](../images/main/Home_Delta_high.png) ![血糖圓圈顯示低於目標範圍，呈紅色](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### 循環狀態
 
@@ -137,31 +141,37 @@
 
 每次選擇後都必須進行確認。
 
-```{admonition} 警示：幫浦未接受零臨時基礎率 :class: warning 幫浦中斷連線時，**AAPS** 會在幫浦上維持零臨時基礎率；如果設定遺失，也會重新設定。如果 10 分鐘後仍無法成功，**AAPS** 會發出緊急警示：*「幫浦未接受零臨時基礎率。幫浦可能仍在輸注基礎胰島素。請檢查幫浦。」*警示會每 15 分鐘重複一次，直到設定好零臨時基礎率或結束中斷連線為止。如果看到這則警示，請檢查幫浦：即使 **AAPS** 顯示已中斷連線，幫浦仍可能正在輸注基礎胰島素。
+```{warning}
+**警示：幫浦未接受零臨時基礎率**
 
-    <br />請注意：可使用的模式取決於您在 [目標](../SettingUpAaps/CompletingTheObjectives.md) 中的進度；完成相關目標後，才會開放循環和 LGS 模式。
-    
-    (aaps-screens-bg-warning-sign)=
-    #### 血糖警示圖示
-    
-    如果 **AAPS** 偵測到收到的血糖讀取值有問題，主畫面底部列會出現通往血糖來源的捷徑（名稱會顯示該來源，例如 **xDrip+ 血糖**），並附有紅色警示標記。點選此捷徑即可開啟[血糖來源畫面](#aaps-screens-bg-source)。
-    
-    ##### 重複的血糖資料
-    
-    紅色警示圖示表示您必須立即採取行動：您收到**重複的血糖資料**，導致循環無法正常運作。 **AAPS** 無法根據重複的讀取值可靠地計算血糖趨勢，因此會停止修正。
-    
-    如果你的循環原本處於閉環模式，**AAPS** 會將其切換至[低血糖暫停（LGS）](#KeyAapsFeatures-LGS)模式：血糖圓圈周圍的箭頭會轉為紫色，膠囊則會顯示 **LGS**。
-    
-      ![重複的血糖資料：LGS 循環圖示，以及帶有紅色警告徽章的血糖來源捷徑](../images/bg_warn_red.png)
-    
-    點選血糖圓圈：頂端的 **限制條件** 卡片會告訴你原因：「BgQualityCheck: 血糖來源有重複數值，因此進入 LGS 模式。」
-    
-      ![執行模式對話方塊：因數值重複而使用 LGS](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} 您的循環目前以低血糖暫停模式執行
-    :class: note
-    循環仍會繼續運作，但只會保護您避免血糖過低：**AAPS** 仍可降低或暫停基礎胰島素，但在您解決此問題之前，不會注射任何修正胰島素！
-    
+幫浦中斷連線時，**AAPS** 會在幫浦上維持零臨時基礎率；如果設定遺失，也會重新設定。如果 10 分鐘後仍無法成功，**AAPS** 會發出緊急警示：*「幫浦未接受零臨時基礎率。幫浦可能仍在輸注基礎胰島素。請檢查幫浦。」*警示會每 15 分鐘重複一次，直到設定好零臨時基礎率或結束中斷連線為止。如果看到這則警示，請檢查幫浦：即使 **AAPS** 顯示已中斷連線，幫浦仍可能正在輸注基礎胰島素。
+```
+
+請注意：可使用的模式取決於您在 [目標](../SettingUpAaps/CompletingTheObjectives.md) 中的進度；完成相關目標後，才會開放循環和 LGS 模式。
+
+(aaps-screens-bg-warning-sign)=
+
+#### 血糖警示圖示
+
+如果 **AAPS** 偵測到收到的血糖讀取值有問題，主畫面底部列會出現通往血糖來源的捷徑（名稱會顯示該來源，例如 **xDrip+ 血糖**），並附有紅色警示標記。點選此捷徑即可開啟[血糖來源畫面](#aaps-screens-bg-source)。
+
+##### 重複的血糖資料
+
+紅色警示圖示表示您必須立即採取行動：您收到**重複的血糖資料**，導致循環無法正常運作。 **AAPS** 無法根據重複的讀取值可靠地計算血糖趨勢，因此會停止修正。
+
+如果你的循環原本處於閉環模式，**AAPS** 會將其切換至[低血糖暫停（LGS）](#KeyAapsFeatures-LGS)模式：血糖圓圈周圍的箭頭會轉為紫色，膠囊則會顯示 **LGS**。
+
+![重複的血糖資料：LGS 循環圖示，以及帶有紅色警告徽章的血糖來源捷徑](../images/bg_warn_red.png)
+
+點選血糖圓圈：頂端的 **限制條件** 卡片會告訴你原因：「BgQualityCheck: 血糖來源有重複數值，因此進入 LGS 模式。」
+
+![執行模式對話方塊：因數值重複而使用 LGS](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**您的循環目前以低血糖暫停模式執行**
+
+循環仍會繼續運作，但只會保護您避免血糖過低：**AAPS** 仍可降低或暫停基礎胰島素，但在您解決此問題之前，不會注射任何修正胰島素！
+```
 
 你需要找出為什麼會收到重複的血糖資料：
 
@@ -179,9 +189,11 @@
 * 在維護選單中重置你的資料庫，然後
 * [再次匯入你的設定](../Maintenance/ExportImportSettings.md)
 
-    {admonition} 請自行切回閉合循環
-    :class: important
-    重複項目移除後，**AAPS** 不會自行切回**閉合循環**。點選主畫面上的血糖圓圈，然後再次選取 **閉迴路**。
+```{important}
+**請自行切回閉合循環**
+
+重複項目移除後，**AAPS** 不會自行切回**閉合循環**。點選主畫面上的血糖圓圈，然後再次選取 **閉迴路**。
+```
 
 ##### 血糖資料無變化
 
@@ -451,7 +463,9 @@ AAPS 不會只根據目前的血糖值決定胰島素劑量；每次循環（約
 
 這是基於你體內胰島素預期降低血糖的效果，假設沒有其他因素（如碳水化合物）影響。
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### E 區段－其他圖表
 
@@ -623,7 +637,9 @@ AAPS 不會只根據目前的血糖值決定胰島素劑量；每次循環（約
 
 ![顯示一則訊息及其「關閉」按鈕的通知面板](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## 注射嚮導
 
