@@ -16,7 +16,7 @@
 
 - **Смяна на профил** – сменя профила и/или го мащабира с процент (напр. 70 %).
 - **Временна цел** – задава временна цел (напр. *Физ. активност*, *Преди хранене* или собствена стойност).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB вкл./изкл.** – включва или изключва супер микро болусите (SMB), докато сценарият е активен. Сценарият не променя вашата настройка **Използвай SMB**: докато е активен, решава сценарият, а настройката важи отново, когато сценарият приключи.
 - **Текущ режим** – сменя режима на кръга (напр. на по-предпазлив режим).
 - **Бележка в портала за лечения** – записва събитие (напр. *Физ. активност*, *Болест*), което се вижда на графиката и в Nightscout.
 
@@ -63,7 +63,7 @@
 
 Всяка стъпка започва с кратко обяснение какво прави действието. Стъпките изглеждат така, тук с темплейта *Физ. активност*:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Временна цел** – въведете стойността на целта. Бутоните **Зареди цел от** под нея копират целта на една от вашите предварителни настройки за временна цел. Сценарият пази собствена стойност: ако по-късно промените предварителната настройка, сценарият не се променя.
 
 ![Стъпката „Временна цел“](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@
 
 Прекратяването на сценарий **връща** промените, които той е направил (например смяната на профил и временната цел, които е стартирал). Диалогът **Край на сценарий** показва какво ще бъде отменено, например *Изключи временна цел*, *Върни промяната на профил*, *Пусни SMB* или *Изключи смяната на режима*. Записите в портала за лечения, направени от сценария, остават: тогава диалогът показва *Careportal данните няма да се отменят*. Потвърждението пита *Спри сценарий "..." и върни промененото?* и изброява какво ще бъде отменено, по един ред за всяка промяна: например *Изключи временна цел*, *Върни промяната на профил*, *Пусни SMB* или *Изключи смяната на режима*. Бележките от портала за лечения остават: тогава списъкът завършва с *Careportal данните няма да се отменят*. Получавате същото потвърждение, независимо дали прекратявате сценария от лентата на главния екран или от екрана „Сценарии“.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Докато има активен сценарий, листът **Сценарии** в долната навигация остава достъпен, за да стартирате друг сценарий:
 
 ![Листът „Сценарии“, докато има активен сценарий](../images/v4/Scenes/scenes_sheet_active.png)
 
 Когато продължителността изтече сама, промените се връщат веднага и лентата се сменя на **Сценарият приключи** с бутон **Откажи**. Затварянето на лентата само я маха от екрана – самият сценарий вече е приключил, затова правилата за автоматизация и следващият сценарий продължават, без да чакат.
 
 (scenes-change-running)=
-### Changing the running scene
+### Промяна на активния сценарий
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Не е нужно да прекратявате сценарий, за да го коригирате. Докато е активен сценарий, карта в горната част на листа **Сценарии** показва какво прави той в момента: **процента на профила**, **целта**, **SMB** и часа на **края**. За да отворите листа, докоснете **Сценарии** в долната навигация или докоснете лентата на сценария на главния екран.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Променете стойност с **−** и **+**. Процентът на профила се променя със стъпка 5. Променената стойност се показва в акцентния цвят.
+- Докоснете **Приложи**. Както при стартиране на сценарий, получавате потвърждение, което изброява промяната, преди нещо да бъде приложено.
+- **Край** прекратява сценария.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+Стойност, която сценарият не задава, показва това, което важи в момента. Ако я промените, тя става част от сценария и приключва заедно с него. Сценарий без край показва *Докато не го прекратите*: краят му не може да се премести. Промяната на края не изпраща нищо ново към помпата; следващият сценарий се премества заедно с новия край.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### Сценарият „Текущ“
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Когато няма активен сценарий, картата в горната част на листа **Сценарии** се нарича **Текущ** (*Променете за известно време процента на профила, целта или SMB*). Докоснете я, за да я отворите, задайте желаните стойности и часа на края, след това докоснете **Старт**. Това стартира сценарий, съставен само от тези стойности:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Той не се записва в списъка ви със сценарии.
+- Той винаги има край. Картата предлага край един час от сега; преместете го според нуждите си.
+- След като стартира, той се държи като всеки друг сценарий: можете да го промените или прекратите от същата карта.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+Заради сценария „Текущ“ бутонът **Сценарии** в долната навигация е налице дори когато не сте създали нито един сценарий.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Какво не можете да променяте, докато е активен сценарий
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+Активният сценарий управлява временната цел и профила, така че краят му да може да отмени това, което е задал. Докато е активен сценарий:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Самостоятелна **смяна на профил** или **временна цел** се отказва със съобщението *Сценарият „…“ е активен. Направете промяната в сценария или първо го прекратете.* Това е същото от телефона, от **AAPSClient**, от SMS командите и от часовника. Вместо това променете стойността в сценария (вижте по-горе) или прекратете сценария.
+- На главния екран докосване на профила или на целта отваря листа **Сценарии** вместо екрана „Профил“ или „Временна цел“.
+- Временна цел **Хипогликемия** винаги е позволена, както и прекратяването ѝ. Докато е активна временна цел „Хипогликемия“, целта на главния екран отваря екрана „Временна цел“ както обикновено.
+- Болус с временна цел *Преди хранене* все пак се подава. Само временната цел се пропуска, а потвърждението казва *Временната цел не е зададена: сценарият „…“ е активен*.
+- [Autotune](../AdvancedOptions/Autotune.md) запазва настроения от него профил, но изчаква със смяната на профила, докато сценарият приключи.
+- **Текущият режим** и настройката **Използвай SMB** не са заключени. Под **Използвай SMB** бележка ви казва кога сценарий решава за SMB, например *Сценарий Sport изключва SMB. Тази настройка ще важи отново, когато сценарият приключи.* Когато сценарий изключи SMB, резултатът на кръга казва *SMB е изключен от сценарий …*. Сценарий може и да включи SMB, но вашите цели (Objectives), помпата ви, текущият режим и max IOB все пак могат да забранят SMB.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 Сценарият не е задължително да се стартира ръчно – **автоматизацията** може да го стартира вместо вас. Когато добавяте действие към правило за автоматизация (**Управление → Автоматизация**), в списъка с действия има категория **Сценарии**:
 
 - **Стартирай сценарий** – активира сценарий, когато тригерите на правилото се задействат (например в определен час, когато пристигнете някъде или когато глюкозата премине определен праг).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Спри сценарий** – прекратява сценарий, преди продължителността му да изтече, например когато напуснете някое място. Той прекратява избрания сценарий само ако това е активният в момента сценарий и не стартира следващия сценарий.
 - **Разреши сценарий** / **Забрани сценарий** – прави сценарий достъпен (или недостъпен), без да го активира.
 
 ![Действията „Сценарии“ в списъка с действия на автоматизацията](../images/v4/Scenes/automation_scene_action.png)
 
 Автоматизацията може и да **реагира на** сценарий: в списъка с тригери има тригер **Сценарий**, така че едно правило може да се изпълнява само докато е активен определен сценарий. В комбинация с **действието при край** на сценария (връщане, известие или преминаване към друг сценарий) това позволява сценариите да започват, да продължават един след друг и да приключват автоматично.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Докато е активен сценарий, действията на Автоматизация, които стартират или спират временна цел, сменят профила или променят процента на профила, не се изпълняват, защото сценарият управлява тези стойности. За да може едно правило да превключи от един сценарий към следващия или да зададе временна цел след сценарий, поставете **Спри сценарий** на първо място в списъка с действия на правилото – вижте [реда на действията](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 **Текущият активен сценарий се синхронизира** между всички ваши свързани устройства – активирайте го на един телефон и другите също ще го показват.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Вижте [Контрол главен ↔ клиент](../RemoteFeatures/ClientMasterControl.md), за да разберете как работи това.
+Свързан **клиент** (**AAPSClient**) също може да активира, промени или прекрати сценарий и да стартира сценария „Текущ“: заявката се изпраща до **главния телефон**, който съставя потвърждението и го прилага върху собственото си състояние. Това изисква [роля](#client-master-control-roles) *Болногледач* или по-висока и една и съща версия на **AAPS** на двата телефона. Вижте [Контрол главен ↔ клиент](../RemoteFeatures/ClientMasterControl.md), за да разберете как работи това.
 
 (scenes-from-watch)=
 ### От часовник с Wear OS
