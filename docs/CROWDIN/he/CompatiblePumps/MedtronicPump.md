@@ -13,9 +13,10 @@
 
 ניתן ללמוד כיצד לבדוק את הקושחה במשאבות ב[תיעוד OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) או ב[LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} תוכן העניינים
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## יכולות המשאבה עם AAPS
 
