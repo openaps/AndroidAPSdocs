@@ -77,6 +77,7 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
   - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
   - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
   - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Changed**
 
