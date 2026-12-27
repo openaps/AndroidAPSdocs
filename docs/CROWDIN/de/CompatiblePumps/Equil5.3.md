@@ -16,17 +16,17 @@ Diese Anleitung führt Dich durch die Konfiguration der Equil-Insulinpumpe.
 * Sommerzeit- und Zeitzonenwechsel müssen manuell erledigt werden.
 
 ## Hardware- und Softwareanforderungen
-* **Compatible Equil hardware**
+* **Kompatible Equil-Hardware**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** unterstützt die Pumpen in dieser Tabelle. Beim Koppeln der Pumpe prüft es die Seriennummer und die Firmware-Version:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Seriennummer beginnt mit | Firmware       |
+  | ------------------------ | -------------- |
+  | A, D, 0, 1 oder 3        | 5.3 oder höher |
+  | A                        | 2.x            |
+  | 6, 7, 8 oder 9           | 1.0 oder höher |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Jede andere Pumpe wird beim Koppeln mit der Meldung „*AAPS unterstützt diese Pumpe oder ihre Firmware-Version nicht*“ abgelehnt. Ist eine solche Pumpe bereits gekoppelt, läuft sie weiter. **AAPS** zeigt aber dieselbe Meldung, wenn Du einen Reservoirwechsel startest, und beginnt nicht mit dem Befüllen.
 
 * **AAPS** erstellt und installiert nach der Anleitung [APK erstellen](../SettingUpAaps/BuildingAaps.md)
 
