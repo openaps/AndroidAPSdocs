@@ -69,6 +69,7 @@ Kiekvieną įskiepio ekraną galima atidaryti vienu iš šių būdų (**AAPS** v
 Kas sudaro jūsų **profilį**, paaiškinta puslapyje [Jūsų AAPS profilis](../SettingUpAaps/YourAapsProfile.md).
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insulinas
 
