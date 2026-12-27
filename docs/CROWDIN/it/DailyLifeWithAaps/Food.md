@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Database degli alimenti
 
 Il database **Cibo** è il tuo elenco personale di alimenti salvati. Ogni voce memorizza i **carboidrati** di un alimento (e, se vuoi, grassi, proteine, energia e una categoria). Così puoi tenere in un posto solo gli alimenti che mangi spesso e avviare un bolo da un alimento salvato, con i carboidrati già inseriti.
