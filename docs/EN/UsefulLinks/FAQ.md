@@ -54,6 +54,7 @@ There are several blogs with good tips to help you understand the practicalities
   * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archived copy)
 
 (what-emergency-equipment-is-recommended-to-take-with-me)=
+
 (FAQ-emergency-equipment)=
 ### What emergency equipment is recommended to take with me?
 You have to have the same emergency equipment with you like every other T1D with insulin pump therapy.  When looping with AAPS it is strongly recommended to have the following additional equipment with or near to you:
@@ -271,8 +272,9 @@ If the pump is not reached in time, nothing changes: check the pump connection a
 
 This only resets the master password. A settings, application or bolus password or PIN is not reset, but you can always use the master password instead of them.
 
-```{admonition} Old settings files
-:class: warning
+```{warning}
+**Old settings files**
+
 Settings files exported with the old master password can only be imported with that old password.
 ```
 

@@ -17,8 +17,9 @@ Why use a **Profile Percentage** rather than a temporary basal adjustment?  To b
 
 You need at least one saved **Profile**. A **Profile Percentage** is always applied through a **Profile Switch**: you activate a **Profile** again, this time with a percentage.
 
-```{admonition} Coming from AAPS 3?
-:class: note
+```{note}
+**Coming from AAPS 3?**
+
 A long press on the profile name no longer opens the profile switch dialog. **Tap** the profile name, then tap the round **▶** button at the bottom right: it opens the same settings (percentage, duration, Activity temp target).
 ```
 
@@ -45,8 +46,9 @@ Back on the main screen, the profile name shows the percentage and the remaining
 
 To **go back to 100 %** before the end, repeat the steps and keep **Percentage** at 100 and **Duration** at 0.
 
-```{admonition} One-tap percentages
-:class: tip
+```{tip}
+**One-tap percentages**
+
 If you often use the same percentage (sport, illness), add a [Profile shortcut](#profile-shortcuts) to the Quick Launch bar, or create a [scene](Scenes.md). Both apply a profile with a preset percentage and duration in one tap.
 ```
 
@@ -66,6 +68,7 @@ The buttons at the bottom act on the **selected** profile: **➕ Add**, **✏️
 **⧉ Clone** uses the two-squares icon often used for *copy*, but there is nothing to paste: it makes the duplicate in one step. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). This is not the same as cloning a past **Profile Switch** from the Treatments history, which creates a new profile *with the percentage and time shift applied*. See [Keep a profile switch for later use](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)=
+
 **Only the ▶ Activate button?** Your settings are protected, so the screen opens read-only. Tap the **✏️ pencil** in the top bar and enter your settings password. See [Settings protection now also locks the management screens](#v4changes-read-only-management).
 
 ### Reordering profiles
@@ -98,15 +101,17 @@ If the basal rates at the chosen percentage are not compatible with your pump, a
 
 Tap **▶ Activate**, then **OK** in the confirmation dialog. The running profile then carries the **ACTIVE** badge on its card.
 
-```{admonition} Your pump may round the basal rates
-:class: note
+```{note}
+**Your pump may round the basal rates**
+
 Each pump can only give basal rates in its own steps (for example 0.05 U/h), so it rounds the rates of your **Profile**. **AAPS** then uses the basal the pump really gives, so IOB and TDD stay correct. If the pump gives a little more or less insulin per day than your **Profile**, the notice *"Basal profile in pump updated"* tells you how much, for example *"it gives 10.00 U per day instead of 10.12 U"*.
 
 If the pump reports a basal that is far from your **Profile**, **AAPS** keeps the **Profile** basal and asks you to check the basal rates in the pump.
 ```
 
-```{admonition} Percentage and time shift make one profile go a long way
-:class: note
+```{note}
+**Percentage and time shift make one profile go a long way**
+
 Rather than building many similar profiles, keep one base profile and apply it at a different **percentage** or **time shift** for recurring situations (illness, exercise, travel). This is exactly what [scenes](Scenes.md) automate.
 ```
 

@@ -742,6 +742,7 @@ Release date: 23-10-2023
 - new 110k+ lines of code, changed 240k lines, 6884 changed files
 
 (Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
 **Important comments on using v3 versus v1 API for Nightscout with AAPS**
 
 v1 is the old protocol used for exchanging data between NS web site and NS server. It has many limitations
@@ -808,6 +809,7 @@ Release date: 23-01-2021
 ---
 
 (version-2811)=
+
 (important-hints-2-8-1-1)=
 
 **Version 2.8.1.1**
