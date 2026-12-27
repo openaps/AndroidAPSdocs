@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 На помпе Insight пролонгированный болюс *недоступен*, если используется [эмуляция TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+Пока подается пролонгированный болюс, цикл работает в режиме **Открытый цикл** (на главном экране в плашке профиля показано **Открытый цикл**, а стрелка вокруг круга ГК становится синей), а когда пролонгированный болюс заканчивается, замкнутый цикл автоматически включается снова:
 
 ![Значок открытого цикла на главном экране во время пролонгированного болюса](../images/extended_bolus_main_screen.png)
 
