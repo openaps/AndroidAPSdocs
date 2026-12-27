@@ -48,7 +48,9 @@
 
 只有当你处于**[目标 7](#objectives-objective7)**或更高阶段，并且使用受支持的泵时，才可以使用闭环。
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Autosens观察血糖偏差（正/负/中性）。它将尝试根据这些偏差�
 - **SMB 最大范围扩展**：通常的 SMB 大小限制（[基础率最长分钟数](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to)，默认 30 分钟）最多可以超出多少倍。默认值 1 不会改变任何东西；最高可设为 5。请缓慢、谨慎地增加这个实验性数值。
 - **IOB 阈值百分比**：当 IOB 超过最大 IOB 的这个百分比时，SMB 会被禁用。
 
-    {admonition} 仅适用于有经验的用户
-    :class: danger
-    使用默认值时，Auto ISF 不会改变任何东西。您每提高一个数值，都会让 **AAPS** 更加激进。一次只更改一个数值，每次小幅调整，并观察几天的结果。当**自动胰岛素敏感系数(AutoISF)最大值**高于 2.5 时，请格外小心。
+```{danger}
+**仅适用于有经验的用户**
+
+使用默认值时，Auto ISF 不会改变任何东西。您每提高一个数值，都会让 **AAPS** 更加激进。一次只更改一个数值，每次小幅调整，并观察几天的结果。当**自动胰岛素敏感系数(AutoISF)最大值**高于 2.5 时，请格外小心。
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 
