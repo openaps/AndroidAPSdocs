@@ -36,9 +36,9 @@ Els carbohidrats no absorbits s'eliminen després d'un temps determinat:
 La captura de pantalla de dalt és d'una versió anterior d'**AAPS**: a **AAPS** 4 els gràfics es veuen una mica diferents, però el gràfic del **COB** mostra la mateixa informació.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+Amb Oref1, **AAPS** treu del COB com a mínim el [min_5m_carbimpact](#Preferences-min_5m_carbimpact) cada 5 minuts. Per tant, el COB d'un àpat arriba a zero, com a molt tard, després de: carbohidrats × factor de sensibilitat als carbohidrats ÷ min_5m_carbimpact × 5 minuts.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Per exemple, amb 15 g de carbohidrats, un factor de sensibilitat als carbohidrats de 6,4 mg/dl per gram i un min_5m_carbimpact de 8, el COB arriba a zero després de 15 × 6,4 ÷ 8 × 5 = 60 minuts com a molt tard. Si l'àpat s'absorbeix més lentament que això, el COB mostra 0 abans que s'hagin absorbit tots els carbohidrats.
 
 ## Sensibilitat als carbohidrats - WeightedAverage (mitjana ponderada)
 
@@ -46,7 +46,7 @@ L'absorció es calcula de manera que el COB sigui 0 després d'un temps determin
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+Amb «Sensibilitat AAPS» i «Sensibilitat: mitjana ponderada», l'absorció mínima de carbohidrats no és un valor fix. **AAPS** divideix els carbohidrats de cada àpat pel **Temps màxim d'absorció**. Per exemple, 15 g de carbohidrats amb un **Temps màxim d'absorció** de 6 hores disminueixen com a mínim 2,5 g per hora.
 
 Si es fa servir l'absorció mínima de carbohidrats (min_5m_carbimpact) en lloc del valor calculat a partir de les desviacions de la **glucèmia**, apareix un punt taronja al gràfic del **COB**.
 
@@ -78,8 +78,8 @@ Això pot ser perquè:
 - Potser l'usuari va sobreestimar els carbohidrats quan els va introduir.
 - Activitat o esport després de l'àpat anterior.
 - Cal ajustar la ràtio I:C.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- El valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) és incorrecte (per defecte és 8 amb SMB i 3 amb AMA).
+- L'àpat s'absorbeix més lentament que l'absorció mínima de carbohidrats (vegeu [Sensibilitat als carbohidrats - Oref1](#cob-calculation-oref1)).
+- El valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) és incorrecte (per defecte és 8, i només s'utilitza amb **Sensibilitat Oref1**).
 
 
 ## Correcció manual dels carbohidrats introduïts
