@@ -206,7 +206,7 @@ AAPS har följande komplikationer. "Öppnar" är det som ett tryck gör när **T
 * **Basal** (`SHORT TEXT`, öppnar *Meny*): den aktuella basaldosen.
 * **Basal & IoB** (`SHORT TEXT`, öppnar *Meny*): aktivt insulin på första raden, basaldosen på andra.
 * **BR & mål** (`SHORT TEXT`, öppnar *Tillfälligt målvärde*): målvärdet på första raden, med återstående tid när ett tillfälligt målvärde är aktivt, och basaldosen på andra.
-* **Mål** (`SHORT TEXT`, öppnar *Tillfälligt målvärde*): målvärdet på första raden och, medan ett tillfälligt målvärde är aktivt, dess återstående tid på andra.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, öppnar *Meny*): basaldosen på första raden, aktiva kolhydrater och aktivt insulin på andra.
 
 **Loop och telefon**
