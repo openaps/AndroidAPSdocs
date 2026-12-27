@@ -180,7 +180,7 @@ Esta definição está disponível quando «Usar sensibilidade dinâmica» ou «
 
 ### Ativar SMB
 
-Ative esta opção para usar a funcionalidade SMB. Se estiver desativada, não são dados **SMB**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
+Ative esta opção para usar a funcionalidade SMB. Se estiver desativada, não são dados **SMB**. Enquanto está em curso uma [cena](Scenes.md) que define o SMB, é a cena que decide, e uma nota por baixo desta definição indica isso; a definição volta a aplicar-se quando a cena terminar.
 
 Quando está ativada, ficam disponíveis novas definições.
 
