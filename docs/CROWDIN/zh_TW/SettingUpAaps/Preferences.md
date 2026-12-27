@@ -319,7 +319,7 @@
 
 該演算法使用BGI（血糖影響）來確定[碳水化合物的吸收](../DailyLifeWithAaps/CobCalculation.md)時間。
 
-在無法根據你血液反應動態計算碳水化合物吸收的時候，**AAPS** 會為你的碳水化合物插入一個預設衰減值。基本上，這是一個安全保護機制。此值僅在**CGM** 讀數出現間隙或當身體活動“消耗掉”所有本來會引起**AAPS**衰減COB的血糖上升時使用。
+在無法根據你血液反應動態計算碳水化合物吸收的時候，**AAPS** 會為你的碳水化合物插入一個預設衰減值。基本上，這是一個安全保護機制。當你有 COB 時，**AAPS** 每 5 分鐘會將從血糖中觀察到的碳水化合物影響與這個最小值比較，並採用兩者中較大的值。
 
 簡單來說：演算法「知道」在目前胰島素劑量等影響下，你的血糖應該如何變化。每當實際狀況比預期好時，就會有部分碳水化合物被吸收或消耗。大的變化＝許多碳水化合物等。
 
@@ -329,22 +329,16 @@ min_5m_carbimpact 是碳水化合物對血糖的最小影響量，單位為每 5
 
 例如，若 ISF 為每單位 40 mg/dL，IC 為每單位 10 g，則 1 g 碳水化合物會讓血糖升高 4 mg/dL。因此，數值 8 表示活性碳水化合物每小時至少減少 8 ÷ 4 × 12 = 24 g。
 
-這裡有兩項設定，各自有預設值。兩者的數值範圍都是 1 到 12：
+最小值的來源取決於[敏感度外掛](../DailyLifeWithAaps/SensitivityDetectionAndCob.md)：
 
-- **微量注射最小 5 分鐘碳水化合物影響**，預設值為 8：搭配敏感度外掛 **Sensitivity Oref1** 使用。
-- **AMA 最小 5 分鐘碳水化合物影響**，預設值為 3：搭配其他敏感度外掛使用。
+- **敏感度 Oref1** 使用固定設定值 **SMB 最小每 5 分鐘碳水影響**。預設值為 8，可設定範圍為 1 到 12。超過**吸收截止時間**後仍剩餘的碳水化合物會被移除。
+- **敏感度 AAPS** 和**敏感度 加權平均**不使用固定值。對於每一餐，**AAPS** 會將碳水化合物除以**最大吸收時間**，因此 COB 最遲會在該時間結束時降至零。
 
-更換敏感度外掛或演算法時，不需要手動修改其中一項設定。這些預設值是由演算法開發人員選定，作為安全保障。這些數值未經臨床測試。來源是 [OpenAPS 的偏好設定與安全設定文件](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)。
+**AMA 最小每 5 分鐘碳水影響**設定（預設值 3）屬於 OpenAPS AMA 演算法。這項 COB 計算不使用該設定。
 
-```{admonition} Be careful when you change this value
-:class: warning
-- 數值**過高**會讓活性碳水化合物過早降至零。接著，循環會減少胰島素用量，而你的血糖可能會維持偏高一段時間。
-- 數值**過低**會讓活性碳水化合物在碳水化合物吸收完後仍保留數小時。接著，循環會針對已不存在的碳水化合物注射胰島素，可能導致低血糖。這一側的風險較高。
+更換敏感度外掛或演算法時，你不需要手動變更任何設定。這些預設值是由演算法開發人員選定，作為安全保障。這些數值未經臨床測試。來源是 [OpenAPS 的偏好設定與安全設定文件](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)。
 
-請小幅調整數值，並連續幾天在用餐後觀察活性碳水化合物和血糖。
-```
-
-如果活性碳水化合物經常過早降至零，或經常看到下文所述的橘色圓點，請先檢查 IC 和 ISF：請參閱 [為什麼演算法無法正確偵測活性碳水化合物？](#cob-calculation-why-not-detected)。若一餐需要較長時間吸收，[延長碳水化合物](../DailyLifeWithAaps/ExtendedCarbs.md)可將碳水化合物分散到數小時內。
+如需了解這對一餐的 COB 有何影響，請參閱 [COB 計算](#cob-calculation-oref1)。如果 COB 過早降至零，處理方式請參閱[設定檔調整指南](#profiletuning-cob-zero-early)。
 
 主畫面上的 COB 圖表會在 COB 曲線上方以橘色圓點標示正在使用 min_5m_carbimpact 的時段。
 
