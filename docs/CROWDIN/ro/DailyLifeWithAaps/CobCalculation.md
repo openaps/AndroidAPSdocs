@@ -22,6 +22,7 @@ De exemplu, dacă în **Profilul** utilizatorului **ISF** este 100 și **I:C** e
 
 Carbohidrații vor fi absorbiți și prin metodele descrise mai jos, în funcție de algoritmul de sensibilitate selectat în **AAPS**-ul utilizatorului.
 
+(cob-calculation-oref1)=
 ## Sensibilitate la carbohidrați - Oref1
 
 Carbohidrații neabsorbiți sunt ignorați după timpul specificat:
@@ -35,12 +36,17 @@ Carbohidrații neabsorbiți sunt ignorați după timpul specificat:
 Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS** — în **AAPS** 4 graficele arată puțin diferit, dar graficul **COB** conține aceleași informații.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Sensibilitate la carbohidrați - WeightedAverage
 
 Absorbția este calculată astfel încât COB = 0 după timpul specificat:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Dacă se folosește absorbția minimă de carbohidrați (min_5m_carbimpact) în loc de valoarea calculată din abaterile **glicemiei**, apare un punct portocaliu pe graficul **COB**.
 
@@ -72,7 +78,8 @@ Acest lucru se poate datora faptului că:
 - Este posibil ca utilizatorul să fi supraestimat carbohidrații la introducere.
 - Activitate / exerciții fizice după masa anterioară.
 - Raportul carbohidrați insulină necesită ajustare.
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Valoarea pentru [min_5m_carbimpact](#Preferences-min_5m_carbimpact) este greșită (implicit este 8 cu SMB, 3 cu AMA).
 
 
 ## Corecție manuală a carbohidraților introduși
