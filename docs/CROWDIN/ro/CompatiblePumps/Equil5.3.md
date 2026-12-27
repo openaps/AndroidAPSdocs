@@ -16,17 +16,17 @@ Aceste instrucțiuni sunt pentru configurarea pompei de insulină Equil.
 * Schimbările de oră de vară și de fus orar trebuie gestionate manual.
 
 ## Cerințe hardware și software
-* **Compatible Equil hardware**
+* **Echipament compatibil Equil**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** acceptă pompele din acest tabel. La asocierea pompei, verifică numărul de serie și versiunea de firmware:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Numărul de serie începe cu | Firmware         |
+  | -------------------------- | ---------------- |
+  | A, D, 0, 1 sau 3           | 5.3 sau mai nouă |
+  | A                          | 2.x              |
+  | 6, 7, 8 sau 9              | 1.0 sau mai nouă |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Orice altă pompă este refuzată la asociere, cu mesajul „*AAPS nu acceptă această pompă sau versiunea de firmware*”. Dacă o astfel de pompă este deja asociată, ea continuă să funcționeze, dar **AAPS** afișează același mesaj când începeți o schimbare de rezervor și nu pornește umplerea.
 
 * **AAPS** construit și instalat conform instrucțiunilor [Construire AAPS](../SettingUpAaps/BuildingAaps.md)
 
