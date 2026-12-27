@@ -11,7 +11,7 @@ Du kan inte byta reservoar/ampull i **AAPS**. Det måste du göra direkt på pum
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Guide för att byta både pumpens reservoar och kanylen
 
-1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
+1. Koppla från pumpen i **AAPS**: tryck på BG-cirkeln på huvudskärmen för att öppna [körläget](#AapsScreens-loop-status) och välj **Koppla från pumpen** i 1 timme. Pilen runt BG-cirkeln blir grå med ett paustecken, och profilkapseln visar att pumpen är frånkopplad.
 
 2. Byt insulinreservoaren fysiskt: koppla loss pumpen från kroppen och byt reservoaren/ampullen och kanylen enligt tillverkarens instruktioner.
 
@@ -51,7 +51,7 @@ Var försiktig i mindre tydliga fall av problem med insulinleveransen, _t.ex._ l
 (pumps-cannulas-disconnecting)=
 ## Koppla från pumpen för dusch eller aktivitet
 
-Om du tar av pumpen för att duscha, bada, simma, utöva kontaktsport eller annan aktivitet måste du tala om för **AAPS** att inget insulin levereras, så att IOB blir rätt. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Om aktiviteten tar längre tid än planerat öppnar du samma dialogruta igen och väljer en ny tid under **Koppla från pumpen**: frånkopplingen förlängs och den nya tiden räknas från nu. Du behöver inte ansluta pumpen först.
+Om du tar av pumpen för att duscha, bada, simma, utöva kontaktsport eller annan aktivitet måste du tala om för **AAPS** att inget insulin levereras, så att IOB blir rätt. Pumpen kan kopplas från via [körläget](#AapsScreens-loop-status) på huvudskärmen: tryck på BG-cirkeln och välj **Koppla från pumpen** med den tid du behöver. Om aktiviteten tar längre tid än planerat öppnar du samma dialogruta igen och väljer en ny tid under **Koppla från pumpen**: frånkopplingen förlängs och den nya tiden räknas från nu. Du behöver inte ansluta pumpen först.
 
 Eftersom du inte får något insulin medan pumpen är frånkopplad bör du koppla in den igen varannan timme för att ta igen den basal du har missat. Du kan göra det genom att ansluta pumpen och ge de missade basalmängderna som bolus (_t.ex._ för de senaste två timmarna) innan du kopplar från igen. Det hjälper dig att undvika en allvarlig insulinbrist, som kan leda till diabetesketoacidos (DKA). Om det är opraktiskt att ansluta pumpen igen under aktiviteten (kanylplatsen är täckt av en våtdräkt _osv._), kan du i stället överväga en injektion med penna. Den här manuella injektionen kan loggas i **AAPS**. Du behöver inte logga den när du tar injektionen (anteckna bara tiden), eftersom du kan registrera insulinet och ange den verkliga tiden i efterhand när du ansluter pumpen igen.
 
