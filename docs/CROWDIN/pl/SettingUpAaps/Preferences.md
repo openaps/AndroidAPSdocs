@@ -37,7 +37,9 @@ W **AAPS** v4 preferencje znajdziesz na ekranie **Ustawienia**. Dostać się do 
 - W Androidzie 12 to ustawienie nie jest widoczne: **AAPS** zawsze używa języka telefonu.
 - Ustawienie ukryte w [trybie uproszczonym](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Tryb uproszczony**
+(preferences-simple-mode)=
+
+**Tryb uproszczony**
 
 **Tryb uproszczony** jest domyślnie włączony po pierwszej instalacji **AAPS**. W **trybie uproszczonym** wiele ustawień jest ukrytych, a ich wartości są zastąpione wartościami domyślnymi. Wyłącz tryb uproszczony, gdy dobrze poznasz interfejs i ustawienia **AAPS**.
 
