@@ -175,7 +175,9 @@ Pode usar o botão **Clonar** na linha **2** para fazer uma cópia de uma **Troc
 
 Este separador mostra todas as notas e registos do careportal gravados no **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Modo de funcionamento
 
 ![Modo de funcionamento](../images/Maintenance/TreatmentsView6.png)
