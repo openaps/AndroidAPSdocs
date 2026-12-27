@@ -94,7 +94,7 @@ Hovedenheden henter ikke længere behandlinger, midlertidige mål, profilændrin
 - [Scener](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - En kørende scene ejer det midlertidige mål og profilen: de kan ikke ændres uden for scenen, undtagen et midlertidigt mål Hypo ([Det kan du ikke ændre, mens en scene kører](#scenes-locks))
   - Den kørende scene kan ændres, mens den kører; dens profilprocent ændres i trin på 5 ([Ændring af den kørende scene](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Kortet **Igangværende** starter en scene med værdier, du indstiller for et stykke tid, uden at gemme den i din liste over scener ([Scenen Igangværende](#scenes-ongoing))
   - En scene beholder sin egen målværdi. **Hent målværdi fra** kopierer målværdien fra et forvalg for midlertidige mål
 - [Automatisering](../DailyLifeWithAaps/Automations.md): ny handling **Stop scene** @olorinmaia
 - Hovedskærm @MilosKozak:
