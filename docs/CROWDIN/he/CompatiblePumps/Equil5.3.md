@@ -16,17 +16,17 @@
 * את המעבר לשעון קיץ/חורף ואת שינויי אזור הזמן יש לבצע ידנית.
 
 ## דרישות חומרה ותוכנה
-* **Compatible Equil hardware**
+* **חומרת Equil תואמת**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** תומך במשאבות שבטבלה הזו. הוא בודק את המספר הסידורי ואת גרסת הקושחה כשמצמדים את המשאבה:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | המספר הסידורי מתחיל ב- | Firmware  |
+  | ---------------------- | --------- |
+  | A, D, 0, 1 או 3        | 5.3 ומעלה |
+  | A                      | 2.x       |
+  | 6, 7, 8 או 9           | 1.0 ומעלה |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  כל משאבה אחרת נדחית בזמן הצימוד עם ההודעה "*AAPS לא תומך במשאבה זו או בגרסת הקושחה שלה*". אם משאבה כזו כבר מצומדת, היא ממשיכה לפעול, אבל **AAPS** מציג את אותה הודעה כשמתחילים החלפת מכל, ולא מתחיל את המילוי.
 
 * **AAPS** שנבנה והותקן לפי ההוראות ב[בניית ה-APK](../SettingUpAaps/BuildingAaps.md)
 
