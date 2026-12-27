@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Profil ince ayar kılavuzu
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Yani yemek sindirilmiştir ve vücudunuzda artık karbonhidrat kalmamıştır.
 
 **AAPS**, [vücudunuzda hâlâ karbonhidrat varken AKRB=0](../DailyLifeWithAaps/CobCalculation.md) gösterebilir.
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **AKRB çok erken 0'a ulaşıyor**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+KŞ'niz öğün nedeniyle hâlâ yükselirken AKRB 0'a inerse ve AKRB grafiğinde turuncu noktalar görürseniz, **AAPS** karbonhidratları [minimum karbonhidrat emilimi](#cob-calculation-oref1) ile, sizin emdiğinizden daha hızlı düşmüştür.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Önce IC ve İDF değerlerinizi kontrol edin: bkz. [Algoritma neden AKRB'yi doğru algılamıyor?](#cob-calculation-why-not-detected).
 - Yavaş emilen bir öğün için [yayma karbonhidratlar](../DailyLifeWithAaps/ExtendedCarbs.md) karbonhidratları birkaç saate yayar.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- **SMB min. 5 dk karb etkisi** değerini düşürebilirsiniz (bkz. [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Önce aşağıdaki uyarıyı okuyun.
+- **AAPS duyarlılık** ve **Ağırlıklı ortalama duyarlılık**, minimum değeri her öğünün büyüklüğüne göre hesaplar. Ancak yalnızca **Oref1 duyarlılık** bildirilmemiş öğünleri (UAM) algılar: bkz. [Duyarlılık algılama](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning
