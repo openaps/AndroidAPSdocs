@@ -155,12 +155,12 @@ Bir Pod'u etkinleştirmeden önce RileyLink'inizin eşleştirildiğinden ve **Ri
 
     Daha önce hiç profil etkinleştirmediyseniz, önce bir **Profil gerekli** adımı görünür. Etkinleştirme sırasında uygulanacak profili seçin.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **Pod'u Etkinleştir**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **Pod'u Etkinleştir**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
+    ```
 
 02. **Pod'u Doldur** ekranı görüntülenir. Yeni bir Pod'u 3 gün yetecek kadar insülinle doldurun ve iki bip sesini dinleyin. Bu sesler, en az 80 ünite insülin doldurulduğu anlamına gelir. İki bip sesini duyduktan sonra bile doldurma şırıngasını tamamen boşaltın. 3 gün için gereken toplam insülin miktarını hesaplarken, Pod'u hazırlamanın (prime) 12 ile 15 ünite kullanacağını göz önünde bulundurun. Pod'un iğne kapağını henüz çıkarmayın.
 
@@ -206,12 +206,12 @@ Bir Pod'u etkinleştirmeden önce RileyLink'inizin eşleştirildiğinden ve **Ri
 
 11. **Pod Etkinleştirildi** ekranı görüntülenir. Kanülün doğru yerleştirildiğini kontrol edin; doğru yerleştirilmediğini düşünüyorsanız Pod'unuzu değiştirin. **Bitir**'e basın. Tebrikler! Artık yeni bir aktif pod oturumu başlattınız.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     2 ile 11 arasındaki adımlardaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir ve **AAPS** 4'te farklı görünebilir. **İnsülin Seçin** ve **Bölge konumu** adımları resimde gösterilmemiştir.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    2 ile 11 arasındaki adımlardaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir ve **AAPS** 4'te farklı görünebilir. **İnsülin Seçin** ve **Bölge konumu** adımları resimde gösterilmemiştir.
+    ```
 
 12. Omnipod pompa ekranına geri dönersiniz. **Pod'u Etkinleştir** düğmesinin yerini **Pod'u Devre Dışı Bırak** alır, çünkü etkin olanı devre dışı bırakmadan başka bir Pod etkinleştiremezsiniz.
 
@@ -236,12 +236,12 @@ Bir Pod'u devre dışı bırakmak için (süresi dolduğunda veya Pod hatasında
 
 1. Omnipod pompa ekranını açın (**Yönet** > **Pompa**) ve **Pod'u Devre Dışı Bırak**'a basın.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **Pod'u Devre Dışı Bırak**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **Pod'u Devre Dışı Bırak**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
+   ```
 
 2. **Pod'u Devre Dışı Bırak** ekranında önce RileyLink'in Pod'a yakın olduğundan, ancak Pod'un üzerinde veya hemen yanında olmadığından emin olun. Sonra **İleri**'ye basın. Bir iletişim kutusu şunu sorar: *Devre dışı bırakılmış bir Pod tekrar kullanılamaz. Bu Pod'u şimdi devre dışı bırakmak istiyor musunuz?* Pod'u devre dışı bırakmaya başlamak için **Tamam**'a, Pod'u korumak için **Vazgeç**'e basın. Devre dışı bırakma tüm insülin iletimini askıya alır ve geri alınamaz.
 
@@ -261,21 +261,21 @@ Bir Pod'u devre dışı bırakmak için (süresi dolduğunda veya Pod hatasında
 
 5. Omnipod pompa ekranına dönmek için **Bitir**'e basın.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    2 ile 5 arasındaki adımlardaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir ve **AAPS** 4'te farklı görünebilir.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   2 ile 5 arasındaki adımlardaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir ve **AAPS** 4'te farklı görünebilir.
+   ```
 
 6. Omnipod pompa ekranında **RileyLink Durumu**'nun **Bağlandı**, **Pod Durumu**'nun ise **Aktif Pod Yok** gösterdiğini kontrol edin.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **Bitir** sizi doğrudan Omnipod pompa ekranına götürür; Pod Yönetimi menüsü veya **Omnipod (POD)** sekmesi yoktur.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **Bitir** sizi doğrudan Omnipod pompa ekranına götürür; Pod Yönetimi menüsü veya **Omnipod (POD)** sekmesi yoktur.
+   ```
 
 ### İnsülin İletimini Askıya Alma ve Devam Ettirme
 
@@ -291,16 +291,16 @@ Etkin podu askıya alınmış duruma getirmek için bu komutu kullanın. Bu ask�
 
 2. Pod tüm insülin iletimini askıya aldığında **Pod Durumu** **Askıya Alındı** gösterir ve **Askıya al** düğmesinin yerini **İletime devam et** alır.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te bu adımlar **Omnipod (POD)** sekmesi yerine Omnipod pompa ekranında yapılır ve sonuç **Pod Durumu** alanında gösterilir.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te bu adımlar **Omnipod (POD)** sekmesi yerine Omnipod pompa ekranında yapılır ve sonuç **Pod Durumu** alanında gösterilir.
+   ```
 
 Komut başarısız olursa, bir **Uyarı** penceresi nedeniyle birlikte "İletim askıya alınamadı" mesajını gösterir. RileyLink bağlantısını kontrol edin ve tekrar deneyin.
 
@@ -312,16 +312,16 @@ Etkin ve şu anda askıya alınmış Pod'a insülin iletimine devam etmesini bil
 
 2. Komut başarılı olduğunda **Pod Durumu** yeniden **Çalışıyor** gösterir ve **İletime devam et** düğmesi kaybolur (etkinleştirdiyseniz **Askıya al** düğmesi yeniden görünür).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te bu adımlar **Omnipod (POD)** sekmesi yerine Omnipod pompa ekranında yapılır ve sonuç **Pod Durumu** alanında gösterilir.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te bu adımlar **Omnipod (POD)** sekmesi yerine Omnipod pompa ekranında yapılır ve sonuç **Pod Durumu** alanında gösterilir.
+   ```
 
 Komut başarısız olursa, bir **Uyarı** penceresi nedeniyle birlikte "İletim devam ettirilemedi" mesajını gösterir. RileyLink bağlantısını kontrol edin ve tekrar deneyin.
 
@@ -335,30 +335,30 @@ Aşağıdaki işlem, Pod süresi dolmadan önceki uyarı zamanına geldiğinde b
 
 1. Uyarı zamanına gelindiğinde Pod, süresinin yakında dolacağını ve değiştirilmesi gerektiğini bildirmek için bip sesi çıkarır. Omnipod pompa ekranında **Pod Sona Erme**, Pod'un süresinin tam olarak dolacağı zamanı gösterir (etkinleştirmeden 72 saat sonra); bu alan 4 saat önce **sarı** olur. **Pod Zorunlu Sonu**, Pod'un insülin iletimini durduracağı zamanı gösterir. **Etkin Pod Alarmları** alanında **Pod yakında sona erecek** görünür ve **Alarmları Sustur** düğmesi belirir. **AAPS** ayrıca Pod süresinin yakında dolacağı hakkında bir bildirim gösterir.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **ACK ALERTS** düğmesinin adı **Alarmları Sustur**'dur ve Omnipod pompa ekranındadır.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **ACK ALERTS** düğmesinin adı **Alarmları Sustur**'dur ve Omnipod pompa ekranındadır.
+   ```
 
 2. **Alarmları Sustur**'a basın. RileyLink, süre sonu uyarı bip seslerini durdurmak için Pod'a komut gönderir.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4'te bu düğmenin adı **Alarmları Sustur**'dur.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4'te bu düğmenin adı **Alarmları Sustur**'dur.
+   ```
 
 3. Uyarılar susturulduğunda Pod iki kez bip sesi çıkarır. **Etkin Pod Alarmları** artık uyarıyı göstermez, **Alarmları Sustur** düğmesi kaybolur ve Pod süre sonu uyarı bip seslerini durdurur.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4'te sonuç Omnipod pompa ekranında gösterilir: uyarı **Etkin Pod Alarmları** alanından kaybolur.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüsü eski bir **AAPS** sürümüne aittir. **AAPS** 4'te sonuç Omnipod pompa ekranında gösterilir: uyarı **Etkin Pod Alarmları** alanından kaybolur.
+   ```
 
 Komut başarısız olursa (örneğin RileyLink Pod'un menzili dışındaysa), bir **Uyarı** penceresi nedeniyle birlikte "Uyarılar susturulamadı" mesajını gösterir. RileyLink'i Pod'a yaklaştırın ve tekrar deneyin.
 
@@ -381,23 +381,23 @@ Bu özellik, verilen ancak tamamlanıp tamamlanmadığından emin olmadığını
 
 1. Omnipod pompa ekranını açın (**Yönet** > **Pompa**) ve **Pod Geçmişi**'ne basın.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **Pod Geçmişi**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **Pod Geçmişi**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
+   ```
 
 2. **Pod Geçmişi** ekranı tüm Pod işlemlerini ve sonuçlarını, en yenisi en üstte olacak şekilde, güne göre gruplanmış olarak listeler. Varsayılan olarak **Tümü** seçilidir. Yalnızca bir kategoriyi göstermek için üstteki filtre düğmelerinden birine dokunun. Omnipod pompa ekranına dönmek için sol üstteki geri okunu kullanın.
 
    > ![Filtre düğmeleriyle Pod Geçmişi ekranı](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    İkinci ekran görüntüsü daha eski bir **AAPS** sürümüne aittir ve **AAPS** 4'te farklı görünebilir.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   İkinci ekran görüntüsü daha eski bir **AAPS** sürümüne aittir ve **AAPS** 4'te farklı görünebilir.
+   ```
 
 ### RileyLink Ayarlarını ve Geçmişini Görüntüle
 
@@ -438,12 +438,12 @@ Bu ekran, hem şu anda eşleştirilmiş Pod iletişim cihazı hem de şu anda et
 
 1. Omnipod pompa ekranını açın (**Yönet** > **Pompa**) ve **RileyLink İstatistikleri**'ne basın. **Ayarlar** sekmesi şu anda eşleştirilmiş **RileyLink**'inizi ve etkin Pod'u (**Cihaz**) gösterir.
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **RileyLink İstatistikleri**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **RileyLink İstatistikleri**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Bu sekme, RileyLink'in veya şu anda bağlı Pod'un her durumunu veya işlemini 
 
 1. Omnipod pompa ekranını açın (**Yönet** > **Pompa**), **RileyLink İstatistikleri**'ne basın ve sonra **Geçmiş** sekmesine dokunun.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **RileyLink İstatistikleri**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Yukarıdaki ekran görüntüleri daha eski bir **AAPS** sürümüne aittir. **AAPS** 4'te **RileyLink İstatistikleri**, **POD MGMT** menüsü yerine Omnipod pompa ekranındaki bir düğmedir.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
