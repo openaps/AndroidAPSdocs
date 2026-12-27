@@ -18,35 +18,42 @@ Proč použít **procento profilu**, a ne dočasnou úpravu bazálu? Aby bylo **
 
 Potřebujete alespoň jeden uložený **profil**. **Procento profilu** se vždy použije pomocí **přepnutí profilu**: znovu aktivujete **profil**, tentokrát s procentem.
 
-```{admonition} Přecházíte z AAPS 3? :class: note Dlouhé stisknutí názvu profilu už neotevírá dialog přepnutí profilu. **Klepněte** na název profilu a pak na kulaté tlačítko **▶** vpravo dole: otevře stejná nastavení (procento, trvání, dočasný cíl Aktivita).
+```{note}
+**Přecházíte z AAPS 3?**
 
-    <br />1. Na hlavní obrazovce **klepněte na název profilu** (vedle ikony hvězdičky). Otevře se [obrazovka Profil](#ProfileSwitch-manage-v4) na kartě běžícího **profilu**, která je označena **AKTIVNÍ**.
+Dlouhé stisknutí názvu profilu už neotevírá dialog přepnutí profilu. **Klepněte** na název profilu a pak na kulaté tlačítko **▶** vpravo dole: otevře stejná nastavení (procento, trvání, dočasný cíl Aktivita).
+```
+
+1. Na hlavní obrazovce **klepněte na název profilu** (vedle ikony hvězdičky). Otevře se [obrazovka Profil](#ProfileSwitch-manage-v4) na kartě běžícího **profilu**, která je označena **AKTIVNÍ**.
     
-       ![Klepnutím na název profilu na hlavní obrazovce otevřete obrazovku Profil](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Klepnutím na název profilu na hlavní obrazovce otevřete obrazovku Profil](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Pokud chcete ponechat stejný **profil**, nechte vybranou kartu **AKTIVNÍ**. Pokud chcete zároveň změnit **profil**, přejeďte na jinou kartu.
+
+3. Klepněte na kulaté tlačítko **▶** (**Aktivovat**) vpravo dole. Otevře se obrazovka **Aktivovat**.
+4. Nastavte **Procento** pomocí **−** / **+** (po 5 %) nebo ho napište (30 až 250 %). Pole vždy začíná na **100 %**: neukazuje procento, které právě běží. Zadejte například **80** pro o 20 % méně inzulínu nebo **120** pro o 20 % více.
+5. Nastavte **Trvání** v minutách:
     
-    2. Pokud chcete ponechat stejný **profil**, nechte vybranou kartu **AKTIVNÍ**. Pokud chcete zároveň změnit **profil**, přejeďte na jinou kartu.
-    3. Klepněte na kulaté tlačítko **▶** (**Aktivovat**) vpravo dole. Otevře se obrazovka **Aktivovat**.
-    4. Nastavte **Procento** pomocí **−** / **+** (po 5 %) nebo ho napište (30 až 250 %). Pole vždy začíná na **100 %**: neukazuje procento, které právě běží. Zadejte například **80** pro o 20 % méně inzulínu nebo **120** pro o 20 % více.
-    5. Nastavte **Trvání** v minutách:
-       * **0** ponechá nové procento, dokud neprovedete další **přepnutí profilu**;
-       * jakákoli jiná hodnota ukončí přepnutí po této době a **AAPS** se vrátí k **profilu**, který běžel předtím.
+    - **0** ponechá nové procento, dokud neprovedete další **přepnutí profilu**;
+    - jakákoli jiná hodnota ukončí přepnutí po této době a **AAPS** se vrátí k **profilu**, který běžel předtím.
     
-       ![Obrazovka Aktivovat nastavená na 80 % na 60 minut](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Obrazovka Aktivovat nastavená na 80 % na 60 minut](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Klepněte na **▶ Aktivovat** dole na obrazovce. Zkontrolujte souhrn v dialogu **Přepnutí profilu** a klepněte na **OK**.
     
-    6. Klepněte na **▶ Aktivovat** dole na obrazovce. Zkontrolujte souhrn v dialogu **Přepnutí profilu** a klepněte na **OK**.
-    
-       ![Potvrzovací dialog – profil, procento a trvání](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Na hlavní obrazovce pak název profilu ukazuje procento a zbývající čas, například *Normal (80%) (59')*, a dokud běží přepnutí s nastaveným trváním, je zobrazen žlutě. Hvězdička označuje přepnutí v grafu glykémie. Viz [hlavní obrazovka](#aaps-screens-profile--target).
-    
-    ![Hlavní obrazovka, když běží přepnutí profilu na 80 %](../images/v4/Profiles/profile_switch_running.png)
-    
-    Chcete-li se před koncem **vrátit na 100 %**, zopakujte postup a nechte **Procento** na 100 a **Trvání** na 0.
-    
-    ```{admonition} Procenta na jedno klepnutí
-    :class: tip
-    Pokud často používáte stejné procento (sport, nemoc), přidejte [zkratku profilu](#profile-shortcuts) na panel Rychlé spuštění nebo vytvořte [scénu](Scenes.md). Obojí použije profil s přednastaveným procentem a trváním na jedno klepnutí.
-    
+    ![Potvrzovací dialog – profil, procento a trvání](../images/v4/Profiles/profile_activate_confirm.png)
+
+Na hlavní obrazovce pak název profilu ukazuje procento a zbývající čas, například *Normal (80%) (59')*, a dokud běží přepnutí s nastaveným trváním, je zobrazen žlutě. Hvězdička označuje přepnutí v grafu glykémie. Viz [hlavní obrazovka](#aaps-screens-profile--target).
+
+![Hlavní obrazovka, když běží přepnutí profilu na 80 %](../images/v4/Profiles/profile_switch_running.png)
+
+Chcete-li se před koncem **vrátit na 100 %**, zopakujte postup a nechte **Procento** na 100 a **Trvání** na 0.
+
+```{tip}
+**Procenta na jedno klepnutí**
+
+Pokud často používáte stejné procento (sport, nemoc), přidejte [zkratku profilu](#profile-shortcuts) na panel Rychlé spuštění nebo vytvořte [scénu](Scenes.md). Obojí použije profil s přednastaveným procentem a trváním na jedno klepnutí.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Tlačítka dole pracují s **vybraným** profilem: **➕ Přidat**, **✏️ Upr
 
 **⧉ Klonovat** používá ikonu dvou čtverečků, která často znamená *kopírovat*, ale nic se nevkládá: kopie vznikne v jednom kroku. Potvrďte *Klonovat profil "Normal"?* a na konec karuselu se přidá nový profil s názvem *Normal kopie* (nebo *Normal kopie 2*, pokud se tento název už používá) a vybere se, připravený pro **✏️ Upravit** (kde ho můžete také přejmenovat). Není to totéž jako klonování dřívějšího **přepnutí profilu** z historie ošetření, které vytvoří nový profil *s použitým procentem a posunem času*. Viz [Uložení přepnutí profilu pro pozdější použití](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Jen tlačítko ▶ Aktivovat?** Vaše nastavení jsou chráněná, takže se obrazovka otevře jen pro čtení. Klepněte na **✏️ tužku** na horní liště a zadejte heslo k nastavení. Viz [Ochrana nastavení nyní zamyká i obrazovky pro správu](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Jen tlačítko ▶ Aktivovat?** Vaše nastavení jsou chráněná, takže se obrazovka otevře jen pro čtení. Klepněte na **✏️ tužku** na horní liště a zadejte heslo k nastavení. Viz [Ochrana nastavení nyní zamyká i obrazovky pro správu](#v4changes-read-only-management).
 
 ### Přeřazení profilů
 
@@ -96,14 +105,19 @@ Pokud bazální dávky při zvoleném procentu nejsou kompatibilní s vaší pum
 
 Klepněte na **▶ Aktivovat** a pak na **OK** v potvrzovacím dialogu. Běžící profil pak má na své kartě štítek **AKTIVNÍ**.
 
-```{admonition} Vaše pumpa může bazální dávky zaokrouhlit :class: note Každá pumpa umí podávat bazální dávky jen ve vlastních krocích (například 0,05 U/h), proto zaokrouhlí dávky ve vašem **profilu**. **AAPS** pak používá bazál, který pumpa opravdu podává, takže IOB i CDD zůstávají správné. Pokud pumpa podá za den o trochu více nebo méně inzulínu než váš **profil**, oznámení *„Bazální profil aktualizován“* vám řekne o kolik, například *„podává 10,00 U denně místo 10,12 U“*.
+```{note}
+**Vaše pumpa může bazální dávky zaokrouhlit**
+
+Každá pumpa umí podávat bazální dávky jen ve vlastních krocích (například 0,05 U/h), proto zaokrouhlí dávky ve vašem **profilu**. **AAPS** pak používá bazál, který pumpa opravdu podává, takže IOB i CDD zůstávají správné. Pokud pumpa podá za den o trochu více nebo méně inzulínu než váš **profil**, oznámení *„Bazální profil aktualizován“* vám řekne o kolik, například *„podává 10,00 U denně místo 10,12 U“*.
 
 Pokud pumpa hlásí bazál, který se od vašeho **profilu** hodně liší, **AAPS** ponechá bazál z **profilu** a požádá vás, abyste zkontrolovali bazální dávky v pumpě.
+```
 
-    <br />```{admonition} Procento a posun času – jeden profil pro mnoho situací
-    :class: note
-    Místo vytváření mnoha podobných profilů si ponechte jeden základní profil a pro opakované situace (nemoc, cvičení, cestování) ho použijte s jiným **procentem** nebo **posunem času**. Přesně to automatizují [scény](Scenes.md).
-    
+```{note}
+**Procento a posun času – jeden profil pro mnoho situací**
+
+Místo vytváření mnoha podobných profilů si ponechte jeden základní profil a pro opakované situace (nemoc, cvičení, cestování) ho použijte s jiným **procentem** nebo **posunem času**. Přesně to automatizují [scény](Scenes.md).
+```
 
 Přepnutí profilu není omezeno jen na tuto obrazovku. Stejné přepnutí lze spustit také z **hodinek Wear OS**, ze spárovaného **klienta** (viz [Ovládání master ↔ klient](../RemoteFeatures/ClientMasterControl.md)), ze **[scény](Scenes.md)** nebo pravidlem **Automatizace**.
 
