@@ -16,17 +16,17 @@
 * Преминаването към лятно часово време (DST) и смяната на часовата зона трябва да се правят ръчно.
 
 ## Изисквания за хардуер и софтуер
-* **Compatible Equil hardware**
+* **Съвместим хардуер Equil**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** поддържа помпите в тази таблица. Той проверява серийния номер и версията на фърмуера, когато свързвате помпата:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Серийният номер започва с | Firmware        |
+  | ------------------------- | --------------- |
+  | A, D, 0, 1 или 3          | 5.3 или по-нова |
+  | A                         | 2.x             |
+  | 6, 7, 8 или 9             | 1.0 или по-нова |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Всяка друга помпа се отказва при свързването със съобщението „*AAPS не поддържа тази помпа или нейната версия на фърмуера*“. Ако такава помпа вече е свързана, тя продължава да работи, но **AAPS** показва същото съобщение, когато започнете смяна на резервоара, и не започва пълненето.
 
 * **AAPS**, компилиран и инсталиран според инструкциите в [Компилиране на AAPS](../SettingUpAaps/BuildingAaps.md)
 
