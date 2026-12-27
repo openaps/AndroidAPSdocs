@@ -1,4 +1,5 @@
-# כוונון הפרופיל של AAPS
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@
 כלומר, הארוחה התעכלה ואין עוד פחמימות בגוף.
 
 **AAPS** עשוי להציג [COB=0 גם כשעדיין יש פחמימות פעילות](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- בארוחה שנספגת לאט, [פחמימות ממושכות](../DailyLifeWithAaps/ExtendedCarbs.md) מפזרות את הפחמימות על פני כמה שעות.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- ערך **גבוה מדי** מביא את COB לאפס מוקדם מדי. הלולאה נותנת אז פחות אינסולין, ורמת הסוכר שלכם עלולה להישאר גבוהה במשך זמן מה.
+- ערך **נמוך מדי** משאיר COB במשך שעות אחרי שהפחמימות נספגו. הלולאה נותנת אז אינסולין עבור פחמימות שכבר אינן קיימות, וזה עלול לגרום להיפוגליקמיה. זהו הצד המסוכן יותר.
+
+יש לשנות את הערך בצעדים קטנים, ולעקוב אחרי ה-COB ורמת הסוכר אחרי ארוחות במשך כמה ימים.
+```
 
 ## הגדרות [הפרופיל](../SettingUpAaps/YourAapsProfile.md)
 
