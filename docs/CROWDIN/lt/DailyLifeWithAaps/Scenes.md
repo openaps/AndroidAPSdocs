@@ -16,7 +16,7 @@ Užuot kaskart rankiniu būdu keitę kelis dalykus, kai pasikartoja ta pati situ
 
 - **Profilio keitimas** – pakeisti profilį ir (arba) pakeisti jo procentą (pvz., 70 %).
 - **Laikinas tikslas** – nustatyti laikiną tikslą (pvz., *Sportas*, *Netrukus valgysiu* arba savo reikšmę).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB įjungimas / išjungimas** – įjunkite arba išjunkite super mikro bolusus, kol scenarijus aktyvus. Scenarijus nekeičia jūsų nustatymo **Naudoti SMB**: kol jis veikia, sprendžia scenarijus, o nustatymas vėl galioja, kai scenarijus baigiasi.
 - **Veikimo režimas** – pakeisti veikimo režimą (pvz., į atsargesnį režimą).
 - **Terapijos įrašas** – įrašyti įvykį (pvz., *Sportas*, *Liga*), kad jis būtų rodomas grafike ir Nightscout.
 
@@ -63,7 +63,7 @@ Eikite per žingsnius mygtukais **Toliau** / **Atgal**: *Profilio keitimas*, *La
 
 Kiekvienas žingsnis prasideda trumpu paaiškinimu, ką veiksmas daro. Žingsniai atrodo taip (čia su ruošiniu *Sportas*):
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Laikinas tikslas** – įveskite tikslo reikšmę. Po juo esantys mygtukai **Įkelti tikslą iš** nukopijuoja vieno iš jūsų laikino tikslo ruošinių tikslą. Scenarijus išlaiko savo reikšmę: jei vėliau pakeisite ruošinį, scenarijus nepasikeis.
 
 ![Žingsnis Laikinas tikslas](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@ Scenarijus be tolesnio scenarijaus tik paprašo patvirtinti:
 
 Baigiant scenarijų, jo atlikti pakeitimai **atšaukiami** (pavyzdžiui, jo pradėtas profilio keitimas ir laikinas tikslas). Dialoge **Baigti scenarijų** išvardijama, kas bus atšaukta, pvz., *Atšaukti laikiną tikslą*, *Atšaukti profilio keitimą*, *Vėl įjungti SMB* arba *Atšaukti veikimo režimo pakeitimą*. Scenarijaus sukurti terapijos įrašai lieka: tada dialoge rodoma *Terapijos įrašai nebus atšaukti*. Patvirtinimo lange klausiama *Baigti scenarijų „...“ ir atšaukti pakeitimus?* ir išvardijama, kas bus atšaukta, po vieną eilutę kiekvienam pakeitimui: pavyzdžiui, *Atšaukti laikiną tikslą*, *Atšaukti profilio keitimą*, *Vėl įjungti SMB* arba *Atšaukti veikimo režimo pakeitimą*. Terapijos pastabos lieka: tada sąrašo pabaigoje rodoma *Terapijos įrašai nebus atšaukti*. Tą patį patvirtinimo langą matysite, nesvarbu, ar scenarijų baigiate per juostą pagrindiniame ekrane, ar ekrane Scenarijai.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Kol scenarijus aktyvus, apatinės navigacijos langas **Scenarijai** lieka pasiekiamas, kad galėtumėte paleisti kitą scenarijų:
 
 ![Langas Scenarijai, kai scenarijus aktyvus](../images/v4/Scenes/scenes_sheet_active.png)
 
 Kai trukmė baigiasi savaime, pakeitimai iš karto atšaukiami, o juosta pasikeičia į **Scenarijus baigtas** su mygtuku **Atmesti**. Atmetimas tik pašalina juostą iš ekrano – pats scenarijus jau baigtas, todėl automatizacijos taisyklės ir tolesnis scenarijus veikia jo nelaukdami.
 
 (scenes-change-running)=
-### Changing the running scene
+### Veikiančio scenarijaus keitimas
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Norint pakoreguoti scenarijų, jo baigti nereikia. Kol scenarijus veikia, kortelė lango **Scenarijai** viršuje rodo, ką jis dabar daro: **profilio procentą**, **tikslą**, **SMB** ir **pabaigos** laiką. Norėdami atidaryti langą, apatinėje navigacijoje bakstelėkite **Scenarijai** arba pagrindiniame ekrane bakstelėkite scenarijaus juostą.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Reikšmę keiskite mygtukais **−** ir **+**. Profilio procentas keičiasi žingsniais po 5. Pakeista reikšmė rodoma akcento spalva.
+- Bakstelėkite **Taikyti**. Kaip ir paleidžiant scenarijų, prieš ką nors taikant gausite patvirtinimą, kuriame nurodytas pakeitimas.
+- **Baigti** užbaigia scenarijų.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+Reikšmė, kurios scenarijus nenustato, rodo tai, kas galioja dabar. Jei ją pakeisite, ji taps scenarijaus dalimi ir baigsis kartu su juo. Scenarijus be pabaigos rodo *Kol patys baigsite*: jo pabaigos perkelti negalima. Pabaigos pakeitimas nieko naujo į pompą nesiunčia; tolesnis scenarijus persikelia kartu su nauja pabaiga.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### Vienkartinis scenarijus
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Kai neveikia joks scenarijus, kortelė lango **Scenarijai** viršuje vadinasi **Vienkartinis** (*Laikinai pakeisti profilio procentą, tikslą arba SMB*). Bakstelėkite ją, kad atidarytumėte, nustatykite norimas reikšmes ir pabaigos laiką, tada bakstelėkite **Pradėti**. Taip paleidžiamas scenarijus, sudarytas tik iš šių reikšmių:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Jis neišsaugomas jūsų scenarijų sąraše.
+- Jis visada turi pabaigą. Kortelė siūlo vieną valandą nuo dabar; pakeiskite ją pagal poreikį.
+- Paleistas jis elgiasi kaip bet kuris kitas scenarijus: galite jį keisti arba baigti toje pačioje kortelėje.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+Dėl vienkartinio scenarijaus apatinės navigacijos mygtukas **Scenarijai** rodomas net tada, kai nesate sukūrę jokio scenarijaus.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Ko negalima keisti, kol veikia scenarijus
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+Veikiančiam scenarijui priklauso laikinas tikslas ir profilis, kad jam pasibaigus būtų galima atšaukti tai, ką jis nustatė. Kol veikia scenarijus:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Atskiras **profilio keitimas** arba **laikinas tikslas** atmetamas su pranešimu *Vykdomas scenarijus „…“. Pakeiskite tai scenarijuje arba pirmiausia baikite scenarijų.* Taip yra ir telefone, ir **AAPSClient**, ir SMS komandose, ir laikrodyje. Vietoj to pakeiskite reikšmę scenarijuje (žr. aukščiau) arba baikite scenarijų.
+- Pagrindiniame ekrane bakstelėjus profilį arba tikslą, vietoj profilio arba laikino tikslo ekrano atidaromas langas **Scenarijai**.
+- Laikinas tikslas **Hipo** leidžiamas visada, taip pat ir jo užbaigimas. Kol veikia laikinas tikslas „Hipo“, tikslas pagrindiniame ekrane kaip įprasta atidaro laikino tikslo ekraną.
+- Bolusas su laikinu tikslu *Netrukus valgysiu* vis tiek suleidžiamas. Praleidžiamas tik laikinas tikslas, o patvirtinime rašoma *Laikinas tikslas nenustatytas: vykdomas scenarijus „…“*.
+- [Autotune](../AdvancedOptions/Autotune.md) išsaugo suderintą profilį, bet su profilio keitimu laukia, kol scenarijus baigsis.
+- **Veikimo režimas** ir nustatymas **Naudoti SMB** neužrakinami. Po nustatymu **Naudoti SMB** pastaba nurodo, kada SMB sprendžia scenarijus, pavyzdžiui, *Scenarijus Sportas išjungia SMB. Šis nustatymas vėl galios, kai scenarijus baigsis.* Kai scenarijus išjungia SMB, ciklo rezultate rašoma *SMB išjungė scenarijus …*. Scenarijus gali ir įjungti SMB, bet jūsų mokymo etapai, pompa, veikimo režimas ir maks. AIO vis tiek gali uždrausti SMB.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 Scenarijaus nebūtina paleisti rankiniu būdu – jį už jus gali paleisti **Automatizacija**. Kai automatizacijos taisyklei pridedate veiksmą (**Valdymas → Automatizacija**), veiksmų pasirinkime yra kategorija **Scenarijai**:
 
 - **Paleisti scenarijų** – aktyvuoti scenarijų, kai įvykdomos taisyklės sąlygos (pavyzdžiui, nustatytu laiku, kai kur nors atvykstate arba kai gliukozė peržengia ribą).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Sustabdyti scenarijų** – baigti scenarijų, kol nepasibaigė jo trukmė, pavyzdžiui, kai išvykstate iš kurios nors vietos. Jis baigia pasirinktą scenarijų tik tada, jei būtent tas scenarijus dabar veikia, ir nepaleidžia tolesnio scenarijaus.
 - **Įjungti scenarijų** / **Išjungti scenarijų** – padaryti scenarijų pasiekiamą (arba nepasiekiamą) jo neaktyvuojant.
 
 ![Kategorijos „Scenarijai“ veiksmai automatizacijos veiksmų pasirinkime](../images/v4/Scenes/automation_scene_action.png)
 
 Automatizacija taip pat gali **reaguoti į** scenarijų: sąlygų sąraše yra sąlyga **Scenarijus**, todėl taisyklė gali veikti tik tada, kai aktyvus tam tikras scenarijus. Kartu su scenarijaus **pabaigos veiksmu** (atšaukti, pranešti arba pereiti į kitą scenarijų) tai leidžia scenarijams automatiškai prasidėti, tęstis ir baigtis.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Kol veikia scenarijus, automatizacijos veiksmai, kurie pradeda arba sustabdo laikiną tikslą, keičia profilį arba profilio procentą, nevykdomi, nes šios reikšmės priklauso scenarijui. Kad viena taisyklė galėtų perjungti iš vieno scenarijaus į kitą arba po scenarijaus nustatyti laikiną tikslą, taisyklės veiksmų sąraše pirmuoju įrašykite **Sustabdyti scenarijų** – žr. [veiksmų tvarka](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 **Šiuo metu aktyvus scenarijus sinchronizuojamas** visuose jūsų susietuose įrenginiuose – aktyvuokite jį viename telefone, ir kiti jį taip pat parodys.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Kaip tai veikia, žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md).
+Susietas **klientas** (**AAPSClient**) taip pat gali aktyvuoti, keisti arba baigti scenarijų ir paleisti vienkartinį scenarijų: užklausa siunčiama **pagrindiniam įrenginiui**, kuris parengia patvirtinimą ir pritaiko jį savo būsenai. Tam reikia [vaidmens](#client-master-control-roles) *Prižiūrintis asmuo* arba aukštesnio ir tos pačios **AAPS** versijos abiejuose telefonuose. Kaip tai veikia, žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### Iš Wear OS laikrodžio
