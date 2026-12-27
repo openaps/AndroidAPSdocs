@@ -140,7 +140,7 @@ Também pode definir um alvo temporário sem abrir este ecrã:
 - como parte de uma **[cena](Scenes.md)** (a ação *Alvo Temporário*), ou
 - a partir de uma regra de **Automatização** (*Iniciar Alvo Temp* / *Parar Alvo Temp*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Enquanto uma [cena](Scenes.md) está em curso, é a cena que controla o alvo temporário: um novo alvo temporário é recusado por todas estas formas, exceto um alvo temporário **Hipo**. Em vez disso, altere o alvo na cena — veja [O que não pode alterar enquanto uma cena está em curso](#scenes-locks).
 
 * * *
 
