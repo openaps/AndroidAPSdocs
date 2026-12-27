@@ -74,9 +74,9 @@ Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu an
 **Novinky**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [Ciferník Přehled](#wearos-overview-watchface): jednoduchý ciferník, který vypadá jako přehled v telefonu
+  - Ciferníky jsou karty s náhledem na obrazovce **Wear** v telefonu ([ciferník, který AAPS instaluje](#wearos-aaps-v4-watchface))
+  - Nová komplikace **Zásobník** ([Komplikace](#Watchfaces-complications))
 
 **Změněno**
 
@@ -91,21 +91,21 @@ Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu an
 - Potraviny @MilosKozak:
   - Potravina přidaná nebo změněná v Nightscoutu se dostane do AAPS bez plné synchronizace (#5675)
   - Hlavní telefon nahrává své změny potravin do Nightscoutu. Spárovaný AAPSClient s rolí Pečovatel mění potraviny přes hlavní telefon ([Potraviny se sdílejí přes Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Scény](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Běžící scéně patří dočasný cíl a profil: mimo scénu je nelze změnit, kromě dočasného cíle Hypo ([Co nemůžete změnit, dokud scéna běží](#scenes-locks))
+  - Běžící scénu lze změnit za běhu; její procento profilu se mění po krocích 5 ([Změna běžící scény](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Scéna si uchovává vlastní hodnotu cíle. **Načíst cíl z** zkopíruje cíl z předvolby dočasného cíle
+- [Automatizace](../DailyLifeWithAaps/Automations.md): nová akce **Zastavit scénu** @olorinmaia
+- Hlavní obrazovka @MilosKozak:
+  - Nový stavový blok: režim smyčky je nakreslen kolem kruhu glykémie a štítky ukazují, co smyčka právě dělá s inzulínem, a citlivost slovy ([Stavový blok](#aaps-screens-profile--target))
+  - Horní lišta se skrývá v každém rozložení. Vedle pilulky profilu zůstávají tlačítko nabídky a tlačítko nastavení
+  - [Widgety](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** a **Kruh glykémie AAPS** vypadají jako stavový blok hlavní obrazovky
+- [Konfigurace](#configuration-v4): jedna karta pro každou kategorii. Klepnutí na plugin ho otevře, tlačítko pro přepnutí ho změní @MilosKozak
+- Nastavení: banner upozorní, když Zjednodušený režim skrývá nastavení ([Zjednodušený režim](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS při párování kontroluje sériové číslo a firmware pumpy @MilosKozak
+- Export nastavení pomocí [automatizace](../DailyLifeWithAaps/Automations.md): akce čeká na nahrání do cloudu a selže, když selže některé zvolené místo @MilosKozak
+- Pomocník s profilem: věk nad 18 let dostane profil pro věk 18 let (#5689) @MilosKozak
 
 **Přispěvatelé**
 
