@@ -74,9 +74,9 @@ UpdateAaps3204.md
 **חדש**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [פני שעון של המסך הראשי](#wearos-overview-watchface): פני שעון פשוטים שנראים כמו המסך הראשי בטלפון
+  - פני השעון מוצגים ככרטיסים עם תצוגה מקדימה במסך **Wear** בטלפון ([פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface))
+  - רכיב complication חדש **מכל** ([רכיבי complications](#Watchfaces-complications))
 
 **שינויים**
 
@@ -91,21 +91,21 @@ UpdateAaps3204.md
 - מזון @MilosKozak:
   - מזון שנוסף או השתנה ב-Nightscout מגיע ל-AAPS בלי סנכרון מלא (#5675)
   - הטלפון הראשי מעלה את שינויי המזון שלו ל-Nightscout. AAPSClient מצומד עם התפקיד 'טיפול' משנה מזון דרך הטלפון הראשי ([המזון משותף דרך Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [תרחישים](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - תרחיש שפועל שולט ביעד הזמני ובפרופיל: לא ניתן לשנות אותם מחוץ לתרחיש, חוץ מיעד זמני להיפוגליקמיה ([מה לא ניתן לשנות כל עוד תרחיש פועל](#scenes-locks))
+  - ניתן לשנות את התרחיש שפועל בזמן שהוא פועל; אחוז הפרופיל שלו משתנה בצעדים של 5 ([שינוי התרחיש שפועל](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - תרחיש שומר ערך יעד משלו. **טעינת יעד מתוך** מעתיק את היעד של הגדרה מוכנה של יעד זמני
+- [אוטומציה](../DailyLifeWithAaps/Automations.md): פעולה חדשה **עצירת תרחיש** @olorinmaia
+- המסך הראשי @MilosKozak:
+  - אזור מצב חדש: מצב ההפעלה מצויר סביב מעגל הסוכר, ושבבים מציגים במילים מה הלולאה עושה עם האינסולין עכשיו ואת הרגישות ([אזור המצב](#aaps-screens-profile--target))
+  - הסרגל העליון מוסתר בכל פריסה. לחצן תפריט ולחצן הגדרות נשארים ליד תגית הפרופיל
+  - ה[ווידג'טים](../DailyLifeWithAaps/Widgets.md) **ווידג'ט AAPS** ו**מעגל סוכר AAPS** נראים כמו אזור המצב של המסך הראשי
+- [הגדרות תצורה](#configuration-v4): כרטיס אחד לכל קטגוריה. הקשה על תוסף פותחת אותו, לחצן ההחלפה מחליף אותו @MilosKozak
+- הגדרות: באנר מודיע כאשר המצב הפשוט מסתיר הגדרות ([מצב פשוט](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS בודק את המספר הסידורי ואת הקושחה של המשאבה בזמן הצימוד @MilosKozak
+- ייצוא הגדרות באמצעות [אוטומציה](../DailyLifeWithAaps/Automations.md): הפעולה ממתינה להעלאה לענן ונכשלת כאשר מקום שנבחר נכשל @MilosKozak
+- עוזר הפרופילים: גיל מעל 18 מקבל את הפרופיל של גיל 18 (#5689) @MilosKozak
 
 **תורמים**
 
