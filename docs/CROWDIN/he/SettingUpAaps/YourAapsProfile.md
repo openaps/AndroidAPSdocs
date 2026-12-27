@@ -290,7 +290,7 @@
 
 **עוזר הפרופילים נועד לעזור לכם למצוא את הפרופיל הראשוני לילד שלכם. אף שהוא מבוסס על מאגרי נתונים של שני בתי חולים שונים, תמיד התייעצו עם הצוות הרפואי לפני שימוש בפרופיל חדש!**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
+עוזר הפרופילים מציע נתונים משני בתי חולים שונים לילדים, כדי למצוא פרופיל ראשוני לילד עד גיל 18. אם מזינים גיל מעל 18, נעשה שימוש בפרופיל של גיל 18, והמשקל לא מתבקש: יש להזין את ה-TDD.
 
 ![עוזר הפרופילים לילדים 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
