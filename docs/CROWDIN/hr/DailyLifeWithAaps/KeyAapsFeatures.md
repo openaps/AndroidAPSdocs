@@ -180,7 +180,7 @@ Ova je postavka dostupna kada je omogućeno „Koristi dinamičku osjetljivost�
 
 ### Omogući SMB
 
-Omogućite ovo za korištenje funkcije SMB. Ako je onemogućeno, **SMB-ovi** se neće davati. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
+Omogućite ovo za korištenje funkcije SMB. Ako je onemogućeno, **SMB-ovi** se neće davati. Dok je aktivna [scena](Scenes.md) koja postavlja SMB, odlučuje scena i to navodi napomena ispod ove postavke; postavka ponovno vrijedi kada scena završi.
 
 Kada je omogućena, postaju dostupne nove postavke.
 
