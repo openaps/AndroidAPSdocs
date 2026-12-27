@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Master ↔ Client -ohjaus
 
 **AAPS**-versiosta 4 alkaen **AAPSClient**-sovellusta käyttävä seuraajan puhelin voi tehdä paljon muutakin kuin *ilmoittaa* hoitoja Nightscoutin kautta: kun se on **yhdistetty pariksi** pääpuhelimen kanssa, se voi lähettää **allekirjoitettuja komentoja**, jotka pääpuhelin (**master**) tarkistaa, vahvistaa ja suorittaa – myös **insuliiniboluksen** antamisen masterin pumpulla.
