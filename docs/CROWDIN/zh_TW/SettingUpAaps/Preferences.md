@@ -41,7 +41,7 @@
 
 在首次安裝**AAPS**時，將預設啟用**簡易模式**。在**簡易模式**中，大量設定將被隱藏，偏好設定將被預定義的數值取代。一旦你熟悉**AAPS**的用戶介面和設定，應該關閉簡易模式。
 
-While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+簡易模式會隱藏設定清單中的部分項目，而清單頂端會顯示橫幅：「*已啟用簡易模式，因此部分設定已隱藏*」。點選橫幅，即可前往**一般**中的開關。
 
 **胰島素濃度支援**
 
@@ -323,18 +323,18 @@ While Simple mode hides something in a settings list, a banner at the top of the
 
 簡單來說：演算法「知道」在目前胰島素劑量等影響下，你的血糖應該如何變化。每當實際狀況比預期好時，就會有部分碳水化合物被吸收或消耗。大的變化＝許多碳水化合物等。
 
-The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
+min_5m_carbimpact 是碳水化合物對血糖的最小影響量，單位為每 5 分鐘的 mg/dL（使用 mmol/L 時也是如此）。當你有活性碳水化合物時，**AAPS** 每 5 分鐘至少會從活性碳水化合物中扣除這個數值，即使血糖讀取值沒有顯示出來也是如此。
 
-To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+若要換算成碳水化合物克數，請將此數值除以碳水化合物敏感度，再乘以 12。碳水化合物敏感度是 ISF 除以 IC 的結果：它表示 1 g 碳水化合物會讓血糖升高多少。結果就是每小時從活性碳水化合物中扣除的最小碳水化合物量。
 
-For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+例如，若 ISF 為每單位 40 mg/dL，IC 為每單位 10 g，則 1 g 碳水化合物會讓血糖升高 4 mg/dL。因此，數值 8 表示活性碳水化合物每小時至少減少 8 ÷ 4 × 12 = 24 g。
 
-There are two settings, each with its own default. Both take values from 1 to 12:
+這裡有兩項設定，各自有預設值。兩者的數值範圍都是 1 到 12：
 
-- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
-- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+- **微量注射最小 5 分鐘碳水化合物影響**，預設值為 8：搭配敏感度外掛 **Sensitivity Oref1** 使用。
+- **AMA 最小 5 分鐘碳水化合物影響**，預設值為 3：搭配其他敏感度外掛使用。
 
-You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+更換敏感度外掛或演算法時，不需要手動修改其中一項設定。這些預設值是由演算法開發人員選定，作為安全保障。這些數值未經臨床測試。 The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
 ```{admonition} Be careful when you change this value
 :class: warning
