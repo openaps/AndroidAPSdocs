@@ -22,9 +22,11 @@ Ujistěte se, že je `Automatic Calibration` (7) vypnutá. Pokud je políčko `A
 
 Klepněte na `Extra Options`(8)
 
-    {admonition} Bezpečnostní varování
-    :class: warning
-    V xDrip musíte vypnout „Upload treatments“, jinak se ošetření mohou v Nightscoutu a v AAPSClient zdvojit, a tam pak budou chybné hodnoty COB a IOB.
+```{warning}
+**Bezpečnostní varování**
+
+V xDrip musíte vypnout „Upload treatments“, jinak se ošetření mohou v Nightscoutu a v AAPSClient zdvojit, a tam pak budou chybné hodnoty COB a IOB. 
+```
 
 Vypněte `Upload treatments`(9) a ujistěte se, že **NEBUDETE** používat `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Postupujte podle návodů:
 
 - Spusťte senzor v xDrip.
     
-        {admonition} Bezpečnostní varování
-        :class: warning
-        Nepoužívejte data senzoru, dokud neskončí hodinové zahřívání: hodnoty mohou být extrémně vysoké a vést k chybným rozhodnutím v AAPS.
+    ```{warning}
+    **Bezpečnostní varování**
+    
+    Nepoužívejte data senzoru, dokud neskončí hodinové zahřívání: hodnoty mohou být extrémně vysoké a vést k chybným rozhodnutím v AAPS.  
+    ```
     
     → Nabídka (☰) (1) → Start sensor (2) → Start sensor (3) → Nastavte přesný čas, kdy jste senzor spustili čtečkou nebo aplikací výrobce. Pokud jste ho nespustili dnes, odpovězte „Not Today“ (4).
 
