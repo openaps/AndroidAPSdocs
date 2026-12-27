@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Nuotolinis valdymas iš Wear OS laikrodžio
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@ Jei **AAPS** turėjo apriboti dozę, pavyzdžiui, nes apskaičiuotas bolusas vir
     **Ciklas ir telefonas**
     
     * **Veikimo režimas** (`SMALL IMAGE` / `ICON`, atidaro _Veikimo režimo pasirinkimą_): dabartinis ciklo režimas kaip piktograma: uždaras ciklas, atviras ciklas, stabdymas esant žemai glikemijai, sustabdytas, atjungtas arba išjungtas. Bakstelėjus atidaromas pasirinkimų sąrašas su šiuo metu leidžiamais režimo pakeitimais, pavyzdžiui, **Sustabdyti ciklą**, **Atjungti pompą**, **Atnaujinti ciklą** arba **Iš naujo prijungti pompą**. Tas pats pasirinkimų sąrašas yra **AAPS** pagrindiniame meniu, punkte **Veikimo režimas**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Ji atnaujinama kartu su kitais **AAPS** duomenimis, paprastai kas 5 minutes gavus naują rodmenį.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Telefono baterija** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, atidaro _Meniu_): **AAPS** telefono baterija – kaip skalė su baterijos piktograma, kaip skaičius arba vien piktograma. Ji atnaujinama kartu su kitais **AAPS** duomenimis, paprastai kas 5 minutes gavus naują rodmenį.
+    * **Rezervuaras** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, atidaro _Meniu_): pompoje likęs insulinas – kaip skalė su rezervuaro piktograma arba kaip skaičius. Patch pompa savo rezervuarą matuoja tik iki tam tikros ribos. Pod rodo „50+ V“ su pilna skale, kol jame lieka mažiau nei 50 V. Kitų pompų skalė pilna, kai yra 200 V arba daugiau.
     
     **Veikimo režimas** pasirinkimų sąrašas, atidarytas iš ekrano elemento, pagrindinio meniu arba plytelės Veikimo režimas:
     
