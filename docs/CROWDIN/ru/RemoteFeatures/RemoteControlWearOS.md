@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Дистанционное управление с часов Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@
     **Цикл и телефон**
     
     * **Режим работы** (`SMALL IMAGE` / `ICON`, открывает _Выбор режима работы_): текущий режим цикла в виде значка: замкнутый цикл, открытый цикл, приостановка на низкой ГК, приостановлен, отключен или деактивирован. Нажатие открывает список смен режима, которые разрешены сейчас, например **Приостановить цикл**, **Отключить помпу**, **Возобновить цикл** или **Возобновить соединение с помпой**. Такой же список есть в главном меню **AAPS** в пункте **Режим работы**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Оно обновляется вместе с другими данными **AAPS**, обычно каждые 5 минут с новым показанием.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Батарея загрузчика/телефона** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, открывает _Меню_): батарея телефона с **AAPS** в виде шкалы со значком батареи, в виде числа или только значка. Оно обновляется вместе с другими данными **AAPS**, обычно каждые 5 минут с новым показанием.
+    * **Резервуар** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, открывает _Меню_): инсулин, оставшийся в помпе, в виде шкалы со значком резервуара или в виде числа. Патч-помпа измеряет свой резервуар только до определенного предела. Pod показывает «50+ ед» с полной шкалой, пока в нем не останется меньше 50 ед. Для других помп шкала полная при 200 ед и больше.
     
     Список выбора **Режим работы**, открытый из дополнения, из главного меню или из карточки «Режим работы»:
     
