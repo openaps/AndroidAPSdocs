@@ -18,35 +18,42 @@ Waarom een **Profiel percentage** gebruiken in plaats van een tijdelijke aanpass
 
 Je hebt minstens één opgeslagen **Profiel** nodig. Een **Profiel percentage** wordt altijd toegepast met een **Profiel wissel**: je activeert een **Profiel** opnieuw, deze keer met een percentage.
 
-```{admonition} Kom je van AAPS 3? :class: note Lang drukken op de profielnaam opent het venster voor de profiel wissel niet meer. **Tik** op de profielnaam en tik dan op de ronde knop **▶** rechtsonder: die opent dezelfde instellingen (percentage, tijdsduur, tijdelijk streefdoel Activiteit).
+```{note}
+**Kom je van AAPS 3?**
 
-    <br />1. Tik op het hoofdscherm **op de profielnaam** (naast het sterpictogram). Het [Profiel-scherm](#ProfileSwitch-manage-v4) opent op de kaart van het actieve **Profiel**, gemarkeerd met **ACTIEF**.
+Lang drukken op de profielnaam opent het venster voor de profiel wissel niet meer. **Tik** op de profielnaam en tik dan op de ronde knop **▶** rechtsonder: die opent dezelfde instellingen (percentage, tijdsduur, tijdelijk streefdoel Activiteit).
+```
+
+1. Tik op het hoofdscherm **op de profielnaam** (naast het sterpictogram). Het [Profiel-scherm](#ProfileSwitch-manage-v4) opent op de kaart van het actieve **Profiel**, gemarkeerd met **ACTIEF**.
     
-       ![Tik op de profielnaam op het hoofdscherm om het Profiel-scherm te openen](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Tik op de profielnaam op het hoofdscherm om het Profiel-scherm te openen](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Wil je hetzelfde **Profiel** houden, laat dan de kaart **ACTIEF** geselecteerd. Wil je tegelijk van **Profiel** wisselen, veeg dan naar een andere kaart.
+
+3. Tik op de ronde knop **▶** (**Activeer**) rechtsonder. Het scherm **Activeer** opent.
+4. Stel het **Percentage** in met **−** / **+** (stappen van 5%), of typ het in (30 tot 250%). Het veld begint altijd op **100%**: het toont niet het percentage dat nu actief is. Vul bijvoorbeeld **80** in voor 20% minder insuline, of **120** voor 20% meer.
+5. Stel de **Tijdsduur** in minuten in:
     
-    2. Wil je hetzelfde **Profiel** houden, laat dan de kaart **ACTIEF** geselecteerd. Wil je tegelijk van **Profiel** wisselen, veeg dan naar een andere kaart.
-    3. Tik op de ronde knop **▶** (**Activeer**) rechtsonder. Het scherm **Activeer** opent.
-    4. Stel het **Percentage** in met **−** / **+** (stappen van 5%), of typ het in (30 tot 250%). Het veld begint altijd op **100%**: het toont niet het percentage dat nu actief is. Vul bijvoorbeeld **80** in voor 20% minder insuline, of **120** voor 20% meer.
-    5. Stel de **Tijdsduur** in minuten in:
-       * **0** houdt het nieuwe percentage aan tot je een nieuwe **Profiel wissel** doet;
-       * elke andere waarde stopt de wissel na die tijd, en **AAPS** gaat terug naar het **Profiel** dat daarvoor actief was.
+    - **0** houdt het nieuwe percentage aan tot je een nieuwe **Profiel wissel** doet;
+    - elke andere waarde stopt de wissel na die tijd, en **AAPS** gaat terug naar het **Profiel** dat daarvoor actief was.
     
-       ![Het scherm Activeer ingesteld op 80% voor 60 minuten](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Het scherm Activeer ingesteld op 80% voor 60 minuten](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Tik op **▶ Activeer** onderaan het scherm. Controleer de samenvatting in het venster **Profiel wissel** en tik op **OK**.
     
-    6. Tik op **▶ Activeer** onderaan het scherm. Controleer de samenvatting in het venster **Profiel wissel** en tik op **OK**.
-    
-       ![Het bevestigingsvenster — profiel, percentage en tijdsduur](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Terug op het hoofdscherm toont de profielnaam het percentage en de resterende tijd, bijvoorbeeld *Normal (80%) (59')*. De naam wordt geel zolang een wissel met een tijdsduur loopt. Een ster markeert de wissel in de glucosegrafiek. Zie [het hoofdscherm](#aaps-screens-profile--target).
-    
-    ![Het hoofdscherm terwijl een profiel wissel van 80% loopt](../images/v4/Profiles/profile_switch_running.png)
-    
-    Om voor het einde **terug te gaan naar 100%**, herhaal je de stappen en laat je **Percentage** op 100 en **Tijdsduur** op 0.
-    
-    ```{admonition} Percentages met één tik
-    :class: tip
-    Gebruik je vaak hetzelfde percentage (sport, ziekte), voeg dan een [Profiel-snelkoppeling](#profile-shortcuts) toe aan de QuickLaunch-balk, of maak een [scène](Scenes.md). Beide passen met één tik een profiel toe met een vooraf ingesteld percentage en tijdsduur.
-    
+    ![Het bevestigingsvenster — profiel, percentage en tijdsduur](../images/v4/Profiles/profile_activate_confirm.png)
+
+Terug op het hoofdscherm toont de profielnaam het percentage en de resterende tijd, bijvoorbeeld *Normal (80%) (59')*. De naam wordt geel zolang een wissel met een tijdsduur loopt. Een ster markeert de wissel in de glucosegrafiek. Zie [het hoofdscherm](#aaps-screens-profile--target).
+
+![Het hoofdscherm terwijl een profiel wissel van 80% loopt](../images/v4/Profiles/profile_switch_running.png)
+
+Om voor het einde **terug te gaan naar 100%**, herhaal je de stappen en laat je **Percentage** op 100 en **Tijdsduur** op 0.
+
+```{tip}
+**Percentages met één tik**
+
+Gebruik je vaak hetzelfde percentage (sport, ziekte), voeg dan een [Profiel-snelkoppeling](#profile-shortcuts) toe aan de QuickLaunch-balk, of maak een [scène](Scenes.md). Beide passen met één tik een profiel toe met een vooraf ingesteld percentage en tijdsduur.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ De knoppen onderaan werken op het **gekozen** profiel: **➕ Toevoegen**, **✏�
 
 **⧉ Dupliceren** gebruikt het pictogram met twee vierkantjes dat vaak voor *kopiëren* wordt gebruikt, maar er is niets om te plakken: het maakt de kopie in één stap. Bevestig *Profiel "Normal" kopiëren?* en een nieuw profiel met de naam *Normal kopie* (of *Normal kopie 2* als die naam al in gebruik is) wordt aan het einde van de carrousel toegevoegd en geselecteerd, klaar voor **✏️ Bewerk** (waar je het ook een andere naam kunt geven). Dit is niet hetzelfde als het klonen van een eerdere **Profiel wissel** uit de Behandelingen geschiedenis. Dat maakt een nieuw profiel *met het percentage en de tijdverschuiving al toegepast*. Zie [Een profiel wissel bewaren voor later](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Alleen de knop ▶ Activeer?** Je instellingen zijn beveiligd, dus het scherm opent als alleen-lezen. Tik op het **✏️ potlood** in de bovenste balk en voer je wachtwoord voor de instellingen in. Zie [Instellingen beveiliging vergrendelt nu ook de beheerschermen](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Alleen de knop ▶ Activeer?** Je instellingen zijn beveiligd, dus het scherm opent als alleen-lezen. Tik op het **✏️ potlood** in de bovenste balk en voer je wachtwoord voor de instellingen in. Zie [Instellingen beveiliging vergrendelt nu ook de beheerschermen](#v4changes-read-only-management).
 
 ### Profielen herschikken
 
@@ -96,14 +105,19 @@ Als de basaalstanden bij het gekozen percentage niet passen bij je pomp, verschi
 
 Tik op **▶ Activeer** en dan op **OK** in het bevestigingsvenster. Het actieve profiel heeft dan het label **ACTIEF** op zijn kaart.
 
-```{admonition} Je pomp kan de basaalstanden afronden :class: note Elke pomp kan basaalstanden alleen in zijn eigen stappen geven (bijvoorbeeld 0,05 E/u), dus rondt hij de standen van je **Profiel** af. **AAPS** gebruikt dan het basaal dat de pomp echt geeft, zodat IOB en TDD juist blijven. Als de pomp per dag iets meer of minder insuline geeft dan je **Profiel**, vertelt de melding *"Basaal profiel in de pomp is bijgewerkt"* hoeveel, bijvoorbeeld *"het geeft 10,00 E per dag in plaats van 10,12 E"*.
+```{note}
+**Je pomp kan de basaalstanden afronden**
+
+Elke pomp kan basaalstanden alleen in zijn eigen stappen geven (bijvoorbeeld 0,05 E/u), dus rondt hij de standen van je **Profiel** af. **AAPS** gebruikt dan het basaal dat de pomp echt geeft, zodat IOB en TDD juist blijven. Als de pomp per dag iets meer of minder insuline geeft dan je **Profiel**, vertelt de melding *"Basaal profiel in de pomp is bijgewerkt"* hoeveel, bijvoorbeeld *"het geeft 10,00 E per dag in plaats van 10,12 E"*.
 
 Als de pomp een basaal meldt dat ver afwijkt van je **Profiel**, houdt **AAPS** het basaal van het **Profiel** aan en vraagt je om de basaalstanden in de pomp te controleren.
+```
 
-    <br />```{admonition} Met percentage en tijdverschuiving doe je veel met één profiel
-    :class: note
-    Maak niet veel bijna gelijke profielen, maar houd één basisprofiel en pas het toe met een ander **percentage** of een andere **tijdverschuiving** voor situaties die vaker voorkomen (ziekte, sport, reizen). Dit is precies wat [scènes](Scenes.md) automatisch doen.
-    
+```{note}
+**Met percentage en tijdverschuiving doe je veel met één profiel**
+
+Maak niet veel bijna gelijke profielen, maar houd één basisprofiel en pas het toe met een ander **percentage** of een andere **tijdverschuiving** voor situaties die vaker voorkomen (ziekte, sport, reizen). Dit is precies wat [scènes](Scenes.md) automatisch doen.
+```
 
 Een profiel wissel kan niet alleen vanuit dit scherm. Dezelfde wissel kan ook gestart worden vanaf een **Wear OS-horloge**, een gekoppelde **client** (zie [Master ↔ Client besturing](../RemoteFeatures/ClientMasterControl.md)), een **[scène](Scenes.md)**, of een regel in **Automatisering**.
 
