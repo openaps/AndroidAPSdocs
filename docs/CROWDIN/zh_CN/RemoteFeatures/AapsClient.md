@@ -115,7 +115,7 @@ iPhone 版本与其他版本一样与主机配对。与电脑版本不同，iPho
 ![AAPSClient 主屏幕](../images/v4/AapsClient/aapsclient_home.png)
 
 - **血糖、图表、IOB/COB 和配置文件**来自 Nightscout，与主机上传的内容完全一致。
-- 显示的**闭环状态**是**主机的**闭环状态（客户端没有自己的闭环）。 Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
+- 显示的**闭环状态**是**主机的**闭环状态（客户端没有自己的闭环）。在客户端从 Nightscout 收到主机的运行模式之前，配置文件栏会在运行模式的位置显示一个**问号**（未知）。
 - **状态卡片**显示**所关注的泵**的储药器和电池，以及上传器的电池，这些数据来自 Nightscout 的设备状态——客户端没有泵，所以应用中没有本地泵状态，也没有任何泵管理功能。
 - 客户端配对后，底部栏提供**治疗**、**情景**和**管理**（配对前只有**管理**）——没有泵或目标选项卡。
 
