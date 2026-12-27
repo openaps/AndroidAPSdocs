@@ -1,4 +1,4 @@
-(aaps-ci-option2)=
+(aaps-ci-option1)=
 
 # Option 1 – Einen neuen Keystore erzeugen
 
