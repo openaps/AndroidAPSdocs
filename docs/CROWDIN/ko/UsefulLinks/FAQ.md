@@ -62,7 +62,9 @@ AAPS 워치 앱으로 볼러스를 주입하거나 설정을 바꾸는 경우, �
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (보관된 사본)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### 어떤 응급 장비를 가지고 다니는 것이 좋습니까?
 
@@ -304,9 +306,11 @@ dev 버전은 실제 루프용이 아니라 테스트용입니다: 계속하기 
 
 이것은 마스터 비밀번호만 초기화합니다. 설정, 애플리케이션 또는 볼러스 비밀번호나 PIN은 초기화되지 않지만, 그 대신 언제든지 마스터 비밀번호를 사용할 수 있습니다.
 
-    {admonition} 이전 설정 파일
-    :class: warning
-    이전 마스터 비밀번호로 내보낸 설정 파일은 그 이전 비밀번호로만 가져올 수 있습니다.
+```{warning}
+**이전 설정 파일**
+
+이전 마스터 비밀번호로 내보낸 설정 파일은 그 이전 비밀번호로만 가져올 수 있습니다.
+```
 
 (FAQ-where-are-settings-files)=
 
