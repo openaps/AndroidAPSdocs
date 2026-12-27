@@ -13,9 +13,10 @@ Seuraavat mallin ja laiteohjelmiston yhdistelmät ovat yhteensopivia:
 
 Pumppujen laiteohjelmistoversion tarkistamisesta kerrotaan [OpenAPS-dokumentaatiossa](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) ja [LoopDocsissa](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Sisällysluettelo
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpun ominaisuudet AAPS:n kanssa
 
