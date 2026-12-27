@@ -36,9 +36,9 @@ Kulhydrater, der ikke er absorberet, bliver skåret af efter en bestemt tid:
 Skærmbilledet ovenfor er fra en tidligere version af **AAPS** – i **AAPS** 4 ser graferne lidt anderledes ud, men **COB**-grafen viser de samme oplysninger.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+Med Oref1 trækker **AAPS** mindst [min_5m_carbimpact](#Preferences-min_5m_carbimpact) fra COB hvert 5. minut. COB for et måltid når derfor nul senest efter: kulhydrater × kulhydratfølsomhedsfaktor ÷ min_5m_carbimpact × 5 minutter.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+For eksempel: Med 15 g kulhydrater, en kulhydratfølsomhedsfaktor på 6,4 mg/dl pr. gram og en min_5m_carbimpact på 8 når COB nul senest efter 15 × 6,4 ÷ 8 × 5 = 60 minutter. Hvis måltidet bliver absorberet langsommere end det, viser COB 0, før alle kulhydraterne er absorberet.
 
 ## Kulhydratfølsomhed – WeightedAverage
 
@@ -46,7 +46,7 @@ Absorptionen bliver beregnet, så COB = 0 efter en bestemt tid:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+Med Følsomhed AAPS og Følsomhed Vægtet Gennemsnit er den minimale kulhydratabsorption ikke en fast værdi. **AAPS** dividerer kulhydraterne i hvert måltid med **Maks. absorptionstid**. For eksempel falder 15 g kulhydrater med en **Maks. absorptionstid** på 6 timer med mindst 2,5 g pr. time.
 
 Hvis den minimale kulhydratabsorption (min_5m_carbimpact) bliver brugt i stedet for en værdi, der er beregnet ud fra **BS**-afvigelser, vises en orange prik på **COB**-grafen.
 
@@ -78,8 +78,8 @@ Det kan skyldes:
 - Måske har brugeren overvurderet kulhydraterne, da de blev indtastet.
 - Aktivitet / motion efter dit forrige måltid.
 - I:C skal justeres.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- Værdien for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) er forkert (standard er 8 med SMB og 3 med AMA).
+- Måltidet bliver absorberet langsommere end den minimale kulhydratabsorption (se [Kulhydratfølsomhed – Oref1](#cob-calculation-oref1)).
+- Værdien for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) er forkert (standard er 8, bruges kun med **Følsomhed Oref1**).
 
 
 ## Manuel rettelse af indtastede kulhydrater
