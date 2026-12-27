@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Fjernstyring fra et Wear OS-ur
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@ Hvis **AAPS** har måttet begrænse dosis, for eksempel fordi den beregnede bolu
     **Loop og telefon**
     
     * **Loop-tilstand** (`SMALL IMAGE` / `ICON`, åbner _vælgeren for loop-tilstand_): den aktuelle loop-tilstand som et ikon: lukket loop, åbent loop, stop ved lavt BS, suspenderet, forbindelse afbrudt eller deaktiveret. Et tryk åbner en vælger med de ændringer af tilstand, der er tilladt lige nu, for eksempel **Suspender loop**, **Afbryd pumpe**, **Genoptag loop** eller **Genforbind pumpe**. Den samme vælger findes i **AAPS**' hovedmenu under **Loop-tilstand**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Den opdateres sammen med de andre **AAPS**-data, normalt hvert 5. minut med en ny måling.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Uploader-/telefonbatteri** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, åbner _Menu_): batteriet på telefonen med **AAPS**, som en måler med et batteriikon, som et tal eller som ikonet alene. Den opdateres sammen med de andre **AAPS**-data, normalt hvert 5. minut med en ny måling.
+    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, åbner _Menu_): den insulin, der er tilbage i pumpen, som en måler med et reservoirikon eller som et tal. En patchpumpe måler kun sit reservoir op til en grænse. En pod viser »50+ IE« med fuld måler, indtil den har mindre end 50 IE. For andre pumper er måleren fuld ved 200 IE eller mere.
     
     Vælgeren **Loop-tilstand**, som den åbnes fra komplikationen, hovedmenuen eller feltet Loop-tilstand:
     
