@@ -2,9 +2,11 @@
 
 **לאילו טלפונים מתאים הדף:** טלפוני Huawei עם **EMUI 12 עד EMUI 15**. כל הגרסאות האלה מבוססות על Android 12, שהיא הגרסה המינימלית לגרסה הנוכחית של **AAPS**. בטלפון עם גרסת EMUI ישנה יותר ניתן להשתמש רק ב[גרסת AAPS ישנה יותר](#maintenance-android-version-aaps-version).
 
-```{admonition} טלפוני HarmonyOS NEXT / HarmonyOS 5 :class: warning
+```{warning}
+**טלפוני HarmonyOS NEXT / HarmonyOS 5**
 
-טלפוני Huawei חדשים שנמכרים בסין פועלים עם HarmonyOS NEXT (HarmonyOS 5 ומעלה). מערכת זו כבר אינה Android, ולא ניתן להריץ עליה את **AAPS**. ```
+טלפוני Huawei חדשים שנמכרים בסין פועלים עם HarmonyOS NEXT (HarmonyOS 5 ומעלה). מערכת זו כבר אינה Android, ולא ניתן להריץ עליה את **AAPS**.
+```
 
 טלפוני Huawei סוגרים אפליקציות שפועלות ברקע באופן אגרסיבי מאוד. יש להחיל את כל ההגדרות שלהלן על **AAPS** ועל אפליקציית ה־CGM שלכם (לדוגמה xDrip+ או Juggluco). אחרת הלולאה וקריאות הסוכר עלולות להיעצר כשהמסך כבוי.
 
