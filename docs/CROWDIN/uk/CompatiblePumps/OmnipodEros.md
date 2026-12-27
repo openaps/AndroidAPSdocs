@@ -155,12 +155,12 @@
 
     Якщо ви ще ніколи не активували профіль, спочатку з’являється крок **Потрібен профіль**. Виберіть профіль, який буде застосовано під час активації.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Активувати Pod** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Активувати Pod** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
+    ```
 
 02. З’являється екран **Заповнення Pod**. Заповніть новий Pod інсуліном на 3 дні і дочекайтеся двох звукових сигналів. Вони означають, що в Pod уже є мінімальна кількість 80 Од. Повністю спорожніть шприц для заповнення, навіть після двох сигналів. Коли рахуєте загальну кількість інсуліну на 3 дні, врахуйте, що підготовка Pod використає 12–15 Од. Поки що не знімайте кришечку голки Pod.
 
@@ -206,12 +206,12 @@
 
 11. З’являється екран **Pod активовано**. Перевірте, чи канюлю введено правильно, і замініть Pod, якщо вважаєте, що ні. Натисніть **Завершити**. Вітаємо! Ви почали новий сеанс активного Pod.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Знімки екрана в кроках 2–11 зроблено в старішій версії **AAPS**, і в **AAPS** 4 вони можуть виглядати інакше. Кроки **Вибрати інсулін** і **Місце введення** на знімках не показано.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Знімки екрана в кроках 2–11 зроблено в старішій версії **AAPS**, і в **AAPS** 4 вони можуть виглядати інакше. Кроки **Вибрати інсулін** і **Місце введення** на знімках не показано.
+    ```
 
 12. Ви повертаєтеся на екран помпи Omnipod. Кнопку **Активувати Pod** замінює кнопка **Деактивувати Pod**, бо не можна активувати інший Pod, не деактивувавши спочатку активний.
 
@@ -236,12 +236,12 @@
 
 1. Відкрийте екран помпи Omnipod (**Керувати** > **Помпа**) і натисніть **Деактивувати Pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Деактивувати Pod** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Деактивувати Pod** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
+   ```
 
 2. На екрані **Деактивація Pod** спочатку переконайтеся, що RileyLink знаходиться близько до Pod, але не на Pod і не впритул до нього. Потім натисніть **Далі**. З’являється запитання *Деактивований Pod не можна використати знову. Деактивувати цей Pod зараз?* Натисніть **OK**, щоб почати деактивацію Pod, або **Скасувати**, щоб залишити його. Деактивація призупиняє все введення інсуліну, і її не можна скасувати.
 
@@ -261,21 +261,21 @@
 
 5. Натисніть **Завершити**, щоб повернутися на екран помпи Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана в кроках 2–5 зроблено в старішій версії **AAPS**, і в **AAPS** 4 вони можуть виглядати інакше.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана в кроках 2–5 зроблено в старішій версії **AAPS**, і в **AAPS** 4 вони можуть виглядати інакше.
+   ```
 
 6. На екрані помпи Omnipod перевірте, що **Статус RileyLink** показує **Підключено**, а **Статус Pod** показує **Немає активного Pod**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 кнопка **Завершити** одразу повертає вас на екран помпи Omnipod; меню керування Pod і вкладки **Omnipod (POD)** немає.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 кнопка **Завершити** одразу повертає вас на екран помпи Omnipod; меню керування Pod і вкладки **Omnipod (POD)** немає.
+   ```
 
 ### Призупинення та відновлення введення інсуліну
 
@@ -291,16 +291,16 @@
 
 2. Коли Pod призупинив усе введення інсуліну, **Статус Pod** показує **Призупинено**, а кнопку **Призупинити** замінює кнопка **Відновити введення**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 ці кроки виконуються на екрані помпи Omnipod, а не на вкладці **Omnipod (POD)**, і результат показується в полі **Статус Pod**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 ці кроки виконуються на екрані помпи Omnipod, а не на вкладці **Omnipod (POD)**, і результат показується в полі **Статус Pod**.
+   ```
 
 Якщо команда не вдалася, у вікні **Попередження** з’являється «Не вдалося призупинити введення» з причиною. Перевірте з’єднання з RileyLink і спробуйте ще раз.
 
@@ -312,16 +312,16 @@
 
 2. Коли команда виконана, **Статус Pod** знову показує **Активний**, а кнопка **Відновити введення** зникає (кнопка **Призупинити** з’являється знову, якщо ви її увімкнули).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 ці кроки виконуються на екрані помпи Omnipod, а не на вкладці **Omnipod (POD)**, і результат показується в полі **Статус Pod**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 ці кроки виконуються на екрані помпи Omnipod, а не на вкладці **Omnipod (POD)**, і результат показується в полі **Статус Pod**.
+   ```
 
 Якщо команда не вдалася, у вікні **Попередження** з’являється «Не вдалося відновити введення» з причиною. Перевірте з’єднання з RileyLink і спробуйте ще раз.
 
@@ -335,30 +335,30 @@
 
 1. Коли настає час попередження, Pod подає звукові сигнали, щоб повідомити, що його термін скоро закінчиться і його треба замінити. На екрані помпи Omnipod поле **Pod діє до** показує точний час закінчення терміну Pod (72 години після активації); за 4 години до цього воно стає **жовтим**. **Остаточна зупинка Pod** показує, коли Pod припинить вводити інсулін. **Активні попередження Pod** показує **Термін дії Pod скоро закінчиться**, і з’являється кнопка **Вимкнути звук попереджень**. **AAPS** також показує сповіщення про те, що термін Pod скоро закінчиться.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 кнопка **ACK ALERTS** називається **Вимкнути звук попереджень** і знаходиться на екрані помпи Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 кнопка **ACK ALERTS** називається **Вимкнути звук попереджень** і знаходиться на екрані помпи Omnipod.
+   ```
 
 2. Натисніть **Вимкнути звук попереджень**. RileyLink надсилає на Pod команду припинити звукові сигнали про закінчення терміну.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімок екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 ця кнопка називається **Вимкнути звук попереджень**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімок екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 ця кнопка називається **Вимкнути звук попереджень**.
+   ```
 
 3. Коли звук попереджень вимкнено, Pod подає два звукові сигнали. **Активні попередження Pod** більше не показує попередження, кнопка **Вимкнути звук попереджень** зникає, і Pod припиняє звукові сигнали про закінчення терміну.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімок екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 результат показується на екрані помпи Omnipod: попередження зникає з поля **Активні попередження Pod**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімок екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 результат показується на екрані помпи Omnipod: попередження зникає з поля **Активні попередження Pod**.
+   ```
 
 Якщо команда не вдалася (наприклад, RileyLink поза зоною зв’язку з Pod), у вікні **Попередження** з’являється «Не вдалося вимкнути звук попереджень» з причиною. Покладіть RileyLink ближче до Pod і спробуйте ще раз.
 
@@ -381,23 +381,23 @@
 
 1. Відкрийте екран помпи Omnipod (**Керувати** > **Помпа**) і натисніть **Історія Pod**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Історія Pod** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Історія Pod** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
+   ```
 
 2. Екран **Історія Pod** показує всі дії Pod та їх результати, від найновіших, згруповані за днями. За замовчуванням вибрано **Усе**. Торкніться однієї з кнопок фільтра вгорі, щоб показати лише одну категорію. Стрілка «назад» зліва вгорі повертає на екран помпи Omnipod.
 
    > ![Екран «Історія Pod» з кнопками фільтра](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Другий знімок екрана зроблено в старішій версії **AAPS**, і в **AAPS** 4 він може виглядати інакше.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Другий знімок екрана зроблено в старішій версії **AAPS**, і в **AAPS** 4 він може виглядати інакше.
+   ```
 
 ### Перегляд налаштувань та історії RileyLink
 
@@ -438,12 +438,12 @@
 
 1. Відкрийте екран помпи Omnipod (**Керувати** > **Помпа**) і натисніть **Статистика RileyLink**. Вкладка **Налаштування** показує ваш спарений зараз **RileyLink** та активний Pod (**Пристрій**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Статистика RileyLink** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Статистика RileyLink** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@
 
 1. Відкрийте екран помпи Omnipod (**Керувати** > **Помпа**), натисніть **Статистика RileyLink**, а потім торкніться вкладки **Історія**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Статистика RileyLink** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Знімки екрана вище зроблено в старішій версії **AAPS**. В **AAPS** 4 **Статистика RileyLink** - це кнопка на екрані помпи Omnipod, а не пункт меню **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
