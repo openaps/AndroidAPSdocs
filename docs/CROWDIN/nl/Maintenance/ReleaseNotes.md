@@ -77,6 +77,7 @@ De mastertelefoon neemt geen behandelingen, tijdelijke streefdoelen, profielwijz
   - [Wijzerplaat Overzicht](#wearos-overview-watchface): een eenvoudige wijzerplaat die lijkt op het overzicht op de telefoon
   - De wijzerplaten zijn kaarten met een voorbeeld op het scherm **Wear** van de telefoon ([de wijzerplaat die AAPS installeert](#wearos-aaps-v4-watchface))
   - Nieuwe complicatie **Reservoir** ([Complicaties](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Verwisseld**
 
