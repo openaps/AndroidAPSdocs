@@ -166,7 +166,6 @@ Postavke vašeg odabranog [izvora GUK-a](#Config-Builder-bg-source) prikazuju se
 
 ![Postavke > xDrip+ BG](../images/preferences/settings_xdrip.png)
 
-- **Prenesi podatke o GUK-u u NS**: **AAPS** prenosi primljene vrijednosti GUK-a u Nightscout. Uključite ovo samo ako ih sama CGM aplikacija već ne prenosi.
 - **Zabilježi promjenu senzora**: automatski stvori događaj terapije „promjena senzora“ kada se umetne senzor.
 
 ## Glavni zaslon
@@ -376,21 +375,15 @@ Kada koristite NSClientV3, svi programi koji prenose podatke moraju koristiti Ni
 
 - Postavite svoj *Nightscout URL* (npr. <https://yoursitename.yourplatform.dom>).
 - **Provjerite da URL NEMA /api/v1/ na kraju.**
-- U Nightscoutu izradite *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (za API V3 potreban je [Nightscout 15](https://nightscout.github.io/update/update/)) i unesite ga u **Nightscout pristupni token** (ne vašu API tajnu!). Na **AAPSClientu** umjesto toga možete skenirati QR kod glavnog telefona, čime se postavlja vlastiti token klijenta. Klijent uparen PIN-om dobiva vlastiti token od glavnog telefona nakon uparivanja. Pogledajte [Vlastiti Nightscout token klijenta](#client-master-control-own-token).
-- Ovo omogućuje čitanje i pisanje podataka između web stranice Nightscouta i **AAPS**-a.
+- U Nightscoutu izradite *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (za API V3 potreban je [Nightscout 15](https://nightscout.github.io/update/update/), a za **AAPS** 4.0.2 potreban je Nightscout 15.0.9 ili noviji) i unesite ga u **Nightscout pristupni token** (ne vašu API tajnu!). Na **AAPSClientu** umjesto toga možete skenirati QR kod glavnog telefona, čime se postavlja vlastiti token klijenta. Klijent uparen PIN-om dobiva vlastiti token od glavnog telefona nakon uparivanja. Pogledajte [Vlastiti Nightscout token klijenta](#client-master-control-own-token).
 - Ako ste zapeli na Cilju 1, ovdje dobro provjerite ima li pogrešaka u pisanju.
-- Ostavite „Koristi WebSockets“ uključeno (preporučeno). Websocketi su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona.
 
 (Preferences-nsclient-synchronization)=
 ### Sinkronizacija
 
-![Opcije sinkronizacije](../images/preferences/settings_nsclient_sync.png)
+Od verzije **AAPS** 4.0.2 nema postavki sinkronizacije. **AAPS** šalje sve svoje podatke u Nightscout, a iz njega preuzima samo GUK (kada je Nightscout vaš izvor GUK-a), popis hrane i podatke **Potpune sinkronizacije**. Pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode).
 
-Izbor sinkronizacije ovisi o tome kako želite koristiti **AAPS**.
-
-Možete odabrati koje podatke želite [prenositi u Nightscout ili preuzimati iz njega](#Nightscout-aaps-settings).
-
-Dok je upravljanje s klijenta uključeno (uvijek u jednostavnom načinu rada), ove su postavke skrivene: **AAPS** je tada u [zaštićenom načinu rada](#client-master-control-hardened-mode), ne prihvaća promjene napravljene izravno u Nightscoutu i prenosi sve svoje podatke.
+Websocket drži vezu s Nightscoutom otvorenom, pa podaci i naredbe stižu odmah. **AAPSClient** ga uvijek koristi. Glavni telefon koristi ga samo dok je uključeno **Dopusti upravljanje s klijenta** ili je Nightscout njegov izvor GUK-a; inače provjerava Nightscout svakih 5 minuta.
 
 ### Mogućnosti alarma
 
@@ -399,13 +392,14 @@ Dok je upravljanje s klijenta uključeno (uvijek u jednostavnom načinu rada), o
 - U mogućnostima alarma možete odabrati koje će Nightscout alarme aplikacija koristiti. **AAPS** će se oglasiti alarmom kada se pokrene alarm u Nightscoutu.
 - Da bi se alarmi oglasili, morate postaviti vrijednosti alarma Urgent High, High, Low i Urgent Low u svojim [Nightscout varijablama](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Radit će samo dok imate vezu s Nightscoutom i namijenjeni su roditeljima / osobama koje se brinu o korisniku.
+- Na glavnom telefonu rade samo dok je uključeno **Dopusti upravljanje s klijenta** ili je Nightscout izvor GUK-a, jer samo tada telefon drži websocket otvorenim.
 - Ako imate izvor **CGM**-a na telefonu (npr. xDrip ili BYODA), koristite te alarme umjesto alarma Nightscouta.
 - NS najave prikazat će [najave](https://nightscout.github.io/nightscout/discover/#announcement) iz Nightscouta u obavijestima **AAPS**-a.
 - Možete promijeniti prag alarma zastarjelih podataka i hitnog alarma zastarjelih podataka, koji se oglase kada se iz Nightscouta neko vrijeme ne prime podaci.
 
 ### Daljinsko upravljanje
 
-Prekidač „**Dopusti upravljanje s klijenta**“ više nije u ovim postavkama: nalazi se na vrhu **Upravljanje → Ovlašteni klijenti**, gdje se upravlja uparenim klijentima. Pogledajte posebnu stranicu [Upravljanje glavni uređaj ↔ klijent (potpisano daljinsko upravljanje)](../RemoteFeatures/ClientMasterControl.md), uključujući [zaštićeni način rada](#client-master-control-hardened-mode), koji ovaj prekidač uključuje.
+**Dopusti upravljanje s klijenta** omogućuje uparenim telefonima s **AAPSClientom** da šalju naredbe ovom telefonu. Zadano je isključeno, i u jednostavnom načinu rada. Isti prekidač nalazi se na vrhu zaslona **Upravljanje → Ovlašteni klijenti**, gdje se upravlja uparenim klijentima. Dok je uključeno, telefon drži websocket prema Nightscoutu otvorenim, što troši malo više baterije. Prekidač se ne prikazuje na **AAPSClientu**. Pogledajte zasebnu stranicu [Upravljanje glavni uređaj ↔ klijent](../RemoteFeatures/ClientMasterControl.md).
 
 ### Postavke veze
 

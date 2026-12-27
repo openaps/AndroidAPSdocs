@@ -397,7 +397,7 @@ Probeer eerst de knop **Reset RileyLink** op het pompscherm (zie de pagina van j
 
 #### Behandelingen die ik op de Nightscout-website invoer, worden niet uitgevoerd
 
-Dat komt door de [beveiligde modus](#client-master-control-hardened-mode). Zolang client besturing aan staat — in Eenvoudige modus altijd — neemt **AAPS** alleen wijzigingen aan van gekoppelde clients, niet van de Nightscout-website of andere apps. Voer ze in plaats daarvan in op een gekoppelde **AAPSClient**.
+**AAPS** neemt alleen wijzigingen over van gekoppelde clients, niet van de Nightscout-website of andere apps (zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode)). Voer ze in plaats daarvan in op een gekoppelde **AAPSClient**.
 
 ### Alarmen en waarschuwingen
 

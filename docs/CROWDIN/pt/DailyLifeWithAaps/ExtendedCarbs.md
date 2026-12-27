@@ -28,7 +28,7 @@ No [Assistente de Bólus](#aaps-screens-bolus-wizard), três botões por baixo d
 
 | Tipo                  | Alimentos típicos (exemplos da app)                                                                                                       | Hidratos agora, usados para o bólus | eCarbs adicionados                                          |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------- |
-| **Pão** (predefinido) | Pão, salgados, iogurte, fruta, batatas, arroz, papas de aveia, legumes                                                                    | 100 %                               | None                                                        |
+| **Pão** (predefinido) | Pão, salgados, iogurte, fruta, batatas, arroz, papas de aveia, legumes                                                                    | 100 %                               | Nenhum                                                      |
 | **Bolo**              | Bolinhos de massa recheados, massa, pratos asiáticos ricos em hidratos e gorduras, bolos doces e de massa levedada, cereais, mel, compota | 90 %                                | 20 %, a começar 60 minutos depois, distribuídos por 2 horas |
 | **Pizza**             | Lasanha, piza, hambúrgueres, batatas fritas, batatas assadas, batatas fritas de pacote                                                    | 80 %                                | 35 %, a começar 60 minutos depois, distribuídos por 3 horas |
 

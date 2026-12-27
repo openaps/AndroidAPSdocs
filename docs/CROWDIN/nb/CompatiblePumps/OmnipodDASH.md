@@ -511,7 +511,7 @@ DASH-pumpeskjermen viser nivået slik:
 
 Tilleggsmerknad:
   * **SMS** – Returnerer verdien, eller 50+U når det er over 50 enheter, i SMS-svar.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** – Laster opp 50 enheter med etiketten *50+ U* når det er over 50 enheter: Nightscout viser *50+ U*. Apper som bare leser tallet, viser 50.
 
 (omnipod-dash-troubleshooting)=
 

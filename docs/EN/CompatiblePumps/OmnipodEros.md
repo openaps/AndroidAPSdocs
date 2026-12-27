@@ -863,7 +863,7 @@ Pods fail occasionally due to a variety of issues, including hardware issues wit
 
 ### Preventing error 49 pod failures
 
-This failure is related to an incorrect pod state for a command or an error during an insulin delivery command. Earlier versions recommended setting Nightscout synchronization to *upload only*. **AAPS** now always works this way (see [Nightscout](../SettingUpAaps/Nightscout.md)), so there is nothing to set.
+This failure is related to an incorrect pod state for a command or an error during an insulin delivery command. We used to recommend setting Nightscout synchronization to *upload only* to prevent possible failures. From **AAPS** 4.0.2 this is always so, and there is nothing to set (see [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Pump Unreachable Alerts
 

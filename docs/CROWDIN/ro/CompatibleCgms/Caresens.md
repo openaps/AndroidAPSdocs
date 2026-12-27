@@ -10,13 +10,13 @@ Există diferite moduri de a utiliza datele CareSens cu **AAPS**:
 ## 1. xDrip
 
 1. Instalați și configurați aplicația oficială CareSens.
-2. În aplicația CareSens, accesați setările -> Gestionați Datele și Conexiunile -> activați comutatorul xDrip. If preferred, turn off the data connections to CareLevo, DIA:CONN, CloudLoop, etc. in "others".
+2. În aplicația CareSens, accesați setările -> Gestionați Datele și Conexiunile -> activați comutatorul xDrip. Dacă doriți, dezactivați conexiunile de date către CareLevo, DIA:CONN, CloudLoop etc. din „others” (altele).
 
 ![Conexiunile de date ale aplicației CareSens](../images/eversenseapp-dataconnections.png)
 
 
 2. Instalați xDrip: [xDrip](https://github.com/NightscoutFoundation/xDrip).
-3. In xDrip, go to settings -> hardware data source, select `Companion App` as data source.
+3. În xDrip, mergeți la setări -> sursă de date hardware (hardware data source) și selectați `Companion App` ca sursă de date.
 4. În **AAPS**, selectați xDrip în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source).
 
 

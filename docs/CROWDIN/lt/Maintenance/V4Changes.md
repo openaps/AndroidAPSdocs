@@ -25,9 +25,9 @@ Jei jūs (arba jūsų **AAPSClient** sekėjas) vis dar sinchronizavote su senuoj
 
 - Atidarykite **[Konfigūracija](../SettingUpAaps/ConfigBuilder.md) → Ryšys → NSClientV3**.
 - Įveskite savo **Nightscout URL** ir **prieigos raktą** (NSClientV3 naudoja prieigos raktą (access token), *ne* senąjį API slaptažodį (API secret) – žr. [prieigos rakto sukūrimas](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Jūsų Nightscout svetainė turi palaikyti **API v3** (Nightscout 15 arba naujesnė versija).
-- Jei naudojate **WebSocket**, įjunkite arba išjunkite juos **abiejuose** įrenginiuose – ir pagrindiniame įrenginyje, ir sekėjo įrenginyje – niekada tik viename.
-- Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose.
+- Jūsų Nightscout svetainė turi palaikyti **API v3** (Nightscout 15 arba naujesnė versija). Nuo **AAPS** 4.0.2 reikia Nightscout **15.0.9** arba naujesnės versijos, žr. [Maistas bendrinamas per Nightscout](#v4changes-food-sync).
+- Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. Nuo **AAPS** 4.0.2 jiems nustatymo nebėra, žr. [Pagrindinis telefonas į Nightscout tik įkelia](#v4changes-nightscout-upload-only).
+- Duomenų, kuriuos į Nightscout įrašė **NSClient (v1)**, **Pilna sinchronizacija** nepaima, žr. [Pagrindinis telefonas į Nightscout tik įkelia](#v4changes-nightscout-upload-only).
 ```
 
 Tai keičia tik tai, kaip programėlė bendrauja su Nightscout; jūsų duomenys Nightscout nepasikeičia.
@@ -111,7 +111,7 @@ Jei jums nereikia apsaugoti nustatymų, nustatymų apsaugą galite išjungti ski
 
 Kai atnaujinate programėlę, **AAPS** išsaugo insuliną ir IVT, kuriuos jau įrašė jūsų v3 profilio keitimai. Jei randa senesnių įrašų, kuriuose insulinas žinomas, bet IVT ne, jiems naudoja numatytąją IVT ir vieną kartą parodo pranešimą, pavyzdžiui, *Senesniuose įrašuose nebuvo nurodyta insulino veikimo trukmė, todėl 9,0 val. trukmė buvo pritaikyta Lyumjev. Patikrinkite insulino nustatymus – jau perkelti įrašai vėliau neatnaujinami.* Pamatę šį pranešimą, patikrinkite insulino nustatymus.
 
-Kai [importuojate nustatymus](../Maintenance/ExportImportSettings.md), eksportuotus iš **AAPS** 3.x, **AAPS** prideda tos atsarginės kopijos insuliną į jūsų insulinų sąrašą ir praneša, kurį, pavyzdžiui: *Iš atsarginės kopijos į jūsų insulinų sąrašą pridėta: Free-Peak Oref 38m 6h U100.* Šis insulinas dar nenaudojamas: aktyvuodami profilį pasirinkite tinkamą insuliną ir tai padarykite, kol Nightscout dar neatsisiuntė senesnių terapijos įrašų.
+Kai [importuojate nustatymus](#ExportImportSettings-import-from-aaps-3), eksportuotus iš **AAPS** 3.x, tos atsarginės kopijos insulinas neimportuojamas. Po importavimo patikrinkite, kuris insulinas pažymėtas **AKTYVUS** meniu **Valdymas → Insulino nustatymai**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,12 +128,59 @@ Norėdami pakeisti IVT arba piką, pridėkite naują insuliną mygtuku **+**, nu
 **AAPS** v4 klientas ir pagrindinis telefonas vieną kartą **susiejami**, o kiekviena komanda pasirašoma. Pagrindinis telefonas patikrina ir patvirtina kiekvieną komandą, o klientas dabar gali ir suleisti bolusą.
 
 - Kiekvienas klientas turi **[vaidmenį](#client-master-control-roles)**, kuris riboja, ką jis gali daryti.
-- Kol kliento valdymas įjungtas, pagrindinis telefonas veikia **[sustiprintos apsaugos režimu](#client-master-control-hardened-mode)**: terapija ir pakeitimai, įvesti tiesiai į Nightscout (svetainėje, kitose programėlėse), nebetaikomi.
+- Terapijos įrašai ir pakeitimai, įvesti tiesiogiai Nightscout (svetainėje, kitose programėlėse), nebetaikomi, žr. [Pagrindinis telefonas į Nightscout tik įkelia](#v4changes-nightscout-upload-only).
 - Kiekvienas klientas gauna **[savo Nightscout prieigos raktą](#client-master-control-own-token)** tik su tomis teisėmis, kurių jam reikia.
 
 ```{admonition} What you need to do
 :class: important
-Susiekite kiekvieną **AAPSClient** su pagrindiniu telefonu: žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control). Jei pagrindiniame telefone yra administratoriaus prieigos raktas, pagrindinis telefonas parodo QR kodą, kuris vienu nuskaitymu nustato ir susieja klientą. Jei anksčiau terapiją įvesdavote Nightscout svetainėje, dabar ją įveskite susietame kliente.
+Pagrindiniame telefone įjunkite **Leisti valdyti iš kliento** (pagal numatytuosius nustatymus išjungta). Susiekite kiekvieną **AAPSClient** su pagrindiniu telefonu: žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control). Jei pagrindiniame telefone yra administratoriaus prieigos raktas, pagrindinis telefonas parodo QR kodą, kuris vienu nuskaitymu nustato ir susieja klientą. Jei anksčiau terapiją įvesdavote Nightscout svetainėje, dabar ją įveskite susietame kliente.
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## Pagrindinis telefonas į Nightscout tik įkelia
+
+{bdg-info}`AAPS 4.0.2+`
+
+Iki **AAPS** 4.0.1 NSClient nustatymuose galėjote pasirinkti, ką **AAPS** įkelia į Nightscout ir ką iš jo ima. Kol kliento valdymas buvo įjungtas, pagrindinis telefonas veikė *sustiprintos apsaugos režimu* ir neėmė jokių pakeitimų iš Nightscout.
+
+Nuo **AAPS** 4.0.2 pagrindinis telefonas veikia tik taip:
+
+- Pagrindinis telefonas **įkelia** visus savo duomenis į Nightscout, įskaitant KG. Nustatymai "**Įkelti duomenis į NS**", "**Įkelti glikemijos duomenis į NS**" (glikemijos šaltinyje), visi nustatymai "**Gauti ... iš NS**" ir "**Naudoti WebSocket**" pašalinti.
+- Iš Nightscout jis ima tik KG (kai jo glikemijos šaltinis yra **NSClient glikemija**), maisto sąrašą ir **Pilnos sinchronizacijos** duomenis. Terapijos įrašai, laikini tikslai, profilio pakeitimai, veikimo režimo pakeitimai ir ištrynimai, atlikti Nightscout svetainėje ar kitose programėlėse, netaikomi.
+- **Leisti valdyti iš kliento** pagal numatytuosius nustatymus yra **išjungta**, taip pat ir paprastajame režime. Šis nustatymas yra meniu **Valdymas → Autorizuoti klientai** ir NSClient nustatymuose, skiltyje **Nuotolinis valdymas**. Pagrindiniame telefone, kuris jau turi susietų klientų, jis lieka įjungtas.
+- Pagrindinis telefonas laiko websocket atvirą tik tol, kol įjungta **Leisti valdyti iš kliento** arba Nightscout yra jo glikemijos šaltinis. Kitu atveju jis tikrina Nightscout kas 5 minutes, o Nightscout aliarmai ir pranešimai nerodomi.
+- **Pilna sinchronizacija** paima tik tuos duomenis, kuriuos į Nightscout įrašė pagrindinis **AAPS** įrenginys. Duomenys iš kitų programėlių ir duomenys, įrašyti per senąją Nightscout API v1 (pavyzdžiui, **NSClient (v1)** arba Nightscout profilio redaktoriumi), nepaimami. Norėdami vieną kartą paimti viską, prieš paleisdami **Pilna sinchronizacija** į `AAPS/extra` įdėkite tuščią failą pavadinimu `full_sync_all`. Žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode).
+- **AAPSClient** ima viską iš Nightscout, kaip ir anksčiau.
+
+Po atnaujinimo **AAPS** ir **AAPSClient** vieną kartą parodo pranešimą, kuriame paaiškinamas šis pakeitimas. Naujai įdiegus programėlę jis nerodomas.
+
+```{admonition} What you need to do
+:class: important
+Jei anksčiau terapijos įrašus, laikinus tikslus ar profilio pakeitimus įvesdavote Nightscout svetainėje ar kitose programėlėse, vietoj to naudokite susietą **AAPSClient**: pagrindiniame telefone įjunkite **Leisti valdyti iš kliento** ir susiekite klientą, žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control).
+```
+
+---
+
+(v4changes-food-sync)=
+## Maistas bendrinamas per Nightscout
+
+{bdg-info}`AAPS 4.0.2+`
+
+Iki **AAPS** 4.0.1 imtinai maisto sąrašas iš Nightscout buvo gaunamas tik per **pilną sinchronizaciją**, o **AAPS** atlikti maisto pakeitimai į Nightscout nepatekdavo.
+
+Nuo **AAPS** 4.0.2:
+
+- Maisto produktas, pridėtas arba pakeistas Nightscout, patenka į **AAPS** be **pilnos sinchronizacijos**.
+- Pagrindinis telefonas įkelia savo maisto pakeitimus į Nightscout. Tai vienintelis telefonas, kuris įrašo maistą į Nightscout.
+- Susietas **AAPSClient**, kurio vaidmuo **Prižiūrintis asmuo** arba aukštesnis, keičia maistą per pagrindinį telefoną, kaip ir kitus įrašus. Kai klientas nesusietas, negali pasiekti pagrindinio telefono arba jo vaidmuo žemesnis, jo maisto sąrašas skirtas tik peržiūrai.
+- Maisto produktas, ištrintas Nightscout (ne **AAPS**), gali likti pagrindiniame telefone. Maisto produktus šalinkite **AAPS**.
+- **AAPS** reikia Nightscout **15.0.9** arba naujesnės versijos. Jei Nightscout versija senesnė, pakeitimas iš **AAPS** gali nepavykti, kai maisto produktas sukurtas Nightscout maisto redaktoriuje, o maisto redaktorius vis dar rodo produktus, kuriuos **AAPS** pašalino. Tada **AAPS** rodo pranešimą *„Nightscout … nepalaikoma“*. Sinchronizacija tęsiama.
+
+```{admonition} What you need to do
+:class: important
+Prieš atnaujindami **AAPS**, atnaujinkite savo Nightscout svetainę į 15.0.9 arba naujesnę versiją, žr. [svetainės atnaujinimas](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

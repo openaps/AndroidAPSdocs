@@ -76,7 +76,7 @@ Potvrďte inzulín, který používáte. Patch vyžaduje rychle působící inzu
 
 ### Naplnění patche inzulínem
 
-Naplňte patch 50 až 300 U podle toho, jak dlouho ho budete nosit. Pokud potřebujete návod k plnění, stiskněte **Návod k plnění**. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Naplňte patch 50 až 300 U podle toho, jak dlouho ho budete nosit. Pokud potřebujete návod k plnění, stiskněte **Návod k plnění**. Pak klepněte na **Další** a nastavte množství inzulínu, které jste naplnili; **AAPS** ho používá k zobrazení zbývajícího inzulínu. **Návod k plnění** používá k přípravě stříkačky asi 1 ml vzduchu a 1 ml inzulínu, stejně jako oficiální aplikace.
 
 ### Připojení patche
 

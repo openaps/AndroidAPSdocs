@@ -6,7 +6,7 @@
 
 Nightscout es el servidor de informes y de seguimiento de **AAPS**: **AAPS** sube tus datos a él, y tú o tus cuidadores pueden verlos en el sitio web de Nightscout o en apps de seguimiento. Contiene tus datos médicos, perfiles y tratamientos, así que vale la pena pensar en cómo proteger tu sitio web de Nightscout.
 
-En **AAPS** 4, el control remoto no pasa por el sitio web de Nightscout. Mientras el control de clientes está activado ([modo reforzado](#client-master-control-hardened-mode)), **AAPS** **no aplica** los tratamientos ni los objetivos introducidos directamente en Nightscout. En su lugar, las órdenes remotas llegan desde un **AAPSClient** emparejado; consulta [Control máster ↔ cliente](#client-master-control).
+En **AAPS** 4, el control remoto no pasa por el sitio web de Nightscout. Los tratamientos u objetivos escritos directamente en Nightscout **no los aplica** **AAPS** (consulta [Qué toma el máster de Nightscout](#client-master-control-hardened-mode)). En su lugar, las órdenes remotas llegan desde un **AAPSClient** emparejado; consulta [Control máster ↔ cliente](#client-master-control).
 
 Ten muchísimo cuidado si usas Nightscout como fuente de datos de glucosa de AAPS.
 
@@ -20,25 +20,12 @@ El `API_SECRET` de Nightscout es la contraseña principal de tu sitio: no la com
 
 ### Ajustes de AAPS
 
-Aceptar datos de Nightscout (cambios de perfil, tratamientos, ...) es opcional y está desactivado por defecto. Los interruptores descritos abajo están ocultos mientras el control de clientes está activado (modo reforzado) y en [modo sencillo](#preferences-simple-mode).
+Desde **AAPS** 4.0.2 no hay ajustes para lo que **AAPS** envía a Nightscout o toma de él:
 
-* Abre los ajustes de **Sincronización** del complemento NSClientV3 de una de estas formas: 1) **Ajustes** (icono del engranaje en la pantalla principal) -> **NSClientV3** -> **Sincronización**, o 2) **Configuración** (menú ☰) -> **Comunicación** -> «**Ajustes**» debajo de NSClientV3.
-* Activa «Subir datos a NS».
-* «Subir datos de glucemia a Nightscout» está en los ajustes de tu fuente de glucosa (**Configuración → Fuente de glucosa → Ajustes**). Actívalo, salvo que tu fuente de datos de glucosa de AAPS sea Nightscout: en ese caso **no** lo actives.
-* No actives «Recibir datos de MCG desde NS» salvo que Nightscout sea tu fuente de datos de glucosa.
+* **AAPS** sube todos sus datos a Nightscout, incluida la glucosa. Si Nightscout es tu fuente de glucosa, la glucosa no se sube otra vez.
+* De Nightscout, **AAPS** solo toma la glucosa (cuando Nightscout es tu fuente de glucosa), la lista de alimentos y los datos de una **Sincronización completa** (solo lo que escribió un máster de **AAPS**). Los cambios de perfil, tratamientos y objetivos temporales introducidos en Nightscout no se usan.
 
-#### No sincronizar desde Nightscout
-
-Si dejas desactivadas todas las opciones «Recibir … desde NS», AAPS no usará ningún cambio hecho en Nightscout:
-
-![Solo subir a Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Aceptar cambios desde Nightscout
-
-Activar estas opciones te permite cambiar ajustes de AAPS desde Nightscout, como modificar y cambiar perfiles, objetivos temporales y añadir carbohidratos, que AAPS tendrá en cuenta. Solo se muestran cuando el control de clientes y el modo sencillo están desactivados.  
-Ten en cuenta que los tratamientos de insulina solo se usarán para cálculos, como «No poner bolo, solo registrar».
-
-![Opciones de recepción de Nightscout activadas](../images/NSsafety3.png)
+Consulta [Qué toma el máster de Nightscout](#client-master-control-hardened-mode) para ver los detalles.
 
 ### Configuraciones de seguridad adicionales
 
@@ -48,7 +35,7 @@ Mantén tu teléfono actualizado como se describe en [la seguridad es lo primero
 
 ## Configuración manual de Nightscout
 
-Se supone que ya tienes un sitio de Nightscout; si no, visita la página de [Nightscout](http://nightscout.github.io/nightscout/new_user/) para ver las instrucciones completas de instalación. Las instrucciones de abajo son ajustes que también tendrás que añadir a tu sitio de Nightscout. Tu sitio de Nightscout debe tener al menos la versión 15, así que comprueba que usas la [última versión](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version); si no, recibirás un mensaje de error en tu app de AAPS.
+Se supone que ya tienes un sitio de Nightscout; si no, visita la página de [Nightscout](http://nightscout.github.io/nightscout/new_user/) para ver las instrucciones completas de instalación. Las instrucciones de abajo son ajustes que también tendrás que añadir a tu sitio de Nightscout. Tu sitio de Nightscout debe tener al menos la versión 15.0.9 (para **AAPS** 4.0.2 y posteriores), así que comprueba que usas la [última versión](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version); si no, recibirás un mensaje de error en tu app de AAPS.
 
 * [Edita tus variables](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

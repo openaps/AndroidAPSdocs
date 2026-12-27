@@ -13,20 +13,20 @@
 
 ## 센서 삽입 (G6)
 
-When setting sensor, it is recommended not to press the inserter too firmly in order to avoid bleeding. 센서 접점에 피가 닿지 않아야 합니다.
+센서 삽입 시, 인서터를 너무 세게 누르지 않아야 출혈을 예방할 수 있습니다. 센서 접점에 피가 닿지 않아야 합니다.
 
-After setting the sensor, the transmitter can be clicked into the sensor holder. 주의할 점! First click in the square side and then press down the round side.
+센서를 삽입한 후, 트랜스미터를 센서 홀더에 끼울 수 있습니다. 주의할 점! 각진 쪽을 먼저 끼운 뒤 둥근 쪽을 아래로 누르십시오.
 
 (general-cgm-troubleshooting)=
-## Troubleshooting
+## 문제 해결
 
 ### 연결 문제
 
-Bluetooth connection may be disturbed by other nearby Bluetooth devices such as blood glucose meters, headsets, tablets or kitchen devices such as microwave ovens or ceramic hobs. 이 경우 xDrip은 혈당값을 표시하지 않습니다. 블루투스 연결이 다시 이루어지면 빠진 데이터가 채워집니다(백필).
+혈당 측정기, 헤드셋, 태블릿 또는 전자레인지, 세라믹 열판과 같은 주방 용품 등 근처에 있는 다른 블루투스 기기들에 의해 블루투스 연결이 방해받을 수 있습니다. 이 경우 xDrip은 혈당값을 표시하지 않습니다. 블루투스 연결이 다시 이루어지면 빠진 데이터가 채워집니다(백필).
 
 ### 센서 오류
 
-If recurring sensor errors occur try selecting a different body site to set your sensor. 센서 접점에 피가 닿지 않아야 합니다.
+센서 오류가 반복되는 경우 센서 삽입 위치를 바꿔보십시오. 센서 접점에 피가 닿지 않아야 합니다.
 
 "센서 오류"는 바로 물을 마시고 센서 주변을 마사지하면 해결되는 경우가 많습니다!
 

@@ -243,8 +243,6 @@
 
 按下「**Nightscout 存取權杖**」，並輸入 Nightscout 伺服器的存取權杖。沒有這個權杖，無法存取。如果您還沒有存取權杖，請參閱設定回報伺服器的說明文件。
 
-請保持啟用「**使用 WebSocket**」，以便與 Nightscout 即時通訊。從**AAPSClient**進行遠端控制時，兩支手機都**必須**使用 WebSocket。
-
 目前其餘區段可以維持預設值。以下說明這些設定，方便您日後查找：
 
 **鬧鐘選項** — Nightscout 鬧鐘、通知，以及資料過時門檻。目前請保持所有開關關閉；我們開啟這些項目只是為了讓您了解有哪些選項。
@@ -263,18 +261,13 @@
 
 從 **AAPS** 第 4 版起，執行 **AAPSClient** 的用戶端裝置可以與這支手機（**主控端**）**配對**，並透過 Nightscout 傳送已簽章的指令來控制主控端。這是目前建議用來遠端控制 **AAPS** 的新方式。完整說明與設定方式請參閱[主控端 ↔ 用戶端控制](../RemoteFeatures/ClientMasterControl.md)。
 
-目前不需要在此畫面進行任何設定；您之後隨時可以前往「**管理 → 已授權的用戶端**」配對用戶端。您可以使用 **QR Code**（也會在用戶端設定 Nightscout）或 **PIN 碼**新增用戶端，並指定其**角色**。
+目前不需要在此畫面進行任何設定；您之後隨時可以前往「**管理 → 已授權的用戶端**」配對用戶端。在該處開啟**允許用戶端控制**之前，用戶端控制會保持關閉。接著，您可以使用**QR Code**（也會在用戶端設定 Nightscout）或**PIN**新增用戶端，並為其指定**角色**。
 
 - 「**已授權的用戶端**」— 管理已配對且可控制此主控端的用戶端裝置。
-- 「**接受 Nightscout 資料**」— 預設已停用直接在 Nightscout 輸入的治療資料和其他資料（這是舊有且安全性較低的方式）。只有在仍有需要時才開啟這些設定，_例如_需要透過 Nightscout 或第三方應用程式輸入資料。
 
-啟用用戶端控制後（在[簡易模式](#preferences-simple-mode)中一律啟用），此手機會進入[強化模式](#client-master-control-hardened-mode)：只接受已配對用戶端傳來的變更。因此，畫面會說明強化模式，而不會顯示「**接受 Nightscout 資料**」設定。
+此畫面也會說明這支手機如何處理 Nightscout：它只會透過用戶端控制接收其他手機的變更，不會接收來自 Nightscout 網站或其他應用程式的變更，並會將所有資料上傳至 Nightscout。若要在新手機載入歷史資料，請在 NSClient 中使用**完整同步**。請參閱[主端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)。
 
 ![用戶端控制](../images/setup-wizard/Wizard-ClientControl.png)
-
-「**接受 Nightscout 資料**」會開啟「**同步**」設定；您可以分別開關從 Nightscout 接收的各類資料：
-
-![Nightscout 資料接收設定](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 按下「**下一步**」前往下一個畫面。
 
@@ -341,7 +334,7 @@
 
 ![血糖來源](../images/setup-wizard/Wizard-BGSource.png)
 
-選擇來源後，該來源的卡片會展開並顯示兩個按鈕：「**Settings**」可調整接收資料的方式；「**Open plugin**」則會開啟該來源的專屬畫面。以下範例選擇的是 **BYODA**。有些來源在這個階段不需要設定，因此通常可以直接前往下一個畫面：
+選取來源後，該來源的卡片會展開，並顯示「**開啟外掛**」，以開啟該來源的專屬畫面。具有設定的來源（例如 **xDrip+** 或 **BYODA**）也會顯示「**設定**」。以下範例選擇的是 **BYODA**。有些來源在這個階段不需要設定，因此通常可以直接前往下一個畫面：
 
 ![血糖來源設定](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

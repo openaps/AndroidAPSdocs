@@ -8,9 +8,9 @@ Jūs visiškai kontroliuojate, kas vyksta su jūsų duomenimis ir kuriuos projek
 
 Į jūsų Open Humans paskyrą bus įkelti šie duomenys:
 
-- Glucose values
+- Glikemijos duomenys
 - Terapijos įrašai (išskyrus pastabas)
-- Extended boluses
+- Ištęsti bolusai
 - Profilio keitimai
 - Bendros paros dozės
 - Laikinos bazės

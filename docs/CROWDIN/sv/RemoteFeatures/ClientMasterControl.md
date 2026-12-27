@@ -1,5 +1,5 @@
-(client-master-control)=
-# Styrning huvudenhet ↔ klient (signerad fjärrstyrning)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Styrning huvudenhet ↔ klient
 
 Från **AAPS** version 4 kan en följartelefon med **AAPSClient** göra mycket mer än att *meddela* behandlingar via Nightscout: när den har **parkopplats** med huvudtelefonen kan den skicka **signerade kommandon** som huvudtelefonen (**huvudenheten**) kontrollerar, bekräftar och utför — även att ge en **insulinbolus** med huvudenhetens pump.
 
@@ -41,7 +41,7 @@ Vad det betyder för dig:
 - **En roll för varje klient**: du bestämmer vad varje klient får göra, från *Skrivskyddad* till *Administratör* — se [Klientroller](#client-master-control-roles).
 - **Insulinbolus från en klient**: huvudenheten ger den med sin pump, och klienten visar hur leveransen går.
 - **Huvudenheten bestämmer**: den begränsar varje åtgärd utifrån sina egna begränsningar och skriver bekräftelsen som visas på klienten.
-- **Bara parkopplade klienter ändrar behandlingen**: när klientstyrning är på tar huvudenheten inte längre emot behandlingar eller ändringar som skrivs in direkt i Nightscout — se [Härdat läge](#client-master-control-hardened-mode).
+- **Bara parkopplade klienter ändrar behandlingen**: huvudenheten tar inte emot behandlingar eller ändringar som skrivs in direkt i Nightscout — se [Vad huvudenheten hämtar från Nightscout](#client-master-control-hardened-mode).
 - **Varje klient får en egen Nightscout-token** med bara de rättigheter som en klient behöver — se [Klientens egen Nightscout-token](#client-master-control-own-token).
 - **Huvudenheten offline**: åtgärder blockeras med ett tydligt meddelande.
 - **Att återkalla en klient** kräver ett tryck (för varje klient), eller så använder du huvudenhetens brytare för att stoppa alla klienter.
@@ -57,7 +57,7 @@ Vad det betyder för dig:
 - **Huvudenheten** kör det vanliga `full`-bygget av **AAPS** och är ansluten till din pump.
 - **Huvudenheten** använder **NSClientV3** med din Nightscout och visar *Ansluten*. Ge den en **administratörstoken** för din Nightscout: med den kan huvudenheten skapa en egen token för varje klient och visa den för klienten som en QR-kod.
 - **Klienten** kör **[AAPSClient](AapsClient.md)** (eller **AAPSClient2** / **AAPSClient3** för fler personer med diabetes — se [Om AAPSClient, AAPSClient2 och AAPSClient3](#remotecontrol-aapsclient-versions)). Den måste använda **samma** Nightscout. Om du ställer in den med huvudenhetens QR-kod får klienten sin Nightscout-adress och token från huvudenheten; annars ställer du först in **NSClientV3** på den själv.
-- Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**, på båda telefonerna. Ett kommando gäller bara i några sekunder: utan websockets misslyckas det i stället för att komma fram för sent. När klientstyrning är på håller **AAPS** websockets påslagna, både på huvudenheten och på parkopplade klienter. Din värdtjänst för Nightscout måste ha stöd för websockets.
+- Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**, på båda telefonerna. Ett kommando gäller bara i några sekunder: utan websockets misslyckas det i stället för att komma fram för sent. En klient använder alltid en websocket. Huvudenheten använder en medan **Tillåt klientstyrning** är på. Din värdtjänst för Nightscout måste ha stöd för websockets.
 ```
 
 Parkoppling och synkronisering är två olika saker:
@@ -74,7 +74,7 @@ Parkoppling och synkronisering är två olika saker:
 
 Öppna skärmen **Hantera** på huvudenheten och välj **Auktoriserade klienter**.
 
-Slå på **Tillåt klientstyrning** (den är **av** som standard). Det här är huvudbrytaren: när den är av kan ingen klient skicka kommandon, men dina parkopplade klienter finns kvar så att du kan slå på den igen senare. När du slår på den slås även [Härdat läge](#client-master-control-hardened-mode) på. Det visas som ”*Härdat läge på*” med ett **(i)** som förklarar det. I [Enkelt läge](#preferences-simple-mode) är klientstyrning alltid på, så brytaren visas inte.
+Slå på **Tillåt klientstyrning** (den är **av** som standard, även i [enkelt läge](#preferences-simple-mode)). Det här är huvudbrytaren: när den är av kan ingen klient skicka kommandon, men dina parkopplade klienter finns kvar så att du kan slå på den igen senare. Samma reglage finns också i inställningarna för NSClient, under **Fjärrstyrning**. Knappen **+** visas bara medan reglaget är på.
 
 ![Skärmen Auktoriserade klienter på huvudenheten](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Du kan skanna huvudenhetens QR-kod på två ställen:
 
 Första gången ber **AAPSClient** om behörighet till **kameran**. Om du nekar visar skärmen att kameran behövs, och du kan tillåta den med **Försök igen** eller parkoppla med PIN-koden i stället.
 
-Rikta kameran mot koden. Klienten visar vad koden gör — Nightscout-adressen och, för en kod som parkopplar, huvudenheten som den parkopplas med — och frågar ”**Använd denna kod?**”. Tryck på **Använd**: klienten slår på **NSClientV3**, ersätter sin Nightscout-adress och token med dem från koden och slår på websockets. En kod som parkopplar parkopplar också telefonen; den hälsar på huvudenheten så snart den har anslutit till Nightscout.
+Rikta kameran mot koden. Klienten visar vad koden gör — Nightscout-adressen och, för en kod som parkopplar, huvudenheten som den parkopplas med — och frågar ”**Använd denna kod?**”. Tryck på **Använd**: klienten slår på **NSClientV3** och ersätter sin Nightscout-adress och token med dem från koden. En kod som parkopplar parkopplar också telefonen; den hälsar på huvudenheten så snart den har anslutit till Nightscout.
 
 ![Klientens steg Ställ in från huvudenheten i installationsguiden](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Telefoner som har ställts in med **QR-kod: Endast Nightscout** visas under klie
 
 Varje parkopplad klient har en **roll**. Huvudenheten kontrollerar den för varje kommando, och klienten visar bara det som dess roll tillåter. En ny roll gäller direkt, utan att du behöver parkoppla igen. Rollerna bygger på varandra: varje roll kan göra allt som rollen före den kan.
 
-| Roll              | Klienten får                                                                                                                                                                                                                                                            |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Skrivskyddad**  | bara visa data. Den förblir parkopplad, så den är redo när du ger den en högre roll.                                                                                                                                                                                    |
-| **Måltider**      | ge en bolus, använda kalkylatorn och Snabbknapp, ange kolhydrater och stoppa en pågående bolus. Kolhydrater som anges här kan göra att loopen ger mer insulin.                                                                                                          |
-| **Vårdgivare**    | göra allt som en användare gör i **AAPS**: tillfälliga målvärden, profil- och insulinbyten, loopläge, tillfällig basal, förlängd bolus, scener, Careportal-händelser, kalibreringar och borttagning av poster. Den kan inte ändra inställningar eller förinställningar. |
-| **Administratör** | göra allt, även inställningar och förinställningar (Snabbknapp, förinställda tillfälliga målvärden, scener, profiler, automation, insulin).                                                                                                                             |
+| Roll              | Klienten får                                                                                                                                                                                                                                                                       |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Skrivskyddad**  | bara visa data. Den förblir parkopplad, så den är redo när du ger den en högre roll.                                                                                                                                                                                               |
+| **Måltider**      | ge en bolus, använda kalkylatorn och Snabbknapp, ange kolhydrater och stoppa en pågående bolus. Kolhydrater som anges här kan göra att loopen ger mer insulin.                                                                                                                     |
+| **Vårdgivare**    | göra allt som en användare gör i **AAPS**: tillfälliga målvärden, profil- och insulinbyten, loopläge, tillfällig basal, förlängd bolus, scener, Careportal-händelser, kalibreringar, matlistan och borttagning av poster. Den kan inte ändra inställningar eller förinställningar. |
+| **Administratör** | göra allt, även inställningar och förinställningar (Snabbknapp, förinställda tillfälliga målvärden, scener, profiler, automation, insulin).                                                                                                                                        |
 
 **(i)** högst upp på skärmen **Auktoriserade klienter** visar samma förklaring. På klienten visar **Hantera → Parkoppla med huvudenheten** telefonens egen roll.
 
 ---
 
 (client-master-control-hardened-mode)=
-## Härdat läge
+## Vad huvudenheten hämtar från Nightscout
 
-När **Tillåt klientstyrning** är på är huvudenheten i **härdat läge**: den tar bara emot ändringar från parkopplade klienter. Den tar **inte** emot behandlingar, tillfälliga målvärden, profilbyten, ändringar av körläge eller borttagningar som görs direkt i Nightscout, till exempel på Nightscout-webbplatsen eller i andra appar.
+Huvudenheten tar bara emot ändringar från parkopplade klienter. Den tar **inte** emot behandlingar, tillfälliga målvärden, profilbyten, ändringar av körläge eller borttagningar som görs direkt i Nightscout, till exempel på Nightscout-webbplatsen eller i andra appar. Till och med **AAPS** 4.0.1 kallades detta **härdat läge**, och det var på bara medan **Tillåt klientstyrning** var på. Från och med **AAPS** 4.0.2 är det huvudenhetens enda sätt att fungera, så det finns inga inställningar för det.
 
-- Inställningarna för att ta emot data från Nightscout (**NSClientV3 → Synkronisering**) är dolda medan härdat läge är på; **AAPS** använder dem som om de vore avstängda.
-- Huvudenheten **laddar fortfarande upp** alla sina data till Nightscout, även BG, och håller **websockets** påslagna.
-- Om huvudenheten får sitt **BG från Nightscout** tar den fortfarande BG därifrån.
-- För att läsa in historiken på en **ny** huvudenhet använder du **Full synkronisering** i **NSClientV3**: den hämtar allt som finns i Nightscout, även profiler.
+- Huvudenheten **laddar upp** alltid alla sina data till Nightscout, även BG.
+- Om huvudenheten får sitt **BG från Nightscout** (BG-källa **NSClient**) hämtar den BG därifrån, men inga kalibreringar.
+- Den hämtar **matlistan** från Nightscout och laddar upp sina egna ändringar av livsmedel. Det är den enda telefonen som skriver livsmedel till Nightscout: en parkopplad klient ändrar livsmedel via huvudenheten. Ett livsmedel som tas bort direkt i Nightscout kan finnas kvar på huvudenheten, så ta bort livsmedel i **AAPS**. Se [Mat delas via Nightscout](#v4changes-food-sync).
+- För att läsa in historiken på en **ny** huvudenhet använder du **Full synkronisering** i **NSClientV3**. Den hämtar bara de data som en **AAPS**-huvudenhet har skrivit: BG, behandlingar och profiler. Nightscout vet vilken token som har skrivit varje post, och huvudenheten letar efter de token som har skrivit pumpdata. Data från andra appar hämtas inte, och inte heller data som sparats via det gamla Nightscout API v1 (till exempel en profil som sparats i Nightscouts profilredigerare).
+- Om du behöver allt som finns i Nightscout lägger du en tom fil med namnet `full_sync_all` (utan filändelse) i undermappen `extra` i din AAPS-mapp (vanligtvis `AAPS/extra`) och startar sedan **Full synkronisering**. Just den fulla synkroniseringen hämtar allt, och **AAPS** tar bort filen. Du behöver inte starta om **AAPS**.
+- Huvudenheten håller en **websocket** öppen bara medan **Tillåt klientstyrning** är på eller den får sitt BG från Nightscout. Annars kontrollerar den Nightscout var 5:e minut, och larm och meddelanden från Nightscout visas inte i **AAPS**.
 - [SMS-kommandon](SMSCommands.md) påverkas inte.
 
-En parkopplad klient följer huvudenhetens härdade läge: den håller websockets påslagna, och samma Nightscout-inställningar är dolda på den. En klient som inte är parkopplad behåller sina egna inställningar.
+En klient hämtar allt från Nightscout, som tidigare. En klient som inte är parkopplad visar bara data. En parkopplad klient ändrar saker på huvudenheten bara med signerade kommandon.
 
-[Enkelt läge](#preferences-simple-mode) slår alltid på härdat läge. För att stänga av det lämnar du Enkelt läge och stänger av **Tillåt klientstyrning** på huvudenheten.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Allt som en parkopplad klient skickar är signerat, kontrollerat och bekräftat av huvudenheten. En behandling som skrivs in på Nightscout-webbplatsen är inte det: vem som helst med skrivrättighet till din Nightscout skulle kunna lägga till den. I härdat läge kan bara signerade kommandon ändra vad huvudenheten gör.
+Allt som en parkopplad klient skickar är signerat, kontrollerat och bekräftat av huvudenheten. En behandling som skrivs in på Nightscout-webbplatsen är inte det: vem som helst med skrivrättighet till din Nightscout skulle kunna lägga till den. På så sätt kan bara signerade kommandon ändra vad huvudenheten gör.
 ```
 
 ---
@@ -318,7 +318,7 @@ Eftersom huvudenheten bestämmer det sparade värdet måste huvudenheten **kunna
 - **Varje kommando är signerat** (HMAC). Huvudenheten avvisar allt vars signatur inte stämmer med en parkopplad klient.
 - **Upprepade kommandon (replay) förhindras** med en räknare för varje klient som bara kan öka, och varje kommando **går ut** efter en kort livslängd (time-to-live).
 - **Minsta möjliga rättigheter i Nightscout**: varje klient har en [egen Nightscout-token](#client-master-control-own-token) som bara kan läsa och skriva till kanalen för klientstyrning. När klienten har använt den tar huvudenheten bara emot dess kommandon med den token. När klienten tas bort raderas den.
-- **Bara signerade ändringar**: i [härdat läge](#client-master-control-hardened-mode) ignorerar huvudenheten ändringar av behandlingen som skrivs in direkt i Nightscout.
+- **Bara signerade ändringar**: huvudenheten ignorerar behandlingsändringar som skrivs in direkt i Nightscout (se [Vad huvudenheten hämtar från Nightscout](#client-master-control-hardened-mode)).
 - **Huvudenheten signerar det den delar**: inställningarna, klientlistan och tecknet ”huvudenheten är aktiv” som huvudenheten lägger i Nightscout för sina klienter har huvudenhetens signatur. En klient tar bara emot dem när signaturen är huvudenhetens, så en annan klients token kan inte ändra dem. Klienten får huvudenhetens nyckel när den parkopplas, eller från QR-koden för en telefon som bara läser Nightscout. Ett avvisat dokument visas i NSClient-loggen som ”*✕ SETTINGS … refused*”.
 - **Du har kontrollen**: ge varje klient den [roll](#client-master-control-roles) den behöver, återkalla en klient med ett tryck eller stäng av allt med **Tillåt klientstyrning**.
 ```
@@ -385,7 +385,7 @@ Kontrollera att:
 
 - huvudenhetens telefon är vaken och att **AAPS** körs,
 - båda telefonerna är anslutna i **NSClientV3**, till samma Nightscout-webbplats,
-- **websockets** är påslagna på båda telefonerna.
+- **Tillåt klientstyrning** är på, på huvudenheten: bara då håller huvudenheten en websocket öppen.
 
 Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**. Om websocket-anslutningen hela tiden bryts fungerar inte fjärrstyrningen. Se [Felsökning av NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Huvudenheten kontrollerar varje kommando igen mot sitt aktuella läge: till exem
 
 **Behandlingar som anges på Nightscout-webbplatsen tillämpas inte**
 
-Det är väntat i [härdat läge](#client-master-control-hardened-mode). Ange dem på en parkopplad klient i stället.
+Detta är väntat: huvudenheten tar inte emot ändringar från Nightscout (se [Vad huvudenheten hämtar från Nightscout](#client-master-control-hardened-mode)). Ange dem på en parkopplad klient i stället.
 
 ### Nightscout-tokens och inställningar
 
@@ -422,7 +422,7 @@ Dess token har raderats, till exempel för att klienten har tagits bort på huvu
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

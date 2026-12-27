@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Consulteu les [Notes de la versió](#latestrelease) per veure les novetats i seguiu les instruccions del [manual d'actualització](./Maintenance/UpdateToNewVersion.md) per actualitzar.
+30 de novembre de 2026: ha sortit la versió 4.0.1. Consulteu les [Notes de la versió](#latestrelease) per veure les novetats i seguiu les instruccions del [manual d'actualització](./Maintenance/UpdateToNewVersion.md) per actualitzar.
 
 ```
 
@@ -69,7 +69,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 
 ## Índex de la documentació d'AAPS
 
-### Using this documentation
+### Com fer servir aquesta documentació
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Primers passos
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Compilar l'aplicació
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Configurar el servidor d'informes
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Configurar AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Vida diària amb AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Funcions remotes d'AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Rellotges intel·ligents Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Manteniment d'AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Ajuda i resolució de problemes
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Opcions avançades d'AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Com donar suport a AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ No feu servir **AAPS** si preneu inhibidors de l'SGLT-2 (gliflozines), perquè f
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Recursos
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

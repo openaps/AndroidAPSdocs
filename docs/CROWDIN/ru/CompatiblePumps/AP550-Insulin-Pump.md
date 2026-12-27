@@ -45,7 +45,7 @@ _Эта инструкция описывает настройку AAPS и по�
 <table>
   <tr>
     <th>Кнопка</th>
-    <th>Description</th>
+    <th>Описание</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->

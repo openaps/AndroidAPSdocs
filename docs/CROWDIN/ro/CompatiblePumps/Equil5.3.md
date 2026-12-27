@@ -9,18 +9,18 @@ Aceste instrucțiuni sunt pentru configurarea pompei de insulină Equil.
 
 ## Capacități pompă cu AAPS
 
-* Tubeless patch pump that communicates with **AAPS** over your phone's native Bluetooth, without an additional communication device.
-* **AAPS** treats the Equil as a patch pump with a 200 U reservoir: the main screen shows the patch pump status lights. Filling the reservoir, priming and changing the battery are done in the pump wizards, so **Pump battery change** is not offered.
-* **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
-* While the pump is suspended or stopped, **AAPS** records a 0 U/h temporary basal, so no basal insulin is counted in IOB.
-* DST and timezone changes must be handled manually.
+* Pompă patch fără tub, care comunică cu **AAPS** prin Bluetooth-ul nativ al telefonului dumneavoastră, fără un dispozitiv de comunicare suplimentar.
+* **AAPS** tratează Equil ca pe o pompă plasture cu un rezervor de 200 U: ecranul principal afișează luminile de stare ale pompei plasture. Umplerea rezervorului, amorsarea și schimbarea bateriei se fac în asistenții pompei, așa că **Schimbare baterie pompă** nu este oferită.
+* **Amorsare/Umplere** este oferită în foaia **Gestionați**, în QuickLaunch și în panoul de stare extins de pe ecranul principal. Folosiți-o doar când pompa este **scoasă de pe placa de bază**, astfel încât insulina să iasă în aer: ca orice amorsare, nu este luată în calcul în IOB, așa că o amorsare cu pompa atașată administrează insulină despre care bucla nu știe.
+* Cât timp pompa este suspendată sau oprită, **AAPS** înregistrează o bazală temporară de 0 U/h, deci nicio insulină bazală nu este luată în calcul în IOB.
+* Schimbările de oră de vară și de fus orar trebuie gestionate manual.
 
 ## Cerințe hardware și software
 * **Echipament compatibil Equil**
 
-  Currently Equil 5.3 and 5.4 are supported.
+  În prezent sunt acceptate Equil 5.3 și 5.4.
 
-* **AAPS** built and installed using the [Build APK](../SettingUpAaps/BuildingAaps.md) instructions
+* **AAPS** construit și instalat conform instrucțiunilor [Construire AAPS](../SettingUpAaps/BuildingAaps.md)
 
 ## Instalare
 
@@ -28,105 +28,105 @@ Aceste instrucțiuni sunt pentru configurarea pompei de insulină Equil.
 
 Deschideți **meniul** (☰) din colțul din stânga sus, alegeți **[Configurație](#Config-Builder-pump)** și, la **Pompă**, selectați **Equil**.
 
-Once it is selected, the **Equil** card shows two buttons, **Settings** and **Open plugin**:
+După selectare, cardul **Equil** afișează două butoane, **Setări** și **Deschideți modulul**:
 
 ![Modulul Equil selectat în Configurație > Pompă](../images/v4/Pumps/equil_enabled.png)
 
-**Deschideți modulul** (sau **Gestionați** → **Pompă**) deschide ecranul pompei Equil. Before a pump is paired it looks like this:
+**Deschideți modulul** (sau **Gestionați** → **Pompă**) deschide ecranul pompei Equil. Înainte de asocierea pompei, ecranul arată astfel:
 
 ![Ecranul pompei Equil înainte de asociere](../images/v4/Pumps/equil_pump_screen.png)
 
 ### Setări
 
-Open the Equil settings with **Settings** on the **Equil** card, or with the gear icon in the top-right corner of the pump screen.
+Deschideți setările Equil cu **Setări** de pe cardul **Equil** sau cu pictograma roată dințată din colțul din dreapta sus al ecranului pompei.
 
 ![Setările driverului Equil](../images/v4/Pumps/equil_settings.png)
 
 * **Alarmă baterie descărcată**: vă avertizează când bateria pompei este descărcată.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
-* **Alert tone**: how the pump alerts you: **Mute**, **Vibrate only**, **Tone only** or **Vibrate and tone**.
+* **Alarmă nivel scăzut de insulină**: vă avertizează când insulina din rezervor este puțină.
+* **Sunet alertă**: modul în care pompa vă alertează: **Amuțiți**, **Doar vibrare**, **Doar sunet** sau **Vibrare și sunet**.
 * **Viteză bolus**: cât de repede este administrat un bolus: **1,5 U/min (standard)**, **3 U/min**, **6 U/min** sau **12 U/min**. Un bolus mai rapid poate provoca mai multe alarme de ocluzie.
 
-![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
+![Opțiunile pentru viteza bolusului în setările Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
 ```{admonition} Max basal and max bolus on the patch
 :class: note
-The patch itself refuses any basal rate above a maximum that **AAPS** programs into it. **AAPS** takes the higher of your **max basal** [setting](../SettingUpAaps/Preferences.md) and the highest hourly basal rate in your **Profile**, so the patch always accepts your profile and the temp basals the loop asks for. **AAPS** also sends your maximum allowed bolus to the patch.
+Patch-ul însuși refuză orice rată bazală mai mare decât un maxim pe care **AAPS** îl programează în el. **AAPS** ia valoarea mai mare dintre [setarea](../SettingUpAaps/Preferences.md) **bazală maximă** și cea mai mare rată bazală orară din **Profilul** dumneavoastră, astfel încât patch-ul acceptă întotdeauna profilul dumneavoastră și bazalele temporare cerute de buclă. **AAPS** trimite în patch și bolusul maxim permis.
 
-When you change your **max basal** or **max bolus**, **AAPS** sends the new values to the patch automatically. They are also sent with every profile switch. There is nothing to set on the patch itself.
+Când schimbați **bazala maximă** sau **bolusul maxim**, **AAPS** trimite automat noile valori în patch. Acestea sunt trimise și la fiecare schimbare de profil. Nu trebuie setat nimic pe patch-ul însuși.
 ```
 
 ### Asocierea pompei
 
-On the pump screen, press **Pair**. Un asistent vă ghidează prin fiecare pas. The row of dots at the top shows how far along you are.
+Pe ecranul pompei, apăsați **Asociere**. Un asistent vă ghidează prin fiecare pas. Rândul de puncte din partea de sus arată cât de departe ați ajuns.
 
-If Android asks whether **AAPS** may find and connect to nearby devices, press **Allow**. **AAPS** needs this to find the pump.
+Dacă Android întreabă dacă **AAPS** poate găsi și se poate conecta la dispozitivele din apropiere, apăsați **Permiteți**. **AAPS** are nevoie de aceasta pentru a găsi pompa.
 
-![Android asking for permission to find nearby devices](../images/Equil/activate1.png)
+![Android cere permisiunea de a găsi dispozitivele din apropiere](../images/Equil/activate1.png)
 
-The wizard has these steps. Press **Next** to move on, or **Cancel** to leave the wizard.
+Asistentul are următorii pași. Apăsați **Următor** pentru a continua sau **Anulați** pentru a părăsi asistentul.
 
-1. **Profile required**: only shown if you have never activated a **Profile** in **AAPS**. Select the profile to use and press **Activate profile**.
+1. **Profil necesar**: se afișează doar dacă nu ați activat niciodată un **Profil** în **AAPS**. Selectați profilul de utilizat și apăsați **Activați profil**.
 1. **Asamblați pompa**: asamblați pompa, rezervorul umplut și bateria încărcată.
 
    ![Pasul Asamblați pompa](../images/Equil/activate2.png)
 
 1. **Găsiți pompa**: **AAPS** caută pompele Equil din apropiere. Selectați pompa dumneavoastră din listă.
 
-   ![Find Pump step with an Equil pump in the list](../images/Equil/find_pump.png)
-1. **Pair device**: you can enter a pairing password in **Set pair password**. Trebuie să aibă 4 caractere, alese din `ABCDEF0123456789`. Press **Pair**.
+   ![Pasul Găsiți pompa, cu o pompă Equil în listă](../images/Equil/find_pump.png)
+1. **Asociați dispozitivul**: puteți introduce o parolă de asociere la **Setați parolă asociere**. Trebuie să aibă 4 caractere, alese din `ABCDEF0123456789`. Apăsați **Asociere**.
 
-   ![Pair device step with the pairing password](../images/Equil/activate3.png)
+   ![Pasul Asociați dispozitivul, cu parola de asociere](../images/Equil/activate3.png)
 
-1. **Select Insulin**: only shown if you have more than one insulin set up. Selectați insulina din rezervor.
+1. **Selectați insulina**: se afișează doar dacă aveți configurată mai mult de o insulină. Selectați insulina din rezervor.
 1. **Amorsare / Umplere**: pompa **nu** trebuie să fie pe placa de bază. Apăsați **Amorsare/Umplere** și amorsați rezervorul până când apare o picătură de insulină pe vârful acului. Apăsați **Următor**.
 
    ![Pasul Amorsare / Umplere](../images/Equil/prime_fill.png)
-1. **Site Rotation**: only shown if **Manage pump site rotation** is turned on in the site rotation settings. Tap where you will attach the pump, or press **Skip**.
-1. **Attach pump**: attach the pump to its base plate.
+1. **Rotație loc**: se afișează doar dacă **Gestionați rotația locului de infuzare al pompei** este activată în setările de rotație a locului. Apăsați locul unde veți atașa pompa sau apăsați **Omiteți**.
+1. **Atașați pompa**: atașați pompa pe placa ei de bază.
 
    ![Pasul Atașați pompa](../images/Equil/attach_pump.png)
-1. **Prime cannula**: once the pump is on the base plate, press **Purge air** to remove air from the cannula. Apăsați **Următor**.
+1. **Amorsați canula**: după ce pompa este pe placa de bază, apăsați **Evacuați aer** pentru a elimina aerul din canulă. Apăsați **Următor**.
 
-   ![Prime cannula step with the Purge air button](../images/Equil/prime_cannula.png)
+   ![Pasul Amorsați canula, cu butonul Evacuați aer](../images/Equil/prime_cannula.png)
 
-1. **Confirm**: put the pump on your body and press **Finish**.
+1. **Confirmați**: așezați pompa pe corp și apăsați **Finalizați**.
 
-   ![Confirm step with the Finish button](../images/Equil/confirm.png)
+   ![Pasul Confirmați, cu butonul Finalizați](../images/Equil/confirm.png)
 
 ```{warning}
-Dacă setați propria parolă de asociere (recomandat pentru siguranța dumneavoastră), păstrați-o într-un loc sigur. Parola este salvată în pompă. Pompa o cere la fiecare asociere nouă, până când o dezasociați corect în **AAPS**. Until then, the pump also cannot be used with the original handheld controller (PDA).
+Dacă setați propria parolă de asociere (recomandat pentru siguranța dumneavoastră), păstrați-o într-un loc sigur. Parola este salvată în pompă. Pompa o cere la fiecare asociere nouă, până când o dezasociați corect în **AAPS**. Până atunci, pompa nu poate fi folosită nici cu controlerul portabil original (PDA).
 ```
 
 ### Ecranul pompei după asociere
 
-Once the pump is paired, the pump screen shows these buttons:
+După ce pompa este asociată, ecranul pompei afișează aceste butoane:
 
 * **Actualizați**: citește acum starea și istoricul pompei.
-* **Suspend** / **Resume delivery**: stop or restart insulin delivery.
-* **Change reservoir**: guides you through detaching the pump, fitting a new reservoir (and, if needed, a new battery), priming and attaching it again. The first step asks *Will you also put on a new infusion set (base plate and cannula)?*
+* **Suspendați** / **Reluați administrarea**: oprește sau repornește administrarea de insulină.
+* **Schimbare rezervor**: vă ghidează prin detașarea pompei, montarea unui rezervor nou (și, dacă este nevoie, a unei baterii noi), amorsare și atașarea ei din nou. Primul pas întreabă *Veți pune și un nou set de infuzie (placă de bază și canulă)?*
   * **Da, set nou de infuzie**: alegeți locul, canula este amorsată, iar **AAPS** înregistrează o schimbare de insulină și o schimbare de canulă.
   * **Nu, doar rezervor sau baterie**: canula nu este amorsată, iar **AAPS** înregistrează doar o schimbare de insulină.
 
-  After a reservoir change the battery level shows **-** until **AAPS** reads it again from the pump.
+  După o schimbare de rezervor, nivelul bateriei afișează **-** până când **AAPS** îl citește din nou din pompă.
 
   ![Primul pas din Schimbare rezervor întreabă despre un set de infuzie nou](../images/Equil/change_reservoir_question.png)
 
-* **History**: shows the events recorded by the pump.
-* **Unpair device**: guides you through detaching the pump and unpairing it from **AAPS**. This stops insulin delivery, moves the pump plunger back to the bottom, and deletes the pairing.
+* **Istoric**: afișează evenimentele înregistrate de pompă.
+* **Dezasociați dispozitiv**: vă ghidează prin detașarea pompei și dezasocierea ei de **AAPS**. Aceasta oprește administrarea de insulină, mută pistonul pompei înapoi la capăt și șterge asocierea.
 
 ### Alarme
 
-* The low insulin alarm sounds once at each level (10 U, 5 U and 2 U) and when the reservoir is empty. The low battery alarm sounds once at 10% and once at 5%. Each level alarms only once until the next reservoir change.
+* Alarma de insulină scăzută sună o dată la fiecare nivel (10 U, 5 U și 2 U) și când rezervorul este gol. Alarma de baterie descărcată sună o dată la 10% și o dată la 5%. Fiecare nivel alarmează o singură dată, până la următoarea schimbare de rezervor.
 * Alarmele și opririle pompei sunt înregistrate și ca anunțuri în tratamente, la ora la care le-a înregistrat pompa, astfel încât să puteți vedea mai târziu când și de ce s-a oprit pompa.
-* If the reservoir runs empty during a bolus, **AAPS** records only the insulin given until then and tells you both amounts.
+* Dacă rezervorul se golește în timpul unui bolus, **AAPS** înregistrează doar insulina administrată până atunci și vă comunică ambele cantități.
 
 ## Unde să obțineți ajutor
 
-Development of the Equil driver is done by the community on a **volunteer** basis. Înainte de a cere ajutor, vă rugăm:
+Dezvoltarea driverului Equil este realizată de comunitate, pe bază de **voluntariat**. Înainte de a cere ajutor, vă rugăm:
 
-1. **Read** the relevant section of this documentation to confirm how the feature is meant to work.
+1. **Citiți** secțiunea relevantă din această documentație pentru a confirma cum este destinată să funcționeze funcția.
 2. **Întrebați** pe canalul *#AAPS* de pe [Discord](https://discord.gg/4fQUWHZ4Mw) sau pe unul dintre celelalte [canale ale comunității](../GettingHelp/WhereCanIGetHelp.md).
-3. **Report a bug** by searching the [existing issues](https://github.com/nightscout/AndroidAPS/issues); if yours is not listed, open a [new issue](https://github.com/nightscout/AndroidAPS/issues) and attach your [log files](../GettingHelp/AccessingLogFiles.md).
+3. **Raportați o eroare** căutând printre [problemele existente](https://github.com/nightscout/AndroidAPS/issues); dacă a dumneavoastră nu este listată, deschideți o [problemă nouă](https://github.com/nightscout/AndroidAPS/issues) și atașați [fișierele de jurnal](../GettingHelp/AccessingLogFiles.md).
 
-When asking for help, include your phone make and model, Android version, **AAPS** version, and a plain-English description of the problem (what changed, when it last worked).
+Când cereți ajutor, includeți marca și modelul telefonului, versiunea de Android, versiunea **AAPS** și o descriere simplă a problemei (ce s-a schimbat, când a funcționat ultima dată).

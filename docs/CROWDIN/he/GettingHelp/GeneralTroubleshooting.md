@@ -115,7 +115,7 @@
 
 * בחרו "battery".
 
-  ![Battery](../images/troubleshooting/samsung/Samsung04_Battery.png)
+  ![סוללה](../images/troubleshooting/samsung/Samsung04_Battery.png)
 
 * הגדירו אותה ל-"ללא הגבלה". בגרסאות Android ישנות יותר האפשרות נקראת "ללא אופטימיזציה".
 
@@ -133,7 +133,7 @@
 
 קישורים שימושיים לבעיות מוכרות ולשלבי פתרון במערכות CGM.
 
-* [General](#general-cgm-troubleshooting)
+* [כללי](#general-cgm-troubleshooting)
 * [Dexcom G6](#DexcomG6-troubleshooting-g6)
 * [Libre 2 עם Minimal Looper](#minimallooper-troubleshooting)
 * [Libre 3](#libre3-experiences-and-troubleshooting)
@@ -175,7 +175,7 @@
 
 (generaltroubleshooting-remote-control)=
 
-## Remote control
+## שליטה מרחוק
 
 * [AAPSClient ושליטה מרחוק (צימוד, פקודות שלא מתקבלות)](#client-master-control-troubleshooting)
 * [בעיות עם אסימון הגישה ל-Nightscout ('Nightscout access token')](#remotecontrol-nightscout-access-token)

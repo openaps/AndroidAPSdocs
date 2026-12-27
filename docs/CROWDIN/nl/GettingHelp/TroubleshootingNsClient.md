@@ -8,7 +8,7 @@ Als niemand je volgt via Nightscout, kun je NSClient pauzeren om de batterij te 
 
 * Hoe herken je een onstabiele verbinding?
 
-Open het NSClient-scherm (**Configuratie** > **Communicatie** > **NSClientV3** > **Plug-in openen**) en kijk naar de **Status** en het logboek. Met websockets aan moet de status op "connected" (verbonden) blijven, met bijna geen meldingen over nieuwe verbindingen in het logboek. Als je veel nieuwe verbindingen (reconnects) ziet, dan is er een probleem.
+Open het NSClient-scherm (**Configuratie** > **Communicatie** > **NSClientV3** > **Plug-in openen**) en kijk naar de **Status** en het logboek. Zolang een websocket wordt gebruikt (altijd op **AAPSClient**; op de mastertelefoon zolang **Sta bediening door clients toe** aan staat of Nightscout de BG-bron is), moet de status "connected" blijven, met bijna geen meldingen over opnieuw verbinden in het logboek. Zonder websocket controleert de mastertelefoon Nightscout elke 5 minuten. Als je veel nieuwe verbindingen (reconnects) ziet, dan is er een probleem.
 
 * Herstarten
 
@@ -34,11 +34,17 @@ Een oplossing voor verbindingsproblemen in Azure: zet in de Application settings
 
     {admonition} Bediening op afstand heeft websockets nodig
     :class: important
-    Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. Als de websocket-verbinding steeds wegvalt, werkt bediening op afstand niet. Het synchroniseren van gegevens werkt dan nog wel, maar langzamer. Je Nightscout-host moet websockets ondersteunen.
+    Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. De mastertelefoon gebruikt er alleen een zolang **Sta bediening door clients toe** aan staat. Als de websocket-verbinding steeds wegvalt, werkt bediening op afstand niet. Het synchroniseren van gegevens werkt dan nog wel, maar langzamer. Je Nightscout-host moet websockets ondersteunen.
 
 * Geen BG-waarden van Nightscout
 
-Als **AAPS** goed verbinding maakt met Nightscout, maar BG als N/A wordt getoond: open in de [NSClientV3-instellingen](#Preferences-nsclient) het onderdeel **Synchronisatie** en zet **Ontvang CGM gegevens van NS** aan. Deze optie is verborgen als client-besturing aan staat ([Beveiligde modus](#client-master-control-hardened-mode)). Controleer in dat geval of **NSClient BG** is gekozen bij **Configuratie** → **BG bron**.
+Als **AAPS** goed verbinding maakt met Nightscout maar de BG als N/A wordt getoond: controleer of **NSClient BG** is geselecteerd in **Configuratie** → **BG-bron**. Alleen dan neemt **AAPS** de BG over van Nightscout.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Volledige synchronisatie laadt niets, of alleen voeding
+
+**Volledige synchronisatie** neemt alleen de gegevens over die een **AAPS**-master naar Nightscout heeft geschreven (zie [Wat de master van Nightscout overneemt](#client-master-control-hardened-mode)). Als er geen zulke gegevens worden gevonden, staat in het NSClient-logboek "*No records of an AAPS master found, only food is taken*". Dit gebeurt als je gegevens door andere apps zijn geschreven, of via de oude Nightscout-API v1. Om alles over te nemen wat in Nightscout staat, zet je een leeg bestand met de naam `full_sync_all` (zonder bestandsextensie) in de submap `extra` van je AAPS-map (meestal `AAPS/extra`) en start je **Volledige synchronisatie** opnieuw. **AAPS** gebruikt het bestand voor deze ene volledige synchronisatie en verwijdert het daarna.
 
 * Als je nog steeds een foutmelding krijgt...
 

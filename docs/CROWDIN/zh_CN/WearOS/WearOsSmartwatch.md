@@ -62,7 +62,7 @@
 | 3  | 右  | CoB 图标                          | 基础率 & 目标             |
 | 4  | 图表 | 血糖图表                            | 血糖图表                 |
 | 5  | 底部 | 基础率 & 目标                        | 上传器/手机电池             |
-| 6  | 左上 | Running mode                    | Running mode         |
+| 6  | 左上 | 运行模式                            | 运行模式                 |
 | 7  | 右上 | 上传器/手机电池，或 **AAPS 警报延后**的应用快捷方式 | **AAPS 警报延后**的应用快捷方式 |
 
 **AAPS 警报延后**快捷方式要从手表自带的**应用快捷方式**小工具中选择。点击它会延后手机上正在响的警报。
@@ -139,7 +139,7 @@ b) 将Wear.apk从Android Studio剪切并粘贴到您的Gdrive上。
 
 您可以使用以下任一工具将 AAPS 侧载到手表上： 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge（ADB） 这里我们推荐 Wear Installer 2，因为视频中的说明和流程非常清楚，讲解得很好。如果 Wear Installer 2 对您不起作用，请尝试 Easy Fire Tools 或 ADB，两者在下文中都有介绍。
 
-### Using Wear Installer 2 to side-load **AAPS** Wear from the phone onto the watch
+### 使用Wear Installer 2将手机上的**AAPS** Wear侧载到手表上
 
  ![Wear Installer 2 应用图标](../images/wearos/wear_installer2_icon.png)
 

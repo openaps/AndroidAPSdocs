@@ -229,7 +229,7 @@ Ayarlar DASH ayarlarıyla aynıdır ve üç bölümdedir:
 **Gelişmiş Ayarlar** bölümü yoktur: Bluetooth eşleşmesi Omnipod 5 için mevcut değildir.
 
 (omnipod5-troubleshooting)=
-## Troubleshooting
+## Sorun giderme
 
 Çoğu sorun DASH ile aynıdır: bkz. [Sorun giderme](#omnipod-dash-troubleshooting) ve [Bluetooth sorunlarını giderme](../GettingHelp/BluetoothTroubleshooting.md). Aşağıdakiler Omnipod 5'e özgüdür.
 

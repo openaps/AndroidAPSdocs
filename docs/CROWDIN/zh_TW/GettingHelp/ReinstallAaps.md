@@ -140,6 +140,8 @@
 
 **AAPS** 會從 Nightscout 載入您的資料。同步完成後，記錄中會顯示 **完整同步已完成**。
 
+完整同步只會取得 **AAPS** 主控端寫入 Nightscout 的資料。如果記錄中顯示「*找不到 AAPS 主控端的記錄，只會取得食物資料*」，請參閱 [完整同步沒有載入任何資料，或只載入食物資料](#troubleshooting-nsclient-full-sync-nothing)。
+
 ![顯示「完整同步已完成」的 NSClientV3 記錄](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

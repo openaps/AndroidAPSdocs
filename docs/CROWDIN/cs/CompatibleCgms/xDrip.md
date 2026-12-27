@@ -24,7 +24,7 @@ Klepněte na `Extra Options`(8)
 
     {admonition} Bezpečnostní varování
     :class: warning
-    V xDrip musíte vypnout „Upload treatments“, jinak se ošetření v AAPS mohou zdvojit a COB a IOB budou chybné.
+    V xDrip musíte vypnout „Upload treatments“, jinak se ošetření mohou v Nightscoutu a v AAPSClient zdvojit, a tam pak budou chybné hodnoty COB a IOB.
 
 Vypněte `Upload treatments`(9) a ujistěte se, že **NEBUDETE** používat `Back-fill data` (11).
 

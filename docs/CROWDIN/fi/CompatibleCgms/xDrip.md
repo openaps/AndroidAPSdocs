@@ -24,7 +24,7 @@ Napauta `Extra Options`(8)
 
     {admonition} Turvallisuusvaroitus
     :class: warning
-    Sinun on poistettava xDripistä käytöstä ”Upload treatments”, muuten hoitotiedot voivat kahdentua AAPS:ssä, mikä johtaa vääriin COB- ja IOB-arvoihin.
+    Sinun on poistettava xDripistä käytöstä ”Upload treatments”, muuten hoidot voivat kahdentua Nightscoutissa ja AAPSClientissa, mikä johtaa niissä vääriin COB- ja IOB-arvoihin.
 
 Poista `Upload treatments`(9) käytöstä ja varmista, että **ET** käytä asetusta `Back-fill data` (11).
 

@@ -31,7 +31,7 @@
 На рисунках показан переход с **AAPS** 3.4 (шаги 1–3) на **AAPS** 4 (шаги 6–8). В других версиях экраны выглядят немного иначе.
 
 (reinstall-aaps-export)=
-### 1. Export your settings
+### 1. Экспорт настроек
 
 Экспортируйте настройки в **AAPS**, который сейчас установлен на вашем телефоне. Подробнее см. [Экспорт настроек](#ExportImportSettings-Settings-Export).
 
@@ -139,6 +139,8 @@
 ![Экран NSClientV3 с кнопкой «Полная синхронизация»](../images/ReinstallAaps/reinstall_ns_fullsync_menu_after.png)
 
 **AAPS** загружает ваши данные из Nightscout. Когда загрузка закончится, в журнале появится **Полная синхронизация завершена**.
+
+Полная синхронизация берет только те данные, которые записал в Nightscout основной телефон с **AAPS**. Если в журнале есть сообщение «*No records of an AAPS master found, only food is taken*» (записи основного телефона AAPS не найдены, берется только еда), см. [Полная синхронизация не загружает ничего или только еду](#troubleshooting-nsclient-full-sync-nothing).
 
 ![Журнал NSClientV3 с сообщением «Полная синхронизация завершена»](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 

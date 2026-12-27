@@ -106,25 +106,25 @@
 
 ## Как настроить смарт-часы Samsung Galaxy Watch 4 для работы с **AAPS**
 
-This section assumes you are totally new to Smartwatches, and gives you basic orientation of a popular watch, the **Galaxy Watch 4**, followed by a step-by-step guide to setup **AAPS** on the watch.
+Этот раздел предполагает, что вы новичок в смарт-часах; он сориентирует в популярных часах, **Galaxy Watch 4**, и даст пошаговое руководство по настройке **AAPS** на часах.
 
 _Это руководство написано для Galaxy Watch с Wear OS 3._ На Wear OS 4 и новее часы запрашивают **код сопряжения**, когда телефон или компьютер подключается через ADB. Wear Installer 2 и порядок действий в терминале [ниже](#BuildingAapsWearOs-WearOS5-TShoot) это поддерживают.
 
 Вот базовые руководства по настройке [Galaxy Watch 5](https://www.youtube.com/watch?v=Y5upzOIxwTU) и [Galaxy Watch 6](https://www.youtube.com/watch?v=D6bq20KzPW0)
 
-## Basic smartwatch familiarity
+## Базовое знакомство с часами
 
 После базовой настройки часов по видео выше откройте Play Маркет на телефоне и скачайте следующие приложения: «Galaxy Wearable», «Samsung» и либо «Easy Fire tools», либо «Wear Installer 2».
 
-There are plenty of 3rd party YouTube videos which will help you with getting familiar with your new smartwatch, for example:
+Существует множество сторонних видео на YouTube, которые помогут ознакомиться с этими смарт-часами, например:
 
-[https://www.youtube.com/watch?v=tSVkqWNmO2c](https://www.youtube.com/watch?v=tSVkqWNmO2c)
+[https://www.youtube.com/watch?v=tSVkqWNmO2c ](https://www.youtube.com/watch?v=tSVkqWNmO2c)
 
-The app “Galaxy Wearable” also has an instruction manual section in it. Open galaxy wearable on the phone, search for the watch, attempt to pair the watch with the phone. В зависимости от версии вам может быть предложено установить еще одно приложение, «galaxy watch 4 plugin», из Play Маркета (скачивание занимает время). Install this on the phone, and then attempt to pair the watch and phone again in the wearable app. Go through a series of menus and tick various preferences.
+В приложении «Galaxy Wearable» также имеется встроенное руководство. В телефоне откройте приложение galaxy wearable, выполните поиск часов, попытайтесь связать часы с телефоном. В зависимости от версии вам может быть предложено установить еще одно приложение, «galaxy watch 4 plugin», из Play Маркета (скачивание занимает время). Установите его на телефон, а затем попытайтесь снова связать часы и телефон в приложении. Пройдите через ряд меню и отметьте предпочтения.
 
-## Setting up a Samsung account
+## Настройка учетной записи Samsung
 
-Убедитесь, что в учетной записи электронной почты, с которой вы создаете учетную запись Samsung, указана дата рождения, по которой пользователю 13 лет или больше. Иначе разрешения Samsung очень трудно подтвердить. If you have given your child under 13 a Gmail account and are using that email address, you cannot simply change it to an adult account. Один из вариантов заключается в том, чтобы изменить текущую дату рождения и сделать текущий возраст 12 лет и 364 дня. The following day, the account will be converted to an adult account, and you can progress with the setup of the Samsung account.
+Убедитесь, что в учетной записи электронной почты, с которой вы создаете учетную запись Samsung, указана дата рождения, по которой пользователю 13 лет или больше. Иначе разрешения Samsung очень трудно подтвердить. Если вы настроили вашему ребенку до 13 лет детскую учетную запись Gmail и используете этот адрес электронной почты, вы не можете просто изменить его на аккаунт для взрослых. Один из вариантов заключается в том, чтобы изменить текущую дату рождения и сделать текущий возраст 12 лет и 364 дня. На следующий день аккаунт будет преобразован в учётную запись для взрослых, и вы сможете выполнить настройку учетной записи Samsung.
 
 (remote-control-transferring-the-aaps-wear-app-onto-your-aaps-phone)=
 
@@ -132,9 +132,9 @@ The app “Galaxy Wearable” also has an instruction manual section in it. Open
 
 Перенести Wear.apk из Android Studio на телефон можно одним из способов:
 
-a) с помощью USB-кабеля скопировать apk-файл **AAPS** Wear на телефон, а затем установить его на часы вручную (sideload). Transfer Wear.apk to the phone via USB into the downloads folder; or
+a) с помощью USB-кабеля скопировать apk-файл **AAPS** Wear на телефон, а затем установить его на часы вручную (sideload). Перенесите файл Wear.apk в телефон через USB в папку загрузок; или
 
-b)  cut and paste Wear.apk from Android Studio onto your Gdrive.
+b) вырежьте и вставьте файл Wear.apk из Android Studio на Gdrive.
 
 
 Чтобы вручную установить (sideload) AAPS на часы, можно использовать: 1) Wear Installer 2 2) Easy Fire tools 3) Android Debug Bridge (ADB) Мы рекомендуем Wear Installer 2, потому что инструкции и процесс в видео очень понятны и хорошо объяснены. Если Wear Installer 2 у вас не работает, попробуйте Easy Fire Tools или ADB, оба способа описаны ниже.
@@ -162,7 +162,7 @@ Wear Installer 2, разработанный [Malcolm Bryant](https://www.youtub
 
 ![изображение](../images/wearos/easyfire01.png)
 
-2)  Make yourself a developer in the watch (once set up and connected to phone):
+2) Включите на часах режим разработчика (после настройки и подключения к телефону):
 
 Откройте **Настройки** > **Система** > **О часах** > **Версии** (названия меню отличаются у разных марок часов — на некоторых часах это **Сведения о часах** > **Сведения о ПО** > **Версия ПО**).
 
@@ -182,7 +182,7 @@ Wear Installer 2, разработанный [Malcolm Bryant](https://www.youtub
 
 ![изображение](../images/wearos/easyfire05.png)
 
-Then click the plug socket icon on the top right. При подключении он станет зеленым.
+Затем нажмите на значок розетки в правом верхнем углу. При подключении он станет зеленым.
 
 ![изображение](../images/wearos/easyfire06.png)
 
@@ -232,7 +232,7 @@ Then click the plug socket icon on the top right. При подключении 
 - Убедитесь, что часы и телефон находятся в одной сети и подключены к одному устройству Wi-Fi. Особенно проблемы могут создавать повторители Wi-Fi или точки доступа.
 - Находитесь рядом с основным роутером, затем перезапустите телефон и часы.
 
-**Pairing :**
+**Сопряжение :**
 
 - Часы: Отладка по Wi-Fi (Wireless debugging): запишите IP-адрес.
 - Wear Installer: введите IP-адрес в приложении Wear Installer.
@@ -246,7 +246,7 @@ Then click the plug socket icon on the top right. При подключении 
 - В разделе отладки по Wi-Fi запишите IP-адрес и номер порта и проверьте или введите IP-адрес и номер порта в Wear Installer.
 - Примечание: этот номер порта отличается от того, который использовался для сопряжения!
 
-## Setting up the connection between the watch and the phone from **AAPS**
+## Настройка связи между часами и телефоном **AAPS**
 
 Последний шаг — настроить **AAPS** на телефоне для работы с **Wear.apk** на часах. Для этого включите модуль Wear:
 
@@ -260,9 +260,9 @@ Then click the plug socket icon on the top right. При подключении 
 
 Чтобы вводить болюс или выполнять другие действия с часов, включите также **Управление с часов** в [Настройки > Wear](#preferences-wear).
 
-Чтобы перейти на другой циферблат **AAPS**, нажмите и удерживайте циферблат на главном экране часов и нажмите **Настроить**. Then swipe right until you get to all the **AAPS**  faces.
+Чтобы перейти на другой циферблат **AAPS**, нажмите и удерживайте циферблат на главном экране часов и нажмите **Настроить**. Затем проведите вправо, пока не дойдете до всех циферблатов **AAPS**.
 
-If the **AAPS** Wear.apk has been successfully side-loaded onto the smartwatch, it will look like this:
+Если приложение **AAPS** Wear.apk успешно загружено в смарт-часы, оно будет выглядеть так:
 
 
 ![Модуль Wear с подключенными Galaxy Watch и приложение AAPS на часах](../images/wearos/wear_apk_installed.png)
@@ -276,26 +276,26 @@ If the **AAPS** Wear.apk has been successfully side-loaded onto the smartwatch, 
 
 ### Устранение неполадок связи между часами **AAPS** и телефоном **AAPS**
 
-1.  If EasyFire tools does not connect or if you are receiving ‘authorisation failed’ > check IP address has been correctly entered.
-2.  Check that the smartwatch is connected to the internet (and not just connected to the phone via Bluetooth).
-3.  Check that the **AAPS** Phone and smartwatch are paired or linked in Samsung app.
-4.  It may also help to do a hard restart of Phone and smartwatch (meaning turning phone on and off)
+1.  Если EasyFire tools не подключается или появляется сообщение «авторизация не выполнена» > проверьте правильность ввода IP-адреса.
+2.  Проверьте, что часы подключены к Интернету (а не просто подключены к телефону через Bluetooth).
+3.  Убедитесь, что телефон с **AAPS** и смарт-часы сопряжены или связаны в приложении Samsung.
+4.  Жесткий перезапуск телефона и смарт-часов (включение и выключение телефона и часов) может устранить проблему подключения
 5.  Если вам удалось скачать Wear.apk на телефон, но данные ГК не приходят, _проверьте_, что вы установили на часы правильный apk **AAPS** Wear: приложение для часов из сборки через браузер — это файл `aaps-wear-….apk`, см. [Сборка приложения AAPS для Wear](../WearOS/BuildingAapsWearOS.md). Если вы установили один из следующих файлов: a) apk **AAPSClient** Wear (а на телефоне работает **AAPS**); b) файл `.aab`; или c) файл со словом «debug» в имени, значит, при сборке вы выбрали не тот apk для Wear OS.
-6.  Check that your router is not isolating the devices from one another.
+6.  Убедитесь, что ваш роутер не изолирует устройства друг от друга.
 
 Больше советов по устранению неполадок можно найти [здесь](https://freepoc.org/wear-installer-help-page/#:~:text=If%20you%20are%20having%20problems,your%20phone%20and%20your%20watch.)
 
 (WearOS_changing-to-AAPS-watchface)=
 
-## Changing to an AAPS Watchface on your WearOS watch
+## Переход на циферблат AAPS на часах WearOS
 
-There are a number of watchfaces available in the standard build of the AAPS Wear OS APK build. Once you have installed the AAPS Wear APK on your watch, they will be available. Here are the steps for selecting one:
+В стандартной версии сборки AAPS Wear OS APK доступно несколько циферблатов. После установки AAPS Wear APK на часах они будут доступны. Ниже приведены шаги для выбора:
 
 1. На часах (с WearOS) нажмите и удерживайте текущий циферблат, чтобы открыть экран выбора циферблатов, прокрутите до конца вправо, пока не увидите кнопку «Добавить циферблат», и нажмите ее
 
 ![Экран выбора циферблатов с кнопкой «Добавить циферблат»](../images/wearos/watchface_add.png)
 
-2. Прокручивайте список, пока не найдете "AAPS (Custom)" (в зависимости от часов циферблаты установленных приложений находятся в разделе «Загруженные» или сгруппированы по приложениям), и нажмите на середину изображения, чтобы добавить его в список ваших текущих циферблатов. Don't worry about the current appearance of the "AAPS (Custom)" watchface, we will select your preferred skin in the next step.
+2. Прокручивайте список, пока не найдете "AAPS (Custom)" (в зависимости от часов циферблаты установленных приложений находятся в разделе «Загруженные» или сгруппированы по приложениям), и нажмите на середину изображения, чтобы добавить его в список ваших текущих циферблатов. Не беспокойтесь о текущем внешнем виде циферблата "AAPS (настраиваемый)", на следующем шаге мы выберем предпочитаемый вами скин.
 
 ![Список циферблатов AAPS с AAPS (Custom)](../images/wearos/watchface_list_aaps.png)
 
@@ -303,11 +303,11 @@ There are a number of watchfaces available in the standard build of the AAPS Wea
 
 ![Модуль Wear с карточкой «Пользовательский циферблат»](../images/wearos/wear_plugin_custom_watchface.png)
 
-4. Click on the "Load Watchface" button and select the watchface that you like
+4. Нажмите на кнопку "Загрузить циферблат" и выберите понравившийся
 
 ![Список выбора пользовательского циферблата](../images/wearos/select_custom_watchface.png)
 
-5. Проверьте часы: циферблат "AAPS (Custom)" теперь должен показывать выбранный вами вид. Give it a few seconds to refresh. Экран **Wear** на телефоне теперь показывает название загруженного циферблата и его предварительный просмотр. **Циферблат Infos** показывает его подробности и поля, которые он содержит, а **Еще циферблаты** открывает [сайт обмена](../ExchangeSiteCustomWatchfaces/index.md), где можно скачать другие пользовательские циферблаты. Теперь вы можете настроить дополнения и т. д.: нажмите и удерживайте циферблат, а затем нажмите кнопку «Настроить» на изображении циферблата.
+5. Проверьте часы: циферблат "AAPS (Custom)" теперь должен показывать выбранный вами вид. Дайте несколько секунд для обновления. Экран **Wear** на телефоне теперь показывает название загруженного циферблата и его предварительный просмотр. **Циферблат Infos** показывает его подробности и поля, которые он содержит, а **Еще циферблаты** открывает [сайт обмена](../ExchangeSiteCustomWatchfaces/index.md), где можно скачать другие пользовательские циферблаты. Теперь вы можете настроить дополнения и т. д.: нажмите и удерживайте циферблат, а затем нажмите кнопку «Настроить» на изображении циферблата.
 
 ```{admonition} Complications on a custom watchface
 :class: note
@@ -316,26 +316,26 @@ There are a number of watchfaces available in the standard build of the AAPS Wea
 Эти ячейки работают только на часах с **Wear OS 5 или старше**, где пользовательский циферблат работает как настоящий циферблат. На **Wear OS 6 и новее** пользовательский циферблат показывается как картинка без ячеек для дополнений, и шаги 1 и 2 выше не нужны: проверьте, что в модуле **Смарт-часы Wear** на телефоне в разделе **Циферблат, установленный на часах** выбран **Пользовательский циферблат** (см. [циферблат, который устанавливает AAPS](#wearos-aaps-v4-watchface)).
 ```
 
-## AAPSv2 watchface - Legend
+## Циферблат AAPSv2 - условные обозначения
 
 ![Условные обозначения циферблата AAPSv2](../images/wearos/Watchface_Legend.png)
 
-A - time since last loop run
+A - время с момента последнего запуска цикла
 
-B - CGM reading
+B - данные мониторинга ГК
 
-C - minutes since last CGM reading
+C - минуты с последнего получения данных ГК
 
 D - изменение по сравнению с последним значением CGM (в ммоль/л или мг/дл)
 
-E - average change CGM reading last 15 minutes
+E - среднее изменение данных ГК за последние 15 минут
 
-F - phone battery
+F - состояние аккумулятора телефона
 
-G - basal rate (shown in U/h during standard rate and in % during TBR)
+G - скорость подачи базала (в ед/ч во время стандартной подачи и в % при временном базале TBR)
 
 H - BGI (влияние на глюкозу крови) -> насколько ГК «должна» расти или падать только из-за действия инсулина.
 
-I - carbs (carbs on board | e-carbs in the future)
+I - углеводы (активные углеводы | растянутые углеводы (eCarbs) в будущем)
 
-J - insulin on board (from bolus | from basal)
+J - активный инсулин (от болюсов | от базала)

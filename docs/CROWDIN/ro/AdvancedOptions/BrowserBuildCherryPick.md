@@ -25,4 +25,4 @@ Folosiți această opțiune doar atunci când un dezvoltator vă cere să testa�
    - **Depozit amonte**: depozitul din care provin modificările. Păstrați `nightscout/AndroidAPS`, cu excepția cazului în care dezvoltatorul v-a spus altceva.
    - **Atribuiți chei de verificare la cherry-pick**: cheia sau cheile de verificare pe care le-ați primit, separate prin spații.
    - **Selectați varianta de construire**: vedeți [variantele](#browserbuild-variant) (de obicei `fullRelease`).
-4. Tap **Run workflow**. Când se termină, aplicația se află în Google Drive, ca după o [construire normală](../SettingUpAaps/BrowserBuildAPK.md).
+4. Apăsați **Run workflow** (rulare workflow). Când se termină, aplicația se află în Google Drive, ca după o [construire normală](../SettingUpAaps/BrowserBuildAPK.md).

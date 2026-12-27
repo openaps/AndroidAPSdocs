@@ -1,11 +1,11 @@
 # AAPS dokümantasyonuna hoş geldiniz
 
-![image](./images/basic-outline-of-AAPS.png)
+![görsel](./images/basic-outline-of-AAPS.png)
 
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Yenilikleri görmek için [Sürüm notları](#latestrelease) sayfasına bakın ve güncellemek için [güncelleme kılavuzundaki](./Maintenance/UpdateToNewVersion.md) talimatları izleyin.
+30 Kasım 2026: Sürüm 4.0.1 yayınlandı. Yenilikleri görmek için [Sürüm notları](#latestrelease) sayfasına bakın ve güncellemek için [güncelleme kılavuzundaki](./Maintenance/UpdateToNewVersion.md) talimatları izleyin.
 
 ```
 
@@ -58,8 +58,8 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 :class: note
 
 - Burada anlatılan tüm bilgiler ve kodlar yalnızca bilgi ve eğitim amaçlıdır. [Nightscout](https://nightscout.github.io/) ve **AAPS**'i kullanma riski size aittir. Bilgileri veya kodu tıbbi kararlar vermek için kullanmayın. Nightscout şu anda HIPAA gizlilik uyumluluğu için herhangi bir girişimde bulunmamaktadır. 
-- Use of code from github.com is without warranty or formal support of any kind. Ayrıntılar için lütfen bu deponun LICENSE dosyasını okuyun.
-- All product and company names, trademarks, servicemarks, registered trademarks, and registered servicemarks are the property of their respective holders. Bu adlar yalnızca bilgi vermek için kullanılır. Bu, onlarla herhangi bir bağlantımız olduğu veya onların bizi desteklediği anlamına gelmez.
+- github.com'dan alınan kodun kullanımı herhangi bir garanti veya resmi destek içermez. Ayrıntılar için lütfen bu deponun LICENSE dosyasını okuyun.
+- Tüm ürün ve şirket adları, ticari markalar, hizmet markaları, tescilli ticari markalar ve tescilli hizmet markaları ilgili sahiplerinin mülkiyetindedir. Bu adlar yalnızca bilgi vermek için kullanılır. Bu, onlarla herhangi bir bağlantımız olduğu veya onların bizi desteklediği anlamına gelmez.
 
 **AAPS**'in şu şirketlerle hiçbir bağlantısı yoktur ve bu şirketler tarafından desteklenmez: [SOOIL](http://www.sooil.com/eng/), [Dexcom](https://www.dexcom.com/), [Accu-Chek, Roche Diabetes Care](https://www.accu-chek.com/), [Insulet](https://www.insulet.com/), [Medtronic](https://www.medtronic.com/), [Diaconn](https://www.diaconn.com/en/index.html), [EOFlow](http://www.eoflow.com/), [MicroTech Medical (Equil)](https://www.microtechmd.com/), [Medtrum](https://www.medtrum.com/), [Senseonics (Eversense)](https://www.senseonics.com/), [i-SENS (CareSens)](https://i-sens.com/), [POCTech](https://poctechcorp.com/en/), [Ottai](https://ottai.com/) veya [Syai](https://www.syai.com/).
 
@@ -69,7 +69,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 
 ## AAPS dokümantasyon dizini
 
-### Using this documentation
+### Bu dokümantasyonu kullanma
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Başlarken
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Uygulamayı oluşturma
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Raporlama sunucusunu kurma
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) AAPS'i yapılandırma
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) AAPS ile günlük yaşam
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) AAPS'in uzaktan özellikleri
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Wear OS akıllı saatler
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) AAPS'in bakımı
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Yardım & sorun giderme
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Gelişmiş AAPS seçenekleri
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) AAPS'e nasıl destek olunur
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ SGLT-2 inhibitörleri (gliflozinler) kullanıyorsanız **AAPS**'i kullanmayın, 
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Kaynaklar
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

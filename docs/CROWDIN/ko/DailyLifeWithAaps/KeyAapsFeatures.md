@@ -107,7 +107,7 @@ OpenAPS SMB 설정은 아래에 설명되어 있습니다.
 
 이 안전 설정은 인슐린 펌프가 주입할 수 있는 최대 임시 기저 주입량을 정합니다. **max-basal**이라고도 합니다.
 
-이 값의 단위는 시간당 U(U/h)입니다. It is advised to set this to something sensible. 이 매개변수에 대한 좋은 권장 설정은 다음과 같습니다:
+이 값의 단위는 시간당 U(U/h)입니다. 이것을 설정할 때에는 합리적으로 설정하는 것이 좋습니다. 이 매개변수에 대한 좋은 권장 설정은 다음과 같습니다:
 
 **MAX-BASAL = 가장 높은 기저 주입량 x 4**
 
@@ -231,19 +231,19 @@ SMB 기능을 사용하려면 이 옵션을 활성화하십시오. 비활성화�
 
 이 기능은 SMB 빈도를 제한합니다. 이 값은 SMB 사이의 최소 시간을 정합니다. 루프는 혈당 값이 들어올 때마다(보통 5분마다) 실행된다는 점에 유의하십시오. 루프가 완료될 시간을 더 주기 위해 2분을 빼십시오. 예를 들어 루프가 실행될 때마다 SMB가 주입되게 하려면 3분으로 설정하십시오.
 
-Default value: 3 min.
+기본 값: 3분
 
 (Open-APS-features-max-minutes-of-basal-to-limit-smb-to)=
 
 #### SMB 제한을 위한 최대 기저 시간(분)
 
-This is an important safety setting. This value determines how much SMB can be given based on the amount of basal insulin in a given time, when it is covered by COBs.
+이것은 중요한 안전 설정입니다. 이 값은 COB가 있을 때, 주어진 시간의 기저 인슐린 양에 기초하여 SMB로 주입될 수 있는 양을 결정합니다.
 
 이 값을 크게 하면 SMB가 더 공격적으로 작동합니다. 기본값인 30분으로 시작하십시오. 경험이 쌓이면 15분 단위로 값을 늘리고, 여러 번의 식사에서 효과를 관찰하십시오.
 
 값을 90분보다 높게 설정하지 않는 것이 좋습니다. 그러면 알고리즘이 0 U/h 기저('0 임시 기저')로도 떨어지는 혈당을 감당하지 못할 수 있습니다. 특히 새 설정을 아직 시험 중이라면, 저혈당이 오기 훨씬 전에 경고해 주는 알람도 설정하십시오.
 
-Default value: 30 min.
+기본 값: 30분
 
 #### UAM SMB 제한을 위한 최대 기저 시간(분)
 
@@ -257,7 +257,7 @@ Default value: 30 min.
 
 ### UAM 활성화
 
-With this option enabled, the SMB algorithm can recognize unannounced meals. 탄수화물을 **AAPS**에 알리는 것을 잊었거나, 탄수화물을 잘못 추정해 입력한 양이 틀렸거나, 지방과 단백질이 많은 식사가 예상보다 오래 지속될 때 도움이 됩니다. 탄수화물을 입력하지 않아도 UAM은 탄수화물, 아드레날린 등으로 인한 빠른 혈당 상승을 인식하고 SMB로 이를 조정하려고 합니다. 반대로도 작동합니다: 혈당이 빠르게 떨어지면 SMB를 더 일찍 멈출 수 있습니다.
+이 옵션을 사용하면, SMB 알고리즘이 입력되지 않은 식사를 인식할 수 있습니다. 탄수화물을 **AAPS**에 알리는 것을 잊었거나, 탄수화물을 잘못 추정해 입력한 양이 틀렸거나, 지방과 단백질이 많은 식사가 예상보다 오래 지속될 때 도움이 됩니다. 탄수화물을 입력하지 않아도 UAM은 탄수화물, 아드레날린 등으로 인한 빠른 혈당 상승을 인식하고 SMB로 이를 조정하려고 합니다. 반대로도 작동합니다: 혈당이 빠르게 떨어지면 SMB를 더 일찍 멈출 수 있습니다.
 
 **따라서 SMB를 사용할 때는 UAM을 항상 활성화해야 합니다.**
 
@@ -273,7 +273,7 @@ With this option enabled, the SMB algorithm can recognize unannounced meals. 탄
 
 ![메인 화면에 필요한 탄수화물 표시](../images/main/main_screen_carbs_required.png)
 
-### Advanced Settings
+### 고급 설정
 
 (여기서 다루지 않는 설정을 포함한) 전체 매개변수 설명은 [OpenAPS의 설정 및 안전 설정 문서](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html)를 참조하십시오.
 
@@ -325,7 +325,7 @@ AMA는 "advanced meal assist"(고급 식사 지원)의 줄임말로, 2017년의 
 
 ### 최대 기저 주입량 (OpenAPS "max-basal")
 
-이 안전 설정은 **AAPS**가 위험할 정도로 높은 기저 주입량을 주지 못하게 하고, 임시 기저 주입량을 x U/h로 제한합니다. It is advised to set this to something sensible. 프로파일에서 가장 높은 기저 주입량에 4를(적어도 3을) 곱한 값을 권장합니다. 예를 들어 프로파일에서 가장 높은 기저 주입량이 1.0 U/h라면, 여기에 4를 곱하여 4 U/h 값을 얻고 4를 안전 매개변수로 설정할 수 있습니다.
+이 안전 설정은 **AAPS**가 위험할 정도로 높은 기저 주입량을 주지 못하게 하고, 임시 기저 주입량을 x U/h로 제한합니다. 이것을 설정할 때에는 합리적으로 설정하는 것이 좋습니다. 프로파일에서 가장 높은 기저 주입량에 4를(적어도 3을) 곱한 값을 권장합니다. 예를 들어 프로파일에서 가장 높은 기저 주입량이 1.0 U/h라면, 여기에 4를 곱하여 4 U/h 값을 얻고 4를 안전 매개변수로 설정할 수 있습니다.
 
 아무 값이나 선택할 수는 없습니다: 안전상의 이유로 환자 나이에 따른 '고정 한계값'이 있습니다. maxIOB의 '고정 한계값'은 SMB보다 AMA에서 더 낮습니다. 어린이는 값이 가장 낮고, 인슐린 저항성이 있는 성인은 값이 가장 높습니다.
 
@@ -361,7 +361,7 @@ AMA는 "advanced meal assist"(고급 식사 지원)의 줄임말로, 2017년의 
 
 이 옵션을 활성화하면 autosens가 (기저와 ISF 외에) 목표도 조정할 수 있습니다. 이를 통해 **AAPS**가 더 '공격적으로' 작동하게 할 수도, 그렇지 않게 할 수도 있습니다. 이렇게 하면 실제 목표에 더 빨리 도달할 수 있습니다.
 
-### Advanced Settings
+### 고급 설정
 
 - 보통은 이 대화 상자의 설정을 바꿀 필요가 없습니다!
 - 그래도 바꾸려면 무엇을 하는지 정확히 이해하십시오 — [OpenAPS의 설정 및 안전 설정 문서](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html)에서 전체 매개변수 설명을 참조하십시오.

@@ -25,9 +25,9 @@ Ako ste vi (ili vaš pratitelj s **AAPSClientom**) još sinkronizirali sa starim
 
 - Otvorite **[Konfiguracija](../SettingUpAaps/ConfigBuilder.md) → Komunikacija → NSClientV3**.
 - Unesite svoj **Nightscout URL** i **pristupni token** (NSClientV3 koristi pristupni token, *ne* staru API tajnu – pogledajte [izrada tokena](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Vaša Nightscout stranica mora podržavati **API v3** (Nightscout 15 ili noviji).
-- Ako koristite **websockets**, uključite ih ili isključite na **oba** uređaja, na glavnom uređaju i kod pratitelja – nikada samo na jednom.
-- Websockets su **obavezni** za daljinsko upravljanje s **AAPSClienta**, na oba telefona.
+- Vaša Nightscout stranica mora podržavati **API v3** (Nightscout 15 ili noviji). Od **AAPS-a** 4.0.2 mora biti Nightscout **15.0.9** ili noviji, pogledajte [Hrana se dijeli putem Nightscouta](#v4changes-food-sync).
+- Websockets su **obavezni** za daljinsko upravljanje s **AAPSClienta**, na oba telefona. Od verzije **AAPS** 4.0.2 za njih nema postavke, pogledajte [Glavni telefon samo šalje podatke u Nightscout](#v4changes-nightscout-upload-only).
+- Podatke koje je **NSClient (v1)** zapisao u Nightscout **Potpuna sinkronizacija** ne preuzima, pogledajte [Glavni telefon samo šalje podatke u Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 To mijenja samo način na koji aplikacija komunicira s Nightscoutom; vaši podaci na Nightscoutu ostaju isti.
@@ -111,7 +111,7 @@ U **AAPS-u** v4 inzulin označen kao **AKTIVAN** u **Upravljanje → Postavke in
 
 Kada nadogradite, **AAPS** zadržava inzulin i DIA koje su vaše zamjene profila iz v3 već spremile. Ako pronađe starije zapise kojima je inzulin poznat, ali DIA nije, za njih koristi zadani DIA i jednom prikaže poruku, na primjer *Stariji zapisi nisu imali trajanje djelovanja inzulina, pa je za Lyumjev korišteno 9,0 sati. Provjerite postavke inzulina – već preneseni zapisi kasnije se ne ažuriraju.* Kada vidite tu poruku, provjerite postavke inzulina.
 
-Kada [uvezete postavke](../Maintenance/ExportImportSettings.md) izvezene iz **AAPS-a** 3.x, **AAPS** dodaje inzulin iz te sigurnosne kopije na vaš popis inzulina i kaže vam koji, na primjer *Dodano na vaš popis inzulina iz sigurnosne kopije: Free-Peak Oref 38m 6h U100.* Taj se inzulin još ne koristi: odaberite pravi inzulin kada aktivirate profil i to učinite prije nego što Nightscout preuzme vaše starije tretmane.
+Kada [uvezete postavke](#ExportImportSettings-import-from-aaps-3) izvezene iz **AAPS-a** 3.x, inzulin iz te sigurnosne kopije ne uvozi se. Nakon uvoza provjerite inzulin označen kao **AKTIVAN** u **Upravljanje → Postavke inzulina**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,12 +128,59 @@ U **AAPS-u** v3 **AAPSClient** je upravljao **AAPS-om** tako da je zapisivao tre
 U **AAPS-u** v4 klijent i glavni telefon **uparuju se** jednom, a svaka naredba je potpisana. Glavni telefon provjerava i potvrđuje svaku naredbu, a klijent sada može isporučiti i bolus.
 
 - Svaki klijent ima **[ulogu](#client-master-control-roles)** koja ograničava što smije raditi.
-- Dok je upravljanje s klijenta uključeno, glavni telefon je u **[zaštićenom načinu rada](#client-master-control-hardened-mode)**: tretmani i promjene upisani izravno u Nightscout (web stranica, druge aplikacije) više se ne primjenjuju.
+- Tretmani i promjene upisani izravno u Nightscout (web stranica, druge aplikacije) više se ne primjenjuju, pogledajte [Glavni telefon samo šalje podatke u Nightscout](#v4changes-nightscout-upload-only).
 - Svaki klijent dobiva **[vlastiti Nightscout token](#client-master-control-own-token)** sa samo onim pravima koja mu trebaju.
 
 ```{admonition} What you need to do
 :class: important
-Uparite svaki **AAPSClient** s glavnim telefonom: pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control). S administratorskim tokenom na glavnom telefonu glavni telefon prikazuje QR kod koji jednim skeniranjem postavlja i uparuje klijenta. Ako ste tretmane prije unosili na web stranici Nightscouta, sada ih unosite na uparenom klijentu.
+Na glavnom telefonu uključite **Dopusti upravljanje s klijenta** (zadano je isključeno). Uparite svaki **AAPSClient** s glavnim telefonom: pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control). S administratorskim tokenom na glavnom telefonu glavni telefon prikazuje QR kod koji jednim skeniranjem postavlja i uparuje klijenta. Ako ste tretmane prije unosili na web stranici Nightscouta, sada ih unosite na uparenom klijentu.
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## Glavni telefon samo šalje podatke u Nightscout
+
+{bdg-info}`AAPS 4.0.2+`
+
+Do verzije **AAPS** 4.0.1 u postavkama NSClienta mogli ste odabrati što **AAPS** šalje u Nightscout i što iz njega preuzima. Dok je upravljanje s klijenta bilo uključeno, glavni telefon bio je u *zaštićenom načinu rada* i nije prihvaćao promjene iz Nightscouta.
+
+Od verzije **AAPS** 4.0.2 glavni telefon radi samo tako:
+
+- Glavni telefon **šalje** sve svoje podatke u Nightscout, uključujući GUK. Postavke „**Prenesi podatke u NS**“, „**Prenesi podatke o GUK-u u NS**“ (u izvoru GUK-a), sve postavke „**Primaj ... iz NS-a**“ i „**Koristi WebSockets**“ uklonjene su.
+- Iz Nightscouta preuzima samo GUK (kada je **NSClient GUK** njegov izvor GUK-a), popis hrane i podatke **Potpune sinkronizacije**. Tretmani, privremeni ciljevi, promjene profila, promjene načina rada i brisanja napravljeni na web stranici Nightscouta ili u drugim aplikacijama ne primjenjuju se.
+- **Dopusti upravljanje s klijenta** zadano je **isključeno**, i u jednostavnom načinu rada. Nalazi se u **Upravljanje → Ovlašteni klijenti** i u postavkama NSClienta pod **Daljinsko upravljanje**. Na glavnom telefonu koji već ima uparene klijente ostaje uključeno.
+- Glavni telefon drži websocket otvorenim samo dok je uključeno **Dopusti upravljanje s klijenta** ili je Nightscout njegov izvor GUK-a. Inače provjerava Nightscout svakih 5 minuta, a alarmi i najave Nightscouta ne prikazuju se.
+- **Potpuna sinkronizacija** preuzima samo podatke koje je u Nightscout zapisao glavni uređaj s **AAPS-om**. Podaci iz drugih aplikacija i podaci zapisani putem starog Nightscout API-ja v1 (na primjer iz **NSClienta (v1)** ili uređivača profila u Nightscoutu) ne preuzimaju se. Da biste jednom preuzeli sve, stavite praznu datoteku naziva `full_sync_all` u `AAPS/extra` prije nego što pokrenete **Potpuna sinkronizacija**. Pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode).
+- **AAPSClient** preuzima sve iz Nightscouta, kao i prije.
+
+Nakon ažuriranja **AAPS** i **AAPSClient** jednom prikazuju obavijest koja objašnjava promjenu. Nova instalacija je ne prikazuje.
+
+```{admonition} What you need to do
+:class: important
+Ako ste prije unosili tretmane, privremene ciljeve ili promjene profila na web stranici Nightscouta ili u drugim aplikacijama, umjesto toga koristite upareni **AAPSClient**: uključite **Dopusti upravljanje s klijenta** na glavnom telefonu i uparite klijenta, pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control).
+```
+
+---
+
+(v4changes-food-sync)=
+## Hrana se dijeli putem Nightscouta
+
+{bdg-info}`AAPS 4.0.2+`
+
+Do **AAPS-a** 4.0.1 popis hrane dolazio je iz Nightscouta samo uz **potpunu sinkronizaciju**, a promjena hrane napravljena u **AAPS-u** nije se slala u Nightscout.
+
+Od verzije **AAPS** 4.0.2:
+
+- Hrana koja je dodana ili promijenjena u Nightscoutu dolazi u **AAPS** bez **potpune sinkronizacije**.
+- Glavni telefon prenosi svoje promjene hrane u Nightscout. To je jedini telefon koji zapisuje hranu u Nightscout.
+- Upareni **AAPSClient** s ulogom **Njegovatelj** ili višom mijenja hranu putem glavnog telefona, kao što mijenja i druge zapise. Kada klijent nije uparen, ne može doći do glavnog telefona ili ima nižu ulogu, njegov je popis hrane samo za čitanje.
+- Hrana koja je izbrisana u Nightscoutu (a ne u **AAPS-u**) može ostati na glavnom telefonu. Hranu uklanjajte u **AAPS-u**.
+- **AAPS** treba Nightscout **15.0.9** ili noviji. Ako je Nightscout stariji, promjena iz **AAPS-a** možda neće uspjeti za hranu koja je napravljena u uređivaču hrane u Nightscoutu, a uređivač hrane i dalje prikazuje hranu koju je **AAPS** uklonio. **AAPS** tada prikazuje obavijest *„Nightscout … nije podržan“*. Sinkronizacija se nastavlja.
+
+```{admonition} What you need to do
+:class: important
+Ažurirajte svoju Nightscout stranicu na verziju 15.0.9 ili noviju prije nego što ažurirate **AAPS**, pogledajte [ažuriranje vaše stranice](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

@@ -128,7 +128,7 @@ This can be accessed in __AAPS’__ treatments history: open the **menu** (☰) 
 __Predictions__ = predictions for __BG__ in the future based on different calculations. Further info → [Wiki - 'prediction lines'](#aaps-screens-prediction-lines).
 
 __Profile__ = the user’s basic treatment settings (basal rate, __DIA__, __IC__, __ISF__, __BG__ target).
-__AAPS__ only uses profiles created within __AAPS__ (**Manage** → **Profile**), but __Nightscout__ __Profiles__ can be copied (synchronised) to __AAPS__. Further info → [Wiki - 'Your AAPS profile'](../SettingUpAaps/YourAapsProfile.md).
+__AAPS__ only uses profiles created within __AAPS__ (**Manage** → **Profile**). __Profiles__ edited in __Nightscout__ are not used. Further info → [Wiki - 'Your AAPS profile'](../SettingUpAaps/YourAapsProfile.md).
 
 __Profile switch__ = (temporary) switch  of the user’s __Profile__ to a different __Profile__ saved within __AAPS__.
 

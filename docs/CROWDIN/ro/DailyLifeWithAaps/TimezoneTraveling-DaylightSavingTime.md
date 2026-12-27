@@ -1,46 +1,46 @@
 # Schimbarea fusului orar și ora de vară
 
-When the time zone of your phone changes, **AAPS** calculates **IOB**, basal and sensitivity for the past again from scratch, about 10 seconds after the change. While this runs, the graphs and values on the main screen may take a moment to update.
+Când se schimbă fusul orar al telefonului, **AAPS** recalculează de la zero **IOB**, bazala și sensibilitatea din trecut, la aproximativ 10 secunde după schimbare. Cât timp se execută acest calcul, graficele și valorile de pe ecranul principal pot avea nevoie de un moment pentru a se actualiza.
 
 (timezone-traveling-with-pumps)=
 
 ## Schimbarea fusului orar pentru Omnipod Dash
 
 * Actualizați starea pompei în **Gestionați → Pompă**
-* Temporarily select a different **Profile** and then switch back to your original or desired **Profile**
+* Selectați temporar un alt **profil**, apoi reveniți la **profilul** inițial sau dorit
 
-## Timezone change for DanaR, Korean DanaR
+## Schimbarea fusului orar pentru DanaR, DanaR coreeană
 
-There is no issue with changing timezone in phone because pump doesn't use history
+Schimbarea fusului orar pe telefon nu este o problemă, deoarece pompa nu folosește istoricul
 
 (timezone-traveling-danarv2-danars)=
 
 ## Schimbarea fusului orar pentru DanaRv2, DanaRS, Dana-i
 
-These pumps require special care because **AAPS** uses history from the pump but the records in pump do not have timezone stamp. **Aceasta înseamnă că, dacă schimbați fusul orar pe telefon, înregistrările vor fi citite cu alt fus orar și vor fi dublate.**
+Aceste pompe necesită o atenție specială, deoarece **AAPS** folosește istoricul din pompă, dar înregistrările din pompă nu au marcă de fus orar. **Aceasta înseamnă că, dacă schimbați fusul orar pe telefon, înregistrările vor fi citite cu alt fus orar și vor fi dublate.**
 
 Pentru a se evita acest lucru, există două posibilități:
 
-### Option 1: Keep home time and timeshift profile
+### Opțiunea 1: păstrați ora de acasă și decalați profilul
 
-* Turn off 'Automatic date and time' in your phone's settings (manual time zone change).
+* Dezactivați „Data și ora automate” în setările telefonului dumneavoastră (schimbare manuală a fusului orar).
 
-* Your phone must keep your standard time as at home for the whole travel period.
+* Telefonul dumneavoastră trebuie să păstreze ora standard de acasă pe toată durata călătoriei.
 
-* Time-shift your **Profile** according to time difference between home time and destination time.
+* Decalați **profilul** în funcție de diferența dintre ora de acasă și ora de la destinație.
    
-   * Tap the **Profile** name on the main screen to open the [Profile screen](#ProfileSwitch-manage-v4)
-   * Select your **Profile** and tap **▶ Activate**
-   * Set '**Time shift**' according to your destination and tap **Activate**.
+   * Apăsați numele **profilului** de pe ecranul principal pentru a deschide [ecranul Profil](#ProfileSwitch-manage-v4)
+   * Selectați **profilul** dumneavoastră și apăsați **▶ Activați**
+   * Setați „**Decalaj**” în funcție de destinația dumneavoastră și apăsați **Activați**.
    
-   ![Profile switch with time shift](../images/v4/Profiles/ProfileSwitchTimeShift2.png)
+   ![Schimbare de profil cu decalaj orar](../images/v4/Profiles/ProfileSwitchTimeShift2.png)
    
-   * e.g. Vienna -> New York: **Profile Switch** +6 hours
-   * e.g. Vienna -> Sydney: **Profile Switch** -8 hours
+   * de ex. Viena -> New York: **schimbare de profil** +6 ore
+   * de ex. Viena -> Sydney: **schimbare de profil** -8 ore
 
-### Option 2: Delete pump history
+### Opțiunea 2: ștergeți istoricul pompei
 
-* Turn off 'Automatic date and time' in your phone settings (manual time zone change)
+* Dezactivați „Data și ora automate” în setările telefonului dumneavoastră (schimbare manuală a fusului orar)
 
 Când coborâți din avion:
 
@@ -58,77 +58,77 @@ Când coborâți din avion:
 
 Driverul reglează automat ora pompei la data telefonului.
 
-The Insight also records the history entries in which moment time was changed and from which (old) time to which (new) time. So the correct time can be determined in **AAPS** despite the time change.
+Insight înregistrează în istoric și intrările în care s-a schimbat ora, precum și de la ce oră (veche) la ce oră (nouă). Astfel, ora corectă poate fi determinată în **AAPS** în ciuda schimbării orei.
 
-It may cause inaccuracies in the **TDDs**. Dar nu ar trebui să fie o problemă.
+Poate provoca inexactități în **TDD**. Dar nu ar trebui să fie o problemă.
 
-So the Insight user doesn't have to worry about timezone changes and time changes. There is one exception to this rule: The Insight pump has a small internal battery to power time etc. în timp ce schimbați bateria „reală”. If changing battery takes too long this internal battery runs out of energy, the clock is reset and you are asked to enter time and date after inserting a new battery. In this case all entries prior to the battery change are skipped in calculation in AAPS as the correct time cannot be identified properly.
+Astfel, utilizatorul Insight nu trebuie să își facă griji pentru schimbările de fus orar și de oră. Există o excepție de la această regulă: pompa Insight are o baterie internă mică, care alimentează ceasul etc. în timp ce schimbați bateria „reală”. Dacă schimbarea bateriei durează prea mult, această baterie internă se descarcă, ceasul este resetat și vi se cere să introduceți ora și data după ce introduceți o baterie nouă. În acest caz, toate intrările dinaintea schimbării bateriei sunt omise din calcul în AAPS, deoarece ora corectă nu poate fi identificată corect.
 
 ## Schimbarea fusului orar pentru Accu-Chek Combo
 
-The [Combo driver](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) automatically adjusts the time of the pump to the time of the phone. The Combo cannot store timezones, only local time, which is precisely what the driver programs into the pump. In addition, it stores the timezone in the local AAPS preferences to be able to convert the pump's localtime to a full timestamp that has a timezone offset. The user does not have to do anything; if the time on the Combo deviates too much from the phone's current time, the pump's time is automatically adjusted.
+[Driverul Combo](../CompatiblePumps/Accu-Chek-Combo-Pump-v2.md) reglează automat ora pompei la ora telefonului. Combo nu poate stoca fusuri orare, ci doar ora locală, exact aceea pe care driverul o programează în pompă. În plus, stochează fusul orar în preferințele AAPS locale, pentru a putea converti ora locală a pompei într-o marcă de timp completă, cu decalaj de fus orar. Utilizatorul nu trebuie să facă nimic; dacă ora de pe Combo diferă prea mult de ora curentă a telefonului, ora pompei este ajustată automat.
 
-Note that this takes some time, however, since it can only be done in the remote-terminal mode, which is generally slow. This is a Combo limitation that cannot be overcome.
+Rețineți că acest lucru durează ceva timp, deoarece se poate face doar în modul terminal la distanță, care este în general lent. Aceasta este o limitare a Combo care nu poate fi depășită.
 
 ## Schimbarea fusului orar pentru Medtrum
 
 Driverul reglează automat ora pompei la data telefonului.
 
-Time zone changes keep the history intact, only TDD may be affected. Schimbarea manuală a orei pe telefon poate cauza probleme cu istoricul și cu **IOB**. If you change time manually double check the **IOB**.
+Schimbările de fus orar păstrează istoricul intact; poate fi afectat doar TDD. Schimbarea manuală a orei pe telefon poate cauza probleme cu istoricul și cu **IOB**. Dacă schimbați ora manual, verificați de două ori **IOB**.
 
-When the time zone or time changes running **TBRs** are stopped.
+Când se schimbă fusul orar sau ora, **TBR** active sunt oprite.
 
 (time-adjustment-daylight-savings-time-dst)=
 
 ## ORA DE VARĂ (DST)
 
-Time adjustment for daylight savings time.
+Ajustarea orei pentru trecerea la ora de vară.
 
-Depending on your pump and CGM setup, jumps in time can lead to problems with **AAPS** to function correctly. For some pumps it is better to make time zone adjustments while awake before DST takes place and not during the night.
+În funcție de configurația pompei și a CGM, salturile în timp pot duce la probleme de funcționare corectă a **AAPS**. Pentru unele pompe, este mai bine să faceți ajustările de fus orar în timp ce sunteți treaz, înainte de trecerea la DST, și nu în timpul nopții.
 
-### DST automatic adjustment for most pumps
+### Ajustare automată DST pentru majoritatea pompelor
 
-* However, the **Loop** will be deactivated for 3 hours AFTER the DST switch (usually 1am onwards) has taken place and **AAPS** will default to background basal as selected in your **Profile**. This is done for safety reasons - **IOB** may be too high due to duplicated bolus prior to DST change.
-* After DST has taken place, make a **Profile Switch** to the desired **Profile** to enable the **Loop**: tap the profile name on the main screen, then the round **▶** button (see [Activating a profile](#ProfileSwitch-manage-v4)).
-* You will also receive a notification on **AAPS** main screen prior to DST change that the **Loop** has been disabled temporarily. This message will appear without beep, vibration or similar sound.
+* Totuși, **Bucla** va fi dezactivată timp de 3 ore DUPĂ trecerea la DST (de obicei de la ora 1:00) și **AAPS** va folosi implicit bazala de fond selectată în **profilul** dumneavoastră. Acest lucru se face din motive de siguranță — **IOB** poate fi prea mare din cauza bolusului dublat înainte de schimbarea DST.
+* După trecerea la DST, efectuați o **schimbare de profil** la **profilul** dorit pentru a activa **Bucla**: apăsați numele profilului de pe ecranul principal, apoi butonul rotund **▶** (vedeți [Activarea unui profil](#ProfileSwitch-manage-v4)).
+* Veți primi, de asemenea, o notificare pe ecranul principal **AAPS**, înainte de schimbarea DST, că **Bucla** a fost dezactivată temporar. Acest mesaj va apărea fără bip, vibrație sau alt sunet similar.
 
-If you bolus with **AAPS'** calculator please do not use **COB** and **IOB** data unless you are sure this data is absolutely correct. Take caution and do not use this feature for a couple of hours after DST switch has taken place.
+Dacă efectuați bolusul cu calculatorul **AAPS**, vă rugăm să nu folosiți datele **COB** și **IOB**, decât dacă sunteți sigur că aceste date sunt absolut corecte. Fiți precaut și nu folosiți această funcție timp de câteva ore după trecerea la DST.
 
-### DST for Accu-Chek Insight
-
-* Trecerea la ora de vară se face automat. Nu este necesară nicio acțiune.
-
-### DST for Accu-Chek Combo
+### DST pentru Accu-Chek Insight
 
 * Trecerea la ora de vară se face automat. Nu este necesară nicio acțiune.
 
-### DST for Medtrum
+### DST pentru Accu-Chek Combo
 
 * Trecerea la ora de vară se face automat. Nu este necesară nicio acțiune.
 
-### DST for Omnipod Dash
+### DST pentru Medtrum
 
-* Either allow **AAPS** to temporarily default to background basal after DST has taken place as explained above.
-* Otherwise, if you do not want **AAPS** to temporarily default to background basal overnight, you can change the time zone the day before DST is due to take place to avoid overnight disruption. NOTE THIS OPTION MAY CAUSE YOUR POD TO PREMATURELY EXPIRE. PLEASE HAVE SUPPLIES WITH YOU IF OPTING FOR THE FEATURE BELOW.
+* Trecerea la ora de vară se face automat. Nu este necesară nicio acțiune.
 
-#### Actions to take before the clock change
+### DST pentru Omnipod Dash
 
-1. Switch OFF any Phone's settings that automatically sets the Phone's time zone, so the user can change to a desired time zone that does not use DST. How to enable this will depend on your smartphone and Android version.
+* Fie lăsați **AAPS** să revină temporar la bazala de fond după trecerea la DST, așa cum s-a explicat mai sus.
+* Altfel, dacă nu doriți ca **AAPS** să revină temporar la bazala de fond în timpul nopții, puteți schimba fusul orar cu o zi înainte de trecerea la DST, pentru a evita o perturbare în timpul nopții. REȚINEȚI CĂ ACEASTĂ OPȚIUNE POATE DETERMINA EXPIRAREA PREMATURĂ A POMPEI. AVEȚI CU DUMNEAVOASTRĂ ACCESORIILE NECESARE DACĂ ALEGEȚI FUNCȚIA DE MAI JOS.
+
+#### Acțiuni de întreprins înainte de schimbarea orei
+
+1. Dezactivați orice setare a telefonului care stabilește automat fusul orar al telefonului, astfel încât să puteți trece la un fus orar dorit care nu folosește DST. Modul de activare depinde de telefonul dumneavoastră și de versiunea Android.
    
-   * Some phones have two settings, one for automatic setting of the time (which ideally should remain on) and one for automatic setting of the time zone (which you must turn OFF: **Set automatically** under **Time zone** in the screenshot below).
-   * Unfortunately, some Android versions have a single switch to enable automatic setting of both the time and the timezone. You’ll have to turn this off for now.
+   * Unele telefoane au două setări: una pentru setarea automată a orei (care ideal ar trebui să rămână activată) și una pentru setarea automată a fusului orar (pe care trebuie să o dezactivați: **Set automatically** sub **Time zone** în captura de ecran de mai jos).
+   * Din păcate, unele versiuni Android au un singur comutator pentru setarea automată atât a orei, cât și a fusului orar. Va trebui să dezactivați această opțiune pentru moment.
 
 ![Screenshot_20260329-110315 (1)](../images/android_date_time_automatic.png)
 
-2. Find a timezone that has the same time as your current location but doesn't use DST.
+2. Găsiți un fus orar care are aceeași oră ca locația dumneavoastră actuală, dar nu folosește DST.
    
    * O listă a acestor țări este disponibilă la [https://greenwichmeantime.com/countries](https://greenwichmeantime.com/countries/)
-   * For Central European Time (CET) this could be "Brazzaville" (Congo). Change your phone's timezone to Congo.
+   * Pentru ora Europei Centrale (CET) aceasta poate fi „Brazzaville” (Congo). Schimbați fusul orar al telefonului dumneavoastră în Congo.
 
 ![Screenshot_20260329-111830](../images/android_date_time_manual.png)
 
-3. In **AAPS** refresh your pump and switch to your desired **Profile**.
+3. În **AAPS**, actualizați pompa și treceți la **profilul** dorit.
 
 4. Verificați **IOB** și **COB** din **AAPS**, iar dacă nu sunt corecte, dezactivați **Bucla** pentru cel puțin o durată DIA sau pentru timpul maxim de absorbție a carbohidraților (**Timpul maxim de absorbție**), oricare este mai lung.
 
-5. Acțiuni care trebuie întreprinse după schimbarea ceasului. A good time to make revert to local time zone is with low **IOB**. De exemplu, cu o oră înainte de o masă, cum ar fi micul dejun. Ideally your **COB** and **IOB** should both be close to zero.
+5. Acțiuni care trebuie întreprinse după schimbarea ceasului. Un moment bun pentru revenirea la fusul orar local este atunci când **IOB** este scăzut. De exemplu, cu o oră înainte de o masă, cum ar fi micul dejun. În mod ideal, atât **COB**, cât și **IOB** ar trebui să fie aproape de zero.

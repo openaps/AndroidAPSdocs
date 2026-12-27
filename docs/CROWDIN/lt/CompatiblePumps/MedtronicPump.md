@@ -84,11 +84,11 @@ Nustatydami AAPS darbui su Medtronic pompa, skiltyje **Parametrai** turite nusta
 - **Medtronic kodavimas**: nustato, kur atliekamas Medtronic kodavimas (aparatinėje ar programinėje įrangoje). Geriau pasirinkti aparatinį kodavimą (t. y. jį atlieka RileyLink suderinamas įrenginys), nes tada siunčiama mažiau duomenų. Programinis kodavimas (t. y. jį atlieka AAPS) gali padėti, jei ryšys dažnai nutrūksta. Šis nustatymas nepaisomas, jei RileyLink įrenginio programinės įrangos versija yra 0.x.
 - **Baterijos tipas (pagal galią)**: kad būtų teisingai nustatytas likęs baterijos įkrovos lygis, pasirinkite naudojamos AAA baterijos tipą. Pasirinkus ne paprastą rodinį, AAPS rodys apskaičiuotą likusį baterijos įkrovos procentą ir įtampą voltais. Galimi šie pasirinkimai:
     
-    - Not selected (Simple view)
+    - Nepasirinkta (paprastas rodinys)
     - Šarminė baterija (išplėstinis rodinys)
-    - Lithium (Extended view)
+    - Ličio (išplėstinis rodinys)
     - NiZn baterija (išplėstinis rodinys)
-    - NiMH (Extended view)
+    - NiMH (išplėstinis rodinys)
 - **Atlikti skanavimą**: prieš jungiantis prie RileyLink suderinamų įrenginių įjungia Bluetooth skenavimą. Tai turėtų pagerinti ryšio su įrenginiu patikimumą.
 
 - **Rodyti baterijos įkrovimo lygį, gautą iš OrangeLink/EmaLink/DiaLink**: ši funkcija palaikoma tik naujesniuose įrenginiuose, pvz., EmaLink arba OrangeLink. Reikšmė rodoma Medtronic pompos ekrane kaip **RileyLink baterija**.
@@ -196,7 +196,7 @@ GNARL kodas visiškai palaiko visas funkcijas, kurias naudoja Medtronic tvarkykl
 
 (MedtronicPump-faq)=
 
-## FAQ
+## DUK
 
 (MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump)=
 

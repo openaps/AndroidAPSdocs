@@ -24,7 +24,7 @@ Tryck på `Extra Options`(8)
 
     {admonition} Säkerhetsvarning
     :class: warning
-    Du måste stänga av "Upload treatments" i xDrip, annars kan behandlingar dubbleras i AAPS, vilket ger fel COB och IOB.
+    Du måste stänga av "Upload treatments" i xDrip, annars kan behandlingar dubbleras i Nightscout och i AAPSClient, vilket ger felaktigt COB och IOB där.
 
 Stäng av `Upload treatments`(9) och se till att du **INTE** använder `Back-fill data` (11).
 

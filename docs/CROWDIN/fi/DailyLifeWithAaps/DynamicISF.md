@@ -121,7 +121,20 @@ Tämä tarkoittaa, että **DynISF**:ää käyttäessäsi voit hienosäätää he
 
 ### DynamicISF säätää herkkyyttä
 
-Tämä asetus (*”Säädä herkkyyden laskentaa, kun DynamicISF on käytössä”*) korvaa Autosensin ja käyttää viimeisten 24 tunnin **TDD**:n ja 7 päivän **TDD**:n suhdetta basaalitason nostamisen ja laskemisen perustana samalla tavalla kuin tavallinen Autosens. Tätä laskettua arvoa käytetään myös tavoitteen säätämiseen, jos tavoitteen säätö herkkyyden mukaan on otettu käyttöön. Toisin kuin Autosens, tämä asetus ei säädä **ISF**-arvoja. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Kun DynamicISF on käytössä, **ISF** lasketaan aina dynaamisesti **TDD**:n ja nykyisen verensokerin perusteella, oli tämä asetus päällä tai pois.
+
+Tämä asetus (*”Säädä herkkyyden laskentaa, kun DynamicISF on käytössä”*) korvaa Autosensin vain basaalin ja tavoitteen osalta. Se nostaa tai laskee basaalitasoa viimeisten 24 tunnin **TDD**:n ja 7 päivän keskimääräisen **TDD**:n suhteen perusteella, samalla tavalla kuin Autosens. Jos tavoitteen säätö herkkyyden mukaan on otettu käyttöön, tämä suhde säätää myös tavoitetta.
+
+Suhdetta ei käytetä **ISF**:ään, koska DynamicISF-kaava käyttää jo **TDD**:tä. Jos sitä käytettäisiin uudelleen, sama herkkyyden muutos laskettaisiin kahdesti.
+
+Kun tämä asetus on pois, basaalia tai tavoitetta ei säädetä herkkyyden mukaan. Autosens pysyy poissa käytöstä, kun DynamicISF on aktiivinen.
+
+Jos insuliinia ei ole annettu viimeisten 24 tunnin aikana (esimerkiksi pumppu oli pois päältä tai tilapäisellä nollabasaalilla koko päivän), 24 tunnin **TDD** on 0. Silloin säätöä ei tehdä, ja loop jatkaa toimintaansa.
+
+```{admonition} High-carb days
+:class: note
+Päivä, jolloin syöt tavallista enemmän hiilihydraatteja, nostaa 24 tunnin **TDD**:tä. Suhde tulkitsee tämän resistenssiksi ja nostaa basaalia, vaikka herkkyytesi ei olisi oikeasti muuttunut.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Huomioitavaa Dynamic ISF:n käyttöönotossa

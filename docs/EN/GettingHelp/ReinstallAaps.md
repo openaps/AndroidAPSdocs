@@ -140,7 +140,7 @@ Tap the **Full synchronization** button at the bottom of the screen and **OK**. 
 
 **AAPS** loads your data from Nightscout. The log shows **Full sync finished** when it is done.
 
-**Full synchronization** takes what your **AAPS** phone wrote to Nightscout. Entries made by something else, for example on the Nightscout website, are left out. If part of your history is missing, see [Full synchronization](#Preferences-nsclient-full-sync).
+Full sync takes only the data that an **AAPS** master wrote to Nightscout. If the log says "*No records of an AAPS master found, only food is taken*", see [Full sync loads nothing, or only food](#troubleshooting-nsclient-full-sync-nothing).
 
 ![NSClientV3 log with Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 

@@ -25,13 +25,13 @@ A versão do Gradle está ligada ao código-fonte. Recebe sempre a versão corre
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
-    <td class="tg-baqh">Windows 8 or higher</td>
-    <td class="tg-baqh">Mac OS 10.14 or higher</td>
-    <td class="tg-baqh">Any Linux supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library 2.31 or later</td>
+    <th class="tg-baqh">SO (Apenas 64 bits)</th>
+    <td class="tg-baqh">Windows 8 ou superior</td>
+    <td class="tg-baqh">Mac OS 10.14 ou superior</td>
+    <td class="tg-baqh">Qualquer Linux que suporte Gnome, KDE, ou Unity DE;&nbsp;&nbsp;GNU C Library 2.31 ou posterior</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
+    <th class="tg-baqh"><p align="center">CPU (apenas 64 bits)</th>
     <td class="tg-baqh">Arquitetura de CPU x86_64; Intel Core de 2.ª geração ou mais recente, ou CPU AMD com suporte para o <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-windows" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Windows Hypervisor</span></a></td>
     <td class="tg-baqh">Chips baseados em ARM, ou Intel Core de 2.ª geração ou mais recente com suporte para <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-mac" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Hypervisor.Framework</span></a></td>
     <td class="tg-baqh">Arquitetura de CPU x86_64; Intel Core de 2.ª geração ou mais recente, ou processador AMD com suporte para AMD Virtualization (AMD-V) e SSSE3</td>
@@ -41,16 +41,16 @@ A versão do Gradle está ligada ao código-fonte. Recebe sempre a versão corre
     <td class="tg-baqh" colspan="3"><p align="center">8 GB ou mais</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 30GB free space. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Disco</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Pelo menos 30GB de espaço livre. SSD é recomendado.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
+    <th class="tg-baqh"><p align="center">Resolução</th>
     <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 Mínimo <br></td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <td class="tg-baqh" colspan="3"><p align="center">Banda larga</td>
   </tr>
 </tbody>
 </table>

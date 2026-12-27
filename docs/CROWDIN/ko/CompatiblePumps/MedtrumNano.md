@@ -350,11 +350,11 @@ Medtrum 펌프 화면(**관리 → 펌프**)은 Medtrum 패치의 현재 상태�
 
 (nano-reset-alarms)=
 
-### Reset alarms
+### 알람 재설정
 
 **알람 재설정** 버튼은 패치가 스스로 주입을 중지했을 때(예: 일일 최대 인슐린 알람 후)에만 펌프 화면에 나타납니다. 이 버튼을 눌러 알람을 재설정하고 인슐린 주입을 재개하십시오.
 
-![Reset alarms](../images/medtrum/ResetAlarms.png)
+![알람 재설정](../images/medtrum/ResetAlarms.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -375,7 +375,7 @@ Medtrum 펌프 화면(**관리 → 펌프**)은 Medtrum 패치의 현재 상태�
 
 (medtrum-nano-troubleshooting)=
 
-## Troubleshooting
+## 문제 해결
 
 ### 연결 문제
 

@@ -24,7 +24,7 @@ Dodirnite `Extra Options`(8)
 
     {admonition} Sigurnosno upozorenje
     :class: warning
-    Morate isključiti „Upload treatments“ u xDripu, inače se tretmani u AAPS-u mogu udvostručiti, što dovodi do netočnih vrijednosti aktivnih ugljikohidrata (COB) i aktivnog inzulina (IOB).
+    Morate isključiti „Upload treatments“ (slanje tretmana) u xDripu, inače se tretmani mogu udvostručiti u Nightscoutu i u AAPSClientu, što ondje dovodi do pogrešnih vrijednosti COB-a i IOB-a.
 
 Isključite `Upload treatments`(9) i pazite da **NE** koristite `Back-fill data` (11).
 

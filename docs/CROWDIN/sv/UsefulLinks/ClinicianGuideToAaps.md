@@ -1,4 +1,6 @@
-# För vårdpersonal – en allmän introduktion och guide till AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# För vårdpersonal: en introduktion och guide till AAPS
 
 ```{note}
 Den här sidan är en översiktlig introduktion för vårdpersonal. Den granskades senast i juni 2026. AAPS utvecklas hela tiden. Den mest exakta och aktuella informationen finns alltid i [den fullständiga AAPS-dokumentationen](../index.md).
@@ -20,7 +22,7 @@ För att börja använda AAPS behöver man ta följande steg:
 
 Utan ett system med sluten loop samlar en person med diabetes själv in data från sin pump och CGM, bestämmer vad som ska göras och utför det.
 
-Med automatiserad insulintillförsel gör systemet samma sak: det samlar in data från pumpen, CGM och från andra ställen där information loggas (till exempel Nightscout). Det använder informationen för att räkna ut och bestämma hur mycket mer eller mindre insulin som behövs (över eller under den grundläggande basaldosen). Sedan använder det tillfälliga basaldoser för att göra de ändringar som behövs, så att blodsockret (BG) stannar i målområdet eller till slut kommer tillbaka dit.
+Med automatisk insulintillförsel gör systemet samma sak: det samlar in data från pumpen, CGM:en och det som användaren anger, använder informationen för att räkna och avgöra hur mycket mer eller mindre insulin som behövs (över eller under den underliggande basaldosen), och använder tillfälliga basaldoser för att göra de justeringar som behövs för att hålla BG inom målområdet eller så småningom få tillbaka det dit.
 
 Om enheten som kör AAPS går sönder eller kommer utom räckhåll för pumpen, återgår pumpen till att vara en vanlig pump med de förprogrammerade basaldoserna när den senaste tillfälliga basaldosen har tagit slut.
 
@@ -35,7 +37,7 @@ Android-enheten behöver:
 
 När enheten har samlat in dessa data körs algoritmen. Den fattar beslut utifrån inställningarna (ISF, KH-kvot, DIA, målvärde osv.). Om det behövs skickar den sedan kommandon till pumpen för att ändra insulintillförseln.
 
-Den samlar också in all information om bolusar, intag av kolhydrater och tillfälliga målvärden från pumpen eller från Nightscout och använder den för att beräkna insulintillförseln.
+Det samlar också in all information om bolusar, kolhydratintag och justeringar av tillfälliga målvärden från pumpen och från det som användaren anger (i AAPS, eller på en parkopplad följartelefon) för att använda den i beräkningen av insulindoseringen.
 
 ## Hur vet den vad den ska göra?
 

@@ -384,6 +384,8 @@ Screenshots detailing the Automation triggers:
 
 Note: Export execution will be logged on Careportal
 
+The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+
 ### Unattended Exports: Pod Activation (patch pump only)
 
 Screenshots detailing the Automation triggers:

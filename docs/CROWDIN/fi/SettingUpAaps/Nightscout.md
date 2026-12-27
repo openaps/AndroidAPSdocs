@@ -6,7 +6,7 @@
 
 Nightscout on **AAPS**:n raportointi- ja seurantapalvelin: **AAPS** lataa tietosi sinne, ja sinä tai omaisesi katsotte niitä Nightscout-verkkosivustolla tai seuraajasovelluksissa. Sivustolla ovat terveystietosi, profiilisi ja hoitotapahtumasi, joten Nightscout-sivustosi suojaamista kannattaa miettiä.
 
-**AAPS** 4:ssä etäohjaus ei kulje Nightscout-verkkosivuston kautta. Kun client-ohjaus on käytössä ([kovennettu tila](#client-master-control-hardened-mode)), **AAPS** **ei käytä** hoitotapahtumia tai tavoitteita, jotka on syötetty suoraan Nightscoutiin. Etäkomennot tulevat sen sijaan pariksi yhdistetystä **AAPSClient**-sovelluksesta — katso [Master ↔ Client -ohjaus](#client-master-control).
+**AAPS** 4:ssä etäohjaus ei kulje Nightscout-verkkosivuston kautta. **AAPS** **ei ota käyttöön** hoitoja tai tavoitteita, jotka on kirjoitettu suoraan Nightscoutiin (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)). Etäkomennot tulevat sen sijaan pariksi yhdistetystä **AAPSClient**-sovelluksesta — katso [Master ↔ Client -ohjaus](#client-master-control).
 
 Ole erittäin varovainen, jos käytät Nightscoutia AAPS:n verensokerilähteenä.
 
@@ -20,25 +20,12 @@ Nightscoutin `API_SECRET` on sivustosi pääsalasana: älä jaa sitä julkisesti
 
 ### AAPS-asetukset
 
-Tietojen vastaanottaminen Nightscoutista (profiilimuutokset, hoitotapahtumat, ...) on valinnaista, ja oletuksena se ei ole käytössä. Alla kuvatut kytkimet ovat piilossa, kun client-ohjaus on käytössä (kovennettu tila), sekä [yksinkertaisessa tilassa](#preferences-simple-mode).
+**AAPS** 4.0.2:sta alkaen ei ole asetuksia sille, mitä **AAPS** lähettää Nightscoutiin tai ottaa sieltä:
 
-* Avaa NSClientV3-lisäosan **Synkronointi**-asetukset jommallakummalla tavalla: 1) **Asetukset** (päänäkymän rataskuvake) -> **NSClientV3** -> **Synkronointi**, tai 2) **Kokoonpano** (☰-valikko) -> **Viestintä** -> NSClientV3:n alla oleva ”**Asetukset**”.
-* Ota käyttöön ”Lähetä tiedot NS:ään”.
-* ”Lähetä verensokeritiedot NS:ään” löytyy verensokerilähteesi asetuksista (**Kokoonpano → Verensokerilähde → Asetukset**). Ota se käyttöön, paitsi jos AAPS:n verensokerilähde on Nightscout: siinä tapauksessa **älä** ota sitä käyttöön.
-* Älä ota käyttöön ”Vastaanota CGM-tiedot NS:stä” -asetusta, ellei Nightscout ole verensokerilähteesi.
+* **AAPS** lähettää kaikki tietonsa Nightscoutiin, myös verensokerin. Jos verensokerilähteesi on Nightscout, verensokeria ei lähetetä uudelleen.
+* **AAPS** ottaa Nightscoutista vain verensokerin (kun verensokerilähteesi on Nightscout), ruokaluettelon ja **täyden synkronoinnin** tiedot (vain ne, jotka **AAPS**-master on kirjoittanut). Nightscoutissa syötettyjä profiilimuutoksia, hoitoja ja tilapäisiä tavoitteita ei käytetä.
 
-#### Älä synkronoi Nightscoutista
-
-Kun kaikki ”Vastaanota … NS:stä” -asetukset pidetään poissa käytöstä, AAPS ei käytä mitään Nightscoutissa tehtyä muutosta:
-
-![Pelkkä lähetys Nightscoutiin](../images/preferences/settings_nsclient_sync.png)
-
-#### Hyväksy muutokset Nightscoutista
-
-Kun otat nämä asetukset käyttöön, voit muuttaa AAPS:n asetuksia Nightscoutin kautta: esimerkiksi muokata ja vaihtaa profiileja, asettaa tilapäisiä tavoitteita ja lisätä hiilihydraatteja, jotka AAPS ottaa huomioon. Ne näkyvät vain, kun client-ohjaus ja yksinkertainen tila ovat pois käytöstä.  
-Huomaa, että insuliinihoitoja käytetään vain laskelmissa, kuten ”Do not bolus, record only” -merkinnöissä.
-
-![Nightscoutin vastaanottoasetukset käytössä](../images/NSsafety3.png)
+Lisätietoja on kohdassa [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode).
 
 ### Muut tietoturva-asetukset
 
@@ -48,7 +35,7 @@ Pidä puhelimesi ajan tasalla, kuten kohdassa [turvallisuus ensin](#preparing-sa
 
 ## Nightscoutin manuaalinen käyttöönotto
 
-Oletuksena on, että sinulla on jo Nightscout-sivusto. Jos ei ole, katso täydelliset käyttöönotto-ohjeet [Nightscout](http://nightscout.github.io/nightscout/new_user/)-sivulta. Alla olevat ohjeet ovat asetuksia, jotka sinun on myös lisättävä Nightscout-sivustollesi. Nightscout-sivustosi on oltava vähintään versio 15, joten tarkista, että käytössä on [uusin versio](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version). Muuten AAPS-sovellus näyttää virheilmoituksen.
+Oletuksena on, että sinulla on jo Nightscout-sivusto. Jos ei ole, katso täydelliset käyttöönotto-ohjeet [Nightscout](http://nightscout.github.io/nightscout/new_user/)-sivulta. Alla olevat ohjeet ovat asetuksia, jotka sinun on myös lisättävä Nightscout-sivustollesi. Nightscout-sivustosi on oltava vähintään versio 15.0.9 (**AAPS** 4.0.2 ja uudemmat), joten tarkista, että käytössä on [uusin versio](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version). Muuten AAPS-sovellus näyttää virheilmoituksen.
 
 * [Muokkaa muuttujiasi](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

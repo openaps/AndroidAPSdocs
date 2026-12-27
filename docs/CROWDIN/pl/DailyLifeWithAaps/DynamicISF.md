@@ -121,7 +121,20 @@ Wartość **BG**, poniżej której insulina jest wstrzymywana (zawieszenie przy 
 
 ### DynamicISF zmienia wrażliwość
 
-To ustawienie (*„Dostosuj obliczenia wrażliwości podczas korzystania z DynamicISF”*) zastępuje Autosens i używa **TDD** z ostatnich 24 godz./**TDD** z 7 dni jako podstawy do zwiększania i zmniejszania dawki bazowej, tak samo jak standardowy Autosens. Ta obliczona wartość służy też do dostosowania celu, jeśli opcje dostosowania celu na podstawie wrażliwości są włączone. W przeciwieństwie do Autosens ta opcja nie zmienia wartości **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Z DynamicISF **ISF** jest zawsze obliczany dynamicznie z **TDD** i bieżącej BG, niezależnie od tego, czy to ustawienie jest włączone, czy wyłączone.
+
+To ustawienie (*„Dostosuj obliczenia wrażliwości podczas korzystania z DynamicISF”*) zastępuje Autosens tylko dla bazy i celu. Używa stosunku **TDD** z ostatnich 24 godz. do średniego **TDD** z 7 dni, aby zwiększyć lub zmniejszyć dawkę bazową, tak samo jak robi to Autosens. Jeśli włączone są opcje dostosowania celu do wrażliwości, ten stosunek dostosowuje także cel.
+
+Ten stosunek nie jest stosowany do **ISF**, ponieważ wzór DynamicISF już używa **TDD**. Zastosowanie go jeszcze raz policzyłoby tę samą zmianę wrażliwości dwa razy.
+
+Gdy to ustawienie jest wyłączone, ani baza, ani cel nie są dostosowywane do wrażliwości. Autosens pozostaje wyłączony, gdy DynamicISF jest aktywny.
+
+Jeśli w ostatnich 24 godzinach nie podano insuliny (na przykład pompa była wyłączona albo przez cały dzień działała zerowa baza tymczasowa), **TDD** z 24 godz. wynosi 0. Wtedy nic nie jest dostosowywane, a pętla działa dalej.
+
+```{admonition} High-carb days
+:class: note
+Dzień z większą ilością węglowodanów niż zwykle podnosi **TDD** z 24 godz. Stosunek odczytuje to wtedy jako oporność i podnosi bazę, nawet jeśli Twoja wrażliwość w rzeczywistości się nie zmieniła.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Co wziąć pod uwagę przed włączeniem dynamicznego ISF

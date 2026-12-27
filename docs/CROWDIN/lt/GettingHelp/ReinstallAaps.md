@@ -140,6 +140,8 @@ Ekrano apačioje paspauskite mygtuką **Pilna sinchronizacija** ir **OK**. Duome
 
 **AAPS** įkelia jūsų duomenis iš Nightscout. Kai baigiama, žurnale rodoma **Full sync finished** (pilna sinchronizacija baigta).
 
+Pilna sinchronizacija paima tik tuos duomenis, kuriuos į Nightscout įrašė pagrindinis **AAPS** įrenginys. Jei žurnale rašoma "*No records of an AAPS master found, only food is taken*" (nerasta pagrindinio AAPS įrenginio įrašų, paimamas tik maistas), žr. [Pilna sinchronizacija nieko neįkelia arba įkelia tik maistą](#troubleshooting-nsclient-full-sync-nothing).
+
 ![NSClientV3 žurnalas su Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

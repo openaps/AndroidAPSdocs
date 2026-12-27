@@ -166,7 +166,6 @@ Les paramètres de la [source des glycémies](#Config-Builder-bg-source) choisie
 
 ![Paramètres > xDrip+ Glycémie](../images/preferences/settings_xdrip.png)
 
-- **Envoyer des Gly vers NS** : **AAPS** envoie vers Nightscout les valeurs de glycémie reçues. Activez cette option seulement si l'application du MGC ne les envoie pas déjà elle-même.
 - **Enregistrer le changement de capteur** : crée automatiquement un événement de changement de capteur quand le capteur est inséré.
 
 ## L'écran principal
@@ -376,21 +375,15 @@ Avec NSClientV3, tous les outils qui envoient des données (uploaders) doivent u
 
 - Saisissez votre *URL Nightscout* (de type <https://yoursitename.yourplatform.dom>).
 - **Vérifiez bien que l'URL est SANS /api/v1/ à la fin.**
-- Dans Nightscout, créez un *[jeton Admin](https://nightscout.github.io/nightscout/security/#create-a-token)* (il faut [Nightscout 15](https://nightscout.github.io/update/update/) pour utiliser l'API V3) et saisissez-le dans **Jeton d'accès Nightscout** (pas votre API Secret !). Sur **AAPSClient**, vous pouvez à la place scanner le QR code du téléphone principal, ce qui configure un jeton propre au client. Un client appairé avec le code PIN reçoit son propre jeton du téléphone principal après l'appairage. Voir [Le jeton Nightscout propre au client](#client-master-control-own-token).
-- Cela permet de lire et d'écrire des données entre le site web Nightscout et **AAPS**.
+- Dans Nightscout, créez un *[jeton administrateur](https://nightscout.github.io/nightscout/security/#create-a-token)* ([Nightscout 15](https://nightscout.github.io/update/update/) est nécessaire pour utiliser l'API V3, et **AAPS** 4.0.2 a besoin de Nightscout 15.0.9 ou plus récent) et saisissez-le dans **Jeton d'accès Nightscout** (pas votre API Secret !). Sur **AAPSClient**, vous pouvez à la place scanner le QR code du téléphone principal, ce qui configure un jeton propre au client. Un client appairé avec le code PIN reçoit son propre jeton du téléphone principal après l'appairage. Voir [Le jeton Nightscout propre au client](#client-master-control-own-token).
 - Vérifiez deux fois les fautes de frappe ici si vous êtes coincé dans l'objectif 1.
-- Laissez « Utiliser les websockets » activé (recommandé). Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronisation
 
-![Options de synchronisation](../images/preferences/settings_nsclient_sync.png)
+À partir d'**AAPS** 4.0.2, il n'y a pas de paramètres de synchronisation. **AAPS** envoie toutes ses données à Nightscout et n'y prend que la glycémie (quand Nightscout est votre source de glycémie), la liste des aliments et les données d'une **Synchronisation complète**. Voir [Ce que le maître prend dans Nightscout](#client-master-control-hardened-mode).
 
-Les choix de synchronisation dépendent de la façon dont vous voulez utiliser **AAPS**.
-
-Vous pouvez choisir les données que vous voulez [envoyer vers Nightscout ou télécharger depuis Nightscout](#Nightscout-aaps-settings).
-
-Quand le contrôle client est activé (toujours en mode simple), ces paramètres sont masqués : **AAPS** est alors en [mode renforcé](#client-master-control-hardened-mode), n'accepte aucune modification faite directement dans Nightscout et envoie toutes ses données.
+Un websocket garde la connexion à Nightscout ouverte : les données et les commandes arrivent donc immédiatement. **AAPSClient** en utilise toujours un. Le téléphone principal n'en utilise un que lorsque **Autoriser le contrôle client** est activé ou que Nightscout est sa source de glycémie ; sinon, il interroge Nightscout toutes les 5 minutes.
 
 ### Options d'alarme
 
@@ -399,13 +392,14 @@ Quand le contrôle client est activé (toujours en mode simple), ces paramètres
 - Les options d'alarme vous permettent de sélectionner les alarmes Nightscout que vous voulez recevoir dans l'application. **AAPS** déclenche une alarme quand une alarme Nightscout se déclenche.
 - Pour que les alarmes sonnent, vous devez définir les seuils des alarmes Urgent High, High, Low et Urgent Low dans vos [variables Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Elles ne fonctionnent que si vous avez une connexion à Nightscout, et elles sont prévues pour les parents/aidants.
+- Sur le téléphone principal, cela ne fonctionne que lorsque **Autoriser le contrôle client** est activé ou que Nightscout est la source de glycémie, car c'est seulement dans ce cas que le téléphone garde un websocket ouvert.
 - Si la source **MGC** est sur votre téléphone (par ex. xDrip ou BYODA), utilisez plutôt ses alarmes que les alarmes Nightscout.
 - Les annonces de NS reprennent les [annonces](https://nightscout.github.io/nightscout/discover/#announcement) de Nightscout dans les notifications d'**AAPS**.
 - Vous pouvez modifier les seuils des alarmes de données anciennes et de données anciennes urgentes, quand aucune donnée n'est reçue de Nightscout après un certain temps.
 
 ### Contrôle à distance
 
-L'interrupteur « **Autoriser le contrôle par un client** » n'est plus dans ces paramètres : il se trouve en haut de **Gestion → Clients autorisés**, où les clients appairés sont gérés. Voir la page dédiée [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md), avec le [mode renforcé](#client-master-control-hardened-mode), que cet interrupteur active.
+**Autoriser le contrôle client** permet aux téléphones **AAPSClient** appairés d'envoyer des commandes à ce téléphone. Il est désactivé par défaut, y compris en mode simple. Le même interrupteur se trouve en haut de **Gestion → Clients autorisés**, où les clients appairés sont gérés. Quand il est activé, le téléphone garde un websocket ouvert vers Nightscout, ce qui consomme un peu plus de batterie. L'interrupteur n'est pas affiché sur **AAPSClient**. Voir la page dédiée [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md).
 
 ### Paramètres de connexion
 

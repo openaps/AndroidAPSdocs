@@ -80,7 +80,7 @@ Wear apk собирается так же, как apk для телефона, �
 
 `C:\Users\Your Name\AndroidStudioProjects\AndroidAPS\app\full\release.`
 
-Удалите или переместите ненужный файл .json из этой папки. Затем попробуйте снова собрать приложение **AAPS** для Wear. If that doesn't work, the more detailed [troubleshooting guide](../GettingHelp/TroubleshootingAndroidStudio.md) will help you to identify the specific file causing the issue, which could also be your keystore file.
+Удалите или переместите ненужный файл .json из этой папки. Затем попробуйте снова собрать приложение **AAPS** для Wear. Если это не помогает, то детальная [инструкция по устранению неполадок](../GettingHelp/TroubleshootingAndroidStudio.md) поможет определить конкретный файл, вызывающий проблему; им также может оказаться файл хранилища ключей.
 
 (building-aaps-wear-os-cli)=
 

@@ -62,7 +62,7 @@ Wear OS 5 veya daha eski bir saat bağlıyken **Saatte yüklü saat arayüzü** 
 | 3   | Sağ     | AKRB simgesi                                                                                       | Bazal & Hedef                                                      |
 | 4   | Grafik  | KŞ Grafiği                                                                                         | KŞ Grafiği                                                         |
 | 5   | Alt     | Bazal & Hedef                                                                                      | Yükleyici/Telefon Pili                                             |
-| 6   | Sol üst | Running mode                                                                                       | Running mode                                                       |
+| 6   | Sol üst | Çalışma modu                                                                                       | Çalışma modu                                                       |
 | 7   | Sağ üst | Yükleyici/Telefon Pili veya **AAPS Snooze Alert** (AAPS Uyarı Erteleme) için bir uygulama kısayolu | **AAPS Snooze Alert** (AAPS Uyarı Erteleme) için uygulama kısayolu |
 
 **AAPS Snooze Alert** kısayolu, saatin kendi **App shortcut** (uygulama kısayolu) komplikasyonlarından seçilir. Ona dokunmak, telefonda çalan alarmı erteler.
@@ -160,37 +160,37 @@ Alternatif olarak (Wear OS 5 için değil) şunları yapabilirsiniz:
 
 1)   _[Easy Fire Tools](https://play.google.com/store/apps/details?id=de.agondev.easyfiretools&hl=en)_ uygulamasını Play Store'dan telefona indirin
 
-![image](../images/wearos/easyfire01.png)
+![görsel](../images/wearos/easyfire01.png)
 
 2)  Saatte geliştirici olun (saat kurulup telefona bağlandıktan sonra):
 
 **Settings** (Ayarlar) > **System** (Sistem) > **About** (Hakkında) > **Versions** (Sürümler) bölümüne gidin (menü adları saat markasına göre değişir — bazı saatlerde **About watch** (Saat hakkında) > **Software info** (Yazılım bilgisi) > **Software version** (Yazılım sürümü) şeklindedir).
 
-![image](../images/wearos/easyfire02.png)
+![görsel](../images/wearos/easyfire02.png)
 
 Artık geliştirici olduğunuzu söyleyen bir mesaj çıkana kadar **Build number** (Yapım numarası) (veya **Software version**) üzerine art arda hızlıca dokunun.
 
-![image](../images/wearos/easyfire03.png)
+![görsel](../images/wearos/easyfire03.png)
 
 **Settings** (Ayarlar) > **System** (Sistem) bölümüne geri dönün: artık yeni bir **Developer options** (Geliştirici seçenekleri) menüsü görünür.
 
 **Developer options** içinde **ADB debugging** (ADB hata ayıklama) ve **Wireless debugging** (Kablosuz hata ayıklama) seçeneklerini açın ve çıkan soruları onaylayın. Kablosuz hata ayıklama ardından saatin **IP address & Port** (IP adresi ve port) bilgisini gösterir, örneğin: **192.168.1.214** : 5555. Yalnızca IP adresine (burada **192.168.1.214**) ihtiyacınız vardır, iki noktadan sonraki port numarasına değil. IP adresinin değişebileceğini unutmayın, örneğin AAPS için her yeni telefona geçtiğinizde.
 
-![image](../images/wearos/easyfire04.png)
+![görsel](../images/wearos/easyfire04.png)
 
 ADIM 3)     Telefondaki Easy Fire tools uygulamasına IP adresini girin, _örn._ **192.168.1.214** (soldaki hamburger menüyü açın, ayarlara gidin ve IP adresini girin).
 
-![image](../images/wearos/easyfire05.png)
+![görsel](../images/wearos/easyfire05.png)
 
 Sonra sağ üstteki priz simgesine tıklayın. Bağlanınca yeşile döner.
 
-![image](../images/wearos/easyfire06.png)
+![görsel](../images/wearos/easyfire06.png)
 
 
 ADIM 4) Easy Fire tools ile aaps-wear.apk dosyasını akıllı saate yandan yüklemek (yani aktarmak) için [buradaki](https://wearablestouse.com/blog/2022/01/04/install-apps-apk-samsung-galaxy-watch-4/?utm_content=cmp-true) talimatları izleyin
 
 
-![image](../images/wearos/easyfire07.png)
+![görsel](../images/wearos/easyfire07.png)
 
 
 (BuildingAapsWearOs-WearOS5-TShoot)=
@@ -320,22 +320,22 @@ Bu yerler yalnızca özel saat arayüzünün gerçek bir saat arayüzü olarak �
 
 ![AAPSv2 saat arayüzü açıklaması](../images/wearos/Watchface_Legend.png)
 
-A - time since last loop run
+A - son döngü çalıştırmasından beri geçen süre
 
-B - CGM reading
+B - CGM okuması
 
-C - minutes since last CGM reading
+C - son CGM okumasından bu yana geçen dakika
 
 D - son CGM değerine göre değişim (mmol veya mg/dL olarak)
 
 E - son 15 dakikada CGM değerinin ortalama değişimi
 
-F - phone battery
+F - telefon pili
 
-G - basal rate (shown in U/h during standard rate and in % during TBR)
+G - bazal oranı (standart oran sırasında Ü/sa olarak ve GBO sırasında % olarak gösterilir)
 
 H - BGI (blood glucose impact, kan şekerine etki) -> KŞ'nin yalnızca insülin etkisine göre ne kadar yükselmesi veya düşmesi “gerektiği”.
 
 I - karbonhidrat (aktif karbonhidrat | gelecekteki yKarb)
 
-J - insulin on board (from bolus | from basal)
+J - aktif insülin (bolustan | bazaldan)

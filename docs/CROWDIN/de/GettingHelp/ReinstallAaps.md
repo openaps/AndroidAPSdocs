@@ -140,6 +140,8 @@ Tippe unten auf dem Bildschirm auf den Knopf **Vollständige Synchronisierung** 
 
 **AAPS** lädt Deine Daten aus Nightscout. Wenn das abgeschlossen ist, zeigt das Protokoll **Full sync finished**.
 
+Die vollständige Synchronisierung übernimmt nur die Daten, die ein **AAPS**-Master in Nightscout geschrieben hat. Wenn im Protokoll „*No records of an AAPS master found, only food is taken*“ steht, siehe [Die vollständige Synchronisierung lädt nichts oder nur Lebensmittel](#troubleshooting-nsclient-full-sync-nothing).
+
 ![NSClientV3 log with Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

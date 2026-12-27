@@ -121,7 +121,20 @@ Det betyder att du med **DynISF** kan använda **Procent av profil** för att ti
 
 ### DynamicISF justera känslighet
 
-Denna inställning (*"Justera känslighetsberäkningar vid användning av DynamicISF"*) ersätter Autosens och använder **TDD** för de senaste 24 h / **TDD** för 7 dagar som grund för att öka och minska basaldosen, på samma sätt som vanlig Autosens. Det beräknade värdet används också för att justera målvärdet, om alternativen för att justera målvärdet efter känslighet är aktiverade. Till skillnad från Autosens justerar detta alternativ inte **ISF**-värdena. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Med DynamicISF beräknas **ISF** alltid dynamiskt från **TDD** och aktuellt BG, oavsett om den här inställningen är på eller av.
+
+Den här inställningen (*"Justera känslighetsberäkningar vid användning av DynamicISF"*) ersätter Autosens enbart för basal och målvärde. Den använder kvoten mellan **TDD** för de senaste 24 timmarna och genomsnittlig **TDD** för 7 dagar för att höja eller sänka basaldosen, på samma sätt som Autosens gör. Om alternativen för att justera målvärdet efter känslighet är aktiverade justerar den här kvoten också målvärdet.
+
+Kvoten används inte på **ISF**, eftersom formeln för DynamicISF redan använder **TDD**. Att använda den igen skulle räkna samma ändring i känslighet två gånger.
+
+När den här inställningen är av justeras varken basal eller målvärde efter känslighet. Autosens förblir inaktiverat medan DynamicISF är aktivt.
+
+Om inget insulin har getts under de senaste 24 timmarna (till exempel om pumpen var avstängd eller hade en tillfällig basal på noll under ett helt dygn) är **TDD** för 24 timmar 0. I så fall görs ingen justering och loopen fortsätter att köras.
+
+```{admonition} High-carb days
+:class: note
+En dag med mer kolhydrater än vanligt höjer **TDD** för 24 timmar. Kvoten tolkar då detta som resistens och höjer basalen, även om din känslighet egentligen inte har ändrats.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Att tänka på när du aktiverar dynamisk ISF

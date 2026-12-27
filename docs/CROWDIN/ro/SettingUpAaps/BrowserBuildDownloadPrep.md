@@ -5,11 +5,11 @@ Ambele opțiuni pentru keystore (Opțiunea 1 și Opțiunea 2) folosesc același 
 ````{admonition} Note
 :class: note
 
-1. If you open this page from within an app (via a web view), the HTML file may not download. Please copy the URL and open it in your browser instead:
+1. Dacă deschideți această pagină din interiorul unei aplicații (printr-un web view), este posibil ca fișierul HTML să nu se descarce. Vă rugăm să copiați URL-ul și să îl deschideți în schimb în browser:
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/download/release-v1.1.2/aaps-ci-preparation.html
 ```
-Or visit the latest release page:
+Sau deschideți pagina cu cea mai nouă versiune:
 ```text
 https://github.com/nightscout/aaps-ci-preparation/releases/latest
 ```

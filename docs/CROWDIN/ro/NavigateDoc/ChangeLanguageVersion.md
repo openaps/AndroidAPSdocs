@@ -1,6 +1,6 @@
 # Schimbarea limbii și a versiunii
 
-The documentation you are currently reading is available in several languages and is specific to a given version of **AAPS**. Both the language and the version can be changed from the menu at the bottom right of the screen.
+Documentația pe care o citiți în prezent este disponibilă în mai multe limbi și este specifică unei anumite versiuni a **AAPS**. Atât limba, cât și versiunea pot fi schimbate din meniul din dreapta jos al ecranului.
 
 ```{note}
 Faceți clic pe bara din dreapta jos a ecranului pentru a deschide meniul de selectare a limbii și a versiunii.
@@ -12,7 +12,7 @@ Faceți clic pe bara din dreapta jos a ecranului pentru a deschide meniul de sel
 
 În meniu, selectați limba în care doriți să citiți documentația.
 
-Feel welcome to join [Crowdin](https://crowdin.com/project/androidapsdocs) translators and proofreaders to help translate the documentation into your language.
+Vă invităm să vă alăturați traducătorilor și corectorilor de pe [Crowdin](https://crowdin.com/project/androidapsdocs), pentru a ajuta la traducerea documentației în limba dumneavoastră.
 
 ## Schimbați versiunea
 

@@ -85,7 +85,7 @@
 
 (ExportImportSettings-Settings-Export)=
 
-## Settings Export
+## ייצוא הגדרות
 
 ```{admonition} Where are preferences stored on my phone?
 :class: tip

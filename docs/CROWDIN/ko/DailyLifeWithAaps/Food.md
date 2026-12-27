@@ -1,5 +1,5 @@
-(food)=
-# 음식 (음식 데이터베이스)
+(food)= (food-your-food-database)=
+# 음식 데이터베이스
 
 **음식** 데이터베이스는 저장된 음식의 개인 목록입니다. 각 항목에는 음식의 **탄수화물**(그리고 선택적으로 지방, 단백질, 에너지, 분류)이 저장됩니다. 그래서 자주 먹는 음식을 한곳에 모아 두고, 저장된 음식에서 탄수화물이 이미 입력된 상태로 볼러스를 시작할 수 있습니다.
 
@@ -47,10 +47,7 @@
 
 저장하려면 **저장**을, 버리려면 **취소**를 누르십시오. 기존 음식을 편집할 때는 편집기에 **삭제** 버튼도 있습니다.
 
-```{admonition} Deleting is undoable
-:class: note
-음식을 삭제하면 **실행 취소** 동작이 있는 **“음식이 삭제되었습니다”** 메시지가 표시되므로, 실수로 삭제해도 쉽게 되돌릴 수 있습니다.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS**는 음식을 삭제하기 전에 확인을 요청합니다. 삭제는 되돌릴 수 없습니다. (**AAPS** 4.0.1 이하 버전은 음식을 바로 삭제하고 **실행 취소** 동작을 표시합니다.)
 
 ---
 
@@ -67,16 +64,24 @@
 
 ## 음식은 어디에서 오는가 (Nightscout 동기화)
 
-음식 데이터베이스는 **Nightscout**를 통해 공유되지만, **한 방향으로만** 공유됩니다:
+{bdg-info}`AAPS 4.0.2+`
 
-- **다운로드:** **AAPS**는 Nightscout 사이트의 **음식 데이터베이스**에서 음식을 **읽어 오고**, 로컬 목록을 그것과 동기화된 상태로 유지합니다. 이 작업은 NSClient 동기화의 일부로 실행되므로, 페어링된 **클라이언트/팔로워**도 같은 음식을 갖게 됩니다.
-- **업로드:** **AAPS**는 음식을 Nightscout**로** 보내지 **않습니다** — NSClient는 음식 항목 업로드를 지원하지 않습니다. 따라서 **AAPS 안에서** 만들거나 편집한 음식은 **그 장치에만** 남고, Nightscout나 다른 장치로 전달되지 않습니다.
+음식 목록은 **Nightscout**를 통해 **양방향**으로 공유됩니다:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Nightscout에서:** Nightscout에서 추가하거나 변경한 음식은 자동으로 **AAPS**로 들어옵니다. **전체 동기화**는 필요하지 않습니다.
+- **Nightscout로:** 메인 휴대폰은 **AAPS**에서 추가, 변경 또는 삭제한 음식을 업로드합니다. Nightscout에 음식을 기록하는 유일한 휴대폰입니다.
+- **페어링된 AAPSClient에서:** **보호자** 이상의 역할을 가진 클라이언트는 메인 휴대폰을 통해 음식을 변경합니다. 클라이언트가 페어링되지 않았거나, 메인 휴대폰에 연결할 수 없거나, 역할이 더 낮으면 클라이언트의 음식 목록은 읽기 전용이며 화면에 그 이유가 표시됩니다. 이때도 목록을 검색하고 계산기 버튼을 사용할 수 있습니다.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-음식은 **다운로드 전용**이므로, 휴대폰, 팔로워/[클라이언트](../RemoteFeatures/ClientMasterControl.md), 그리고 나머지 구성에서 하나의 음식 목록을 공유하려면 **Nightscout**(내장 음식 편집기)에서 목록을 관리해야 합니다. 그러면 **AAPS**가 그 항목을 받아 옵니다. **AAPS**에서만 추가한 음식은 그 장치에만 있으며 그대로 유지됩니다: 다운로드는 Nightscout 항목을 Nightscout ID로 대조하므로, 그 항목을 추가하고 업데이트할 뿐 로컬에서 만든 음식을 덮어쓰거나 삭제하지 않습니다(음식은 Nightscout에서 그 Nightscout 사본이 삭제될 때만 삭제됩니다).
+Nightscout에서 삭제한 음식은 메인 휴대폰에 남아 있을 수 있습니다. **AAPS**에서 삭제하면 Nightscout에서도 제거됩니다.
+```
 
-음식 데이터베이스는 마스터 ↔ 클라이언트 서명된 제어 채널에도 **포함되지 않습니다** — 순수하게 Nightscout 데이터로만 전달됩니다.
+이 기능에는 Nightscout **15.0.9** 이상이 필요합니다. [음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync)를 참조하십시오.
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+음식 목록은 **전체 동기화**를 할 때만 Nightscout에서 들어옵니다. **AAPS**에서 추가하거나 변경한 음식은 그 휴대폰에만 남습니다. 여러 휴대폰에서 하나의 목록을 공유하려면 Nightscout 음식 편집기에서 목록을 편집하십시오.
 ```
 
 ---
@@ -93,7 +98,7 @@
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

@@ -397,7 +397,7 @@ Najprv skúste tlačidlo **Resetovať RileyLink** na obrazovke pumpy (pozrite st
 
 #### Ošetrenia, ktoré zadám na webovej stránke Nightscout, sa nepoužijú
 
-To je [režim zvýšeného zabezpečenia](#client-master-control-hardened-mode). Kým je zapnuté ovládanie z klienta (v Jednoduchom móde vždy), **AAPS** prijíma zmeny iba zo spárovaných klientov, nie z webovej stránky Nightscout ani z iných aplikácií. Zadávajte ich namiesto toho v spárovanom **AAPSClient**.
+**AAPS** preberá zmeny iba od spárovaných klientov, nie z webovej stránky Nightscoutu ani z iných aplikácií (pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode)). Zadávajte ich namiesto toho v spárovanom **AAPSClient**.
 
 ### Výstrahy a varovania
 

@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. 請參閱 [版本公告](#latestrelease) 以瞭解最新變更，並依照 [更新手冊](./Maintenance/UpdateToNewVersion.md) 的指示進行更新。
+2026 年 11 月 30 日：4.0.1 版本已推出。請參閱 [版本公告](#latestrelease) 以瞭解最新變更，並依照 [更新手冊](./Maintenance/UpdateToNewVersion.md) 的指示進行更新。
 
 ```
 
@@ -69,7 +69,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 
 ## AAPS文件索引
 
-### Using this documentation
+### 使用本文件
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) 開始使用
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) 建置應用程式
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) 設定回報伺服器
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) 設定 AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) AAPS 日常生活
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) AAPS 遠端功能
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Wear OS 智慧型手錶
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) AAPS 維護
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) 協助與疑難排解
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) AAPS 進階選項
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) 如何支援 AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Android APS (**AAPS**) 是一款開源應用程式，專為胰島素依賴型的
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) 資源
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

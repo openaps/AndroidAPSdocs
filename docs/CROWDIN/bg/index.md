@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Вижте [Бележки към версиите](#latestrelease), за да разберете какво е новото, и следвайте инструкциите в [Актуализиране до нова версия или клон](./Maintenance/UpdateToNewVersion.md), за да актуализирате.
+30 ноември 2026 г.: излезе версия 4.0.1. Вижте [Бележки към версиите](#latestrelease), за да разберете какво е новото, и следвайте инструкциите в [Актуализиране до нова версия или клон](./Maintenance/UpdateToNewVersion.md), за да актуализирате.
 
 ```
 
@@ -69,7 +69,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 
 ## Индекс на документацията на AAPS
 
-### Using this documentation
+### Използване на документацията
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Първи стъпки
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Компилиране на приложението
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Настройка на сървъра за отчети
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Конфигуриране на AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Ежедневието с AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Дистанционни функции на AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Смарт часовници с Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Поддръжка на AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Помощ и отстраняване на неизправности
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Разширени опции на AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Как да подкрепите AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Android APS (**AAPS**) е приложение с отворен код за х�
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Ресурси
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

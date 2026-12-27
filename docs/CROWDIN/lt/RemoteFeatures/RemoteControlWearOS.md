@@ -2,7 +2,7 @@
 
 (Watchfaces-aaps-watchfaces)=
 
-## AAPS Watchfaces
+## AAPS ciferblatai
 
 ```{warning}
 Klasikiniai **AAPS** ciferblatai veikia tik Wear OS 5 ir senesnėse versijose, o Wear OS 5 juos jau riboja. **Wear OS 6 ir naujesnėse** versijose laikrodžio programėlė vietoj jų įdiegia vieną ciferblatą Google Watch Face Format formatu: jūsų pasirinktinį ciferblatą kaip paveikslėlį arba **Elementų ciferblatas**. Kas neveikia kiekvienoje Wear OS versijoje, žr. [Wear OS ciferblatų pakeitimai](#wearos-watchface-changes), o apie Wear OS 6 – [AAPS įdiegiamas ciferblatas](#wearos-aaps-v4-watchface).
@@ -15,7 +15,7 @@ Wear OS 5 ir senesnėse versijose į **AAPS** laikrodžio programėlę įtraukti
 
 Visose Wear OS versijose šiame puslapyje aprašyti [ekrano elementai](#Watchfaces-complications) ir [plytelės](#WearOsSmartwatch-wear-os-tiles) veikia su bet kuriuo ciferblatu, kuriame jiems yra vietos.
 
-## Configuration
+## Konfigūracija
 
 Įjunkite **Išmanieji laikrodžiai** skiltyje [**Konfigūracija** > **Ryšys**](#Config-Builder-wear).
 
@@ -27,8 +27,8 @@ Kortelėje **Išmanieji laikrodžiai** paspaudę **Atidaryti įskiepį**, atidar
 
 Viršutinėje eilutėje rodomas prijungto laikrodžio pavadinimas arba **(nėra prijungto laikrodžio)**. Šiame ekrane galite
 
-* Resend all data. Gali būti naudinga, jei laikrodis kurį laiką nebuvo prijungtas ir norite perduoti informaciją į laikrodį.
-* Open settings on your watch directly from your phone.
+* Pakartotinai siųsti visus duomenis. Gali būti naudinga, jei laikrodis kurį laiką nebuvo prijungtas ir norite perduoti informaciją į laikrodį.
+* Atidaryti laikrodžio nustatymus tiesiai iš savo telefono.
 * Pasirinkti, kurį ciferblatą **AAPS** įdiegs laikrodyje (**Ciferblatas įdiegtas laikrodyje**: jūsų pasirinktinis ciferblatas arba elementų ciferblatas). Ši kortelė rodoma tik tada, kai prijungtas **Wear OS 6** ar naujesnės versijos laikrodis. Žr. [AAPS įdiegiamas ciferblatas](#wearos-aaps-v4-watchface).
 * Tvarkyti **Pasirinktinis ciferblatas** (kortelė rodoma, kai laikrodis prijungtas): **Įkelti ciferblatą** išsiunčia pasirinktinį ciferblatą į laikrodį, **Ciferblato info** parodo įkelto ciferblato informaciją ir jame esančius laukus, **Daugiau ciferblatų** naršyklėje atidaro [mainų svetainę](../ExchangeSiteCustomWatchfaces/index.md), o **Eksportuoti šabloną** išsaugo šabloną, kurį galite redaguoti. Po mygtukais rodoma įkelto ciferblato peržiūra. Žr. [Perėjimas prie AAPS ciferblato](#WearOS_changing-to-AAPS-watchface).
 

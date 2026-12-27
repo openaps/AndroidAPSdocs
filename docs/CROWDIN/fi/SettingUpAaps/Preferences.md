@@ -166,7 +166,6 @@ Valitsemasi [verensokerilähteen](#Config-Builder-bg-source) asetukset näkyvät
 
 ![Asetukset > xDrip+ BG](../images/preferences/settings_xdrip.png)
 
-- **Lähetä verensokeritiedot NS:ään**: **AAPS** lähettää vastaanotetut verensokeriarvot Nightscoutiin. Ota tämä käyttöön vain, jos CGM-sovellus ei jo itse lähetä niitä.
 - **Kirjaa sensorin vaihto**: luo sensorin vaihdon hoitotapahtuma automaattisesti, kun sensori asetetaan.
 
 ## Päänäkymä
@@ -376,21 +375,15 @@ Kun käytät NSClientV3:a, kaikkien tietoja lähettävien sovellusten on käytet
 
 - Aseta *Nightscout URL* (esim. <https://yoursitename.yourplatform.dom>).
 - **Varmista, että URL-osoitteen lopussa EI ole /api/v1/.**
-- Luo Nightscoutissa *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (V3 API:n käyttö vaatii [Nightscout 15](https://nightscout.github.io/update/update/) -version) ja syötä se kenttään **Nightscoutin käyttötunniste** (ei API Secretiä!). **AAPSClient**-sovelluksessa voit sen sijaan skannata pääpuhelimen QR-koodin, jolloin clientille määritetään oma käyttötunniste. PIN-koodilla pariksi yhdistetty client saa pariksi yhdistämisen jälkeen pääpuhelimelta oman käyttötunnisteensa. Katso [Clientin oma Nightscout-käyttötunniste](#client-master-control-own-token).
-- Tämä mahdollistaa tietojen lukemisen ja kirjoittamisen Nightscout-sivuston ja **AAPS**:n välillä.
+- Luo Nightscoutissa *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (V3 API:n käyttö vaatii [Nightscout 15](https://nightscout.github.io/update/update/) -version, ja **AAPS** 4.0.2 vaatii Nightscoutin 15.0.9 tai uudemman) ja syötä se kenttään **Nightscoutin käyttötunniste** (ei API Secretiä!). **AAPSClient**-sovelluksessa voit sen sijaan skannata pääpuhelimen QR-koodin, jolloin clientille määritetään oma käyttötunniste. PIN-koodilla pariksi yhdistetty client saa pariksi yhdistämisen jälkeen pääpuhelimelta oman käyttötunnisteensa. Katso [Clientin oma Nightscout-käyttötunniste](#client-master-control-own-token).
 - Tarkista kirjoitusvirheet tästä, jos jumitut tehtävässä 1.
-- Pidä ”Käytä websocketeja” käytössä (suositeltu). Websocket-yhteys on **pakollinen** etäohjauksessa **AAPSClient**-sovelluksesta, molemmissa puhelimissa.
 
 (Preferences-nsclient-synchronization)=
 ### Synkronointi
 
-![Synkronointivalinnat](../images/preferences/settings_nsclient_sync.png)
+**AAPS** 4.0.2:sta alkaen synkronointiasetuksia ei ole. **AAPS** lähettää kaikki tietonsa Nightscoutiin ja ottaa sieltä vain verensokerin (kun verensokerilähteesi on Nightscout), ruokaluettelon ja **täyden synkronoinnin** tiedot. Katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode).
 
-Synkronointivalinnat riippuvat siitä, miten haluat käyttää **AAPS**:ää.
-
-Voit valita, mitä tietoja haluat [lähettää Nightscoutiin ja ladata Nightscoutista](#Nightscout-aaps-settings).
-
-Kun client-ohjaus on käytössä (aina yksinkertaisessa tilassa), nämä asetukset ovat piilossa: **AAPS** on silloin [kovennetussa tilassa](#client-master-control-hardened-mode), ei hyväksy suoraan Nightscoutissa tehtyjä muutoksia ja lähettää kaikki tietonsa.
+Websocket pitää yhteyden Nightscoutiin auki, joten tiedot ja komennot saapuvat heti. **AAPSClient** käyttää sellaista aina. Pääpuhelin käyttää sellaista vain, kun **Salli client-ohjaus** on päällä tai sen verensokerilähde on Nightscout; muuten se tarkistaa Nightscoutin 5 minuutin välein.
 
 ### Hälytysasetukset
 
@@ -399,13 +392,14 @@ Kun client-ohjaus on käytössä (aina yksinkertaisessa tilassa), nämä asetuks
 - Kohdassa Hälytysasetukset voit valita, mitä Nightscout-hälytyksiä sovellus käyttää. **AAPS** hälyttää, kun Nightscout-hälytys käynnistyy.
 - Jotta hälytykset soivat, sinun on asetettava Urgent High-, High-, Low- ja Urgent Low -hälytysarvot [Nightscout-muuttujiin](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Ne toimivat vain, kun sinulla on yhteys Nightscoutiin, ja ne on tarkoitettu vanhemmille ja omaisille.
+- Pääpuhelimessa ne toimivat vain, kun **Salli client-ohjaus** on päällä tai verensokerilähde on Nightscout, koska vain silloin puhelin pitää websocketin auki.
 - Jos **CGM**-lähde on puhelimessasi (esim. xDrip tai BYODA), käytä sen hälytyksiä Nightscout-hälytysten sijaan.
 - NS-tiedotteet välittää Nightscoutin [tiedotteet (announcements)](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS**:n ilmoituksiin.
 - Voit muuttaa vanhojen tietojen (stale data) ja kiireellisten vanhojen tietojen (urgent stale data) hälytysten kynnysarvoja: hälytys tulee, kun Nightscoutista ei ole saatu tietoja tietyn ajan kuluessa.
 
 ### Etäohjaus
 
-Kytkin ”**Salli client-ohjaus**” ei ole enää näissä asetuksissa: se on kohdan **Hallinta → Valtuutetut clientit** yläosassa, jossa yhdistettyjä clienteja hallitaan. Katso oma sivunsa [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md), myös [kovennettu tila](#client-master-control-hardened-mode), jonka tämä kytkin ottaa käyttöön.
+**Salli client-ohjaus** antaa pariksi yhdistettyjen **AAPSClient**-puhelinten lähettää komentoja tähän puhelimeen. Se on oletuksena pois, myös yksinkertaisessa tilassa. Sama kytkin on kohdan **Hallinta → Valtuutetut clientit** yläosassa, jossa pariksi yhdistettyjä clienteja hallitaan. Kun se on päällä, puhelin pitää websocketin Nightscoutiin auki, mikä kuluttaa hieman enemmän akkua. Kytkintä ei näytetä **AAPSClientissa**. Katso erillinen sivu [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
 
 ### Yhteysasetukset
 

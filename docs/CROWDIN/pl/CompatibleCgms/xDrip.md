@@ -24,7 +24,7 @@ Dotknij `Extra Options`(8)
 
     {admonition} Ostrzeżenie dotyczące bezpieczeństwa
     :class: warning
-    Musisz wyłączyć „Upload treatments” w xDrip, w przeciwnym razie wpisy leczenia mogą zostać podwojone w AAPS, co da błędne COB i IOB.
+    Musisz wyłączyć „Upload treatments” (wysyłanie wpisów leczenia) w xDrip, inaczej wpisy leczenia mogą się podwoić w Nightscout i w AAPSClient, co daje tam błędne COB i IOB.
 
 Wyłącz `Upload treatments`(9) i upewnij się, że **NIE** będziesz używać `Back-fill data` (11).
 

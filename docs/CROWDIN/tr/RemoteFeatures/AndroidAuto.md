@@ -11,7 +11,7 @@ Bu şu anlama gelir:
 * Android, **AAPS**'in bildirim göstermesine izin vermeli ve
 * **AAPS** resmi bir uygulama olmadığı için, Android Auto'da "bilinmeyen kaynaklar" kullanımına izin verin.
 
-![AAPS CGM data on Android Auto](../images/android_auto_01.png)
+![Android Auto'da AAPS CGM verileri](../images/android_auto_01.png)
 
 (androidauto-check-that-aaps-can-show-notifications)=
 
@@ -41,33 +41,33 @@ Arabanıza gidin ve telefonunuzu arabanın ses sistemine bağlayın.
 
 Şimdi buna benzer bir ekran görmelisiniz.
 
-![Enable developer mode](../images/android_auto_05.png)
+![Geliştirici modunu etkinleştir](../images/android_auto_05.png)
 
 Ayarları başlatmak için **ayarlar** simgesine basın.
 
 Sayfanın en altına kaydırın ve **telefonda daha fazlasını görün** (see more in the phone) seçeneğini seçin.
 
-![Enable developer mode](../images/android_auto_06.png)
+![Geliştirici modunu etkinleştir](../images/android_auto_06.png)
 
 Şimdi telefonda geliştirici modunu etkinleştireceğiz.
 
 İlk ekran böyle görünür. Sayfanın en altına kaydırın.
 
-![Enable developer mode](../images/android_auto_07.png)
+![Geliştirici modunu etkinleştir](../images/android_auto_07.png)
 
 Orada Android Auto'nun sürümünü görürsünüz. Android Auto sürümüne 10 kez (yazıyla: on) dokunun. Bu gizli kombinasyon ile artık geliştirici modunu etkinleştirdiniz.
 
-![Enable developer mode](../images/android_auto_08.png)
+![Geliştirici modunu etkinleştir](../images/android_auto_08.png)
 
 Açılan "Geliştirme ayarlarına izin verilsin mi?" ("Allow development settings?") penceresinde geliştirici modunu etkinleştirmek istediğinizi onaylayın.
 
-![Enable developer mode](../images/android_auto_09.png)
+![Geliştirici modunu etkinleştir](../images/android_auto_09.png)
 
 **Geliştirici ayarları** içinde "Bilinmeyen kaynaklar" ("Unknown sources") seçeneğini etkinleştirin.
 
-![Enable developer mode](../images/android_auto_10.png)
+![Geliştirici modunu etkinleştir](../images/android_auto_10.png)
 
-Now you can quit developer mode if you want. Tap three dots menu on the top right to do so.
+Artık isterseniz geliştirici modundan çıkabilirsiniz. Bunu yapmak için sağ üstteki üç nokta menüsüne dokunun.
 
 ## Arabada bildirimlerin gösterilmesi
 
@@ -77,7 +77,7 @@ Arabanızda Android Auto'da sağ alt taraftaki **sayı simgesine** dokunun.
 
 CGM verileriniz şöyle gösterilir:
 
-![AAPS CGM data on Android Auto](../images/android_auto_01.png)
+![Android Auto'da AAPS CGM verileri](../images/android_auto_01.png)
 
 (android-auto-troubleshooting)=
 

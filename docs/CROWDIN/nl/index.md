@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Bekijk de [Release notes](#latestrelease) om te zien wat er nieuw is, en volg de instructies in de [handleiding voor bijwerken](./Maintenance/UpdateToNewVersion.md) om bij te werken.
+30 november 2026: versie 4.0.1 is uit. Bekijk de [Release notes](#latestrelease) om te zien wat er nieuw is, en volg de instructies in de [handleiding voor bijwerken](./Maintenance/UpdateToNewVersion.md) om bij te werken.
 
 ```
 
@@ -69,7 +69,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 
 ## Index van de AAPS-documentatie
 
-### Using this documentation
+### Deze documentatie gebruiken
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Aan de slag
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) De app bouwen
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) De rapportageserver instellen
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) AAPS configureren
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Dagelijks leven met AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) AAPS-functies op afstand
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Wear OS-smartwatches
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Onderhoud van AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Hulp & probleemoplossing
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Geavanceerde opties van AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) AAPS ondersteunen
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Gebruik **AAPS** niet als je SGLT-2-remmers (gliflozines) gebruikt, omdat deze d
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Bronnen
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

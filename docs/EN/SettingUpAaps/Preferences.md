@@ -42,6 +42,8 @@ In **AAPS** v4 the preferences are found on the **Settings** screen. There are t
 
 The **simple mode** is activated by default when you first install **AAPS**. In **simple mode**, a significant amount of settings is hidden and preferences are replaced by predefined values. You should switch off Simple mode once you become familiar with **AAPS** user interface and settings.
 
+While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+
 **Insulin concentration support**
 
 - Enables support for different insulin concentrations (U50, U200, ...). Only enable this if you really use a concentration other than U100, and read the warnings carefully.
@@ -167,7 +169,6 @@ The settings of your selected [BG source](#Config-Builder-bg-source) appear as t
 
 ![Settings > xDrip+ BG](../images/preferences/settings_xdrip.png)
 
-- **AAPS** always uploads the BG values it receives to Nightscout: the switch "Upload BG data to NS" is gone. Make sure your CGM app does not upload them to Nightscout too, or you get duplicate readings. A BG source that only had this switch has no settings section any more.
 - **Log sensor change**: create a sensor change therapy event automatically when the sensor is inserted.
 
 ## The main screen
@@ -323,13 +324,26 @@ Setting hidden in [simple mode](#preferences-simple-mode).
 
 The algorithm uses BGI (blood glucose impact) to determine when [carbs are absorbed](../DailyLifeWithAaps/CobCalculation.md).
 
-At times when carb absorption can’t be dynamically worked out based on your blood's reactions, **AAPS** inserts a default decay to your carbs. Basically, it is a failsafe. This value is only used during gaps in **CGM** readings or when physical activity “uses up” all the blood glucose rise that would otherwise cause **AAPS** to decay COB.
+At times when carb absorption can’t be dynamically worked out based on your blood's reactions, **AAPS** inserts a default decay to your carbs. Basically, it is a failsafe. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
 
 To put it simply: The algorithm "knows" how your BGs *should* behave when affected by the current dose of insulin etc. Whenever there is a positive deviation from the expected behavior, some carbs are absorbed/decayed. Big change=many carbs etc.
 
-The min_5m_carbimpact does define the default carb absorption impact per 5 minutes. For the full parameter reference see [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
 
-Standard value for AMA is 3, for SMB it's 8.
+To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+
+For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+
+Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+
+The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+
+You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
 
 The COB graph on the main screen indicates when min_5m_carbimpact is being used by putting orange dots along the top of the COB curve.
 
@@ -358,7 +372,7 @@ Activate BT watchdog if necessary (e.g. for Dana pumps). It switches off Bluetoo
 
 The options here will vary depending on which pump driver you have selected in [Configuration > Pump](#Config-Builder-pump). Pair and set up your pump according to the [pump-related instructions](../Getting-Started/CompatiblePumps.md).
 
-For example with the **Virtual Pump**, the section is called **Virtual pump settings**. You choose the **Pump type** the virtual pump imitates, and whether its status is uploaded to Nightscout:
+For example with the **Virtual Pump**, the section is called **Virtual pump settings**. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
 
 ![Settings > Virtual pump settings](../images/preferences/settings_virtual_pump.png)
 
@@ -381,35 +395,15 @@ When using NSClientV3, all uploaders must use the Nightscout API v3. If another 
 
 - Set your *Nightscout URL* (i.e. <https://yoursitename.yourplatform.dom>).
 - **Make sure that the URL is WITHOUT /api/v1/ at the end.**
-- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API) and enter it in the **Nightscout access token** (not your API Secret!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
-- **AAPS** uses this token to upload your data to Nightscout.
+- In Nightscout, create an *[Admin token](https://nightscout.github.io/nightscout/security/#create-a-token)* (requires [Nightscout 15](https://nightscout.github.io/update/update/) to use the V3 API, and **AAPS** 4.0.2 needs Nightscout 15.0.9 or newer) and enter it in the **Nightscout access token** (not your API Secret!). On **AAPSClient** you can scan the main phone's QR code instead, which sets up a token of the client's own. A client paired with the PIN gets its own token from the main phone after pairing. See [The client's own Nightscout token](#client-master-control-own-token).
 - Double check for typos here if you are stuck in Objective 1.
-- There is no "Use websockets" switch any more. **AAPS** opens the websocket connection by itself when it is needed: always on **AAPSClient**, and on the main phone while **Allow client control** is on or while Nightscout is the BG source. Otherwise the main phone checks Nightscout every 5 minutes, which saves battery.
 
 (Preferences-nsclient-synchronization)=
-### What AAPS uploads and takes
+### Synchronization
 
-The **Synchronization** settings are gone: you can no longer choose what **AAPS** uploads to Nightscout or receives from it.
+From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
-- The **main phone** uploads all its data to Nightscout, BG included. It takes nothing from Nightscout: no treatments, no temp targets, no profile changes and no deletes. It only takes BG when **NSClient BG** is its [BG source](#Config-Builder-bg-source).
-- **AAPSClient** takes everything from Nightscout, as before.
-- To change something on the main phone from another phone, use a paired **AAPSClient** — see [What the main phone takes from Nightscout](#client-master-control-hardened-mode).
-
-(Preferences-nsclient-full-sync)=
-### Full synchronization
-
-The **Full synchronization** button of the **NSClientV3** screen loads your history from Nightscout, for example on a new phone (see [Reinstalling AAPS](#reinstall-aaps-nightscout-after)).
-
-On the main phone it takes only what a main **AAPS** phone wrote to Nightscout with its own token:
-
-- BG, calibrations, treatments and profiles written by something else are left out, for example entries made on the Nightscout website (the profile editor included) or data from an uploader that uses the old Nightscout API v1.
-- Food is always taken.
-- When **NSClient BG** is the BG source, all BG readings are taken.
-- If **AAPS** finds no data written by a main phone, it only takes food, and the NSClient log says so.
-
-If you need everything that is in Nightscout (for example a history written by an old **AAPS** version through API v1), create an empty file named `full_sync_all` in the `AAPS/extra` folder of the phone, then run **Full synchronization**. This one synchronization takes every record. The file is deleted when it is found, so it works only once; no restart is needed. The NSClient log says when the file was found.
-
-On **AAPSClient**, **Full synchronization** takes everything, as before.
+A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
 
 ### Alarm options
 
@@ -418,6 +412,7 @@ On **AAPSClient**, **Full synchronization** takes everything, as before.
 - Alarm options allows you to select which Nightscout alarms to use through the app. **AAPS** will alarm when a Nightscout alarm triggers.
 - For the alarms to sound you need to set the Urgent High, High, Low and Urgent Low alarm values in your [Nightscout variables](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - They will only work while you have a connection to Nightscout and are intended for parent/caregivers.
+- On the main phone they work only while **Allow client control** is on or Nightscout is the BG source, because only then does the phone keep a websocket open.
 - If you have the **CGM** source on your phone (i.e. xDrip or BYODA) then use those alarms instead of Nightscout Alarms.
 - NS announcements will echo Nightscout [announcements](https://nightscout.github.io/nightscout/discover/#announcement) in the **AAPS** notifications.
 - Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
@@ -425,7 +420,7 @@ On **AAPSClient**, **Full synchronization** takes everything, as before.
 
 ### Remote control
 
-On the main phone, this section holds the switch "**Allow client control**". It is off by default. Turn it on to let paired clients send signed commands over Nightscout; turn it off to stop them without removing them. While it is on, the phone keeps a websocket connection to Nightscout open, which uses more battery. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page. The section is not shown on **AAPSClient**.
+**Allow client control** lets paired **AAPSClient** phones send commands to this phone. It is off by default, also in Simple Mode. The same switch is at the top of **Manage → Authorized clients**, where the paired clients are managed. While it is on, the phone keeps a websocket open to Nightscout, which uses a little more battery. The switch is not shown on **AAPSClient**. See the dedicated [Client / Master control](../RemoteFeatures/ClientMasterControl.md) page.
 
 ### Connection settings
 

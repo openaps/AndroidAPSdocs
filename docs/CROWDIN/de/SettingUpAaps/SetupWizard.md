@@ -243,8 +243,6 @@ Tippe auf „**Nightscout-URL**“ und gib die Adresse Deines persönlichen Nigh
 
 Tippe auf „**Nightscout Zugriffstoken**“ und gib das Zugriffstoken für Deinen Nightscout-Server ein. Ohne dieses Token, wird der Zugriff nicht funktionieren. Hast Du es noch nicht, lies bitte in der Dokumentation zur Einrichtung des Reporting-Servers nach.
 
-Lass „**Websockets verwenden**“ für die Echtzeitkommunikation mit Nightscout eingeschaltet. Websockets sind für die Remote-Steuerung des **AAPSClient** auf beiden Smartphones **zwingend**.
-
 Die übrigen Abschnitte kannst Du vorerst auf ihren Standardwerten lassen. Sie werden hier beschrieben, damit Du später weißt, wo Du sie findest:
 
 **Alarm-Optionen** – Nightscout-Alarme, Ankündigungen und Schwellenwerte für veraltete Daten. Lass die Schalter vorerst ausgeschaltet; wir öffnen sie nur, damit Du die Optionen kennst.
@@ -263,18 +261,13 @@ Gehe zurück zur Liste der Module und tippe auf „**WEITER**“, um zum nächst
 
 Ab **AAPS** Version 4 können Client-Geräte mit **AAPSClient** mit diesem Smartphone (dem **Master**) **gekoppelt** werden und es über signierte Befehle steuern, die über Nightscout gesendet werden. Das ist der neue empfohlene Weg, **AAPS** fernzusteuern – die vollständige Erklärung und Einrichtung findest Du unter [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md).
 
-Auf diesem Bildschirm musst Du jetzt nichts einstellen; Clients kannst Du jederzeit später unter **Verwalten → Autorisierte Clients** koppeln. Dort fügst Du einen Client mit einem **QR-Code** (damit wird auch Nightscout auf dem Client eingerichtet) oder mit einer **PIN** hinzu und gibst ihm eine **Rolle**.
+Auf diesem Bildschirm musst Du jetzt nichts einstellen; Clients kannst Du jederzeit später unter **Verwalten → Autorisierte Clients** koppeln. Die Client-Steuerung ist aus, bis Du dort **Client-Steuerung erlauben** einschaltest. Dann fügst Du einen Client mit einem **QR-Code** (er richtet auch Nightscout auf dem Client ein) oder mit einer **PIN** hinzu und gibst ihm eine **Rolle**.
 
 - „**Autorisierte Clients**“ – verwaltet die gekoppelten Client-Geräte, die diesen Master steuern dürfen.
-- „**Annahme von Nightscout-Daten**“ – das Annehmen von Behandlungen und Daten, die direkt in Nightscout eingegeben werden (der alte, weniger sichere Weg), ist jetzt standardmäßig ausgeschaltet. Öffne diese Einstellungen nur, wenn Du das noch brauchst, _z. B._ um Daten über Nightscout oder Apps von Drittanbietern einzugeben.
 
-Ist die Client-Steuerung bereits eingeschaltet – im [Einfachen Modus](#preferences-simple-mode) immer –, ist dieses Smartphone im [Geschützten Modus](#client-master-control-hardened-mode): Es übernimmt Änderungen nur von gekoppelten Clients, deshalb erklärt der Bildschirm den Geschützten Modus, statt die Einstellungen „**Annahme von Nightscout-Daten**“ anzubieten.
+Der Bildschirm erklärt auch, was dieses Smartphone mit Nightscout macht: Es übernimmt Änderungen von anderen Smartphones nur über die Client-Steuerung, nicht von der Nightscout-Website oder aus anderen Apps, und es lädt alle seine Daten zu Nightscout hoch. Um den Verlauf auf ein neues Smartphone zu laden, nutze **Vollständige Synchronisierung** im NSClient. Siehe [Was der Master aus Nightscout übernimmt](#client-master-control-hardened-mode).
 
 ![Client-Steuerung](../images/setup-wizard/Wizard-ClientControl.png)
-
-„**Annahme von Nightscout-Daten**“ öffnet die Einstellungen „**Synchronisierung**“, in denen jede Art von Daten, die von Nightscout empfangen werden, einen eigenen Schalter hat:
-
-![Nightscout data acceptance settings](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Tippe auf „**WEITER**“, um zum nächsten Bildschirm zu gelangen.
 
@@ -341,7 +334,7 @@ Es gibt viele Quellen – scrolle durch die Liste und wähle die aus, die Du ver
 
 ![BZ-Quelle](../images/setup-wizard/Wizard-BGSource.png)
 
-Sobald Du eine Quelle auswählst, klappt ihre Karte auf und zeigt zwei Knöpfe: „**Einstellungen**“, um anzupassen, wie die Daten empfangen werden, und „**Modul öffnen**“, um den eigenen Bildschirm der Quelle zu öffnen. Im Beispiel unten ist **BYODA** ausgewählt. Bei manchen Quellen gibt es an dieser Stelle nichts einzustellen, Du kannst also meist direkt zum nächsten Bildschirm gehen:
+Sobald Du eine Quelle auswählst, klappt ihre Karte auf und zeigt „**Plugin öffnen**“, um den eigenen Bildschirm der Quelle zu öffnen. Eine Quelle, die Einstellungen hat (zum Beispiel **xDrip+** oder **BYODA**), zeigt außerdem „**Einstellungen**“. Im Beispiel unten ist **BYODA** ausgewählt. Bei manchen Quellen gibt es an dieser Stelle nichts einzustellen, Du kannst also meist direkt zum nächsten Bildschirm gehen:
 
 ![BG Source settings](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

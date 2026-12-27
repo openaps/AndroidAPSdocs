@@ -370,7 +370,7 @@ Deponuz kendi kendine hiçbir şey oluşturmaz: ne zaman, hangi sürümü ve han
 
 Dosyanın ilk satırı sürümünü gösterir.
 
-## Troubleshooting
+## Sorun giderme
 
 Bir şeyler ters gitti? [AAPS Builder sorun giderme](#aaps-builder-troubleshooting) bölümüne bakın.
 

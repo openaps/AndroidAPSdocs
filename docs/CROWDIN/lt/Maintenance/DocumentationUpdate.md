@@ -31,7 +31,7 @@ tocdepth: 1
 - [Kūrimas naršyklėje](#browser-build): pertvarkyta į kelių puslapių eigą, kur pirmiausia priimamas sprendimas (Fork → raktų saugyklos 1 / 2 variantas su atskiru puslapiu kiekvienam įrenginiui → Google Drive → Kūrimas → Trikčių šalinimas); pašalinti įdėtiniai skirtukai, o File Manager Plus įdiegimas tapo aiškiai matomu žingsniu @psonnera
 - [Įvadas](../Getting-Started/Introduction.md): terminas *DIY* pakeistas į *OS-AID* (atvirojo kodo automatinis insulino tiekimas), pridėti Trio ir Stelo, atnaujinta pompų / NGJ suderinamumo lentelė @tmhastings
 
-## March 2026
+## 2026 m. kovas
 
 - [Pridėtas kūrimo komandinėje eilutėje (CLI) būdas](../SettingUpAaps/CLIBuild.md) @je-l
 - *Computer Build* pervadintas į *Android Studio Build*. URL adresuose išsaugomi failų pavadinimai.
@@ -60,7 +60,7 @@ tocdepth: 1
 - Pridėta [3.3.2.1](#version3321) versija, pašalintos nuorodos į Android 16 (ištaisyta)
 - Pridėtas [kūrimas naršyklėje](#browser-build) @Angus
 
-## May 2025
+## 2025 m. gegužė
 
 - Pridėtas [atnaujinimo į 3.2.0.4 puslapis](#update-aaps-3204) @psonnera
 

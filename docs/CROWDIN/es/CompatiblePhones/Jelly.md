@@ -37,9 +37,11 @@ Para evitar problemas con **AAPS**, desactiva el «uso de batería» del Jelly S
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect y bloqueador de aplicaciones
 
-Recuerda desactivar Google Play Protect.
+Recuerda desactivar tanto «Play Protect» de Google (normalmente está en tu perfil de Google Play) como el «bloqueador de aplicaciones» (app blocker), que está en los ajustes.
+
+Estas funciones pueden interferir con el funcionamiento de las apks de **AAPS** y del **MCG**.
 
 ### Conexión remota para la apk Wear
 

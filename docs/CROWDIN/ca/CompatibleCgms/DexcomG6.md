@@ -65,8 +65,8 @@ Les lectures de les aplicacions Dexcom G6 i ONE són una [font de glucèmia de c
 
 Comparat amb BYODA o xDrip, el Lector de notificacions té limitacions:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Sense fletxa de tendència de l'aplicació**: **AAPS** calcula la tendència ell mateix a partir de les vostres lectures dels darrers 4 a 15 minuts. Just després d'un buit, una lectura no té fletxa de tendència.
+- **Sense recuperació de dades (backfill)**: les lectures que falten perquè el telèfon estava apagat o fora d'abast es perden.
 - Cada lectura rep l'hora en què va aparèixer la notificació, no l'hora exacta de la lectura del sensor.
 - Només es llegeixen valors entre 40 i 405 mg/dl (2,2 i 22,5 mmol/l). "LOW" i "HIGH" no es llegeixen.
 

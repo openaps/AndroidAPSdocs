@@ -25,9 +25,9 @@ Jos sinä (tai **AAPSClient**-seuraajasi) synkronoit vielä vanhalla **NSClient 
 
 - Avaa **[Kokoonpano](../SettingUpAaps/ConfigBuilder.md) → Viestintä → NSClientV3**.
 - Syötä **Nightscout URL** ja **käyttötunniste (access token)** (NSClientV3 käyttää käyttötunnistetta, *ei* vanhaa API secretiä – katso [tunnisteen luominen](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Nightscout-sivustosi on tuettava **API v3** -rajapintaa (Nightscout 15 tai uudempi).
-- Jos käytät **websocketeja**, ota ne käyttöön tai poista ne käytöstä **sekä** masterissa että seuraajassa – ei koskaan vain toisessa.
-- Websocketit ovat **pakollisia** etäohjauksessa **AAPSClient**ista, molemmissa puhelimissa.
+- Nightscout-sivustosi on tuettava **API v3** -rajapintaa (Nightscout 15 tai uudempi). **AAPS** 4.0.2:sta alkaen sen on oltava Nightscout **15.0.9** tai uudempi, katso [Ruoka jaetaan Nightscoutin kautta](#v4changes-food-sync).
+- Websocketit ovat **pakollisia** etäohjauksessa **AAPSClient**ista, molemmissa puhelimissa. **AAPS** 4.0.2:sta alkaen niille ei ole asetusta, katso [Pääpuhelin vain lähettää tietoja Nightscoutiin](#v4changes-nightscout-upload-only).
+- **Täysi synkronointi** ei ota tietoja, jotka **NSClient (v1)** on kirjoittanut Nightscoutiin, katso [Pääpuhelin vain lähettää tietoja Nightscoutiin](#v4changes-nightscout-upload-only).
 ```
 
 Tämä vaikuttaa vain siihen, miten sovellus viestii Nightscoutin kanssa; Nightscoutissa olevat tietosi eivät muutu.
@@ -111,7 +111,7 @@ Jos sinun ei tarvitse suojata asetuksiasi, voit poistaa asetusten suojauksen kä
 
 Kun päivität, **AAPS** säilyttää insuliinin ja DIA:n, jotka v3:n profiilin vaihtoihin on jo tallennettu. Jos se löytää vanhempia merkintöjä, joiden insuliini on tiedossa mutta DIA ei, se käyttää niille oletus-DIA:ta ja näyttää kerran viestin, esimerkiksi *Vanhemmissa merkinnöissä ei ollut insuliinin vaikutusaikaa, joten insuliinille Lyumjev käytettiin 9,0 tunnin kestoa. Tarkista insuliiniasetuksesi — jo siirrettyjä merkintöjä ei päivitetä jälkikäteen.* Tarkista insuliiniasetuksesi, kun näet viestin.
 
-Kun [tuot asetukset](../Maintenance/ExportImportSettings.md), jotka on viety **AAPS** 3.x:stä, **AAPS** lisää varmuuskopion insuliinin insuliiniluetteloosi ja kertoo, mikä se on, esimerkiksi *Lisätty varmuuskopiosta insuliiniluetteloosi: Free-Peak Oref 38m 6h U100.* Tätä insuliinia ei ole vielä otettu käyttöön: valitse oikea insuliini, kun aktivoit profiilisi, ja tee tämä ennen kuin Nightscout lataa vanhemmat hoitosi.
+Kun [tuot asetukset](#ExportImportSettings-import-from-aaps-3), jotka on viety **AAPS** 3.x:stä, kyseisen varmuuskopion insuliinia ei tuoda. Tarkista tuonnin jälkeen insuliini, jossa on merkintä **AKTIIVINEN**, kohdassa **Hallinta → Insuliiniasetukset**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,12 +128,59 @@ Jos haluat muuttaa DIA:ta tai huippua, lisää uusi insuliini **+**-painikkeella
 **AAPS** v4:ssä client ja pääpuhelin **yhdistetään pariksi** kerran, ja jokainen komento allekirjoitetaan. Pääpuhelin tarkistaa ja vahvistaa jokaisen komennon, ja client voi nyt myös annostella boluksen.
 
 - Jokaisella clientilla on **[rooli](#client-master-control-roles)**, joka rajoittaa, mitä se saa tehdä.
-- Kun client-ohjaus on päällä, pääpuhelin on **[kovennetussa tilassa](#client-master-control-hardened-mode)**: suoraan Nightscoutiin (verkkosivustolla, muissa sovelluksissa) kirjoitettuja hoitoja ja muutoksia ei enää oteta käyttöön.
+- Suoraan Nightscoutiin (verkkosivustolla, muissa sovelluksissa) kirjoitettuja hoitoja ja muutoksia ei enää oteta käyttöön, katso [Pääpuhelin vain lähettää tietoja Nightscoutiin](#v4changes-nightscout-upload-only).
 - Jokainen client saa **[oman Nightscout-käyttötunnisteen](#client-master-control-own-token)**, jossa on vain sen tarvitsemat oikeudet.
 
 ```{admonition} What you need to do
 :class: important
-Yhdistä jokainen **AAPSClient** pariksi pääpuhelimen kanssa: katso [Master ↔ Client -ohjaus](#client-master-control). Kun pääpuhelimessa on admin-käyttötunniste, pääpuhelin näyttää QR-koodin, joka määrittää clientin ja yhdistää sen pariksi yhdellä skannauksella. Jos syötit aiemmin hoitoja Nightscout-verkkosivustolla, syötä ne nyt sen sijaan pariksi yhdistetyllä clientilla.
+Kytke pääpuhelimessa päälle **Salli client-ohjaus** (se on oletuksena pois). Yhdistä jokainen **AAPSClient** pariksi pääpuhelimen kanssa: katso [Master ↔ Client -ohjaus](#client-master-control). Kun pääpuhelimessa on admin-käyttötunniste, pääpuhelin näyttää QR-koodin, joka määrittää clientin ja yhdistää sen pariksi yhdellä skannauksella. Jos syötit aiemmin hoitoja Nightscout-verkkosivustolla, syötä ne nyt sen sijaan pariksi yhdistetyllä clientilla.
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## Pääpuhelin vain lähettää tietoja Nightscoutiin
+
+{bdg-info}`AAPS 4.0.2+`
+
+**AAPS** 4.0.1:een asti saatoit valita NSClient-asetuksissa, mitä **AAPS** lähettää Nightscoutiin ja mitä se ottaa sieltä. Kun client-ohjaus oli päällä, pääpuhelin oli *kovennetussa tilassa* eikä ottanut muutoksia Nightscoutista.
+
+**AAPS** 4.0.2:sta alkaen pääpuhelin toimii vain tällä tavalla:
+
+- Pääpuhelin **lähettää** kaikki tietonsa Nightscoutiin, myös verensokerin. Asetukset ”**Lähetä tiedot NS:ään**”, ”**Lähetä verensokeritiedot NS:ään**” (verensokerilähteessä), kaikki ”**Vastaanota ... NS:stä**” -asetukset ja ”**Käytä websocketeja**” on poistettu.
+- Se ottaa Nightscoutista vain verensokerin (kun sen verensokerilähde on **NSClient BG**), ruokaluettelon ja **täyden synkronoinnin** tiedot. Nightscout-verkkosivustolla tai muissa sovelluksissa tehtyjä hoitoja, tilapäisiä tavoitteita, profiilimuutoksia, käyttötilan muutoksia ja poistoja ei oteta käyttöön.
+- **Salli client-ohjaus** on oletuksena **pois**, myös yksinkertaisessa tilassa. Se on kohdassa **Hallinta → Valtuutetut clientit** ja NSClient-asetusten kohdassa **Etäohjaus**. Jos pääpuhelimessa on jo pariksi yhdistettyjä clienteja, se pysyy päällä.
+- Pääpuhelin pitää websocketin auki vain, kun **Salli client-ohjaus** on päällä tai sen verensokerilähde on Nightscout. Muuten se tarkistaa Nightscoutin 5 minuutin välein, eikä Nightscoutin hälytyksiä ja tiedotteita näytetä.
+- **Täysi synkronointi** ottaa vain tiedot, jotka **AAPS**-master on kirjoittanut Nightscoutiin. Muiden sovellusten tietoja ja vanhan Nightscout API v1:n kautta kirjoitettuja tietoja (esimerkiksi **NSClient (v1)** tai Nightscoutin profiilieditori) ei oteta. Jos haluat ottaa kaiken kerran, laita tyhjä tiedosto nimeltä `full_sync_all` kansioon `AAPS/extra` ennen kuin käynnistät toiminnon **Täysi synkronointi**. Katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode).
+- **AAPSClient** ottaa kaiken Nightscoutista, kuten ennenkin.
+
+Päivityksen jälkeen **AAPS** ja **AAPSClient** näyttävät kerran ilmoituksen, joka selittää muutoksen. Uusi asennus ei näytä sitä.
+
+```{admonition} What you need to do
+:class: important
+Jos olet aiemmin syöttänyt hoitoja, tilapäisiä tavoitteita tai profiilimuutoksia Nightscout-verkkosivustolla tai muissa sovelluksissa, käytä sen sijaan pariksi yhdistettyä **AAPSClientia**: kytke pääpuhelimessa päälle **Salli client-ohjaus** ja yhdistä client pariksi, katso [Master ↔ Client -ohjaus](#client-master-control).
+```
+
+---
+
+(v4changes-food-sync)=
+## Ruoka jaetaan Nightscoutin kautta
+
+{bdg-info}`AAPS 4.0.2+`
+
+**AAPS** 4.0.1:een asti ruokaluettelo tuli Nightscoutista vain toiminnolla **Täysi synkronointi**, eikä **AAPS**:ssä tehty ruokamuutos mennyt Nightscoutiin.
+
+**AAPS** 4.0.2:sta alkaen:
+
+- Nightscoutissa lisätty tai muutettu ruoka tulee **AAPS**:ään ilman **täyttä synkronointia**.
+- Pääpuhelin lähettää ruokamuutoksensa Nightscoutiin. Se on ainoa puhelin, joka kirjoittaa ruokia Nightscoutiin.
+- Pariksi yhdistetty **AAPSClient**, jonka rooli on **Omainen** tai korkeampi, muuttaa ruokia pääpuhelimen kautta samalla tavalla kuin muitakin tietoja. Kun clientia ei ole yhdistetty pariksi, se ei saa yhteyttä pääpuhelimeen tai sillä on alempi rooli, sen ruokaluettelo on vain luku -tilassa.
+- Ruoka, joka poistetaan Nightscoutissa (ei **AAPS**:ssä), voi jäädä pääpuhelimeen. Poista ruoat **AAPS**:ssä.
+- **AAPS** vaatii Nightscoutin version **15.0.9** tai uudemman. Jos Nightscout on vanhempi, **AAPS**:ssä tehty muutos voi epäonnistua, jos ruoka on luotu Nightscoutin ruokaeditorissa, ja ruokaeditori näyttää edelleen ruoat, jotka **AAPS** on poistanut. **AAPS** näyttää silloin ilmoituksen *”Nightscout … ei ole tuettu”*. Synkronointi jatkuu.
+
+```{admonition} What you need to do
+:class: important
+Päivitä Nightscout-sivustosi versioon 15.0.9 tai uudempaan ennen kuin päivität **AAPS**:n, katso [sivustosi päivittäminen](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

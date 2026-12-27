@@ -28,7 +28,7 @@ Ana ekrandaki yKarb: **AKRB** alanındaki parantez içindeki sayı henüz gelece
 
 | Tür                    | Tipik yiyecekler (uygulamadaki örnekler)                                                                                      | Şimdiki karbonhidrat (bolus için kullanılır) | Eklenen yKarb                                |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| **Ekmek** (varsayılan) | Ekmek, tuzlu hamur işleri, yoğurt, meyve, patates, pirinç, yulaf ezmesi, sebzeler                                             | %100                                         | None                                         |
+| **Ekmek** (varsayılan) | Ekmek, tuzlu hamur işleri, yoğurt, meyve, patates, pirinç, yulaf ezmesi, sebzeler                                             | %100                                         | Hiçbiri                                      |
 | **Kek**                | Mantılar, makarnalar, karbonhidrat ve yağ açısından zengin Asya yemekleri, tatlı ve mayalı hamur işleri, tahıllar, bal, reçel | %90                                          | %20, 60 dakika sonra başlar, 2 saate yayılır |
 | **Pizza**              | Lazanya, pizza, hamburger, patates kızartması, fırın patates, cips                                                            | %80                                          | %35, 60 dakika sonra başlar, 3 saate yayılır |
 

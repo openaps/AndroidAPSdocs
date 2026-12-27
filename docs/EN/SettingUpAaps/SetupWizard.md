@@ -261,15 +261,13 @@ Go back to the list of plugins and press "**NEXT**" to go to the next screen.
 
 From **AAPS** version 4, client devices running **AAPSClient** can be **paired** with this phone (the **master**) and control it with signed commands sent over Nightscout. This is the new recommended way to control **AAPS** remotely — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for the full explanation and setup.
 
-There is nothing you have to configure on this screen now. Client control is **off** until you turn it on in **Manage → Authorized clients**, and you can pair clients there at any time later: you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
+There is nothing you have to configure on this screen now; you can pair clients at any time later from **Manage → Authorized clients**. Client control is off until you turn on **Allow client control** there. Then you add a client with a **QR code** (it sets up Nightscout on the client too) or with a **PIN**, and give it a **role**.
 
 - "**Authorized clients**" — manage the paired client devices allowed to control this master.
 
-Below the button, the screen explains how this phone uses Nightscout: it uploads all its data, and it takes changes from other phones only through client control. Treatments, temp targets or profile changes made in Nightscout (on the website or in other apps) are not taken — see [What the main phone takes from Nightscout](#client-master-control-hardened-mode).
-
+The screen also explains what this phone does with Nightscout: it takes changes from other phones only through client control, not from the Nightscout website or other apps, and it uploads all its data to Nightscout. To load the history on a new phone, use **Full sync** in NSClient. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 ![Client control](../images/setup-wizard/Wizard-ClientControl.png)
-
 
 Press "**NEXT**" to go to the next screen.
 
@@ -336,7 +334,7 @@ Many sources are available — scroll through the list and select the one you us
 
 ![BG Source](../images/setup-wizard/Wizard-BGSource.png)
 
-Once you select a source, its card expands and shows two buttons: "**Settings**" to adjust how the data is received, and "**Open plugin**" to open the source's own screen. In the example below, **BYODA** is selected. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
+Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". In the example below, **BYODA** is selected. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
 
 ![BG Source settings](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

@@ -1,25 +1,25 @@
 # Căutarea în documentație
 
-The documentation contains a lot of information. If you are looking for a specific topic, term or setting, using the search feature is often faster than browsing through the menu.
+Documentația conține multe informații. Dacă căutați un anumit subiect, termen sau o anumită setare, funcția de căutare este adesea mai rapidă decât navigarea prin meniu.
 
-## How to search
+## Cum să căutați
 
 Caseta de căutare se află în partea de sus a panoului de navigare, în partea stângă a ecranului.
 
 ```{note}
-On smaller screens (such as a phone) the navigation panel is hidden. Tap the menu (☰) icon in the top left corner to open it and reveal the search box.
+Pe ecrane mai mici (cum este cel al telefonului), panoul de navigare este ascuns. Apăsați pictograma meniului (☰) din colțul din stânga sus pentru a-l deschide și a afișa caseta de căutare.
 ```
 
-1. Type one or more keywords into the search box.
-2. Press `Enter` or tap the search icon.
-3. A results page opens, listing every page where your keywords appear. Click a result to jump to the matching page.
+1. Scrieți unul sau mai multe cuvinte cheie în caseta de căutare.
+2. Apăsați `Enter` sau apăsați pictograma de căutare.
+3. Se deschide o pagină de rezultate, care listează fiecare pagină în care apar cuvintele dumneavoastră cheie. Faceți clic pe un rezultat pentru a trece la pagina corespunzătoare.
 
 ## Sfaturi pentru rezultate mai bune
 
 - Folosiți termeni specifici (de exemplu `temp target` sau `autosens`), nu propoziții întregi.
-- Searching with several keywords returns the pages containing those words. Start broad and add keywords to narrow the results.
-- The search only covers the language and version of the documentation you are currently reading. If you cannot find something, try switching to the English version, which is the most complete (see [Change language and version](./ChangeLanguageVersion.md)).
+- Căutarea cu mai multe cuvinte cheie returnează paginile care conțin acele cuvinte. Începeți cu o căutare largă și adăugați cuvinte cheie pentru a restrânge rezultatele.
+- Căutarea acoperă doar limba și versiunea documentației pe care o citiți în prezent. Dacă nu găsiți ceva, încercați să treceți la versiunea în engleză, care este cea mai completă (consultați [Schimbarea limbii și a versiunii](./ChangeLanguageVersion.md)).
 
 ```{note}
-The search index is built automatically. Very recently added content may take some time to become searchable.
+Indexul de căutare este construit automat. Conținutul adăugat foarte recent poate avea nevoie de ceva timp până devine căutabil.
 ```

@@ -30,7 +30,7 @@ Esta opção usa um modelo estatístico para estimar continuamente o seu valor r
 
 Também pode mudar o método de suavização automaticamente, por exemplo conforme a idade do sensor, com a [ação de Automatização](#automations-automation-action) **Alterar suavização**.
 
-|               |  Exponencial   |  Average   | Sem suavização |
+|               |  Exponencial   |   Média    | Sem suavização |
 | ------------- |:--------------:|:----------:|:--------------:|
 | G5/G6/ONE     | Se tiver ruído |            |  Recomendado   |
 | G7/ONE+/Stelo | Se tiver ruído | Se estável |                |
@@ -39,6 +39,6 @@ Os sensores Libre têm ruído e podem precisar de suavização. Ao usar a ligaç
 
 | Sensor / Fonte de dados | Juggluco | xDrip direto | xDrip bridge | xDrip app modificada |
 | ----------------------- |:--------:|:------------:|:------------:|:--------------------:|
-| Libre 1/14 dias/Pro     |   N/D    |     N/D      |   Average    |         N/D          |
-| Libre 2/2+ (UE)         | Average  |     None     |   Average    |         None         |
-| Libre 2/2+/3/3+         | Average  |     N/D      |     N/D      |         None         |
+| Libre 1/14 dias/Pro     |   N/D    |     N/D      |    Média     |         N/D          |
+| Libre 2/2+ (UE)         |  Média   |    Nenhum    |    Média     |        Nenhum        |
+| Libre 2/2+/3/3+         |  Média   |     N/D      |     N/D      |        Nenhum        |

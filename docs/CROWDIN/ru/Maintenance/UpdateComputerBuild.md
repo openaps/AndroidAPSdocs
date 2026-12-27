@@ -2,7 +2,7 @@
 
 ## Постройте сами вместо скачивания
 
-**AAPS** is not available to download, due to regulations concerning medical devices. Построить приложение для собственного использования вполне законно, но передавать копию другим не разрешается! Подробности смотрите на странице [Часто задаваемые вопросы по работе ИПЖ](../UsefulLinks/FAQ.md).
+**AAPS** недоступен для скачивания из-за законодательства, касающегося медицинских устройств. Построить приложение для собственного использования вполне законно, но передавать копию другим не разрешается! Подробности смотрите на странице [Часто задаваемые вопросы по работе ИПЖ](../UsefulLinks/FAQ.md).
 
 ```{note}
 Если вы хотите собрать **AAPS** на новом компьютере: скопируйте резервную копию файла хранилища ключей на новый компьютер. Затем выполните [первую сборку **AAPS**](../SettingUpAaps/BuildingAaps.md) вместо этого руководства. Разница только в том, что вместо создания нового хранилища ключей вы можете выбрать то, которое скопировали на новый компьютер.
@@ -17,7 +17,7 @@
 
 Если возникнут проблемы, смотрите отдельную страницу [Устранение неполадок Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
 
-### Export your settings
+### Экспорт настроек
 
 Экспортируйте настройки из текущей версии **AAPS** на телефоне. Возможно, это не потребуется, но лучше обезопасить себя, чем потом жалеть.
 
@@ -28,19 +28,19 @@
 Минимальная нужная версия описана в [инструкциях по сборке](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Если ваша версия старее, сначала [обновите Android Studio](#Building-APK-install-android-studio)!
 
 (Update-to-new-version-update-your-local-copy)=
-### Update your local copy
+### Обновление локальной копии
 
-* Open your existing AAPS project with Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* Откройте существующий проект AAPS при помощи Android Studio. Может потребоваться выбрать проект. (дважды) нажмите на проект AAPS.
 
-  ![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
+  ![Android Studio - Выберите проект](../images/update/01_ProjectSelection.png)
 
 * В строке меню Android Studio выберите Git -> Fetch
 
    ![Меню Android Studio - Git - Fetch](../images/update/02_GitFetch.png)
 
-* You will see a message in the lower right corner that Fetch was successful.
+* Вы увидите сообщение в правом нижнем углу, что выборка прошла успешно.
 
-   ![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
+   ![Меню Android Studio - Git - Успешное получение](../images/update/03_GitFetchSuccessful.png)
 
 * Теперь в строке меню выберите Git -> Pull
 
@@ -48,19 +48,19 @@
 
 * Оставьте все параметры как есть (origin/master) и выберите Pull
 
-   ![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+   ![Android Studio - Git - Диалог Pull](../images/update/05_GitPullOptions.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. По окончании появится сообщение об успехе.
+* Подождите, пока идет загрузка, вы увидите информацию о процессе в нижней панели. По окончании появится сообщение об успехе.
 
   ```{note}
   Обновленные файлы могут отличаться! Это не признак проблемы.
   ```
 
-   ![Android Studio - Pull successful](../images/update/06_GitPullSuccess.png)
+   ![Android Studio - Pull успешно](../images/update/06_GitPullSuccess.png)
 
 * Запустится Gradle Sync, чтобы скачать некоторые зависимости. Дождитесь завершения процесса.
 
-  ![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
+  ![Android Studio - Синхронизация Gradle](../images/studioSetup/40_BackgroundTasks.png)
 
 ### Проверьте версию JVM
 

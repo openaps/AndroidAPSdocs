@@ -397,7 +397,7 @@ Kokeile ensin pumppunäkymän **Nollaa RileyLink** -painiketta (katso pumppusi s
 
 #### Nightscout-sivustolla syöttämiäni hoitoja ei oteta käyttöön
 
-Kyseessä on [kovennettu tila](#client-master-control-hardened-mode). Kun client-ohjaus on päällä – aina yksinkertaisessa tilassa – **AAPS** ottaa vastaan muutoksia vain pariksi yhdistetyiltä clienteilta, ei Nightscout-sivustolta eikä muista sovelluksista. Syötä ne sen sijaan pariksi yhdistetyssä **AAPSClient**-sovelluksessa.
+**AAPS** ottaa vastaan muutoksia vain pariksi yhdistetyiltä clienteilta, ei Nightscout-verkkosivustolta eikä muista sovelluksista (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)). Syötä ne sen sijaan pariksi yhdistetyssä **AAPSClient**-sovelluksessa.
 
 ### Hälytykset ja varoitukset
 

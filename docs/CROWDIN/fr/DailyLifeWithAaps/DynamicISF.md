@@ -121,7 +121,20 @@ Valeur de **glycémie** sous laquelle l'insuline est arrêtée (arrêt glycémie
 
 ### DynamicISF ajuste la sensibilité
 
-Ce paramètre (*« Ajuster les calculs de sensibilité avec DynamicISF »*) remplace Autosens et utilise le rapport **DTQ** des dernières 24 h / **DTQ** sur 7 jours comme base pour augmenter ou diminuer le débit basal, de la même manière qu'Autosens standard. Cette valeur calculée sert aussi à ajuster la cible, si les options d'ajustement de la cible selon la sensibilité sont activées. Contrairement à Autosens, cette option n'ajuste pas les valeurs de **SI**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Avec la SI dynamique, la **SI** est toujours calculée dynamiquement à partir de la **DTQ** et de la glycémie actuelle, que ce paramètre soit activé ou non.
+
+Ce paramètre (*"Ajuster les calculs de sensibilité avec DynamicISF"*) remplace Autosens pour le basal et la cible uniquement. Il utilise le rapport entre la **DTQ** des dernières 24 h et la **DTQ** moyenne sur 7 jours pour augmenter ou diminuer le débit basal, de la même façon qu'Autosens. Si les options d'ajustement de la cible selon la sensibilité sont activées, ce rapport ajuste aussi la cible.
+
+Le rapport n'est pas appliqué à la **SI**, car la formule de la SI dynamique utilise déjà la **DTQ**. L'appliquer à nouveau compterait deux fois le même changement de sensibilité.
+
+Quand ce paramètre est désactivé, ni le basal ni la cible ne sont ajustés selon la sensibilité. Autosens reste désactivé tant que la SI dynamique est active.
+
+Si aucune insuline n'a été injectée au cours des dernières 24 heures (par exemple, la pompe était arrêtée ou en débit basal temporaire à zéro pendant une journée entière), la **DTQ** sur 24 h est de 0. Dans ce cas, aucun ajustement n'est fait et la boucle continue de fonctionner.
+
+```{admonition} High-carb days
+:class: note
+Une journée avec plus de glucides que d'habitude augmente la **DTQ** sur 24 h. Le rapport interprète alors cela comme une résistance et augmente le basal, même si votre sensibilité n'a pas réellement changé.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Points à prendre en compte avant d'activer la SI dynamique

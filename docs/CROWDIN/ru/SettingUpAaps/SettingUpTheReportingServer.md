@@ -45,7 +45,7 @@ Tidepool доступен в **AAPS** начиная с версии 3.2, кот
 ```{admonition} Tidepool with **AAPS** is only for reporting
 :class: danger
 Так как при использовании **AAPS** между поступлением данных и их показом в отчетах проходит три часа, Tidepool не подходит для передачи информации опекунам в реальном времени.  
-On the other hand, Tidepool can be a great solution for sharing reports with a patient's endocrinologist if Nightscout is not an accepted solution.  
+С другой стороны, Tidepool может быть отличным решением для обмена отчетами с эндокринологом, если последнего не устраивает Nightscout.  
 ```
 
 Tidepool – это проект с [открытым исходным кодом](https://github.com/tidepool-org). Он предлагает бесплатную учетную запись на серверах Tidepool.
@@ -54,7 +54,7 @@ Tidepool – это проект с [открытым исходным кодо�
 
 ```{admonition} **AAPS** has the uploader for Tidepool integrated
 :class: note
-Вам **не** нужно использовать приложение-загрузчик для Tidepool: **AAPS** сам загрузит данные о глюкозе крови, терапии и базале. You only need a personal account with Tidepool. Do not upload your data with the separate Tidepool uploader tool as it will lead to duplicate values.  
+Вам **не** нужно использовать приложение-загрузчик для Tidepool: **AAPS** сам загрузит данные о глюкозе крови, терапии и базале. Нужно только иметь персональную учетную запись на Tidepool. Не загружайте данные с помощью отдельного загрузчика Tidepool, так как это приведет к дублированию данных.  
 ```
 
 ## Следующий шаг

@@ -68,7 +68,7 @@ Uzun bir bağlantı kesintisinden (1 - 2 saat) sonra **AAPS**'in artık negatif 
 
 a) Pompayı **AAPS**'te tekrar bağlayın (kapalı döngü için griden yeşile) ve insülin vermeye yeniden başlamayı **AAPS**'e bırakın
 
-_or_
+_veya_
 
 b) Daha agresif olmak istiyorsanız (örneğin hiperglisemiye doğru gidiyorsanız), hesaplanan eksik insülini hemen bolus olarak vermek için [Bolus sihirbazı](#aaps-screens-bolus-wizard)nı açıp sıfır karbonhidrat için bolus yapabilirsiniz.
 

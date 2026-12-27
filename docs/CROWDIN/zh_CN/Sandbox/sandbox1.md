@@ -11,14 +11,14 @@ orphan: true
 ```
 
 ```{danger}
-Here is danger on the road.
+这里的路上有危险。
 ```
 
 Test for Setup
 
-"The number 42 is, in The Hitchhiker's Guide to the Galaxy by Douglas Adams, the "Answer to the Ultimate Question of Life, the Universe, and Everything," calculated by an enormous supercomputer named Deep Thought over a period of 7.5 million years." - [Wikipedia](https://en.wikipedia.org/wiki/42_(number)).
+“在道格拉斯·亚当斯的《银河系漫游指南》中，数字 42 是‘生命、宇宙以及任何事情的终极答案’，由一台名为 Deep Thought（深思）的巨型超级计算机花了 750 万年计算得出。” - [Wikipedia](https://en.wikipedia.org/wiki/42_(number)).
 
-This is an internal sandbox file for the documentation team to test
+这是一个内部沙盒文件，供文档团队测试
 
 1. markdown syntax and
 
@@ -26,9 +26,9 @@ This is an internal sandbox file for the documentation team to test
     1. CROWDIN translation and
     2. Read The Docs deployment.
 
-You can directly jump from here to the second label in this file - ["Jump"](#this-is-another-test) or [tag jump](#sandbox1-this-is-another-test).
+您可以从这里直接跳转到本文件中的第二个标签：[“跳转”](#this-is-another-test)或[标签跳转](#sandbox1-this-is-another-test)。
 
-And you can jump to the first label too - ["Jump"](#this-is-a-test) or [tag jump](#sandbox1-this-is-a-test).
+您也可以跳转到第一个标签：[“跳转”](#this-is-a-test)或[标签跳转](#sandbox1-this-is-a-test)。
 
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
 
@@ -54,7 +54,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 
 位于[无名之地](#sandbox1-in-the-middle-of-nowhere)中间的标签 而这是指向 [](#sandbox1-this-is-another-test) 的标签，它应显示其名称
 
-Links with anchor:
+带锚点的链接：
 - [how long will it take?](#preparing-how-long-will-it-take)
 - [NSClient settings in Preferences](#Preferences-nsclient).
 - [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4

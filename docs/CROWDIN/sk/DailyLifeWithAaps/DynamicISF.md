@@ -121,7 +121,20 @@ Hodnota **glykémie**, pod ktorou sa podávanie inzulínu zastaví (ochrana pred
 
 ### DynamicISF upravuje citlivosť
 
-Toto nastavenie (*„Upraviť výpočty citlivosti pri použití DynamicISF“*) nahrádza Autosens a ako základ na zvyšovanie a znižovanie bazálnej dávky používa pomer **TDD** za posledných 24 h / **TDD** za 7 dní, rovnako ako štandardný Autosens. Táto vypočítaná hodnota sa používa aj na úpravu cieľa, ak sú povolené možnosti úpravy cieľa podľa citlivosti. Na rozdiel od funkcie Autosens táto možnosť neupravuje hodnoty **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+S DynamicISF sa **ISF** vždy počíta dynamicky z **TDD** a aktuálnej glykémie, či je toto nastavenie zapnuté, alebo vypnuté.
+
+Toto nastavenie (*„Upraviť výpočty citlivosti pri použití DynamicISF“*) nahrádza Autosens iba pre bazál a cieľ. Používa pomer **TDD** za posledných 24 h k priemernej **TDD** za 7 dní a podľa neho zvyšuje alebo znižuje bazálnu dávku, rovnako ako to robí Autosens. Ak sú zapnuté možnosti úpravy cieľa podľa citlivosti, tento pomer upravuje aj cieľ.
+
+Na **ISF** sa pomer nepoužije, pretože vzorec DynamicISF už **TDD** používa. Keby sa použil znova, rovnaká zmena citlivosti by sa započítala dvakrát.
+
+Keď je toto nastavenie vypnuté, bazál ani cieľ sa podľa citlivosti neupravujú. Autosens zostáva vypnutý, kým je DynamicISF aktívna.
+
+Ak za posledných 24 hodín nebol podaný žiadny inzulín (napríklad pumpa bola celý deň vypnutá alebo na nulovom dočasnom bazáli), **TDD** za 24 h je 0. V takom prípade sa žiadna úprava nevykoná a okruh beží ďalej.
+
+```{admonition} High-carb days
+:class: note
+Deň s väčším množstvom sacharidov než zvyčajne zvýši **TDD** za 24 h. Pomer to potom vyhodnotí ako rezistenciu a zvýši bazál, aj keď sa vaša citlivosť v skutočnosti nezmenila.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Na čo dbať pri aktivácii dynamickej ISF

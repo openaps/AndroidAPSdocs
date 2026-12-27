@@ -8,7 +8,7 @@ Gliukozės tikslas, ypač trumpalaikis (trunkantis mažiau nei 4 valandas), neb�
 
 Laikinuosius tikslus galima nustatyti šiame intervale:
 
-|                    | Temporary target         |
+|                    | Laikinas tikslas         |
 | ------------------ | ------------------------ |
 | Mažiausia reikšmė  | 4 mmol/l arba 72 mg/dL   |
 | Didžiausia reikšmė | 10 mmol/l arba 180 mg/dL |

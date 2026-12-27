@@ -58,7 +58,7 @@ Actions that can be triggered from a client: **bolus**, **carbs / eCarbs**, **te
 - The **master** runs the normal `full` **AAPS** build and is connected to your pump.
 - The **master** uses **NSClientV3** with your Nightscout and is showing *connected*. Give it an **admin token** of your Nightscout: with it the master can make a token of its own for each client and show it to the client as a QR code.
 - The **client** runs **[AAPSClient](AapsClient.md)** (or **AAPSClient2** / **AAPSClient3** for further patients — see [About AAPSClient, AAPSClient2 and AAPSClient3](#remotecontrol-aapsclient-versions)). It must use the **same** Nightscout. If you set it up with the master's QR code, the client gets its Nightscout address and token from the master; otherwise set up **NSClientV3** on it yourself first.
-- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. There is no websocket switch any more: a client always keeps a websocket connection to Nightscout open, and the master keeps one open while **Allow client control** is on. Your Nightscout host must support websockets.
+- Websockets are **mandatory** for remote control from **AAPSClient**, on both phones. A command is only valid for a few seconds: without websockets it fails instead of arriving late. A client always uses a websocket. The master uses one while **Allow client control** is on. Your Nightscout host must support websockets.
 ```
 
 Pairing and synchronization are two different things:
@@ -75,9 +75,7 @@ Pairing and synchronization are two different things:
 
 On the master, open the **Manage** screen and choose **Authorized clients**.
 
-Turn on **Allow client control**. It is **off** by default, also in [Simple Mode](#preferences-simple-mode). This is the master's switch for all clients: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. While it is on, the master keeps a websocket connection to Nightscout open, which uses more battery. The same switch is also in **Settings → NSClientV3 → Remote control**.
-
-If you update from an earlier **AAPS** 4 version and already have paired clients, the switch stays on.
+Turn on **Allow client control** (it is **off** by default, also in [Simple Mode](#preferences-simple-mode)). This is the master kill-switch: with it off, no client can send commands, but your paired clients are kept so you can turn it back on later. The same switch is also in the NSClient settings, under **Remote control**. The **+** button is shown only while the switch is on.
 
 ![Authorized clients screen on the master](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -131,7 +129,7 @@ You can scan the master's QR code in two places:
 
 The first time, **AAPSClient** asks for the **camera** permission. If you refuse it, the screen says that the camera is needed, and you can allow it with **Try again** or pair with the PIN instead.
 
-Point the camera at the code. The client shows what the code does — the Nightscout address and, for a code that pairs, the master it pairs with — and asks "**Use this code?**". Tap **Use**: the client turns on **NSClientV3**, replaces its Nightscout address and token with the ones from the code and turns on websockets. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
+Point the camera at the code. The client shows what the code does — the Nightscout address and, for a code that pairs, the master it pairs with — and asks "**Use this code?**". Tap **Use**: the client turns on **NSClientV3**, and replaces its Nightscout address and token with the ones from the code. A code that pairs also pairs the phone; it says hello to the master as soon as it has connected to Nightscout.
 
 ![The client's Set up from the master wizard step](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -176,7 +174,7 @@ Each paired client has a **role**. The master checks it for every command, and t
 |---|---|
 | **Read-only** | only show data. It stays paired, so it is ready when you give it a higher role. |
 | **Meals** | give a bolus, use the bolus wizard and QuickWizard, enter carbs, and stop a running bolus. Carbs entered here can make the loop give more insulin. |
-| **Caregiver** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations and removing records. It cannot change settings or presets. |
+| **Caregiver** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. It cannot change settings or presets. |
 | **Admin** | do everything, settings and presets included (QuickWizard, temp target presets, scenes, profiles, automation, insulin). |
 
 The **(i)** at the top of the **Authorized clients** screen shows the same explanation. On the client, **Manage → Pair with master** shows the phone's own role.
@@ -186,21 +184,21 @@ The **(i)** at the top of the **Authorized clients** screen shows the same expla
 (client-master-control-hardened-mode)=
 ## What the master takes from Nightscout
 
-The master only **uploads** to Nightscout. Changes from another phone reach it only through client control. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps.
+The master takes changes only from paired clients. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
-This is always so, whether **Allow client control** is on or off. Earlier **AAPS** 4 versions called it *hardened mode* and applied it only while client control was on. The settings that chose what **AAPS** uploads to Nightscout and receives from it ("Upload data to NS", the "Receive … from NS" switches) are gone.
-
-- The master **uploads** all its data to Nightscout, BG included.
-- If the master gets its **BG from Nightscout** (BG source **NSClient BG**), it still takes BG from there.
-- To load the history on a **new** master, use **Full synchronization** in **NSClientV3** — see [Full synchronization](#Preferences-nsclient-full-sync).
+- The master always **uploads** all its data to Nightscout, BG included.
+- If the master gets its **BG from Nightscout** (BG source **NSClient**), it takes BG from there, but no calibrations.
+- It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
+- To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
+- If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
 - [SMS commands](SMSCommands.md) are not affected.
-- A **client** takes everything from Nightscout, as before, and always keeps websockets on.
 
-After the update to this version, NSClient shows a notification that explains this change, on the master and on each client. It comes back at every start of the app until you tap **OK**.
+A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
 
-```{admonition} Why only signed changes
+```{admonition} Why
 :class: note
-Everything a paired client sends is signed, checked and confirmed by the master. A treatment typed into the Nightscout website is not: anybody with write access to your Nightscout could add it. So only signed commands can change what the master does.
+Everything a paired client sends is signed, checked and confirmed by the master. A treatment typed into the Nightscout website is not: anybody with write access to your Nightscout could add it. This way only signed commands can change what the master does.
 ```
 
 ---
@@ -320,7 +318,7 @@ Because the master is the authority for the stored value, editing a master-contr
 - **Every command is signed** (HMAC). The master rejects anything whose signature does not match a paired client.
 - **Replay is prevented** by a per-client monotonic counter, and every command **expires** after a short time-to-live.
 - **Least rights in Nightscout**: each client has its [own Nightscout token](#client-master-control-own-token), which can only read and write to the client-control channel. Once it has used it, the master takes its commands only with that token. Removing the client deletes it.
-- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode).
+- **Only signed changes**: the master ignores therapy changes typed directly into Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)).
 - **The master signs what it shares**: the settings, the client list and the "master is alive" sign that the master puts in Nightscout for its clients carry the master's signature. A client takes them only when the signature is the master's, so another client's token cannot change them. The client learns the master's key when it pairs, or from the QR code for a phone that only reads Nightscout. A refused document shows in the NSClient log as "*✕ SETTINGS … refused*".
 - **You stay in control**: give each client the [role](#client-master-control-roles) it needs, revoke a client with one tap, or disable everything with **Allow client control**.
 ```
@@ -387,7 +385,7 @@ Check that:
 
 - the master phone is awake and **AAPS** is running,
 - both phones are connected in **NSClientV3**, to the same Nightscout site,
-- **websockets** are enabled on both phones.
+- **Allow client control** is on, on the master: only then does the master keep a websocket open.
 
 Websockets are **mandatory** for remote control from **AAPSClient**. If the websocket connection keeps dropping, remote control does not work. See [Troubleshooting NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -397,7 +395,7 @@ The master checks every command again against its current state: for example, th
 
 **Treatments entered on the Nightscout website are not applied**
 
-This is intended: the master only uploads to Nightscout — see [What the master takes from Nightscout](#client-master-control-hardened-mode). Enter them on a paired client instead.
+This is expected: the master does not take changes from Nightscout (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Enter them on a paired client instead.
 
 ### Nightscout tokens and settings
 

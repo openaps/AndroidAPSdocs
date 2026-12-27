@@ -32,11 +32,11 @@ Be **profilio**, taip pat turite nustatyti savo **insuliną** per **Valdymas →
 
 Daugiau informacijos apie **profilį** rasite [jam skirtame puslapyje](../SettingUpAaps/YourAapsProfile.md).
 
-### Phone
+### Telefonas
 
 Žr. puslapį [Telefonai](../Getting-Started/Phones.md).
 
-### Insulin pump
+### Insulino pompa
 
 Žr. puslapį [Suderinamos pompos](../Getting-Started/CompatiblePumps.md).
 
@@ -80,7 +80,7 @@ Naudotojai sudaro [išbandytų telefonų ir laikrodžių sąrašą](#Phones-list
 
 Net jei programėlės xDrip nenaudojate kaip **glikemijos šaltinio**, vis tiek galite ją naudoti, pavyzdžiui, aliarmams arba kitokiam gliukozės rodymui. Galite turėti tiek aliarmų, kiek norite, nurodyti laiką, kada aliarmas turi būti aktyvus, pasirinkti, ar jis gali nepaisyti begarsio režimo, ir pan. Šiek tiek informacijos apie xDrip rasite [čia](../CompatibleCgms/xDrip.md). Atminkite, kad šios programėlės dokumentacija ne visada naujausia, nes programėlė greitai keičiasi.
 
-## What to do while waiting for modules
+## Ką daryti laukiant modulių
 
 Kartais tenka palaukti, kol gaunate visus komponentus, kurių reikia uždarajam ciklui. Nesijaudinkite, laukdami galite padaryti daug. **Būtina** patikrinti ir (jei reikia) pakoreguoti valandines bazes (BR), insulino ir angliavandenių santykį (IA), jautrumo insulinui faktorius (JIF) ir kt. Atviras ciklas gali būti geras būdas išbandyti sistemą ir susipažinti su **AAPS**. Šiuo režimu **AAPS** pateikia gydymo rekomendacijas, kurias galite vykdyti rankiniu būdu.
 

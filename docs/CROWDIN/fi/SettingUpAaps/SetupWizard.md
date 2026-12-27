@@ -243,8 +243,6 @@ Paina ”**Nightscout URL**” ja kirjoita oman Nightscout-palvelimesi osoite (U
 
 Paina ”**Nightscoutin käyttötunniste**” ja kirjoita Nightscout-palvelimesi käyttötunniste (access token). Ilman tätä käyttötunnistetta yhteys ei toimi. Jos sinulla ei vielä ole sitä, katso raportointipalvelimen määrittämistä koskeva dokumentaatio.
 
-Jätä ”**Käytä websocketeja**” käyttöön, jotta yhteys Nightscoutiin toimii reaaliajassa. Websocket-yhteys on **pakollinen** etäohjauksessa **AAPSClient**-sovelluksesta, molemmissa puhelimissa.
-
 Muut osiot voi toistaiseksi jättää oletusasetuksiin. Ne kuvataan tässä, jotta tiedät myöhemmin, mistä ne löytyvät:
 
 **Hälytysasetukset** – Nightscoutin hälytykset, tiedotteet ja vanhojen tietojen raja-arvot. Jätä kytkimet toistaiseksi pois päältä; avaamme ne vain, jotta tiedät näistä vaihtoehdoista.
@@ -263,18 +261,13 @@ Palaa lisäosien luetteloon ja siirry seuraavaan näkymään painamalla ”**Seu
 
 **AAPS**-versiosta 4 alkaen **AAPSClient**-sovellusta käyttävät client-laitteet voidaan **yhdistää pariksi** tämän puhelimen (**master**) kanssa, ja ne voivat ohjata sitä Nightscoutin kautta lähetetyillä allekirjoitetuilla komennoilla. Tämä on uusi suositeltu tapa ohjata **AAPS**:ää etänä – katso täydellinen selitys ja käyttöönotto kohdasta [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
 
-Tässä näytössä sinun ei tarvitse nyt määrittää mitään; voit yhdistää client-laitteita milloin tahansa myöhemmin kohdasta **Hallinta → Valtuutetut clientit**. Siellä lisäät client-laitteen **QR-koodilla** (se määrittää Nightscoutin myös client-laitteeseen) tai **PIN-koodilla** ja annat sille **roolin**.
+Tässä näytössä sinun ei tarvitse nyt määrittää mitään; voit yhdistää client-laitteita milloin tahansa myöhemmin kohdasta **Hallinta → Valtuutetut clientit**. Client-ohjaus on pois, kunnes kytket siellä päälle **Salli client-ohjaus**. Sitten lisäät clientin **QR-koodilla** (se määrittää Nightscoutin myös clientiin) tai **PIN-koodilla** ja annat sille **roolin**.
 
 - ”**Valtuutetut clientit**” – hallitse yhdistettyjä client-laitteita, joilla on lupa ohjata tätä master-puhelinta.
-- ”**Tietojen vastaanotto Nightscoutista**” – suoraan Nightscoutiin syötettyjen hoitojen ja tietojen hyväksyminen (vanha, vähemmän turvallinen tapa) on nyt oletuksena pois päältä. Avaa nämä asetukset vain, jos tarvitset sitä edelleen, _esim._ tietojen syöttämiseen Nightscoutin tai kolmannen osapuolen sovellusten kautta.
 
-Kun client-ohjaus on jo käytössä – [yksinkertaisessa tilassa](#preferences-simple-mode) aina – tämä puhelin on [kovennetussa tilassa](#client-master-control-hardened-mode): se ottaa muutoksia vastaan vain yhdistetyiltä client-laitteilta, joten näytössä selitetään kovennettu tila eikä tarjota ”**Tietojen vastaanotto Nightscoutista**” -asetuksia.
+Näkymä kertoo myös, miten tämä puhelin käyttää Nightscoutia: se ottaa muutoksia muista puhelimista vain client-ohjauksen kautta, ei Nightscout-verkkosivustolta eikä muista sovelluksista, ja se lähettää kaikki tietonsa Nightscoutiin. Jos haluat ladata historian uuteen puhelimeen, käytä NSClientin toimintoa **Täysi synkronointi**. Katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode).
 
 ![Client-ohjaus](../images/setup-wizard/Wizard-ClientControl.png)
-
-”**Tietojen vastaanotto Nightscoutista**” avaa ”**Synkronointi**”-asetukset, joissa jokaisella Nightscoutista vastaanotettavalla tietotyypillä on oma kytkimensä:
-
-![Tietojen vastaanotto Nightscoutista -asetukset](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Siirry seuraavaan näkymään painamalla ”**Seuraava**”.
 
@@ -341,7 +334,7 @@ Lähteitä on monia – vieritä luetteloa ja valitse käyttämäsi lähde:
 
 ![Verensokerilähde](../images/setup-wizard/Wizard-BGSource.png)
 
-Kun valitset lähteen, sen kortti laajenee ja näyttää kaksi painiketta: ”**Asetukset**”, jolla säädetään tietojen vastaanottoa, ja ”**Avaa lisäosa**”, joka avaa lähteen oman näkymän. Alla olevassa esimerkissä on valittu **BYODA**. Joissakin lähteissä ei ole tässä vaiheessa mitään määritettävää, joten voit yleensä siirtyä suoraan seuraavaan näkymään:
+Kun valitset lähteen, sen kortti laajenee ja näyttää painikkeen ”**Avaa lisäosa**”, joka avaa lähteen oman näkymän. Jos lähteellä on asetuksia (esimerkiksi **xDrip+** tai **BYODA**), siinä näkyy myös ”**Asetukset**”. Alla olevassa esimerkissä on valittu **BYODA**. Joissakin lähteissä ei ole tässä vaiheessa mitään määritettävää, joten voit yleensä siirtyä suoraan seuraavaan näkymään:
 
 ![Verensokerilähteen asetukset](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

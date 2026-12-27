@@ -1,5 +1,5 @@
-(client-master-control)=
-# Controlo principal ↔ cliente (controlo remoto assinado)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Controlo principal ↔ cliente
 
 A partir da versão 4 do **AAPS**, um telefone de seguidor com o **AAPSClient** pode fazer muito mais do que *anunciar* tratamentos através do Nightscout: depois de **emparelhado** com o telefone principal, pode enviar **comandos assinados** que o telefone principal (o **master**) verifica, confirma e executa — incluindo administrar um **bólus de insulina** na bomba do telefone principal.
 
@@ -41,7 +41,7 @@ O que isto significa para si:
 - **Uma função para cada cliente**: decide o que cada cliente pode fazer, de *Só leitura* a *Admin* — veja [Funções dos clientes](#client-master-control-roles).
 - **Bólus de insulina a partir de um cliente**: o telefone principal administra-o na sua bomba e o cliente mostra o progresso da administração.
 - **Quem decide é o telefone principal**: limita cada ação de acordo com as suas próprias restrições e escreve a confirmação mostrada no cliente.
-- **Só os clientes emparelhados alteram a terapia**: enquanto o controlo pelos clientes estiver ligado, o telefone principal deixa de aceitar tratamentos ou alterações introduzidos diretamente no Nightscout — veja [Modo reforçado](#client-master-control-hardened-mode).
+- **Só os clientes emparelhados alteram a terapia**: o telefone principal não aceita tratamentos nem alterações introduzidos diretamente no Nightscout — veja [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode).
 - **Cada cliente recebe o seu próprio token do Nightscout**, só com os direitos de que um cliente precisa — veja [O token do Nightscout próprio do cliente](#client-master-control-own-token).
 - **Telefone principal offline**: as ações são bloqueadas com uma mensagem clara.
 - **Revogar um cliente** exige um só toque (por cliente); também pode usar o interruptor do telefone principal para parar todos os clientes.
@@ -57,7 +57,7 @@ Ações que podem ser iniciadas a partir de um cliente: **bólus**, **hidratos d
 - O **telefone principal** usa a compilação `full` normal do **AAPS** e está ligado à sua bomba.
 - O **telefone principal** usa o **NSClientV3** com o seu Nightscout e mostra *Ligado*. Dê-lhe um **token de administrador** do seu Nightscout: com ele, o telefone principal pode criar um token próprio para cada cliente e mostrá-lo ao cliente como código QR.
 - O **cliente** usa o **[AAPSClient](AapsClient.md)** (ou o **AAPSClient2** / **AAPSClient3** para outros doentes — veja [Sobre o AAPSClient, o AAPSClient2 e o AAPSClient3](#remotecontrol-aapsclient-versions)). Tem de usar o **mesmo** Nightscout. Se o configurar com o código QR do telefone principal, o cliente recebe o endereço e o token do Nightscout do telefone principal; caso contrário, configure primeiro o **NSClientV3** no cliente.
-- Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**, nos dois telefones. Um comando só é válido durante alguns segundos: sem websockets, falha em vez de chegar atrasado. Enquanto o controlo pelos clientes estiver ligado, o **AAPS** mantém os websockets ligados, no telefone principal e nos clientes emparelhados. O seu servidor (host) do Nightscout tem de suportar websockets.
+- Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**, nos dois telefones. Um comando só é válido durante alguns segundos: sem websockets, falha em vez de chegar atrasado. Um cliente usa sempre um websocket. O telefone principal usa um enquanto **Permitir controlo pelos clientes** está ligado. O seu servidor (host) do Nightscout tem de suportar websockets.
 ```
 
 Emparelhamento e sincronização são duas coisas diferentes:
@@ -74,7 +74,7 @@ Emparelhamento e sincronização são duas coisas diferentes:
 
 No telefone principal, abra o ecrã **Gerir** e escolha **Clientes autorizados**.
 
-Ligue **Permitir controlo pelos clientes** (está **desligado** por predefinição). Este é o interruptor geral: desligado, nenhum cliente pode enviar comandos, mas os seus clientes emparelhados são mantidos, para que o possa voltar a ligar mais tarde. Ligá-lo também liga o [Modo reforçado](#client-master-control-hardened-mode), mostrado como "*Modo reforçado ligado*", com um **(i)** que o explica. No [Modo simples](#preferences-simple-mode), o controlo pelos clientes está sempre ligado, por isso o interruptor não é mostrado.
+Ligue **Permitir controlo pelos clientes** (está **desligado** por predefinição, também no [Modo simples](#preferences-simple-mode)). Este é o interruptor geral: desligado, nenhum cliente pode enviar comandos, mas os seus clientes emparelhados são mantidos, para que o possa voltar a ligar mais tarde. O mesmo interruptor também está nas definições do NSClient, em **Controlo remoto**. O botão **+** só aparece enquanto o interruptor está ligado.
 
 ![Ecrã Clientes autorizados no telefone principal](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Pode ler o código QR do telefone principal em dois sítios:
 
 Na primeira vez, o **AAPSClient** pede a permissão da **câmara**. Se a recusar, o ecrã diz que a câmara é necessária, e pode permiti-la com **Tentar novamente** ou emparelhar com o PIN.
 
-Aponte a câmara para o código. O cliente mostra o que o código faz — o endereço do Nightscout e, num código que emparelha, o telefone principal com que emparelha — e pergunta "**Usar este código?**". Toque em **Usar**: o cliente liga o **NSClientV3**, substitui o seu endereço e token do Nightscout pelos do código e liga os websockets. Um código que emparelha também emparelha o telefone; este cumprimenta o telefone principal logo que se liga ao Nightscout.
+Aponte a câmara para o código. O cliente mostra o que o código faz — o endereço do Nightscout e, num código que emparelha, o telefone principal com que emparelha — e pergunta "**Usar este código?**". Toque em **Usar**: o cliente liga o **NSClientV3** e substitui o seu endereço e token do Nightscout pelos do código. Um código que emparelha também emparelha o telefone; este cumprimenta o telefone principal logo que se liga ao Nightscout.
 
 ![O passo Configurar a partir do telefone principal no assistente do cliente](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Os telefones configurados com **Código QR: só Nightscout** aparecem abaixo dos
 
 Cada cliente emparelhado tem uma **função**. O telefone principal verifica-a em cada comando, e o cliente mostra apenas o que a sua função permite. Uma nova função tem efeito imediato, sem emparelhar outra vez. As funções acumulam-se: cada uma pode fazer tudo o que a anterior pode.
 
-| Função         | O cliente pode                                                                                                                                                                                                                                                       |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Só leitura** | apenas mostrar dados. Continua emparelhado, por isso está pronto quando lhe der uma função superior.                                                                                                                                                                 |
-| **Refeições**  | dar um bólus, usar o assistente de bólus e o Assistente Rápido, introduzir hidratos de carbono e parar um bólus em curso. Os hidratos de carbono introduzidos aqui podem fazer o loop dar mais insulina.                                                             |
-| **Cuidador**   | fazer tudo o que um utilizador faz no **AAPS**: alvos temporários, trocas de perfil e de insulina, modo do loop, basal temporária, bólus prolongado, cenas, eventos do careportal, calibrações e remoção de registos. Não pode alterar definições nem predefinições. |
-| **Admin**      | fazer tudo, incluindo definições e predefinições (Assistente Rápido, predefinições de alvos temporários, cenas, perfis, automatização, insulina).                                                                                                                    |
+| Função         | O cliente pode                                                                                                                                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Só leitura** | apenas mostrar dados. Continua emparelhado, por isso está pronto quando lhe der uma função superior.                                                                                                                                                                                       |
+| **Refeições**  | dar um bólus, usar o assistente de bólus e o Assistente Rápido, introduzir hidratos de carbono e parar um bólus em curso. Os hidratos de carbono introduzidos aqui podem fazer o loop dar mais insulina.                                                                                   |
+| **Cuidador**   | fazer tudo o que um utilizador faz no **AAPS**: alvos temporários, trocas de perfil e de insulina, modo do loop, basal temporária, bólus prolongado, cenas, eventos do careportal, calibrações, a lista de alimentos e remoção de registos. Não pode alterar definições nem predefinições. |
+| **Admin**      | fazer tudo, incluindo definições e predefinições (Assistente Rápido, predefinições de alvos temporários, cenas, perfis, automatização, insulina).                                                                                                                                          |
 
 O **(i)** no topo do ecrã **Clientes autorizados** mostra a mesma explicação. No cliente, **Gerir → Emparelhar com o telefone principal** mostra a função do próprio telefone.
 
 ---
 
 (client-master-control-hardened-mode)=
-## Modo reforçado
+## O que o telefone principal aceita do Nightscout
 
-Quando **Permitir controlo pelos clientes** está ligado, o telefone principal está em **modo reforçado**: só aceita alterações de clientes emparelhados. **Não** aceita tratamentos, alvos temporários, alterações de perfil, mudanças do modo de funcionamento nem eliminações feitos diretamente no Nightscout, por exemplo no site do Nightscout ou noutras apps.
+O telefone principal só aceita alterações de clientes emparelhados. **Não** aceita tratamentos, alvos temporários, alterações de perfil, mudanças do modo de funcionamento nem eliminações feitos diretamente no Nightscout, por exemplo no site do Nightscout ou noutras apps. Até ao **AAPS** 4.0.1, isto chamava-se **modo reforçado** e só estava ligado enquanto **Permitir controlo pelos clientes** estava ligado. A partir do **AAPS** 4.0.2, o telefone principal só funciona assim, por isso não há definições para isto.
 
-- As definições para aceitar dados do Nightscout (**NSClientV3 → Sincronização**) ficam escondidas enquanto o modo reforçado está ligado; o **AAPS** trata-as como se estivessem desligadas.
-- O telefone principal continua a **enviar** todos os seus dados para o Nightscout, incluindo a glicose, e mantém os **websockets** ligados.
-- Se o telefone principal recebe a **glicose do Nightscout**, continua a recebê-la de lá.
-- Para carregar o histórico num telefone principal **novo**, use **Sincronização completa** no **NSClientV3**: recebe tudo o que está no Nightscout, incluindo os perfis.
+- O telefone principal **envia** sempre todos os seus dados para o Nightscout, incluindo a glicose.
+- Se o telefone principal recebe a **glicose do Nightscout** (fonte da glicose **NSClient**), recebe de lá a glicose, mas não as calibrações.
+- Recebe a lista de **alimentos** do Nightscout e envia as suas próprias alterações de alimentos. É o único telefone que escreve alimentos no Nightscout: um cliente emparelhado altera os alimentos através do telefone principal. Um alimento eliminado diretamente no Nightscout pode continuar no telefone principal, por isso remova os alimentos no **AAPS**. Veja [Os alimentos são partilhados através do Nightscout](#v4changes-food-sync).
+- Para carregar o histórico num telefone principal **novo**, use **Sincronização completa** no **NSClientV3**. Só recebe os dados que um telefone principal com o **AAPS** escreveu: glicose, tratamentos e perfis. O Nightscout sabe que token escreveu cada registo, e o telefone principal procura os tokens que escreveram dados da bomba. Os dados de outras apps não são recebidos, nem os dados guardados através da antiga API v1 do Nightscout (por exemplo, um perfil guardado no editor de perfis do Nightscout).
+- Se precisa de tudo o que está no Nightscout, coloque um ficheiro vazio chamado `full_sync_all` (sem extensão) na subpasta `extra` da pasta do AAPS (normalmente `AAPS/extra`) e depois inicie a **Sincronização completa**. Essa sincronização completa recebe tudo, e o **AAPS** elimina o ficheiro. Não precisa de reiniciar o **AAPS**.
+- O telefone principal só mantém um **websocket** aberto enquanto **Permitir controlo pelos clientes** está ligado ou enquanto recebe a glicose do Nightscout. Caso contrário, consulta o Nightscout a cada 5 minutos, e os alarmes e anúncios do Nightscout não são mostrados no **AAPS**.
 - Os [comandos SMS](SMSCommands.md) não são afetados.
 
-Um cliente emparelhado segue o modo reforçado do telefone principal: mantém os websockets ligados e as mesmas definições do Nightscout ficam escondidas nele. Um cliente não emparelhado mantém as suas próprias definições.
+Um cliente recebe tudo do Nightscout, como antes. Um cliente não emparelhado só mostra os dados. Um cliente emparelhado só altera alguma coisa no telefone principal com comandos assinados.
 
-O [Modo simples](#preferences-simple-mode) liga sempre o modo reforçado. Para o desligar, saia do Modo simples e desligue **Permitir controlo pelos clientes** no telefone principal.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Tudo o que um cliente emparelhado envia é assinado, verificado e confirmado pelo telefone principal. Um tratamento escrito no site do Nightscout não é: qualquer pessoa com acesso de escrita ao seu Nightscout o pode adicionar. No modo reforçado, só os comandos assinados podem alterar o que o telefone principal faz.
+Tudo o que um cliente emparelhado envia é assinado, verificado e confirmado pelo telefone principal. Um tratamento escrito no site do Nightscout não é: qualquer pessoa com acesso de escrita ao seu Nightscout o pode adicionar. Assim, só os comandos assinados podem alterar o que o telefone principal faz.
 ```
 
 ---
@@ -318,7 +318,7 @@ Como o telefone principal é quem decide o valor guardado, alterar a partir de u
 - **Cada comando é assinado** (HMAC). O telefone principal rejeita tudo aquilo cuja assinatura não corresponda a um cliente emparelhado.
 - **A repetição é impedida** por um contador crescente próprio de cada cliente, e cada comando **expira** após um curto tempo de vida.
 - **Direitos mínimos no Nightscout**: cada cliente tem o seu [próprio token do Nightscout](#client-master-control-own-token), que só pode ler e escrever no canal de controlo pelos clientes. Depois de o cliente o ter usado, o telefone principal só aceita os seus comandos com esse token. Remover o cliente apaga o token.
-- **Só alterações assinadas**: no [modo reforçado](#client-master-control-hardened-mode), o telefone principal ignora alterações da terapia escritas diretamente no Nightscout.
+- **Só alterações assinadas**: o telefone principal ignora alterações da terapia escritas diretamente no Nightscout (veja [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode)).
 - **O telefone principal assina o que partilha**: as definições, a lista de clientes e o sinal «o telefone principal está ativo» que o telefone principal coloca no Nightscout para os seus clientes levam a assinatura do telefone principal. Um cliente só os aceita quando a assinatura é a do telefone principal, por isso o token de outro cliente não os pode alterar. O cliente fica a conhecer a chave do telefone principal quando emparelha, ou pelo código QR, no caso de um telefone que só lê o Nightscout. Um documento recusado aparece no registo do NSClient como "*✕ SETTINGS … refused*".
 - **O controlo continua a ser seu**: dê a cada cliente a [função](#client-master-control-roles) de que precisa, revogue um cliente com um toque ou desative tudo com **Permitir controlo pelos clientes**.
 ```
@@ -385,7 +385,7 @@ Verifique se:
 
 - o telefone principal está ativo (não em repouso) e o **AAPS** está a funcionar,
 - ambos os telefones estão ligados no **NSClientV3**, ao mesmo site do Nightscout,
-- os **websockets** estão ativados nos dois telefones.
+- **Permitir controlo pelos clientes** está ligado no telefone principal: só então o telefone principal mantém um websocket aberto.
 
 Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**. Se a ligação websocket cair repetidamente, o controlo remoto não funciona. Veja [Resolução de problemas do NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ O telefone principal verifica outra vez cada comando com o seu estado atual: por
 
 **Os tratamentos introduzidos no site do Nightscout não são aplicados**
 
-Isto é normal no [modo reforçado](#client-master-control-hardened-mode). Em vez disso, introduza-os num cliente emparelhado.
+Isto é normal: o telefone principal não aceita alterações do Nightscout (veja [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode)). Em vez disso, introduza-os num cliente emparelhado.
 
 ### Tokens e definições do Nightscout
 
@@ -422,7 +422,7 @@ O seu token foi apagado, por exemplo porque o cliente foi removido no telefone p
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

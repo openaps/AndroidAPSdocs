@@ -3,16 +3,16 @@
 ```{admonition} For users familiar with the command-line and git
 :class: note
 
-The simplest option to build AAPS is the [Browser build](./BrowserBuild.md) alternative.
+Cea mai simplă opțiune de construire a AAPS este alternativa [Construirea în browser](./BrowserBuild.md).
 ```
 
-Tested with Fedora and Debian Linux, other systems should work with minimal adjustments.
+Testat cu Fedora și Debian Linux; celelalte sisteme ar trebui să funcționeze cu ajustări minime.
 
 ## Cerințe
 
-Consult the minimum required Java version from [this table](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Install the appropriate OpenJDK package using the system package manager. For example in Debian, the packages are named like `openjdk-21-jdk`. It should include `javac` and `keytool` binaries.
+Consultați versiunea minimă necesară de Java în [acest tabel](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Instalați pachetul OpenJDK potrivit, folosind managerul de pachete al sistemului. De exemplu, în Debian pachetele au nume precum `openjdk-21-jdk`. Trebuie să includă fișierele executabile `javac` și `keytool`.
 
-Descărcați pachetul *Android Command line tools* de pe [pagina Android Studio](https://developer.android.com/studio#command-line-tools-only). Android Studio itself is not required. Mai multe informații despre instalarea acestui pachet găsiți în [documentația sdkmanager](https://developer.android.com/tools/sdkmanager). După instalarea pachetului, trebuie să setați manual două [variabile de mediu](https://developer.android.com/tools/variables): `ANDROID_HOME` și `PATH`. Finally, run `sdkmanager --licenses` to finish the installation.
+Descărcați pachetul *Android Command line tools* de pe [pagina Android Studio](https://developer.android.com/studio#command-line-tools-only). Android Studio în sine nu este necesar. Mai multe informații despre instalarea acestui pachet găsiți în [documentația sdkmanager](https://developer.android.com/tools/sdkmanager). După instalarea pachetului, trebuie să setați manual două [variabile de mediu](https://developer.android.com/tools/variables): `ANDROID_HOME` și `PATH`. La final, rulați `sdkmanager --licenses` pentru a încheia instalarea.
 
 ## Construirea AAPS cu Gradle wrapper
 
@@ -29,19 +29,19 @@ keytool -genkeypair -v \
   -validity 20000
 ```
 
-You will need the keystore file and passphrase every time you update AAPS.
+Veți avea nevoie de fișierul keystore și de parola acestuia la fiecare actualizare a AAPS.
 
-### 2. Compile the AAPS APK file
+### 2. Compilați fișierul APK al AAPS
 
-Clone the [git repo](https://github.com/nightscout/AndroidAPS) if not already cloned. AAPS uses the master branch for the latest stable version; ensure you are on the branch/tag you want to build.
+Clonați [depozitul git](https://github.com/nightscout/AndroidAPS), dacă nu este deja clonat. AAPS folosește ramura master pentru ultima versiune stabilă; asigurați-vă că vă aflați pe ramura/eticheta pe care vreți să o construiți.
 
-Rulați `./gradlew :app:assembleFullRelease` în depozit. It automatically downloads Gradle, dependencies, and then compiles the code. When the build succeeds, you should have an unsigned APK at `app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. It should have also installed an `apksigner` binary to `$ANDROID_HOME`. Update your `PATH` again.
+Rulați `./gradlew :app:assembleFullRelease` în depozit. Comanda descarcă automat Gradle și dependențele, apoi compilează codul. Dacă construirea reușește, veți avea un APK nesemnat în `app/build/outputs/apk/full/release/app-full-release-unsigned.apk`. Ar trebui să se fi instalat și un fișier `apksigner` în `$ANDROID_HOME`. Actualizați din nou `PATH`.
 
-### 3. Create a signed APK file from the unsigned one
+### 3. Creați un fișier APK semnat pornind de la cel nesemnat
 
 <!-- Suggest building outside the git repo, to minimize risk of accidental APK commits -->
 
-Change to your home directory and create a signed APK file:
+Mergeți în directorul dumneavoastră principal (home) și creați un fișier APK semnat:
 
 ```sh
 apksigner sign \
@@ -51,4 +51,4 @@ apksigner sign \
   ./AndroidAPS/app/build/outputs/apk/full/release/app-full-release-unsigned.apk
 ```
 
-Now you have `app-full-release-signed.apk` ready for installation or upgrade.
+Acum aveți `app-full-release-signed.apk`, gata pentru instalare sau actualizare.

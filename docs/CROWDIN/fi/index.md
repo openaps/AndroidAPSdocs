@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Katso [julkaisutiedoista](#latestrelease), mitä uutta on, ja päivitä noudattamalla [päivitysohjeen](./Maintenance/UpdateToNewVersion.md) ohjeita.
+30. marraskuuta 2026: Versio 4.0.1 on julkaistu. Katso [julkaisutiedoista](#latestrelease), mitä uutta on, ja päivitä noudattamalla [päivitysohjeen](./Maintenance/UpdateToNewVersion.md) ohjeita.
 
 ```
 
@@ -69,7 +69,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 
 ## AAPS-dokumentaation hakemisto
 
-### Using this documentation
+### Tämän dokumentaation käyttö
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Aloittaminen
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Sovelluksen rakentaminen
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Raportointipalvelimen käyttöönotto
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) AAPS:n määrittäminen
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Arki AAPS:n kanssa
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) AAPS:n etäominaisuudet
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Wear OS -älykellot
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) AAPS:n ylläpito
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Apu ja vianmääritys
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) AAPS:n lisäasetukset
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Miten tukea AAPS:ää
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Osio **12) Lisämateriaalit** sisältää arkistoitua tai täydentävää dokume
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Lisämateriaalit
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

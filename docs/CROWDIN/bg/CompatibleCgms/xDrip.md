@@ -24,7 +24,7 @@
 
     {admonition} Предупреждение за безопасност
     :class: warning
-    Трябва да изключите „Upload treatments“ в xDrip, иначе леченията (treatments) може да се удвоят в AAPS и това ще доведе до грешни COB и IOB.
+    Трябва да изключите „Upload treatments“ (качване на лечения) в xDrip, иначе леченията могат да се удвоят в Nightscout и в AAPSClient, което води до грешни COB и IOB там.
 
 Деактивирайте `Upload treatments` (9) и се уверете, че **НЯМА** да използвате `Back-fill data` (11).
 

@@ -45,7 +45,7 @@ Aşağıdaki tablo, AP550 pompasındaki yaygın düğmeleri ve her birinin ne ya
 <table>
   <tr>
     <th>Düğme</th>
-    <th>Description</th>
+    <th>Açıklama</th>
   </tr>
 
   <!-- Group 1: one screenshot containing 4 buttons -->

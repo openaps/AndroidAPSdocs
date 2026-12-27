@@ -6,7 +6,7 @@
 
 Nightscout és el servidor d'informes i de monitoratge d'**AAPS**: **AAPS** hi envia les vostres dades, i vosaltres o els vostres cuidadors les mireu al lloc web de Nightscout o en aplicacions de seguiment. Conté les vostres dades mèdiques, els perfils i els tractaments, per això val la pena pensar com protegir el vostre lloc web de Nightscout.
 
-A **AAPS** 4, el control remot no passa pel lloc web de Nightscout. Mentre el control des del client està activat ([mode reforçat](#client-master-control-hardened-mode)), **AAPS** **no aplica** els tractaments ni els objectius escrits directament a Nightscout. Les ordres remotes arriben en canvi des d'un **AAPSClient** emparellat; vegeu [Control principal ↔ client (control remot signat)](#client-master-control).
+A **AAPS** 4, el control remot no passa pel lloc web de Nightscout. Els tractaments o els objectius escrits directament a Nightscout **no els aplica** **AAPS** (vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode)). Les ordres remotes arriben en canvi des d'un **AAPSClient** emparellat; vegeu [Control principal ↔ client (control remot signat)](#client-master-control).
 
 Aneu amb molt de compte si feu servir Nightscout com a font de glucèmia d'AAPS.
 
@@ -20,25 +20,12 @@ L'`API_SECRET` de Nightscout és la contrasenya principal del vostre lloc: no la
 
 ### Configuració d'AAPS
 
-Acceptar dades de Nightscout (canvis de perfil, tractaments, ...) és opcional i està desactivat per defecte. Els interruptors que es descriuen a continuació estan amagats mentre el control des del client està activat (mode reforçat) i en [mode simple](#preferences-simple-mode).
+A partir d'**AAPS** 4.0.2 no hi ha opcions per configurar què envia **AAPS** a Nightscout o què n'agafa:
 
-* Obriu la configuració de **Sincronització** del plugin NSClientV3 d'una d'aquestes maneres: 1) **Configuració** (icona de l'engranatge a la pantalla principal) -> **NSClientV3** -> **Sincronització**, o 2) **Configurador** (menú ☰) -> **Comunicació** -> «**Configuració**» sota NSClientV3.
-* Activeu «Enviar dades a NS».
-* «Enviar dades de glucèmia a NS» és a la configuració del vostre origen de glucèmia (**Configurador → Origen glucèmia → Configuració**). Activeu-ho, tret que la font de glucèmia d'AAPS sigui Nightscout: en aquest cas **no** ho activeu.
-* No activeu «Rebre dades de CGM de NS» tret que Nightscout sigui la vostra font de glucèmia.
+* **AAPS** envia totes les seves dades a Nightscout, també la glucèmia. Si Nightscout és el vostre origen de glucèmia, la glucèmia no es torna a enviar.
+* **AAPS** només agafa de Nightscout la glucèmia (quan Nightscout és el vostre origen de glucèmia), la llista d'aliments i les dades d'una **Sincronització completa** (només el que ha escrit un dispositiu principal d'**AAPS**). Els canvis de perfil, els tractaments i els objectius temporals introduïts a Nightscout no es fan servir.
 
-#### No sincronitzar des de Nightscout
-
-Si manteniu desactivades totes les opcions «Rebre … de NS», AAPS no farà servir cap canvi de Nightscout:
-
-![Només enviar a Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Acceptar canvis de Nightscout
-
-Si activeu aquestes opcions, podeu canviar la configuració d'AAPS des de Nightscout, per exemple modificar i canviar perfils, objectius temporals i afegir carbohidrats que AAPS tindrà en compte. Només es mostren quan el control des del client i el mode simple estan desactivats.  
-Tingueu en compte que els tractaments d'insulina només s'utilitzaran per als càlculs, com «No fer bolus, només registrar».
-
-![Opcions de recepció de Nightscout activades](../images/NSsafety3.png)
+Vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode) per als detalls.
 
 ### Altres opcions de seguretat
 
@@ -48,7 +35,7 @@ Mantingueu el telèfon actualitzat com s'explica a [la seguretat, el primer](#pr
 
 ## Configuració manual de Nightscout
 
-Se suposa que ja teniu un lloc Nightscout; si no, visiteu la pàgina de [Nightscout](http://nightscout.github.io/nightscout/new_user/) per a les instruccions completes de configuració. Les instruccions següents són la configuració que també heu d'afegir al vostre lloc Nightscout. El vostre lloc Nightscout ha de tenir com a mínim la versió 15; comproveu que feu servir la [darrera versió](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), si no, rebreu un missatge d'error a l'aplicació AAPS.
+Se suposa que ja teniu un lloc Nightscout; si no, visiteu la pàgina de [Nightscout](http://nightscout.github.io/nightscout/new_user/) per a les instruccions completes de configuració. Les instruccions següents són la configuració que també heu d'afegir al vostre lloc Nightscout. El vostre lloc Nightscout ha de tenir com a mínim la versió 15.0.9 (per a **AAPS** 4.0.2 i posteriors); comproveu que feu servir la [darrera versió](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), si no, rebreu un missatge d'error a l'aplicació AAPS.
 
 * [Editeu les vostres variables](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

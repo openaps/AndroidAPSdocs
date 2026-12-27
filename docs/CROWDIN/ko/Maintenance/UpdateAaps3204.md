@@ -12,7 +12,7 @@
 
 * APK를 빌드하려면 특정 **[Android Studio](https://developer.android.com/studio/)** 버전이 필요할 수 있습니다.
 
-| AAPS Version            | 권장<br/>Android Studio<br/>버전 | 대체<br/>Android Studio<br/>버전 | Gradle | JVM |
+| AAPS 버전                 | 권장<br/>Android Studio<br/>버전 | 대체<br/>Android Studio<br/>버전 | Gradle | JVM |
 | ----------------------- | ---------------------------------------- | ---------------------------------------- | ------ |:--- |
 | [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                      | Meerkat까지                                | 8.2    | 17  |
 

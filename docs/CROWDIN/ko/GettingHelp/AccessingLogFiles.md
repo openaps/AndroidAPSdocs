@@ -8,7 +8,7 @@
 * [AAPSClient](#RemoteControl_aapsclient)의 경우 위치는 `Android\data\info.nightscout.aapsclient\files`입니다.
 * 참고: 로그 위치는 **AAPS 3.3**에서 바뀌었습니다. 필요하면 이전 버전의 문서를 참조하십시오.
 
-![logs](../images/aapslog.png)
+![로그](../images/aapslog.png)
 
 * 현재 로그는 .log 파일입니다. Android Studio의 [LogCat](https://developer.android.com/studio/debug/am-logcat.html), 아무 Android 로그 뷰어 앱, 또는 일반 텍스트 등 여러 방법으로 볼 수 있습니다. 
 * 이전 로그파일은 압축되어 날짜/시간순으로 폴더에 저장됩니다. 

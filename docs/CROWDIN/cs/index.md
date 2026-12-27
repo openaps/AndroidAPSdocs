@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. V [poznámkách k vydání](#latestrelease) zjistíte, co je nového. Pro aktualizaci postupujte podle [návodu k aktualizaci](./Maintenance/UpdateToNewVersion.md).
+30. listopadu 2026: Vyšla verze 4.0.1. V [poznámkách k vydání](#latestrelease) zjistíte, co je nového. Pro aktualizaci postupujte podle [návodu k aktualizaci](./Maintenance/UpdateToNewVersion.md).
 
 ```
 
@@ -69,7 +69,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 
 ## Obsah dokumentace AAPS
 
-### Using this documentation
+### Používání této dokumentace
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Začínáme
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Sestavení aplikace
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Nastavení reportovacího serveru
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Konfigurace AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Každodenní život s AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Vzdálené funkce AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Chytré hodinky s Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Údržba AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Pomoc a řešení problémů
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Pokročilé možnosti AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Jak podpořit AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Nepoužívejte **AAPS**, pokud užíváte SGLT-2 inhibitory (glifloziny), proto�
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Zdroje
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

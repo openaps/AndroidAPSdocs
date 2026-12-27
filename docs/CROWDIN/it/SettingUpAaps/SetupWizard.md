@@ -243,8 +243,6 @@ Premi "**URL di Nightscout**" e inserisci l'indirizzo del tuo server Nightscout 
 
 Premi "**Token di accesso Nightscout**" e inserisci il token di accesso del tuo server Nightscout. Senza questo token l'accesso non funziona. Se non ce l'hai ancora, consulta la documentazione per configurare il server di report.
 
-Lascia attivo "**Usa websockets**" per la comunicazione in tempo reale con Nightscout. I websocket sono **obbligatori** per il controllo remoto da **AAPSClient**, su entrambi i telefoni.
-
 Per ora puoi lasciare le altre sezioni com'è. Le descriviamo qui così sai dove trovarle più tardi:
 
 **Opzioni allarme** — allarmi di Nightscout, avvisi e soglie per dati non aggiornati. Per ora lascia gli interruttori disattivati; li apriamo solo perché tu conosca le opzioni.
@@ -263,18 +261,13 @@ Torna all'elenco dei plugin e premi "**AVANTI**" per passare alla schermata succ
 
 Dalla versione 4 di **AAPS**, i dispositivi client con **AAPSClient** possono essere **accoppiati** con questo telefono (il **master**) e controllarlo con comandi firmati, inviati tramite Nightscout. Questo è il nuovo modo consigliato per controllare **AAPS** da remoto — vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md) per la spiegazione completa e la configurazione.
 
-Su questa schermata per ora non devi configurare nulla: puoi accoppiare i client in qualsiasi momento più tardi da **Gestisci → Client autorizzati**. Lì aggiungi un client con un **codice QR** (configura Nightscout anche sul client) o con un **PIN**, e gli dai un **ruolo**.
+Su questa schermata per ora non devi configurare nulla: puoi accoppiare i client in qualsiasi momento più tardi da **Gestisci → Client autorizzati**. Il controllo client è disattivato finché non attivi lì **Consenti controllo client**. Poi aggiungi un client con un **codice QR** (configura anche Nightscout sul client) o con un **PIN**, e gli assegni un **ruolo**.
 
 - "**Client autorizzati**" — gestisci i dispositivi client accoppiati che possono controllare questo master.
-- "**Accettazione dati Nightscout**" — accettare trattamenti e dati inseriti direttamente in Nightscout (il vecchio modo, meno sicuro) ora è disattivato per impostazione predefinita. Apri queste impostazioni solo se ti serve ancora, _ad es._ per inserire dati tramite Nightscout o app di terze parti.
 
-Quando il controllo client è già attivo — sempre nella [Modalità semplice](#preferences-simple-mode) — questo telefono è in [modalità protetta](#client-master-control-hardened-mode): accetta modifiche solo dai client accoppiati. Perciò la schermata spiega la modalità protetta invece di offrire le impostazioni "**Accettazione dati Nightscout**".
+La schermata spiega anche cosa fa questo telefono con Nightscout: prende le modifiche da altri telefoni solo tramite il controllo client, non dal sito web di Nightscout o da altre app, e carica tutti i suoi dati su Nightscout. Per caricare lo storico su un nuovo telefono, usa la **Sincronizzazione completa** in NSClient. Vedi [Cosa prende il master da Nightscout](#client-master-control-hardened-mode).
 
 ![Controllo client](../images/setup-wizard/Wizard-ClientControl.png)
-
-"**Accettazione dati Nightscout**" apre le impostazioni "**Sincronizzazione**", dove ogni tipo di dato ricevuto da Nightscout ha il proprio interruttore:
-
-![Impostazioni di accettazione dati Nightscout](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Premi "**AVANTI**" per passare alla schermata successiva.
 
@@ -341,7 +334,7 @@ Sono disponibili molte sorgenti: scorri l'elenco e seleziona quella che usi:
 
 ![Sorgente Glicemia](../images/setup-wizard/Wizard-BGSource.png)
 
-Quando selezioni una sorgente, la sua scheda si espande e mostra due pulsanti: "**Impostazioni**" per regolare come vengono ricevuti i dati e "**Apri plugin**" per aprire la schermata della sorgente. Nell'esempio qui sotto è selezionato **BYODA**. Alcune sorgenti in questa fase non hanno nulla da configurare, quindi di solito puoi passare direttamente alla schermata successiva:
+Quando selezioni una sorgente, la sua scheda si espande e mostra "**Apri plugin**" per aprire la schermata della sorgente. Una sorgente che ha delle impostazioni (per esempio **xDrip+** o **BYODA**) mostra anche "**Impostazioni**". Nell'esempio qui sotto è selezionato **BYODA**. Alcune sorgenti in questa fase non hanno nulla da configurare, quindi di solito puoi passare direttamente alla schermata successiva:
 
 ![Impostazioni della sorgente glicemia](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

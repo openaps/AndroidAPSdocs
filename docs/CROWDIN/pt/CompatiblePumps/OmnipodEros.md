@@ -862,7 +862,7 @@ Os Pods falham às vezes por vários motivos, incluindo problemas de hardware do
 
 ### Evitar falhas do Pod com erro 49
 
-Esta falha está ligada a um estado errado do Pod para um comando ou a um erro durante um comando de administração de insulina. Recomendamos que configure a sincronização do Nightscout para *só enviar*: mantenha desativadas todas as opções «Receber ... do NS» nas definições de sincronização do cliente Nightscout (veja [Nightscout](../SettingUpAaps/Nightscout.md)), para evitar possíveis falhas.
+Esta falha está ligada a um estado errado do Pod para um comando ou a um erro durante um comando de administração de insulina. Antes, recomendávamos configurar a sincronização do Nightscout para *só enviar*, para evitar possíveis falhas. A partir do **AAPS** 4.0.2, isto é sempre assim e não há nada para configurar (veja [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Alertas de bomba inacessível
 

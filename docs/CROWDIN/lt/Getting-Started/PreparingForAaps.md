@@ -1,6 +1,6 @@
 # Pasirengimas pradėti naudoti AAPS
 
-Welcome. Ši dokumentacija skirta padėti žmonėms, kurie ruošiasi įdiegti ir pradėti naudoti „Android Artificial Pancreas System“ (**AAPS**).
+Sveiki. Ši dokumentacija skirta padėti žmonėms, kurie ruošiasi įdiegti ir pradėti naudoti „Android Artificial Pancreas System“ (**AAPS**).
 
 ## Kaip orientuotis dokumentacijoje
 
@@ -111,7 +111,7 @@ Taip galėsite naudoti tą patį raktų saugyklos failą kiekvieną kartą kurda
 
 Be to, **AAPS** leidžia [eksportuoti visus konfigūracijos nustatymus](../Maintenance/ExportImportSettings.md). Taip galėsite saugiai atkurti sistemą su kuo mažiau trikdžių, kai keičiate telefoną, atnaujinate ar iš naujo įdiegiate programėlę. 
 
-#### Troubleshooting
+#### Trikčių šalinimas
 
 Jei dėl ko nors nesate tikri, drąsiai kreipkitės į AAPS bendruomenę — kvailų klausimų nebūna! Klausimus kviečiami užduoti visi naudotojai, nepriklausomai nuo patirties. Kadangi **AAPS** naudotojų yra daug, atsakymų į klausimus paprastai sulaukiama greitai.
 
@@ -171,13 +171,13 @@ Apytikslė trukmė:
 | ---------------------------------------------------------------------------- |:--------------------------------------------:|
 | Pradinis dokumentacijos skaitymas                                            |                  1-2 dienos                  |
 | GitHub konfigūravimas, kad būtų galima kurti programėlę naršyklėje           |                 1-4 valandos                 |
-| Ataskaitų serverio paruošimas                                                |                    1 hour                    |
-| NGJ programėlės diegimas (xDrip, BYODA, …)                                   |                    1 hour                    |
-| Pradinis NGJ → xDrip → AAPS konfigūravimas                                   |                    1 hour                    |
-| Pradinis AAPS → pompa konfigūravimas                                         |                    1 hour                    |
-| AAPS → Nightscout/Tidepool konfigūravimas (tik ataskaitoms)                  |                    1 hour                    |
-| Pasirinktinai: Nightscout ↔ **AAPS** & NSFollowers konfigūravimas            |                    1 hour                    |
-| 1 mokymo etapas: vizualizacijos ir stebėjimo nustatymas                      |                    1 hour                    |
+| Ataskaitų serverio paruošimas                                                |                    1 val.                    |
+| NGJ programėlės diegimas (xDrip, BYODA, …)                                   |                    1 val.                    |
+| Pradinis NGJ → xDrip → AAPS konfigūravimas                                   |                    1 val.                    |
+| Pradinis AAPS → pompa konfigūravimas                                         |                    1 val.                    |
+| AAPS → Nightscout/Tidepool konfigūravimas (tik ataskaitoms)                  |                    1 val.                    |
+| Pasirinktinai: Nightscout ↔ **AAPS** & NSFollowers konfigūravimas            |                    1 val.                    |
+| 1 mokymo etapas: vizualizacijos ir stebėjimo nustatymas                      |                    1 val.                    |
 | 2 mokymo etapas: Išmokite valdyti AAPS                                       |                  2 valandos                  |
 | 3 mokymo etapas: Pasitikrinkite žinias                                       |                 Iki 14 dienų                 |
 | 4 mokymo etapas: Aktyvuojamas atviras ciklas                                 |             Mažiausiai 7 dienos              |

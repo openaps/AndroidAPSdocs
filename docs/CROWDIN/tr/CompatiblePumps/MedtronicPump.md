@@ -164,21 +164,21 @@ Medtronic sürücüsü kullanıldığında pompa ekranında (**Yönet** > **Pomp
 
 AAPS senkronizasyon için seri numarasını kullanır ve seri numarası NS'de görünür. Eski Medtronic pompaların seri numarasını bilen biri pompayı uzaktan kontrol edebilir. Bu nedenle pompanızın seri numarası (SN) dışarı sızmasın diye NS sitenizi güvenli hale getirmeye özellikle dikkat edin. Bkz. https://nightscout.github.io/nightscout/security/
 
-### OpenAPS users
+### OpenAPS kullanıcıları
 
-OpenAPS kullanıcıları şunu bilmelidir: Medtronic ile AAPS, OpenAPS'ten tamamen farklı bir yaklaşım kullanır. AAPS kullanırken pompayla etkileşimin ana yolu telefonunuzdur. Normal kullanımda pompa menüsünü kullanmanız gereken tek zaman büyük olasılıkla rezervuar değiştirmektir. This is very different when using OpenAPS where at least some of a bolus is usually delivered via the quick bolus buttons. Pompa elle bolus vermek için kullanılırken AAPS aynı anda bolus vermeye çalışırsa sorunlar olabilir. Bu gibi durumlarda sorunları önlemeye çalışan kontroller vardır, ancak yine de mümkünse bundan kaçınılmalıdır.
+OpenAPS kullanıcıları şunu bilmelidir: Medtronic ile AAPS, OpenAPS'ten tamamen farklı bir yaklaşım kullanır. AAPS kullanırken pompayla etkileşimin ana yolu telefonunuzdur. Normal kullanımda pompa menüsünü kullanmanız gereken tek zaman büyük olasılıkla rezervuar değiştirmektir. Bu, bolusun en azından bir kısmının genellikle hızlı bolus butonları aracılığıyla iletildiği OpenAPS kullanımından farklıdır. Pompa elle bolus vermek için kullanılırken AAPS aynı anda bolus vermeye çalışırsa sorunlar olabilir. Bu gibi durumlarda sorunları önlemeye çalışan kontroller vardır, ancak yine de mümkünse bundan kaçınılmalıdır.
 
 ### Günlükler
 
-Medtronic pompanızın çalışmasıyla ilgili sorun gidermeniz gerekirse ekranın sol üst köşesindeki menü simgesini seçin, Bakım'ı ve ardından Günlük ayarları'nı seçin. For troubleshooting any Medtronic issues Pump, PumpComm, PumpBTComm should be checked.
+Medtronic pompanızın çalışmasıyla ilgili sorun gidermeniz gerekirse ekranın sol üst köşesindeki menü simgesini seçin, Bakım'ı ve ardından Günlük ayarları'nı seçin. Herhangi bir Medtronic sorununu gidermek için Pump, PumpComm, PumpBTComm seçili olmalıdır.
 
 ### Medtronic CGM
 
 Medtronic CGM şu anda DESTEKLENMİYOR.
 
-### Manual use of pump
+### Pompanın manuel kullanımı
 
-You should avoid manually bolusing or setting TBRs on your pump. Bu tür tüm komutlar AAPS üzerinden gönderilmelidir. In the event manual commands are used there must be a delay of at least 3 minutes between them in order to reduce the risk of any issues.
+Pompanızda manuel olarak bolus göndermekten veya GBO'ları ayarlamaktan kaçınmalısınız. Bu tür tüm komutlar AAPS üzerinden gönderilmelidir. Manuel komutların kullanılması durumunda, herhangi bir sorun riskini azaltmak için aralarında en az 3 dakikalık bir gecikme olmalıdır.
 
 ### Saat dilimi değişiklikleri ve DST (yaz saati) veya Medtronic pompa ve AAPS ile seyahat
 
@@ -186,7 +186,7 @@ AAPS saat dilimi değişikliklerini otomatik olarak algılar ve telefonunuz yeni
 
 Doğuya seyahat etmek, mevcut saate saat eklemeniz anlamına gelir (ör. GMT+0'dan GMT+2'ye). Bu herhangi bir soruna yol açmaz, çünkü çakışma olmaz (ör. aynı saati iki kez yaşamak mümkün olmaz). Batıya seyahat ise sorunlara yol açabilir, çünkü fiilen zamanda geriye gidersiniz; bu da yanlış AİNS verilerine neden olabilir.
 
-Batıya seyahatte görülen sorunlar geliştiriciler tarafından biliniyor ve olası bir çözüm üzerinde çalışılıyor. See https://github.com/andyrozman/RileyLinkAAPS/issues/145 for more detail. For now, please be aware that this issue may occur and carefully monitor when changing time zones.
+Batıya seyahatte görülen sorunlar geliştiriciler tarafından biliniyor ve olası bir çözüm üzerinde çalışılıyor. Daha fazla ayrıntı için https://github.com/andyrozman/RileyLinkAAPS/issues/145 adresine bakın. Şimdilik lütfen böyle bir sorun ortaya çıkabileceğini unutmayın ve saat dilimlerini değiştirirken dikkatli bir şekilde izleyin.
 
 ### GNARL tamamen uyumlu bir Rileylink uyumlu cihaz mı?
 
@@ -202,7 +202,7 @@ GNARL kodu, AAPS'teki Medtronic sürücüsünün kullandığı tüm işlevleri t
 
 ### RileyLink ve/veya pompa bağlantısını kaybedersem ne yapmalıyım?
 
-There are a number of options to try and resolve connectivity issues.
+Bağlantı sorunlarını çözmek için çeşitli seçenekler deneyebilirsiniz.
 
 - Yukarıda anlatıldığı gibi pompa ekranında (**Yönet** > **Pompa**) **Uyan ve Ayarla** düğmesine dokunun.
 - Telefonunuzda Bluetooth'u devre dışı bırakın, 10 saniye bekleyin ve ardından tekrar etkinleştirin. Bu işlem Rileylink cihazını telefona yeniden bağlanmaya zorlayacaktır.
@@ -214,9 +214,9 @@ There are a number of options to try and resolve connectivity issues.
 
 ### Pompamın hangi frekansı kullandığını nasıl anlarım?
 
-![Pump Model](../images/Medtronic06.png)
+![Pompa Modeli](../images/Medtronic06.png)
 
-On the back of the pump you will find a line detailing your model number along with a special 3 letter code. The first two letters determine the frequency type and the last one determines color. Here are possible values for Frequency:
+Pompanın arkasında, 3 harfli özel bir kodla birlikte model numaranızın ayrıntılarını veren bir satır bulacaksınız. İlk iki harf frekans tipini, son harf ise rengi belirler. Frekans için olası değerler şunlardır:
 
 - NA - Kuzey Amerika (frekans seçiminde "ABD & Kanada (916 MHz)" seçeneğini seçmeniz gerekir)
 - CA - Kanada (frekans seçiminde "ABD & Kanada (916 MHz)" seçeneğini seçmeniz gerekir)

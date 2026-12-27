@@ -121,7 +121,20 @@ Det betyr at når du bruker **DynISF**, kan du bruke **profilprosent** til å fi
 
 ### DynamiskISF justerer sensitivitet
 
-Denne innstillingen (*«Juster sensitivitetsberegninger ved bruk av DynamiskISF»*) erstatter Autosens, og bruker **TDD** for de siste 24 timene / **TDD** for 7 dager som grunnlag for å øke og senke basaldosen, på samme måte som vanlig Autosens gjør. Denne beregnede verdien brukes også til å justere målet, hvis valgene for å justere mål etter sensitivitet er aktivert. I motsetning til Autosens justerer ikke dette valget **ISF**-verdiene. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Med Dynamisk ISF beregnes **ISF** alltid dynamisk ut fra **TDD** og gjeldende BS, enten denne innstillingen er på eller av.
+
+Denne innstillingen (*«Juster sensitivitetsberegninger ved bruk av DynamiskISF»*) erstatter Autosens bare for basal og mål. Den bruker forholdet mellom **TDD** for de siste 24 timene og gjennomsnittlig **TDD** for 7 dager til å øke eller senke basaldosen, på samme måte som Autosens gjør. Hvis valgene for å justere mål etter sensitivitet er aktivert, justerer dette forholdet også målet.
+
+Forholdet brukes ikke på **ISF**, fordi formelen i Dynamisk ISF allerede bruker **TDD**. Å bruke det en gang til ville telle den samme endringen i sensitivitet to ganger.
+
+Når denne innstillingen er av, justeres verken basal eller mål etter sensitivitet. Autosens er deaktivert så lenge Dynamisk ISF er aktiv.
+
+Hvis det ikke ble gitt noe insulin de siste 24 timene (for eksempel fordi pumpen var av eller hadde en midlertidig basal på null en hel dag), er **TDD** for 24 timer 0. Da gjøres ingen justering, og loopen fortsetter å kjøre.
+
+```{admonition} High-carb days
+:class: note
+En dag med mer karbohydrater enn vanlig øker **TDD** for 24 timer. Forholdet tolker da dette som resistens og øker basalen, selv om sensitiviteten din egentlig ikke har endret seg.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Ting å tenke på når du aktiverer Dynamisk ISF

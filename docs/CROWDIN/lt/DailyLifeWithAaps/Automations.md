@@ -213,7 +213,7 @@ Slinkite žemyn, kad pamatytumėte likusį sąrašą:
 
 **Parinktys:**
 
-none
+nėra
 
 **Veiksmai:** **Profilio procentas**
 
@@ -389,7 +389,7 @@ Toliau pateiktame pavyzdyje įjungta taisyklė **Low glucose temp target** (1) (
 
 (automations-troubleshooting)=
 
-## Troubleshooting
+## Trikčių šalinimas
 
 * Problema: __AAPS nevykdo mano automatizacijų?__
 

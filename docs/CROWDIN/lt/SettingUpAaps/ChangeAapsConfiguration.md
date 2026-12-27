@@ -12,7 +12,7 @@ Tai šie būdai:
 
 Čia paaiškiname, kuris būdas patogiausias kiekvienu atveju:
 
-## Configuration
+## Konfigūracija
 
 Atverkite **meniu** (☰) viršutiniame kairiajame pagrindinio ekrano kampe ir pasirinkite **Konfigūracija**:
 

@@ -15,19 +15,19 @@ Aceasta înseamnă că:
 
 (androidauto-check-that-aaps-can-show-notifications)=
 
-## Check that AAPS can show notifications
+## Verificați că AAPS poate afișa notificări
 
-**AAPS** always shows a status notification with your current glucose, IOB and COB. Aceasta este notificarea pe care Android Auto o afișează în mașină. There is nothing to switch on in **AAPS**, but Android must allow **AAPS** to show notifications.
+**AAPS** afișează întotdeauna o notificare de stare cu glicemia, IOB și COB curente. Aceasta este notificarea pe care Android Auto o afișează în mașină. Nu trebuie activat nimic în **AAPS**, dar Android trebuie să permită **AAPS** să afișeze notificări.
 
-On your phone, open **Settings** > **Apps** > **AAPS** > **Notifications** and make sure **All AAPS notifications** is on.
+Pe telefon, deschideți **Setări** > **Aplicații** > **AAPS** > **Notificări** și asigurați-vă că **Toate notificările AAPS** este activat.
 
 ![Toate notificările AAPS activate](../images/android_auto_notifications_all.png)
 
-Scroll down and make sure **Ongoing status** is on: this is the channel of the status notification.
+Derulați în jos și asigurați-vă că **Stare permanentă** este activat: acesta este canalul notificării de stare.
 
-![Ongoing status notification channel switched on](../images/android_auto_ongoing_channel.png)
+![Canalul de notificări Stare permanentă activat](../images/android_auto_ongoing_channel.png)
 
-Please check now that you see the **AAPS** status notification on the phone before you walk to your car!
+Verificați acum că vedeți notificarea de stare **AAPS** pe telefon, înainte de a merge la mașină!
 
 ![Notificarea AAPS pe telefon](../images/android_auto_04.png)
 

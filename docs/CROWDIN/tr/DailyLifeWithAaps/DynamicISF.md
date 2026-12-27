@@ -121,7 +121,20 @@ Altına inildiğinde insülinin askıya alındığı **KŞ** değeri (düşük g
 
 ### Dinamik İDF hassasiyet ayarı
 
-Bu ayar (*"Dinamik İDF kullanırken hassasiyet hesaplamalarını ayarlayın"*) Otoduyarlılık'ın yerini alır ve standart Otoduyarlılık'ın yaptığı gibi, bazal oranı artırmak ve azaltmak için son 24 saatlik **GTD**/7 günlük **GTD** oranını temel alır. Hedefi duyarlılığa göre ayarlama seçenekleri etkinse, bu hesaplanan değer hedefi ayarlamak için de kullanılır. Otoduyarlılık'tan farklı olarak, bu seçenek **İDF** değerlerini ayarlamaz. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+DynamicISF ile **İDF**, bu ayar açık da olsa kapalı da olsa her zaman **GTD** ve mevcut KŞ'den dinamik olarak hesaplanır.
+
+Bu ayar (*"Dinamik İDF kullanırken hassasiyet hesaplamalarını ayarlayın"*) yalnızca bazal ve hedef için Otoduyarlılığın yerini alır. Bazal oranını Otoduyarlılığın yaptığı gibi artırmak veya azaltmak için son 24 saatin **GTD** değerinin 7 günlük ortalama **GTD** değerine oranını kullanır. Hedefi duyarlılığa göre ayarlama seçenekleri etkinse bu oran hedefi de ayarlar.
+
+Oran **İDF**'ye uygulanmaz, çünkü DynamicISF formülü zaten **GTD**'yi kullanır. Yeniden uygulamak, aynı duyarlılık değişikliğini iki kez saymak olurdu.
+
+Bu ayar kapalıyken ne bazal ne de hedef duyarlılığa göre ayarlanır. DynamicISF etkinken Otoduyarlılık devre dışı kalır.
+
+Son 24 saatte hiç insülin verilmediyse (örneğin pompa bütün gün kapalıysa veya sıfır geçici bazaldaysa) 24 saatlik **GTD** 0 olur. Bu durumda hiçbir ayarlama yapılmaz ve döngü çalışmaya devam eder.
+
+```{admonition} High-carb days
+:class: note
+Normalden fazla karbonhidrat alınan bir gün 24 saatlik **GTD**'yi yükseltir. Oran bunu direnç olarak yorumlar ve duyarlılığınız gerçekte değişmemiş olsa bile bazalı yükseltir.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Dinamik İDF'yi etkinleştirirken dikkat edilmesi gerekenler

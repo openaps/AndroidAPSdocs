@@ -6,7 +6,7 @@
 
 Nightscout yra **AAPS** ataskaitų ir stebėjimo serveris: **AAPS** į jį įkelia jūsų duomenis, o jūs arba jus prižiūrintys asmenys juos peržiūrite Nightscout svetainėje arba sekėjo programėlėse. Jame saugomi jūsų medicininiai duomenys, profiliai ir terapijos įrašai, todėl verta pagalvoti, kaip apsaugoti savo Nightscout svetainę.
 
-**AAPS** 4 versijoje nuotolinis valdymas nevyksta per Nightscout svetainę. Kol įjungtas kliento valdymas ([sustiprintos apsaugos režimas](#client-master-control-hardened-mode)), terapijos įrašų ar tikslų, įvestų tiesiogiai Nightscout, **AAPS** **netaiko**. Vietoj to nuotolinės komandos ateina iš susietos **AAPSClient** programėlės – žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control).
+**AAPS** 4 versijoje nuotolinis valdymas nevyksta per Nightscout svetainę. Terapijos įrašų ar tikslų, įvestų tiesiogiai Nightscout, **AAPS** **netaiko** (žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode)). Vietoj to nuotolinės komandos ateina iš susietos **AAPSClient** programėlės – žr. [Pagrindinio įrenginio ↔ kliento valdymas](#client-master-control).
 
 Būkite itin atsargūs, jei Nightscout naudojate kaip AAPS glikemijos duomenų šaltinį.
 
@@ -20,25 +20,12 @@ Nightscout `API_SECRET` yra pagrindinis jūsų svetainės slaptažodis: niekam j
 
 ### AAPS nustatymai
 
-Duomenų iš Nightscout priėmimas (profilio pakeitimai, terapijos įrašai, ...) yra pasirenkamas ir pagal numatymą išjungtas. Toliau aprašyti jungikliai paslėpti, kol įjungtas kliento valdymas (sustiprintos apsaugos režimas), ir [paprastajame režime](#preferences-simple-mode).
+Nuo **AAPS** 4.0.2 nėra nustatymų, ką **AAPS** siunčia į Nightscout ar ką iš jo ima:
 
-* NSClientV3 įskiepio **Sinchronizacija** nustatymus atidarykite vienu iš būdų: 1) **Nustatymai** (krumpliaračio piktograma pagrindiniame ekrane) -> **NSClientV3** -> **Sinchronizacija** arba 2) **Konfigūracija** (meniu ☰) -> **Ryšys** -> „**Parametrai**“ prie NSClientV3.
-* Įjunkite „Įkelti duomenis į NS“.
-* „Įkelti glikemijos duomenis į NS“ yra jūsų glikemijos šaltinio nustatymuose (**Konfigūracija → Glikemijos šaltinis → Parametrai**). Įjunkite šią parinktį, nebent jūsų AAPS glikemijos duomenų šaltinis yra Nightscout: tokiu atveju jos **neįjunkite**.
-* Neįjunkite „Gauti NGJ duomenis iš NS“, nebent Nightscout yra jūsų glikemijos duomenų šaltinis.
+* **AAPS** įkelia visus savo duomenis į Nightscout, įskaitant KG. Jei Nightscout yra jūsų glikemijos šaltinis, KG dar kartą neįkeliama.
+* Iš Nightscout **AAPS** ima tik KG (kai Nightscout yra jūsų glikemijos šaltinis), maisto sąrašą ir **Pilnos sinchronizacijos** duomenis (tik tai, ką įrašė pagrindinis **AAPS** įrenginys). Nightscout įvesti profilio pakeitimai, terapijos įrašai ir laikini tikslai nenaudojami.
 
-#### Nesinchronizuoti iš Nightscout
-
-Kai visos parinktys „Gauti … iš NS“ lieka išjungtos, AAPS tikrai nenaudos jokių Nightscout pakeitimų:
-
-![Tik įkėlimas į Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Priimti pakeitimus iš Nightscout
-
-Įjungę šias parinktis, AAPS nustatymus galite keisti per Nightscout, pvz., keisti ir perjungti profilius, nustatyti laikinus tikslus ir pridėti angliavandenius, kuriuos AAPS įtrauks į skaičiavimus. Jos rodomos tik tada, kai kliento valdymas ir paprastasis režimas išjungti.  
-Atminkite, kad insulino įrašai bus naudojami tik skaičiavimams, kaip „Neleisti boluso, tik įrašyti“.
-
-![Įjungtos Nightscout duomenų gavimo parinktys](../images/NSsafety3.png)
+Daugiau informacijos žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode).
 
 ### Tolimesni saugumo nustatymai
 
@@ -48,7 +35,7 @@ Nuolat atnaujinkite savo telefoną, kaip aprašyta skyriuje [Saugumas svarbiausi
 
 ## Rankinis Nightscout diegimas
 
-Daroma prielaida, kad jau turite Nightscout svetainę. Jei ne, visas diegimo instrukcijas rasite [Nightscout](http://nightscout.github.io/nightscout/new_user/) puslapyje. Toliau pateikti nustatymai, kuriuos taip pat reikės įrašyti į savo Nightscout svetainę. Jūsų Nightscout svetainė turi būti bent 15 versijos, todėl patikrinkite, ar naudojate [naujausią versiją](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), kitaip AAPS programėlėje matysite klaidos pranešimą.
+Daroma prielaida, kad jau turite Nightscout svetainę. Jei ne, visas diegimo instrukcijas rasite [Nightscout](http://nightscout.github.io/nightscout/new_user/) puslapyje. Toliau pateikti nustatymai, kuriuos taip pat reikės įrašyti į savo Nightscout svetainę. Jūsų Nightscout svetainė turi būti bent 15.0.9 versijos (**AAPS** 4.0.2 ir naujesnėms versijoms), todėl patikrinkite, ar naudojate [naujausią versiją](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), kitaip AAPS programėlėje matysite klaidos pranešimą.
 
 * [Kintamųjų redagavimas](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

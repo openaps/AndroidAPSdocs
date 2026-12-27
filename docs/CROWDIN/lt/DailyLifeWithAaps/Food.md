@@ -1,5 +1,5 @@
-(food)=
-# Maistas (jūsų maisto duomenų bazė)
+(food)= (food-your-food-database)=
+# Maisto duomenų bazė
 
 Duomenų bazė **Maistas** yra jūsų asmeninis išsaugotų maisto produktų sąrašas. Kiekviename įraše saugomas maisto produkto **angliavandenių** kiekis (ir, jei norite, riebalai, baltymai, energija ir kategorija), todėl dažnai valgomus produktus galite laikyti vienoje vietoje ir pradėti bolusą iš išsaugoto produkto, kurio angliavandeniai jau įrašyti.
 
@@ -47,10 +47,7 @@ Laukai:
 
 Spauskite **Išsaugoti**, jei norite įrašyti, arba **Atšaukti**, jei norite atmesti pakeitimus. Redaguojant esamą produktą, lange taip pat yra mygtukas **Ištrinti**.
 
-```{admonition} Deleting is undoable
-:class: note
-Ištrynus produktą, rodomas pranešimas **„Maistas pašalintas“** su veiksmu **Anuliuoti**, todėl atsitiktinį ištrynimą lengva atšaukti.
-```
+{bdg-info}`AAPS 4.0.2+` Prieš ištrindama maisto produktą, **AAPS** prašo patvirtinti. Ištrynimo atšaukti negalima. (**AAPS** 4.0.1 ir senesnės versijos produktą ištrina iš karto ir rodo veiksmą **Anuliuoti**.)
 
 ---
 
@@ -67,16 +64,24 @@ Išsaugotas produkto **angliavandenių** skaičius perduodamas tiesiai į patar�
 
 ## Iš kur atsiranda maisto produktai (Nightscout sinchronizavimas)
 
-Maisto duomenų bazė bendrinama per **Nightscout**, tačiau **tik viena kryptimi**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Atsisiuntimas:** **AAPS** **nuskaito** maisto produktus iš jūsų Nightscout svetainės **maisto duomenų bazės** ir vietinį sąrašą sinchronizuoja su ja. Tai vyksta kaip NSClient sinchronizavimo dalis, todėl susietas **klientas / sekėjas** taip pat gauna tuos pačius maisto produktus.
-- **Įkėlimas:** **AAPS** **nesiunčia** maisto produktų **į** Nightscout – NSClient nepalaiko maisto įrašų įkėlimo. Todėl maisto produktai, kuriuos sukuriate ar redaguojate **AAPS programėlėje**, lieka **tame įrenginyje** ir nepersiunčiami į Nightscout ar į kitus jūsų įrenginius.
+Maisto sąrašas bendrinamas per **Nightscout** **abiem kryptimis**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Iš Nightscout:** maisto produktas, pridėtas arba pakeistas Nightscout, į **AAPS** patenka savaime. **Pilnos sinchronizacijos** nereikia.
+- **Į Nightscout:** pagrindinis telefonas įkelia maisto produktus, kuriuos pridedate, pakeičiate arba ištrinate **AAPS**. Tai vienintelis telefonas, kuris įrašo maistą į Nightscout.
+- **Susietame AAPSClient:** klientas, kurio vaidmuo **Prižiūrintis asmuo** arba aukštesnis, keičia maistą per pagrindinį telefoną. Jei klientas nesusietas, negali pasiekti pagrindinio telefono arba jo vaidmuo žemesnis, jo maisto sąrašas skirtas tik peržiūrai, o ekrane rodoma priežastis. Vis tiek galite ieškoti sąraše ir naudoti skaičiuotuvo mygtuką.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Kadangi maistas yra **tik atsisiunčiamas**, norėdami turėti vieną maisto sąrašą telefone, sekėjo / [kliento](../RemoteFeatures/ClientMasterControl.md) įrenginyje ir kitose jūsų sistemos dalyse, tvarkykite jį **Nightscout** (jo įtaisytame maisto redaktoriuje). **AAPS** tuos įrašus atsisiųs. Maisto produktas, pridėtas tik **AAPS**, yra vietinis tame įrenginyje ir toks lieka: atsisiunčiant Nightscout įrašai atpažįstami pagal jų Nightscout ID, todėl jie pridedami ir atnaujinami, bet vietoje sukurtas produktas niekada neperrašomas ir nepašalinamas (produktas pašalinamas tik tada, kai jo kopija ištrinama Nightscout).
+Maisto produktas, kurį ištrinate Nightscout, gali likti pagrindiniame telefone. Ištrinkite jį **AAPS**, tada jis pašalinamas ir iš Nightscout.
+```
 
-Atkreipkite dėmesį, kad maisto duomenų bazė **nėra** ir pasirašyto pagrindinio įrenginio ↔ kliento valdymo kanalo dalis – ji perduodama tik kaip Nightscout duomenys.
+Tam reikia Nightscout **15.0.9** arba naujesnės versijos, žr. [Maistas bendrinamas per Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+Maisto sąrašas iš Nightscout gaunamas tik per **pilną sinchronizaciją**. Maisto produktai, kuriuos pridedate arba pakeičiate **AAPS**, lieka tame telefone. Jei norite bendrinti vieną sąrašą tarp savo telefonų, redaguokite jį Nightscout maisto redaktoriuje.
 ```
 
 ---
@@ -93,7 +98,7 @@ Maisto duomenų bazė yra **telefono** funkcija – **Wear OS laikrodyje** nėra
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

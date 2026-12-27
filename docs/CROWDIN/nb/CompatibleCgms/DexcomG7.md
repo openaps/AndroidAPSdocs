@@ -117,8 +117,8 @@ Målinger fra Dexcom G7-, ONE+- og Stelo-appene er en [pålitelig BS-datakilde](
 
 Sammenlignet med de andre metodene på denne siden har Varslingsleser noen begrensninger:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Ingen trendpil fra appen**: **AAPS** regner selv ut trenden fra målingene dine de siste 4 til 15 minuttene. Rett etter et hull har en måling ingen trendpil.
+- **Ingen utfylling av hull (backfill)**: målinger som gikk tapt mens telefonen var av eller utenfor rekkevidde, er borte.
 - Hver måling får tidspunktet da varslingen kom, ikke det nøyaktige tidspunktet for sensormålingen.
 - Bare verdier mellom 40 og 405 mg/dL (2,2 og 22,5 mmol/L) blir lest. «LOW» og «HIGH» blir ikke lest.
 - Stelo gir en måling hvert 15. minutt.

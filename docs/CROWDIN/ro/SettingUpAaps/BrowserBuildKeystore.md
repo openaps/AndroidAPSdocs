@@ -3,16 +3,16 @@
 # Construirea în browser – Pasul 2: Creați keystore-ul de semnare
 
 ```{note}
-Acesta este **Pasul 2** din [Construirea în browser](BrowserBuild.md). First complete [Step 1 – Create your GitHub fork](BrowserBuildFork.md).
+Acesta este **Pasul 2** din [Construirea în browser](BrowserBuild.md). Mai întâi parcurgeți [Pasul 1 – Creați fork-ul GitHub](BrowserBuildFork.md).
 ```
 
-AAPS trebuie semnat cu chei private păstrate într-un **Java KeyStore (JKS)**. This is the most important decision of the whole process, because it determines whether you will be able to **upgrade** AAPS later without reinstalling.
+AAPS trebuie semnat cu chei private păstrate într-un **Java KeyStore (JKS)**. Aceasta este cea mai importantă decizie din tot procesul, deoarece determină dacă veți putea **actualiza** AAPS mai târziu fără a-l reinstala.
 
 ```{note}
-In the next steps you will store private information (your keystore, and later your Google Drive access) inside GitHub as **secrets**. A secret is simply an encrypted value that only your own build can read – nobody else, not even people looking at your fork, can see it. This is what keeps your build yours.
+În pașii următori veți stoca informații private (keystore-ul dumneavoastră și, mai târziu, accesul la Google Drive) în GitHub, sub formă de **secrete**. Un secret este pur și simplu o valoare criptată pe care o poate citi doar construirea dumneavoastră – nimeni altcineva, nici măcar cei care vă văd fork-ul, nu o poate vedea. Astfel construirea rămâne a dumneavoastră.
 ```
 
-## Choose your keystore strategy
+## Alegeți strategia pentru keystore
 
 Citiți ambele opțiuni și alegeți-o pe cea care se potrivește situației dumneavoastră.
 
@@ -20,31 +20,31 @@ Citiți ambele opțiuni și alegeți-o pe cea care se potrivește situației dum
 
 Alegeți această opțiune dacă **oricare** dintre următoarele este adevărată:
 
-- This is your **first time** building AAPS.
-- You don't have a keystore from a previous Android Studio (computer) build.
+- Este **prima dată** când construiți AAPS.
+- Nu aveți un keystore dintr-o construire anterioară cu Android Studio (pe computer).
 - Ați uitat parola sau aliasul keystore-ului.
 
 ```{warning}
-Building AAPS with **Option 1** creates a brand-new keystore, so it **will not allow you to upgrade your existing AAPS** in place. To move to this new build you must export your settings, uninstall the old AAPS, install the new one and import your settings again. Urmați pașii din [Reinstalarea AAPS cu un keystore nou](#reinstall-aaps).
+Construirea AAPS cu **Opțiunea 1** creează un keystore complet nou, deci **nu vă va permite să actualizați direct AAPS-ul existent**. Pentru a trece la această construire nouă, trebuie să exportați setările, să dezinstalați vechiul AAPS, să instalați noul AAPS și să importați din nou setările. Urmați pașii din [Reinstalarea AAPS cu un keystore nou](#reinstall-aaps).
 ```
 
 **→ [Continuați cu Opțiunea 1 – Generați un keystore nou](BrowserBuildO1.md)**
 
-### Option 2 – Upload your existing keystore (existing / past users)
+### Opțiunea 2 – Încărcați keystore-ul existent (utilizatori existenți / din trecut)
 
-Choose this if you **already have** the `.jks` keystore you used on a previous build of AAPS from a computer in Android Studio, **and** you know its password and alias (usually `key0`).
+Alegeți această opțiune dacă **aveți deja** keystore-ul `.jks` folosit la o construire anterioară a AAPS de pe un computer, în Android Studio, **și** cunoașteți parola și aliasul acestuia (de obicei `key0`).
 
-This keeps your current AAPS install upgradeable: future updates will use the same keystore.
+Astfel instalarea dumneavoastră actuală de AAPS poate fi actualizată: următoarele actualizări vor folosi același keystore.
 
 **→ [Continuați cu Opțiunea 2 – Încărcați keystore-ul existent](BrowserBuildO2.md)**
 
 ----
 
 ```{note}
-On the next page you will pick your device (computer or iPhone). Each device page then walks you through downloading and opening the preparation file the right way for that device, and creating your keystore. The built AAPS app will be saved in your Google Drive.
+Pe pagina următoare vă veți alege dispozitivul (computer sau iPhone). Pagina fiecărui dispozitiv vă ghidează apoi, în modul potrivit pentru acel dispozitiv, la descărcarea și deschiderea fișierului de pregătire și la crearea keystore-ului. Aplicația AAPS construită va fi salvată în Google Drive-ul dumneavoastră.
 ```
 
-**Next: choose [Option 1](BrowserBuildO1.md) or [Option 2](BrowserBuildO2.md) above, then follow the page for your device.**
+**Următorul pas: alegeți mai sus [Opțiunea 1](BrowserBuildO1.md) sau [Opțiunea 2](BrowserBuildO2.md), apoi urmați pagina pentru dispozitivul dumneavoastră.**
 
 ----
 
@@ -52,30 +52,30 @@ On the next page you will pick your device (computer or iPhone). Each device pag
 
 ## Exportați keystore-ul (opțional)
 
-If you want to export your stored keystore, use this method.
+Dacă doriți să exportați keystore-ul stocat, folosiți această metodă.
 
-This script will export your previously configured keystore information (from Option 1 or Option 2) as a password-protected ZIP file to the `/AAPS/KeyStore` directory in your Google Drive.
+Acest script va exporta informațiile keystore-ului configurat anterior (din Opțiunea 1 sau Opțiunea 2) ca fișier ZIP protejat cu parolă, în directorul `/AAPS/KeyStore` din Google Drive.
 
 ```{warning}
-Before using this export method, make sure your keystore and Google Drive settings have been completed.
+Înainte de a folosi această metodă de export, asigurați-vă că ați finalizat setările pentru keystore și Google Drive.
 ```
 
 ### Pași:
 
 1. **Adăugați secretul pentru parola ZIP:**
-   - Go to your repository's **Settings** → **Secrets and variables** → **Actions**
-   - Click **New repository secret**
-   - In the **Name** field, enter: `ZIP_PASSWORD`
-   - In the **Secret** field, enter your custom ZIP encryption password
-   - Use only English letters and numbers for the password (no special symbols)
-   - Click **Add secret**
+   - Mergeți la **Settings** → **Secrets and variables** → **Actions** din depozitul dumneavoastră
+   - Apăsați **New repository secret**
+   - În câmpul **Name** introduceți: `ZIP_PASSWORD`
+   - În câmpul **Secret** introduceți parola dorită pentru criptarea ZIP
+   - Folosiți pentru parolă doar litere și cifre englezești (fără simboluri speciale)
+   - Apăsați **Add secret**
 
    ![aaps_ci_zip_password.png](../images/Building-the-App/CI/aaps_ci_zip_password.png)
 
-2. **Run Export Workflow:**
-   - Go to the **Actions** tab in your repository
+2. **Rulați fluxul de export (workflow):**
+   - Mergeți la fila **Actions** din depozitul dumneavoastră
    - Selectați **CI Keystore Export**
-   - Click **Run workflow**
+   - Apăsați **Run workflow**
    - Fișierul ZIP cu keystore-ul exportat va fi salvat în Google Drive
 
    ![aaps_ci_keystore_export.png](../images/Building-the-App/CI/aaps_ci_keystore_export.png)

@@ -25,6 +25,7 @@ Questa sezione offre una panoramica dei **CGM/FGM** compatibili con **AAPS**.
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Questa sezione offre una panoramica dei **CGM/FGM** compatibili con **AAPS**.
 | Sibionics CGM                                                                                                        | [Juggluco](../CompatibleCgms/Juggluco.md) oppure App SI (con l'App SI modificata o con l'app Sibionics)                                        |
 | Sinocare                                                                                                             | App Sino (con l'App Sino modificata)                                                                                                           |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                   | App MicroTech CGM                                                                                                                              |
-| Instara                                                                                                              | Instara (con l'app Instara)                                                                                                                    |
+| [Instara](../CompatibleCgms/Instara.md)                                                                              | Instara (con l'app Instara)                                                                                                                    |
 | [CareSens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                          | App xDrip Companion oppure [Juggluco](../CompatibleCgms/Juggluco.md)                                                                           |
 | Qualsiasi CGM la cui app ufficiale mostra il valore della glicemia in una notifica (Dexcom, Medtronic, Eversense, …) | Lettore Notifiche                                                                                                                              |
 

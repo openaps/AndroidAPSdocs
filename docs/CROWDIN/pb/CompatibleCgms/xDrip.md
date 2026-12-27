@@ -24,7 +24,7 @@ Toque em `Extra Options`(8)
 
     {admonition} Aviso de segurança
     :class: warning
-    Você deve desativar "Upload treatments" no xDrip; caso contrário, os tratamentos podem ser duplicados no AAPS, o que leva a valores errados de COB e IOB.
+    Você deve desativar "Upload treatments" no xDrip; caso contrário, os tratamentos podem ser duplicados no Nightscout e no AAPSClient, o que leva a valores errados de COB e IOB neles.
 
 Desative `Upload treatments`(9) e garanta que você **NÃO** vai usar `Back-fill data` (11).
 

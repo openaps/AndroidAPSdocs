@@ -129,7 +129,7 @@ OtoAyar ekranını açmak için **OtoAyar** kartındaki **Eklentiyi aç** düğm
 - **Sirkadiyen IC/İDF kullanın** (varsayılan Kapalı): aşağıdaki [Sirkadiyen IC veya İDF profili](#autotune-circadian-ic-or-isf-profile) bölümüne bakın.
 
 (autotune-other-settings)=
-### Other settings
+### Diğer ayarlar
 
 - OtoAyar, değişimi sınırlamak için Maks otoduyarlılık oranını ve Min otoduyarlılık oranını da kullanır. Bu değerleri [**Ayarlar** > **Emilim ayarları** > **Gelişmiş Ayarlar**](../SettingUpAaps/Preferences.md) içinde görebilir ve değiştirebilirsiniz (**Otoduyarlılık maks** ve **Otoduyarlılık min**).
 

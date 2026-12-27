@@ -1,4 +1,4 @@
-(food)=
+(food)= (food-your-food-database)=
 # Ruokatietokanta
 
 **Ruoka**-tietokanta on henkilökohtainen luettelosi tallennetuista ruoista. Jokaiseen merkintään tallennetaan ruoan **hiilihydraatit** (ja halutessasi sen rasva, proteiini, energia ja luokka). Näin voit pitää usein syömäsi ruoat yhdessä paikassa ja aloittaa boluksen tallennetusta ruoasta niin, että sen hiilihydraatit on jo täytetty valmiiksi.
@@ -47,10 +47,7 @@ Kentät ovat:
 
 Tallenna napauttamalla **Tallenna** tai hylkää napauttamalla **Peruuta**. Kun muokkaat olemassa olevaa ruokaa, editorissa on myös **Poista**-painike.
 
-```{admonition} Deleting is undoable
-:class: note
-Kun poistat ruoan, näkyviin tulee **“Ruoka poistettu”** -ilmoitus ja **Kumoa**-toiminto, joten vahingossa tehdyn poiston voi helposti perua.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** pyytää vahvistuksen ennen kuin se poistaa ruoan. Poistoa ei voi perua. (**AAPS** 4.0.1 ja vanhemmat poistavat ruoan heti ja näyttävät **Kumoa**-toiminnon.)
 
 ---
 
@@ -67,16 +64,24 @@ Ruoalle tallennettu **hiilihydraattimäärä** siirtyy suoraan boluslaskuriin �
 
 ## Mistä ruoat tulevat (Nightscout-synkronointi)
 
-Ruokatietokanta jaetaan **Nightscoutin** kautta, mutta **vain yhteen suuntaan**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Lataus:** **AAPS** **lukee** ruoat Nightscout-sivustosi **ruokatietokannasta** ja pitää paikallisen luettelon synkronoituna sen kanssa. Tämä tapahtuu osana NSClient-synkronointia, joten myös yhdistetyllä **client- tai seuraajalaitteella** on lopulta samat ruoat.
-- **Lähetys:** **AAPS** **ei** lähetä ruokia **Nightscoutiin** — NSClient ei tue ruokamerkintöjen lähettämistä. Ruoat, jotka luot tai joita muokkaat **AAPS:ssä**, jäävät siksi **siihen laitteeseen**, eivätkä ne siirry Nightscoutiin tai muihin laitteisiisi.
+Ruokaluettelo jaetaan **Nightscoutin** kautta **molempiin suuntiin**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Nightscoutista:** Nightscoutissa lisätty tai muutettu ruoka tulee **AAPS**:ään itsestään. **Täyttä synkronointia** ei tarvita.
+- **Nightscoutiin:** pääpuhelin lähettää ruoat, jotka lisäät, muutat tai poistat **AAPS**:ssä. Se on ainoa puhelin, joka kirjoittaa ruokia Nightscoutiin.
+- **Pariksi yhdistetyssä AAPSClientissa:** client, jonka rooli on **Omainen** tai korkeampi, muuttaa ruokia pääpuhelimen kautta. Jos clientia ei ole yhdistetty pariksi, se ei saa yhteyttä pääpuhelimeen tai sillä on alempi rooli, sen ruokaluettelo on vain luku -tilassa ja näyttö kertoo syyn. Voit silti hakea luettelosta ja käyttää laskuri-painiketta.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Koska ruoat vain **ladataan**, saman ruokaluettelon voi jakaa puhelimen, seuraaja- tai [client](../RemoteFeatures/ClientMasterControl.md)-laitteen ja muun järjestelmäsi kesken ylläpitämällä sitä **Nightscoutissa** (sen sisäänrakennetulla ruokaeditorilla). **AAPS** hakee nämä merkinnät itselleen. Pelkästään **AAPS:ssä** lisätty ruoka on vain siinä laitteessa — ja se myös säilyy: lataus tunnistaa Nightscout-merkinnät niiden Nightscout-tunnisteen perusteella, joten se lisää ja päivittää niitä, mutta ei koskaan korvaa tai poista paikallisesti luomaasi ruokaa (ruoka poistetaan vain, kun sen Nightscout-kopio poistetaan Nightscoutissa).
+Ruoka, jonka poistat Nightscoutissa, voi jäädä pääpuhelimeen. Poista se **AAPS**:ssä, niin se poistuu myös Nightscoutista.
+```
 
-Huomaa, että ruokatietokanta **ei** myöskään kulje master ↔ client -ohjauksen allekirjoitetun ohjauskanavan kautta — se siirtyy pelkästään Nightscout-tietona.
+Tähän tarvitaan Nightscout **15.0.9** tai uudempi, katso [Ruoka jaetaan Nightscoutin kautta](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+Ruokaluettelo tulee Nightscoutista vain toiminnolla **Täysi synkronointi**. Ruoat, jotka lisäät tai muutat **AAPS**:ssä, jäävät siihen puhelimeen. Jos haluat saman luettelon kaikkiin puhelimiisi, muokkaa sitä Nightscoutin ruokaeditorissa.
 ```
 
 ---
@@ -93,7 +98,7 @@ Ruokatietokanta on **puhelimen** ominaisuus — **Wear OS -kellossa** ei ole ruo
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

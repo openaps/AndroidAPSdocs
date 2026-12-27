@@ -107,7 +107,7 @@ Autotune은 세 가지 방법으로 실행할 수 있습니다: 플러그인 안
 
 
 
-## Autotune settings
+## Autotune 설정
 
 (autotune-plugin-settings)=
 
@@ -129,7 +129,7 @@ Autotune은 세 가지 방법으로 실행할 수 있습니다: 플러그인 안
 - **하루 주기 IC/ISF 사용**(기본값 끔): 아래 [하루 주기 IC 또는 ISF 프로파일](#autotune-circadian-ic-or-isf-profile)을 참조하십시오.
 
 (autotune-other-settings)=
-### Other settings
+### 기타 설정
 
 - Autotune은 변화를 제한하기 위해 Autosens 최대와 Autosens 최소도 사용합니다. 이 값은 [**설정** > **흡수 설정** > **고급 설정**](../SettingUpAaps/Preferences.md)(**Autosens 최대** 및 **Autosens 최소**)에서 보고 조정할 수 있습니다.
 

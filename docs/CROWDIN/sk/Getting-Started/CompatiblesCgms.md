@@ -25,6 +25,7 @@ Táto časť poskytuje stručný prehľad všetkých kompatibilných **CGM/FGM**
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Táto časť poskytuje stručný prehľad všetkých kompatibilných **CGM/FGM**
 | Sibionics CGM                                                                                                         | [Juggluco](../CompatibleCgms/Juggluco.md) alebo Aplikácia SI (s upravenou aplikáciou SI alebo s aplikáciou Sibionics)                            |
 | Sinocare                                                                                                              | Aplikácia Sino (s upravenou aplikáciou Sino)                                                                                                     |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                    | MicroTech CGM aplikácia                                                                                                                          |
-| Instara                                                                                                               | Instara (s aplikáciou Instara)                                                                                                                   |
+| [Instara](../CompatibleCgms/Instara.md)                                                                               | Instara (s aplikáciou Instara)                                                                                                                   |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                           | xDrip Companion App alebo [Juggluco](../CompatibleCgms/Juggluco.md)                                                                              |
 | Akýkoľvek CGM, ktorého oficiálna aplikácia zobrazuje hodnotu glykémie v notifikácii (Dexcom, Medtronic, Eversense, …) | Čítačka notifikácií                                                                                                                              |
 

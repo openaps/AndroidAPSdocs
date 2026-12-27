@@ -121,7 +121,20 @@ Hodnota **glykémie**, pod kterou se podávání inzulínu pozastaví (pozastave
 
 ### DynamicISF upravuje citlivost
 
-Toto nastavení (*„Upravit výpočty citlivosti při použití DynamicISF“*) nahrazuje Autosens a jako základ pro zvyšování a snižování bazální dávky používá poměr **TDD** za posledních 24 h / **TDD** za 7 dní, stejně jako standardní Autosens. Tato vypočtená hodnota se také používá k úpravě cíle, pokud jsou zapnuté volby pro úpravu cíle podle citlivosti. Na rozdíl od Autosens tato volba neupravuje hodnoty **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+S DynamicISF se **ISF** vždy počítá dynamicky z **CDD** a aktuální glykémie, ať je toto nastavení zapnuté, nebo vypnuté.
+
+Toto nastavení (*„Upravit výpočty citlivosti při použití DynamicISF“*) nahrazuje Autosens jen pro bazál a cíl. Používá poměr **CDD** za posledních 24 h k průměrné **CDD** za 7 dní a podle něj zvyšuje nebo snižuje bazální dávku, stejně jako to dělá Autosens. Pokud jsou zapnuté možnosti úpravy cíle podle citlivosti, upravuje tento poměr také cíl.
+
+Na **ISF** se poměr nepoužije, protože vzorec DynamicISF už **CDD** používá. Kdyby se použil znovu, stejná změna citlivosti by se započítala dvakrát.
+
+Když je toto nastavení vypnuté, bazál ani cíl se podle citlivosti neupravují. Autosens zůstává vypnutý, dokud je DynamicISF aktivní.
+
+Pokud za posledních 24 hodin nebyl podán žádný inzulín (například pumpa byla celý den vypnutá nebo na nulovém dočasném bazálu), je **CDD** za 24 h rovna 0. V takovém případě se žádná úprava neprovede a smyčka běží dál.
+
+```{admonition} High-carb days
+:class: note
+Den s větším množstvím sacharidů než obvykle zvýší **CDD** za 24 h. Poměr to pak vyhodnotí jako rezistenci a zvýší bazál, i když se vaše citlivost ve skutečnosti nezměnila.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Na co myslet při zapnutí Dynamické ISF

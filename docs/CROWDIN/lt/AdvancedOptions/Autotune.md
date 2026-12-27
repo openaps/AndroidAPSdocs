@@ -107,7 +107,7 @@ Kortelėje **Autotune** spauskite **Atidaryti įskiepį**, kad atidarytumėte Au
 
 
 
-## Autotune settings
+## Autotune nustatymai
 
 (autotune-plugin-settings)=
 
@@ -129,7 +129,7 @@ Funkcija **Automatiškai perjungti profilį** veikia tik dev / inžineriniame re
 - **Naudoti cirkadinius IA/JIF** (numatyta: išjungta): žr. [Cirkadinis IA arba JIF profilis](#autotune-circadian-ic-or-isf-profile) žemiau.
 
 (autotune-other-settings)=
-### Other settings
+### Kiti nustatymai
 
 - Autotune taip pat naudoja nustatymus „Didžiausia Autosens reikšmė“ ir „Mažiausia Autosens reikšmė“, kad apribotų pokyčius. Šias reikšmes galite peržiūrėti ir pakeisti skiltyje [**Nustatymai** > **Angliavandenių įsisavinimo parametrai** > **Papildomi nustatymai**](../SettingUpAaps/Preferences.md) (**Didžiausia Autosens reikšmė** ir **Mažiausia Autosens reikšmė**).
 

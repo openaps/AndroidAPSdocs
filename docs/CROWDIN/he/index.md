@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. עיינו ב[הערות הגרסה](#latestrelease) כדי לראות מה חדש, ופעלו לפי ההוראות ב[מדריך העדכון](./Maintenance/UpdateToNewVersion.md) כדי לעדכן.
+30 בנובמבר 2026: גרסה 4.0.1 יצאה. עיינו ב[הערות הגרסה](#latestrelease) כדי לראות מה חדש, ופעלו לפי ההוראות ב[מדריך העדכון](./Maintenance/UpdateToNewVersion.md) כדי לעדכן.
 
 ```
 
@@ -69,7 +69,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 
 ## תוכן העניינים של תיעוד AAPS
 
-### Using this documentation
+### שימוש בתיעוד הזה
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) תחילת העבודה
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) בניית האפליקציה
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) הגדרת שרת הדיווח
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) הגדרת AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) חיי יום־יום עם AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) תכונות מרחוק של AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) שעונים חכמים עם Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) תחזוקה של AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) עזרה ופתרון תקלות
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) אפשרויות מתקדמות של AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) איך לתמוך ב-AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Android APS (**AAPS**) היא אפליקציה בקוד פתוח לאנשים ה
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) משאבים
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

@@ -1,5 +1,5 @@
-(food)=
-# מזון (מסד נתוני המזון שלכם)
+(food)= (food-your-food-database)=
+# מסד נתוני מזון
 
 מסד הנתונים **מזון** הוא הרשימה האישית שלכם של מזונות שמורים. כל רשומה שומרת את ה**פחמימות** של המזון (ואם רוצים, גם שומן, חלבון, אנרגיה וקטגוריה). כך אפשר לשמור במקום אחד את מה שאוכלים לעיתים קרובות, ולהתחיל בולוס ממזון שמור שהפחמימות שלו כבר מולאו.
 
@@ -47,10 +47,7 @@
 
 יש ללחוץ על **שמירה** כדי לשמור, או על **ביטול** כדי לבטל את השינויים. בעריכה של מזון קיים יש בעורך גם לחצן **מחיקה**.
 
-```{admonition} Deleting is undoable
-:class: note
-מחיקת מזון מציגה הודעה **"המזון נמחק"** עם פעולת **ביטול פעולה**, כך שקל לבטל מחיקה בטעות.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** מבקש מכם אישור לפני מחיקת מזון. אי אפשר לבטל את המחיקה. (**AAPS** 4.0.1 וגרסאות ישנות יותר מוחקות את המזון מיד ומציגות את הפעולה **ביטול פעולה**.)
 
 ---
 
@@ -67,16 +64,24 @@
 
 ## מאיפה מגיעים המזונות (סנכרון עם Nightscout)
 
-מסד נתוני המזון משותף דרך **Nightscout**, אבל **רק בכיוון אחד**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **הורדה:** **AAPS** **קורא** מזונות מ**מסד נתוני המזון** באתר ה-Nightscout שלכם, ושומר את הרשימה המקומית מסונכרנת איתו. זה קורה כחלק מהסנכרון של NSClient, ולכן גם **לקוח/עוקב** מצומד מקבל את אותם מזונות.
-- **העלאה:** **AAPS** **לא** שולח מזונות **אל** Nightscout. NSClient לא תומך בהעלאת רשומות מזון. לכן מזונות שיוצרים או עורכים **בתוך AAPS** נשארים **במכשיר הזה**, ולא עוברים ל-Nightscout או למכשירים האחרים שלכם.
+רשימת המזון משותפת דרך **Nightscout**, **בשני הכיוונים**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **מ-Nightscout:** מזון שנוסף או השתנה ב-Nightscout מגיע ל-**AAPS** מעצמו. אין צורך ב**סנכרון מלא**.
+- **אל Nightscout:** הטלפון הראשי מעלה את המזונות שאתם מוסיפים, משנים או מוחקים ב-**AAPS**. זהו הטלפון היחיד שכותב מזון ל-Nightscout.
+- **ב-AAPSClient מצומד:** מכשיר לקוח עם התפקיד **טיפול** או תפקיד גבוה יותר משנה מזון דרך הטלפון הראשי. אם מכשיר הלקוח לא מצומד, לא יכול להגיע לטלפון הראשי או שיש לו תפקיד נמוך יותר, רשימת המזון שלו היא לקריאה בלבד והמסך מציג את הסיבה. עדיין אפשר לחפש ברשימה ולהשתמש בלחצן המחשבון.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-מכיוון שהמזון הוא **להורדה בלבד**, הדרך לשתף רשימת מזון אחת בין הטלפון שלכם, העוקב/[הלקוח](../RemoteFeatures/ClientMasterControl.md) ושאר המערכת היא לנהל אותה ב-**Nightscout** (בעורך המזון המובנה שלו). **AAPS** יוריד את הרשומות האלה. מזון שנוסף רק ב-**AAPS** נשאר מקומי במכשיר הזה, והוא גם לא נמחק: ההורדה מתאימה רשומות Nightscout לפי מזהה ה-Nightscout שלהן, ולכן היא מוסיפה ומעדכנת אותן, אבל אף פעם לא דורסת או מוחקת מזון שיצרתם במכשיר (מזון נמחק רק כאשר העותק שלו נמחק ב-Nightscout).
+מזון שאתם מוחקים ב-Nightscout עלול להישאר בטלפון הראשי. מחקו אותו ב-**AAPS**, ואז הוא יוסר גם מ-Nightscout.
+```
 
-שימו לב שמסד נתוני המזון גם **אינו** חלק מערוץ השליטה החתום בין המכשיר הראשי למכשיר הלקוח (master ↔ client). הוא עובר רק כנתוני Nightscout.
+לשם כך נדרש Nightscout **15.0.9** ומעלה, ראו [המזון משותף דרך Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+רשימת המזון מגיעה מ-Nightscout רק עם **סנכרון מלא**. מזונות שאתם מוסיפים או משנים ב-**AAPS** נשארים באותו טלפון. כדי לשתף רשימה אחת בין הטלפונים שלכם, ערכו אותה בעורך המזון של Nightscout.
 ```
 
 ---
@@ -93,7 +98,7 @@
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

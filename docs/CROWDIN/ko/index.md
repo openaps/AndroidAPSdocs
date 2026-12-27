@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. [릴리스 노트](#latestrelease)에서 새로운 내용을 확인하고, [업데이트 안내](./Maintenance/UpdateToNewVersion.md)에 따라 업데이트하십시오.
+2026년 11월 30일: 버전 4.0.1이 출시되었습니다. [릴리스 노트](#latestrelease)에서 새로운 내용을 확인하고, [업데이트 안내](./Maintenance/UpdateToNewVersion.md)에 따라 업데이트하십시오.
 
 ```
 
@@ -59,7 +59,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 
 - 여기에 설명된 모든 정보와 코드는 정보 제공 및 교육 목적으로만 제공됩니다. [Nightscout](https://nightscout.github.io/)와 **AAPS**는 본인 책임하에 사용하십시오. 이 정보나 코드를 의료적 결정을 내리는 데 사용하지 마십시오. Nightscout은 현재 HIPAA 개인 정보 보호 준수 규약을 따르지 않습니다. 
 - github.com의 코드는 어떠한 종류의 보증이나 공식 지원도 없이 사용됩니다. 자세한 내용은 이 저장소의 LICENSE를 참고하십시오.
-- All product and company names, trademarks, servicemarks, registered trademarks, and registered servicemarks are the property of their respective holders. 그것들을 사용한 것은 정보를 제공하기 위한 목적이며, 그들과의 제휴 또는 보증을 의미하지는 않습니다.
+- 모든 제품명, 회사명, 상표, 서비스표, 등록상표, 등록 서비스표는 해당 소유자의 고유 재산입니다. 그것들을 사용한 것은 정보를 제공하기 위한 목적이며, 그들과의 제휴 또는 보증을 의미하지는 않습니다.
 
 **AAPS**는 다음 회사와 아무런 관계가 없으며, 이들 회사의 보증도 받지 않습니다: [SOOIL](http://www.sooil.com/eng/), [Dexcom](https://www.dexcom.com/), [Accu-Chek, Roche Diabetes Care](https://www.accu-chek.com/), [Insulet](https://www.insulet.com/), [Medtronic](https://www.medtronic.com/), [Diaconn](https://www.diaconn.com/en/index.html), [EOFlow](http://www.eoflow.com/), [MicroTech Medical (Equil)](https://www.microtechmd.com/), [Medtrum](https://www.medtrum.com/), [Senseonics (Eversense)](https://www.senseonics.com/), [i-SENS (CareSens)](https://i-sens.com/), [POCTech](https://poctechcorp.com/en/), [Ottai](https://ottai.com/), [Syai](https://www.syai.com/).
 
@@ -69,7 +69,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 
 ## AAPS 문서 목차
 
-### Using this documentation
+### 이 문서 사용하기
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) 시작하기
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) 앱 빌드
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) 리포팅 서버 설정하기
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) AAPS 구성
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) AAPS와 함께하는 일상
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) AAPS 원격 기능
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Wear OS 스마트워치
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) AAPS 정비
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) 도움말 & 문제 해결
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) AAPS 고급 옵션
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) AAPS를 지원하는 방법
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ SGLT-2 억제제(글리플로진)를 복용하는 경우 **AAPS**를 사용하�
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) 참고 자료
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

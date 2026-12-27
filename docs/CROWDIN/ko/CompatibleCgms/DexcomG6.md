@@ -50,7 +50,7 @@ Dexcom BYODA는 이제 매우 오래된 버전의 앱이며 업데이트할 수 
 
 ### xDrip 설정
 
--   Select '640G/Eversense' as data source.
+-   데이터 소스로 '640G/Eversense'를 선택합니다.
 -   값을 받으려면 xDrip에서 'start sensor' 명령을 실행해야 합니다. 이 작업은 Build Your Own Dexcom App이 제어하는 현재 센서에 영향을 주지 않습니다.
 
 (DexcomG6-notification-reader)=
@@ -65,8 +65,8 @@ Dexcom G6 및 ONE 앱의 측정값은 [신뢰할 수 있는 혈당 데이터 소
 
 BYODA나 xDrip과 비교하면 알림 읽기에는 다음과 같은 제한이 있습니다:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **앱에서 추세 화살표를 받지 않음**: **AAPS**가 최근 4~15분의 측정값으로 추세를 직접 계산합니다. 데이터가 끊긴 직후의 측정값에는 추세 화살표가 없습니다.
+- **백필 없음**: 휴대폰이 꺼져 있거나 범위 밖에 있어서 놓친 측정값은 사라집니다.
 - 각 측정값에는 센서가 실제로 측정한 정확한 시간이 아니라 알림이 나타난 시간이 붙습니다.
 - 40 - 405 mg/dL(2.2 - 22.5 mmol/L) 사이의 값만 읽습니다. "LOW"와 "HIGH"는 읽지 않습니다.
 

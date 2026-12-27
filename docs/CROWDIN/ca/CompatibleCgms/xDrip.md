@@ -24,7 +24,7 @@ Toqueu `Extra Options`(8)
 
     {admonition} Avís de seguretat
     :class: warning
-    Heu de desactivar «Upload treatments» a xDrip; si no, els tractaments es poden duplicar a AAPS i donar COB i IOB falsos.
+    Heu de desactivar «Upload treatments» (enviar tractaments) a xDrip; si no, els tractaments poden quedar duplicats a Nightscout i a AAPSClient, i això hi dona un COB i un IOB falsos.
 
 Desactiveu `Upload treatments`(9) i assegureu-vos que **NO** fareu servir `Back-fill data` (11).
 

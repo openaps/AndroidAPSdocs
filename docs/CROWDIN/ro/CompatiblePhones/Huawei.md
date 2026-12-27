@@ -1,36 +1,36 @@
 # Cum se configurează un telefon Huawei
 
-**Which phones this page covers:** Huawei phones running **EMUI 12 to EMUI 15**. All of these are based on Android 12, the minimum for the current version of **AAPS**. On a phone with an older EMUI version, you can only use an [older AAPS version](#maintenance-android-version-aaps-version).
+**Telefoanele acoperite de această pagină:** telefoane Huawei cu **EMUI 12 până la EMUI 15**. Toate acestea se bazează pe Android 12, versiunea minimă pentru versiunea curentă a **AAPS**. Pe un telefon cu o versiune EMUI mai veche puteți folosi numai o [versiune mai veche a AAPS](#maintenance-android-version-aaps-version).
 
-```{admonition} HarmonyOS NEXT / HarmonyOS 5 phones :class: warning
+```{admonition} Telefoane cu HarmonyOS NEXT / HarmonyOS 5 :class: warning
 
-Recent Huawei phones sold in China run HarmonyOS NEXT (HarmonyOS 5 and above). Acest sistem nu mai este Android și nu poate rula **AAPS**. ```
+Telefoanele Huawei recente vândute în China rulează HarmonyOS NEXT (HarmonyOS 5 și mai nou). Acest sistem nu mai este Android și nu poate rula **AAPS**. ```
 
-Telefoanele Huawei închid foarte agresiv aplicațiile care rulează în fundal. Apply all the settings below to **AAPS** and to your CGM app (for example xDrip+ or Juggluco), otherwise the loop and glucose readings may stop when the screen is off.
+Telefoanele Huawei închid foarte agresiv aplicațiile care rulează în fundal. Aplicați toate setările de mai jos pentru **AAPS** și pentru aplicația dumneavoastră CGM (de exemplu xDrip+ sau Juggluco), altfel bucla și citirile glicemiei se pot opri când ecranul este oprit.
 
-Menu names can differ slightly between models. If you can't find a setting, type its name in the search bar at the top of **Settings**.
+Denumirile din meniuri pot diferi puțin de la un model la altul. Dacă nu găsiți o setare, scrieți numele ei în bara de căutare din partea de sus a **Settings** (Setări).
 
 Capturile de ecran de mai jos provin dintr-o versiune EMUI mai veche. Setările sunt aceleași pe EMUI 12 până la 15.
 
 ## Ignorarea optimizării bateriei
 
-1. Open **Settings > Apps > Apps**.
-2. Tap the menu **⋮** in the top right corner and select **Special access > Battery optimization**.
-3. Tap the arrow at the top of the list and select **All apps**.
-4. Select **AAPS** and choose **Don't allow**. Huawei nu va mai optimiza aplicațiile din această listă.
-5. Repeat for your CGM app.
+1. Deschideți **Settings > Apps > Apps**.
+2. Apăsați meniul **⋮** din colțul din dreapta sus și selectați **Special access > Battery optimization**.
+3. Apăsați săgeata din partea de sus a listei și selectați **All apps**.
+4. Selectați **AAPS** și alegeți **Don't allow**. Huawei nu va mai optimiza aplicațiile din această listă.
+5. Repetați pentru aplicația dumneavoastră CGM.
 
 ![Huawei - ignorarea optimizării bateriei](../images/Huawei_BatteryOptimization.png)
 
-## App launch: allow running in the background
+## Lansarea aplicațiilor: permiteți rularea în fundal
 
-1. Open **Settings > Battery > App launch** (or **Settings > Apps > Apps >** select the app **> Battery > App launch**).
-2. Find **AAPS** and turn off **Manage automatically**.
-3. In the **Manage manually** window, turn on all three options: 
+1. Deschideți **Settings > Battery > App launch** (sau **Settings > Apps > Apps >** selectați aplicația **> Battery > App launch**).
+2. Găsiți **AAPS** și dezactivați **Manage automatically**.
+3. În fereastra **Manage manually** activați toate cele trei opțiuni: 
     - **Auto-launch**
-    - **Secondary launch** (can be launched by other apps)
+    - **Secondary launch** (poate fi pornită de alte aplicații)
     - **Run in background**
-4. Repeat for your CGM app.
+4. Repetați pentru aplicația dumneavoastră CGM.
 
 ![Huawei - opțiuni baterie](../images/Huawei_BatteryOptions.png)
 
@@ -39,19 +39,19 @@ Capturile de ecran de mai jos provin dintr-o versiune EMUI mai veche. Setările 
 Aplicațiile blocate nu sunt închise când goliți lista aplicațiilor recente.
 
 1. Deschideți lista aplicațiilor recente.
-2. Swipe down on the **AAPS** card. Pe card apare un simbol de lacăt.
-3. Do the same for your CGM app.
+2. Trageți în jos cardul **AAPS**. Pe card apare un simbol de lacăt.
+3. Faceți la fel pentru aplicația dumneavoastră CGM.
 
 ![Huawei - blocați aplicația](../images/Huawei_LockApp.png)
 
 ## Modul de economisire a energiei
 
-Keep **Power saving mode** and **Ultra power saving** turned off (**Settings > Battery**). Acestea închid aplicațiile din fundal indiferent de setările de mai sus.
+Păstrați dezactivate **Power saving mode** și **Ultra power saving** (**Settings > Battery**). Acestea închid aplicațiile din fundal indiferent de setările de mai sus.
 
-## If AAPS still stops in the background
+## Dacă AAPS tot se oprește în fundal
 
-See [Don't kill my app](https://dontkillmyapp.com/huawei) for more Huawei-specific solutions.
+Vedeți [Don't kill my app](https://dontkillmyapp.com/huawei) pentru alte soluții specifice Huawei.
 
 ## Telefoane Honor
 
-Honor is a separate brand now and its phones run MagicOS instead of EMUI. The background settings are very similar: look for **App launch** in the app's battery settings, turn off **Manage automatically** and allow all three options, then remove the app from battery optimization.
+Honor este acum o marcă separată, iar telefoanele sale rulează MagicOS în loc de EMUI. Setările pentru fundal sunt foarte asemănătoare: căutați **App launch** în setările bateriei aplicației, dezactivați **Manage automatically** și permiteți toate cele trei opțiuni, apoi scoateți aplicația din optimizarea bateriei.

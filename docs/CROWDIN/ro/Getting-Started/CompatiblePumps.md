@@ -1,6 +1,6 @@
 # Pompele compatibile
 
-AAPS funcționează cu mai multe tipuri de pompe de insulină. The following list shows the currently supported devices. It indicates, in brackets, whether AAPS communicates with the pump using your phone's native Bluetooth function or whether it requires a RileyLink compatible device.
+AAPS funcționează cu mai multe tipuri de pompe de insulină. Lista următoare arată dispozitivele acceptate în prezent. Aceasta indică, între paranteze, dacă AAPS comunică cu pompa folosind funcția Bluetooth nativă a telefonului dumneavoastră sau dacă este nevoie de un dispozitiv compatibil RileyLink.
 
 <!-- List of hidden pages to avoid overcrowding the menu -->
 
@@ -39,7 +39,7 @@ AAPS funcționează cu mai multe tipuri de pompe de insulină. The following lis
 - [Medtrum Nano 200U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Medtrum 300U](../CompatiblePumps/MedtrumNano.md) (Bluetooth)
 - [Omnipod DASH](../CompatiblePumps/OmnipodDASH.md) (Bluetooth)
-- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver in development, test builds only)
+- [Omnipod 5](../CompatiblePumps/Omnipod5.md) (Bluetooth; driver în dezvoltare, doar versiuni de test)
 - [Omnipod Eros](../CompatiblePumps/OmnipodEros.md) (este nevoie de un [dispozitiv suplimentar de comunicare](#CompatiblePumps-additional-communication-device))
 
 ## Pompa mea nu este afișată
@@ -49,12 +49,12 @@ Detaliile despre stadiul altor pompe care ar putea funcționa cu AAPS se găsesc
 (CompatiblePumps-additional-communication-device)=
 ## Dispozitiv suplimentar de comunicare
 
-If no additional communication device is mentioned, the communication between the insulin pump and **AAPS** is based on the integrated Bluetooth stack of Android, without the need for an additional communication device to translate the communication protocol.
+Dacă nu este menționat niciun dispozitiv suplimentar de comunicare, comunicarea dintre pompa de insulină și **AAPS** se bazează pe stiva Bluetooth integrată a Android, fără a fi nevoie de un dispozitiv suplimentar care să traducă protocolul de comunicare.
 
-For old Medtronic pumps and Omnipod Eros, an additional communication device (besides your phone) is needed to "translate" the radio signal from the pump to Bluetooth. Dispozitivul trebuie să folosească aceeași frecvență radio ca pompa dumneavoastră:
+Pentru pompele Medtronic vechi și Omnipod Eros, este nevoie de un dispozitiv suplimentar de comunicare (în afară de telefonul dumneavoastră) pentru a „traduce” semnalul radio de la pompă în Bluetooth. Dispozitivul trebuie să folosească aceeași frecvență radio ca pompa dumneavoastră:
 
 - **Omnipod Eros**: 433 MHz.
-- **Medtronic**: 916 MHz for pumps sold in the US and Canada, 868 MHz for pumps sold elsewhere. Vedeți [Cum aflu ce frecvență folosește pompa mea](#MedtronicPump-faq).
+- **Medtronic**: 916 MHz pentru pompele vândute în SUA și Canada, 868 MHz pentru pompele vândute în alte părți. Vedeți [Cum aflu ce frecvență folosește pompa mea](#MedtronicPump-faq).
 
 Dispozitive de comunicare disponibile:
 

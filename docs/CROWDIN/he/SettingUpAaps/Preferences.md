@@ -18,15 +18,15 @@
 ```
 
 (Preferences-general)=
-## General
+## כללי
 
 ![הגדרות > כללי](../images/preferences/settings_general.png)
 
-**Units**
+**יחידות**
 
 - הגדירו את היחידות ל-mmol/L או ל-mg/dL, לפי העדפתכם.
 
-**Language**
+**שפה**
 
 - כברירת מחדל **AAPS** משתמש בשפת הטלפון (מומלץ).
 
@@ -92,7 +92,7 @@
 סיסמה מותאמת אישית או PIN שמעולם לא הוגדרו נחשבים כהיעדר הגנה: **AAPS** לא מבקש אותם.
 
 (Preferences-master-password)=
-### Master password
+### סיסמה ראשית
 
 נדרשת כדי לאפשר [ייצוא הגדרות](../Maintenance/ExportImportSettings.md), מכיוון שהן מוצפנות החל מגרסה 2.7.
 
@@ -103,7 +103,7 @@
 ![הגדרת סיסמה ראשית](../images/preferences/master_password_dialog.png)
 
 (Preferences-settings-protection)=
-### Settings protection
+### הגנה על הגדרות
 
 - הגנו על ההגדרות שלכם באמצעות סיסמה או אימות ביומטרי של הטלפון (למשל, כאשר [ילד משתמש ב־**AAPS**](../RemoteFeatures/RemoteMonitoring.md)). אם תפעילו תכונה זו, תתבקשו לבצע הזדהות בכל פעם שתרצו לגשת לתצוגה כלשהי שקשורה להגדרות.
 
@@ -166,7 +166,6 @@
 
 ![הגדרות > נתוני סוכר מ-xDrip+](../images/preferences/settings_xdrip.png)
 
-- **העלאת נתוני סוכר ל־Nightscout**: מאפשר ל-**AAPS** להעלות ל-Nightscout את ערכי הסוכר שהתקבלו. הפעילו זאת רק אם אפליקציית ה-CGM עצמה עוד לא מעלה אותם.
 - **רישום החלפת חיישן**: יצירה אוטומטית של אירוע טיפול מסוג החלפת חיישן כאשר מכניסים את החיישן.
 
 ## המסך הראשי
@@ -225,8 +224,8 @@
 - גיל אינסולין (משך השימוש במכל האינסולין הנוכחי)
 - רמת המכל (יחידות)
 - גיל הצינורית
-- Pump battery age
-- Pump battery level (%)
+- גיל סוללת המשאבה
+- רמת סוללת המשאבה (%)
 
 אם נחצה סף האזהרה, הערכים יוצגו בצהוב. אם נחצה הסף הקריטי, הערכים יוצגו באדום.
 
@@ -260,7 +259,7 @@
 כאשר האפשרות מופעלת ומשתמשים באשף הבולוס בזמן היפרגליקמיה, תופיע אזהרה שתשאל אם ברצונכם לתת בולוס מקדים ולאכול מאוחר יותר, כאשר ה-**BG** יחזור לטווח.
 
 (Preferences-advanced-settings-overview)=
-### Superbolus
+### סופר בולוס
 
 האפשרות סופר בולוס של **AAPS** 3.x אינה זמינה כהגדרה ב-**AAPS** 4.
 
@@ -341,7 +340,7 @@ min_5m_carbimpact מגדיר את השפעת ברירת המחדל של ספיג
 - הגדירו יחס מזערי ומרבי של [autosens](#Open-APS-features-autosens).
 - בדרך כלל אין לשנות את ערכי ברירת המחדל (מרבי 1.2 ומינימלי 0.7).
 
-## Pump
+## משאבה
 
 ![הגדרות > משאבה](../images/preferences/settings_pump.png)
 
@@ -376,38 +375,33 @@ min_5m_carbimpact מגדיר את השפעת ברירת המחדל של ספיג
 
 - הגדירו את *כתובת Nightscout* (למשל <https://yoursitename.yourplatform.dom>).
 - **ודאו שכתובת ה־URL אינה כוללת /api/v1/ בסופה.**
-- ב-Nightscout, צרו *[אסימון מנהל (admin)](https://nightscout.github.io/nightscout/security/#create-a-token)* (נדרש [Nightscout 15](https://nightscout.github.io/update/update/) כדי להשתמש ב-API V3) והזינו אותו ב**אסימון גישה של Nightscout** (לא ה-API Secret שלכם!). ב-**AAPSClient** ניתן במקום זאת לסרוק את קוד ה-QR של הטלפון הראשי, וכך מוגדר אסימון נפרד למכשיר הלקוח. מכשיר לקוח שצומד עם PIN מקבל אסימון משלו מהטלפון הראשי אחרי הצימוד. ראו [אסימון ה-Nightscout הנפרד של מכשיר הלקוח](#client-master-control-own-token).
-- כך ניתן לקרוא ולכתוב נתונים בין אתר Nightscout לבין **AAPS**.
+- ב-Nightscout, צרו *[אסימון מנהל (admin)](https://nightscout.github.io/nightscout/security/#create-a-token)* (נדרש [Nightscout 15](https://nightscout.github.io/update/update/) כדי להשתמש ב-API V3, ו-**AAPS** 4.0.2 דורש Nightscout 15.0.9 ומעלה) והזינו אותו ב**אסימון גישה של Nightscout** (לא ה-API Secret שלכם!). ב-**AAPSClient** ניתן במקום זאת לסרוק את קוד ה-QR של הטלפון הראשי, וכך מוגדר אסימון נפרד למכשיר הלקוח. מכשיר לקוח שצומד עם PIN מקבל אסימון משלו מהטלפון הראשי אחרי הצימוד. ראו [אסימון ה-Nightscout הנפרד של מכשיר הלקוח](#client-master-control-own-token).
 - בדקו שוב שאין כאן שגיאות הקלדה אם אתם תקועים במשימה 1.
-- השאירו את "שימוש ב־WebSockets" מופעל (מומלץ). Websockets הם **חובה** לשליטה מרחוק מ-**AAPSClient**, בשני הטלפונים.
 
 (Preferences-nsclient-synchronization)=
 ### סנכרון
 
-![אפשרויות סנכרון](../images/preferences/settings_nsclient_sync.png)
+החל מ-**AAPS** 4.0.2 אין הגדרות סנכרון. **AAPS** מעלה את כל הנתונים שלו ל-Nightscout ולוקח ממנו רק ערכי סוכר (כאשר Nightscout הוא מקור ערכי הסוכר שלכם), את רשימת המזון ואת הנתונים של **סנכרון מלא**. ראו [מה המכשיר הראשי לוקח מ-Nightscout](#client-master-control-hardened-mode).
 
-בחירות הסנכרון תלויות בדרך שבה תרצו להשתמש ב־**AAPS**.
+websocket משאיר את החיבור ל-Nightscout פתוח, כך שנתונים ופקודות מגיעים מיד. **AAPSClient** תמיד משתמש ב-websocket. הטלפון הראשי משתמש בו רק כאשר **מתן אפשרות לשליטה ממכשיר לקוח** מופעל או כאשר Nightscout הוא מקור ערכי הסוכר שלו; אחרת הוא בודק את Nightscout כל 5 דקות.
 
-ניתן לבחור אילו נתונים ברצונכם [להעלות ל־Nightscout ולהוריד ממנו](#Nightscout-aaps-settings).
+### אפשרויות התראה
 
-כאשר השליטה ממכשיר לקוח מופעלת (תמיד במצב פשוט), ההגדרות האלה מוסתרות: **AAPS** נמצא אז ב[מצב מוקשח](#client-master-control-hardened-mode), אינו מקבל שינויים שנעשו ישירות ב-Nightscout ומעלה את כל הנתונים שלו.
-
-### Alarm options
-
-![Alarm options](../images/preferences/settings_nsclient_alarms.png)
+![אפשרויות התראה](../images/preferences/settings_nsclient_alarms.png)
 
 - אפשרויות ההתראה מאפשרות לבחור באילו התראות Nightscout להשתמש דרך האפליקציה. **AAPS** יתריע כאשר מופעלת התראה ב־Nightscout.
 - כדי שההתראות יישמעו, יש להגדיר את ערכי ההתראות Urgent High, High, Low ו־Urgent Low ב[משתני Nightscout](https://nightscout.github.io/nightscout/setup_variables/#alarms) שלכם.
 - הן יפעלו רק כאשר יש חיבור ל-Nightscout, והן מיועדות להורים/מטפלים.
+- בטלפון הראשי הן פועלות רק כאשר **מתן אפשרות לשליטה ממכשיר לקוח** מופעל או כאשר Nightscout הוא מקור ערכי הסוכר, כי רק אז הטלפון משאיר websocket פתוח.
 - אם מקור ה-**CGM** נמצא בטלפון שלכם (למשל xDrip או BYODA), השתמשו בהתראות שלו במקום בהתראות Nightscout.
 - האפשרות הכרזות Nightscout מציגה את [ההכרזות](https://nightscout.github.io/nightscout/discover/#announcement) של Nightscout בהודעות של **AAPS**.
 - ניתן לשנות את ספי ההתראות על נתונים ישנים ועל נתונים ישנים בדחיפות, כאשר לא מתקבלים נתונים מ־Nightscout לאחר פרק זמן מסוים.
 
-### Remote control
+### שליטה מרחוק
 
-המתג "**מתן אפשרות לשליטה ממכשיר לקוח**" כבר לא נמצא בהגדרות האלה: הוא נמצא בחלק העליון של **ניהול ← לקוחות מורשים**, שבו מנהלים את מכשירי הלקוח המצומדים. ראו את הדף הייעודי [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](../RemoteFeatures/ClientMasterControl.md), כולל [מצב מוקשח](#client-master-control-hardened-mode), שהמתג הזה מפעיל.
+**מתן אפשרות לשליטה ממכשיר לקוח** מאפשר לטלפונים מצומדים עם **AAPSClient** לשלוח פקודות לטלפון הזה. ההגדרה כבויה כברירת מחדל, גם במצב פשוט. אותו מתג נמצא בראש המסך **ניהול → לקוחות מורשים**, שבו מנהלים את מכשירי הלקוח המצומדים. כשהוא מופעל, הטלפון משאיר websocket פתוח אל Nightscout, וזה צורך מעט יותר סוללה. המתג לא מוצג ב-**AAPSClient**. ראו את הדף הייעודי [שליטה בין מכשיר לקוח / מכשיר ראשי](../RemoteFeatures/ClientMasterControl.md).
 
-### Connection settings
+### הגדרות חיבור
 
 ![הגדרות חיבור NSClient](../images/preferences/settings_nsclient_connection.png)
 

@@ -121,7 +121,20 @@ Als je **DynISF** gebruikt, kun je dus met het **Profiel percentage** je gevoeli
 
 ### DynamicISF pas gevoeligheid aan
 
-Deze instelling (*"Pas gevoeligheid berekeningen aan bij gebruik van DynamicISF."*) vervangt Autosens. Ze gebruikt de verhouding **TDD** van de laatste 24 uur / **TDD** van 7 dagen als basis om de basaalstand te verhogen of te verlagen, op dezelfde manier als de gewone Autosens. Deze berekende waarde wordt ook gebruikt om de streefwaarde aan te passen, als de opties om de streefwaarde aan te passen aan de gevoeligheid zijn ingeschakeld. Anders dan Autosens past deze optie de **ISF**-waarden niet aan. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Met Dynamische ISF wordt de **ISF** altijd dynamisch berekend uit de **TDD** en de huidige BG, of deze instelling nu aan of uit staat.
+
+Deze instelling (*"Pas de gevoeligheidsberekeningen aan bij gebruik van Dynamische ISF"*) vervangt Autosens alleen voor basaal en streefdoel. Ze gebruikt de verhouding tussen de **TDD** van de laatste 24 uur en de gemiddelde **TDD** van 7 dagen om de basaalstand te verhogen of te verlagen, op dezelfde manier als Autosens. Als de opties om het streefdoel aan te passen aan de gevoeligheid aan staan, past deze verhouding ook het streefdoel aan.
+
+De verhouding wordt niet toegepast op de **ISF**, omdat de formule van Dynamische ISF de **TDD** al gebruikt. Die nog een keer toepassen zou dezelfde verandering in gevoeligheid twee keer meetellen.
+
+Als deze instelling uit staat, wordt basaal noch streefdoel aangepast aan de gevoeligheid. Autosens blijft uitgeschakeld zolang Dynamische ISF actief is.
+
+Als er in de laatste 24 uur geen insuline is gegeven (bijvoorbeeld omdat de pomp een hele dag uit stond of op een tijdelijke basaalstand van 0 E/u stond), is de **TDD** van 24 uur 0. In dat geval wordt er niets aangepast en blijft de loop draaien.
+
+```{admonition} High-carb days
+:class: note
+Een dag met meer koolhydraten dan normaal verhoogt de **TDD** van 24 uur. De verhouding leest dit dan als resistentie en verhoogt de basaalstand, ook als je gevoeligheid niet echt is veranderd.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Waar je op moet letten als je Dynamische ISF inschakelt

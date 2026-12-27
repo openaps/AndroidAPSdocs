@@ -121,7 +121,20 @@ Vrijednost **GUK-a** ispod koje se inzulin obustavlja (zaštita od niske razine 
 
 ### DynamicISF prilagođava osjetljivost
 
-Ova postavka (*„Prilagođava izračune osjetljivosti kada se koristi DynamicISF.“*) zamjenjuje Autosens i koristi omjer **TDD-a** zadnja 24 sata / **TDD-a** za 7 dana kao osnovu za povećanje i smanjenje bazalne stope, na isti način kao standardni Autosens. Ova izračunata vrijednost koristi se i za prilagodbu cilja, ako su omogućene opcije za prilagodbu cilja prema osjetljivosti. Za razliku od Autosensa, ova opcija ne prilagođava vrijednosti **ISF-a**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Uz DynamicISF **ISF** se uvijek izračunava dinamički iz **TDD-a** i trenutnog GUK-a, bez obzira na to je li ova postavka uključena ili isključena.
+
+Ova postavka (*„Adjust sensitivity calculations when using DynamicISF“*) zamjenjuje Autosens samo za bazal i cilj. Koristi omjer **TDD-a** zadnja 24 h i prosječnog **TDD-a** za 7 dana kako bi povećala ili smanjila bazalnu stopu, na isti način kao Autosens. Ako su omogućene opcije za prilagodbu cilja prema osjetljivosti, ovaj omjer prilagođava i cilj.
+
+Omjer se ne primjenjuje na **ISF** jer formula DynamicISF-a već koristi **TDD**. Ponovnom primjenom ista bi se promjena osjetljivosti računala dvaput.
+
+Kada je ova postavka isključena, ni bazal ni cilj ne prilagođavaju se prema osjetljivosti. Autosens ostaje onemogućen dok je DynamicISF aktivan.
+
+Ako u zadnja 24 sata nije dan inzulin (na primjer, pumpa je bila isključena ili je cijeli dan bio aktivan nulti privremeni bazal), **TDD** za 24 h iznosi 0. U tom se slučaju ništa ne prilagođava i petlja nastavlja raditi.
+
+```{admonition} High-carb days
+:class: note
+Dan s više ugljikohidrata nego inače povećava **TDD** za 24 h. Omjer to tada tumači kao rezistenciju i povećava bazal, čak i ako se vaša osjetljivost zapravo nije promijenila.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Što uzeti u obzir pri aktivaciji dinamičkog ISF-a

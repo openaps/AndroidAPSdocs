@@ -166,7 +166,6 @@ Nastavenia vybraného [zdroja glykémie](#Config-Builder-bg-source) sa zobrazuj�
 
 ![Nastavenia > xDrip+ glykémia](../images/preferences/settings_xdrip.png)
 
-- **Nahrávať glykémie do NS**: **AAPS** bude prijaté hodnoty glykémie nahrávať do Nightscoutu. Zapnite to, len ak ich už nenahráva samotná aplikácia CGM.
 - **Zaznamenať výmenu senzora**: pri zavedení senzora sa automaticky vytvorí udalosť výmeny senzora.
 
 ## Hlavná obrazovka
@@ -376,21 +375,15 @@ Pri používaní NSClientV3 musia všetky nástroje na nahrávanie dát použív
 
 - Do poľa *Adresa Nightscoutu* zadajte adresu svojej stránky (napr. <https://yoursitename.yourplatform.dom>).
 - **Uistite sa, že adresa URL je BEZ /api/v1/ na konci.**
-- V Nightscoute vytvorte *[token s rolou Admin](https://nightscout.github.io/nightscout/security/#create-a-token)* (na použitie V3 API je potrebný [Nightscout 15](https://nightscout.github.io/update/update/)) a zadajte ho do poľa **Nightscout prístupový token** (nie váš API Secret!). V **AAPSClient** môžete namiesto toho naskenovať QR kód hlavného telefónu, čím sa nastaví vlastný token klienta. Klient spárovaný pomocou PIN dostane po spárovaní vlastný token z hlavného telefónu. Pozrite si [Vlastný Nightscout token klienta](#client-master-control-own-token).
-- To vám umožní čítanie a zápis údajov medzi webovou stránkou Nightscout a **AAPS**.
+- V Nightscoute vytvorte *[token s rolou Admin](https://nightscout.github.io/nightscout/security/#create-a-token)* (na použitie V3 API je potrebný [Nightscout 15](https://nightscout.github.io/update/update/) a **AAPS** 4.0.2 potrebuje Nightscout 15.0.9 alebo novší) a zadajte ho do poľa **Nightscout prístupový token** (nie váš API Secret!). V **AAPSClient** môžete namiesto toho naskenovať QR kód hlavného telefónu, čím sa nastaví vlastný token klienta. Klient spárovaný pomocou PIN dostane po spárovaní vlastný token z hlavného telefónu. Pozrite si [Vlastný Nightscout token klienta](#client-master-control-own-token).
 - Ak ste sa zasekli pri Cieli 1, prekontrolujte si zadané údaje.
-- Nechajte zapnuté „Použiť websockety“ (odporúčané). Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch.
 
 (Preferences-nsclient-synchronization)=
 ### Synchronizácia
 
-![Možnosti synchronizácie](../images/preferences/settings_nsclient_sync.png)
+Od **AAPS** 4.0.2 nie sú žiadne nastavenia synchronizácie. **AAPS** nahráva do Nightscoutu všetky svoje dáta a preberá z neho iba glykémiu (keď je vaším zdrojom glykémie Nightscout), zoznam jedál a dáta **Úplnej synchronizácie**. Pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode).
 
-Možnosti synchronizácie budú závisieť od spôsobu, akým chcete používať **AAPS**.
-
-Môžete si vybrať, ktoré údaje chcete [nahrať a stiahnuť do alebo z Nightscoutu](#Nightscout-aaps-settings).
-
-Kým je zapnuté ovládanie z klienta (v jednoduchom móde vždy), tieto nastavenia sú skryté: **AAPS** je vtedy v [režime zvýšeného zabezpečenia](#client-master-control-hardened-mode), neprijíma zmeny urobené priamo v Nightscoute a nahráva všetky svoje údaje.
+Websocket drží spojenie s Nightscoutom otvorené, takže dáta a príkazy prichádzajú ihneď. **AAPSClient** ho používa vždy. Hlavný telefón ho používa, iba keď je zapnuté **Povoliť ovládanie klientom** alebo je jeho zdrojom glykémie Nightscout; inak kontroluje Nightscout každých 5 minút.
 
 ### Nastavenie alarmov
 
@@ -399,13 +392,14 @@ Kým je zapnuté ovládanie z klienta (v jednoduchom móde vždy), tieto nastave
 - Nastavenie alarmov vám umožňuje vybrať, ktoré alarmy Nightscoutu chcete v aplikácii používať. **AAPS** potom spustí alarm, keď sa spustí alarm Nightscout.
 - Aby sa spustili alarmy, musíte nastaviť hodnoty alarmov Urgent High (Veľmi vysoká), High (Vysoká), Low (Nízka) a Urgent Low (Veľmi nízka) v [nastaveniach Nightscoutu](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - Fungujú len vtedy, keď máte pripojenie k Nightscoutu, a sú určené pre rodičov/opatrovateľov.
+- V hlavnom telefóne fungujú, iba keď je zapnuté **Povoliť ovládanie klientom** alebo je zdrojom glykémie Nightscout, pretože iba vtedy drží telefón websocket otvorený.
 - Ak máte zdroj **CGM** v telefóne (napr. xDrip alebo BYODA), použite radšej jeho alarmy namiesto alarmov Nightscoutu.
 - NS oznámenia zobrazia [oznámenia](https://nightscout.github.io/nightscout/discover/#announcement) z Nightscoutu v upozorneniach **AAPS**.
 - Môžete zmeniť prah alarmov zastaraných údajov a urgentných zastaraných údajov, keď sa z Nightscoutu po určitom čase neprijmú žiadne údaje.
 
 ### Vzdialené ovládanie
 
-Prepínač „**Povoliť ovládanie klientom**“ už v týchto nastaveniach nie je: nájdete ho hore na obrazovke **Spravovať → Autorizovaní klienti**, kde sa spravujú spárovaní klienti. Pozrite si samostatnú stránku [Ovládanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md) vrátane [režimu zvýšeného zabezpečenia](#client-master-control-hardened-mode), ktorý tento prepínač zapína.
+**Povoliť ovládanie klientom** umožňuje spárovaným telefónom s **AAPSClient** posielať príkazy do tohto telefónu. Predvolene je vypnuté, aj v Jednoduchom móde. Rovnaký prepínač je hore v **Spravovať → Autorizovaní klienti**, kde sa spravujú spárovaní klienti. Keď je zapnutý, telefón drží otvorený websocket do Nightscoutu, čo spotrebuje o niečo viac batérie. V **AAPSClient** sa prepínač nezobrazuje. Pozrite samostatnú stránku [Ovládanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md).
 
 ### Nastavenie pripojenia
 

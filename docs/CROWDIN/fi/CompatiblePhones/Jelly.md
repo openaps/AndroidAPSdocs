@@ -37,9 +37,11 @@ Jotta Jelly Star ei häiritse **AAPS**:ää, sen ”battery usage” -asetus on 
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect ja sovellusten esto (App blocker)
 
-Muista poistaa Google Play Protect käytöstä.
+Muista poistaa käytöstä sekä Googlen ”Play Protect” (yleensä Google Play -profiilisi alla) että asetuksissa oleva sovellusten esto (”app blocker”).
+
+Nämä ominaisuudet voivat häiritä sekä **AAPS**:n että **CGM**-sovellusten (APK) toimintaa.
 
 ### Remote Connection Wear-apk:lle
 

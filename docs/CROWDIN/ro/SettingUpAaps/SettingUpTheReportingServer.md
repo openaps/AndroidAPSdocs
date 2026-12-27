@@ -12,7 +12,7 @@ Vă recomandăm să folosiți Nightscout.
 (SettingUpTheReportingServer-nightscout)=
 ## Nightscout
 
-Nightscout este o aplicație web care vă poate înregistra și afișa datele CGM și **AAPS** și creează rapoarte. Este o platformă puternică care este integrată în **AAPS** de mulți ani. Acesta permite utilizatorilor și persoanelor care îi îngrijesc să urmărească datele referitoare la diabet în timp aproape real (numai câteva secunde pot trece între primirea datelor și furnizarea de date în cazul în care există o conexiune suficientă la internet între toate componentele implicate). It also carries the remote commands that caregivers send to **AAPS** from **AAPSClient** (see [Master ↔ Client control](#client-master-control)).
+Nightscout este o aplicație web care vă poate înregistra și afișa datele CGM și **AAPS** și creează rapoarte. Este o platformă puternică care este integrată în **AAPS** de mulți ani. Acesta permite utilizatorilor și persoanelor care îi îngrijesc să urmărească datele referitoare la diabet în timp aproape real (numai câteva secunde pot trece între primirea datelor și furnizarea de date în cazul în care există o conexiune suficientă la internet între toate componentele implicate). Acesta transmite și comenzile la distanță pe care îngrijitorii le trimit către **AAPS** din **AAPSClient** (consultați [Controlul dispozitiv principal ↔ client](#client-master-control)).
 
 Nightscout este pus la dispoziție ca software cu sursă liberă. Oricine poate crea și opera un server Nightscout, folosind servicii gratuite sau plătite.
 
@@ -35,7 +35,7 @@ Unele servicii de găzduire de Nightscout sunt prezentate [aici](https://nightsc
 
 ### Configurația ulterioară a Nightscout
 
-Once you have your Nightscout instance up and running, see [Nightscout configuration page](../SettingUpAaps/Nightscout.md) for additional considerations.
+După ce instanța dumneavoastră Nightscout funcționează, consultați [pagina de configurare Nightscout](../SettingUpAaps/Nightscout.md) pentru alte aspecte de luat în considerare.
 
 (SettingUpTheReportingServer-tidepool)=
 ## Tidepool
@@ -45,18 +45,18 @@ Tidepool este disponibil în **AAPS** începând cu versiunea 3.2, lansată la s
 ```{admonition} Tidepool with **AAPS** is only for reporting
 :class: danger
 Deoarece cu **AAPS** există o întârziere de trei ore între primirea datelor și raportarea lor, Tidepool nu este potrivit pentru a partaja informații în timp real cu îngrijitorii.  
-On the other hand, Tidepool can be a great solution for sharing reports with a patient's endocrinologist if Nightscout is not an accepted solution.  
+Pe de altă parte, Tidepool poate fi o soluție excelentă pentru partajarea rapoartelor cu endocrinologul pacientului, dacă Nightscout nu este o soluție acceptată.  
 ```
 
-Tidepool is an [open source](https://github.com/tidepool-org) project. Oferă un cont gratuit pe serverele Tidepool.
+Tidepool este un proiect [cu sursă deschisă](https://github.com/tidepool-org). Oferă un cont gratuit pe serverele Tidepool.
 
 Mai multe informații despre configurarea Tidepool cu AAPS găsiți [aici](../SettingUpAaps/Tidepool.md).
 
 ```{admonition} **AAPS** has the uploader for Tidepool integrated
 :class: note
-You do **not** need to use the uploader app to Tidepool: **AAPS** will upload blood glucose, treatments and basal for you. Aveți nevoie doar de un cont personal Tidepool. Do not upload your data with the separate Tidepool uploader tool as it will lead to duplicate values.  
+**Nu** este necesar să folosiți aplicația de încărcare Tidepool: **AAPS** va încărca pentru dumneavoastră glicemia, tratamentele și bazala. Aveți nevoie doar de un cont personal Tidepool. Nu încărcați datele cu instrumentul separat Tidepool uploader, deoarece acesta va duce la valori duplicate.  
 ```
 
 ## Următorul pas
 
-Once you have set up your reporting server, you can configure **AAPS** on your phone with the [Setup Wizard](./SetupWizard.md), which will also link **AAPS** to your reporting server.
+După ce ați configurat serverul de raportare, puteți configura **AAPS** pe telefonul dumneavoastră cu [Asistentul de configurare AAPS](./SetupWizard.md), care va conecta **AAPS** și la serverul de raportare.

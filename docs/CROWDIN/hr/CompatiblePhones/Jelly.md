@@ -37,9 +37,11 @@ Da Jelly Star ne bi ometao **AAPS**, isključite ograničenje u „Upotreba bate
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play zaštita
+### Google Play zaštita & App blocker
 
-Ne zaboravite isključiti Google Play zaštitu.
+Ne zaboravite isključiti i Googleovu „Play zaštitu“ (obično se nalazi pod vašim profilom u Trgovini Google Play) i „app blocker“ (blokiranje aplikacija), koji se nalazi u postavkama.
+
+Ove značajke mogu ometati rad APK-ova **AAPS-a** i **CGM-a**.
 
 ### Daljinska veza za Wear APK
 

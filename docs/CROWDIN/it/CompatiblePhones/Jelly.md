@@ -37,9 +37,11 @@ Per evitare interferenze con **AAPS**, l'uso della batteria ('battery usage') de
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect e blocco app
 
-Ricorda di disattivare Google Play Protect.
+Ricorda di disattivare sia "Play Protect" di Google (di solito si trova nel tuo profilo di Google Play) sia il "blocco app" (app blocker), che si trova nelle impostazioni.
+
+Queste funzioni possono interferire con il funzionamento degli apk di **AAPS** e del **CGM**.
 
 ### Remote Connection per l'apk Wear
 

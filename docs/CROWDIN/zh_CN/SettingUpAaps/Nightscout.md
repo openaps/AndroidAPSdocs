@@ -6,7 +6,7 @@
 
 Nightscout 是 **AAPS** 的报告和监控服务器：**AAPS** 把您的数据上传到 Nightscout，您或您的照护者可以在 Nightscout 网站或关注者应用中查看这些数据。它保存着您的医疗数据、配置文件和治疗记录，所以值得考虑如何保护您的 Nightscout 网站。
 
-在 **AAPS** 4 中，远程控制不经过 Nightscout 网站。当客户端控制开启时（[强化模式](#client-master-control-hardened-mode)），直接在 Nightscout 中输入的治疗或目标**不会被** **AAPS** 采用。远程命令改为来自已配对的 **AAPSClient**，请参见[主机 ↔ 客户端控制](#client-master-control)。
+在 **AAPS** 4 中，远程控制不经过 Nightscout 网站。 **AAPS** **不会应用**直接在 Nightscout 中输入的治疗或目标（请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)）。远程命令改为来自已配对的 **AAPSClient**，请参见[主机 ↔ 客户端控制](#client-master-control)。
 
 如果使用 Nightscout 作为 AAPS 的血糖数据来源，请务必非常小心。
 
@@ -20,25 +20,12 @@ Nightscout的`API_SECRET`是您的站点主密码：请勿公开分享。
 
 ### AAPS设置
 
-接受来自 Nightscout 的数据（配置文件更改、治疗等）是可选的，默认关闭。当客户端控制开启时（强化模式）以及在[简单模式](#preferences-simple-mode)下，下面介绍的开关会被隐藏。
+从 **AAPS** 4.0.2 起，没有用于选择 **AAPS** 向 Nightscout 发送什么或从中接收什么的设置：
 
-* 打开 NSClientV3 插件的 **同步** 设置，有两种方法： 1) **设置**（主界面上的齿轮图标）-> **NSClientV3** -> **同步**，或 2) **配置**（☰ 菜单）-> **通讯** -> NSClientV3 下的 "**设置**"。
-* 启用 "上传数据到 NS"。
-* "上传血糖数据到 NS" 在您的血糖来源的设置中（**配置 → 血糖来源 → 设置**）。请启用它，除非您的 AAPS 血糖数据来源是 Nightscout：这种情况下**不要**启用它。
-* 除非 Nightscout 是您的血糖数据来源，否则不要启用 "从 NS 接收 CGM 数据"。
+* **AAPS** 把所有数据上传到 Nightscout，包括血糖。如果 Nightscout 是您的血糖来源，则不会再次上传血糖。
+* **AAPS** 只从 Nightscout 接收血糖（当 Nightscout 是您的血糖来源时）、食物列表以及**完全同步**的数据（仅限由 **AAPS** 主机写入的数据）。不会使用在 Nightscout 中输入的配置文件更改、治疗和临时目标。
 
-#### 不要从Nightscout同步
-
-关闭所有 "从 NS 接收……" 选项，可以确保 AAPS 不会使用 Nightscout 中的任何更改：
-
-![Nightscout仅上传](../images/preferences/settings_nsclient_sync.png)
-
-#### 接受来自Nightscout的更改
-
-启用这些选项后，您可以通过 Nightscout 更改 AAPS 的设置，例如修改和切换配置文件、临时目标以及添加碳水化合物，AAPS 会考虑这些数据。只有当客户端控制和简单模式都关闭时，这些选项才会显示。  
-请注意，胰岛素治疗只会像 "不输注大剂量，仅记录" 那样用于计算。
-
-![已启用的 Nightscout 接收选项](../images/NSsafety3.png)
+有关详细信息，请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)。
 
 ### 其他安全设置
 
@@ -48,7 +35,7 @@ Nightscout的`API_SECRET`是您的站点主密码：请勿公开分享。
 
 ## 手动Nightscout设置
 
-这里假设您已经有一个 Nightscout 网站；如果没有，请访问 [Nightscout](http://nightscout.github.io/nightscout/new_user/) 页面，查看完整的设置说明。下面的说明是您还需要添加到 Nightscout 网站的设置。您的 Nightscout 网站至少需要版本 15，所以请检查您使用的是[最新版本](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)，否则 AAPS 应用中会出现错误信息。
+这里假设您已经有一个 Nightscout 网站；如果没有，请访问 [Nightscout](http://nightscout.github.io/nightscout/new_user/) 页面，查看完整的设置说明。下面的说明是您还需要添加到 Nightscout 网站的设置。您的 Nightscout 网站至少需要 15.0.9 版本（适用于 **AAPS** 4.0.2 及更高版本），因此请检查您运行的是否为[最新版本](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)，否则您的 AAPS 应用会显示错误消息。
 
 * [编辑您的变量](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

@@ -243,8 +243,6 @@ Appuyez sur « **URL Nightscout** » et saisissez l'adresse de votre serveur N
 
 Appuyez sur « **Jeton d'accès Nightscout** » et saisissez le jeton d'accès de votre serveur Nightscout. Sans ce jeton, l'accès ne fonctionnera pas. Si vous ne l'avez pas encore, consultez la documentation sur la mise en place du serveur de rapports.
 
-Laissez « **Utiliser les websockets** » activé pour une communication en temps réel avec Nightscout. Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones.
-
 Les autres sections peuvent garder leurs valeurs par défaut pour l'instant. Elles sont décrites ici pour que vous sachiez où les trouver plus tard :
 
 **Options d'alarme** : alarmes Nightscout, annonces et seuils de données périmées. Laissez les interrupteurs désactivés pour l'instant ; nous les ouvrons seulement pour que vous connaissiez ces options.
@@ -263,18 +261,13 @@ Revenez à la liste des plugins et appuyez sur « **SUIVANT** » pour passer �
 
 Depuis la version 4 d'**AAPS**, les appareils clients qui utilisent **AAPSClient** peuvent être **associés** à ce téléphone (le **maître**) et le contrôler avec des commandes signées envoyées par Nightscout. C'est le nouveau moyen recommandé pour contrôler **AAPS** à distance : voir [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md) pour l'explication complète et la configuration.
 
-Vous n'avez rien à configurer sur cet écran maintenant ; vous pourrez associer des clients à tout moment plus tard depuis **Gestion → Clients autorisés**. Là, vous ajoutez un client avec un **QR code** (il configure aussi Nightscout sur le client) ou avec un **PIN**, et vous lui donnez un **rôle**.
+Vous n'avez rien à configurer sur cet écran maintenant ; vous pourrez associer des clients à tout moment plus tard depuis **Gestion → Clients autorisés**. Le contrôle client est désactivé tant que vous n'y activez pas **Autoriser le contrôle client**. Vous ajoutez ensuite un client avec un **QR code** (il configure aussi Nightscout sur le client) ou avec un **code PIN**, et vous lui donnez un **rôle**.
 
 - « **Clients autorisés** » : gérer les appareils clients associés qui ont le droit de contrôler ce maître.
-- « **Acceptation des données Nightscout** » : l'acceptation des traitements et des données saisis directement dans Nightscout (l'ancienne méthode, moins sécurisée) est maintenant désactivée par défaut. N'ouvrez ces paramètres que si vous en avez encore besoin, _p. ex._ pour saisir des données via Nightscout ou des applications tierces.
 
-Quand le contrôle par le client est déjà activé (toujours le cas en [mode simple](#preferences-simple-mode)), ce téléphone est en [mode renforcé](#client-master-control-hardened-mode) : il n'accepte des modifications que des clients associés. L'écran explique donc le mode renforcé au lieu de proposer les paramètres « **Acceptation des données Nightscout** ».
+L'écran explique aussi ce que ce téléphone fait avec Nightscout : il ne prend les modifications d'autres téléphones que par le contrôle client, pas depuis le site web Nightscout ni d'autres applications, et il envoie toutes ses données à Nightscout. Pour charger l'historique sur un nouveau téléphone, utilisez la **Synchronisation complète** dans NSClient. Voir [Ce que le maître prend dans Nightscout](#client-master-control-hardened-mode).
 
 ![Contrôle par le client](../images/setup-wizard/Wizard-ClientControl.png)
-
-« **Acceptation des données Nightscout** » ouvre les paramètres « **Synchronisation** », où chaque type de données reçues de Nightscout a son propre interrupteur :
-
-![Paramètres d'acceptation des données Nightscout](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Appuyez sur « **SUIVANT** » pour passer à l'écran suivant.
 
@@ -341,7 +334,7 @@ De nombreuses sources sont disponibles : faites défiler la liste et choisissez
 
 ![Source GLY](../images/setup-wizard/Wizard-BGSource.png)
 
-Quand vous choisissez une source, sa carte s'agrandit et affiche deux boutons : « **Paramètres** » pour régler la réception des données, et « **Ouvrir le plugin** » pour ouvrir l'écran de la source. Dans l'exemple ci-dessous, **BYODA** est choisi. Certaines sources n'ont rien à configurer à cette étape. Vous pouvez donc en général passer directement à l'écran suivant :
+Une fois une source sélectionnée, sa carte s'agrandit et affiche "**Ouvrir le plugin**" pour ouvrir l'écran propre à la source. Une source qui a des paramètres (par exemple **xDrip+** ou **BYODA**) affiche aussi "**Paramètres**". Dans l'exemple ci-dessous, **BYODA** est choisi. Certaines sources n'ont rien à configurer à cette étape. Vous pouvez donc en général passer directement à l'écran suivant :
 
 ![Paramètres de la Source GLY](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

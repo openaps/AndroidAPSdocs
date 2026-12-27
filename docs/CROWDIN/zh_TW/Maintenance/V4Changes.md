@@ -24,8 +24,9 @@
 如果你（或追蹤你的 **AAPSClient** 使用者）仍使用舊版 **NSClient (v1)** 外掛同步，請在更新前或更新後切換至 **NSClientV3**：
 
 - 開啟 **[組態設定工具](../SettingUpAaps/ConfigBuilder.md) → 通訊 → NSClientV3**。
-- 輸入你的 **Nightscout 網址**和**存取權杖**（NSClientV3 使用存取權杖，*而非*舊版 API 密鑰；請參閱[建立權杖](https://nightscout.github.io/nightscout/security/#create-a-token)）。你的 Nightscout 網站必須支援 **API v3**（Nightscout 15 或更新版本）。如果你使用 **websocket**，請在主機和追蹤端上**同時**啟用或停用，切勿只在其中一端設定。
-- 要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。
+- 輸入你的 **Nightscout 網址**和**存取權杖**（NSClientV3 使用存取權杖，*而非*舊版 API 密鑰；請參閱[建立權杖](https://nightscout.github.io/nightscout/security/#create-a-token)）。你的 Nightscout 網站必須支援 **API v3**（Nightscout 15 或更新版本）。從 **AAPS** 4.0.2 起，Nightscout 必須是 **15.0.9** 或更新版本，請參閱[食物透過 Nightscout 共用](#v4changes-food-sync)。
+- 要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。從 **AAPS** 4.0.2 起，不再提供這些設定，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
+- **NSClient (v1)** 寫入 Nightscout 的資料不會納入**完整同步**，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
 ```
 
 這只會影響應用程式與 Nightscout 的通訊方式，不會變更 Nightscout 上的資料。
@@ -109,7 +110,7 @@
 
 升級時，**AAPS** 會保留 v3 個人設定檔切換中已儲存的胰島素和 DIA。如果系統找到較舊的紀錄，其中已知胰島素種類，但沒有 DIA，便會為這些紀錄套用預設 DIA，並顯示一次訊息，例如：*較舊的紀錄未提供胰島素作用時間，因此 Lyumjev 使用了 9.0 小時。請檢查胰島素設定 — 已轉移的紀錄之後不會再更新。*看到這則訊息時，請檢查您的胰島素設定。
 
-當您[匯入設定](../Maintenance/ExportImportSettings.md)，而這些設定是從 **AAPS** 3.x 匯出的，**AAPS** 會將該備份中的胰島素新增至您的胰島素清單，並告訴您新增的是哪一種，例如 *已從備份新增至您的胰島素清單：Free-Peak Oref 38m 6h U100。* 目前尚未使用這種胰島素：啟用設定檔時請選擇正確的胰島素，並在 Nightscout 下載您較早的治療紀錄之前完成選擇。
+**AAPS** 3.x 匯出的[設定](#ExportImportSettings-import-from-aaps-3)匯入時，不會匯入該備份中的胰島素。匯入後，請確認 **管理 → 胰島素設定** 中標示為 **啟用** 的胰島素。
 
 ```{admonition} What you need to do
 :class: important
@@ -126,12 +127,59 @@
 在 **AAPS** v4 中，Client 和主手機只需**配對**一次，之後每個指令都會經過簽章。主手機會檢查並確認每個指令，Client 現在也可以注射胰島素。
 
 - 每個 Client 都有一個**[角色](#client-master-control-roles)**，用來限制它可以執行的操作。
-- 啟用 Client 控制時，主手機會進入**[強化模式](#client-master-control-hardened-mode)**：直接輸入 Nightscout（網站或其他 App）的治療資料和變更將不再套用。
+- 直接在 Nightscout 網站或其他應用程式中輸入的治療紀錄和變更將不再套用，請參閱[主手機只會上傳資料至 Nightscout](#v4changes-nightscout-upload-only)。
 - 每個 Client 都會取得一組**[專屬的 Nightscout 權杖](#client-master-control-own-token)**，且僅具備所需的權限。
 
 ```{admonition} What you need to do
 :class: important
-請將每部 **AAPSClient** 與主手機配對：請參閱[主控端 ↔ 用戶端控制](#client-master-control)。主手機使用管理員權杖時，會顯示 QR Code；掃描一次即可設定並配對 Client。如果您過去會在 Nightscout 網站輸入治療資料，請改用已配對的 Client 輸入。
+在主手機上，請開啟 **允許用戶端控制**（預設為關閉）。將每台 **AAPSClient** 與主手機配對：請參閱[主端 ↔ 用戶端控制](#client-master-control)。主手機使用管理員權杖時，會顯示 QR Code；掃描一次即可設定並配對 Client。如果您過去會在 Nightscout 網站輸入治療資料，請改用已配對的 Client 輸入。
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## 主手機只會上傳資料至 Nightscout
+
+{bdg-info}`AAPS 4.0.2+`
+
+在 **AAPS** 4.0.1 及更早版本中，你可以在 NSClient 設定中選擇 **AAPS** 要上傳至 Nightscout 的內容，以及要從 Nightscout 取得的內容。用戶端控制開啟時，主手機會處於*強化模式*，不會從 Nightscout 接收任何變更。
+
+從 **AAPS** 4.0.2 起，主手機只有以下這種運作方式：
+
+- 主手機會將所有資料**上傳**至 Nightscout，包括血糖。「**上傳資料至 NS**」、「**上傳血糖資料至 NS**」（位於血糖來源設定中）、所有「**從 NS 接收 ...**」設定，以及「**使用 WebSocket**」設定都已移除。
+- 它只會從 Nightscout 取得血糖（當 **NSClient 血糖**是其血糖來源時）、食物清單，以及**完整同步**的資料。在 Nightscout 網站或其他應用程式中所做的治療紀錄、臨時目標、個人設定檔變更、執行模式變更和刪除，都不會套用。
+- **允許用戶端控制**預設為**關閉**，簡易模式中也是如此。此設定位於**管理 → 已授權的用戶端**，以及 NSClient 設定中的**遠端控制**下。已配對用戶端的主手機會讓此設定保持開啟。
+- 只有在**允許用戶端控制**已開啟，或 Nightscout 是其血糖來源時，主手機才會保持 WebSocket 連線。否則，它每 5 分鐘檢查一次 Nightscout，而且不會顯示 Nightscout 的警報和公告。
+- **完整同步**只會取得由 **AAPS** 主端寫入 Nightscout 的資料。其他應用程式的資料，以及透過舊版 Nightscout API v1 寫入的資料（例如由 **NSClient (v1)** 或 Nightscout 個人設定檔編輯器寫入的資料），都不會納入。若要一次取得所有資料，請在開始**完整同步**前，先將名為 `full_sync_all` 的空白檔案放入 `AAPS/extra`。請參閱[主端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)。
+- **AAPSClient** 和之前一樣，會從 Nightscout 取得所有資料。
+
+更新後，**AAPS** 和 **AAPSClient** 會各顯示一次通知，說明這項變更。新安裝不會顯示此通知。
+
+```{admonition} What you need to do
+:class: important
+如果你過去會在 Nightscout 網站或其他應用程式中輸入治療紀錄、臨時目標或個人設定檔變更，請改用已配對的 **AAPSClient**：在主手機上開啟 **允許用戶端控制**，並配對用戶端，請參閱[主端 ↔ 用戶端控制](#client-master-control)。
+```
+
+---
+
+(v4changes-food-sync)=
+## 食物透過 Nightscout 共用
+
+{bdg-info}`AAPS 4.0.2+`
+
+在 **AAPS** 4.0.1 及更早版本中，食物清單只有在進行**完整同步**時才會從 Nightscout 載入，而在 **AAPS** 中變更的食物不會同步至 Nightscout。
+
+從 **AAPS** 4.0.2 起：
+
+- 在 Nightscout 新增或變更的食物，不必進行**完整同步**就會傳到 **AAPS**。
+- 主手機會將食物變更上傳至 Nightscout。只有這支手機會將食物寫入 Nightscout。
+- 已配對且角色為 **Caregiver** 或更高權限的 **AAPSClient**，會透過主手機變更食物，就像變更其他記錄一樣。若用戶端未配對、無法連線至主手機，或角色權限較低，其食物清單便是唯讀。
+- 在 Nightscout 中刪除（而非在 **AAPS** 中刪除）的食物，可能仍會留在主手機上。請在 **AAPS** 中移除食物。
+- **AAPS** 需要 Nightscout **15.0.9** 或更新版本。如果 Nightscout 版本較舊，對於在 Nightscout 食物編輯器中建立的食物，從 **AAPS** 進行的變更可能會失敗，而且食物編輯器仍會顯示已由 **AAPS** 移除的食物。 **AAPS** 隨後會顯示通知 *「Nightscout … 不受支援」*。同步作業會繼續進行。
+
+```{admonition} What you need to do
+:class: important
+請先將 Nightscout 網站更新至 15.0.9 或更新版本，再更新 **AAPS**；請參閱[更新網站](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)。
 ```
 
 ---

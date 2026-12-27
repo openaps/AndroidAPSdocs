@@ -25,6 +25,7 @@ Tässä osiossa on lyhyt yleiskatsaus kaikista **AAPS**:n kanssa yhteensopivista
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -52,7 +53,7 @@ Tässä osiossa on lyhyt yleiskatsaus kaikista **AAPS**:n kanssa yhteensopivista
 | Sibionics CGM                                                                                                                 | [Juggluco](../CompatibleCgms/Juggluco.md) tai SI App (muokatun (patched) SI App -sovelluksen tai Sibionics-sovelluksen kanssa)                |
 | Sinocare                                                                                                                      | Sino App (muokatun (patched) Sino App -sovelluksen kanssa)                                                                                    |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                            | MicroTech CGM -sovellus                                                                                                                       |
-| Instara                                                                                                                       | Instara (Instara-sovelluksen kanssa)                                                                                                          |
+| [Instara](../CompatibleCgms/Instara.md)                                                                                       | Instara (Instara-sovelluksen kanssa)                                                                                                          |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                                   | xDrip Companion -sovellus tai [Juggluco](../CompatibleCgms/Juggluco.md)                                                                       |
 | Mikä tahansa CGM-järjestelmä, jonka virallinen sovellus näyttää glukoosiarvon ilmoituksessa (Dexcom, Medtronic, Eversense, …) | Ilmoitusten lukija                                                                                                                            |
 

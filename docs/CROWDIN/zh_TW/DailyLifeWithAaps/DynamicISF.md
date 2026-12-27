@@ -8,9 +8,9 @@
 ```{admonition} CAUTION - Automations or Profile Percentage change
 :class: warning
 
-**自動化** 應始終小心使用。這在使用 **Dynamic ISF** 時尤其如此。
+**自動化** 應一律謹慎使用。使用 **Dynamic ISF** 時尤其如此。
 
-使用 **Dynamic ISF** 時，請停用任何臨時 **設定檔** 更改作為 **自動化** 規則，因為這將導致 **Dynamic ISF** 在注射修正時過於激進，導致低血糖。這正是 **Dynamic ISF** 的目的，因此在高 **血糖** 的情況下無需通過自動化告訴 **AAPS** 提供額外的胰島素。
+使用 **Dynamic ISF** 時，請停用任何用來變更 **設定檔** 的臨時 **自動化** 規則，否則 **Dynamic ISF** 會在修正注射時過於積極，導致低血糖。這正是 **Dynamic ISF** 的用途，因此血糖偏高時，**AAPS** 不需要透過自動化規則接收指示來提供額外胰島素。
 
 ```
 
@@ -121,7 +121,20 @@ TDD 將使用以下數值的組合：
 
 ### DynamicISF 調整敏感度
 
-此設定（*「使用 DynamicISF 時調整敏感度計算」*）會取代 Autosens，並以過去 24 小時的 **TDD**／過去 7 天的 **TDD** 為依據，增加或減少基礎率，方式與標準 Autosens 相同。若選項中啟用根據敏感性調整目標，則此計算值也會用來調整目標值。與 Autosens 不同，此選項不調整**ISF**值。 If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+使用 DynamicISF 時，無論此設定開啟或關閉，**ISF** 一律會根據 **TDD** 和目前血糖動態計算。
+
+此設定（*「使用 DynamicISF 時調整敏感度計算」*）只會取代 Autosens 對基礎率和目標值的調整。它會使用最近 24 小時的 **TDD** 與 7 天平均 **TDD** 的比值來提高或降低基礎率，方式與 Autosens 相同。如果啟用了依據敏感度調整目標值的選項，此比值也會調整目標值。
+
+此比值不會套用至 **ISF**，因為 DynamicISF 公式已使用 **TDD**。再次套用會重複計算相同的敏感度變化。
+
+關閉此設定時，基礎率和目標值都不會依據敏感度調整。 DynamicISF 啟用時，Autosens 會保持停用。
+
+如果過去 24 小時內沒有注射胰島素（例如幫浦關閉，或一整天都使用零臨時基礎率），則 24 小時 **TDD** 為 0。在這種情況下不會進行任何調整，循環會繼續運作。
+
+```{admonition} High-carb days
+:class: note
+碳水化合物攝取量高於平常的一天會使 24 小時 **TDD** 增加。接著，比值會將此解讀為胰島素阻抗並提高基礎率，即使你的敏感度實際上並未改變。
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## 啟用動態 ISF 時需考慮的事項

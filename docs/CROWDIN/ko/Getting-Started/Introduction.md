@@ -151,7 +151,7 @@ oref0과 oref1이라는 알고리즘의 안전 기능에 대해 읽으려면 [�
 2023년 6월 25일 기준으로 네 가지 주요 오픈 소스 폐쇄 루프 시스템이 있습니다: [OpenAPS](https://openaps.readthedocs.io/), **AAPS**, [Loop](https://loopkit.github.io/loopdocs/#what-is-loop), [Trio](https://triodocs.org)(이전 이름 FreeAPS X). 여러 시스템의 기능은 아래 표에 나와 있습니다:
 
 
-| 장치 유형 | Name                                                             | [AAPS](https://wiki.aaps.app)          | [루프](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)           |
+| 장치 유형 | 이름                                                               | [AAPS](https://wiki.aaps.app)          | [루프](https://loopkit.github.io/loopdocs/) | [Open APS](https://openaps.readthedocs.io/en/latest/) | [Trio](https://triodocs.org)           |
 | ----- | ---------------------------------------------------------------- | -------------------------------------- | ----------------------------------------- | ----------------------------------------------------- | -------------------------------------- |
 | 휴대폰   | Android                                                          | ![사용 가능](../images/available.png)      | ![사용할 수 없음](../images/unavailable.png)    | ![사용할 수 없음](../images/unavailable.png)                | ![사용할 수 없음](../images/unavailable.png) |
 | 휴대폰   | iPhone                                                           | ![사용할 수 없음](../images/unavailable.png) | ![사용 가능](../images/available.png)         | ![사용할 수 없음](../images/unavailable.png)                | ![사용 가능](../images/available.png)      |
@@ -161,7 +161,7 @@ oref0과 oref1이라는 알고리즘의 안전 기능에 대해 읽으려면 [�
 | PUMP  | [Dana R](../CompatiblePumps/DanaR-Insulin-Pump.md)               | ![사용 가능](../images/available.png)      | ![사용할 수 없음](../images/unavailable.png)    | ![사용할 수 없음](../images/unavailable.png)                | ![사용할 수 없음](../images/unavailable.png) |
 | PUMP  | [Omnipod (Dash)](../CompatiblePumps/OmnipodDASH.md)              | ![사용 가능](../images/available.png)      | ![사용 가능](../images/available.png)         | ![사용할 수 없음](../images/unavailable.png)                | ![사용 가능](../images/available.png)      |
 | PUMP  | [Omnipod (Eros)](../CompatiblePumps/OmnipodEros.md)              | ![사용 가능](../images/available.png)      | ![사용 가능](../images/available.png)         | ![사용할 수 없음](../images/unavailable.png)                | ![사용 가능](../images/available.png)      |
-| PUMP  | [Diaconn G8](../CompatiblePumps/DiaconnG8.md)                    | ![사용 가능](../images/available.png)      | ![사용할 수 없음](../images/unavailable.png)    | ![사용할 수 없음](../images/unavailable.png)                | ![사용할 수 없음](../images/unavailable.png) |
+| PUMP  | [디아콘 G8](../CompatiblePumps/DiaconnG8.md)                        | ![사용 가능](../images/available.png)      | ![사용할 수 없음](../images/unavailable.png)    | ![사용할 수 없음](../images/unavailable.png)                | ![사용할 수 없음](../images/unavailable.png) |
 | PUMP  | [EOPatch 2](../CompatiblePumps/EOPatch2.md)                      | ![사용 가능](../images/available.png)      | ![사용할 수 없음](../images/unavailable.png)    | ![사용할 수 없음](../images/unavailable.png)                | ![사용할 수 없음](../images/unavailable.png) |
 | PUMP  | [Medtrum TouchCare Nano 200U](../CompatiblePumps/MedtrumNano.md) | ![사용 가능](../images/available.png)      | ![사용 가능](../images/available.png)         | ![사용할 수 없음](../images/unavailable.png)                | ![사용 가능](../images/available.png)      |
 | PUMP  | [Medtrum TouchCare 300U](../CompatiblePumps/MedtrumNano.md)      | ![사용 가능](../images/available.png)      | ![사용 가능](../images/available.png)         | ![사용할 수 없음](../images/unavailable.png)                | ![사용 가능](../images/available.png)      |
@@ -376,7 +376,7 @@ AAPS는 시각 장애인도 사용할 수 있습니다. Android 기기의 운영
 
 **Hear text read aloud**(텍스트를 소리 내어 읽기)에서 **turn on narrator**(내레이터 켜기)와 **turn on audio display**(오디오 디스플레이 켜기)를 선택한 다음 **apply**(적용)를 누르십시오.
 
-or:
+또는:
 
 2) Windows 키를 누르고 검색 창에 “Control Panel”(제어판)을 입력한 다음 Enter 키로 엽니다. “All Control Panel Items”(모든 제어판 항목)가 열립니다.
 

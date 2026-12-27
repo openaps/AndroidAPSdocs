@@ -2,23 +2,23 @@
 
 # Instalatorul web AAPS
 
-Instalați APK-ul **AAPS** pe care l-ați construit pe telefonul dumneavoastră Android, direct din acest browser, printr-un cablu USB. No command line, nothing to download. Installed this way (the ADB way), apps are **exempt from Google's Android developer verification**.
+Instalați APK-ul **AAPS** pe care l-ați construit pe telefonul dumneavoastră Android, direct din acest browser, printr-un cablu USB. Fără linie de comandă, fără nimic de descărcat. Instalate în acest mod (metoda ADB), aplicațiile sunt **scutite de verificarea dezvoltatorilor Android de către Google**.
 
 ```{admonition} This page runs entirely in your browser
 :class: tip
 
-Your APK file and your phone's data never leave this computer: the page cannot send data anywhere (its *Content-Security-Policy* blocks all uploads; you can check this in the browser's developer tools, Network tab). Only ever use this page at its official address, linked from [Transferring and installing AAPS](#android-developer-verification-web) in the **AAPS** documentation.
+Fișierul APK și datele telefonului dumneavoastră nu părăsesc niciodată acest computer: pagina nu poate trimite date nicăieri (politica sa *Content-Security-Policy* blochează orice încărcare; puteți verifica acest lucru în instrumentele pentru dezvoltatori ale browserului, fila Network). Folosiți această pagină numai la adresa ei oficială, indicată în pagina [Transferul și instalarea AAPS pe telefonul dumneavoastră inteligent](#android-developer-verification-web) din documentația **AAPS**.
 ```
 
 <noscript>
 
-**JavaScript is disabled.** This page needs JavaScript to talk to your phone.
+**JavaScript este dezactivat.** Această pagină are nevoie de JavaScript pentru a comunica cu telefonul dumneavoastră.
 
 </noscript>
 
 <div id="aapsi-unsupported" class="aapsi-box aapsi-error" hidden>
 
-**This browser cannot talk to USB devices.** Please open this page in **Google Chrome**, **Microsoft Edge** or **Opera**, on a computer or an Android device. Firefox, Safari și toate browserele de pe iPhone nu acceptă WebUSB.
+**Acest browser nu poate comunica cu dispozitivele USB.** Deschideți această pagină în **Google Chrome**, **Microsoft Edge** sau **Opera**, pe un computer sau pe un dispozitiv Android. Firefox, Safari și toate browserele de pe iPhone nu acceptă WebUSB.
 
 </div>
 
@@ -26,10 +26,10 @@ Your APK file and your phone's data never leave this computer: the page cannot s
 
 ## Pasul 1 – Înainte de a începe
 
-- **Enable USB debugging** on the phone (one-time setup):
-  - Go to **Settings** > **About phone** and tap **Build number** seven times, until the phone confirms you are a developer.
-  - Back in the main **Settings**, open **Developer options** and switch on **USB debugging**.
-- Connect the phone with a **data-capable USB cable** (some charging cables cannot transfer data: if the phone is never detected, try another cable).
+- **Activați depanarea USB** pe telefon (o singură dată):
+  - Mergeți la **Setări** > **Despre telefon** și apăsați de șapte ori pe **Număr build**, până când telefonul confirmă că sunteți dezvoltator.
+  - Reveniți în **Setări**, deschideți **Opțiuni dezvoltator** și activați **Depanare USB**.
+- Conectați telefonul cu un **cablu USB care poate transfera date** (unele cabluri de încărcare nu pot transfera date: dacă telefonul nu este detectat, încercați alt cablu).
 - **Închideți Android Studio** și orice alt program care folosește ADB: un singur program poate comunica cu telefonul la un moment dat.
 - Pregătiți **fișierul APK AAPS** pe acest computer (pentru construirea în browser, descărcați-l mai întâi din Google Drive).
 
@@ -39,7 +39,7 @@ Nu aveți computer? Această pagină funcționează și din Chrome pe *un alt te
 
 ## Pasul 2 – Conectați telefonul
 
-Click the button, then pick your phone in the list the browser shows.
+Apăsați butonul, apoi alegeți telefonul din lista afișată de browser.
 
 <button class="aapsi-btn" type="button" id="aapsi-connect-btn">Conectare telefon</button> <button class="aapsi-btn aapsi-secondary" type="button" id="aapsi-disconnect-btn" hidden>Deconectare</button>
 
@@ -47,7 +47,7 @@ Click the button, then pick your phone in the list the browser shows.
 
 <div class="aapsi-box aapsi-warn" id="aapsi-authorize-hint" hidden>
 
-**Look at your phone now:** tap **Allow** on the "Allow USB debugging?" message, and tick *"Always allow from this computer"*. Don't see it? Unlock the phone's screen, or unplug and replug the cable.
+**Priviți acum telefonul:** apăsați **Permiteți** în mesajul „Permiteți depanarea USB?” și bifați *„Permiteți întotdeauna de pe acest computer”*. Nu apare? Deblocați ecranul telefonului sau deconectați și reconectați cablul.
 
 </div>
 
@@ -56,9 +56,9 @@ Click the button, then pick your phone in the list the browser shows.
 ```{admonition} Telefonul nu apare sau conectarea eșuează?
 :class: note
 
-- Check that **USB debugging** is on ([step 1](#web-installer-prepare)) and the cable is a data cable.
-- Close **Android Studio**, or run `adb kill-server` if you have ADB installed, then unplug and replug the phone.
-- On Windows, an OEM USB driver installed for your phone can also hold the connection: unplug other Android tools and try again.
+- Verificați că **Depanare USB** este activată ([pasul 1](#web-installer-prepare)) și că cablul poate transfera date.
+- Închideți **Android Studio** sau rulați `adb kill-server` dacă aveți ADB instalat, apoi deconectați și reconectați telefonul.
+- În Windows, un driver USB al producătorului instalat pentru telefonul dumneavoastră poate bloca și el conexiunea: deconectați alte instrumente Android și încercați din nou.
 ```
 
 </div>
@@ -75,7 +75,7 @@ Click the button, then pick your phone in the list the browser shows.
 
 ## Pasul 4 – Instalare
 
-Updating an existing **AAPS**? All its settings and history are kept, exactly like `adb install -r`.
+Actualizați un **AAPS** existent? Toate setările și istoricul său sunt păstrate, exact ca la `adb install -r`.
 
 <button class="aapsi-btn" type="button" id="aapsi-install-btn" disabled>Instalare pe telefon</button>
 
@@ -88,7 +88,7 @@ Updating an existing **AAPS**? All its settings and history are kept, exactly li
 
 <div class="aapsi-box aapsi-success" id="aapsi-result-success" hidden>
 
-**AAPS este instalat.** Puteți deconecta telefonul. If this was your first installation, continue with the [Setup Wizard](SetupWizard.md).
+**AAPS este instalat.** Puteți deconecta telefonul. Dacă aceasta a fost prima dumneavoastră instalare, continuați cu [Asistent de configurare AAPS](SetupWizard.md).
 
 </div>
 
@@ -104,37 +104,37 @@ Detalii tehnice:
 
 ----
 
-Part of the **AAPS** documentation. Construit pe bibliotecile open-source [Tango (ya-webadb)](https://github.com/yume-chan/ya-webadb) (licență MIT). Sursa paginii și instrucțiunile de construire: [openaps/AndroidAPSdocs](https://github.com/openaps/AndroidAPSdocs).
+Parte a documentației **AAPS**. Construit pe bibliotecile open-source [Tango (ya-webadb)](https://github.com/yume-chan/ya-webadb) (licență MIT). Sursa paginii și instrucțiunile de construire: [openaps/AndroidAPSdocs](https://github.com/openaps/AndroidAPSdocs).
 
-**AAPS** is a DIY system, not a commercial product: you build it, you install it, you are responsible for it. This page is provided by the community without any warranty.
+**AAPS** este un sistem DIY („fă-l singur”), nu un produs comercial: îl construiți, îl instalați și sunteți responsabil pentru el. Această pagină este oferită de comunitate, fără nicio garanție.
 
 <div id="aapsi-msgs" hidden>
 
-- <span data-aapsi-msg="noDetails">(no further details)</span>
-- <span data-aapsi-msg="errSignature">This APK was built with a different signing key than the AAPS already installed on the phone. Use the same keystore as before, or export your AAPS settings and uninstall the old AAPS first (uninstalling loses all its settings and history: export first!).</span>
-- <span data-aapsi-msg="errDowngrade">The phone already has a newer version of this app. To go back to an older version, export your settings and uninstall the current app first.</span>
-- <span data-aapsi-msg="errStorage">There is not enough free storage on the phone. Free up some space and try again.</span>
-- <span data-aapsi-msg="errInvalidApk">The phone does not recognize this file as a valid APK. Check that you selected the right file and that the download completed.</span>
-- <span data-aapsi-msg="errOldSdk">The Android version on this phone is too old for this APK.</span>
-- <span data-aapsi-msg="errCanceled">The installation was declined on the phone. Urmăriți ecranul telefonului și permiteți instalarea când vi se cere.</span>
-- <span data-aapsi-msg="errBusy">Un alt program folosește conexiunea ADB a telefonului. Close Android Studio (or run "adb kill-server"), unplug and replug the cable, then try again.</span>
-- <span data-aapsi-msg="errLost">The connection to the phone was lost. Check the cable, then connect again.</span>
-- <span data-aapsi-msg="errGeneric">The installation failed. Consultați detaliile tehnice de mai jos și, dacă este nevoie, cereți ajutor pe canalele comunității AAPS.</span>
-- <span data-aapsi-msg="errDisconnectedDuringInstall">Telefonul a fost deconectat în timpul instalării. Reconnect it and try again: nothing is broken.</span>
-- <span data-aapsi-msg="waitingPick">Waiting for you to pick a device…</span>
-- <span data-aapsi-msg="noDevice">No device selected. Is USB debugging enabled, and is the cable a data cable?</span>
-- <span data-aapsi-msg="connecting">Connecting…</span>
-- <span data-aapsi-msg="phoneDisconnected">The phone was disconnected.</span>
-- <span data-aapsi-msg="androidDevice">Android device</span>
-- <span data-aapsi-msg="connectedTo">Connected to {name}.</span>
-- <span data-aapsi-msg="couldNotConnect">Could not connect.</span>
-- <span data-aapsi-msg="disconnected">Disconnected.</span>
-- <span data-aapsi-msg="notApk">"{file}" is not an .apk file. Please select the AAPS APK you built.</span>
-- <span data-aapsi-msg="emptyFile">This file is empty. Please check the download and select it again.</span>
-- <span data-aapsi-msg="notRealApk">"{file}" does not look like a real APK file. Did you select the right file?</span>
-- <span data-aapsi-msg="selected">Selected: {file} ({size})</span>
-- <span data-aapsi-msg="copying">Copying to phone… {done} din {total}</span>
-- <span data-aapsi-msg="installingOnPhone">Se instalează pe telefon… (this can take a minute)</span>
+- <span data-aapsi-msg="noDetails">(fără alte detalii)</span>
+- <span data-aapsi-msg="errSignature">Acest APK a fost construit cu o cheie de semnare diferită de cea a AAPS-ului deja instalat pe telefon. Folosiți același keystore ca înainte sau exportați setările AAPS și dezinstalați mai întâi vechiul AAPS (dezinstalarea pierde toate setările și istoricul său: exportați mai întâi!).</span>
+- <span data-aapsi-msg="errDowngrade">Telefonul are deja o versiune mai nouă a acestei aplicații. Pentru a reveni la o versiune mai veche, exportați setările și dezinstalați mai întâi aplicația curentă.</span>
+- <span data-aapsi-msg="errStorage">Nu există suficient spațiu de stocare liber pe telefon. Eliberați puțin spațiu și încercați din nou.</span>
+- <span data-aapsi-msg="errInvalidApk">Telefonul nu recunoaște acest fișier ca APK valid. Verificați că ați ales fișierul corect și că descărcarea s-a terminat.</span>
+- <span data-aapsi-msg="errOldSdk">Versiunea Android a acestui telefon este prea veche pentru acest APK.</span>
+- <span data-aapsi-msg="errCanceled">Instalarea a fost refuzată pe telefon. Urmăriți ecranul telefonului și permiteți instalarea când vi se cere.</span>
+- <span data-aapsi-msg="errBusy">Un alt program folosește conexiunea ADB a telefonului. Închideți Android Studio (sau rulați „adb kill-server”), deconectați și reconectați cablul, apoi încercați din nou.</span>
+- <span data-aapsi-msg="errLost">Conexiunea cu telefonul s-a pierdut. Verificați cablul, apoi conectați-vă din nou.</span>
+- <span data-aapsi-msg="errGeneric">Instalarea a eșuat. Consultați detaliile tehnice de mai jos și, dacă este nevoie, cereți ajutor pe canalele comunității AAPS.</span>
+- <span data-aapsi-msg="errDisconnectedDuringInstall">Telefonul a fost deconectat în timpul instalării. Reconectați-l și încercați din nou: nimic nu s-a defectat.</span>
+- <span data-aapsi-msg="waitingPick">Se așteaptă să alegeți un dispozitiv…</span>
+- <span data-aapsi-msg="noDevice">Niciun dispozitiv selectat. Este activată depanarea USB și poate cablul transfera date?</span>
+- <span data-aapsi-msg="connecting">Se conectează…</span>
+- <span data-aapsi-msg="phoneDisconnected">Telefonul a fost deconectat.</span>
+- <span data-aapsi-msg="androidDevice">Dispozitiv Android</span>
+- <span data-aapsi-msg="connectedTo">Conectat la {name}.</span>
+- <span data-aapsi-msg="couldNotConnect">Conectarea nu a reușit.</span>
+- <span data-aapsi-msg="disconnected">Deconectat.</span>
+- <span data-aapsi-msg="notApk">„{file}” nu este un fișier .apk. Alegeți APK-ul AAPS pe care l-ați construit.</span>
+- <span data-aapsi-msg="emptyFile">Acest fișier este gol. Verificați descărcarea și alegeți din nou fișierul.</span>
+- <span data-aapsi-msg="notRealApk">„{file}” nu pare un fișier APK real. Ați ales fișierul corect?</span>
+- <span data-aapsi-msg="selected">Selectat: {file} ({size})</span>
+- <span data-aapsi-msg="copying">Se copiază pe telefon… {done} din {total}</span>
+- <span data-aapsi-msg="installingOnPhone">Se instalează pe telefon… (aceasta poate dura un minut)</span>
 - <span data-aapsi-msg="megabytes">{n} MB</span>
 
 </div>

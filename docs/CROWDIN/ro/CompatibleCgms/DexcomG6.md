@@ -19,11 +19,11 @@ Citiți mai multe in [articolul](https://www.diabettech.com/artificial-pancreas/
 - Dacă nu este deja configurat, descărcați [xDrip](https://github.com/NightscoutFoundation/xDrip) și ajustați setările urmând [pagina de setări xDrip](../CompatibleCgms/xDrip.md).
 - Selectați xDrip în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source).
 - Transmițătorii G6 și ONE pot fi conectați simultan la receptorul Dexcom (sau alternativ la pompa t:slim) și la o aplicație de pe telefonul dumneavoastră.
-- Când folosiți xDrip ca receptor, dezinstalați mai întâi aplicația Dexcom. **You cannot connect xDrip and Dexcom app with the transmitter at the same time!**
-- If you need Clarity and want to profit from xDrip alarms use the [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) (only G6) with local broadcast to xDrip.
+- Când folosiți xDrip ca receptor, dezinstalați mai întâi aplicația Dexcom. **Nu puteți conecta simultan xDrip și aplicația Dexcom la transmițător!**
+- Dacă aveți nevoie de Clarity și doriți să beneficiați de alarmele xDrip, folosiți [BYODA](#DexcomG6-if-using-g6-with-build-your-own-dexcom-app) (doar G6) cu transmisie locală către xDrip.
 - Puteți folosi xDrip și ca aplicație însoțitoare (companion) a aplicației oficiale Dexcom, dar este posibil să apară întârzieri ale valorilor glicemiei. Pentru a citi notificările aplicației Dexcom fără xDrip, ca sursă de date de încredere, folosiți [Cititor notificări](#DexcomG6-notification-reader).
-- xDrip always uses the transmitter's [native algorithm](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) with current transmitters; there is no reason to disable it. [Preemptive restarts](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) only function on old transmitters (firmware 1.6.5.25 or earlier), where they are needed to prevent the sensor stopping after 10 days; recent (Firefly) transmitters ignore them. See [Restart a sensor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) before attempting any restart.
-- Everything related to the sensor and transmitter themselves is documented on the [xDrip Dexcom page](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
+- Cu transmițătoarele actuale, xDrip folosește întotdeauna [algoritmul nativ](https://navid200.github.io/xDrip/docs/Native-Algorithm.html) al transmițătorului; nu există niciun motiv să îl dezactivați. [Repornirile preventive](https://navid200.github.io/xDrip/docs/Preemptive-Restart.html) funcționează doar la transmițătoarele vechi (firmware 1.6.5.25 sau mai vechi), unde sunt necesare pentru a preveni oprirea senzorului după 10 zile; transmițătoarele recente (Firefly) le ignoră. Consultați [Repornirea unui senzor](https://navid200.github.io/xDrip/docs/Restart-G6-sensor.html) înainte de a încerca orice repornire.
+- Tot ce ține de senzor și de transmițător este documentat pe [pagina xDrip Dexcom](https://navid200.github.io/xDrip/docs/Dexcom_page.html).
 
 (DexcomG6-if-using-g6-with-build-your-own-dexcom-app)=
 ## Dacă utilizați G6 cu construită cu Build Your Own Dexcom App
@@ -46,12 +46,12 @@ Dexcom BYODA este acum o versiune foarte veche a aplicației și nu poate fi act
 
 -   Selectați **BYODA** în [**Configurație → Sursă glicemie**](#Config-Builder-bg-source).
 
--   If you don't receive any values select any other data source, then re-select **BYODA** to trigger the demand for permissions to establish the connection between AAPS and BYODA-broadcast.
+-   Dacă nu primiți nicio valoare, selectați orice altă sursă de date, apoi selectați din nou **BYODA**, pentru a declanșa cererea de permisiuni necesare stabilirii conexiunii între AAPS și transmisia BYODA.
 
 ### Setări pentru xDrip
 
 -   Selectați '640G/Eversense' ca sursă de date.
--   Command 'start sensor' must be performed in xDrip in order to receive values. Acest lucru nu vă va afecta senzorul actual controlat de Build Your Own Dexcom App.
+-   Comanda „start sensor” trebuie executată în xDrip pentru a primi valori. Acest lucru nu vă va afecta senzorul actual controlat de Build Your Own Dexcom App.
 
 (DexcomG6-notification-reader)=
 ## Dacă utilizați G6 sau ONE cu Cititor notificări
@@ -65,15 +65,15 @@ Valorile din aplicațiile Dexcom G6 și ONE sunt o [sursă de date de glicemie d
 
 Față de BYODA sau xDrip, Cititor notificări are limite:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Fără săgeată de tendință de la aplicație**: **AAPS** calculează singur tendința din citirile dumneavoastră din ultimele 4 până la 15 minute. Imediat după o pauză, o citire nu are săgeată de tendință.
+- **Fără completarea datelor lipsă (backfill)**: citirile ratate cât timp telefonul a fost oprit sau în afara razei de acțiune se pierd.
 - Fiecare valoare primește ora la care a apărut notificarea, nu ora exactă a citirii senzorului.
 - Sunt citite doar valorile între 40 și 405 mg/dL (2,2 și 22,5 mmol/L). "LOW" și "HIGH" nu sunt citite.
 
 ### Configurați aplicația Dexcom
 
 -   Păstrați aplicația Dexcom instalată și conectată la transmițător.
--   Asigurați-vă că aplicația Dexcom afișează valoarea curentă a glicemiei în notificarea sa. Its notifications must stay visible: do not silence or hide them.
+-   Asigurați-vă că aplicația Dexcom afișează valoarea curentă a glicemiei în notificarea sa. Notificările ei trebuie să rămână vizibile: nu le opriți și nu le ascundeți.
 -   Folosiți în aplicația Dexcom aceleași unități de glicemie (mg/dL sau mmol/L) ca în **AAPS**. Altfel **AAPS** nu poate citi valoarea.
 
 ### Configurarea în AAPS
@@ -94,7 +94,7 @@ Față de BYODA sau xDrip, Cititor notificări are limite:
 
     ![Acces la notificări permis pentru AAPS](../images/NotificationReader_AccessOn.png)
 
--   Dacă **Permiteți accesul la notificări** este gri (*Controlat de o setare restricționată*), Android îl blochează deoarece **AAPS** nu a fost instalat din Play Store. Deschideți informațiile aplicației **AAPS** (apăsați lung pe pictograma **AAPS** > **Informații despre aplicație**), apăsați meniul cu trei puncte din dreapta sus și selectați **Permiteți setările restricționate**. Then go back to the notification access screen and allow it.
+-   Dacă **Permiteți accesul la notificări** este gri (*Controlat de o setare restricționată*), Android îl blochează deoarece **AAPS** nu a fost instalat din Play Store. Deschideți informațiile aplicației **AAPS** (apăsați lung pe pictograma **AAPS** > **Informații despre aplicație**), apăsați meniul cu trei puncte din dreapta sus și selectați **Permiteți setările restricționate**. Apoi reveniți la ecranul accesului la notificări și permiteți-l.
 -   Valorile apar în **AAPS** când aplicația Dexcom afișează o valoare nouă.
 
 ```{warning}

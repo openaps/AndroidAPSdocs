@@ -37,9 +37,11 @@
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect & App blocker
 
-זכרו להשבית את Google Play Protect.
+זכרו להשבית גם את 'Play Protect' של Google (בדרך כלל נמצא תחת הפרופיל שלכם ב-Google Play) וגם את 'app blocker' שנמצא תחת ההגדרות.
+
+תכונות אלה עלולות להפריע לפעולה של קובצי ה-APK של **AAPS** ושל ה-**CGM**.
 
 ### Remote Connection עבור Wear apk
 

@@ -121,7 +121,20 @@ Valor de **glucosa** por debajo del cual se suspende la insulina (suspensión po
 
 ### Ajustar sensibilidad de ISF dinámico
 
-Este ajuste (*«Ajustar los cálculos de sensibilidad al usar ISF dinámico»*) sustituye a Autosens y usa la relación **TDD** de las últimas 24 h / **TDD** de 7 días como base para subir y bajar la dosis basal, igual que lo hace Autosens estándar. Este valor calculado también se usa para ajustar el objetivo, si están activadas las opciones para ajustar el objetivo con la sensibilidad. A diferencia de Autosens, esta opción no ajusta los valores de **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Con DynamicISF, el **ISF** siempre se calcula de forma dinámica a partir de la **TDD** y de la glucosa actual, esté este ajuste activado o no.
+
+Este ajuste (*«Ajustar los cálculos de sensibilidad al usar ISF dinámico»*) sustituye a Autosens solo para la basal y el objetivo. Usa la relación entre la **TDD** de las últimas 24 h y la **TDD** media de 7 días para subir o bajar la tasa basal, igual que hace Autosens. Si las opciones para ajustar el objetivo según la sensibilidad están activadas, esta relación también ajusta el objetivo.
+
+La relación no se aplica al **ISF**, porque la fórmula de DynamicISF ya usa la **TDD**. Aplicarla otra vez contaría dos veces el mismo cambio de sensibilidad.
+
+Cuando este ajuste está desactivado, ni la basal ni el objetivo se ajustan según la sensibilidad. Autosens sigue desactivado mientras DynamicISF está activo.
+
+Si no se ha dado insulina en las últimas 24 horas (por ejemplo, la bomba estuvo apagada o con una basal temporal a cero un día entero), la **TDD** de 24 h es 0. En ese caso no se hace ningún ajuste y el lazo sigue funcionando.
+
+```{admonition} High-carb days
+:class: note
+Un día con más carbohidratos de lo habitual sube la **TDD** de 24 h. La relación lo interpreta entonces como resistencia y sube la basal, aunque tu sensibilidad en realidad no haya cambiado.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Qué tener en cuenta al activar ISF Dinámico

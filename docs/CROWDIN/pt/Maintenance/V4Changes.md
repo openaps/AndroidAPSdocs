@@ -25,9 +25,9 @@ Se o seu AAPS (ou o seu seguidor **AAPSClient**) ainda sincronizava com o antigo
 
 - Abra **[Configuração](../SettingUpAaps/ConfigBuilder.md) → Comunicação → NSClientV3**.
 - Introduza o **URL do Nightscout** e um **token de acesso** (o NSClientV3 usa um token de acesso, *não* o antigo API secret — consulte [criar um token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- O seu site Nightscout tem de suportar a **API v3** (Nightscout 15 ou mais recente).
-- Se usar **websockets**, ative-os ou desative-os em **ambos** os telefones, o principal e o seguidor — nunca só num deles.
-- Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**, nos dois telefones.
+- O seu site Nightscout tem de suportar a **API v3** (Nightscout 15 ou mais recente). A partir do **AAPS** 4.0.2, tem de ser o Nightscout **15.0.9** ou mais recente, veja [Os alimentos são partilhados através do Nightscout](#v4changes-food-sync).
+- Os websockets são **obrigatórios** para o controlo remoto a partir do **AAPSClient**, nos dois telefones. A partir do **AAPS** 4.0.2 não há nenhuma definição para isto, veja [O telefone principal só envia dados para o Nightscout](#v4changes-nightscout-upload-only).
+- Os dados que o **NSClient (v1)** escreveu no Nightscout não são recebidos pela **Sincronização completa**, veja [O telefone principal só envia dados para o Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 Isto muda apenas a forma como a aplicação comunica com o Nightscout; os seus dados no Nightscout não são alterados.
@@ -111,7 +111,7 @@ No **AAPS** v4, a insulina marcada como **ATIVO** em **Gerir → Definições de
 
 Ao atualizar, o **AAPS** mantém a insulina e a DAI que as suas trocas de perfil do v3 já guardaram. Se encontrar registos antigos em que a insulina é conhecida mas a DAI não, usa uma DAI predefinida para eles e mostra uma mensagem uma vez, por exemplo *Os registos antigos não tinham duração da insulina, por isso foram usadas 9,0 horas para Lyumjev. Verifique as definições da insulina — os registos já migrados não são atualizados depois.* Quando vir esta mensagem, verifique as definições da insulina.
 
-Quando [importa definições](../Maintenance/ExportImportSettings.md) exportadas do **AAPS** 3.x, o **AAPS** adiciona a insulina dessa cópia de segurança à sua lista de insulinas e diz-lhe qual é, por exemplo *Adicionado à sua lista de insulinas a partir da cópia de segurança: Free-Peak Oref 38m 6h U100.* Esta insulina ainda não está em uso: selecione a insulina correta quando ativar o seu perfil, e faça-o antes de o Nightscout descarregar os seus tratamentos mais antigos.
+Quando [importa definições](#ExportImportSettings-import-from-aaps-3) exportadas do **AAPS** 3.x, a insulina dessa cópia de segurança não é importada. Depois da importação, verifique a insulina marcada como **ATIVO** em **Gerir → Definições de insulina**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,12 +128,59 @@ No **AAPS** v3, o **AAPSClient** controlava o **AAPS** escrevendo tratamentos do
 No **AAPS** v4, o cliente e o telefone principal são **emparelhados** uma vez, e cada comando é assinado. O telefone principal verifica e confirma cada comando, e um cliente pode agora também administrar um bólus.
 
 - Cada cliente tem uma **[função](#client-master-control-roles)** que limita o que pode fazer.
-- Enquanto o controlo por clientes estiver ligado, o telefone principal está em **[modo reforçado](#client-master-control-hardened-mode)**: os tratamentos e as alterações introduzidos diretamente no Nightscout (no site, noutras aplicações) deixam de ser aplicados.
+- Os tratamentos e as alterações introduzidos diretamente no Nightscout (no site, noutras apps) deixam de ser aplicados, veja [O telefone principal só envia dados para o Nightscout](#v4changes-nightscout-upload-only).
 - Cada cliente recebe um **[token do Nightscout próprio](#client-master-control-own-token)**, só com os direitos de que precisa.
 
 ```{admonition} What you need to do
 :class: important
-Emparelhe cada **AAPSClient** com o telefone principal: consulte [Controlo principal ↔ cliente](#client-master-control). Com um token de administrador no telefone principal, este mostra um código QR que configura e emparelha o cliente com uma única leitura. Se costumava introduzir tratamentos no site do Nightscout, introduza-os agora num cliente emparelhado.
+No telefone principal, ligue **Permitir controlo pelos clientes** (está desligado por predefinição). Emparelhe cada **AAPSClient** com o telefone principal: veja [Controlo principal ↔ cliente](#client-master-control). Com um token de administrador no telefone principal, este mostra um código QR que configura e emparelha o cliente com uma única leitura. Se costumava introduzir tratamentos no site do Nightscout, introduza-os agora num cliente emparelhado.
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## O telefone principal só envia dados para o Nightscout
+
+{bdg-info}`AAPS 4.0.2+`
+
+Até ao **AAPS** 4.0.1, podia escolher nas definições do NSClient o que o **AAPS** enviava para o Nightscout e o que recebia de lá. Enquanto o controlo pelos clientes estava ligado, o telefone principal ficava em *modo reforçado* e não aceitava alterações do Nightscout.
+
+A partir do **AAPS** 4.0.2, o telefone principal só funciona assim:
+
+- O telefone principal **envia** todos os seus dados para o Nightscout, incluindo a glicose. As definições "**Enviar dados para o NS**", "**Enviar dados de glicose para o NS**" (na fonte da glicose), todas as definições "**Receber ... do NS**" e "**Usar websockets**" foram removidas.
+- Só recebe do Nightscout a glicose (quando **Glicose NSClient** é a sua fonte da glicose), a lista de alimentos e os dados de uma **Sincronização completa**. Os tratamentos, alvos temporários, alterações de perfil, alterações do modo de funcionamento e eliminações feitos no site do Nightscout ou noutras apps não são aplicados.
+- **Permitir controlo pelos clientes** está **desligado** por predefinição, também no Modo simples. Está em **Gerir → Clientes autorizados** e nas definições do NSClient, em **Controlo remoto**. Um telefone principal que já tem clientes emparelhados mantém-no ligado.
+- O telefone principal só mantém um websocket aberto enquanto **Permitir controlo pelos clientes** está ligado ou o Nightscout é a sua fonte da glicose. Caso contrário, consulta o Nightscout a cada 5 minutos, e os alarmes e anúncios do Nightscout não são mostrados.
+- A **Sincronização completa** só recebe os dados que um telefone principal com o **AAPS** escreveu no Nightscout. Os dados de outras apps e os dados escritos através da antiga API v1 do Nightscout (por exemplo, pelo **NSClient (v1)** ou pelo editor de perfis do Nightscout) não são recebidos. Para receber tudo uma vez, coloque um ficheiro vazio chamado `full_sync_all` em `AAPS/extra` antes de iniciar a **Sincronização completa**. Veja [O que o telefone principal aceita do Nightscout](#client-master-control-hardened-mode).
+- O **AAPSClient** recebe tudo do Nightscout, como antes.
+
+Depois da atualização, o **AAPS** e o **AAPSClient** mostram uma vez uma notificação que explica a mudança. Uma instalação nova não a mostra.
+
+```{admonition} What you need to do
+:class: important
+Se costumava introduzir tratamentos, alvos temporários ou alterações de perfil no site do Nightscout ou noutras apps, use antes um **AAPSClient** emparelhado: ligue **Permitir controlo pelos clientes** no telefone principal e emparelhe o cliente, veja [Controlo principal ↔ cliente](#client-master-control).
+```
+
+---
+
+(v4changes-food-sync)=
+## Os alimentos são partilhados através do Nightscout
+
+{bdg-info}`AAPS 4.0.2+`
+
+Até ao **AAPS** 4.0.1, a lista de alimentos só vinha do Nightscout com uma **Sincronização completa**, e uma alteração de alimentos feita no **AAPS** não ia para o Nightscout.
+
+A partir do **AAPS** 4.0.2:
+
+- Um alimento adicionado ou alterado no Nightscout chega ao **AAPS** sem uma **Sincronização completa**.
+- O telefone principal envia as suas alterações de alimentos para o Nightscout. É o único telefone que escreve alimentos no Nightscout.
+- Um **AAPSClient** emparelhado com a função **Cuidador** ou superior altera os alimentos através do telefone principal, tal como altera os outros registos. Quando o cliente não está emparelhado, não consegue contactar o telefone principal ou tem uma função inferior, a sua lista de alimentos é só de leitura.
+- Um alimento eliminado no Nightscout (e não no **AAPS**) pode continuar no telefone principal. Remova os alimentos no **AAPS**.
+- O **AAPS** precisa do Nightscout **15.0.9** ou mais recente. Com um Nightscout mais antigo, uma alteração feita no **AAPS** pode falhar para um alimento criado no editor de alimentos do Nightscout, e o editor de alimentos continua a mostrar alimentos que o **AAPS** removeu. O **AAPS** mostra então o aviso *«O Nightscout … não é suportado»*. A sincronização continua.
+
+```{admonition} What you need to do
+:class: important
+Atualize o seu site Nightscout para a versão 15.0.9 ou mais recente antes de atualizar o **AAPS**, veja [atualizar o seu site](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

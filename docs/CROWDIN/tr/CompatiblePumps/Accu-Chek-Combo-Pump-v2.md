@@ -134,9 +134,9 @@ Pil optimizasyonlarının kapalı olduğundan emin olmak çok önemlidir. AAPS, 
 
   ![Combo Eşleştirme UI 3 ekran görüntüsü](../images/combo/combov2-pairing-screen-3.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-4.png)
+  ![Combo Eşleştirme UI 4 ekran görüntüsü](../images/combo/combov2-pairing-screen-4.png)
 
-  ![Screenshot of Combo Pairing UI 4](../images/combo/combov2-pairing-screen-5.png)
+  ![Combo Eşleştirme UI 4 ekran görüntüsü](../images/combo/combov2-pairing-screen-5.png)
 
 * PIN yanlış girilirse **AAPS** şu mesajı gösterir: **PIN çalışmadı. Yazım hatası olup olmadığını kontrol edin. Bu tekrar olursa eşleştirmeyi iptal edin ve yeniden deneyin.**
 

@@ -49,9 +49,9 @@ Apăsați **Deschideți modulul** pe cardul **Autotune** pentru a deschide ecran
 - Atenționarea vă arată, de exemplu, unele informații despre profilul selectat (dacă aveți mai multe valori IC sau mai multe valori ISF)
   - Notă: Calculul Autotune funcționează cu o singură valoare IC și o singură valoare ISF. În prezent nu există niciun algoritm Autotune care să regleze un IC circadian sau un ISF circadian. Dacă profilul tău de intrare are mai multe valori, poți vedea în secțiunea de avertizări valoarea medie luată în considerare pentru a-ți regla profilul.
 - Butonul Verificați profilul de intrare deschide vizualizatorul de profil, pentru o verificare rapidă a profilului dumneavoastră (unități, RIC, FSI, bazală și țintă)
-  - Notă: Autotune va regla doar IC (o valoare unică), ISF (o valoare unică) și bazala (cu variația circadiană). Units and target will remain unchanged in output profile.
+  - Notă: Autotune va regla doar IC (o valoare unică), ISF (o valoare unică) și bazala (cu variația circadiană). Unitățile și ținta rămân neschimbate în profilul de ieșire.
 
-- "Run Autotune" will launch Autotune calculation with selected profile and the selected number of days of data
+- „Rulați Autotune” pornește calculul Autotune cu profilul selectat și cu numărul de zile de date selectat
   - Notă: Calculația Autotune poate dura destul de mult. Odată lansat, puteți comuta la altă parte a interfeței (vederea de ansamblu, șamd) și să reveniți mai târziu în modulul Autotune pentru a vedea rezultatele
 
   ![Porniți rulare Autotune](../images/Autotune/Autotune_2b.png)
@@ -79,29 +79,29 @@ Apăsați **Deschideți modulul** pe cardul **Autotune** pentru a deschide ecran
 - Dacă aveți încredere în rezultate (un procentaj scăzut de variație între profilul de intrare și profilul de ieșire), atunci puteți apăsa pe butonul "Activați profil" și apoi dați pe OK pentru a valida.
 
   - "Activați profil" va crea automat un profil nou "Ajustat" în lista de profiluri (**Gestionați → Profil**).
-  - If you already have a profile named "Tuned" in **Manage → Profile**, then this profile will be updated with calculated Autotune profile before the activation
+  - Dacă aveți deja un profil numit „Ajustat” în **Gestionați → Profil**, acest profil va fi actualizat cu profilul Autotune calculat înainte de activare
 
   ![Autotune activarea profilului](../images/Autotune/Autotune_6.png)
 
 - Dacă credeți că profilul ajustat mai trebuie modificat (de exemplu, dacă credeți că anumite variații sunt prea mari), atunci puteți apăsa pe butonul "Copiați în profilul local"
 
-  - A new profile with the prefix "Tuned" and the date and time of the run will be created in **Manage → Profile**
+  - Un profil nou cu prefixul „Ajustat”, data și ora rulării va fi creat în **Gestionați → Profil**
 
   ![Autotune copiere în profilul local](../images/Autotune/Autotune_7.png)
 
-- You can then edit the Tuned profile: open **Manage** > **Profile**, swipe to the card named "Tuned" with the date and time of the run, and tap the **Edit** (pencil) button
+- Puteți apoi edita profilul ajustat: deschideți **Gestionați** > **Profil**, glisați până la cardul numit „Ajustat” cu data și ora rulării și apăsați butonul **Editați** (creion)
 
-  - the values in the profile will be rounded in the user interface to your pump capabilities
+  - valorile din profil vor fi rotunjite în interfață în funcție de capacitățile pompei dumneavoastră
 
   ![Autotune actualizare profil local](../images/Autotune/Autotune_8.png)
 
 - Dacă doriți să înlocuiți profilul de intrare cu rezultatul Autotune, apasăți pe butonul "Actualizați profilul de intrare" și validați notificarea prin apăsarea pe OK
 
-  - Note: if you click on "Activate profile" after "Update input profile", then you will activate your updated profile and not the default "Tuned" profile.
+  - Notă: dacă apăsați „Activați profil” după „Actualizați profilul de intrare”, veți activa profilul dumneavoastră actualizat, și nu profilul implicit „Ajustat”.
 
   ![Autotune actualizarea profilului de intrare](../images/Autotune/Autotune_9.png)
 
-- Dacă ați actualizat profilul de intrare, atunci butonul "Actualizați profilul de intrare" este înlocuit de butonul "Reveniți la profilul de intrare" (a se vedea captura de ecran de mai jos). You can that way immediately see if your current input profile in **Manage → Profile** already includes the result of last run or not. You also have the possibility to recover your input profile without autotune result with this button
+- Dacă ați actualizat profilul de intrare, atunci butonul "Actualizați profilul de intrare" este înlocuit de butonul "Reveniți la profilul de intrare" (a se vedea captura de ecran de mai jos). Astfel puteți vedea imediat dacă profilul de intrare actual din **Gestionați → Profil** include deja rezultatul ultimei rulări sau nu. Cu acest buton puteți recupera și profilul de intrare, fără rezultatul Autotune
 
   ![Autotune actualizarea profilului de intrare](../images/Autotune/Autotune_10.png)
 
@@ -117,7 +117,7 @@ Apăsați **Deschideți modulul** pe cardul **Autotune** pentru a deschide ecran
 
 ```{admonition} Only DEV
 :class: note
-The **Auto switch profile** feature is only available in Dev/Engineering mode.
+**Schimbarea automată a profilului** este disponibilă doar în modul Dev/Engineering.
 ```
 
 - **Schimbare automată a profilului** (implicit oprit): vedeți [Rularea Autotune cu o regulă de automatizare](#autotune-run-autotune-with-an-automation-rule) mai jos. Dacă schimbați această setare pe Pornit, profilul de intrare va fi actualizat automat de către profilul Ajustat și va fi activat.
@@ -125,13 +125,13 @@ The **Auto switch profile** feature is only available in Dev/Engineering mode.
 
 - **Clasificați UAM ca bazală** (implicit oprit): Această setare este pentru utilizatorii care folosesc AAPS fără să introducă deloc carbohidrați (complet UAM). Când este oprită, această setare împiedică clasificarea UAM ca bazală.
   - Notă: dacă aveți cel puțin o oră detectată de absorbție a carbohidraților în timpul unei zile, apoi toate datele clasificate ca "UAM" vor fi clasificate ca bazală, indiferent de această setare (pornită sau oprită)
-- **Default tune days** (default 5): You can define the default value with this setting. De fiecare dată când selectați un profil nou în modulul Autotune, **Număr de zile de date** va fi înlocuit cu această valoare implicită
-- **Use circadian IC/ISF** (default Off): see [Circadian IC or ISF profile](#autotune-circadian-ic-or-isf-profile) below.
+- **Număr implicit de zile pentru ajustare** (implicit 5): puteți defini valoarea implicită cu această setare. De fiecare dată când selectați un profil nou în modulul Autotune, **Număr de zile de date** va fi înlocuit cu această valoare implicită
+- **Utilizați IC/ISF circadiene** (implicit oprit): vedeți [Profil IC sau ISF circadian](#autotune-circadian-ic-or-isf-profile) mai jos.
 
 (autotune-other-settings)=
 ### Alte setări
 
-- Autotune folosește și raportul Max autosens și raportul Min autosens pentru a limita variația. You can see and adjust these values in [**Settings** > **Absorption settings** > **Advanced Settings**](../SettingUpAaps/Preferences.md) (**Autosens max** and **Autosens min**).
+- Autotune folosește și raportul Max autosens și raportul Min autosens pentru a limita variația. Puteți vedea și ajusta aceste valori în [**Setări** > **Setări absorbție** > **Setări avansate**](../SettingUpAaps/Preferences.md) (**Autosens max** și **Autosens min**).
 
   ![Autosens max și Autosens min în setările avansate de absorbție](../images/preferences/settings_absorption_advanced.png)
 
@@ -143,7 +143,7 @@ The **Auto switch profile** feature is only available in Dev/Engineering mode.
 
 ### Profil Circadian IC sau ISF
 
-- If you have important variation of IC and/or you ISF in your profile, and you fully trust in your circadian time and variation, then you can enable **Use circadian IC/ISF** (called "Apply average result in circadian IC/ISF" in older versions)
+- Dacă profilul dumneavoastră are variații importante ale IC și/sau ISF și aveți deplină încredere în orele și variația circadiană, puteți activa **Utilizați IC/ISF circadiene** (numit „Aplicați rezultatul mediu la IC/ISF circadiene” în versiunile mai vechi)
 
   - Țineți cont că calculul Autotune se va face întotdeauna cu o singură valoare, iar variația circadiană nu va fi reglată de Autotune.
 
@@ -156,12 +156,12 @@ The **Auto switch profile** feature is only available in Dev/Engineering mode.
 ### Ajustați anumite zile ale săptămânii
 
 - Dacă apăsați pictograma **ochi** din dreapta câmpului **Număr de zile de date**, veți vedea selecția zilelor. Puteți specifica care zi a săptămânii ar trebui inclusă în calculul Autotune (în captura de ecran de mai jos puteți vedea un exemplu pentru "zile lucrătoare" cu sâmbătă și duminică eliminate din calculul Autotune)
-  - If the number of days included in Autotune calculation is lower than the **Number of days of data**, then you will see how many days will be included on the right of the days selector (10 days in the example below)
-  - This setting gives good results only if the number of remaining days is not too small (for example if you Tune a specific profile for week end days with only Sunday and Saturday selected, you should set **Number of days of data** to at least 21 or 28 to have 6 or 8 days included in Autotune calculation)
+  - Dacă numărul de zile incluse în calculul Autotune este mai mic decât **Număr de zile de date**, veți vedea câte zile vor fi incluse în dreapta selectorului de zile (10 zile în exemplul de mai jos)
+  - Această setare dă rezultate bune doar dacă numărul de zile rămase nu este prea mic (de exemplu, dacă ajustați un profil special pentru weekend, cu doar sâmbăta și duminica selectate, setați **Număr de zile de date** la cel puțin 21 sau 28, pentru ca 6 sau 8 zile să fie incluse în calculul Autotune)
 
   ![Autotune ecran implicit](../images/Autotune/Autotune_14b.png)
 
-- During Autotune calculation, you can see the progress of the calculations ("Partial result day 1 / 4 tuned" in the example below, with Saturday and Sunday excluded)
+- În timpul calculului Autotune puteți vedea progresul calculelor („Rezultatul parțial din ziua 1 / 4 ajustat” în exemplul de mai jos, cu sâmbăta și duminica excluse)
 
   ![Autotune ecran implicit](../images/Autotune/Autotune_15b.png)
 
@@ -173,7 +173,7 @@ The **Auto switch profile** feature is only available in Dev/Engineering mode.
 
 ```{admonition} Only DEV
 :class: note
-The **Auto switch profile** feature is only available in Dev/Engineering mode.
+**Schimbarea automată a profilului** este disponibilă doar în modul Dev/Engineering.
 ```
 
 Primul pas este definirea unui declanșator corect pentru o regulă de automatizare cu Autotune:
@@ -192,15 +192,15 @@ Notă: pentru mai multe informații despre cum să setați o regulă de automati
 
   ![Autotune ecran implicit](../images/Autotune/Autotune_18.png)
 
-- You can then adjust the parameters of the action for your run. In a new action, **Select profile to tune** shows the first profile of your local profile list, the **Tune days** field is empty and all days are selected. Choose the profile to tune and enter the number of **Tune days** (1 to 30).
+- Puteți apoi ajusta parametrii acțiunii pentru rularea dumneavoastră. Într-o acțiune nouă, **Selectați profilul pentru reglare** arată primul profil din lista profilurilor locale, câmpul **Zilele de reglare** este gol și toate zilele sunt selectate. Alegeți profilul de ajustat și introduceți numărul de **Zilele de reglare** (de la 1 la 30).
 
   ![Autotune ecran implicit](../images/Autotune/Autotune_19b.png)
 
-- After a few days, if you fully trust Autotune results and percentage of modification is low, you can modify [Autotune settings](#autotune-plugin-settings) "**Auto switch profile**" to enabled to automatically update and activate profile tuned after calculation.
+- După câteva zile, dacă aveți deplină încredere în rezultatele Autotune și procentul de modificare este mic, puteți activa în [setările Autotune](#autotune-plugin-settings) opțiunea „**Schimbare automată a profilului**”, pentru a actualiza și activa automat profilul ajustat după calcul.
 
 Notă: dacă doriți să reglați automat profiluri pentru anumite zile ale săptămânii (de exemplu, un profil pentru "Zilele săptămânii" și altul pentru "Zile lucrătoare"), apoi creați o regulă pentru fiecare profil, selectează aceleași zile în declanșator și în acțiunea Autotune, zilele de reglare trebuie să fie suficient de multe pentru a fi sigur că se va face reglarea cu cel puțin 6 sau 8 zile, și nu uitați să selectați timpul după 4 dimineața în declanșator...
 
-- See below an example of rule that runs every working day (Monday to Friday) at 04:00 and tunes the profile "Normal" with 14 **Tune days**, working days only (so only 10 days are included in the Autotune calculation).
+- Mai jos este un exemplu de regulă care rulează în fiecare zi lucrătoare (de luni până vineri) la 04:00 și ajustează profilul „Normal” cu 14 **Zilele de reglare**, doar zilele lucrătoare (deci doar 10 zile sunt incluse în calculul Autotune).
 
   ![Autotune ecran implicit](../images/Autotune/Autotune_20b.png)
 

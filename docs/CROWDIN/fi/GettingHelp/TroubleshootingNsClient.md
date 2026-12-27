@@ -8,7 +8,7 @@ Jos kukaan ei seuraa sinua Nightscoutissa, voit keskeyttää NSClientin akun sä
 
 * Miten tunnistat epävakaan yhteyden?
 
-Avaa NSClient-näkymä (**Kokoonpano** > **Viestintä** > **NSClientV3** > **Avaa lisäosa**) ja seuraa kohtaa **Tila** ja lokia. Kun websocketit ovat käytössä, tilan pitäisi pysyä ”connected”, ja lokissa pitäisi olla tuskin lainkaan uudelleenyhdistämisilmoituksia. Jos näet paljon uudelleenyhdistämisiä, jokin on vialla.
+Avaa NSClient-näkymä (**Kokoonpano** > **Viestintä** > **NSClientV3** > **Avaa lisäosa**) ja seuraa kohtaa **Tila** ja lokia. Kun websocket on käytössä (aina **AAPSClientissa**; pääpuhelimessa, kun **Salli client-ohjaus** on päällä tai verensokerilähde on Nightscout), tilan pitäisi pysyä yhdistettynä (”connected”), eikä lokissa pitäisi olla juuri lainkaan viestejä uudelleenyhdistämisestä. Ilman websocketia pääpuhelin tarkistaa Nightscoutin 5 minuutin välein. Jos näet paljon uudelleenyhdistämisiä, jokin on vialla.
 
 * Uudelleenkäynnistys
 
@@ -34,11 +34,17 @@ Azuren yhteysongelmia voi kiertää asettamalla kohdassa Application settings HT
 
     {admonition} Etäohjaus vaatii websocketit
     :class: important
-    Websocketit ovat **pakollisia** **AAPSClientin** etäohjauksessa, molemmissa puhelimissa. Jos websocket-yhteys katkeilee jatkuvasti, etäohjaus ei toimi. Tietojen synkronointi toimii silti, mutta hitaammin. Nightscout-palveluntarjoajasi on tuettava websocketeja.
+    Websocketit ovat **pakollisia** **AAPSClientin** etäohjauksessa, molemmissa puhelimissa. Pääpuhelin käyttää sitä vain, kun **Salli client-ohjaus** on päällä. Jos websocket-yhteys katkeilee jatkuvasti, etäohjaus ei toimi. Tietojen synkronointi toimii silti, mutta hitaammin. Nightscout-palveluntarjoajasi on tuettava websocketeja.
 
 * Nightscoutista ei tule verensokerilukemia
 
-Jos **AAPS** muodostaa yhteyden Nightscoutiin oikein, mutta verensokerin kohdalla näkyy N/A: avaa [NSClientV3:n asetuksissa](#Preferences-nsclient) **Synkronointi** ja kytke päälle **Vastaanota CGM-tiedot NS:stä**. Tämä vaihtoehto on piilossa, kun client control on käytössä ([hardened mode](#client-master-control-hardened-mode)); tarkista siinä tapauksessa, että kohdassa **Kokoonpano** → **Verensokerilähde** on valittuna **NSClient BG**.
+Jos **AAPS** muodostaa yhteyden Nightscoutiin oikein, mutta verensokerin kohdalla näkyy N/A: tarkista, että kohdassa **Kokoonpano** → **Verensokerilähde** on valittuna **NSClient BG**. **AAPS** ottaa verensokerin Nightscoutista vain silloin.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Täysi synkronointi ei lataa mitään tai lataa vain ruoan
+
+**Täysi synkronointi** ottaa vain tiedot, jotka **AAPS**-master on kirjoittanut Nightscoutiin (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)). Jos se ei löydä tällaisia tietoja, NSClientin lokissa lukee ”*No records of an AAPS master found, only food is taken*” (AAPS-masterin tietoja ei löytynyt, vain ruoka otetaan). Näin käy, kun tietosi on kirjoitettu muilla sovelluksilla tai vanhan Nightscout API v1:n kautta. Jos haluat ottaa kaiken, mitä Nightscoutissa on, laita tyhjä tiedosto nimeltä `full_sync_all` (ei tiedostopäätettä) AAPS-kansiosi alikansioon `extra` (yleensä `AAPS/extra`) ja käynnistä **Täysi synkronointi** uudelleen. **AAPS** käyttää tiedostoa tähän yhteen täyteen synkronointiin ja poistaa sen sitten.
 
 * Jos saat edelleen virheen...
 

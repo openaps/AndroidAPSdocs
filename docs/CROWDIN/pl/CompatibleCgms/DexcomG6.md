@@ -65,8 +65,8 @@ Odczyty z aplikacji Dexcom G6 i ONE są [zaufanym źródłem danych BG](#Getting
 
 W porównaniu z BYODA lub xDrip Odczyt powiadomień ma ograniczenia:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Brak strzałki trendu z aplikacji**: **AAPS** sam wylicza trend z Twoich odczytów z ostatnich 4–15 minut. Zaraz po przerwie w danych odczyt nie ma strzałki trendu.
+- **Brak uzupełniania brakujących danych**: odczyty pominięte, gdy telefon był wyłączony lub poza zasięgiem, przepadają.
 - Każdy odczyt dostaje czas pojawienia się powiadomienia, a nie dokładny czas odczytu z sensora.
 - Odczytywane są tylko wartości od 40 do 405 mg/dl (od 2,2 do 22,5 mmol/l). „LOW” i „HIGH” nie są odczytywane.
 

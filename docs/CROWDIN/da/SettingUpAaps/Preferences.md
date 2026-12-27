@@ -166,7 +166,6 @@ Indstillingerne for din valgte [BS-kilde](#Config-Builder-bg-source) vises som d
 
 ![Indstillinger > xDrip+ BS](../images/preferences/settings_xdrip.png)
 
-- **Upload BS-data til NS**: lad **AAPS** uploade de modtagne BS-værdier til Nightscout. Aktiver kun dette, hvis CGM-appen ikke selv uploader dem allerede.
 - **Registrer sensorskift**: opret automatisk en behandlingshændelse for sensorskift, når sensoren bliver sat i.
 
 ## Hovedskærmen
@@ -376,21 +375,15 @@ Når du bruger NSClientV3, skal alle uploadere bruge Nightscout API v3. Hvis en 
 
 - Indstil din *Nightscout URL* (f.eks. <https://yoursitename.yourplatform.dom>).
 - **Sørg for, at URL'en er UDEN /api/v1/ til sidst.**
-- Opret en *[Admin-token](https://nightscout.github.io/nightscout/security/#create-a-token)* i Nightscout (kræver [Nightscout 15](https://nightscout.github.io/update/update/) for at bruge V3 API), og skriv den i **Nightscout-adgangstoken** (ikke din API Secret!). På **AAPSClient** kan du i stedet scanne hovedenhedens QR-kode, som opretter en token, der kun hører til klienten. En klient, der er parret med PIN, får sin egen token fra hovedenheden efter parringen. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
-- Dette gør det muligt at læse og skrive data mellem Nightscout-hjemmesiden og **AAPS**.
+- Opret et *[Admin-token](https://nightscout.github.io/nightscout/security/#create-a-token)* i Nightscout (kræver [Nightscout 15](https://nightscout.github.io/update/update/) for at bruge V3 API, og **AAPS** 4.0.2 kræver Nightscout 15.0.9 eller nyere), og skriv det i **Nightscout-adgangstoken** (ikke din API Secret!). På **AAPSClient** kan du i stedet scanne hovedenhedens QR-kode, som opretter en token, der kun hører til klienten. En klient, der er parret med PIN, får sin egen token fra hovedenheden efter parringen. Se [Klientens egen Nightscout-token](#client-master-control-own-token).
 - Tjek grundigt for stavefejl her, hvis du sidder fast i læringsmål 1.
-- Lad »Brug websockets« være aktiveret (anbefales). Websockets er **påkrævet** for fjernstyring fra **AAPSClient** på begge telefoner.
 
 (Preferences-nsclient-synchronization)=
 ### Synkronisering
 
-![Indstillinger for synkronisering](../images/preferences/settings_nsclient_sync.png)
+Fra **AAPS** 4.0.2 er der ingen indstillinger for synkronisering. **AAPS** uploader alle sine data til Nightscout og henter derfra kun BS (når Nightscout er din BS-kilde), madlisten og data fra en **Fuld synkronisering**. Se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode).
 
-Valgene for synkronisering afhænger af, hvordan du vil bruge **AAPS**.
-
-Du kan vælge, hvilke data du vil [uploade til og downloade fra Nightscout](#Nightscout-aaps-settings).
-
-Mens klientstyring er slået til (altid i simpel tilstand), er disse indstillinger skjult: **AAPS** er så i [hærdet tilstand](#client-master-control-hardened-mode), tager ikke imod ændringer, der laves direkte i Nightscout, og uploader alle sine data.
+En websocket holder forbindelsen til Nightscout åben, så data og kommandoer kommer frem med det samme. **AAPSClient** bruger altid en. Hovedenheden bruger kun en, mens **Tillad styring fra klienter** er slået til, eller Nightscout er dens BS-kilde; ellers tjekker den Nightscout hvert 5. minut.
 
 ### Indstillinger for alarm
 
@@ -399,13 +392,14 @@ Mens klientstyring er slået til (altid i simpel tilstand), er disse indstilling
 - Med indstillinger for alarm kan du vælge, hvilke Nightscout-alarmer du vil bruge gennem appen. **AAPS** giver alarm, når en Nightscout-alarm udløses.
 - For at alarmerne kan lyde, skal du indstille værdierne for alarmerne akut høj, høj, lav og akut lav i dine [Nightscout-variabler](https://nightscout.github.io/nightscout/setup_variables/#alarms).
 - De virker kun, mens du har forbindelse til Nightscout, og er beregnet til forældre/omsorgspersoner.
+- På hovedenheden virker de kun, mens **Tillad styring fra klienter** er slået til, eller Nightscout er BS-kilden, fordi telefonen kun da holder en websocket åben.
 - Hvis du har **CGM**-kilden på din telefon (f.eks. xDrip eller BYODA), så brug de alarmer i stedet for Nightscout-alarmer.
 - NS-meddelelser viser Nightscout-[meddelelser](https://nightscout.github.io/nightscout/discover/#announcement) i notifikationerne i **AAPS**.
 - Du kan ændre grænserne for alarmerne for forældede data og akut forældede data, når der ikke er modtaget data fra Nightscout efter en vis tid.
 
 ### Fjernstyring
 
-Kontakten »**Tillad styring fra klienter**« er ikke længere i disse indstillinger: den er øverst under **Administrer → Godkendte klienter**, hvor de parrede klienter administreres. Se siden [Styring mellem hovedenhed ↔ klient](../RemoteFeatures/ClientMasterControl.md), også om [hærdet tilstand](#client-master-control-hardened-mode), som denne kontakt slår til.
+**Tillad styring fra klienter** lader parrede **AAPSClient**-telefoner sende kommandoer til denne telefon. Den er slået fra som standard, også i Simpel tilstand. Den samme kontakt findes øverst i **Administrer → Godkendte klienter**, hvor de parrede klienter administreres. Mens den er slået til, holder telefonen en websocket åben til Nightscout, og det bruger lidt mere batteri. Kontakten vises ikke på **AAPSClient**. Se den særlige side [Styring mellem hovedenhed ↔ klient](../RemoteFeatures/ClientMasterControl.md).
 
 ### Indstillinger for forbindelse
 

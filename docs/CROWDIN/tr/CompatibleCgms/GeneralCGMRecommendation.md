@@ -2,7 +2,7 @@
 
 ## CGM hijyeni
 
-Whichever CGM system you are using, if you are going to use blood based calibration, then there are some very clear rules you should apply, whether or not you are using DIY CGM software or the official apps.
+Hangi CGM sistemini kullanırsanız kullanın, eğer kan bazlı kalibrasyon yapacaksanız, ister DIY CGM yazılımını ister resmi uygulamaları kullanın, uygulamanız gereken çok net kurallar vardır.
 
 -   Ellerin ve kitin temiz olduğundan emin olun.
 -   Düz oklu bir dizi nokta gördüğünüzde kalibre etmeye çalışın (genellikle 15-30 dakika yeterlidir)
@@ -13,12 +13,12 @@ Whichever CGM system you are using, if you are going to use blood based calibrat
 
 ## Sensörü yerleştirme (G6)
 
-When setting sensor, it is recommended not to press the inserter too firmly in order to avoid bleeding. Sensör kontakları kanla temas etmemelidir.
+Sensörü yerleştirirken, kanamayı önlemek için aplikatöre çok fazla bastırmamanız önerilir. Sensör kontakları kanla temas etmemelidir.
 
-After setting the sensor, the transmitter can be clicked into the sensor holder. Dikkat! Önce kare tarafı yerine oturtun, sonra yuvarlak tarafa bastırın.
+Sensör yerleştirildikten sonra, verici sensör üzerindeki tutucusuna takılabilir. Dikkat! Önce kare tarafı yerine oturtun, sonra yuvarlak tarafa bastırın.
 
 (general-cgm-troubleshooting)=
-## Troubleshooting
+## Sorun giderme
 
 ### Bağlantı problemleri
 
@@ -26,7 +26,7 @@ Bluetooth bağlantısı, kan şekeri ölçüm cihazları, kulaklıklar, tabletle
 
 ### Sensör Hataları
 
-If recurring sensor errors occur try selecting a different body site to set your sensor. Sensör kontakları kanla temas etmemelidir.
+Yinelenen sensör hataları meydana gelirse, sensörünüzü yerleştirmek için farklı bir vücut bölgesi seçmeyi deneyin. Sensör kontakları kanla temas etmemelidir.
 
 Bir "Sensör Hatası" çoğu zaman hemen su içerek ve sensörün çevresine masaj yaparak düzeltilebilir!
 

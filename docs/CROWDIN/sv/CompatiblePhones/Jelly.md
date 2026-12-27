@@ -37,9 +37,11 @@ För att undvika störningar i **AAPS** ska 'batterianvändning' på Jelly Star 
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect & appblockering
 
-Kom ihåg att stänga av Google Play Protect.
+Kom ihåg att stänga av både Googles ”Play Protect” (finns oftast under din profil i Google Play) och ”appblockering” (finns under inställningar).
+
+Dessa funktioner kan störa hur både **AAPS**- och **CGM**-appar fungerar.
 
 ### Fjärranslutning för Wear-apk
 

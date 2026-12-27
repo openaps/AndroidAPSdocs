@@ -243,8 +243,6 @@ Tryck på "**Nightscout-URL**" och ange adressen till din egen Nightscout-server
 
 Tryck på "**Nightscout åtkomsttoken**" och ange åtkomsttoken för din Nightscout-server. Utan denna token fungerar inte åtkomsten. Om du inte har den ännu, läs dokumentationen om hur du ställer in rapportservern.
 
-Låt "**Använd websockets**" vara på för kommunikation i realtid med Nightscout. Websockets är **obligatoriska** för fjärrstyrning från **AAPSClient**, på båda telefonerna.
-
 Övriga avsnitt kan ha kvar sina standardvärden tills vidare. De beskrivs här så att du vet var du hittar dem senare:
 
 **Larminställningar** — Nightscout-larm, notiser och gränser för inaktuell data. Låt reglagen vara av tills vidare. Vi öppnar dem bara så att du känner till alternativen.
@@ -263,18 +261,13 @@ Gå tillbaka till listan med plugin och tryck på "**Nästa**" för att gå till
 
 Från **AAPS** version 4 kan klientenheter som kör **AAPSClient** **parkopplas** med den här telefonen (**huvudenheten**) och styra den med signerade kommandon som skickas via Nightscout. Detta är det nya rekommenderade sättet att styra **AAPS** på distans — se [Styrning huvudenhet ↔ klient](../RemoteFeatures/ClientMasterControl.md) för hela förklaringen och inställningen.
 
-Du behöver inte ställa in något på den här skärmen nu. Du kan parkoppla klienter när som helst senare från **Hantera → Auktoriserade klienter**. Där lägger du till en klient med en **QR-kod** (den ställer också in Nightscout på klienten) eller med en **PIN-kod**, och ger den en **roll**.
+Du behöver inte ställa in något på den här skärmen nu. Du kan parkoppla klienter när som helst senare från **Hantera → Auktoriserade klienter**. Klientstyrning är av tills du slår på **Tillåt klientstyrning** där. Sedan lägger du till en klient med en **QR-kod** (den ställer också in Nightscout på klienten) eller med en **PIN-kod**, och ger den en **roll**.
 
 - "**Auktoriserade klienter**" — hantera de parkopplade klientenheter som får styra den här huvudenheten.
-- "**Godkännande av Nightscout-data**" — att ta emot behandlingar och data som matas in direkt i Nightscout (det gamla, mindre säkra sättet) är nu avstängt som standard. Öppna bara de här inställningarna om du fortfarande behöver det, _t.ex._ för att mata in data via Nightscout eller appar från tredje part.
 
-När klientstyrning redan är på — alltid i [Enkelt läge](#preferences-simple-mode) — är den här telefonen i [härdat läge](#client-master-control-hardened-mode): den tar bara emot ändringar från parkopplade klienter. Därför förklarar skärmen härdat läge i stället för att visa inställningarna "**Godkännande av Nightscout-data**".
+Skärmen förklarar också vad den här telefonen gör med Nightscout: den tar bara emot ändringar från andra telefoner via klientstyrning, inte från Nightscouts webbplats eller andra appar, och den laddar upp alla sina data till Nightscout. För att läsa in historiken på en ny telefon använder du **Full synkronisering** i NSClient. Se [Vad huvudenheten hämtar från Nightscout](#client-master-control-hardened-mode).
 
 ![Klientkontroll](../images/setup-wizard/Wizard-ClientControl.png)
-
-"**Godkännande av Nightscout-data**" öppnar inställningarna för "**Synkronisering**", där varje typ av data som tas emot från Nightscout har ett eget reglage:
-
-![Inställningar för godkännande av Nightscout-data](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Tryck på "**Nästa**" för att gå till nästa skärm.
 
@@ -341,7 +334,7 @@ Det finns många källor — rulla genom listan och välj den som du använder:
 
 ![BG-källa](../images/setup-wizard/Wizard-BGSource.png)
 
-När du väljer en källa fälls dess kort ut och visar två knappar: "**Inställningar**" för att justera hur data tas emot, och "**Öppna plugin**" för att öppna källans egen skärm. I exemplet nedan är **BYODA** vald. Vissa källor har inget att ställa in i det här steget, så du kan oftast gå direkt till nästa skärm:
+När du väljer en källa öppnas dess kort och visar "**Öppna plugin**" för att öppna källans egen skärm. En källa som har inställningar (till exempel **xDrip+** eller **BYODA**) visar också "**Inställningar**". I exemplet nedan är **BYODA** vald. Vissa källor har inget att ställa in i det här steget, så du kan oftast gå direkt till nästa skärm:
 
 ![Inställningar för BG-källa](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

@@ -28,7 +28,7 @@ i-AV pagrindiniame ekrane: skaičius skliaustuose lauke **AAO** rodo dar laukiam
 
 | Tipas                | Tipiški maisto produktai (pavyzdžiai iš programėlės)                                                                                | Angliavandeniai dabar, naudojami bolusui | Pridedami i-AV                                            |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------- |
-| **Duona** (numatyta) | Duona, nesaldūs kepiniai, jogurtas, vaisiai, bulvės, ryžiai, avižinė košė, daržovės                                                 | 100 %                                    | None                                                      |
+| **Duona** (numatyta) | Duona, nesaldūs kepiniai, jogurtas, vaisiai, bulvės, ryžiai, avižinė košė, daržovės                                                 | 100 %                                    | Nėra                                                      |
 | **Pyragas**          | Koldūnai, makaronai, daug angliavandenių ir riebalų turinti Azijos virtuvė, saldūs ir mieliniai kepiniai, dribsniai, medus, uogienė | 90 %                                     | 20 %, pradedant po 60 minučių, paskirstyta per 2 valandas |
 | **Pica**             | Lazanija, pica, mėsainiai, gruzdintos bulvės, keptos bulvės, traškučiai                                                             | 80 %                                     | 35 %, pradedant po 60 minučių, paskirstyta per 3 valandas |
 

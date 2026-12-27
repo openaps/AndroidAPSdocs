@@ -121,7 +121,20 @@ Valore di **glicemia** sotto il quale l'insulina viene sospesa (sospensione per 
 
 ### DynamicISF regola la sensibilità
 
-Questa impostazione (*"Regola i calcoli di sensibilità quando si utilizza DynamicISF"*) sostituisce Autosens e usa la **TDD** delle ultime 24 ore / la **TDD** di 7 giorni come base per aumentare e diminuire la basale, come fa Autosens standard. Questo valore calcolato viene usato anche per adattare il target, se sono attive le opzioni per adattare il target con la sensibilità. A differenza di Autosens, questa opzione non modifica i valori di **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Con ISF Dinamico, l'**ISF** è sempre calcolato in modo dinamico dal **TDD** e dalla glicemia attuale, che questa impostazione sia attiva o no.
+
+Questa impostazione (*"Regola i calcoli di sensibilità quando si utilizza DynamicISF"*) sostituisce Autosens solo per la basale e il target. Usa il rapporto tra il **TDD** delle ultime 24 ore e il **TDD** medio di 7 giorni per aumentare o ridurre la velocità basale, nello stesso modo di Autosens. Se le opzioni per regolare il target con la sensibilità sono attive, questo rapporto regola anche il target.
+
+Il rapporto non viene applicato all'**ISF**, perché la formula di ISF Dinamico usa già il **TDD**. Applicarlo di nuovo conterebbe due volte la stessa variazione di sensibilità.
+
+Quando questa impostazione è disattivata, né la basale né il target vengono regolati in base alla sensibilità. Autosens resta disattivato finché ISF Dinamico è attivo.
+
+Se nelle ultime 24 ore non è stata erogata insulina (per esempio, il micro era spento o con una basale temporanea a zero per un giorno intero), il **TDD** delle 24 ore è 0. In questo caso non viene fatta nessuna regolazione e il loop continua a funzionare.
+
+```{admonition} High-carb days
+:class: note
+Un giorno con più carboidrati del solito aumenta il **TDD** delle 24 ore. Il rapporto lo interpreta come resistenza e aumenta la basale, anche se la tua sensibilità in realtà non è cambiata.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Cosa considerare prima di attivare ISF Dinamico

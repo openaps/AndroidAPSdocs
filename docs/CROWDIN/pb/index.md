@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Veja as [Notas de versão](#latestrelease) para conhecer as novidades e siga as instruções do [manual de atualização](./Maintenance/UpdateToNewVersion.md) para atualizar.
+30 de novembro de 2026: a versão 4.0.1 foi lançada. Veja as [Notas de versão](#latestrelease) para conhecer as novidades e siga as instruções do [manual de atualização](./Maintenance/UpdateToNewVersion.md) para atualizar.
 
 ```
 
@@ -69,7 +69,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 
 ## Índice da documentação do AAPS
 
-### Using this documentation
+### Como usar esta documentação
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Primeiros passos
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Compilar o app
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Configurar o servidor de relatórios
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Configurar o AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Vida diária com o AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Recursos remotos do AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Smartwatches Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Manutenção do AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Ajuda e resolução de problemas
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Opções avançadas do AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Como apoiar o AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ O **AAPS** não tem nenhuma associação com as empresas a seguir e não é endo
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Recursos
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

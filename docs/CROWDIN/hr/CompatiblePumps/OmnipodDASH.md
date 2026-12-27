@@ -511,7 +511,7 @@ Zaslon pumpe DASH prikazuje razinu ovako:
 
 Dodatna napomena:
   * **SMS** – U SMS odgovorima vraća vrijednost ili 50+U kada je više od 50 jedinica.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - kada je preostalo više od 50 jedinica, šalje 50 jedinica s oznakom *50+ U*: Nightscout prikazuje *50+ U*. Aplikacije koje čitaju samo broj prikazuju 50.
 
 (omnipod-dash-troubleshooting)=
 

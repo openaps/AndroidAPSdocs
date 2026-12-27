@@ -2,52 +2,52 @@
 
 # Pagina de configurare AAPS Builder
 
-Build your own **AAPS** app in GitHub. No programs to install, no terminal. Prima dată durează aproximativ 10 minute, apoi porniți dumneavoastră fiecare construire.
+Construiți-vă propria aplicație **AAPS** în GitHub. Nu instalați programe și nu folosiți terminal. Prima dată durează aproximativ 10 minute, apoi porniți dumneavoastră fiecare construire.
 
-Each step is explained in more detail, with screenshots, in [Browser build with AAPS Builder](#aaps-builder). Keep that page open in another tab.
+Fiecare pas este explicat mai detaliat, cu capturi de ecran, în [Construire în browser cu AAPS Builder](#aaps-builder). Păstrați acea pagină deschisă într-o altă filă.
 
-The buttons below open GitHub in a new Chrome tab. To come back to this page, tap the tab button next to Chrome's address bar (the square with a number) and choose this page.
+Butoanele de mai jos deschid GitHub într-o filă nouă din Chrome. Pentru a reveni la această pagină, apăsați butonul de file de lângă bara de adrese din Chrome (pătratul cu un număr) și alegeți această pagină.
 
 (aaps-builder-setup-step1)=
 
-## Step 1 – Create your private build repository
+## Pasul 1 – Crearea depozitului privat de construire
 
-This creates your own private copy of AAPS Builder in your GitHub account: a repository with the build workflow already in it. Only you can see it and the apps it builds. You do **not** need to fork AndroidAPS: the AAPS source code is downloaded from the official AndroidAPS repository at every build.
+Aceasta creează propria copie privată a AAPS Builder în contul dumneavoastră GitHub: un depozit în care workflow-ul de construire este deja inclus. Numai dumneavoastră îl puteți vedea, precum și aplicațiile construite în el. **Nu** trebuie să faceți fork AndroidAPS: codul sursă AAPS este descărcat la fiecare construire din depozitul oficial AndroidAPS.
 
-<label class="aapsb-label" for="aapsb-user">Your GitHub username</label>
+<label class="aapsb-label" for="aapsb-user">Numele dumneavoastră de utilizator GitHub</label>
 <input class="aapsb-input" type="text" id="aapsb-user" autocomplete="username" spellcheck="false" placeholder="my-github-name" />
 <span class="aapsb-msg" id="aapsb-userMsg"></span>
 
-Mai întâi conectați-vă la github.com în acest browser (nu aveți cont? creați unul gratuit). Apoi reveniți aici. Use your username (shown in your GitHub profile), not your e-mail: the page asks GitHub whether this username exists.
+Mai întâi conectați-vă la github.com în acest browser (nu aveți cont? creați unul gratuit). Apoi reveniți aici. Folosiți numele de utilizator (afișat în profilul dumneavoastră GitHub), nu adresa de e-mail: pagina întreabă GitHub dacă acest nume de utilizator există.
 
-<label class="aapsb-label" for="aapsb-repo">Name of your repository</label>
+<label class="aapsb-label" for="aapsb-repo">Numele depozitului dumneavoastră</label>
 <input class="aapsb-input" type="text" id="aapsb-repo" spellcheck="false" placeholder="my-aaps" />
 
-Păstrați sugestia. Already created your repository with another name? Scrieți aici exact acel nume.
+Păstrați sugestia. Ați creat deja depozitul cu un alt nume? Scrieți aici exact acel nume.
 
 ```{note}
-**Already have an AAPS Builder repository** (made with an earlier version of this page)? Do not create a new one: type its exact name here, skip the button below, and update its workflow once: see **Updating your copy** at the end of this step. Your secrets stay as they are.
+**Aveți deja un depozit AAPS Builder** (creat cu o versiune anterioară a acestei pagini)? Nu creați unul nou: scrieți aici numele lui exact, săriți peste butonul de mai jos și actualizați o singură dată workflow-ul acestuia: vedeți **Actualizarea copiei dumneavoastră** la sfârșitul acestui pas. Secretele dumneavoastră rămân neschimbate.
 
-If you want a new repository anyway, choose a name you don't have yet, for example `my-aaps-2`, and use the same keystore in step 2.
+Dacă totuși doriți un depozit nou, alegeți un nume pe care nu îl aveți încă, de exemplu `my-aaps-2`, și folosiți același keystore la pasul 2.
 
-Do not type the name of your fork of AndroidAPS: a fork is public, and it already builds with its own **AAPS CI** workflow.
+Nu scrieți numele fork-ului dumneavoastră AndroidAPS: un fork este public și se construiește deja cu propriul workflow **AAPS CI**.
 ```
 
-Your repository: <code class="aapsb-repoUrl"></code>
+Depozitul dumneavoastră:<code class="aapsb-repoUrl"></code>
 
-Check this name before you use the buttons below: the page remembers the name from your last visit.
+Verificați acest nume înainte de a folosi butoanele de mai jos: pagina își amintește numele de la ultima dumneavoastră vizită.
 
-<a class="aapsb-btn" id="aapsb-createRepo" target="_blank" rel="noopener">Create my private repository</a>
+<a class="aapsb-btn" id="aapsb-createRepo" target="_blank" rel="noopener">Creați depozitul meu privat</a>
 
-On the GitHub page that opens, everything is already filled in: the template `nightscout/aaps-builder`, your account as owner, the name of your repository, and **Private**. Nu schimbați nimic și lăsați **Include all branches** (includeți toate ramurile) nebifat.
+Pe pagina GitHub care se deschide, totul este deja completat: șablonul `nightscout/aaps-builder`, contul dumneavoastră ca proprietar, numele depozitului dumneavoastră și **Private** (privat). Nu schimbați nimic și lăsați **Include all branches** (includeți toate ramurile) nebifat.
 
-1. Click the green **Create repository** button.
-2. GitHub shows your new repository with a folder `.github` and a file `README.md`: the build workflow is in it. Reveniți la această pagină pentru pasul 2.
+1. Faceți clic pe butonul verde **Create repository** (creare depozit).
+2. GitHub afișează noul dumneavoastră depozit cu un dosar `.github` și un fișier `README.md`: workflow-ul de construire se află în el. Reveniți la această pagină pentru pasul 2.
 
 ```{admonition} Your new repository is empty (no files)?
 :class: warning
 
-Nu a fost creat din șablon. Delete it (**Settings** → bottom of the page → **Delete this repository**), then tap **Create my private repository** again.
+Nu a fost creat din șablon. Ștergeți-l (**Settings** (setări) → partea de jos a paginii → **Delete this repository** (ștergere depozit)), apoi apăsați din nou **Creați depozitul meu privat**.
 ```
 
 ```{admonition} GitHub says "my-aaps already exists in this account"?
@@ -57,9 +57,9 @@ Aveți deja depozitul: închideți fila GitHub și continuați cu această pagin
 ```
 
 <div class="admonition dropdown">
-<p class="admonition-title">Updating your copy (existing AAPS Builder repository)</p>
+<p class="admonition-title">Actualizarea copiei dumneavoastră (depozit AAPS Builder existent)</p>
 
-The build steps are updated for you: at every build, your repository runs the version released by the AAPS developers in nightscout/aaps-builder, and nothing in your repository changes. You only replace your workflow file when [Docs updates & changes](../Maintenance/DocumentationUpdate.md) announces it (for example for a new build variant), or once if your repository was made with an earlier version of this page or from the old template. Your `KEYSTORE_SET` secret stays as it is.
+Pașii de construire sunt actualizați pentru dumneavoastră: la fiecare construire, depozitul dumneavoastră rulează versiunea publicată de dezvoltatorii AAPS în nightscout/aaps-builder și nimic nu se schimbă în depozitul dumneavoastră. Înlocuiți fișierul workflow doar când [Actualizări și modificări ale documentației](../Maintenance/DocumentationUpdate.md) anunță acest lucru (de exemplu pentru o variantă nouă de construire) sau o singură dată, dacă depozitul dumneavoastră a fost creat cu o versiune mai veche a acestei pagini sau din șablonul vechi. Secretul dumneavoastră `KEYSTORE_SET` rămâne neschimbat.
 
 1. <a class="aapsb-btn aapsb-secondary" href="https://github.com/nightscout/aaps-builder/blob/main/.github/workflows/build.yml" target="_blank" rel="noopener">Deschideți cel mai nou workflow</a>
 
@@ -67,7 +67,7 @@ The build steps are updated for you: at every build, your repository runs the ve
 2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openWorkflowFile" target="_blank" rel="noopener">Deschideți fișierul meu workflow</a>
 
    Deschide `.github/workflows/build.yml` în <code class="aapsb-repoUrl"></code>. Apăsați meniul **⋯** din dreapta sus a fișierului, apoi **Edit file… In place** (editare fișier pe loc; pe un computer, faceți clic pe creion).
-3. Replace the whole text with the copied workflow (on a phone: press and hold → **Select all** → **Paste**), then click **Commit changes…** twice. The first line of the file shows its version.
+3. Înlocuiți tot textul cu workflow-ul copiat (pe un telefon: apăsați lung → **Selectați tot** → **Lipiți**), apoi faceți clic de două ori pe **Commit changes…** (salvare modificări…). Prima linie a fișierului arată versiunea acestuia.
 
 </div>
 
@@ -75,59 +75,59 @@ The build steps are updated for you: at every build, your repository runs the ve
 
 ## Pasul 2 – Cheia de semnare
 
-The app must be signed with your own key. Always use the same key, otherwise you have to uninstall AAPS (and lose its settings) to update. Alegeți una dintre cele două file.
+Aplicația trebuie semnată cu propria cheie. Folosiți întotdeauna aceeași cheie, altfel trebuie să dezinstalați AAPS (și să pierdeți setările acesteia) pentru a actualiza. Alegeți una dintre cele două file.
 
 `````{tab-set}
 
-````{tab-item} I already have a keystore
-For example from Android Studio (.jks).
+````{tab-item} Am deja un keystore
+De exemplu din Android Studio (.jks).
 
-<label class="aapsb-label" for="aapsb-ksFile">Keystore file</label>
+<label class="aapsb-label" for="aapsb-ksFile">Fișier keystore</label>
 <input type="file" id="aapsb-ksFile" accept=".jks,.keystore,.p12,.pfx,application/octet-stream">
 
-<label class="aapsb-label" for="aapsb-ksPass">Keystore password</label>
+<label class="aapsb-label" for="aapsb-ksPass">Parola keystore</label>
 <input class="aapsb-input" type="password" id="aapsb-ksPass" autocomplete="off">
 
-<label class="aapsb-label" for="aapsb-ksAlias">Key alias</label>
+<label class="aapsb-label" for="aapsb-ksAlias">Aliasul cheii</label>
 <select class="aapsb-input" id="aapsb-ksAliasSel" hidden></select>
 <input class="aapsb-input" type="text" id="aapsb-ksAlias" autocomplete="off" spellcheck="false" placeholder="key0">
 
-<label class="aapsb-check"><input type="checkbox" id="aapsb-samePass" checked> Key password is the same as the keystore password</label>
+<label class="aapsb-check"><input type="checkbox" id="aapsb-samePass" checked> Parola cheii este aceeași cu parola keystore</label>
 
 <div id="aapsb-keyPassWrap" hidden>
 
-<label class="aapsb-label" for="aapsb-keyPass">Key password</label>
+<label class="aapsb-label" for="aapsb-keyPass">Parola cheii</label>
 <input class="aapsb-input" type="password" id="aapsb-keyPass" autocomplete="off">
 
 </div>
 
-<button class="aapsb-btn" type="button" id="aapsb-haveGo">Check and continue</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
+<button class="aapsb-btn" type="button" id="aapsb-haveGo">Verificați și continuați</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
 ````
 
-````{tab-item} Create a new key
-First time building AAPS? O cheie nouă este creată aici, în browserul dumneavoastră. Nimic nu este trimis nicăieri.
+````{tab-item} Creez o cheie nouă
+Construiți AAPS pentru prima dată? O cheie nouă este creată aici, în browserul dumneavoastră. Nimic nu este trimis nicăieri.
 
-<label class="aapsb-label" for="aapsb-newPass">Choose a password (at least 8 characters, no accented letters)</label>
+<label class="aapsb-label" for="aapsb-newPass">Alegeți o parolă (cel puțin 8 caractere, fără litere cu diacritice)</label>
 <input class="aapsb-input" type="password" id="aapsb-newPass" autocomplete="new-password">
 
-<label class="aapsb-label" for="aapsb-newPass2">Repeat the password</label>
+<label class="aapsb-label" for="aapsb-newPass2">Repetați parola</label>
 <input class="aapsb-input" type="password" id="aapsb-newPass2" autocomplete="new-password">
 
-<button class="aapsb-btn" type="button" id="aapsb-newGo">Create key</button> <span class="aapsb-msg" id="aapsb-newMsg"></span>
+<button class="aapsb-btn" type="button" id="aapsb-newGo">Creați cheia</button> <span class="aapsb-msg" id="aapsb-newMsg"></span>
 
 <div class="aapsb-box" id="aapsb-backupBox" hidden>
 
-**Save a backup of your key!**
+**Salvați o copie de rezervă a cheii dumneavoastră!**
 
-Download the file. Keep these three together, somewhere safe off your phone (e.g. your own cloud storage):
+Descărcați fișierul. Păstrați aceste trei elemente împreună, într-un loc sigur, în afara telefonului (de ex. în propriul spațiu de stocare în cloud):
 
-- the file `aaps-keystore.jks`
-- your password
-- the alias of the key: **`key0`**
+- fișierul `aaps-keystore.jks`
+- parola dumneavoastră
+- aliasul cheii: **`key0`**
 
-You will need all three if you ever build AAPS another way, e.g. with Android Studio.
+Veți avea nevoie de toate trei dacă construiți vreodată AAPS în alt mod, de ex. cu Android Studio.
 
-<button class="aapsb-btn" type="button" id="aapsb-downloadKs">Download backup (aaps-keystore.jks)</button>
+<button class="aapsb-btn" type="button" id="aapsb-downloadKs">Descărcați copia de rezervă (aaps-keystore.jks)</button>
 
 </div>
 ````
@@ -135,136 +135,136 @@ You will need all three if you ever build AAPS another way, e.g. with Android St
 `````
 (aaps-builder-setup-step3)=
 ## Pasul 3 – Dați cheia depozitului dumneavoastră
-<span id="aapsb-s3wait">Finish step 2 first.</span>
+<span id="aapsb-s3wait">Mai întâi terminați pasul 2.</span>
 
 <div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Opens: <code class="aapsb-repoUrl"></code> Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1. 2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Copiați și lipiți mai întâi numele, apoi codul lung. 4. Tap "Add secret". Done, you never need to do this again.
+  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Deschideți pagina de secrete</a> Se deschide: <code class="aapsb-repoUrl"></code> Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1. 2. Apăsați „Copiați numele”, apoi lipiți-l în câmpul mic „Name” (nume): `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copiați numele</button> 3. Apăsați „Copiați secretul”, apoi lipiți codul lung în caseta mare „Secret”: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copiați secretul</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secretul este un cod foarte lung (mii de caractere), NU cuvântul KEYSTORE_SET. Copiați și lipiți mai întâi numele, apoi codul lung. 4. Apăsați „Add secret” (adăugare secret). Gata, nu mai trebuie să faceți asta niciodată.
 </div>
 (aaps-builder-setup-step4)=
-## Step 4 – Build the app
+## Pasul 4 – Construirea aplicației
 
-1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Open the build page</a>
+1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Deschideți pagina de construire</a>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+   Se deschide: <code class="aapsb-repoUrl"></code>
 
-   Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1. S-a deschis în schimb aplicația GitHub? Tap "RUN WORKFLOW", check the version and variant, and tap "RUN WORKFLOW" again. If the app still shows "Nothing to see here", pull the list down to see your build.
-2. If asked, click the green button to enable workflows.
-The list of workflows shows two entries: use "Build AAPS". Ignore "AAPS Builder": it holds the build steps and has no "Run workflow" button.
-3. Click "Run workflow", then the green "Run workflow" button. „latest” construiește cea mai nouă versiune AAPS. ***tip:*** *you can build another version by typing its [tag](https://github.com/nightscout/AndroidAPS/tags) name instead of "latest"*
+   Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1. S-a deschis în schimb aplicația GitHub? Apăsați „RUN WORKFLOW” (rulare workflow), verificați versiunea și varianta, apoi apăsați din nou „RUN WORKFLOW”. Dacă aplicația afișează în continuare „Nothing to see here” (nimic de văzut aici), trageți lista în jos pentru a vedea construirea dumneavoastră.
+2. Dacă vi se cere, faceți clic pe butonul verde pentru a activa workflow-urile.
+Lista de workflow-uri arată două intrări: folosiți „Build AAPS”. Ignorați „AAPS Builder”: conține pașii de construire și nu are buton „Run workflow”.
+3. Faceți clic pe „Run workflow” (rulare workflow), apoi pe butonul verde „Run workflow”. „latest” construiește cea mai nouă versiune AAPS. ***sfat:*** *puteți construi o altă versiune scriind numele [tag](https://github.com/nightscout/AndroidAPS/tags)-ului în loc de „latest”*
 4. Așteptați aproximativ 15–30 de minute. O bifă verde înseamnă că s-a terminat.
-Want an e-mail when the build is done? GitHub only e-mails you when a build fails. To also get one when it succeeds: on github.com, open your profile picture → Settings → Notifications → System → Actions, and untick "Only notify for failed workflows".
+Doriți un e-mail când construirea s-a terminat? GitHub vă trimite un e-mail doar când o construire eșuează. Pentru a primi unul și când construirea reușește: pe github.com, deschideți poza de profil → Settings (setări) → Notifications (notificări) → System (sistem) → Actions (acțiuni) și debifați „Only notify for failed workflows” (notifică doar pentru workflow-urile eșuate).
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
 
-1. Deschideți depozitul și verificați că are un dosar `.github` cu fișierul `workflows/build.yml`. If the repository is empty, it was not created from the template: delete it (**Settings** → bottom of the page → **Delete this repository**) and do [step 1](#aaps-builder-setup-step1) again with the button.
+1. Deschideți depozitul și verificați că are un dosar `.github` cu fișierul `workflows/build.yml`. Dacă depozitul este gol, nu a fost creat din șablon: ștergeți-l (**Settings** (setări) → partea de jos a paginii → **Delete this repository** (ștergere depozit)) și refaceți [pasul 1](#aaps-builder-setup-step1) cu butonul.
 2. Fișierul există, dar GitHub afișează „This workflow does not exist” (acest workflow nu există): vedeți [depanarea](#aaps-builder-ts-workflow-not-found).
-3. Open the Actions tab. If it says workflows are disabled, click the green button to enable them. Then click "Build AAPS" in the list.
+3. Deschideți fila Actions (acțiuni). Dacă scrie că workflow-urile sunt dezactivate, faceți clic pe butonul verde pentru a le activa. Apoi faceți clic pe „Build AAPS” în listă.
 ```
 
 (aaps-builder-setup-step5)=
 
-## Step 5 – Install on your phone
+## Pasul 5 – Instalarea pe telefon
 
 ```{admonition} Before every update: back up your settings!
 :class: warning
 
-1. În AAPS: Mentenanță → Exportați setările. (Do this regularly anyway, e.g. after a profile change or once a month.)
-2. Copy the exported file OFF the phone, e.g. to Google Drive or Dropbox. A backup that only lives on the phone is lost together with the phone.
-3. Keep the APK files and several older exports there too. Then you can always go back.
+1. În AAPS: Mentenanță → Exportați setările. (Faceți acest lucru oricum în mod regulat, de ex. după o schimbare de profil sau o dată pe lună.)
+2. Copiați fișierul exportat ÎN AFARA telefonului, de ex. în Google Drive sau Dropbox. O copie de rezervă care există doar pe telefon se pierde odată cu telefonul.
+3. Păstrați acolo și fișierele APK, precum și mai multe exporturi mai vechi. Astfel puteți reveni oricând.
 
-[How to export settings](#ExportImportSettings-Settings-Export) · [AAPS FAQ: how to organize backups](#FAQ-organize-backups)
+[Cum se exportă setările](#ExportImportSettings-Settings-Export) · [FAQ AAPS: cum se organizează copiile de rezervă](#FAQ-organize-backups)
 ```
 
 1. Deschideți această pagină pe telefon, în browserul web (Chrome). Conectați-vă la github.com dacă vi se cere.
-2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openRuns" target="_blank" rel="noopener">Open my builds</a>
+2. <a class="aapsb-btn aapsb-secondary" id="aapsb-openRuns" target="_blank" rel="noopener">Deschideți construirile mele</a>
 
-   S-a deschis în schimb aplicația GitHub? It cannot download builds. In the app, open the newest build and tap "Artifacts ↗", or tap the share icon and choose Chrome (or "Copy link", then paste the link in Chrome's address bar). Continuați în Chrome.
+   S-a deschis în schimb aplicația GitHub? Aplicația nu poate descărca construiri. În aplicație, deschideți cea mai nouă construire și apăsați „Artifacts ↗” (artefacte), sau apăsați pictograma de partajare și alegeți Chrome (sau „Copy link” (copiere link), apoi lipiți linkul în bara de adrese din Chrome). Continuați în Chrome.
 
-   Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1.
+   Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1.
 
-   To stop GitHub links opening in the app: Android Settings → Apps → GitHub → Open by default → turn off "Open supported links".
-3. Tap the newest build with a green check ✅.
-4. Derulați în jos până la rezumatul construirii și apăsați linkul mare „📱 Download AAPS …” (or scroll further down to "Artifacts" and tap aaps-….apk). Derulați cu degetul pe text, nu pe diagrama pașilor de construire.
-5. When the download is done, tap the file and choose Install. If asked, allow installing apps from this source.
-6. aaps-wear-….apk este pentru un ceas inteligent. Skip it if you do not use one.
+   Pentru ca linkurile GitHub să nu se mai deschidă în aplicație: Setări Android → Aplicații → GitHub → Deschidere în mod implicit → dezactivați „Deschideți linkurile acceptate”.
+3. Apăsați cea mai nouă construire cu o bifă verde ✅.
+4. Derulați în jos până la rezumatul construirii și apăsați linkul mare „📱 Download AAPS …” (sau derulați și mai jos până la „Artifacts” (artefacte) și apăsați aaps-….apk). Derulați cu degetul pe text, nu pe diagrama pașilor de construire.
+5. Când descărcarea s-a terminat, apăsați fișierul și alegeți Instalare. Dacă vi se cere, permiteți instalarea de aplicații din această sursă.
+6. aaps-wear-….apk este pentru un ceas inteligent. Săriți peste el dacă nu folosiți unul.
 
-The APK is not shown under "Code" in your repository, only on the build page. Este păstrat 14 zile.
+APK-ul nu este afișat sub „Code” (cod) în depozitul dumneavoastră, ci doar pe pagina de construire. Este păstrat 14 zile.
 
-New AAPS version? Back up your settings, then build it with [step 4](#aaps-builder-setup-step4). Your repository never builds anything by itself.
+Versiune nouă AAPS? Faceți o copie de rezervă a setărilor, apoi construiți cu [pasul 4](#aaps-builder-setup-step4). Depozitul dumneavoastră nu construiește niciodată nimic de la sine.
 
 (aaps-builder-setup-step6)=
 
-## Step 6 – Optional: get the app in Google Drive
+## Pasul 6 – Opțional: aplicația în Google Drive
 
-Want the APK to show up in your Google Drive (kept forever)? Adăugați încă un secret, GDRIVE_OAUTH2. Această pagină îl obține de la Google pentru dumneavoastră. AAPS can then only see and change the files it creates in your Google Drive, nothing else.
+Doriți ca APK-ul să apară în Google Drive (păstrat pentru totdeauna)? Adăugați încă un secret, GDRIVE_OAUTH2. Această pagină îl obține de la Google pentru dumneavoastră. AAPS poate vedea și modifica apoi doar fișierele pe care le creează în Google Drive, nimic altceva.
 
-1. <a class="aapsb-btn" id="aapsb-googleAuth" target="_blank" rel="noopener">Connect Google Drive</a>
+1. <a class="aapsb-btn" id="aapsb-googleAuth" target="_blank" rel="noopener">Conectați Google Drive</a>
 
    Google se deschide într-o filă nouă. Alegeți contul Google și permiteți AAPS să vadă și să modifice propriile fișiere. Dacă Google spune că aplicația nu este verificată, apăsați „Advanced” (avansat), apoi „Go to …” (accesați …).
-2. Then the new tab shows an error like **"This site can't be reached"** or **"127.0.0.1 refused to connect"**. **This is expected.** Google's answer is in the address of that tab.
+2. Apoi noua filă afișează o eroare de genul **"This site can't be reached"** (site-ul nu poate fi accesat) sau **"127.0.0.1 refused to connect"** (127.0.0.1 a refuzat conexiunea). **Este normal.** Răspunsul Google se află în adresa acelei file.
 
-   Apăsați bara de adrese a acelei file, apoi pictograma de copiere de lângă adresă (pe un computer: selectați toată adresa și copiați-o). Începe cu `http://127.0.0.1:47913/`. Come back to this page within a few minutes: the answer is only valid for a short time.
-3. <label class="aapsb-label" for="aapsb-googleUrl">Paste the copied address here</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Get GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
+   Apăsați bara de adrese a acelei file, apoi pictograma de copiere de lângă adresă (pe un computer: selectați toată adresa și copiați-o). Începe cu `http://127.0.0.1:47913/`. Reveniți la această pagină în câteva minute: răspunsul este valabil doar o perioadă scurtă.
+3. <label class="aapsb-label" for="aapsb-googleUrl">Lipiți aici adresa copiată</label> <input class="aapsb-input" type="url" id="aapsb-googleUrl" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:47913/aaps-builder?…" /> <button class="aapsb-btn" type="button" id="aapsb-googleGo">Obțineți GDRIVE_OAUTH2</button> <span class="aapsb-msg" id="aapsb-googleMsg"></span>
 
 <div id="aapsb-gdriveReady" hidden>
 
-4. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets2" target="_blank" rel="noopener">Open the secrets page</a>
+4. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets2" target="_blank" rel="noopener">Deschideți pagina de secrete</a>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+   Se deschide: <code class="aapsb-repoUrl"></code>
 
-   Getting "Page not found" (404)? First check that you are logged in to github.com in this browser: GitHub shows 404 for private repositories when you are not logged in. Otherwise your username or repository name in step 1 does not match your repository: check them on github.com and type them in step 1.
-5. Tap "Copy name", then paste it into the small "Name" field: `GDRIVE_OAUTH2` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="gdrive">Copy name</button>
-6. Tap "Copy secret", then paste the code into the big "Secret" box: <code id="aapsb-gdrivePreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="gdriveValue">Copy secret</button> <span class="aapsb-msg" id="aapsb-gdriveCopyMsg"></span>
-7. Tap "Add secret".
+   Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1.
+5. Apăsați „Copiați numele”, apoi lipiți-l în câmpul mic „Name” (nume): `GDRIVE_OAUTH2` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="gdrive">Copiați numele</button>
+6. Apăsați „Copiați secretul”, apoi lipiți codul în caseta mare „Secret”: <code id="aapsb-gdrivePreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="gdriveValue">Copiați secretul</button> <span class="aapsb-msg" id="aapsb-gdriveCopyMsg"></span>
+7. Apăsați „Add secret” (adăugare secret).
 
 </div>
 
 ```{admonition} Already have a GDRIVE_OAUTH2 value?
 :class: dropdown
 
-A value from the AAPS preparation page of the other browser build works too: open the secrets page, add the name `GDRIVE_OAUTH2` and paste your value. Vedeți [Salvarea construirilor în Google Drive](#aaps-builder-google-drive).
+O valoare de pe pagina de pregătire AAPS a celeilalte construiri în browser funcționează și ea: deschideți pagina de secrete, adăugați numele `GDRIVE_OAUTH2` și lipiți valoarea dumneavoastră. Vedeți [Salvarea construirilor în Google Drive](#aaps-builder-google-drive).
 ```
 
-Next build, the APKs are also saved in Google Drive in the folder AAPS/&lt;version&gt;.
+La următoarea construire, APK-urile sunt salvate și în Google Drive, în dosarul AAPS/&lt;version&gt;.
 
-If you do not build for 6 months, or change your Google password, Google stops the access. Construirea vă spune atunci acest lucru: refaceți acest pas.
+Dacă nu construiți timp de 6 luni sau dacă schimbați parola Google, Google oprește accesul. Construirea vă spune atunci acest lucru: refaceți acest pas.
 
 ----
 
-Everything on this page runs in your browser. Your key and passwords are never sent anywhere except where you paste them yourself. Only your GitHub username is sent to GitHub, to check that it exists. In step 6, the Google answer is sent only to Google, to get GDRIVE_OAUTH2. The build workflow is maintained by the AAPS developers in [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder), based on AAPS Builder (AGPL-3.0).
+Tot ce se află pe această pagină rulează în browserul dumneavoastră. Cheia și parolele dumneavoastră nu sunt trimise nicăieri, în afară de locul unde le lipiți dumneavoastră. Doar numele dumneavoastră de utilizator GitHub este trimis către GitHub, pentru a verifica dacă există. La pasul 6, răspunsul Google este trimis doar către Google, pentru a obține GDRIVE_OAUTH2. Workflow-ul de construire este întreținut de dezvoltatorii AAPS în [nightscout/aaps-builder](https://github.com/nightscout/aaps-builder), pe baza AAPS Builder (AGPL-3.0).
 
 <div id="aapsb-msgs" hidden>
 
-- <span data-aapsb-msg="copied">Long code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
-- <span data-aapsb-msg="copiedName">Name copied: paste it in the small "Name" field.</span>
-- <span data-aapsb-msg="userOk">✓ GitHub user found.</span>
-- <span data-aapsb-msg="userBad">✗ No GitHub user with this name. Use your username (shown in your GitHub profile), not your e-mail.</span>
-- <span data-aapsb-msg="copiedShort">Copied ✓</span>
-- <span data-aapsb-msg="needUser">Enter your GitHub username in step 1 first.</span>
-- <span data-aapsb-msg="errPipe">Passwords and alias cannot contain the character |</span>
-- <span data-aapsb-msg="errNoFile">Choose your keystore file.</span>
-- <span data-aapsb-msg="errEmpty">Fill in password and alias.</span>
-- <span data-aapsb-msg="errPass">Wrong keystore password.</span>
-- <span data-aapsb-msg="errKeyPass">Wrong key password.</span>
-- <span data-aapsb-msg="errAlias">Alias not found in the keystore. Available: {aliases}</span>
-- <span data-aapsb-msg="errFormat">This does not look like a keystore file.</span>
-- <span data-aapsb-msg="okHave">Keystore OK! Continue with step 3.</span>
-- <span data-aapsb-msg="okHaveUnchecked">Keystore read. Parola va fi verificată la construire. Continue with step 3.</span>
-- <span data-aapsb-msg="errShort">The password must be at least 8 characters.</span>
-- <span data-aapsb-msg="errAscii">Use only a–z, A–Z, 0–9 and symbols such as ! ? # – no spaces, no accented letters and not |</span>
-- <span data-aapsb-msg="errMatch">The passwords do not match.</span>
-- <span data-aapsb-msg="working">Creating key…</span>
-- <span data-aapsb-msg="okNew">Key created. Download the backup below, then continue with step 3.</span>
-- <span data-aapsb-msg="gNoUrl">Paste the whole address of the Google tab first.</span>
-- <span data-aapsb-msg="gNoCode">This address has no answer from Google. Copy the whole address of the tab that shows the error, starting with http://127.0.0.1:47913/</span>
-- <span data-aapsb-msg="gDenied">Google access was not allowed. Tap "Connect Google Drive" again and allow access.</span>
-- <span data-aapsb-msg="gOldUrl">This address belongs to an older attempt. Tap "Connect Google Drive" again and use the new address.</span>
-- <span data-aapsb-msg="gWorking">Asking Google…</span>
-- <span data-aapsb-msg="gFailed">Google did not accept it ({error}). The answer is valid only for a few minutes and only once: tap "Connect Google Drive" again.</span>
-- <span data-aapsb-msg="gNoRefresh">Google sent no long-term access. Tap "Connect Google Drive" again.</span>
-- <span data-aapsb-msg="gOk">GDRIVE_OAUTH2 is ready. Add it as a secret below.</span>
-- <span data-aapsb-msg="gCopied">Code copied: paste it in the big "Secret" box, then tap "Add secret".</span>
+- <span data-aapsb-msg="copied">Cod lung copiat: lipiți-l în caseta mare „Secret”, apoi apăsați „Add secret” (adăugare secret).</span>
+- <span data-aapsb-msg="copiedName">Nume copiat: lipiți-l în câmpul mic „Name” (nume).</span>
+- <span data-aapsb-msg="userOk">✓ Utilizator GitHub găsit.</span>
+- <span data-aapsb-msg="userBad">✗ Niciun utilizator GitHub cu acest nume. Folosiți numele de utilizator (afișat în profilul dumneavoastră GitHub), nu adresa de e-mail.</span>
+- <span data-aapsb-msg="copiedShort">Copiat ✓</span>
+- <span data-aapsb-msg="needUser">Introduceți mai întâi numele de utilizator GitHub la pasul 1.</span>
+- <span data-aapsb-msg="errPipe">Parolele și aliasul nu pot conține caracterul |</span>
+- <span data-aapsb-msg="errNoFile">Alegeți fișierul keystore.</span>
+- <span data-aapsb-msg="errEmpty">Completați parola și aliasul.</span>
+- <span data-aapsb-msg="errPass">Parola keystore este greșită.</span>
+- <span data-aapsb-msg="errKeyPass">Parola cheii este greșită.</span>
+- <span data-aapsb-msg="errAlias">Aliasul nu a fost găsit în keystore. Disponibile: {aliases}</span>
+- <span data-aapsb-msg="errFormat">Acesta nu pare a fi un fișier keystore.</span>
+- <span data-aapsb-msg="okHave">Keystore în ordine! Continuați cu pasul 3.</span>
+- <span data-aapsb-msg="okHaveUnchecked">Keystore citit. Parola va fi verificată la construire. Continuați cu pasul 3.</span>
+- <span data-aapsb-msg="errShort">Parola trebuie să aibă cel puțin 8 caractere.</span>
+- <span data-aapsb-msg="errAscii">Folosiți doar a–z, A–Z, 0–9 și simboluri precum ! ? # – fără spații, fără litere cu diacritice și fără |</span>
+- <span data-aapsb-msg="errMatch">Parolele nu se potrivesc.</span>
+- <span data-aapsb-msg="working">Se creează cheia…</span>
+- <span data-aapsb-msg="okNew">Cheie creată. Descărcați copia de rezervă de mai jos, apoi continuați cu pasul 3.</span>
+- <span data-aapsb-msg="gNoUrl">Lipiți mai întâi adresa întreagă a filei Google.</span>
+- <span data-aapsb-msg="gNoCode">Această adresă nu conține un răspuns de la Google. Copiați adresa întreagă a filei care afișează eroarea, începând cu http://127.0.0.1:47913/</span>
+- <span data-aapsb-msg="gDenied">Accesul Google nu a fost permis. Apăsați din nou „Conectați Google Drive” și permiteți accesul.</span>
+- <span data-aapsb-msg="gOldUrl">Această adresă aparține unei încercări mai vechi. Apăsați din nou „Conectați Google Drive” și folosiți noua adresă.</span>
+- <span data-aapsb-msg="gWorking">Se întreabă Google…</span>
+- <span data-aapsb-msg="gFailed">Google nu a acceptat ({error}). Răspunsul este valabil doar câteva minute și doar o dată: apăsați din nou „Conectați Google Drive”.</span>
+- <span data-aapsb-msg="gNoRefresh">Google nu a trimis acces pe termen lung. Apăsați din nou „Conectați Google Drive”.</span>
+- <span data-aapsb-msg="gOk">GDRIVE_OAUTH2 este gata. Adăugați-l mai jos ca secret.</span>
+- <span data-aapsb-msg="gCopied">Cod copiat: lipiți-l în caseta mare „Secret”, apoi apăsați „Add secret” (adăugare secret).</span>
 
 </div>
 

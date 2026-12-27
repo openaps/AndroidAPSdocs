@@ -76,7 +76,7 @@ Bekräfta vilket insulin du använder. Podden kräver snabbverkande U-100-insuli
 
 ### Fyll podden med insulin
 
-Fyll podden med 50 till 300 U, med tanke på hur länge du ska bära den. Tryck på **Insulinguide** om du behöver instruktionerna för påfyllning. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Fyll podden med 50 till 300 U, med tanke på hur länge du ska bära den. Tryck på **Insulinguide** om du behöver instruktionerna för påfyllning. Tryck sedan på **Nästa** och ange hur mycket insulin du har fyllt på; **AAPS** använder det för att visa hur mycket insulin som finns kvar. **Insulinguide** använder cirka 1 ml luft och 1 ml insulin för att förbereda sprutan, som i den officiella appen.
 
 ### Anslut podden
 

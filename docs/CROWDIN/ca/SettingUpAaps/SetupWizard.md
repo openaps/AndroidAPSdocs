@@ -243,8 +243,6 @@ Premeu «**URL de Nightscout**» i escriviu l'adreça del vostre servidor Nights
 
 Premeu «**Token d'accés de Nightscout**» i escriviu el token d'accés del vostre servidor Nightscout. Sense aquest token, l'accés no funciona. Si encara no el teniu, consulteu la documentació sobre com configurar el servidor d'informes.
 
-Deixeu activat «**Utilitzar websockets**» per a la comunicació en temps real amb Nightscout. Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons.
-
 De moment podeu deixar les altres seccions amb els valors per defecte. Les expliquem aquí perquè sapigueu on trobar-les més tard:
 
 **Configuració alarmes**: alarmes i anuncis de Nightscout i límits per a dades antigues. De moment deixeu els interruptors desactivats. Només les obrim perquè conegueu les opcions.
@@ -263,18 +261,13 @@ Torneu a la llista de plugins i premeu «**SEGÜENT**» per anar a la pantalla s
 
 Des de la versió 4 d'**AAPS**, els dispositius client amb **AAPSClient** es poden **emparellar** amb aquest telèfon (el **principal**) i controlar-lo amb ordres signades enviades a través de Nightscout. Aquesta és la nova manera recomanada de controlar **AAPS** a distància. Vegeu [Control principal ↔ client (control remot signat)](../RemoteFeatures/ClientMasterControl.md) per a l'explicació completa i la configuració.
 
-En aquesta pantalla ara no cal configurar res. Podeu emparellar clients en qualsevol moment més tard des de **Gestionar → Clients autoritzats**. Allà afegiu un client amb un **codi QR** (també configura Nightscout al client) o amb un **PIN**, i li doneu un **rol**.
+En aquesta pantalla ara no cal configurar res. Podeu emparellar clients en qualsevol moment més tard des de **Gestionar → Clients autoritzats**. El control des dels clients està desactivat fins que hi activeu **Permetre el control des dels clients**. Després afegiu un client amb un **codi QR** (també configura Nightscout al client) o amb un **PIN**, i li doneu un **rol**.
 
 - «**Clients autoritzats**»: gestioneu els dispositius client emparellats que poden controlar aquest telèfon principal.
-- «**Acceptació de dades de Nightscout**»: ara, per defecte, està desactivat acceptar tractaments i dades introduïts directament a Nightscout (la manera antiga, menys segura). Obriu aquesta configuració només si encara ho necessiteu, _p. ex._ per introduir dades a través de Nightscout o d'aplicacions de tercers.
 
-Quan el control des de clients ja està activat (sempre en [Mode simple](#preferences-simple-mode)), aquest telèfon està en [mode reforçat](#client-master-control-hardened-mode): només accepta canvis de clients emparellats. Per això la pantalla explica el mode reforçat en lloc d'oferir la configuració «**Acceptació de dades de Nightscout**».
+La pantalla també explica què fa aquest telèfon amb Nightscout: només agafa canvis d'altres telèfons a través del control des dels clients, no del lloc web de Nightscout ni d'altres aplicacions, i envia totes les seves dades a Nightscout. Per carregar l'historial en un telèfon nou, feu servir la **Sincronització completa** a NSClient. Vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode).
 
 ![Control des de clients](../images/setup-wizard/Wizard-ClientControl.png)
-
-«**Acceptació de dades de Nightscout**» obre la configuració «**Sincronització**», on cada tipus de dades rebudes de Nightscout té el seu propi interruptor:
-
-![Configuració d'acceptació de dades de Nightscout](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Premeu «**SEGÜENT**» per anar a la pantalla següent.
 
@@ -341,7 +334,7 @@ Hi ha moltes fonts disponibles. Desplaceu-vos per la llista i seleccioneu la que
 
 ![Origen glucèmia](../images/setup-wizard/Wizard-BGSource.png)
 
-Quan seleccioneu una font, la seva targeta es desplega i mostra dos botons: «**Configuració**», per ajustar com es reben les dades, i «**Obrir plugin**», per obrir la pantalla pròpia de la font. A l'exemple de sota hi ha seleccionat **BYODA**. Algunes fonts no tenen res a configurar en aquest pas, així que normalment podeu anar directament a la pantalla següent:
+Quan seleccioneu un origen, la seva targeta es desplega i mostra «**Obrir plugin**» per obrir la pantalla pròpia de l'origen. Un origen que té configuració (per exemple **xDrip+** o **BYODA**) també mostra «**Configuració**». A l'exemple de sota hi ha seleccionat **BYODA**. Algunes fonts no tenen res a configurar en aquest pas, així que normalment podeu anar directament a la pantalla següent:
 
 ![Configuració de l'origen de glucèmia](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

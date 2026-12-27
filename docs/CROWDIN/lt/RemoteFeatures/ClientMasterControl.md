@@ -1,5 +1,5 @@
-(client-master-control)=
-# Pagrindinio įrenginio ↔ kliento valdymas (pasirašytas nuotolinis valdymas)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Pagrindinio įrenginio ↔ kliento valdymas
 
 Nuo **AAPS** 4 versijos sekėjo telefonas su **AAPSClient** gali daug daugiau nei tik per Nightscout *įrašyti* terapiją: kai jis **susietas** su pagrindiniu telefonu, jis gali siųsti **pasirašytas komandas**, kurias pagrindinis telefonas (**pagrindinis įrenginys**) patikrina, patvirtina ir įvykdo – įskaitant **insulino boluso** suleidimą pagrindinio įrenginio pompa.
 
@@ -41,7 +41,7 @@ Ką tai reiškia jums:
 - **Kiekvienam klientui – vaidmuo**: jūs nusprendžiate, ką gali daryti kiekvienas klientas, nuo *Tik peržiūra* iki *Administratorius* – žr. [Kliento vaidmenys](#client-master-control-roles).
 - **Insulino bolusas iš kliento**: pagrindinis įrenginys jį suleidžia savo pompa, o klientas rodo suleidimo eigą.
 - **Sprendžia pagrindinis įrenginys**: jis kiekvieną veiksmą apriboja pagal savo apribojimus ir parašo patvirtinimą, rodomą kliente.
-- **Terapiją keičia tik susieti klientai**: kol įjungtas kliento valdymas, pagrindinis įrenginys nebepriima terapijos ar pakeitimų, įvestų tiesiai į Nightscout – žr. [Sustiprintos apsaugos režimas](#client-master-control-hardened-mode).
+- **Terapiją keičia tik susieti klientai**: pagrindinis įrenginys nepriima terapijos įrašų ar pakeitimų, įvestų tiesiogiai Nightscout — žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode).
 - **Kiekvienas klientas gauna savo Nightscout prieigos raktą** tik su tomis teisėmis, kurių klientui reikia – žr. [Kliento nuosavas Nightscout prieigos raktas](#client-master-control-own-token).
 - **Pagrindinis įrenginys nepasiekiamas**: veiksmai blokuojami ir rodomas aiškus pranešimas.
 - **Kliento prieigą atšaukti** galima vienu paspaudimu (kiekvienam klientui atskirai), arba pagrindiniame įrenginyje vienu jungikliu sustabdyti visus klientus.
@@ -57,7 +57,7 @@ Veiksmai, kuriuos galima paleisti iš kliento: **bolusas**, **angliavandeniai / 
 - **Pagrindiniame įrenginyje** veikia įprasta `full` **AAPS** versija, ir jis prijungtas prie jūsų pompos.
 - **Pagrindinis įrenginys** naudoja **NSClientV3** su jūsų Nightscout ir rodo *Prisijungta*. Suteikite jam savo Nightscout **admin prieigos raktą**: su juo pagrindinis įrenginys gali kiekvienam klientui sukurti atskirą prieigos raktą ir parodyti jį klientui kaip QR kodą.
 - **Kliente** veikia **[AAPSClient](AapsClient.md)** (arba **AAPSClient2** / **AAPSClient3** kitiems pacientams – žr. [Apie AAPSClient, AAPSClient2 ir AAPSClient3](#remotecontrol-aapsclient-versions)). Jis turi naudoti **tą patį** Nightscout. Jei jį nustatote pagrindinio įrenginio QR kodu, klientas gauna Nightscout adresą ir prieigos raktą iš pagrindinio įrenginio; kitu atveju pirmiausia patys nustatykite jame **NSClientV3**.
-- Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. Komanda galioja tik kelias sekundes: be websockets ji nepavyksta, o ne pasiekia pagrindinį įrenginį per vėlai. Kol įjungtas kliento valdymas, **AAPS** laiko websockets įjungtus pagrindiniame įrenginyje ir susietuose klientuose. Jūsų Nightscout talpinimo paslauga turi palaikyti websockets.
+- Nuotoliniam valdymui iš **AAPSClient** websockets yra **privalomi** abiejuose telefonuose. Komanda galioja tik kelias sekundes: be websockets ji nepavyksta, o ne pasiekia pagrindinį įrenginį per vėlai. Klientas visada naudoja websocket. Pagrindinis įrenginys jį naudoja, kol įjungta **Leisti valdyti iš kliento**. Jūsų Nightscout talpinimo paslauga turi palaikyti websockets.
 ```
 
 Susiejimas ir sinchronizacija yra du skirtingi dalykai:
@@ -74,7 +74,7 @@ Susiejimas ir sinchronizacija yra du skirtingi dalykai:
 
 Pagrindiniame įrenginyje atidarykite ekraną **Valdymas** ir pasirinkite **Autorizuoti klientai**.
 
-Įjunkite **Leisti valdyti iš kliento** (pagal numatymą **išjungta**). Tai pagrindinis išjungimo jungiklis: kai jis išjungtas, joks klientas negali siųsti komandų, bet susieti klientai išlieka, todėl vėliau valdymą galite vėl įjungti. Jį įjungus, įsijungia ir [Sustiprintos apsaugos režimas](#client-master-control-hardened-mode), rodomas kaip „*Sustiprintos apsaugos režimas įjungtas*“ su **(i)**, kuris jį paaiškina. [Paprastajame režime](#preferences-simple-mode) kliento valdymas visada įjungtas, todėl jungiklis nerodomas.
+Įjunkite **Leisti valdyti iš kliento** (pagal numatytuosius nustatymus **išjungta**, taip pat ir [paprastajame režime](#preferences-simple-mode)). Tai pagrindinis išjungimo jungiklis: kai jis išjungtas, joks klientas negali siųsti komandų, bet susieti klientai išlieka, todėl vėliau valdymą galite vėl įjungti. Tas pats jungiklis yra ir NSClient nustatymuose, skiltyje **Nuotolinis valdymas**. Mygtukas **+** rodomas tik tol, kol jungiklis įjungtas.
 
 ![Ekranas Autorizuoti klientai pagrindiniame įrenginyje](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Pagrindinio įrenginio QR kodą galite nuskaityti dviejose vietose:
 
 Pirmą kartą **AAPSClient** paprašys leidimo naudoti **kamerą**. Jei atsisakysite, ekrane bus parašyta, kad kamera reikalinga. Leidimą galėsite suteikti paspaudę **Bandyti dar kartą** arba vietoj to susieti naudodami PIN.
 
-Nukreipkite kamerą į kodą. Klientas parodo, ką daro kodas – Nightscout adresą ir, jei kodas susieja, pagrindinį įrenginį, su kuriuo bus susieta – ir klausia „**Naudoti šį kodą?**“. Paspauskite **Naudoti**: klientas įjungia **NSClientV3**, pakeičia savo Nightscout adresą ir prieigos raktą kode esančiais ir įjungia websockets. Kodas, kuris susieja, susieja ir telefoną; vos prisijungęs prie Nightscout, telefonas pasisveikina su pagrindiniu įrenginiu.
+Nukreipkite kamerą į kodą. Klientas parodo, ką daro kodas – Nightscout adresą ir, jei kodas susieja, pagrindinį įrenginį, su kuriuo bus susieta – ir klausia „**Naudoti šį kodą?**“. Bakstelėkite **Naudoti**: klientas įjungia **NSClientV3** ir pakeičia savo Nightscout adresą bei prieigos raktą tais, kurie yra kode. Kodas, kuris susieja, susieja ir telefoną; vos prisijungęs prie Nightscout, telefonas pasisveikina su pagrindiniu įrenginiu.
 
 ![Kliento sąrankos vedlio žingsnis Nustatyti iš pagrindinės AAPS programėlės](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Telefonai, nustatyti naudojant **QR kodas: tik Nightscout**, rodomi po klientais
 
 Kiekvienas susietas klientas turi **vaidmenį**. Pagrindinis įrenginys jį tikrina kiekvienai komandai, o klientas rodo tik tai, ką leidžia jo vaidmuo. Naujas vaidmuo įsigalioja iš karto, iš naujo susieti nereikia. Vaidmenys papildo vienas kitą: kiekvienas gali daryti viską, ką gali ankstesnis.
 
-| KEEP     | Klientas gali                                                                                                                                                                                                                                     |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **KEEP** | tik rodyti duomenis. Jis lieka susietas, todėl yra paruoštas, kai suteiksite jam aukštesnį vaidmenį.                                                                                                                                              |
-| **KEEP** | suleisti bolusą, naudoti boluso patarėją ir Greitąjį vedlį, įvesti angliavandenius ir sustabdyti vykdomą bolusą. Čia įvesti angliavandeniai gali paskatinti ciklą suleisti daugiau insulino.                                                      |
-| **KEEP** | daryti viską, ką naudotojas daro **AAPS**: laikini tikslai, profilio ir insulino keitimas, ciklo režimas, laikina bazė, ištęstas bolusas, scenarijai, terapijos įrašai, kalibracijos ir įrašų šalinimas. Jis negali keisti nustatymų ar ruošinių. |
-| **KEEP** | daryti viską, įskaitant nustatymus ir ruošinius (Greitasis vedlys, laikino tikslo ruošiniai, scenarijai, profiliai, automatizacija, insulinas).                                                                                                   |
+| KEEP     | Klientas gali                                                                                                                                                                                                                                                     |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **KEEP** | tik rodyti duomenis. Jis lieka susietas, todėl yra paruoštas, kai suteiksite jam aukštesnį vaidmenį.                                                                                                                                                              |
+| **KEEP** | suleisti bolusą, naudoti boluso patarėją ir Greitąjį vedlį, įvesti angliavandenius ir sustabdyti vykdomą bolusą. Čia įvesti angliavandeniai gali paskatinti ciklą suleisti daugiau insulino.                                                                      |
+| **KEEP** | daryti viską, ką naudotojas daro **AAPS**: laikini tikslai, profilio ir insulino keitimas, ciklo režimas, laikina bazė, ištęstas bolusas, scenarijai, terapijos įrašai, kalibracijos, maisto sąrašas ir įrašų šalinimas. Jis negali keisti nustatymų ar ruošinių. |
+| **KEEP** | daryti viską, įskaitant nustatymus ir ruošinius (Greitasis vedlys, laikino tikslo ruošiniai, scenarijai, profiliai, automatizacija, insulinas).                                                                                                                   |
 
 Ekrano **Autorizuoti klientai** viršuje esantis **(i)** rodo tą patį paaiškinimą. Kliente **Valdymas → Susieti su pagrindiniu įrenginiu** rodo telefono vaidmenį.
 
 ---
 
 (client-master-control-hardened-mode)=
-## KEEP
+## Ką pagrindinis įrenginys ima iš Nightscout
 
-Kai įjungta **Leisti valdyti iš kliento**, pagrindinis įrenginys veikia **Sustiprintos apsaugos režimu**: jis priima pakeitimus tik iš susietų klientų. Jis **nepriima** terapijos, laikinų tikslų, profilio keitimų, veikimo režimo keitimų ar įrašų šalinimo, jei tai atliekama tiesiai Nightscout, pavyzdžiui, Nightscout svetainėje ar kitose programėlėse.
+Pagrindinis įrenginys priima pakeitimus tik iš susietų klientų. Jis **nepriima** terapijos, laikinų tikslų, profilio keitimų, veikimo režimo keitimų ar įrašų šalinimo, jei tai atliekama tiesiai Nightscout, pavyzdžiui, Nightscout svetainėje ar kitose programėlėse. Iki **AAPS** 4.0.1 tai vadinosi **sustiprintos apsaugos režimas**, ir jis veikė tik tol, kol buvo įjungta **Leisti valdyti iš kliento**. Nuo **AAPS** 4.0.2 pagrindinis įrenginys veikia tik taip, todėl tam nėra jokių nustatymų.
 
-- Kol įjungtas Sustiprintos apsaugos režimas, duomenų priėmimo iš Nightscout nustatymai (**NSClientV3 → Sinchronizacija**) paslėpti; **AAPS** juos naudoja taip, lyg jie būtų išjungti.
-- Pagrindinis įrenginys ir toliau **siunčia** visus savo duomenis į Nightscout, įskaitant KG, ir laiko **websockets** įjungtus.
-- Jei pagrindinis įrenginys gauna **KG iš Nightscout**, jis ir toliau KG ima iš ten.
-- Norėdami įkelti istoriją į **naują** pagrindinį įrenginį, **NSClientV3** naudokite **Pilna sinchronizacija**: ji perima viską, kas yra Nightscout, įskaitant profilius.
+- Pagrindinis įrenginys visada **įkelia** visus savo duomenis į Nightscout, įskaitant KG.
+- Jei pagrindinis įrenginys gauna **KG iš Nightscout** (glikemijos šaltinis **NSClient**), jis iš ten ima KG, bet ne kalibravimus.
+- Jis gauna **maisto** sąrašą iš Nightscout ir įkelia savo maisto pakeitimus. Tai vienintelis telefonas, kuris įrašo maistą į Nightscout: susietas klientas keičia maistą per pagrindinį įrenginį. Maisto produktas, ištrintas tiesiai Nightscout, gali likti pagrindiniame įrenginyje, todėl maisto produktus šalinkite **AAPS**. Žr. [Maistas bendrinamas per Nightscout](#v4changes-food-sync).
+- Norėdami įkelti istoriją į **naują** pagrindinį įrenginį, naudokite **Pilna sinchronizacija** įskiepyje **NSClientV3**. Ji paima tik tuos duomenis, kuriuos įrašė pagrindinis **AAPS** įrenginys: KG, terapijos įrašus ir profilius. Nightscout žino, kuris prieigos raktas įrašė kiekvieną įrašą, o pagrindinis įrenginys ieško prieigos raktų, kuriais buvo įrašyti pompos duomenys. Duomenys iš kitų programėlių nepaimami, taip pat nepaimami duomenys, išsaugoti per senąją Nightscout API v1 (pavyzdžiui, profilis, išsaugotas Nightscout profilio redaktoriuje).
+- Jei jums reikia visko, kas yra Nightscout, į savo AAPS katalogo poaplankį `extra` (paprastai `AAPS/extra`) įdėkite tuščią failą pavadinimu `full_sync_all` (be failo plėtinio), tada paleiskite **Pilna sinchronizacija**. Ši viena pilna sinchronizacija paima viską, o **AAPS** failą ištrina. **AAPS** paleisti iš naujo nereikia.
+- Pagrindinis įrenginys laiko **websocket** atvirą tik tol, kol įjungta **Leisti valdyti iš kliento** arba kol jis gauna KG iš Nightscout. Kitu atveju jis tikrina Nightscout kas 5 minutes, o Nightscout aliarmai ir pranešimai **AAPS** nerodomi.
 - [SMS komandoms](SMSCommands.md) tai įtakos neturi.
 
-Susietas klientas laikosi pagrindinio įrenginio Sustiprintos apsaugos režimo: jis laiko websockets įjungtus, ir jame paslėpti tie patys Nightscout nustatymai. Nesusietas klientas išlaiko savo nustatymus.
+Klientas ima viską iš Nightscout, kaip ir anksčiau. Nesusietas klientas tik rodo duomenis. Susietas klientas ką nors pakeisti pagrindiniame įrenginyje gali tik pasirašytomis komandomis.
 
-[Paprastasis režimas](#preferences-simple-mode) visada įjungia Sustiprintos apsaugos režimą. Norėdami jį išjungti, išeikite iš Paprastojo režimo ir pagrindiniame įrenginyje išjunkite **Leisti valdyti iš kliento**.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Viskas, ką siunčia susietas klientas, yra pasirašyta, o pagrindinis įrenginys tai patikrina ir patvirtina. Nightscout svetainėje įvesta terapija – ne: ją galėtų pridėti bet kas, turintis rašymo prieigą prie jūsų Nightscout. Sustiprintos apsaugos režimu tik pasirašytos komandos gali pakeisti tai, ką daro pagrindinis įrenginys.
+Viskas, ką siunčia susietas klientas, yra pasirašyta, o pagrindinis įrenginys tai patikrina ir patvirtina. Nightscout svetainėje įvesta terapija – ne: ją galėtų pridėti bet kas, turintis rašymo prieigą prie jūsų Nightscout. Taip tik pasirašytos komandos gali pakeisti tai, ką daro pagrindinis įrenginys.
 ```
 
 ---
@@ -318,7 +318,7 @@ Kadangi išsaugotą reikšmę lemia pagrindinis įrenginys, norint iš kliento k
 - **Kiekviena komanda pasirašoma** (HMAC). Pagrindinis įrenginys atmeta viską, kieno parašas neatitinka susieto kliento.
 - **Pakartotinis siuntimas neleidžiamas** naudojant kiekvieno kliento didėjantį skaitiklį, o kiekviena komanda **nustoja galioti** po trumpo galiojimo laiko.
 - **Mažiausios teisės Nightscout**: kiekvienas klientas turi [savo Nightscout prieigos raktą](#client-master-control-own-token), kuriuo galima tik skaityti ir rašyti į kliento valdymo kanalą. Kai klientas jį panaudoja, pagrindinis įrenginys jo komandas priima tik su tuo prieigos raktu. Pašalinus klientą, prieigos raktas ištrinamas.
-- **Tik pasirašyti pakeitimai**: [Sustiprintos apsaugos režimu](#client-master-control-hardened-mode) pagrindinis įrenginys nepaiso terapijos pakeitimų, įvestų tiesiai į Nightscout.
+- **Tik pasirašyti pakeitimai**: pagrindinis įrenginys ignoruoja terapijos pakeitimus, įvestus tiesiogiai Nightscout (žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode)).
 - **Pagrindinis įrenginys pasirašo tai, kuo dalijasi**: nustatymai, klientų sąrašas ir ženklas „pagrindinis įrenginys veikia“, kuriuos pagrindinis įrenginys įrašo į Nightscout savo klientams, turi pagrindinio įrenginio parašą. Klientas juos priima tik tada, kai parašas yra pagrindinio įrenginio, todėl kito kliento prieigos raktas negali jų pakeisti. Klientas sužino pagrindinio įrenginio raktą susiejimo metu, o telefonas, kuris tik skaito Nightscout, – iš QR kodo. Atmestas dokumentas NSClient žurnale rodomas kaip „*✕ SETTINGS … refused*“.
 - **Valdote jūs**: suteikite kiekvienam klientui reikiamą [vaidmenį](#client-master-control-roles), atšaukite kliento prieigą vienu paspaudimu arba viską išjunkite per **Leisti valdyti iš kliento**.
 ```
@@ -332,7 +332,7 @@ Jei klientas atkuriamas iš atsarginės kopijos, kuri jo komandų skaitiklį gr�
 
 (client-master-control-troubleshooting)=
 
-## Troubleshooting
+## Trikčių šalinimas
 
 Nightscout / sinchronizacijos problemoms pirmiausia žr. [NSClient trikčių šalinimas](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -377,7 +377,7 @@ Susiekite iš naujo per **Valdymas → Susieti su pagrindiniu įrenginiu**. Pati
 
 Patikrinkite, ar pagrindiniame įrenginyje ĮJUNGTA **Leisti valdyti iš kliento** ir ar pagrindinis įrenginys prijungtas prie Nightscout.
 
-### Commands
+### Komandos
 
 **Klientas rodo, kad pagrindinis įrenginys neprisijungęs, arba komandos nepavyksta**
 
@@ -385,7 +385,7 @@ Patikrinkite, ar:
 
 - pagrindinio įrenginio telefonas nemiega ir **AAPS** veikia,
 - abu telefonai prisijungę per **NSClientV3** prie tos pačios Nightscout svetainės,
-- **websockets** įjungti abiejuose telefonuose.
+- Pagrindiniame įrenginyje įjungta **Leisti valdyti iš kliento**: tik tada pagrindinis įrenginys laiko websocket atvirą.
 
 Nuotoliniam valdymui iš **AAPSClient** websockets yra **būtini**. Jei websocket ryšys vis nutrūksta, nuotolinis valdymas neveikia. Žr. [NSClient trikčių šalinimas](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Pagrindinis įrenginys dar kartą patikrina kiekvieną komandą pagal savo dabar
 
 **Nightscout svetainėje įvesta terapija netaikoma**
 
-Tai normalu [Sustiprintos apsaugos režime](#client-master-control-hardened-mode). Vietoj to įveskite juos susietame kliente.
+Taip ir turi būti: pagrindinis įrenginys nepriima pakeitimų iš Nightscout (žr. [Ką pagrindinis įrenginys ima iš Nightscout](#client-master-control-hardened-mode)). Vietoj to įveskite juos susietame kliente.
 
 ### Nightscout prieigos raktai ir nustatymai
 
@@ -422,7 +422,7 @@ Jo prieigos raktas ištrintas, pavyzdžiui, todėl, kad klientas buvo pašalinta
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

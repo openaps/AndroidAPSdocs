@@ -89,7 +89,7 @@ Android Studio에서 기존과 같은 키 저장소로 빌드했다면 휴대폰
 
 (update-computer-build-troubleshooting)=
 
-## Troubleshooting
+## 문제 해결
 
 문제가 생겨도 당황하지 마십시오.
 

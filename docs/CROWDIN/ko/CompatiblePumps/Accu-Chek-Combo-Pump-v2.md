@@ -46,7 +46,7 @@ Roche는 당뇨 사업을 Accu-Chek SmartGuide CGM에 다시 집중하기 위해
 
 드라이버는 현재 Combo에서 다음 언어를 지원하도록 작성되어 있습니다. (이것은 AAPS의 언어와는 관계가 없으며, Combo의 LCD 자체에 표시되는 언어입니다.)
 
-* English
+* 영어
 * 스페인어
 * 프랑스어
 * 이탈리아어

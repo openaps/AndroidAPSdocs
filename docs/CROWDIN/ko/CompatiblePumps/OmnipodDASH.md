@@ -178,7 +178,7 @@ DASH 펌프 화면에서 Pod를 관리합니다: Pod 활성화와 비활성화, 
 
 - **PDM 알림:** Pod 결함 후에만 표시됩니다. Omnipod PDM이 표시했을 방식대로 결함을 보여 줍니다: 제목 (예: *막힘 감지됨*, *레저버 비었음* 또는 *Pod 만료됨*), 무슨 일이 있었는지 (예: *인슐린 주입이 중지되었습니다. 지금 Pod를 교체하십시오.*), 그리고 *Ref:* 코드.
 
-### Buttons
+### 버튼
 
 펌프 화면 아래쪽의 버튼은 Pod 상태에 따라 바뀝니다. 그 순간에 의미 있는 버튼만 표시됩니다.
 
@@ -205,7 +205,7 @@ DASH 펌프 화면에서 Pod를 관리합니다: Pod 활성화와 비활성화, 
 
 (omnipod-dash-activate-pod)=
 
-## Activate Pod
+## Pod 활성화
 
 1. DASH 펌프 화면 (**관리** > **펌프**)을 열고 **Pod 활성화**를 누르십시오. 활성화 마법사가 열립니다.
 
@@ -287,7 +287,7 @@ DASH 펌프 화면에서 Pod를 관리합니다: Pod 활성화와 비활성화, 
 
 (omnipod-dash-deactivate-pod)=
 
-## Deactivate Pod
+## Pod 비활성화
 
 일반적인 경우 Pod는 3일 (72시간) 동안 사용하며, Pod 만료 경고 후 8시간의 유예 기간이 더해져 모두 80시간입니다.
 
@@ -439,7 +439,7 @@ Dash 드라이버 설정을 여는 방법은 두 가지입니다:
 
 **TBR 신호음 활성화됨:**  TBR이 설정되거나 취소될 때 Pod가 신호음을 냅니다. 기본값은 꺼짐입니다.
 
-### Alerts
+### 경고
 
 ![Dash_settings_5](../images/DASH_images/Dash_settings/Dash_settings_5.jpg)
 
@@ -464,7 +464,7 @@ Pod 만료, 종료, 레저버 부족에 대한 Pod 경고입니다. Pod가 활�
 
 **단위 수:**    레저버 부족 경고가 발생하는 U 수입니다 (5-50 U, 기본값 20).
 
-### Notifications
+### 알림
 
 ![Dash_settings_6](../images/DASH_images/Dash_settings/Dash_settings_6.jpg)
 
@@ -482,7 +482,7 @@ TBR, SMB 또는 볼러스가 주입되었는지 불확실할 때와 주입이 �
 
 (omnipod-dash-advanced-settings)=
 
-### Advanced Settings
+### 고급 설정
 
 ![고급 설정 부분](../images/v4/Pumps/dash_settings_advanced.png)
 
@@ -498,7 +498,7 @@ TBR, SMB 또는 볼러스가 주입되었는지 불확실할 때와 주입이 �
 
 ![Omnipod DASH의 확장된 상태 패널: 패치 펌프와 인슐린 사용 기간 표시, 펌프 배터리 행 없음](../images/v4/Pumps/dash_status_panel.png)
 
-### Level
+### 레벨
 
 **인슐린 잔량**
 
@@ -511,11 +511,11 @@ DASH 펌프 화면은 잔량을 다음과 같이 표시합니다:
 
 추가 참고:
   * **SMS** - SMS 응답에서 값을 반환하며, 50 U를 넘으면 50+U를 반환합니다.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - 50 U가 넘으면 *50+ U* 라벨과 함께 50 U를 업로드합니다. Nightscout에는 *50+ U* 로 표시됩니다. 숫자만 읽는 앱은 50을 표시합니다.
 
 (omnipod-dash-troubleshooting)=
 
-## Troubleshooting
+## 문제 해결
 
 이 부분에서는 AAPS로 Omnipod DASH를 사용할 때 자주 생기는 알려진 문제와 해결 방법을 다룹니다. 문서에는 [일반 문제 해결](../GettingHelp/GeneralTroubleshooting.md) 부분도 있습니다. 일부 Pod 문제와 관련된 내용도 다루므로 함께 읽어 보십시오.
 

@@ -37,9 +37,11 @@ Aby uniknąć zakłóceń w pracy **AAPS**, wyłącz w Jelly Star ograniczenia �
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect i blokowanie aplikacji (App blocker)
 
-Pamiętaj, aby wyłączyć Google Play Protect.
+Pamiętaj, aby wyłączyć zarówno „Play Protect” Google (zwykle w twoim profilu w Google Play), jak i blokowanie aplikacji („app blocker”) w ustawieniach telefonu.
+
+Te funkcje mogą zakłócać działanie aplikacji (plików APK) **AAPS** i **CGM**.
 
 ### Połączenie zdalne dla Wear apk
 

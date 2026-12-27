@@ -60,7 +60,7 @@ Bu betik, önceden ayarladığınız anahtar deposu bilgilerini (Seçenek 1 veya
 Bu dışa aktarma yöntemini kullanmadan önce anahtar deposu ve Google Drive ayarlarınızın tamamlandığından emin olun.
 ```
 
-### Steps:
+### Adımlar:
 
 1. **ZIP parolası secret'ını ekleyin:**
    - Deponuzda **Settings** → **Secrets and variables** → **Actions** yolunu açın

@@ -2,35 +2,35 @@
 
 ## Construiți aplicația, nu o descărcați
 
-**AAPS** is not available to download, due to regulations concerning medical devices. It is legal to build the app for your own use, but you must not give a copy to others! See [FAQ page](../UsefulLinks/FAQ.md) for details.
+**AAPS** nu poate fi descărcată, din cauza reglementărilor privind dispozitivele medicale. Este legal să construiți aplicația pentru uz propriu, dar nu aveți voie să dați o copie altor persoane! Pentru detalii, consultați [FAQ pentru cei care folosesc bucla](../UsefulLinks/FAQ.md).
 
 ```{note}
-In case you want to build **AAPS** on a new computer: copy your back-up keystore file to the new computer. Then follow the [Initial build **AAPS** procedure](../SettingUpAaps/BuildingAaps.md) instead of this guide. With the only difference that instead of creating a new keystore, you can select the one you have copied on the new computer.
+Dacă doriți să construiți **AAPS** pe un computer nou: copiați fișierul keystore de rezervă pe noul computer. Apoi urmați [procedura de construire inițială **AAPS**](../SettingUpAaps/BuildingAaps.md) în locul acestui ghid. Singura diferență este că, în loc să creați un keystore nou, puteți selecta keystore-ul pe care l-ați copiat pe noul computer.
 ```
 
-## Overview for updating to a new version of AAPS with Android Studio
+## Prezentare generală a actualizării AAPS la o versiune nouă, folosind Android Studio
 
 ```{contents} Steps for updating to a new version of AAPS
 :depth: 1
 :local: true
 ```
 
-In case you experience problems, see separate page for [troubleshooting Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
+Dacă întâmpinați probleme, consultați pagina separată [Depanare Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
 
-### Export your settings
+### Exportați setările
 
-Export your settings from the existing **AAPS** version on your phone. You might not need it, but better be safe than sorry.
+Exportați setările din versiunea **AAPS** existentă pe telefonul dumneavoastră. Poate nu veți avea nevoie de ele, dar mai bine prevenim decât să regretăm.
 
-See the [Export & import settings](ExportImportSettings.md) page if you don't remember how to do this.
+Dacă nu vă amintiți cum se face acest lucru, consultați pagina [Exportarea și importarea setărilor](ExportImportSettings.md).
 
 ### Verificați versiunea Android Studio
 
-The minimal version required is described in the [Building Instructions](#Building-APK-recommended-specification-of-computer-for-building-apk-file). If your version is older, please [update Android Studio first](#Building-APK-install-android-studio)!
+Versiunea minimă necesară este descrisă în [Instrucțiunile de construire](#Building-APK-recommended-specification-of-computer-for-building-apk-file). Dacă versiunea dumneavoastră este mai veche, [actualizați mai întâi Android Studio](#Building-APK-install-android-studio)!
 
 (Update-to-new-version-update-your-local-copy)=
 ### Actualizați-vă copia locală
 
-* Open your existing AAPS project with Android Studio. You might need to select your project. (Double) click on the AAPS project.
+* Deschideți proiectul AAPS existent cu Android Studio. Poate fi nevoie să selectați proiectul. Apăsați (dublu) pe proiectul AAPS.
 
   ![Android Studio - Select Project](../images/update/01_ProjectSelection.png)
 
@@ -38,52 +38,52 @@ The minimal version required is described in the [Building Instructions](#Buildi
 
    ![Android Studio Menu - Git - Fetch](../images/update/02_GitFetch.png)
 
-* You will see a message in the lower right corner that Fetch was successful.
+* Veți vedea în colțul din dreapta jos un mesaj că Fetch a reușit.
 
    ![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
 
-* In the menu bar, now select Git -> Pull
+* Acum, în bara de meniu, selectați Git -> Pull
 
    ![Android Studio Menu - Git - Pull](../images/update/04_GitPull.png)
 
-* Leave all options as they are (origin/master) and select Pull
+* Lăsați toate opțiunile neschimbate (origin/master) și selectați Pull
 
    ![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
 
-* Wait while download is in progress, you will see this as info in the bottom bar. When it's done, you will see a success message.
+* Așteptați cât timp se descarcă; veți vedea informații în bara de jos. Când s-a terminat, veți vedea un mesaj de reușită.
 
   ```{note}
-  The files that were updated may vary! This is not an indication of a problem.
+  Fișierele actualizate pot diferi! Acest lucru nu indică o problemă.
   ```
 
    ![Android Studio - Pull successful](../images/update/06_GitPullSuccess.png)
 
-* Gradle Sync will be running to download some dependencies. Așteptați până se termină.
+* Va rula Gradle Sync pentru a descărca unele dependențe. Așteptați până se termină.
 
   ![Android Studio - Gradle Sync](../images/studioSetup/40_BackgroundTasks.png)
 
 ### Verificați versiunea JVM
 
-This check is particularly indicated if you have already built a previous version of **AAPS** on the same computer.
+Această verificare este recomandată în special dacă ați construit deja o versiune anterioară a **AAPS** pe același computer.
 
-Check in the [Building Instructions](#Building-APK-recommended-specification-of-computer-for-building-apk-file) the required version for JVM, matching the **AAPS** version you are now building. Apoi urmați pașii descriși la [Incompatible Gradle JVM](#incompatible-gradle-jvm) pentru a vă asigura că folosiți versiunea corectă.
+În [Instrucțiunile de construire](#Building-APK-recommended-specification-of-computer-for-building-apk-file), verificați versiunea JVM necesară, care corespunde versiunii **AAPS** pe care o construiți acum. Apoi urmați pașii descriși la [Incompatible Gradle JVM](#incompatible-gradle-jvm) pentru a vă asigura că folosiți versiunea corectă.
 
 (Update-to-new-version-build-the-signed-apk)=
 ### Construiți APK-ul semnat
 
-Your sourcecode is now the current released version, and all prerequisites have been checked. It's time to build the signed apk as described in the [build signed apk section](#Building-APK-generate-signed-apk).
+Codul sursă este acum versiunea lansată curentă, iar toate condițiile prealabile au fost verificate. Este momentul să construiți APK-ul semnat, așa cum este descris în [secțiunea despre construirea APK-ului semnat](#Building-APK-generate-signed-apk).
 
 (Update-to-new-version-transfer-and-install)=
 
-### Transfer and install the apk
+### Transferați și instalați APK-ul
 Trebuie să transferați fișierul apk pe telefon pentru a-l putea instala.
 
 ```{note}
-If you completed the build with the same existing key store in Android Studio, then you do not need to remove the existing app on your phone. When you install the apk, follow the prompts to install updates.
-For other scenarios such as establishing a new key store in Android Studio for your signed apk, you will need to delete the old app before installing the apk. **Nu uitați să exportați setările!**
+Dacă ați făcut construirea cu același keystore existent în Android Studio, nu trebuie să eliminați aplicația existentă de pe telefon. Când instalați fișierul apk, urmați indicațiile pentru instalarea actualizărilor.
+În alte situații, de exemplu dacă ați creat un keystore nou în Android Studio pentru APK-ul semnat, trebuie să ștergeți aplicația veche înainte de a instala fișierul apk. **Nu uitați să exportați setările!**
 ```
 
-See the instructions for [transferring and installing AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md). Where Google's [Android developer verification](#android-developer-verification) is enforced (from September 2026, depending on your country), install with [ADB](#android-developer-verification-adb) instead of tapping the APK file.
+Consultați instrucțiunile pentru [transferul și instalarea AAPS](../SettingUpAaps/TransferringAndInstallingAaps.md). Acolo unde [verificarea dezvoltatorilor Android](#android-developer-verification) de către Google este aplicată (din septembrie 2026, în funcție de țara dumneavoastră), instalați cu [ADB](#android-developer-verification-adb) în loc să apăsați fișierul APK.
 
 Continuați [aici](#Update-to-new-version-check-aaps-version-on-phone).
 
@@ -97,4 +97,4 @@ Respirați adânc!
 
 Apoi verificați dacă problema dumneavoastră este deja descrisă pe pagina separată [Depanare Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md).
 
-If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
+Dacă aveți nevoie de ajutor suplimentar, apelați la alți utilizatori **AAPS** pe [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) sau [Discord](https://discord.gg/4fQUWHZ4Mw).

@@ -6,7 +6,7 @@
 
 Nightscout je reportovací a monitorovací server pro **AAPS**: **AAPS** do něj nahrává vaše data a vy nebo vaši pečovatelé je sledujete na webu Nightscoutu nebo v aplikacích pro sledující. Obsahuje vaše zdravotní data, profily a ošetření, a proto stojí za to myslet na zabezpečení vašeho webu Nightscout.
 
-V **AAPS** 4 vzdálené ovládání neprobíhá přes web Nightscoutu. Když je zapnuté ovládání z klienta ([zabezpečený režim](#client-master-control-hardened-mode)), **AAPS** ošetření ani cíle zadané přímo v Nightscoutu **nepoužije**. Vzdálené příkazy místo toho přicházejí ze spárovaného **AAPSClient** – viz [Ovládání Master ↔ Client](#client-master-control).
+V **AAPS** 4 vzdálené ovládání neprobíhá přes web Nightscoutu. Ošetření nebo cíle zapsané přímo do Nightscoutu **AAPS** **nepoužije** (viz [Co hlavní zařízení přebírá z Nightscoutu](#client-master-control-hardened-mode)). Vzdálené příkazy místo toho přicházejí ze spárovaného **AAPSClient** – viz [Ovládání Master ↔ Client](#client-master-control).
 
 Pokud používáte Nightscout jako zdroj glykémie pro AAPS, buďte maximálně opatrní.
 
@@ -20,25 +20,12 @@ Nightscout `API_SECRET` je hlavní heslo vašeho webu: nesdílejte jej veřejně
 
 ### Nastavení AAPS
 
-Přijímání dat z Nightscoutu (změny profilu, ošetření, ...) je volitelné a ve výchozím stavu vypnuté. Níže popsané přepínače jsou skryté, když je zapnuté ovládání z klienta (zabezpečený režim) a v [zjednodušeném režimu](#preferences-simple-mode).
+Od **AAPS** 4.0.2 nejsou žádná nastavení pro to, co **AAPS** do Nightscoutu posílá nebo co z něj přebírá:
 
-* Nastavení **Synchronizace** pluginu NSClientV3 otevřete buď 1) **Nastavení** (ikona ozubeného kola na hlavní obrazovce) -> **NSClientV3** -> **Synchronizace**, nebo 2) **Konfigurace** (menu ☰) -> **Komunikace** -> „**Nastavení**“ pod NSClientV3.
-* Zapněte „Nahrávat data do NS“.
-* „Nahrávat glykémie do NS“ najdete v nastavení vašeho zdroje glykémie (**Konfigurace → Zdroj glykémie → Nastavení**). Zapněte ho, pokud vaším zdrojem glykémie pro AAPS není Nightscout. V tom případě ho **nezapínejte**.
-* „Přijímat data CGM z NS“ nezapínejte, pokud Nightscout není vaším zdrojem glykémie.
+* **AAPS** nahrává do Nightscoutu všechna svá data, včetně glykémií. Pokud je vaším zdrojem glykémie Nightscout, glykémie se znovu nenahrává.
+* **AAPS** přebírá z Nightscoutu jen glykémii (když je vaším zdrojem glykémie Nightscout), seznam potravin a data **Plné synchronizace** (jen to, co zapsalo hlavní zařízení **AAPS**). Změny profilu, ošetření a dočasné cíle zadané v Nightscoutu se nepoužívají.
 
-#### Nesynchronizujte z Nightscoutu
-
-Když necháte všechny volby „Přijímat … z NS“ vypnuté, AAPS nepoužije žádnou změnu z Nightscoutu:
-
-![Nightscout pouze nahrávání](../images/preferences/settings_nsclient_sync.png)
-
-#### Přijmout změny z Nightscoutu
-
-Zapnutím těchto voleb můžete měnit nastavení AAPS přes Nightscout, například úpravy a přepnutí profilu, dočasné cíle a přidání sacharidů, které AAPS vezme v úvahu. Zobrazují se, jen když je ovládání z klienta i zjednodušený režim vypnuté.  
-Inzulínová ošetření se použijí jen pro výpočty, jako by šlo o „Nebolusovat, pouze zaznamenat“.
-
-![Zapnuté volby přijímání z Nightscoutu](../images/NSsafety3.png)
+Podrobnosti najdete v části [Co hlavní zařízení přebírá z Nightscoutu](#client-master-control-hardened-mode).
 
 ### Další nastavení zabezpečení
 
@@ -48,7 +35,7 @@ Udržujte svůj telefon aktualizovaný, jak je popsáno v části [bezpečnost n
 
 ## Ruční nastavení Nightscoutu
 
-Předpokládá se, že už web Nightscout máte. Pokud ne, navštivte stránku [Nightscout](http://nightscout.github.io/nightscout/new_user/), kde najdete úplný návod k nastavení. Níže uvedené pokyny jsou nastavení, která budete muset přidat také na svůj web Nightscout. Váš web Nightscout musí mít alespoň verzi 15. Zkontrolujte proto, že používáte [nejnovější verzi](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), jinak se vám v aplikaci AAPS zobrazí chybová zpráva.
+Předpokládá se, že už web Nightscout máte. Pokud ne, navštivte stránku [Nightscout](http://nightscout.github.io/nightscout/new_user/), kde najdete úplný návod k nastavení. Níže uvedené pokyny jsou nastavení, která budete muset přidat také na svůj web Nightscout. Váš web Nightscout musí mít alespoň verzi 15.0.9 (pro **AAPS** 4.0.2 a novější). Zkontrolujte proto, že používáte [nejnovější verzi](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), jinak se vám v aplikaci AAPS zobrazí chybová zpráva.
 
 * [Upravte své proměnné](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

@@ -172,7 +172,7 @@ Jei tikslas pakeistas dėl jautrumo nustatymo, pagrindiniame ekrane jis rodomas 
 
 Šis nustatymas pasiekiamas, kai įjungtas „Naudoti dinaminį jautrumą“ arba „Naudoti Autosens“.
 
-#### Resistance lowers target
+#### Rezistencija mažina tikslą
 
 Įjungus šią parinktį, jautrumo nustatymas (Autosens) gali sumažinti tikslą, kai nustatoma rezistencija insulinui (daugiau nei 100 %). Tokiu atveju tikslas sumažinamas nustatytos rezistencijos procentine dalimi.
 

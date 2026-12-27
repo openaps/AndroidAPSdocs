@@ -76,7 +76,7 @@ CareLevo 驱动程序是 **AAPS** 中新加入的。在激活第一个贴片之�
 
 ### 向贴片加注胰岛素
 
-根据您计划佩戴的时间，向贴片加注 50 至 300 U 胰岛素。如果需要加注说明，请点击 **胰岛素指南**。 Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+根据您计划佩戴的时间，向贴片加注 50 至 300 U 胰岛素。如果需要加注说明，请点击 **胰岛素指南**。然后点击**下一步**，设置您填充的胰岛素量；**AAPS** 会用它来显示胰岛素余量。**胰岛素指南**使用约 1 mL 空气和 1 mL 胰岛素来准备注射器，与官方应用相同。
 
 ### 连接贴片
 
@@ -140,7 +140,7 @@ CareLevo 驱动程序是 **AAPS** 中新加入的。在激活第一个贴片之�
 * **自动关闭**：由于忽略了“自动关闭”警报，贴片已停止。点击 **启动胰岛素** 重新开始基础率输注。
 * **贴片安装超时**、**自我诊断失败**、**贴片错误**、**堵塞** 和 **针头插入错误**：停用贴片并更换。
 
-### Alerts
+### 警报
 
 胰岛素输注继续进行，但有情况需要您注意：
 

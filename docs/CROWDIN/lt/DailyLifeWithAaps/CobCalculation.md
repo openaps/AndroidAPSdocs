@@ -24,7 +24,7 @@ Angliavandenių įsisavinimas taip pat apskaičiuojamas toliau aprašytais metod
 
 ## Jautrumas angliavandeniams — „Jautrumo nustatymo algoritmas Oref1“
 
-Unabsorbed carbs are cut off after specified time:
+Neįsisavinti angliavandeniai yra nebeskaičiuojami po nustatyto laiko:
 
 ![Oref1](../images/cob_oref0_orange_II.png)
 
@@ -53,7 +53,7 @@ Jei vietoj reikšmės, apskaičiuotos pagal **KG** nuokrypius, naudojamas minima
 
 Paprastai __AAPS__ nustato angliavandenių įsisavinimą pagal **KG** nuokrypius. Jei naudotojas įvedė angliavandenius, bet **AAPS** negali nustatyti numatomo jų įsisavinimo pagal **KG** nuokrypius, įsisavinimui apskaičiuoti bus naudojamas [min_5m_carbimpact](#Preferences-min_5m_carbimpact) metodas (vadinamasis atsarginis metodas, angl. fallback). Kadangi šiuo metodu apskaičiuojamas tik minimalus angliavandenių įsisavinimas, neatsižvelgiant į **KG** nuokrypius, AAO reikšmės gali būti neteisingos.
 
-![Hint on wrong COB value](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
+![Užuomina apie neteisingą AAO reikšmę](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
 Pirmiau pateiktoje ekrano kopijoje 66 % laiko angliavandenių įsisavinimas buvo apskaičiuojamas pagal min_5m_carbimpact, o ne pagal nuokrypius nustatytą reikšmę. Tai rodo, kad naudotojo **AAO** galėjo būti mažiau, nei apskaičiavo algoritmas.
 
@@ -69,7 +69,7 @@ Pirmiau pateiktoje ekrano kopijoje 66 % laiko angliavandenių įsisavinimas buvo
 
 Taip galėjo nutikti dėl šių priežasčių:
 - Galbūt naudotojas įvesdamas nurodė per didelį angliavandenių kiekį.
-- Activity / exercise after your previous meal.
+- Aktyvumas / pratimai po prieš tai buvusio valgio.
 - Reikia pakoreguoti IA.
 - Klaidinga min_5m_carbimpact reikšmė (rekomenduojama 8 su SMB, 3 su AMA).
 

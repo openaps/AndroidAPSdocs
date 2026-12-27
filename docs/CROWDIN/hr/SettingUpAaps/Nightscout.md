@@ -6,7 +6,7 @@
 
 Nightscout je poslužitelj za izvješća i nadzor za **AAPS**: **AAPS** u njega prenosi vaše podatke, a vi ili osobe koje se brinu o vama gledate ih na web stranici Nightscouta ili u aplikacijama za praćenje. Na njemu su vaši medicinski podaci, profili i tretmani, zato je dobro razmisliti o zaštiti vaše Nightscout stranice.
 
-U **AAPS**-u 4 daljinsko upravljanje ne ide preko web stranice Nightscouta. Dok je upravljanje s klijenta uključeno ([zaštićeni način rada](#client-master-control-hardened-mode)), **AAPS** **ne primjenjuje** tretmane ni ciljeve koji su upisani izravno u Nightscout. Daljinske naredbe umjesto toga dolaze s uparenog **AAPSClienta** – pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control).
+U **AAPS**-u 4 daljinsko upravljanje ne ide preko web stranice Nightscouta. Tretmane ili ciljeve upisane izravno u Nightscout **AAPS** **ne primjenjuje** (pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode)). Daljinske naredbe umjesto toga dolaze s uparenog **AAPSClienta** – pogledajte [Upravljanje glavni uređaj ↔ klijent](#client-master-control).
 
 Budite iznimno oprezni ako Nightscout koristite kao izvor podataka o GUK-u za AAPS.
 
@@ -20,25 +20,12 @@ Nightscout `API_SECRET` je glavna lozinka vaše stranice: nemojte je javno dijel
 
 ### Postavke AAPS-a
 
-Prihvaćanje podataka iz Nightscouta (promjene profila, tretmani, ...) nije obavezno i zadano je isključeno. Dolje opisani prekidači skriveni su dok je uključeno upravljanje s klijenta (zaštićeni način rada) i u [jednostavnom načinu rada](#preferences-simple-mode).
+Od verzije **AAPS** 4.0.2 nema postavki za ono što **AAPS** šalje u Nightscout ili preuzima iz njega:
 
-* Postavkama **Sinkronizacija** dodatka NSClientV3 pristupate na jedan od ovih načina: 1) **Postavke** (ikona zupčanika na glavnom zaslonu) -> **NSClientV3** -> **Sinkronizacija**, ili 2) **Konfiguracija** (izbornik ☰) -> **Komunikacija** -> „**Postavke**“ ispod NSClientV3.
-* Uključite „Prenesi podatke u NS“.
-* „Prenesi podatke o GUK-u u NS“ nalazi se u postavkama vašeg izvora GUK-a (**Konfiguracija → Izvor GUK-a → Postavke**). Uključite tu opciju, osim ako je vaš izvor podataka o GUK-u za AAPS Nightscout: u tom slučaju je **nemojte** uključiti.
-* Nemojte uključiti „Primaj CGM podatke iz NS-a“, osim ako je Nightscout vaš izvor podataka o GUK-u.
+* **AAPS** šalje sve svoje podatke u Nightscout, uključujući GUK. Ako je Nightscout vaš izvor GUK-a, GUK se ne šalje ponovno.
+* **AAPS** iz Nightscouta preuzima samo GUK (kada je Nightscout vaš izvor GUK-a), popis hrane i podatke **Potpune sinkronizacije** (samo ono što je zapisao glavni uređaj s **AAPS-om**). Promjene profila, tretmani i privremeni ciljevi uneseni u Nightscout ne koriste se.
 
-#### Bez sinkronizacije iz Nightscouta
-
-Ako sve opcije „Primaj … iz NS-a“ ostanu isključene, AAPS sigurno neće koristiti nijednu promjenu iz Nightscouta:
-
-![Samo prijenos u Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Prihvaćanje promjena iz Nightscouta
-
-Ako uključite ove opcije, možete mijenjati postavke AAPS-a putem Nightscouta, npr. mijenjati i zamijeniti profile, postavljati privremene ciljeve i dodavati ugljikohidrate koje će AAPS uzeti u obzir. Prikazuju se samo kada su upravljanje s klijenta i jednostavni način rada isključeni.  
-Imajte na umu da će se tretmani inzulinom koristiti samo za izračune, kao „Ne daj bolus, samo zabilježi“.
-
-![Uključene opcije primanja iz Nightscouta](../images/NSsafety3.png)
+Pojedinosti potražite u odjeljku [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode).
 
 ### Dodatne sigurnosne postavke
 
@@ -48,7 +35,7 @@ Redovito ažurirajte telefon, kako je opisano u odjeljku [Sigurnost na prvom mje
 
 ## Ručno postavljanje Nightscouta
 
-Pretpostavlja se da već imate Nightscout stranicu. Ako nemate, posjetite stranicu [Nightscout](http://nightscout.github.io/nightscout/new_user/) za potpune upute o postavljanju. Upute u nastavku su postavke koje također morate dodati na svoju Nightscout stranicu. Vaša Nightscout stranica mora biti barem verzije 15, zato provjerite koristite li [najnoviju verziju](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), inače ćete dobiti poruku o pogrešci u aplikaciji AAPS.
+Pretpostavlja se da već imate Nightscout stranicu. Ako nemate, posjetite stranicu [Nightscout](http://nightscout.github.io/nightscout/new_user/) za potpune upute o postavljanju. Upute u nastavku su postavke koje također morate dodati na svoju Nightscout stranicu. Vaša Nightscout stranica mora biti barem verzije 15.0.9 (za **AAPS** 4.0.2 i noviji), zato provjerite koristite li [najnoviju verziju](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), inače ćete dobiti poruku o pogrešci u aplikaciji AAPS.
 
 * [Uredite svoje varijable](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

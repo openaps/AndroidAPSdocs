@@ -25,6 +25,7 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
@@ -33,7 +34,7 @@
 * [Настройки xDrip](../CompatibleCgms/xDrip.md)
 * [Nightscout как источник ГК](../CompatibleCgms/CgmNightscoutUpload.md): Хотя использовать Nightscout в качестве источника ГК для замкнутого цикла возможно, **этот метод использовать не рекомендуется** из-за того, что он полагается на стабильность мобильного интернета или Wi-Fi. Это означает, что данные с вашего **НМГ** будут приниматься **AAPS** только лишь при наличии соединения с вашим сайтом Nightscout. Для более надежной работы гораздо лучше использовать CGM, который передает данные от приемника прямо в **AAPS** на телефоне (см. список ниже).
 
-| CGM /  НМГ                                                                                                             | Available [BG Sources](#Config-Builder-bg-source)                                                                                             |
+| CGM /  НМГ                                                                                                             | Доступные [Источники ГК](#Config-Builder-bg-source)                                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Dexcom G7](../CompatibleCgms/DexcomG7.md)                                                                             | BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) или [Чтение уведомлений](#DexcomG7-notification-reader) |
 | [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                                                                           | [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) или [Чтение уведомлений](#DexcomG7-notification-reader)        |
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                                                          | [Juggluco](../CompatibleCgms/Juggluco.md) или SI App (с пропатченным SI App или приложением Sibionics)                                        |
 | Sinocare                                                                                                               | Sino App (с пропатченным Sino App)                                                                                                            |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                     | Приложение MicroTech CGM                                                                                                                      |
-| Instara                                                                                                                | Instara (с приложением Instara)                                                                                                               |
+| [Instara](../CompatibleCgms/Instara.md)                                                                                | Instara (с приложением Instara)                                                                                                               |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                            | Приложение xDrip Companion или [Juggluco](../CompatibleCgms/Juggluco.md)                                                                      |
 | Любой CGM, официальное приложение которого показывает значение глюкозы в уведомлении (Dexcom, Medtronic, Eversense, …) | Чтение уведомлений                                                                                                                            |
 

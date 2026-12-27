@@ -140,6 +140,8 @@ Dodirnite gumb **Potpuna sinkronizacija** na dnu zaslona i **U redu**. Baza poda
 
 **AAPS** učitava vaše podatke iz Nightscouta. Kada završi, dnevnik prikazuje **Full sync finished**.
 
+Potpuna sinkronizacija preuzima samo podatke koje je u Nightscout zapisao glavni uređaj s **AAPS-om**. Ako u dnevniku piše „*No records of an AAPS master found, only food is taken*“, pogledajte [Potpuna sinkronizacija ne učitava ništa ili samo hranu](#troubleshooting-nsclient-full-sync-nothing).
+
 ![Dnevnik NSClientV3 s Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

@@ -1,6 +1,6 @@
 # Kur gauti pagalbos?
 
-## Įstrigau. Ką daryti? Who can I ask?
+## Įstrigau. Ką daryti? Ko galiu paklausti?
 
 Šis projektas remiasi savanorių darbu. Kad žmonės, kurie geranoriškai padeda kitiems, negaištų laiko be reikalo, pagalbos prašymams taikomos kelios taisyklės:
 
@@ -47,7 +47,7 @@ Atkreipkite dėmesį, kad Facebook neseniai pašalino išorines nuorodas, bendri
 * [NightscoutDE Facebook grupė](https://www.facebook.com/groups/nightscoutDE/)
 * [Looped-DE](https://www.facebook.com/groups/loopedDE/)
 
-### Netherlands
+### Nyderlandai
 
 * [Looped-NL-BE](https://www.facebook.com/groups/117102135652893): olandiškai kalbantys OpenAPS, Loop ir AndroidAPS naudotojai
 * [CGM in the cloud Nederlands](https://www.facebook.com/groups/1764754560436596)
@@ -60,10 +60,10 @@ Atkreipkite dėmesį, kad Facebook neseniai pašalino išorines nuorodas, bendri
 
 * [AndroidAPS Polska](https://www.facebook.com/groups/aapspl): lenkų AAPS bendruomenė ir diabeto pagalbos grupė
 
-### Sweden
+### Švedija
 
 * [Looped Sweden](https://www.facebook.com/groups/661514380864081/) (Švedijoje gyvenantys OpenAPS, Loop ir AndroidAPS naudotojai)
 
-### UK
+### Jungtinė Karalystė
 
 * [Looped UK](https://www.facebook.com/groups/LoopedUK/) (Jungtinėje Karalystėje gyvenantys OpenAPS, Loop ir AndroidAPS naudotojai)

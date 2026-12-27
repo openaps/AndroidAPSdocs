@@ -511,7 +511,7 @@ Obrazovka pumpy DASH zobrazuje hladinu takto:
 
 Ďalšia poznámka:
   * **SMS** – V odpovediach SMS vracia hodnotu, alebo 50+U, keď je to viac ako 50 jednotiek.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** – Pri viac ako 50 jednotkách nahráva 50 jednotiek s označením *50+ U*: Nightscout zobrazuje *50+ U*. Aplikácie, ktoré čítajú iba číslo, zobrazujú 50.
 
 (omnipod-dash-troubleshooting)=
 

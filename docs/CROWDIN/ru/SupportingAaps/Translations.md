@@ -21,7 +21,7 @@
     
        ![Click translate all](../images/translations-click-translate-all.png)
     
-    * If you want to translate an individual file please search for the file via search dialog or tree structure and click on the filename to start the translation work on strings in that file.
+    * Если вы хотите перевести какой-то конкретный файл - найдите его с помощью поля для поиска или в структуре файлов, нажмите на него и начните переводить строчку за строчкой.
     
        ![Click strings.xml](../images/translations-click-strings.png)
     
@@ -68,7 +68,7 @@
     
     ![Translation docs](../images/translation_WikiTranslate.png)
     
-    * A translated page will not be published in docs before 
+    * Переведенная страница не будет опубликована до тех пор, пока 
     
         1. перевод не будет проверен корректором
     

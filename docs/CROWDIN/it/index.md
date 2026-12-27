@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Controlla le [Note di rilascio](#latestrelease) per vedere le novità e segui le istruzioni del [manuale di aggiornamento](./Maintenance/UpdateToNewVersion.md) per aggiornare.
+30 novembre 2026: è uscita la versione 4.0.1. Controlla le [Note di rilascio](#latestrelease) per vedere le novità e segui le istruzioni del [manuale di aggiornamento](./Maintenance/UpdateToNewVersion.md) per aggiornare.
 
 ```
 
@@ -69,7 +69,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 
 ## Indice della documentazione di AAPS
 
-### Using this documentation
+### Usare questa documentazione
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Per iniziare
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Creare l'app
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Configurare il server di report
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Configurare AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Vita quotidiana con AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Funzioni remote di AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Smartwatch Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Manutenzione di AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Aiuto & risoluzione problemi
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Opzioni avanzate di AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Come sostenere AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Non usare **AAPS** se prendi inibitori dell'SGLT-2 (gliflozine), perché abbassa
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Risorse
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

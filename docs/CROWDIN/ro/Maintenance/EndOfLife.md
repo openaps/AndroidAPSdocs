@@ -1,40 +1,40 @@
-# End of life
+# Sfârșitul duratei de viață
 
-Even if your current AAPS system works exactly the way you like, upgrading is still worth it because newer releases bring safety fixes and bug corrections you may never notice until they matter, keep compatibility with new phone OS versions, CGM apps, pump firmware and Nightscout changes, add algorithm improvements and features that have been tested by the wider community, and ensure you stay on a version that is still supported and that others can actually help you troubleshoot. Some previous AAPS versions deliberately have no expiration date so they can keep working on older Android versions, so the lack of an expiration warning is not a sign that your version is still up to date or supported.
+Chiar dacă sistemul dumneavoastră AAPS actual funcționează exact așa cum doriți, actualizarea merită, deoarece versiunile noi aduc remedieri de siguranță și corecții de erori pe care s-ar putea să nu le observați până când contează, mențin compatibilitatea cu versiunile noi de sistem de operare ale telefonului, cu aplicațiile CGM, cu firmware-ul pompelor și cu modificările Nightscout, adaugă îmbunătățiri ale algoritmului și funcții testate de comunitatea largă și vă asigură că rămâneți pe o versiune care este încă acceptată și la depanarea căreia vă pot ajuta și alții. Unele versiuni AAPS anterioare nu au în mod deliberat o dată de expirare, pentru a putea funcționa în continuare pe versiuni Android mai vechi, deci lipsa unui avertisment de expirare nu înseamnă că versiunea dumneavoastră este actualizată sau acceptată.
 
-Each AAPS version can have an end date. După această dată, AAPS poate [limita bucla](#version-enforcement). AAPS vă avertizează înainte ca o versiune să expire. Plan to update before the end date, and follow the [update guide](UpdateToNewVersion.md).
+Fiecare versiune AAPS poate avea o dată de încheiere. După această dată, AAPS poate [limita bucla](#version-enforcement). AAPS vă avertizează înainte ca o versiune să expire. Planificați actualizarea înainte de data de încheiere și urmați [ghidul de actualizare](UpdateToNewVersion.md).
 
-## How to use this page
+## Cum se folosește această pagină
 
-1. În AAPS, deschideți **meniul** (☰) din stânga sus și alegeți **Despre**. You will see your AAPS version there.
-2. Find the same version in the first table below. Read the end date next to it. Datele sunt scrise în formatul **an-lună-zi**. De exemplu, `2026-10-30` înseamnă 30 octombrie 2026.
-3. Check the [Release Notes](ReleaseNotes.md) and the [update guide](UpdateToNewVersion.md) before you update. Versiunea pe care o puteți folosi depinde și de versiunea Android a telefonului dumneavoastră.
+1. În AAPS, deschideți **meniul** (☰) din stânga sus și alegeți **Despre**. Acolo veți vedea versiunea dumneavoastră AAPS.
+2. Găsiți aceeași versiune în primul tabel de mai jos. Citiți data de încheiere de lângă ea. Datele sunt scrise în formatul **an-lună-zi**. De exemplu, `2026-10-30` înseamnă 30 octombrie 2026.
+3. Consultați [Note de lansare](ReleaseNotes.md) și [ghidul de actualizare](UpdateToNewVersion.md) înainte de a actualiza. Versiunea pe care o puteți folosi depinde și de versiunea Android a telefonului dumneavoastră.
 
-The table does not show an end date for every AAPS version. If your version is missing, its end date may not have been set yet. This does not mean it will be supported forever.
+Tabelul nu arată o dată de încheiere pentru fiecare versiune AAPS. Dacă versiunea dumneavoastră lipsește, este posibil ca data ei de încheiere să nu fi fost stabilită încă. Aceasta nu înseamnă că va fi acceptată pentru totdeauna.
 
-## AAPS version end dates
+## Datele de încheiere ale versiunilor AAPS
 
-<div id="aaps-eol-status" role="status" aria-live="polite">Loading AAPS version data…</div>
+<div id="aaps-eol-status" role="status" aria-live="polite">Se încarcă datele versiunilor AAPS…</div>
 <noscript>
   Activați JavaScript pentru a vedea tabelele.
 </noscript>
 
 <div id="aaps-eol-versions" class="wy-table-responsive" hidden>
   <table>
-    <thead><tr><th scope="col">AAPS version</th><th scope="col">End date</th></tr></thead>
+    <thead><tr><th scope="col">Versiunea AAPS</th><th scope="col">Data de încheiere</th></tr></thead>
     <tbody></tbody>
   </table>
 </div>
 
 ## Nivelurile API Android
 
-Android gives each system version an **API level**, which is a number used by apps. De exemplu, nivelul API 30 este Android 11. The table below uses API levels from AAPS version data. Versiunea AAPS din fiecare rând este valoarea listată pentru nivelul API afișat. Aceasta nu este o listă completă a versiunilor pe care le puteți instala.
+Android atribuie fiecărei versiuni de sistem un **nivel API**, adică un număr folosit de aplicații. De exemplu, nivelul API 30 este Android 11. Tabelul de mai jos folosește nivelurile API din datele versiunilor AAPS. Versiunea AAPS din fiecare rând este valoarea listată pentru nivelul API afișat. Aceasta nu este o listă completă a versiunilor pe care le puteți instala.
 
 Pentru a alege o versiune AAPS potrivită telefonului dumneavoastră, folosiți [indicațiile despre versiunea Android din Notele de lansare](#maintenance-android-version-aaps-version).
 
 <div id="aaps-eol-android" class="wy-table-responsive" hidden>
   <table>
-    <thead><tr><th scope="col">Android API level</th><th scope="col">AAPS version listed</th></tr></thead>
+    <thead><tr><th scope="col">Nivelul API Android</th><th scope="col">Versiunea AAPS listată</th></tr></thead>
     <tbody></tbody>
   </table>
 </div>
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     ]));
     status.remove();
   } catch {
-    status.textContent = 'Nu s-au putut încărca datele despre versiunile AAPS. Please try again later.';
+    status.textContent = 'Nu s-au putut încărca datele despre versiunile AAPS. Vă rugăm să încercați din nou mai târziu.';
   }
 });
 </script>

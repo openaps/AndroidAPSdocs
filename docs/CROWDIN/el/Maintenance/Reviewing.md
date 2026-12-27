@@ -173,7 +173,7 @@ HbA1c: η εκτίμηση της γλυκοζυλιωμένης αιμοσφα�
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-Αυτή η καρτέλα δείχνει όλες τις σημειώσεις και τις καταχωρήσεις careportal που έχουν καταγραφεί στο Nightscout.
+Αυτή η καρτέλα δείχνει όλες τις σημειώσεις και τις καταχωρίσεις Careportal που καταγράφηκαν στο **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Τρόπος λειτουργίας

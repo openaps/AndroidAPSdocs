@@ -133,7 +133,7 @@
 
 Полезные ссылки на известные проблемы с CGM и способы их решения.
 
-* [General](#general-cgm-troubleshooting)
+* [Общие замечания](#general-cgm-troubleshooting)
 * [Dexcom G6](#DexcomG6-troubleshooting-g6)
 * [Libre 2 с Minimal Looper](#minimallooper-troubleshooting)
 * [Libre 3](#libre3-experiences-and-troubleshooting)

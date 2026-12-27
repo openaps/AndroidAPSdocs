@@ -46,28 +46,28 @@ Atkreipkite dėmesį į šiuos apribojimus:
 
 Šiuo metu tvarkyklė palaiko šias Combo kalbas. (Tai nesusiję su AAPS kalba – tai kalba, rodoma pačios Combo LCD ekrane.)
 
-* English
-* Spanish
-* French
-* Italian
-* Russian
-* Turkish
-* Polish
-* Czech
+* Anglų
+* Ispanų
+* Prancūzų
+* Italų
+* Rusų
+* Turkų
+* Lenkų
+* Čekų
 * Vengrų
-* Slovak
-* Romanian
+* Slovakų
+* Rumunų
 * Kroatų
-* Dutch
-* Greek
+* Olandų
+* Graikų
 * Suomių
 * Norvegų
-* Portuguese
-* Swedish
+* Portugalų
+* Švedų
 * Danų
-* German
+* Vokiečių
 * Slovėnų
-* Lithuanian
+* Lietuvių
 
 **Svarbu**: jei jūsų pompoje nustatyta kalba, kurios šiame sąraše nėra, susisiekite su kūrėjais ir nustatykite pompoje vieną iš šio sąrašo kalbų. Kitaip tvarkyklė neveiks tinkamai.
 
@@ -79,16 +79,16 @@ Labai svarbu įsitikinti, kad baterijos optimizavimas išjungtas. AAPS pati apti
 
 * Sukonfigūruokite pompą programa Accu-Chek 360 Configuration Software. Jei šios programos neturite, susisiekite su Accu-Chek pagalbos linija. Registruotiems naudotojams jie paprastai atsiunčia kompaktinį diską su „360° Pump Configuration Software“ ir SmartPix USB–infraraudonųjų spindulių jungties prietaisą (tinka ir Realtyme prietaisas, jei jį turite).
 
-  - **Required settings** (marked green in screenshots):
+  - **Privalomi nustatymai** (pažymėti žaliai ekrano nuotraukose):
 
      * Nustatykite arba palikite meniu konfigūraciją „Standard“. Tada pompoje matysite tik palaikomus meniu ir veiksmus, o nepalaikomi bus paslėpti (ištęstas / daugiabangis bolusas, keli bazės profiliai). Jie riboja ciklo veikimą, jei yra naudojami, nes tada ciklas negali saugiai veikti.
      * Patikrinkite, kad _Quick Info Text_ būtų nustatytas „QUICK INFO“ (be kabučių, rasite skiltyje _Insulin Pump Options_).
      * Nustatykite TBR _Maximum Adjustment_ (didžiausias laikinos bazės pokytis) į 500 %
-     * Disable _Signal End of Temporary Basal Rate_
-     * Set TBR _Duration increment_ to 15 min
+     * Išjunkite _Signal End of Temporary Basal Rate_
+     * TBR _Duration increment_ nustatykite 15 min
      * Įjunkite Bluetooth
 
-  - **Recommended settings** (marked blue in screenshots)
+  - **Rekomenduojami nustatymai** (pažymėti mėlynai ekrano nuotraukose)
 
      * Nustatykite pageidaujamą senkančio rezervuaro perspėjimą
      * Kad išvengtumėt programos klaidų, nustatykite maksimalų boluso kiekį, atsižvelgdami į savo terapijos ypatumus
@@ -98,11 +98,11 @@ Labai svarbu įsitikinti, kad baterijos optimizavimas išjungtas. AAPS pati apti
 
   ![Naudotojo meniu nustatymų ekrano nuotrauka](../images/combo/combo-menu-settings.png)
 
-  ![Screenshot of TBR settings](../images/combo/combo-tbr-settings.png)
+  ![Laikinos bazės nustatymų ekrano nuotrauka](../images/combo/combo-tbr-settings.png)
 
-  ![Screenshot of bolus settings](../images/combo/combo-bolus-settings.png)
+  ![Bolusų nustatymų ekrano nuotrauka](../images/combo/combo-bolus-settings.png)
 
-  ![Screenshot of insulin cartridge settings](../images/combo/combo-insulin-settings.png)
+  ![Rezervuaro nustatymų ekrano nuotrauka](../images/combo/combo-insulin-settings.png)
 
 ## Tvarkyklės įjungimas ir susiejimas su Combo
 
@@ -144,7 +144,7 @@ Labai svarbu įsitikinti, kad baterijos optimizavimas išjungtas. AAPS pati apti
 
 * Kai parodoma **Combo sėkmingai susieta**, spauskite **OK**. Grįžtate į pompos ekraną, kuriame dabar rodoma pompos būsena (žr. [Accu-Chek Combo pompos ekrano turinys](#combov2-tab-contents) toliau). Mygtuką **Susiejimas** pakeičia mygtukas **Atsieti**.
 
-* Kad patikrintumėte nustatymus (saugumo dėlei pompa turi būti **atjungta** nuo kaniulės!), per AAPS nustatykite 500 % laikiną bazę 15 min ir suleiskite bolusą. Dabar pompoje turi veikti laikina bazė, o pompos istorijoje turi būti bolusas. AAPS should also show the active TBR and delivered bolus.
+* Kad patikrintumėte nustatymus (saugumo dėlei pompa turi būti **atjungta** nuo kaniulės!), per AAPS nustatykite 500 % laikiną bazę 15 min ir suleiskite bolusą. Dabar pompoje turi veikti laikina bazė, o pompos istorijoje turi būti bolusas. AAPS taip pat turi rodyti aktyvią laikiną bazę ir suleistą bolusą.
 
 * Combo pompoje rekomenduojama įjungti klaviatūros užraktą, kad bolusų nebūtų galima leisti iš pompos, ypač jei pompą naudojote anksčiau ir buvote įpratę naudoti funkciją „quick bolus“ (greitasis bolusas).
 
@@ -233,7 +233,7 @@ Perspėjimų, kurie atsiranda, kai tvarkyklė neprisijungusi prie Combo, tvarkyk
 
 * Atminkite, kad tai nėra paruoštas produktas. Ypač pradžioje naudotojas turi stebėti ir suprasti sistemą, jos apribojimus ir tai, kaip ji gali sutrikti. Primygtinai rekomenduojama NENAUDOTI šios sistemos, jei ja besinaudojantis asmuo negali visiškai suprasti sistemos.
 * Dėl to, kaip veikia Combo nuotolinis valdymas, kai kurie veiksmai (ypač bazės profilio nustatymas) yra lėti, palyginti su kitomis pompomis. Tai nemalonus Combo apribojimas, kurio išspręsti neįmanoma.
-* Don't set or cancel a TBR on the pump. Laikinas bazes valdo ciklas, ir kitaip jis negali patikimai veikti, nes neįmanoma nustatyti, kada prasidėjo laikina bazė, kurią naudotojas nustatė pompoje.
+* Nenustatykite ir neatšaukite laikinos bazės pačioje pompoje. Laikinas bazes valdo ciklas, ir kitaip jis negali patikimai veikti, nes neįmanoma nustatyti, kada prasidėjo laikina bazė, kurią naudotojas nustatė pompoje.
 * Nespauskite jokių pompos mygtukų, kol AAPS bendrauja su pompa (kol pompa prijungta prie AAPS, pompoje rodomas Bluetooth ženklas). Taip nutrauksite Bluetooth ryšį. Darykite tai tik tada, jei kyla problemų prisijungiant (žr. [skyrių „Prieš pradedant“ aukščiau](#combov2-before-you-begin)).
 * Nespauskite jokių mygtukų, kol pompa leidžia bolusą. Ypač nebandykite mygtukais patvirtinti perspėjimų. Kodėl taip yra, plačiau paaiškinta [skyriuje apie perspėjimus](#combov2-alerts).
 

@@ -8,17 +8,17 @@ Aceasta este o listă cu unele pompe de pe piață, stadiul suportului lor în a
 
 ## Pompe în faza de integrare în AAPS
 
-**Coming soon:** drivers for these pumps are in development and already running in test builds.
+**În curând:** driverele pentru aceste pompe sunt în dezvoltare și funcționează deja în versiunile de test.
 
 Omnipod 5 ([Pagina de pornire](https://www.omnipod.com/))
 
-![Omnipod 5 driver in development](../images/future-pumps/omnipod5-driver.png)
+![Driver Omnipod 5 în dezvoltare](../images/future-pumps/omnipod5-driver.png)
 
-See [Omnipod 5](../CompatiblePumps/Omnipod5.md) for how the driver in development works.
+Vedeți [Omnipod 5](../CompatiblePumps/Omnipod5.md) pentru modul în care funcționează driverul aflat în dezvoltare.
 
 Tandem: t:Mobi ([Pagina de pornire](https://www.tandemdiabetes.com/))
 
-![Tandem t:Mobi driver in development](../images/future-pumps/tandem-mobi-driver.png)
+![Driver Tandem t:Mobi în dezvoltare](../images/future-pumps/tandem-mobi-driver.png)
 
 ## Pompe care pot fi folosite în buclă
 
@@ -30,21 +30,21 @@ Tandem: t:Mobi ([Pagina de pornire](https://www.tandemdiabetes.com/))
 
 ### Tandem: t:slim X3 ([Pagina de pornire](https://www.tandemdiabetes.com/about-us/pipeline))
 
-**Loop status:** Possible future Loop candidate. The hope is that t:slim X3 will allow full control from a phone, which would enable AAPS support, but the timeline and features are still unknown.
+**Stare buclă:** posibil viitor candidat pentru buclă. Se speră că t:slim X3 va permite controlul complet de pe un telefon, ceea ce ar face posibil suportul AAPS, dar calendarul și funcțiile sunt încă necunoscute.
 
 **Cerință hardware pentru AAPS:** Nici una. Se așteaptă să aibă Bluetooth.
 
-**Comments:** Not yet released. t:slim X3 appears to be repeatedly deprioritized on Tandem's roadmap in favour of t:Mobi (including a tubeless version) and Sigi (their patch pump).
+**Comentarii:** Încă nelansată. t:slim X3 pare să fie amânată în mod repetat în planurile Tandem, în favoarea t:Mobi (inclusiv o versiune fără tub) și Sigi (pompa lor patch).
 
 ### Twiist ([Pagina de pornire](https://www.twiist.com/))
 
-**Loop status:** Loop candidate.
+**Stare buclă:** candidat pentru buclă.
 
 **Cerință hardware pentru AAPS:** Nici una. Are Bluetooth.
 
 ### Pompă de insulină Willcare ([Pagina de pornire](http://shinmyungmedi.com/en/))
 
-**Loop status:** At the moment it is not a Loop candidate, but their staff contacted us and they are interested in making the pump loopable (it seems to be missing only the get/set profile commands).
+**Stare buclă:** Momentan nu este un candidat pentru buclă, dar personalul lor ne-a contactat și sunt interesați să facă pompa compatibilă cu bucla (se pare că lipsesc doar comenzile de citire/setare a profilului).
 
 **Cerință hardware pentru AAPS:** Nici una. Se pare că are Bluetooth.
 
@@ -52,11 +52,11 @@ Tandem: t:Mobi ([Pagina de pornire](https://www.tandemdiabetes.com/))
 
 ### Ypsopump ([Pagina de pornire](https://www.ypsomed.com/))
 
-**Loop status:** Loop candidate. The pump's Bluetooth protocol has been reverse-engineered by the community, so communicating with it is possible in principle.
+**Stare buclă:** candidat pentru buclă. Protocolul Bluetooth al pompei a fost descifrat prin inginerie inversă de comunitate, deci comunicarea cu ea este posibilă în principiu.
 
 **Cerință hardware pentru AAPS:** Nici una. Are Bluetooth.
 
-**Comments:** The Ypsopump protects its Bluetooth communication with heavy third-party encryption. Working with it is technically demanding, which makes building and maintaining a reliable driver hard. There is no production-ready AAPS driver yet.
+**Comentarii:** Ypsopump își protejează comunicarea Bluetooth cu o criptare puternică, realizată de o terță parte. Lucrul cu ea este dificil din punct de vedere tehnic, ceea ce face greu de construit și de întreținut un driver fiabil. Nu există încă un driver AAPS gata pentru utilizare.
 
 ## Pompe care nu se mai vând (companii care nu mai funcționează)
 
@@ -78,7 +78,7 @@ Tandem: t:Mobi ([Pagina de pornire](https://www.tandemdiabetes.com/))
 
 ### Tandem: t:slim X2 ([Pagina de pornire](https://www.tandemdiabetes.com/))
 
-**Comentarii:** Protocolul Bluetooth Tandem a fost descifrat prin inginerie inversă, dar pe t:slim X2 se pot administra doar bolusuri — administrarea bazalei nu poate fi controlată — deci nu poate fi folosită în siguranță pentru buclă. This is unlikely to change unless Tandem allows full control of the X2 from a phone, which would more probably arrive with the t:slim X3 instead.
+**Comentarii:** Protocolul Bluetooth Tandem a fost descifrat prin inginerie inversă, dar pe t:slim X2 se pot administra doar bolusuri — administrarea bazalei nu poate fi controlată — deci nu poate fi folosită în siguranță pentru buclă. Este puțin probabil să se schimbe acest lucru, decât dacă Tandem permite controlul complet al X2 de pe un telefon, ceea ce ar veni mai probabil odată cu t:slim X3.
 
 ### Accu-Chek Solo
 

@@ -58,7 +58,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 - [כמה זמן זה ייקח?](#preparing-how-long-will-it-take)
 - [הגדרות NSClient בהעדפות](#Preferences-nsclient).
 - [קווי תחזית במסך הסקירה של AAPS](#aaps-screens-prediction-lines) לכותרת ברמה 4
-- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
+- [צילומי מסך](../DailyLifeWithAaps/AapsScreens.md)
 - [צילום מסך של הגרף הראשי](#aaps-screens-main-graph) לכותרת ברמה 3
 - [תכונות OpenAPS](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
 - [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)

@@ -6,11 +6,11 @@
 
 Nightscout הוא שרת הדיווח והניטור של **AAPS**: **AAPS** מעלה אליו את הנתונים שלכם, ואתם או המטפלים שלכם צופים בהם באתר Nightscout או באפליקציות מעקב. האתר שומר את הנתונים הרפואיים, הפרופילים והטיפולים שלכם, ולכן כדאי לחשוב על אבטחת אתר ה-Nightscout שלכם.
 
-ב-**AAPS** 4, שליטה מרחוק לא עוברת דרך אתר Nightscout. כאשר השליטה ממכשיר לקוח מופעלת ([מצב מוקשח](#client-master-control-hardened-mode)), טיפולים או יעדים שמוזנים ישירות ב-Nightscout **לא מוחלים** על ידי **AAPS**. במקום זאת, פקודות מרחוק מגיעות מ-**AAPSClient** מצומד - ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control).
+ב-**AAPS** 4, שליטה מרחוק לא עוברת דרך אתר Nightscout. טיפולים או יעדים שהוקלדו ישירות ב-Nightscout **לא מוחלים** על ידי **AAPS** (ראו [מה המכשיר הראשי לוקח מ-Nightscout](#client-master-control-hardened-mode)). במקום זאת, פקודות מרחוק מגיעות מ-**AAPSClient** מצומד - ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](#client-master-control).
 
 יש לנקוט זהירות מרבית אם Nightscout משמש כמקור ערכי הסוכר של AAPS.
 
-### Nightscout settings
+### הגדרות Nightscout
 
 ניתן למנוע גישה ציבורית לאתר Nightscout שלכם באמצעות [תפקידי אימות](https://nightscout.github.io/nightscout/security): ודאו שאתם משתפים את ה־URL רק עם אסימון `readable`, ולעולם לא עם אסימון `admin`.
 
@@ -18,27 +18,14 @@ Nightscout הוא שרת הדיווח והניטור של **AAPS**: **AAPS** מ�
 
 (Nightscout-aaps-settings)=
 
-### AAPS settings
+### הגדרות AAPS
 
-קבלת נתונים מ-Nightscout (שינויי פרופיל, טיפולים, ...) היא אופציונלית וכבויה כברירת מחדל. המתגים שמתוארים למטה מוסתרים כאשר השליטה ממכשיר לקוח מופעלת (מצב מוקשח) וב[מצב פשוט](#preferences-simple-mode).
+החל מ-**AAPS** 4.0.2 אין הגדרות למה ש-**AAPS** שולח ל-Nightscout או לוקח ממנו:
 
-* ניתן להגיע להגדרות **סנכרון** של התוסף NSClientV3 באחת משתי הדרכים: 1) **הגדרות** (סמל גלגל השיניים במסך הראשי) -> **NSClientV3** -> **סנכרון**, או 2) **הגדרות תצורה** (תפריט ☰) -> **תקשורת** -> "**הגדרות**" תחת NSClientV3.
-* יש להפעיל את "העלאת נתונים ל־Nightscout".
-* "העלאת נתוני סוכר ל־Nightscout" נמצא בהגדרות של מקור ערכי הסוכר שלכם (**הגדרות תצורה ← מקור ערכי הסוכר ← הגדרות**). יש להפעיל אותו, אלא אם Nightscout הוא מקור ערכי הסוכר של AAPS: במקרה כזה **אין** להפעיל אותו.
-* אין להפעיל את "קבלת נתוני CGM מ־Nightscout" אלא אם Nightscout הוא מקור ערכי הסוכר שלכם.
+* **AAPS** מעלה את כל הנתונים שלו ל-Nightscout, כולל ערכי הסוכר. אם Nightscout הוא מקור ערכי הסוכר שלכם, ערכי הסוכר לא מועלים שוב.
+* **AAPS** לוקח מ-Nightscout רק ערכי סוכר (כאשר Nightscout הוא מקור ערכי הסוכר שלכם), את רשימת המזון ואת הנתונים של **סנכרון מלא** (רק מה שמכשיר **AAPS** ראשי כתב). שינויי פרופיל, טיפולים ויעדים זמניים שהוזנו ב-Nightscout אינם בשימוש.
 
-#### אין לסנכרן מ־Nightscout
-
-השארת כל האפשרויות "קבלת … מ-Nightscout" כבויות מבטיחה ש-AAPS לא ישתמש באף שינוי שמגיע מ-Nightscout:
-
-![העלאה ל־Nightscout בלבד](../images/preferences/settings_nsclient_sync.png)
-
-#### קבלת שינויים מ־Nightscout
-
-הפעלת האפשרויות האלה מאפשרת לשנות הגדרות של AAPS דרך Nightscout, למשל שינויים בפרופילים והחלפת פרופיל, יעדים זמניים והוספת פחמימות, ש-AAPS יביא בחשבון. הן מוצגות רק כאשר השליטה ממכשיר לקוח והמצב הפשוט כבויים.  
-שימו לב שטיפולי אינסולין ישמשו רק לחישובים, כמו "לא לתת בולוס, רק לרשום".
-
-![אפשרויות הקבלה מ-Nightscout מופעלות](../images/NSsafety3.png)
+לפרטים, ראו [מה המכשיר הראשי לוקח מ-Nightscout](#client-master-control-hardened-mode).
 
 ### הגדרות אבטחה נוספות
 
@@ -48,7 +35,7 @@ Nightscout הוא שרת הדיווח והניטור של **AAPS**: **AAPS** מ�
 
 ## הגדרה ידנית של Nightscout
 
-ההנחה היא שכבר יש לכם אתר Nightscout. אם אין, בקרו בדף [Nightscout](http://nightscout.github.io/nightscout/new_user/) לקבלת הוראות התקנה מלאות. ההוראות שלמטה הן הגדרות שתצטרכו להוסיף גם לאתר Nightscout שלכם. אתר Nightscout שלכם צריך להיות לפחות בגרסה 15, לכן יש לוודא שאתם מריצים את [הגרסה האחרונה](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), אחרת תקבלו הודעת שגיאה באפליקציית AAPS.
+ההנחה היא שכבר יש לכם אתר Nightscout. אם אין, בקרו בדף [Nightscout](http://nightscout.github.io/nightscout/new_user/) לקבלת הוראות התקנה מלאות. ההוראות שלמטה הן הגדרות שתצטרכו להוסיף גם לאתר Nightscout שלכם. אתר ה-Nightscout שלכם צריך להיות לפחות בגרסה 15.0.9 (עבור **AAPS** 4.0.2 ומעלה), לכן ודאו שאתם מריצים את [הגרסה העדכנית ביותר](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version). אחרת תתקבל הודעת שגיאה באפליקציית AAPS שלכם.
 
 * [ערכו את המשתנים שלכם](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

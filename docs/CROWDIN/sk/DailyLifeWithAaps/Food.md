@@ -1,5 +1,5 @@
-(food)=
-# Jedlo (vaša databáza jedál)
+(food)= (food-your-food-database)=
+# Databáza jedál
 
 Databáza **Jedlo** je váš osobný zoznam uložených jedál. Každý záznam obsahuje **sacharidy** jedla (a voliteľne aj tuky, bielkoviny, energiu a kategóriu). Jedlá, ktoré jete často, tak máte na jednom mieste a bolus môžete spustiť z uloženého jedla s už vyplnenými sacharidmi.
 
@@ -47,10 +47,7 @@ Polia sú:
 
 Ťuknutím na **Uložiť** jedlo uložíte, ťuknutím na **Zrušiť** zmeny zahodíte. Pri úprave existujúceho jedla má editor aj tlačidlo **Vymazať**.
 
-```{admonition} Deleting is undoable
-:class: note
-Po vymazaní jedla sa zobrazí správa **„Jedlo odstránené“** s akciou **Krok späť**, takže omylom vymazané jedlo ľahko obnovíte.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS** pred vymazaním jedla požiada o potvrdenie. Vymazanie sa nedá vrátiť späť. (**AAPS** 4.0.1 a starší vymaže jedlo hneď a zobrazí akciu **Krok späť**.)
 
 ---
 
@@ -67,16 +64,24 @@ Uložené množstvo **sacharidov** jedla sa odovzdá priamo do kalkulačky – *
 
 ## Odkiaľ jedlá pochádzajú (synchronizácia s Nightscoutom)
 
-Databáza jedál sa zdieľa cez **Nightscout**, ale **iba jedným smerom**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Sťahovanie:** **AAPS** **načítava** jedlá z **databázy jedál** vašej stránky Nightscout a miestny zoznam s ňou udržiava synchronizovaný. Prebieha to ako súčasť synchronizácie NSClient, takže spárovaný **klient/sledujúci** má nakoniec tiež rovnaké jedlá.
-- **Nahrávanie:** **AAPS** **neodosiela** jedlá **do** Nightscoutu – NSClient nepodporuje nahrávanie záznamov jedál. Jedlá, ktoré vytvoríte alebo upravíte **v AAPS**, preto zostanú **v danom zariadení** a neprenesú sa do Nightscoutu ani do vašich ďalších zariadení.
+Zoznam jedál sa zdieľa cez **Nightscout**, a to **oboma smermi**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Z Nightscoutu:** jedlo pridané alebo zmenené v Nightscoute sa do **AAPS** dostane samo. **Úplná synchronizácia** nie je potrebná.
+- **Do Nightscoutu:** hlavný telefón nahráva jedlá, ktoré v **AAPS** pridáte, zmeníte alebo vymažete. Je to jediný telefón, ktorý zapisuje jedlá do Nightscoutu.
+- **Na spárovanom AAPSClient:** klient s rolou **Opatrovateľ** alebo vyššou mení jedlá cez hlavný telefón. Ak klient nie je spárovaný, nemôže sa spojiť s hlavným telefónom alebo má nižšiu rolu, jeho zoznam jedál je iba na čítanie a obrazovka ukáže dôvod. V zozname môžete naďalej hľadať a používať tlačidlo kalkulačky.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Keďže jedlá sa **iba sťahujú**, jeden zoznam jedál pre váš telefón, vaše zariadenie sledujúceho/[klienta](../RemoteFeatures/ClientMasterControl.md) a zvyšok vašej zostavy môžete zdieľať tak, že ho budete spravovať v **Nightscoute** (v jeho vstavanom editore jedál). **AAPS** si tieto záznamy stiahne. Jedlo pridané iba v **AAPS** je miestne pre dané zariadenie – a zostane tam: sťahovanie páruje záznamy z Nightscoutu podľa ich ID v Nightscoute, takže tieto záznamy pridáva a aktualizuje, ale nikdy neprepíše ani neodstráni jedlo, ktoré ste vytvorili miestne (jedlo sa odstráni iba vtedy, keď sa jeho kópia v Nightscoute vymaže v Nightscoute).
+Jedlo, ktoré vymažete v Nightscoute, môže v hlavnom telefóne zostať. Vymažte ho v **AAPS**, tým sa odstráni aj z Nightscoutu.
+```
 
-Databáza jedál tiež **nie je** súčasťou podpísaného ovládacieho kanála master ↔ klient – prenáša sa iba ako dáta Nightscoutu.
+Na to je potrebný Nightscout **15.0.9** alebo novší, pozrite [Jedlá sa zdieľajú cez Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+Zoznam jedál sa načíta z Nightscoutu iba pri **úplnej synchronizácii**. Jedlá, ktoré pridáte alebo zmeníte v **AAPS**, zostanú iba v tomto telefóne. Ak chcete mať vo všetkých telefónoch rovnaký zoznam, upravujte ho v editore jedál v Nightscoute.
 ```
 
 ---
@@ -93,7 +98,7 @@ Databáza jedál je funkcia **telefónu** – na **hodinkách s Wear OS** nie je
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

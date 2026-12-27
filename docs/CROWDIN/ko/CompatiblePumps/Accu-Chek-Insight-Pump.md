@@ -164,7 +164,7 @@ Roche는 당뇨 제품을 Accu-Chek SmartGuide CGM에 다시 집중하기 위해
 
 루프 사용 시 Insight의 배터리 수명은 10일에서 14일이며, 최대 20일입니다. 이 내용을 보고한 사용자는 Energizer 리튬 배터리를 사용합니다.
 
-The Insight pump has a small internal battery to keep essential functions like the clock running while you are changing the removable battery. If changing the battery takes too long, this internal battery may run out of power, the clock will reset, and you will be asked to enter a new time and date after inserting a new battery. 이런 경우 올바른 시간을 정확히 알 수 없으므로, 배터리 교체 전에 AAPS에 기록된 모든 항목은 더 이상 계산에 포함되지 않습니다.
+Insight 펌프에는 배터리를 교체하는 동안 시계 작동과 같은 필수 기능을 유지하는 작은 내부 배터리가 있습니다. 배터리 교체 시간이 오래 걸리면 이 내장 배터리가 소진되고 시계가 재설정되며 새 배터리를 넣은 후 새 시간과 날짜를 입력하라는 메시지가 표시됩니다. 이런 경우 올바른 시간을 정확히 알 수 없으므로, 배터리 교체 전에 AAPS에 기록된 모든 항목은 더 이상 계산에 포함되지 않습니다.
 
 (Accu-Chek-Insight-Pump-insight-specific-errors)=
 
@@ -178,7 +178,7 @@ The Insight pump has a small internal battery to keep essential functions like t
 
 **AAPS**가 연결을 설정하는 동안 Insight 펌프가 응답하지 않을 때가 있습니다. 그러면 **AAPS**에 "핸드셰이크 중 시간 초과 - 블루투스 재설정" 알림이 표시됩니다.
 
-![Insight Reset Bluetooth](../images/Insight_ResetBT.png)
+![Insight 블루투스 재설정](../images/Insight_ResetBT.png)
 
 이 경우 펌프와 휴대폰 모두에서 블루투스를 약 10초 동안 끈 다음 다시 켜십시오.
 

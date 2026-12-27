@@ -397,7 +397,7 @@ Najpierw spróbuj przycisku **Resetuj RileyLink** na ekranie pompy (zobacz stron
 
 #### Leczenie wprowadzone na stronie Nightscout nie jest stosowane
 
-To [tryb silniejszych zabezpieczeń](#client-master-control-hardened-mode). Gdy sterowanie z urządzenia opiekuna jest włączone — w Trybie uproszczonym zawsze — **AAPS** przyjmuje zmiany tylko ze sparowanych urządzeń opiekuna, a nie ze strony Nightscout ani z innych aplikacji. Wprowadzaj je zamiast tego w sparowanym **AAPSClient**.
+**AAPS** przyjmuje zmiany tylko od sparowanych urządzeń opiekuna, a nie ze strony Nightscout ani z innych aplikacji (zobacz [Co urządzenie pacjenta pobiera z Nightscout](#client-master-control-hardened-mode)). Wprowadzaj je zamiast tego w sparowanym **AAPSClient**.
 
 ### Alarmy i ostrzeżenia
 

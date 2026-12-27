@@ -27,7 +27,7 @@ Dexcom BYODA — это уже очень старая версия прилож
 -   [Build Your Own Dexcom App](https://docs.google.com/forms/d/e/1FAIpQLScD76G0Y-BlL4tZljaFkjlwuqhT83QlFM5v6ZEfO7gCU98iJQ/viewform?fbzx=2196386787609383750) (BYODA) поддерживает локальную трансляцию данных в AAPS
 
 -   Это приложение позволяет использовать Dexcom G7 с любым смартфоном Android.
--   Uninstall the original Dexcom app
+-   Удалите оригинальное приложение Dexcom
 -   Установите загруженное приложение
 -   Введите код сенсора в измененном приложении
 -   Через короткое время BYODA должно поймать сигнал сенсора.
@@ -117,8 +117,8 @@ Dexcom BYODA — это уже очень старая версия прилож
 
 По сравнению с другими способами на этой странице у Чтения уведомлений есть ограничения:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Нет стрелки тренда от приложения**: **AAPS** сам рассчитывает тренд по вашим показаниям за последние 4–15 минут. Сразу после пропуска у показания нет стрелки тренда.
+- **Нет заполнения пропусков (backfill)**: показания, пропущенные, пока телефон был выключен или вне зоны связи, теряются.
 - Каждое показание получает время появления уведомления, а не точное время измерения сенсора.
 - Читаются только значения от 40 до 405 мг/дл (от 2,2 до 22,5 ммоль/л). «LOW» и «HIGH» не читаются.
 - Stelo дает показание каждые 15 минут.

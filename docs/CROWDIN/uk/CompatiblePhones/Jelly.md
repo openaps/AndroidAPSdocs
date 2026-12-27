@@ -37,9 +37,11 @@ Jelly має сильні функції оптимізації, які **тре
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect і блокувальник застосунків (App blocker)
 
-Не забудьте вимкнути Google Play Protect.
+Не забудьте вимкнути і «Play Protect» від Google (зазвичай він у вашому профілі в Google Play), і «app blocker» (блокувальник застосунків) у налаштуваннях телефону.
+
+Ці функції можуть заважати роботі APK **AAPS** і **CGM**.
 
 ### Remote Connection для Wear apk
 

@@ -17,7 +17,7 @@ Tıbbi cihazlarla ilgili düzenlemeler nedeniyle **AAPS** indirilmeye hazır ola
 
 Sorun yaşarsanız [Android Studio'da Sorun Giderme](../GettingHelp/TroubleshootingAndroidStudio.md) ayrı sayfasına bakın.
 
-### Export your settings
+### Ayarlarınızı dışa aktarın
 
 Telefonunuzdaki mevcut **AAPS** sürümünden ayarlarınızı dışa aktarın. Belki gerekmez ama tedbirli olmak daha iyidir.
 
@@ -28,27 +28,27 @@ Bunu nasıl yapacağınızı hatırlamıyorsanız [Ayarları dışa ve içe akta
 Gereken en düşük sürüm [Oluşturma talimatlarında](#Building-APK-recommended-specification-of-computer-for-building-apk-file) yazılıdır. Sürümünüz daha eskiyse lütfen [önce Android Studio'yu güncelleyin](#Building-APK-install-android-studio)!
 
 (Update-to-new-version-update-your-local-copy)=
-### Update your local copy
+### Yerel kopyanızı güncelleyin
 
-* Mevcut AAPS projenizi Android Studio ile açın. You might need to select your project. AAPS projesine (çift) tıklayın.
+* Mevcut AAPS projenizi Android Studio ile açın. Projenizi seçmeniz gerekebilir. AAPS projesine (çift) tıklayın.
 
   ![Android Studio - Proje seçme](../images/update/01_ProjectSelection.png)
 
 * Android Studio menü çubuğunda Git -> Fetch seçin
 
-   ![Android Studio Menu - Git - Fetch](../images/update/02_GitFetch.png)
+   ![Android Studio Menüsü - Git - Fetch](../images/update/02_GitFetch.png)
 
 * Sağ alt köşede Fetch işleminin başarılı olduğunu bildiren bir mesaj göreceksiniz.
 
-   ![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
+   ![Android Studio Menüsü - Git - Fetch başarılı](../images/update/03_GitFetchSuccessful.png)
 
 * Şimdi menü çubuğunda Git -> Pull seçin
 
-   ![Android Studio Menu - Git - Pull](../images/update/04_GitPull.png)
+   ![Android Studio Menüsü - Git - Pull](../images/update/04_GitPull.png)
 
 * Tüm seçenekleri olduğu gibi bırakın (origin/master) ve Pull seçin
 
-   ![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+   ![Android Studio - Git - Pull iletişim kutusu](../images/update/05_GitPullOptions.png)
 
 * İndirme sürerken bekleyin. Bunu alt çubukta bilgi olarak göreceksiniz. Tamamlandığında, bir başarı mesajı göreceksiniz.
 
@@ -89,7 +89,7 @@ Diğer durumlarda, örneğin imzalı apk'nız için Android Studio'da yeni bir a
 
 (update-computer-build-troubleshooting)=
 
-## Troubleshooting
+## Sorun giderme
 
 Bir şeyler ters giderse, panik yapmayın.
 

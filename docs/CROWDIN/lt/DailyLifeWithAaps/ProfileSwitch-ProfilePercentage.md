@@ -159,13 +159,13 @@ Naudotojo **profilyje** nustatytas „laiko perstūmimas“ pastumia **profilio*
 - **keliaujant per laiko juostas**; arba
 - **1 tipo diabetu sergantiems vaikams**, kurių **profilyje** atsižvelgiama į pastovų miego laiką ir atsparumą insulinui. Jei numatoma, kad vaikas eis miegoti vėliau, jį prižiūrintis asmuo gali perstumti vaiko **profilio** laiką, kad **AAPS** naudotojo nustatytu laiku reaguotų į atsparumą insulinui.
 
-Svarbu nustatyti, kurios valandos **profilio** nustatymai pakeis dabartiniam laikui taikomus nustatymus. This time must be shifted by x hours. Todėl atkreipkite dėmesį į toliau pateiktame pavyzdyje nurodytas kryptis:
+Svarbu nustatyti, kurios valandos **profilio** nustatymai pakeis dabartiniam laikui taikomus nustatymus. Šis laikas turi būti perkeltas x valandomis. Todėl atkreipkite dėmesį į toliau pateiktame pavyzdyje nurodytas kryptis:
 
-- Current time: 12:00
-- **Positive** time shift 
+- Dabartinis laikas: 12:00
+- **Teigiamas** laiko perstūmimas 
     - 2:00 **+10 h** -> 12:00
     - Dėl teigiamo laiko perstūmimo vietoje nustatymų, kurie paprastai taikomi 12:00, bus naudojami 2:00 nustatymai.
-- **Negative** time shift 
+- **Neigiamas** laiko perstūmimas 
     - 22:00 **-10 h** -> 12:00
     - Dėl neigiamo laiko perstūmimo vietoje nustatymų, kurie paprastai taikomi 12:00, bus naudojami 22:00 nustatymai.
 

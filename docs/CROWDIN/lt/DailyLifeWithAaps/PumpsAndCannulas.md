@@ -68,7 +68,7 @@ Po ilgesnio atjungimo (1 - 2 valandų) **AAPS** gana dažnai apskaičiuoja neigi
 
 a) Tiesiog prijungti pompą **AAPS** (pilka piktograma taps žalia, jei naudojate uždarą ciklą) ir leisti **AAPS** vėl pradėti tiekti insuliną
 
-_or_
+_arba_
 
 b) Jei norite veikti ryžtingiau (pavyzdžiui, artėja hiperglikemija), galite atidaryti [Boluso patarėją](#aaps-screens-bolus-wizard) ir nurodyti nulį angliavandenių, kad trūkstamas apskaičiuotas insulinas būtų iškart suleistas bolusu.
 

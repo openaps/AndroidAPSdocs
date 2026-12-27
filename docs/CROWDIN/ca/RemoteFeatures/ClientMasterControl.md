@@ -1,5 +1,5 @@
-(client-master-control)=
-# Control principal ↔ client (control remot signat)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Control principal ↔ client
 
 A partir de la versió 4 d'**AAPS**, un telèfon seguidor amb **AAPSClient** pot fer molt més que *anunciar* tractaments a través de Nightscout: un cop **emparellat** amb el telèfon principal, pot enviar **ordres signades** que el telèfon principal (el **dispositiu principal**) comprova, confirma i executa, fins i tot el lliurament d'un **bolus d'insulina** amb la bomba del dispositiu principal.
 
@@ -41,7 +41,7 @@ Què vol dir això per a vosaltres:
 - **Un rol per a cada client**: decidiu què pot fer cada client, des de *Només lectura* fins a *Admin*. Vegeu [Rols dels clients](#client-master-control-roles).
 - **Bolus d'insulina des d'un client**: el dispositiu principal el lliura amb la seva bomba, i el client mostra el progrés del lliurament.
 - **El dispositiu principal decideix**: limita cada acció segons les seves pròpies restriccions i escriu la confirmació que es mostra al client.
-- **Només els clients emparellats canvien la teràpia**: mentre el control des dels clients està activat, el dispositiu principal ja no accepta tractaments ni canvis escrits directament a Nightscout. Vegeu [Mode reforçat](#client-master-control-hardened-mode).
+- **Només els clients emparellats canvien la teràpia**: el dispositiu principal no agafa els tractaments ni els canvis escrits directament a Nightscout; vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode).
 - **Cada client té el seu propi token de Nightscout**, només amb els permisos que necessita un client. Vegeu [El token de Nightscout propi del client](#client-master-control-own-token).
 - **Dispositiu principal fora de línia**: les accions es bloquegen amb un missatge clar.
 - **Revocar un client** només demana un toc (per a cada client), o podeu fer servir l'interruptor del dispositiu principal per aturar tots els clients.
@@ -57,7 +57,7 @@ Accions que es poden fer des d'un client: **bolus**, **carbohidrats / e-carbs**,
 - El **dispositiu principal** fa servir la compilació **AAPS** normal `full` i està connectat a la vostra bomba.
 - El **dispositiu principal** fa servir **NSClientV3** amb el vostre Nightscout i mostra *connectat*. Doneu-li un **token d'administrador** del vostre Nightscout: amb aquest token, el dispositiu principal pot crear un token propi per a cada client i mostrar-lo al client com a codi QR.
 - El **client** fa servir **[AAPSClient](AapsClient.md)** (o **AAPSClient2** / **AAPSClient3** per a altres pacients; vegeu [Sobre AAPSClient, AAPSClient2 i AAPSClient3](#remotecontrol-aapsclient-versions)). Ha de fer servir el **mateix** Nightscout. Si el configureu amb el codi QR del dispositiu principal, el client rep del dispositiu principal l'adreça i el token de Nightscout; si no, configureu-hi primer **NSClientV3** vosaltres mateixos.
-- Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. Una ordre només és vàlida durant uns segons: sense websockets falla en lloc d'arribar tard. Mentre el control des dels clients està activat, **AAPS** manté els websockets activats, al dispositiu principal i als clients emparellats. El vostre proveïdor de Nightscout ha de permetre websockets.
+- Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. Una ordre només és vàlida durant uns segons: sense websockets falla en lloc d'arribar tard. Un client sempre fa servir un websocket. El dispositiu principal en fa servir un mentre **Permetre el control des dels clients** està activat. El vostre proveïdor de Nightscout ha de permetre websockets.
 ```
 
 L'emparellament i la sincronització són dues coses diferents:
@@ -74,7 +74,7 @@ L'emparellament i la sincronització són dues coses diferents:
 
 Al dispositiu principal, obriu la pantalla **Gestionar** i trieu **Clients autoritzats**.
 
-Activeu **Permetre el control des dels clients** (per defecte està **desactivat**). Aquest és l'interruptor general: si està desactivat, cap client no pot enviar ordres, però els clients emparellats es conserven i el podeu tornar a activar més tard. En activar-lo també s'activa el [mode reforçat](#client-master-control-hardened-mode), que es mostra com a «*Mode reforçat activat*» amb una **(i)** que l'explica. En [Mode simple](#preferences-simple-mode), el control des dels clients sempre està activat, per això l'interruptor no es mostra.
+Activeu **Permetre el control des dels clients** (per defecte està **desactivat**, també en [Mode simple](#preferences-simple-mode)). Aquest és l'interruptor general: si està desactivat, cap client no pot enviar ordres, però els clients emparellats es conserven i el podeu tornar a activar més tard. El mateix interruptor també és a la configuració de NSClient, a **Control remot**. El botó **+** només es mostra mentre l'interruptor està activat.
 
 ![Pantalla Clients autoritzats al dispositiu principal](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Podeu escanejar el codi QR del dispositiu principal en dos llocs:
 
 La primera vegada, **AAPSClient** demana el permís de la **càmera**. Si el rebutgeu, la pantalla diu que cal la càmera, i la podeu permetre amb **Tornar-ho a provar** o bé emparellar amb el PIN.
 
-Apunteu la càmera al codi. El client mostra què fa el codi (l'adreça de Nightscout i, per a un codi que emparella, el dispositiu principal amb què s'emparella) i pregunta «**Fer servir aquest codi?**». Premeu **Utilitzar**: el client activa **NSClientV3**, substitueix la seva adreça i el seu token de Nightscout pels del codi i activa els websockets. Un codi que emparella també emparella el telèfon; aquest saluda el dispositiu principal tan bon punt s'ha connectat a Nightscout.
+Apunteu la càmera al codi. El client mostra què fa el codi (l'adreça de Nightscout i, per a un codi que emparella, el dispositiu principal amb què s'emparella) i pregunta «**Fer servir aquest codi?**». Toqueu **Utilitzar**: el client activa **NSClientV3** i substitueix la seva adreça i el seu token de Nightscout pels del codi. Un codi que emparella també emparella el telèfon; aquest saluda el dispositiu principal tan bon punt s'ha connectat a Nightscout.
 
 ![El pas de l'assistent Configurar des del dispositiu principal al client](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Els telèfons configurats amb **Codi QR: només Nightscout** apareixen sota els 
 
 Cada client emparellat té un **rol**. El dispositiu principal el comprova en cada ordre, i el client només mostra el que permet el seu rol. Un rol nou s'aplica de seguida, sense tornar a emparellar. Els rols es basen els uns en els altres: cadascun pot fer tot el que pot fer l'anterior.
 
-| Rol               | El client pot                                                                                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Només lectura** | només mostrar dades. Continua emparellat, així que està preparat quan li doneu un rol superior.                                                                                                                                                                                |
-| **Àpats**         | fer un bolus, fer servir la calculadora de bolus i l'assistent ràpid, introduir carbohidrats i aturar un bolus en curs. Els carbohidrats introduïts aquí poden fer que el llaç doni més insulina.                                                                              |
-| **Cuidador**      | fer tot el que fa un usuari a **AAPS**: objectius temporals, canvis de perfil i d'insulina, mode del llaç, basal temporal, bolus estès, escenes, esdeveniments del portal de cures, calibracions i eliminació de registres. No pot canviar la configuració ni els predefinits. |
-| **Admin**         | fer-ho tot, també la configuració i els predefinits (assistent ràpid, objectius temporals predefinits, escenes, perfils, automatització, insulina).                                                                                                                            |
+| Rol               | El client pot                                                                                                                                                                                                                                                                                        |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Només lectura** | només mostrar dades. Continua emparellat, així que està preparat quan li doneu un rol superior.                                                                                                                                                                                                      |
+| **Àpats**         | fer un bolus, fer servir la calculadora de bolus i l'assistent ràpid, introduir carbohidrats i aturar un bolus en curs. Els carbohidrats introduïts aquí poden fer que el llaç doni més insulina.                                                                                                    |
+| **Cuidador**      | fer tot el que fa un usuari a **AAPS**: objectius temporals, canvis de perfil i d'insulina, mode del llaç, basal temporal, bolus estès, escenes, esdeveniments del portal de cures, calibracions, la llista d'aliments i eliminació de registres. No pot canviar la configuració ni els predefinits. |
+| **Admin**         | fer-ho tot, també la configuració i els predefinits (assistent ràpid, objectius temporals predefinits, escenes, perfils, automatització, insulina).                                                                                                                                                  |
 
 La **(i)** a la part superior de la pantalla **Clients autoritzats** mostra la mateixa explicació. Al client, **Gestionar → Emparellar amb el dispositiu principal** mostra el rol del mateix telèfon.
 
 ---
 
 (client-master-control-hardened-mode)=
-## Mode reforçat
+## Què agafa el dispositiu principal de Nightscout
 
-Quan **Permetre el control des dels clients** està activat, el dispositiu principal és en **mode reforçat**: només accepta canvis dels clients emparellats. **No** accepta tractaments, objectius temporals, canvis de perfil, canvis de mode de funcionament ni eliminacions fets directament a Nightscout, per exemple al web de Nightscout o en altres aplicacions.
+El dispositiu principal només agafa canvis dels clients emparellats. **No** accepta tractaments, objectius temporals, canvis de perfil, canvis de mode de funcionament ni eliminacions fets directament a Nightscout, per exemple al web de Nightscout o en altres aplicacions. Fins a **AAPS** 4.0.1 això s'anomenava **mode reforçat**, i només estava activat mentre **Permetre el control des dels clients** estava activat. A partir d'**AAPS** 4.0.2 és l'única manera com funciona el dispositiu principal, i per això no hi ha cap opció per configurar-ho.
 
-- Les opcions per acceptar dades de Nightscout (**NSClientV3 → Sincronització**) s'amaguen mentre el mode reforçat està activat; **AAPS** les fa servir com si estiguessin desactivades.
-- El dispositiu principal continua **enviant** totes les seves dades a Nightscout, també la glucèmia, i manté els **websockets** activats.
-- Si el dispositiu principal obté la **glucèmia de Nightscout**, la continua agafant d'allà.
-- Per carregar l'historial en un dispositiu principal **nou**, feu servir **Sincronització completa** a **NSClientV3**: agafa tot el que hi ha a Nightscout, també els perfils.
+- El dispositiu principal sempre **envia** totes les seves dades a Nightscout, també la glucèmia.
+- Si el dispositiu principal rep la **glucèmia de Nightscout** (origen de glucèmia **NSClient**), n'agafa la glucèmia, però no les calibracions.
+- Agafa la llista d'**aliments** de Nightscout i envia els seus propis canvis d'aliments. És l'únic telèfon que escriu aliments a Nightscout: un client emparellat canvia els aliments a través del dispositiu principal. Un aliment que s'elimina directament a Nightscout pot quedar al dispositiu principal, per això elimineu els aliments a **AAPS**. Vegeu [Els aliments es comparteixen a través de Nightscout](#v4changes-food-sync).
+- Per carregar l'historial en un dispositiu principal **nou**, feu servir la **Sincronització completa** a **NSClientV3**. Només agafa les dades que ha escrit un dispositiu principal d'**AAPS**: glucèmia, tractaments i perfils. Nightscout sap quin token ha escrit cada registre, i el dispositiu principal busca els tokens que han escrit dades de la bomba. Les dades d'altres aplicacions no s'agafen, i tampoc les dades desades amb l'antiga API v1 de Nightscout (per exemple un perfil desat a l'editor de perfils de Nightscout).
+- Si necessiteu tot el que hi ha a Nightscout, poseu un fitxer buit anomenat `full_sync_all` (sense extensió) a la subcarpeta `extra` del vostre directori d'AAPS (normalment `AAPS/extra`) i després inicieu la **Sincronització completa**. Aquesta única sincronització completa ho agafa tot, i **AAPS** elimina el fitxer. No cal reiniciar **AAPS**.
+- El dispositiu principal només manté un **websocket** obert mentre **Permetre el control des dels clients** està activat o rep la glucèmia de Nightscout. Si no, consulta Nightscout cada 5 minuts, i les alarmes i els avisos de Nightscout no es mostren a **AAPS**.
 - Les [ordres SMS](SMSCommands.md) no es veuen afectades.
 
-Un client emparellat segueix el mode reforçat del dispositiu principal: manté els websockets activats, i també s'hi amaguen les mateixes opcions de Nightscout. Un client no emparellat conserva la seva pròpia configuració.
+Un client ho agafa tot de Nightscout, com abans. Un client no emparellat només mostra les dades. Un client emparellat només canvia coses al dispositiu principal amb ordres signades.
 
-El [Mode simple](#preferences-simple-mode) sempre activa el mode reforçat. Per desactivar-lo, sortiu del mode simple i desactiveu **Permetre el control des dels clients** al dispositiu principal.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Tot el que envia un client emparellat està signat, i el dispositiu principal ho comprova i ho confirma. Un tractament escrit al web de Nightscout no ho està: qualsevol persona amb permís d'escriptura al vostre Nightscout el podria afegir. En mode reforçat, només les ordres signades poden canviar el que fa el dispositiu principal.
+Tot el que envia un client emparellat està signat, i el dispositiu principal ho comprova i ho confirma. Un tractament escrit al web de Nightscout no ho està: qualsevol persona amb permís d'escriptura al vostre Nightscout el podria afegir. D'aquesta manera, només les ordres signades poden canviar el que fa el dispositiu principal.
 ```
 
 ---
@@ -318,7 +318,7 @@ Com que el dispositiu principal és qui mana sobre el valor desat, per editar de
 - **Cada ordre està signada** (HMAC). El dispositiu principal rebutja tot el que tingui una signatura que no correspongui a un client emparellat.
 - **Les repeticions s'eviten** amb un comptador creixent per a cada client, i cada ordre **caduca** al cap de poc temps.
 - **Els mínims permisos a Nightscout**: cada client té el seu [token de Nightscout propi](#client-master-control-own-token), que només pot llegir i escriure al canal de control des de clients. Quan el client l'ha fet servir, el dispositiu principal només accepta les seves ordres amb aquest token. Si s'elimina el client, s'elimina el token.
-- **Només canvis signats**: en [mode reforçat](#client-master-control-hardened-mode), el dispositiu principal ignora els canvis de teràpia escrits directament a Nightscout.
+- **Només canvis signats**: el dispositiu principal ignora els canvis de teràpia escrits directament a Nightscout (vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode)).
 - **El dispositiu principal signa el que comparteix**: la configuració, la llista de clients i el senyal «el dispositiu principal funciona» que el dispositiu principal posa a Nightscout per als seus clients porten la signatura del dispositiu principal. Un client només els accepta si la signatura és del dispositiu principal, de manera que el token d'un altre client no els pot canviar. El client coneix la clau del dispositiu principal quan s'emparella, o pel codi QR en el cas d'un telèfon que només llegeix Nightscout. Un document rebutjat apareix al registre de NSClient com a «*✕ SETTINGS … refused*».
 - **Vosaltres manteniu el control**: doneu a cada client el [rol](#client-master-control-roles) que necessita, revoqueu un client amb un toc, o desactiveu-ho tot amb **Permetre el control des dels clients**.
 ```
@@ -385,7 +385,7 @@ Comproveu que:
 
 - el telèfon principal està actiu i **AAPS** s'està executant,
 - els dos telèfons estan connectats a **NSClientV3**, al mateix lloc de Nightscout,
-- els **websockets** estan activats als dos telèfons.
+- **Permetre el control des dels clients** està activat al dispositiu principal: només llavors el dispositiu principal manté un websocket obert.
 
 Els websockets són **obligatoris** per al control remot des d'**AAPSClient**. Si la connexió websocket es talla sovint, el control remot no funciona. Vegeu [Resolució de problemes de NSClient](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ El dispositiu principal torna a comprovar cada ordre amb el seu estat actual: pe
 
 **Els tractaments introduïts al web de Nightscout no s'apliquen**
 
-És el comportament esperat en [mode reforçat](#client-master-control-hardened-mode). Introduïu-los en un client emparellat.
+Això és normal: el dispositiu principal no agafa canvis de Nightscout (vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode)). Introduïu-los en un client emparellat.
 
 ### Tokens i configuració de Nightscout
 
@@ -422,7 +422,7 @@ El seu token s'ha eliminat, per exemple perquè el client s'ha eliminat al dispo
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

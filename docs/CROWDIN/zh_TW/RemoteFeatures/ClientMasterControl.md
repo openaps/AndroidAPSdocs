@@ -1,5 +1,5 @@
-(client-master-control)=
-# 主控端 ↔ 用戶端控制（簽章式遠端控制）
+(client-master-control)= (master-client-control-signed-remote-control)=
+# 主端 ↔ 用戶端控制
 
 從 **AAPS** 4 版開始，執行 **AAPSClient** 的跟隨手機不只能透過 Nightscout *通報*治療資料：與主手機**配對**後，便能傳送**簽章指令**。主手機（**主控端**）會檢查、確認並執行這些指令，包括透過主控端的幫浦**注射胰島素**。
 
@@ -41,12 +41,12 @@
 - **可為每個用戶端設定角色**：你可以決定各用戶端可執行的操作，從*唯讀*到*管理員*皆可，請參閱[用戶端角色](#client-master-control-roles)。
 - **可從用戶端注射胰島素**：主控端會透過自己的幫浦執行注射，用戶端則會顯示注射進度。
 - **由主控端決定**：主控端會依據自身的限制來限制每項操作，並產生用戶端上顯示的確認內容。
-- **只有已配對的用戶端可以變更治療**：啟用用戶端控制時，主控端不再接收透過 Nightscout 直接輸入的治療或變更，請參閱[強化模式](#client-master-control-hardened-mode)。
+- **只有已配對的用戶端可以變更治療內容**：主端不會接收治療紀錄，也不會接收直接輸入 Nightscout 的變更 — 請參閱[主端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)。
 - **每個用戶端都有自己的 Nightscout 權杖**，且只具備用戶端所需的權限，請參閱[用戶端專用的 Nightscout 權杖](#client-master-control-own-token)。
 - **主控端離線時**：操作會遭到封鎖，並顯示清楚的訊息。
 - **撤銷用戶端權限**：只需點一下即可撤銷個別用戶端的權限，也可以使用主控端的開關停用所有用戶端。
 
-可從用戶端執行的操作包括：**注射**、**碳水化合物／eCarbs**、**臨時目標**（設定及取消）、**切換設定檔**、**循環／執行模式**變更、**臨時基礎率**（設定及取消）、**延長注射**（設定及取消）、**胰島素選擇</strong)，以及**[情境](../DailyLifeWithAaps/Scenes.md)**。主控端與用戶端之間也會同步部分**偏好設定**。</p>
+可從用戶端執行的操作包括：**注射**、**碳水化合物／eCarbs**、**臨時目標**（設定及取消）、**切換設定檔**、**循環／執行模式**變更、**臨時基礎率**（設定及取消）、**延長注射**（設定及取消）、**胰島素選擇**，以及**[情境](../DailyLifeWithAaps/Scenes.md)**。主控端與用戶端之間也會同步部分**偏好設定**。
 
 ---
 
@@ -57,7 +57,7 @@
 - **主控端**使用一般的 `full` **AAPS** 版本，並已連線至你的幫浦。
 - **主控端**使用 **NSClientV3** 連線至你的 Nightscout，且顯示為*已連線*。請提供 Nightscout 的<strong>管理員權杖</strong>：主控端會使用此權杖，為每個用戶端建立專屬權杖，並以 QR Code 顯示給用戶端。
 - **用戶端**使用 **[AAPSClient](AapsClient.md)**（或供其他病患使用的 **AAPSClient2**／**AAPSClient3**，請參閱[關於 AAPSClient、AAPSClient2 和 AAPSClient3](#remotecontrol-aapsclient-versions)）。用戶端必須使用<strong>同一個</strong> Nightscout。如果使用主控端的 QR Code 進行設定，用戶端會從主控端取得 Nightscout 位址和權杖；否則，請先在用戶端自行設定 **NSClientV3**。
-- 要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。指令只有幾秒鐘的有效時間：沒有 WebSocket 時，指令會直接失敗，不會延遲送達。啟用用戶端控制時，**AAPS** 會在主控端和已配對的用戶端上保持 WebSockets 啟用。您的 Nightscout 主機必須支援 WebSocket。
+- 要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。指令只有幾秒鐘的有效時間：沒有 WebSocket 時，指令會直接失敗，不會延遲送達。用戶端一律使用 WebSocket。**允許用戶端控制**開啟時，主端會使用 WebSocket。您的 Nightscout 主機必須支援 WebSocket。
 ```
 
 配對和同步是兩件不同的事：
@@ -74,7 +74,7 @@
 
 在主控端開啟**管理**畫面，然後選擇**已授權的用戶端**。
 
-開啟**允許用戶端控制**（預設為**關閉**）。這是主控端的緊急停止開關：關閉時，任何用戶端都無法傳送指令，但已配對的用戶端仍會保留，方便你日後重新啟用。開啟此功能時也會啟用[強化模式](#client-master-control-hardened-mode)，畫面會顯示「*強化模式已開啟*」，旁邊的**(i)** 圖示會提供相關說明。在[簡易模式](#preferences-simple-mode)中，用戶端控制一律保持啟用，因此不會顯示此開關。
+開啟 **允許用戶端控制**（預設為 **關閉**，在 [簡易模式](#preferences-simple-mode) 中也是如此）。這是主控端的緊急停止開關：關閉時，任何用戶端都無法傳送指令，但已配對的用戶端仍會保留，方便你日後重新啟用。同一個開關也位於 NSClient 設定中的 **遠端控制** 項下。只有在開關開啟時，才會顯示 **+** 按鈕。
 
 ![主控端上的「已授權的用戶端」畫面](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ PIN 碼可保護透過 Nightscout 傳送的配對密鑰。只將 PIN 碼分享�
 
 首次使用時，**AAPSClient** 會要求**相機**權限。如果你拒絕授權，畫面會說明需要使用相機；你可以點選**再試一次**來授權，或改用 PIN 碼配對。
 
-將相機對準 QR Code。用戶端會顯示代碼的內容 — Nightscout 位址，以及代碼包含配對資訊時的配對主控端 — 並詢問「**要使用此代碼嗎？**」。點選**使用**：用戶端會啟用**NSClientV3**，以代碼中的 Nightscout 位址和權杖取代原有設定，並啟用 WebSocket。若代碼包含配對資訊，也會將手機與主控端配對；手機連線至 Nightscout 後，就會立即向主控端打招呼。
+將相機對準 QR Code。用戶端會顯示代碼的內容 — Nightscout 位址，以及代碼包含配對資訊時的配對主控端 — 並詢問「**要使用此代碼嗎？**」。點選 **使用**：客戶端會啟用 **NSClientV3**，並將 Nightscout 網址和權杖換成代碼中的資料。若代碼包含配對資訊，也會將手機與主控端配對；手機連線至 Nightscout 後，就會立即向主控端打招呼。
 
 ![用戶端「從主控端設定」嚮導步驟](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ PIN 碼可保護透過 Nightscout 傳送的配對密鑰。只將 PIN 碼分享�
 
 每個已配對的用戶端都有一個**角色**。主控端會檢查每個指令的角色權限，而用戶端只會顯示該角色允許使用的功能。新角色會立即生效，不必重新配對。各角色的權限逐步增加：每個角色都能執行前一個角色可執行的所有操作。
 
-| 角色      | 用戶端可以                                                                                            |
-| ------- | ------------------------------------------------------------------------------------------------ |
-| **唯讀**  | 僅顯示資料。用戶端會維持配對狀態，因此提高角色後即可使用更多功能。                                                                |
-| **餐點**  | 注射、使用注射嚮導和 QuickWizard、輸入碳水化合物，以及停止正在進行的注射。在此輸入的碳水化合物可能會使循環系統增加胰島素注射量。                           |
-| **照護者** | 執行使用者在 **AAPS** 中可執行的所有操作：設定臨時目標、切換設定檔和胰島素、切換循環模式、設定臨時基礎率、延長注射、管理情境、照護入口事件、校正，以及移除紀錄。無法變更設定或預設值。 |
-| **管理員** | 執行所有操作，包括變更設定和預設值（QuickWizard、臨時目標預設值、情境、設定檔、自動化、胰島素）。                                           |
+| 角色      | 用戶端可以                                                                                        |
+| ------- | -------------------------------------------------------------------------------------------- |
+| **唯讀**  | 僅顯示資料。用戶端會維持配對狀態，因此提高角色後即可使用更多功能。                                                            |
+| **餐點**  | 注射、使用注射嚮導和 QuickWizard、輸入碳水化合物，以及停止正在進行的注射。在此輸入的碳水化合物可能會使循環系統增加胰島素注射量。                       |
+| **照護者** | 執行使用者在 **AAPS** 中會做的所有操作：臨時目標、設定檔與胰島素開關、循環模式、臨時基礎率、延長注射、場景、照護入口事件、校正、食物清單，以及移除紀錄。無法變更設定或預設值。 |
+| **管理員** | 執行所有操作，包括變更設定和預設值（QuickWizard、臨時目標預設值、情境、設定檔、自動化、胰島素）。                                       |
 
 **已授權的用戶端**畫面上方的 **(i)** 會顯示相同的說明。在用戶端上，前往**管理 → 與主控端配對**，即可查看這支手機的角色。
 
 ---
 
 (client-master-control-hardened-mode)=
-## 強化模式
+## 主控端從 Nightscout 取得的資料
 
-開啟**允許用戶端控制**後，主控端會進入**強化模式**：只會接受已配對用戶端傳來的變更。主控端**不會**接受直接在 Nightscout 中進行的治療、臨時目標、設定檔變更、運作模式變更或刪除操作，例如在 Nightscout 網站或其他應用程式中進行的操作。
+主控端只會接收已配對客戶端的變更。主控端**不會**接受直接在 Nightscout 中進行的治療、臨時目標、設定檔變更、運作模式變更或刪除操作，例如在 Nightscout 網站或其他應用程式中進行的操作。在 **AAPS** 4.0.1 及更早版本中，這稱為 **強化模式**，而且只有在 **允許客戶端控制** 開啟時才會啟用。從 **AAPS** 4.0.2 起，主控端只能以這種方式運作，因此沒有相關設定。
 
-- 強化模式開啟時，會隱藏接受 Nightscout 資料的設定（**NSClientV3 → 同步**）；**AAPS** 會將這些設定視為已關閉。
-- 主控端仍會將所有資料（包括血糖）**上傳**至 Nightscout，並保持**網頁通訊端**開啟。
-- 如果主控端的**血糖資料來自 Nightscout**，仍會從 Nightscout 取得血糖資料。
-- 若要在**新的**主控端載入歷史資料，請在 **NSClientV3** 中使用**完整同步**：這會載入 Nightscout 中的所有資料，包括設定檔。
+- 主控端一律會將所有資料**上傳**至 Nightscout，包括血糖。
+- 如果主控端的**血糖來自 Nightscout**（血糖來源為 **NSClient**），就會從 Nightscout 取得血糖，但不會取得校正資料。
+- 它會從 Nightscout 取得**食物**清單，並上傳自己所做的食物變更。只有它會將食物寫入 Nightscout：已配對的用戶端會透過主手機變更食物。直接在 Nightscout 中刪除的食物可能仍會留在主手機上，因此請在 **AAPS** 中移除食物。請參閱[食物透過 Nightscout 共用](#v4changes-food-sync)。
+- 若要在**新的**主控端載入歷史資料，請在 **NSClientV3** 中使用**完整同步**。它只會取得由 **AAPS** 主控端寫入的資料：血糖、治療項目和設定檔。 Nightscout 知道每筆資料是由哪個權杖寫入，而主控端會尋找寫入幫浦資料的權杖。不會接收來自其他應用程式的資料，也不會接收透過舊版 Nightscout API v1 儲存的資料（例如在 Nightscout 設定檔編輯器中儲存的設定檔）。
+- 如果您需要 Nightscout 中的所有資料，請在 AAPS 目錄的 `extra` 子資料夾中放入一個名為 `full_sync_all` 的空白檔案（不含副檔名；通常位於 `AAPS/extra`），然後啟動**完整同步**。這次完整同步會取得所有資料，而 **AAPS** 會刪除該檔案。您不需要重新啟動 **AAPS**。
+- 只有在**允許客戶端控制**開啟，或主控端從 Nightscout 取得血糖時，主控端才會保持 **WebSocket** 連線開啟。否則，主控端每 5 分鐘檢查一次 Nightscout，而 Nightscout 的警報和公告不會顯示在 **AAPS** 中。
 - [簡訊指令](SMSCommands.md)不受影響。
 
-已配對的用戶端會遵循主控端的強化模式：保持網頁通訊端開啟，並隱藏相同的 Nightscout 設定。未配對的用戶端會保留自己的設定。
+客戶端和之前一樣，會從 Nightscout 取得所有資料。未配對的客戶端只會顯示資料。已配對的客戶端只能透過經簽章的指令，變更主控端上的資料。
 
-[簡易模式](#preferences-simple-mode)一律會開啟強化模式。若要關閉強化模式，請退出簡易模式，並在主控端關閉**允許用戶端控制**。
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-已配對用戶端傳送的所有內容都會由主控端簽章、檢查並確認。在 Nightscout 網站輸入治療資料並不代表只有你能新增：任何擁有 Nightscout 寫入權限的人都能新增治療資料。在強化模式中，只有經過簽章的指令才能變更主控端的操作。
+已配對用戶端傳送的所有內容都會由主控端簽章、檢查並確認。在 Nightscout 網站輸入治療資料並不代表只有你能新增：任何擁有 Nightscout 寫入權限的人都能新增治療資料。這樣一來，只有經簽章的指令才能變更主控端的運作。
 ```
 
 ---
@@ -318,7 +318,7 @@ PIN 碼可保護透過 Nightscout 傳送的配對密鑰。只將 PIN 碼分享�
 - **每個指令都會簽章**（HMAC）。如果簽章與已配對的用戶端不符，主控端就會拒絕該指令。
 - **透過每個用戶端專屬的遞增計數器防止重播攻擊**，而且每個指令都會在短時間後<strong>逾時</strong>。
 - **在 Nightscout 中採用最低權限**：每個用戶端都有自己的<a href="#client-master-control-own-token">Nightscout 權杖</a>，只能讀取及寫入用戶端控制通道。主控端使用該用戶端的指令時，只會接受使用這個權杖傳送的指令。移除用戶端時，也會刪除該用戶端的資料。
-- **只接受已簽章的變更**：在[強化模式](#client-master-control-hardened-mode)中，主控端會忽略直接輸入 Nightscout 的治療變更。
+- **僅接受經簽章的變更**：主控端會忽略直接在 Nightscout 中輸入的治療變更（請參閱[主控端從 Nightscout 取得的資料](#client-master-control-hardened-mode)）。
 - **主控端會為分享的內容簽章**：主控端放在 Nightscout 上、供用戶端使用的設定、用戶端清單和「主控端仍在運作」標記，都會帶有主控端的簽章。用戶端只會接受帶有主控端簽章的內容，因此其他用戶端的權杖無法變更這些內容。用戶端會在配對時取得主控端的金鑰；如果手機只讀取 Nightscout，則會透過 QR Code 取得金鑰。遭拒的文件會在 NSClient 記錄中顯示為「*✕ SETTINGS … refused*」。
 - **您可以自行掌控**：為每個用戶端指定所需的[角色](#client-master-control-roles)，只要點一下即可撤銷用戶端，或停用<strong>允許用戶端控制</strong>來關閉所有控制功能。
 ```
@@ -385,7 +385,7 @@ PIN 碼可保護透過 Nightscout 傳送的配對密鑰。只將 PIN 碼分享�
 
 - 主控端手機已喚醒，且 **AAPS** 正在執行，
 - 兩支手機都已在 **NSClientV3** 中連線至同一個 Nightscout 網站，
-- 兩支手機都已啟用 **WebSocket**。
+- 主控端的 **允許客戶端控制** 已開啟：只有這種情況下，主控端才會保持 WebSocket 連線開啟。
 
 **AAPSClient** 必須啟用 **WebSocket**，才能進行遠端控制。如果 WebSocket 連線持續中斷，遠端控制就無法運作。請參閱 [NSClient 疑難排解](../GettingHelp/TroubleshootingNsClient.md)。
 
@@ -395,7 +395,7 @@ PIN 碼可保護透過 Nightscout 傳送的配對密鑰。只將 PIN 碼分享�
 
 **在 Nightscout 網站輸入的治療資料沒有套用**
 
-這是[強化模式](#client-master-control-hardened-mode)下的預期行為。請改在已配對的用戶端上輸入。
+這是預期中的情況：主控端不會接收 Nightscout 的變更（請參閱[主控端從 Nightscout 取得的資料](#client-master-control-hardened-mode)）。請改在已配對的用戶端上輸入。
 
 ### Nightscout 權杖與設定
 
@@ -422,7 +422,7 @@ PIN 碼可保護透過 Nightscout 傳送的配對密鑰。只將 PIN 碼分享�
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

@@ -173,7 +173,7 @@ Tlačítkem **Klonovat** na řádku **2** můžete vytvořit kopii **Přepnutí 
 
 ![Péče](../images/Maintenance/TreatmentsView5.png)
 
-Tato karta ukazuje všechny poznámky a záznamy péče zaznamenané v Nightscoutu.
+Tato karta ukazuje všechny poznámky a záznamy péče zaznamenané v **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Režim smyčky

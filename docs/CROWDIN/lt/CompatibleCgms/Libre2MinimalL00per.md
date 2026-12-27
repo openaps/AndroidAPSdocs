@@ -6,7 +6,7 @@ Perkelta iš [MinimalL00per](https://www.minimallooper.com/post/how-to-setup-fre
 
  
 
-## Configuration
+## Konfigūracija
 
 ### Įranga
 
@@ -57,7 +57,7 @@ Perkelta iš [MinimalL00per](https://www.minimallooper.com/post/how-to-setup-fre
   - [*8 žingsnis: duomenų rinkimas nuo 3 iki 15 minučių*](#minimallooper-step8)
   - [*9 žingsnis: patikrinkite, ar jutiklis prijungtas ir siunčia duomenis*](#minimallooper-step9)
 
-- *[Notes](#minimallooper-notes)*
+- *[Pastabos](#minimallooper-notes)*
 - *[Privalumai](#minimallooper-advantages)*
 - *[Trūkumai](#minimallooper-disadvantages)*
 - <u>*\[Trikčių šalinimas\](#minimallooper-troubleshooting)*</u>
@@ -309,7 +309,7 @@ Ekrane **BT Device** (perbraukite į kairę) galite patikrinti daugiau jutiklio 
 
 (minimallooper-notes)=
 
-### Notes
+### Pastabos
 
 - **LL NFC skenavimas PO to, kai baigtas susiejimas xDrip**: NFC skenuoti galite, bet pirmiausia turi būti baigtas susiejimas su xDrip. Visada pažiūrėkite į xDrip ir patikrinkite, ar artėja 5 minučių reikšmė (pvz., prieš 4 minutes); jei beveik 5 min., palaukite, kol ateis nauja BT reikšmė, ir tik tada skenuokite NFC. Jei pataikysite netinkamu metu, sutrikdysite BT procesą xDrip ir BT reikšmių negausite; susiejimas iš naujo ir perdavimas gali užtrukti, o kartais LL gali „pavogti“ jutiklio BT ryšį. Tačiau tarp šių BT reikšmių man nekilo jokių problemų atliekant NFC skenavimą ir iš karto po to išjungiant programėlę. Nesu tikras, ar LL reikia išjungti kiekvieną kartą, bet dėl saugumo aš ją išjungiu.
 
@@ -419,7 +419,7 @@ Ekrane **BT Device** (perbraukite į kairę) galite patikrinti daugiau jutiklio 
 
 (minimallooper-troubleshooting)=
 
-### Troubleshooting
+### Trikčių šalinimas
 
 #### Nepavyksta nuskenuoti jutiklio NFC
 

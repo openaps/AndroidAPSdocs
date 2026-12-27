@@ -3,44 +3,44 @@
 # Construirea în browser – Pasul 3: Autorizați Google Drive
 
 ```{note}
-Acesta este **Pasul 3** din [Construirea în browser](BrowserBuild.md). First complete [Step 2 – Create your signing keystore](BrowserBuildKeystore.md).
+Acesta este **Pasul 3** din [Construirea în browser](BrowserBuild.md). Mai întâi parcurgeți [Pasul 2 – Creați keystore-ul de semnare](BrowserBuildKeystore.md).
 ```
 
 ```{warning}
-No matter which of the prior sets of instructions you followed (Option 1 or Option 2), you MUST add the Google Drive authorization to successfully use the Browser Build.
+Indiferent ce set de instrucțiuni ați urmat înainte (Opțiunea 1 sau Opțiunea 2), TREBUIE să adăugați autorizarea Google Drive pentru a folosi cu succes construirea în browser.
 ```
 
-Note: If you already followed this part in the video, you can now skip to [Step 4 – Build the APK](BrowserBuildAPK.md).
+Notă: Dacă ați urmat deja această parte în videoclip, puteți trece direct la [Pasul 4 – Construiți APK-ul](BrowserBuildAPK.md).
 
 ```{warning}
-If the Google authorization does not start or the preparation page fails, close the preparation page, open `aaps-ci-preparation.html` again the same way as in Step 2, and start this step again. See [troubleshooting](#aaps-ci-preparation-web).
+Dacă autorizarea Google nu pornește sau pagina de pregătire dă eroare, închideți pagina de pregătire, deschideți din nou `aaps-ci-preparation.html` în același mod ca la Pasul 2 și reluați acest pas. Consultați [depanarea](#aaps-ci-preparation-web).
 ```
 
 Reveniți la fila paginii de pregătire.
 
-Scroll down to the Google Drive Auth section and tap Start Auth.
+Derulați în jos până la secțiunea Google Drive Auth și apăsați Start Auth.
 
 ![](../images/Building-the-App/CI/BrowserBuildStep44.png)
 
-Select your Google account.
+Selectați contul dumneavoastră Google.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH1.png)
 
-Derulați în jos și acceptați accesul. The web page needs it to obtain the Google Drive authentication key.
+Derulați în jos și acceptați accesul. Pagina web are nevoie de acesta pentru a obține cheia de autentificare Google Drive.
 
-Tap Continue.
+Apăsați Continue.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH2.png)
 
-The `GDRIVE_OAUTH2` field will populate, tap the top Copy button.
+Câmpul `GDRIVE_OAUTH2` se va completa. Apăsați butonul Copy de sus.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH3.png)
 
 Reveniți la fila GitHub.
 
-Scroll down to Repository secrets and tap New repository secret.
+Derulați în jos până la Repository secrets și apăsați New repository secret.
 
-If you followed Option 1 you should see this:
+Dacă ați urmat Opțiunea 1, ar trebui să vedeți aceasta:
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4.png)
 
@@ -48,7 +48,7 @@ Dacă ați urmat Opțiunea 2, vor fi mai multe chei:
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH4b.png)
 
-In the Name field, paste the text you just copied. Use a long touch on the text box to show the paste menu.
+În câmpul Name, lipiți textul pe care tocmai l-ați copiat. Apăsați lung pe caseta de text pentru a afișa meniul de lipire.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH5.png)
 
@@ -60,18 +60,18 @@ Apăsați al doilea buton Copy.
 
 Reveniți la fila GitHub.
 
-1. În câmpul Secret, lipiți textul pe care tocmai l-ați copiat. Use a long touch on the text box to show the paste menu.
+1. În câmpul Secret, lipiți textul pe care tocmai l-ați copiat. Apăsați lung pe caseta de text pentru a afișa meniul de lipire.
 
-2. Tap Add secret.
+2. Apăsați Add secret.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH7.png)
 
-You should have either two (option 1) or five (option 2) secrets entries now.
+Acum ar trebui să aveți fie două (opțiunea 1), fie cinci (opțiunea 2) intrări de tip secret.
 
 ![](../images/Building-the-App/CI/BrowserBuildGAUTH8.png)
 
-GitHub will now be able to store the AAPS apk file in your Google Drive, once built.
+De acum, GitHub va putea salva fișierul apk AAPS în Google Drive-ul dumneavoastră, după ce acesta este construit.
 
 ----
 
-**Next: [Step 4 – Build the APK](BrowserBuildAPK.md) →**
+**Următorul pas: [Pasul 4 – Construiți APK-ul](BrowserBuildAPK.md) →**

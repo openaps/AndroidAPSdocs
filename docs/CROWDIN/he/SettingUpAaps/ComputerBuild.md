@@ -19,7 +19,7 @@
 
 * ייתכן שתידרש גרסה מסוימת של **[Android Studio](https://developer.android.com/studio/)** לבניית ה-apk. ראו את הטבלה שלהלן:
 
-| AAPS Version            | גרסת<br/>Android Studio<br/>מועדפת | גרסת<br/>Android Studio<br/>חלופית | Gradle | JVM |
+| גרסת AAPS               | גרסת<br/>Android Studio<br/>מועדפת | גרסת<br/>Android Studio<br/>חלופית | Gradle | JVM |
 | ----------------------- | ---------------------------------------------- | ---------------------------------------------- | ------ |:--- |
 | 2.6.2                   | 3.6.1                                          |                                                | 5.6.4  | 11  |
 | 2.8.2.1                 | 4.1.1                                          |                                                | 6.1.1  | 13  |
@@ -58,15 +58,15 @@
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">כונן</th>
-    <td class="tg-baqh" colspan="3"><p align="center">לפחות 32GB של מקום פנוי. SSD is recommended.</td>
+    <td class="tg-baqh" colspan="3"><p align="center">לפחות 32GB של מקום פנוי. מומלץ SSD.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
+    <th class="tg-baqh"><p align="center">רזולוציה</th>
     <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 לפחות (מומלץ 1920 x 1080)<br></td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <th class="tg-baqh"><p align="center">אינטרנט</th>
+    <td class="tg-baqh" colspan="3"><p align="center">פס רחב</td>
   </tr>
 </tbody>
 </table>
@@ -181,7 +181,7 @@ Android Studio הוא תוכנה שפועלת במחשב שלכם. הוא מאפ
 
 מסך הפתיחה מקבל את פניכם בהתקנת Android Studio. לחצו על "Next".
 
-![Welcome](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
+![ברוכים הבאים](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
 
 בחרו "Standard" כסוג ההתקנה.
 
@@ -397,7 +397,7 @@ Android דורש שכל אפליקציה תהיה _חתומה_, כדי להבט�
 * לחצו על "OK" (8) כדי להמשיך:
 
 
-בדף **Generate signed App Bundle or APK**, הנתיב ל־keystore שלכם יוצג כעת. כעת הזינו שוב את Key Store password (1) ואת Key password (2), וסמנו את התיבה (3) לזכירת הסיסמאות כדי שלא תצטרכו להזין אותן שוב בבנייה הבאה של ה-apk (כלומר בעת עדכון לגרסת AAPS חדשה). Click "Next" (4):
+בדף **Generate signed App Bundle or APK**, הנתיב ל־keystore שלכם יוצג כעת. כעת הזינו שוב את Key Store password (1) ואת Key password (2), וסמנו את התיבה (3) לזכירת הסיסמאות כדי שלא תצטרכו להזין אותן שוב בבנייה הבאה של ה-apk (כלומר בעת עדכון לגרסת AAPS חדשה). לחצו על "Next" (4):
 
 ![זכירת סיסמאות](../images/Building-the-App/044_RememberPwd.png)
 

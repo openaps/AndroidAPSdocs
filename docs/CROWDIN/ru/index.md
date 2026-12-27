@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Прочитайте [Примечания к изменениям в версиях](#latestrelease), чтобы узнать, что нового, и для обновления следуйте [инструкции по обновлению](./Maintenance/UpdateToNewVersion.md).
+30 ноября 2026 г.: вышла версия 4.0.1. Прочитайте [Примечания к изменениям в версиях](#latestrelease), чтобы узнать, что нового, и для обновления следуйте [инструкции по обновлению](./Maintenance/UpdateToNewVersion.md).
 
 ```
 
@@ -69,7 +69,7 @@ Android APS (**AAPS**) является приложением с открыты
 
 ## Оглавление документации AAPS
 
-### Using this documentation
+### Как пользоваться документацией
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Начало работы
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@ Android APS (**AAPS**) является приложением с открыты
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Сборка приложения
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Настройка сервера отчетности
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@ Android APS (**AAPS**) является приложением с открыты
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Настройка AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Повседневная жизнь с AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Удаленные функции AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Смарт-часы Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Обслуживание AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Помощь и устранение неполадок
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Расширенные возможности AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Как поддержать AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@ Android APS (**AAPS**) является приложением с открыты
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Ресурсы
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

@@ -121,7 +121,20 @@ Valor de **glicose** abaixo do qual a insulina é suspensa (suspensão por glico
 
 ### DynamicISF ajusta a sensibilidade
 
-Esta definição (*«Ajustar os cálculos da sensibilidade ao usar o DynamicISF.»*) substitui o Autosens e usa a **TID** das últimas 24 h / **TID** de 7 dias como base para aumentar e diminuir a taxa basal, tal como faz o Autosens normal. Este valor calculado também é usado para ajustar o alvo, se as opções para ajustar o alvo com a sensibilidade estiverem ativas. Ao contrário do Autosens, esta opção não ajusta os valores de **FSI**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Com o DynamicISF, o **FSI** é sempre calculado de forma dinâmica a partir da **TID** e da glicose atual, quer esta definição esteja ligada ou desligada.
+
+Esta definição (*«Ajustar os cálculos da sensibilidade ao usar o DynamicISF.»*) substitui o Autosens apenas para a basal e o alvo. Usa a relação entre a **TID** das últimas 24 h e a **TID** média de 7 dias para aumentar ou diminuir a taxa basal, tal como faz o Autosens. Se as opções para ajustar o alvo com a sensibilidade estiverem ativas, esta relação também ajusta o alvo.
+
+A relação não é aplicada ao **FSI**, porque a fórmula do DynamicISF já usa a **TID**. Aplicá-la outra vez contaria duas vezes a mesma mudança de sensibilidade.
+
+Quando esta definição está desligada, nem a basal nem o alvo são ajustados à sensibilidade. O Autosens fica desativado enquanto o DynamicISF está ativo.
+
+Se não foi administrada insulina nas últimas 24 horas (por exemplo, a bomba esteve desligada ou com uma basal temporária zero durante um dia inteiro), a **TID** de 24 h é 0. Nesse caso, não é feito nenhum ajuste e o loop continua a funcionar.
+
+```{admonition} High-carb days
+:class: note
+Um dia com mais hidratos do que o habitual aumenta a **TID** de 24 h. A relação interpreta isto como resistência e aumenta a basal, mesmo que a sua sensibilidade não tenha realmente mudado.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## O que ter em conta ao ativar o FSI Dinâmico

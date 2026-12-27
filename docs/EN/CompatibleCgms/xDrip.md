@@ -25,7 +25,7 @@ Tap `Extra Options`(8)
 
 ```{admonition} Safety warning
 :class: warning
-You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in AAPS leading to false COB and IOB. 
+You must deactivate "Upload treatments" from xDrip, otherwise treatments can be doubled in Nightscout and in AAPSClient, leading to false COB and IOB there. 
 ```
 
 Deactivate `Upload treatments`(9) and make sure you will **NOT** use `Back-fill data` (11). 

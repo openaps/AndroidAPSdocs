@@ -8,7 +8,7 @@ Wenn Dir niemand auf Nightscout folgt, kannst Du den NSClient pausieren, um die 
 
 * Wie erkenne ich eine instabile Verbindung?
 
-Öffne den NSClient-Bildschirm (**Konfiguration** > **Kommunikation** > **NSClientV3** > **Plugin öffnen**) und beobachte den **Status** und das Log. Mit aktivierten Websockets sollte der Status auf „connected“ bleiben, mit kaum Meldungen zu Neuverbindungen im Log. Wenn Du viele Wiederverbindungen siehst, liegt ein Problem vor.
+Öffne den NSClient-Bildschirm (**Konfiguration** > **Kommunikation** > **NSClientV3** > **Plugin öffnen**) und beobachte den **Status** und das Log. Solange ein Websocket genutzt wird (immer bei **AAPSClient**; auf dem Haupt-Smartphone, solange **Client-Steuerung erlauben** eingeschaltet ist oder Nightscout die BZ-Quelle ist), sollte der Status „connected“ bleiben, mit fast keinen Meldungen über Neuverbindungen im Protokoll. Ohne Websocket fragt das Haupt-Smartphone Nightscout alle 5 Minuten ab. Wenn Du viele Wiederverbindungen siehst, liegt ein Problem vor.
 
 * Neustart
 
@@ -34,11 +34,17 @@ Ein Workaround für Verbindungsprobleme in Azure ist, in den 'Application settin
 
     {admonition} Remote-Steuerung braucht Websockets
     :class: important
-    Websockets sind für die Remote-Steuerung über **AAPSClient** auf beiden Smartphones **Pflicht**. Wenn die Websocket-Verbindung immer wieder abbricht, funktioniert die Remote-Steuerung nicht. Die Datensynchronisierung funktioniert noch, aber langsamer. Dein Nightscout-Host muss Websockets unterstützen.
+    Websockets sind für die Remote-Steuerung über **AAPSClient** auf beiden Smartphones **Pflicht**. Das Haupt-Smartphone nutzt einen nur, solange **Client-Steuerung erlauben** eingeschaltet ist. Wenn die Websocket-Verbindung immer wieder abbricht, funktioniert die Remote-Steuerung nicht. Die Datensynchronisierung funktioniert noch, aber langsamer. Dein Nightscout-Host muss Websockets unterstützen.
 
 * Keine Blutzuckerwerte von Nightscout
 
-Wenn sich **AAPS** korrekt mit Nightscout verbindet, die Glukosewerte aber als N/A angezeigt werden: Öffne in den [NSClientV3-Einstellungen](#Preferences-nsclient) den Bereich **Synchronisierung** und schalte **CGM Daten von NS empfangen** ein. Diese Option ist ausgeblendet, solange die Client-Steuerung eingeschaltet ist ([geschützter Modus](#client-master-control-hardened-mode)). Prüfe in diesem Fall, ob unter **Konfiguration** → **BZ-Quelle** **Nightscout-Client BZ** ausgewählt ist.
+Wenn sich **AAPS** korrekt mit Nightscout verbindet, der BZ aber als N/A angezeigt wird: Prüfe, ob in **Konfiguration** → **BZ-Quelle** **Nightscout-Client BZ** ausgewählt ist. Nur dann übernimmt **AAPS** den BZ aus Nightscout.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Die vollständige Synchronisierung lädt nichts oder nur Lebensmittel
+
+**Vollständige Synchronisierung** übernimmt nur die Daten, die ein **AAPS**-Master in Nightscout geschrieben hat (siehe [Was der Master aus Nightscout übernimmt](#client-master-control-hardened-mode)). Findet sie keine solchen Daten, steht im NSClient-Protokoll „*No records of an AAPS master found, only food is taken*“. Das passiert, wenn Deine Daten von anderen Apps oder über die alte Nightscout-API v1 geschrieben wurden. Um alles zu übernehmen, was in Nightscout steht, lege eine leere Datei mit dem Namen `full_sync_all` (ohne Dateiendung) in den Unterordner `extra` Deines AAPS-Verzeichnisses (meist `AAPS/extra`) und starte **Vollständige Synchronisierung** erneut. **AAPS** nutzt die Datei für diese eine vollständige Synchronisierung und löscht sie danach.
 
 * Wenn Du immernoch eine Fehlermeldung bekommst...
 

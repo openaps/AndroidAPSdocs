@@ -2,33 +2,33 @@
 
 ## Construiți aplicația, nu o descărcați
 
-**Aplicația AAPS (un fișier apk) nu este disponibilă pentru descărcare, din cauza reglementărilor privind dispozitivele medicale. It is legal to build the app for your own use, but you must not give a copy to others!**
+**Aplicația AAPS (un fișier apk) nu este disponibilă pentru descărcare, din cauza reglementărilor privind dispozitivele medicale. Este legal să construiți aplicația pentru uz propriu, dar nu aveți voie să dați o copie altor persoane!**
 
-See [FAQ page](../UsefulLinks/FAQ.md) for details.
+Pentru detalii, consultați [FAQ pentru cei care folosesc bucla](../UsefulLinks/FAQ.md).
 
 ---
 
-Three methods are available to build the AAPS app:
+Pentru construirea aplicației AAPS sunt disponibile trei metode:
 
-### Build with a browser (recommended)
+### Construire cu un browser (recomandat)
 
-Puteți construi aplicația într-un browser web, folosind GitHub Actions. From an Android phone, the [AAPS Builder](#aaps-builder) setup page walks you through it, and you start each build yourself. From a computer or an iPhone, you can also build with a fork and save the app in your Google Drive.
+Puteți construi aplicația într-un browser web, folosind GitHub Actions. De pe un telefon Android, pagina de configurare [AAPS Builder](#aaps-builder) vă ghidează pas cu pas, iar dumneavoastră porniți fiecare construire. De pe un computer sau un iPhone puteți construi și cu un fork și puteți salva aplicația în Google Drive.
 
 **[Urmați aceste instrucțiuni.](./BrowserBuild.md)**
 
 ----
 
-### Build with Android Studio
+### Construire cu Android Studio
 
-Puteți construi aplicația cu calculatorul dumneavoastră folosind Android Studio. This used to be the only build option, nowadays Android Studio is mostly used by developers who consider making code changes.
+Puteți construi aplicația cu calculatorul dumneavoastră folosind Android Studio. Aceasta era înainte singura opțiune de construire; în prezent, Android Studio este folosit mai ales de dezvoltatorii care intenționează să facă modificări în cod.
 
 **[Urmați aceste instrucțiuni.](./ComputerBuild.md)**
 
 ----
 
-### Build using the command-line
+### Construire din linia de comandă
 
-This option is intended for those who prefer to build AAPS in local command-line, without installing Android Studio.
+Această opțiune este destinată celor care preferă să construiască AAPS în linia de comandă locală, fără a instala Android Studio.
 
 **[Urmați aceste instrucțiuni.](./CLIBuild.md)**
 
@@ -40,11 +40,11 @@ This option is intended for those who prefer to build AAPS in local command-line
 Fiecare metodă de construire are propria secțiune de depanare:
 
 * **AAPS Builder**: [Depanare AAPS Builder](#aaps-builder-troubleshooting)
-* **Browser build** from a computer or an iPhone: [Browser build troubleshooting](#aaps-ci-troubleshooting)
+* **Construire în browser** de pe un computer sau un iPhone: [Construirea în browser: depanare](#aaps-ci-troubleshooting)
 * **Android Studio**: [Depanare Android Studio](../GettingHelp/TroubleshootingAndroidStudio.md)
 
-Ați pierdut keystore-ul sau parola acestuia? See [Reinstalling AAPS with a new keystore](#reinstall-aaps).
+Ați pierdut keystore-ul sau parola acestuia? Consultați [Reinstalarea AAPS cu un keystore nou](#reinstall-aaps).
 
-If the app is built but does not install on your phone, see [Transferring and installing AAPS](TransferringAndInstallingAaps.md).
+Dacă aplicația este construită, dar nu se instalează pe telefon, consultați [Transferul și instalarea AAPS pe telefonul dumneavoastră inteligent](TransferringAndInstallingAaps.md).
 
-If your problem is not listed, see [Where can I get help](../GettingHelp/WhereCanIGetHelp.md).
+Dacă problema dumneavoastră nu este listată, consultați [Unde pot primi ajutor?](../GettingHelp/WhereCanIGetHelp.md).

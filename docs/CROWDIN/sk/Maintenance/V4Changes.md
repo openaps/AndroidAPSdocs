@@ -25,9 +25,9 @@ Ak ste vy (alebo váš sledujúci v **AAPSClient**) ešte synchronizovali so sta
 
 - Otvorte **[Konfigurácia](../SettingUpAaps/ConfigBuilder.md) → Komunikácia → NSClientV3**.
 - Zadajte **Adresu Nightscoutu** a **prístupový token** (NSClientV3 používa prístupový token, *nie* starý API secret – pozrite [vytvorenie tokenu](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Vaša stránka Nightscout musí podporovať **API v3** (Nightscout 15 alebo novší).
-- Ak používate **websockety**, zapnite alebo vypnite ich na **oboch** zariadeniach, na hlavnom aj na sledujúcom – nikdy iba na jednom.
-- Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch.
+- Vaša stránka Nightscout musí podporovať **API v3** (Nightscout 15 alebo novší). Od **AAPS** 4.0.2 to musí byť Nightscout **15.0.9** alebo novší, pozrite [Jedlá sa zdieľajú cez Nightscout](#v4changes-food-sync).
+- Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch. Od **AAPS** 4.0.2 pre ne nie je žiadne nastavenie, pozrite [Hlavný telefón do Nightscoutu iba nahráva](#v4changes-nightscout-upload-only).
+- Dáta, ktoré do Nightscoutu zapísal **NSClient (v1)**, **Úplná synchronizácia** nepreberá, pozrite [Hlavný telefón do Nightscoutu iba nahráva](#v4changes-nightscout-upload-only).
 ```
 
 Týka sa to iba toho, ako aplikácia komunikuje s Nightscoutom; vaše dáta v Nightscoute sa nemenia.
@@ -111,7 +111,7 @@ V **AAPS** v4 je inzulín označený ako **AKTÍVNY** v **Spravovať → Nastave
 
 Pri aktualizácii **AAPS** ponechá inzulín a DIA, ktoré už boli uložené v prepnutiach profilu z v3. Ak nájde staršie záznamy, pri ktorých je inzulín známy, ale DIA nie, použije pre ne predvolenú DIA a raz zobrazí správu, napríklad *Staršie záznamy neobsahovali dobu účinku inzulínu, preto sa pre inzulín Lyumjev použila hodnota 9,0 hodín. Skontrolujte nastavenia inzulínu — už migrované záznamy sa dodatočne neaktualizujú.* Keď túto správu uvidíte, skontrolujte nastavenia inzulínu.
 
-Keď [importujete nastavenia](../Maintenance/ExportImportSettings.md) exportované z **AAPS** 3.x, **AAPS** pridá inzulín z tejto zálohy do vášho zoznamu inzulínov a oznámi vám, o ktorý ide, napríklad *Do vášho zoznamu inzulínov bol zo zálohy pridaný: Free-Peak Oref 38m 6h U100.* Tento inzulín sa zatiaľ nepoužíva: pri aktivácii profilu vyberte správny inzulín, a to ešte predtým, ako Nightscout stiahne vaše staršie záznamy o liečbe.
+Keď [importujete nastavenia](#ExportImportSettings-import-from-aaps-3) exportované z **AAPS** 3.x, inzulín z tejto zálohy sa neimportuje. Po importe skontrolujte inzulín označený **AKTÍVNY** v **Spravovať → Nastavenia inzulínu**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,12 +128,59 @@ V **AAPS** v3 **AAPSClient** ovládal **AAPS** zápisom ošetrení zo Starostliv
 V **AAPS** v4 sa klient a hlavný telefón raz **spárujú** a každý príkaz je podpísaný. Hlavný telefón každý príkaz skontroluje a potvrdí a klient teraz môže podať aj bolus.
 
 - Každý klient má **[rolu](#client-master-control-roles)**, ktorá obmedzuje, čo môže robiť.
-- Keď je zapnuté ovládanie z klienta, hlavný telefón je v **[režime zvýšeného zabezpečenia](#client-master-control-hardened-mode)**: ošetrenia a zmeny zadané priamo do Nightscoutu (na webovej stránke, v iných aplikáciách) sa už nepoužijú.
+- Ošetrenia a zmeny zapísané priamo do Nightscoutu (webová stránka, iné aplikácie) sa už nepoužijú, pozrite [Hlavný telefón do Nightscoutu iba nahráva](#v4changes-nightscout-upload-only).
 - Každý klient dostane **[vlastný token pre Nightscout](#client-master-control-own-token)** iba s oprávneniami, ktoré potrebuje.
 
 ```{admonition} What you need to do
 :class: important
-Spárujte každý **AAPSClient** s hlavným telefónom: pozrite [Ovládanie Master ↔ Client](#client-master-control). Ak má hlavný telefón token s rolou Admin, zobrazí QR kód, ktorý klienta nastaví a spáruje jedným naskenovaním. Ak ste predtým zadávali ošetrenia na webovej stránke Nightscoutu, zadávajte ich namiesto toho na spárovanom klientovi.
+V hlavnom telefóne zapnite **Povoliť ovládanie klientom** (predvolene je vypnuté). Spárujte každý **AAPSClient** s hlavným telefónom: pozrite [Ovládanie Master ↔ Client](#client-master-control). Ak má hlavný telefón token s rolou Admin, zobrazí QR kód, ktorý klienta nastaví a spáruje jedným naskenovaním. Ak ste predtým zadávali ošetrenia na webovej stránke Nightscoutu, zadávajte ich namiesto toho na spárovanom klientovi.
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## Hlavný telefón do Nightscoutu iba nahráva
+
+{bdg-info}`AAPS 4.0.2+`
+
+Do **AAPS** 4.0.1 ste mohli v nastaveniach NSClienta zvoliť, čo **AAPS** do Nightscoutu nahráva a čo z neho preberá. Keď bolo zapnuté ovládanie z klienta, hlavný telefón bol v *režime zvýšeného zabezpečenia* a z Nightscoutu nepreberal žiadne zmeny.
+
+Od **AAPS** 4.0.2 je to jediný spôsob, ako hlavný telefón funguje:
+
+- Hlavný telefón **nahráva** do Nightscoutu všetky svoje dáta vrátane glykémií. Nastavenia „**Nahrávať dáta na NS**“, „**Nahrávať glykémie do NS**“ (v zdroji glykémie), všetky nastavenia „**Prijímať ... z NS**“ a „**Použiť websockety**“ sú odstránené.
+- Z Nightscoutu preberá iba glykémiu (keď je jeho zdrojom glykémie **Glykémia z NS**), zoznam jedál a dáta **Úplnej synchronizácie**. Ošetrenia, dočasné ciele, zmeny profilu, zmeny režimu prevádzky a vymazania vykonané na webovej stránke Nightscoutu alebo v iných aplikáciách sa nepoužijú.
+- **Povoliť ovládanie klientom** je predvolene **vypnuté**, aj v Jednoduchom móde. Nájdete ho v **Spravovať → Autorizovaní klienti** a v nastaveniach NSClienta pod **Vzdialené ovládanie**. Hlavný telefón, ktorý už má spárovaných klientov, ho nechá zapnuté.
+- Hlavný telefón drží websocket otvorený, iba keď je zapnuté **Povoliť ovládanie klientom** alebo je jeho zdrojom glykémie Nightscout. Inak kontroluje Nightscout každých 5 minút a alarmy a oznámenia z Nightscoutu sa nezobrazujú.
+- **Úplná synchronizácia** preberá iba dáta, ktoré do Nightscoutu zapísalo hlavné zariadenie **AAPS**. Dáta z iných aplikácií a dáta zapísané cez staré API v1 Nightscoutu (napríklad z **NSClient (v1)** alebo z editora profilu v Nightscoute) sa nepreberajú. Ak chcete raz prevziať všetko, vložte pred spustením **Úplnej synchronizácie** prázdny súbor s názvom `full_sync_all` do `AAPS/extra`. Pozrite [Čo hlavné zariadenie preberá z Nightscoutu](#client-master-control-hardened-mode).
+- **AAPSClient** preberá z Nightscoutu všetko, ako doteraz.
+
+Po aktualizácii zobrazia **AAPS** a **AAPSClient** raz notifikáciu, ktorá zmenu vysvetlí. Nová inštalácia ju nezobrazí.
+
+```{admonition} What you need to do
+:class: important
+Ak ste predtým zadávali ošetrenia, dočasné ciele alebo zmeny profilu na webovej stránke Nightscoutu alebo v iných aplikáciách, použite namiesto toho spárovaný **AAPSClient**: v hlavnom telefóne zapnite **Povoliť ovládanie klientom** a klienta spárujte, pozrite [Ovládanie Master ↔ Client](#client-master-control).
+```
+
+---
+
+(v4changes-food-sync)=
+## Jedlá sa zdieľajú cez Nightscout
+
+{bdg-info}`AAPS 4.0.2+`
+
+Do verzie **AAPS** 4.0.1 sa zoznam jedál načítal z Nightscoutu iba pri **úplnej synchronizácii** a zmena jedla urobená v **AAPS** sa do Nightscoutu neposlala.
+
+Od **AAPS** 4.0.2:
+
+- Jedlo pridané alebo zmenené v Nightscoute sa dostane do **AAPS** bez **úplnej synchronizácie**.
+- Hlavný telefón nahráva svoje zmeny jedál do Nightscoutu. Je to jediný telefón, ktorý zapisuje jedlá do Nightscoutu.
+- Spárovaný **AAPSClient** s rolou **Opatrovateľ** alebo vyššou mení jedlá cez hlavný telefón, rovnako ako ostatné záznamy. Keď klient nie je spárovaný, nemôže sa spojiť s hlavným telefónom alebo má nižšiu rolu, jeho zoznam jedál je iba na čítanie.
+- Jedlo vymazané v Nightscoute (nie v **AAPS**) môže v hlavnom telefóne zostať. Jedlá odstraňujte v **AAPS**.
+- **AAPS** potrebuje Nightscout **15.0.9** alebo novší. Pri staršom Nightscoute môže zmena z **AAPS** zlyhať pri jedle, ktoré bolo vytvorené v editore jedál Nightscoutu, a editor jedál stále zobrazuje jedlá, ktoré **AAPS** odstránil. **AAPS** potom zobrazí oznámenie *„Nightscout … nie je podporovaný“*. Synchronizácia pokračuje.
+
+```{admonition} What you need to do
+:class: important
+Skôr ako aktualizujete **AAPS**, aktualizujte svoju stránku Nightscout na verziu 15.0.9 alebo novšiu, pozrite [aktualizácia vašej stránky](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

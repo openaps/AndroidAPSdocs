@@ -1,8 +1,8 @@
 # CGM-uri compatibile
 
-This section provides a brief overview of all compatible **CGMs/FGMs** with **AAPS**.
+Această secțiune oferă o prezentare scurtă a tuturor **CGM-urilor/FGM-urilor** compatibile cu **AAPS**.
 
-*Tip*: If you can display your glucose data in xDrip app, you can choose xDrip as **BG** source in **AAPS**.
+*Sfat*: dacă puteți afișa datele de glicemie în aplicația xDrip, puteți alege xDrip ca sursă de **glicemie** în **AAPS**.
 
 <!-- List of hidden pages to avoid overcrowding the table of contents -->
 
@@ -25,50 +25,51 @@ This section provides a brief overview of all compatible **CGMs/FGMs** with **AA
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
 * [Recomandări generale](../CompatibleCgms/GeneralCGMRecommendation.md)
 * [Netezirea datelor](../CompatibleCgms/SmoothingBloodGlucoseData.md)
 * [Setări xDrip](../CompatibleCgms/xDrip.md)
-* [Nightscout as BG Source](../CompatibleCgms/CgmNightscoutUpload.md): While it's possible to use Nightscout as a BG source for closed-loop insulin delivery, **this method is not recommended** due to its reliance on stable mobile data or Wi-Fi connectivity. This means your **CGM** data would only be received by **AAPS** when you have an online connection to your Nightscout site. For a more reliable setup, using a CGM with local broadcast from the receiver (as listed below) to **AAPS** is a much better option.
+* [Nightscout ca sursă glicemie](../CompatibleCgms/CgmNightscoutUpload.md): deși este posibil să folosiți Nightscout ca sursă de glicemie pentru administrarea insulinei în buclă închisă, **această metodă nu este recomandată**, deoarece depinde de date mobile sau de o conexiune Wi-Fi stabilă. Aceasta înseamnă că datele **CGM** ar fi primite de **AAPS** doar atunci când aveți o conexiune online la site-ul dumneavoastră Nightscout. Pentru o configurație mai fiabilă, este o opțiune mult mai bună să folosiți un CGM cu transmitere locală de la receptor (așa cum este listat mai jos) către **AAPS**.
 
-| CGM                                                                                                    | Available [BG Sources](#Config-Builder-bg-source)                                                                                             |
-| ------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Dexcom G7](../CompatibleCgms/DexcomG7.md)                                                             | BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) sau [Cititor notificări](#DexcomG7-notification-reader) |
-| [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                                                           | [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) sau [Cititor notificări](#DexcomG7-notification-reader)        |
-| [Dexcom Stelo](../CompatibleCgms/DexcomG7.md)                                                          | [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG7-notification-reader)                                                   |
-| [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                                             | BYODA, [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG6-notification-reader)                                            |
-| [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                                                            | [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG6-notification-reader)                                                   |
-| [Libre 3/3+](../CompatibleCgms/Libre3.md)                                                              | [Juggluco](../CompatibleCgms/Juggluco.md) (cu sau fără xDrip)                                                                                 |
-| [Libre 2/2+](../CompatibleCgms/Libre2.md)                                                              | [xDrip](../CompatibleCgms/xDrip.md) (EU only) or [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip)                            |
-| [Libre 1](../CompatibleCgms/Libre1.md)                                                                 | [xDrip](../CompatibleCgms/xDrip.md) (Diabox sends its readings through the xDrip source), Glimp or Tomato (MiaoMiao). Necesită transmițător   |
-| [Eversense](../CompatibleCgms/Eversense.md)                                                            | [xDrip](../CompatibleCgms/xDrip.md), aplicația ESEL/Eversense modificată sau Cititor notificări                                               |
-| [Enlite (MM640G/MM630G)](../CompatibleCgms/MM640g.md)                                                  | [xDrip](../CompatibleCgms/xDrip.md) sau MM640g + aplicația 600SeriesAndroidUploader                                                           |
-| [PocTech](../CompatibleCgms/PocTech.md)                                                                | Aplicația PocTech                                                                                                                             |
-| Glunovo                                                                                                | Aplicația Glunovo                                                                                                                             |
-| Intelligo                                                                                              | Aplicația Intelligo                                                                                                                           |
-| [Ottai](../CompatibleCgms/OttaiM8.md), [Syai](../CompatibleCgms/SyaiTagX1.md)                          | Syai/Ottai (cu aplicația Ottai sau Syai Tag)                                                                                                  |
-| Sibionics CGM                                                                                          | [Juggluco](../CompatibleCgms/Juggluco.md) or SI App (with the patched SI App or the Sibionics App)                                            |
-| Sinocare                                                                                               | Sino App (with the patched Sino App)                                                                                                          |
-| MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                     | Aplicația MicroTech CGM                                                                                                                       |
-| Instara                                                                                                | Instara (cu aplicația Instara)                                                                                                                |
-| [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                            | xDrip Companion App or [Juggluco](../CompatibleCgms/Juggluco.md)                                                                              |
-| Any CGM whose official app shows the glucose value in a notification (Dexcom, Medtronic, Eversense, …) | Cititor notificări                                                                                                                            |
+| CGM                                                                                                                  | [Surse glicemie](#Config-Builder-bg-source) disponibile                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Dexcom G7](../CompatibleCgms/DexcomG7.md)                                                                           | BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) sau [Cititor notificări](#DexcomG7-notification-reader) |
+| [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                                                                         | [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) sau [Cititor notificări](#DexcomG7-notification-reader)        |
+| [Dexcom Stelo](../CompatibleCgms/DexcomG7.md)                                                                        | [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG7-notification-reader)                                                   |
+| [Dexcom G6](../CompatibleCgms/DexcomG6.md)                                                                           | BYODA, [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG6-notification-reader)                                            |
+| [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                                                                          | [xDrip](../CompatibleCgms/xDrip.md) sau [Cititor notificări](#DexcomG6-notification-reader)                                                   |
+| [Libre 3/3+](../CompatibleCgms/Libre3.md)                                                                            | [Juggluco](../CompatibleCgms/Juggluco.md) (cu sau fără xDrip)                                                                                 |
+| [Libre 2/2+](../CompatibleCgms/Libre2.md)                                                                            | [xDrip](../CompatibleCgms/xDrip.md) (doar UE) sau [Juggluco](../CompatibleCgms/Juggluco.md) (cu sau fără xDrip)                               |
+| [Libre 1](../CompatibleCgms/Libre1.md)                                                                               | [xDrip](../CompatibleCgms/xDrip.md) (Diabox trimite citirile prin sursa xDrip), Glimp sau Tomato (MiaoMiao). Necesită transmițător            |
+| [Eversense](../CompatibleCgms/Eversense.md)                                                                          | [xDrip](../CompatibleCgms/xDrip.md), aplicația ESEL/Eversense modificată sau Cititor notificări                                               |
+| [Enlite (MM640G/MM630G)](../CompatibleCgms/MM640g.md)                                                                | [xDrip](../CompatibleCgms/xDrip.md) sau MM640g + aplicația 600SeriesAndroidUploader                                                           |
+| [PocTech](../CompatibleCgms/PocTech.md)                                                                              | Aplicația PocTech                                                                                                                             |
+| Glunovo                                                                                                              | Aplicația Glunovo                                                                                                                             |
+| Intelligo                                                                                                            | Aplicația Intelligo                                                                                                                           |
+| [Ottai](../CompatibleCgms/OttaiM8.md), [Syai](../CompatibleCgms/SyaiTagX1.md)                                        | Syai/Ottai (cu aplicația Ottai sau Syai Tag)                                                                                                  |
+| Sibionics CGM                                                                                                        | [Juggluco](../CompatibleCgms/Juggluco.md) sau Aplicația SI (cu aplicația SI modificată sau cu aplicația Sibionics)                            |
+| Sinocare                                                                                                             | Aplicația Sino (cu aplicația Sino modificată)                                                                                                 |
+| MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                                                   | Aplicația MicroTech CGM                                                                                                                       |
+| [Instara](../CompatibleCgms/Instara.md)                                                                              | Instara (cu aplicația Instara)                                                                                                                |
+| [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide                                          | Aplicația xDrip Companion sau [Juggluco](../CompatibleCgms/Juggluco.md)                                                                       |
+| Orice CGM a cărui aplicație oficială afișează valoarea glicemiei într-o notificare (Dexcom, Medtronic, Eversense, …) | Cititor notificări                                                                                                                            |
 
 (GettingStarted-TrustedBGSource)=
 
 ## Surse de date de glicemie de încredere
 
-Regulatory approved **CGM**s for commercial hybrid closed loop systems are considered trusted **BG** data sources.
+**CGM**-urile aprobate de autoritățile de reglementare pentru sistemele comerciale hibride în buclă închisă sunt considerate surse de date de **glicemie** de încredere.
 
-In order for **AAPS** to correctly identify them, the app sending **BG** readings must be able to provide sensor information.
+Pentru ca **AAPS** să le identifice corect, aplicația care trimite citirile de **glicemie** trebuie să poată furniza informații despre senzor.
 
-Trusted data sources allow **SMB** delivery, all the time.
+Sursele de date de încredere permit administrarea **SMB** în permanență.
 
 **AAPS** verifică senzorul numit în ultima valoare de **glicemie** primită, indiferent de sursa de **glicemie** care a trimis-o. După ce schimbați sursa de **glicemie**, setările **SMB** „întotdeauna” apar doar după ce a sosit prima valoare de la noua sursă.
 
-| Senzor          |                                                                                  CGM app                                                                                   |
+| Senzor          |                                                                               Aplicație CGM                                                                                |
 | --------------- |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 | Dexcom G6       |                            BYODA, xDrip (**Direct, Native**), <br/>aplicația Dexcom ([Cititor notificări](#DexcomG6-notification-reader))                            |
 | Dexcom G7       | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** fără xDrip), <br/>aplicația Dexcom ([Cititor notificări](#DexcomG7-notification-reader)) |

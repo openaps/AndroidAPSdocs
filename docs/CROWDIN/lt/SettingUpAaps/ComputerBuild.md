@@ -19,7 +19,7 @@ Daugiau informacijos rasite [DUK puslapyje](../UsefulLinks/FAQ.md).
 
 * Norint sukurti apk, gali reikėti konkrečios **[Android Studio](https://developer.android.com/studio/)** versijos. Žr. lentelę žemiau:
 
-| AAPS Version            | Rekomenduojama<br/>Android Studio<br/>versija | Alternatyvi<br/>Android Studio<br/>versija | Gradle | JVM |
+| AAPS versija            | Rekomenduojama<br/>Android Studio<br/>versija | Alternatyvi<br/>Android Studio<br/>versija | Gradle | JVM |
 | ----------------------- | --------------------------------------------------------- | ------------------------------------------------------ | ------ |:--- |
 | 2.6.2                   | 3.6.1                                                     |                                                        | 5.6.4  | 11  |
 | 2.8.2.1                 | 4.1.1                                                     |                                                        | 6.1.1  | 13  |
@@ -57,16 +57,16 @@ Gradle versija susieta su šaltinio kodu: atsisiųsdami arba atnaujindami šalti
     <td class="tg-baqh" colspan="3"><p align="center">16GB ar daugiau (8GB – griežtas minimumas vien Android Studio, rekomenduojama 32GB)</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Bent 32GB laisvos vietos. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Diskas</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Bent 32GB laisvos vietos. Rekomenduojamas SSD.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
+    <th class="tg-baqh"><p align="center">Raiška</th>
     <td class="tg-baqh" colspan="3"><p align="center">Mažiausiai 1280 x 800 (rekomenduojama 1920 x 1080)<br></td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <th class="tg-baqh"><p align="center">Internetas</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Plačiajuostis</td>
   </tr>
 </tbody>
 </table>
@@ -181,7 +181,7 @@ Jūsų bus paklausta, ar norite padėti tobulinti Android Studio. Pasirinkite, k
 
 Pirmiausia matysite Android Studio diegimo pasveikinimo ekraną. Spauskite „Next“.
 
-![Welcome](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
+![Sveiki](../images/Building-the-App/022_WelcomeAndroidStudioInstallation.png)
 
 Kaip diegimo tipą pasirinkite „Standard“.
 
@@ -256,7 +256,7 @@ Tam tikru metu Android Studio užsidarys ir vėl pasileis. Jūsų gali būti pak
 
 Tik Windows naudotojams: jei ugniasienė prašo leidimo, suteikite prieigą:
 
- ![Firewall permission java](../images/Building-the-App/AndroidStudio361_18.png)
+ ![Ugniasienės leidimas java](../images/Building-the-App/AndroidStudio361_18.png)
 
 Sėkmingai klonavus saugyklą, Android Studio atidarys klonuotą projektą.
 
@@ -341,7 +341,7 @@ Spustelėkite meniu piktogramą (☰) viršuje kairėje, kad atidarytumėte meni
 
 Pasirinkite „APK“ (1) vietoj „Android App Bundle“ ir spustelėkite „Next“ (2):
 
-![APK instead of bundle](../images/Building-the-App/041_APK.png)
+![APK vietoj rinkinio](../images/Building-the-App/041_APK.png)
 
 Kitame ekrane įsitikinkite, kad „Module“ nustatyta į „AndroidAPS.app“ (1). Dalis prieš „.app“ yra aplanko, į kurį nukopijavote kodą, pavadinimas.
 
@@ -362,7 +362,7 @@ Jei AAPS jau kūrėte anksčiau, NEKURKITE naujos raktų saugyklos, o pasirinkit
 
 **_Pastaba:_** raktų saugykla – tai failas, kuriame saugoma programėlės pasirašymo informacija. Ji užšifruota, o informacija apsaugota slaptažodžiais.
 
-![Create key store](../images/Building-the-App/043_Keystore.png)
+![Sukurti raktų saugyklą](../images/Building-the-App/043_Keystore.png)
 
 * Spustelėkite „aplanko“ piktogramą (1) ir pasirinkite vietą kompiuteryje savo raktų saugyklai.
 
@@ -397,9 +397,9 @@ Užsirašykite šiuos slaptažodžius! Jų prireiks, kai kursite kitą AAPS atna
 * Norėdami tęsti, spustelėkite „OK“ (8):
 
 
-Puslapyje **Generate signed App Bundle or APK** dabar bus rodomas kelias iki jūsų raktų saugyklos. Dabar vėl įveskite raktų saugyklos slaptažodį (1) ir rakto slaptažodį (2) ir pažymėkite langelį (3), kad slaptažodžiai būtų įsiminti. Tada kitą kartą kurdami apk (pvz., atnaujindami į naują AAPS versiją) nebeturėsite jų įvesti. Click "Next" (4):
+Puslapyje **Generate signed App Bundle or APK** dabar bus rodomas kelias iki jūsų raktų saugyklos. Dabar vėl įveskite raktų saugyklos slaptažodį (1) ir rakto slaptažodį (2) ir pažymėkite langelį (3), kad slaptažodžiai būtų įsiminti. Tada kitą kartą kurdami apk (pvz., atnaujindami į naują AAPS versiją) nebeturėsite jų įvesti. Spustelėkite "Next" (4):
 
-![Remember passwords](../images/Building-the-App/044_RememberPwd.png)
+![Atsiminti slaptažodžius](../images/Building-the-App/044_RememberPwd.png)
 
 
 Kitame ekrane pasirinkite kūrimo variantą „fullRelease“ (1) ir spustelėkite „Create“ (3). Įsiminkite paskirties aplanką, rodomą (2), nes vėliau ten rasite sukurtą apk failą!
@@ -424,7 +424,7 @@ Pranešimų lange spustelėkite mėlyną nuorodą „locate“:
 
 ![Sukurto failo radimas](../images/Building-the-App/048_BuildFinished.png) Atsidarys failų tvarkyklė ir parodys ką tik sukurtą apk failą.
 
-   ![File location apk](../images/Building-the-App/050_LocateAPK.png)
+   ![APK failo vieta](../images/Building-the-App/050_LocateAPK.png)
 
 Sveikiname! Sukūrę **AAPS** apk failą, kitoje dokumentacijos dalyje perkelsite jį į savo telefoną.
 

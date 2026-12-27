@@ -511,7 +511,7 @@ Het DASH-pompscherm toont het niveau zo:
 
 Extra opmerking:
   * **SMS** - Geeft de waarde, of 50+U bij meer dan 50 eenheden, in SMS-antwoorden.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - Uploadt bij meer dan 50 eenheden 50 eenheden met het label *50+ U*: Nightscout toont *50+ U*. Apps die alleen het getal lezen, tonen 50.
 
 (omnipod-dash-troubleshooting)=
 

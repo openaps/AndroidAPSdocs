@@ -25,9 +25,9 @@ Hvis du (eller din **AAPSClient**-følger) stadig synkroniserede med det gamle *
 
 - Åbn **[Konfiguration](../SettingUpAaps/ConfigBuilder.md) → Kommunikation → NSClientV3**.
 - Indtast din **Nightscout URL** og et **adgangstoken** (NSClientV3 bruger et adgangstoken, *ikke* den gamle API secret – se [oprettelse af et token](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Din Nightscout-side skal understøtte **API v3** (Nightscout 15 eller nyere).
-- Hvis du bruger **websockets**, så slå dem til eller fra på **både** hovedenheden og følgeren – aldrig kun på den ene.
-- Websockets er **påkrævet** for fjernstyring fra **AAPSClient**, på begge telefoner.
+- Din Nightscout-side skal understøtte **API v3** (Nightscout 15 eller nyere). Fra **AAPS** 4.0.2 skal det være Nightscout **15.0.9** eller nyere, se [Mad deles via Nightscout](#v4changes-food-sync).
+- Websockets er **påkrævet** for fjernstyring fra **AAPSClient**, på begge telefoner. Fra **AAPS** 4.0.2 er der ingen indstilling for dem, se [Hovedenheden uploader kun til Nightscout](#v4changes-nightscout-upload-only).
+- Data, som **NSClient (v1)** har skrevet til Nightscout, hentes ikke af **Fuld synkronisering**, se [Hovedenheden uploader kun til Nightscout](#v4changes-nightscout-upload-only).
 ```
 
 Dette ændrer kun, hvordan appen taler med Nightscout; dine data i Nightscout er uændrede.
@@ -111,7 +111,7 @@ I **AAPS** v4 er den insulin, der er markeret **AKTIV** i **Administrer → Insu
 
 Når du opgraderer, beholder **AAPS** den insulin og DIA, som dine profilskift i v3 allerede har gemt. Hvis den finder ældre registreringer, hvor insulinen er kendt, men DIA ikke er, bruger den en standard-DIA til dem og viser én gang en besked, for eksempel *Ældre registreringer havde ingen insulinvarighed, så 9,0 timer blev brugt for Lyumjev. Tjek dine insulinindstillinger — allerede migrerede registreringer bliver ikke opdateret bagefter.* Tjek dine insulinindstillinger, når du ser den.
 
-Når du [importerer indstillinger](../Maintenance/ExportImportSettings.md), der er eksporteret fra **AAPS** 3.x, føjer **AAPS** insulinen fra den sikkerhedskopi til din insulinliste og fortæller dig hvilken, f.eks. *Added to your insulin list from the backup: Free-Peak Oref 38m 6h U100.* (føjet til din insulinliste fra sikkerhedskopien). Denne insulin er ikke i brug endnu: vælg den rigtige insulin, når du aktiverer din profil, og gør det, før Nightscout henter dine ældre behandlinger.
+Når du [importerer indstillinger](#ExportImportSettings-import-from-aaps-3), der er eksporteret fra **AAPS** 3.x, importeres insulinen fra den sikkerhedskopi ikke. Efter importen skal du kontrollere den insulin, der er markeret **AKTIV** i **Administrer → Insulinindstillinger**.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,12 +128,59 @@ I **AAPS** v3 styrede **AAPSClient** **AAPS** ved at skrive careportal-behandlin
 I **AAPS** v4 bliver klienten og den primære telefon **parret** én gang, og hver kommando er signeret. Den primære telefon tjekker og bekræfter hver kommando, og en klient kan nu også give en bolus.
 
 - Hver klient har en **[rolle](#client-master-control-roles)**, der begrænser, hvad den må gøre.
-- Mens klientstyring er slået til, er den primære telefon i **[hærdet tilstand](#client-master-control-hardened-mode)**: behandlinger og ændringer, der er skrevet direkte i Nightscout (hjemmesiden, andre apps), bliver ikke længere brugt.
+- Behandlinger og ændringer, der er skrevet direkte i Nightscout (webstedet, andre apps), anvendes ikke længere, se [Hovedenheden uploader kun til Nightscout](#v4changes-nightscout-upload-only).
 - Hver klient får sit **[eget Nightscout-token](#client-master-control-own-token)** med kun de rettigheder, den har brug for.
 
 ```{admonition} What you need to do
 :class: important
-Par hver **AAPSClient** med den primære telefon: se [Styring mellem hovedenhed ↔ klient](#client-master-control). Med et admin-token på den primære telefon viser den primære telefon en QR-kode, der sætter klienten op og parrer den med én scanning. Hvis du før indtastede behandlinger på Nightscout-hjemmesiden, så indtast dem på en parret klient i stedet.
+Slå **Tillad styring fra klienter** til på hovedenheden (den er slået fra som standard). Par hver **AAPSClient** med hovedenheden: se [Styring mellem hovedenhed ↔ klient](#client-master-control). Med et admin-token på den primære telefon viser den primære telefon en QR-kode, der sætter klienten op og parrer den med én scanning. Hvis du før indtastede behandlinger på Nightscout-hjemmesiden, så indtast dem på en parret klient i stedet.
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## Hovedenheden uploader kun til Nightscout
+
+{bdg-info}`AAPS 4.0.2+`
+
+Til og med **AAPS** 4.0.1 kunne du i NSClient-indstillingerne vælge, hvad **AAPS** uploader til Nightscout, og hvad den henter derfra. Mens klientstyring var slået til, var hovedenheden i *hærdet tilstand* og hentede ingen ændringer fra Nightscout.
+
+Fra **AAPS** 4.0.2 er dette den eneste måde, hovedenheden virker på:
+
+- Hovedenheden **uploader** alle sine data til Nightscout, også BS. Indstillingerne »**Upload data til NS**«, »**Upload BS-data til NS**« (i BS-kilden), alle indstillingerne »**Modtag ... fra NS**« og »**Brug websockets**« er fjernet.
+- Den henter kun BS (når **NSClient BS** er dens BS-kilde), madlisten og data fra en **Fuld synkronisering** fra Nightscout. Behandlinger, midlertidige mål, profilændringer, ændringer af loop-tilstand og sletninger, der er lavet på Nightscout-webstedet eller i andre apps, anvendes ikke.
+- **Tillad styring fra klienter** er slået **fra** som standard, også i Simpel tilstand. Den findes i **Administrer → Godkendte klienter** og i NSClient-indstillingerne under **Fjernstyring**. En hovedenhed, der allerede har parrede klienter, beholder den slået til.
+- Hovedenheden holder kun en websocket åben, mens **Tillad styring fra klienter** er slået til, eller Nightscout er dens BS-kilde. Ellers tjekker den Nightscout hvert 5. minut, og alarmer og meddelelser fra Nightscout vises ikke.
+- **Fuld synkronisering** henter kun de data, som en **AAPS**-hovedenhed har skrevet til Nightscout. Data fra andre apps og data, der er skrevet gennem den gamle Nightscout API v1 (f.eks. af **NSClient (v1)** eller Nightscouts profileditor), hentes ikke. For at hente alt én gang skal du lægge en tom fil med navnet `full_sync_all` i `AAPS/extra`, før du starter **Fuld synkronisering**. Se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode).
+- **AAPSClient** henter alt fra Nightscout, som før.
+
+Efter opdateringen viser **AAPS** og **AAPSClient** én gang en notifikation, der forklarer ændringen. En ny installation viser den ikke.
+
+```{admonition} What you need to do
+:class: important
+Hvis du plejede at indtaste behandlinger, midlertidige mål eller profilændringer på Nightscout-webstedet eller i andre apps, skal du bruge en parret **AAPSClient** i stedet: slå **Tillad styring fra klienter** til på hovedenheden, og par klienten, se [Styring mellem hovedenhed ↔ klient](#client-master-control).
+```
+
+---
+
+(v4changes-food-sync)=
+## Mad deles via Nightscout
+
+{bdg-info}`AAPS 4.0.2+`
+
+Til og med **AAPS** 4.0.1 kom madlisten kun fra Nightscout med en **Fuld synkronisering**, og en ændring af mad i **AAPS** kom ikke til Nightscout.
+
+Fra **AAPS** 4.0.2:
+
+- En madvare, der bliver tilføjet eller ændret i Nightscout, kommer til **AAPS** uden en **Fuld synkronisering**.
+- Den primære telefon uploader sine ændringer af mad til Nightscout. Det er den eneste telefon, der skriver mad til Nightscout.
+- En parret **AAPSClient** med rollen **Omsorgsperson** eller højere ændrer mad via den primære telefon, ligesom den ændrer de andre registreringer. Når klienten ikke er parret, ikke kan nå den primære telefon eller har en lavere rolle, er dens madliste skrivebeskyttet.
+- En madvare, der bliver slettet i Nightscout (ikke i **AAPS**), kan blive på den primære telefon. Fjern madvarer i **AAPS**.
+- **AAPS** kræver Nightscout **15.0.9** eller nyere. Med en ældre Nightscout kan en ændring fra **AAPS** mislykkes for en madvare, der er lavet i Nightscouts madeditor, og madeditoren viser stadig madvarer, som **AAPS** har fjernet. **AAPS** viser så meddelelsen *»Nightscout … understøttes ikke«*. Synkroniseringen fortsætter.
+
+```{admonition} What you need to do
+:class: important
+Opdater din Nightscout-side til version 15.0.9 eller nyere, før du opdaterer **AAPS**, se [opdatering af din side](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

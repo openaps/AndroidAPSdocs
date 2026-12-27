@@ -1,4 +1,6 @@
-# Za zdravstvene djelatnike – Opći uvod i vodič za AAPS
+(for-clinicians-a-general-introduction-and-guide-to-aaps)=
+
+# Za zdravstvene djelatnike: uvod i vodič za AAPS
 
 ```{note}
 Ova je stranica opći uvod za zdravstvene djelatnike. Zadnji put je pregledana u lipnju 2026. AAPS se stalno razvija, zato za najtočnije i najnovije pojedinosti uvijek pogledajte [glavnu dokumentaciju AAPS-a](../index.md).
@@ -20,7 +22,7 @@ Za početak korištenja AAPS-a potrebno je napraviti sljedeće korake:
 
 Bez sustava zatvorene petlje osoba s dijabetesom prikuplja podatke s pumpe i CGM-a, odlučuje što učiniti i poduzima radnju.
 
-Kod automatske isporuke inzulina sustav radi isto: prikuplja podatke s pumpe, CGM-a i sa svih drugih mjesta gdje se bilježe podaci (npr. Nightscout), koristi te podatke za izračun i odlučuje koliko je inzulina potrebno više ili manje (iznad ili ispod osnovne bazalne stope) te koristi privremene bazalne stope za potrebne prilagodbe kako bi GUK zadržao u ciljnom rasponu ili ga u njega na kraju vratio.
+Kod automatizirane isporuke inzulina sustav radi isto: prikuplja podatke iz pumpe, CGM-a i onoga što korisnik unese, koristi te informacije za izračun i odlučuje koliko je više ili manje inzulina potrebno (iznad ili ispod osnovne bazalne stope) te koristi privremene bazalne stope za potrebne prilagodbe kako bi GUK održao u ciljnom rasponu ili ga s vremenom u njega doveo.
 
 Ako se uređaj na kojem radi AAPS pokvari ili izađe iz dometa pumpe, nakon što završi zadnja privremena bazalna stopa pumpa se vraća u rad kao standardna pumpa s unaprijed programiranim bazalnim stopama.
 
@@ -35,7 +37,7 @@ Android uređaj mora:
 
 Kada uređaj prikupi te podatke, pokreće se algoritam i donosi odluke na temelju postavki (ISF, omjer ugljikohidrata, DIA, cilj itd.). Ako je potrebno, zatim šalje naredbe pumpi da promijeni brzinu isporuke inzulina.
 
-Također prikuplja sve podatke o bolusima, unosu ugljikohidrata i privremenim ciljevima s pumpe ili iz Nightscouta te ih koristi za izračun brzine isporuke inzulina.
+Prikuplja i sve informacije o bolusima, unosu ugljikohidrata i prilagodbama privremenog cilja iz pumpe i iz onoga što korisnik unese (u AAPS-u ili na uparenom telefonu pratitelja) kako bi ih koristio za izračun stopa isporuke inzulina.
 
 ## Kako zna što treba učiniti?
 

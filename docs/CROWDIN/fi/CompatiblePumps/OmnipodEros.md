@@ -862,7 +862,7 @@ Podit vikaantuvat toisinaan monista eri syistä, myös itse podin laitteistoviko
 
 ### Virheen 49 aiheuttamien podivikojen ehkäiseminen
 
-Tämä vika liittyy podin virheelliseen tilaan komentoa varten tai virheeseen insuliinin annostelukomennon aikana. Suosittelemme, että asetat Nightscout-synkronoinnin tilaan *vain lähetys*: pidä kaikki ”Vastaanota ... NS:stä” -asetukset pois käytöstä Nightscout-asiakkaan synkronointiasetuksissa (katso [Nightscout](../SettingUpAaps/Nightscout.md)), jotta mahdolliset viat vältetään.
+Tämä vika liittyy podin virheelliseen tilaan komentoa varten tai virheeseen insuliinin annostelukomennon aikana. Aiemmin suosittelimme, että Nightscout-synkronointi asetetaan tilaan *vain lähetys*, jotta mahdolliset viat vältetään. **AAPS** 4.0.2:sta alkaen näin on aina, eikä mitään tarvitse asettaa (katso [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Pumppu ei ole tavoitettavissa -hälytykset
 

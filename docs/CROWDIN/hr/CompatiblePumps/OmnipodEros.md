@@ -862,7 +862,7 @@ Pod-ovi povremeno zakažu zbog raznih problema, uključujući hardverske problem
 
 ### Sprječavanje kvarova Pod-a s pogreškom 49
 
-Ovaj kvar povezan je s pogrešnim stanjem Pod-a za neku naredbu ili s pogreškom tijekom naredbe za isporuku inzulina. Preporučujemo da sinkronizaciju s Nightscoutom postavite na *samo prijenos*: sve opcije „Primaj ... iz NS-a“ ostavite onemogućene u postavkama sinkronizacije Nightscout klijenta (pogledajte [Nightscout](../SettingUpAaps/Nightscout.md)) da biste spriječili moguće kvarove.
+Ovaj kvar povezan je s pogrešnim stanjem Pod-a za neku naredbu ili s pogreškom tijekom naredbe za isporuku inzulina. Prije smo preporučivali da sinkronizaciju s Nightscoutom postavite na *samo slanje* (upload only) kako bi se spriječile moguće pogreške. Od verzije **AAPS** 4.0.2 to je uvijek tako i ništa ne treba postavljati (pogledajte [Nightscout](../SettingUpAaps/Nightscout.md)).
 
 ### Upozorenja „Pumpa nedostupna“
 

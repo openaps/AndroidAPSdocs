@@ -121,7 +121,20 @@ Valor de **glicose (BG)** abaixo do qual a insulina é suspensa (suspensão por 
 
 ### DynamicISF ajusta a sensibilidade
 
-Esta configuração (*"Ajustar os cálculos de sensibilidade ao usar o DynamicISF."*) substitui o Autosens e usa o **TDD** das últimas 24 h / **TDD** de 7 dias como base para aumentar e diminuir a taxa basal, da mesma forma que o Autosens padrão. Este valor calculado também é usado para ajustar o alvo, se as opções para ajustar o alvo com a sensibilidade estiverem ativadas. Ao contrário do Autosens, esta opção não ajusta os valores de **ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Com o DynamicISF, o **ISF** é sempre calculado dinamicamente a partir do **TDD** e da glicose atual, com esta configuração ativada ou desativada.
+
+Esta configuração (*"Ajustar os cálculos de sensibilidade ao usar o DynamicISF."*) substitui o Autosens apenas para a basal e o alvo. Ela usa a relação entre o **TDD** das últimas 24 h e o **TDD** médio de 7 dias para aumentar ou diminuir a taxa basal, da mesma forma que o Autosens. Se as opções para ajustar o alvo com a sensibilidade estiverem ativadas, essa relação também ajusta o alvo.
+
+A relação não é aplicada ao **ISF**, porque a fórmula do DynamicISF já usa o **TDD**. Aplicá-la de novo contaria a mesma mudança de sensibilidade duas vezes.
+
+Quando esta configuração está desativada, nem a basal nem o alvo são ajustados pela sensibilidade. O Autosens fica desativado enquanto o DynamicISF está ativo.
+
+Se nenhuma insulina foi administrada nas últimas 24 horas (por exemplo, a bomba ficou desligada ou com basal temporária zero por um dia inteiro), o **TDD** de 24 h é 0. Nesse caso, nenhum ajuste é feito e o loop continua funcionando.
+
+```{admonition} High-carb days
+:class: note
+Um dia com mais carboidratos do que o normal aumenta o **TDD** de 24 h. A relação então interpreta isso como resistência e aumenta a basal, mesmo que a sua sensibilidade não tenha mudado de fato.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## O que considerar ao ativar o ISF dinâmico

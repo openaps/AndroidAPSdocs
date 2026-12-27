@@ -195,7 +195,7 @@ Tai tinkamas laikas peržiūrėti [jautrumo nustatymo](#Config-Builder-sensitivi
 Be to, galite vienkartinai pasinaudoti [Autotune](#autotune-how-autotune-calculates-adjustments), kad patikrintumėte, ar jūsų valandinės bazės vis dar tikslios, arba atlikti įprastą valandinės bazės testą.
 
 (objectives-objective9)=
-## Objective 9: Enabling additional oref1 features for daytime use, such as super micro bolus (SMB)
+## 9 mokymo etapas: dienos metu aktyvuokite papildomas oref1 funkcijas, tokias kaip super mikro bolusas (SMB)
 
 **9 mokymo etape** išbandysite ir naudosite **„supermikrobolusą (SMB)“** kaip vieną pagrindinių funkcijų. Perskaitę privalomą medžiagą gerai suprasite, kas yra SMB, kaip jie veikia ir kodėl po SMB bazė laikinai nustatoma lygi nuliui (nulinė laikina bazė).
 

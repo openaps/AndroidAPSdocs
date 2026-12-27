@@ -147,7 +147,7 @@ GitHub이 제3자 애플리케이션 (*OSAID Keymanager*)에 *user:email* 범위
 ```
 
 (omnipod5-activate-pod)=
-## Activate Pod
+## Pod 활성화
 
 1. Omnipod 5 펌프 화면 (**관리** > **펌프**)을 열고 **Pod 활성화**를 누르십시오.
 
@@ -229,7 +229,7 @@ Omnipod 5 펌프 화면의 **설정** (톱니바퀴) 아이콘으로 열거나, 
 **고급 설정** 부분은 없습니다: Omnipod 5에서는 블루투스 본딩을 이용할 수 없습니다.
 
 (omnipod5-troubleshooting)=
-## Troubleshooting
+## 문제 해결
 
 대부분의 문제는 DASH와 같습니다: [문제 해결](#omnipod-dash-troubleshooting)과 [블루투스 문제 해결](../GettingHelp/BluetoothTroubleshooting.md)을 참조하십시오. 다음 문제는 Omnipod 5에만 해당합니다.
 

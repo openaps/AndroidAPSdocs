@@ -147,7 +147,7 @@ Sertifikatas telefone saugomas užšifruotas. Jis neįtraukiamas į eksportuotus
 ```
 
 (omnipod5-activate-pod)=
-## Activate Pod
+## Aktyvuoti Pod
 
 1. Atidarykite Omnipod 5 pompos ekraną (**Valdymas** > **Pompa**) ir paspauskite **Aktyvuoti Pod**.
 
@@ -229,7 +229,7 @@ Nustatymai tokie patys kaip DASH nustatymai, suskirstyti į tris skyrius:
 Skyriaus **Papildomi nustatymai** nėra: Omnipod 5 negali naudoti Bluetooth susiejimo.
 
 (omnipod5-troubleshooting)=
-## Troubleshooting
+## Trikčių šalinimas
 
 Dauguma problemų tokios pat kaip su DASH: žr. [Trikčių šalinimas](#omnipod-dash-troubleshooting) ir [Bluetooth trikčių šalinimas](../GettingHelp/BluetoothTroubleshooting.md). Toliau aprašytos problemos būdingos tik Omnipod 5.
 

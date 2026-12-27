@@ -56,71 +56,109 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 
 (latestrelease)=
 
+(version402)=
+
+## 4.0.2 版
+
+發布日期：XX-12-2026
+
+4.0.2 版變更了主要手機使用 Nightscout 的方式。更新前，請先閱讀[主要手機只會上傳至 Nightscout](#v4changes-nightscout-upload-only)。
+
+4.0.2 需要 **Nightscout 15.0.9** 或更新版本。請先更新 Nightscout，請參閱[食物透過 Nightscout 共用](#v4changes-food-sync)。
+
+```{admonition} The main phone only uploads to Nightscout
+:class: important
+主要手機不再從 Nightscout 網站或其他應用程式取得已輸入的治療項目、臨時目標、設定檔變更或運作模式變更。若要透過另一支手機進行變更，請使用已配對的 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)，並在主要手機上啟用 **允許用戶端控制**。
+```
+
+**變更內容**
+
+- Nightscout @MilosKozak：
+  - 主手機一律會上傳所有資料，包括血糖。已移除上傳、接收 Nightscout 資料及 WebSocket 的設定（[偏好設定](#Preferences-nsclient-synchronization)）
+  - 主要手機只會從 Nightscout 取得血糖（當 Nightscout 是血糖來源時）、食物清單，以及完整同步的資料。原先稱為強化模式的設定現在一律啟用（[主控端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)）
+  - **允許用戶端控制**預設為關閉，簡易模式中也一樣。此設定位於**管理 → 已授權的用戶端**和 NSClient 設定中。已配對用戶端的主要手機會保持此設定為開啟
+  - 主手機只會在用戶端控制已開啟，或 Nightscout 是血糖來源時，保持 WebSocket 連線；否則每 5 分鐘檢查一次 Nightscout
+  - 完整同步只會取得由 AAPS 主端寫入的資料。在 `AAPS/extra` 中放入 `full_sync_all` 檔案，就能讓一次完整同步取得所有資料（[NSClient 完整同步疑難排解](#troubleshooting-nsclient-full-sync-nothing)）
+  - 更新後，主手機和 AAPSClient 各會顯示一次通知，說明這項變更。
+  - 必須使用 Nightscout 15.0.9 或更新版本。使用較舊版本的 Nightscout 時，AAPS 會顯示通知（[食物透過 Nightscout 共用](#v4changes-food-sync)）。
+- 食物 @MilosKozak：
+  - 在 Nightscout 新增或變更的食物，不必進行完整同步就會傳到 AAPS（#5675）。
+  - 主手機會將食物變更上傳至 Nightscout。已配對且角色為 Caregiver 的 AAPSClient，會透過主手機變更食物（[食物透過 Nightscout 共用](#v4changes-food-sync)）。
+- [情境](../DailyLifeWithAaps/Scenes.md)：執行情境的個人設定檔百分比以 5 為級距調整 @MilosKozak
+
+**貢獻者**
+
+@MilosKozak
+
+完整變更記錄：<https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
+
+---
+
 (version401)=
 
-## Version 4.0.1
+## 版本 4.0.1
 
-Release date: 30-11-2026
+發布日期：30-11-2026
 
-4.0.1 is mostly a fix release for 4.0.0. Please update.
+4.0.1 主要是修正 4.0.0 的版本。請更新。
 
-**New**
+**新增**
 
-- [Main screen](#the-homescreen): a calmer design. BG stays at the top, basal, SMBs and treatments are drawn on the BG graph, quieter lines and a dotted grid @MilosKozak
-- [Global search](../DailyLifeWithAaps/GlobalSearch.md): recent searches, each can be deleted @olorinmaia
-- [Eversense 365](../CompatibleCgms/Eversense.md) (outside the US) through the Notification Reader @BernhardRo
-- xDrip: the Libre 3 source is recognized as Libre 3 @ahaarrestad
-- [Statistics](../Maintenance/Reviewing.md): eA1c and GMI also in mmol/mol; PGR uses the formula of the paper @MilosKozak
-- Pumps: a pump that does not answer any more can be removed @MilosKozak
-- DanaR: low reservoir option @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): Prime/Fill is back @MilosKozak
-- [Scenes](../DailyLifeWithAaps/Scenes.md): temp target in the Sleep template @MilosKozak
-- Language: Hebrew added @MilosKozak
+- [主畫面](#the-homescreen)：設計更簡潔。血糖維持在頂端，基礎胰島素、微量注射和治療資料會繪製在血糖圖表上，線條更柔和，並採用點狀格線 @MilosKozak
+- [全域搜尋](../DailyLifeWithAaps/GlobalSearch.md)：可查看最近的搜尋，並逐一刪除 @olorinmaia
+- [Eversense 365](../CompatibleCgms/Eversense.md)（美國以外地區）可透過 Notification Reader 使用 @BernhardRo
+- xDrip：Libre 3 來源會辨識為 Libre 3 @ahaarrestad
+- [統計資料](../Maintenance/Reviewing.md)：eA1c 和 GMI 也會以 mmol/mol 顯示；PGR 使用論文中的公式 @MilosKozak
+- 幫浦：現在可以移除不再回應的幫浦 @MilosKozak
+- DanaR：低藥量選項 @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md)：灌注／填充功能回歸 @MilosKozak
+- [場景](../DailyLifeWithAaps/Scenes.md)：睡眠範本中新增臨時目標 @MilosKozak
+- 語系：新增希伯來文 @MilosKozak
 
-**Fixes**
+**修正**
 
-- Pumps @MilosKozak:
-  - Dana, Diaconn, Equil, Carelevo, Medtrum, Combo: a bolus, temp basal or extended bolus whose answer was lost is checked on the pump, and a stopped bolus counts only what was given
-  - Dana RS/i: pairing no longer fails on an old bond or a second pump check answer
-  - Omnipod DASH: a bolus of 16.15 U is no longer refused
-  - Profile write: a write the pump did not do is not reported as done
-  - [Insulin change](../AdvancedOptions/InsulinConcentration.md): alarm, and no doses, until the pump has the new concentration
-  - Combo: every pump error lockout ends after its timeout
-- [Carelevo](../CompatiblePumps/CareLevo.md): the insulin fill guide uses 1 mL, as in the official app @Kisu-Choi
-- Loop and calculation @MilosKozak:
-  - [Dynamic ISF](../DailyLifeWithAaps/DynamicISF.md): a TDD of 0 no longer stops the loop
-  - An error in a graph step or in the AMA log no longer skips the loop run
-  - AutoISF: the SMB delivery ratio BG range is shown in the profile unit
-  - Autotune: fixes for extended boluses, days with no glucose, and ISF points with no insulin acting
-- Nightscout and clients @MilosKozak:
-  - One bad treatment no longer stops the sync, and "no end" durations stay
-  - A space in the Nightscout address no longer crashes the app
-  - An upgraded AAPSClient keeps the DIA of its records
-  - A client that stopped uploading no longer shows its last battery level
-  - The reservoir can be "unknown", instead of 0, on Nightscout, the watch and in automation
-- Protection and settings @MilosKozak:
-  - One prompt for all requests, the master password always works, fingerprint is asked again when the system stopped it
-  - Settings store: safer writes and Keystore handling
-  - Switching a plugin asks for the settings password, also from search (see [Configuration](../SettingUpAaps/ConfigBuilder.md))
-  - SMS Communicator stays enabled after an upgrade from 3.x
-  - Import: the insulin of a 3.x backup is added to the insulin list
-- Notifications: the sound stops when an urgent alarm without actions is swiped away @jbr7rr
-- Automation: a new glucose condition starts at the lowest value, and a pick in the trigger editor is shown at once @sashasochka @olorinmaia
-- Graphs: the graphs below BG follow the BG zoom also with little history @olorinmaia; the newest reading is no longer missing @MilosKozak
-- Site picker: the location names are translated @olorinmaia
-- Main screen: status level colours, input buttons with scrolling, Samsung Now bar text @premnirmal
-- No white flash between screens @mcnelson
-- NS food: a decimal value no longer loses the whole food list @Philoul
-- Right-to-left languages: graphs stay left to right, the delta keeps its sign in front @MilosKozak
-- BG values are rounded, not truncated @MilosKozak
-- Many smaller fixes on the screens: short windows, long names, landscape, light theme @MilosKozak
-- Translations: thanks to all translators on Crowdin
+- 幫浦 @MilosKozak：
+  - Dana、Diaconn、Equil、Carelevo、Medtrum、Combo：若注射、臨時基礎率或延長注射的回應遺失，會在幫浦上確認；已停止的注射只會計算實際給予的劑量
+  - Dana RS/i：不再因舊的配對紀錄或第二次幫浦確認回應而無法配對
+  - Omnipod DASH：不再拒絕 16.15 U 的注射
+  - 設定檔寫入：不會再將幫浦未執行的寫入回報為已完成
+  - [胰島素濃度變更](../AdvancedOptions/InsulinConcentration.md)：在幫浦套用新濃度前會發出警示，並停止給藥
+  - Combo：每次幫浦錯誤造成的鎖定都會在逾時後解除
+- [Carelevo](../CompatiblePumps/CareLevo.md)：胰島素填充指南使用 1 mL，與官方應用程式相同 @Kisu-Choi
+- 循環與計算 @MilosKozak：
+  - [動態 ISF](../DailyLifeWithAaps/DynamicISF.md)：TDD 為 0 時不再停止循環
+  - 圖表步驟或 AMA 記錄中的錯誤不再跳過循環執行
+  - AutoISF：SMB 給藥比例的血糖範圍會以設定檔中的單位顯示
+  - Autotune：修正延長注射、沒有血糖資料的日期，以及沒有胰島素作用的 ISF 點
+- Nightscout 和用戶端 @MilosKozak：
+  - 單筆錯誤的治療資料不再中止同步，「無結束時間」的持續時間也會保留
+  - Nightscout 位址中有空格時不再導致應用程式當機
+  - 升級後的 AAPSClient 會保留其記錄的 DIA
+  - 停止上傳的用戶端不再顯示最後一次的電池電量
+  - Nightscout、手錶和自動化中的藥量可以是「未知」，而不是 0
+- 安全防護與設定 @MilosKozak：
+  - 所有要求只顯示一次提示；主密碼一律有效；若系統中止指紋驗證，會再次要求驗證
+  - 設定儲存：提高寫入安全性並改善 Keystore 處理
+  - 切換外掛時會要求輸入設定密碼，從搜尋結果切換也一樣（請參閱 [組態設定工具](../SettingUpAaps/ConfigBuilder.md)）
+  - 從 3.x 升級後，SMS Communicator 仍會保持啟用
+  - 匯入：3.x 備份中的胰島素會加入胰島素清單
+- 通知：將沒有操作選項的緊急警報滑開後，聲音會停止 @jbr7rr
+- 自動化：新增的血糖條件會從最低值開始；在觸發條件編輯器中選取項目後會立即顯示 @sashasochka @olorinmaia
+- 圖表：下方的圖表在歷史資料較少時也會跟隨血糖圖表縮放 @olorinmaia；最新的讀取值不再遺失 @MilosKozak
+- 地點選擇器：地點名稱已翻譯 @olorinmaia
+- 主畫面：狀態數值顏色、可捲動的輸入按鈕，以及 Samsung Now Bar 文字 @premnirmal
+- 切換畫面時不再閃白 @mcnelson
+- NS 食物：小數值不再導致整份食物清單遺失 @Philoul
+- 由右至左語系：圖表維持由左至右；delta 前方的正負號會保留 @MilosKozak
+- 血糖值會四捨五入，而非無條件捨去 @MilosKozak
+- 畫面上的多項小修正：短視窗、長名稱、橫向模式、淺色主題 @MilosKozak
+- 翻譯：感謝 Crowdin 上的所有譯者
 
 **貢獻者**
 
 @MilosKozak @olorinmaia @premnirmal @Philoul @Kisu-Choi @BernhardRo @ahaarrestad @jbr7rr @mcnelson @sashasochka @vanelsberg
 
-Full changelog: <https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
+完整變更記錄：<https://github.com/nightscout/AndroidAPS/compare/4.0.0...4.0.1>
 
 ---
 

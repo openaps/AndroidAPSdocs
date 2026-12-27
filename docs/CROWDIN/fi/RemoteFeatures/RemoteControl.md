@@ -7,7 +7,7 @@
 
 **AAPS**:n etähallintaan on neljä erittäin tehokasta työkalua:
 
-1) [SMS-komennot](#RemoteControl_SMS-Commands) (seuraajan puhelin voi olla Android tai iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (seuraajan laite on Android-puhelin tai -tabletti tai Windows-, Mac- tai Linux-tietokone; iPhonessa [rakennat sovelluksen itse](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS tai muu tietokone/laite), lähinnä seurantaan: katso kyseisen osion huomautus [client-ohjauksesta](#client-master-control).  
+1) [SMS-komennot](#RemoteControl_SMS-Commands) (seuraajan puhelin voi olla Android tai iOS), 2) [AAPSClient](#RemoteControl_aapsclient) (seuraajan laite on Android-puhelin tai -tabletti tai Windows-, Mac- tai Linux-tietokone; iPhonessa [rakennat sovelluksen itse](#aapsclient-iphone)) 3) [Nightscout](#RemoteControl_nightscout) (Android, iOS tai muu tietokone/laite), vain seurantaan: katso kyseisen osion huomautus [client-ohjauksesta](#client-master-control).  
 4) [Älykellot](#RemoteControl_smartwatches) (Android)
 
 Kolme ensimmäistä sopivat lähinnä omaisille ja vanhemmille, mutta älykellot ovat erittäin hyödyllisiä omaisille ja vanhemmille **sekä** diabetesta sairastaville aikuisille itselleen.
@@ -74,11 +74,11 @@ Käyttäjän on varmistettava, että __molemmat__ puhelimet, AAPS ja AAPS Client
 
 - Syötä **Nightscoutin käyttötunniste** samoihin asetuksiin. Noudata [näitä ohjeita](https://nightscout.github.io/nightscout/security/#create-a-token). Käytä **AAPS**-puhelimessa **admin-käyttötunnistetta**: sen avulla **AAPS** luo jokaiselle seuraajan puhelimelle oman käyttötunnisteen.
 
-- Ota **Käytä websocketeja** käyttöön **molemmissa** puhelimissa. Websocket-yhteys on **pakollinen** etäohjauksessa **AAPSClient**-sovelluksesta, molemmissa puhelimissa. Ilman niitä **AAPSClient** voi seurata **AAPS**:ää, mutta ei ohjata sitä. Molemmissa puhelimissa ne myös nopeuttavat synkronointia, mutta akkua kuluu hieman enemmän.
+- Websocketit ovat **pakollisia** **AAPSClientin** etäohjauksessa. Niille ei ole asetusta: **AAPSClient** käyttää sellaista aina, ja **AAPS**-puhelin silloin, kun **Salli client-ohjaus** on päällä. Ne myös nopeuttavat synkronointia, mutta akkua kuluu hieman enemmän.
 
   Nightscout-palveluntarjoajasi on tuettava websocketeja. Jos websocket-yhteys katkeilee jatkuvasti, etäohjaus ei toimi. Katso [NSClientin vianmääritys](../GettingHelp/TroubleshootingNsClient.md).
 
-![Asetukset > NSClientV3, jossa Nightscout URL, Nightscoutin käyttötunniste ja Käytä websocketeja](../images/preferences/settings_nsclient.png)
+![Asetukset > NSClientV3, jossa Nightscout URL ja Nightscoutin käyttötunniste](../images/preferences/settings_nsclient.png)
 
 
 Käyttäjän on varmistettava, että sekä __AAPSClient__ että __AAPS__ näyttävät tilan ”Yhdistetty” kummankin puhelimen **NSClientV3**-näkymässä. Tässä vaiheessa **AAPSClient** seuraa **AAPS**:ää (verensokeri, hoidot, profiili), mutta ei voi vielä ohjata sitä: yhdistä puhelimet pariksi alla kuvatulla tavalla.
@@ -88,7 +88,7 @@ Käyttäjän on varmistettava, että sekä __AAPSClient__ että __AAPS__ näytt�
 
 **AAPS**:n versiosta 4 alkaen **AAPSClient** ohjaa **AAPS**:ää suojatun, **pariksi yhdistetyn** yhteyden kautta. Pelkkä synkronointi ei riitä: ennen kuin puhelimet on yhdistetty pariksi, **AAPSClient** näyttää vain **Hallinta**-välilehden, jossa on vain luku -tilassa oleva **Profiili** sekä **Yhdistä pariksi masterin kanssa**.
 
-1. Avaa **AAPS**-puhelimessa **Hallinta → Valtuutetut clientit** ja ota käyttöön **Salli client-ohjaus** (se on oletuksena pois päältä ja yksinkertaisessa tilassa aina päällä).
+1. Avaa **AAPS**-puhelimessa **Hallinta → Valtuutetut clientit** ja kytke päälle **Salli client-ohjaus** (se on oletuksena pois, myös yksinkertaisessa tilassa).
 2. Napauta **+**, anna seuraajan puhelimelle nimi, valitse käyttöönottotapa ja valitse sen **rooli**:
    - **QR-koodi: Nightscout ja pariksi yhdistäminen** — **AAPS** näyttää QR-koodin, joka ottaa Nightscoutin käyttöön seuraajan puhelimessa ja yhdistää sen pariksi yhdellä skannauksella. Tämä edellyttää admin-käyttötunnistetta **AAPS**-puhelimen NSClientV3-asetuksissa.
    - **PIN** — seuraajan puhelimelle, jossa ei ole kameraa ja joka on jo yhteydessä Nightscoutiin: kirjoita muistiin kertakäyttöinen **PIN** (voimassa noin kaksi minuuttia).
@@ -119,9 +119,7 @@ Kun pariksi yhdistäminen on tehty, **AAPSClient** tarjoaa omaiselle lähes sama
 
 **AAPSClient**-sovelluksella omainen voi tehdä etänä matkapuhelin- tai internetverkon kautta useimmat säädöt, jotka **AAPS**:ssä voi tehdä suoraan, **insuliinibolukset mukaan lukien**. Jokainen komento allekirjoitetaan ja lähetetään Nightscoutin kautta **AAPS**-puhelimeen, joka tarkistaa sen omiin tietoihinsa nähden, rajoittaa sitä, näyttää sinulle oman vahvistuksensa ja vasta sitten suorittaa sen. **AAPSClient** _voi_ olla paljon nopeampi kuin [SMS-komennot](../RemoteFeatures/SMSCommands.md), erityisesti komennoissa, jotka vaatisivat todennuksen.
 
-Nightscoutiin muilla tavoilla (esimerkiksi Nightscout-verkkosivustolla) syötettyjä hoitoja ei toteuteta, kun client-ohjaus on päällä: **AAPS** on silloin [kovennetussa tilassa](#client-master-control-hardened-mode) ja hyväksyy muutoksia vain pariksi yhdistetyiltä client-sovelluksilta. Kun client-ohjaus on pois päältä, ne toteutetaan vain, jos vastaavat **Vastaanota**-asetukset on otettu käyttöön [NSClient-asetusten Synkronointi-osiossa](#Preferences-nsclient-synchronization).
-
-Etäohjausta **AAPSClient**-sovelluksella suositellaan vain, jos synkronointisi toimii hyvin (_eli_ et näe ei-toivottuja tietomuutoksia, kuten TT:n, TBR:n jne. itsestään muuttumista).
+Nightscoutiin muilla tavoilla (esimerkiksi Nightscout-verkkosivustolla) syötettyjä hoitoja ei oteta käyttöön: **AAPS** ottaa vastaan muutoksia vain pariksi yhdistetyiltä clienteilta (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)).
 
 ### AAPSClient ja älykellovaihtoehdot
 
@@ -165,7 +163,7 @@ Kun painat ”save”, sovellus palaa Nightscoutin päänäkymään, joka näytt
 3. Viimeaikainen glukoosikäyrä ja hoidot (hiilihydraatit, bolukset)
 4. Pidemmän aikavälin glukoosikäyrä
 5. ”Hamburger”-valikko näyttöasetuksiin, raporttien luomiseen, profiilien muokkaamiseen ja Nightscoutin ylläpitotyökaluihin
-6. ”**+**”-valikko hoitojen syöttämiseen (katso [alta](#RemoteControl_nightscout-treatments), milloin **AAPS** toteuttaa ne).
+6. ”**+**”-valikko hoitojen syöttämiseen (**AAPS** ei ota niitä käyttöön, katso [alta](#RemoteControl_nightscout-treatments)).
 7. Valitse näytettävä aikajakso
 8. Basaali-insuliiniprofiili
 9. Vihreä viiva = aiemmat glukoosiarvot Siniset viivat = ennustetut glukoosiarvot
@@ -177,7 +175,7 @@ Tarkemmin Nightscout-sovelluksen vasemman yläkulman valikosta:
 1. Careportal - jälkikäteen muokkaus
 2. Hälytykset päälle/pois
 3. Hamburger - asetuksiin
-4. Careportal - hoidon kirjaaminen (katso [alta](#RemoteControl_nightscout-treatments), milloin **AAPS** toteuttaa nämä)
+4. Careportal - hoidon kirjaaminen (**AAPS** ei ota näitä käyttöön, katso [alta](#RemoteControl_nightscout-treatments))
 
 ![Nightscoutin yläpalkki](../images/remote_control_and_following/remote-control-29.png)
 
@@ -202,14 +200,9 @@ Tämän näytön harmaissa välilehdissä on valtavasti tietoa **AAPS**-järjest
 Sulje ponnahdusikkuna painamalla sivun alareunan ”refresh”.
 
 (RemoteControl_nightscout-treatments)=
-### Hoitojen lähettäminen AAPS:lle Nightscout-sovelluksen kautta
+### Nightscout-sovelluksessa syötettyjä hoitoja ei lähetetä AAPS:ään
 
-**AAPS** 4:ssä tuettu tapa ohjata **AAPS**:ää etänä on **pariksi yhdistetty AAPSClient**, katso [Master ↔ Client -ohjaus](#client-master-control): jokaisella client-sovelluksella on [rooli](#client-master-control-roles), joka rajoittaa sen toimintoja, ja jokainen komento on client-sovelluksen allekirjoittama, minkä jälkeen **AAPS**-puhelin tarkistaa ja vahvistaa sen. Kun client-ohjaus on päällä, **AAPS**-puhelin on [kovennetussa tilassa](#client-master-control-hardened-mode): Nightscout-verkkosivustolla tai Nightscout-sovelluksessa syötettyjä hoitoja, tilapäisiä tavoitteita ja profiilin vaihtoja **ei** toteuteta. Nightscout-sovellus on silloin pelkkä seurantatyökalu.
-
-```{admonition} Only when client control is off
-:class: warning
-Jos **Salli client-ohjaus** on pois päältä kohdassa **Hallinta → Valtuutetut clientit** (eikä yksinkertainen tila ole päällä), **AAPS** toteuttaa Nightscoutin careportal-merkinnät vain niille tietotyypeille, jotka olet ottanut käyttöön kohdassa **Receive** [NSClientV3-asetusten Synkronointi-osiossa](#Preferences-nsclient-synchronization): hiilihydraatit, tilapäiset tavoitteet, profiilin vaihdot ja muut careportal-merkinnät. Insuliinia ei koskaan anneta tällä tavalla: Nightscoutissa syötetty ”Correction bolus” on vain *ilmoitettu*, ja **AAPS** laskee sen aktiiviseksi insuliiniksi (IOB) antamatta sitä. Tätä kokoonpanoa ei suositella etäohjaukseen; käytä sen sijaan pariksi yhdistettyä **AAPSClient**-sovellusta.
-```
+**AAPS** 4:ssä tuettu tapa ohjata **AAPS**:ää etänä on **pariksi yhdistetty AAPSClient**, katso [Master ↔ Client -ohjaus](#client-master-control): jokaisella client-sovelluksella on [rooli](#client-master-control-roles), joka rajoittaa sen toimintoja, ja jokainen komento on client-sovelluksen allekirjoittama, minkä jälkeen **AAPS**-puhelin tarkistaa ja vahvistaa sen. **AAPS** **ei** ota käyttöön hoitoja, tilapäisiä tavoitteita ja profiilin vaihtoja, jotka on syötetty Nightscout-verkkosivustolla tai Nightscout-sovelluksessa (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)). Nightscout-sovellus on pelkkä seurantatyökalu.
 
 Lue lisää **Nightscoutin** vaihtoehdoista [täältä](https://nightscout.github.io/)
 
@@ -225,7 +218,7 @@ Muokkauskynällä voit (teknisesti) siirtää tai poistaa viimeisten 48 tunnin b
 
 Lisätietoa tästä [täällä](https://nightscout.github.io/nightscout/discover/#edit-mode-edit)
 
-Tästä voisi olla hyötyä ilmoitettujen (mutta ilman bolusta jääneiden) hiilihydraattien poistamisessa, mutta käytännössä se ei tällä hetkellä toimi hyvin **AAPS**:n kanssa. Suosittelemme tekemään tällaiset muutokset suoraan **AAPS**-sovelluksessa.
+**AAPS** ei ota näitä muutoksia Nightscoutista. Tee tällaiset muutokset suoraan **AAPS**-sovelluksessa tai pariksi yhdistetyssä **AAPSClientissa**.
 
 (RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
 

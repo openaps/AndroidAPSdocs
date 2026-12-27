@@ -121,7 +121,20 @@ Das bedeutet, dass Du bei aktiviertem **dynamischen ISF**, einen **prozentualen 
 
 ### DynamicISF passt Empfindlichkeit an
 
-Diese Einstellung (*„Berechnung der Insulinempfindlichkeit bei Verwendung von DynamicISF anpassen“*) ersetzt Autosens und verwendet das Verhältnis der **TDD** der letzten 24 h zur **TDD** der letzten 7 Tage als Grundlage, um die Basalrate zu erhöhen oder zu senken, genau wie das normale Autosens. Dieser berechnete Wert wird auch verwendet, um das Ziel anzupassen, wenn die Optionen "Empfindlichkeit und Glukosewert anpassen" aktiviert ist. Im Gegensatz zu Autosens wird durch diese Option der **ISF**-Werte nicht angepasst. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Mit DynamicISF wird der **ISF** immer dynamisch aus der **TDD** und dem aktuellen BZ berechnet, egal ob diese Einstellung ein- oder ausgeschaltet ist.
+
+Diese Einstellung (*„Berechnung der Insulinempfindlichkeit bei Verwendung von DynamicISF anpassen“*) ersetzt Autosens nur für die Basalrate und das Ziel. Sie nutzt das Verhältnis der **TDD** der letzten 24 Stunden zur durchschnittlichen **TDD** der letzten 7 Tage, um die Basalrate zu erhöhen oder zu senken, so wie es Autosens macht. Wenn die Optionen zum Anpassen des Ziels an die Empfindlichkeit aktiviert sind, passt dieses Verhältnis auch das Ziel an.
+
+Das Verhältnis wird nicht auf den **ISF** angewendet, weil die DynamicISF-Formel die **TDD** bereits verwendet. Es noch einmal anzuwenden, würde dieselbe Änderung der Empfindlichkeit doppelt zählen.
+
+Ist diese Einstellung ausgeschaltet, werden weder die Basalrate noch das Ziel an die Empfindlichkeit angepasst. Autosens bleibt deaktiviert, solange DynamicISF aktiv ist.
+
+Wenn in den letzten 24 Stunden kein Insulin abgegeben wurde (zum Beispiel, weil die Pumpe einen ganzen Tag lang aus war oder mit einer temporären Basalrate von null lief), ist die 24-Stunden-**TDD** 0. In diesem Fall wird nichts angepasst und der Loop läuft weiter.
+
+```{admonition} High-carb days
+:class: note
+Ein Tag mit mehr Kohlenhydraten als sonst erhöht die 24-Stunden-**TDD**. Das Verhältnis wertet das dann als Resistenz und erhöht die Basalrate, auch wenn sich Deine Empfindlichkeit gar nicht geändert hat.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Dinge, die bei der Aktivierung des dynamischen ISF zu beachten sind

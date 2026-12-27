@@ -65,8 +65,8 @@ Dexcom G6 ve ONE uygulamalarından gelen ölçümler [güvenilir bir KŞ veri ka
 
 BYODA veya xDrip ile karşılaştırıldığında Bildirim okuyucunun sınırları vardır:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Uygulamadan eğilim oku gelmez**: **AAPS**, eğilimi son 4 ila 15 dakikadaki ölçümlerinizden kendisi hesaplar. Bir boşluktan hemen sonra gelen ölçümde eğilim oku olmaz.
+- **Eksik verileri doldurma (backfill) yok**: telefon kapalıyken veya menzil dışındayken kaçırılan ölçümler kaybolur.
 - Her ölçüm, sensör ölçümünün tam zamanını değil, bildirimin göründüğü zamanı alır.
 - Yalnızca 40 ile 405 mg/dL (2,2 ile 22,5 mmol/L) arasındaki değerler okunur. "LOW" ve "HIGH" okunmaz.
 
@@ -115,4 +115,4 @@ CGM'ler için genel sorun giderme bilgilerini [burada](#general-cgm-troubleshoot
 
 ### Çalışan sensörle yeni verici
 
-If you happen to change transmitter during a running sensor session you might try to remove the transmitter without damaging the sensor mount. Bir videoyu [burada](https://navid200.github.io/xDrip/docs/Remove-transmitter.html) bulabilirsiniz. Bunun yerine [bu çözümü](https://youtu.be/tx-kTsrkNUM) seçerseniz, şerit ile [sensör kontaklarına zarar vermemek](https://navid200.github.io/xDrip/docs/Petroleum-jelly-in-Dexcom-G6-Sensor.html) için dikkatli olmalısınız.
+Çalışan bir sensör oturumu sırasında vericiyi değiştirirseniz, sensör yuvasına zarar vermeden vericiyi çıkarmayı deneyebilirsiniz. Bir videoyu [burada](https://navid200.github.io/xDrip/docs/Remove-transmitter.html) bulabilirsiniz. Bunun yerine [bu çözümü](https://youtu.be/tx-kTsrkNUM) seçerseniz, şerit ile [sensör kontaklarına zarar vermemek](https://navid200.github.io/xDrip/docs/Petroleum-jelly-in-Dexcom-G6-Sensor.html) için dikkatli olmalısınız.

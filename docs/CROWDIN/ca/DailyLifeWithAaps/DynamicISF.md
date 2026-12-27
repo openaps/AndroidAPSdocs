@@ -121,7 +121,20 @@ Valor de **glucèmia** per sota del qual se suspèn la insulina (suspensió per 
 
 ### DynamicISF ajusta la sensibilitat
 
-Aquesta opció (*«Ajustar els càlculs de sensibilitat quan s'utilitza DynamicISF»*) substitueix Autosens i fa servir la relació **TDD** de les últimes 24 h / **TDD** de 7 dies com a base per augmentar o baixar la taxa basal, de la mateixa manera que ho fa Autosens estàndard. Aquest valor calculat també serveix per ajustar l'objectiu, si les opcions per ajustar l'objectiu amb la sensibilitat estan activades. A diferència d'Autosens, aquesta opció no ajusta els valors d'**ISF**. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Amb DynamicISF, l'**ISF** sempre es calcula dinàmicament a partir de la **TDD** i de la glucèmia actual, tant si aquesta opció està activada com si no.
+
+Aquesta opció (*«Ajustar els càlculs de sensibilitat quan es fa servir DynamicISF»*) substitueix Autosens només per a la basal i l'objectiu. Fa servir la relació entre la **TDD** de les darreres 24 h i la **TDD** mitjana de 7 dies per augmentar o reduir la taxa basal, igual que fa Autosens. Si les opcions per ajustar l'objectiu amb la sensibilitat estan activades, aquesta relació també ajusta l'objectiu.
+
+La relació no s'aplica a l'**ISF**, perquè la fórmula de DynamicISF ja fa servir la **TDD**. Aplicar-la una altra vegada comptaria dues vegades el mateix canvi de sensibilitat.
+
+Quan aquesta opció està desactivada, ni la basal ni l'objectiu s'ajusten segons la sensibilitat. Autosens es queda desactivat mentre DynamicISF està actiu.
+
+Si no s'ha donat insulina en les darreres 24 hores (per exemple, la bomba ha estat apagada o amb una basal temporal zero durant tot un dia), la **TDD** de 24 h és 0. En aquest cas no es fa cap ajust i el llaç continua funcionant.
+
+```{admonition} High-carb days
+:class: note
+Un dia amb més carbohidrats del que és habitual fa pujar la **TDD** de 24 h. Llavors la relació ho interpreta com a resistència i puja la basal, encara que la vostra sensibilitat no hagi canviat realment.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Què cal tenir en compte en activar l'ISF dinàmic

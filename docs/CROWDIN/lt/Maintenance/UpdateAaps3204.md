@@ -12,7 +12,7 @@ Daugiau informacijos rasite [DUK puslapyje](../UsefulLinks/FAQ.md).
 
 * Norint sukurti apk, gali reikėti konkrečios **[Android Studio](https://developer.android.com/studio/)** versijos.
 
-| AAPS Version            | Rekomenduojama<br/>Android Studio<br/>versija | Alternatyvi<br/>Android Studio<br/>versija | Gradle | JVM |
+| AAPS versija            | Rekomenduojama<br/>Android Studio<br/>versija | Alternatyvi<br/>Android Studio<br/>versija | Gradle | JVM |
 | ----------------------- | --------------------------------------------------------- | ------------------------------------------------------ | ------ |:--- |
 | [3.2.0.4](#version3204) | Hedgehog (2023.1.1)                                       | iki Meerkat                                            | 8.2    | 17  |
 
@@ -26,9 +26,9 @@ Gradle versija susieta su šaltinio kodu: atsisiųsdami arba atnaujindami šalti
 <tbody>
   <tr>
     <th class="tg-baqh">OS (tik 64 bitų)</th>
-    <td class="tg-baqh">Windows 8 or higher</td>
-    <td class="tg-baqh">Mac OS 10.14 or higher</td>
-    <td class="tg-baqh">Any Linux supports Gnome, KDE, or Unity DE;&nbsp;&nbsp;GNU C Library 2.31 or later</td>
+    <td class="tg-baqh">Windows 8 ar vėlesnė</td>
+    <td class="tg-baqh">Mac OS 10.14 ar vėlesnė</td>
+    <td class="tg-baqh">Bet kuri Linux sistema, palaikanti Gnome, KDE arba Unity DE;&nbsp;&nbsp;GNU C Library 2.31 ar vėlesnė</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Procesorius (tik 64 bitų)</th>
@@ -38,19 +38,19 @@ Gradle versija susieta su šaltinio kodu: atsisiųsdami arba atnaujindami šalti
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">RAM</th>
-    <td class="tg-baqh" colspan="3"><p align="center">8GB or more</td>
+    <td class="tg-baqh" colspan="3"><p align="center">8GB ar daugiau</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 30GB free space. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Diskas</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Mažiausiai 30GB laisvos vietos. Rekomenduojamas SSD.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 Minimum <br></td>
+    <th class="tg-baqh"><p align="center">Raiška</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Mažiausiai 1280 x 800<br></td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <th class="tg-baqh"><p align="center">Internetas</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Plačiajuostis</td>
   </tr>
 </tbody>
 </table>

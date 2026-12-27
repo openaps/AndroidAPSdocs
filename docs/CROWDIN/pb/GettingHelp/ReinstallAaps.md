@@ -140,6 +140,8 @@ Toque no botão **Sincronização completa** na parte de baixo da tela e em **OK
 
 O **AAPS** carrega os seus dados do Nightscout. O log mostra **Full sync finished** (sincronização completa terminada) quando acabar.
 
+A Sincronização completa recebe apenas os dados que um dispositivo principal com o **AAPS** gravou no Nightscout. Se o log mostrar "*No records of an AAPS master found, only food is taken*" (nenhum registro de um AAPS principal encontrado, só os alimentos são recebidos), veja [A Sincronização completa não carrega nada, ou só os alimentos](#troubleshooting-nsclient-full-sync-nothing).
+
 ![Log do NSClientV3 com Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

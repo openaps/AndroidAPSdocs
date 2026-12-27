@@ -397,7 +397,7 @@ Primer proveu el botó **Restablir RileyLink** a la pantalla de la bomba (vegeu 
 
 #### Els tractaments que introdueixo al lloc web de Nightscout no s'apliquen
 
-Això és el [mode reforçat](#client-master-control-hardened-mode). Mentre el control des del client està activat (sempre en el Mode simple), **AAPS** només accepta canvis dels clients emparellats, no del lloc web de Nightscout ni d'altres aplicacions. Introduïu-los en un **AAPSClient** emparellat.
+**AAPS** només agafa canvis dels clients emparellats, no del lloc web de Nightscout ni d'altres aplicacions (vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode)). Introduïu-los en un **AAPSClient** emparellat.
 
 ### Alertes i avisos
 

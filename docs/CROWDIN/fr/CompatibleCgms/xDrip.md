@@ -24,7 +24,7 @@ Appuyez sur `Extra Options`(8)
 
     {admonition} Avertissement de sécurité
     :class: warning
-    Vous devez désactiver « Upload treatments » dans xDrip. Sinon, les traitements peuvent être comptés deux fois dans AAPS, ce qui donne des GA et des IA faux.
+    Vous devez désactiver "Upload treatments" dans xDrip, sinon les traitements peuvent être doublés dans Nightscout et dans AAPSClient, ce qui y fausse les GA et l'IA.
 
 Désactivez `Upload treatments`(9) et assurez-vous de **NE PAS** utiliser `Back-fill data` (11).
 

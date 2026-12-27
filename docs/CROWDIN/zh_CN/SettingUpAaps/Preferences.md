@@ -166,7 +166,6 @@
 
 ![设置 > xDrip+ 血糖](../images/preferences/settings_xdrip.png)
 
-- **上传血糖数据到 NS**：让 **AAPS** 把收到的血糖值上传到 Nightscout。只有当 CGM 应用本身没有上传这些数据时，才启用此选项。
 - **记录传感器更换**：植入传感器时，自动创建一条传感器更换的治疗事件。
 
 ## 主界面
@@ -376,21 +375,15 @@ NSClient 插件（在配置菜单中显示为 **NSClientV3**）把您的数据�
 
 - 设置您的*Nightscout网址*（例如<https://yoursitename.yourplatform.dom>）。
 - **确保网址末尾没有 /api/v1/。**
-- 在 Nightscout 中创建一个 *[Admin 令牌](https://nightscout.github.io/nightscout/security/#create-a-token)*（使用 V3 API 需要 [Nightscout 15](https://nightscout.github.io/update/update/)），并把它填入 **Nightscout 访问令牌**（不是您的 API 密钥！）。在 **AAPSClient** 上，您也可以扫描主手机的二维码，这样会为客户端设置一个它自己的令牌。用 PIN 码配对的客户端，在配对后会从主手机获得自己的令牌。请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
-- 这使得数据能够在Nightscout网站和**AAPS**之间读取和写入。
+- 在 Nightscout 中创建一个*[管理员令牌](https://nightscout.github.io/nightscout/security/#create-a-token)*（使用 V3 API 需要 [Nightscout 15](https://nightscout.github.io/update/update/)，而 **AAPS** 4.0.2 需要 Nightscout 15.0.9 或更高版本），并将其输入到 **Nightscout 访问令牌**中（不是您的 API 密钥！）。在 **AAPSClient** 上，您也可以扫描主手机的二维码，这样会为客户端设置一个它自己的令牌。用 PIN 码配对的客户端，在配对后会从主手机获得自己的令牌。请参阅[客户端自己的 Nightscout 令牌](#client-master-control-own-token)。
 - 如果您在目标1中遇到了问题，请仔细检查此处是否有拼写错误。
-- 保持“使用 websockets”为启用状态（推荐）。在 **AAPSClient** 中使用远程控制时，两部手机都**必须**启用 websockets。
 
 (Preferences-nsclient-synchronization)=
 ### 同步
 
-![同步选项](../images/preferences/settings_nsclient_sync.png)
+从 **AAPS** 4.0.2 起，没有同步设置。 **AAPS** 把所有数据上传到 Nightscout，并且只从中接收血糖（当 Nightscout 是您的血糖来源时）、食物列表以及**完全同步**的数据。请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)。
 
-同步选项将取决于您希望使用**AAPS**的方式。
-
-您可以选择您想要[从Nightscout上传和下载哪些数据](#Nightscout-aaps-settings)。
-
-当客户端控制开启时（在简单模式下始终开启），这些设置是隐藏的：此时 **AAPS** 处于[强化模式](#client-master-control-hardened-mode)，不接受直接在 Nightscout 中做的更改，并上传它的所有数据。
+websocket 会保持与 Nightscout 的连接，因此数据和命令会立即到达。 **AAPSClient** 始终使用 websocket。主手机仅在**允许客户端控制**开启或 Nightscout 是其血糖来源时使用 websocket；否则它每 5 分钟检查一次 Nightscout。
 
 ### 警报选项
 
@@ -399,13 +392,14 @@ NSClient 插件（在配置菜单中显示为 **NSClientV3**）把您的数据�
 - “警报选项”允许您选择要通过该应用程序使用的Nightscout警报。当Nightscout警报触发时，**AAPS**将会发出警报。
 - 为了使警报响起，您需要在您的[Nightscout变量](https://nightscout.github.io/nightscout/setup_variables/#alarms)中设置紧急高血糖、高血糖、低血糖和紧急低血糖警报值。
 - 它们只在您与 Nightscout 保持连接时才有效，主要供家长/照护者使用。
+- 在主手机上，只有**允许客户端控制**开启或 Nightscout 是血糖来源时，它们才有效，因为只有这样手机才会保持 websocket 连接。
 - 如果您的手机上有 **CGM** 来源（例如 xDrip 或 BYODA），请使用这些应用的警报，而不是 Nightscout 警报。
 - NS 通知会把 Nightscout 的[通告](https://nightscout.github.io/nightscout/discover/#announcement)显示在 **AAPS** 的通知中。
 - 当一段时间没有从Nightscout接收到数据时，您可以更改数据超时警报和紧急数据超时警报的阈值。
 
 ### 远程控制
 
-“**允许客户端控制**”开关已不在这些设置中：它位于 **管理 → 已授权的客户端** 的顶部，已配对的客户端也在那里管理。请参阅专门的[主机 / 客户端控制](../RemoteFeatures/ClientMasterControl.md)页面，其中包括这个开关会开启的[强化模式](#client-master-control-hardened-mode)。
+**允许客户端控制**允许已配对的 **AAPSClient** 手机向此手机发送命令。它默认关闭，在简单模式下也是如此。**管理 → 已授权的客户端**的顶部也有同一个开关，您可以在那里管理已配对的客户端。它开启时，手机会保持与 Nightscout 的 websocket 连接，耗电量会略有增加。 **AAPSClient** 上不显示该开关。请参阅专门的[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)页面。
 
 ### 连接设置
 
@@ -514,7 +508,7 @@ NSClient 插件（在配置菜单中显示为 **NSClientV3**）把您的数据�
 
 启用此功能后，需立即执行一次手动设置导出操作。此时系统将要求您输入密码，**AAPS**会加密存储该密码以实现后续自动导出。
 
-### Log files
+### 日志文件
 
 AAPS 会保存日志，用于故障排除。
 

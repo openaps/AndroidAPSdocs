@@ -5,7 +5,7 @@
 ```{admonition} Latest Release
 :class: note
 
-30 November 2026: Version 4.0.1 is out. Δείτε τις [Σημειώσεις έκδοσης](#latestrelease) για να μάθετε τι νέο υπάρχει και ακολουθήστε τις οδηγίες του [οδηγού ενημέρωσης](./Maintenance/UpdateToNewVersion.md) για να κάνετε την ενημέρωση.
+30 Νοεμβρίου 2026: Κυκλοφόρησε η έκδοση 4.0.1. Δείτε τις [Σημειώσεις έκδοσης](#latestrelease) για να μάθετε τι νέο υπάρχει και ακολουθήστε τις οδηγίες του [οδηγού ενημέρωσης](./Maintenance/UpdateToNewVersion.md) για να κάνετε την ενημέρωση.
 
 ```
 
@@ -69,7 +69,7 @@
 
 ## Ευρετήριο της τεκμηρίωσης του AAPS
 
-### Using this documentation
+### Χρήση αυτής της τεκμηρίωσης
 
 ```{toctree}
 :titlesonly:
@@ -79,7 +79,7 @@
 ./Maintenance/DocumentationUpdate.md
 ```
 
-### 1) Getting started
+### 1) Ξεκινώντας
 
 ```{toctree}
 ./Getting-Started/Introduction.md
@@ -91,7 +91,7 @@
 - <./Getting-Started/Watches.md>
 ```
 
-### 2) Build the app
+### 2) Δημιουργία της εφαρμογής
 
 ```{toctree}
 ./UsefulLinks/DedicatedGoogleAccountForAaps.md
@@ -102,7 +102,7 @@
 ./SettingUpAaps/TransferringAndInstallingAaps.md
 ```
 
-### 3) Setting up the reporting server
+### 3) Ρύθμιση του διακομιστή αναφορών
 
 ```{toctree}
 ./SettingUpAaps/SettingUpTheReportingServer.md
@@ -110,7 +110,7 @@
 - <./SettingUpAaps/Tidepool.md>
 ```
 
-### 4) Configure AAPS
+### 4) Διαμόρφωση του AAPS
 
 ```{toctree}
 ./SettingUpAaps/SetupWizard.md
@@ -121,7 +121,7 @@
 ./SettingUpAaps/CompletingTheObjectives.md
 ```
 
-### 5) Daily Life with AAPS
+### 5) Καθημερινή ζωή με το AAPS
 
 ```{toctree}
 ./DailyLifeWithAaps/AapsScreens.md
@@ -145,7 +145,7 @@
 ./DailyLifeWithAaps/TimezoneTraveling-DaylightSavingTime.md
 ```
 
-### 6) Remote AAPS features
+### 6) Απομακρυσμένες λειτουργίες του AAPS
 
 ```{toctree}
 ./RemoteFeatures/RemoteMonitoring.md
@@ -157,7 +157,7 @@
 ./RemoteFeatures/SMSCommands.md
 ```
 
-### 7) Wear OS Smartwatches
+### 7) Έξυπνα ρολόγια Wear OS
 
 ```{toctree}
 ./WearOS/BuildingAapsWearOS.md
@@ -167,7 +167,7 @@
 ./ExchangeSiteCustomWatchfaces/index.md
 ```
 
-### 8) Maintenance of AAPS
+### 8) Συντήρηση του AAPS
 
 ```{toctree}
 ./Maintenance/ExportImportSettings.md
@@ -179,7 +179,7 @@
 ./Maintenance/EndOfLife.md
 ```
 
-### 9) Help & Troubleshooting
+### 9) Βοήθεια και αντιμετώπιση προβλημάτων
 
 ```{toctree}
 ./GettingHelp/WhereCanIGetHelp.md
@@ -193,7 +193,7 @@
 ./UsefulLinks/FAQ.md
 ```
 
-### 10) Advanced AAPS options
+### 10) Προχωρημένες επιλογές του AAPS
 
 ```{toctree}
 ./AdvancedOptions/FullClosedLoop.md
@@ -204,7 +204,7 @@
 ./AdvancedOptions/BrowserBuildCherryPick.md
 ```
 
-### 11) How to support AAPS
+### 11) Πώς να υποστηρίξετε το AAPS
 
 ```{toctree}
 ./SupportingAaps/HowCanIHelp.md
@@ -214,7 +214,7 @@
 ./SupportingAaps/OpenHumans.md
 ```
 
-### 12) Resources
+### 12) Πόροι
 
 ```{toctree}
 ./UsefulLinks/Glossary.md

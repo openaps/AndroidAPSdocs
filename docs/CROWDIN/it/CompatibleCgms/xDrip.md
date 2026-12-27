@@ -24,7 +24,7 @@ Tocca `Extra Options`(8)
 
     {admonition} Avvertenza di sicurezza
     :class: warning
-    Devi disattivare "Upload treatments" in xDrip. Altrimenti i trattamenti possono risultare doppi in AAPS e dare CHO attivi (COB) e insulina attiva (IOB) sbagliati.
+    Devi disattivare "Upload treatments" in xDrip, altrimenti i trattamenti possono risultare doppi in Nightscout e in AAPSClient, con COB e IOB sbagliati in queste app.
 
 Disattiva `Upload treatments`(9) e assicurati di **NON** usare `Back-fill data` (11).
 

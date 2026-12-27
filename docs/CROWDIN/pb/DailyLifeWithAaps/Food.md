@@ -1,5 +1,5 @@
-(food)=
-# Alimentos (seu banco de alimentos)
+(food)= (food-your-food-database)=
+# Banco de alimentos
 
 O banco de dados **Alimentos** é a sua lista pessoal de alimentos salvos. Cada entrada guarda os **carboidratos** de um alimento (e, se quiser, a gordura, a proteína, a energia e uma categoria). Assim, você pode manter as coisas que come com frequência em um só lugar e iniciar um bólus a partir de um alimento salvo, com os carboidratos já preenchidos.
 
@@ -47,10 +47,7 @@ Os campos são:
 
 Toque em **Salvar** para guardar ou em **Cancelar** para descartar. Ao editar um alimento existente, o editor também tem um botão **Excluir**.
 
-```{admonition} Deleting is undoable
-:class: note
-Ao excluir um alimento, aparece a mensagem **“Alimento excluído”** com a ação **Desfazer**, então é fácil reverter uma exclusão acidental.
-```
+{bdg-info}`AAPS 4.0.2+` O **AAPS** pede a sua confirmação antes de excluir um alimento. Não é possível desfazer a exclusão. (O **AAPS** 4.0.1 e as versões anteriores excluem o alimento na hora e mostram a ação **Desfazer**.)
 
 ---
 
@@ -67,16 +64,24 @@ O número de **carboidratos** salvo do alimento é passado direto para o assiste
 
 ## De onde vêm os alimentos (sincronização com o Nightscout)
 
-O banco de alimentos é compartilhado pelo **Nightscout**, mas **em uma só direção**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **Download:** o **AAPS** **lê** os alimentos do **banco de alimentos** do seu site Nightscout e mantém a lista local sincronizada com ele. Isso faz parte da sincronização do NSClient, então um **cliente/seguidor** pareado também acaba com os mesmos alimentos.
-- **Upload:** o **AAPS** **não** envia alimentos **para** o Nightscout — o NSClient não permite enviar entradas de alimentos. Por isso, os alimentos que você cria ou edita **dentro do AAPS** ficam **nesse dispositivo** e não são passados para o Nightscout nem para os seus outros dispositivos.
+A lista de alimentos é compartilhada pelo **Nightscout**, em **ambas as direções**:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Do Nightscout:** um alimento adicionado ou alterado no Nightscout chega ao **AAPS** automaticamente. Você não precisa de uma **Sincronização completa**.
+- **Para o Nightscout:** o telefone principal envia os alimentos que você adiciona, altera ou exclui no **AAPS**. Ele é o único telefone que grava alimentos no Nightscout.
+- **Em um AAPSClient pareado:** um cliente com a função **Cuidador** ou superior altera os alimentos pelo telefone principal. Se o cliente não está pareado, não consegue acessar o telefone principal ou tem uma função inferior, a lista de alimentos dele é somente leitura e a tela mostra o motivo. Mesmo assim, você pode pesquisar na lista e usar o botão de calculadora.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Como os alimentos são **somente para download**, a forma de compartilhar uma mesma lista de alimentos entre o seu telefone, o seu seguidor/[cliente](../RemoteFeatures/ClientMasterControl.md) e o resto da sua configuração é mantê-la no **Nightscout** (no editor de alimentos dele). O **AAPS** vai baixar essas entradas. Um alimento adicionado apenas no **AAPS** fica somente nesse dispositivo — e continua lá: o download compara as entradas do Nightscout pelo ID do Nightscout, então ele adiciona e atualiza essas entradas, mas nunca sobrescreve nem remove um alimento que você criou localmente (um alimento só é removido quando a cópia dele no Nightscout é excluída no Nightscout).
+Um alimento que você exclui no Nightscout pode continuar no telefone principal. Exclua-o no **AAPS** e ele também será removido do Nightscout.
+```
 
-Observe que o banco de alimentos também **não** faz parte do canal de controle assinado entre dispositivo principal ↔ cliente — ele é transferido apenas como dados do Nightscout.
+Para isso é preciso o Nightscout **15.0.9** ou mais recente, veja [Os alimentos são compartilhados pelo Nightscout](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+A lista de alimentos só vem do Nightscout com uma **Sincronização completa**. Os alimentos que você adiciona ou altera no **AAPS** ficam nesse telefone. Para compartilhar uma única lista entre os seus telefones, edite-a no editor de alimentos do Nightscout.
 ```
 
 ---
@@ -93,7 +98,7 @@ O banco de alimentos é um recurso do **telefone** — não existe navegador de 
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

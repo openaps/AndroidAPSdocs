@@ -511,7 +511,7 @@
 
 Допълнителна забележка:
   * **SMS** – Връща стойността или 50+U, когато е над 50 единици, в SMS отговорите.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - Качва 50 единици с етикет *50+ U*, когато има над 50 единици: Nightscout показва *50+ U*. Приложенията, които четат само числото, показват 50.
 
 (omnipod-dash-troubleshooting)=
 

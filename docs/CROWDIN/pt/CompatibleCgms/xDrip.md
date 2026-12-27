@@ -24,7 +24,7 @@ Toque em `Extra Options`(8)
 
     {admonition} Aviso de segurança
     :class: warning
-    Tem de desativar "Upload treatments" no xDrip. Caso contrário, os tratamentos podem ficar duplicados no AAPS, o que dá valores errados de HCA e IA.
+    Tem de desativar "Upload treatments" no xDrip. Caso contrário, os tratamentos podem ficar duplicados no Nightscout e no AAPSClient, o que dá aí valores errados de HCA e IA.
 
 Desative `Upload treatments`(9) e confirme que **NÃO** vai usar `Back-fill data` (11).
 

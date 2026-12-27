@@ -1,5 +1,5 @@
-(food)=
-# Yiyecek (yiyecek veritabanınız)
+(food)= (food-your-food-database)=
+# Yiyecek veritabanı
 
 **Yiyecek** veritabanı, kaydettiğiniz yiyeceklerin kişisel listesidir. Her girdi bir yiyeceğin **karbonhidratını** (ve isterseniz yağını, proteinini, enerjisini ve bir kategorisini) saklar. Böylece sık yediğiniz şeyleri tek bir yerde tutabilir ve karbonhidratı önceden doldurulmuş kayıtlı bir yiyecekten bolus başlatabilirsiniz.
 
@@ -47,10 +47,7 @@ Alanlar şunlardır:
 
 Kaydetmek için **Kaydet**'e, değişiklikleri atmak için **Vazgeç**'e dokunun. Mevcut bir yiyeceği düzenlerken düzenleyicide bir **Sil** düğmesi de vardır.
 
-```{admonition} Deleting is undoable
-:class: note
-Bir yiyeceği sildiğinizde **“Yiyecek silindi”** mesajı ve **Geri al** eylemi gösterilir. Böylece yanlışlıkla yapılan bir silme işlemi kolayca geri alınabilir.
-```
+{bdg-info}`AAPS 4.0.2+` **AAPS**, bir yiyeceği silmeden önce onayınızı ister. Silme işlemi geri alınamaz. (**AAPS** 4.0.1 ve daha eski sürümler yiyeceği hemen siler ve **Geri al** eylemini gösterir.)
 
 ---
 
@@ -67,16 +64,24 @@ Yiyeceğin kayıtlı **karbonhidrat** değeri doğrudan sihirbaza aktarılır. *
 
 ## Yiyecekler nereden gelir (Nightscout senkronizasyonu)
 
-Yiyecek veritabanı **Nightscout** üzerinden paylaşılır, ancak **yalnızca tek yönde**:
+{bdg-info}`AAPS 4.0.2+`
 
-- **İndirme:** **AAPS**, Nightscout sitenizin **yiyecek veritabanından** yiyecekleri **okur** ve yerel listeyi onunla senkronize tutar. Bu işlem NSClient senkronizasyonunun bir parçası olarak çalışır. Böylece eşleştirilmiş bir **istemci/takipçi** de aynı yiyeceklere sahip olur.
-- **Yükleme:** **AAPS**, yiyecekleri **Nightscout'a** **göndermez** — NSClient yiyecek girdilerini yüklemeyi desteklemez. Bu nedenle **AAPS içinde** oluşturduğunuz veya düzenlediğiniz yiyecekler **o cihazda** kalır ve Nightscout'a ya da diğer cihazlarınıza aktarılmaz.
+Yiyecek listesi **Nightscout** üzerinden **iki yönde** paylaşılır:
 
-```{admonition} Maintain your shared list in Nightscout
+- **Nightscout'tan:** Nightscout'ta eklenen veya değiştirilen bir yiyecek **AAPS**'e kendiliğinden gelir. **Tam senkronizasyon** gerekmez.
+- **Nightscout'a:** ana telefon, **AAPS**'te eklediğiniz, değiştirdiğiniz veya sildiğiniz yiyecekleri yükler. Nightscout'a yiyecek yazan tek telefon odur.
+- **Eşleştirilmiş bir AAPSClient'ta:** **Bakıcı** veya daha yüksek bir role sahip istemci, yiyecekleri ana telefon üzerinden değiştirir. İstemci eşleştirilmemişse, ana telefona ulaşamıyorsa veya daha düşük bir role sahipse yiyecek listesi salt okunurdur ve ekranda nedeni gösterilir. Yine de listede arama yapabilir ve hesaplayıcı düğmesini kullanabilirsiniz.
+
+```{admonition} Delete foods in AAPS, not in Nightscout
 :class: important
-Yiyecekler **yalnızca indirildiği** için, tek bir yiyecek listesini telefonunuz, takipçiniz/[istemciniz](../RemoteFeatures/ClientMasterControl.md) ve kurulumunuzun geri kalanı arasında paylaşmanın yolu, listeyi **Nightscout**'ta (yerleşik yiyecek düzenleyicisi ile) tutmaktır. **AAPS** bu girdileri indirir. Yalnızca **AAPS**'te eklenen bir yiyecek o cihaza özeldir ve orada kalır: indirme, Nightscout girdilerini Nightscout kimliklerine göre eşleştirir. Bu yüzden bu girdileri ekler ve günceller, ancak yerel olarak oluşturduğunuz bir yiyeceğin üzerine asla yazmaz veya onu silmez (bir yiyecek yalnızca Nightscout'taki kopyası Nightscout'ta silindiğinde kaldırılır).
+Nightscout'ta sildiğiniz bir yiyecek ana telefonda kalabilir. Yiyeceği **AAPS**'te silin; böylece Nightscout'tan da kaldırılır.
+```
 
-Yiyecek veritabanının ana birim ↔ istemci imzalı kontrol kanalının da bir parçası **olmadığını** unutmayın — yalnızca Nightscout verisi olarak aktarılır.
+Bunun için Nightscout **15.0.9** veya daha yenisi gerekir, bkz. [Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync).
+
+```{admonition} AAPS 4.0.1 and older
+:class: note
+Yiyecek listesi Nightscout'tan yalnızca **Tam senkronizasyon** ile gelir. **AAPS**'te eklediğiniz veya değiştirdiğiniz yiyecekler o telefonda kalır. Telefonlarınız arasında tek bir liste paylaşmak için listeyi Nightscout yiyecek düzenleyicisinde düzenleyin.
 ```
 
 ---
@@ -93,7 +98,7 @@ Yiyecek veritabanı bir **telefon** özelliğidir — bir **Wear OS saatte** yiy
        - food_list.png    (Manage → Food: list row, search, add button)
        - food_editor.png  ("Add Food" editor: name/category/subcategory/portion/unit/carbs/fat/protein/energy)
      No food was created or deleted (the editor was cancelled).
-     Sync facts code-verified: download via LoadFoodsWorker.getFoods(); upload disabled
-     (DataSyncSelectorV3 processChangedFoods() commented out — "NSCv3 doesn't support food update").
+     Sync facts checked in the code of AAPS 4.0.2: LoadFoodsRunner (download), DataSyncSelectorV3 (upload),
+     FoodManagementViewModel (when a client can change food, delete with confirmation).
      Maintainers: relocate page + images and fix cross-links as needed.
      ===================================================================== -->

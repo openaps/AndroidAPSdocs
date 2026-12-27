@@ -65,8 +65,8 @@ Dexcom G6 和 ONE App 的讀取值是[可信任的血糖資料來源](#GettingSt
 
 與 BYODA 或 xDrip 相比，通知讀取器有以下限制：
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **應用程式沒有趨勢箭頭**：**AAPS** 會根據過去 4 到 15 分鐘的讀取值自行計算趨勢。資料中斷後的第一筆讀取值沒有趨勢箭頭。
+- **無法補回資料**：手機關機或超出訊號範圍期間遺漏的讀取值會永久遺失。
 - 每筆讀取值的時間都是通知出現的時間，而非感測器讀取值的確切時間。
 - 只會讀取介於 40 至 405 mg/dL（2.2 至 22.5 mmol/L）之間的數值。不會讀取「LOW」和「HIGH」。
 

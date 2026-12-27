@@ -1,14 +1,14 @@
 # Efectuarea de modificări în configurația AAPS
 
-After you have completed the **[Setup Wizard](../SettingUpAaps/SetupWizard.md)**, you don't need to run the entire Wizard again if you want to only change parts of your **AAPS**' configuration.
+După ce ați parcurs **[Asistentul de configurare](../SettingUpAaps/SetupWizard.md)**, nu este nevoie să îl rulați din nou în întregime dacă doriți să modificați doar o parte din configurația **AAPS**.
 
-There are three routes to change **AAPS**' configuration. As to which route you take, it is simply a matter of convenience or personal preference, as each route leads to the same settings.
+Există trei căi de a modifica configurația **AAPS**. Alegerea căii este doar o chestiune de comoditate sau de preferință personală, deoarece fiecare cale duce la aceleași setări.
 
 Acestea sunt următoarele:
 
 1. Ecranul **Configurație**,
 2. Ecranul **Setări** sau
-3. A plugin's **Settings**, opened from its category in **Configuration**.
+3. **Setările** unui modul, deschise din categoria acestuia din **Configurație**.
 
 Aici se explică care opțiune este cea mai convenabilă pentru fiecare situație:
 
@@ -16,28 +16,28 @@ Aici se explică care opțiune este cea mai convenabilă pentru fiecare situați
 
 Deschideți **meniul** (☰) din colțul din stânga sus al ecranului principal și alegeți **Configurație**:
 
-![Open Configuration from the top-left menu](../images/v4/Configuration/configuration_menu.png)
+![Deschiderea Configurației din meniul din stânga sus](../images/v4/Configuration/configuration_menu.png)
 
-**Configuration** is used to **choose which plugins are active** — your CGM, pump, APS algorithm, sensitivity detection, synchronization and more, grouped by category. It is the same screen the Setup Wizard configured for you.
+**Configurație** se folosește pentru a **alege ce module sunt active** — CGM-ul, pompa, algoritmul APS, detectarea sensibilității, sincronizarea și altele, grupate pe categorii. Este același ecran pe care l-a configurat pentru dumneavoastră Asistentul de configurare.
 
 Documentația ecranului Configurație este disponibilă [aici](../SettingUpAaps/ConfigBuilder.md).
 
 ## Setări
 
-Tap the **Settings** (gear) icon in the top-right corner of the main screen. This opens the settings of **all enabled plugins in a single place**, grouped into expandable sections:
+Apăsați pictograma **Setări** (roată dințată) din colțul din dreapta sus al ecranului principal. Se deschid **setările tuturor modulelor activate, într-un singur loc**, grupate în secțiuni care se pot extinde:
 
-![The Settings screen with its expandable sections](../images/v4/Configuration/settings_overview.png)
+![Ecranul Setări, cu secțiunile sale extensibile](../images/v4/Configuration/settings_overview.png)
 
-This is a good route if you are not really sure where to look for a configuration option, but it can be a bit tedious if you know you want to change the configuration for just one specific plugin.
+Este o cale potrivită dacă nu sunteți sigur unde să căutați o opțiune de configurare, dar poate fi puțin greoaie dacă știți că vreți să modificați configurația unui singur modul.
 
 Documentația setărilor este disponibilă [aici](../SettingUpAaps/Preferences.md).
 
 ## Setările unui modul
 
-Inside **Configuration**, open a category and tap "**Settings**" underneath the active plugin. You are taken directly to the settings of **that plugin only**:
+În **Configurație**, deschideți o categorie și apăsați „**Setări**" sub modulul activ. Ajungeți direct la setările **doar ale acelui modul**:
 
-![Settings and Open plugin underneath the active plugin](../images/v4/Configuration/configuration_open_plugin.png)
+![Setări și Deschideți modulul, sub modulul activ](../images/v4/Configuration/configuration_open_plugin.png)
 
-For example, this is a good route if you know that you want to change the configuration for your pump: open **Configuration → Pump**, then tap "**Settings**" under the selected pump.
+De exemplu, aceasta este o cale bună dacă știți că vreți să modificați configurația pompei: deschideți **Configurație → Pompă**, apoi apăsați „**Setări**" sub pompa selectată.
 
-This is a "shortcut" to the same settings shown on the general **Settings** screen.
+Aceasta este o „scurtătură" către aceleași setări afișate pe ecranul general **Setări**.

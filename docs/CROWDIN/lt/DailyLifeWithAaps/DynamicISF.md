@@ -121,7 +121,20 @@ Tai reiškia, kad naudodami **DynISF**, galite **profilio procentu** laikinai ra
 
 ### DynamicISF jautrumo koregavimas
 
-Šis nustatymas (*„Atsižvelgti į DynamicISF skaičiuojant jautrumą insulinui.“*) pakeičia Autosens ir, kaip ir įprastas Autosens, naudoja paskutinių 24 val. **BPD** / 7 dienų **BPD** santykį valandinei bazei didinti ar mažinti. Ši apskaičiuota reikšmė taip pat naudojama tikslui koreguoti, jei įjungtos parinktys, kurios koreguoja tikslą pagal jautrumą. Kitaip nei Autosens, ši parinktis nekeičia **JIF** reikšmių. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Naudojant DynamicISF, **JIF** visada skaičiuojamas dinamiškai pagal **BPD** ir dabartinę KG, nesvarbu, ar šis nustatymas įjungtas, ar išjungtas.
+
+Šis nustatymas (*"Atsižvelgti į DynamicISF skaičiuojant jautrumą insulinui"*) pakeičia Autosens tik valandinei bazei ir tikslui. Jis naudoja paskutinių 24 val. **BPD** ir 7 dienų vidutinės **BPD** santykį valandinei bazei padidinti arba sumažinti, taip pat, kaip tai daro Autosens. Jei įjungtos parinktys koreguoti tikslą pagal jautrumą, šis santykis koreguoja ir tikslą.
+
+Santykis netaikomas **JIF**, nes DynamicISF formulėje **BPD** jau naudojama. Pritaikius jį dar kartą, tas pats jautrumo pokytis būtų įskaičiuotas du kartus.
+
+Kai šis nustatymas išjungtas, nei valandinė bazė, nei tikslas pagal jautrumą nekoreguojami. Kol DynamicISF aktyvus, Autosens lieka išjungtas.
+
+Jei per paskutines 24 valandas nebuvo suleista insulino (pavyzdžiui, pompa buvo išjungta arba visą dieną veikė nulinė laikina bazė), 24 val. **BPD** yra 0. Tokiu atveju niekas nekoreguojama, o ciklas veikia toliau.
+
+```{admonition} High-carb days
+:class: note
+Diena, kai suvalgoma daugiau angliavandenių nei įprastai, padidina 24 val. **BPD**. Tada santykis tai supranta kaip rezistenciją ir padidina valandinę bazę, net jei jūsų jautrumas iš tikrųjų nepasikeitė.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Į ką atsižvelgti įjungiant dinaminį JIF

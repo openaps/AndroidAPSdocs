@@ -1,4 +1,5 @@
-# AAPS:n seuranta (ei vuorovaikutusta AAPS-järjestelmän kanssa)
+(following-aaps-no-interaction-with-the-aaps-system)=
+# Vain seuranta (ei etäohjausta)
 
 [Etäohjaus](../RemoteFeatures/RemoteControl.md)-sivulla kuvattujen **AAPS**:n etäohjaus- _ja_ seurantamahdollisuuksien lisäksi yhteisö on kehittänyt useita sovelluksia ja laitteita, joilla voi pelkästään seurata lukuja (glukoosiarvoja ja muita tietoja) ilman vuorovaikutusta **AAPS**:n kanssa.
 
@@ -61,7 +62,7 @@ Hyödyt (käyttäjien kokemusten mukaan):
 
 * Smart snooze: ei hälytä, jos arvot ovat menossa oikeaan suuntaan
 
-* Sovelluksessa on Care-välilehti, jolla näyttää voivan asettaa uuden tilapäisen tavoitteen tietyksi ajaksi, poistaa tilapäisen tavoitteen tai syöttää hiilihydraatteja.
+* Sovelluksessa on Care-välilehti, jolla näyttää voivan asettaa uuden tilapäisen tavoitteen tietyksi ajaksi, poistaa tilapäisen tavoitteen tai syöttää hiilihydraatteja. **AAPS** ei ota näitä muutoksia Nightscoutista, joten ne eivät muuta sitä, mitä **AAPS** tekee.
 
 Haitat (käyttäjien kokemusten mukaan)
 

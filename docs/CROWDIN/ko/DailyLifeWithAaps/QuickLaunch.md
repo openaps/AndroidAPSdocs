@@ -121,7 +121,7 @@
 ![동적 범주 — 빠른 마법사와 임시 목표 프리셋(장면과 자동화는 항목이 있을 때 나타납니다)](../images/v4/QuickLaunch/quicklaunch_dynamic.png)
 
 (profile-shortcuts)=
-### Profile
+### 프로파일
 
 모든 **[프로파일](ProfileSwitch-ProfilePercentage.md)**을 한 번 탭으로 **프로파일 전환**을 실행하는 **바로가기**로 추가할 수 있습니다. 대부분의 바로가기와 달리 프로파일 바로가기에는 자체 **퍼센트**와 **기간**이 있으며, 추가한 후 **✏️** 버튼으로 설정합니다:
 

@@ -8,7 +8,7 @@ Si ningú no us segueix a Nightscout, podeu posar en pausa NSClient per estalvia
 
 * Com detectar una connexió inestable?
 
-Obriu la pantalla de NSClient (**Configurador** > **Comunicació** > **NSClientV3** > **Obrir plugin**) i mireu l'**Estat** i el registre. Amb els websockets activats, l'estat hauria de quedar «connectat» (connected), gairebé sense missatges de reconnexió al registre. Si veieu moltes reconnexions, hi ha un problema.
+Obriu la pantalla de NSClient (**Configurador** > **Comunicació** > **NSClientV3** > **Obrir plugin**) i mireu l'**Estat** i el registre. Mentre es fa servir un websocket (sempre a **AAPSClient**; al telèfon principal mentre **Permetre el control des dels clients** està activat o Nightscout és l'origen de glucèmia), l'estat s'ha de mantenir en «connectat», gairebé sense missatges de reconnexió al registre. Sense websocket, el telèfon principal consulta Nightscout cada 5 minuts. Si veieu moltes reconnexions, hi ha un problema.
 
 * Reiniciar
 
@@ -34,11 +34,17 @@ Una solució per als problemes de connexió a Azure és posar, a la configuraci�
 
     {admonition} El control remot necessita websockets
     :class: important
-    Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. Si la connexió websocket es talla sovint, el control remot no funciona. La sincronització de dades continua funcionant, però més lentament. El vostre proveïdor de Nightscout ha de permetre websockets.
+    Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. El telèfon principal només en fa servir un mentre **Permetre el control des dels clients** està activat. Si la connexió websocket es talla sovint, el control remot no funciona. La sincronització de dades continua funcionant, però més lentament. El vostre proveïdor de Nightscout ha de permetre websockets.
 
 * No hi ha valors de glucèmia de Nightscout
 
-Si **AAPS** es connecta bé a Nightscout però la glucèmia es mostra com a N/A: a la [configuració de NSClientV3](#Preferences-nsclient), obriu **Sincronització** i activeu **Rebre dades de CGM de NS**. Aquesta opció està amagada mentre el control del client està activat ([mode reforçat](#client-master-control-hardened-mode)); en aquest cas, comproveu que **Glucèmia NSClient** està seleccionat a **Configurador** → **Origen glucèmia**.
+Si **AAPS** es connecta correctament a Nightscout però la glucèmia es mostra com a N/A: comproveu que **Glucèmia NSClient** està seleccionat a **Configurador** → **Origen glucèmia**. **AAPS** només agafa la glucèmia de Nightscout en aquest cas.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* La sincronització completa no carrega res, o només els aliments
+
+La **Sincronització completa** només agafa les dades que un dispositiu principal d'**AAPS** ha escrit a Nightscout (vegeu [Què agafa el dispositiu principal de Nightscout](#client-master-control-hardened-mode)). Si no troba aquestes dades, el registre de NSClient diu «*No records of an AAPS master found, only food is taken*» (no s'han trobat registres d'un dispositiu principal d'AAPS, només s'agafen els aliments). Això passa quan les vostres dades les han escrit altres aplicacions, o s'han escrit amb l'antiga API v1 de Nightscout. Per agafar tot el que hi ha a Nightscout, poseu un fitxer buit anomenat `full_sync_all` (sense extensió) a la subcarpeta `extra` del vostre directori d'AAPS (normalment `AAPS/extra`) i torneu a iniciar la **Sincronització completa**. **AAPS** fa servir el fitxer per a aquesta única sincronització completa i després l'elimina.
 
 * Si encara teniu un error...
 

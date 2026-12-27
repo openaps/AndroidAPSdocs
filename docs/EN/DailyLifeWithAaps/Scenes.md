@@ -63,7 +63,7 @@ Work through the steps with **Next**/**Back**: *Profile switch*, *Temporary targ
 
 Each step starts with a short explanation of what the action does. The steps look like this, here with the *Exercise* template:
 
-**Temporary target** — pick one of your temp target presets:
+**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
 
 ![The Temporary target step](../images/v4/Scenes/scene_editor_step3.png)
 

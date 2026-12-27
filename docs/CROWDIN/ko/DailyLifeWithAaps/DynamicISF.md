@@ -121,7 +121,20 @@ TDD는 다음 값들을 조합하여 사용합니다:
 
 ### DynamicISF 민감도 조정
 
-이 설정(*"DynamicISF를 사용할 때 민감도 계산을 조정합니다."*)은 Autosens를 대신하며, 표준 Autosens와 같은 방식으로 최근 24시간 **TDD**/7일 **TDD**를 기준으로 기저 주입량을 높이거나 낮춥니다. 민감도로 목표를 조정하는 옵션이 켜져 있으면, 이 계산된 값은 목표를 조정하는 데에도 사용됩니다. Autosens와 달리, 이 옵션은 **ISF** 값을 조정하지 않습니다. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+DynamicISF를 사용하면 이 설정이 켜져 있든 꺼져 있든 **ISF**는 항상 **TDD**와 현재 혈당으로 동적으로 계산됩니다.
+
+이 설정(*"DynamicISF를 사용할 때 민감도 계산을 조정합니다"*)은 기저와 목표에 대해서만 Autosens를 대신합니다. 최근 24시간 **TDD**와 7일 평균 **TDD**의 비율을 사용하여 Autosens와 같은 방식으로 기저 주입량을 늘리거나 줄입니다. 민감도에 따라 목표를 조정하는 옵션이 활성화되어 있으면 이 비율은 목표도 조정합니다.
+
+이 비율은 **ISF**에는 적용되지 않습니다. DynamicISF 공식이 이미 **TDD**를 사용하기 때문입니다. 다시 적용하면 같은 민감도 변화를 두 번 계산하게 됩니다.
+
+이 설정이 꺼져 있으면 기저와 목표 모두 민감도에 따라 조정되지 않습니다. DynamicISF가 활성화되어 있는 동안 Autosens는 비활성화된 상태로 유지됩니다.
+
+최근 24시간 동안 인슐린이 주입되지 않았다면(예: 펌프가 하루 종일 꺼져 있었거나 0 임시 기저 상태였던 경우) 24시간 **TDD**는 0입니다. 이 경우 조정은 이루어지지 않고 루프는 계속 실행됩니다.
+
+```{admonition} High-carb days
+:class: note
+평소보다 탄수화물을 많이 먹은 날에는 24시간 **TDD**가 올라갑니다. 그러면 이 비율은 이를 저항성으로 해석하여, 실제 민감도가 변하지 않았더라도 기저를 올립니다.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## 동적 ISF를 활성화할 때 고려할 점

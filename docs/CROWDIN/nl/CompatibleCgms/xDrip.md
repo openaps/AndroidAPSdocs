@@ -24,7 +24,7 @@ Tik op `Extra Options`(8)
 
     {admonition} Veiligheidswaarschuwing
     :class: warning
-    Je moet "Upload treatments" in xDrip uitzetten. Anders kunnen behandelingen dubbel in AAPS komen. Dat geeft een verkeerde COB en IOB.
+    Je moet "Upload treatments" (behandelingen uploaden) in xDrip uitzetten. Anders kunnen behandelingen dubbel in Nightscout en in AAPSClient komen te staan, met een verkeerde COB en IOB daar als gevolg.
 
 Zet `Upload treatments`(9) uit en zorg dat je `Back-fill data` (11) **NIET** gebruikt.
 

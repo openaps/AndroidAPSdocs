@@ -25,9 +25,9 @@
 
 - 打开 **[配置](../SettingUpAaps/ConfigBuilder.md) → 通讯 → NSClientV3**。
 - 输入您的 **Nightscout URL** 和**访问令牌**（NSClientV3 使用访问令牌，*而不是*旧的 API 密钥，请参阅[创建令牌](https://nightscout.github.io/nightscout/security/#create-a-token)）。
-- 您的 Nightscout 网站必须支持 **API v3**（Nightscout 15 或更高版本）。
-- 如果您使用 **websockets**，请在主机和关注者上**同时**启用或禁用它们，绝不要只在其中一台上设置。
-- 在两部手机上，websockets 对于通过 **AAPSClient** 进行远程控制都是**必需的**。
+- 您的 Nightscout 网站必须支持 **API v3**（Nightscout 15 或更高版本）。从 **AAPS** 4.0.2 起，必须使用 Nightscout **15.0.9** 或更高版本，请参阅[食物通过 Nightscout 共享](#v4changes-food-sync)。
+- 在两部手机上，websockets 对于通过 **AAPSClient** 进行远程控制都是**必需的**。从 **AAPS** 4.0.2 起没有相关设置，请参阅[主手机只向 Nightscout 上传数据](#v4changes-nightscout-upload-only)。
+- **完全同步**不接收由 **NSClient (v1)** 写入 Nightscout 的数据，请参阅[主手机只向 Nightscout 上传数据](#v4changes-nightscout-upload-only)。
 ```
 
 这只影响应用与 Nightscout 通讯的方式；您在 Nightscout 上的数据不变。
@@ -111,7 +111,7 @@
 
 升级时，**AAPS** 会保留您的 v3 配置文件切换中已存储的胰岛素和 DIA。如果它发现旧记录中胰岛素已知但 DIA 未知，就会为这些记录使用默认 DIA，并显示一次消息，例如*较旧记录没有胰岛素持续时间，因此对 Lyumjev 使用了 9.0 小时。请检查您的胰岛素设置——已迁移的记录之后不会更新。*看到该消息时，请检查您的胰岛素设置。
 
-当您[导入设置](../Maintenance/ExportImportSettings.md)（从 **AAPS** 3.x 导出的设置）时，**AAPS** 会把该备份中的胰岛素添加到您的胰岛素列表中，并告诉您是哪一个，例如*已从备份添加至您的胰岛素列表：Free-Peak Oref 38m 6h U100。*这个胰岛素尚未使用：请在激活配置文件时选择正确的胰岛素，并在 Nightscout 下载您较早的治疗记录之前完成此操作。
+当您[导入](#ExportImportSettings-import-from-aaps-3)从 **AAPS** 3.x 导出的设置时，该备份中的胰岛素不会导入。导入后，请在**管理 → 胰岛素设置**中检查标有**激活**的胰岛素。
 
 ```{admonition} What you need to do
 :class: important
@@ -128,12 +128,59 @@
 在 **AAPS** v4 中，客户端和主手机只需**配对**一次，并且每条命令都经过签名。主手机会检查并确认每条命令，客户端现在也可以输注大剂量。
 
 - 每个客户端都有一个**[角色](#client-master-control-roles)**，用于限制它可以做什么。
-- 当客户端控制开启时，主手机处于**[强化模式](#client-master-control-hardened-mode)**：直接在 Nightscout 中输入的治疗和更改（网站、其他应用）将不再被应用。
+- 直接在 Nightscout 中输入的治疗和更改（网站、其他应用）不再被应用，请参阅[主手机只向 Nightscout 上传数据](#v4changes-nightscout-upload-only)。
 - 每个客户端都会获得一个**[自己的 Nightscout 令牌](#client-master-control-own-token)**，只带有它需要的权限。
 
 ```{admonition} What you need to do
 :class: important
-将每个 **AAPSClient** 与主手机配对：请参阅[主机 ↔ 客户端控制](#client-master-control)。如果主手机上有管理员令牌，主手机会显示一个二维码，扫描一次即可设置并配对客户端。如果您以前在 Nightscout 网站上输入治疗，请改为在已配对的客户端上输入。
+在主手机上，请开启**允许客户端控制**（默认关闭）。将每个 **AAPSClient** 与主手机配对：请参阅[主机 ↔ 客户端控制](#client-master-control)。如果主手机上有管理员令牌，主手机会显示一个二维码，扫描一次即可设置并配对客户端。如果您以前在 Nightscout 网站上输入治疗，请改为在已配对的客户端上输入。
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## 主手机只向 Nightscout 上传数据
+
+{bdg-info}`AAPS 4.0.2+`
+
+在 **AAPS** 4.0.1 及更早版本中，您可以在 NSClient 设置中选择 **AAPS** 向 Nightscout 上传什么，以及从中接收什么。客户端控制开启时，主手机处于*强化模式*，不接收来自 Nightscout 的更改。
+
+从 **AAPS** 4.0.2 起，这是主手机唯一的工作方式：
+
+- 主手机把所有数据**上传**到 Nightscout，包括血糖。设置“**上传数据到 NS**”、“**上传血糖数据到 NS**”（位于血糖来源中）、所有“**从 NS 接收……**”设置以及“**使用 websockets**”已移除。
+- 它只从 Nightscout 接收血糖（当 **NSClient 血糖**是其血糖来源时）、食物列表以及**完全同步**的数据。在 Nightscout 网站或其他应用中进行的治疗、临时目标、配置文件更改、运行模式更改和删除操作不会被应用。
+- **允许客户端控制**默认**关闭**，在简单模式下也是如此。它位于**管理 → 已授权的客户端**，以及 NSClient 设置的**远程控制**下。已有配对客户端的主手机会保持它开启。
+- 只有在**允许客户端控制**开启或 Nightscout 是其血糖来源时，主手机才会保持 websocket 连接。否则它每 5 分钟检查一次 Nightscout，并且不显示 Nightscout 警报和通告。
+- **完全同步**只接收由 **AAPS** 主机写入 Nightscout 的数据。来自其他应用的数据，以及通过旧的 Nightscout API v1 写入的数据（例如由 **NSClient (v1)** 或 Nightscout 配置文件编辑器写入），不会被接收。如需一次性接收所有数据，请在启动**完全同步**之前，在 `AAPS/extra` 中放入一个名为 `full_sync_all` 的空文件。请参阅[主机从 Nightscout 接收什么](#client-master-control-hardened-mode)。
+- **AAPSClient** 和以前一样，从 Nightscout 接收所有数据。
+
+更新后，**AAPS** 和 **AAPSClient** 会显示一次通知，说明这一变化。新安装的应用不会显示该通知。
+
+```{admonition} What you need to do
+:class: important
+如果您以前在 Nightscout 网站或其他应用中输入治疗、临时目标或配置文件更改，请改用已配对的 **AAPSClient**：在主手机上开启**允许客户端控制**并配对客户端，请参阅[主机 ↔ 客户端控制](#client-master-control)。
+```
+
+---
+
+(v4changes-food-sync)=
+## 食物通过 Nightscout 共享
+
+{bdg-info}`AAPS 4.0.2+`
+
+在 **AAPS** 4.0.1 及更早版本中，食物列表只能通过**完全同步**从 Nightscout 获取，在 **AAPS** 中进行的食物更改不会传到 Nightscout。
+
+从 **AAPS** 4.0.2 起：
+
+- 在 Nightscout 中添加或更改的食物无需**完全同步**即可传到 **AAPS**。
+- 主手机会把食物更改上传到 Nightscout。它是唯一向 Nightscout 写入食物的手机。
+- 角色为**照护者**或更高的已配对 **AAPSClient** 通过主手机更改食物，与更改其他记录的方式相同。如果客户端未配对、无法连接到主手机或角色较低，其食物列表为只读。
+- 在 Nightscout 中（而不是在 **AAPS** 中）删除的食物可能会留在主手机上。请在 **AAPS** 中删除食物。
+- **AAPS** 需要 Nightscout **15.0.9** 或更高版本。如果 Nightscout 版本较旧，对于在 Nightscout 食物编辑器中创建的食物，来自 **AAPS** 的更改可能会失败，并且食物编辑器仍会显示 **AAPS** 已删除的食物。此时 **AAPS** 会显示提示*“不支持 Nightscout …”*。同步会继续进行。
+
+```{admonition} What you need to do
+:class: important
+更新 **AAPS** 之前，请先将您的 Nightscout 网站更新到 15.0.9 或更高版本，请参阅[更新您的网站](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version)。
 ```
 
 ---

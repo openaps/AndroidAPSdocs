@@ -1,17 +1,17 @@
 # Un cont Google special pentru AAPS (opțional)
 
-Unii utilizatori **AAPS** preferă să folosească și pentru **AAPS** contul lor principal de e-mail. Alternatively, some **AAPS** users (or their caregivers) set-up a dedicated **AAPS** email account - this is optional, we give an example of how to do it below.
+Unii utilizatori **AAPS** preferă să folosească și pentru **AAPS** contul lor principal de e-mail. Alți utilizatori **AAPS** (sau îngrijitorii lor) creează un cont de e-mail dedicat pentru **AAPS**. Acest pas este opțional; mai jos vă dăm un exemplu despre cum se face.
 
-If you don't want to set up an **AAPS**-dedicated Gmail account, you can just go straight to the next section, [building AAPS](../SettingUpAaps/BuildingAaps.md).
+Dacă nu doriți să creați un cont Gmail dedicat pentru **AAPS**, puteți trece direct la secțiunea următoare, [construirea AAPS](../SettingUpAaps/BuildingAaps.md).
 
 ```{admonition} Advantages of a dedicated Google account for AAPS
 :class: dropdown
 
 - Un spațiu Google Drive separat înseamnă că nu riscați să umpleți limita spațiului Google Drive personal cu fișierele create prin **Exportați setările**.
-- Each version of **AAPS** (and supporting apps like xDrip, BYODA, etc) will be stored in one single place which is independent of your computer hardware. If your PC or phone is stolen/lost/broken you will still have access.
-- By harmonizing the setup, it will make online support simpler across users with similar folder structure.
-- Depending on the setup (see below), you will have a separate identity as an alias to communicate within the community which can protect your privacy. 
-- Children with T1D can preserve their own “everyday” email account as minors while using **AAPS** and associated features which require an adult account.
+- Fiecare versiune de **AAPS** (și de aplicații auxiliare, precum xDrip, BYODA etc.) va fi stocată într-un singur loc, independent de computerul dumneavoastră. Dacă vi se fură, vi se pierde sau vi se strică computerul sau telefonul, veți avea în continuare acces.
+- Prin armonizarea configurației, suportul online devine mai simplu pentru utilizatorii care au o structură similară de dosare.
+- În funcție de configurație (vedeți mai jos), veți avea o identitate separată, un pseudonim, pentru a comunica în comunitate, ceea ce vă poate proteja confidențialitatea. 
+- Copiii cu T1D își pot păstra propriul cont de e-mail „de zi cu zi” ca minori, în timp ce folosesc **AAPS** și funcțiile asociate care necesită un cont de adult.
 - Gmail vă permite să înregistrați până la 4 conturi cu același număr de telefon.
 ```
 
@@ -23,44 +23,44 @@ If you don't want to set up an **AAPS**-dedicated Gmail account, you can just go
 
 Cerințe:
 
-* You have a Windows’ PC (Windows 10 or newer) and an Android phone (Android 12 or newer) which will host the **AAPS** app. Ambele au toate cele mai recente actualizări de securitate, acces la internet și privilegii de administrator, deoarece unii pași necesită descărcarea și instalarea de programe.
+* Aveți un computer Windows (Windows 10 sau mai nou) și un telefon Android (Android 12 sau mai nou) care va găzdui aplicația **AAPS**. Ambele au toate cele mai recente actualizări de securitate, acces la internet și privilegii de administrator, deoarece unii pași necesită descărcarea și instalarea de programe.
 * Telefonul Android este deja configurat cu adresa dumneavoastră personală de e-mail „de zi cu zi”, de exemplu un cont Gmail.
 
 ```{admonition} Things to consider when setting up your new account
 :class: dropdown
-- You could use a name different to your own, which has relevance to the account (like t1dsuperstar) for privacy reasons. You can then use it in **AAPS** public forums while keeping your own identity private. Since Google requires a recovery email and phone number, it is still traceable.
-- Noul cont **AAPS** va folosi pentru verificare același număr de telefon ca și contul dumneavoastră „_de zi cu zi_”. It will use the “everyday” email address for verification;
-- We will setup email forwarding such that any email sent to the new dedicated AAPS account will be forwarded to the primary one (so there is no need to check two different mailboxes);
-- Use separate passwords for your _everyday_ Gmail account and the AAPS-dedicated Gmail account
-- If you use google “2-step verification” (aka multifactor) authentication for one Gmail account, you might as well do it for both Gmail accounts.
-- If you plan to use Google “Passkeys”, make sure you register multiple devices. This is so you don’t lock yourself out. Only do it on devices that nobody else can access (_i.e._ not on a PC with a shared account that other people can unlock).
+- Din motive de confidențialitate, puteți folosi un nume diferit de al dumneavoastră, care are legătură cu contul (de exemplu t1dsuperstar). Îl puteți folosi apoi în forumurile publice **AAPS**, păstrându-vă identitatea reală privată. Deoarece Google cere un e-mail și un număr de telefon de recuperare, contul poate fi totuși identificat.
+- Noul cont **AAPS** va folosi pentru verificare același număr de telefon ca și contul dumneavoastră „_de zi cu zi_”. Va folosi pentru verificare adresa de e-mail „de zi cu zi”;
+- Vom configura redirecționarea e-mailurilor astfel încât orice e-mail trimis la noul cont AAPS dedicat să fie redirecționat către contul principal (deci nu trebuie să verificați două cutii poștale diferite);
+- Folosiți parole diferite pentru contul Gmail „de zi cu zi” și pentru contul Gmail dedicat AAPS
+- Dacă folosiți verificarea Google în doi pași (autentificare multifactor) pentru un cont Gmail, este bine să o folosiți pentru ambele conturi Gmail.
+- Dacă intenționați să folosiți „chei de acces” (Passkeys) Google, asigurați-vă că înregistrați mai multe dispozitive. Astfel nu vă blocați singur accesul. Faceți acest lucru doar pe dispozitive la care nu are acces nimeni altcineva (_adică_ nu pe un computer cu un cont partajat pe care îl pot debloca și alte persoane).
 ```
 
 
 ```{admonition} Video Walkthrough!
 :class: note
-Click [here](<https://drive.google.com/file/d/1dMZTIolO-kd2eB0soP7boEVtHeCDEQBF/view?usp=drive_link>) for a video walkthrough of how to set up a dedicated Google account.
+Faceți clic [aici](<https://drive.google.com/file/d/1dMZTIolO-kd2eB0soP7boEVtHeCDEQBF/view?usp=drive_link>) pentru un videoclip care arată pas cu pas cum se configurează un cont Google dedicat.
 ```
 
  Aceștia sunt pașii evidențiați în videoclip:
 
-In this example: 
+În acest exemplu: 
 - Contul Google existent, „_de zi cu zi_”, este <donald.muck42@gmail.com>; ![](../images/Building-the-App/building_0002.png)
-- Your new “_AAPS_” Gmail account will be: <donald.muck42.aaps@gmail.com>; ![](../images/Building-the-App/building_0003.png)
+- Noul dumneavoastră cont Gmail „_AAPS_” va fi: <donald.muck42.aaps@gmail.com>; ![](../images/Building-the-App/building_0003.png)
 
 
 ### Accesați <https://myaccount.google.com> 
 
- If you are already logged into Google, this will direct you to your “Everyday” **My Account** page. (1) Faceți clic în dreapta sus a paginii, pe imaginea de profil (în acest caz, un simplu ![](../images/Building-the-App/building_0002.png)) (2) selectați „_add another account_” (adăugați alt cont).
+ Dacă sunteți deja conectat la Google, veți fi direcționat către pagina **My Account** (Contul meu) a contului „de zi cu zi”. (1) Faceți clic în dreapta sus a paginii, pe imaginea de profil (în acest caz, un simplu ![](../images/Building-the-App/building_0002.png)) (2) selectați „_add another account_” (adăugați alt cont).
 
 ![](../images/Building-the-App/building_0005.png)
 
 
 ### Introduceți datele NOULUI cont dedicat: 
 
-- Enter the new account: 
+- Introduceți noul cont: 
 - Creați cont
-- for my personal use. 
+- pentru uz personal. 
 
 
 ### Introduceți persoana dumneavoastră:
@@ -70,16 +70,16 @@ In this example: 
 
 ### Alegeți NOUA adresă de e-mail și parola
 
-This example appends “.AAPS” to Donald Muck’s existing one…\
-Set a password
+Acest exemplu adaugă „.AAPS” la numele existent al lui Donald Muck…\
+Setați o parolă
 
 ### Introduceți un număr de telefon care poate primi SMS-ul de verificare
 
 Gmail vă va trimite acum un cod unic de introdus pentru validare.
 
-### Enter the recovery email address
+### Introduceți adresa de e-mail de recuperare
 
-In this case it will be your existing “_everyday_” email…
+În acest caz va fi e-mailul dumneavoastră existent „_de zi cu zi_”…
 
 ### Finalizați configurarea contului
 
@@ -87,25 +87,25 @@ Gmail va afișa numele contului. Vi se va cere să acceptați termenii și condi
 
 ### Personalizați afișarea noului profil
 
-At this point you should be on Gmail’s MyAccount page showing your new **AAPS**-dedicated email account. Imaginea de profil va fi setată în mod implicit la prima literă a numelui dumneavoastră. Schimbați-o cu ceva unic, pentru a evita confuziile… în acest exemplu, Donald.Muck.AAPS a înlocuit ![](../images/Building-the-App/building_0002.png) cu ![](../images/Building-the-App/building_0003.png).
+În acest moment ar trebui să vă aflați pe pagina MyAccount din Gmail, care arată noul dumneavoastră cont de e-mail dedicat **AAPS**. Imaginea de profil va fi setată în mod implicit la prima literă a numelui dumneavoastră. Schimbați-o cu ceva unic, pentru a evita confuziile… în acest exemplu, Donald.Muck.AAPS a înlocuit ![](../images/Building-the-App/building_0002.png) cu ![](../images/Building-the-App/building_0003.png).
 
 ![](../images/Building-the-App/building_0007.png)\
 ![](../images/Building-the-App/building_0008.png)
 
 ### Deschideți site-ul Gmail pe ambele ferestre pentru a configura noul cont
 
-So that you don’t need to monitor a separate email account, forward all the emails from the new **AAPS**-dedicated account to your everyday account\
-This part can be a bit confusing, since you will have to switch back and forth between both accounts. Pentru a ușura demersul, deschideți 2 ferestre separate ale browserului unul peste celălalt:
+Pentru a nu fi nevoie să monitorizați o a doua cutie poștală, redirecționați toate e-mailurile din noul cont dedicat **AAPS** către contul „de zi cu zi”\
+Această parte poate fi puțin confuză, deoarece va trebui să treceți de la un cont la altul. Pentru a ușura demersul, deschideți 2 ferestre separate ale browserului unul peste celălalt:
 
-1. Move your existing browser to the top of your screen and resize it such that it only takes about half of the top of the screen…
+1. Mutați browserul existent în partea de sus a ecranului și redimensionați-l astfel încât să ocupe doar aproximativ jumătate din partea de sus a ecranului…
 2. Faceți clic dreapta pe pictograma browserului din bara de activități
-3. From the menu select “New Window”... and adjust it so it only takes the bottom half of the screen.
+3. Din meniu, selectați „New Window” (fereastră nouă)... și ajustați-o astfel încât să ocupe doar jumătatea de jos a ecranului.
 
-Deschideți <https://gmail.com> în fiecare fereastră de browser. Make sure your personal account is on top and the new dedicated **AAPS** account is on the bottom, and is easily identifiable by the profile picture in the top right corner. Dacă este nevoie, puteți oricând să schimbați contul: faceți clic pe imaginea de profil și selectați contul corect.
+Deschideți <https://gmail.com> în fiecare fereastră de browser. Asigurați-vă că contul dumneavoastră personal este sus, iar noul cont dedicat **AAPS** este jos, și că le puteți deosebi ușor după imaginea de profil din colțul din dreapta sus. Dacă este nevoie, puteți oricând să schimbați contul: faceți clic pe imaginea de profil și selectați contul corect.
 
 ![](../images/Building-the-App/building_0009.png)
 
-Your Gmail homepages screen should look like this:\
+Paginile de start Gmail ar trebui să arate astfel:\
 ![](../images/Building-the-App/building_0010.png)
 
  ### În noul cont Gmail (fereastra de jos), deschideți setările Gmail…
@@ -139,7 +139,7 @@ Există un destul de mare dute-vino între ferestre, însă acest lucru va asigu
 1. Reîmprospătați fereastra de jos
 2. Bifați "redirecționați mailurile care vin"
 3. Și arhivați copia Gmail (pentru a păstra noua cutie poștală dedicată curată)
-4. Scroll all the way to the bottom to save your changes\
+4. Derulați până jos pentru a salva modificările\
    ![](../images/Building-the-App/building_0013.png)
 
 ![](../images/Building-the-App/building_0014.png)

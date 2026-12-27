@@ -6,7 +6,7 @@
 
 Nightscout er rapporterings- og overvågningsserveren for **AAPS**: **AAPS** uploader dine data til den, og du eller dine omsorgspersoner ser dem på Nightscout-hjemmesiden eller i følger-apps. Den indeholder dine medicinske data, profiler og behandlinger, så det er en god idé at tænke over, hvordan du beskytter din Nightscout-hjemmeside.
 
-I **AAPS** 4 går fjernstyring ikke gennem Nightscout-hjemmesiden. Mens klientstyring er slået til ([hærdet tilstand](#client-master-control-hardened-mode)), bliver behandlinger eller mål, der indtastes direkte i Nightscout, **ikke udført** af **AAPS**. Fjernkommandoer kommer i stedet fra en parret **AAPSClient** - se [Styring mellem hovedenhed ↔ klient](#client-master-control).
+I **AAPS** 4 går fjernstyring ikke gennem Nightscout-hjemmesiden. Behandlinger eller mål, der er skrevet direkte i Nightscout, **anvendes ikke** af **AAPS** (se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode)). Fjernkommandoer kommer i stedet fra en parret **AAPSClient** - se [Styring mellem hovedenhed ↔ klient](#client-master-control).
 
 Vær meget forsigtig, hvis du bruger Nightscout som BS-kilde i AAPS.
 
@@ -20,25 +20,12 @@ Nightscout `API_SECRET` er hovedadgangskoden til din side: del den ikke offentli
 
 ### AAPS-indstillinger
 
-At modtage data fra Nightscout (profilændringer, behandlinger, ...) er valgfrit og slået fra som standard. Kontakterne, der er beskrevet nedenfor, er skjult, mens klientstyring er slået til (hærdet tilstand), og i [simpel tilstand](#preferences-simple-mode).
+Fra **AAPS** 4.0.2 er der ingen indstillinger for, hvad **AAPS** sender til Nightscout eller henter derfra:
 
-* Du åbner indstillingerne for **Synkronisering** i NSClientV3-pluginet enten via 1) **Indstillinger** (tandhjulsikonet på hovedskærmen) -> **NSClientV3** -> **Synkronisering**, eller 2) **Konfiguration** (menuen ☰) -> **Kommunikation** -> »**Indstillinger**« under NSClientV3.
-* Aktiver »Upload data til NS«.
-* »Upload BS-data til NS« findes i indstillingerne for din BS-kilde (**Konfiguration → BS-kilde → Indstillinger**). Aktiver den, medmindre din BS-kilde i AAPS er Nightscout: i så fald må du **ikke** aktivere den.
-* Aktiver ikke »Modtag CGM-data fra NS«, medmindre Nightscout er din BS-kilde.
+* **AAPS** uploader alle sine data til Nightscout, også BS. Hvis Nightscout er din BS-kilde, uploades BS ikke igen.
+* **AAPS** henter kun BS (når Nightscout er din BS-kilde), madlisten og data fra en **Fuld synkronisering** (kun det, en **AAPS**-hovedenhed har skrevet) fra Nightscout. Profilændringer, behandlinger og midlertidige mål, der er indtastet i Nightscout, bruges ikke.
 
-#### Synkroniser ikke fra Nightscout
-
-Når alle mulighederne »Modtag … fra NS« er deaktiveret, er du sikker på, at AAPS ikke bruger nogen ændringer fra Nightscout:
-
-![Kun upload til Nightscout](../images/preferences/settings_nsclient_sync.png)
-
-#### Accepter ændringer fra Nightscout
-
-Når du aktiverer disse muligheder, kan du ændre indstillinger i AAPS gennem Nightscout, f.eks. ændre og skifte profiler, indstille midlertidige mål og tilføje kulhydrater, som AAPS så tager med i beregningen. De vises kun, når klientstyring og simpel tilstand er slået fra.  
-Bemærk, at insulinbehandlinger kun bruges til beregninger ligesom »Giv ikke bolus, registrer kun«.
-
-![Nightscout-muligheder for modtagelse er aktiveret](../images/NSsafety3.png)
+Se [Hvad hovedenheden henter fra Nightscout](#client-master-control-hardened-mode) for detaljerne.
 
 ### Flere sikkerhedsindstillinger
 
@@ -48,7 +35,7 @@ Hold din telefon opdateret som beskrevet under [sikkerhed først](#preparing-saf
 
 ## Manuel opsætning af Nightscout
 
-Det forudsættes, at du allerede har en Nightscout-side. Hvis ikke, så besøg siden [Nightscout](http://nightscout.github.io/nightscout/new_user/) for en komplet vejledning i opsætningen. Vejledningen nedenfor beskriver de indstillinger, du også skal tilføje på din Nightscout-side. Din Nightscout-side skal mindst have version 15, så tjek, at du kører den [nyeste version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), ellers får du en fejlmeddelelse i AAPS-appen.
+Det forudsættes, at du allerede har en Nightscout-side. Hvis ikke, så besøg siden [Nightscout](http://nightscout.github.io/nightscout/new_user/) for en komplet vejledning i opsætningen. Vejledningen nedenfor beskriver de indstillinger, du også skal tilføje på din Nightscout-side. Din Nightscout-side skal mindst have version 15.0.9 (til **AAPS** 4.0.2 og nyere), så tjek, at du kører den [nyeste version](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version), ellers får du en fejlmeddelelse i AAPS-appen.
 
 * [Rediger dine variabler](https://nightscout.github.io/nightscout/setup_variables/#nightscout-configuration)
 

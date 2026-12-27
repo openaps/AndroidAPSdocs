@@ -22,17 +22,17 @@ Tandem: t:Mobi ([Ana Sayfa](https://www.tandemdiabetes.com/))
 
 ## Döngü yapılabilen Pompalar
 
-### Kaleido ([Homepage](https://www.hellokaleido.com/))
+### Kaleido ([Ana Sayfa](https://www.hellokaleido.com/))
 
 **Döngü durumu:** Pompa bir döngü adayı, ancak protokol şu anda bilinmiyor. Üretici açık kaynakla ilgilenmiyor.
 
-**Hardware requirement for AAPS:** None. Bluetooth özellikli görünüyor.
+**AAPS için donanım gereksinimi:** Yok. Bluetooth özellikli görünüyor.
 
 ### Tandem: t:slim X3 ([Ana Sayfa](https://www.tandemdiabetes.com/about-us/pipeline))
 
 **Döngü durumu:** Gelecekte olası döngü adayı. t:slim X3'ün telefondan tam kontrole izin vermesi ve böylece AAPS desteğini mümkün kılması umuluyor, ancak zaman planı ve özellikler henüz bilinmiyor.
 
-**Hardware requirement for AAPS:** None. Bluetooth özellikli olması bekleniyor.
+**AAPS için donanım gereksinimi:** Yok. Bluetooth özellikli olması bekleniyor.
 
 **Yorumlar:** Henüz piyasaya çıkmadı. t:slim X3, Tandem'in yol haritasında t:Mobi (hortumsuz bir sürümü dahil) ve Sigi (Patch pompaları) lehine tekrar tekrar geri plana atılmış görünüyor.
 
@@ -40,13 +40,13 @@ Tandem: t:Mobi ([Ana Sayfa](https://www.tandemdiabetes.com/))
 
 **Döngü durumu:** Döngü adayı.
 
-**Hardware requirement for AAPS:** None. Bluetooth özelliklidir.
+**AAPS için donanım gereksinimi:** Yok. Bluetooth özelliklidir.
 
-### Willcare Insulin pump ([Homepage](http://shinmyungmedi.com/en/))
+### Willcare İnsülin pompası ([Ana Sayfa](http://shinmyungmedi.com/en/))
 
 **Döngü durumu:** Şu anda döngü adayı değil, ancak çalışanları bizimle iletişime geçti ve pompayı döngüye uygun hale getirmekle ilgileniyorlar (görünüşe göre yalnızca profil alma/ayarlama komutları eksik).
 
-**Hardware requirement for AAPS:** None. Bluetooth özellikli görünüyor.
+**AAPS için donanım gereksinimi:** Yok. Bluetooth özellikli görünüyor.
 
 **Yorumlar:** Şirket AAPS ile entegrasyonla ilgilendiği için entegrasyonu kendileri yapabilir.
 
@@ -54,7 +54,7 @@ Tandem: t:Mobi ([Ana Sayfa](https://www.tandemdiabetes.com/))
 
 **Döngü durumu:** Döngü adayı. Pompanın Bluetooth protokolü topluluk tarafından tersine mühendislikle çözüldü, bu yüzden pompayla iletişim kurmak prensipte mümkündür.
 
-**Hardware requirement for AAPS:** None. Bluetooth özelliklidir.
+**AAPS için donanım gereksinimi:** Yok. Bluetooth özelliklidir.
 
 **Yorumlar:** Ypsopump, Bluetooth iletişimini üçüncü tarafın güçlü şifrelemesiyle korur. Bununla çalışmak teknik olarak zordur ve bu da güvenilir bir sürücü geliştirmeyi ve bakımını yapmayı zorlaştırır. Henüz kullanıma hazır bir AAPS sürücüsü yoktur.
 
@@ -76,7 +76,7 @@ Tandem: t:Mobi ([Ana Sayfa](https://www.tandemdiabetes.com/))
 
 **Yorumlar:** Medtronic [çekildi](https://www.tidepool.org/blog/tidepool-loop-partner-update-ace-pumps).
 
-### Tandem: t:slim X2 ([Homepage](https://www.tandemdiabetes.com/))
+### Tandem: t:slim X2 ([Ana Sayfa](https://www.tandemdiabetes.com/))
 
 **Yorumlar:** Tandem Bluetooth protokolü tersine mühendislikle çözüldü, ancak t:slim X2'de yalnızca bolus verilebilir — bazal iletimi kontrol edilemez — bu yüzden döngü için güvenli şekilde kullanılamaz. Tandem, X2'nin telefondan tam kontrolüne izin vermedikçe bunun değişmesi pek olası değildir; bu tür bir kontrol daha çok t:slim X3 ile gelecektir.
 
@@ -86,12 +86,12 @@ Tandem: t:Mobi ([Ana Sayfa](https://www.tandemdiabetes.com/))
 
 ## Döngü yapılabilecek pompalar için gereksinimler
 
-**Prerequisite**
+**Ön Şart**
 
 - Pompanın bir çeşit uzaktan kumandayı desteklemesi gerekir. (BT, Radyo frekansı, vb)
 - Protokol çözülmüş (hack)/belgelenmiş vb. olmalıdır.
 
-**Minimal requirement**
+**Minimum gereksinim**
 
 - Geçici Bazal Oranı Ayarla
 - Durum Al
@@ -108,7 +108,7 @@ Tandem: t:Mobi ([Ana Sayfa](https://www.tandemdiabetes.com/))
 - Bazal Profili Ayarlama (olması güzel)
 - Geçmişi Okuma 
 
-**Other (not required but good to have)**
+**Diğer (zorunlu değil ama olması iyi)**
 
 - Yayma Bolusu Ayarlama
 - Yayma Bolusu iptal etme

@@ -415,7 +415,7 @@ Android Studio 现在将构建 **AAPS** apk。右下角会显示“Gradle Build 
 
 ![Build finished](../images/Building-the-App/049_ReopenNotification.png)
 
-**_If the build was not successful, refer to the [Android Studio Troubleshooting section](../GettingHelp/TroubleshootingAndroidStudio.md)._**
+**_如果构建不成功，请参阅[Android Studio故障排除部分](../GettingHelp/TroubleshootingAndroidStudio.md)。_**
 
 在通知框中，点击蓝色链接“定位”：
 

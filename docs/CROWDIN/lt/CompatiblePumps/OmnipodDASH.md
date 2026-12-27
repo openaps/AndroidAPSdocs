@@ -178,7 +178,7 @@ O taip ekranas atrodo su aktyviu Pod:
 
 - **PDM pranešimai:** Rodomas tik po Pod gedimo. Jame gedimas rodomas taip, kaip jį būtų parodęs Omnipod PDM: pavadinimas (pavyzdžiui, *Aptiktas užsikimšimas*, *Tuščias rezervuaras* arba *Pod naudojimo pabaiga*), kas atsitiko (pavyzdžiui, *Insulino tiekimas sustabdytas. Pakeiskite Pod.*) ir *Ref:* kodas.
 
-### Buttons
+### Mygtukai
 
 Mygtukai pompos ekrano apačioje keičiasi pagal Pod būseną. Rodomi tik tie mygtukai, kurie tuo metu turi prasmę.
 
@@ -205,7 +205,7 @@ Mygtukai pompos ekrano apačioje keičiasi pagal Pod būseną. Rodomi tik tie my
 
 (omnipod-dash-activate-pod)=
 
-## Activate Pod
+## Aktyvuoti Pod
 
 1. Atidarykite DASH pompos ekraną (**Valdymas** > **Pompa**) ir paspauskite **Aktyvuoti Pod**. Atsidaro aktyvavimo vedlys.
 
@@ -439,7 +439,7 @@ Pod patvirtinimo signalai, kai suleidžiamas ar keičiamas bolusas, valandinė b
 
 **Laikinos bazės signalai įjungti:**  Pod pypteli, kai nustatoma arba atšaukiama laikina bazė. Numatyta: išjungta.
 
-### Alerts
+### Perspėjimai
 
 ![Dash_settings_5](../images/DASH_images/Dash_settings/Dash_settings_5.jpg)
 
@@ -464,7 +464,7 @@ Pod perspėjimai apie naudojimo pabaigą, išsijungimą ir senkantį rezervuarą
 
 **Vienetų skaičius:**    Vienetų skaičius, kuriam esant suveikia perspėjimas apie senkantį rezervuarą (nuo 5 iki 50 vienetų; numatyta 20).
 
-### Notifications
+### Pranešimai
 
 ![Dash_settings_6](../images/DASH_images/Dash_settings/Dash_settings_6.jpg)
 
@@ -498,7 +498,7 @@ Kiekvieną kartą aktyvuojant Pod, **AAPS** automatiškai įrašo kaniulės keit
 
 ![Išplėstinis būsenos skydelis su Omnipod DASH: Patch pompos ir insulino laikai, be pompos baterijos eilutės](../images/v4/Pumps/dash_status_panel.png)
 
-### Level
+### Lygis
 
 **Insulino lygis**
 
@@ -511,11 +511,11 @@ DASH pompos ekrane lygis rodomas taip:
 
 Papildoma pastaba:
   * **SMS** – SMS atsakymuose grąžina reikšmę arba 50+U, kai liko daugiau nei 50 vienetų.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - kai yra daugiau nei 50 vienetų, įkelia 50 vienetų su žyma *50+ U*: Nightscout rodo *50+ U*. Programėlės, kurios nuskaito tik skaičių, rodo 50.
 
 (omnipod-dash-troubleshooting)=
 
-## Troubleshooting
+## Trikčių šalinimas
 
 Šiame skyriuje aprašytos dažnos žinomos problemos ir jų sprendimai naudojant Omnipod DASH su AAPS. Dokumentacijoje taip pat yra skyrius [Bendrasis trikčių šalinimas](../GettingHelp/GeneralTroubleshooting.md), kurį verta peržiūrėti, nes jame aprašyta temų, susijusių ir su kai kuriomis Pod problemomis.
 

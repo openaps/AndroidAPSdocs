@@ -12,7 +12,7 @@ Bunlar şunlardır:
 
 Burada her durum için hangi seçeneğin en uygun olduğunu açıklıyoruz:
 
-## Configuration
+## Konfigürasyon
 
 Ana ekranın sol üst köşesindeki **menüyü** (☰) açın ve **Konfigürasyon**'u seçin:
 

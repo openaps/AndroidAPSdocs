@@ -1,5 +1,5 @@
-(client-master-control)=
-# Master ↔ Client -ohjaus (allekirjoitettu etäohjaus)
+(client-master-control)= (master-client-control-signed-remote-control)=
+# Master ↔ Client -ohjaus
 
 **AAPS**-versiosta 4 alkaen **AAPSClient**-sovellusta käyttävä seuraajan puhelin voi tehdä paljon muutakin kuin *ilmoittaa* hoitoja Nightscoutin kautta: kun se on **yhdistetty pariksi** pääpuhelimen kanssa, se voi lähettää **allekirjoitettuja komentoja**, jotka pääpuhelin (**master**) tarkistaa, vahvistaa ja suorittaa – myös **insuliiniboluksen** antamisen masterin pumpulla.
 
@@ -41,7 +41,7 @@ Mitä tämä tarkoittaa sinulle:
 - **Jokaiselle clientille rooli**: päätät, mitä kukin client saa tehdä, *Vain luku* -roolista *Ylläpitäjä*-rooliin – katso [Clientien roolit](#client-master-control-roles).
 - **Insuliinibolus clientistä**: master antaa sen pumpullaan, ja client näyttää annostelun edistymisen.
 - **Master päättää**: se rajoittaa jokaisen toiminnon omien rajoitustensa mukaan ja kirjoittaa clientissä näytettävän vahvistuksen.
-- **Vain pariksi yhdistetyt clientit muuttavat hoitoa**: kun client-ohjaus on käytössä, master ei enää ota vastaan hoitoja tai muutoksia, jotka on kirjoitettu suoraan Nightscoutiin – katso [Hardened mode](#client-master-control-hardened-mode).
+- **Vain pariksi yhdistetyt clientit muuttavat hoitoa**: master ei ota vastaan hoitoja tai muutoksia, jotka on kirjoitettu suoraan Nightscoutiin – katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode).
 - **Jokainen client saa oman Nightscout-käyttötunnisteen**, jossa on vain clientin tarvitsemat oikeudet – katso [Clientin oma Nightscout-käyttötunniste](#client-master-control-own-token).
 - **Master offline-tilassa**: toiminnot estetään, ja näet selkeän viestin.
 - **Clientin oikeuksien peruminen** vaatii yhden napautuksen (clientiä kohden), tai voit pysäyttää kaikki clientit masterin kytkimellä.
@@ -57,7 +57,7 @@ Clientistä voi käynnistää nämä toiminnot: **bolus**, **hiilihydraatit / eC
 - **Masterissa** on tavallinen `full`-**AAPS**-versio, ja se on yhdistetty pumppuusi.
 - **Master** käyttää **NSClientV3**:a Nightscoutisi kanssa ja näyttää tilan *Yhdistetty*. Anna sille Nightscoutisi **admin-käyttötunniste** (admin token): sen avulla master voi luoda jokaiselle clientille oman käyttötunnisteen ja näyttää sen clientille QR-koodina.
 - **Clientissä** on **[AAPSClient](AapsClient.md)** (tai **AAPSClient2** / **AAPSClient3** muille potilaille – katso [Tietoa AAPSClient-, AAPSClient2- ja AAPSClient3-sovelluksista](#remotecontrol-aapsclient-versions)). Sen on käytettävä **samaa** Nightscoutia. Jos otat sen käyttöön masterin QR-koodilla, client saa Nightscout-osoitteensa ja käyttötunnisteensa masterilta; muuten määritä siihen ensin itse **NSClientV3**.
-- Websocketit ovat **pakollisia** etäohjauksessa **AAPSClient**ista, molemmissa puhelimissa. Komento on voimassa vain muutaman sekunnin: ilman websocketeja se epäonnistuu sen sijaan, että se saapuisi perille myöhässä. Kun client-ohjaus on käytössä, **AAPS** pitää websocketit päällä masterissa ja pariksi yhdistetyissä clienteissa. Nightscout-palveluntarjoajasi on tuettava websocketeja.
+- Websocketit ovat **pakollisia** etäohjauksessa **AAPSClient**ista, molemmissa puhelimissa. Komento on voimassa vain muutaman sekunnin: ilman websocketeja se epäonnistuu sen sijaan, että se saapuisi perille myöhässä. Client käyttää aina websocketia. Master käyttää sitä, kun **Salli client-ohjaus** on päällä. Nightscout-palveluntarjoajasi on tuettava websocketeja.
 ```
 
 Pariksi yhdistäminen ja synkronointi ovat kaksi eri asiaa:
@@ -74,7 +74,7 @@ Pariksi yhdistäminen ja synkronointi ovat kaksi eri asiaa:
 
 Avaa masterissa **Hallinta**-näkymä ja valitse **Valtuutetut clientit**.
 
-Kytke **Salli client-ohjaus** päälle (se on oletuksena **pois**). Tämä on masterin pääkatkaisin: kun se on pois, mikään client ei voi lähettää komentoja, mutta pariksi yhdistetyt clientisi säilyvät, joten voit kytkeä sen myöhemmin takaisin päälle. Kun kytket sen päälle, myös [Kovennettu tila](#client-master-control-hardened-mode) kytkeytyy päälle. Se näkyy tekstinä ”*Kovennettu tila päällä*”, ja sen vieressä on **(i)**, joka selittää sen. [Yksinkertaisessa tilassa](#preferences-simple-mode) client-ohjaus on aina päällä, joten kytkintä ei näytetä.
+Kytke päälle **Salli client-ohjaus** (se on oletuksena **pois**, myös [yksinkertaisessa tilassa](#preferences-simple-mode)). Tämä on masterin pääkatkaisin: kun se on pois, mikään client ei voi lähettää komentoja, mutta pariksi yhdistetyt clientisi säilyvät, joten voit kytkeä sen myöhemmin takaisin päälle. Sama kytkin on myös NSClient-asetusten kohdassa **Etäohjaus**. **+**-painike näkyy vain, kun kytkin on päällä.
 
 ![Valtuutetut clientit -näkymä masterissa](../images/v4/ClientMaster/authorized_clients_master.png)
 
@@ -128,7 +128,7 @@ Voit skannata masterin QR-koodin kahdessa paikassa:
 
 Ensimmäisellä kerralla **AAPSClient** pyytää **kameran** käyttölupaa. Jos kieltäydyt, näyttö kertoo, että kamera tarvitaan. Voit sallia sen painamalla **Yritä uudelleen** tai yhdistää pariksi PIN-koodilla.
 
-Osoita kameralla koodia. Client näyttää, mitä koodi tekee – Nightscout-osoitteen ja pariksi yhdistävän koodin kohdalla myös masterin, johon se yhdistää – ja kysyy ”**Käytetäänkö tätä koodia?**”. Napauta **Käytä**: client ottaa käyttöön **NSClientV3**:n, korvaa Nightscout-osoitteensa ja käyttötunnisteensa koodin tiedoilla ja kytkee websocketit päälle. Pariksi yhdistävä koodi myös yhdistää puhelimen pariksi; puhelin tervehtii masteria heti, kun se on yhdistänyt Nightscoutiin.
+Osoita kameralla koodia. Client näyttää, mitä koodi tekee – Nightscout-osoitteen ja pariksi yhdistävän koodin kohdalla myös masterin, johon se yhdistää – ja kysyy ”**Käytetäänkö tätä koodia?**”. Napauta **Käytä**: client kytkee päälle **NSClientV3**:n ja korvaa Nightscout-osoitteensa ja käyttötunnisteensa koodin tiedoilla. Pariksi yhdistävä koodi myös yhdistää puhelimen pariksi; puhelin tervehtii masteria heti, kun se on yhdistänyt Nightscoutiin.
 
 ![Clientin ohjatun toiminnon vaihe Määritä masterista](../images/v4/AapsClient/aapsclient_wizard_from_master.png)
 
@@ -169,35 +169,35 @@ Puhelimet, jotka on otettu käyttöön vaihtoehdolla **QR-koodi: vain Nightscout
 
 Jokaisella pariksi yhdistetyllä clientillä on **rooli**. Master tarkistaa sen jokaisen komennon kohdalla, ja client näyttää vain sen, mitä sen rooli sallii. Uusi rooli tulee voimaan heti, eikä pariksi yhdistämistä tarvitse tehdä uudelleen. Roolit rakentuvat toistensa päälle: kukin rooli voi tehdä kaiken, mitä edellinen voi.
 
-| Rooli          | Client saa                                                                                                                                                                                                                                                                       |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Vain luku**  | vain näyttää tietoja. Se pysyy yhdistettynä pariksi, joten se on valmis, kun annat sille korkeamman roolin.                                                                                                                                                                      |
-| **Ateriat**    | antaa boluksen, käyttää boluslaskuria ja pikalaskuria, syöttää hiilihydraatteja ja pysäyttää käynnissä olevan boluksen. Tässä syötetyt hiilihydraatit voivat saada loopin antamaan enemmän insuliinia.                                                                           |
-| **Omainen**    | tehdä kaiken, mitä käyttäjä tekee **AAPS**:ssä: tilapäiset tavoitteet, profiilin ja insuliinin vaihdot, loop-tila, tilapäinen basaali, jatkettu bolus, tilanteet, careportal-tapahtumat, kalibroinnit ja merkintöjen poistaminen. Se ei voi muuttaa asetuksia eikä esiasetuksia. |
-| **Ylläpitäjä** | tehdä kaiken, myös asetukset ja esiasetukset (pikalaskuri, tilapäisten tavoitteiden esiasetukset, tilanteet, profiilit, automaatio, insuliini).                                                                                                                                  |
+| Rooli          | Client saa                                                                                                                                                                                                                                                                                      |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Vain luku**  | vain näyttää tietoja. Se pysyy yhdistettynä pariksi, joten se on valmis, kun annat sille korkeamman roolin.                                                                                                                                                                                     |
+| **Ateriat**    | antaa boluksen, käyttää boluslaskuria ja pikalaskuria, syöttää hiilihydraatteja ja pysäyttää käynnissä olevan boluksen. Tässä syötetyt hiilihydraatit voivat saada loopin antamaan enemmän insuliinia.                                                                                          |
+| **Omainen**    | tehdä kaiken, mitä käyttäjä tekee **AAPS**:ssä: tilapäiset tavoitteet, profiilin ja insuliinin vaihdot, loop-tila, tilapäinen basaali, jatkettu bolus, tilanteet, careportal-tapahtumat, kalibroinnit, ruokaluettelo ja merkintöjen poistaminen. Se ei voi muuttaa asetuksia eikä esiasetuksia. |
+| **Ylläpitäjä** | tehdä kaiken, myös asetukset ja esiasetukset (pikalaskuri, tilapäisten tavoitteiden esiasetukset, tilanteet, profiilit, automaatio, insuliini).                                                                                                                                                 |
 
 **Valtuutetut clientit** -näkymän yläosan **(i)** näyttää saman selityksen. Clientissä **Hallinta → Yhdistä pariksi masterin kanssa** näyttää puhelimen oman roolin.
 
 ---
 
 (client-master-control-hardened-mode)=
-## Kovennettu tila
+## Mitä master ottaa Nightscoutista
 
-Kun **Salli client-ohjaus** on päällä, master on **kovennetussa tilassa**: se ottaa muutoksia vastaan vain pariksi yhdistetyiltä clienteilta. Se **ei** ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimuutoksia, käyttötilan muutoksia tai poistoja, jotka tehdään suoraan Nightscoutissa, esimerkiksi Nightscout-verkkosivustolla tai muissa sovelluksissa.
+Master ottaa vastaan muutoksia vain pariksi yhdistetyiltä clienteilta. Se **ei** ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimuutoksia, käyttötilan muutoksia tai poistoja, jotka tehdään suoraan Nightscoutissa, esimerkiksi Nightscout-verkkosivustolla tai muissa sovelluksissa. **AAPS** 4.0.1:een asti tätä kutsuttiin **kovennetuksi tilaksi**, ja se oli päällä vain, kun **Salli client-ohjaus** oli päällä. **AAPS** 4.0.2:sta alkaen master toimii vain tällä tavalla, joten sille ei ole asetuksia.
 
-- Nightscoutista tulevien tietojen vastaanottamisen asetukset (**NSClientV3 → Synkronointi**) ovat piilossa, kun kovennettu tila on päällä; **AAPS** käyttää niitä kuin ne olisivat pois päältä.
-- Master **lähettää** edelleen kaikki tietonsa Nightscoutiin, myös verensokerin, ja pitää **websocketit** päällä.
-- Jos master saa **verensokerin Nightscoutista**, se ottaa verensokerin edelleen sieltä.
-- Jos haluat ladata historian **uuteen** masteriin, käytä **NSClientV3**:n toimintoa **Täysi synkronointi**: se ottaa kaiken, mitä Nightscoutissa on, myös profiilit.
+- Master **lähettää** aina kaikki tietonsa Nightscoutiin, myös verensokerin.
+- Jos master saa **verensokerin Nightscoutista** (verensokerilähde **NSClient**), se ottaa verensokerin sieltä, mutta ei kalibrointeja.
+- Se ottaa **ruoka**luettelon Nightscoutista ja lähettää omat ruokamuutoksensa. Se on ainoa puhelin, joka kirjoittaa ruokia Nightscoutiin: pariksi yhdistetty client muuttaa ruokia masterin kautta. Suoraan Nightscoutissa poistettu ruoka voi jäädä masteriin, joten poista ruoat **AAPS**:ssä. Katso [Ruoka jaetaan Nightscoutin kautta](#v4changes-food-sync).
+- Jos haluat ladata historian **uuteen** masteriin, käytä **NSClientV3**:n toimintoa **Täysi synkronointi**. Se ottaa vain tiedot, jotka **AAPS**-master on kirjoittanut: verensokerin, hoidot ja profiilit. Nightscout tietää, millä käyttötunnisteella kukin tieto on kirjoitettu, ja master etsii käyttötunnisteet, joilla on kirjoitettu pumpun tietoja. Muiden sovellusten tietoja ei oteta, eikä myöskään tietoja, jotka on tallennettu vanhan Nightscout API v1:n kautta (esimerkiksi Nightscoutin profiilieditorissa tallennettua profiilia).
+- Jos tarvitset kaiken, mitä Nightscoutissa on, laita tyhjä tiedosto nimeltä `full_sync_all` (ei tiedostopäätettä) AAPS-kansiosi alikansioon `extra` (yleensä `AAPS/extra`) ja käynnistä sitten **Täysi synkronointi**. Tämä yksi täysi synkronointi ottaa kaiken, ja **AAPS** poistaa tiedoston. Sinun ei tarvitse käynnistää **AAPS**:ää uudelleen.
+- Master pitää **websocketin** auki vain, kun **Salli client-ohjaus** on päällä tai kun se saa verensokerin Nightscoutista. Muuten se tarkistaa Nightscoutin 5 minuutin välein, eikä Nightscoutin hälytyksiä ja tiedotteita näytetä **AAPS**:ssä.
 - [SMS-komennot](SMSCommands.md) eivät muutu.
 
-Pariksi yhdistetty client noudattaa masterin kovennettua tilaa: se pitää websocketit päällä, ja samat Nightscout-asetukset ovat piilossa myös siinä. Client, jota ei ole yhdistetty pariksi, säilyttää omat asetuksensa.
+Client ottaa kaiken Nightscoutista, kuten ennenkin. Client, jota ei ole yhdistetty pariksi, vain näyttää tiedot. Pariksi yhdistetty client muuttaa asioita masterissa vain allekirjoitetuilla komennoilla.
 
-[Yksinkertainen tila](#preferences-simple-mode) kytkee kovennetun tilan aina päälle. Jos haluat kytkeä sen pois, poistu yksinkertaisesta tilasta ja kytke masterissa **Salli client-ohjaus** pois.
-
-```{admonition} Why hardened mode
+```{admonition} Why
 :class: note
-Kaikki, mitä pariksi yhdistetty client lähettää, on allekirjoitettu, ja master tarkistaa ja vahvistaa sen. Nightscout-verkkosivustolle kirjoitettu hoito ei ole allekirjoitettu: kuka tahansa, jolla on kirjoitusoikeus Nightscoutiisi, voisi lisätä sen. Kovennetussa tilassa vain allekirjoitetut komennot voivat muuttaa sitä, mitä master tekee.
+Kaikki, mitä pariksi yhdistetty client lähettää, on allekirjoitettu, ja master tarkistaa ja vahvistaa sen. Nightscout-verkkosivustolle kirjoitettu hoito ei ole allekirjoitettu: kuka tahansa, jolla on kirjoitusoikeus Nightscoutiisi, voisi lisätä sen. Näin vain allekirjoitetut komennot voivat muuttaa sitä, mitä master tekee.
 ```
 
 ---
@@ -318,7 +318,7 @@ Koska master määrää tallennetun arvon, masterin hallitseman kokoonpanokohdan
 - **Jokainen komento allekirjoitetaan** (HMAC). Master hylkää kaiken, jonka allekirjoitus ei vastaa pariksi yhdistettyä clientiä.
 - **Uudelleenlähetys estetään** clientikohtaisella, aina kasvavalla laskurilla, ja jokainen komento **vanhenee** lyhyen voimassaoloajan jälkeen.
 - **Vähimmät oikeudet Nightscoutissa**: jokaisella clientillä on [oma Nightscout-käyttötunniste](#client-master-control-own-token), jolla voi vain lukea ja kirjoittaa client-control-kanavaan. Kun client on käyttänyt sitä, master ottaa sen komennot vastaan vain sillä käyttötunnisteella. Clientin poistaminen poistaa sen.
-- **Vain allekirjoitetut muutokset**: [kovennetussa tilassa](#client-master-control-hardened-mode) master ei huomioi suoraan Nightscoutiin kirjoitettuja hoitomuutoksia.
+- **Vain allekirjoitetut muutokset**: master ei huomioi suoraan Nightscoutiin kirjoitettuja hoitomuutoksia (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)).
 - **Master allekirjoittaa jakamansa tiedot**: asetuksissa, clientluettelossa ja ”master is alive” -merkissä, jotka master tallentaa Nightscoutiin clientejaan varten, on masterin allekirjoitus. Client ottaa ne vastaan vain, jos allekirjoitus on masterin, joten toisen clientin käyttötunnisteella niitä ei voi muuttaa. Client saa masterin avaimen pariksi yhdistämisen yhteydessä tai QR-koodista, jos puhelin vain lukee Nightscoutia. Hylätty dokumentti näkyy NSClient-lokissa muodossa ”*✕ SETTINGS … refused*”.
 - **Sinä pysyt ohjaksissa**: anna kullekin clientille sen tarvitsema [rooli](#client-master-control-roles), peru clientin oikeudet yhdellä napautuksella tai poista kaikki käytöstä kytkimellä **Salli client-ohjaus**.
 ```
@@ -385,7 +385,7 @@ Tarkista, että:
 
 - master-puhelin on hereillä ja **AAPS** on käynnissä,
 - molemmat puhelimet ovat yhteydessä **NSClientV3**:ssa samaan Nightscout-sivustoon,
-- **websocketit** ovat käytössä molemmissa puhelimissa.
+- **Salli client-ohjaus** on päällä masterissa: vain silloin master pitää websocketin auki.
 
 Websocketit ovat **pakollisia** **AAPSClientin** etäohjauksessa. Jos websocket-yhteys katkeilee jatkuvasti, etäohjaus ei toimi. Katso [NSClientin vianmääritys](../GettingHelp/TroubleshootingNsClient.md).
 
@@ -395,7 +395,7 @@ Master tarkistaa jokaisen komennon uudelleen nykyistä tilaansa vasten: esimerki
 
 **Nightscout-verkkosivustolla syötettyjä hoitoja ei oteta käyttöön**
 
-Tämä on odotettua [kovennetussa tilassa](#client-master-control-hardened-mode). Syötä ne sen sijaan pariksi yhdistetyssä clientissä.
+Tämä on odotettua: master ei ota muutoksia Nightscoutista (katso [Mitä master ottaa Nightscoutista](#client-master-control-hardened-mode)). Syötä ne sen sijaan pariksi yhdistetyssä clientissä.
 
 ### Nightscout-käyttötunnisteet ja -asetukset
 
@@ -422,7 +422,7 @@ Sen käyttötunniste on poistettu, esimerkiksi koska client poistettiin masteris
      SCREENSHOTS STILL TO ADD:
        1. (optional) Wear OS confirmation relayed from the master
      Already included:
-       - authorized_clients_master.png       (master: Allow client control, hardened mode, client card, + button)
+       - authorized_clients_master.png       (master: Allow client control, client card, + button)
        - authorized_clients_roles.png        (master: client card with roles, Read Nightscout only section)
        - new_client_master.png               (master: New client dialog, three ways and role row)
        - qr_code_master.png                  (master: pairing QR code with countdown, code blurred; console screenshot)

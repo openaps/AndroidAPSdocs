@@ -4,7 +4,7 @@
 
 Kūrėjai – tai tėvai, prižiūrintys asmenys, artimieji ir diabetu sergantys žmonės, kurie kartu kuria ir tobulina sprendimą labai dažnam poreikiui. Kūrėjai savo laisvą laiką skiria nemokamai. Bet būtų nesąžininga tikėtis, kad jie dar ir patys apmokės papildomas išlaidas, kad toks puikus projektas būtų atvirojo kodo ir nemokamas visiems.
 
-*Norėdami visiškai išbandyti naują įrangą, kūrėjai turi turėti atsarginį telefoną ir atsarginę pompą, nes kol sistema neveikia stabiliai, jos negalima naudoti žmogui. Newer models need testing as they become available. Dalis paaukotų pinigų taip pat reikalinga šių priemonių siuntimo kūrėjams į kitas šalis išlaidoms padengti. Kartais taip pat malonu prisidėti prie kūrėjų išlaidų, kad jie galėtų išeiti iš savo tamsių kambarių ir susitikti konferencijose bei renginiuose, kur jų kūrybingi ir analitiški protai galėtų keistis idėjomis.*
+*Norėdami visiškai išbandyti naują įrangą, kūrėjai turi turėti atsarginį telefoną ir atsarginę pompą, nes kol sistema neveikia stabiliai, jos negalima naudoti žmogui. Naujesnius modelius reikia išbandyti, kai tik jie tampa prieinami. Dalis paaukotų pinigų taip pat reikalinga šių priemonių siuntimo kūrėjams į kitas šalis išlaidoms padengti. Kartais taip pat malonu prisidėti prie kūrėjų išlaidų, kad jie galėtų išeiti iš savo tamsių kambarių ir susitikti konferencijose bei renginiuose, kur jų kūrybingi ir analitiški protai galėtų keistis idėjomis.*
 
 (donate-to-aaps)=
 
@@ -16,9 +16,9 @@ Kūrėjai – tai tėvai, prižiūrintys asmenys, artimieji ir diabetu sergantys
 * **Ko-fi:** padėkite finansuoti pastangas sertifikuoti AAPS kaip medicinos priemonę svetainėje [ko-fi.com/diabetesone](https://ko-fi.com/diabetesone).
 * **Bitcoin:** siųskite šiuo adresu **3KawK8aQe48478s6fxJ8Ms6VTWkwjgr9f2**
 
-## Aš moku rašyti kodą! How do I participate?
+## Aš moku rašyti kodą! Kaip man dalyvauti?
 
-Yay! Peržiūrėkite problemas (issues), paklauskite Discord kanale – darbų visada daug! Pradžiai pasirinkite nedidelę užduotį ir sukurkite savo pirmąjį pull request (PR)! :)
+Super! Peržiūrėkite problemas (issues), paklauskite Discord kanale – darbų visada daug! Pradžiai pasirinkite nedidelę užduotį ir sukurkite savo pirmąjį pull request (PR)! :)
 
 ## Aš žinau sistemą ir galiu rašyti dokumentaciją!
 
@@ -40,6 +40,6 @@ Programėlės ir dokumentacijos vertimų būklę pagal kalbas galite peržiūrė
 
 Tiesiog užsiregistruokite CROWDIN, pasirinkite savo kalbą, palaukite administratoriaus patvirtinimo ir pradėkite!
 
-## Are there other ways to help?
+## Ar yra kitų būdų, kaip padėti?
 
 Reikia įvairių įgūdžių: grafinio dizaino, UX dizaino, vertėjų, wiki redaktorių. Arba galite tiesiog padėti kitiems, atsakydami į paprastus klausimus Discord ir Facebook grupėse, kad kūrėjai turėtų laiko ir galėtų sutelkti dėmesį į sudėtingesnius dalykus.

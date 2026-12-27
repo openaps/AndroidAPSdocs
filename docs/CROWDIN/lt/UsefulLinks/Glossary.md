@@ -108,7 +108,7 @@
 
 **Prognozės** (Predictions) = būsimos **KG** prognozės, apskaičiuotos skirtingais būdais. Daugiau informacijos → [Wiki – „Prognozių linijos“](#aaps-screens-prediction-lines).
 
-**Profilis** (Profile) = pagrindiniai naudotojo gydymo nustatymai (valandinė bazė, **IVT**, **IA**, **JIF**, **KG** tikslas). **AAPS** naudoja tik profilius, sukurtus **AAPS** (**Valdymas** → **Profilis**), bet **Nightscout** **profilius** galima nukopijuoti (sinchronizuoti) į **AAPS**. Daugiau informacijos → [Wiki – „Jūsų AAPS profilis“](../SettingUpAaps/YourAapsProfile.md).
+**Profilis** (Profile) = pagrindiniai naudotojo gydymo nustatymai (valandinė bazė, **IVT**, **IA**, **JIF**, **KG** tikslas). **AAPS** naudoja tik profilius, sukurtus pačioje **AAPS** (**Valdymas** → **Profilis**). **Profiliai**, redaguoti **Nightscout**, nenaudojami. Daugiau informacijos → [Wiki – „Jūsų AAPS profilis“](../SettingUpAaps/YourAapsProfile.md).
 
 **Profilio keitimas** (Profile switch) = (laikinas) naudotojo **profilio** pakeitimas kitu **AAPS** išsaugotu **profiliu**.
 

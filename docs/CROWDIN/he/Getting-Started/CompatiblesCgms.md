@@ -25,11 +25,12 @@
 ../CompatibleCgms/PocTech.md
 ../CompatibleCgms/OttaiM8.md
 ../CompatibleCgms/SyaiTagX1.md
+../CompatibleCgms/Instara.md
 ../CompatibleCgms/Caresens.md
 ```
 
 * [המלצות כלליות](../CompatibleCgms/GeneralCGMRecommendation.md)
-* [Data Smoothing](../CompatibleCgms/SmoothingBloodGlucoseData.md)
+* [החלקת נתונים](../CompatibleCgms/SmoothingBloodGlucoseData.md)
 * [הגדרות xDrip](../CompatibleCgms/xDrip.md)
 * [Nightscout כמקור ערכי סוכר](../CompatibleCgms/CgmNightscoutUpload.md): אפשר להשתמש ב-Nightscout כמקור ערכי סוכר למתן אינסולין בלולאה סגורה, אבל **שיטה זו אינה מומלצת**, כי היא תלויה בחיבור יציב לנתונים סלולריים או ל-Wi-Fi. המשמעות היא ש-**AAPS** יקבל את נתוני ה-**CGM** רק כאשר יש חיבור לאינטרנט לאתר ה-Nightscout שלכם. להגדרה אמינה יותר, עדיף בהרבה להשתמש ב-CGM ששולח את הנתונים ל-**AAPS** בשידור מקומי (local broadcast) מהמקלט (כפי שמופיע ברשימה למטה).
 
@@ -52,7 +53,7 @@
 | Sibionics CGM                                                                            | [Juggluco](../CompatibleCgms/Juggluco.md) או SI App (עם SI App מתוקנת או עם אפליקציית Sibionics)                                      |
 | Sinocare                                                                                 | Sino App (עם Sino App מתוקנת)                                                                                                         |
 | MicroTech (Aidex, LinX, LinX Vista, Equil G. Smart 2, Diaexpert 2)                       | אפליקציית MicroTech CGM                                                                                                               |
-| Instara                                                                                  | Instara (עם אפליקציית Instara)                                                                                                        |
+| [Instara](../CompatibleCgms/Instara.md)                                                  | Instara (עם אפליקציית Instara)                                                                                                        |
 | [Caresens](../CompatibleCgms/Caresens.md), Simplera, iCan, LinX, SmartGuide              | xDrip Companion App או [Juggluco](../CompatibleCgms/Juggluco.md)                                                                      |
 | כל CGM שהאפליקציה הרשמית שלו מציגה את ערך הסוכר בהתראה (Dexcom, Medtronic, Eversense, …) | קורא התראות                                                                                                                           |
 
@@ -68,7 +69,7 @@
 
 **AAPS** בודק את החיישן שמופיע בערך ה-**BG** האחרון שהתקבל, לא משנה מאיזה מקור **BG** הוא הגיע. אחרי שמחליפים את מקור ה-**BG**, הגדרות ה-**SMB** "תמיד" מופיעות רק אחרי שהערך הראשון מהמקור החדש התקבל.
 
-| Sensor          |                                                                           אפליקציית CGM                                                                            |
+| חיישן           |                                                                           אפליקציית CGM                                                                            |
 | --------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 | Dexcom G6       |                           BYODA, xDrip (**Direct, Native**), <br/>אפליקציית Dexcom ([קורא התראות](#DexcomG6-notification-reader))                            |
 | Dexcom G7       | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** בלי xDrip), <br/>אפליקציית Dexcom ([קורא התראות](#DexcomG7-notification-reader)) |

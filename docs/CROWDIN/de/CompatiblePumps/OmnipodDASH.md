@@ -511,7 +511,7 @@ Der DASH-Pumpenbildschirm zeigt den Stand so an:
 
 Sonstiges
   * **SMS** – Gibt in SMS-Antworten den Wert zurück, bzw. 50+IE bei mehr als 50 Einheiten.
-  * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+  * **Nightscout** - Lädt bei mehr als 50 Einheiten 50 Einheiten mit der Beschriftung *50+ U* hoch: Nightscout zeigt *50+ U*. Apps, die nur die Zahl lesen, zeigen 50.
 
 (omnipod-dash-troubleshooting)=
 

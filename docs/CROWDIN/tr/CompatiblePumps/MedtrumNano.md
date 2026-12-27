@@ -33,7 +33,7 @@ Bu talimatlar Medtrum insülin pompasının yapılandırılması içindir.
 
 **Pompanız AAPS'e bağlı olmadığında insülin vermeyi durdurmaz** Varsayılan bazal oranları, o anda etkin olan profilde tanımlandığı şekilde pompaya programlanır. AAPS çalıştığı sürece, en fazla 120 dakika süren geçici bazal oranı komutları gönderir. Pompa herhangi bir nedenle yeni komut almazsa (örneğin pompa ile telefon arasındaki mesafe nedeniyle iletişim kesildiği için), geçici bazal oranı bittiğinde pompa, üzerinde programlı olan varsayılan bazal oranına geri döner.
 
-**AAPS Profili 30 dakikalık bazal oranı zaman dilimini desteklemez** AAPS'te yeniyseniz ve bazal oranı profilinizi ilk kez ayarlıyorsanız, yarım saatte başlayan bazal oranlarının desteklenmediğini unutmayın; bazal oranı profilinizi saat başında başlayacak şekilde ayarlamanız gerekir. Örneğin, 09:30'da başlayan ve 11:30'da biten 2 saatlik bir süresi olan 1,1 birimlik bir bazal oranınız varsa, bu çalışmayacaktır. You will need to change this 1.1 unit basal rate to a time range of either 9:00-11:00 or 10:00-12:00. Medtrum pompa donanımı 30 dakikalık bazal oranı profil adımlarını desteklese de AAPS şu anda bunları algoritmalarında dikkate alamaz.
+**AAPS Profili 30 dakikalık bazal oranı zaman dilimini desteklemez** AAPS'te yeniyseniz ve bazal oranı profilinizi ilk kez ayarlıyorsanız, yarım saatte başlayan bazal oranlarının desteklenmediğini unutmayın; bazal oranı profilinizi saat başında başlayacak şekilde ayarlamanız gerekir. Örneğin, 09:30'da başlayan ve 11:30'da biten 2 saatlik bir süresi olan 1,1 birimlik bir bazal oranınız varsa, bu çalışmayacaktır. Bu 1,1 birim bazal oranını 9:00-11:00 veya 10:00-12:00 zaman aralığına değiştirmeniz gerekecektir. Medtrum pompa donanımı 30 dakikalık bazal oranı profil adımlarını desteklese de AAPS şu anda bunları algoritmalarında dikkate alamaz.
 
 **0 Ü/sa profil bazal oranları AAPS'te DESTEKLENMEZ** Medtrum pompa sıfır bazal oranını desteklese de AAPS, otomatik tedaviyi belirlemek için profil bazal oranının katlarını kullanır; bu nedenle sıfır bazal oranıyla çalışamaz. Profildeki en düşük bazal oranı 0,05 Ü/sa olabilir.
 
@@ -47,7 +47,7 @@ Geçici sıfır bazal oranı, "Pompa bağlantısını kes" işleviyle ya da Dön
 
 ### 1. Adım: Medtrum pompayı seçin
 
-#### Option 1: New installations
+#### Seçenek 1: Yeni kurulum
 
 **AAPS**'i ilk kez kuruyorsanız **Kurulum Sihirbazı** size kurulum boyunca yol gösterir. **Pompa** adımına geldiğinizde **Medtrum**'u seçin.
 
@@ -93,19 +93,19 @@ Bu ayar, bir uyarı veya hata olduğunda pompanın sizi uyarma şeklini değişt
 
 Not: Sessiz modda **AAPS**, telefonunuzun ses ayarlarına bağlı olarak alarmı yine de çalar. Alarma yanıt vermezseniz Patch sonunda bip sesi çıkarır.
 
-#### Notification on pump warning
+#### Pompa uyarısı hakkında bildirim
 
 ***Varsayılan: Etkin.***
 
 Bu ayar, **AAPS**'in kritik olmayan pompa uyarıları için bildirimleri gösterme şeklini değiştirir. Etkinleştirildiğinde, şu pompa uyarılarından biri oluşursa telefonda bir bildirim gösterilir:
-- Low battery
+- Düşük pil
 - Düşük rezervuar (20 Ü)
 - Patch'in süresi yakında doluyor
 
 Pompa alarmları **Sessiz** olarak ayarlandığında bu ayarı etkin bırakmanızı öneririz. Her iki durumda da bu uyarılar Medtrum pompa ekranında [Aktif alarmlar](#medtrum-active-alarms) altında da gösterilir.
 
 (medtrum-patch-expiration)=
-#### Patch Expiration
+#### Patch süre sonu
 
 ***Varsayılan: Etkin.***
 
@@ -163,7 +163,7 @@ Pompanızla sık sık bağlantı sorunu yaşıyorsanız bu ayarı etkinleştirin
 
 ![Ayarlar > Yerel uyarılar](../images/preferences/settings_local_alerts.png)
 
-##### Alert if pump is unreachable
+##### Pompa ulaşılamıyorsa uyar
 
 ***Varsayılan: Etkin.***
 
@@ -350,11 +350,11 @@ Bu düğme yalnızca **AAPS** bir pompa tabanını tanıyorsa görünür. Kayıt
 
 (nano-reset-alarms)=
 
-### Reset alarms
+### Alarmları sıfırla
 
 **Alarmları sıfırla** düğmesi, pompa ekranında yalnızca Patch kendini askıya aldığında görünür; örneğin günlük maksimum insülin alarmından sonra. Alarmları sıfırlamak ve insülin iletimini sürdürmek için bu düğmeye dokunun.
 
-![Reset alarms](../images/medtrum/ResetAlarms.png)
+![Alarmları sıfırla](../images/medtrum/ResetAlarms.png)
 
 ```{admonition} Older screenshot
 :class: note
@@ -375,7 +375,7 @@ Ayarlar içe aktarıldıktan sonra sürücü, geçmişi pompayla senkronize eder
 
 (medtrum-nano-troubleshooting)=
 
-## Troubleshooting
+## Sorun giderme
 
 ### Bağlantı sorunları
 

@@ -121,7 +121,20 @@ Det betyder, at når du bruger **DynISF**, kan du bruge **profilprocent** til mi
 
 ### DynamicISF justerer følsomhed
 
-Denne indstilling (*»Juster følsomhedsberegninger, når DynamicISF bruges«*) erstatter Autosens og bruger forholdet mellem **TDD** for de sidste 24 timer og **TDD** for 7 dage som grundlag for at hæve og sænke basalraten, på samme måde som almindelig Autosens gør. Den beregnede værdi bruges også til at justere målværdien, hvis indstillingerne for at justere målværdien efter følsomhed er aktiveret. I modsætning til Autosens justerer denne indstilling ikke **ISF**-værdier. If no insulin was given in the last 24 hours (for example the pump was off or under a zero temp basal for a whole day), the **TDD** is 0: then no adjustment is made, and the loop keeps running.
+Med DynamicISF beregnes **ISF** altid dynamisk ud fra **TDD** og det aktuelle BS, uanset om denne indstilling er slået til eller fra.
+
+Denne indstilling (*»Juster følsomhedsberegninger, når DynamicISF bruges«*) erstatter kun Autosens for basal og mål. Den bruger forholdet mellem **TDD** for de seneste 24 timer og den gennemsnitlige **TDD** for 7 dage til at hæve eller sænke basalraten, på samme måde som Autosens gør. Hvis mulighederne for at justere målet efter følsomheden er slået til, justerer dette forhold også målet.
+
+Forholdet bruges ikke på **ISF**, fordi DynamicISF-formlen allerede bruger **TDD**. Hvis det blev brugt igen, ville den samme ændring i følsomhed tælle dobbelt.
+
+Når denne indstilling er slået fra, justeres hverken basal eller mål efter følsomheden. Autosens forbliver deaktiveret, mens DynamicISF er aktiv.
+
+Hvis der ikke er givet insulin de seneste 24 timer (f.eks. hvis pumpen var slukket eller kørte nul-basal en hel dag), er **TDD** for 24 timer 0. I det tilfælde foretages ingen justering, og loopet kører videre.
+
+```{admonition} High-carb days
+:class: note
+En dag med flere kulhydrater end normalt hæver **TDD** for 24 timer. Forholdet læser så dette som resistens og hæver basalen, selvom din følsomhed faktisk ikke har ændret sig.
+```
 
 (dyn-isf-things-to-consider-when-activating-dynamicisf)=
 ## Det skal du overveje, før du aktiverer dynamisk ISF

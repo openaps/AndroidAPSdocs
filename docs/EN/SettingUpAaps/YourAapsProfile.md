@@ -297,7 +297,7 @@ The [Profile Helper](#aaps-screens-profile-helper) (menu ☰ → **Profile helpe
 
 **Profile helper is intended to support you finding the initial profile for your kid. Even though it is based on data sets of two different hospitals always discuss with your medical team before using a new profile!**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years.
+Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
 
 ![Profile Helper Kids 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
@@ -336,10 +336,7 @@ Being a core setting of your looping system, your **Profiles** are highly sensit
 
 ### Editing Profiles from Nightscout
 
-**AAPS** no longer takes **Profile** changes made in the Nightscout profile editor: the main phone only uploads to Nightscout (see [What the main phone takes from Nightscout](#client-master-control-hardened-mode)). The setting "Receive profile store from NS" is gone.
-
-Edit your **Profiles** in **AAPS**, or on a paired **AAPSClient** with the *Admin* [role](#client-master-control-roles).
-
+From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=
 ### Compare two Profiles

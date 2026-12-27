@@ -26,7 +26,7 @@ Bu işlem yalnızca ilk seferde zorunludur. Sonraki yükseltmelerde bu kılavuzu
 
 Sorun yaşarsanız [Tarayıcı ile oluşturma: sorun giderme](../GettingHelp/BrowserBuildTroubleshooting.md) ayrı sayfasına bakın.
 
-### Export your settings
+### Ayarlarınızı dışa aktarın
 
 Telefonunuzdaki mevcut **AAPS** sürümünden ayarlarınızı dışa aktarın. Belki gerekmez ama tedbirli olmak daha iyidir.
 
@@ -73,10 +73,10 @@ Artık kendi kopyanızı **AAPS**'in en son sürümüyle senkronize ettiniz (gü
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. Dalı master olarak bırakın. In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. Fork'unuz güncel değilse, önceden seçilen sürüm daha eski bir sürümdür: iş akışını form açıldığı haliyle çalıştırırsanız bu eski sürümü yeniden oluşturursunuz ve uygulamanız güncellenmez. [Varyantı](#browserbuild-variant) (fullRelease) seçin ve ardından Run workflow'a dokunun.
+5. Dalı master olarak bırakın. **Select AAPS Version** alanında, listenin en üstündeki en yeni sürüm olan **4.0.1**'ın seçili olduğunu kontrol edin. Fork'unuz güncel değilse, önceden seçilen sürüm daha eski bir sürümdür: iş akışını form açıldığı haliyle çalıştırırsanız bu eski sürümü yeniden oluşturursunuz ve uygulamanız güncellenmez. [Varyantı](#browserbuild-variant) (fullRelease) seçin ve ardından Run workflow'a dokunun.
 
    ```{note}
-   Sürüm listesi, fork'unuzdaki iş akışının bir parçasıdır. If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   Sürüm listesi, fork'unuzdaki iş akışının bir parçasıdır. **4.0.1** listede yoksa fork'unuz henüz senkronize edilmemiştir: [GitHub deponuzu güncelleyin](#Update-to-new-version-update-your-repo) adımına geri dönün.
    ```
 
 
@@ -104,7 +104,7 @@ Eylül 2026'dan itibaren Google'ın [Android geliştirici doğrulaması](#androi
 
 (update-browser-build-troubleshooting)=
 
-## Troubleshooting
+## Sorun giderme
 
 Bir şeyler ters giderse, panik yapmayın.
 

@@ -76,7 +76,7 @@ Potvrdite inzulin koji koristite. Pumpa zahtijeva brzodjelujući inzulin U-100.
 
 ### Napunite pumpu inzulinom
 
-Napunite pumpu s 50 do 300 J, ovisno o tome koliko dugo ćete je nositi. Pritisnite **Upute za inzulin** ako trebate upute za punjenje. Then tap **Next** and set the amount of insulin you filled; **AAPS** uses it to show the insulin remaining. The **Insulin Guide** uses about 1 mL of air and 1 mL of insulin to prepare the syringe, as in the official app.
+Napunite pumpu s 50 do 300 J, ovisno o tome koliko dugo ćete je nositi. Pritisnite **Upute za inzulin** ako trebate upute za punjenje. Zatim dodirnite **Sljedeći** i postavite količinu inzulina koju ste napunili; **AAPS** je koristi za prikaz preostalog inzulina. **Upute za inzulin** koriste oko 1 mL zraka i 1 mL inzulina za pripremu štrcaljke, kao u službenoj aplikaciji.
 
 ### Spojite pumpu
 

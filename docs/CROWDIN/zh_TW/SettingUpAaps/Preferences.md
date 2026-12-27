@@ -166,7 +166,6 @@
 
 ![設定 > xDrip+ 血糖](../images/preferences/settings_xdrip.png)
 
-- **將血糖資料上傳至 NS**：讓 **AAPS** 將接收到的血糖值上傳至 Nightscout。只有在 CGM App 本身尚未上傳資料時，才啟用此功能。
 - **記錄感測器更換**：插入感測器時，自動建立感測器更換治療事件。
 
 ## 主畫面
@@ -376,21 +375,15 @@ NSClient 外掛（在組態選單中顯示為 **NSClientV3**）會與 Nightscout
 
 - 設置你的*Nightscout URL*（即 <https://yoursitename.yourplatform.dom>）。
 - **確保網址末尾沒有 /api/v1/。**
-- 請在 Nightscout 中建立*[管理員權杖](https://nightscout.github.io/nightscout/security/#create-a-token)*（使用 V3 API 需要 [Nightscout 15](https://nightscout.github.io/update/update/)），並將權杖輸入**Nightscout 存取權杖**欄位（請勿輸入您的 API Secret！）。在**AAPSClient**上，您也可以掃描主要手機的 QR Code，系統會為用戶端建立專屬權杖。使用 PIN 碼配對的用戶端，配對後會從主要手機取得專屬權杖。請參閱[用戶端專屬的 Nightscout 權杖](#client-master-control-own-token)。
-- 這使得資料能在Nightscout網站與**AAPS**之間讀取和寫入。
+- 在 Nightscout 中建立*[管理員權杖](https://nightscout.github.io/nightscout/security/#create-a-token)*（使用 V3 API 需要 [Nightscout 15](https://nightscout.github.io/update/update/)，而 **AAPS** 4.0.2 需要 Nightscout 15.0.9 或更新版本），並將其輸入**Nightscout 存取權杖**欄位（不是你的 API Secret！）。在**AAPSClient**上，您也可以掃描主要手機的 QR Code，系統會為用戶端建立專屬權杖。使用 PIN 碼配對的用戶端，配對後會從主要手機取得專屬權杖。請參閱[用戶端專屬的 Nightscout 權杖](#client-master-control-own-token)。
 - 如果你在目標 1 中遇到困難，請再次檢查是否有拼寫錯誤。
-- 請保持「使用 WebSocket」為啟用狀態（建議）。從**AAPSClient**進行遠端控制時，兩支手機都**必須**使用 WebSocket。
 
 (Preferences-nsclient-synchronization)=
 ### 同步選項
 
-![同步選項](../images/preferences/settings_nsclient_sync.png)
+從 **AAPS** 4.0.2 起，不再有同步設定。 **AAPS** 會將所有資料上傳至 Nightscout，並且只會從中取得血糖（當 Nightscout 是您的血糖來源時）、食物清單，以及**完整同步**的資料。請參閱[主端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)。
 
-同步選擇將取決於你希望如何使用**AAPS**。
-
-你可以選擇[上傳和下載至 Nightscout 的資料](#Nightscout-aaps-settings)。
-
-啟用用戶端控制時（簡易模式下會一律啟用），這些設定會隱藏：**AAPS** 會進入[強化模式](#client-master-control-hardened-mode)，不會套用直接在 Nightscout 中進行的變更，並會上傳所有資料。
+WebSocket 會讓 Nightscout 連線保持開啟，因此資料和指令都能立即送達。 **AAPSClient** 一律會使用 WebSocket。主手機只有在**允許用戶端控制**已開啟，或 Nightscout 是其血糖來源時，才會使用 WebSocket；否則每 5 分鐘檢查一次 Nightscout。
 
 ### 警報選項
 
@@ -399,13 +392,14 @@ NSClient 外掛（在組態選單中顯示為 **NSClientV3**）會與 Nightscout
 - 警報選項允許你選擇透過應用程式使用哪些 Nightscout 警報。 **AAPS** 將在觸發Nightscout警報時發出警告。
 - 要使警報發出聲音，你需要在[Nightscout 變數](https://nightscout.github.io/nightscout/setup_variables/#alarms)中設置緊急高、高、低和緊急低的警報值。
 - 只有在連線至 Nightscout 時才能使用這些功能，且這些功能是提供給家長／照護者使用的。
+- 在主手機上，只有在**允許用戶端控制**已開啟，或 Nightscout 是血糖來源時，這些功能才會運作，因為只有在這種情況下，手機才會保持 WebSocket 連線開啟。
 - 如果您的手機上有 **CGM** 資料來源（例如 xDrip 或 BYODA），請使用那些應用程式的警示，而不要使用 Nightscout 警示。
 - NS 公告會將 Nightscout 的[公告](https://nightscout.github.io/nightscout/discover/#announcement)轉傳至 **AAPS** 通知。
 - 當在一定時間內未從 Nightscout 收到資料時，你可以更改過時資料和緊急過時資料警報的門檻值。
 
 ### 遠端控制
 
-「**允許用戶端控制**」開關已不在這些設定中，而是在**管理 → 已授權的用戶端**頁面頂端，您可以在此管理已配對的用戶端。請參閱專屬的[用戶端／主控端控制](../RemoteFeatures/ClientMasterControl.md)頁面，其中也包含此開關會啟用的[強化模式](#client-master-control-hardened-mode)。
+**允許用戶端控制** 可讓已配對的 **AAPSClient** 手機向這支手機傳送指令。預設為關閉，在簡易模式中也一樣。相同的開關位於**管理 → 已授權的用戶端**頁面頂端，可在該處管理配對的用戶端。開啟時，手機會保持與 Nightscout 的 WebSocket 連線開啟，因此會多耗一些電量。 **AAPSClient** 上不會顯示這個開關。請參閱專屬的[用戶端／主機控制](../RemoteFeatures/ClientMasterControl.md)頁面。
 
 ### 連線設定
 

@@ -8,7 +8,7 @@ NSClient 依賴於與 Nightscout 的穩定連線。不穩定的連線會導致�
 
 * 如何偵測不穩定的連線？
 
-開啟 NSClient 畫面（**組態** > **通訊** > **NSClientV3** > **開啟外掛**），並留意**狀態**和記錄檔。啟用 WebSocket 後，狀態應維持為「已連線」，而且記錄檔中幾乎不會出現重新連線訊息。如果看到很多重新連線訊息，則表示有問題。
+開啟 NSClient 畫面（**組態** > **通訊** > **NSClientV3** > **開啟外掛**），並留意**狀態**和記錄檔。使用 WebSocket 時（**AAPSClient** 一律使用；主要手機在啟用 **允許用戶端控制** 或以 Nightscout 作為血糖來源時也會使用），狀態應保持為「已連線」，且記錄中幾乎不會出現重新連線訊息。沒有使用 WebSocket 時，主要手機會每 5 分鐘檢查一次 Nightscout。如果看到很多重新連線訊息，則表示有問題。
 
 * 重新啟動
 
@@ -34,11 +34,17 @@ Azure 連線問題的解決方法是在應用程式設定中將 HTTP 協議設�
 
     {admonition} 遠端控制需要 WebSocket
     :class: important
-    要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。如果 WebSocket 連線持續中斷，遠端控制就無法運作。資料同步仍可運作，但速度會較慢。您的 Nightscout 主機必須支援 WebSocket。
+    要從 **AAPSClient** 遠端控制，兩支手機都**必須**使用 WebSocket。只有在啟用 **允許用戶端控制** 時，主要手機才會使用 WebSocket。如果 WebSocket 連線持續中斷，遠端控制就無法運作。資料同步仍可運作，但速度會較慢。您的 Nightscout 主機必須支援 WebSocket。
 
 * Nightscout 沒有血糖讀取值
 
-如果 **AAPS** 能正常連線至 Nightscout，但血糖顯示為 N/A，請在 [NSClientV3 設定](#Preferences-nsclient)中開啟**同步**，並啟用**從 NS 接收 CGM 資料**。啟用用戶端控制時，此選項會隱藏（[強化模式](#client-master-control-hardened-mode)）；在這種情況下，請確認已在**組態** → **血糖來源**中選取 **NSClient 血糖**。
+如果 **AAPS** 已正確連線至 Nightscout，但血糖顯示為 N/A，請確認已在 **組態** → **血糖來源** 中選取 **NSClient 血糖**。只有在這種情況下，**AAPS** 才會從 Nightscout 取得血糖。
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* 完整同步沒有載入任何資料，或只載入食物資料
+
+**完整同步**只會取得 **AAPS** 主控端寫入 Nightscout 的資料（請參閱 [主控端會從 Nightscout 取得哪些資料](#client-master-control-hardened-mode)）。如果找不到這類資料，NSClient 記錄會顯示「*找不到 AAPS 主控端的記錄，只會取得食物資料*」。如果資料是由其他應用程式寫入，或透過舊版 Nightscout API v1 寫入，就會發生這種情況。若要取得 Nightscout 中的所有資料，請在 AAPS 目錄的 `extra` 子資料夾中建立名為 `full_sync_all` 的空白檔案（不含副檔名）（通常是 `AAPS/extra`），然後再次啟動**完整同步**。 **AAPS** 會在這次完整同步時使用該檔案，之後便會將它刪除。
 
 * 如果仍然出現錯誤…
 

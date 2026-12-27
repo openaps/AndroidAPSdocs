@@ -117,8 +117,8 @@ Dexcom G7, ONE+ ir Stelo programėlių rodmenys yra [patikimas glikemijos duomen
 
 Palyginti su kitais šiame puslapyje aprašytais būdais, Pranešimų skaitytuvas turi apribojimų:
 
-- **No trend arrow from the app**: **AAPS** works out the trend itself from your readings of the last 4 to 15 minutes. Right after a gap, a reading has no trend arrow.
-- **No backfill**: readings missed while the phone was off or out of range are lost.
+- **Programėlė neperduoda tendencijos rodyklės**: **AAPS** tendenciją apskaičiuoja pati iš jūsų paskutinių 4–15 minučių rodmenų. Iškart po pertraukos rodmuo neturi tendencijos rodyklės.
+- **Trūkstami duomenys neužpildomi (nėra backfill)**: rodmenys, praleisti, kol telefonas buvo išjungtas arba per toli, prarandami.
 - Kiekvienam rodmeniui priskiriamas pranešimo atsiradimo laikas, o ne tikslus jutiklio rodmens laikas.
 - Skaitomos tik reikšmės nuo 40 iki 405 mg/dL (nuo 2,2 iki 22,5 mmol/l). „LOW“ ir „HIGH“ neskaitomi.
 - Stelo rodmenį pateikia kas 15 minučių.

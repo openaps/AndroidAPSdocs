@@ -25,32 +25,32 @@ Gradle sürümü kaynak koda bağlıdır. Kaynak kodu indirirken / güncellerken
 <table class="tg">
 <tbody>
   <tr>
-    <th class="tg-baqh">OS (Only 64 bit)</th>
-    <td class="tg-baqh">Windows 8 or higher</td>
-    <td class="tg-baqh">Mac OS 10.14 or higher</td>
+    <th class="tg-baqh">İşletim Sistemi (Sadece 64 bit)</th>
+    <td class="tg-baqh">Windows 8 veya üstü</td>
+    <td class="tg-baqh">Mac OS 10.14 veya üstü</td>
     <td class="tg-baqh">Gnome, KDE veya Unity DE destekleyen herhangi bir Linux;&nbsp;&nbsp;GNU C Library 2.31 veya üstü</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">CPU (Only 64 bit)</th>
+    <th class="tg-baqh"><p align="center">CPU (Sadece 64 bit)</th>
     <td class="tg-baqh">x86_64 CPU mimarisi; 2. nesil Intel Core veya daha yenisi ya da şu desteğe sahip AMD işlemci: <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-windows" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Windows Hypervisor</span></a></td>
     <td class="tg-baqh">ARM tabanlı yongalar veya şu desteğe sahip 2. nesil Intel Core ya da daha yenisi: <br><a href="https://developer.android.com/studio/run/emulator-acceleration#vm-mac" target="_blank" rel="noopener noreferrer"><span style="text-decoration:var(--devsite-link-text-decoration,none)">Hypervisor.Framework</span></a></td>
-    <td class="tg-baqh">x86_64 CPU architecture; 2nd generation Intel Core or newer, or AMD processor with support for AMD Virtualization (AMD-V) and SSSE3</td>
+    <td class="tg-baqh">x86_64 CPU mimarisi; 2. nesil Intel Core veya daha yenisi veya AMD Sanallaştırma (Virtualization) (AMD-V) ve SSSE3 desteğine sahip AMD işlemci</td>
   </tr>
   <tr>
     <th class="tg-baqh"><p align="center">Bellek (RAM)</th>
     <td class="tg-baqh" colspan="3"><p align="center">8 GB veya daha fazla</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Disk</th>
-    <td class="tg-baqh" colspan="3"><p align="center">At least 30GB free space. SSD is recommended.</td>
+    <th class="tg-baqh"><p align="center">Depolama alanı</th>
+    <td class="tg-baqh" colspan="3"><p align="center">En az 30GB boş alan. SSD önerilir.</td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Resolution</th>
-    <td class="tg-baqh" colspan="3"><p align="center">1280 x 800 Minimum <br></td>
+    <th class="tg-baqh"><p align="center">Çözünürlük</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Minimum 1280 x 800 <br></td>
   </tr>
   <tr>
-    <th class="tg-baqh"><p align="center">Internet</th>
-    <td class="tg-baqh" colspan="3"><p align="center">Broadband</td>
+    <th class="tg-baqh"><p align="center">İnternet</th>
+    <td class="tg-baqh" colspan="3"><p align="center">Geniş bant</td>
   </tr>
 </tbody>
 </table>
@@ -82,7 +82,7 @@ Bunu nasıl yapacağınızı hatırlamıyorsanız [Ayarları dışa ve içe akta
 
 ### Yerel AAPS kopyanızı güncelleyin
 
-* Mevcut AAPS projenizi Android Studio ile açın. You might need to select your project. AAPS projesine (çift) tıklayın.
+* Mevcut AAPS projenizi Android Studio ile açın. Projenizi seçmeniz gerekebilir. AAPS projesine (çift) tıklayın.
 
 ![Android Studio - Proje seçme](../images/update/01_ProjectSelection.png)
 
@@ -92,35 +92,35 @@ Bunu nasıl yapacağınızı hatırlamıyorsanız [Ayarları dışa ve içe akta
 
 * Android Studio menü çubuğunda Git -> Fetch seçin
 
-![Android Studio Menu - Git - Fetch](../images/update/02_GitFetch.png)
+![Android Studio Menüsü - Git - Fetch](../images/update/02_GitFetch.png)
 
 <br>
 
-![Android Studio Menu - Git - Fetch](https://androidaps.readthedocs.io/en/3.1/_images/02_GitFetch.png)
+![Android Studio Menüsü - Git - Fetch](https://androidaps.readthedocs.io/en/3.1/_images/02_GitFetch.png)
 
 * Sağ alt köşede Fetch işleminin başarılı olduğunu bildiren bir mesaj göreceksiniz.
 
-![Android Studio Menu - Git - Fetch successful](../images/update/03_GitFetchSuccessful.png)
+![Android Studio Menüsü - Git - Fetch başarılı](../images/update/03_GitFetchSuccessful.png)
 
 <br>
 
-![Android Studio Menu - Git - Fetch successful](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
+![Android Studio Menüsü - Git - Fetch başarılı](https://androidaps.readthedocs.io/en/3.1/_images/03_GitFetchSuccessful.png)
 
 * Şimdi menü çubuğunda Git -> Pull seçin
 
-![Android Studio Menu - Git - Pull](../images/update/04_GitPull.png)
+![Android Studio Menüsü - Git - Pull](../images/update/04_GitPull.png)
 
 <br>
 
-![Android Studio Menu - Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/04_GitPull.png)
+![Android Studio Menüsü - Git - Pull](https://androidaps.readthedocs.io/en/3.1/_images/04_GitPull.png)
 
 * Tüm seçenekleri olduğu gibi bırakın (origin/master) ve Pull seçin
 
-![Android Studio - Git - Pull dialog](../images/update/05_GitPullOptions.png)
+![Android Studio - Git - Pull iletişim kutusu](../images/update/05_GitPullOptions.png)
 
 <br>
 
-![Android Studio - Git - Pull dialog](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
+![Android Studio - Git - Pull iletişim kutusu](https://androidaps.readthedocs.io/en/3.1/_images/05_GitPullOptions.png)
 
 * İndirme sürerken bekleyin. Bunu alt çubukta bilgi olarak göreceksiniz. Tamamlandığında, bir başarı mesajı göreceksiniz.
 

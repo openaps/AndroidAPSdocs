@@ -25,9 +25,9 @@ Siz (veya **AAPSClient** takipçiniz) hâlâ eski **NSClient (v1)** eklentisiyle
 
 - **[Konfigürasyon](../SettingUpAaps/ConfigBuilder.md) → İletişim → NSClientV3** bölümünü açın.
 - **Nightscout URL**'nizi ve bir **erişim belirteci** girin (NSClientV3 eski API secret'ı *değil*, bir erişim belirteci kullanır; bkz. [belirteç oluşturma](https://nightscout.github.io/nightscout/security/#create-a-token)).
-- Nightscout sitenizin **API v3**'ü desteklemesi gerekir (Nightscout 15 veya daha yeni).
-- **websockets** kullanıyorsanız, bunları **hem** ana birimde hem de takipçide etkinleştirin veya devre dışı bırakın; asla yalnızca birinde değil.
-- **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**.
+- Nightscout sitenizin **API v3**'ü desteklemesi gerekir (Nightscout 15 veya daha yeni). **AAPS** 4.0.2'den itibaren Nightscout **15.0.9** veya daha yenisi olmalıdır, bkz. [Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync).
+- **AAPSClient** ile uzaktan kontrol için websockets her iki telefonda da **zorunludur**. **AAPS** 4.0.2'den itibaren bunlar için bir ayar yoktur, bkz. [Ana telefon Nightscout'a yalnızca veri yükler](#v4changes-nightscout-upload-only).
+- **NSClient (v1)** eklentisinin Nightscout'a yazdığı veriler **Tam senkronizasyon** tarafından alınmaz, bkz. [Ana telefon Nightscout'a yalnızca veri yükler](#v4changes-nightscout-upload-only).
 ```
 
 Bu yalnızca uygulamanın Nightscout ile nasıl iletişim kurduğunu etkiler; Nightscout'taki verileriniz değişmez.
@@ -111,7 +111,7 @@ Ayarlarınızı korumanız gerekmiyorsa, Ayar korumasını **Ayarlar → Koruma*
 
 Yükseltme yaptığınızda **AAPS**, v3 profil değişimlerinizin zaten kaydettiği insülini ve İES'i korur. İnsülini bilinen ama İES'i bilinmeyen eski kayıtlar bulursa, bunlar için varsayılan bir İES kullanır ve bir kez bir mesaj gösterir, örneğin *Eski kayıtlarda insülin süresi bilgisi bulunmadığından, Lyumjev için 9,0 saat değeri kullanılmıştır. İnsülin ayarlarınızı kontrol edin; halihazırda taşınmış olan kayıtlar sonradan güncellenmez.* Bu mesajı gördüğünüzde insülin ayarlarınızı kontrol edin.
 
-**AAPS** 3.x'ten dışa aktarılmış [ayarları içe aktardığınızda](../Maintenance/ExportImportSettings.md), **AAPS** o yedekteki insülini insülin listenize ekler ve hangisi olduğunu size bildirir, örneğin *İnsülin listenize yedek dosyadan şunlar eklendi: Free-Peak Oref 38m 6h U100.* Bu insülin henüz kullanımda değildir: profilinizi etkinleştirirken doğru insülini seçin ve bunu Nightscout eski tedavilerinizi indirmeden önce yapın.
+**AAPS** 3.x'ten dışa aktarılan [ayarları içe aktardığınızda](#ExportImportSettings-import-from-aaps-3), o yedeğin insülini içe aktarılmaz. İçe aktarmadan sonra **Yönet → İnsülin ayarları** içinde **AKTİF** olarak işaretlenen insülini kontrol edin.
 
 ```{admonition} What you need to do
 :class: important
@@ -128,12 +128,59 @@ Yükseltme yaptığınızda **AAPS**, v3 profil değişimlerinizin zaten kaydett
 **AAPS** v4'te istemci ve ana telefon bir kez **eşleştirilir** ve her komut imzalanır. Ana telefon her komutu kontrol eder ve onaylar; artık bir istemci bolus da verebilir.
 
 - Her istemcinin, neler yapabileceğini sınırlayan bir **[rolü](#client-master-control-roles)** vardır.
-- İstemci kontrolü açıkken ana telefon **[güçlendirilmiş moddadır](#client-master-control-hardened-mode)**: doğrudan Nightscout'a (web sitesi, diğer uygulamalar) yazılan tedaviler ve değişiklikler artık uygulanmaz.
+- Doğrudan Nightscout'a girilen tedaviler ve değişiklikler (web sitesi, diğer uygulamalar) artık uygulanmaz, bkz. [Ana telefon Nightscout'a yalnızca veri yükler](#v4changes-nightscout-upload-only).
 - Her istemci, yalnızca ihtiyaç duyduğu haklara sahip **[kendi Nightscout belirtecini](#client-master-control-own-token)** alır.
 
 ```{admonition} What you need to do
 :class: important
-Her **AAPSClient**'ı ana telefonla eşleştirin: bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control). Ana telefonda bir yönetici (admin) belirteci varsa, ana telefon tek bir taramayla istemciyi kuran ve eşleştiren bir QR kodu gösterir. Eskiden tedavileri Nightscout web sitesinde giriyorsanız, artık bunları eşleştirilmiş bir istemcide girin.
+Ana telefonda **İstemci kontrolüne izin ver** seçeneğini açın (varsayılan olarak kapalıdır). Her **AAPSClient**'ı ana telefonla eşleştirin: bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control). Ana telefonda bir yönetici (admin) belirteci varsa, ana telefon tek bir taramayla istemciyi kuran ve eşleştiren bir QR kodu gösterir. Eskiden tedavileri Nightscout web sitesinde giriyorsanız, artık bunları eşleştirilmiş bir istemcide girin.
+```
+
+---
+
+(v4changes-nightscout-upload-only)=
+## Ana telefon Nightscout'a yalnızca veri yükler
+
+{bdg-info}`AAPS 4.0.2+`
+
+**AAPS** 4.0.1'e kadar, **AAPS**'in Nightscout'a ne yükleyeceğini ve ondan ne alacağını NSClient ayarlarında seçebiliyordunuz. İstemci kontrolü açıkken ana telefon *güçlendirilmiş modda* çalışıyordu ve Nightscout'tan hiçbir değişiklik almıyordu.
+
+**AAPS** 4.0.2'den itibaren ana telefon yalnızca bu şekilde çalışır:
+
+- Ana telefon, KŞ dahil tüm verilerini Nightscout'a **yükler**. "**Verileri NS'ye yükle**", "**KŞ verilerini Nightscout'a yükle**" (KŞ kaynağında), tüm "**NS'den ... al**" ayarları ve "**Websocket'leri kullan**" kaldırıldı.
+- Nightscout'tan yalnızca KŞ'yi (KŞ kaynağı **NSClient KŞ** olduğunda), yiyecek listesini ve bir **Tam senkronizasyon**'un verilerini alır. Nightscout web sitesinde veya diğer uygulamalarda yapılan tedaviler, geçici hedefler, profil değişiklikleri, çalışma modu değişiklikleri ve silme işlemleri uygulanmaz.
+- **İstemci kontrolüne izin ver**, Basit modda da varsayılan olarak **kapalıdır**. Bu seçenek **Yönet → Yetkili istemciler** içinde ve NSClient ayarlarında **Uzaktan kumanda** altındadır. Zaten eşleştirilmiş istemcileri olan bir ana telefon bunu açık tutar.
+- Ana telefon yalnızca **İstemci kontrolüne izin ver** açıkken veya KŞ kaynağı Nightscout iken bir websocket'i açık tutar. Aksi halde Nightscout'u 5 dakikada bir kontrol eder ve Nightscout alarmları ile duyuruları gösterilmez.
+- **Tam senkronizasyon** yalnızca bir **AAPS** ana biriminin Nightscout'a yazdığı verileri alır. Diğer uygulamalardan gelen veriler ve eski Nightscout API v1 üzerinden yazılan veriler (örneğin **NSClient (v1)** veya Nightscout profil düzenleyicisi tarafından) alınmaz. Her şeyi bir kez almak için **Tam senkronizasyon**'u başlatmadan önce `AAPS/extra` içine `full_sync_all` adlı boş bir dosya koyun. Bkz. [Ana birimin Nightscout'tan aldıkları](#client-master-control-hardened-mode).
+- **AAPSClient**, önceden olduğu gibi Nightscout'tan her şeyi alır.
+
+Güncellemeden sonra **AAPS** ve **AAPSClient**, değişikliği açıklayan bir bildirimi bir kez gösterir. Yeni bir kurulum bunu göstermez.
+
+```{admonition} What you need to do
+:class: important
+Tedavileri, geçici hedefleri veya profil değişikliklerini Nightscout web sitesinde veya diğer uygulamalarda giriyorduysanız, bunun yerine eşleştirilmiş bir **AAPSClient** kullanın: ana telefonda **İstemci kontrolüne izin ver** seçeneğini açın ve istemciyi eşleştirin, bkz. [Ana birim ↔ İstemci kontrolü](#client-master-control).
+```
+
+---
+
+(v4changes-food-sync)=
+## Yiyecekler Nightscout üzerinden paylaşılır
+
+{bdg-info}`AAPS 4.0.2+`
+
+**AAPS** 4.0.1'e kadar (4.0.1 dahil) yiyecek listesi Nightscout'tan yalnızca **Tam senkronizasyon** ile geliyordu ve **AAPS**'te yapılan bir yiyecek değişikliği Nightscout'a gitmiyordu.
+
+**AAPS** 4.0.2'den itibaren:
+
+- Nightscout'ta eklenen veya değiştirilen bir yiyecek, **Tam senkronizasyon** olmadan **AAPS**'e gelir.
+- Ana telefon, yiyecek değişikliklerini Nightscout'a yükler. Nightscout'a yiyecek yazan tek telefon odur.
+- **Bakıcı** veya daha yüksek bir role sahip eşleştirilmiş bir **AAPSClient**, diğer kayıtlarda olduğu gibi yiyecekleri de ana telefon üzerinden değiştirir. İstemci eşleştirilmemişse, ana telefona ulaşamıyorsa veya daha düşük bir role sahipse yiyecek listesi salt okunurdur.
+- Nightscout'ta (**AAPS**'te değil) silinen bir yiyecek ana telefonda kalabilir. Yiyecekleri **AAPS**'te kaldırın.
+- **AAPS** için Nightscout **15.0.9** veya daha yenisi gerekir. Daha eski bir Nightscout ile, Nightscout yiyecek düzenleyicisinde oluşturulmuş bir yiyecek için **AAPS**'ten yapılan bir değişiklik başarısız olabilir. Ayrıca yiyecek düzenleyicisi, **AAPS**'in kaldırdığı yiyecekleri göstermeye devam eder. **AAPS** bu durumda *"Nightscout … sürümü desteklenmemektedir"* bildirimini gösterir. Senkronizasyon devam eder.
+
+```{admonition} What you need to do
+:class: important
+**AAPS**'i güncellemeden önce Nightscout sitenizi 15.0.9 veya daha yeni bir sürüme güncelleyin, bkz. [sitenizi güncelleme](https://nightscout.github.io/update/update/#updating-your-site-to-the-latest-version).
 ```
 
 ---

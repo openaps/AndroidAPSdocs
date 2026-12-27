@@ -140,6 +140,8 @@ Napauta näytön alareunan **Täysi synkronointi** -painiketta ja **OK**. Tietok
 
 **AAPS** lataa tietosi Nightscoutista. Kun lataus on valmis, lokissa näkyy **Full sync finished**.
 
+Täysi synkronointi ottaa vain tiedot, jotka **AAPS**-master on kirjoittanut Nightscoutiin. Jos lokissa lukee ”*No records of an AAPS master found, only food is taken*” (AAPS-masterin tietoja ei löytynyt, vain ruoka otetaan), katso [Täysi synkronointi ei lataa mitään tai lataa vain ruoan](#troubleshooting-nsclient-full-sync-nothing).
+
 ![NSClientV3-loki ja Full sync finished](../images/ReinstallAaps/reinstall_ns_fullsync_finished.png)
 
 (reinstall-aaps-check)=

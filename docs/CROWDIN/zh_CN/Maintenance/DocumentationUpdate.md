@@ -31,7 +31,7 @@ tocdepth: 1
 - [浏览器构建](#browser-build)：重组为“先做选择”的多页流程（Fork → 密钥库选项 1/选项 2，每种设备有单独的页面 → Google Drive → 构建 → 故障排除）；移除了嵌套标签页，并把安装 File Manager Plus 设为醒目的步骤 @psonnera
 - [APS和AAPS简介](../Getting-Started/Introduction.md)：术语从 *DIY* 改为 *OS-AID*（开源自动胰岛素输注），新增 Trio 和 Stelo，更新了泵/CGM 兼容性表格 @tmhastings
 
-## March 2026
+## 2026年3月
 
 - [新增命令行构建（CLI Build）选项](../SettingUpAaps/CLIBuild.md) @je-l
 - 将 *电脑构建* 重命名为 *Android Studio 构建*。保留 URL 使用的文件名。
@@ -41,20 +41,20 @@ tocdepth: 1
 - [3.4](#version3400) 版本发布及文档更新汇总（向导、电脑构建版本、配置构建器）
 - CGM 列表更新。已移除 Dexcom G5、Tomato、Glimp。
 - [部位轮换界面](#Aapsscreens-site-rotation)
-- [Running mode](#AapsScreens-running-mode)
+- [运行模式](#AapsScreens-running-mode)
 - [Autotune](../AdvancedOptions/Autotune.md)
 
-## December 2025
+## 2025年12月
 
 - [配置文件调优](../GettingHelp/ProfileTuning.md)，来自 @robrub
 
-## October 2025
+## 2025年10月
 
 - DiaKEM：服务器升级后，新安装无法使用 @psonnera
 - 移除了 Libre 2 修改版应用（已过时）：它不适用于新传感器 @psonnera
 - 重写了 Omnipod DASH 页面 @XiTatiON
 
-## August 2025
+## 2025年8月
 
 - 更新了版本和 Android Studio 的前提条件
 - 新增 [3.3.2.1](#version3321) 版本，移除了 Android 16 相关内容（已修复）

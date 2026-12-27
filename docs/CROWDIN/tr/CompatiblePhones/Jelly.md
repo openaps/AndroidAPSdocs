@@ -37,9 +37,11 @@ Libre sensörleri için NFC'yi açabilirsiniz.
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect & uygulama engelleyici
 
-Google Play Protect'i kapatmayı unutmayın.
+Hem Google'ın ‘Play Protect’ özelliğini (genellikle Google Play profilinizin altındadır) hem de ayarlardaki ‘app blocker’ (uygulama engelleyici) özelliğini kapatmayı unutmayın.
+
+Bu özellikler hem **AAPS** hem de **CGM** uygulamalarının (APK) çalışmasını bozabilir.
 
 ### Wear apk için Remote Connection (Uzak Bağlantı)
 

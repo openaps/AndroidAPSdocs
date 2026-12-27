@@ -147,4 +147,4 @@ Android'i güncelledikten veya yeni bir telefona geçtikten sonra **AAPS** pompa
 
 3. Telefon bir eşleştirme isteği gösterirse kabul edin.
 
-4. Restart your phone.
+4. Telefonuzu yeniden başlatın.

@@ -173,7 +173,7 @@ Voit kopioida **profiilin vaihdon** rivillä **2** näkyvällä **Kloonaa**-pain
 
 ![Care portal](../images/Maintenance/TreatmentsView5.png)
 
-Tämä välilehti näyttää kaikki Nightscoutiin tallennetut muistiinpanot ja Careportal-merkinnät.
+Tämä välilehti näyttää kaikki **AAPS**:ään tallennetut muistiinpanot ja Careportal-merkinnät.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Käyttötila

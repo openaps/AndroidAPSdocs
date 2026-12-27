@@ -370,7 +370,7 @@ Jūsų saugykla niekada nieko nekuria pati: jūs sprendžiate, kada kurti, kuri�
 
 Pirmoje failo eilutėje rodoma jo versija.
 
-## Troubleshooting
+## Trikčių šalinimas
 
 Įvyko klaida? Žr. [AAPS Builder trikčių šalinimas](#aaps-builder-troubleshooting).
 

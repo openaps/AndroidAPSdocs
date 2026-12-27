@@ -8,7 +8,7 @@ Ako vas nitko ne prati na Nightscoutu, možete pauzirati NSClient da biste ušte
 
 * Kako prepoznati nestabilnu vezu?
 
-Otvorite zaslon NSClienta (**Konfiguracija** > **Komunikacija** > **NSClientV3** > **Otvori dodatak**) i pratite **Status** i dnevnik. Kad su WebSockets omogućeni, status bi trebao ostati „connected“, gotovo bez poruka o ponovnom povezivanju u dnevniku. Ako vidite mnogo ponovnih povezivanja, postoji problem.
+Otvorite zaslon NSClienta (**Konfiguracija** > **Komunikacija** > **NSClientV3** > **Otvori dodatak**) i pratite **Status** i dnevnik. Dok se koristi websocket (uvijek na **AAPSClientu**; na glavnom telefonu dok je uključeno **Dopusti upravljanje s klijenta** ili je Nightscout izvor GUK-a), status bi trebao ostati „connected“ (povezano), gotovo bez poruka o ponovnom povezivanju u dnevniku. Bez websocketa glavni telefon provjerava Nightscout svakih 5 minuta. Ako vidite mnogo ponovnih povezivanja, postoji problem.
 
 * Ponovno pokretanje
 
@@ -34,11 +34,17 @@ Zaobilazno rješenje za probleme s vezom na Azureu je da u Application settings 
 
     {admonition} Daljinsko upravljanje treba WebSockets
     :class: important
-    WebSockets su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona. Ako se WebSocket veza stalno prekida, daljinsko upravljanje ne radi. Sinkronizacija podataka i dalje radi, ali sporije. Vaš Nightscout poslužitelj mora podržavati WebSockets.
+    WebSockets su **obavezni** za daljinsko upravljanje iz **AAPSClienta**, na oba telefona. Glavni telefon koristi ga samo dok je uključeno **Dopusti upravljanje s klijenta**. Ako se WebSocket veza stalno prekida, daljinsko upravljanje ne radi. Sinkronizacija podataka i dalje radi, ali sporije. Vaš Nightscout poslužitelj mora podržavati WebSockets.
 
 * Nema očitanja GUK-a iz Nightscouta
 
-Ako se **AAPS** ispravno povezuje s Nightscoutom, ali se GUK prikazuje kao N/A: u [postavkama NSClientV3](#Preferences-nsclient) otvorite **Sinkronizacija** i uključite **Primaj CGM podatke iz NS-a**. Ta je opcija skrivena dok je uključeno upravljanje s klijenta ([zaštićeni način rada](#client-master-control-hardened-mode)); u tom slučaju provjerite je li **NSClient GUK** odabran u **Konfiguracija** → **Izvor GUK-a**.
+Ako se **AAPS** ispravno povezuje s Nightscoutom, ali se GUK prikazuje kao N/A: provjerite je li u **Konfiguracija** → **Izvor GUK-a** odabran **NSClient GUK**. **AAPS** samo tada preuzima GUK iz Nightscouta.
+
+(troubleshooting-nsclient-full-sync-nothing)=
+
+* Potpuna sinkronizacija ne učitava ništa ili samo hranu
+
+**Potpuna sinkronizacija** preuzima samo podatke koje je u Nightscout zapisao glavni uređaj s **AAPS-om** (pogledajte [Što glavni uređaj preuzima iz Nightscouta](#client-master-control-hardened-mode)). Ako ne pronađe takve podatke, u dnevniku NSClienta piše „*No records of an AAPS master found, only food is taken*“ (nisu pronađeni zapisi glavnog uređaja s AAPS-om, preuzima se samo hrana). To se događa kada su vaše podatke zapisale druge aplikacije ili su zapisani putem starog Nightscout API-ja v1. Da biste preuzeli sve što je u Nightscoutu, stavite praznu datoteku naziva `full_sync_all` (bez nastavka) u podmapu `extra` svoje AAPS mape (obično `AAPS/extra`) i ponovno pokrenite **Potpuna sinkronizacija**. **AAPS** koristi datoteku samo za tu jednu potpunu sinkronizaciju i zatim je briše.
 
 * Ako i dalje dobivate pogrešku...
 

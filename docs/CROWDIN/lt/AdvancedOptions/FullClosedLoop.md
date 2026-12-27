@@ -50,7 +50,7 @@ Prieš svarstant perėjimą prie **FCL**, patartina pirmiausia gerai suderinti *
 
 Modeliavimo tyrimas (išsamiau žr. LINK FullLoop V2/March2023, 2.2 skyrių) kiekybiškai parodo, kad *greitesni insulinai*
 
-Source:
+Šaltinis:
 
 ![IEEEControlSystemsMagazine](../images/IEEE_Control_Systems_Society_Logo_RGB.jpg) ![ResearchGate](../images/researchgate-logo-white.svg)
 
@@ -66,7 +66,7 @@ IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Co
 
 Tačiau Fiasp ar Lyumjev gali sukelti dažnus pompos užsikimšimus, net optimizavus, pvz., adatos ilgį. Svarbu stebėti kaniulės ar pod naudojimo laiką. Daugelis naudotojų pastebi, kad po 48 valandų insulinas veikia prasčiau ir kaniulė / pod pradeda neveikti tinkamai.
 
-## Prerequisites
+## Būtinosios sąlygos
 
 Norint užtikrinti, kad **AAPS** veiktų optimaliai ir neprarastų brangaus laiko, reikia **KG** reikšmių ir stabilaus Bluetooth ryšio. **FCL** reikalauja techniškai stabilios sistemos 24/7:
 
@@ -287,7 +287,7 @@ Be to, bet kokias sąlygas ar veiksmus labai lengva ir greita pakeisti bet kuriu
 
 (full-closed-loop-troubleshooting)=
 
-## Troubleshooting
+## Trikčių šalinimas
 
 ### Kaip grįžti į hibridinį uždarą ciklą
 

@@ -173,7 +173,7 @@ Pode usar o botão **Clonar** na linha **2** para fazer uma cópia de uma **Troc
 
 ![Careportal](../images/Maintenance/TreatmentsView5.png)
 
-Este separador mostra todas as notas e registos do careportal gravados no Nightscout.
+Este separador mostra todas as notas e registos do careportal gravados no **AAPS**.
 
 (AapsScreens-running-mode)= (aaps-screens-running-mode)=
 ### Modo de funcionamento

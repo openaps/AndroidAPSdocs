@@ -24,7 +24,7 @@
 
     {admonition} 安全警告
     :class: warning
-    您必須在 xDrip 中停用「Upload treatments」，否則 AAPS 中可能會重複記錄治療資料，導致 COB 和 IOB 數值錯誤。
+    你必須在 xDrip 中停用「上傳治療項目」，否則治療項目可能會在 Nightscout 和 AAPSClient 中重複，導致其中的 COB 和 IOB 數值錯誤。
 
 停用`上傳治療方案`(9)，並確保你**不要**使用`回填資料` (11)。
 

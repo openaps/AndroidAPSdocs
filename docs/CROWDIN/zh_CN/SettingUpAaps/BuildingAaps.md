@@ -14,7 +14,7 @@
 
 您可以使用 GitHub Actions 在网页浏览器中构建应用。在 Android 手机上，[AAPS Builder](#aaps-builder) 设置页面会一步一步引导您完成，每次构建都由您自己启动。在电脑或 iPhone 上，您也可以使用复刻（fork）进行构建，并把应用保存到您的 Google Drive 中。
 
-**[Follow these instructions.](./BrowserBuild.md)**
+**[请按照这些说明操作。](./BrowserBuild.md)**
 
 ----
 
@@ -22,7 +22,7 @@
 
 您可以在电脑上使用 Android Studio 构建应用。这曾经是唯一的构建方式， 现在 Android Studio 主要由打算修改代码的开发者使用。
 
-**[Follow these instructions.](./ComputerBuild.md)**
+**[请按照这些说明操作。](./ComputerBuild.md)**
 
 ----
 
@@ -30,7 +30,7 @@
 
 此选项适合希望在本地命令行中构建 AAPS、而不安装 Android Studio 的用户。
 
-**[Follow these instructions.](./CLIBuild.md)**
+**[请按照这些说明操作。](./CLIBuild.md)**
 
 ----
 

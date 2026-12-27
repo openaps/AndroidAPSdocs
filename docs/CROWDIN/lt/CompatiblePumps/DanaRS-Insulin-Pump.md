@@ -141,13 +141,13 @@ Jei boluso leidimo metu nutrūksta ryšys tarp AAPS ir Dana RS (pvz., nueinate n
 
 Keičiant telefoną reikia atlikti šiuos veiksmus:
 
-* [Export settings](../Maintenance/ExportImportSettings.md) on your old phone
+* [Eksportuoti nustatymus](../Maintenance/ExportImportSettings.md) senajame telefone
 * Perkelkite nustatymus iš seno telefono į naują
 
 ### DanaRS v1
 
 * **Rankiniu būdu susiekite** Dana RS su nauju telefonu
-* Jei importuodami pažymėsite **Taip pat pakeisti pompos nustatymus**, bus importuoti ir pompos ryšio nustatymai, todėl AAPS naujame telefone jau „žinos“ pompą ir nepradės Bluetooth paieškos. Therefore new phone and pump must be paired manually.
+* Jei importuodami pažymėsite **Taip pat pakeisti pompos nustatymus**, bus importuoti ir pompos ryšio nustatymai, todėl AAPS naujame telefone jau „žinos“ pompą ir nepradės Bluetooth paieškos. Todėl naują telefoną ir pompą reikia susieti rankiniu būdu.
 * Įdiekite AAPS naujame telefone.
 * [Importuokite nustatymus](../Maintenance/ExportImportSettings.md) naujajame telefone
 

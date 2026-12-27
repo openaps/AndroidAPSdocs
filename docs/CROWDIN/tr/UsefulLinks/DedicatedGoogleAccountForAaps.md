@@ -21,7 +21,7 @@ Bazı **AAPS** kullanıcıları, **AAPS** için de ana e-posta hesaplarını kul
 
 ![](../images/Building-the-App/building_0001.png)
 
-Requirements:
+Gereksinimler:
 
 * Bir Windows bilgisayarınız (Windows 10 veya üstü) ve **AAPS** uygulamasını çalıştıracak bir Android telefonunuz (Android 12 veya üstü) var. Bazı adımlarda program indirip yüklemek gerektiğinden, ikisinde de en son güvenlik güncellemeleri, internet erişimi ve yönetici yetkileri bulunmalıdır.
 * Android telefonunuz, Gmail hesabı gibi kişisel ”gündelik” e-posta adresinizle zaten kurulmuş durumda.

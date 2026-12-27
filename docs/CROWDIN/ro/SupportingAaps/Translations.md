@@ -1,6 +1,6 @@
 # Cum să traduceți textele pentru aplicația AAPS sau pentru documentație
 
-* For the strings used in the app go to <https://crowdin.com/project/androidaps> and login using your GitHub account
+* Pentru frazele folosite în aplicație, mergeți la <https://crowdin.com/project/androidaps> și autentificați-vă folosind contul GitHub
 * Pentru documentație, vizitați <https://crowdin.com/project/androidapsdocs> și autentificați-vă cu contul dumneavoastră GitHub
 
 * Trimiteți o cerere de alăturare către echipa documentației. Pentru aceasta, apăsați pe steagul limbii dorite și apoi pe butonul „Join” (alăturați-vă) din colțul din dreapta sus al paginii următoare. Vă rugăm să menționați limba, oferiți câteva informații despre dumneavoastră și experiența AAPS și dacă dorești să fii traducător sau corector (numai persoane competente în traducere + utilizatori avansați AAPS).
@@ -34,62 +34,62 @@ Aprobarea este un pas manual. Ca organizație non-profit, nu oferim SLA dar, în
     
     * Corectorii încep prin selectarea "Proofread" la începerea din ecranul de pornire al limbii.
     
-       ![Proofreading mode app](../images/translations-proofreading-mode.png) 
+       ![Modul de corectare pentru aplicație](../images/translations-proofreading-mode.png)
     
     
-      and approve translated texts 
+      și aprobați textele traduse
     
-       ![approve text](../images/translations-proofreading.png)
+       ![aprobați textul](../images/translations-proofreading.png)
     
-    When a proofreader approves a translation it will be added to the next version of AAPS.
+    Când un corector aprobă o traducere, aceasta va fi adăugată în următoarea versiune a AAPS.
     
     (translations-translation-of-the-documentation)=
-    ## Translation of the documentation
+    ## Traducerea documentației
     
-    * Click the name of the docs page you want to translate
+    * Apăsați pe numele paginii de documentație pe care doriți să o traduceți
     
-    ![Click docs page](../images/translation_WikiPage.png)
+    ![Apăsați pe pagina de documentație](../images/translation_WikiPage.png)
     
     
-    * Translate sentences by sentence
+    * Traduceți propoziție cu propoziție
     
         1. Textul galben este textul la care lucrați în acest moment.
     
-        1. Textul verde este deja tradus. You don't need to do this again.
+        1. Textul verde este deja tradus. Nu este nevoie să faceți din nou acest lucru.
     
-        1. The red text is the remaining text which have to be translated.
+        1. Textul roșu este textul rămas, care trebuie încă tradus.
     
         1. Acesta este textul sursă la care lucrați în acest moment
     
         1. Aceasta este traducerea pe care o pregătiți. Puteți copia textul de mai sus sau puteți selecta una dintre sugestiile de mai jos.
     
-        1. These are the suggestions for a translation. Especially you can see how much Crowdin rates this as a fit, or whether it was already translated in the past and only came back because the text was moved, not changed.
-        1. Press the "save" button to save a proposal for the translation. It will then be passed to a proofreader for final check.
+        1. Acestea sunt sugestiile pentru o traducere. Puteți vedea în special cât de bine consideră Crowdin că se potrivește sugestia sau dacă textul a fost deja tradus în trecut și a revenit doar pentru că a fost mutat, nu schimbat.
+        1. Apăsați butonul "Save" (salvare) pentru a salva o propunere de traducere. Apoi va fi transmisă unui corector pentru verificarea finală.
     
-    ![Translation docs](../images/translation_WikiTranslate.png)
+    ![Traducerea documentației](../images/translation_WikiTranslate.png)
     
-    * A translated page will not be published in docs before 
+    * O pagină tradusă nu va fi publicată în documentație înainte de
     
         1. traducerea este corectată
     
-        1. the sync run between Crowdin and Github finished (once an hour) which creates a PR for GitHub.
+        1. sincronizarea dintre Crowdin și GitHub s-a încheiat (o dată pe oră) și creează un pull request (PR) în GitHub.
     
-        1. the PR in Github was approved.
+        1. PR-ul din GitHub a fost aprobat.
     
-    In general this needs 1 - 3 days but might during holiday take a little bit longer.
+    În general, acest lucru durează 1–3 zile, dar în perioada sărbătorilor poate dura puțin mai mult.
     
-    ### Translating links
+    ### Traducerea linkurilor
     
-    ```{admonition} Links are not translated anymore
+    ```{admonition} Linkurile nu mai sunt traduse
     :class: note
     
-    Links are not translated anymore. În trecut exista aici o secțiune despre acest subiect, dar ea nu mai este necesară: prin trecerea la Markdown și la myst_parser, creăm explicit etichete în textul englezesc, iar acestea sunt transmise automat în celelalte limbi.
+    Linkurile nu mai sunt traduse. În trecut exista aici o secțiune despre acest subiect, dar ea nu mai este necesară: prin trecerea la Markdown și la myst_parser, creăm explicit etichete în textul englezesc, iar acestea sunt transmise automat în celelalte limbi.
     
     
 
 Traduceți textul care reprezintă linkul. Aveți grijă să **nu** ștergeți linkul, care este reprezentat de o pereche de etichete `<0></0>` (sau de alte numere, dacă într-un paragraf sunt mai multe linkuri).
 
-It's the proofreaders job to have a special look on this!
+Este sarcina corectorilor să verifice cu atenție acest lucru!
 
 ### Corectare
 
@@ -101,4 +101,4 @@ It's the proofreaders job to have a special look on this!
     
     ![aprobați textul](../images/translations-proofreading.png)
 
-* When a proofreader approves a translation it will be added to the next docs build which happens in no fixed schedule on demand but around once a week except during holidays. To speed up the process you can inform docs team about new translations.
+* Când un corector aprobă o traducere, aceasta va fi adăugată la următoarea construire a documentației, care nu are un program fix, ci se face la cerere, aproximativ o dată pe săptămână, cu excepția perioadelor de sărbători. Pentru a accelera procesul, puteți informa echipa docs despre traducerile noi.

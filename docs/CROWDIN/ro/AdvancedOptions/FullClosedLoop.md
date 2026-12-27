@@ -9,7 +9,7 @@ Principala atracție a buclei complet închise **FCL** este aceea că are poten�
 
 În timp ce **buclă închisă hibrid** ('HCL') se bazează pe algoritm, acesta necesită totuși ca utilizatorul să livreze bolusuri manual înainte de mese. Drept rezultat, bucla poate intra într-o oprire temporară (bazală temporară zero) pentru a preveni administrarea în exces a insulinei.
 
-În **FCL** bolusurile legate de mărimea mesei nu mai sunt necesare: lăsați totul pe seama algoritmului!  **AAPS** can handle meals without the user giving any bolus, and without making carb inputs, in a mode called ‘un-announced meals’ **(‘UAM’)**. **UAM** permite **AAPS** să tolereze mai bine intrările incorecte de carbohidrați fiind mai agresiv.
+În **FCL** bolusurile legate de mărimea mesei nu mai sunt necesare: lăsați totul pe seama algoritmului!  **AAPS** poate gestiona mesele fără ca utilizatorul să administreze vreun bolus și fără să introducă carbohidrați, într-un mod numit „mese neanunțate” **(„UAM”)**. **UAM** permite **AAPS** să tolereze mai bine intrările incorecte de carbohidrați fiind mai agresiv.
 
 ## La ce să ne așteptăm?
 
@@ -30,7 +30,7 @@ Succesul pentru **FCL** cere utilizatorului să:
 
 **FCL** nu este pentru toată lumea:
 
-- Unii utilizatori **FCL** ating TIR (70-180) aproximativ 90% și HbA1c sub 6%, dar alți utilizatori preferă un control mai strict. Notably, minimizing values over 140 mg/dL at diets with rapid carbs probably requires pre-bolusing.
+- Unii utilizatori **FCL** ating TIR (70-180) aproximativ 90% și HbA1c sub 6%, dar alți utilizatori preferă un control mai strict. În special, reducerea valorilor peste 140 mg/dL în cazul dietelor cu carbohidrați rapizi necesită probabil un pre-bolus.
 - Reglarea **AAPS** poate fi dificilă. Nu este pentru utilizatorii care se simt copleșiți de AAPS.  Va trebui să dedicați câteva săptămâni pentru a ajusta și a regla **FCL**. Să dedicați acest timp poate duce la rezultate mai bune și la controlul **glicemiei**.
 - Gestionarea meselor poate deveni mai ușoară, însă exercițiul fizic poate reprezenta încă o provocare în **FCL**. Celor mai mulți dintre noi ne place să limităm gustările din timpul sportului în încercarea de a controla greutatea corporală.
 - Rămân încă dificultăți în a stabili un **FCL** pentru copii (discutat mai jos).
@@ -38,15 +38,15 @@ Succesul pentru **FCL** cere utilizatorului să:
 
 ## Buclă hibridă închisă reglată bine
 
-It is advisable to first establish a well-tuned **HCL** before considering the transition to **FCL**.  Succesul cu **FCL** necesită o reglare individualizată a setărilor utilizatorului astfel încât **AAPS** să poată oferi insulină pentru a imita îndeaproape modul reușit de buclă hibridă închisă al DUMNEAVOASTRĂ.
+Este recomandat să stabiliți mai întâi o **HCL** bine reglată, înainte de a lua în considerare trecerea la **FCL**.  Succesul cu **FCL** necesită o reglare individualizată a setărilor utilizatorului astfel încât **AAPS** să poată oferi insulină pentru a imita îndeaproape modul reușit de buclă hibridă închisă al DUMNEAVOASTRĂ.
 
 **FCL** cere utilizatorului să configureze și să regleze **Automatizările**. Cu toate acestea, utilizatorul trebuie să aibă o înțelegere sigură a nevoilor sale de gestionare a insulinei înainte de a se înhăma la **FCL**. Erorile pot fi mascate de contra-erori. Acest lucru poate crea un sistem **FCL** instabil, și îl poate face greu de corectat ulterior. Ar trebui să vă așteptați să atingeți un %TIR comparabil cu FCL așa cum vedeți astăzi în **HCL**.
 
-**FCL is a DIY set up of Automations determined by the user by analyzing their data from both their successful HCL and  initial FCL experience when tuning your settings.**
+**FCL este o configurare proprie (DIY) de automatizări, stabilită de utilizator prin analiza datelor sale, atât din experiența reușită cu HCL, cât și din experiența inițială cu FCL, la ajustarea setărilor.**
 
 ## Insulină rapidă (Lyumjev, Fiasp)
 
-**FCL** necesită insulină rapidă.  This is so that at the start of meal-related **BG** rise, **FCL** is able to keep **BG** in range (by common definition, under 180 mg/dL (10 mmol/L)).
+**FCL** necesită insulină rapidă.  Astfel, la începutul creșterii **glicemiei** după masă, **FCL** poate menține **glicemia** în țintă (prin definiția obișnuită, sub 180 mg/dL (10 mmol/L)).
 
 Un studiu de modelare (detalii vedeți LINK FullLoop V2/March2023; secțiunea 2.2) poate arăta în termeni cantitativi că <0>insulinele mai rapide</0>
 
@@ -58,20 +58,20 @@ Sursă:
 
 IEEE Control Systems Magazine, ResearchGate [The Artificial Pancreas and Meal Control: An Overview of Postprandial Glucose Regulation in Type 1 Diabetes](https://www.researchgate.net/publication/322866519_The_Artificial_Pancreas_and_Meal_Control_An_Overview_of_Postprandial_Glucose_Regulation_in_Type_1_Diabetes);
 
-- will result in significantly lower **BG** peaks than slower insulins;
+- va duce la vârfuri semnificativ mai mici ale **glicemiei** decât insulinele mai lente;
 - tolerează primul bolus de la masă cu o întârziere de câteva minute fără a aduce la înălțimi inacceptabile ale vârfurilor; și
-- minimize the effect on **BG** peak from different carb loads (meal sizes).
+- reducă efectul asupra vârfului **glicemiei** al diferitelor cantități de carbohidrați (mărimi ale meselor).
 
 **FCL** este puțin probabil să fie eficace cu altă insulină decât Lyumjev sau Fiasp, cu excepția cazului în care utilizatorul urmează o dietă foarte moderată până la mică de carbohidrați.
 
-However, Fiasp or Lyumjev can result in frequent pump occlusions, even after optimizing things like needle length. Este important să fiți atent la canulă sau la durata de utilizare a pompei. Mulți utilizatori găsesc că 48 de ore sunt limita de eficacitate a insulinei, înainte de a rezulta un eșec al canulei/pompei.
+Totuși, Fiasp sau Lyumjev pot duce la ocluzii frecvente ale pompei, chiar și după optimizarea unor aspecte precum lungimea acului. Este important să fiți atent la canulă sau la durata de utilizare a pompei. Mulți utilizatori găsesc că 48 de ore sunt limita de eficacitate a insulinei, înainte de a rezulta un eșec al canulei/pompei.
 
 ## Cerințe preliminare
 
-**BG** values and stable Bluetooth connectivity are required to ensure **AAPS** can optimally perform without losing valuable time. **FCL** necesită un sistem stabil din punct de vedere tehnic 24/7:
+Sunt necesare valori **ale glicemiei** și o conexiune Bluetooth stabilă, pentru ca **AAPS** să funcționeze optim, fără a pierde timp prețios. **FCL** necesită un sistem stabil din punct de vedere tehnic 24/7:
 
-- your **CGM’s performance**. Your CGM should not produce jumpy **BG** values that could be misinterpreted by **FCL** as a sign of a starting meal. Similar, calibrările **CGM** pot produce rezultate săltărețe.
-- cum și unde se face orice netezirea valorilor de la **CGM** și ce poate implica acest lucru pentru ajustările dumneavoastră. Notably how delta is defined, and AAPS recognizing this as being sign of a starting meal.
+- performanța **CGM**-ului dumneavoastră. CGM-ul dumneavoastră nu trebuie să producă valori **ale glicemiei** fluctuante, care ar putea fi interpretate greșit de **FCL** ca semn al începerii unei mese. Similar, calibrările **CGM** pot produce rezultate săltărețe.
+- cum și unde se face orice netezirea valorilor de la **CGM** și ce poate implica acest lucru pentru ajustările dumneavoastră. În special modul în care este definită delta și faptul că AAPS o recunoaște ca semn al începerii unei mese.
 - stabilitatea Bluetooth pentru pompă și CGM;
 - evitarea (sau cel puțin recunoașterea precoce) a ocluziei pompei;
 - fluxul de date și aplicațiile utilizate ale telefonului dumneavoastră și diferența între zilele de utilizare a senzorului;
@@ -114,7 +114,7 @@ Nivelurile neobișnuite sau neregulate ale activității fizice prezintă dificu
 
 **FCL** poate prezenta provocări suplimentare pentru copii, iar acestea includ:
 
-- Lyumjev or Fiasp may not be available or well tolerated.
+- Lyumjev sau Fiasp pot să nu fie disponibile sau să nu fie bine tolerate.
 - Rata bazală orară poate fi foarte mică, ceea ce oferă o bază slabă pentru **SMB** mari.
 - Dieta poate fi bogată în componente dulci. Cu volumul sangvin tipic scăzut al unui corp mic, tendință puternică către vârfuri ale **glicemiei**.
 - Hormonii de creștere și modificările substanțiale ale sensibilității la insulină fac dificilă menținerea cu precizie a unui <0>FCL</0> ajustat
@@ -126,13 +126,13 @@ Nivelurile neobișnuite sau neregulate ale activității fizice prezintă dificu
 
 Utilizatorii **FCL** nu mai trebuie să dea un bolus considerabil în jurul începutului mesei. Impactul acestui lucru înseamnă că restricțiile privind limitele de dimensiune pentru **SMB** trebuie lărgite pentru a face bucla capabilă să furnizeze **SMB** suficient de mari.
 
-If you are operating with **AAPS** in the Master release, it is suggested **AAPS**' **Settings** are set up with the maximum allowed **SMB** size so that **FCL** can give (maxUAMSMBBasalMinutes=120, i.e. 2 hours worth of basal at that daytime).
+Dacă folosiți **AAPS** în versiunea Master, se recomandă ca **Setările** **AAPS** să permită dimensiunea maximă a **SMB** pe care o poate administra **FCL** (maxUAMSMBBasalMinutes=120, adică echivalentul a 2 ore de bazală la ora respectivă din zi).
 
-Dacă rata bazală este foarte mică, limitele **SMB** rezultate ar putea fi prea mici pentru a permite un control suficient pentru a contracara creșterile de după masă **ale glicemiei**. One possible solution is to avoid diets that cause strong **BG** spikes. The [Auto ISF](#Open-APS-features-auto-isf) algorithm (only available in a dev build with engineering mode) has a **SMB max range extension** setting that expands the standard maximum of 2 hours worth of basal by a factor of >1, and lets you raise the default 50% **SMB delivery ratio**.
+Dacă rata bazală este foarte mică, limitele **SMB** rezultate ar putea fi prea mici pentru a permite un control suficient pentru a contracara creșterile de după masă **ale glicemiei**. O soluție posibilă este să evitați dietele care provoacă vârfuri puternice ale **glicemiei**. Algoritmul [Auto ISF](#Open-APS-features-auto-isf) (disponibil doar într-o versiune dev cu modul de inginerie) are o setare **Extensia maximă a intervalului SMB** care extinde maximul standard de 2 ore de bazală cu un factor >1 și vă permite să măriți valoarea implicită de 50% a **Raportului administrării SMB**.
 
 **Urmați instrucțiunile pentru a permite AAPS să imite bolusul dumneavoastră prin câteva SMB**.
 
-Check the **APS** plugin screen (**Configuration → APS → Open plugin**) periodically to see whether your **SMBs** are allowed to be sufficient enough to deliver the required insulin needed for the loop around meal starts.
+Verificați periodic ecranul modulului **APS** (**Configurație → APS → Deschideți modulul**) pentru a vedea dacă **SMB** permit administrarea insulinei necesare pentru buclă la începutul meselor.
 
 Dacă nu, eforturile dumneavoastră de ajustare vor fi câteodată în zadar!
 
@@ -140,7 +140,7 @@ Dacă nu, eforturile dumneavoastră de ajustare vor fi câteodată în zadar!
 ```{admonition} Boosting **ISF** can become dangerous
 :class: danger
 
-Carefully observe/analyze the **SMB** sizes shortly after your meal commences. Ajustați în trepte și nu modificați mai mult de 1 sau 2 parametri deodată.
+Observați/analizați cu atenție dimensiunile **SMB** la scurt timp după începerea mesei. Ajustați în trepte și nu modificați mai mult de 1 sau 2 parametri deodată.
 
 Setările **AAPS** trebuie să fie configurate suficient de bine pentru a face față varietății (!) meselor dumneavoastră.
 ```
@@ -149,7 +149,7 @@ Setările **AAPS** trebuie să fie configurate suficient de bine pentru a face f
 
 Pentru succesul **FCL**, **ISF** este parametrul cheie de ajustare. Când se utilizeaza **AAPS** varianta master + **Automatizări**, **o schimbare de profil > 100% trebuie să fie declanșată în mod automat la momentul recunoașterii mesei** (prin diferențele dintre citirile de glicemie, delta), și să propună un **ISF** mărit.
 
-**AAPS** Master allows up to 130% temporary **Profile** in **HCL** mode. Amplificarea **ISF** se face în 3 pași:
+**AAPS** Master permite un **profil** temporar de până la 130% în modul **HCL**. Amplificarea **ISF** se face în 3 pași:
 
 - Pasul 1 - verificați **ISF** valabil pentru ora acestei mese în **Profil** și vedeți dacă, de exemplu, Autosens sugerează o modificare care ține cont de starea actuală (ultimele câteva ore) a sensibilității la insulină a corpului.
 - Pasul 2 - aplicați un factor (1/Profil%, așa cum este setat în **Automatizare**) pentru a amplifica **ISF**.
@@ -163,7 +163,7 @@ Căsuțe de bifat în partea de sus. Aveți opțiunea:
 
 - Pentru fiecare regulă de **Automatizare** puteți bifa căsuța pentru acțiunea utilizatorului =>, atunci acțiunile definite nu vor fi executate în mod automat când se întrunesc condițiile. Mai degrabă, ecranul principal **AAPS** vă va avertiza ori de câte ori **FCL** va da automat un **SMB**. Aveți apoi posibilitatea să spuneți "da" sau "nu". Acest lucru este extrem de util în faza de reglare.
 
-This feature can be useful for certain situations like “foot to floor” syndrome where there is a sudden rise in **BG** when getting up in the morning, but the user wants to prevent a fully automatic “breakfast started” response.
+Această funcție poate fi utilă în anumite situații, precum sindromul „piciorul pe podea” (foot to floor), când **glicemia** crește brusc la trezirea de dimineață, dar utilizatorul vrea să evite un răspuns complet automat de tip „a început micul dejun”.
 
 Secțiunea de mai jos oferă îndrumări despre cum să grupați Condițiile **Automatizărilor** și cum să abordați situațiile în care **AAPS** ar trebui să crească (sau să scadă) administrarea de insulină. Deoarece **ISF** nu poate fi ajustat direct, creșterea **Procentajului de profil** peste 100% va face același lucru pentru ceea ce vrem.
 
@@ -173,7 +173,7 @@ Cheia succesului cu **FCL**: **la începutul creșterii glicemiei de la mese, bu
 
 Pentru aceasta, trebuie analizate datele din **HCL** pentru a stabili care **delte** probabil nu sunt legate de masă și care ar putea fi.
 
-- As you can define the **Automation** within a pre-defined time-window, you need only to analyze there.
+- Deoarece puteți defini **Automatizarea** într-un interval de timp prestabilit, trebuie să analizați doar în acel interval.
 - Dacă aveți mese foarte diferite (de exemplu un mic dejun bogat în carbohidrați; dar la prânz cu carbohidrați mai puțini) puteți alege să aveți două (seturi) diferite de **Automatizări** pentru fiecare interval orar.
 - Excludeți nopțile dacă vedeți sărituri ocazionale cauzate de hipoglicemiile de compresie
 - De obicei, este suficient să folosiți delta din ultimele 5 minute.
@@ -203,9 +203,9 @@ Trebuie să „etapizați” aceste două (+ poate o a treia) **Automatizări** 
 
 Țineți cont de asta, încă din faza de creștere (!), "abundența" de **IOB** trebuie blocată astfel încât efectele tardive ale **insulinei** (**coada** de după 3-5 ore) să nu depășească capacitatea de frânare a buclei prin bazala temporară zero ("tăierea" bazalei, pentru a reduce riscul hipoglicemiei).
 
-Cu mese mari există uneori o **a doua creștere**. Până atunci, de obicei, și IOB a scăzut puțin, iar Automatizările mai agresive intră din nou în vigoare. (Check that your iob condition in Automation #2 is not set too low for this to happen).
+Cu mese mari există uneori o **a doua creștere**. Până atunci, de obicei, și IOB a scăzut puțin, iar Automatizările mai agresive intră din nou în vigoare. (Verificați ca valoarea IOB din condiția Automatizării #2 să nu fie setată prea mică, pentru a nu se întâmpla acest lucru).
 
-La scurt timp după ce câteva **SMB** inițiale sunt date vine o **perioadă echilibrată** unde administrarea moderată de insulină trebuie să acopere carbohidrații suplimentari ce sunt absorbiți. (Except in low carb meals, where the loop might see too weak of a **BG** rise, and go into zero-temping right away already now).
+La scurt timp după ce câteva **SMB** inițiale sunt date vine o **perioadă echilibrată** unde administrarea moderată de insulină trebuie să acopere carbohidrații suplimentari ce sunt absorbiți. (Cu excepția meselor sărace în carbohidrați, la care bucla poate vedea o creștere prea slabă a **glicemiei** și poate trece imediat la bazală temporară zero).
 
 Ecranul principal **AAPS** (unde vedeți COB=0 în **UAM** bucla completă) s-ar putea ca în această fază să ceară mai mulți carbohidrați necesari. În modul **UAM** asta pur și simplu înseamnă, ai putea face o verificare estimativă a plauzibilității: Este acea cantitate de carbohidrați probabil în corpul tău, neabsorbită de la masa dumneavoastră de acum aproximativ o oră (în legătură cu care nu v-ați furnizat bucla cu informații)?
 
@@ -214,34 +214,34 @@ Ecranul principal **AAPS** (unde vedeți COB=0 în **UAM** bucla completă) s-ar
 
 Deseori, **Automatizările** #1 și/sau #2 fac IOB să crească la înălțimi care de obicei sunt suficiente pentru mesele **dumneavoastră**. Pentru reglarea personalizată, uitați-vă în datele **HCL** la valorile maxime de IOB care apar în timpul meselor bine gestionate (de cele mai multe ori: bolusul mesei introdus), și peste ce valoare a survenit la sfârșit o hipoglicemie (sau o cerință pentru carbohidrați suplimentari).
 
-Praguri IOB de bun-simț la care ați reduce agresivitatea buclei dumneavoastră, s-ar putea să nu fie la fel pentru fiecare masă. Dar mai ales în prima oră de la începerea mesei, ceea ce este crucial în modul **UAM**. It will differ for each user. Pentru unii utilizatori, în jur de 30g/oră se absoarbe și pentru a defini un **IOB** semnificativ independent de masa exactă poate fi posibil.
+Praguri IOB de bun-simț la care ați reduce agresivitatea buclei dumneavoastră, s-ar putea să nu fie la fel pentru fiecare masă. Dar mai ales în prima oră de la începerea mesei, ceea ce este crucial în modul **UAM**. Va diferi de la un utilizator la altul. Pentru unii utilizatori, în jur de 30g/oră se absoarbe și pentru a defini un **IOB** semnificativ independent de masa exactă poate fi posibil.
 
 Pentru mese excepționale, sau pentru o diminuare a acesteia în cazul în care urmează sportul, pragul **IOB** poate fi stabilit rapid în mod diferit în **Automatizare**.
 
 Automatizarea (#3), „iobTH atins => **SMB** oprite”, este definită pentru a opri (sau a întrerupe, până când vine un alt val de creștere cauzată de carbohidrați) amplificarea agresivă a **SMB**.
 
-![Automation #3: IOB of 5.5 or more with no temp target running starts a temp target of 111 mg/dL](../images/fullClosedLoop04.png)
+![Automatizarea #3: IOB de 5,5 sau mai mult, fără nicio țintă temporară activă, pornește o țintă temporară de 111 mg/dL](../images/fullClosedLoop04.png)
 
 Automatizarea #3
 
 Aceasta îi spune algoritmului că peste **pragul IOB** stabilit este mai bine să nu mai utilizeze nici un alt **SMB**
 
-- The given example does that by setting TT=111 (which is kind of arbitrary; pick a number>100 that you easy recognize as your automated **SMB** shut-off)
-- In **AAPS**' [Settings → OpenAPS SMB](#Preferences-openaps-smb-settings), generally do not allow **SMB** at elevated target.                                                                                                                   
-  The insulin required will then have to be delivered with much more caution through the bottleneck of **TBRs**
+- Exemplul dat face acest lucru setând TT=111 (valoare oarecum arbitrară; alegeți un număr >100 pe care îl recunoașteți ușor ca oprire automată a **SMB**)
+- În [Setări → OpenAPS SMB](#Preferences-openaps-smb-settings) din **AAPS**, în general nu permiteți **SMB** la țintă ridicată.                                                                                                                   
+  Insulina necesară va trebui atunci administrată cu mult mai multă prudență, doar prin **bazale temporare (TBR)**
 
 **Atenție: Automatizarea #3 funcționează numai atunci când nu există o țintă temporară activă.** Deci, în cazul în care ați lucrat cu ținta temporară mănânc în curând, trebuie să se încheie până atunci, care de obicei ar trebui să se întâmple în jur de 30-40 de minute după începerea mesei.
 
 O modalitate este să creați o Condiție de **Automatizare** care oprește o eventuală țintă temporară mănânc în curând activă, cu Condiția **IOB**>65% * iobTH.
 > Modalități de a folosi ținta temporară mănânc în curând Unii utilizatori de buclă setează (apăsând butonul Țintă temporară sau automat, printr-o țintă **glicemică** mai mică în **Profil**, dacă orele meselor sunt destul de fixe) o țintă temporară mănânc în curând cu aproximativ o oră sau mai mult înainte de începerea mesei, doar pentru a avea sigur o **glicemie** de pornire scăzută și un **IOB** puțin crescut. Dar, presupunând că **FCL** este întotdeauna pe drum spre țintă, s-ar putea ca aceasta să nu aducă mare lucru și puteți prefera să definiți o **Automatizare** care setează o țintă temporară „Mănânc în curând” la recunoașterea începutului mesei (delta glicemiei sau accelerația = delta > delta medie). O **țintă temporară** scăzută este importantă în această etapă, deoarece bucla calculează orice **SMB** folosind (glicemia prezisă minus TT)/sens, astfel că o TT mică face ca insulinReq rezultat să fie mai mare.
 
-After the first boosted **SMB**s were given, your set iobTH and **Automation** #3 should strike a good balance of limiting the glucose peak, but also not leading to a hypo after the meal.
+După ce au fost administrate primele **SMB** amplificate, iobTH stabilit de dumneavoastră și **Automatizarea** #3 ar trebui să ofere un echilibru bun: să limiteze vârful glicemiei, dar să nu ducă la hipoglicemie după masă.
 
 Dacă micul dejun deviază substanțial în conținutul de carbohidrați de cina obișnuită, poți beneficia de definirea **Automatizărilor** care se aplică în orele respective, și să aveți un profil **iobTH** diferit (posibil și delte diferite și diferite **Procentaje de Profil** setate). Amândoi, dumneavoastră cu definiția spectrului de masă și cu setările (în special, **iobTH**), și bucla care gestionează curba **glicemică** în desfășurare, trebuie să acceptați anumite înălțimi ale vârfurilor astfel încât să reduceți pericolul de hipoglicemie către sfârșitul **duratei de acțiune a insulinei DIA** de la **SMB**.
 
 ### Stagnare la valori mari ale glicemiei
 
-In case, after a “rich” meal, a long-lasting stagnation with **high BG** value is seen, **Automation** #4 (below), “post-meal High”, helps deal with fatty acid resistance: After multi-course meals, large greasy pizza, raclette evening, the glucose curve can form two humps or, very often, an elongated high plateau.
+Dacă după o masă „bogată” se observă o stagnare îndelungată la o valoare **mare a glicemiei**, **Automatizarea** #4 (mai jos), „Hiperglicemie post-masă”, ajută la gestionarea rezistenței cauzate de acizii grași: după mese cu mai multe feluri, pizza mare și grasă sau seara de raclette, curba glicemiei poate forma două cocoașe sau, foarte des, un platou ridicat și lung.
 
 ![Automatizarea #4: glicemie peste 160 mg/dL și Autosens sub 120% pornește profilul 120% pentru 15 min](../images/fullClosedLoop05.png)
 
@@ -263,16 +263,16 @@ Folosind **SMB** amplificate, **FCL** "prinde din urmă" ceea ce făceam în tre
 
 În pregătirea pentru **FCL**, utilizatorul trebuie să analizeze mai atent **evoluția în timp a IOB** pentru mesele tipice și să judece **când devine prea mult și cum puteți preveni asta prin ajustarea Automatizărilor**. Acest lucru este posibil deoarece avem mai multe elemente de ajustare. Realizarea acestui lucru poate reprezenta o provocare
 
-Generally, it makes no sense to keep optimizing settings for one kind of meal. Odată ce aveți o setare suficient de bună, de exemplu pentru un tip de prânz pe care îl luați des, testați cum funcționează cu alte tipuri de mese și cum ați face "compromisul".
+În general, nu are sens să continuați să optimizați setările pentru un singur tip de masă. Odată ce aveți o setare suficient de bună, de exemplu pentru un tip de prânz pe care îl luați des, testați cum funcționează cu alte tipuri de mese și cum ați face "compromisul".
 
 Pentru a preveni hipoglicemia în orele 3-5 de după masă, reduceți agresivitatea înainte ca prea mult IOB să se acumuleze. Abordări specifice:
 
 - Faceți ca **ISF** să fie din ce în ce mai blând deja în timpul creșterii de glicemie, ca în exemplele date de Automatizare #1 și #2.
-- Definiți pragul de IOB, dincolo de care **AAPS** devine semnificativ mai prudent (Automatizarea #3, de mai sus). Note this **iob** can be exceeded, by the last **SMB** before it went into effect; and then further by TBRs if the loop sees insulinReq. Carbs getting absorbed will provide a counter-movement towards lower iob.
+- Definiți pragul de IOB, dincolo de care **AAPS** devine semnificativ mai prudent (Automatizarea #3, de mai sus). Rețineți că acest **IOB** poate fi depășit de ultimul **SMB** înainte ca acesta să intre în efect și apoi și de TBR, dacă bucla vede insulinReq. Carbohidrații absorbiți vor produce o mișcare contrară, spre un IOB mai mic.
 - Pragul de IOB poate fi diferențiat în funcție de mese: prin clonarea automatizărilor, se poate diferenția cu ușurință pentru intervalele orare de mic dejun, prânz și cină (sau chiar pentru locuri geografice, cum ar fi cantina companiei sau soacra șamd)
 > S-ar putea diferenția și mai mult în aceste intervale orare, prin stabilirea unor ținte temporare diferite pentru carbohidrați înceți față de carbohidrați rapizi, șamd și, prin urmare, să se poată "programa pentru" diferite tipuri de masă care pot apărea în acest moment al zilei, și prin apeluri la **Automatizările** special ajustate pentru ele. Acest lucru nu este probabil necesar, cu excepția cazului în care obiceiurile dumneavoastră alimentare variază mult.
 
-Before a special meal challenge, you can raise your **iob** threshold, or make another change in any of your Automations within under 5 seconds, right on your AAPS phone (**Manage → Automation**).
+Înainte de o masă deosebită, puteți mări pragul **IOB** sau puteți face altă modificare în oricare dintre automatizări în mai puțin de 5 secunde, direct pe telefonul cu AAPS (**Gestionați → Automatizare**).
 
 Pericolul unei hipoglicemii la câteva ore după masă este, în esență, o chestiune legată de faptul dacă felul în care a fost compusă masa dumneavoastră a făcut ca **excesul de insulină rămas după "lupta" cu cea mai mare parte a carbohidraților** să fie **consumat de "carbohidrații extinși"** (absorbție excesivă/întârziată a carbohidraților/proteine/grăsimi/fibre).
 
@@ -280,8 +280,8 @@ De-a lungul timpului veți învăța tipare, veți ajusta automatizările - poat
 
 ### Ordinea Automatizărilor programate
 
-Pot apărea probleme cu suprapunerea definițiilor în **Automatizări**. Exemplu: Problema este că delta >8 este, de asemenea, delta >5, adică pot exista două **Automatizări** concurente. Ce face bucla atunci? It always decides according to the sequence in which your **Automations** appear in **Manage → Automation**.  Exemplu: Regula delta > +8 trebuie să vină întâi (și să lanseze cel mai puternic impuls dacă toate condițiile sunt întrunite); apoi vine verificarea pentru delta >5 (și un răspuns mai blând). Dacă s-ar face invers, regula delta>8 nu ar intra niciodată în vigoare deoarece delta>5 se aplică deja, caz închis.
-> Sfat pentru automatizări: Modificările ce țin de ordine sunt foarte ușor de făcut. In **Manage → Automation**, touch and hold the **=** handle on the right of a rule and drag it to another position.
+Pot apărea probleme cu suprapunerea definițiilor în **Automatizări**. Exemplu: Problema este că delta >8 este, de asemenea, delta >5, adică pot exista două **Automatizări** concurente. Ce face bucla atunci? Decide întotdeauna după ordinea în care apar **Automatizările** în **Gestionați → Automatizare**.  Exemplu: Regula delta > +8 trebuie să vină întâi (și să lanseze cel mai puternic impuls dacă toate condițiile sunt întrunite); apoi vine verificarea pentru delta >5 (și un răspuns mai blând). Dacă s-ar face invers, regula delta>8 nu ar intra niciodată în vigoare deoarece delta>5 se aplică deja, caz închis.
+> Sfat pentru automatizări: Modificările ce țin de ordine sunt foarte ușor de făcut. În **Gestionați → Automatizare**, apăsați și mențineți apăsat mânerul **=** din dreapta unei reguli și trageți-l în altă poziție.
 
 De asemenea, este foarte ușor și rapid să ajustați oricare din condiții sau acțiuni în orice moment, în câteva secunde, doar pe telefonul dumneavoastră inteligent cu AAPS; de exemplu, dacă vă duceți la un eveniment gastronomic deosebit. (Dar nu uitați să reveniți la normal în/pentru ziua următoare).
 
@@ -291,7 +291,7 @@ De asemenea, este foarte ușor și rapid să ajustați oricare din condiții sau
 
 ### Cum să vă întoarceți la bucla închisă hibrid
 
-You can untick the checkboxes of the **Automations** related to your **FCL**, and go back to bolusing for meals and make carb inputs again. If you had removed the **Insulin** or **Calculator** buttons from your main screen, add them back in the [QuickLaunch toolbar](#quicklaunch) configuration (they always remain available under **Treatments** in the bottom navigation). Țineți cont de faptul că acum depinde din nou de dumneavoastră să faceți bolusuri pentru mese.
+Puteți debifa casetele **Automatizărilor** legate de **FCL**, să reveniți la bolusarea meselor și să introduceți din nou carbohidrații. Dacă ați eliminat butoanele **Insulină** sau **Calculator** de pe ecranul principal, adăugați-le înapoi în configurația [barei de instrumente QuickLaunch](#quicklaunch) (ele rămân întotdeauna disponibile sub **Tratamente** în navigarea de jos). Țineți cont de faptul că acum depinde din nou de dumneavoastră să faceți bolusuri pentru mese.
 
 Poate fi un lucru înțelept să faceți **FCL** doar pentru mese (intervale orare) unde **Automatizările** sunt complet definite și bifate, și să le debifați pe acelea pentru celelalte momente de masă când doriți să faceți **HCL** (sau nu ați definit încă nimic, în perioada dumneavoastră de tranziție).
 
@@ -313,27 +313,27 @@ De exemplu, este perfect posibil, fără pași suplimentari după ce **Automatiz
     - Încercați un aperitiv sau o supă cu câteva minute înainte de începerea mesei
 - SMB sunt prea slabe
     - Verificați ordinea **Automatizărilor** (spre exemplu, delta mare înainte de delta mic)
-    - Check (real-time) in the **APS** plugin screen whether hourly profile basal and set minutes (max 120) limit allowed SMB size
-    - Check (real-time) in the **APS** plugin screen whether %profile must  be set bigger
+    - Verificați (în timp real) în ecranul modulului **APS** dacă bazala orară din profil și numărul de minute stabilit (max 120) limitează dimensiunea permisă a SMB
+    - Verificați (în timp real) în ecranul modulului **APS** dacă procentul profilului trebuie mărit
 - Dacă toate setările sunt la limită, atunci s-ar putea să fie nevoie să trăiți cu acea hiperglicemie temporară, sau să vă ajustați dieta.
-> If you are ready to test a dev build, [Auto ISF](#Open-APS-features-auto-isf) also allows further expanded SMB sizes. Unii utilizatori recurg și la utilizarea unui mic pre-bolus în "FCL". Totuși, acest lucru interferează cu modul în care se comportă curba glicemiei și, prin urmare, detectarea creșterilor și a declanșării **SMB**, și, prin urmare, nu este ușor de pus în aplicare în general cu un beneficiu concret.
+> Dacă sunteți gata să testați o versiune dev, [Auto ISF](#Open-APS-features-auto-isf) permite și dimensiuni SMB extinse suplimentar. Unii utilizatori recurg și la utilizarea unui mic pre-bolus în "FCL". Totuși, acest lucru interferează cu modul în care se comportă curba glicemiei și, prin urmare, detectarea creșterilor și a declanșării **SMB**, și, prin urmare, nu este ușor de pus în aplicare în general cu un beneficiu concret.
 - O observație importantă a utilizatorilor-pilot a fost, faptul că modul în care curbele glicemiei și IOB-ului se prezintă înainte de masă contează foarte mult în ceea ce privește modul în care se atinge vârful de la carbohidrați: O coborâre (spre exemplu, către o țintă temporară mănânc în curând ), acumularea de IOB, și înclinarea deja către o accelerare pozitivă puternică pare foarte utilă pentru a menține vârfurile glicemice la un nivel scăzut.
 
 ### Glicemia scade prea mult
 
 - Mesele sunt recunoscute în mod eronat
     - Verificați dacă ați putea seta delta mai mari pentru a declanșa primul **SMB**
-    - Click “User action” in the related Automation, so in the future you can ad hoc decide to block execution of the Automation if not meal-related
+    - Bifați „Acțiunea utilizatorului” în automatizarea respectivă, pentru ca în viitor să puteți decide de la caz la caz să blocați executarea automatizării dacă nu este legată de o masă
     - Pentru a preveni gustările să declanșeze **SMB** ca la o masă, setați o țintă temporară>100 când luați gustări (așa cum ați face oricum în timpul activităților sportive și pentru gustările anti-hipoglicemie)
 - SMB livrează în general prea multă insulină
-    - Check (real-time) in the **APS** plugin screen whether **SMB max range extension** must be set smaller
-    - Check (real-time) in the **APS** plugin screen whether **Percentage Profile** must  be set smaller
+    - Verificați (în timp real) în ecranul modulului **APS** dacă **Extensia maximă a intervalului SMB** trebuie micșorată
+    - Verificați (în timp real) în ecranul modulului **APS** dacă **Procentajul profilului** trebuie micșorat
     - Raportul livrării SMB poate fi probabil mai mic. Notă: în acest caz, funcționează pentru toate **SMB** (toate intervalele orare),
 - Probleme cu "coada" de insulină după mese
     - Este posibil să fie nevoie să luați o gustare (dacă vedeți o predicție de hipoglicemie) sau tablete de glucoză (dacă sunteți deja în zona de hipoglicemie). Dar țineți cont că carbohidrații necesari, de care v-ar spune bucla la un moment dat, sunt foarte probabil exagerați, deoarece bucla nu are absolut nicio informație despre cantitatea de carbohidrați (în timp ce dumneavoastră puteți ghici câți ar mai fi, inclusiv din grăsimi și proteine) care încă așteaptă să fie absorbită.
     - O informație valoroasă ar fi dacă problema își are originea în cea mai mare parte încă din faza de creștere a glicemiei. Atunci stabilirea unui iobTH mai mic ar putea fi un remediu facil.
     - Dacă nevoia de carbohidrați suplimentari apare des, notați câte grame au fost necesare (fără să numărați ce ați luat în cele din urmă în plus și a necesitat din nou insulină suplimentară).  Apoi folosiți valoarea IC din profil pentru a estima cu câtă insulină mai puțin ar fi trebuit să administreze **SMB** și folosiți această informație la ajustare (privind **Procentajul profilului** din **Automatizări** sau poate și iobTH setat). Acest lucru se poate referi la **SMB** date când glicemia era mare, sau și la **SMB** din timpul creșterii **glicemiei**.
-    - S-ar putea să trebuiască pur și simplu să acceptați vârfuri mai mari de **glicemie** pentru a nu face hipoglicemie. Or change diet to something with lower amounts of carbs, and higher amount of protein and fats.
+    - S-ar putea să trebuiască pur și simplu să acceptați vârfuri mai mari de **glicemie** pentru a nu face hipoglicemie. Sau schimbați dieta într-una cu cantități mai mici de carbohidrați și cantități mai mari de proteine și grăsimi.
 
 
 ### Mai multe informații

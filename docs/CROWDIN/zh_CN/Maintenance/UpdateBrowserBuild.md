@@ -72,10 +72,10 @@
 
 ![Run Workflow](../images/update/CI/GitHubActions2.png)
 
-5. 分支保持为 master。 In **Select AAPS Version**, check that **4.0.1**, the newest version at the top of the list, is selected. 如果您的复刻不是最新的，预先选中的会是一个较旧的版本：如果您不修改表单就直接运行工作流，就会重新构建那个旧版本，您的应用不会得到更新。选择[变体](#browserbuild-variant)（fullRelease），然后点击 Run workflow。
+5. 分支保持为 master。在 **Select AAPS Version** 中，检查是否选中了列表最上面的最新版本 **4.0.1**。如果您的复刻不是最新的，预先选中的会是一个较旧的版本：如果您不修改表单就直接运行工作流，就会重新构建那个旧版本，您的应用不会得到更新。选择[变体](#browserbuild-variant)（fullRelease），然后点击 Run workflow。
 
    ```{note}
-   版本列表是您复刻中的工作流的一部分。 If **4.0.1** is missing, your fork is not synchronized yet: go back to [Update your GitHub repository](#Update-to-new-version-update-your-repo).
+   版本列表是您复刻中的工作流的一部分。如果没有 **4.0.1**，说明您的复刻还没有同步：请返回[更新您的 GitHub 仓库](#Update-to-new-version-update-your-repo)。
    ```
 
 
@@ -111,4 +111,4 @@
 
 然后检查您的问题是否已有说明：如果您用 **AAPS Builder** 构建，请参见 [AAPS Builder 故障排除](#aaps-builder-troubleshooting)，否则请参见[浏览器构建：故障排除](#aaps-ci-troubleshooting)。
 
-If you need further help, please reach out to other **AAPS** users on [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) or [Discord](https://discord.gg/4fQUWHZ4Mw).
+如需更多帮助，请通过 [Facebook](https://www.facebook.com/groups/AndroidAPSUsers) 或 [Discord](https://discord.gg/4fQUWHZ4Mw) 联系其他 **AAPS** 用户。

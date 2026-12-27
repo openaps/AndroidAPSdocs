@@ -13,51 +13,51 @@ Ceasurile inteligente devin din ce în ce mai utilizate cu **AAPS** _ambele_ pen
 
 Ceasurile inteligente - în funcție de model - pot fi utilizate în multe moduri diferite cu **AAPS**. Acestea pot fi folosite pentru a controla total sau parțial **AAPS** sau pur și simplu pentru a verifica nivelurile de glicemie, insulina la bord și alți parametri.
 
-Integrating a smartwatch with **AAPS** can be useful in many situations, including driving a car or (motor) bike and during exercise. Some people feel that looking at a watch (in a meeting, party, dinner table etc.) is more discreet than looking at a phone. From a security perspective, a smartwatch can also be beneficial while on the move, enabling the user to keep their **AAPS** phone stored out of sight (like inside a bag), while still using the smartwatch for remote control.
+Integrarea unui ceas inteligent cu **AAPS** poate fi utilă în multe situații, inclusiv la condusul unei mașini sau al unei motociclete/biciclete și în timpul exercițiilor fizice. Unele persoane consideră că a te uita la un ceas (într-o ședință, la o petrecere, la masă etc.) este mai discret decât a te uita la telefon. Din perspectiva securității, un ceas inteligent poate fi util și în deplasare, permițând utilizatorului să țină telefonul cu **AAPS** ascuns (de exemplu într-o geantă), folosind în continuare ceasul inteligent pentru controlul de la distanță.
 
 ## Avantajele specifice pentru părinți/îngrijitori ce folosesc **AAPS**
 
-Pentru un copil, dacă telefonul său cu **AAPS** este în apropiere, un îngrijitor poate folosi un ceas inteligent pentru a monitoriza sau a face modificări fără să folosească telefonul cu **AAPS**. This can be useful, for example, if the **AAPS** phone is hidden away in a pump belt.
+Pentru un copil, dacă telefonul său cu **AAPS** este în apropiere, un îngrijitor poate folosi un ceas inteligent pentru a monitoriza sau a face modificări fără să folosească telefonul cu **AAPS**. Acest lucru poate fi util, de exemplu, dacă telefonul cu **AAPS** este ascuns într-o curea pentru pompă.
 
-A smartwatch can be used either _in addition_ to, or as an _alternative_ to the PHONE-based options for remote control or [following only](../RemoteFeatures/FollowingOnly.md).
+Un ceas inteligent poate fi folosit fie _în plus față de_, fie ca _alternativă la_ opțiunile bazate pe TELEFON pentru controlul de la distanță sau pentru [doar urmărire](../RemoteFeatures/FollowingOnly.md).
 
-Additionally, unlike parent/caregiver follower phones (which rely on the mobile network or Wi-Fi connection), Bluetooth connected smartwatches can be useful in remote locations, like a cave, in a boat, or half-way up a mountain. Dacă ambele dispozitive (telefonul cu **AAPS** și ceasul inteligent) sunt în aceeași rețea Wi-Fi, pot folosi și Wi-Fi.
+În plus, spre deosebire de telefoanele urmăritorilor (părinte/îngrijitor), care depind de rețeaua mobilă sau de conexiunea Wi-Fi, ceasurile inteligente conectate prin Bluetooth pot fi utile în locuri izolate, cum ar fi o peșteră, o barcă sau la jumătatea unui munte. Dacă ambele dispozitive (telefonul cu **AAPS** și ceasul inteligent) sunt în aceeași rețea Wi-Fi, pot folosi și Wi-Fi.
 
-## Different types of Smartwatch-AAPS interactions
+## Tipuri diferite de interacțiune între ceasul inteligent și AAPS
 
-There are currently five main ways in which smartwatches are used in conjunction with **AAPS**. Acestea sunt prezentate în tabelul de mai jos: 
+În prezent există cinci moduri principale în care ceasurile inteligente sunt folosite împreună cu **AAPS**. Acestea sunt prezentate în tabelul de mai jos: 
 
-| Configurarea ceasului          | Funcții                                        | Cerințe                                                                                                                                                                                                                                                                                                             |
-| ------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Independent                    | AAPS fără telefon                              | Ceas inteligent cu Android complet (verificați versiunea minimă de Android)</br> Rulează **app-fullRelease**                                                                                                                                                                                                        |
-| Control complet de la distanță | Majoritatea funcțiilor AAPS                    | Android **Wear OS** watch (check Android/API)</br>Running **wear-fullRelease**                                                                                                                                                                                                                                      |
-| Control de la distanță         | AAPSClient functions                           | Android **Wear OS** watch (check Android/API)</br>Running **[wear-aapsclientRelease](https://github.com/nightscout/AndroidAPS/releases)**                                                                                                                                                                           |
-| Control de la distanță         | Unele funcții AAPSClient                       | Garmin watches</br>(older Samsung Tizen and Fitbit setups only, not recommended)</br>See below.                                                                                                                                                                                                                     |
-| Afișaj                         | Glucose, trend, IOB, COB, loop and pump status | Many smartwatches, through a companion app on the **AAPS** phone fed by the [External Companion Apps](#watches-external-companion-apps) broadcast: [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi, Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS), G-Watch</br>See below. |
+| Configurarea ceasului          | Funcții                                                 | Cerințe                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Independent                    | AAPS fără telefon                                       | Ceas inteligent cu Android complet (verificați versiunea minimă de Android)</br> Rulează **app-fullRelease**                                                                                                                                                                                                                                              |
+| Control complet de la distanță | Majoritatea funcțiilor AAPS                             | Ceas **Wear OS** Android (verificați Android/API)</br>Rulează **wear-fullRelease**                                                                                                                                                                                                                                                                        |
+| Control de la distanță         | Funcții AAPSClient                                      | Ceas **Wear OS** Android (verificați Android/API)</br>Rulează **[wear-aapsclientRelease](https://github.com/nightscout/AndroidAPS/releases)**                                                                                                                                                                                                             |
+| Control de la distanță         | Unele funcții AAPSClient                                | Ceasuri Garmin</br>(doar configurații mai vechi Samsung Tizen și Fitbit, nerecomandate)</br>Vezi mai jos.                                                                                                                                                                                                                                                 |
+| Afișaj                         | Glicemie, tendință, IOB, COB, starea buclei și a pompei | Multe ceasuri inteligente, printr-o aplicație companion de pe telefonul cu **AAPS**, alimentată de transmisia [Aplicațiilor tip companion externe](#watches-external-companion-apps): [WatchDrip+](https://bigdigital.home.blog/) (Xiaomi, Amazfit), [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) (Wear OS), G-Watch</br>Vezi mai jos. |
 
-## Before you buy a smartwatch…
+## Înainte de a cumpăra un ceas inteligent…
 
-The exact model of smartwatch you buy depends on the desired function(s). You may find useful information on the [Phones page](#Phones-list-of-tested-phones), including a list of tested phones that also contains some smartwatches.
+Modelul exact de ceas inteligent pe care îl cumpărați depinde de funcțiile dorite. Puteți găsi informații utile pe [pagina Telefoane](#Phones-list-of-tested-phones), inclusiv o listă de telefoane testate care conține și unele ceasuri inteligente.
 
-Popular watch brands include Samsung Galaxy, Garmin, Fossil and Mi band. The different options summarized in the Table above are explained in more detail below, to help you decide which smartwatch is right for your situation.
+Mărcile populare de ceasuri includ Samsung Galaxy, Garmin, Fossil și Mi band. Opțiunile diferite rezumate în tabelul de mai sus sunt explicate mai detaliat mai jos, pentru a vă ajuta să decideți ce ceas inteligent se potrivește situației dumneavoastră.
 
-If you are integrating a smartwatch with **AAPS** on a phone with the intention to remotely interact with **AAPS**, you also need to consider if the two devices are compatible with each other, particularly if you have an older, or an unusual phone.
+Dacă integrați un ceas inteligent cu **AAPS** de pe un telefon cu intenția de a interacționa de la distanță cu **AAPS**, trebuie să luați în considerare și dacă cele două dispozitive sunt compatibile între ele, mai ales dacă aveți un telefon mai vechi sau neobișnuit.
 
-In general, if you only want to follow glucose numbers and not interact with **AAPS**, there are a wider range of affordable and simpler watches you can use.
+În general, dacă doriți doar să urmăriți valorile glicemiei și nu să interacționați cu **AAPS**, puteți folosi o gamă mai largă de ceasuri accesibile și mai simple.
 
-The best way to choose a smartwatch is to search for "watch" posts on either Discord or Facebook **AAPS** groups. Have a read of others' experiences, and post any specific questions if your query isn't answered by older posts.
+Cea mai bună metodă de a alege un ceas inteligent este să căutați postări despre „watch” (ceas) în grupurile **AAPS** de pe Discord sau Facebook. Citiți experiențele altora și postați întrebările dumneavoastră specifice dacă nu găsiți răspunsul în postările mai vechi.
 
 ## Android complet
 
-It sounds like an attractive option, right? Totuși, în prezent, doar câțiva entuziaști experimentează cu **AAPS** pe un ceas independent. There are a limited number of smartwatches with a reasonable interface which also work well with standalone use of **AAPS** and your CGM app. Popular models include the LEMFO LEM 15 Pro and 16. You will need to load the watch with the **AAPS** "full" apk (the apk which is usually installed on a smartphone) rather than the **AAPS** "wear" apk.
+Sună ca o opțiune atractivă, nu-i așa? Totuși, în prezent, doar câțiva entuziaști experimentează cu **AAPS** pe un ceas independent. Există un număr limitat de ceasuri inteligente cu o interfață rezonabilă, care funcționează bine și cu utilizarea independentă a **AAPS** și a aplicației dumneavoastră CGM. Modelele populare includ LEMFO LEM 15 Pro și 16. Va trebui să încărcați pe ceas apk-ul „full” **AAPS** (apk-ul care se instalează de obicei pe un telefon inteligent), nu apk-ul „wear” **AAPS**.
 
-While there is no clear specification which helps you to know if a watch will work well for standalone **AAPS** use, the following parameters will help:
+Deși nu există o specificație clară care să indice dacă un ceas va funcționa bine pentru utilizarea independentă a **AAPS**, următorii parametri vă pot ajuta:
 
-1)  Android 12 sau mai nou. 2)  Being able to take the watchface off “square” mode to make text larger and easier to read. 3)  Very good battery life. 4)  Good Bluetooth range.
+1)  Android 12 sau mai nou. 2)  Posibilitatea de a scoate fața ceasului din modul „pătrat”, pentru ca textul să fie mai mare și mai ușor de citit. 3)  Autonomie foarte bună a bateriei. 4)  Rază bună Bluetooth.
 
-Most of the frustrations of standalone **AAPS** watches come from interacting with a tiny screen, and the fact that the current AAPS full app interface has not been designed for a watch. You may prefer to use a stylus to edit **AAPS** settings on the watch, due to the restricted screen size, and some AAPS buttons may not be visible on the watch screen.
+Majoritatea frustrărilor legate de ceasurile cu **AAPS** independent provin din interacțiunea cu un ecran foarte mic și din faptul că interfața actuală a aplicației AAPS complete nu a fost proiectată pentru un ceas. Din cauza dimensiunii reduse a ecranului, este posibil să preferați să folosiți un stylus pentru a modifica setările **AAPS** pe ceas, iar unele butoane AAPS s-ar putea să nu fie vizibile pe ecranul ceasului.
 
-Additional challenges are that it is hard to get sufficient battery life, and watches with sufficient battery are often bulky and thick. Users report fighting with the OS and power-saving settings, difficulty in starting sensors on the watch, poor Bluetooth range (for maintaining connection with both the sensor and pump) and questionable water resistance. Examples are shown in the photos below.
+Alte dificultăți sunt că este greu de obținut o autonomie suficientă a bateriei, iar ceasurile cu baterie suficientă sunt adesea voluminoase și groase. Utilizatorii raportează probleme cu sistemul de operare și cu setările de economisire a energiei, dificultăți la pornirea senzorilor pe ceas, rază Bluetooth slabă (pentru menținerea conexiunii atât cu senzorul, cât și cu pompa) și rezistență la apă îndoielnică. Exemple sunt prezentate în fotografiile de mai jos.
 
 ![imagine](../images/watches/watch_standalone_aaps_and_xdrip.png)
 
@@ -65,70 +65,70 @@ Dacă doriți să configurați un ceas independent, citiți postările și comen
 
 ## Wear OS
 
-**AAPS** code contains an app extension that can be installed on [**Wear OS** smartwatches](https://wearos.google.com/#oem-carousel).
+Codul **AAPS** conține o extensie de aplicație care poate fi instalată pe [ceasuri inteligente **Wear OS**](https://wearos.google.com/#oem-carousel).
 
-![Configuration > Communication with Wear enabled](../images/v4/Configuration/configuration_communication_wear.png)
+![Configurație > Comunicare cu Ceas activată](../images/v4/Configuration/configuration_communication_wear.png)
 
-Verify your smartwatch satisfies **AAPS** [prerequisites](#maintenance-android-version-aaps-version).
+Verificați dacă ceasul dumneavoastră inteligent îndeplinește [cerințele](#maintenance-android-version-aaps-version) **AAPS**.
 
 ### Ce _este_ Wear OS?
 
-The first three smartwatch options require the smartwatch to have **Wear OS** installed.
+Primele trei opțiuni de ceas inteligent necesită ca ceasul să aibă instalat **Wear OS**.
 
-**Wear OS** este sistemul de operare care rulează pe unele ceasuri inteligente Android moderne. If the description of the smartwatch indicates only _compatibility_ with Android and iOS - it does not mean it is running Wear OS. It may be some other sort of Vendor specific operating system which is not compatible with **AAPS**. To support installation and use of any version of **AAPS** or **AAPSClient**, a smartwatch must be running **Wear OS 3.0, 3.2 or 3.5** (Android 11, API level 30) **or newer**. Each Wear OS release follows the Android version it is based on: **Wear OS 3** is Android 11 (API level 30), **Wear OS 4** is Android 13 (API level 33), **Wear OS 5** is Android 14 (API level 34) and **Wear OS 6** is Android 16 (API level 36). Ceasurile cu Wear OS 2 nu pot rula **AAPS**.
+**Wear OS** este sistemul de operare care rulează pe unele ceasuri inteligente Android moderne. Dacă descrierea ceasului inteligent indică doar _compatibilitate_ cu Android și iOS, asta nu înseamnă că rulează Wear OS. Poate fi un alt sistem de operare specific producătorului, care nu este compatibil cu **AAPS**. Pentru a permite instalarea și utilizarea oricărei versiuni de **AAPS** sau **AAPSClient**, ceasul inteligent trebuie să ruleze **Wear OS 3.0, 3.2 sau 3.5** (Android 11, nivel API 30) **sau o versiune mai nouă**. Fiecare versiune Wear OS urmează versiunea de Android pe care se bazează: **Wear OS 3** este Android 11 (nivel API 30), **Wear OS 4** este Android 13 (nivel API 33), **Wear OS 5** este Android 14 (nivel API 34), iar **Wear OS 6** este Android 16 (nivel API 36). Ceasurile cu Wear OS 2 nu pot rula **AAPS**.
 
-If you install **AAPS** wear.apk on a **Wear OS** watch, there are a range of different custom **AAPS** watchfaces which can be selected. Alternatively, you can use a standard smartphone watchface, with your **AAPS** information included in small tiles known as “complications” on the face. A complication is any feature that is displayed on a watchface in addition to the time.
+Dacă instalați wear.apk **AAPS** pe un ceas **Wear OS**, puteți selecta dintr-o serie de fețe de ceas **AAPS** personalizate. Alternativ, puteți folosi o față de ceas standard pentru telefon, cu informațiile dumneavoastră **AAPS** incluse în mici plăci numite „complicații” pe fața ceasului. O complicație este orice element afișat pe fața ceasului în plus față de oră.
 
 ```{note}
-Recent **Wear OS** changes progressively break the custom **AAPS** watchfaces (the higher the Wear OS version, the more severe), although **complications** keep working. Before buying or updating a watch, read [Wear OS watch face changes](#wearos-watchface-changes).
+Modificările recente ale **Wear OS** strică progresiv fețele de ceas personalizate **AAPS** (cu cât versiunea Wear OS este mai nouă, cu atât mai grav), deși **complicațiile** continuă să funcționeze. Înainte de a cumpăra sau actualiza un ceas, citiți [Modificările fețelor de ceas Wear OS](#wearos-watchface-changes).
 ```
 
 
 ### Cum ar putea arăta ceasul meu inteligent?
 
-After [installing **AAPS** onto your watch](../WearOS/WearOsSmartwatch.md), you will automatically be able to select your preferred watchface from these **AAPS**-dedicated watchfaces. On most watches, you simply long-press on the home screen until the screen shrinks and swipe right to select an alternative screen:
+După ce [instalați **AAPS** pe ceas](../WearOS/WearOsSmartwatch.md), veți putea selecta automat fața de ceas preferată dintre aceste fețe de ceas dedicate **AAPS**. Pe majoritatea ceasurilor, apăsați lung pe ecranul principal până când ecranul se micșorează, apoi glisați spre dreapta pentru a selecta un alt ecran:
 
 ![imagine](../images/watches/watchfaces_aaps_selection.png)
 
-These are the basic screens embedded in **AAPS**, there are [more watchfaces](#WearOS_changing-to-AAPS-watchface) and you can also use [complications](#Watchfaces-complications).
+Acestea sunt ecranele de bază integrate în **AAPS**; există [mai multe fețe de ceas](#WearOS_changing-to-AAPS-watchface) și puteți folosi și [complicații](#Watchfaces-complications).
 
-### How would I operate a Wear OS watch from day-to-day?
+### Cum aș folosi un ceas Wear OS zi de zi?
 
-Further details about the watchfaces, and day-to-day use, including how to make (and share) your own customized watchface, can be found in the section [Operation of Wear AAPS on a Smartwatch](../WearOS/WearOsSmartwatch.md).
+Mai multe detalii despre fețele de ceas și utilizarea zilnică, inclusiv despre cum să creați (și să partajați) propria față de ceas personalizată, găsiți în secțiunea [Operarea AAPS Wear pe un ceas inteligent](../WearOS/WearOsSmartwatch.md).
 
 (Watchfaces-tizen)= (watches-external-companion-apps)=
 
 ## Aplicații tip companion externe
 
-**AAPS** can broadcast its status to other apps installed on the same phone: glucose and trend, IOB, COB, basal and temp basal, profile name, loop status, phone and pump battery, reservoir level and bolus progress. Several watch companion apps read this broadcast and display the data on watches that **AAPS** does not support directly. To send the data, enable **External Companion Apps** in **Configuration** > **Communication** (see [External Companion Apps](#external-companion-apps) on the Configuration page). The broadcast is sent with each new reading and cannot be requested: a refresh button in the companion app has no effect on **AAPS**.
+**AAPS** poate transmite starea sa către alte aplicații instalate pe același telefon: glicemia și tendința, IOB, COB, bazala și bazala temporară, numele profilului, starea buclei, bateria telefonului și a pompei, nivelul rezervorului și progresul bolusului. Mai multe aplicații companion pentru ceas citesc această transmisie și afișează datele pe ceasuri pe care **AAPS** nu le acceptă direct. Pentru a trimite datele, activați **Aplicații tip companion externe** în **Configurație** > **Comunicare** (consultați [Aplicații tip companion externe](#external-companion-apps) în pagina Configurație). Transmisia este trimisă la fiecare valoare nouă și nu poate fi solicitată: un buton de reîmprospătare din aplicația companion nu are niciun efect asupra **AAPS**.
 
 ![Configurație > Comunicare: cardul Aplicații tip companion externe](../images/v4/Configuration/configuration_external_companion_apps.png)
 
-Companion apps known to use this broadcast:
+Aplicații companion cunoscute că folosesc această transmisie:
 
-- [WatchDrip+](https://bigdigital.home.blog/) for Xiaomi and Amazfit watches, see [Xiaomi and Amazfit watches](#watches-xiaomi-amazfit) below.
-- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) for Wear OS watches, as a complication or a widget. It is a useful fallback on Wear OS versions where the **AAPS** watchfaces are unreliable, see [Set up AAPS on your Wear OS watch](../WearOS/WearOsSmartwatch.md). Its companion app GlucoDataAuto shows the same data in a car with Android Auto.
-- [G-Watch app](https://play.google.com/store/apps/details?id=sk.trupici.g_watch) for Samsung Tizen watches, and its later Wear OS port. In earlier **AAPS** versions the plugin was named **Samsung Tizen** after this app.
+- [WatchDrip+](https://bigdigital.home.blog/) pentru ceasurile Xiaomi și Amazfit, consultați mai jos [Ceasuri Xiaomi și Amazfit](#watches-xiaomi-amazfit).
+- [GlucoDataHandler](https://github.com/pachi81/GlucoDataHandler) pentru ceasuri Wear OS, ca complicație sau widget. Este o soluție de rezervă utilă pe versiunile Wear OS în care fețele de ceas **AAPS** nu sunt fiabile, consultați [Configurarea AAPS pe ceasul dumneavoastră Wear OS](../WearOS/WearOsSmartwatch.md). Aplicația sa companion GlucoDataAuto afișează aceleași date în mașină, cu Android Auto.
+- [Aplicația G-Watch](https://play.google.com/store/apps/details?id=sk.trupici.g_watch) pentru ceasuri Samsung Tizen și versiunea sa ulterioară pentru Wear OS. În versiunile anterioare ale **AAPS**, pluginul se numea **Samsung Tizen**, după această aplicație.
 
 ```{warning}
-The **G-Watch app** and its **Wear OS** port are no longer maintained, and Samsung has moved its smartwatches from Tizen to Wear OS. G-Watch is only relevant for existing, older setups and is not recommended for a new installation. Check the dedicated [Facebook group](https://www.facebook.com/groups/gwatchapp) for the latest news.
+**Aplicația G-Watch** și versiunea sa pentru **Wear OS** nu mai sunt întreținute, iar Samsung a trecut ceasurile sale inteligente de la Tizen la Wear OS. G-Watch este relevant doar pentru configurații existente, mai vechi, și nu este recomandat pentru o instalare nouă. Consultați [grupul de Facebook](https://www.facebook.com/groups/gwatchapp) dedicat pentru ultimele noutăți.
 ```
 
 (Watchfaces-garmin)=
 
 ## Garmin
 
-There are some watch faces for Garmin that integrate with [AAPS](https://apps.garmin.com/search?keywords=androidaps), on the Garmin ConnectIQ store.
+Există câteva fețe de ceas pentru Garmin care se integrează cu [AAPS](https://apps.garmin.com/search?keywords=androidaps), în magazinul Garmin ConnectIQ.
 
 ![Configurație > Comunicare: cardul Garmin](../images/v4/Configuration/configuration_garmin.png)
 
-[AAPS Glucose Watch](https://apps.garmin.com/apps/3d163641-8b13-456e-84c3-470ecd781fb1) integrates directly with **AAPS**. It shows loop status data (insulin on board, temporary basal) in addition to glucose readings and sends heart rate readings to **AAPS**. It is available in the ConnectIQ store; enable the **Garmin** plugin in **Configuration → Communication**. ![AAPS Glucose Watch watchface with numbered fields](../images/watches/Garmin_WF-annotated.png)
+[AAPS Glucose Watch](https://apps.garmin.com/apps/3d163641-8b13-456e-84c3-470ecd781fb1) se integrează direct cu **AAPS**. Afișează datele despre starea buclei (insulină activă, bazală temporară) pe lângă valorile glicemiei și trimite către **AAPS** valorile pulsului. Este disponibilă în magazinul ConnectIQ; activați pluginul **Garmin** în **Configurație → Comunicare**. ![Fața de ceas AAPS Glucose Watch cu câmpuri numerotate](../images/watches/Garmin_WF-annotated.png)
 
-1. Highest and lowest glucose values on the graph
-2. Glucose change per minute
-3. Insulin on board (IOB)
-4. Time since the last glucose reading (minutes:seconds)
-5. Temporary basal rate, as a percentage of the profile basal rate
+1. Cea mai mare și cea mai mică valoare a glicemiei pe grafic
+2. Variația glicemiei pe minut
+3. Insulină activă (IOB)
+4. Timpul scurs de la ultima valoare a glicemiei (minute:secunde)
+5. Rata bazală temporară, ca procent din rata bazală a profilului
 6. Graficul glicemiei din ultimele 2 ore
 7. Valoarea curentă a glicemiei
 
@@ -137,61 +137,61 @@ There are some watch faces for Garmin that integrate with [AAPS](https://apps.ga
 ## Fitbit
 
 ```{warning}
-Google is moving Fitbit into Google Health and is removing third-party apps and watch faces from Fitbit watches in the EU. Fitbit watchfaces are therefore **no longer a recommended option**, and buying a Fitbit for use with **AAPS** is not recommended.
+Google mută Fitbit în Google Health și elimină aplicațiile și fețele de ceas ale terților de pe ceasurile Fitbit din UE. Prin urmare, fețele de ceas Fitbit **nu mai sunt o opțiune recomandată**, iar cumpărarea unui Fitbit pentru utilizarea cu **AAPS** nu este recomandată.
 ```
 
-For existing Fitbit watches, the [Nightscout webpages](https://nightscout.github.io/nightscout/wearable/#fitbit) list some monitoring-only options, such as [Glance](https://glancewatchface.com/). These are third-party watchfaces too, so the same EU restriction applies.
+Pentru ceasurile Fitbit existente, [paginile web Nightscout](https://nightscout.github.io/nightscout/wearable/#fitbit) enumeră unele opțiuni doar pentru monitorizare, cum ar fi [Glance](https://glancewatchface.com/). Acestea sunt, de asemenea, fețe de ceas ale terților, deci se aplică aceeași restricție din UE.
 
 ## Doar urmărire
 
-These smartwatches will reflect some **AAPS** information, some will require other apps.
+Aceste ceasuri inteligente vor afișa unele informații din **AAPS**; unele vor necesita alte aplicații.
 
-There are a wide range of affordable smartwatches which can provide display only. If you are using Nightscout, then a good overview of all the options is [here](https://nightscout.github.io/nightscout/wearable/#)
+Există o gamă largă de ceasuri inteligente accesibile care pot oferi doar afișare. Dacă folosiți Nightscout, o bună prezentare generală a tuturor opțiunilor se găsește [aici](https://nightscout.github.io/nightscout/wearable/#)
 
-Here below some of the follow-only watch options popular with **AAPS** users:
+Mai jos sunt câteva dintre opțiunile de ceasuri doar pentru urmărire, populare printre utilizatorii **AAPS**:
 
 (watches-xiaomi-amazfit)=
 ### Ceasuri Xiaomi și Amazfit
 
-**WatchDrip+** is a community-developed companion app that displays glucose and loop data on various smartwatch models, mostly Xiaomi (_e.g._ Mi Band) and Amazfit brands:
+**WatchDrip+** este o aplicație companion dezvoltată de comunitate, care afișează datele despre glicemie și buclă pe diverse modele de ceasuri inteligente, în special mărcile Xiaomi (_de ex._ Mi Band) și Amazfit:
 
 ![imagine](../images/watches/watch_watchdrip_plus.png)
 
-Since version 0.5, **WatchDrip+** reads its data directly from **AAPS**, without xDrip+ as a relay. Pe telefonul cu **AAPS**:
+Începând cu versiunea 0.5, **WatchDrip+** citește datele direct din **AAPS**, fără xDrip+ ca releu. Pe telefonul cu **AAPS**:
 
-1. Enable **External Companion Apps** in **Configuration** > **Communication**, see [above](#watches-external-companion-apps). It provides the current glucose, delta, trend arrow, IOB and pump status.
-2. Enable the **xDrip** plugin in **Configuration** > **Communication** and turn on **Send status to xDrip+** in its settings. It provides the IOB/COB status line, and the glucose graph on the watch fills in after a few readings.
-3. If xDrip+ is installed on the phone, disable its **Broadcast Service API** (xDrip+ > Settings > Inter-app settings) so that the watch does not receive the data twice. If xDrip+ was only relaying data to the watch, you can uninstall it.
+1. Activați **Aplicații tip companion externe** în **Configurație** > **Comunicare**, consultați [mai sus](#watches-external-companion-apps). Oferă glicemia curentă, diferența, săgeata de tendință, IOB și starea pompei.
+2. Activați pluginul **xDrip** în **Configurație** > **Comunicare** și activați **Trimiteți starea către xDrip+** în setările sale. Oferă linia de stare IOB/COB, iar graficul glicemiei de pe ceas se completează după câteva valori.
+3. Dacă xDrip+ este instalat pe telefon, dezactivați **Broadcast Service API** (xDrip+ > Settings > Inter-app settings), astfel încât ceasul să nu primească datele de două ori. Dacă xDrip+ doar retransmitea datele către ceas, îl puteți dezinstala.
 
-The refresh button of WatchDrip+ has no effect with **AAPS**: the data arrives with each new reading.
+Butonul de reîmprospătare din WatchDrip+ nu are niciun efect cu **AAPS**: datele sosesc la fiecare valoare nouă.
 
 
-You can read more about them, including how to set them up, on the [WatchDrip+ website](https://bigdigital.home.blog/). The advantage of these watches is that they are small and relatively affordable. They are a popular option especially for kids and those with smaller wrists to wear.
+Puteți citi mai multe despre ele, inclusiv despre cum să le configurați, pe [site-ul WatchDrip+](https://bigdigital.home.blog/). Avantajul acestor ceasuri este că sunt mici și relativ accesibile. Sunt o opțiune populară mai ales pentru copii și pentru persoanele cu încheieturi mai mici.
 
-### Pebble watch
+### Ceas Pebble
 
 ![imagine](../images/watches/watch_pebble.png)
 
 ![imagine](../images/watches/watch_pebble_watchface.png)
 
 
-Pebble watches ([now discontinued](https://en.wikipedia.org/wiki/Pebble_(watch))) were on general sale from 2013 to 2016, and may still be available second-hand. Fitbit a preluat activele Pebble. Pebble users can use the Urchin watchface to view Nightscout data. Displayed data options include IOB, currently active temp basal rate and predictions. Dacă folosiți bucla deschisă, puteți folosi IFTTT pentru a crea un applet care, când primește o notificare de la **AAPS**, trimite un SMS sau o notificare pushover.
+Ceasurile Pebble ([acum scoase din producție](https://en.wikipedia.org/wiki/Pebble_(watch))) au fost la vânzare generală din 2013 până în 2016 și este posibil să se mai găsească second-hand. Fitbit a preluat activele Pebble. Utilizatorii Pebble pot folosi fața de ceas Urchin pentru a vedea datele Nightscout. Datele afișate includ IOB, rata bazală temporară activă în prezent și predicțiile. Dacă folosiți bucla deschisă, puteți folosi IFTTT pentru a crea un applet care, când primește o notificare de la **AAPS**, trimite un SMS sau o notificare pushover.
 
 ### [Ceasuri Bluejay](https://bluejay.website/)
 
 
-![BlueJay U3 watch](../images/watches/bluejay_u3.png)
+![Ceas BlueJay U3](../images/watches/bluejay_u3.png)
 
 
-These are unique pieces of technology which can receive glucose data **directly** from the Dexcom transmitter. It is not widely known that Dexcom G6/G7 transmitters actually broadcast the current glucose data on _two_ separate channels, a phone channel and a medical channel. The Bluejay watches can be set to receive glucose data on either channel, so if **AAPS** is using the phone channel, then the Bluejay watches can use the medical channel.
+Acestea sunt echipamente unice, care pot primi datele glicemiei **direct** de la transmițătorul Dexcom. Nu este larg cunoscut faptul că transmițătoarele Dexcom G6/G7 transmit de fapt datele curente ale glicemiei pe _două_ canale separate, un canal pentru telefon și un canal medical. Ceasurile Bluejay pot fi setate să primească datele glicemiei pe oricare canal, deci, dacă **AAPS** folosește canalul pentru telefon, ceasurile Bluejay pot folosi canalul medical.
 
-The key advantage is that the watch is independent of both the phone and the looping system. So, for example, if you disconnect the pump and the **AAPS** phone at the beach or theme park, and are out of range of the **AAPS** phone, you can still get readings from your Dexcom directly to the Bluejay watch.
+Avantajul principal este că ceasul este independent atât de telefon, cât și de sistemul de buclă. Astfel, de exemplu, dacă deconectați pompa și telefonul cu **AAPS** la plajă sau într-un parc de distracții și sunteți în afara razei telefonului cu **AAPS**, puteți primi în continuare valorile de la Dexcom direct pe ceasul Bluejay.
 
-The original **Bluejay GTS** is discontinued and cannot read the Dexcom G7. The later models (U1, then the current **U3**, sold as early access at the time of writing) are full Android watches running xDrip, which collect from the Dexcom G6 and G7 directly. The vendor describes the watch as a research tool, not for medical use. Reported disadvantages are that it does not always pick up a reading every 5 minutes and that the battery needs frequent charging. Check the [Bluejay website](https://bluejay.website/) for the current model and availability.
+Modelul original **Bluejay GTS** este scos din producție și nu poate citi Dexcom G7. Modelele ulterioare (U1, apoi actualul **U3**, vândut în acces anticipat la momentul redactării) sunt ceasuri Android complete care rulează xDrip și colectează date direct de la Dexcom G6 și G7. Producătorul descrie ceasul ca instrument de cercetare, nu pentru uz medical. Dezavantajele raportate sunt că nu preia întotdeauna o valoare la fiecare 5 minute și că bateria trebuie încărcată frecvent. Consultați [site-ul Bluejay](https://bluejay.website/) pentru modelul actual și disponibilitate.
 
-### Apple watch
+### Apple Watch
 
-Check [Nightscout on your watch](https://nightscout.github.io/nightscout/wearable/#).
+Consultați [Nightscout pe ceasul dumneavoastră](https://nightscout.github.io/nightscout/wearable/#).
 
-The Apple watch now supports G7 direct connection and can be used simultaneously with **AAPS**.
+Apple Watch acceptă acum conexiunea directă G7 și poate fi folosit simultan cu **AAPS**.
 

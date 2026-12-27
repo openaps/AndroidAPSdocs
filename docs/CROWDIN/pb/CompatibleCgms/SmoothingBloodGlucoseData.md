@@ -8,7 +8,7 @@ O **AAPS** oferece a opção de suavizar os dados dentro do **AAPS**, em vez de 
 
 ![Configuração > Suavização](../images/v4/Configuration/configuration_smoothing.png)
 
-### Exponential smoothing
+### Suavização exponencial
 
 Em geral, esta é a opção recomendada para começar, porque é a mais agressiva para eliminar o ruído e reescreve o valor mais recente. Porém, veja a tabela abaixo para outras recomendações específicas.
 
@@ -30,7 +30,7 @@ Esta opção usa um modelo estatístico para estimar continuamente o seu valor r
 
 Você também pode mudar o método de suavização automaticamente, por exemplo de acordo com a idade do sensor, com a [ação de Automação](#automations-automation-action) **Alterar suavização**.
 
-|               |   Exponencial   |  Average   | Sem Suavização |
+|               |   Exponencial   |   Média    | Sem Suavização |
 | ------------- |:---------------:|:----------:|:--------------:|
 | G5/G6/ONE     | Se houver ruído |            |  Recomendado   |
 | G7/ONE+/Stelo | Se houver ruído | Se estável |                |
@@ -39,6 +39,6 @@ Os sensores Libre têm ruído e podem precisar de suavização. Ao usar a conex�
 
 | Sensor / Fonte de dados | Juggluco | xDrip direto | xDrip bridge | xDrip aplicativo modificado |
 | ----------------------- |:--------:|:------------:|:------------:|:---------------------------:|
-| Libre 1/14 dias/Pro     |   N/A    |     N/A      |   Average    |             N/A             |
-| Libre 2/2+ (UE)         | Average  |     None     |   Average    |            None             |
-| Libre 2/2+/3/3+         | Average  |     N/A      |     N/A      |            None             |
+| Libre 1/14 dias/Pro     |   N/A    |     N/A      |    Média     |             N/A             |
+| Libre 2/2+ (UE)         |  Média   |    Nenhum    |    Média     |           Nenhum            |
+| Libre 2/2+/3/3+         |  Média   |     N/A      |     N/A      |           Nenhum            |

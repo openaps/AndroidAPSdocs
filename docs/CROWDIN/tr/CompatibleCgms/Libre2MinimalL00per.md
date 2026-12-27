@@ -6,7 +6,7 @@ Bu belgenin sonunda bir tanımlar listesi vardır. Bilmediğiniz bir terim veya 
 
  
 
-## Configuration
+## Konfigürasyon
 
 ### Donanım
 
@@ -57,7 +57,7 @@ Bu belgenin sonunda bir tanımlar listesi vardır. Bilmediğiniz bir terim veya 
   - [*Adım 8: 3 ila 15 dakika arası veri toplama*](#minimallooper-step8)
   - [*Adım 9: Sensörün bağlı olduğunu ve veri gönderdiğini doğrulayın*](#minimallooper-step9)
 
-- *[Notes](#minimallooper-notes)*
+- *[Notlar](#minimallooper-notes)*
 - *[Avantajlar](#minimallooper-advantages)*
 - *[Dezavantajlar](#minimallooper-disadvantages)*
 - <u>*\[Sorun giderme\](#minimallooper-troubleshooting)*</u>
@@ -309,7 +309,7 @@ xDrip ana ekranının sol üstündeki hamburger menüye basın ve **System Statu
 
 (minimallooper-notes)=
 
-### Notes
+### Notlar
 
 - **xDrip'te bağlanma/eşleştirme tamamlandıktan SONRA LL NFC taramalarını kullanma**: NFC taramaları yapabilirsiniz, ancak önce xDrip ile bağlanma/eşleştirme işleminin tamamlanması gerekir. Her zaman xDrip'e bakın ve 5 dakikalık değer zamanına yakın olup olmadığını görün (ör. 4 dakika önce). 5 dakikaya yakınsa yeni BT değerinin gelmesini bekleyin, sonra NFC taramasını yapın. Yanlış zamana denk gelirse xDrip'teki BT işlemini bozar ve BT değerleri alınamaz. Yeniden bağlanıp tekrar veri göndermesi biraz zaman alabilir ve bazen sensörün BT bağlantısı LL tarafından "çalınabilir". Ancak bu BT okumaları arasında bir NFC taraması yapıp hemen ardından uygulamayı devre dışı bırakmakta hiç sorun yaşamadım. LL'nin her seferinde devre dışı bırakılması gerekip gerekmediğinden emin değilim, ama güvende olmak için devre dışı bırakıyorum.
 
@@ -419,7 +419,7 @@ xDrip ana ekranının sol üstündeki hamburger menüye basın ve **System Statu
 
 (minimallooper-troubleshooting)=
 
-### Troubleshooting
+### Sorun giderme
 
 #### Sensör NFC ile taranamıyor
 

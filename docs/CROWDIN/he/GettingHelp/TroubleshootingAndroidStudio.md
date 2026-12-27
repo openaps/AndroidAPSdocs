@@ -133,7 +133,7 @@ git config --global user.email your.email@here.com
 גרסת Gradle JVM התואמת המרבית היא 19.
 ```
 
-Or:
+או:
 
 ```
 Cause: error: invalid source release: 21

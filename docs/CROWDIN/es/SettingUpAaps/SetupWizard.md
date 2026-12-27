@@ -243,8 +243,6 @@ Pulsa «**URL de Nightscout**» e introduce la dirección de tu servidor Nightsc
 
 Pulsa «**Token de acceso de Nightscout**» e introduce el token de acceso de tu servidor Nightscout. Sin este token, el acceso no funcionará. Si todavía no lo tienes, consulta la documentación sobre cómo configurar el servidor de informes.
 
-Deja activado «**Usar WebSockets**» para tener comunicación en tiempo real con Nightscout. Los websockets son **obligatorios** para el control remoto desde **AAPSClient**, en los dos teléfonos.
-
 Por ahora puedes dejar las demás secciones con sus valores predeterminados. Las describimos aquí para que sepas dónde encontrarlas más tarde:
 
 **Opciones de alarmas**: alarmas de Nightscout, anuncios y límites para datos antiguos. Por ahora deja los interruptores desactivados; solo las abrimos para que conozcas las opciones.
@@ -263,18 +261,13 @@ Vuelve a la lista de complementos y pulsa «**SIGUIENTE**» para ir a la siguien
 
 Desde la versión 4 de **AAPS**, los dispositivos cliente con **AAPSClient** se pueden **emparejar** con este teléfono (el **máster**) y controlarlo con comandos firmados enviados a través de Nightscout. Esta es la nueva forma recomendada de controlar **AAPS** a distancia. Consulta [Control máster ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para ver la explicación completa y la configuración.
 
-No tienes que configurar nada en esta pantalla ahora. Puedes emparejar clientes en cualquier momento más tarde desde **Administrar → Clientes autorizados**. Allí añades un cliente con un **código QR** (también configura Nightscout en el cliente) o con un **PIN**, y le das un **rol**.
+No tienes que configurar nada en esta pantalla ahora. Puedes emparejar clientes en cualquier momento más tarde desde **Administrar → Clientes autorizados**. El control de clientes está desactivado hasta que activas allí **Permitir control del cliente**. Después añades un cliente con un **código QR** (también configura Nightscout en el cliente) o con un **PIN**, y le das un **rol**.
 
 - «**Clientes autorizados**»: administra los dispositivos cliente emparejados que pueden controlar este máster.
-- «**Aceptación de datos de Nightscout**»: aceptar tratamientos y datos introducidos directamente en Nightscout (la forma antigua y menos segura) ahora está desactivado por defecto. Abre estos ajustes solo si todavía lo necesitas, _p. ej._ para introducir datos a través de Nightscout o de aplicaciones de terceros.
 
-Cuando el control de clientes ya está activado (siempre en el [Modo sencillo](#preferences-simple-mode)), este teléfono está en [modo reforzado](#client-master-control-hardened-mode): solo acepta cambios de clientes emparejados, así que la pantalla explica el modo reforzado en lugar de ofrecer los ajustes de «**Aceptación de datos de Nightscout**».
+La pantalla también explica qué hace este teléfono con Nightscout: solo toma cambios de otros teléfonos a través del control de clientes, no de la web de Nightscout ni de otras apps, y sube todos sus datos a Nightscout. Para cargar el historial en un teléfono nuevo, usa la **Sincronización completa** en NSClient. Consulta [Qué toma el máster de Nightscout](#client-master-control-hardened-mode).
 
 ![Control de clientes](../images/setup-wizard/Wizard-ClientControl.png)
-
-«**Aceptación de datos de Nightscout**» abre los ajustes de «**Sincronización**», donde cada tipo de datos recibidos de Nightscout tiene su propio interruptor:
-
-![Ajustes de aceptación de datos de Nightscout](../images/setup-wizard/Wizard-ClientControl-Synchronization.png)
 
 Pulsa «**SIGUIENTE**» para ir a la siguiente pantalla.
 
@@ -341,7 +334,7 @@ Hay muchas fuentes disponibles. Desplázate por la lista y selecciona la que usa
 
 ![Fuente de glucosa](../images/setup-wizard/Wizard-BGSource.png)
 
-Cuando seleccionas una fuente, su tarjeta se despliega y muestra dos botones: «**Ajustes**» para ajustar cómo se reciben los datos y «**Abrir complemento**» para abrir la pantalla propia de la fuente. En el ejemplo de abajo está seleccionado **Dexcom (BYODA)**. Algunas fuentes no tienen nada que configurar en este paso, así que normalmente puedes pasar directamente a la siguiente pantalla:
+Cuando seleccionas una fuente, su tarjeta se amplía y muestra «**Abrir complemento**» para abrir la pantalla propia de la fuente. Una fuente que tiene ajustes (por ejemplo **xDrip+** o **BYODA**) también muestra «**Ajustes**». En el ejemplo de abajo está seleccionado **Dexcom (BYODA)**. Algunas fuentes no tienen nada que configurar en este paso, así que normalmente puedes pasar directamente a la siguiente pantalla:
 
 ![Ajustes de la fuente de glucosa](../images/setup-wizard/Wizard-BGSource-Settings.png)
 

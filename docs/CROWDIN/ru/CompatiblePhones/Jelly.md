@@ -37,9 +37,11 @@
 
 ![Jelly_BatterY_1ACA756A-2EC4-4623-B8C4-2CEB9D230A93](../images/JellyStarMini1.jpg)
 
-### Google Play Protect
+### Google Play Protect и блокировка приложений (App blocker)
 
-Не забудьте отключить Google Play Protect.
+Не забудьте отключить и «Play Protect» от Google (обычно находится в вашем профиле в Google Play), и «app blocker» (блокировка приложений) в настройках телефона.
+
+Эти функции могут мешать работе приложений (apk) **AAPS** и **CGM**.
 
 ### Удаленное подключение для Wear apk
 
