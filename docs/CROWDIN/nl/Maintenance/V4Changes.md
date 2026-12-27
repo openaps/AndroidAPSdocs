@@ -197,7 +197,7 @@ In **AAPS** v4 is de verandering zichtbaar. Een gesloten loop wordt overgezet na
 :class: important
 Zoek en verwijder de dubbele waarden, zie [BG-waarschuwingsteken](#aaps-screens-bg-warning-sign).
 
-Ook als ze weg zijn, blijft **AAPS** in **Stop bij laag**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+Ook als ze weg zijn, blijft **AAPS** in **Stop bij laag**. Hij gaat niet vanzelf terug naar **Closed loop**: tik op de BG-cirkel op het hoofdscherm en selecteer weer **Closed loop**.
 ```
 
 ---
