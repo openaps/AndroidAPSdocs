@@ -81,7 +81,7 @@ Ange **Insulin** (mängd) och **Varaktighet**, tryck sedan på bekräftelseknapp
 
 På Insight-pumpen är förlängd bolus *inte tillgänglig* om [emulering av tillfällig basal](#Accu-Chek-Insight-Pump-settings-in-aaps) används.
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+Medan den förlängda bolusen pågår körs loopen i läget **Öppen loop** (huvudskärmen visar **Öppen loop** i profilkapseln, och pilen runt BG-cirkeln blir blå), och sluten loop slås på igen automatiskt när den förlängda bolusen är slut:
 
 ![Ikonen för Öppen loop på huvudskärmen medan en förlängd bolus pågår](../images/extended_bolus_main_screen.png)
 
