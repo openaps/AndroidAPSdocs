@@ -18,35 +18,42 @@ Pourquoi utiliser un **Pourcentage de profil** plutôt qu'un ajustement temporai
 
 Vous avez besoin d'au moins un **Profil** enregistré. Un **Pourcentage de profil** est toujours appliqué par un **Changement de profil** : vous activez à nouveau un **Profil**, cette fois avec un pourcentage.
 
-```{admonition} Vous venez d'AAPS 3 ? :class: note Un appui long sur le nom du profil n'ouvre plus la boîte de dialogue de changement de profil. **Appuyez** sur le nom du profil, puis sur le bouton rond **▶** en bas à droite : il ouvre les mêmes réglages (pourcentage, durée, cible temporaire Activité).
+```{note}
+**Vous venez d'AAPS 3 ?**
 
-    <br />1. Sur l'écran principal, **appuyez sur le nom du profil** (à côté de l'icône étoile). L'[écran Profil](#ProfileSwitch-manage-v4) s'ouvre sur la carte du **Profil** en cours, marquée **ACTIF**.
+Un appui long sur le nom du profil n'ouvre plus la boîte de dialogue de changement de profil. **Appuyez** sur le nom du profil, puis sur le bouton rond **▶** en bas à droite : il ouvre les mêmes réglages (pourcentage, durée, cible temporaire Activité).
+```
+
+1. Sur l'écran principal, **appuyez sur le nom du profil** (à côté de l'icône étoile). L'[écran Profil](#ProfileSwitch-manage-v4) s'ouvre sur la carte du **Profil** en cours, marquée **ACTIF**.
     
-       ![Appuyez sur le nom du profil sur l'écran principal pour ouvrir l'écran Profil](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Appuyez sur le nom du profil sur l'écran principal pour ouvrir l'écran Profil](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Pour garder le même **Profil**, laissez la carte **ACTIF** sélectionnée. Pour changer de **Profil** en même temps, faites glisser vers une autre carte.
+
+3. Appuyez sur le bouton rond **▶** (**Activer**) en bas à droite. L'écran **Activer** s'ouvre.
+4. Réglez le **Pourcentage** avec **−** / **+** (par pas de 5 %), ou saisissez-le (de 30 à 250 %). Le champ commence toujours à **100 %** : il n'affiche pas le pourcentage en cours. Par exemple, saisissez **80** pour 20 % d'insuline en moins, ou **120** pour 20 % en plus.
+5. Réglez la **Durée** en minutes :
     
-    2. Pour garder le même **Profil**, laissez la carte **ACTIF** sélectionnée. Pour changer de **Profil** en même temps, faites glisser vers une autre carte.
-    3. Appuyez sur le bouton rond **▶** (**Activer**) en bas à droite. L'écran **Activer** s'ouvre.
-    4. Réglez le **Pourcentage** avec **−** / **+** (par pas de 5 %), ou saisissez-le (de 30 à 250 %). Le champ commence toujours à **100 %** : il n'affiche pas le pourcentage en cours. Par exemple, saisissez **80** pour 20 % d'insuline en moins, ou **120** pour 20 % en plus.
-    5. Réglez la **Durée** en minutes :
-       * **0** garde le nouveau pourcentage jusqu'au prochain **Changement de profil** ;
-       * toute autre valeur termine le changement après ce temps, et **AAPS** revient au **Profil** qui était actif avant.
+    - **0** garde le nouveau pourcentage jusqu'au prochain **Changement de profil** ;
+    - toute autre valeur termine le changement après ce temps, et **AAPS** revient au **Profil** qui était actif avant.
     
-       ![L'écran Activer réglé sur 80 % pendant 60 minutes](../images/v4/Profiles/profile_activate_percentage.png)
+    ![L'écran Activer réglé sur 80 % pendant 60 minutes](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Appuyez sur **▶ Activer** en bas de l'écran. Vérifiez le résumé dans la boîte de dialogue **Changement de profil** et appuyez sur **OK**.
     
-    6. Appuyez sur **▶ Activer** en bas de l'écran. Vérifiez le résumé dans la boîte de dialogue **Changement de profil** et appuyez sur **OK**.
-    
-       ![La boîte de dialogue de confirmation — profil, pourcentage et durée](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    De retour sur l'écran principal, le nom du profil affiche le pourcentage et le temps restant, par exemple *Normal (80%) (59')*, et devient jaune tant qu'un changement avec une durée est en cours. Une étoile marque le changement sur le graphique de glycémie. Voir [l'écran principal](#aaps-screens-profile--target).
-    
-    ![L'écran principal pendant un changement de profil à 80 %](../images/v4/Profiles/profile_switch_running.png)
-    
-    Pour **revenir à 100 %** avant la fin, refaites les étapes en laissant **Pourcentage** à 100 et **Durée** à 0.
-    
-    ```{admonition} Pourcentages en un appui
-    :class: tip
-    Si vous utilisez souvent le même pourcentage (sport, maladie), ajoutez un [raccourci de profil](#profile-shortcuts) à la barre QuickLaunch, ou créez un [scénario](Scenes.md). Les deux appliquent un profil avec un pourcentage et une durée prédéfinis, en un seul appui.
-    
+    ![La boîte de dialogue de confirmation — profil, pourcentage et durée](../images/v4/Profiles/profile_activate_confirm.png)
+
+De retour sur l'écran principal, le nom du profil affiche le pourcentage et le temps restant, par exemple *Normal (80%) (59')*, et devient jaune tant qu'un changement avec une durée est en cours. Une étoile marque le changement sur le graphique de glycémie. Voir [l'écran principal](#aaps-screens-profile--target).
+
+![L'écran principal pendant un changement de profil à 80 %](../images/v4/Profiles/profile_switch_running.png)
+
+Pour **revenir à 100 %** avant la fin, refaites les étapes en laissant **Pourcentage** à 100 et **Durée** à 0.
+
+```{tip}
+**Pourcentages en un appui**
+
+Si vous utilisez souvent le même pourcentage (sport, maladie), ajoutez un [raccourci de profil](#profile-shortcuts) à la barre QuickLaunch, ou créez un [scénario](Scenes.md). Les deux appliquent un profil avec un pourcentage et une durée prédéfinis, en un seul appui.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Les boutons du bas agissent sur le profil **sélectionné** : **➕ Ajouter**, 
 
 **⧉ Dupliquer** utilise l'icône à deux carrés, souvent utilisée pour *copier*, mais il n'y a rien à coller : le double est créé en une seule étape. Confirmez *Cloner le profil "Normal" ?* et un nouveau profil nommé *Normal copie* (ou *Normal copie 2* si ce nom est déjà utilisé) est ajouté à la fin du carrousel et sélectionné, prêt pour **✏️ Éditer** (où vous pouvez aussi le renommer). Ce n'est pas la même chose que dupliquer un ancien **Changement de profil** depuis l'historique des traitements, qui crée un nouveau profil *avec le pourcentage et le décalage horaire appliqués*. Voir [Garder un changement de profil pour plus tard](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Seulement le bouton ▶ Activer ?** Vos paramètres sont protégés, l'écran s'ouvre donc en lecture seule. Appuyez sur le **✏️ crayon** dans la barre du haut et saisissez votre mot de passe des paramètres. Voir [La protection des paramètres verrouille maintenant aussi les écrans de gestion](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Seulement le bouton ▶ Activer ?** Vos paramètres sont protégés, l'écran s'ouvre donc en lecture seule. Appuyez sur le **✏️ crayon** dans la barre du haut et saisissez votre mot de passe des paramètres. Voir [La protection des paramètres verrouille maintenant aussi les écrans de gestion](#v4changes-read-only-management).
 
 ### Réordonner les profils
 
@@ -96,14 +105,19 @@ Si les débits basaux au pourcentage choisi ne sont pas compatibles avec votre p
 
 Appuyez sur **▶ Activer**, puis sur **OK** dans la boîte de dialogue de confirmation. Le profil en cours porte alors le badge **ACTIF** sur sa carte.
 
-```{admonition} Votre pompe peut arrondir les débits basaux :class: note Chaque pompe ne peut délivrer les débits basaux que par paliers qui lui sont propres (par exemple 0,05 U/h) : elle arrondit donc les débits de votre **Profil**. **AAPS** utilise alors le basal que la pompe délivre réellement, pour que l'IA et la DTQ restent justes. Si la pompe délivre un peu plus ou un peu moins d'insuline par jour que votre **Profil**, le message *« Profil basal dans la pompe mis à jour »* indique la différence, par exemple *« elle injecte 10,00 U par jour au lieu de 10,12 U »*.
+```{note}
+**Votre pompe peut arrondir les débits basaux**
+
+Chaque pompe ne peut délivrer les débits basaux que par paliers qui lui sont propres (par exemple 0,05 U/h) : elle arrondit donc les débits de votre **Profil**. **AAPS** utilise alors le basal que la pompe délivre réellement, pour que l'IA et la DTQ restent justes. Si la pompe délivre un peu plus ou un peu moins d'insuline par jour que votre **Profil**, le message *« Profil basal dans la pompe mis à jour »* indique la différence, par exemple *« elle injecte 10,00 U par jour au lieu de 10,12 U »*.
 
 Si la pompe indique un basal très différent de votre **Profil**, **AAPS** garde le basal du **Profil** et vous demande de vérifier les débits basaux dans la pompe.
+```
 
-    <br />```{admonition} Avec le pourcentage et le décalage horaire, un seul profil suffit souvent
-    :class: note
-    Au lieu de créer beaucoup de profils semblables, gardez un profil de base et appliquez-le avec un autre **pourcentage** ou **décalage horaire** pour les situations qui reviennent (maladie, activité physique, voyage). C'est exactement ce que les [scénarios](Scenes.md) automatisent.
-    
+```{note}
+**Avec le pourcentage et le décalage horaire, un seul profil suffit souvent**
+
+Au lieu de créer beaucoup de profils semblables, gardez un profil de base et appliquez-le avec un autre **pourcentage** ou **décalage horaire** pour les situations qui reviennent (maladie, activité physique, voyage). C'est exactement ce que les [scénarios](Scenes.md) automatisent.
+```
 
 Un changement de profil ne se limite pas à cet écran. Le même changement peut aussi être lancé depuis une **montre Wear OS**, un **client** associé (voir [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md)), un **[scénario](Scenes.md)** ou une règle d'**Automatisation**.
 
