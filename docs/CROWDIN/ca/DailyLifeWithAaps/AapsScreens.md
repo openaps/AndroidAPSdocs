@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## La pantalla principal
 
@@ -58,7 +60,9 @@ El color del valor de glucèmia mostra l'estat respecte al [rang](#Preferences-r
 
 ![Cercle de glucèmia dins del rang, verd](../images/main/Home_Delta.png) ![Cercle de glucèmia per sobre del rang, groc](../images/main/Home_Delta_high.png) ![Cercle de glucèmia per sota del rang, vermell](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Estat del llaç
 
@@ -137,31 +141,37 @@ Bomba desconnectada — el temps que queda es mostra a la píndola. Els botons d
 
 Cal una confirmació després de cada selecció.
 
-```{admonition} Alarma: la bomba no ha acceptat la basal temporal zero :class: warning Mentre la bomba està desconnectada, **AAPS** manté una basal temporal zero a la bomba i la torna a establir si falta. Si després de 10 minuts encara falla, **AAPS** fa sonar una alarma urgent: *«La bomba no ha acceptat la basal temporal zero. És possible que encara estigui donant insulina basal. Comproveu la bomba.»* L'alarma es repeteix cada 15 minuts fins que s'estableix la basal temporal zero o s'acaba la desconnexió. Si la veieu, comproveu la bomba: és possible que estigui lliurant insulina basal tot i que **AAPS** la mostra com a desconnectada.
+```{warning}
+**Alarma: la bomba no ha acceptat la basal temporal zero**
 
-    <br />Nota: els modes disponibles depenen del vostre progrés als [Objectius](../SettingUpAaps/CompletingTheObjectives.md); Llaç tancat i LGS només es fan disponibles a mesura que els completeu.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Senyal d'avís de glucèmia
-    
-    Si **AAPS** detecta un problema amb les lectures de glucèmia que rep, a la barra inferior de la pantalla principal apareix una drecera a l'origen de glucèmia (amb el seu nom, per exemple **xDrip+ BG**), amb una insígnia vermella d'avís. Toqueu-la per obrir la [pantalla de l'origen de glucèmia](#aaps-screens-bg-source).
-    
-    ##### Dades de glucèmia duplicades
-    
-    El senyal vermell d'avís us diu que actueu immediatament: rebeu **dades de glucèmia duplicades**, i això impedeix que el llaç faci bé la seva feina. **AAPS** no pot calcular de manera fiable la tendència de la glucèmia amb lectures duplicades, i per això deixa de corregir.
-    
-    Si el vostre llaç estava tancat, **AAPS** el canvia al mode [Suspensió per glucèmia baixa (LGS)](#KeyAapsFeatures-LGS): la fletxa al voltant del cercle de glucèmia es torna lila i la píndola mostra **LGS**.
-    
-      ![Dades de glucèmia duplicades: icona del llaç LGS i drecera de l'origen de glucèmia amb una marca d'avís vermella](../images/bg_warn_red.png)
-    
-    Toqueu el cercle de glucèmia: la targeta **Restriccions**, a dalt, us diu per què: «BgQualityCheck: Mode LGS per valors duplicats a l'origen de glucèmia».
-    
-      ![Diàleg del mode de funcionament: LGS per valors duplicats](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} El vostre llaç funciona en Suspensió per glucèmia baixa
-    :class: note
-    El llaç continua funcionant, però només per protegir-vos de les hipoglucèmies: **AAPS** encara pot reduir o suspendre la basal, i no donarà cap insulina de correcció fins que no resolgueu aquest problema!
-    
+Mentre la bomba està desconnectada, **AAPS** manté una basal temporal zero a la bomba i la torna a establir si falta. Si després de 10 minuts encara falla, **AAPS** fa sonar una alarma urgent: *«La bomba no ha acceptat la basal temporal zero. És possible que encara estigui donant insulina basal. Comproveu la bomba.»* L'alarma es repeteix cada 15 minuts fins que s'estableix la basal temporal zero o s'acaba la desconnexió. Si la veieu, comproveu la bomba: és possible que estigui lliurant insulina basal tot i que **AAPS** la mostra com a desconnectada.
+```
+
+Nota: els modes disponibles depenen del vostre progrés als [Objectius](../SettingUpAaps/CompletingTheObjectives.md); Llaç tancat i LGS només es fan disponibles a mesura que els completeu.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Senyal d'avís de glucèmia
+
+Si **AAPS** detecta un problema amb les lectures de glucèmia que rep, a la barra inferior de la pantalla principal apareix una drecera a l'origen de glucèmia (amb el seu nom, per exemple **xDrip+ BG**), amb una insígnia vermella d'avís. Toqueu-la per obrir la [pantalla de l'origen de glucèmia](#aaps-screens-bg-source).
+
+##### Dades de glucèmia duplicades
+
+El senyal vermell d'avís us diu que actueu immediatament: rebeu **dades de glucèmia duplicades**, i això impedeix que el llaç faci bé la seva feina. **AAPS** no pot calcular de manera fiable la tendència de la glucèmia amb lectures duplicades, i per això deixa de corregir.
+
+Si el vostre llaç estava tancat, **AAPS** el canvia al mode [Suspensió per glucèmia baixa (LGS)](#KeyAapsFeatures-LGS): la fletxa al voltant del cercle de glucèmia es torna lila i la píndola mostra **LGS**.
+
+![Dades de glucèmia duplicades: icona del llaç LGS i drecera de l'origen de glucèmia amb una marca d'avís vermella](../images/bg_warn_red.png)
+
+Toqueu el cercle de glucèmia: la targeta **Restriccions**, a dalt, us diu per què: «BgQualityCheck: Mode LGS per valors duplicats a l'origen de glucèmia».
+
+![Diàleg del mode de funcionament: LGS per valors duplicats](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**El vostre llaç funciona en Suspensió per glucèmia baixa**
+
+El llaç continua funcionant, però només per protegir-vos de les hipoglucèmies: **AAPS** encara pot reduir o suspendre la basal, i no donarà cap insulina de correcció fins que no resolgueu aquest problema!
+```
 
 Heu de trobar per què rebeu glucèmies duplicades:
 
@@ -179,9 +189,11 @@ Però si hi ha molts duplicats, pot ser més fàcil
 * restablir la base de dades al menú Manteniment i
 * [tornar a importar la configuració](../Maintenance/ExportImportSettings.md)
 
-    {admonition} Torneu vosaltres mateixos a Llaç tancat
-    :class: important
-    **AAPS** no torna sol a **Llaç tancat** quan els duplicats ja no hi són. Toqueu el cercle de glucèmia a la pantalla principal i torneu a seleccionar **Llaç tancat**.
+```{important}
+**Torneu vosaltres mateixos a Llaç tancat**
+
+**AAPS** no torna sol a **Llaç tancat** quan els duplicats ja no hi són. Toqueu el cercle de glucèmia a la pantalla principal i torneu a seleccionar **Llaç tancat**.
+```
 
 ##### Dades de glucèmia planes
 
@@ -451,7 +463,9 @@ La línia **groga fina** mostra l'activitat de la insulina.
 
 Es basa en la baixada de glucèmia esperada per la insulina del vostre cos si no hi hagués altres factors (com els carbohidrats).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Secció E - Gràfics addicionals
 
@@ -623,7 +637,9 @@ Toqueu la bombolla per obrir el panell d'**Avís**. Cada missatge mostra l'hora 
 
 ![Panell d'avisos amb un missatge i el seu botó Ignorar](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Calculadora de bolus
 
