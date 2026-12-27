@@ -155,12 +155,12 @@ Antes de poder activar un pod, asegúrate de que tu RileyLink está emparejado y
 
     Si nunca has activado un perfil, primero aparece el paso **Perfil requerido**. Selecciona el perfil que se aplicará al activar el pod.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Activar Pod** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Activar Pod** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
+    ```
 
 02. Se muestra la pantalla **Llenar Pod**. Llena un pod nuevo con insulina suficiente para 3 días y espera a oír dos pitidos. Significan que se ha llenado la cantidad mínima de 80 unidades. Vacía la jeringa de llenado por completo, también después de oír los dos pitidos. Al calcular la cantidad total de insulina que necesitas para 3 días, ten en cuenta que el cebado del pod usa de 12 a 15 unidades. No quites todavía la tapa de la aguja del pod.
 
@@ -206,12 +206,12 @@ Antes de poder activar un pod, asegúrate de que tu RileyLink está emparejado y
 
 11. Se muestra la pantalla **Pod activado**. Comprueba que la cánula se ha insertado bien y cambia el pod si crees que no es así. Pulsa **Finalizar**. ¡Enhorabuena! Has iniciado una nueva sesión de pod activo.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Las capturas de pantalla de los pasos 2 a 11 son de una versión anterior de **AAPS** y pueden verse diferentes en **AAPS** 4. Los pasos **Seleccionar insulina** y **Ubicación de la zona** no aparecen en las imágenes.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Las capturas de pantalla de los pasos 2 a 11 son de una versión anterior de **AAPS** y pueden verse diferentes en **AAPS** 4. Los pasos **Seleccionar insulina** y **Ubicación de la zona** no aparecen en las imágenes.
+    ```
 
 12. Vuelves a la pantalla de la bomba Omnipod. El botón **Activar Pod** se sustituye por **Desactivar Pod**, porque no puedes activar otro pod sin desactivar antes el pod activo.
 
@@ -236,12 +236,12 @@ Para desactivar un pod (porque ha caducado o porque ha fallado):
 
 1. Abre la pantalla de la bomba Omnipod (**Administrar** > **Bomba**) y pulsa **Desactivar Pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Desactivar Pod** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Desactivar Pod** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
+   ```
 
 2. En la pantalla **Desactivar Pod**, primero asegúrate de que el RileyLink está muy cerca del pod, pero no encima ni justo al lado del pod. Después pulsa **Siguiente**. Un diálogo pregunta *Un POD desactivado no se puede volver a utilizar. ¿Quieres desactivar este POD ahora?* Pulsa **OK** para empezar a desactivar el pod, o **Cancelar** para conservarlo. La desactivación suspende toda la administración de insulina y no se puede deshacer.
 
@@ -261,21 +261,21 @@ Para desactivar un pod (porque ha caducado o porque ha fallado):
 
 5. Pulsa **Finalizar** para volver a la pantalla de la bomba Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de los pasos 2 a 5 son de una versión anterior de **AAPS** y pueden verse diferentes en **AAPS** 4.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de los pasos 2 a 5 son de una versión anterior de **AAPS** y pueden verse diferentes en **AAPS** 4.
+   ```
 
 6. En la pantalla de la bomba Omnipod, comprueba que **Estado RileyLink** muestra **Conectado** y que **Estado del Pod** muestra **Ningún Pod activo**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Finalizar** te lleva directamente a la pantalla de la bomba Omnipod; no hay menú de gestión del pod ni pestaña **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Finalizar** te lleva directamente a la pantalla de la bomba Omnipod; no hay menú de gestión del pod ni pestaña **Omnipod (POD)**.
+   ```
 
 ### Suspender y reanudar la administración de insulina
 
@@ -291,16 +291,16 @@ Usa este comando para poner el pod activo en estado suspendido. En estado suspen
 
 2. Cuando el pod ha suspendido toda la administración de insulina, **Estado del Pod** muestra **Suspendido** y el botón **Suspender** se sustituye por **Reanudar la entrega**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4 estos pasos se hacen en la pantalla de la bomba Omnipod, en lugar de en la pestaña **Omnipod (POD)**, y el resultado se muestra en **Estado del Pod**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4 estos pasos se hacen en la pantalla de la bomba Omnipod, en lugar de en la pestaña **Omnipod (POD)**, y el resultado se muestra en **Estado del Pod**.
+   ```
 
 Si el comando falla, un diálogo **Advertencia** muestra «Error al suspender la entrega» con el motivo. Comprueba la conexión del RileyLink e inténtalo otra vez.
 
@@ -312,16 +312,16 @@ Usa este comando para que el pod activo, ahora suspendido, reanude la administra
 
 2. Cuando el comando tiene éxito, **Estado del Pod** vuelve a mostrar **Funcionando** y el botón **Reanudar la entrega** desaparece (el botón **Suspender** vuelve a aparecer si lo has activado).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4 estos pasos se hacen en la pantalla de la bomba Omnipod, en lugar de en la pestaña **Omnipod (POD)**, y el resultado se muestra en **Estado del Pod**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4 estos pasos se hacen en la pantalla de la bomba Omnipod, en lugar de en la pestaña **Omnipod (POD)**, y el resultado se muestra en **Estado del Pod**.
+   ```
 
 Si el comando falla, un diálogo **Advertencia** muestra «Error al reanudar la entrega» con el motivo. Comprueba la conexión del RileyLink e inténtalo otra vez.
 
@@ -335,30 +335,30 @@ El proceso de abajo te muestra cómo silenciar los pitidos del pod que empiezan 
 
 1. Cuando se llega a la hora de aviso, el pod pita para avisarte de que pronto caducará y hay que cambiarlo. En la pantalla de la bomba Omnipod, **El Pod caduca** muestra la hora exacta en que caduca el pod (72 horas después de la activación); se pone de color **amarillo** 4 horas antes. **Fin de vida del Pod** muestra cuándo el pod deja de administrar insulina. **Alertas de Pod activas** muestra **Pod a punto de caducar** y aparece el botón **Silenciar alertas**. **AAPS** también muestra una notificación sobre la próxima caducidad del pod.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4 el botón **ACK ALERTS** se llama **Silenciar alertas** y está en la pantalla de la bomba Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4 el botón **ACK ALERTS** se llama **Silenciar alertas** y está en la pantalla de la bomba Omnipod.
+   ```
 
 2. Pulsa **Silenciar alertas**. El RileyLink envía al pod el comando para parar los pitidos de aviso de caducidad.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    La captura de pantalla de arriba es de una versión anterior de **AAPS**. En **AAPS** 4 el botón se llama **Silenciar alertas**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   La captura de pantalla de arriba es de una versión anterior de **AAPS**. En **AAPS** 4 el botón se llama **Silenciar alertas**.
+   ```
 
 3. Cuando las alertas se silencian, el pod pita dos veces. **Alertas de Pod activas** ya no muestra el aviso, el botón **Silenciar alertas** desaparece y el pod deja de emitir los pitidos de aviso de caducidad.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    La captura de pantalla de arriba es de una versión anterior de **AAPS**. En **AAPS** 4 el resultado se muestra en la pantalla de la bomba Omnipod: el aviso desaparece de **Alertas de Pod activas**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   La captura de pantalla de arriba es de una versión anterior de **AAPS**. En **AAPS** 4 el resultado se muestra en la pantalla de la bomba Omnipod: el aviso desaparece de **Alertas de Pod activas**.
+   ```
 
 Si el comando falla (por ejemplo, el RileyLink está fuera del alcance del pod), un diálogo **Advertencia** muestra «Error al silenciar las alertas» con el motivo. Acerca el RileyLink al pod e inténtalo otra vez.
 
@@ -381,23 +381,23 @@ Esta función sirve para comprobar bolos, TBR y cambios de basal que se dieron, 
 
 1. Abre la pantalla de la bomba Omnipod (**Administrar** > **Bomba**) y pulsa **Historial de Pod**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Historial de Pod** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Historial de Pod** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
+   ```
 
 2. La pantalla **Historial de Pod** muestra todas las acciones del pod y sus resultados, primero las más nuevas, agrupadas por día. Por defecto está seleccionado **Todo**. Toca uno de los botones de filtro de arriba para mostrar solo una categoría. Usa la flecha atrás de arriba a la izquierda para volver a la pantalla de la bomba Omnipod.
 
    > ![Pantalla Historial de Pod con los botones de filtro](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    La segunda captura de pantalla es de una versión anterior de **AAPS** y puede verse diferente en **AAPS** 4.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   La segunda captura de pantalla es de una versión anterior de **AAPS** y puede verse diferente en **AAPS** 4.
+   ```
 
 ### Ver los ajustes y el historial del RileyLink
 
@@ -438,12 +438,12 @@ Esta pantalla muestra la información y el estado del dispositivo de comunicaci�
 
 1. Abre la pantalla de la bomba Omnipod (**Administrar** > **Bomba**) y pulsa **Estadísticas de RileyLink**. La pestaña **Ajustes** muestra tu **RileyLink** emparejado y el pod activo (**Dispositivo**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Estadísticas de RileyLink** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Estadísticas de RileyLink** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Esta pestaña muestra, primero lo más nuevo, cada estado o acción del RileyLin
 
 1. Abre la pantalla de la bomba Omnipod (**Administrar** > **Bomba**), pulsa **Estadísticas de RileyLink** y luego toca la pestaña **Historial**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Estadísticas de RileyLink** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Las capturas de pantalla de arriba son de una versión anterior de **AAPS**. En **AAPS** 4, **Estadísticas de RileyLink** es un botón en la pantalla de la bomba Omnipod, en lugar de estar en el menú **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
