@@ -92,20 +92,25 @@ Ekran ma trzy części:
 
 Wybranie karty presetu wczytuje jej **cel** i **czas trwania** do edytora.
 
-```{admonition} Presety wbudowane i własne :class: note Presety wbudowane — **Wkrótce posiłek**, **Aktywność** i **Hipo** — zawsze istnieją i **nie można ich usunąć** (możesz jednak zmienić ich wartości i je zapisać). Presety, które tworzysz sam, są **własne** i możesz je dowolnie edytować lub usuwać.
+```{note}
+**Presety wbudowane i własne**
 
-    <br />### Aktywacja celu tymczasowego
-    
-    Przewiń do wybranego presetu (jego wartości wczytają się do edytora), opcjonalnie zmień **cel**/**czas trwania** w edytorze, a potem dotknij **▶ Aktywuj**. Zanim cokolwiek się zacznie, potwierdzenie pokazuje dokładny cel, czas trwania i powód:
-    
-    ![Potwierdzenie aktywacji](../images/v4/TempTarget/TempTarget8.png)
-    
-    Po potwierdzeniu cel tymczasowy zaczyna działać od razu (albo o wybranym czasie **Aktywacji**) i trwa przez ustawiony **czas trwania**.
-    
-    ```{admonition} Zmiana liczb działa tylko raz — nie zmienia presetu
-    :class: important
-    **Cel** i **czas trwania** w edytorze to wartości, których **Aktywuj** użyje *teraz*. Jeśli je zmienisz, ta zmiana jest **tymczasowa**: dotyczy tylko tej aktywacji i **nie zmienia zapisanego presetu**. Dzięki temu możesz „poprawić i aktywować” jednorazowy TT (na przykład aktywować dziś *Aktywność* z trochę innym celem) bez trwałej zmiany presetu.
-    
+Presety wbudowane — **Wkrótce posiłek**, **Aktywność** i **Hipo** — zawsze istnieją i **nie można ich usunąć** (możesz jednak zmienić ich wartości i je zapisać). Presety, które tworzysz sam, są **własne** i możesz je dowolnie edytować lub usuwać.
+```
+
+### Aktywacja celu tymczasowego
+
+Przewiń do wybranego presetu (jego wartości wczytają się do edytora), opcjonalnie zmień **cel**/**czas trwania** w edytorze, a potem dotknij **▶ Aktywuj**. Zanim cokolwiek się zacznie, potwierdzenie pokazuje dokładny cel, czas trwania i powód:
+
+![Potwierdzenie aktywacji](../images/v4/TempTarget/TempTarget8.png)
+
+Po potwierdzeniu cel tymczasowy zaczyna działać od razu (albo o wybranym czasie **Aktywacji**) i trwa przez ustawiony **czas trwania**.
+
+```{important}
+**Zmiana liczb działa tylko raz — nie zmienia presetu**
+
+**Cel** i **czas trwania** w edytorze to wartości, których **Aktywuj** użyje *teraz*. Jeśli je zmienisz, ta zmiana jest **tymczasowa**: dotyczy tylko tej aktywacji i **nie zmienia zapisanego presetu**. Dzięki temu możesz „poprawić i aktywować” jednorazowy TT (na przykład aktywować dziś *Aktywność* z trochę innym celem) bez trwałej zmiany presetu.
+```
 
 ### Zapisywanie zmian w presecie
 
@@ -154,13 +159,17 @@ Najszybciej jest dotknąć **elementu celu** na ekranie głównym (pokazuje on T
 
 Otwiera to opisany wyżej ekran **Cel tymczasowy** — przewiń do presetu i dotknij **▶ Aktywuj**. Ten sam ekran otworzysz też przez **Zarządzaj** → **Cel tymczasowy**.
 
-(TempTargets-carbs-dialog)= Gdy wpisujesz węglowodany, nie musisz wcale otwierać ekranu **Cel tymczasowy**: **okno Węglowodany** (**Leczenie** → **Węglowodany**) ma na górze przełączniki **Rozpocznij TT Hipo**, **Rozpocznij TT WkrótcePosiłek** i **Rozpocznij TT Ćwiczenia**. Włącz jeden z nich, a odpowiedni preset zostanie aktywowany razem z wpisem węglowodanów:
+(TempTargets-carbs-dialog)=
+
+Gdy wpisujesz węglowodany, nie musisz wcale otwierać ekranu **Cel tymczasowy**: **okno Węglowodany** (**Leczenie** → **Węglowodany**) ma na górze przełączniki **Rozpocznij TT Hipo**, **Rozpocznij TT WkrótcePosiłek** i **Rozpocznij TT Ćwiczenia**. Włącz jeden z nich, a odpowiedni preset zostanie aktywowany razem z wpisem węglowodanów:
 
 ![Przełączniki TT w oknie Węglowodany](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatyczny TT Hipo
-    :class: note
-    Jeśli otworzysz **okno Węglowodany**, gdy Twoja glukoza jest poniżej 72 mg/dl (4 mmol/l), **AAPS** sam zaznaczy przełącznik **Rozpocznij TT Hipo** (chyba że już działa wyższy cel tymczasowy z dłuższym pozostałym czasem).
+```{note}
+**Automatyczny TT Hipo**
+
+Jeśli otworzysz **okno Węglowodany**, gdy Twoja glukoza jest poniżej 72 mg/dl (4 mmol/l), **AAPS** sam zaznaczy przełącznik **Rozpocznij TT Hipo** (chyba że już działa wyższy cel tymczasowy z dłuższym pozostałym czasem).
+```
 
 (TempTargets-change-preset-defaults)=
 
