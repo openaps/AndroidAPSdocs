@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 במשאבת Insight, הבולוס הממושך *אינו זמין* אם משתמשים ב[הדמיית בזאלי זמני](#Accu-Chek-Insight-Pump-settings-in-aaps) (TBR emulation).
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+כל עוד הבולוס הממושך פועל, הלולאה פועלת במצב **לולאה פתוחה** (המסך הראשי מציג **לולאה פתוחה** בתגית הפרופיל, והחץ שסביב מעגל הסוכר הופך לכחול), והלולאה הסגורה מופעלת שוב אוטומטית כשהבולוס הממושך מסתיים:
 
 ![סמל לולאה פתוחה במסך הראשי בזמן שבולוס ממושך פועל](../images/extended_bolus_main_screen.png)
 
