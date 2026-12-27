@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smartklockor och AAPS
 
 Olika smartklockor kan visa en del av informationen i **AAPS** eller utföra åtgärder på distans.
@@ -96,7 +97,9 @@ Detta är de grundläggande skärmarna som finns i **AAPS**. Det finns [fler urt
 
 Mer information om urtavlorna och användning i vardagen, även hur du gör (och delar) din egen anpassade urtavla, finns i avsnittet [Använda Wear AAPS på en smartklocka](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Externa hjälpappar
 
