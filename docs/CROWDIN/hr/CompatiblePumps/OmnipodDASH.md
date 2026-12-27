@@ -189,7 +189,7 @@ Gumbi na dnu zaslona pumpe mijenjaju se ovisno o stanju Pod-a. Prikazuju se samo
 - **Utišaj upozorenja:** Zaustavlja zvučne signale upozorenja Pod-a (na primjer istek Pod-a ili niska razina spremnika). Prikazuje se samo dok Pod ima aktivno upozorenje. Pogledajte [Utišavanje upozorenja Pod-a](#omnipod-dash-silencing-pod-alerts).
 
 - **Nastavi isporuku:** Nastavlja isporuku inzulina na suspendiranom Pod-u. Prikazuje se samo kada je isporuka obustavljena. Pogledajte [Nastavak isporuke inzulina](#omnipod-dash-resuming-insulin-delivery).
-  - *Nema gumba **Obustavi**. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Nema gumba **Obustavi**. Da biste na neko vrijeme zaustavili isporuku inzulina, koristite **Odspoji pumpu** u [načinu rada](#AapsScreens-loop-status) na glavnom zaslonu (dodirnite krug GUK-a): pogledajte [Odspajanje pumpe](#pumps-cannulas-disconnecting).*
 
 - **Postavi vrijeme:** Prebacuje Pod na vremensku zonu vašeg telefona tako da ponovno pošalje vaš bazalni **Profil**. Prikazuje se samo kada se vremenska zona Pod-a razlikuje od vremenske zone vašeg telefona.
 
@@ -533,7 +533,7 @@ Za poznate probleme s Bluetooth vezama, prekidima veze s pumpom/Pod-ovima ili pr
 
 ### Isporuka obustavljena
 
-  - Zaslon pumpe DASH nema gumb **Obustavi**. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** na Pod-u postavlja nulti **TBR** i održava vaš **IOB** točnim. Pogledajte [Odspajanje pumpe](#pumps-cannulas-disconnecting).
+  - Zaslon pumpe DASH nema gumb **Obustavi**. Da biste na neko vrijeme zaustavili isporuku inzulina, dodirnite krug GUK-a na glavnom zaslonu da otvorite [način rada](#AapsScreens-loop-status) i odaberite **Odspoji pumpu** s trajanjem koje trebate. **AAPS** na Pod-u postavlja nulti **TBR** i održava vaš **IOB** točnim. Pogledajte [Odspajanje pumpe](#pumps-cannulas-disconnecting).
   - Tijekom **zamjene profila** DASH mora obustaviti isporuku prije postavljanja novog bazalnog **Profila**. Ako komunikacija ne uspije između dviju naredbi, isporuka može ostati obustavljena. Kada se to dogodi:
      - Neće biti isporuke inzulina, to uključuje bazal, SMB, ručne boluse itd.
      - Može se pojaviti obavijest da jedna od naredbi nije potvrđena: to ovisi o tome kada je došlo do pogreške.
