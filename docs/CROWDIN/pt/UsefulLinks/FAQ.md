@@ -46,7 +46,7 @@ Se usar a app do relógio do AAPS para dar bólus ou alterar definições, cada 
 
 Se retirar a bomba para tomar duche, banho, nadar, fazer desporto ou outras atividades, tem de informar o AAPS de que não está a ser administrada insulina, para manter a IA correta.
 
-The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Veja [Desligar a bomba para o duche ou para uma atividade](#pumps-cannulas-disconnecting) para saber como evitar a falta de insulina quando a bomba fica desligada muito tempo.
+A bomba pode ser desligada no [modo de funcionamento](#AapsScreens-loop-status) do ecrã principal do AAPS: toque no círculo da glicose e selecione **Desligar bomba** com a duração de que precisa. Se a atividade demorar mais do que o previsto, toque nele de novo e escolha uma nova duração: não precisa de religar a bomba primeiro. Veja [Desligar a bomba para o duche ou para uma atividade](#pumps-cannulas-disconnecting) para saber como evitar a falta de insulina quando a bomba fica desligada muito tempo.
 
 #### Recomendações que não se baseiam numa só leitura do CGM
 
@@ -407,7 +407,7 @@ O distintivo de aviso vermelho no atalho da fonte da glicose é uma função de 
 
 Um distintivo de aviso vermelho no atalho da fonte da glicose na barra inferior (o triângulo vermelho das versões antigas) significa que tem valores de glicose duplicados e que o AAPS não consegue calcular os deltas com precisão. Um loop fechado passa para o modo **Suspensão Glicose Baixa**: continua a reduzir ou a suspender a basal para o proteger de hipoglicemias, mas não dá insulina de correção. Tem de apagar um valor de glicose de cada valor duplicado para limpar o aviso. Toque no atalho para abrir o [ecrã da fonte da glicose](#aaps-screens-bg-source): o duplicado aparece destacado a vermelho. Toque sem soltar numa linha que quer apagar, marque uma de cada par de linhas duplicadas e toque no ícone do caixote do lixo. Pode ser preciso repor as bases de dados do AAPS se houver demasiados valores de glicose duplicados. Neste caso, também perde as estatísticas, a IA, os HCA e o perfil selecionado.
 
-Quando o aviso desaparecer, o AAPS não volta sozinho para **Loop Fechado**. Tap the BG circle on the main screen and select **Closed Loop** again.
+Quando o aviso desaparecer, o AAPS não volta sozinho para **Loop Fechado**. Toque no círculo da glicose no ecrã principal e selecione de novo **Loop Fechado**.
 
 Possível origem do problema: o xDrip e/ou o NS a preencher valores de glicose em falta (backfill).
 
