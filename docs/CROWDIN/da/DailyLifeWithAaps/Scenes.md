@@ -16,7 +16,7 @@ I stedet for at ændre flere ting manuelt, hver gang en situation gentager sig, 
 
 - **Profilskift** — skift profil og/eller juster den med en procent (f.eks. 70%).
 - **Midlertidigt mål** — sæt et midlertidigt mål (f.eks. *Aktivitet*, *Spiser snart* eller en brugerdefineret værdi).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB til/fra** — slå super micro boluser til eller fra, mens scenen er aktiv. Scenen ændrer ikke din indstilling **Aktiver SMB**: mens den kører, bestemmer scenen, og indstillingen gælder igen, når scenen slutter.
 - **Loop-tilstand** — skift loop-tilstand (f.eks. til en mere forsigtig tilstand).
 - **Careportal-notat** — registrer en hændelse (f.eks. *Motion*, *Sygdom*), så den vises på grafen og i Nightscout.
 
@@ -63,7 +63,7 @@ Gå igennem trinnene med **Næste**/**Tilbage**: *Profilskift*, *Midlertidigt m�
 
 Hvert trin starter med en kort forklaring af, hvad handlingen gør. Trinnene ser sådan ud, her med skabelonen *Motion*:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Midlertidigt mål** — indtast målværdien. Knapperne **Hent målværdi fra** under den kopierer målværdien fra et af dine forvalg for midlertidige mål. Scenen beholder sin egen værdi: hvis du senere ændrer forvalget, ændres scenen ikke.
 
 ![Trinnet Midlertidigt mål](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@ En scene uden opfølgende scene beder dig kun om at bekræfte:
 
 Når en scene afsluttes, bliver de ændringer, den har lavet, **fortrudt** (f.eks. det profilskift og det midlertidige mål, som scenen startede). Dialogen **Afslut scene** viser, hvad der bliver fortrudt, f.eks. *Annuller midlertidigt mål*, *Fortryd profilskift*, *Aktiver SMB igen* eller *Annuller ændring af loop-tilstand*. Careportal-poster, som scenen har lavet, bliver: dialogen siger så *Careportal-poster bliver ikke fortrudt*. Bekræftelsen spørger *Afslut scene "..." og fortryd ændringer?* og viser, hvad der bliver fortrudt, én linje pr. ændring: f.eks. *Annuller midlertidigt mål*, *Fortryd profilskift*, *Aktiver SMB igen* eller *Annuller ændring af loop-tilstand*. Careportal-poster bliver: listen slutter så med *Careportal-poster bliver ikke fortrudt*. Du får den samme bekræftelse, uanset om du afslutter scenen fra banneret på hovedskærmen eller fra skærmen Scener.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Mens en scene er aktiv, er arket **Scener** i den nederste navigation stadig tilgængeligt, så du kan starte en anden scene:
 
 ![Arket Scener, mens en scene er aktiv](../images/v4/Scenes/scenes_sheet_active.png)
 
 Når varigheden selv løber ud, bliver ændringerne fortrudt med det samme, og banneret skifter til **Scene afsluttet** med knappen **Afvis**. Når du afviser, fjernes kun banneret fra skærmen — selve scenen er allerede slut, så automatiseringsregler og en kædet scene fortsætter uden at vente på det.
 
 (scenes-change-running)=
-### Changing the running scene
+### Ændring af den kørende scene
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Du behøver ikke at afslutte en scene for at justere den. Mens en scene kører, viser et kort øverst i arket **Scener**, hvad den gør nu: **profilprocenten**, **målværdien**, **SMB** og **slut**tidspunktet. For at åbne arket skal du trykke på **Scener** i den nederste navigation eller trykke på scenebanneret på hovedskærmen.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Ændr en værdi med **−** og **+**. Profilprocenten ændres i trin på 5. En ændret værdi vises i accentfarven.
+- Tryk på **Anvend**. Ligesom når du starter en scene, får du en bekræftelse, der viser ændringen, før noget bliver anvendt.
+- **Afslut** afslutter scenen.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+En værdi, som scenen ikke indstiller, viser det, der gælder nu. Hvis du ændrer den, bliver den en del af scenen og slutter sammen med den. En scene uden sluttidspunkt viser *Indtil du afslutter den*: dens sluttidspunkt kan ikke flyttes. En ændring af sluttidspunktet sender ikke noget nyt til pumpen; en opfølgende scene flytter med det nye sluttidspunkt.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### Scenen Igangværende
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Når ingen scene kører, hedder kortet øverst i arket **Scener** **Igangværende** (*Ændr profilprocenten, målværdien eller SMB i et stykke tid*). Tryk på det for at åbne det, indstil de værdier, du ønsker, og sluttidspunktet, og tryk derefter på **Start**. Det starter en scene, der kun består af disse værdier:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Den gemmes ikke i din liste over scener.
+- Den har altid et sluttidspunkt. Kortet foreslår en time fra nu; flyt det, som du har brug for.
+- Når den kører, opfører den sig som enhver anden scene: du kan ændre den eller afslutte den fra det samme kort.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+På grund af scenen Igangværende er knappen **Scener** i den nederste navigation der, også når du ikke har oprettet nogen scene.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Det kan du ikke ændre, mens en scene kører
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+En kørende scene ejer det midlertidige mål og profilen, så den ved sin afslutning kan fortryde det, den har indstillet. Mens en scene kører:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Et **profilskift** eller et **midlertidigt mål** for sig selv afvises med beskeden *Scenen "…" kører. Lav ændringen i scenen, eller afslut scenen først.* Det er det samme fra telefonen, **AAPSClient**, SMS-kommandoer og uret. Ændr i stedet værdien i scenen (se ovenfor), eller afslut scenen.
+- På hovedskærmen åbner et tryk på profilen eller på målværdien arket **Scener** i stedet for skærmen Profil eller Midlertidigt mål.
+- Et midlertidigt mål **Hypo** er altid tilladt, og det er også tilladt at afslutte det. Mens et midlertidigt mål Hypo kører, åbner målværdien på hovedskærmen skærmen Midlertidigt mål som sædvanligt.
+- En bolus med et midlertidigt mål *Spiser snart* gives stadig. Kun det midlertidige mål udelades, og bekræftelsen siger *Midlertidigt mål er ikke sat: scenen "…" kører*.
+- [Autotune](../AdvancedOptions/Autotune.md) beholder sin justerede profil, men venter med profilskiftet, indtil scenen er slut.
+- **Loop-tilstanden** og indstillingen **Aktiver SMB** er ikke låst. Under **Aktiver SMB** fortæller en note dig, når en scene bestemmer SMB, f.eks. *Scenen Sport slår SMB fra. Denne indstilling gælder igen, når scenen slutter.* Når en scene slår SMB fra, siger loop-resultatet *SMB slået fra af scenen …*. En scene kan også slå SMB til, men dine læringsmål, din pumpe, loop-tilstanden og maks. IOB kan stadig forbyde SMB.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 En scene behøver ikke at blive startet manuelt — **Automatisering** kan starte den for dig. Når du tilføjer en handling til en automatiseringsregel (**Administrer → Automatisering**), har listen over handlinger en kategori **Scener**:
 
 - **Kør scene** — aktiver en scene, når reglens udløsere bliver opfyldt (f.eks. på et bestemt tidspunkt, når du kommer til et bestemt sted, eller når glukose krydser en grænse).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Stop scene** — afslut en scene, før dens varighed er udløbet, f.eks. når du forlader et sted. Den afslutter kun den valgte scene, hvis det er den scene, der kører nu, og den starter ikke den opfølgende scene.
 - **Aktiver scene** / **Deaktiver scene** — gør en scene tilgængelig (eller ikke tilgængelig) uden at aktivere den.
 
 ![Handlingerne »Scener« i listen over handlinger i Automatisering](../images/v4/Scenes/automation_scene_action.png)
 
 Automatisering kan også **reagere på** en scene: listen over udløsere har udløseren **Scene**, så en regel kun kører, mens en bestemt scene er aktiv. Sammen med en scenes **sluthandling** (fortryd, giv besked eller kæd til en anden scene) kan scener på denne måde starte, følge efter hinanden og slutte automatisk.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Mens en scene kører, kører de automatiseringshandlinger, der starter eller stopper et midlertidigt mål, skifter profil eller ændrer profilprocenten, ikke, fordi scenen ejer disse værdier. Hvis én regel skal skifte fra en scene til den næste eller sætte et midlertidigt mål efter en scene, så sæt **Stop scene** først i reglens liste over handlinger — se [rækkefølgen af handlingerne](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 Den **aktuelt aktive scene bliver synkroniseret** på alle dine parrede enheder — aktiver den på én telefon, så viser de andre den også.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Se [Styring mellem hovedenhed ↔ klient (signeret fjernstyring)](../RemoteFeatures/ClientMasterControl.md) for at se, hvordan det virker.
+En parret **klient** (**AAPSClient**) kan også aktivere, ændre eller afslutte en scene og starte scenen Igangværende: anmodningen sendes til **hovedenheden**, som laver bekræftelsen og anvender den på sin egen tilstand. Det kræver [rollen](#client-master-control-roles) *Omsorgsperson* eller højere og den samme **AAPS**-version på begge telefoner. Se [Styring mellem hovedenhed ↔ klient (signeret fjernstyring)](../RemoteFeatures/ClientMasterControl.md) for at se, hvordan det virker.
 
 (scenes-from-watch)=
 ### Fra et Wear OS-ur
