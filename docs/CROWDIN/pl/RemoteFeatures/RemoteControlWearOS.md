@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Zdalne sterowanie z zegarka Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@ Jeśli **AAPS** musiał ograniczyć dawkę, np. dlatego, że obliczony bolus jes
     **Pętla i telefon**
     
     * **Tryb pracy** (`SMALL IMAGE` / `ICON`, otwiera _okno wyboru trybu pracy_): aktualny tryb pętli jako ikona: zamknięta pętla, otwarta pętla, zawieszenie przy niskiej glikemii, wstrzymana, odłączona lub wyłączona. Dotknięcie otwiera okno wyboru ze zmianami trybu, które są teraz dozwolone, np. **Wstrzymaj pętlę**, **Odłącz pompę**, **Wznów pętlę** lub **Połącz ponownie pompę**. To samo okno wyboru jest w menu głównym **AAPS** pod pozycją **Tryb pracy**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Odświeża się razem z innymi danymi **AAPS**, zwykle co 5 minut z nowym odczytem.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Bateria uploadera/telefonu** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, otwiera _Menu_): bateria telefonu z **AAPS**, jako wskaźnik z ikoną baterii, jako liczba albo jako sama ikona. Odświeża się razem z innymi danymi **AAPS**, zwykle co 5 minut z nowym odczytem.
+    * **Zbiornik** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, otwiera _Menu_): insulina pozostała w pompie, jako wskaźnik z ikoną zbiornika albo jako liczba. Pompa typu patch mierzy swój zbiornik tylko do pewnej granicy. Pod pokazuje „50+ U” z pełnym wskaźnikiem, dopóki nie ma mniej niż 50 U. W innych pompach wskaźnik jest pełny przy 200 U lub więcej.
     
     Okno wyboru **Tryb pracy**, otwarte z komplikacji, z menu głównego lub z kafelka Tryb pracy:
     
