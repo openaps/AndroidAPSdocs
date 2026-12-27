@@ -41,7 +41,7 @@
 
 **Yksinkertainen tila** on oletuksena käytössä, kun asennat **AAPS**:n ensimmäisen kerran. Kun **Yksinkertainen tila** on käytössä, suuri osa asetuksista on piilotettu, ja ne korvataan ennalta määritetyillä arvoilla. Poista yksinkertainen tila käytöstä, kun olet tutustunut **AAPS**:n käyttöliittymään ja asetuksiin.
 
-While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+Kun yksinkertainen tila piilottaa jotakin asetusluettelosta, luettelon yläosan ilmoituspalkissa lukee ”*Yksinkertainen tila on päällä, joten osa asetuksista on piilossa*”. Napauta ilmoituspalkkia, niin pääset kytkimeen kohdassa **Yleiset**.
 
 **Insuliinin pitoisuuden tuki**
 
@@ -319,32 +319,26 @@ Asetus on piilotettu [yksinkertaisessa tilassa](#preferences-simple-mode).
 
 Algoritmi käyttää BGI:tä (blood glucose impact, insuliinin vaikutus verensokeriin) määrittääkseen, milloin [hiilihydraatit imeytyvät](../DailyLifeWithAaps/CobCalculation.md).
 
-Kun hiilihydraattien imeytymistä ei voi laskea dynaamisesti verensokerisi muutosten perusteella, **AAPS** käyttää hiilihydraateillesi oletusarvoista vähenemisnopeutta. Pohjimmiltaan se on siis varmistus (failsafe). Tätä arvoa käytetään vain silloin, kun **CGM**-lukemissa on katkoksia tai kun liikunta ”kuluttaa” kaiken verensokerin nousun, jonka perusteella **AAPS** muuten vähentäisi COB-arvoa.
+Kun hiilihydraattien imeytymistä ei voi laskea dynaamisesti verensokerisi muutosten perusteella, **AAPS** käyttää hiilihydraateillesi oletusarvoista vähenemisnopeutta. Pohjimmiltaan se on siis varmistus (failsafe). Kun sinulla on COB:tä, **AAPS** vertaa 5 minuutin välein verensokerissasi näkyvää hiilihydraattien vaikutusta tähän vähimmäisarvoon ja käyttää näistä kahdesta suurempaa.
 
 Yksinkertaisesti sanottuna: algoritmi ”tietää”, miten verensokerisi *pitäisi* käyttäytyä nykyisen insuliiniannoksen ym. vaikutuksesta. Aina kun odotetusta käyttäytymisestä on positiivinen poikkeama, osa hiilihydraateista imeytyy/vähenee. Suuri muutos = paljon hiilihydraatteja jne.
 
-The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
+min_5m_carbimpact on hiilihydraattien vähimmäisvaikutus verensokeriisi yksikössä mg/dL 5 minuuttia kohden (myös silloin, kun käytät yksikköä mmol/L). Kun sinulla on COB:tä, **AAPS** vähentää COB:stä vähintään tämän verran 5 minuutin välein, vaikka verensokerisi ei osoittaisi sitä.
 
-To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+Kun haluat tietää, mitä arvo tarkoittaa hiilihydraattigrammoina, jaa se hiilihydraattiherkkyydelläsi ja kerro 12:lla. Hiilihydraattiherkkyys on ISF-arvosi jaettuna IC-arvollasi: se kertoo, kuinka paljon 1 g hiilihydraatteja nostaa verensokeriasi. Tulos on hiilihydraattien vähimmäismäärä, joka poistuu COB:stä tunnissa.
 
-For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+Jos esimerkiksi ISF on 40 mg/dL yksikköä kohden ja IC on 10 g yksikköä kohden, 1 g hiilihydraatteja nostaa verensokeria 4 mg/dL. Arvo 8 tarkoittaa silloin, että COB pienenee vähintään 8 ÷ 4 × 12 = 24 g tunnissa.
 
-There are two settings, each with its own default. Both take values from 1 to 12:
+Se, mistä vähimmäisarvo tulee, riippuu [herkkyyslisäosasta](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
-- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+- **Sensitivity Oref1** käyttää kiinteää asetusta **SMB: hiilihydraattien vähimmäisvaikutus / 5 min**. Oletus on 8, ja arvo voi olla 1–12. Hiilihydraatit, jotka ovat jäljellä asetuksen **Imeytymisen katkaisu** ajan jälkeen, poistetaan.
+- **Sensitivity AAPS** ja **Sensitivity WeightedAverage** eivät käytä kiinteää arvoa. **AAPS** jakaa kunkin aterian hiilihydraatit asetuksella **Imeytymisen enimmäisaika**, joten COB on nollassa viimeistään tämän ajan lopussa.
 
-You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Asetus **AMA: hiilihydraattien vähimmäisvaikutus / 5 min** (oletus 3) kuuluu OpenAPS AMA -algoritmiin. Tämä COB-laskenta ei käytä sitä.
 
-```{admonition} Be careful when you change this value
-:class: warning
-- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
-- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+Sinun ei tarvitse muuttaa mitään asetusta käsin, kun vaihdat herkkyyslisäosaa tai algoritmia. Algoritmin kehittäjät valitsivat oletusarvot varmistukseksi (failsafe). Ne eivät ole kliinisesti testattuja arvoja. Lähde on [OpenAPSin dokumentaatio (preferences and safety settings)](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-Change the value in small steps, and watch your COB and BG after meals for several days.
-```
-
-If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
+Mitä tämä tarkoittaa aterian COB:lle: katso [COB-laskenta](#cob-calculation-oref1). Mitä tehdä, kun COB menee nollaan liian aikaisin: katso [Profiilin hienosäätöopas](#profiletuning-cob-zero-early).
 
 Päänäkymän COB-kuvaaja näyttää, milloin min_5m_carbimpact on käytössä: COB-käyrän yläreunaan tulee oransseja pisteitä.
 
@@ -373,7 +367,7 @@ Ota BT watchdog käyttöön tarvittaessa (esim. Dana-pumpuille). Se kytkee Bluet
 
 Tämän osion valinnat vaihtelevat sen mukaan, minkä pumppuajurin olet valinnut kohdassa [Kokoonpano > Pumppu](#Config-Builder-pump). Yhdistä pumppusi pariksi ja määritä se [pumppukohtaisten ohjeiden](../Getting-Started/CompatiblePumps.md) mukaan.
 
-Esimerkiksi **Virtuaalipumppu**-lisäosalla osion nimi on **Virtuaalipumpun asetukset**. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
+Esimerkiksi **Virtuaalipumppu**-lisäosalla osion nimi on **Virtuaalipumpun asetukset**. Valitset kohdassa **Pumpun tyyppi** pumpun, jota virtuaalipumppu jäljittelee. Pumpun tila lähetetään aina Nightscoutiin, joten kytkin ”Lähetä pumpun tila NS:ään” on poistettu:
 
 ![Asetukset > Virtuaalipumpun asetukset](../images/preferences/settings_virtual_pump.png)
 
@@ -416,7 +410,7 @@ Websocket pitää yhteyden Nightscoutiin auki, joten tiedot ja komennot saapuvat
 - Pääpuhelimessa ne toimivat vain, kun **Salli client-ohjaus** on päällä tai verensokerilähde on Nightscout, koska vain silloin puhelin pitää websocketin auki.
 - Jos **CGM**-lähde on puhelimessasi (esim. xDrip tai BYODA), käytä sen hälytyksiä Nightscout-hälytysten sijaan.
 - NS-tiedotteet välittää Nightscoutin [tiedotteet (announcements)](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS**:n ilmoituksiin.
-- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
+- Nightscoutin hälytykset ja tiedotteet saapuvat websocket-yhteyden kautta. Pääpuhelimessa ne toimivat vain, kun **Salli client-ohjaus** on päällä tai verensokerilähde on Nightscout. Muussa tapauksessa molempien kytkinten alla oleva huomautus kertoo siitä.
 - Voit muuttaa vanhojen tietojen (stale data) ja kiireellisten vanhojen tietojen (urgent stale data) hälytysten kynnysarvoja: hälytys tulee, kun Nightscoutista ei ole saatu tietoja tietyn ajan kuluessa.
 
 ### Etäohjaus
