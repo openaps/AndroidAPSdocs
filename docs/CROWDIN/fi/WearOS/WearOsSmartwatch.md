@@ -20,12 +20,12 @@ Tämä koskee nimenomaan **kellotauluja** — AAPS:n **komplikaatioihin**, ruutu
 
 Alla oleva taulukko kertoo, miten Googlen muutos vaikuttaa AAPS-kellotauluihin (vanha moottori) eri Wear OS -versioissa:
 
-| Wear OS -versio         | Android-perusversio | API-taso | Vaikutus AAPS-kellotauluihin (vanha moottori)                                                                                                                                                                      |
-| ----------------------- | ------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wear OS 6               | Android 16          | 36       | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
-| Wear OS 5               | Android 14          | 34       | **Vakava** — aktiivinen (vuorovaikutteinen) tila ei usein toimi, komplikaatiot jäätyvät, animaatiot pysähtyvät                                                                                                     |
-| Wear OS 4               | Android 13          | 33       | **Kohtalainen** — rajoitettu päivitystahti, päivityksiä jää väliin, osittaisia häiriöitä                                                                                                                           |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11          | 30       | **Vähäinen** — vanhaa moottoria tuetaan yhä                                                                                                                                                                        |
+| Wear OS -versio         | Android-perusversio | API-taso | Vaikutus AAPS-kellotauluihin (vanha moottori)                                                                                                                                                                                      |
+| ----------------------- | ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16          | 36       | **Vanhat kellotaulut eivät ole enää käytettävissä** — AAPS asentaa niiden sijaan [Watch Face Format -kellotaulun](#wearos-aaps-v4-watchface): mukautetun kellotaulusi, AAPS V4 -komplikaatiokellotaulun tai yleisnäkymäkellotaulun |
+| Wear OS 5               | Android 14          | 34       | **Vakava** — aktiivinen (vuorovaikutteinen) tila ei usein toimi, komplikaatiot jäätyvät, animaatiot pysähtyvät                                                                                                                     |
+| Wear OS 4               | Android 13          | 33       | **Kohtalainen** — rajoitettu päivitystahti, päivityksiä jää väliin, osittaisia häiriöitä                                                                                                                                           |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11          | 30       | **Vähäinen** — vanhaa moottoria tuetaan yhä                                                                                                                                                                                        |
 
 Jos kellossasi on versio, jossa AAPS-kellotaulut eivät toimi luotettavasti, voit sen sijaan näyttää AAPS:n tiedot **komplikaatioina** yhteensopivassa kellotaulussa tai käyttää [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler)-sovellusta komplikaation kanssa. Tiedot sille lähettää **AAPS**:n lisäosa [Ulkoiset kumppanisovellukset](#external-companion-apps). **Wear OS 6:ssa ja uudemmissa** AAPS asentaa korvaavan, uudessa muodossa tehdyn kellotaulun — katso alta.
 
@@ -33,21 +33,21 @@ Jos kellossasi on versio, jossa AAPS-kellotaulut eivät toimi luotettavasti, voi
 
 ### Wear OS 6 ja uudemmat — AAPS:n asentama kellotaulu
 
-Kellot, joissa on **Wear OS 6 tai uudempi**, eivät voi käyttää perinteisiä AAPS-kellotauluja kellotauluina. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
+Kellot, joissa on **Wear OS 6 tai uudempi**, eivät voi käyttää perinteisiä AAPS-kellotauluja kellotauluina. Näitä kelloja varten AAPS:n kellosovelluksessa on kolme kellotaulua, jotka on tehty Googlen uudessa **Watch Face Format** -muodossa. Wear OS sallii sovelluksen asentaa vain **yhden** kellotaulun, joten valitset, mikä niistä on kellossa:
 
 - **Mukautettu kellotaulu** (oletus): näyttää mukautetun kellotaulun, jonka latasit puhelimesta **Lataa kellotaulu** -toiminnolla (katso [AAPS-kellotauluun vaihtaminen](#WearOS_changing-to-AAPS-watchface)). Kello piirtää suunnittelemasi kellotaulun kuvana, joten jokainen olemassa oleva mukautettu kellotaulu toimii. Mukautetun kellotaulun mahdolliset komplikaatiopaikat **eivät ole käytettävissä** tässä kuvassa, koska Wear OS toimittaa komplikaatioiden tiedot vain oikealle kellotaululle. Paina kellotaulua pitkään, niin pääset sen ainoaan asetukseen: näyttääkö aina päällä oleva näyttö pelkän kellon vai oman, himmennetyn kellotaulusi.
 - **Komplikaatiokellotaulu** (**AAPS V4** -kellotaulu): sen **seitsemässä komplikaatiopaikassa** on **valmiiksi AAPS:n tiedot**: verensokeriarvo, IOB, COB, [VS-kuvaaja-komplikaatio](#Watchfaces-complications), basaalitaso / tilapäinen tavoite sekä **Käyttötila**-kuvake vasemmassa yläpaikassa (napauta sitä vaihtaaksesi loopin tilaa kellosta). Napauta ylhäällä olevaa kellonaikaa, niin kellon herätyssovellus avautuu. Voit muuttaa kunkin paikan sisältöä kellotaulun muokkaimessa.
-- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
+- **Yleisnäkymäkellotaulu** {bdg-info}`AAPS 4.0.2+`: yksinkertainen, helppolukuinen kellotaulu, joka näyttää samalta kuin puhelimen yleisnäkymä. Siinä näkyvät verensokeriympyrä, IOB, COB ja yksi rivi, joka kertoo, mitä loop tekee insuliinille nyt. Katso [Yleisnäkymäkellotaulu](#wearos-overview-watchface).
 
-You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. Tämä kortti näkyy vain, kun Wear OS 6 -kello tai uudempi on yhdistetty.
+Valinta tehdään puhelimessa: avaa **Wear**-lisäosa ja katso kohtaa **Kelloon asennettu kellotaulu**. Tämä kortti näkyy vain, kun Wear OS 6 -kello tai uudempi on yhdistetty.
 
-{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+{bdg-info}`AAPS 4.0.2+` Jokaisella kellotaululla on kortti, jossa on esikatselukuva ja lyhyt kuvaus. Näet muut kortit pyyhkäisemällä sivulle. Kellossa olevan kellotaulun kortissa on kehys ja teksti **Kellossa**. Vaihda kellotaulu napauttamalla toisen kortin painiketta **Käytä kellossa**. (**AAPS** 4.0.1 ja sitä vanhemmat näyttävät luettelon, jossa on kaksi ensimmäistä kellotaulua.)
 
-![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+![Wear-lisäosa ja kellotaulukortit, yleisnäkymäkellotaulu on kellossa](../images/wearos/wear_plugin_watchface_cards.png)
 
-**AAPS** pyytää sinua vahvistamaan valinnan, koska kello vaihtaa kellotaulunsa heti. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+**AAPS** pyytää sinua vahvistamaan valinnan, koska kello vaihtaa kellotaulunsa heti. Kun vaihdat **Komplikaatiokellotaulusta** tai **Yleisnäkymäkellotaulusta** toiseen kellotauluun, kellotaulun muokkaimessa muuttamasi komplikaatiot palautuvat oletusarvoihin. Vahvistus kertoo siitä. Mukautetun kellotaulun painikkeet (**Lataa kellotaulu** ja muut) näkyvät vain, kun **Mukautettu kellotaulu** -kortti on näkyvissä. Jos lataat mukautetun kellotaulun, kun kellossa on toinen kellotaulu, **AAPS** muistuttaa sinua valitsemaan kohdan **Mukautettu kellotaulu**.
 
-A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
+Kortissa voi painikkeen paikalla lukea **Päivitä kellon AAPS, jotta voit käyttää tätä kellotaulua**. Silloin kellon **AAPS**-sovellus on vanhempi kuin puhelimen. Asenna kelloon sama versio **AAPS Wear** -sovelluksesta.
 
 - Valittu kellotaulu **asennetaan ja otetaan käyttöön automaattisesti**, kun AAPS:n kellosovellus käynnistyy tällaisessa kellossa ensimmäisen kerran, ja se **päivittyy automaattisesti** kellosovelluksen mukana.
 - Jos poistit kellotaulun, kellon AAPS-sovelluksen **päävalikon** alaosaan ilmestyy kohta **Asenna kellotaulu** — asenna kellotaulu uudelleen napauttamalla sitä.
@@ -87,40 +87,40 @@ Jos kohdassa **Asetukset** > **Turvallisuus ja yksityisyys** (Security and priva
 
 (wearos-overview-watchface)=
 
-### Overview watchface
+### Yleisnäkymäkellotaulu
 
 {bdg-info}`AAPS 4.0.2+`
 
-The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+**Yleisnäkymäkellotaulu** on yksinkertainen, helppolukuinen kellotaulu. Se näyttää samalta kuin puhelimen yleisnäkymä, joten sinun ei tarvitse opetella kahta erilaista näkymää. Ohje sen asettamiseen kelloon: katso [AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface).
 
-| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+| Kellotaulu                                                        | Myöhemmät hiilihydraatit                                                                                              | Aina päällä -näyttö                                                                               |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| ![Yleisnäkymäkellotaulu](../images/wearos/overview_watchface.png) | ![Yleisnäkymäkellotaulu, jossa näkyy myöhempiä hiilihydraatteja](../images/wearos/overview_watchface_carbs_later.png) | ![Yleisnäkymäkellotaulu aina päällä -näytössä](../images/wearos/overview_watchface_always_on.png) |
 
-What it shows:
+Mitä se näyttää:
 
-- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
-- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
-- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
-- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+- Yleisnäkymän **verensokeriympyrä**: glukoosiarvo, delta, lukeman ikä ja trendi. Käyttötilan nuoli ja SMB-merkki ovat renkaassa, kuten puhelimessa.
+- **IOB** ja **COB** ympyrän alla. Hiilihydraatit, jotka syötit myöhempään ajankohtaan, näkyvät nimen **COB** paikalla, esimerkiksi ”32 g myöhemmin”.
+- **Insuliini nyt**: yksi rivi, joka kertoo, mitä loop tekee insuliinille nyt. Siinä näkyvät tilapäinen basaali prosentteina (%) ja viimeisin SMB. Kun loop ei ole käynnissä (loop keskeytetty, pumppu irrotettu tai loop poistettu käytöstä), rivillä näkyy jäljellä oleva aika. Jos tilalla ei ole päättymisaikaa, rivillä näkyy tilan nimi.
+- **Kaksi sivupalkkia** näytön reunoilla. Oletuksena vasen palkki näyttää **AAPS**-puhelimen akun varauksen ja oikea palkki säiliössä jäljellä olevan insuliinin.
 
-A tap opens the related screen of the watch app:
+Napautus avaa kellosovelluksen vastaavan näkymän:
 
-| Tap on                 | Opens                 |
-| ---------------------- | --------------------- |
-| The BG circle          | _VS-kuvaaja_          |
-| The running mode arrow | _Running mode picker_ |
-| IOB                    | _Bolus_               |
-| COB                    | _Wizard_              |
-| The insulin now line   | _Loop Status_         |
+| Napauta             | Avautuu                |
+| ------------------- | ---------------------- |
+| Verensokeriympyrä   | _VS-kuvaaja_           |
+| Käyttötilan nuoli   | _Käyttötilan valitsin_ |
+| IOB                 | _Bolus_                |
+| COB                 | _Laskuri_              |
+| Insuliini nyt -rivi | _Loopin tila_          |
 
-These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+Napautukset toimivat näin, kun **Komplikaation napautustoiminto** on jätetty arvoon **Oletus**, katso [Komplikaatioihin liittyvät asetukset](#WearOsSmartwatch-complication-settings). Kun **Wear-ohjaus** on pois puhelimessa, käyttötilan nuoli, IOB ja COB avaavat päävalikon.
 
-**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+**Sivupalkit.** Paina kellotaulua pitkään, napauta **Muokkaa** (Customize) ja valitse tietolähde kohtiin **Ympyrän vasemmalla puolella** ja **Ympyrän oikealla puolella**. Sivupalkissa voi näyttää komplikaation, jossa on mittari, kuten [Lähettävän laitteen/puhelimen akku tai Säiliö](#Watchfaces-complications). Myös kellon oma mittari toimii, esimerkiksi kellon akku. Vain näitä kahta sivupalkkia voi muuttaa. Kellotaulun muut osat ovat kiinteitä.
 
-**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+**Aina päällä -näyttö.** Aina päällä -näytössä näkyvät kellonaika ja sama verensokeriympyrä himmeämpänä, lukema valkoisena. Kellotaulun muokkaimen kaksi kytkintä näyttävät tai piilottavat muut osat: **Aina päällä: IOB ja COB** ja **Aina päällä: insuliini nyt**. Molemmat ovat oletuksena päällä. Sivupalkkeja ei näytetä aina päällä -näytössä. Lukeman ikä kasvaa itsestään, myös kellon ollessa lepotilassa.
 
-**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
+**Vanhat tiedot.** Yli 12 minuuttia vanha lukema on yliviivattu. Kun kello ei ole saanut puhelimesta tietoja 12 minuuttiin, käyttötilan nuoli ja SMB-merkki katoavat. Insuliini nyt -rivi on silloin tyhjä, ja IOB:n ja COB:n kohdalla näkyy ”--”.
 
 ### Wear OS 3
 
