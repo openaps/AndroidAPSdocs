@@ -272,25 +272,25 @@ nenhuma
 
 * nenhuma. Enquanto as condições de uma regra com esta ação forem verdadeiras, o **AAPS** não verifica as regras que estão abaixo dela na lista. Logo que as suas condições voltem a ser falsas, as regras abaixo são verificadas como de costume. Adicione-a a uma regra que deve ter prioridade sobre as regras abaixo dela (veja [a ordem das Automatizações](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Ações:** **Executar cena**, **Parar cena**, **Ativar cena**, **Desativar cena** (no grupo **Cenas**)
 
 **Opções:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* selecione a [cena](Scenes.md) a executar, parar, ativar ou desativar.
+* **Parar cena** termina a cena selecionada só se for a cena que está em curso agora. Se estiver em curso outra cena, essa não é alterada, e a regra é ignorada enquanto a cena selecionada não estiver em curso. A cena termina como se o próprio utilizador a tivesse parado: a cena seguinte não é iniciada.
+* Enquanto uma [cena](Scenes.md) está em curso, é ela que controla o alvo temporário e o perfil. As ações que iniciam ou param um alvo temporário, trocam o perfil ou alteram a percentagem do perfil precisam então de «nenhuma cena em curso», a não ser que uma ação **Parar cena** venha antes delas na mesma regra.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### A ordem das ações numa regra
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+As ações de uma regra são executadas pela ordem da lista. Quando uma regra tem mais do que uma ação, cada ação tem uma pega: toque nela sem soltar para arrastar a ação para cima ou para baixo.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+A ordem é importante para as **Precondições** que o **AAPS** adiciona a uma regra. Uma ação anterior pode terminar aquilo que uma ação posterior precisa que esteja terminado:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Parar Alvo Temp*, depois *Iniciar Alvo Temp*: a regra também é executada enquanto um alvo temporário está ativo, porque a primeira ação o termina.
+* *Parar cena*, depois *Executar cena* (ou uma ação de alvo temporário ou de perfil): a regra também é executada enquanto a primeira cena está em curso. Isto permite que uma só regra mude de cena.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+As precondições mostradas por baixo da regra adaptam-se a cada mudança de posição. Cada precondição é verificada outra vez imediatamente antes de a sua ação ser executada. Se uma ação anterior não conseguiu o que era necessário, a regra para aí e o [Registo da Automatização](#Automations-automation-logs) diz porquê, por exemplo *Parado, não se verifica agora: Alvo temporário inexistente*.
 
 Depois de adicionar a «Ação», os valores predefinidos devem ser alterados para o número desejado, tocando neles e ajustando-os.
 
@@ -380,7 +380,7 @@ Capturas de ecrã com as condições da Automatização:
 
 Nota: a execução da exportação fica registada no Careportal
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+A ação espera até a exportação ter chegado a todos os locais que escolheu (local, armazenamento na nuvem ou ambos). Se um dos locais falhar, a ação falha e a mensagem diz qual foi, por exemplo «*Definições exportadas localmente, mas a exportação para o armazenamento na nuvem FALHOU!*».
 
 ### Exportações sem intervenção: Ativação do Pod (só bombas patch)
 
