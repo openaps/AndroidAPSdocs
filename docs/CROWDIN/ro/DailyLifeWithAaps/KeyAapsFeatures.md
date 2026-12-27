@@ -180,7 +180,7 @@ Această setare este disponibilă când este activată una dintre opțiunile „
 
 ### Activați SMB
 
-Activați aceasta pentru a folosi funcția SMB. Dacă este dezactivată, nu se vor administra **SMB**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
+Activați aceasta pentru a folosi funcția SMB. Dacă este dezactivată, nu se vor administra **SMB**. Cât timp rulează un [scenariu](Scenes.md) care setează SMB, scenariul decide, iar o notă de sub această setare spune acest lucru; setarea se aplică din nou când scenariul se încheie.
 
 Când este activată, devin disponibile setări noi.
 
