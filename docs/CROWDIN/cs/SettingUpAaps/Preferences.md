@@ -37,7 +37,9 @@ V **AAPS** v4 najdete předvolby na obrazovce **Nastavení**. Dostanete se k nim
 - V Androidu 12 se toto nastavení nezobrazuje: **AAPS** vždy používá jazyk telefonu.
 - Nastavení je skryté v [zjednodušeném režimu](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Zjednodušený režim**
+(preferences-simple-mode)=
+
+**Zjednodušený režim**
 
 **Zjednodušený režim** je ve výchozím stavu zapnutý, když **AAPS** poprvé nainstalujete. V **zjednodušeném režimu** je velká část nastavení skrytá a předvolby jsou nahrazeny předem danými hodnotami. Zjednodušený režim byste měli vypnout, jakmile se seznámíte s uživatelským rozhraním a nastavením **AAPS**.
 
