@@ -77,6 +77,7 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
   - [개요 워치 페이스](#wearos-overview-watchface): 휴대폰의 개요 화면과 비슷한 간단한 워치 페이스
   - 워치 페이스는 휴대폰의 **워치** 화면에 미리보기가 있는 카드로 표시됩니다([AAPS가 설치하는 워치 페이스](#wearos-aaps-v4-watchface))
   - 새 컴플리케이션 **레저버**([컴플리케이션](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **변경됨**
 
