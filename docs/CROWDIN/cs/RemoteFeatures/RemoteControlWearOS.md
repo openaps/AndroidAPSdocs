@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Vzdálené ovládání z hodinek s Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@ Pokud **AAPS** musel dávku omezit, například protože vypočtený bolus je vy
     **Smyčka a telefon**
     
     * **Režim smyčky** (`SMALL IMAGE` / `ICON`, otevře _výběr režimu smyčky_): aktuální režim smyčky jako ikona: uzavřená smyčka, otevřená smyčka, ochrana před nízkou glykémií, pozastaveno, odpojeno nebo zakázáno. Klepnutí otevře výběr se změnami režimu, které jsou právě povolené, například **Pozastavit smyčku**, **Odpojit pumpu**, **Obnovit smyčku** nebo **Znovu připojit pumpu**. Stejný výběr je v hlavní nabídce **AAPS** pod položkou **Režim smyčky**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Aktualizuje se spolu s ostatními daty **AAPS**, obvykle každých 5 minut s novou hodnotou glykémie.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Baterie telefonu/uploaderu** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, otevře _Menu_): baterie telefonu s **AAPS** jako ukazatel s ikonou baterie, jako číslo, nebo jen jako ikona. Aktualizuje se spolu s ostatními daty **AAPS**, obvykle každých 5 minut s novou hodnotou glykémie.
+    * **Zásobník** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, otevře _Menu_): inzulín zbývající v pumpě jako ukazatel s ikonou zásobníku, nebo jako číslo. Patch pumpa měří svůj zásobník jen do určitého limitu. Pod ukazuje „50+ U“ s plným ukazatelem, dokud nemá méně než 50 U. U ostatních pump je ukazatel plný při 200 U nebo více.
     
     Výběr **Režim smyčky**, jak se otevře z komplikace, z hlavní nabídky nebo z dlaždice Režim smyčky:
     
