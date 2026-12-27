@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Huvudskärmen
 
@@ -58,7 +60,9 @@ Färgen på BG-värdet visar läget i förhållande till det angivna [intervalle
 
 ![BG-cirkel inom målområdet, grön](../images/main/Home_Delta.png) ![BG-cirkel över målområdet, gul](../images/main/Home_Delta_high.png) ![BG-cirkel under målområdet, röd](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Loopstatus
 
@@ -137,31 +141,37 @@ Pumpen frånkopplad – tiden som är kvar visas i kapseln. Behandlingsknapparna
 
 Efter varje val måste du bekräfta.
 
-```{admonition} Larm: pumpen godkände inte den tillfälliga nollbasalen :class: warning Medan pumpen är frånkopplad håller **AAPS** en tillfällig basal på noll i pumpen och ställer in den igen om den saknas. Om detta fortfarande misslyckas efter 10 minuter ger **AAPS** ett brådskande larm: *"Pumpen godkände inte den tillfälliga nollbasalen. Det är möjligt att den fortfarande ger basalinsulin. Kontrollera pumpen."* Larmet upprepas var 15:e minut tills den tillfälliga nollbasalen är inställd eller frånkopplingen slutar. Om du ser larmet, kontrollera din pump: den kan ge basalinsulin även om **AAPS** visar den som frånkopplad.
+```{warning}
+**Larm: pumpen godkände inte den tillfälliga nollbasalen**
 
-    <br />Obs: vilka lägen som erbjuds beror på hur långt du har kommit i [Mål](../SettingUpAaps/CompletingTheObjectives.md) – Sluten loop och LGS blir tillgängliga först när du klarar dem.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Varningstecken för BG
-    
-    Om **AAPS** upptäcker ett problem med de BG-värden som kommer in visas en genväg till din BG-källa (med dess namn, till exempel **xDrip+ BG**) i det nedre fältet på huvudskärmen, med en röd varningsbricka. Tryck på den för att öppna [skärmen för BG-källan](#aaps-screens-bg-source).
-    
-    ##### Dubbla BG-data
-    
-    Det röda varningstecknet säger att du måste agera direkt: du tar emot **dubbla BG-data**, och det hindrar loopen från att fungera rätt. **AAPS** kan inte beräkna din BG-trend på ett säkert sätt från dubbla värden, så den slutar korrigera.
-    
-    Om din loop var sluten byter **AAPS** till läget [Paus vid lågt blodsocker (LGS)](#KeyAapsFeatures-LGS): pilen runt BG-cirkeln blir lila och kapseln visar **LGS**.
-    
-      ![Dubblerade BG-data: LGS-ikon för loopen och genvägen till BG-källan med en röd varningsbricka](../images/bg_warn_red.png)
-    
-    Tryck på BG-cirkeln: kortet **Begränsningar** högst upp talar om varför: ”BgQualityCheck: LGS-läge på grund av dubblerade värden från BG-källan”.
-    
-      ![Dialogrutan för körläge: LGS på grund av dubblerade värden](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Din loop körs i Paus vid lågt blodsocker
-    :class: note
-    Din loop fortsätter att köra, men bara för att skydda dig mot låga värden: **AAPS** kan fortfarande sänka eller pausa din basal, men den ger inget korrigeringsinsulin förrän du har löst problemet!
-    
+Medan pumpen är frånkopplad håller **AAPS** en tillfällig basal på noll i pumpen och ställer in den igen om den saknas. Om detta fortfarande misslyckas efter 10 minuter ger **AAPS** ett brådskande larm: *"Pumpen godkände inte den tillfälliga nollbasalen. Det är möjligt att den fortfarande ger basalinsulin. Kontrollera pumpen."* Larmet upprepas var 15:e minut tills den tillfälliga nollbasalen är inställd eller frånkopplingen slutar. Om du ser larmet, kontrollera din pump: den kan ge basalinsulin även om **AAPS** visar den som frånkopplad.
+```
+
+Obs: vilka lägen som erbjuds beror på hur långt du har kommit i [Mål](../SettingUpAaps/CompletingTheObjectives.md) – Sluten loop och LGS blir tillgängliga först när du klarar dem.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Varningstecken för BG
+
+Om **AAPS** upptäcker ett problem med de BG-värden som kommer in visas en genväg till din BG-källa (med dess namn, till exempel **xDrip+ BG**) i det nedre fältet på huvudskärmen, med en röd varningsbricka. Tryck på den för att öppna [skärmen för BG-källan](#aaps-screens-bg-source).
+
+##### Dubbla BG-data
+
+Det röda varningstecknet säger att du måste agera direkt: du tar emot **dubbla BG-data**, och det hindrar loopen från att fungera rätt. **AAPS** kan inte beräkna din BG-trend på ett säkert sätt från dubbla värden, så den slutar korrigera.
+
+Om din loop var sluten byter **AAPS** till läget [Paus vid lågt blodsocker (LGS)](#KeyAapsFeatures-LGS): pilen runt BG-cirkeln blir lila och kapseln visar **LGS**.
+
+![Dubblerade BG-data: LGS-ikon för loopen och genvägen till BG-källan med en röd varningsbricka](../images/bg_warn_red.png)
+
+Tryck på BG-cirkeln: kortet **Begränsningar** högst upp talar om varför: ”BgQualityCheck: LGS-läge på grund av dubblerade värden från BG-källan”.
+
+![Dialogrutan för körläge: LGS på grund av dubblerade värden](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Din loop körs i Paus vid lågt blodsocker**
+
+Din loop fortsätter att köra, men bara för att skydda dig mot låga värden: **AAPS** kan fortfarande sänka eller pausa din basal, men den ger inget korrigeringsinsulin förrän du har löst problemet!
+```
 
 Du måste ta reda på varför du får dubbla BG-värden:
 
@@ -179,9 +189,11 @@ Om det finns många dubbletter kan det dock vara enklare att
 * återställa din databas i underhållsmenyn och
 * [importera dina inställningar](../Maintenance/ExportImportSettings.md) igen
 
-    {admonition} Byt själv tillbaka till Sluten loop
-    :class: important
-    **AAPS** går inte tillbaka till **Sluten loop** av sig själv när dubbletterna är borta. Tryck på BG-cirkeln på huvudskärmen och välj **Sluten loop** igen.
+```{important}
+**Byt själv tillbaka till Sluten loop**
+
+**AAPS** går inte tillbaka till **Sluten loop** av sig själv när dubbletterna är borta. Tryck på BG-cirkeln på huvudskärmen och välj **Sluten loop** igen.
+```
 
 ##### Platta BG-data
 
@@ -451,7 +463,9 @@ Den **tunna gula** linjen visar insulinets aktivitet.
 
 Den bygger på den förväntade sänkningen av BG från insulinet i din kropp, om inga andra faktorer (som kolhydrater) fanns.
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Avsnitt E – Extra grafer
 
@@ -623,7 +637,9 @@ Tryck på bubblan för att öppna panelen **Avisering**. Varje meddelande visar 
 
 ![Panelen Avisering med ett meddelande och dess knapp Avfärda](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Kalkylator
 
