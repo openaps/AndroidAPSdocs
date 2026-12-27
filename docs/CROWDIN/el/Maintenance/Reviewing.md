@@ -175,7 +175,9 @@ HbA1c: η εκτίμηση της γλυκοζυλιωμένης αιμοσφα�
 
 Αυτή η καρτέλα δείχνει όλες τις σημειώσεις και τις καταχωρίσεις Careportal που καταγράφηκαν στο **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Τρόπος λειτουργίας
 
 ![Τρόπος λειτουργίας](../images/Maintenance/TreatmentsView6.png)
