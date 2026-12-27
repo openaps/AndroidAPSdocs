@@ -197,7 +197,7 @@ En **AAPS** v4 el cambio es visible. Un lazo cerrado cambia al modo **Suspensió
 :class: important
 Busca y elimina las lecturas duplicadas: consulta [Señal de aviso de glucosa](#aaps-screens-bg-warning-sign).
 
-Cuando ya no estén, **AAPS** se queda en **Suspensión por glucosa baja (LGS)**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+Cuando ya no estén, **AAPS** se queda en **Suspensión por glucosa baja (LGS)**. No vuelve solo a **Lazo cerrado**: toca el círculo de glucosa en la pantalla principal y vuelve a seleccionar **Lazo cerrado**.
 ```
 
 ---
