@@ -62,7 +62,9 @@ Există mai multe bloguri cu sfaturi bune care vă ajută să înțelegeți aspe
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (copie arhivată)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Ce echipamente pentru situații de urgență se recomandă să aveți la dumneavoastră întotdeauna?
 
@@ -304,9 +306,11 @@ Dacă pompa nu este găsită la timp, nu se schimbă nimic: verificați conexiun
 
 Aceasta resetează doar parola principală. O parolă sau un PIN pentru setări, aplicație sau bolus nu este resetat, dar puteți oricând folosi parola principală în locul lor.
 
-    {admonition} Fișiere de setări vechi
-    :class: warning
-    Fișierele de setări exportate cu vechea parolă principală pot fi importate doar cu acea parolă veche.
+```{warning}
+**Fișiere de setări vechi**
+
+Fișierele de setări exportate cu vechea parolă principală pot fi importate doar cu acea parolă veche.
+```
 
 (FAQ-where-are-settings-files)=
 
