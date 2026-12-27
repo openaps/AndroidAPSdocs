@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Päänäkymä
 
@@ -58,7 +60,9 @@ Verensokeriarvon väri kertoo, missä arvo on suhteessa määritettyyn [alueesee
 
 ![Verensokeriympyrä tavoitealueella, vihreä](../images/main/Home_Delta.png) ![Verensokeriympyrä tavoitealueen yläpuolella, keltainen](../images/main/Home_Delta_high.png) ![Verensokeriympyrä tavoitealueen alapuolella, punainen](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Loopin tila
 
@@ -137,31 +141,37 @@ Pumppu irrotettu — jäljellä oleva aika näkyy profiilipainikkeessa. Hoitopai
 
 Jokainen valinta on vahvistettava.
 
-```{admonition} Hälytys: pumppu ei hyväksynyt tilapäistä nollabasaalia :class: warning Kun pumppu on irrotettu, **AAPS** pitää pumpussa tilapäisen nollabasaalin ja asettaa sen uudelleen, jos se puuttuu. Jos tämä ei vieläkään onnistu 10 minuutin kuluttua, **AAPS** antaa kiireellisen hälytyksen: *”Pumppu ei hyväksynyt nollabasaalia. Se saattaa yhä antaa basaali-insuliinia. Tarkista pumppu.”* Hälytys toistuu 15 minuutin välein, kunnes tilapäinen nollabasaali on asetettu tai irrotus päättyy. Jos näet sen, tarkista pumppusi: se voi annostella basaali-insuliinia, vaikka **AAPS** näyttää sen irrotettuna.
+```{warning}
+**Hälytys: pumppu ei hyväksynyt tilapäistä nollabasaalia**
 
-    <br />Huomaa: tarjolla olevat tilat riippuvat siitä, miten pitkälle olet edennyt [tehtävissä](../SettingUpAaps/CompletingTheObjectives.md) — Closed Loop ja LGS tulevat käyttöön vasta, kun suoritat niitä.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Verensokerin varoitusmerkki
-    
-    Jos **AAPS** havaitsee ongelman vastaanottamissaan verensokerilukemissa, päänäkymän alapalkkiin ilmestyy pikakuvake verensokerilähteeseesi (nimetty lähteen mukaan, esimerkiksi **xDrip+ BG**) punaisella varoitusmerkillä. Napauta sitä avataksesi [verensokerilähteen näkymän](#aaps-screens-bg-source).
-    
-    ##### Kaksinkertaiset verensokeritiedot
-    
-    Punainen varoitusmerkki kehottaa sinua toimimaan heti: saat **kaksinkertaisia verensokeritietoja**, mikä estää loopia toimimasta oikein. **AAPS** ei pysty laskemaan verensokerisi trendiä luotettavasti kaksinkertaisista lukemista, joten se lopettaa korjaukset.
-    
-    Jos loopisi oli closed loop -tilassa, **AAPS** vaihtaa sen [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) -tilaan: verensokeriympyrän ympärillä oleva nuoli muuttuu violetiksi, ja profiilipainikkeessa näkyy **LGS**.
-    
-      ![Kaksinkertaiset verensokeritiedot: LGS-loop-kuvake ja verensokerilähteen pikakuvake punaisella varoitusmerkillä](../images/bg_warn_red.png)
-    
-    Napauta verensokeriympyrää: yläreunan **Rajoitukset**-kortti kertoo syyn: ”BgQualityCheck: LGS-tila verensokerilähteen kaksoisarvojen vuoksi”.
-    
-      ![Käyttötilan valintaikkuna: LGS kaksinkertaisten arvojen vuoksi](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Loopisi on Low Glucose Suspend -tilassa
-    :class: note
-    Loopisi on edelleen käynnissä, mutta vain suojaamassa sinua matalilta verensokereilta: **AAPS** voi yhä pienentää tai keskeyttää basaaliasi, mutta se ei anna lainkaan korjausinsuliinia ennen kuin olet ratkaissut ongelman!
-    
+Kun pumppu on irrotettu, **AAPS** pitää pumpussa tilapäisen nollabasaalin ja asettaa sen uudelleen, jos se puuttuu. Jos tämä ei vieläkään onnistu 10 minuutin kuluttua, **AAPS** antaa kiireellisen hälytyksen: *”Pumppu ei hyväksynyt nollabasaalia. Se saattaa yhä antaa basaali-insuliinia. Tarkista pumppu.”* Hälytys toistuu 15 minuutin välein, kunnes tilapäinen nollabasaali on asetettu tai irrotus päättyy. Jos näet sen, tarkista pumppusi: se voi annostella basaali-insuliinia, vaikka **AAPS** näyttää sen irrotettuna.
+```
+
+Huomaa: tarjolla olevat tilat riippuvat siitä, miten pitkälle olet edennyt [tehtävissä](../SettingUpAaps/CompletingTheObjectives.md) — Closed Loop ja LGS tulevat käyttöön vasta, kun suoritat niitä.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Verensokerin varoitusmerkki
+
+Jos **AAPS** havaitsee ongelman vastaanottamissaan verensokerilukemissa, päänäkymän alapalkkiin ilmestyy pikakuvake verensokerilähteeseesi (nimetty lähteen mukaan, esimerkiksi **xDrip+ BG**) punaisella varoitusmerkillä. Napauta sitä avataksesi [verensokerilähteen näkymän](#aaps-screens-bg-source).
+
+##### Kaksinkertaiset verensokeritiedot
+
+Punainen varoitusmerkki kehottaa sinua toimimaan heti: saat **kaksinkertaisia verensokeritietoja**, mikä estää loopia toimimasta oikein. **AAPS** ei pysty laskemaan verensokerisi trendiä luotettavasti kaksinkertaisista lukemista, joten se lopettaa korjaukset.
+
+Jos loopisi oli closed loop -tilassa, **AAPS** vaihtaa sen [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) -tilaan: verensokeriympyrän ympärillä oleva nuoli muuttuu violetiksi, ja profiilipainikkeessa näkyy **LGS**.
+
+![Kaksinkertaiset verensokeritiedot: LGS-loop-kuvake ja verensokerilähteen pikakuvake punaisella varoitusmerkillä](../images/bg_warn_red.png)
+
+Napauta verensokeriympyrää: yläreunan **Rajoitukset**-kortti kertoo syyn: ”BgQualityCheck: LGS-tila verensokerilähteen kaksoisarvojen vuoksi”.
+
+![Käyttötilan valintaikkuna: LGS kaksinkertaisten arvojen vuoksi](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Loopisi on Low Glucose Suspend -tilassa**
+
+Loopisi on edelleen käynnissä, mutta vain suojaamassa sinua matalilta verensokereilta: **AAPS** voi yhä pienentää tai keskeyttää basaaliasi, mutta se ei anna lainkaan korjausinsuliinia ennen kuin olet ratkaissut ongelman!
+```
 
 Sinun on selvitettävä, miksi saat kaksinkertaisia verensokeriarvoja:
 
@@ -179,9 +189,11 @@ Jos kaksoisarvoja on kuitenkin paljon, voi olla helpompaa
 * nollaa tietokantasi Ylläpito-valikossa ja
 * [tuo asetuksesi](../Maintenance/ExportImportSettings.md) takaisin
 
-    {admonition} Vaihda takaisin Closed Loop -tilaan itse
-    :class: important
-    **AAPS** ei palaa **Closed Loop** -tilaan itsestään, kun kaksinkertaiset arvot on poistettu. Napauta päänäkymän verensokeriympyrää ja valitse uudelleen **Closed Loop**.
+```{important}
+**Vaihda takaisin Closed Loop -tilaan itse**
+
+**AAPS** ei palaa **Closed Loop** -tilaan itsestään, kun kaksinkertaiset arvot on poistettu. Napauta päänäkymän verensokeriympyrää ja valitse uudelleen **Closed Loop**.
+```
 
 ##### Tasaiset verensokeritiedot
 
@@ -451,7 +463,9 @@ Basaali piirretään VS-kuvaajan alareunaan vaaleammalla sinisellä niin, että 
 
 Se perustuu verensokerin odotettuun laskuun, jonka elimistössäsi oleva insuliini aiheuttaa, jos muita tekijöitä (kuten hiilihydraatteja) ei olisi.
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Osio E - Lisäkuvaajat
 
@@ -623,7 +637,9 @@ Napauta kuplaa avataksesi **Ilmoitus**-paneelin. Jokaisessa viestissä näkyy ai
 
 ![Ilmoituspaneeli, jossa yksi viesti ja sen Hylkää-painike](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Boluslaskuri
 
