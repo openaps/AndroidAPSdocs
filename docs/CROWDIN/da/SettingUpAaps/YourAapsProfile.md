@@ -290,7 +290,7 @@ Hvis du ændrer noget i din **profil**, skal du sikre dig, at du redigerer den r
 
 **Profilhjælperen skal hjælpe dig med at finde den første profil til dit barn. Selv om den er baseret på datasæt fra to forskellige hospitaler, skal du altid tale med dit behandlerteam, før du bruger en ny profil!**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
+Profilhjælperen har datasæt fra to forskellige hospitaler for børn, så du kan finde den første profil til dit barn op til 18 år. Hvis du indtaster en alder over 18 år, bruges profilen for 18 år, og der spørges ikke om vægten: indtast TDD.
 
 ![Profilhjælper til børn 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
