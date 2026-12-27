@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## 主界面
 
@@ -58,7 +60,9 @@ BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visuali
 
 ![血糖圆圈在范围内，绿色](../images/main/Home_Delta.png) ![血糖圆圈高于范围，黄色](../images/main/Home_Delta_high.png) ![血糖圆圈低于范围，红色](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### 闭环状态
 
@@ -137,31 +141,37 @@ BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visuali
 
 每次选择后都需要确认。
 
-```{admonition} 警报：泵未接受零临时基础率 :class: warning 泵断开期间，**AAPS** 会在泵上保持零临时基础率，如果它丢失了，会重新设置。如果 10 分钟后仍然失败，**AAPS** 会发出紧急警报：*“泵未接受零临时基础率。它可能仍在输注基础胰岛素。请检查泵。”*该警报每 15 分钟重复一次，直到零临时基础率设置成功或断开结束。如果您看到它，请检查您的泵：虽然 **AAPS** 显示泵已断开，但泵可能仍在输注基础胰岛素。
+```{warning}
+**警报：泵未接受零临时基础率**
 
-    <br />注意：可用的模式取决于您在[目标（Objectives）](../SettingUpAaps/CompletingTheObjectives.md)中的进度——只有完成相应目标后，闭环和 LGS 才可用。
-    
-    (aaps-screens-bg-warning-sign)=
-    #### 血糖警告标志
-    
-    如果 **AAPS** 发现收到的血糖读数有问题，主界面底部栏会出现一个指向您的血糖来源的快捷方式（以血糖来源命名，例如 **xDrip+ 血糖**），并带有红色警告标记。点击它可打开[血糖来源界面](#aaps-screens-bg-source)。
-    
-    ##### 重复的血糖数据
-    
-    红色警告标志提示您需要立即采取行动：您正在接收**重复的血糖数据**，这会使闭环无法正常工作。 **AAPS** 无法根据重复的读数可靠地计算血糖趋势，因此会停止矫正。
-    
-    如果您的闭环处于闭环模式，**AAPS** 会将其切换为[低血糖暂停（LGS）](#KeyAapsFeatures-LGS)模式：血糖圆圈周围的箭头变为紫色，配置文件栏显示 **LGS**。
-    
-      ![重复的血糖数据：LGS 闭环图标和带红色警告标记的血糖来源快捷方式](../images/bg_warn_red.png)
-    
-    点击血糖圆圈：顶部的**约束条件**卡片会告诉您原因：“BgQualityCheck: 因血糖来源中存在重复数值而进入 LGS 模式”。
-    
-      ![运行模式对话框：因数值翻倍而进入 LGS](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} 您的闭环正以低血糖暂停模式运行
-    :class: note
-    您的闭环会继续运行，但只用于防止低血糖：**AAPS** 仍可以降低或暂停您的基础率，但在您解决此问题之前，它不会输注任何矫正胰岛素！
-    
+泵断开期间，**AAPS** 会在泵上保持零临时基础率，如果它丢失了，会重新设置。如果 10 分钟后仍然失败，**AAPS** 会发出紧急警报：*“泵未接受零临时基础率。它可能仍在输注基础胰岛素。请检查泵。”*该警报每 15 分钟重复一次，直到零临时基础率设置成功或断开结束。如果您看到它，请检查您的泵：虽然 **AAPS** 显示泵已断开，但泵可能仍在输注基础胰岛素。
+```
+
+注意：可用的模式取决于您在[目标（Objectives）](../SettingUpAaps/CompletingTheObjectives.md)中的进度——只有完成相应目标后，闭环和 LGS 才可用。
+
+(aaps-screens-bg-warning-sign)=
+
+#### 血糖警告标志
+
+如果 **AAPS** 发现收到的血糖读数有问题，主界面底部栏会出现一个指向您的血糖来源的快捷方式（以血糖来源命名，例如 **xDrip+ 血糖**），并带有红色警告标记。点击它可打开[血糖来源界面](#aaps-screens-bg-source)。
+
+##### 重复的血糖数据
+
+红色警告标志提示您需要立即采取行动：您正在接收**重复的血糖数据**，这会使闭环无法正常工作。 **AAPS** 无法根据重复的读数可靠地计算血糖趋势，因此会停止矫正。
+
+如果您的闭环处于闭环模式，**AAPS** 会将其切换为[低血糖暂停（LGS）](#KeyAapsFeatures-LGS)模式：血糖圆圈周围的箭头变为紫色，配置文件栏显示 **LGS**。
+
+![重复的血糖数据：LGS 闭环图标和带红色警告标记的血糖来源快捷方式](../images/bg_warn_red.png)
+
+点击血糖圆圈：顶部的**约束条件**卡片会告诉您原因：“BgQualityCheck: 因血糖来源中存在重复数值而进入 LGS 模式”。
+
+![运行模式对话框：因数值翻倍而进入 LGS](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**您的闭环正以低血糖暂停模式运行**
+
+您的闭环会继续运行，但只用于防止低血糖：**AAPS** 仍可以降低或暂停您的基础率，但在您解决此问题之前，它不会输注任何矫正胰岛素！
+```
 
 你需要找出为什么会收到重复的BG：
 
@@ -179,9 +189,11 @@ BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visuali
 * 在维护菜单中重置你的数据库，
 * 再次[导入你的设置](../Maintenance/ExportImportSettings.md)。
 
-    {admonition} 请自己切换回闭环
-    :class: important
-    重复读数删除后，**AAPS** 不会自动返回**闭环**模式。点击主界面上的血糖圆圈，然后再次选择**闭环**。
+```{important}
+**请自己切换回闭环**
+
+重复读数删除后，**AAPS** 不会自动返回**闭环**模式。点击主界面上的血糖圆圈，然后再次选择**闭环**。
+```
 
 ##### 平坦的血糖数据
 
@@ -451,7 +463,9 @@ AAPS 不会只根据您当前的血糖来给药——在每个闭环周期（大
 
 它基于如果没有其他因素（如碳水）存在，你体内的胰岛素预期会使BG下降的程度。
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### E 部分 - 附加图表
 
@@ -623,7 +637,9 @@ SMB 在[血糖图表](#aaps-screens-main-graph)底边上显示为蓝色小三角
 
 ![带有一条消息及其关闭按钮的通知面板](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## 大剂量向导
 
