@@ -22,9 +22,11 @@ Başka hiçbir uygulamanın Nightscout'a veri (kan şekeri ve tedaviler) yüklem
 
 `Extra Options` öğesine dokunun (8)
 
-    {admonition} Güvenlik uyarısı
-    :class: warning
-    xDrip'te "Upload treatments" seçeneğini kapatmalısınız, aksi halde tedaviler Nightscout'ta ve AAPSClient'ta iki kez kaydedilebilir ve bu da orada yanlış AKRB ve AİNS değerlerine yol açar.
+```{warning}
+**Güvenlik uyarısı**
+
+xDrip'te "Upload treatments" seçeneğini kapatmalısınız, aksi halde tedaviler Nightscout'ta ve AAPSClient'ta iki kez kaydedilebilir ve bu da orada yanlış AKRB ve AİNS değerlerine yol açar. 
+```
 
 `Upload treatments` (9) seçeneğini devre dışı bırakın ve `Back-fill data` (11) seçeneğini **KULLANMAYACAĞINIZDAN** emin olun.
 
@@ -170,9 +172,11 @@ Talimatları izleyin:
 
 - Sensörü xDrip'te başlatın.
     
-        {admonition} Güvenlik uyarısı
-        :class: warning
-        Bir saatlik ısınma süresi bitmeden sensör verilerini kullanmayın: değerler aşırı yüksek olabilir ve AAPS'in yanlış kararlar vermesine neden olabilir.
+    ```{warning}
+    **Güvenlik uyarısı**
+    
+    Bir saatlik ısınma süresi bitmeden sensör verilerini kullanmayın: değerler aşırı yüksek olabilir ve AAPS'in yanlış kararlar vermesine neden olabilir.  
+    ```
     
     → Hamburger Menu (1) → Start sensor (2) → Start sensor (3) → Sensörü okuyucu veya üretici uygulamasıyla başlattığınız tam zamanı ayarlayın. Sensörü bugün başlatmadıysanız "Not Today" yanıtını verin (4).
 
