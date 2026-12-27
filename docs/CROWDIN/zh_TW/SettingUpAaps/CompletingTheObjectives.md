@@ -117,7 +117,7 @@
 ![停止標誌](../images/sign_stop.png)
 
 ```{admonition} If you have been using a virtual pump, change to a real insulin pump now!
-:class: 注意
+:class: note
 
 如果你在使用虛擬幫浦進行開放循環，**請在此停止**。只有在改用會輸注胰島素的「真正」幫浦後，才點選此<strong>目標</strong>最下方的 **驗證**。
 
