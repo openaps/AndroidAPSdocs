@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Montres connectées et AAPS
 
 Diverses montres connectées peuvent afficher une partie des informations disponibles dans **AAPS** ou effectuer des actions à distance.
@@ -96,7 +97,9 @@ Ce sont les écrans de base intégrés à **AAPS**. Il existe [d'autres cadrans]
 
 Vous trouverez plus de détails sur les cadrans et l'utilisation au quotidien, y compris comment créer (et partager) votre propre cadran personnalisé, dans la section [Montre connectée Wear OS](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Applications compagnon externes
 
