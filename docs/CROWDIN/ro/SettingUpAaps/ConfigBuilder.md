@@ -14,12 +14,12 @@
 
 ![Meniul din stânga sus cu intrarea Configurație](../images/v4/Configuration/configuration_menu.png)
 
-Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
+Modulele sunt grupate pe **categorii** — de exemplu _Netezire_, _Calibrare_, _Detectare sensibilitate_, _APS_, _Comunicare_ și _General_. Fiecare categorie este un card. Numele categoriei este o etichetă mică în partea de sus a cardului, iar fiecare modul **activat** are propriul rând, cu text mare, sub ea (de ex. _APS → OpenAPS SMB_). Când sunt activate mai mult de trei module, un rând **+N** arată câte mai sunt. O categorie fără niciun modul activat afișează _Niciuna_.
 
-- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
+- Apăsați **rândul unui modul** pentru a deschide direct acel modul: ecranul lui propriu sau setările lui, dacă nu are ecran.
+- Apăsați **butonul de schimbare** al cardului pentru a deschide categoria, unde porniți sau opriți module.
 
-The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
+Ecranul **Configurație** și modulele se deschid fără parola dumneavoastră pentru setări. Dacă setările dumneavoastră sunt [protejate](#Preferences-settings-protection), parola este cerută când apăsați butonul de schimbare, deoarece acolo se schimbă modulele.
 
 ![Ecranul Configurație, cu lista categoriilor de module](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Elementele **fără** pictogramă se configurează **pe fiecare dispozitiv**. Ce
 
 Ecranul fiecărui modul se deschide în unul dintre aceste moduri (filele și căsuța cu ochi din **AAPS** v3 nu mai există, vedeți [Ce s-a schimbat în AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
+- **Configurație** → apăsați rândul modulului în cardul categoriei lui sau deschideți categoria cu butonul de schimbare și apăsați **Deschideți modulul**,
 - panoul **Gestionați** din bara de navigare de jos, pentru ecranele pe care le folosiți cel mai des (Profil, Setări insulină, Pompă, Automatizare, Mâncare...),
 - un buton [Lansare rapidă](../DailyLifeWithAaps/QuickLaunch.md) pe care îl adăugați singur,
 - **bara de căutare** de pe ecranul principal.
@@ -343,7 +343,7 @@ Alegeți tipul de detecție a sensibilității. Pentru mai multe detalii despre 
 Puteți vedea sensibilitatea pe ecranul principal într-un [grafic suplimentar](#AapsScreens-section-g-additional-graphs), selectând SENS% și urmărind linia albă. Rețineți că trebuie să fiți la [Obiectivul 8](#objectives-objective8) pentru ca detectarea sensibilității/[Autosens](#Open-APS-features-autosens) să poată ajusta automat cantitatea de insulină administrată. Înainte de a ajunge la acest obiectiv, procentajul Autosens / linia din grafic este afișată doar pentru informare.
 
 ### Setări absorbție
-**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Valoarea este folosită doar în timpul golurilor dintre valorile **CGM** sau când activitatea fizică „consumă” toată creșterea glicemiei care altfel ar face ca **AAPS** să scadă COB. Atunci când [absorbția carbohidraților](../DailyLifeWithAaps/CobCalculation.md) nu poate fi calculată dinamic pe baza reacțiilor glicemiei dumneavoastră, se aplică o scădere implicită a carbohidraților. Practic, este un sistem de siguranță.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Nu trebuie să schimbați nimic manual când schimbați modulul de sensibilitate sau algoritmul. Vedeți [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Atunci când [absorbția carbohidraților](../DailyLifeWithAaps/CobCalculation.md) nu poate fi calculată dinamic pe baza reacțiilor glicemiei dumneavoastră, se aplică o scădere implicită a carbohidraților. Practic, este un sistem de siguranță.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +361,7 @@ Selectați algoritmul APS dorit pentru ajustări ale terapiei. Puteți vedea det
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Algoritm experimental, pentru utilizatori avansați. Apare în listă doar după ce obiectivele sunt îndeplinite.
 
-If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+Dacă treceți de la algoritmul AMA la SMB, nu trebuie să schimbați manual _min_5m_carbimpact_: setarea pentru SMB este una separată, cu propria valoare implicită de **8**. O găsiți în [Setări → Setări absorbție](#Preferences-min_5m_carbimpact).
 
 ## Buclă
 
