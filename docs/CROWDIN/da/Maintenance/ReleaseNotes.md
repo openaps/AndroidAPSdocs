@@ -741,7 +741,9 @@ Udgivelsesdato: 23-10-2023
 - oprydning i test @ryanhaining @MilosKozak
 - 110k+ nye linjer kode, 240k ændrede linjer, 6884 ændrede filer
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Vigtige kommentarer om brug af API v3 i forhold til v1 for Nightscout med AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Vigtige kommentarer om brug af API v3 i forhold til v1 for Nightscout med AAPS**
 
 v1 er den gamle protokol, der bruges til at udveksle data mellem NS-webstedet og NS-serveren. Den har mange begrænsninger
 - v1 sender kun 2 dages data
@@ -806,7 +808,9 @@ Udgivelsesdato: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Version 2.8.1.1**
 
