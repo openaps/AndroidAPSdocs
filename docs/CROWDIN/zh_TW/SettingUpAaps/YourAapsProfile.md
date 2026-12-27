@@ -290,7 +290,7 @@
 
 **設定檔助手主要在幫助你為孩子找到初始設定檔。儘管該助手基於兩家不同醫院的資料集，但在使用新設定檔前，請務必與你的醫療團隊討論。**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
+設定檔助手提供來自兩家不同兒童醫院的資料集，可協助你為 18 歲以下的孩子找到初始設定檔。如果輸入的年齡超過 18 歲，系統會使用 18 歲的設定檔，且不會詢問體重：請輸入 TDD。
 
 ![設定檔助手兒童 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
