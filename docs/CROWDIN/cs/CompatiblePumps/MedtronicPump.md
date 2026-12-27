@@ -13,9 +13,10 @@ Kompatibilní jsou tyto kombinace modelu a firmwaru:
 
 Jak zjistit verzi firmwaru pumpy, najdete v [dokumentaci OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) nebo v [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Obsah
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Možnosti pumpy s AAPS
 
