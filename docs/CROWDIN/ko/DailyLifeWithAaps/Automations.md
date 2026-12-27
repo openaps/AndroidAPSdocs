@@ -272,25 +272,25 @@
 
 * 없음. 이 동작이 있는 규칙의 조건이 참인 동안, **AAPS**는 목록에서 그 아래에 있는 규칙을 확인하지 않습니다. 조건이 다시 거짓이 되면, 아래 규칙들은 평소처럼 확인됩니다. 아래쪽 규칙보다 우선해야 하는 규칙에 추가하십시오 ([자동화의 순서](#Automations-the-order-of-the-automations-in-the-list-matters) 참조).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**동작:** **장면 실행**, **장면 중지**, **장면 활성화**, **장면 비활성화**(**장면** 그룹에 있음)
 
 **옵션:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* 실행, 중지, 활성화 또는 비활성화할 [장면](Scenes.md)을 선택합니다.
+* **장면 중지**는 선택한 장면이 지금 실행 중인 장면일 때만 그 장면을 종료합니다. 다른 장면이 실행 중이면 그 장면은 그대로 두며, 선택한 장면이 실행 중이 아닌 동안에는 규칙을 건너뜁니다. 장면은 직접 중지한 것처럼 끝납니다: 후속 장면은 시작되지 않습니다.
+* [장면](Scenes.md)이 실행되는 동안에는 장면이 임시 목표와 프로파일을 관리합니다. 이때 임시 목표를 시작하거나 중지하는 동작, 프로파일을 전환하거나 프로파일 퍼센트를 변경하는 동작에는 "실행 중인 장면 없음" 조건이 필요합니다. 단, 같은 규칙에서 **장면 중지** 동작이 그 앞에 있으면 필요하지 않습니다.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### 규칙 안의 동작 순서
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+규칙의 동작은 목록의 순서대로 실행됩니다. 규칙에 동작이 둘 이상 있으면 각 동작에 핸들이 있습니다: 핸들을 길게 눌러 동작을 위나 아래로 끌어 옮기십시오.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+이 순서는 **AAPS**가 규칙에 추가하는 **전제 조건**에 중요합니다. 앞의 동작이, 뒤의 동작에 필요한 종료를 처리할 수 있습니다:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *임시 목표 중지* 다음에 *임시 목표 시작*: 첫 번째 동작이 임시 목표를 종료하므로, 임시 목표가 실행 중일 때도 규칙이 실행됩니다.
+* *장면 중지* 다음에 *장면 실행*(또는 임시 목표나 프로파일 동작): 첫 번째 장면이 실행 중일 때도 규칙이 실행됩니다. 이렇게 하면 하나의 규칙으로 장면을 전환할 수 있습니다.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+규칙 아래에 표시되는 전제 조건은 동작을 옮길 때마다 따라 바뀝니다. 각 전제 조건은 해당 동작이 실행되기 직전에 다시 확인됩니다. 앞의 동작이 필요한 일을 해내지 못하면 규칙은 거기서 멈추고 [자동화 로그](#Automations-automation-logs)에 이유가 표시됩니다. 예: *중지됨, 현재 조건이 맞지 않음: 임시 목표가 없습니다*.
 
 ‘동작’을 추가한 후에는 기본값을 눌러 원하는 숫자로 바꿔야 합니다.
 
@@ -380,7 +380,7 @@ The preconditions shown under the rule follow each move. Each precondition is ch
 
 참고: 내보내기 실행은 케어포털에 기록됩니다
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+이 동작은 선택한 모든 위치(로컬, 클라우드 저장소 또는 둘 다)에 내보내기가 완료될 때까지 기다립니다. 한 위치가 실패하면 동작이 실패하고 메시지에 어느 위치인지 표시됩니다. 예: "*설정을 로컬로 내보냈지만 클라우드 저장소로 내보내기는 실패했습니다!*".
 
 ### 자동 내보내기: Pod 활성화 (패치 펌프만)
 
