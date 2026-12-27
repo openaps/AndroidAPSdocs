@@ -272,25 +272,25 @@ niciunul
 
 * niciunul. Cât timp condițiile unei reguli cu această acțiune sunt adevărate, **AAPS** nu verifică regulile aflate sub ea în listă. Imediat ce condițiile ei sunt din nou false, regulile de dedesubt sunt verificate ca de obicei. Adăugați-o la o regulă care trebuie să aibă prioritate față de regulile de sub ea (vedeți [ordinea Automatizărilor](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Acțiuni:** **Rulați scenariul**, **Opriți scenariul**, **Activați scenariul**, **Dezactivați scenariul** (în grupul **Scenarii**)
 
 **Opțiuni:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* selectați [scenariul](Scenes.md) de rulat, oprit, activat sau dezactivat.
+* **Opriți scenariul** încheie scenariul selectat numai dacă el este scenariul care rulează acum. Dacă rulează alt scenariu, acesta nu este atins, iar regula este sărită cât timp scenariul selectat nu rulează. Scenariul se încheie ca și cum l-ați fi oprit dumneavoastră: scenariul lui de continuare nu este pornit.
+* Cât timp rulează un [scenariu](Scenes.md), ținta temporară și profilul îi aparțin. Acțiunile care pornesc sau opresc o țintă temporară, schimbă profilul sau schimbă procentajul profilului au atunci nevoie de „niciun scenariu nu rulează”, cu excepția cazului în care o acțiune **Opriți scenariul** se află înaintea lor în aceeași regulă.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Ordinea acțiunilor într-o regulă
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Acțiunile unei reguli rulează în ordinea din listă. Când o regulă are mai multe acțiuni, fiecare acțiune are un mâner: apăsați-l și țineți-l apăsat pentru a trage acțiunea în sus sau în jos.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Ordinea contează pentru **Precondițiile** pe care **AAPS** le adaugă unei reguli. O acțiune anterioară poate încheia ceea ce o acțiune ulterioară are nevoie să fie încheiat:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Opriți ținta temporară*, apoi *Porniți o țintă temporară*: regula rulează și cât timp o țintă temporară este activă, deoarece prima acțiune o încheie.
+* *Opriți scenariul*, apoi *Rulați scenariul* (sau o acțiune de țintă temporară sau de profil): regula rulează și cât timp rulează primul scenariu. Astfel, o singură regulă poate trece de la un scenariu la altul.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Precondițiile afișate sub regulă se actualizează la fiecare mutare. Fiecare precondiție este verificată din nou chiar înainte de rularea acțiunii ei. Dacă o acțiune anterioară nu a reușit ce era necesar, regula se oprește acolo, iar [jurnalul Automatizării](#Automations-automation-logs) spune de ce, de exemplu *Oprit, nu este adevărat acum: Ținta temporară nu există*.
 
 După adăugarea „Acțiunii”, valorile implicite trebuie schimbate la numărul dorit, apăsând pe ele și ajustându-le.
 
@@ -380,7 +380,7 @@ Capturi de ecran care detaliază declanșatoarele automatizării:
 
 Notă: execuția exportului va fi înregistrată în Careportal
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Acțiunea așteaptă până când exportul a ajuns în fiecare loc pe care l-ați ales (local, stocare cloud sau ambele). Dacă un loc eșuează, acțiunea eșuează, iar mesajul spune care, de exemplu „*Setările au fost exportate local, dar exportul în stocarea cloud A EȘUAT!*”.
 
 ### Exporturi fără intervenție: activarea pompei (doar pompe de tip patch)
 
