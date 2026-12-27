@@ -272,25 +272,25 @@
 
 * ללא. כל עוד התנאים של כלל עם פעולה זו מתקיימים, **AAPS** לא בודק את הכללים שמתחתיו ברשימה. ברגע שהתנאים שלו כבר לא מתקיימים, הכללים שמתחתיו נבדקים כרגיל. יש להוסיף אותה לכלל שצריך לקבל עדיפות על פני הכללים שמתחתיו (ראו [סדר האוטומציות](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**פעולות:** **הרצת תרחיש**, **עצירת תרחיש**, **הפעלת תרחיש**, **השבתת תרחיש** (בקבוצה **תרחישים**)
 
 **אפשרויות:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* בוחרים את ה[תרחיש](Scenes.md) שרוצים להריץ, לעצור, להפעיל או להשבית.
+* **עצירת תרחיש** מסיימת את התרחיש שנבחר רק אם זהו התרחיש שפועל עכשיו. אם תרחיש אחר פועל, הוא לא מושפע, והכלל מדולג כל עוד התרחיש שנבחר לא פועל. התרחיש מסתיים כאילו עצרתם אותו בעצמכם: התרחיש העוקב שלו לא מופעל.
+* כל עוד [תרחיש](Scenes.md) פועל, הוא שולט ביעד הזמני ובפרופיל. הפעולות שמפעילות או מפסיקות יעד זמני, מחליפות את הפרופיל או משנות את אחוז הפרופיל דורשות אז "אין תרחיש פועל", אלא אם פעולת **עצירת תרחיש** באה לפניהן באותו כלל.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### סדר הפעולות בכלל
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+הפעולות של כלל רצות לפי הסדר שברשימה. כאשר לכלל יש יותר מפעולה אחת, לכל פעולה יש ידית: לחיצה ארוכה עליה מאפשרת לגרור את הפעולה למעלה או למטה.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+הסדר חשוב עבור ה**תנאים המוקדמים** ש-**AAPS** מוסיף לכלל. פעולה מוקדמת יכולה לסיים את מה שפעולה מאוחרת יותר צריכה שיסתיים:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *הפסקת יעד זמני*, ואחריה *הפעלת יעד זמני*: הכלל רץ גם כאשר יעד זמני פועל, כי הפעולה הראשונה מסיימת אותו.
+* *עצירת תרחיש*, ואחריה *הרצת תרחיש* (או פעולה של יעד זמני או של פרופיל): הכלל רץ גם כאשר התרחיש הראשון פועל. כך כלל אחד יכול לעבור מתרחיש לתרחיש.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+התנאים המוקדמים שמוצגים מתחת לכלל מתעדכנים אחרי כל הזזה. כל תנאי מוקדם נבדק שוב ממש לפני שהפעולה שלו רצה. אם פעולה מוקדמת לא השיגה את מה שנדרש, הכלל נעצר שם ו[יומן האוטומציה](#Automations-automation-logs) מציין מדוע, למשל *נעצר, התנאי לא מתקיים כעת: היעד הזמני לא קיים*.
 
 לאחר הוספת ה'פעולה', יש לשנות את ערכי ברירת המחדל למספר הרצוי באמצעות לחיצה עליהם והתאמתם.
 
@@ -380,7 +380,7 @@ The preconditions shown under the rule follow each move. Each precondition is ch
 
 הערה: ביצוע הייצוא יתועד בפורטל הטיפולים (Careportal)
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+הפעולה ממתינה עד שהייצוא הגיע לכל מקום שבחרתם (מקומי, אחסון בענן או שניהם). אם מקום אחד נכשל, הפעולה נכשלת וההודעה מציינת איזה, למשל "*ההגדרות יוצאו מקומית, אבל הייצוא לאחסון בענן נכשל!*".
 
 ### ייצוא ללא השגחה: הפעלת הפוד (משאבת פאץ' בלבד)
 
