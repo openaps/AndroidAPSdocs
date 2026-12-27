@@ -62,7 +62,8 @@ Android 透過權限模型讓你控制每個應用程式在手機上能做什麼
 請按照以下步驟，撤銷所有 App 的「附近裝置」權限，但保留 **AAPS** 的權限：
 
 ```{admonition} Menus and settings
-:class: note${NEW_LINE>本指南中的螢幕擷取畫面與說明，來自 Google Pixel 8 Pro 的原生 Android 16 安裝。其他製造商的裝置和設定選單可能不完全相同，請依照您使用的裝置調整步驟。如果遇到問題，請參閱[Dash 的求助方式](#omnipod-dash-where-to-get-help-for-dash)一節，瞭解如何向社群尋求支援。
+:class: note
+本指南中的螢幕擷取畫面與說明，來自 Google Pixel 8 Pro 的原生 Android 16 安裝。其他製造商的裝置和設定選單可能不完全相同，請依照您使用的裝置調整步驟。如果遇到問題，請參閱[Dash 的求助方式](#omnipod-dash-where-to-get-help-for-dash)一節，瞭解如何向社群尋求支援。
 ```
 
 1. 打開手機上的 Android 設定，向下捲動並點選**安全與隱私 (1)**。
