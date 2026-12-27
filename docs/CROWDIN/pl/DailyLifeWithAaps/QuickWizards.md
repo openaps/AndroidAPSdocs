@@ -55,7 +55,9 @@ Dla przycisku w trybie **Kreator** wybierasz, których danych używają obliczen
 
 ## Ważność — kiedy przycisk się pojawia
 
-(quickwizard_validity)= **Zakres czasu ważności** (*Od / Do*) określa, **kiedy** szybki kalkulator jest widoczny i można go użyć. Przycisk ustawiony na przykład na **06:00–10:00** pojawia się tylko rano. Dzięki temu szybki kalkulator *Śniadanie* nie zaśmieca ekranu przy kolacji (i nie zostanie dotknięty przez pomyłkę). Poza swoim oknem czasu przycisk jest ukryty w panelu **Leczenie** i na [pasku QuickLaunch](QuickLaunch.md). Przycisk na pasku nie jest usuwany: wraca, gdy okno czasu znowu się otworzy.
+(quickwizard_validity)=
+
+**Zakres czasu ważności** (*Od / Do*) określa, **kiedy** szybki kalkulator jest widoczny i można go użyć. Przycisk ustawiony na przykład na **06:00–10:00** pojawia się tylko rano. Dzięki temu szybki kalkulator *Śniadanie* nie zaśmieca ekranu przy kolacji (i nie zostanie dotknięty przez pomyłkę). Poza swoim oknem czasu przycisk jest ukryty w panelu **Leczenie** i na [pasku QuickLaunch](QuickLaunch.md). Przycisk na pasku nie jest usuwany: wraca, gdy okno czasu znowu się otworzy.
 
 Gdy zakres czasu ważności jest krótszy niż 4 godziny, przycisk jest też ukryty przez 30 minut po użyciu. Dzięki temu ten sam posiłek nie zostanie wpisany dwa razy przez pomyłkę.
 
