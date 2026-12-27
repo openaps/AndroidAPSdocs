@@ -197,7 +197,7 @@ V **AAPS** v4 je tato změna vidět. Uzavřená smyčka se přepne do režimu **
 :class: important
 Najděte a odstraňte duplicitní hodnoty – viz [Varovná značka glykémie](#aaps-screens-bg-warning-sign).
 
-Když jsou pryč, **AAPS** zůstane v režimu **Ochrana před nízkou glykémií**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+Když jsou pryč, **AAPS** zůstane v režimu **Ochrana před nízkou glykémií**. Sama se do režimu **Uzavřená smyčka** nevrátí: klepněte na kruh glykémie na hlavní obrazovce a znovu vyberte **Uzavřená smyčka**.
 ```
 
 ---
