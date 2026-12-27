@@ -140,7 +140,7 @@ O țintă temporară poate fi stabilită și fără a deschide acest ecran:
 - ca parte a unui **[scenariu](Scenes.md)** (acțiunea *Țintă temporară*), sau
 - dintr-o regulă de **Automatizare** (*Porniți o țintă temporară* / *Opriți ținta temporară*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Cât timp rulează un [scenariu](Scenes.md), ținta temporară aparține scenariului: o țintă temporară nouă este refuzată pe toate aceste căi, cu excepția unei ținte temporare **Hipo**. Schimbați în schimb ținta în scenariu — vedeți [Ce nu puteți schimba cât timp rulează un scenariu](#scenes-locks).
 
 * * *
 
