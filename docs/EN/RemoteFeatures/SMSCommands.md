@@ -205,7 +205,16 @@ The *Auth* column in the tables below, indicates whether such a strong authentic
 | Command    | Auth | Function & *Response*                                                                                                                                                     |
 |------------|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | BG         | No   | Returns: last BG, delta, IOB (bolus and basal), COB<br/>*Last BG: 5.6 4min ago, Delta: -0,2 mmol, IOB: 0.20U (Bolus: 0.10U Basal: 0.10U)*                                 |
-| CAL 5.6/90 | Yes  | Will calibrate the CGM with a value of 5.6/90<br/>(use the value appropriate to your glucose units)<br/>Works only if properly set-up in **AAPS**.<br/>*Calibration sent. Receiving must be enabled in xDrip+.* |
+| CAL 5.6/90 | Yes  | Will calibrate the CGM with a value of 5.6/90<br/>(use the value appropriate to your glucose units)<br/>Your BG source decides where the value goes, see below.<br/>*Calibration accepted* |
+
+(SMSCommands-calibration)=
+#### Calibration by SMS
+
+From **AAPS** 4.1, a calibration sent by SMS takes the same way as a calibration entered in **AAPS**. Your BG source decides where it goes: to the sensor, to xDrip+ or to **Linear calibration** (see [Where a calibration goes](#Config-Builder-calibration-where)). It no longer works with xDrip+ only.
+
+- If the calibration was taken, the answer is *Calibration accepted*. With xDrip+, the answer adds: *xDrip+ uses a calibration only when 'Accept Calibrations' is on in its Inter-App settings.*
+- If it was not taken, the answer says why, for example *Calibration not saved: this sensor is calibrated in its own app. Calibrate it there.*, *Calibration not saved: this sensor is calibrated on the pump. Calibrate it there.* or *Calibration not saved: no calibration plugin is enabled.* When **AAPS** has no reason to give, the answer is *Calibration not accepted*.
+- A value outside 36 to 500 mg/dL (2.0 to 30.0 mmol/L) is refused.
 
 ### Pump
 

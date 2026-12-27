@@ -96,6 +96,7 @@ Your RileyLink compatible device is paired from the Medtronic pump screen, not f
 
 - Open the pump screen (**Manage** > **Pump**, or **Open plugin** on the Medtronic card in **Configuration** > **Pump**).
 - Tap **Pair RileyLink**. **AAPS** scans for nearby RileyLink compatible devices.
+- The scan stops after 30 seconds and then says **Scan finished. Tap your device in the list.** If the list is empty, **AAPS** tells you why: **No device found. Keep it near the phone and scan again.**, **Bluetooth is off. Turn it on and scan again.** or **AAPS may not use Bluetooth. Allow it in the phone settings and scan again.** Fix the problem and tap **Scan again**.
 - Tap your device in the list. When **RileyLink paired successfully** is shown, tap **OK**.
 
 ## Medtronic pump screen

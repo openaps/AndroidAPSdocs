@@ -191,7 +191,7 @@ The master takes changes only from paired clients. It does **not** take treatmen
 - It takes the **food** list from Nightscout and uploads its own food changes. It is the only phone that writes food to Nightscout: a paired client changes food through the master. A food that is deleted directly in Nightscout can stay on the master, so remove foods in **AAPS**. See [Food is shared through Nightscout](#v4changes-food-sync).
 - To load the history on a **new** master, use **Full sync** in **NSClientV3**. It takes only the data that an **AAPS** master wrote: BG, treatments and profiles. Nightscout knows which token wrote each record, and the master looks for the tokens that wrote pump data. Data from other apps is not taken, and neither is data saved through the old Nightscout API v1 (for example a profile saved in the Nightscout profile editor).
 - If you need everything that is in Nightscout, put an empty file named `full_sync_all` (no file extension) in the `extra` subfolder of your AAPS directory (usually `AAPS/extra`), then start **Full sync**. That one Full sync takes everything, and **AAPS** deletes the file. You do not need to restart **AAPS**.
-- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout alarms and announcements are not shown in **AAPS**.
+- The master keeps a **websocket** open only while **Allow client control** is on or it gets its BG from Nightscout. Otherwise it checks Nightscout every 5 minutes, and Nightscout announcements are not shown in **AAPS**. Nightscout alarms no longer exist in **AAPS** 4.1: glucose alarms come from **AAPS** itself, see [Alerts](#alerts).
 - [SMS commands](SMSCommands.md) are not affected.
 
 A client takes everything from Nightscout, as before. An unpaired client only shows the data. A paired client changes things on the master only with signed commands.
@@ -249,6 +249,22 @@ This is the main new capability in v4. A bolus started on a client is **delivere
 :class: note
 A client never decides the delivered amount on its own. The master recomputes and caps it, you confirm the master-authored amount, and only then is it delivered.
 ```
+
+(client-master-control-calibration)=
+### Calibration from a client
+
+From **AAPS** 4.1, a client with the **Caregiver** role (or **Admin**) can calibrate the sensor of the master in more cases. What the client offers depends on the BG source of the master:
+
+- **AAPS** on the master connects to the sensor itself, or the master uses xDrip+: **Calibration** is shown in the **Treatments** sheet of the client. The value goes to the master, and the master passes it to its sensor or to xDrip+.
+- The sensor of the master is calibrated in its own app or on the pump: the client has no **Calibration** button.
+- Any other source: the client offers **Calibration** only when **Linear calibration** is selected on the master, as before.
+
+The master checks the value and answers with its own confirmation, as for every other action. See [Where a calibration goes](#Config-Builder-calibration-where).
+
+(client-master-control-alarms)=
+### Alarms on the master and on clients
+
+From **AAPS** 4.1, every phone rings its own glucose alarms, from the same readings and the same rules. The rules are set on the master, or on a client with the **Admin** role while the master can be reached. How a phone rings (**Ring**, **Vibrate**, **Silent** or **Off**, and the sound) is chosen on each phone. **Dismiss** on a glucose alarm removes it on every paired phone; a silence is for this phone only. See [Alerts](#alerts).
 
 (clientmastercontrol-when-the-master-is-offline)=
 ### When the master is offline

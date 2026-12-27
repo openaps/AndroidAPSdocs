@@ -42,6 +42,8 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 pairing 
 
 ![Diaconn Pump Pairing screen scanning for pumps](../images/DiaconnG8/DiaconnG8_05.png)
 
+- The scan stops after 30 seconds and then says **Scan finished. Tap your device in the list.** If the list is empty, **AAPS** tells you why: **No device found. Keep it near the phone and scan again.**, **Bluetooth is off. Turn it on and scan again.** or **AAPS may not use Bluetooth. Allow it in the phone settings and scan again.** Fix the problem and tap **Scan again**.
+
 - There are two options to check your model number:
 
 1. The last 5 digits of the SN number on the back of the pump.
@@ -52,6 +54,8 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 pairing 
 - Once you select your pump, a window appears asking for a PIN code. Enter the PIN number displayed on your pump to complete the connection.
 
  ![image](../images/DiaconnG8/DiaconnG8_07.jpg)
+
+- While it waits, **AAPS** shows *Pairing with the pump. When the phone asks for it, enter the Bluetooth pairing code of the pump.* **AAPS** stores the pump only when this Bluetooth pairing has worked. If you cancel it or the code is wrong, **AAPS** shows *Bluetooth pairing with the pump failed or was cancelled. Scan again and enter the pairing code of the pump.* and no pump is stored.
 
 - When **Pairing successful!** is shown, tap **OK** to go back to the pump screen.
 
@@ -99,6 +103,13 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump
 
 - In **AAPS**, open the pump screen (**Manage** > **Pump**), tap **Unpair** and confirm **Reset pairing information?**.
 - Repeat the Bluetooth pairing process for the pump (see above).
+
+In **AAPS** 4.1, **Unpair** also removes the Bluetooth pairing from your phone, and a new pairing removes an old one first. So you normally do not need the steps in the phone's Bluetooth settings any more: tap **Unpair** in **AAPS** and pair again.
+
+(diaconn-g8-pump-alarms)=
+## Pump alarms
+
+In **AAPS** 4.1 the alarms of the pump are **AAPS** alerts: **Injection Blocked**, **Battery Warning**, **Insulin Lack Warning**, **Large time difference** and **Approaching insulin daily limit** (it shows for example *23.50 U of 25 U today*). Under **Settings** > **Alerts** > **Alert kinds** you choose how each kind of alert rings on this phone: **Ring**, **Vibrate**, **Silent** or **Off**. An alert that affects insulin delivery cannot be set to **Silent** or **Off**. See [Alerts and alarms](#alerts-alert-kinds).
 
 ## Further Information
 

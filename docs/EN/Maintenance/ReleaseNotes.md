@@ -54,6 +54,43 @@ WearOS 5, API level 34 (Android 14) has [limitations](#BuildingAapsWearOs-WearOS
 
 Versions with a heading are the latest release for each Android version (see the table above). The other releases follow in between, with their notes or a link to them on GitHub.
 
+(version410)=
+
+## Version 4.1.0 (in development)
+
+**AAPS** 4.1 is not released yet. This list follows the development version and can still change.
+
+### New BG sources: AAPS connects to the sensor
+
+- **Dexcom G7 / ONE+**: **AAPS** can connect to the sensor itself, with no other app. It has a start wizard, a sensor screen, a pre-soak sensor and **Direct to watch**. See [AAPS connects to the sensor](#DexcomG7-direct).
+- **Eversense** (E3 and 365): **AAPS** can connect to the transmitter itself, with calibration from **AAPS**. See [Direct connection](#eversense-direct-connection).
+- In **Configuration**, the BG sources are in three groups: **AAPS connects to the sensor**, **Through another app** and **For testing only**.
+- Your BG source decides where a calibration goes, also for a calibration sent by SMS or from a paired client. See [Where a calibration goes](#Config-Builder-calibration-where).
+
+### Alerts
+
+- **AAPS** has its own BG alarms: urgent low, low, high, persistent high, falling fast, rising fast, predicted low and missed readings. The rules are the same on the master phone and its clients. See [Alerts and alarms](#alerts).
+- In **Alert kinds** you choose, for each phone, how each alert rings. Alerts that affect insulin delivery always ring.
+- The alarm screen has **Silence for** and **Dismiss**. BG alarms can be paused.
+- The settings section **Local alerts** is now called **Alerts**. The settings **Alert on carbs required**, **Alert if no BG data is received** and **NS alarms** are gone: these are now alert kinds.
+- Pump alarms of Omnipod, Dana, Diaconn G8, Equil and CareLevo are **AAPS** alerts.
+- **Alarm screen over other apps** is a new recommended permission.
+
+### Pumps
+
+- **Omnipod 5** is a new pump driver. See [Omnipod 5](../CompatiblePumps/Omnipod5.md).
+- **Change patch** in **Manage** starts the change of a patch or pod, for all patch pumps and pods. It asks for the bolus protection.
+- Omnipod DASH and Omnipod 5: **AAPS** updates the pod time by itself after a time zone or DST change. See [Time zone and DST changes](#omnipod-dash-time-change).
+- Omnipod DASH: the **Bluetooth bonding** setting is removed.
+- The search for a pump in a pairing wizard stops after 30 seconds and offers **Scan again**.
+- The setup wizard can finish without an active patch or pod.
+
+### Main screen
+
+- The status card shows the sensor warm-up, a sensor issue and the pre-soak sensor, when **AAPS** connects to the sensor itself.
+- The sensor age limits follow the lifetime of the sensor, when the BG source knows it.
+- A profile value outside the safety limits shows a card instead of an alarm. See [Hard limit cards](#key-aaps-features-hard-limit-cards).
+
 (latestrelease)=
 
 (version402)=

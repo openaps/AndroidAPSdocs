@@ -247,6 +247,8 @@ Eating of additional carbs will be suggested when the reference design detects t
 
 Carb required notifications can be pushed to Nightscout if wished, in which case an announcement will be shown and broadcast.
 
+From **AAPS** 4.1, this notification is the alert **Carbs required**. You choose how it rings on each phone in **Settings → Alerts → Alert kinds**: see [Carbs required](#aaps-screens-carbs-required) and [Alerts](#alerts).
+
 In any case, the required carbs will be displayed in the COB section on your main screen.
 
 ![Display carbs required on main screen](../images/main/main_screen_carbs_required.png)
@@ -368,3 +370,13 @@ Default value: 2
 | MAXIOB_AMA | 3     | 5        | 7     | 12                      | 25       |
 | MAXIOB_SMB | 7     | 13       | 22    | 30                      | 70       |
 | MAXBASAL   | 2     | 5        | 10    | 12                      | 25       |
+
+(key-aaps-features-hard-limit-cards)=
+### When a value is outside the limits
+
+**AAPS** checks its safety limits at every loop run. From **AAPS** 4.1, a value outside the limits is shown as a card in the [notification list](#aaps-screens-notifications) of the main screen. The card makes no sound and is not an alarm.
+
+* **The loop stops**: when the DIA, the IC, the ISF or a basal rate of your profile is outside the limits, the loop does not run. A red card says why, for example: *Loop stopped: »Max daily basal« 12.00 is outside the safety limits 0.02 – 10.00. Change the profile, or the patient age in the safety settings.*
+* **A value is limited**: when a target or a temporary target is outside the limits, the loop goes on with the nearest allowed value. A card says so, for example: *»Temp target« 3.00 is outside the safety limits, so 4.40 is used.*
+
+The card goes away by itself when the value is inside the limits again. You usually see such a card right after you changed the patient age or the profile, or after you imported settings.

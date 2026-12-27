@@ -36,15 +36,15 @@ This section provides a brief overview of all compatible **CGMs/FGMs** with **AA
 
 | CGM                                                          | Available [BG Sources](#Config-Builder-bg-source)            |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [Dexcom G7](../CompatibleCgms/DexcomG7.md)                   | BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader) |
-| [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                 | [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader) |
+| [Dexcom G7](../CompatibleCgms/DexcomG7.md)                   | [**AAPS** connects to the sensor](#DexcomG7-direct), BYODA, [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader) |
+| [Dexcom ONE+](../CompatibleCgms/DexcomG7.md)                 | [**AAPS** connects to the sensor](#DexcomG7-direct), [xDrip](../CompatibleCgms/xDrip.md), [Juggluco](../CompatibleCgms/Juggluco.md) or [Notification Reader](#DexcomG7-notification-reader) |
 | [Dexcom Stelo](../CompatibleCgms/DexcomG7.md)                | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG7-notification-reader) |
 | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                   | BYODA, [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader) |
 | [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                  | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader) |
 | [Libre 3/3+](../CompatibleCgms/Libre3.md)                    | [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip) |
 | [Libre 2/2+](../CompatibleCgms/Libre2.md)                    | [xDrip](../CompatibleCgms/xDrip.md) (EU only) or [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip) |
 | [Libre 1](../CompatibleCgms/Libre1.md)                       | [xDrip](../CompatibleCgms/xDrip.md) (Diabox sends its readings through the xDrip source), Glimp or Tomato (MiaoMiao). Need a transmitter |
-| [Eversense](../CompatibleCgms/Eversense.md)                  | [xDrip](../CompatibleCgms/xDrip.md), ESEL/Eversense patched App or Notification Reader |
+| [Eversense](../CompatibleCgms/Eversense.md)                  | [Eversense](#eversense-direct-connection) (E3 and 365, **AAPS** connects to the transmitter), [xDrip](../CompatibleCgms/xDrip.md), ESEL/Eversense patched App or Notification Reader |
 | [Enlite (MM640G/MM630G)](../CompatibleCgms/MM640g.md)        | [xDrip](../CompatibleCgms/xDrip.md) or MM640g + 600SeriesAndroidUploader App |
 | [PocTech](../CompatibleCgms/PocTech.md)                      | PocTech app                                                  |
 | Glunovo                                                      | Glunovo App                                                  |
@@ -72,15 +72,16 @@ Trusted data sources allow **SMB** delivery, all the time.
 | Sensor                |                           CGM app                            |
 | --------------------- | :----------------------------------------------------------: |
 | Dexcom G6             | BYODA, xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG6-notification-reader)) |
-| Dexcom G7             | BYODA, xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** without xDrip), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader)) |
-| Dexcom ONE+           | xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** without xDrip), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader)) |
+| Dexcom G7             | **AAPS** ([Dexcom G7 / ONE+](#DexcomG7-direct)), <br/>BYODA, xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** without xDrip), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader)) |
+| Dexcom ONE+           | **AAPS** ([Dexcom G7 / ONE+](#DexcomG7-direct)), <br/>xDrip (**Direct, Native**), <br/>Juggluco (**xDrip broadcast** without xDrip), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader)) |
 | Dexcom ONE            | xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG6-notification-reader)) |
 | Dexcom Stelo          | xDrip (**Direct, Native**), <br/>Dexcom app ([Notification Reader](#DexcomG7-notification-reader)) |
+| Eversense E3, Eversense 365 | **AAPS** ([Eversense direct connection](#eversense-direct-connection)) |
 | Libre 2/2+ (EU)       | xDrip (OOP2), <br/>Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip) |
 | Libre 2/2+/3/3+       | Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip) |
 | Syai, Ottai           | Syai or Ottai app (**Syai/Ottai** source or **Notification Reader**), <br/>Juggluco (**xDrip broadcast** without xDrip) |
 
-**Note: xDrip Companion apps, Medtronic, Eversense and all other sensors are not trusted data sources.**
+**Note: xDrip Companion apps, Medtronic, Eversense read through ESEL, xDrip or the Notification Reader, and all other sensors are not trusted data sources.**
 
 ```{admonition} Online BG sources are not recommended for closed looping
 :class: warning

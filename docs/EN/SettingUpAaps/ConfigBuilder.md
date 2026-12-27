@@ -211,6 +211,16 @@ Scroll down to see the other sources:
 
 ![Configuration > BG Source, end of the list](../images/v4/Configuration/configuration_bg_source_3.png)
 
+From **AAPS** 4.1, the list has three groups, each with its heading:
+
+* **AAPS connects to the sensor**: **AAPS** reads the sensor (or its transmitter) over Bluetooth itself. You need no other app.
+  * **Dexcom G7 / ONE+** - see [Dexcom G7](#DexcomG7-direct)
+  * **Eversense** - see [Eversense](#eversense-direct-connection)
+* **Through another app**: another app reads the sensor and sends the values to **AAPS**. The sources that take the values from Nightscout are in this group too.
+* **For testing only**: **Random BG**. It is not for therapy.
+
+The sources of the group **Through another app**, and **Random BG**:
+
 * [xDrip+ BG](../CompatibleCgms/xDrip.md) - also for compatible apps such as [Juggluco](../CompatibleCgms/Juggluco.md)
 * [NSClient BG](../CompatibleCgms/CgmNightscoutUpload.md) - only if you know what you are doing, see [BG Source](../Getting-Started/CompatiblesCgms.md).
 * [MM640g](../CompatibleCgms/MM640g.md)
@@ -235,6 +245,8 @@ Scroll down to see the other sources:
 See [Smoothing blood glucose data](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ## Calibration
+
+From **AAPS** 4.1, your BG source decides what the **Calibration** button does and whether you can use **Linear calibration**: see [Where a calibration goes](#Config-Builder-calibration-where) at the end of this section.
 
 Choose how **AAPS** treats the values it receives from your sensor:
 
@@ -277,7 +289,7 @@ Check and remove entries:
 
 ```{admonition} Using xDrip+ as BG source?
 :class: note
-xDrip+ has its own calibration. Calibrate in one place only, so that the sensor values are not corrected twice.
+xDrip+ has its own calibration. From **AAPS** 4.1, **AAPS** switches **Linear calibration** off while **xDrip+ BG** is your BG source and xDrip+ is installed on the phone, so that the sensor values are not corrected twice. A calibration that you enter in **AAPS** is sent to xDrip+.
 ```
 
 ```{admonition} Calibrate with care
@@ -286,6 +298,29 @@ A wrong fingerstick value leads to wrong glucose values and therefore to wrong i
 ```
 
 ![Configuration > Calibration](../images/v4/Configuration/configuration_calibration.png)
+
+(Config-Builder-calibration-where)=
+### Where a calibration goes
+
+From **AAPS** 4.1, your BG source decides where a fingerstick value goes when you enter it as a calibration. A sensor is calibrated in one place only, so the values are never corrected twice.
+
+| Your BG source | The **Calibration** button | **Linear calibration** |
+|---|---|---|
+| **AAPS** connects to the sensor (**Dexcom G7 / ONE+**, **Eversense**) | opens the calibration dialog of **AAPS**. The value is sent to the sensor or its transmitter. | switched off |
+| **xDrip+ BG**, with xDrip+ installed on this phone | opens the calibration dialog of **AAPS**. The value is sent to xDrip+. | switched off |
+| An app that calibrates the sensor itself, for example the Dexcom app, Juggluco or Glimp | opens this app. Calibrate there. | switched off |
+| A sensor that is calibrated on the pump (**MM640g**) | is not offered. Calibrate on the pump. | switched off |
+| Any other source | opens the calibration dialog of **AAPS**, but only when **Linear calibration** is selected. **AAPS** then corrects the values itself. | you choose |
+
+Good to know:
+
+* The **Calibration** button is in the **Treatments** sheet. It is shown when **Show calibration button** is on in the settings (type "calibration" in the search bar of the main screen to find it). With **Linear calibration** selected it is always shown. You can also add **Calibration** to your [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) toolbar.
+* The calibration dialog asks you to confirm the value. When the value goes to a sensor or to another app, the dialog starts with an empty field: type the value of your meter. The confirmation can show a note, for example that xDrip+ uses a calibration only when **Accept Calibrations** is on in its Inter-App settings.
+* **AAPS** accepts a value from 36 to 500 mg/dL (2.0 to 30.0 mmol/L). A sensor can accept less: the dialog then only offers the values that the sensor takes.
+* If a calibration is not possible, **AAPS** tells you why, for example *Calibration not saved: this sensor is calibrated in its own app. Calibrate it there.*
+* When you select another BG source, the calibrations of the current sensor no longer fit. **AAPS** marks them as removed, and **Linear calibration** starts again with new entries.
+* How to calibrate a sensor that **AAPS** connects to is explained on the pages [Dexcom G7](#DexcomG7-direct-calibration) and [Eversense](#eversense-direct-calibration).
+* A calibration by [SMS](#SMSCommands-calibration) or from a paired [client](#client-master-control-calibration) takes the same way.
 
 (Config-Builder-pump)=
 ## Pump

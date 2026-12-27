@@ -132,7 +132,7 @@ A validation is required after each selection.
 
 ```{admonition} Alarm: the pump did not accept the zero temp basal
 :class: warning
-While the pump is disconnected, **AAPS** keeps a zero temporary basal on the pump and sets it again if it is missing. If this still fails after 10 minutes, **AAPS** raises an urgent alarm: *"The pump did not accept the zero temp basal. It may still be giving basal insulin. Check the pump."* The alarm repeats every 15 minutes until the zero temporary basal is set or the disconnection ends. If you see it, check your pump: it may be delivering basal insulin although **AAPS** shows it as disconnected.
+While the pump is disconnected, **AAPS** keeps a zero temporary basal on the pump and sets it again if it is missing. If this still fails after 10 minutes, **AAPS** raises the alarm **Zero basal not set**: *"The pump did not accept the zero temp basal. It may still be giving basal insulin. Check the pump."* The alarm rings until you answer it. If you silence it, it rings again when the silence ends (after 30 minutes at most), until the zero temporary basal is set or the disconnection ends. This alarm always rings: you cannot set it to **Silent** or **Off** (see [Alerts](#alerts)). If you see it, check your pump: it may be delivering basal insulin although **AAPS** shows it as disconnected.
 ```
 
 Note: the modes offered depend on your progress in the [Objectives](../SettingUpAaps/CompletingTheObjectives.md) — Closed Loop and LGS only become available as you complete them.
@@ -141,6 +141,8 @@ Note: the modes offered depend on your progress in the [Objectives](../SettingUp
 #### BG warning sign
 
 If **AAPS** detects a problem with the BG readings it receives, a shortcut to your BG source (named after it, for example **xDrip+ BG**) appears in the bottom bar of the main screen, with a red warning badge. Tap it to open the [BG source screen](#aaps-screens-bg-source).
+
+From **AAPS** 4.1, the same shortcut also appears, with a **!** badge, when **AAPS** connects to your sensor itself and the sensor needs you: no sensor or transmitter is paired yet, or the sign-in to the account of the sensor failed. Tap it to open the screen of the sensor. It is not shown on **AAPSClient**: the sensor is set up on the master phone.
 
 ##### Duplicate BG data
 
@@ -262,6 +264,8 @@ The carb notifications are much more sophisticated than the bolus calculator one
 
 Carb required notifications can be pushed to Nightscout if wished, in which case an announcement will be shown and broadcast.
 
+From **AAPS** 4.1, **Carbs required** is one of the [alerts](#alerts) of **AAPS**. It makes one sound and shows a card in the [notification list](#aaps-screens-notifications). The amount is updated at each loop run, and the alert ends by itself when carbs are no longer needed. You choose how it rings on this phone (**Ring**, **Vibrate**, **Silent** or **Off**) in **Settings → Alerts → Alert kinds**, in the **AAPS** part. The setting **Alert on carbs required** no longer exists: a phone that had it off starts with **Off**.
+
 (aaps-screens-status-lights)=
 ### Section C - Status row
 
@@ -286,6 +290,14 @@ The expanded status panel also has a button at the end of some rows to record a 
 ![Expanded status panel with Prime/Fill on the Cannula and Insulin rows and Add on the Sensor and Pump battery rows](../images/main/main_status_row_expanded.png)
 
 Depending on the pump you use, you may not have all of these icons.
+
+(aaps-screens-status-row-41)=
+#### What is new in AAPS 4.1
+
+* **Sensor age**: when **AAPS** connects to your sensor itself and knows how long the sensor lasts, it sets the colors of the sensor age itself. The age turns yellow one day before the end of the sensor (30 days before the end, for a sensor that lasts longer than 30 days) and red when the sensor has ended. The **Sensor** thresholds are then hidden in the [Status lights](#Preferences-status-lights) settings. **AAPSClient** shows the same colors as the master.
+* **More sensor rows**: with such a sensor, the expanded panel can show the rows **Warm-up**, **Sensor issue** and **Pre-soak sensor** under the **Sensor** row. They are explained on the [Dexcom G7](#DexcomG7-direct-warmup) page.
+* **Patch pumps and pods**: the button at the end of the **Patch pump** row no longer opens the **Prime/Fill** dialog. It opens the screen of your pump and starts the change of the patch or pod there. If you have set a bolus protection, **AAPS** asks for it first.
+* If the expanded panel does not fit on the screen, the whole main screen scrolls, so that you can reach the last rows of the panel.
 
 (screens-sensor-level-battery)=
 #### Sensor level (battery)
@@ -580,6 +592,16 @@ The bottom navigation bar gives access to:
 
 * **Objectives** — your progress through the [Objectives](../SettingUpAaps/CompletingTheObjectives.md); a badge shows how many are completed. This item disappears once all objectives are finished, and is not present on **AAPSClient**.
 
+(aaps-screens-cgm-calibration-buttons)=
+#### CGM, Calibration and Change patch
+
+Some buttons of the **Treatments** and **Manage** sheets depend on your BG source and on your pump. From **AAPS** 4.1:
+
+* **CGM** (in **Treatments**): when **AAPS** connects to your sensor itself, it opens the screen of the sensor. With another BG source, it opens the app that sends the readings, if **AAPS** knows this app. The button is shown when **Show CGM button** is on in the settings (type "CGM" in the search bar of the main screen to find it). It is not available on **AAPSClient**.
+* **CGM** (in **Manage**, next to **Pump**): only when **AAPS** connects to your sensor itself. It opens the screen of the sensor.
+* **Calibration** (in **Treatments**): what it does depends on your BG source. It opens the calibration dialog of **AAPS**, or the app in which your sensor is calibrated, or it is not offered at all. See [Where a calibration goes](#Config-Builder-calibration-where).
+* **Change patch** (in **Manage**, only with a patch pump or a pod): it opens the screen of your pump and starts the change of the patch or pod there. If you have set a bolus protection, **AAPS** asks for it first.
+
 (aaps-screens-notifications)=
 #### Notifications
 
@@ -590,6 +612,14 @@ A **notification bubble** may appear above the bottom bar, on the right. It coll
 Tap the bubble to open the **Notification** panel. Each message shows the time it was raised. Press **Dismiss** below a message to remove it; some messages have another button instead, to take you to the setting that needs your attention.
 
 ![Notification panel with one message and its Dismiss button](../images/main/main_notification_panel.png)
+
+From **AAPS** 4.1, the alarms and warnings of **AAPS** (pump, CGM, glucose alarms and the alerts of **AAPS** itself) are also cards in this panel. The page [Alerts](#alerts) explains them in detail. In short:
+
+* Tap the card of an alarm to open its alarm screen again. **Dismiss** removes the card.
+* An alarm that you silenced keeps its card, with a line such as *Silenced until 01:25*. When all the cards are silenced, the bubble turns grey and shows a paused bell.
+* When some alerts are set to **Silent** or **Off** on this phone, a line at the top of the panel says how many, for example *Alert kinds silent or off on this phone: 2*. Tap it to open the list.
+* While you have paused the glucose alarms, a line says *Paused until* and the time, with a **Resume** button.
+* A value outside the [safety limits](#key-aaps-features-hard-limit-cards) of **AAPS** is shown here as a card without sound. The card is red when the loop has stopped because of it.
 
 (bolus-wizard)=
 (aaps-screens-bolus-wizard)=
@@ -639,11 +669,11 @@ The **Carb time** field is for pre-bolusing so you can tell the system that ther
 
 ![Set alarm for future carbs](../images/v4/Screens/bolus_wizard_set_alarm.png)
 
-The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. Besides **Silence alarm** (the screen stays open) and **Silence and close**, the alarm screen offers **+5 min**, which starts a new five-minute wait. Once it has rung, the bar reads *The time is up* with **+5 min** and **Dismiss**; **Silence and close** removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
+The reminder starts when the bolus has been delivered. While it runs, a **Time to eat** bar on the main screen counts down, with **Stop** and **+5 min**. **+5 min** moves the end of the wait five minutes later, and the bar shows the total wait. When the time has come, the reminder rings with its own sound, a soft kitchen timer. The alarm screen offers **+5 min**, which starts a new five-minute wait, and **Dismiss**, which ends the reminder. Until you answer, the bar reads *The time is up* with **+5 min** and **Dismiss**; answering the alarm removes the bar too. While it runs, a notification on the phone says when the reminder rings, for example *Rings at 19:25*, and shows the time left in its header; the watch does not show this notification a second time. The bar and the alarm are also shown on **AAPSClient**, and on the [watch](#WearOsSmartwatch-wizard-carb-time). The reminder does not create a timer in your phone's clock app. If Android does not let **AAPS** set alarms, the wizard asks you to allow *Alarms and reminders* for **AAPS** in the Android settings. The bell is not offered for a carb time in the past.
 
 ![The Time to eat bar on the main screen, with +5 min and Stop](../images/main/main_eat_reminder_bar.png)
 
-![The Time to eat alarm screen: +5 min, Silence alarm, Silence and close](../images/main/eat_reminder_alarm.png)
+![The Time to eat alarm screen](../images/main/eat_reminder_alarm.png)
 
 The **BG** field is normally already populated with the latest reading from your CGM. If you don't have a working CGM then it will be blank. When the reading is recent, the **BG** row stays folded. The field follows new readings while the wizard is open, until you change it yourself.
 

@@ -261,7 +261,7 @@ The driver does its best to connect to the Combo, and uses a couple of tricks to
 ### Pump not reachable. What to do?
 
 #### Activate pump unreachable alarm
-* In **AAPS**, tap the **Settings** (gear) icon at the top right of the main screen, go to **Local alerts**, activate **Alert if pump is unreachable** and set **Pump unreachable threshold** to **31** minutes.
+* In **AAPS**, tap the **Settings** (gear) icon at the top right of the main screen, go to **Alerts**, activate **Alert if pump is unreachable** and set **Pump unreachable threshold** to **31** minutes.
 * This will give you enough time to not trigger the alarm when leaving the room while your phone is left on the desk, but informs you if the pump cannot be reached for a time that exceeds the duration of a temporary basal rate.
 
 #### Restore reachability of the pump

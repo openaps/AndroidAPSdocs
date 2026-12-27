@@ -86,7 +86,22 @@ On **Android 14 and newer**, **AAPS** needs the "**Alarms and reminders**" permi
 
 This item is only shown while it is needed. Once **AAPS** is excluded from battery optimization (see above), Android grants exact alarms automatically and the item disappears. If it is still listed, press "**Grant**" next to "**Alarms and reminders**". This opens a system settings screen for **AAPS**; enable the toggle and return to **AAPS**. On Android 13 and older this item does not appear and no action is needed.
 
-Once all the permissions show a tick (three, or four on Android 14 and newer), the "**Permissions Required**" panel closes by itself and you can press "**NEXT**" on the welcome screen to continue.
+Once all these permissions show a tick (three, or four on Android 14 and newer), only the recommended permission below is left. When you have answered it and the panel is closed, press "**NEXT**" on the welcome screen to continue.
+
+(setup-wizard-alarm-screen-over-other-apps)=
+### Alarm screen over other apps
+
+From **AAPS** 4.1, the panel has one more item, "**Alarm screen over other apps**", with the small label "**Recommended**". **AAPS** works without it, so this item has no warning sign.
+
+- With this permission, an alarm shows its screen over the app you are using, so you can answer it at once.
+- Without it, the alarm still rings, and its screen opens when you open **AAPS**.
+
+When only this item is left, the title of the panel changes from "**Permissions Required**" to "**Permissions**". You have two answers:
+
+- Press "**Grant**". Android opens its page "Display over other apps" for **AAPS**. Turn the switch on and go back to **AAPS**. The panel then closes by itself.
+- Press "**Not now**". The item stays in the list, but **AAPS** no longer opens the panel for it. Swipe the panel down to close it. You can allow it later in **Settings → Alerts → Display over other apps**.
+
+The page [Alerts](#alerts) explains the alarm screen.
 
 (setup-wizard-bluetooth-battery-optimisation)=
 ### Bluetooth battery optimization
@@ -149,6 +164,8 @@ A "**Next**" button appears once you have agreed. Press "**NEXT**".
 The next screen, "**Permissions**", lists the permissions again. They should all show a tick, as you granted them at the start. If one is missing, press "**Grant**" next to it. Press "**NEXT**" to continue:
 
 ![Permissions granted](../images/setup-wizard/Wizard-Permissions-Granted.png)
+
+If you did not grant "**Alarm screen over other apps**", it shows an info icon in place of a tick. This is not an error: the permission is only recommended.
 
 ## Master password
 
@@ -245,7 +262,7 @@ Press "**Nightscout access token**" and enter the access token for your Nightsco
 
 The remaining sections can be left at their defaults for now. They are described here so you know where to find them later:
 
-**Alarm options** — Nightscout alarms, announcements and stale-data thresholds. Leave the switches off for now; we only open them so you are aware of the options.
+**Alarm options** — Nightscout announcements and stale-data thresholds. Leave the switch off for now; we only open this section so you are aware of the options. The switch **NS alarms** no longer exists in **AAPS** 4.1: glucose alarms now come from **AAPS** itself, see [Alerts](#alerts).
 
 **Connection settings** — choose how data is transferred. Caregivers must enable "**Use cellular data**", otherwise the phone of the person they care for (_e.g._ a child) cannot upload outside Wi-Fi range, _e.g._ on the way to school. Other users can disable cellular transfer to save data or battery. If in doubt, leave everything enabled.
 
@@ -333,6 +350,8 @@ Here you select where **AAPS** gets its glucose data from. Please read the docum
 Many sources are available — scroll through the list and select the one you use:
 
 ![BG Source](../images/setup-wizard/Wizard-BGSource.png)
+
+From **AAPS** 4.1, the list also has two sources with which **AAPS** connects to the sensor itself, with no other app: **Dexcom G7 / ONE+** and **Eversense**. See [BG Source](#Config-Builder-bg-source).
 
 Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". In the example below, **BYODA** is selected. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
 
@@ -448,6 +467,8 @@ When you select a real pump, **AAPS** asks for a confirmation, because it will c
 ![Confirmation when selecting a hardware pump](../images/setup-wizard/Wizard-Pump-Confirmation.png)
 
 If the pump you select communicates over Bluetooth, **AAPS** asks for permission to connect to nearby devices once you finish the Wizard (see [Bluetooth permission](#setup-wizard-bluetooth-permission)).
+
+With a patch pump or a pod, you do not need an active patch or pod to finish the Wizard: you activate it later, on the screen of the pump.
 
 If you have already set up your profile and know how to connect your pump, feel free to connect it now. Otherwise leave it on **Virtual Pump** for the moment — you can change it anytime, or leave the Setup Wizard using the arrow in the top left corner and let **AAPS** first show you some blood glucose values.
 

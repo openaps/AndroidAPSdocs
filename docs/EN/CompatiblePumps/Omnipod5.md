@@ -3,9 +3,9 @@
 
 These instructions are for using **Omnipod 5** pods with **AAPS**.
 
-```{admonition} In development
-:class: warning
-The Omnipod 5 driver is in development. It is not part of a released **AAPS** version yet and only runs in test builds. Screens and steps on this page can still change before the release.
+```{admonition} New in AAPS 4.1
+:class: note
+The Omnipod 5 driver is part of **AAPS** from version 4.1. Earlier versions do not have it.
 ```
 
 ```{contents} Table of contents
@@ -31,7 +31,7 @@ The main difference with DASH is the **personal certificate**. **AAPS** needs it
 
 - Omnipod 5 pods.
 - A compatible Android phone with Bluetooth Low Energy (see [Phones](../Getting-Started/Phones.md)).
-- An **AAPS** build that includes the Omnipod 5 driver.
+- **AAPS** 4.1 or newer.
 - A [GitHub account](#omnipod5-github-account) with a verified e-mail address, at least 7 days old.
 - An internet connection on the phone the first time you activate a pod.
 - A supported [Continuous Glucose Monitor (CGM)](../Getting-Started/CompatiblesCgms.md), connected to **AAPS** as usual.
@@ -63,7 +63,7 @@ The same limits as for DASH apply:
 ## Select Omnipod 5 in AAPS
 
 1. Open the **menu** (☰) in the top-left corner of the main screen and select **Configuration**.
-2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5."*).
+2. Tap **Pump** and select **Omnipod 5** (*"Pump integration for Omnipod 5 (Bluetooth-enabled model with a transparent needle cap)."*).
 3. The **Omnipod 5** card now shows two buttons:
    - **Settings** opens the [Omnipod 5 settings](#omnipod5-settings).
    - **Open plugin** opens the [Omnipod 5 pump screen](#omnipod5-pump-screen).
@@ -87,8 +87,13 @@ The fields and buttons are the same as on the DASH pump screen: see [Fields](#om
 
 - **Delivery Status** is only shown in engineering mode builds.
 - **Reservoir** shows *Over 50.00 U left* until the pod has less than 50 units left. Then it shows the exact amount.
-- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod Shut-Off* or *Pod Error*.
+- After a pod fault, the **PDM Notification** field shows the fault the way the Omnipod 5 app would have shown it, for example *Blockage detected*, *Pod Out of Insulin*, *Pod Expired*, *Pod stopped (Shut-Off)* or *Pod Error*. A *Ref:* code is shown only for *Pod Expired* and *Pod Error*.
+- After a pod fault, the **Errors** field also shows *Fault Occurred* and how long ago the fault happened.
+- **Pod Activated At** shows the date and time when the pod was activated.
 - There is no button to suspend the pod. To stop insulin delivery for a while, set a zero **TBR**.
+- There is no **Set time** button. **AAPS** updates the pod time by itself after a time zone or DST change (see [Time zone and DST changes](#omnipod-dash-time-change)).
+- When a pod has failed during its activation, only **Deactivate Pod** is shown, not **Activate Pod**.
+- **Activate Pod**, **Deactivate Pod** and **Discard Pod** ask for your **Bolus protection** first, if you have set one (see [Protection](#Preferences-protection)).
 
 The **Settings** (gear) icon in the top-right corner opens the [Omnipod 5 settings](#omnipod5-settings).
 
@@ -144,6 +149,8 @@ GitHub sends you an e-mail that a third-party application (*OSAID Keymanager*) w
 ```{admonition} New phone or reinstall
 :class: note
 The certificate is stored encrypted on the phone. It is not part of the exported settings. After a reinstall of **AAPS** or on a new phone, **AAPS** asks you to sign in with GitHub again the next time you press **Activate Pod**. Make sure the phone has an internet connection at that moment.
+
+The exported settings do contain the active pod. If you import them on a phone that does not have the certificate of this pod, **AAPS** cannot reach the pod: see [Certificate problems](#omnipod5-certificate-problems).
 ```
 
 (omnipod5-activate-pod)=
@@ -172,6 +179,8 @@ The certificate is stored encrypted on the phone. It is not part of the exported
    ![The Initialize Pod step while pairing](../images/v4/Pumps/omnipod5_wizard_initialize_pod.png)    ![The Initialize Pod step when finished](../images/v4/Pumps/omnipod5_wizard_initialize_pod_done.png)
 
    If an error such as *Scan failed* or *Found too many Pods* is shown, press **Retry**. For *Found too many Pods*, first move away from other pods that are waiting to be activated.
+
+   If the pod has failed, **Deactivate Pod** is shown instead of **Retry**, and the error message tells you why the pod stopped. Press **Deactivate Pod**: the wizard continues with the deactivation steps. Then start again with a new pod.
 
 5. If you manage pump site rotation in **AAPS** (**Manage pump site rotation** in the [Site Rotation](#Aapsscreens-site-rotation) settings), the **Site location** step is shown. Tap where you will place the pod on the body diagram and press **Next**, or press **Skip**.
 
@@ -212,6 +221,9 @@ These work in the same way as with DASH:
 - [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) when delivery stayed suspended after a **Profile Switch**.
 - [Silencing Pod Alerts](#omnipod-dash-silencing-pod-alerts) for the expiry and low reservoir alerts.
 - [View Pod History](#omnipod-dash-view-pod-history), including the small *Basal correction* boluses the driver sends by itself.
+- [Change patch](#omnipod-dash-change-patch) in **Manage**, or **Change** on the **Patch pump** row of the status row: it deactivates the active pod and then opens the activation of the new one.
+- [Time zone and DST changes](#omnipod-dash-time-change): **AAPS** updates the pod time by itself.
+- [How pod alerts ring](#omnipod-dash-pod-alerts). A pod fault has the title the Omnipod 5 app would show: **Blockage detected**, **Pod Out of Insulin**, **Pod Expired**, **Pod Error** or **Pod stopped (Shut-Off)**. Omnipod 5 has one more alarm: **The certificate of the Pod is missing** (see [Certificate problems](#omnipod5-certificate-problems)).
 
 A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering insulin for an 8-hour grace period and stops at **Pod Hard End**, 80 hours after activation.
 
@@ -220,35 +232,39 @@ A pod expires 72 hours after activation (**Pod Expires**). It keeps delivering i
 
 Open them with the **Settings** (gear) icon on the Omnipod 5 pump screen, or with **Settings** on the **Omnipod 5** card in **Configuration** > **Pump**.
 
-The settings are the same as the DASH settings, in three sections:
+The settings are the same as the DASH settings, in two sections:
 
 - [Confirmation Beeps](#omnipod-dash-settings): pod beeps for bolus, basal, **SMB** and **TBR**.
 - **Alerts**: the expiration reminder, the expiration alert and the low reservoir alert. When you change them while a pod is active, **AAPS** sends the new alert settings to the pod.
-- **Notifications**: whether **AAPS** plays a sound when it is not sure that a **TBR**, **SMB** or bolus was delivered, and when delivery is suspended.
 
-There is no **Advanced Settings** section: Bluetooth bonding is not available for Omnipod 5.
+The driver has no sound settings of its own. How the alerts of the pod ring on the phone is set in the **Alerts** settings of **AAPS**: see [How pod alerts ring](#omnipod-dash-pod-alerts).
+
+The driver never bonds the pod with the phone over Bluetooth, so there is no bonding setting.
 
 (omnipod5-troubleshooting)=
 ## Troubleshooting
 
 Most problems are the same as with DASH: see [Troubleshooting](#omnipod-dash-troubleshooting) and [Bluetooth Troubleshooting](../GettingHelp/BluetoothTroubleshooting.md). The following are specific to Omnipod 5.
 
+(omnipod5-certificate-problems)=
 ### Certificate problems
 
 - *Unable to connect. An internet connection is needed to retrieve your Omnipod 5 certificate.*: connect the phone to the internet and press **Try again**.
 - The GitHub sign-in is refused: check that the e-mail address of your GitHub account is verified and that the account is at least 7 days old.
 - *Error importing certificate* or *Could not import the certificate. Please try again.*: go back to the pump screen and press **Activate Pod** again.
 - *This device's WebView does not support the certificate bridge.*: update **Android System WebView** from the Google Play Store and try again.
+- *The certificate could not be saved on this phone, so it was not imported. Please try again.*: go back to the pump screen and press **Activate Pod** again.
+- The alarm **The certificate of the Pod is missing** rings: the settings you imported contain an active pod, but this phone does not have the certificate that the pod was paired with (for example on a new phone, or after a reinstall). **AAPS** cannot reach the pod. The pod keeps running its basal program, but **AAPS** cannot send boluses, **SMBs** or **TBRs** to it. To go on, remove the pod from **AAPS**: press **Deactivate Pod**, and when the deactivation fails, press **Discard Pod** (see [Discarding a pod](#omnipod-dash-discard-pod)). Remove the pod from your body, because it still delivers basal insulin. Then activate a new pod: **AAPS** asks you to sign in with GitHub again.
 
 ### Uncertain commands
 
-If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then shows a notification, for example *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
+If the phone loses contact with the pod while sending a command, **AAPS** can be unsure whether the command was carried out. It then rings the alarm **Insulin delivery not confirmed**, with a text such as *Unable to verify whether the SMB bolus (0.55 U) succeeded. Refresh pod status to confirm or deny this command.*
 
 Press **Refresh** on the Omnipod 5 pump screen once the pod is in range. Until the uncertain command is confirmed or denied, **AAPS** does not send new boluses or **TBRs** (*An earlier dose could not be confirmed with the pod, so a new one was not sent.*).
 
 ### Pod faults
 
-When a pod fails, it stops delivering insulin and beeps. **AAPS** shows a notification with the fault code. The **PDM Notification** field on the pump screen tells you what happened, as the Omnipod 5 app would, for example *Blockage detected. Insulin delivery stopped. Change Pod now. Check your BG.*
+When a pod fails, it stops delivering insulin and beeps. **AAPS** rings an alarm with the title the Omnipod 5 app would show, for example **Blockage detected**, and the text *Insulin delivery stopped. Change Pod now.* The alarm lasts until the pod is deactivated. On the pump screen, the **Errors** field shows the fault code and the **PDM Notification** field shows the same text as the alarm.
 
 Check your blood glucose, then [deactivate the pod](#omnipod-dash-deactivate-pod) and activate a new one. A failed pod cannot be used again.
 

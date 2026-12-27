@@ -14,6 +14,7 @@ These instructions are for configuring the Equil insulin pump.
 * **Prime/Fill** is offered, in the **Manage** sheet, in QuickLaunch and in the expanded status panel on the main screen. Use it only while the pump is **off its base plate**, so the insulin goes into the air: like every prime, it is not counted in IOB, so a prime while the pump is attached gives insulin the loop does not know about.
 * While the pump is suspended or stopped, **AAPS** records a 0 U/h temporary basal, so no basal insulin is counted in IOB.
 * DST and timezone changes must be handled manually.
+* In **AAPS** 4.1, when **AAPS** reads the pump status and the pump clock is more than 60 seconds off the phone clock, it sets the pump clock. A running temporary basal keeps running.
 
 ## Hardware and software requirements
 * **Compatible Equil hardware**
@@ -50,12 +51,12 @@ Open the Equil settings with **Settings** on the **Equil** card, or with the gea
 
 ![Equil driver settings](../images/v4/Pumps/equil_settings.png)
 
-* **Low battery alarm**: warns you when the pump battery is low.
-* **Low reservoir alarm**: warns you when the insulin in the reservoir is low.
 * **Alert tone**: how the pump alerts you: **Mute**, **Vibrate only**, **Tone only** or **Vibrate and tone**.
 * **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)**, **3 U/min**, **6 U/min** or **12 U/min**. A faster bolus may give more occlusion alarms.
 
 ![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
+
+The screenshot of the settings above is from an earlier **AAPS** version: it still shows **Low battery alarm** and **Low reservoir alarm**. **AAPS** 4.1 has no such switches. The low battery and low reservoir warnings are **AAPS** alerts, see [Alarms](#equil-alarms).
 
 ```{admonition} Max basal and max bolus on the patch
 :class: note
@@ -82,6 +83,8 @@ The wizard has these steps. Press **Next** to move on, or **Cancel** to leave th
 1. **Find Pump**: **AAPS** scans for nearby Equil pumps. Select your pump from the list.
 
    ![Find Pump step with an Equil pump in the list](../images/Equil/find_pump.png)
+
+   The scan stops after 30 seconds and then says **Scan finished. Tap your device in the list.** If the list is empty, **AAPS** tells you why: **No device found. Keep it near the phone and scan again.**, **Bluetooth is off. Turn it on and scan again.** or **AAPS may not use Bluetooth. Allow it in the phone settings and scan again.** Fix the problem and tap **Scan again**.
 1. **Pair device**: you can enter a pairing password in **Set pair password**. It must be 4 characters long, chosen from `ABCDEF0123456789`. Press **Pair**.
 
    ![Pair device step with the pairing password](../images/Equil/activate3.png)
@@ -97,6 +100,8 @@ The wizard has these steps. Press **Next** to move on, or **Cancel** to leave th
 1. **Prime cannula**: once the pump is on the base plate, press **Purge air** to remove air from the cannula. Press **Next**.
 
    ![Prime cannula step with the Purge air button](../images/Equil/prime_cannula.png)
+
+   **Purge air** is your choice. If you pair the pump again on an infusion set that is already filled and in your body, press **Next** without **Purge air**, so that no insulin is pushed into your body.
 
 1. **Confirm**: put the pump on your body and press **Finish**.
 
@@ -120,14 +125,22 @@ Once the pump is paired, the pump screen shows these buttons:
 
   ![The first step of Change reservoir asks about a new infusion set](../images/Equil/change_reservoir_question.png)
 
+  **Change patch** in the **Manage** sheet, and the button on the patch row of the expanded status panel on the main screen, open the Equil pump screen and start **Change reservoir** (or the pairing, while no pump is paired). A reservoir change changes insulin delivery. If you have set up **Bolus protection** (see [Protection](#Preferences-protection)), **AAPS** asks for your password, PIN or biometric first.
+
+  If the pump does not answer during the fill, **AAPS** shows: *The fill stopped because the pump did not answer. If the pump battery is weak, change it now. When you start the fill again, the pump first moves the pin back and the fill starts again from the beginning.*
+
 * **History**: shows the events recorded by the pump.
 * **Unpair device**: guides you through detaching the pump and unpairing it from **AAPS**. This stops insulin delivery, moves the pump plunger back to the bottom, and deletes the pairing.
 
+(equil-alarms)=
 ### Alarms
 
 * The low insulin alarm sounds once at each level (10 U, 5 U and 2 U) and when the reservoir is empty. The low battery alarm sounds once at 10% and once at 5%. Each level alarms only once until the next reservoir change.
 * Pump alarms and stops are also recorded as announcements in the treatments, at the time the pump logged them, so you can see later when and why the pump stopped.
 * If the reservoir runs empty during a bolus, **AAPS** records only the insulin given until then and tells you both amounts.
+* In **AAPS** 4.1 the pump alarms and the low levels are **AAPS** alerts: **Insulin reservoir**, **Low battery level**, **Detected infusion blockage**, **Detected motor reversal**, **Detected motor malfunction**, **Equil auto off**, **Abnormal infusion stopped** and **Bolus corrected from the pump log**. Under **Settings** > **Alerts** > **Alert kinds** you choose how each kind of alert rings on this phone: **Ring**, **Vibrate**, **Silent** or **Off**. An alert that affects insulin delivery cannot be set to **Silent** or **Off**. See [Alerts and alarms](#alerts-alert-kinds).
+* A pump alarm that **AAPS** reads more than 30 minutes after it happened (for example because the phone was out of range) is shown for information only and does not ring.
+* **Bolus corrected from the pump log** is for information only: the pump log showed that a bolus gave less than **AAPS** had counted, and **AAPS** now counts what the pump gave.
 
 ## Where to get help
 

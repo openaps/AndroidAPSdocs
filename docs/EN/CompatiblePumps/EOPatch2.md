@@ -58,6 +58,10 @@ Open the pump screen with **Manage** → **Pump** (or press **Open plugin** on t
 
 Press **Activate Patch** to start the wizard.
 
+You can also tap **Change patch** in the **Manage** sheet, or the button on the patch row of the expanded status panel on the main screen. Both open the EOPatch2 pump screen and start the change: if a patch is still active, it is discarded first (see below), then the new patch is activated.
+
+Activating and discarding a patch change insulin delivery. If you have set up **Bolus protection** (see [Protection](#Preferences-protection)), **AAPS** asks for your password, PIN or biometric first.
+
 ![The EOPatch2 pump screen with the Activate Patch button](../images/v4/Pumps/eopatch_pump_screen.png)
 
 The wizard guides you through each step. The row of dots at the top shows how far along you are.

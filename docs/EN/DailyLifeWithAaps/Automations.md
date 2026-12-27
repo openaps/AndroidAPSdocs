@@ -99,6 +99,8 @@ When setting up an **Automation**, you can first test it by activating the ‘no
 
 ![Alert actions](../images/Automations/automation_alert_actions.png)
 
+From **AAPS** 4.1, the **Alarm** action is one of the alerts of **AAPS**, named **Automation alarm**. You choose how it rings on each phone (**Ring**, **Vibrate**, **Silent** or **Off**) and its sound in **Settings → Alerts → Alert kinds**, in the **AAPS** part. See [Alerts](#alerts).
+
 ```{admonition} Important note
 :class: note
 

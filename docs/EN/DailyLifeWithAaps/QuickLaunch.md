@@ -68,6 +68,8 @@ The everyday treatment and CGM dialogs:
 - **Treatment** — record insulin and carbs together.
 - **CGM** — open your CGM app (e.g. xDrip).
 - **Calibration** — calibrate the CGM sensor.
+- From **AAPS** 4.1, your BG source decides what **Calibration** does, see [Where a calibration goes](#Config-Builder-calibration-where).
+- **Change patch** (from **AAPS** 4.1, with a patch pump or a pod) — opens the screen of the pump and starts the change of the patch or pod.
 
 ### Care Portal
 

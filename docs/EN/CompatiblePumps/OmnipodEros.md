@@ -228,6 +228,8 @@ Before you can activate a pod, make sure your RileyLink is paired and **RileyLin
 If activation was interrupted after priming (for example the app was closed), press **Activate Pod** again. The wizard continues from the cannula insertion steps.
 ```
 
+(OmnipodEros-deactivating-a-pod)=
+
 ### Deactivating a Pod
 
 Under normal circumstances, the life of a pod should run for three days (72 hours) and an additional 8 hours after the pod expiration warning for a total of 80 hours of pod usage.
@@ -248,6 +250,8 @@ To deactivate a pod (either from expiration or from a pod failure):
    > ![Deactivate_Pod_3](../images/omnipod/Deactivate_Pod_3.png)
 
 3. The **Deactivating Pod** screen appears, and you will receive a confirmation beep from the pod that deactivation was successful.
+
+   While **AAPS** tries to reach the pod, the screen shows how long it has been trying, for example *Connecting for 12 s*. After 20 seconds it also tells you that the pod does not answer yet.
 
    > ![Deactivate_Pod_4](../images/omnipod/Deactivate_Pod_4.png)
    >
@@ -276,6 +280,24 @@ To deactivate a pod (either from expiration or from a pod failure):
    :class: note
    The screenshots above are from an earlier **AAPS** version. In **AAPS** 4 **Finish** returns you directly to the Omnipod pump screen; there is no Pod Management menu or **Omnipod (POD)** tab.
    ```
+
+(OmnipodEros-change-patch)=
+
+### Change patch
+
+From **AAPS** 4.1, you can start a pod change in two more places:
+
+- Open **Manage** and tap **Change patch** (*Remove the old patch or pod and put on a new one*).
+- On the main screen, open the [status row](#screens-sensor-level-battery) and press **Change** on the **Patch pump** row.
+
+**AAPS** asks for your **Bolus protection**, if you have set one (see [Protection](#Preferences-protection)). Then the Omnipod pump screen opens and starts the pod change:
+
+- With an active pod, the steps of [Deactivating a Pod](#OmnipodEros-deactivating-a-pod) open first. When the old pod is deactivated or discarded and you press **Finish**, the steps of [Activating a Pod](#OmnipodEros-activating-a-pod) open for the new pod.
+- Without an active pod, the activation steps open at once.
+
+The RileyLink must be connected. If it is not ready, the pod change does not start and **AAPS** shows the RileyLink status instead.
+
+The **Activate Pod**, **Deactivate Pod** and **Discard Pod** buttons on the Omnipod pump screen also ask for your **Bolus protection** first.
 
 ### Suspending and Resuming Insulin Delivery
 
@@ -867,7 +889,7 @@ This failure is related to an incorrect pod state for a command or an error duri
 
 ### Pump Unreachable Alerts
 
-We recommend setting pump unreachable alerts to **120 minutes**. Press the **Settings** (gear) icon at the top right of the main screen, select **Local alerts** > **Pump unreachable threshold** and set it to **120**.
+We recommend setting pump unreachable alerts to **120 minutes**. Press the **Settings** (gear) icon at the top right of the main screen and select **Alerts**. Turn on **Alert if pump is unreachable** and set **Pump unreachable threshold** to **120**.
 
 (OmnipodEros-import-settings-from-previous-aaps)=
 ### Import Settings from previous AAPS

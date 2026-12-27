@@ -241,6 +241,8 @@ Tap an item (**Cannula**, **Insulin**, **Sensor** or **Pump battery**) to open i
 
 ![Status lights thresholds for the cannula](../images/preferences/status_lights_cannula.png)
 
+From **AAPS** 4.1, the **Sensor** thresholds are hidden when **AAPS** connects to your sensor itself and knows how long the sensor lasts. **AAPS** then sets them itself: warning one day before the end of the sensor (30 days before, for a sensor that lasts longer than 30 days), critical when the sensor has ended. See [the status row in AAPS 4.1](#aaps-screens-status-row-41).
+
 The last option allows you to import those settings from Nightscout if defined there. See [Nightscout documentation](https://nightscout.github.io/nightscout/setup_variables/#age-pills) for more information.
 
 (Preferences-deliver-this-part-of-bolus-wizard-result)=
@@ -486,27 +488,40 @@ Select which location service shall be used:
 - Use network location: Location of your Wi-Fi
 - Use GPS location (Attention! May cause excessive battery drain!)
 
-## Local alerts
+(preferences-alerts)=
+## Alerts
 
 ![Settings > Local alerts](../images/preferences/settings_local_alerts.png)
 
-Settings should be self-explanatory.
+This section was called "Local alerts" in earlier versions. It holds everything about the alerts and alarms of **AAPS**. The page [Alerts and alarms](#alerts) explains how they work and how to answer them.
+
+**Alert kinds**: opens the list of all alerts, in four parts (**Pump**, **CGM**, **BG alarms**, **AAPS**). There you choose how each alert rings on this phone (**Ring**, **Vibrate**, **Silent** or **Off**) and its sound, and you set the rules of the glucose alarms of **AAPS**. See [Choose how each alert rings on this phone](#alerts-alert-kinds) and [BG alarms](#alerts-bg-alarms). The urgent low threshold and the missed BG readings alarm are now set there, in **BG alarms**.
+
+**Alert if pump is unreachable** (on by default) and **Pump unreachable threshold** (30 to 300 minutes): **AAPS** rings when it has not reached the pump for this time.
+
+**Show AAPS cards in the Android notification bar** (on by default): the cards of **AAPS** that have no button are also shown in the Android notification bar. Alerts that ring always have a notification of their own, whatever this setting says.
 
 **Override Do Not Disturb mode** (on by default): the **AAPS** alarms ring even when the phone is silent or in Do Not Disturb. Turn it off if **AAPS** should respect those modes: the alarms do not ring then, and in Do Not Disturb they only vibrate, on the phone and on the watch. Loop suggestions that arrive during Do Not Disturb are shown without a sound.
 
-When an alarm rings, the alarm screen offers **Mute for 5 minutes**, **Silence alarm** (the screen stays open, so you can read the message) and **Silence and close**. Swiping the alarm notification away in the notification tray mutes the alarm. When you open **AAPS** later, an alarm you did not answer is shown again.
+The **Urgent low** alarm always rings, also in Do Not Disturb and with this setting off.
+
+**Display over other apps**: opens the Android page of the same name for **AAPS**. Allow it, and the alarm screen opens also while another app is on the screen. Without it you get the notification, and the alarm screen when you open **AAPS**. See [Permissions and phone settings](#alerts-permissions).
+
+When an alarm rings, the alarm screen offers **Dismiss** and **Silence for** 15 min, 30 min or 1 h. See [Answer an alarm](#alerts-answering).
 
 (preferences-alarm-sound-volume-vibration)=
 ### Alarm sound, volume and vibration
 
-- **Sound**: the **AAPS** alarm sounds are built in and cannot be changed.
+- **Sound**: each alert has its own sound. You can choose another one for this phone, also a sound of the phone, in **Alert kinds**: see [The sound](#alerts-sound).
 - **Volume**: **AAPS** has no volume setting of its own. With **Override Do Not Disturb mode** on, the alarms follow the phone's alarm volume. With it off, they follow the notification volume.
 - **Gradually increase notification volume** (on by default): the alarm starts quietly and gets louder. Turn it off to ring at full volume right away.
+- With **Gradually increase notification volume** on, an alarm that rings until you answer it starts at a quarter of the volume and plays at full volume after about 2 minutes. An alert with one sound plays at the normal volume.
 - **Vibration**: in the phone's settings, go to **Apps** > **AAPS** > **Notifications**. The **AAPS alarms** list appears there after the first alarm. Tap an alarm to turn its **Vibration** on or off. Keep these alarms turned on.
 
 ![AAPS alarms in the phone's notification settings](../images/preferences/settings_alarm_channels.png) ![Vibration setting of one AAPS alarm](../images/preferences/settings_alarm_channel.png)
 
-- Glucose alarms (high, low, no data) come from your CGM app or Nightscout: set their sound and vibration there.
+- To make an alert vibrate with no sound, set it to **Vibrate** in **Alert kinds**.
+- Glucose alarms (high, low, missed readings) now also come from **AAPS** itself: see [BG alarms](#alerts-bg-alarms). If your CGM app rings for the same thing, see [Two apps ring for the same thing](#alerts-two-apps-ring).
 
 (preferences-maintenance-settings)=
 ## Maintenance settings

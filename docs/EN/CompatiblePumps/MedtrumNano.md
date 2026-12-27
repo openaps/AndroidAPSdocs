@@ -163,11 +163,16 @@ Open **Settings** > **Pump**:
 
 Enable this setting if you often have connection problems with your pump.
 
-#### Local alerts
+#### Alerts
 
-Open **Settings** > **Local alerts**:
+Open **Settings** > **Alerts**:
 
 ![Settings > Local alerts](../images/preferences/settings_local_alerts.png)
+
+```{admonition} Older screenshot
+:class: note
+The screenshot above is from an earlier **AAPS** version, where this section was called **Local alerts**. In **AAPS** 4.1 it is called **Alerts** and comes right after **Safety** in the settings.
+```
 
 ##### Alert if pump is unreachable
 
@@ -195,7 +200,9 @@ You can change this setting when using the Medtrum pump, but we recommend keepin
 
 #### Start the activation
 
-Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**. If you have set up [settings protection](#Preferences-protection), you must enter your password or PIN first.
+Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**. If you have set up **Bolus protection** (see [Protection](#Preferences-protection)), **AAPS** asks for your password, PIN or biometric first.
+
+You can also tap **Change patch** in the **Manage** sheet, or the button on the patch row of the expanded status panel on the main screen. Both open the Medtrum pump screen and start the patch change at the right step: with an active patch you deactivate it first, with no patch the activation starts.
 
 If a patch is already active, you are asked to deactivate it first, see [Deactivate patch](#nano-deactivate-patch).
 
@@ -211,6 +218,8 @@ The first steps you see depend on your setup:
 2. **Find Pump**: only the first time, or after you used [Unpair](#medtrum-unpair). Connect the pump base to a fresh patch to power it on. **AAPS** scans for nearby Medtrum pump bases (their names start with `MT`). Tap yours in the list. **AAPS** saves its serial number, then goes straight to filling the patch.
 
    ![Find Pump step scanning for a Medtrum pump base](../images/medtrum/activation/FindPump.png)
+
+   The scan stops after 30 seconds and then says **Scan finished. Tap your device in the list.** If the list is empty, **AAPS** tells you why: **No device found. Keep it near the phone and scan again.**, **Bluetooth is off. Turn it on and scan again.** or **AAPS may not use Bluetooth. Allow it in the phone settings and scan again.** Fix the problem and tap **Scan again**.
 
 3. **Activate Patch**: only when **AAPS** already knows your pump base. The screen says "No active patch. Press **Next** to begin the activation process." Make sure the pump base is **not** connected to the patch yet, then tap **Next**.
 

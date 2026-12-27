@@ -21,8 +21,8 @@ Key characteristics of the **Omnipod DASH** ('DASH'):
 (omnipod-dash-constraints)=
 
 ## Omnipod DASH known AAPS constraints/issues
-- General advice is to run **AAPS** on Android 14 or 16. Android 15 has many reported [issues](https://github.com/nightscout/AndroidAPS/issues/3471) from the community. However, if you do run on Android 15 you will likely need to turn on **Bluetooth bonding** (in the **Advanced Settings** section of the [Dash settings](#omnipod-dash-advanced-settings)) to successfully activate and use Pods, see [General Troubleshooting](../GettingHelp/GeneralTroubleshooting.md) for more info on the Bonding settings.
-- DST and timezone changes are not applied automatically. After a clock change you must update the pod manually: press **Refresh** on the DASH pump screen, then press **Set time** (shown when the pod and phone time zones differ) or perform a **Profile Switch** (see [Timezone change for Omnipod Dash](#timezone-traveling-with-pumps)).
+- Earlier **AAPS** versions had a **Bluetooth bonding** setting, as a workaround for connection problems on Android 15 (see this [issue](https://github.com/nightscout/AndroidAPS/issues/3471)). **AAPS** 4.1 no longer has this setting: see [Bluetooth bonding](#omnipod-dash-advanced-settings).
+- From **AAPS** 4.1, DST and time zone changes are applied to the pod automatically. A running **TBR** is cancelled by this update. See [Time zone and DST changes](#omnipod-dash-time-change).
 - Dash only supports basal rate in 0.05 U/h steps. If you try to set Basal with 0.01 steps in your **AAPS profile**, AAPS will not give a warning even though the pod will round up the rate into 0.05 steps. If you open **Pod History** on the DASH pump screen, it will display that 0.05 basal was set. This also means the lowest basal rate allowed by the DASH in **AAPS** is 0.05U/h.
 - The settings file contains the active Pod session. Export your settings after each Pod activation, and see [Export and import settings](#omnipod-dash-export-import) before importing settings.
 - When setting a new basal profile, DASH will suspend delivery before setting the new basal **Profile**. If there is a communication interruption or error, delivery can stay suspended until **AAPS** sets the basal profile again (every 15 minutes) or you resume it manually. See section [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery) for details.
@@ -100,7 +100,7 @@ If you are not sure yet, you can select **Virtual Pump** for now and select **Om
 On an existing installation you can select the **Omnipod Dash** pump from the **Configuration** screen:
 
 1. Open the **menu** (☰) in the top-left corner of the main screen and select **Configuration**.
-2. Tap **Pump** and select the radio button of **Omnipod Dash** (*"Pump integration for Omnipod Dash (the new, Bluetooth-enabled model with a blue needle cap)"*).
+2. Tap **Pump** and select the radio button of **Omnipod Dash** (*"Pump integration for Omnipod Dash (Bluetooth-enabled model with a blue needle cap)."*).
 
 3. Once it is selected, the **Omnipod Dash** card shows two buttons:
    - **Settings** opens the [Dash settings](#omnipod-dash-settings).
@@ -178,6 +178,8 @@ The **Settings** (gear) icon in the top-right corner opens the [Dash settings](#
 
 - **Errors:** The pod fault, if the pod has failed, shown in red as *Pod Fault:* followed by the fault code and name, for example *Pod Fault: 020 ALARM_OCCLUDED*. Review the [Pod History](#omnipod-dash-view-pod-history) and the log files for past errors and more detailed information. See [Pod Failures](#omnipod-dash-pod-failures).
 
+  - For a pod that took too long to activate, this field shows *The Pod's activation time has been exceeded. This Pod can no longer be activated.*
+
 - **PDM Notification:** Shown only after a pod fault. It shows the fault the way the Omnipod PDM would have shown it: a title (for example *Occlusion Detected*, *Empty Reservoir* or *Pod Expired*), what happened (for example *Insulin delivery stopped. Change Pod now.*) and a *Ref:* code.
 
 ### Buttons
@@ -194,8 +196,10 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
   - *There is no **Suspend** button. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
 
 - **Set time:** Updates the pod to the time zone of your phone by sending your basal **Profile** again. Shown only when the time zone of the pod differs from the time zone of your phone.
+  - *You normally do not need this button: **AAPS** updates the pod time by itself (see [Time zone and DST changes](#omnipod-dash-time-change)).*
 
 - [**Activate Pod**](#omnipod-dash-activate-pod): Primes and activates a new pod. Shown when no pod is active.
+  - *When a pod has failed during its activation, **Activate Pod** is not shown: only **Deactivate Pod** is left.*
 
 - [**Deactivate Pod**](#omnipod-dash-deactivate-pod): Deactivates the active pod. Shown as soon as a pod is paired with **AAPS**, also when an activation stopped part-way (for example because the pod failed during activation). **AAPS** asks you to confirm before it deactivates the pod.
 
@@ -204,6 +208,24 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
 - [**Pod History**](#omnipod-dash-view-pod-history): Shows the activity history of the active pod.
 
 - **Discard Pod:** Removes an unfinished pod from **AAPS**. Shown only when a pod activation stopped part-way. **AAPS** asks you to confirm. After discarding, **AAPS** can no longer communicate with that pod: remove it from your body.
+
+**Activate Pod**, **Deactivate Pod** and **Discard Pod** change your insulin delivery. If you have set a **Bolus protection** (see [Protection](#Preferences-protection)), **AAPS** asks for it before it starts them.
+
+(omnipod-dash-change-patch)=
+
+### Change patch
+
+From **AAPS** 4.1, you can start a pod change in two more places:
+
+- Open **Manage** and tap **Change patch** (*Remove the old patch or pod and put on a new one*).
+- On the main screen, open the [status row](#screens-sensor-level-battery) and press **Change** on the **Patch pump** row.
+
+**AAPS** asks for your **Bolus protection**, if you have set one. Then the DASH pump screen opens and starts the pod change:
+
+- With an active pod, the [Deactivate Pod](#omnipod-dash-deactivate-pod) steps open first. When the old pod is deactivated or discarded and you press **Finish**, the [Activate Pod](#omnipod-dash-activate-pod) steps open for the new pod.
+- Without an active pod, the [Activate Pod](#omnipod-dash-activate-pod) steps open at once.
+
+If you cancel the deactivation, the activation does not start.
 
 (omnipod-dash-activate-pod)=
 
@@ -239,6 +261,8 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
    ![Activate_Pod_3](../images/DASH_images/Activate_pod_error.png)
 
    If the pod has failed (for example because its activation time was exceeded), **Deactivate Pod** is shown instead of **Retry**. Use it and start again with a new pod.
+
+   The error message then tells you why the pod stopped, for example *Pod Fault: 020 ALARM_OCCLUDED*. When you press **Deactivate Pod**, the wizard continues with the deactivation steps.
 
    If you press **Cancel** before the activation is finished, **AAPS** asks you to confirm that you want to exit. Press **OK** to leave the wizard, or **Cancel** to stay.
 
@@ -309,6 +333,8 @@ To deactivate a pod (either because it expired or because it failed):
 
 3. The **Deactivating Pod** step is shown while **AAPS** deactivates the pod. The pod beeps to confirm that deactivation was successful.
 
+   Below the progress circle, **AAPS** shows how long it has been trying, for example *Connecting for 12 s*. After 20 seconds it adds: *The Pod does not answer yet. Keep the phone close to the Pod. AAPS keeps trying for a short time. If the Pod still does not answer, you can discard it.* Keep the phone close to the pod and wait: **AAPS** is not stuck. For a running pod this can take about 2 minutes.
+
    ![Deactivate_Pod_4](../images/DASH_images/Deactivate_Pod/Deactivate_Pod_4.jpg)
 
    ```{admonition} Older screenshot
@@ -353,6 +379,8 @@ This section explains how to stop the pod beeps when the pod approaches the end 
 The maximum life of a pod is 80 hours (3 days 8 hours). However, the pod manufacturer recommends not going beyond 72 hours (3 days).
 
 ***NOTE**: The **Silence Alerts** button is only shown on the DASH pump screen while the pod has an active alert, for example pod expiry or low reservoir. If the **Silence Alerts** button is not shown but you hear the pod beeping, press **Refresh**.*
+
+From **AAPS** 4.1, each pod alert is also shown as an alert of **AAPS**, with a **Silence on the pod** button. This button stops the beeps of that alert on the pod, in the same way as **Silence Alerts**. See [How pod alerts ring](#omnipod-dash-pod-alerts).
 
 1. When the reminder time is reached, the pod beeps to tell you that it will expire soon and that you need to change it.
    On the DASH pump screen, the **Pod Expires (1)** field shows the exact time the pod will expire (72 hours after activation). The text turns yellow 4 hours before this time. After it, **Pod Hard End** turns yellow and shows the time left until the pod stops delivering insulin.
@@ -425,9 +453,14 @@ There are two ways to open the Dash driver settings:
 - Press the **Settings** (gear) icon in the top-right corner of the [DASH pump screen](#omnipod-dash-tab).
 - Open the **menu** (☰) in the top-left corner of the main screen and select **Configuration** > **Pump**. On the **Omnipod Dash** card, press **Settings**.
 
-The settings are grouped into four expandable sections: **Confirmation Beeps**, **Alerts**, **Notifications** and **Advanced Settings**. Tap a section to open it:
+The settings are grouped into two expandable sections: **Confirmation Beeps** and **Alerts**. Tap a section to open it:
 
 ![The Dash settings](../images/v4/Pumps/dash_settings.png)
+
+```{admonition} Older screenshot
+:class: note
+The screenshot above is from **AAPS** 4.0, which had two more sections: **Notifications** and **Advanced Settings**. Both were removed in **AAPS** 4.1 (see below).
+```
 
 Most settings are on/off switches.
 
@@ -456,7 +489,7 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 these se
 
 Pod alerts for pod expiry, shutdown and low reservoir. When you change these settings while a pod is active, **AAPS** sends the new alert settings to the pod.
 
-***NOTE:** An **AAPS** notification is ALWAYS shown for any alert once **AAPS** has communicated with the pod after the alert was triggered. Dismissing the notification does NOT stop the pod alert. To stop the alert, open the DASH pump screen and press **Silence Alerts**.*
+***NOTE:** **AAPS** ALWAYS raises an alert of its own for a pod alert, once it has communicated with the pod after the alert was triggered. Silencing this alert on the phone does NOT stop the pod alert. To stop the pod alert, press **Silence on the pod** on the alert, or open the DASH pump screen and press **Silence Alerts**. See [How pod alerts ring](#omnipod-dash-pod-alerts).*
 
 **Expiration reminder enabled:**	When this is on, the pod beeps when the reminder time is reached. On by default.
 
@@ -472,33 +505,23 @@ Pod alerts for pod expiry, shutdown and low reservoir. When you change these set
 
 ### Notifications
 
-![Dash_settings_6](../images/DASH_images/Dash_settings/Dash_settings_6.jpg)
-
-Choose whether **AAPS** plays a sound with its notifications when it is uncertain whether a TBR, SMB or bolus was delivered, and when delivery is suspended.
-
-***NOTE:** These are phone notifications only; the pod itself does not beep.*
-
-**Sound for uncertain TBR notifications enabled:**	Plays a sound with the notification when **AAPS** is uncertain whether a TBR was set.
-
-**Sound for uncertain SMB notifications enabled:**	Plays a sound with the notification when **AAPS** is uncertain whether an SMB was delivered.
-
-**Sound for uncertain bolus notifications enabled:**	Plays a sound with the notification when **AAPS** is uncertain whether a bolus was delivered.
-
-**Sound when delivery suspended notification enabled:** 	Plays a sound with the notification when insulin delivery is suspended.
+The **Notifications** section was removed in **AAPS** 4.1. Its four switches set whether **AAPS** played a sound when it was uncertain about a **TBR**, an **SMB** or a bolus, and when delivery was suspended. These situations are now alerts of **AAPS**: see [How pod alerts ring](#omnipod-dash-pod-alerts).
 
 (omnipod-dash-advanced-settings)=
 
-### Advanced Settings
+### Bluetooth bonding
 
-![The Advanced Settings section](../images/v4/Pumps/dash_settings_advanced.png)
+The **Advanced Settings** section, with its **Bluetooth bonding** setting, was removed in **AAPS** 4.1. The setting was a workaround for connection problems on Android 15. No phone is known to still need it with **AAPS** 4, and with bonding on, **AAPS** could lose the pod.
 
-**Bluetooth bonding:**	Bonds the pod with the phone over Bluetooth. Try it only if the pod cannot keep a stable connection, for example on Android 15 (see [Omnipod DASH known AAPS constraints/issues](#omnipod-dash-constraints)). When it is on, the phone shows pairing requests that you must accept. Leave it off if the pod connects fine. It has no effect below Android 15. Off by default.
+A pod that is running when you update **AAPS** keeps working. If it was bonded with the phone, **AAPS** removes the bond when you deactivate or discard the pod.
 
 ## Insulin and cannula age
 
 The [status row](#screens-sensor-level-battery) on the main screen shows the age of your insulin and cannula. With Omnipod, these work a little differently than with tube-based pumps: the cannula row is called **Patch pump**.
 
 **AAPS** records a cannula change and an insulin change automatically each time you activate a pod. This resets the **Patch pump** and **Insulin** ages to zero after every pod change. You do not need to record them yourself with **Prime/Fill**. This is because the pod inserts the cannula directly into the skin where it is attached: Omnipod does not use a tube.
+
+From **AAPS** 4.1, the **Change** button on the **Patch pump** row starts the pod change itself: see [Change patch](#omnipod-dash-change-patch).
 
 **Pump battery** age is not reported: the battery and the insulin reservoir are built into each pod, and the battery always lasts longer than the pod itself (maximum 80 hours).
 
@@ -518,6 +541,20 @@ The DASH pump screen shows the level as follows:
 Additional note:
   * **SMS** - Returns the value, or 50+U when over 50 units, in SMS responses.
   * **Nightscout** - Uploads 50 units with the label *50+ U* when over 50 units: Nightscout shows *50+ U*. Apps that only read the number show 50.
+
+(omnipod-dash-time-change)=
+
+## Time zone and DST changes
+
+From **AAPS** 4.1, you do not need to update the pod yourself after a change to or from daylight saving time (DST), or when you travel to another time zone.
+
+**AAPS** compares the time zone of the pod with the time zone of the phone when it starts and then every minute. When they differ, **AAPS** sends your basal **Profile** to the pod again, with the new time. This is what happens:
+
+- Until the pod time is updated, the loop does not run. The reason shown is *Waiting for the Pod time to update.*
+- A **TBR** that is running is cancelled by the update. The loop sets a new one at its next run.
+- **AAPS** does not update the time during a bolus, while a command is unconfirmed, or while delivery is suspended. It does it as soon as this is over.
+- When the update has worked, **AAPS** shows *The time on the Pod has been updated.*
+- If the update fails, the alarm **Pod time is different from phone time** rings, with the text *The automatic Pod time update failed. The loop is suspended until the time update is confirmed. Check the Pod status.* **AAPS** tries again every minute. Keep the phone close to the pod. You can also press **Refresh** and then **Set time** on the DASH pump screen. The alarm ends when the pod time is right.
 
 (omnipod-dash-troubleshooting)=
 
@@ -544,7 +581,7 @@ For known issues with Bluetooth connections, dropouts of pump/pods, or activatio
      - There will be no insulin delivery, that includes Basal, SMB, Manual bolusing etc.
      - There might be notification that one of the commands is unconfirmed: this depends on when the failure happened. 
      - **AAPS** will try to set the new basal profile every 15 minutes.
-     - **AAPS** will show a notification informing that the delivery is suspended every 15 minutes, if the delivery is still suspended (resume delivery failed).
+     - **AAPS** rings the alarm **Insulin delivery is suspended** when the pod stays suspended. The alarm lasts until the pod delivers insulin again (see [How pod alerts ring](#omnipod-dash-pod-alerts)).
      - The [**Resume Delivery**](#omnipod-dash-resuming-insulin-delivery) button is shown on the DASH pump screen if you want to resume delivery manually.
      - If **AAPS** fails to resume delivery on its own (this happens if the pod is unreachable, sound is muted, etc), the pod will start beeping 4 times every minute for 3 minutes, then repeated every 15 minutes if delivery is still suspended for more than 20 minutes.
   - For unconfirmed commands, press **Refresh** on the DASH pump screen to confirm or deny them.
@@ -576,11 +613,16 @@ When insulin delivery is suspended, you need to tell the pod to resume insulin d
 - It is best practice not to raise support / replacement cases with Insulet, since AAPS is not an approved method of using the Pods.
 - A list of fault codes can be [**found here**](https://github.com/openaps/openomni/wiki/Fault-event-codes) to help determine the cause.
 
-When a pod fails, it stops delivering insulin and beeps continuously. **AAPS** shows a notification on the main screen with the fault code and name, and the *Ref:* code, for example *Pod Fault: 020 ALARM_OCCLUDED*. Press **Dismiss** to close the notification. This does not stop the pod beeping.
+When a pod fails, it stops delivering insulin and beeps continuously. **AAPS** rings an alarm. Its title is the one the Omnipod PDM would show (for example **Occlusion Detected**), and its text is *Insulin delivery stopped. Change Pod now.*, followed by the *Ref:* code. You can silence the alarm on the phone, but it has no **Dismiss** button: it ends when you deactivate the pod. Silencing it does not stop the pod beeping.
 
 ![A pod fault notification](../images/v4/Pumps/dash_pod_fault_notification.png)
 
-On the DASH pump screen, the **Pod Status** field shows **ALARM**, the **Errors** field shows the pod fault, and the **PDM Notification** field explains it, for example *Occlusion Detected. Insulin delivery stopped. Change Pod now. Check your BG*.
+```{admonition} Older screenshot
+:class: note
+The screenshot above is from **AAPS** 4.0, where a pod fault was a notification with a **Dismiss** button. In **AAPS** 4.1 it is an alarm (see [The alarm screen](#alerts-alarm-screen)).
+```
+
+On the DASH pump screen, the **Pod Status** field shows **ALARM**, the **Errors** field shows the pod fault, and the **PDM Notification** field explains it, for example *Occlusion Detected. Insulin delivery stopped. Change Pod now.*
 
 ![The DASH pump screen after a pod fault](../images/v4/Pumps/dash_pump_screen_pod_fault.png)
 
@@ -596,7 +638,7 @@ The exact origin of a “49 pod failure” often is hard to trace. It can happen
 
 ### Pump Unreachable Alerts
 
-When no communication can be established with the pod for a pre-configured time a “Pump unreachable” alert will be raised. Pump unreachable alerts can be configured by pressing the **Settings** (gear) icon on the top right of the main screen, then selecting **Local Alerts** ➜ **Pump unreachable threshold**. Recommended value is alerting after **120** minutes.
+When no communication can be established with the pod for a pre-configured time a “Pump unreachable” alert will be raised. To configure it, press the **Settings** (gear) icon on the top right of the main screen and select **Alerts**. Turn on **Alert if pump is unreachable** and set **Pump unreachable threshold**. Recommended value is alerting after **120** minutes.
 
 ---
 (omnipod-dash-export-import)=
@@ -666,9 +708,9 @@ The Omnipod Dash driver presents a variety of unique alerts on the **main screen
 
 A summary of the main alerts that you may encounter is listed below:
 
-- *Pod Fault: XXX NAME*, followed by *Ref: ...*: the pod has failed and stopped delivering insulin. Change the pod. See [Pod Failures](#omnipod-dash-pod-failures).
+- A pod fault alarm, for example **Occlusion Detected**, with the text *Insulin delivery stopped. Change Pod now.* and *Ref: ...*: the pod has failed and stopped delivering insulin. Change the pod. See [Pod Failures](#omnipod-dash-pod-failures).
 - *No Active Pod*: no pod session was found. This notification keeps coming back until you activate a new pod. Once a pod is activated, it disappears automatically.
-- *Insulin delivery suspended*: the pod has suspended insulin delivery. See [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery).
+- **Insulin delivery is suspended**: the pod has suspended insulin delivery. See [Resuming Insulin Delivery](#omnipod-dash-resuming-insulin-delivery).
 - *Setting basal profile might have failed. Delivery might be suspended! Please manually refresh the Pod status on the pump screen and resume delivery if needed.*
   Setting the basal **Profile** on the pod may have failed. Press **Refresh** on the DASH pump screen, and press **Resume Delivery** if it is shown.
 - *Unable to verify whether SMB (X U) succeeded. Refresh pod status to confirm or deny this command.*
@@ -677,6 +719,24 @@ A summary of the main alerts that you may encounter is listed below:
   The same for a normal bolus: press **Refresh** on the DASH pump screen.
 - *Timezone on pod is different from the timezone on phone. Basal rate is incorrect. Switch profile to fix*
   See the DST and timezone note in [Omnipod DASH known AAPS constraints/issues](#omnipod-dash-constraints).
+
+(omnipod-dash-pod-alerts)=
+
+#### How pod alerts ring
+
+From **AAPS** 4.1, the alerts of the pod and of the Dash driver use the alert system of **AAPS**: see [Alerts and alarms](#alerts). The driver no longer has sound settings of its own.
+
+| Level | Alerts |
+|---|---|
+| **Alarm**: rings until you answer it | A pod fault (**Occlusion Detected**, **Empty Reservoir**, **Pod Expired**, **Pod error**, **Pod stopped (Auto-Off)**), **Insulin delivery is suspended**, **Insulin delivery not confirmed**, **Pod time is different from phone time**, **Unknown Alert** |
+| **Warning**: one sound | **Low Reservoir**, **Pod will expire soon**, **Pod will stop soon: change it now**, **Shutdown is imminent**, **Pod change reminder** |
+
+- All these alerts are protected (see [Alerts that always ring, for safety](#alerts-always-ring)), except **Pod change reminder**. This one is in the **Needs action** group of the pump, which you can set to silent or off in gear icon > **Alerts** > **Alert kinds**.
+- An alert that the pod itself reports while it is running (low reservoir, expiry, reminder) has a **Silence on the pod** button. It stops the beeps of this alert on the pod. The alert ends when the pod no longer reports it.
+- A pod fault lasts until the pod is deactivated or discarded.
+- **Insulin delivery not confirmed** rings when the pod did not confirm a bolus, an **SMB** or a **TBR** command. Its text says which command. It ends when a status read has confirmed or denied the command: press **Refresh** on the DASH pump screen once the pod is in range.
+- **Insulin delivery is suspended** does not ring while **AAPS** itself changes the delivery (a **Profile Switch**, a time update or a pod change). It rings when the pod is still suspended after that.
+- While you deactivate a pod, no new pod alert rings.
 
 (omnipod-dash-where-to-get-help-for-dash)=
 

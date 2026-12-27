@@ -66,9 +66,13 @@ The buttons depend on the state of the patch:
 
 ## Activating a patch
 
-Before you start, make sure a **Profile** is active in **AAPS** and that Bluetooth is on. The patch must be activated within a limited time once it is switched on; if the time runs out, the patch raises a **Patch Application Timeout** alarm and cannot be used.
+Before you start, make sure a **Profile** is active in **AAPS** and that Bluetooth is on. The patch must be activated within a limited time once it is switched on; if the time runs out, the patch raises a **Patch application timeout** alarm and cannot be used.
 
 Press **Activate Patch** on the pump screen and follow the steps. You can cancel at any time before the needle is inserted; what you have entered is discarded.
+
+You can also tap **Change patch** in the **Manage** sheet, or the button on the patch row of the expanded status panel on the main screen. Both open the CareLevo pump screen. If a patch is still active, **AAPS** first asks you to confirm that it is discarded, and then starts the activation of the new patch.
+
+Activating and discarding a patch change insulin delivery. If you have set up **Bolus protection** (see [Protection](#Preferences-protection)), **AAPS** asks for your password, PIN or biometric first.
 
 ### Select the insulin
 
@@ -84,9 +88,13 @@ Fill the patch with 50 to 300 U, considering how long you will wear it. Press **
 1. Press the power button of the patch for more than one second. After the beep, tap **Search Patch**.
 1. When the patch found is the right one, tap **Confirm**. Tap **Rescan** if it is not.
 
+From now on the activation steps show the time you have left, for example *Finish the activation within 20 minutes of pairing. Time left: 12 min*. If more than 20 minutes pass, the patch raises the **Patch activation incomplete** alert. Finish the activation, then confirm that alert.
+
 ### Safety check
 
 Once the patch is connected, press **Safety Check**. The patch tests itself and primes. Check that a droplet of insulin has formed at the needle tip. If no droplet is visible, press **Retry**. When the check is complete, press **Next**.
+
+**Retry** sends three priming pulses and takes one to two minutes. **AAPS** shows which pulse it is sending: *Priming 1 of 3. The patch answers each pulse after about 30 seconds.*
 
 ### Site and patch attachment
 
@@ -101,7 +109,7 @@ Once the patch is connected, press **Safety Check**. The patch tests itself and 
 1. Press the applicator push button all the way down and hold it for 10 seconds. A beep sounds when the needle is inserted.
 1. Remove the applicator and press **Confirm Insertion**.
 
-If the insertion fails, **AAPS** tells you how many attempts are left. When no attempt is left, the patch raises a **Needle Insertion Error** alarm and must be replaced.
+If the insertion fails, **AAPS** tells you how many attempts are left. When no attempt is left, the patch raises a **Needle insertion error** alarm and must be replaced.
 
 Insulin delivery starts as soon as the insertion is confirmed.
 
@@ -113,7 +121,7 @@ If you stop a bolus and the patch does not confirm the stop, **AAPS** waits for 
 
 ## Suspending and resuming insulin delivery
 
-Press **Suspend Infusion** on the pump screen and select how long delivery should pause: from 30 minutes to 4 hours in 30-minute steps. Delivery does not resume by itself: when the pause is over, the patch raises a **Start Insulin** alert. Press **Resume Infusion** on the pump screen, or **Start Insulin** on the alert, and confirm.
+Press **Suspend Infusion** on the pump screen and select how long delivery should pause: from 30 minutes to 4 hours in 30-minute steps. Delivery does not resume by itself: when the pause is over, the patch raises a **Start insulin** alert. Press **Resume Infusion** on the pump screen, or **Start Insulin** on the alert, and confirm.
 
 ## Discarding a patch
 
@@ -123,39 +131,44 @@ When a critical alarm has stopped the patch, the alarm offers **Deactivate Patch
 
 If the patch cannot be reached, you can still discard it. **AAPS** removes it and stops counting its temp basal and extended bolus, but the patch itself was not told to stop. **AAPS** warns you: *The patch could not be reached. It was removed from AAPS but not stopped, and it may still give insulin. Take it off.* Take the patch off your body straight away.
 
+In **AAPS** 4.1 this warning is an alert named **Patch not stopped**. It rings as an alarm.
+
 (carelevo-alarms-and-notifications)=
 
 ## Alarms and notifications
 
 The patch reports three levels of events. All of them are shown as **AAPS** notifications.
 
+In **AAPS** 4.1 they are **AAPS** alerts, and each one has its own name, so you can tell from the title whether insulin delivery has stopped. Under **Settings** > **Alerts** > **Alert kinds** you choose how each kind of alert rings on this phone: **Ring**, **Vibrate**, **Silent** or **Off**. An alert that affects insulin delivery cannot be set to **Silent** or **Off**. See [Alerts and alarms](#alerts-alert-kinds).
+
 ### Critical alarms
 
 Insulin delivery has stopped. Act now:
 
-* **Low Insulin**: less than 10 U remain. Deactivate the patch and change it.
-* **Patch Expired**: the patch reached the end of its life. Deactivate the patch and change it.
-* **Low Battery**: discard the patch and change it.
-* **High/Low Temperature**: move to a suitable temperature, between 40 ℉ and 99 ℉ (4.4 ℃ and 37.2 ℃).
-* **Auto-Off**: the patch stopped because the Auto-Off alert was ignored. Press **Start Insulin** to restart basal delivery.
-* **Patch Application Timeout**, **Self-Diagnosis Failed**, **Patch Error**, **Occlusion** and **Needle Insertion Error**: deactivate the patch and change it.
+* **Low insulin: delivery stopped**: less than 10 U remain. Deactivate the patch and change it.
+* **Patch expired**: the patch reached the end of its life. Deactivate the patch and change it.
+* **Low battery: delivery stopped**: discard the patch and change it.
+* **High/low temperature: delivery stopped**: move to a suitable temperature, between 40 ℉ and 99 ℉ (4.4 ℃ and 37.2 ℃).
+* **Auto-off: delivery stopped**: the patch stopped because the **Auto-off soon: tap OK** alert was ignored. Press **Start Insulin** to restart basal delivery.
+* **Patch not connected: change patch**: the phone has not reached the patch for too long. Change the patch.
+* **Patch application timeout**, **Self-diagnosis failed**, **Patch error: delivery stopped**, **Occlusion** and **Needle insertion error**: deactivate the patch and change it.
 
 ### Alerts
 
 Insulin delivery continues, but something needs your attention:
 
-* **Low Insulin**: the reservoir reached the amount set in **Low Insulin Notification Setting**. Prepare to change the patch.
-* **Patch Will Expire Soon** and **Patch Operating Life Expired**: change the patch.
-* **Low Battery**: prepare to change the patch.
-* **High/Low Temperature**: delivery is paused until the patch is back between 40 ℉ and 99 ℉ (4.4 ℃ and 37.2 ℃).
-* **Auto-Off**: tap **OK**. If ignored, the alert escalates to a critical alarm and delivery stops.
-* **Patch Activation Incomplete**: tap **OK** to complete the activation.
-* **Start Insulin**: the pause you set has ended. Tap **Start Insulin** to resume delivery.
-* **Turn Bluetooth On** and **BLE Not Connected**: the phone cannot reach the patch. Turn Bluetooth on or check the patch connection.
+* **Low insulin: change patch soon**: little insulin is left. Prepare to change the patch.
+* **Patch will expire soon** and **Patch operating life expired**: change the patch.
+* **Low battery: change patch soon**: prepare to change the patch.
+* **High/low temperature: delivery paused**: delivery is paused until the patch is back between 40 ℉ and 99 ℉ (4.4 ℃ and 37.2 ℃).
+* **Auto-off soon: tap OK**: tap **OK**. If ignored, the alert escalates to a critical alarm and delivery stops.
+* **Patch activation incomplete**: tap **OK** to complete the activation.
+* **Start insulin**: the pause you set has ended. Tap **Start Insulin** to resume delivery.
+* **Turn Bluetooth on** and **Patch not connected**: the phone cannot reach the patch. Turn Bluetooth on or check the patch connection.
 
 ### Notices
 
-For information only: **Low Insulin**, **Patch Usage Time Notification** (the time set in **Patch Usage Notification Setting** has passed), **Patch Check Notification**, **Time Zone Change** and **Check Blood Glucose** (a set time after a bolus).
+For information only: **Low insulin reminder** (the insulin left is below the amount set in **Low Insulin Notification Setting**), **Patch usage time notification** (the time set in **Patch Usage Notification Setting** has passed), **Patch check notification**, **Time zone change** and **Check blood glucose** (a set time after a bolus). An alarm with a code that **AAPS** does not know is shown as **Unknown patch alarm**.
 
 The patch also reports when its own low glucose suspend (**LGS**) function starts or ends. **AAPS** does not use this function; the loop handles low glucose itself.
 

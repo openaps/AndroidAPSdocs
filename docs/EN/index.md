@@ -137,6 +137,7 @@ Do not use **AAPS** if you take SGLT-2 inhibitors (gliflozins), as they lower bl
 ./DailyLifeWithAaps/QuickWizards.md
 ./DailyLifeWithAaps/Scenes.md
 ./DailyLifeWithAaps/Automations.md
+./DailyLifeWithAaps/Alerts.md
 ./DailyLifeWithAaps/QuickLaunch.md
 ./DailyLifeWithAaps/Widgets.md
 ./DailyLifeWithAaps/Food.md

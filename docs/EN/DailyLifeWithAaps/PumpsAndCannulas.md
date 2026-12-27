@@ -6,6 +6,8 @@ The procedure described below is for tubed pumps only and does not apply to patc
 
 Patch pumps fill and prime themselves in their own activation wizard, and their cannula is already in the body. **AAPS** does not offer a prime for them: **Prime/Fill** is not shown in the **Manage** sheet or in QuickLaunch. The exception is the [Equil](../CompatiblePumps/Equil5.3.md), which can be taken off its base plate and primed into the air. See the page of your pump in [Compatible pumps](../Getting-Started/CompatiblePumps.md).
 
+In **AAPS** 4.1, the **Manage** sheet shows **Change patch** when your pump is a patch pump or a pod (CareLevo, EOPatch2, Equil, Medtrum, Omnipod). It opens the pump screen and starts the change with the pump's own steps: the old patch or pod is removed first, then the new one is activated. With the Equil it starts **Change reservoir**. The button on the patch row of the expanded status panel on the main screen does the same, and **Change patch** can be added as a [QuickLaunch](QuickLaunch.md) button. A patch change changes insulin delivery, so **AAPS** asks for your **Bolus protection** first, if you have set one up (see [Protection](#Preferences-protection)). **Pump Site Change** is not offered for these pumps, because the pump driver records the change itself.
+
 Physical cartridge/reservoir changes cannot be done via **AAPS** and have to be carried out via the pump directly. These need to be logged in **AAPS** manually, once completed.
 
 (pumps-cannulas-changing-reservoir-and-cannula)=

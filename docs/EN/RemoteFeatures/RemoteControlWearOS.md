@@ -51,7 +51,7 @@ To open the main menu of **AAPS**, use one of these:
 
 ## Loop Status screen
 
-The **Loop Status** screen gives a summary of what the loop is doing, without taking out your phone. Open it from the AAPS main menu (**Loop status**, or **Status → Loop**), or by tapping the **Blood Glucose** complication. The **Status** menu also has a **Pump** page and a **TDD** page with the total daily doses.
+The **Loop Status** screen gives a summary of what the loop is doing, without taking out your phone. Open it from the AAPS main menu (**Loop status**, or **Status → Loop**), or by tapping the **Blood Glucose** complication. The **Status** menu also has a **Pump** page and a **TDD** page with the total daily doses. From **AAPS** 4.1, it also has a **Direct to watch** entry while this feature is turned on on the phone, see [Dexcom G7](#DexcomG7-direct-watch).
 
 ![Status menu: Pump, Loop and TDD](../images/wearos/status_menu.png)
 
@@ -377,15 +377,20 @@ Note: not all displays can handle always-on very well. It can cause screen burn-
 
 ![A phone alarm on the watch](../images/wearos/alarm/phone_alarm_ringing.png)
 
-The watch shows the alarms of the phone, so you see why the phone makes a sound and can answer from the wrist. The watch vibrates, and again every half minute for five minutes until you answer. A notification shows the title and the text of the alarm, with the same answers as the [time to eat](#WearOsSmartwatch-wizard-carb-time) reminder:
+The watch shows the alarms of the phone, so you see why the phone makes a sound and can answer from the wrist. The watch vibrates, and again every half minute for five minutes until you answer. A notification shows the title and the text of the alarm. From **AAPS** 4.1 it has the same answers as the notification of this alarm on the phone:
 
-* **Silence**, or a swipe: the alarm stops, and the alarm screen on the phone closes.
-* **Mute 5 min**: the alarm stops and rings again after five minutes, on the phone and on the watch.
+* **Dismiss**: the alarm goes away. A glucose alarm goes away on every paired phone.
+* **Silence 15 min** (the minutes depend on the alarm): the phone is quiet now. If the cause is still there after this time, the phone rings again and the watch shows the alarm again.
+* A swipe also silences the alarm, for the usual time of this kind of alarm.
 
-Two kinds of alarm reach the watch:
+The buttons depend on the alarm:
 
-* The alarm screen of the phone (pump errors, automation alarms, BG alarms): **Silence** and **Mute 5 min**.
-* Urgent notifications with a sound, like *Pump unreachable* or a Nightscout alarm: **Silence** only. The phone has only **Dismiss** for those, and they come back by themselves while their cause lasts.
+* A glucose alarm: **Dismiss** and **Silence 15 min**. A glucose warning also has **Silence 30 min**.
+* An alarm that ends when you answer it, for example a failed command or an automation alarm: **Dismiss** and **Silence 5 min**.
+* A fault of the pump or of the sensor that lasts: **Silence 15 min** and **Silence 30 min**, and no **Dismiss**. It goes away when its cause is gone.
+* An urgent message of **AAPS** that is not an alert: **Silence** only.
+
+If you chose **Vibrate** for a kind of alert on the phone, the watch makes no sound for it and only vibrates. The page [Alerts](#alerts) explains the alarms and these answers.
 
 The *time to eat* reminder is not sent this way: the watch rings that one by itself.
 

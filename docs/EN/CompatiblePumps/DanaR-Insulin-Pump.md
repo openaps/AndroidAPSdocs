@@ -33,6 +33,10 @@ _These instructions are for configuring the app and your pump if you have a Dana
 * Set bolus step on pump to 0.1 U. **AAPS** reads the bolus step from the pump and uses it for every bolus.
 * Enable extended boluses on pump
 
+## Pump alarms
+
+In **AAPS** 4.1 the alarms that the pump sends to the phone are **AAPS** alerts. See [Pump alarms](#DanaRS-Insulin-Pump-pump-alarms) on the DanaRS page: it applies to the DanaR too.
+
 ## Timezone traveling with Dana R pump
 
 For information on traveling across time zones see section [Timezone traveling with pumps](#timezone-traveling-danarv2-danars).

@@ -339,6 +339,16 @@ For certain smart watches, like the Samsung Galaxy, 'Remote Connection' under Sa
 
 ![Galaxy Wearable, Advanced features, Remote connection switched on](../images/wearos/galaxy_wearable_remote_connection.png)
 
+(wearos-direct-to-watch)=
+
+### Direct to watch (Dexcom G7 and ONE+)
+
+If **AAPS** connects to a Dexcom G7 or ONE+ sensor itself (BG source **Dexcom G7 / ONE+**, from **AAPS** 4.1), the watch can also read the sensor itself. The watch face then keeps showing glucose values when the phone is away. This needs Wear OS 3 or newer.
+
+You turn it on in **AAPS** on the phone, not on the watch. On the watch you only accept the pairing request and the permissions it asks for. While it is on, the watch menu **Status** has an entry **Direct to watch** that shows the connection to the sensor.
+
+See [Direct to watch](#DexcomG7-direct-watch) for the setup and the limits.
+
 (wear-os-watch-phone-communication)=
 
 ### Troubleshooting the **AAPS** watch- **AAPS** phone communication

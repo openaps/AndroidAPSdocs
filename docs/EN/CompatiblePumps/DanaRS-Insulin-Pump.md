@@ -37,6 +37,7 @@ _These instructions are for configuring the app and your pump if you have a Dana
   ![Dana-i/RS pump screen before pairing](../images/v4/Pumps/dana_i_rs_pump_screen.png)
 
 * On the pump screen, tap **Pairing**. **AAPS** scans for nearby pumps.
+* The scan stops after 30 seconds and then says **Scan finished. Tap your device in the list.** If the list is empty, **AAPS** tells you why: **No device found. Keep it near the phone and scan again.**, **Bluetooth is off. Turn it on and scan again.** or **AAPS may not use Bluetooth. Allow it in the phone settings and scan again.** Fix the problem and tap **Scan again**.
 * Tap the entry for your pump in the list. If your phone still has an old Bluetooth pairing with this pump (for example after the pump was unpaired on the pump itself, or paired with another phone), **AAPS** removes it first and starts a new pairing. You do not need to remove the pump in the Android Bluetooth settings.
 
   ![The Pairing screen listing a Dana pump found by the scan](../images/DanaRS_i_Pairing.png)
@@ -115,6 +116,16 @@ _These instructions are for configuring the app and your pump if you have a Dana
 * Move down to "14. EXIT" and press OK to exit.
 
   ![DanaRS Exit](../images/DanaRSPW_07_Exit.png)
+
+(DanaRS-Insulin-Pump-pump-alarms)=
+## Pump alarms
+
+In **AAPS** 4.1 the alarms that the pump sends to the phone are **AAPS** alerts, for example **Occlusion**, **Empty reservoir**, **Pump Battery Discharged**, **Low Battery**, **Pump Error** or **Daily max**. This is the same for DanaR, DanaRS, Dana-i and Dana-i2. Under **Settings** > **Alerts** > **Alert kinds** you choose how each kind of alert rings on this phone: **Ring**, **Vibrate**, **Silent** or **Off**. An alert that affects insulin delivery cannot be set to **Silent** or **Off**. See [Alerts and alarms](#alerts-alert-kinds).
+
+* **AAPS** cannot confirm an alarm on the pump. Answer the alert in **AAPS**, and confirm the alarm on the pump too. For a pump error the alert shows the error number, for example *Error code 2. Confirm the alarm on the pump too.*
+* **Bolus block**: the bolus block setting is turned on in the pump. **AAPS** cannot deliver insulin while it is active, so the loop gives no SMB either. Turn bolus block off in the pump settings. The alert ends when the pump no longer reports it.
+* **Approaching insulin daily limit**: the alert shows how much insulin was given today and the most the pump gives in one day, for example *23.50 U of 25 U today*.
+* **Large time difference**: the pump clock is off by more than 1.5 hours. Set the time on the pump.
 
 (DanaRS-Insulin-Pump-dana-rs-specific-errors)=
 ## Dana RS specific errors

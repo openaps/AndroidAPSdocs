@@ -131,21 +131,4 @@ If an app is revoked you will need to scroll down until you see the list of revo
 
 ## Android 15 Frequent Bluetooth connection problems
 
-After upgrading Android or moving to a recent phone, **AAPS** frequently loses Bluetooth connection to the pump. The problem disappears temporarily when restarting the phone. If you use an **Omnipod DASH** and your phone runs Android 15, turning on the **Bluetooth bonding** setting may help improve the stability of the Bluetooth connection. To turn it on:
-
-```{admonition} Android 16
-:class: warning
-Only turn on **Bluetooth bonding** on Android 15, and only if you experience connectivity issues. DO NOT turn on bonding on Android 16.
-```
-
-1. Open the [Dash settings](#omnipod-dash-settings): open the DASH pump screen with **Manage** > **Pump** and press the **Settings** (gear) icon in the top-right corner.
-
-   ![The DASH pump screen](../images/v4/Pumps/dash_pump_screen.png)
-
-2. Open the **Advanced Settings** section and turn on **Bluetooth bonding**.
-
-   ![Bluetooth bonding in the Advanced Settings section](../images/v4/Pumps/dash_settings_advanced.png)
-
-3. If the phone shows a pairing request, accept it.
-
-4. Restart your phone.
+Earlier **AAPS** versions had a **Bluetooth bonding** setting for **Omnipod DASH**, as a workaround for frequent connection losses on Android 15. The setting was removed in **AAPS** 4.1, because it is no longer needed: see [Bluetooth bonding](#omnipod-dash-advanced-settings).
