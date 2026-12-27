@@ -16,7 +16,7 @@ Je hoeft niet elke keer met de hand meerdere dingen te veranderen als een bekend
 
 - **Profiel wissel** — wissel van profiel en/of verander het met een percentage (bijv. 70 %).
 - **Tijdelijk streefdoel** — stel een tijdelijk streefdoel in (bijv. *Activiteit*, *Eet Binnenkort* of een eigen waarde).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB aan/uit** — zet super-microbolussen aan of uit zolang de scène actief is. De scène verandert je instelling **Sta SMB toe** niet: zolang de scène loopt, beslist de scène, en de instelling geldt weer als de scène eindigt.
 - **Loopmodus** — verander de bedrijfsmodus (bijv. naar een voorzichtigere modus).
 - **Careportal-notitie** — sla een gebeurtenis op (bijv. *Sport*, *Ziekte*), zodat deze in de grafiek en in Nightscout te zien is.
 
@@ -63,7 +63,7 @@ Ga door de stappen met **Volgende**/**Terug**: *Profiel wissel*, *Tijdelijk stre
 
 Elke stap begint met een korte uitleg van wat de actie doet. Zo zien de stappen eruit, hier met het sjabloon *Beweging/sport*:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Tijdelijk streefdoel** — voer de streefwaarde in. De knoppen **Streefdoel overnemen uit** eronder kopiëren het streefdoel van een van je voorinstellingen voor tijdelijke streefdoelen. De scène houdt zijn eigen waarde: als je de voorinstelling later wijzigt, verandert de scène niet.
 
 ![De stap Tijdelijk streefdoel](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@ Bij een scène zonder vervolg hoef je alleen te bevestigen:
 
 Als je een scène beëindigt, worden de wijzigingen die hij heeft gedaan **teruggedraaid** (bijvoorbeeld de profielwissel en het tijdelijk streefdoel die hij heeft gestart). Het venster **Beëindig scène** toont wat ongedaan wordt gemaakt, bijvoorbeeld *Tijdelijk streefdoel annuleren*, *Profielwijziging terugdraaien*, *SMB heractiveren* of *Tijdelijke loopmodus annuleren*. Careportal-invoer die de scène heeft gemaakt, blijft staan: het venster zegt dan *CarePortal-vermeldingen worden niet teruggedraaid*. De bevestiging vraagt *Scène "..." beëindigen en de wijzigingen ongedaan maken?* en toont wat ongedaan wordt gemaakt, één regel per wijziging: bijvoorbeeld *Tijdelijk streefdoel annuleren*, *Profielwijziging terugdraaien*, *SMB heractiveren* of *Tijdelijke loopmodus annuleren*. Careportal-notities blijven staan: de lijst eindigt dan met *CarePortal-vermeldingen worden niet teruggedraaid*. Je krijgt dezelfde bevestiging, of je de scène nu beëindigt via de banner op het hoofdscherm of via het scherm Scènes.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Zolang een scène actief is, blijft het scherm **Scènes** van de navigatie onderaan beschikbaar om een andere scène te starten:
 
 ![Het scherm Scènes terwijl een scène actief is](../images/v4/Scenes/scenes_sheet_active.png)
 
 Als de tijdsduur vanzelf afloopt, worden de wijzigingen direct teruggedraaid en verandert de banner in **Scène beëindigd** met een knop **Negeren**. Negeren haalt alleen de banner van het scherm — de scène zelf is al voorbij. Automatiseringsregels en een vervolgscène gaan dus door zonder hierop te wachten.
 
 (scenes-change-running)=
-### Changing the running scene
+### De lopende scène wijzigen
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Je hoeft een scène niet te beëindigen om hem aan te passen. Zolang een scène loopt, toont een kaart bovenaan het scherm **Scènes** wat hij nu doet: het **profielpercentage**, het **streefdoel**, **SMB** en de **eind**tijd. Om het scherm te openen, tik je op **Scènes** in de navigatie onderaan of tik je op de scènebanner op het hoofdscherm.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Wijzig een waarde met **−** en **+**. Het profielpercentage verandert in stappen van 5. Een gewijzigde waarde wordt in de accentkleur getoond.
+- Tik op **Toepassen**. Net als bij het starten van een scène krijg je een bevestiging die de wijziging opsomt voordat er iets wordt toegepast.
+- **Einde** beëindigt de scène.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+Een waarde die de scène niet instelt, toont wat nu geldt. Als je hem wijzigt, wordt hij deel van de scène en eindigt hij samen met de scène. Een scène zonder einde toont *Totdat de scène wordt beëindigd*: het einde kan niet worden verplaatst. Het einde wijzigen stuurt niets nieuws naar de pomp; een vervolgscène schuift mee met het nieuwe einde.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### De scène Actief
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Als er geen scène loopt, heet de kaart bovenaan het scherm **Scènes** **Actief** (*Het profielpercentage, het streefdoel of SMB tijdelijk aanpassen*). Tik erop om hem te openen, stel de gewenste waarden en de eindtijd in en tik daarna op **Start**. Dit start een scène die alleen uit deze waarden bestaat:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Hij wordt niet opgeslagen in je lijst met scènes.
+- Hij heeft altijd een einde. De kaart stelt één uur vanaf nu voor; verplaats het einde zoals je nodig hebt.
+- Zodra hij loopt, gedraagt hij zich als elke andere scène: je kunt hem wijzigen of beëindigen vanaf dezelfde kaart.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+Door de scène Actief is de knop **Scènes** van de navigatie onderaan er ook als je nog geen scène hebt gemaakt.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Wat je niet kunt wijzigen zolang een scène loopt
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+Een lopende scène is de eigenaar van het tijdelijke streefdoel en het profiel, zodat het einde van de scène kan terugdraaien wat de scène heeft ingesteld. Zolang een scène loopt:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Een losse **profielwissel** of een los **tijdelijk streefdoel** wordt geweigerd, met de melding *Scène "…" is actief. Wijzig de instelling in de scène of beëindig de scène eerst.* Dit is hetzelfde vanaf de telefoon, **AAPSClient**, SMS-opdrachten en het horloge. Wijzig in plaats daarvan de waarde in de scène (zie hierboven), of beëindig de scène.
+- Op het hoofdscherm opent een tik op het profiel of op het streefdoel het scherm **Scènes** in plaats van het scherm Profiel of Tijdelijk streefdoel.
+- Een tijdelijk streefdoel **Hypo** is altijd toegestaan, en het beëindigen ervan ook. Zolang een tijdelijk streefdoel Hypo loopt, opent het streefdoel op het hoofdscherm zoals gewoonlijk het scherm Tijdelijk streefdoel.
+- Een bolus met een tijdelijk streefdoel *Eet binnenkort* wordt nog steeds gegeven. Alleen het tijdelijke streefdoel wordt weggelaten, en de bevestiging zegt *Tijdelijk streefdoel niet ingesteld: scène ‘…’ is actief*.
+- [Autotune](../AdvancedOptions/Autotune.md) houdt zijn afgestemde profiel, maar wacht met de profielwissel tot de scène is geëindigd.
+- De **loopmodus** en de instelling **Sta SMB toe** zijn niet vergrendeld. Onder **Sta SMB toe** vertelt een opmerking je wanneer een scène over SMB beslist, bijvoorbeeld *Scène Sport schakelt SMB uit. Deze instelling wordt bij het beëindigen van de scène teruggezet.* Als een scène SMB uitzet, zegt het loopresultaat *SMB is uitgeschakeld door scène …*. Een scène kan SMB ook aanzetten, maar je leerdoelen, je pomp, de loopmodus en max IOB kunnen SMB nog steeds verbieden.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 Je hoeft een scène niet met de hand te starten — **Automatisering** kan dat voor je doen. Als je een actie toevoegt aan een automatiseringsregel (**Beheren → Automatisering**), heeft de actiekiezer een categorie **Scènes**:
 
 - **Scène uitvoeren** — activeer een scène als de triggers van de regel afgaan (bijvoorbeeld op een vaste tijd, als je ergens aankomt, of als de glucose over een grens gaat).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Stop scène** — beëindig een scène voordat de duur afloopt, bijvoorbeeld als je een plaats verlaat. De actie beëindigt de geselecteerde scène alleen als dat de scène is die nu loopt, en start de vervolgscène niet.
 - **Scène inschakelen** / **Scène uitschakelen** — maak een scène beschikbaar (of niet beschikbaar) zonder hem te activeren.
 
 ![De acties “Scènes” in de actiekiezer van Automatisering](../images/v4/Scenes/automation_scene_action.png)
 
 Automatisering kan ook **reageren op** een scène: in de lijst met triggers staat een trigger **Scène**. Zo kan een regel alleen werken terwijl een bepaalde scène actief is. Samen met de **eindactie** van een scène (terugdraaien, melden of doorgaan in een andere scène) kunnen scènes zo automatisch beginnen, op elkaar volgen en eindigen.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Zolang een scène loopt, worden de Automatisering-acties die een tijdelijk streefdoel starten of stoppen, het profiel wisselen of het profielpercentage wijzigen niet uitgevoerd, omdat de scène de eigenaar van deze waarden is. Om één regel van de ene scène naar de volgende te laten wisselen, of na een scène een tijdelijk streefdoel in te stellen, zet je **Stop scène** als eerste in de lijst met acties van de regel — zie [de volgorde van de acties](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 De **scène die nu actief is, wordt gesynchroniseerd** met al je gekoppelde apparaten — activeer hem op één telefoon en de andere tonen hem ook.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Zie [Master ↔ Client besturing](../RemoteFeatures/ClientMasterControl.md) voor hoe dat werkt.
+Een gekoppelde **client** (**AAPSClient**) kan ook een scène activeren, wijzigen of beëindigen, en de scène Actief starten: het verzoek wordt naar de **master** gestuurd. De master maakt de bevestiging en past die toe op zijn eigen toestand. Hiervoor is de [rol](#client-master-control-roles) *Verzorger* of hoger nodig, en dezelfde **AAPS**-versie op beide telefoons. Zie [Master ↔ Client besturing](../RemoteFeatures/ClientMasterControl.md) voor hoe dat werkt.
 
 (scenes-from-watch)=
 ### Vanaf een Wear OS-horloge
