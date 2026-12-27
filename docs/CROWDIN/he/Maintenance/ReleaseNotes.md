@@ -77,6 +77,7 @@ UpdateAaps3204.md
   - [פני שעון של המסך הראשי](#wearos-overview-watchface): פני שעון פשוטים שנראים כמו המסך הראשי בטלפון
   - פני השעון מוצגים ככרטיסים עם תצוגה מקדימה במסך **Wear** בטלפון ([פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface))
   - רכיב complication חדש **מכל** ([רכיבי complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **שינויים**
 
