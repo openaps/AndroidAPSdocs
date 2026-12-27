@@ -290,7 +290,7 @@ Pokud v **Profilu** děláte změny, ujistěte se, že upravujete správný **Pr
 
 **Pomocník s profilem je určen k tomu, aby vám pomohl s počátečním nastavením profilu vašeho dítěte. I když je založen na datech dvou různých nemocnic, vždy jeho výsledky konzultujte s vaším lékařem, než je použijete jako hotový profil!**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
+Pomocník s profilem nabízí datové sady dětských pacientů do 18 let ze dvou různých nemocnic, aby vám pomohly najít úvodní nastavení profilu. Pokud zadáte věk nad 18 let, použije se profil pro věk 18 let a na hmotnost se aplikace neptá: zadejte CDD.
 
 ![Pomocník profilu pro děti 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
