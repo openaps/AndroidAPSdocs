@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 При помпата Insight удълженият болус *не е достъпен*, ако се използва [емулация на TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+Докато удълженият болус е активен, кръгът работи в режим **Отворен кръг** (главният екран показва **Отворен кръг** в полето с профила, а стрелката около кръгчето с КЗ става синя), а затвореният кръг се включва отново автоматично, когато удълженият болус приключи:
 
 ![Иконата Отворен кръг на главния екран, докато тече удължен болус](../images/extended_bolus_main_screen.png)
 
