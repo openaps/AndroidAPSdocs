@@ -62,7 +62,9 @@ AAPS שולט במשאבה ונותן אינסולין. בהתאם לרגולצ�
     * [הורמונים ו-Autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (עותק בארכיון)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### איזה ציוד חירום מומלץ לקחת איתי?
 
@@ -304,9 +306,11 @@ AAPS שולט במשאבה ונותן אינסולין. בהתאם לרגולצ�
 
 פעולה זו מאפסת רק את הסיסמה הראשית. סיסמה או PIN להגדרות, לאפליקציה או לבולוס לא מתאפסים, אבל תמיד ניתן להשתמש בסיסמה הראשית במקומם.
 
-    {admonition} קובצי הגדרות ישנים
-    :class: warning
-    קובצי הגדרות שיוצאו עם הסיסמה הראשית הישנה ניתן לייבא רק עם הסיסמה הישנה הזו.
+```{warning}
+**קובצי הגדרות ישנים**
+
+קובצי הגדרות שיוצאו עם הסיסמה הראשית הישנה ניתן לייבא רק עם הסיסמה הישנה הזו.
+```
 
 (FAQ-where-are-settings-files)=
 
