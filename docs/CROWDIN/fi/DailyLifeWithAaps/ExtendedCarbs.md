@@ -81,7 +81,7 @@ Syötä **Insuliini**-määrä ja **Kesto**, napauta sitten alareunan vahvistusp
 
 Insight-pumpussa jatkettu bolus *ei ole käytettävissä*, jos käytössä on [TBR-emulointi](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+Kun jatkettu bolus on käynnissä, loop toimii **Open Loop** -tilassa (päänäkymän profiilipainikkeessa näkyy **Open Loop**, ja verensokeriympyrän ympärillä oleva nuoli muuttuu siniseksi), ja closed loop kytketään automaattisesti takaisin päälle, kun jatkettu bolus päättyy:
 
 ![Open Loop -kuvake päänäkymässä jatketun boluksen aikana](../images/extended_bolus_main_screen.png)
 
