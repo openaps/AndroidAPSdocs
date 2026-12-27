@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # 主端 ↔ 用戶端控制
 
 從 **AAPS** 4 版開始，執行 **AAPSClient** 的跟隨手機不只能透過 Nightscout *通報*治療資料：與主手機**配對**後，便能傳送**簽章指令**。主手機（**主控端**）會檢查、確認並執行這些指令，包括透過主控端的幫浦**注射胰島素**。
