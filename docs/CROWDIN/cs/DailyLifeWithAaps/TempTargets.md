@@ -92,20 +92,25 @@ Obrazovka má tři části:
 
 Výběrem karty předvolby se její **cíl** a **trvání** načtou do editoru.
 
-```{admonition} Vestavěné a vlastní předvolby :class: note Vestavěné předvolby – **Před jídlem**, **Aktivita** a **Hypoglykémie** – existují vždy a **nelze je smazat** (jejich hodnoty ale můžete změnit a uložit). Všechny předvolby, které si vytvoříte sami, jsou **vlastní** a můžete je libovolně upravovat nebo mazat.
+```{note}
+**Vestavěné a vlastní předvolby**
 
-    <br />### Aktivace dočasného cíle
-    
-    Přejeďte na požadovanou předvolbu (její hodnoty se načtou do editoru), případně v editoru upravte **cíl**/**trvání** a pak klepněte na **▶ Aktivovat**. Než se cokoli spustí, zobrazí se potvrzení s přesným cílem, trváním a důvodem:
-    
-    ![Potvrzení aktivace](../images/v4/TempTarget/TempTarget8.png)
-    
-    Po potvrzení se dočasný cíl spustí ihned (nebo ve zvoleném čase **Aktivace**) a běží po nastavenou **dobu trvání**.
-    
-    ```{admonition} Úprava čísel je jednorázová – předvolbu nemění
-    :class: important
-    **Cíl** a **trvání** v editoru jsou hodnoty, které tlačítko **Aktivovat** použije *právě teď*. Pokud je změníte, je tato změna **dočasná**: platí jen pro tuto aktivaci a **nemění uloženou předvolbu**. Díky tomu můžete DC „upravit a aktivovat“ jen jednorázově (například dnes aktivovat *Aktivitu* s trochu jiným cílem), aniž byste předvolbu trvale změnili.
-    
+Vestavěné předvolby – **Před jídlem**, **Aktivita** a **Hypoglykémie** – existují vždy a **nelze je smazat** (jejich hodnoty ale můžete změnit a uložit). Všechny předvolby, které si vytvoříte sami, jsou **vlastní** a můžete je libovolně upravovat nebo mazat.
+```
+
+### Aktivace dočasného cíle
+
+Přejeďte na požadovanou předvolbu (její hodnoty se načtou do editoru), případně v editoru upravte **cíl**/**trvání** a pak klepněte na **▶ Aktivovat**. Než se cokoli spustí, zobrazí se potvrzení s přesným cílem, trváním a důvodem:
+
+![Potvrzení aktivace](../images/v4/TempTarget/TempTarget8.png)
+
+Po potvrzení se dočasný cíl spustí ihned (nebo ve zvoleném čase **Aktivace**) a běží po nastavenou **dobu trvání**.
+
+```{important}
+**Úprava čísel je jednorázová – předvolbu nemění**
+
+**Cíl** a **trvání** v editoru jsou hodnoty, které tlačítko **Aktivovat** použije *právě teď*. Pokud je změníte, je tato změna **dočasná**: platí jen pro tuto aktivaci a **nemění uloženou předvolbu**. Díky tomu můžete DC „upravit a aktivovat“ jen jednorázově (například dnes aktivovat *Aktivitu* s trochu jiným cílem), aniž byste předvolbu trvale změnili.
+```
 
 ### Uložení změn do předvolby
 
@@ -154,13 +159,17 @@ Nejrychlejší způsob je klepnout na **štítek cíle** na hlavní obrazovce (u
 
 Tím se otevře výše popsaná obrazovka **Dočasný cíl** – přejeďte na předvolbu a klepněte na **▶ Aktivovat**. Stejná obrazovka je dostupná také přes **Spravovat** → **Dočasný cíl**.
 
-(TempTargets-carbs-dialog)= Při zadávání sacharidů nemusíte obrazovku **Dočasný cíl** vůbec otevírat: **dialog Sacharidy** (**Ošetření** → **Sacharidy**) má nahoře přepínače **Spustit dočasný cíl Hypoglykémie**, **Spustit dočasný cíl Před jídlem** a **Spustit dočasný cíl Aktivita**. Když jeden zapnete, aktivuje se odpovídající předvolba spolu se zadáním sacharidů:
+(TempTargets-carbs-dialog)=
+
+Při zadávání sacharidů nemusíte obrazovku **Dočasný cíl** vůbec otevírat: **dialog Sacharidy** (**Ošetření** → **Sacharidy**) má nahoře přepínače **Spustit dočasný cíl Hypoglykémie**, **Spustit dočasný cíl Před jídlem** a **Spustit dočasný cíl Aktivita**. Když jeden zapnete, aktivuje se odpovídající předvolba spolu se zadáním sacharidů:
 
 ![Přepínače DC v dialogu Sacharidy](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatický DC Hypoglykémie
-    :class: note
-    Pokud otevřete **dialog Sacharidy**, když je vaše glykémie pod 72 mg/dl (4 mmol/l), **AAPS** za vás předem zapne přepínač **Spustit dočasný cíl Hypoglykémie** (pokud už neběží vyšší dočasný cíl s delší zbývající dobou trvání).
+```{note}
+**Automatický DC Hypoglykémie**
+
+Pokud otevřete **dialog Sacharidy**, když je vaše glykémie pod 72 mg/dl (4 mmol/l), **AAPS** za vás předem zapne přepínač **Spustit dočasný cíl Hypoglykémie** (pokud už neběží vyšší dočasný cíl s delší zbývající dobou trvání).
+```
 
 (TempTargets-change-preset-defaults)=
 
