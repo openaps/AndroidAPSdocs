@@ -16,13 +16,13 @@
 
 ![Android 小部件选择器中的 AAPS 小部件](../images/widgets/widget_picker_aaps.png)
 
-| 小部件                       | 默认大小  | 显示内容                                                                                                                                                                                                                                                            |
-| ------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **AAPS 小部件**              | 5 × 2 | The [status block](#aaps-screens-profile--target) of the main screen: the profile pill, the BG circle with the running mode drawn around it, IOB and COB as big numbers, and the chips under them. Icons, colours and words are the same as on the main screen. |
-| **AAPS 血糖圆环**             | 2 × 2 | The BG circle of the main screen: a ring in the BG colour, the trend, the delta, the BG value and the time since the last reading, with the running mode drawn around the circle.                                                                               |
-| **AAPS 小**                | 2 × 2 | 配置文件名称、带趋势箭头的血糖、距上次读数的时间、增量、IOB 和 COB。                                                                                                                                                                                                                          |
-| **AAPS 血糖 + IOB+COB（紧凑）** | 4 × 1 | 一行显示血糖和趋势箭头、IOB 和 COB。                                                                                                                                                                                                                                          |
-| **AAPS 血糖图表**             | 3 × 1 | 血糖值，以及最近读数的小图表。                                                                                                                                                                                                                                                 |
+| 小部件                       | 默认大小  | 显示内容                                                                                                        |
+| ------------------------- | ----- | ----------------------------------------------------------------------------------------------------------- |
+| **AAPS 小部件**              | 5 × 2 | 主界面的[状态区](#aaps-screens-profile--target)：配置文件栏、周围画有运行模式的血糖圆圈、以大号数字显示的 IOB 和 COB，以及它们下方的标签。图标、颜色和文字与主界面上的相同。 |
+| **AAPS 血糖圆环**             | 2 × 2 | 主界面上的血糖圆圈：一个血糖颜色的圆环、趋势、增量、血糖值以及距上次读数的时间，圆圈周围画有运行模式。                                                         |
+| **AAPS 小**                | 2 × 2 | 配置文件名称、带趋势箭头的血糖、距上次读数的时间、增量、IOB 和 COB。                                                                      |
+| **AAPS 血糖 + IOB+COB（紧凑）** | 4 × 1 | 一行显示血糖和趋势箭头、IOB 和 COB。                                                                                      |
+| **AAPS 血糖图表**             | 3 × 1 | 血糖值，以及最近读数的小图表。                                                                                             |
 
 主屏幕上的 **AAPS 小部件**、**血糖圆环** 和 **小** 小部件：
 
