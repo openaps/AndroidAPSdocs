@@ -79,7 +79,7 @@ Isso pode acontecer porque:
 - Atividade / exercício depois da refeição anterior.
 - O I:C precisa de ajuste.
 - A refeição é absorvida mais devagar do que a absorção mínima de carboidratos (veja [Sensibilidade aos carboidratos - Oref1](#cob-calculation-oref1)).
-- O valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) está errado (o padrão é 8 com SMB, 3 com AMA).
+- O valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) está errado (o padrão é 8, usado somente com **Sensibilidade Oref1**).
 
 
 ## Correção manual dos carboidratos inseridos
