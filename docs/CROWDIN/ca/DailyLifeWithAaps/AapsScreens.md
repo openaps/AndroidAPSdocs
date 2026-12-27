@@ -82,11 +82,23 @@ Els colors dels modes de funcionament:
 5. Vermell, amb un símbol de pausa = llaç suspès (en pausa temporal, però es dona la insulina basal) - el temps que queda es mostra a la píndola
 6. Gris, amb un símbol de pausa = bomba desconnectada (temporalment no es dona gens d'insulina) - el temps que queda es mostra a la píndola
 
-En llaç tancat, un petit triangle a l'extrem inferior de la fletxa que envolta el cercle de glucèmia mostra l'estat dels [SMB](#Open-APS-features-super-micro-bolus-smb). És el mateix triangle que el dels SMB al gràfic:
+(aaps-screens-smb-triangle)=
 
-* triangle **ple**: SMB està activat i es pot donar ara
-* triangle **només amb el contorn**: SMB està activat a la vostra configuració, però alguna cosa no el permet ara (per exemple, un objectiu encara no assolit o una bomba que no pot donar SMB)
-* **cap** triangle: SMB està desactivat
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). És el mateix triangle que el dels SMB al gràfic:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 Toqueu el **cercle de glucèmia**, o el mode de funcionament al començament de la píndola, per obrir el diàleg del llaç. El contingut del diàleg depèn de l'estat actual:
 
