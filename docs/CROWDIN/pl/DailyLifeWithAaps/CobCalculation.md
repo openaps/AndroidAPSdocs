@@ -36,9 +36,9 @@ Niewchłonięte węglowodany są usuwane po określonym czasie:
 Powyższy zrzut ekranu pochodzi ze starszej wersji **AAPS** — w **AAPS** 4 wykresy wyglądają nieco inaczej, ale wykres **COB** pokazuje te same informacje.
 ```
 
-With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+W Oref1 **AAPS** co 5 minut odejmuje od COB co najmniej [min_5m_carbimpact](#Preferences-min_5m_carbimpact). COB posiłku spada więc do zera najpóźniej po czasie: węglowodany × współczynnik wrażliwości na węglowodany ÷ min_5m_carbimpact × 5 minut.
 
-For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
+Na przykład przy 15 g węglowodanów, współczynniku wrażliwości na węglowodany 6,4 mg/dl na gram i min_5m_carbimpact równym 8 COB spada do zera najpóźniej po 15 × 6,4 ÷ 8 × 5 = 60 minutach. Jeśli posiłek wchłania się wolniej, niż wynika z tego obliczenia, COB pokazuje 0, zanim wszystkie węglowodany się wchłoną.
 
 ## Wrażliwość a węglowodany - WeightedAverage
 
@@ -46,7 +46,7 @@ Wchłanianie jest obliczane tak, aby po określonym czasie COB = 0:
 
 ![AAPS, Średnia ważona](../images/cob_aaps2_orange_II.png)
 
-With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
+We wtyczkach Wrażliwość AAPS i Wrażliwość ŚredniaWażona minimalne wchłanianie węglowodanów nie jest stałą wartością. **AAPS** dzieli węglowodany z każdego posiłku przez **Maks. czas wchłaniania**. Na przykład gdy **Maks. czas wchłaniania** wynosi 6 godzin, z 15 g węglowodanów ubywa co najmniej 2,5 g na godzinę.
 
 Jeśli zamiast wartości obliczonej z odchyleń **BG** używane jest minimalne wchłanianie węglowodanów (min_5m_carbimpact), na wykresie **COB** pojawia się pomarańczowa kropka.
 
@@ -78,8 +78,8 @@ Możliwe przyczyny:
 - Możliwe, że wprowadzono za dużo węglowodanów.
 - Aktywność / wysiłek fizyczny po poprzednim posiłku.
 - Trzeba dostosować I:C.
-- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
-- Wartość [min_5m_carbimpact](#Preferences-min_5m_carbimpact) jest błędna (domyślnie 8 z SMB, 3 z AMA).
+- Posiłek wchłania się wolniej, niż wynosi minimalne wchłanianie węglowodanów (zobacz [Wrażliwość a węglowodany - Oref1](#cob-calculation-oref1)).
+- Wartość [min_5m_carbimpact](#Preferences-min_5m_carbimpact) jest błędna (domyślnie 8, używane tylko z wtyczką **Wrażliwość Oref1**).
 
 
 ## Ręczna korekta wprowadzonych węglowodanów
