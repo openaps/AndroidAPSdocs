@@ -272,25 +272,25 @@
 
 * 无。当带有此动作的规则的条件为真时，**AAPS** 不会检查列表中位于其下方的规则。一旦其条件再次为假，下方的规则就会照常检查。把它添加到一条必须优先于其下方规则的规则中（请参阅[自动化的顺序](#Automations-the-order-of-the-automations-in-the-list-matters)）。
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**操作：** **运行情景**、**停止情景**、**开启情景**、**禁用情景**（在**情景**组中）
 
 **选项：**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* 选择要运行、停止、开启或禁用的[情景](Scenes.md)。
+* **停止情景**只有在所选情景是当前正在运行的情景时，才会结束它。如果正在运行的是另一个情景，则不会影响它；所选情景未在运行时，该规则会被跳过。情景的结束方式与您自己停止它时相同：它的后续情景不会启动。
+* [情景](Scenes.md)运行期间，临时目标和配置文件由该情景控制。此时，启动或停止临时目标、切换配置文件或更改配置文件百分比的动作都需要满足“没有情景正在运行”，除非在同一规则中，它们前面有一个**停止情景**动作。
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### 规则中动作的顺序
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+规则中的动作按列表的顺序运行。当规则有多个动作时，每个动作都有一个拖动手柄：按住它可向上或向下拖动该动作。
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+顺序会影响 **AAPS** 添加到规则中的**前置条件**。前面的动作可以结束后面的动作要求先结束的内容：
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* 先*停止临时目标*，再*启动临时目标*：临时目标正在运行时，该规则也会运行，因为第一个动作会结束它。
+* 先*停止情景*，再*运行情景*（或临时目标、配置文件动作）：第一个情景正在运行时，该规则也会运行。这样，一条规则就可以切换情景。
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+每次移动动作后，规则下方显示的前置条件都会随之更新。每个前置条件都会在其动作运行之前再次检查。如果前面的动作没有达到所需的条件，规则会在该处停止，[自动化的日志](#Automations-automation-logs)会说明原因，例如*已停止，当前不为真：临时目标不存在*。
 
 添加“操作”后，必须点击并调整默认值以更改为所需的数字。
 
@@ -380,7 +380,7 @@ The preconditions shown under the rule follow each move. Each precondition is ch
 
 注：所有导出操作均记录在护理记录中
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+该动作会一直等待，直到导出内容到达您选择的每个位置（本地、云存储或两者）。如果其中一个位置失败，该动作就会失败，消息会说明是哪一个，例如“*设置已导出到本地，但导出到云存储失败！*”。
 
 ### 无人值守导出模式：Pod激活触发导出​（仅限贴敷式胰岛素泵）
 
