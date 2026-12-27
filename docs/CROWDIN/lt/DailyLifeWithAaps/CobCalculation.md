@@ -22,6 +22,7 @@ Pavyzdžiui, jei naudotojo **profilio** **JIF** yra 100, o **IA** yra 5, naudoto
 
 Angliavandenių įsisavinimas taip pat apskaičiuojamas toliau aprašytais metodais, priklausomai nuo to, kuris jautrumo algoritmas pasirinktas naudotojo **AAPS**.
 
+(cob-calculation-oref1)=
 ## Jautrumas angliavandeniams — „Jautrumo nustatymo algoritmas Oref1“
 
 Neįsisavinti angliavandeniai yra nebeskaičiuojami po nustatyto laiko:
@@ -35,12 +36,17 @@ Neįsisavinti angliavandeniai yra nebeskaičiuojami po nustatyto laiko:
 Aukščiau pateikta ekrano kopija yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje grafikai atrodo šiek tiek kitaip, bet **AAO** grafikas rodo tą pačią informaciją.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Jautrumas angliavandeniams — „Jautrumas pagal svertinį vidurkį“
 
 Įsisavinimas apskaičiuojamas taip, kad praėjus nustatytam laikui AAO = 0:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Jei vietoj reikšmės, apskaičiuotos pagal **KG** nuokrypius, naudojamas minimalus angliavandenių įsisavinimas (min_5m_carbimpact), **AAO** grafike atsiranda oranžinis taškas.
 
@@ -72,7 +78,8 @@ Taip galėjo nutikti dėl šių priežasčių:
 - Galbūt naudotojas įvesdamas nurodė per didelį angliavandenių kiekį.
 - Aktyvumas / pratimai po prieš tai buvusio valgio.
 - Reikia pakoreguoti IA.
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- [min_5m_carbimpact](#Preferences-min_5m_carbimpact) reikšmė neteisinga (numatytoji reikšmė yra 8 su SMB, 3 su AMA).
 
 
 ## Įvestų angliavandenių koregavimas rankiniu būdu
