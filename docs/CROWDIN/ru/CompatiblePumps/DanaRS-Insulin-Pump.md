@@ -6,9 +6,10 @@
 
 * В помпе DanaRS/i/i2 приложение использует «BASAL A». Имеющиеся данные будут перезаписаны.
 
-    {contents} Содержание
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Возможности работы с AAPS
 
