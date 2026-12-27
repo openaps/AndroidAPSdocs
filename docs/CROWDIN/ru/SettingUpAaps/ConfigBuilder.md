@@ -14,12 +14,12 @@
 
 ![Меню слева вверху с пунктом «Конфигурация»](../images/v4/Configuration/configuration_menu.png)
 
-Модули разделены на **категории** — например, _Сглаживание_, _Калибровка_, _Модули чувствительности_, _APS_, _Связь_ и _Общее_. Each category is a card. The category name is a small label at the top of the card, and each **enabled** plugin has its own line in large text under it (e.g. _APS → OpenAPS SMB_). When more than three plugins are enabled, a **+N** line shows how many more there are. A category without an enabled plugin shows _None_.
+Модули разделены на **категории** — например, _Сглаживание_, _Калибровка_, _Модули чувствительности_, _APS_, _Связь_ и _Общее_. Каждая категория – это карточка. Название категории – это маленькая подпись вверху карточки, а у каждого **включенного** модуля под ней своя строка крупным текстом (например, _APS → OpenAPS SMB_). Когда включено больше трех модулей, строка **+N** показывает, сколько их еще. Категория без включенного модуля показывает _Нет_.
 
-- Tap a **plugin's line** to open that plugin directly: its own screen, or its settings if it has no screen.
-- Tap the **swap button** of the card to open the category, where you switch plugins on or off.
+- Нажмите на **строку модуля**, чтобы сразу открыть этот модуль: его собственный экран или его настройки, если экрана у него нет.
+- Нажмите на **кнопку замены** на карточке, чтобы открыть категорию, где вы включаете и выключаете модули.
 
-The **Configuration** screen and the plugins open without your settings password. If your settings are [protected](#Preferences-settings-protection), the password is asked when you tap the swap button, because that is where plugins are switched.
+Экран **Конфигурация** и модули открываются без пароля настроек. Если ваши настройки [защищены](#Preferences-settings-protection), пароль запрашивается, когда вы нажимаете кнопку замены, потому что именно там переключаются модули.
 
 ![Экран «Конфигурация» со списком категорий модулей](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ The **Configuration** screen and the plugins open without your settings password
 
 Экран каждого модуля открывается одним из этих способов (вкладок и флажка с глазом из **AAPS** v3 больше нет, см. [Что изменилось в AAPS v4](#v4-changes)):
 
-- **Configuration** → tap the plugin's line in the card of its category, or open the category with the swap button and tap **Open plugin**,
+- **Конфигурация** → нажмите на строку модуля в карточке его категории или откройте категорию кнопкой замены и нажмите **Открыть модуль**,
 - панель **Управление** в нижней навигации, для экранов, которые вы используете чаще всего (Профиль, Настройки инсулина, Помпа, Автоматизация, Еда...),
 - кнопка [Быстрый запуск](../DailyLifeWithAaps/QuickLaunch.md), которую вы добавляете сами,
 - **строка поиска** на главном экране.
@@ -343,7 +343,7 @@ AAPS описывает ход действия инсулина математ�
 Вы можете посмотреть свою чувствительность на главном экране на [дополнительном графике](#AapsScreens-section-g-additional-graphs): выберите SENS% и смотрите на белую линию. Обратите внимание: чтобы определение чувствительности/[Autosens](#Open-APS-features-autosens) могло автоматически менять количество вводимого инсулина, вы должны быть на [Цели 8](#objectives-objective8). До достижения этой цели процент / линия Autosens на диаграмме отображается только для информации.
 
 ### Настройки усваиваемости
-**AAPS** has two settings for the minimum carb impact, each with its own default: **SMB min 5m carbs impact** (default 8) is used with **Sensitivity Oref1**, and **AMA min 5m carbs impact** (default 3) with the other sensitivity plugins. You do not need to change anything by hand when you change the sensitivity plugin or the algorithm. See [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Это значение используется только при пропусках в показаниях **CGM** или когда физическая нагрузка «съедает» весь рост глюкозы крови, по которому **AAPS** иначе уменьшал бы COB. В моменты, когда [усвоение углеводов](../DailyLifeWithAaps/CobCalculation.md) нельзя динамически рассчитать по реакции вашей крови, оно применяет к вашим углеводам снижение по умолчанию. По сути, это защитный механизм.
+With **Sensitivity Oref1**, the minimum carb impact is the fixed setting **SMB min 5m carbs impact** (default 8). With **Sensitivity AAPS** and **Sensitivity WeightedAverage**, **AAPS** calculates it from each meal and the **Absorption max time**. Вам не нужно ничего менять вручную, когда вы меняете модуль чувствительности или алгоритм. См. [min_5m_carbimpact](#Preferences-min_5m_carbimpact). В моменты, когда [усвоение углеводов](../DailyLifeWithAaps/CobCalculation.md) нельзя динамически рассчитать по реакции вашей крови, оно применяет к вашим углеводам снижение по умолчанию. По сути, это защитный механизм.
 
 (Config-Builder-aps)=
 ## Система ИПЖ
@@ -361,7 +361,7 @@ AAPS описывает ход действия инсулина математ�
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Экспериментальный алгоритм для опытных пользователей. Он появляется в списке только после прохождения целей.
 
-If switching from AMA to SMB algorithm, you do not need to change _min_5m_carbimpact_ by hand: the SMB setting is a separate one, with its own default of **8**. You find it in [Settings → Absorption settings](#Preferences-min_5m_carbimpact).
+При переходе с алгоритма AMA на SMB не нужно менять _min_5m_carbimpact_ вручную: настройка для SMB отдельная, со своим значением по умолчанию **8**. Она находится в разделе [Настройки → Настройки усваиваемости](#Preferences-min_5m_carbimpact).
 
 ## Замкнутый цикл
 
