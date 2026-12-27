@@ -11,7 +11,7 @@ Der physische Catridge-/Reservoirwechsel kann nicht über **AAPS** durchgeführt
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Anleitung zum Wechseln sowohl des Reservoirs als auch der Kanüle
 
-1. In **AAPS**, disconnect the pump: tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** for 1 hour. The arrow around the BG circle turns grey with a pause mark, and the profile pill shows that the pump is disconnected.
+1. Trenne die Pumpe in **AAPS**: Tippe auf dem Startbildschirm auf den BZ-Kreis, um den [AAPS-Modus](#AapsScreens-loop-status) zu öffnen, und wähle **Pumpe trennen** für 1 Stunde. Der Pfeil um den BZ-Kreis wird grau mit einem Pausenzeichen, und die Profil-Pille zeigt, dass die Pumpe getrennt ist.
 
 2. Wechsel das Insulinreservoir nun physisch: Koppel die Pumpe vom Körper ab und wechsel das Reservoir/Catridge und die Kanüle wie es die Anweisungen des Herstellers vorsehen.
 
@@ -51,7 +51,7 @@ Bei weniger eindeutigen Problemen mit der Insulinabgabe, _z. B._ Undichtigkeiten
 (pumps-cannulas-disconnecting)=
 ## Die Pumpe zum Duschen oder für Aktivitäten trennen
 
-Wenn Du Deine Pumpe zum Duschen, Baden und Schwimmen, Kontaktsport oder anderen Aktivitäten abnimmst, musst Du **AAPS** wissen lassen, dass kein Insulin geliefert wird. Nur so kann die IOB-Berechnung korrekt erfolgen. The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the main screen: tap the BG circle and select **Disconnect pump** with the duration you need. Dauert die Aktivität länger als geplant, öffne denselben Dialog erneut und wähle unter **Pumpe trennen** eine neue Dauer: Die Trennung wird verlängert, und die neue Dauer beginnt ab jetzt. Du musst die Pumpe vorher nicht wieder verbinden.
+Wenn Du Deine Pumpe zum Duschen, Baden und Schwimmen, Kontaktsport oder anderen Aktivitäten abnimmst, musst Du **AAPS** wissen lassen, dass kein Insulin geliefert wird. Nur so kann die IOB-Berechnung korrekt erfolgen. Die Pumpe lässt sich über den [AAPS-Modus](#AapsScreens-loop-status) auf dem Startbildschirm trennen: Tippe auf den BZ-Kreis und wähle **Pumpe trennen** mit der Dauer, die Du brauchst. Dauert die Aktivität länger als geplant, öffne denselben Dialog erneut und wähle unter **Pumpe trennen** eine neue Dauer: Die Trennung wird verlängert, und die neue Dauer beginnt ab jetzt. Du musst die Pumpe vorher nicht wieder verbinden.
 
 Da Du während der Pumpen-Trennung kein Insulin erhältst, solltest Du alle zwei Stunden wieder verbinden, um das fehlende Basalinsulin nachzuholen. Das kannst Du machen, indem Du Dich verbindest, die fehlenden Basalmengen (_z.B._ der letzten zwei Stunden) bolst, bevor Du Dich dann wieder trennst. Dies sollte helfen, einen schweren Insulinmangel zu vermeiden, der zu diabetischer Ketoazidose (DKA) führen könnte. Wenn es während der Aktivität unpraktisch ist, die Pumpe wieder anzukoppeln (Kanüle ist durch das Tragen eines Neoprenanzugs abgedeckt _usw._), dann kann eine Pen-Injektion auch eine Alternative sein. Diese manuelle Injektion kann in **AAPS** erfasst werden und muss nicht zum Zeitpunkt der Injektion erfasst werden (notiere Dir nur die Uhrzeit), denn Du kannst das Insulin beim erneuten Verbinden der Pumpe nachtragen und auf den tatsächlichen Zeitpunkt zurückdatieren.
 
