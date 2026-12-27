@@ -62,7 +62,9 @@ Há vários blogs com boas dicas para ajudar a compreender os aspetos práticos 
     * [Hormonas e autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (cópia arquivada)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Que equipamento de emergência devo levar comigo?
 
@@ -304,9 +306,11 @@ Se a bomba não for alcançada a tempo, nada muda: verifique a ligação à bomb
 
 Isto só repõe a senha mestre. Uma senha ou PIN das definições, da aplicação ou do bólus não é reposto, mas pode sempre usar a senha mestre em vez deles.
 
-    {admonition} Ficheiros de definições antigos
-    :class: warning
-    Os ficheiros de definições exportados com a senha mestre antiga só podem ser importados com essa senha antiga.
+```{warning}
+**Ficheiros de definições antigos**
+
+Os ficheiros de definições exportados com a senha mestre antiga só podem ser importados com essa senha antiga.
+```
 
 (FAQ-where-are-settings-files)=
 
