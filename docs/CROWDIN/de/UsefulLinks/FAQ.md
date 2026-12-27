@@ -46,7 +46,7 @@ Wenn Du mit der AAPS-Smartwatch-App Boli abgibst oder Einstellungen änderst, mu
 
 Wenn Du Deine Pumpe zum Duschen, Baden und Schwimmen, Sport oder anderen Aktivitäten abnimmst, musst Du AAPS wissen lassen, dass kein Insulin geliefert wird. Nur so kann die IOB-Berechnung korrekt erfolgen.
 
-The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Wie Du bei langen Trennungen einen Insulinmangel vermeidest, findest Du unter [Die Pumpe zum Duschen oder für Aktivitäten trennen](#pumps-cannulas-disconnecting).
+Die Pumpe lässt sich über den [AAPS-Modus](#AapsScreens-loop-status) auf dem AAPS-Startbildschirm trennen: Tippe auf den BZ-Kreis und wähle **Pumpe trennen** mit der Dauer, die Du brauchst. Dauert die Aktivität länger als geplant, tippe erneut darauf und wähle eine neue Dauer: Du musst die Pumpe vorher nicht wieder verbinden. Wie Du bei langen Trennungen einen Insulinmangel vermeidest, findest Du unter [Die Pumpe zum Duschen oder für Aktivitäten trennen](#pumps-cannulas-disconnecting).
 
 #### Empfehlungen basieren nicht auf einzelnem CGM-Wert
 
@@ -407,7 +407,7 @@ Das rote Warnzeichen an der Verknüpfung zur BZ-Quelle ist eine Sicherheitsfunkt
 
 Ein rotes Warnzeichen an der Verknüpfung zur BZ-Quelle in der unteren Leiste (das rote Dreieck älterer Versionen) bedeutet, dass doppelte Glukosewerte vorliegen und AAPS die Deltas nicht genau berechnen kann. Ein Closed Loop wird in den Modus **Unterbrechung bei niedrigem BZ (LGS)** umgeschaltet: Er senkt oder unterbricht weiterhin Deine Basalrate, um Dich vor Unterzuckerungen zu schützen, gibt aber kein Korrekturinsulin. Um die Warnung zu beseitigen, musst Du von jedem doppelten Wert einen Glukosewert löschen. Tippe auf die Verknüpfung, um den Bildschirm Deiner [BZ-Quelle](#aaps-screens-bg-source) zu öffnen: Der doppelte Wert ist rot hervorgehoben. Tippe lange auf eine Zeile, die Du löschen möchtest, hake von jeder doppelten Zeile eine an und tippe auf das Papierkorb-Symbol. Wenn es zu viele doppelte Glukosewerte geben sollte, muss eventuell die AAPS-Datenbank zurückgesetzt werden. In diesem Fall verlierst Du außerdem Statistiken, IOB, COB und das gewählte Profil.
 
-Wenn die Warnung verschwunden ist, kehrt AAPS nicht von selbst zum **Closed Loop** zurück. Tap the BG circle on the main screen and select **Closed Loop** again.
+Wenn die Warnung verschwunden ist, kehrt AAPS nicht von selbst zum **Closed Loop** zurück. Tippe auf dem Startbildschirm auf den BZ-Kreis und wähle wieder **Closed Loop**.
 
 Mögliche Ursache des Problems: xDrip und/oder NS, die nachträglich Glukosewerte eingetragen haben ('backfilling').
 
