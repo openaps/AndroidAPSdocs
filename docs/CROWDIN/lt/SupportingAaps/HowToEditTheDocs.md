@@ -156,7 +156,9 @@ Paveikslėliai yra anglų kalbos aplanke images, o į kitas kalbas Crowdin juos 
 
 Šiuo metu paveikslėlių neverčiame: paveikslėliuose turi būti **kuo mažiau teksto**, kad jie būtų suprantami ir anglų kalbos nemokantiems skaitytojams.
 
-(make-a-PR-image-size)= Naudokite tinkamo dydžio paveikslėlius, kad juos būtų galima perskaityti kompiuteryje, planšetėje ir telefone.
+(make-a-PR-image-size)=
+
+Naudokite tinkamo dydžio paveikslėlius, kad juos būtų galima perskaityti kompiuteryje, planšetėje ir telefone.
 
 - Tinklalapių ekrano nuotraukos turi būti ne platesnės kaip **1050 pikselių**.
 - Procesų diagramos turi būti ne platesnės kaip **1050 pikselių**.
@@ -191,6 +193,8 @@ Todėl gera praktika – pradėti failo pavadinimu, o po jo rašyti savo pasirin
 
 Naudokite tik mažąsias raides, o žodžius junkite brūkšneliais.
 
+Po pavadintos žymės palikite tuščią eilutę. Be jos Crowdin gali sujungti žymę su kita eilute, ir tada nuoroda išverstuose puslapiuose neveikia. Jei vienoje vietoje reikia dviejų žymių, tuščią eilutę palikite ir tarp jų.
+
 Tada savo rašomame tekste nurodykite šią žymę tokia nuoroda.
 
 - Vidinės nuorodos į pavadintas žymes tekste: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Be to, išsamiai informacijai galite pridėti suskleidžiamas pastabas, kad deta
 
 #### Pastabos
 
-    ```{admonition} Pastabos antraštė
-    :class: note
+Pastabą rašykite taip:
+
+    ```{note}
+    **Pastabos antraštė**
+    
     Tai pastaba.
     ```
     
 
-```{admonition} Pastabos antraštė :class: note Tai pastaba.
+Ji atrodo taip:
 
-    <br />#### Įspėjimai
-    
-    ````
-    ```{admonition} Įspėjimas
-    :class: warning
-    Tai įspėjimas.
-    
+```{note}
+**Pastabos antraštė**
 
-    ```{admonition} Įspėjimo antraštė 
-    :class: warning
+Tai pastaba.
+```
+
+#### Įspėjimai
+
+Įspėjimą rašykite taip:
+
+    ```{warning}
+    **Įspėjimo antraštė**
+    
     Tai įspėjimas.
     ```
     
-    #### Suskleidžiamos pastabos
-    
-    
 
-    {admonition} išsamesnė informacija besidomintiems skaitytojams
+Ji atrodo taip:
+
+```{warning}
+**Įspėjimo antraštė**
+
+Tai įspėjimas.
+```
+
+Taip pat galite naudoti `{tip}`, `{important}` ir `{danger}`.
+
+Antraštę rašykite pusjuodžiu šriftu pirmoje eilutėje langelio viduje, o ne eilutėje su atvirkštiniais apostrofais. Kai kuriuose senesniuose puslapiuose Crowdin sugadina langelį, kurio antraštė yra šalia atvirkštinių apostrofų, ir tada išverstas puslapis praranda savo išdėstymą.
+
+#### Suskleidžiamos pastabos
+
+Suskleidžiamą pastabą rašykite taip:
+
+    ```{admonition} išsamesnė informacija besidomintiems skaitytojams
     :class: dropdown
     
     Ši pastaba suskleista,
     todėl čia galite įrašyti ilgesnį tekstą,
     ir jis neužims daug vietos puslapyje.
+    ```
     
 
-````
-
-```{admonition} išsamesnė informacija besidomintiems skaitytojams :class: dropdown Ši pastaba suskleista, todėl čia galite įrašyti ilgesnį tekstą, ir jis neužims daug vietos puslapyje.
-
-```
+Nenaudokite suskleidžiamos pastabos senesniame puslapyje, jei po to nepatikrinsite išversto puslapio.
 
 ## Lentelės
 
