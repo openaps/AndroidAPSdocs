@@ -77,6 +77,7 @@ Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila
   - [Watchface Pregled](#wearos-overview-watchface): jednostavan Watchface koji izgleda kao Pregled na telefonu
   - Watchfaceovi su kartice s pretpregledom na zaslonu **Wear** na telefonu ([Watchface koji AAPS instalira](#wearos-aaps-v4-watchface))
   - Nova komplikacija **Spremnik** ([Komplikacije](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Promijenjeno**
 

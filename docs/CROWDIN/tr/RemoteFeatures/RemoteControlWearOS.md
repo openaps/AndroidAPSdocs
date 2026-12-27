@@ -206,7 +206,7 @@ AAPS aşağıdaki komplikasyonları sağlar. "Açar", **Komplikasyon Dokunma Eyl
 * **Bazal oranı** (`SHORT TEXT`, *Menü*'yü açar): geçerli bazal oranı.
 * **Bazal & AİNS** (`SHORT TEXT`, *Menü*'yü açar): ilk satırda aktif insülin, ikinci satırda bazal oranı.
 * **Bazal & Hedef** (`SHORT TEXT`, *Geçici Hedef* açar): ilk satırda hedef (geçici hedef çalışırken kalan süreyle birlikte), ikinci satırda bazal oranı.
-* **Hedef** (`SHORT TEXT`, *Geçici Hedef* açar): ilk satırda hedef ve geçici hedef çalışırken ikinci satırda kalan süresi.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **Bazal, AKRB & AİNS** (`SHORT TEXT`, *Menü*'yü açar): ilk satırda bazal oranı, ikinci satırda aktif karbonhidrat ve aktif insülin.
 
 **Döngü ve telefon**

@@ -55,11 +55,39 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 Rótulo no meio do [nada](#sandbox1-in-the-middle-of-nowhere) Este, ao contrário, é o rótulo para [](#sandbox1-this-is-another-test) e ele deve mostrar o seu nome
 
 Links com âncora:
-- [quanto tempo vai levar?](#preparing-how-long-will-it-take)
-- [Configurações do NSClient em Preferências](#Preferences-nsclient).
-- [linhas de previsão na VISÃO GERAL do AAPS](#aaps-screens-prediction-lines) para o nível de título 4
-- [Capturas de tela](../DailyLifeWithAaps/AapsScreens.md)
-- [Captura de tela do gráfico principal](#aaps-screens-main-graph) para o nível de título 3
-- [Recursos do OpenAPS](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
+- [how long will it take?](#preparing-how-long-will-it-take)
+- [NSClient settings in Preferences](#Preferences-nsclient).
+- [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4
+- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
+- [Screenshot main graph](#aaps-screens-main-graph) to header level 3
+- [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
 - [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
-- [seção de SMB nesta documentação](#Open-APS-features-super-micro-bolus-smb)
+- [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+
+(sandbox1-version-badges)=
+## Version badge test
+```{versionadded} 4.0
+```
+
+A badge with no text, directly under a heading.
+
+### Badge with text
+
+```{versionchanged} 4.0.2
+This sentence says what changed and must be translated.
+```
+
+Text after the badge.
+
+### Badges in a list
+
+- First item, no badge.
+- Second item, with a badge.
+```{versionadded} 3.4
+  ```
+
+- Third item, with a badge and text.
+
+  ```{versionchanged} 4.0.1
+  This sentence is inside a list item.
+  ```

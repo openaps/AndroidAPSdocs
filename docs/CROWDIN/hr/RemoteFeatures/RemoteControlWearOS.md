@@ -206,7 +206,7 @@ AAPS nudi sljedeće komplikacije. „Otvara“ znači što dodir radi kada je **
 * **Bazalna stopa** (`SHORT TEXT`, otvara *Izbornik*): trenutna bazalna stopa.
 * **BR & IOB** (`SHORT TEXT`, otvara *Izbornik*): aktivni inzulin u prvom retku, bazalna stopa u drugom.
 * **BR & cilj** (`SHORT TEXT`, otvara *Privremeni cilj*): cilj u prvom retku, s preostalim vremenom kada je aktivan privremeni cilj, i bazalna stopa u drugom.
-* **Cilj** (`SHORT TEXT`, otvara *Privremeni cilj*): cilj u prvom retku i, dok je aktivan privremeni cilj, njegovo preostalo vrijeme u drugom.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, COB & IOB** (`SHORT TEXT`, otvara *Izbornik*): bazalna stopa u prvom retku, aktivni ugljikohidrati i aktivni inzulin u drugom.
 
 **Petlja i telefon**

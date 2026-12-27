@@ -82,11 +82,23 @@
 5. 紅色並帶有暫停符號 = 循環已暫停（暫時暫停，但仍會輸注基礎胰島素）- 膠囊會顯示剩餘時間
 6. 灰色並帶有暫停符號 = 幫浦已中斷連線（暫時完全不輸注胰島素）- 膠囊會顯示剩餘時間
 
-在閉環模式中，血糖圓圈周圍箭頭下端的小三角形會顯示[微量注射](#Open-APS-features-super-micro-bolus-smb)（SMB）的狀態。這個三角形和圖表中的微量注射三角形相同：
+(aaps-screens-smb-triangle)=
 
-* **實心**三角形：微量注射已啟用，現在可以給藥
-* **空心**三角形：你的設定已啟用微量注射，但目前有因素不允許執行（例如尚未達成某個目標，或幫浦無法給予微量注射）
-* **沒有**三角形：微量注射已停用
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). 這個三角形和圖表中的微量注射三角形相同：
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 點選**血糖圓圈**或膠囊開頭的運作模式，即可開啟循環對話方塊。對話方塊的內容會依目前狀態而有所不同：
 

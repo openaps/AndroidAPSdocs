@@ -206,7 +206,7 @@ AAPS poskytuje tyto komplikace. „Otevře“ znamená, co udělá klepnutí, kd
 * **Bazál** (`SHORT TEXT`, otevře *Menu*): aktuální bazální dávka.
 * **Bazál & IOB** (`SHORT TEXT`, otevře *Menu*): na prvním řádku aktivní inzulín, na druhém bazální dávka.
 * **Bazál a cíl** (`SHORT TEXT`, otevře *Dočasný cíl*): na prvním řádku cíl, a když běží dočasný cíl, i zbývající čas; na druhém řádku bazální dávka.
-* **Cíl** (`SHORT TEXT`, otevře *Dočasný cíl*): na prvním řádku cíl a na druhém, když běží dočasný cíl, jeho zbývající čas.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **Bazál, COB & IOB** (`SHORT TEXT`, otevře *Menu*): na prvním řádku bazální dávka, na druhém aktivní sacharidy a aktivní inzulín.
 
 **Smyčka a telefon**

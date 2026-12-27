@@ -206,7 +206,7 @@ AAPS предоставляет дополнения, перечисленные
 * **Базальная скорость** (`SHORT TEXT`, открывает *Меню*): текущая базальная скорость.
 * **BR & IoB** (`SHORT TEXT`, открывает *Меню*): активный инсулин в первой строке, базальная скорость во второй.
 * **БС & Цель** (`SHORT TEXT`, открывает *Временную цель*): цель в первой строке, с оставшимся временем, если работает временная цель, и базальная скорость во второй.
-* **Цель** (`SHORT TEXT`, открывает *Временную цель*): цель в первой строке и, пока работает временная цель, ее оставшееся время во второй.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **База, актУг & актИнс** (`SHORT TEXT`, открывает *Меню*): базальная скорость в первой строке, активные углеводы и активный инсулин во второй.
 
 **Цикл и телефон**

@@ -77,6 +77,7 @@ El teléfono principal ya no toma tratamientos, objetivos temporales, cambios de
   - [Esfera de reloj de resumen](#wearos-overview-watchface): una esfera sencilla que se parece a la pantalla principal del teléfono
   - Las esferas son tarjetas con una vista previa en la pantalla **Reloj** del teléfono ([la esfera que instala AAPS](#wearos-aaps-v4-watchface))
   - Nueva complicación **Reservorio** ([Complicaciones](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Modificado**
 

@@ -99,10 +99,10 @@
 
 Τι δείχνει:
 
-- **Ο κύκλος BG** της επισκόπησης: η τιμή γλυκόζης, η διαφορά (delta), η ηλικία της μέτρησης και η τάση. Το βέλος του τρόπου λειτουργίας και η ένδειξη SMB βρίσκονται πάνω στον δακτύλιο, όπως στο τηλέφωνο.
+- **Ο κύκλος BG** της επισκόπησης: η τιμή γλυκόζης, η διαφορά (delta), η ηλικία της μέτρησης και η τάση. Το βέλος του τρόπου λειτουργίας και η ένδειξη SMB βρίσκονται πάνω στον δακτύλιο, όπως στο τηλέφωνο. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - **IOB** και **COB** κάτω από τον κύκλο. Οι υδατάνθρακες που καταχωρίσατε για αργότερα εμφανίζονται στη θέση του ονόματος **COB**, για παράδειγμα «32 g αργότερα».
 - **Ινσουλίνη τώρα**: μία γραμμή για το τι κάνει το κύκλωμα με την ινσουλίνη τώρα. Δείχνει τον προσωρινό βασικό ρυθμό σε % και το τελευταίο SMB. Όσο το κύκλωμα δεν λειτουργεί (σε αναστολή, αποσυνδεδεμένο ή απενεργοποιημένο), δείχνει τον χρόνο που απομένει. Για έναν τρόπο λειτουργίας χωρίς λήξη δείχνει το όνομα του τρόπου.
-- **Δύο πλευρικές μπάρες** στην άκρη της οθόνης. Από προεπιλογή, η αριστερή μπάρα δείχνει την μπαταρία του τηλεφώνου με το **AAPS** και η δεξιά μπάρα δείχνει την ινσουλίνη που απομένει στη δεξαμενή.
+- **Δύο πλευρικές μπάρες** στην άκρη της οθόνης. Από προεπιλογή, η αριστερή μπάρα δείχνει την μπαταρία του τηλεφώνου με το **AAPS** και η δεξιά μπάρα δείχνει την ινσουλίνη που απομένει στη δεξαμενή. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 Ένα πάτημα ανοίγει τη σχετική οθόνη της εφαρμογής του ρολογιού:
 
@@ -116,7 +116,31 @@
 
 Αυτά είναι τα πατήματα όταν η **Ενέργεια Αφής Επιπλοκής** έχει μείνει στο **Προεπιλογή**, δείτε [Ρυθμίσεις για τις επιπλοκές](#WearOsSmartwatch-complication-settings). Όσο ο **Έλεγχος από ρολόι** είναι ανενεργός στο τηλέφωνο, το βέλος του τρόπου λειτουργίας, η IOB και οι COB ανοίγουν το κύριο μενού.
 
-**Πλευρικές μπάρες.** Πατήστε παρατεταμένα το watchface, πατήστε **Προσαρμογή** (Customize) και διαλέξτε μια πηγή δεδομένων για το **Αριστερά του κύκλου** και το **Δεξιά του κύκλου**. Μια πλευρική μπάρα δείχνει μια επιπλοκή που έχει μετρητή, όπως [Μπαταρία uploader/τηλεφώνου ή Δεξαμενή](#Watchfaces-complications). Ένας μετρητής του ίδιου του ρολογιού, για παράδειγμα η μπαταρία του ρολογιού, λειτουργεί επίσης. Μόνο οι δύο πλευρικές μπάρες μπορούν να αλλάξουν. Τα υπόλοιπα μέρη του watchface είναι σταθερά.
+(wearos-overview-watchface-side-bars)=
+
+**Πλευρικές μπάρες.** Πατήστε παρατεταμένα το watchface, πατήστε **Προσαρμογή** (Customize) και διαλέξτε μια πηγή δεδομένων για το **Αριστερά του κύκλου** και το **Δεξιά του κύκλου**. Μόνο οι δύο πλευρικές μπάρες μπορούν να αλλάξουν. Τα υπόλοιπα μέρη του watchface είναι σταθερά.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **Οθόνη πάντα ενεργή.** Η οθόνη πάντα ενεργή δείχνει την ώρα και τον ίδιο κύκλο BG, πιο αχνό, με τη μέτρηση σε λευκό. Δύο διακόπτες στον επεξεργαστή watchface του ρολογιού εμφανίζουν ή κρύβουν τα άλλα μέρη: **Πάντα ενεργή: IOB και COB** και **Πάντα ενεργή: ινσουλίνη τώρα**. Και οι δύο είναι ενεργοί από προεπιλογή. Οι πλευρικές μπάρες δεν εμφανίζονται στην οθόνη πάντα ενεργή. Η ηλικία της μέτρησης αυξάνεται μόνη της, ακόμα και όσο το ρολόι είναι σε αναμονή.
 

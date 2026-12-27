@@ -206,7 +206,7 @@ AAPS teikia toliau išvardytus ekrano elementus. „Atidaro“ – tai, ką atli
 * **Valandinė bazė** (`SHORT TEXT`, atidaro *Meniu*): dabartinė valandinė bazė.
 * **VB & AIO** (`SHORT TEXT`, atidaro *Meniu*): pirmoje eilutėje aktyvus insulinas, antroje – valandinė bazė.
 * **VB & tikslas** (`SHORT TEXT`, atidaro *Laikinas tikslas*): pirmoje eilutėje tikslas, o kai veikia laikinas tikslas, ir likęs laikas, antroje – valandinė bazė.
-* **Tikslas** (`SHORT TEXT`, atidaro *Laikinas tikslas*): pirmoje eilutėje tikslas, o kol veikia laikinas tikslas, antroje – jo likęs laikas.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **VB, AAO & AIO** (`SHORT TEXT`, atidaro *Meniu*): pirmoje eilutėje valandinė bazė, antroje – aktyvūs angliavandeniai ir aktyvus insulinas.
 
 **Ciklas ir telefonas**

@@ -206,7 +206,7 @@ AAPS levert de complicaties hieronder. "Opent" is wat een tik doet als **Complic
 * **Basaal snelheid** (`SHORT TEXT`, opent *Menu*): de huidige basaalstand.
 * **BR & IOB** (`SHORT TEXT`, opent *Menu*): actieve insuline op de eerste regel, de basaalstand op de tweede.
 * **BR & Streefdoel** (`SHORT TEXT`, opent *Tijdelijk streefdoel*): het streefdoel op de eerste regel, met de resterende tijd als er een tijdelijk streefdoel loopt, en de basaalstand op de tweede.
-* **Streefdoel** (`SHORT TEXT`, opent *Tijdelijk streefdoel*): het streefdoel op de eerste regel en, zolang er een tijdelijk streefdoel loopt, de resterende tijd op de tweede.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, opent *Menu*): de basaalstand op de eerste regel, actieve koolhydraten en actieve insuline op de tweede.
 
 **Loop en telefoon**

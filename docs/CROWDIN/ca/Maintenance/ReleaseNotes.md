@@ -77,6 +77,7 @@ El telèfon principal ja no agafa els tractaments, els objectius temporals, els 
   - [Watchface de resum](#wearos-overview-watchface): un watchface senzill que s'assembla al resum del telèfon
   - Els watchfaces són targetes amb una vista prèvia a la pantalla **Wear** del telèfon ([el watchface que instal·la AAPS](#wearos-aaps-v4-watchface))
   - Nova complicació **Reservori** ([Complicacions](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Canvis**
 

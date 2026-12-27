@@ -206,7 +206,7 @@ AAPS tarjoaa alla luetellut komplikaatiot. ”Avaa” kertoo, mitä napautus tek
 * **Basaalitaso** (`SHORT TEXT`, avaa *Valikko*): nykyinen basaalitaso.
 * **BR & IoB** (`SHORT TEXT`, avaa *Valikko*): aktiivinen insuliini ensimmäisellä rivillä, basaalitaso toisella.
 * **Basaalitaso & tavoite** (`SHORT TEXT`, avaa *Tilapäinen tavoite*): tavoite ensimmäisellä rivillä (tilapäisen tavoitteen ollessa käynnissä myös sen jäljellä oleva aika) ja basaalitaso toisella.
-* **Tavoite** (`SHORT TEXT`, avaa *Tilapäinen tavoite*): tavoite ensimmäisellä rivillä ja, kun tilapäinen tavoite on käynnissä, sen jäljellä oleva aika toisella.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, avaa *Valikko*): basaalitaso ensimmäisellä rivillä, aktiiviset hiilihydraatit ja aktiivinen insuliini toisella.
 
 **Loop ja puhelin**

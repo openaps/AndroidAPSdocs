@@ -206,7 +206,7 @@ AAPS ofrece las complicaciones siguientes. «Abre» indica lo que hace un toque 
 * **Tasa basal** (`SHORT TEXT`, abre *Menú*): la tasa basal actual.
 * **BR & IOB** (`SHORT TEXT`, abre *Menú*): la insulina activa en la primera línea, y la tasa basal en la segunda.
 * **Tasa basal y objetivo de glucosa** (`SHORT TEXT`, abre *Objetivo temporal*): el objetivo en la primera línea, con el tiempo que queda si hay un objetivo temporal activo, y la tasa basal en la segunda.
-* **Objetivo** (`SHORT TEXT`, abre *Objetivo temporal*): el objetivo en la primera línea y, mientras hay un objetivo temporal activo, el tiempo que le queda en la segunda.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, COB & IOB** (`SHORT TEXT`, abre *Menú*): la tasa basal en la primera línea, y los carbohidratos activos y la insulina activa en la segunda.
 
 **Lazo y teléfono**

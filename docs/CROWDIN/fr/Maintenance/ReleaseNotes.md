@@ -77,6 +77,7 @@ Le téléphone principal ne prend plus les traitements, les cibles temporaires, 
   - [Cadran Aperçu](#wearos-overview-watchface) : un cadran simple qui ressemble à l'écran principal du téléphone
   - Les cadrans sont des cartes avec un aperçu sur l'écran **Montre** du téléphone ([le cadran installé par AAPS](#wearos-aaps-v4-watchface))
   - Nouvelle complication **Réservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Modifié**
 

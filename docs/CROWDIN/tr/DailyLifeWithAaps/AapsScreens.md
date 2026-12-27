@@ -82,11 +82,23 @@ Döngünün çalışma modu iki yerde gösterilir:
 5. Kırmızı, duraklatma işaretiyle = döngü askıya alındı (geçici olarak duraklatıldı, ancak bazal insülin verilir) - kalan süre çubukta gösterilir
 6. Gri, duraklatma işaretiyle = pompa bağlantısı kesildi (geçici olarak hiç insülin verilmez) - kalan süre çubukta gösterilir
 
-Kapalı döngüde, KŞ dairesinin çevresindeki okun alt ucundaki küçük bir üçgen [SMB](#Open-APS-features-super-micro-bolus-smb)'nin durumunu gösterir. Bu, grafikteki SMB'lerle aynı üçgendir:
+(aaps-screens-smb-triangle)=
 
-* **içi dolu** üçgen: SMB açık ve şimdi verilebilir
-* **içi boş** üçgen: SMB ayarlarınızda açık, ancak bir şey şu anda buna izin vermiyor (örneğin henüz ulaşılmamış bir görev veya SMB veremeyen bir pompa)
-* üçgen **yok**: SMB kapalı
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Bu, grafikteki SMB'lerle aynı üçgendir:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 Döngü iletişim kutusunu açmak için **KŞ dairesine** veya çubuğun başındaki çalışma moduna dokunun. İletişim kutusunun içeriği mevcut duruma bağlıdır:
 

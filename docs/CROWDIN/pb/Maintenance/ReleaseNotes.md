@@ -77,6 +77,7 @@ O telefone principal não aceita mais tratamentos, alvos temporários, mudanças
   - [Mostrador Visão geral](#wearos-overview-watchface): um mostrador simples, parecido com a visão geral do telefone
   - Os mostradores são cartões com uma prévia na tela **Wear** do telefone ([o mostrador que o AAPS instala](#wearos-aaps-v4-watchface))
   - Nova complicação **Reservatório** ([Complicações](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Alterado**
 

@@ -99,10 +99,10 @@
 
 显示内容:
 
-- 主界面的**血糖圆圈**：血糖值、增量、读数距今的时间和趋势。运行模式箭头和 SMB 标记位于圆环上，与手机上相同。
+- 主界面的**血糖圆圈**：血糖值、增量、读数距今的时间和趋势。运行模式箭头和 SMB 标记位于圆环上，与手机上相同。 The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - 圆圈下方的 **IOB** 和 **COB**。您为稍后时间输入的碳水化合物会显示在名称 **COB** 的位置，例如“稍后 32 g”。
 - **当前胰岛素**：用一行显示闭环当前如何调整胰岛素。它显示以 % 表示的临时基础率和最近一次 SMB。闭环不运行时（已暂停、已断开或已禁用），它显示剩余时间。对于没有结束时间的模式，它显示该模式的名称。
-- 屏幕边缘的**两个侧边条**。默认情况下，左侧边条显示运行 **AAPS** 的手机的电量，右侧边条显示储药器中剩余的胰岛素。
+- 屏幕边缘的**两个侧边条**。默认情况下，左侧边条显示运行 **AAPS** 的手机的电量，右侧边条显示储药器中剩余的胰岛素。 You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 点击会打开手表应用中的相关界面：
 
@@ -116,7 +116,31 @@
 
 这些是**小工具点击操作**保持为**默认**时的点击效果，请参阅[小工具相关设置](#WearOsSmartwatch-complication-settings)。手机上的**穿戴控制**关闭时，点击运行模式箭头、IOB 和 COB 会打开主菜单。
 
-**侧边条。**长按表盘，点击**自定义**，然后为 **Left of the circle**（圆圈左侧）和 **Right of the circle**（圆圈右侧）选择数据来源。侧边条可显示带有仪表的小工具，例如[上传器/手机电池或储药器](#Watchfaces-complications)。手表自带的仪表（例如手表电量）也可以使用。只有两个侧边条可以更改。表盘的其他部分是固定的。
+(wearos-overview-watchface-side-bars)=
+
+**侧边条。**长按表盘，点击**自定义**，然后为 **Left of the circle**（圆圈左侧）和 **Right of the circle**（圆圈右侧）选择数据来源。只有两个侧边条可以更改。表盘的其他部分是固定的。
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **息屏显示。**息屏显示时会显示时间和相同的血糖圆圈，但亮度较暗，读数为白色。表盘编辑器中的两个开关可显示或隐藏其他部分：**Always-on: IOB and COB**（息屏显示：IOB 和 COB）和 **Always-on: insulin now**（息屏显示：当前胰岛素）。两者默认都已开启。息屏显示时不显示侧边条。读数距今的时间会自动增加，手表休眠时也是如此。
 

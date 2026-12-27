@@ -77,6 +77,7 @@ UpdateAaps3204.md
   - [Watchface Επισκόπησης](#wearos-overview-watchface): ένα απλό watchface που μοιάζει με την επισκόπηση στο τηλέφωνο
   - Τα watchface είναι κάρτες με προεπισκόπηση στην οθόνη **Wear** του τηλεφώνου ([το watchface που εγκαθιστά το AAPS](#wearos-aaps-v4-watchface))
   - Νέα επιπλοκή **Δεξαμενή** ([Επιπλοκές](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Τροποποίηση**
 

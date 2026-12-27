@@ -99,10 +99,10 @@ Pokud je v **Nastavení** > **Zabezpečení a ochrana soukromí** nastaven **Typ
 
 Co ukazuje:
 
-- **Kruh glykémie** z přehledu: hodnota glykémie, delta, stáří hodnoty a trend. Šipka režimu smyčky a značka SMB jsou na prstenci, stejně jako v telefonu.
+- **Kruh glykémie** z přehledu: hodnota glykémie, delta, stáří hodnoty a trend. Šipka režimu smyčky a značka SMB jsou na prstenci, stejně jako v telefonu. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - **IOB** a **COB** pod kruhem. Sacharidy, které jste zadali na pozdější čas, se zobrazují na místě názvu **COB**, například „32 g později“.
 - **Inzulín nyní**: jeden řádek s tím, co smyčka právě dělá s inzulínem. Ukazuje dočasný bazál v % a poslední SMB. Když smyčka neběží (je pozastavená, odpojená nebo zakázaná), ukazuje zbývající čas. U režimu bez konce ukazuje název režimu.
-- **Dva boční pruhy** na okraji obrazovky. Ve výchozím nastavení ukazuje levý pruh baterii telefonu s **AAPS** a pravý pruh inzulín zbývající v zásobníku.
+- **Dva boční pruhy** na okraji obrazovky. Ve výchozím nastavení ukazuje levý pruh baterii telefonu s **AAPS** a pravý pruh inzulín zbývající v zásobníku. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 Klepnutí otevře související obrazovku aplikace pro hodinky:
 
@@ -116,7 +116,31 @@ Klepnutí otevře související obrazovku aplikace pro hodinky:
 
 Toto jsou klepnutí, když je **Akce po klepnutí na komplikaci** ponechaná na **Výchozí**, viz [Nastavení komplikací](#WearOsSmartwatch-complication-settings). Když je **Ovládání přes Wear** v telefonu vypnuté, otevírají šipka režimu smyčky, IOB a COB hlavní nabídku.
 
-**Boční pruhy.** Dlouze stiskněte ciferník, klepněte na **Přizpůsobit** a vyberte zdroj dat pro **Vlevo od kruhu** a **Vpravo od kruhu**. Boční pruh ukazuje komplikaci, která má ukazatel, například [Baterie telefonu/uploaderu nebo Zásobník](#Watchfaces-complications). Funguje také ukazatel samotných hodinek, například baterie hodinek. Změnit lze jen oba boční pruhy. Ostatní části ciferníku jsou pevně dané.
+(wearos-overview-watchface-side-bars)=
+
+**Boční pruhy.** Dlouze stiskněte ciferník, klepněte na **Přizpůsobit** a vyberte zdroj dat pro **Vlevo od kruhu** a **Vpravo od kruhu**. Změnit lze jen oba boční pruhy. Ostatní části ciferníku jsou pevně dané.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **Vždy zapnutý displej.** Vždy zapnutý displej ukazuje čas a stejný kruh glykémie, jen tlumeněji, s hodnotou v bílé barvě. Dva přepínače v editoru ciferníku zobrazují nebo skrývají ostatní části: **Vždy zapnutý displej: IOB a COB** a **Vždy zapnutý displej: inzulín nyní**. Oba jsou ve výchozím nastavení zapnuté. Boční pruhy se na vždy zapnutém displeji nezobrazují. Stáří hodnoty se počítá samo, i když hodinky spí.
 

@@ -206,7 +206,7 @@ AAPS fornisce le complicazioni qui sotto. "Apre" è ciò che fa un tocco con **A
 * **Velocità basale** (`SHORT TEXT`, apre *Menu*): la velocità basale attuale.
 * **BR & IoB** (`SHORT TEXT`, apre *Menu*): l'insulina attiva nella prima riga, la velocità basale nella seconda.
 * **BR & Target** (`SHORT TEXT`, apre *Target Temporaneo*): il target nella prima riga, con il tempo rimasto quando è attivo un target temporaneo, e la velocità basale nella seconda.
-* **Target** (`SHORT TEXT`, apre *Target Temporaneo*): il target nella prima riga e, mentre è attivo un target temporaneo, il tempo rimasto nella seconda.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, apre *Menu*): la velocità basale nella prima riga, i CHO attivi e l'insulina attiva nella seconda.
 
 **Loop e telefono**

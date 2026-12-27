@@ -99,10 +99,10 @@ Wear OS 5 이하를 실행하는 워치가 연결되어 있는 동안에는 **�
 
 표시 내용:
 
-- 개요 화면의 **혈당 원**: 혈당 값, 증분, 측정값의 경과 시간과 추세. 휴대폰에서처럼 실행 모드 화살표와 SMB 표시가 고리 위에 있습니다.
+- 개요 화면의 **혈당 원**: 혈당 값, 증분, 측정값의 경과 시간과 추세. 휴대폰에서처럼 실행 모드 화살표와 SMB 표시가 고리 위에 있습니다. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - 원 아래의 **IOB**와 **COB**. 나중 시간으로 입력한 탄수화물은 **COB** 이름 자리에 표시됩니다. 예: "32 g 예정".
 - **현재 인슐린 주입**: 루프가 지금 인슐린으로 무엇을 하는지 알려 주는 한 줄입니다. 임시 기저(%)와 마지막 SMB를 표시합니다. 루프가 실행되지 않는 동안(일시 중지, 연결 해제 또는 비활성화)에는 남은 시간을 표시합니다. 종료 시각이 없는 모드에서는 모드 이름을 표시합니다.
-- 화면 가장자리의 **옆 막대 두 개**. 기본적으로 왼쪽 막대는 **AAPS** 휴대폰의 배터리를, 오른쪽 막대는 레저버에 남은 인슐린을 표시합니다.
+- 화면 가장자리의 **옆 막대 두 개**. 기본적으로 왼쪽 막대는 **AAPS** 휴대폰의 배터리를, 오른쪽 막대는 레저버에 남은 인슐린을 표시합니다. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 탭하면 워치 앱의 관련 화면이 열립니다:
 
@@ -116,7 +116,31 @@ Wear OS 5 이하를 실행하는 워치가 연결되어 있는 동안에는 **�
 
 이것은 **컴플리케이션 탭 동작**을 **기본**으로 두었을 때의 탭 동작입니다. [컴플리케이션 관련 설정](#WearOsSmartwatch-complication-settings)을 참조하십시오. 휴대폰에서 **워치 제어**가 꺼져 있는 동안에는 실행 모드 화살표, IOB, COB를 탭하면 메인 메뉴가 열립니다.
 
-**옆 막대.** 워치 페이스를 길게 누르고 **Customize**(맞춤설정)를 탭한 다음, **원의 왼쪽**과 **원의 오른쪽**에 사용할 데이터 소스를 고르십시오. 옆 막대는 [업로더/휴대폰 배터리 또는 레저버](#Watchfaces-complications)처럼 게이지가 있는 컴플리케이션을 표시합니다. 워치 자체의 게이지(예: 워치 배터리)도 사용할 수 있습니다. 옆 막대 두 개만 바꿀 수 있습니다. 워치 페이스의 다른 부분은 고정되어 있습니다.
+(wearos-overview-watchface-side-bars)=
+
+**옆 막대.** 워치 페이스를 길게 누르고 **Customize**(맞춤설정)를 탭한 다음, **원의 왼쪽**과 **원의 오른쪽**에 사용할 데이터 소스를 고르십시오. 옆 막대 두 개만 바꿀 수 있습니다. 워치 페이스의 다른 부분은 고정되어 있습니다.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **상시 표시 화면.** 상시 표시 화면에는 시간과 같은 혈당 원이 더 어둡게 표시되며, 측정값은 흰색입니다. 워치 페이스 편집기의 스위치 두 개로 다른 부분을 표시하거나 숨깁니다: **상시 표시: IOB와 COB**와 **상시 표시: 현재 인슐린 주입**. 둘 다 기본적으로 켜져 있습니다. 옆 막대는 상시 표시 화면에 표시되지 않습니다. 측정값의 경과 시간은 워치가 절전 상태일 때도 저절로 올라갑니다.
 

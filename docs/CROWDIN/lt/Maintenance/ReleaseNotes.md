@@ -77,6 +77,7 @@ Pagrindinis telefonas nebepriima terapijos įrašų, laikinų tikslų, profilio 
   - [Pagrindinio ekrano ciferblatas](#wearos-overview-watchface): paprastas ciferblatas, atrodantis kaip pagrindinis ekranas telefone
   - Ciferblatai yra kortelės su peržiūra telefono ekrane **Išmanieji laikrodžiai** ([AAPS įdiegiamas ciferblatas](#wearos-aaps-v4-watchface))
   - Naujas ekrano elementas **Rezervuaras** ([Ekrano elementai](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Pakeista**
 

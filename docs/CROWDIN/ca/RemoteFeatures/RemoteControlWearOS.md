@@ -206,7 +206,7 @@ AAPS ofereix les complicacions següents. «Obre» és el que fa un toc quan l'*
 * **Taxa basal** (`SHORT TEXT`, obre *Menú*): la taxa basal actual.
 * **BR i IoB** (`SHORT TEXT`, obre *Menú*): la insulina a bord a la primera línia, la taxa basal a la segona.
 * **BR i objectiu** (`SHORT TEXT`, obre *Objectiu temporal*): l'objectiu a la primera línia, amb el temps que queda quan hi ha un objectiu temporal en marxa, i la taxa basal a la segona.
-* **Objectiu** (`SHORT TEXT`, obre *Objectiu temporal*): l'objectiu a la primera línia i, mentre hi ha un objectiu temporal en marxa, el temps que li queda a la segona.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB i IoB** (`SHORT TEXT`, obre *Menú*): la taxa basal a la primera línia, els carbohidrats a bord i la insulina a bord a la segona.
 
 **Llaç i telèfon**

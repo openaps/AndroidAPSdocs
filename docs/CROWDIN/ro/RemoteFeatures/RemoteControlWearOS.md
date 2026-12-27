@@ -206,7 +206,7 @@ AAPS oferă complicațiile de mai jos. „Deschide” este ce face o apăsare c�
 * **Rată bazală** (`SHORT TEXT`, deschide *Meniu*): rata bazală curentă.
 * **BR & IoB** (`SHORT TEXT`, deschide *Meniu*): insulina activă pe primul rând, rata bazală pe al doilea.
 * **BR & Target** (`SHORT TEXT`, deschide *Țintă temporară*): ținta pe primul rând, cu timpul rămas când rulează o țintă temporară, și rata bazală pe al doilea.
-* **Țintă** (`SHORT TEXT`, deschide *Țintă temporară*): ținta pe primul rând și, cât timp rulează o țintă temporară, timpul rămas al acesteia pe al doilea.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, deschide *Meniu*): rata bazală pe primul rând, carbohidrații activi și insulina activă pe al doilea.
 
 **Buclă și telefon**

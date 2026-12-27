@@ -82,11 +82,23 @@ BG值的颜色反映其状态与预定义[范围](#Preferences-range-for-visuali
 5. 红色，带暂停标记 = 闭环已暂停（暂时停止，但仍会输注基础胰岛素）- 剩余时间显示在配置文件栏中
 6. 灰色，带暂停标记 = 泵已断开（暂时完全不输注胰岛素）- 剩余时间显示在配置文件栏中
 
-在闭环模式下，血糖圆圈周围箭头的下端有一个小三角形，显示 [SMB](#Open-APS-features-super-micro-bolus-smb) 的状态。它与图表中表示 SMB 的三角形相同：
+(aaps-screens-smb-triangle)=
 
-* **实心**三角形：SMB 已开启，现在可以输注
-* **空心**三角形：SMB 在您的设置中已开启，但现在因某种原因不允许输注（例如尚未达到某个目标（Objectives），或泵不能输注 SMB）
-* **没有**三角形：SMB 已关闭
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). 它与图表中表示 SMB 的三角形相同：
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 点击**血糖圆圈**，或配置文件栏开头的运行模式，可打开闭环对话框。对话框的内容取决于当前状态：
 

@@ -99,10 +99,10 @@ Dacă este setat un **tip de blocare** în **Setări** > **Securitate și confid
 
 Ce afișează:
 
-- **Cercul glicemiei** din prezentarea generală: valoarea glicemiei, delta, vechimea citirii și tendința. Săgeata modului de funcționare și semnul SMB sunt pe inel, ca pe telefon.
+- **Cercul glicemiei** din prezentarea generală: valoarea glicemiei, delta, vechimea citirii și tendința. Săgeata modului de funcționare și semnul SMB sunt pe inel, ca pe telefon. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - **IOB** și **COB** sub cerc. Carbohidrații pe care i-ați introdus pentru o oră ulterioară apar în locul numelui **COB**, de exemplu „32 g mai târziu”.
 - **Insulina acum**: un rând pentru ce face bucla cu insulina acum. Afișează bazala temporară în % și ultimul SMB. Cât timp bucla nu funcționează (suspendată, deconectată sau dezactivată), afișează timpul rămas. Pentru un mod fără sfârșit afișează numele modului.
-- **Două bare laterale** la marginea ecranului. În mod implicit, bara din stânga arată bateria telefonului **AAPS**, iar bara din dreapta arată insulina rămasă în rezervor.
+- **Două bare laterale** la marginea ecranului. În mod implicit, bara din stânga arată bateria telefonului **AAPS**, iar bara din dreapta arată insulina rămasă în rezervor. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 O apăsare deschide ecranul corespunzător al aplicației de pe ceas:
 
@@ -116,7 +116,31 @@ O apăsare deschide ecranul corespunzător al aplicației de pe ceas:
 
 Acestea sunt apăsările cu **Acțiune la atingerea complicației** lăsată pe **Implicit**, vedeți [Setări legate de complicații](#WearOsSmartwatch-complication-settings). Cât timp **Control Wear** este dezactivat pe telefon, săgeata modului de funcționare, IOB și COB deschid meniul principal.
 
-**Bare laterale.** Apăsați lung pe cadran, apăsați **Customize** (Personalizare) și alegeți o sursă de date pentru **Left of the circle** (stânga cercului) și **Right of the circle** (dreapta cercului). O bară laterală afișează o complicație care are un indicator, cum ar fi [Baterie dispozitiv/telefon sau Rezervor](#Watchfaces-complications). Un indicator al ceasului însuși, de exemplu bateria ceasului, funcționează și el. Numai cele două bare laterale pot fi schimbate. Celelalte părți ale cadranului sunt fixe.
+(wearos-overview-watchface-side-bars)=
+
+**Bare laterale.** Apăsați lung pe cadran, apăsați **Customize** (Personalizare) și alegeți o sursă de date pentru **Left of the circle** (stânga cercului) și **Right of the circle** (dreapta cercului). Numai cele două bare laterale pot fi schimbate. Celelalte părți ale cadranului sunt fixe.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **Afișaj mereu activ.** Afișajul mereu activ arată ora și același cerc al glicemiei, mai estompat, cu citirea în alb. Două comutatoare din editorul de cadran arată sau ascund celelalte părți: **Always-on: IOB and COB** (mereu activ: IOB și COB) și **Always-on: insulin now** (mereu activ: insulina acum). Ambele sunt activate în mod implicit. Barele laterale nu sunt afișate pe afișajul mereu activ. Vechimea citirii crește de la sine, și cât timp ceasul este în repaus.
 

@@ -77,6 +77,7 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
   - [Циферблат «Главный экран»](#wearos-overview-watchface): простой циферблат, который выглядит как главный экран на телефоне
   - Циферблаты показаны карточками с предпросмотром на экране **Смарт-часы Wear** телефона ([циферблат, который устанавливает AAPS](#wearos-aaps-v4-watchface))
   - Новое дополнение **Резервуар** ([Дополнения](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Изменено**
 

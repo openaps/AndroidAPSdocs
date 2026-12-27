@@ -77,6 +77,7 @@ Il telefono principale non prende più i trattamenti, i target temporanei, i cam
   - [Panoramica watchface](#wearos-overview-watchface): un quadrante semplice che assomiglia alla panoramica sul telefono
   - I quadranti sono schede con un'anteprima nella schermata **Smartwatch** del telefono ([il quadrante che AAPS installa](#wearos-aaps-v4-watchface))
   - Nuova complicazione **Serbatoio** ([Complicazioni](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Modificato**
 

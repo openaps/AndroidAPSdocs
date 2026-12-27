@@ -99,10 +99,10 @@ Jos kohdassa **Asetukset** > **Turvallisuus ja yksityisyys** (Security and priva
 
 Mitä se näyttää:
 
-- Yleisnäkymän **verensokeriympyrä**: glukoosiarvo, delta, lukeman ikä ja trendi. Käyttötilan nuoli ja SMB-merkki ovat renkaassa, kuten puhelimessa.
+- Yleisnäkymän **verensokeriympyrä**: glukoosiarvo, delta, lukeman ikä ja trendi. Käyttötilan nuoli ja SMB-merkki ovat renkaassa, kuten puhelimessa. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - **IOB** ja **COB** ympyrän alla. Hiilihydraatit, jotka syötit myöhempään ajankohtaan, näkyvät nimen **COB** paikalla, esimerkiksi ”32 g myöhemmin”.
 - **Insuliini nyt**: yksi rivi, joka kertoo, mitä loop tekee insuliinille nyt. Siinä näkyvät tilapäinen basaali prosentteina (%) ja viimeisin SMB. Kun loop ei ole käynnissä (loop keskeytetty, pumppu irrotettu tai loop poistettu käytöstä), rivillä näkyy jäljellä oleva aika. Jos tilalla ei ole päättymisaikaa, rivillä näkyy tilan nimi.
-- **Kaksi sivupalkkia** näytön reunoilla. Oletuksena vasen palkki näyttää **AAPS**-puhelimen akun varauksen ja oikea palkki säiliössä jäljellä olevan insuliinin.
+- **Kaksi sivupalkkia** näytön reunoilla. Oletuksena vasen palkki näyttää **AAPS**-puhelimen akun varauksen ja oikea palkki säiliössä jäljellä olevan insuliinin. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 Napautus avaa kellosovelluksen vastaavan näkymän:
 
@@ -116,7 +116,31 @@ Napautus avaa kellosovelluksen vastaavan näkymän:
 
 Napautukset toimivat näin, kun **Komplikaation napautustoiminto** on jätetty arvoon **Oletus**, katso [Komplikaatioihin liittyvät asetukset](#WearOsSmartwatch-complication-settings). Kun **Wear-ohjaus** on pois puhelimessa, käyttötilan nuoli, IOB ja COB avaavat päävalikon.
 
-**Sivupalkit.** Paina kellotaulua pitkään, napauta **Muokkaa** (Customize) ja valitse tietolähde kohtiin **Ympyrän vasemmalla puolella** ja **Ympyrän oikealla puolella**. Sivupalkissa voi näyttää komplikaation, jossa on mittari, kuten [Lähettävän laitteen/puhelimen akku tai Säiliö](#Watchfaces-complications). Myös kellon oma mittari toimii, esimerkiksi kellon akku. Vain näitä kahta sivupalkkia voi muuttaa. Kellotaulun muut osat ovat kiinteitä.
+(wearos-overview-watchface-side-bars)=
+
+**Sivupalkit.** Paina kellotaulua pitkään, napauta **Muokkaa** (Customize) ja valitse tietolähde kohtiin **Ympyrän vasemmalla puolella** ja **Ympyrän oikealla puolella**. Vain näitä kahta sivupalkkia voi muuttaa. Kellotaulun muut osat ovat kiinteitä.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **Aina päällä -näyttö.** Aina päällä -näytössä näkyvät kellonaika ja sama verensokeriympyrä himmeämpänä, lukema valkoisena. Kellotaulun muokkaimen kaksi kytkintä näyttävät tai piilottavat muut osat: **Aina päällä: IOB ja COB** ja **Aina päällä: insuliini nyt**. Molemmat ovat oletuksena päällä. Sivupalkkeja ei näytetä aina päällä -näytössä. Lukeman ikä kasvaa itsestään, myös kellon ollessa lepotilassa.
 

@@ -77,6 +77,7 @@ Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimu
   - [Yleisnäkymäkellotaulu](#wearos-overview-watchface): yksinkertainen kellotaulu, joka näyttää samalta kuin puhelimen yleisnäkymä
   - Kellotaulut ovat kortteja, joissa on esikatselu, puhelimen **Wear**-näkymässä ([AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface))
   - Uusi komplikaatio **Säiliö** ([Komplikaatiot](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Muutettu**
 

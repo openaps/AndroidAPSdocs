@@ -82,11 +82,23 @@ Barvy režimů smyčky:
 5. Červená se značkou pauzy = smyčka pozastavena (dočasně nepracuje, ale bazální inzulín se podává) – zbývající čas je zobrazen v pilulce
 6. Šedá se značkou pauzy = pumpa odpojena (dočasně se nepodává vůbec žádný inzulín) – zbývající čas je zobrazen v pilulce
 
-V uzavřené smyčce ukazuje malý trojúhelník na dolním konci šipky kolem kruhu glykémie stav [SMB](#Open-APS-features-super-micro-bolus-smb). Je to stejný trojúhelník jako u SMB v grafu:
+(aaps-screens-smb-triangle)=
 
-* **vyplněný** trojúhelník: SMB je zapnuté a může být nyní podáno
-* **obrysový** trojúhelník: SMB je ve vašem nastavení zapnuté, ale něco ho teď nedovoluje (například dosud nesplněný cíl nebo pumpa, která SMB podávat neumí)
-* **žádný** trojúhelník: SMB je vypnuté
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Je to stejný trojúhelník jako u SMB v grafu:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 Klepnutím na **kruh glykémie** nebo na režim smyčky na začátku pilulky otevřete dialog smyčky. Obsah dialogu závisí na aktuálním stavu:
 

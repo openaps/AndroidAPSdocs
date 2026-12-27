@@ -55,11 +55,39 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 Štítok uprostred [ničoho](#sandbox1-in-the-middle-of-nowhere) Toto je naopak štítok k [](#sandbox1-this-is-another-test) a mal by zobraziť svoj názov
 
 Odkazy s kotvou:
-- [ako dlho to bude trvať?](#preparing-how-long-will-it-take)
-- [Nastavenia NSClient v Nastaveniach](#Preferences-nsclient).
-- [predikčné čiary v PREHĽADE AAPS](#aaps-screens-prediction-lines) na nadpis 4. úrovne
-- [Snímky obrazovky](../DailyLifeWithAaps/AapsScreens.md)
-- [Snímka obrazovky hlavného grafu](#aaps-screens-main-graph) na nadpis 3. úrovne
-- [Funkcie OpenAPS](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
+- [how long will it take?](#preparing-how-long-will-it-take)
+- [NSClient settings in Preferences](#Preferences-nsclient).
+- [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4
+- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
+- [Screenshot main graph](#aaps-screens-main-graph) to header level 3
+- [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
 - [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
-- [sekcia SMB v tejto dokumentácii](#Open-APS-features-super-micro-bolus-smb)
+- [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+
+(sandbox1-version-badges)=
+## Version badge test
+```{versionadded} 4.0
+```
+
+A badge with no text, directly under a heading.
+
+### Badge with text
+
+```{versionchanged} 4.0.2
+This sentence says what changed and must be translated.
+```
+
+Text after the badge.
+
+### Badges in a list
+
+- First item, no badge.
+- Second item, with a badge.
+```{versionadded} 3.4
+  ```
+
+- Third item, with a badge and text.
+
+  ```{versionchanged} 4.0.1
+  This sentence is inside a list item.
+  ```

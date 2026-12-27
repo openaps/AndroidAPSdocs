@@ -82,11 +82,23 @@
 5. Красный, со знаком паузы = цикл приостановлен (временная пауза, но базальный инсулин подается) – оставшееся время показано в плашке
 6. Серый, со знаком паузы = помпа отключена (временно инсулин не подается совсем) – оставшееся время показано в плашке
 
-В замкнутом цикле маленький треугольник у нижнего конца стрелки вокруг круга ГК показывает состояние [SMB](#Open-APS-features-super-micro-bolus-smb). Это такой же треугольник, как у SMB на графике:
+(aaps-screens-smb-triangle)=
 
-* **закрашенный** треугольник: SMB включен и может быть подан сейчас
-* **контурный** треугольник: SMB включен в ваших настройках, но что-то сейчас его не разрешает (например, еще не пройденная цель (Objective) или помпа, которая не может подавать SMB)
-* треугольника **нет**: SMB выключен
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Это такой же треугольник, как у SMB на графике:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 Нажмите на **круг ГК** или на режим работы в начале плашки, чтобы открыть окно цикла. Содержимое окна зависит от текущего состояния:
 

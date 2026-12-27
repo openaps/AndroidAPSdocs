@@ -77,6 +77,7 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
   - [Saat arayüzüne genel bakış](#wearos-overview-watchface): telefondaki genel bakışa benzeyen basit bir saat arayüzü
   - Saat arayüzleri, telefonun **Wear** ekranında önizlemeli kartlar olarak gösterilir ([AAPS'in yüklediği saat arayüzü](#wearos-aaps-v4-watchface))
   - Yeni komplikasyon **Rezervuar** ([Komplikasyonlar](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Değiştir**
 

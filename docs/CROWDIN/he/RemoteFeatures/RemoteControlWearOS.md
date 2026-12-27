@@ -206,7 +206,7 @@ AAPS מספק את רכיבי ה-complications הבאים. "פותח" מציין
 * **קצב בזאלי** (`SHORT TEXT`, פותח *תפריט*): הקצב הבזאלי הנוכחי.
 * **BR & IoB** (`SHORT TEXT`, פותח *תפריט*): אינסולין פעיל בשורה הראשונה, הקצב הבזאלי בשורה השנייה.
 * **BR & יעד** (`SHORT TEXT`, פותח *יעד זמני*): היעד בשורה הראשונה, עם הזמן שנותר כאשר יעד זמני פעיל, והקצב הבזאלי בשורה השנייה.
-* **יעד** (`SHORT TEXT`, פותח *יעד זמני*): היעד בשורה הראשונה, וכאשר יעד זמני פעיל, הזמן שנותר לו בשורה השנייה.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, פותח *תפריט*): הקצב הבזאלי בשורה הראשונה, פחמימות פעילות ואינסולין פעיל בשורה השנייה.
 
 **לולאה וטלפון**

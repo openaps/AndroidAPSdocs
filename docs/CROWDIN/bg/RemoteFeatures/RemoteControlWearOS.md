@@ -206,7 +206,7 @@ AAPS предоставя усложненията по-долу. „Отвар�
 * **Базал** (`SHORT TEXT`, отваря *Меню*): текущата базална доза.
 * **БАЗА & IoB** (`SHORT TEXT`, отваря *Меню*): активният инсулин на първия ред, базалната доза на втория.
 * **БАЗА & Цел** (`SHORT TEXT`, отваря *Временна цел*): целта на първия ред, с оставащото време, когато тече временна цел, и базалната доза на втория.
-* **Цел** (`SHORT TEXT`, отваря *Временна цел*): целта на първия ред и, докато тече временна цел, оставащото ѝ време на втория.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **БАЗА, ВЪГЛ & IoB** (`SHORT TEXT`, отваря *Меню*): базалната доза на първия ред, активните въглехидрати и активният инсулин на втория.
 
 **Кръг и телефон**

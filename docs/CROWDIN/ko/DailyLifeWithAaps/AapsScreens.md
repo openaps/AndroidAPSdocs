@@ -82,11 +82,23 @@ CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 
 5. 빨간색, 일시 정지 표시 포함 = 루프 일시 중지됨(잠시 멈추지만 기저 인슐린은 주입됨) - 남은 시간이 막대에 표시됩니다
 6. 회색, 일시 정지 표시 포함 = 펌프 연결 해제됨(잠시 동안 인슐린이 전혀 주입되지 않음) - 남은 시간이 막대에 표시됩니다
 
-폐쇄 루프에서는 혈당 원 둘레 화살표의 아래쪽 끝에 있는 작은 삼각형이 [SMB](#Open-APS-features-super-micro-bolus-smb)의 상태를 보여 줍니다. 그래프의 SMB와 같은 삼각형입니다:
+(aaps-screens-smb-triangle)=
 
-* **채워진** 삼각형: SMB가 켜져 있고 지금 주입할 수 있습니다
-* **윤곽선만 있는** 삼각형: 설정에서 SMB가 켜져 있지만 지금은 무언가가 SMB를 허용하지 않습니다(예: 아직 도달하지 못한 목표, 또는 SMB를 주입할 수 없는 펌프)
-* 삼각형 **없음**: SMB가 꺼져 있습니다
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). 그래프의 SMB와 같은 삼각형입니다:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 루프 대화 상자를 열려면 **혈당 원**이나 막대 시작 부분의 실행 모드를 탭하십시오. 대화 상자의 내용은 현재 상태에 따라 다릅니다.
 

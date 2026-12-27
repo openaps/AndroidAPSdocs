@@ -77,6 +77,7 @@ Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian
   - [Tarcza z przeglądem](#wearos-overview-watchface): prosta tarcza, która wygląda jak ekran główny na telefonie
   - Tarcze są kartami z podglądem na ekranie **Wear** w telefonie ([tarcza instalowana przez AAPS](#wearos-aaps-v4-watchface))
   - Nowa komplikacja **Zbiornik** ([Komplikacje](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **Zmieniono**
 

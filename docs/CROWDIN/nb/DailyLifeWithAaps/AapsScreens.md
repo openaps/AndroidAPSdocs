@@ -82,11 +82,23 @@ Fargene til kjøremodusene:
 5. Rød, med pausemerke = loop pauset (midlertidig pause, men basalinsulin gis) – gjenværende tid vises i boksen
 6. Grå, med pausemerke = pumpe frakoblet (midlertidig ingen insulindosering i det hele tatt) – gjenværende tid vises i boksen
 
-I lukket loop viser en liten trekant nederst på pilen rundt BS-sirkelen tilstanden til [SMB](#Open-APS-features-super-micro-bolus-smb). Det er den samme trekanten som for SMB-ene i grafen:
+(aaps-screens-smb-triangle)=
 
-* **fylt** trekant: SMB er på og kan gis nå
-* **omriss** av en trekant: SMB er på i innstillingene dine, men noe tillater det ikke nå (for eksempel et opplæringsmål som ikke er nådd ennå, eller en pumpe som ikke kan gi SMB-er)
-* **ingen** trekant: SMB er av
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Det er den samme trekanten som for SMB-ene i grafen:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 Trykk på **BS-sirkelen**, eller på kjøremodusen først i boksen, for å åpne Loop-dialogen. Innholdet i dialogen avhenger av gjeldende tilstand:
 
