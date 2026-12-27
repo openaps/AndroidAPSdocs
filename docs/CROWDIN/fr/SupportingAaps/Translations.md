@@ -1,3 +1,5 @@
+(how-to-translate-strings-for-the-aaps-app-or-the-documentation)=
+
 # Comment traduire les textes de l'application AAPS ou de la documentation
 
 * Pour les textes de l'application, allez sur <https://crowdin.com/project/androidaps> et connectez-vous avec votre compte GitHub
@@ -5,87 +7,88 @@
 
 * Envoyez une demande d'adhésion à l'équipe Wiki. Pour le faire, cliquez sur le drapeau de la langue souhaitée, puis sur le bouton "Join" dans le coin supérieur droit de la page suivante. Indiquez la langue, donnez quelques informations sur vous et sur votre expérience avec AAPS, et dites si vous voulez être traducteur ou relecteur (seulement pour les personnes qui savent bien traduire et qui sont des utilisateurs avancés d'AAPS).
 
-```{admonition} Délai d'approbation :class: note
+```{note}
+**Délai d'approbation**
 
-L'approbation est une étape manuelle. En tant qu’organisation à but non lucratif, nous ne fournissons pas de SLA, mais en général l’approbation se fera dans la journée. Si ce n'est pas le cas, veuillez contacter l'équipe Doc via Facebook ou Discord.
+L'approbation est une étape manuelle. En tant qu’organisation à but non lucratif, nous ne fournissons pas de SLA, mais en général l’approbation se fera en < 1 jour. Si ce n'est pas le cas, veuillez contacter l'équipe Doc via Facebook ou Discord.
+```
 
-    <br />* Quand nous vous avons accepté, cliquez sur le drapeau
-       ![Quand nous vous avons accepté, cliquez sur le drapeau](../images/translation_flags.png)
+* Quand nous vous avons accepté, cliquez sur le drapeau ![Quand nous vous avons accepté, cliquez sur le drapeau](../images/translation_flags.png)
+
+## Traduction de l'application
+
+(translations-translate-strings-for-AAPS-app)=
+
+### Traduire les textes de l'application AAPS
+
+* Si vous n'avez pas de préférence pour les textes à traduire, cliquez simplement sur le bouton « Translate All » pour commencer. Cela vous montrera toutes les chaînes de caractères qui ont besoin de traduction.
     
-    ## Traduction de l'application
+    ![Cliquer sur Translate All](../images/translations-click-translate-all.png)
+
+* Si vous voulez traduire un fichier précis, cherchez le fichier avec la recherche ou dans l'arborescence, puis cliquez sur le nom du fichier pour commencer à traduire les textes de ce fichier.
     
-    (translations-translate-strings-for-AAPS-app)=
-    ### Traduire les textes de l'application AAPS
+    ![Cliquer sur strings.xml](../images/translations-click-strings.png)
+
+* Traduisez les phrases du côté gauche : écrivez une nouvelle traduction ou utilisez et modifiez une suggestion
     
-    * Si vous n'avez pas de préférence pour les textes à traduire, cliquez simplement sur le bouton « Translate All » pour commencer. Cela vous montrera toutes les chaînes de caractères qui ont besoin de traduction.
+    ![Traduction de l'application](../images/translations-translate.png)
+
+### Relire les textes de l'application AAPS
+
+* Les relecteurs commencent en choisissant « Proofread » depuis l'écran d'accueil de la langue.
     
-       ![Cliquer sur Translate All](../images/translations-click-translate-all.png)
+    ![Mode relecture de l'application](../images/translations-proofreading-mode.png)
     
-    * Si vous voulez traduire un fichier précis, cherchez le fichier avec la recherche ou dans l'arborescence, puis cliquez sur le nom du fichier pour commencer à traduire les textes de ce fichier.
+    et approuver les textes traduits
     
-       ![Cliquer sur strings.xml](../images/translations-click-strings.png)
+    ![approuver le texte](../images/translations-proofreading.png)
+
+Quand un relecteur approuve une traduction, elle sera ajoutée dans la prochaine version d'AAPS.
+
+(translations-translation-of-the-documentation)=
+
+## Traduction de la documentation
+
+* Cliquez sur le nom de la page de la documentation que vous voulez traduire
+
+![Cliquer sur la page de la documentation](../images/translation_WikiPage.png)
+
+* Traduisez phrase par phrase
     
-    * Traduisez les phrases du côté gauche : écrivez une nouvelle traduction ou utilisez et modifiez une suggestion
+    1. Le texte jaune est le texte que vous travaillez actuellement.
     
-       ![Traduction de l'application](../images/translations-translate.png)
+    2. Le texte vert est déjà traduit. Vous n'avez pas besoin de le refaire.
     
+    3. Le texte rouge est le texte qui reste à traduire.
     
-    ### Relire les textes de l'application AAPS
+    4. Ceci est le texte source sur lequel vous travaillez pour le moment
     
-    * Les relecteurs commencent en choisissant « Proofread » depuis l'écran d'accueil de la langue.
+    5. C'est la traduction que vous êtes en train de préparer. Vous pouvez copier le texte au dessus ou sélectionner une des suggestions au dessous.
     
-       ![Mode relecture de l'application](../images/translations-proofreading-mode.png)
+    6. Ce sont les suggestions de traduction. Vous pouvez voir en particulier à quel point Crowdin juge la suggestion adaptée, ou si le texte a déjà été traduit avant et revient seulement parce qu'il a été déplacé, pas modifié.
     
+    7. Appuyez sur le bouton "Save" pour enregistrer une proposition pour la traduction. Elle sera ensuite transmise à un relecteur pour une dernière vérification.
+
+![Traduction de la documentation](../images/translation_WikiTranslate.png)
+
+* Une page traduite ne sera pas publiée dans la documentation avant que :
     
-      et approuvent les textes traduits
+    1. la traduction est approuvée
     
-       ![Approuver le texte](../images/translations-proofreading.png)
+    2. la synchronisation entre Crowdin et GitHub est terminée (une fois par heure), ce qui crée une PR pour GitHub.
     
-    Quand un relecteur approuve une traduction, elle sera ajoutée dans la prochaine version d'AAPS.
-    
-    (translations-translation-of-the-documentation)=
-    ## Traduction de la documentation
-    
-    * Cliquez sur le nom de la page de la documentation que vous voulez traduire
-    
-    ![Cliquer sur la page de la documentation](../images/translation_WikiPage.png)
-    
-    
-    * Traduisez phrase par phrase
-    
-        1. Le texte jaune est le texte que vous travaillez actuellement.
-    
-        1. Le texte vert est déjà traduit. Vous n'avez pas besoin de le refaire.
-    
-        1. Le texte rouge est le texte qui reste à traduire.
-    
-        1. Ceci est le texte source sur lequel vous travaillez pour le moment
-    
-        1. C'est la traduction que vous êtes en train de préparer. Vous pouvez copier le texte au dessus ou sélectionner une des suggestions au dessous.
-    
-        1. Ce sont les suggestions de traduction. Vous pouvez voir en particulier à quel point Crowdin juge la suggestion adaptée, ou si le texte a déjà été traduit avant et revient seulement parce qu'il a été déplacé, pas modifié.
-        1. Appuyez sur le bouton "Save" pour enregistrer une proposition pour la traduction. Elle sera ensuite transmise à un relecteur pour une dernière vérification.
-    
-    ![Traduction de la documentation](../images/translation_WikiTranslate.png)
-    
-    * Une page traduite ne sera pas publiée dans la documentation avant que :
-    
-        1. la traduction est approuvée
-    
-        1. la synchronisation entre Crowdin et GitHub est terminée (une fois par heure), ce qui crée une PR pour GitHub.
-    
-        1. le PR de Github a été approuvé.
-    
-    En général, cela nécessite 1 à 3 jours mais peut prendre un peu plus de temps pendant les vacances.
-    
-    ### Traduction des liens
-    
-    ```{admonition} Les liens ne sont plus traduits
-    :class: note
-    
-    Les liens ne sont plus traduits. Avant, il y avait une rubrique ici, mais elle a disparu : avec la migration vers Markdown et myst_parser, nous créons explicitement des labels dans le texte anglais, et ces labels sont propagés en arrière-plan vers les autres langues.
-    
-    
+    3. le PR de Github a été approuvé.
+
+En général, cela nécessite 1 à 3 jours mais peut prendre un peu plus de temps pendant les vacances.
+
+### Traduction des liens
+
+```{note}
+**Les liens ne sont plus traduits**
+
+Les liens ne sont plus traduits. Avant, il y avait une rubrique ici, mais elle a disparu : avec la migration vers Markdown et myst_parser, nous créons explicitement des labels dans le texte anglais, et ces labels sont propagés en arrière-plan vers les autres langues.
+
+```
 
 Vous traduisez le texte qui représente le lien. Faites attention à **ne pas** supprimer le lien, qui est représenté par une paire de balises `<0></0>` (ou d'autres numéros s'il y a plusieurs liens dans un paragraphe).
 
