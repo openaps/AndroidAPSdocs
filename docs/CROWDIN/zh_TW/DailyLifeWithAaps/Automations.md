@@ -274,25 +274,25 @@
 
 * 無平滑處理. 使用此操作的規則條件成立時，**AAPS** 不會檢查清單中位於該規則下方的規則。條件一旦再次不成立，就會照常檢查下方的規則。將此動作加入必須優先於後續規則執行的規則中（請參閱[自動化規則的順序](#Automations-the-order-of-the-automations-in-the-list-matters)）。
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**動作：****執行場景**、**停止場景**、**啟用場景**、**停用場景**（位於**場景**群組）
 
 **選項：**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* 選取要執行、停止、啟用或停用的[場景](Scenes.md)。
+* **停止場景**只會在所選場景目前正在執行時結束該場景。如果有其他場景正在執行，系統不會中斷該場景；所選場景未執行期間，會略過此規則。場景會像是由你手動停止一樣結束：不會啟動後續場景。
+* [場景](Scenes.md)執行期間，會接管臨時目標和設定檔。啟動或停止臨時目標、切換設定檔或變更設定檔百分比的動作，接著都需要符合「沒有場景正在執行」這項條件；除非同一條規則中有**停止場景**動作排在這些動作之前。
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### 規則中動作的順序
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+規則中的動作會依照清單順序執行。規則有多個動作時，每個動作都有一個把手：按住把手即可將動作向上或向下拖曳。
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+動作順序會影響 **AAPS** 加入規則的**先決條件**。較早執行的動作可能會結束較晚執行的動作所需的條件：
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *停止臨時目標*，接著執行 *啟動臨時目標*：由於第一個動作會結束臨時目標，因此即使臨時目標正在執行，規則仍會執行。
+* *停止場景*，接著執行 *執行場景*（或臨時目標或設定檔動作）：即使第一個場景正在執行，規則仍會執行。這樣就能讓單一規則切換場景。
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+每次移動動作後，規則下方顯示的先決條件都會隨之更新。每項先決條件都會在其動作執行前再次檢查。如果較早執行的動作未能完成所需事項，規則就會在該處停止，而[自動化記錄](#Automations-automation-logs)會說明原因，例如 *已停止，目前條件不成立：臨時目標不存在*。
 
 添加了「動作」後，應透過點擊並調整預設值，將預設數值更改為所需的數字。
 
@@ -382,7 +382,7 @@ The preconditions shown under the rule follow each move. Each precondition is ch
 
 注意：匯出執行將記錄在照護入口上
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+此動作會等待匯出完成並傳送到你選擇的所有位置（本機、雲端儲存空間或兩者）。如果有一個位置傳送失敗，此動作就會失敗，訊息會指出是哪個位置，例如「*設定已匯出至本機，但匯出至雲端儲存空間失敗！*」。
 
 ### 不需人員監控的匯出：Pod 註冊（僅限修補版幫浦）
 
