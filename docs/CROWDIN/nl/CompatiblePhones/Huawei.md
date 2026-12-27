@@ -2,9 +2,11 @@
 
 **Voor welke telefoons is deze pagina:** Huawei-telefoons met **EMUI 12 tot EMUI 15**. Die zijn allemaal gebaseerd op Android 12, het minimum voor de huidige versie van **AAPS**. Op een telefoon met een oudere EMUI-versie kun je alleen een [oudere AAPS-versie](#maintenance-android-version-aaps-version) gebruiken.
 
-```{admonition} Telefoons met HarmonyOS NEXT / HarmonyOS 5 :class: warning
+```{warning}
+**Telefoons met HarmonyOS NEXT / HarmonyOS 5**
 
-Nieuwe Huawei-telefoons die in China worden verkocht, draaien HarmonyOS NEXT (HarmonyOS 5 en hoger). Dit systeem is geen Android meer en kan **AAPS** niet draaien. ```
+Nieuwe Huawei-telefoons die in China worden verkocht, draaien HarmonyOS NEXT (HarmonyOS 5 en hoger). Dit systeem is geen Android meer en kan **AAPS** niet draaien.
+```
 
 Huawei-telefoons sluiten apps die op de achtergrond draaien heel agressief af. Pas alle instellingen hieronder toe op **AAPS** en op je CGM-app (bijvoorbeeld xDrip+ of Juggluco). Anders kunnen de loop en de glucosemetingen stoppen als het scherm uit is.
 
