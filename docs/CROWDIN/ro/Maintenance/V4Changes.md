@@ -197,7 +197,7 @@ Când **AAPS** primește de două ori aceeași valoare a glicemiei (o insignă r
 :class: important
 Găsiți și eliminați valorile duplicate — consultați [Semnul de avertizare glicemie](#aaps-screens-bg-warning-sign).
 
-După ce au dispărut, **AAPS** rămâne în **Suspendare la glicemie scăzută**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+După ce au dispărut, **AAPS** rămâne în **Suspendare la glicemie scăzută**. Nu revine singură la **Buclă închisă**: apăsați cercul glicemiei de pe ecranul principal și selectați din nou **Buclă închisă**.
 ```
 
 ---
