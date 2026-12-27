@@ -290,7 +290,7 @@
 
 **Помощник профиля предназначен для того, чтобы помочь установить первоначальный профиль для вашего ребенка. Хотя помощник профиля основан на данных двух разных больниц, всегда обсуждайте новый профиль с вашей медицинской командой, прежде чем его использовать!**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
+Помощник профиля основан на данных двух различных детских больниц и рекомендуется для детей до 18 лет. Если вы вводите возраст старше 18 лет, используется профиль для 18 лет, а вес не запрашивается: введите TDD (суммарную суточную дозу).
 
 ![Помощник профиля для детей 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
