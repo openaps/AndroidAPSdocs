@@ -741,7 +741,9 @@ Julkaisupäivä: 23-10-2023
 - testien siivous @ryanhaining @MilosKozak
 - yli 110 000 uutta koodiriviä, 240 000 muutettua riviä, 6884 muutettua tiedostoa
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Tärkeitä huomautuksia Nightscoutin v3- ja v1-API:n käytöstä AAPS:n kanssa**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Tärkeitä huomautuksia Nightscoutin v3- ja v1-API:n käytöstä AAPS:n kanssa**
 
 v1 on vanha protokolla, jota käytetään tietojen vaihtoon NS-verkkosivuston ja NS-palvelimen välillä. Siinä on monia rajoituksia
 - v1 lähettää vain 2 päivän tiedot
@@ -806,7 +808,9 @@ Julkaisupäivä: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Versio 2.8.1.1**
 
