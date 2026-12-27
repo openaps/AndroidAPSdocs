@@ -1,5 +1,5 @@
 (tweaking-the-aaps-profile)=
-# Profile tuning guide
+# Guide d'ajustement du profil
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -53,14 +53,14 @@ Cela veut dire que le repas est digéré et qu'il n'y a plus de glucides dans vo
 
 **AAPS** peut indiquer [GA=0 alors que vous avez encore des glucides actifs](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+(profiletuning-cob-zero-early)= **Les GA arrivent à 0 trop tôt**
 
-If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+Si les GA passent à 0 alors que votre glycémie monte encore à cause du repas, et que vous voyez des points orange sur le graphique des GA, **AAPS** a retiré les glucides avec l'[absorption minimale des glucides](#cob-calculation-oref1), plus vite que vous ne les avez absorbés.
 
-- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Vérifiez d'abord votre G/I et votre SI : voir [Pourquoi l'algorithme ne détecte-t-il pas correctement les GA ?](#cob-calculation-why-not-detected).
 - Pour un repas absorbé lentement, les [glucides étendus](../DailyLifeWithAaps/ExtendedCarbs.md) répartissent les glucides sur plusieurs heures.
-- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+- Vous pouvez baisser **SMB impact min des glucides sur 5 min** (voir [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lisez d'abord l'avertissement ci-dessous.
+- **Sensibilité AAPS** et **Sensibilité avec moyenne pondérée** calculent le minimum à partir de la taille de chaque repas. Mais seule **Sensibilité Oref1** détecte les repas non signalés (RNS ou UAM) : voir [Calcul de Sensibilité](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
 
 ```{admonition} Be careful when you change this value
 :class: warning
