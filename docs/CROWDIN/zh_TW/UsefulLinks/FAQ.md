@@ -62,7 +62,9 @@ AAPS 用來控制你的幫浦並提供胰島素。根據歐洲現行法規，所
     * [荷爾蒙與自動敏感度調整](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM（封存副本）
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### 推薦隨身攜帶的應急設備有哪些？
 
@@ -304,9 +306,11 @@ NSClient 狀態會說明為何沒有傳送資料：
 
 這項操作只會重設主密碼。設定密碼、應用程式密碼、注射密碼或 PIN 碼都不會重設，但您隨時可以使用主密碼取代這些密碼。
 
-    {admonition} 舊版設定檔
-    :class: warning
-    使用舊主密碼匯出的設定檔，只能使用該舊密碼匯入。
+```{warning}
+**舊版設定檔**
+
+使用舊主密碼匯出的設定檔，只能使用該舊密碼匯入。
+```
 
 (FAQ-where-are-settings-files)=
 
