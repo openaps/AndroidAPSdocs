@@ -115,7 +115,7 @@ Klientens huvudskärm speglar loopen som den följer:
 ![Huvudskärmen i AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **BG, grafer, IOB/COB och profil** kommer från Nightscout, precis som huvudenheten laddade upp dem.
-- **Loopstatusen** som visas är **huvudenhetens** (en klient har ingen egen loop). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
+- **Loopstatusen** som visas är **huvudenhetens** (en klient har ingen egen loop). Tills klienten har fått huvudenhetens körläge från Nightscout visar profilkapseln ett **frågetecken** (okänt) i stället för körläget.
 - **Statuskortet** visar reservoar och batteri för **pumpen som följs** och uppladdarens batteri, hämtade från enhetsstatusen i Nightscout – en klient har ingen pump, så det finns ingen lokal pumpstatus och ingen pumphantering någonstans i appen.
 - Det nedre fältet visar **Behandlingar**, **Scener** och **Hantera** när klienten är parkopplad (bara **Hantera** före parkopplingen) – det finns inga flikar för pump eller mål.
 
