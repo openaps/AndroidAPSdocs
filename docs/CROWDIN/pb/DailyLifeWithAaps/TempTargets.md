@@ -92,20 +92,25 @@ A tela tem três partes:
 
 Selecionar um cartão de predefinição carrega o **alvo** e a **duração** dele no editor.
 
-```{admonition} Predefinições incluídas e personalizadas :class: note As predefinições incluídas — **Comer em breve**, **Atividade** e **Hipo** — sempre existem e **não podem ser excluídas** (mas você pode mudar os valores delas e salvar). As predefinições que você mesmo cria são **personalizadas** e podem ser editadas ou excluídas livremente.
+```{note}
+**Predefinições incluídas e personalizadas**
 
-    <br />### Ativar um alvo temporário
-    
-    Deslize até a predefinição que você quer (os valores dela são carregados no editor), se quiser ajuste o **alvo**/a **duração** no editor e toque em **▶ Ativar**. Uma confirmação mostra o alvo, a duração e o motivo exatos antes de qualquer coisa começar:
-    
-    ![Confirmação de ativação](../images/v4/TempTarget/TempTarget8.png)
-    
-    Depois que você confirma, o alvo temporário começa na hora (ou no horário de **Ativação** escolhido) e dura pelo tempo definido em **duração**.
-    
-    ```{admonition} Editar os números vale só uma vez — não muda a predefinição
-    :class: important
-    O **alvo** e a **duração** no editor são os valores que **Ativar** vai usar *agora*. Se você mudar esses valores, a mudança é **temporária**: vale só para esta ativação e **não altera a predefinição salva**. Assim você pode "ajustar e ativar" um TT uma única vez (por exemplo, ativar *Atividade* hoje com um alvo um pouco diferente) sem mudar a predefinição para sempre.
-    
+As predefinições incluídas — **Comer em breve**, **Atividade** e **Hipo** — sempre existem e **não podem ser excluídas** (mas você pode mudar os valores delas e salvar). As predefinições que você mesmo cria são **personalizadas** e podem ser editadas ou excluídas livremente.
+```
+
+### Ativar um alvo temporário
+
+Deslize até a predefinição que você quer (os valores dela são carregados no editor), se quiser ajuste o **alvo**/a **duração** no editor e toque em **▶ Ativar**. Uma confirmação mostra o alvo, a duração e o motivo exatos antes de qualquer coisa começar:
+
+![Confirmação de ativação](../images/v4/TempTarget/TempTarget8.png)
+
+Depois que você confirma, o alvo temporário começa na hora (ou no horário de **Ativação** escolhido) e dura pelo tempo definido em **duração**.
+
+```{important}
+**Editar os números vale só uma vez — não muda a predefinição**
+
+O **alvo** e a **duração** no editor são os valores que **Ativar** vai usar *agora*. Se você mudar esses valores, a mudança é **temporária**: vale só para esta ativação e **não altera a predefinição salva**. Assim você pode "ajustar e ativar" um TT uma única vez (por exemplo, ativar *Atividade* hoje com um alvo um pouco diferente) sem mudar a predefinição para sempre.
+```
 
 ### Salvar mudanças em uma predefinição
 
@@ -154,13 +159,17 @@ A forma mais rápida é tocar no **chip do alvo** na tela principal (ele mostra 
 
 Isso abre a tela **Alvo temporário** descrita acima — deslize até uma predefinição e toque em **▶ Ativar**. A mesma tela também pode ser aberta por **Gerenciar** → **Alvo temporário**.
 
-(TempTargets-carbs-dialog)= Ao registrar carboidratos, você nem precisa abrir a tela **Alvo temporário**: o **diálogo Carboidratos** (**Tratamentos** → **Carboidratos**) tem as chaves **Iniciar TT Hipo**, **Iniciar Comer em breve TT** e **Iniciar atividade TT** no topo. Ligue uma delas e a predefinição correspondente é ativada junto com o registro de carboidratos:
+(TempTargets-carbs-dialog)=
+
+Ao registrar carboidratos, você nem precisa abrir a tela **Alvo temporário**: o **diálogo Carboidratos** (**Tratamentos** → **Carboidratos**) tem as chaves **Iniciar TT Hipo**, **Iniciar Comer em breve TT** e **Iniciar atividade TT** no topo. Ligue uma delas e a predefinição correspondente é ativada junto com o registro de carboidratos:
 
 ![Chaves de TT no diálogo Carboidratos](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} TT Hipo automático
-    :class: note
-    Se você abrir o **diálogo Carboidratos** quando a sua glicose estiver abaixo de 72 mg/dl (4 mmol/l), o **AAPS** já marca a chave **Iniciar TT Hipo** para você (a menos que já esteja em execução um alvo temporário mais alto com mais tempo restante).
+```{note}
+**TT Hipo automático**
+
+Se você abrir o **diálogo Carboidratos** quando a sua glicose estiver abaixo de 72 mg/dl (4 mmol/l), o **AAPS** já marca a chave **Iniciar TT Hipo** para você (a menos que já esteja em execução um alvo temporário mais alto com mais tempo restante).
+```
 
 (TempTargets-change-preset-defaults)=
 
