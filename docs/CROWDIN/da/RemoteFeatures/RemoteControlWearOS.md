@@ -206,7 +206,7 @@ AAPS leverer komplikationerne nedenfor. »Åbner« er det, et tryk gør, når **
 * **Basalrate** (`SHORT TEXT`, åbner *Menu*): den aktuelle basalrate.
 * **BR & IoB** (`SHORT TEXT`, åbner *Menu*): insulin om bord på første linje, basalraten på anden linje.
 * **BR & mål** (`SHORT TEXT`, åbner *Midlertidigt mål*): målværdien på første linje, med den resterende tid, når et midlertidigt mål kører, og basalraten på anden linje.
-* **Målværdi** (`SHORT TEXT`, åbner *Midlertidigt mål*): målværdien på første linje og, mens et midlertidigt mål kører, dets resterende tid på anden linje.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, åbner *Menu*): basalraten på første linje, kulhydrater om bord og insulin om bord på anden linje.
 
 **Loop og telefon**
