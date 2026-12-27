@@ -189,7 +189,7 @@ Pumppunäkymän alareunan painikkeet muuttuvat podin tilan mukaan. Vain sillä h
 - **Hiljennä hälytykset:** Lopettaa podin hälytyspiippaukset (esimerkiksi podin vanhenemisesta tai säiliön vähäisestä insuliinista). Näkyy vain, kun podissa on aktiivinen hälytys. Katso [Podin hälytysten hiljentäminen](#omnipod-dash-silencing-pod-alerts).
 
 - **Jatka annostelua:** Jatkaa insuliinin annostelua keskeytetyssä podissa. Näkyy vain, kun annostelu on keskeytetty. Katso [Insuliinin annostelun jatkaminen](#omnipod-dash-resuming-insulin-delivery).
-  - ***Keskeytä**-painiketta ei ole. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - ***Keskeytä**-painiketta ei ole. Jos haluat pysäyttää insuliinin annostelun hetkeksi, valitse **Irrota pumppu** päänäkymän [käyttötilasta](#AapsScreens-loop-status) (napauta verensokeriympyrää): katso [Pumpun irrottaminen](#pumps-cannulas-disconnecting).*
 
 - **Aseta aika:** Päivittää podin puhelimesi aikavyöhykkeeseen lähettämällä basaali**profiilisi** uudelleen. Näkyy vain, kun podin aikavyöhyke eroaa puhelimesi aikavyöhykkeestä.
 
@@ -533,7 +533,7 @@ Bluetooth-yhteyksien tunnetut ongelmat, pumppujen tai podien yhteyskatkokset sek
 
 ### Annostelu keskeytetty
 
-  - DASH-pumppunäkymässä ei ole **Keskeytä**-painiketta. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** asettaa podiin nolla-**TBR**:n ja pitää **IOB**:n oikeana. Katso [Pumpun irrottaminen](#pumps-cannulas-disconnecting).
+  - DASH-pumppunäkymässä ei ole **Keskeytä**-painiketta. Jos haluat pysäyttää insuliinin annostelun hetkeksi, avaa [käyttötila](#AapsScreens-loop-status) napauttamalla päänäkymän verensokeriympyrää ja valitse **Irrota pumppu** ja tarvitsemasi kesto. **AAPS** asettaa podiin nolla-**TBR**:n ja pitää **IOB**:n oikeana. Katso [Pumpun irrottaminen](#pumps-cannulas-disconnecting).
   - **Profiilin vaihto** -toiminnon aikana DASHin täytyy keskeyttää annostelu ennen uuden basaali**profiilin** asettamista. Jos yhteys katkeaa näiden kahden komennon välillä, annostelu voi jäädä keskeytetyksi. Kun näin käy:
      - Insuliinia ei annostella lainkaan: ei basaalia, SMB:tä, käsin annettuja boluksia jne.
      - Saatat saada ilmoituksen, että toista komennoista ei ole vahvistettu: tämä riippuu siitä, missä vaiheessa virhe tapahtui.
