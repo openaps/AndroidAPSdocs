@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# Fjärrstyrning från en Wear OS-klocka
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@ Om **AAPS** var tvungen att begränsa dosen, till exempel för att den beräknad
     **Loop och telefon**
     
     * **Körläge** (`SMALL IMAGE` / `ICON`, öppnar _väljaren för Körläge_): det aktuella loopläget som ikon: sluten loop, öppen loop, paus vid lågt blodsocker, pausad, frånkopplad eller inaktiverad. Ett tryck öppnar en väljare med de lägesändringar som är tillåtna just nu, till exempel **Pausa loop**, **Koppla från pumpen**, **Återuppta loop** eller **Återanslut pump**. Samma väljare finns i huvudmenyn i **AAPS** under **Körläge**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. Den uppdateras tillsammans med övriga data från **AAPS**, oftast var 5:e minut med ett nytt värde.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **Uppladdare/telefonbatteri** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, öppnar _Meny_): batteriet i telefonen med **AAPS**, som en mätare med en batteriikon, som en siffra eller som bara ikonen. Den uppdateras tillsammans med övriga data från **AAPS**, oftast var 5:e minut med ett nytt värde.
+    * **Reservoar** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, öppnar _Meny_): insulinet som är kvar i pumpen, som en mätare med en reservoarikon eller som en siffra. En slanglös pump mäter sin reservoar bara upp till en gräns. En pod visar ”50+ U” med full mätare tills den har mindre än 50 U. För andra pumpar är mätaren full vid 200 U eller mer.
     
     Väljaren för **Körläge**, så som den öppnas från komplikationen, huvudmenyn eller brickan Körläge:
     
