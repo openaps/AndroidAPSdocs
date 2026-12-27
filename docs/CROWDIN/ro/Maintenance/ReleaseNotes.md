@@ -741,7 +741,9 @@ Data lansării: 23-10-2023
 - curățarea testelor @ryanhaining @MilosKozak
 - peste 110k linii de cod noi, 240k linii modificate, 6884 de fișiere modificate
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Observații importante despre utilizarea API v3 față de v1 pentru Nightscout cu AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Observații importante despre utilizarea API v3 față de v1 pentru Nightscout cu AAPS**
 
 v1 este protocolul vechi folosit pentru schimbul de date între site-ul NS și serverul NS. Are multe limitări
 - v1 trimite doar 2 zile de date
@@ -806,7 +808,9 @@ Data lansării: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Versiunea 2.8.1.1**
 
