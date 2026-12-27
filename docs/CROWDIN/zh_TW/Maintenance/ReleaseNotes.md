@@ -74,9 +74,9 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 **新增**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [總覽錶盤](#wearos-overview-watchface)：簡單的錶盤，外觀與手機上的總覽畫面相同
+  - 錶盤會以卡片形式顯示在手機的 **Wear** 螢幕上，並附有預覽圖片（[AAPS 安裝的錶盤](#wearos-aaps-v4-watchface)）
+  - 新增複雜功能 **儲藥槽**（[複雜功能](#Watchfaces-complications)）
 
 **變更內容**
 
@@ -91,21 +91,21 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 - 食物 @MilosKozak：
   - 在 Nightscout 新增或變更的食物，不必進行完整同步就會傳到 AAPS（#5675）。
   - 主手機會將食物變更上傳至 Nightscout。已配對且角色為 Caregiver 的 AAPSClient，會透過主手機變更食物（[食物透過 Nightscout 共用](#v4changes-food-sync)）。
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [場景](../DailyLifeWithAaps/Scenes.md) @MilosKozak：
+  - 場景執行期間，臨時目標和設定檔由場景控制，無法在場景外變更，但低血糖臨時目標除外（[場景執行期間無法變更的項目](#scenes-locks)）
+  - 場景執行期間可以變更；其設定檔百分比會以 5 為增幅調整（[變更執行中的場景](#scenes-change-running)）
+  - 場景可以持續執行而不設定結束時間（[持續場景](#scenes-ongoing)）
+  - 場景會保留自己的目標值。**從以下項目載入目標**會複製臨時目標預設值中的目標
+- [自動化](../DailyLifeWithAaps/Automations.md)：新增動作 **停止場景** @olorinmaia
+- 主畫面 @MilosKozak：
+  - 新增狀態區塊：運作模式會繪在血糖圓圈周圍，而小標籤會以文字顯示循環目前如何處理胰島素，以及敏感度（[狀態區塊](#aaps-screens-profile--target)）
+  - 所有版面配置都會隱藏頂端列。選單按鈕和設定按鈕會留在設定檔標籤旁邊
+  - [小工具](../DailyLifeWithAaps/Widgets.md) **AAPS 小工具**和**AAPS 血糖圓圈**的外觀與主畫面的狀態區塊相同
+- [組態設定](#configuration-v4)：每個類別各有一張卡片。點選外掛會開啟外掛；切換按鈕則會變更外掛 @MilosKozak
+- 設定：當簡易模式隱藏設定時，會顯示橫幅通知（[簡易模式](#preferences-simple-mode)） @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md)：AAPS 會在配對時檢查幫浦的序號和韌體 @MilosKozak
+- 透過[自動化](../DailyLifeWithAaps/Automations.md)匯出設定：此動作會等候雲端上傳；若所選位置上傳失敗，動作也會失敗 @MilosKozak
+- 設定檔輔助工具：年齡超過 18 歲時，會使用 18 歲的設定檔（#5689） @MilosKozak
 
 **貢獻者**
 
