@@ -206,7 +206,7 @@ AAPS dostarcza komplikacje opisane poniżej. „Otwiera” oznacza, co robi dotk
 * **Dawka bazowa** (`SHORT TEXT`, otwiera *Menu*): aktualna dawka bazowa.
 * **BR i IoB** (`SHORT TEXT`, otwiera *Menu*): aktywna insulina w pierwszej linii, dawka bazowa w drugiej.
 * **BR i Cel** (`SHORT TEXT`, otwiera *Cel tymczasowy*): cel w pierwszej linii, z pozostałym czasem, gdy działa cel tymczasowy, a dawka bazowa w drugiej.
-* **Cel** (`SHORT TEXT`, otwiera *Cel tymczasowy*): cel w pierwszej linii, a gdy działa cel tymczasowy, jego pozostały czas w drugiej.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **Baza, CoB i IoB** (`SHORT TEXT`, otwiera *Menu*): dawka bazowa w pierwszej linii, aktywne węglowodany i aktywna insulina w drugiej.
 
 **Pętla i telefon**
