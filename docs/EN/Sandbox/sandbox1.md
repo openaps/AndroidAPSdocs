@@ -64,3 +64,32 @@ Links with anchor:
 - [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
 - [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
 - [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+
+(sandbox1-version-badges)=
+## Version badge test
+
+```{versionadded} 4.0
+```
+
+A badge with no text, directly under a heading.
+
+### Badge with text
+
+```{versionchanged} 4.0.2
+This sentence says what changed and must be translated.
+```
+
+Text after the badge.
+
+### Badges in a list
+
+- First item, no badge.
+- Second item, with a badge.
+
+  ```{versionadded} 3.4
+  ```
+- Third item, with a badge and text.
+
+  ```{versionchanged} 4.0.1
+  This sentence is inside a list item.
+  ```

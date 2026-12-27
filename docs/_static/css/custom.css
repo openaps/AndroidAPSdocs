@@ -196,3 +196,40 @@ pre code {
 .toctree-wrapper li ul {
   display: none;
 }
+
+/* Version badges: {versionadded} / {versionchanged} shown as a small pill under a heading */
+.rst-content div.versionadded,
+.rst-content div.versionchanged {
+  margin: -14px 0 18px;
+}
+.rst-content li div.versionadded,
+.rst-content li div.versionchanged {
+  margin: 2px 0 8px;
+}
+.rst-content div.versionadded p,
+.rst-content div.versionchanged p {
+  margin: 0;
+  font-size: 85%;
+  color: #555;
+}
+.rst-content span.versionmodified {
+  display: inline-block;
+  padding: 1px 10px;
+  margin-right: 6px;
+  border: 1px solid;
+  border-radius: 12px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 90%;
+  white-space: nowrap;
+}
+.rst-content span.versionmodified.added {
+  background: #e6f4ea;
+  color: #1e6b33;
+  border-color: #b7dfc2;
+}
+.rst-content span.versionmodified.changed {
+  background: #fff4d9;
+  color: #7a5300;
+  border-color: #ecd59a;
+}
