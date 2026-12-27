@@ -2,7 +2,7 @@
 
 # Remote control from a Wear OS watch
 
-(Смарт-часы-аапс-смарт-часы)=
+(Watchfaces-aaps-watchfaces)=
 
 ## Циферблаты AAPS
 
