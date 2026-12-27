@@ -140,7 +140,7 @@ Du kan også sette et midlertidig mål uten å åpne denne skjermen:
 - som en del av en **[scene](Scenes.md)** (handlingen *Midlertidig mål*), eller
 - fra en **Automasjon**-regel (*Start midlertidig mål* / *Avbryt midlertidig mål*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Mens en [scene](Scenes.md) kjører, er det scenen som styrer det midlertidige målet: et nytt midlertidig mål avvises på alle disse måtene, unntatt et midlertidig mål av typen **Hypo**. Endre målet i scenen i stedet – se [Dette kan du ikke endre mens en scene kjører](#scenes-locks).
 
 * * *
 
