@@ -180,7 +180,7 @@ Autosens 會觀察血糖的偏差（正向/負向/中性）。它會根據這些
 
 ### 啟用 SMB
 
-啟用此功能以使用 SMB 功能。如果停用，將不會給予**SMBs**。 While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
+啟用此功能以使用 SMB 功能。如果停用，將不會給予**SMBs**。設定微量注射的[場景](Scenes.md)執行期間，由場景決定是否給予微量注射，且此設定下方會顯示提示；場景結束後，此設定會重新生效。
 
 啟用後，新的設定將可用。
 
