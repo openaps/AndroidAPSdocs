@@ -41,7 +41,7 @@
 
 **מצב פשוט** מופעל כברירת מחדל בהתקנה הראשונה של **AAPS**. ב**מצב פשוט**, חלק ניכר מההגדרות מוסתר וההעדפות מוחלפות בערכים מוגדרים מראש. יש לכבות את המצב הפשוט לאחר שתכירו את הממשק וההגדרות של **AAPS**.
 
-While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+כל עוד המצב הפשוט מסתיר משהו ברשימת הגדרות, באנר בראש הרשימה מציג "*המצב הפשוט פעיל, ולכן חלק מההגדרות מוסתרות*". יש להקיש על הבאנר כדי לעבור אל המתג שתחת **כללי**.
 
 **תמיכה בריכוזי אינסולין**
 
@@ -319,32 +319,26 @@ While Simple mode hides something in a settings list, a banner at the top of the
 
 האלגוריתם משתמש ב־BGI (השפעת רמת הסוכר בדם) כדי לקבוע מתי [פחמימות נספגות](../DailyLifeWithAaps/CobCalculation.md).
 
-כאשר לא ניתן לחשב באופן דינמי את ספיגת הפחמימות לפי תגובות הסוכר בדם, **AAPS** מחיל הפחתת ברירת מחדל בפחמימות שלכם. בעיקרון, זהו מנגנון בטיחות. ערך זה משמש רק במהלך פערים בקריאות **CGM**, או כאשר פעילות גופנית “מנצלת” את כל העלייה בסוכר שהייתה גורמת ל־**AAPS** להפחית את הפחמימות הפעילות.
+כאשר לא ניתן לחשב באופן דינמי את ספיגת הפחמימות לפי תגובות הסוכר בדם, **AAPS** מחיל הפחתת ברירת מחדל בפחמימות שלכם. בעיקרון, זהו מנגנון בטיחות. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
 
 במילים פשוטות: האלגוריתם "יודע" כיצד ערכי הסוכר שלכם *אמורים* להתנהג בהשפעת מינון האינסולין הנוכחי וכדומה. בכל פעם שיש סטייה חיובית מההתנהגות הצפויה, חלק מהפחמימות נחשבות כנספגות. שינוי גדול=הרבה פחמימות וכו'.
 
-The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
+הערך min_5m_carbimpact הוא ההשפעה המינימלית של פחמימות על רמת הסוכר שלכם, ב-mg/dL ל-5 דקות (גם כשמשתמשים ב-mmol/L). כל עוד יש לכם COB, **AAPS** מוריד מ-COB לפחות את הכמות הזו כל 5 דקות, גם כשרמת הסוכר שלכם לא מראה זאת.
 
-To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+כדי לראות מה הערך אומר בגרמים של פחמימות, יש לחלק אותו ברגישות לפחמימות שלכם ולהכפיל ב-12. הרגישות לפחמימות היא ה-ISF שלכם חלקי ה-IC שלכם: היא מראה בכמה 1 g של פחמימות מעלה את רמת הסוכר שלכם. התוצאה היא כמות הפחמימות המינימלית שיורדת מ-COB בכל שעה.
 
-For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+לדוגמה, עם ISF של 40 mg/dL ליחידה ו-IC של 10 g ליחידה, 1 g של פחמימות מעלה את רמת הסוכר ב-4 mg/dL. במקרה כזה, ערך של 8 אומר ש-COB יורד בלפחות 8 ÷ 4 × 12 = 24 g בשעה.
 
-There are two settings, each with its own default. Both take values from 1 to 12:
+Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
-- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
 
-You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
 
-```{admonition} Be careful when you change this value
-:class: warning
-- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
-- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. ערכי ברירת המחדל נבחרו על ידי מפתחי האלגוריתם כמנגנון בטיחות. אלה אינם ערכים שנבדקו קלינית. המקור הוא [התיעוד של OpenAPS על העדפות והגדרות בטיחות](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-Change the value in small steps, and watch your COB and BG after meals for several days.
-```
-
-If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
+For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
 
 גרף הפחמימות הפעילות (COB) במסך הראשי מראה מתי נעשה שימוש ב-min_5m_carbimpact, באמצעות נקודות כתומות לאורך החלק העליון של עקומת ה-COB.
 
@@ -373,7 +367,7 @@ If COB often goes to zero too early, or if you often see the orange dots describ
 
 האפשרויות כאן משתנות לפי מנהל ההתקן של המשאבה שבחרתם ב[הגדרות תצורה > משאבה](#Config-Builder-pump). צמדו והגדירו את המשאבה לפי [ההוראות של המשאבה](../Getting-Started/CompatiblePumps.md).
 
-לדוגמה, עם **משאבה וירטואלית** החלק נקרא **הגדרות משאבה וירטואלית**. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
+לדוגמה, עם **משאבה וירטואלית** החלק נקרא **הגדרות משאבה וירטואלית**. בוחרים את **סוג המשאבה** שהמשאבה הווירטואלית מחקה. מצב המשאבה מועלה תמיד ל-Nightscout, ולכן המתג "העלאת מצב המשאבה ל־Nightscout" הוסר:
 
 ![הגדרות > הגדרות משאבה וירטואלית](../images/preferences/settings_virtual_pump.png)
 
@@ -416,7 +410,7 @@ websocket משאיר את החיבור ל-Nightscout פתוח, כך שנתוני
 - בטלפון הראשי הן פועלות רק כאשר **מתן אפשרות לשליטה ממכשיר לקוח** מופעל או כאשר Nightscout הוא מקור ערכי הסוכר, כי רק אז הטלפון משאיר websocket פתוח.
 - אם מקור ה-**CGM** נמצא בטלפון שלכם (למשל xDrip או BYODA), השתמשו בהתראות שלו במקום בהתראות Nightscout.
 - האפשרות הכרזות Nightscout מציגה את [ההכרזות](https://nightscout.github.io/nightscout/discover/#announcement) של Nightscout בהודעות של **AAPS**.
-- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
+- התראות והכרזות של Nightscout מגיעות דרך חיבור ה-websocket. בטלפון ראשי הן פועלות רק כאשר **מתן אפשרות לשליטה ממכשיר לקוח** מופעל או כאשר Nightscout הוא מקור ערכי הסוכר; אחרת הערה מתחת לשני המתגים מציינת זאת.
 - ניתן לשנות את ספי ההתראות על נתונים ישנים ועל נתונים ישנים בדחיפות, כאשר לא מתקבלים נתונים מ־Nightscout לאחר פרק זמן מסוים.
 
 ### שליטה מרחוק
