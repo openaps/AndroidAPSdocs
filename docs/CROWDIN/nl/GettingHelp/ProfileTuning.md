@@ -1,4 +1,5 @@
-# Je AAPS-profiel afstellen
+(tweaking-the-aaps-profile)=
+# Profile tuning guide
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Let ook op:
 Dit betekent dat de maaltijd verteerd is en dat er geen koolhydraten meer in je lichaam zijn.
 
 **AAPS** kan [COB=0 tonen terwijl je nog actieve koolhydraten hebt](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB reaches 0 too early**
+
+If COB goes to 0 while your BG still rises from the meal, and you see orange dots on the COB graph, **AAPS** removed the carbs with the [minimal carbs absorption](#cob-calculation-oref1), faster than you absorbed them.
+
+- Check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected).
+- Bij een maaltijd die langzaam wordt opgenomen, verdelen [verlengde koolhydraten](../DailyLifeWithAaps/ExtendedCarbs.md) de koolhydraten over meerdere uren.
+- You can lower **SMB min 5m carbs impact** (see [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Read the warning below first.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** calculate the minimum from the size of each meal. But only **Sensitivity Oref1** detects unannounced meals (UAM): see [Sensitivity detection](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Een **te hoge** waarde brengt COB te vroeg op nul. De loop geeft dan minder insuline, en je BG kan een tijd hoog blijven.
+- Een **te lage** waarde houdt COB nog uren vast nadat de koolhydraten zijn opgenomen. De loop geeft dan insuline voor koolhydraten die er niet meer zijn, wat een hypoglykemie kan veroorzaken. Dit is de gevaarlijkste kant.
+
+Wijzig de waarde in kleine stappen, en houd je COB en BG na maaltijden meerdere dagen in de gaten.
+```
 
 ## Definities van het [Profiel](../SettingUpAaps/YourAapsProfile.md)
 
