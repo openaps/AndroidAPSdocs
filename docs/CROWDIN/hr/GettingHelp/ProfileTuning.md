@@ -53,7 +53,9 @@ To znači da je obrok probavljen i da u tijelu više nema ugljikohidrata.
 
 **AAPS** može pokazivati [COB=0 iako još imate ugljikohidrata u tijelu](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB prerano pada na 0**
+(profiletuning-cob-zero-early)=
+
+**COB prerano pada na 0**
 
 Ako COB padne na 0 dok vaš GUK još raste od obroka, a na grafu COB vidite narančaste točke, **AAPS** je oduzeo ugljikohidrate prema [minimalnoj apsorpciji ugljikohidrata](#cob-calculation-oref1), brže nego što ste ih apsorbirali.
 
