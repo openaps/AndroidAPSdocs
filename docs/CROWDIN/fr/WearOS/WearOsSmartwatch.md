@@ -99,10 +99,10 @@ Le **Cadran Aperçu** est un cadran simple, facile à lire. Il ressemble à l'é
 
 Ce qu'il affiche:
 
-- **Le cercle de glycémie** de l'écran principal : la valeur de glycémie, le delta, l'âge de la mesure et la tendance. La flèche du mode de fonctionnement et la marque SMB sont sur l'anneau, comme sur le téléphone.
+- **Le cercle de glycémie** de l'écran principal : la valeur de glycémie, le delta, l'âge de la mesure et la tendance. La flèche du mode de fonctionnement et la marque SMB sont sur l'anneau, comme sur le téléphone. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
 - L'**IA** et les **GA** sous le cercle. Les glucides que vous avez saisis pour plus tard s'affichent à la place du nom **GA**, par exemple « 32 g plus tard ».
 - **Insuline maintenant** : une ligne pour ce que la boucle fait avec l'insuline maintenant. Elle affiche le débit basal temporaire en % et le dernier SMB. Pendant que la boucle ne fonctionne pas (suspendue, déconnectée ou désactivée), elle affiche le temps restant. Pour un mode sans fin, elle affiche le nom du mode.
-- **Deux barres latérales** au bord de l'écran. Par défaut, la barre de gauche affiche la batterie du téléphone **AAPS** et la barre de droite l'insuline restante dans le réservoir.
+- **Deux barres latérales** au bord de l'écran. Par défaut, la barre de gauche affiche la batterie du téléphone **AAPS** et la barre de droite l'insuline restante dans le réservoir. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
 
 Un appui ouvre l'écran correspondant de l'application de la montre :
 
@@ -116,7 +116,31 @@ Un appui ouvre l'écran correspondant de l'application de la montre :
 
 Ce sont les appuis quand **Action Appui Complication** est laissé sur **Défaut**, voir [Paramètres liés aux complications](#WearOsSmartwatch-complication-settings). Tant que **Contrôle Montre** est désactivé sur le téléphone, la flèche du mode de fonctionnement, l'IA et les GA ouvrent le menu principal.
 
-**Barres latérales.** Faites un appui long sur le cadran, appuyez sur **Personnaliser** et choisissez une source de données pour **À gauche du cercle** et **À droite du cercle**. Une barre latérale affiche une complication qui a une jauge, comme [Batterie téléphone ou Réservoir](#Watchfaces-complications). Une jauge de la montre elle-même, par exemple la batterie de la montre, fonctionne aussi. Seules les deux barres latérales peuvent être changées. Les autres parties du cadran sont fixes.
+(wearos-overview-watchface-side-bars)=
+
+**Barres latérales.** Faites un appui long sur le cadran, appuyez sur **Personnaliser** et choisissez une source de données pour **À gauche du cercle** et **À droite du cercle**. Seules les deux barres latérales peuvent être changées. Les autres parties du cadran sont fixes.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
 
 **Affichage permanent.** L'affichage permanent montre l'heure et le même cercle de glycémie, moins lumineux, avec la mesure en blanc. Deux interrupteurs dans l'éditeur de cadran affichent ou masquent les autres parties : **Affichage permanent : IA et GA** et **Affichage permanent : insuline maintenant**. Les deux sont activés par défaut. Les barres latérales ne sont pas affichées sur l'affichage permanent. L'âge de la mesure augmente tout seul, même quand la montre est en veille.
 
