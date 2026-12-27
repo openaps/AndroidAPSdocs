@@ -1,6 +1,6 @@
 (operation-of-aaps-via-your-wear-os-smartwatch)=
 
-# Remote control from a Wear OS watch
+# שליטה מרחוק משעון Wear OS
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -208,8 +208,8 @@
     **לולאה וטלפון**
     
     * **מצב הפעלה** (`SMALL IMAGE` / `ICON`, פותח _בוחר מצב ההפעלה_): מצב הלולאה הנוכחי כסמל: לולאה סגורה, לולאה פתוחה, השהיה עקב ערך סוכר נמוך, מושהית, מנותקת או מושבתת. הקשה פותחת בוחר עם שינויי המצב שמותרים כרגע, למשל **השהיית הלולאה**, **ניתוק המשאבה**, **חידוש הלולאה** או **חיבור המשאבה מחדש**. אותו בוחר נמצא בתפריט הראשי של **AAPS** תחת **מצב הפעלה**.
-    * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. הוא מתעדכן יחד עם שאר הנתונים של **AAPS**, בדרך כלל כל 5 דקות עם קריאה חדשה.
-    * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+    * **סוללת המעלה/הטלפון** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, פותח _תפריט_): הסוללה של הטלפון עם **AAPS**, כמד עם סמל סוללה, כמספר או כסמל בלבד. הוא מתעדכן יחד עם שאר הנתונים של **AAPS**, בדרך כלל כל 5 דקות עם קריאה חדשה.
+    * **מכל** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, פותח _תפריט_): האינסולין שנותר במשאבה, כמד עם סמל מכל או כמספר. משאבת פאץ' מודדת את כמות האינסולין במכל רק עד גבול מסוים. פוד מציג "50+ U" עם מד מלא עד שנותרו בו פחות מ-50 U. במשאבות אחרות המד מלא ב-200 U ומעלה.
     
     הבוחר **מצב הפעלה**, כפי שהוא נפתח מרכיב ה-complication, מהתפריט הראשי או מאריח מצב ההפעלה:
     
