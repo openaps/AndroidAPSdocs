@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## L'écran principal
 
@@ -58,7 +60,9 @@ La couleur de la glycémie reflète sa position par rapport à la [fourchette](#
 
 ![Cercle de glycémie dans la fourchette, vert](../images/main/Home_Delta.png) ![Cercle de glycémie au-dessus de la fourchette, jaune](../images/main/Home_Delta_high.png) ![Cercle de glycémie en dessous de la fourchette, rouge](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### État de la boucle
 
@@ -137,31 +141,37 @@ Pompe déconnectée — le temps restant est affiché dans la pilule. Les bouton
 
 Une confirmation est demandée après chaque choix.
 
-```{admonition} Alarme : la pompe n'a pas accepté la basale temporaire à zéro :class: warning Quand la pompe est déconnectée, **AAPS** garde une basale temporaire à zéro sur la pompe et la renvoie si elle manque. Si cela échoue encore après 10 minutes, **AAPS** déclenche une alarme urgente : *« La pompe n'a pas accepté la basale temporaire à zéro. Elle peut toujours donner de l'insuline basale. Vérifiez la pompe. »* L'alarme se répète toutes les 15 minutes jusqu'à ce que la basale temporaire à zéro soit en place ou que la déconnexion se termine. Si vous la voyez, vérifiez votre pompe : elle injecte peut-être de l'insuline basale, alors qu'**AAPS** l'affiche comme déconnectée.
+```{warning}
+**Alarme : la pompe n'a pas accepté la basale temporaire à zéro**
 
-    <br />Remarque : les modes proposés dépendent de votre progression dans les [Objectifs](../SettingUpAaps/CompletingTheObjectives.md). Boucle Fermée et AGB deviennent disponibles seulement quand vous les terminez.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Signe d'avertissement glycémie
-    
-    Si **AAPS** détecte un problème avec les glycémies qu'il reçoit, un raccourci vers votre source de glycémie (avec son nom, par exemple **xDrip+ Glycémie**) apparaît dans la barre du bas de l'écran principal, avec un badge d'avertissement rouge. Appuyez dessus pour ouvrir l'[écran Source GLY](#aaps-screens-bg-source).
-    
-    ##### Données de glycémie en double
-    
-    Le signe d'avertissement rouge vous demande d'agir tout de suite : vous recevez des **données de glycémie en double**, ce qui empêche la boucle de bien faire son travail. **AAPS** ne peut pas calculer la tendance de votre glycémie de façon fiable avec des valeurs en double, il arrête donc les corrections.
-    
-    Si votre boucle était fermée, **AAPS** la passe en mode [Arrêt Glycémie Basse (AGB)](#KeyAapsFeatures-LGS) : la flèche autour du cercle de glycémie devient violette et la pilule affiche **AGB**.
-    
-      ![Données de glycémie en double : icône de boucle AGB et raccourci de la source de glycémie avec un badge d'avertissement rouge](../images/bg_warn_red.png)
-    
-    Appuyez sur le cercle de glycémie : la carte **Restrictions** en haut vous dit pourquoi : « BgQualityCheck: Mode AGB en raison des valeurs en double dans la source de glycémie ».
-    
-      ![Boîte de dialogue du mode de fonctionnement : AGB en raison des valeurs en double](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Votre boucle fonctionne en Arrêt Glycémie Basse
-    :class: note
-    Votre boucle continue de fonctionner, mais seulement pour vous protéger des hypoglycémies : **AAPS** peut encore réduire ou suspendre votre basale, mais il ne donnera aucune insuline de correction tant que vous n'aurez pas résolu ce problème !
-    
+Quand la pompe est déconnectée, **AAPS** garde une basale temporaire à zéro sur la pompe et la renvoie si elle manque. Si cela échoue encore après 10 minutes, **AAPS** déclenche une alarme urgente : *« La pompe n'a pas accepté la basale temporaire à zéro. Elle peut toujours donner de l'insuline basale. Vérifiez la pompe. »* L'alarme se répète toutes les 15 minutes jusqu'à ce que la basale temporaire à zéro soit en place ou que la déconnexion se termine. Si vous la voyez, vérifiez votre pompe : elle injecte peut-être de l'insuline basale, alors qu'**AAPS** l'affiche comme déconnectée.
+```
+
+Remarque : les modes proposés dépendent de votre progression dans les [Objectifs](../SettingUpAaps/CompletingTheObjectives.md). Boucle Fermée et AGB deviennent disponibles seulement quand vous les terminez.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Avertissement Glycémie
+
+Si **AAPS** détecte un problème avec les glycémies qu'il reçoit, un raccourci vers votre source de glycémie (avec son nom, par exemple **xDrip+ Glycémie**) apparaît dans la barre du bas de l'écran principal, avec un badge d'avertissement rouge. Appuyez dessus pour ouvrir l'[écran Source GLY](#aaps-screens-bg-source).
+
+##### Données de glycémie en double
+
+Le signe d'avertissement rouge vous demande d'agir tout de suite : vous recevez des **données de glycémie en double**, ce qui empêche la boucle de bien faire son travail. **AAPS** ne peut pas calculer la tendance de votre glycémie de façon fiable avec des valeurs en double, il arrête donc les corrections.
+
+Si votre boucle était fermée, **AAPS** la passe en mode [Arrêt Glycémie Basse (AGB)](#KeyAapsFeatures-LGS) : la flèche autour du cercle de glycémie devient violette et la pilule affiche **AGB**.
+
+![Données de glycémie en double : icône de boucle AGB et raccourci de la source de glycémie avec un badge d'avertissement rouge](../images/bg_warn_red.png)
+
+Appuyez sur le cercle de glycémie : la carte **Restrictions** en haut vous dit pourquoi : « BgQualityCheck: Mode AGB en raison des valeurs en double dans la source de glycémie ».
+
+![Boîte de dialogue du mode de fonctionnement : AGB en raison des valeurs en double](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Votre boucle fonctionne en Arrêt Glycémie Basse**
+
+Votre boucle continue de fonctionner, mais seulement pour vous protéger des hypoglycémies : **AAPS** peut encore réduire ou suspendre votre basale, mais il ne donnera aucune insuline de correction tant que vous n'aurez pas résolu ce problème !
+```
 
 Vous devez savoir pourquoi vous avez des Gly dupliquées :
 
@@ -179,9 +189,11 @@ Cependant, quand il y a beaucoup de doublons, il peut être plus facile de
 * réinitialiser votre base de données dans le menu de maintenance et
 * [réimporter vos paramètres](../Maintenance/ExportImportSettings.md)
 
-    {admonition} Repassez vous-même en Boucle Fermée
-    :class: important
-    **AAPS** ne revient pas tout seul en **Boucle Fermée** une fois les doublons supprimés. Appuyez sur le cercle de glycémie de l'écran principal et choisissez à nouveau **Boucle Fermée**.
+```{important}
+**Repassez vous-même en Boucle Fermée**
+
+**AAPS** ne revient pas tout seul en **Boucle Fermée** une fois les doublons supprimés. Appuyez sur le cercle de glycémie de l'écran principal et choisissez à nouveau **Boucle Fermée**.
+```
 
 ##### Données de glycémie plates
 
@@ -451,7 +463,9 @@ La ligne **jaune fine** montre l'activité de l'insuline.
 
 Elle indique la capacité de l'insuline présente dans votre corps à faire baisser la glycémie, si aucun autre facteur (comme les glucides) n'était présent.
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Section E - Graphiques supplémentaires
 
@@ -623,7 +637,9 @@ Appuyez sur la bulle pour ouvrir le panneau **Notification**. Chaque message aff
 
 ![Panneau de notification avec un message et son bouton Fermer](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Assistant bolus
 
