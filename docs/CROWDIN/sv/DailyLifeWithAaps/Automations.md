@@ -272,25 +272,25 @@ inga
 
 * inga. Så länge villkoren för en regel med den här åtgärden är uppfyllda kontrollerar **AAPS** inte reglerna under den i listan. Så snart villkoren inte längre är uppfyllda kontrolleras reglerna nedanför som vanligt. Lägg till den i en regel som ska gå före reglerna under den (se [ordningen för automatiseringarna](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Åtgärder:** **Kör scen**, **Stoppa scen**, **Aktivera scen**, **Inaktivera scen** (i gruppen **Scener**)
 
 **Alternativ:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* välj den [scen](Scenes.md) som ska köras, stoppas, aktiveras eller inaktiveras.
+* **Stoppa scen** avslutar den valda scenen bara om det är den scen som körs just nu. Om en annan scen körs lämnas den i fred, och regeln hoppas över så länge den valda scenen inte körs. Scenen avslutas som om du själv hade stoppat den: dess uppföljningsscen startas inte.
+* Medan en [scen](Scenes.md) körs äger den det tillfälliga målvärdet och profilen. De åtgärder som startar eller avbryter ett tillfälligt målvärde, byter profil eller ändrar procent av profil kräver då ”ingen scen körs”, om inte en åtgärd **Stoppa scen** kommer före dem i samma regel.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Åtgärdernas ordning i en regel
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Åtgärderna i en regel körs i den ordning de står i listan. När en regel har mer än en åtgärd har varje åtgärd ett handtag: håll fingret på det och dra åtgärden uppåt eller nedåt.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Ordningen har betydelse för de **Förutsättningar** som **AAPS** lägger till i en regel. En tidigare åtgärd kan avsluta det som en senare åtgärd behöver ha avslutat:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Avbryt tillfälligt målvärde*, sedan *Starta tillfälligt målvärde*: regeln körs även medan ett tillfälligt målvärde pågår, eftersom den första åtgärden avslutar det.
+* *Stoppa scen*, sedan *Kör scen* (eller en åtgärd för tillfälligt målvärde eller profil): regeln körs även medan den första scenen körs. På så sätt kan en enda regel byta scen.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Förutsättningarna som visas under regeln följer med vid varje flytt. Varje förutsättning kontrolleras igen precis innan dess åtgärd körs. Om en tidigare åtgärd inte klarade det som behövdes stannar regeln där, och [loggen för Automation](#Automations-automation-logs) talar om varför, till exempel *Stoppad, inte sant nu: Tillfälligt målvärde finns inte*.
 
 När ‘Åtgärden’ har lagts till måste du ändra standardvärdena till de värden du vill ha. Klicka på standardvärdena och justera dem.
 
@@ -380,7 +380,7 @@ Skärmbilder som visar utlösarna för Automation:
 
 Obs! Exporten loggas i Careportal
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Åtgärden väntar tills exporten har nått alla platser du har valt (lokalt, molnlagring eller båda). Om en plats misslyckas, misslyckas åtgärden och meddelandet talar om vilken, till exempel ”*Inställningarna exporterades lokalt, men exporten till molnlagring MISSLYCKADES!*”.
 
 ### Automatisk export: Podaktivering (endast pod-pumpar)
 
