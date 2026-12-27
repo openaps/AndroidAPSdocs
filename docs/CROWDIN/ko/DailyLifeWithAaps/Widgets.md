@@ -16,13 +16,13 @@
 
 ![Android 위젯 선택 화면의 AAPS 위젯](../images/widgets/widget_picker_aaps.png)
 
-| 위젯                            | 기본 크기 | 표시 내용                                                                                                                                                                                                                                                           |
-| ----------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **AAPS 위젯**                   | 5 × 2 | The [status block](#aaps-screens-profile--target) of the main screen: the profile pill, the BG circle with the running mode drawn around it, IOB and COB as big numbers, and the chips under them. Icons, colours and words are the same as on the main screen. |
-| **AAPS 혈당 원**                 | 2 × 2 | The BG circle of the main screen: a ring in the BG colour, the trend, the delta, the BG value and the time since the last reading, with the running mode drawn around the circle.                                                                               |
-| **AAPS 소형**                   | 2 × 2 | 프로파일 이름, 추세 화살표가 있는 혈당, 마지막 측정 후 지난 시간, 증분, IOB, COB.                                                                                                                                                                                                           |
-| **AAPS 혈당 + IOB + COB (컴팩트)** | 4 × 1 | 혈당과 추세 화살표, IOB, COB를 한 줄로 표시합니다.                                                                                                                                                                                                                               |
-| **AAPS 혈당 그래프**               | 3 × 1 | 혈당 값과 최근 측정값의 작은 그래프.                                                                                                                                                                                                                                           |
+| 위젯                            | 기본 크기 | 표시 내용                                                                                                                                     |
+| ----------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **AAPS 위젯**                   | 5 × 2 | 메인 화면의 [상태 블록](#aaps-screens-profile--target): 프로파일 막대, 둘레에 실행 모드가 그려진 혈당 원, 큰 숫자로 표시된 IOB와 COB, 그리고 그 아래의 칩입니다. 아이콘, 색, 글자는 메인 화면과 같습니다. |
+| **AAPS 혈당 원**                 | 2 × 2 | 메인 화면의 혈당 원: 혈당 색의 고리, 추세, 증분, 혈당 값, 마지막 측정 후 경과 시간이 표시되며, 원 둘레에 실행 모드가 그려집니다.                                                            |
+| **AAPS 소형**                   | 2 × 2 | 프로파일 이름, 추세 화살표가 있는 혈당, 마지막 측정 후 지난 시간, 증분, IOB, COB.                                                                                     |
+| **AAPS 혈당 + IOB + COB (컴팩트)** | 4 × 1 | 혈당과 추세 화살표, IOB, COB를 한 줄로 표시합니다.                                                                                                         |
+| **AAPS 혈당 그래프**               | 3 × 1 | 혈당 값과 최근 측정값의 작은 그래프.                                                                                                                     |
 
 홈 화면의 **AAPS 위젯**, **혈당 원**, **소형** 위젯:
 
