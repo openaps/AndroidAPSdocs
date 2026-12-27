@@ -272,25 +272,25 @@
 
 * отсутствует. Пока условия правила с этим действием выполняются, **AAPS** не проверяет правила ниже него в списке. Как только его условия снова перестают выполняться, правила ниже проверяются как обычно. Добавьте его в правило, которое должно иметь приоритет над правилами ниже (см. [порядок автоматизаций](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Действия:** **Запустить сценарий**, **Остановить сценарий**, **Включить сценарий**, **Отключить сценарий** (в группе **Сценарии**)
 
 **Варианты:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* выберите [сценарий](Scenes.md), который нужно запустить, остановить, включить или отключить.
+* **Остановить сценарий** завершает выбранный сценарий, только если именно он выполняется сейчас. Если выполняется другой сценарий, он не затрагивается, а правило пропускается, пока выбранный сценарий не выполняется. Сценарий завершается так, как если бы вы остановили его сами: следующий за ним сценарий не запускается.
+* Пока выполняется [сценарий](Scenes.md), он управляет временной целью и профилем. Тогда действиям, которые запускают или останавливают временную цель, переключают профиль или меняют процент профиля, нужно условие «сценарий не выполняется», если только перед ними в том же правиле не стоит действие **Остановить сценарий**.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Порядок действий в правиле
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Действия правила выполняются в порядке списка. Когда в правиле больше одного действия, у каждого действия есть ручка: нажмите и удерживайте ее, чтобы перетащить действие вверх или вниз.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Порядок важен для **Предусловий**, которые **AAPS** добавляет к правилу. Более раннее действие может завершить то, что должно быть завершено для более позднего:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Остановить врем цель*, затем *Начать врем цель*: правило выполняется и тогда, когда временная цель действует, потому что первое действие ее завершает.
+* *Остановить сценарий*, затем *Запустить сценарий* (или действие с временной целью или профилем): правило выполняется и тогда, когда выполняется первый сценарий. Так одно правило может переключать сценарии.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Предусловия, показанные под правилом, обновляются после каждого перемещения. Каждое предусловие проверяется еще раз прямо перед выполнением своего действия. Если более раннее действие не сделало того, что было нужно, правило останавливается на этом месте, а [журнал автоматизации](#Automations-automation-logs) сообщает причину, например *Остановлено, условие сейчас не выполнено: Временная цель не существует*.
 
 После добавления «Действия» значения по умолчанию должны быть изменены на желаемую величину путем нажатия и изменения значения по умолчанию.
 
@@ -380,7 +380,7 @@ Wi-Fi SSID — хороший способ запускать **Автомати
 
 Примечание: выполнение экспорта записывается в Портал терапии
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Действие ждет, пока экспорт не дойдет до каждого выбранного вами места (локально, облачное хранилище или оба). Если одно из мест дает сбой, действие завершается с ошибкой, а сообщение указывает, какое именно, например «*Настройки экспортированы локально, но экспорт в облачное хранилище НЕ УДАЛСЯ!*».
 
 ### Автоматический экспорт: активация Pod (только для патч-помп)
 
