@@ -272,25 +272,25 @@ ingen
 
 * ingen. Så lenge betingelsene i en regel med denne handlingen er sanne, sjekker **AAPS** ikke reglene under den i listen. Så snart betingelsene er usanne igjen, sjekkes reglene under som vanlig. Legg den til i en regel som skal ha prioritet over reglene under seg (se [rekkefølgen på automasjonene](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Handlinger:** **Kjør scene**, **Avslutt scene**, **Aktiver scene**, **Deaktiver scene** (i gruppen **Scener**)
 
 **Alternativer:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* velg [scenen](Scenes.md) som skal kjøres, avsluttes, aktiveres eller deaktiveres.
+* **Avslutt scene** avslutter den valgte scenen bare hvis det er den som kjører nå. Hvis en annen scene kjører, blir den ikke berørt, og regelen hoppes over så lenge den valgte scenen ikke kjører. Scenen avsluttes som om du hadde avsluttet den selv: oppfølgingsscenen startes ikke.
+* Mens en [scene](Scenes.md) kjører, styrer den det midlertidige målet og profilen. Handlingene som starter eller avbryter et midlertidig mål, bytter profil eller endrer profilprosenten, krever da at ingen scene kjører, med mindre en **Avslutt scene**-handling kommer før dem i den samme regelen.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Rekkefølgen på handlingene i en regel
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Handlingene i en regel kjøres i samme rekkefølge som i listen. Når en regel har mer enn én handling, har hver handling et håndtak: trykk og hold på det for å dra handlingen opp eller ned.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Rekkefølgen har betydning for **forutsetningene** som **AAPS** legger til i en regel. En tidligere handling kan avslutte det en senere handling trenger å få avsluttet:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Avbryt midlertidig mål*, deretter *Start midlertidig mål*: regelen kjører også mens et midlertidig mål er aktivt, fordi den første handlingen avslutter det.
+* *Avslutt scene*, deretter *Kjør scene* (eller en handling for midlertidig mål eller profil): regelen kjører også mens den første scenen kjører. Dermed kan én regel bytte mellom scener.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Forutsetningene som vises under regelen, oppdateres etter hver flytting. Hver forutsetning sjekkes på nytt rett før handlingen den gjelder for, kjøres. Hvis en tidligere handling ikke klarte det som trengtes, stopper regelen der, og [Automasjonsloggen](#Automations-automation-logs) sier hvorfor, for eksempel *Stoppet, stemmer ikke nå: Midlertidig mål finnes ikke*.
 
 Når «Handlingen» er lagt til, må du endre standardverdiene til det tallet du ønsker, ved å trykke på dem og justere.
 
@@ -380,7 +380,7 @@ Skjermbilder som viser utløserne for automasjonen:
 
 Merk: Eksporten blir loggført i Helseportal
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Handlingen venter til eksporten har nådd alle stedene du har valgt (lokalt, skylagring eller begge). Hvis ett sted mislykkes, mislykkes handlingen, og meldingen sier hvilket, for eksempel «*Innstillinger eksportert lokalt, men eksport til skylagring MISLYKTES!*».
 
 ### Uovervåket eksport: Pod-aktivering (bare patch-pumper)
 
