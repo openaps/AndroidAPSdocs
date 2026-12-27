@@ -6,9 +6,10 @@
 
 * A la bomba DanaRS/i/i2, l'aplicació fa servir "BASAL A". Les dades que hi hagi se sobreescriuen.
 
-    {contents} Taula de continguts
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Capacitats de la bomba amb AAPS
 
