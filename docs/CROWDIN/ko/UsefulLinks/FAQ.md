@@ -46,7 +46,7 @@ AAPS 워치 앱으로 볼러스를 주입하거나 설정을 바꾸는 경우, �
 
 샤워, 목욕, 수영, 운동 또는 다른 활동을 위해 펌프를 빼는 경우, IOB를 정확하게 유지하려면 인슐린이 주입되지 않는다는 것을 AAPS에 알려야 합니다.
 
-The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. 오랫동안 연결을 해제할 때 인슐린 부족을 피하는 방법은 [샤워나 활동을 위해 펌프 연결 해제하기](#pumps-cannulas-disconnecting)를 참조하십시오.
+펌프는 AAPS 메인 화면의 [실행 모드](#AapsScreens-loop-status)에서 연결 해제할 수 있습니다: 혈당 원을 탭하고 필요한 시간으로 **펌프 연결 해제**를 선택하십시오. 활동이 계획보다 길어지면 다시 탭하고 새 시간을 고르십시오: 먼저 다시 연결할 필요는 없습니다. 오랫동안 연결을 해제할 때 인슐린 부족을 피하는 방법은 [샤워나 활동을 위해 펌프 연결 해제하기](#pumps-cannulas-disconnecting)를 참조하십시오.
 
 #### 권장 사항은 CGM 측정값 하나만을 기준으로 하지 않습니다
 
@@ -407,7 +407,7 @@ dev 버전은 실제 루프용이 아니라 테스트용입니다: 계속하기 
 
 하단 바의 혈당 출처 바로가기에 있는 빨간 경고 배지(이전 버전의 빨간 삼각형)는 중복 혈당 값이 있어 AAPS가 증분을 정확하게 계산할 수 없다는 뜻입니다. 폐쇄 루프가 **저혈당 주입 정지** 모드로 바뀝니다: 저혈당을 막기 위해 기저를 줄이거나 멈추는 기능은 계속하지만, 교정 인슐린은 주지 않습니다. 경고를 없애려면 중복된 값마다 혈당 값 하나를 삭제해야 합니다. 바로가기를 눌러 [혈당 출처 화면](#aaps-screens-bg-source)을 여십시오: 중복 값은 빨간색으로 강조 표시됩니다. 삭제할 줄 하나를 길게 누르고, 중복된 줄마다 하나씩 체크한 다음 휴지통 아이콘을 누르십시오. 중복 혈당 값이 너무 많으면 AAPS 데이터베이스를 초기화해야 할 수도 있습니다. 이 경우 통계, IOB, COB, 선택한 프로파일도 잃게 됩니다.
 
-경고가 사라져도 AAPS는 스스로 **폐쇄 루프**로 돌아가지 않습니다. Tap the BG circle on the main screen and select **Closed Loop** again.
+경고가 사라져도 AAPS는 스스로 **폐쇄 루프**로 돌아가지 않습니다. 메인 화면의 혈당 원을 탭하고 **폐쇄 루프**를 다시 선택하십시오.
 
 문제의 가능한 원인: xDrip 및/또는 NS의 혈당 백필(backfill).
 
