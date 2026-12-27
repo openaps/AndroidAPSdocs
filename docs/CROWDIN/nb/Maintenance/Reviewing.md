@@ -175,7 +175,9 @@ Du kan bruke knappen **Dupliser** på linje **2** for å lage en kopi av et **Pr
 
 Denne fanen viser alle merknader og helseportal-oppføringer som er registrert i **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Kjøremodus
 
 ![Kjøremodus](../images/Maintenance/TreatmentsView6.png)
