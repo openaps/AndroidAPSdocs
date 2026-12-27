@@ -82,11 +82,23 @@ Die Farben der AAPS-Modi:
 5. Rot, mit Pausenzeichen = Loop pausiert (vorübergehend angehalten, aber Basalinsulin wird abgegeben) - die Restzeit steht in der Pille
 6. Grau, mit Pausenzeichen = Pumpe getrennt (vorübergehend gar keine Insulinabgabe) - die Restzeit steht in der Pille
 
-Im Closed Loop zeigt ein kleines Dreieck am unteren Ende des Pfeils um den BZ-Kreis den Zustand von [SMB](#Open-APS-features-super-micro-bolus-smb). Es ist dasselbe Dreieck wie bei den SMBs im Diagramm:
+(aaps-screens-smb-triangle)=
 
-* **gefülltes** Dreieck: SMB ist eingeschaltet und kann jetzt abgegeben werden
-* **nur umrandetes** Dreieck: SMB ist in Deinen Einstellungen eingeschaltet, aber etwas lässt es im Moment nicht zu (zum Beispiel ein noch nicht erreichtes Ziel (Objective) oder eine Pumpe, die keine SMBs abgeben kann)
-* **kein** Dreieck: SMB ist ausgeschaltet
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Es ist dasselbe Dreieck wie bei den SMBs im Diagramm:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 Tippe auf den **BZ-Kreis** oder auf den AAPS-Modus am Anfang der Pille, um den Loop-Dialog zu öffnen. Was der Dialog anbietet, hängt vom aktuellen Zustand ab:
 
