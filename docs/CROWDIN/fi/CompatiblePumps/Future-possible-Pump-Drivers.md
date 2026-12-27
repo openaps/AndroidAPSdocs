@@ -2,9 +2,10 @@
 
 Tämä on luettelo joistakin markkinoilla olevista pumpuista, niiden tuesta muissa loop-järjestelmissä ja niiden tilasta AAPS:ssä. Lopussa on tietoa siitä, mitä pumpulta vaaditaan, jotta se on ”loop-kelpoinen”.
 
-    {contents} Sisällysluettelo
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumput, joiden AAPS-integraatio on työn alla
 
