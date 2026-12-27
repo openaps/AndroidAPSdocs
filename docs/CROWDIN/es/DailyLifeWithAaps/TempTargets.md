@@ -140,7 +140,7 @@ También puedes poner un objetivo temporal sin abrir esta pantalla:
 - como parte de una **[escena](Scenes.md)** (la acción *Objetivo temporal*), o
 - desde una regla de **Automatización** (*Iniciar objetivo temporal* / *Detener objetivo temporal*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Mientras una [escena](Scenes.md) está en marcha, el objetivo temporal es de la escena: un objetivo temporal nuevo se rechaza por todas estas vías, salvo un objetivo temporal **Hipo**. Cambia el objetivo en la escena: consulta [Lo que no puedes cambiar mientras una escena está en marcha](#scenes-locks).
 
 * * *
 
