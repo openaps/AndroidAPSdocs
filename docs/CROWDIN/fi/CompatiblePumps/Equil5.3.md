@@ -16,17 +16,17 @@ Nämä ohjeet koskevat Equil-insuliinipumpun määrittämistä.
 * Kesäajan ja aikavyöhykkeen muutokset on hoidettava käsin.
 
 ## Laitteisto- ja ohjelmistovaatimukset
-* **Compatible Equil hardware**
+* **Yhteensopivat Equil-laitteet**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** tukee tämän taulukon pumppuja. Se tarkistaa sarjanumeron ja laiteohjelmiston version, kun yhdistät pumpun pariksi:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Sarjanumeron alku | Laiteohjelmisto |
+  | ----------------- | --------------- |
+  | A, D, 0, 1 tai 3  | 5.3 tai uudempi |
+  | A                 | 2.x             |
+  | 6, 7, 8 tai 9     | 1.0 tai uudempi |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Kaikki muut pumput hylätään pariksi yhdistämisen yhteydessä, ja näkyviin tulee viesti ”*AAPS ei tue tätä pumppua tai sen laiteohjelmiston versiota*”. Jos tällainen pumppu on jo yhdistetty pariksi, se toimii edelleen, mutta **AAPS** näyttää saman viestin, kun aloitat säiliön vaihdon, eikä aloita täyttöä.
 
 * **AAPS** rakennettuna ja asennettuna [AAPS:n rakentaminen](../SettingUpAaps/BuildingAaps.md) -ohjeiden mukaan
 
