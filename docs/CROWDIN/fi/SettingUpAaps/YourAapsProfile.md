@@ -290,7 +290,7 @@ Jos muutat **profiiliasi**, varmista, että muokkaat oikeaa **profiilia**: käyt
 
 **Profiiliapuri on tarkoitettu auttamaan sinua löytämään lapsellesi aloitusprofiilin. Vaikka se perustuu kahden eri sairaalan aineistoihin, keskustele aina hoitotiimisi kanssa ennen uuden profiilin käyttöönottoa!**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
+Profiiliapuri tarjoaa kahden eri sairaalan lapsiaineistot, joiden avulla löydät aloitusprofiilin enintään 18-vuotiaalle lapsellesi. Jos syötät yli 18 vuoden iän, käytetään 18-vuotiaan profiilia eikä painoa kysytä: syötä TDD.
 
 ![Profiiliapuri, lapset 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
