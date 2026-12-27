@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 Στην αντλία Insight, το εκτεταμένο bolus *δεν είναι διαθέσιμο* αν χρησιμοποιείται [προσομοίωση TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+Όσο εκτελείται το εκτεταμένο bolus, το κύκλωμα λειτουργεί σε λειτουργία **Ανοιχτό Κύκλωμα** (η κύρια οθόνη δείχνει **Ανοιχτό Κύκλωμα** στην κάψουλα προφίλ, και το βέλος γύρω από τον κύκλο BG γίνεται μπλε), και το κλειστό κύκλωμα ενεργοποιείται ξανά αυτόματα όταν τελειώσει το εκτεταμένο bolus:
 
 ![Εικονίδιο Ανοιχτού Κυκλώματος στην κύρια οθόνη όσο τρέχει ένα εκτεταμένο bolus](../images/extended_bolus_main_screen.png)
 
