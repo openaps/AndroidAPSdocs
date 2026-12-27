@@ -155,12 +155,12 @@ Prima di poter attivare un pod, assicurati che il tuo RileyLink sia accoppiato e
 
     Se non hai mai attivato un profilo, prima compare un passo **Profilo richiesto**. Seleziona il profilo da applicare all'attivazione.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Attiva pod** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Attiva pod** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
+    ```
 
 02. Viene mostrata la schermata **Riempi pod**. Riempi un pod nuovo con insulina sufficiente per 3 giorni e ascolta i due bip. Significano che è stata riempita la quantità minima di 80 unità. Svuota completamente la siringa di riempimento, anche dopo aver sentito i due bip. Quando calcoli la quantità totale di insulina che ti serve per 3 giorni, tieni conto che il riempimento del pod usa da 12 a 15 unità. Non togliere ancora il cappuccio dell'ago del pod.
 
@@ -206,12 +206,12 @@ Prima di poter attivare un pod, assicurati che il tuo RileyLink sia accoppiato e
 
 11. Viene mostrata la schermata **Pod attivato**. Controlla che la cannula sia stata inserita correttamente e cambia il pod se pensi che non lo sia. Premi **Termina**. Congratulazioni! Hai avviato una nuova sessione con un pod attivo.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Gli screenshot dei passi da 2 a 11 sono di una versione precedente di **AAPS** e in **AAPS** 4 possono essere diversi. I passi **Seleziona Insulina** e **Posizione del sito** non sono mostrati nelle immagini.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Gli screenshot dei passi da 2 a 11 sono di una versione precedente di **AAPS** e in **AAPS** 4 possono essere diversi. I passi **Seleziona Insulina** e **Posizione del sito** non sono mostrati nelle immagini.
+    ```
 
 12. Torni alla schermata del micro Omnipod. Il pulsante **Attiva pod** viene sostituito da **Disattiva pod**, perché non puoi attivare un altro pod senza prima disattivare quello attivo.
 
@@ -236,12 +236,12 @@ Per disattivare un pod (per scadenza o per guasto del pod):
 
 1. Apri la schermata del micro Omnipod (**Gestisci** > **Micro**) e premi **Disattiva pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Disattiva pod** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Disattiva pod** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
+   ```
 
 2. Nella schermata **Disattiva pod**, assicurati prima che il RileyLink sia a breve distanza dal pod, ma non sopra né proprio accanto al pod. Poi premi **Avanti**. Una finestra chiede *Un pod disattivato non può essere riutilizzato. Disattivare questo pod adesso?* Premi **OK** per iniziare a disattivare il pod, oppure **Annulla** per tenerlo. La disattivazione sospende tutta l'erogazione di insulina e non si può annullare.
 
@@ -261,21 +261,21 @@ Per disattivare un pod (per scadenza o per guasto del pod):
 
 5. Premi **Termina** per tornare alla schermata del micro Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot dei passi da 2 a 5 sono di una versione precedente di **AAPS** e in **AAPS** 4 possono essere diversi.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot dei passi da 2 a 5 sono di una versione precedente di **AAPS** e in **AAPS** 4 possono essere diversi.
+   ```
 
 6. Nella schermata del micro Omnipod, controlla che **Stato RileyLink** mostri **Connesso** e **Stato pod** mostri **Nessun pod attivo**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Termina** ti riporta direttamente alla schermata del micro Omnipod; non ci sono il menu Gestione pod né la scheda **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Termina** ti riporta direttamente alla schermata del micro Omnipod; non ci sono il menu Gestione pod né la scheda **Omnipod (POD)**.
+   ```
 
 ### Sospendere e riprendere l'erogazione di insulina
 
@@ -291,16 +291,16 @@ Usa questo comando per mettere il pod attivo in stato di sospensione. In questo 
 
 2. Quando il pod ha sospeso tutta l'erogazione di insulina, **Stato pod** mostra **Sospeso** e il pulsante **Sospendi** viene sostituito da **Riprendi erogazione**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 questi passi si fanno nella schermata del micro Omnipod invece che nella scheda **Omnipod (POD)**, e il risultato si vede in **Stato pod**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 questi passi si fanno nella schermata del micro Omnipod invece che nella scheda **Omnipod (POD)**, e il risultato si vede in **Stato pod**.
+   ```
 
 Se il comando fallisce, una finestra di **Avviso** mostra "Impossibile sospendere l'erogazione" con il motivo. Controlla la connessione del RileyLink e riprova.
 
@@ -312,16 +312,16 @@ Usa questo comando per dire al pod attivo, che è sospeso, di riprendere l'eroga
 
 2. Quando il comando riesce, **Stato pod** mostra di nuovo **In esecuzione** e il pulsante **Riprendi erogazione** scompare (il pulsante **Sospendi** torna visibile se lo hai abilitato).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 questi passi si fanno nella schermata del micro Omnipod invece che nella scheda **Omnipod (POD)**, e il risultato si vede in **Stato pod**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 questi passi si fanno nella schermata del micro Omnipod invece che nella scheda **Omnipod (POD)**, e il risultato si vede in **Stato pod**.
+   ```
 
 Se il comando fallisce, una finestra di **Avviso** mostra "Impossibile riprendere l'erogazione" con il motivo. Controlla la connessione del RileyLink e riprova.
 
@@ -335,30 +335,30 @@ La procedura qui sotto mostra come silenziare i bip del pod che iniziano quando 
 
 1. Quando si raggiunge l'ora di avviso, il pod emette dei bip per dirti che sta per scadere e va cambiato. Nella schermata del micro Omnipod, **Scadenza pod** mostra l'ora esatta in cui scade il pod (72 ore dopo l'attivazione); diventa **gialla** 4 ore prima. **Fine definitiva pod** mostra quando il pod smette di erogare insulina. **Avvisi pod attivi** mostra **Il pod scadrà presto** e compare il pulsante **Silenzia avvisi**. **AAPS** mostra anche una notifica sulla scadenza imminente del pod.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 il pulsante **ACK ALERTS** si chiama **Silenzia avvisi** ed è nella schermata del micro Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 il pulsante **ACK ALERTS** si chiama **Silenzia avvisi** ed è nella schermata del micro Omnipod.
+   ```
 
 2. Premi **Silenzia avvisi**. Il RileyLink invia al pod il comando di fermare i bip di avviso di scadenza.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    La schermata qui sopra è di una versione precedente di **AAPS**. In **AAPS** 4 il pulsante si chiama **Silenzia avvisi**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   La schermata qui sopra è di una versione precedente di **AAPS**. In **AAPS** 4 il pulsante si chiama **Silenzia avvisi**.
+   ```
 
 3. Quando gli avvisi sono silenziati, il pod emette due bip. **Avvisi pod attivi** non mostra più l'avviso, il pulsante **Silenzia avvisi** scompare e il pod smette di emettere i bip di avviso di scadenza.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    La schermata qui sopra è di una versione precedente di **AAPS**. In **AAPS** 4 il risultato si vede nella schermata del micro Omnipod: l'avviso scompare da **Avvisi pod attivi**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   La schermata qui sopra è di una versione precedente di **AAPS**. In **AAPS** 4 il risultato si vede nella schermata del micro Omnipod: l'avviso scompare da **Avvisi pod attivi**.
+   ```
 
 Se il comando fallisce (per esempio perché il RileyLink è fuori portata rispetto al pod), una finestra di **Avviso** mostra "Impossibile silenziare gli avvisi" con il motivo. Avvicina il RileyLink al pod e riprova.
 
@@ -381,23 +381,23 @@ Questa sezione ti mostra come controllare lo storico del pod attivo e filtrarlo 
 
 1. Apri la schermata del micro Omnipod (**Gestisci** > **Micro**) e premi **Storico pod**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Storico pod** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Storico pod** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
+   ```
 
 2. La schermata **Storico pod** elenca tutte le azioni del pod e i loro risultati, dalla più recente, raggruppate per giorno. Per impostazione predefinita è selezionato **Tutto**. Tocca uno dei pulsanti di filtro in alto per vedere solo una categoria. Usa la freccia indietro in alto a sinistra per tornare alla schermata del micro Omnipod.
 
    > ![Schermata Storico pod con i pulsanti di filtro](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Il secondo screenshot è di una versione precedente di **AAPS** e in **AAPS** 4 può essere diverso.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Il secondo screenshot è di una versione precedente di **AAPS** e in **AAPS** 4 può essere diverso.
+   ```
 
 ### Vedere le impostazioni e lo storico del RileyLink
 
@@ -438,12 +438,12 @@ Questa schermata mostra le informazioni e lo stato sia del dispositivo di comuni
 
 1. Apri la schermata del micro Omnipod (**Gestisci** > **Micro**) e premi **Statistiche RileyLink**. La scheda **Impostazioni** mostra il **RileyLink** attualmente accoppiato e il pod attivo (**Dispositivo**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Statistiche RileyLink** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Statistiche RileyLink** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Questa scheda elenca, dal più recente, ogni stato o azione del RileyLink o del 
 
 1. Apri la schermata del micro Omnipod (**Gestisci** > **Micro**), premi **Statistiche RileyLink** e poi tocca la scheda **Storico**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Statistiche RileyLink** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gli screenshot qui sopra sono di una versione precedente di **AAPS**. In **AAPS** 4 **Statistiche RileyLink** è un pulsante nella schermata del micro Omnipod, invece di stare nel menu **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
