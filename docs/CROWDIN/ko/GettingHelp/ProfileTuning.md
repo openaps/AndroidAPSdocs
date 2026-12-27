@@ -53,7 +53,9 @@
 
 **AAPS**는 [아직 활성 탄수화물이 있는데도 COB=0](../DailyLifeWithAaps/CobCalculation.md)으로 표시할 수 있습니다.
 
-(profiletuning-cob-zero-early)= **COB가 너무 일찍 0이 됨**
+(profiletuning-cob-zero-early)=
+
+**COB가 너무 일찍 0이 됨**
 
 식사 때문에 혈당이 아직 오르고 있는데 COB가 0이 되고 COB 그래프에 주황색 점이 보이면, **AAPS**가 [최소 탄수화물 흡수](#cob-calculation-oref1)를 사용하여 실제로 흡수된 것보다 더 빠르게 탄수화물을 뺀 것입니다.
 
