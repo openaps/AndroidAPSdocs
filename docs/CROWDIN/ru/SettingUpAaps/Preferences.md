@@ -41,7 +41,7 @@
 
 **Простой режим** включен по умолчанию при первой установке **AAPS**. В **простом режиме** многие настройки скрыты, а вместо них используются заранее заданные значения. Выключите простой режим, когда освоитесь с интерфейсом и настройками **AAPS**.
 
-While Simple mode hides something in a settings list, a banner at the top of the list says "*Simple mode is on, so some settings are hidden*". Tap the banner to go to the switch in **General**.
+Пока Простой режим что-то скрывает в списке настроек, баннер вверху списка сообщает: «*Простой режим включен, поэтому некоторые настройки скрыты*». Нажмите на баннер, чтобы перейти к переключателю в разделе **Общее**.
 
 **Поддержка концентрации инсулина**
 
@@ -319,32 +319,26 @@ While Simple mode hides something in a settings list, a banner at the top of the
 
 Алгоритм использует BGI (влияние на ГК), чтобы определить, когда [углеводы усвоены](../DailyLifeWithAaps/CobCalculation.md).
 
-Когда усвоение углеводов нельзя рассчитать по реакции ГК, **AAPS** применяет к углеводам скорость усвоения по умолчанию. По сути, это защитный механизм. Это значение используется только при пропусках в данных **CGM** или когда физическая нагрузка «съедает» весь рост ГК, из-за которого **AAPS** иначе уменьшал бы COB.
+Когда усвоение углеводов нельзя рассчитать по реакции ГК, **AAPS** применяет к углеводам скорость усвоения по умолчанию. По сути, это защитный механизм. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
 
 Говоря по-простому, алгоритм "знает" как *должна* вести себя ГК при воздействии дозы инсулина и т. п. Каждый раз, когда есть положительное отклонение от ожидаемого поведения, считается, что часть углеводов усвоена. Большие изменения=много углеводов и т. д.
 
-The min_5m_carbimpact is the minimum effect of carbs on your BG, in mg/dL per 5 minutes (also when you use mmol/L). While you have COB, **AAPS** takes at least this much away from COB every 5 minutes, even when your BG does not show it.
+min_5m_carbimpact – это минимальное влияние углеводов на вашу ГК, в мг/дл за 5 минут (также когда вы используете ммоль/л). Пока у вас есть COB, **AAPS** каждые 5 минут вычитает из COB не меньше этого количества, даже когда ваша ГК этого не показывает.
 
-To see what the value means in grams of carbs, divide it by your carb sensitivity and multiply by 12. The carb sensitivity is your ISF divided by your IC: it tells how much 1 g of carbs raises your BG. The result is the minimum amount of carbs that leaves COB per hour.
+Чтобы понять, что это значение означает в граммах углеводов, разделите его на вашу чувствительность к углеводам и умножьте на 12. Чувствительность к углеводам – это ваш ISF, деленный на ваш IC: она показывает, на сколько 1 г углеводов повышает вашу ГК. Результат – это минимальное количество углеводов, которое уходит из COB за час.
 
-For example, with an ISF of 40 mg/dL per unit and an IC of 10 g per unit, 1 g of carbs raises BG by 4 mg/dL. A value of 8 then means that COB goes down by at least 8 ÷ 4 × 12 = 24 g per hour.
+Например, при ISF 40 мг/дл на единицу и IC 10 г на единицу 1 г углеводов повышает ГК на 4 мг/дл. Тогда значение 8 означает, что COB уменьшается не меньше чем на 8 ÷ 4 × 12 = 24 г в час.
 
-There are two settings, each with its own default. Both take values from 1 to 12:
+Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **SMB min 5m carbs impact**, default 8: used with the sensitivity plugin **Sensitivity Oref1**.
-- **AMA min 5m carbs impact**, default 3: used with the other sensitivity plugins.
+- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
+- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
 
-You do not need to change one of them by hand when you change the sensitivity plugin or the algorithm. The defaults were chosen by the developers of the algorithm as a failsafe. They are not clinically tested values. The source is [OpenAPS's preferences and safety settings documentation](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
 
-```{admonition} Be careful when you change this value
-:class: warning
-- A value that is **too high** brings COB to zero too early. The loop then gives less insulin, and your BG can stay high for some time.
-- A value that is **too low** keeps COB for hours after the carbs are absorbed. The loop then gives insulin for carbs that are no longer there, which can cause hypoglycemia. This is the more dangerous side.
+You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Значения по умолчанию выбраны разработчиками алгоритма как защитная мера. Это не клинически проверенные значения. Источник – [документация OpenAPS о параметрах и настройках безопасности](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-Change the value in small steps, and watch your COB and BG after meals for several days.
-```
-
-If COB often goes to zero too early, or if you often see the orange dots described below, check your IC and ISF first: see [Why does the algorithm not detect COB correctly?](#cob-calculation-why-not-detected). For a meal that is absorbed slowly, [extended carbs](../DailyLifeWithAaps/ExtendedCarbs.md) spread the carbs over several hours.
+For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
 
 График COB на главном экране показывает, когда используется min_5m_carbimpact: вдоль верха кривой COB появляются оранжевые точки.
 
@@ -373,7 +367,7 @@ If COB often goes to zero too early, or if you often see the orange dots describ
 
 Параметры здесь зависят от того, какой драйвер помпы выбран в [Конфигурация > Помпа](#Config-Builder-pump). Выполните сопряжение и настройте помпу по [инструкциям для вашей помпы](../Getting-Started/CompatiblePumps.md).
 
-Например, для **Виртуальной помпы** раздел называется **Настройки виртуальной помпы**. You choose the **Pump type** the virtual pump imitates. The pump status is always uploaded to Nightscout, so the switch "Upload pump status to NS" is gone:
+Например, для **Виртуальной помпы** раздел называется **Настройки виртуальной помпы**. Вы выбираете **Тип помпы**, который имитирует виртуальная помпа. Статус помпы всегда загружается в Nightscout, поэтому переключателя «Загружать статус помпы в NS» больше нет:
 
 ![Настройки > Настройки виртуальной помпы](../images/preferences/settings_virtual_pump.png)
 
@@ -416,7 +410,7 @@ Websocket держит соединение с Nightscout открытым, по
 - На основном телефоне они работают, только пока включено **Разрешить управление с клиента** или источником ГК является Nightscout, потому что только тогда телефон держит websocket открытым.
 - Если источник **CGM** находится у вас на телефоне (например, xDrip или BYODA), используйте его сигналы тревоги вместо сигналов Nightscout.
 - Оповещения NS будут повторять [оповещения](https://nightscout.github.io/nightscout/discover/#announcement) Nightscout в уведомлениях **AAPS**.
-- Nightscout alarms and announcements arrive through the websocket connection. On a main phone they only work while **Allow client control** is on or Nightscout is the BG source; otherwise a note under both switches says so.
+- Сигналы тревоги и оповещения Nightscout приходят через соединение websocket. На основном телефоне они работают, только пока включено **Разрешить управление с клиента** или Nightscout является источником ГК; иначе об этом сообщает примечание под обоими переключателями.
 - Вы можете изменять порог срабатывания оповещений при отсутствии данных от Nightscout в течение определенного времени.
 
 ### Удаленное управление
