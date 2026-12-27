@@ -6,9 +6,10 @@
 
 * DanaRS/i/i2 pompasında uygulama "BASAL A" profilini kullanır. Mevcut veriler üzerine yazılır.
 
-    {contents} İçindekiler
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## AAPS ile pompa özellikleri
 
