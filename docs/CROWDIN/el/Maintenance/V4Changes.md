@@ -197,7 +197,7 @@
 :class: important
 Βρείτε και αφαιρέστε τις διπλές τιμές — δείτε [Σήμα προειδοποίησης BG](#aaps-screens-bg-warning-sign).
 
-Όταν αφαιρεθούν, το **AAPS** μένει σε **Αναστολή Χαμηλής Γλυκόζης**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+Όταν αφαιρεθούν, το **AAPS** μένει σε **Αναστολή Χαμηλής Γλυκόζης**. Δεν επιστρέφει μόνο του σε **Κλειστό Κύκλωμα**: πατήστε τον κύκλο BG στην κύρια οθόνη και επιλέξτε ξανά **Κλειστό Κύκλωμα**.
 ```
 
 ---
