@@ -319,7 +319,7 @@
 
 Алгоритм использует BGI (влияние на ГК), чтобы определить, когда [углеводы усвоены](../DailyLifeWithAaps/CobCalculation.md).
 
-Когда усвоение углеводов нельзя рассчитать по реакции ГК, **AAPS** применяет к углеводам скорость усвоения по умолчанию. По сути, это защитный механизм. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Когда усвоение углеводов нельзя рассчитать по реакции ГК, **AAPS** применяет к углеводам скорость усвоения по умолчанию. По сути, это защитный механизм. Пока у вас есть COB, **AAPS** каждые 5 минут сравнивает влияние углеводов, которое видно по вашей ГК, с этим минимумом и использует большее из двух значений.
 
 Говоря по-простому, алгоритм "знает" как *должна* вести себя ГК при воздействии дозы инсулина и т. п. Каждый раз, когда есть положительное отклонение от ожидаемого поведения, считается, что часть углеводов усвоена. Большие изменения=много углеводов и т. д.
 
@@ -329,16 +329,16 @@ min_5m_carbimpact – это минимальное влияние углево�
 
 Например, при ISF 40 мг/дл на единицу и IC 10 г на единицу 1 г углеводов повышает ГК на 4 мг/дл. Тогда значение 8 означает, что COB уменьшается не меньше чем на 8 ÷ 4 × 12 = 24 г в час.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Откуда берется минимум, зависит от [модуля чувствительности](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Чувствительность Oref1** использует фиксированную настройку **SMB: мин. влияние углеводов за 5 мин**. Значение по умолчанию – 8, допустимы значения от 1 до 12. Углеводы, которые остались после времени, заданного в настройке **Время отсечки усвоения**, удаляются.
+- **Чувствительность AAPS** и **Средневзвешенная чувствительность** не используют фиксированное значение. Для каждого приема пищи **AAPS** делит углеводы на **Макс. время усвоения**, чтобы COB дошел до нуля самое позднее к концу этого времени.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Настройка **AMA: мин. влияние углеводов за 5 мин** (по умолчанию 3) относится к алгоритму OpenAPS AMA. Этот расчет COB ее не использует.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Значения по умолчанию выбраны разработчиками алгоритма как защитная мера. Это не клинически проверенные значения. Источник – [документация OpenAPS о параметрах и настройках безопасности](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Вам не нужно менять настройку вручную, когда вы меняете модуль чувствительности или алгоритм. Значения по умолчанию выбраны разработчиками алгоритма как защитная мера. Это не клинически проверенные значения. Источник – [документация OpenAPS о параметрах и настройках безопасности](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Что это означает для COB приема пищи, см. [Подсчет активных углеводов COB](#cob-calculation-oref1). Что делать, если COB доходит до нуля слишком рано, см. [Руководство по настройке профиля](#profiletuning-cob-zero-early).
 
 График COB на главном экране показывает, когда используется min_5m_carbimpact: вдоль верха кривой COB появляются оранжевые точки.
 
