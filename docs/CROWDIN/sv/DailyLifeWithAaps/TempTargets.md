@@ -92,20 +92,25 @@ Skärmen har tre delar:
 
 När du väljer ett kort för en förinställning läses dess **målvärde** och **varaktighet** in i redigeraren.
 
-```{admonition} Inbyggda och egna förinställningar :class: note De inbyggda förinställningarna – **Äta snart**, **Träning** och **Hypo** – finns alltid och **kan inte raderas** (men du kan ändra deras värden och spara). Förinställningar som du skapar själv är **egna** och kan redigeras eller raderas fritt.
+```{note}
+**Inbyggda och egna förinställningar**
 
-    <br />### Aktivera ett tillfälligt målvärde
-    
-    Svep till den förinställning du vill ha (dess värden läses in i redigeraren), justera vid behov **målvärde**/**varaktighet** i redigeraren och tryck sedan på **▶ Aktivera**. En bekräftelse visar exakt målvärde, varaktighet och orsak innan något startar:
-    
-    ![Bekräftelse av aktivering](../images/v4/TempTarget/TempTarget8.png)
-    
-    När du har bekräftat startar det tillfälliga målvärdet direkt (eller vid den valda tiden för **Aktivering**) och gäller under den inställda **varaktigheten**.
-    
-    ```{admonition} Att ändra siffrorna gäller bara en gång – det ändrar inte förinställningen
-    :class: important
-    **Målvärde** och **varaktighet** i redigeraren är de värden som **Aktivera** använder *just nu*. Om du ändrar dem är ändringen **tillfällig**: den gäller bara för denna aktivering och **ändrar inte den sparade förinställningen**. På så sätt kan du ”justera och aktivera” ett TT en enda gång (till exempel aktivera *Träning* med ett lite annat målvärde i dag) utan att ändra förinställningen för alltid.
-    
+De inbyggda förinställningarna – **Äta snart**, **Träning** och **Hypo** – finns alltid och **kan inte raderas** (men du kan ändra deras värden och spara). Förinställningar som du skapar själv är **egna** och kan redigeras eller raderas fritt.
+```
+
+### Aktivera ett tillfälligt målvärde
+
+Svep till den förinställning du vill ha (dess värden läses in i redigeraren), justera vid behov **målvärde**/**varaktighet** i redigeraren och tryck sedan på **▶ Aktivera**. En bekräftelse visar exakt målvärde, varaktighet och orsak innan något startar:
+
+![Bekräftelse av aktivering](../images/v4/TempTarget/TempTarget8.png)
+
+När du har bekräftat startar det tillfälliga målvärdet direkt (eller vid den valda tiden för **Aktivering**) och gäller under den inställda **varaktigheten**.
+
+```{important}
+**Att ändra siffrorna gäller bara en gång – det ändrar inte förinställningen**
+
+**Målvärde** och **varaktighet** i redigeraren är de värden som **Aktivera** använder *just nu*. Om du ändrar dem är ändringen **tillfällig**: den gäller bara för denna aktivering och **ändrar inte den sparade förinställningen**. På så sätt kan du ”justera och aktivera” ett TT en enda gång (till exempel aktivera *Träning* med ett lite annat målvärde i dag) utan att ändra förinställningen för alltid.
+```
 
 ### Spara ändringar i en förinställning
 
@@ -154,13 +159,17 @@ Det snabbaste sättet är att trycka på **målvärdeschipet** på huvudskärmen
 
 Då öppnas skärmen **Tillfälligt målvärde** som beskrivs ovan – svep till en förinställning och tryck på **▶ Aktivera**. Du kommer också till samma skärm via **Hantera** → **Tillfälligt målvärde**.
 
-(TempTargets-carbs-dialog)= När du anger kolhydrater behöver du inte öppna skärmen **Tillfälligt målvärde** alls: **dialogrutan Kolhydrater** (**Behandlingar** → **Kolhydrater**) har reglagen **Starta "Hypo"**, **Starta "Äta snart"** och **Starta "Träning"** högst upp. Slå på ett av dem så aktiveras motsvarande förinställning samtidigt som kolhydraterna registreras:
+(TempTargets-carbs-dialog)=
+
+När du anger kolhydrater behöver du inte öppna skärmen **Tillfälligt målvärde** alls: **dialogrutan Kolhydrater** (**Behandlingar** → **Kolhydrater**) har reglagen **Starta "Hypo"**, **Starta "Äta snart"** och **Starta "Träning"** högst upp. Slå på ett av dem så aktiveras motsvarande förinställning samtidigt som kolhydraterna registreras:
 
 ![TT-reglagen i dialogrutan Kolhydrater](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatiskt TT Hypo
-    :class: note
-    Om du öppnar **dialogrutan Kolhydrater** när din glukos är under 72 mg/dl (4 mmol/l) väljer **AAPS** reglaget **Starta "Hypo"** åt dig (om inte ett högre tillfälligt målvärde med längre tid kvar redan är aktivt).
+```{note}
+**Automatiskt TT Hypo**
+
+Om du öppnar **dialogrutan Kolhydrater** när din glukos är under 72 mg/dl (4 mmol/l) väljer **AAPS** reglaget **Starta "Hypo"** åt dig (om inte ett högre tillfälligt målvärde med längre tid kvar redan är aktivt).
+```
 
 (TempTargets-change-preset-defaults)=
 
