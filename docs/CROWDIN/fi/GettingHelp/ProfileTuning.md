@@ -1,4 +1,5 @@
-# AAPS-profiilin hienosäätö
+(tweaking-the-aaps-profile)=
+# Profiilin hienosäätöopas
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,23 @@ Huomaa myös:
 Tarkoittaa, että ateria on sulanut eikä elimistössäsi ole enää hiilihydraatteja.
 
 **AAPS** voi näyttää [COB=0, vaikka elimistössäsi on vielä aktiivisia hiilihydraatteja](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)= **COB menee nollaan liian aikaisin**
+
+Jos COB menee arvoon 0, kun verensokerisi vielä nousee aterian vuoksi, ja näet COB-kuvaajassa oransseja pisteitä, **AAPS** poisti hiilihydraatit [hiilihydraattien vähimmäisimeytymisen](#cob-calculation-oref1) mukaan nopeammin kuin ne imeytyivät.
+
+- Tarkista ensin IC ja ISF: katso [Miksi algoritmi ei tunnista COB-arvoa oikein?](#cob-calculation-why-not-detected).
+- Kun ateria imeytyy hitaasti, [jatketut hiilihydraatit](../DailyLifeWithAaps/ExtendedCarbs.md) jakavat hiilihydraatit usealle tunnille.
+- Voit pienentää asetusta **SMB: hiilihydraattien vähimmäisvaikutus / 5 min** (katso [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lue ensin alla oleva varoitus.
+- **Sensitivity AAPS** ja **Sensitivity WeightedAverage** laskevat vähimmäisarvon kunkin aterian koosta. Mutta vain **Sensitivity Oref1** tunnistaa ilmoittamattomat ateriat (UAM): katso [Herkkyyden tunnistus](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- **Liian suuri** arvo vie COB:n nollaan liian aikaisin. Loop antaa silloin vähemmän insuliinia, ja verensokerisi voi pysyä korkeana jonkin aikaa.
+- **Liian pieni** arvo pitää COB:n voimassa tuntikausia sen jälkeen, kun hiilihydraatit ovat imeytyneet. Loop antaa silloin insuliinia hiilihydraateille, joita ei enää ole, ja tämä voi aiheuttaa hypoglykemian. Tämä suunta on vaarallisempi.
+
+Muuta arvoa pienin askelin ja seuraa COB:tä ja verensokeriasi aterioiden jälkeen useiden päivien ajan.
+```
 
 ## [Profiilin](../SettingUpAaps/YourAapsProfile.md) määritelmät
 
