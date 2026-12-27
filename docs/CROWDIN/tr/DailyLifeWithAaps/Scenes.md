@@ -16,7 +16,7 @@ Tekrarlanan bir durum her ortaya çıktığında birkaç şeyi elle değiştirme
 
 - **Profil değişimi** — profili değiştirir ve/veya yüzde ile ölçeklendirir (ör. %70).
 - **Geçici hedef** — bir geçici hedef koyar (ör. *Aktivite*, *Yakında Yenecek* veya özel bir değer).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB aç/kapat** — senaryo etkinken süper mikro bolusları açar veya kapatır. Senaryo **SMB etkinleştir** ayarınızı değiştirmez: senaryo çalışırken kararı senaryo verir, senaryo bittiğinde ayar yeniden geçerli olur.
 - **Döngü modu** — çalışma modunu değiştirir (ör. daha temkinli bir moda).
 - **Careportal notu** — bir olayı kaydeder (ör. *Egzersiz*, *Hastalık*), böylece olay grafikte ve Nightscout'ta görünür.
 
@@ -63,7 +63,7 @@ Adımları **İleri**/**Geri** ile geçin: *Profil değişimi*, *Geçici hedef*,
 
 Her adım, eylemin ne yaptığını anlatan kısa bir açıklama ile başlar. Adımlar şöyle görünür, burada *Egzersiz* şablonu ile:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Geçici hedef** — hedef değerini girin. Altındaki **Hedefi şuradan yükle** düğmeleri, geçici hedef ön ayarlarınızdan birinin hedefini kopyalar. Senaryo kendi değerini korur: ön ayarı daha sonra değiştirirseniz senaryo değişmez.
 
 ![Geçici hedef adımı](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@ Devam senaryosu olmayan bir senaryo yalnızca onay ister:
 
 Bir senaryoyu sonlandırmak, senaryonun yaptığı değişiklikleri **geri alır** (örneğin başlattığı profil değişimini ve geçici hedefi). **Senaryoyu sonlandır** penceresi neyin geri alınacağını listeler, örneğin *Geçici hedefi iptal et*, *Profil değişikliğini geri al*, *SMB'yi yeniden etkinleştir* veya *Çalışma modu geçersiz kılmasını iptal et*. Senaryonun oluşturduğu Careportal kayıtları kalır: pencere bu durumda *CarePortal kayıtları geri alınmayacaktır* der. Onay penceresi *"..." senaryosu sonlandırılıp değişiklikler geri alınsın mı?* diye sorar ve geri alınacakları her değişiklik için bir satır olarak listeler: örneğin *Geçici hedefi iptal et*, *Profil değişikliğini geri al*, *SMB'yi yeniden etkinleştir* veya *Çalışma modu geçersiz kılmasını iptal et*. Careportal notları kalır: bu durumda liste *CarePortal kayıtları geri alınmayacaktır* ile biter. Senaryoyu ana ekrandaki şeritten de Senaryolar ekranından da sonlandırsanız aynı onay penceresini görürsünüz.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Bir senaryo etkinken, alt gezinme çubuğundaki **Senaryolar** paneli başka bir senaryo başlatmak için kullanılabilir kalır:
 
 ![Bir senaryo etkinken Senaryolar paneli](../images/v4/Scenes/scenes_sheet_active.png)
 
 Süre kendiliğinden dolduğunda değişiklikler hemen geri alınır ve şerit, bir **Kapat** düğmesi ile **Senaryo sonlandı** olarak değişir. Kapatmak yalnızca şeridi ekrandan kaldırır — senaryonun kendisi zaten bitmiştir, bu yüzden otomasyon kuralları ve bağlı bir senaryo onu beklemeden devam eder.
 
 (scenes-change-running)=
-### Changing the running scene
+### Çalışan senaryoyu değiştirme
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Bir senaryoyu ayarlamak için onu sonlandırmanız gerekmez. Bir senaryo çalışırken, **Senaryolar** panelinin en üstündeki bir kart senaryonun şu anda ne yaptığını gösterir: **profil yüzdesi**, **hedef**, **SMB** ve **bitiş** saati. Paneli açmak için alt gezinme çubuğundaki **Senaryolar**'a veya ana ekrandaki senaryo şeridine dokunun.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Bir değeri **−** ve **+** ile değiştirin. Profil yüzdesi 5'lik adımlarla değişir. Değiştirilen bir değer vurgu renginde gösterilir.
+- **Uygula**'ya dokunun. Bir senaryoyu başlatırken olduğu gibi, herhangi bir şey uygulanmadan önce değişikliği listeleyen bir onay görürsünüz.
+- **Sonlandır** senaryoyu sonlandırır.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+Senaryonun ayarlamadığı bir değer, şu anda geçerli olanı gösterir. Onu değiştirirseniz senaryonun bir parçası olur ve senaryoyla birlikte sona erer. Bitişi olmayan bir senaryo *Siz bitirene kadar* gösterir: bitişi taşınamaz. Bitişi değiştirmek pompaya yeni bir şey göndermez; devam senaryosu yeni bitişle birlikte kayar.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### Sürüyor senaryosu
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Hiçbir senaryo çalışmıyorken, **Senaryolar** panelinin en üstündeki kartın adı **Sürüyor** olur (*Profil yüzdesini, hedefi veya SMB'yi bir süreliğine değiştirin*). Açmak için karta dokunun, istediğiniz değerleri ve bitiş saatini ayarlayın, sonra **Başlat**'a dokunun. Bu, yalnızca bu değerlerden oluşan bir senaryo başlatır:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Senaryo listenize kaydedilmez.
+- Her zaman bir bitişi vardır. Kart şu andan bir saat sonrasını önerir; gerektiği gibi değiştirin.
+- Çalışmaya başladığında diğer senaryolar gibi davranır: onu aynı karttan değiştirebilir veya sonlandırabilirsiniz.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+Sürüyor senaryosu sayesinde, hiç senaryo oluşturmamış olsanız bile alt gezinme çubuğunda **Senaryolar** düğmesi bulunur.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Bir senaryo çalışırken değiştiremeyeceğiniz şeyler
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+Çalışan bir senaryo geçici hedefin ve profilin sahibidir; böylece bittiğinde ayarladıklarını geri alabilir. Bir senaryo çalışırken:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Tek başına bir **profil değişimi** veya **geçici hedef** şu mesajla reddedilir: *"…" senaryosu çalışıyor. Değişikliği senaryoda yapın veya önce senaryoyu sonlandırın.* Bu; telefondan, **AAPSClient**'tan, SMS komutlarından ve saatten aynıdır. Bunun yerine değeri senaryoda değiştirin (yukarıya bakın) veya senaryoyu sonlandırın.
+- Ana ekranda profile veya hedefe dokunmak, Profil veya Geçici Hedef ekranı yerine **Senaryolar** panelini açar.
+- **Hipo** geçici hedefine her zaman izin verilir; onu sonlandırmaya da izin verilir. Bir Hipo geçici hedefi çalışırken, ana ekrandaki hedef her zamanki gibi Geçici Hedef ekranını açar.
+- *Yakında Yenecek* geçici hedefli bir bolus yine de verilir. Yalnızca geçici hedef atlanır ve onayda *Geçici hedef ayarlanmadı: "…" senaryosu çalışıyor* yazar.
+- [OtoAyar](../AdvancedOptions/Autotune.md) ayarlanmış profilini korur, ancak profil değişimi için senaryonun bitmesini bekler.
+- **Çalışma modu** ve **SMB etkinleştir** ayarı kilitlenmez. **SMB etkinleştir** altında, SMB'ye bir senaryo karar verdiğinde bir not bunu bildirir, örneğin *Sport senaryosu SMB'yi kapatır. Bu ayar, senaryo sona erdiğinde tekrar geçerli olur.* Bir senaryo SMB'yi kapattığında döngü sonucunda *SMB … senaryosu tarafından kapatıldı* yazar. Bir senaryo SMB'yi açabilir de, ancak görevleriniz, pompanız, çalışma modu ve maks AİNS SMB'yi yine de engelleyebilir.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 Bir senaryonun elle başlatılması gerekmez — **Otomasyon** onu sizin için çalıştırabilir. Bir otomasyon kuralına eylem eklediğinizde (**Yönet → Otomasyon**), eylem seçicide bir **Senaryolar** kategorisi vardır:
 
 - **Senaryoyu çalıştır** — kuralın tetikleyicileri çalıştığında bir senaryoyu etkinleştirir (örneğin belirli bir saatte, bir yere vardığınızda veya glikoz bir eşiği geçtiğinde).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Senaryoyu durdur** — bir senaryoyu süresi dolmadan sonlandırır, örneğin bir yerden ayrıldığınızda. Seçilen senaryoyu yalnızca şu anda çalışan senaryo oysa sonlandırır ve devam senaryosunu başlatmaz.
 - **Senaryoyu etkinleştir** / **Senaryoyu devre dışı bırak** — bir senaryoyu etkinleştirmeden kullanılabilir (veya kullanılamaz) yapar.
 
 ![Otomasyon eylem seçicisindeki “Senaryolar” eylemleri](../images/v4/Scenes/automation_scene_action.png)
 
 Otomasyon bir senaryoya **tepki de verebilir**: tetikleyici listesinde bir **Senaryo** tetikleyicisi vardır, böylece bir kural yalnızca belirli bir senaryo etkinken çalışabilir. Bir senaryonun **bitiş eylemi** (geri alma, bildirim veya başka bir senaryoya bağlanma) ile birlikte bu, senaryoların otomatik olarak başlamasını, birbirini izlemesini ve bitmesini sağlar.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Bir senaryo çalışırken, geçici hedef başlatan veya durduran, profili değiştiren veya profil yüzdesini değiştiren Otomasyon eylemleri çalışmaz, çünkü bu değerlerin sahibi senaryodur. Tek bir kuralın bir senaryodan diğerine geçmesini veya bir senaryodan sonra geçici hedef ayarlamasını sağlamak için, kuralın eylem listesinde **Senaryoyu durdur**'u ilk sıraya koyun — bkz. [eylemlerin sırası](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 **O anda etkin olan senaryo, eşleştirilmiş tüm cihazlarınız arasında eşitlenir** — bir telefonda etkinleştirin, diğerleri de onu gösterir.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Bunun nasıl çalıştığını öğrenmek için bkz. [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md).
+Eşleştirilmiş bir **istemci** (**AAPSClient**) de bir senaryoyu etkinleştirebilir, değiştirebilir veya sonlandırabilir ve Sürüyor senaryosunu başlatabilir: istek **ana birime** gönderilir; ana birim onayı hazırlar ve kendi durumu üzerinde uygular. Bunun için *Bakıcı* veya daha yüksek bir [rol](#client-master-control-roles) ve her iki telefonda aynı **AAPS** sürümü gerekir. Bunun nasıl çalıştığını öğrenmek için bkz. [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### Wear OS saatinden
