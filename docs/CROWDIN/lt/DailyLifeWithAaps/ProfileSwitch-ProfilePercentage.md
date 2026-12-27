@@ -62,7 +62,7 @@ Kai veikia laikinas profilio keitimas, kortelėje **AKTYVUS** virš eigos juosto
 
 Apačioje yra **pasirinktam** profiliui skirti mygtukai **➕ Pridėti**, **✏️ Redaguoti**, **⧉ Klonuoti** ir **Ištrinti**, o dešinėje – apvalus mygtukas **▶ Aktyvuoti**. Kaip redaktoriuje užpildyti keturis tvarkaraščius (IA / JIF / BAZ / TIKSLAS), žr. [Profilių kūrimas ir redagavimas](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Klonuoti** naudoja dviejų kvadratų piktogramą, dažnai reiškiančią *kopijavimą*, tačiau čia nieko įklijuoti nereikia: kopija sukuriama vienu veiksmu. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). Tai nėra tas pats, kas ankstesnio **profilio keitimo** klonavimas iš terapijos istorijos: tada sukuriamas naujas profilis, *kuriam jau pritaikytas procentas ir laiko perstūmimas*. Žr. [Išsaugoti profilio keitimą vėlesniam naudojimui](#ProfileSwitch-keep-for-later).
+**⧉ Klonuoti** naudoja dviejų kvadratų piktogramą, dažnai reiškiančią *kopijavimą*, tačiau čia nieko įklijuoti nereikia: kopija sukuriama vienu veiksmu. Patvirtinkite *Klonuoti profilį „Normal“?*, ir naujas profilis pavadinimu *Normal kopija* (arba *Normal kopija 2*, jei toks pavadinimas jau naudojamas) pridedamas karuselės gale ir pasirenkamas – jį galima iš karto **✏️ Redaguoti** (ten galite jį ir pervadinti). Tai nėra tas pats, kas ankstesnio **profilio keitimo** klonavimas iš terapijos istorijos: tada sukuriamas naujas profilis, *kuriam jau pritaikytas procentas ir laiko perstūmimas*. Žr. [Išsaugoti profilio keitimą vėlesniam naudojimui](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Matote tik mygtuką ▶ Aktyvuoti?** Jūsų nustatymai apsaugoti, todėl ekranas atidaromas tik skaitymo režimu. Viršutinėje juostoje bakstelėkite **✏️ pieštuko** piktogramą ir įveskite nustatymų slaptažodį. Žr. [Nustatymų apsauga dabar užrakina ir valdymo ekranus](#v4changes-read-only-management).
 
@@ -107,7 +107,7 @@ Jei pompa praneša valandinę bazę, kuri labai skiriasi nuo jūsų **profilio**
 
 Profilį galima pakeisti ne tik šiame ekrane. Tą patį profilio keitimą taip pat galima pradėti **Wear OS laikrodžiu**, susietu **klientu** (žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md)), **[scenarijumi](Scenes.md)** arba **Automatizacijos** taisykle.
 
-While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
+Kol veikia [scenarijus](Scenes.md), profilis priklauso scenarijui: profilio keitimas atmetamas, kol scenarijus nesibaigs. Norėdami pakeisti procentą, pakeiskite jį scenarijuje – žr. [Veikiančio scenarijaus keitimas](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
