@@ -189,7 +189,7 @@ Tlačidlá v dolnej časti obrazovky pumpy sa menia podľa stavu Podu. Zobrazuj�
 - **Stíšiť alarmy:** Zastaví pípanie výstrah Podu (napríklad pri expirácii Podu alebo nízkej hladine zásobníka). Zobrazuje sa iba vtedy, keď má Pod aktívnu výstrahu. Pozrite [Stíšenie výstrah Podu](#omnipod-dash-silencing-pod-alerts).
 
 - **Obnoviť podávanie:** Obnoví podávanie inzulínu na pozastavenom Pode. Zobrazuje sa iba vtedy, keď je podávanie pozastavené. Pozrite [Obnovenie podávania inzulínu](#omnipod-dash-resuming-insulin-delivery).
-  - *Nie je tu tlačidlo **Pozastaviť**. To stop insulin delivery for a while, use **Disconnect pump** from the [running mode](#AapsScreens-loop-status) on the main screen (tap the BG circle): see [Disconnecting the pump](#pumps-cannulas-disconnecting).*
+  - *Nie je tu tlačidlo **Pozastaviť**. Ak chcete na nejaký čas zastaviť podávanie inzulínu, použite **Odpojiť pumpu** v [režime prevádzky](#AapsScreens-loop-status) na hlavnej obrazovke (ťuknite na kruh glykémie): pozrite [Odpojenie pumpy](#pumps-cannulas-disconnecting).*
 
 - **Nastaviť čas:** Aktualizuje Pod na časové pásmo vášho telefónu tak, že znova odošle váš bazálny **profil**. Zobrazuje sa iba vtedy, keď sa časové pásmo Podu líši od časového pásma vášho telefónu.
 
@@ -533,7 +533,7 @@ Známe problémy s Bluetooth spojením, výpadky pumpy/Podov alebo problémy s a
 
 ### Podávanie pozastavené
 
-  - Obrazovka pumpy DASH nemá tlačidlo **Pozastaviť**. To stop insulin delivery for a while, tap the BG circle on the main screen to open the [running mode](#AapsScreens-loop-status) and select **Disconnect pump** with the duration you need. **AAPS** nastaví v Pode nulový **TBR** a udržiava vaše **IOB** správne. Pozrite [Odpojenie pumpy](#pumps-cannulas-disconnecting).
+  - Obrazovka pumpy DASH nemá tlačidlo **Pozastaviť**. Ak chcete na nejaký čas zastaviť podávanie inzulínu, ťuknutím na kruh glykémie na hlavnej obrazovke otvorte [režim prevádzky](#AapsScreens-loop-status) a vyberte **Odpojiť pumpu** s trvaním, ktoré potrebujete. **AAPS** nastaví v Pode nulový **TBR** a udržiava vaše **IOB** správne. Pozrite [Odpojenie pumpy](#pumps-cannulas-disconnecting).
   - Počas **Prepnutí profilu** musí DASH pozastaviť podávanie pred nastavením nového bazálneho **profilu**. Ak medzi týmito dvoma príkazmi zlyhá komunikácia, podávanie môže zostať pozastavené. Keď sa to stane:
      - Nebude sa podávať žiadny inzulín, teda ani bazál, SMB, ručné bolusy atď.
      - Môže sa zobraziť notifikácia, že jeden z príkazov nie je potvrdený: závisí to od toho, kedy k zlyhaniu došlo.
