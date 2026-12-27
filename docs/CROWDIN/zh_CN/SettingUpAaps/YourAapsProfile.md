@@ -290,7 +290,7 @@
 
 **“配置文件助手”旨在帮助你为你的孩子找到初始Profile。尽管它基于两家不同医院的数据集，但在使用新Profile之前，一定要与你的医疗团队讨论！**
 
-Profile helper offers data sets from two different hospitals for children to find initial profile for your kid up to 18 years. If you enter an age above 18, the profile of age 18 is used, and the weight is not asked: enter the TDD.
+配置文件助手为儿童提供了两家不同医院的数据集，以找到适合你孩子的初始配置文件（18岁以下）。如果您输入的年龄大于 18 岁，则使用 18 岁的配置文件，并且不会询问体重：请输入 TDD。
 
 ![Profile Helper Kids 1](../images/v4/Profiles/ProfileHelperKids1.png)
 
