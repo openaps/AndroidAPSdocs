@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # שליטה בין מכשיר ראשי ↔ מכשיר לקוח
 
 מגרסה 4 של **AAPS**, טלפון עוקב שמריץ את **AAPSClient** יכול לעשות הרבה יותר מאשר *להכריז* על טיפולים דרך Nightscout: אחרי שהוא **צומד** לטלפון הראשי, הוא יכול לשלוח **פקודות חתומות** שהטלפון הראשי (**המכשיר הראשי**) בודק, מאשר ומבצע — כולל מתן **בולוס אינסולין** במשאבה של המכשיר הראשי.
