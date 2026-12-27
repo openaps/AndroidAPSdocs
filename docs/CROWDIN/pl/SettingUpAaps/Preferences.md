@@ -319,7 +319,7 @@ Ustawienie ukryte w [trybie uproszczonym](#preferences-simple-mode).
 
 Algorytm używa BGI (wpływu na glikemię), aby ustalić, kiedy [węglowodany są wchłaniane](../DailyLifeWithAaps/CobCalculation.md).
 
-Gdy wchłaniania węglowodanów nie da się obliczyć dynamicznie na podstawie reakcji twojego organizmu, **AAPS** stosuje domyślny spadek węglowodanów. Zasadniczo jest to taki bezpiecznik. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Gdy wchłaniania węglowodanów nie da się obliczyć dynamicznie na podstawie reakcji twojego organizmu, **AAPS** stosuje domyślny spadek węglowodanów. Zasadniczo jest to taki bezpiecznik. Gdy masz COB, **AAPS** co 5 minut porównuje wpływ węglowodanów widoczny w twojej BG z tym minimum i używa większej z tych dwóch wartości.
 
 Mówiąc prosto: algorytm „wie”, jak twoja glikemia *powinna* się zachowywać pod wpływem aktualnej dawki insuliny itp. Za każdym razem, gdy glikemia rośnie bardziej niż oczekiwano, część węglowodanów zostaje uznana za wchłoniętą. Duża zmiana = dużo węglowodanów itd.
 
@@ -329,16 +329,16 @@ Aby zobaczyć, co ta wartość oznacza w gramach węglowodanów, podziel ją prz
 
 Na przykład przy ISF 40 mg/dl na jednostkę i IC 10 g na jednostkę 1 g węglowodanów podnosi BG o 4 mg/dl. Wartość 8 oznacza wtedy, że COB spada o co najmniej 8 ÷ 4 × 12 = 24 g na godzinę.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+To, skąd pochodzi minimum, zależy od [wtyczki wrażliwości](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Wrażliwość Oref1** używa stałego ustawienia **SMB min wpływ węglowodanów (5 min)**. Wartość domyślna to 8, a dozwolone są wartości od 1 do 12. Węglowodany, które pozostaną po upływie czasu ustawionego w **Czas odcięcia wchłaniania**, są usuwane.
+- **Wrażliwość AAPS** i **Wrażliwość ŚredniaWażona** nie używają stałej wartości. Dla każdego posiłku **AAPS** dzieli węglowodany przez **Maks. czas wchłaniania**, więc COB spada do zera najpóźniej na końcu tego czasu.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+Ustawienie **AMA min wpływ węglowodanów 5m** (domyślnie 3) należy do algorytmu OpenAPS AMA. To obliczanie COB go nie używa.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Wartości domyślne zostały wybrane przez twórców algorytmu jako zabezpieczenie. Nie są to wartości sprawdzone klinicznie. Źródłem jest [dokumentacja OpenAPS o preferencjach i ustawieniach bezpieczeństwa](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Nie musisz ręcznie zmieniać żadnego ustawienia, gdy zmieniasz wtyczkę wrażliwości lub algorytm. Wartości domyślne zostały wybrane przez twórców algorytmu jako zabezpieczenie. Nie są to wartości sprawdzone klinicznie. Źródłem jest [dokumentacja OpenAPS o preferencjach i ustawieniach bezpieczeństwa](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Co to oznacza dla COB posiłku, przeczytasz na stronie [Obliczanie COB](#cob-calculation-oref1). Co zrobić, gdy COB spada do zera zbyt wcześnie, przeczytasz na stronie [Poradnik dostrajania profilu](#profiletuning-cob-zero-early).
 
 Wykres COB na ekranie głównym pokazuje, kiedy używana jest wartość min_5m_carbimpact: na górze krzywej COB pojawiają się pomarańczowe kropki.
 
