@@ -272,25 +272,25 @@
 
 * няма. Докато условията на правило с това действие са изпълнени, **AAPS** не проверява правилата под него в списъка. Щом условията му отново не са изпълнени, правилата под него се проверяват както обикновено. Добавете го към правило, което трябва да има предимство пред правилата под него (вижте [реда на автоматизациите](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Действия:** **Стартирай сценарий**, **Спри сценарий**, **Разреши сценарий**, **Забрани сценарий** (в групата **Сценарии**)
 
 **Опции:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* изберете [сценария](Scenes.md), който да се стартира, спре, разреши или забрани.
+* **Спри сценарий** прекратява избрания сценарий само ако той е активният в момента сценарий. Ако е активен друг сценарий, той не се променя, а правилото се пропуска, докато избраният сценарий не е активен. Сценарият приключва така, сякаш сами сте го спрели: следващият му сценарий не се стартира.
+* Докато е активен [сценарий](Scenes.md), той управлява временната цел и профила. Тогава действията, които стартират или спират временна цел, сменят профила или променят процента на профила, изискват „няма активен сценарий“, освен ако преди тях в същото правило има действие **Спри сценарий**.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Редът на действията в правило
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Действията на едно правило се изпълняват по реда в списъка. Когато правилото има повече от едно действие, всяко действие има дръжка: докоснете я и я задръжте, за да плъзнете действието нагоре или надолу.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Редът е важен за **Предварителни условия**, които **AAPS** добавя към правилото. По-ранно действие може да прекрати това, което по-късно действие изисква да е прекратено:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Спри временна цел*, след това *Стартирай временна цел*: правилото се изпълнява и докато е активна временна цел, защото първото действие я прекратява.
+* *Спри сценарий*, след това *Стартирай сценарий* (или действие за временна цел или профил): правилото се изпълнява и докато е активен първият сценарий. Така едно правило може да превключва сценарии.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Предварителните условия, показани под правилото, се обновяват при всяко преместване. Всяко предварително условие се проверява отново точно преди изпълнението на неговото действие. Ако по-ранно действие не е постигнало нужното, правилото спира там и [дневникът на автоматизацията](#Automations-automation-logs) казва защо, например *Спряно, условието не е изпълнено в момента: Временната цел не съществува*.
 
 След като добавите „Действие“, трябва да промените стойностите по подразбиране на желаните, като ги натиснете и коригирате.
 
@@ -380,7 +380,7 @@ Wi-Fi SSID е добър начин да задействате **автомат
 
 Забележка: изпълнението на експорта се записва в „Портал за лечения“
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Действието изчаква, докато експортът стигне до всяко избрано от вас място (локално, облачно пространство или и двете). Ако едно място се провали, действието се проваля и съобщението казва кое, например „*Настройките са експортирани локално, но експортът в клауда НЕ УСПЯ!*“.
 
 ### Автоматичен експорт: Активиране на под (само за пач помпи)
 
