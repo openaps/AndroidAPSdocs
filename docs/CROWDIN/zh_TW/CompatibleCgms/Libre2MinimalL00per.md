@@ -193,7 +193,7 @@
 
 ![xDrip 偵錯設定](../images/minimal00per/xdripDBG.png)
 
-(minimallooper-OOP設定)=
+(minimallooper-OOPsettings)=
 
 **較不常用的設定 -\> 其他雜項選項**
 
@@ -339,7 +339,7 @@
 
  
 
-(minimalooper-advantages)=
+(minimallooper-advantages)=
 
 ### 優點
 
@@ -417,7 +417,7 @@
 
  
 
-(minimallooper-故障排除)=
+(minimallooper-troubleshooting)=
 
 ### 問題排除
 
