@@ -16,7 +16,7 @@
 
 - **Αλλαγή Προφίλ** — αλλάζει το προφίλ ή/και το προσαρμόζει με ένα ποσοστό (π.χ. 70%).
 - **Προσωρινός στόχος** — ορίζει έναν προσωρινό στόχο (π.χ. *Άσκηση*, *Γεύμα Σύντομα* ή μια δική σας τιμή).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB ενεργό/ανενεργό** — ενεργοποιεί ή απενεργοποιεί τα super-micro-bolus όσο το σενάριο είναι ενεργό. Το σενάριο δεν αλλάζει τη ρύθμισή σας **Ενεργοποίηση SMB**: όσο εκτελείται, αποφασίζει το σενάριο, και η ρύθμιση ισχύει ξανά όταν τερματιστεί το σενάριο.
 - **Τρόπος λειτουργίας κυκλώματος** — αλλάζει τον τρόπο λειτουργίας (π.χ. σε έναν πιο συντηρητικό τρόπο).
 - **Σημείωση careportal** — καταγράφει ένα συμβάν (π.χ. *Άσκηση*, *Ασθένεια*), ώστε να φαίνεται στο γράφημα και στο Nightscout.
 
@@ -63,7 +63,7 @@
 
 Κάθε βήμα ξεκινά με μια σύντομη εξήγηση του τι κάνει η ενέργεια. Τα βήματα μοιάζουν έτσι, εδώ με το πρότυπο *Άσκηση*:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Προσωρινός στόχος** — καταχωρίστε την τιμή στόχου. Τα κουμπιά **Φόρτωση στόχου από** κάτω από αυτόν αντιγράφουν τον στόχο μιας από τις προεπιλογές προσωρινού στόχου σας. Το σενάριο κρατά τη δική του τιμή: αν αλλάξετε αργότερα την προεπιλογή, το σενάριο δεν αλλάζει.
 
 ![Το βήμα Προσωρινός στόχος](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@
 
 Ο τερματισμός ενός σεναρίου **αναιρεί** τις αλλαγές που έκανε (για παράδειγμα την αλλαγή προφίλ και τον προσωρινό στόχο που ξεκίνησε). Ο διάλογος **Τερματισμός σεναρίου** δείχνει τι θα αναιρεθεί, για παράδειγμα *Ακύρωση προσωρινού στόχου*, *Αναίρεση αλλαγής προφίλ*, *Επανενεργοποίηση SMB* ή *Ακύρωση αλλαγής τρόπου λειτουργίας*. Οι καταχωρίσεις careportal που έκανε το σενάριο μένουν: ο διάλογος τότε λέει *Οι εγγραφές CarePortal δεν θα αναιρεθούν*. Η επιβεβαίωση ρωτά *Τερματισμός του σεναρίου "..." και αναίρεση των αλλαγών;* και δείχνει τι θα αναιρεθεί, μία γραμμή για κάθε αλλαγή: για παράδειγμα *Ακύρωση προσωρινού στόχου*, *Αναίρεση αλλαγής προφίλ*, *Επανενεργοποίηση SMB* ή *Ακύρωση αλλαγής τρόπου λειτουργίας*. Οι σημειώσεις careportal μένουν: η λίστα τότε τελειώνει με *Οι εγγραφές CarePortal δεν θα αναιρεθούν*. Βλέπετε την ίδια επιβεβαίωση είτε τερματίσετε το σενάριο από το banner στην κύρια οθόνη είτε από την οθόνη Σενάρια.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Όσο ένα σενάριο είναι ενεργό, το φύλλο **Σενάρια** της κάτω γραμμής πλοήγησης μένει διαθέσιμο για να ξεκινήσετε άλλο σενάριο:
 
 ![Το φύλλο Σενάρια όσο ένα σενάριο είναι ενεργό](../images/v4/Scenes/scenes_sheet_active.png)
 
 Όταν η διάρκεια τελειώσει μόνη της, οι αλλαγές αναιρούνται αμέσως και η γραμμή αλλάζει σε **Το σενάριο τερματίστηκε** με ένα κουμπί **Παράβλεψη**. Η παράβλεψη απλώς αφαιρεί τη γραμμή από την οθόνη — το ίδιο το σενάριο έχει ήδη τελειώσει, οπότε οι κανόνες αυτοματισμού και ένα επόμενο σενάριο συνεχίζουν χωρίς να την περιμένουν.
 
 (scenes-change-running)=
-### Changing the running scene
+### Αλλαγή του σεναρίου που εκτελείται
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Δεν χρειάζεται να τερματίσετε ένα σενάριο για να το προσαρμόσετε. Όσο εκτελείται ένα σενάριο, μια κάρτα στο πάνω μέρος του φύλλου **Σενάρια** δείχνει τι κάνει τώρα: το **ποσοστό προφίλ**, τον **στόχο**, το **SMB** και την ώρα **λήξης**. Για να ανοίξετε το φύλλο, πατήστε **Σενάρια** στην κάτω γραμμή πλοήγησης ή πατήστε το banner του σεναρίου στην κύρια οθόνη.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Αλλάξτε μια τιμή με το **−** και το **+**. Το ποσοστό προφίλ αλλάζει με βήματα των 5. Μια τιμή που άλλαξε εμφανίζεται στο χρώμα έμφασης.
+- Πατήστε **Εφαρμογή**. Όπως όταν ξεκινάτε ένα σενάριο, βλέπετε μια επιβεβαίωση που αναφέρει την αλλαγή πριν εφαρμοστεί οτιδήποτε.
+- Το **Τέλος** τερματίζει το σενάριο.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+Μια τιμή που το σενάριο δεν ορίζει δείχνει αυτό που ισχύει τώρα. Αν την αλλάξετε, γίνεται μέρος του σεναρίου και τελειώνει μαζί του. Ένα σενάριο χωρίς λήξη δείχνει *Μέχρι να το τερματίσετε*: η λήξη του δεν μπορεί να μετακινηθεί. Η αλλαγή της λήξης δεν στέλνει τίποτα νέο στην αντλία· ένα επόμενο σενάριο μετακινείται μαζί με τη νέα λήξη.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### Το σενάριο «Σε εξέλιξη»
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Όταν δεν εκτελείται κανένα σενάριο, η κάρτα στο πάνω μέρος του φύλλου **Σενάρια** ονομάζεται **Σε εξέλιξη** (*Αλλάξτε για λίγο το ποσοστό προφίλ, τον στόχο ή το SMB*). Πατήστε την για να την ανοίξετε, ορίστε τις τιμές που θέλετε και την ώρα λήξης και μετά πατήστε **Έναρξη**. Έτσι ξεκινά ένα σενάριο που αποτελείται μόνο από αυτές τις τιμές:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Δεν αποθηκεύεται στη λίστα των σεναρίων σας.
+- Έχει πάντα λήξη. Η κάρτα προτείνει μία ώρα από τώρα· μετακινήστε τη λήξη όπως χρειάζεστε.
+- Μόλις αρχίσει να εκτελείται, συμπεριφέρεται όπως κάθε άλλο σενάριο: μπορείτε να το αλλάξετε ή να το τερματίσετε από την ίδια κάρτα.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+Χάρη στο σενάριο «Σε εξέλιξη», το κουμπί **Σενάρια** της κάτω γραμμής πλοήγησης υπάρχει ακόμα και όταν δεν έχετε δημιουργήσει κανένα σενάριο.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Τι δεν μπορείτε να αλλάξετε όσο εκτελείται ένα σενάριο
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+Ένα σενάριο που εκτελείται ελέγχει τον προσωρινό στόχο και το προφίλ, ώστε η λήξη του να μπορεί να αναιρέσει ό,τι όρισε. Όσο εκτελείται ένα σενάριο:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Μια **αλλαγή προφίλ** ή ένας **προσωρινός στόχος** από μόνα τους απορρίπτονται, με το μήνυμα *Το σενάριο "…" εκτελείται. Κάντε την αλλαγή μέσα στο σενάριο ή τερματίστε πρώτα το σενάριο.* Αυτό ισχύει το ίδιο από το τηλέφωνο, το **AAPSClient**, τις εντολές SMS και το ρολόι. Αλλάξτε αντί γι' αυτό την τιμή μέσα στο σενάριο (δείτε παραπάνω) ή τερματίστε το σενάριο.
+- Στην κύρια οθόνη, ένα πάτημα στο προφίλ ή στον στόχο ανοίγει το φύλλο **Σενάρια** αντί για την οθόνη Προφίλ ή Προσωρινός στόχος.
+- Ένας προσωρινός στόχος **Υπογλυκαιμία** επιτρέπεται πάντα, όπως και ο τερματισμός του. Όσο εκτελείται ένας προσωρινός στόχος Υπογλυκαιμία, ο στόχος στην κύρια οθόνη ανοίγει την οθόνη Προσωρινός στόχος όπως συνήθως.
+- Ένα bolus με προσωρινό στόχο *Γεύμα Σύντομα* εξακολουθεί να χορηγείται. Μόνο ο προσωρινός στόχος παραλείπεται, και η επιβεβαίωση γράφει *Ο προσωρινός στόχος δεν ορίστηκε: εκτελείται το σενάριο "…"*.
+- Το [Autotune](../AdvancedOptions/Autotune.md) κρατά το προφίλ που ρύθμισε, αλλά περιμένει με την αλλαγή προφίλ μέχρι να τερματιστεί το σενάριο.
+- Ο **τρόπος λειτουργίας** και η ρύθμιση **Ενεργοποίηση SMB** δεν κλειδώνονται. Κάτω από την **Ενεργοποίηση SMB**, μια σημείωση σάς ενημερώνει όταν ένα σενάριο αποφασίζει για το SMB, για παράδειγμα *Το σενάριο Sport απενεργοποιεί το SMB. Αυτή η ρύθμιση θα ισχύει ξανά όταν τερματιστεί το σενάριο.* Όταν ένα σενάριο απενεργοποιεί το SMB, το αποτέλεσμα του κυκλώματος γράφει *Το SMB απενεργοποιήθηκε από το σενάριο …*. Ένα σενάριο μπορεί και να ενεργοποιήσει το SMB, αλλά τα Βήματά σας, η αντλία σας, ο τρόπος λειτουργίας και η max IOB μπορούν ακόμα να απαγορεύσουν το SMB.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 Ένα σενάριο δεν χρειάζεται να ξεκινήσει με το χέρι — ο **Αυτοματισμός** μπορεί να το εκτελέσει για εσάς. Όταν προσθέτετε μια ενέργεια σε έναν κανόνα αυτοματισμού (**Διαχείριση → Αυτοματισμός**), η επιλογή ενεργειών έχει μια κατηγορία **Σενάρια**:
 
 - **Εκτέλεση σεναρίου** — ενεργοποιεί ένα σενάριο όταν ενεργοποιηθούν οι συνθήκες του κανόνα (για παράδειγμα σε μια ορισμένη ώρα, όταν φτάνετε κάπου ή όταν η γλυκόζη περάσει ένα όριο).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Διακοπή σεναρίου** — τερματίζει ένα σενάριο πριν τελειώσει η διάρκειά του, για παράδειγμα όταν φεύγετε από ένα μέρος. Τερματίζει το επιλεγμένο σενάριο μόνο αν αυτό είναι το σενάριο που εκτελείται τώρα, και δεν ξεκινά το επόμενο σενάριο.
 - **Ενεργοποίηση σεναρίου** / **Απενεργοποίηση σεναρίου** — κάνει ένα σενάριο διαθέσιμο (ή μη διαθέσιμο) χωρίς να το ξεκινήσει.
 
 ![Οι ενέργειες «Σενάρια» στην επιλογή ενεργειών του Αυτοματισμού](../images/v4/Scenes/automation_scene_action.png)
 
 Ο Αυτοματισμός μπορεί επίσης να **αντιδρά σε** ένα σενάριο: η λίστα συνθηκών περιέχει τη συνθήκη **Σενάριο**, ώστε ένας κανόνας να εκτελείται μόνο όσο ένα συγκεκριμένο σενάριο είναι ενεργό. Μαζί με την **ενέργεια λήξης** ενός σεναρίου (αναίρεση, ειδοποίηση ή συνέχεια σε άλλο σενάριο), έτσι τα σενάρια μπορούν να ξεκινούν, να συνεχίζουν το ένα μετά το άλλο και να τελειώνουν αυτόματα.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Όσο εκτελείται ένα σενάριο, οι ενέργειες του Αυτοματισμού που ξεκινούν ή σταματούν έναν προσωρινό στόχο, αλλάζουν το προφίλ ή αλλάζουν το ποσοστό προφίλ δεν εκτελούνται, επειδή αυτές τις τιμές τις ελέγχει το σενάριο. Για να μπορεί ένας κανόνας να αλλάζει από ένα σενάριο στο επόμενο, ή να ορίζει έναν προσωρινό στόχο μετά από ένα σενάριο, βάλτε τη **Διακοπή σεναρίου** πρώτη στη λίστα ενεργειών του κανόνα — δείτε [τη σειρά των ενεργειών](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 Το **τρέχον ενεργό σενάριο συγχρονίζεται** σε όλες τις συνδεδεμένες συσκευές σας — αν το ενεργοποιήσετε σε ένα τηλέφωνο, το δείχνουν και τα άλλα.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Δείτε [Έλεγχος κύριας συσκευής ↔ πελάτη](../RemoteFeatures/ClientMasterControl.md) για το πώς λειτουργεί.
+Ένας συζευγμένος **πελάτης** (**AAPSClient**) μπορεί επίσης να ενεργοποιήσει, να αλλάξει ή να τερματίσει ένα σενάριο και να ξεκινήσει το σενάριο «Σε εξέλιξη»: το αίτημα στέλνεται στην **κύρια συσκευή**, η οποία συντάσσει την επιβεβαίωση και την εφαρμόζει στη δική της κατάσταση. Αυτό χρειάζεται τον [ρόλο](#client-master-control-roles) *Φροντιστής* ή ανώτερο, και την ίδια έκδοση του **AAPS** και στα δύο τηλέφωνα. Δείτε [Έλεγχος κύριας συσκευής ↔ πελάτη](../RemoteFeatures/ClientMasterControl.md) για το πώς λειτουργεί.
 
 (scenes-from-watch)=
 ### Από ρολόι Wear OS
