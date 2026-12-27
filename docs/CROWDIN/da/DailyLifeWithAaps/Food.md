@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Maddatabase
 
 Databasen **Mad** er din personlige liste over gemte madvarer. Hver post gemmer en madvares **kulhydrater** (og, hvis du vil, dens fedt, protein, energi og en kategori). Så kan du have det, du ofte spiser, samlet ét sted og starte en bolus fra en gemt madvare, hvor kulhydraterne allerede er udfyldt.
