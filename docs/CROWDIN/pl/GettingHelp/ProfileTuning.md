@@ -53,7 +53,9 @@ Oznacza to, że posiłek jest strawiony i w Twoim organizmie nie ma już węglow
 
 **AAPS** może pokazywać [COB=0, gdy wciąż masz aktywne węglowodany](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB spada do 0 zbyt wcześnie**
+(profiletuning-cob-zero-early)=
+
+**COB spada do 0 zbyt wcześnie**
 
 Jeśli COB spada do 0, gdy Twoja BG nadal rośnie po posiłku, a na wykresie COB widzisz pomarańczowe kropki, to **AAPS** odjął węglowodany według [minimalnego wchłaniania węglowodanów](#cob-calculation-oref1), szybciej, niż zostały wchłonięte.
 
