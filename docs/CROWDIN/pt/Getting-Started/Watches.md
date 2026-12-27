@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smartwatches e o AAPS
 
 Vários smartwatches podem ser usados para mostrar parte da informação disponível no **AAPS** ou para fazer ações remotas.
@@ -96,7 +97,9 @@ Estes são os ecrãs básicos incluídos no **AAPS**. Há [mais watchfaces](#Wea
 
 Pode encontrar mais detalhes sobre as watchfaces e o uso diário, incluindo como criar (e partilhar) a sua própria watchface personalizada, na secção [Usar o AAPS Wear num smartwatch](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Aplicações externas complementares
 
