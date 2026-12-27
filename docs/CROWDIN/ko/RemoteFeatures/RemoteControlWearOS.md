@@ -206,7 +206,7 @@ AAPS는 아래 컴플리케이션을 제공합니다. "열기"는 **컴플리케
 * **기저 주입량** (`SHORT TEXT`, *메뉴* 열기): 현재 기저 주입량.
 * **BR & IoB** (`SHORT TEXT`, *메뉴* 열기): 첫 줄에는 활성 인슐린, 둘째 줄에는 기저 주입량.
 * **BR & 목표** (`SHORT TEXT`, *임시 목표* 열기): 첫 줄에는 목표(임시 목표가 실행 중이면 남은 시간 포함), 둘째 줄에는 기저 주입량.
-* **목표** (`SHORT TEXT`, *임시 목표* 열기): 첫 줄에는 목표, 임시 목표가 실행 중이면 둘째 줄에 남은 시간.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, *메뉴* 열기): 첫 줄에는 기저 주입량, 둘째 줄에는 활성 탄수화물과 활성 인슐린.
 
 **루프와 휴대폰**
