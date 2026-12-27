@@ -20,12 +20,12 @@
 
 아래 표는 Google의 변경이 Wear OS 버전별로 AAPS(기존 엔진) 워치 페이스에 어떤 영향을 주는지 요약합니다:
 
-| Wear OS 버전              | 기반 Android | API 수준 | AAPS (기존) 워치 페이스에 미치는 영향                                                                                                                                                                                           |
-| ----------------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wear OS 6               | Android 16 | 36     | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
-| Wear OS 5               | Android 14 | 34     | **심각** — 활성(대화형) 모드가 자주 실패하고, 컴플리케이션이 멈추고, 애니메이션이 멈춤                                                                                                                                                               |
-| Wear OS 4               | Android 13 | 33     | **보통** — 속도 제한, 업데이트 누락, 일부 실패                                                                                                                                                                                     |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11 | 30     | **낮음** — 기존 엔진이 아직 지원됨                                                                                                                                                                                             |
+| Wear OS 버전              | 기반 Android | API 수준 | AAPS (기존) 워치 페이스에 미치는 영향                                                                                                                                  |
+| ----------------------- | ---------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16 | 36     | **기존 워치 페이스는 더 이상 사용할 수 없습니다** — 대신 AAPS가 [Watch Face Format 워치 페이스](#wearos-aaps-v4-watchface)를 설치합니다: 사용자 지정 워치 페이스, AAPS V4 컴플리케이션 워치 페이스 또는 개요 워치 페이스 |
+| Wear OS 5               | Android 14 | 34     | **심각** — 활성(대화형) 모드가 자주 실패하고, 컴플리케이션이 멈추고, 애니메이션이 멈춤                                                                                                      |
+| Wear OS 4               | Android 13 | 33     | **보통** — 속도 제한, 업데이트 누락, 일부 실패                                                                                                                            |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11 | 30     | **낮음** — 기존 엔진이 아직 지원됨                                                                                                                                    |
 
 워치의 Wear OS 버전에서 AAPS 워치 페이스가 안정적이지 않다면, 대신 호환되는 워치 페이스에서 **컴플리케이션**으로 AAPS 데이터를 표시할 수 있습니다. 또는 **AAPS**의 [외부 연동 앱](#external-companion-apps) 플러그인에서 데이터를 받는 [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler)를 컴플리케이션과 함께 사용할 수 있습니다. **Wear OS 6 이상**에서는 AAPS가 새 형식으로 만든 대체 워치 페이스를 설치합니다. 아래를 참고하십시오.
 
@@ -33,21 +33,21 @@
 
 ### Wear OS 6 이상 — AAPS가 설치하는 워치 페이스
 
-**Wear OS 6 이상**을 실행하는 워치에서는 기존 AAPS 워치 페이스를 워치 페이스로 실행할 수 없습니다. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
+**Wear OS 6 이상**을 실행하는 워치에서는 기존 AAPS 워치 페이스를 워치 페이스로 실행할 수 없습니다. 이러한 워치를 위해 AAPS 워치 앱에는 Google의 새로운 **Watch Face Format**으로 만든 워치 페이스 세 개가 들어 있습니다. Wear OS에서는 앱이 워치 페이스를 **하나**만 설치할 수 있으므로, 워치에 어떤 것을 둘지 선택합니다:
 
 - **사용자 지정 워치 페이스**(기본값): 휴대폰에서 **워치 페이스 불러오기**로 불러온 사용자 지정 워치 페이스를 표시합니다([AAPS 워치 페이스로 바꾸기](#WearOS_changing-to-AAPS-watchface) 참고). 워치는 디자인을 그림으로 그리므로, 기존의 모든 사용자 지정 워치 페이스가 작동합니다. 사용자 지정 워치 페이스에 정의된 컴플리케이션 슬롯은 이 그림에서 **사용할 수 없습니다**. Wear OS는 실제 워치 페이스에만 컴플리케이션 데이터를 전달하기 때문입니다. 워치 페이스를 길게 누르면 하나뿐인 설정이 나옵니다: 상시 표시 화면에 단순한 시계를 보여줄지, 아니면 내 디자인을 어둡게 보여줄지 정합니다.
 - **컴플리케이션 워치 페이스**(**AAPS V4** 워치 페이스): **컴플리케이션 슬롯 7개**가 **AAPS 데이터로 미리 설정되어** 있습니다: 혈당 값, IOB, COB, [혈당 그래프 컴플리케이션](#Watchfaces-complications), 기저 주입량 / 임시 목표, 그리고 왼쪽 위 슬롯의 **실행 모드** 아이콘입니다(탭하면 워치에서 루프 모드를 바꿀 수 있습니다). 맨 위의 시간을 탭하면 워치의 알람 앱이 열립니다. 각 슬롯에 무엇을 표시할지는 워치 페이스 편집기에서 바꿀 수 있습니다.
-- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
+- **개요 워치 페이스** {bdg-info}`AAPS 4.0.2+`: 읽기 쉽고 휴대폰의 개요 화면과 비슷한 간단한 워치 페이스입니다. 혈당 원, IOB, COB, 그리고 루프가 지금 인슐린으로 무엇을 하는지 알려 주는 한 줄을 표시합니다. [개요 워치 페이스](#wearos-overview-watchface)를 참조하십시오.
 
-You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. 이 카드는 Wear OS 6 이상 워치가 연결되어 있을 때만 표시됩니다.
+휴대폰에서 선택합니다: **워치** 플러그인을 열고 **워치에 설치된 워치 페이스** 아래를 보십시오. 이 카드는 Wear OS 6 이상 워치가 연결되어 있을 때만 표시됩니다.
 
-{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+{bdg-info}`AAPS 4.0.2+` 각 워치 페이스에는 미리보기 그림과 짧은 설명이 있는 카드가 있습니다. 옆으로 밀면 다른 카드를 볼 수 있습니다. 워치에 있는 워치 페이스의 카드에는 테두리와 **워치에 표시 중**이라는 글자가 있습니다. 워치 페이스를 바꾸려면 다른 카드에서 **워치에서 사용**을 탭하십시오. (**AAPS** 4.0.1 이하에서는 처음 두 워치 페이스가 있는 목록이 표시됩니다.)
 
-![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+![워치 페이스 카드가 있는 워치 플러그인, 개요 워치 페이스가 워치에 있음](../images/wearos/wear_plugin_watchface_cards.png)
 
-워치가 워치 페이스를 바로 바꾸므로 **AAPS**가 확인을 요청합니다. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+워치가 워치 페이스를 바로 바꾸므로 **AAPS**가 확인을 요청합니다. **컴플리케이션 워치 페이스**나 **개요 워치 페이스**에서 다른 워치 페이스로 바꾸면, 워치 페이스 편집기에서 바꾼 컴플리케이션이 기본값으로 돌아갑니다. 확인 화면에 이 내용이 표시됩니다. 사용자 지정 워치 페이스용 버튼(**워치 페이스 불러오기** 등)은 **사용자 지정 워치 페이스** 카드가 보이는 동안에만 표시됩니다. 다른 워치 페이스가 워치에 있는 동안 사용자 지정 워치 페이스를 불러오면, **AAPS**가 **사용자 지정 워치 페이스**를 선택하라고 알려 줍니다.
 
-A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
+카드에 버튼 대신 **이 워치 페이스를 사용하려면 워치의 AAPS를 업데이트하십시오**가 표시될 수 있습니다. 이 경우 워치의 **AAPS** 앱이 휴대폰의 앱보다 오래된 버전입니다. 워치에 같은 버전의 **AAPS Wear**를 설치하십시오.
 
 - 선택한 워치 페이스는 이런 워치에서 AAPS 워치 앱이 처음 실행될 때 **자동으로 설치되고 활성화**되며, 워치 앱과 함께 **자동으로 업데이트**됩니다.
 - 워치 페이스를 지웠다면 워치의 AAPS **메인 메뉴** 맨 아래에 **워치 페이스 설치** 항목이 나타납니다. 이 항목을 탭하면 다시 설치됩니다.
@@ -87,40 +87,40 @@ Wear OS 5 이하를 실행하는 워치가 연결되어 있는 동안에는 **�
 
 (wearos-overview-watchface)=
 
-### Overview watchface
+### 개요 워치 페이스
 
 {bdg-info}`AAPS 4.0.2+`
 
-The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+**개요 워치 페이스**는 읽기 쉬운 간단한 워치 페이스입니다. 휴대폰의 개요 화면과 비슷하므로 두 가지 화면을 따로 익힐 필요가 없습니다. 워치에 설치하려면 [AAPS가 설치하는 워치 페이스](#wearos-aaps-v4-watchface)를 참조하십시오.
 
-| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+| 워치 페이스                                                | 나중에 먹을 탄수화물                                                                        | 상시 표시 화면                                                                  |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| ![개요 워치 페이스](../images/wearos/overview_watchface.png) | ![나중에 먹을 탄수화물이 표시된 개요 워치 페이스](../images/wearos/overview_watchface_carbs_later.png) | ![상시 표시 화면의 개요 워치 페이스](../images/wearos/overview_watchface_always_on.png) |
 
-What it shows:
+표시 내용:
 
-- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
-- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
-- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
-- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+- 개요 화면의 **혈당 원**: 혈당 값, 증분, 측정값의 경과 시간과 추세. 휴대폰에서처럼 실행 모드 화살표와 SMB 표시가 고리 위에 있습니다.
+- 원 아래의 **IOB**와 **COB**. 나중 시간으로 입력한 탄수화물은 **COB** 이름 자리에 표시됩니다. 예: "32 g 예정".
+- **현재 인슐린 주입**: 루프가 지금 인슐린으로 무엇을 하는지 알려 주는 한 줄입니다. 임시 기저(%)와 마지막 SMB를 표시합니다. 루프가 실행되지 않는 동안(일시 중지, 연결 해제 또는 비활성화)에는 남은 시간을 표시합니다. 종료 시각이 없는 모드에서는 모드 이름을 표시합니다.
+- 화면 가장자리의 **옆 막대 두 개**. 기본적으로 왼쪽 막대는 **AAPS** 휴대폰의 배터리를, 오른쪽 막대는 레저버에 남은 인슐린을 표시합니다.
 
-A tap opens the related screen of the watch app:
+탭하면 워치 앱의 관련 화면이 열립니다:
 
-| Tap on                 | Opens                 |
-| ---------------------- | --------------------- |
-| The BG circle          | _혈당 그래프_              |
-| The running mode arrow | _Running mode picker_ |
-| IOB                    | _볼러스_                 |
-| COB                    | _Wizard_              |
-| The insulin now line   | _Loop Status_         |
+| 탭하는 곳       | 열리는 화면        |
+| ----------- | ------------- |
+| 혈당 원        | _혈당 그래프_      |
+| 실행 모드 화살표   | _실행 모드 선택 화면_ |
+| IOB         | _볼러스_         |
+| COB         | _마법사_         |
+| 현재 인슐린 주입 줄 | _루프 상태_       |
 
-These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+이것은 **컴플리케이션 탭 동작**을 **기본**으로 두었을 때의 탭 동작입니다. [컴플리케이션 관련 설정](#WearOsSmartwatch-complication-settings)을 참조하십시오. 휴대폰에서 **워치 제어**가 꺼져 있는 동안에는 실행 모드 화살표, IOB, COB를 탭하면 메인 메뉴가 열립니다.
 
-**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+**옆 막대.** 워치 페이스를 길게 누르고 **Customize**(맞춤설정)를 탭한 다음, **원의 왼쪽**과 **원의 오른쪽**에 사용할 데이터 소스를 고르십시오. 옆 막대는 [업로더/휴대폰 배터리 또는 레저버](#Watchfaces-complications)처럼 게이지가 있는 컴플리케이션을 표시합니다. 워치 자체의 게이지(예: 워치 배터리)도 사용할 수 있습니다. 옆 막대 두 개만 바꿀 수 있습니다. 워치 페이스의 다른 부분은 고정되어 있습니다.
 
-**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+**상시 표시 화면.** 상시 표시 화면에는 시간과 같은 혈당 원이 더 어둡게 표시되며, 측정값은 흰색입니다. 워치 페이스 편집기의 스위치 두 개로 다른 부분을 표시하거나 숨깁니다: **상시 표시: IOB와 COB**와 **상시 표시: 현재 인슐린 주입**. 둘 다 기본적으로 켜져 있습니다. 옆 막대는 상시 표시 화면에 표시되지 않습니다. 측정값의 경과 시간은 워치가 절전 상태일 때도 저절로 올라갑니다.
 
-**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
+**오래된 데이터.** 12분보다 오래된 측정값에는 취소선이 그어집니다. 워치가 12분 동안 휴대폰에서 데이터를 받지 못하면 실행 모드 화살표와 SMB 표시가 사라집니다. 그러면 현재 인슐린 주입 줄은 비어 있고, IOB와 COB는 "--"로 표시됩니다.
 
 ### Wear OS 3
 
