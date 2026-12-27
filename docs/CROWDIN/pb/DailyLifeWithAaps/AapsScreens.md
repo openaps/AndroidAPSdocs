@@ -82,11 +82,23 @@ As cores dos modos de operação:
 5. Vermelho, com um símbolo de pausa = loop suspenso (pausado temporariamente, mas a insulina basal será administrada) - o tempo restante aparece na etiqueta
 6. Cinza, com um símbolo de pausa = bomba desconectada (temporariamente nenhuma insulina é administrada) - o tempo restante aparece na etiqueta
 
-Em loop fechado, um pequeno triângulo na ponta de baixo da seta em volta do círculo de glicose mostra o estado do [SMB](#Open-APS-features-super-micro-bolus-smb). É o mesmo triângulo dos SMBs no gráfico:
+(aaps-screens-smb-triangle)=
 
-* triângulo **preenchido**: o SMB está ligado e pode ser dado agora
-* triângulo **só com contorno**: o SMB está ligado nas suas configurações, mas algo não o permite agora (por exemplo, um objetivo ainda não alcançado, ou uma bomba que não consegue dar SMBs)
-* **nenhum** triângulo: o SMB está desligado
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). É o mesmo triângulo dos SMBs no gráfico:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 Toque no **círculo de glicose**, ou no modo de operação no início da etiqueta, para abrir o diálogo do Loop. O conteúdo do diálogo depende do estado atual:
 
