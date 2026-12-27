@@ -296,7 +296,7 @@ Combo 以遠端終端螢幕的形式顯示警報。警告會以「Wx」代碼顯
 * 接著，讓幫浦恢復運作模式，然後點選主畫面上的**循環已暫停**圖示，再選取**恢復**。
 * 當下一個血糖值到達時，AAPS 會重新設置所需的臨時基礎率。
 
-(Accu-Chek-Combo-基本使用技巧-電池類型及短電池壽命的原因)=
+(Accu-Chek-Combo-Tips-for-Basic-usage-battery-type-and-causes-of-short-battery-life)=
 #### 電池類型及短電池壽命的原因
 * 由於頻繁的藍牙通訊消耗大量能量，僅使用**高品質電池**，如 Energizer Ultimate 鋰電池、"Power One" 來自大型 Accu-Chek 服務包中的電池，或者如果使用可充電電池，請使用 Eneloop 電池。
 
