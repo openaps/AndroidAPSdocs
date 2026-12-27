@@ -180,7 +180,7 @@ Den här inställningen är tillgänglig när antingen ”Använd dynamisk käns
 
 ### Aktivera SMB
 
-Aktivera detta för att använda SMB. Om det är inaktiverat ges inga **SMB:er**. While a [scene](Scenes.md) that sets SMB is running, the scene decides and a note under this setting says so; the setting applies again when the scene ends.
+Aktivera detta för att använda SMB. Om det är inaktiverat ges inga **SMB:er**. Medan en [scen](Scenes.md) som ställer in SMB körs är det scenen som bestämmer, och en anmärkning under den här inställningen säger det; inställningen gäller igen när scenen avslutas.
 
 När den är aktiverad blir nya inställningar tillgängliga.
 
