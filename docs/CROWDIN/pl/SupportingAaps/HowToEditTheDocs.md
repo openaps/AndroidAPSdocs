@@ -156,7 +156,9 @@ Obrazy znajdują się w folderze images dla języka angielskiego i Crowdin autom
 
 Obecnie nie tłumaczymy obrazów: obrazy powinny zawierać **jak najmniej tekstu**, aby były dostępne dla osób, które nie czytają po angielsku.
 
-(make-a-PR-image-size)= Używaj rozsądnego rozmiaru obrazów. Muszą być czytelne na komputerze, tablecie i telefonie.
+(make-a-PR-image-size)=
+
+Używaj rozsądnego rozmiaru obrazów. Muszą być czytelne na komputerze, tablecie i telefonie.
 
 - Zrzuty ekranu stron internetowych powinny mieć szerokość do **1050 pikseli**.
 - Diagramy przebiegu procesów powinny mieć szerokość do **1050 pikseli**.
@@ -191,6 +193,8 @@ Dlatego dobrą praktyką jest zacząć od nazwy pliku, a potem dodać wybraną n
 
 Używaj tylko małych liter i łącz słowa myślnikiem.
 
+Po nazwanej etykiecie zostaw pusty wiersz. Bez niego Crowdin może połączyć etykietę z następnym wierszem i link nie działa na przetłumaczonych stronach. Jeśli potrzebujesz dwóch etykiet w jednym miejscu, wstaw pusty wiersz także między nimi.
+
 Potem dodaj link do tej etykiety w tekście, który piszesz, takim rodzajem linku.
 
 - Linki wewnętrzne do nazwanych etykiet: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Możesz też dodać zwijane uwagi ze szczegółami. Dzięki temu osoby, których
 
 #### Notatki
 
-    ```{admonition} Nagłówek uwagi
-    :class: note
+Uwagę zapisz tak:
+
+    ```{note}
+    **Nagłówek uwagi**
+    
     To jest uwaga.
     ```
     
 
-```{admonition} Nagłówek uwagi :class: note To jest uwaga.
+Wygląda to tak:
 
-    <br />#### Ostrzeżenia
-    
-    ````
-    ```{admonition} Ostrzeżenie
-    :class: warning
-    To jest ostrzeżenie.
-    
+```{note}
+**Nagłówek uwagi**
 
-    ```{admonition} Nagłówek ostrzeżenia
-    :class: warning
+To jest uwaga.
+```
+
+#### Ostrzeżenia
+
+Ostrzeżenie zapisz tak:
+
+    ```{warning}
+    **Nagłówek ostrzeżenia**
+    
     To jest ostrzeżenie.
     ```
     
-    #### Zwijane uwagi
-    
-    
 
-    {admonition} więcej szczegółów dla zainteresowanych
+Wygląda to tak:
+
+```{warning}
+**Nagłówek ostrzeżenia**
+
+To jest ostrzeżenie.
+```
+
+Możesz też użyć `{tip}`, `{important}` i `{danger}`.
+
+Nagłówek wpisz pogrubioną czcionką w pierwszym wierszu wewnątrz ramki, a nie w wierszu z grawisami (backticks). Na niektórych starszych stronach Crowdin psuje ramkę, która ma nagłówek obok grawisów, i przetłumaczona strona traci wtedy swój układ.
+
+#### Zwijane uwagi
+
+Zwijaną uwagę zapisz tak:
+
+    ```{admonition} więcej szczegółów dla zainteresowanych
     :class: dropdown
     
     Ta uwaga jest zwinięta,
     co oznacza, że możesz tu dodać dłuższy tekst,
     który nie zajmie dużo miejsca na stronie.
+    ```
     
 
-````
-
-```{admonition} więcej szczegółów dla zainteresowanych :class: dropdown Ta uwaga jest zwinięta, co oznacza, że możesz tu dodać dłuższy tekst, który nie zajmie dużo miejsca na stronie.
-
-```
+Nie używaj zwijanej uwagi na starszej stronie bez późniejszego sprawdzenia przetłumaczonej strony.
 
 ## Tabele
 
