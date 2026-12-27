@@ -46,7 +46,7 @@ Ako aplikaciju AAPS na satu koristite za bolus ili promjenu postavki, svaki zaht
 
 Ako skinete pumpu zbog tuširanja, kupanja, plivanja, sporta ili drugih aktivnosti, morate reći AAPS-u da se inzulin ne isporučuje kako bi aktivni inzulin (IOB) bio točan.
 
-The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Kako izbjeći nedostatak inzulina tijekom dugog odspajanja, pročitajte u [Odspajanje pumpe zbog tuširanja ili aktivnosti](#pumps-cannulas-disconnecting).
+Pumpu možete odspojiti u [načinu rada](#AapsScreens-loop-status) na glavnom zaslonu AAPS-a: dodirnite krug GUK-a i odaberite **Odspoji pumpu** s trajanjem koje trebate. Ako aktivnost traje dulje nego što je planirano, ponovno dodirnite krug i odaberite novo trajanje: ne morate najprije ponovno spojiti pumpu. Kako izbjeći nedostatak inzulina tijekom dugog odspajanja, pročitajte u [Odspajanje pumpe zbog tuširanja ili aktivnosti](#pumps-cannulas-disconnecting).
 
 #### Preporuke se ne temelje samo na jednom očitanju CGM-a
 
@@ -407,7 +407,7 @@ Crvena oznaka upozorenja na prečacu izvora GUK-a je sigurnosna značajka AAPS-a
 
 Crvena oznaka upozorenja na prečacu izvora GUK-a u donjoj traci (crveni trokut iz starijih verzija) znači da imate dvostruke vrijednosti GUK-a i AAPS ne može točno izračunati delte. Zatvorena petlja prelazi u način **Zaštita od niske razine glukoze**: i dalje smanjuje ili zaustavlja bazal da vas zaštiti od niskog GUK-a, ali ne daje korekcijski inzulin. Da biste uklonili upozorenje, morate izbrisati po jednu vrijednost GUK-a od svake dvostruke vrijednosti. Dodirnite prečac da otvorite [zaslon izvora GUK-a](#aaps-screens-bg-source): dvostruka vrijednost je označena crveno. Dugo pritisnite jedan redak koji želite izbrisati, označite po jedan od svakih dvostrukih redaka i dodirnite ikonu koša za smeće. Možda ćete morati resetirati baze podataka AAPS-a ako ima previše dvostrukih vrijednosti GUK-a. U tom slučaju izgubit ćete i statistiku, aktivni inzulin (IOB), aktivne ugljikohidrate (COB) i odabrani profil.
 
-Kada upozorenje nestane, AAPS se ne vraća sam u **Zatvorena petlja**. Tap the BG circle on the main screen and select **Closed Loop** again.
+Kada upozorenje nestane, AAPS se ne vraća sam u **Zatvorena petlja**. Dodirnite krug GUK-a na glavnom zaslonu i ponovno odaberite **Zatvorena petlja**.
 
 Mogući uzrok problema: xDrip i/ili NS naknadno popunjavaju vrijednosti GUK-a (backfill).
 
