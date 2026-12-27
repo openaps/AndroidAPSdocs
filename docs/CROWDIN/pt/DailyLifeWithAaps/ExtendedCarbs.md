@@ -81,7 +81,7 @@ Introduza a quantidade de **Insulina** e a **Duração**, depois toque no botão
 
 Na bomba Insight, o bólus prolongado *não está disponível* se for usada a [emulação da basal temporária](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-While the extended bolus is running, the loop runs in **Open Loop** mode (the main screen shows **Open Loop** in the profile pill, and the arrow around the BG circle turns blue), and closed loop is switched on again automatically when the extended bolus ends:
+Enquanto o bólus prolongado está a decorrer, o loop funciona no modo **Loop Aberto** (o ecrã principal mostra **Loop Aberto** na cápsula do perfil, e a seta à volta do círculo da glicose fica azul), e o loop fechado volta a ser ligado automaticamente quando o bólus prolongado termina:
 
 ![Ícone de Loop Aberto no ecrã principal enquanto um bólus prolongado está a decorrer](../images/extended_bolus_main_screen.png)
 
