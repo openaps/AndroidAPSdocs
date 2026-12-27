@@ -319,7 +319,7 @@ Instelling verborgen in [eenvoudige modus](#preferences-simple-mode).
 
 Het algoritme gebruikt BGI (blood glucose impact, invloed op de bloedglucose) om te bepalen wanneer [koolhydraten zijn opgenomen](../DailyLifeWithAaps/CobCalculation.md).
 
-Als de opname van koolhydraten niet dynamisch kan worden bepaald uit de reactie van je bloed, gebruikt **AAPS** een standaard afbraak voor je koolhydraten. Het is in feite een vangnet. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Als de opname van koolhydraten niet dynamisch kan worden bepaald uit de reactie van je bloed, gebruikt **AAPS** een standaard afbraak voor je koolhydraten. Het is in feite een vangnet. Zolang je COB hebt, vergelijkt **AAPS** elke 5 minuten het effect van koolhydraten dat het in je BG ziet met dit minimum, en gebruikt het de grootste van de twee.
 
 Eenvoudig gezegd: het algoritme "weet" hoe je BG zich *zou moeten* gedragen onder invloed van de huidige dosis insuline enz. Elke keer als er een positieve afwijking is van het verwachte gedrag, worden er wat koolhydraten als opgenomen/afgebroken beschouwd. Hierbij geldt: grote verandering = veel koolhydraten.
 
@@ -329,16 +329,16 @@ Om te zien wat de waarde betekent in gram koolhydraten, deel je haar door je koo
 
 Bijvoorbeeld: met een ISF van 40 mg/dl per eenheid en een IC van 10 g per eenheid laat 1 g koolhydraten de BG met 4 mg/dl stijgen. Een waarde van 8 betekent dan dat COB met minstens 8 ÷ 4 × 12 = 24 g per uur daalt.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Waar het minimum vandaan komt, hangt af van de [gevoeligheidsplug-in](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Gevoeligheid Oref1** gebruikt de vaste instelling **SMB minimale koolhydraatimpact per 5 min**. De standaardwaarde is 8, en je kunt waarden van 1 tot en met 12 instellen. Koolhydraten die na de tijd van **Afkapmoment koolhydraatabsorptie** nog over zijn, worden verwijderd.
+- **Gevoeligheid AAPS** en **Gevoeligheid: gewogen gemiddelde** gebruiken geen vaste waarde. Voor elke maaltijd deelt **AAPS** de koolhydraten door de **Maximale absorptietijd koolhydraten**, zodat COB uiterlijk aan het einde van die tijd op nul komt.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+De instelling **AMA minimale koolhydraatimpact per 5 min** (standaard 3) hoort bij het algoritme OpenAPS AMA. Deze COB-berekening gebruikt die instelling niet.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. De standaardwaarden zijn door de ontwikkelaars van het algoritme gekozen als vangnet. Het zijn geen klinisch geteste waarden. De bron is [de OpenAPS-documentatie over voorkeuren en veiligheidsinstellingen](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Je hoeft geen instelling met de hand te wijzigen als je de gevoeligheidsplug-in of het algoritme wijzigt. De standaardwaarden zijn door de ontwikkelaars van het algoritme gekozen als vangnet. Het zijn geen klinisch geteste waarden. De bron is [de OpenAPS-documentatie over voorkeuren en veiligheidsinstellingen](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Wat dit betekent voor de COB van een maaltijd, lees je in [COB berekening](#cob-calculation-oref1). Wat je kunt doen als COB te vroeg op nul komt, lees je in de [Handleiding voor het afstellen van je profiel](#profiletuning-cob-zero-early).
 
 De COB-grafiek op het hoofdscherm laat met oranje stippen bovenaan de COB-lijn zien wanneer min_5m_carbimpact wordt gebruikt.
 
