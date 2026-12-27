@@ -53,7 +53,9 @@ Tarkoittaa, että ateria on sulanut eikä elimistössäsi ole enää hiilihydraa
 
 **AAPS** voi näyttää [COB=0, vaikka elimistössäsi on vielä aktiivisia hiilihydraatteja](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB menee nollaan liian aikaisin**
+(profiletuning-cob-zero-early)=
+
+**COB menee nollaan liian aikaisin**
 
 Jos COB menee arvoon 0, kun verensokerisi vielä nousee aterian vuoksi, ja näet COB-kuvaajassa oransseja pisteitä, **AAPS** poisti hiilihydraatit [hiilihydraattien vähimmäisimeytymisen](#cob-calculation-oref1) mukaan nopeammin kuin ne imeytyivät.
 
