@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Base de datos de alimentos
 
 La base de datos **Comida** es tu lista personal de alimentos guardados. Cada entrada guarda los **carbohidratos** de un alimento (y, si quieres, sus grasas, proteínas, energía y una categoría). Así puedes tener en un solo lugar lo que comes a menudo y empezar un bolo desde un alimento guardado con sus carbohidratos ya rellenados.
