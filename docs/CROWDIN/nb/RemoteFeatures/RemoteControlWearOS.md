@@ -206,7 +206,7 @@ AAPS tilbyr komplikasjonene nedenfor. «Åpner» er det et trykk gjør når **Ha
 * **Basaldose** (`SHORT TEXT`, åpner *Meny*): gjeldende basaldose.
 * **Basaldose & IOB** (`SHORT TEXT`, åpner *Meny*): aktivt insulin på første linje, basaldosen på den andre.
 * **Basaldose & Mål/TT** (`SHORT TEXT`, åpner *Midlertidig mål*): målet på første linje, med tiden som er igjen når et midlertidig mål er aktivt, og basaldosen på den andre.
-* **Mål/TT** (`SHORT TEXT`, åpner *Midlertidig mål*): målet på første linje og, mens et midlertidig mål er aktivt, tiden som er igjen på den andre.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **Basaldose, COB & IOB** (`SHORT TEXT`, åpner *Meny*): basaldosen på første linje, aktive karbohydrater og aktivt insulin på den andre.
 
 **Loop og telefon**
