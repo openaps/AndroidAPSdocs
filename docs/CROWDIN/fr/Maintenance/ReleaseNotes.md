@@ -73,10 +73,10 @@ Le téléphone principal ne prend plus les traitements, les cibles temporaires, 
 
 **Nouveautés**
 
-- Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+- Wear OS 6 @olorinmaia @t1dude :
+  - [Cadran Aperçu](#wearos-overview-watchface) : un cadran simple qui ressemble à l'écran principal du téléphone
+  - Les cadrans sont des cartes avec un aperçu sur l'écran **Montre** du téléphone ([le cadran installé par AAPS](#wearos-aaps-v4-watchface))
+  - Nouvelle complication **Réservoir** ([Complications](#Watchfaces-complications))
 
 **Modifié**
 
@@ -91,21 +91,21 @@ Le téléphone principal ne prend plus les traitements, les cibles temporaires, 
 - Aliments @MilosKozak :
   - Un aliment ajouté ou modifié dans Nightscout arrive dans AAPS sans Synchronisation complète (#5675)
   - Le téléphone principal envoie ses modifications d'aliments vers Nightscout. Un AAPSClient appairé avec le rôle Aidant modifie les aliments par le téléphone principal ([Les aliments sont partagés via Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Scénarios](../DailyLifeWithAaps/Scenes.md) @MilosKozak :
+  - Un scénario en cours gère la cible temporaire et le profil : ils ne peuvent pas être changés en dehors du scénario, sauf une cible temporaire Hypo ([Ce que vous ne pouvez pas changer pendant qu'un scénario est en cours](#scenes-locks))
+  - Le scénario en cours peut être modifié pendant qu'il fonctionne ; son pourcentage du profil change par pas de 5 ([Modifier le scénario en cours](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Un scénario garde sa propre valeur cible. **Charger la cible depuis** copie la cible d'un préréglage de cible temporaire
+- [Automatisation](../DailyLifeWithAaps/Automations.md) : nouvelle action **Arrêter le scénario** @olorinmaia
+- Écran principal @MilosKozak :
+  - Nouveau bloc d'état : le mode de fonctionnement est dessiné autour du cercle de glycémie, et des pastilles montrent ce que la boucle fait avec l'insuline maintenant et la sensibilité en mots ([Bloc d'état](#aaps-screens-profile--target))
+  - La barre du haut se masque dans toutes les dispositions. Un bouton menu et un bouton paramètres restent à côté de la pilule de profil
+  - Les [widgets](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** et **Cercle de glycémie AAPS** ressemblent au bloc d'état de l'écran principal
+- [Configuration](#configuration-v4) : une carte par catégorie. Un appui sur un plugin l'ouvre, le bouton d'échange le change @MilosKozak
+- Paramètres : une bannière indique quand le mode simple masque des paramètres ([Mode simple](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) : AAPS vérifie le numéro de série et le firmware de la pompe à l'appairage @MilosKozak
+- Export des paramètres par [Automatisation](../DailyLifeWithAaps/Automations.md) : l'action attend l'envoi vers le cloud et échoue quand un emplacement choisi échoue @MilosKozak
+- Assistant Profil : un âge supérieur à 18 ans reçoit le profil de 18 ans (#5689) @MilosKozak
 
 **Contributeurs**
 
