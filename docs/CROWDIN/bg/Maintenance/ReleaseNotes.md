@@ -74,9 +74,9 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
 **Ново**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [Циферблат с общ преглед](#wearos-overview-watchface): прост циферблат, който изглежда като главния екран на телефона
+  - Циферблатите са карти с преглед на екрана **Часовник** на телефона ([циферблатът, който AAPS инсталира](#wearos-aaps-v4-watchface))
+  - Ново усложнение **Резервоар** ([Усложнения](#Watchfaces-complications))
 
 **Променено**
 
@@ -91,21 +91,21 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
 - Храна @MilosKozak:
   - Храна, която е добавена или променена в Nightscout, идва в AAPS без пълна синхронизация (#5675)
   - Главният телефон качва своите промени в храните в Nightscout. Свързан AAPSClient с роля Болногледач променя храните чрез главния телефон ([Храните се споделят чрез Nightscout](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Сценарии](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Активният сценарий управлява временната цел и профила: те не могат да се променят извън сценария, с изключение на временна цел „Хипогликемия“ ([Какво не можете да променяте, докато е активен сценарий](#scenes-locks))
+  - Активният сценарий може да се променя, докато работи; процентът на профила му се променя със стъпка 5 ([Промяна на активния сценарий](#scenes-change-running))
+  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - Сценарият пази собствена стойност на целта. **Зареди цел от** копира целта на предварителна настройка за временна цел
+- [Автоматизация](../DailyLifeWithAaps/Automations.md): ново действие **Спри сценарий** @olorinmaia
+- Главен екран @MilosKozak:
+  - Нов блок за статус: текущият режим е нарисуван около кръгчето с КЗ, а полета показват какво прави кръгът с инсулина сега и чувствителността с думи ([Блок за статус](#aaps-screens-profile--target))
+  - Горната лента се скрива при всяко оформление. Бутон за меню и бутон за настройки остават до полето с профила
+  - [Уиджетите](../DailyLifeWithAaps/Widgets.md) **AAPS уиджет** и **AAPS кръг за КЗ** изглеждат като блока за статус на главния екран
+- [Конфигурация](#configuration-v4): по една карта за всяка категория. Докосване на плъгин го отваря, бутонът за смяна го сменя @MilosKozak
+- Настройки: лента съобщава, когато Опростеният режим скрива настройки ([Опростен режим](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS проверява серийния номер и фърмуера на помпата при свързването @MilosKozak
+- Експорт на настройките чрез [Автоматизация](../DailyLifeWithAaps/Automations.md): действието изчаква качването в облака и се проваля, когато избрано място се провали @MilosKozak
+- Профил съветник: при възраст над 18 години се използва профилът за 18 години (#5689) @MilosKozak
 
 **Сътрудници**
 
