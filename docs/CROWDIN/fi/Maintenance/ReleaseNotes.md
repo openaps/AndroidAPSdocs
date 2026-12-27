@@ -74,9 +74,9 @@ Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimu
 **Uutta**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - [Yleisnäkymäkellotaulu](#wearos-overview-watchface): yksinkertainen kellotaulu, joka näyttää samalta kuin puhelimen yleisnäkymä
+  - Kellotaulut ovat kortteja, joissa on esikatselu, puhelimen **Wear**-näkymässä ([AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface))
+  - Uusi komplikaatio **Säiliö** ([Komplikaatiot](#Watchfaces-complications))
 
 **Muutettu**
 
@@ -91,21 +91,21 @@ Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimu
 - Ruoka @MilosKozak:
   - Nightscoutissa lisätty tai muutettu ruoka tulee AAPS:ään ilman täyttä synkronointia (#5675)
   - Pääpuhelin lähettää ruokamuutoksensa Nightscoutiin. Pariksi yhdistetty AAPSClient, jonka rooli on Omainen, muuttaa ruokia pääpuhelimen kautta ([Ruoka jaetaan Nightscoutin kautta](#v4changes-food-sync))
-- [Scenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
-  - A running scene owns the temp target and the profile: they cannot be changed outside the scene, except a Hypo temp target ([What you cannot change while a scene runs](#scenes-locks))
-  - The running scene can be changed while it runs; its profile percentage moves in steps of 5 ([Changing the running scene](#scenes-change-running))
-  - A scene can run with no end time ([Ongoing scenes](#scenes-ongoing))
-  - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
-- [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
-- Main screen @MilosKozak:
-  - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
-  - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill
-  - The [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** and **AAPS glucose circle** look like the status block of the main screen
-- [Configuration](#configuration-v4): one card per category. A tap on a plugin opens it, the swap button changes it @MilosKozak
-- Settings: a banner tells when Simple mode hides settings ([Simple mode](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS checks the serial number and firmware of the pump at pairing @MilosKozak
-- Settings export by [Automation](../DailyLifeWithAaps/Automations.md): the action waits for the cloud upload and fails when a chosen place fails @MilosKozak
-- Profile helper: an age above 18 gets the profile of age 18 (#5689) @MilosKozak
+- [Tilanteet](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Käynnissä oleva tilanne hallitsee tilapäistä tavoitetta ja profiilia: niitä ei voi muuttaa tilanteen ulkopuolella, paitsi tilapäinen Hypo-tavoite ([Mitä et voi muuttaa, kun tilanne on käynnissä](#scenes-locks))
+  - Aktiivista tilannetta voi muuttaa sen ollessa käynnissä. Sen profiilin prosenttiosuus muuttuu 5 prosenttiyksikön askelin ([Aktiivisen tilanteen muuttaminen](#scenes-change-running))
+  - **Käynnissä oleva** -kortti käynnistää joksikin aikaa tilanteen asettamillasi arvoilla tallentamatta sitä tilanteidesi luetteloon ([”Käynnissä oleva” -tilanne](#scenes-ongoing))
+  - Tilanne säilyttää oman tavoitearvonsa. **Lataa tavoite lähteestä** kopioi tilapäisen tavoitteen esiasetuksen tavoitteen
+- [Automaatio](../DailyLifeWithAaps/Automations.md): uusi toiminto **Lopeta tilanne** @olorinmaia
+- Päänäkymä @MilosKozak:
+  - Uusi tilalohko: käyttötila on piirretty verensokeriympyrän ympärille, ja painikkeet näyttävät, mitä loop tekee insuliinille nyt, sekä herkkyyden sanoin ([Tilalohko](#aaps-screens-profile--target))
+  - Yläpalkki piiloutuu kaikissa asetteluissa. Valikkopainike ja asetuspainike pysyvät profiilipainikkeen vieressä
+  - [Widgetit](../DailyLifeWithAaps/Widgets.md) **AAPS-widget** ja **AAPS-glukoosiympyrä** näyttävät samalta kuin päänäkymän tilalohko
+- [Kokoonpano](#configuration-v4): yksi kortti luokkaa kohden. Lisäosan napauttaminen avaa sen, vaihtopainike vaihtaa sen @MilosKozak
+- Asetukset: ilmoituspalkki kertoo, kun yksinkertainen tila piilottaa asetuksia ([Yksinkertainen tila](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS tarkistaa pumpun sarjanumeron ja laiteohjelmiston pariksi yhdistämisen yhteydessä @MilosKozak
+- Asetusten vienti [automaatiolla](../DailyLifeWithAaps/Automations.md): toiminto odottaa pilveen lähettämistä ja epäonnistuu, jos jokin valittu paikka epäonnistuu @MilosKozak
+- Profiiliapuri: yli 18 vuoden iälle käytetään 18-vuotiaan profiilia (#5689) @MilosKozak
 
 **Tekijät**
 
