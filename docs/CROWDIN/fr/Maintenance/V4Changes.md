@@ -197,7 +197,7 @@ Dans **AAPS** v4, ce changement est visible. Une boucle fermée passe en mode **
 :class: important
 Trouvez et supprimez les valeurs en double : voir [Signe d'alerte de glycémie](#aaps-screens-bg-warning-sign).
 
-Une fois qu'elles ont disparu, **AAPS** reste en **Arrêt Glycémie Basse**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+Une fois qu'elles ont disparu, **AAPS** reste en **Arrêt Glycémie Basse**. Elle ne revient pas en **Boucle Fermée** d'elle-même : appuyez sur le cercle de glycémie de l'écran principal et choisissez à nouveau **Boucle Fermée**.
 ```
 
 ---
