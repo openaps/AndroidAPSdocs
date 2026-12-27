@@ -1,3 +1,5 @@
+(how-to-translate-strings-for-the-aaps-app-or-the-documentation)=
+
 # Ako prekladať reťazce aplikácie AAPS alebo dokumentácie
 
 * Pre reťazce používané v aplikácii prejdite na <https://crowdin.com/project/androidaps> a prihláste sa pomocou svojho účtu GitHub
@@ -5,87 +7,88 @@
 
 * Pošlite tímu dokumentácie žiadosť o pripojenie. Kliknite na vlajku požadovaného jazyka a potom na tlačidlo „Join“ v pravom hornom rohu ďalšej stránky. Uveďte jazyk, napíšte niečo o sebe a svojich skúsenostiach s AAPS a či chcete byť prekladateľom alebo korektorom (iba ľudia so skúsenosťami s prekladom + pokročilí používatelia AAPS).
 
-```{admonition} Čas na schválenie :class: note
+```{note}
+**Čas na schválenie**
 
-Schválenie je ručný krok. Ako nezisková organizácia neposkytujeme SLA (zaručený čas odozvy), ale schválenie zvyčajne prebehne do 1 dňa. Ak nie, kontaktujte tím dokumentácie cez Facebook alebo Discord.
+Schválenie je ručný krok. Ako nezisková organizácia neposkytujeme SLA (zaručený čas odozvy), ale schválenie zvyčajne prebehne za < 1 deň. Ak nie, kontaktujte tím dokumentácie cez Facebook alebo Discord.
+```
 
-    <br />* Keď vás schválime, kliknite na vlajku
-       ![Keď vás schválime, kliknite na vlajku](../images/translation_flags.png)
+* Keď vás schválime, kliknite na vlajku ![Keď vás schválime, kliknite na vlajku](../images/translation_flags.png)
+
+## Preklad aplikácie
+
+(translations-translate-strings-for-AAPS-app)=
+
+### Preklad reťazcov aplikácie AAPS
+
+* Ak nemáte preferencie, ktoré reťazce prekladať, na začiatok jednoducho vyberte tlačidlo „Translate All“. Zobrazia sa vám reťazce, ktoré treba preložiť.
     
-    ## Preklad aplikácie
+    ![Kliknite na Translate All](../images/translations-click-translate-all.png)
+
+* Ak chcete preložiť jednotlivý súbor, vyhľadajte ho cez vyhľadávanie alebo v stromovej štruktúre a kliknutím na názov súboru začnite prekladať reťazce v tomto súbore.
     
-    (translations-translate-strings-for-AAPS-app)=
-    ### Preklad reťazcov aplikácie AAPS
+    ![Kliknite na strings.xml](../images/translations-click-strings.png)
+
+* Prekladajte vety na ľavej strane: pridajte nový preložený text alebo použite a upravte návrh
     
-    * Ak nemáte preferencie, ktoré reťazce prekladať, na začiatok jednoducho vyberte tlačidlo „Translate All“. Zobrazia sa vám reťazce, ktoré treba preložiť.
+    ![Preklad aplikácie](../images/translations-translate.png)
+
+### Korektúra reťazcov aplikácie AAPS
+
+* Korektori začnú tak, že na domovskej obrazovke jazyka vyberú „Proofread“.
     
-       ![Kliknite na Translate All](../images/translations-click-translate-all.png)
+    ![Režim korektúry – aplikácia](../images/translations-proofreading-mode.png)
     
-    * Ak chcete preložiť jednotlivý súbor, vyhľadajte ho cez vyhľadávanie alebo v stromovej štruktúre a kliknutím na názov súboru začnite prekladať reťazce v tomto súbore.
+    a schváliť preložené texty
     
-       ![Kliknite na strings.xml](../images/translations-click-strings.png)
+    ![schválenie textu](../images/translations-proofreading.png)
+
+Keď korektor schváli preklad, pridá sa do najbližšej verzie AAPS.
+
+(translations-translation-of-the-documentation)=
+
+## Preklad dokumentácie
+
+* Kliknite na názov stránky dokumentácie, ktorú chcete preložiť
+
+![Kliknite na stránku dokumentácie](../images/translation_WikiPage.png)
+
+* Prekladajte vetu po vete
     
-    * Prekladajte vety na ľavej strane: pridajte nový preložený text alebo použite a upravte návrh
+    1. Žltý text je text, na ktorom práve pracujete.
     
-       ![Preklad aplikácie](../images/translations-translate.png)
+    2. Zelený text je už preložený. Nemusíte ho prekladať znova.
     
+    3. Červený text je zostávajúci text, ktorý treba preložiť.
     
-    ### Korektúra reťazcov aplikácie AAPS
+    4. Toto je zdrojový text, na ktorom práve pracujete
     
-    * Korektori začnú tak, že na domovskej obrazovke jazyka vyberú „Proofread“.
+    5. Toto je preklad, ktorý pripravujete. Text môžete skopírovať zhora alebo vybrať jeden z návrhov nižšie.
     
-       ![Režim korektúry – aplikácia](../images/translations-proofreading-mode.png)
+    6. Toto sú návrhy prekladu. Najmä tu uvidíte, ako dobre podľa Crowdinu návrh zodpovedá, alebo či už bol text preložený v minulosti a vrátil sa iba preto, že sa presunul, nie zmenil.
     
+    7. Stlačte tlačidlo „save“ a uložte návrh prekladu. Potom ho dostane korektor na konečnú kontrolu.
+
+![Preklad dokumentácie](../images/translation_WikiTranslate.png)
+
+* Preložená stránka sa v dokumentácii zverejní až vtedy, keď
     
-      a schváľte preložené texty
+    1. korektor preklad skontroluje
     
-       ![schválenie textu](../images/translations-proofreading.png)
+    2. prebehne synchronizácia medzi Crowdinom a GitHubom (raz za hodinu), ktorá vytvorí PR na GitHube.
     
-    Keď korektor schváli preklad, pridá sa do najbližšej verzie AAPS.
-    
-    (translations-translation-of-the-documentation)=
-    ## Preklad dokumentácie
-    
-    * Kliknite na názov stránky dokumentácie, ktorú chcete preložiť
-    
-    ![Kliknite na stránku dokumentácie](../images/translation_WikiPage.png)
-    
-    
-    * Prekladajte vetu po vete
-    
-        1. Žltý text je text, na ktorom práve pracujete.
-    
-        1. Zelený text je už preložený. Nemusíte ho prekladať znova.
-    
-        1. Červený text je zostávajúci text, ktorý treba preložiť.
-    
-        1. Toto je zdrojový text, na ktorom práve pracujete
-    
-        1. Toto je preklad, ktorý pripravujete. Text môžete skopírovať zhora alebo vybrať jeden z návrhov nižšie.
-    
-        1. Toto sú návrhy prekladu. Najmä tu uvidíte, ako dobre podľa Crowdinu návrh zodpovedá, alebo či už bol text preložený v minulosti a vrátil sa iba preto, že sa presunul, nie zmenil.
-        1. Stlačte tlačidlo „save“ a uložte návrh prekladu. Potom ho dostane korektor na konečnú kontrolu.
-    
-    ![Preklad dokumentácie](../images/translation_WikiTranslate.png)
-    
-    * Preložená stránka sa v dokumentácii zverejní až vtedy, keď
-    
-        1. korektor preklad skontroluje
-    
-        1. prebehne synchronizácia medzi Crowdinom a GitHubom (raz za hodinu), ktorá vytvorí PR na GitHube.
-    
-        1. je PR na GitHube schválený.
-    
-    Zvyčajne to trvá 1–3 dni, ale počas sviatkov to môže trvať o niečo dlhšie.
-    
-    ### Preklad odkazov
-    
-    ```{admonition} Odkazy sa už neprekladajú
-    :class: note
-    
-    Odkazy sa už neprekladajú. Predtým tu k tomu bola samostatná téma, ale to už neplatí: po prechode na Markdown a myst_parser v anglickom texte výslovne vytvárame štítky (labels) a tie sa automaticky prenášajú do ostatných jazykov.
-    
-    
+    3. je PR na GitHube schválený.
+
+Zvyčajne to trvá 1–3 dni, ale počas sviatkov to môže trvať o niečo dlhšie.
+
+### Preklad odkazov
+
+```{note}
+**Odkazy sa už neprekladajú**
+
+Odkazy sa už neprekladajú. Predtým tu k tomu bola samostatná téma, ale to už neplatí: po prechode na Markdown a myst_parser v anglickom texte výslovne vytvárame štítky (labels) a tie sa automaticky prenášajú do ostatných jazykov.
+
+```
 
 Prekladáte text, ktorý predstavuje odkaz. Dávajte prosím pozor, aby ste **neodstránili** odkaz, ktorý predstavuje dvojica značiek `<0></0>` (alebo iné čísla, ak je v odseku viac odkazov).
 
