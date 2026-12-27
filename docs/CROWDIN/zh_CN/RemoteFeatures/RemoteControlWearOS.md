@@ -206,7 +206,7 @@ AAPS 提供以下小工具。“打开”表示在 **小工具点击操作** 保
 * **基础率**（`SHORT TEXT`，打开 *菜单*）：当前基础率。
 * **BR & IoB**（`SHORT TEXT`，打开 *菜单*）：第一行是活性胰岛素，第二行是基础率。
 * **基础率 & 目标**（`SHORT TEXT`，打开 *临时目标*）：第一行是目标，临时目标运行时还显示剩余时间，第二行是基础率。
-* **目标**（`SHORT TEXT`，打开 *临时目标*）：第一行是目标；临时目标运行时，第二行是它的剩余时间。
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB**（`SHORT TEXT`，打开 *菜单*）：第一行是基础率，第二行是活性碳水化合物和活性胰岛素。
 
 **闭环和手机**
