@@ -319,7 +319,7 @@ Ayar, [basit modda](#preferences-simple-mode) gizlidir.
 
 Algoritma, [karbonhidratların ne zaman emildiğini](../DailyLifeWithAaps/CobCalculation.md) belirlemek için KŞ etkisini (BGI, kan şekeri etkisi) kullanır.
 
-Karbonhidrat emilimi kanınızın tepkilerine göre dinamik olarak hesaplanamadığı zamanlarda, **AAPS** karbonhidratlarınıza varsayılan bir azalma uygular. Temelde bir güvenlik önlemidir. While you have COB, **AAPS** compares, every 5 minutes, the carb effect it sees in your BG with this minimum, and uses the larger of the two.
+Karbonhidrat emilimi kanınızın tepkilerine göre dinamik olarak hesaplanamadığı zamanlarda, **AAPS** karbonhidratlarınıza varsayılan bir azalma uygular. Temelde bir güvenlik önlemidir. AKRB'niz varken **AAPS**, her 5 dakikada KŞ'nizde gördüğü karbonhidrat etkisini bu minimum değerle karşılaştırır ve ikisinden büyük olanı kullanır.
 
 Basitçe söylemek gerekirse: Algoritma, mevcut insülin vb. dozundan etkilendiğinde KŞ'lerinizin nasıl davranması *gerektiğini* "bilir". Beklenen davranıştan pozitif bir sapma olduğunda, bir miktar karbonhidrat emilmiş/azalmış sayılır. Büyük değişiklik=çok karbonhidrat vs.
 
@@ -329,16 +329,16 @@ Değerin gram karbonhidrat olarak ne anlama geldiğini görmek için onu karbonh
 
 Örneğin, ünite başına 40 mg/dL İDF ve ünite başına 10 g IC ile 1 g karbonhidrat KŞ'yi 4 mg/dL yükseltir. Bu durumda 8 değeri, AKRB'nin saatte en az 8 ÷ 4 × 12 = 24 g azaldığı anlamına gelir.
 
-Where the minimum comes from depends on the [sensitivity plugin](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+Minimum değerin nereden geldiği [duyarlılık eklentisine](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) bağlıdır:
 
-- **Sensitivity Oref1** uses the fixed setting **SMB min 5m carbs impact**. The default is 8, and it takes values from 1 to 12. Carbs that are left after the **Absorption cutoff** time are removed.
-- **Sensitivity AAPS** and **Sensitivity WeightedAverage** do not use a fixed value. For each meal, **AAPS** divides the carbs by the **Absorption max time**, so that COB reaches zero at the end of that time at the latest.
+- **Oref1 duyarlılık**, sabit **SMB min. 5 dk karb etkisi** ayarını kullanır. Varsayılan değer 8'dir ve 1'den 12'ye kadar değerler alır. **Emilim kesme** süresinden sonra kalan karbonhidratlar silinir.
+- **AAPS duyarlılık** ve **Ağırlıklı ortalama duyarlılık** sabit bir değer kullanmaz. **AAPS**, her öğün için karbonhidratı **Emilim max süre** değerine böler; böylece AKRB en geç bu sürenin sonunda sıfıra ulaşır.
 
-The setting **AMA min 5m carbs impact** (default 3) belongs to the OpenAPS AMA algorithm. This COB calculation does not use it.
+**AMA min. 5 dk karb etkisi** ayarı (varsayılan 3), OpenAPS AMA algoritmasına aittir. Bu AKRB hesaplaması onu kullanmaz.
 
-You do not need to change a setting by hand when you change the sensitivity plugin or the algorithm. Varsayılan değerler, algoritmanın geliştiricileri tarafından bir güvenlik önlemi olarak seçilmiştir. Bunlar klinik olarak test edilmiş değerler değildir. Kaynak: [OpenAPS tercihler ve güvenlik ayarları dokümantasyonu](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Duyarlılık eklentisini veya algoritmayı değiştirdiğinizde bir ayarı elle değiştirmeniz gerekmez. Varsayılan değerler, algoritmanın geliştiricileri tarafından bir güvenlik önlemi olarak seçilmiştir. Bunlar klinik olarak test edilmiş değerler değildir. Kaynak: [OpenAPS tercihler ve güvenlik ayarları dokümantasyonu](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
 
-For what this means for the COB of a meal, see [COB calculation](#cob-calculation-oref1). For what to do when COB reaches zero too early, see the [Profile tuning guide](#profiletuning-cob-zero-early).
+Bunun bir öğünün AKRB'si için ne anlama geldiğini öğrenmek için bkz. [AKRB hesaplaması](#cob-calculation-oref1). AKRB sıfıra çok erken ulaştığında ne yapmanız gerektiğini öğrenmek için bkz. [Profil ince ayar kılavuzu](#profiletuning-cob-zero-early).
 
 Ana ekrandaki AKRB grafiği, min_5m_carbimpact kullanıldığında AKRB eğrisinin üst kısmı boyunca turuncu noktalar gösterir.
 
