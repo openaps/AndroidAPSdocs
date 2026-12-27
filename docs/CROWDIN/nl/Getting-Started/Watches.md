@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smartwatches en AAPS
 
 Verschillende smartwatches kunnen een deel van de informatie uit **AAPS** tonen of acties op afstand uitvoeren.
@@ -96,7 +97,9 @@ Dit zijn de basisschermen die in **AAPS** zitten. Er zijn [meer watchfaces](#Wea
 
 Meer informatie over de watchfaces en het dagelijks gebruik, ook hoe je je eigen watchface maakt (en deelt), staat in het hoofdstuk [AAPS instellen op je Wear OS-horloge](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Externe Companion Apps
 
