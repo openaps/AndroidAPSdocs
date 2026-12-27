@@ -155,12 +155,12 @@
 
     如果您从未激活过配置文件，会先出现 **需要配置文件** 步骤。选择激活时应用的配置文件。
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**激活Pod** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**激活Pod** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
+    ```
 
 02. 此时将显示**填充 Pod**界面。在新 Pod 中注入足够 3 天使用的胰岛素，并注意听两声蜂鸣音。这表示已经注入了最少 80 单位的胰岛素。即使听到了两声蜂鸣，也要把注药针筒完全推空。计算3天所需胰岛素总量时，请注意 Pod 初始化将消耗12至15单位胰岛素。暂时不要取下 Pod 的针帽。
 
@@ -206,12 +206,12 @@
 
 11. 显示 **Pod 已激活** 界面。检查输注导管是否已正确插入；如果您认为没有，请更换 Pod。按**完成**。恭喜！您已成功开启新的 Pod 使用会话。
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     第 2 至 11 步的截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。**选择胰岛素** 和 **安装位置** 步骤没有截图。
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    第 2 至 11 步的截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。**选择胰岛素** 和 **安装位置** 步骤没有截图。
+    ```
 
 12. 您会回到 Omnipod 泵界面。**激活Pod** 按钮被 **停用Pod** 取代，因为必须先停用当前活动的 Pod，才能激活另一个 Pod。
 
@@ -236,12 +236,12 @@
 
 1. 打开 Omnipod 泵界面（**管理** > **胰岛素泵**），然后点击 **停用Pod**。
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**停用Pod** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**停用Pod** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
+   ```
 
 2. 在 **停用Pod** 界面上，首先确保 RileyLink 离 Pod 很近，但不要放在 Pod 上面或紧挨着它。然后点击 **下一步**。会出现一个对话框，询问*已停用的 Pod 无法再次使用。是否立即停用此 Pod？*按**确定**开始停用 Pod，或按**取消**保留它。停用会暂停所有胰岛素输注，并且无法撤销。
 
@@ -261,21 +261,21 @@
 
 5. 点击 **完成** 返回 Omnipod 泵界面。
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    第 2 至 5 步的截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   第 2 至 5 步的截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。
+   ```
 
 6. 在 Omnipod 泵界面上，检查 **RileyLink 状态** 是否显示 **已连接**，以及 **Pod状态** 是否显示 **没有活动的 Pod**。
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**完成** 会直接带您回到 Omnipod 泵界面；没有 Pod 管理菜单，也没有 **Omnipod (POD)** 标签页。
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**完成** 会直接带您回到 Omnipod 泵界面；没有 Pod 管理菜单，也没有 **Omnipod (POD)** 标签页。
+   ```
 
 ### 暂停和恢复胰岛素输注
 
@@ -291,16 +291,16 @@
 
 2. 当 Pod 停止了所有胰岛素输注后，**Pod状态** 显示 **已暂停**，**暂停** 按钮会被 **恢复输注** 取代。
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，这些步骤在 Omnipod 泵界面上进行，而不是在 **Omnipod (POD)** 标签页上，结果显示在 **Pod状态** 中。
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，这些步骤在 Omnipod 泵界面上进行，而不是在 **Omnipod (POD)** 标签页上，结果显示在 **Pod状态** 中。
+   ```
 
 如果命令失败，会出现 **警告** 对话框，显示“暂停输注失败”及原因。检查 RileyLink 连接，然后再试一次。
 
@@ -312,16 +312,16 @@
 
 2. 命令成功后，**Pod状态** 再次显示 **正在运行**，**恢复输注** 按钮消失（如果您启用了 **暂停** 按钮，它会再次显示）。
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，这些步骤在 Omnipod 泵界面上进行，而不是在 **Omnipod (POD)** 标签页上，结果显示在 **Pod状态** 中。
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，这些步骤在 Omnipod 泵界面上进行，而不是在 **Omnipod (POD)** 标签页上，结果显示在 **Pod状态** 中。
+   ```
 
 如果命令失败，会出现 **警告** 对话框，显示“恢复输注失败”及原因。检查 RileyLink 连接，然后再试一次。
 
@@ -335,30 +335,30 @@
 
 1. 到达警告时间时，Pod 会发出蜂鸣，告诉您它即将到期，需要更换。在 Omnipod 泵界面上，**Pod有效期限** 显示 Pod 到期的确切时间（激活后 72 小时）；到期前 4 小时它会变成 **黄色**。 **Pod 硬性终止** 显示 Pod 停止输注胰岛素的时间。**当前 Pod 警报** 显示 **Pod 将很快过期**，并出现 **静默警报** 按钮。 **AAPS** 还会显示一条关于 Pod 即将到期的通知。
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**ACK ALERTS** 按钮名为 **静默警报**，位于 Omnipod 泵界面上。
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**ACK ALERTS** 按钮名为 **静默警报**，位于 Omnipod 泵界面上。
+   ```
 
 2. 按**静默警报**。 RileyLink 将命令发送到 Pod，停止到期警告蜂鸣音。
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，此按钮名为 **静默警报**。
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，此按钮名为 **静默警报**。
+   ```
 
 3. 警报静音后，Pod 会蜂鸣两声。**当前 Pod 警报** 不再显示该警告，**静默警报** 按钮消失，Pod 停止到期警告蜂鸣音。
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，结果显示在 Omnipod 泵界面上：警告从 **当前 Pod 警报** 中消失。
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，结果显示在 Omnipod 泵界面上：警告从 **当前 Pod 警报** 中消失。
+   ```
 
 如果命令失败（例如 RileyLink 超出了 Pod 的通讯范围），会出现 **警告** 对话框，显示“静默警报失败”及原因。将 RileyLink 移近 Pod，然后再试一次。
 
@@ -381,23 +381,23 @@
 
 1. 打开 Omnipod 泵界面（**管理** > **胰岛素泵**），然后点击 **Pod 历史**。
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**Pod 历史** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**Pod 历史** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
+   ```
 
 2. **Pod 历史** 界面列出所有 Pod 操作及其结果，最新的在前，按天分组。默认选中 **全部**。点击顶部的一个筛选按钮，只显示一个类别。使用左上角的返回箭头回到 Omnipod 泵界面。
 
    > ![带有筛选按钮的 Pod 历史界面](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    第二张截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   第二张截图来自较早的 **AAPS** 版本，在 **AAPS** 4 中可能看起来不同。
+   ```
 
 ### 查看RileyLink设置与历史记录
 
@@ -438,12 +438,12 @@
 
 1. 打开 Omnipod 泵界面（**管理** > **胰岛素泵**），然后点击 **RileyLink 统计**。**设置** 标签页显示您当前已配对的 **RileyLink** 和活动 Pod（**设备**）。
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**RileyLink 统计** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**RileyLink 统计** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@
 
 1. 打开 Omnipod 泵界面（**管理** > **胰岛素泵**），点击 **RileyLink 统计**，然后点击 **历史** 标签页。
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**RileyLink 统计** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上面的截图来自较早的 **AAPS** 版本。在 **AAPS** 4 中，**RileyLink 统计** 是 Omnipod 泵界面上的一个按钮，而不在 **POD MGMT** 菜单中。
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
