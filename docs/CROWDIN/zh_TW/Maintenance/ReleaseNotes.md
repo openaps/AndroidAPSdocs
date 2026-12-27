@@ -94,7 +94,7 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 - [場景](../DailyLifeWithAaps/Scenes.md) @MilosKozak：
   - 場景執行期間，臨時目標和設定檔由場景控制，無法在場景外變更，但低血糖臨時目標除外（[場景執行期間無法變更的項目](#scenes-locks)）
   - 場景執行期間可以變更；其設定檔百分比會以 5 為增幅調整（[變更執行中的場景](#scenes-change-running)）
-  - 場景可以持續執行而不設定結束時間（[持續場景](#scenes-ongoing)）
+  - **進行中**卡片會以你暫時設定的數值啟動場景，而不會將它儲存到場景清單中（[持續中的場景](#scenes-ongoing)）
   - 場景會保留自己的目標值。**從以下項目載入目標**會複製臨時目標預設值中的目標
 - [自動化](../DailyLifeWithAaps/Automations.md)：新增動作 **停止場景** @olorinmaia
 - 主畫面 @MilosKozak：
