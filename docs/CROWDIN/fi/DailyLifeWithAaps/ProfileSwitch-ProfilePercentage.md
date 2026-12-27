@@ -62,7 +62,7 @@ Kun tilapäinen vaihto on käynnissä, **AKTIIVINEN**-kortissa näkyy sen prosen
 
 Alareunan painikkeet koskevat **valittua** profiilia: **➕ Lisää**, **✏️ Muokkaa**, **⧉ Kloonaa** ja **Poista**, sekä oikealla oleva pyöreä **▶ Aktivoi** -painike. Editorin neljän aikataulun (IC / ISF / BAS / TARG) täyttämisestä kerrotaan kohdassa [Profiilien luominen ja muokkaaminen](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Kloonaa** käyttää kahden neliön kuvaketta, jota käytetään usein *kopioinnille*, mutta mitään ei tarvitse liittää: kopio tehdään yhdellä kertaa. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). Tämä ei ole sama asia kuin aiemman **profiilin vaihdon** kloonaaminen Hoitohistoria-näkymästä, mikä luo uuden profiilin, *johon prosenttiosuus ja ajansiirto on jo sovellettu*. Katso [Profiilin vaihdon säilyttäminen myöhempää käyttöä varten](#ProfileSwitch-keep-for-later).
+**⧉ Kloonaa** käyttää kahden neliön kuvaketta, jota käytetään usein *kopioinnille*, mutta mitään ei tarvitse liittää: kopio tehdään yhdellä kertaa. Vahvista *Kloonataanko profiili "Normal"?*, niin karusellin loppuun lisätään uusi profiili nimeltä *Normal kopio* (tai *Normal kopio 2*, jos nimi on jo käytössä). Se on valittuna ja valmiina painikkeelle **✏️ Muokkaa** (jossa voit myös nimetä sen uudelleen). Tämä ei ole sama asia kuin aiemman **profiilin vaihdon** kloonaaminen Hoitohistoria-näkymästä, mikä luo uuden profiilin, *johon prosenttiosuus ja ajansiirto on jo sovellettu*. Katso [Profiilin vaihdon säilyttäminen myöhempää käyttöä varten](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Näkyykö vain ▶ Aktivoi -painike?** Asetuksesi on suojattu, joten näkymä avautuu vain luku -tilassa. Napauta yläpalkin **✏️ kynää** ja syötä asetusten salasana. Katso [Asetusten suojaus lukitsee nyt myös hallintanäkymät](#v4changes-read-only-management).
 
@@ -107,7 +107,7 @@ Jos pumppu ilmoittaa basaalin, joka poikkeaa paljon **profiilistasi**, **AAPS** 
 
 Profiilin vaihto ei rajoitu tähän näkymään. Saman vaihdon voi käynnistää myös **Wear OS -kellosta**, pariksi yhdistetystä **client**-laitteesta (katso [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md)), **[tilanteella](Scenes.md)** tai **Automaatio**-säännöllä.
 
-While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
+Kun [tilanne](Scenes.md) on käynnissä, se hallitsee profiilia: profiilin vaihto hylätään, kunnes tilanne päättyy. Jos haluat muuttaa prosenttiosuutta, muuta sitä tilanteessa — katso [Aktiivisen tilanteen muuttaminen](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
