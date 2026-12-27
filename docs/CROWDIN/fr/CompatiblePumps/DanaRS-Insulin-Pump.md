@@ -6,9 +6,10 @@
 
 * Dans les pompes DanaRS/i/i2, l'application utilise "BASAL A". Les données existantes sont écrasées.
 
-    {contents} Table des matières
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Fonctionnalités de la pompe avec AAPS
 
