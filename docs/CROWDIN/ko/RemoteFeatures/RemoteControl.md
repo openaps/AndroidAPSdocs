@@ -220,7 +220,9 @@ Nightscout 앱의 왼쪽 위 메뉴를 자세히 보면:
 
 **AAPS**는 Nightscout에서 이러한 변경 사항을 받지 않습니다. 이런 변경은 **AAPS** 앱에서 직접 하거나 페어링된 **AAPSClient**에서 하십시오.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) 스마트워치
 
