@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # 스마트워치와 AAPS
 
 여러 스마트워치를 사용하여 **AAPS**의 정보 일부를 표시하거나 원격 작업을 할 수 있습니다.
@@ -96,7 +97,9 @@
 
 워치 페이스와 일상적인 사용에 대한 자세한 내용(자신만의 사용자 지정 워치 페이스를 만들고 공유하는 방법 포함)은 [스마트워치에서 Wear AAPS 사용하기](../WearOS/WearOsSmartwatch.md) 섹션에 있습니다.
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## 외부 연동 앱
 
