@@ -37,7 +37,9 @@ A **AAPS** v4 la configuració es troba a la pantalla **Configuració**. Hi ha t
 - A Android 12 aquesta opció no es mostra: **AAPS** sempre fa servir l'idioma del telèfon.
 - Opció amagada en [mode simple](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Mode simple**
+(preferences-simple-mode)=
+
+**Mode simple**
 
 El **mode simple** està activat per defecte quan instal·leu **AAPS** per primera vegada. En **mode simple**, s'amaguen moltes opcions i la configuració es substitueix per valors predefinits. Quan ja conegueu bé la interfície i la configuració d'**AAPS**, desactiveu el mode simple.
 
