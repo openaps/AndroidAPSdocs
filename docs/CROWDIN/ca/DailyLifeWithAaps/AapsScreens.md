@@ -19,34 +19,34 @@ Aquesta és la primera pantalla que veureu quan obriu **AAPS**, i conté la majo
 * La **barra de cerca** troba configuracions, diàlegs i documentació: només cal que comenceu a escriure (vegeu [Cerca global](../DailyLifeWithAaps/GlobalSearch.md)).
 * La icona **Configuració** (engranatge) de la dreta obre tota la [configuració](../SettingUpAaps/Preferences.md).
 
-The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+La barra superior es mostra quan **AAPS** s'inicia i després s'amaga per deixar més espai a la glucèmia i als gràfics:
 
 * **Estireu cap avall** a la part superior de la pantalla per tornar-la a mostrar i **empenyeu cap amunt** per amagar-la. Es queda visible mentre hi ha una cerca oberta.
-* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
+* Mentre està amagada, un petit botó de **menú** (☰) es queda a l'esquerra de la píndola del perfil, i un petit botó de **configuració** (engranatge) a la seva dreta. Toqueu el botó de menú per obrir el menú: la barra superior torna a aparèixer darrere del menú, i així la cerca hi és quan el tanqueu.
 * El menú només s'obre amb el botó de menú. Lliscar des de la vora esquerra de la pantalla no l'obre; així podeu arrossegar el gràfic enrere en el temps sense obrir el menú per error.
 
-On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Només els gràfics es desplacen per sota.
+En un telèfon en posició vertical, la glucèmia, els valors del seu costat, la targeta d'estat d'[AAPSClient](../RemoteFeatures/AapsClient.md) i els [llums d'estat](#aaps-screens-status-lights) es queden a la part de dalt de la pantalla. Només els gràfics es desplacen per sota.
 
-In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
+En posició horitzontal o en una finestra petita (pantalla dividida), la barra superior també s'amaga sola al cap d'una estona. Estireu cap avall a la part de dalt d'una columna per tornar-la a mostrar.
 
 (aaps-screens-profile--target)=
 
 ### Secció B - Bloc d'estat
 
-The status block is the top of the main screen:
+El bloc d'estat és la part de dalt de la pantalla principal:
 
-* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
-* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
-* Beside BG, **IOB** and **COB** are shown as big numbers.
-* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+* La **píndola del perfil**, a dalt, mostra el [mode de funcionament](#AapsScreens-loop-status) i el vostre [perfil actual](#aaps-screens-current-profile).
+* El **cercle de glucèmia** mostra la vostra última glucèmia, amb el mode de funcionament dibuixat al voltant del seu costat esquerre.
+* Al costat de la glucèmia, l'**IOB** i el **COB** es mostren amb números grans.
+* A sota, uns xips més petits mostren què fa el llaç amb la [insulina ara](#aaps-screens-iob-cob-basal-sens), l'[objectiu](#aaps-screens-target) i la [sensibilitat](#aaps-screens-iob-cob-basal-sens).
 
-On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+En una pantalla estreta o amb una lletra del sistema gran, l'IOB, el COB i els xips passen a sota del cercle de glucèmia. Els xips sempre conserven tot el seu text: quan no caben al costat de la glucèmia, passen a la fila de sota.
 
 #### Glucèmia actual
 
-L'última lectura de glucèmia del CGM es mostra al cercle gran de l'esquerra, juntament amb la diferència respecte a la lectura anterior (delta) i l'antiguitat de la lectura. When the reading is too old, the BG value is struck through.
+L'última lectura de glucèmia del CGM es mostra al cercle gran de l'esquerra, juntament amb la diferència respecte a la lectura anterior (delta) i l'antiguitat de la lectura. Quan la lectura és massa antiga, el valor de glucèmia es mostra ratllat.
 
-The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
+L'anell al voltant del valor mostra la tendència: s'aixeca en punta en la direcció en què es mou la glucèmia. Una pujada o una baixada ràpida (fletxa doble o triple) es dibuixa amb dues línies.
 
 Quan arriba una lectura nova, un anell gris prim dins de l'anell de glucèmia creix en el sentit de les agulles del rellotge des de dalt mentre **AAPS** calcula. Quan està complet, l'IOB, el COB i les prediccions estan al dia amb aquesta lectura.
 
@@ -64,27 +64,27 @@ El color del valor de glucèmia mostra l'estat respecte al [rang](#Preferences-r
 
 ![Estat del llaç](../images/main/main_loop_status.png)
 
-The running mode of the loop is shown in two places:
+El mode de funcionament del llaç es mostra en dos llocs:
 
-* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
-* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
+* **Al voltant del cercle de glucèmia**: una fletxa de guions puja pel costat esquerre del cercle, amb el color del mode. Quan el llaç no funciona (suspès, desconnectat o desactivat), un símbol de pausa substitueix la punta de la fletxa. Mentre **AAPS** calcula després d'una lectura nova, una llum es mou al llarg de la fletxa.
+* **Al començament de la píndola del perfil**: en [llaç tancat](#KeyAapsFeatures-ClosedLoop), la píndola només mostra el vostre perfil, perquè el cercle de glucèmia ja mostra el llaç. En qualsevol altre mode veieu el nom del mode, el temps que li queda si en té, i una insígnia d'[escena](../DailyLifeWithAaps/Scenes.md) si l'ha iniciat una escena. Un llaç suspès o una bomba desconnectada es mostren sobre un fons de color.
 
-The colors of the running modes:
+Els colors dels modes de funcionament:
 
-1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
-2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
-3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
-4. Red = loop disabled (not working permanently)
-5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
-6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+1. Verd = [llaç tancat](#KeyAapsFeatures-ClosedLoop), llaç en funcionament
+2. Lila = [suspensió per glucèmia baixa (LGS)](#KeyAapsFeatures-LGS)
+3. Blau = [llaç obert](#KeyAapsFeatures-OpenLoop)
+4. Vermell = llaç desactivat (no funciona de manera permanent)
+5. Vermell, amb un símbol de pausa = llaç suspès (en pausa temporal, però es dona la insulina basal) - el temps que queda es mostra a la píndola
+6. Gris, amb un símbol de pausa = bomba desconnectada (temporalment no es dona gens d'insulina) - el temps que queda es mostra a la píndola
 
-In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+En llaç tancat, un petit triangle a l'extrem inferior de la fletxa que envolta el cercle de glucèmia mostra l'estat dels [SMB](#Open-APS-features-super-micro-bolus-smb). És el mateix triangle que el dels SMB al gràfic:
 
-* **filled** triangle: SMB is on and can be given now
-* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
-* **no** triangle: SMB is off
+* triangle **ple**: SMB està activat i es pot donar ara
+* triangle **només amb el contorn**: SMB està activat a la vostra configuració, però alguna cosa no el permet ara (per exemple, un objectiu encara no assolit o una bomba que no pot donar SMB)
+* **cap** triangle: SMB està desactivat
 
-Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. El contingut del diàleg depèn de l'estat actual:
+Toqueu el **cercle de glucèmia**, o el mode de funcionament al començament de la píndola, per obrir el diàleg del llaç. El contingut del diàleg depèn de l'estat actual:
 
 * Mentre el llaç està **en funcionament** (tancat, obert o LGS), podeu canviar el mode de funcionament (Llaç tancat, Suspensió per glucèmia baixa, Llaç obert o Desactivar llaç), **suspendre** el llaç o **desconnectar** la bomba durant el temps que trieu.
 * Mentre el llaç està **desactivat**, el podeu tornar a activar triant un mode de funcionament, o podeu desconnectar la bomba.
@@ -127,11 +127,11 @@ Llaç desactivat:
 
 ![Pantalla principal amb el llaç desactivat](../images/main/main_screen_loop_disabled.png)
 
-Loop suspended — the remaining time is shown in the pill:
+Llaç suspès — el temps que queda es mostra a la píndola:
 
 ![Pantalla principal amb el llaç suspès](../images/main/main_screen_loop_suspended.png)
 
-Pump disconnected — the remaining time is shown in the pill. Els botons de tractament es queden a la barra d'accés ràpid, així que encara podeu registrar insulina posada amb ploma o carbohidrats:
+Bomba desconnectada — el temps que queda es mostra a la píndola. Els botons de tractament es queden a la barra d'accés ràpid, així que encara podeu registrar insulina posada amb ploma o carbohidrats:
 
 ![Pantalla principal amb la bomba desconnectada](../images/main/main_screen_pump_disconnected.png)
 
@@ -150,11 +150,11 @@ Cal una confirmació després de cada selecció.
     
     El senyal vermell d'avís us diu que actueu immediatament: rebeu **dades de glucèmia duplicades**, i això impedeix que el llaç faci bé la seva feina. **AAPS** no pot calcular de manera fiable la tendència de la glucèmia amb lectures duplicades, i per això deixa de corregir.
     
-    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
+    Si el vostre llaç estava tancat, **AAPS** el canvia al mode [Suspensió per glucèmia baixa (LGS)](#KeyAapsFeatures-LGS): la fletxa al voltant del cercle de glucèmia es torna lila i la píndola mostra **LGS**.
     
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+      ![Dades de glucèmia duplicades: icona del llaç LGS i drecera de l'origen de glucèmia amb una marca d'avís vermella](../images/bg_warn_red.png)
     
-    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
+    Toqueu el cercle de glucèmia: la targeta **Restriccions**, a dalt, us diu per què: «BgQualityCheck: Mode LGS per valors duplicats a l'origen de glucèmia».
     
       ![Diàleg del mode de funcionament: LGS per valors duplicats](../images/main/bg_doubled_constraint.png)
     
@@ -181,7 +181,7 @@ Però si hi ha molts duplicats, pot ser més fàcil
 
     {admonition} Torneu vosaltres mateixos a Llaç tancat
     :class: important
-    **AAPS** no torna sol a **Llaç tancat** quan els duplicats ja no hi són. Tap the BG circle on the main screen and select **Closed Loop** again.
+    **AAPS** no torna sol a **Llaç tancat** quan els duplicats ja no hi són. Toqueu el cercle de glucèmia a la pantalla principal i torneu a seleccionar **Llaç tancat**.
 
 ##### Dades de glucèmia planes
 
@@ -195,16 +195,16 @@ Quan les lectures arriben a intervals irregulars o en falten algunes, **AAPS** t
 
 #### Perfil actual
 
-The current profile is displayed in the pill at the top, next to the star icon.
+El perfil actual es mostra a la píndola de dalt, al costat de la icona de l'estrella.
 
-Toqueu el nom del perfil per obrir la [pantalla Perfil](#aaps-screens-profile), on podeu veure els detalls del perfil i [canviar entre perfils diferents](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
+Toqueu el nom del perfil per obrir la [pantalla Perfil](#aaps-screens-profile), on podeu veure els detalls del perfil i [canviar entre perfils diferents](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Mentre hi ha una [escena](../DailyLifeWithAaps/Scenes.md) en marxa, el toc obre en canvi el full **Escenes**, on canvieu el percentatge del perfil de l'escena (vegeu [Canviar l'escena en marxa](#scenes-change-running)).
 
 Per **canviar el percentatge del perfil** (i la seva durada), toqueu el nom del perfil i després toqueu el botó rodó **▶** (Activar) a baix a la dreta de la pantalla Perfil. A **AAPS** 3.x aquesta pantalla s'obria mantenint premut el nom del perfil; a **AAPS** 4 mantenir-lo premut no fa res. Pas a pas: [Canviar el percentatge del perfil](#ProfileSwitch-change-percentage).
 
 ![Perfil amb un canvi de perfil actiu](../images/main/main_profile_switch.png)
 
 1. Visualització normal amb l'activació d'un perfil estàndard.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
+2. Canvi de perfil amb un percentatge concret del 90% i una durada restant de 9 minuts — l'estrella i el nom del perfil es tornen grocs mentre hi ha un canvi de perfil temporal en marxa, i un to més fosc avança sobre la píndola a mesura que passa el temps.
 3. Canvi de perfil amb un desplaçament horari d'1 hora i 9 minuts restants.
 
 (aaps-screens-target)=
@@ -213,14 +213,14 @@ Per **canviar el percentatge del perfil** (i la seva durada), toqueu el nom del 
 
 ![Temps restant de l'objectiu temporal](../images/main/main_temp_target.png)
 
-The current target blood glucose level is shown in the target chip, under IOB and COB.
+L'objectiu de glucèmia actual es mostra al xip de l'objectiu, sota l'IOB i el COB.
 
-Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
+Toqueu el xip de l'objectiu per obrir la pantalla **[Objectiu temporal](../DailyLifeWithAaps/TempTargets.md)**. Mentre hi ha una [escena](../DailyLifeWithAaps/Scenes.md) en marxa, el toc obre en canvi el full **Escenes**, on canvieu l'objectiu de l'escena (vegeu [Canviar l'escena en marxa](#scenes-change-running)).
 
 1. Visualització normal: el rang objectiu definit al vostre perfil.
 2. Si hi ha un objectiu temporal, el xip mostra la icona del predefinit utilitzat amb el seu color, i el temps restant en minuts entre parèntesis.
 
-The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
+Els xips no tenen fons de color. El xip de l'objectiu temporal mostra una franja tènue mentre hi ha un objectiu temporal en marxa, i un to més fosc hi avança a mesura que passa el temps, com una barra de progrés.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -241,21 +241,21 @@ Si **AAPS** detecta resistència o sensibilitat, l'objectiu canviarà respecte a
 
 ![IOB, COB, basal i sensibilitat](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
-    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
+1. **IOB**: insulina a bord - quantitat d'insulina activa dins del vostre cos, mostrada amb un número gran al costat de la glucèmia  
+    El valor d'insulina a bord seria zero si només funcionés la vostra basal habitual i no quedés insulina de bolus anteriors. 
     * L'IOB pot ser negativa si hi ha hagut fa poc períodes amb menys basal.
-    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
-    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
-    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
-3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
-4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. Si el llaç treballa amb un valor diferent de l'últim resultat d'Autosens (per exemple, perquè un objectiu temporal canvia la vostra sensibilitat), el diàleg també mostra aquest valor com a **Autosens a l'algoritme**.
+    * Toqueu l'IOB per veure el repartiment entre insulina de bolus i insulina basal (primer diàleg de la imatge — aquí amb un IOB negatiu després d'un període de basal reduïda)
+2. **COB**: [carbohidrats a bord](../DailyLifeWithAaps/CobCalculation.md) - carbohidrats que heu menjat abans i que encara no s'han absorbit, mostrats amb un número gran al costat de l'IOB 
+    * Els carbohidrats que heu introduït per a més tard encara no es compten al COB. Es mostren al lloc del nom COB, per exemple **50 g més tard**.
+    * **absorció lenta** sota el valor de COB vol dir que els vostres carbohidrats s'han absorbit més a poc a poc del que **AAPS** espera durant més d'un quart de l'última hora, i per tant el COB pot ser massa alt. És la mateixa regla que l'[avís de la calculadora de bolus](#AapsScreens-wrong-cob-detection).
+3. El xip **insulina ara** mostra què fa el llaç amb la insulina ara: una icona petita, la basal temporal com a percentatge de la basal del vostre perfil (**100%** quan funciona la basal del perfil) i l'SMB donat per l'última execució del llaç, per exemple **0% +0,4 U**. La icona és una petita àrea d'IOB amb una fletxa al costat. Quan el llaç afegeix insulina (més basal o un SMB), l'àrea puja i la fletxa apunta cap **amunt**. Quan el llaç treu insulina (menys basal), l'àrea baixa i la fletxa apunta cap **avall**. Si no hi ha cap canvi, l'àrea és plana i tènue, i un signe d'igual substitueix la fletxa.
+4. El xip de **sensibilitat** mostra el resultat d'[Autosens](#Open-APS-features-autosens) amb paraules: **Resistent +5%** quan la insulina actua més feble del que espera el vostre perfil (el llaç en fa servir més), **Sensible −10%** quan actua més fort (el llaç en fa servir menys), **Normal** quan es desvia menys d'un 5% del vostre perfil, i **Desactivat** quan Autosens està desactivat o encara no té cap resultat. Toqueu-lo per veure els detalls (segon diàleg de la imatge): el diàleg comença amb una frase senzilla, per exemple *La insulina actua aproximadament un 5% més feble del que espera el vostre perfil. El llaç fa servir aproximadament un 5% més.*, i després mostra el valor d'Autosens i l'ISF del perfil i l'ISF efectiu. Amb [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) us recorda que l'ISF en ús també canvia amb la vostra glucèmia. Si el llaç treballa amb un valor diferent de l'últim resultat d'Autosens (per exemple, perquè un objectiu temporal canvia la vostra sensibilitat), el diàleg també mostra aquest valor com a **Autosens a l'algoritme**.
 
-The IOB dialog, opened by tapping IOB:
+El diàleg de l'IOB, que s'obre tocant l'IOB:
 
 ![Diàleg d'IOB amb IOB Bolus i IOB Basal](../images/main/main_chip_iob.png)
 
-Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Toqueu el xip insulina ara per veure la basal temporal que està en marxa, quan ha començat i quant de temps fa que funciona:
 
 ![Diàleg de la basal temporal](../images/main/main_chip_temp_basal.png)
 
@@ -263,9 +263,9 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 #### Calen carbohidrats
 
-![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
+![Carbohidrats necessaris mostrats sobre el valor de COB](../images/main/main_screen_carbs_required.png)
 
-Els suggeriments de carbohidrats apareixen quan el disseny de referència detecta que calen carbohidrats. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
+Els suggeriments de carbohidrats apareixen quan el disseny de referència detecta que calen carbohidrats. La quantitat, per exemple **Calen 45 g**, ocupa el lloc del nom COB sobre el valor de COB. Si també heu introduït carbohidrats per a més tard, es mostren els carbohidrats necessaris, perquè són el que cal fer ara.
 
 Això passa quan l'algoritme oref creu que no us pot salvar amb una basal temporal zero i que necessitareu carbohidrats per corregir-ho.
 
@@ -318,15 +318,15 @@ El gràfic mostra la vostra glucèmia tal com la llegeix el monitor de glucosa (
 
 Feu servir els gestos de desplaçar i de pinçar per fer zoom al gràfic per canviar el període de temps visible.
 
-The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. La quadrícula es dibuixa amb punts tènues. A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
+L'àrea verda mostra el vostre [rang de visualització](#Preferences-range-for-visualization), entre el Límit BAIX i el Límit ALT. La quadrícula es dibuixa amb punts tènues. Un valor de glucèmia dibuixat com un anell, i no com un punt ple, és una estimació que **AAPS** ha afegit per omplir un buit entre dues lectures; el seu color continua mostrant si és baix, dins del rang o alt.
 
 Aquesta informació també es mostra en aquest gràfic:
 
-* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
+* Basal: dibuixada a la part de baix del gràfic, sota el Límit BAIX (vegeu [Basals](#aaps-screens-basals) més avall)
 * Bolus manuals: triangle blau just a sobre de la corba de glucèmia, que apunta cap avall a la lectura d'aquell moment, amb la quantitat d'insulina
 * Entrades de carbohidrats: triangle taronja just a sota de la corba de glucèmia, que apunta cap amunt a la lectura, amb la quantitat de carbohidrats. Un àpat introduït amb el seu bolus es veu com una sola marca, partida per la lectura.
 * Els triangles tenen tres mides (petita, mitjana, gran), segons la quantitat comparada amb la més gran del dia. Si no hi ha cap lectura de glucèmia en aquell moment (buit del sensor), el triangle es dibuixa a la part de baix del gràfic.
-* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
+* La quantitat d'un bolus s'escriu sobre el seu triangle, i la quantitat de carbohidrats sota el seu triangle. Quan les marques estan massa juntes, pot ser que no es mostri una quantitat: manteniu premut el gràfic per veure-la.
 * [SMB](#Open-APS-features-super-micro-bolus-smb): petits triangles d'un blau més pàl·lid sobre la vora inferior del gràfic, amb la punta cap amunt
 * Controls de glucèmia i calibracions: es dibuixen al seu propi valor mesurat, amb el valor i una línia de punts fins a la corba del sensor, perquè els pugueu comparar
 * Objectiu definit al perfil o modificat per un objectiu temporal: banda grisa suau
@@ -337,7 +337,7 @@ Una franja prima sobre el gràfic de glucèmia mostra:
 * Estat del llaç: un color clar quan el [mode de funcionament](#AapsScreens-loop-status) no és llaç tancat: blau = llaç obert, lila = LGS, vermell = llaç desactivat, groc = llaç suspès, gris = bomba desconnectada, taronja = superbolus. L'historial d'aquests canvis es mostra a [Mode de funcionament](#AapsScreens-running-mode)
 * Esdeveniments com ara avisos, esport o notes, com a icones grises. Les icones que se sobreposarien es converteixen en una sola icona amb el nombre d'esdeveniments. Toqueu una icona o un color per veure què és.
 
-The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
+Els punts que mostren on **AAPS** ha hagut d'estimar l'absorció de carbohidrats (mecanisme de reserva del COB, vegeu [Càlcul del COB](../DailyLifeWithAaps/CobCalculation.md)) són a la línia de COB del gràfic de COB.
 
 Toqueu un **Control glucèmia** al gràfic per veure'n el valor i la nota, si n'heu escrit una.
 
@@ -439,7 +439,7 @@ Per veure exemples pràctics d'aquesta lògica de decisió amb captures reals, v
 
 #### Basals
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
+La basal es dibuixa a la part de baix del gràfic de glucèmia, en un blau més pàl·lid, de manera que es queda sota el Límit BAIX: la basal més alta visible arriba una mica més amunt de la meitat del Límit BAIX.
 
 Una línia **blava contínua** mostra el lliurament basal de la bomba i reflecteix el lliurament real al llarg del temps. L'àrea de sota té un farciment lleuger.
 
@@ -603,7 +603,7 @@ La barra de navegació inferior dona accés a:
     
     ![Full Tractaments](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. El **llapis** de la part de dalt del full obre **Gestionar → Escenes**.
+* **Escenes** — obre un full amb l'escena en marxa o l'[escena Temporal](#scenes-ongoing) a dalt, després les vostres [escenes](../DailyLifeWithAaps/Scenes.md) i les tasques d'**Automatització** marcades com a **Acció de l'usuari**. Les inicieu des d'aquí; els elements que no es poden iniciar ara mateix es mostren atenuats, amb el motiu. El **llapis** de la part de dalt del full obre **Gestionar → Escenes**.
 
 * **Gestionar**: el centre de tot el que gestioneu a **AAPS**: Perfil, Configuració d'insulina, Objectiu temporal, Assistent ràpid, Escenes, Automatització, Aliments, Rotació de punts d'inserció, Bomba i Clients autoritzats. A sota hi ha accions de dispositius i de basal, com Inserció del sensor i Basal temporal. Alguns elements només apareixen quan s'apliquen a la vostra configuració; per exemple, Encebar i el canvi de pila depenen de la bomba, i Basal temporal, Bolus estès i les entrades del portal de cures s'amaguen en [Mode simple](#preferences-simple-mode):
     
