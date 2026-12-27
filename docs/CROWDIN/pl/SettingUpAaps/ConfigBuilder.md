@@ -69,6 +69,7 @@ Tego modułu nie można wyłączyć, ponieważ jest podstawową częścią **AAP
 Zobacz [Twój profil AAPS](../SettingUpAaps/YourAapsProfile.md), aby zrozumieć podstawy tego, co zawiera Twój **Profil**.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insulina
 
