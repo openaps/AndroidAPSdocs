@@ -94,7 +94,7 @@ El teléfono principal ya no toma tratamientos, objetivos temporales, cambios de
 - [Escenas](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - El objetivo temporal y el perfil son de la escena en marcha: no se pueden cambiar fuera de la escena, salvo un objetivo temporal Hipo ([Lo que no puedes cambiar mientras una escena está en marcha](#scenes-locks))
   - La escena en marcha se puede cambiar mientras funciona; su porcentaje de perfil cambia en pasos de 5 ([Cambiar la escena en marcha](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - La tarjeta **En curso** inicia una escena con valores que pones durante un tiempo, sin guardarla en tu lista de escenas ([La escena En curso](#scenes-ongoing))
   - Una escena conserva su propio valor de objetivo. **Cargar objetivo desde** copia el objetivo de un preajuste de objetivo temporal
 - [Automatización](../DailyLifeWithAaps/Automations.md): nueva acción **Detener escena** @olorinmaia
 - Pantalla principal @MilosKozak:
