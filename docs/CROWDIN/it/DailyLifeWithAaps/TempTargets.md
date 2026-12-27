@@ -92,20 +92,25 @@ La schermata ha tre parti:
 
 Selezionando la scheda di un preset, il suo **target** e la sua **durata** vengono caricati nell'editor.
 
-```{admonition} Preset integrati e personalizzati :class: note I preset integrati (**Pasto a breve**, **Attività** e **Ipoglicemia**) esistono sempre e **non si possono cancellare** (puoi però cambiarne i valori e salvarli). I preset che crei tu sono **personalizzati** e puoi modificarli o cancellarli liberamente.
+```{note}
+**Preset integrati e personalizzati**
 
-    <br />### Attivare un target temporaneo
-    
-    Scorri fino al preset che vuoi (i suoi valori vengono caricati nell'editor), se vuoi modifica **target** e **durata** nell'editor, poi tocca **▶ Attiva**. Una conferma mostra il target, la durata e il motivo esatti prima che parta qualcosa:
-    
-    ![Conferma di attivazione](../images/v4/TempTarget/TempTarget8.png)
-    
-    Dopo la conferma, il target temporaneo parte subito (oppure all'ora di **Attivazione** scelta) e dura per la **durata** impostata.
-    
-    ```{admonition} Modificare i numeri vale una sola volta: non cambia il preset
-    :class: important
-    Il **target** e la **durata** nell'editor sono i valori che **Attiva** userà *subito*. Se li cambi, la modifica è **temporanea**: vale solo per questa attivazione e **non modifica il preset salvato**. Così puoi "ritoccare e attivare" un TT una tantum (per esempio attivare *Attività* con un target leggermente diverso oggi) senza cambiare per sempre il preset.
-    
+I preset integrati (**Pasto a breve**, **Attività** e **Ipoglicemia**) esistono sempre e **non si possono cancellare** (puoi però cambiarne i valori e salvarli). I preset che crei tu sono **personalizzati** e puoi modificarli o cancellarli liberamente.
+```
+
+### Attivare un target temporaneo
+
+Scorri fino al preset che vuoi (i suoi valori vengono caricati nell'editor), se vuoi modifica **target** e **durata** nell'editor, poi tocca **▶ Attiva**. Una conferma mostra il target, la durata e il motivo esatti prima che parta qualcosa:
+
+![Conferma di attivazione](../images/v4/TempTarget/TempTarget8.png)
+
+Dopo la conferma, il target temporaneo parte subito (oppure all'ora di **Attivazione** scelta) e dura per la **durata** impostata.
+
+```{important}
+**Modificare i numeri vale una sola volta: non cambia il preset**
+
+Il **target** e la **durata** nell'editor sono i valori che **Attiva** userà *subito*. Se li cambi, la modifica è **temporanea**: vale solo per questa attivazione e **non modifica il preset salvato**. Così puoi "ritoccare e attivare" un TT una tantum (per esempio attivare *Attività* con un target leggermente diverso oggi) senza cambiare per sempre il preset.
+```
 
 ### Salvare le modifiche a un preset
 
@@ -154,13 +159,17 @@ Il modo più rapido è toccare il **chip del target** nella schermata principale
 
 Si apre la schermata **Target Temporaneo** descritta sopra: scorri fino a un preset e tocca **▶ Attiva**. La stessa schermata si raggiunge anche con **Gestisci** → **Target Temporaneo**.
 
-(TempTargets-carbs-dialog)= Quando inserisci i carboidrati non serve aprire la schermata **Target Temporaneo**: la **finestra CHO** (**Trattamenti** → **CHO**) ha in alto gli interruttori **Avvia TT Ipoglicemia**, **Avvia TT Pasto a breve** e **Avvia TT Attività fisica**. Attivane uno e il preset corrispondente viene attivato insieme all'inserimento dei carboidrati:
+(TempTargets-carbs-dialog)=
+
+Quando inserisci i carboidrati non serve aprire la schermata **Target Temporaneo**: la **finestra CHO** (**Trattamenti** → **CHO**) ha in alto gli interruttori **Avvia TT Ipoglicemia**, **Avvia TT Pasto a breve** e **Avvia TT Attività fisica**. Attivane uno e il preset corrispondente viene attivato insieme all'inserimento dei carboidrati:
 
 ![Interruttori TT nella finestra CHO](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Target Temporaneo Ipoglicemia automatico
-    :class: note
-    Se apri la **finestra CHO** mentre la glicemia è sotto 72 mg/dl (4 mmol/l), **AAPS** preseleziona per te l'interruttore **Avvia TT Ipoglicemia** (a meno che sia già in corso un target temporaneo più alto con una durata residua più lunga).
+```{note}
+**Target Temporaneo Ipoglicemia automatico**
+
+Se apri la **finestra CHO** mentre la glicemia è sotto 72 mg/dl (4 mmol/l), **AAPS** preseleziona per te l'interruttore **Avvia TT Ipoglicemia** (a meno che sia già in corso un target temporaneo più alto con una durata residua più lunga).
+```
 
 (TempTargets-change-preset-defaults)=
 
