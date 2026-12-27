@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # 智慧型手錶與 AAPS
 
 各種智慧型手錶可以用來顯示 **AAPS** 中可用的一些資訊或執行遠端操作。
@@ -96,7 +97,9 @@
 
 有關錶盤的更多細節和日常使用，包括如何製作（和分享）自己的自訂錶盤，請參閱[在智慧型手錶上操作 Wear AAPS](../WearOS/WearOsSmartwatch.md)的部分。
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## 外部輔助 App
 
