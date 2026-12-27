@@ -16,17 +16,17 @@ Estas instruções são para configurar a bomba de insulina Equil.
 * As mudanças de horário de verão e de fuso horário devem ser feitas manualmente.
 
 ## Requisitos de hardware e software
-* **Compatible Equil hardware**
+* **Hardware Equil compatível**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  O **AAPS** é compatível com as bombas desta tabela. Ele verifica o número de série e a versão do firmware quando você pareia a bomba:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | O número de série começa com | Firmware        |
+  | ---------------------------- | --------------- |
+  | A, D, 0, 1 ou 3              | 5.3 ou superior |
+  | A                            | 2.x             |
+  | 6, 7, 8 ou 9                 | 1.0 ou superior |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Qualquer outra bomba é recusada no pareamento com a mensagem "*O AAPS não é compatível com esta bomba ou com a versão do firmware dela*". Se uma bomba assim já estiver pareada, ela continua funcionando, mas o **AAPS** mostra a mesma mensagem quando você inicia uma troca de reservatório e não inicia o preenchimento.
 
 * **AAPS** compilado e instalado seguindo as instruções de [Compilar o APK](../SettingUpAaps/BuildingAaps.md)
 
