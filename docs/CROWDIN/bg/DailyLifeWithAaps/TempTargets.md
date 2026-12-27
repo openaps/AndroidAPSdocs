@@ -140,7 +140,7 @@ AAPS ще се стреми да достигне 160 mg/dl или 8,9 mmol/l з
 - като част от **[сценарий](Scenes.md)** (действието *Временна цел*), или
 - от правило в **Автоматизация** (*Стартирай временна цел* / *Спри временна цел*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Докато е активен [сценарий](Scenes.md), сценарият управлява временната цел: нова временна цел се отказва по всички тези начини, с изключение на временна цел **Хипогликемия**. Вместо това променете целта в сценария – вижте [Какво не можете да променяте, докато е активен сценарий](#scenes-locks).
 
 * * *
 
