@@ -272,25 +272,25 @@ Zvyšok zoznamu uvidíte, keď posuniete obrazovku nadol:
 
 * žiadne. Kým sú podmienky pravidla s touto akciou splnené, **AAPS** nekontroluje pravidlá pod ním v zozname. Hneď ako jeho podmienky prestanú platiť, pravidlá pod ním sa kontrolujú ako zvyčajne. Pridajte ju do pravidla, ktoré musí mať prednosť pred pravidlami pod ním (pozrite [poradie automatizácií](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Akcie:** **Spustiť scénu**, **Zastaviť scénu**, **Povoliť scénu**, **Zakázať scénu** (v skupine **Scény**)
 
 **Možnosti:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* vyberte [scénu](Scenes.md), ktorú chcete spustiť, zastaviť, povoliť alebo zakázať.
+* **Zastaviť scénu** ukončí vybranú scénu iba vtedy, keď je to scéna, ktorá práve beží. Ak beží iná scéna, zostane bez zmeny, a kým vybraná scéna nebeží, pravidlo sa preskočí. Scéna sa skončí rovnako, ako keby ste ju zastavili sami: jej nadväzujúca scéna sa nespustí.
+* Kým beží [scéna](Scenes.md), patrí jej dočasný cieľ a profil. Akcie, ktoré spúšťajú alebo zastavujú dočasný cieľ, prepínajú profil alebo menia percento profilu, potom potrebujú podmienku „nebeží žiadna scéna“, ak pred nimi v tom istom pravidle nie je akcia **Zastaviť scénu**.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Poradie akcií v pravidle
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Akcie pravidla sa vykonávajú v poradí, v akom sú v zozname. Keď má pravidlo viac než jednu akciu, každá akcia má úchyt: podržte na ňom prst a potiahnite akciu nahor alebo nadol.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Na poradí záleží pre **predpoklady**, ktoré **AAPS** k pravidlu pridáva. Skoršia akcia môže ukončiť to, čo neskoršia akcia potrebuje mať ukončené:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Zastaviť dočasný cieľ*, potom *Spustiť dočasný cieľ*: pravidlo sa vykoná, aj keď beží dočasný cieľ, pretože prvá akcia ho ukončí.
+* *Zastaviť scénu*, potom *Spustiť scénu* (alebo akcia s dočasným cieľom či profilom): pravidlo sa vykoná, aj keď beží prvá scéna. Vďaka tomu môže jedno pravidlo prepínať scény.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Predpoklady zobrazené pod pravidlom sa po každom presunutí upravia. Každý predpoklad sa znova skontroluje tesne pred vykonaním svojej akcie. Ak skoršia akcia nezabezpečila to, čo bolo potrebné, pravidlo sa tam zastaví a [log automatizácie](#Automations-automation-logs) uvedie prečo, napríklad *Zastavené, podmienka nie je splnená: Dočasný cieľ neexistuje*.
 
 Po pridaní „Akcie“ musíte predvolené hodnoty zmeniť na požadované čísla: kliknite na ne a upravte ich.
 
@@ -380,7 +380,7 @@ Snímky obrazovky so spúšťačmi automatizácie:
 
 Poznámka: Vykonanie exportu sa zaznamená v Starostlivosti
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Akcia čaká, kým export nedorazí na všetky miesta, ktoré ste zvolili (lokálne úložisko, cloudové úložisko alebo oboje). Ak jedno miesto zlyhá, akcia zlyhá a správa uvedie ktoré, napríklad „*Nastavenia boli exportované lokálne, ale export do cloudového úložiska ZLYHAL!*“.
 
 ### Automatické exporty: Aktivácia Podu (iba náplasťové pumpy)
 
