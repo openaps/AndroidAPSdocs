@@ -69,6 +69,7 @@
 Вижте [Вашият профил в AAPS](../SettingUpAaps/YourAapsProfile.md), за да разберете основно какво съдържа вашият **Профил**.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Инсулин
 
