@@ -22,6 +22,7 @@ Por exemplo, se o **ISF** do **Perfil** do usuário é 100 e o **I:C** é 5, o f
 
 Os carboidratos também são absorvidos pelos métodos descritos abaixo, conforme o algoritmo de sensibilidade selecionado no **AAPS** do usuário.
 
+(cob-calculation-oref1)=
 ## Sensibilidade aos carboidratos - Oref1
 
 Os carboidratos não absorvidos são descartados após o tempo especificado:
@@ -35,12 +36,17 @@ Os carboidratos não absorvidos são descartados após o tempo especificado:
 A captura de tela acima é de uma versão anterior do **AAPS** — no **AAPS** 4 os gráficos são um pouco diferentes, mas o gráfico de **COB** mostra as mesmas informações.
 ```
 
+Com o Oref1, o **AAPS** retira do COB pelo menos o [min_5m_carbimpact](#Preferences-min_5m_carbimpact) a cada 5 minutos. Assim, o COB de uma refeição chega a zero, no máximo, depois de: carboidratos × fator de sensibilidade aos carboidratos ÷ min_5m_carbimpact × 5 minutos.
+
+Por exemplo, com 15 g de carboidratos, um fator de sensibilidade aos carboidratos de 6,4 mg/dl por grama e um min_5m_carbimpact de 8, o COB chega a zero depois de 15 × 6,4 ÷ 8 × 5 = 60 minutos, no máximo. Se a refeição for absorvida mais devagar do que isso, o COB mostra 0 antes de todos os carboidratos serem absorvidos.
 
 ## Sensibilidade aos carboidratos - WeightedAverage
 
 A absorção é calculada para ter COB = 0 após o tempo especificado:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Com Sensibilidade AAPS e Média ponderada da Sensibilidade, a absorção mínima de carboidratos não é um valor fixo. O **AAPS** divide os carboidratos de cada refeição pelo **Tempo máximo de absorção**. Por exemplo, 15 g de carboidratos com um **Tempo máximo de absorção** de 6 horas perdem pelo menos 2,5 g por hora.
 
 Se a absorção mínima de carboidratos (min_5m_carbimpact) for usada em vez do valor calculado a partir dos desvios de **BG**, aparece um ponto laranja no gráfico de **COB**.
 
@@ -72,7 +78,8 @@ Isso pode acontecer porque:
 - Talvez o usuário tenha superestimado os carboidratos ao inseri-los.
 - Atividade / exercício depois da refeição anterior.
 - O I:C precisa de ajuste.
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- A refeição é absorvida mais devagar do que a absorção mínima de carboidratos (veja [Sensibilidade aos carboidratos - Oref1](#cob-calculation-oref1)).
+- O valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) está errado (o padrão é 8 com SMB, 3 com AMA).
 
 
 ## Correção manual dos carboidratos inseridos
