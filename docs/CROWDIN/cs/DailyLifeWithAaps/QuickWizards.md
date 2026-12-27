@@ -55,7 +55,9 @@ U tlačítka v režimu **Průvodce** volíte, které vstupy výpočet použije:
 
 ## Platnost – kdy se tlačítko zobrazí
 
-(quickwizard_validity)= **Platné časové rozmezí** (*Od / Do*) určuje, **kdy** se rychlý bolus zobrazí a dá se použít. Tlačítko nastavené například na **06:00–10:00** se zobrazí jen ráno – rychlý bolus *Snídaně* vám tak nebude u večeře zbytečně zabírat obrazovku (ani se na něj omylem neklepne). Mimo své okno je tlačítko skryté v panelu **Ošetření** i na [panelu Rychlé spuštění](QuickLaunch.md). Tlačítko na panelu se nesmaže: znovu se objeví, když se okno opět otevře.
+(quickwizard_validity)=
+
+**Platné časové rozmezí** (*Od / Do*) určuje, **kdy** se rychlý bolus zobrazí a dá se použít. Tlačítko nastavené například na **06:00–10:00** se zobrazí jen ráno – rychlý bolus *Snídaně* vám tak nebude u večeře zbytečně zabírat obrazovku (ani se na něj omylem neklepne). Mimo své okno je tlačítko skryté v panelu **Ošetření** i na [panelu Rychlé spuštění](QuickLaunch.md). Tlačítko na panelu se nesmaže: znovu se objeví, když se okno opět otevře.
 
 Když je platné časové rozmezí kratší než 4 hodiny, tlačítko se po použití skryje také na 30 minut, aby se stejné jídlo omylem nezadalo dvakrát.
 
