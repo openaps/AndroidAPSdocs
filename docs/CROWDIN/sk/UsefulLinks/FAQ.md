@@ -62,7 +62,9 @@ Existuje niekoľko blogov s dobrými tipmi, ktoré vám pomôžu pochopiť prakt
     * [Hormóny a autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archivovaná kópia)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Aké núdzové vybavenie sa odporúča nosiť so sebou?
 
@@ -304,9 +306,11 @@ Ak sa pumpu nepodarí včas zastihnúť, nič sa nezmení: skontrolujte pripojen
 
 Tým sa resetuje iba hlavné heslo. Heslo alebo PIN pre nastavenia, aplikáciu alebo bolus sa neresetuje, ale namiesto nich môžete vždy použiť hlavné heslo.
 
-    {admonition} Staré súbory s nastaveniami
-    :class: warning
-    Súbory s nastaveniami exportované so starým hlavným heslom sa dajú importovať iba s týmto starým heslom.
+```{warning}
+**Staré súbory s nastaveniami**
+
+Súbory s nastaveniami exportované so starým hlavným heslom sa dajú importovať iba s týmto starým heslom.
+```
 
 (FAQ-where-are-settings-files)=
 
