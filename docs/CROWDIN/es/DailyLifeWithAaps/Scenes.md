@@ -16,7 +16,7 @@ En lugar de cambiar varias cosas a mano cada vez que se repite una situación, l
 
 - **Cambio de perfil** — cambia el perfil y/o lo ajusta por porcentaje (p. ej., 70 %).
 - **Objetivo temporal** — pone un objetivo temporal (p. ej., *Actividad*, *Comiendo Pronto* o un valor propio).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB activado/desactivado**: activa o desactiva los supermicrobolos mientras la escena está activa. La escena no cambia tu ajuste **Habilitar SMB**: mientras está en marcha, la escena decide, y el ajuste vuelve a aplicarse cuando la escena finaliza.
 - **Modo del lazo** — cambia el modo de funcionamiento (p. ej., a un modo más prudente).
 - **Nota del portal de cuidados** — registra un evento (p. ej., *Ejercicio*, *Enfermedad*) para que se vea en el gráfico y en Nightscout.
 
@@ -63,7 +63,7 @@ Avanza por los pasos con **Siguiente**/**Atrás**: *Cambio de perfil*, *Objetivo
 
 Cada paso empieza con una breve explicación de lo que hace la acción. Los pasos se ven así, aquí con la plantilla *Ejercicio*:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Objetivo temporal**: introduce el valor del objetivo. Los botones **Cargar objetivo desde** de debajo copian el objetivo de uno de tus preajustes de objetivo temporal. La escena conserva su propio valor: si cambias el preajuste más tarde, la escena no cambia.
 
 ![El paso Objetivo temporal](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@ Una escena sin seguimiento solo te pide confirmar:
 
 Finalizar una escena **deshace** los cambios que hizo (por ejemplo, el cambio de perfil y el objetivo temporal que inició). El diálogo **Finalizar escena** muestra lo que se va a deshacer, por ejemplo *Cancelar objetivo temporal*, *Revertir cambio de perfil*, *Volver a habilitar SMB* o *Cancelar anulación de modo de funcionamiento*. Las entradas del portal de cuidados hechas por la escena se quedan: el diálogo dice entonces *No se revertirán las entradas del portal de cuidados*. La confirmación pregunta *¿Finalizar escena "..." y revertir cambios?* y muestra lo que se va a deshacer, una línea por cambio: por ejemplo *Cancelar objetivo temporal*, *Revertir cambio de perfil*, *Volver a habilitar SMB* o *Cancelar anulación de modo de funcionamiento*. Las notas del portal de cuidados se quedan: la lista termina entonces con *No se revertirán las entradas del portal de cuidados*. Ves la misma confirmación tanto si finalizas la escena desde el banner de la pantalla principal como desde la pantalla Escenas.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Mientras una escena está activa, el panel **Escenas** de la navegación inferior sigue disponible para iniciar otra escena:
 
 ![El panel Escenas mientras una escena está activa](../images/v4/Scenes/scenes_sheet_active.png)
 
 Cuando la duración termina por sí sola, los cambios se deshacen enseguida y el banner cambia a **Escena finalizada** con un botón **Descartar**. Descartar solo quita el banner de la pantalla — la escena ya ha terminado, así que las reglas de automatización y una escena encadenada continúan sin esperar.
 
 (scenes-change-running)=
-### Changing the running scene
+### Cambiar la escena en marcha
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+No tienes que finalizar una escena para ajustarla. Mientras una escena está en marcha, una tarjeta en la parte superior del panel **Escenas** muestra lo que hace ahora: el **porcentaje de perfil**, el **objetivo**, los **SMB** y la hora de **fin**. Para abrir el panel, toca **Escenas** en la navegación inferior o toca el banner de la escena en la pantalla principal.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Cambia un valor con **−** y **+**. El porcentaje de perfil cambia en pasos de 5. Un valor cambiado se muestra en el color de acento.
+- Toca **Aplicar**. Igual que al iniciar una escena, recibes una confirmación que muestra el cambio antes de que se aplique nada.
+- **Finalizar** finaliza la escena.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+Un valor que la escena no define muestra lo que se aplica ahora. Si lo cambias, pasa a formar parte de la escena y finaliza con ella. Una escena sin fin muestra *Hasta que usted la finalice*: su fin no se puede mover. Cambiar el fin no envía nada nuevo a la bomba; una escena de seguimiento se mueve con el nuevo fin.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### La escena En curso
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Cuando no hay ninguna escena en marcha, la tarjeta de la parte superior del panel **Escenas** se llama **En curso** (*Cambie el porcentaje de perfil, el objetivo o SMB temporalmente*). Tócala para abrirla, pon los valores que quieras y la hora de fin, y después toca **Iniciar**. Esto inicia una escena hecha solo con estos valores:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- No se guarda en tu lista de escenas.
+- Siempre tiene un fin. La tarjeta propone una hora a partir de ahora; mueve el fin según lo necesites.
+- Cuando está en marcha, se comporta como cualquier otra escena: puedes cambiarla o finalizarla desde la misma tarjeta.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+Gracias a la escena En curso, el botón **Escenas** de la navegación inferior está ahí aunque no hayas creado ninguna escena.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Lo que no puedes cambiar mientras una escena está en marcha
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+El objetivo temporal y el perfil son de la escena en marcha, para que su fin pueda deshacer lo que ha definido. Mientras una escena está en marcha:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Un **cambio de perfil** o un **objetivo temporal** por separado se rechaza, con el mensaje *La escena "…" está en ejecución. Cámbiela en la escena o finalice primero la escena*. Es igual desde el teléfono, **AAPSClient**, los comandos SMS y el reloj. En su lugar, cambia el valor en la escena (ver más arriba) o finaliza la escena.
+- En la pantalla principal, un toque en el perfil o en el objetivo abre el panel **Escenas** en lugar de la pantalla Perfil u Objetivo temporal.
+- Un objetivo temporal **Hipo** siempre está permitido, y también finalizarlo. Mientras hay un objetivo temporal Hipo en marcha, el objetivo de la pantalla principal abre la pantalla Objetivo temporal como siempre.
+- Un bolo con un objetivo temporal *Comiendo Pronto* se administra igualmente. Solo se omite el objetivo temporal, y la confirmación dice *Objetivo temporal no establecido: la escena "…" está en ejecución*.
+- [Autotune](../AdvancedOptions/Autotune.md) conserva su perfil ajustado, pero espera con el cambio de perfil hasta que la escena ha finalizado.
+- El **modo de funcionamiento** y el ajuste **Habilitar SMB** no están bloqueados. Debajo de **Habilitar SMB**, una nota te dice cuándo una escena decide los SMB, por ejemplo *La escena Sport desactiva SMB. Esta configuración vuelve a aplicarse cuando finaliza la escena*. Cuando una escena desactiva los SMB, el resultado del lazo dice *SMB desactivado por la escena …*. Una escena también puede activar los SMB, pero tus objetivos, tu bomba, el modo de funcionamiento y el IOB máximo aún pueden impedir los SMB.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 No hace falta iniciar una escena a mano — la **Automatización** puede ejecutarla por ti. Cuando añades una acción a una regla de automatización (**Administrar → Automatización**), el selector de acciones tiene una categoría **Escenas**:
 
 - **Ejecutar escena** — activa una escena cuando se cumplen los disparadores de la regla (por ejemplo, a una hora fija, al llegar a un lugar o cuando la glucosa cruza un umbral).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Detener escena**: finaliza una escena antes de que se acabe su duración, por ejemplo cuando te vas de un lugar. Solo finaliza la escena seleccionada si esa escena es la que está en marcha ahora, y no inicia la escena de seguimiento.
 - **Activar escena** / **Desactivar escena** — hace que una escena esté disponible (o no disponible) sin activarla.
 
 ![Las acciones «Escenas» en el selector de acciones de Automatización](../images/v4/Scenes/automation_scene_action.png)
 
 La automatización también puede **reaccionar a** una escena: la lista de disparadores incluye un disparador **Escena**, así que una regla puede ejecutarse solo mientras una escena concreta está activa. Junto con la **acción final** de una escena (deshacer, notificar o encadenar otra escena), esto permite que las escenas empiecen, continúen y terminen de forma automática.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Mientras una escena está en marcha, las acciones de Automatización que inician o detienen un objetivo temporal, cambian el perfil o cambian el porcentaje de perfil no se ejecutan, porque estos valores son de la escena. Para que una sola regla pase de una escena a la siguiente, o ponga un objetivo temporal después de una escena, pon **Detener escena** en primer lugar en la lista de acciones de la regla: consulta [el orden de las acciones](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 La **escena activa en este momento se sincroniza** entre todos tus dispositivos emparejados — actívala en un teléfono y los demás también la muestran.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Consulta [Control máster ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para saber cómo funciona.
+Un **cliente** emparejado (**AAPSClient**) también puede activar, cambiar o finalizar una escena, e iniciar la escena En curso: la petición se envía al **máster**, que crea la confirmación y la aplica sobre su propio estado. Esto necesita el [rol](#client-master-control-roles) *Cuidador* o superior, y la misma versión de **AAPS** en los dos teléfonos. Consulta [Control máster ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para saber cómo funciona.
 
 (scenes-from-watch)=
 ### Desde un reloj Wear OS
