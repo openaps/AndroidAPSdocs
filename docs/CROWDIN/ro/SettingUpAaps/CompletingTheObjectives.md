@@ -15,7 +15,7 @@ Pe lângă avansarea prin **Obiective**, dacă este nevoie, puteți și să ște
 ## Faceți o copie de rezervă a setărilor
 
 ```{admonition} Note
-:class: nota
+:class: note
 
 Se recomandă exportul setărilor **AAPS** după completarea fiecărui **Obiectiv**!
 ```
