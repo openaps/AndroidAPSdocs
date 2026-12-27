@@ -19,34 +19,34 @@
 * Η **γραμμή αναζήτησης** βρίσκει ρυθμίσεις, διαλόγους και τεκμηρίωση — απλώς αρχίστε να πληκτρολογείτε (δείτε [Καθολική αναζήτηση](../DailyLifeWithAaps/GlobalSearch.md)).
 * Το εικονίδιο **Ρυθμίσεις** (γρανάζι) δεξιά ανοίγει όλες τις [ρυθμίσεις](../SettingUpAaps/Preferences.md).
 
-The top bar shows when **AAPS** starts, then hides to leave more room for your BG and the graphs:
+Η πάνω γραμμή εμφανίζεται όταν ξεκινά το **AAPS** και μετά κρύβεται, για να αφήσει περισσότερο χώρο στη BG σας και στα γραφήματα:
 
 * **Τραβήξτε προς τα κάτω** στο επάνω μέρος της οθόνης για να την εμφανίσετε ξανά, **σπρώξτε προς τα πάνω** για να την κρύψετε. Μένει ορατή όσο είναι ανοιχτή μια αναζήτηση.
-* While it is hidden, a small **menu** button (☰) stays on the left of the profile pill, and a small **settings** button (gear) on its right. Tap the menu button to open the menu: the top bar comes back behind the menu, so search is there when you close it.
+* Όσο είναι κρυμμένη, ένα μικρό κουμπί **μενού** (☰) μένει στα αριστερά της κάψουλας προφίλ και ένα μικρό κουμπί **ρυθμίσεων** (γρανάζι) στα δεξιά της. Πατήστε το κουμπί μενού για να ανοίξετε το μενού: η πάνω γραμμή επιστρέφει πίσω από το μενού, ώστε η αναζήτηση να είναι εκεί όταν το κλείσετε.
 * Το μενού ανοίγει μόνο με το κουμπί μενού. Το σύρσιμο από την αριστερή άκρη της οθόνης δεν το ανοίγει, ώστε να μπορείτε να σύρετε το γράφημα πίσω στον χρόνο χωρίς να ανοίξετε το μενού κατά λάθος.
 
-On a phone held upright, your BG, the values beside it, the [AAPSClient](../RemoteFeatures/AapsClient.md) status card and the [status lights](#aaps-screens-status-lights) stay at the top of the screen. Μόνο τα γραφήματα κυλούν κάτω από αυτά.
+Σε τηλέφωνο που κρατάτε όρθιο, η BG σας, οι τιμές δίπλα της, η κάρτα κατάστασης του [AAPSClient](../RemoteFeatures/AapsClient.md) και οι [ενδείξεις κατάστασης](#aaps-screens-status-lights) μένουν στο πάνω μέρος της οθόνης. Μόνο τα γραφήματα κυλούν κάτω από αυτά.
 
-In landscape or in a small window (split screen), the top bar also hides by itself after a while. Pull down at the top of a column to show it again.
+Σε οριζόντιο προσανατολισμό ή σε μικρό παράθυρο (διαίρεση οθόνης), η πάνω γραμμή κρύβεται επίσης μόνη της μετά από λίγο. Σύρετε προς τα κάτω στο πάνω μέρος μιας στήλης για να την εμφανίσετε ξανά.
 
 (aaps-screens-profile--target)=
 
 ### Ενότητα B - Περιοχή κατάστασης
 
-The status block is the top of the main screen:
+Η περιοχή κατάστασης είναι το πάνω μέρος της κύριας οθόνης:
 
-* The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
-* The **BG circle** shows your latest BG, with the running mode drawn around its left side.
-* Beside BG, **IOB** and **COB** are shown as big numbers.
-* Under them, smaller chips show what the loop does with [insulin now](#aaps-screens-iob-cob-basal-sens), the [target](#aaps-screens-target) and the [sensitivity](#aaps-screens-iob-cob-basal-sens).
+* Η **κάψουλα προφίλ** στο πάνω μέρος δείχνει τον [τρόπο λειτουργίας](#AapsScreens-loop-status) και το [τρέχον προφίλ](#aaps-screens-current-profile) σας.
+* Ο **κύκλος BG** δείχνει την τελευταία BG σας, με τον τρόπο λειτουργίας σχεδιασμένο γύρω από την αριστερή πλευρά του.
+* Δίπλα στη BG, η **IOB** και οι **COB** εμφανίζονται ως μεγάλοι αριθμοί.
+* Κάτω από αυτά, μικρότερα chip δείχνουν τι κάνει το κύκλωμα με την [ινσουλίνη τώρα](#aaps-screens-iob-cob-basal-sens), τον [στόχο](#aaps-screens-target) και την [ευαισθησία](#aaps-screens-iob-cob-basal-sens).
 
-On a narrow screen or with a large system font, IOB, COB and the chips move under the BG circle. The chips always keep their whole text: when they do not fit beside BG, they go to the row under it.
+Σε στενή οθόνη ή με μεγάλη γραμματοσειρά συστήματος, η IOB, οι COB και τα chip μετακινούνται κάτω από τον κύκλο BG. Τα chip κρατούν πάντα ολόκληρο το κείμενό τους: όταν δεν χωρούν δίπλα στη BG, πηγαίνουν στη γραμμή από κάτω.
 
 #### Τρέχουσα γλυκόζη αίματος
 
-Η τελευταία τιμή γλυκόζης αίματος από το CGM σας εμφανίζεται στον μεγάλο κύκλο αριστερά, μαζί με τη διαφορά από την προηγούμενη τιμή (delta) και την ηλικία της τιμής. When the reading is too old, the BG value is struck through.
+Η τελευταία τιμή γλυκόζης αίματος από το CGM σας εμφανίζεται στον μεγάλο κύκλο αριστερά, μαζί με τη διαφορά από την προηγούμενη τιμή (delta) και την ηλικία της τιμής. Όταν η μέτρηση είναι πολύ παλιά, η τιμή BG εμφανίζεται διαγραμμένη.
 
-The ring around the value shows the trend: it rises to a point in the direction BG is moving. A fast rise or fall (double or triple arrow) is drawn as two lines.
+Ο δακτύλιος γύρω από την τιμή δείχνει την τάση: σχηματίζει μια αιχμή προς την κατεύθυνση που κινείται η BG. Μια γρήγορη άνοδος ή πτώση (διπλό ή τριπλό βέλος) σχεδιάζεται ως δύο γραμμές.
 
 Όταν έρχεται μια νέα μέτρηση, ένας λεπτός γκρι δακτύλιος μέσα στον δακτύλιο BG μεγαλώνει δεξιόστροφα από την κορυφή, όσο το **AAPS** υπολογίζει. Όταν ολοκληρωθεί, το IOB, το COB και οι προβλέψεις είναι ενημερωμένα με αυτή τη μέτρηση.
 
@@ -64,27 +64,27 @@ The ring around the value shows the trend: it rises to a point in the direction 
 
 ![Κατάσταση κυκλώματος](../images/main/main_loop_status.png)
 
-The running mode of the loop is shown in two places:
+Ο τρόπος λειτουργίας του κυκλώματος εμφανίζεται σε δύο σημεία:
 
-* **Around the BG circle**: an arrow of dashes runs up the left side of the circle, in the color of the mode. When the loop does not run (suspended, disconnected or disabled), a pause mark replaces the head of the arrow. While **AAPS** calculates after a new reading, a light moves along the arrow.
-* **At the start of the profile pill**: in [closed loop](#KeyAapsFeatures-ClosedLoop) the pill shows nothing more than your profile, because the BG circle already shows the loop. In any other mode you see the name of the mode, its remaining time if it has one, and a [scene](../DailyLifeWithAaps/Scenes.md) badge if a scene started it. A suspended loop or a disconnected pump is shown on a colored background.
+* **Γύρω από τον κύκλο BG**: ένα βέλος από παύλες ανεβαίνει στην αριστερή πλευρά του κύκλου, στο χρώμα του τρόπου λειτουργίας. Όταν το κύκλωμα δεν λειτουργεί (σε αναστολή, αποσυνδεδεμένο ή απενεργοποιημένο), ένα σύμβολο παύσης αντικαθιστά την κεφαλή του βέλους. Όσο το **AAPS** υπολογίζει μετά από μια νέα μέτρηση, ένα φως κινείται κατά μήκος του βέλους.
+* **Στην αρχή της κάψουλας προφίλ**: σε [κλειστό κύκλωμα](#KeyAapsFeatures-ClosedLoop) η κάψουλα δεν δείχνει τίποτα άλλο εκτός από το προφίλ σας, επειδή ο κύκλος BG δείχνει ήδη το κύκλωμα. Σε κάθε άλλο τρόπο λειτουργίας βλέπετε το όνομα του τρόπου, τον χρόνο που του απομένει αν έχει, και ένα σήμα [σεναρίου](../DailyLifeWithAaps/Scenes.md) αν τον ξεκίνησε ένα σενάριο. Ένα κύκλωμα σε αναστολή ή μια αποσυνδεδεμένη αντλία εμφανίζονται σε χρωματιστό φόντο.
 
-The colors of the running modes:
+Τα χρώματα των τρόπων λειτουργίας:
 
-1. Green = [closed loop](#KeyAapsFeatures-ClosedLoop), loop running
-2. Purple = [low glucose suspend (LGS)](#KeyAapsFeatures-LGS)
-3. Blue = [open loop](#KeyAapsFeatures-OpenLoop)
-4. Red = loop disabled (not working permanently)
-5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
-6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
+1. Πράσινο = [κλειστό κύκλωμα](#KeyAapsFeatures-ClosedLoop), το κύκλωμα λειτουργεί
+2. Μοβ = [αναστολή χαμηλής γλυκόζης (LGS)](#KeyAapsFeatures-LGS)
+3. Μπλε = [ανοιχτό κύκλωμα](#KeyAapsFeatures-OpenLoop)
+4. Κόκκινο = κύκλωμα απενεργοποιημένο (δεν λειτουργεί μόνιμα)
+5. Κόκκινο, με σύμβολο παύσης = κύκλωμα σε αναστολή (προσωρινή παύση, αλλά η βασική ινσουλίνη θα χορηγείται) - ο χρόνος που απομένει εμφανίζεται στην κάψουλα
+6. Γκρι, με σύμβολο παύσης = αντλία αποσυνδεδεμένη (προσωρινά καμία χορήγηση ινσουλίνης) - ο χρόνος που απομένει εμφανίζεται στην κάψουλα
 
-In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+Σε κλειστό κύκλωμα, ένα μικρό τρίγωνο στο κάτω άκρο του βέλους γύρω από τον κύκλο BG δείχνει την κατάσταση των [SMB](#Open-APS-features-super-micro-bolus-smb). Είναι το ίδιο τρίγωνο με τα SMB στο γράφημα:
 
-* **filled** triangle: SMB is on and can be given now
-* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
-* **no** triangle: SMB is off
+* **γεμάτο** τρίγωνο: το SMB είναι ενεργό και μπορεί να χορηγηθεί τώρα
+* τρίγωνο **μόνο με περίγραμμα**: το SMB είναι ενεργό στις ρυθμίσεις σας, αλλά κάτι δεν το επιτρέπει τώρα (για παράδειγμα ένα Βήμα που δεν έχετε ολοκληρώσει ακόμα ή μια αντλία που δεν μπορεί να χορηγήσει SMB)
+* **κανένα** τρίγωνο: το SMB είναι ανενεργό
 
-Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. Το περιεχόμενο του διαλόγου εξαρτάται από την τρέχουσα κατάσταση:
+Πατήστε τον **κύκλο BG**, ή τον τρόπο λειτουργίας στην αρχή της κάψουλας, για να ανοίξετε τον διάλογο κυκλώματος. Το περιεχόμενο του διαλόγου εξαρτάται από την τρέχουσα κατάσταση:
 
 * Όταν το κύκλωμα **λειτουργεί** (κλειστό, ανοιχτό ή LGS), μπορείτε να αλλάξετε τον τρόπο λειτουργίας (Κλειστό Κύκλωμα, Αναστολή Χαμηλής Γλυκόζης, Ανοιχτό Κύκλωμα ή Απενεργοποιήστε κύκλωμα), να κάνετε **αναστολή** του κυκλώματος ή να κάνετε **αποσύνδεση** της αντλίας για μια διάρκεια που επιλέγετε.
 * Όταν το κύκλωμα είναι **απενεργοποιημένο**, μπορείτε να το ενεργοποιήσετε ξανά επιλέγοντας έναν τρόπο λειτουργίας ή να αποσυνδέσετε την αντλία.
@@ -127,11 +127,11 @@ Tap the **BG circle**, or the running mode at the start of the pill, to open the
 
 ![Κύρια οθόνη με απενεργοποιημένο κύκλωμα](../images/main/main_screen_loop_disabled.png)
 
-Loop suspended — the remaining time is shown in the pill:
+Κύκλωμα σε αναστολή — ο χρόνος που απομένει εμφανίζεται στην κάψουλα:
 
 ![Κύρια οθόνη με το κύκλωμα σε αναστολή](../images/main/main_screen_loop_suspended.png)
 
-Pump disconnected — the remaining time is shown in the pill. Τα κουμπιά θεραπειών μένουν στη γραμμή εργαλείων QuickLaunch, ώστε να μπορείτε ακόμη να καταγράψετε ινσουλίνη που δώσατε με πένα ή υδατάνθρακες:
+Αντλία αποσυνδεδεμένη — ο χρόνος που απομένει εμφανίζεται στην κάψουλα. Τα κουμπιά θεραπειών μένουν στη γραμμή εργαλείων QuickLaunch, ώστε να μπορείτε ακόμη να καταγράψετε ινσουλίνη που δώσατε με πένα ή υδατάνθρακες:
 
 ![Κύρια οθόνη με την αντλία αποσυνδεδεμένη](../images/main/main_screen_pump_disconnected.png)
 
@@ -150,11 +150,11 @@ Pump disconnected — the remaining time is shown in the pill. Τα κουμπι
     
     Το κόκκινο σήμα προειδοποίησης σάς λέει να ενεργήσετε αμέσως: λαμβάνετε **διπλά δεδομένα BG**, και αυτό εμποδίζει το κύκλωμα να κάνει σωστά τη δουλειά του. Το **AAPS** δεν μπορεί να υπολογίσει αξιόπιστα την τάση της BG από διπλές τιμές, γι' αυτό σταματά τις διορθώσεις.
     
-    If your loop was closed, **AAPS** switches it to [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) mode: the arrow around the BG circle turns purple and the pill shows **LGS**.
+    Αν το κύκλωμά σας ήταν κλειστό, το **AAPS** το αλλάζει σε λειτουργία [Αναστολή Χαμηλής Γλυκόζης (LGS)](#KeyAapsFeatures-LGS): το βέλος γύρω από τον κύκλο BG γίνεται μοβ και η κάψουλα δείχνει **LGS**.
     
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+      ![Διπλά δεδομένα BG: εικονίδιο κυκλώματος LGS και η συντόμευση της πηγής BG με κόκκινο σήμα προειδοποίησης](../images/bg_warn_red.png)
     
-    Tap the BG circle: the **Constraints** card at the top tells you why: "BgQualityCheck: LGS mode due to doubled values in BG source".
+    Πατήστε τον κύκλο BG: η κάρτα **Περιορισμοί** στο πάνω μέρος σάς λέει τον λόγο: «BgQualityCheck: Λειτουργία LGS λόγω διπλών τιμών στην πηγή γλυκόζης».
     
       ![Διάλογος τρόπου λειτουργίας: LGS λόγω διπλών τιμών](../images/main/bg_doubled_constraint.png)
     
@@ -181,7 +181,7 @@ Pump disconnected — the remaining time is shown in the pill. Τα κουμπι
 
     {admonition} Επιστρέψτε μόνοι σας σε Κλειστό Κύκλωμα
     :class: important
-    Το **AAPS** δεν επιστρέφει μόνο του σε **Κλειστό Κύκλωμα** όταν φύγουν οι διπλές τιμές. Tap the BG circle on the main screen and select **Closed Loop** again.
+    Το **AAPS** δεν επιστρέφει μόνο του σε **Κλειστό Κύκλωμα** όταν φύγουν οι διπλές τιμές. Πατήστε τον κύκλο BG στην κύρια οθόνη και επιλέξτε ξανά **Κλειστό Κύκλωμα**.
 
 ##### Σταθερά δεδομένα BG
 
@@ -195,16 +195,16 @@ Pump disconnected — the remaining time is shown in the pill. Τα κουμπι
 
 #### Τρέχον Προφίλ
 
-The current profile is displayed in the pill at the top, next to the star icon.
+Το τρέχον προφίλ εμφανίζεται στην κάψουλα στο πάνω μέρος, δίπλα στο εικονίδιο του αστεριού.
 
-Πατήστε το όνομα του προφίλ για να ανοίξει η [οθόνη Προφίλ](#aaps-screens-profile), όπου μπορείτε να δείτε τις λεπτομέρειες του προφίλ και να [αλλάξετε μεταξύ διαφορετικών προφίλ](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's profile percentage (see [Changing the running scene](#scenes-change-running)).
+Πατήστε το όνομα του προφίλ για να ανοίξει η [οθόνη Προφίλ](#aaps-screens-profile), όπου μπορείτε να δείτε τις λεπτομέρειες του προφίλ και να [αλλάξετε μεταξύ διαφορετικών προφίλ](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Όσο εκτελείται ένα [σενάριο](../DailyLifeWithAaps/Scenes.md), το πάτημα ανοίγει αντί γι' αυτό το φύλλο **Σενάρια**, όπου αλλάζετε το ποσοστό προφίλ του σεναρίου (δείτε [Αλλαγή του σεναρίου που εκτελείται](#scenes-change-running)).
 
 Για να **αλλάξετε το ποσοστό του προφίλ** (και τη διάρκειά του), πατήστε το όνομα του προφίλ και μετά πατήστε το στρογγυλό κουμπί **▶** (Ενεργοποίηση) κάτω δεξιά στην οθόνη Προφίλ. Στο **AAPS** 3.x αυτή η οθόνη άνοιγε με παρατεταμένο πάτημα στο όνομα του προφίλ· στο **AAPS** 4 το παρατεταμένο πάτημα δεν κάνει τίποτα. Βήμα προς βήμα: [Αλλαγή του ποσοστού προφίλ](#ProfileSwitch-change-percentage).
 
 ![Προφίλ με ενεργή αλλαγή προφίλ](../images/main/main_profile_switch.png)
 
 1. Κανονική εμφάνιση με ενεργοποίηση ενός τυπικού προφίλ.
-2. Profile switch with a specific percentage of 90% and a remaining duration of 9 minutes — the star and the profile name turn yellow while a temporary profile switch is running, and a darker shade grows over the pill as its time passes.
+2. Αλλαγή προφίλ με συγκεκριμένο ποσοστό 90% και διάρκεια που απομένει 9 λεπτά — το αστέρι και το όνομα του προφίλ γίνονται κίτρινα όσο εκτελείται μια προσωρινή αλλαγή προφίλ, και μια πιο σκούρα απόχρωση απλώνεται πάνω στην κάψουλα όσο περνά ο χρόνος της.
 3. Αλλαγή προφίλ με χρονική μετατόπιση 1 ώρας και υπόλοιπη διάρκεια 9 λεπτά.
 
 (aaps-screens-target)=
@@ -213,14 +213,14 @@ The current profile is displayed in the pill at the top, next to the star icon.
 
 ![Υπολειπόμενη διάρκεια προσωρινού στόχου](../images/main/main_temp_target.png)
 
-The current target blood glucose level is shown in the target chip, under IOB and COB.
+Ο τρέχων στόχος γλυκόζης αίματος εμφανίζεται στο chip του στόχου, κάτω από την IOB και τους COB.
 
-Tap the target chip to open the **[Temporary Target](../DailyLifeWithAaps/TempTargets.md)** screen. While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the tap opens the **Scenes** sheet instead, where you change the scene's target (see [Changing the running scene](#scenes-change-running)).
+Πατήστε το chip του στόχου για να ανοίξετε την οθόνη **[Προσωρινός στόχος](../DailyLifeWithAaps/TempTargets.md)**. Όσο εκτελείται ένα [σενάριο](../DailyLifeWithAaps/Scenes.md), το πάτημα ανοίγει αντί γι' αυτό το φύλλο **Σενάρια**, όπου αλλάζετε τον στόχο του σεναρίου (δείτε [Αλλαγή του σεναρίου που εκτελείται](#scenes-change-running)).
 
 1. Κανονική εμφάνιση: το εύρος στόχου που ορίζεται στο προφίλ σας.
 2. Αν έχει οριστεί προσωρινός στόχος, το chip δείχνει το εικονίδιο της προεπιλογής που χρησιμοποιείται, στο χρώμα της, και τον χρόνο που απομένει σε λεπτά μέσα σε παρένθεση.
 
-The chips have no colored background. The temp target chip gets a faint track while a temp target runs, and a darker shade grows over it as time passes, like a progress bar.
+Τα chip δεν έχουν χρωματιστό φόντο. Το chip του προσωρινού στόχου παίρνει μια αχνή λωρίδα όσο εκτελείται ένας προσωρινός στόχος, και μια πιο σκούρα απόχρωση απλώνεται πάνω της όσο περνά ο χρόνος, όπως μια μπάρα προόδου.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -241,21 +241,21 @@ The chips have no colored background. The temp target chip gets a faint track wh
 
 ![IOB, COB, βασικός ρυθμός και ευαισθησία](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **IOB**: insulin on board - amount of active insulin inside your body, shown as a big number beside BG  
-    The insulin on board figure would be zero if just your standard basal was running and there was no insulin remaining from previous boluses. 
+1. **IOB**: ενεργή ινσουλίνη - η ποσότητα ενεργής ινσουλίνης στο σώμα σας, που εμφανίζεται ως μεγάλος αριθμός δίπλα στη BG  
+    Η τιμή της ενεργής ινσουλίνης θα ήταν μηδέν αν λειτουργούσε μόνο ο κανονικός βασικός ρυθμός σας και δεν είχε μείνει ινσουλίνη από προηγούμενα bolus. 
     * Το IOB μπορεί να είναι αρνητικό αν πρόσφατα υπήρξαν περίοδοι μειωμένου βασικού ρυθμού.
-    * Tap IOB to see the split of bolus and basal insulin (first dialog in the picture — here with a negative IOB after a period of reduced basal)
-2. **COB**: [carbs on board](../DailyLifeWithAaps/CobCalculation.md) - yet unabsorbed carbs you have eaten before, shown as a big number next to IOB 
-    * Carbs you entered for a later time are not counted in COB yet. They are shown in the place of the COB name, for example **50 g later**.
-    * **slow absorption** under the COB value means that your carbs were absorbed more slowly than **AAPS** expects during more than a quarter of the last hour, so COB may be too high. It is the same rule as the [warning of the bolus calculator](#AapsScreens-wrong-cob-detection).
-3. The **insulin now** chip shows what the loop does with insulin now: a small icon, the temporary basal as a percentage of your profile basal (**100%** when the profile basal is running), and the SMB given by the last loop run, for example **0% +0.4 U**. The icon is a small IOB area with an arrow next to it. When the loop adds insulin (more basal, or an SMB), the area rises and the arrow points **up**. When the loop removes insulin (less basal), the area falls and the arrow points **down**. With no change the area is flat and faint, and an equals sign replaces the arrow.
-4. The **sensitivity** chip shows the result of [Autosens](#Open-APS-features-autosens) in words: **Resistant +5%** when insulin works weaker than your profile expects (the loop uses more), **Sensitive −10%** when it works stronger (the loop uses less), **Normal** when it is less than 5% away from your profile, and **Off** when Autosens is off or has no result yet. Tap it for the details (second dialog in the picture): the dialog starts with a plain sentence, for example *Insulin works about 5% weaker than your profile expects. The loop uses about 5% more.*, then shows the Autosens value and the profile and effective ISF. With [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) it reminds you that the ISF in use also changes with your BG. Αν το κύκλωμα δουλεύει με διαφορετική τιμή από το τελευταίο αποτέλεσμα του Autosens (για παράδειγμα επειδή ένας προσωρινός στόχος αλλάζει την ευαισθησία σας), ο διάλογος δείχνει επίσης αυτή την τιμή ως **Autosens σε αλγόριθμο**.
+    * Πατήστε την IOB για να δείτε πώς μοιράζεται σε ινσουλίνη bolus και βασική ινσουλίνη (πρώτος διάλογος στην εικόνα — εδώ με αρνητική IOB μετά από μια περίοδο μειωμένου βασικού ρυθμού)
+2. **COB**: [ενεργοί υδατάνθρακες](../DailyLifeWithAaps/CobCalculation.md) - υδατάνθρακες που φάγατε νωρίτερα και δεν έχουν απορροφηθεί ακόμα, που εμφανίζονται ως μεγάλος αριθμός δίπλα στην IOB 
+    * Οι υδατάνθρακες που καταχωρίσατε για αργότερα δεν μετρούν ακόμα στους COB. Εμφανίζονται στη θέση του ονόματος COB, για παράδειγμα **50 g αργότερα**.
+    * Η ένδειξη **αργή απορρόφηση** κάτω από την τιμή COB σημαίνει ότι οι υδατάνθρακές σας απορροφήθηκαν πιο αργά από όσο περιμένει το **AAPS** για περισσότερο από το ένα τέταρτο της τελευταίας ώρας, άρα οι COB μπορεί να είναι υπερβολικά υψηλοί. Είναι ο ίδιος κανόνας με την [προειδοποίηση του υπολογιστή bolus](#AapsScreens-wrong-cob-detection).
+3. Το chip **ινσουλίνη τώρα** δείχνει τι κάνει το κύκλωμα με την ινσουλίνη τώρα: ένα μικρό εικονίδιο, τον προσωρινό βασικό ρυθμό ως ποσοστό του βασικού ρυθμού του προφίλ σας (**100%** όταν λειτουργεί ο βασικός ρυθμός του προφίλ) και το SMB που χορηγήθηκε στην τελευταία εκτέλεση του κυκλώματος, για παράδειγμα **0% +0,4 U**. Το εικονίδιο είναι μια μικρή περιοχή IOB με ένα βέλος δίπλα της. Όταν το κύκλωμα προσθέτει ινσουλίνη (περισσότερο βασικό ρυθμό ή ένα SMB), η περιοχή ανεβαίνει και το βέλος δείχνει **πάνω**. Όταν το κύκλωμα αφαιρεί ινσουλίνη (λιγότερο βασικό ρυθμό), η περιοχή κατεβαίνει και το βέλος δείχνει **κάτω**. Όταν δεν υπάρχει αλλαγή, η περιοχή είναι επίπεδη και αχνή, και ένα σύμβολο ίσον αντικαθιστά το βέλος.
+4. Το chip **ευαισθησίας** δείχνει το αποτέλεσμα του [Autosens](#Open-APS-features-autosens) με λέξεις: **Αντίσταση +5%** όταν η ινσουλίνη δρα πιο αδύναμα από όσο περιμένει το προφίλ σας (το κύκλωμα χρησιμοποιεί περισσότερη), **Ευαίσθητος −10%** όταν δρα πιο δυνατά (το κύκλωμα χρησιμοποιεί λιγότερη), **Κανονική** όταν απέχει λιγότερο από 5% από το προφίλ σας, και **Ανενεργό** όταν το Autosens είναι ανενεργό ή δεν έχει ακόμα αποτέλεσμα. Πατήστε το για τις λεπτομέρειες (δεύτερος διάλογος στην εικόνα): ο διάλογος ξεκινά με μια απλή πρόταση, για παράδειγμα *Η ινσουλίνη δρα περίπου 5% πιο αδύναμα από όσο περιμένει το προφίλ σας. Το κύκλωμα χρησιμοποιεί περίπου 5% περισσότερη.*, και μετά δείχνει την τιμή του Autosens, καθώς και τον ISF του προφίλ και τον ISF που ισχύει. Με το [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) σάς υπενθυμίζει ότι ο ISF που χρησιμοποιείται αλλάζει και με τη BG σας. Αν το κύκλωμα δουλεύει με διαφορετική τιμή από το τελευταίο αποτέλεσμα του Autosens (για παράδειγμα επειδή ένας προσωρινός στόχος αλλάζει την ευαισθησία σας), ο διάλογος δείχνει επίσης αυτή την τιμή ως **Autosens σε αλγόριθμο**.
 
-The IOB dialog, opened by tapping IOB:
+Ο διάλογος IOB, που ανοίγει με πάτημα στην IOB:
 
 ![Διάλογος IOB με IOB από bolus και IOB από βασικό ρυθμό](../images/main/main_chip_iob.png)
 
-Tap the insulin now chip to see the temporary basal rate that is running, when it started and how long it has been running:
+Πατήστε το chip ινσουλίνη τώρα για να δείτε τον προσωρινό βασικό ρυθμό που εκτελείται, πότε ξεκίνησε και πόση ώρα εκτελείται:
 
 ![Διάλογος προσωρινού βασικού ρυθμού](../images/main/main_chip_temp_basal.png)
 
@@ -263,9 +263,9 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 #### Απαιτούνται υδατάνθρακες
 
-![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
+![Απαιτούμενοι υδατάνθρακες πάνω από την τιμή COB](../images/main/main_screen_carbs_required.png)
 
-Οι προτάσεις υδατανθράκων δίνονται όταν το πλάνο αναφοράς ανιχνεύει ότι απαιτούνται υδατάνθρακες. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
+Οι προτάσεις υδατανθράκων δίνονται όταν το πλάνο αναφοράς ανιχνεύει ότι απαιτούνται υδατάνθρακες. Η ποσότητα, για παράδειγμα **Απαιτούνται 45 g**, παίρνει τη θέση του ονόματος COB πάνω από την τιμή COB. Αν καταχωρίσατε και υδατάνθρακες για αργότερα, εμφανίζονται οι απαιτούμενοι υδατάνθρακες, επειδή αυτοί είναι που πρέπει να φάτε τώρα.
 
 Αυτό συμβαίνει όταν ο αλγόριθμος oref κρίνει ότι δεν μπορεί να σας προστατέψει με μηδενικό βασικό (zero temp) και θα χρειαστείτε υδατάνθρακες για να το διορθώσετε.
 
@@ -318,15 +318,15 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 
 Χρησιμοποιήστε κύλιση και τσίμπημα (pinch-zoom) στο γράφημα για να αλλάξετε το χρονικό διάστημα που φαίνεται.
 
-The green area shows your [range for visualization](#Preferences-range-for-visualization), between the LOW and the HIGH marks. Το πλέγμα σχεδιάζεται με αχνές τελείες. A BG value drawn as a ring, not as a filled dot, is an estimate that **AAPS** added to fill a gap between two readings; its color still shows low, in range or high.
+Η πράσινη περιοχή δείχνει το [εύρος εμφάνισης](#Preferences-range-for-visualization) σας, ανάμεσα στο ΧΑΜΗΛΟ και το ΥΨΗΛΟ σημείο. Το πλέγμα σχεδιάζεται με αχνές τελείες. Μια τιμή BG που σχεδιάζεται ως δακτύλιος, όχι ως γεμάτη κουκκίδα, είναι μια εκτίμηση που πρόσθεσε το **AAPS** για να καλύψει ένα κενό ανάμεσα σε δύο μετρήσεις· το χρώμα της εξακολουθεί να δείχνει χαμηλή, εντός εύρους ή υψηλή.
 
 Αυτές οι πληροφορίες εμφανίζονται επίσης σε αυτό το γράφημα:
 
-* Basal: drawn at the bottom of the graph, under the LOW mark (see [Basals](#aaps-screens-basals) below)
+* Βασικός ρυθμός: σχεδιάζεται στο κάτω μέρος του γραφήματος, κάτω από το ΧΑΜΗΛΟ σημείο (δείτε [Βασικοί ρυθμοί](#aaps-screens-basals) παρακάτω)
 * Χειροκίνητα bolus: μπλε τρίγωνο ακριβώς πάνω από την καμπύλη BG, που δείχνει προς τα κάτω στην τιμή εκείνης της στιγμής, με την ποσότητα ινσουλίνης
 * Καταχωρήσεις υδατανθράκων: πορτοκαλί τρίγωνο ακριβώς κάτω από την καμπύλη BG, που δείχνει προς τα πάνω στην τιμή, με την ποσότητα υδατανθράκων. Ένα γεύμα που καταχωρήθηκε μαζί με το bolus του φαίνεται σαν ένα σημάδι, που χωρίζεται από την τιμή.
 * Τα τρίγωνα έχουν τρία μεγέθη (μικρό, μεσαίο, μεγάλο), ανάλογα με την ποσότητα σε σύγκριση με τη μεγαλύτερη της ημέρας. Αν δεν υπάρχει τιμή BG εκείνη τη στιγμή (κενό αισθητήρα), το τρίγωνο σχεδιάζεται στο κάτω μέρος του γραφήματος.
-* The amount of a bolus is written above its triangle, and the amount of carbs below its triangle. When markers are too close together, an amount may be left out: press and hold the graph to see it.
+* Η ποσότητα ενός bolus γράφεται πάνω από το τρίγωνό του και η ποσότητα των υδατανθράκων κάτω από το τρίγωνό τους. Όταν οι ενδείξεις είναι πολύ κοντά μεταξύ τους, μια ποσότητα μπορεί να παραλειφθεί: πατήστε παρατεταμένα το γράφημα για να τη δείτε.
 * [SMB](#Open-APS-features-super-micro-bolus-smb): μικρά, πιο ανοιχτά μπλε τρίγωνα που στέκονται στην κάτω άκρη του γραφήματος και δείχνουν προς τα πάνω
 * Έλεγχοι BG και βαθμονομήσεις: σχεδιάζονται στη δική τους μετρημένη τιμή, με την τιμή τους και μια διάστικτη γραμμή προς την καμπύλη του αισθητήρα, ώστε να μπορείτε να τα συγκρίνετε
 * Στόχος όπως ορίζεται στο προφίλ ή όπως αλλάζει από προσωρινό στόχο: απαλή γκρι ζώνη
@@ -337,7 +337,7 @@ The green area shows your [range for visualization](#Preferences-range-for-visua
 * Κατάσταση κυκλώματος: ένα ανοιχτό χρώμα όταν ο [τρόπος λειτουργίας](#AapsScreens-loop-status) είναι οτιδήποτε άλλο εκτός από κλειστό κύκλωμα: μπλε = ανοιχτό κύκλωμα, μοβ = LGS, κόκκινο = κύκλωμα απενεργοποιημένο, κίτρινο = κύκλωμα σε αναστολή, γκρι = αντλία αποσυνδεδεμένη, πορτοκαλί = superbolus. Το ιστορικό αυτών των αλλαγών εμφανίζεται στο [Τρόπος λειτουργίας](#AapsScreens-running-mode)
 * Συμβάντα όπως ανακοινώσεις, άσκηση ή σημειώσεις, ως γκρι εικονίδια. Τα εικονίδια που θα επικαλύπτονταν γίνονται ένα εικονίδιο με τον αριθμό των συμβάντων. Πατήστε ένα εικονίδιο ή ένα χρώμα για να δείτε τι είναι.
 
-The dots that show where **AAPS** had to guess the carb absorption (COB failover, see [COB calculation](../DailyLifeWithAaps/CobCalculation.md)) are on the COB line of the COB graph.
+Οι κουκκίδες που δείχνουν πού το **AAPS** χρειάστηκε να μαντέψει την απορρόφηση των υδατανθράκων (COB failover, δείτε [Υπολογισμός COB (ενεργοί υδατάνθρακες)](../DailyLifeWithAaps/CobCalculation.md)) βρίσκονται πάνω στη γραμμή COB του γραφήματος COB.
 
 Πατήστε έναν **Έλεγχο BG** στο γράφημα για να δείτε την τιμή του και τη σημείωσή του, αν γράψατε μία.
 
@@ -439,7 +439,7 @@ The dots that show where **AAPS** had to guess the carb absorption (COB failover
 
 #### Βασικοί
 
-The basal is drawn at the bottom of the BG graph, in a paler blue, so that it stays under the LOW mark: the highest basal in view reaches a little more than half of the LOW mark.
+Ο βασικός ρυθμός σχεδιάζεται στο κάτω μέρος του γραφήματος BG, σε πιο ανοιχτό μπλε, ώστε να μένει κάτω από το ΧΑΜΗΛΟ σημείο: ο υψηλότερος βασικός ρυθμός που φαίνεται φτάνει λίγο πάνω από το μισό του ΧΑΜΗΛΟΥ σημείου.
 
 Μια **συνεχής μπλε** γραμμή δείχνει τη χορήγηση βασικού ρυθμού από την αντλία σας και αντιστοιχεί στην πραγματική χορήγηση στον χρόνο. Η περιοχή κάτω από αυτόν έχει ελαφρύ γέμισμα.
 
@@ -603,7 +603,7 @@ The basal is drawn at the bottom of the BG graph, in a paler blue, so that it st
     
     ![Φύλλο Θεραπείες](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenes** — opens a sheet with the running scene or the [Ongoing scene](#scenes-ongoing) at the top, then your [scenes](../DailyLifeWithAaps/Scenes.md) and the **Automation** rules marked as **User action**. You start them from here; items that cannot start right now are dimmed, with the reason. Το **μολύβι** στο πάνω μέρος του φύλλου ανοίγει το **Διαχείριση → Σενάρια**.
+* **Σενάρια** — ανοίγει ένα φύλλο με το σενάριο που εκτελείται ή το [σενάριο «Σε εξέλιξη»](#scenes-ongoing) στο πάνω μέρος, και μετά τα [σενάριά](../DailyLifeWithAaps/Scenes.md) σας και τους κανόνες του **Αυτοματισμού** που έχουν σημειωθεί ως **Ενέργεια χρήστη**. Τα ξεκινάτε από εδώ· όσα δεν μπορούν να ξεκινήσουν αυτή τη στιγμή εμφανίζονται αχνά, μαζί με τον λόγο. Το **μολύβι** στο πάνω μέρος του φύλλου ανοίγει το **Διαχείριση → Σενάρια**.
 
 * **Διαχείριση** — το κέντρο για όλα όσα διαχειρίζεστε στο **AAPS**: Προφίλ, Ρυθμίσεις ινσουλίνης, Προσωρινός στόχος, Γρήγορος Οδηγός, Σενάρια, Αυτοματισμός, Τρόφιμα, Εναλλαγή σημείων, Αντλία και Εξουσιοδοτημένοι πελάτες. Από κάτω υπάρχουν ενέργειες για συσκευές και βασικό ρυθμό, όπως Τοποθέτηση αισθητήρα και Προσωρινός βασικός ρυθμός. Ορισμένα στοιχεία εμφανίζονται μόνο όταν ισχύουν για τη δική σας διάταξη — για παράδειγμα το Πλήρωση/Γέμισμα και η αλλαγή μπαταρίας εξαρτώνται από την αντλία σας, και ο Προσωρινός βασικός ρυθμός, το Εκτεταμένο bolus και οι καταχωρήσεις Careportal είναι κρυφά σε [Απλή λειτουργία](#preferences-simple-mode):
     
