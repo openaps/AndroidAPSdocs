@@ -93,3 +93,36 @@ Text after the badge.
   ```{versionchanged} 4.0.1
   This sentence is inside a list item.
   ```
+
+(sandbox1-version-badges-2)=
+## Version badge test 2
+
+### Variant A: colon fence
+
+:::{versionadded} 4.0
+:::
+
+Text after the empty colon fence badge.
+
+:::{versionchanged} 4.0.2
+Variant A: this sentence says what changed.
+:::
+
+- Variant A: first item, no badge.
+- Variant A: second item, with a badge.
+
+  :::{versionadded} 3.4
+  :::
+- Variant A: third item, no badge.
+
+### Variant B: inline role
+
+{added}`4.0`
+
+Text after the inline role badge.
+
+{changed}`4.0.2` Variant B: this sentence says what changed.
+
+- Variant B: first item, no badge.
+- Variant B: second item, with a badge. {added}`3.4`
+- Variant B: third item, no badge.

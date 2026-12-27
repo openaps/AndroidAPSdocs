@@ -485,7 +485,20 @@ def _apply_dash_entries(app, env):
             ]
         app.builder.write_doctree(docname, doctree.deepcopy())
 
+# Version badges as inline roles: {added}`4.0` and {changed}`4.0.2`.
+# Same look and same (Sphinx-translated) label as the versionadded / versionchanged
+# directives, but written inline, so the translation tool sees no code fence.
+def _version_badge_role(directive, css_class):
+    def role(name, rawtext, text, lineno, inliner, options=None, content=None):
+        from docutils import nodes
+        from sphinx.domains.changeset import versionlabels
+        label = str(versionlabels[directive]) % text.strip()
+        return [nodes.inline(rawtext, label, classes=['versionmodified', css_class])], []
+    return role
+
 def setup(app):
+    app.add_role('added', _version_badge_role('versionadded', 'added'))
+    app.add_role('changed', _version_badge_role('versionchanged', 'changed'))
     app.connect('doctree-read', _caption_from_heading)
     app.connect('doctree-read', _remember_dash_entries)
     app.connect('env-merge-info', _merge_dash_entries)
