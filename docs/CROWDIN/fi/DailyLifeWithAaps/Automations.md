@@ -272,25 +272,25 @@ ei mitään
 
 * ei mitään. Kun tämän toiminnon sisältävän säännön ehdot ovat tosia, **AAPS** ei tarkista luettelossa sen alapuolella olevia sääntöjä. Heti kun sen ehdot eivät enää ole tosia, alapuolella olevat säännöt tarkistetaan tavalliseen tapaan. Lisää se sääntöön, jonka on oltava etusijalla sen alapuolella oleviin sääntöihin nähden (katso [automaatioiden järjestys](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
+**Toiminnot:** **Suorita tilanne**, **Lopeta tilanne**, **Ota tilanne käyttöön**, **Poista tilanne käytöstä** (**Tilanteet**-ryhmässä)
 
 **Vaihtoehdot:**
 
-* select the [scene](Scenes.md) to run, stop, enable or disable.
-* **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
-* While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
+* valitse [tilanne](Scenes.md), joka suoritetaan, lopetetaan, otetaan käyttöön tai poistetaan käytöstä.
+* **Lopeta tilanne** lopettaa valitun tilanteen vain, jos juuri se on nyt käynnissä. Jos jokin muu tilanne on käynnissä, siihen ei kosketa, ja sääntö ohitetaan, kun valittu tilanne ei ole käynnissä. Tilanne päättyy samoin kuin jos olisit lopettanut sen itse: sen jatkotilanne ei käynnisty.
+* Kun [tilanne](Scenes.md) on käynnissä, se hallitsee tilapäistä tavoitetta ja profiilia. Toiminnot, jotka aloittavat tai lopettavat tilapäisen tavoitteen, vaihtavat profiilin tai muuttavat profiilin prosenttiosuutta, vaativat silloin, että ”mikään tilanne ei ole käynnissä”, paitsi jos samassa säännössä on ennen niitä toiminto **Lopeta tilanne**.
 
 (Automations-order-of-actions)=
-### The order of the actions in a rule
+### Toimintojen järjestys säännössä
 
-The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
+Säännön toiminnot suoritetaan luettelon järjestyksessä. Kun säännössä on useampi kuin yksi toiminto, jokaisella toiminnolla on kahva: kosketa sitä pitkään ja vedä toimintoa ylös tai alas.
 
-The order matters for the **Preconditions** that **AAPS** adds to a rule. An earlier action can end what a later one needs ended:
+Järjestyksellä on merkitystä **esiehdoille**, jotka **AAPS** lisää sääntöön. Aiempi toiminto voi lopettaa sen, minkä on oltava lopetettuna ennen myöhempää toimintoa:
 
-* *Stop temp target*, then *Start temp target*: the rule also runs while a temp target is running, because the first action ends it.
-* *Stop scene*, then *Run scene* (or a temp target or profile action): the rule also runs while the first scene is running. This lets one rule switch scenes.
+* *Lopeta tilapäinen tavoite*, sitten *Aloita tilapäinen tavoite*: sääntö suoritetaan myös silloin, kun tilapäinen tavoite on käynnissä, koska ensimmäinen toiminto lopettaa sen.
+* *Lopeta tilanne*, sitten *Suorita tilanne* (tai tilapäisen tavoitteen tai profiilin toiminto): sääntö suoritetaan myös silloin, kun ensimmäinen tilanne on käynnissä. Näin yksi sääntö voi vaihtaa tilanteesta toiseen.
 
-The preconditions shown under the rule follow each move. Each precondition is checked again right before its action runs. If an earlier action did not manage what was needed, the rule stops there and the [Automation log](#Automations-automation-logs) says why, for example *Stopped, not true now: Temp target does not exist*.
+Säännön alla näkyvät esiehdot päivittyvät jokaisen siirron jälkeen. Jokainen esiehto tarkistetaan uudelleen juuri ennen kuin sen toiminto suoritetaan. Jos aiempi toiminto ei saanut aikaan sitä, mitä tarvittiin, sääntö pysähtyy siihen, ja [automaation loki](#Automations-automation-logs) kertoo syyn, esimerkiksi *Pysäytetty, ehto ei täyty nyt: Tilapäistä tavoitetta ei ole*.
 
 Kun toiminto on lisätty, oletusarvot on muutettava halutuiksi napsauttamalla ja säätämällä niitä.
 
@@ -380,7 +380,7 @@ Kuvakaappaukset automaation laukaisimista:
 
 Huomautus: viennin suoritus kirjataan Careportaliin
 
-The action waits until the export has reached every place you chose (local, cloud storage or both). If one place fails, the action fails and the message says which one, for example "*Settings exported locally, but the export to cloud storage FAILED!*".
+Toiminto odottaa, kunnes vienti on mennyt perille jokaiseen valitsemaasi paikkaan (paikallinen, pilvitallennus tai molemmat). Jos yksi paikka epäonnistuu, toiminto epäonnistuu ja viesti kertoo, mikä niistä, esimerkiksi ”*Asetukset vietiin paikallisesti, mutta vienti pilvitallennukseen EPÄONNISTUI!*”.
 
 ### Automaattiset viennit: podin aktivointi (vain patch-pumput)
 
