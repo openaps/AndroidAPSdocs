@@ -16,17 +16,17 @@ Bu talimatlar Equil insülin pompasının yapılandırılması içindir.
 * Yaz saati (DST) ve saat dilimi değişiklikleri elle yapılmalıdır.
 
 ## Donanım ve yazılım gereksinimleri
-* **Compatible Equil hardware**
+* **Uyumlu Equil donanımı**
 
-  **AAPS** supports the pumps in this table. It checks the serial number and the firmware version when you pair the pump:
+  **AAPS** bu tablodaki pompaları destekler. Pompayı eşleştirdiğinizde seri numarasını ve aygıt yazılımı sürümünü kontrol eder:
 
-  | Serial number starts with | Firmware      |
-  | ------------------------- | ------------- |
-  | A, D, 0, 1 or 3           | 5.3 or higher |
-  | A                         | 2.x           |
-  | 6, 7, 8 or 9              | 1.0 or higher |
+  | Seri numarasının başlangıcı | Aygıt Yazılımı |
+  | --------------------------- | -------------- |
+  | A, D, 0, 1 veya 3           | 5.3 veya üstü  |
+  | A                           | 2.x            |
+  | 6, 7, 8 veya 9              | 1.0 veya üstü  |
 
-  Any other pump is refused at pairing with the message "*AAPS does not support this pump or its firmware version*". If such a pump is already paired, it keeps running, but **AAPS** shows the same message when you start a reservoir change and does not start the fill.
+  Başka herhangi bir pompa eşleştirme sırasında "*AAPS, bu pompayı veya yazılımını desteklemez*" mesajıyla reddedilir. Böyle bir pompa zaten eşleştirilmişse çalışmaya devam eder, ancak bir rezervuar değişimi başlattığınızda **AAPS** aynı mesajı gösterir ve doldurmayı başlatmaz.
 
 * [APK oluşturma](../SettingUpAaps/BuildingAaps.md) talimatlarına göre oluşturulmuş ve kurulmuş **AAPS**
 
