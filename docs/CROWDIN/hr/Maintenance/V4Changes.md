@@ -197,7 +197,7 @@ U **AAPS-u** v4 ta je promjena vidljiva. Zatvorena petlja prebacuje se u način 
 :class: important
 Pronađite i uklonite dvostruka očitanja – pogledajte [Znak upozorenja GUK-a](#aaps-screens-bg-warning-sign).
 
-Kada ih više nema, **AAPS** ostaje u načinu **Zaštita od niske razine glukoze**. It does not go back to **Closed Loop** on its own: tap the BG circle on the main screen and select **Closed Loop** again.
+Kada ih više nema, **AAPS** ostaje u načinu **Zaštita od niske razine glukoze**. Petlja se ne vraća sama u način rada **Zatvorena petlja**: dodirnite krug GUK-a na glavnom zaslonu i ponovno odaberite **Zatvorena petlja**.
 ```
 
 ---
