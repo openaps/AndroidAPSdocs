@@ -6,9 +6,10 @@
 
 * DanaRS/i/i2 pompoje programėlė naudoja „BASAL A“. Esami duomenys perrašomi.
 
-    {contents} Turinys
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pompos galimybės su AAPS
 

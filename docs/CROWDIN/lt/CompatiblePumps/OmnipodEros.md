@@ -155,12 +155,12 @@ Prieš aktyvuodami Pod, įsitikinkite, kad RileyLink susietas, o **RileyLink bū
 
     Jei dar niekada neaktyvavote profilio, pirmiausia parodomas žingsnis **Reikalingas profilis**. Pasirinkite profilį, kuris bus taikomas aktyvavus.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **Aktyvuoti Pod** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **Aktyvuoti Pod** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
+    ```
 
 02. Rodomas ekranas **Užpildykite Pod**. Pripildykite naują Pod insulino 3 dienoms ir klausykitės dviejų pyptelėjimų. Jie reiškia, kad pripildytas mažiausias 80 vienetų kiekis. Visiškai ištuštinkite pildymo švirkštą, net jei jau išgirdote du pyptelėjimus. Skaičiuodami, kiek insulino reikės 3 dienoms, nepamirškite, kad Pod užpildymui sunaudojama 12–15 vienetų. Kol kas nenuimkite Pod adatos dangtelio.
 
@@ -206,12 +206,12 @@ Prieš aktyvuodami Pod, įsitikinkite, kad RileyLink susietas, o **RileyLink bū
 
 11. Rodomas ekranas **Pod aktyvuotas**. Patikrinkite, ar kaniulė įvesta teisingai. Jei manote, kad ne, pakeiskite Pod. Paspauskite **Baigti**. Sveikiname! Jūs pradėjote naują aktyvią Pod sesiją.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     2–11 žingsnių ekrano kopijos yra iš ankstesnės **AAPS** versijos ir **AAPS** 4 versijoje gali atrodyti kitaip. Žingsniai **Pasirinkite insuliną** ir **Infuzijos vieta** paveikslėliuose neparodyti.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    2–11 žingsnių ekrano kopijos yra iš ankstesnės **AAPS** versijos ir **AAPS** 4 versijoje gali atrodyti kitaip. Žingsniai **Pasirinkite insuliną** ir **Infuzijos vieta** paveikslėliuose neparodyti.
+    ```
 
 12. Grįžtate į Omnipod pompos ekraną. Vietoje mygtuko **Aktyvuoti Pod** rodomas **Išjungti Pod**, nes kito Pod negalite aktyvuoti, kol neišjungėte aktyvaus.
 
@@ -236,12 +236,12 @@ Norėdami išjungti Pod (pasibaigus naudojimo laikui arba sugedus Pod):
 
 1. Atidarykite Omnipod pompos ekraną (**Valdymas** > **Pompa**) ir paspauskite **Išjungti Pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **Išjungti Pod** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **Išjungti Pod** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
+   ```
 
 2. Ekrane **Išjungti Pod** pirmiausia įsitikinkite, kad RileyLink yra visai netoli Pod, bet ne ant jo ir ne visai šalia. Tada paspauskite **Toliau**. Lange klausiama: *Išjungto Pod pakartotinai naudoti negalima. Išjungti šį Pod dabar?* Paspauskite **OK**, jei norite pradėti išjungti Pod, arba **Atšaukti**, jei norite jį palikti. Išjungimas sustabdo visą insulino tiekimą, ir jo atšaukti negalima.
 
@@ -261,21 +261,21 @@ Norėdami išjungti Pod (pasibaigus naudojimo laikui arba sugedus Pod):
 
 5. Paspauskite **Baigti**, kad grįžtumėte į Omnipod pompos ekraną.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    2–5 žingsnių ekrano kopijos yra iš ankstesnės **AAPS** versijos ir **AAPS** 4 versijoje gali atrodyti kitaip.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   2–5 žingsnių ekrano kopijos yra iš ankstesnės **AAPS** versijos ir **AAPS** 4 versijoje gali atrodyti kitaip.
+   ```
 
 6. Omnipod pompos ekrane patikrinkite, ar **RileyLink būklė** rodo **Prisijungta**, o **Pod būklė** rodo **Nėra aktyvaus Pod**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **Baigti** jus grąžina tiesiai į Omnipod pompos ekraną; nėra nei Pod valdymo meniu, nei skirtuko **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **Baigti** jus grąžina tiesiai į Omnipod pompos ekraną; nėra nei Pod valdymo meniu, nei skirtuko **Omnipod (POD)**.
+   ```
 
 ### Insulino tiekimo sustabdymas ir atnaujinimas
 
@@ -291,16 +291,16 @@ Toliau parodyta, kaip sustabdyti ir atnaujinti insulino tiekimą.
 
 2. Kai Pod sustabdo visą insulino tiekimą, **Pod būklė** rodo **Sustabdyta**, o vietoje mygtuko **Sustabdyti** rodomas **Atnaujinti insulino tiekimą**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje šie žingsniai atliekami Omnipod pompos ekrane, o ne skirtuke **Omnipod (POD)**, o rezultatas rodomas lauke **Pod būklė**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje šie žingsniai atliekami Omnipod pompos ekrane, o ne skirtuke **Omnipod (POD)**, o rezultatas rodomas lauke **Pod būklė**.
+   ```
 
 Jei komanda nepavyksta, langas **Įspėjimas** rodo „Nepavyko sustabdyti insulino tiekimo“ ir priežastį. Patikrinkite RileyLink ryšį ir bandykite dar kartą.
 
@@ -312,16 +312,16 @@ Jei komanda nepavyksta, langas **Įspėjimas** rodo „Nepavyko sustabdyti insul
 
 2. Kai komanda pavyksta, **Pod būklė** vėl rodo **Vykdoma**, o mygtukas **Atnaujinti insulino tiekimą** išnyksta (mygtukas **Sustabdyti** vėl rodomas, jei jį įjungėte).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje šie žingsniai atliekami Omnipod pompos ekrane, o ne skirtuke **Omnipod (POD)**, o rezultatas rodomas lauke **Pod būklė**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje šie žingsniai atliekami Omnipod pompos ekrane, o ne skirtuke **Omnipod (POD)**, o rezultatas rodomas lauke **Pod būklė**.
+   ```
 
 Jei komanda nepavyksta, langas **Įspėjimas** rodo „Nepavyko atnaujinti insulino tiekimo“ ir priežastį. Patikrinkite RileyLink ryšį ir bandykite dar kartą.
 
@@ -335,30 +335,30 @@ Toliau parodyta, kaip nutildyti Pod pypsėjimą, kuris prasideda, kai Pod pasiek
 
 1. Atėjus įspėjimo laikui, Pod pypsi, kad praneštų, jog greitai baigsis jo naudojimo laikas ir jį reikės pakeisti. Omnipod pompos ekrane **Pod naudojimo pabaiga** rodo tikslų Pod naudojimo pabaigos laiką (72 valandos po aktyvavimo); likus 4 valandoms, laukas tampa **geltonas**. **Pod veikimo pabaiga** rodo, kada Pod nustos tiekti insuliną. **Aktyvūs Pod perspėjimai** rodo **Pod naudojimo laikas greitai baigsis**, ir atsiranda mygtukas **Nutildyti perspėjimus**. **AAPS** taip pat parodo pranešimą apie artėjančią Pod naudojimo pabaigą.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje mygtukas **ACK ALERTS** vadinasi **Nutildyti perspėjimus** ir yra Omnipod pompos ekrane.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje mygtukas **ACK ALERTS** vadinasi **Nutildyti perspėjimus** ir yra Omnipod pompos ekrane.
+   ```
 
 2. Paspauskite **Nutildyti perspėjimus**. RileyLink siunčia Pod komandą nutraukti įspėjimo apie naudojimo pabaigą pypsėjimą.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esanti ekrano kopija yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje mygtukas vadinasi **Nutildyti perspėjimus**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esanti ekrano kopija yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje mygtukas vadinasi **Nutildyti perspėjimus**.
+   ```
 
 3. Kai perspėjimai nutildomi, Pod pyptelėja du kartus. **Aktyvūs Pod perspėjimai** neberodo įspėjimo, mygtukas **Nutildyti perspėjimus** išnyksta, o Pod nustoja pypsėti dėl naudojimo pabaigos.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esanti ekrano kopija yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje rezultatas rodomas Omnipod pompos ekrane: įspėjimas išnyksta iš lauko **Aktyvūs Pod perspėjimai**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esanti ekrano kopija yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje rezultatas rodomas Omnipod pompos ekrane: įspėjimas išnyksta iš lauko **Aktyvūs Pod perspėjimai**.
+   ```
 
 Jei komanda nepavyksta (pavyzdžiui, RileyLink yra per toli nuo Pod), langas **Įspėjimas** rodo „Nepavyko nutildyti perspėjimų“ ir priežastį. Padėkite RileyLink arčiau Pod ir bandykite dar kartą.
 
@@ -381,23 +381,23 @@ Tai naudinga norint patikrinti bolusus, laikinas bazes ir valandinės bazės pak
 
 1. Atidarykite Omnipod pompos ekraną (**Valdymas** > **Pompa**) ir paspauskite **Pod istorija**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **Pod istorija** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **Pod istorija** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
+   ```
 
 2. Ekrane **Pod istorija** išvardyti visi Pod veiksmai ir jų rezultatai, naujausi viršuje, sugrupuoti pagal dienas. Pagal numatymą pasirinkta **Visi**. Bakstelėkite vieną iš filtrų mygtukų viršuje, kad būtų rodoma tik viena kategorija. Rodykle atgal viršutiniame kairiajame kampe grįžkite į Omnipod pompos ekraną.
 
    > ![Pod istorijos ekranas su filtrų mygtukais](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Antroji ekrano kopija yra iš ankstesnės **AAPS** versijos ir **AAPS** 4 versijoje gali atrodyti kitaip.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Antroji ekrano kopija yra iš ankstesnės **AAPS** versijos ir **AAPS** 4 versijoje gali atrodyti kitaip.
+   ```
 
 ### RileyLink nustatymų ir istorijos peržiūra
 
@@ -438,12 +438,12 @@ Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAP
 
 1. Atidarykite Omnipod pompos ekraną (**Valdymas** > **Pompa**) ir paspauskite **RileyLink statistika**. Skirtuke **Parametrai** rodomas jūsų šiuo metu susietas **RileyLink** ir aktyvus Pod (**Įrenginys**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **RileyLink statistika** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **RileyLink statistika** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAP
 
 1. Atidarykite Omnipod pompos ekraną (**Valdymas** > **Pompa**), paspauskite **RileyLink statistika** ir bakstelėkite skirtuką **Istorija**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **RileyLink statistika** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Aukščiau esančios ekrano kopijos yra iš ankstesnės **AAPS** versijos. **AAPS** 4 versijoje **RileyLink statistika** yra mygtukas Omnipod pompos ekrane, o ne **POD MGMT** meniu.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 

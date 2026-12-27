@@ -13,9 +13,10 @@
 
 Проверьте прошивку в соответствии с инструкциями в [OpenAPS документы](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) и [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Содержание
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Возможности работы с AAPS
 
@@ -194,11 +195,11 @@ AAPS автоматически определит изменения часов
 
 ** Примечание автора: ** Обратите внимание, что программное обеспечение GNARL по-прежнему экспериментально и недостаточно протестировано и не должно считаться таким же безопасным как RileyLink.
 
-Часто задаваемые вопросы по помпе Medtronic
+(MedtronicPump-faq)=
 
 ## Часто задаваемые вопросы
 
-MedtronicPump -что делать при потере связи с rileylink и/или помпой
+(MedtronicPump-what-to-do-if-i-loose-connection-to-rileylink-and-or-pump)=
 
 ### Что делать, если я потерял связь с RileyLink и/или помпой?
 

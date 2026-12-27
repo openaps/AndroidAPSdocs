@@ -48,7 +48,9 @@ De Closed loop werkt binnen veel veiligheidslimieten, die je zelf kunt instellen
 
 Closed loop is alleen mogelijk als je bij **[Leerdoel 7](#objectives-objective7)** of hoger bent en een ondersteunde pomp gebruikt.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Als je het hebt gekozen, bevatten de **Instellingen** de instellingen van OpenAP
 - **Overschrijdingsfactor maximaal SMB-bereik**: met welke factor de gewone grens voor de SMB-grootte ([maximaal aantal minuten basaal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), standaard 30 minuten) overschreden mag worden. De standaardwaarde 1 verandert niets; tot 5 is mogelijk. Verhoog deze experimentele waarde langzaam en voorzichtig.
 - **IOB drempelpercentage**: het percentage van de max IOB waarboven SMB's worden uitgeschakeld.
 
-    {admonition} Alleen voor ervaren gebruikers
-    :class: danger
-    Met de standaardwaarden verandert Auto ISF niets. Elke waarde die je verhoogt, maakt **AAPS** agressiever. Verander één waarde tegelijk, in kleine stappen, en kijk een aantal dagen naar het resultaat. Wees heel voorzichtig met een **AutoISF max** boven 2,5.
+```{danger}
+**Alleen voor ervaren gebruikers**
+
+Met de standaardwaarden verandert Auto ISF niets. Elke waarde die je verhoogt, maakt **AAPS** agressiever. Verander één waarde tegelijk, in kleine stappen, en kijk een aantal dagen naar het resultaat. Wees heel voorzichtig met een **AutoISF max** boven 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

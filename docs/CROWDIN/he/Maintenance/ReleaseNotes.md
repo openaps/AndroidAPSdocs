@@ -741,7 +741,9 @@ UpdateAaps3204.md
 - ניקוי בדיקות @ryanhaining @MilosKozak
 - 110k+ שורות קוד חדשות, שינוי 240k שורות, 6884 קבצים שהשתנו
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **הערות חשובות על שימוש ב-API v3 לעומת v1 של Nightscout עם AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**הערות חשובות על שימוש ב-API v3 לעומת v1 של Nightscout עם AAPS**
 
 v1 הוא הפרוטוקול הישן לחילופי נתונים בין אתר NS לשרת NS. יש לו מגבלות רבות
 - v1 שולח נתונים של 2 ימים בלבד
@@ -806,7 +808,9 @@ v3 הוא פרוטוקול חדש. בטוח ויעיל יותר
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **גרסה 2.8.1.1**
 

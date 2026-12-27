@@ -2,9 +2,11 @@
 
 **Ktorých telefónov sa táto stránka týka:** telefónov Huawei so systémom **EMUI 12 až EMUI 15**. Všetky sú založené na Androide 12, čo je minimum pre aktuálnu verziu **AAPS**. Na telefóne so staršou verziou EMUI môžete používať iba [staršiu verziu AAPS](#maintenance-android-version-aaps-version).
 
-```{admonition} Telefóny s HarmonyOS NEXT / HarmonyOS 5 :class: warning
+```{warning}
+**Telefóny s HarmonyOS NEXT / HarmonyOS 5**
 
-Novšie telefóny Huawei predávané v Číne používajú HarmonyOS NEXT (HarmonyOS 5 a novší). Tento systém už nie je Android a **AAPS** na ňom nefunguje. ```
+Novšie telefóny Huawei predávané v Číne používajú HarmonyOS NEXT (HarmonyOS 5 a novší). Tento systém už nie je Android a **AAPS** na ňom nefunguje.
+```
 
 Telefóny Huawei veľmi agresívne zatvárajú aplikácie bežiace na pozadí. Všetky nastavenia nižšie použite pre **AAPS** aj pre svoju aplikáciu CGM (napríklad xDrip+ alebo Juggluco). Inak sa okruh a hodnoty glykémie môžu zastaviť, keď je obrazovka vypnutá.
 

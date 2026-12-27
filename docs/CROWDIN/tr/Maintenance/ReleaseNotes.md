@@ -741,7 +741,9 @@ Yayınlanma tarihi: 23-10-2023
 - test temizliği @ryanhaining @MilosKozak
 - 110 binden fazla yeni kod satırı, 240 bin satır değişti, 6884 dosya değişti
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **AAPS ile Nightscout için v1 yerine v3 API kullanımı hakkında önemli yorumlar**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**AAPS ile Nightscout için v1 yerine v3 API kullanımı hakkında önemli yorumlar**
 
 v1, NS web sitesi ile NS sunucusu arasında veri alışverişi için kullanılan eski protokoldür. Birçok sınırlaması vardır
 - v1 yalnızca 2 günlük veri gönderir
@@ -806,7 +808,9 @@ Yayınlanma tarihi: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Sürüm 2.8.1.1**
 

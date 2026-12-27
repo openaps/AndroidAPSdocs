@@ -69,6 +69,7 @@ Tätä moduulia ei voi poistaa käytöstä, koska se on **AAPS**:n keskeinen osa
 Katso sivulta [AAPS-profiilisi](../SettingUpAaps/YourAapsProfile.md) perustiedot siitä, mitä **profiiliisi** kuuluu.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insuliini
 

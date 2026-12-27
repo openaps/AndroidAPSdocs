@@ -55,7 +55,9 @@ Per un pulsante in modalità **Calcolatore** scegli quali dati usa il calcolo:
 
 ## Validità: quando compare il pulsante
 
-(quickwizard_validity)= L'**Intervallo Di Tempo Valido** (*Da / A*) controlla **quando** un Assistente Rapido viene mostrato e può essere usato. Un pulsante impostato, per esempio, dalle **06:00 alle 10:00** compare solo al mattino. Così un Assistente Rapido *Colazione* non ingombra lo schermo (e non viene toccato per errore) a cena. Fuori dal suo intervallo il pulsante è nascosto dal foglio **Trattamenti** e dalla [barra Avvio Rapido](QuickLaunch.md). Un pulsante della barra non viene cancellato: ritorna quando l'intervallo si riapre.
+(quickwizard_validity)=
+
+L'**Intervallo Di Tempo Valido** (*Da / A*) controlla **quando** un Assistente Rapido viene mostrato e può essere usato. Un pulsante impostato, per esempio, dalle **06:00 alle 10:00** compare solo al mattino. Così un Assistente Rapido *Colazione* non ingombra lo schermo (e non viene toccato per errore) a cena. Fuori dal suo intervallo il pulsante è nascosto dal foglio **Trattamenti** e dalla [barra Avvio Rapido](QuickLaunch.md). Un pulsante della barra non viene cancellato: ritorna quando l'intervallo si riapre.
 
 Quando l'intervallo di tempo valido è più corto di 4 ore, il pulsante resta nascosto anche per 30 minuti dopo che lo hai usato, per evitare di inserire due volte lo stesso pasto per errore.
 

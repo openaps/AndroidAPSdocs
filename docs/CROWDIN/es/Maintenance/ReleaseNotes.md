@@ -741,7 +741,9 @@ Fecha de lanzamiento: 23-10-2023
 - limpieza de pruebas @ryanhaining @MilosKozak
 - 110k+ nuevas líneas de código, 240k líneas modificadas, 6884 archivos modificados
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Comentarios importantes sobre el uso de la API v3 frente a la v1 de Nightscout con AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Comentarios importantes sobre el uso de la API v3 frente a la v1 de Nightscout con AAPS**
 
 v1 es el protocolo antiguo que se usa para intercambiar datos entre el sitio web de NS y el servidor de NS. Tiene muchas limitaciones
 - v1 envía solo 2 días de datos
@@ -806,7 +808,9 @@ Fecha de lanzamiento: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Versión 2.8.1.1**
 

@@ -741,7 +741,9 @@ Dátum vydania: 23.10.2023
 - upratanie testov @ryanhaining @MilosKozak
 - nových 110 000+ riadkov kódu, zmenených 240 000 riadkov, 6884 zmenených súborov
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Dôležité poznámky k používaniu API v3 oproti v1 pre Nightscout s AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Dôležité poznámky k používaniu API v3 oproti v1 pre Nightscout s AAPS**
 
 v1 je starý protokol na výmenu dát medzi webovou stránkou NS a serverom NS. Má veľa obmedzení
 - v1 posiela iba 2 dni dát
@@ -806,7 +808,9 @@ Dátum vydania: 23.01.2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Verzia 2.8.1.1**
 

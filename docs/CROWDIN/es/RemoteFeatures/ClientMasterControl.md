@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Control máster ↔ cliente
 
 Desde la versión 4 de **AAPS**, un teléfono de seguimiento con **AAPSClient** puede hacer mucho más que *anunciar* tratamientos a través de Nightscout: una vez **emparejado** con el teléfono principal, puede enviar **comandos firmados** que el teléfono principal (el **máster**) comprueba, confirma y ejecuta, incluido un **bolo de insulina** en la bomba del máster.

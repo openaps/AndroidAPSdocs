@@ -14,7 +14,7 @@ Pentru detalii, consultați [FAQ pentru cei care folosesc bucla](../UsefulLinks/
 
 ---
 
-(Building-APK-Recomded-specification-of-computer-for-building-apk-file)=
+(Building-APK-recommended-specification-of-computer-for-building-apk-file)=
 ## Specificații pentru calculator și software pentru construirea AAPS
 
 * Pentru a construi fișierul apk, poate fi necesară o anumită versiune de **[Android Studio](https://developer.android.com/studio/)**. Vedeți tabelul de mai jos:

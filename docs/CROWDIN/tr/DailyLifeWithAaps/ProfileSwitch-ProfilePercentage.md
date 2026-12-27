@@ -18,35 +18,42 @@ Neden geçici bazal ayarı yerine **Profil yüzdesi** kullanılmalı? Daha etkil
 
 En az bir kayıtlı **Profil**'e ihtiyacınız var. **Profil yüzdesi** her zaman bir **Profil değişimi** ile uygulanır: bir **Profil**'i yeniden etkinleştirirsiniz, bu kez bir yüzdeyle.
 
-```{admonition} AAPS 3'ten mi geçiyorsunuz? :class: note Profil adına uzun basmak artık profil değişimi iletişim kutusunu açmıyor. Profil adına **dokunun**, ardından sağ alttaki yuvarlak **▶** düğmesine dokunun: aynı ayarlar açılır (yüzde, süre, Aktivite geçici hedefi).
+```{note}
+**AAPS 3'ten mi geçiyorsunuz?**
 
-    <br />1. Ana ekranda **profil adına dokunun** (yıldız simgesinin yanında). [Profil ekranı](#ProfileSwitch-manage-v4), çalışan **Profil**'in **AKTİF** olarak işaretli kartında açılır.
+Profil adına uzun basmak artık profil değişimi iletişim kutusunu açmıyor. Profil adına **dokunun**, ardından sağ alttaki yuvarlak **▶** düğmesine dokunun: aynı ayarlar açılır (yüzde, süre, Aktivite geçici hedefi).
+```
+
+1. Ana ekranda **profil adına dokunun** (yıldız simgesinin yanında). [Profil ekranı](#ProfileSwitch-manage-v4), çalışan **Profil**'in **AKTİF** olarak işaretli kartında açılır.
     
-       ![Profil ekranını açmak için ana ekranda profil adına dokunun](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Profil ekranını açmak için ana ekranda profil adına dokunun](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Aynı **Profil**'i korumak için **AKTİF** kartı seçili bırakın. Aynı anda **Profil**'i de değiştirmek için başka bir karta kaydırın.
+
+3. Sağ alttaki yuvarlak **▶** düğmesine (**Etkinleştir**) dokunun. **Etkinleştir** ekranı açılır.
+4. **Yüzde** değerini **−** / **+** ile (%5'lik adımlarla) ayarlayın veya yazarak girin (%30 ile %250 arası). Alan her zaman **%100** ile başlar: şu anda çalışan yüzdeyi göstermez. Örneğin %20 daha az insülin için **80**, %20 daha fazla insülin için **120** girin.
+5. **Süre** değerini dakika olarak ayarlayın:
     
-    2. Aynı **Profil**'i korumak için **AKTİF** kartı seçili bırakın. Aynı anda **Profil**'i de değiştirmek için başka bir karta kaydırın.
-    3. Sağ alttaki yuvarlak **▶** düğmesine (**Etkinleştir**) dokunun. **Etkinleştir** ekranı açılır.
-    4. **Yüzde** değerini **−** / **+** ile (%5'lik adımlarla) ayarlayın veya yazarak girin (%30 ile %250 arası). Alan her zaman **%100** ile başlar: şu anda çalışan yüzdeyi göstermez. Örneğin %20 daha az insülin için **80**, %20 daha fazla insülin için **120** girin.
-    5. **Süre** değerini dakika olarak ayarlayın:
-       * **0**, siz başka bir **Profil değişimi** yapana kadar yeni yüzdeyi korur;
-       * başka herhangi bir değer, değişimi bu sürenin sonunda bitirir ve **AAPS** önceden çalışan **Profil**'e geri döner.
+    - **0**, siz başka bir **Profil değişimi** yapana kadar yeni yüzdeyi korur;
+    - başka herhangi bir değer, değişimi bu sürenin sonunda bitirir ve **AAPS** önceden çalışan **Profil**'e geri döner.
     
-       ![%80 ve 60 dakikaya ayarlanmış Etkinleştir ekranı](../images/v4/Profiles/profile_activate_percentage.png)
+    ![%80 ve 60 dakikaya ayarlanmış Etkinleştir ekranı](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Ekranın altındaki **▶ Etkinleştir** düğmesine dokunun. **Profil değişimi** iletişim kutusundaki özeti kontrol edin ve **Tamam**'a dokunun.
     
-    6. Ekranın altındaki **▶ Etkinleştir** düğmesine dokunun. **Profil değişimi** iletişim kutusundaki özeti kontrol edin ve **Tamam**'a dokunun.
-    
-       ![Onay iletişim kutusu — profil, yüzde ve süre](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Ana ekrana döndüğünüzde profil adı yüzdeyi ve kalan süreyi gösterir, örneğin *Normal (80%) (59')*. Süreli bir değişim çalışırken ad sarı renkte görünür. Glikoz grafiğinde değişim bir yıldızla işaretlenir. Bkz. [ana ekran](#aaps-screens-profile--target).
-    
-    ![%80'lik bir profil değişimi çalışırken ana ekran](../images/v4/Profiles/profile_switch_running.png)
-    
-    Süre bitmeden **%100'e geri dönmek** için adımları tekrarlayın ve **Yüzde** değerini 100, **Süre** değerini 0 olarak bırakın.
-    
-    ```{admonition} Tek dokunuşla yüzdeler
-    :class: tip
-    Aynı yüzdeyi sık kullanıyorsanız (spor, hastalık), Hızlı Başlatma çubuğuna bir [Profil kısayolu](#profile-shortcuts) ekleyin veya bir [senaryo](Scenes.md) oluşturun. İkisi de tek dokunuşla, önceden ayarlanmış bir yüzde ve süreyle bir profil uygular.
-    
+    ![Onay iletişim kutusu — profil, yüzde ve süre](../images/v4/Profiles/profile_activate_confirm.png)
+
+Ana ekrana döndüğünüzde profil adı yüzdeyi ve kalan süreyi gösterir, örneğin *Normal (80%) (59')*. Süreli bir değişim çalışırken ad sarı renkte görünür. Glikoz grafiğinde değişim bir yıldızla işaretlenir. Bkz. [ana ekran](#aaps-screens-profile--target).
+
+![%80'lik bir profil değişimi çalışırken ana ekran](../images/v4/Profiles/profile_switch_running.png)
+
+Süre bitmeden **%100'e geri dönmek** için adımları tekrarlayın ve **Yüzde** değerini 100, **Süre** değerini 0 olarak bırakın.
+
+```{tip}
+**Tek dokunuşla yüzdeler**
+
+Aynı yüzdeyi sık kullanıyorsanız (spor, hastalık), Hızlı Başlatma çubuğuna bir [Profil kısayolu](#profile-shortcuts) ekleyin veya bir [senaryo](Scenes.md) oluşturun. İkisi de tek dokunuşla, önceden ayarlanmış bir yüzde ve süreyle bir profil uygular.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Alttaki düğmeler **seçili** profil üzerinde çalışır: **➕ Ekle**, **✏
 
 **⧉ Klon**, genellikle *kopyalama* için kullanılan iki kare simgesini kullanır, ancak yapıştırılacak bir şey yoktur: kopyayı tek adımda oluşturur. *"Normal" profili kopyalansın mı?* sorusunu onaylayın; *Normal kopya* (bu ad zaten kullanılıyorsa *Normal kopya 2*) adlı yeni bir profil karuselin sonuna eklenir ve seçilir; **✏️ Düzenle** için hazırdır (orada adını da değiştirebilirsiniz). Bu, Tedavi geçmişinden geçmiş bir **Profil değişimi**'ni kopyalamakla aynı şey değildir. O işlem *yüzde ve zaman kaydırma uygulanmış* yeni bir profil oluşturur. Bkz. [Bir profil değişimini daha sonra kullanmak üzere saklama](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Yalnızca ▶ Etkinleştir düğmesi mi var?** Ayarlarınız korunuyor, bu yüzden ekran salt okunur açılır. Üst çubuktaki **✏️ kaleme** dokunun ve ayarlar parolanızı girin. Bkz. [Ayar koruması artık yönetim ekranlarını da kilitler](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Yalnızca ▶ Etkinleştir düğmesi mi var?** Ayarlarınız korunuyor, bu yüzden ekran salt okunur açılır. Üst çubuktaki **✏️ kaleme** dokunun ve ayarlar parolanızı girin. Bkz. [Ayar koruması artık yönetim ekranlarını da kilitler](#v4changes-read-only-management).
 
 ### Profilleri yeniden sıralama
 
@@ -96,14 +105,19 @@ Seçilen yüzdedeki bazal oranlar pompanızla uyumlu değilse, üstte bir uyarı
 
 **▶ Etkinleştir**'e, ardından onay iletişim kutusunda **Tamam**'a dokunun. Çalışan profilin kartında artık **AKTİF** rozeti görünür.
 
-```{admonition} Pompanız bazal oranları yuvarlayabilir :class: note Her pompa bazal oranları yalnızca kendi adımlarıyla (örneğin 0,05 Ü/sa) verebilir, bu yüzden **Profil**'inizdeki oranları yuvarlar. Ardından **AAPS** pompanın gerçekten verdiği bazali kullanır, böylece AİNS ve GTD doğru kalır. Pompa günlük olarak **Profil**'inizden biraz daha fazla veya daha az insülin veriyorsa, *"Pompadaki bazal profili güncellendi"* bildirimi farkı söyler, örneğin *"günlük 10,12 Ü yerine 10,00 Ü değerini uygular"*.
+```{note}
+**Pompanız bazal oranları yuvarlayabilir**
+
+Her pompa bazal oranları yalnızca kendi adımlarıyla (örneğin 0,05 Ü/sa) verebilir, bu yüzden **Profil**'inizdeki oranları yuvarlar. Ardından **AAPS** pompanın gerçekten verdiği bazali kullanır, böylece AİNS ve GTD doğru kalır. Pompa günlük olarak **Profil**'inizden biraz daha fazla veya daha az insülin veriyorsa, *"Pompadaki bazal profili güncellendi"* bildirimi farkı söyler, örneğin *"günlük 10,12 Ü yerine 10,00 Ü değerini uygular"*.
 
 Pompa **Profil**'inizden çok farklı bir bazal bildirirse, **AAPS** **Profil** bazalini korur ve pompadaki bazal oranları kontrol etmenizi ister.
+```
 
-    <br />```{admonition} Yüzde ve zaman kaydırma ile tek profil birçok durumu karşılar
-    :class: note
-    Birbirine benzeyen birçok profil oluşturmak yerine bir temel profil tutun ve tekrarlayan durumlar (hastalık, egzersiz, seyahat) için onu farklı bir **yüzde** veya **zaman kaydırma** ile uygulayın. [Senaryolar](Scenes.md) tam olarak bunu otomatikleştirir.
-    
+```{note}
+**Yüzde ve zaman kaydırma ile tek profil birçok durumu karşılar**
+
+Birbirine benzeyen birçok profil oluşturmak yerine bir temel profil tutun ve tekrarlayan durumlar (hastalık, egzersiz, seyahat) için onu farklı bir **yüzde** veya **zaman kaydırma** ile uygulayın. [Senaryolar](Scenes.md) tam olarak bunu otomatikleştirir.
+```
 
 Profil değişimi yalnızca bu ekranla sınırlı değildir. Aynı değişim bir **Wear OS saatinden**, eşleştirilmiş bir **istemciden** (bkz. [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md)), bir **[senaryodan](Scenes.md)** veya bir **Otomasyon** kuralından da başlatılabilir.
 

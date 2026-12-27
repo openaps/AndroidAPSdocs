@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Ecranul principal
 
@@ -58,7 +60,9 @@ Culoarea valorii glicemiei indică starea curentă în raport cu [intervalul](#P
 
 ![Cercul glicemiei în interval, verde](../images/main/Home_Delta.png) ![Cercul glicemiei peste interval, galben](../images/main/Home_Delta_high.png) ![Cercul glicemiei sub interval, roșu](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Stare buclă
 
@@ -137,31 +141,37 @@ Pompă deconectată — timpul rămas este afișat în pastilă. Butoanele pentr
 
 După fiecare selecție este necesară o validare.
 
-```{admonition} Alarmă: pompa nu a acceptat bazala temporară zero :class: warning Cât timp pompa este deconectată, **AAPS** menține o bazală temporară zero pe pompă și o setează din nou dacă lipsește. Dacă aceasta tot nu reușește după 10 minute, **AAPS** declanșează o alarmă urgentă: *„Pompa nu a acceptat bazala temporară zero. Este posibil să administreze încă insulină bazală. Verificați pompa.”* Alarma se repetă la fiecare 15 minute până când bazala temporară zero este setată sau deconectarea se încheie. Dacă o vedeți, verificați pompa: este posibil să administreze insulină bazală, deși **AAPS** o arată ca fiind deconectată.
+```{warning}
+**Alarmă: pompa nu a acceptat bazala temporară zero**
 
-    <br />Notă: modurile oferite depind de progresul dumneavoastră în [Obiective](../SettingUpAaps/CompletingTheObjectives.md) - Buclă închisă și Suspendare la glicemie scăzută devin disponibile pe măsură ce le îndepliniți.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Semnul de avertizare pentru glicemie
-    
-    Dacă **AAPS** detectează o problemă cu citirile glicemiei primite, în bara de jos a ecranului principal apare o scurtătură către sursa glicemiei dumneavoastră (care poartă numele ei, de exemplu **Glicemie xDrip+**), cu o insignă roșie de avertizare. Apăsați-o pentru a deschide [ecranul sursei glicemiei](#aaps-screens-bg-source).
-    
-    ##### Date duplicate de glicemie
-    
-    Semnul roșu de avertizare vă anunță să acționați imediat: primiți **date duplicate de glicemie**, ceea ce împiedică bucla să lucreze corect. **AAPS** nu poate calcula în mod fiabil tendința glicemiei din citiri duplicate, așa că oprește corecțiile.
-    
-    Dacă bucla dumneavoastră era închisă, **AAPS** o trece în modul [Suspendare la glicemie scăzută (LGS)](#KeyAapsFeatures-LGS): săgeata din jurul cercului glicemiei devine violet, iar pastila afișează **LGS**.
-    
-      ![Date de glicemie duplicate: pictograma buclei LGS și scurtătura sursei de glicemie cu o insignă roșie de avertizare](../images/bg_warn_red.png)
-    
-    Apăsați cercul glicemiei: cardul **Constrângeri** din partea de sus vă spune de ce: „BgQualityCheck: Modul Suspendare la glicemie scăzută din cauza valorilor dublate în sursa de glicemie”.
-    
-      ![Dialogul modului de funcționare: LGS din cauza valorilor dublate](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Bucla dumneavoastră funcționează în modul Suspendare la glicemie scăzută
-    :class: note
-    Bucla dumneavoastră continuă să funcționeze, dar numai pentru a vă proteja împotriva hipoglicemiei: **AAPS** poate în continuare să reducă sau să suspende bazala și nu va administra nicio insulină de corecție până când nu rezolvați această problemă!
-    
+Cât timp pompa este deconectată, **AAPS** menține o bazală temporară zero pe pompă și o setează din nou dacă lipsește. Dacă aceasta tot nu reușește după 10 minute, **AAPS** declanșează o alarmă urgentă: *„Pompa nu a acceptat bazala temporară zero. Este posibil să administreze încă insulină bazală. Verificați pompa.”* Alarma se repetă la fiecare 15 minute până când bazala temporară zero este setată sau deconectarea se încheie. Dacă o vedeți, verificați pompa: este posibil să administreze insulină bazală, deși **AAPS** o arată ca fiind deconectată.
+```
+
+Notă: modurile oferite depind de progresul dumneavoastră în [Obiective](../SettingUpAaps/CompletingTheObjectives.md) - Buclă închisă și Suspendare la glicemie scăzută devin disponibile pe măsură ce le îndepliniți.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Semnul de avertizare pentru glicemie
+
+Dacă **AAPS** detectează o problemă cu citirile glicemiei primite, în bara de jos a ecranului principal apare o scurtătură către sursa glicemiei dumneavoastră (care poartă numele ei, de exemplu **Glicemie xDrip+**), cu o insignă roșie de avertizare. Apăsați-o pentru a deschide [ecranul sursei glicemiei](#aaps-screens-bg-source).
+
+##### Date duplicate de glicemie
+
+Semnul roșu de avertizare vă anunță să acționați imediat: primiți **date duplicate de glicemie**, ceea ce împiedică bucla să lucreze corect. **AAPS** nu poate calcula în mod fiabil tendința glicemiei din citiri duplicate, așa că oprește corecțiile.
+
+Dacă bucla dumneavoastră era închisă, **AAPS** o trece în modul [Suspendare la glicemie scăzută (LGS)](#KeyAapsFeatures-LGS): săgeata din jurul cercului glicemiei devine violet, iar pastila afișează **LGS**.
+
+![Date de glicemie duplicate: pictograma buclei LGS și scurtătura sursei de glicemie cu o insignă roșie de avertizare](../images/bg_warn_red.png)
+
+Apăsați cercul glicemiei: cardul **Constrângeri** din partea de sus vă spune de ce: „BgQualityCheck: Modul Suspendare la glicemie scăzută din cauza valorilor dublate în sursa de glicemie”.
+
+![Dialogul modului de funcționare: LGS din cauza valorilor dublate](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Bucla dumneavoastră funcționează în modul Suspendare la glicemie scăzută**
+
+Bucla dumneavoastră continuă să funcționeze, dar numai pentru a vă proteja împotriva hipoglicemiei: **AAPS** poate în continuare să reducă sau să suspende bazala și nu va administra nicio insulină de corecție până când nu rezolvați această problemă!
+```
 
 Trebuie să aflați de ce primiți glicemii duplicat:
 
@@ -179,9 +189,11 @@ Cu toate acestea, atunci când există multe duplicate, ar putea fi mai ușor s�
 * resetați baza de date în meniul de întreținere și
 * [importați setările](../Maintenance/ExportImportSettings.md) din nou
 
-    {admonition} Reveniți chiar dumneavoastră la Buclă închisă
-    :class: important
-    **AAPS** nu revine singur la **Buclă închisă** după ce duplicatele au dispărut. Apăsați cercul glicemiei de pe ecranul principal și selectați din nou **Buclă închisă**.
+```{important}
+**Reveniți chiar dumneavoastră la Buclă închisă**
+
+**AAPS** nu revine singur la **Buclă închisă** după ce duplicatele au dispărut. Apăsați cercul glicemiei de pe ecranul principal și selectați din nou **Buclă închisă**.
+```
 
 ##### Date plate de glicemie
 
@@ -451,7 +463,9 @@ Linia **galbenă subțire** arată activitatea Insulinei.
 
 Se bazează pe scăderea așteptată a glicemiei produsă de insulina din organism, dacă nu ar exista alți factori (cum ar fi carbohidrații).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Secțiunea E - Grafice suplimentare
 
@@ -623,7 +637,9 @@ Apăsați balonul pentru a deschide panoul **Notificare**. Fiecare mesaj arată 
 
 ![Panoul de notificări cu un mesaj și butonul lui Renunțați](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Asistent bolusare
 

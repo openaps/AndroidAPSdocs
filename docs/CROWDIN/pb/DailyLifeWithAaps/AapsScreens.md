@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## A tela principal
 
@@ -58,7 +60,9 @@ A cor do valor de glicose mostra o estado em relação à [faixa](#Preferences-r
 
 ![Círculo de glicose na faixa-alvo, verde](../images/main/Home_Delta.png) ![Círculo de glicose acima da faixa, amarelo](../images/main/Home_Delta_high.png) ![Círculo de glicose abaixo da faixa, vermelho](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Status do loop
 
@@ -137,31 +141,37 @@ Bomba desconectada — o tempo restante aparece na etiqueta. Os botões de trata
 
 É preciso confirmar depois de cada escolha.
 
-```{admonition} Alarme: a bomba não aceitou a basal temporária zero :class: warning Enquanto a bomba está desconectada, o **AAPS** mantém uma basal temporária zero na bomba e a define de novo se ela estiver faltando. Se isso ainda falhar depois de 10 minutos, o **AAPS** dispara um alarme urgente: *"A bomba não aceitou a basal temporária zero. Ela ainda pode estar dando insulina basal. Verifique a bomba."* O alarme se repete a cada 15 minutos até que a basal temporária zero seja definida ou a desconexão termine. Se você vir esse alarme, verifique sua bomba: ela pode estar administrando insulina basal, embora o **AAPS** a mostre como desconectada.
+```{warning}
+**Alarme: a bomba não aceitou a basal temporária zero**
 
-    <br />Observação: os modos oferecidos dependem do seu progresso nos [Objetivos](../SettingUpAaps/CompletingTheObjectives.md) — Loop Fechado e LGS só ficam disponíveis à medida que você os conclui.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Sinal de aviso de glicose
-    
-    Se o **AAPS** detectar um problema nas leituras de glicose que recebe, aparece na barra inferior da tela principal um atalho para sua fonte de BG (com o nome dela, por exemplo **xDrip+**), com um selo vermelho de aviso. Toque nele para abrir a [tela da fonte de BG](#aaps-screens-bg-source).
-    
-    ##### Dados de glicose duplicados
-    
-    O sinal vermelho de aviso diz que você precisa agir imediatamente: você está recebendo **dados de glicose duplicados**, e isso impede que o loop faça seu trabalho corretamente. O **AAPS** não consegue calcular de forma confiável a tendência da sua glicose a partir de leituras duplicadas, por isso ele para de corrigir.
-    
-    Se o seu loop estava fechado, o **AAPS** muda para o modo [Suspensão por glicose baixa (LGS)](#KeyAapsFeatures-LGS): a seta em volta do círculo de glicose fica roxa e a etiqueta mostra **LGS**.
-    
-      ![Dados de glicose duplicados: ícone do loop em LGS e o atalho da fonte de BG com um selo vermelho de aviso](../images/bg_warn_red.png)
-    
-    Toque no círculo de glicose: o cartão **Restrições** no topo explica o motivo: "BgQualityCheck: Modo LGS devido a valores duplicados na fonte de glicemia".
-    
-      ![Diálogo do modo de operação: LGS devido a valores duplicados](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Seu loop está funcionando em Suspensão por glicose baixa
-    :class: note
-    Seu loop continua funcionando, mas só para proteger você contra hipoglicemias: o **AAPS** ainda pode reduzir ou suspender sua basal, e não vai dar nenhuma insulina de correção até você resolver este problema!
-    
+Enquanto a bomba está desconectada, o **AAPS** mantém uma basal temporária zero na bomba e a define de novo se ela estiver faltando. Se isso ainda falhar depois de 10 minutos, o **AAPS** dispara um alarme urgente: *"A bomba não aceitou a basal temporária zero. Ela ainda pode estar dando insulina basal. Verifique a bomba."* O alarme se repete a cada 15 minutos até que a basal temporária zero seja definida ou a desconexão termine. Se você vir esse alarme, verifique sua bomba: ela pode estar administrando insulina basal, embora o **AAPS** a mostre como desconectada.
+```
+
+Observação: os modos oferecidos dependem do seu progresso nos [Objetivos](../SettingUpAaps/CompletingTheObjectives.md) — Loop Fechado e LGS só ficam disponíveis à medida que você os conclui.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Sinal de aviso de glicose
+
+Se o **AAPS** detectar um problema nas leituras de glicose que recebe, aparece na barra inferior da tela principal um atalho para sua fonte de BG (com o nome dela, por exemplo **xDrip+**), com um selo vermelho de aviso. Toque nele para abrir a [tela da fonte de BG](#aaps-screens-bg-source).
+
+##### Dados de glicose duplicados
+
+O sinal vermelho de aviso diz que você precisa agir imediatamente: você está recebendo **dados de glicose duplicados**, e isso impede que o loop faça seu trabalho corretamente. O **AAPS** não consegue calcular de forma confiável a tendência da sua glicose a partir de leituras duplicadas, por isso ele para de corrigir.
+
+Se o seu loop estava fechado, o **AAPS** muda para o modo [Suspensão por glicose baixa (LGS)](#KeyAapsFeatures-LGS): a seta em volta do círculo de glicose fica roxa e a etiqueta mostra **LGS**.
+
+![Dados de glicose duplicados: ícone do loop em LGS e o atalho da fonte de BG com um selo vermelho de aviso](../images/bg_warn_red.png)
+
+Toque no círculo de glicose: o cartão **Restrições** no topo explica o motivo: "BgQualityCheck: Modo LGS devido a valores duplicados na fonte de glicemia".
+
+![Diálogo do modo de operação: LGS devido a valores duplicados](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Seu loop está funcionando em Suspensão por glicose baixa**
+
+Seu loop continua funcionando, mas só para proteger você contra hipoglicemias: o **AAPS** ainda pode reduzir ou suspender sua basal, e não vai dar nenhuma insulina de correção até você resolver este problema!
+```
 
 Você precisa descobrir por que recebe glicemias duplicadas:
 
@@ -179,9 +189,11 @@ No entanto, quando há muitas duplicatas, pode ser mais fácil
 * redefinir seu banco de dados no menu de manutenção e
 * [importe suas configurações](../Maintenance/ExportImportSettings.md) de novo
 
-    {admonition} Volte você mesmo para o Loop Fechado
-    :class: important
-    O **AAPS** não volta sozinho para **Loop Fechado** depois que as duplicatas são removidas. Toque no círculo de glicose na tela principal e selecione **Loop Fechado** de novo.
+```{important}
+**Volte você mesmo para o Loop Fechado**
+
+O **AAPS** não volta sozinho para **Loop Fechado** depois que as duplicatas são removidas. Toque no círculo de glicose na tela principal e selecione **Loop Fechado** de novo.
+```
 
 ##### Dados de glicose estáveis demais
 
@@ -451,7 +463,9 @@ A linha **amarela fina** mostra a atividade da insulina.
 
 Ela se baseia na queda esperada da glicose causada pela insulina no seu corpo, se nenhum outro fator (como carboidratos) estiver presente.
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Seção E - Gráficos adicionais
 
@@ -623,7 +637,9 @@ Toque na bolha para abrir o painel **Notificação**. Cada mensagem mostra a hor
 
 ![Painel de notificações com uma mensagem e o botão Dispensar](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Assistente de Bólus
 

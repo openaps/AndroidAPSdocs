@@ -55,7 +55,9 @@ For en knap i tilstanden **Beregner** vælger du, hvilke værdier beregningen br
 
 ## Gyldighed — hvornår knappen vises
 
-(quickwizard_validity)= **Gyldigt tidsrum** (*Fra / Til*) styrer, **hvornår** en hurtigbolus vises og kan bruges. En knap, der f.eks. er sat til **06:00–10:00**, vises kun om morgenen — så en hurtigbolus til *Morgenmad* ikke fylder din skærm (eller bliver trykket ved en fejl) ved aftensmaden. Uden for sit tidsrum er knappen skjult i arket **Behandlinger** og på [Hurtigstart-værktøjslinjen](QuickLaunch.md). En knap på værktøjslinjen bliver ikke slettet: den kommer tilbage, når tidsrummet begynder igen.
+(quickwizard_validity)=
+
+**Gyldigt tidsrum** (*Fra / Til*) styrer, **hvornår** en hurtigbolus vises og kan bruges. En knap, der f.eks. er sat til **06:00–10:00**, vises kun om morgenen — så en hurtigbolus til *Morgenmad* ikke fylder din skærm (eller bliver trykket ved en fejl) ved aftensmaden. Uden for sit tidsrum er knappen skjult i arket **Behandlinger** og på [Hurtigstart-værktøjslinjen](QuickLaunch.md). En knap på værktøjslinjen bliver ikke slettet: den kommer tilbage, når tidsrummet begynder igen.
 
 Når det gyldige tidsrum er kortere end 4 timer, er knappen også skjult i 30 minutter, efter du har brugt den, så det samme måltid ikke bliver indtastet to gange ved en fejl.
 

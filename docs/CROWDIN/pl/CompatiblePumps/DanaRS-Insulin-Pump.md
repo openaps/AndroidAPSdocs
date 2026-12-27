@@ -6,9 +6,10 @@
 
 * W pompie DanaRS/i/i2 aplikacja używa profilu „BASAL A”. Istniejące dane zostaną nadpisane.
 
-    {contents} Spis treści
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Funkcje pompy w AAPS
 

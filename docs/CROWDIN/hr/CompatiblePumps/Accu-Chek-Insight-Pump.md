@@ -2,141 +2,149 @@
 
 **Ovaj softver dio je DIY rješenja za umjetnu gušteraču i nije proizvod, nego traži da VI pročitate, naučite i razumijete sustav, uključujući kako ga koristiti. On ne upravlja dijabetesom umjesto vas, nego vam omogućuje da poboljšate svoj dijabetes i kvalitetu života, ako ste spremni uložiti potrebno vrijeme. Nemojte žuriti, nego si dajte vremena za učenje. Samo ste vi odgovorni za ono što s njim radite.**
 
-```{admonition} Accu-Chek Insight se postupno povlači s tržišta :class: note
+```{note}
+**Accu-Chek Insight se postupno povlači s tržišta**
 
 Roche se povlači s tržišta inzulinskih pumpi kako bi se u području dijabetesa usmjerio na CGM Accu-Chek SmartGuide. Najavio je kraj prodaje pumpi Accu-Chek Combo i Accu-Chek Insight. Postupno se ukida i njegova preostala mikropumpa Accu-Chek Solo (zadnje isporuke u Njemačkoj krajem 2025.). Promjena se uvodi po regijama, počevši od Njemačke, a očekuje se da će slijediti i druga europska tržišta. Podrška za Insight već je navedena kao završena (pogledajte [Pumpe koje se više ne prodaju](./Future-possible-Pump-Drivers.md)). Ako se oslanjate na ovu pumpu, unaprijed planirajte prelazak na podržanu pumpu.
+```
 
-    <br />```{note}
-    Prije nego što je **AAPS** imao vlastiti upravljački program za Insight, Insight se upravljao zasebnom aplikacijom [SightRemote](https://github.com/TebbeUbben/SightRemote). SightRemote više nije potreban niti se održava: ako ga još imate instaliranog iz tog vremena, deinstalirajte ga i umjesto njega koristite aktualnu verziju **AAPS-a**.
-    
+```{note}
+Prije nego što je **AAPS** imao vlastiti upravljački program za Insight, Insight se upravljao zasebnom aplikacijom [SightRemote](https://github.com/TebbeUbben/SightRemote). SightRemote više nije potreban niti se održava: ako ga još imate instaliranog iz tog vremena, deinstalirajte ga i umjesto njega koristite aktualnu verziju **AAPS-a**.
+```
 
-```{contents} Sadržaj :depth: 1 :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
-    <br />## Mogućnosti pumpe s AAPS-om
+## Mogućnosti pumpe s AAPS-om
+
+* S **AAPS-om** komunicira preko ugrađenog Bluetootha vašeg telefona, bez dodatnog komunikacijskog uređaja.
+* Automatsko upravljanje ljetnim računanjem vremena (DST) i vremenskim zonama.
+
+## Zahtjevi za hardver i softver
+
+* Pumpa Roche Accu-Chek Insight (bilo koji firmware, svi rade)
+
+Napomena: AAPS podatke uvijek zapisuje u **prvi profil bazalne stope u pumpi**.
+
+* Android telefon s Androidom 12 ili novijim (pogledajte [Telefoni](../Getting-Started/Phones.md))
+* Aplikacija AAPS instalirana na vašem telefonu
+
+## Postavljanje
+
+* Pumpa Insight smije u isto vrijeme biti spojena samo s jednim uređajem. Ako ste prije koristili daljinski upravljač za Insight (mjerač), morate ukloniti mjerač s popisa uparenih uređaja na pumpi: **Menu** > **Settings** > **Communication** > **Remove device**.
     
-    * Komunicira s **AAPS-om** preko ugrađenog Bluetootha vašeg telefona, bez dodatnog komunikacijskog uređaja.
-    * Automatski prelazak na ljetno/zimsko računanje vremena i promjena vremenske zone.
+    ![Snimka zaslona: uklanjanje mjerača s Insighta](../images/Insight_RemoveMeter.png)
+
+* U [Konfiguracija > Pumpa](#Config-Builder-pump) odaberite karticu **Accu-Chek Insight**. Samo jedna pumpa može biti aktivna u isto vrijeme.
     
-    ## Zahtjevi za hardver i softver
+    ![Konfiguracija > Pumpa s dodatkom Accu-Chek Insight](../images/v4/Configuration/configuration_pump_list_1.png)
     
-    * Pumpa Roche Accu-Chek Insight (bilo koji firmware, svi rade)
+    Kada je odabrana, kartica **Accu-Chek Insight** prikazuje dva gumba, **Postavke** i **Otvori dodatak**:
     
-    Napomena: AAPS podatke uvijek zapisuje u **prvi profil bazalne stope u pumpi**.
+    ![Dodatak Accu-Chek Insight odabran u Konfiguracija > Pumpa](../images/v4/Pumps/accu_chek_insight_enabled.png)
     
-    * Android telefon s Androidom 12 ili novijim (pogledajte [Telefoni](../Getting-Started/Phones.md))
-    * Aplikacija AAPS instalirana na vašem telefonu
+    **Postavke** otvara postavke upravljačkog programa Accu-Chek Insight (pogledajte [Postavke u AAPS-u](#Accu-Chek-Insight-Pump-settings-in-aaps)).
     
-    ## Postavljanje
+    **Otvori dodatak** (ili **Upravljanje → Pumpa**) otvara zaslon pumpe Accu-Chek Insight. Prije uparivanja pumpe izgleda ovako:
     
-    * Pumpa Insight smije u isto vrijeme biti spojena samo s jednim uređajem. Ako ste prije koristili daljinski upravljač za Insight (mjerač), morate ukloniti mjerač s popisa uparenih uređaja na pumpi: **Menu** > **Settings** > **Communication** > **Remove device**.
+    ![Zaslon pumpe Accu-Chek Insight prije uparivanja](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
+
+(accu-chek-insight-pairing)=
+
+### Uparivanje
+
+* Na zaslonu pumpe dodirnite **Uparivanje s Insightom**. Otvara se čarobnjak za uparivanje i traži Bluetooth uređaje u blizini (gornji dio slike ispod).
+* Na pumpi Insight idite na **Menu** > **Settings** > **Communication** > **Add Device**. Pumpa prikazuje sljedeći zaslon (donji dio slike ispod) sa serijskim brojem pumpe.
     
-       ![Snimka zaslona: uklanjanje mjerača s Insighta](../images/Insight_RemoveMeter.png)
+    ![Snimka zaslona: uparivanje s Insightom 1](../images/Insight_Pairing1.png)
+
+* Na telefonu dodirnite serijski broj pumpe na popisu Bluetooth uređaja. Ako Android traži da potvrdite uparivanje, dodirnite **Upari**.
     
-    * U [Konfiguracija > Pumpa](#Config-Builder-pump) odaberite karticu **Accu-Chek Insight**. Samo jedna pumpa može biti aktivna u isto vrijeme.
+    ![Snimka zaslona: uparivanje s Insightom 2](../images/Insight_Pairing2.png)
+
+* Pumpa i telefon prikazuju kod. Provjerite jesu li kodovi na oba uređaja isti. Potvrdite na pumpi i na telefonu dodirnite **Da**. (Dodirnite **Ne** ako se kodovi ne podudaraju.)
     
-       ![Konfiguracija > Pumpa s dodatkom Accu-Chek Insight](../images/v4/Configuration/configuration_pump_list_1.png)
+    ![Snimka zaslona: uparivanje s Insightom 3](../images/Insight_Pairing3.png)
+
+* Telefon prikazuje **Uparivanje dovršeno**. Dodirnite **Izlaz** za povratak na zaslon pumpe.
     
-       Kada je odabrana, kartica **Accu-Chek Insight** prikazuje dva gumba, **Postavke** i **Otvori dodatak**:
+    ![Snimka zaslona: uparivanje s Insightom 4](../images/Insight_Pairing4.png)
+
+* Da provjerite je li sve u redu, pogledajte zaslon pumpe (**Upravljanje → Pumpa**). Kada je pumpa uparena, zaslon prikazuje podatke o pumpi, npr. **Serijski broj**, **Datum proizvodnje**, **Verzija izdanja softvera** i **Bluetooth adresa**.
     
-       ![Dodatak Accu-Chek Insight odabran u Konfiguracija > Pumpa](../images/v4/Pumps/accu_chek_insight_enabled.png)
-    
-       **Postavke** otvara postavke upravljačkog programa Accu-Chek Insight (pogledajte [Postavke u AAPS-u](#Accu-Chek-Insight-Pump-settings-in-aaps)).
-    
-       **Otvori dodatak** (ili **Upravljanje → Pumpa**) otvara zaslon pumpe Accu-Chek Insight. Prije uparivanja pumpe zaslon izgleda ovako:
-    
-       ![Zaslon pumpe Accu-Chek Insight prije uparivanja](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
-    
-    (accu-chek-insight-pairing)=
-    ### Uparivanje
-    
-    * Na zaslonu pumpe dodirnite **Uparivanje s Insightom**. Otvara se čarobnjak za uparivanje i traži Bluetooth uređaje u blizini (gornji dio slike ispod).
-    * Na pumpi Insight idite na **Menu** > **Settings** > **Communication** > **Add Device**. Pumpa prikazuje sljedeći zaslon (donji dio slike ispod) sa serijskim brojem pumpe.
-    
-       ![Snimka zaslona: uparivanje s Insightom 1](../images/Insight_Pairing1.png)
-    
-    * Na telefonu dodirnite serijski broj pumpe na popisu Bluetooth uređaja. Ako Android traži da potvrdite uparivanje, dodirnite **Upari**.
-    
-       ![Snimka zaslona: uparivanje s Insightom 2](../images/Insight_Pairing2.png)
-    
-    * Pumpa i telefon prikazuju kod. Provjerite jesu li kodovi na oba uređaja isti. Potvrdite na pumpi i na telefonu dodirnite **Da**. (Dodirnite **Ne** ako se kodovi ne podudaraju.)
-    
-       ![Snimka zaslona: uparivanje s Insightom 3](../images/Insight_Pairing3.png)
-    
-    * Telefon prikazuje **Uparivanje dovršeno**. Dodirnite **Izlaz** za povratak na zaslon pumpe.
-    
-       ![Snimka zaslona: uparivanje s Insightom 4](../images/Insight_Pairing4.png)
-    
-    * Da provjerite je li sve u redu, pogledajte zaslon pumpe (**Upravljanje → Pumpa**). Kada je pumpa uparena, zaslon prikazuje podatke o pumpi, npr. **Serijski broj**, **Datum proizvodnje**, **Verzija izdanja softvera** i **Bluetooth adresa**.
-    
-       ![Snimka zaslona: podaci o uparivanju s Insightom](../images/Insight_PairingInformation.png)
-    
-       ```{admonition} Starija snimka zaslona
-       :class: note
-       Osim gornjeg dijela prve slike, gornje snimke zaslona uparivanja potječu iz starije verzije **AAPS-a** i u **AAPS-u** 4 mogu izgledati drugačije.
-       ```
-    
-    * Za uklanjanje uparivanja dodirnite **Raspari** na zaslonu pumpe i potvrdite **Resetirati podatke o uparivanju?**. Tada se ponovno pojavljuje gumb **Uparivanje s Insightom**.
-    
-    Napomena: između pumpe i telefona ne postoji stalna veza. **AAPS** se spaja samo kada je potrebno (na primjer za postavljanje privremene bazalne stope, davanje bolusa ili čitanje povijesti pumpe). Inače bi se baterije telefona i pumpe praznile prebrzo.
-    
-    (Accu-Chek-Insight-Pump-settings-in-aaps)=
-    ## Postavke u AAPS-u
-    
-    Postavke otvorite gumbom **Postavke** na kartici **Accu-Chek Insight** u **Konfiguracija** > **Pumpa** ili ikonom zupčanika u gornjem desnom kutu zaslona pumpe.
-    
-    ![Postavke upravljačkog programa Accu-Chek Insight](../images/v4/Pumps/accu_chek_insight_settings.png)
-    
-    U postavkama Insighta u **AAPS-u** možete uključiti sljedeće opcije:
-    
-    * **Bilježi promjene spremnika**: automatski bilježi promjenu spremnika s inzulinom kada promijenite spremnik u pumpi.
-    
-    * **Bilježi promjene cijevi**: dodaje bilješku u bazu podataka **AAPS-a** kada na pumpi pokrenete program „tube filling” (punjenje cijevi).
-    
-    * **Bilježi promjene mjesta primjene**: dodaje bilješku u bazu podataka **AAPS-a** kada na pumpi pokrenete program „cannula filling” (punjenje kanile). **Napomena: promjena mjesta primjene resetira i Autosens.**
-    
-    * **Bilježi zamjene baterije**: bilježi zamjenu baterije kada u pumpu stavite novu bateriju.
-    
-    * **Bilježi promjene načina rada**: dodaje bilješku u bazu podataka **AAPS-a** svaki put kada pokrenete, zaustavite ili pauzirate pumpu.
-    
-    * **Bilježi upozorenja**: dodaje bilješku u bazu podataka **AAPS-a** svaki put kada pumpa javi upozorenje (osim podsjetnika, bolusa i otkazivanja TBR-a, koji se ne bilježe).
-    
-    * **Omogući emulaciju TBR-a**: pumpa Insight može postaviti privremene bazalne stope (TBR) samo do 250 %. Da se zaobiđe ta granica, emulacija TBR-a kaže pumpi da isporuči produženi bolus za dodatni inzulin ako je zatražen TBR veći od 250 %.
-    
-      **Napomena: koristite samo jedan produženi bolus odjednom. Više produženih bolusa u isto vrijeme može uzrokovati pogreške.**
-    
-    * **Onemogući vibraciju pri ručnom bolusu**: pumpa Insight neće vibrirati kada isporučuje ručni bolus (ili produženi bolus). Dostupno samo s firmwareom Insighta 3.x.
-    
-    * **Onemogući vibraciju pri automatskom bolusu**: pumpa Insight neće vibrirati kada isporučuje automatski bolus (SMB ili privremeni bazal s emulacijom TBR-a). Dostupno samo s firmwareom Insighta 3.x.
-    
-    * **Min. trajanje oporavka veze [s]** i **Maks. trajanje oporavka veze [s]**: koliko dugo **AAPS** čeka prije novog pokušaja nakon neuspjelog pokušaja spajanja. Možete odabrati od 0 do 20 sekundi. Ako imate problema s vezom, odaberite dulje vrijeme čekanja.
-        <br><br>Primjer za min. trajanje oporavka veze = 5 i maks. trajanje oporavka veze = 20
-        <br><br>nema veze -> čekaj <b>5</b> s.
-          <br>  novi pokušaj -> nema veze -> čekaj <b>6</b> s.
-          <br>  novi pokušaj -> nema veze -> čekaj <b>7</b> s.
-          <br>  novi pokušaj -> nema veze -> čekaj <b>8</b> s.
-          <br>...
-          <br>novi pokušaj -> nema veze -> čekaj <b>20</b> s.
-          <br>novi pokušaj -> nema veze -> čekaj <b>20</b> s.
-          <br>...
-    
-    * **Odgoda odspajanja [s]**: koliko dugo (u sekundama) **AAPS** čeka prije odspajanja od pumpe nakon završene radnje. Možete odabrati od 0 do 15 sekundi. Zadana vrijednost je 5 sekundi.
-    
-    Za razdoblja kada je pumpa bila zaustavljena **AAPS** bilježi privremenu bazalnu stopu od 0 %.
-    
-    ### Zaslon pumpe
-    
-    Zaslon pumpe Accu-Chek Insight (**Upravljanje → Pumpa**) prikazuje trenutno stanje pumpe, na primjer **Status**, **Zadnje spajanje**, **Način rada**, **Baterija**, **Razina spremnika**, današnje ukupne dnevne doze (**TDD bolus**, **TDD bazal**), bazalne stope i zadnji bolus. Kada je pumpa uparena, ima ove gumbe:
-    
-    * **Osvježi**: osvježava stanje pumpe.
-    * **Omogući obavijest o kraju TBR-a (postavka pumpe)** / **Onemogući obavijest o kraju TBR-a (postavka pumpe)**: standardna pumpa Insight oglašava alarm kada TBR završi. Ovaj gumb uključuje ili isključuje taj alarm bez potrebe za softverom za konfiguraciju.
-    * **Raspari**: uklanja uparivanje s pumpom (pogledajte [Uparivanje](#accu-chek-insight-pairing)).
-    
-    ![Snimka zaslona: status Insighta](../images/Insight_Status2.png)
-    
-    ```{admonition} Starija snimka zaslona
-    :class: note
-    Gornja snimka zaslona potječe iz starije verzije **AAPS-a**. U **AAPS-u** 4 zaslon pumpe izgleda drugačije i ima i gumb **Raspari**.
-    
+    ![Snimka zaslona: podaci o uparivanju s Insightom](../images/Insight_PairingInformation.png)
+
+```{note}
+   **Starija snimka zaslona**
+
+   Osim gornjeg dijela prve slike, gornje snimke zaslona uparivanja potječu iz starije verzije **AAPS-a** i u **AAPS-u** 4 mogu izgledati drugačije.
+   ```
+
+* Za uklanjanje uparivanja dodirnite **Raspari** na zaslonu pumpe i potvrdite **Resetirati podatke o uparivanju?**. Tada se ponovno pojavljuje gumb **Uparivanje s Insightom**.
+
+Napomena: između pumpe i telefona ne postoji stalna veza. **AAPS** se spaja samo kada je potrebno (na primjer za postavljanje privremene bazalne stope, davanje bolusa ili čitanje povijesti pumpe). Inače bi se baterije telefona i pumpe praznile prebrzo.
+
+(Accu-Chek-Insight-Pump-settings-in-aaps)=
+## Postavke u AAPS-u
+
+Postavke otvorite gumbom **Postavke** na kartici **Accu-Chek Insight** u **Konfiguracija** > **Pumpa** ili ikonom zupčanika u gornjem desnom kutu zaslona pumpe.
+
+![Postavke upravljačkog programa Accu-Chek Insight](../images/v4/Pumps/accu_chek_insight_settings.png)
+
+U postavkama Insighta u **AAPS-u** možete uključiti sljedeće opcije:
+
+* **Bilježi promjene spremnika**: automatski bilježi promjenu spremnika s inzulinom kada promijenite spremnik u pumpi.
+
+* **Bilježi promjene cijevi**: dodaje bilješku u bazu podataka **AAPS-a** kada na pumpi pokrenete program „tube filling” (punjenje cijevi).
+
+* **Bilježi promjene mjesta primjene**: dodaje bilješku u bazu podataka **AAPS-a** kada na pumpi pokrenete program „cannula filling” (punjenje kanile). **Napomena: promjena mjesta primjene resetira i Autosens.**
+
+* **Bilježi zamjene baterije**: bilježi zamjenu baterije kada u pumpu stavite novu bateriju.
+
+* **Bilježi promjene načina rada**: dodaje bilješku u bazu podataka **AAPS-a** svaki put kada pokrenete, zaustavite ili pauzirate pumpu.
+
+* **Bilježi upozorenja**: dodaje bilješku u bazu podataka **AAPS-a** svaki put kada pumpa javi upozorenje (osim podsjetnika, bolusa i otkazivanja TBR-a, koji se ne bilježe).
+
+* **Omogući emulaciju TBR-a**: pumpa Insight može postaviti privremene bazalne stope (TBR) samo do 250 %. Da se zaobiđe ta granica, emulacija TBR-a kaže pumpi da isporuči produženi bolus za dodatni inzulin ako je zatražen TBR veći od 250 %.
+
+  **Napomena: koristite samo jedan produženi bolus odjednom. Više produženih bolusa u isto vrijeme može uzrokovati pogreške.**
+
+* **Onemogući vibraciju pri ručnom bolusu**: pumpa Insight neće vibrirati kada isporučuje ručni bolus (ili produženi bolus). Dostupno samo s firmwareom Insighta 3.x.
+
+* **Onemogući vibraciju pri automatskom bolusu**: pumpa Insight neće vibrirati kada isporučuje automatski bolus (SMB ili privremeni bazal s emulacijom TBR-a). Dostupno samo s firmwareom Insighta 3.x.
+
+* **Min. trajanje oporavka veze [s]** i **Maks. trajanje oporavka veze [s]**: koliko dugo **AAPS** čeka prije novog pokušaja nakon neuspjelog pokušaja spajanja. Možete odabrati od 0 do 20 sekundi. Ako imate problema s vezom, odaberite dulje vrijeme čekanja.
+    <br><br>Primjer za min. trajanje oporavka veze = 5 i maks. trajanje oporavka veze = 20
+    <br><br>nema veze -> čekaj <b>5</b> s.
+      <br>  novi pokušaj -> nema veze -> čekaj <b>6</b> s.
+      <br>  novi pokušaj -> nema veze -> čekaj <b>7</b> s.
+      <br>  novi pokušaj -> nema veze -> čekaj <b>8</b> s.
+      <br>...
+      <br>novi pokušaj -> nema veze -> čekaj <b>20</b> s.
+      <br>novi pokušaj -> nema veze -> čekaj <b>20</b> s.
+      <br>...
+
+* **Odgoda odspajanja [s]**: koliko dugo (u sekundama) **AAPS** čeka prije odspajanja od pumpe nakon završene radnje. Možete odabrati od 0 do 15 sekundi. Zadana vrijednost je 5 sekundi.
+
+Za razdoblja kada je pumpa bila zaustavljena **AAPS** bilježi privremenu bazalnu stopu od 0 %.
+
+### Zaslon pumpe
+
+Zaslon pumpe Accu-Chek Insight (**Upravljanje → Pumpa**) prikazuje trenutno stanje pumpe, na primjer **Status**, **Zadnje spajanje**, **Način rada**, **Baterija**, **Razina spremnika**, današnje ukupne dnevne doze (**TDD bolus**, **TDD bazal**), bazalne stope i zadnji bolus. Kada je pumpa uparena, ima ove gumbe:
+
+* **Osvježi**: osvježava stanje pumpe.
+* **Omogući obavijest o kraju TBR-a (postavka pumpe)** / **Onemogući obavijest o kraju TBR-a (postavka pumpe)**: standardna pumpa Insight oglašava alarm kada TBR završi. Ovaj gumb uključuje ili isključuje taj alarm bez potrebe za softverom za konfiguraciju.
+* **Raspari**: uklanja uparivanje s pumpom (pogledajte [Uparivanje](#accu-chek-insight-pairing)).
+
+![Snimka zaslona: status Insighta](../images/Insight_Status2.png)
+
+```{note}
+**Starija snimka zaslona**
+
+Gornja snimka zaslona potječe iz starije verzije **AAPS-a**. U **AAPS-u** 4 zaslon pumpe izgleda drugačije i ima i gumb **Raspari**.
+```
 
 ## Postavke u pumpi
 

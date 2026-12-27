@@ -69,6 +69,7 @@ Este módulo não pode ser desativado, porque é uma parte central do **AAPS**.
 Veja [O seu perfil AAPS](../SettingUpAaps/YourAapsProfile.md) para perceber o básico do que vai dentro do seu **Perfil**.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insulina
 

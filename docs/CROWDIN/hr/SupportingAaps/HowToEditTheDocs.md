@@ -156,7 +156,9 @@ Slike se nalaze u mapi images za engleski jezik, a Crowdin ih automatski prenosi
 
 Slike trenutačno ne prevodimo: slike trebaju sadržavati **što manje teksta** kako bi bile razumljive i čitateljima koji ne govore engleski.
 
-(make-a-PR-image-size)= Koristite razumnu veličinu slika, koje moraju biti čitljive na računalu, tabletu i mobitelu.
+(make-a-PR-image-size)=
+
+Koristite razumnu veličinu slika, koje moraju biti čitljive na računalu, tabletu i mobitelu.
 
 - Snimke zaslona web stranica trebaju biti široke najviše **1050 piksela**.
 - Dijagrami tijeka procesa trebaju biti široki najviše **1050 piksela**.
@@ -191,6 +193,8 @@ Zato je dobra praksa započeti nazivom datoteke, a zatim dodati naziv reference 
 
 Koristite samo mala slova i riječi spajajte crticom.
 
+Nakon imenovane reference ostavite prazan redak. Bez njega Crowdin može spojiti referencu sa sljedećim retkom, pa poveznica ne radi na prevedenim stranicama. Ako na istom mjestu trebate dvije reference, i između njih stavite prazan redak.
+
 Zatim tu referencu povežite u tekstu koji pišete pomoću sljedeće vrste poveznice.
 
 - Unutarnje poveznice na imenovane reference u tekstu: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Osim toga, možete dodati sklopive napomene s detaljnim informacijama, tako da k
 
 #### Napomene
 
-    ```{admonition} Naslov napomene
-    :class: note
+Napomenu napišite ovako:
+
+    ```{note}
+    **Naslov napomene**
+    
     Ovo je napomena.
     ```
     
 
-```{admonition} Naslov napomene :class: note Ovo je napomena.
+Izgleda ovako:
 
-    <br />#### Upozorenja
-    
-    ````
-    ```{admonition} Upozorenje
-    :class: warning
-    Ovo je upozorenje.
-    
+```{note}
+**Naslov napomene**
 
-    ```{admonition} Naslov upozorenja
-    :class: warning
+Ovo je napomena.
+```
+
+#### Upozorenja
+
+Upozorenje napišite ovako:
+
+    ```{warning}
+    **Naslov upozorenja**
+    
     Ovo je upozorenje.
     ```
     
-    #### Sklopive napomene
-    
-    
 
-    {admonition} dodatno detaljno štivo za zainteresirane čitatelje
+Izgleda ovako:
+
+```{warning}
+**Naslov upozorenja**
+
+Ovo je upozorenje.
+```
+
+Možete koristiti i `{tip}`, `{important}` i `{danger}`.
+
+Naslov stavite podebljan u prvi redak unutar okvira, a ne u redak s obrnutim navodnicima. Na nekim starijim stranicama Crowdin pokvari okvir kojem je naslov pokraj obrnutih navodnika, pa prevedena stranica izgubi svoj izgled.
+
+#### Sklopive napomene
+
+Sklopivu napomenu napišite ovako:
+
+    ```{admonition} dodatno detaljno štivo za zainteresirane čitatelje
     :class: dropdown
     
     Ova napomena je sklopljena,
     što znači da ovdje možete dodati dulji sadržaj,
     a da on ne zauzima previše mjesta na stranici.
+    ```
     
 
-````
-
-```{admonition} dodatno detaljno štivo za zainteresirane čitatelje :class: dropdown Ova napomena je sklopljena, što znači da ovdje možete dodati dulji sadržaj, a da on ne zauzima previše mjesta na stranici.
-
-```
+Ne koristite sklopivu napomenu na starijoj stranici ako nakon toga ne provjerite prevedenu stranicu.
 
 ## Tablice
 

@@ -175,7 +175,9 @@ Tlačítkem **Klonovat** na řádku **2** můžete vytvořit kopii **Přepnutí 
 
 Tato karta ukazuje všechny poznámky a záznamy péče zaznamenané v **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Režim smyčky
 
 ![Režim smyčky](../images/Maintenance/TreatmentsView6.png)

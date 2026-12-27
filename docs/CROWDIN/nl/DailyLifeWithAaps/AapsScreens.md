@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Het hoofdscherm
 
@@ -58,7 +60,9 @@ De kleur van de BG-waarde toont de stand ten opzichte van het ingestelde [bereik
 
 ![BG-cirkel binnen bereik, groen](../images/main/Home_Delta.png) ![BG-cirkel boven bereik, geel](../images/main/Home_Delta_high.png) ![BG-cirkel onder bereik, rood](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Loop status
 
@@ -137,31 +141,37 @@ Pomp ontkoppeld — de resterende tijd staat in de pil. De behandelknoppen blijv
 
 Na elke keuze is een bevestiging nodig.
 
-```{admonition} Alarm: de pomp heeft de tijdelijke nul-basaalstand niet geaccepteerd :class: warning Als de pomp ontkoppeld is, houdt **AAPS** een tijdelijke basaalstand van nul op de pomp, en stelt die opnieuw in als hij ontbreekt. Als dit na 10 minuten nog steeds mislukt, geeft **AAPS** een urgent alarm: *"De pomp heeft de tijdelijke nul-basaalstand niet geaccepteerd. Mogelijk wordt er nog steeds basale insuline afgegeven. Controleer de pomp."* Het alarm wordt elke 15 minuten herhaald, totdat de tijdelijke basaalstand van nul is ingesteld of de ontkoppeling eindigt. Als je dit ziet, controleer dan je pomp: misschien geeft hij nog basale insuline, ook al toont **AAPS** hem als ontkoppeld.
+```{warning}
+**Alarm: de pomp heeft de tijdelijke nul-basaalstand niet geaccepteerd**
 
-    <br />Let op: welke modi je kunt kiezen hangt af van je voortgang in de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md). Closed loop en LGS komen pas beschikbaar als je de leerdoelen voltooit.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### BG-waarschuwingsteken
-    
-    Als **AAPS** een probleem ziet met de BG-waarden die het ontvangt, verschijnt in de onderste balk van het hoofdscherm een snelkoppeling naar je BG-bron (met de naam van de bron, bijvoorbeeld **xDrip+ BG**), met een rood waarschuwingsbadge. Tik erop om het [BG-bronscherm](#aaps-screens-bg-source) te openen.
-    
-    ##### Dubbele BG-gegevens
-    
-    Het rode waarschuwingsteken betekent dat je meteen in actie moet komen: je ontvangt **dubbele BG-gegevens**, en daardoor kan de loop zijn werk niet goed doen. **AAPS** kan je BG-trend niet betrouwbaar berekenen uit dubbele waarden, en stopt daarom met corrigeren.
-    
-    Als je loop gesloten was, zet **AAPS** hem in de modus [Stop bij laag (LGS)](#KeyAapsFeatures-LGS): de pijl rond de BG-cirkel wordt paars en de pil toont **LGS**.
-    
-      ![Dubbele BG-gegevens: LGS-looppictogram en de snelkoppeling naar de BG-bron met een rode waarschuwingsbadge](../images/bg_warn_red.png)
-    
-    Tik op de BG-cirkel: de kaart **Beperkingen** bovenaan vertelt je waarom: "BgQualityCheck: LGS-modus als gevolg van dubbele waarden in de BG-bron".
-    
-      ![Dialoogvenster Bedrijfsmodus: LGS door dubbele waarden](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Je loop draait in Stop bij laag
-    :class: note
-    Je loop blijft draaien, maar alleen om je tegen lage waarden te beschermen: **AAPS** kan je basaal nog verlagen of stoppen, maar geeft geen correctie-insuline totdat je dit probleem hebt opgelost!
-    
+Als de pomp ontkoppeld is, houdt **AAPS** een tijdelijke basaalstand van nul op de pomp, en stelt die opnieuw in als hij ontbreekt. Als dit na 10 minuten nog steeds mislukt, geeft **AAPS** een urgent alarm: *"De pomp heeft de tijdelijke nul-basaalstand niet geaccepteerd. Mogelijk wordt er nog steeds basale insuline afgegeven. Controleer de pomp."* Het alarm wordt elke 15 minuten herhaald, totdat de tijdelijke basaalstand van nul is ingesteld of de ontkoppeling eindigt. Als je dit ziet, controleer dan je pomp: misschien geeft hij nog basale insuline, ook al toont **AAPS** hem als ontkoppeld.
+```
+
+Let op: welke modi je kunt kiezen hangt af van je voortgang in de [leerdoelen](../SettingUpAaps/CompletingTheObjectives.md). Closed loop en LGS komen pas beschikbaar als je de leerdoelen voltooit.
+
+(aaps-screens-bg-warning-sign)=
+
+#### BG-waarschuwingsteken
+
+Als **AAPS** een probleem ziet met de BG-waarden die het ontvangt, verschijnt in de onderste balk van het hoofdscherm een snelkoppeling naar je BG-bron (met de naam van de bron, bijvoorbeeld **xDrip+ BG**), met een rood waarschuwingsbadge. Tik erop om het [BG-bronscherm](#aaps-screens-bg-source) te openen.
+
+##### Dubbele BG-gegevens
+
+Het rode waarschuwingsteken betekent dat je meteen in actie moet komen: je ontvangt **dubbele BG-gegevens**, en daardoor kan de loop zijn werk niet goed doen. **AAPS** kan je BG-trend niet betrouwbaar berekenen uit dubbele waarden, en stopt daarom met corrigeren.
+
+Als je loop gesloten was, zet **AAPS** hem in de modus [Stop bij laag (LGS)](#KeyAapsFeatures-LGS): de pijl rond de BG-cirkel wordt paars en de pil toont **LGS**.
+
+![Dubbele BG-gegevens: LGS-looppictogram en de snelkoppeling naar de BG-bron met een rode waarschuwingsbadge](../images/bg_warn_red.png)
+
+Tik op de BG-cirkel: de kaart **Beperkingen** bovenaan vertelt je waarom: "BgQualityCheck: LGS-modus als gevolg van dubbele waarden in de BG-bron".
+
+![Dialoogvenster Bedrijfsmodus: LGS door dubbele waarden](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Je loop draait in Stop bij laag**
+
+Je loop blijft draaien, maar alleen om je tegen lage waarden te beschermen: **AAPS** kan je basaal nog verlagen of stoppen, maar geeft geen correctie-insuline totdat je dit probleem hebt opgelost!
+```
 
 Je moet uitzoeken waarom je dubbele BG-waarden krijgt:
 
@@ -179,9 +189,11 @@ Maar als er veel dubbele waarden zijn, kan het makkelijker zijn om
 * zet je database terug in het onderhoudsmenu en
 * [importeer je instellingen](../Maintenance/ExportImportSettings.md) opnieuw
 
-    {admonition} Zet zelf terug naar Closed loop
-    :class: important
-    **AAPS** gaat niet vanzelf terug naar **Closed loop** als de dubbele waarden weg zijn. Tik op de BG-cirkel op het hoofdscherm en selecteer weer **Closed loop**.
+```{important}
+**Zet zelf terug naar Closed loop**
+
+**AAPS** gaat niet vanzelf terug naar **Closed loop** als de dubbele waarden weg zijn. Tik op de BG-cirkel op het hoofdscherm en selecteer weer **Closed loop**.
+```
 
 ##### Vlakke BG-gegevens
 
@@ -451,7 +463,9 @@ De **dunne gele** lijn is de insuline activiteit.
 
 Het is gebaseerd op de verwachte daling in BG, alleen veroorzaakt door de aanwezige insuline, alsof er geen andere invloeden (zoals koolhydraten) aanwezig zijn.
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Sectie E - Extra grafieken
 
@@ -623,7 +637,9 @@ Tik op de bubbel om het paneel **Notificatie** te openen. Bij elk bericht staat 
 
 ![Notificatiepaneel met één bericht en de knop Negeren](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Bolus calculator
 

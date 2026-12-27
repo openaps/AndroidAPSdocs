@@ -92,20 +92,25 @@ Skjermen har tre deler:
 
 Når du velger et kort, lastes **målet** og **varigheten** inn i redigeringsfeltet.
 
-```{admonition} Innebygde og egendefinerte forhåndsinnstillinger :class: note De innebygde forhåndsinnstillingene — **Spise snart**, **Aktivitet** og **Hypo** — finnes alltid og **kan ikke slettes** (men du kan endre verdiene deres og lagre). Forhåndsinnstillinger du lager selv, er **egendefinerte** og kan redigeres eller slettes fritt.
+```{note}
+**Innebygde og egendefinerte forhåndsinnstillinger**
 
-    <br />### Aktivere et midlertidig mål
-    
-    Sveip til forhåndsinnstillingen du vil bruke (verdiene lastes inn i redigeringsfeltet), juster eventuelt **målet**/**varigheten** i redigeringsfeltet, og trykk så på **▶ Aktiver**. En bekreftelse viser nøyaktig mål, varighet og årsak før noe starter:
-    
-    ![Bekreftelse av aktivering](../images/v4/TempTarget/TempTarget8.png)
-    
-    Når du har bekreftet, starter det midlertidige målet med en gang (eller på tidspunktet du valgte i **Aktivering**), og det varer i den valgte **varigheten**.
-    
-    ```{admonition} Å endre tallene gjelder bare én gang — forhåndsinnstillingen endres ikke
-    :class: important
-    **Målet** og **varigheten** i redigeringsfeltet er verdiene **Aktiver** vil bruke *nå*. Hvis du endrer dem, er endringen **midlertidig**: den gjelder bare denne aktiveringen og **endrer ikke den lagrede forhåndsinnstillingen**. Slik kan du «justere og aktivere» et midlertidig mål én gang (for eksempel aktivere *Aktivitet* med et litt annet mål i dag) uten å endre forhåndsinnstillingen permanent.
-    
+De innebygde forhåndsinnstillingene — **Spise snart**, **Aktivitet** og **Hypo** — finnes alltid og **kan ikke slettes** (men du kan endre verdiene deres og lagre). Forhåndsinnstillinger du lager selv, er **egendefinerte** og kan redigeres eller slettes fritt.
+```
+
+### Aktivere et midlertidig mål
+
+Sveip til forhåndsinnstillingen du vil bruke (verdiene lastes inn i redigeringsfeltet), juster eventuelt **målet**/**varigheten** i redigeringsfeltet, og trykk så på **▶ Aktiver**. En bekreftelse viser nøyaktig mål, varighet og årsak før noe starter:
+
+![Bekreftelse av aktivering](../images/v4/TempTarget/TempTarget8.png)
+
+Når du har bekreftet, starter det midlertidige målet med en gang (eller på tidspunktet du valgte i **Aktivering**), og det varer i den valgte **varigheten**.
+
+```{important}
+**Å endre tallene gjelder bare én gang — forhåndsinnstillingen endres ikke**
+
+**Målet** og **varigheten** i redigeringsfeltet er verdiene **Aktiver** vil bruke *nå*. Hvis du endrer dem, er endringen **midlertidig**: den gjelder bare denne aktiveringen og **endrer ikke den lagrede forhåndsinnstillingen**. Slik kan du «justere og aktivere» et midlertidig mål én gang (for eksempel aktivere *Aktivitet* med et litt annet mål i dag) uten å endre forhåndsinnstillingen permanent.
+```
 
 ### Lagre endringer i en forhåndsinnstilling
 
@@ -154,13 +159,17 @@ Det raskeste er å trykke på **målbrikken** på hovedskjermen (den viser målo
 
 Dette åpner skjermen **Midlertidig mål** som er beskrevet ovenfor — sveip til en forhåndsinnstilling og trykk på **▶ Aktiver**. Du når den samme skjermen også via **Administrer** → **Midlertidig mål**.
 
-(TempTargets-carbs-dialog)= Når du registrerer karbohydrater, trenger du ikke å åpne skjermen **Midlertidig mål** i det hele tatt: **Karbo-dialogen** (**Behandlinger** → **Karbo**) har bryterne **Start midlertidig mål Hypo**, **Start midlertidig mål Spise snart** og **Start midlertidig mål Aktivitet** øverst. Slå på én av dem, så aktiveres den tilhørende forhåndsinnstillingen sammen med karbohydratregistreringen:
+(TempTargets-carbs-dialog)=
+
+Når du registrerer karbohydrater, trenger du ikke å åpne skjermen **Midlertidig mål** i det hele tatt: **Karbo-dialogen** (**Behandlinger** → **Karbo**) har bryterne **Start midlertidig mål Hypo**, **Start midlertidig mål Spise snart** og **Start midlertidig mål Aktivitet** øverst. Slå på én av dem, så aktiveres den tilhørende forhåndsinnstillingen sammen med karbohydratregistreringen:
 
 ![Brytere for midlertidig mål i Karbo-dialogen](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatisk midlertidig mål Hypo
-    :class: note
-    Hvis du åpner **Karbo-dialogen** mens glukosen din er under 72 mg/dL (4 mmol/L), velger **AAPS** bryteren **Start midlertidig mål Hypo** for deg på forhånd (med mindre et høyere midlertidig mål med lengre gjenstående varighet allerede kjører).
+```{note}
+**Automatisk midlertidig mål Hypo**
+
+Hvis du åpner **Karbo-dialogen** mens glukosen din er under 72 mg/dL (4 mmol/L), velger **AAPS** bryteren **Start midlertidig mål Hypo** for deg på forhånd (med mindre et høyere midlertidig mål med lengre gjenstående varighet allerede kjører).
+```
 
 (TempTargets-change-preset-defaults)=
 

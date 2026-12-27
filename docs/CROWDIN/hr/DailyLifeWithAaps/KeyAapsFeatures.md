@@ -48,7 +48,9 @@ Zatvorena petlja radi unutar brojnih sigurnosnih granica koje se mogu postaviti 
 
 Zatvorena petlja moguća je samo ako ste na **[Cilju 7](#objectives-objective7)** ili višem i koristite podržanu pumpu.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Nakon odabira, njegove **Postavke** sadrže postavke OpenAPS SMB i dodatnu skupi
 - **Maks. proširenje raspona SMB-a**: koliko puta smije biti premašena uobičajena granica veličine SMB-a ([maks. minuta bazala](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), zadano 30 minuta). Zadana vrijednost 1 ništa ne mijenja; moguće je do 5. Ovu eksperimentalnu vrijednost povećavajte polako i oprezno.
 - **Prag IOB-a u postocima**: postotak maksimalnog IOB-a iznad kojeg se SMB-ovi onemogućuju.
 
-    {admonition} Samo za iskusne korisnike
-    :class: danger
-    Sa zadanim vrijednostima Auto ISF ništa ne mijenja. Svaka vrijednost koju povećate čini **AAPS** agresivnijim. Mijenjajte jednu po jednu vrijednost, u malim koracima, i pratite rezultat nekoliko dana. Budite izuzetno oprezni s vrijednošću **AutoISF max** iznad 2,5.
+```{danger}
+**Samo za iskusne korisnike**
+
+Sa zadanim vrijednostima Auto ISF ništa ne mijenja. Svaka vrijednost koju povećate čini **AAPS** agresivnijim. Mijenjajte jednu po jednu vrijednost, u malim koracima, i pratite rezultat nekoliko dana. Budite izuzetno oprezni s vrijednošću **AutoISF max** iznad 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

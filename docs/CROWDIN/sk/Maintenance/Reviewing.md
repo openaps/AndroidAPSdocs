@@ -175,7 +175,9 @@ Tlačidlom **Klonovať** v riadku **2** môžete vytvoriť kópiu **Prepnutia pr
 
 Táto karta ukazuje všetky poznámky a záznamy v Starostlivosti zaznamenané v **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Režim prevádzky
 
 ![Režim prevádzky](../images/Maintenance/TreatmentsView6.png)

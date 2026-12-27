@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Lansare rapidă (bara de acțiuni rapide din vederea de ansamblu)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Bara QuickLaunch
 
 **Lansare rapidă** este mica **bară de acțiuni rapide** care plutește în partea de jos a vederii de ansamblu **AAPS**, chiar deasupra navigării de jos. Este un rând personalizabil de butoane cu o singură apăsare: dumneavoastră decideți ce acțiuni conține și în ce ordine, astfel încât lucrurile pe care le faceți cel mai des să fie mereu la o apăsare distanță pe ecranul principal.
 

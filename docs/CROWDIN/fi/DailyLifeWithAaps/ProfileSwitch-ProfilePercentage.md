@@ -18,35 +18,42 @@ Miksi käyttää **profiilin prosenttiosuutta** tilapäisen basaalin säädön s
 
 Tarvitset vähintään yhden tallennetun **profiilin**. **Profiilin prosenttiosuus** otetaan aina käyttöön **profiilin vaihdolla**: aktivoit **profiilin** uudelleen, tällä kertaa prosenttiosuuden kanssa.
 
-```{admonition} Tuletko AAPS 3:sta? :class: note Pitkä painallus profiilin nimeen ei enää avaa profiilin vaihdon valintaikkunaa. **Napauta** profiilin nimeä ja napauta sitten oikeassa alakulmassa olevaa pyöreää **▶**-painiketta: se avaa samat asetukset (prosenttiosuus, kesto, Aktiivisuus-TT).
+```{note}
+**Tuletko AAPS 3:sta?**
 
-    <br />1. **Napauta profiilin nimeä** päänäkymässä (tähtikuvakkeen vieressä). [Profiili-näkymä](#ProfileSwitch-manage-v4) avautuu käytössä olevan **profiilin** kortin kohdalta, ja kortissa on merkintä **AKTIIVINEN**.
+Pitkä painallus profiilin nimeen ei enää avaa profiilin vaihdon valintaikkunaa. **Napauta** profiilin nimeä ja napauta sitten oikeassa alakulmassa olevaa pyöreää **▶**-painiketta: se avaa samat asetukset (prosenttiosuus, kesto, Aktiivisuus-TT).
+```
+
+1. **Napauta profiilin nimeä** päänäkymässä (tähtikuvakkeen vieressä). [Profiili-näkymä](#ProfileSwitch-manage-v4) avautuu käytössä olevan **profiilin** kortin kohdalta, ja kortissa on merkintä **AKTIIVINEN**.
     
-       ![Napauta profiilin nimeä päänäkymässä avataksesi Profile-näkymän](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Napauta profiilin nimeä päänäkymässä avataksesi Profile-näkymän](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Jos haluat pitää saman **profiilin**, jätä **AKTIIVINEN**-kortti valituksi. Jos haluat samalla vaihtaa **profiilia**, pyyhkäise toiseen korttiin.
+
+3. Napauta oikeassa alakulmassa olevaa pyöreää **▶**-painiketta (**Aktivoi**). **Aktivoi**-näkymä avautuu.
+4. Aseta **Prosenttiosuus** painikkeilla **−** / **+** (5 %:n askelin) tai kirjoita se (30–250 %). Kenttä alkaa aina arvosta **100 %**: se ei näytä tällä hetkellä käytössä olevaa prosenttiosuutta. Syötä esimerkiksi **80**, jos haluat 20 % vähemmän insuliinia, tai **120**, jos haluat 20 % enemmän.
+5. Aseta **Kesto** minuutteina:
     
-    2. Jos haluat pitää saman **profiilin**, jätä **AKTIIVINEN**-kortti valituksi. Jos haluat samalla vaihtaa **profiilia**, pyyhkäise toiseen korttiin.
-    3. Napauta oikeassa alakulmassa olevaa pyöreää **▶**-painiketta (**Aktivoi**). **Aktivoi**-näkymä avautuu.
-    4. Aseta **Prosenttiosuus** painikkeilla **−** / **+** (5 %:n askelin) tai kirjoita se (30–250 %). Kenttä alkaa aina arvosta **100 %**: se ei näytä tällä hetkellä käytössä olevaa prosenttiosuutta. Syötä esimerkiksi **80**, jos haluat 20 % vähemmän insuliinia, tai **120**, jos haluat 20 % enemmän.
-    5. Aseta **Kesto** minuutteina:
-       * **0** pitää uuden prosenttiosuuden voimassa, kunnes teet seuraavan **profiilin vaihdon**;
-       * mikä tahansa muu arvo päättää vaihdon tämän ajan kuluttua, ja **AAPS** palaa **profiiliin**, joka oli käytössä ennen vaihtoa.
+    - **0** pitää uuden prosenttiosuuden voimassa, kunnes teet seuraavan **profiilin vaihdon**;
+    - mikä tahansa muu arvo päättää vaihdon tämän ajan kuluttua, ja **AAPS** palaa **profiiliin**, joka oli käytössä ennen vaihtoa.
     
-       ![Aktivoi profiili -näkymä, asetuksena 80 % ja 60 minuuttia](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Aktivoi profiili -näkymä, asetuksena 80 % ja 60 minuuttia](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Napauta näkymän alareunassa **▶ Aktivoi**. Tarkista yhteenveto **Profiilin vaihto** -valintaikkunassa ja napauta **OK**.
     
-    6. Napauta näkymän alareunassa **▶ Aktivoi**. Tarkista yhteenveto **Profiilin vaihto** -valintaikkunassa ja napauta **OK**.
-    
-       ![Vahvistusikkuna – profiili, prosenttiosuus ja kesto](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Päänäkymässä profiilin nimen kohdalla näkyy nyt prosenttiosuus ja jäljellä oleva aika, esimerkiksi *Normal (80%) (59')*, ja nimi muuttuu keltaiseksi, kun kestollinen vaihto on käynnissä. Tähti merkitsee vaihdon glukoosikuvaajaan. Katso [päänäkymä](#aaps-screens-profile--target).
-    
-    ![Päänäkymä, kun 80 %:n profiilin vaihto on käynnissä](../images/v4/Profiles/profile_switch_running.png)
-    
-    Jos haluat **palata 100 %:iin** ennen kuin kesto päättyy, toista vaiheet ja pidä **Prosenttiosuus**-arvona 100 ja **Kesto**-arvona 0.
-    
-    ```{admonition} Prosenttiosuudet yhdellä napautuksella
-    :class: tip
-    Jos käytät usein samaa prosenttiosuutta (urheilu, sairaus), lisää [profiilin pikakuvake](#profile-shortcuts) pikatoimintopalkkiin tai luo [tilanne](Scenes.md). Molemmat ottavat profiilin käyttöön valmiiksi asetetulla prosenttiosuudella ja kestolla yhdellä napautuksella.
-    
+    ![Vahvistusikkuna – profiili, prosenttiosuus ja kesto](../images/v4/Profiles/profile_activate_confirm.png)
+
+Päänäkymässä profiilin nimen kohdalla näkyy nyt prosenttiosuus ja jäljellä oleva aika, esimerkiksi *Normal (80%) (59')*, ja nimi muuttuu keltaiseksi, kun kestollinen vaihto on käynnissä. Tähti merkitsee vaihdon glukoosikuvaajaan. Katso [päänäkymä](#aaps-screens-profile--target).
+
+![Päänäkymä, kun 80 %:n profiilin vaihto on käynnissä](../images/v4/Profiles/profile_switch_running.png)
+
+Jos haluat **palata 100 %:iin** ennen kuin kesto päättyy, toista vaiheet ja pidä **Prosenttiosuus**-arvona 100 ja **Kesto**-arvona 0.
+
+```{tip}
+**Prosenttiosuudet yhdellä napautuksella**
+
+Jos käytät usein samaa prosenttiosuutta (urheilu, sairaus), lisää [profiilin pikakuvake](#profile-shortcuts) pikatoimintopalkkiin tai luo [tilanne](Scenes.md). Molemmat ottavat profiilin käyttöön valmiiksi asetetulla prosenttiosuudella ja kestolla yhdellä napautuksella.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Alareunan painikkeet koskevat **valittua** profiilia: **➕ Lisää**, **✏️ 
 
 **⧉ Kloonaa** käyttää kahden neliön kuvaketta, jota käytetään usein *kopioinnille*, mutta mitään ei tarvitse liittää: kopio tehdään yhdellä kertaa. Vahvista *Kloonataanko profiili "Normal"?*, niin karusellin loppuun lisätään uusi profiili nimeltä *Normal kopio* (tai *Normal kopio 2*, jos nimi on jo käytössä). Se on valittuna ja valmiina painikkeelle **✏️ Muokkaa** (jossa voit myös nimetä sen uudelleen). Tämä ei ole sama asia kuin aiemman **profiilin vaihdon** kloonaaminen Hoitohistoria-näkymästä, mikä luo uuden profiilin, *johon prosenttiosuus ja ajansiirto on jo sovellettu*. Katso [Profiilin vaihdon säilyttäminen myöhempää käyttöä varten](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Näkyykö vain ▶ Aktivoi -painike?** Asetuksesi on suojattu, joten näkymä avautuu vain luku -tilassa. Napauta yläpalkin **✏️ kynää** ja syötä asetusten salasana. Katso [Asetusten suojaus lukitsee nyt myös hallintanäkymät](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Näkyykö vain ▶ Aktivoi -painike?** Asetuksesi on suojattu, joten näkymä avautuu vain luku -tilassa. Napauta yläpalkin **✏️ kynää** ja syötä asetusten salasana. Katso [Asetusten suojaus lukitsee nyt myös hallintanäkymät](#v4changes-read-only-management).
 
 ### Profiilien järjestyksen muuttaminen
 
@@ -96,14 +105,19 @@ Jos valitun prosenttiosuuden basaalitasot eivät sovi pumpullesi, yläreunaan tu
 
 Napauta **▶ Aktivoi** ja sitten vahvistusikkunassa **OK**. Käytössä olevan profiilin kortissa on tämän jälkeen **AKTIIVINEN**-merkintä.
 
-```{admonition} Pumppusi voi pyöristää basaalitasoja :class: note Jokainen pumppu voi antaa basaalia vain omin askelin (esimerkiksi 0,05 U/h), joten se pyöristää **profiilisi** tasot. **AAPS** käyttää sitten basaalia, jonka pumppu todella antaa, joten IOB ja TDD pysyvät oikeina. Jos pumppu antaa vuorokaudessa hieman enemmän tai vähemmän insuliinia kuin **profiilisi**, ilmoitus *"Pumpun basaaliprofiili päivitetty"* kertoo, kuinka paljon, esimerkiksi *"se antaa 10,00 U päivässä eikä 10,12 U"*.
+```{note}
+**Pumppusi voi pyöristää basaalitasoja**
+
+Jokainen pumppu voi antaa basaalia vain omin askelin (esimerkiksi 0,05 U/h), joten se pyöristää **profiilisi** tasot. **AAPS** käyttää sitten basaalia, jonka pumppu todella antaa, joten IOB ja TDD pysyvät oikeina. Jos pumppu antaa vuorokaudessa hieman enemmän tai vähemmän insuliinia kuin **profiilisi**, ilmoitus *"Pumpun basaaliprofiili päivitetty"* kertoo, kuinka paljon, esimerkiksi *"se antaa 10,00 U päivässä eikä 10,12 U"*.
 
 Jos pumppu ilmoittaa basaalin, joka poikkeaa paljon **profiilistasi**, **AAPS** pitää **profiilin** basaalin ja pyytää sinua tarkistamaan pumpun basaalitasot.
+```
 
-    <br />```{admonition} Prosenttiosuudella ja ajansiirrolla yksi profiili riittää pitkälle
-    :class: note
-    Sen sijaan, että tekisit monta samanlaista profiilia, pidä yksi perusprofiili ja ota se käyttöön eri **prosenttiosuudella** tai **ajansiirrolla** toistuvissa tilanteissa (sairaus, liikunta, matkat). Juuri tämän [tilanteet](Scenes.md) automatisoivat.
-    
+```{note}
+**Prosenttiosuudella ja ajansiirrolla yksi profiili riittää pitkälle**
+
+Sen sijaan, että tekisit monta samanlaista profiilia, pidä yksi perusprofiili ja ota se käyttöön eri **prosenttiosuudella** tai **ajansiirrolla** toistuvissa tilanteissa (sairaus, liikunta, matkat). Juuri tämän [tilanteet](Scenes.md) automatisoivat.
+```
 
 Profiilin vaihto ei rajoitu tähän näkymään. Saman vaihdon voi käynnistää myös **Wear OS -kellosta**, pariksi yhdistetystä **client**-laitteesta (katso [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md)), **[tilanteella](Scenes.md)** tai **Automaatio**-säännöllä.
 

@@ -55,7 +55,9 @@ Pour un bouton en mode **Assistant**, vous choisissez les données utilisées pa
 
 ## Validité — quand le bouton apparaît
 
-(quickwizard_validity)= La **Période valide** (*De / À*) contrôle **quand** un assistant rapide est affiché et utilisable. Un bouton réglé par exemple sur **06:00–10:00** n'apparaît que le matin. Ainsi, un assistant rapide *Petit-déjeuner* n'encombre pas votre écran au dîner (et vous ne l'utilisez pas par erreur). En dehors de sa période, le bouton est masqué dans le panneau **Traitements** et dans la [barre QuickLaunch](QuickLaunch.md). Un bouton de la barre n'est pas supprimé : il revient quand la période recommence.
+(quickwizard_validity)=
+
+La **Période valide** (*De / À*) contrôle **quand** un assistant rapide est affiché et utilisable. Un bouton réglé par exemple sur **06:00–10:00** n'apparaît que le matin. Ainsi, un assistant rapide *Petit-déjeuner* n'encombre pas votre écran au dîner (et vous ne l'utilisez pas par erreur). En dehors de sa période, le bouton est masqué dans le panneau **Traitements** et dans la [barre QuickLaunch](QuickLaunch.md). Un bouton de la barre n'est pas supprimé : il revient quand la période recommence.
 
 Quand la période valide dure moins de 4 heures, le bouton est aussi masqué pendant 30 minutes après son utilisation. Ainsi, le même repas n'est pas saisi deux fois par erreur.
 

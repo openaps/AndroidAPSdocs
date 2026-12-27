@@ -53,7 +53,9 @@ Yani yemek sindirilmiştir ve vücudunuzda artık karbonhidrat kalmamıştır.
 
 **AAPS**, [vücudunuzda hâlâ karbonhidrat varken AKRB=0](../DailyLifeWithAaps/CobCalculation.md) gösterebilir.
 
-(profiletuning-cob-zero-early)= **AKRB çok erken 0'a ulaşıyor**
+(profiletuning-cob-zero-early)=
+
+**AKRB çok erken 0'a ulaşıyor**
 
 KŞ'niz öğün nedeniyle hâlâ yükselirken AKRB 0'a inerse ve AKRB grafiğinde turuncu noktalar görürseniz, **AAPS** karbonhidratları [minimum karbonhidrat emilimi](#cob-calculation-oref1) ile, sizin emdiğinizden daha hızlı düşmüştür.
 

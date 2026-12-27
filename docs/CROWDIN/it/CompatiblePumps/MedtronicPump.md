@@ -13,9 +13,10 @@ Queste combinazioni di modello e firmware sono compatibili:
 
 Per sapere come controllare il firmware dei micro, consulta la [documentazione di OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) o [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Indice
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Funzioni del micro con AAPS
 

@@ -741,7 +741,9 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 - 테스트 정리 @ryanhaining @MilosKozak
 - 새 코드 110k+ 줄, 변경 240k 줄, 변경된 파일 6884개
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **AAPS에서 Nightscout용 v3 API와 v1 API 사용에 관한 중요 참고 사항**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**AAPS에서 Nightscout용 v3 API와 v1 API 사용에 관한 중요 참고 사항**
 
 v1은 NS 웹사이트와 NS 서버 사이에서 데이터를 주고받는 데 쓰는 오래된 프로토콜입니다. 제한이 많습니다
 - v1은 2일 분량의 데이터만 보냅니다
@@ -806,7 +808,9 @@ v3는 새 프로토콜입니다. 더 안전하고 효율적입니다
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **버전 2.8.1.1**
 

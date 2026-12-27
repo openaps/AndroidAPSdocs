@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Hlavná obrazovka
 
@@ -58,7 +60,9 @@ Farba hodnoty glykémie odráža stav v zadanom [rozsahu](#Preferences-range-for
 
 ![Kruh glykémie v rozsahu, zelený](../images/main/Home_Delta.png) ![Kruh glykémie nad rozsahom, žltý](../images/main/Home_Delta_high.png) ![Kruh glykémie pod rozsahom, červený](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Stav okruhu
 
@@ -137,31 +141,37 @@ Pumpa odpojená – zostávajúci čas je zobrazený v pilulke. Tlačidlá ošet
 
 Po každom výbere je potrebné potvrdenie.
 
-```{admonition} Alarm: pumpa neprijala nulový dočasný bazál :class: warning Kým je pumpa odpojená, **AAPS** udržiava na pumpe nulový dočasný bazál a ak chýba, nastaví ho znova. Ak sa to ani po 10 minútach nepodarí, **AAPS** spustí naliehavý alarm: *„Pumpa neprijala nulový dočasný bazál. Možno stále podáva bazálny inzulín. Skontrolujte pumpu.“* Alarm sa opakuje každých 15 minút, kým sa nulový dočasný bazál nenastaví alebo kým sa odpojenie neskončí. Ak ho uvidíte, skontrolujte pumpu: môže podávať bazálny inzulín, hoci ju **AAPS** zobrazuje ako odpojenú.
+```{warning}
+**Alarm: pumpa neprijala nulový dočasný bazál**
 
-    <br />Poznámka: ponúkané režimy závisia od vášho postupu v [Cieľoch](../SettingUpAaps/CompletingTheObjectives.md) – Uzavretý okruh a LGS sú dostupné až po splnení príslušných cieľov.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Varovný znak glykémie
-    
-    Ak **AAPS** zistí problém s prijímanými hodnotami glykémie, v dolnej lište hlavnej obrazovky sa objaví skratka k vášmu zdroju glykémie (pomenovaná podľa neho, napríklad **xDrip+ glykémia**) s červeným varovným odznakom. Ťuknutím naň otvoríte [obrazovku zdroja glykémie](#aaps-screens-bg-source).
-    
-    ##### Duplicitné údaje glykémie
-    
-    Červený varovný znak vás upozorňuje, že musíte hneď konať: prijímate **duplicitné údaje glykémie**, ktoré bránia okruhu pracovať správne. **AAPS** nedokáže z duplicitných hodnôt spoľahlivo vypočítať trend glykémie, preto prestane robiť korekcie.
-    
-    Ak bol váš okruh uzavretý, **AAPS** ho prepne do režimu [Ochrana pred nízkou glykémiou (LGS)](#KeyAapsFeatures-LGS): šípka okolo kruhu glykémie sa sfarbí na fialovo a pilulka zobrazuje **LGS**.
-    
-      ![Duplicitné údaje glykémie: ikona okruhu LGS a skratka zdroja glykémie s červeným varovným odznakom](../images/bg_warn_red.png)
-    
-    Ťuknite na kruh glykémie: karta **Obmedzenia** hore vám povie prečo: „BgQualityCheck: Režim LGS v dôsledku duplicitných hodnôt v zdroji glykémie“.
-    
-      ![Dialóg režimu prevádzky: LGS kvôli zdvojeným hodnotám](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Váš okruh beží v režime Ochrana pred nízkou glykémiou
-    :class: note
-    Váš okruh beží ďalej, ale iba na ochranu pred nízkou glykémiou: **AAPS** môže stále znížiť alebo pozastaviť bazál, ale nepodá žiadny korekčný inzulín, kým tento problém nevyriešite!
-    
+Kým je pumpa odpojená, **AAPS** udržiava na pumpe nulový dočasný bazál a ak chýba, nastaví ho znova. Ak sa to ani po 10 minútach nepodarí, **AAPS** spustí naliehavý alarm: *„Pumpa neprijala nulový dočasný bazál. Možno stále podáva bazálny inzulín. Skontrolujte pumpu.“* Alarm sa opakuje každých 15 minút, kým sa nulový dočasný bazál nenastaví alebo kým sa odpojenie neskončí. Ak ho uvidíte, skontrolujte pumpu: môže podávať bazálny inzulín, hoci ju **AAPS** zobrazuje ako odpojenú.
+```
+
+Poznámka: ponúkané režimy závisia od vášho postupu v [Cieľoch](../SettingUpAaps/CompletingTheObjectives.md) – Uzavretý okruh a LGS sú dostupné až po splnení príslušných cieľov.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Varovný znak glykémie
+
+Ak **AAPS** zistí problém s prijímanými hodnotami glykémie, v dolnej lište hlavnej obrazovky sa objaví skratka k vášmu zdroju glykémie (pomenovaná podľa neho, napríklad **xDrip+ glykémia**) s červeným varovným odznakom. Ťuknutím naň otvoríte [obrazovku zdroja glykémie](#aaps-screens-bg-source).
+
+##### Duplicitné údaje glykémie
+
+Červený varovný znak vás upozorňuje, že musíte hneď konať: prijímate **duplicitné údaje glykémie**, ktoré bránia okruhu pracovať správne. **AAPS** nedokáže z duplicitných hodnôt spoľahlivo vypočítať trend glykémie, preto prestane robiť korekcie.
+
+Ak bol váš okruh uzavretý, **AAPS** ho prepne do režimu [Ochrana pred nízkou glykémiou (LGS)](#KeyAapsFeatures-LGS): šípka okolo kruhu glykémie sa sfarbí na fialovo a pilulka zobrazuje **LGS**.
+
+![Duplicitné údaje glykémie: ikona okruhu LGS a skratka zdroja glykémie s červeným varovným odznakom](../images/bg_warn_red.png)
+
+Ťuknite na kruh glykémie: karta **Obmedzenia** hore vám povie prečo: „BgQualityCheck: Režim LGS v dôsledku duplicitných hodnôt v zdroji glykémie“.
+
+![Dialóg režimu prevádzky: LGS kvôli zdvojeným hodnotám](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Váš okruh beží v režime Ochrana pred nízkou glykémiou**
+
+Váš okruh beží ďalej, ale iba na ochranu pred nízkou glykémiou: **AAPS** môže stále znížiť alebo pozastaviť bazál, ale nepodá žiadny korekčný inzulín, kým tento problém nevyriešite!
+```
 
 Musíte zistiť, prečo máte duplicitné hodnoty glykémie:
 
@@ -179,9 +189,11 @@ Ak je však veľa zdvojených údajov, jednoduchšie môže byť
 * resetujte databázu v ponuke údržby a
 * [importujte nastavenia](../Maintenance/ExportImportSettings.md) znova
 
-    {admonition} Prepnite späť na uzavretý okruh sami
-    :class: important
-    **AAPS** sa po odstránení duplicitných hodnôt sám nevráti do režimu **Uzavretý okruh**. Ťuknite na kruh glykémie na hlavnej obrazovke a znova vyberte **Uzavretý okruh**.
+```{important}
+**Prepnite späť na uzavretý okruh sami**
+
+**AAPS** sa po odstránení duplicitných hodnôt sám nevráti do režimu **Uzavretý okruh**. Ťuknite na kruh glykémie na hlavnej obrazovke a znova vyberte **Uzavretý okruh**.
+```
 
 ##### Ploché údaje glykémie
 
@@ -451,7 +463,9 @@ Bazál je nakreslený v dolnej časti grafu glykémie svetlejšou modrou, aby zo
 
 Vychádza z očakávaného poklesu glykémie vplyvom inzulínu vo vašom tele, ak by neboli prítomné žiadne iné faktory (napríklad sacharidy).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Sekcia E – Ďalšie grafy
 
@@ -623,7 +637,9 @@ Nad dolnou lištou vpravo sa môže zobraziť **bublina notifikácií**. Zhroma�
 
 ![Panel notifikácií s jednou správou a jej tlačidlom Zatvoriť](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Bolusová kalkulačka
 

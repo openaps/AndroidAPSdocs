@@ -55,7 +55,9 @@ For en knapp i **Kalkulator**-modus velger du hvilke verdier beregningen skal br
 
 ## Gyldighet — når knappen vises
 
-(quickwizard_validity)= **Gyldig tidsperiode** (*Fra / Til*) styrer **når** en hurtigknapp vises og kan brukes. En knapp som er satt til for eksempel **06:00–10:00**, vises bare om morgenen — så en *Frokost*-hurtigknapp fyller ikke opp skjermen (eller blir trykket på ved en feil) ved middagstid. Utenfor tidsrommet sitt er knappen skjult i arket **Behandlinger** og på [Hurtigstart-verktøylinjen](QuickLaunch.md). En knapp på verktøylinjen slettes ikke: den kommer tilbake når tidsrommet åpner igjen.
+(quickwizard_validity)=
+
+**Gyldig tidsperiode** (*Fra / Til*) styrer **når** en hurtigknapp vises og kan brukes. En knapp som er satt til for eksempel **06:00–10:00**, vises bare om morgenen — så en *Frokost*-hurtigknapp fyller ikke opp skjermen (eller blir trykket på ved en feil) ved middagstid. Utenfor tidsrommet sitt er knappen skjult i arket **Behandlinger** og på [Hurtigstart-verktøylinjen](QuickLaunch.md). En knapp på verktøylinjen slettes ikke: den kommer tilbake når tidsrommet åpner igjen.
 
 Når den gyldige tidsperioden er kortere enn 4 timer, skjules knappen også i 30 minutter etter at du har brukt den, slik at det samme måltidet ikke registreres to ganger ved en feil.
 

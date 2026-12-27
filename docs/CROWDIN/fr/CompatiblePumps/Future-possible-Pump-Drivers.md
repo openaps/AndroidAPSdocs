@@ -2,9 +2,10 @@
 
 Voici une liste de quelques pompes du marché, l'état de leur prise en charge dans d'autres systèmes de boucle, et leur état dans AAPS. À la fin, vous trouverez des informations sur ce dont une pompe a besoin pour être « bouclable ».
 
-    {contents} Table des matières
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pompes en phase d'intégration dans AAPS
 

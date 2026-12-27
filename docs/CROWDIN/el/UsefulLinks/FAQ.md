@@ -62,7 +62,9 @@
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archived copy)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Τι εξοπλισμός έκτακτης ανάγκης προτείνεται να έχω μαζί μου;
 
@@ -304,9 +306,11 @@
 
 Αυτό επαναφέρει μόνο τον κύριο κωδικό. Ένας κωδικός ή PIN για ρυθμίσεις, εφαρμογή ή bolus δεν επαναφέρεται, αλλά μπορείτε πάντα να χρησιμοποιείτε τον κύριο κωδικό στη θέση τους.
 
-    {admonition} Παλιά αρχεία ρυθμίσεων
-    :class: warning
-    Τα αρχεία ρυθμίσεων που εξήχθησαν με τον παλιό κύριο κωδικό μπορούν να εισαχθούν μόνο με αυτόν τον παλιό κωδικό.
+```{warning}
+**Παλιά αρχεία ρυθμίσεων**
+
+Τα αρχεία ρυθμίσεων που εξήχθησαν με τον παλιό κύριο κωδικό μπορούν να εισαχθούν μόνο με αυτόν τον παλιό κωδικό.
+```
 
 (FAQ-where-are-settings-files)=
 

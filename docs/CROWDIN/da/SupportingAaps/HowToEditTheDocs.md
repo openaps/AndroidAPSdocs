@@ -156,7 +156,9 @@ Billederne ligger i mappen images for det engelske sprog og bliver automatisk ov
 
 Vi oversætter ikke billeder i øjeblikket: Billeder bør have **så lidt tekst som muligt**, så de også er tilgængelige for læsere, der ikke kan engelsk.
 
-(make-a-PR-image-size)= Brug en fornuftig størrelse til billederne. De skal kunne læses på pc, tablet og mobil.
+(make-a-PR-image-size)=
+
+Brug en fornuftig størrelse til billederne. De skal kunne læses på pc, tablet og mobil.
 
 - Skærmbilleder af websider skal være højst **1050 pixels brede**.
 - Diagrammer over procesforløb skal være højst **1050 pixels brede**.
@@ -191,6 +193,8 @@ Derfor er det en god idé at starte med filnavnet og derefter det referencenavn,
 
 Brug kun små bogstaver, og sæt bindestreg mellem ordene.
 
+Lad der være en tom linje efter den navngivne reference. Uden den kan Crowdin sætte referencen sammen med den næste linje, og så virker linket ikke på de oversatte sider. Hvis du har brug for to referencer på samme sted, så sæt også en tom linje mellem dem.
+
 Link derefter til denne reference i den tekst, du skriver, med denne slags link.
 
 - Interne links til navngivne referencer i teksten: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Desuden kan du tilføje sammenfoldelige noter med detaljeret information, så br
 
 #### Noter
 
-    ```{admonition} Overskrift på note
-    :class: note
+Skriv en note sådan her:
+
+    ```{note}
+    **Overskrift på note**
+    
     Dette er en note.
     ```
     
 
-```{admonition} Overskrift på note :class: note Dette er en note.
+Den ser sådan ud:
 
-    <br />#### Advarsler
-    
-    ````
-    ```{admonition} Advarsel
-    :class: warning
-    Dette er en advarsel.
-    
+```{note}
+**Overskrift på note**
 
-    ```{admonition} Overskrift på advarsel
-    :class: warning
+Dette er en note.
+```
+
+#### Advarsler
+
+Skriv en advarsel sådan her:
+
+    ```{warning}
+    **Overskrift på advarsel**
+    
     Dette er en advarsel.
     ```
     
-    #### Sammenfoldelige noter
-    
-    
 
-    {admonition} flere detaljer for interesserede læsere
+Den ser sådan ud:
+
+```{warning}
+**Overskrift på advarsel**
+
+Dette er en advarsel.
+```
+
+Du kan også bruge `{tip}`, `{important}` og `{danger}`.
+
+Skriv overskriften med fed på den første linje inde i boksen, ikke på linjen med backticks. På nogle ældre sider ødelægger Crowdin en boks, der har sin overskrift ved siden af backticks, og den oversatte side mister så sit layout.
+
+#### Sammenfoldelige noter
+
+Skriv en sammenfoldelig note sådan her:
+
+    ```{admonition} flere detaljer for interesserede læsere
     :class: dropdown
     
     Denne boks er foldet sammen,
     det betyder, at du kan skrive længere indhold her,
     uden at det fylder for meget på siden.
+    ```
     
 
-````
-
-```{admonition} flere detaljer for interesserede læsere :class: dropdown Denne boks er foldet sammen, det betyder, at du kan skrive længere indhold her, uden at det fylder for meget på siden.
-
-```
+Brug ikke en sammenfoldelig note på en ældre side uden at kontrollere den oversatte side bagefter.
 
 ## Tabeller
 

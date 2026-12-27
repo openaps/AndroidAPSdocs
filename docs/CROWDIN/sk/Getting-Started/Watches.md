@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Inteligentné hodinky a AAPS
 
 Na zobrazenie niektorých informácií dostupných v **AAPS** alebo na vzdialené ovládanie je možné použiť rôzne inteligentné hodinky.
@@ -96,7 +97,9 @@ Toto sú základné obrazovky vložené do **AAPS**. Existuje [viac ciferníkov]
 
 Ďalšie podrobnosti o ciferníkoch a ich každodennom používaní vrátane toho, ako si vytvoriť (a zdieľať) vlastný prispôsobený ciferník, nájdete v časti [Nastavenie AAPS na hodinkách s Wear OS](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Externé sprievodné (Companion) aplikácie
 

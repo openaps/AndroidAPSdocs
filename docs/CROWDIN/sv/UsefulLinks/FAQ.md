@@ -62,7 +62,9 @@ Det finns flera bloggar med bra tips som hjälper dig att förstå det praktiska
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arkiverad kopia)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Vilken nödutrustning rekommenderas att ha med sig?
 
@@ -304,9 +306,11 @@ Om pumpen inte nås i tid ändras ingenting: kontrollera anslutningen till pumpe
 
 Detta återställer bara huvudlösenordet. Ett lösenord eller en PIN-kod för inställningar, appen eller bolus återställs inte, men du kan alltid använda huvudlösenordet i stället.
 
-    {admonition} Gamla inställningsfiler
-    :class: warning
-    Inställningsfiler som exporterades med det gamla huvudlösenordet kan bara importeras med det gamla lösenordet.
+```{warning}
+**Gamla inställningsfiler**
+
+Inställningsfiler som exporterades med det gamla huvudlösenordet kan bara importeras med det gamla lösenordet.
+```
 
 (FAQ-where-are-settings-files)=
 

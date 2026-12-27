@@ -53,7 +53,9 @@ Das bedeutet, dass das Essen vollständig verdaut ist, und es keine aktiven Kohl
 
 **AAPS** zeigt eventuell [COB=0 an, obwohl noch Kohlenhydrate aktiv sind](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB erreicht zu früh 0**
+(profiletuning-cob-zero-early)=
+
+**COB erreicht zu früh 0**
 
 Wenn das COB auf 0 geht, während Dein BZ durch die Mahlzeit noch steigt, und Du orangefarbene Punkte im COB-Diagramm siehst, hat **AAPS** die Kohlenhydrate mit der [minimalen Kohlenhydrat-Aufnahme](#cob-calculation-oref1) abgezogen, und zwar schneller, als Du sie aufgenommen hast.
 

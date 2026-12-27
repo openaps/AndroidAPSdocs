@@ -156,7 +156,9 @@ Las imágenes están en la carpeta images del idioma inglés y Crowdin las pasa 
 
 Por ahora no traducimos las imágenes: las imágenes deben tener el **mínimo texto posible** para que sean accesibles a los lectores que no saben inglés.
 
-(make-a-PR-image-size)= Usa un tamaño razonable para las imágenes: deben poder leerse en PC, tableta y móvil.
+(make-a-PR-image-size)=
+
+Usa un tamaño razonable para las imágenes: deben poder leerse en PC, tableta y móvil.
 
 - Las capturas de pantalla de páginas web deben tener como máximo **1050 píxeles de ancho**.
 - Los diagramas de flujos de procesos deben tener como máximo **1050 píxeles de ancho**.
@@ -191,6 +193,8 @@ Por eso es buena práctica empezar con el nombre del archivo y después el nombr
 
 Usa solo letras minúsculas y separa las palabras con guiones.
 
+Deja una línea en blanco después de la referencia con nombre. Sin ella, Crowdin puede unir la referencia con la línea siguiente, y el enlace no funciona en las páginas traducidas. Si necesitas dos referencias en un mismo lugar, pon también una línea en blanco entre ellas.
+
 Después enlaza esta referencia en el texto que escribes con este tipo de enlace.
 
 - Enlaces internos a referencias con nombre: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Además, puedes añadir notas desplegables con información detallada, para que 
 
 #### Notas
 
-    ```{admonition} Título de la nota
-    :class: note
+Escribe una nota así:
+
+    ```{note}
+    **Título de la nota**
+    
     Esto es una nota.
     ```
     
 
-```{admonition} Título de la nota :class: note Esto es una nota.
+Se ve así:
 
-    <br />#### Advertencias
-    
-    ````
-    ```{admonition} Advertencia
-    :class: warning
-    Esto es una advertencia.
-    
+```{note}
+**Título de la nota**
 
-    ```{admonition} Título de la advertencia
-    :class: warning
+Esto es una nota.
+```
+
+#### Advertencias
+
+Escribe una advertencia así:
+
+    ```{warning}
+    **Título de la advertencia**
+    
     Esto es una advertencia.
     ```
     
-    #### Notas desplegables
-    
-    
 
-    {admonition} lecturas más detalladas para los lectores interesados
+Se ve así:
+
+```{warning}
+**Título de la advertencia**
+
+Esto es una advertencia.
+```
+
+También puedes usar `{tip}`, `{important}` y `{danger}`.
+
+Pon el título en negrita en la primera línea dentro del cuadro, no en la línea de los acentos graves. En algunas páginas antiguas, Crowdin rompe un cuadro que tiene el título junto a los acentos graves, y entonces la página traducida pierde su formato.
+
+#### Notas desplegables
+
+Escribe una nota desplegable así:
+
+    ```{admonition} lecturas más detalladas para los lectores interesados
     :class: dropdown
     
     Esta nota está plegada,
     lo que significa que aquí puedes añadir contenido más largo
     sin que ocupe demasiado espacio en la página.
+    ```
     
 
-````
-
-```{admonition} lecturas más detalladas para los lectores interesados :class: dropdown Esta nota está plegada, lo que significa que aquí puedes añadir contenido más largo sin que ocupe demasiado espacio en la página.
-
-```
+No uses una nota desplegable en una página antigua sin comprobar después la página traducida.
 
 ## Tablas
 

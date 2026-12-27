@@ -37,7 +37,9 @@ No **AAPS** v4, as preferências estão no ecrã **Definições**. Há três cam
 - No Android 12 esta definição não aparece: o **AAPS** usa sempre o idioma do telefone.
 - Definição oculta no [modo simples](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Modo simples**
+(preferences-simple-mode)=
+
+**Modo simples**
 
 O **modo simples** está ativado por defeito quando instala o **AAPS** pela primeira vez. No **modo simples**, muitas definições ficam ocultas e as preferências são substituídas por valores predefinidos. Deve desligar o Modo simples quando já conhecer bem a interface e as definições do **AAPS**.
 

@@ -69,6 +69,7 @@ Aquest mòdul no es pot desactivar perquè és una part central d'**AAPS**.
 Vegeu [El vostre perfil d'AAPS](../SettingUpAaps/YourAapsProfile.md) per entendre els conceptes bàsics del que conté el vostre **Perfil**.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insulina
 

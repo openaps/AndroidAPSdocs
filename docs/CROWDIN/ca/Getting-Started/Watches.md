@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Rellotges intel·ligents i AAPS
 
 Diversos rellotges intel·ligents poden mostrar part de la informació disponible a **AAPS** o fer accions a distància.
@@ -96,7 +97,9 @@ Aquestes són les pantalles bàsiques incloses a **AAPS**; hi ha [més watchface
 
 Trobareu més detalls sobre els watchfaces i l'ús diari, i també com crear (i compartir) el vostre propi watchface personalitzat, a la secció [Configurar AAPS al vostre rellotge Wear OS](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Apps complementàries externes
 

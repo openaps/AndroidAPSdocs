@@ -220,7 +220,9 @@ Más información sobre esto [aquí](https://nightscout.github.io/nightscout/dis
 
 **AAPS** no toma estos cambios de Nightscout. Haz estos cambios directamente en la app **AAPS**, o en un **AAPSClient** emparejado.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Relojes inteligentes
 

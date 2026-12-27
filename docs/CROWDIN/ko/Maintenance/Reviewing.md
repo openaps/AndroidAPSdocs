@@ -175,7 +175,9 @@ AGP 아래의 **혈당 오각형 (CGP)** 카드는 최근 14일 혈당의 다섯
 
 이 탭은 **AAPS**에 기록된 모든 노트와 케어포털 기록을 보여 줍니다.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### 실행 모드
 
 ![실행 모드](../images/Maintenance/TreatmentsView6.png)

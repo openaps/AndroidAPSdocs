@@ -175,7 +175,9 @@ HbA1c: оценка на очаквания гликиран хемоглоби�
 
 Този раздел показва всички бележки и записи от портала за лечения, записани в **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Текущ режим
 
 ![Текущ режим](../images/Maintenance/TreatmentsView6.png)

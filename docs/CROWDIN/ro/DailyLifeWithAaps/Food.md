@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Baza de date cu alimente
 
 Baza de date **Mâncare** este lista dumneavoastră personală de alimente salvate. Fiecare intrare păstrează **carbohidrații** unui aliment (și, opțional, grăsimile, proteinele, energia și o categorie). Astfel puteți păstra într-un singur loc alimentele pe care le consumați des și puteți porni un bolus dintr-un aliment salvat, cu carbohidrații deja completați.

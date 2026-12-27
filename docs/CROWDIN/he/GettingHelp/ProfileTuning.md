@@ -53,7 +53,9 @@
 
 **AAPS** עשוי להציג [COB=0 גם כשעדיין יש פחמימות פעילות](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **ה-COB מגיע ל-0 מוקדם מדי**
+(profiletuning-cob-zero-early)=
+
+**ה-COB מגיע ל-0 מוקדם מדי**
 
 אם ה-COB יורד ל-0 בזמן שרמת הסוכר שלכם עדיין עולה בגלל הארוחה, ומופיעות נקודות כתומות בגרף ה-COB, **AAPS** הוריד את הפחמימות לפי [ספיגת הפחמימות המינימלית](#cob-calculation-oref1), מהר יותר מכפי שספגתם אותן.
 

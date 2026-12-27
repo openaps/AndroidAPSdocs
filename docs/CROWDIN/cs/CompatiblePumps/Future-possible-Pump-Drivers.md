@@ -2,9 +2,10 @@
 
 Toto je seznam některých pump na trhu, stav jejich podpory v jiných systémech smyčky a jejich stav v AAPS. Na konci najdete informace o tom, co pumpa potřebuje, aby ji šlo provozovat se smyčkou.
 
-    {contents} Obsah
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpy ve fázi integrace do AAPS
 
@@ -97,7 +98,7 @@ Tandem: t:Mobi ([Domovská stránka](https://www.tandemdiabetes.com/))
 - Zjištění stavu
 - Zrušení dočasného bazálu
 
-**Pro oref1(SMB) nebo posílání bolusů:**
+**Pro oref1 (SMB) nebo posílání bolusů:**
 
 - Poslat bolus
 

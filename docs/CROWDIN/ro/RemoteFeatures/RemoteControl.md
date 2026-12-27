@@ -220,7 +220,9 @@ Mai multe despre aceasta [aici](https://nightscout.github.io/nightscout/discover
 
 **AAPS** nu preia aceste modificări din Nightscout. Faceți astfel de modificări direct în aplicația **AAPS** sau pe un **AAPSClient** asociat.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Ceasuri inteligente
 

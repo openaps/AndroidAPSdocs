@@ -2,9 +2,11 @@
 
 **Kuriems telefonams skirtas šis puslapis:** Huawei telefonams su **EMUI 12–EMUI 15**. Visos šios versijos paremtos Android 12. Tai mažiausia Android versija, kurios reikia dabartinei **AAPS** versijai. Telefone su senesne EMUI versija galite naudoti tik [senesnę AAPS versiją](#maintenance-android-version-aaps-version).
 
-```{admonition} HarmonyOS NEXT / HarmonyOS 5 telefonai :class: warning
+```{warning}
+**HarmonyOS NEXT / HarmonyOS 5 telefonai**
 
-Naujausiuose Kinijoje parduodamuose Huawei telefonuose veikia HarmonyOS NEXT (HarmonyOS 5 ir naujesnė). Ši sistema nebėra Android, todėl joje **AAPS** neveikia. ```
+Naujausiuose Kinijoje parduodamuose Huawei telefonuose veikia HarmonyOS NEXT (HarmonyOS 5 ir naujesnė). Ši sistema nebėra Android, todėl joje **AAPS** neveikia.
+```
 
 Huawei telefonai labai agresyviai uždaro fone veikiančias programėles. Visus toliau nurodytus nustatymus pritaikykite **AAPS** ir savo NGJ programėlei (pavyzdžiui, xDrip+ arba Juggluco). Kitaip, kai ekranas išjungtas, ciklas ir gliukozės rodmenys gali sustoti.
 

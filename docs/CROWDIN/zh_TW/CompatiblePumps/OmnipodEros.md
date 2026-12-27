@@ -155,12 +155,12 @@
 
     如果您從未啟動過設定檔，系統會先顯示**需要設定檔**步驟。請選擇要在啟用時套用的設定檔。
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     以上螢幕截圖來自較早版本的 **AAPS**。在 **AAPS** 4 中，<strong x-id="1">啟動 Pod</strong>是 Omnipod 幫浦畫面上的按鈕，不在 **POD MGMT** 選單中。
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    以上螢幕截圖來自較早版本的 **AAPS**。在 **AAPS** 4 中，**啟動 Pod**是 Omnipod 幫浦畫面上的按鈕，不在 **POD MGMT** 選單中。
+    ```
 
 02. 顯示**填充 Pod**畫面。將足夠使用 3 天的胰島素裝入新 Pod，並聽到兩聲嗶聲。這表示已裝入至少 80 單位的胰島素。即使聽到兩聲嗶聲，也請將注射器中的胰島素完全注入。計算你3天所需的總胰島素量時，請考慮灌裝幫浦將使用12到15個單位。請先不要取下 Pod 的針頭保護蓋。
 
@@ -206,12 +206,12 @@
 
 11. 畫面會顯示**Pod 已註冊**。請確認導管已正確插入；如果您認為沒有插好，請更換 Pod。按下 **完成**。恭喜！你已經開始了新的 Pod 使用階段。
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     步驟 2 到 11 的螢幕截圖來自較舊版本的 **AAPS**，在 **AAPS** 4 中可能會有所不同。此處未顯示<strong x-id="1">選擇胰島素</strong>和<strong x-id="1">部位位置</strong>步驟的畫面。
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    步驟 2 到 11 的螢幕截圖來自較舊版本的 **AAPS**，在 **AAPS** 4 中可能會有所不同。此處未顯示**選擇胰島素**和**部位位置**步驟的畫面。
+    ```
 
 12. 系統會帶您返回 Omnipod 幫浦畫面。由於必須先停用目前啟動的 Pod，才能註冊另一個 Pod，因此**註冊 Pod**按鈕會變成**停用 Pod**。
 
@@ -236,12 +236,12 @@
 
 1. 開啟 Omnipod 幫浦畫面（**管理** > **幫浦**），然後按**停用 Pod**。
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，<strong x-id="1">停用 Pod</strong>是 Omnipod 幫浦畫面上的按鈕，不在<strong x-id="1">POD 管理</strong>選單中。
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，**停用 Pod**是 Omnipod 幫浦畫面上的按鈕，不在**POD 管理**選單中。
+   ```
 
 2. 在**停用 Pod**畫面中，請先確認 RileyLink 靠近 Pod，但不要放在 Pod 上或緊貼 Pod。接著按**下一步**。畫面會顯示對話方塊，詢問*已停用的藥量無法再次使用。要立即停用此藥量嗎？*按下**確定**開始停用藥量，或按下**取消**保留藥量。停用後會停止所有胰島素輸注，而且無法復原。
 
@@ -261,21 +261,21 @@
 
 5. 按**完成**，返回 Omnipod 幫浦畫面。
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    步驟 2 到 5 的螢幕截圖來自較舊版本的 **AAPS**，在 **AAPS** 4 中可能會有所不同。
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   步驟 2 到 5 的螢幕截圖來自較舊版本的 **AAPS**，在 **AAPS** 4 中可能會有所不同。
+   ```
 
 6. 在 Omnipod 幫浦畫面中，確認**RileyLink 狀態**顯示**已連線**，且**Pod 狀態**顯示**沒有啟動中的 Pod**。
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，按<strong x-id="1">完成</strong>會直接返回 Omnipod 幫浦畫面；此版本沒有 Pod 管理選單或<strong x-id="1">Omnipod (POD)</strong>分頁。
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，按**完成**會直接返回 Omnipod 幫浦畫面；此版本沒有 Pod 管理選單或**Omnipod (POD)**分頁。
+   ```
 
 ### 暫停與恢復胰島素輸送
 
@@ -291,16 +291,16 @@
 
 2. Pod 暫停所有胰島素輸注後，**Pod 狀態**會顯示**已暫停**，而**暫停**按鈕會變成**恢復輸注**。
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，這些步驟是在 Omnipod 幫浦畫面上執行，而不是在<strong x-id="1">Omnipod (POD)</strong>分頁中執行；結果會顯示在<strong x-id="1">Pod 狀態</strong>中。
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，這些步驟是在 Omnipod 幫浦畫面上執行，而不是在**Omnipod (POD)**分頁中執行；結果會顯示在**Pod 狀態**中。
+   ```
 
 如果指令失敗，系統會顯示**警告**對話方塊，並附上「無法暫停輸注」及失敗原因。請檢查 RileyLink 連線，然後再試一次。
 
@@ -312,16 +312,16 @@
 
 2. 指令成功後，**Pod 狀態**會再次顯示**運作中**，而**恢復輸注**按鈕會消失（如果您已啟用**暫停**按鈕，該按鈕就會再次顯示）。
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，這些步驟是在 Omnipod 幫浦畫面上執行，而不是在<strong x-id="1">Omnipod (POD)</strong>分頁中執行；結果會顯示在<strong x-id="1">Pod 狀態</strong>中。
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，這些步驟是在 Omnipod 幫浦畫面上執行，而不是在**Omnipod (POD)**分頁中執行；結果會顯示在**Pod 狀態**中。
+   ```
 
 如果指令執行失敗，系統會顯示「**警告**」對話框，並附上「無法恢復輸注」及失敗原因。請檢查 RileyLink 連線，然後再試一次。
 
@@ -335,30 +335,30 @@
 
 1. 到達警告時間時，Pod 會發出嗶聲，提醒您 Pod 即將到期，需要更換。在 Omnipod 幫浦畫面中，**Pod 到期時間**會顯示 Pod 的確切到期時間（註冊後 72 小時）；到期前 4 小時會變成**黃色**。 **Pod 停止輸注時間**會顯示 Pod 停止輸注胰島素的時間。**啟動中的 Pod 警示**會顯示**Pod 即將到期**，並出現**靜音警示**按鈕。 **AAPS** 也會顯示 Pod 即將到期的通知。
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，**ACK ALERTS** 按鈕改稱為 **靜音警示**，並位於 Omnipod 幫浦畫面。
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，**ACK ALERTS** 按鈕改稱為 **靜音警示**，並位於 Omnipod 幫浦畫面。
+   ```
 
 2. 按下「**靜音警示**」。 RileyLink 會傳送指令給 Pod，讓 Pod 停止發出到期警告嗶聲。
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方螢幕截圖來自較早版本的 **AAPS**。在 **AAPS** 4 中，按鈕名稱為 **靜音警示**。
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方螢幕截圖來自較早版本的 **AAPS**。在 **AAPS** 4 中，按鈕名稱為 **靜音警示**。
+   ```
 
 3. 警示靜音後，Pod 會發出兩聲嗶聲。**啟動中的 Pod 警示**不再顯示警告，**靜音警示**按鈕也會消失，且 Pod 會停止發出到期警告嗶聲。
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方螢幕截圖來自較早版本的 **AAPS**。在 **AAPS** 4 中，結果會顯示在 Omnipod 幫浦畫面上：警告會從<strong>啟動中的 Pod 警示</strong>中消失。
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方螢幕截圖來自較早版本的 **AAPS**。在 **AAPS** 4 中，結果會顯示在 Omnipod 幫浦畫面上：警告會從**啟動中的 Pod 警示**中消失。
+   ```
 
 如果指令執行失敗（例如 RileyLink 超出 Pod 的通訊範圍），系統會顯示「**警告**」對話框，並附上「無法將警示靜音」及失敗原因。將 RileyLink 移近 Pod，然後再試一次。
 
@@ -381,23 +381,23 @@
 
 1. 開啟 Omnipod 幫浦畫面（**管理** > **幫浦**），然後按下**Pod 紀錄**。
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，<strong>Pod 紀錄</strong>是 Omnipod 幫浦畫面上的按鈕，不在 **POD MGMT** 選單中。
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，**Pod 紀錄**是 Omnipod 幫浦畫面上的按鈕，不在 **POD MGMT** 選單中。
+   ```
 
 2. **Pod 紀錄**畫面會依日期分組，列出所有 Pod 操作及其結果，最新的項目會顯示在最上方。預設會選取**全部**。點選上方的其中一個篩選按鈕，即可只顯示單一類別。點選左上角的返回箭頭，即可回到 Omnipod 幫浦畫面。
 
    > ![含有篩選按鈕的 Pod 紀錄畫面](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    第二張螢幕截圖來自較早期的 **AAPS** 版本，在 **AAPS** 4 中的畫面可能會不同。
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   第二張螢幕截圖來自較早期的 **AAPS** 版本，在 **AAPS** 4 中的畫面可能會不同。
+   ```
 
 ### 查看 RileyLink 設定和歷史紀錄
 
@@ -438,12 +438,12 @@
 
 1. 開啟 Omnipod 幫浦畫面（**管理** > **幫浦**），然後按下**RileyLink 統計資料**。**設定**分頁會顯示目前已配對的**RileyLink**和啟動中的 Pod（**裝置**）。
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，<strong>RileyLink 統計資料</strong>是 Omnipod 幫浦畫面上的按鈕，不在 **POD MGMT** 選單中。
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，**RileyLink 統計資料**是 Omnipod 幫浦畫面上的按鈕，不在 **POD MGMT** 選單中。
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@
 
 1. 開啟 Omnipod 幫浦畫面（**管理** > **幫浦**），按下 **RileyLink 統計資料**，再點選 **歷史記錄**分頁。
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，<strong>RileyLink 統計資料</strong>是 Omnipod 幫浦畫面上的按鈕，不在 **POD MGMT** 選單中。
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   上方的螢幕截圖來自較舊版本的 **AAPS**。在 **AAPS** 4 中，**RileyLink 統計資料**是 Omnipod 幫浦畫面上的按鈕，不在 **POD MGMT** 選單中。
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 

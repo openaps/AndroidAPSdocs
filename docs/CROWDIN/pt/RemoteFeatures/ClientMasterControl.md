@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Controlo principal ↔ cliente
 
 A partir da versão 4 do **AAPS**, um telefone de seguidor com o **AAPSClient** pode fazer muito mais do que *anunciar* tratamentos através do Nightscout: depois de **emparelhado** com o telefone principal, pode enviar **comandos assinados** que o telefone principal (o **master**) verifica, confirma e executa — incluindo administrar um **bólus de insulina** na bomba do telefone principal.

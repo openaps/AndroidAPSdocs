@@ -2,9 +2,10 @@
 
 Aquesta és una llista d'algunes bombes del mercat, de l'estat del seu suport en altres sistemes de llaç i del seu estat a AAPS. Al final hi ha informació sobre què necessita una bomba per poder «funcionar en llaç».
 
-    {contents} Taula de continguts
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Bombes en fase d'integració a AAPS
 

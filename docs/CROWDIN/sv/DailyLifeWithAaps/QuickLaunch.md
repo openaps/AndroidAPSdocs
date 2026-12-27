@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Snabbstart (verktygsfält för snabbåtgärder på huvudskärmen)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Verktygsfältet Snabbstart
 
 **Snabbstart** är det lilla **verktygsfältet för snabbåtgärder** som ligger längst ner på huvudskärmen i **AAPS**, precis ovanför den nedre navigeringen. Det är en rad med knappar som du kan anpassa och som fungerar med ett enda tryck: du bestämmer vilka åtgärder som finns där och i vilken ordning, så att det du gör oftast alltid bara är ett tryck bort på huvudskärmen.
 

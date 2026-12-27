@@ -55,7 +55,9 @@ Para um botão no modo **Assistente**, escolha os dados que o cálculo usa:
 
 ## Validade — quando o botão aparece
 
-(quickwizard_validity)= O **Intervalo de tempo válido** (*De / Até*) controla **quando** um Assistente Rápido é mostrado e pode ser usado. Um botão definido, por exemplo, para **06:00–10:00** só aparece de manhã. Assim, um Assistente Rápido *Pequeno-almoço* não ocupa o seu ecrã (nem é tocado por engano) ao jantar. Fora da sua janela, o botão fica oculto no painel **Tratamentos** e na [barra de ferramentas QuickLaunch](QuickLaunch.md). Um botão da barra de ferramentas não é eliminado: volta a aparecer quando a janela abre de novo.
+(quickwizard_validity)=
+
+O **Intervalo de tempo válido** (*De / Até*) controla **quando** um Assistente Rápido é mostrado e pode ser usado. Um botão definido, por exemplo, para **06:00–10:00** só aparece de manhã. Assim, um Assistente Rápido *Pequeno-almoço* não ocupa o seu ecrã (nem é tocado por engano) ao jantar. Fora da sua janela, o botão fica oculto no painel **Tratamentos** e na [barra de ferramentas QuickLaunch](QuickLaunch.md). Um botão da barra de ferramentas não é eliminado: volta a aparecer quando a janela abre de novo.
 
 Quando o intervalo de tempo válido é inferior a 4 horas, o botão também fica oculto durante 30 minutos depois de o usar, para que a mesma refeição não seja introduzida duas vezes por engano.
 

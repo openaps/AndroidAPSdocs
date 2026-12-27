@@ -2,9 +2,10 @@
 
 Dette er en liste over noen pumper på markedet, status for støtte i andre loop-systemer og status i AAPS. Til slutt står det litt om hva en pumpe trenger for å være «loop-klar».
 
-    {contents} Innhold
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumper i integrasjonsfase i AAPS
 

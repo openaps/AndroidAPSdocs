@@ -22,9 +22,11 @@ Asigurați-vă că `Automatic Calibration` (7) este dezactivată. Dacă caseta `
 
 Apăsați `Extra Options`(8)
 
-    {admonition} Avertisment de siguranță
-    :class: warning
-    Trebuie să dezactivați „Upload treatments” (încărcarea tratamentelor) din xDrip, altfel tratamentele pot fi dublate în Nightscout și în AAPSClient, ceea ce duce acolo la valori false pentru COB și IOB.
+```{warning}
+**Avertisment de siguranță**
+
+Trebuie să dezactivați „Upload treatments” (încărcarea tratamentelor) din xDrip, altfel tratamentele pot fi dublate în Nightscout și în AAPSClient, ceea ce duce acolo la valori false pentru COB și IOB. 
+```
 
 Dezactivați `Upload treatments`(9) și asigurați-vă că **NU** veți folosi `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Urmați instrucțiunile:
 
 - Porniți senzorul în xDrip.
     
-        {admonition} Avertisment de siguranță
-        :class: warning
-        Nu utilizați datele senzorului înainte ca încălzirea de o oră să se termine: valorile pot fi extrem de mari și pot cauza decizii greșite în AAPS.
+    ```{warning}
+    **Avertisment de siguranță**
+    
+    Nu utilizați datele senzorului înainte ca încălzirea de o oră să se termine: valorile pot fi extrem de mari și pot cauza decizii greșite în AAPS.  
+    ```
     
     → Hamburger Meniu (1) → Pornire senzor (2) → Pornire senzor (3) → Setează ora exactă la care l-ai pornit cu cititorul sau cu aplicația oficială. Dacă nu l-ați pornit astăzi, răspundeți "Nu astăzi" (4).
 

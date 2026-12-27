@@ -48,7 +48,9 @@ Uzavřená smyčka pracuje v rámci mnoha bezpečnostních limitů, které lze n
 
 Uzavřená smyčka je možná, jen pokud jste v **[cíli 7](#objectives-objective7)** nebo vyšším a používáte podporovanou pumpu.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Po jejím výběru obsahují její **Nastavení** nastavení OpenAPS SMB a naví
 - **SMB max rozšíření rozsahu**: kolikrát smí být překročen obvyklý limit velikosti SMB ([Max minut bazálu pro omezení SMB](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), výchozí hodnota 30 minut). Výchozí hodnota 1 nic nemění; možné je až 5. Tuto experimentální hodnotu zvyšujte pomalu a opatrně.
 - **Procento prahu IOB**: procento max IOB, nad kterým se SMB vypnou.
 
-    {admonition} Jen pro zkušené uživatele
-    :class: danger
-    S výchozími hodnotami Auto ISF nic nemění. Každá hodnota, kterou zvýšíte, dělá **AAPS** agresivnějším. Měňte vždy jen jednu hodnotu, po malých krocích, a sledujte výsledek několik dní. S hodnotou **AutoISF max** nad 2,5 buďte nesmírně opatrní.
+```{danger}
+**Jen pro zkušené uživatele**
+
+S výchozími hodnotami Auto ISF nic nemění. Každá hodnota, kterou zvýšíte, dělá **AAPS** agresivnějším. Měňte vždy jen jednu hodnotu, po malých krocích, a sledujte výsledek několik dní. S hodnotou **AutoISF max** nad 2,5 buďte nesmírně opatrní.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

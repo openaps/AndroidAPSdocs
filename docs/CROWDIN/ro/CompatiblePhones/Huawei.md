@@ -2,9 +2,11 @@
 
 **Telefoanele acoperite de această pagină:** telefoane Huawei cu **EMUI 12 până la EMUI 15**. Toate acestea se bazează pe Android 12, versiunea minimă pentru versiunea curentă a **AAPS**. Pe un telefon cu o versiune EMUI mai veche puteți folosi numai o [versiune mai veche a AAPS](#maintenance-android-version-aaps-version).
 
-```{admonition} Telefoane cu HarmonyOS NEXT / HarmonyOS 5 :class: warning
+```{warning}
+**Telefoane cu HarmonyOS NEXT / HarmonyOS 5**
 
-Telefoanele Huawei recente vândute în China rulează HarmonyOS NEXT (HarmonyOS 5 și mai nou). Acest sistem nu mai este Android și nu poate rula **AAPS**. ```
+Telefoanele Huawei recente vândute în China rulează HarmonyOS NEXT (HarmonyOS 5 și mai nou). Acest sistem nu mai este Android și nu poate rula **AAPS**.
+```
 
 Telefoanele Huawei închid foarte agresiv aplicațiile care rulează în fundal. Aplicați toate setările de mai jos pentru **AAPS** și pentru aplicația dumneavoastră CGM (de exemplu xDrip+ sau Juggluco), altfel bucla și citirile glicemiei se pot opri când ecranul este oprit.
 

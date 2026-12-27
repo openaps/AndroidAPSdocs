@@ -2,9 +2,10 @@
 
 Aceasta este o listă cu unele pompe de pe piață, stadiul suportului lor în alte sisteme de buclă și stadiul lor în AAPS. La final găsiți câteva informații despre ce îi trebuie unei pompe pentru a fi „compatibilă cu bucla”.
 
-    {contents} Cuprins
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pompe în faza de integrare în AAPS
 

@@ -53,7 +53,9 @@ Vol dir que l'àpat ja s'ha digerit i que ja no queden carbohidrats al vostre co
 
 **AAPS** pot indicar [COB=0 quan encara teniu carbohidrats a bord](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **El COB arriba a 0 massa aviat**
+(profiletuning-cob-zero-early)=
+
+**El COB arriba a 0 massa aviat**
 
 Si el COB baixa a 0 mentre la vostra glucèmia encara puja per l'àpat, i veieu punts taronja al gràfic del COB, **AAPS** ha tret els carbohidrats amb l'[absorció mínima de carbohidrats](#cob-calculation-oref1), més de pressa del que els heu absorbit.
 

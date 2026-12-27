@@ -22,9 +22,11 @@ Provjerite je li `Automatic Calibration` (7) isključeno. Ako je kućica `Automa
 
 Dodirnite `Extra Options`(8)
 
-    {admonition} Sigurnosno upozorenje
-    :class: warning
-    Morate isključiti „Upload treatments“ (slanje tretmana) u xDripu, inače se tretmani mogu udvostručiti u Nightscoutu i u AAPSClientu, što ondje dovodi do pogrešnih vrijednosti COB-a i IOB-a.
+```{warning}
+**Sigurnosno upozorenje**
+
+Morate isključiti „Upload treatments“ (slanje tretmana) u xDripu, inače se tretmani mogu udvostručiti u Nightscoutu i u AAPSClientu, što ondje dovodi do pogrešnih vrijednosti COB-a i IOB-a. 
+```
 
 Isključite `Upload treatments`(9) i pazite da **NE** koristite `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Slijedite upute:
 
 - Pokrenite senzor u xDripu.
     
-        {admonition} Sigurnosno upozorenje
-        :class: warning
-        Ne koristite podatke senzora prije kraja jednosatnog zagrijavanja: vrijednosti mogu biti iznimno visoke i uzrokovati pogrešne odluke u AAPS-u.
+    ```{warning}
+    **Sigurnosno upozorenje**
+    
+    Ne koristite podatke senzora prije kraja jednosatnog zagrijavanja: vrijednosti mogu biti iznimno visoke i uzrokovati pogrešne odluke u AAPS-u.  
+    ```
     
     → Hamburger izbornik (1) → Start sensor (2) → Start sensor (3) → Postavite točno vrijeme kada ste ga pokrenuli čitačem ili aplikacijom proizvođača. Ako ga niste pokrenuli danas, odgovorite „Not Today“ (4).
 

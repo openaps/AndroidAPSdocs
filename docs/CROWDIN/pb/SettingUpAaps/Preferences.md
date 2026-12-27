@@ -37,7 +37,9 @@ No **AAPS** v4, as preferências ficam na tela **Configurações**. Há três ca
 - No Android 12 esta configuração não aparece: o **AAPS** sempre usa o idioma do telefone.
 - Configuração oculta no [Modo simples](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Modo simples**
+(preferences-simple-mode)=
+
+**Modo simples**
 
 O **Modo simples** é ativado por padrão quando você instala o **AAPS** pela primeira vez. No **Modo simples**, muitas configurações ficam ocultas e as preferências são substituídas por valores predefinidos. Você deve desativar o Modo simples quando estiver familiarizado com a interface e as configurações do **AAPS**.
 

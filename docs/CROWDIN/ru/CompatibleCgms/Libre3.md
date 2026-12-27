@@ -83,7 +83,7 @@ Libre 3 Freestyle (FSL3) требует уникальной настройки 
 
 Чтобы перейти с приложения Libre 3 на Juggluco, нужно принудительно остановить Libre 3 через настройки Android и перейти к Шагу 1 & 2.
 
-(libre3-experiences-and-troubling)=
+(libre3-experiences-and-troubleshooting)=
 ## Опыт и устранение неполадок
 
 ### Устранение неполадок Libre3 -> Подключение Juggluco

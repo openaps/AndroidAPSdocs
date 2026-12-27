@@ -37,7 +37,9 @@ V **AAPS** v4 nájdete nastavenia na obrazovke **Nastavenia**. Dostanete sa k ni
 - V Androide 12 sa toto nastavenie nezobrazuje: **AAPS** vždy používa jazyk telefónu.
 - Nastavenie je skryté v [jednoduchom móde](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Jednoduchý mód**
+(preferences-simple-mode)=
+
+**Jednoduchý mód**
 
 **Jednoduchý mód** je predvolene zapnutý pri prvej inštalácii **AAPS**. V **jednoduchom móde** je veľká časť nastavení skrytá a nahradená preddefinovanými hodnotami. Jednoduchý mód by ste mali vypnúť hneď, ako sa oboznámite s používateľským rozhraním a nastaveniami **AAPS**.
 

@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Ovládání master ↔ klient
 
 Od verze 4 **AAPS** může sledující telefon s aplikací **AAPSClient** dělat mnohem víc než jen *oznamovat* ošetření přes Nightscout: jakmile je **spárovaný** s hlavním telefonem, může posílat **podepsané příkazy**, které hlavní telefon (**hlavní zařízení**, master) zkontroluje, potvrdí a provede — včetně vydání **bolusu inzulínu** pumpou hlavního zařízení.

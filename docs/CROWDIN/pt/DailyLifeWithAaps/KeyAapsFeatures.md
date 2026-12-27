@@ -48,7 +48,9 @@ O Loop Fechado funciona dentro de muitos limites de segurança, que podem ser de
 
 O Loop Fechado só é possível se estiver no **[Objetivo 7](#objectives-objective7)** ou acima e usar uma bomba suportada.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Depois de o selecionar, as suas **Definições** contêm as definições do Open
 - **Extensão máx. do intervalo SMB**: por que fator o limite habitual do tamanho do SMB ([máx. de minutos de basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutos por predefinição) pode ser ultrapassado. O valor predefinido 1 não altera nada; é possível até 5. Aumente este valor experimental devagar e com cuidado.
 - **Percentagem limite da IA**: a percentagem da IA máxima acima da qual os SMB são desativados.
 
-    {admonition} Só para utilizadores experientes
-    :class: danger
-    Com os valores predefinidos, o Auto ISF não altera nada. Cada valor que aumentar torna o **AAPS** mais agressivo. Altere um valor de cada vez, em pequenos passos, e observe o resultado durante vários dias. Tenha muito cuidado com um **AutoISF máx.** acima de 2,5.
+```{danger}
+**Só para utilizadores experientes**
+
+Com os valores predefinidos, o Auto ISF não altera nada. Cada valor que aumentar torna o **AAPS** mais agressivo. Altere um valor de cada vez, em pequenos passos, e observe o resultado durante vários dias. Tenha muito cuidado com um **AutoISF máx.** acima de 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

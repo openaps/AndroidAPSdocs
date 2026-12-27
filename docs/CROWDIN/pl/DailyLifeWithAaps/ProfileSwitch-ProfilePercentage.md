@@ -18,35 +18,42 @@ Dlaczego używać **procentu profilu** zamiast tymczasowej zmiany dawki bazowej?
 
 Potrzebujesz co najmniej jednego zapisanego **profilu**. **Procent profilu** zawsze ustawiasz przez **zmianę profilu**: aktywujesz **profil** jeszcze raz, tym razem z procentem.
 
-```{admonition} Przechodzisz z AAPS 3? :class: note Długie naciśnięcie nazwy profilu nie otwiera już okna zmiany profilu. **Dotknij** nazwy profilu, a potem okrągłego przycisku **▶** w prawym dolnym rogu: otwiera te same ustawienia (procent, czas trwania, cel tymczasowy Aktywność).
+```{note}
+**Przechodzisz z AAPS 3?**
 
-    <br />1. Na ekranie głównym **dotknij nazwy profilu** (obok ikony gwiazdki). Otworzy się [ekran Profil](#ProfileSwitch-manage-v4) na karcie działającego **profilu**, oznaczonej **AKTYWNY**.
+Długie naciśnięcie nazwy profilu nie otwiera już okna zmiany profilu. **Dotknij** nazwy profilu, a potem okrągłego przycisku **▶** w prawym dolnym rogu: otwiera te same ustawienia (procent, czas trwania, cel tymczasowy Aktywność).
+```
+
+1. Na ekranie głównym **dotknij nazwy profilu** (obok ikony gwiazdki). Otworzy się [ekran Profil](#ProfileSwitch-manage-v4) na karcie działającego **profilu**, oznaczonej **AKTYWNY**.
     
-       ![Dotknij nazwy profilu na ekranie głównym, aby otworzyć ekran Profil](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Dotknij nazwy profilu na ekranie głównym, aby otworzyć ekran Profil](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Aby zostawić ten sam **profil**, zostaw zaznaczoną kartę **AKTYWNY**. Aby jednocześnie zmienić **profil**, przesuń palcem do innej karty.
+
+3. Dotknij okrągłego przycisku **▶** (**Aktywuj**) w prawym dolnym rogu. Otworzy się ekran **Aktywuj**.
+4. Ustaw **Procent** przyciskami **−** / **+** (co 5%) albo wpisz wartość (od 30 do 250%). Pole zawsze zaczyna od **100%**: nie pokazuje procentu, który działa teraz. Na przykład wpisz **80**, aby dostać 20% mniej insuliny, albo **120**, aby dostać 20% więcej.
+5. Ustaw **Czas trwania** w minutach:
     
-    2. Aby zostawić ten sam **profil**, zostaw zaznaczoną kartę **AKTYWNY**. Aby jednocześnie zmienić **profil**, przesuń palcem do innej karty.
-    3. Dotknij okrągłego przycisku **▶** (**Aktywuj**) w prawym dolnym rogu. Otworzy się ekran **Aktywuj**.
-    4. Ustaw **Procent** przyciskami **−** / **+** (co 5%) albo wpisz wartość (od 30 do 250%). Pole zawsze zaczyna od **100%**: nie pokazuje procentu, który działa teraz. Na przykład wpisz **80**, aby dostać 20% mniej insuliny, albo **120**, aby dostać 20% więcej.
-    5. Ustaw **Czas trwania** w minutach:
-       * **0** zostawia nowy procent, aż wykonasz kolejną **zmianę profilu**;
-       * każda inna wartość kończy zmianę po tym czasie i **AAPS** wraca do **profilu**, który działał wcześniej.
+    - **0** zostawia nowy procent, aż wykonasz kolejną **zmianę profilu**;
+    - każda inna wartość kończy zmianę po tym czasie i **AAPS** wraca do **profilu**, który działał wcześniej.
     
-       ![Ekran Aktywuj ustawiony na 80% przez 60 minut](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Ekran Aktywuj ustawiony na 80% przez 60 minut](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Dotknij **▶ Aktywuj** na dole ekranu. Sprawdź podsumowanie w oknie **Zmiana profilu** i dotknij **OK**.
     
-    6. Dotknij **▶ Aktywuj** na dole ekranu. Sprawdź podsumowanie w oknie **Zmiana profilu** i dotknij **OK**.
-    
-       ![Okno potwierdzenia — profil, procent i czas trwania](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Po powrocie na ekran główny nazwa profilu pokazuje procent i pozostały czas, na przykład *Normal (80%) (59')*. Gdy działa zmiana z czasem trwania, nazwa jest żółta. Gwiazdka oznacza zmianę na wykresie glukozy. Zobacz [ekran główny](#aaps-screens-profile--target).
-    
-    ![Ekran główny podczas zmiany profilu na 80%](../images/v4/Profiles/profile_switch_running.png)
-    
-    Aby **wrócić do 100%** przed końcem, powtórz te kroki i zostaw **Procent** na 100, a **Czas trwania** na 0.
-    
-    ```{admonition} Procent jednym dotknięciem
-    :class: tip
-    Jeśli często używasz tego samego procentu (sport, choroba), dodaj [skrót profilu](#profile-shortcuts) do paska QuickLaunch albo utwórz [scenę](Scenes.md). Oba sposoby jednym dotknięciem aktywują profil z ustawionym procentem i czasem trwania.
-    
+    ![Okno potwierdzenia — profil, procent i czas trwania](../images/v4/Profiles/profile_activate_confirm.png)
+
+Po powrocie na ekran główny nazwa profilu pokazuje procent i pozostały czas, na przykład *Normal (80%) (59')*. Gdy działa zmiana z czasem trwania, nazwa jest żółta. Gwiazdka oznacza zmianę na wykresie glukozy. Zobacz [ekran główny](#aaps-screens-profile--target).
+
+![Ekran główny podczas zmiany profilu na 80%](../images/v4/Profiles/profile_switch_running.png)
+
+Aby **wrócić do 100%** przed końcem, powtórz te kroki i zostaw **Procent** na 100, a **Czas trwania** na 0.
+
+```{tip}
+**Procent jednym dotknięciem**
+
+Jeśli często używasz tego samego procentu (sport, choroba), dodaj [skrót profilu](#profile-shortcuts) do paska QuickLaunch albo utwórz [scenę](Scenes.md). Oba sposoby jednym dotknięciem aktywują profil z ustawionym procentem i czasem trwania.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Przyciski na dole działają na **wybrany** profil: **➕ Dodaj**, **✏️ Edyt
 
 **⧉ Sklonuj** ma ikonę dwóch kwadratów, często używaną do *kopiowania*, ale niczego nie trzeba wklejać: duplikat powstaje w jednym kroku. Potwierdź *Sklonować profil „Normal”?*, a nowy profil o nazwie *Normal kopia* (albo *Normal kopia 2*, jeśli ta nazwa jest już zajęta) zostanie dodany na końcu karuzeli i wybrany, gotowy do użycia **✏️ Edytuj** (tam możesz też zmienić jego nazwę). To nie to samo co klonowanie dawnej **zmiany profilu** z Historii leczenia. Tamto tworzy nowy profil *z już uwzględnionym procentem i przesunięciem czasu*. Zobacz [Zachowaj zmianę profilu na później](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Widzisz tylko przycisk ▶ Aktywuj?** Twoje ustawienia są chronione, więc ekran otwiera się tylko do odczytu. Dotknij **✏️ ołówka** na górnym pasku i wpisz hasło ustawień. Zobacz [Ochrona ustawień blokuje teraz także ekrany zarządzania](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Widzisz tylko przycisk ▶ Aktywuj?** Twoje ustawienia są chronione, więc ekran otwiera się tylko do odczytu. Dotknij **✏️ ołówka** na górnym pasku i wpisz hasło ustawień. Zobacz [Ochrona ustawień blokuje teraz także ekrany zarządzania](#v4changes-read-only-management).
 
 ### Zmiana kolejności profili
 
@@ -96,14 +105,19 @@ Jeśli dawki bazowe przy wybranym procencie nie pasują do Twojej pompy, na gór
 
 Dotknij **▶ Aktywuj**, potem **OK** w oknie potwierdzenia. Działający profil ma wtedy na karcie oznaczenie **AKTYWNY**.
 
-```{admonition} Twoja pompa może zaokrąglać dawki bazowe :class: note Każda pompa może podawać dawkę bazową tylko w swoich krokach (na przykład 0,05 U/h), więc zaokrągla dawki z Twojego **profilu**. **AAPS** używa wtedy dawki bazowej, którą pompa naprawdę podaje, więc IOB i TDD pozostają poprawne. Jeśli pompa podaje dziennie trochę więcej lub mniej insuliny niż Twój **profil**, komunikat *„Profil bazowy w pompie uaktualniony”* pokazuje, o ile, na przykład *„podaje 10,00 U dziennie zamiast 10,12 U”*.
+```{note}
+**Twoja pompa może zaokrąglać dawki bazowe**
+
+Każda pompa może podawać dawkę bazową tylko w swoich krokach (na przykład 0,05 U/h), więc zaokrągla dawki z Twojego **profilu**. **AAPS** używa wtedy dawki bazowej, którą pompa naprawdę podaje, więc IOB i TDD pozostają poprawne. Jeśli pompa podaje dziennie trochę więcej lub mniej insuliny niż Twój **profil**, komunikat *„Profil bazowy w pompie uaktualniony”* pokazuje, o ile, na przykład *„podaje 10,00 U dziennie zamiast 10,12 U”*.
 
 Jeśli pompa zgłasza dawkę bazową, która bardzo różni się od Twojego **profilu**, **AAPS** zostawia dawkę bazową z **profilu** i prosi Cię o sprawdzenie dawek bazowych w pompie.
+```
 
-    <br />```{admonition} Procent i przesunięcie czasu pozwalają długo korzystać z jednego profilu
-    :class: note
-    Zamiast tworzyć wiele podobnych profili, zachowaj jeden profil podstawowy i w powtarzających się sytuacjach (choroba, ćwiczenia, podróż) aktywuj go z innym **procentem** lub **przesunięciem czasu**. Właśnie to automatyzują [sceny](Scenes.md).
-    
+```{note}
+**Procent i przesunięcie czasu pozwalają długo korzystać z jednego profilu**
+
+Zamiast tworzyć wiele podobnych profili, zachowaj jeden profil podstawowy i w powtarzających się sytuacjach (choroba, ćwiczenia, podróż) aktywuj go z innym **procentem** lub **przesunięciem czasu**. Właśnie to automatyzują [sceny](Scenes.md).
+```
 
 Zmianę profilu możesz wykonać nie tylko z tego ekranu. Tę samą zmianę można też uruchomić z **zegarka z Wear OS**, ze sparowanego **urządzenia opiekuna** (zobacz [Sterowanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md)), ze **[sceny](Scenes.md)** albo z reguły **Automatyzacji**.
 

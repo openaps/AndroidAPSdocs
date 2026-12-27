@@ -18,35 +18,42 @@ Hvorfor bruge en **profilprocent** i stedet for en midlertidig justering af basa
 
 Du skal have mindst én gemt **profil**. En **profilprocent** bruges altid gennem et **profilskift**: Du aktiverer en **profil** igen, denne gang med en procent.
 
-```{admonition} Kommer du fra AAPS 3? :class: note Et langt tryk på profilnavnet åbner ikke længere dialogen til profilskift. **Tryk** på profilnavnet, og tryk derefter på den runde knap **▶** nederst til højre: Den åbner de samme indstillinger (procent, varighed, midlertidigt mål Aktivitet).
+```{note}
+**Kommer du fra AAPS 3?**
 
-    <br />1. På hovedskærmen skal du **trykke på profilnavnet** (ved siden af stjerneikonet). [Profilskærmen](#ProfileSwitch-manage-v4) åbner på kortet for den **profil**, der kører nu, markeret med **AKTIV**.
+Et langt tryk på profilnavnet åbner ikke længere dialogen til profilskift. **Tryk** på profilnavnet, og tryk derefter på den runde knap **▶** nederst til højre: Den åbner de samme indstillinger (procent, varighed, midlertidigt mål Aktivitet).
+```
+
+1. På hovedskærmen skal du **trykke på profilnavnet** (ved siden af stjerneikonet). [Profilskærmen](#ProfileSwitch-manage-v4) åbner på kortet for den **profil**, der kører nu, markeret med **AKTIV**.
     
-       ![Tryk på profilnavnet på hovedskærmen for at åbne profilskærmen](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Tryk på profilnavnet på hovedskærmen for at åbne profilskærmen](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Hvis du vil beholde den samme **profil**, så lad kortet **AKTIV** være valgt. Hvis du samtidig vil skifte **profil**, så stryg til et andet kort.
+
+3. Tryk på den runde knap **▶** (**Aktiver**) nederst til højre. Skærmen **Aktiver** åbner.
+4. Indstil **Procentdel** med **−** / **+** (i trin på 5%), eller skriv den ind (30 til 250%). Feltet starter altid på **100%**: Det viser ikke den procent, der kører nu. Indtast f.eks. **80** for 20% mindre insulin eller **120** for 20% mere.
+5. Indstil **Varighed** i minutter:
     
-    2. Hvis du vil beholde den samme **profil**, så lad kortet **AKTIV** være valgt. Hvis du samtidig vil skifte **profil**, så stryg til et andet kort.
-    3. Tryk på den runde knap **▶** (**Aktiver**) nederst til højre. Skærmen **Aktiver** åbner.
-    4. Indstil **Procentdel** med **−** / **+** (i trin på 5%), eller skriv den ind (30 til 250%). Feltet starter altid på **100%**: Det viser ikke den procent, der kører nu. Indtast f.eks. **80** for 20% mindre insulin eller **120** for 20% mere.
-    5. Indstil **Varighed** i minutter:
-       * **0** beholder den nye procent, indtil du laver et nyt **profilskift**;
-       * enhver anden værdi afslutter skiftet efter den tid, og **AAPS** går tilbage til den **profil**, der kørte før.
+    - **0** beholder den nye procent, indtil du laver et nyt **profilskift**;
+    - enhver anden værdi afslutter skiftet efter den tid, og **AAPS** går tilbage til den **profil**, der kørte før.
     
-       ![Skærmen Aktiver indstillet til 80% i 60 minutter](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Skærmen Aktiver indstillet til 80% i 60 minutter](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Tryk på **▶ Aktiver** nederst på skærmen. Kontroller oversigten i dialogen **Profilskift**, og tryk på **OK**.
     
-    6. Tryk på **▶ Aktiver** nederst på skærmen. Kontroller oversigten i dialogen **Profilskift**, og tryk på **OK**.
-    
-       ![Bekræftelsesdialogen — profil, procent og varighed](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Tilbage på hovedskærmen viser profilnavnet procenten og den resterende tid, f.eks. *Normal (80%) (59')*, og bliver gult, mens et skift med varighed kører. En stjerne markerer skiftet på glukosegrafen. Se [hovedskærmen](#aaps-screens-profile--target).
-    
-    ![Hovedskærmen, mens et profilskift på 80% kører](../images/v4/Profiles/profile_switch_running.png)
-    
-    For at **gå tilbage til 100%** før tiden er gået, skal du gentage trinene og beholde **Procentdel** på 100 og **Varighed** på 0.
-    
-    ```{admonition} Procenter med ét tryk
-    :class: tip
-    Hvis du ofte bruger den samme procent (sport, sygdom), så tilføj en [profilgenvej](#profile-shortcuts) til Hurtigstart-linjen, eller opret en [scene](Scenes.md). Begge dele aktiverer en profil med en forudindstillet procent og varighed med ét tryk.
-    
+    ![Bekræftelsesdialogen — profil, procent og varighed](../images/v4/Profiles/profile_activate_confirm.png)
+
+Tilbage på hovedskærmen viser profilnavnet procenten og den resterende tid, f.eks. *Normal (80%) (59')*, og bliver gult, mens et skift med varighed kører. En stjerne markerer skiftet på glukosegrafen. Se [hovedskærmen](#aaps-screens-profile--target).
+
+![Hovedskærmen, mens et profilskift på 80% kører](../images/v4/Profiles/profile_switch_running.png)
+
+For at **gå tilbage til 100%** før tiden er gået, skal du gentage trinene og beholde **Procentdel** på 100 og **Varighed** på 0.
+
+```{tip}
+**Procenter med ét tryk**
+
+Hvis du ofte bruger den samme procent (sport, sygdom), så tilføj en [profilgenvej](#profile-shortcuts) til Hurtigstart-linjen, eller opret en [scene](Scenes.md). Begge dele aktiverer en profil med en forudindstillet procent og varighed med ét tryk.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Knapperne nederst virker på den **valgte** profil: **➕ Tilføj**, **✏️ Re
 
 **⧉ Klon** bruger ikonet med to firkanter, som ofte bruges til *kopier*, men der er intet at indsætte: Den laver kopien i ét trin. Bekræft *Klon profilen "Normal"?*, og en ny profil med navnet *Normal kopi* (eller *Normal kopi 2*, hvis det navn allerede er brugt) tilføjes sidst i karrusellen og vælges, klar til **✏️ Rediger** (hvor du også kan omdøbe den). Det er ikke det samme som at klone et tidligere **profilskift** fra behandlingshistorikken, hvilket opretter en ny profil *med procent og tidsforskydning lagt ind*. Se [Gem et profilskift til senere brug](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Kun knappen ▶ Aktiver?** Dine indstillinger er beskyttet, så skærmen åbner skrivebeskyttet. Tryk på **✏️ blyanten** i den øverste linje, og indtast din adgangskode til indstillingerne. Se [Beskyttelse af indstillinger låser nu også administrationsskærmene](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Kun knappen ▶ Aktiver?** Dine indstillinger er beskyttet, så skærmen åbner skrivebeskyttet. Tryk på **✏️ blyanten** i den øverste linje, og indtast din adgangskode til indstillingerne. Se [Beskyttelse af indstillinger låser nu også administrationsskærmene](#v4changes-read-only-management).
 
 ### Skift rækkefølge på profiler
 
@@ -96,14 +105,19 @@ Hvis basalraterne med den valgte procent ikke er kompatible med din pumpe, vises
 
 Tryk på **▶ Aktiver**, og derefter på **OK** i bekræftelsesdialogen. Den profil, der kører, har derefter mærket **AKTIV** på sit kort.
 
-```{admonition} Din pumpe kan afrunde basalraterne :class: note Hver pumpe kan kun give basalrater i sine egne trin (f.eks. 0,05 E/t), så den afrunder raterne i din **profil**. **AAPS** bruger derefter den basal, som pumpen faktisk giver, så IOB og TDD forbliver korrekte. Hvis pumpen giver lidt mere eller mindre insulin pr. dag end din **profil**, fortæller meddelelsen *»Basalprofilen i pumpen er opdateret«* hvor meget, f.eks. *»den giver 10,00 IE pr. dag i stedet for 10,12 IE«*.
+```{note}
+**Din pumpe kan afrunde basalraterne**
+
+Hver pumpe kan kun give basalrater i sine egne trin (f.eks. 0,05 E/t), så den afrunder raterne i din **profil**. **AAPS** bruger derefter den basal, som pumpen faktisk giver, så IOB og TDD forbliver korrekte. Hvis pumpen giver lidt mere eller mindre insulin pr. dag end din **profil**, fortæller meddelelsen *»Basalprofilen i pumpen er opdateret«* hvor meget, f.eks. *»den giver 10,00 IE pr. dag i stedet for 10,12 IE«*.
 
 Hvis pumpen rapporterer en basal, der ligger langt fra din **profil**, beholder **AAPS** **profilens** basal og beder dig kontrollere basalraterne i pumpen.
+```
 
-    <br />```{admonition} Med procent og tidsforskydning rækker én profil langt
-    :class: note
-    I stedet for at lave mange ens profiler kan du beholde én grundprofil og bruge den med en anden **procent** eller **tidsforskydning** i situationer, der kommer igen (sygdom, motion, rejser). Det er præcis det, [scener](Scenes.md) automatiserer.
-    
+```{note}
+**Med procent og tidsforskydning rækker én profil langt**
+
+I stedet for at lave mange ens profiler kan du beholde én grundprofil og bruge den med en anden **procent** eller **tidsforskydning** i situationer, der kommer igen (sygdom, motion, rejser). Det er præcis det, [scener](Scenes.md) automatiserer.
+```
 
 Et profilskift er ikke begrænset til denne skærm. Det samme skift kan også startes fra et **Wear OS-ur**, en parret **klient** (se [Styring mellem hovedenhed ↔ klient](../RemoteFeatures/ClientMasterControl.md)), en **[scene](Scenes.md)** eller en **automatiseringsregel**.
 

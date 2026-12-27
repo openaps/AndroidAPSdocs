@@ -22,9 +22,11 @@ Asegúrate de que `Automatic Calibration` (7) está desactivado. Si la casilla `
 
 Toca `Extra Options`(8)
 
-    {admonition} Aviso de seguridad
-    :class: warning
-    Tienes que desactivar «Upload treatments» (subir tratamientos) en xDrip; si no, los tratamientos pueden duplicarse en Nightscout y en AAPSClient, y allí la COB y la IOB serán falsas.
+```{warning}
+**Aviso de seguridad**
+
+Tienes que desactivar «Upload treatments» (subir tratamientos) en xDrip; si no, los tratamientos pueden duplicarse en Nightscout y en AAPSClient, y allí la COB y la IOB serán falsas. 
+```
 
 Desactiva `Upload treatments`(9) y asegúrate de que **NO** vas a usar `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Sigue las instrucciones:
 
 - Inicia el sensor en xDrip.
     
-        {admonition} Advertencia de seguridad
-        :class: warning
-        No uses los datos del sensor antes de que termine la hora de calentamiento: los valores pueden ser muy altos y causar decisiones erróneas en AAPS.
+    ```{warning}
+    **Aviso de seguridad**
+    
+    No uses los datos del sensor antes de que termine la hora de calentamiento: los valores pueden ser muy altos y causar decisiones erróneas en AAPS.  
+    ```
     
     → Menú hamburguesa (1) → Start sensor (2) → Start sensor (3) → Pon la hora exacta en que lo iniciaste con el lector o con la app del fabricante. Si no lo iniciaste hoy, responde «Not Today» (4).
 

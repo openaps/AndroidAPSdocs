@@ -53,7 +53,9 @@ Det betyder att måltiden är smält och att det inte finns fler kolhydrater kva
 
 **AAPS** kan visa [COB=0 trots att du fortfarande har aktiva kolhydrater](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB når 0 för tidigt**
+(profiletuning-cob-zero-early)=
+
+**COB når 0 för tidigt**
 
 Om COB går till 0 medan ditt BG fortfarande stiger av måltiden, och du ser orange punkter i COB-grafen, har **AAPS** tagit bort kolhydraterna med den [minimala kolhydratupptagningen](#cob-calculation-oref1), snabbare än du tog upp dem.
 

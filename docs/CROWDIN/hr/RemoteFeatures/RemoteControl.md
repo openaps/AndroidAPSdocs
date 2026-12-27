@@ -220,7 +220,9 @@ Više o tome [ovdje](https://nightscout.github.io/nightscout/discover/#edit-mode
 
 **AAPS** ne preuzima te promjene iz Nightscouta. Takve promjene unosite izravno u aplikaciji **AAPS** ili na uparenom **AAPSClientu**.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Pametni satovi
 

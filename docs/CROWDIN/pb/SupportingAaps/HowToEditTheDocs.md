@@ -156,7 +156,9 @@ As imagens ficam na pasta images da língua inglesa e são passadas automaticame
 
 No momento, não traduzimos imagens: as imagens devem ter o **mínimo possível de texto**, para que sejam acessíveis a quem não lê inglês.
 
-(make-a-PR-image-size)= Use um tamanho razoável para as imagens, que devem ser legíveis no PC, no tablet e no celular.
+(make-a-PR-image-size)=
+
+Use um tamanho razoável para as imagens, que devem ser legíveis no PC, no tablet e no celular.
 
 - As capturas de tela de páginas web devem ter no máximo **1050 pixels de largura**.
 - Diagramas de fluxos de processo devem ter no máximo **1050 pixels de largura**.
@@ -191,6 +193,8 @@ Por isso, é uma boa prática começar com o nome do arquivo e depois o nome da 
 
 Use apenas letras minúsculas e separe as palavras com hífens.
 
+Deixe uma linha em branco depois da referência com nome. Sem ela, o Crowdin pode juntar a referência com a linha seguinte, e o link não funciona nas páginas traduzidas. Se você precisar de duas referências no mesmo lugar, coloque uma linha em branco entre elas também.
+
 Depois, coloque um link para essa referência no texto que você está escrevendo, com o seguinte tipo de link.
 
 - Links internos para referências com nome: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Além disso, você pode adicionar notas recolhíveis para informações detalhad
 
 #### Notas
 
-    ```{admonition} Note headline
-    :class: note
-    This is a note.
+Escreva uma nota assim:
+
+    ```{note}
+    **Título da nota**
+    
+    Esta é uma nota.
     ```
     
 
-```{admonition} Note headline :class: note This is a note.
+Ela aparece assim:
 
-    <br />#### Avisos
-    
-    ````
-    ```{admonition} Warning
-    :class: warning
-    This is a warning.
-    
+```{note}
+**Título da nota**
 
-    ```{admonition} Warning headline
-    :class: warning
-    This is a warning.
+Esta é uma nota.
+```
+
+#### Avisos
+
+Escreva um aviso assim:
+
+    ```{warning}
+    **Título do aviso**
+    
+    Este é um aviso.
     ```
     
-    #### Notas recolhíveis
-    
-    
 
-    {admonition} leituras mais detalhadas para leitores interessados
+Ela aparece assim:
+
+```{warning}
+**Título do aviso**
+
+Este é um aviso.
+```
+
+Você também pode usar `{tip}`, `{important}` e `{danger}`.
+
+Coloque o título em negrito na primeira linha dentro da caixa, não na linha com as crases. Em algumas páginas mais antigas, o Crowdin quebra uma caixa que tem o título ao lado das crases, e a página traduzida perde a formatação.
+
+#### Notas recolhíveis
+
+Escreva uma nota recolhível assim:
+
+    ```{admonition} leituras mais detalhadas para leitores interessados
     :class: dropdown
     
     Esta caixa foi recolhida,
     o que significa que você pode adicionar conteúdo mais longo aqui,
     sem ocupar muito espaço na página.
+    ```
     
 
-````
-
-```{admonition} further detailed readings for interested readers :class: dropdown This admonition has been collapsed, meaning you can add longer form content here, without it taking up too much space on the page.
-
-```
+Não use uma nota recolhível em uma página mais antiga sem verificar depois a página traduzida.
 
 ## Tabelas
 

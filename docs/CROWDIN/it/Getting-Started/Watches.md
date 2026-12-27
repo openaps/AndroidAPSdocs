@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smartwatch e AAPS
 
 Puoi usare vari smartwatch per vedere alcune delle informazioni di **AAPS** o per eseguire azioni da remoto.
@@ -96,7 +97,9 @@ Questi sono i quadranti di base inclusi in **AAPS**. Ce ne sono [altri](#WearOS_
 
 Trovi altri dettagli sui quadranti e sull'uso quotidiano, compreso come creare (e condividere) un quadrante personalizzato, nella sezione [AAPS su smartwatch Wear OS](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## App companion esterne
 

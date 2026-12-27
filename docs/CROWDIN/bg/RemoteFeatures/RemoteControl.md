@@ -220,7 +220,9 @@ APK файлът на **AAPSClient** вече може да бъде:
 
 **AAPS** не взема тези промени от Nightscout. Правете такива промени директно в приложението **AAPS** или на свързан **AAPSClient**.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Смарт часовници
 

@@ -92,20 +92,25 @@ Ekranın üç bölümü vardır:
 
 Bir ön ayar kartını seçmek, onun **hedefini** ve **süresini** düzenleyiciye yükler.
 
-```{admonition} Yerleşik ve özel ön ayarlar :class: note Yerleşik ön ayarlar — **Yakında Yenecek**, **Aktivite** ve **Hipo** — her zaman vardır ve **silinemez** (ancak değerlerini değiştirip kaydedebilirsiniz). Kendiniz oluşturduğunuz tüm ön ayarlar **özel** ön ayarlardır ve serbestçe düzenlenebilir veya silinebilir.
+```{note}
+**Yerleşik ve özel ön ayarlar**
 
-    <br />### Geçici hedefi etkinleştirme
-    
-    İstediğiniz ön ayara kaydırın (değerleri düzenleyiciye yüklenir), isterseniz düzenleyicide **hedefi**/**süreyi** değiştirin, sonra **▶ Etkinleştir** düğmesine dokunun. Herhangi bir şey başlamadan önce bir onay tam hedefi, süreyi ve nedeni gösterir:
-    
-    ![Etkinleştirme onayı](../images/v4/TempTarget/TempTarget8.png)
-    
-    Onayladıktan sonra geçici hedef hemen (veya seçilen **Etkinleştirme** zamanında) başlar ve ayarlanan **süre** boyunca çalışır.
-    
-    ```{admonition} Sayıları düzenlemek tek seferliktir — ön ayarı değiştirmez
-    :class: important
-    Düzenleyicideki **hedef** ve **süre**, **Etkinleştir** düğmesinin *şimdi* kullanacağı değerlerdir. Bunları değiştirirseniz, bu değişiklik **geçicidir**: yalnızca bu etkinleştirme için geçerlidir ve **kayıtlı ön ayarı değiştirmez**. Böylece ön ayarı kalıcı olarak değiştirmeden tek seferlik bir GH'yi "ayarlayıp etkinleştirebilirsiniz" (örneğin bugün *Aktivite*'yi biraz farklı bir hedefle etkinleştirmek).
-    
+Yerleşik ön ayarlar — **Yakında Yenecek**, **Aktivite** ve **Hipo** — her zaman vardır ve **silinemez** (ancak değerlerini değiştirip kaydedebilirsiniz). Kendiniz oluşturduğunuz tüm ön ayarlar **özel** ön ayarlardır ve serbestçe düzenlenebilir veya silinebilir.
+```
+
+### Geçici hedefi etkinleştirme
+
+İstediğiniz ön ayara kaydırın (değerleri düzenleyiciye yüklenir), isterseniz düzenleyicide **hedefi**/**süreyi** değiştirin, sonra **▶ Etkinleştir** düğmesine dokunun. Herhangi bir şey başlamadan önce bir onay tam hedefi, süreyi ve nedeni gösterir:
+
+![Etkinleştirme onayı](../images/v4/TempTarget/TempTarget8.png)
+
+Onayladıktan sonra geçici hedef hemen (veya seçilen **Etkinleştirme** zamanında) başlar ve ayarlanan **süre** boyunca çalışır.
+
+```{important}
+**Sayıları düzenlemek tek seferliktir — ön ayarı değiştirmez**
+
+Düzenleyicideki **hedef** ve **süre**, **Etkinleştir** düğmesinin *şimdi* kullanacağı değerlerdir. Bunları değiştirirseniz, bu değişiklik **geçicidir**: yalnızca bu etkinleştirme için geçerlidir ve **kayıtlı ön ayarı değiştirmez**. Böylece ön ayarı kalıcı olarak değiştirmeden tek seferlik bir GH'yi "ayarlayıp etkinleştirebilirsiniz" (örneğin bugün *Aktivite*'yi biraz farklı bir hedefle etkinleştirmek).
+```
 
 ### Değişiklikleri bir ön ayara kaydetme
 
@@ -154,13 +159,17 @@ En hızlı yol, ana ekrandaki **hedef çipine** dokunmaktır (çip mevcut hedef 
 
 Bu, yukarıda anlatılan **Geçici Hedef** ekranını açar — bir ön ayara kaydırın ve **▶ Etkinleştir** düğmesine dokunun. Aynı ekrana **Yönet** → **Geçici Hedef** yoluyla da ulaşılabilir.
 
-(TempTargets-carbs-dialog)= Karbonhidrat girerken **Geçici Hedef** ekranını açmanıza hiç gerek yoktur: **Karbonhidrat iletişim kutusunun** (**Tedaviler** → **Karbonhidrat**) üstünde **Hipo GH başlat**, **Yakında Yenecek GH başlat** ve **Aktivite GH başlat** anahtarları vardır. Birini açın; ilgili ön ayar, karbonhidrat girişiyle birlikte etkinleştirilir:
+(TempTargets-carbs-dialog)=
+
+Karbonhidrat girerken **Geçici Hedef** ekranını açmanıza hiç gerek yoktur: **Karbonhidrat iletişim kutusunun** (**Tedaviler** → **Karbonhidrat**) üstünde **Hipo GH başlat**, **Yakında Yenecek GH başlat** ve **Aktivite GH başlat** anahtarları vardır. Birini açın; ilgili ön ayar, karbonhidrat girişiyle birlikte etkinleştirilir:
 
 ![Karbonhidrat iletişim kutusundaki GH anahtarları](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Otomatik Hipo GH
-    :class: note
-    Glikozunuz 72 mg/dL (4 mmol/L) altındayken **Karbonhidrat iletişim kutusunu** açarsanız, **AAPS** sizin için **Hipo GH başlat** anahtarını önceden seçer (daha uzun kalan süreye sahip daha yüksek bir geçici hedef zaten çalışmıyorsa).
+```{note}
+**Otomatik Hipo GH**
+
+Glikozunuz 72 mg/dL (4 mmol/L) altındayken **Karbonhidrat iletişim kutusunu** açarsanız, **AAPS** sizin için **Hipo GH başlat** anahtarını önceden seçer (daha uzun kalan süreye sahip daha yüksek bir geçici hedef zaten çalışmıyorsa).
+```
 
 (TempTargets-change-preset-defaults)=
 

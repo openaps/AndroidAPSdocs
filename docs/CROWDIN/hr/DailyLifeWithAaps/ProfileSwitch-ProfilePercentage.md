@@ -18,35 +18,42 @@ Zašto koristiti **postotak profila** umjesto privremene prilagodbe bazala? Da b
 
 Trebate barem jedan spremljeni **profil**. **Postotak profila** uvijek se primjenjuje **zamjenom profila**: ponovno aktivirate **profil**, ovaj put s postotkom.
 
-```{admonition} Prelazite s AAPS-a 3? :class: note Dugi pritisak na naziv profila više ne otvara dijaloški okvir za zamjenu profila. **Dodirnite** naziv profila, a zatim dodirnite okrugli gumb **▶** dolje desno: otvara iste postavke (postotak, trajanje, privremeni cilj Aktivnost).
+```{note}
+**Prelazite s AAPS-a 3?**
 
-    <br />1. Na glavnom zaslonu **dodirnite naziv profila** (pored ikone zvjezdice). [Zaslon profila](#ProfileSwitch-manage-v4) otvara se na kartici **profila** koji je trenutačno aktivan, označenoj s **AKTIVAN**.
+Dugi pritisak na naziv profila više ne otvara dijaloški okvir za zamjenu profila. **Dodirnite** naziv profila, a zatim dodirnite okrugli gumb **▶** dolje desno: otvara iste postavke (postotak, trajanje, privremeni cilj Aktivnost).
+```
+
+1. Na glavnom zaslonu **dodirnite naziv profila** (pored ikone zvjezdice). [Zaslon profila](#ProfileSwitch-manage-v4) otvara se na kartici **profila** koji je trenutačno aktivan, označenoj s **AKTIVAN**.
     
-       ![Dodirnite naziv profila na glavnom zaslonu da biste otvorili zaslon profila](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Dodirnite naziv profila na glavnom zaslonu da biste otvorili zaslon profila](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Ako želite zadržati isti **profil**, ostavite odabranu karticu **AKTIVAN**. Ako istovremeno želite promijeniti **profil**, prijeđite prstom na drugu karticu.
+
+3. Dodirnite okrugli gumb **▶** (**Aktiviraj**) dolje desno. Otvara se zaslon **Aktiviraj**.
+4. Postavite **Postotak** gumbima **−** / **+** (u koracima od 5 %) ili ga upišite (od 30 do 250 %). Polje uvijek počinje od **100 %**: ne prikazuje postotak koji je trenutačno aktivan. Na primjer, unesite **80** za 20 % manje inzulina ili **120** za 20 % više.
+5. Postavite **Trajanje** u minutama:
     
-    2. Ako želite zadržati isti **profil**, ostavite odabranu karticu **AKTIVAN**. Ako istovremeno želite promijeniti **profil**, prijeđite prstom na drugu karticu.
-    3. Dodirnite okrugli gumb **▶** (**Aktiviraj**) dolje desno. Otvara se zaslon **Aktiviraj**.
-    4. Postavite **Postotak** gumbima **−** / **+** (u koracima od 5 %) ili ga upišite (od 30 do 250 %). Polje uvijek počinje od **100 %**: ne prikazuje postotak koji je trenutačno aktivan. Na primjer, unesite **80** za 20 % manje inzulina ili **120** za 20 % više.
-    5. Postavite **Trajanje** u minutama:
-       * **0** zadržava novi postotak dok ne napravite novu **zamjenu profila**;
-       * svaka druga vrijednost završava zamjenu nakon tog vremena, a **AAPS** se vraća na **profil** koji je bio aktivan prije.
+    - **0** zadržava novi postotak dok ne napravite novu **zamjenu profila**;
+    - svaka druga vrijednost završava zamjenu nakon tog vremena, a **AAPS** se vraća na **profil** koji je bio aktivan prije.
     
-       ![Zaslon Aktiviraj postavljen na 80 % na 60 minuta](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Zaslon Aktiviraj postavljen na 80 % na 60 minuta](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Dodirnite **▶ Aktiviraj** na dnu zaslona. Provjerite sažetak u dijaloškom okviru **Zamjena profila** i dodirnite **U redu**.
     
-    6. Dodirnite **▶ Aktiviraj** na dnu zaslona. Provjerite sažetak u dijaloškom okviru **Zamjena profila** i dodirnite **U redu**.
-    
-       ![Dijaloški okvir za potvrdu – profil, postotak i trajanje](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Na glavnom zaslonu naziv profila sada prikazuje postotak i preostalo vrijeme, na primjer *Normal (80%) (59')*, i postaje žut dok traje zamjena s trajanjem. Zvjezdica označava zamjenu na grafu glukoze. Pogledajte [glavni zaslon](#aaps-screens-profile--target).
-    
-    ![Glavni zaslon dok traje zamjena profila na 80 %](../images/v4/Profiles/profile_switch_running.png)
-    
-    Ako se želite **vratiti na 100 %** prije kraja, ponovite korake i ostavite **Postotak** na 100 i **Trajanje** na 0.
-    
-    ```{admonition} Postoci jednim dodirom
-    :class: tip
-    Ako često koristite isti postotak (sport, bolest), dodajte [prečac profila](#profile-shortcuts) na traku Brzog pokretanja ili izradite [scenu](Scenes.md). Oboje jednim dodirom primjenjuje profil s unaprijed zadanim postotkom i trajanjem.
-    
+    ![Dijaloški okvir za potvrdu – profil, postotak i trajanje](../images/v4/Profiles/profile_activate_confirm.png)
+
+Na glavnom zaslonu naziv profila sada prikazuje postotak i preostalo vrijeme, na primjer *Normal (80%) (59')*, i postaje žut dok traje zamjena s trajanjem. Zvjezdica označava zamjenu na grafu glukoze. Pogledajte [glavni zaslon](#aaps-screens-profile--target).
+
+![Glavni zaslon dok traje zamjena profila na 80 %](../images/v4/Profiles/profile_switch_running.png)
+
+Ako se želite **vratiti na 100 %** prije kraja, ponovite korake i ostavite **Postotak** na 100 i **Trajanje** na 0.
+
+```{tip}
+**Postoci jednim dodirom**
+
+Ako često koristite isti postotak (sport, bolest), dodajte [prečac profila](#profile-shortcuts) na traku Brzog pokretanja ili izradite [scenu](Scenes.md). Oboje jednim dodirom primjenjuje profil s unaprijed zadanim postotkom i trajanjem.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Gumbi na dnu djeluju na **odabrani** profil: **➕ Dodaj**, **✏️ Uredi**, **
 
 **⧉ Kloniraj** koristi ikonu s dva kvadrata koja često znači *kopiraj*, ali nema što zalijepiti: kopiju izrađuje u jednom koraku. Potvrdite *Klonirati profil „Normal“?* i novi profil pod nazivom *Normal kopija* (ili *Normal kopija 2* ako se taj naziv već koristi) dodaje se na kraj vrtuljka i odabire, spreman za **✏️ Uredi** (gdje ga možete i preimenovati). To nije isto kao kloniranje prošle **zamjene profila** iz povijesti tretmana, koje izrađuje novi profil *s primijenjenim postotkom i vremenskim pomakom*. Pogledajte [Spremite zamjenu profila za kasnije](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Samo gumb ▶ Aktiviraj?** Vaše postavke su zaštićene, pa se zaslon otvara samo za čitanje. Dodirnite **✏️ olovku** na gornjoj traci i unesite lozinku za postavke. Pogledajte [Zaštita postavki sada zaključava i zaslone za upravljanje](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Samo gumb ▶ Aktiviraj?** Vaše postavke su zaštićene, pa se zaslon otvara samo za čitanje. Dodirnite **✏️ olovku** na gornjoj traci i unesite lozinku za postavke. Pogledajte [Zaštita postavki sada zaključava i zaslone za upravljanje](#v4changes-read-only-management).
 
 ### Promjena redoslijeda profila
 
@@ -96,14 +105,19 @@ Ako bazalne stope uz odabrani postotak nisu kompatibilne s vašom pumpom, na vrh
 
 Dodirnite **▶ Aktiviraj**, a zatim **U redu** u dijaloškom okviru za potvrdu. Kartica aktivnog profila tada nosi oznaku **AKTIVAN**.
 
-```{admonition} Vaša pumpa može zaokružiti bazalne stope :class: note Svaka pumpa može davati bazalne stope samo u vlastitim koracima (na primjer 0,05 J/h), pa zaokružuje stope vašeg **profila**. **AAPS** tada koristi bazal koji pumpa stvarno daje, pa aktivni inzulin (IOB) i TDD ostaju točni. Ako pumpa daje malo više ili manje inzulina dnevno od vašeg **profila**, obavijest *„Bazalni profil u pumpi je ažuriran“* govori vam koliko, na primjer *„daje 10,00 J dnevno umjesto 10,12 J“*.
+```{note}
+**Vaša pumpa može zaokružiti bazalne stope**
+
+Svaka pumpa može davati bazalne stope samo u vlastitim koracima (na primjer 0,05 J/h), pa zaokružuje stope vašeg **profila**. **AAPS** tada koristi bazal koji pumpa stvarno daje, pa aktivni inzulin (IOB) i TDD ostaju točni. Ako pumpa daje malo više ili manje inzulina dnevno od vašeg **profila**, obavijest *„Bazalni profil u pumpi je ažuriran“* govori vam koliko, na primjer *„daje 10,00 J dnevno umjesto 10,12 J“*.
 
 Ako pumpa javi bazal koji je daleko od vašeg **profila**, **AAPS** zadržava bazal iz **profila** i traži da provjerite bazalne stope u pumpi.
+```
 
-    <br />```{admonition} S postotkom i vremenskim pomakom jedan profil vrijedi za mnogo situacija
-    :class: note
-    Umjesto izrade mnogo sličnih profila, zadržite jedan osnovni profil i primijenite ga s drugim **postotkom** ili **vremenskim pomakom** za situacije koje se ponavljaju (bolest, tjelovježba, putovanje). Upravo to automatiziraju [scene](Scenes.md).
-    
+```{note}
+**S postotkom i vremenskim pomakom jedan profil vrijedi za mnogo situacija**
+
+Umjesto izrade mnogo sličnih profila, zadržite jedan osnovni profil i primijenite ga s drugim **postotkom** ili **vremenskim pomakom** za situacije koje se ponavljaju (bolest, tjelovježba, putovanje). Upravo to automatiziraju [scene](Scenes.md).
+```
 
 Zamjena profila nije ograničena na ovaj zaslon. Istu zamjenu možete pokrenuti i sa **sata s Wear OS-om**, s uparenog **klijenta** (pogledajte [Upravljanje glavni uređaj ↔ klijent](../RemoteFeatures/ClientMasterControl.md)), **[scenom](Scenes.md)** ili pravilom **Automatizacije**.
 

@@ -32,9 +32,11 @@ Si el vostre lloc està allotjat a Azure, molta gent ha vist que els problemes d
 
 Una solució per als problemes de connexió a Azure és posar, a la configuració de l'aplicació (Application settings), el protocol HTTP a 2.0 i Websockets a ON
 
-    {admonition} El control remot necessita websockets
-    :class: important
-    Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. El telèfon principal només en fa servir un mentre **Permetre el control des dels clients** està activat. Si la connexió websocket es talla sovint, el control remot no funciona. La sincronització de dades continua funcionant, però més lentament. El vostre proveïdor de Nightscout ha de permetre websockets.
+```{important}
+**El control remot necessita websockets**
+
+Els websockets són **obligatoris** per al control remot des d'**AAPSClient**, als dos telèfons. El telèfon principal només en fa servir un mentre **Permetre el control des dels clients** està activat. Si la connexió websocket es talla sovint, el control remot no funciona. La sincronització de dades continua funcionant, però més lentament. El vostre proveïdor de Nightscout ha de permetre websockets.
+```
 
 * No hi ha valors de glucèmia de Nightscout
 

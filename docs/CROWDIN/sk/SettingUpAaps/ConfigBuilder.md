@@ -69,6 +69,7 @@ Tento modul sa nedá vypnúť, pretože je základnou súčasťou **AAPS**.
 Základné informácie o tom, čo obsahuje váš **Profil**, nájdete na stránke [Váš profil AAPS](../SettingUpAaps/YourAapsProfile.md).
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Inzulín
 

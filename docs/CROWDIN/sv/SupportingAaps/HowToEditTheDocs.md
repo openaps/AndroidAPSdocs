@@ -156,7 +156,9 @@ Bilderna ligger i mappen images för det engelska språket och förs automatiskt
 
 Vi översätter inte bilder just nu: bilder ska innehålla **så lite text som möjligt** så att de fungerar även för läsare som inte kan engelska.
 
-(make-a-PR-image-size)= Använd en rimlig storlek på bilderna. De måste gå att läsa på dator, surfplatta och mobil.
+(make-a-PR-image-size)=
+
+Använd en rimlig storlek på bilderna. De måste gå att läsa på dator, surfplatta och mobil.
 
 - Skärmbilder från webbsidor ska vara högst **1050 pixlar breda**.
 - Diagram över processflöden ska vara högst **1050 pixlar breda**.
@@ -191,6 +193,8 @@ Därför är det bra att börja med filnamnet och sedan det referensnamn du väl
 
 Använd bara små bokstäver och bindestreck mellan orden.
 
+Lämna en tom rad efter den namngivna referensen. Utan den kan Crowdin slå ihop referensen med nästa rad, och då fungerar inte länken på de översatta sidorna. Om du behöver två referenser på samma ställe, sätt en tom rad mellan dem också.
+
 Länka sedan till den här referensen i texten du skriver med en länk av följande typ.
 
 - Interna länkar till namngivna referenser i texten: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Du kan också lägga till hopfällbara anteckningar för detaljerad information,
 
 #### Anteckningar
 
-    ```{admonition} Rubrik för anteckningen
-    :class: note
+Skriv en anteckning så här:
+
+    ```{note}
+    **Rubrik för anteckningen**
+    
     Det här är en anteckning.
     ```
     
 
-```{admonition} Rubrik för anteckningen :class: note Det här är en anteckning.
+Den ser ut så här:
 
-    <br />#### Varningar
-    
-    ````
-    ```{admonition} Varning
-    :class: warning
-    Det här är en varning.
-    
+```{note}
+**Rubrik för anteckningen**
 
-    ```{admonition} Rubrik för varningen
-    :class: warning
+Det här är en anteckning.
+```
+
+#### Varningar
+
+Skriv en varning så här:
+
+    ```{warning}
+    **Rubrik för varningen**
+    
     Det här är en varning.
     ```
     
-    #### Hopfällbara anteckningar
-    
-    
 
-    {admonition} fördjupning för intresserade läsare
+Den ser ut så här:
+
+```{warning}
+**Rubrik för varningen**
+
+Det här är en varning.
+```
+
+Du kan också använda `{tip}`, `{important}` och `{danger}`.
+
+Skriv rubriken i fetstil på den första raden inne i rutan, inte på raden med grava accenter (backticks). På en del äldre sidor förstör Crowdin en ruta som har rubriken bredvid de grava accenterna (backticks), och då förlorar den översatta sidan sin layout.
+
+#### Hopfällbara anteckningar
+
+Skriv en hopfällbar anteckning så här:
+
+    ```{admonition} fördjupning för intresserade läsare
     :class: dropdown
     
     Den här rutan är hopfälld,
     vilket betyder att du kan lägga till längre innehåll här
     utan att det tar för mycket plats på sidan.
+    ```
     
 
-````
-
-```{admonition} fördjupning för intresserade läsare :class: dropdown Den här rutan är hopfälld, vilket betyder att du kan lägga till längre innehåll här utan att det tar för mycket plats på sidan.
-
-```
+Använd inte en hopfällbar anteckning på en äldre sida utan att kontrollera den översatta sidan efteråt.
 
 ## Tabeller
 

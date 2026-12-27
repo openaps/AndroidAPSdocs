@@ -13,9 +13,10 @@
 
 펌프의 펌웨어를 확인하는 방법은 [OpenAPS 문서](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) 또는 [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware)에서 볼 수 있습니다.
 
-    {contents} 목차
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## AAPS에서 사용할 수 있는 펌프 기능
 

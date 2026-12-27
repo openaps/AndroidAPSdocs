@@ -18,35 +18,42 @@ Perché usare una **Percentuale profilo** invece di una variazione temporanea de
 
 Ti serve almeno un **Profilo** salvato. Una **Percentuale del profilo** si applica sempre con un **Cambio profilo**: attivi di nuovo un **Profilo**, questa volta con una percentuale.
 
-```{admonition} Vieni da AAPS 3? :class: note Un tocco lungo sul nome del profilo non apre più la finestra del cambio profilo. **Tocca** il nome del profilo, poi tocca il pulsante rotondo **▶** in basso a destra: si aprono le stesse impostazioni (percentuale, durata, target temporaneo Attività).
+```{note}
+**Vieni da AAPS 3?**
 
-    <br />1. Nella schermata principale, **tocca il nome del profilo** (accanto alla stella). Si apre la [schermata Profilo](#ProfileSwitch-manage-v4) sulla scheda del **Profilo** in uso, contrassegnata da **ATTIVO**.
+Un tocco lungo sul nome del profilo non apre più la finestra del cambio profilo. **Tocca** il nome del profilo, poi tocca il pulsante rotondo **▶** in basso a destra: si aprono le stesse impostazioni (percentuale, durata, target temporaneo Attività).
+```
+
+1. Nella schermata principale, **tocca il nome del profilo** (accanto alla stella). Si apre la [schermata Profilo](#ProfileSwitch-manage-v4) sulla scheda del **Profilo** in uso, contrassegnata da **ATTIVO**.
     
-       ![Tocca il nome del profilo nella schermata principale per aprire la schermata Profilo](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Tocca il nome del profilo nella schermata principale per aprire la schermata Profilo](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Per tenere lo stesso **Profilo**, lascia selezionata la scheda **ATTIVO**. Per cambiare anche **Profilo**, scorri fino a un'altra scheda.
+
+3. Tocca il pulsante rotondo **▶** (**Attiva**) in basso a destra. Si apre la schermata **Attiva**.
+4. Imposta la **Percentuale** con **−** / **+** (a passi del 5 %), oppure scrivila (da 30 a 250 %). Il campo parte sempre da **100 %**: non mostra la percentuale attualmente in uso. Per esempio, scrivi **80** per il 20 % di insulina in meno, o **120** per il 20 % in più.
+5. Imposta la **Durata** in minuti:
     
-    2. Per tenere lo stesso **Profilo**, lascia selezionata la scheda **ATTIVO**. Per cambiare anche **Profilo**, scorri fino a un'altra scheda.
-    3. Tocca il pulsante rotondo **▶** (**Attiva**) in basso a destra. Si apre la schermata **Attiva**.
-    4. Imposta la **Percentuale** con **−** / **+** (a passi del 5 %), oppure scrivila (da 30 a 250 %). Il campo parte sempre da **100 %**: non mostra la percentuale attualmente in uso. Per esempio, scrivi **80** per il 20 % di insulina in meno, o **120** per il 20 % in più.
-    5. Imposta la **Durata** in minuti:
-       * **0** mantiene la nuova percentuale fino al prossimo **Cambio profilo**;
-       * qualsiasi altro valore termina il cambio dopo quel tempo, e **AAPS** torna al **Profilo** che era in uso prima.
+    - **0** mantiene la nuova percentuale fino al prossimo **Cambio profilo**;
+    - qualsiasi altro valore termina il cambio dopo quel tempo, e **AAPS** torna al **Profilo** che era in uso prima.
     
-       ![La schermata Attiva impostata all'80 % per 60 minuti](../images/v4/Profiles/profile_activate_percentage.png)
+    ![La schermata Attiva impostata all'80 % per 60 minuti](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Tocca **▶ Attiva** in fondo alla schermata. Controlla il riepilogo nella finestra **Cambio profilo** e tocca **OK**.
     
-    6. Tocca **▶ Attiva** in fondo alla schermata. Controlla il riepilogo nella finestra **Cambio profilo** e tocca **OK**.
-    
-       ![La finestra di conferma: profilo, percentuale e durata](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Tornando alla schermata principale, il nome del profilo mostra la percentuale e il tempo rimasto, per esempio *Normal (80%) (59')*, e diventa giallo mentre è in corso un cambio con una durata. Una stella segna il cambio sul grafico della glicemia. Vedi [la schermata principale](#aaps-screens-profile--target).
-    
-    ![La schermata principale mentre è in corso un cambio profilo all'80 %](../images/v4/Profiles/profile_switch_running.png)
-    
-    Per **tornare al 100 %** prima della fine, ripeti i passi e lascia **Percentuale** a 100 e **Durata** a 0.
-    
-    ```{admonition} Percentuali con un solo tocco
-    :class: tip
-    Se usi spesso la stessa percentuale (sport, malattia), aggiungi una [scorciatoia del profilo](#profile-shortcuts) alla barra Avvio Rapido, oppure crea una [scena](Scenes.md). Entrambe applicano con un solo tocco un profilo con percentuale e durata già impostate.
-    
+    ![La finestra di conferma: profilo, percentuale e durata](../images/v4/Profiles/profile_activate_confirm.png)
+
+Tornando alla schermata principale, il nome del profilo mostra la percentuale e il tempo rimasto, per esempio *Normal (80%) (59')*, e diventa giallo mentre è in corso un cambio con una durata. Una stella segna il cambio sul grafico della glicemia. Vedi [la schermata principale](#aaps-screens-profile--target).
+
+![La schermata principale mentre è in corso un cambio profilo all'80 %](../images/v4/Profiles/profile_switch_running.png)
+
+Per **tornare al 100 %** prima della fine, ripeti i passi e lascia **Percentuale** a 100 e **Durata** a 0.
+
+```{tip}
+**Percentuali con un solo tocco**
+
+Se usi spesso la stessa percentuale (sport, malattia), aggiungi una [scorciatoia del profilo](#profile-shortcuts) alla barra Avvio Rapido, oppure crea una [scena](Scenes.md). Entrambe applicano con un solo tocco un profilo con percentuale e durata già impostate.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ I pulsanti in basso agiscono sul profilo **selezionato**: **➕ Aggiungi**, **�
 
 **⧉ Clona** usa l'icona dei due quadrati, spesso usata per *copia*, ma qui non c'è niente da incollare: il duplicato si crea in un solo passo. Conferma *Clonare profilo "Normal"?* e un nuovo profilo chiamato *Copia Normal* (o *Copia 2 Normal* se quel nome è già usato) viene aggiunto alla fine del carosello e selezionato, pronto per **✏️ Modifica** (dove puoi anche rinominarlo). Non è la stessa cosa che clonare un **Cambio profilo** passato dalla cronologia dei Trattamenti: quello crea un nuovo profilo *con la percentuale e lo sfasamento temporale applicati*. Vedi [Conservare un cambio profilo per usarlo più avanti](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Solo il pulsante ▶ Attiva?** Le tue impostazioni sono protette, quindi la schermata si apre in sola lettura. Tocca la **✏️ matita** nella barra in alto e inserisci la password delle impostazioni. Vedi [La protezione delle impostazioni ora blocca anche le schermate di gestione](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Solo il pulsante ▶ Attiva?** Le tue impostazioni sono protette, quindi la schermata si apre in sola lettura. Tocca la **✏️ matita** nella barra in alto e inserisci la password delle impostazioni. Vedi [La protezione delle impostazioni ora blocca anche le schermate di gestione](#v4changes-read-only-management).
 
 ### Riordinare i profili
 
@@ -96,14 +105,19 @@ Se le basali con la percentuale scelta non sono compatibili con il tuo micro, in
 
 Tocca **▶ Attiva**, poi **OK** nella finestra di conferma. Il profilo in uso mostra poi il badge **ATTIVO** sulla sua scheda.
 
-```{admonition} Il tuo micro può arrotondare le basali :class: note Ogni micro può erogare le basali solo a passi suoi (per esempio 0,05 U/h), quindi arrotonda le basali del tuo **Profilo**. **AAPS** usa poi la basale che il micro eroga davvero, così IOB e TDD restano corretti. Se il micro eroga al giorno un po' più o un po' meno insulina del tuo **Profilo**, l'avviso *"Profilo basale aggiornato nel micro"* ti dice di quanto, per esempio *"eroga 10,00 U al giorno invece di 10,12 U"*.
+```{note}
+**Il tuo micro può arrotondare le basali**
+
+Ogni micro può erogare le basali solo a passi suoi (per esempio 0,05 U/h), quindi arrotonda le basali del tuo **Profilo**. **AAPS** usa poi la basale che il micro eroga davvero, così IOB e TDD restano corretti. Se il micro eroga al giorno un po' più o un po' meno insulina del tuo **Profilo**, l'avviso *"Profilo basale aggiornato nel micro"* ti dice di quanto, per esempio *"eroga 10,00 U al giorno invece di 10,12 U"*.
 
 Se il micro segnala una basale molto lontana dal tuo **Profilo**, **AAPS** mantiene la basale del **Profilo** e ti chiede di controllare le basali nel micro.
+```
 
-    <br />```{admonition} Percentuale e sfasamento temporale: un solo profilo può bastare
-    :class: note
-    Invece di creare tanti profili simili, tieni un profilo di base e applicalo con una **percentuale** o uno **sfasamento temporale** diversi per le situazioni che si ripetono (malattia, esercizio fisico, viaggi). È proprio quello che automatizzano le [scene](Scenes.md).
-    
+```{note}
+**Percentuale e sfasamento temporale: un solo profilo può bastare**
+
+Invece di creare tanti profili simili, tieni un profilo di base e applicalo con una **percentuale** o uno **sfasamento temporale** diversi per le situazioni che si ripetono (malattia, esercizio fisico, viaggi). È proprio quello che automatizzano le [scene](Scenes.md).
+```
 
 Un cambio profilo non si fa solo da questa schermata. Lo stesso cambio può partire anche da un **orologio Wear OS**, da un **client** accoppiato (vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md)), da una **[scena](Scenes.md)** o da una regola di **Automazione**.
 

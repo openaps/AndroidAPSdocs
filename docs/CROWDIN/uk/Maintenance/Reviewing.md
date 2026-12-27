@@ -175,7 +175,9 @@ HbA1c: оцінка глікованого гемоглобіну, розрах�
 
 Ця вкладка показує всі нотатки і записи Careportal, записані в **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Робочий режим
 
 ![Робочий режим](../images/Maintenance/TreatmentsView6.png)

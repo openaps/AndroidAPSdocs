@@ -62,7 +62,9 @@ Plusieurs blogs donnent de bons conseils pour vous aider à comprendre les aspec
     * [Hormones et autosens (Hormones and autosens)](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (copie archivée)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Quel équipement d'urgence est-il recommandé d'avoir sur soi ?
 
@@ -304,9 +306,11 @@ Si la pompe n'est pas jointe à temps, rien ne change : vérifiez la connexion 
 
 Cela réinitialise seulement le mot de passe principal. Un mot de passe ou code PIN des paramètres, de l'application ou des bolus n'est pas réinitialisé, mais vous pouvez toujours utiliser le mot de passe principal à leur place.
 
-    {admonition} Anciens fichiers de paramètres
-    :class: warning
-    Les fichiers de paramètres exportés avec l'ancien mot de passe principal ne peuvent être importés qu'avec cet ancien mot de passe.
+```{warning}
+**Anciens fichiers de paramètres**
+
+Les fichiers de paramètres exportés avec l'ancien mot de passe principal ne peuvent être importés qu'avec cet ancien mot de passe.
+```
 
 (FAQ-where-are-settings-files)=
 

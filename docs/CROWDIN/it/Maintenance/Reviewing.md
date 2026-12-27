@@ -175,7 +175,9 @@ Puoi usare il pulsante **Clona** mostrato sulla riga **2** per fare una copia di
 
 Questa scheda mostra tutte le note e le voci del Careportal registrate in **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Modalità esecuzione
 
 ![Modalità esecuzione](../images/Maintenance/TreatmentsView6.png)

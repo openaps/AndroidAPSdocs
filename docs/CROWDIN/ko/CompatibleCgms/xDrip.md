@@ -22,9 +22,11 @@ xDrip 앱의 배터리 최적화를 끄고 백그라운드 활동을 허용하�
 
 `Extra Options`(8)를 누르십시오
 
-    {admonition} 안전 경고
-    :class: warning
-    xDrip에서 "Upload treatments"를 반드시 꺼야 합니다. 그렇지 않으면 Nightscout와 AAPSClient에서 처치가 두 번 기록되어 그곳의 COB와 IOB가 잘못 표시될 수 있습니다.
+```{warning}
+**안전 경고**
+
+xDrip에서 "Upload treatments"를 반드시 꺼야 합니다. 그렇지 않으면 Nightscout와 AAPSClient에서 처치가 두 번 기록되어 그곳의 COB와 IOB가 잘못 표시될 수 있습니다. 
+```
 
 `Upload treatments`(9)를 끄고 `Back-fill data` (11)를 **사용하지 않도록** 하십시오.
 
@@ -170,9 +172,11 @@ Dexcom 센서와 트랜스미터 자체에 관한 모든 내용(시작, 중지, 
 
 - xDrip에서 센서를 시작하십시오.
     
-        {admonition} 안전 경고
-        :class: warning
-        1시간 준비 시간이 끝나기 전에는 센서 데이터를 사용하지 마십시오. 값이 매우 높게 나올 수 있으며 AAPS가 잘못된 결정을 내리게 할 수 있습니다.
+    ```{warning}
+    **안전 경고**
+    
+    1시간 준비 시간이 끝나기 전에는 센서 데이터를 사용하지 마십시오. 값이 매우 높게 나올 수 있으며 AAPS가 잘못된 결정을 내리게 할 수 있습니다.  
+    ```
     
     → Hamburger Menu (1) → Start sensor (2) → Start sensor (3) → 리더기나 제조사 앱으로 센서를 시작한 정확한 시간을 설정하십시오. 오늘 시작하지 않았다면 "Not Today"를 선택하십시오 (4).
 

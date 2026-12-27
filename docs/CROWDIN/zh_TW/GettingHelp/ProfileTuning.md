@@ -53,7 +53,9 @@
 
 **AAPS** 可能會顯示 [即使體內仍有碳水化合物，COB 也可能為 0](../DailyLifeWithAaps/CobCalculation.md)。
 
-(profiletuning-cob-zero-early)= **COB 過早降至 0**
+(profiletuning-cob-zero-early)=
+
+**COB 過早降至 0**
 
 如果血糖仍因這一餐而上升時，COB 就已降至 0，而且你在 COB 圖表上看到橘色圓點，表示 **AAPS** 以[最小碳水化合物吸收量](#cob-calculation-oref1)扣除了碳水化合物，速度比你實際吸收的更快。
 

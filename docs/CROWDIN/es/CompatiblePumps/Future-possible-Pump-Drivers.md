@@ -2,9 +2,10 @@
 
 Esta es una lista de algunas bombas del mercado, del estado de su compatibilidad con otros sistemas de lazo y de su estado en AAPS. Al final hay información sobre lo que necesita una bomba para poder usarse en un lazo ("Loop capable").
 
-    {contents} Índice
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Bombas en fase de integración en AAPS
 

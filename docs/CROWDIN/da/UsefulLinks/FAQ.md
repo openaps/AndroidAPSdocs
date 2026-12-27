@@ -62,7 +62,9 @@ Der findes flere blogs med gode tips, som hjælper dig med at forstå de praktis
     * [Hormoner og autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arkiveret kopi)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Hvilket nødudstyr anbefales det at have med?
 
@@ -304,9 +306,11 @@ Hvis pumpen ikke nås i tide, ændres intet: kontroller forbindelsen til pumpen,
 
 Dette nulstiller kun hovedadgangskoden. En adgangskode eller PIN til indstillinger, appen eller bolus nulstilles ikke, men du kan altid bruge hovedadgangskoden i stedet.
 
-    {admonition} Gamle indstillingsfiler
-    :class: warning
-    Indstillingsfiler, der er eksporteret med den gamle hovedadgangskode, kan kun importeres med den gamle adgangskode.
+```{warning}
+**Gamle indstillingsfiler**
+
+Indstillingsfiler, der er eksporteret med den gamle hovedadgangskode, kan kun importeres med den gamle adgangskode.
+```
 
 (FAQ-where-are-settings-files)=
 

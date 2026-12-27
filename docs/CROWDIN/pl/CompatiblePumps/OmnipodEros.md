@@ -155,12 +155,12 @@ Zanim aktywujesz Poda, upewnij się, że RileyLink jest sparowany, a **Stan Rile
 
     Jeśli nigdy nie aktywowałeś profilu, najpierw pojawi się krok **Wymagany profil**. Wybierz profil, który zostanie zastosowany podczas aktywacji.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Aktywuj Poda** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Aktywuj Poda** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
+    ```
 
 02. Wyświetla się ekran **Wypełnij Poda**. Napełnij nowego Poda ilością insuliny wystarczającą na 3 dni i nasłuchuj dwóch sygnałów dźwiękowych. Oznaczają one, że wlano minimalną ilość 80 U. Opróżnij strzykawkę do napełniania do końca, nawet po usłyszeniu dwóch sygnałów. Gdy obliczasz, ile insuliny potrzebujesz na 3 dni, pamiętaj, że napełnienie Poda zużyje 12–15 U. Nie zdejmuj jeszcze osłonki igły Poda.
 
@@ -206,12 +206,12 @@ Zanim aktywujesz Poda, upewnij się, że RileyLink jest sparowany, a **Stan Rile
 
 11. Wyświetla się ekran **Pod aktywowany**. Sprawdź, czy kaniula została wprowadzona poprawnie. Jeśli uważasz, że nie, wymień Poda. Naciśnij **Zakończ**. Gratulacje! Właśnie rozpocząłeś nową sesję aktywnego Poda.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Zrzuty ekranu w krokach 2–11 pochodzą z wcześniejszej wersji **AAPS** i w **AAPS** 4 mogą wyglądać inaczej. Kroki **Wybierz insulinę** i **Miejsce wkłucia** nie są pokazane na zrzutach.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Zrzuty ekranu w krokach 2–11 pochodzą z wcześniejszej wersji **AAPS** i w **AAPS** 4 mogą wyglądać inaczej. Kroki **Wybierz insulinę** i **Miejsce wkłucia** nie są pokazane na zrzutach.
+    ```
 
 12. Wracasz na ekran pompy Omnipod. Przycisk **Aktywuj Poda** zostaje zastąpiony przez **Odłącz Poda**, bo nie możesz aktywować kolejnego Poda bez dezaktywacji aktywnego.
 
@@ -236,12 +236,12 @@ Aby dezaktywować Poda (po utracie ważności albo po awarii Poda):
 
 1. Otwórz ekran pompy Omnipod (**Zarządzaj** > **Pompa**) i naciśnij **Odłącz Poda**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Odłącz Poda** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Odłącz Poda** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
+   ```
 
 2. Na ekranie **Odłącz Poda** najpierw upewnij się, że RileyLink jest blisko Poda, ale nie leży na Podzie ani tuż obok niego. Następnie naciśnij **Dalej**. Okno pyta: *Zdeaktywowanego poda nie można użyć ponownie. Czy na pewno chcesz teraz dezaktywować tego poda?* Naciśnij **OK**, aby rozpocząć dezaktywację Poda, albo **Anuluj**, aby go zachować. Dezaktywacja wstrzymuje całe podawanie insuliny i nie można jej cofnąć.
 
@@ -261,21 +261,21 @@ Aby dezaktywować Poda (po utracie ważności albo po awarii Poda):
 
 5. Naciśnij **Zakończ**, aby wrócić na ekran pompy Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu w krokach 2–5 pochodzą z wcześniejszej wersji **AAPS** i w **AAPS** 4 mogą wyglądać inaczej.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu w krokach 2–5 pochodzą z wcześniejszej wersji **AAPS** i w **AAPS** 4 mogą wyglądać inaczej.
+   ```
 
 6. Na ekranie pompy Omnipod sprawdź, czy **Stan RileyLink** pokazuje **Połączono**, a **Status Poda** pokazuje **Brak akt. Poda**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Zakończ** przenosi Cię bezpośrednio na ekran pompy Omnipod; nie ma menu zarządzania Podem ani zakładki **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Zakończ** przenosi Cię bezpośrednio na ekran pompy Omnipod; nie ma menu zarządzania Podem ani zakładki **Omnipod (POD)**.
+   ```
 
 ### Wstrzymywanie i wznawianie podawania insuliny
 
@@ -291,16 +291,16 @@ Użyj tego polecenia, aby wstrzymać aktywnego Poda. W stanie wstrzymania Pod ni
 
 2. Gdy Pod wstrzyma całe podawanie insuliny, **Status Poda** pokazuje **Wstrzymany**, a przycisk **Wstrzymaj** zostaje zastąpiony przez **Wznów podawanie**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 te kroki odbywają się na ekranie pompy Omnipod zamiast w zakładce **Omnipod (POD)**, a wynik jest pokazany w polu **Status Poda**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 te kroki odbywają się na ekranie pompy Omnipod zamiast w zakładce **Omnipod (POD)**, a wynik jest pokazany w polu **Status Poda**.
+   ```
 
 Jeśli polecenie się nie uda, okno **Ostrzeżenie** pokaże „Nie udało się zawiesić podawania” z przyczyną. Sprawdź połączenie z RileyLink i spróbuj ponownie.
 
@@ -312,16 +312,16 @@ Użyj tego polecenia, aby aktywny, obecnie wstrzymany Pod wznowił podawanie ins
 
 2. Gdy polecenie się uda, **Status Poda** znów pokazuje **W działaniu**, a przycisk **Wznów podawanie** znika (przycisk **Wstrzymaj** pojawia się znowu, jeśli go włączyłeś).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 te kroki odbywają się na ekranie pompy Omnipod zamiast w zakładce **Omnipod (POD)**, a wynik jest pokazany w polu **Status Poda**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 te kroki odbywają się na ekranie pompy Omnipod zamiast w zakładce **Omnipod (POD)**, a wynik jest pokazany w polu **Status Poda**.
+   ```
 
 Jeśli polecenie się nie uda, okno **Ostrzeżenie** pokaże „Nie udało się wznowić podawania” z przyczyną. Sprawdź połączenie z RileyLink i spróbuj ponownie.
 
@@ -335,30 +335,30 @@ Poniżej opisujemy, jak wyciszyć sygnały dźwiękowe Poda, które zaczynają s
 
 1. Gdy nadejdzie czas ostrzeżenia, Pod wydaje sygnały dźwiękowe, aby poinformować Cię, że wkrótce straci ważność i trzeba go wymienić. Na ekranie pompy Omnipod pole **Pod traci ważność** pokazuje dokładny czas utraty ważności Poda (72 godziny po aktywacji); 4 godziny wcześniej zmienia kolor na **żółty**. **Twardy koniec Poda** pokazuje, kiedy Pod przestanie podawać insulinę. **Aktywne alarmy Poda** pokazuje **Pod wkrótce straci ważność** i pojawia się przycisk **Wycisz alarmy**. **AAPS** pokazuje też powiadomienie o zbliżającej się utracie ważności Poda.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 przycisk **ACK ALERTS** nazywa się **Wycisz alarmy** i jest na ekranie pompy Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 przycisk **ACK ALERTS** nazywa się **Wycisz alarmy** i jest na ekranie pompy Omnipod.
+   ```
 
 2. Naciśnij **Wycisz alarmy**. RileyLink wysyła do Poda polecenie zatrzymania sygnałów ostrzegających o utracie ważności.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzut ekranu powyżej pochodzi z wcześniejszej wersji **AAPS**. W **AAPS** 4 przycisk nazywa się **Wycisz alarmy**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzut ekranu powyżej pochodzi z wcześniejszej wersji **AAPS**. W **AAPS** 4 przycisk nazywa się **Wycisz alarmy**.
+   ```
 
 3. Po wyciszeniu alarmów Pod wydaje dwa sygnały dźwiękowe. **Aktywne alarmy Poda** nie pokazuje już ostrzeżenia, przycisk **Wycisz alarmy** znika, a Pod przestaje wydawać sygnały ostrzegające o utracie ważności.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzut ekranu powyżej pochodzi z wcześniejszej wersji **AAPS**. W **AAPS** 4 wynik jest widoczny na ekranie pompy Omnipod: ostrzeżenie znika z pola **Aktywne alarmy Poda**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzut ekranu powyżej pochodzi z wcześniejszej wersji **AAPS**. W **AAPS** 4 wynik jest widoczny na ekranie pompy Omnipod: ostrzeżenie znika z pola **Aktywne alarmy Poda**.
+   ```
 
 Jeśli polecenie się nie uda (na przykład RileyLink jest poza zasięgiem Poda), okno **Ostrzeżenie** pokaże „Nie udało się wyciszyć alertów” z przyczyną. Przysuń RileyLink bliżej Poda i spróbuj ponownie.
 
@@ -381,23 +381,23 @@ Ta funkcja pomaga sprawdzić bolusy, TBR i zmiany bazy, które zostały wysłane
 
 1. Otwórz ekran pompy Omnipod (**Zarządzaj** > **Pompa**) i naciśnij **Historia Poda**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Historia Poda** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Historia Poda** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
+   ```
 
 2. Ekran **Historia Poda** pokazuje wszystkie akcje Poda i ich wyniki, od najnowszych, pogrupowane według dni. Domyślnie wybrane jest **Wszystko**. Dotknij jednego z przycisków filtra na górze, aby pokazać tylko jedną kategorię. Strzałką wstecz w lewym górnym rogu wrócisz na ekran pompy Omnipod.
 
    > ![Ekran Historia Poda z przyciskami filtra](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Drugi zrzut ekranu pochodzi z wcześniejszej wersji **AAPS** i w **AAPS** 4 może wyglądać inaczej.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Drugi zrzut ekranu pochodzi z wcześniejszej wersji **AAPS** i w **AAPS** 4 może wyglądać inaczej.
+   ```
 
 ### Wyświetlanie ustawień i historii RileyLink
 
@@ -438,12 +438,12 @@ Ten ekran pokazuje informacje i stan zarówno obecnie sparowanego urządzenia ko
 
 1. Otwórz ekran pompy Omnipod (**Zarządzaj** > **Pompa**) i naciśnij **Statystyki RileyLink**. Zakładka **Ustawienia** pokazuje obecnie sparowany **RileyLink** i aktywnego Poda (**Urządzenie**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Statystyki RileyLink** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Statystyki RileyLink** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Ta zakładka pokazuje, od najnowszych, każdy stan lub akcję RileyLink albo obe
 
 1. Otwórz ekran pompy Omnipod (**Zarządzaj** > **Pompa**), naciśnij **Statystyki RileyLink**, a potem dotknij zakładki **Historia**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Statystyki RileyLink** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Zrzuty ekranu powyżej pochodzą z wcześniejszej wersji **AAPS**. W **AAPS** 4 **Statystyki RileyLink** to przycisk na ekranie pompy Omnipod, a nie w menu **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 

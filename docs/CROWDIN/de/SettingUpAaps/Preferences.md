@@ -37,7 +37,9 @@ In **AAPS** v4 findest Du die Einstellungen im Bildschirm **Einstellungen**. Es 
 - Unter Android 12 wird diese Einstellung nicht angezeigt: **AAPS** verwendet immer die Sprache des Smartphones.
 - Einstellung ist im [einfachen Modus](#preferences-simple-mode) versteckt.
 
-(preferences-simple-mode)= **Einfacher Modus**
+(preferences-simple-mode)=
+
+**Einfacher Modus**
 
 Wenn Du **AAPS** zum ersten Mal installierst, wird standardmäßig der **Einfache Modus** aktiviert. Im **einfachen Modus** werden viele Einstellungen versteckt und die Einstellungen durch vordefinierte Werte ersetzt. Sobald Du Dich mit der **AAPS**-Benutzeroberfläche und den Einstellungen vertraut gemacht hast, solltest Du den einfachen Modus deaktivieren.
 

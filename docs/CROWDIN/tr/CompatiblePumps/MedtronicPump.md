@@ -13,9 +13,10 @@ Aşağıdaki model ve üretici yazılımı kombinasyonları uyumludur:
 
 Pompalardaki üretici yazılımını nasıl kontrol edeceğinizi [OpenAPS dokümantasyonunda](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) veya [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware) sayfasında bulabilirsiniz.
 
-    {contents} İçindekiler
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## AAPS ile pompa özellikleri
 

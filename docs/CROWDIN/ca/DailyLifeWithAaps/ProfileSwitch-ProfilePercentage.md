@@ -18,35 +18,42 @@ Per què fer servir un **Percentatge del perfil** en lloc d'un ajust temporal de
 
 Necessiteu almenys un **Perfil** desat. Un **Percentatge del perfil** sempre s'aplica amb un **Canvi de perfil**: torneu a activar un **Perfil**, aquesta vegada amb un percentatge.
 
-```{admonition} Veniu d'AAPS 3? :class: note Una pulsació llarga sobre el nom del perfil ja no obre el diàleg de canvi de perfil. **Toqueu** el nom del perfil i després toqueu el botó rodó **▶** a baix a la dreta: obre la mateixa configuració (percentatge, durada, objectiu temporal d'activitat).
+```{note}
+**Veniu d'AAPS 3?**
 
-    <br />1. A la pantalla principal, **toqueu el nom del perfil** (al costat de la icona de l'estrella). La [pantalla Perfil](#ProfileSwitch-manage-v4) s'obre a la targeta del **Perfil** en ús, marcada com a **ACTIU**.
+Una pulsació llarga sobre el nom del perfil ja no obre el diàleg de canvi de perfil. **Toqueu** el nom del perfil i després toqueu el botó rodó **▶** a baix a la dreta: obre la mateixa configuració (percentatge, durada, objectiu temporal d'activitat).
+```
+
+1. A la pantalla principal, **toqueu el nom del perfil** (al costat de la icona de l'estrella). La [pantalla Perfil](#ProfileSwitch-manage-v4) s'obre a la targeta del **Perfil** en ús, marcada com a **ACTIU**.
     
-       ![Toqueu el nom del perfil a la pantalla principal per obrir la pantalla Perfil](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Toqueu el nom del perfil a la pantalla principal per obrir la pantalla Perfil](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Per mantenir el mateix **Perfil**, deixeu seleccionada la targeta **ACTIU**. Per canviar de **Perfil** al mateix temps, llisqueu fins a una altra targeta.
+
+3. Toqueu el botó rodó **▶** (**Activar**) a baix a la dreta. S'obre la pantalla **Activar**.
+4. Configureu el **Percentatge** amb **−** / **+** (passos del 5%), o escriviu-lo (del 30 al 250%). El camp sempre comença al **100%**: no mostra el percentatge que està en ús ara. Per exemple, introduïu **80** per a un 20% menys d'insulina, o **120** per a un 20% més.
+5. Configureu la **Durada** en minuts:
     
-    2. Per mantenir el mateix **Perfil**, deixeu seleccionada la targeta **ACTIU**. Per canviar de **Perfil** al mateix temps, llisqueu fins a una altra targeta.
-    3. Toqueu el botó rodó **▶** (**Activar**) a baix a la dreta. S'obre la pantalla **Activar**.
-    4. Configureu el **Percentatge** amb **−** / **+** (passos del 5%), o escriviu-lo (del 30 al 250%). El camp sempre comença al **100%**: no mostra el percentatge que està en ús ara. Per exemple, introduïu **80** per a un 20% menys d'insulina, o **120** per a un 20% més.
-    5. Configureu la **Durada** en minuts:
-       * **0** manté el nou percentatge fins que feu un altre **Canvi de perfil**;
-       * qualsevol altre valor acaba el canvi després d'aquest temps, i **AAPS** torna al **Perfil** que estava en ús abans.
+    - **0** manté el nou percentatge fins que feu un altre **Canvi de perfil**;
+    - qualsevol altre valor acaba el canvi després d'aquest temps, i **AAPS** torna al **Perfil** que estava en ús abans.
     
-       ![La pantalla Activar configurada al 80% durant 60 minuts](../images/v4/Profiles/profile_activate_percentage.png)
+    ![La pantalla Activar configurada al 80% durant 60 minuts](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Toqueu **▶ Activar** a la part de baix de la pantalla. Comproveu el resum al diàleg **Canvi de perfil** i toqueu **OK**.
     
-    6. Toqueu **▶ Activar** a la part de baix de la pantalla. Comproveu el resum al diàleg **Canvi de perfil** i toqueu **OK**.
-    
-       ![El diàleg de confirmació: perfil, percentatge i durada](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    De nou a la pantalla principal, el nom del perfil mostra el percentatge i el temps que queda, per exemple *Normal (80%) (59')*, i es posa groc mentre hi ha en ús un canvi amb durada. Una estrella marca el canvi al gràfic de glucèmia. Vegeu [la pantalla principal](#aaps-screens-profile--target).
-    
-    ![La pantalla principal mentre hi ha en ús un canvi de perfil al 80%](../images/v4/Profiles/profile_switch_running.png)
-    
-    Per **tornar al 100%** abans del final, repetiu els passos i deixeu el **Percentatge** a 100 i la **Durada** a 0.
-    
-    ```{admonition} Percentatges amb un sol toc
-    :class: tip
-    Si feu servir sovint el mateix percentatge (esport, malaltia), afegiu una [drecera de perfil](#profile-shortcuts) a la barra d'accés ràpid, o creeu una [escena](Scenes.md). Totes dues apliquen un perfil amb un percentatge i una durada predefinits amb un sol toc.
-    
+    ![El diàleg de confirmació: perfil, percentatge i durada](../images/v4/Profiles/profile_activate_confirm.png)
+
+De nou a la pantalla principal, el nom del perfil mostra el percentatge i el temps que queda, per exemple *Normal (80%) (59')*, i es posa groc mentre hi ha en ús un canvi amb durada. Una estrella marca el canvi al gràfic de glucèmia. Vegeu [la pantalla principal](#aaps-screens-profile--target).
+
+![La pantalla principal mentre hi ha en ús un canvi de perfil al 80%](../images/v4/Profiles/profile_switch_running.png)
+
+Per **tornar al 100%** abans del final, repetiu els passos i deixeu el **Percentatge** a 100 i la **Durada** a 0.
+
+```{tip}
+**Percentatges amb un sol toc**
+
+Si feu servir sovint el mateix percentatge (esport, malaltia), afegiu una [drecera de perfil](#profile-shortcuts) a la barra d'accés ràpid, o creeu una [escena](Scenes.md). Totes dues apliquen un perfil amb un percentatge i una durada predefinits amb un sol toc.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -64,7 +71,9 @@ Els botons de baix actuen sobre el perfil **seleccionat**: **➕ Afegir**, **✏
 
 **⧉ Duplicar** fa servir la icona de dos quadrats que sovint vol dir *copiar*, però no hi ha res per enganxar: fa el duplicat en un sol pas. Confirmeu *Duplicar el perfil "Normal"?* i s'afegeix un perfil nou anomenat *Còpia de Normal* (o *Còpia 2 de Normal* si aquest nom ja es fa servir) al final del carrusel, i queda seleccionat, a punt per a **✏️ Editar** (on també el podeu canviar de nom). No és el mateix que duplicar un **Canvi de perfil** antic des de l'historial de tractaments, que crea un perfil nou *amb el percentatge i el desplaçament horari aplicats*. Vegeu [Guardar un canvi de perfil per fer-lo servir més tard](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Només hi ha el botó ▶ Activar?** La vostra configuració està protegida, i per això la pantalla s'obre només de lectura. Toqueu el **✏️ llapis** a la barra superior i introduïu la contrasenya de la configuració. Vegeu [La protecció de la configuració ara també bloqueja les pantalles de gestió](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Només hi ha el botó ▶ Activar?** La vostra configuració està protegida, i per això la pantalla s'obre només de lectura. Toqueu el **✏️ llapis** a la barra superior i introduïu la contrasenya de la configuració. Vegeu [La protecció de la configuració ara també bloqueja les pantalles de gestió](#v4changes-read-only-management).
 
 ### Reordenar els perfils
 
@@ -96,14 +105,19 @@ Si les taxes basals amb el percentatge triat no són compatibles amb la vostra b
 
 Toqueu **▶ Activar** i després **OK** al diàleg de confirmació. Llavors el perfil en ús porta la marca **ACTIU** a la seva targeta.
 
-```{admonition} La vostra bomba pot arrodonir les taxes basals :class: note Cada bomba només pot donar taxes basals en els seus propis passos (per exemple 0,05 U/h), i per això arrodoneix les taxes del vostre **Perfil**. Llavors **AAPS** fa servir la basal que la bomba dona realment, i així l'IOB i la TDD continuen sent correctes. Si la bomba dona una mica més o menys insulina per dia que el vostre **Perfil**, l'avís *"Perfil de basal actualitzat a la bomba"* us diu quanta, per exemple *"lliura 10,00 U per dia en lloc de 10,12 U"*.
+```{note}
+**La vostra bomba pot arrodonir les taxes basals**
+
+Cada bomba només pot donar taxes basals en els seus propis passos (per exemple 0,05 U/h), i per això arrodoneix les taxes del vostre **Perfil**. Llavors **AAPS** fa servir la basal que la bomba dona realment, i així l'IOB i la TDD continuen sent correctes. Si la bomba dona una mica més o menys insulina per dia que el vostre **Perfil**, l'avís *"Perfil de basal actualitzat a la bomba"* us diu quanta, per exemple *"lliura 10,00 U per dia en lloc de 10,12 U"*.
 
 Si la bomba informa d'una basal molt diferent del vostre **Perfil**, **AAPS** manté la basal del **Perfil** i us demana que comproveu les taxes basals a la bomba.
+```
 
-    <br />```{admonition} Amb el percentatge i el desplaçament horari, un sol perfil serveix per a moltes situacions
-    :class: note
-    En lloc de crear molts perfils semblants, mantingueu un perfil base i apliqueu-lo amb un altre **percentatge** o **desplaçament horari** per a situacions que es repeteixen (malaltia, esport, viatges). Això és exactament el que automatitzen les [escenes](Scenes.md).
-    
+```{note}
+**Amb el percentatge i el desplaçament horari, un sol perfil serveix per a moltes situacions**
+
+En lloc de crear molts perfils semblants, mantingueu un perfil base i apliqueu-lo amb un altre **percentatge** o **desplaçament horari** per a situacions que es repeteixen (malaltia, esport, viatges). Això és exactament el que automatitzen les [escenes](Scenes.md).
+```
 
 Un canvi de perfil no es limita a aquesta pantalla. El mateix canvi també es pot fer des d'un **rellotge Wear OS**, des d'un **client** emparellat (vegeu [Control principal ↔ client](../RemoteFeatures/ClientMasterControl.md)), des d'una **[escena](Scenes.md)** o amb una tasca d'**Automatització**.
 

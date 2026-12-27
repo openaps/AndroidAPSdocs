@@ -62,7 +62,9 @@ AAPS用于控制您的泵并输注胰岛素。根据欧洲现行的规定，所�
     * [激素与 Autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM（存档副本）
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### 推荐携带的急救设备有哪些？
 
@@ -304,9 +306,11 @@ NSClient 状态会显示没有发送数据的原因：
 
 此操作只会重置主密码。设置密码、应用密码、大剂量密码或 PIN 码不会被重置，但您始终可以使用主密码代替它们。
 
-    {admonition} 旧的设置文件
-    :class: warning
-    使用旧主密码导出的设置文件只能用该旧密码导入。
+```{warning}
+**旧的设置文件**
+
+使用旧主密码导出的设置文件只能用该旧密码导入。
+```
 
 (FAQ-where-are-settings-files)=
 

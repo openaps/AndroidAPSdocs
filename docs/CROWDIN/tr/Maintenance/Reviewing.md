@@ -175,7 +175,9 @@ Bir **Profil değişimi**'nin kopyasını oluşturmak için satır **2**'de gös
 
 Bu sekme, **AAPS**'e kaydedilen tüm notları ve careportal kayıtlarını gösterir.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Çalışma modu
 
 ![Çalışma modu](../images/Maintenance/TreatmentsView6.png)

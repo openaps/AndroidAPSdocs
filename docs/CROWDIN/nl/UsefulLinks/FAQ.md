@@ -62,7 +62,9 @@ Er zijn verschillende blogs met goede tips die je helpen te begrijpen hoe loopen
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (gearchiveerde kopie)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Welke noodspullen kan ik het best bij me hebben?
 
@@ -304,9 +306,11 @@ Wordt de pomp niet op tijd bereikt, dan verandert er niets: controleer de verbin
 
 Dit reset alleen het hoofdwachtwoord. Een wachtwoord of pincode voor instellingen, de app of bolussen wordt niet gereset, maar je kunt in plaats daarvan altijd het hoofdwachtwoord gebruiken.
 
-    {admonition} Oude instellingenbestanden
-    :class: warning
-    Instellingenbestanden die met het oude hoofdwachtwoord zijn geëxporteerd, kun je alleen met dat oude wachtwoord importeren.
+```{warning}
+**Oude instellingenbestanden**
+
+Instellingenbestanden die met het oude hoofdwachtwoord zijn geëxporteerd, kun je alleen met dat oude wachtwoord importeren.
+```
 
 (FAQ-where-are-settings-files)=
 

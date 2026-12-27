@@ -92,20 +92,25 @@ Zaslon ima tri dijela:
 
 Odabirom kartice predloška njezin se **cilj** i **trajanje** učitavaju u uređivač.
 
-```{admonition} Ugrađeni i prilagođeni predlošci :class: note Ugrađeni predlošci – **Prije obroka**, **Aktivnost** i **Hipo** – uvijek postoje i **ne mogu se izbrisati** (no njihove vrijednosti možete promijeniti i spremiti). Svi predlošci koje sami izradite su **prilagođeni** i možete ih slobodno uređivati ili brisati.
+```{note}
+**Ugrađeni i prilagođeni predlošci**
 
-    <br />### Aktiviranje privremenog cilja
-    
-    Prijeđite prstom do željenog predloška (njegove se vrijednosti učitaju u uređivač), po želji u uređivaču prilagodite **cilj**/**trajanje**, a zatim dodirnite **▶ Aktiviraj**. Prije nego što išta započne, potvrda prikazuje točan cilj, trajanje i razlog:
-    
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
-    
-    Nakon što potvrdite, privremeni cilj počinje odmah (ili u odabrano vrijeme **Aktivacija**) i traje postavljeno **trajanje**.
-    
-    ```{admonition} Promjena brojeva vrijedi samo jednom – ne mijenja predložak
-    :class: important
-    **Cilj** i **trajanje** u uređivaču su vrijednosti koje će **Aktiviraj** koristiti *upravo sada*. Ako ih promijenite, ta je promjena **privremena**: vrijedi samo za ovu aktivaciju i **ne mijenja spremljeni predložak**. Tako možete „prilagoditi i aktivirati“ jednokratni TT (na primjer, danas aktivirati *Aktivnost* s malo drukčijim ciljem), a da trajno ne promijenite predložak.
-    
+Ugrađeni predlošci – **Prije obroka**, **Aktivnost** i **Hipo** – uvijek postoje i **ne mogu se izbrisati** (no njihove vrijednosti možete promijeniti i spremiti). Svi predlošci koje sami izradite su **prilagođeni** i možete ih slobodno uređivati ili brisati.
+```
+
+### Aktiviranje privremenog cilja
+
+Prijeđite prstom do željenog predloška (njegove se vrijednosti učitaju u uređivač), po želji u uređivaču prilagodite **cilj**/**trajanje**, a zatim dodirnite **▶ Aktiviraj**. Prije nego što išta započne, potvrda prikazuje točan cilj, trajanje i razlog:
+
+![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+
+Nakon što potvrdite, privremeni cilj počinje odmah (ili u odabrano vrijeme **Aktivacija**) i traje postavljeno **trajanje**.
+
+```{important}
+**Promjena brojeva vrijedi samo jednom – ne mijenja predložak**
+
+**Cilj** i **trajanje** u uređivaču su vrijednosti koje će **Aktiviraj** koristiti *upravo sada*. Ako ih promijenite, ta je promjena **privremena**: vrijedi samo za ovu aktivaciju i **ne mijenja spremljeni predložak**. Tako možete „prilagoditi i aktivirati“ jednokratni TT (na primjer, danas aktivirati *Aktivnost* s malo drukčijim ciljem), a da trajno ne promijenite predložak.
+```
 
 ### Spremanje promjena u predložak
 
@@ -154,13 +159,17 @@ Najbrži način je dodirnuti **oznaku cilja** na glavnom zaslonu (prikazuje vaš
 
 Time se otvara gore opisani zaslon **Privremeni cilj** – prijeđite prstom do predloška i dodirnite **▶ Aktiviraj**. Isti je zaslon dostupan i putem **Upravljanje** → **Privremeni cilj**.
 
-(TempTargets-carbs-dialog)= Kada unosite ugljikohidrate, zaslon **Privremeni cilj** uopće ne trebate otvarati: **dijalog UH** (**Tretmani** → **UH**) na vrhu ima prekidače **Pokreni Hipo TT**, **Pokreni TT Prije obroka** i **Pokreni TT Aktivnost**. Uključite jedan od njih i odgovarajući predložak aktivirat će se zajedno s unosom ugljikohidrata:
+(TempTargets-carbs-dialog)=
+
+Kada unosite ugljikohidrate, zaslon **Privremeni cilj** uopće ne trebate otvarati: **dijalog UH** (**Tretmani** → **UH**) na vrhu ima prekidače **Pokreni Hipo TT**, **Pokreni TT Prije obroka** i **Pokreni TT Aktivnost**. Uključite jedan od njih i odgovarajući predložak aktivirat će se zajedno s unosom ugljikohidrata:
 
 ![Prekidači TT-a u dijalogu UH](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatski Hipo TT
-    :class: note
-    Ako otvorite **dijalog UH** dok vam je glukoza ispod 72 mg/dL (4 mmol/L), **AAPS** za vas unaprijed odabere prekidač **Pokreni Hipo TT** (osim ako je već aktivan viši privremeni cilj s duljim preostalim trajanjem).
+```{note}
+**Automatski Hipo TT**
+
+Ako otvorite **dijalog UH** dok vam je glukoza ispod 72 mg/dL (4 mmol/L), **AAPS** za vas unaprijed odabere prekidač **Pokreni Hipo TT** (osim ako je već aktivan viši privremeni cilj s duljim preostalim trajanjem).
+```
 
 (TempTargets-change-preset-defaults)=
 

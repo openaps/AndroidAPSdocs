@@ -2,9 +2,10 @@
 
 Bu, piyasadaki bazı pompaların, diğer döngü sistemlerinde desteklenme durumlarının ve AAPS'teki durumlarının bir listesidir. Sonda, bir pompanın "Döngü özellikli" olması için nelere ihtiyaç duyduğuyla ilgili bazı bilgiler vardır.
 
-    {contents} İçindekiler
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## AAPS'e entegrasyon aşamasındaki pompalar
 

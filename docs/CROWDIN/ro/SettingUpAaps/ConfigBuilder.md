@@ -69,6 +69,7 @@ Acest modul nu poate fi dezactivat, deoarece este o parte de bază a **AAPS**.
 Vedeți [Profilul dumneavoastră AAPS](../SettingUpAaps/YourAapsProfile.md) pentru a înțelege pe scurt ce conține **Profilul** dumneavoastră.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insulină
 

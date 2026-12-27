@@ -175,7 +175,9 @@ Puteți folosi butonul **Clonați** afișat pe linia **2** pentru a face o copie
 
 Această filă afișează toate notițele și înregistrările din careportal salvate în **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Mod de funcționare
 
 ![Mod de funcționare](../images/Maintenance/TreatmentsView6.png)

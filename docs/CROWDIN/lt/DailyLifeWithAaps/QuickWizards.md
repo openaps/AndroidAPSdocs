@@ -55,7 +55,9 @@ Mygtukui režimu **Vedlys** pasirenkate, kuriuos duomenis naudoja skaičiavimas:
 
 ## Galiojimas – kada rodomas mygtukas
 
-(quickwizard_validity)= **Galioja nuo–iki** (*Nuo / Iki*) nustato, **kada** greitasis vedlys rodomas ir gali būti naudojamas. Mygtukas, nustatytas, pavyzdžiui, **06:00–10:00**, rodomas tik ryte – taip greitasis vedlys *Pusryčiai* vakarienės metu neužgriozdina ekrano (ir nėra paspaudžiamas per klaidą). Už savo laiko intervalo ribų mygtukas paslepiamas meniu **Terapija** ir [QuickLaunch įrankių juostoje](QuickLaunch.md). Įrankių juostos mygtukas neištrinamas: jis vėl atsiranda, kai prasideda jo laiko intervalas.
+(quickwizard_validity)=
+
+**Galioja nuo–iki** (*Nuo / Iki*) nustato, **kada** greitasis vedlys rodomas ir gali būti naudojamas. Mygtukas, nustatytas, pavyzdžiui, **06:00–10:00**, rodomas tik ryte – taip greitasis vedlys *Pusryčiai* vakarienės metu neužgriozdina ekrano (ir nėra paspaudžiamas per klaidą). Už savo laiko intervalo ribų mygtukas paslepiamas meniu **Terapija** ir [QuickLaunch įrankių juostoje](QuickLaunch.md). Įrankių juostos mygtukas neištrinamas: jis vėl atsiranda, kai prasideda jo laiko intervalas.
 
 Kai galiojimo laikas trumpesnis nei 4 valandos, mygtukas taip pat paslepiamas 30 minučių po to, kai jį panaudojate, kad tas pats valgis nebūtų per klaidą įvestas du kartus.
 

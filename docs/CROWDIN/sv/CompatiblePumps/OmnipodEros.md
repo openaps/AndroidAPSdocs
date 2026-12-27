@@ -155,12 +155,12 @@ Innan du kan aktivera en pod, se till att din RileyLink är parkopplad och att *
 
     Om du aldrig har aktiverat en profil visas först steget **Profil krävs**. Välj den profil som ska användas vid aktiveringen.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **Aktivera pod** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **Aktivera pod** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
+    ```
 
 02. Skärmen **Fyll Pod** visas. Fyll en ny pod med tillräckligt med insulin för 3 dagar och lyssna efter två pip. De betyder att minimimängden 80 U har fyllts på. Töm påfyllningssprutan helt, även efter att du hört de två pipen. När du räknar ut hur mycket insulin du behöver för 3 dagar: tänk på att förfyllningen av podden använder 12 till 15 U. Ta inte bort poddens nålskydd ännu.
 
@@ -206,12 +206,12 @@ Innan du kan aktivera en pod, se till att din RileyLink är parkopplad och att *
 
 11. Skärmen **Pod aktiverad** visas. Kontrollera att kanylen har skjutits in rätt, och byt pod om du tror att den inte har det. Tryck på **Slutför**. Grattis! Du har nu startat en ny aktiv pod-session.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Skärmbilderna i steg 2 till 11 är från en tidigare version av **AAPS** och kan se annorlunda ut i **AAPS** 4. Stegen **Välj insulin** och **Plats** visas inte på bilderna.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Skärmbilderna i steg 2 till 11 är från en tidigare version av **AAPS** och kan se annorlunda ut i **AAPS** 4. Stegen **Välj insulin** och **Plats** visas inte på bilderna.
+    ```
 
 12. Du kommer tillbaka till pumpskärmen för Omnipod. Knappen **Aktivera pod** ersätts av **Inaktivera pod**, eftersom du inte kan aktivera en ny pod utan att först inaktivera den aktiva.
 
@@ -236,12 +236,12 @@ Så här inaktiverar du en pod (när den har gått ut eller vid ett pod-fel):
 
 1. Öppna pumpskärmen för Omnipod (**Hantera** > **Pump**) och tryck på **Inaktivera pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **Inaktivera pod** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **Inaktivera pod** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
+   ```
 
 2. På skärmen **Inaktivera pod**, se först till att RileyLink är nära podden, men inte ovanpå eller precis bredvid den. Tryck sedan på **Nästa**. En dialog frågar *En inaktiverad Pod kan inte användas igen. Inaktivera denna Pod nu?* Tryck på **OK** för att börja inaktivera podden, eller på **Avbryt** för att behålla den. Inaktiveringen pausar all insulinleverans och kan inte ångras.
 
@@ -261,21 +261,21 @@ Så här inaktiverar du en pod (när den har gått ut eller vid ett pod-fel):
 
 5. Tryck på **Slutför** för att gå tillbaka till pumpskärmen för Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna i steg 2 till 5 är från en tidigare version av **AAPS** och kan se annorlunda ut i **AAPS** 4.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna i steg 2 till 5 är från en tidigare version av **AAPS** och kan se annorlunda ut i **AAPS** 4.
+   ```
 
 6. På pumpskärmen för Omnipod, kontrollera att **RileyLink-status** visar **Ansluten** och att **Pod-status** visar **Ingen aktiv pod**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 tar **Slutför** dig direkt tillbaka till pumpskärmen för Omnipod; det finns ingen meny Podhantering och ingen flik **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 tar **Slutför** dig direkt tillbaka till pumpskärmen för Omnipod; det finns ingen meny Podhantering och ingen flik **Omnipod (POD)**.
+   ```
 
 ### Pausa och återuppta insulinleverans
 
@@ -291,16 +291,16 @@ Använd detta kommando för att pausa den aktiva podden. När podden är pausad 
 
 2. När podden har pausat all insulinleverans visar **Pod-status** **Pausad**, och knappen **Pausa** ersätts av **Återuppta insulintillförsel**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 görs dessa steg på pumpskärmen för Omnipod i stället för på fliken **Omnipod (POD)**, och resultatet visas i **Pod-status**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 görs dessa steg på pumpskärmen för Omnipod i stället för på fliken **Omnipod (POD)**, och resultatet visas i **Pod-status**.
+   ```
 
 Om kommandot misslyckas visar dialogrutan **Varning** "Det gick inte att pausa leveransen" och orsaken. Kontrollera anslutningen till RileyLink och försök igen.
 
@@ -312,16 +312,16 @@ Använd detta kommando för att få den aktiva, pausade podden att återuppta in
 
 2. När kommandot lyckas visar **Pod-status** **Körs** igen, och knappen **Återuppta insulintillförsel** försvinner (knappen **Pausa** visas igen om du har aktiverat den).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 görs dessa steg på pumpskärmen för Omnipod i stället för på fliken **Omnipod (POD)**, och resultatet visas i **Pod-status**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 görs dessa steg på pumpskärmen för Omnipod i stället för på fliken **Omnipod (POD)**, och resultatet visas i **Pod-status**.
+   ```
 
 Om kommandot misslyckas visar dialogrutan **Varning** "Misslyckades återuppta leveransen" och orsaken. Kontrollera anslutningen till RileyLink och försök igen.
 
@@ -335,30 +335,30 @@ Här nedan visas hur du tystar poddens pip, som börjar när podden når varning
 
 1. När varningstiden nås piper podden för att tala om att den snart går ut och behöver bytas. På pumpskärmen för Omnipod visar **Pod går ut** exakt när podden går ut (72 timmar efter aktiveringen); texten blir **gul** 4 timmar innan. **Pod stängs av** visar när podden slutar leverera insulin. **Aktiva pod-varningar** visar **Pod löper snart ut**, och knappen **Kvittera larm** visas. **AAPS** visar också en avisering om att podden snart går ut.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 heter knappen **ACK ALERTS** nu **Kvittera larm** och finns på pumpskärmen för Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 heter knappen **ACK ALERTS** nu **Kvittera larm** och finns på pumpskärmen för Omnipod.
+   ```
 
 2. Tryck på **Kvittera larm**. RileyLink skickar kommandot till podden för att stoppa varningspipen om att podden går ut.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilden ovan är från en tidigare **AAPS**-version. I **AAPS** 4 heter knappen **Kvittera larm**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilden ovan är från en tidigare **AAPS**-version. I **AAPS** 4 heter knappen **Kvittera larm**.
+   ```
 
 3. När varningarna har kvitterats piper podden två gånger. **Aktiva pod-varningar** visar inte längre varningen, knappen **Kvittera larm** försvinner och podden slutar med varningspipen om att den går ut.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilden ovan är från en tidigare **AAPS**-version. I **AAPS** 4 visas resultatet på pumpskärmen för Omnipod: varningen försvinner från **Aktiva pod-varningar**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilden ovan är från en tidigare **AAPS**-version. I **AAPS** 4 visas resultatet på pumpskärmen för Omnipod: varningen försvinner från **Aktiva pod-varningar**.
+   ```
 
 Om kommandot misslyckas (till exempel om RileyLink är utom räckhåll för podden) visar dialogrutan **Varning** "Det gick inte att kvittera larm" och orsaken. Flytta RileyLink närmare podden och försök igen.
 
@@ -381,23 +381,23 @@ Funktionen är användbar för att kontrollera bolusar, tillfälliga basaler och
 
 1. Öppna pumpskärmen för Omnipod (**Hantera** > **Pump**) och tryck på **Pod-historik**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **Pod-historik** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **Pod-historik** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
+   ```
 
 2. Skärmen **Pod-historik** visar alla åtgärder för podden och deras resultat, de nyaste först, grupperade per dag. Som standard är **Alla** vald. Tryck på en av filterknapparna högst upp för att bara visa en kategori. Använd bakåtpilen uppe till vänster för att gå tillbaka till pumpskärmen för Omnipod.
 
    > ![Skärmen Pod-historik med filterknapparna](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Den andra skärmbilden är från en tidigare version av **AAPS** och kan se annorlunda ut i **AAPS** 4.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Den andra skärmbilden är från en tidigare version av **AAPS** och kan se annorlunda ut i **AAPS** 4.
+   ```
 
 ### Visa inställningar och historik för RileyLink
 
@@ -438,12 +438,12 @@ Denna skärm visar information och status för både den parkopplade pod-kommuni
 
 1. Öppna pumpskärmen för Omnipod (**Hantera** > **Pump**) och tryck på **RileyLink-statistik**. Fliken **Inställningar** visar din parkopplade **RileyLink** och den aktiva podden (**Enhet**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **RileyLink-statistik** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **RileyLink-statistik** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Denna flik visar, de nyaste först, varje tillstånd eller åtgärd för RileyLi
 
 1. Öppna pumpskärmen för Omnipod (**Hantera** > **Pump**), tryck på **RileyLink-statistik** och tryck sedan på fliken **Historik**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **RileyLink-statistik** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Skärmbilderna ovan är från en tidigare version av **AAPS**. I **AAPS** 4 är **RileyLink-statistik** en knapp på pumpskärmen för Omnipod i stället för i menyn **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 

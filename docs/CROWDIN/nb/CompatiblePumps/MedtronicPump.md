@@ -13,9 +13,10 @@ Disse kombinasjonene av modell og firmware er kompatible:
 
 Hvordan du sjekker firmwaren på pumpene, finner du i [OpenAPS-dokumentasjonen](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) eller [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Innhold
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpefunksjoner med AAPS
 

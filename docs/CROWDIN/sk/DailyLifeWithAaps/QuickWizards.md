@@ -55,7 +55,9 @@ Pri tlačidle v režime **Sprievodca** vyberiete, ktoré vstupy výpočet použi
 
 ## Platnosť – kedy sa tlačidlo zobrazí
 
-(quickwizard_validity)= **Platný časový rozsah** (*Od / Do*) určuje, **kedy** sa predvoľba Rýchleho sprievodcu zobrazí a dá sa použiť. Tlačidlo nastavené napríklad na **06:00–10:00** sa zobrazí iba ráno – takže Rýchly sprievodca *Raňajky* vám pri večeri nezapratáva obrazovku (ani ho omylom neťuknete). Mimo svojho časového okna je tlačidlo skryté v paneli **Ošetrenia** aj na [paneli Rýchleho spustenia](QuickLaunch.md). Tlačidlo na paneli sa nevymaže: znova sa objaví, keď sa časové okno opäť otvorí.
+(quickwizard_validity)=
+
+**Platný časový rozsah** (*Od / Do*) určuje, **kedy** sa predvoľba Rýchleho sprievodcu zobrazí a dá sa použiť. Tlačidlo nastavené napríklad na **06:00–10:00** sa zobrazí iba ráno – takže Rýchly sprievodca *Raňajky* vám pri večeri nezapratáva obrazovku (ani ho omylom neťuknete). Mimo svojho časového okna je tlačidlo skryté v paneli **Ošetrenia** aj na [paneli Rýchleho spustenia](QuickLaunch.md). Tlačidlo na paneli sa nevymaže: znova sa objaví, keď sa časové okno opäť otvorí.
 
 Ak je platný časový rozsah kratší ako 4 hodiny, tlačidlo sa po použití skryje aj na 30 minút, aby sa to isté jedlo omylom nezadalo dvakrát.
 

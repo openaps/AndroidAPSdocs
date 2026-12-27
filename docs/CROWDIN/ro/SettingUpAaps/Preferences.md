@@ -37,7 +37,9 @@
 - Pe Android 12 această setare nu este afișată: **AAPS** folosește întotdeauna limba telefonului.
 - Setare ascunsă în [modul simplu](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Mod simplu**
+(preferences-simple-mode)=
+
+**Mod simplu**
 
 **Modul simplu** este activat implicit când instalați prima dată **AAPS**. În **modul simplu**, o parte importantă a setărilor este ascunsă, iar preferințele sunt înlocuite cu valori predefinite. Ar trebui să dezactivați modul simplu după ce vă familiarizați cu interfața și setările **AAPS**.
 

@@ -1,5 +1,7 @@
 (quicklaunch)=
-# QuickLaunch (snelactiebalk op het overzicht)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# QuickLaunch-werkbalk
 
 **QuickLaunch** is de kleine **snelactiebalk** onderaan het **AAPS**-overzicht, net boven de onderste navigatie. Het is een rij knoppen met één tik die je zelf kunt aanpassen: jij kiest welke acties erin staan en in welke volgorde. Zo is wat je het vaakst doet altijd maar één tik verwijderd op het hoofdscherm.
 

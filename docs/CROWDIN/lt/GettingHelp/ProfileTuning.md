@@ -53,7 +53,9 @@ Tai reiškia, kad maistas suvirškintas ir jūsų organizme nebėra angliavanden
 
 **AAPS** gali rodyti [AAO=0, nors organizme dar yra angliavandenių](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **AAO per anksti pasiekia 0**
+(profiletuning-cob-zero-early)=
+
+**AAO per anksti pasiekia 0**
 
 Jei AAO pasiekia 0, kai jūsų KG po valgio dar kyla, ir AAO grafike matote oranžinius taškus, **AAPS** pašalino angliavandenius pagal [minimalų angliavandenių įsisavinimą](#cob-calculation-oref1) greičiau, nei jūs juos įsisavinote.
 

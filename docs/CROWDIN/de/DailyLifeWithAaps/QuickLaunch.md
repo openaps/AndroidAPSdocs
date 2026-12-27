@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Schnellstart (Schnellaktions-Leiste in der Übersicht)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# QuickLaunch toolbar
 
 **Schnellstart** ist die kleine **Schnellaktions-Leiste**, die unten in der **AAPS**-Übersicht schwebt, direkt über der unteren Navigationsleiste. Sie ist eine anpassbare Reihe von Knöpfen, die mit einem Tippen ausgelöst werden: Du entscheidest, welche Aktionen dort liegen und in welcher Reihenfolge, damit das, was Du am häufigsten tust, auf dem Startbildschirm immer nur ein Tippen entfernt ist.
 

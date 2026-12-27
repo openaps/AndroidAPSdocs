@@ -53,7 +53,9 @@
 
 **AAPS** може показувати [COB=0, хоча у вас ще є активні вуглеводи](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB надто рано досягає 0**
+(profiletuning-cob-zero-early)=
+
+**COB надто рано досягає 0**
 
 Якщо COB падає до 0, коли ваша ГК ще зростає від їжі, і ви бачите помаранчеві точки на графіку COB, **AAPS** зменшив COB за [мінімальним засвоєнням вуглеводів](#cob-calculation-oref1) швидше, ніж ви їх засвоїли.
 

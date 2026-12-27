@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Controlul dispozitiv principal ↔ client
 
 Începând cu versiunea 4 a **AAPS**, un telefon urmăritor care rulează **AAPSClient** poate face mult mai mult decât să *anunțe* tratamente prin Nightscout: după ce a fost **asociat** cu telefonul principal, poate trimite **comenzi semnate** pe care telefonul principal (**dispozitivul principal**) le verifică, le confirmă și le execută, inclusiv administrarea unui **bolus de insulină** cu pompa dispozitivului principal.

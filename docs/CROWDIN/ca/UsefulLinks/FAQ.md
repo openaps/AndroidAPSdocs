@@ -62,7 +62,9 @@ Hi ha diversos blogs amb bons consells per ajudar-vos a entendre els aspectes pr
     * [Hormones i autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (còpia arxivada)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Quin material d'emergència es recomana portar?
 
@@ -304,9 +306,11 @@ Si no s'arriba a la bomba a temps, no canvia res: comproveu la connexió de la b
 
 Això només restableix la clau mestra. Una contrasenya o un PIN de configuració, d'aplicació o de bolus no es restableix, però sempre podeu fer servir la clau mestra en lloc d'ells.
 
-    {admonition} Fitxers de configuració antics
-    :class: warning
-    Els fitxers de configuració exportats amb la clau mestra antiga només es poden importar amb aquella contrasenya antiga.
+```{warning}
+**Fitxers de configuració antics**
+
+Els fitxers de configuració exportats amb la clau mestra antiga només es poden importar amb aquella contrasenya antiga.
+```
 
 (FAQ-where-are-settings-files)=
 

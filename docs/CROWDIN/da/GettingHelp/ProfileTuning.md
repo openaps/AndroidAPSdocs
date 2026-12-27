@@ -53,7 +53,9 @@ Det betyder, at måltidet er fordøjet, og at der ikke er flere kulhydrater i di
 
 **AAPS** kan vise [COB=0, selv om du stadig har kulhydrater om bord](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB når 0 for tidligt**
+(profiletuning-cob-zero-early)=
+
+**COB når 0 for tidligt**
 
 Hvis COB går til 0, mens dit BS stadig stiger på grund af måltidet, og du ser orange prikker på COB-grafen, har **AAPS** fjernet kulhydraterne med den [minimale kulhydratabsorption](#cob-calculation-oref1), hurtigere end du absorberede dem.
 

@@ -62,7 +62,9 @@ Es gibt mehrere Blogs mit guten Tipps, die Dir helfen, das Loopen im Alltag zu v
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archived copy)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Was sollte ich für den Notfall immer dabei haben?
 
@@ -304,9 +306,11 @@ Wird die Pumpe nicht rechtzeitig erreicht, ändert sich nichts: Prüfe die Verbi
 
 Damit wird nur das Master-Passwort zurückgesetzt. Ein Passwort oder eine PIN für Einstellungen, App oder Bolus wird nicht zurückgesetzt, Du kannst aber stattdessen jederzeit das Master-Passwort verwenden.
 
-    {admonition} Alte Einstellungsdateien
-    :class: warning
-    Einstellungsdateien, die mit dem alten Master-Passwort exportiert wurden, lassen sich nur mit diesem alten Passwort importieren.
+```{warning}
+**Alte Einstellungsdateien**
+
+Einstellungsdateien, die mit dem alten Master-Passwort exportiert wurden, lassen sich nur mit diesem alten Passwort importieren.
+```
 
 (FAQ-where-are-settings-files)=
 

@@ -741,7 +741,9 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
 - очистка тестов @ryanhaining @MilosKozak
 - новые 110k+ строк кода, изменены 240k строк, 6884 измененных файлов
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Важные комментарии об использовании API v3 и v1 для Nightscout с AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Важные комментарии об использовании API v3 и v1 для Nightscout с AAPS**
 
 v1 - это старый протокол обмена данными между сайтом NS и сервером NS. Он имеет много ограничений
 - v1 отправляет данные только за 2 дня
@@ -806,7 +808,9 @@ v3 - новый протокол. Более безопасный и эффек�
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Версия 2.8.1.1**
 

@@ -741,7 +741,9 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
 - 测试清理 @ryanhaining @MilosKozak
 - 新增11万行代码，修改24万行，涉及6884个文件
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **关于在 AAPS 中使用 Nightscout v3 与 v1 API 的重要说明**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**关于在 AAPS 中使用 Nightscout v3 与 v1 API 的重要说明**
 
 v1 是用于在 NS 网站和 NS 服务器之间交换数据的旧协议。它有许多限制
 - v1仅发送2天的数据
@@ -806,7 +808,9 @@ v3 是新协议。更加安全高效
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **版本 2.8.1.1**
 

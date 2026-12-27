@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Styrning huvudenhet ↔ klient
 
 Från **AAPS** version 4 kan en följartelefon med **AAPSClient** göra mycket mer än att *meddela* behandlingar via Nightscout: när den har **parkopplats** med huvudtelefonen kan den skicka **signerade kommandon** som huvudtelefonen (**huvudenheten**) kontrollerar, bekräftar och utför — även att ge en **insulinbolus** med huvudenhetens pump.

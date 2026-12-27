@@ -156,7 +156,9 @@ Afbeeldingen staan in de map images voor de Engelse taal. Crowdin zet ze automat
 
 We vertalen op dit moment geen afbeeldingen: afbeeldingen moeten **zo weinig mogelijk tekst** bevatten, zodat ze ook toegankelijk zijn voor lezers die geen Engels lezen.
 
-(make-a-PR-image-size)= Gebruik een redelijke grootte voor de afbeeldingen. Ze moeten leesbaar zijn op pc, tablet en mobiel.
+(make-a-PR-image-size)=
+
+Gebruik een redelijke grootte voor de afbeeldingen. Ze moeten leesbaar zijn op pc, tablet en mobiel.
 
 - Schermafbeeldingen van webpagina's mogen maximaal **1050 pixels breed** zijn.
 - Diagrammen van processen mogen maximaal **1050 pixels breed** zijn.
@@ -191,6 +193,8 @@ Daarom is het goed om te beginnen met de bestandsnaam en daarna de referentienaa
 
 Gebruik alleen kleine letters en zet koppeltekens tussen woorden.
 
+Laat een lege regel na de referentie met een naam. Zonder die lege regel kan Crowdin de referentie met de volgende regel samenvoegen, en dan werkt de link niet op de vertaalde pagina's. Heb je twee referenties op één plek nodig, zet daar dan ook een lege regel tussen.
+
 Link daarna in de tekst die je schrijft naar deze referentie met dit soort link.
 
 - Interne links naar referenties met een naam: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Je kunt ook inklapbare notities toevoegen voor gedetailleerde informatie, zodat 
 
 #### Notities
 
-    ```{admonition} Kop van de notitie
-    :class: note
+Schrijf een notitie zo:
+
+    ```{note}
+    **Kop van de notitie**
+    
     Dit is een notitie.
     ```
     
 
-```{admonition} Kop van de notitie :class: note Dit is een notitie.
+Het ziet er zo uit:
 
-    <br />#### Waarschuwingen
-    
-    ````
-    ```{admonition} Waarschuwing
-    :class: warning
-    Dit is een waarschuwing.
-    
+```{note}
+**Kop van de notitie**
 
-    ```{admonition} Kop van de waarschuwing
-    :class: warning
+Dit is een notitie.
+```
+
+#### Waarschuwingen
+
+Schrijf een waarschuwing zo:
+
+    ```{warning}
+    **Kop van de waarschuwing**
+    
     Dit is een waarschuwing.
     ```
     
-    #### Inklapbare notities
-    
-    
 
-    {admonition} meer gedetailleerde informatie voor geïnteresseerde lezers
+Het ziet er zo uit:
+
+```{warning}
+**Kop van de waarschuwing**
+
+Dit is een waarschuwing.
+```
+
+Je kunt ook `{tip}`, `{important}` en `{danger}` gebruiken.
+
+Zet de kop vetgedrukt op de eerste regel binnen het vak, niet op de regel met de backticks. Op sommige oudere pagina's maakt Crowdin een vak kapot als de kop naast de backticks staat. De vertaalde pagina verliest dan haar opmaak.
+
+#### Inklapbare notities
+
+Schrijf een inklapbare notitie zo:
+
+    ```{admonition} meer gedetailleerde informatie voor geïnteresseerde lezers
     :class: dropdown
     
     Deze notitie is ingeklapt,
     dat betekent dat je hier langere tekst kunt toevoegen,
     zonder dat die veel ruimte op de pagina inneemt.
+    ```
     
 
-````
-
-```{admonition} meer gedetailleerde informatie voor geïnteresseerde lezers :class: dropdown Deze notitie is ingeklapt, dat betekent dat je hier langere tekst kunt toevoegen, zonder dat die veel ruimte op de pagina inneemt.
-
-```
+Gebruik geen inklapbare notitie op een oudere pagina zonder daarna de vertaalde pagina te controleren.
 
 ## Tabellen
 

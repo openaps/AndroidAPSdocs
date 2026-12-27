@@ -32,9 +32,11 @@ Hvis siden din er hostet på Azure, har mange opplevd at tilkoblingsproblemene b
 
 En løsning på tilkoblingsproblemer i Azure er å sette HTTP protocol til 2.0 og Websockets til ON under Application settings
 
-    {admonition} Fjernstyring trenger websockets
-    :class: important
-    Websockets er **påkrevd** for fjernstyring fra **AAPSClient**, på begge telefonene. Hovedtelefonen bruker en bare mens **Tillat klientstyring** er på. Hvis websocket-tilkoblingen stadig faller ut, virker ikke fjernstyringen. Synkronisering av data virker fortsatt, men langsommere. Nightscout-verten din må støtte websockets.
+```{important}
+**Fjernstyring trenger websockets**
+
+Websockets er **påkrevd** for fjernstyring fra **AAPSClient**, på begge telefonene. Hovedtelefonen bruker en bare mens **Tillat klientstyring** er på. Hvis websocket-tilkoblingen stadig faller ut, virker ikke fjernstyringen. Synkronisering av data virker fortsatt, men langsommere. Nightscout-verten din må støtte websockets.
+```
 
 * Ingen BS-måling fra Nightscout
 

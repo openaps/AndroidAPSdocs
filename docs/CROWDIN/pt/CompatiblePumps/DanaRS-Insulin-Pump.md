@@ -6,9 +6,10 @@
 
 * Na bomba DanaRS/i/i2, a app usa o "BASAL A". Os dados que lá estão são substituídos.
 
-    {contents} Índice
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Funções da bomba com o AAPS
 

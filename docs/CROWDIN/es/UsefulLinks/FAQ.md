@@ -62,7 +62,9 @@ Hay varios blogs con buenos consejos que te ayudan a entender los aspectos prác
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archived copy)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### ¿Qué material de emergencia se recomienda llevar?
 
@@ -304,9 +306,11 @@ Si no se alcanza la bomba a tiempo, no cambia nada: revisa la conexión con la b
 
 Esto solo restablece la contraseña maestra. Las contraseñas o PIN de ajustes, de la aplicación o de bolo no se restablecen, pero siempre puedes usar la contraseña maestra en su lugar.
 
-    {admonition} Archivos de ajustes antiguos
-    :class: warning
-    Los archivos de ajustes exportados con la contraseña maestra antigua solo se pueden importar con esa contraseña antigua.
+```{warning}
+**Archivos de ajustes antiguos**
+
+Los archivos de ajustes exportados con la contraseña maestra antigua solo se pueden importar con esa contraseña antigua.
+```
 
 (FAQ-where-are-settings-files)=
 

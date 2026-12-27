@@ -32,9 +32,11 @@ Dacă site-ul dumneavoastră este găzduit pe Azure, mulți utilizatori au const
 
 O soluție provizorie pentru problemele de conexiune pe Azure este să setați în Application settings protocolul HTTP la 2.0 și Websockets la ON
 
-    {admonition} Controlul de la distanță are nevoie de websockets
-    :class: important
-    Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. Telefonul principal folosește unul numai cât timp **Permiteți controlul clientului** este activat. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Sincronizarea datelor funcționează în continuare, dar mai lent. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
+```{important}
+**Controlul de la distanță are nevoie de websockets**
+
+Websockets sunt **obligatorii** pentru controlul de la distanță din **AAPSClient**, pe ambele telefoane. Telefonul principal folosește unul numai cât timp **Permiteți controlul clientului** este activat. Dacă conexiunea websocket se întrerupe mereu, controlul de la distanță nu funcționează. Sincronizarea datelor funcționează în continuare, dar mai lent. Serverul (hostul) dumneavoastră Nightscout trebuie să accepte websockets.
+```
 
 * Nu se primește nicio valoare a glicemiei de la Nightscout
 

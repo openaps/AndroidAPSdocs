@@ -55,7 +55,9 @@ Düzenleyicinin üstündeki seçici — **Sihirbaz / İnsülin / Karbonhidrat** 
 
 ## Geçerlilik — düğme ne zaman görünür
 
-(quickwizard_validity)= **Geçerli Zaman Aralığı** (*Başlangıç / Bitiş*), bir Hızlı Asistanın **ne zaman** gösterileceğini ve kullanılabileceğini belirler. Örneğin **06:00–10:00** olarak ayarlanmış bir düğme yalnızca sabah görünür. Böylece bir *Kahvaltı* Hızlı Asistanı akşam yemeğinde ekranınızı kalabalık etmez (veya yanlışlıkla ona dokunulmaz). Bu zaman aralığının dışında düğme **Tedaviler** panelinde ve [Hızlı Başlatma araç çubuğunda](QuickLaunch.md) gizlenir. Araç çubuğundaki düğme silinmez: zaman aralığı yeniden başladığında geri gelir.
+(quickwizard_validity)=
+
+**Geçerli Zaman Aralığı** (*Başlangıç / Bitiş*), bir Hızlı Asistanın **ne zaman** gösterileceğini ve kullanılabileceğini belirler. Örneğin **06:00–10:00** olarak ayarlanmış bir düğme yalnızca sabah görünür. Böylece bir *Kahvaltı* Hızlı Asistanı akşam yemeğinde ekranınızı kalabalık etmez (veya yanlışlıkla ona dokunulmaz). Bu zaman aralığının dışında düğme **Tedaviler** panelinde ve [Hızlı Başlatma araç çubuğunda](QuickLaunch.md) gizlenir. Araç çubuğundaki düğme silinmez: zaman aralığı yeniden başladığında geri gelir.
 
 Geçerli zaman aralığı 4 saatten kısa ise, aynı öğün yanlışlıkla iki kez girilmesin diye düğme kullanıldıktan sonra 30 dakika boyunca da gizlenir.
 

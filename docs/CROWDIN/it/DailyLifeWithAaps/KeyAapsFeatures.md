@@ -48,7 +48,9 @@ Il Loop chiuso lavora entro numerosi limiti di sicurezza, che puoi impostare uno
 
 Il Loop chiuso è possibile solo se sei all'**[Obiettivo 7](#objectives-objective7)** o oltre e usi un micro supportato.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Dopo averlo selezionato, le sue **Impostazioni** contengono quelle di OpenAPS SM
 - **Estensione range SMB massima**: di quale fattore si può superare il limite abituale della dimensione degli SMB ([max minuti di basale](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minuti come valore predefinito). Il valore predefinito 1 non cambia nulla; è possibile arrivare fino a 5. Aumenta questo valore sperimentale lentamente e con cautela.
 - **Soglia IOB percentuale**: la percentuale di max IOB oltre la quale gli SMB vengono disabilitati.
 
-    {admonition} Solo per utenti esperti
-    :class: danger
-    Con i valori predefiniti Auto ISF non cambia nulla. Ogni valore che alzi rende **AAPS** più aggressivo. Cambia un valore alla volta, a piccoli passi, e osserva il risultato per diversi giorni. Fai estrema attenzione con un **AutoISF max** sopra 2,5.
+```{danger}
+**Solo per utenti esperti**
+
+Con i valori predefiniti Auto ISF non cambia nulla. Ogni valore che alzi rende **AAPS** più aggressivo. Cambia un valore alla volta, a piccoli passi, e osserva il risultato per diversi giorni. Fai estrema attenzione con un **AutoISF max** sopra 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

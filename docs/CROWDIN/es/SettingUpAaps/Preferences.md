@@ -37,7 +37,9 @@ En **AAPS** v4, las preferencias están en la pantalla **Ajustes**. Hay tres for
 - En Android 12 este ajuste no se muestra: **AAPS** siempre usa el idioma del teléfono.
 - Ajuste oculto en el [modo sencillo](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Modo sencillo**
+(preferences-simple-mode)=
+
+**Modo sencillo**
 
 El **modo sencillo** está activado por defecto cuando instalas **AAPS** por primera vez. En el **modo sencillo**, muchos ajustes están ocultos y las preferencias se sustituyen por valores predefinidos. Cuando ya conozcas bien la interfaz y los ajustes de **AAPS**, deberías desactivar el modo sencillo.
 

@@ -37,7 +37,9 @@ In **AAPS** v4 le preferenze si trovano nella schermata **Impostazioni**. Ci son
 - Su Android 12 questa impostazione non è mostrata: **AAPS** usa sempre la lingua del telefono.
 - Impostazione nascosta in [modalità semplice](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Modalità semplice**
+(preferences-simple-mode)=
+
+**Modalità semplice**
 
 La **modalità semplice** è attiva per impostazione predefinita quando installi **AAPS** per la prima volta. In **modalità semplice**, molte impostazioni sono nascoste e le preferenze sono sostituite da valori predefiniti. Quando hai preso confidenza con l'interfaccia e le impostazioni di **AAPS**, disattiva la modalità semplice.
 

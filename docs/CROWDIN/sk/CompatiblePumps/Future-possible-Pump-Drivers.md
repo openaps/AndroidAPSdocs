@@ -2,9 +2,10 @@
 
 Toto je zoznam niektorých púmp na trhu, stavu ich podpory v iných systémoch s okruhom a ich stavu v AAPS. Na konci sú informácie o tom, čo musí pumpa spĺňať, aby sa dala používať s okruhom („Loop capable“).
 
-    {contents} Obsah
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpy vo fáze integrácie do AAPS
 

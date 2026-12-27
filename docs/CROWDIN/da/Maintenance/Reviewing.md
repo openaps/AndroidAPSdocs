@@ -175,7 +175,9 @@ Du kan bruge knappen **Klon** på linje **2** til at lave en kopi af et **Profil
 
 Denne fane viser alle notater og careportal-registreringer, der er registreret i **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Loop-tilstand
 
 ![Loop-tilstand](../images/Maintenance/TreatmentsView6.png)

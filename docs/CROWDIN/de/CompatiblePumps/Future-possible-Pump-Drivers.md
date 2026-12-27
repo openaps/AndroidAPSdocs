@@ -2,9 +2,10 @@
 
 Dies ist eine Liste einiger Pumpen auf dem Markt, mit dem Stand ihrer Unterstützung in anderen Loop-Systemen und ihrem Status in AAPS. Am Ende findest Du einige Informationen dazu, was eine Pumpe braucht, um „Loop-fähig“ zu sein.
 
-    {contents} Inhaltsverzeichnis
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpen in der AAPS-Integrationsphase
 
@@ -26,7 +27,7 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 **Loop Status:** Pumpe ist ein Loop-Kandidat, aber aktuell ist das Protokoll noch unbekannt. Kein Interesse des Herstellers an Open Source.
 
-**Hardware Voraussetzungen für AAPS:** Keine. Die Pumpe scheint über Bluetooth zu kommunizieren.
+**Hardware Voraussetzungen für AAPS:** Keine. die Pumpe scheint über Bluetooth zu kommunizieren.
 
 ### Tandem: t:slim X3 ([Homepage](https://www.tandemdiabetes.com/about-us/pipeline))
 
@@ -46,7 +47,7 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 **Loop Status:** Derzeit kein Loop-Kandidat, aber Mitarbeiter des Herstellers haben uns kontaktiert und sind daran interessiert, die Pumpe loopfähig zu machen (es scheinen nur die Befehle zum Lesen und Setzen des Profils zu fehlen).
 
-**Hardware Voraussetzungen für AAPS:** Keine. Die Pumpe scheint über Bluetooth zu kommunizieren.
+**Hardware Voraussetzungen für AAPS:** Keine. die Pumpe scheint über Bluetooth zu kommunizieren.
 
 **Kommentare:** Da das Unternehmen Interesse an der Integration mit AAPS hat, könnten sie evtl. selbst die Umsetzung vornehmen.
 

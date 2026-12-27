@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Hovedskjermen
 
@@ -58,7 +60,9 @@ Fargen på BS-verdien viser hvor den ligger i forhold til det definerte [målomr
 
 ![BS-sirkel i målområdet, grønn](../images/main/Home_Delta.png) ![BS-sirkel over målområdet, gul](../images/main/Home_Delta_high.png) ![BS-sirkel under målområdet, rød](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Loopstatus
 
@@ -137,31 +141,37 @@ Pumpe frakoblet – den gjenværende tiden vises i boksen. Behandlingsknappene b
 
 Du må bekrefte etter hvert valg.
 
-```{admonition} Alarm: pumpen godtok ikke nullbasal :class: warning Mens pumpen er frakoblet, holder **AAPS** en midlertidig nullbasal på pumpen og setter den på nytt hvis den mangler. Hvis dette fortsatt mislykkes etter 10 minutter, utløser **AAPS** en viktig alarm: *«Pumpen godtok ikke nullbasal. Den kan fortsatt levere basalinsulin. Kontroller pumpen.»* Alarmen gjentas hvert 15. minutt til nullbasalen er satt eller frakoblingen er over. Hvis du ser den, kontroller pumpen din: den kan levere basalinsulin selv om **AAPS** viser den som frakoblet.
+```{warning}
+**Alarm: pumpen godtok ikke nullbasal**
 
-    <br />Merk: hvilke moduser som tilbys, avhenger av hvor langt du har kommet i [Opplæringsmålene](../SettingUpAaps/CompletingTheObjectives.md) — Lukket loop og LGS blir først tilgjengelige etter hvert som du fullfører dem.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### BS-varselskilt
-    
-    Hvis **AAPS** oppdager et problem med BS-målingene den mottar, vises en snarvei til BS-kilden din (med kildens navn, for eksempel **xDrip+ BS**) i linjen nederst på hovedskjermen, med et rødt varselmerke. Trykk på den for å åpne [BS-kildeskjermen](#aaps-screens-bg-source).
-    
-    ##### Dupliserte BS-data
-    
-    Det røde varselskiltet sier at du må handle med en gang: Du mottar **dupliserte BS-data**, og det hindrer loopen i å gjøre jobben sin riktig. **AAPS** kan ikke beregne BS-trenden din pålitelig fra dupliserte målinger, så den slutter å korrigere.
-    
-    Hvis loopen din var lukket, bytter **AAPS** den til modusen [Stopp ved lavt BS (LGS)](#KeyAapsFeatures-LGS): pilen rundt BS-sirkelen blir lilla, og boksen viser **LGS**.
-    
-      ![Dupliserte BS-data: LGS-loop-ikon og BS-kildesnarveien med et rødt varselmerke](../images/bg_warn_red.png)
-    
-    Trykk på BS-sirkelen: kortet **Begrensninger** øverst forteller deg hvorfor: «BgQualityCheck: LGS-modus på grunn av doble verdier fra BS-kilden».
-    
-      ![Kjøremodus-dialog: LGS på grunn av doble verdier](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Loopen din kjører i Stopp ved lavt BS
-    :class: note
-    Loopen din fortsetter å kjøre, men bare for å beskytte deg mot lave verdier: **AAPS** kan fortsatt redusere eller stoppe basalen, men den gir ikke noe korreksjonsinsulin før du har løst dette problemet!
-    
+Mens pumpen er frakoblet, holder **AAPS** en midlertidig nullbasal på pumpen og setter den på nytt hvis den mangler. Hvis dette fortsatt mislykkes etter 10 minutter, utløser **AAPS** en viktig alarm: *«Pumpen godtok ikke nullbasal. Den kan fortsatt levere basalinsulin. Kontroller pumpen.»* Alarmen gjentas hvert 15. minutt til nullbasalen er satt eller frakoblingen er over. Hvis du ser den, kontroller pumpen din: den kan levere basalinsulin selv om **AAPS** viser den som frakoblet.
+```
+
+Merk: hvilke moduser som tilbys, avhenger av hvor langt du har kommet i [Opplæringsmålene](../SettingUpAaps/CompletingTheObjectives.md) — Lukket loop og LGS blir først tilgjengelige etter hvert som du fullfører dem.
+
+(aaps-screens-bg-warning-sign)=
+
+#### BS-varselskilt
+
+Hvis **AAPS** oppdager et problem med BS-målingene den mottar, vises en snarvei til BS-kilden din (med kildens navn, for eksempel **xDrip+ BS**) i linjen nederst på hovedskjermen, med et rødt varselmerke. Trykk på den for å åpne [BS-kildeskjermen](#aaps-screens-bg-source).
+
+##### Dupliserte BS-data
+
+Det røde varselskiltet sier at du må handle med en gang: Du mottar **dupliserte BS-data**, og det hindrer loopen i å gjøre jobben sin riktig. **AAPS** kan ikke beregne BS-trenden din pålitelig fra dupliserte målinger, så den slutter å korrigere.
+
+Hvis loopen din var lukket, bytter **AAPS** den til modusen [Stopp ved lavt BS (LGS)](#KeyAapsFeatures-LGS): pilen rundt BS-sirkelen blir lilla, og boksen viser **LGS**.
+
+![Dupliserte BS-data: LGS-loop-ikon og BS-kildesnarveien med et rødt varselmerke](../images/bg_warn_red.png)
+
+Trykk på BS-sirkelen: kortet **Begrensninger** øverst forteller deg hvorfor: «BgQualityCheck: LGS-modus på grunn av doble verdier fra BS-kilden».
+
+![Kjøremodus-dialog: LGS på grunn av doble verdier](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Loopen din kjører i Stopp ved lavt BS**
+
+Loopen din fortsetter å kjøre, men bare for å beskytte deg mot lave verdier: **AAPS** kan fortsatt redusere eller stoppe basalen, men den gir ikke noe korreksjonsinsulin før du har løst dette problemet!
+```
 
 Du må finne ut hvorfor du får dupliserte BS-verdier:
 
@@ -179,9 +189,11 @@ Men når det er mange duplikater, kan det være enklere å
 * tilbakestille databasen i Vedlikehold-menyen og
 * [importere innstillingene dine](../Maintenance/ExportImportSettings.md) igjen
 
-    {admonition} Bytt tilbake til Lukket loop selv
-    :class: important
-    **AAPS** går ikke tilbake til **Lukket loop** av seg selv når duplikatene er borte. Trykk på BS-sirkelen på hovedskjermen og velg **Lukket loop** igjen.
+```{important}
+**Bytt tilbake til Lukket loop selv**
+
+**AAPS** går ikke tilbake til **Lukket loop** av seg selv når duplikatene er borte. Trykk på BS-sirkelen på hovedskjermen og velg **Lukket loop** igjen.
+```
 
 ##### Flate BS-data
 
@@ -451,7 +463,9 @@ Den **tynne gule** linjen viser insulinaktiviteten.
 
 Den bygger på det forventede fallet i BS fra insulinet i kroppen din hvis ingen andre faktorer (som karbohydrater) var til stede.
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Del E - Ekstra grafer
 
@@ -623,7 +637,9 @@ Trykk på boblen for å åpne **Varsling**-panelet. Hver melding viser tidspunkt
 
 ![Varslingspanel med én melding og Forkast-knappen](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Boluskalkulator
 

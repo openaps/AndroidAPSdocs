@@ -92,20 +92,25 @@ Skærmen har tre dele:
 
 Når du vælger et kort med et forvalg, bliver dets **mål** og **varighed** indlæst i editoren.
 
-```{admonition} Indbyggede og egne forvalg :class: note De indbyggede forvalg – **Spiser snart**, **Aktivitet** og **Hypo** – findes altid og **kan ikke slettes** (men du kan ændre deres værdier og gemme dem). Forvalg, som du selv opretter, er **egne** forvalg og kan frit redigeres eller slettes.
+```{note}
+**Indbyggede og egne forvalg**
 
-    <br />### Aktivering af et midlertidigt mål
-    
-    Stryg til det forvalg, du vil bruge (dets værdier indlæses i editoren), tilpas eventuelt **mål**/**varighed** i editoren, og tryk derefter på **▶ Aktiver**. En bekræftelse viser det præcise mål, varighed og årsag, før noget starter:
-    
-    ![Bekræftelse af aktivering](../images/v4/TempTarget/TempTarget8.png)
-    
-    Når du bekræfter, starter det midlertidige mål med det samme (eller på det valgte tidspunkt for **Aktivering**) og kører i den indstillede **varighed**.
-    
-    ```{admonition} Ændring af tallene gælder kun én gang – det ændrer ikke forvalget
-    :class: important
-    **Mål** og **varighed** i editoren er de værdier, som **Aktiver** bruger *lige nu*. Hvis du ændrer dem, er ændringen **midlertidig**: Den gælder kun for denne aktivering og **ændrer ikke det gemte forvalg**. På den måde kan du »justere og aktivere« en TT én gang (f.eks. aktivere *Aktivitet* med et lidt andet mål i dag) uden at ændre forvalget for altid.
-    
+De indbyggede forvalg – **Spiser snart**, **Aktivitet** og **Hypo** – findes altid og **kan ikke slettes** (men du kan ændre deres værdier og gemme dem). Forvalg, som du selv opretter, er **egne** forvalg og kan frit redigeres eller slettes.
+```
+
+### Aktivering af et midlertidigt mål
+
+Stryg til det forvalg, du vil bruge (dets værdier indlæses i editoren), tilpas eventuelt **mål**/**varighed** i editoren, og tryk derefter på **▶ Aktiver**. En bekræftelse viser det præcise mål, varighed og årsag, før noget starter:
+
+![Bekræftelse af aktivering](../images/v4/TempTarget/TempTarget8.png)
+
+Når du bekræfter, starter det midlertidige mål med det samme (eller på det valgte tidspunkt for **Aktivering**) og kører i den indstillede **varighed**.
+
+```{important}
+**Ændring af tallene gælder kun én gang – det ændrer ikke forvalget**
+
+**Mål** og **varighed** i editoren er de værdier, som **Aktiver** bruger *lige nu*. Hvis du ændrer dem, er ændringen **midlertidig**: Den gælder kun for denne aktivering og **ændrer ikke det gemte forvalg**. På den måde kan du »justere og aktivere« en TT én gang (f.eks. aktivere *Aktivitet* med et lidt andet mål i dag) uden at ændre forvalget for altid.
+```
 
 ### Gem ændringer i et forvalg
 
@@ -154,13 +159,17 @@ Den hurtigste måde er at trykke på **målchippen** på hovedskærmen (den vise
 
 Det åbner skærmen **Midlertidigt mål**, som er beskrevet ovenfor – stryg til et forvalg, og tryk på **▶ Aktiver**. Du kan også komme til den samme skærm via **Administrer** → **Midlertidigt mål**.
 
-(TempTargets-carbs-dialog)= Når du indtaster kulhydrater, behøver du slet ikke at åbne skærmen **Midlertidigt mål**: **Dialogen Kulhydrater** (**Behandlinger** → **Kulhydrater**) har kontakterne **Start "Hypo" mål**, **Start "Spiser snart" mål** og **Start "Aktivitet" mål** øverst. Slå en af dem til, så bliver det tilhørende forvalg aktiveret sammen med kulhydraterne:
+(TempTargets-carbs-dialog)=
+
+Når du indtaster kulhydrater, behøver du slet ikke at åbne skærmen **Midlertidigt mål**: **Dialogen Kulhydrater** (**Behandlinger** → **Kulhydrater**) har kontakterne **Start "Hypo" mål**, **Start "Spiser snart" mål** og **Start "Aktivitet" mål** øverst. Slå en af dem til, så bliver det tilhørende forvalg aktiveret sammen med kulhydraterne:
 
 ![TT-kontakter i dialogen Kulhydrater](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatisk Hypo-TT
-    :class: note
-    Hvis du åbner **dialogen Kulhydrater**, mens dit glukoseniveau er under 72 mg/dl (4 mmol/l), vælger **AAPS** kontakten **Start "Hypo" mål** for dig på forhånd (medmindre et højere midlertidigt mål med længere resterende varighed allerede kører).
+```{note}
+**Automatisk Hypo-TT**
+
+Hvis du åbner **dialogen Kulhydrater**, mens dit glukoseniveau er under 72 mg/dl (4 mmol/l), vælger **AAPS** kontakten **Start "Hypo" mål** for dig på forhånd (medmindre et højere midlertidigt mål med længere resterende varighed allerede kører).
+```
 
 (TempTargets-change-preset-defaults)=
 

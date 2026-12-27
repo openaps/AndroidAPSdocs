@@ -155,12 +155,12 @@ Prije nego što možete aktivirati Pod, provjerite je li RileyLink uparen i prik
 
     Ako nikada niste aktivirali profil, prvo se pojavljuje korak **Potreban je profil**. Odaberite profil koji će se primijeniti kod aktivacije.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **Aktiviraj Pod** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **Aktiviraj Pod** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
+    ```
 
 02. Prikazuje se zaslon **Napuni Pod**. Napunite novi Pod s dovoljno inzulina za 3 dana i poslušajte dva zvučna signala. Oni znače da je napunjena najmanja količina od 80 jedinica. Potpuno ispraznite štrcaljku za punjenje, čak i nakon što čujete dva zvučna signala. Kada računate ukupnu količinu inzulina potrebnu za 3 dana, imajte na umu da punjenje Pod-a troši 12 do 15 jedinica. Još nemojte skidati kapicu igle Pod-a.
 
@@ -206,12 +206,12 @@ Prije nego što možete aktivirati Pod, provjerite je li RileyLink uparen i prik
 
 11. Prikazuje se zaslon **Pod aktiviran**. Provjerite je li kanila ispravno umetnuta i promijenite Pod ako mislite da nije. Pritisnite **Završi**. Čestitamo! Sada ste započeli novu sesiju aktivnog Pod-a.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Snimke zaslona u koracima 2 do 11 su iz ranije verzije **AAPS-a** i u **AAPS-u** 4 mogu izgledati drugačije. Koraci **Odaberi inzulin** i **Mjesto primjene** nisu prikazani na slikama.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Snimke zaslona u koracima 2 do 11 su iz ranije verzije **AAPS-a** i u **AAPS-u** 4 mogu izgledati drugačije. Koraci **Odaberi inzulin** i **Mjesto primjene** nisu prikazani na slikama.
+    ```
 
 12. Vraćate se na zaslon pumpe Omnipod. Gumb **Aktiviraj Pod** zamjenjuje se gumbom **Deaktiviraj Pod**, jer ne možete aktivirati drugi Pod a da prvo ne deaktivirate aktivni.
 
@@ -236,12 +236,12 @@ Da biste deaktivirali Pod (zbog isteka ili zbog kvara Pod-a):
 
 1. Otvorite zaslon pumpe Omnipod (**Upravljanje** > **Pumpa**) i pritisnite **Deaktiviraj Pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **Deaktiviraj Pod** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **Deaktiviraj Pod** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
+   ```
 
 2. Na zaslonu **Deaktiviraj Pod** najprije provjerite je li RileyLink blizu Pod-a, ali ne na Pod-u ili odmah uz njega. Zatim pritisnite **Sljedeći**. Dijalog pita *Deaktivirani Pod ne može se ponovno koristiti. Deaktivirati ovaj Pod sada?* Pritisnite **U redu** za početak deaktivacije Pod-a ili **Otkaži** da ga zadržite. Deaktivacija obustavlja svu isporuku inzulina i ne može se poništiti.
 
@@ -261,21 +261,21 @@ Da biste deaktivirali Pod (zbog isteka ili zbog kvara Pod-a):
 
 5. Pritisnite **Završi** za povratak na zaslon pumpe Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snimke zaslona u koracima 2 do 5 su iz ranije verzije **AAPS-a** i u **AAPS-u** 4 mogu izgledati drugačije.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snimke zaslona u koracima 2 do 5 su iz ranije verzije **AAPS-a** i u **AAPS-u** 4 mogu izgledati drugačije.
+   ```
 
 6. Na zaslonu pumpe Omnipod provjerite prikazuje li **Status RileyLinka** vrijednost **Povezano**, a **Status Pod-a** vrijednost **Nema aktivnog Pod-a**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **Završi** vas vraća izravno na zaslon pumpe Omnipod; nema izbornika Upravljanje Pod-om ni kartice **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **Završi** vas vraća izravno na zaslon pumpe Omnipod; nema izbornika Upravljanje Pod-om ni kartice **Omnipod (POD)**.
+   ```
 
 ### Obustava i nastavak isporuke inzulina
 
@@ -291,16 +291,16 @@ Ovom naredbom aktivni Pod stavljate u stanje obustave. U stanju obustave Pod vi�
 
 2. Kada Pod obustavi svu isporuku inzulina, **Status Pod-a** prikazuje **Suspendiran**, a gumb **Obustavi** zamjenjuje se gumbom **Nastavi isporuku**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 ovi se koraci odvijaju na zaslonu pumpe Omnipod umjesto na kartici **Omnipod (POD)**, a rezultat se prikazuje u polju **Status Pod-a**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 ovi se koraci odvijaju na zaslonu pumpe Omnipod umjesto na kartici **Omnipod (POD)**, a rezultat se prikazuje u polju **Status Pod-a**.
+   ```
 
 Ako naredba ne uspije, dijalog **Upozorenje** prikazuje „Obustava isporuke nije uspjela“ i razlog. Provjerite vezu s RileyLinkom i pokušajte ponovno.
 
@@ -312,16 +312,16 @@ Ovom naredbom aktivnom Pod-u, koji je trenutačno obustavljen, dajete uputu da n
 
 2. Kada naredba uspije, **Status Pod-a** ponovno prikazuje **U tijeku**, a gumb **Nastavi isporuku** nestaje (gumb **Obustavi** ponovno se prikazuje ako ste ga omogućili).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 ovi se koraci odvijaju na zaslonu pumpe Omnipod umjesto na kartici **Omnipod (POD)**, a rezultat se prikazuje u polju **Status Pod-a**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 ovi se koraci odvijaju na zaslonu pumpe Omnipod umjesto na kartici **Omnipod (POD)**, a rezultat se prikazuje u polju **Status Pod-a**.
+   ```
 
 Ako naredba ne uspije, dijalog **Upozorenje** prikazuje „Nastavak isporuke nije uspio“ i razlog. Provjerite vezu s RileyLinkom i pokušajte ponovno.
 
@@ -335,30 +335,30 @@ Postupak u nastavku pokazuje kako utišati zvučne signale Pod-a koji počinju k
 
 1. Kada se dosegne vrijeme upozorenja, Pod se oglašava zvučnim signalima da vam javi da će uskoro isteći i da ga treba promijeniti. Na zaslonu pumpe Omnipod **Pod istječe** prikazuje točno vrijeme isteka Pod-a (72 sata nakon aktivacije); 4 sata prije toga postaje **žuto**. **Konačni istek Pod-a** prikazuje kada Pod prestaje isporučivati inzulin. **Aktivna upozorenja Pod-a** prikazuje **Pod će uskoro isteći** i pojavljuje se gumb **Utišaj upozorenja**. **AAPS** prikazuje i obavijest o skorom isteku Pod-a.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 gumb **ACK ALERTS** zove se **Utišaj upozorenja** i nalazi se na zaslonu pumpe Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 gumb **ACK ALERTS** zove se **Utišaj upozorenja** i nalazi se na zaslonu pumpe Omnipod.
+   ```
 
 2. Pritisnite **Utišaj upozorenja**. RileyLink šalje Pod-u naredbu da zaustavi zvučne signale upozorenja o isteku.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snimka zaslona iznad je iz starije verzije **AAPS-a**. U **AAPS-u** 4 gumb se zove **Utišaj upozorenja**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snimka zaslona iznad je iz starije verzije **AAPS-a**. U **AAPS-u** 4 gumb se zove **Utišaj upozorenja**.
+   ```
 
 3. Kada su upozorenja utišana, Pod se dvaput oglasi zvučnim signalom. **Aktivna upozorenja Pod-a** više ne prikazuje upozorenje, gumb **Utišaj upozorenja** nestaje, a Pod prestaje sa zvučnim signalima upozorenja o isteku.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snimka zaslona iznad je iz starije verzije **AAPS-a**. U **AAPS-u** 4 rezultat se prikazuje na zaslonu pumpe Omnipod: upozorenje nestaje iz polja **Aktivna upozorenja Pod-a**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snimka zaslona iznad je iz starije verzije **AAPS-a**. U **AAPS-u** 4 rezultat se prikazuje na zaslonu pumpe Omnipod: upozorenje nestaje iz polja **Aktivna upozorenja Pod-a**.
+   ```
 
 Ako naredba ne uspije (na primjer, RileyLink je izvan dometa Pod-a), dijalog **Upozorenje** prikazuje „Utišavanje upozorenja nije uspjelo“ i razlog. Približite RileyLink Pod-u i pokušajte ponovno.
 
@@ -381,23 +381,23 @@ Ova je funkcija korisna za provjeru bolusa, TBR-ova i promjena bazala koji su za
 
 1. Otvorite zaslon pumpe Omnipod (**Upravljanje** > **Pumpa**) i pritisnite **Povijest Pod-a**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **Povijest Pod-a** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **Povijest Pod-a** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
+   ```
 
 2. Zaslon **Povijest Pod-a** prikazuje sve radnje Pod-a i njihove rezultate, od najnovijih, grupirane po danima. Prema zadanim postavkama odabrano je **Svi**. Dodirnite jedan od gumba filtra na vrhu da biste prikazali samo jednu kategoriju. Strelicom za povratak gore lijevo vratite se na zaslon pumpe Omnipod.
 
    > ![Zaslon Povijest Pod-a s gumbima filtra](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Druga snimka zaslona je iz ranije verzije **AAPS-a** i u **AAPS-u** 4 može izgledati drugačije.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Druga snimka zaslona je iz ranije verzije **AAPS-a** i u **AAPS-u** 4 može izgledati drugačije.
+   ```
 
 ### Prikaz postavki i povijesti RileyLinka
 
@@ -438,12 +438,12 @@ Ovaj zaslon prikazuje informacije i status trenutačno uparenog uređaja za komu
 
 1. Otvorite zaslon pumpe Omnipod (**Upravljanje** > **Pumpa**) i pritisnite **RileyLink statistika**. Kartica **Postavke** prikazuje vaš trenutačno upareni **RileyLink** i aktivni Pod (**Uređaj**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **RileyLink statistika** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **RileyLink statistika** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Ova kartica prikazuje, od najnovijeg, svako stanje ili radnju RileyLinka ili tre
 
 1. Otvorite zaslon pumpe Omnipod (**Upravljanje** > **Pumpa**), pritisnite **RileyLink statistika** i zatim dodirnite karticu **Povijest**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **RileyLink statistika** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Gornje snimke zaslona su iz ranije verzije **AAPS-a**. U **AAPS-u** 4 **RileyLink statistika** je gumb na zaslonu pumpe Omnipod umjesto u izborniku **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 

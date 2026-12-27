@@ -32,9 +32,11 @@ Jos sivustosi on Azuressa, monet ovat huomanneet yhteysongelmien vähentyneen si
 
 Azuren yhteysongelmia voi kiertää asettamalla kohdassa Application settings HTTP-protokollaksi 2.0 ja Websockets-asetukseksi ON
 
-    {admonition} Etäohjaus vaatii websocketit
-    :class: important
-    Websocketit ovat **pakollisia** **AAPSClientin** etäohjauksessa, molemmissa puhelimissa. Pääpuhelin käyttää sitä vain, kun **Salli client-ohjaus** on päällä. Jos websocket-yhteys katkeilee jatkuvasti, etäohjaus ei toimi. Tietojen synkronointi toimii silti, mutta hitaammin. Nightscout-palveluntarjoajasi on tuettava websocketeja.
+```{important}
+**Etäohjaus vaatii websocketit**
+
+Websocketit ovat **pakollisia** **AAPSClientin** etäohjauksessa, molemmissa puhelimissa. Pääpuhelin käyttää sitä vain, kun **Salli client-ohjaus** on päällä. Jos websocket-yhteys katkeilee jatkuvasti, etäohjaus ei toimi. Tietojen synkronointi toimii silti, mutta hitaammin. Nightscout-palveluntarjoajasi on tuettava websocketeja.
+```
 
 * Nightscoutista ei tule verensokerilukemia
 

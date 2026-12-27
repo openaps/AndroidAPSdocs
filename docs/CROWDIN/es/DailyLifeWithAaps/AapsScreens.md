@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## La pantalla principal
 
@@ -58,7 +60,9 @@ El color del valor de glucosa indica su estado respecto al [rango](#Preferences-
 
 ![Círculo de glucosa en rango, verde](../images/main/Home_Delta.png) ![Círculo de glucosa por encima del rango, amarillo](../images/main/Home_Delta_high.png) ![Círculo de glucosa por debajo del rango, rojo](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Estado del lazo
 
@@ -137,31 +141,37 @@ Bomba desconectada: el tiempo restante se muestra en la píldora. Los botones de
 
 Después de cada selección hay que confirmar.
 
-```{admonition} Alarma: la bomba no aceptó la basal temporal de cero :class: warning Mientras la bomba está desconectada, **AAPS** mantiene una basal temporal de cero en la bomba y la vuelve a poner si falta. Si esto sigue fallando después de 10 minutos, **AAPS** da una alarma urgente: *«La bomba no aceptó la basal temporal de cero. Es posible que aún esté administrando insulina basal. Comprueba la bomba».* La alarma se repite cada 15 minutos hasta que se pone la basal temporal de cero o termina la desconexión. Si la ves, comprueba tu bomba: puede estar administrando insulina basal aunque **AAPS** la muestre como desconectada.
+```{warning}
+**Alarma: la bomba no aceptó la basal temporal de cero**
 
-    <br />Nota: los modos que se ofrecen dependen de tu progreso en los [Objetivos](../SettingUpAaps/CompletingTheObjectives.md). Lazo cerrado y LGS solo están disponibles a medida que los completas.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Señal de aviso de glucosa
-    
-    Si **AAPS** detecta un problema con las lecturas de glucosa que recibe, aparece en la barra inferior de la pantalla principal un acceso directo a tu fuente de glucosa (con su nombre, por ejemplo **xDrip+ BG**), con una marca roja de aviso. Tócalo para abrir la [pantalla de la fuente de glucosa](#aaps-screens-bg-source).
-    
-    ##### Datos de glucosa duplicados
-    
-    La señal roja de aviso te indica que debes actuar de inmediato: estás recibiendo **datos de glucosa duplicados**, y esto impide que el lazo haga bien su trabajo. **AAPS** no puede calcular de forma fiable la tendencia de tu glucosa con lecturas duplicadas, así que deja de corregir.
-    
-    Si tu lazo estaba cerrado, **AAPS** lo cambia al modo [Suspensión por glucosa baja (LGS)](#KeyAapsFeatures-LGS): la flecha que rodea el círculo de glucosa se vuelve morada y la píldora muestra **LGS**.
-    
-      ![Datos de glucosa duplicados: icono del lazo en LGS y acceso directo a la fuente de glucosa con una insignia roja de aviso](../images/bg_warn_red.png)
-    
-    Toca el círculo de glucosa: la tarjeta **Restricciones**, arriba, te dice el motivo: «BgQualityCheck: Modo LGS debido a valores duplicados en la fuente de glucosa».
-    
-      ![Diálogo del modo de funcionamiento: LGS debido a valores duplicados](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Tu lazo funciona en Suspensión por glucosa baja (LGS)
-    :class: note
-    Tu lazo sigue funcionando, pero solo para protegerte de las bajadas: **AAPS** todavía puede reducir o suspender tu basal, pero no administrará ninguna insulina de corrección hasta que resuelvas este problema.
-    
+Mientras la bomba está desconectada, **AAPS** mantiene una basal temporal de cero en la bomba y la vuelve a poner si falta. Si esto sigue fallando después de 10 minutos, **AAPS** da una alarma urgente: *«La bomba no aceptó la basal temporal de cero. Es posible que aún esté administrando insulina basal. Comprueba la bomba».* La alarma se repite cada 15 minutos hasta que se pone la basal temporal de cero o termina la desconexión. Si la ves, comprueba tu bomba: puede estar administrando insulina basal aunque **AAPS** la muestre como desconectada.
+```
+
+Nota: los modos que se ofrecen dependen de tu progreso en los [Objetivos](../SettingUpAaps/CompletingTheObjectives.md). Lazo cerrado y LGS solo están disponibles a medida que los completas.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Señal de aviso de glucosa
+
+Si **AAPS** detecta un problema con las lecturas de glucosa que recibe, aparece en la barra inferior de la pantalla principal un acceso directo a tu fuente de glucosa (con su nombre, por ejemplo **xDrip+ BG**), con una marca roja de aviso. Tócalo para abrir la [pantalla de la fuente de glucosa](#aaps-screens-bg-source).
+
+##### Datos de glucosa duplicados
+
+La señal roja de aviso te indica que debes actuar de inmediato: estás recibiendo **datos de glucosa duplicados**, y esto impide que el lazo haga bien su trabajo. **AAPS** no puede calcular de forma fiable la tendencia de tu glucosa con lecturas duplicadas, así que deja de corregir.
+
+Si tu lazo estaba cerrado, **AAPS** lo cambia al modo [Suspensión por glucosa baja (LGS)](#KeyAapsFeatures-LGS): la flecha que rodea el círculo de glucosa se vuelve morada y la píldora muestra **LGS**.
+
+![Datos de glucosa duplicados: icono del lazo en LGS y acceso directo a la fuente de glucosa con una insignia roja de aviso](../images/bg_warn_red.png)
+
+Toca el círculo de glucosa: la tarjeta **Restricciones**, arriba, te dice el motivo: «BgQualityCheck: Modo LGS debido a valores duplicados en la fuente de glucosa».
+
+![Diálogo del modo de funcionamiento: LGS debido a valores duplicados](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Tu lazo funciona en Suspensión por glucosa baja (LGS)**
+
+Tu lazo sigue funcionando, pero solo para protegerte de las bajadas: **AAPS** todavía puede reducir o suspender tu basal, pero no administrará ninguna insulina de corrección hasta que resuelvas este problema.
+```
 
 Tienes que averiguar por qué recibes datos de glucosa duplicados:
 
@@ -179,9 +189,11 @@ Sin embargo, cuando hay muchos duplicados, puede ser más fácil
 * restablecer la base de datos en el menú de mantenimiento y
 * [importar tus ajustes](../Maintenance/ExportImportSettings.md) de nuevo
 
-    {admonition} Vuelve tú a Lazo cerrado
-    :class: important
-    **AAPS** no vuelve solo a **Lazo cerrado** cuando ya no hay duplicados. Toca el círculo de glucosa en la pantalla principal y vuelve a seleccionar **Lazo cerrado**.
+```{important}
+**Vuelve tú a Lazo cerrado**
+
+**AAPS** no vuelve solo a **Lazo cerrado** cuando ya no hay duplicados. Toca el círculo de glucosa en la pantalla principal y vuelve a seleccionar **Lazo cerrado**.
+```
 
 ##### Datos de glucosa planos
 
@@ -451,7 +463,9 @@ La línea **amarilla fina** muestra la actividad de la insulina.
 
 Se basa en la bajada esperada de la glucosa por la insulina en tu cuerpo, si no hubiera otros factores (como carbohidratos).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Sección E - Gráficos adicionales
 
@@ -623,7 +637,9 @@ Toca la burbuja para abrir el panel de **Notificación**. Cada mensaje muestra l
 
 ![Panel de notificaciones con un mensaje y su botón Descartar](../images/main/main_notification_panel.png)
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(bolus-wizard)=
+
+(aaps-screens-bolus-wizard)=
 
 ## Asistente de bolo
 

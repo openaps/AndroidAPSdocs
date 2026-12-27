@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Älykellot ja AAPS
 
 Erilaisilla älykelloilla voi näyttää osan **AAPS**:n tiedoista tai tehdä etätoimintoja.
@@ -96,7 +97,9 @@ Nämä ovat **AAPS**:n sisäänrakennetut perusnäkymät. [Kellotauluja on enemm
 
 Lisätietoja kellotauluista ja päivittäisestä käytöstä, mukaan lukien oman kellotaulun tekeminen (ja jakaminen), on osiossa [Wear AAPS -sovelluksen käyttö älykellossa](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Ulkoiset kumppanisovellukset
 

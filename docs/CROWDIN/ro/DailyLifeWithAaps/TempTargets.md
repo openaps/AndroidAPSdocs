@@ -92,20 +92,25 @@ Ecranul are trei părți:
 
 Selectarea unui card de presetare încarcă **ținta** și **durata** acesteia în editor.
 
-```{admonition} Presetări integrate și personalizate :class: note Presetările integrate — **Mănânc în curând**, **Exercițiu fizic** și **Hipoglicemie** — există întotdeauna și **nu pot fi șterse** (le puteți totuși modifica valorile și le puteți salva). Presetările create de dumneavoastră sunt **personalizate** și pot fi editate sau șterse liber.
+```{note}
+**Presetări integrate și personalizate**
 
-    <br />### Activarea unei ținte temporare
-    
-    Glisați la presetarea dorită (valorile ei se încarcă în editor), ajustați opțional **ținta**/**durata** în editor, apoi apăsați **▶ Activați**. O confirmare arată exact ținta, durata și motivul, înainte de pornirea oricărei acțiuni:
-    
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
-    
-    După ce confirmați, ținta temporară pornește imediat (sau la ora de **Activare** aleasă) și rulează pe **durata** stabilită.
-    
-    ```{admonition} Editarea valorilor este o modificare unică — nu schimbă presetarea
-    :class: important
-    **Ținta** și **durata** din editor sunt valorile pe care **Activați** le va folosi *chiar acum*. Dacă le modificați, modificarea este **temporară**: se aplică doar acestei activări și **nu modifică presetarea salvată**. Astfel puteți „ajusta și activa” o TT unică (de exemplu, activați *Exercițiu fizic* cu o țintă puțin diferită astăzi) fără a modifica permanent presetarea.
-    
+Presetările integrate — **Mănânc în curând**, **Exercițiu fizic** și **Hipoglicemie** — există întotdeauna și **nu pot fi șterse** (le puteți totuși modifica valorile și le puteți salva). Presetările create de dumneavoastră sunt **personalizate** și pot fi editate sau șterse liber.
+```
+
+### Activarea unei ținte temporare
+
+Glisați la presetarea dorită (valorile ei se încarcă în editor), ajustați opțional **ținta**/**durata** în editor, apoi apăsați **▶ Activați**. O confirmare arată exact ținta, durata și motivul, înainte de pornirea oricărei acțiuni:
+
+![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+
+După ce confirmați, ținta temporară pornește imediat (sau la ora de **Activare** aleasă) și rulează pe **durata** stabilită.
+
+```{important}
+**Editarea valorilor este o modificare unică — nu schimbă presetarea**
+
+**Ținta** și **durata** din editor sunt valorile pe care **Activați** le va folosi *chiar acum*. Dacă le modificați, modificarea este **temporară**: se aplică doar acestei activări și **nu modifică presetarea salvată**. Astfel puteți „ajusta și activa” o TT unică (de exemplu, activați *Exercițiu fizic* cu o țintă puțin diferită astăzi) fără a modifica permanent presetarea.
+```
 
 ### Salvarea modificărilor unei presetări
 
@@ -154,13 +159,17 @@ Cea mai rapidă metodă este să apăsați **indicatorul de țintă** de pe ecra
 
 Se deschide ecranul **Țintă temporară** descris mai sus — glisați la o presetare și apăsați **▶ Activați**. Același ecran poate fi deschis și prin **Gestionați** → **Țintă temporară**.
 
-(TempTargets-carbs-dialog)= Când introduceți carbohidrați, nu este nevoie să deschideți deloc ecranul **Țintă temporară**: **dialogul Carbohidrați** (**Tratamente** → **Carbohidrați**) are în partea de sus comutatoarele **Porniți ținta temporară pentru hipoglicemie**, **Porniți ținta temporară pentru mâncare în curând** și **Porniți ținta temporară pentru activitate**. Activați unul și presetarea corespunzătoare este activată odată cu introducerea carbohidraților:
+(TempTargets-carbs-dialog)=
+
+Când introduceți carbohidrați, nu este nevoie să deschideți deloc ecranul **Țintă temporară**: **dialogul Carbohidrați** (**Tratamente** → **Carbohidrați**) are în partea de sus comutatoarele **Porniți ținta temporară pentru hipoglicemie**, **Porniți ținta temporară pentru mâncare în curând** și **Porniți ținta temporară pentru activitate**. Activați unul și presetarea corespunzătoare este activată odată cu introducerea carbohidraților:
 
 ![Comutatoarele TT din dialogul Carbohidrați](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} TT Hipoglicemie automată
-    :class: note
-    Dacă deschideți **dialogul Carbohidrați** în timp ce glicemia este sub 72 mg/dL (4 mmol/L), **AAPS** preselectează pentru dumneavoastră comutatorul **Porniți ținta temporară pentru hipoglicemie** (cu excepția cazului în care rulează deja o țintă temporară mai ridicată, cu o durată rămasă mai lungă).
+```{note}
+**TT Hipoglicemie automată**
+
+Dacă deschideți **dialogul Carbohidrați** în timp ce glicemia este sub 72 mg/dL (4 mmol/L), **AAPS** preselectează pentru dumneavoastră comutatorul **Porniți ținta temporară pentru hipoglicemie** (cu excepția cazului în care rulează deja o țintă temporară mai ridicată, cu o durată rămasă mai lungă).
+```
 
 (TempTargets-change-preset-defaults)=
 

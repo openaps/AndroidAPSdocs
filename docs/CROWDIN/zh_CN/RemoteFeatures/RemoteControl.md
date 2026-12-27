@@ -220,7 +220,9 @@ Nightscout不仅是“云”中的服务器，还有专用的**Nightscout**应�
 
 **AAPS** 不接收来自 Nightscout 的这些更改。请直接在 **AAPS** 应用中，或在已配对的 **AAPSClient** 上进行此类更改。
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) 智能手表
 
