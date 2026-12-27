@@ -62,7 +62,7 @@ Als er een tijdelijke wissel loopt, toont de kaart **ACTIEF** het percentage en 
 
 De knoppen onderaan werken op het **gekozen** profiel: **➕ Toevoegen**, **✏️ Bewerk**, **⧉ Dupliceren** en **Verwijderen**, en rechts de ronde knop **▶ Activeer**. Hoe je de vier schema's in de editor invult (KH-ratio / ISF / BAS / DOEL), lees je in [Profielen maken en bewerken](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Dupliceren** gebruikt het pictogram met twee vierkantjes dat vaak voor *kopiëren* wordt gebruikt, maar er is niets om te plakken: het maakt de kopie in één stap. Confirm *Clone profile "Normal"?* and a new profile named *Normal copy* (or *Normal copy 2* if that name is already used) is added at the end of the carousel and selected, ready for **✏️ Edit** (where you can also rename it). Dit is niet hetzelfde als het klonen van een eerdere **Profiel wissel** uit de Behandelingen geschiedenis. Dat maakt een nieuw profiel *met het percentage en de tijdverschuiving al toegepast*. Zie [Een profiel wissel bewaren voor later](#ProfileSwitch-keep-for-later).
+**⧉ Dupliceren** gebruikt het pictogram met twee vierkantjes dat vaak voor *kopiëren* wordt gebruikt, maar er is niets om te plakken: het maakt de kopie in één stap. Bevestig *Profiel "Normal" kopiëren?* en een nieuw profiel met de naam *Normal kopie* (of *Normal kopie 2* als die naam al in gebruik is) wordt aan het einde van de carrousel toegevoegd en geselecteerd, klaar voor **✏️ Bewerk** (waar je het ook een andere naam kunt geven). Dit is niet hetzelfde als het klonen van een eerdere **Profiel wissel** uit de Behandelingen geschiedenis. Dat maakt een nieuw profiel *met het percentage en de tijdverschuiving al toegepast*. Zie [Een profiel wissel bewaren voor later](#ProfileSwitch-keep-for-later).
 
 (ProfileSwitch-read-only-mode)= **Alleen de knop ▶ Activeer?** Je instellingen zijn beveiligd, dus het scherm opent als alleen-lezen. Tik op het **✏️ potlood** in de bovenste balk en voer je wachtwoord voor de instellingen in. Zie [Instellingen beveiliging vergrendelt nu ook de beheerschermen](#v4changes-read-only-management).
 
@@ -107,7 +107,7 @@ Als de pomp een basaal meldt dat ver afwijkt van je **Profiel**, houdt **AAPS** 
 
 Een profiel wissel kan niet alleen vanuit dit scherm. Dezelfde wissel kan ook gestart worden vanaf een **Wear OS-horloge**, een gekoppelde **client** (zie [Master ↔ Client besturing](../RemoteFeatures/ClientMasterControl.md)), een **[scène](Scenes.md)**, of een regel in **Automatisering**.
 
-While a [scene](Scenes.md) runs, the scene owns the profile: a profile switch is refused until the scene ends. To change the percentage, change it in the scene — see [Changing the running scene](#scenes-change-running).
+Zolang een [scène](Scenes.md) loopt, is de scène de eigenaar van het profiel: een profielwissel wordt geweigerd tot de scène eindigt. Om het percentage te wijzigen, wijzig je het in de scène — zie [De lopende scène wijzigen](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
