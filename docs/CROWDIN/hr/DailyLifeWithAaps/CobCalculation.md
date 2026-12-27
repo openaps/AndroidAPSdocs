@@ -22,6 +22,7 @@ Na primjer, ako je u korisnikovom **Profilu** **ISF** 100, a **I:C** 5, korisnik
 
 Ugljikohidrati se apsorbiraju i metodama opisanima niže, ovisno o tome koji je algoritam osjetljivosti odabran u korisnikovom **AAPS-u**.
 
+(cob-calculation-oref1)=
 ## Osjetljivost na ugljikohidrate – Oref1
 
 Neapsorbirani ugljikohidrati odbacuju se nakon zadanog vremena:
@@ -35,12 +36,17 @@ Neapsorbirani ugljikohidrati odbacuju se nakon zadanog vremena:
 Snimka zaslona iznad je iz starije verzije **AAPS-a** – u **AAPS-u** 4 grafovi izgledaju malo drukčije, ali graf **COB** prikazuje iste informacije.
 ```
 
+With Oref1, **AAPS** removes at least the [min_5m_carbimpact](#Preferences-min_5m_carbimpact) from COB every 5 minutes. So the COB of a meal reaches zero after, at the latest: carbs × Carb Sensitivity Factor ÷ min_5m_carbimpact × 5 minutes.
+
+For example, with 15 g of carbs, a Carb Sensitivity Factor of 6.4 mg/dL per gram and a min_5m_carbimpact of 8, COB reaches zero after 15 × 6.4 ÷ 8 × 5 = 60 minutes at the latest. If the meal is absorbed more slowly than that, COB shows 0 before all the carbs are absorbed.
 
 ## Osjetljivost na ugljikohidrate – WeightedAverage
 
 Apsorpcija se izračunava tako da COB bude 0 nakon zadanog vremena:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+With Sensitivity AAPS and Sensitivity WeightedAverage, the minimal carbs absorption is not a fixed value. **AAPS** divides the carbs of each meal by the **Absorption max time**. For example, 15 g of carbs with an **Absorption max time** of 6 hours lose at least 2.5 g per hour.
 
 Ako se umjesto vrijednosti izračunate iz odstupanja **GUK-a** koristi minimalna apsorpcija ugljikohidrata (min_5m_carbimpact), na grafu **COB** pojavljuje se narančasta točka.
 
@@ -72,7 +78,8 @@ Razlozi mogu biti:
 - Moguće je da je korisnik precijenio ugljikohidrate pri unosu.
 - Aktivnost / tjelovježba nakon prethodnog obroka.
 - I:C treba prilagoditi.
-- Value for [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is wrong (default is 8 with SMB, 3 with AMA).
+- The meal is absorbed more slowly than the minimal carbs absorption (see [Carbs Sensitivity - Oref1](#cob-calculation-oref1)).
+- Vrijednost za [min_5m_carbimpact](#Preferences-min_5m_carbimpact) je pogrešna (zadano je 8 uz SMB, 3 uz AMA).
 
 
 ## Ručna ispravka unesenih ugljikohidrata
