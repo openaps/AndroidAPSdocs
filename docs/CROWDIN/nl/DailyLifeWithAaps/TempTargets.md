@@ -140,7 +140,7 @@ Je kunt een tijdelijk streefdoel ook instellen zonder dit scherm te openen:
 - als onderdeel van een **[scène](Scenes.md)** (de actie *Tijdelijk streefdoel*), of
 - vanuit een regel in **Automatisering** (*Start tijdelijk doel* / *Stop tijdelijk doel*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Zolang een [scène](Scenes.md) loopt, is de scène de eigenaar van het tijdelijke streefdoel: een nieuw tijdelijk streefdoel wordt op al deze manieren geweigerd, behalve een tijdelijk streefdoel **Hypo**. Wijzig in plaats daarvan het streefdoel in de scène — zie [Wat je niet kunt wijzigen zolang een scène loopt](#scenes-locks).
 
 * * *
 
