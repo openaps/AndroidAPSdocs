@@ -16,7 +16,7 @@ Místo toho, abyste při každé opakující se situaci ručně měnili několik
 
 - **Přepnutí profilu** – přepne profil a/nebo ho upraví procentem (např. 70 %).
 - **Dočasný cíl** – nastaví dočasný cíl (např. *Aktivita*, *Před jídlem* nebo vlastní hodnotu).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB zap/vyp** – zapne nebo vypne super mikro bolusy, dokud je scéna aktivní. Scéna nemění vaše nastavení **Povolit SMB**: dokud běží, rozhoduje scéna, a nastavení začne znovu platit, až scéna skončí.
 - **Režim smyčky** – změní režim smyčky (např. na opatrnější režim).
 - **Poznámka v Péči** – zaznamená událost (např. *Cvičení*, *Nemoc*), aby se zobrazila v grafu a v Nightscoutu.
 
@@ -63,7 +63,7 @@ Kroky procházejte tlačítky **Další**/**Zpět**: *Přepnutí profilu*, *Doč
 
 Každý krok začíná krátkým vysvětlením, co akce dělá. Kroky vypadají takto, zde se šablonou *Cvičení*:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Dočasný cíl** – zadejte hodnotu cíle. Tlačítka **Načíst cíl z** pod ní zkopírují cíl jedné z vašich předvoleb dočasného cíle. Scéna si uchovává vlastní hodnotu: když předvolbu později změníte, scéna se nezmění.
 
 ![Krok Dočasný cíl](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@ Scéna bez navazující scény vás jen požádá o potvrzení:
 
 Ukončení scény **vrátí** změny, které provedla (například přepnutí profilu a dočasný cíl, které spustila). Dialog **Ukončit scénu** uvádí, co se vrátí zpět, například *Zrušit dočasný cíl*, *Vrátit změnu profilu*, *Znovu povolit SMB* nebo *Zrušit přepsání běžícího režimu*. Záznamy péče vytvořené scénou zůstanou: dialog pak uvádí *Záznamy ošetření nebudou vráceny*. Potvrzení se ptá *Ukončit scénu "..." a vrátit změny?* a vypíše, co se vrátí zpět, jeden řádek na každou změnu: například *Zrušit dočasný cíl*, *Vrátit změnu profilu*, *Znovu povolit SMB* nebo *Zrušit přepsání běžícího režimu*. Poznámky v Péči zůstanou: seznam pak končí řádkem *Záznamy ošetření nebudou vráceny*. Stejné potvrzení dostanete, ať scénu ukončíte z banneru na hlavní obrazovce, nebo z obrazovky Scény.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Dokud je scéna aktivní, zůstává panel **Scény** ve spodní navigaci dostupný pro spuštění jiné scény:
 
 ![Panel Scény, když je scéna aktivní](../images/v4/Scenes/scenes_sheet_active.png)
 
 Když trvání skončí samo, změny se hned vrátí a banner se změní na **Scéna ukončena** s tlačítkem **Zavřít**. Zavřením se jen odstraní banner z obrazovky – samotná scéna už skončila, takže pravidla automatizace i navazující scéna pokračují a na zavření nečekají.
 
 (scenes-change-running)=
-### Changing the running scene
+### Změna běžící scény
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Scénu nemusíte ukončit, abyste ji upravili. Když scéna běží, karta v horní části panelu **Scény** ukazuje, co scéna právě dělá: **procento profilu**, **cíl**, **SMB** a čas **konce**. Panel otevřete klepnutím na **Scény** ve spodní navigaci nebo klepnutím na banner scény na hlavní obrazovce.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Hodnotu změňte pomocí **−** a **+**. Procento profilu se mění po krocích 5. Změněná hodnota se zobrazí ve zvýrazňovací barvě.
+- Klepněte na **Použít**. Stejně jako při spuštění scény dostanete potvrzení, které uvádí změnu, než se cokoli provede.
+- **Konec** scénu ukončí.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+Hodnota, kterou scéna nenastavuje, ukazuje, co platí teď. Pokud ji změníte, stane se součástí scény a skončí spolu s ní. Scéna bez konce ukazuje *Dokud ji neukončíte*: její konec nelze posunout. Změna konce neposílá do pumpy nic nového; navazující scéna se posune s novým koncem.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### Scéna Probíhající
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Když neběží žádná scéna, jmenuje se karta v horní části panelu **Scény** **Probíhající** (*Na chvíli změňte procento profilu, cíl nebo SMB*). Klepnutím ji otevřete, nastavte požadované hodnoty a čas konce a potom klepněte na **Spustit**. Tím se spustí scéna složená jen z těchto hodnot:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Neuloží se do vašeho seznamu scén.
+- Vždy má konec. Karta navrhuje jednu hodinu od teď; posuňte konec podle potřeby.
+- Jakmile běží, chová se jako každá jiná scéna: můžete ji změnit nebo ukončit ze stejné karty.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+Díky scéně Probíhající je tlačítko **Scény** ve spodní navigaci dostupné, i když jste žádnou scénu nevytvořili.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Co nemůžete změnit, dokud scéna běží
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+Běžící scéně patří dočasný cíl a profil, aby její konec mohl vrátit zpět to, co nastavila. Dokud scéna běží:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- Samostatné **přepnutí profilu** nebo samostatný **dočasný cíl** je odmítnut se zprávou *Scéna „…“ je spuštěna. Změňte to v nastavení scény nebo ji nejprve ukončete.* Platí to stejně z telefonu, z **AAPSClient**, z SMS příkazů i z hodinek. Změňte hodnotu raději ve scéně (viz výše), nebo scénu ukončete.
+- Na hlavní obrazovce klepnutí na profil nebo na cíl otevře panel **Scény** místo obrazovky Profil nebo Dočasný cíl.
+- Dočasný cíl **Hypo** je povolen vždy, a stejně tak jeho ukončení. Dokud běží dočasný cíl Hypo, otevírá cíl na hlavní obrazovce obrazovku Dočasný cíl jako obvykle.
+- Bolus s dočasným cílem *Před jídlem* se přesto podá. Vynechá se jen dočasný cíl a potvrzení uvádí *Dočasný cíl není nastaven: scéna „…“ je spuštěna*.
+- [Autotune](../AdvancedOptions/Autotune.md) si ponechá svůj vyladěný profil, ale s přepnutím profilu počká, až scéna skončí.
+- **Režim smyčky** a nastavení **Povolit SMB** nejsou uzamčeny. Pod nastavením **Povolit SMB** vám poznámka řekne, kdy o SMB rozhoduje scéna, například *Scéna Sport vypne SMB. Toto nastavení se znovu použije, až scéna skončí.* Když scéna vypne SMB, výsledek smyčky uvádí *SMB jsou vypnuté scénou …*. Scéna může SMB také zapnout, ale vaše cíle, vaše pumpa, režim smyčky a max. IOB mohou SMB stále zakázat.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 Scénu nemusíte spouštět ručně – může ji za vás spustit **Automatizace**. Když do pravidla automatizace přidáváte akci (**Spravovat → Automatizace**), výběr akcí obsahuje kategorii **Scény**:
 
 - **Spustit scénu** – aktivuje scénu, když se splní spouštěče pravidla (například v nastavený čas, když někam dorazíte nebo když glykémie překročí mez).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Zastavit scénu** – ukončí scénu dříve, než uplyne její doba trvání, například když odcházíte z nějakého místa. Vybranou scénu ukončí jen tehdy, když je to scéna, která právě běží, a nespustí navazující scénu.
 - **Povolit scénu** / **Zakázat scénu** – zpřístupní (nebo znepřístupní) scénu, aniž by ji aktivovaly.
 
 ![Akce „Scény“ ve výběru akcí automatizace](../images/v4/Scenes/automation_scene_action.png)
 
 Automatizace může na scénu také **reagovat**: seznam spouštěčů obsahuje spouštěč **Scéna**, takže pravidlo se může provést jen tehdy, když je aktivní určitá scéna. Spolu s **koncovou akcí** scény (vrácení změn, oznámení nebo navázání na další scénu) tak mohou scény automaticky začínat, navazovat na sebe a končit.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Dokud scéna běží, akce automatizace, které spouštějí nebo zastavují dočasný cíl, přepínají profil nebo mění procento profilu, se neprovedou, protože tyto hodnoty patří scéně. Aby jedno pravidlo mohlo přepnout z jedné scény na další nebo po scéně nastavit dočasný cíl, dejte **Zastavit scénu** na první místo v seznamu akcí pravidla – viz [pořadí akcí](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 **Právě aktivní scéna se synchronizuje** na všech vašich spárovaných zařízeních – aktivujete ji na jednom telefonu a ostatní ji zobrazí také.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Jak to funguje, popisuje stránka [Ovládání master ↔ klient](../RemoteFeatures/ClientMasterControl.md).
+Spárovaný **klient** (**AAPSClient**) může také aktivovat, změnit nebo ukončit scénu a spustit scénu Probíhající: požadavek se odešle do **hlavního zařízení**, které sestaví potvrzení a použije ho na svůj vlastní stav. K tomu je potřeba [role](#client-master-control-roles) *Pečovatel* nebo vyšší a stejná verze **AAPS** na obou telefonech. Jak to funguje, popisuje stránka [Ovládání master ↔ klient](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### Z hodinek s Wear OS
