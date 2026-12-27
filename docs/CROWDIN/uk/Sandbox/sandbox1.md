@@ -55,11 +55,39 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 Мітка [посеред нікуди](#sandbox1-in-the-middle-of-nowhere) А це мітка до [](#sandbox1-this-is-another-test), і вона має показати свою назву
 
 Посилання з якорем:
-- [скільки часу це займе?](#preparing-how-long-will-it-take)
-- [Налаштування NSClient у розділі «Налаштування»](#Preferences-nsclient).
-- [лінії прогнозу на екрані ОГЛЯД AAPS](#aaps-screens-prediction-lines) до заголовка рівня 4
-- [Знімки екрана](../DailyLifeWithAaps/AapsScreens.md)
-- [Знімок екрана головного графіка](#aaps-screens-main-graph) до заголовка рівня 3
-- [Функції OpenAPS](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
-- [макс. IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
-- [розділ про SMB у цій документації](#Open-APS-features-super-micro-bolus-smb)
+- [how long will it take?](#preparing-how-long-will-it-take)
+- [NSClient settings in Preferences](#Preferences-nsclient).
+- [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4
+- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
+- [Screenshot main graph](#aaps-screens-main-graph) to header level 3
+- [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
+- [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
+- [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+
+(sandbox1-version-badges)=
+## Version badge test
+```{versionadded} 4.0
+```
+
+A badge with no text, directly under a heading.
+
+### Badge with text
+
+```{versionchanged} 4.0.2
+This sentence says what changed and must be translated.
+```
+
+Text after the badge.
+
+### Badges in a list
+
+- First item, no badge.
+- Second item, with a badge.
+```{versionadded} 3.4
+  ```
+
+- Third item, with a badge and text.
+
+  ```{versionchanged} 4.0.1
+  This sentence is inside a list item.
+  ```
