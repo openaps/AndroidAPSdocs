@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Akıllı saatler ve AAPS
 
 Çeşitli akıllı saatler, **AAPS**'teki bazı bilgileri göstermek veya uzaktan işlem yapmak için kullanılabilir.
@@ -96,7 +97,9 @@ Bunlar **AAPS**'te yerleşik temel ekranlardır. [Daha fazla saat arayüzü](#We
 
 Saat arayüzleri ve günlük kullanım hakkında daha fazla bilgi, kendi özel saat arayüzünüzü nasıl yapacağınız (ve paylaşacağınız) dahil, [Wear AAPS'in akıllı saatte kullanımı](../WearOS/WearOsSmartwatch.md) bölümünde bulunabilir.
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Harici yardımcı uygulamalar
 
