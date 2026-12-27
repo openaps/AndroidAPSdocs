@@ -62,7 +62,9 @@ Useissa blogeissa on hyviä vinkkejä, jotka auttavat ymmärtämään loopin kä
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archived copy)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Mitä varavarusteita mukana kannattaa pitää?
 
@@ -304,9 +306,11 @@ Jos pumppua ei tavoiteta ajoissa, mikään ei muutu: tarkista pumpun yhteys ja y
 
 Tämä nollaa vain pääsalasanan. Asetusten, sovelluksen tai boluksen salasanaa tai PIN-koodia ei nollata, mutta voit aina käyttää niiden sijaan pääsalasanaa.
 
-    {admonition} Vanhat asetustiedostot
-    :class: warning
-    Vanhalla pääsalasanalla viedyt asetustiedostot voi tuoda vain sillä vanhalla salasanalla.
+```{warning}
+**Vanhat asetustiedostot**
+
+Vanhalla pääsalasanalla viedyt asetustiedostot voi tuoda vain sillä vanhalla salasanalla.
+```
 
 (FAQ-where-are-settings-files)=
 
