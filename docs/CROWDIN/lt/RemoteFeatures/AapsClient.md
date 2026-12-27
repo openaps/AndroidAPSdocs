@@ -115,7 +115,7 @@ Kliento pagrindinis ekranas atspindi sekamą ciklą:
 ![AAPSClient pagrindinis ekranas](../images/v4/AapsClient/aapsclient_home.png)
 
 - **KG, grafikai, AIO / AAO ir profilis** gaunami iš Nightscout – tokie, kokius įkėlė pagrindinis įrenginys.
-- Rodoma **ciklo būsena** yra **pagrindinio įrenginio** (klientas neturi savo ciklo). Until the client has received the master's running mode from Nightscout, the profile pill shows a **question mark** (unknown) in place of the running mode.
+- Rodoma **ciklo būsena** yra **pagrindinio įrenginio** (klientas neturi savo ciklo). Kol klientas iš Nightscout negavo pagrindinio įrenginio veikimo režimo, profilio juostelėje vietoj veikimo režimo rodomas **klaustukas** (nežinoma).
 - **Būsenos kortelėje** rodomas **sekamos pompos** rezervuaras ir baterija bei įkėlimo įrenginio baterija, paimti iš Nightscout įrenginio būsenos – klientas neturi pompos, todėl programėlėje niekur nėra vietinės pompos būsenos ir pompos valdymo.
 - Apatinėje juostoje yra **Terapija**, **Scenarijai** ir **Valdymas**, kai klientas susietas (prieš susiejimą – tik **Valdymas**), – pompos ar mokymo etapų skirtukų nėra.
 
