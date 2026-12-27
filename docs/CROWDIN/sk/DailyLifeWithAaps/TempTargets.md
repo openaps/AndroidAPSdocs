@@ -140,7 +140,7 @@ Dočasný cieľ môžete nastaviť aj bez otvorenia tejto obrazovky:
 - ako súčasť **[scény](Scenes.md)** (akcia *Dočasný cieľ*), alebo
 - pravidlom **Automatizácie** (*Spustiť dočasný cieľ* / *Zastaviť dočasný cieľ*).
 
-While a [scene](Scenes.md) runs, the scene owns the temporary target: a new temp target is refused by all of these ways, except a **Hypo** temp target. Change the target in the scene instead — see [What you cannot change while a scene runs](#scenes-locks).
+Kým beží [scéna](Scenes.md), dočasný cieľ patrí scéne: nový dočasný cieľ je všetkými týmito spôsobmi odmietnutý, okrem dočasného cieľa **Hypo**. Zmeňte cieľ radšej v scéne – pozrite [Čo nemôžete zmeniť, kým scéna beží](#scenes-locks).
 
 * * *
 
