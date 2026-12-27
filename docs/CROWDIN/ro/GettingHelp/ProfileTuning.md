@@ -53,7 +53,9 @@ Adică masa a fost digerată și nu mai sunt carbohidrați în corpul dumneavoas
 
 **AAPS** poate indica [COB=0 deși mai aveți carbohidrați la bord](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **COB ajunge la 0 prea devreme**
+(profiletuning-cob-zero-early)=
+
+**COB ajunge la 0 prea devreme**
 
 Dacă COB ajunge la 0 în timp ce glicemia dumneavoastră încă crește din cauza mesei și vedeți puncte portocalii pe graficul COB, **AAPS** a scăzut carbohidrații folosind [absorbția minimă de carbohidrați](#cob-calculation-oref1), mai repede decât i-ați absorbit.
 
