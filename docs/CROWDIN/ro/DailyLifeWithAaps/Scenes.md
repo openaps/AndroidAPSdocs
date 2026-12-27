@@ -16,7 +16,7 @@ Un **scenariu** este o presetare cu nume care aplică **un set de acțiuni deoda
 
 - **Schimbare de profil** — schimbați profilul și/sau îl modificați procentual (de ex. 70 %).
 - **Țintă temporară** — setați o țintă temporară (de ex. *Exercițiu fizic*, *Mănânc în curând* sau o valoare personalizată).
-- **SMB on/off** — turn super-micro-boluses on or off while the scene is active. The scene does not change your **Enable SMB** setting: while it runs, the scene decides, and the setting applies again when the scene ends.
+- **SMB pornit/oprit** — porniți sau opriți super-micro-bolusurile cât timp scenariul este activ. Scenariul nu schimbă setarea dumneavoastră **Activați SMB**: cât timp rulează, scenariul decide, iar setarea se aplică din nou când scenariul se încheie.
 - **Modul buclei** — schimbați modul de funcționare (de ex. într-un mod mai prudent).
 - **Notă în careportal** — înregistrați un eveniment (de ex. *Activitate fizică*, *Boală*) astfel încât să apară pe grafic și în Nightscout.
 
@@ -63,7 +63,7 @@ Parcurgeți pașii cu **Următor**/**Înapoi**: *Schimbare de profil*, *Țintă 
 
 Fiecare pas începe cu o scurtă explicație a ceea ce face acțiunea. Pașii arată astfel, aici cu șablonul *Activitate fizică*:
 
-**Temporary target** — enter the target value. The **Load target from** buttons under it copy the target of one of your temp target presets. The scene keeps its own value: if you change the preset later, the scene does not change.
+**Țintă temporară** — introduceți valoarea țintei. Butoanele **Încărcați ținta de la** de sub ea copiază ținta uneia dintre presetările dumneavoastră de țintă temporară. Scenariul își păstrează propria valoare: dacă schimbați presetarea mai târziu, scenariul nu se schimbă.
 
 ![Pasul Țintă temporară](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,45 +126,45 @@ Un scenariu fără continuare vă cere doar să confirmați:
 
 Încheierea unui scenariu **anulează** modificările făcute de el (de exemplu schimbarea de profil și ținta temporară pe care le-a pornit). Fereastra **Încheiați scenariul** afișează ce va fi anulat, de exemplu *Anulați ținta temporară*, *Reveniți la profilul de dinainte de schimbare*, *Reactivați SMB* sau *Anulați modificarea modului de funcționare*. Intrările Careportal create de scenariu rămân: în acest caz fereastra spune *Intrările din CarePortal nu vor fi readuse la starea anterioară*. Confirmarea întreabă *Încheiați scenariul "..." și anulați modificările?* și afișează ce va fi anulat, câte un rând pentru fiecare modificare: de exemplu *Anulați ținta temporară*, *Reveniți la profilul de dinainte de schimbare*, *Reactivați SMB* sau *Anulați modificarea modului de funcționare*. Notele din Careportal rămân: lista se încheie atunci cu *Intrările din CarePortal nu vor fi readuse la starea anterioară*. Primiți aceeași confirmare, fie că încheiați scenariul din bannerul de pe ecranul principal, fie din ecranul Scenarii.
 
-While a scene is active, the **Scenes** sheet of the bottom navigation stays available to start another scene:
+Cât timp un scenariu este activ, foaia **Scenarii** din navigarea de jos rămâne disponibilă pentru a porni alt scenariu:
 
 ![Foaia Scenarii cât timp un scenariu este activ](../images/v4/Scenes/scenes_sheet_active.png)
 
 Când durata se termină de la sine, modificările sunt anulate imediat, iar bannerul se schimbă în **Scenariu încheiat**, cu un buton **Renunțați**. Renunțarea doar șterge bannerul de pe ecran — scenariul în sine s-a terminat deja, deci regulile de automatizare și un scenariu de continuare merg mai departe fără să aștepte.
 
 (scenes-change-running)=
-### Changing the running scene
+### Schimbarea scenariului care rulează
 
-You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
+Nu trebuie să încheiați un scenariu pentru a-l ajusta. Cât timp rulează un scenariu, un card din partea de sus a foii **Scenarii** arată ce face el acum: **procentajul profilului**, **ținta**, **SMB** și ora de **sfârșit**. Pentru a deschide foaia, apăsați **Scenarii** în navigarea de jos sau apăsați bannerul scenariului de pe ecranul principal.
 
-- Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
-- Tap **Apply**. As when you start a scene, you get a confirmation that lists the change before anything is applied.
-- **End** ends the scene.
+- Schimbați o valoare cu **−** și **+**. Procentajul profilului se schimbă în pași de 5. O valoare schimbată este afișată în culoarea de accent.
+- Apăsați **Aplicați**. La fel ca la pornirea unui scenariu, primiți o confirmare care listează schimbarea înainte de a se aplica ceva.
+- **Încheiați** încheie scenariul.
 
-A value that the scene does not set shows what applies now. If you change it, it becomes part of the scene and ends with it. A scene without an end shows *Until you end it*: its end cannot be moved. Changing the end does not send anything new to the pump; a follow-up scene moves with the new end.
+O valoare pe care scenariul nu o setează arată ce se aplică acum. Dacă o schimbați, ea devine parte a scenariului și se încheie odată cu el. Un scenariu fără sfârșit afișează *Până când îl închideți*: sfârșitul lui nu poate fi mutat. Schimbarea sfârșitului nu trimite nimic nou către pompă; un scenariu de continuare se mută odată cu noul sfârșit.
 
 (scenes-ongoing)=
-### The Ongoing scene
+### Scenariul În desfășurare
 
-When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
+Când nu rulează niciun scenariu, cardul din partea de sus a foii **Scenarii** se numește **În desfășurare** (*Schimbați procentajul de profil, ținta sau SMB pentru o vreme*). Apăsați-l pentru a-l deschide, setați valorile dorite și ora de sfârșit, apoi apăsați **Start**. Aceasta pornește un scenariu format numai din aceste valori:
 
-- It is not saved in your list of scenes.
-- It always has an end. The card proposes one hour from now; move it as you need.
-- Once it runs, it behaves like any other scene: you can change it or end it from the same card.
+- Nu este salvat în lista dumneavoastră de scenarii.
+- Are întotdeauna un sfârșit. Cardul propune o oră de acum înainte; mutați sfârșitul după cum aveți nevoie.
+- După ce rulează, se comportă ca orice alt scenariu: îl puteți schimba sau încheia din același card.
 
-Because of the Ongoing scene, the **Scenes** button of the bottom navigation is there even when you have not created any scene.
+Datorită scenariului În desfășurare, butonul **Scenarii** din navigarea de jos este prezent chiar și când nu ați creat niciun scenariu.
 
 (scenes-locks)=
-### What you cannot change while a scene runs
+### Ce nu puteți schimba cât timp rulează un scenariu
 
-A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
+Ținta temporară și profilul aparțin scenariului care rulează, astfel încât sfârșitul lui să poată anula ce a setat. Cât timp rulează un scenariu:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
-- On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
-- A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
-- A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
-- [Autotune](../AdvancedOptions/Autotune.md) keeps its tuned profile, but waits with the profile switch until the scene has ended.
-- The **running mode** and the **Enable SMB** setting are not locked. Under **Enable SMB**, a note tells you when a scene decides SMB, for example *Scene Sport turns SMB off. This setting applies again when the scene ends.* When a scene turns SMB off, the loop result says *SMB turned off by scene …*. A scene can turn SMB on too, but your objectives, your pump, the running mode and max IOB can still forbid SMB.
+- O **schimbare de profil** sau o **țintă temporară** separată este refuzată, cu mesajul *Scenariul "…" se execută. Schimbă-l în scenariu sau termină scenariul mai întâi.* Este la fel de pe telefon, din **AAPSClient**, prin comenzi SMS și de pe ceas. Schimbați în schimb valoarea în scenariu (vedeți mai sus) sau încheiați scenariul.
+- Pe ecranul principal, o apăsare pe profil sau pe țintă deschide foaia **Scenarii** în locul ecranului Profil sau Țintă temporară.
+- O țintă temporară **Hipo** este întotdeauna permisă, la fel și încheierea ei. Cât timp este activă o țintă temporară Hipo, ținta de pe ecranul principal deschide ecranul Țintă temporară, ca de obicei.
+- Un bolus cu o țintă temporară *Mănânc în curând* este administrat în continuare. Doar ținta temporară este omisă, iar confirmarea spune *Ținta temporară nu este setată: scenariul "…" se execută*.
+- [Autotune](../AdvancedOptions/Autotune.md) își păstrează profilul ajustat, dar așteaptă cu schimbarea de profil până când scenariul s-a încheiat.
+- **Modul de funcționare** și setarea **Activați SMB** nu sunt blocate. Sub **Activați SMB**, o notă vă spune când un scenariu decide SMB, de exemplu *Scenariul Sport dezactivează SMB. Această setare se aplică din nou când scenariul se încheie.* Când un scenariu oprește SMB, rezultatul buclei spune *SMB oprit de scenariul …*. Un scenariu poate și să pornească SMB, dar obiectivele dumneavoastră, pompa, modul de funcționare și IOB maxim pot în continuare să interzică SMB.
 
 ---
 
@@ -173,14 +173,14 @@ A running scene owns the temporary target and the profile, so that its end can u
 Un scenariu nu trebuie pornit neapărat manual — **Automatizarea** îl poate rula pentru dumneavoastră. Când adăugați o acțiune la o regulă de automatizare (**Gestionați → Automatizare**), selectorul de acțiuni are o categorie **Scenarii**:
 
 - **Rulați scenariul** — activează un scenariu când se declanșează condițiile regulii (de exemplu la o oră stabilită, când ajungeți undeva sau când glicemia depășește un prag).
-- **Stop scene** — end a scene before its duration runs out, for example when you leave a place. It only ends the selected scene if that scene is the one running now, and it does not start the follow-up scene.
+- **Opriți scenariul** — încheie un scenariu înainte ca durata lui să se termine, de exemplu când plecați dintr-un loc. Încheie scenariul selectat numai dacă acel scenariu este cel care rulează acum și nu pornește scenariul de continuare.
 - **Activați scenariul** / **Dezactivați scenariul** — fac un scenariu disponibil (sau indisponibil) fără a-l activa.
 
 ![Acțiunile „Scenarii” din selectorul de acțiuni Automatizare](../images/v4/Scenes/automation_scene_action.png)
 
 Automatizarea poate și să **reacționeze la** un scenariu: lista de condiții include o condiție **Scenariu**, astfel încât o regulă să ruleze doar cât timp este activ un anumit scenariu. Împreună cu **acțiunea de final** a unui scenariu (anulare, notificare sau continuare cu alt scenariu), aceasta permite scenariilor să pornească, să se succeadă și să se termine automat.
 
-While a scene runs, the Automation actions that start or stop a temp target, switch the profile or change the profile percentage do not run, because the scene owns these values. To let one rule switch from one scene to the next, or set a temp target after a scene, put **Stop scene** first in the rule's list of actions — see [the order of the actions](#Automations-order-of-actions).
+Cât timp rulează un scenariu, acțiunile de Automatizare care pornesc sau opresc o țintă temporară, schimbă profilul sau schimbă procentajul profilului nu rulează, deoarece aceste valori aparțin scenariului. Pentru ca o singură regulă să treacă de la un scenariu la următorul sau să seteze o țintă temporară după un scenariu, puneți **Opriți scenariul** primul în lista de acțiuni a regulii — vedeți [ordinea acțiunilor](#Automations-order-of-actions).
 
 ---
 
@@ -188,7 +188,7 @@ While a scene runs, the Automation actions that start or stop a temp target, swi
 
 **Scenariul activ în prezent este sincronizat** pe toate dispozitivele dumneavoastră asociate — îl activați pe un telefon, iar celelalte îl afișează și ele.
 
-A paired **client** (**AAPSClient**) can also activate, change or end a scene, and start the Ongoing scene: the request is sent to the **master**, which authors the confirmation and applies it on its own state. This needs the *Caregiver* [role](#client-master-control-roles) or higher, and the same **AAPS** version on both phones. Vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md) pentru detalii despre cum funcționează.
+Un **client** asociat (**AAPSClient**) poate și el să activeze, să schimbe sau să încheie un scenariu și să pornească scenariul În desfășurare: cererea este trimisă către **dispozitivul principal**, care creează confirmarea și o aplică pe propria stare. Aceasta necesită [rolul](#client-master-control-roles) *Îngrijitor* sau unul mai mare și aceeași versiune **AAPS** pe ambele telefoane. Vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md) pentru detalii despre cum funcționează.
 
 (scenes-from-watch)=
 ### De pe un ceas Wear OS
