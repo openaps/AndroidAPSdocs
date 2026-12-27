@@ -48,7 +48,9 @@ El llaç tancat funciona dins de nombrosos límits de seguretat, que es poden co
 
 El llaç tancat només és possible si sou a l'**[Objectiu 7](#objectives-objective7)** o superior i feu servir una bomba compatible.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -311,9 +313,11 @@ Després de seleccionar-lo, la seva **Configuració** conté la configuració d'
 - **Extensió màxima del rang d'SMB**: per quin factor es pot superar el límit habitual de mida de l'SMB ([màxim de minuts de basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minuts per defecte). El valor per defecte 1 no canvia res; es pot arribar fins a 5. Augmenteu aquest valor experimental a poc a poc i amb prudència.
 - **Percentatge del llindar d'IOB**: el percentatge de l'IOB màxima per sobre del qual es desactiven els SMB.
 
-    {admonition} Només per a usuaris experimentats
-    :class: danger
-    Amb els valors per defecte, Auto ISF no canvia res. Cada valor que augmenteu fa **AAPS** més agressiu. Canvieu un sol valor cada vegada, en passos petits, i observeu el resultat durant diversos dies. Aneu amb molta cura amb un **AutoISF màx.** superior a 2,5.
+```{danger}
+**Només per a usuaris experimentats**
+
+Amb els valors per defecte, Auto ISF no canvia res. Cada valor que augmenteu fa **AAPS** més agressiu. Canvieu un sol valor cada vegada, en passos petits, i observeu el resultat durant diversos dies. Aneu amb molta cura amb un **AutoISF màx.** superior a 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 
