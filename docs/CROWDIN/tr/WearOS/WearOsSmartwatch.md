@@ -20,12 +20,12 @@ Bu durum yalnızca **saat arayüzlerini** etkiler — AAPS **komplikasyonları**
 
 Aşağıdaki tablo, Google'ın değişikliğinin AAPS (eski motorlu) saat arayüzlerini Wear OS sürümüne göre nasıl etkilediğini özetler:
 
-| Wear OS sürümü          | Temel Android sürümü | API düzeyi | AAPS (eski) saat arayüzlerine etkisi                                                                                                                                                                               |
-| ----------------------- | -------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Wear OS 6               | Android 16           | 36         | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
-| Wear OS 5               | Android 14           | 34         | **Ciddi** — etkin (etkileşimli) mod çoğu zaman çalışmaz, komplikasyonlar donar, animasyonlar durur                                                                                                                 |
-| Wear OS 4               | Android 13           | 33         | **Orta** — yavaşlatma (throttling), kaçırılan güncellemeler, kısmi hatalar                                                                                                                                         |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11           | 30         | **Düşük** — eski motor hâlâ destekleniyor                                                                                                                                                                          |
+| Wear OS sürümü          | Temel Android sürümü | API düzeyi | AAPS (eski) saat arayüzlerine etkisi                                                                                                                                                                                                          |
+| ----------------------- | -------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16           | 36         | **Eski saat arayüzleri artık kullanılamıyor** — AAPS bunun yerine bir [Watch Face Format saat arayüzü](#wearos-aaps-v4-watchface) yükler: özel saat arayüzünüz, AAPS V4 komplikasyonlu saat arayüzü veya "Saat arayüzüne genel bakış" arayüzü |
+| Wear OS 5               | Android 14           | 34         | **Ciddi** — etkin (etkileşimli) mod çoğu zaman çalışmaz, komplikasyonlar donar, animasyonlar durur                                                                                                                                            |
+| Wear OS 4               | Android 13           | 33         | **Orta** — yavaşlatma (throttling), kaçırılan güncellemeler, kısmi hatalar                                                                                                                                                                    |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11           | 30         | **Düşük** — eski motor hâlâ destekleniyor                                                                                                                                                                                                     |
 
 Saatiniz AAPS saat arayüzlerinin güvenilir çalışmadığı bir sürümdeyse, AAPS verilerini uyumlu bir saat arayüzünde **komplikasyonlar** ile gösterebilirsiniz. Ya da **AAPS**'in [Harici yardımcı uygulamalar](#external-companion-apps) eklentisinden beslenen [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) uygulamasını bir komplikasyonla kullanabilirsiniz. **Wear OS 6 ve daha yeni** sürümlerde AAPS, yeni formatta yapılmış bir yedek saat arayüzü yükler — aşağıya bakın.
 
@@ -33,21 +33,21 @@ Saatiniz AAPS saat arayüzlerinin güvenilir çalışmadığı bir sürümdeyse,
 
 ### Wear OS 6 ve daha yenisi — AAPS'in yüklediği saat arayüzü
 
-**Wear OS 6 veya daha yeni** sürümü çalıştıran saatler, klasik AAPS saat arayüzlerini saat arayüzü olarak çalıştıramaz. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
+**Wear OS 6 veya daha yeni** sürümü çalıştıran saatler, klasik AAPS saat arayüzlerini saat arayüzü olarak çalıştıramaz. Bu saatler için AAPS saat uygulaması, Google'ın yeni **Watch Face Format** biçiminde hazırlanmış üç saat arayüzü getirir. Wear OS bir uygulamanın yalnızca **bir** saat arayüzü yüklemesine izin verir, bu nedenle saatte hangisinin olacağını siz seçersiniz:
 
 - **Özel saat arayüzü** (varsayılan): telefondan **Saat arayüzü yükle** ile yüklediğiniz özel saat arayüzünü gösterir (bkz. [Bir AAPS saat arayüzüne geçme](#WearOS_changing-to-AAPS-watchface)). Saat, tasarımınızı bir resim olarak çizer. Bu yüzden mevcut her özel saat arayüzü çalışır. Bir özel saat arayüzünün tanımlayabileceği komplikasyon yerleri bu resimde **kullanılamaz**, çünkü Wear OS komplikasyon verilerini yalnızca gerçek bir saat arayüzüne iletir. Tek ayarına ulaşmak için arayüze uzun basın: her zaman açık ekranda sade bir saat mi, yoksa kendi tasarımınızın soluk hali mi gösterilsin.
 - **Komplikasyonlu saat arayüzü** (**AAPS V4** saat arayüzü): **yedi komplikasyon yeri** **AAPS verileriyle önceden ayarlanmış** olarak gelir: KŞ değeri, AİNS, AKRB, [KŞ Grafiği komplikasyonu](#Watchfaces-complications), bazal oranı / geçici hedef ve sol üst yerde **Çalışma modu** simgesi (döngü modunu saatten değiştirmek için ona dokunun). Saatin alarm uygulamasını açmak için üstteki saate dokunun. Her yerin ne gösterdiğini saat arayüzü düzenleyicisinde değiştirebilirsiniz.
-- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
+- **Saat arayüzüne genel bakış** {bdg-info}`AAPS 4.0.2+`: okunması kolay ve telefondaki genel bakışa benzeyen basit bir saat arayüzü. KŞ dairesini, AİNS'i, AKRB'yi ve döngünün şu anda insülin ile ne yaptığını gösteren bir satırı gösterir. Bkz. [Saat arayüzüne genel bakış](#wearos-overview-watchface).
 
-You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. Bu kart yalnızca Wear OS 6 veya daha yeni bir saat bağlıyken gösterilir.
+Seçimi telefonda yaparsınız: **Wear** eklentisini açın ve **Saatte yüklü saat arayüzü** altına bakın. Bu kart yalnızca Wear OS 6 veya daha yeni bir saat bağlıyken gösterilir.
 
-{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+{bdg-info}`AAPS 4.0.2+` Her saat arayüzünün bir önizleme resmi ve kısa bir açıklaması olan bir kartı vardır. Diğer kartları görmek için yana kaydırın. Saatte olan saat arayüzünün kartında bir çerçeve ve **Saatte** yazısı bulunur. Saat arayüzünü değiştirmek için başka bir kartta **Saatte kullanın**'a dokunun. (**AAPS** 4.0.1 ve daha eski sürümler, ilk iki saat arayüzünü içeren bir liste gösterir.)
 
-![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+![Saat arayüzü kartlarıyla Wear eklentisi; saatte "Saat arayüzüne genel bakış" arayüzü var](../images/wearos/wear_plugin_watchface_cards.png)
 
-Saat arayüzünü hemen değiştirdiği için **AAPS** sizden onay ister. When you change from the **Complications watchface** or the **Overview watchface** to another watchface, the complications you changed in the watch face editor go back to the defaults. The confirmation says so. The buttons for a custom watchface (**Load Watchface** and the others) are shown only while the **Custom watchface** card is in view. If you load a custom watchface while another watchface is on the watch, **AAPS** reminds you to select **Custom watchface**.
+Saat arayüzünü hemen değiştirdiği için **AAPS** sizden onay ister. **Komplikasyonlu saat arayüzü** veya **Saat arayüzüne genel bakış** arayüzünden başka bir saat arayüzüne geçtiğinizde, saat arayüzü düzenleyicisinde değiştirdiğiniz komplikasyonlar varsayılanlara döner. Onay mesajı bunu belirtir. Özel saat arayüzü düğmeleri (**Saat arayüzü yükle** ve diğerleri) yalnızca **Özel saat arayüzü** kartı görünürken gösterilir. Saatte başka bir saat arayüzü varken özel bir saat arayüzü yüklerseniz, **AAPS** size **Özel saat arayüzü**'nü seçmenizi hatırlatır.
 
-A card can show **Update AAPS on the watch to use this watchface** in the place of the button. Then the **AAPS** app on the watch is older than the one on the phone. Install the same version of **AAPS Wear** on the watch.
+Bir kart, düğmenin yerinde **Bu saat arayüzünü kullanmak için saatteki AAPS'i güncelleyin** yazısını gösterebilir. Bu durumda saatteki **AAPS** uygulaması telefondakinden daha eskidir. Saate **AAPS Wear**'ın aynı sürümünü yükleyin.
 
 - Seçilen saat arayüzü, AAPS saat uygulaması böyle bir saatte ilk kez çalıştığında **otomatik olarak yüklenir ve etkinleştirilir**. Saat uygulamasıyla birlikte **otomatik olarak güncellenir**.
 - Saat arayüzünü kaldırdıysanız, saatteki AAPS **ana menüsünün** en altında bir **Saat arayüzünü yükle** öğesi görünür — yeniden yüklemek için ona dokunun.
@@ -87,40 +87,40 @@ Saatte **Always-on display** (Her zaman açık ekran) özelliğini açın (**Set
 
 (wearos-overview-watchface)=
 
-### Overview watchface
+### Saat arayüzüne genel bakış
 
 {bdg-info}`AAPS 4.0.2+`
 
-The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+**Saat arayüzüne genel bakış**, okunması kolay basit bir saat arayüzüdür. Telefondaki genel bakışa benzer, bu nedenle iki ayrı görünüm öğrenmeniz gerekmez. Saate yüklemek için bkz. [AAPS'in yüklediği saat arayüzü](#wearos-aaps-v4-watchface).
 
-| Watchface                                                      | Carbs for later                                                                                 | Always-on display                                                                                 |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| ![Overview watchface](../images/wearos/overview_watchface.png) | ![Overview watchface with carbs for later](../images/wearos/overview_watchface_carbs_later.png) | ![Overview watchface on the always-on display](../images/wearos/overview_watchface_always_on.png) |
+| Saat arayüzü                                                           | Sonrası için karbonhidrat                                                                                                       | Her zaman açık ekran                                                                                              |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| ![Saat arayüzüne genel bakış](../images/wearos/overview_watchface.png) | ![Sonrası için karbonhidrat gösteren "Saat arayüzüne genel bakış" arayüzü](../images/wearos/overview_watchface_carbs_later.png) | ![Her zaman açık ekranda "Saat arayüzüne genel bakış" arayüzü](../images/wearos/overview_watchface_always_on.png) |
 
-What it shows:
+Ne gösterir:
 
-- **The BG circle** of the overview: the glucose value, the delta, the age of the reading and the trend. The running mode arrow and the SMB mark are on the ring, as on the phone.
-- **IOB** and **COB** below the circle. Carbs that you entered for a later time show in the place of the name **COB**, for example "32 g later".
-- **Insulin now**: one line for what the loop does with insulin now. It shows the temp basal in % and the last SMB. While the loop does not run (suspended, disconnected or disabled), it shows the time left. For a mode without an end it shows the name of the mode.
-- **Two side bars** at the edge of the screen. By default the left bar shows the battery of the **AAPS** phone and the right bar shows the insulin left in the reservoir.
+- Genel bakışın **KŞ dairesi**: glikoz değeri, delta, ölçümün yaşı ve eğilim. Çalışma modu oku ve SMB işareti, telefondaki gibi halkanın üzerindedir.
+- Dairenin altında **AİNS** ve **AKRB**. Daha sonraki bir saat için girdiğiniz karbonhidratlar **AKRB** adının yerinde gösterilir, örneğin "sonra 32 g".
+- **Şimdi insülin**: döngünün şu anda insülin ile ne yaptığını gösteren bir satır. Geçici bazalı % olarak ve son SMB'yi gösterir. Döngü çalışmıyorken (askıya alınmış, bağlantısı kesilmiş veya devre dışı) kalan süreyi gösterir. Bitişi olmayan bir modda modun adını gösterir.
+- Ekranın kenarında **iki yan çubuk**. Varsayılan olarak sol çubuk **AAPS** telefonunun pilini, sağ çubuk ise rezervuarda kalan insülini gösterir.
 
-A tap opens the related screen of the watch app:
+Bir dokunuş, saat uygulamasının ilgili ekranını açar:
 
-| Tap on                 | Opens                 |
-| ---------------------- | --------------------- |
-| The BG circle          | _KŞ Grafiği_          |
-| The running mode arrow | _Running mode picker_ |
-| IOB                    | _Bolus_               |
-| COB                    | _Wizard_              |
-| The insulin now line   | _Loop Status_         |
+| Dokunulan yer           | Açılan ekran          |
+| ----------------------- | --------------------- |
+| KŞ dairesi              | _KŞ Grafiği_          |
+| Çalışma modu oku        | _Çalışma modu seçici_ |
+| AİNS                    | _Bolus_               |
+| AKRB Aktif Karbonhidrat | _Sihirbaz_            |
+| Şimdi insülin satırı    | _Döngü durumu_        |
 
-These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+Bunlar, **Komplikasyon Dokunma Eylemi** **Varsayılan** olarak bırakıldığındaki dokunuşlardır, bkz. [Komplikasyonla ilgili ayarlar](#WearOsSmartwatch-complication-settings). Telefonda **Wear kontrolü** kapalıyken çalışma modu oku, AİNS ve AKRB ana menüyü açar.
 
-**Side bars.** Long-press the watchface, tap **Customize** and pick a data source for **Left of the circle** and **Right of the circle**. A side bar shows a complication that has a gauge, such as [Uploader/Phone Battery or Reservoir](#Watchfaces-complications). A gauge of the watch itself, for example the watch battery, also works. Only the two side bars can be changed. The other parts of the watchface are fixed.
+**Yan çubuklar.** Saat arayüzüne uzun basın, **Customize** (Özelleştir) öğesine dokunun ve **Dairenin solu** ile **Dairenin sağı** için bir veri kaynağı seçin. Bir yan çubuk, [Yükleyici/Telefon Pili veya Rezervuar](#Watchfaces-complications) gibi göstergesi olan bir komplikasyonu gösterir. Saatin kendi göstergelerinden biri, örneğin saat pili de kullanılabilir. Yalnızca iki yan çubuk değiştirilebilir. Saat arayüzünün diğer bölümleri sabittir.
 
-**Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
+**Her zaman açık ekran.** Her zaman açık ekran, saati ve aynı KŞ dairesini daha soluk olarak, ölçüm beyaz olacak şekilde gösterir. Saat arayüzü düzenleyicisindeki iki anahtar diğer bölümleri gösterir veya gizler: **Her zaman açık: AİNS ve AKRB** ve **Her zaman açık: şimdi insülin**. İkisi de varsayılan olarak açıktır. Yan çubuklar her zaman açık ekranda gösterilmez. Ölçümün yaşı, saat uykudayken de kendiliğinden artar.
 
-**Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
+**Eski veri.** 12 dakikadan eski bir ölçümün üstü çizilir. Saat 12 dakika boyunca telefondan veri almadığında çalışma modu oku ve SMB işareti kaybolur. Bu durumda şimdi insülin satırı boş kalır, AİNS ve AKRB ise "--" gösterir.
 
 ### Wear OS 3
 
