@@ -94,7 +94,7 @@ El telèfon principal ja no agafa els tractaments, els objectius temporals, els 
 - [Escenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Una escena en marxa és propietària de l'objectiu temporal i del perfil: no es poden canviar fora de l'escena, excepte un objectiu temporal Hipo ([Què no podeu canviar mentre hi ha una escena en marxa](#scenes-locks))
   - L'escena en marxa es pot canviar mentre funciona; el seu percentatge del perfil canvia en passos de 5 ([Canviar l'escena en marxa](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - La targeta **Temporal** inicia una escena a partir de valors que definiu per a una estona, sense desar-la a la vostra llista d'escenes ([L'escena Temporal](#scenes-ongoing))
   - Una escena conserva el seu propi valor d'objectiu. **Carregar objectiu des de** copia l'objectiu d'un objectiu temporal predefinit
 - [Automatització](../DailyLifeWithAaps/Automations.md): nova acció **Aturar escena** @olorinmaia
 - Pantalla principal @MilosKozak:
