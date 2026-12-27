@@ -40,7 +40,7 @@ Modificările cartușului fizic/rezervorului nu pot fi efectuate prin intermediu
 Dacă sunteți sigur că nu ați primit insulină o perioadă de timp, deși **AAPS** a înregistrat că ați primit, și știți exact când a început problema (_de ex._ scoateți canula și vedeți că a fost îndoită în timpul introducerii), puteți corecta acest lucru în **AAPS**. Rețineți însă că insulina ar fi putut fi totuși administrată, dar să acționeze lent dintr-un motiv oarecare.
 
 ```{admonition} Caution - Risk of Hypoglycemia
-:class: pericol
+:class: danger
 Ștergeți administrarea insulinei din **AAPS** numai cu precauție MAXIMĂ, în cazul în care insulina _a_ fost de fapt administrată și monitorizați-vă îndeaproape glicemia pentru următoarele 24 de ore.
 ```
 
