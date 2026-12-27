@@ -77,6 +77,7 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
   - [總覽錶盤](#wearos-overview-watchface)：簡單的錶盤，外觀與手機上的總覽畫面相同
   - 錶盤會以卡片形式顯示在手機的 **Wear** 螢幕上，並附有預覽圖片（[AAPS 安裝的錶盤](#wearos-aaps-v4-watchface)）
   - 新增複雜功能 **儲藥槽**（[複雜功能](#Watchfaces-complications)）
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
 
 **變更內容**
 
