@@ -69,6 +69,7 @@ Bu modül **AAPS**'in temel bir parçası olduğu için devre dışı bırakıla
 **Profil**inizin içinde neler olduğunu temel olarak anlamak için [AAPS profiliniz](../SettingUpAaps/YourAapsProfile.md) sayfasına bakın.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## İnsülin
 
