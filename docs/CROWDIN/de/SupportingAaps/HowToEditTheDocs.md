@@ -156,7 +156,9 @@ Bilder befinden sich im 'images'-Ordner der englischen Dokumentation und werden 
 
 Derzeit übersetzen wir keine Bilder und Grafiken: Bilder sollten **so wenig Text wie möglich** enthalten, um die Inhalte damit auch nicht englischsprachigen Menschen zugänglich zu machen.
 
-(make-a-PR-image-size)= Verwende eine sinnvolle Bildauflösung, die auf PC, Tablet und Mobiltelefonen lesbar ist.
+(make-a-PR-image-size)=
+
+Verwende eine sinnvolle Bildauflösung, die auf PC, Tablet und Mobiltelefonen lesbar ist.
 
 - Screenshots von Webseiten sollten bis zu **1050 Pixel breit** sein.
 - Prozessdiagramme sollten bis zu **1050 Pixel breit** sein.
@@ -191,6 +193,8 @@ Es hat sich daher bewährt, als Namen den Dateinamen und eine zusätzliche Refer
 
 Verwende ausschließlich Kleinbuchstaben und verbinde Wörter mit Bindestrichen.
 
+Lass nach dem Textanker eine Leerzeile. Ohne sie kann Crowdin den Textanker mit der nächsten Zeile verbinden, und der Link funktioniert dann auf den übersetzten Seiten nicht. Wenn Du zwei Textanker an einer Stelle brauchst, setze auch zwischen sie eine Leerzeile.
+
 Mit der folgenden Schreibweise kannst Du den Link in Deinem Text setzen.
 
 - Link auf einen Textanker: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Außerdem kannst Du für ausführliche Informationen einklappbare Hinweise einf�
 
 #### Notiz
 
-    ```{admonition} Notizüberschrift
-    :class: note
+Schreibe eine Notiz so:
+
+    ```{note}
+    **Notizüberschrift**
+    
     Das ist eine Notiz.
     ```
     
 
-```{admonition} Notizüberschrift :class: note Das ist eine Notiz.
+Das sieht so aus:
 
-    <br /><br />#### Warnings
-    
-    ````
-    ```{admonition} Warning
-    :class: warning
-    This is a warning.
-    
+```{note}
+**Notizüberschrift**
 
-    ```{admonition} Überschrift der Warnung
-    :class: warning
+Das ist eine Notiz.
+```
+
+#### Warnungen
+
+Schreibe eine Warnung so:
+
+    ```{warning}
+    **Überschrift der Warnung**
+    
     Das ist eine Warnung.
     ```
     
-    #### Aufklappbare Notizen
-    
-    
 
-    W{admonition} Weiterführende Informationen für interessierte Lesende
+Das sieht so aus:
+
+```{warning}
+**Überschrift der Warnung**
+
+Das ist eine Warnung.
+```
+
+Du kannst auch `{tip}`, `{important}` und `{danger}` verwenden.
+
+Setze die Überschrift fett in die erste Zeile innerhalb der Box, nicht in die Zeile mit den Backticks. Auf einigen älteren Seiten zerstört Crowdin eine Box, deren Überschrift neben den Backticks steht, und die übersetzte Seite verliert dann ihr Layout.
+
+#### Aufklappbare Notizen
+
+Schreibe eine aufklappbare Notiz so:
+
+    ```{admonition} Weiterführende Informationen für interessierte Lesende
     :class: dropdown
     
     Dieser Abschnitt wurde eingeklappt,
     d.h. Du kannst längere Formularinhalte hinzufügen, 
     ohne dass sie in der Dokumentation einen zu großen Raum einnehmen.
+    ```
     
 
-````
-
-```{admonition} Weiterführende Informationen für interessierte Lesende :class: dropdown Dieser Abschnitt wurde eingeklappt, d.h. Du kannst längere Formularinhalte hinzufügen, ohne dass sie in der Dokumentation einen zu großen Raum einnehmen.
-
-```
+Verwende auf einer älteren Seite keine aufklappbare Notiz, ohne danach die übersetzte Seite zu prüfen.
 
 ## Tabellen
 
