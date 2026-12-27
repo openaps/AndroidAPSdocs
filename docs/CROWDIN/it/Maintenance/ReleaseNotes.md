@@ -94,7 +94,7 @@ Il telefono principale non prende più i trattamenti, i target temporanei, i cam
 - [Scene](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
   - Una scena in esecuzione gestisce il Target Temporaneo e il profilo: non possono essere cambiati fuori dalla scena, tranne un Target Temporaneo Ipoglicemia ([Cosa non puoi cambiare mentre una scena è in esecuzione](#scenes-locks))
   - La scena in esecuzione può essere modificata mentre è in funzione; la sua percentuale del profilo cambia a passi di 5 ([Modificare la scena in esecuzione](#scenes-change-running))
-  - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
+  - La scheda **In corso** avvia una scena con i valori che imposti per un po' di tempo, senza salvarla nel tuo elenco di scene ([La scena In corso](#scenes-ongoing))
   - Una scena mantiene il proprio valore del target. **Carica target da** copia il target di un preset dei Target Temporanei
 - [Automazione](../DailyLifeWithAaps/Automations.md): nuova azione **Ferma scena** @olorinmaia
 - Schermata principale @MilosKozak:
