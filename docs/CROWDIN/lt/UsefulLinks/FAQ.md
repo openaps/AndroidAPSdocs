@@ -62,7 +62,9 @@ Yra keli tinklaraščiai su naudingais patarimais, kurie padės suprasti praktin
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archyvinė kopija)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Kokias pagalbos priemones rekomenduojama turėti su savimi?
 
@@ -304,9 +306,11 @@ Jei pompa laiku nepasiekiama, niekas nepasikeičia: patikrinkite ryšį su pompa
 
 Taip iš naujo nustatomas tik pagrindinis slaptažodis. Nustatymų, programėlės ar boluso slaptažodis arba PIN kodas iš naujo nenustatomas, bet vietoj jų visada galite naudoti pagrindinį slaptažodį.
 
-    {admonition} Seni nustatymų failai
-    :class: warning
-    Nustatymų failus, eksportuotus su senu pagrindiniu slaptažodžiu, galima importuoti tik su tuo senu slaptažodžiu.
+```{warning}
+**Seni nustatymų failai**
+
+Nustatymų failus, eksportuotus su senu pagrindiniu slaptažodžiu, galima importuoti tik su tuo senu slaptažodžiu.
+```
 
 (FAQ-where-are-settings-files)=
 
