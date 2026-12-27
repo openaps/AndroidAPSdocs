@@ -156,7 +156,9 @@ Les imatges són a la carpeta images per a l'anglès, i Crowdin les copia autom�
 
 Ara mateix no traduïm les imatges: les imatges han de tenir el **mínim text possible** perquè les puguin entendre els lectors que no parlen anglès.
 
-(make-a-PR-image-size)= Feu servir una mida raonable per a les imatges, que s'han de poder llegir en un ordinador, una tauleta i un mòbil.
+(make-a-PR-image-size)=
+
+Feu servir una mida raonable per a les imatges, que s'han de poder llegir en un ordinador, una tauleta i un mòbil.
 
 - Les captures de pantalla de pàgines web han de tenir com a màxim **1050 píxels d'amplada**.
 - Els diagrames de processos han de tenir com a màxim **1050 píxels d'amplada**.
@@ -191,6 +193,8 @@ Per això és una bona pràctica començar amb el nom del fitxer i després el n
 
 Feu servir només minúscules i separeu les paraules amb guions.
 
+Deixeu una línia en blanc després de la referència amb nom. Sense aquesta línia, Crowdin pot ajuntar la referència amb la línia següent, i l'enllaç no funciona a les pàgines traduïdes. Si necessiteu dues referències en un mateix lloc, poseu també una línia en blanc entre elles.
+
 Després, enllaceu aquesta referència al text que escriviu amb un enllaç d'aquest tipus.
 
 - Enllaços interns a referències amb nom: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ A més, podeu afegir notes plegables per a informació detallada, perquè els us
 
 #### Notes
 
-    ```{admonition} Note headline
-    :class: note
+Escriviu una nota així:
+
+    ```{note}
+    **Títol de la nota**
+    
     Això és una nota.
     ```
     
 
-```{admonition} Note headline :class: note Això és una nota.
+Es veu així:
 
-    <br />#### Avisos
-    
-    ````
-    ```{admonition} Warning
-    :class: warning
-    Això és un avís.
-    
+```{note}
+**Títol de la nota**
 
-    ```{admonition} Warning headline
-    :class: warning
+Això és una nota.
+```
+
+#### Avisos
+
+Escriviu un avís així:
+
+    ```{warning}
+    **Títol de l'avís**
+    
     Això és un avís.
     ```
     
-    #### Notes plegables
-    
-    
 
-    {admonition} further detailed readings for interested readers
+Es veu així:
+
+```{warning}
+**Títol de l'avís**
+
+Això és un avís.
+```
+
+També podeu fer servir `{tip}`, `{important}` i `{danger}`.
+
+Poseu el títol en negreta a la primera línia dins del quadre, no a la línia dels accents greus. En algunes pàgines antigues, Crowdin trenca un quadre que té el títol al costat dels accents greus, i llavors la pàgina traduïda perd el seu format.
+
+#### Notes plegables
+
+Escriviu una nota plegable així:
+
+    ```{admonition} lectures més detallades per als lectors interessats
     :class: dropdown
     
     Aquest quadre està plegat,
     això vol dir que hi podeu posar contingut més llarg,
     sense que ocupi massa espai a la pàgina.
+    ```
     
 
-````
-
-```{admonition} further detailed readings for interested readers :class: dropdown Aquest quadre està plegat, això vol dir que hi podeu posar contingut més llarg, sense que ocupi massa espai a la pàgina.
-
-```
+No feu servir una nota plegable en una pàgina antiga sense comprovar després la pàgina traduïda.
 
 ## Taules
 
