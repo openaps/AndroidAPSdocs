@@ -46,7 +46,7 @@ Bolus vermek veya ayarları değiştirmek için AAPS saat uygulamasını kullan�
 
 Duş almak, banyo yapmak, yüzmek, spor yapmak veya diğer etkinlikler için pompanızı çıkarırsanız, AAPS'e AİNS'i doğru tutmak için insülin verilmediğini bildirmelisiniz.
 
-The pump can be disconnected from the [running mode](#AapsScreens-loop-status) on the AAPS main screen: tap the BG circle and select **Disconnect pump** with the duration you need. If the activity takes longer than planned, tap it again and pick a new duration: you don't need to reconnect first. Uzun süreli bağlantı kesintilerinde insülin eksikliğini nasıl önleyeceğinizi öğrenmek için [Duş veya etkinlik için pompanın bağlantısını kesme](#pumps-cannulas-disconnecting) bölümüne bakın.
+Pompanın bağlantısı AAPS ana ekranındaki [çalışma modundan](#AapsScreens-loop-status) kesilebilir: KŞ dairesine dokunun ve ihtiyacınız olan süreyle **Pompa bağlantısını kes** seçeneğini seçin. Aktivite planlanandan uzun sürerse yeniden dokunun ve yeni bir süre seçin: önce yeniden bağlamanız gerekmez. Uzun süreli bağlantı kesintilerinde insülin eksikliğini nasıl önleyeceğinizi öğrenmek için [Duş veya etkinlik için pompanın bağlantısını kesme](#pumps-cannulas-disconnecting) bölümüne bakın.
 
 #### Öneriler tek bir CGM değerine dayanmaz
 
@@ -407,7 +407,7 @@ KŞ kaynağı kısayolundaki kırmızı uyarı rozeti, AAPS'teki bir güvenlik �
 
 Alt çubuktaki KŞ kaynağı kısayolunda kırmızı bir uyarı rozeti (eski sürümlerdeki kırmızı üçgen), yinelenen KŞ değerleriniz olduğu ve AAPS'in deltaları doğru hesaplayamadığı anlamına gelir. Kapalı döngü **Düşük Glikoz Duraklatma (LGS)** moduna geçer: sizi düşük şekere karşı korumak için bazalınızı yine azaltır veya durdurur, ama düzeltme insülini vermez. Uyarıyı kaldırmak için yinelenen her değerden bir KŞ'yi silmeniz gerekir. [KŞ kaynağı ekranınızı](#aaps-screens-bg-source) açmak için kısayola dokunun: yinelenen değer kırmızıyla vurgulanır. Silmek istediğiniz bir satıra uzun basın, iki kez görünen her satırdan birini işaretleyin ve çöp kutusu simgesine dokunun. Çok fazla çift KŞ varsa AAPS veritabanını sıfırlamanız gerekebilir. Bu durumda istatistikleri, AİNS'i, AKRB'yi ve seçili profili de kaybedersiniz.
 
-Uyarı kalktıktan sonra AAPS kendiliğinden **Kapalı Döngü**'ye geri dönmez. Tap the BG circle on the main screen and select **Closed Loop** again.
+Uyarı kalktıktan sonra AAPS kendiliğinden **Kapalı Döngü**'ye geri dönmez. Ana ekrandaki KŞ dairesine dokunun ve yeniden **Kapalı Döngü** seçin.
 
 Sorunun olası kaynağı: xDrip ve/veya NS'nin KŞ değerlerini geriye dönük doldurması (backfill).
 
