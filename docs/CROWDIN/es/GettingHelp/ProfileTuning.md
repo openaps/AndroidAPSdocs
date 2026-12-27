@@ -53,7 +53,9 @@ Significa que la comida está digerida y ya no quedan carbohidratos en tu cuerpo
 
 **AAPS** puede mostrar [COB=0 aunque todavía tengas carbohidratos activos](../DailyLifeWithAaps/CobCalculation.md).
 
-(profiletuning-cob-zero-early)= **Los COB llegan a 0 demasiado pronto**
+(profiletuning-cob-zero-early)=
+
+**Los COB llegan a 0 demasiado pronto**
 
 Si los COB llegan a 0 mientras tu glucosa todavía sube por la comida, y ves puntos naranjas en el gráfico de COB, **AAPS** ha restado los carbohidratos con la [absorción mínima de carbohidratos](#cob-calculation-oref1), más rápido de lo que tú los absorbías.
 
