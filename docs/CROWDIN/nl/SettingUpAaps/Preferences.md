@@ -37,7 +37,9 @@ In **AAPS** v4 vind je de voorkeuren op het scherm **Instellingen**. Er zijn dri
 - Op Android 12 wordt deze instelling niet getoond: **AAPS** gebruikt altijd de taal van de telefoon.
 - Instelling verborgen in [eenvoudige modus](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Eenvoudige modus**
+(preferences-simple-mode)=
+
+**Eenvoudige modus**
 
 De **eenvoudige modus** staat standaard aan als je **AAPS** voor het eerst installeert. In de **eenvoudige modus** is een groot deel van de instellingen verborgen en worden instellingen vervangen door vooraf ingestelde waarden. Zet de eenvoudige modus uit zodra je de gebruikersinterface en de instellingen van **AAPS** goed kent.
 
