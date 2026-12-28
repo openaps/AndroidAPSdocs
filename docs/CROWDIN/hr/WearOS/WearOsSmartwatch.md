@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Stalno uključen zaslon.** Stalno uključen zaslon prikazuje vrijeme i isti krug GUK-a, prigušen, s očitanjem u bijeloj boji. Dva prekidača u uređivaču Watchfacea prikazuju ili skrivaju ostale dijelove: **Stalno uključen zaslon: IOB i COB** i **Stalno uključen zaslon: inzulin sada**. Oba su zadano uključena. Bočne trake ne prikazuju se na stalno uključenom zaslonu. Starost očitanja povećava se sama, i dok sat spava.
 
