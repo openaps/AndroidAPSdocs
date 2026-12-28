@@ -1,4 +1,6 @@
-# Інструкції зі збірки з командного рядка
+(build-instructions-for-the-command-line)=
+
+# Збірка з командного рядка
 
 ```{admonition} For users familiar with the command-line and git
 :class: note
