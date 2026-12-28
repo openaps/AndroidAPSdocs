@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **息屏显示。**息屏显示时会显示时间和相同的血糖圆圈，但亮度较暗，读数为白色。表盘编辑器中的两个开关可显示或隐藏其他部分：**Always-on: IOB and COB**（息屏显示：IOB 和 COB）和 **Always-on: insulin now**（息屏显示：当前胰岛素）。两者默认都已开启。息屏显示时不显示侧边条。读数距今的时间会自动增加，手表休眠时也是如此。
 
