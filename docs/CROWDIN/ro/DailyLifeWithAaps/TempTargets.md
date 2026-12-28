@@ -140,7 +140,7 @@ O țintă temporară poate fi stabilită și fără a deschide acest ecran:
 
 - cu **comutatoarele TT din dialogul Carbohidrați** — vedeți [mai jos](#TempTargets-carbs-dialog),
 - cu un **buton de presetare din [bara de instrumente Lansare rapidă](QuickLaunch.md)** — categoria *Ținte Temporare Presetate* din *Configurați Lansarea Rapidă* oferă un buton cu o singură apăsare pentru fiecare dintre presetările dumneavoastră,
-- de pe un **ceas Wear OS** (elementul de meniu / tile-ul **Țintă temporară**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - de pe un **client** asociat — vedeți [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md),
 - ca parte a unui **[scenariu](Scenes.md)** (acțiunea *Țintă temporară*), sau
 - dintr-o regulă de **Automatizare** (*Porniți o țintă temporară* / *Opriți ținta temporară*).
