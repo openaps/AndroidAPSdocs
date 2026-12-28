@@ -206,7 +206,7 @@ AAPS nudi sljedeće komplikacije. „Otvara“ znači što dodir radi kada je **
 * **Bazalna stopa** (`SHORT TEXT`, otvara *Izbornik*): trenutna bazalna stopa.
 * **BR & IOB** (`SHORT TEXT`, otvara *Izbornik*): aktivni inzulin u prvom retku, bazalna stopa u drugom.
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Kao mjerač prikazuje i koliko je vremena privremenog cilja preostalo. Mjerač je na početku pun, a na kraju prazan. Bez privremenog cilja je prazan. Pogledajte [Bočne trake](#wearos-overview-watchface-side-bars) Watchfacea Pregled.
 * **BR, COB & IOB** (`SHORT TEXT`, otvara *Izbornik*): bazalna stopa u prvom retku, aktivni ugljikohidrati i aktivni inzulin u drugom.
 
 **Petlja i telefon**
@@ -225,7 +225,7 @@ Izbornik **Način rada**, otvoren iz komplikacije, glavnog izbornika ili pločic
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| Aktivan je privremeni cilj                                                                                                    | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 
