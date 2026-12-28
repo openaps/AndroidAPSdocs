@@ -53,7 +53,9 @@ Die Equil-Einstellungen öffnest Du über **Einstellungen** auf der Karte **Equi
 * **Alarm bei niedrigem Batteriestand**: Warnt Dich, wenn die Pumpenbatterie schwach ist.
 * **Insulin-Reservoir fast leer**: Warnt Dich, wenn das Insulin im Reservoir knapp wird.
 * **Warnton**: Wie die Pumpe Dich warnt: **Stummschalten**, **Nur vibrieren**, **Nur Töne** oder **Vibration und Ton**.
-* **Bolus-Geschwindigkeit**: Wie schnell ein Bolus abgegeben wird: **1.5 U/min (Standard)**, **3 IE/min**, **6 IE/min** oder **12 IE/min**. Ein schnellerer Bolus kann zu mehr Verschlussalarmen führen.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Ist die Pumpe gekoppelt, zeigt der Pumpenbildschirm diese Schaltflächen:
 * **Anhalten** / **Abgabe fortsetzen**: Stoppt die Insulinabgabe oder startet sie wieder.
 * **Reservoir wechseln**: Führt Dich durch das Abnehmen der Pumpe, das Einsetzen eines neuen Reservoirs (und bei Bedarf einer neuen Batterie), das Entlüften und das erneute Anbringen. Der erste Schritt fragt *Legst Du auch ein neues Infusionsset (Basisplatte und Kanüle) an?*
   * **Ja, neues Infusionsset**: Du wählst die Setzstelle, die Kanüle wird befüllt, und **AAPS** erfasst einen Insulin- und einen Kanülenwechsel.
-  * **Nein, nur Reservoir oder Batterie**: Die Kanüle wird nicht befüllt, und **AAPS** erfasst nur einen Insulinwechsel.
+  * **Nein, nur Reservoir oder Batterie**: Die Kanüle wird nicht befüllt, und **AAPS** erfasst nur einen Insulinwechsel. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   Nach einem Reservoirwechsel zeigt der Batteriestand **-**, bis **AAPS** ihn wieder aus der Pumpe ausliest.
 
