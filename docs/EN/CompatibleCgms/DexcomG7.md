@@ -164,15 +164,18 @@ You can apply the next sensor some hours before the sensor in use ends. It warms
 **Follow it**
 
 - The sensor screen gets a **Pre-soak** tab. It shows the state of the second sensor: **Warming up**, then **Settling**, then **Ready to switch**, and the **Readings collected**.
-- The main screen shows a **Pre-soak sensor** row: **Warming up**, then for example **Ready in 8 h**, then **Ready to switch**, with the number of readings.
+- The main screen shows a **Pre-soak sensor** row: **Warming up**, then for example **Ready in 8 h**, then **Ready to switch**. The row also shows the last value of the pre-soak sensor with its time, for example *5.6 mmol/L at 14:05*. You can compare it with the glucose of the sensor in use. Before the first value, it shows the number of readings.
+- While the status row is closed, it shows **Pre-soak** next to the sensor icon, and **Ready** when the sensor is ready.
+- A paired **AAPSClient** shows the same row. The last value can be up to 15 minutes old there.
 - The sensor is **Ready to switch** when it has been on the body for 12 hours and has sent 6 valid readings. **AAPS** then raises the message **Pre-soak sensor ready**.
 
 **Switch to it**
 
-- On the main screen, tap **Switch** in the **Pre-soak sensor** row and confirm. The button is shown when the sensor is ready. Or tap **Switch to this sensor** on the **Pre-soak** tab.
+- On the main screen, tap **Switch** in the **Pre-soak sensor** row and confirm. Or tap **Switch to this sensor** on the **Pre-soak** tab.
 - From then on the loop uses the pre-soak sensor, and **AAPS** stops reading the sensor that was in use. **This cannot be undone.**
-- **Switch to it now** (on the **Pre-soak** tab) lets you switch before the 12 hours are over. This is possible from the first valid reading after the warm-up, if that reading is recent. The readings can be less accurate in the first hours.
+- You can switch before the 12 hours are over: tap **Switch** on the main screen, or **Switch to it now** on the **Pre-soak** tab. This is possible from the first valid reading after the warm-up, if that reading is recent. **AAPS** then asks **Switch before the sensor has settled?** and warns you: the readings can be less accurate in the first hours.
 - If the sensor in use has failed or ended, you can switch at once, also while the pre-soak sensor still warms up. Its readings then go to the loop when they come. The alerts **Sensor failed** and **Sensor ended** then have a button **Switch to pre-soak sensor**.
+- A paired **AAPSClient** with the **Caregiver** role (or **Admin**) has the same **Switch** button on its main screen. The master checks the sensor and writes the confirmation, so the rules and the warning are the same on every phone. See [Client roles](#client-master-control-roles).
 - **Cancel pre-soak** makes **AAPS** forget the second sensor and the readings it has collected. To use this sensor later, start it again with its code.
 
 **Automatic switch**

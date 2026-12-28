@@ -56,40 +56,49 @@ Versions with a heading are the latest release for each Android version (see the
 
 (version410)=
 
-## Version 4.1.0 (in development)
+## Version 4.1.0
 
-**AAPS** 4.1 is not released yet. This list follows the development version and can still change.
+Release date: not defined yet
 
-### New BG sources: AAPS connects to the sensor
+**AAPS** 4.1 is in development and not released yet. This list follows the development version and can still change.
 
-- **Dexcom G7 / ONE+**: **AAPS** can connect to the sensor itself, with no other app. It has a start wizard, a sensor screen, a pre-soak sensor and **Direct to watch**. See [AAPS connects to the sensor](#DexcomG7-direct).
-- **Eversense** (E3 and 365): **AAPS** can connect to the transmitter itself, with calibration from **AAPS**. See [Direct connection](#eversense-direct-connection).
-- In **Configuration**, the BG sources are in three groups: **AAPS connects to the sensor**, **Through another app** and **For testing only**.
-- Your BG source decides where a calibration goes, also for a calibration sent by SMS or from a paired client. See [Where a calibration goes](#Config-Builder-calibration-where).
+**New**
 
-### Alerts
+- BG sources: **AAPS** connects to the sensor itself, with no other app:
+  - **Dexcom G7 / ONE+**, with a start wizard, a sensor screen, a pre-soak sensor and **Direct to watch** ([AAPS connects to the sensor](#DexcomG7-direct))
+  - **Eversense** (E3 and 365): **AAPS** connects to the transmitter, with calibration from **AAPS** ([Direct connection](#eversense-direct-connection))
+  - **Libre 2 / 2 Plus**: **AAPS** starts and reads the sensor over NFC and Bluetooth, with a value every minute ([AAPS connects to the sensor](#libre2-direct))
+- [Alerts and alarms](#alerts):
+  - **AAPS** has its own BG alarms: urgent low, low, high, persistent high, falling fast, rising fast, predicted low and missed readings
+  - In **Alert kinds** you choose, for each phone, how each alert rings. Alerts that affect insulin delivery always ring
+  - The alarm screen has **Silence for** and **Dismiss**. BG alarms can be paused
+  - **Test** plays an alert as it will ring. The test of an alarm also shows on the phone and on the watch
+  - Every phone rings its own BG alarms, with the same rules on the master and on its clients ([Alarms on the master and on clients](#client-master-control-alarms))
+  - **Alarm screen over other apps** is a new recommended permission ([Setup wizard](#setup-wizard-alarm-screen-over-other-apps))
+- Pumps:
+  - **Omnipod 5** is a new pump driver ([Omnipod 5](../CompatiblePumps/Omnipod5.md))
+  - **Change patch** in **Manage** starts the change of a patch or pod, for all patch pumps and pods. It asks for the bolus protection
+- Main screen:
+  - The status card shows the sensor warm-up, a sensor issue and the pre-soak sensor, when **AAPS** connects to the sensor itself. A paired **AAPSClient** shows the same rows ([Dexcom G7](#DexcomG7-direct-warmup), [Libre 2](#libre2-direct-warmup))
+  - A **CGM** button in **Manage** opens the screen of the sensor, when **AAPS** connects to the sensor itself ([CGM, Calibration and Change patch](#aaps-screens-cgm-calibration-buttons))
+  - A client with the **Caregiver** role can switch the loop to the pre-soak sensor ([Pre-soak sensor](#DexcomG7-direct-presoak))
 
-- **AAPS** has its own BG alarms: urgent low, low, high, persistent high, falling fast, rising fast, predicted low and missed readings. The rules are the same on the master phone and its clients. See [Alerts and alarms](#alerts).
-- In **Alert kinds** you choose, for each phone, how each alert rings. Alerts that affect insulin delivery always ring.
-- The alarm screen has **Silence for** and **Dismiss**. BG alarms can be paused.
-- The settings section **Local alerts** is now called **Alerts**. The settings **Alert on carbs required**, **Alert if no BG data is received** and **NS alarms** are gone: these are now alert kinds.
-- Pump alarms of Omnipod, Dana, Diaconn G8, Equil and CareLevo are **AAPS** alerts.
-- **Alarm screen over other apps** is a new recommended permission.
+**Changed**
 
-### Pumps
-
-- **Omnipod 5** is a new pump driver. See [Omnipod 5](../CompatiblePumps/Omnipod5.md).
-- **Change patch** in **Manage** starts the change of a patch or pod, for all patch pumps and pods. It asks for the bolus protection.
-- Omnipod DASH and Omnipod 5: **AAPS** updates the pod time by itself after a time zone or DST change. See [Time zone and DST changes](#omnipod-dash-time-change).
-- Omnipod DASH: the **Bluetooth bonding** setting is removed.
-- The search for a pump in a pairing wizard stops after 30 seconds and offers **Scan again**.
-- The setup wizard can finish without an active patch or pod.
-
-### Main screen
-
-- The status card shows the sensor warm-up, a sensor issue and the pre-soak sensor, when **AAPS** connects to the sensor itself.
-- The sensor age limits follow the lifetime of the sensor, when the BG source knows it.
-- A profile value outside the safety limits shows a card instead of an alarm. See [Hard limit cards](#key-aaps-features-hard-limit-cards).
+- [Configuration](#Config-Builder-bg-source): the BG sources are in three groups: **AAPS connects to the sensor**, **Through another app** and **For testing only**
+- Calibration: your BG source decides where a calibration goes, also for a calibration sent by SMS or from a paired client ([Where a calibration goes](#Config-Builder-calibration-where))
+- Main screen:
+  - The BG source shortcut in the bottom bar shows a **!** when the sensor that **AAPS** connects to needs you ([BG warning sign](#aaps-screens-bg-warning-sign))
+  - The sensor age limits follow the lifetime of the sensor, when the BG source knows it
+  - A profile value outside the safety limits shows a card instead of an alarm ([Hard limit cards](#key-aaps-features-hard-limit-cards))
+- Settings: the section **Local alerts** is now called **Alerts**. The settings **Alert on carbs required**, **Alert if no BG data is received** and **NS alarms** are gone: these are now alert kinds ([Preferences](#preferences-alerts))
+- Pumps:
+  - Pump alarms of Omnipod, Dana, Diaconn G8, Equil and CareLevo are **AAPS** alerts
+  - Omnipod DASH and Omnipod 5: **AAPS** updates the pod time by itself after a time zone or DST change ([Time zone and DST changes](#omnipod-dash-time-change))
+  - Omnipod DASH: the **Bluetooth bonding** setting is removed
+  - The search for a pump in a pairing wizard stops after 30 seconds and offers **Scan again**
+  - The setup wizard can finish without an active patch or pod
+- Wear OS: a phone alarm on the watch has the same answers as its notification on the phone ([Phone alarms on the watch](#WearOsSmartwatch-phone-alarms))
 
 (latestrelease)=
 

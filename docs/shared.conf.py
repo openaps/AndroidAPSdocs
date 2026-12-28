@@ -85,7 +85,7 @@ author = u'AndroidAPS community'
 # >>> SINGLE SOURCE OF TRUTH FOR THE DOCUMENTED AAPS VERSION <<<
 # Update this one line only; everything else (sidebar, page text via the
 # {{ aaps_version }} substitution, |version|/|release|) is derived from it.
-version = u'4.0'
+version = u'4.1'
 # The full version, including alpha/beta/rc tags. Mirrors the version above.
 release = version
 

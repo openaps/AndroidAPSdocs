@@ -177,7 +177,7 @@ Each paired client has a **role**. The master checks it for every command, and t
 |---|---|
 | **Read-only** | only show data. It stays paired, so it is ready when you give it a higher role. |
 | **Meals** | give a bolus, use the bolus wizard and QuickWizard, enter carbs, and stop a running bolus. Carbs entered here can make the loop give more insulin. |
-| **Caregiver** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the food list and removing records. It cannot change settings or presets. |
+| **Caregiver** | do everything a user does in **AAPS**: temp targets, profile and insulin switches, loop mode, temp basal, extended bolus, scenes, careportal events, calibrations, the switch to a pre-soak sensor, the food list and removing records. It cannot change settings or presets. |
 | **Admin** | do everything, settings and presets included (QuickWizard, temp target presets, scenes, profiles, automation, insulin). |
 
 The **(i)** at the top of the **Authorized clients** screen shows the same explanation. On the client, **Manage → Pair with master** shows the phone's own role.

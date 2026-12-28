@@ -355,7 +355,7 @@ Many sources are available — scroll through the list and select the one you us
 
 ![BG Source](../images/setup-wizard/Wizard-BGSource.png)
 
-From **AAPS** 4.1, the list also has two sources with which **AAPS** connects to the sensor itself, with no other app: **Dexcom G7 / ONE+** and **Eversense**. See [BG Source](#Config-Builder-bg-source).
+From **AAPS** 4.1, the list also has three sources with which **AAPS** connects to the sensor itself, with no other app: **Dexcom G7 / ONE+**, **Eversense** and **Libre 2 / 2 Plus**. See [BG Source](#Config-Builder-bg-source).
 
 Once you select a source, its card expands and shows "**Open plugin**" to open the source's own screen. A source that has settings (for example **xDrip+** or **BYODA**) also shows "**Settings**". In the example below, **BYODA** is selected. Some sources have nothing to configure at this stage, so you can usually go straight to the next screen:
 

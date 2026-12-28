@@ -224,6 +224,7 @@ From **AAPS** 4.1, the list has three groups, each with its heading:
 * **AAPS connects to the sensor**: **AAPS** reads the sensor (or its transmitter) over Bluetooth itself. You need no other app.
   * **Dexcom G7 / ONE+** - see [Dexcom G7](#DexcomG7-direct)
   * **Eversense** - see [Eversense](#eversense-direct-connection)
+  * **Libre 2 / 2 Plus** - see [Libre 2](#libre2-direct). The sensor is started with an NFC scan.
 * **Through another app**: another app reads the sensor and sends the values to **AAPS**. The sources that take the values from Nightscout are in this group too.
 * **For testing only**: **Random BG**. It is not for therapy.
 
@@ -332,6 +333,7 @@ Good to know:
 * If a calibration is not possible, **AAPS** tells you why, for example *Calibration not saved: this sensor is calibrated in its own app. Calibrate it there.*
 * When you select another BG source, the calibrations of the current sensor no longer fit. **AAPS** marks them as removed, and **Linear calibration** starts again with new entries.
 * How to calibrate a sensor that **AAPS** connects to is explained on the pages [Dexcom G7](#DexcomG7-direct-calibration) and [Eversense](#eversense-direct-calibration).
+* With **Libre 2 / 2 Plus**, **AAPS** does not send a calibration to the sensor. It is handled as for any other source: you can use **Linear calibration**.
 * A calibration by [SMS](#SMSCommands-calibration) or from a paired [client](#client-master-control-calibration) takes the same way.
 
 (Config-Builder-pump)=

@@ -241,7 +241,7 @@ Under **Sound** you choose what the alert plays on this phone:
 - One of the sounds of **AAPS**: **Standard alarm**, **Bolus error**, **General error**, **Urgent alarm**, **Time to eat**.
 - **Sound of the phone…**: any ringtone, notification sound or alarm of your phone.
 
-**Test** plays the sound for a few seconds, as the alarm will ring. It does not play while a real alarm is ringing.
+**Test** plays the sound for a few seconds, as the alarm will ring. The test of an alarm also shows a notification on the phone and the alarm on your watch, with the text *This is a test. It stops in a few seconds.* So you can check that the alarm reaches your watch. An answer on the watch ends the test at once. **Test** does not play while a real alarm is ringing.
 
 If the sound of the phone that you chose cannot be played (for example the file was deleted), **AAPS** plays the alert's own sound instead.
 
@@ -305,6 +305,7 @@ An alarm that rings on the phone also rings on a Wear OS watch with the **AAPS**
 - If you swipe the alarm away on the watch, it is silenced for its usual time.
 - An alert set to **Vibrate** only vibrates on the watch. An alert set to **Silent** or **Off** is not sent to the watch.
 - When you answer the alarm on the phone, it goes away on the watch too.
+- **Test** in the alert settings of the phone sends the test of an alarm to the watch too, see [The sound](#alerts-sound).
 
 (alerts-permissions)=
 ## Permissions and phone settings

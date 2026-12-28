@@ -320,7 +320,7 @@ Depending on the pump you use, you may not have all of these icons.
 #### What is new in AAPS 4.1
 
 * **Sensor age**: when **AAPS** connects to your sensor itself and knows how long the sensor lasts, it sets the colors of the sensor age itself. The age turns yellow one day before the end of the sensor (30 days before the end, for a sensor that lasts longer than 30 days) and red when the sensor has ended. The **Sensor** thresholds are then hidden in the [Status lights](#Preferences-status-lights) settings. **AAPSClient** shows the same colors as the master.
-* **More sensor rows**: with such a sensor, the expanded panel can show the rows **Warm-up**, **Sensor issue** and **Pre-soak sensor** under the **Sensor** row. They are explained on the [Dexcom G7](#DexcomG7-direct-warmup) page.
+* **More sensor rows**: with such a sensor, the expanded panel can show the rows **Warm-up**, **Sensor issue** and **Pre-soak sensor** under the **Sensor** row. The closed status row shows **Pre-soak**, then **Ready**, while a pre-soak sensor runs. **AAPSClient** shows the same rows as the master. They are explained on the [Dexcom G7](#DexcomG7-direct-warmup) page, and for a Libre 2 sensor on the [Libre 2](#libre2-direct-warmup) page.
 * **Patch pumps and pods**: the button at the end of the **Patch pump** row no longer opens the **Prime/Fill** dialog. It opens the screen of your pump and starts the change of the patch or pod there. If you have set a bolus protection, **AAPS** asks for it first.
 * If the expanded panel does not fit on the screen, the whole main screen scrolls, so that you can reach the last rows of the panel.
 

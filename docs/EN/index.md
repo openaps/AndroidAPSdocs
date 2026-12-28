@@ -2,6 +2,13 @@
 
 ![image](./images/basic-outline-of-AAPS.png)
 
+```{admonition} AAPS 4.1 (in development)
+:class: important
+
+This documentation describes **AAPS** 4.1, which is in development. It is not released yet and has no release date. See what is planned in the [Release Notes](#version410). Features marked with a version pill, for example **AAPS 4.1+**, are only in that version or newer.
+
+```
+
 ```{admonition} Latest Release
 :class: note
 
