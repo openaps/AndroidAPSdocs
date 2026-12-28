@@ -135,6 +135,10 @@
 
 根據你的胰島素需求，設置一個合適的值。
 
+Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+
+If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+
 #### 重新掃描以便修正連線錯誤
 
 ***預設：關閉。***
@@ -220,7 +224,7 @@
 
 #### 選取胰島素
 
-只有在 **AAPS** 中設定了多種胰島素時，才會顯示此步驟。選取要注入貼片的胰島素。啟動後，**AAPS** 會套用使用此胰島素的設定檔切換。
+只有在 **AAPS** 中設定了多種胰島素時，才會顯示此步驟。 Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
 
 #### 填充修補版
 
@@ -262,6 +266,8 @@
 ```
 
 畫面會顯示貼片中剩餘的胰島素量。點選 **確定**，返回幫浦畫面。
+
+If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
 
 ```{tip}
 每次啟動新貼片後，請[匯出您的設定](../Maintenance/ExportImportSettings.md)。這樣日後就能還原這次貼片的使用狀態，例如在新手機上還原。
