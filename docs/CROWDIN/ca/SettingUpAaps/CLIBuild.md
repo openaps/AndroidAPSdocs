@@ -1,4 +1,6 @@
-# Instruccions de compilació des de la línia d'ordres
+(build-instructions-for-the-command-line)=
+
+# Compilar des de la línia d'ordres
 
 ```{admonition} For users familiar with the command-line and git
 :class: note
