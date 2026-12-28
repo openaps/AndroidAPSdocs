@@ -135,7 +135,10 @@ Veți avea nevoie de toate trei dacă construiți vreodată AAPS în alt mod, de
 `````
 (aaps-builder-setup-step3)=
 ## Pasul 3 – Dați cheia depozitului dumneavoastră
-<span id="aapsb-s3wait">Mai întâi terminați pasul 2.</span>
+
+<div id="aapsb-s3wait">
+  Mai întâi terminați pasul 2.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Deschideți pagina de secrete</a> Se deschide: <code class="aapsb-repoUrl"></code> Apare „Page not found” (pagina nu a fost găsită) (404)? Mai întâi verificați dacă v-ați conectat la github.com în acest browser: GitHub afișează 404 pentru depozitele private atunci când nu v-ați conectat. Altfel, numele de utilizator sau numele depozitului din pasul 1 nu corespunde depozitului dumneavoastră: verificați-le pe github.com și introduceți-le în pasul 1. 2. Apăsați „Copiați numele”, apoi lipiți-l în câmpul mic „Name” (nume): `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copiați numele</button> 3. Apăsați „Copiați secretul”, apoi lipiți codul lung în caseta mare „Secret”: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copiați secretul</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secretul este un cod foarte lung (mii de caractere), NU cuvântul KEYSTORE_SET. Copiați și lipiți mai întâi numele, apoi codul lung. 4. Apăsați „Add secret” (adăugare secret). Gata, nu mai trebuie să faceți asta niciodată.
