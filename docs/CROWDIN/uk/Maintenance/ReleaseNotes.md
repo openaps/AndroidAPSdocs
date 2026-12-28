@@ -74,10 +74,11 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
 **Нове**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Циферблат «Огляд»](#wearos-overview-watchface): простий циферблат, схожий на огляд на телефоні
-  - Циферблати показано як картки з попереднім переглядом на екрані **Wear** телефону ([циферблат, який встановлює AAPS](#wearos-aaps-v4-watchface))
-  - Новий віджет **Резервуар** ([Віджети](#Watchfaces-complications))
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
   - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
 
 **Змінено**
 
