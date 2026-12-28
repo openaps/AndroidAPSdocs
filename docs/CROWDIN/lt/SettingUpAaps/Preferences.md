@@ -522,7 +522,7 @@ Galite padėti toliau tobulinti **AAPS**, siųsdami kūrėjams strigčių ataska
 
 **Automatinis nustatymų eksportavimas**<br/> Įjungę šią funkciją, leidžiate **AAPS** eksportuoti nustatymus be naudotojo įsikišimo. Tam pagrindinis slaptažodis saugiai išsaugomas (tik) jūsų telefone, kai kitą kartą eksportuosite rankiniu būdu. Išsaugotas slaptažodis bus naudojamas iki 4 savaičių. Po 4 savaičių gausite pranešimą, kad slaptažodžio galiojimas netrukus baigsis. Per 1 savaitės papildomą laiką slaptažodį galima atnaujinti rankiniu būdu eksportuojant nustatymus iš meniu Servisas.
 
-Praėjus 1 savaitės papildomam laikui, išsaugoto slaptažodžio galiojimas baigiasi, o bet koks automatinis nustatymų eksportavimas nutraukiamas ir naudotojui pranešama, prašant iš naujo įvesti slaptažodį. [(**Automatiniai nustatymų eksportavimai**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) bus registruojami **AAPS** sąrašuose „Terapijos įrašai“ ir „Naudotojo įrašas“, skiltyje Terapija.
+Praėjus 1 savaitės papildomam laikui, išsaugoto slaptažodžio galiojimas baigiasi, o bet koks automatinis nustatymų eksportavimas nutraukiamas ir naudotojui pranešama, prašant iš naujo įvesti slaptažodį. [(**Automatiniai nustatymų eksportavimai**)](#automating-preference-settings-export) bus registruojami **AAPS** sąrašuose „Terapijos įrašai“ ir „Naudotojo įrašas“, skiltyje Terapija.
 
 Įjungę šią parinktį, būtinai atlikite rankinį nustatymų eksportavimą, kurio metu bus paprašyta slaptažodžio, kad **AAPS** galėtų jį išsaugoti.
 
