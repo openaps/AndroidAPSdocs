@@ -135,6 +135,10 @@ Deze instelling wijzigt de maximale hoeveelheid insuline die in één dag kan wo
 
 Stel dit in op een waarde die past bij jouw insulinebehoefte.
 
+Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+
+If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+
 #### Scan bij verbindingsfout
 
 ***Standaard: Uit.***
@@ -220,7 +224,7 @@ Als de patch is gevonden en gevuld, verschijnt de knop **Volgende**. Tik erop.
 
 #### Selecteer insuline
 
-Deze stap verschijnt alleen als je meer dan één insuline in **AAPS** hebt ingesteld. Kies de insuline waarmee je de patch vult. **AAPS** doet na de activering een profielwissel met deze insuline.
+Deze stap verschijnt alleen als je meer dan één insuline in **AAPS** hebt ingesteld. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
 
 #### Patch voorvullen
 
@@ -262,6 +266,8 @@ Behalve **Pomp zoeken** komen de schermafbeeldingen van de activering hierboven 
 ```
 
 Het toont hoeveel eenheden er nog in de patch zitten. Tik op **OK** om terug te gaan naar het pompscherm.
+
+If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
 
 ```{tip}
 Na een nieuwe activering: [exporteer je instellingen](../Maintenance/ExportImportSettings.md). Zo kun je deze patchsessie later herstellen, bijvoorbeeld op een nieuwe telefoon.
