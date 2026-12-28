@@ -107,9 +107,9 @@
 (ExportImportSettings-Automating-Settings-Export)=
 ### 自動設定匯出
 
-若要自動匯出設定，請開啟[（**請參閱自動化**）](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export)，前往[**設定** > **維護**](#preferences-maintenance-settings)，展開**無人值守設定匯出**，並開啟**啟用自動匯出設定**。
+若要自動匯出設定，請開啟[（**請參閱自動化**）](#automating-preference-settings-export)，前往[**設定** > **維護**](#preferences-maintenance-settings)，展開**無人值守設定匯出**，並開啟**啟用自動匯出設定**。
 
-你現在可以將[自動化](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export)配置為定期匯出設定（_例如_每週），或在pod變更後進行匯出。
+你現在可以將[自動化](#automating-preference-settings-export)配置為定期匯出設定（_例如_每週），或在pod變更後進行匯出。
 
 _**注意：**匯入設定時，使用者一律需要輸入 AAPS 主密碼！_
 
@@ -189,6 +189,20 @@ _如果你在使用相同金鑰庫生成的APK更新**AAPS**，則無需遵循�
 14. 僅適用於無管幫浦（Omnipod 和 Medtrum）使用者：如果您勾選了**同時取代幫浦設定**，而**偏好設定**並非從您目前使用的同一個 Pod 備份而來，您必須啟動新的 Pod 才能開始輸注胰島素。
 
 **疑難排解：**如果您無法在**AAPS**主畫面設定啟用中的設定檔，請開啟左上角的**選單**（☰）> **組態設定** > **幫浦** > 切換至**虛擬幫浦** > 再切換回您的幫浦類型
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### 從 AAPS 3.x 匯入設定檔案
+
+您可以依照相同步驟，匯入從 **AAPS** 3.3 或 3.4 匯出的設定檔案。該檔案必須是加密的匯出檔案（受您的主密碼保護）。
+
+- 在檔案清單中，**AAPS** 會警告該檔案來自不同的主版本。這是正常現象：請在匯入後檢查您的設定。
+- 在 **AAPS** v4 中重新命名的設定，會在您點選**確定**時轉換。在此之前不會變更任何內容。
+- **要套用匯入的設定嗎？** 對話方塊中顯示的設定數量，可能少於實際變更的設定數量。
+- 您的設定檔（Profile）、在**組態**中選取的外掛、您的目標（Objectives）和循環的運行模式都會匯入。如果您使用過**動態ISF**外掛，**AAPS** 會選取 **SMB** 並開啟**動態ISF**。
+- 您的胰島素不會匯入。匯入後，請在**管理 → 胰島素設定**中檢查標示為**啟用中**的胰島素，請參閱[使用中的胰島素無法編輯](#v4changes-active-insulin)。
+- 來自 **AAPS** 3.3 的檔案仍包含舊的 Tidepool 登入資訊。該資訊會被移除，您需要重新[登入 Tidepool](../SettingUpAaps/Tidepool.md)。
+- 只屬於這支手機的設定絕不會匯入，例如與 Nightscout、xDrip+ 或 Tidepool 的同步進度。此版本的 **AAPS** 無法識別的設定會略過。
 
 ### Dana RS 使用者注意事項
 
