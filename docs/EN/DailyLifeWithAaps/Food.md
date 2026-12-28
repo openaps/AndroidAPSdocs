@@ -35,6 +35,8 @@ If the list (or the current filter) has no entries, the screen shows **No data**
 
 ## Adding and editing a food
 
+{added}`4.0`
+
 Tap **➕** to add, or tap an existing row to edit. An editor opens as a bottom sheet (**Add Food** / **Edit Food**):
 
 ![The food editor — name, category, portion, carbs and macros](../images/v4/Food/food_editor.png)
@@ -49,7 +51,9 @@ The fields are:
 
 Tap **Save** to store it, or **Cancel** to discard. When editing an existing food the editor also has a **Delete** button.
 
-{bdg-info}`AAPS 4.0.2+` **AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
+{added}`4.0.2`
+
+**AAPS** asks you to confirm before it deletes a food. You cannot undo it. (**AAPS** 4.0.1 and older delete the food at once and show an **Undo** action.)
 
 ---
 
@@ -66,7 +70,7 @@ The food's stored **carbs** number is passed straight to the wizard — **AAPS**
 
 ## Where foods come from (Nightscout sync)
 
-{bdg-info}`AAPS 4.0.2+`
+{changed}`4.0.2`
 
 The food list is shared through **Nightscout**, in **both directions**:
 

@@ -30,6 +30,8 @@ If you want to keep the Dexcom app connected to the sensor, choose the xDrip Com
 
 ## AAPS connects to the sensor (G7 and ONE+)
 
+{added}`4.1`
+
 From **AAPS** 4.1, **AAPS** can connect to a Dexcom G7 or ONE+ sensor itself, over Bluetooth. No other app is needed. The readings are a [trusted BG data source](#GettingStarted-TrustedBGSource), with the trend arrow of the sensor, and readings missed while the phone was out of range are read again from the sensor (backfill).
 
 ```{admonition} AAPS is then the only app that warns you
@@ -358,6 +360,8 @@ Version 9.0+ required
 (DexcomG7-notification-reader)=
 
 ## 5. Notification Reader (G7, ONE+ and Stelo)
+
+{added}`4.0`
 
 The official Dexcom app stays connected to the sensor. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
 

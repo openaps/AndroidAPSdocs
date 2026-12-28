@@ -57,6 +57,8 @@ Dexcom BYODA is now a very old version of the app and cannot be updated.
 (DexcomG6-notification-reader)=
 ## If using G6 or ONE with the Notification Reader
 
+{added}`4.0`
+
 The official Dexcom G6 or ONE app stays connected to the transmitter. **AAPS** reads the glucose value directly from the notification of the Dexcom app, without any other app in between.
 
 ```{admonition} Trusted data source

@@ -24,6 +24,8 @@ The eCarbs on the main screen: the number in brackets in the **COB** field shows
 (AapsScreens-carbs-type)=
 ## Carbs type in the Bolus wizard: bread, cake or pizza
 
+{added}`4.0`
+
 In the [Bolus wizard](#aaps-screens-bolus-wizard), three buttons below the **Carbs** field let you choose how fast your meal is absorbed. Pick one before you confirm. Depending on the type, **AAPS** takes a part of the carbs you typed as normal carbs, and adds [extended carbs ("eCarbs")](#Extended-Carbs-extended-carbs-ecarbs) later for slow, rich meals. Press the **(i)** icon next to the buttons to see the typical foods for the selected type and what it does to your carbs.
 
 | Type | Typical foods (examples from the app) | Carbs now, used for the bolus | eCarbs added |

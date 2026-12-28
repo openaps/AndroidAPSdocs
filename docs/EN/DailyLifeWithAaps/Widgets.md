@@ -12,6 +12,8 @@
 
 ## Available widgets
 
+{added}`4.0`
+
 Five widgets are available. They are listed under **AAPS** in the Android widget picker:
 
 ![AAPS widgets in the Android widget picker](../images/widgets/widget_picker_aaps.png)

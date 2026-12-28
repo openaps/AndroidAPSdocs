@@ -120,6 +120,8 @@ _These instructions are for configuring the app and your pump if you have a Dana
 (DanaRS-Insulin-Pump-pump-alarms)=
 ## Pump alarms
 
+{changed}`4.1`
+
 In **AAPS** 4.1 the alarms that the pump sends to the phone are **AAPS** alerts, for example **Occlusion**, **Empty reservoir**, **Pump Battery Discharged**, **Low Battery**, **Pump Error** or **Daily max**. This is the same for DanaR, DanaRS, Dana-i and Dana-i2. Under **Settings** > **Alerts** > **Alert kinds** you choose how each kind of alert rings on this phone: **Ring**, **Vibrate**, **Silent** or **Off**. An alert that affects insulin delivery cannot be set to **Silent** or **Off**. See [Alerts and alarms](#alerts-alert-kinds).
 
 * **AAPS** cannot confirm an alarm on the pump. Answer the alert in **AAPS**, and confirm the alarm on the pump too. For a pump error the alert shows the error number, for example *Error code 2. Confirm the alarm on the pump too.*

@@ -126,6 +126,8 @@ To put a built-in preset back the way it shipped, select it and tap the **↺ Re
 
 ### Adding and removing presets
 
+{added}`4.0`
+
 - **➕ Add** — create a **new custom preset** from the current editor values. The new card appears in the carousel.
 - **Delete** — remove the selected **custom** preset. Built-in presets (*Eating Soon*, *Activity*, *Hypo*) cannot be deleted.
 

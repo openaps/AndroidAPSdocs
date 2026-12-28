@@ -47,6 +47,8 @@ Once it is selected, the **Equil** card shows two buttons, **Settings** and **Op
 
 ### Settings
 
+{changed}`4.1`
+
 Open the Equil settings with **Settings** on the **Equil** card, or with the gear icon in the top-right corner of the pump screen.
 
 ![Equil driver settings](../images/v4/Pumps/equil_settings.png)
@@ -134,6 +136,8 @@ Once the pump is paired, the pump screen shows these buttons:
 
 (equil-alarms)=
 ### Alarms
+
+{changed}`4.1`
 
 * The low insulin alarm sounds once at each level (10 U, 5 U and 2 U) and when the reservoir is empty. The low battery alarm sounds once at 10% and once at 5%. Each level alarms only once until the next reservoir change.
 * Pump alarms and stops are also recorded as announcements in the treatments, at the time the pump logged them, so you can see later when and why the pump stopped.

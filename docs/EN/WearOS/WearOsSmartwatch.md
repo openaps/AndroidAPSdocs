@@ -33,15 +33,21 @@ If your watch runs a version where AAPS watchfaces are unreliable, you can inste
 
 ### Wear OS 6 and newer — the watchface AAPS installs
 
+{added}`4.0`
+
 Watches running **Wear OS 6 or newer** cannot run the classic AAPS watchfaces as watchfaces. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
 
 - **Custom watchface** (default): shows the custom watchface you loaded from the phone with **Load Watchface** (see [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface)). The watch draws your design as a picture, so every existing custom watchface works. The complication slots a custom watchface may define are **not available** in this picture, because Wear OS only delivers complication data to a real watchface. Long-press the face to reach its one setting: whether the always-on display shows a plain clock or your own design, dimmed.
 - **Complications watchface** (the **AAPS V4** watchface): its **seven complication slots** come **preconfigured with AAPS data**: BG value, IOB, COB, the [BG Graph complication](#Watchfaces-complications), basal rate / temp target, and the **Running Mode** icon in the top-left slot (tap it to change the loop mode from the watch). Tap the time at the top to open the watch's alarm app. You can change what each slot shows in the watch face editor.
-- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
+- **Overview watchface**: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
+
+  {added}`4.0.2`
 
 You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. This card is only shown while a Wear OS 6 or newer watch is connected.
 
-{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+{added}`4.0.2`
+
+Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
 
 ![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
 
@@ -57,6 +63,8 @@ While a watch running Wear OS 5 or older is connected, the **Watchface installed
 (wearos-complications-watchface-setup)=
 
 ### Complications watchface — recommended setup
+
+{added}`4.0`
 
 The **Complications watchface** has seven complication slots. Long-press the watchface, tap **Customize**, and pick a data source for each slot. The slots are numbered as in the watch face editor: **1** left, **2** centre, **3** right, **4** the graph, **5** bottom, **6** top-left and **7** top-right.
 
@@ -89,7 +97,7 @@ If a **Lock type** is set under **Settings** > **Security and privacy**, the wat
 
 ### Overview watchface
 
-{bdg-info}`AAPS 4.0.2+`
+{added}`4.0.2`
 
 The **Overview watchface** is a simple watchface that is easy to read. It looks like the overview on the phone, so you do not have to learn two pictures. To put it on the watch, see [the watchface AAPS installs](#wearos-aaps-v4-watchface).
 
@@ -366,6 +374,8 @@ For certain smart watches, like the Samsung Galaxy, 'Remote Connection' under Sa
 (wearos-direct-to-watch)=
 
 ### Direct to watch (Dexcom G7 and ONE+)
+
+{added}`4.1`
 
 If **AAPS** connects to a Dexcom G7 or ONE+ sensor itself (BG source **Dexcom G7 / ONE+**, from **AAPS** 4.1), the watch can also read the sensor itself. The watch face then keeps showing glucose values when the phone is away. This needs Wear OS 3 or newer.
 

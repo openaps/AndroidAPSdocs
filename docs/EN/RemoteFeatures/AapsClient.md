@@ -60,6 +60,8 @@ All the ready-made files are in the *Assets* list of the latest release on [GitH
 (aapsclient-iphone)=
 ### AAPSClient on an iPhone
 
+{added}`4.0`
+
 There is no **AAPSClient** in the App Store and no ready-made file to download, so you build the app yourself:
 
 - You need a Mac with **Xcode** and an Apple developer account.
@@ -92,6 +94,8 @@ On first start **AAPSClient** runs the same **Setup Wizard** you know from **AAP
 (aapsclient-pairing-with-the-master)=
 
 ## Pairing with the master
+
+{added}`4.0`
 
 On the **master**, open **Manage → Authorized clients**, turn on **Allow client control** (it is off by default) and add a client. There are two ways to pair:
 

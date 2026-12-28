@@ -6,6 +6,8 @@ When the time zone of your phone changes, **AAPS** calculates **IOB**, basal and
 
 ## Timezone change for Omnipod Dash
 
+{changed}`4.1`
+
 From **AAPS** 4.1, **AAPS** updates the time of an Omnipod Dash or Omnipod 5 pod by itself. No action is required. The update cancels a running **TBR**, and the loop sets a new one. See [Time zone and DST changes](#omnipod-dash-time-change). The steps below are for earlier versions.
 
 * Refresh the pump status in **Manage → Pump**
@@ -114,6 +116,8 @@ If you bolus with **AAPS'** calculator please do not use **COB** and **IOB** dat
 * Change to DST is done automatically. No action required.
 
 ### DST for Omnipod Dash 
+
+{changed}`4.1`
 
 From **AAPS** 4.1, the change to DST is done automatically for Omnipod Dash and Omnipod 5. No action is required. See [Time zone and DST changes](#omnipod-dash-time-change). The rest of this section is for earlier versions.
 

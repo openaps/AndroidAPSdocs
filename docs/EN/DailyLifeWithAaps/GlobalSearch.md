@@ -1,6 +1,8 @@
 (global-search)=
 # Global search
 
+{added}`4.0`
+
 **AAPS** v4 has a **global search** box at the top of the main screen. Type a word and it looks across the whole app at once — plugins, dialogs, settings screens, individual preferences — and, if you are online, the **AndroidAPS documentation** too. It is the fastest way to jump to a setting or screen without remembering where it lives.
 
 ```{contents} Table of contents
@@ -17,6 +19,8 @@ Tap the **🔍 Search** field at the top of the **Overview** (next to the ☰ me
 ![Global search results, grouped by category](../images/v4/Search/search_results.png)
 
 While the box is empty, **AAPS** shows your **Recent searches**, newest first (up to ten). Tap one to run that search again, or tap the **✕** at the end of a row to remove only that search from the list. A search is added to the list when you open one of its results, so half-typed words are not kept. The list is stored on this phone only: it is not included in a settings export and is not sent to **AAPSClient**.
+
+{added}`4.0.1`
 
 Clear the box with the **✕**, or close search with the device **Back** button.
 

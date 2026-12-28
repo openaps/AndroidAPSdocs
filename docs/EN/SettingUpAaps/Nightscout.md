@@ -18,6 +18,8 @@ Nightscout `API_SECRET` is your site main password: don't share it publicly.
 (Nightscout-aaps-settings)=
 ### AAPS settings
 
+{changed}`4.0.2`
+
 From **AAPS** 4.0.2 there are no settings for what **AAPS** sends to Nightscout or takes from it:
 
 * **AAPS** uploads all its data to Nightscout, BG included. If Nightscout is your BG source, the BG is not uploaded again.

@@ -1,6 +1,8 @@
 (scenes)=
 # Scenes (situation presets)
 
+{added}`4.0`
+
 A **scene** is a named preset that applies a **bundle of actions at once** — for example a *Sleep*, *Exercise* or *Sick Day* preset that switches your profile, sets a temporary target, toggles SMB and adds a care-portal note with a single tap, optionally for a set duration.
 
 ```{contents} Table of contents
@@ -135,6 +137,8 @@ When the duration runs out on its own, the changes are reverted straight away an
 (scenes-change-running)=
 ### Changing the running scene
 
+{added}`4.0.2`
+
 You do not have to end a scene to adjust it. While a scene runs, a card at the top of the **Scenes** sheet shows what it does now: the **profile percentage**, the **target**, **SMB** and the **end** time. To open the sheet, tap **Scenes** in the bottom navigation or tap the scene banner on the main screen.
 
 - Change a value with **−** and **+**. The profile percentage moves in steps of 5. A changed value is shown in the accent colour.
@@ -146,6 +150,8 @@ A value that the scene does not set shows what applies now. If you change it, it
 (scenes-ongoing)=
 ### The Ongoing scene
 
+{added}`4.0.2`
+
 When no scene is running, the card at the top of the **Scenes** sheet is called **Ongoing** (*Change the profile percentage, the target or SMB for a while*). Tap it to open it, set the values you want and the end time, then tap **Start**. This starts a scene made of these values only:
 
 - It is not saved in your list of scenes.
@@ -156,6 +162,8 @@ Because of the Ongoing scene, the **Scenes** button of the bottom navigation is 
 
 (scenes-locks)=
 ### What you cannot change while a scene runs
+
+{changed}`4.0.2`
 
 A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
 

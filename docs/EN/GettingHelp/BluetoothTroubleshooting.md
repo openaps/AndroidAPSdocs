@@ -132,4 +132,6 @@ If an app is revoked you will need to scroll down until you see the list of revo
 
 ## Android 15 Frequent Bluetooth connection problems
 
+{changed}`4.1`
+
 Earlier **AAPS** versions had a **Bluetooth bonding** setting for **Omnipod DASH**, as a workaround for frequent connection losses on Android 15. The setting was removed in **AAPS** 4.1, because it is no longer needed: see [Bluetooth bonding](#omnipod-dash-advanced-settings).

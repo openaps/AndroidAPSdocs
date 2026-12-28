@@ -10,6 +10,8 @@ The **Config Builder** is now called **Configuration** and is in the **menu** (�
 (configuration-v4)=
 ## Configuration in AAPS v4
 
+{changed}`4.0.2`
+
 In **AAPS** v4, tap the **menu** (☰) in the **top-left** corner of the main screen and choose **Configuration** (*“Set up your configuration (CGM, pump, …) and enable features”*).
 
 ![The top-left menu with the Configuration entry](../images/v4/Configuration/configuration_menu.png)
@@ -73,6 +75,8 @@ See [Your AAPS Profile](../SettingUpAaps/YourAapsProfile.md) for a basic underst
 
 (Config-Builder-insulin)=
 ## Insulin
+
+{added}`4.0`
 
 ![Insulin settings](../images/manage/insulin_settings.png)
 
@@ -202,6 +206,9 @@ Note that when DIA and peak are adjusted in this fashion, every point in the cur
 
 (Config-Builder-bg-source)=
 ## BG Source
+
+{changed}`4.1`
+
 Select the blood glucose source you are using. See [BG Source](../Getting-Started/CompatiblesCgms.md) page for more setup information.
 
 ![Configuration > BG Source](../images/v4/Configuration/configuration_bg_source.png)
@@ -246,6 +253,8 @@ The sources of the group **Through another app**, and **Random BG**:
 See [Smoothing blood glucose data](../CompatibleCgms/SmoothingBloodGlucoseData.md).
 
 ## Calibration
+
+{added}`4.0`
 
 From **AAPS** 4.1, your BG source decides what the **Calibration** button does and whether you can use **Linear calibration**: see [Where a calibration goes](#Config-Builder-calibration-where) at the end of this section.
 
@@ -302,6 +311,8 @@ A wrong fingerstick value leads to wrong glucose values and therefore to wrong i
 
 (Config-Builder-calibration-where)=
 ### Where a calibration goes
+
+{changed}`4.1`
 
 From **AAPS** 4.1, your BG source decides where a fingerstick value goes when you enter it as a calibration. A sensor is calibrated in one place only, so the values are never corrected twice.
 

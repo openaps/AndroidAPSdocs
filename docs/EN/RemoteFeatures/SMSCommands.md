@@ -210,6 +210,8 @@ The *Auth* column in the tables below, indicates whether such a strong authentic
 (SMSCommands-calibration)=
 #### Calibration by SMS
 
+{changed}`4.1`
+
 From **AAPS** 4.1, a calibration sent by SMS takes the same way as a calibration entered in **AAPS**. Your BG source decides where it goes: to the sensor, to xDrip+ or to **Linear calibration** (see [Where a calibration goes](#Config-Builder-calibration-where)). It no longer works with xDrip+ only.
 
 - If the calibration was taken, the answer is *Calibration accepted*. With xDrip+, the answer adds: *xDrip+ uses a calibration only when 'Accept Calibrations' is on in its Inter-App settings.*

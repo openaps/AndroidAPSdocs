@@ -1,6 +1,8 @@
 (omnipod5)=
 # Omnipod 5
 
+{added}`4.1`
+
 These instructions are for using **Omnipod 5** pods with **AAPS**.
 
 ```{admonition} New in AAPS 4.1

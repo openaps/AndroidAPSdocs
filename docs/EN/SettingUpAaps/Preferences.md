@@ -223,6 +223,8 @@ The default amounts of the three fill buttons can be defined in the **Prime/Fill
 (Preferences-status-lights)=
 ### Status lights
 
+{changed}`4.1`
+
 Status lights give a visual warning for:
 
 - Sensor age
@@ -404,6 +406,8 @@ When using NSClientV3, all uploaders must use the Nightscout API v3. If another 
 (Preferences-nsclient-synchronization)=
 ### Synchronization
 
+{changed}`4.0.2`
+
 From **AAPS** 4.0.2 there are no synchronization settings. **AAPS** uploads all its data to Nightscout and takes from it only BG (when Nightscout is your BG source), the food list and the data of a **Full sync**. See [What the master takes from Nightscout](#client-master-control-hardened-mode).
 
 A websocket keeps the connection to Nightscout open, so data and commands arrive at once. **AAPSClient** always uses one. The main phone uses one only while **Allow client control** is on or Nightscout is its BG source; otherwise it checks Nightscout every 5 minutes.
@@ -491,6 +495,8 @@ Select which location service shall be used:
 
 (preferences-alerts)=
 ## Alerts
+
+{changed}`4.1`
 
 ![Settings > Local alerts](../images/preferences/settings_local_alerts.png)
 

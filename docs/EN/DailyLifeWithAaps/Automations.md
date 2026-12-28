@@ -227,6 +227,8 @@ none
 
 **Actions:** **Change smoothing** (in the **Loop & insulin** group)
 
+{added}`4.0`
+
 **Options:**
 
 * select the [smoothing method](../CompatibleCgms/SmoothingBloodGlucoseData.md) to switch to. The list is the same as under **Configuration** > **Smoothing**, and the action does exactly what a change there does: the new method is saved, synced to paired clients, and the BG data is smoothed again right away.
@@ -277,14 +279,20 @@ none
 
 **Actions:** **Run scene**, **Stop scene**, **Enable scene**, **Disable scene** (in the **Scenes** group)
 
+{added}`4.0`
+
 **Options:**
 
 * select the [scene](Scenes.md) to run, stop, enable or disable.
 * **Stop scene** ends the selected scene only if it is the scene running now. If another scene is running, it is left alone, and the rule is skipped while the selected scene is not running. The scene ends as if you had stopped it yourself: its follow-up scene is not started.
+
+  {added}`4.0.2`
 * While a [scene](Scenes.md) runs, it owns the temp target and the profile. The actions that start or stop a temp target, switch the profile or change the profile percentage then need "no scene running", unless a **Stop scene** action comes before them in the same rule.
 
 (Automations-order-of-actions)=
 ### The order of the actions in a rule
+
+{added}`4.0.2`
 
 The actions of a rule run in the order of the list. When a rule has more than one action, each action has a handle: touch and hold it to drag the action up or down.
 

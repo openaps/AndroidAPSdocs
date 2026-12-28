@@ -16,6 +16,8 @@ This is the first screen you will come across when you open **AAPS**, and it con
 
 ### Section A - Top bar
 
+{changed}`4.0.2`
+
 * The **menu** (☰) on the left opens the navigation drawer with **Treatments history**, **History browser**, **Statistics**, **Profile helper**, **Maintenance**, **Setup Wizard**, **Configuration** and more.
 * The **search bar** finds settings, dialogs and documentation — just start typing (see [Global search](../DailyLifeWithAaps/GlobalSearch.md)).
 * The **Settings** (gear) icon on the right opens all [settings](../SettingUpAaps/Preferences.md).
@@ -31,6 +33,8 @@ In landscape or in a small window (split screen), the top bar also hides by itse
 
 (aaps-screens-profile--target)=
 ### Section B - Status block
+
+{changed}`4.0.2`
 
 The status block is the top of the main screen:
 * The **profile pill** at the top shows the [running mode](#AapsScreens-loop-status) and your [current profile](#aaps-screens-current-profile).
@@ -76,7 +80,9 @@ The colors of the running modes:
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+{added}`4.0.2`
+
+In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
 * **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
 * **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
 * **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
@@ -152,6 +158,8 @@ Note: the modes offered depend on your progress in the [Objectives](../SettingUp
 
 (aaps-screens-bg-warning-sign)=
 #### BG warning sign
+
+{changed}`4.1`
 
 If **AAPS** detects a problem with the BG readings it receives, a shortcut to your BG source (named after it, for example **xDrip+ BG**) appears in the bottom bar of the main screen, with a red warning badge. Tap it to open the [BG source screen](#aaps-screens-bg-source).
 
@@ -269,6 +277,8 @@ Tap the insulin now chip to see the temporary basal rate that is running, when i
 (aaps-screens-carbs-required)=
 #### Carbs required
 
+{changed}`4.1`
+
 ![Carbs required shown above the COB value](../images/main/main_screen_carbs_required.png)
 
 Carbs suggestions are given when the reference design detects that it requires carbs. The amount, for example **45 g required**, takes the place of the COB name above the COB value. If you also entered carbs for a later time, the required carbs are shown, because they are what to do now.
@@ -353,6 +363,8 @@ Tap a **BG check** in the graph to see its value, and its note if you wrote one.
 
 (aaps-screens-graph-press-and-hold)=
 #### See the values at a given time
+
+{added}`4.0`
 
 **Press and hold** the BG graph for a moment to see the values at one reading. A dot marks the nearest reading, a dashed line is drawn at that time in all the graphs, and a pop-up at the top of the graph shows:
 * the time and the BG value
@@ -611,6 +623,8 @@ The bottom navigation bar gives access to:
 (aaps-screens-cgm-calibration-buttons)=
 #### CGM, Calibration and Change patch
 
+{added}`4.1`
+
 Some buttons of the **Treatments** and **Manage** sheets depend on your BG source and on your pump. From **AAPS** 4.1:
 
 * **CGM** (in **Treatments**): when **AAPS** connects to your sensor itself, it opens the screen of the sensor. With another BG source, it opens the app that sends the readings, if **AAPS** knows this app. The button is shown when **Show CGM button** is on in the settings (type "CGM" in the search bar of the main screen to find it). It is not available on **AAPSClient**.
@@ -620,6 +634,8 @@ Some buttons of the **Treatments** and **Manage** sheets depend on your BG sourc
 
 (aaps-screens-notifications)=
 #### Notifications
+
+{changed}`4.1`
 
 A **notification bubble** may appear above the bottom bar, on the right. It collects the active notifications of **AAPS**; the small number shows how many there are. Its color follows the most important one: red for an urgent message, green for a simple information.
 

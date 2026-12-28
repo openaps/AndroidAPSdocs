@@ -66,6 +66,8 @@ Remember to disable Import Sounds to avoid xDrip making a ringtone every time AA
 
 ## Use AAPS to calibrate in xDrip
 
+{changed}`4.1`
+
 -   If you want to be able to use AAPS to calibrate then in xDrip go to Settings → Interapp Compatibility → Accept Calibrations and select ON. 
 -   You may also want to review the options in Settings → Less Common Settings → Advanced Calibration Settings.
 -   From **AAPS** 4.1, **AAPS** sends a calibration to xDrip+ only when **xDrip+ BG** is your BG source and xDrip+ is installed on the same phone. The confirmation of the calibration reminds you that **Accept Calibrations** must be on in xDrip+. **Linear calibration** of **AAPS** is switched off with xDrip+, so the values are not corrected twice. See [Where a calibration goes](#Config-Builder-calibration-where).

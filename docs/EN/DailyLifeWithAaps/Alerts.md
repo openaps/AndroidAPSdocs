@@ -1,6 +1,8 @@
 (alerts)=
 # Alerts and alarms
 
+{added}`4.1`
+
 **AAPS** tells you when something needs your attention: your glucose is low or high, the pump has a problem, a command did not work, or it is time to eat. This page explains what rings and why, how to answer an alarm, and how to choose what each alert does on your phone.
 
 All the settings are in one place: tap the gear icon, then **Alerts**. This section was called "Local alerts" in earlier versions.

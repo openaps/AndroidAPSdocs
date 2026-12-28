@@ -285,6 +285,8 @@ To deactivate a pod (either from expiration or from a pod failure):
 
 ### Change patch
 
+{added}`4.1`
+
 From **AAPS** 4.1, you can start a pod change in two more places:
 
 - Open **Manage** and tap **Change patch** (*Remove the old patch or pod and put on a new one*).

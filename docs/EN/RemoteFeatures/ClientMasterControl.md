@@ -3,6 +3,8 @@
 (master-client-control-signed-remote-control)=
 # Master ↔ Client control
 
+{added}`4.0`
+
 From **AAPS** version 4, a follower phone running **AAPSClient** can do much more than *announce* treatments through Nightscout: once it has been **paired** with the main phone, it can send **signed commands** that the main phone (the **master**) checks, confirms and executes — including delivering an **insulin bolus** on the master's pump.
 
 This page explains how it works, and how to set it up and use it.
@@ -185,6 +187,8 @@ The **(i)** at the top of the **Authorized clients** screen shows the same expla
 (client-master-control-hardened-mode)=
 ## What the master takes from Nightscout
 
+{changed}`4.0.2`
+
 The master takes changes only from paired clients. It does **not** take treatments, temp targets, profile changes, running mode changes or deletes that are made directly in Nightscout, for example on the Nightscout website or in other apps. Up to **AAPS** 4.0.1 this was called **hardened mode**, and it was on only while **Allow client control** was on. From **AAPS** 4.0.2 it is the only way the master works, so there are no settings for it.
 
 - The master always **uploads** all its data to Nightscout, BG included.
@@ -254,6 +258,8 @@ A client never decides the delivered amount on its own. The master recomputes an
 (client-master-control-calibration)=
 ### Calibration from a client
 
+{changed}`4.1`
+
 From **AAPS** 4.1, a client with the **Caregiver** role (or **Admin**) can calibrate the sensor of the master in more cases. What the client offers depends on the BG source of the master:
 
 - **AAPS** on the master connects to the sensor itself, or the master uses xDrip+: **Calibration** is shown in the **Treatments** sheet of the client. The value goes to the master, and the master passes it to its sensor or to xDrip+.
@@ -264,6 +270,8 @@ The master checks the value and answers with its own confirmation, as for every 
 
 (client-master-control-alarms)=
 ### Alarms on the master and on clients
+
+{added}`4.1`
 
 From **AAPS** 4.1, every phone rings its own glucose alarms, from the same readings and the same rules. The rules are set on the master, or on a client with the **Admin** role while the master can be reached. How a phone rings (**Ring**, **Vibrate**, **Silent** or **Off**, and the sound) is chosen on each phone. **Dismiss** on a glucose alarm removes it on every paired phone; a silence is for this phone only. See [Alerts](#alerts).
 

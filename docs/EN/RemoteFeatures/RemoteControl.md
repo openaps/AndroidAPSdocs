@@ -92,6 +92,8 @@ The user should ensure that both __AAPSClient__ and __AAPS__ are showing  ‘con
 (remotecontrol-pairing)=
 ### Pairing AAPSClient with AAPS (remote control)
 
+{added}`4.0`
+
 From **AAPS** version 4, **AAPSClient** controls **AAPS** through a secure, **paired** connection. Synchronization alone is not enough: until the phones are paired, **AAPSClient** only shows **Manage** with a view-only **Profile** and **Pair with master**.
 
 1. On the **AAPS** phone, open **Manage → Authorized clients** and turn on **Allow client control** (it is off by default, also in Simple Mode).

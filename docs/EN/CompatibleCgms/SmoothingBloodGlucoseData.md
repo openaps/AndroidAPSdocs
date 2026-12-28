@@ -22,6 +22,8 @@ Use this option only if your CGM data is being properly smoothed by your collect
 
 ### Unscented Kalman Filter (UKF)
 
+{added}`4.0`
+
 This option uses a statistical model to continuously estimate your true glucose value and its rate of change from the incoming (possibly noisy) readings, automatically adapting to how noisy your sensor currently is. It also detects and rejects sudden outlier readings. It is a more advanced alternative to Exponential and Average smoothing, useful if you want the smoothing to adjust itself to your sensor's changing noise level rather than using a fixed method.
 
 (smoothing-xdrip-dexcom-g6)=

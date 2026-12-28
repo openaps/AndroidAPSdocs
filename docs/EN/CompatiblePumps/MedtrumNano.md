@@ -200,6 +200,8 @@ You can change this setting when using the Medtrum pump, but we recommend keepin
 
 #### Start the activation
 
+{changed}`4.1`
+
 Open the [Medtrum pump screen](#nano-overview) (**Manage → Pump**) and tap **Change Patch**. If you have set up **Bolus protection** (see [Protection](#Preferences-protection)), **AAPS** asks for your password, PIN or biometric first.
 
 You can also tap **Change patch** in the **Manage** sheet, or the button on the patch row of the expanded status panel on the main screen. Both open the Medtrum pump screen and start the patch change at the right step: with an active patch you deactivate it first, with no patch the activation starts.

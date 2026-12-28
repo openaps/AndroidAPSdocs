@@ -91,6 +91,8 @@ Once all these permissions show a tick (three, or four on Android 14 and newer),
 (setup-wizard-alarm-screen-over-other-apps)=
 ### Alarm screen over other apps
 
+{added}`4.1`
+
 From **AAPS** 4.1, the panel has one more item, "**Alarm screen over other apps**", with the small label "**Recommended**". **AAPS** works without it, so this item has no warning sign.
 
 - With this permission, an alarm shows its screen over the app you are using, so you can answer it at once.
@@ -275,6 +277,8 @@ The remaining sections can be left at their defaults for now. They are described
 Go back to the list of plugins and press "**NEXT**" to go to the next screen.
 
 ## Client control
+
+{added}`4.0`
 
 From **AAPS** version 4, client devices running **AAPSClient** can be **paired** with this phone (the **master**) and control it with signed commands sent over Nightscout. This is the new recommended way to control **AAPS** remotely — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md) for the full explanation and setup.
 

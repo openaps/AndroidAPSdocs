@@ -336,6 +336,8 @@ Being a core setting of your looping system, your **Profiles** are highly sensit
 
 ### Editing Profiles from Nightscout
 
+{changed}`4.0.2`
+
 From **AAPS** 4.0.2, **AAPS** does not take **Profile** changes made in the Nightscout profile editor (see [What the master takes from Nightscout](#client-master-control-hardened-mode)). Edit the **Profile** in **AAPS**, or on a paired **AAPSClient**.
 
 (your-aaps-profile-compare-profiles)=

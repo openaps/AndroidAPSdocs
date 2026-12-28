@@ -31,6 +31,8 @@ Only the direct connection is a [trusted BG data source](#GettingStarted-Trusted
 
 ## Direct connection
 
+{added}`4.1`
+
 From **AAPS** 4.1, **AAPS** can connect to the Eversense transmitter over Bluetooth, without any other app in between. The **BG** source is called **Eversense**.
 
 ```{warning}
@@ -311,6 +313,8 @@ xDrip can read notifications from the vendor app, like ESEL does. No backfilling
 (eversense-notification-reader)=
 
 ## Notification Reader
+
+{added}`4.0`
 
 **AAPS** can read the glucose values directly from the notifications posted by the official Eversense app, without any other app in between. No backfilling available.
 

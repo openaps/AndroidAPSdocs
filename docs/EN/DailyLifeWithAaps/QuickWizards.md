@@ -33,6 +33,8 @@ The editor's main fields are:
 
 ## The three modes
 
+{added}`4.0`
+
 The selector at the top of the editor — **Wizard / Insulin / Carbs** — decides **what the button does** when tapped:
 
 - **Wizard** — runs the full **bolus calculator** for the configured carbs, using your current **BG, IOB, COB and trend** (per the *Calculator Options* below). It delivers the *calculated* bolus and records the carbs. This is the classic quick wizard.

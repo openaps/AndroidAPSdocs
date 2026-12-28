@@ -243,6 +243,8 @@ With this option enabled, the SMB algorithm can recognize unannounced meals. Thi
 (key-aaps-features-minimal-carbs-required-for-suggestion)=
 ### Carbs required threshold
 
+{changed}`4.1`
+
 Minimum grams of carbs to display a carbs suggestion alert. 
 Eating of additional carbs will be suggested when the reference design detects that it requires carbs. In this case you will receive a notification which can be snoozed for 5, 15 or 30 minutes. 
 
@@ -375,6 +377,8 @@ Default value: 2
 
 (key-aaps-features-hard-limit-cards)=
 ### When a value is outside the limits
+
+{changed}`4.1`
 
 **AAPS** checks its safety limits at every loop run. From **AAPS** 4.1, a value outside the limits is shown as a card in the [notification list](#aaps-screens-notifications) of the main screen. The card makes no sound and is not an alarm.
 

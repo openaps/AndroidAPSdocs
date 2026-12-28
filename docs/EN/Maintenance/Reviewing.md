@@ -69,6 +69,8 @@ HbA1c: the estimate of the resulting glycated hemoglobin, based on the average o
 (reviewing-statistics-agp)=
 ### Glucose tab: Ambulatory Glucose Profile (AGP)
 
+{added}`4.0`
+
 The **Ambulatory Glucose Profile** (**AGP**) shows how your glucose usually moves over the day. Choose the period with the buttons at the top: **Today**, **24h**, **7d**, **30d** or **90d**.
 
 - **The chart**: one day from midnight to midnight. The line is the **Median** (half of your readings at that hour were lower, half were higher). Around it, one band holds the middle half of your readings (**25–75%**) and a wider band most of them (**10–90%**). A narrow band means your glucose is similar from day to day at that hour. Dashed lines mark your **LOW mark**, 140 mg/dL (7.8 mmol/L) and your **HIGH mark**.
@@ -84,6 +86,8 @@ Below the AGP, the **Glucose Pentagon (CGP)** card draws five measures of your l
 ![Statistics: the Glucose Pentagon](../images/Maintenance/statistics_cgp.png)
 
 ### Cycle tab: TDD Cycle Pattern
+
+{added}`4.0`
 
 **TDD Cycle Pattern** overlays your daily insulin totals in 28-day cycles, to help you spot recurring patterns. Each cycle is drawn as a line (**Individual cycles**), together with their average.
 

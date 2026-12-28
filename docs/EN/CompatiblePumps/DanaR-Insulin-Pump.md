@@ -35,6 +35,8 @@ _These instructions are for configuring the app and your pump if you have a Dana
 
 ## Pump alarms
 
+{changed}`4.1`
+
 In **AAPS** 4.1 the alarms that the pump sends to the phone are **AAPS** alerts. See [Pump alarms](#DanaRS-Insulin-Pump-pump-alarms) on the DanaRS page: it applies to the DanaR too.
 
 ## Timezone traveling with Dana R pump

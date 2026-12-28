@@ -1,5 +1,7 @@
 # CareLevo
 
+{added}`4.0`
+
 The CareLevo is a tubeless patch pump made by CareMedi. Each patch holds up to 300 U of insulin and is worn for up to 7 days (168 hours). It communicates with **AAPS** over your phone's Bluetooth, with no additional device.
 
 ```{admonition} New driver
@@ -65,6 +67,8 @@ The buttons depend on the state of the patch:
 * **Discard Patch**: stops the current patch so a new one can be activated.
 
 ## Activating a patch
+
+{changed}`4.1`
 
 Before you start, make sure a **Profile** is active in **AAPS** and that Bluetooth is on. The patch must be activated within a limited time once it is switched on; if the time runs out, the patch raises a **Patch application timeout** alarm and cannot be used.
 
@@ -136,6 +140,8 @@ In **AAPS** 4.1 this warning is an alert named **Patch not stopped**. It rings a
 (carelevo-alarms-and-notifications)=
 
 ## Alarms and notifications
+
+{changed}`4.1`
 
 The patch reports three levels of events. All of them are shown as **AAPS** notifications.
 

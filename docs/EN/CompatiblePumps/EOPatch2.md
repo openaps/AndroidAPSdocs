@@ -54,6 +54,8 @@ When this is on, the patch beeps when a bolus, extended bolus or temporary basal
 
 ### Open the activation wizard
 
+{changed}`4.1`
+
 Open the pump screen with **Manage** → **Pump** (or press **Open plugin** on the **EOPatch2** card in **Configuration**). When no patch is active, the screen shows **Not activated** and an **Activate Patch** button at the bottom.
 
 Press **Activate Patch** to start the wizard.

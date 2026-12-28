@@ -215,6 +215,8 @@ The buttons at the bottom of the pump screen change with the state of the pod. O
 
 ### Change patch
 
+{added}`4.1`
+
 From **AAPS** 4.1, you can start a pod change in two more places:
 
 - Open **Manage** and tap **Change patch** (*Remove the old patch or pod and put on a new one*).
@@ -371,6 +373,8 @@ Only discard a pod when all communication with it keeps failing. If **AAPS** can
 
 ## Silencing Pod Alerts
 
+{changed}`4.1`
+
 This section explains how to stop the pod beeps when the pod approaches the end of its life. When these beeps start depends on the **Alerts** settings (see [Dash Settings](#omnipod-dash-settings)):
 
 - **Reminder at hours before expiry (72 Hours):** how many hours before the 72-hour expiry the pod starts to beep.
@@ -505,11 +509,15 @@ Pod alerts for pod expiry, shutdown and low reservoir. When you change these set
 
 ### Notifications
 
+{changed}`4.1`
+
 The **Notifications** section was removed in **AAPS** 4.1. Its four switches set whether **AAPS** played a sound when it was uncertain about a **TBR**, an **SMB** or a bolus, and when delivery was suspended. These situations are now alerts of **AAPS**: see [How pod alerts ring](#omnipod-dash-pod-alerts).
 
 (omnipod-dash-advanced-settings)=
 
 ### Bluetooth bonding
+
+{changed}`4.1`
 
 The **Advanced Settings** section, with its **Bluetooth bonding** setting, was removed in **AAPS** 4.1. The setting was a workaround for connection problems on Android 15. No phone is known to still need it with **AAPS** 4, and with bonding on, **AAPS** could lose the pod.
 
@@ -545,6 +553,8 @@ Additional note:
 (omnipod-dash-time-change)=
 
 ## Time zone and DST changes
+
+{changed}`4.1`
 
 From **AAPS** 4.1, you do not need to update the pod yourself after a change to or from daylight saving time (DST), or when you travel to another time zone.
 
@@ -608,6 +618,8 @@ When insulin delivery is suspended, you need to tell the pod to resume insulin d
 (omnipod-dash-pod-failures)=
 
 ### Pod Failures
+
+{changed}`4.1`
 
 - Pods fail occasionally due to a variety of issues, including hardware issues with the Pod itself. 
 - It is best practice not to raise support / replacement cases with Insulet, since AAPS is not an approved method of using the Pods.
@@ -723,6 +735,8 @@ A summary of the main alerts that you may encounter is listed below:
 (omnipod-dash-pod-alerts)=
 
 #### How pod alerts ring
+
+{changed}`4.1`
 
 From **AAPS** 4.1, the alerts of the pod and of the Dash driver use the alert system of **AAPS**: see [Alerts and alarms](#alerts). The driver no longer has sound settings of its own.
 

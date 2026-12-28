@@ -89,6 +89,8 @@ The screenshot above is from an earlier **AAPS** version. In **AAPS** 4 the pump
 
 ### Method 2) If the first method doesn't work, disconnect Bluetooth and then reconnect.
 
+{changed}`4.1`
+
 - Press and hold the Bluetooth button at the top for about 3 seconds.
 
 ![image](../images/DiaconnG8/DiaconnG8_11.jpg)
@@ -108,6 +110,8 @@ In **AAPS** 4.1, **Unpair** also removes the Bluetooth pairing from your phone, 
 
 (diaconn-g8-pump-alarms)=
 ## Pump alarms
+
+{changed}`4.1`
 
 In **AAPS** 4.1 the alarms of the pump are **AAPS** alerts: **Injection Blocked**, **Battery Warning**, **Insulin Lack Warning**, **Large time difference** and **Approaching insulin daily limit** (it shows for example *23.50 U of 25 U today*). Under **Settings** > **Alerts** > **Alert kinds** you choose how each kind of alert rings on this phone: **Ring**, **Vibrate**, **Silent** or **Off**. An alert that affects insulin delivery cannot be set to **Silent** or **Off**. See [Alerts and alarms](#alerts-alert-kinds).
 

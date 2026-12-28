@@ -103,6 +103,8 @@ Three watch settings each add a page after **Carbs**. They are off by default. O
 
 ### Adjusting the bolus on the result page
 
+{added}`4.0`
+
 The result page shows the bolus **AAPS** proposes, together with a **−** and a **+** button. Use them to adjust the dose before you confirm it, without going back to the phone.
 
 | Proposed | More | Less |
@@ -127,6 +129,8 @@ The **Calculator Percentage** setting lets you enter a *percentage* of the calcu
 
 ### Choosing the meal type
 
+{added}`4.0`
+
 The watch calculator can split the carbs of a slow meal into carbs now and eCarbs later, like the [carbs type](#AapsScreens-carbs-type) of the phone wizard. Turn on **Calculator Meal Type** in the watch's **Settings** > **Interface**. The setting is off by default, and then the **Meal type** page is skipped.
 
 * After you enter the carbs, a **Meal type** page shows three icons: **Bread**, **Cake** and **Pizza**. Tap an icon: its name and the carbs it gives show below the icons, for example *65 g* for bread, or *52+22 g* for pizza (52 g now and 22 g of eCarbs later). **Bread** is the default and keeps all the carbs now.
@@ -136,6 +140,8 @@ The watch calculator can split the carbs of a slow meal into carbs now and eCarb
 (WearOsSmartwatch-wizard-carb-time)=
 
 ### Carb time and the eat reminder
+
+{added}`4.0`
 
 With **Calculator Carb Time** turned on in the watch's **Settings** > **Interface**, a **Carb time** page follows the carbs: the minutes until you eat, like the [carb time](#aaps-screens-bolus-wizard) of the phone wizard. **Now** is the default. **−** and **+** move it in steps of 5 minutes, up to an hour before or after now. A time in the past is for carbs you have eaten already.
 
@@ -206,14 +212,20 @@ AAPS provides the complications below. "Opens" is what a tap does with **Complic
 * **Basal rate** (`SHORT TEXT`, opens _Menu_): the current basal rate.
 * **BR & IoB** (`SHORT TEXT`, opens _Menu_): insulin on board on the first line, the basal rate on the second.
 * **BR & Target** (`SHORT TEXT`, opens _Temp Target picker_): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens _Temp Target picker_): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens _Temp Target picker_): the target on the first line and, while a temporary target runs, its time left on the second.
+
+  {added}`4.0.2`
+
+  As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, opens _Menu_): the basal rate on the first line, carbs on board and insulin on board on the second.
 
 **Loop and phone**
 
 * **Running mode** (`SMALL IMAGE` / `ICON`, opens _Running mode picker_): the current loop mode as an icon: closed loop, open loop, low glucose suspend, suspended, disconnected or disabled. A tap opens a picker with the mode changes allowed right now, for example **Suspend loop**, **Disconnect pump**, **Resume loop** or **Reconnect pump**. The same picker is in the **AAPS** main menu under **Running mode**.
 * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. It updates together with the other **AAPS** data, usually every 5 minutes with a new reading.
-* **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+* **Reservoir** (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
+
+  {added}`4.0.2`
 
 The **Running mode** picker, as opened from the complication, the main menu or the Running mode tile:
 
@@ -223,7 +235,9 @@ The **Running mode** picker, as opened from the complication, the main menu or t
 
 ### Temp Target picker
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{added}`4.0.2`
+
+The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
 | A temporary target runs | Presets you made on the phone |
 | --- | --- |
@@ -330,8 +344,12 @@ Temporary targets from the phone's presets. Set the duration and the target of e
 * **Hypo**: a higher target during a hypo treatment
 * **Manual**: a custom target and duration
 * **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Presets**: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
+
+  {added}`4.0.2`
+* **The presets you made on the phone**: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+
+  {added}`4.0.2`
 
 ### Quick Wizard tile
 
@@ -342,6 +360,8 @@ The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch*
 ![A QuickWizard entry with Show on Watch turned on, and the tile it appears on](../images/wearos/quickwizard_watch_phone.png)
 
 ### Scene tile
+
+{added}`4.0`
 
 ![Scene tile](../images/wearos/tiles/tile_scene.png)
 
@@ -362,6 +382,8 @@ The [running modes](#aaps-screens-running-mode) you can switch to from the curre
 One button for each [automation](#automations-automation-triggers) on the phone whose trigger is **User action**. A tap asks you to confirm, then the phone runs the automation's actions. The buttons are named after the automations, so give them short names. There is nothing to set on the watch.
 
 ### BG Graph tile
+
+{added}`4.0`
 
 ![BG Graph tile](../images/wearos/tiles/tile_bg_graph.png)
 
@@ -398,6 +420,10 @@ Note: not all displays can handle always-on very well. It can cause screen burn-
 (WearOsSmartwatch-phone-alarms)=
 
 ## Phone alarms on the watch
+
+{added}`4.0`
+
+{changed}`4.1`
 
 ![A phone alarm on the watch](../images/wearos/alarm/phone_alarm_ringing.png)
 
