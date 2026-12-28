@@ -11,7 +11,7 @@
 - De nieuwe versie wordt bij de release ook op Facebook aangekondigd.
 - Lees na de release de [Release notes](ReleaseNotes.md) goed door, en stel je vragen aan de community op Facebook of Discord, voordat je gaat bijwerken.
 - Bijwerken vanaf **AAPS** 3.x? Lees eerst [Wat is er veranderd in AAPS v4](V4Changes.md): daar staan de functies die verplaatst zijn, een nieuwe naam hebben gekregen of verwijderd zijn.
-- Vergeet niet [je instellingen te exporteren](ExportImportSettings.md). Als je ze na de update weer importeert, kies je of de pompinstellingen ook vervangen worden.
+- Vergeet niet [je instellingen te exporteren](ExportImportSettings.md). Als je ze na de update weer moet importeren (bijvoorbeeld na een herinstallatie met een nieuwe keystore), kies je of de pompinstellingen ook vervangen worden.
 
 ## AAPS bijwerken door in de browser te bouwen
 
@@ -37,7 +37,7 @@ Deze stappen zijn hetzelfde voor elke manier van bouwen. Kijk in de [Release not
 Nadat je de nieuwe apk hebt geïnstalleerd:
 
 - je kunt de versie van **AAPS** op je telefoon controleren: open linksboven het **menu** (☰) en kies dan **Over** (zie de schermafbeelding hieronder). kun je de huidige versie van **AAPS** bekijken;
-- zorg dat je je instellingen hebt geïmporteerd; en
+- als je **AAPS** eerst moest verwijderen, zorg dan dat je je instellingen hebt geïmporteerd; en
 - controleer je instellingen van **AAPS** onder **Instellingen** en zorg dat ze nog kloppen.
 
 ![Venster Over met de geïnstalleerde AAPS-versie](../images/update/about_dialog_version.png)
