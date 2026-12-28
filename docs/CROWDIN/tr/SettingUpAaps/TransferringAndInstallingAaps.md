@@ -1,4 +1,6 @@
-# AAPS'i akıllı telefonunuza aktarma ve yükleme
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# AAPS'i aktarma ve yükleme
 
 Önceki bölümde, [**AAPS**'i oluşturma](../SettingUpAaps/BuildingAaps.md) bölümünde, **AAPS** uygulamasını (bir .apk dosyası) bilgisayarda oluşturdunuz.
 
