@@ -206,7 +206,7 @@ AAPS는 아래 컴플리케이션을 제공합니다. "열기"는 **컴플리케
 * **기저 주입량** (`SHORT TEXT`, *메뉴* 열기): 현재 기저 주입량.
 * **BR & IoB** (`SHORT TEXT`, *메뉴* 열기): 첫 줄에는 활성 인슐린, 둘째 줄에는 기저 주입량.
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` 게이지로 표시하면 임시 목표의 시간이 얼마나 남았는지도 보여 줍니다. 게이지는 시작할 때 가득 차 있고 끝날 때 비어 있습니다. 임시 목표가 없으면 비어 있습니다. 개요 워치 페이스의 [옆 막대](#wearos-overview-watchface-side-bars)를 참조하십시오.
 * **BR, CoB & IoB** (`SHORT TEXT`, *메뉴* 열기): 첫 줄에는 기저 주입량, 둘째 줄에는 활성 탄수화물과 활성 인슐린.
 
 **루프와 휴대폰**
@@ -225,7 +225,7 @@ AAPS는 아래 컴플리케이션을 제공합니다. "열기"는 **컴플리케
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| 임시 목표 실행 중                                                                                                                    | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 
