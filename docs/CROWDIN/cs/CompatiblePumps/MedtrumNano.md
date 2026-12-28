@@ -135,6 +135,10 @@ Tímto nastavením se mění maximální množství inzulínu, které může bý
 
 Nastavte na rozumnou hodnotu dle svých potřeb.
 
+Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+
+If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+
 #### Provést skenování při chybách připojení
 
 ***Výchozí: Vypnuto.***
@@ -220,7 +224,7 @@ Když je patch rozpoznán a naplněn, objeví se tlačítko **Další**. Klepně
 
 #### Výběr inzulínu
 
-Tento krok se objeví jen tehdy, když máte v **AAPS** nastaveno více než jeden inzulín. Vyberte inzulín, kterým patch plníte. **AAPS** po aktivaci provede přepnutí profilu s tímto inzulínem.
+Tento krok se objeví jen tehdy, když máte v **AAPS** nastaveno více než jeden inzulín. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
 
 #### Naplnit patch
 
@@ -262,6 +266,8 @@ Kromě kroku **Najít pumpu** jsou snímky obrazovky aktivace výše z dřívěj
 ```
 
 Ukazuje, kolik jednotek v patchi zbývá. Klepnutím na **OK** se vrátíte na obrazovku pumpy.
+
+If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
 
 ```{tip}
 Po nové aktivaci [exportujte svá nastavení](../Maintenance/ExportImportSettings.md). Díky tomu můžete tuto relaci patche později obnovit, například v novém telefonu.
