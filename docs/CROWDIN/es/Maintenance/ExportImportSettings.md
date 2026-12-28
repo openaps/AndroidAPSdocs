@@ -107,9 +107,9 @@ Para exportar o importar ajustes, abre el **menú** (☰) y elige **Mantenimient
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatizar la exportación de ajustes
 
-Para exportar los ajustes de forma automática [(**ver Automatización**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), abre [**Ajustes** > **Mantenimiento**](#preferences-maintenance-settings), despliega **Exportación de ajustes desatendida** y activa **Habilitar exportación automática de ajustes**.
+Para exportar los ajustes de forma automática [(**ver Automatización**)](#automating-preference-settings-export), abre [**Ajustes** > **Mantenimiento**](#preferences-maintenance-settings), despliega **Exportación de ajustes desatendida** y activa **Habilitar exportación automática de ajustes**.
 
-Puedes configurar una [Automatización](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) para exportar los ajustes con regularidad (_p. ej._ cada semana) o después de cambiar el pod.
+Puedes configurar una [Automatización](#automating-preference-settings-export) para exportar los ajustes con regularidad (_p. ej._ cada semana) o después de cambiar el pod.
 
 _**Nota:** ¡Al importar ajustes, siempre hay que escribir la contraseña maestra de AAPS!_
 
@@ -189,6 +189,20 @@ Si el archivo elegía una bomba que esta versión de **AAPS** no tiene, **AAPS**
 14. Solo para usuarios de bombas sin tubo (Omnipod y Medtrum): si marcaste **También reemplazar la configuración de la bomba** y tus **Preferencias** no se guardaron durante el mismo pod que usas ahora, tendrás que empezar un pod nuevo para empezar a administrar insulina.
 
 **Solución de problemas:** si no consigues activar un perfil desde la pantalla principal de **AAPS**, abre el **menú** (☰) arriba a la izquierda > **Configuración** > **Bomba** > cambia a **Bomba virtual** > y después vuelve a tu tipo de bomba
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Importar un archivo de ajustes de AAPS 3.x
+
+Puedes importar un archivo de ajustes exportado desde **AAPS** 3.3 o 3.4 con los mismos pasos. El archivo debe ser una exportación cifrada (protegida con tu contraseña maestra).
+
+- En la lista de archivos, **AAPS** avisa de que el archivo viene de una versión principal diferente. Es normal: revisa tus ajustes después de importar.
+- Los ajustes que cambiaron de nombre en **AAPS** v4 se convierten cuando tocas **Ok**. Antes de eso no se cambia nada.
+- El número de ajustes que se muestra en **¿Aplicar la configuración importada?** puede ser menor que el número de ajustes que cambian de verdad.
+- Se importan tus perfiles, los complementos seleccionados en **Configuración**, tus objetivos y el modo del lazo. Si usabas el complemento **ISF Dinámico**, **AAPS** selecciona **SMB** y activa **ISF Dinámico**.
+- Tu insulina no se importa. Después de importar, comprueba la insulina marcada como **ACTIVO** en **Administrar → Configuración de insulina**, ver [La insulina en uso no se puede editar](#v4changes-active-insulin).
+- Un archivo de **AAPS** 3.3 todavía contiene el antiguo inicio de sesión de Tidepool. Se elimina, y tienes que volver a [iniciar sesión en Tidepool](../SettingUpAaps/Tidepool.md).
+- Los ajustes que son propios de este teléfono, como hasta dónde ha llegado la sincronización con Nightscout, xDrip+ o Tidepool, nunca se importan. Los ajustes que esta versión de **AAPS** no conoce se omiten.
 
 ### Nota para usuarios de Dana RS
 
