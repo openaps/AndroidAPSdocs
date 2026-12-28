@@ -105,13 +105,21 @@ WearOS 5, API рівня 34 (Android 14) має [обмеження](#BuildingAa
   - [Віджети](../DailyLifeWithAaps/Widgets.md) **Віджет AAPS** і **Коло глюкози AAPS** виглядають як блок статусу на головному екрані
 - [Конфігурація](#configuration-v4): одна картка на категорію. Дотик до плагіна відкриває його, кнопка перемикання змінює його @MilosKozak
 - Налаштування: банер повідомляє, коли простий режим приховує налаштування ([Простий режим](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS перевіряє серійний номер і прошивку помпи під час спарювання @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS checks the serial number and firmware of the pump at pairing
+  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
+  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
+  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
+  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
+  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
 - Експорт налаштувань через [автоматизацію](../DailyLifeWithAaps/Automations.md): дія чекає на вивантаження в хмару і завершується помилкою, якщо експорт в одне з вибраних місць не вдався @MilosKozak
 - Помічник профілю: для віку понад 18 років використовується профіль для віку 18 років (#5689) @MilosKozak
 
 **Учасники**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Повний список змін: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
