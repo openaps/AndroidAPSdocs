@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Vždy zapnutý displej.** Vždy zapnutý displej zobrazuje čas a rovnaký kruh glykémie, len tlmenejšie, s hodnotou v bielej farbe. Dva prepínače v editore ciferníka zobrazujú alebo skrývajú ostatné časti: **Vždy zapnutý displej: IOB a COB** a **Vždy zapnutý displej: inzulín teraz**. Oba sú predvolene zapnuté. Bočné pruhy sa na vždy zapnutom displeji nezobrazujú. Vek hodnoty sa počíta sám, aj keď hodinky spia.
 
