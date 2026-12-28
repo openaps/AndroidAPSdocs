@@ -1,4 +1,6 @@
-# 如何使用 Autotune 插件
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Autotune插件是OpenAPS Autotune 算法在AAPS中的具体实现。它会分析您最近的 AAPS 历史记录，对基础率、ISF 和碳水系数提出调整建议。
 
