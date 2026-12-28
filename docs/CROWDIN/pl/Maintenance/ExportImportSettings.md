@@ -107,9 +107,9 @@ Aby wyeksportować lub zaimportować ustawienia, otwórz **menu** (☰) i wybier
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatyczny eksport ustawień
 
-Aby włączyć automatyczny eksport ustawień [(**patrz Automatyzacja**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), otwórz [**Ustawienia** > **Konserwacja**](#preferences-maintenance-settings), rozwiń **Automatyczny Eksport Ustawień** i włącz **Włącz automatyczny eksport ustawień**.
+Aby włączyć automatyczny eksport ustawień [(**patrz Automatyzacja**)](#automating-preference-settings-export), otwórz [**Ustawienia** > **Konserwacja**](#preferences-maintenance-settings), rozwiń **Automatyczny Eksport Ustawień** i włącz **Włącz automatyczny eksport ustawień**.
 
-Możesz teraz ustawić [Automatyzację](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), aby eksportowała ustawienia regularnie (_np._ co tydzień) albo po wymianie poda.
+Możesz teraz ustawić [Automatyzację](#automating-preference-settings-export), aby eksportowała ustawienia regularnie (_np._ co tydzień) albo po wymianie poda.
 
 _**Uwaga:** Przy imporcie ustawień zawsze musisz wpisać hasło główne AAPS!_
 
@@ -189,6 +189,20 @@ Jeśli w pliku wybrano pompę, której ta wersja **AAPS** nie ma, **AAPS** prze�
 14. Tylko dla użytkowników pomp bezdrenowych (Omnipod i Medtrum) – jeśli zaznaczyłeś **Także zastąp ustawienia pompy**, a kopia **Ustawień** nie pochodzi z poda, którego teraz używasz, musisz uruchomić nowy pod, aby zacząć podawanie insuliny.
 
 **Rozwiązywanie problemów:** jeśli na ekranie głównym **AAPS** nie możesz ustawić aktywnego profilu, otwórz **menu** (☰) w lewym górnym rogu > **Konfiguracja** > **Pompa** > przełącz na **Pompa wirtualna** > a potem przełącz z powrotem na swój typ pompy
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Import pliku ustawień z AAPS 3.x
+
+W ten sam sposób możesz zaimportować plik ustawień wyeksportowany z **AAPS** 3.3 lub 3.4. Plik musi być zaszyfrowanym eksportem (chronionym Twoim hasłem głównym).
+
+- Na liście plików **AAPS** ostrzega, że plik pochodzi z innej wersji głównej. Tak ma być: po imporcie sprawdź swoje ustawienia.
+- Ustawienia, których nazwy zmieniły się w **AAPS** v4, zostaną przekształcone, gdy dotkniesz **OK**. Wcześniej nic się nie zmienia.
+- Liczba ustawień pokazana w oknie **Zastosować zaimportowane ustawienia?** może być mniejsza niż liczba ustawień, które faktycznie się zmienią.
+- Importowane są Twoje profile, wtyczki wybrane w sekcji **Konfiguracja**, Twoje zadania i tryb pętli. Jeśli używałeś wtyczki **Dynamiczny ISF**, **AAPS** wybiera **SMB** i włącza opcję **Dynamiczny ISF**.
+- Twoja insulina nie jest importowana. Po imporcie sprawdź insulinę oznaczoną **AKTYWNY** w **Zarządzaj → Ustawienia insuliny**, patrz [Używanej insuliny nie można edytować](#v4changes-active-insulin).
+- Plik z **AAPS** 3.3 zawiera jeszcze stare dane logowania do Tidepool. Zostają one usunięte i musisz ponownie [zalogować się do Tidepool](../SettingUpAaps/Tidepool.md).
+- Ustawienia, które dotyczą tylko tego telefonu, np. do którego miejsca doszła synchronizacja z Nightscout, xDrip+ lub Tidepool, nigdy nie są importowane. Ustawienia, których ta wersja **AAPS** nie zna, są pomijane.
 
 ### Uwaga dla użytkowników Dana RS
 
