@@ -140,7 +140,7 @@ Dočasný cíl lze nastavit i bez otevření této obrazovky:
 
 - pomocí **přepínačů DC v dialogu Sacharidy** – viz [níže](#TempTargets-carbs-dialog),
 - pomocí **tlačítka předvolby na [panelu Rychlé spuštění](QuickLaunch.md)** – kategorie *Přednastavení dočasných cílů* v *Konfigurace Rychlého spuštění* nabízí pro každou vaši předvolbu tlačítko na jedno klepnutí,
-- z **hodinek Wear OS** (položka nabídky / dlaždice **Dočasný cíl**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - ze spárovaného **klienta** – viz [Ovládání master ↔ klient](../RemoteFeatures/ClientMasterControl.md),
 - jako součást **[scény](Scenes.md)** (akce *Dočasný cíl*), nebo
 - pravidlem **Automatizace** (*Start dočasného cíle* / *Stop dočasného cíle*).
