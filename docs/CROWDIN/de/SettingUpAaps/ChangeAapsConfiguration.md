@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # Deine AAPS-Konfiguration anpassen
 
 Wenn Du die Einstellung mit dem **[Einrichtungsassistent](../SettingUpAaps/SetupWizard.md)**en abgeschlossen hast, und nur Teile Deiner **AAPS**-Konfiguration ändern möchtest, musst Du ihn nicht noch einmal vollständig durchlaufen.
