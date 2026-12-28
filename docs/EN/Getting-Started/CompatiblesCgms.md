@@ -41,7 +41,7 @@ This section provides a brief overview of all compatible **CGMs/FGMs** with **AA
 | [Dexcom Stelo](../CompatibleCgms/DexcomG7.md)                | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG7-notification-reader) |
 | [Dexcom G6](../CompatibleCgms/DexcomG6.md)                   | BYODA, [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader) |
 | [Dexcom ONE](../CompatibleCgms/DexcomG6.md)                  | [xDrip](../CompatibleCgms/xDrip.md) or [Notification Reader](#DexcomG6-notification-reader) |
-| [Libre 3/3+](../CompatibleCgms/Libre3.md)                    | [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip) |
+| [Libre 3/3+](../CompatibleCgms/Libre3.md)                    | [xDrip](#libre3-xdrip-direct) (xDrip connects to the sensor) or [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip) |
 | [Libre 2/2+](../CompatibleCgms/Libre2.md)                    | [**AAPS** connects to the sensor](#libre2-direct), [xDrip](../CompatibleCgms/xDrip.md) (EU only) or [Juggluco](../CompatibleCgms/Juggluco.md) (with or without xDrip) |
 | [Libre 1](../CompatibleCgms/Libre1.md)                       | [xDrip](../CompatibleCgms/xDrip.md) (Diabox sends its readings through the xDrip source), Glimp or Tomato (MiaoMiao). Need a transmitter |
 | [Eversense](../CompatibleCgms/Eversense.md)                  | [Eversense](#eversense-direct-connection) (E3 and 365, **AAPS** connects to the transmitter), [xDrip](../CompatibleCgms/xDrip.md), ESEL/Eversense patched App or Notification Reader |
@@ -79,6 +79,7 @@ Trusted data sources allow **SMB** delivery, all the time.
 | Eversense E3, Eversense 365 | **AAPS** ([Eversense direct connection](#eversense-direct-connection)) |
 | Libre 2/2+ (EU)       | **AAPS** ([Libre 2 / 2 Plus](#libre2-direct)), <br/>xDrip (OOP2), <br/>Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip) |
 | Libre 2/2+/3/3+       | Juggluco (**xDrip broadcast** without xDrip, or **Patched Libre** with xDrip) |
+| Libre 3/3+            | xDrip ([**Li3**](#libre3-xdrip-direct) data source) |
 | Syai, Ottai           | Syai or Ottai app (**Syai/Ottai** source or **Notification Reader**), <br/>Juggluco (**xDrip broadcast** without xDrip) |
 
 **Note: xDrip Companion apps, Medtronic, Eversense read through ESEL, xDrip or the Notification Reader, and all other sensors are not trusted data sources.**

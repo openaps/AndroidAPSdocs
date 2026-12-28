@@ -242,6 +242,8 @@ Only Libre 2 and 2+ **EU** models.
 
 - Follow [these instructions](./Libre2MinimalL00per.md) to setup xDrip as the original documentation links to an obsolete OOP2  version.
 - Follow setup instructions on [xDrip settings page](../CompatibleCgms/xDrip.md).
+- With a Libre 2+ you need xDrip version 2026.12.11 or newer. The OOP2 app is still needed.
+- xDrip connects to the sensor by an NFC scan. Do not try to pair the sensor in the Bluetooth settings of the phone. See also the [xDrip instructions for the Libre 2 and 2+](https://navid200.github.io/xDrip/docs/Libre/Libre_Setup.html).
 
 -   Select xDrip+ in [Configuration > BG Source](#Config-Builder-bg-source).
 

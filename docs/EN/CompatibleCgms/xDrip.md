@@ -158,7 +158,7 @@ Follow the instructions:
 
 - If your sensor requires it (Libre 2 EU and Libre 1 US) install the latest out of process algorithm.
 
-- Your sensor must be already started using the vendor app or the reader (xDrip cannot start or stop Libre sensors).
+- Your sensor must be already started using the vendor app or the reader (with a transmitter, xDrip cannot start or stop the sensor).
 
 - Set the data source to Libre Bluetooth.
 

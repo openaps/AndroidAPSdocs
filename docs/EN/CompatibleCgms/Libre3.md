@@ -1,6 +1,37 @@
 # **Freestyle Libre 3** and 3+
 
-Freestyle Libre 3 (FSL3) requires a unique setup to receive BG values in to AAPS. There are two possible ways of getting Freestyle Libre 3 (FSL3) values to AAPS.
+Freestyle Libre 3 (FSL3) requires a unique setup to receive BG values in to AAPS. xDrip can connect to the sensor itself, see [xDrip connects to the sensor](#libre3-xdrip-direct). There are also two ways of getting Freestyle Libre 3 (FSL3) values to AAPS with the separate app Juggluco, described below.
+
+(libre3-xdrip-direct)=
+
+## xDrip connects to the sensor (no other app)
+
+xDrip can now connect to a Libre 3 sensor itself, by NFC and then Bluetooth. You need no other app: xDrip starts the sensor and reads it. In xDrip this data source is called **Li3**. It works with the 14-day and the 15-day sensor.
+
+```{admonition} New in xDrip
+:class: warning
+This connection is new and few people have used it so far. Keep a meter or another way to see your glucose at hand, and do not rely on it as your only source.
+```
+
+What you should know before you choose it:
+
+- You need an xDrip version that has the **Li3** data source, a phone with NFC, and internet once during the setup.
+- Only one app can be connected to the sensor. Do not run the app of the sensor's manufacturer on the same sensor at the same time.
+- A new sensor that xDrip starts without an account ID belongs to this xDrip installation only. It can never move to the manufacturer's app, and it is lost if you reinstall xDrip or clear its data.
+- xDrip can take over a sensor that was started in the manufacturer's app. This needs the account ID. The manufacturer's app then gets no more readings and alarms from this sensor.
+- xDrip gives a reading every 5 minutes. Keep it like this for **AAPS**: xDrip can also give a reading every minute (**Libre 1-minute**), but **AAPS** is made for 5-minute readings.
+- The values are the values of the sensor. xDrip does not calibrate them. **Smooth Li3 readings** is off by default.
+- If the phone was out of range, xDrip fills the gap from the history of the sensor when it is back.
+
+To set it up:
+
+1. Install xDrip and follow the [xDrip settings page](../CompatibleCgms/xDrip.md).
+2. Follow the [xDrip instructions for the Libre 3](https://navid200.github.io/xDrip/docs/Libre/Li3.html). They explain the **Li3** data source, the permissions, the scan of the sensor and what to do when a message appears.
+3. In **AAPS**, select **xDrip+** in [**Configuration → BG Source**](#Config-Builder-bg-source).
+
+The readings are a [trusted BG data source](#GettingStarted-TrustedBGSource) in **AAPS**.
+
+## With Juggluco
 
 ![FL3](../images/libre3/libre3_juggluco_xdrip_data_flow.jpeg)
 
