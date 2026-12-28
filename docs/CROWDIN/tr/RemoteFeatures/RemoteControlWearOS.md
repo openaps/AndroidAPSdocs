@@ -206,7 +206,7 @@ AAPS aşağıdaki komplikasyonları sağlar. "Açar", **Komplikasyon Dokunma Eyl
 * **Bazal oranı** (`SHORT TEXT`, *Menü*'yü açar): geçerli bazal oranı.
 * **Bazal & AİNS** (`SHORT TEXT`, *Menü*'yü açar): ilk satırda aktif insülin, ikinci satırda bazal oranı.
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Gösterge olarak, geçici hedefin ne kadar süresinin kaldığını da gösterir. Gösterge başlangıçta dolu, sonunda boştur. Geçici hedef yokken boştur. "Saat arayüzüne genel bakış" arayüzünün [Yan çubuklar](#wearos-overview-watchface-side-bars) bölümüne bakın.
 * **Bazal, AKRB & AİNS** (`SHORT TEXT`, *Menü*'yü açar): ilk satırda bazal oranı, ikinci satırda aktif karbonhidrat ve aktif insülin.
 
 **Döngü ve telefon**
@@ -225,7 +225,7 @@ Komplikasyondan, ana menüden veya Çalışma modu panelinden açılan **Çalı�
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| Geçici hedef çalışıyor                                                                                                        | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 
