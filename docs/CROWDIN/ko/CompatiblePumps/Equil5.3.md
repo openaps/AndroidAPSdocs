@@ -53,7 +53,9 @@
 * **배터리 부족 알람**: 펌프 배터리가 부족하면 경고합니다.
 * **레저버 부족 알람**: 레저버의 인슐린이 부족하면 경고합니다.
 * **알림음**: 펌프가 알리는 방식입니다: **무음**, **진동만**, **소리만** 또는 **진동과 소리**.
-* **볼러스 속도**: 볼러스를 주입하는 속도입니다: **1.5 U/min (표준)**, **3 U/min**, **6 U/min** 또는 **12 U/min**. 볼러스가 빠를수록 막힘 알람이 더 자주 날 수 있습니다.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Equil 설정의 볼러스 속도 선택 항목](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@
 * **일시 중지** / **주입 재개**: 인슐린 주입을 멈추거나 다시 시작합니다.
 * **레저버 교체**: 펌프 분리, 새 레저버 장착(필요하면 새 배터리도), 프라임, 다시 부착하는 과정을 안내합니다. 첫 단계에서 *새 주입 세트(베이스 플레이트와 캐뉼라)도 부착하시겠습니까?*라고 묻습니다.
   * **예, 새 주입 세트**: 위치를 선택하고 캐뉼라를 프라임하며, **AAPS**가 인슐린 교체와 캐뉼라 교체를 기록합니다.
-  * **아니요, 레저버 또는 배터리만**: 캐뉼라는 프라임하지 않으며 **AAPS**는 인슐린 교체만 기록합니다.
+  * **아니요, 레저버 또는 배터리만**: 캐뉼라는 프라임하지 않으며 **AAPS**는 인슐린 교체만 기록합니다. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   레저버 교체 후에는 **AAPS**가 펌프에서 배터리 잔량을 다시 읽을 때까지 배터리 잔량이 **-**로 표시됩니다.
 
