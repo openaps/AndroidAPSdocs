@@ -1,4 +1,6 @@
-# Istruzioni di build da riga di comando
+(build-instructions-for-the-command-line)=
+
+# Build da riga di comando
 
 ```{admonition} For users familiar with the command-line and git
 :class: note
