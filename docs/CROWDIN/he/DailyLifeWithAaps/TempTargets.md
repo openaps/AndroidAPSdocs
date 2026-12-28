@@ -140,7 +140,7 @@ AAPS ינסה להגיע ל-160 mg/dL או 8.9 mmol/L למשך שעה אחת
 
 - עם **מתגי ה-TT בחלון פחמימות**: ראו [בהמשך](#TempTargets-carbs-dialog),
 - עם **לחצן הגדרה מוכנה ב[סרגל ההפעלה המהירה](QuickLaunch.md)**: הקטגוריה *יעדים זמניים מוגדרים מראש* ב*הגדרת הפעלה מהירה* מציעה לחצן בלחיצה אחת לכל אחת מההגדרות המוכנות,
-- מ**שעון Wear OS** (פריט התפריט / האריח **יעד זמני**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - ממכשיר **לקוח** מצומד: ראו [שליטה בין מכשיר ראשי ↔ מכשיר לקוח](../RemoteFeatures/ClientMasterControl.md),
 - כחלק מ**[תרחיש](Scenes.md)** (הפעולה *יעד זמני*), או
 - מכלל **אוטומציה** (*הפעלת יעד זמני* / *הפסקת יעד זמני*).

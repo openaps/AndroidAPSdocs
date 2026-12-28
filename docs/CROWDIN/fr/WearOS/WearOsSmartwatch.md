@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Affichage permanent.** L'affichage permanent montre l'heure et le même cercle de glycémie, moins lumineux, avec la mesure en blanc. Deux interrupteurs dans l'éditeur de cadran affichent ou masquent les autres parties : **Affichage permanent : IA et GA** et **Affichage permanent : insuline maintenant**. Les deux sont activés par défaut. Les barres latérales ne sont pas affichées sur l'affichage permanent. L'âge de la mesure augmente tout seul, même quand la montre est en veille.
 

@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **상시 표시 화면.** 상시 표시 화면에는 시간과 같은 혈당 원이 더 어둡게 표시되며, 측정값은 흰색입니다. 워치 페이스 편집기의 스위치 두 개로 다른 부분을 표시하거나 숨깁니다: **상시 표시: IOB와 COB**와 **상시 표시: 현재 인슐린 주입**. 둘 다 기본적으로 켜져 있습니다. 옆 막대는 상시 표시 화면에 표시되지 않습니다. 측정값의 경과 시간은 워치가 절전 상태일 때도 저절로 올라갑니다.
 

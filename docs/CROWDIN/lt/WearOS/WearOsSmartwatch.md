@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Visada įjungtas ekranas.** Visada įjungtame ekrane rodomas laikas ir tas pats KG apskritimas, tik blankesnis, o rodmuo – baltas. Du jungikliai ciferblato redaktoriuje rodo arba slepia kitas dalis: **Visada įjungtas ekranas: AIO ir AAO** ir **Visada įjungtas ekranas: insulinas dabar**. Pagal numatytuosius nustatymus abu įjungti. Šoninės juostos visada įjungtame ekrane nerodomos. Rodmens amžius skaičiuojamas pats, taip pat ir tada, kai laikrodis miega.
 

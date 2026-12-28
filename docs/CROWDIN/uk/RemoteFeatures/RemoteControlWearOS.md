@@ -205,8 +205,8 @@ AAPS надає такі віджети. «Відкриває» – це те, �
 
 * **Базальна швидкість** (`SHORT TEXT`, відкриває *Меню*): поточна базальна швидкість.
 * **BR & IoB** (`SHORT TEXT`, відкриває *Меню*): активний інсулін у першому рядку, базальна швидкість – у другому.
-* **BR & ціль** (`SHORT TEXT`, відкриває *Тимчасова ціль*): ціль у першому рядку, з часом, що залишився, коли діє тимчасова ціль, і базальна швидкість – у другому.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB** (`SHORT TEXT`, відкриває *Меню*): базальна швидкість у першому рядку, активні вуглеводи й активний інсулін – у другому.
 
 **Петля і телефон**
@@ -218,6 +218,27 @@ AAPS надає такі віджети. «Відкриває» – це те, �
 Вибір **Робочий режим**, відкритий з віджета, головного меню або плитки «Робочий режим»:
 
 ![Вибір робочого режиму з режимами, на які можна перемкнутися](../images/wearos/running_mode_picker.png)
+
+(WearOsSmartwatch-temp-target-picker)=
+
+### Temp Target picker
+
+{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+
+| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+
+* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
+* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
+* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
+* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+
+The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -283,14 +304,14 @@ AAPS надає такі віджети. «Відкриває» – це те, �
 * **Інсулін**: болюс, введений в одиницях
 * **Вуглеводи**: вуглеводи, також подовжені вуглеводи. Можна ввести **від'ємну** кількість, до ваших поточних COB, щоб виправити раніше введені вуглеводи. Видалення вуглеводів показано на графіку ГК годинника.
 * **eCarbs**: подовжені вуглеводи
-* **Тимчасова ціль**: тимчасова ціль із власним значенням цілі й тривалістю
+* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
 * **Перемикання профілю**: перемикання профілю з відсотком, зсувом часу і тривалістю
 
 ![Налаштування плитки «Дії»: один запис на місце](../images/wearos/tiles/tile_settings_actions.png)
 
 Діалоги, які відкривають кнопки. Проведіть пальцем справа наліво, щоб перейти на наступну сторінку діалогу, і торкніться галочки на останній сторінці, щоб надіслати запит на телефон:
 
-| Терап                                                                               | Інсулін                                                         | Вуглеводи                                                       | eCarbs                                                       | Тимчасова ціль                                                                                  | Перемикання профілю                                                               |
+| Терап                                                                               | Інсулін                                                         | Вуглеводи                                                       | eCarbs                                                       | Custom temp target                                                                              | Перемикання профілю                                                               |
 | ----------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | ![Діалог терапії, сторінка інсуліну](../images/wearos/dialogs/dialog_treatment.png) | ![Діалог інсуліну](../images/wearos/dialogs/dialog_insulin.png) | ![Діалог вуглеводів](../images/wearos/dialogs/dialog_carbs.png) | ![Діалог eCarbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Діалог тимчасової цілі, сторінка тривалості](../images/wearos/dialogs/dialog_temp_target.png) | ![Діалог перемикання профілю](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -308,7 +329,9 @@ AAPS надає такі віджети. «Відкриває» – це те, �
 * **Харчування**: скоро їжа, нижча ціль, щоб під час їжі було більше активного інсуліну
 * **Гіпо**: вища ціль під час лікування гіпо
 * **Вручну**: власна ціль і тривалість
-* **Скасувати**: зупиняє поточну тимчасову ціль. Кнопку показано лише тоді, коли діє тимчасова ціль.
+* **Cancel**: stops the running temporary target
+* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
+* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
 
 ### Плитка «Швидкий майстер»
 

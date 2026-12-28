@@ -140,7 +140,7 @@ AAPS 将在 1 小时内以 160 mg/dL 或 8.9 mmol/L 为目标
 
 - 使用**碳水化合物对话框中的 TT 开关**，请参阅[下文](#TempTargets-carbs-dialog)，
 - 使用**[快速启动器工具栏](QuickLaunch.md)上的预设按钮**：*配置快速启动器*中的*临时目标预设*类别为每个预设提供一个一键按钮，
-- 在 **Wear OS 手表**上（**临时目标**菜单项/卡片），
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - 在已配对的**客户端**上，请参阅[主机 ↔ 客户端控制](../RemoteFeatures/ClientMasterControl.md)，
 - 作为**[情景](Scenes.md)**的一部分（*临时目标*动作），或
 - 通过**自动化**规则（*启动临时目标* / *停止临时目标*）。

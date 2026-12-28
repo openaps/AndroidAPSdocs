@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Aina päällä -näyttö.** Aina päällä -näytössä näkyvät kellonaika ja sama verensokeriympyrä himmeämpänä, lukema valkoisena. Kellotaulun muokkaimen kaksi kytkintä näyttävät tai piilottavat muut osat: **Aina päällä: IOB ja COB** ja **Aina päällä: insuliini nyt**. Molemmat ovat oletuksena päällä. Sivupalkkeja ei näytetä aina päällä -näytössä. Lukeman ikä kasvaa itsestään, myös kellon ollessa lepotilassa.
 

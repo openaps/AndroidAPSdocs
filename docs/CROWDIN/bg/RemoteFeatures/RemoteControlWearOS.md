@@ -205,8 +205,8 @@ AAPS предоставя усложненията по-долу. „Отвар�
 
 * **Базал** (`SHORT TEXT`, отваря *Меню*): текущата базална доза.
 * **БАЗА & IoB** (`SHORT TEXT`, отваря *Меню*): активният инсулин на първия ред, базалната доза на втория.
-* **БАЗА & Цел** (`SHORT TEXT`, отваря *Временна цел*): целта на първия ред, с оставащото време, когато тече временна цел, и базалната доза на втория.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **БАЗА, ВЪГЛ & IoB** (`SHORT TEXT`, отваря *Меню*): базалната доза на първия ред, активните въглехидрати и активният инсулин на втория.
 
 **Кръг и телефон**
@@ -218,6 +218,27 @@ AAPS предоставя усложненията по-долу. „Отвар�
 Изборът на **Текущ режим**, отворен от усложнението, от главното меню или от тайла „Текущ режим“:
 
 ![Избор на текущ режим с режимите, към които можете да преминете](../images/wearos/running_mode_picker.png)
+
+(WearOsSmartwatch-temp-target-picker)=
+
+### Temp Target picker
+
+{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+
+| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+
+* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
+* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
+* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
+* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+
+The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -283,14 +304,14 @@ AAPS предоставя усложненията по-долу. „Отвар�
 * **Инсулин**: болус, въведен в единици
 * **въглехидрати**: въглехидрати, също и удължени въглехидрати. Приема се и **отрицателно** количество – до текущите ви активни въглехидрати (COB), – за да коригирате въглехидрати, въведени по-рано. Премахнатите въглехидрати се показват на графиката на КЗ на часовника.
 * **уд. въгл.**: удължени въглехидрати (eCarbs)
-* **Врем цел**: временна цел с цел и продължителност по ваш избор
+* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
 * **Смяна на профил**: смяна на профил с процент, отместване във времето и продължителност
 
 ![Настройки на тайла „Действия“: по един запис за всяко място](../images/wearos/tiles/tile_settings_actions.png)
 
 Диалозите, които отварят бутоните. Плъзнете отдясно наляво, за да стигнете до следващата страница на диалога, и докоснете отметката на последната страница, за да изпратите заявката към телефона:
 
-| Лечение                                                                                 | Инсулин                                                        | Въглехидрати                                                      | уд. въгл.                                                                      | Врем цел                                                                                               | Смяна на профил                                                                 |
+| Лечение                                                                                 | Инсулин                                                        | Въглехидрати                                                      | уд. въгл.                                                                      | Custom temp target                                                                                     | Смяна на профил                                                                 |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | ![Диалог „Лечение“, страница за инсулин](../images/wearos/dialogs/dialog_treatment.png) | ![Диалог Инсулин](../images/wearos/dialogs/dialog_insulin.png) | ![Диалог Въглехидрати](../images/wearos/dialogs/dialog_carbs.png) | ![Диалог за удължени въглехидрати](../images/wearos/dialogs/dialog_ecarbs.png) | ![Диалог „Временна цел“, страница за продължителност](../images/wearos/dialogs/dialog_temp_target.png) | ![Диалог „Смяна на профил“](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -308,7 +329,9 @@ AAPS предоставя усложненията по-долу. „Отвар�
 * **Хранене**: скоро хранене – по-ниска цел, за да има повече активен инсулин по време на храненето
 * **Хипогликемия**: по-висока цел по време на лечение на хипогликемия
 * **Друго**: цел и продължителност по ваш избор
-* **Откажи**: спира текущата временна цел. Бутонът се показва само докато тече временна цел.
+* **Cancel**: stops the running temporary target
+* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
+* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
 
 ### Тайл „Съветник“
 

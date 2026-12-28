@@ -74,10 +74,11 @@ O telefone principal não aceita mais tratamentos, alvos temporários, mudanças
 **Novo**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Mostrador Visão geral](#wearos-overview-watchface): um mostrador simples, parecido com a visão geral do telefone
-  - Os mostradores são cartões com uma prévia na tela **Wear** do telefone ([o mostrador que o AAPS instala](#wearos-aaps-v4-watchface))
-  - Nova complicação **Reservatório** ([Complicações](#Watchfaces-complications))
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
   - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
 
 **Alterado**
 

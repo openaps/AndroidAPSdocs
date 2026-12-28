@@ -140,7 +140,7 @@
 
 - με τους **διακόπτες TT στο παράθυρο Υδατάνθρακες** — δείτε [παρακάτω](#TempTargets-carbs-dialog),
 - με ένα **κουμπί προεπιλογής στη [γραμμή εργαλείων QuickLaunch](QuickLaunch.md)** — η κατηγορία *Προεπιλογές προσωρινού στόχου* στη *Ρύθμιση QuickLaunch* δίνει ένα κουμπί ενός πατήματος για κάθε προεπιλογή σας,
-- από ένα **ρολόι Wear OS** (το στοιχείο μενού / πλακίδιο **Προσωρινός Στόχος**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - από έναν συζευγμένο **πελάτη** — δείτε [Έλεγχος κύριας συσκευής ↔ πελάτη](../RemoteFeatures/ClientMasterControl.md),
 - ως μέρος ενός **[σεναρίου](Scenes.md)** (η ενέργεια *Προσωρινός στόχος*) ή
 - από έναν κανόνα **Αυτοματισμού** (*Έναρξη προσ. στόχου* / *Λήξη προσ. στόχου*).

@@ -140,7 +140,7 @@ Tilapäisen tavoitteen voi asettaa myös avaamatta tätä näkymää:
 
 - **Hiilihydraatit-valintaikkunan TT-kytkimillä** – katso [alla](#TempTargets-carbs-dialog),
 - **esiasetuspainikkeella [pikatoimintopalkissa](QuickLaunch.md)** – *Määritä pikatoiminnot* -kohdan *Tilapäisten tavoitteiden esiasetukset* -luokka tarjoaa yhden napautuksen painikkeen jokaiselle esiasetuksellesi,
-- **Wear OS -kellosta** (**Tilapäinen tavoite** -valikkokohta / -ruutu),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - yhdistetystä **client-laitteesta** – katso [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md),
 - osana **[tilannetta](Scenes.md)** (*Tilapäinen tavoite* -toiminto), tai
 - **Automaatio**-säännöllä (*Aloita tilapäinen tavoite* / *Lopeta tilapäinen tavoite*).

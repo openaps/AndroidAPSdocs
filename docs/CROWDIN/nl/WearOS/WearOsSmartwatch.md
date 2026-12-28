@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Altijd-aan-weergave.** De altijd-aan-weergave toont de tijd en dezelfde BG-cirkel, gedimd, met de meting in het wit. Twee schakelaars in de wijzerplaateditor tonen of verbergen de andere delen: **Altijd aan: IOB en COB** (Always-on: IOB and COB) en **Altijd aan: insuline nu** (Always-on: insulin now). Beide staan standaard aan. De zijbalken worden niet getoond op de altijd-aan-weergave. De leeftijd van de meting telt vanzelf op, ook terwijl het horloge slaapt.
 

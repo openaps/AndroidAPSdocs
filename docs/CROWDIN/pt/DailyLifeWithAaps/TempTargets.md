@@ -140,7 +140,7 @@ Também pode definir um alvo temporário sem abrir este ecrã:
 
 - com os **interruptores de AT na janela Hidratos** — ver [abaixo](#TempTargets-carbs-dialog),
 - com um **botão de predefinição na [barra de ferramentas QuickLaunch](QuickLaunch.md)** — a categoria *Predefinições de alvo temporário* em *Configurar QuickLaunch* oferece um botão de um toque para cada uma das suas predefinições,
-- a partir de um **relógio Wear OS** (o item de menu / mosaico **Alvo temporário**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - a partir de um **cliente** emparelhado — ver [Controlo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md),
 - como parte de uma **[cena](Scenes.md)** (a ação *Alvo Temporário*), ou
 - a partir de uma regra de **Automatização** (*Iniciar Alvo Temp* / *Parar Alvo Temp*).

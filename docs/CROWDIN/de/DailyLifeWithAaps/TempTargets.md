@@ -140,7 +140,7 @@ Ein temporäres Ziel lässt sich auch setzen, ohne diesen Bildschirm zu öffnen:
 
 - mit den **Schaltern für temporäre Ziele im Kohlenhydrat-Dialog** – siehe [unten](#TempTargets-carbs-dialog),
 - mit einem **Vorlagen-Knopf in der [Schnellstart-Leiste](QuickLaunch.md)** – die Kategorie *Vorlagen für temporäre Ziele* unter *Schnellstart konfigurieren* bietet für jede Deiner Vorlagen einen Knopf, der sie mit einem Tippen startet,
-- von einer **Wear OS-Smartwatch** (Menüpunkt bzw. Kachel **Temporäres Ziel**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - von einem gekoppelten **Client** – siehe [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md),
 - als Teil einer **[Szene](Scenes.md)** (die Aktion *Temporäres Ziel*) oder
 - über eine **Automatisierungsregel** (*Temporäres Ziel (TT) starten* / *Temporäres Ziel (TT) stoppen*).

@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Altid tændt-skærm.** Altid tændt-skærmen viser klokkeslættet og den samme BS-cirkel, mere dæmpet, med målingen i hvid. To kontakter i urets editor til urskiver viser eller skjuler de andre dele: **Altid tændt: IOB og COB** og **Altid tændt: insulin nu**. Begge er slået til som standard. Sidebjælkerne vises ikke på altid tændt-skærmen. Målingens alder tæller op af sig selv, også mens uret sover.
 

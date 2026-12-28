@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Οθόνη πάντα ενεργή.** Η οθόνη πάντα ενεργή δείχνει την ώρα και τον ίδιο κύκλο BG, πιο αχνό, με τη μέτρηση σε λευκό. Δύο διακόπτες στον επεξεργαστή watchface του ρολογιού εμφανίζουν ή κρύβουν τα άλλα μέρη: **Πάντα ενεργή: IOB και COB** και **Πάντα ενεργή: ινσουλίνη τώρα**. Και οι δύο είναι ενεργοί από προεπιλογή. Οι πλευρικές μπάρες δεν εμφανίζονται στην οθόνη πάντα ενεργή. Η ηλικία της μέτρησης αυξάνεται μόνη της, ακόμα και όσο το ρολόι είναι σε αναμονή.
 

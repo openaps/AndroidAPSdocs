@@ -74,10 +74,11 @@ El telèfon principal ja no agafa els tractaments, els objectius temporals, els 
 **Novetats**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Watchface de resum](#wearos-overview-watchface): un watchface senzill que s'assembla al resum del telèfon
-  - Els watchfaces són targetes amb una vista prèvia a la pantalla **Wear** del telèfon ([el watchface que instal·la AAPS](#wearos-aaps-v4-watchface))
-  - Nova complicació **Reservori** ([Complicacions](#Watchfaces-complications))
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
   - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
 
 **Canvis**
 

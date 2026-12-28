@@ -140,7 +140,7 @@ AAPS намагатиметься досягти 160 мг/дл або 8,9 ммо
 
 - **перемикачами ТЦ у діалозі «Вуглеводи»** — див. [нижче](#TempTargets-carbs-dialog),
 - **кнопкою шаблону на [панелі швидкого запуску](QuickLaunch.md)** — категорія *Шаблони тимчасових цілей* у *Налаштувати швидкий запуск* пропонує кнопку для кожного вашого шаблону, яка працює одним дотиком,
-- з **годинника з Wear OS** (пункт меню або плитка **Тимчасова ціль**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - зі спареного **клієнта** — див. [Керування «основний телефон ↔ клієнт»](../RemoteFeatures/ClientMasterControl.md),
 - як частину **[сцени](Scenes.md)** (дія *Тимчасова ціль*), або
 - правилом **Автоматизації** (*Запустити тимчасову ціль* / *Скасувати тимчасову ціль*).

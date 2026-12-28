@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Постоянно включенный экран.** В режиме постоянно включенного экрана показаны время и тот же круг ГК, более тусклый, со значением белым цветом. Два переключателя в редакторе циферблата показывают или скрывают остальные части: **Постоянно включенный экран: IOB и COB** и **Постоянно включенный экран: инсулин сейчас**. Оба включены по умолчанию. Боковые полосы не показаны в режиме постоянно включенного экрана. Возраст показания увеличивается сам, в том числе пока часы спят.
 

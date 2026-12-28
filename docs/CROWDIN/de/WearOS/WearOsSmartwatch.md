@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Always-on-Display.** Das Always-on-Display zeigt die Uhrzeit und denselben BZ-Kreis, gedimmt, mit dem Messwert in Weiß. Zwei Schalter im Watchface-Editor blenden die anderen Teile ein oder aus: **Always-on: IOB und COB** (Always-on: IOB and COB) und **Always-on: Insulin jetzt** (Always-on: insulin now). Beide sind standardmäßig eingeschaltet. Die Seitenbalken werden auf dem Always-on-Display nicht angezeigt. Das Alter des Messwerts zählt von selbst hoch, auch während die Smartwatch schläft.
 

@@ -74,10 +74,11 @@ UpdateAaps3204.md
 **Νέα**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Watchface Επισκόπησης](#wearos-overview-watchface): ένα απλό watchface που μοιάζει με την επισκόπηση στο τηλέφωνο
-  - Τα watchface είναι κάρτες με προεπισκόπηση στην οθόνη **Wear** του τηλεφώνου ([το watchface που εγκαθιστά το AAPS](#wearos-aaps-v4-watchface))
-  - Νέα επιπλοκή **Δεξαμενή** ([Επιπλοκές](#Watchfaces-complications))
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
   - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
 
 **Τροποποίηση**
 

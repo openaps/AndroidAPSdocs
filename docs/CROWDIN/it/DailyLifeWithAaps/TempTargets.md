@@ -140,7 +140,7 @@ Un target temporaneo si può impostare anche senza aprire questa schermata:
 
 - con gli **interruttori TT nella finestra CHO**: vedi [sotto](#TempTargets-carbs-dialog),
 - con un **pulsante preset nella [barra QuickLaunch](QuickLaunch.md)**: la categoria *Preimpostazioni target temporaneo* in *Configura Avvio Rapido* offre un pulsante a un tocco per ognuno dei tuoi preset,
-- da un **orologio Wear OS** (la voce di menu o il riquadro **Target Temporaneo**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - da un **client** accoppiato: vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md),
 - come parte di una **[scena](Scenes.md)** (l'azione *Target temporaneo*), oppure
 - da una regola di **Automazione** (*Avvia target temporaneo* / *Ferma target temporaneo*).

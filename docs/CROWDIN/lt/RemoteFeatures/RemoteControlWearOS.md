@@ -205,8 +205,8 @@ AAPS teikia toliau išvardytus ekrano elementus. „Atidaro“ – tai, ką atli
 
 * **Valandinė bazė** (`SHORT TEXT`, atidaro *Meniu*): dabartinė valandinė bazė.
 * **VB & AIO** (`SHORT TEXT`, atidaro *Meniu*): pirmoje eilutėje aktyvus insulinas, antroje – valandinė bazė.
-* **VB & tikslas** (`SHORT TEXT`, atidaro *Laikinas tikslas*): pirmoje eilutėje tikslas, o kai veikia laikinas tikslas, ir likęs laikas, antroje – valandinė bazė.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **VB, AAO & AIO** (`SHORT TEXT`, atidaro *Meniu*): pirmoje eilutėje valandinė bazė, antroje – aktyvūs angliavandeniai ir aktyvus insulinas.
 
 **Ciklas ir telefonas**
@@ -218,6 +218,27 @@ AAPS teikia toliau išvardytus ekrano elementus. „Atidaro“ – tai, ką atli
 **Veikimo režimas** pasirinkimų sąrašas, atidarytas iš ekrano elemento, pagrindinio meniu arba plytelės Veikimo režimas:
 
 ![Veikimo režimo pasirinkimų sąrašas su režimais, į kuriuos galite perjungti](../images/wearos/running_mode_picker.png)
+
+(WearOsSmartwatch-temp-target-picker)=
+
+### Temp Target picker
+
+{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+
+| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+
+* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
+* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
+* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
+* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+
+The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -283,14 +304,14 @@ Sparčiosios nuorodos į **AAPS** laikrodžio programėlės langus. Plytelės nu
 * **Insulinas**: bolusas, įvedamas vienetais
 * **AV**: angliavandeniai, taip pat ištęsti angliavandeniai. Priimamas ir **neigiamas** kiekis, iki jūsų dabartinių AAO, kad galėtumėte pataisyti anksčiau įvestus angliavandenius. Pašalinti angliavandeniai rodomi laikrodžio KG grafike.
 * **i-AV**: ištęsti angliavandeniai
-* **LaikinasTikslas**: laikinas tikslas su pasirinktu tikslu ir trukme
+* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
 * **Profilio keitimas**: profilio keitimas su procentu, laiko perstūmimu ir trukme
 
 ![Plytelės Veiksmai nustatymai: po vieną įrašą kiekvienai vietai](../images/wearos/tiles/tile_settings_actions.png)
 
 Langai, kuriuos atidaro mygtukai. Braukite iš dešinės į kairę, kad pereitumėte į kitą lango puslapį, ir paskutiniame puslapyje bakstelėkite varnelę, kad išsiųstumėte užklausą į telefoną:
 
-| Terap                                                                                 | Insulinas                                                       | Angliavandeniai                                                     | iAV                                                        | LaikinasTikslas                                                                             | Profilio keitimas                                                              |
+| Terap                                                                                 | Insulinas                                                       | Angliavandeniai                                                     | iAV                                                        | Custom temp target                                                                          | Profilio keitimas                                                              |
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | ![Terapijos langas, insulino puslapis](../images/wearos/dialogs/dialog_treatment.png) | ![Insulino langas](../images/wearos/dialogs/dialog_insulin.png) | ![Angliavandenių langas](../images/wearos/dialogs/dialog_carbs.png) | ![i-AV langas](../images/wearos/dialogs/dialog_ecarbs.png) | ![Laikino tikslo langas, trukmės puslapis](../images/wearos/dialogs/dialog_temp_target.png) | ![Profilio keitimo langas](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -308,7 +329,9 @@ Laikini tikslai iš telefono ruošinių. Kiekvieno ruošinio trukmę ir tikslą 
 * **Valgis**: netrukus valgysiu – žemesnis tikslas, kad valgant būtų daugiau aktyvaus insulino
 * **Hipo**: aukštesnis tikslas gydant hipoglikemiją
 * **Rankiniu būdu**: pasirinktas tikslas ir trukmė
-* **Atšaukti**: sustabdo veikiantį laikiną tikslą. Mygtukas rodomas tik tada, kai veikia laikinas tikslas.
+* **Cancel**: stops the running temporary target
+* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
+* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
 
 ### Plytelė Greitasis vedlys
 

@@ -140,7 +140,7 @@ AAPS는 1시간 동안 160 mg/dL 또는 8.9 mmol/L에 도달하려고 합니다
 
 - **탄수화물 대화 상자의 임시 목표 스위치**로 — [아래](#TempTargets-carbs-dialog) 참조,
 - **[QuickLaunch 툴바](QuickLaunch.md)의 프리셋 버튼**으로 — *QuickLaunch 설정*의 *임시 목표 프리셋* 범주에서 각 프리셋의 한 번 탭 버튼을 추가할 수 있습니다,
-- **Wear OS 워치**에서(**임시 목표** 메뉴 항목 / 타일),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - 페어링된 **클라이언트**에서 — [마스터 ↔ 클라이언트 제어](../RemoteFeatures/ClientMasterControl.md) 참조,
 - **[장면](Scenes.md)**의 일부로(*임시 목표* 동작), 또는
 - **자동화** 규칙으로(*임시 목표 시작* / *임시 목표 중지*).
