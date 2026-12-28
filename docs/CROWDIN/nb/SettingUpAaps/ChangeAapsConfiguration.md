@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # Endre AAPS-konfigurasjonen din
 
 Når du har fullført **[Oppsettveiviseren i AAPS](../SettingUpAaps/SetupWizard.md)**, trenger du ikke kjøre hele veiviseren på nytt hvis du bare vil endre deler av **AAPS**-konfigurasjonen din.
