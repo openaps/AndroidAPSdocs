@@ -1,4 +1,6 @@
-# Rakentaminen komentorivillä (CLI)
+(build-instructions-for-the-command-line)=
+
+# Rakentaminen komentorivillä
 
 ```{admonition} For users familiar with the command-line and git
 :class: note
