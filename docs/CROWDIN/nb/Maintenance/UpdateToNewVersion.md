@@ -11,7 +11,7 @@
 - Den nye versjonen blir også kunngjort på Facebook når den gis ut.
 - Etter utgivelsen bør du lese [Versjonsnotater](ReleaseNotes.md) nøye og avklare eventuelle spørsmål med fellesskapet på Facebook eller Discord før du går videre med oppdateringen.
 - Oppdaterer du fra **AAPS** 3.x? Les [Hva er endret i AAPS v4](V4Changes.md) først: der finner du funksjonene som er flyttet, har fått nytt navn eller er fjernet.
-- Ikke glem å [eksportere innstillingene dine](ExportImportSettings.md). Når du importerer dem igjen etter oppdateringen, velger du om pumpeinnstillingene også skal erstattes.
+- Ikke glem å [eksportere innstillingene dine](ExportImportSettings.md). Hvis du må importere dem igjen etter oppdateringen (for eksempel etter en ny installasjon med en ny keystore-fil), velger du om pumpeinnstillingene også skal erstattes.
 
 ## Oppdatere AAPS med nettleserbygg
 
@@ -37,7 +37,7 @@ Disse stegene er de samme for alle byggemetoder. Sjekk i [Versjonsnotater](../Ma
 Etter at du har installert den nye APK-filen:
 
 - du kan kontrollere versjonen av **AAPS** på telefonen ved å åpne **menyen** (☰) øverst til venstre og deretter **Om** (som på skjermbildet nedenfor). Du kan se hvilken versjon av **AAPS** du har;
-- sørg for at du har importert innstillingene dine; og
+- hvis du måtte avinstallere **AAPS** først, sørg for at du har importert innstillingene dine; og
 - sjekk innstillingene i **AAPS** under **Innstillinger** og pass på at de fortsatt er riktige.
 
 ![Om-dialogen med den installerte AAPS-versjonen](../images/update/about_dialog_version.png)
