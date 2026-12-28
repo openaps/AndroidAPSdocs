@@ -99,10 +99,10 @@
 
 Какво показва:
 
-- **Кръгчето с КЗ** от главния екран: стойността на кръвната захар, делтата, възрастта на измерването и тенденцията. Стрелката на текущия режим и знакът за SMB са върху пръстена, както на телефона. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **Кръгчето с КЗ** от главния екран: стойността на кръвната захар, делтата, възрастта на измерването и тенденцията. Стрелката на текущия режим и знакът за SMB са върху пръстена, както на телефона. Знакът за SMB е малък триъгълник. Той е запълнен, когато последното изпълнение на кръга е позволило SMB. Той е само с контур, когато изпълнението на кръга не е позволило SMB, например при висока временна цел. Когато SMB е изключен, няма триъгълник. За причините вижте [триъгълника за SMB](#aaps-screens-smb-triangle) в описанието на главния екран на телефона.
 - **IOB** и **COB** под кръгчето. Въглехидратите, които сте въвели за по-късен час, се показват на мястото на името **COB**, например „32 г по-късно“.
 - **Инсулин сега**: един ред за това какво прави кръгът с инсулина сега. Той показва временния базал в % и последния SMB. Докато кръгът не работи (спрян, разкачена помпа или изключен), той показва оставащото време. За режим без край той показва името на режима.
-- **Две странични ленти** в края на екрана. По подразбиране лявата лента показва батерията на телефона с **AAPS**, а дясната лента показва оставащия инсулин в резервоара. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **Две странични ленти** в края на екрана. По подразбиране лявата лента показва батерията на телефона с **AAPS**, а дясната лента показва оставащия инсулин в резервоара. Можете да промените какво показва всяка лента, например да показва целта ви, вижте [Странични ленти](#wearos-overview-watchface-side-bars).
 
 Докосване отваря съответния екран на приложението за часовника:
 
@@ -120,27 +120,27 @@
 
 **Странични ленти.** Натиснете продължително циферблата, докоснете **Персонализиране** (Customize) и изберете източник на данни за **Вляво от кръгчето** и **Вдясно от кръгчето**. Могат да се променят само двете странични ленти. Останалите части на циферблата са фиксирани.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Страничната лента има икона над лентата и стойност под нея. Тези източници на данни са подходящи за странична лента:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Качване/батерия на телефон** и **Резервоар** от **AAPS**. Те са избрани по подразбиране.
+- **Цел** от **AAPS**: вашата цел или временната цел и оставащото ѝ време.
+- Източници на данни от часовника и от други приложения, например батерията на часовника, стъпки или сърдечен ритъм.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+Лентата се запълва, когато източникът на данни изпраща стойност с диапазон или с целева стойност, например стъпките към дневната ви цел. Източник на данни, който изпраща само текст, показва иконата и стойността си, без лента. Докосване на странична лента отваря екрана на нейния източник на данни. За източниците на данни от **AAPS** вижте [Усложнения](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Цел в странична лента.** Изберете **Цел**, за да виждате целта си на циферблата.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Няма временна цел                                                                                            | Тече временна цел                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Циферблат с общ преглед с целта в дясната странична лента](../images/wearos/overview_watchface_target.png) | ![Циферблат с общ преглед с временна цел в дясната странична лента](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Няма временна цел:** иконата на целта е над лентата, а целта ви е под нея. Лентата е празна.
+- **Тече временна цел:** оставащото време е над лентата, на мястото на иконата. Временната цел е под лентата. Лентата показва колко време остава: тя е пълна в началото и празна в края.
+- **Временна цел без край**, например от [сценарий](#scenes) без продължителност: лентата е пълна и не се показва време.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+На втората снимка триъгълникът за SMB е само с контур. Временната цел е висока и **Използвай SMB с високи цели** е изключено, затова кръгът не подава SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Докато **Контрол от часовник** е изключен на телефона, то отваря главното меню.
 
 **Режим „винаги включен“.** В режим „винаги включен“ се показват часът и същото кръгче с КЗ, по-затъмнено, със стойността в бяло. Два превключвателя в редактора на циферблата показват или скриват останалите части: **Винаги включен: IOB и COB** и **Винаги включен: инсулин сега**. И двата са включени по подразбиране. Страничните ленти не се показват в режим „винаги включен“. Възрастта на измерването се увеличава сама, също и докато часовникът спи.
 
