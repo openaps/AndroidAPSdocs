@@ -117,6 +117,8 @@ If you set your own pairing password (recommended for your safety), store it som
 
 ### Pump screen after pairing
 
+{changed}`4.0.2`
+
 Once the pump is paired, the pump screen shows these buttons:
 
 * **Refresh**: reads the state and the history of the pump now.
