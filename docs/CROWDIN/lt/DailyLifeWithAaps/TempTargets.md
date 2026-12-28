@@ -140,7 +140,7 @@ Laikiną tikslą galima nustatyti ir neatidarius šio ekrano:
 
 - naudojant **LT jungiklius lange Angliavandeniai** – žr. [toliau](#TempTargets-carbs-dialog),
 - naudojant **ruošinio mygtuką [QuickLaunch įrankių juostoje](QuickLaunch.md)** – parinkties *Konfigūruoti QuickLaunch* kategorijoje *Laikino tikslo ruošiniai* kiekvienam jūsų ruošiniui yra mygtukas, kuriuo jį paleisite vienu bakstelėjimu,
-- naudojant **Wear OS laikrodį** (meniu elementą arba plytelę **Laikinas tikslas**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - iš susieto **kliento** – žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md),
 - kaip **[scenarijaus](Scenes.md)** dalį (veiksmas *Laikinas tikslas*) arba
 - naudojant taisyklę skiltyje **Automatizacija** (veiksmai *Pradėti laikiną tikslą* / *Sustabdyti laikiną tikslą*).
