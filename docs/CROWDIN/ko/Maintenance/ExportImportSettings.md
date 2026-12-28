@@ -107,9 +107,9 @@ AAPS 설정을 파일로 내보내 두면 특정 시점의 구성으로 복원�
 (ExportImportSettings-Automating-Settings-Export)=
 ### 설정 내보내기 자동화
 
-설정 내보내기를 자동화하려면 [(**자동화 참조**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) [**설정** > **정비**](#preferences-maintenance-settings)를 열고 **자동 설정 내보내기**를 펼친 다음 **자동 설정 내보내기 활성화**를 켜십시오.
+설정 내보내기를 자동화하려면 [(**자동화 참조**)](#automating-preference-settings-export) [**설정** > **정비**](#preferences-maintenance-settings)를 열고 **자동 설정 내보내기**를 펼친 다음 **자동 설정 내보내기 활성화**를 켜십시오.
 
-이제 [자동화](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export)를 설정하여 정기적으로(_예:_ 매주) 또는 Pod 교체 후에 설정을 내보낼 수 있습니다.
+이제 [자동화](#automating-preference-settings-export)를 설정하여 정기적으로(_예:_ 매주) 또는 Pod 교체 후에 설정을 내보낼 수 있습니다.
 
 _**참고:** 설정을 가져올 때는 항상 AAPS 마스터 비밀번호를 입력해야 합니다!_
 
@@ -189,6 +189,20 @@ _같은 키 저장소로 빌드한 APK로 **AAPS**를 업데이트하는 경우�
 14. 튜브 없는 펌프(Omnipod, Medtrum) 사용자만 해당 - **펌프 설정도 교체**를 체크했는데 **설정**을 현재 사용 중인 같은 Pod에서 백업하지 않았다면, 인슐린 주입을 시작하려면 새 Pod를 시작해야 합니다.
 
 **문제 해결:** **AAPS** 메인 화면에서 활성 프로파일을 설정할 수 없으면, 왼쪽 위의 **메뉴**(☰) > **구성** > **펌프** > **가상 펌프**로 전환 > 그런 다음 원래 펌프 종류로 다시 전환하십시오
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### AAPS 3.x의 설정 파일 가져오기
+
+**AAPS** 3.3 또는 3.4에서 내보낸 설정 파일도 같은 단계로 가져올 수 있습니다. 파일은 암호화된 내보내기 파일(마스터 비밀번호로 보호됨)이어야 합니다.
+
+- 파일 목록에서 **AAPS**는 이 파일이 다른 주 버전에서 만든 것이라고 경고합니다. 이는 정상입니다. 가져온 후에 설정을 확인하십시오.
+- **AAPS** v4에서 이름이 바뀐 설정은 **확인**을 누를 때 변환됩니다. 그 전에는 아무것도 변경되지 않습니다.
+- **가져온 설정을 적용하시겠습니까?** 화면에 표시되는 설정의 수는 실제로 변경되는 설정의 수보다 적을 수 있습니다.
+- 프로파일, **구성**에서 선택한 플러그인, 목표(Objectives) 진행 상태, 루프 실행 모드를 가져옵니다. **동적 ISF** 플러그인을 사용했다면 **AAPS**가 **SMB**를 선택하고 **동적 ISF**를 켭니다.
+- 인슐린은 가져오지 않습니다. 가져온 후에 **관리 → 인슐린 설정**에서 **활성**으로 표시된 인슐린을 확인하십시오. [사용 중인 인슐린은 편집할 수 없습니다](#v4changes-active-insulin)를 참조하십시오.
+- **AAPS** 3.3의 파일에는 이전 Tidepool 로그인 정보가 아직 들어 있습니다. 이 정보는 삭제되므로 다시 [Tidepool에 로그인](../SettingUpAaps/Tidepool.md)해야 합니다.
+- Nightscout, xDrip+ 또는 Tidepool과의 동기화가 어디까지 진행되었는지와 같이 이 휴대폰에만 해당하는 설정은 절대 가져오지 않습니다. 이 버전의 **AAPS**가 알지 못하는 설정은 건너뜁니다.
 
 ### Dana RS 사용자를 위한 참고 사항
 
