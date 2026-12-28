@@ -84,21 +84,21 @@
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Це такий самий трикутник, як у SMB на графіку:
+{bdg-info}`AAPS 4.0.2+` У закритій петлі маленький трикутник біля нижнього кінця стрілки навколо кола ГК показує стан [SMB](#Open-APS-features-super-micro-bolus-smb). Це такий самий трикутник, як у SMB на графіку:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **заповнений** трикутник: SMB увімкнено, і останній запуск петлі його дозволив. Трикутник заповнений і тоді, коли петля не дала SMB, бо інсулін не був потрібен.
+* **контурний** трикутник: SMB увімкнено у ваших налаштуваннях, але останній запуск петлі його не дозволив
+* **немає** трикутника: SMB вимкнено або алгоритм не має SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Трикутник показує, що вирішив останній запуск петлі, тому він може змінюватися з кожним запуском. Ось приклади, чому запуск петлі не дозволяє SMB:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* висока тимчасова ціль, коли [Увімкнути SMB з високою тимчасовою ціллю](#Open-APS-features-enable-smb-with-high-temp-targets) вимкнено
+* жодне з налаштувань **Увімкнути SMB** зараз не діє, наприклад немає активних вуглеводів, а [Увімкнути SMB завжди](#Open-APS-features-enable-smb-always) вимкнено
+* ваша ГК низька або прогноз опускається занадто низько
+* ваша ГК зростає дуже швидко, більш ніж на 20% від свого значення за 5 хвилин
+* завдання ще не виконане або помпа не може подавати SMB
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Трикутник також контурний, якщо петля не запускалася протягом останніх 10 хвилин. Спарений **AAPSClient** і [циферблат «Огляд»](#wearos-overview-watchface) показують такий самий трикутник, як основний телефон.
 
 Торкніться **кола ГК** або робочого режиму на початку плашки, щоб відкрити діалог петлі. Вміст діалогу залежить від поточного стану:
 
