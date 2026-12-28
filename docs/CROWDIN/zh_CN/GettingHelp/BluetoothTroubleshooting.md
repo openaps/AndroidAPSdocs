@@ -1,6 +1,8 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
-# 蓝牙相关问题
+(bluetooth-related-issues)=
+
+# 蓝牙故障排除
 
 部分用户遇到了与蓝牙相关的问题，例如 Omnipod DASH 激活失败、Medtrum Nano 连接问题以及其他 Pod 错误。这些问题很多可以归结为以下几个原因。
 
