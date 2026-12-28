@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # AAPS konfigūracijos keitimas
 
 Kai baigsite **[Sąrankos vedlį](../SettingUpAaps/SetupWizard.md)**, nereikia vėl eiti per visą vedlį, jei norite pakeisti tik dalį **AAPS** konfigūracijos.
