@@ -140,7 +140,7 @@ Stolpen fylles når datakilden sender en verdi med et område eller et mål, for
 
 I det andre bildet er SMB-trekanten bare et omriss. Det midlertidige målet er høyt og **Aktiver SMB ved høyt midlertidig mål** er av, så loopen gir ingen SMB.
 
-Et trykk på denne sidestolpen åpner _Midlertidig mål_. Når **Styr fra klokke** er av på telefonen, åpner den hovedmenyen.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Når **Styr fra klokke** er av på telefonen, åpner den hovedmenyen.
 
 **Alltid på-skjerm.** Alltid på-skjermen viser klokkeslettet og den samme BS-sirkelen, svakere, med målingen i hvitt. To brytere i redigeringsverktøyet for urskiver viser eller skjuler de andre delene: **Alltid på: IOB og COB** og **Alltid på: insulin nå**. Begge er på som standard. Sidestolpene vises ikke på alltid på-skjermen. Alderen på målingen teller oppover av seg selv, også mens klokken er i hvilemodus.
 
