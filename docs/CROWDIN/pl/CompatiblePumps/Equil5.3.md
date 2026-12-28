@@ -53,7 +53,9 @@ Ustawienia Equil otworzysz przyciskiem **Ustawienia** na karcie **Equil** albo i
 * **Alarm słabej baterii**: ostrzega, gdy bateria pompy jest słaba.
 * **Alarm niskiego poziomu zbiornika**: ostrzega, gdy w zbiorniku jest mało insuliny.
 * **Sygnał dźwiękowy**: jak pompa Cię ostrzega: **Wycisz**, **Tylko wibracje**, **Tylko dźwięk** lub **Wibracje i dźwięk**.
-* **Prędkość podawania bolusa**: jak szybko podawany jest bolus: **1.5 U/min (standardowa)**, **3 U/min**, **6 U/min** lub **12 U/min**. Szybszy bolus może powodować więcej alarmów zatkania.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Wybór prędkości bolusa w ustawieniach Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Gdy pompa jest sparowana, ekran pompy pokazuje te przyciski:
 * **Wstrzymaj** / **Wznów podawanie**: zatrzymuje lub ponownie uruchamia podawanie insuliny.
 * **Zmień zbiornik**: prowadzi Cię przez odłączenie pompy, założenie nowego zbiornika (i w razie potrzeby nowej baterii), wypełnienie i ponowne przymocowanie. Pierwszy krok pyta: *Czy założysz też nowy zestaw infuzyjny (podstawkę i kaniulę)?*
   * **Tak, nowy zestaw infuzyjny**: wybierasz miejsce, kaniula jest wypełniana, a **AAPS** zapisuje zmianę insuliny i zmianę kaniuli.
-  * **Nie, tylko zbiornik lub baterię**: kaniula nie jest wypełniana, a **AAPS** zapisuje tylko zmianę insuliny.
+  * **Nie, tylko zbiornik lub baterię**: kaniula nie jest wypełniana, a **AAPS** zapisuje tylko zmianę insuliny. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   Po zmianie zbiornika poziom baterii pokazuje **-**, dopóki **AAPS** nie odczyta go ponownie z pompy.
 
