@@ -11,7 +11,7 @@
 - La nueva versión también se anunciará en Facebook en el momento de su publicación.
 - Tras la publicación, lee con detalle las [notas de la versión](ReleaseNotes.md) y aclara cualquier duda con la comunidad en Facebook o Discord antes de hacer la actualización.
 - ¿Actualizas desde **AAPS** 3.x? Lee primero [Qué cambió en AAPS v4](V4Changes.md): ahí están las funciones que se movieron, cambiaron de nombre o se eliminaron.
-- No olvides [exportar tus ajustes](ExportImportSettings.md). Cuando los vuelvas a importar después de actualizar, eliges si también se reemplazan los ajustes de la bomba.
+- No olvides [exportar tus ajustes](ExportImportSettings.md). Si tienes que volver a importarlos después de actualizar (por ejemplo, después de reinstalar con un nuevo almacén de claves), eliges si también se reemplazan los ajustes de la bomba.
 
 ## Actualizar AAPS con la compilación en el navegador
 
@@ -37,7 +37,7 @@ Estos pasos son los mismos para todos los métodos de compilación. Consulta en 
 Después de instalar el nuevo APK:
 
 - puedes comprobar la versión de **AAPS** en tu teléfono abriendo el **menú** (☰) arriba a la izquierda y luego **Acerca de** (como en la captura de pantalla de abajo). Puedes ver la versión actual de **AAPS**;
-- asegúrate de que has importado tus ajustes; y
+- si tuviste que desinstalar **AAPS** primero, asegúrate de que has importado tus ajustes; y
 - revisa los ajustes de **AAPS** en **Ajustes** y asegúrate de que siguen siendo correctos.
 
 ![Diálogo «Acerca de» con la versión de AAPS instalada](../images/update/about_dialog_version.png)
