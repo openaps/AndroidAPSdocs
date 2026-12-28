@@ -16,7 +16,7 @@ I stedet for å endre flere ting for hånd hver gang en situasjon gjentar seg, s
 
 - **Profilbytte** — bytt profil og/eller skaler den i prosent (f.eks. 70 %).
 - **Midlertidig mål** — sett et midlertidig mål (f.eks. *Aktivitet*, *Spise snart* eller en egen verdi).
-- **SMB av/på** — aktiver eller deaktiver super-mikro-boluser mens scenen er aktiv.
+- **SMB av/på** – slå supermikroboluser (SMB) på eller av mens scenen er aktiv. Scenen endrer ikke innstillingen **Aktiver SMB**: mens scenen kjører, er det den som bestemmer, og innstillingen gjelder igjen når scenen avsluttes.
 - **Loop-modus** — endre kjøremodus (f.eks. til en mer forsiktig modus).
 - **Merknad i helseportalen** — registrer en hendelse (f.eks. *Trening*, *Sykdom*) slik at den vises på grafen og i Nightscout.
 
@@ -63,7 +63,7 @@ Gå gjennom stegene med **Neste**/**Tilbake**: *Profilbytte*, *Midlertidig mål*
 
 Hvert steg starter med en kort forklaring på hva handlingen gjør. Stegene ser slik ut, her med malen *Trening*:
 
-**Midlertidig mål** — velg ett av dine forhåndsinnstilte midlertidige mål:
+**Midlertidig mål** – skriv inn målverdien. Knappene **Hent mål fra** under den kopierer målet fra et av dine forhåndsinnstilte midlertidige mål. Scenen beholder sin egen verdi: hvis du endrer forhåndsinnstillingen senere, endres ikke scenen.
 
 ![Steget Midlertidig mål](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ En scene uten oppfølgingsscene ber deg bare om å bekrefte:
 
 Når en scene avsluttes, **tilbakestilles** endringene den gjorde (for eksempel profilbyttet og det midlertidige målet den startet). Dialogen **Avslutt scene** viser hva som blir angret, for eksempel *Avbryt midlertidig mål*, *Omgjør profilbytte*, *Aktiver SMB igjen* eller *Avbryt overstyring av kjøremodus*. Oppføringer i helseportalen som scenen har laget, blir værende: dialogen sier da *Oppføringer i helseportal vil ikke bli tilbakestilt*. Bekreftelsen spør *Avslutte scene «...» og tilbakestille endringer?* og viser hva som blir angret, én linje per endring: for eksempel *Avbryt midlertidig mål*, *Omgjør profilbytte*, *Aktiver SMB igjen* eller *Avbryt overstyring av kjøremodus*. Merknader i helseportalen blir værende: listen slutter da med *Oppføringer i helseportal vil ikke bli tilbakestilt*. Du får den samme bekreftelsen enten du avslutter scenen fra banneret på hovedskjermen eller fra skjermen Scener.
 
-Mens en scene er aktiv, har profilen og målet på hovedskjermen et lite sceneikon når det var scenen som satte dem. Arket **Scener** i navigasjonslinjen nederst er fortsatt tilgjengelig for å starte en annen scene:
+Mens en scene er aktiv, er arket **Scener** i navigasjonslinjen nederst fortsatt tilgjengelig for å starte en annen scene:
 
 ![Arket Scener mens en scene er aktiv](../images/v4/Scenes/scenes_sheet_active.png)
 
 Når varigheten går ut av seg selv, tilbakestilles endringene med en gang, og banneret endres til **Scene avsluttet** med en **Forkast**-knapp. Å forkaste fjerner bare banneret fra skjermen — selve scenen er allerede over, så automasjonsregler og en oppfølgingsscene fortsetter uten å vente på det.
+
+(scenes-change-running)=
+### Endre scenen som kjører
+
+Du trenger ikke å avslutte en scene for å justere den. Mens en scene kjører, viser et kort øverst i arket **Scener** hva den gjør nå: **profilprosenten**, **målet**, **SMB** og **sluttidspunktet**. For å åpne arket trykker du på **Scener** i navigasjonslinjen nederst eller på scenebanneret på hovedskjermen.
+
+- Endre en verdi med **−** og **+**. Profilprosenten endres i trinn på 5. En endret verdi vises i aksentfargen.
+- Trykk på **Bruk**. Som når du starter en scene, får du en bekreftelse som viser endringen før noe utføres.
+- **Avslutt** avslutter scenen.
+
+En verdi som scenen ikke angir, viser det som gjelder nå. Hvis du endrer den, blir den en del av scenen og avsluttes sammen med den. En scene uten slutt viser *Til du avslutter den*: slutten kan ikke flyttes. Når du endrer slutten, sendes det ikke noe nytt til pumpen. En oppfølgingsscene flyttes med til den nye slutten.
+
+(scenes-ongoing)=
+### Scenen Pågående
+
+Når ingen scene kjører, har kortet øverst i arket **Scener** navnet **Pågående** (*Endre profilprosenten, målet eller SMB for en stund*). Trykk på det for å åpne det, angi verdiene du vil ha og sluttidspunktet, og trykk deretter på **Start**. Dette starter en scene som bare består av disse verdiene:
+
+- Den lagres ikke i listen over scenene dine.
+- Den har alltid en slutt. Kortet foreslår én time fra nå. Flytt slutten slik du trenger.
+- Når den kjører, oppfører den seg som alle andre scener: du kan endre eller avslutte den fra det samme kortet.
+
+På grunn av scenen Pågående vises knappen **Scener** i navigasjonslinjen nederst også når du ikke har laget noen scener.
+
+(scenes-locks)=
+### Dette kan du ikke endre mens en scene kjører
+
+En scene som kjører, styrer det midlertidige målet og profilen, slik at det den har satt, kan angres når den avsluttes. Mens en scene kjører:
+
+- Et **profilbytte** eller et **midlertidig mål** alene avvises, med meldingen *Scenen «…» kjører. Endre det i scenen, eller avslutt scenen først.* Dette er likt fra telefonen, **AAPSClient**, SMS-kommandoer og klokken. Endre verdien i scenen i stedet (se ovenfor), eller avslutt scenen.
+- På hovedskjermen åpner et trykk på profilen eller på målet arket **Scener** i stedet for skjermen Profil eller Midlertidig mål.
+- Et midlertidig mål av typen **Hypo** er alltid tillatt, og det er også alltid tillatt å avslutte det. Mens et midlertidig mål av typen Hypo kjører, åpner målet på hovedskjermen skjermen Midlertidig mål som vanlig.
+- En bolus med det midlertidige målet *Spise snart* blir fortsatt gitt. Bare det midlertidige målet utelates, og bekreftelsen sier *Midlertidig mål ikke satt: scenen «…» kjører*.
+- [Autotune](../AdvancedOptions/Autotune.md) beholder den justerte profilen sin, men venter med profilbyttet til scenen er avsluttet.
+- **Kjøremodus** og innstillingen **Aktiver SMB** er ikke låst. Under **Aktiver SMB** forteller en merknad deg når en scene bestemmer over SMB, for eksempel *Scenen Sport slår av SMB. Denne innstillingen gjelder igjen når scenen avsluttes.* Når en scene slår av SMB, sier loopresultatet *SMB deaktivert av scene …*. En scene kan også slå på SMB, men opplæringsmålene dine, pumpen din, kjøremodusen og maks IOB kan fortsatt hindre SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Når varigheten går ut av seg selv, tilbakestilles endringene med en gang, og b
 En scene trenger ikke å startes for hånd — **Automasjon** kan kjøre den for deg. Når du legger til en handling i en automasjonsregel (**Administrer → Automasjon**), har handlingsvelgeren en kategori **Scener**:
 
 - **Kjør scene** — aktiver en scene når regelens utløsere slår til (for eksempel på et bestemt klokkeslett, når du kommer til et sted, eller når glukose krysser en grense).
+- **Avslutt scene** – avslutt en scene før varigheten er over, for eksempel når du forlater et sted. Den avslutter bare den valgte scenen hvis det er den som kjører nå, og den starter ikke oppfølgingsscenen.
 - **Aktiver scene** / **Deaktiver scene** — gjør en scene tilgjengelig (eller utilgjengelig) uten å aktivere den.
 
 ![Handlingene under «Scener» i handlingsvelgeren i Automasjon](../images/v4/Scenes/automation_scene_action.png)
 
 Automasjon kan også **reagere på** en scene: listen over utløsere har en **Scene**-utløser, så en regel kan kjøre bare mens en bestemt scene er aktiv. Sammen med scenens **avslutningshandling** (tilbakestille, varsle eller gå videre til en annen scene) gjør dette at scener kan starte, følge etter hverandre og avslutte automatisk.
+
+Mens en scene kjører, kjøres ikke automasjonshandlingene som starter eller avbryter et midlertidig mål, bytter profil eller endrer profilprosenten, fordi scenen styrer disse verdiene. Hvis én regel skal kunne bytte fra en scene til den neste, eller sette et midlertidig mål etter en scene, legger du **Avslutt scene** først i regelens liste over handlinger – se [rekkefølgen på handlingene](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ Automasjon kan også **reagere på** en scene: listen over utløsere har en **Sc
 
 Den **aktive scenen synkroniseres** mellom alle de parede enhetene dine — aktiver den på én telefon, og de andre viser den også.
 
-En paret **klient** (**AAPSClient**) kan også aktivere eller avslutte en scene: forespørselen sendes til **hovedenheten**, som lager bekreftelsen og utfører scenen på sin egen tilstand. Se [Hovedenhet ↔ klientstyring](../RemoteFeatures/ClientMasterControl.md) for hvordan det virker.
+En sammenkoblet **klient** (**AAPSClient**) kan også aktivere, endre eller avslutte en scene, og starte scenen Pågående: forespørselen sendes til **hovedenheten**, som lager bekreftelsen og utfører forespørselen på sin egen tilstand. Dette krever [rollen](#client-master-control-roles) *Omsorgsperson* eller høyere, og samme versjon av **AAPS** på begge telefonene. Se [Hovedenhet ↔ klientstyring](../RemoteFeatures/ClientMasterControl.md) for hvordan det virker.
 
 (scenes-from-watch)=
 ### Fra en Wear OS-klokke

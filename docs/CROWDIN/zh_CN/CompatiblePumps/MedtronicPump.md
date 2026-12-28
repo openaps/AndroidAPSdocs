@@ -13,9 +13,10 @@
 
 您可在[OpenAPS文档](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect)或[LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware)中查看如何检查泵的固件版本。
 
-    {contents} 目录
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## AAPS支持的胰岛素泵功能
 

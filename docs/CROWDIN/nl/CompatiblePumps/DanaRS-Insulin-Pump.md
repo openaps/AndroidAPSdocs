@@ -6,9 +6,10 @@
 
 * In de DanaRS/i/i2 pomp wordt "BASAL A" door de app gebruikt. Bestaande gegevens worden overschreven.
 
-    {contents} Inhoudsopgave
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Mogelijkheden van de pomp met AAPS
 

@@ -81,7 +81,7 @@ Saisissez la quantité d'**Insuline** et la **Durée**, puis appuyez sur le bout
 
 Sur la pompe Insight, le bolus étendu n'est *pas disponible* si l'[émulation DBT](#Accu-Chek-Insight-Pump-settings-in-aaps) est utilisée.
 
-Pendant le bolus étendu, la boucle fonctionne en mode **Boucle Ouverte** (l'icône de la boucle sur l'écran principal change), et la boucle fermée est réactivée automatiquement à la fin du bolus étendu :
+Pendant que le bolus étendu est en cours, la boucle fonctionne en mode **Boucle Ouverte** (l'écran principal affiche **Boucle Ouverte** dans la pilule de profil, et la flèche autour du cercle de glycémie devient bleue), et la boucle fermée est réactivée automatiquement quand le bolus étendu se termine :
 
 ![Icône Boucle Ouverte sur l'écran principal pendant un bolus étendu](../images/extended_bolus_main_screen.png)
 

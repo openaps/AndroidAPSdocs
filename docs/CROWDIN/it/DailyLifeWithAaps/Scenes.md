@@ -16,7 +16,7 @@ Invece di cambiare più cose a mano ogni volta che si presenta una situazione ri
 
 - **Cambio profilo**: cambia profilo e/o lo scala in percentuale (ad es. 70 %).
 - **Target temporaneo**: imposta un target temporaneo (ad es. *Attività*, *Pasto a breve*, oppure un valore personalizzato).
-- **SMB on/off**: abilita o disabilita i super-micro-boli mentre la scena è attiva.
+- **SMB attivati/disattivati** — attiva o disattiva i super-micro-boli mentre la scena è attiva. La scena non cambia la tua impostazione **Abilita SMB**: mentre è in esecuzione decide la scena, e l'impostazione vale di nuovo quando la scena termina.
 - **Modalità del loop**: cambia la modalità di esecuzione (ad es. con una modalità più prudente).
 - **Nota del Careportal**: registra un evento (ad es. *Esercizio fisico*, *Malattia*) che compare nel grafico e in Nightscout.
 
@@ -63,7 +63,7 @@ Scorri i passi con **Avanti**/**Indietro**: *Cambio profilo*, *Target temporaneo
 
 Ogni passo inizia con una breve spiegazione di cosa fa l'azione. I passi si presentano così, qui con il modello *Esercizio fisico*:
 
-**Target temporaneo**: scegli uno dei tuoi preset di target temporaneo:
+**Target temporaneo** — inserisci il valore del target. I pulsanti **Carica target da** sotto copiano il target di uno dei tuoi preset dei Target Temporanei. La scena mantiene il proprio valore: se cambi il preset più tardi, la scena non cambia.
 
 ![Il passo Target temporaneo](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Una scena senza scena successiva ti chiede solo una conferma:
 
 Terminare una scena **annulla** le modifiche che aveva fatto (per esempio il cambio profilo e il target temporaneo che aveva avviato). La finestra **Termina scena** elenca cosa verrà annullato, per esempio *Annulla target temporaneo*, *Ripristina la modifica del profilo*, *Riattiva SMB* o *Annulla la modifica della modalità esecuzione*. Le voci del Careportal create dalla scena restano: in questo caso la finestra dice *Le voci del careportale non verranno ripristinate*. La conferma chiede *Terminare la scena "..." e ripristinare le modifiche?* ed elenca cosa verrà annullato, una riga per ogni modifica: per esempio *Annulla target temporaneo*, *Ripristina la modifica del profilo*, *Riattiva SMB* o *Annulla la modifica della modalità esecuzione*. Le note del Careportal restano: in questo caso l'elenco termina con *Le voci del careportale non verranno ripristinate*. Ottieni la stessa conferma sia che termini la scena dal banner nella schermata principale, sia dalla schermata Scene.
 
-Mentre una scena è attiva, il profilo e il target nella schermata principale mostrano una piccola icona della scena se è stata la scena a impostarli. Il pannello **Scene** della navigazione in basso resta disponibile per avviare un'altra scena:
+Mentre una scena è attiva, il pannello **Scene** della navigazione in basso resta disponibile per avviare un'altra scena:
 
 ![Il pannello Scene mentre una scena è attiva](../images/v4/Scenes/scenes_sheet_active.png)
 
 Quando la durata finisce da sola, le modifiche vengono annullate subito e il banner cambia in **Scena conclusa** con un pulsante **Ignora**. Ignorare cancella solo il banner dallo schermo: la scena è già finita, quindi le regole di automazione e una scena successiva proseguono senza aspettare.
+
+(scenes-change-running)=
+### Modificare la scena in esecuzione
+
+Non devi terminare una scena per regolarla. Mentre una scena è in esecuzione, una scheda in alto nel pannello **Scene** mostra cosa fa ora: la **percentuale del profilo**, il **target**, gli **SMB** e l'ora di **fine**. Per aprire il pannello, tocca **Scene** nella navigazione in basso o tocca il banner della scena nella schermata principale.
+
+- Cambia un valore con **−** e **+**. La percentuale del profilo cambia a passi di 5. Un valore modificato è mostrato nel colore di accento.
+- Tocca **Applica**. Come quando avvii una scena, ricevi una conferma che elenca la modifica prima che venga applicato qualcosa.
+- **Fine** termina la scena.
+
+Un valore che la scena non imposta mostra ciò che vale ora. Se lo cambi, diventa parte della scena e termina con lei. Una scena senza una fine mostra *Fino alla fine*: la sua fine non può essere spostata. Cambiare la fine non invia nulla di nuovo al micro; una scena successiva si sposta con la nuova fine.
+
+(scenes-ongoing)=
+### La scena In corso
+
+Quando nessuna scena è in esecuzione, la scheda in alto nel pannello **Scene** si chiama **In corso** (*Cambia la percentuale del profilo, il target o SMB per un po'*). Toccala per aprirla, imposta i valori che vuoi e l'ora di fine, poi tocca **Avvia**. Questo avvia una scena fatta solo di questi valori:
+
+- Non viene salvata nel tuo elenco di scene.
+- Ha sempre una fine. La scheda propone un'ora a partire da adesso; spostala come ti serve.
+- Una volta avviata, si comporta come qualsiasi altra scena: puoi modificarla o terminarla dalla stessa scheda.
+
+Grazie alla scena In corso, il pulsante **Scene** della navigazione in basso c'è anche quando non hai creato nessuna scena.
+
+(scenes-locks)=
+### Cosa non puoi cambiare mentre una scena è in esecuzione
+
+Una scena in esecuzione gestisce il Target Temporaneo e il profilo, così la sua fine può annullare ciò che ha impostato. Mentre una scena è in esecuzione:
+
+- Un **cambio profilo** o un **Target Temporaneo** fatto a parte viene rifiutato, con il messaggio *Scena "…" è in esecuzione. Modificala nella scena o termina prima la scena.* È lo stesso dal telefono, da **AAPSClient**, dai comandi SMS e dall'orologio. Cambia invece il valore nella scena (vedi sopra), oppure termina la scena.
+- Nella schermata principale, un tocco sul profilo o sul target apre il pannello **Scene** invece della schermata Profilo o Target Temporaneo.
+- Un Target Temporaneo **Ipoglicemia** è sempre consentito, e anche terminarlo. Mentre un Target Temporaneo Ipoglicemia è in corso, il target nella schermata principale apre la schermata Target Temporaneo come al solito.
+- Un bolo con un Target Temporaneo *Pasto a breve* viene comunque erogato. Solo il Target Temporaneo viene tralasciato, e la conferma dice *Target Temporaneo non impostato: scena "…" è in esecuzione*.
+- [Autotune](../AdvancedOptions/Autotune.md) mantiene il suo profilo calcolato, ma aspetta con il cambio profilo finché la scena non è terminata.
+- La **modalità di esecuzione** e l'impostazione **Abilita SMB** non sono bloccate. Sotto **Abilita SMB**, una nota ti dice quando è una scena a decidere gli SMB, per esempio *La scena Sport disabilita l'SMB. Questa impostazione si applica nuovamente alla fine della scena.* Quando una scena disattiva gli SMB, il risultato del loop dice *SMB disattivato dalla scena …*. Una scena può anche attivare gli SMB, ma i tuoi obiettivi, il tuo micro, la modalità di esecuzione e l'IOB massimo possono comunque vietare gli SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Quando la durata finisce da sola, le modifiche vengono annullate subito e il ban
 Una scena non deve per forza essere avviata a mano: può avviarla l'**Automazione** per te. Quando aggiungi un'azione a una regola di automazione (**Gestisci → Automazione**), la selezione delle azioni ha una categoria **Scene**:
 
 - **Esegui scena**: attiva una scena quando scattano i trigger della regola (per esempio a un'ora stabilita, quando arrivi in un posto o quando la glicemia supera una soglia).
+- **Ferma scena** — termina una scena prima che la sua durata finisca, per esempio quando lasci un luogo. Termina la scena selezionata solo se è quella in esecuzione in quel momento, e non avvia la scena successiva.
 - **Abilita scena** / **Disabilita scena**: rendono una scena disponibile (o non disponibile) senza attivarla.
 
 ![Le azioni “Scene” nella selezione delle azioni dell'Automazione](../images/v4/Scenes/automation_scene_action.png)
 
 L'automazione può anche **reagire a** una scena: nell'elenco dei trigger c'è un trigger **Scena**, quindi una regola può essere eseguita solo mentre è attiva una certa scena. Insieme all'**azione finale** di una scena (annullare, notificare o passare a un'altra scena), questo permette alle scene di partire, susseguirsi e finire in automatico.
+
+Mentre una scena è in esecuzione, le azioni di Automazione che avviano o fermano un Target Temporaneo, cambiano il profilo o cambiano la percentuale del profilo non vengono eseguite, perché è la scena a gestire questi valori. Per far passare una sola regola da una scena alla successiva, o impostare un Target Temporaneo dopo una scena, metti **Ferma scena** per prima nell'elenco delle azioni della regola — vedi [l'ordine delle azioni](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ L'automazione può anche **reagire a** una scena: nell'elenco dei trigger c'è u
 
 La **scena attiva in questo momento è sincronizzata** su tutti i tuoi dispositivi accoppiati: la attivi su un telefono e gli altri la mostrano.
 
-Anche un **client** accoppiato (**AAPSClient**) può attivare o terminare una scena: la richiesta viene inviata al **master**, che prepara la conferma e applica la scena nel proprio stato. Vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md) per capire come funziona.
+Anche un **client** accoppiato (**AAPSClient**) può attivare, modificare o terminare una scena e avviare la scena In corso: la richiesta viene inviata al **master**, che prepara la conferma e la applica sul proprio stato. Serve il [ruolo](#client-master-control-roles) *Caregiver* o superiore, e la stessa versione di **AAPS** su entrambi i telefoni. Vedi [Controllo Master ↔ Client](../RemoteFeatures/ClientMasterControl.md) per capire come funziona.
 
 (scenes-from-watch)=
 ### Da un orologio Wear OS

@@ -18,7 +18,15 @@ Diese Anleitung führt Dich durch die Konfiguration der Equil-Insulinpumpe.
 ## Hardware- und Softwareanforderungen
 * **Kompatible Equil-Hardware**
 
-  Derzeit werden Equil 5.3 und 5.4 unterstützt.
+  **AAPS** unterstützt die Pumpen in dieser Tabelle. Beim Koppeln der Pumpe prüft es die Seriennummer und die Firmware-Version:
+
+  | Seriennummer beginnt mit | Firmware       |
+  | ------------------------ | -------------- |
+  | A, D, 0, 1 oder 3        | 5.3 oder höher |
+  | A                        | 2.x            |
+  | 6, 7, 8 oder 9           | 1.0 oder höher |
+
+  Jede andere Pumpe wird beim Koppeln mit der Meldung „*AAPS unterstützt diese Pumpe oder ihre Firmware-Version nicht*“ abgelehnt. Ist eine solche Pumpe bereits gekoppelt, läuft sie weiter. **AAPS** zeigt aber dieselbe Meldung, wenn Du einen Reservoirwechsel startest, und beginnt nicht mit dem Befüllen.
 
 * **AAPS** erstellt und installiert nach der Anleitung [APK erstellen](../SettingUpAaps/BuildingAaps.md)
 

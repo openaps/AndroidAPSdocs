@@ -115,7 +115,7 @@ Početni zaslon klijenta prikazuje istu petlju koju prati:
 ![Početni zaslon AAPSClienta](../images/v4/AapsClient/aapsclient_home.png)
 
 - **GUK, grafovi, aktivni inzulin / aktivni ugljikohidrati i profil** dolaze iz Nightscouta, točno onako kako ih je glavni uređaj prenio.
-- Prikazani **status petlje** je status **glavnog uređaja** (klijent nema vlastitu petlju). Dok klijent ne primi način rada glavnog uređaja iz Nightscouta, oznaka načina rada prikazuje **upitnik** (nepoznato).
+- Prikazani **status petlje** je status **glavnog uređaja** (klijent nema vlastitu petlju). Dok klijent ne primi način rada glavnog uređaja iz Nightscouta, oval profila prikazuje **upitnik** (nepoznato) na mjestu načina rada.
 - **Kartica statusa** prikazuje spremnik i bateriju **praćene pumpe** i bateriju uređaja koji prenosi podatke, preuzete iz statusa uređaja u Nightscoutu – klijent nema pumpu, pa nigdje u aplikaciji nema lokalnog statusa pumpe ni upravljanja pumpom.
 - Donja traka nudi **Tretmani**, **Scene** i **Upravljanje** kada je klijent uparen (prije uparivanja samo **Upravljanje**) – nema kartica za pumpu ni ciljeve.
 

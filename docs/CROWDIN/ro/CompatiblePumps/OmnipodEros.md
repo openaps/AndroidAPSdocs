@@ -155,12 +155,12 @@ Pentru a trece la alt RileyLink (de exemplu un dispozitiv de rezervă), apăsaț
 
     Dacă nu ați activat niciodată un profil, apare mai întâi pasul **Profil necesar**. Selectați profilul care se aplică la activare.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Activați pompa** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Activați pompa** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+    ```
 
 02. Este afișat ecranul **Umplere pompă**. Umpleți o pompă nouă cu suficientă insulină pentru 3 zile și așteptați două semnale sonore. Acestea înseamnă că a fost umplută cantitatea minimă de 80 de unități. Goliți complet seringa de umplere, chiar și după ce auziți cele două semnale sonore. Când calculați cantitatea totală de insulină de care aveți nevoie pentru 3 zile, vă rugăm să luați în considerare faptul că amorsarea pompei va utiliza 12 până la 15 unități. Nu scoateți încă capacul acului pompei.
 
@@ -206,12 +206,12 @@ Pentru a trece la alt RileyLink (de exemplu un dispozitiv de rezervă), apăsaț
 
 11. Se afișează ecranul **Pompă activată**. Verificați dacă canula a fost inserată corect și schimbați pompa dacă credeți că nu a fost. Apăsați **Finalizați**. Felicitări! Acum ați început o nouă sesiune activă de pompă.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Capturile de ecran din pașii 2-11 provin dintr-o versiune mai veche de **AAPS** și pot arăta diferit în **AAPS** 4. Pașii **Selectați insulina** și **Locul de inserție** nu sunt ilustrați.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Capturile de ecran din pașii 2-11 provin dintr-o versiune mai veche de **AAPS** și pot arăta diferit în **AAPS** 4. Pașii **Selectați insulina** și **Locul de inserție** nu sunt ilustrați.
+    ```
 
 12. Reveniți la ecranul pompei Omnipod. Butonul **Activați pompa** este înlocuit de **Dezactivare pompă**, deoarece nu puteți activa o altă pompă fără a dezactiva mai întâi pompa activă.
 
@@ -236,12 +236,12 @@ Pentru a dezactiva o pompă (fie de la expirare, fie de la o defecțiune de pomp
 
 1. Deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**) și apăsați **Dezactivare pompă**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Dezactivare pompă** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Dezactivare pompă** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+   ```
 
 2. Pe ecranul **Dezactivare pompă**, asigurați-vă mai întâi că RileyLink se află în imediata apropiere a pompei, dar nu deasupra ei și nu chiar lângă ea. Apoi apăsați **Următor**. O fereastră întreabă *O pompă dezactivată nu poate fi folosită din nou. Dezactivați această pompă acum?* Apăsați **OK** pentru a începe dezactivarea pompei sau **Anulați** pentru a o păstra. Dezactivarea suspendă toată administrarea de insulină și nu poate fi anulată.
 
@@ -261,21 +261,21 @@ Pentru a dezactiva o pompă (fie de la expirare, fie de la o defecțiune de pomp
 
 5. Apăsați **Finalizați** pentru a reveni la ecranul pompei Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran din pașii 2-5 provin dintr-o versiune mai veche de **AAPS** și pot arăta diferit în **AAPS** 4.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran din pașii 2-5 provin dintr-o versiune mai veche de **AAPS** și pot arăta diferit în **AAPS** 4.
+   ```
 
 6. Pe ecranul pompei Omnipod, verificați dacă **Stare RileyLink** afișează **Conectat** și **Stare pompă** afișează **Nicio pompă activă**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Finalizați** vă readuce direct la ecranul pompei Omnipod; nu există meniul Administrare pompă și nici fila **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Finalizați** vă readuce direct la ecranul pompei Omnipod; nu există meniul Administrare pompă și nici fila **Omnipod (POD)**.
+   ```
 
 ### Suspendarea și reluarea administrării insulinei
 
@@ -291,16 +291,16 @@ Folosiți această comandă pentru a pune pompa activă într-o stare suspendat�
 
 2. Când pompa a suspendat toată administrarea de insulină, **Stare pompă** afișează **Suspendat**, iar butonul **Suspendați** este înlocuit de **Reluați administrarea**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 acești pași se desfășoară pe ecranul pompei Omnipod, nu în fila **Omnipod (POD)**, iar rezultatul apare în **Stare pompă**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 acești pași se desfășoară pe ecranul pompei Omnipod, nu în fila **Omnipod (POD)**, iar rezultatul apare în **Stare pompă**.
+   ```
 
 Dacă comanda eșuează, o fereastră **Avertisment** afișează „Suspendarea administrării a eșuat” împreună cu motivul. Verificați conexiunea RileyLink și încercați din nou.
 
@@ -312,16 +312,16 @@ Utilizați această comandă pentru a instrui pompa activă, aflată în prezent
 
 2. Când comanda reușește, **Stare pompă** afișează din nou **Rulează**, iar butonul **Reluați administrarea** dispare (butonul **Suspendați** apare din nou dacă l-ați activat).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 acești pași se desfășoară pe ecranul pompei Omnipod, nu în fila **Omnipod (POD)**, iar rezultatul apare în **Stare pompă**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 acești pași se desfășoară pe ecranul pompei Omnipod, nu în fila **Omnipod (POD)**, iar rezultatul apare în **Stare pompă**.
+   ```
 
 Dacă comanda eșuează, o fereastră **Avertisment** afișează „Nu s-a reușit reluarea administrării” împreună cu motivul. Verificați conexiunea RileyLink și încercați din nou.
 
@@ -335,30 +335,30 @@ Procesul de mai jos arată cum opriți semnalele sonore ale pompei care încep c
 
 1. Când se atinge timpul de avertizare, pompa emite semnale sonore pentru a vă anunța că va expira în curând și trebuie schimbată. Pe ecranul pompei Omnipod, **Pompa expiră** afișează ora exactă la care expiră pompa (72 de ore după activare); devine **galben** cu 4 ore înainte. **Oprire definitivă pompă** afișează momentul în care pompa nu mai administrează insulină. **Alerte active ale pompei** afișează **Pompa va expira în curând**, iar butonul **Opriți alertele** apare. **AAPS** afișează de asemenea o notificare despre expirarea apropiată a pompei.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 butonul **ACK ALERTS** se numește **Opriți alertele** și se află pe ecranul pompei Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4 butonul **ACK ALERTS** se numește **Opriți alertele** și se află pe ecranul pompei Omnipod.
+   ```
 
 2. Apăsați **Opriți alertele**. RileyLink trimite pompei comanda de a opri semnalele sonore de avertizare privind expirarea.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4 butonul se numește **Opriți alertele**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4 butonul se numește **Opriți alertele**.
+   ```
 
 3. Când alertele sunt oprite, pompa emite două semnale sonore. **Alerte active ale pompei** nu mai afișează avertizarea, butonul **Opriți alertele** dispare, iar pompa încetează semnalele sonore de avertizare privind expirarea.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4 rezultatul apare pe ecranul pompei Omnipod: avertizarea dispare din **Alerte active ale pompei**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Captura de ecran de mai sus provine dintr-o versiune mai veche a **AAPS**. În **AAPS** 4 rezultatul apare pe ecranul pompei Omnipod: avertizarea dispare din **Alerte active ale pompei**.
+   ```
 
 Dacă comanda eșuează (de exemplu RileyLink este în afara razei de comunicare a pompei), o fereastră **Avertisment** afișează „A eșuat oprirea alertelor” împreună cu motivul. Apropiați RileyLink de pompă și încercați din nou.
 
@@ -381,23 +381,23 @@ Această caracteristică este utilă pentru verificarea bolusurilor, a RBT, a mo
 
 1. Deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**) și apăsați **Istoric pompă**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Istoric pompă** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Istoric pompă** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+   ```
 
 2. Ecranul **Istoric pompă** listează toate acțiunile pompei și rezultatele lor, cele mai recente primele, grupate pe zile. În mod implicit este selectat **Toate**. Apăsați unul dintre butoanele de filtrare din partea de sus pentru a afișa doar o categorie. Folosiți săgeata înapoi din stânga sus pentru a reveni la ecranul pompei Omnipod.
 
    > ![Ecranul Istoric pompă cu butoanele de filtrare](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    A doua captură de ecran provine dintr-o versiune mai veche de **AAPS** și poate arăta diferit în **AAPS** 4.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   A doua captură de ecran provine dintr-o versiune mai veche de **AAPS** și poate arăta diferit în **AAPS** 4.
+   ```
 
 ### Vizualizați setările și istoricul RileyLink
 
@@ -438,12 +438,12 @@ Acest ecran afișează informații și starea atât pentru dispozitivul de comun
 
 1. Deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**) și apăsați **Statistici RileyLink**. Fila **Setări** afișează **RileyLink**-ul asociat în prezent și pompa activă (**Dispozitiv**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Această filă listează, cele mai recente primele, fiecare stare sau acțiune a
 
 1. Deschideți ecranul pompei Omnipod (**Gestionați** > **Pompă**), apăsați **Statistici RileyLink** și apoi apăsați fila **Istoric**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Capturile de ecran de mai sus provin dintr-o versiune mai veche de **AAPS**. În **AAPS** 4, **Statistici RileyLink** este un buton pe ecranul pompei Omnipod, nu în meniul **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 

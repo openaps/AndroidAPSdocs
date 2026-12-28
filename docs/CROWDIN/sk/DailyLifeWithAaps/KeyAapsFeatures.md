@@ -48,7 +48,9 @@ Uzavretý okruh pracuje v rámci mnohých bezpečnostných limitov, ktoré si m�
 
 Uzavretý okruh je možný iba vtedy, ak ste v **[Cieli 7](#objectives-objective7)** alebo vyššom a používate podporovanú pumpu.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -180,7 +182,7 @@ Toto nastavenie je dostupné, keď je zapnutá jedna z možností „Použiť dy
 
 ### Povoliť SMB
 
-Povoľte túto možnosť, ak chcete používať funkcie SMB. Ak je vypnutá, nebudú sa podávať žiadne **SMB**.
+Povoľte túto možnosť, ak chcete používať funkcie SMB. Ak je vypnutá, nebudú sa podávať žiadne **SMB**. Kým beží [scéna](Scenes.md), ktorá nastavuje SMB, rozhoduje scéna a poznámka pod týmto nastavením to uvádza; nastavenie začne znova platiť, keď sa scéna skončí.
 
 Po povolení sa sprístupnia nové nastavenia.
 
@@ -311,9 +313,11 @@ Po jeho výbere obsahujú jeho **Nastavenia** nastavenia OpenAPS SMB a navyše s
 - **SMB max rozšírenie rozsahu**: koľkokrát sa smie prekročiť obvyklý limit veľkosti SMB ([maximálny počet minút bazálu](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), predvolene 30 minút). Predvolená hodnota 1 nič nemení; možné je až 5. Túto experimentálnu hodnotu zvyšujte pomaly a opatrne.
 - **Percento prahu IOB**: percento max IOB, nad ktorým sa SMB vypnú.
 
-    {admonition} Iba pre skúsených používateľov
-    :class: danger
-    S predvolenými hodnotami Auto ISF nič nemení. Každá hodnota, ktorú zvýšite, robí **AAPS** agresívnejším. Meňte vždy len jednu hodnotu, po malých krokoch, a výsledok sledujte niekoľko dní. S hodnotou **AutoISF max** nad 2,5 buďte mimoriadne opatrní.
+```{danger}
+**Iba pre skúsených používateľov**
+
+S predvolenými hodnotami Auto ISF nič nemení. Každá hodnota, ktorú zvýšite, robí **AAPS** agresívnejším. Meňte vždy len jednu hodnotu, po malých krokoch, a výsledok sledujte niekoľko dní. S hodnotou **AutoISF max** nad 2,5 buďte mimoriadne opatrní.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

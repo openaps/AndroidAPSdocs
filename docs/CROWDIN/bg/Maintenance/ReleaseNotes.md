@@ -71,6 +71,15 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
 Основният телефон вече не взема лечения, временни цели, промени на профила или промени на текущия режим, въведени в уебсайта на Nightscout или в други приложения. За да правите промени от друг телефон, използвайте свързан [AAPSClient](../RemoteFeatures/ClientMasterControl.md) и включете **Позволи контрол от клиенти** на основния телефон.
 ```
 
+**Ново**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Променено**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
 - Храна @MilosKozak:
   - Храна, която е добавена или променена в Nightscout, идва в AAPS без пълна синхронизация (#5675)
   - Главният телефон качва своите промени в храните в Nightscout. Свързан AAPSClient с роля Болногледач променя храните чрез главния телефон ([Храните се споделят чрез Nightscout](#v4changes-food-sync))
-- [Сценарии](../DailyLifeWithAaps/Scenes.md): процентът на профила на активен сценарий се променя със стъпка 5 @MilosKozak
+- [Сценарии](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Активният сценарий управлява временната цел и профила: те не могат да се променят извън сценария, с изключение на временна цел „Хипогликемия“ ([Какво не можете да променяте, докато е активен сценарий](#scenes-locks))
+  - Активният сценарий може да се променя, докато работи; процентът на профила му се променя със стъпка 5 ([Промяна на активния сценарий](#scenes-change-running))
+  - Картата **Текущ** стартира сценарий със стойности, които задавате за известно време, без да го записва в списъка ви със сценарии ([Сценарият „Текущ“](#scenes-ongoing))
+  - Сценарият пази собствена стойност на целта. **Зареди цел от** копира целта на предварителна настройка за временна цел
+- [Автоматизация](../DailyLifeWithAaps/Automations.md): ново действие **Спри сценарий** @olorinmaia
+- Главен екран @MilosKozak:
+  - Нов блок за статус: текущият режим е нарисуван около кръгчето с КЗ, а полета показват какво прави кръгът с инсулина сега и чувствителността с думи ([Блок за статус](#aaps-screens-profile--target))
+  - Горната лента се скрива при всяко оформление. Бутон за меню и бутон за настройки остават до полето с профила
+  - [Уиджетите](../DailyLifeWithAaps/Widgets.md) **AAPS уиджет** и **AAPS кръг за КЗ** изглеждат като блока за статус на главния екран
+- [Конфигурация](#configuration-v4): по една карта за всяка категория. Докосване на плъгин го отваря, бутонът за смяна го сменя @MilosKozak
+- Настройки: лента съобщава, когато Опростеният режим скрива настройки ([Опростен режим](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS проверява серийния номер и фърмуера на помпата при свързването @MilosKozak
+- Експорт на настройките чрез [Автоматизация](../DailyLifeWithAaps/Automations.md): действието изчаква качването в облака и се проваля, когато избрано място се провали @MilosKozak
+- Профил съветник: при възраст над 18 години се използва профилът за 18 години (#5689) @MilosKozak
 
 **Сътрудници**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Пълен списък с промените: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
 - почистване на тестовете @ryanhaining @MilosKozak
 - над 110 000 нови реда код, 240 000 променени реда, 6884 променени файла
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Важни бележки за използването на v3 спрямо v1 API за Nightscout с AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Важни бележки за използването на v3 спрямо v1 API за Nightscout с AAPS**
 
 v1 е старият протокол за обмен на данни между уеб сайта на NS и сървъра на NS. Той има много ограничения
 - v1 изпраща данни само за 2 дни
@@ -785,7 +810,9 @@ v3 е новият протокол. По-безопасен и по-ефект�
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Версия 2.8.1.1**
 

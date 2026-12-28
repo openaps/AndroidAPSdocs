@@ -156,7 +156,9 @@ Kuvat ovat englanninkielisen version images-kansiossa, ja Crowdin siirtää ne a
 
 Emme käännä kuvia tällä hetkellä: kuvissa on oltava **mahdollisimman vähän tekstiä**, jotta ne ovat saavutettavia myös muille kuin englanninkielisille lukijoille.
 
-(make-a-PR-image-size)= Käytä kohtuullista kuvakokoa: kuvien on oltava luettavia tietokoneella, tabletilla ja puhelimella.
+(make-a-PR-image-size)=
+
+Käytä kohtuullista kuvakokoa: kuvien on oltava luettavia tietokoneella, tabletilla ja puhelimella.
 
 - Verkkosivuista otettujen kuvakaappausten leveys saa olla enintään **1050 pikseliä**.
 - Prosessikaavioiden leveys saa olla enintään **1050 pikseliä**.
@@ -191,6 +193,8 @@ Siksi on hyvä aloittaa tiedoston nimellä ja lisätä sen perään valitsemasi 
 
 Käytä vain pieniä kirjaimia ja erottele sanat yhdysmerkillä.
 
+Jätä nimetyn viittauksen jälkeen tyhjä rivi. Ilman sitä Crowdin voi yhdistää viittauksen seuraavaan riviin, eikä linkki silloin toimi käännetyillä sivuilla. Jos tarvitset samaan kohtaan kaksi viittausta, jätä myös niiden väliin tyhjä rivi.
+
 Linkitä sitten tähän viittaukseen kirjoittamassasi tekstissä seuraavanlaisella linkillä.
 
 - Sisäiset linkit nimettyihin viittauksiin: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Lisäksi voit lisätä kutistettavia huomautuksia yksityiskohtaisia tietoja vart
 
 #### Huomautukset
 
-    ```{admonition} Huomautuksen otsikko
-    :class: note
+Kirjoita huomautus näin:
+
+    ```{note}
+    **Huomautuksen otsikko**
+    
     Tämä on huomautus.
     ```
     
 
-```{admonition} Huomautuksen otsikko :class: note Tämä on huomautus.
+Se näyttää tältä:
 
-    <br />#### Varoitukset
-    
-    ````
-    ```{admonition} Varoitus
-    :class: warning
-    Tämä on varoitus.
-    
+```{note}
+**Huomautuksen otsikko**
 
-    ```{admonition} Varoituksen otsikko
-    :class: warning
+Tämä on huomautus.
+```
+
+#### Varoitukset
+
+Kirjoita varoitus näin:
+
+    ```{warning}
+    **Varoituksen otsikko**
+    
     Tämä on varoitus.
     ```
     
-    #### Kutistettavat huomautukset
-    
-    
 
-    {admonition} lisätietoa kiinnostuneille lukijoille
+Se näyttää tältä:
+
+```{warning}
+**Varoituksen otsikko**
+
+Tämä on varoitus.
+```
+
+Voit käyttää myös merkintöjä `{tip}`, `{important}` ja `{danger}`.
+
+Kirjoita otsikko lihavoituna ruudun sisälle ensimmäiselle riville, ei sille riville, jolla gravis-merkit (backticks) ovat. Joillakin vanhemmilla sivuilla Crowdin rikkoo ruudun, jonka otsikko on gravis-merkkien (backticks) vieressä, ja käännetyn sivun asettelu menee silloin rikki.
+
+#### Kutistettavat huomautukset
+
+Kirjoita kutistettava huomautus näin:
+
+    ```{admonition} lisätietoa kiinnostuneille lukijoille
     :class: dropdown
     
     Tämä huomautus on kutistettu,
     eli voit lisätä tähän pidempää sisältöä
     ilman, että se vie liikaa tilaa sivulla.
+    ```
     
 
-````
-
-```{admonition} lisätietoa kiinnostuneille lukijoille :class: dropdown Tämä huomautus on kutistettu, eli voit lisätä tähän pidempää sisältöä ilman, että se vie liikaa tilaa sivulla.
-
-```
+Älä käytä kutistettavaa huomautusta vanhemmalla sivulla tarkistamatta käännettyä sivua jälkikäteen.
 
 ## Taulukot
 

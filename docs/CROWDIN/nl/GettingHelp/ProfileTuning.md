@@ -1,4 +1,5 @@
-# Je AAPS-profiel afstellen
+(tweaking-the-aaps-profile)=
+# Handleiding voor het afstellen van je profiel
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Let ook op:
 Dit betekent dat de maaltijd verteerd is en dat er geen koolhydraten meer in je lichaam zijn.
 
 **AAPS** kan [COB=0 tonen terwijl je nog actieve koolhydraten hebt](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**COB komt te vroeg op 0**
+
+Als COB naar 0 gaat terwijl je BG nog stijgt door de maaltijd, en je oranje stippen in de COB-grafiek ziet, dan heeft **AAPS** de koolhydraten met de [minimale koolhydraatopname](#cob-calculation-oref1) van COB afgehaald, sneller dan je ze hebt opgenomen.
+
+- Controleer eerst je IC en ISF: zie [Waarom detecteert het algoritme COB niet goed?](#cob-calculation-why-not-detected).
+- Bij een maaltijd die langzaam wordt opgenomen, verdelen [verlengde koolhydraten](../DailyLifeWithAaps/ExtendedCarbs.md) de koolhydraten over meerdere uren.
+- Je kunt **SMB minimale koolhydraatimpact per 5 min** verlagen (zie [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lees eerst de waarschuwing hieronder.
+- **Gevoeligheid AAPS** en **Gevoeligheid: gewogen gemiddelde** berekenen het minimum uit de grootte van elke maaltijd. Maar alleen **Gevoeligheid Oref1** detecteert onaangekondigde maaltijden (UAM): zie [Gevoeligheidsdetectie (Autosens)](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Een **te hoge** waarde brengt COB te vroeg op nul. De loop geeft dan minder insuline, en je BG kan een tijd hoog blijven.
+- Een **te lage** waarde houdt COB nog uren vast nadat de koolhydraten zijn opgenomen. De loop geeft dan insuline voor koolhydraten die er niet meer zijn, wat een hypoglykemie kan veroorzaken. Dit is de gevaarlijkste kant.
+
+Wijzig de waarde in kleine stappen, en houd je COB en BG na maaltijden meerdere dagen in de gaten.
+```
 
 ## Definities van het [Profiel](../SettingUpAaps/YourAapsProfile.md)
 

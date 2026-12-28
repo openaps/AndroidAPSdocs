@@ -37,9 +37,13 @@ Dans **AAPS** v4, les préférences se trouvent sur l'écran **Paramètres**. Il
 - Sur Android 12, ce paramètre n'est pas affiché : **AAPS** utilise toujours la langue du téléphone.
 - Paramètre masqué en [mode simple](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Mode simple**
+(preferences-simple-mode)=
+
+**Mode simple**
 
 Le **mode simple** est activé par défaut quand vous installez **AAPS** pour la première fois. En **mode simple**, beaucoup de paramètres sont masqués et les préférences sont remplacées par des valeurs prédéfinies. Vous devriez désactiver le mode simple quand vous connaissez bien l'interface et les paramètres d'**AAPS**.
+
+Pendant que le mode simple masque quelque chose dans une liste de paramètres, une bannière en haut de la liste indique « *Le mode simple est activé, certains paramètres sont donc masqués* ». Appuyez sur la bannière pour aller à l'interrupteur dans **Général**.
 
 **Support de concentration d'insuline**
 
@@ -311,19 +315,32 @@ Les **Paramètres Avancés**, en bas de la section, contiennent des valeurs que 
 ![Paramètres > Paramètres d’absorption](../images/preferences/settings_absorption.png)
 
 (Preferences-min_5m_carbimpact)=
-### SMB min 5m carbs impact (min_5m_carbimpact)
+### SMB impact min des glucides sur 5 min (min_5m_carbimpact)
 
 Paramètre masqué en [mode simple](#preferences-simple-mode).
 
 L'algorithme utilise le BGI (impact sur la glycémie) pour déterminer quand [les glucides sont absorbés](../DailyLifeWithAaps/CobCalculation.md).
 
-Quand l'absorption des glucides ne peut pas être calculée de façon dynamique à partir des réactions de votre glycémie, **AAPS** applique une décroissance par défaut à vos glucides. En résumé, c'est une sécurité. Cette valeur est utilisée seulement pendant les trous dans les données du **MGC**, ou quand l'activité physique « consomme » toute la hausse de glycémie qui ferait sinon diminuer les GA dans **AAPS**.
+Quand l'absorption des glucides ne peut pas être calculée de façon dynamique à partir des réactions de votre glycémie, **AAPS** applique une décroissance par défaut à vos glucides. En résumé, c'est une sécurité. Tant que vous avez des GA, **AAPS** compare, toutes les 5 minutes, l'effet des glucides qu'il voit dans votre glycémie avec ce minimum, et utilise la plus grande des deux valeurs.
 
 Pour le dire simplement : L'algorithme "sait" comment vos glycémies *devraient* se comporter quand elles sont affectées par la dose actuelle d'insuline, etc. Chaque fois qu'il y a un écart positif par rapport au comportement attendu, une partie des glucides est considérée comme absorbée. Gros changement = beaucoup de glucides, etc.
 
-Le min_5m_carbimpact définit l'impact par défaut de l'absorption des glucides par 5 minutes. Pour la description complète du paramètre, voir la [documentation OpenAPS sur les préférences et les paramètres de sécurité](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Le min_5m_carbimpact est l'effet minimum des glucides sur votre glycémie, en mg/dl par 5 minutes (aussi quand vous utilisez les mmol/l). Tant que vous avez des GA, **AAPS** retire au moins cette quantité des GA toutes les 5 minutes, même quand votre glycémie ne le montre pas.
 
-La valeur standard pour AMA est de 3, pour SMB c'est 8.
+Pour voir ce que la valeur signifie en grammes de glucides, divisez-la par votre sensibilité aux glucides et multipliez par 12. La sensibilité aux glucides est votre SI divisée par votre G/I : elle indique de combien 1 g de glucides fait monter votre glycémie. Le résultat est la quantité minimum de glucides qui quitte les GA par heure.
+
+Par exemple, avec une SI de 40 mg/dl par unité et un G/I de 10 g par unité, 1 g de glucides fait monter la glycémie de 4 mg/dl. Une valeur de 8 signifie alors que les GA baissent d'au moins 8 ÷ 4 × 12 = 24 g par heure.
+
+L'origine de ce minimum dépend du [plugin de sensibilité](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) :
+
+- **Sensibilité Oref1** utilise le paramètre fixe **SMB impact min des glucides sur 5 min**. La valeur par défaut est 8, et le paramètre accepte des valeurs de 1 à 12. Les glucides qui restent après le temps de **Coupure d'absorption** sont supprimés.
+- **Sensibilité AAPS** et **Sensibilité avec moyenne pondérée** n'utilisent pas de valeur fixe. Pour chaque repas, **AAPS** divise les glucides par le **Temps max d'absorption**, pour que les GA arrivent à zéro au plus tard à la fin de ce temps.
+
+Le paramètre **AMA impact min des glucides sur 5 min** (3 par défaut) appartient à l'algorithme OpenAPS AMA. Ce calcul des GA ne l'utilise pas.
+
+Vous n'avez aucun paramètre à changer à la main quand vous changez de plugin de sensibilité ou d'algorithme. Les valeurs par défaut ont été choisies par les développeurs de l'algorithme comme une sécurité. Ce ne sont pas des valeurs testées cliniquement. La source est la [documentation d'OpenAPS sur les préférences et les paramètres de sécurité](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Pour savoir ce que cela signifie pour les GA d'un repas, voir [Calcul GA](#cob-calculation-oref1). Pour savoir quoi faire quand les GA arrivent à zéro trop tôt, voir le [Guide d'ajustement du profil](#profiletuning-cob-zero-early).
 
 Le graphique GA sur l'écran principal montre quand min_5m_carbimpact est utilisé : des points orange apparaissent en haut de la courbe des GA.
 
@@ -352,7 +369,7 @@ Activez le chien de garde BT (BT watchdog) si nécessaire (par ex. pour les pomp
 
 Les options ici varient selon le pilote de pompe choisi dans [Configuration > Pompe](#Config-Builder-pump). Appairez et configurez votre pompe selon les [instructions de votre pompe](../Getting-Started/CompatiblePumps.md).
 
-Par exemple avec la **Pompe virtuelle**, la section s'appelle **Paramètres pompe virtuelle**. Vous choisissez le **Type de pompe** que la pompe virtuelle imite, et si son état est envoyé vers Nightscout :
+Par exemple avec la **Pompe virtuelle**, la section s'appelle **Paramètres pompe virtuelle**. Vous choisissez le **Type de pompe** que la pompe virtuelle imite. L'état de la pompe est toujours envoyé à Nightscout, l'interrupteur « Envoyer l'état de la pompe sur NS » a donc disparu :
 
 ![Paramètres > Paramètres pompe virtuelle](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Un websocket garde la connexion à Nightscout ouverte : les données et les com
 - Sur le téléphone principal, cela ne fonctionne que lorsque **Autoriser le contrôle client** est activé ou que Nightscout est la source de glycémie, car c'est seulement dans ce cas que le téléphone garde un websocket ouvert.
 - Si la source **MGC** est sur votre téléphone (par ex. xDrip ou BYODA), utilisez plutôt ses alarmes que les alarmes Nightscout.
 - Les annonces de NS reprennent les [annonces](https://nightscout.github.io/nightscout/discover/#announcement) de Nightscout dans les notifications d'**AAPS**.
+- Les alarmes et les annonces Nightscout arrivent par la connexion websocket. Sur un téléphone principal, elles fonctionnent seulement quand **Autoriser le contrôle client** est activé ou quand Nightscout est la source de glycémie ; sinon, une note sous les deux interrupteurs le dit.
 - Vous pouvez modifier les seuils des alarmes de données anciennes et de données anciennes urgentes, quand aucune donnée n'est reçue de Nightscout après un certain temps.
 
 ### Contrôle à distance

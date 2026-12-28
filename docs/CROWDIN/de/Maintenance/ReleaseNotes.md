@@ -71,6 +71,15 @@ Erscheinungsdatum: XX.12.2026
 Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profiländerungen oder Änderungen des Betriebsmodus mehr, die auf der Nightscout-Website oder in anderen Apps eingegeben wurden. Um Änderungen von einem anderen Smartphone aus vorzunehmen, nutze einen gekoppelten [AAPSClient](../RemoteFeatures/ClientMasterControl.md) und schalte auf dem Haupt-Smartphone **Client-Steuerung erlauben** ein.
 ```
 
+**Neu**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Geändert**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profilän
 - Lebensmittel @MilosKozak:
   - Ein Lebensmittel, das in Nightscout hinzugefügt oder geändert wird, kommt ohne vollständige Synchronisierung zu AAPS (#5675)
   - Das Haupt-Smartphone lädt seine Änderungen an Lebensmitteln zu Nightscout hoch. Ein gekoppelter AAPSClient mit der Rolle Betreuer ändert Lebensmittel über das Haupt-Smartphone ([Lebensmittel werden über Nightscout geteilt](#v4changes-food-sync))
-- [Szenen](../DailyLifeWithAaps/Scenes.md): Der Profil-Prozentsatz einer laufenden Szene ändert sich in Schritten von 5 @MilosKozak
+- [Szenen](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Einer laufenden Szene gehören das temporäre Ziel und das Profil: Sie können außerhalb der Szene nicht geändert werden, außer durch ein temporäres Ziel Hypo ([Was Du nicht ändern kannst, solange eine Szene läuft](#scenes-locks))
+  - Die laufende Szene kann geändert werden, während sie läuft; ihr Profil-Prozentsatz ändert sich in Schritten von 5 ([Die laufende Szene ändern](#scenes-change-running))
+  - Die Karte **Fortlaufend** startet eine Szene mit Werten, die Du für eine Weile einstellst, ohne sie in Deiner Liste der Szenen zu speichern ([Die fortlaufende Szene](#scenes-ongoing))
+  - Eine Szene behält ihren eigenen Zielwert. **Lade Ziel von** kopiert das Ziel einer Vorlage für temporäre Ziele
+- [Automatisierung](../DailyLifeWithAaps/Automations.md): neue Aktion **Szene stoppen** @olorinmaia
+- Startbildschirm @MilosKozak:
+  - Neuer Statusbereich: Der AAPS-Modus ist um den BZ-Kreis gezeichnet, und Chips zeigen, was der Loop gerade mit dem Insulin macht, sowie die Empfindlichkeit in Worten ([Statusbereich](#aaps-screens-profile--target))
+  - Die obere Leiste wird in jedem Layout ausgeblendet. Ein Menü-Knopf und ein Einstellungen-Knopf bleiben neben der Profil-Pille
+  - Die [Widgets](../DailyLifeWithAaps/Widgets.md) **AAPS Widget** und **AAPS Glukoseanzeige (Kreis)** sehen wie der Statusbereich des Startbildschirms aus
+- [Konfiguration](#configuration-v4): eine Karte pro Kategorie. Ein Tippen auf ein Modul öffnet es, der Wechsel-Knopf ändert es @MilosKozak
+- Einstellungen: Ein Hinweis zeigt an, wenn der Einfache Modus Einstellungen ausblendet ([Einfacher Modus](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS prüft beim Koppeln die Seriennummer und die Firmware der Pumpe @MilosKozak
+- Export der Einstellungen per [Automatisierung](../DailyLifeWithAaps/Automations.md): Die Aktion wartet auf den Cloud-Upload und schlägt fehl, wenn ein gewählter Ort fehlschlägt @MilosKozak
+- Profil-Helfer: Ein Alter über 18 bekommt das Profil für das Alter 18 (#5689) @MilosKozak
 
 **Beitragende**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Vollständiges Änderungsprotokoll: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Erscheinungsdatum: 23.10.2023
 - Bereinigung der Tests @ryanhaining @MilosKozak
 - Mehr als 110.000 neue Codezeilen, 240.000 Zeilen geändert, 6.884 Dateien angepasst
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Wichtige Hinweise zur Verwendung der v3- statt der v1-API für Nightscout mit AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Wichtige Hinweise zur Verwendung der v3- statt der v1-API für Nightscout mit AAPS**
 
 v1 ist das alte, für den Datenaustausch zwischen NS-Website und NS-Server verwendete, Protokoll. Es hat viele Beschränkungen
 - v1 sendet nur Daten für 2 Tage
@@ -785,7 +810,9 @@ Erscheinungsdatum: 23.01.2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Version 2.8.1.1**
 

@@ -2,9 +2,10 @@
 
 Ovo je popis nekih pumpi na tržištu, status njihove podrške u drugim sustavima petlje i njihov status u AAPS-u. Na kraju su informacije o tome što pumpa treba da bi bila „pogodna za petlju“.
 
-    {contents} Sadržaj
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpe u fazi integracije u AAPS
 

@@ -68,7 +68,7 @@
 
 在 [建置指示](#Building-APK-recommended-specification-of-computer-for-building-apk-file)中查詢 JVM 的所需版本，該版本應與你目前建置的 **AAPS** 版本相匹配。然後按照在 [不相容的 Gradle JVM](#incompatible-gradle-jvm) 中描述的步驟，以確保你當前使用的是正確的版本。
 
-Update-to-new-version-build-the-signed-apk)=
+(Update-to-new-version-build-the-signed-apk)=
 ### 建置簽章 APK
 
 你的原始碼現在是當前已發佈的版本，並且所有前置條件已經檢查過。現在是時候按照[建立簽署的 APK 部分](#Building-APK-generate-signed-apk)中的說明來建立簽署的 APK。

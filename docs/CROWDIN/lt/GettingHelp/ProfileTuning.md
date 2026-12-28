@@ -1,4 +1,5 @@
-# AAPS profilio derinimas
+(tweaking-the-aaps-profile)=
+# Profilio derinimo vadovas
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Taip pat atkreipkite dėmesį:
 Tai reiškia, kad maistas suvirškintas ir jūsų organizme nebėra angliavandenių.
 
 **AAPS** gali rodyti [AAO=0, nors organizme dar yra angliavandenių](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**AAO per anksti pasiekia 0**
+
+Jei AAO pasiekia 0, kai jūsų KG po valgio dar kyla, ir AAO grafike matote oranžinius taškus, **AAPS** pašalino angliavandenius pagal [minimalų angliavandenių įsisavinimą](#cob-calculation-oref1) greičiau, nei jūs juos įsisavinote.
+
+- Pirmiausia patikrinkite savo IA ir JIF: žr. [Kodėl algoritmas nenustato AAO teisingai?](#cob-calculation-why-not-detected).
+- Lėtai įsisavinamam maistui [ištęsti angliavandeniai](../DailyLifeWithAaps/ExtendedCarbs.md) paskirsto angliavandenius per kelias valandas.
+- Galite sumažinti nustatymą **SMB minimalus 5 min angliavandenių poveikis** (žr. [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Pirmiausia perskaitykite toliau pateiktą įspėjimą.
+- **Jautrumo nustatymo algoritmas AAPS** ir **Jautrumas pagal svertinį vidurkį** apskaičiuoja minimumą pagal kiekvieno valgio dydį. Tačiau tik **Jautrumo nustatymo algoritmas Oref1** aptinka nedeklaruotą maistą (NDM): žr. [Jautrumo nustatymas](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- **Per didelė** reikšmė per anksti sumažina AAO iki nulio. Tada ciklas duoda mažiau insulino, ir jūsų KG kurį laiką gali likti aukšta.
+- **Per maža** reikšmė išlaiko AAO dar kelias valandas po to, kai angliavandeniai jau įsisavinti. Tada ciklas duoda insulino angliavandeniams, kurių nebėra, o tai gali sukelti hipoglikemiją. Tai pavojingesnė pusė.
+
+Reikšmę keiskite mažais žingsniais ir kelias dienas stebėkite savo AAO ir KG po valgio.
+```
 
 ## [Profilio](../SettingUpAaps/YourAapsProfile.md) sąvokos
 

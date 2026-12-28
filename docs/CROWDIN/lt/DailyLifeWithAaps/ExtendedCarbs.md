@@ -81,7 +81,7 @@ Todėl **AAPS** Dana ir Insight pompų naudotojams siūlo ištęstą bolusą: at
 
 Insight pompoje ištęstas bolusas *negalimas*, jei naudojama [laikinos bazės emuliacija](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Kol veikia ištęstas bolusas, ciklas veikia režimu **Atviras ciklas** (pasikeičia ciklo piktograma pagrindiniame ekrane), o kai ištęstas bolusas baigiasi, uždaras ciklas automatiškai vėl įjungiamas:
+Kol veikia ištęstas bolusas, ciklas veikia režimu **Atviras ciklas** (pagrindiniame ekrane profilio juostelėje rodoma **Atviras ciklas**, o rodyklė aplink KG apskritimą tampa mėlyna), o pasibaigus ištęstam bolusui uždaras ciklas vėl įjungiamas automatiškai:
 
 ![Atviro ciklo piktograma pagrindiniame ekrane, kol veikia ištęstas bolusas](../images/extended_bolus_main_screen.png)
 

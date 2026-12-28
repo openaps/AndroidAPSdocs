@@ -11,7 +11,7 @@ Ampullia tai säiliötä ei voi vaihtaa fyysisesti **AAPS**:n kautta, vaan vaiht
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Ohje sekä pumpun säiliön että kanyylin vaihtamiseen
 
-1. Irrota pumppu **AAPS**:ssä: paina päänäkymän [loop-kuvaketta](#AapsScreens-loop-status) ja valitse **Irrota pumppu** 1 tunniksi. Kuvake muuttuu harmaaksi pistokekuvakkeeksi, joka kertoo, että pumppu on irrotettu.
+1. Irrota pumppu **AAPS**:ssä: avaa [käyttötila](#AapsScreens-loop-status) napauttamalla päänäkymän verensokeriympyrää ja valitse **Irrota pumppu** 1 tunniksi. Verensokeriympyrän ympärillä oleva nuoli muuttuu harmaaksi ja siihen tulee taukomerkki, ja profiilipainike kertoo, että pumppu on irrotettu.
 
 2. Vaihda insuliinisäiliö fyysisesti: irrota pumppu kehostasi ja vaihda säiliö/ampulli ja kanyyli valmistajan ohjeiden mukaan.
 
@@ -51,7 +51,7 @@ Jos insuliinin annostelun ongelma on vähemmän ilmeinen, _esim._ vuoto, tukos t
 (pumps-cannulas-disconnecting)=
 ## Pumpun irrottaminen suihkun tai liikunnan ajaksi
 
-Jos irrotat pumpun suihkun, kylvyn, uinnin, kontaktilajien tai muun toiminnan ajaksi, sinun on kerrottava **AAPS**:lle, ettei insuliinia annostella, jotta IOB pysyy oikeana. Pumpun voi irrottaa päänäkymän [loop-kuvakkeella](#AapsScreens-loop-status): paina sitä ja valitse **Irrota pumppu** ja tarvitsemasi kesto. Jos toiminta kestää suunniteltua kauemmin, avaa sama ikkuna uudelleen ja valitse uusi kesto kohdasta **Irrota pumppu**: irrotus pitenee, ja uusi kesto alkaa tästä hetkestä. Pumppua ei tarvitse yhdistää ensin takaisin.
+Jos irrotat pumpun suihkun, kylvyn, uinnin, kontaktilajien tai muun toiminnan ajaksi, sinun on kerrottava **AAPS**:lle, ettei insuliinia annostella, jotta IOB pysyy oikeana. Pumpun voi irrottaa päänäkymän [käyttötilasta](#AapsScreens-loop-status): napauta verensokeriympyrää ja valitse **Irrota pumppu** ja tarvitsemasi kesto. Jos toiminta kestää suunniteltua kauemmin, avaa sama ikkuna uudelleen ja valitse uusi kesto kohdasta **Irrota pumppu**: irrotus pitenee, ja uusi kesto alkaa tästä hetkestä. Pumppua ei tarvitse yhdistää ensin takaisin.
 
 Koska et saa insuliinia pumpun ollessa irrotettuna, sinun kannattaa yhdistää pumppu takaisin kahden tunnin välein ja korvata puuttuva basaali. Voit tehdä tämän yhdistämällä pumpun, antamalla puuttuvan basaalin määrän (_esim._ kahdelta viimeiseltä tunnilta) boluksena ja irrottamalla pumpun sitten uudelleen. Näin vältät vakavan insuliinin puutteen, joka voi johtaa diabeettiseen ketoasidoosiin (DKA). Jos pumpun yhdistäminen takaisin on hankalaa toiminnan aikana (kanyylin kohta on _esim._ märkäpuvun alla), harkitse pistosta insuliinikynällä. Tämän pistoksen voi kirjata **AAPS**:ään, eikä sitä tarvitse kirjata pistoshetkellä (merkitse vain pistoksen aika muistiin), koska voit pumpun takaisin yhdistämisen jälkeen kirjata insuliinin ja asettaa sen todellisen antoajan taaksepäin.
 

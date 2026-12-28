@@ -16,7 +16,7 @@ Sen sijaan, että muuttaisit useita asioita käsin aina toistuvan tilanteen tull
 
 - **Profiilin vaihto** — vaihda profiilia ja/tai skaalaa sitä prosentilla (esim. 70 %).
 - **Tilapäinen tavoite** — aseta tilapäinen tavoite (esim. *Aktiivisuus*, *Ateria pian* tai oma arvo).
-- **SMB on/off** — ota SMB (super micro bolus) käyttöön tai pois käytöstä, kun tilanne on aktiivinen.
+- **SMB päälle/pois** — kytke SMB:t (Super Micro Bolus) päälle tai pois, kun tilanne on aktiivinen. Tilanne ei muuta **Ota SMB käyttöön** -asetustasi: kun tilanne on käynnissä, tilanne päättää, ja asetus on taas voimassa, kun tilanne päättyy.
 - **Käyttötila** — vaihda käyttötilaa, esim. varovaisempaan tilaan.
 - **Careportal-merkintä** — kirjaa tapahtuma (esim. *Liikunta*, *Sairaus*), jotta se näkyy kuvaajassa ja Nightscoutissa.
 
@@ -63,7 +63,7 @@ Käy vaiheet läpi **Seuraava**/**Takaisin**-painikkeilla: *Profiilin vaihto*, *
 
 Jokainen vaihe alkaa lyhyellä selityksellä siitä, mitä toiminto tekee. Vaiheet näyttävät tältä, tässä *Liikunta*-mallilla:
 
-**Tilapäinen tavoite** — valitse yksi tilapäisten tavoitteiden esiasetuksistasi:
+**Tilapäinen tavoite** — syötä tavoitearvo. Sen alla olevat **Lataa tavoite lähteestä** -painikkeet kopioivat jonkin tilapäisen tavoitteen esiasetuksesi tavoitteen. Tilanne säilyttää oman arvonsa: jos muutat esiasetusta myöhemmin, tilanne ei muutu.
 
 ![Tilapäinen tavoite -vaihe](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Tilanne, jolla ei ole jatkotilannetta, pyytää vain vahvistuksen:
 
 Tilanteen lopettaminen **peruu** sen tekemät muutokset (esimerkiksi sen käynnistämän profiilin vaihdon ja tilapäisen tavoitteen). **Lopeta tilanne** -dialogi luettelee, mitä perutaan, esimerkiksi *Peru tilapäinen tavoite*, *Peru profiilin muutos*, *Ota SMB uudelleen käyttöön* tai *Peru käyttötilan muutos*. Tilanteen tekemät Careportal-merkinnät jäävät: valintaikkunassa lukee silloin *Careportal-merkintöjä ei peruta*. Vahvistus kysyy *Lopetetaanko tilanne "..." ja perutaanko muutokset?* ja luettelee, mitä perutaan, yksi rivi muutosta kohden: esimerkiksi *Peru tilapäinen tavoite*, *Peru profiilin muutos*, *Ota SMB uudelleen käyttöön* tai *Peru käyttötilan muutos*. Care portal -merkinnät jäävät: luettelon lopussa lukee silloin *Careportal-merkintöjä ei peruta*. Saat saman vahvistuksen, lopetitpa tilanteen päänäkymän ilmoituspalkista tai Tilanteet-näkymästä.
 
-Kun tilanne on aktiivinen, päänäkymän profiilin ja tavoitteen vieressä on pieni tilanteen kuvake, jos tilanne on asettanut ne. Alanavigoinnin **Tilanteet**-paneeli on edelleen käytettävissä toisen tilanteen käynnistämiseen:
+Kun tilanne on aktiivinen, alanavigoinnin **Tilanteet**-paneeli on edelleen käytettävissä toisen tilanteen käynnistämiseen:
 
 ![Tilanteet-paneeli, kun tilanne on aktiivinen](../images/v4/Scenes/scenes_sheet_active.png)
 
 Kun kesto päättyy itsestään, muutokset perutaan heti ja ilmoituspalkki muuttuu muotoon **Tilanne päättyi**, jossa on **Hylkää**-painike. Kuittaaminen vain poistaa ilmoituspalkin näytöltä — tilanne itse on jo päättynyt, joten automaatiosäännöt ja ketjutettu tilanne jatkavat odottamatta sitä.
+
+(scenes-change-running)=
+### Aktiivisen tilanteen muuttaminen
+
+Sinun ei tarvitse lopettaa tilannetta, jos haluat säätää sitä. Kun tilanne on käynnissä, **Tilanteet**-paneelin yläosassa oleva kortti näyttää, mitä se tekee nyt: **profiilin prosenttiosuus**, **tavoite**, **SMB** ja **päättymisaika**. Avaa paneeli napauttamalla alanavigoinnin kohtaa **Tilanteet** tai päänäkymässä olevaa tilanteen ilmoituspalkkia.
+
+- Muuta arvoa painikkeilla **−** ja **+**. Profiilin prosenttiosuus muuttuu 5 prosenttiyksikön askelin. Muutettu arvo näytetään korostusvärillä.
+- Napauta **Ota käyttöön**. Kuten tilannetta käynnistäessäsi, saat vahvistuksen, jossa muutos luetellaan, ennen kuin mitään otetaan käyttöön.
+- **Lopeta** lopettaa tilanteen.
+
+Jos tilanne ei aseta jotakin arvoa, sen kohdalla näkyy, mikä on nyt voimassa. Jos muutat sitä, siitä tulee osa tilannetta, ja sen voimassaolo päättyy tilanteen mukana. Tilanteessa, jolla ei ole päättymisaikaa, lukee *Kunnes lopetat sen*: sen päättymisaikaa ei voi siirtää. Päättymisajan muuttaminen ei lähetä pumppuun mitään uutta. Jatkotilanne siirtyy uuden päättymisajan mukana.
+
+(scenes-ongoing)=
+### ”Käynnissä oleva” -tilanne
+
+Kun mikään tilanne ei ole käynnissä, **Tilanteet**-paneelin yläosassa olevan kortin nimi on **Käynnissä oleva** (*Muuta profiilin prosenttiosuutta, tavoitetta tai SMB:tä joksikin aikaa*). Avaa se napauttamalla, aseta haluamasi arvot ja päättymisaika ja napauta sitten **Aloita**. Tämä käynnistää tilanteen, jossa on vain nämä arvot:
+
+- Sitä ei tallenneta tilanteidesi luetteloon.
+- Sillä on aina päättymisaika. Kortti ehdottaa ajaksi tuntia tästä hetkestä. Siirrä sitä tarpeesi mukaan.
+- Kun se on käynnissä, se toimii kuten mikä tahansa muu tilanne: voit muuttaa sitä tai lopettaa sen samasta kortista.
+
+”Käynnissä oleva” -tilanteen ansiosta alanavigoinnin **Tilanteet**-painike on näkyvissä, vaikka et olisi luonut yhtään tilannetta.
+
+(scenes-locks)=
+### Mitä et voi muuttaa, kun tilanne on käynnissä
+
+Käynnissä oleva tilanne hallitsee tilapäistä tavoitetta ja profiilia, jotta se voi päättyessään perua asettamansa arvot. Kun tilanne on käynnissä:
+
+- Erillinen **profiilin vaihto** tai **tilapäinen tavoite** hylätään, ja näkyviin tulee viesti *Tilanne ”…” on käynnissä. Muuta sitä tilanteessa tai lopeta tilanne ensin.* Tämä toimii samoin puhelimessa, **AAPSClientissa**, SMS-komennoilla ja kellossa. Muuta arvoa sen sijaan tilanteessa (katso yllä) tai lopeta tilanne.
+- Päänäkymässä profiilin tai tavoitteen napauttaminen avaa **Tilanteet**-paneelin Profiili- tai Tilapäinen tavoite -näkymän sijaan.
+- Tilapäinen **Hypo**-tavoite on aina sallittu, ja sen saa myös aina lopettaa. Kun tilapäinen Hypo-tavoite on käynnissä, päänäkymän tavoite avaa Tilapäinen tavoite -näkymän kuten tavallisesti.
+- Bolus, jonka kanssa on valittu tilapäinen *Ateria pian* -tavoite, annetaan silti. Vain tilapäinen tavoite jätetään pois, ja vahvistuksessa lukee *Tilapäistä tavoitetta ei asetettu: tilanne ”…” on käynnissä*.
+- [Autotune](../AdvancedOptions/Autotune.md) säilyttää säätämänsä profiilin, mutta odottaa profiilin vaihdon kanssa, kunnes tilanne on päättynyt.
+- **Käyttötilaa** ja **Ota SMB käyttöön** -asetusta ei ole lukittu. Asetuksen **Ota SMB käyttöön** alla oleva huomautus kertoo, milloin tilanne päättää SMB:stä, esimerkiksi *Tilanne Urheilu kytkee SMB:n pois. Tämä asetus on taas voimassa, kun tilanne päättyy.* Kun tilanne kytkee SMB:n pois, loopin tuloksessa lukee *SMB on kytketty pois tilanteessa …*. Tilanne voi myös kytkeä SMB:n päälle, mutta tehtäväsi, pumppusi, käyttötila ja max IOB voivat silti estää SMB:n.
 
 ---
 
@@ -139,11 +173,14 @@ Kun kesto päättyy itsestään, muutokset perutaan heti ja ilmoituspalkki muutt
 Tilannetta ei tarvitse käynnistää käsin — **automaatio** voi käynnistää sen puolestasi. Kun lisäät toiminnon automaatiosääntöön (**Hallinta → Automaatio**), toimintojen valitsimessa on **Tilanteet**-luokka:
 
 - **Suorita tilanne** — käynnistä tilanne, kun säännön laukaisimet täyttyvät (esimerkiksi tiettyyn aikaan, kun saavut johonkin paikkaan tai kun glukoosiarvo ylittää kynnysarvon).
+- **Lopeta tilanne** — lopeta tilanne ennen kuin sen kesto päättyy, esimerkiksi kun lähdet jostakin paikasta. Se lopettaa valitun tilanteen vain, jos juuri se on nyt käynnissä, eikä se käynnistä jatkotilannetta.
 - **Ota tilanne käyttöön** / **Poista tilanne käytöstä** — tee tilanteesta käytettävissä oleva (tai ei käytettävissä oleva) käynnistämättä sitä.
 
 ![”Tilanteet”-toiminnot automaation toimintojen valitsimessa](../images/v4/Scenes/automation_scene_action.png)
 
 Automaatio voi myös **reagoida** tilanteeseen: laukaisinluettelossa on **Tilanne**-laukaisin, joten sääntö voi toimia vain, kun tietty tilanne on aktiivinen. Yhdessä tilanteen **lopetustoiminnon** (peruminen, ilmoitus tai ketjutus toiseen tilanteeseen) kanssa tämä antaa tilanteiden alkaa, jatkua ja päättyä automaattisesti.
+
+Kun tilanne on käynnissä, niitä automaation toimintoja, jotka aloittavat tai lopettavat tilapäisen tavoitteen, vaihtavat profiilin tai muuttavat profiilin prosenttiosuutta, ei suoriteta, koska tilanne hallitsee näitä arvoja. Jos haluat, että yksi sääntö vaihtaa tilanteesta seuraavaan tai asettaa tilapäisen tavoitteen tilanteen jälkeen, laita **Lopeta tilanne** ensimmäiseksi säännön toimintoluetteloon — katso [toimintojen järjestys](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ Automaatio voi myös **reagoida** tilanteeseen: laukaisinluettelossa on **Tilann
 
 **Parhaillaan aktiivinen tilanne synkronoidaan** kaikkiin yhdistettyihin laitteisiisi — käynnistä se yhdessä puhelimessa, niin muutkin näyttävät sen.
 
-Yhdistetty **client**-laite (**AAPSClient**) voi myös käynnistää tai lopettaa tilanteen: pyyntö lähetetään **master**-laitteelle, joka laatii vahvistuksen ja ottaa tilanteen käyttöön omassa tilassaan. Katso, miten se toimii: [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
+Pariksi yhdistetty **client** (**AAPSClient**) voi myös käynnistää, muuttaa tai lopettaa tilanteen ja aloittaa ”Käynnissä oleva” -tilanteen: pyyntö lähetetään **masterille**, joka laatii vahvistuksen ja ottaa muutoksen käyttöön omassa tilassaan. Tämä vaatii [roolin](#client-master-control-roles) *Omainen* tai sitä korkeamman roolin sekä saman **AAPS**-version molemmissa puhelimissa. Katso, miten se toimii: [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### Wear OS -kellosta

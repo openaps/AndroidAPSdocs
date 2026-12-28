@@ -155,12 +155,12 @@ Pred aktiváciou Podu sa uistite, že je RileyLink spárovaný a **Stav RileyLin
 
     Ak ste ešte nikdy neaktivovali profil, najprv sa zobrazí krok **Vyžaduje sa profil**. Vyberte profil, ktorý sa použije pri aktivácii.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **Aktivovať Pod** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **Aktivovať Pod** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
+    ```
 
 02. Zobrazí sa obrazovka **Naplniť Pod**. Naplňte nový Pod inzulínom na 3 dni a počkajte na dve pípnutia. Znamenajú, že bolo naplnené minimálne množstvo 80 jednotiek. Plniacu striekačku úplne vyprázdnite, aj keď ste už počuli dve pípnutia. Pri výpočte celkového množstva inzulínu na 3 dni počítajte s tým, že plnenie Podu spotrebuje 12 až 15 jednotiek. Kryt ihly Podu zatiaľ neodstraňujte.
 
@@ -206,12 +206,12 @@ Pred aktiváciou Podu sa uistite, že je RileyLink spárovaný a **Stav RileyLin
 
 11. Zobrazí sa obrazovka **Pod aktivovaný**. Skontrolujte, či bola kanyla vložená správne. Ak si myslíte, že nie, Pod vymeňte. Stlačte **Dokončiť**. Gratulujeme! Teraz ste spustili novú reláciu aktívneho Podu.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Snímky obrazovky v krokoch 2 až 11 pochádzajú zo staršej verzie **AAPS** a v **AAPS** 4 môžu vyzerať inak. Kroky **Zvoliť inzulín** a **Miesto aplikácie** nie sú na obrázkoch.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Snímky obrazovky v krokoch 2 až 11 pochádzajú zo staršej verzie **AAPS** a v **AAPS** 4 môžu vyzerať inak. Kroky **Zvoliť inzulín** a **Miesto aplikácie** nie sú na obrázkoch.
+    ```
 
 12. Vrátite sa na obrazovku pumpy Omnipod. Tlačidlo **Aktivovať Pod** sa nahradí tlačidlom **Deaktivovať Pod**, pretože ďalší Pod nemôžete aktivovať, kým nedeaktivujete aktívny Pod.
 
@@ -236,12 +236,12 @@ Deaktivácia Podu (pri expirácii alebo pri zlyhaní Podu):
 
 1. Otvorte obrazovku pumpy Omnipod (**Spravovať** > **Pumpa**) a stlačte **Deaktivovať Pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **Deaktivovať Pod** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **Deaktivovať Pod** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
+   ```
 
 2. Na obrazovke **Deaktivovať Pod** sa najprv uistite, že je RileyLink v tesnej blízkosti Podu, ale nie na ňom ani tesne vedľa neho. Potom stlačte **Ďalej**. Dialóg sa spýta: *Deaktivovaný Pod už nie je možné znova použiť. Chcete teraz deaktivovať tento Pod?* Stlačením **OK** spustíte deaktiváciu Podu, stlačením **Zrušiť** si ho ponecháte. Deaktivácia zastaví všetko podávanie inzulínu a nedá sa vrátiť späť.
 
@@ -261,21 +261,21 @@ Deaktivácia Podu (pri expirácii alebo pri zlyhaní Podu):
 
 5. Stlačením **Dokončiť** sa vrátite na obrazovku pumpy Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky v krokoch 2 až 5 pochádzajú zo staršej verzie **AAPS** a v **AAPS** 4 môžu vyzerať inak.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky v krokoch 2 až 5 pochádzajú zo staršej verzie **AAPS** a v **AAPS** 4 môžu vyzerať inak.
+   ```
 
 6. Na obrazovke pumpy Omnipod skontrolujte, či **Stav RileyLinku** ukazuje **Pripojené** a **Stav Podu** ukazuje **Žiadny aktívny Pod**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 vás **Dokončiť** vráti priamo na obrazovku pumpy Omnipod; nie je tu ponuka Správa Podu ani karta **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 vás **Dokončiť** vráti priamo na obrazovku pumpy Omnipod; nie je tu ponuka Správa Podu ani karta **Omnipod (POD)**.
+   ```
 
 ### Pozastavenie a obnovenie podávania inzulínu
 
@@ -291,16 +291,16 @@ Týmto príkazom prepnete aktívny Pod do stavu pozastavenia. V stave pozastaven
 
 2. Keď Pod pozastaví všetko podávanie inzulínu, **Stav Podu** ukazuje **Pozastavené** a tlačidlo **Pozastaviť** sa nahradí tlačidlom **Obnoviť podávanie**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 tieto kroky prebiehajú na obrazovke pumpy Omnipod, nie na karte **Omnipod (POD)**, a výsledok sa zobrazí v poli **Stav Podu**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 tieto kroky prebiehajú na obrazovke pumpy Omnipod, nie na karte **Omnipod (POD)**, a výsledok sa zobrazí v poli **Stav Podu**.
+   ```
 
 Ak príkaz zlyhá, v dialógu **Upozornenie** sa zobrazí „Nepodarilo sa pozastaviť podávanie inzulínu“ s dôvodom. Skontrolujte spojenie s RileyLinkom a skúste to znova.
 
@@ -312,16 +312,16 @@ Týmto príkazom dáte aktívnemu, práve pozastavenému Podu pokyn obnoviť pod
 
 2. Keď príkaz uspeje, **Stav Podu** opäť ukazuje **V prevádzke** a tlačidlo **Obnoviť podávanie** zmizne (tlačidlo **Pozastaviť** sa znova zobrazí, ak ste ho zapli).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 tieto kroky prebiehajú na obrazovke pumpy Omnipod, nie na karte **Omnipod (POD)**, a výsledok sa zobrazí v poli **Stav Podu**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 tieto kroky prebiehajú na obrazovke pumpy Omnipod, nie na karte **Omnipod (POD)**, a výsledok sa zobrazí v poli **Stav Podu**.
+   ```
 
 Ak príkaz zlyhá, v dialógu **Upozornenie** sa zobrazí „Podávanie inzulínu sa nepodarilo spustiť“ s dôvodom. Skontrolujte spojenie s RileyLinkom a skúste to znova.
 
@@ -335,30 +335,30 @@ Nasledujúci postup ukazuje, ako stíšiť pípanie Podu, ktoré začne, keď Po
 
 1. Keď nastane čas upozornenia, Pod pípaním oznámi, že čoskoro expiruje a treba ho vymeniť. Na obrazovke pumpy Omnipod ukazuje **Expirácia Podu** presný čas, kedy Pod expiruje (72 hodín po aktivácii); 4 hodiny predtým sa zafarbí na **žlto**. **Definitívny koniec Podu** ukazuje, kedy Pod prestane podávať inzulín. **Výstrahy aktívneho Podu** ukazuje **Pod čoskoro expiruje** a zobrazí sa tlačidlo **Stíšiť alarmy**. **AAPS** tiež zobrazí notifikáciu o blížiacej sa expirácii Podu.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 sa tlačidlo **ACK ALERTS** volá **Stíšiť alarmy** a nachádza sa na obrazovke pumpy Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 sa tlačidlo **ACK ALERTS** volá **Stíšiť alarmy** a nachádza sa na obrazovke pumpy Omnipod.
+   ```
 
 2. Stlačte **Stíšiť alarmy**. RileyLink pošle Podu príkaz, aby prestal s výstražným pípaním pred expiráciou.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímka obrazovky vyššie je zo staršej verzie **AAPS**. V **AAPS** 4 sa tlačidlo volá **Stíšiť alarmy**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímka obrazovky vyššie je zo staršej verzie **AAPS**. V **AAPS** 4 sa tlačidlo volá **Stíšiť alarmy**.
+   ```
 
 3. Keď sú výstrahy stíšené, Pod dvakrát pípne. **Výstrahy aktívneho Podu** už varovanie neukazuje, tlačidlo **Stíšiť alarmy** zmizne a Pod prestane s výstražným pípaním pred expiráciou.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímka obrazovky vyššie je zo staršej verzie **AAPS**. V **AAPS** 4 sa výsledok zobrazí na obrazovke pumpy Omnipod: varovanie zmizne z poľa **Výstrahy aktívneho Podu**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímka obrazovky vyššie je zo staršej verzie **AAPS**. V **AAPS** 4 sa výsledok zobrazí na obrazovke pumpy Omnipod: varovanie zmizne z poľa **Výstrahy aktívneho Podu**.
+   ```
 
 Ak príkaz zlyhá (napríklad je RileyLink mimo dosahu Podu), v dialógu **Upozornenie** sa zobrazí „Nepodarilo sa potvrdiť výstrahy“ s dôvodom. Presuňte RileyLink bližšie k Podu a skúste to znova.
 
@@ -381,23 +381,23 @@ Táto funkcia je užitočná na overenie bolusov, dočasných bazálov a zmien b
 
 1. Otvorte obrazovku pumpy Omnipod (**Spravovať** > **Pumpa**) a stlačte **História Podu**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **História Podu** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **História Podu** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
+   ```
 
 2. Obrazovka **História Podu** zobrazuje všetky akcie Podu a ich výsledky, od najnovších, zoskupené podľa dní. Predvolene je vybrané **Všetko**. Ťuknutím na jedno z tlačidiel filtra hore zobrazíte iba jednu kategóriu. Šípkou späť vľavo hore sa vrátite na obrazovku pumpy Omnipod.
 
    > ![Obrazovka História Podu s tlačidlami filtra](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Druhá snímka obrazovky pochádza zo staršej verzie **AAPS** a v **AAPS** 4 môže vyzerať inak.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Druhá snímka obrazovky pochádza zo staršej verzie **AAPS** a v **AAPS** 4 môže vyzerať inak.
+   ```
 
 ### Zobrazenie nastavení a histórie RileyLinku
 
@@ -438,12 +438,12 @@ Táto obrazovka zobrazuje informácie a stav práve spárovaného komunikačnéh
 
 1. Otvorte obrazovku pumpy Omnipod (**Spravovať** > **Pumpa**) a stlačte **Štatistika RileyLink**. Karta **Nastavenia** zobrazuje váš práve spárovaný **RileyLink** a aktívny Pod (**Zariadenie**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **Štatistika RileyLink** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **Štatistika RileyLink** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@ Táto karta zobrazuje, od najnovších, každý stav alebo akciu RileyLinku aleb
 
 1. Otvorte obrazovku pumpy Omnipod (**Spravovať** > **Pumpa**), stlačte **Štatistika RileyLink** a potom ťuknite na kartu **História**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **Štatistika RileyLink** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Snímky obrazovky vyššie pochádzajú zo staršej verzie **AAPS**. V **AAPS** 4 je **Štatistika RileyLink** tlačidlo na obrazovke pumpy Omnipod, nie v ponuke **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 

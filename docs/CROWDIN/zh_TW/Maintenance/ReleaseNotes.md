@@ -71,6 +71,15 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 主要手機不再從 Nightscout 網站或其他應用程式取得已輸入的治療項目、臨時目標、設定檔變更或運作模式變更。若要透過另一支手機進行變更，請使用已配對的 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)，並在主要手機上啟用 **允許用戶端控制**。
 ```
 
+**新增**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **變更內容**
 
 - Nightscout @MilosKozak：
@@ -84,11 +93,25 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 - 食物 @MilosKozak：
   - 在 Nightscout 新增或變更的食物，不必進行完整同步就會傳到 AAPS（#5675）。
   - 主手機會將食物變更上傳至 Nightscout。已配對且角色為 Caregiver 的 AAPSClient，會透過主手機變更食物（[食物透過 Nightscout 共用](#v4changes-food-sync)）。
-- [情境](../DailyLifeWithAaps/Scenes.md)：執行情境的個人設定檔百分比以 5 為級距調整 @MilosKozak
+- [場景](../DailyLifeWithAaps/Scenes.md) @MilosKozak：
+  - 場景執行期間，臨時目標和設定檔由場景控制，無法在場景外變更，但低血糖臨時目標除外（[場景執行期間無法變更的項目](#scenes-locks)）
+  - 場景執行期間可以變更；其設定檔百分比會以 5 為增幅調整（[變更執行中的場景](#scenes-change-running)）
+  - **進行中**卡片會以你暫時設定的數值啟動場景，而不會將它儲存到場景清單中（[持續中的場景](#scenes-ongoing)）
+  - 場景會保留自己的目標值。**從以下項目載入目標**會複製臨時目標預設值中的目標
+- [自動化](../DailyLifeWithAaps/Automations.md)：新增動作 **停止場景** @olorinmaia
+- 主畫面 @MilosKozak：
+  - 新增狀態區塊：運作模式會繪在血糖圓圈周圍，而小標籤會以文字顯示循環目前如何處理胰島素，以及敏感度（[狀態區塊](#aaps-screens-profile--target)）
+  - 所有版面配置都會隱藏頂端列。選單按鈕和設定按鈕會留在設定檔標籤旁邊
+  - [小工具](../DailyLifeWithAaps/Widgets.md) **AAPS 小工具**和**AAPS 血糖圓圈**的外觀與主畫面的狀態區塊相同
+- [組態設定](#configuration-v4)：每個類別各有一張卡片。點選外掛會開啟外掛；切換按鈕則會變更外掛 @MilosKozak
+- 設定：當簡易模式隱藏設定時，會顯示橫幅通知（[簡易模式](#preferences-simple-mode)） @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md)：AAPS 會在配對時檢查幫浦的序號和韌體 @MilosKozak
+- 透過[自動化](../DailyLifeWithAaps/Automations.md)匯出設定：此動作會等候雲端上傳；若所選位置上傳失敗，動作也會失敗 @MilosKozak
+- 設定檔輔助工具：年齡超過 18 歲時，會使用 18 歲的設定檔（#5689） @MilosKozak
 
 **貢獻者**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 完整變更記錄：<https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 - 測試清理 @ryanhaining @MilosKozak
 - 新增 110,000 行程式碼，修改 240,000 程式碼，修改 6,884 份文件
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **使用 AAPS 搭配 Nightscout 時，關於使用 v3 與 v1 API 的重要說明**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**使用 AAPS 搭配 Nightscout 時，關於使用 v3 與 v1 API 的重要說明**
 
 v1 是用於在 NS 網站和 NS 伺服器之間交換資料的舊協議。他有許多限制
 - v1 僅發送 2 天的資料
@@ -785,7 +810,9 @@ v3 是新的協議。更加安全和高效
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **版本 2.8.1.1**
 

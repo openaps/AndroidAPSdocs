@@ -272,11 +272,25 @@ nenhum
 
 * nenhum. Enquanto as condições de uma regra com esta ação forem verdadeiras, o **AAPS** não verifica as regras abaixo dela na lista. Assim que as condições dela deixam de ser verdadeiras, as regras abaixo são verificadas normalmente. Adicione-a a uma regra que deve ter prioridade sobre as regras abaixo dela (veja [a ordem das Automações](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Ações:** **Executar cenário**, **Ativar cenário**, **Desativar cenário** (no grupo **Cenários**)
+**Ações:** **Executar cenário**, **Parar cenário**, **Ativar cenário**, **Desativar cenário** (no grupo **Cenários**)
 
 **Opções:**
 
-* selecione o [cenário](Scenes.md) a executar, ativar ou desativar.
+* selecione o [cenário](Scenes.md) a executar, parar, ativar ou desativar.
+* **Parar cenário** encerra o cenário selecionado somente se ele for o cenário em execução agora. Se outro cenário estiver em execução, ele não é alterado, e a regra é ignorada enquanto o cenário selecionado não estiver em execução. O cenário termina como se você mesmo o tivesse encerrado: o cenário seguinte dele não é iniciado.
+* Enquanto um [cenário](Scenes.md) está em execução, ele controla o alvo temporário e o perfil. As ações que iniciam ou param um alvo temporário, trocam o perfil ou mudam a porcentagem do perfil precisam então de "nenhum cenário em execução", a menos que uma ação **Parar cenário** venha antes delas na mesma regra.
+
+(Automations-order-of-actions)=
+### A ordem das ações em uma regra
+
+As ações de uma regra são executadas na ordem da lista. Quando uma regra tem mais de uma ação, cada ação tem uma alça: toque e segure a alça para arrastar a ação para cima ou para baixo.
+
+A ordem é importante para as **Precondições** que o **AAPS** adiciona a uma regra. Uma ação anterior pode encerrar o que uma ação posterior precisa que esteja encerrado:
+
+* *Parar alvo temporário*, depois *Iniciar alvo temporário*: a regra também é executada enquanto um alvo temporário está em andamento, porque a primeira ação o encerra.
+* *Parar cenário*, depois *Executar cenário* (ou uma ação de alvo temporário ou de perfil): a regra também é executada enquanto o primeiro cenário está em execução. Assim, uma só regra pode trocar de cenário.
+
+As precondições mostradas abaixo da regra mudam a cada movimento. Cada precondição é verificada de novo logo antes de a sua ação ser executada. Se uma ação anterior não conseguiu o que era necessário, a regra para ali e o [registro da Automação](#Automations-automation-logs) diz o motivo, por exemplo *Parado, não é verdadeiro agora: Alvo Temporário não existe*.
 
 Depois que a ‘Ação’ for adicionada, os valores padrão devem ser mudados para o número desejado, tocando neles e ajustando-os.
 
@@ -366,6 +380,8 @@ Capturas de tela com os detalhes dos gatilhos da Automação:
 
 Nota: a execução da exportação será registrada no CarePortal
 
+A ação espera até a exportação chegar a todos os lugares que você escolheu (local, armazenamento em nuvem ou ambos). Se um dos lugares falhar, a ação falha e a mensagem diz qual foi, por exemplo "*Configurações exportadas localmente, mas a exportação para o armazenamento em nuvem FALHOU!*".
+
 ### Exportações automáticas: Ativação do Pod (somente bomba de patch)
 
 Capturas de tela com os detalhes dos gatilhos da Automação:
@@ -377,6 +393,7 @@ Capturas de tela com os detalhes dos gatilhos da Automação:
 Nota: a execução da exportação será registrada no CarePortal. Nota: a Automação **não** será acionada se você ainda não tiver feito uma exportação manual das configurações antes. Veja [Configurações → Manutenção](#preferences-maintenance-settings) para ativar corretamente a exportação automática de configurações.
 
 
+(Automations-automation-logs)=
 ## Registros da Automação
 
 O **AAPS** mostra um registro dos eventos mais recentes da **Automação** na parte de baixo da tela **Automação**, abaixo das regras. Use-o para verificar se as suas regras foram acionadas quando você esperava.

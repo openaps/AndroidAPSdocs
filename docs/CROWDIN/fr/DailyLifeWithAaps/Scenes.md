@@ -16,7 +16,7 @@ Au lieu de changer plusieurs réglages à la main chaque fois qu'une situation r
 
 - **Changement de profil** — change de profil et/ou l'ajuste en pourcentage (par ex. 70 %).
 - **Cible Temp** — définit une cible temporaire (par ex. *Activité*, *Repas imminent* ou une valeur personnalisée).
-- **SMB activé/désactivé** — active ou désactive les super micro bolus pendant que le scénario est actif.
+- **SMB activé/désactivé** — activer ou désactiver les super-micro-bolus pendant que le scénario est actif. Le scénario ne change pas votre paramètre **Activer SMB** : pendant qu'il est en cours, c'est le scénario qui décide, et le paramètre s'applique à nouveau quand le scénario se termine.
 - **Mode de la boucle** — change le mode de fonctionnement (par ex. vers un mode plus prudent).
 - **Note Careportal** — enregistre un événement (par ex. *Exercice*, *Maladie*) pour qu'il apparaisse sur le graphique et dans Nightscout.
 
@@ -63,7 +63,7 @@ Passez d'une étape à l'autre avec **Suivant**/**Précédent** : *Changement d
 
 Chaque étape commence par une courte explication de ce que fait l'action. Les étapes ressemblent à ceci, ici avec le modèle *Exercice* :
 
-**Cible Temp** — choisissez un de vos préréglages de cible temporaire :
+**Cible Temp** — saisissez la valeur cible. Les boutons **Charger la cible depuis** en dessous copient la cible d'un de vos préréglages de cible temporaire. Le scénario garde sa propre valeur : si vous changez le préréglage plus tard, le scénario ne change pas.
 
 ![L'étape Cible Temp](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Un scénario sans scénario suivant vous demande seulement de confirmer :
 
 Terminer un scénario **annule** les changements qu'il a faits (par exemple le changement de profil et la cible temporaire qu'il a lancés). La boîte de dialogue **Terminer le scénario** liste ce qui sera annulé, par exemple *Annuler Cible Temporaire*, *Annuler le changement de profil*, *Réactiver SMB* ou *Annuler le remplacement du mode actif*. Les saisies Careportal faites par le scénario restent : la boîte de dialogue indique alors *Les entrées CarePortal ne seront pas annulées*. La confirmation demande *Mettre fin au scénario "..." et annuler les modifications ?* et liste ce qui sera annulé, une ligne par modification : par exemple *Annuler Cible Temporaire*, *Annuler le changement de profil*, *Réactiver SMB* ou *Annuler le remplacement du mode actif*. Les notes du careportal restent : la liste se termine alors par *Les entrées CarePortal ne seront pas annulées*. Vous obtenez la même confirmation, que vous terminiez le scénario depuis la bannière de l'écran principal ou depuis l'écran Scénarii.
 
-Pendant qu'un scénario est actif, le profil et la cible sur l'écran principal portent une petite icône de scénario quand c'est le scénario qui les a définis. Le panneau **Scénarii** de la barre de navigation en bas reste disponible pour démarrer un autre scénario :
+Pendant qu'un scénario est actif, le panneau **Scénarii** de la barre de navigation en bas reste disponible pour démarrer un autre scénario :
 
 ![Le panneau Scénarii pendant qu'un scénario est actif](../images/v4/Scenes/scenes_sheet_active.png)
 
 Quand la durée se termine d'elle-même, les changements sont annulés tout de suite et la bannière devient **Scénario terminé** avec un bouton **Fermer**. Fermer enlève seulement la bannière de l'écran — le scénario lui-même est déjà terminé. Les règles d'automatisation et un scénario enchaîné continuent donc sans attendre.
+
+(scenes-change-running)=
+### Modifier le scénario en cours
+
+Vous n'avez pas besoin de terminer un scénario pour l'ajuster. Pendant qu'un scénario est en cours, une carte en haut du panneau **Scénarii** montre ce qu'il fait maintenant : le **pourcentage du profil**, la **cible**, les **SMB** et l'heure de **fin**. Pour ouvrir le panneau, appuyez sur **Scénarii** dans la barre de navigation en bas ou appuyez sur la bannière du scénario sur l'écran principal.
+
+- Changez une valeur avec **−** et **+**. Le pourcentage du profil change par pas de 5. Une valeur modifiée est affichée dans la couleur d'accentuation.
+- Appuyez sur **Appliquer**. Comme quand vous démarrez un scénario, vous obtenez une confirmation qui liste le changement avant que quoi que ce soit ne soit appliqué.
+- **Fin** termine le scénario.
+
+Une valeur que le scénario ne règle pas montre ce qui s'applique maintenant. Si vous la changez, elle devient une partie du scénario et se termine avec lui. Un scénario sans fin affiche *Jusqu'à ce que vous le terminiez* : sa fin ne peut pas être déplacée. Changer la fin n'envoie rien de nouveau à la pompe ; un scénario suivant se décale avec la nouvelle fin.
+
+(scenes-ongoing)=
+### Le scénario Temporaire
+
+Quand aucun scénario n'est en cours, la carte en haut du panneau **Scénarii** s'appelle **Temporaire** (*Modifier le pourcentage du profil, la cible ou les SMB pendant un certain temps*). Appuyez dessus pour l'ouvrir, réglez les valeurs voulues et l'heure de fin, puis appuyez sur **Démarrer**. Cela démarre un scénario fait seulement de ces valeurs :
+
+- Il n'est pas enregistré dans votre liste de scénarios.
+- Il a toujours une fin. La carte propose une heure à partir de maintenant ; déplacez la fin selon vos besoins.
+- Une fois en cours, il se comporte comme tout autre scénario : vous pouvez le modifier ou le terminer depuis la même carte.
+
+Grâce au scénario Temporaire, le bouton **Scénarii** de la barre de navigation en bas est là même si vous n'avez créé aucun scénario.
+
+(scenes-locks)=
+### Ce que vous ne pouvez pas changer pendant qu'un scénario est en cours
+
+Un scénario en cours gère la cible temporaire et le profil, pour que sa fin puisse annuler ce qu'il a réglé. Pendant qu'un scénario est en cours :
+
+- Un **changement de profil** ou une **cible temporaire** à part est refusé, avec le message *Le scénario « … » est en cours. Modifiez cette valeur dans le scénario ou terminez d'abord le scénario.* C'est pareil depuis le téléphone, **AAPSClient**, les commandes SMS et la montre. Changez plutôt la valeur dans le scénario (voir ci-dessus), ou terminez le scénario.
+- Sur l'écran principal, un appui sur le profil ou sur la cible ouvre le panneau **Scénarii** au lieu de l'écran Profil ou Cible Temp.
+- Une cible temporaire **Hypo** est toujours autorisée, et la terminer aussi. Pendant qu'une cible temporaire Hypo est en cours, la cible sur l'écran principal ouvre l'écran Cible Temp comme d'habitude.
+- Un bolus avec une cible temporaire *Repas imminent* est quand même injecté. Seule la cible temporaire n'est pas appliquée, et la confirmation indique *Cible temporaire non définie : le scénario « … » est en cours*.
+- [Autotune](../AdvancedOptions/Autotune.md) garde son profil ajusté, mais attend la fin du scénario pour faire le changement de profil.
+- Le **mode de fonctionnement** et le paramètre **Activer SMB** ne sont pas verrouillés. Sous **Activer SMB**, une note vous dit quand un scénario décide des SMB, par exemple *Le scénario Sport désactive les SMB. Ce paramètre s'applique à nouveau quand le scénario se termine.* Quand un scénario désactive les SMB, le résultat de la boucle indique *SMB désactivé par le scénario …*. Un scénario peut aussi activer les SMB, mais vos objectifs, votre pompe, le mode de fonctionnement et max IOB peuvent toujours interdire les SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Quand la durée se termine d'elle-même, les changements sont annulés tout de s
 Un scénario ne doit pas forcément être démarré à la main — l'**Automatisation** peut le lancer pour vous. Quand vous ajoutez une action à une règle d'automatisation (**Gestion → Automatisation**), le choix des actions contient une catégorie **Scénarii** :
 
 - **Exécuter le scénario** — active un scénario quand les déclencheurs de la règle se déclenchent (par exemple à une heure fixée, quand vous arrivez quelque part, ou quand la glycémie passe un seuil).
+- **Arrêter le scénario** — terminer un scénario avant la fin de sa durée, par exemple quand vous quittez un lieu. Il termine le scénario choisi seulement si ce scénario est celui en cours maintenant, et il ne démarre pas le scénario suivant.
 - **Activer le scénario** / **Désactiver le scénario** — rend un scénario disponible (ou indisponible) sans l'activer.
 
 ![Les actions « Scénarii » dans le choix des actions de l'automatisation](../images/v4/Scenes/automation_scene_action.png)
 
 L'automatisation peut aussi **réagir à** un scénario : la liste des déclencheurs contient un déclencheur **Scénario**. Une règle peut ainsi s'exécuter seulement pendant qu'un scénario précis est actif. Avec l'**action de fin** d'un scénario (annuler, notifier ou enchaîner un autre scénario), cela permet aux scénarios de démarrer, de s'enchaîner et de se terminer automatiquement.
+
+Pendant qu'un scénario est en cours, les actions d'Automatisation qui démarrent ou arrêtent une cible temporaire, changent de profil ou changent le pourcentage du profil ne s'exécutent pas, car c'est le scénario qui gère ces valeurs. Pour qu'une seule règle passe d'un scénario au suivant, ou règle une cible temporaire après un scénario, placez **Arrêter le scénario** en premier dans la liste des actions de la règle — voir [l'ordre des actions](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ L'automatisation peut aussi **réagir à** un scénario : la liste des déclenc
 
 Le **scénario actif est synchronisé** sur tous vos appareils associés — activez-le sur un téléphone et les autres l'affichent aussi.
 
-Un **client** associé (**AAPSClient**) peut aussi activer ou terminer un scénario : la demande est envoyée au **maître**, qui crée la confirmation et applique le scénario sur son propre état. Voir [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md) pour savoir comment cela fonctionne.
+Un **client** appairé (**AAPSClient**) peut aussi activer, modifier ou terminer un scénario, et démarrer le scénario Temporaire : la demande est envoyée au **maître**, qui rédige la confirmation et l'applique sur son propre état. Il faut pour cela le [rôle](#client-master-control-roles) *Aidant* ou supérieur, et la même version d'**AAPS** sur les deux téléphones. Voir [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md) pour savoir comment cela fonctionne.
 
 (scenes-from-watch)=
 ### Depuis une montre Wear OS

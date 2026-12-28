@@ -22,9 +22,11 @@ Sørg for, at `Automatic Calibration` (7) er deaktiveret. Hvis der er flueben ve
 
 Tryk på `Extra Options`(8)
 
-    {admonition} Sikkerhedsadvarsel
-    :class: warning
-    Du skal slå »Upload treatments« (upload behandlinger) fra i xDrip, ellers kan behandlinger blive registreret dobbelt i Nightscout og i AAPSClient, og det giver forkert COB og IOB dér.
+```{warning}
+**Sikkerhedsadvarsel**
+
+Du skal slå »Upload treatments« (upload behandlinger) fra i xDrip, ellers kan behandlinger blive registreret dobbelt i Nightscout og i AAPSClient, og det giver forkert COB og IOB dér. 
+```
 
 Deaktiver `Upload treatments`(9), og sørg for, at du **IKKE** bruger `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Følg vejledningen:
 
 - Start sensoren i xDrip.
     
-        {admonition} Sikkerhedsadvarsel
-        :class: warning
-        Brug ikke sensordata, før opvarmningen på en time er slut: værdierne kan være ekstremt høje og give forkerte beslutninger i AAPS.
+    ```{warning}
+    **Sikkerhedsadvarsel**
+    
+    Brug ikke sensordata, før opvarmningen på en time er slut: værdierne kan være ekstremt høje og give forkerte beslutninger i AAPS.  
+    ```
     
     → Hamburgermenu (1) → Start sensor (2) → Start sensor (3) → Indstil det præcise tidspunkt, hvor du startede den med readeren eller producentens app. Hvis du ikke startede den i dag, så svar »Not Today« (4).
 

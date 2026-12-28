@@ -290,7 +290,7 @@ Hvis du gjør endringer i **Profilen** din, pass på at du redigerer riktig **Pr
 
 **Profilhjelper er ment som en hjelp til å finne en startprofil for barnet ditt. Selv om den bygger på datasett fra to ulike sykehus, må du alltid snakke med behandlingsteamet ditt før du bruker en ny profil!**
 
-Profilhjelper tilbyr datasett fra to ulike sykehus for barn, for å finne en startprofil for barnet ditt opp til 18 år.
+Profilhjelper tilbyr datasett fra to ulike sykehus for barn, for å finne en startprofil for barnet ditt opp til 18 år. Hvis du oppgir en alder over 18, brukes profilen for 18 år, og du blir ikke spurt om vekten: skriv inn TDD.
 
 ![Profilhjelper barn 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

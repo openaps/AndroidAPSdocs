@@ -220,7 +220,9 @@ Nightscout — це сервер «у хмарі», але є також окр�
 
 **AAPS** не бере ці зміни з Nightscout. Робіть такі зміни прямо в застосунку **AAPS** або на спареному **AAPSClient**.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Розумні годинники
 

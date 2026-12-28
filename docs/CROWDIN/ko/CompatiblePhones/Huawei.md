@@ -2,9 +2,11 @@
 
 **이 페이지가 다루는 휴대폰:** **EMUI 12 ~ EMUI 15**를 사용하는 Huawei 휴대폰. 이들은 모두 Android 12 기반이며, Android 12는 현재 버전의 **AAPS**에 필요한 최소 버전입니다. 더 오래된 EMUI 버전의 휴대폰에서는 [이전 AAPS 버전](#maintenance-android-version-aaps-version)만 사용할 수 있습니다.
 
-```{admonition} HarmonyOS NEXT / HarmonyOS 5 휴대폰 :class: warning
+```{warning}
+**HarmonyOS NEXT / HarmonyOS 5 휴대폰**
 
-중국에서 판매되는 최근 Huawei 휴대폰은 HarmonyOS NEXT(HarmonyOS 5 이상)를 사용합니다. 이 시스템은 더 이상 Android가 아니므로 **AAPS**를 실행할 수 없습니다. ```
+중국에서 판매되는 최근 Huawei 휴대폰은 HarmonyOS NEXT(HarmonyOS 5 이상)를 사용합니다. 이 시스템은 더 이상 Android가 아니므로 **AAPS**를 실행할 수 없습니다.
+```
 
 Huawei 휴대폰은 백그라운드에서 실행 중인 앱을 매우 적극적으로 종료합니다. 아래 설정을 모두 **AAPS**와 CGM 앱(예: xDrip+ 또는 Juggluco)에 적용하십시오. 그렇지 않으면 화면이 꺼져 있을 때 루프와 혈당 측정값이 멈출 수 있습니다.
 

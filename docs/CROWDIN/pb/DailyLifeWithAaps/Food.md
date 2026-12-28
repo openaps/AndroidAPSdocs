@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Banco de alimentos
 
 O banco de dados **Alimentos** é a sua lista pessoal de alimentos salvos. Cada entrada guarda os **carboidratos** de um alimento (e, se quiser, a gordura, a proteína, a energia e uma categoria). Assim, você pode manter as coisas que come com frequência em um só lugar e iniciar um bólus a partir de um alimento salvo, com os carboidratos já preenchidos.

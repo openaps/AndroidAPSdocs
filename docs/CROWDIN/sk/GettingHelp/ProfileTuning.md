@@ -1,4 +1,5 @@
-# Ladenie profilu AAPS
+(tweaking-the-aaps-profile)=
+# Návod na ladenie profilu
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Všimnite si tiež:
 To znamená, že jedlo je strávené a v tele už nie sú žiadne sacharidy.
 
 **AAPS** môže ukazovať [COB=0, aj keď ešte máte aktívne sacharidy](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**COB klesne na 0 príliš skoro**
+
+Ak COB klesne na 0, kým vaša glykémia po jedle ešte stúpa, a na grafe COB vidíte oranžové bodky, **AAPS** odpočítal sacharidy podľa [minimálneho vstrebávania sacharidov](#cob-calculation-oref1), a to rýchlejšie, ako ste ich vstrebali.
+
+- Najprv skontrolujte svoje hodnoty I:C a ISF: pozrite [Prečo algoritmus správne nedetekuje COB?](#cob-calculation-why-not-detected).
+- Pri jedle, ktoré sa vstrebáva pomaly, rozložia [predĺžené sacharidy](../DailyLifeWithAaps/ExtendedCarbs.md) sacharidy na niekoľko hodín.
+- Môžete znížiť **SMB min 5m dopad sacharidov** (pozrite [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Najprv si prečítajte varovanie nižšie.
+- **Citlivosť AAPS** a **Citlivosť vážený priemer** počítajú minimum z veľkosti každého jedla. Neohlásené jedlá (UAM) však zistí iba **Citlivosť Oref1**: pozrite [Detekcia citlivosti](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- **Príliš vysoká** hodnota zníži COB na nulu príliš skoro. Okruh potom podá menej inzulínu a vaša glykémia môže nejaký čas zostať vysoká.
+- **Príliš nízka** hodnota ponechá COB ešte hodiny po tom, ako sa sacharidy vstrebali. Okruh potom podáva inzulín na sacharidy, ktoré už v tele nie sú, čo môže spôsobiť hypoglykémiu. Toto je nebezpečnejšia strana.
+
+Hodnotu meňte po malých krokoch a niekoľko dní sledujte svoje COB a glykémiu po jedle.
+```
 
 ## Definície [profilu](../SettingUpAaps/YourAapsProfile.md)
 

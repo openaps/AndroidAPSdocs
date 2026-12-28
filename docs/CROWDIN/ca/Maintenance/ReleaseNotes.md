@@ -71,6 +71,15 @@ La versió 4.0.2 necessita **Nightscout 15.0.9** o posterior. Actualitzeu primer
 El telèfon principal ja no agafa els tractaments, els objectius temporals, els canvis de perfil ni els canvis de mode de funcionament que s'han introduït al lloc web de Nightscout o en altres aplicacions. Per fer canvis des d'un altre telèfon, feu servir un [AAPSClient](../RemoteFeatures/ClientMasterControl.md) emparellat i activeu **Permetre el control des dels clients** al telèfon principal.
 ```
 
+**Novetats**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Canvis**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ El telèfon principal ja no agafa els tractaments, els objectius temporals, els 
 - Aliments @MilosKozak:
   - Un aliment que s'afegeix o es canvia a Nightscout arriba a AAPS sense una Sincronització completa (#5675)
   - El telèfon principal envia els seus canvis d'aliments a Nightscout. Un AAPSClient emparellat amb el rol Cuidador canvia els aliments a través del telèfon principal ([Els aliments es comparteixen a través de Nightscout](#v4changes-food-sync))
-- [Escenes](../DailyLifeWithAaps/Scenes.md): el percentatge del perfil d'una escena en ús es mou en passos de 5 @MilosKozak
+- [Escenes](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Una escena en marxa és propietària de l'objectiu temporal i del perfil: no es poden canviar fora de l'escena, excepte un objectiu temporal Hipo ([Què no podeu canviar mentre hi ha una escena en marxa](#scenes-locks))
+  - L'escena en marxa es pot canviar mentre funciona; el seu percentatge del perfil canvia en passos de 5 ([Canviar l'escena en marxa](#scenes-change-running))
+  - La targeta **Temporal** inicia una escena a partir de valors que definiu per a una estona, sense desar-la a la vostra llista d'escenes ([L'escena Temporal](#scenes-ongoing))
+  - Una escena conserva el seu propi valor d'objectiu. **Carregar objectiu des de** copia l'objectiu d'un objectiu temporal predefinit
+- [Automatització](../DailyLifeWithAaps/Automations.md): nova acció **Aturar escena** @olorinmaia
+- Pantalla principal @MilosKozak:
+  - Nou bloc d'estat: el mode de funcionament es dibuixa al voltant del cercle de glucèmia, i uns xips mostren què fa el llaç amb la insulina ara i la sensibilitat amb paraules ([Bloc d'estat](#aaps-screens-profile--target))
+  - La barra superior s'amaga en totes les disposicions de pantalla. Un botó de menú i un botó de configuració es queden al costat de la píndola del perfil
+  - Els [widgets](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** i **Cercle de glucèmia AAPS** s'assemblen al bloc d'estat de la pantalla principal
+- [Configurador](#configuration-v4): una targeta per categoria. Un toc en un plugin l'obre, el botó d'intercanvi el canvia @MilosKozak
+- Configuració: un bàner avisa quan el Mode simple amaga opcions ([Mode simple](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS comprova el número de sèrie i el firmware de la bomba en l'emparellament @MilosKozak
+- Exportació de la configuració amb [Automatització](../DailyLifeWithAaps/Automations.md): l'acció espera l'enviament al núvol i falla quan falla un dels llocs triats @MilosKozak
+- Assistent de perfil: una edat superior a 18 anys rep el perfil dels 18 anys (#5689) @MilosKozak
 
 **Col·laboradors**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Llista completa de canvis: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Data de publicació: 23-10-2023
 - neteja de proves @ryanhaining @MilosKozak
 - més de 110.000 línies de codi noves, 240.000 línies canviades, 6884 fitxers canviats
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Comentaris importants sobre l'ús de l'API v3 en lloc de la v1 per a Nightscout amb AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Comentaris importants sobre l'ús de l'API v3 en lloc de la v1 per a Nightscout amb AAPS**
 
 v1 és el protocol antic que es fa servir per intercanviar dades entre el lloc web de NS i el servidor de NS. Té moltes limitacions
 - v1 només envia 2 dies de dades
@@ -785,7 +810,9 @@ Data de publicació: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Versió 2.8.1.1**
 

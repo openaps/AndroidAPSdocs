@@ -20,12 +20,12 @@ Google 於 2025 年 6 月[宣布變更](https://android-developers.googleblog.co
 
 下表摘要說明 Google 的變更對不同 Wear OS 版本上的 AAPS（舊版引擎）錶盤造成的影響：
 
-| Wear OS 版本              | 基礎 Android 版本 | API 層級 | 對 AAPS（舊版）錶盤的影響                                                                                     |
-| ----------------------- | ------------- | ------ | --------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16    | 36     | **舊版錶盤已無法使用** — AAPS 會改為安裝[Watch Face Format 錶盤](#wearos-aaps-v4-watchface)：您自訂的錶盤，或 AAPS V4 複雜功能錶盤 |
-| Wear OS 5               | Android 14    | 34     | **嚴重** — 互動模式經常無法運作、複雜功能凍結、動畫停止                                                                     |
-| Wear OS 4               | Android 13    | 33     | **中度** — 更新頻率受限、漏掉更新、部分功能失效                                                                         |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11    | 30     | **輕微** — 仍支援舊版引擎                                                                                    |
+| Wear OS 版本              | 基礎 Android 版本 | API 層級 | 對 AAPS（舊版）錶盤的影響                                                                                         |
+| ----------------------- | ------------- | ------ | ------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16    | 36     | **舊版錶盤已無法使用** — AAPS 會改為安裝 [Watch Face Format 錶盤](#wearos-aaps-v4-watchface)：你的自訂錶盤、AAPS V4 複雜功能錶盤或總覽錶盤 |
+| Wear OS 5               | Android 14    | 34     | **嚴重** — 互動模式經常無法運作、複雜功能凍結、動畫停止                                                                         |
+| Wear OS 4               | Android 13    | 33     | **中度** — 更新頻率受限、漏掉更新、部分功能失效                                                                             |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11    | 30     | **輕微** — 仍支援舊版引擎                                                                                        |
 
 如果您的手錶使用的版本會導致 AAPS 錶盤運作不穩定，您可以改用相容的錶盤，透過**複雜功能**顯示 AAPS 資料；也可以使用 [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) 的複雜功能，資料由 **AAPS** 的[外部輔助應用程式](#external-companion-apps)外掛提供。在 **Wear OS 6 及更新版本**中，AAPS 會安裝以新格式製作的替代錶盤，請參閱下方說明。
 
@@ -33,12 +33,21 @@ Google 於 2025 年 6 月[宣布變更](https://android-developers.googleblog.co
 
 ### Wear OS 6 及更新版本 — AAPS 安裝的錶盤
 
-搭載 **Wear OS 6 或更新版本**的手錶無法將傳統 AAPS 錶盤做為錶盤使用。這類手錶上的 AAPS 手錶應用程式內建了兩款使用 Google 全新 **Watch Face Format** 格式的錶盤。 Wear OS 只允許應用程式安裝**一款**錶盤，因此您可以選擇要在手錶上使用哪一款：
+搭載 **Wear OS 6 或更新版本**的手錶無法將傳統 AAPS 錶盤做為錶盤使用。對於這些手錶，AAPS 手錶應用程式內建三款使用 Google 全新 **Watch Face Format** 的錶盤。 Wear OS 僅允許應用程式安裝 **一個**錶盤，因此你可以選擇手錶上要使用的錶盤：
 
 - **自訂錶盤**（預設）：顯示您從手機使用 **載入錶盤**功能載入的自訂錶盤（請參閱[切換至 AAPS 錶盤](#WearOS_changing-to-AAPS-watchface)）。手錶會將您的設計顯示為圖片，因此所有現有的自訂錶盤都能使用。自訂錶盤可能會提供資訊欄位，但這些欄位在圖片中**無法使用**，因為 Wear OS 只會將資訊欄位資料提供給真正的錶盤。長按錶盤即可進入唯一的設定：選擇螢幕恆亮時要顯示一般時鐘，還是調暗後的自訂設計。
 - **資訊欄位錶盤**（**AAPS V4** 錶盤）：內含**七個資訊欄位**，並**預先設定為顯示 AAPS 資料**：血糖值、IOB、COB、[血糖圖表資訊欄位](#Watchfaces-complications)、基礎率／臨時目標，以及左上方資訊欄位中的**執行模式**圖示（輕觸即可從手錶變更循環模式）。輕觸上方的時間即可開啟手錶的鬧鐘應用程式。您可以在錶盤編輯器中變更各個資訊欄位的顯示內容。
+- **總覽錶盤** {bdg-info}`AAPS 4.0.2+`：簡單易讀的錶盤，外觀與手機上的總覽畫面相同。顯示血糖圓圈、IOB、COB，以及一行說明循環目前如何處理胰島素的文字。請參閱 [總覽錶盤](#wearos-overview-watchface)。
 
-請在手機上選擇：開啟 **Wear** 外掛，然後在**手錶上安裝的錶盤**下方選擇其中一款。只有在連線至 Wear OS 6 或更新版本的手錶時，才會顯示此卡片。 **AAPS** 會要求您確認，因為手錶會立即替換目前的錶盤。切換離開**資訊欄位錶盤**時，您在錶盤編輯器中變更的資訊欄位也會重設為預設值，確認訊息中會說明這一點。選取**資訊欄位錶盤**時，自訂錶盤按鈕會隱藏，並改為顯示錶盤預覽。選取**資訊欄位錶盤**時載入自訂錶盤，**AAPS** 會提醒您切換至**自訂錶盤**，才能在手錶上看到該錶盤。
+在手機上開啟 **Wear** 外掛，查看 **手錶上已安裝的錶盤**，即可選擇錶盤。只有在連線至 Wear OS 6 或更新版本的手錶時，才會顯示此卡片。
+
+{bdg-info}`AAPS 4.0.2+` 每款錶盤都有一張卡片，附上預覽圖片和簡短說明。左右滑動即可查看其他卡片。目前使用中的錶盤，其卡片會顯示外框和文字 **目前在手錶上使用**。若要更換錶盤，請點選另一張卡片上的 **在手錶上使用**。 （**AAPS** 4.0.1 及更早版本會顯示錶盤清單，包含前兩款錶盤。）
+
+![顯示錶盤卡片的 Wear 外掛，手錶目前使用總覽錶盤](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** 會要求您確認，因為手錶會立即替換目前的錶盤。從 **複雜功能錶盤** 或 **總覽錶盤** 切換至其他錶盤時，你在錶盤編輯器中變更的複雜功能會還原為預設值。確認訊息中會說明這一點。只有在 **自訂錶盤**卡片顯示時，才會顯示自訂錶盤的按鈕（**載入錶盤**等）。如果手錶目前使用其他錶盤，而你載入自訂錶盤，**AAPS** 會提醒你選取 **自訂錶盤**。
+
+卡片上可能會顯示 **請更新手錶上的 AAPS，才能使用此錶盤**，取代原本的按鈕。這表示手錶上的 **AAPS** 應用程式版本比手機上的舊。請在手錶上安裝相同版本的 **AAPS Wear**。
 
 - AAPS 手錶應用程式首次在這類手錶上執行時，所選錶盤會**自動安裝並啟用**，之後也會隨著手錶應用程式**自動更新**。
 - 如果您移除了錶盤，手錶 AAPS**主選單**底部會出現**安裝錶盤**項目，輕觸即可重新安裝。
@@ -75,6 +84,67 @@ Google 於 2025 年 6 月[宣布變更](https://android-developers.googleblog.co
 :class: note
 如果您在<strong>設定</strong> > <strong>安全性與隱私權</strong>中設定了<strong>螢幕鎖定類型</strong>，手錶在鎖定時會隱藏資訊欄位資料，因此錶盤上的資訊欄位會保持空白，直到您解鎖為止。若要讓資料持續顯示，請在相同選單中關閉<strong>隱藏資訊</strong>。
 ```
+
+(wearos-overview-watchface)=
+
+### 總覽錶盤
+
+{bdg-info}`AAPS 4.0.2+`
+
+**總覽錶盤**簡單易讀。它的外觀與手機上的總覽畫面相同，因此你不必熟悉兩種不同的畫面。若要在手錶上使用，請參閱 [AAPS 安裝的錶盤](#wearos-aaps-v4-watchface)。
+
+| 錶盤                                               | 稍後的碳水化合物                                                               | 永遠開啟顯示畫面                                                             |
+| ------------------------------------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| ![總覽錶盤](../images/wearos/overview_watchface.png) | ![顯示稍後碳水化合物的總覽錶盤](../images/wearos/overview_watchface_carbs_later.png) | ![永遠開啟顯示畫面上的總覽錶盤](../images/wearos/overview_watchface_always_on.png) |
+
+顯示內容：
+
+- **總覽畫面中的血糖圓圈**：血糖值、變化量、讀取值的時間和趨勢。運作模式箭頭和 SMB 標記會顯示在圓環上，與手機上的畫面相同。 The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- 圓圈下方顯示 **IOB** 和 **COB**。你輸入的稍後要攝取的碳水化合物會取代 **COB** 名稱顯示，例如「稍後 32 g」。
+- **目前的胰島素**：以一行文字說明循環目前如何處理胰島素。顯示臨時基礎率（%）和最近一次的 SMB。循環未執行時（已暫停、中斷連線或停用），會顯示剩餘時間。沒有結束時間的模式會顯示模式名稱。
+- 螢幕邊緣的**兩個側邊欄**。預設情況下，左側欄會顯示 **AAPS** 手機的電池電量，右側欄則會顯示儲液槽中剩餘的胰島素量。 You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+
+點按後會開啟手錶 App 中對應的畫面：
+
+| 點按     | 開啟        |
+| ------ | --------- |
+| 血糖圓圈   | _血糖圖表_    |
+| 運作模式箭頭 | _運作模式選擇器_ |
+| IOB    | _注射_      |
+| COB    | _嚮導_      |
+| 目前胰島素線 | _循環狀態_    |
+
+以下是將**複雜功能點按動作**保留為**預設**時的點按動作，請參閱[複雜功能相關設定](#WearOsSmartwatch-complication-settings)。手機上的**穿戴裝置控制**關閉時，點按運作模式箭頭、IOB 和 COB 會開啟主選單。
+
+(wearos-overview-watchface-side-bars)=
+
+**側邊欄。**長按錶盤，點按**自訂**，然後為**圓圈左側**和**圓圈右側**選擇資料來源。只有兩個側邊欄可以變更。錶盤的其他部分都是固定的。
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+
+**永遠顯示畫面。**永遠顯示畫面會顯示時間和相同的血糖圓圈，但亮度較低，讀取值則以白色顯示。手錶錶面編輯器中的兩個開關可用來顯示或隱藏其他部分：**永遠顯示：IOB 和 COB** 以及 **永遠顯示：目前胰島素**。這兩個開關預設都已開啟。永遠顯示畫面不會顯示側邊欄。讀取值的時間會自行累加，手錶進入休眠時也一樣。
+
+**舊資料。**超過 12 分鐘的讀取值會被劃上一條線。手錶超過 12 分鐘未從手機取得資料時，運作模式箭頭和 SMB 標記會消失。此時目前胰島素線會是空白，IOB 和 COB 則會顯示「--」。
 
 ### Wear OS 3
 

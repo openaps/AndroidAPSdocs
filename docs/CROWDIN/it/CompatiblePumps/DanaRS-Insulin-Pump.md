@@ -6,9 +6,10 @@
 
 * Nei micro DanaRS/i/i2 l'app usa "BASAL A". I dati esistenti vengono sovrascritti.
 
-    {contents} Indice
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Funzioni del micro con AAPS
 

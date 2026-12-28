@@ -1,4 +1,5 @@
-# Dostrajanie profilu AAPS
+(tweaking-the-aaps-profile)=
+# Poradnik dostrajania profilu
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Zwróć też uwagę:
 Oznacza to, że posiłek jest strawiony i w Twoim organizmie nie ma już węglowodanów.
 
 **AAPS** może pokazywać [COB=0, gdy wciąż masz aktywne węglowodany](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**COB spada do 0 zbyt wcześnie**
+
+Jeśli COB spada do 0, gdy Twoja BG nadal rośnie po posiłku, a na wykresie COB widzisz pomarańczowe kropki, to **AAPS** odjął węglowodany według [minimalnego wchłaniania węglowodanów](#cob-calculation-oref1), szybciej, niż zostały wchłonięte.
+
+- Najpierw sprawdź swoje IC i ISF: zobacz [Dlaczego algorytm nie wykrywa poprawnie COB?](#cob-calculation-why-not-detected).
+- Przy posiłku, który wchłania się powoli, [przedłużone węglowodany](../DailyLifeWithAaps/ExtendedCarbs.md) rozkładają węglowodany na kilka godzin.
+- Możesz zmniejszyć **SMB min wpływ węglowodanów (5 min)** (zobacz [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Najpierw przeczytaj ostrzeżenie poniżej.
+- **Wrażliwość AAPS** i **Wrażliwość ŚredniaWażona** obliczają minimum na podstawie wielkości każdego posiłku. Jednak tylko **Wrażliwość Oref1** wykrywa nieogłoszone posiłki (UAM): zobacz [Detekcja wrażliwości (sensitivity)](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Wartość **za wysoka** zbyt wcześnie sprowadza COB do zera. Pętla podaje wtedy mniej insuliny, a twoja BG może przez pewien czas pozostać wysoka.
+- Wartość **za niska** utrzymuje COB przez wiele godzin po wchłonięciu węglowodanów. Pętla podaje wtedy insulinę na węglowodany, których już nie ma, co może spowodować hipoglikemię. To jest groźniejsza strona.
+
+Zmieniaj wartość małymi krokami i przez kilka dni obserwuj COB i BG po posiłkach.
+```
 
 ## Definicje [Profilu](../SettingUpAaps/YourAapsProfile.md)
 

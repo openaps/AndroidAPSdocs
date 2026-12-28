@@ -272,11 +272,25 @@ geen
 
 * geen. Zolang de voorwaarden van een regel met deze actie waar zijn, controleert **AAPS** de regels eronder in de lijst niet. Zodra de voorwaarden weer onwaar zijn, worden de regels eronder weer zoals gewoonlijk gecontroleerd. Voeg deze actie toe aan een regel die voorrang moet krijgen op de regels eronder (zie [de volgorde van de automatiseringen](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Acties:** **Scène uitvoeren**, **Scène inschakelen**, **Scène uitschakelen** (in de groep **Scènes**)
+**Acties:** **Scène uitvoeren**, **Stop scène**, **Scène inschakelen**, **Scène uitschakelen** (in de groep **Scènes**)
 
 **Opties:**
 
-* kies de [scène](Scenes.md) die je wilt uitvoeren, inschakelen of uitschakelen.
+* selecteer de [scène](Scenes.md) die je wilt uitvoeren, stoppen, inschakelen of uitschakelen.
+* **Stop scène** beëindigt de geselecteerde scène alleen als dat de scène is die nu loopt. Als er een andere scène loopt, blijft die ongemoeid, en de regel wordt overgeslagen zolang de geselecteerde scène niet loopt. De scène eindigt alsof je hem zelf had gestopt: de vervolgscène wordt niet gestart.
+* Zolang een [scène](Scenes.md) loopt, is die de eigenaar van het tijdelijke streefdoel en het profiel. De acties die een tijdelijk streefdoel starten of stoppen, het profiel wisselen of het profielpercentage wijzigen, hebben dan "geen scène actief" nodig, tenzij er in dezelfde regel een actie **Stop scène** vóór staat.
+
+(Automations-order-of-actions)=
+### De volgorde van de acties in een regel
+
+De acties van een regel worden uitgevoerd in de volgorde van de lijst. Als een regel meer dan één actie heeft, heeft elke actie een greep: houd hem ingedrukt om de actie omhoog of omlaag te slepen.
+
+De volgorde is belangrijk voor de **Voorwaarden** die **AAPS** aan een regel toevoegt. Een eerdere actie kan beëindigen wat voor een latere actie beëindigd moet zijn:
+
+* *Stop tijdelijk streefdoel*, daarna *Start tijdelijk streefdoel*: de regel wordt ook uitgevoerd terwijl er een tijdelijk streefdoel loopt, omdat de eerste actie het beëindigt.
+* *Stop scène*, daarna *Scène uitvoeren* (of een actie voor een tijdelijk streefdoel of een profiel): de regel wordt ook uitgevoerd terwijl de eerste scène loopt. Zo kan één regel van scène wisselen.
+
+De voorwaarden die onder de regel staan, volgen elke verplaatsing. Elke voorwaarde wordt opnieuw gecontroleerd vlak voordat de bijbehorende actie wordt uitgevoerd. Als een eerdere actie niet heeft bereikt wat nodig was, stopt de regel daar en zegt het [logboek van Automatisering](#Automations-automation-logs) waarom, bijvoorbeeld *Gestopt, omdat niet aan de voorwaarde wordt voldaan: Tijdelijk streefdoel bestaat niet*.
 
 Als de ‘Actie’ is toegevoegd, moet je de standaardwaarden veranderen in de gewenste waarde door erop te klikken en ze aan te passen.
 
@@ -366,6 +380,8 @@ Schermafbeeldingen met de triggers van de Automatisering:
 
 Let op: het exporteren wordt vastgelegd in Careportal
 
+De actie wacht tot de export elke plaats heeft bereikt die je hebt gekozen (lokaal, cloudopslag of beide). Als één plaats mislukt, mislukt de actie en zegt de melding welke, bijvoorbeeld "*De instellingen zijn lokaal geëxporteerd, maar het opslaan in de cloud is MISLUKT!*".
+
 ### Automatisch exporteren: Pod activering (alleen patchpomp)
 
 Schermafbeeldingen met de triggers van de Automatisering:
@@ -377,6 +393,7 @@ Schermafbeeldingen met de triggers van de Automatisering:
 Let op: het exporteren wordt vastgelegd in Careportal. Let op: Automatisering start **helemaal niet** als je niet eerder zelf de instellingen hebt geëxporteerd. Zie [Instellingen → Onderhoud](#preferences-maintenance-settings) om het automatisch exporteren van instellingen goed in te schakelen.
 
 
+(Automations-automation-logs)=
 ## Logboek van Automatisering
 
 **AAPS** toont een logboek van de laatste gebeurtenissen van **Automatisering** onderaan het scherm **Automatisering**, onder de regels. Gebruik het om te controleren of je regels zijn gestart wanneer je dat verwachtte.

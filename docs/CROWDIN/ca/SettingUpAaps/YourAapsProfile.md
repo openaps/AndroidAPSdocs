@@ -290,7 +290,7 @@ L'[Assistent de perfil](#aaps-screens-profile-helper) (menú ☰ → **Assistent
 
 **L'Assistent de perfil està pensat per ajudar-vos a trobar el perfil inicial per al vostre fill. Encara que es basa en dades de dos hospitals diferents, parleu sempre amb el vostre equip mèdic abans de fer servir un perfil nou!**
 
-L'Assistent de perfil ofereix dades de dos hospitals diferents per trobar el perfil inicial per a nens fins a 18 anys.
+L'Assistent de perfil ofereix dades de dos hospitals diferents per trobar el perfil inicial per a nens fins a 18 anys. Si introduïu una edat superior a 18 anys, es fa servir el perfil dels 18 anys i no es demana el pes: introduïu la TDD.
 
 ![Assistent de perfil per a nens 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

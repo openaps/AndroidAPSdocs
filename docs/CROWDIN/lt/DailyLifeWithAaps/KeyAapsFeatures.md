@@ -48,7 +48,9 @@ Uždaras ciklas veikia laikydamasis daugelio saugos ribų, kurias galima nustaty
 
 Uždaras ciklas galimas tik jei esate **[7 mokymo etape](#objectives-objective7)** ar aukštesniame ir naudojate palaikomą pompą.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -180,7 +182,7 @@ Jei tikslas pakeistas dėl jautrumo nustatymo, pagrindiniame ekrane jis rodomas 
 
 ### Naudoti SMB
 
-Įjunkite šią parinktį, kad būtų naudojama SMB funkcija. Jei ji išjungta, **SMB** nebus suleidžiami.
+Įjunkite šią parinktį, kad būtų naudojama SMB funkcija. Jei ji išjungta, **SMB** nebus suleidžiami. Kol veikia [scenarijus](Scenes.md), kuris nustato SMB, sprendžia scenarijus, ir tai nurodo pastaba po šiuo nustatymu; nustatymas vėl galioja, kai scenarijus baigiasi.
 
 Ją įjungus atsiranda naujų nustatymų.
 
@@ -311,9 +313,11 @@ Ją pasirinkus, jos **Parametrai** apima OpenAPS SMB nustatymus ir grupę **Auto
 - **SMB dozės ribos išplėtimas**: kiek kartų galima viršyti įprastą SMB dydžio ribą ([maksimalus bazės minučių skaičius](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), numatytoji reikšmė 30 minučių). Numatytoji reikšmė 1 nieko nekeičia; galima iki 5. Šią eksperimentinę reikšmę didinkite pamažu ir atsargiai.
 - **AIO ribos procentas**: didžiausio AIO procentas, kurį viršijus SMB išjungiami.
 
-    {admonition} Tik patyrusiems naudotojams
-    :class: danger
-    Su numatytosiomis reikšmėmis Automatinis JIF nieko nekeičia. Kiekviena padidinta reikšmė daro **AAPS** agresyvesnę. Keiskite po vieną reikšmę, mažais žingsniais, ir kelias dienas stebėkite rezultatą. Būkite ypač atsargūs, jei **Didžiausia AutoISF reikšmė** viršija 2,5.
+```{danger}
+**Tik patyrusiems naudotojams**
+
+Su numatytosiomis reikšmėmis Automatinis JIF nieko nekeičia. Kiekviena padidinta reikšmė daro **AAPS** agresyvesnę. Keiskite po vieną reikšmę, mažais žingsniais, ir kelias dienas stebėkite rezultatą. Būkite ypač atsargūs, jei **Didžiausia AutoISF reikšmė** viršija 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

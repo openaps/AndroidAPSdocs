@@ -156,7 +156,9 @@ Obrázky jsou ve složce images pro angličtinu a do ostatních jazyků je autom
 
 Obrázky zatím nepřekládáme: obrázky mají obsahovat **co nejméně textu**, aby byly přístupné i čtenářům, kteří neumí anglicky.
 
-(make-a-PR-image-size)= Používejte rozumnou velikost obrázků, aby byly čitelné na počítači, tabletu i mobilu.
+(make-a-PR-image-size)=
+
+Používejte rozumnou velikost obrázků, aby byly čitelné na počítači, tabletu i mobilu.
 
 - Snímky obrazovky z webových stránek mají mít šířku nejvýše **1050 pixelů**.
 - Diagramy postupů mají mít šířku nejvýše **1050 pixelů**.
@@ -191,6 +193,8 @@ Proto je dobré začít názvem souboru a za ním dát zvolený název odkazu.
 
 Používejte jen malá písmena a slova oddělujte pomlčkou.
 
+Za pojmenovaným odkazem (referencí) nechte prázdný řádek. Bez něj může Crowdin spojit pojmenovaný odkaz s následujícím řádkem a odkaz pak na přeložených stránkách nefunguje. Pokud na jednom místě potřebujete dva pojmenované odkazy, dejte prázdný řádek i mezi ně.
+
 Potom na tento odkaz odkažte v textu, který píšete, tímto typem odkazu.
 
 - Interní odkazy na pojmenované odkazy v textu: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Navíc můžete přidat sbalitelné poznámky s podrobnými informacemi, aby už
 
 #### Poznámky
 
-    ```{admonition} Nadpis poznámky
-    :class: note
+Poznámku zapište takto:
+
+    ```{note}
+    **Nadpis poznámky**
+    
     Toto je poznámka.
     ```
     
 
-```{admonition} Nadpis poznámky :class: note Toto je poznámka.
+Vypadá takto:
 
-    <br />#### Varování
-    
-    ````
-    ```{admonition} Varování
-    :class: warning
-    Toto je varování.
-    
+```{note}
+**Nadpis poznámky**
 
-    ```{admonition} Nadpis varování
-    :class: warning
+Toto je poznámka.
+```
+
+#### Varování
+
+Varování zapište takto:
+
+    ```{warning}
+    **Nadpis varování**
+    
     Toto je varování.
     ```
     
-    #### Sbalitelné poznámky
-    
-    
 
-    {admonition} podrobnější informace pro zájemce
+Vypadá takto:
+
+```{warning}
+**Nadpis varování**
+
+Toto je varování.
+```
+
+Můžete použít také `{tip}`, `{important}` a `{danger}`.
+
+Nadpis napište tučně na první řádek uvnitř rámečku, ne na řádek se zpětnými apostrofy. Na některých starších stránkách Crowdin rozbije rámeček, který má nadpis vedle zpětných apostrofů, a přeložená stránka pak ztratí své formátování.
+
+#### Sbalitelné poznámky
+
+Sbalitelnou poznámku zapište takto:
+
+    ```{admonition} podrobnější informace pro zájemce
     :class: dropdown
     
     Tato poznámka je sbalená,
     takže sem můžete přidat delší obsah
     a nezabere na stránce příliš místa.
+    ```
     
 
-````
-
-```{admonition} podrobnější informace pro zájemce :class: dropdown Tato poznámka je sbalená, takže sem můžete přidat delší obsah a nezabere na stránce příliš místa.
-
-```
+Nepoužívejte sbalitelnou poznámku na starší stránce, aniž byste potom zkontrolovali přeloženou stránku.
 
 ## Tabulky
 

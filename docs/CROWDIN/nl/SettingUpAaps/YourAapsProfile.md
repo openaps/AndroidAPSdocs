@@ -290,7 +290,7 @@ De [Profielhulp](#aaps-screens-profile-helper) (menu ☰ → **Profielhulp**) ka
 
 **Profielhulp is bedoeld om je te helpen een eerste profiel voor je kind te vinden. Ook al is het gebaseerd op gegevens van twee verschillende ziekenhuizen: overleg altijd met je medische team voordat je een nieuw profiel gebruikt!**
 
-Profielhulp biedt gegevens van twee verschillende ziekenhuizen voor kinderen om een eerste profiel te vinden voor je kind tot 18 jaar.
+Profielhulp biedt gegevens van twee verschillende ziekenhuizen voor kinderen om een eerste profiel te vinden voor je kind tot 18 jaar. Als je een leeftijd boven 18 invoert, wordt het profiel van leeftijd 18 gebruikt, en wordt het gewicht niet gevraagd: voer de TDD in.
 
 ![Profielhulp kinderen 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

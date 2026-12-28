@@ -37,9 +37,13 @@
 - Android 12'de bu ayar gösterilmez: **AAPS** her zaman telefonun dilini kullanır.
 - Ayar, [basit modda](#preferences-simple-mode) gizlidir.
 
-(preferences-simple-mode)= **Basit mod**
+(preferences-simple-mode)=
+
+**Basit mod**
 
 **AAPS**'i ilk kez kurduğunuzda **basit mod** varsayılan olarak etkindir. **Basit modda** ayarların önemli bir kısmı gizlenir ve tercihlerin yerine önceden tanımlanmış değerler kullanılır. **AAPS** kullanıcı arayüzünü ve ayarlarını tanıdıktan sonra basit modu kapatmalısınız.
+
+Basit mod bir ayar listesinde bir şeyi gizlediğinde, listenin üstündeki bir şeritte "*Basit mod açık, bu nedenle bazı ayarlar gizli*" yazar. **Genel** bölümündeki anahtara gitmek için şeride dokunun.
 
 **İnsülin konsantrasyonu desteği**
 
@@ -317,13 +321,26 @@ Ayar, [basit modda](#preferences-simple-mode) gizlidir.
 
 Algoritma, [karbonhidratların ne zaman emildiğini](../DailyLifeWithAaps/CobCalculation.md) belirlemek için KŞ etkisini (BGI, kan şekeri etkisi) kullanır.
 
-Karbonhidrat emilimi kanınızın tepkilerine göre dinamik olarak hesaplanamadığı zamanlarda, **AAPS** karbonhidratlarınıza varsayılan bir azalma uygular. Temelde bir güvenlik önlemidir. Bu değer yalnızca **CGM** okumalarında boşluk olduğunda veya fiziksel aktivite, normalde **AAPS**'in AKRB'yi azaltmasına neden olacak kan şekeri yükselişini tamamen "tükettiğinde" kullanılır.
+Karbonhidrat emilimi kanınızın tepkilerine göre dinamik olarak hesaplanamadığı zamanlarda, **AAPS** karbonhidratlarınıza varsayılan bir azalma uygular. Temelde bir güvenlik önlemidir. AKRB'niz varken **AAPS**, her 5 dakikada KŞ'nizde gördüğü karbonhidrat etkisini bu minimum değerle karşılaştırır ve ikisinden büyük olanı kullanır.
 
 Basitçe söylemek gerekirse: Algoritma, mevcut insülin vb. dozundan etkilendiğinde KŞ'lerinizin nasıl davranması *gerektiğini* "bilir". Beklenen davranıştan pozitif bir sapma olduğunda, bir miktar karbonhidrat emilmiş/azalmış sayılır. Büyük değişiklik=çok karbonhidrat vs.
 
-min_5m_carbimpact, 5 dakika başına varsayılan karbonhidrat emilim etkisini tanımlar. Tüm parametrelerin açıklaması için [OpenAPS tercihler ve güvenlik ayarları dokümantasyonuna](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact) bakın.
+min_5m_carbimpact, karbonhidratların KŞ'niz üzerindeki minimum etkisidir; birimi 5 dakikada mg/dL'dir (mmol/L kullandığınızda da). AKRB'niz varken **AAPS**, KŞ'niz bunu göstermese bile her 5 dakikada AKRB'den en az bu kadarını düşer.
 
-AMA için standart değer 3, SMB için 8'dir.
+Değerin gram karbonhidrat olarak ne anlama geldiğini görmek için onu karbonhidrat duyarlılığınıza bölün ve 12 ile çarpın. Karbonhidrat duyarlılığı, İDF'nizin IC'nize bölümüdür: 1 g karbonhidratın KŞ'nizi ne kadar yükselttiğini gösterir. Sonuç, saatte AKRB'den çıkan minimum karbonhidrat miktarıdır.
+
+Örneğin, ünite başına 40 mg/dL İDF ve ünite başına 10 g IC ile 1 g karbonhidrat KŞ'yi 4 mg/dL yükseltir. Bu durumda 8 değeri, AKRB'nin saatte en az 8 ÷ 4 × 12 = 24 g azaldığı anlamına gelir.
+
+Minimum değerin nereden geldiği [duyarlılık eklentisine](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) bağlıdır:
+
+- **Oref1 duyarlılık**, sabit **SMB min. 5 dk karb etkisi** ayarını kullanır. Varsayılan değer 8'dir ve 1'den 12'ye kadar değerler alır. **Emilim kesme** süresinden sonra kalan karbonhidratlar silinir.
+- **AAPS duyarlılık** ve **Ağırlıklı ortalama duyarlılık** sabit bir değer kullanmaz. **AAPS**, her öğün için karbonhidratı **Emilim max süre** değerine böler; böylece AKRB en geç bu sürenin sonunda sıfıra ulaşır.
+
+**AMA min. 5 dk karb etkisi** ayarı (varsayılan 3), OpenAPS AMA algoritmasına aittir. Bu AKRB hesaplaması onu kullanmaz.
+
+Duyarlılık eklentisini veya algoritmayı değiştirdiğinizde bir ayarı elle değiştirmeniz gerekmez. Varsayılan değerler, algoritmanın geliştiricileri tarafından bir güvenlik önlemi olarak seçilmiştir. Bunlar klinik olarak test edilmiş değerler değildir. Kaynak: [OpenAPS tercihler ve güvenlik ayarları dokümantasyonu](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Bunun bir öğünün AKRB'si için ne anlama geldiğini öğrenmek için bkz. [AKRB hesaplaması](#cob-calculation-oref1). AKRB sıfıra çok erken ulaştığında ne yapmanız gerektiğini öğrenmek için bkz. [Profil ince ayar kılavuzu](#profiletuning-cob-zero-early).
 
 Ana ekrandaki AKRB grafiği, min_5m_carbimpact kullanıldığında AKRB eğrisinin üst kısmı boyunca turuncu noktalar gösterir.
 
@@ -352,7 +369,7 @@ Gerekirse BT Watchdog'u etkinleştirin (örneğin Dana pompaları için). Pompay
 
 Buradaki seçenekler, [Konfigürasyon > Pompa](#Config-Builder-pump) bölümünde seçtiğiniz pompa sürücüsüne göre değişir. Pompanızı [pompa ile ilgili talimatlara](../Getting-Started/CompatiblePumps.md) göre eşleştirin ve ayarlayın.
 
-Örneğin **Sanal pompa** ile bölümün adı **Sanal pompa ayarları** olur. Sanal pompanın taklit ettiği **Pompa tipi**ni ve durumunun Nightscout'a yüklenip yüklenmeyeceğini seçersiniz:
+Örneğin **Sanal pompa** ile bölümün adı **Sanal pompa ayarları** olur. Sanal pompanın taklit edeceği **Pompa tipi**'ni seçersiniz. Pompa durumu her zaman Nightscout'a yüklenir, bu nedenle "Nightscout'a pompa durumunu aktar" anahtarı kaldırıldı:
 
 ![Ayarlar > Sanal pompa ayarları](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Bir websocket, Nightscout bağlantısını açık tutar, böylece veriler ve kom
 - Ana telefonda yalnızca **İstemci kontrolüne izin ver** açıkken veya KŞ kaynağı Nightscout iken çalışırlar, çünkü telefon yalnızca o zaman bir websocket'i açık tutar.
 - **CGM** kaynağı telefonunuzdaysa (örneğin xDrip veya BYODA), Nightscout alarmları yerine o uygulamanın alarmlarını kullanın.
 - NS duyuruları, Nightscout [duyurularını](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS** bildirimlerinde gösterir.
+- Nightscout alarmları ve duyuruları websocket bağlantısı üzerinden gelir. Ana telefonda yalnızca **İstemci kontrolüne izin ver** açıkken veya KŞ kaynağı Nightscout iken çalışırlar; aksi halde iki anahtarın altındaki bir not bunu belirtir.
 - Belirli bir süre Nightscout'tan veri gelmediğinde çalan eski veri ve acil eski veri alarmlarının eşiğini değiştirebilirsiniz.
 
 ### Uzaktan kontrol

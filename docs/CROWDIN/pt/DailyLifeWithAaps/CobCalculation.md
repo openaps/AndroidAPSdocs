@@ -22,6 +22,7 @@ Por exemplo, se o **FSI** do **Perfil** do utilizador for 100 e o **IHC** for 5,
 
 Os hidratos de carbono também serão absorvidos pelos métodos descritos abaixo, conforme o algoritmo de sensibilidade selecionado no **AAPS** do utilizador.
 
+(cob-calculation-oref1)=
 ## Sensibilidade aos hidratos de carbono - Oref1
 
 Os hidratos de carbono não absorvidos são cortados após o tempo definido:
@@ -35,12 +36,17 @@ Os hidratos de carbono não absorvidos são cortados após o tempo definido:
 A captura de ecrã acima é de uma versão anterior do **AAPS** — no **AAPS** 4 os gráficos têm um aspeto um pouco diferente, mas o gráfico de **HCA** mostra a mesma informação.
 ```
 
+Com o Oref1, o **AAPS** retira aos HCA pelo menos o [min_5m_carbimpact](#Preferences-min_5m_carbimpact) a cada 5 minutos. Assim, os HCA de uma refeição chegam a zero, o mais tardar, ao fim de: hidratos de carbono × fator de sensibilidade aos hidratos de carbono ÷ min_5m_carbimpact × 5 minutos.
+
+Por exemplo, com 15 g de hidratos de carbono, um fator de sensibilidade aos hidratos de carbono de 6,4 mg/dl por grama e um min_5m_carbimpact de 8, os HCA chegam a zero, o mais tardar, ao fim de 15 × 6,4 ÷ 8 × 5 = 60 minutos. Se a refeição for absorvida mais devagar do que isso, os HCA mostram 0 antes de todos os hidratos de carbono serem absorvidos.
 
 ## Sensibilidade aos hidratos de carbono - WeightedAverage
 
 A absorção é calculada para ter HCA = 0 após o tempo definido:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Com a Sensibilidade AAPS e a Média ponderada da Sensibilidade, a absorção mínima dos hidratos de carbono não é um valor fixo. O **AAPS** divide os hidratos de carbono de cada refeição pelo **Tempo máximo de absorção**. Por exemplo, 15 g de hidratos de carbono com um **Tempo máximo de absorção** de 6 horas perdem pelo menos 2,5 g por hora.
 
 Se for usada a absorção mínima de hidratos de carbono (min_5m_carbimpact) em vez do valor calculado a partir dos desvios da **glicose**, aparece um ponto cor de laranja no gráfico de **HCA**.
 
@@ -65,13 +71,15 @@ Na captura de ecrã acima, em 66 % do tempo a absorção dos hidratos de carbono
 - Tenha cuidado para não dar insulina a mais nem acumular insulina!
 
 
+(cob-calculation-why-not-detected)=
 ### Porque é que o algoritmo não deteta corretamente os HCA?
 
 Isto pode acontecer porque:
 - Talvez o utilizador tenha sobrestimado os hidratos de carbono ao introduzi-los.
 - Atividade / exercício depois da refeição anterior.
 - O IHC precisa de ser ajustado.
-- O valor de min_5m_carbimpact está errado (o recomendado é 8 com SMB e 3 com AMA).
+- A refeição é absorvida mais devagar do que a absorção mínima dos hidratos de carbono (veja [Sensibilidade aos hidratos de carbono - Oref1](#cob-calculation-oref1)).
+- O valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) está errado (o valor predefinido é 8, usado apenas com **Sensibilidade Oref1**).
 
 
 ## Correção manual dos hidratos de carbono introduzidos

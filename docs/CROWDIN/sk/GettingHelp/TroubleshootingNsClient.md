@@ -32,9 +32,11 @@ Ak je vaša stránka hostovaná na Azure, mnohí ľudia zistili, že problémy s
 
 Ako náhradné riešenie problémov s pripojením na Azure nastavte v Application settings HTTP protocol na 2.0 a Websockets na ON
 
-    {admonition} Vzdialené ovládanie potrebuje websockety
-    :class: important
-    Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch. Hlavný telefón ho používa, iba keď je zapnuté **Povoliť ovládanie klientom**. Ak sa spojenie cez websockety stále prerušuje, vzdialené ovládanie nefunguje. Synchronizácia dát stále funguje, ale pomalšie. Váš hosting Nightscoutu musí podporovať websockety.
+```{important}
+**Vzdialené ovládanie potrebuje websockety**
+
+Websockety sú **povinné** pre vzdialené ovládanie z **AAPSClient**, na oboch telefónoch. Hlavný telefón ho používa, iba keď je zapnuté **Povoliť ovládanie klientom**. Ak sa spojenie cez websockety stále prerušuje, vzdialené ovládanie nefunguje. Synchronizácia dát stále funguje, ale pomalšie. Váš hosting Nightscoutu musí podporovať websockety.
+```
 
 * Žiadna glykémia z Nightscoutu
 

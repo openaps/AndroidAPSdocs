@@ -92,20 +92,25 @@ L'écran a trois parties :
 
 Quand vous sélectionnez une carte de préréglage, sa **cible** et sa **durée** sont chargées dans l'éditeur.
 
-```{admonition} Préréglages intégrés et préréglages personnalisés :class: note Les préréglages intégrés — **Repas imminent**, **Activité** et **Hypo** — existent toujours et **ne peuvent pas être supprimés** (vous pouvez quand même modifier leurs valeurs et les enregistrer). Les préréglages que vous créez vous-même sont **personnalisés** : vous pouvez les modifier ou les supprimer librement.
+```{note}
+**Préréglages intégrés et préréglages personnalisés**
 
-    <br />### Activer une cible temporaire
-    
-    Faites glisser jusqu'au préréglage voulu (ses valeurs sont chargées dans l'éditeur), ajustez si besoin la **cible**/la **durée** dans l'éditeur, puis appuyez sur **▶ Activer**. Une confirmation affiche la cible exacte, la durée et la raison avant que quoi que ce soit démarre :
-    
-    ![Confirmation d'activation](../images/v4/TempTarget/TempTarget8.png)
-    
-    Après votre confirmation, la cible temporaire démarre tout de suite (ou à l'heure d'**Activation** choisie) et dure pendant la **durée** définie.
-    
-    ```{admonition} Modifier les valeurs ne sert qu'une fois — cela ne change pas le préréglage
-    :class: important
-    La **cible** et la **durée** dans l'éditeur sont les valeurs que **Activer** va utiliser *tout de suite*. Si vous les changez, ce changement est **temporaire** : il s'applique seulement à cette activation et **ne modifie pas le préréglage enregistré**. Vous pouvez ainsi « ajuster et activer » une CT ponctuelle (par exemple activer *Activité* avec une cible un peu différente aujourd'hui) sans changer le préréglage de façon permanente.
-    
+Les préréglages intégrés — **Repas imminent**, **Activité** et **Hypo** — existent toujours et **ne peuvent pas être supprimés** (vous pouvez quand même modifier leurs valeurs et les enregistrer). Les préréglages que vous créez vous-même sont **personnalisés** : vous pouvez les modifier ou les supprimer librement.
+```
+
+### Activer une cible temporaire
+
+Faites glisser jusqu'au préréglage voulu (ses valeurs sont chargées dans l'éditeur), ajustez si besoin la **cible**/la **durée** dans l'éditeur, puis appuyez sur **▶ Activer**. Une confirmation affiche la cible exacte, la durée et la raison avant que quoi que ce soit démarre :
+
+![Confirmation d'activation](../images/v4/TempTarget/TempTarget8.png)
+
+Après votre confirmation, la cible temporaire démarre tout de suite (ou à l'heure d'**Activation** choisie) et dure pendant la **durée** définie.
+
+```{important}
+**Modifier les valeurs ne sert qu'une fois — cela ne change pas le préréglage**
+
+La **cible** et la **durée** dans l'éditeur sont les valeurs que **Activer** va utiliser *tout de suite*. Si vous les changez, ce changement est **temporaire** : il s'applique seulement à cette activation et **ne modifie pas le préréglage enregistré**. Vous pouvez ainsi « ajuster et activer » une CT ponctuelle (par exemple activer *Activité* avec une cible un peu différente aujourd'hui) sans changer le préréglage de façon permanente.
+```
 
 ### Enregistrer les changements dans un préréglage
 
@@ -135,10 +140,12 @@ Une cible temporaire peut aussi être définie sans ouvrir cet écran :
 
 - avec les **interrupteurs de CT de la boîte de dialogue Glucides** — voir [plus bas](#TempTargets-carbs-dialog),
 - avec un **bouton de préréglage dans la [barre QuickLaunch](QuickLaunch.md)** — la catégorie *Modèles Cibles Temp* de *Configurer le lancement rapide* propose un bouton à un seul appui pour chacun de vos préréglages,
-- depuis une **montre Wear OS** (l'élément de menu / la tuile **Cible Temp**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - depuis un **client** associé — voir [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md),
 - dans un **[scénario](Scenes.md)** (l'action *Cible Temp*), ou
 - depuis une règle d'**Automatisation** (*Démarrer la cible temp* / *Arrêter la cible temp*).
+
+Pendant qu'un [scénario](Scenes.md) est en cours, c'est le scénario qui gère la cible temporaire : une nouvelle cible temporaire est refusée par tous ces moyens, sauf une cible temporaire **Hypo**. Changez plutôt la cible dans le scénario — voir [Ce que vous ne pouvez pas changer pendant qu'un scénario est en cours](#scenes-locks).
 
 * * *
 
@@ -152,13 +159,17 @@ Le moyen le plus rapide est d'appuyer sur la **pastille de cible** de l'écran p
 
 Cela ouvre l'écran **Cible Temp** décrit plus haut — faites glisser jusqu'à un préréglage et appuyez sur **▶ Activer**. Le même écran est aussi accessible par **Gestion** → **Cible Temp**.
 
-(TempTargets-carbs-dialog)= Quand vous saisissez des glucides, vous n'avez pas du tout besoin d'ouvrir l'écran **Cible Temp** : la **boîte de dialogue Glucides** (**Traitements** → **Glucides**) a en haut les interrupteurs **Début Traitement Hypo**, **Début Repas Imminent** et **Début Activités**. Activez-en un et le préréglage correspondant est activé en même temps que la saisie des glucides :
+(TempTargets-carbs-dialog)=
+
+Quand vous saisissez des glucides, vous n'avez pas du tout besoin d'ouvrir l'écran **Cible Temp** : la **boîte de dialogue Glucides** (**Traitements** → **Glucides**) a en haut les interrupteurs **Début Traitement Hypo**, **Début Repas Imminent** et **Début Activités**. Activez-en un et le préréglage correspondant est activé en même temps que la saisie des glucides :
 
 ![Interrupteurs de CT dans la boîte de dialogue Glucides](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} CT Hypo automatique
-    :class: note
-    Si vous ouvrez la **boîte de dialogue Glucides** pendant que votre glycémie est sous 72 mg/dl (4 mmol/l), **AAPS** active d'avance pour vous l'interrupteur **Début Traitement Hypo** (sauf si une cible temporaire plus haute avec une durée restante plus longue est déjà en cours).
+```{note}
+**CT Hypo automatique**
+
+Si vous ouvrez la **boîte de dialogue Glucides** pendant que votre glycémie est sous 72 mg/dl (4 mmol/l), **AAPS** active d'avance pour vous l'interrupteur **Début Traitement Hypo** (sauf si une cible temporaire plus haute avec une durée restante plus longue est déjà en cours).
+```
 
 (TempTargets-change-preset-defaults)=
 

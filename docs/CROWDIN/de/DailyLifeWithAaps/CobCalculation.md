@@ -22,6 +22,7 @@ Ist zum Beispiel im **Profil** der **ISF** 100 und das **I:C** 5,0 dann beträgt
 
 In Abhängigkeit vom von Dir in **AAPS** gewählten Empfindlichkeits-Algorithmus, werden auch Kohlenhydrate nach dem unten beschriebenen Verfahren aufgenommen (absorbiert).
 
+(cob-calculation-oref1)=
 ## Kohlenhydrat-Empfindlichkeit (Carb Sensitivity) - Oref1
 
 Nicht absorbierte Kohlenhydrate werden nach der eingestellten Zeit verworfen, werden also bei Berechnungen nicht mehr berücksichtigt:
@@ -35,12 +36,17 @@ Nicht absorbierte Kohlenhydrate werden nach der eingestellten Zeit verworfen, we
 Der Screenshot oben stammt aus einer älteren **AAPS**-Version. In **AAPS** 4 sehen die Diagramme etwas anders aus, das **COB**-Diagramm enthält aber dieselben Informationen.
 ```
 
+Mit Oref1 zieht **AAPS** alle 5 Minuten mindestens den Wert [min_5m_carbimpact](#Preferences-min_5m_carbimpact) vom COB ab. Das COB einer Mahlzeit erreicht also spätestens nach dieser Zeit null: Kohlenhydrate × Faktor der Kohlenhydrat-Empfindlichkeit ÷ min_5m_carbimpact × 5 Minuten.
+
+Ein Beispiel: Mit 15 g Kohlenhydraten, einem Faktor der Kohlenhydrat-Empfindlichkeit von 6,4 mg/dl pro Gramm und einem min_5m_carbimpact von 8 erreicht das COB spätestens nach 15 × 6,4 ÷ 8 × 5 = 60 Minuten null. Wird die Mahlzeit langsamer aufgenommen, zeigt COB 0 an, bevor alle Kohlenhydrate aufgenommen sind.
 
 ## Kohlenhydrat-Empfindlichkeit - Gewichteter Mittelwert
 
 Die Kohlenhydrat-Aufnahme wird so berechnet, dass nach einer vorgegebener Zeit COB = 0 ist:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Mit „Sensitivität AAPS“ und „Durchschnittliche Sensitivität“ ist die minimale Kohlenhydrat-Aufnahme kein fester Wert. **AAPS** teilt die Kohlenhydrate jeder Mahlzeit durch die **Maximale Absorptionsdauer**. Ein Beispiel: 15 g Kohlenhydrate nehmen um mindestens 2,5 g pro Stunde ab, wenn **Maximale Absorptionsdauer** auf 6 Stunden eingestellt ist.
 
 In der **COB**-Kurve wird ein orangener Punkt angezeigt, wenn die minimale Kohlenhydrat-Aufnahme (min_5m_carbimpact) anstelle eines aus den Entwicklungen des **Glukosewertes** berechneten Wertes verwendet wird.
 
@@ -51,7 +57,7 @@ In der **COB**-Kurve wird ein orangener Punkt angezeigt, wenn die minimale Kohle
 
 ### Wie erkennt AAPS falsche COB-Werte?
 
-Normalerweise erkennt __AAPS__ eine Kohlenhydrat-Aufnahme anhand von **Glukosewert**-Veränderungen. Für den Fall, dass Du Kohlenhydrate eingegeben hast, aber **AAPS** die erwartete Absorption nicht durch **Glukosewert**-Veränderungen erkennen kann, wird als sog. Fallback zur Berechnung der Absorption die [min_5m_carbimpact](#Preferences-min_5m_carbimpact)-Methode verwendet. Da dieses Verfahren nur die minimale Kohlenhydrat-Aufnahme ohne Berücksichtigung von Glukosewert-Änderungen berechnet, kann dies zu falschen COB-Werten führen.
+Normalerweise erkennt __AAPS__ eine Kohlenhydrat-Aufnahme anhand von **Glukosewert**-Veränderungen. Für den Fall, dass Du Kohlenhydrate eingegeben hast, aber **AAPS** die erwartete Absorption nicht durch **Glukosewert**-Veränderungen erkennen kann, wird als sog. Fallback zur Berechnung der Absorption die [min_5m_carbimpact](#Preferences-min_5m_carbimpact)-Methode verwendet. Da dieses Verfahren nur die minimale Kohlenhydrat-Aufnahme ohne Berücksichtigung von **BG**-Abweichungen berechnet, kann dies zu falschen COB-Werten führen.
 
 ![Hinweis fehlerhafte COB Werte](../images/v4/Screens/Calculator_SlowCarbAbsorption.png)
 
@@ -65,13 +71,15 @@ In der Abbildung oben wurde 66% der Kohlenhydrat-Resorption durch min_5m_carbimp
 - Achte darauf, nicht zu viel Insulin zu geben oder Insulin zu stapeln!
 
 
+(cob-calculation-why-not-detected)=
 ### Warum erkennt der Algorithmus COB nicht richtig?
 
 Das kann folgende Gründe haben:
 - Die Kohlenhydratmenge wurde bei der Eingabe potenziell überschätzt.
 - Sportliche Aktivität oder Bewegung nach der vorangegangenen Mahlzeit.
 - Dein IC-Wert (dt. KH-Faktor) muss angepasst werden.
-- Dein Wert für min_5m_carbimpact ist falsch (für SMB wird 8 empfohlen, 3 für AMA).
+- Die Mahlzeit wird langsamer aufgenommen als die minimale Kohlenhydrat-Aufnahme (siehe [Kohlenhydrat-Empfindlichkeit (Carb Sensitivity) - Oref1](#cob-calculation-oref1)).
+- Der Wert für [min_5m_carbimpact](#Preferences-min_5m_carbimpact) ist falsch (Standard ist 8, wird nur mit **Sensitivität Oref1** verwendet).
 
 
 ## Manuelle Korrektur der eingegebenen Kohlenhydrate

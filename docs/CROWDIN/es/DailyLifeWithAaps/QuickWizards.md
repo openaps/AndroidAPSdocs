@@ -55,7 +55,9 @@ Para un botón en modo **Asistente** eliges qué datos usa el cálculo:
 
 ## Validez — cuándo aparece el botón
 
-(quickwizard_validity)= El **Rango de tiempo válido** (*Desde / Hasta*) controla **cuándo** se muestra y se puede usar un Asistente rápido. Un botón configurado, por ejemplo, para **06:00–10:00** solo aparece por la mañana. Así un Asistente rápido de *Desayuno* no llena tu pantalla (ni se toca por error) a la hora de la cena. Fuera de su horario, el botón no se muestra en el panel **Tratamientos** ni en la [barra de Lanzamiento rápido](QuickLaunch.md). Un botón de la barra no se borra: vuelve cuando su horario empieza otra vez.
+(quickwizard_validity)=
+
+El **Rango de tiempo válido** (*Desde / Hasta*) controla **cuándo** se muestra y se puede usar un Asistente rápido. Un botón configurado, por ejemplo, para **06:00–10:00** solo aparece por la mañana. Así un Asistente rápido de *Desayuno* no llena tu pantalla (ni se toca por error) a la hora de la cena. Fuera de su horario, el botón no se muestra en el panel **Tratamientos** ni en la [barra de Lanzamiento rápido](QuickLaunch.md). Un botón de la barra no se borra: vuelve cuando su horario empieza otra vez.
 
 Cuando el rango de tiempo válido es menor de 4 horas, el botón también se oculta durante 30 minutos después de usarlo, para no introducir la misma comida dos veces por error.
 

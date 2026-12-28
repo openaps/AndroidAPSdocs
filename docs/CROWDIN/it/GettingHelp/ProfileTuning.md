@@ -1,4 +1,5 @@
-# Mettere a punto il Profilo di AAPS
+(tweaking-the-aaps-profile)=
+# Guida alla messa a punto del profilo
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Tieni presente anche che:
 Significa che il pasto è stato digerito e nel tuo corpo non ci sono più carboidrati.
 
 **AAPS** potrebbe indicare [COB=0 anche se hai ancora carboidrati attivi](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**I COB arrivano a 0 troppo presto**
+
+Se i COB vanno a 0 mentre la tua glicemia sale ancora per il pasto, e vedi punti arancioni nel grafico dei COB, **AAPS** ha tolto i carboidrati con l'[assorbimento minimo dei carboidrati](#cob-calculation-oref1), più velocemente di quanto tu li abbia assorbiti.
+
+- Controlla prima il tuo I:C e il tuo ISF: vedi [Perché l'algoritmo non rileva correttamente i COB?](#cob-calculation-why-not-detected).
+- Per un pasto che viene assorbito lentamente, i [carboidrati estesi](../DailyLifeWithAaps/ExtendedCarbs.md) distribuiscono i carboidrati su più ore.
+- Puoi abbassare **SMB impatto min CHO in 5m** (vedi [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Leggi prima l'avviso qui sotto.
+- **Sensibilità AAPS** e **Sensibilità WeightedAverage** calcolano il minimo in base alla dimensione di ogni pasto. Ma solo **Sensibilità Oref1** rileva i pasti non dichiarati (UAM): vedi [Rilevamento sensibilità](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Un valore **troppo alto** porta i COB a zero troppo presto. Il loop allora dà meno insulina, e la tua glicemia può restare alta per un po' di tempo.
+- Un valore **troppo basso** mantiene i COB per ore dopo che i carboidrati sono stati assorbiti. Il loop allora dà insulina per carboidrati che non ci sono più, e questo può causare ipoglicemia. Questo è il lato più pericoloso.
+
+Cambia il valore a piccoli passi, e osserva i tuoi COB e la tua glicemia dopo i pasti per diversi giorni.
+```
 
 ## Definizioni del [Profilo](../SettingUpAaps/YourAapsProfile.md)
 

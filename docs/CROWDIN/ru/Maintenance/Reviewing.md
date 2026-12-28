@@ -175,7 +175,9 @@ HbA1c: оценка гликированного гемоглобина, рас�
 
 Эта вкладка показывает все заметки и записи портала терапии, сохраненные в **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Режим работы
 
 ![Режим работы](../images/Maintenance/TreatmentsView6.png)

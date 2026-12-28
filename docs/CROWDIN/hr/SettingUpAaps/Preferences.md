@@ -37,9 +37,13 @@ U **AAPS**-u v4 postavke se nalaze na zaslonu **Postavke**. Do njih vode tri put
 - Na Androidu 12 ova se postavka ne prikazuje: **AAPS** uvijek koristi jezik telefona.
 - Postavka je skrivena u [jednostavnom načinu rada](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Jednostavni način rada**
+(preferences-simple-mode)=
+
+**Jednostavni način rada**
 
 **Jednostavni način rada** zadano je uključen kada prvi put instalirate **AAPS**. U **jednostavnom načinu rada** skriven je velik broj postavki, a postavke su zamijenjene unaprijed zadanim vrijednostima. Jednostavni način rada trebali biste isključiti kada se upoznate s korisničkim sučeljem i postavkama **AAPS**-a.
+
+Dok jednostavni način rada skriva nešto na popisu postavki, natpis na vrhu popisa navodi „*Jednostavni način rada je uključen, pa su neke postavke skrivene*“. Dodirnite natpis da prijeđete na prekidač u odjeljku **Općenito**.
 
 **Podrška za koncentraciju inzulina**
 
@@ -317,13 +321,26 @@ Postavka je skrivena u [jednostavnom načinu rada](#preferences-simple-mode).
 
 Algoritam koristi BGI (blood glucose impact, utjecaj na glukozu u krvi) da odredi kada se [ugljikohidrati apsorbiraju](../DailyLifeWithAaps/CobCalculation.md).
 
-Kada se apsorpcija ugljikohidrata ne može dinamički izračunati iz reakcija vaše krvi, **AAPS** za vaše ugljikohidrate koristi zadano opadanje. U osnovi, to je sigurnosna zaštita. Ova vrijednost koristi se samo za vrijeme praznina u očitanjima **CGM**-a ili kada tjelesna aktivnost „potroši“ sav porast glukoze u krvi zbog kojeg bi **AAPS** inače smanjivao aktivne ugljikohidrate (COB).
+Kada se apsorpcija ugljikohidrata ne može dinamički izračunati iz reakcija vaše krvi, **AAPS** za vaše ugljikohidrate koristi zadano opadanje. U osnovi, to je sigurnosna zaštita. Dok imate COB, **AAPS** svakih 5 minuta uspoređuje učinak ugljikohidrata koji vidi u vašem GUK-u s ovim minimumom i koristi veću od te dvije vrijednosti.
 
 Jednostavno rečeno: algoritam „zna“ kako bi se vaš GUK *trebao* ponašati pod utjecajem trenutne doze inzulina itd. Kad god postoji pozitivno odstupanje od očekivanog ponašanja, dio ugljikohidrata se apsorbira/smanji. Velika promjena = mnogo ugljikohidrata itd.
 
-Vrijednost min_5m_carbimpact određuje zadani utjecaj apsorpcije ugljikohidrata za svakih 5 minuta. Potpuni opis parametra potražite u [dokumentaciji OpenAPS-a o postavkama i sigurnosnim postavkama](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+min_5m_carbimpact je minimalni učinak ugljikohidrata na vaš GUK, u mg/dL po 5 minuta (i kada koristite mmol/L). Dok imate COB, **AAPS** oduzima od COB-a barem toliko svakih 5 minuta, čak i kada vaš GUK to ne pokazuje.
 
-Standardna vrijednost za AMA je 3, a za SMB 8.
+Da vidite što vrijednost znači u gramima ugljikohidrata, podijelite je sa svojom osjetljivošću na ugljikohidrate i pomnožite s 12. Osjetljivost na ugljikohidrate je vaš ISF podijeljen s vašim IC-om: govori koliko 1 g ugljikohidrata podiže vaš GUK. Rezultat je minimalna količina ugljikohidrata koja se oduzima od COB-a po satu.
+
+Na primjer, uz ISF od 40 mg/dL po jedinici i IC od 10 g po jedinici, 1 g ugljikohidrata podiže GUK za 4 mg/dL. Vrijednost 8 tada znači da se COB smanjuje za najmanje 8 ÷ 4 × 12 = 24 g po satu.
+
+Odakle dolazi minimum, ovisi o [dodatku za osjetljivost](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Osjetljivost Oref1** koristi fiksnu postavku **SMB min. utjecaj ugljikohidrata u 5 min**. Zadana vrijednost je 8, a mogu se postaviti vrijednosti od 1 do 12. Ugljikohidrati koji preostanu nakon isteka vremena postavljenog u **Granično vrijeme apsorpcije** uklanjaju se.
+- **Osjetljivost AAPS** i **Osjetljivost ponderirani prosjek** ne koriste fiksnu vrijednost. Za svaki obrok **AAPS** dijeli ugljikohidrate s vrijednošću **Maks. vrijeme apsorpcije**, tako da COB padne na nulu najkasnije na kraju tog vremena.
+
+Postavka **AMA min. utjecaj ugljikohidrata u 5 min** (zadano 3) pripada algoritmu OpenAPS AMA. Ovaj izračun COB-a ne koristi tu postavku.
+
+Ne morate ručno mijenjati nijednu postavku kada promijenite dodatak za osjetljivost ili algoritam. Zadane vrijednosti odabrali su razvojni programeri algoritma kao sigurnosnu mjeru. To nisu klinički ispitane vrijednosti. Izvor je [dokumentacija OpenAPS-a o preferencijama i sigurnosnim postavkama](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Što to znači za COB obroka, pogledajte na stranici [Izračun aktivnih ugljikohidrata (COB)](#cob-calculation-oref1). Što učiniti kada COB prerano padne na nulu, pogledajte na stranici [Vodič za podešavanje profila](#profiletuning-cob-zero-early).
 
 Graf aktivnih ugljikohidrata (COB) na glavnom zaslonu pokazuje kada se koristi min_5m_carbimpact: narančaste točke prikazuju se uz vrh krivulje COB.
 
@@ -352,7 +369,7 @@ Ako je potrebno, uključite BT Watchdog (npr. za pumpe Dana). Isključuje Blueto
 
 Opcije ovdje ovise o tome koji ste upravljački program pumpe odabrali u [Konfiguracija > Pumpa](#Config-Builder-pump). Uparite i postavite pumpu prema [uputama za svoju pumpu](../Getting-Started/CompatiblePumps.md).
 
-Na primjer, uz **Virtualnu pumpu** odjeljak se zove **Postavke virtualne pumpe**. Odabirete **Vrstu pumpe** koju virtualna pumpa oponaša i hoće li se njezin status prenositi u Nightscout:
+Na primjer, uz **Virtualnu pumpu** odjeljak se zove **Postavke virtualne pumpe**. Birate **Tip pumpe** koji virtualna pumpa oponaša. Status pumpe uvijek se šalje u Nightscout, pa prekidača „Upload pump status to NS“ (Šalji status pumpe u NS) više nema:
 
 ![Postavke > Postavke virtualne pumpe](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Websocket drži vezu s Nightscoutom otvorenom, pa podaci i naredbe stižu odmah.
 - Na glavnom telefonu rade samo dok je uključeno **Dopusti upravljanje s klijenta** ili je Nightscout izvor GUK-a, jer samo tada telefon drži websocket otvorenim.
 - Ako imate izvor **CGM**-a na telefonu (npr. xDrip ili BYODA), koristite te alarme umjesto alarma Nightscouta.
 - NS najave prikazat će [najave](https://nightscout.github.io/nightscout/discover/#announcement) iz Nightscouta u obavijestima **AAPS**-a.
+- Alarmi i najave Nightscouta stižu putem websocket veze. Na glavnom telefonu rade samo dok je uključeno **Dopusti upravljanje s klijenta** ili dok je Nightscout izvor GUK-a; inače to navodi napomena ispod oba prekidača.
 - Možete promijeniti prag alarma zastarjelih podataka i hitnog alarma zastarjelih podataka, koji se oglase kada se iz Nightscouta neko vrijeme ne prime podaci.
 
 ### Daljinsko upravljanje

@@ -196,3 +196,32 @@ pre code {
 .toctree-wrapper li ul {
   display: none;
 }
+
+/* Version badges: the {added} / {changed} roles (docs/shared.conf.py), a small pill on its own line */
+.rst-content span.versionmodified {
+  display: inline-block;
+  padding: 1px 10px;
+  border: 1px solid;
+  border-radius: 12px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 80%;
+  white-space: nowrap;
+}
+.rst-content span.versionmodified.added {
+  background: #e6f4ea;
+  color: #1e6b33;
+  border-color: #b7dfc2;
+}
+.rst-content span.versionmodified.changed {
+  background: #fff4d9;
+  color: #7a5300;
+  border-color: #ecd59a;
+}
+/* a pill alone in its paragraph: pull it up under the heading */
+.rst-content p:has(> span.versionmodified:only-child) {
+  margin: -14px 0 16px;
+}
+.rst-content li p:has(> span.versionmodified:only-child) {
+  margin: 2px 0 8px;
+}

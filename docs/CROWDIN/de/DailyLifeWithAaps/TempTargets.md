@@ -92,20 +92,25 @@ Der Bildschirm hat drei Teile:
 
 Wählst Du eine Karte aus, werden ihr **Zielwert** und ihre **Dauer** in den Editor geladen.
 
-```{admonition} Eingebaute und eigene Vorlagen :class: note Die eingebauten Vorlagen – **Bald essen**, **Aktivität** und **Hypo** – gibt es immer, und sie **können nicht gelöscht werden** (ihre Werte kannst Du aber ändern und speichern). Alle Vorlagen, die Du selbst anlegst, sind **eigene** Vorlagen und lassen sich frei bearbeiten oder löschen.
+```{note}
+**Eingebaute und eigene Vorlagen**
 
-    <br />### Ein temporäres Ziel aktivieren
-    
-    Wische zur gewünschten Vorlage (ihre Werte werden in den Editor geladen), passe bei Bedarf **Zielwert**/**Dauer** im Editor an und tippe dann auf **▶ Aktivieren**. Eine Bestätigung zeigt den genauen Zielwert, die Dauer und die Begründung, bevor etwas startet:
-    
-    ![Aktivierungsbestätigung](../images/v4/TempTarget/TempTarget8.png)
-    
-    Nachdem Du bestätigt hast, startet das temporäre Ziel sofort (oder zum gewählten Zeitpunkt der **Aktivierung**) und läuft für die eingestellte **Dauer**.
-    
-    ```{admonition} Das Ändern der Zahlen gilt nur einmal – die Vorlage bleibt unverändert
-    :class: important
-    **Zielwert** und **Dauer** im Editor sind die Werte, die **Aktivieren** *jetzt* verwendet. Änderst Du sie, ist diese Änderung **vorübergehend**: Sie gilt nur für diese Aktivierung und **verändert die gespeicherte Vorlage nicht**. So kannst Du ein temporäres Ziel einmalig „anpassen und aktivieren“ (zum Beispiel heute *Aktivität* mit einem etwas anderen Zielwert), ohne die Vorlage dauerhaft zu ändern.
-    
+Die eingebauten Vorlagen – **Bald essen**, **Aktivität** und **Hypo** – gibt es immer, und sie **können nicht gelöscht werden** (ihre Werte kannst Du aber ändern und speichern). Alle Vorlagen, die Du selbst anlegst, sind **eigene** Vorlagen und lassen sich frei bearbeiten oder löschen.
+```
+
+### Ein temporäres Ziel aktivieren
+
+Wische zur gewünschten Vorlage (ihre Werte werden in den Editor geladen), passe bei Bedarf **Zielwert**/**Dauer** im Editor an und tippe dann auf **▶ Aktivieren**. Eine Bestätigung zeigt den genauen Zielwert, die Dauer und die Begründung, bevor etwas startet:
+
+![Aktivierungsbestätigung](../images/v4/TempTarget/TempTarget8.png)
+
+Nachdem Du bestätigt hast, startet das temporäre Ziel sofort (oder zum gewählten Zeitpunkt der **Aktivierung**) und läuft für die eingestellte **Dauer**.
+
+```{important}
+**Das Ändern der Zahlen gilt nur einmal – die Vorlage bleibt unverändert**
+
+**Zielwert** und **Dauer** im Editor sind die Werte, die **Aktivieren** *jetzt* verwendet. Änderst Du sie, ist diese Änderung **vorübergehend**: Sie gilt nur für diese Aktivierung und **verändert die gespeicherte Vorlage nicht**. So kannst Du ein temporäres Ziel einmalig „anpassen und aktivieren“ (zum Beispiel heute *Aktivität* mit einem etwas anderen Zielwert), ohne die Vorlage dauerhaft zu ändern.
+```
 
 ### Änderungen in einer Vorlage speichern
 
@@ -135,10 +140,12 @@ Ein temporäres Ziel lässt sich auch setzen, ohne diesen Bildschirm zu öffnen:
 
 - mit den **Schaltern für temporäre Ziele im Kohlenhydrat-Dialog** – siehe [unten](#TempTargets-carbs-dialog),
 - mit einem **Vorlagen-Knopf in der [Schnellstart-Leiste](QuickLaunch.md)** – die Kategorie *Vorlagen für temporäre Ziele* unter *Schnellstart konfigurieren* bietet für jede Deiner Vorlagen einen Knopf, der sie mit einem Tippen startet,
-- von einer **Wear OS-Smartwatch** (Menüpunkt bzw. Kachel **Temporäres Ziel**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - von einem gekoppelten **Client** – siehe [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md),
 - als Teil einer **[Szene](Scenes.md)** (die Aktion *Temporäres Ziel*) oder
 - über eine **Automatisierungsregel** (*Temporäres Ziel (TT) starten* / *Temporäres Ziel (TT) stoppen*).
+
+Solange eine [Szene](Scenes.md) läuft, gehört das temporäre Ziel der Szene: Ein neues temporäres Ziel wird auf allen diesen Wegen abgelehnt, außer einem temporären Ziel **Hypo**. Ändere stattdessen das Ziel in der Szene — siehe [Was Du nicht ändern kannst, solange eine Szene läuft](#scenes-locks).
 
 * * *
 
@@ -152,13 +159,17 @@ Am schnellsten tippst Du auf dem Startbildschirm auf die **Zielwert-Anzeige** (s
 
 Damit öffnet sich der oben beschriebene Bildschirm **Temporäre Ziele** – wische zu einer Vorlage und tippe auf **▶ Aktivieren**. Derselbe Bildschirm ist auch über **Verwalten** → **Temporäre Ziele** erreichbar.
 
-(TempTargets-carbs-dialog)= Wenn Du Kohlenhydrate eingibst, musst Du den Bildschirm **Temporäre Ziele** gar nicht öffnen: Der **Kohlenhydrat-Dialog** (**Behandlungen** → **Kohlenhydrate**) hat oben die Schalter **Starte Hypo-TT**, **Starte Essens-TT** und **Starte Aktivitäts-TT**. Schaltest Du einen davon ein, wird die passende Vorlage zusammen mit dem KH-Eintrag aktiviert:
+(TempTargets-carbs-dialog)=
+
+Wenn Du Kohlenhydrate eingibst, musst Du den Bildschirm **Temporäre Ziele** gar nicht öffnen: Der **Kohlenhydrat-Dialog** (**Behandlungen** → **Kohlenhydrate**) hat oben die Schalter **Starte Hypo-TT**, **Starte Essens-TT** und **Starte Aktivitäts-TT**. Schaltest Du einen davon ein, wird die passende Vorlage zusammen mit dem KH-Eintrag aktiviert:
 
 ![TT toggles in the Carbs dialog](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatisches Hypo-TT
-    :class: note
-    Öffnest Du den **Kohlenhydrat-Dialog**, während Dein Glukosewert unter 72 mg/dl (4 mmol/l) liegt, wählt **AAPS** den Schalter **Starte Hypo-TT** für Dich vor (es sei denn, es läuft bereits ein höheres temporäres Ziel mit längerer Restdauer).
+```{note}
+**Automatisches Hypo-TT**
+
+Öffnest Du den **Kohlenhydrat-Dialog**, während Dein Glukosewert unter 72 mg/dl (4 mmol/l) liegt, wählt **AAPS** den Schalter **Starte Hypo-TT** für Dich vor (es sei denn, es läuft bereits ein höheres temporäres Ziel mit längerer Restdauer).
+```
 
 (TempTargets-change-preset-defaults)=
 

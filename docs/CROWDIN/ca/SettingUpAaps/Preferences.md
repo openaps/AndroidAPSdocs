@@ -37,9 +37,13 @@ A **AAPS** v4 la configuració es troba a la pantalla **Configuració**. Hi ha t
 - A Android 12 aquesta opció no es mostra: **AAPS** sempre fa servir l'idioma del telèfon.
 - Opció amagada en [mode simple](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Mode simple**
+(preferences-simple-mode)=
+
+**Mode simple**
 
 El **mode simple** està activat per defecte quan instal·leu **AAPS** per primera vegada. En **mode simple**, s'amaguen moltes opcions i la configuració es substitueix per valors predefinits. Quan ja conegueu bé la interfície i la configuració d'**AAPS**, desactiveu el mode simple.
+
+Mentre el Mode simple amaga alguna cosa en una llista de configuració, un bàner a la part de dalt de la llista diu «*El mode simple està activat, així que algunes opcions de configuració estan amagades*». Toqueu el bàner per anar a l'interruptor a **General**.
 
 **Suport per a concentracions d'insulina**
 
@@ -317,13 +321,26 @@ Opció amagada en [mode simple](#preferences-simple-mode).
 
 L'algoritme fa servir el BGI (impacte en la glucèmia) per determinar quan [s'absorbeixen els carbohidrats](../DailyLifeWithAaps/CobCalculation.md).
 
-Quan l'absorció de carbohidrats no es pot calcular de manera dinàmica a partir de la reacció de la vostra glucèmia, **AAPS** aplica als carbohidrats una disminució per defecte. Bàsicament, és una mesura de seguretat. Aquest valor només es fa servir quan falten lectures del **CGM** o quan l'activitat física «gasta» tota la pujada de glucèmia que, si no, faria que **AAPS** reduís el COB.
+Quan l'absorció de carbohidrats no es pot calcular de manera dinàmica a partir de la reacció de la vostra glucèmia, **AAPS** aplica als carbohidrats una disminució per defecte. Bàsicament, és una mesura de seguretat. Mentre teniu COB, **AAPS** compara, cada 5 minuts, l'efecte dels carbohidrats que veu en la vostra glucèmia amb aquest mínim, i fa servir el més gran dels dos.
 
 Dit de manera senzilla: l'algoritme «sap» com *hauria* de comportar-se la vostra glucèmia sota l'efecte de la dosi actual d'insulina, etc. Sempre que hi ha una desviació positiva respecte del comportament esperat, es considera que s'han absorbit/reduït alguns carbohidrats. Canvi gran = molts carbohidrats, etc.
 
-El min_5m_carbimpact defineix l'impacte per defecte de l'absorció de carbohidrats cada 5 minuts. Per a la referència completa dels paràmetres, vegeu la [documentació d'OpenAPS sobre preferències i configuració de seguretat](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+El min_5m_carbimpact és l'efecte mínim dels carbohidrats sobre la vostra glucèmia, en mg/dl per 5 minuts (també quan feu servir mmol/l). Mentre teniu COB, **AAPS** treu del COB com a mínim aquesta quantitat cada 5 minuts, encara que la vostra glucèmia no ho mostri.
 
-El valor estàndard per a AMA és 3, per a SMB és 8.
+Per veure què vol dir el valor en grams de carbohidrats, dividiu-lo per la vostra sensibilitat als carbohidrats i multipliqueu-lo per 12. La sensibilitat als carbohidrats és el vostre ISF dividit per la vostra ràtio I:C: indica quant puja la glucèmia 1 g de carbohidrats. El resultat és la quantitat mínima de carbohidrats que surt del COB cada hora.
+
+Per exemple, amb un ISF de 40 mg/dl per unitat i una ràtio I:C de 10 g per unitat, 1 g de carbohidrats puja la glucèmia 4 mg/dl. Un valor de 8 vol dir llavors que el COB baixa com a mínim 8 ÷ 4 × 12 = 24 g per hora.
+
+D'on surt el mínim depèn del [plugin de sensibilitat](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Sensibilitat Oref1** fa servir el valor fix de l'opció **Impacte mínim de carbohidrats en 5 min per a SMB**. El valor per defecte és 8, i admet valors d'1 a 12. Els carbohidrats que queden després del temps definit a **Límit d'absorció** s'eliminen.
+- **Sensibilitat AAPS** i **Sensibilitat: mitjana ponderada** no fan servir un valor fix. Per a cada àpat, **AAPS** divideix els carbohidrats pel **Temps màxim d'absorció**, de manera que el COB arriba a zero, com a molt tard, al final d'aquest temps.
+
+L'opció **Impacte mínim de carbohidrats en 5 min per a AMA** (per defecte, 3) pertany a l'algoritme OpenAPS AMA. Aquest càlcul del COB no la fa servir.
+
+No cal que canvieu cap opció a mà quan canvieu el plugin de sensibilitat o l'algoritme. Els desenvolupadors de l'algoritme van triar els valors per defecte com a mesura de seguretat. No són valors provats clínicament. La font és la [documentació d'OpenAPS sobre preferències i opcions de seguretat](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Per saber què vol dir això per al COB d'un àpat, vegeu [Càlcul del COB](#cob-calculation-oref1). Per saber què cal fer quan el COB arriba a zero massa aviat, vegeu la [Guia d'ajust del perfil](#profiletuning-cob-zero-early).
 
 El gràfic de COB de la pantalla principal indica quan es fa servir min_5m_carbimpact posant punts taronja a la part superior de la corba de COB.
 
@@ -352,7 +369,7 @@ Activeu el BT Watchdog si cal (p. ex. per a bombes Dana). Desactiva el Bluetooth
 
 Les opcions d'aquí canvien segons el controlador de bomba que hàgiu seleccionat a [Configurador > Bomba](#Config-Builder-pump). Emparelleu i configureu la bomba segons les [instruccions de cada bomba](../Getting-Started/CompatiblePumps.md).
 
-Per exemple, amb la **Bomba virtual**, la secció es diu **Configuració bomba virtual**. Hi trieu el **Tipus de bomba** que imita la bomba virtual, i si el seu estat s'envia a Nightscout:
+Per exemple, amb la **Bomba virtual**, la secció es diu **Configuració bomba virtual**. Trieu el **Tipus de bomba** que imita la bomba virtual. L'estat de la bomba sempre s'envia a Nightscout, i per això l'interruptor «Enviar l'estat de la bomba a NS» ja no hi és:
 
 ![Configuració > Configuració bomba virtual](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Un websocket manté oberta la connexió amb Nightscout, i així les dades i les 
 - Al telèfon principal només funcionen mentre **Permetre el control des dels clients** està activat o Nightscout és l'origen de glucèmia, perquè només llavors el telèfon manté un websocket obert.
 - Si teniu l'origen del **CGM** al telèfon (p. ex. xDrip o BYODA), feu servir les seves alarmes en lloc de les alarmes de Nightscout.
 - Avisos de NS mostra els [anuncis](https://nightscout.github.io/nightscout/discover/#announcement) de Nightscout als avisos d'**AAPS**.
+- Les alarmes i els avisos de Nightscout arriben a través de la connexió websocket. En un telèfon principal només funcionen mentre **Permetre el control des dels clients** està activat o Nightscout és l'origen de glucèmia; si no, una nota sota els dos interruptors ho indica.
 - Podeu canviar el llindar de les alarmes de dades antigues i de dades antigues urgents, que sonen quan no arriben dades de Nightscout després d'un cert temps.
 
 ### Control remot

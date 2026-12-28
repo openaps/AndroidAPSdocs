@@ -18,7 +18,15 @@
 ## Reikalavimai techninei ir programinei įrangai
 * **Suderinama Equil įranga**
 
-  Šiuo metu palaikomos Equil 5.3 ir 5.4 versijos.
+  **AAPS** palaiko šioje lentelėje nurodytas pompas. Susiejant pompą, tikrinamas serijos numeris ir programinės įrangos versija:
+
+  | Serijos numeris prasideda | Programinės įrangos versija |
+  | ------------------------- | --------------------------- |
+  | A, D, 0, 1 arba 3         | 5.3 arba naujesnė           |
+  | A                         | 2.x                         |
+  | 6, 7, 8 arba 9            | 1.0 arba naujesnė           |
+
+  Bet kuri kita pompa susiejant atmetama su pranešimu „*AAPS nepalaiko šios pompos arba jos programinės įrangos versijos*“. Jei tokia pompa jau susieta, ji veikia toliau, bet pradėjus rezervuaro keitimą **AAPS** rodo tą patį pranešimą ir pildymo nepradeda.
 
 * **AAPS**, sukurta ir įdiegta pagal [APK kūrimo](../SettingUpAaps/BuildingAaps.md) instrukcijas
 

@@ -272,11 +272,25 @@ Zvyšok zoznamu uvidíte, keď posuniete obrazovku nadol:
 
 * žiadne. Kým sú podmienky pravidla s touto akciou splnené, **AAPS** nekontroluje pravidlá pod ním v zozname. Hneď ako jeho podmienky prestanú platiť, pravidlá pod ním sa kontrolujú ako zvyčajne. Pridajte ju do pravidla, ktoré musí mať prednosť pred pravidlami pod ním (pozrite [poradie automatizácií](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Akcie:** **Spustiť scénu**, **Povoliť scénu**, **Zakázať scénu** (v skupine **Scény**)
+**Akcie:** **Spustiť scénu**, **Zastaviť scénu**, **Povoliť scénu**, **Zakázať scénu** (v skupine **Scény**)
 
 **Možnosti:**
 
-* zvoľte [scénu](Scenes.md), ktorú chcete spustiť, povoliť alebo zakázať.
+* vyberte [scénu](Scenes.md), ktorú chcete spustiť, zastaviť, povoliť alebo zakázať.
+* **Zastaviť scénu** ukončí vybranú scénu iba vtedy, keď je to scéna, ktorá práve beží. Ak beží iná scéna, zostane bez zmeny, a kým vybraná scéna nebeží, pravidlo sa preskočí. Scéna sa skončí rovnako, ako keby ste ju zastavili sami: jej nadväzujúca scéna sa nespustí.
+* Kým beží [scéna](Scenes.md), patrí jej dočasný cieľ a profil. Akcie, ktoré spúšťajú alebo zastavujú dočasný cieľ, prepínajú profil alebo menia percento profilu, potom potrebujú podmienku „nebeží žiadna scéna“, ak pred nimi v tom istom pravidle nie je akcia **Zastaviť scénu**.
+
+(Automations-order-of-actions)=
+### Poradie akcií v pravidle
+
+Akcie pravidla sa vykonávajú v poradí, v akom sú v zozname. Keď má pravidlo viac než jednu akciu, každá akcia má úchyt: podržte na ňom prst a potiahnite akciu nahor alebo nadol.
+
+Na poradí záleží pre **predpoklady**, ktoré **AAPS** k pravidlu pridáva. Skoršia akcia môže ukončiť to, čo neskoršia akcia potrebuje mať ukončené:
+
+* *Zastaviť dočasný cieľ*, potom *Spustiť dočasný cieľ*: pravidlo sa vykoná, aj keď beží dočasný cieľ, pretože prvá akcia ho ukončí.
+* *Zastaviť scénu*, potom *Spustiť scénu* (alebo akcia s dočasným cieľom či profilom): pravidlo sa vykoná, aj keď beží prvá scéna. Vďaka tomu môže jedno pravidlo prepínať scény.
+
+Predpoklady zobrazené pod pravidlom sa po každom presunutí upravia. Každý predpoklad sa znova skontroluje tesne pred vykonaním svojej akcie. Ak skoršia akcia nezabezpečila to, čo bolo potrebné, pravidlo sa tam zastaví a [log automatizácie](#Automations-automation-logs) uvedie prečo, napríklad *Zastavené, podmienka nie je splnená: Dočasný cieľ neexistuje*.
 
 Po pridaní „Akcie“ musíte predvolené hodnoty zmeniť na požadované čísla: kliknite na ne a upravte ich.
 
@@ -366,6 +380,8 @@ Snímky obrazovky so spúšťačmi automatizácie:
 
 Poznámka: Vykonanie exportu sa zaznamená v Starostlivosti
 
+Akcia čaká, kým export nedorazí na všetky miesta, ktoré ste zvolili (lokálne úložisko, cloudové úložisko alebo oboje). Ak jedno miesto zlyhá, akcia zlyhá a správa uvedie ktoré, napríklad „*Nastavenia boli exportované lokálne, ale export do cloudového úložiska ZLYHAL!*“.
+
 ### Automatické exporty: Aktivácia Podu (iba náplasťové pumpy)
 
 Snímky obrazovky so spúšťačmi automatizácie:
@@ -377,6 +393,7 @@ Snímky obrazovky so spúšťačmi automatizácie:
 Poznámka: Vykonanie exportu sa zaznamená v Starostlivosti. Poznámka: Ak ste predtým ešte neurobili ručný export nastavení, automatizácia sa **vôbec** nespustí. Pre správne nastavenie automatického exportu nastavení pozrite [Nastavenia → Údržba](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Log automatizácie
 
 **AAPS** zobrazuje log posledných udalostí **Automatizácie** v dolnej časti obrazovky **Automatizácia**, pod pravidlami. Pomocou neho overíte, či sa vaše pravidlá spustili vtedy, keď ste očakávali.

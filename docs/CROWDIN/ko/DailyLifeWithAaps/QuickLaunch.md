@@ -1,5 +1,7 @@
 (quicklaunch)=
-# QuickLaunch (개요 화면의 빠른 작업 툴바)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# QuickLaunch 툴바
 
 **QuickLaunch**는 **AAPS** 개요 화면 아래쪽, 하단 내비게이션 바로 위에 떠 있는 작은 **빠른 작업 툴바**입니다. 한 번 탭으로 실행하는 버튼을 사용자가 정할 수 있는 줄입니다: 어떤 동작을 어떤 순서로 둘지 직접 정하므로, 가장 자주 하는 일을 메인 화면에서 항상 한 번 탭으로 할 수 있습니다.
 

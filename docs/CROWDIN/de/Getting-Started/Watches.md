@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smartwatches und AAPS
 
 Mit verschiedenen Smartwatches können einige der in **AAPS** verfügbaren Informationen angezeigt oder Remote-Aktionen ausgeführt werden.
@@ -96,7 +97,9 @@ Dies sind die Standardanzeigen, die Bestandteil von **AAPS** sind. Es gibt [weit
 
 Weitere Details über die Smartwatches, deren Nutzung im Alltag und wie Du Deine eigenen Watchfaces erstellst (und teilen kannst), findest Du im Abschnitt [Wear-AAPS auf einer Smartwatch](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Externe Begleit-Apps
 

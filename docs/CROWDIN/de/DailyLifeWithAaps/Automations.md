@@ -272,11 +272,25 @@ kein(e)
 
 * keine. Solange die Bedingungen einer Regel mit dieser Aktion erfüllt sind, prüft **AAPS** die Regeln darunter in der Liste nicht. Sobald ihre Bedingungen nicht mehr erfüllt sind, werden die Regeln darunter wie gewohnt geprüft. Füge sie einer Regel hinzu, die Vorrang vor den Regeln darunter haben soll (siehe [die Reihenfolge der Automatisierungen](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Aktionen:** **Szene starten**, **Szene einschalten**, **Szene ausschalten** (in der Gruppe **Szenen**)
+**Aktionen:** **Szene ausführen**, **Szene stoppen**, **Szene aktivieren**, **Szene deaktivieren** (in der Gruppe **Szenen**)
 
 **Optionen:**
 
-* wähle die [Szene](Scenes.md) aus, die gestartet, eingeschaltet oder ausgeschaltet werden soll.
+* wähle die [Szene](Scenes.md), die ausgeführt, gestoppt, aktiviert oder deaktiviert werden soll.
+* **Szene stoppen** beendet die gewählte Szene nur, wenn genau diese Szene gerade läuft. Läuft eine andere Szene, bleibt sie unberührt. Die Regel wird übersprungen, solange die gewählte Szene nicht läuft. Die Szene endet so, als hättest Du sie selbst gestoppt: Ihre Folgeszene wird nicht gestartet.
+* Solange eine [Szene](Scenes.md) läuft, gehören ihr das temporäre Ziel und das Profil. Die Aktionen, die ein temporäres Ziel starten oder stoppen, das Profil wechseln oder den Profil-Prozentsatz ändern, brauchen dann „keine Szene läuft“, außer wenn in derselben Regel eine Aktion **Szene stoppen** vor ihnen steht.
+
+(Automations-order-of-actions)=
+### Die Reihenfolge der Aktionen in einer Regel
+
+Die Aktionen einer Regel werden in der Reihenfolge der Liste ausgeführt. Hat eine Regel mehr als eine Aktion, hat jede Aktion einen Griff: Halte ihn gedrückt, um die Aktion nach oben oder unten zu ziehen.
+
+Die Reihenfolge ist wichtig für die **Voraussetzungen**, die **AAPS** zu einer Regel hinzufügt. Eine frühere Aktion kann beenden, was für eine spätere beendet sein muss:
+
+* *Temporäres Ziel (TT) stoppen*, dann *Temporäres Ziel (TT) starten*: Die Regel läuft auch, während ein temporäres Ziel läuft, weil die erste Aktion es beendet.
+* *Szene stoppen*, dann *Szene ausführen* (oder eine Aktion für ein temporäres Ziel oder ein Profil): Die Regel läuft auch, während die erste Szene läuft. So kann eine einzige Regel zwischen Szenen wechseln.
+
+Die unter der Regel angezeigten Voraussetzungen passen sich bei jedem Verschieben an. Jede Voraussetzung wird direkt vor der Ausführung ihrer Aktion noch einmal geprüft. Hat eine frühere Aktion nicht erreicht, was nötig war, hält die Regel dort an und das [Automatisierungsprotokoll](#Automations-automation-logs) nennt den Grund, zum Beispiel *Beendet, jetzt nicht wahr: Kein temporäres Ziel vorhanden*.
 
 Sobald die Aktion hinzugefügt wurde, müssen die voreingestellten Werte durch Klicken auf Deine Wünsche angepasst werden.
 
@@ -366,6 +380,8 @@ Screenshots, die die Auslöser für diese Automatisierung im Detail zeigen:
 
 Hinweis: Der Export wird im Careportal protokolliert
 
+Die Aktion wartet, bis der Export jeden von Dir gewählten Ort erreicht hat (lokal, Cloud-Speicher oder beides). Schlägt ein Ort fehl, schlägt die Aktion fehl und die Meldung nennt ihn, zum Beispiel „*Einstellungen wurden lokal exportiert, aber Export in den Cloud-Speicher ist FEHLGESCHLAGEN!*“.
+
 ### Automatischer Export der Einstellungen bei Pod-Aktivierung (nur für Patchpumpen)
 
 Screenshots, die die Auslöser für diese Automatisierung im Detail zeigen:
@@ -377,6 +393,7 @@ Screenshots, die die Auslöser für diese Automatisierung im Detail zeigen:
 Hinweis: Der Export wird im Careportal protokolliert. Hinweis: Automatisierungen werden **nur dann** ausgeführt, wenn Du vorher einen manuellen Export der Einstellungen gemacht hast. Wie Du den automatischen Export der Einstellungen richtig aktivierst, steht unter [Einstellungen → Wartung](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Automatisierungsprotokolle (Logs)
 
 **AAPS** zeigt unten im Bildschirm **Automatisierung**, unter den Regeln, ein Log der letzten **Automatisierungs**-Ereignisse. Damit kannst Du prüfen, ob Deine Regeln dann ausgelöst haben, wann Du es erwartet hast.

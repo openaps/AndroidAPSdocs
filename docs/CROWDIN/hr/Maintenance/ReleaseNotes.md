@@ -71,6 +71,15 @@ Verzija 4.0.2 treba **Nightscout 15.0.9** ili noviji. Najprije ažurirajte Night
 Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila ni promjene načina rada koji su uneseni na web stranici Nightscouta ili u drugim aplikacijama. Za promjene s drugog telefona koristite upareni [AAPSClient](../RemoteFeatures/ClientMasterControl.md) i uključite **Dopusti upravljanje s klijenta** na glavnom telefonu.
 ```
 
+**Novo**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Promijenjeno**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ Glavni telefon više ne prihvaća tretmane, privremene ciljeve, promjene profila
 - Hrana @MilosKozak:
   - Hrana koja je dodana ili promijenjena u Nightscoutu dolazi u AAPS bez potpune sinkronizacije (#5675)
   - Glavni telefon prenosi svoje promjene hrane u Nightscout. Upareni AAPSClient s ulogom Njegovatelj mijenja hranu putem glavnog telefona ([Hrana se dijeli putem Nightscouta](#v4changes-food-sync))
-- [Scene](../DailyLifeWithAaps/Scenes.md): postotak profila aktivne scene mijenja se u koracima od 5 @MilosKozak
+- [Scene](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Aktivna scena upravlja privremenim ciljem i profilom: ne mogu se mijenjati izvan scene, osim privremenog cilja Hipo ([Što ne možete mijenjati dok je scena aktivna](#scenes-locks))
+  - Aktivna scena može se mijenjati dok traje; njezin postotak profila mijenja se u koracima od 5 ([Promjena aktivne scene](#scenes-change-running))
+  - Kartica **Privremena** pokreće scenu od vrijednosti koje postavite na neko vrijeme, bez spremanja na vaš popis scena ([Scena Privremena](#scenes-ongoing))
+  - Scena zadržava vlastitu ciljnu vrijednost. **Učitaj cilj iz predloška** kopira cilj iz predloška privremenog cilja
+- [Automatizacija](../DailyLifeWithAaps/Automations.md): nova radnja **Zaustavi scenu** @olorinmaia
+- Glavni zaslon @MilosKozak:
+  - Novi blok statusa: način rada nacrtan je oko kruga GUK-a, a oznake prikazuju što petlja sada radi s inzulinom i osjetljivost riječima ([Blok statusa](#aaps-screens-profile--target))
+  - Gornja traka skriva se u svakom rasporedu. Gumb izbornika i gumb postavki ostaju pored ovala profila
+  - [Widgeti](../DailyLifeWithAaps/Widgets.md) **AAPS widget** i **AAPS krug glukoze** izgledaju kao blok statusa glavnog zaslona
+- [Konfiguracija](#configuration-v4): jedna kartica po kategoriji. Dodir na dodatak otvara ga, gumb za zamjenu mijenja ga @MilosKozak
+- Postavke: natpis javlja kada jednostavni način rada skriva postavke ([Jednostavni način rada](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS pri uparivanju provjerava serijski broj i firmware pumpe @MilosKozak
+- Izvoz postavki putem [Automatizacije](../DailyLifeWithAaps/Automations.md): radnja čeka prijenos u oblak i ne uspijeva kada odabrano mjesto ne uspije @MilosKozak
+- Pomoćnik profila: dob iznad 18 godina dobiva profil za dob od 18 godina (#5689) @MilosKozak
 
 **Suradnici**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Potpuni popis promjena: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Datum izdanja: 23-10-2023
 - čišćenje testova @ryanhaining @MilosKozak
 - više od 110 tisuća novih redaka kôda, 240 tisuća promijenjenih redaka, 6884 promijenjene datoteke
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Važne napomene o korištenju API-ja v3 u odnosu na v1 za Nightscout s AAPS-om**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Važne napomene o korištenju API-ja v3 u odnosu na v1 za Nightscout s AAPS-om**
 
 v1 je stari protokol koji se koristi za razmjenu podataka između web stranice NS-a i poslužitelja NS-a. Ima mnoga ograničenja
 - v1 šalje samo 2 dana podataka
@@ -785,7 +810,9 @@ Datum izdanja: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Verzija 2.8.1.1**
 

@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Έξυπνα ρολόγια και AAPS
 
 Διάφορα έξυπνα ρολόγια μπορούν να δείχνουν μερικές από τις πληροφορίες του **AAPS** ή να κάνουν απομακρυσμένες ενέργειες.
@@ -96,7 +97,9 @@
 
 Περισσότερες πληροφορίες για τα watchface και την καθημερινή χρήση, καθώς και για το πώς να φτιάξετε (και να μοιραστείτε) το δικό σας watchface, θα βρείτε στην ενότητα [Ρύθμιση του AAPS στο ρολόι Wear OS σας](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Εξωτερικές συνοδευτικές εφαρμογές
 

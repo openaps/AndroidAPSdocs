@@ -1,4 +1,5 @@
-# Feinjustierung des AAPS-Profils
+(tweaking-the-aaps-profile)=
+# Anleitung zum Abstimmen des Profils
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Beachte außerdem:
 Das bedeutet, dass das Essen vollständig verdaut ist, und es keine aktiven Kohlenhydrate mehr in Deinem Körper gibt.
 
 **AAPS** zeigt eventuell [COB=0 an, obwohl noch Kohlenhydrate aktiv sind](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**COB erreicht zu früh 0**
+
+Wenn das COB auf 0 geht, während Dein BZ durch die Mahlzeit noch steigt, und Du orangefarbene Punkte im COB-Diagramm siehst, hat **AAPS** die Kohlenhydrate mit der [minimalen Kohlenhydrat-Aufnahme](#cob-calculation-oref1) abgezogen, und zwar schneller, als Du sie aufgenommen hast.
+
+- Prüfe zuerst Deinen IC und Deinen ISF: siehe [Warum erkennt der Algorithmus COB nicht richtig?](#cob-calculation-why-not-detected).
+- Bei einer Mahlzeit, die langsam aufgenommen wird, verteilen [verzögerte Kohlenhydrate](../DailyLifeWithAaps/ExtendedCarbs.md) die Kohlenhydrate über mehrere Stunden.
+- Du kannst **SMB: minimale KH-Wirkung pro 5 Minuten** verringern (siehe [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lies zuerst die Warnung weiter unten.
+- **Sensitivität AAPS** und **Durchschnittliche Sensitivität** berechnen das Minimum aus der Größe jeder Mahlzeit. Aber nur **Sensitivität Oref1** erkennt unangekündigte Mahlzeiten (UAM): siehe [Empfindlichkeitserkennung](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Ein **zu hoher** Wert bringt COB zu früh auf null. Der Loop gibt dann weniger Insulin, und Dein BZ kann einige Zeit hoch bleiben.
+- Ein **zu niedriger** Wert hält COB noch Stunden, nachdem die Kohlenhydrate aufgenommen sind. Der Loop gibt dann Insulin für Kohlenhydrate, die nicht mehr da sind. Das kann eine Unterzuckerung (Hypoglykämie) verursachen. Das ist die gefährlichere Seite.
+
+Ändere den Wert in kleinen Schritten und beobachte Dein COB und Deinen BZ nach den Mahlzeiten über mehrere Tage.
+```
 
 ## [Profil](../SettingUpAaps/YourAapsProfile.md)-Definitionen
 

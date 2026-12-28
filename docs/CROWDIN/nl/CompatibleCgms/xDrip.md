@@ -22,9 +22,11 @@ Zorg dat `Automatic Calibration` (7) uit staat. Is het vinkje bij `Automatic Cal
 
 Tik op `Extra Options`(8)
 
-    {admonition} Veiligheidswaarschuwing
-    :class: warning
-    Je moet "Upload treatments" (behandelingen uploaden) in xDrip uitzetten. Anders kunnen behandelingen dubbel in Nightscout en in AAPSClient komen te staan, met een verkeerde COB en IOB daar als gevolg.
+```{warning}
+**Veiligheidswaarschuwing**
+
+Je moet "Upload treatments" (behandelingen uploaden) in xDrip uitzetten. Anders kunnen behandelingen dubbel in Nightscout en in AAPSClient komen te staan, met een verkeerde COB en IOB daar als gevolg. 
+```
 
 Zet `Upload treatments`(9) uit en zorg dat je `Back-fill data` (11) **NIET** gebruikt.
 
@@ -170,9 +172,11 @@ Volg de instructies:
 
 - Start de sensor in xDrip.
     
-        {admonition} Veiligheidswaarschuwing
-        :class: warning
-        Gebruik geen sensorgegevens voordat de opwarmtijd van één uur voorbij is: de waarden kunnen extreem hoog zijn en kunnen tot verkeerde beslissingen in AAPS leiden.
+    ```{warning}
+    **Veiligheidswaarschuwing**
+    
+    Gebruik geen sensorgegevens voordat de opwarmtijd van één uur voorbij is: de waarden kunnen extreem hoog zijn en kunnen tot verkeerde beslissingen in AAPS leiden.  
+    ```
     
     → Hamburger Menu (1) → Start sensor (2) → Start sensor (3) → Stel de precieze tijd in waarop je de sensor hebt gestart met de reader of de app van de fabrikant. Heb je hem niet vandaag gestart, antwoord dan "Not Today" (4).
 

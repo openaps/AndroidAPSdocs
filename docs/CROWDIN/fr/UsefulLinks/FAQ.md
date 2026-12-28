@@ -46,7 +46,7 @@ Si vous utilisez l'application montre d'AAPS pour faire un bolus ou modifier des
 
 Si vous retirez votre pompe pour la douche, le bain, la natation, le sport ou d'autres activités, vous devez indiquer à AAPS qu'aucune insuline n'est délivrée, pour que l'IA reste correcte.
 
-La pompe peut être déconnectée avec l'[icône de la boucle](#AapsScreens-loop-status) sur l'écran principal d'AAPS : appuyez dessus et choisissez **Déconnecter la pompe** avec la durée dont vous avez besoin. Si l'activité dure plus longtemps que prévu, appuyez de nouveau sur l'icône et choisissez une nouvelle durée : vous n'avez pas besoin de reconnecter la pompe avant. Voir [Déconnecter la pompe pour la douche ou une activité](#pumps-cannulas-disconnecting) pour savoir comment éviter un manque d'insuline lors de longues déconnexions.
+La pompe peut être déconnectée depuis le [mode de fonctionnement](#AapsScreens-loop-status) de l'écran principal d'AAPS : appuyez sur le cercle de glycémie et choisissez **Déconnecter la pompe** avec la durée voulue. Si l'activité dure plus longtemps que prévu, appuyez à nouveau dessus et choisissez une nouvelle durée : vous n'avez pas besoin de reconnecter d'abord. Voir [Déconnecter la pompe pour la douche ou une activité](#pumps-cannulas-disconnecting) pour savoir comment éviter un manque d'insuline lors de longues déconnexions.
 
 #### Recommandations qui ne sont pas basées sur une seule lecture MGC
 
@@ -62,7 +62,9 @@ Plusieurs blogs donnent de bons conseils pour vous aider à comprendre les aspec
     * [Hormones et autosens (Hormones and autosens)](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (copie archivée)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Quel équipement d'urgence est-il recommandé d'avoir sur soi ?
 
@@ -304,9 +306,11 @@ Si la pompe n'est pas jointe à temps, rien ne change : vérifiez la connexion 
 
 Cela réinitialise seulement le mot de passe principal. Un mot de passe ou code PIN des paramètres, de l'application ou des bolus n'est pas réinitialisé, mais vous pouvez toujours utiliser le mot de passe principal à leur place.
 
-    {admonition} Anciens fichiers de paramètres
-    :class: warning
-    Les fichiers de paramètres exportés avec l'ancien mot de passe principal ne peuvent être importés qu'avec cet ancien mot de passe.
+```{warning}
+**Anciens fichiers de paramètres**
+
+Les fichiers de paramètres exportés avec l'ancien mot de passe principal ne peuvent être importés qu'avec cet ancien mot de passe.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Le badge d'avertissement rouge sur le raccourci de la source GLY est une fonctio
 
 Un badge d'avertissement rouge sur le raccourci de la source GLY dans la barre du bas (le triangle rouge des anciennes versions) signifie que vous avez des glycémies en double et qu'AAPS ne peut pas calculer précisément les deltas. Une boucle fermée passe en mode **Arrêt Glycémie Basse** : elle réduit ou arrête toujours votre débit basal pour vous protéger des hypoglycémies, mais elle ne donne pas d'insuline de correction. Vous devez supprimer une glycémie de chaque valeur en double pour effacer l'avertissement. Appuyez sur le raccourci pour ouvrir l'[écran de la source GLY](#aaps-screens-bg-source) : le doublon est surligné en rouge. Faites un appui long sur une ligne à supprimer, cochez une ligne de chaque doublon et appuyez sur l'icône corbeille. Vous devrez peut-être réinitialiser les bases de données d'AAPS s'il y a trop de glycémies en double. Dans ce cas, vous perdrez aussi les statistiques, l'IA, les GA et le profil sélectionné.
 
-Quand l'avertissement a disparu, AAPS ne revient pas tout seul en **Boucle Fermée**. Appuyez sur l'icône de la boucle sur l'écran principal et choisissez de nouveau **Boucle Fermée**.
+Quand l'avertissement a disparu, AAPS ne revient pas tout seul en **Boucle Fermée**. Appuyez sur le cercle de glycémie de l'écran principal et choisissez à nouveau **Boucle Fermée**.
 
 Origine possible du problème : xDrip et/ou NS complètent les glycémies manquantes (backfill).
 

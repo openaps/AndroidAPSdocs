@@ -58,8 +58,69 @@ Lenker med anker:
 - [hvor lang tid tar det?](#preparing-how-long-will-it-take)
 - [NSClient-innstillingene under Innstillinger](#Preferences-nsclient).
 - [prediksjonslinjer i AAPS-OVERSIKTEN](#aaps-screens-prediction-lines) til overskrift på nivå 4
-- [AAPS-skjermbilder](../DailyLifeWithAaps/AapsScreens.md)
+- [Skjermbilder](../DailyLifeWithAaps/AapsScreens.md)
 - [Skjermbilde av hovedgrafen](#aaps-screens-main-graph) til overskrift på nivå 3
 - [OpenAPS-funksjoner](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
 - [maks IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
 - [SMB-delen i denne dokumentasjonen](#Open-APS-features-super-micro-bolus-smb)
+
+(sandbox1-version-badges)=
+## Test av versjonsmerker
+```{versionadded} 4.0
+```
+
+Et merke uten tekst, rett under en overskrift.
+
+### Merke med tekst
+
+```{versionchanged} 4.0.2
+Denne setningen sier hva som er endret, og må oversettes.
+```
+
+Tekst etter merket.
+
+### Merker i en liste
+
+- Første punkt, uten merke.
+- Andre punkt, med merke.
+```{versionadded} 3.4
+  ```
+
+- Tredje punkt, med merke og tekst.
+
+  ```{versionchanged} 4.0.1
+  Denne setningen står inne i et listepunkt.
+  ```
+
+(sandbox1-version-badges-2)=
+## Test av versjonsmerker 2
+
+### Variant A: kolon-gjerde
+
+:::{versionadded} 4.0
+:::
+
+Tekst etter det tomme merket med kolon-gjerde.
+
+:::{versionchanged} 4.0.2
+Variant A: denne setningen sier hva som er endret.
+:::
+
+- Variant A: første punkt, uten merke.
+- Variant A: andre punkt, med merke.
+
+  :::{versionadded} 3.4
+:::
+- Variant A: tredje punkt, uten merke.
+
+### Variant B: innebygd rolle
+
+{added}`4.0`
+
+Tekst etter merket med innebygd rolle.
+
+{changed}`4.0.2` Variant B: denne setningen sier hva som er endret.
+
+- Variant B: første punkt, uten merke.
+- Variant B: andre punkt, med merke. {added}`3.4`
+- Variant B: tredje punkt, uten merke.

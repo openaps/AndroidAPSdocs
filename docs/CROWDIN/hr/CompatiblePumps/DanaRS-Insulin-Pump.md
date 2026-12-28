@@ -6,9 +6,10 @@
 
 * Na pumpi DanaRS/i/i2 aplikacija koristi "BASAL A". Postojeći podaci bit će prebrisani.
 
-    {contents} Sadržaj
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Mogućnosti pumpe s AAPS-om
 

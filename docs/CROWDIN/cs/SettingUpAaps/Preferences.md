@@ -37,9 +37,13 @@ V **AAPS** v4 najdete předvolby na obrazovce **Nastavení**. Dostanete se k nim
 - V Androidu 12 se toto nastavení nezobrazuje: **AAPS** vždy používá jazyk telefonu.
 - Nastavení je skryté v [zjednodušeném režimu](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Zjednodušený režim**
+(preferences-simple-mode)=
+
+**Zjednodušený režim**
 
 **Zjednodušený režim** je ve výchozím stavu zapnutý, když **AAPS** poprvé nainstalujete. V **zjednodušeném režimu** je velká část nastavení skrytá a předvolby jsou nahrazeny předem danými hodnotami. Zjednodušený režim byste měli vypnout, jakmile se seznámíte s uživatelským rozhraním a nastavením **AAPS**.
+
+Když Zjednodušený režim v seznamu nastavení něco skrývá, banner v horní části seznamu uvádí „*Zjednodušený režim je zapnutý, takže některá nastavení jsou skrytá*“. Klepnutím na banner přejdete k přepínači v části **Obecné**.
 
 **Podpora koncentrace inzulínu**
 
@@ -317,19 +321,32 @@ Nastavení je skryté v [zjednodušeném režimu](#preferences-simple-mode).
 
 Algoritmus používá BGI (vliv na glykémii), aby určil, kdy se [sacharidy vstřebávají](../DailyLifeWithAaps/CobCalculation.md).
 
-Když nelze vstřebávání sacharidů dynamicky určit z reakcí vaší glykémie, použije **AAPS** pro vaše sacharidy výchozí rychlost úbytku. V podstatě jde o bezpečnostní pojistku. Tato hodnota se používá jen při výpadcích hodnot z **CGM**, nebo když fyzická aktivita „spotřebuje“ celý vzestup glykémie, který by jinak **AAPS** vedl ke snížení COB.
+Když nelze vstřebávání sacharidů dynamicky určit z reakcí vaší glykémie, použije **AAPS** pro vaše sacharidy výchozí rychlost úbytku. V podstatě jde o bezpečnostní pojistku. Dokud máte COB, porovnává **AAPS** každých 5 minut vliv sacharidů, který vidí na vaší glykémii, s tímto minimem a použije větší z obou hodnot.
 
 Zjednodušeně řečeno: algoritmus „ví“, jak by se vaše glykémie *měla* chovat, když je ovlivněna aktuální dávkou inzulínu apod. Kdykoli dojde ke kladné odchylce od očekávaného průběhu, část sacharidů se považuje za vstřebanou. Velká změna = více sacharidů atp.
 
-Hodnota min_5m_carbimpact definuje výchozí vliv absorpce sacharidů za 5 minut. Úplný popis parametru najdete v [dokumentaci OpenAPS k předvolbám a bezpečnostním nastavením](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+Hodnota min_5m_carbimpact je minimální vliv sacharidů na vaši glykémii v mg/dl za 5 minut (i když používáte mmol/l). Dokud máte COB, **AAPS** odečte z COB každých 5 minut alespoň tolik, i když to vaše glykémie neukazuje.
 
-Standardní hodnota pro AMA je 3, pro SMB 8.
+Abyste viděli, co hodnota znamená v gramech sacharidů, vydělte ji svou citlivostí na sacharidy a vynásobte 12. Citlivost na sacharidy je vaše ISF vydělená vaším IC: říká, o kolik 1 g sacharidů zvýší vaši glykémii. Výsledek je minimální množství sacharidů, které za hodinu ubude z COB.
+
+Například při ISF 40 mg/dl na jednotku a IC 10 g na jednotku zvýší 1 g sacharidů glykémii o 4 mg/dl. Hodnota 8 pak znamená, že COB klesá alespoň o 8 ÷ 4 × 12 = 24 g za hodinu.
+
+Odkud se toto minimum bere, závisí na [pluginu citlivosti](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Sensitivita Oref1** používá pevné nastavení **SMB min 5m dopad sacharidů**. Výchozí hodnota je 8 a lze nastavit hodnoty od 1 do 12. Sacharidy, které zbývají po uplynutí času nastaveného v **Mezní čas absorpce**, se odstraní.
+- **Sensitivita AAPS** a **Sensitivita vážený průměr** nepoužívají pevnou hodnotu. U každého jídla vydělí **AAPS** sacharidy hodnotou **Maximální doba absorpce**, takže COB klesne na nulu nejpozději na konci této doby.
+
+Nastavení **AMA min 5m dopad sacharidů** (výchozí hodnota 3) patří k algoritmu OpenAPS AMA. Tento výpočet COB ho nepoužívá.
+
+Když změníte plugin citlivosti nebo algoritmus, nemusíte žádné nastavení měnit ručně. Výchozí hodnoty zvolili vývojáři algoritmu jako bezpečnostní pojistku. Nejsou to klinicky testované hodnoty. Zdrojem je [dokumentace OpenAPS k předvolbám a bezpečnostním nastavením](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Co to znamená pro COB jídla, najdete na stránce [Kalkulace COB](#cob-calculation-oref1). Co dělat, když COB klesne na nulu příliš brzy, najdete na stránce [Návod na ladění profilu](#profiletuning-cob-zero-early).
 
 Graf COB na hlavní obrazovce ukazuje, kdy se používá min_5m_carbimpact, oranžovými tečkami podél horní části křivky COB.
 
 ![COB graf](../images/main/cob_graph_min_5m_carbimpact.png)
 
-### Doba absorpce
+### Mezní čas absorpce
 
 Doba, po které se každé jídlo považuje za vstřebané; zbývající sacharidy budou odříznuty. Pokud často jíte jídla s vysokým obsahem tuků nebo bílkovin, budete si muset nastavit delší čas absorpce jídla.
 
@@ -352,7 +369,7 @@ V případě potřeby aktivujte BT watchdog (např. pro pumpy Dana). Pokud se ne
 
 Možnosti se zde liší podle ovladače pumpy, který jste vybrali v [Konfigurace > Pumpa](#Config-Builder-pump). Spárujte a nastavte svou pumpu podle [pokynů pro danou pumpu](../Getting-Started/CompatiblePumps.md).
 
-Například u **Virtuální pumpy** se sekce jmenuje **Nastavení virtuální pumpy**. Vyberete **Typ pumpy**, který virtuální pumpa napodobuje, a zda se její stav nahrává do Nightscoutu:
+Například u **Virtuální pumpy** se sekce jmenuje **Nastavení virtuální pumpy**. Zvolíte **Typ pumpy**, který virtuální pumpa napodobuje. Stav pumpy se do Nightscoutu nahrává vždy, takže přepínač „Nahrávat stav pumpy na NS“ zmizel:
 
 ![Nastavení > Nastavení virtuální pumpy](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Websocket drží spojení s Nightscoutem otevřené, takže data a příkazy př
 - Na hlavním telefonu fungují, jen když je zapnuté **Povolit ovládání z klienta** nebo je zdrojem glykémie Nightscout, protože jen tehdy drží telefon websocket otevřený.
 - Pokud máte zdroj **CGM** v telefonu (např. xDrip nebo BYODA), používejte místo alarmů Nightscoutu jeho alarmy.
 - NS oznámení zobrazí [oznámení](https://nightscout.github.io/nightscout/discover/#announcement) z Nightscoutu v upozorněních **AAPS**.
+- Alarmy a oznámení z Nightscoutu přicházejí přes websocketové připojení. Na hlavním telefonu fungují jen tehdy, když je zapnuté **Povolit ovládání z klienta** nebo když je zdrojem glykémie Nightscout; jinak to uvádí poznámka pod oběma přepínači.
 - Můžete nastavit Mezní hodnotu pro zastaralá data a Urgentní mezní hodnotu pro zastaralá data. Tato nastavení spustí alarm pokud po určenou dobu nejsou přijata žádná data z Nightscoutu.
 
 ### Vzdálené ovládání

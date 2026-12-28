@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Relojes inteligentes y AAPS
 
 Puedes usar varios relojes inteligentes para ver parte de la información de **AAPS** o para hacer acciones a distancia.
@@ -96,7 +97,9 @@ Estas son las pantallas básicas incluidas en **AAPS**; hay [más esferas](#Wear
 
 Encontrarás más detalles sobre las esferas y el uso diario, incluido cómo crear (y compartir) tu propia esfera personalizada, en la sección [Reloj inteligente Wear OS](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Aplicaciones complementarias externas
 

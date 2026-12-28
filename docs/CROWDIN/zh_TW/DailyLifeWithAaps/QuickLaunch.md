@@ -1,5 +1,7 @@
-(快速啟動)=
-# QuickLaunch（總覽快速操作工具列）
+(quicklaunch)=
+
+(quicklaunch-overview-quick-action-toolbar)=
+# 快速啟動工具列
 
 **QuickLaunch** 是一列小型的**快速操作工具列**，浮動在 **AAPS** 總覽畫面底部、底部導覽列的上方。這是一列可自訂的單擊按鈕：您可以選擇要放入哪些操作，以及排列順序，讓您最常使用的功能在主畫面上都能一鍵開啟。
 

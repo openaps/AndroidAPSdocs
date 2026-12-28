@@ -220,7 +220,9 @@ Daugiau apie tai [čia](https://nightscout.github.io/nightscout/discover/#edit-m
 
 **AAPS** šių pakeitimų iš Nightscout nepriima. Tokius pakeitimus atlikite tiesiogiai **AAPS** programėlėje arba susietame **AAPSClient**.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Išmanieji laikrodžiai
 

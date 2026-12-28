@@ -6,6 +6,7 @@
 ```
 
 (the-homescreen)=
+
 (AapsScreens-the-homescreen)=
 ## The main screen
 
@@ -55,6 +56,7 @@ The color of the BG value reflects the status to the defined [range](#Preference
 ![BG circle in range, green](../images/main/Home_Delta.png) ![BG circle above range, yellow](../images/main/Home_Delta_high.png) ![BG circle below range, red](../images/main/Home_Delta_low.png)
 
 (loop-status)=
+
 (AapsScreens-loop-status)=
 #### Loop status
 
@@ -72,10 +74,21 @@ The colors of the running modes:
 5. Red, with a pause mark = loop suspended (temporarily paused but basal insulin will be given) - remaining time is shown in the pill
 6. Grey, with a pause mark = pump disconnected (temporarily no insulin dosage at all) - remaining time is shown in the pill
 
-In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
-* **filled** triangle: SMB is on and can be given now
-* **outlined** triangle: SMB is on in your settings, but something does not allow it now (for example an objective not reached yet, or a pump that cannot give SMBs)
-* **no** triangle: SMB is off
+(aaps-screens-smb-triangle)=
+
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). It is the same triangle as the SMBs in the graph:
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
 
 Tap the **BG circle**, or the running mode at the start of the pill, to open the Loop dialog. The dialog's content depends on the current state:
 
@@ -156,8 +169,9 @@ Tap the BG circle: the **Constraints** card at the top tells you why: "BgQuality
 
   ![Running mode dialog: LGS due to doubled values](../images/main/bg_doubled_constraint.png)
 
-```{admonition} Your loop is running in Low Glucose Suspend
-:class: note
+```{note}
+**Your loop is running in Low Glucose Suspend**
+
 Your loop keeps running, but only to protect you against lows: **AAPS** can still reduce or suspend your basal, and it will not give any correction insulin until you solve this issue !
 ```
 
@@ -175,8 +189,9 @@ However, when there are a lot of duplicates, it might be easier to
 * reset your database in the maintenance menu and
 * [import your settings](../Maintenance/ExportImportSettings.md) again
 
-```{admonition} Switch back to Closed Loop yourself
-:class: important
+```{important}
+**Switch back to Closed Loop yourself**
+
 **AAPS** does not return to **Closed Loop** on its own once the duplicates are gone. Tap the BG circle on the main screen and select **Closed Loop** again.
 ```
 
@@ -438,6 +453,7 @@ The **thin yellow** line shows the activity of Insulin.
 It is based on the expected drop in BG of the insulin in your system if no other factors (like carbs) were present.
 
 (AapsScreens-section-g-additional-graphs)=
+
 (aaps-screens-additional-graphs)=
 ### Section E - Additional graphs
 
@@ -622,6 +638,7 @@ From **AAPS** 4.1, the alarms and warnings of **AAPS** (pump, CGM, glucose alarm
 * A value outside the [safety limits](#key-aaps-features-hard-limit-cards) of **AAPS** is shown here as a card without sound. The card is red when the loop has stopped because of it.
 
 (bolus-wizard)=
+
 (aaps-screens-bolus-wizard)=
 ## Bolus Wizard
 

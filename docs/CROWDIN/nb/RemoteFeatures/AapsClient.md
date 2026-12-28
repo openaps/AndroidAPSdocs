@@ -115,7 +115,7 @@ Klientens startskjerm speiler loopen den følger:
 ![AAPSClient-startskjermen](../images/v4/AapsClient/aapsclient_home.png)
 
 - **BS, grafer, IOB/COB og profil** kommer fra Nightscout, slik hovedenheten lastet dem opp.
-- **Loop-statusen** som vises, er **hovedenhetens** (en klient har ingen egen loop). Til klienten har mottatt hovedenhetens kjøremodus fra Nightscout, viser kjøremodus-brikken et **spørsmålstegn** (ukjent).
+- **Loop-statusen** som vises, er **hovedenhetens** (en klient har ingen egen loop). Til klienten har mottatt hovedenhetens kjøremodus fra Nightscout, viser profilboksen et **spørsmålstegn** (ukjent) i stedet for kjøremodusen.
 - **Statuskortet** viser reservoaret og batteriet til **pumpen som følges** og batteriet til opplasteren, hentet fra enhetsstatusen i Nightscout — en klient har ingen pumpe, så det finnes ingen lokal pumpestatus og ingen pumpeadministrasjon noe sted i appen.
 - Linjen nederst tilbyr **Behandlinger**, **Scener** og **Administrer** når klienten er sammenkoblet (bare **Administrer** før sammenkobling) — det finnes ingen faner for pumpe eller opplæringsmål.
 

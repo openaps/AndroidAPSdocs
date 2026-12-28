@@ -6,9 +6,10 @@
 
 * La pompele DanaRS/i/i2, aplicația folosește "BASAL A". Datele existente sunt suprascrise.
 
-    {contents} Cuprins
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Capacități pompă cu AAPS
 

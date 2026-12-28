@@ -55,7 +55,9 @@ Bij een knop in **Wizard**-modus kies je welke gegevens de berekening gebruikt:
 
 ## Geldigheid — wanneer de knop verschijnt
 
-(quickwizard_validity)= Het **Geldig tijdsbereik** (*Van / Tot*) bepaalt **wanneer** een QuickWizard zichtbaar is en gebruikt kan worden. Een knop die bijvoorbeeld op **06:00–10:00** staat, verschijnt alleen 's ochtends. Zo staat een QuickWizard voor het *ontbijt* bij het avondeten niet in de weg op je scherm (en tik je er niet per ongeluk op). Buiten dit tijdsvenster is de knop verborgen in het scherm **Behandelingen** en in de [QuickLaunch-werkbalk](QuickLaunch.md). Een knop in de werkbalk wordt niet verwijderd: hij komt terug als het tijdsvenster weer begint.
+(quickwizard_validity)=
+
+Het **Geldig tijdsbereik** (*Van / Tot*) bepaalt **wanneer** een QuickWizard zichtbaar is en gebruikt kan worden. Een knop die bijvoorbeeld op **06:00–10:00** staat, verschijnt alleen 's ochtends. Zo staat een QuickWizard voor het *ontbijt* bij het avondeten niet in de weg op je scherm (en tik je er niet per ongeluk op). Buiten dit tijdsvenster is de knop verborgen in het scherm **Behandelingen** en in de [QuickLaunch-werkbalk](QuickLaunch.md). Een knop in de werkbalk wordt niet verwijderd: hij komt terug als het tijdsvenster weer begint.
 
 Als het geldige tijdsbereik korter is dan 4 uur, is de knop na gebruik ook 30 minuten verborgen. Zo voer je dezelfde maaltijd niet per ongeluk twee keer in.
 

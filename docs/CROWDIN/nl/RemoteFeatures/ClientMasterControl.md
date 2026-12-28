@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Master ↔ client: bediening op afstand
 
 Vanaf **AAPS** versie 4 kan een volgtelefoon met **AAPSClient** veel meer dan alleen behandelingen via Nightscout *aankondigen*: zodra hij **gekoppeld** is met de AAPS-telefoon, kan hij **ondertekende commando's** sturen. De AAPS-telefoon (de **master**) controleert, bevestigt en voert ze uit — ook het geven van een **insulinebolus** met de pomp van de master.

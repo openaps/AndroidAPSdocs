@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Maisto duomenų bazė
 
 Duomenų bazė **Maistas** yra jūsų asmeninis išsaugotų maisto produktų sąrašas. Kiekviename įraše saugomas maisto produkto **angliavandenių** kiekis (ir, jei norite, riebalai, baltymai, energija ir kategorija), todėl dažnai valgomus produktus galite laikyti vienoje vietoje ir pradėti bolusą iš išsaugoto produkto, kurio angliavandeniai jau įrašyti.

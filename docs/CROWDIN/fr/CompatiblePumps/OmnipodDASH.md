@@ -189,7 +189,7 @@ Les boutons en bas de l'écran de la pompe changent selon l'état du pod. Seuls 
 - **Alertes silencieuses :** Arrête les bips d'alerte du pod (par exemple expiration du pod ou réservoir bas). Affiché seulement quand le pod a une alerte active. Voir [Mettre en silence les alertes du Pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Reprendre l'injection :** Reprend l'injection d'insuline sur un pod suspendu. Affiché seulement quand l'injection est suspendue. Voir [Reprendre l'injection d'insuline](#omnipod-dash-resuming-insulin-delivery).
-  - *Il n'y a pas de bouton **Arrêter**. Pour arrêter l'injection d'insuline pendant un moment, utilisez **Déconnecter la pompe** depuis l'[icône de la boucle](#AapsScreens-loop-status) sur l'écran principal : voir [Déconnexion de la pompe](#pumps-cannulas-disconnecting).*
+  - *Il n'y a pas de bouton **Arrêter**. Pour arrêter l'injection d'insuline pendant un moment, utilisez **Déconnecter la pompe** dans le [mode de fonctionnement](#AapsScreens-loop-status) de l'écran principal (appuyez sur le cercle de glycémie) : voir [Déconnexion de la pompe](#pumps-cannulas-disconnecting).*
 
 - **Définir l'heure :** Met le pod au fuseau horaire de votre téléphone en renvoyant votre **Profil** basal. Affiché seulement quand le fuseau horaire du pod est différent de celui de votre téléphone.
 
@@ -533,7 +533,7 @@ Pour les problèmes connus de connexion Bluetooth, de pertes de connexion avec l
 
 ### Injection suspendue
 
-  - L'écran de la pompe DASH n'a pas de bouton **Arrêter**. Pour arrêter l'injection d'insuline pendant un moment, appuyez sur l'[icône de la boucle](#AapsScreens-loop-status) sur l'écran principal et choisissez **Déconnecter la pompe** avec la durée voulue. **AAPS** règle un **DBT** à zéro sur le pod et garde votre **IA** correcte. Voir [Déconnexion de la pompe](#pumps-cannulas-disconnecting).
+  - L'écran de la pompe DASH n'a pas de bouton **Arrêter**. Pour arrêter l'injection d'insuline pendant un moment, appuyez sur le cercle de glycémie de l'écran principal pour ouvrir le [mode de fonctionnement](#AapsScreens-loop-status) et choisissez **Déconnecter la pompe** avec la durée voulue. **AAPS** règle un **DBT** à zéro sur le pod et garde votre **IA** correcte. Voir [Déconnexion de la pompe](#pumps-cannulas-disconnecting).
   - Lors des **Changements de profil**, DASH doit suspendre l'injection avant de définir le nouveau **Profil** basal. Si la communication échoue entre les deux commandes, l'injection peut rester suspendue. Dans ce cas :
      - Il n'y aura aucune injection d'insuline, y compris le basal, les SMB, les bolus manuels, etc.
      - Une notification peut indiquer qu'une des commandes n'est pas confirmée : cela dépend du moment où l'échec s'est produit.

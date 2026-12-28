@@ -46,7 +46,7 @@ Se você usa o app do AAPS no relógio para dar bólus ou alterar configuraçõe
 
 Se você tirar a bomba para tomar banho de chuveiro ou de banheira, nadar, praticar esportes ou fazer outras atividades, precisa informar ao AAPS que nenhuma insulina está sendo administrada, para manter a IOB correta.
 
-A bomba pode ser desconectada pelo [ícone do loop](#AapsScreens-loop-status) na tela principal do AAPS: toque nele e selecione **Desconectar bomba** com a duração de que você precisa. Se a atividade demorar mais do que o planejado, toque no ícone de novo e escolha uma nova duração: não é preciso reconectar antes. Veja [Desconectar a bomba para o banho ou atividades](#pumps-cannulas-disconnecting) para saber como evitar a falta de insulina durante desconexões longas.
+A bomba pode ser desconectada pelo [modo de operação](#AapsScreens-loop-status) na tela principal do AAPS: toque no círculo de glicose e selecione **Desconectar bomba** com a duração de que você precisa. Se a atividade demorar mais do que o planejado, toque nele de novo e escolha uma nova duração: não é preciso reconectar antes. Veja [Desconectar a bomba para o banho ou atividades](#pumps-cannulas-disconnecting) para saber como evitar a falta de insulina durante desconexões longas.
 
 #### Recomendações não baseadas em uma única leitura do CGM
 
@@ -62,7 +62,9 @@ Existem vários blogs com boas dicas para ajudar você a entender os aspectos pr
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (cópia arquivada)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Que equipamento de emergência devo levar comigo?
 
@@ -304,9 +306,11 @@ Se a bomba não for alcançada a tempo, nada muda: verifique a conexão com a bo
 
 Isso redefine apenas a senha mestra. Uma senha ou PIN de configurações, do aplicativo ou de bólus não é redefinido, mas você sempre pode usar a senha mestra no lugar deles.
 
-    {admonition} Arquivos de configurações antigos
-    :class: warning
-    Arquivos de configurações exportados com a senha mestra antiga só podem ser importados com essa senha antiga.
+```{warning}
+**Arquivos de configurações antigos**
+
+Arquivos de configurações exportados com a senha mestra antiga só podem ser importados com essa senha antiga.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ O selo de aviso vermelho no atalho da fonte de BG é um recurso de segurança do
 
 Um selo de aviso vermelho no atalho da fonte de BG na barra inferior (o triângulo vermelho das versões antigas) significa que você tem glicoses duplicadas e o AAPS não consegue calcular os deltas com precisão. Um loop fechado é colocado no modo **Suspensão por glicose baixa**: ele ainda reduz ou suspende sua basal para proteger você contra hipoglicemias, mas não administra insulina de correção. Você precisa apagar uma glicose de cada valor duplicado para remover o aviso. Toque no atalho para abrir a sua [tela da fonte de BG](#aaps-screens-bg-source): a duplicata aparece destacada em vermelho. Toque e segure uma linha que você quer apagar, marque uma de cada linha duplicada e toque no ícone de lixeira. Pode ser necessário redefinir os bancos de dados do AAPS se houver muitas glicoses duplicadas. Nesse caso, você também vai perder estatísticas, IOB, COB e o perfil selecionado.
 
-Depois que o aviso sumir, o AAPS não volta sozinho para **Loop Fechado**. Toque no ícone do loop na tela principal e selecione **Loop Fechado** de novo.
+Depois que o aviso sumir, o AAPS não volta sozinho para **Loop Fechado**. Toque no círculo de glicose na tela principal e selecione **Loop Fechado** de novo.
 
 Possível origem do problema: xDrip e/ou NS preenchendo depois glicoses que faltavam (backfill).
 

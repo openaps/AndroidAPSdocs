@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Brzo pokretanje (alatna traka brzih radnji u Pregledu)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Alatna traka Brzo pokretanje
 
 **Brzo pokretanje** je mala **alatna traka brzih radnji** na dnu zaslona Pregled u **AAPS-u**, odmah iznad donje navigacije. To je red gumba koje možete prilagoditi i koji rade jednim dodirom: vi odlučujete koje su radnje u njemu i kojim redom, pa su stvari koje najčešće radite uvijek na jedan dodir na glavnom zaslonu.
 

@@ -175,7 +175,9 @@ Voit kopioida **profiilin vaihdon** rivillä **2** näkyvällä **Kloonaa**-pain
 
 Tämä välilehti näyttää kaikki **AAPS**:ään tallennetut muistiinpanot ja Careportal-merkinnät.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Käyttötila
 
 ![Käyttötila](../images/Maintenance/TreatmentsView6.png)

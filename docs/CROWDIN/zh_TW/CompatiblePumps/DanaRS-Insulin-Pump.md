@@ -6,9 +6,10 @@
 
 * 在 DanaRS/i/i2 幫浦中，應用程式會使用「BASAL A」，並覆寫其中原有的資料。
 
-    {contents} 目錄
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## 幫浦與AAPS的功能
 

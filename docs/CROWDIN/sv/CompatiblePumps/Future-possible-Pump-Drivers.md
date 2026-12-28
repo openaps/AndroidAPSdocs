@@ -2,9 +2,10 @@
 
 Det här är en lista över några pumpar som finns på marknaden, hur de stöds i andra loop-system och hur de stöds i AAPS. I slutet finns information om vad en pump behöver för att kunna användas med loop (”loopbar”).
 
-    {contents} Innehåll
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpar som håller på att integreras i AAPS
 

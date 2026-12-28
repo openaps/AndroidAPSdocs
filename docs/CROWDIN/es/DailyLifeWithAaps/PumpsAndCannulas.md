@@ -11,7 +11,7 @@ Los cambios físicos de cartucho/reservorio no se pueden hacer con **AAPS**: hay
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Guía para cambiar tanto el reservorio de la bomba como la cánula
 
-1. En **AAPS**, desconecta la bomba: pulsa el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal y selecciona **Desconectar bomba** durante 1 hora. El icono cambia a un enchufe gris, que indica que la bomba está desconectada.
+1. En **AAPS**, desconecta la bomba: toca el círculo de glucosa en la pantalla principal para abrir el [modo de funcionamiento](#AapsScreens-loop-status) y selecciona **Desconectar bomba** durante 1 hora. La flecha que rodea el círculo de glucosa se vuelve gris, con una marca de pausa, y la píldora del perfil muestra que la bomba está desconectada.
 
 2. Cambia físicamente el reservorio de insulina: desconecta físicamente la bomba del cuerpo y cambia el reservorio/cartucho y la cánula según las instrucciones del fabricante.
 
@@ -51,7 +51,7 @@ En casos menos claros de problemas de administración de insulina, _p. ej._ fuga
 (pumps-cannulas-disconnecting)=
 ## Desconectar la bomba para ducharse o realizar actividades
 
-Si te quitas la bomba para ducharte, bañarte, nadar, hacer deportes de contacto u otras actividades, debes decirle a **AAPS** que no se está administrando insulina, para que la IOB sea correcta. La bomba se puede desconectar con el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal: púlsalo y selecciona **Desconectar bomba** con la duración que necesites. Si la actividad dura más de lo previsto, abre otra vez el mismo diálogo y elige una nueva duración en **Desconectar bomba**: la desconexión se alarga y la nueva duración empieza desde ahora. No hace falta reconectar antes.
+Si te quitas la bomba para ducharte, bañarte, nadar, hacer deportes de contacto u otras actividades, debes decirle a **AAPS** que no se está administrando insulina, para que la IOB sea correcta. La bomba se puede desconectar desde el [modo de funcionamiento](#AapsScreens-loop-status) de la pantalla principal: toca el círculo de glucosa y selecciona **Desconectar bomba** con la duración que necesites. Si la actividad dura más de lo previsto, abre otra vez el mismo diálogo y elige una nueva duración en **Desconectar bomba**: la desconexión se alarga y la nueva duración empieza desde ahora. No hace falta reconectar antes.
 
 Como no estás recibiendo insulina mientras la bomba está desconectada, deberías reconectar cada dos horas para ponerte al día con la basal que te falta. Puedes hacerlo conectando la bomba y poniendo un bolo con la basal que falta (_p. ej._ la de las últimas dos horas), antes de desconectarla otra vez. Esto debería ayudar a evitar una falta grave de insulina, que podría causar cetoacidosis diabética (CAD). Si no es práctico reconectar la bomba durante la actividad (la zona de la cánula está cubierta por un traje de neopreno, _etc._), piensa en usar una inyección con pluma. Esta inyección manual se puede registrar en **AAPS**, y no hace falta hacerlo en el momento de la inyección (solo apunta la hora), porque al reconectar la bomba puedes registrar la insulina y poner la hora real en que se administró.
 

@@ -16,7 +16,7 @@ Em vez de mudar várias coisas à mão toda vez que uma situação se repete, vo
 
 - **Troca de Perfil** — troca o perfil e/ou muda a porcentagem dele (por exemplo, 70 %).
 - **Alvo Temporário** — define um alvo temporário (por exemplo, *Atividade*, *Comer em breve* ou um valor personalizado).
-- **SMB ligado/desligado** — ativa ou desativa os super micro bólus enquanto o cenário está ativo.
+- **SMB ligado/desligado** — ativa ou desativa os super micro bólus enquanto o cenário está ativo. O cenário não muda a sua configuração **Ativar SMB**: enquanto ele está em execução, o cenário decide, e a configuração volta a valer quando o cenário terminar.
 - **Modo do loop** — muda o modo de operação (por exemplo, para um modo mais cauteloso).
 - **Nota do CarePortal** — registra um evento (por exemplo, *Exercício*, *Doença*) para que ele apareça no gráfico e no Nightscout.
 
@@ -63,7 +63,7 @@ Passe pelos passos com **Seguinte**/**Voltar**: *Troca de Perfil*, *Alvo Tempor�
 
 Cada passo começa com uma explicação curta do que a ação faz. Os passos são assim, aqui com o modelo *Exercício*:
 
-**Alvo Temporário** — escolha uma das suas predefinições de alvo temporário:
+**Alvo Temporário** — digite o valor do alvo. Os botões **Carregar alvo de**, abaixo dele, copiam o alvo de uma das suas predefinições de alvo temporário. O cenário guarda o seu próprio valor: se você mudar a predefinição depois, o cenário não muda.
 
 ![O passo Alvo Temporário](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Um cenário sem cenário seguinte só pede que você confirme:
 
 Encerrar um cenário **desfaz** as mudanças que ele fez (por exemplo, a troca de perfil e o alvo temporário que ele iniciou). A caixa de diálogo **Encerrar cenário** lista o que será desfeito, por exemplo *Cancelar alvo temporário*, *Reverter alteração do perfil*, *Reativar SMB* ou *Cancelar substituição do modo de operação*. As entradas do CarePortal feitas pelo cenário ficam: nesse caso, a caixa de diálogo diz *As entradas do CarePortal não serão revertidas*. A confirmação pergunta *Encerrar cenário "..." e reverter alterações?* e lista o que será desfeito, uma linha por alteração: por exemplo *Cancelar alvo temporário*, *Reverter alteração do perfil*, *Reativar SMB* ou *Cancelar substituição do modo de operação*. As notas do CarePortal ficam: nesse caso, a lista termina com *As entradas do CarePortal não serão revertidas*. Você recebe a mesma confirmação, quer encerre o cenário pelo aviso na tela principal, quer pela tela Cenários.
 
-Enquanto um cenário está ativo, o perfil e o alvo na tela principal mostram um pequeno ícone de cenário quando foi o cenário que os definiu. O painel **Cenários** da navegação inferior continua disponível para iniciar outro cenário:
+Enquanto um cenário está ativo, o painel **Cenários** da navegação inferior continua disponível para iniciar outro cenário:
 
 ![O painel Cenários enquanto um cenário está ativo](../images/v4/Scenes/scenes_sheet_active.png)
 
 Quando a duração termina sozinha, as mudanças são desfeitas na hora e o aviso muda para **Cenário encerrado**, com um botão **Dispensar**. Dispensar apenas tira o aviso da tela — o cenário em si já terminou, então as regras de automação e um cenário encadeado continuam sem esperar por isso.
+
+(scenes-change-running)=
+### Mudar o cenário em execução
+
+Você não precisa encerrar um cenário para ajustá-lo. Enquanto um cenário está em execução, um cartão no topo do painel **Cenários** mostra o que ele faz agora: a **porcentagem do perfil**, o **alvo**, o **SMB** e o horário de **término**. Para abrir o painel, toque em **Cenários** na navegação inferior ou toque no aviso do cenário na tela principal.
+
+- Mude um valor com **−** e **+**. A porcentagem do perfil muda em passos de 5. Um valor alterado aparece na cor de destaque.
+- Toque em **Aplicar**. Assim como ao iniciar um cenário, você recebe uma confirmação que lista a mudança antes de qualquer coisa ser aplicada.
+- **Encerrar cenário** encerra o cenário.
+
+Um valor que o cenário não define mostra o que vale agora. Se você o mudar, ele passa a fazer parte do cenário e termina com ele. Um cenário sem fim mostra *Até você encerrar*: não é possível mudar o fim dele. Mudar o fim não envia nada de novo para a bomba; um cenário seguinte se desloca junto com o novo fim.
+
+(scenes-ongoing)=
+### O cenário Em andamento
+
+Quando nenhum cenário está em execução, o cartão no topo do painel **Cenários** se chama **Em andamento** (*Altere a porcentagem do perfil, o alvo ou o SMB por um tempo*). Toque nele para abri-lo, defina os valores que você quer e o horário de término, depois toque em **Iniciar**. Isso inicia um cenário feito apenas com estes valores:
+
+- Ele não é salvo na sua lista de cenários.
+- Ele sempre tem um fim. O cartão propõe uma hora a partir de agora; mude o horário conforme precisar.
+- Depois de iniciado, ele se comporta como qualquer outro cenário: você pode mudá-lo ou encerrá-lo no mesmo cartão.
+
+Por causa do cenário Em andamento, o botão **Cenários** da navegação inferior aparece mesmo quando você não criou nenhum cenário.
+
+(scenes-locks)=
+### O que você não pode mudar enquanto um cenário está em execução
+
+Um cenário em execução controla o alvo temporário e o perfil, para que, ao terminar, possa desfazer o que definiu. Enquanto um cenário está em execução:
+
+- Uma **troca de perfil** ou um **alvo temporário** fora do cenário é recusado, com a mensagem *O cenário "…" está em execução. Faça a alteração no cenário ou encerre-o primeiro.* Isso vale igualmente para o telefone, o **AAPSClient**, os comandos SMS e o relógio. Em vez disso, mude o valor no cenário (veja acima) ou encerre o cenário.
+- Na tela principal, um toque no perfil ou no alvo abre o painel **Cenários** em vez da tela Perfil ou Alvo Temporário.
+- Um alvo temporário **Hipo** é sempre permitido, e encerrá-lo também. Enquanto um alvo temporário Hipo está em andamento, o alvo na tela principal abre a tela Alvo Temporário como de costume.
+- Um bólus com um alvo temporário *Comer em breve* é dado mesmo assim. Só o alvo temporário fica de fora, e a confirmação diz *Alvo temporário não definido: o cenário "…" está em execução*.
+- O [Autotune](../AdvancedOptions/Autotune.md) guarda o perfil que ajustou, mas espera o cenário terminar para fazer a troca de perfil.
+- O **modo de operação** e a configuração **Ativar SMB** não ficam bloqueados. Abaixo de **Ativar SMB**, uma nota avisa quando um cenário decide sobre o SMB, por exemplo *O cenário Sport desativa o SMB. Esta configuração volta a valer quando o cenário terminar.* Quando um cenário desativa o SMB, o resultado do loop diz *SMB desativado pelo cenário …*. Um cenário também pode ativar o SMB, mas os seus objetivos, a sua bomba, o modo de operação e o IOB máximo ainda podem impedir o SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Quando a duração termina sozinha, as mudanças são desfeitas na hora e o avis
 Um cenário não precisa ser iniciado à mão — a **Automação** pode executá-lo para você. Quando você adiciona uma ação a uma regra de automação (**Gerenciar → Automação**), a lista de ações tem uma categoria **Cenários**:
 
 - **Executar cenário** — ativa um cenário quando os gatilhos da regra disparam (por exemplo, em um horário definido, quando você chega a um lugar ou quando a glicose passa de um limite).
+- **Parar cenário** — encerra um cenário antes de a duração dele acabar, por exemplo quando você sai de um lugar. Essa ação só encerra o cenário selecionado se ele for o que está em execução agora, e não inicia o cenário seguinte.
 - **Ativar cenário** / **Desativar cenário** — torna um cenário disponível (ou indisponível) sem ativá-lo.
 
 ![As ações de “Cenários” na lista de ações da Automação](../images/v4/Scenes/automation_scene_action.png)
 
 A Automação também pode **reagir a** um cenário: a lista de gatilhos inclui um gatilho **Cenário**, então uma regra pode ser executada só enquanto um determinado cenário está ativo. Junto com a **ação final** de um cenário (desfazer, notificar ou encadear outro cenário), isso permite que os cenários comecem, continuem e terminem automaticamente.
+
+Enquanto um cenário está em execução, as ações da Automação que iniciam ou param um alvo temporário, trocam o perfil ou mudam a porcentagem do perfil não são executadas, porque o cenário controla esses valores. Para que uma só regra passe de um cenário para o próximo, ou defina um alvo temporário depois de um cenário, coloque **Parar cenário** em primeiro lugar na lista de ações da regra — veja [a ordem das ações](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ A Automação também pode **reagir a** um cenário: a lista de gatilhos inclui 
 
 O **cenário ativo no momento é sincronizado** entre todos os seus dispositivos pareados — ative-o em um telefone e os outros também o mostram.
 
-Um **cliente** pareado (**AAPSClient**) também pode ativar ou encerrar um cenário: o pedido é enviado ao **dispositivo principal**, que cria a confirmação e aplica o cenário no seu próprio estado. Veja [Controle dispositivo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para saber como isso funciona.
+Um **cliente** pareado (**AAPSClient**) também pode ativar, mudar ou encerrar um cenário e iniciar o cenário Em andamento: o pedido é enviado ao **dispositivo principal**, que cria a confirmação e o aplica no seu próprio estado. Isso precisa da [função](#client-master-control-roles) *Cuidador* ou superior, e da mesma versão do **AAPS** nos dois telefones. Veja [Controle dispositivo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md) para saber como isso funciona.
 
 (scenes-from-watch)=
 ### A partir de um relógio Wear OS

@@ -37,9 +37,13 @@ In **AAPS** v4 vind je de voorkeuren op het scherm **Instellingen**. Er zijn dri
 - Op Android 12 wordt deze instelling niet getoond: **AAPS** gebruikt altijd de taal van de telefoon.
 - Instelling verborgen in [eenvoudige modus](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Eenvoudige modus**
+(preferences-simple-mode)=
+
+**Eenvoudige modus**
 
 De **eenvoudige modus** staat standaard aan als je **AAPS** voor het eerst installeert. In de **eenvoudige modus** is een groot deel van de instellingen verborgen en worden instellingen vervangen door vooraf ingestelde waarden. Zet de eenvoudige modus uit zodra je de gebruikersinterface en de instellingen van **AAPS** goed kent.
+
+Zolang de Eenvoudige modus iets verbergt in een lijst met instellingen, zegt een banner bovenaan de lijst "*De eenvoudige modus is ingeschakeld. Hierdoor zijn sommige instellingen verborgen.*". Tik op de banner om naar de schakelaar in **Algemeen** te gaan.
 
 **Insuline concentratie ondersteuning**
 
@@ -317,13 +321,26 @@ Instelling verborgen in [eenvoudige modus](#preferences-simple-mode).
 
 Het algoritme gebruikt BGI (blood glucose impact, invloed op de bloedglucose) om te bepalen wanneer [koolhydraten zijn opgenomen](../DailyLifeWithAaps/CobCalculation.md).
 
-Als de opname van koolhydraten niet dynamisch kan worden bepaald uit de reactie van je bloed, gebruikt **AAPS** een standaard afbraak voor je koolhydraten. Het is in feite een vangnet. Deze waarde wordt alleen gebruikt tijdens gaten in de **CGM**-metingen, of als lichamelijke activiteit de hele bloedglucosestijging "opgebruikt" die er anders voor zou zorgen dat **AAPS** de COB laat afnemen.
+Als de opname van koolhydraten niet dynamisch kan worden bepaald uit de reactie van je bloed, gebruikt **AAPS** een standaard afbraak voor je koolhydraten. Het is in feite een vangnet. Zolang je COB hebt, vergelijkt **AAPS** elke 5 minuten het effect van koolhydraten dat het in je BG ziet met dit minimum, en gebruikt het de grootste van de twee.
 
 Eenvoudig gezegd: het algoritme "weet" hoe je BG zich *zou moeten* gedragen onder invloed van de huidige dosis insuline enz. Elke keer als er een positieve afwijking is van het verwachte gedrag, worden er wat koolhydraten als opgenomen/afgebroken beschouwd. Hierbij geldt: grote verandering = veel koolhydraten.
 
-De min_5m_carbimpact bepaalt de standaard opname van koolhydraten per 5 minuten. Voor de volledige beschrijving van deze parameter, zie de [documentatie van OpenAPS over voorkeuren en veiligheidsinstellingen](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+De min_5m_carbimpact is het minimale effect van koolhydraten op je BG, in mg/dl per 5 minuten (ook als je mmol/l gebruikt). Zolang je COB hebt, haalt **AAPS** elke 5 minuten minstens zoveel van COB af, ook als je BG dat niet laat zien.
 
-Standaard waarde voor AMA is 3, voor SMB is het 8.
+Om te zien wat de waarde betekent in gram koolhydraten, deel je haar door je koolhydraatgevoeligheid en vermenigvuldig je met 12. De koolhydraatgevoeligheid is je ISF gedeeld door je IC: ze zegt hoeveel 1 g koolhydraten je BG laat stijgen. Het resultaat is de minimale hoeveelheid koolhydraten die per uur uit COB verdwijnt.
+
+Bijvoorbeeld: met een ISF van 40 mg/dl per eenheid en een IC van 10 g per eenheid laat 1 g koolhydraten de BG met 4 mg/dl stijgen. Een waarde van 8 betekent dan dat COB met minstens 8 ÷ 4 × 12 = 24 g per uur daalt.
+
+Waar het minimum vandaan komt, hangt af van de [gevoeligheidsplug-in](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Gevoeligheid Oref1** gebruikt de vaste instelling **SMB minimale koolhydraatimpact per 5 min**. De standaardwaarde is 8, en je kunt waarden van 1 tot en met 12 instellen. Koolhydraten die na de tijd van **Afkapmoment koolhydraatabsorptie** nog over zijn, worden verwijderd.
+- **Gevoeligheid AAPS** en **Gevoeligheid: gewogen gemiddelde** gebruiken geen vaste waarde. Voor elke maaltijd deelt **AAPS** de koolhydraten door de **Maximale absorptietijd koolhydraten**, zodat COB uiterlijk aan het einde van die tijd op nul komt.
+
+De instelling **AMA minimale koolhydraatimpact per 5 min** (standaard 3) hoort bij het algoritme OpenAPS AMA. Deze COB-berekening gebruikt die instelling niet.
+
+Je hoeft geen instelling met de hand te wijzigen als je de gevoeligheidsplug-in of het algoritme wijzigt. De standaardwaarden zijn door de ontwikkelaars van het algoritme gekozen als vangnet. Het zijn geen klinisch geteste waarden. De bron is [de OpenAPS-documentatie over voorkeuren en veiligheidsinstellingen](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Wat dit betekent voor de COB van een maaltijd, lees je in [COB berekening](#cob-calculation-oref1). Wat je kunt doen als COB te vroeg op nul komt, lees je in de [Handleiding voor het afstellen van je profiel](#profiletuning-cob-zero-early).
 
 De COB-grafiek op het hoofdscherm laat met oranje stippen bovenaan de COB-lijn zien wanneer min_5m_carbimpact wordt gebruikt.
 
@@ -352,7 +369,7 @@ Zet de BT Watchdog aan als dat nodig is (bijv. voor Dana-pompen). Deze zet Bluet
 
 De opties hier hangen af van het pompstuurprogramma dat je hebt gekozen in [Configuratie > Pomp](#Config-Builder-pump). Koppel en stel je pomp in volgens de [instructies voor je pomp](../Getting-Started/CompatiblePumps.md).
 
-Bijvoorbeeld met de **Virtuele Pomp** heet de sectie **Virtuele pomp instellingen**. Je kiest welk **Soort pomp** de virtuele pomp nabootst, en of de status ervan naar Nightscout wordt geüpload:
+Bijvoorbeeld met de **Virtuele Pomp** heet de sectie **Virtuele pomp instellingen**. Je kiest de **Soort pomp** die de virtuele pomp nabootst. De pompstatus wordt altijd naar Nightscout geüpload, dus de schakelaar "Upload pompstatus naar NS" is verdwenen:
 
 ![Instellingen > Virtuele pomp instellingen](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Een websocket houdt de verbinding met Nightscout open, zodat gegevens en opdrach
 - Op de mastertelefoon werken ze alleen zolang **Sta bediening door clients toe** aan staat of Nightscout de BG-bron is, omdat de telefoon alleen dan een websocket open houdt.
 - Heb je de **CGM**-bron op je telefoon (bijv. xDrip of BYODA)? Gebruik dan die alarmen in plaats van de Nightscout-alarmen.
 - NS meldingen toont Nightscout-[aankondigingen](https://nightscout.github.io/nightscout/discover/#announcement) als meldingen in **AAPS**.
+- Alarmen en mededelingen van Nightscout komen binnen via de websocket-verbinding. Op een mastertelefoon werken ze alleen zolang **Sta bediening door clients toe** aan staat of Nightscout de BG-bron is; anders zegt een opmerking onder beide schakelaars dat.
 - Je kunt de drempels voor de alarmen voor oude gegevens en dringend oude gegevens aanpassen. Deze alarmen gaan af als er na een bepaalde tijd geen gegevens van Nightscout zijn ontvangen.
 
 ### Afstandsbediening

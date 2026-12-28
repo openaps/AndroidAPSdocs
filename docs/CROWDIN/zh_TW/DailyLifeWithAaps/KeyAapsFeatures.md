@@ -48,7 +48,9 @@
 
 閉環系統僅在你達到 **[目標 7](#objectives-objective7)** 或更高時，並使用支援的幫浦時才能使用。
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## 自動敏感度調整 (Autosens)
 
@@ -180,7 +182,7 @@ Autosens 會觀察血糖的偏差（正向/負向/中性）。它會根據這些
 
 ### 啟用 SMB
 
-啟用此功能以使用 SMB 功能。如果停用，將不會給予**SMBs**。
+啟用此功能以使用 SMB 功能。如果停用，將不會給予**SMBs**。設定微量注射的[場景](Scenes.md)執行期間，由場景決定是否給予微量注射，且此設定下方會顯示提示；場景結束後，此設定會重新生效。
 
 啟用後，新的設定將可用。
 
@@ -311,9 +313,11 @@ Autosens 會觀察血糖的偏差（正向/負向/中性）。它會根據這些
 - **SMB 最大範圍延伸**：通常的 SMB 大小上限（[基礎胰島素上限分鐘數](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to)，預設為 30 分鐘）可超出的倍數。預設值 1 不會改變任何設定；最高可設為 5。請謹慎且逐步調高此實驗性數值。
 - **IOB 門檻百分比**：IOB 超過 max IOB 的此百分比時，會停用微量注射。
 
-    {admonition} 僅供有經驗的使用者使用
-    :class: danger
-    使用預設值時，Auto ISF 不會產生任何變更。你提高的每個數值，都會讓 **AAPS** 的調節變得更加積極。一次只調整一個數值，每次小幅調整，並觀察幾天的結果。若 **AutoISF 上限**高於 2.5，請務必格外小心。
+```{danger}
+**僅供有經驗的使用者使用**
+
+使用預設值時，Auto ISF 不會產生任何變更。你提高的每個數值，都會讓 **AAPS** 的調節變得更加積極。一次只調整一個數值，每次小幅調整，並觀察幾天的結果。若 **AutoISF 上限**高於 2.5，請務必格外小心。
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

@@ -1,4 +1,5 @@
-# 調整 AAPS 的設定檔
+(tweaking-the-aaps-profile)=
+# 設定檔調整指南
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@
 表示餐點已消化，體內已無碳水化合物。
 
 **AAPS** 可能會顯示 [即使體內仍有碳水化合物，COB 也可能為 0](../DailyLifeWithAaps/CobCalculation.md)。
+
+(profiletuning-cob-zero-early)=
+
+**COB 過早降至 0**
+
+如果血糖仍因這一餐而上升時，COB 就已降至 0，而且你在 COB 圖表上看到橘色圓點，表示 **AAPS** 以[最小碳水化合物吸收量](#cob-calculation-oref1)扣除了碳水化合物，速度比你實際吸收的更快。
+
+- 請先檢查你的 IC 和 ISF：請參閱[為什麼演算法無法正確偵測 COB？](#cob-calculation-why-not-detected)。
+- 若一餐需要較長時間吸收，[延長碳水化合物](../DailyLifeWithAaps/ExtendedCarbs.md)可將碳水化合物分散到數小時內。
+- 你可以調低 **SMB 最小每 5 分鐘碳水影響**（請參閱 [min_5m_carbimpact](#Preferences-min_5m_carbimpact)）。請先閱讀下方的警告。
+- **敏感度 AAPS** 和**敏感度 加權平均**會依據每一餐的份量計算最小值。但只有**敏感度 Oref1** 能偵測未通報的用餐（UAM）：請參閱[敏感度偵測](../DailyLifeWithAaps/SensitivityDetectionAndCob.md)。
+
+```{admonition} Be careful when you change this value
+:class: warning
+- 數值**過高**會讓活性碳水化合物過早降至零。接著，循環會減少胰島素用量，而你的血糖可能會維持偏高一段時間。
+- 數值**過低**會讓活性碳水化合物在碳水化合物吸收完後仍保留數小時。接著，循環會針對已不存在的碳水化合物注射胰島素，可能導致低血糖。這一側的風險較高。
+
+請小幅調整數值，並連續幾天在用餐後觀察活性碳水化合物和血糖。
+```
 
 ## [設定檔](../SettingUpAaps/YourAapsProfile.md)定義
 

@@ -22,6 +22,7 @@ Na przykład jeśli w Twoim **Profilu** **ISF** wynosi 100, a **I:C** wynosi 5, 
 
 Węglowodany są też uznawane za wchłonięte metodami opisanymi poniżej, zależnie od tego, który algorytm wrażliwości wybrano w Twoim **AAPS**.
 
+(cob-calculation-oref1)=
 ## Wrażliwość a węglowodany - Oref1
 
 Niewchłonięte węglowodany są usuwane po określonym czasie:
@@ -35,12 +36,17 @@ Niewchłonięte węglowodany są usuwane po określonym czasie:
 Powyższy zrzut ekranu pochodzi ze starszej wersji **AAPS** — w **AAPS** 4 wykresy wyglądają nieco inaczej, ale wykres **COB** pokazuje te same informacje.
 ```
 
+W Oref1 **AAPS** co 5 minut odejmuje od COB co najmniej [min_5m_carbimpact](#Preferences-min_5m_carbimpact). COB posiłku spada więc do zera najpóźniej po czasie: węglowodany × współczynnik wrażliwości na węglowodany ÷ min_5m_carbimpact × 5 minut.
+
+Na przykład przy 15 g węglowodanów, współczynniku wrażliwości na węglowodany 6,4 mg/dl na gram i min_5m_carbimpact równym 8 COB spada do zera najpóźniej po 15 × 6,4 ÷ 8 × 5 = 60 minutach. Jeśli posiłek wchłania się wolniej, niż wynika z tego obliczenia, COB pokazuje 0, zanim wszystkie węglowodany się wchłoną.
 
 ## Wrażliwość a węglowodany - WeightedAverage
 
 Wchłanianie jest obliczane tak, aby po określonym czasie COB = 0:
 
 ![AAPS, Średnia ważona](../images/cob_aaps2_orange_II.png)
+
+We wtyczkach Wrażliwość AAPS i Wrażliwość ŚredniaWażona minimalne wchłanianie węglowodanów nie jest stałą wartością. **AAPS** dzieli węglowodany z każdego posiłku przez **Maks. czas wchłaniania**. Na przykład gdy **Maks. czas wchłaniania** wynosi 6 godzin, z 15 g węglowodanów ubywa co najmniej 2,5 g na godzinę.
 
 Jeśli zamiast wartości obliczonej z odchyleń **BG** używane jest minimalne wchłanianie węglowodanów (min_5m_carbimpact), na wykresie **COB** pojawia się pomarańczowa kropka.
 
@@ -65,13 +71,15 @@ Na powyższym zrzucie ekranu przez 66% czasu wchłanianie węglowodanów było o
 - Uważaj, aby nie podać za dużo insuliny i nie nakładać dawek insuliny!
 
 
+(cob-calculation-why-not-detected)=
 ### Dlaczego algorytm nie wykrywa poprawnie COB?
 
 Możliwe przyczyny:
 - Możliwe, że wprowadzono za dużo węglowodanów.
 - Aktywność / wysiłek fizyczny po poprzednim posiłku.
 - Trzeba dostosować I:C.
-- Wartość min_5m_carbimpact jest nieprawidłowa (zalecana to 8 z SMB, 3 z AMA).
+- Posiłek wchłania się wolniej, niż wynosi minimalne wchłanianie węglowodanów (zobacz [Wrażliwość a węglowodany - Oref1](#cob-calculation-oref1)).
+- Wartość [min_5m_carbimpact](#Preferences-min_5m_carbimpact) jest błędna (domyślnie 8, używane tylko z wtyczką **Wrażliwość Oref1**).
 
 
 ## Ręczna korekta wprowadzonych węglowodanów

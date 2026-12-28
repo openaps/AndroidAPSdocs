@@ -2,9 +2,10 @@
 
 To jest lista niektórych pomp dostępnych na rynku, status ich wsparcia w innych systemach pętli oraz ich status w AAPS. Na końcu znajdziesz informacje o tym, czego potrzebuje pompa, aby nadawała się do pracy w pętli („Loop capable”).
 
-    {contents} Spis treści
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pompy w fazie integracji z AAPS
 

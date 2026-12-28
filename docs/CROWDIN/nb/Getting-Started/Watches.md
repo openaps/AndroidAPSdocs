@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smartklokker og AAPS
 
 Ulike smartklokker kan brukes til å vise noe av informasjonen som finnes i **AAPS**, eller til å utføre handlinger på avstand.
@@ -96,7 +97,9 @@ Dette er de grunnleggende skjermene som er innebygd i **AAPS**. Det finnes [fler
 
 Mer om urskivene og daglig bruk, blant annet hvordan du lager (og deler) din egen tilpassede urskive, finner du i delen [Bruk av Wear AAPS på en smartklokke](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Eksterne hjelpeapper
 

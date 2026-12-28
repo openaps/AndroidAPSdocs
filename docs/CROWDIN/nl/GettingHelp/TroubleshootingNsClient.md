@@ -32,9 +32,11 @@ Als je site op Azure draait: veel mensen merkten dat de verbindingsproblemen min
 
 Een oplossing voor verbindingsproblemen in Azure: zet in de Application settings het HTTP-protocol op 2.0 en Websockets op ON
 
-    {admonition} Bediening op afstand heeft websockets nodig
-    :class: important
-    Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. De mastertelefoon gebruikt er alleen een zolang **Sta bediening door clients toe** aan staat. Als de websocket-verbinding steeds wegvalt, werkt bediening op afstand niet. Het synchroniseren van gegevens werkt dan nog wel, maar langzamer. Je Nightscout-host moet websockets ondersteunen.
+```{important}
+**Bediening op afstand heeft websockets nodig**
+
+Websockets zijn **verplicht** voor bediening op afstand vanuit **AAPSClient**, op beide telefoons. De mastertelefoon gebruikt er alleen een zolang **Sta bediening door clients toe** aan staat. Als de websocket-verbinding steeds wegvalt, werkt bediening op afstand niet. Het synchroniseren van gegevens werkt dan nog wel, maar langzamer. Je Nightscout-host moet websockets ondersteunen.
+```
 
 * Geen BG-waarden van Nightscout
 

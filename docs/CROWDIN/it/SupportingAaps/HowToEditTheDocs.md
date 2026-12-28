@@ -156,7 +156,9 @@ Le immagini sono nella cartella images per la lingua inglese e Crowdin le propag
 
 Al momento non traduciamo le immagini: le immagini devono contenere il **minor testo possibile**, per essere accessibili a chi non legge l'inglese.
 
-(make-a-PR-image-size)= Usa una dimensione ragionevole per le immagini, che devono essere leggibili su PC, tablet e telefoni.
+(make-a-PR-image-size)=
+
+Usa una dimensione ragionevole per le immagini, che devono essere leggibili su PC, tablet e telefoni.
 
 - Gli screenshot di pagine web devono essere larghi al massimo **1050 pixel**.
 - I diagrammi dei flussi di processo devono essere larghi al massimo **1050 pixel**.
@@ -191,6 +193,8 @@ Quindi è buona pratica iniziare con il nome del file e poi aggiungere il nome d
 
 Usa solo lettere minuscole e unisci le parole con il trattino.
 
+Lascia una riga vuota dopo il riferimento con nome. Senza la riga vuota, Crowdin può unire il riferimento alla riga successiva e il link non funziona nelle pagine tradotte. Se ti servono due riferimenti nello stesso punto, metti una riga vuota anche tra i due.
+
 Poi collega questo riferimento nel testo che stai scrivendo con questo tipo di link.
 
 - Link interni a riferimenti con nome nel testo: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Inoltre puoi aggiungere note comprimibili per le informazioni di dettaglio, cos�
 
 #### Note
 
-    ```{admonition} Titolo della nota
-    :class: note
+Scrivi una nota così:
+
+    ```{note}
+    **Titolo della nota**
+    
     Questa è una nota.
     ```
     
 
-```{admonition} Titolo della nota :class: note Questa è una nota.
+Il risultato è questo:
 
-    <br />#### Avvisi
-    
-    ````
-    ```{admonition} Avviso
-    :class: warning
-    Questo è un avviso.
-    
+```{note}
+**Titolo della nota**
 
-    ```{admonition} Titolo dell'avviso
-    :class: warning
+Questa è una nota.
+```
+
+#### Avvisi
+
+Scrivi un avviso così:
+
+    ```{warning}
+    **Titolo dell'avviso**
+    
     Questo è un avviso.
     ```
     
-    #### Note comprimibili
-    
-    
 
-    {admonition} approfondimenti per i lettori interessati
+Il risultato è questo:
+
+```{warning}
+**Titolo dell'avviso**
+
+Questo è un avviso.
+```
+
+Puoi usare anche `{tip}`, `{important}` e `{danger}`.
+
+Metti il titolo in grassetto nella prima riga dentro il riquadro, non nella riga con gli apici inversi (backtick). In alcune pagine più vecchie, Crowdin rovina i riquadri che hanno il titolo accanto agli apici inversi, e la pagina tradotta perde la sua impaginazione.
+
+#### Note comprimibili
+
+Scrivi una nota comprimibile così:
+
+    ```{admonition} approfondimenti per i lettori interessati
     :class: dropdown
     
     Questo riquadro è stato compresso,
     quindi puoi aggiungere qui contenuti più lunghi,
     senza che occupino troppo spazio nella pagina.
+    ```
     
 
-````
-
-```{admonition} approfondimenti per i lettori interessati :class: dropdown Questo riquadro è stato compresso, quindi puoi aggiungere qui contenuti più lunghi, senza che occupino troppo spazio nella pagina.
-
-```
+Non usare una nota comprimibile in una pagina più vecchia senza controllare poi la pagina tradotta.
 
 ## Tabelle
 

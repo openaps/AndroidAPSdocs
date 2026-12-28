@@ -272,11 +272,25 @@ ei mitään
 
 * ei mitään. Kun tämän toiminnon sisältävän säännön ehdot ovat tosia, **AAPS** ei tarkista luettelossa sen alapuolella olevia sääntöjä. Heti kun sen ehdot eivät enää ole tosia, alapuolella olevat säännöt tarkistetaan tavalliseen tapaan. Lisää se sääntöön, jonka on oltava etusijalla sen alapuolella oleviin sääntöihin nähden (katso [automaatioiden järjestys](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Toiminnot:** **Suorita tilanne**, **Ota tilanne käyttöön**, **Poista tilanne käytöstä** (**Tilanteet**-ryhmässä)
+**Toiminnot:** **Suorita tilanne**, **Lopeta tilanne**, **Ota tilanne käyttöön**, **Poista tilanne käytöstä** (**Tilanteet**-ryhmässä)
 
 **Vaihtoehdot:**
 
-* valitse [tilanne](Scenes.md), joka ajetaan, otetaan käyttöön tai poistetaan käytöstä.
+* valitse [tilanne](Scenes.md), joka suoritetaan, lopetetaan, otetaan käyttöön tai poistetaan käytöstä.
+* **Lopeta tilanne** lopettaa valitun tilanteen vain, jos juuri se on nyt käynnissä. Jos jokin muu tilanne on käynnissä, siihen ei kosketa, ja sääntö ohitetaan, kun valittu tilanne ei ole käynnissä. Tilanne päättyy samoin kuin jos olisit lopettanut sen itse: sen jatkotilanne ei käynnisty.
+* Kun [tilanne](Scenes.md) on käynnissä, se hallitsee tilapäistä tavoitetta ja profiilia. Toiminnot, jotka aloittavat tai lopettavat tilapäisen tavoitteen, vaihtavat profiilin tai muuttavat profiilin prosenttiosuutta, vaativat silloin, että ”mikään tilanne ei ole käynnissä”, paitsi jos samassa säännössä on ennen niitä toiminto **Lopeta tilanne**.
+
+(Automations-order-of-actions)=
+### Toimintojen järjestys säännössä
+
+Säännön toiminnot suoritetaan luettelon järjestyksessä. Kun säännössä on useampi kuin yksi toiminto, jokaisella toiminnolla on kahva: kosketa sitä pitkään ja vedä toimintoa ylös tai alas.
+
+Järjestyksellä on merkitystä **esiehdoille**, jotka **AAPS** lisää sääntöön. Aiempi toiminto voi lopettaa sen, minkä on oltava lopetettuna ennen myöhempää toimintoa:
+
+* *Lopeta tilapäinen tavoite*, sitten *Aloita tilapäinen tavoite*: sääntö suoritetaan myös silloin, kun tilapäinen tavoite on käynnissä, koska ensimmäinen toiminto lopettaa sen.
+* *Lopeta tilanne*, sitten *Suorita tilanne* (tai tilapäisen tavoitteen tai profiilin toiminto): sääntö suoritetaan myös silloin, kun ensimmäinen tilanne on käynnissä. Näin yksi sääntö voi vaihtaa tilanteesta toiseen.
+
+Säännön alla näkyvät esiehdot päivittyvät jokaisen siirron jälkeen. Jokainen esiehto tarkistetaan uudelleen juuri ennen kuin sen toiminto suoritetaan. Jos aiempi toiminto ei saanut aikaan sitä, mitä tarvittiin, sääntö pysähtyy siihen, ja [automaation loki](#Automations-automation-logs) kertoo syyn, esimerkiksi *Pysäytetty, ehto ei täyty nyt: Tilapäistä tavoitetta ei ole*.
 
 Kun toiminto on lisätty, oletusarvot on muutettava halutuiksi napsauttamalla ja säätämällä niitä.
 
@@ -366,6 +380,8 @@ Kuvakaappaukset automaation laukaisimista:
 
 Huomautus: viennin suoritus kirjataan Careportaliin
 
+Toiminto odottaa, kunnes vienti on mennyt perille jokaiseen valitsemaasi paikkaan (paikallinen, pilvitallennus tai molemmat). Jos yksi paikka epäonnistuu, toiminto epäonnistuu ja viesti kertoo, mikä niistä, esimerkiksi ”*Asetukset vietiin paikallisesti, mutta vienti pilvitallennukseen EPÄONNISTUI!*”.
+
 ### Automaattiset viennit: podin aktivointi (vain patch-pumput)
 
 Kuvakaappaukset automaation laukaisimista:
@@ -377,6 +393,7 @@ Kuvakaappaukset automaation laukaisimista:
 Huomautus: viennin suoritus kirjataan Careportaliin. Huomautus: automaatio ei käynnisty **lainkaan**, jos et ole aiemmin vienyt asetuksia käsin. Katso automaattisen asetusten viennin oikea käyttöönotto kohdasta [Asetukset → Ylläpito](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Automaation lokit
 
 **AAPS** näyttää viimeisimpien **automaatiotapahtumien** lokin **Automaatio**-näkymän alaosassa sääntöjen alapuolella. Sen avulla voit tarkistaa, että sääntösi laukesivat odottamaasi aikaan.

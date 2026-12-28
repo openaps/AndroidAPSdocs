@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Pikatoiminnot (yleisnäkymän pikatoimintopalkki)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Pikatoimintopalkki
 
 **Pikatoiminnot** on pieni **pikatoimintopalkki**, joka on **AAPS**:n yleisnäkymän alareunassa heti alanavigoinnin yläpuolella. Se on mukautettava rivi yhden napautuksen painikkeita: päätät itse, mitkä toiminnot siinä ovat ja missä järjestyksessä, joten useimmin tekemäsi asiat ovat aina yhden napautuksen päässä päänäkymässä.
 

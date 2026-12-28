@@ -37,9 +37,13 @@
 - Android 12 šis nustatymas nerodomas: **AAPS** visada naudoja telefono kalbą.
 - Nustatymas paslėptas [paprastajame režime](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Paprastasis režimas**
+(preferences-simple-mode)=
+
+**Paprastasis režimas**
 
 **Paprastasis režimas** įjungiamas automatiškai, kai pirmą kartą įdiegiate **AAPS**. **Paprastajame režime** daug nustatymų yra paslėpta, o jų vietoje naudojamos iš anksto nustatytos reikšmės. Kai susipažinsite su **AAPS** naudotojo sąsaja ir nustatymais, paprastąjį režimą turėtumėte išjungti.
+
+Kol paprastasis režimas ką nors slepia nustatymų sąraše, juosta sąrašo viršuje praneša: „*Įjungtas paprastasis režimas, todėl kai kurie nustatymai paslėpti*“. Bakstelėkite juostą, kad pereitumėte prie jungiklio skiltyje **Bendrieji**.
 
 **Skirtingų insulino koncentracijų palaikymas**
 
@@ -317,13 +321,26 @@ Nustatymas paslėptas [paprastajame režime](#preferences-simple-mode).
 
 Algoritmas naudoja KGĮ (glikemijos įtaką), kad nustatytų, kada [angliavandeniai įsisavinami](../DailyLifeWithAaps/CobCalculation.md).
 
-Kai angliavandenių įsisavinimo negalima dinamiškai apskaičiuoti pagal jūsų kraujo reakcijas, **AAPS** jūsų angliavandeniams taiko numatytąjį mažėjimą. Iš esmės tai yra atsarginis saugiklis. Ši reikšmė naudojama tik tada, kai trūksta **NGJ** rodmenų, arba kai fizinis aktyvumas „sunaudoja“ visą gliukozės kilimą, dėl kurio kitu atveju **AAPS** mažintų AAO.
+Kai angliavandenių įsisavinimo negalima dinamiškai apskaičiuoti pagal jūsų kraujo reakcijas, **AAPS** jūsų angliavandeniams taiko numatytąjį mažėjimą. Iš esmės tai yra atsarginis saugiklis. Kol turite AAO, **AAPS** kas 5 minutes palygina angliavandenių poveikį, kurį mato jūsų KG, su šiuo minimumu ir naudoja didesnę iš šių dviejų reikšmių.
 
 Paprastai tariant: algoritmas „žino“, kaip jūsų KG *turėtų* kisti veikiant dabartinei insulino dozei ir pan. Kai tik atsiranda teigiamas nuokrypis nuo tikėtinos eigos, laikoma, kad dalis angliavandenių įsisavinta. Didelis pokytis = daug angliavandenių ir pan.
 
-min_5m_carbimpact nustato numatytąjį angliavandenių įsisavinimo poveikį per 5 minutes. Visą parametrų aprašymą rasite [OpenAPS nustatymų ir saugos parametrų dokumentacijoje](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+min_5m_carbimpact yra mažiausias angliavandenių poveikis jūsų KG, išreikštas mg/dL per 5 minutes (taip pat ir tada, kai naudojate mmol/l). Kol turite AAO, **AAPS** kas 5 minutes iš AAO atima bent tiek, net jei jūsų KG to nerodo.
 
-Standartinė reikšmė AMA yra 3, SMB – 8.
+Kad suprastumėte, ką ši reikšmė reiškia angliavandenių gramais, padalykite ją iš savo jautrumo angliavandeniams ir padauginkite iš 12. Jautrumas angliavandeniams yra jūsų JIF, padalytas iš jūsų IA: jis parodo, kiek 1 g angliavandenių pakelia jūsų KG. Rezultatas yra mažiausias angliavandenių kiekis, kuris per valandą pašalinamas iš AAO.
+
+Pavyzdžiui, kai JIF yra 40 mg/dL vienetui, o IA – 10 g vienetui, 1 g angliavandenių pakelia KG 4 mg/dL. Tada reikšmė 8 reiškia, kad AAO mažėja bent 8 ÷ 4 × 12 = 24 g per valandą.
+
+Iš kur gaunamas minimumas, priklauso nuo [jautrumo įskiepio](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Jautrumo nustatymo algoritmas Oref1** naudoja fiksuotą nustatymą **SMB minimalus 5 min angliavandenių poveikis**. Numatytoji reikšmė yra 8, galimos reikšmės nuo 1 iki 12. Angliavandeniai, likę praėjus nustatyme **Įsisavinimo ribinis laikas** nurodytam laikui, pašalinami.
+- **Jautrumo nustatymo algoritmas AAPS** ir **Jautrumas pagal svertinį vidurkį** nenaudoja fiksuotos reikšmės. Kiekvieno valgio angliavandenius **AAPS** padalija iš nustatymo **Ilgiausia įsisavinimo trukmė** reikšmės, kad AAO pasiektų nulį vėliausiai šio laiko pabaigoje.
+
+Nustatymas **AMA minimalus 5 min angliavandenių poveikis** (numatytoji reikšmė 3) priklauso OpenAPS AMA algoritmui. Šis AAO skaičiavimas jo nenaudoja.
+
+Keičiant jautrumo įskiepį arba algoritmą, nustatymo keisti rankiniu būdu nereikia. Numatytąsias reikšmes algoritmo kūrėjai pasirinko kaip atsarginį saugiklį. Tai nėra kliniškai patikrintos reikšmės. Šaltinis – [OpenAPS nustatymų ir saugos parametrų dokumentacija](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Ką tai reiškia valgio AAO, žr. [AAO apskaičiavimas](#cob-calculation-oref1). Ką daryti, kai AAO per anksti pasiekia nulį, žr. [Profilio derinimo vadovas](#profiletuning-cob-zero-early).
 
 AAO grafikas pagrindiniame ekrane parodo, kada naudojamas min_5m_carbimpact: AAO kreivės viršuje rodomi oranžiniai taškai.
 
@@ -352,7 +369,7 @@ Jei reikia, įjunkite BT Watchdog (pvz., Dana pompoms). Jei prisijungti prie pom
 
 Parinktys čia skiriasi priklausomai nuo to, kurią pompos tvarkyklę pasirinkote skiltyje [Konfigūracija > Pompa](#Config-Builder-pump). Susiekite ir nustatykite pompą pagal [jūsų pompos instrukcijas](../Getting-Started/CompatiblePumps.md).
 
-Pavyzdžiui, naudojant **Virtuali pompa**, skiltis vadinasi **Virtualios pompos nustatymai**. Pasirenkate **Pompos tipas** (kurią pompą imituoja virtuali pompa) ir ar jos būsena įkeliama į Nightscout:
+Pavyzdžiui, naudojant **Virtuali pompa**, skiltis vadinasi **Virtualios pompos nustatymai**. Pasirenkate **Pompos tipas**, kurį imituoja virtuali pompa. Pompos būsena visada įkeliama į Nightscout, todėl jungiklio „Įkelti pompos būseną į NS“ nebėra:
 
 ![Nustatymai > Virtualios pompos nustatymai](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Websocket laiko ryšį su Nightscout atvirą, todėl duomenys ir komandos gaunam
 - Pagrindiniame telefone jie veikia tik tol, kol įjungta **Leisti valdyti iš kliento** arba Nightscout yra glikemijos šaltinis, nes tik tada telefonas laiko websocket atvirą.
 - Jei **NGJ** šaltinis yra jūsų telefone (pvz., xDrip ar BYODA), naudokite jo įspėjimus, o ne Nightscout įspėjimus.
 - NS pranešimai pakartos Nightscout [pranešimus](https://nightscout.github.io/nightscout/discover/#announcement) **AAPS** pranešimuose.
+- Nightscout aliarmai ir pranešimai gaunami per websocket ryšį. Pagrindiniame telefone jie veikia tik tol, kol įjungta **Leisti valdyti iš kliento** arba Nightscout yra glikemijos šaltinis; kitu atveju tai nurodo pastaba po abiem jungikliais.
 - Galite pakeisti pasenusių duomenų ir skubaus įspėjimo apie pasenusius duomenis ribas, kai iš Nightscout tam tikrą laiką negaunama duomenų.
 
 ### Nuotolinis valdymas

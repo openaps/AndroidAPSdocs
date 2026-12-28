@@ -272,11 +272,25 @@ yok
 
 * yok. Bu eylemi içeren bir kuralın koşulları doğru olduğu sürece, **AAPS** listede bu kuralın altındaki kuralları kontrol etmez. Koşulları yeniden yanlış olduğunda, alttaki kurallar her zamanki gibi kontrol edilir. Bu eylemi, altındaki kurallardan öncelikli olması gereken bir kurala ekleyin (bkz. [Otomasyonların sırası](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Eylemler:** **Senaryoyu çalıştır**, **Senaryoyu etkinleştir**, **Senaryoyu devre dışı bırak** (**Senaryolar** grubunda)
+**Eylemler:** **Senaryoyu çalıştır**, **Senaryoyu durdur**, **Senaryoyu etkinleştir**, **Senaryoyu devre dışı bırak** (**Senaryolar** grubunda)
 
 **Seçenekler:**
 
-* çalıştırılacak, etkinleştirilecek veya devre dışı bırakılacak [senaryoyu](Scenes.md) seçin.
+* çalıştırılacak, durdurulacak, etkinleştirilecek veya devre dışı bırakılacak [senaryoyu](Scenes.md) seçin.
+* **Senaryoyu durdur**, seçilen senaryoyu yalnızca şu anda çalışan senaryo oysa sonlandırır. Başka bir senaryo çalışıyorsa ona dokunulmaz ve seçilen senaryo çalışmıyorken kural atlanır. Senaryo, onu kendiniz durdurmuşsunuz gibi sona erer: devam senaryosu başlatılmaz.
+* Bir [senaryo](Scenes.md) çalışırken geçici hedefin ve profilin sahibi odur. Bu durumda geçici hedef başlatan veya durduran, profili değiştiren veya profil yüzdesini değiştiren eylemler "çalışan senaryo yok" koşulunu gerektirir; aynı kuralda onlardan önce bir **Senaryoyu durdur** eylemi varsa bu gerekmez.
+
+(Automations-order-of-actions)=
+### Bir kuraldaki eylemlerin sırası
+
+Bir kuralın eylemleri listedeki sırayla çalışır. Bir kuralda birden fazla eylem varsa her eylemin bir tutamacı olur: eylemi yukarı veya aşağı sürüklemek için tutamaca dokunup basılı tutun.
+
+Sıra, **AAPS**'in bir kurala eklediği **Ön koşullar** için önemlidir. Önceki bir eylem, sonraki bir eylemin sona ermiş olmasını gerektirdiği şeyi sona erdirebilir:
+
+* *Geçici hedefi durdur*, sonra *Geçici hedefi başlat*: kural, bir geçici hedef çalışırken de çalışır, çünkü ilk eylem onu sona erdirir.
+* *Senaryoyu durdur*, sonra *Senaryoyu çalıştır* (veya bir geçici hedef ya da profil eylemi): kural, ilk senaryo çalışırken de çalışır. Bu, tek bir kuralın senaryo değiştirmesini sağlar.
+
+Kuralın altında gösterilen ön koşullar her taşımaya göre güncellenir. Her ön koşul, eylemi çalışmadan hemen önce yeniden kontrol edilir. Önceki bir eylem gerekeni başaramadıysa kural orada durur ve [Otomasyon günlüğü](#Automations-automation-logs) nedenini söyler, örneğin *Durduruldu, artık geçerli değil: Geçici Hedef mevcut değil*.
 
 ‘Eylem’ eklendikten sonra, varsayılan değerlere tıklayıp onları ayarlayarak istenen sayıya değiştirmeniz gerekir.
 
@@ -366,6 +380,8 @@ Otomasyon tetikleyicilerini ayrıntılı gösteren ekran görüntüleri:
 
 Not: Dışa aktarma işlemi Careportal'a kaydedilir
 
+Eylem, dışa aktarma seçtiğiniz her yere (yerel, bulut depolama veya ikisi de) ulaşana kadar bekler. Bir yer başarısız olursa eylem başarısız olur ve mesaj hangisi olduğunu söyler, örneğin "*Ayarlar yerel olarak dışa aktarıldı, ancak bulut depolama alanına aktarma BAŞARISIZ!*".
+
 ### Gözetimsiz Dışa Aktarmalar: Pod aktivasyonu (yalnızca Patch pompa)
 
 Otomasyon tetikleyicilerini ayrıntılı gösteren ekran görüntüleri:
@@ -377,6 +393,7 @@ Otomasyon tetikleyicilerini ayrıntılı gösteren ekran görüntüleri:
 Not: Dışa aktarma işlemi Careportal'a kaydedilir. Not: Daha önce elle bir ayar dışa aktarımı yapmadıysanız Otomasyon **hiç** tetiklenmez. Gözetimsiz ayar dışa aktarımını doğru etkinleştirmek için [Ayarlar → Bakım](#preferences-maintenance-settings) bölümüne bakın.
 
 
+(Automations-automation-logs)=
 ## Otomasyon Günlükleri
 
 **AAPS**, son **Otomasyon** olaylarının günlüğünü **Otomasyon** ekranının altında, kuralların altında gösterir. Kurallarınızın beklediğiniz zamanda tetiklendiğini doğrulamak için bunu kullanın.

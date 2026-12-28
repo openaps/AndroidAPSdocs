@@ -48,7 +48,9 @@ Der Closed Loop arbeitet im Rahmen zahlreicher Sicherheitsgrenzen, die Du indivi
 
 Der Closed Loop steht ab dem **[Ziel 7](#objectives-objective7)** (oder darüber) zur Verfügung und setzt eine kompatible Pumpe voraus.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -69,7 +71,7 @@ Der Closed Loop steht ab dem **[Ziel 7](#objectives-objective7)** (oder darüber
 
 ## Super Micro Bolus (SMB)
 
-**SMB**, die Kurzform von **Super Micro Bolus**, ist eine OpenAPS-Funktion, die ab 2018 innerhalb des Oref1-Algorithmus eingeführt wurde. Im Gegensatz zu **AMA** verwendet **SMB** keine temporären Basalraten, um den Glukosespiegel zu steuern, sondern hauptsächlich kleine **Supermicroboli**. In Situationen, in denen AMA 1.0 IE Insulin über eine temporäre Basalrate zugeben würde, gibt **SMB** im **5-Minutentakt** mehrere Supermicroboli in kleinen Schritten ab, z.B. 0.4 IE, 0.3 IE, 0.2 IE und 0.1 IE. Gleichzeitig wird die laufende Basalrate aus Sicherheitsgründen für eine bestimmte Dauer auf 0 IE/h gesetzt, damit keine Überdosierung erfolgt (**“zero-temping”**). So kann das System den Glukosewert schneller abfangen als mit der temporären Basalratenerhöhung bei **AMA**.
+**SMB**, die Kurzform von **Super Micro Bolus**, ist eine OpenAPS-Funktion, die ab 2018 innerhalb des Oref1-Algorithmus eingeführt wurde. Im Gegensatz zu **AMA** verwendet **SMB** keine temporären Basalraten, um den Glukosespiegel zu steuern, sondern hauptsächlich kleine **Supermicroboli**. In Situationen, in denen **AMA** 1.0 IE Insulin über eine temporäre Basalrate zugeben würde, gibt **SMB** im **5-Minutentakt** mehrere Supermicroboli in kleinen Schritten ab, z.B. 0.4 IE, 0.3 IE, 0.2 IE und 0.1 IE. Gleichzeitig wird die laufende Basalrate aus Sicherheitsgründen für eine bestimmte Dauer auf 0 IE/h gesetzt, damit keine Überdosierung erfolgt (**“zero-temping”**). So kann das System den Glukosewert schneller abfangen als mit der temporären Basalratenerhöhung bei **AMA**.
 
 Für Mahlzeiten mit ausschließlich langsamen Kohlenhydraten kann es - Dank der SMB - ausreichen, dem System die voraussichtliche KH-Menge anzukündigen und den Rest **AAPS** zu überlassen. Dies führt aber womöglich zu höheren postprandialen Spitzen, weil kein Spritz-Ess-Abstand (SEA) eingehalten werden kann. Oder Du gibst, ggf. mit SEA, einen **Anfangsbolus**, der **nur zum Teil** die Kohlenhydrate abdeckt (z.B. 2/3 der geschätzten Menge) ab und lässt den Rest vom **SMB** auffüllen.
 
@@ -180,7 +182,7 @@ Diese Einstellung ist verfügbar, wenn „Dynamische Empfindlichkeit verwenden�
 
 ### Aktiviere SMB
 
-Aktiviere diese Option, um die SMB-Funktionalität zu nutzen. Ist sie deaktiviert, werden keine **SMBs** abgegeben.
+Aktiviere diese Option, um die SMB-Funktionalität zu nutzen. Ist sie deaktiviert, werden keine **SMBs** abgegeben. Solange eine [Szene](Scenes.md) läuft, die SMB setzt, entscheidet die Szene, und ein Hinweis unter dieser Einstellung sagt das. Wenn die Szene endet, gilt wieder die Einstellung.
 
 Mit der Aktivierung werden neue Einstellungsoptionen verfügbar.
 
@@ -311,9 +313,11 @@ Nach der Auswahl enthalten die **Einstellungen** die Einstellungen von OpenAPS S
 - **SMB max. Bereichserweiterung**: um welchen Faktor die übliche SMB-Größengrenze ([SMB Basal-Limit in Minuten](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), standardmäßig 30 Minuten) überschritten werden darf. Der Standardwert 1 ändert nichts, möglich sind Werte bis 5. Erhöhe diesen experimentellen Wert langsam und mit Vorsicht.
 - **IOB-Schwellenwert Prozent**: der Prozentsatz des maximalen IOB, oberhalb dessen SMBs deaktiviert werden.
 
-    {admonition} Nur für erfahrene Nutzer
-    :class: danger
-    Mit seinen Standardwerten ändert Auto ISF nichts. Jeder Wert, den Du erhöhst, macht **AAPS** aggressiver. Ändere immer nur einen Wert, in kleinen Schritten, und beobachte das Ergebnis über mehrere Tage. Sei äußerst vorsichtig mit einem **AutoISF max** über 2,5.
+```{danger}
+**Nur für erfahrene Nutzer**
+
+Mit seinen Standardwerten ändert Auto ISF nichts. Jeder Wert, den Du erhöhst, macht **AAPS** aggressiver. Ändere immer nur einen Wert, in kleinen Schritten, und beobachte das Ergebnis über mehrere Tage. Sei äußerst vorsichtig mit einem **AutoISF max** über 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

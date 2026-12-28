@@ -156,7 +156,9 @@ Bildene ligger i bildemappen for engelsk og kopieres automatisk til de andre spr
 
 Vi oversetter ikke bilder for øyeblikket: bilder bør inneholde **så lite tekst som mulig**, slik at de også er tilgjengelige for lesere som ikke kan engelsk.
 
-(make-a-PR-image-size)= Bruk en fornuftig størrelse på bildene; de må være lesbare på PC, nettbrett og mobil.
+(make-a-PR-image-size)=
+
+Bruk en fornuftig størrelse på bildene; de må være lesbare på PC, nettbrett og mobil.
 
 - Skjermbilder fra nettsider bør være opptil **1050 piksler brede**.
 - Diagrammer over prosessflyter bør være opptil **1050 piksler brede**.
@@ -191,6 +193,8 @@ Derfor er det god praksis å starte med filnavnet og deretter referansenavnet du
 
 Bruk bare små bokstaver, og sett bindestrek mellom ordene.
 
+La det være en tom linje etter den navngitte referansen. Uten den kan Crowdin slå sammen referansen med neste linje, og da virker ikke lenken på de oversatte sidene. Hvis du trenger to referanser på samme sted, setter du en tom linje mellom dem også.
+
 Deretter lenker du til denne referansen i teksten du skriver, med denne typen lenke.
 
 - Interne lenker til navngitte referanser: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Du kan også legge til sammenleggbare merknader for detaljert informasjon, slik 
 
 #### Merknader
 
-    ```{admonition} Overskrift for merknad
-    :class: note
+Skriv en merknad slik:
+
+    ```{note}
+    **Overskrift for merknad**
+    
     Dette er en merknad.
     ```
     
 
-```{admonition} Overskrift for merknad :class: note Dette er en merknad.
+Den ser slik ut:
 
-    <br />#### Advarsler
-    
-    ````
-    ```{admonition} Advarsel
-    :class: warning
-    Dette er en advarsel.
-    
+```{note}
+**Overskrift for merknad**
 
-    ```{admonition} Overskrift for advarsel
-    :class: warning
+Dette er en merknad.
+```
+
+#### Advarsler
+
+Skriv en advarsel slik:
+
+    ```{warning}
+    **Overskrift for advarsel**
+    
     Dette er en advarsel.
     ```
     
-    #### Sammenleggbare merknader
-    
-    
 
-    {admonition} mer detaljert lesestoff for interesserte lesere
+Den ser slik ut:
+
+```{warning}
+**Overskrift for advarsel**
+
+Dette er en advarsel.
+```
+
+Du kan også bruke `{tip}`, `{important}` og `{danger}`.
+
+Skriv overskriften med fet skrift på den første linjen inne i boksen, ikke på linjen med de omvendte apostrofene (backticks). På noen eldre sider ødelegger Crowdin en boks som har overskriften ved siden av de omvendte apostrofene (backticks), og da mister den oversatte siden oppsettet sitt.
+
+#### Sammenleggbare merknader
+
+Skriv en sammenleggbar merknad slik:
+
+    ```{admonition} mer detaljert lesestoff for interesserte lesere
     :class: dropdown
     
     Denne merknaden er slått sammen,
     så du kan legge inn lengre innhold her
     uten at det tar for mye plass på siden.
+    ```
     
 
-````
-
-```{admonition} mer detaljert lesestoff for interesserte lesere :class: dropdown Denne merknaden er slått sammen, så du kan legge inn lengre innhold her uten at det tar for mye plass på siden.
-
-```
+Ikke bruk en sammenleggbar merknad på en eldre side uten å kontrollere den oversatte siden etterpå.
 
 ## Tabeller
 

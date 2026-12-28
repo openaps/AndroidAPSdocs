@@ -22,9 +22,11 @@ Varmista, että `Automatic Calibration` (7) on poistettu käytöstä. Jos `Autom
 
 Napauta `Extra Options`(8)
 
-    {admonition} Turvallisuusvaroitus
-    :class: warning
-    Sinun on poistettava xDripistä käytöstä ”Upload treatments”, muuten hoidot voivat kahdentua Nightscoutissa ja AAPSClientissa, mikä johtaa niissä vääriin COB- ja IOB-arvoihin.
+```{warning}
+**Turvallisuusvaroitus**
+
+Sinun on poistettava xDripistä käytöstä ”Upload treatments”, muuten hoidot voivat kahdentua Nightscoutissa ja AAPSClientissa, mikä johtaa niissä vääriin COB- ja IOB-arvoihin. 
+```
 
 Poista `Upload treatments`(9) käytöstä ja varmista, että **ET** käytä asetusta `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Noudata ohjeita:
 
 - Käynnistä sensori xDripissä.
     
-        {admonition} Turvallisuusvaroitus
-        :class: warning
-        Älä käytä sensorin tietoja ennen kuin yhden tunnin lämpenemisvaihe on ohi: arvot voivat olla erittäin korkeita ja johtaa vääriin päätöksiin AAPS:ssä.
+    ```{warning}
+    **Turvallisuusvaroitus**
+    
+    Älä käytä sensorin tietoja ennen kuin yhden tunnin lämpenemisvaihe on ohi: arvot voivat olla erittäin korkeita ja johtaa vääriin päätöksiin AAPS:ssä.  
+    ```
     
     → Hamburger Menu (1) → Start sensor (2) → Start sensor (3) → Aseta tarkka aika, jolloin käynnistit sensorin lukulaitteella tai valmistajan sovelluksella. Jos et käynnistänyt sitä tänään, vastaa ”Not Today” (4).
 

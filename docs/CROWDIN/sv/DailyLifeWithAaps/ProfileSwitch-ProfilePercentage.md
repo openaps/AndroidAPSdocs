@@ -18,35 +18,42 @@ Varför använda **Procent av profil** i stället för en tillfällig justering 
 
 Du behöver minst en sparad **Profil**. **Procent av profil** används alltid genom ett **Profilbyte**: du aktiverar en **Profil** igen, den här gången med en procentsats.
 
-```{admonition} Kommer du från AAPS 3? :class: note Ett långt tryck på profilnamnet öppnar inte längre dialogrutan för profilbyte. **Tryck** på profilnamnet och tryck sedan på den runda knappen **▶** nere till höger: den öppnar samma inställningar (procent, varaktighet, tillfälligt målvärde för träning).
+```{note}
+**Kommer du från AAPS 3?**
 
-    <br />1. På huvudskärmen **trycker du på profilnamnet** (bredvid stjärnikonen). [Skärmen Profil](#ProfileSwitch-manage-v4) öppnas på kortet för den **Profil** som körs, märkt **AKTIV**.
+Ett långt tryck på profilnamnet öppnar inte längre dialogrutan för profilbyte. **Tryck** på profilnamnet och tryck sedan på den runda knappen **▶** nere till höger: den öppnar samma inställningar (procent, varaktighet, tillfälligt målvärde för träning).
+```
+
+1. På huvudskärmen **trycker du på profilnamnet** (bredvid stjärnikonen). [Skärmen Profil](#ProfileSwitch-manage-v4) öppnas på kortet för den **Profil** som körs, märkt **AKTIV**.
     
-       ![Tryck på profilnamnet på huvudskärmen för att öppna skärmen Profil](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Tryck på profilnamnet på huvudskärmen för att öppna skärmen Profil](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Om du vill behålla samma **Profil** låter du kortet **AKTIV** vara valt. Om du samtidigt vill byta **Profil** sveper du till ett annat kort.
+
+3. Tryck på den runda knappen **▶** (**Aktivera**) nere till höger. Skärmen **Aktivera** öppnas.
+4. Ställ in **Procent** med **−** / **+** (steg om 5 %), eller skriv in värdet (30 till 250 %). Fältet börjar alltid på **100 %**: det visar inte den procent som körs nu. Ange till exempel **80** för 20 % mindre insulin, eller **120** för 20 % mer.
+5. Ställ in **Varaktighet** i minuter:
     
-    2. Om du vill behålla samma **Profil** låter du kortet **AKTIV** vara valt. Om du samtidigt vill byta **Profil** sveper du till ett annat kort.
-    3. Tryck på den runda knappen **▶** (**Aktivera**) nere till höger. Skärmen **Aktivera** öppnas.
-    4. Ställ in **Procent** med **−** / **+** (steg om 5 %), eller skriv in värdet (30 till 250 %). Fältet börjar alltid på **100 %**: det visar inte den procent som körs nu. Ange till exempel **80** för 20 % mindre insulin, eller **120** för 20 % mer.
-    5. Ställ in **Varaktighet** i minuter:
-       * **0** behåller den nya procenten tills du gör ett nytt **Profilbyte**;
-       * alla andra värden avslutar bytet efter den tiden, och **AAPS** går tillbaka till den **Profil** som kördes innan.
+    - **0** behåller den nya procenten tills du gör ett nytt **Profilbyte**;
+    - alla andra värden avslutar bytet efter den tiden, och **AAPS** går tillbaka till den **Profil** som kördes innan.
     
-       ![Skärmen Aktivera inställd på 80 % i 60 minuter](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Skärmen Aktivera inställd på 80 % i 60 minuter](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Tryck på **▶ Aktivera** längst ner på skärmen. Kontrollera sammanfattningen i dialogrutan **Profilbyte** och tryck på **OK**.
     
-    6. Tryck på **▶ Aktivera** längst ner på skärmen. Kontrollera sammanfattningen i dialogrutan **Profilbyte** och tryck på **OK**.
-    
-       ![Bekräftelsedialogen – profil, procent och varaktighet](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Tillbaka på huvudskärmen visar profilnamnet procenten och den återstående tiden, till exempel *Normal (80%) (59')*, och det blir gult så länge ett byte med varaktighet pågår. En stjärna markerar bytet i glukosgrafen. Se [huvudskärmen](#aaps-screens-profile--target).
-    
-    ![Huvudskärmen medan ett profilbyte på 80 % pågår](../images/v4/Profiles/profile_switch_running.png)
-    
-    För att **gå tillbaka till 100 %** innan tiden har gått ut upprepar du stegen och behåller **Procent** på 100 och **Varaktighet** på 0.
-    
-    ```{admonition} Procent med ett tryck
-    :class: tip
-    Om du ofta använder samma procent (sport, sjukdom) kan du lägga till en [profilgenväg](#profile-shortcuts) i verktygsfältet Snabbstart, eller skapa en [scen](Scenes.md). Båda använder en profil med förinställd procent och varaktighet med ett enda tryck.
-    
+    ![Bekräftelsedialogen – profil, procent och varaktighet](../images/v4/Profiles/profile_activate_confirm.png)
+
+Tillbaka på huvudskärmen visar profilnamnet procenten och den återstående tiden, till exempel *Normal (80%) (59')*, och det blir gult så länge ett byte med varaktighet pågår. En stjärna markerar bytet i glukosgrafen. Se [huvudskärmen](#aaps-screens-profile--target).
+
+![Huvudskärmen medan ett profilbyte på 80 % pågår](../images/v4/Profiles/profile_switch_running.png)
+
+För att **gå tillbaka till 100 %** innan tiden har gått ut upprepar du stegen och behåller **Procent** på 100 och **Varaktighet** på 0.
+
+```{tip}
+**Procent med ett tryck**
+
+Om du ofta använder samma procent (sport, sjukdom) kan du lägga till en [profilgenväg](#profile-shortcuts) i verktygsfältet Snabbstart, eller skapa en [scen](Scenes.md). Båda använder en profil med förinställd procent och varaktighet med ett enda tryck.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -62,9 +69,11 @@ När ett tillfälligt profilbyte pågår visar kortet **AKTIV** dess procent och
 
 Knapparna längst ner gäller den **valda** profilen: **➕ Lägg till**, **✏️ Redigera**, **⧉ Klona** och **Radera**, och den runda knappen **▶ Aktivera** till höger. Hur du fyller i de fyra schemana i redigeraren (IC / ISF / BAS / TARG) beskrivs i [Skapa och redigera profiler](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Klona** använder ikonen med två rutor som ofta betyder *kopiera*, men det finns inget att klistra in: den skapar kopian i ett enda steg. Bekräfta *Klona profil "Normal"?* så läggs en ny profil med namnet *Normal kopia* till sist i karusellen och väljs, redo för **✏️ Redigera** (där du också kan byta namn på den). Det är inte samma sak som att klona ett tidigare **Profilbyte** från behandlingshistoriken, vilket skapar en ny profil *där procenten och tidsförskjutningen redan är inräknade*. Se [Spara ett profilbyte för senare användning](#ProfileSwitch-keep-for-later).
+**⧉ Klona** använder ikonen med två rutor som ofta betyder *kopiera*, men det finns inget att klistra in: den skapar kopian i ett enda steg. Bekräfta *Klona profil ”Normal”?* så läggs en ny profil med namnet *Normal kopia* (eller *Normal kopia 2* om det namnet redan används) till sist i karusellen och väljs, klar för **✏️ Redigera** (där du också kan byta namn på den). Det är inte samma sak som att klona ett tidigare **Profilbyte** från behandlingshistoriken, vilket skapar en ny profil *där procenten och tidsförskjutningen redan är inräknade*. Se [Spara ett profilbyte för senare användning](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Bara knappen ▶ Aktivera?** Dina inställningar är skyddade, så skärmen öppnas skrivskyddad. Tryck på **✏️ pennan** i det övre fältet och ange ditt lösenord för inställningar. Se [Skydd för inställningar låser nu också hanteringsskärmarna](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Bara knappen ▶ Aktivera?** Dina inställningar är skyddade, så skärmen öppnas skrivskyddad. Tryck på **✏️ pennan** i det övre fältet och ange ditt lösenord för inställningar. Se [Skydd för inställningar låser nu också hanteringsskärmarna](#v4changes-read-only-management).
 
 ### Ändra ordning på profiler
 
@@ -96,16 +105,23 @@ Om basaldoserna med den valda procenten inte passar din pump visas en varning h�
 
 Tryck på **▶ Aktivera** och sedan på **OK** i bekräftelsedialogen. Profilen som körs har sedan brickan **AKTIV** på sitt kort.
 
-```{admonition} Din pump kan avrunda basaldoserna :class: note Varje pump kan bara ge basaldoser i sina egna steg (till exempel 0,05 U/h), så den avrundar doserna i din **Profil**. **AAPS** använder sedan den basal som pumpen verkligen ger, så att IOB och TDD blir rätt. Om pumpen ger lite mer eller mindre insulin per dygn än din **Profil** visar meddelandet *”Basalprofilen i pumpen är uppdaterad”* hur mycket, till exempel *”den ger 10,00 U per dag istället för 10,12 U”*.
+```{note}
+**Din pump kan avrunda basaldoserna**
+
+Varje pump kan bara ge basaldoser i sina egna steg (till exempel 0,05 U/h), så den avrundar doserna i din **Profil**. **AAPS** använder sedan den basal som pumpen verkligen ger, så att IOB och TDD blir rätt. Om pumpen ger lite mer eller mindre insulin per dygn än din **Profil** visar meddelandet *”Basalprofilen i pumpen är uppdaterad”* hur mycket, till exempel *”den ger 10,00 U per dag istället för 10,12 U”*.
 
 Om pumpen rapporterar en basal som skiljer sig mycket från din **Profil** behåller **AAPS** basalen i **Profil** och ber dig kontrollera basaldoserna i pumpen.
+```
 
-    <br />```{admonition} Med procent och tidsförskjutning räcker en profil långt
-    :class: note
-    I stället för att bygga många liknande profiler kan du ha en grundprofil och använda den med en annan **procent** eller **tidsförskjutning** i situationer som återkommer (sjukdom, träning, resor). Det är precis det som [scener](Scenes.md) automatiserar.
-    
+```{note}
+**Med procent och tidsförskjutning räcker en profil långt**
+
+I stället för att bygga många liknande profiler kan du ha en grundprofil och använda den med en annan **procent** eller **tidsförskjutning** i situationer som återkommer (sjukdom, träning, resor). Det är precis det som [scener](Scenes.md) automatiserar.
+```
 
 Ett profilbyte kan göras på fler ställen än den här skärmen. Samma byte kan också startas från en **Wear OS-klocka**, en parkopplad **klient** (se [Styrning huvudenhet ↔ klient](../RemoteFeatures/ClientMasterControl.md)), en **[scen](Scenes.md)** eller en regel i **Automation**.
+
+Medan en [scen](Scenes.md) körs äger scenen profilen: ett profilbyte nekas tills scenen har avslutats. Om du vill ändra procenten ändrar du den i scenen – se [Ändra scenen som körs](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

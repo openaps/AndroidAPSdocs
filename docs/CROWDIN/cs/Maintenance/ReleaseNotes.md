@@ -71,6 +71,15 @@ Verze 4.0.2 potřebuje **Nightscout 15.0.9** nebo novější. Nejprve aktualizuj
 Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu ani změny režimu smyčky, které byly zadány na webu Nightscoutu nebo v jiných aplikacích. Chcete-li dělat změny z jiného telefonu, použijte spárovaný [AAPSClient](../RemoteFeatures/ClientMasterControl.md) a na hlavním telefonu zapněte **Povolit ovládání z klienta**.
 ```
 
+**Novinky**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Změněno**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu an
 - Potraviny @MilosKozak:
   - Potravina přidaná nebo změněná v Nightscoutu se dostane do AAPS bez plné synchronizace (#5675)
   - Hlavní telefon nahrává své změny potravin do Nightscoutu. Spárovaný AAPSClient s rolí Pečovatel mění potraviny přes hlavní telefon ([Potraviny se sdílejí přes Nightscout](#v4changes-food-sync))
-- [Scény](../DailyLifeWithAaps/Scenes.md): procento profilu běžící scény se mění v krocích po 5 @MilosKozak
+- [Scény](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Běžící scéně patří dočasný cíl a profil: mimo scénu je nelze změnit, kromě dočasného cíle Hypo ([Co nemůžete změnit, dokud scéna běží](#scenes-locks))
+  - Běžící scénu lze změnit za běhu; její procento profilu se mění po krocích 5 ([Změna běžící scény](#scenes-change-running))
+  - Karta **Probíhající** spustí scénu z hodnot, které si nastavíte na chvíli, aniž by ji uložila do vašeho seznamu scén ([Scéna Probíhající](#scenes-ongoing))
+  - Scéna si uchovává vlastní hodnotu cíle. **Načíst cíl z** zkopíruje cíl z předvolby dočasného cíle
+- [Automatizace](../DailyLifeWithAaps/Automations.md): nová akce **Zastavit scénu** @olorinmaia
+- Hlavní obrazovka @MilosKozak:
+  - Nový stavový blok: režim smyčky je nakreslen kolem kruhu glykémie a štítky ukazují, co smyčka právě dělá s inzulínem, a citlivost slovy ([Stavový blok](#aaps-screens-profile--target))
+  - Horní lišta se skrývá v každém rozložení. Vedle pilulky profilu zůstávají tlačítko nabídky a tlačítko nastavení
+  - [Widgety](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** a **Kruh glykémie AAPS** vypadají jako stavový blok hlavní obrazovky
+- [Konfigurace](#configuration-v4): jedna karta pro každou kategorii. Klepnutí na plugin ho otevře, tlačítko pro přepnutí ho změní @MilosKozak
+- Nastavení: banner upozorní, když Zjednodušený režim skrývá nastavení ([Zjednodušený režim](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS při párování kontroluje sériové číslo a firmware pumpy @MilosKozak
+- Export nastavení pomocí [automatizace](../DailyLifeWithAaps/Automations.md): akce čeká na nahrání do cloudu a selže, když selže některé zvolené místo @MilosKozak
+- Pomocník s profilem: věk nad 18 let dostane profil pro věk 18 let (#5689) @MilosKozak
 
 **Přispěvatelé**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Úplný seznam změn: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Datum vydání: 23. 10. 2023
 - úklid testů @ryanhaining @MilosKozak
 - přes 110 tisíc nových řádků kódu, 240 tisíc změněných řádků, 6884 změněných souborů
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Důležité poznámky k používání API v3 a v1 pro Nightscout s AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Důležité poznámky k používání API v3 a v1 pro Nightscout s AAPS**
 
 v1 je starý protokol pro výměnu dat mezi webem NS a serverem NS. Má mnoho omezení
 - v1 posílá jen data za 2 dny
@@ -785,7 +810,9 @@ Datum vydání: 23. 01. 2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Verze 2.8.1.1**
 

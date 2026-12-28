@@ -1,4 +1,5 @@
-# AAPS profilinde ince ayar
+(tweaking-the-aaps-profile)=
+# Profil ince ayar kılavuzu
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Ayrıca şunlara dikkat edin:
 Yani yemek sindirilmiştir ve vücudunuzda artık karbonhidrat kalmamıştır.
 
 **AAPS**, [vücudunuzda hâlâ karbonhidrat varken AKRB=0](../DailyLifeWithAaps/CobCalculation.md) gösterebilir.
+
+(profiletuning-cob-zero-early)=
+
+**AKRB çok erken 0'a ulaşıyor**
+
+KŞ'niz öğün nedeniyle hâlâ yükselirken AKRB 0'a inerse ve AKRB grafiğinde turuncu noktalar görürseniz, **AAPS** karbonhidratları [minimum karbonhidrat emilimi](#cob-calculation-oref1) ile, sizin emdiğinizden daha hızlı düşmüştür.
+
+- Önce IC ve İDF değerlerinizi kontrol edin: bkz. [Algoritma neden AKRB'yi doğru algılamıyor?](#cob-calculation-why-not-detected).
+- Yavaş emilen bir öğün için [yayma karbonhidratlar](../DailyLifeWithAaps/ExtendedCarbs.md) karbonhidratları birkaç saate yayar.
+- **SMB min. 5 dk karb etkisi** değerini düşürebilirsiniz (bkz. [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Önce aşağıdaki uyarıyı okuyun.
+- **AAPS duyarlılık** ve **Ağırlıklı ortalama duyarlılık**, minimum değeri her öğünün büyüklüğüne göre hesaplar. Ancak yalnızca **Oref1 duyarlılık** bildirilmemiş öğünleri (UAM) algılar: bkz. [Duyarlılık algılama](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- **Çok yüksek** bir değer AKRB'yi çok erken sıfıra indirir. Bu durumda döngü daha az insülin verir ve KŞ'niz bir süre yüksek kalabilir.
+- **Çok düşük** bir değer, karbonhidratlar emildikten sonra AKRB'yi saatlerce tutar. Bu durumda döngü artık orada olmayan karbonhidratlar için insülin verir; bu hipoglisemiye neden olabilir. Bu, daha tehlikeli olan taraftır.
+
+Değeri küçük adımlarla değiştirin ve birkaç gün boyunca öğünlerden sonra AKRB'nizi ve KŞ'nizi izleyin.
+```
 
 ## [Profil](../SettingUpAaps/YourAapsProfile.md) tanımları
 

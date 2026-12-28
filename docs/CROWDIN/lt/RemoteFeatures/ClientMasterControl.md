@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Pagrindinio įrenginio ↔ kliento valdymas
 
 Nuo **AAPS** 4 versijos sekėjo telefonas su **AAPSClient** gali daug daugiau nei tik per Nightscout *įrašyti* terapiją: kai jis **susietas** su pagrindiniu telefonu, jis gali siųsti **pasirašytas komandas**, kurias pagrindinis telefonas (**pagrindinis įrenginys**) patikrina, patvirtina ir įvykdo – įskaitant **insulino boluso** suleidimą pagrindinio įrenginio pompa.

@@ -2,9 +2,10 @@
 
 这是市场上部分泵的列表，包括它们在其他闭环系统中的支持状态，以及在 AAPS 中的状态。最后还有一些信息，说明泵需要满足哪些条件才能 “支持闭环”。
 
-    {contents} 目录
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## 正在集成到 AAPS 中的泵
 

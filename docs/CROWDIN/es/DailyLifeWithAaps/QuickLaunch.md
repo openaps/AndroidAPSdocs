@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Lanzamiento rápido (barra de acciones rápidas de la pantalla principal)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Barra de Lanzamiento rápido
 
 **Lanzamiento rápido** es la pequeña **barra de acciones rápidas** que flota en la parte de abajo de la pantalla principal de **AAPS**, justo encima de la navegación inferior. Es una fila de botones de un toque que puedes personalizar: tú decides qué acciones hay y en qué orden, así lo que haces más a menudo está siempre a un toque en la pantalla principal.
 

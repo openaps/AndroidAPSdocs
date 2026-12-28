@@ -6,7 +6,7 @@ _These instructions are for configuring the app and your pump if you have a Dana
 
 * In DanaRS/i/i2 pump "BASAL A" is used by the app. Existing data gets overwritten.
 
-```{contents} Table of contents
+```{contents}
 :depth: 1
 :local: true
 ```

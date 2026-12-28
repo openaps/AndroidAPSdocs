@@ -1,4 +1,6 @@
-(food)= (food-your-food-database)=
+(food)=
+
+(food-your-food-database)=
 # Matdatabase
 
 **Mat**-databasen er din personlige liste over lagrede matvarer. Hver oppføring lagrer **karbohydratene** til en matvare (og eventuelt fett, protein, energi og en kategori), slik at du kan holde det du spiser ofte på ett sted og starte en bolus fra en lagret matvare med karbohydratene allerede fylt inn.

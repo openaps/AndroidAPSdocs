@@ -32,9 +32,11 @@ Si votre site est hébergé sur Azure, de nombreuses personnes ont constaté que
 
 Une solution aux problèmes de connexion dans Azure est de définir dans les paramètres de l'application le protocole HTTP à 2.0 et les Websockets à ON
 
-    {admonition} Le contrôle à distance nécessite les websockets
-    :class: important
-    Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. Le téléphone principal n'en utilise un que lorsque **Autoriser le contrôle client** est activé. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. La synchronisation des données fonctionne toujours, mais plus lentement. Votre hébergeur Nightscout doit prendre en charge les websockets.
+```{important}
+**Le contrôle à distance nécessite les websockets**
+
+Les websockets sont **obligatoires** pour le contrôle à distance depuis **AAPSClient**, sur les deux téléphones. Le téléphone principal n'en utilise un que lorsque **Autoriser le contrôle client** est activé. Si la connexion websocket se coupe sans arrêt, le contrôle à distance ne fonctionne pas. La synchronisation des données fonctionne toujours, mais plus lentement. Votre hébergeur Nightscout doit prendre en charge les websockets.
+```
 
 * Pas de lecture de glycémie depuis Nightscout
 

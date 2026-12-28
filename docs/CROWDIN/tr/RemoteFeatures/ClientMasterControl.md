@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # Ana birim ↔ İstemci kontrolü
 
 **AAPS** sürüm 4'ten itibaren, **AAPSClient** çalıştıran bir takipçi telefon, Nightscout üzerinden tedavileri yalnızca *bildirmekten* çok daha fazlasını yapabilir: ana telefonla **eşleştirildikten** sonra, ana telefonun (**ana birim**) kontrol ettiği, onayladığı ve uyguladığı **imzalı komutlar** gönderebilir. Buna ana birimin pompasıyla bir **insülin bolusu** vermek de dahildir.

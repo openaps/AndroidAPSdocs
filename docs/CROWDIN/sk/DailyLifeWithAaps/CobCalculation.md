@@ -22,6 +22,7 @@ Ak má napríklad váš **profil** **ISF** 100 a **I:C** 5, váš faktor citlivo
 
 Sacharidy sa vstrebávajú aj spôsobmi opísanými nižšie, podľa toho, ktorý algoritmus citlivosti si používateľ v **AAPS** vybral.
 
+(cob-calculation-oref1)=
 ## Citlivosť na sacharidy – Oref1
 
 Nevstrebané sacharidy sa po určitom čase odstránia z výpočtov:
@@ -35,12 +36,17 @@ Nevstrebané sacharidy sa po určitom čase odstránia z výpočtov:
 Snímka obrazovky vyššie je zo staršej verzie **AAPS** – v **AAPS** 4 vyzerajú grafy trochu inak, ale graf **COB** obsahuje rovnaké informácie.
 ```
 
+Pri Oref1 odpočíta **AAPS** z COB každých 5 minút aspoň [min_5m_carbimpact](#Preferences-min_5m_carbimpact). COB jedla teda klesne na nulu najneskôr za: sacharidy × faktor citlivosti na sacharidy ÷ min_5m_carbimpact × 5 minút.
+
+Napríklad pri 15 g sacharidov, faktore citlivosti na sacharidy 6,4 mg/dl na gram a min_5m_carbimpact 8 klesne COB na nulu najneskôr za 15 × 6,4 ÷ 8 × 5 = 60 minút. Ak sa jedlo vstrebáva pomalšie, ako vychádza z tohto výpočtu, COB ukáže hodnotu 0 skôr, ako sa všetky sacharidy vstrebú.
 
 ## Citlivosť na sacharidy – vážený priemer (WeightedAverage)
 
 Vstrebávanie sa počíta tak, aby po určenom čase bolo COB = 0:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Pri pluginoch Citlivosť AAPS a Citlivosť vážený priemer nie je minimálne vstrebávanie sacharidov pevná hodnota. **AAPS** vydelí sacharidy každého jedla hodnotou **Maximálna doba absorpcie (vstrebávania)**. Napríklad keď je **Maximálna doba absorpcie (vstrebávania)** 6 hodín, z 15 g sacharidov ubudne každú hodinu aspoň 2,5 g.
 
 Ak sa namiesto hodnoty vypočítanej z odchýlok **glykémie** použije minimálne vstrebávanie sacharidov (min_5m_carbimpact), na grafe **COB** sa zobrazí oranžová bodka.
 
@@ -65,13 +71,15 @@ Na obrázku vyššie bola v 66 % času absorpcia sacharidov vypočítaná pomoco
 - Dávajte pozor, aby ste sa nepredávkovali a nekumulovali inzulín!
 
 
+(cob-calculation-why-not-detected)=
 ### Prečo algoritmus správne nedetekuje COB?
 
 Môže to byť preto, lebo:
 - Používateľ možno pri zadávaní nadhodnotil množstvo sacharidov.
 - Aktivita/cvičenie po predchádzajúcom jedle.
 - I:C treba upraviť.
-- Hodnota min_5m_carbimpact je nesprávna (odporúčaná hodnota je 8 so SMB a 3 s AMA).
+- Jedlo sa vstrebáva pomalšie, ako je minimálne vstrebávanie sacharidov (pozrite [Citlivosť na sacharidy – Oref1](#cob-calculation-oref1)).
+- Hodnota [min_5m_carbimpact](#Preferences-min_5m_carbimpact) je nesprávna (predvolená hodnota je 8, používa sa len s pluginom **Citlivosť Oref1**).
 
 
 ## Ručná oprava zadaných sacharidov

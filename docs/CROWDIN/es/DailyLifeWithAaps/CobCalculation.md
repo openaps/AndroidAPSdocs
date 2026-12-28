@@ -22,6 +22,7 @@ Por ejemplo, si en tu **perfil** el **ISF** es 100 y el **I:C** es 5, tu factor 
 
 Los carbohidratos también se absorben según los métodos descritos abajo, en función del algoritmo de sensibilidad que hayas elegido en tu **AAPS**.
 
+(cob-calculation-oref1)=
 ## Sensibilidad de carbohidratos - Oref1
 
 Los carbohidratos no absorbidos se eliminarán después del tiempo especificado:
@@ -35,12 +36,17 @@ Los carbohidratos no absorbidos se eliminarán después del tiempo especificado:
 La captura de pantalla de arriba es de una versión anterior de **AAPS**. En **AAPS** 4 los gráficos se ven un poco distintos, pero el gráfico de **COB** muestra la misma información.
 ```
 
+Con Oref1, **AAPS** resta de los COB al menos el [min_5m_carbimpact](#Preferences-min_5m_carbimpact) cada 5 minutos. Por eso, los COB de una comida llegan a cero, como muy tarde, después de: carbohidratos × factor de sensibilidad a los carbohidratos ÷ min_5m_carbimpact × 5 minutos.
+
+Por ejemplo, con 15 g de carbohidratos, un factor de sensibilidad a los carbohidratos de 6,4 mg/dl por gramo y un min_5m_carbimpact de 8, los COB llegan a cero, como muy tarde, después de 15 × 6,4 ÷ 8 × 5 = 60 minutos. Si la comida se absorbe más despacio que eso, los COB muestran 0 antes de que se hayan absorbido todos los carbohidratos.
 
 ## Sensibilidad de carbohidratos - WeightedAverage
 
 La absorción se calcula de forma que los COB sean 0 después del tiempo indicado:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Con Sensibilidad AAPS y Sensibilidad promedio ponderada, la absorción mínima de carbohidratos no es un valor fijo. **AAPS** divide los carbohidratos de cada comida entre el **Tiempo máximo de absorción**. Por ejemplo, 15 g de carbohidratos con un **Tiempo máximo de absorción** de 6 horas bajan al menos 2,5 g por hora.
 
 Si se usa la absorción mínima de carbohidratos (min_5m_carbimpact) en lugar del valor calculado a partir de las desviaciones de **glucosa**, aparece un punto naranja en el gráfico de **COB**.
 
@@ -65,13 +71,15 @@ En la captura de pantalla de arriba, el 66 % del tiempo la absorción de carbohi
 - ¡Ten cuidado de no ponerte demasiada insulina ni acumular dosis!
 
 
+(cob-calculation-why-not-detected)=
 ### ¿Por qué el algoritmo no detecta correctamente los carbohidratos (COB)?
 
 Las causas pueden ser:
 - Puede que hayas sobrestimado los carbohidratos al introducirlos.
 - Actividad o ejercicio después de tu comida anterior.
 - El I:C necesita un ajuste.
-- El valor de min_5m_carbimpact es incorrecto (el recomendado es 8 con SMB, 3 con AMA).
+- La comida se absorbe más despacio que la absorción mínima de carbohidratos (consulta [Sensibilidad de carbohidratos - Oref1](#cob-calculation-oref1)).
+- El valor de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) es incorrecto (por defecto es 8, solo se usa con **Sensibilidad Oref1**).
 
 
 ## Corrección manual de los carbohidratos introducidos

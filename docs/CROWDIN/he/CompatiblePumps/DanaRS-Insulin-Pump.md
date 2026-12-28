@@ -6,9 +6,10 @@
 
 * במשאבת DanaRS/i/i2 האפליקציה משתמשת ב-"BASAL A". נתונים קיימים נמחקים ונכתבים מחדש.
 
-    {contents} תוכן העניינים
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## יכולות המשאבה עם AAPS
 

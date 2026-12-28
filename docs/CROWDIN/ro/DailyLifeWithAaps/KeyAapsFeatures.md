@@ -48,7 +48,9 @@ Bucla închisă funcționează în limitele a numeroase restricții de siguranț
 
 Bucla închisă este posibilă doar dacă vă aflați la **[Obiectivul 7](#objectives-objective7)** sau mai sus și folosiți o pompă acceptată.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -180,7 +182,7 @@ Această setare este disponibilă când este activată una dintre opțiunile „
 
 ### Activați SMB
 
-Activați aceasta pentru a folosi funcția SMB. Dacă este dezactivată, nu se vor administra **SMB**.
+Activați aceasta pentru a folosi funcția SMB. Dacă este dezactivată, nu se vor administra **SMB**. Cât timp rulează un [scenariu](Scenes.md) care setează SMB, scenariul decide, iar o notă de sub această setare spune acest lucru; setarea se aplică din nou când scenariul se încheie.
 
 Când este activată, devin disponibile setări noi.
 
@@ -311,9 +313,11 @@ După selectare, **Setările** ei conțin setările OpenAPS SMB plus un grup **S
 - **Extensia maximă a intervalului SMB**: de câte ori poate fi depășită limita obișnuită a mărimii SMB ([numărul maxim de minute de bazală](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), implicit 30 de minute). Valoarea implicită 1 nu schimbă nimic; este posibilă o valoare de până la 5. Creșteți această valoare experimentală încet și cu precauție.
 - **Pragul procentual IOB**: procentul din IOB maxim peste care SMB sunt dezactivate.
 
-    {admonition} Doar pentru utilizatori experimentați
-    :class: danger
-    Cu valorile implicite, Auto ISF nu schimbă nimic. Fiecare valoare pe care o măriți face **AAPS** mai agresiv. Schimbați o singură valoare o dată, în pași mici, și urmăriți rezultatul timp de mai multe zile. Fiți extrem de atent cu un **AutoISF max** peste 2,5.
+```{danger}
+**Doar pentru utilizatori experimentați**
+
+Cu valorile implicite, Auto ISF nu schimbă nimic. Fiecare valoare pe care o măriți face **AAPS** mai agresiv. Schimbați o singură valoare o dată, în pași mici, și urmăriți rezultatul timp de mai multe zile. Fiți extrem de atent cu un **AutoISF max** peste 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

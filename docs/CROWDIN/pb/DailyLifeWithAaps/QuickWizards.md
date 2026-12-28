@@ -55,7 +55,9 @@ Para um botão no modo **Calculadora**, você escolhe quais dados o cálculo usa
 
 ## Validade — quando o botão aparece
 
-(quickwizard_validity)= O **Intervalo de validade** (*De / Até*) controla **quando** um Assistente rápido aparece e pode ser usado. Um botão configurado, por exemplo, para **06:00–10:00** só aparece de manhã. Assim um Assistente rápido *Café da manhã* não ocupa espaço na sua tela (nem é tocado por engano) no jantar. Fora do seu horário, o botão fica escondido no painel **Tratamentos** e na [barra de acesso rápido](QuickLaunch.md). Um botão da barra não é excluído: ele volta quando o horário começa de novo.
+(quickwizard_validity)=
+
+O **Intervalo de validade** (*De / Até*) controla **quando** um Assistente rápido aparece e pode ser usado. Um botão configurado, por exemplo, para **06:00–10:00** só aparece de manhã. Assim um Assistente rápido *Café da manhã* não ocupa espaço na sua tela (nem é tocado por engano) no jantar. Fora do seu horário, o botão fica escondido no painel **Tratamentos** e na [barra de acesso rápido](QuickLaunch.md). Um botão da barra não é excluído: ele volta quando o horário começa de novo.
 
 Quando o intervalo de validade é menor que 4 horas, o botão também fica escondido por 30 minutos depois que você o usa, para que a mesma refeição não seja registrada duas vezes por engano.
 

@@ -178,6 +178,7 @@ You can use the **Clone** button shown on line **2** to make a copy of a **Profi
 This tab shows all notes and careportal entries recorded in **AAPS**.
 
 (AapsScreens-running-mode)=
+
 (aaps-screens-running-mode)=
 ### Running mode
 

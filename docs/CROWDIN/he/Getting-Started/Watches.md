@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # שעונים חכמים ו־AAPS
 
 ניתן להשתמש בשעונים חכמים שונים כדי להציג חלק מהמידע הזמין ב־**AAPS** או לבצע פעולות מרחוק.
@@ -96,7 +97,9 @@
 
 פרטים נוספים על פני השעון ועל שימוש יום־יומי, כולל יצירה ושיתוף של פני שעון מותאמים אישית משלכם, נמצאים בסעיף [הפעלת Wear AAPS בשעון חכם](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## אפליקציות נלוות חיצוניות
 

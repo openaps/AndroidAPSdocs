@@ -18,35 +18,42 @@ De ce să folosiți **Procentajul profilului** în loc de o ajustare a bazalei t
 
 Aveți nevoie de cel puțin un **Profil** salvat. Un **procentaj al profilului** se aplică întotdeauna printr-o **schimbare de profil**: activați din nou un **Profil**, de data aceasta cu un procentaj.
 
-```{admonition} Veniți din AAPS 3? :class: note O apăsare lungă pe numele profilului nu mai deschide dialogul de schimbare de profil. **Apăsați** numele profilului, apoi apăsați butonul rotund **▶** din dreapta jos: se deschid aceleași setări (procentaj, durată, țintă temporară Exercițiu fizic).
+```{note}
+**Veniți din AAPS 3?**
 
-    <br />1. Pe ecranul principal, **apăsați numele profilului** (lângă pictograma stea). [Ecranul Profil](#ProfileSwitch-manage-v4) se deschide pe cardul **Profilului** curent, marcat **ACTIV**.
+O apăsare lungă pe numele profilului nu mai deschide dialogul de schimbare de profil. **Apăsați** numele profilului, apoi apăsați butonul rotund **▶** din dreapta jos: se deschid aceleași setări (procentaj, durată, țintă temporară Exercițiu fizic).
+```
+
+1. Pe ecranul principal, **apăsați numele profilului** (lângă pictograma stea). [Ecranul Profil](#ProfileSwitch-manage-v4) se deschide pe cardul **Profilului** curent, marcat **ACTIV**.
     
-       ![Apăsați numele profilului de pe ecranul principal pentru a deschide ecranul Profil](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Apăsați numele profilului de pe ecranul principal pentru a deschide ecranul Profil](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Pentru a păstra același **Profil**, lăsați selectat cardul **ACTIV**. Pentru a schimba **Profilul** în același timp, glisați spre alt card.
+
+3. Apăsați butonul rotund **▶** (**Activați**) din dreapta jos. Se deschide ecranul **Activați**.
+4. Setați **Procentajul** cu **−** / **+** (pași de 5 %) sau tastați-l (de la 30 la 250 %). Câmpul pornește întotdeauna de la **100 %**: nu afișează procentajul care rulează în prezent. De exemplu, introduceți **80** pentru cu 20 % mai puțină insulină sau **120** pentru cu 20 % mai multă.
+5. Setați **Durata** în minute:
     
-    2. Pentru a păstra același **Profil**, lăsați selectat cardul **ACTIV**. Pentru a schimba **Profilul** în același timp, glisați spre alt card.
-    3. Apăsați butonul rotund **▶** (**Activați**) din dreapta jos. Se deschide ecranul **Activați**.
-    4. Setați **Procentajul** cu **−** / **+** (pași de 5 %) sau tastați-l (de la 30 la 250 %). Câmpul pornește întotdeauna de la **100 %**: nu afișează procentajul care rulează în prezent. De exemplu, introduceți **80** pentru cu 20 % mai puțină insulină sau **120** pentru cu 20 % mai multă.
-    5. Setați **Durata** în minute:
-       * **0** păstrează noul procentaj până când faceți o altă **schimbare de profil**;
-       * orice altă valoare încheie schimbarea după acel timp, iar **AAPS** revine la **Profilul** care rula înainte.
+    - **0** păstrează noul procentaj până când faceți o altă **schimbare de profil**;
+    - orice altă valoare încheie schimbarea după acel timp, iar **AAPS** revine la **Profilul** care rula înainte.
     
-       ![Ecranul Activați setat la 80 % pentru 60 de minute](../images/v4/Profiles/profile_activate_percentage.png)
+    ![Ecranul Activați setat la 80 % pentru 60 de minute](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Apăsați **▶ Activați** în partea de jos a ecranului. Verificați rezumatul din dialogul **Schimbare de profil** și apăsați **OK**.
     
-    6. Apăsați **▶ Activați** în partea de jos a ecranului. Verificați rezumatul din dialogul **Schimbare de profil** și apăsați **OK**.
-    
-       ![Dialogul de confirmare: profil, procentaj și durată](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Înapoi pe ecranul principal, numele profilului afișează procentajul și timpul rămas, de exemplu *Normal (80%) (59')*, și devine galben cât timp rulează o schimbare cu durată. O stea marchează schimbarea pe graficul glicemiei. Vezi [ecranul principal](#aaps-screens-profile--target).
-    
-    ![Ecranul principal în timp ce rulează o schimbare de profil de 80 %](../images/v4/Profiles/profile_switch_running.png)
-    
-    Pentru a **reveni la 100 %** înainte de final, repetați pașii și lăsați **Procentaj** la 100 și **Durată** la 0.
-    
-    ```{admonition} Procentaje cu o singură apăsare
-    :class: tip
-    Dacă folosiți des același procentaj (sport, boală), adăugați o [comandă rapidă pentru profil](#profile-shortcuts) în bara QuickLaunch sau creați un [scenariu](Scenes.md). Ambele aplică un profil cu procentaj și durată presetate dintr-o singură apăsare.
-    
+    ![Dialogul de confirmare: profil, procentaj și durată](../images/v4/Profiles/profile_activate_confirm.png)
+
+Înapoi pe ecranul principal, numele profilului afișează procentajul și timpul rămas, de exemplu *Normal (80%) (59')*, și devine galben cât timp rulează o schimbare cu durată. O stea marchează schimbarea pe graficul glicemiei. Vezi [ecranul principal](#aaps-screens-profile--target).
+
+![Ecranul principal în timp ce rulează o schimbare de profil de 80 %](../images/v4/Profiles/profile_switch_running.png)
+
+Pentru a **reveni la 100 %** înainte de final, repetați pașii și lăsați **Procentaj** la 100 și **Durată** la 0.
+
+```{tip}
+**Procentaje cu o singură apăsare**
+
+Dacă folosiți des același procentaj (sport, boală), adăugați o [comandă rapidă pentru profil](#profile-shortcuts) în bara QuickLaunch sau creați un [scenariu](Scenes.md). Ambele aplică un profil cu procentaj și durată presetate dintr-o singură apăsare.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -62,9 +69,11 @@ Când rulează o schimbare temporară de profil, cardul **ACTIV** arată procent
 
 Butoanele din partea de jos acționează asupra profilului **selectat**: **➕ Adăugați**, **✏️ Editați**, **⧉ Clonați** și **Ștergeți**, precum și butonul rotund **▶ Activați** din dreapta. Pentru modul de completare a celor patru programe din editor (IC / ISF / BAS / ȚINTĂ), vezi [Crearea și editarea profilurilor](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Clonați** folosește pictograma cu două pătrate, des folosită pentru *copiere*, dar nu există nimic de lipit: duplicatul se face dintr-un singur pas. Confirmați *Clonați profilul „Normal”?* și un profil nou numit *Normal copy* este adăugat la sfârșitul caruselului și selectat, gata pentru **✏️ Editați** (unde îl puteți și redenumi). Aceasta nu este același lucru cu clonarea unei **schimbări de profil** din trecut din Istoricul tratamentelor, care creează un profil nou *cu procentajul și decalajul orar aplicate*. Vezi [Păstrați o schimbare de profil pentru utilizare ulterioară](#ProfileSwitch-keep-for-later).
+**⧉ Clonați** folosește pictograma cu două pătrate, des folosită pentru *copiere*, dar nu există nimic de lipit: duplicatul se face dintr-un singur pas. Confirmați *Clonați profilul "Normal"?* și un profil nou numit *Normal copie* (sau *Normal copie 2* dacă acest nume este deja folosit) este adăugat la sfârșitul caruselului și selectat, gata pentru **✏️ Editați** (unde îl puteți și redenumi). Aceasta nu este același lucru cu clonarea unei **schimbări de profil** din trecut din Istoricul tratamentelor, care creează un profil nou *cu procentajul și decalajul orar aplicate*. Vezi [Păstrați o schimbare de profil pentru utilizare ulterioară](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Doar butonul ▶ Activați?** Setările dumneavoastră sunt protejate, deci ecranul se deschide doar pentru citire. Apăsați **✏️ creionul** din bara de sus și introduceți parola pentru setări. Consultați [Protecția setărilor blochează acum și ecranele de gestionare](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Doar butonul ▶ Activați?** Setările dumneavoastră sunt protejate, deci ecranul se deschide doar pentru citire. Apăsați **✏️ creionul** din bara de sus și introduceți parola pentru setări. Consultați [Protecția setărilor blochează acum și ecranele de gestionare](#v4changes-read-only-management).
 
 ### Reordonarea profilurilor
 
@@ -96,16 +105,23 @@ Dacă ratele bazale la procentajul ales nu sunt compatibile cu pompa dumneavoast
 
 Apăsați **▶ Activați**, apoi **OK** în dialogul de confirmare. Profilul curent poartă apoi insigna **ACTIV** pe cardul său.
 
-```{admonition} Pompa dumneavoastră poate rotunji ratele bazale :class: note Fiecare pompă poate administra rate bazale doar în pașii ei proprii (de exemplu 0,05 U/h), deci rotunjește ratele **Profilului** dumneavoastră. **AAPS** folosește apoi bazala pe care o administrează efectiv pompa, deci IOB și TDD rămân corecte. Dacă pompa administrează pe zi puțin mai multă sau mai puțină insulină decât **Profilul** dumneavoastră, notificarea *„Profilul bazal din pompă a fost actualizat”* vă spune cu cât, de exemplu *„administrează 10,00 U pe zi în loc de 10,12 U”*.
+```{note}
+**Pompa dumneavoastră poate rotunji ratele bazale**
+
+Fiecare pompă poate administra rate bazale doar în pașii ei proprii (de exemplu 0,05 U/h), deci rotunjește ratele **Profilului** dumneavoastră. **AAPS** folosește apoi bazala pe care o administrează efectiv pompa, deci IOB și TDD rămân corecte. Dacă pompa administrează pe zi puțin mai multă sau mai puțină insulină decât **Profilul** dumneavoastră, notificarea *„Profilul bazal din pompă a fost actualizat”* vă spune cu cât, de exemplu *„administrează 10,00 U pe zi în loc de 10,12 U”*.
 
 Dacă pompa raportează o bazală mult diferită de **Profilul** dumneavoastră, **AAPS** păstrează bazala din **Profil** și vă cere să verificați ratele bazale din pompă.
+```
 
-    <br />```{admonition} Procentajul și decalajul orar fac un singur profil să fie de mare folos
-    :class: note
-    În loc să creați multe profiluri asemănătoare, păstrați un singur profil de bază și aplicați-l cu alt **procentaj** sau alt **decalaj orar** pentru situațiile recurente (boală, exercițiu fizic, călătorii). Exact asta automatizează [scenariile](Scenes.md).
-    
+```{note}
+**Procentajul și decalajul orar fac un singur profil să fie de mare folos**
+
+În loc să creați multe profiluri asemănătoare, păstrați un singur profil de bază și aplicați-l cu alt **procentaj** sau alt **decalaj orar** pentru situațiile recurente (boală, exercițiu fizic, călătorii). Exact asta automatizează [scenariile](Scenes.md).
+```
 
 O schimbare de profil nu se limitează la acest ecran. Aceeași schimbare poate fi declanșată și de pe un **ceas Wear OS**, de pe un **client** asociat (vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md)), dintr-un **[scenariu](Scenes.md)** sau printr-o regulă de **Automatizare**.
+
+Cât timp rulează un [scenariu](Scenes.md), profilul aparține scenariului: o schimbare de profil este refuzată până când scenariul se încheie. Pentru a schimba procentajul, schimbați-l în scenariu — vedeți [Schimbarea scenariului care rulează](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

@@ -71,6 +71,15 @@ Yayınlanma tarihi: XX-12-2026
 Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavileri, geçici hedefleri, profil değişikliklerini veya çalışma modu değişikliklerini artık almaz. Başka bir telefondan değişiklik yapmak için eşleştirilmiş bir [AAPSClient](../RemoteFeatures/ClientMasterControl.md) kullanın ve ana telefonda **İstemci kontrolüne izin ver** seçeneğini açın.
 ```
 
+**Yeni**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Değiştir**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
 - Yiyecek @MilosKozak:
   - Nightscout'ta eklenen veya değiştirilen bir yiyecek, Tam senkronizasyon olmadan AAPS'e gelir (#5675)
   - Ana telefon, yiyecek değişikliklerini Nightscout'a yükler. Bakıcı rolündeki eşleştirilmiş bir AAPSClient, yiyecekleri ana telefon üzerinden değiştirir ([Yiyecekler Nightscout üzerinden paylaşılır](#v4changes-food-sync))
-- [Senaryolar](../DailyLifeWithAaps/Scenes.md): çalışan bir senaryonun profil yüzdesi 5'lik adımlarla değişir @MilosKozak
+- [Senaryolar](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Çalışan bir senaryo geçici hedefin ve profilin sahibidir: Hipo geçici hedefi dışında, bunlar senaryonun dışında değiştirilemez ([Bir senaryo çalışırken değiştiremeyeceğiniz şeyler](#scenes-locks))
+  - Çalışan senaryo çalışırken değiştirilebilir; profil yüzdesi 5'lik adımlarla değişir ([Çalışan senaryoyu değiştirme](#scenes-change-running))
+  - **Sürüyor** kartı, bir süreliğine ayarladığınız değerlerle bir senaryo başlatır ve bunu senaryo listenize kaydetmez ([Sürüyor senaryosu](#scenes-ongoing))
+  - Bir senaryo kendi hedef değerini korur. **Hedefi şuradan yükle**, bir geçici hedef ön ayarının hedefini kopyalar
+- [Otomasyon](../DailyLifeWithAaps/Automations.md): yeni eylem **Senaryoyu durdur** @olorinmaia
+- Ana ekran @MilosKozak:
+  - Yeni durum bloğu: çalışma modu KŞ dairesinin çevresine çizilir; çipler döngünün şu anda insülin ile ne yaptığını ve duyarlılığı sözcüklerle gösterir ([Durum bloğu](#aaps-screens-profile--target))
+  - Üst çubuk her düzende gizlenir. Profil çubuğunun yanında bir menü düğmesi ve bir ayarlar düğmesi kalır
+  - [Widget'lar](../DailyLifeWithAaps/Widgets.md) **AAPS widget'ı** ve **AAPS glikoz dairesi**, ana ekranın durum bloğuna benzer
+- [Konfigürasyon](#configuration-v4): her kategori için bir kart. Bir eklentiye dokunmak onu açar, değiştirme düğmesi onu değiştirir @MilosKozak
+- Ayarlar: Basit mod ayarları gizlediğinde bir şerit bunu bildirir ([Basit mod](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS eşleştirme sırasında pompanın seri numarasını ve aygıt yazılımını kontrol eder @MilosKozak
+- [Otomasyon](../DailyLifeWithAaps/Automations.md) ile ayarları dışa aktarma: eylem bulut yüklemesini bekler ve seçilen bir yer başarısız olduğunda başarısız olur @MilosKozak
+- Profil yardımcısı: 18'in üzerindeki bir yaş, 18 yaşın profilini alır (#5689) @MilosKozak
 
 **Katkıda bulunanlar**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Tam değişiklik listesi: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Yayınlanma tarihi: 23-10-2023
 - test temizliği @ryanhaining @MilosKozak
 - 110 binden fazla yeni kod satırı, 240 bin satır değişti, 6884 dosya değişti
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **AAPS ile Nightscout için v1 yerine v3 API kullanımı hakkında önemli yorumlar**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**AAPS ile Nightscout için v1 yerine v3 API kullanımı hakkında önemli yorumlar**
 
 v1, NS web sitesi ile NS sunucusu arasında veri alışverişi için kullanılan eski protokoldür. Birçok sınırlaması vardır
 - v1 yalnızca 2 günlük veri gönderir
@@ -785,7 +810,9 @@ Yayınlanma tarihi: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Sürüm 2.8.1.1**
 

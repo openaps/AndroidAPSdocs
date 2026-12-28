@@ -1,4 +1,5 @@
-# Ajuster le profil AAPS
+(tweaking-the-aaps-profile)=
+# Guide d'ajustement du profil
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Notez aussi :
 Cela veut dire que le repas est digéré et qu'il n'y a plus de glucides dans votre corps.
 
 **AAPS** peut indiquer [GA=0 alors que vous avez encore des glucides actifs](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**Les GA arrivent à 0 trop tôt**
+
+Si les GA passent à 0 alors que votre glycémie monte encore à cause du repas, et que vous voyez des points orange sur le graphique des GA, **AAPS** a retiré les glucides avec l'[absorption minimale des glucides](#cob-calculation-oref1), plus vite que vous ne les avez absorbés.
+
+- Vérifiez d'abord votre G/I et votre SI : voir [Pourquoi l'algorithme ne détecte-t-il pas correctement les GA ?](#cob-calculation-why-not-detected).
+- Pour un repas absorbé lentement, les [glucides étendus](../DailyLifeWithAaps/ExtendedCarbs.md) répartissent les glucides sur plusieurs heures.
+- Vous pouvez baisser **SMB impact min des glucides sur 5 min** (voir [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lisez d'abord l'avertissement ci-dessous.
+- **Sensibilité AAPS** et **Sensibilité avec moyenne pondérée** calculent le minimum à partir de la taille de chaque repas. Mais seule **Sensibilité Oref1** détecte les repas non signalés (RNS ou UAM) : voir [Calcul de Sensibilité](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Une valeur **trop élevée** amène les GA à zéro trop tôt. La boucle donne alors moins d'insuline, et votre glycémie peut rester haute pendant un certain temps.
+- Une valeur **trop basse** garde des GA pendant des heures après l'absorption des glucides. La boucle donne alors de l'insuline pour des glucides qui ne sont plus là, ce qui peut causer une hypoglycémie. C'est le côté le plus dangereux.
+
+Changez la valeur par petits pas, et surveillez vos GA et votre glycémie après les repas pendant plusieurs jours.
+```
 
 ## Définitions du [Profil](../SettingUpAaps/YourAapsProfile.md)
 

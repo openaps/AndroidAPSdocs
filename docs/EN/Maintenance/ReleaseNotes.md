@@ -114,6 +114,8 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
   - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
   - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
   - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
 
 **Changed**
 
@@ -779,6 +781,7 @@ Release date: 23-10-2023
 - new 110k+ lines of code, changed 240k lines, 6884 changed files
 
 (Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
 **Important comments on using v3 versus v1 API for Nightscout with AAPS**
 
 v1 is the old protocol used for exchanging data between NS web site and NS server. It has many limitations
@@ -845,6 +848,7 @@ Release date: 23-01-2021
 ---
 
 (version-2811)=
+
 (important-hints-2-8-1-1)=
 
 **Version 2.8.1.1**

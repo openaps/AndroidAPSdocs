@@ -220,7 +220,9 @@ Lisätietoa tästä [täällä](https://nightscout.github.io/nightscout/discover
 
 **AAPS** ei ota näitä muutoksia Nightscoutista. Tee tällaiset muutokset suoraan **AAPS**-sovelluksessa tai pariksi yhdistetyssä **AAPSClientissa**.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Älykellot
 

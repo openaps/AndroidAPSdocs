@@ -272,11 +272,25 @@ nėra
 
 * nėra. Kol taisyklės su šiuo veiksmu sąlygos tenkinamos, **AAPS** netikrina žemiau sąraše esančių taisyklių. Kai tik jos sąlygos vėl nebetenkinamos, žemiau esančios taisyklės tikrinamos kaip įprasta. Pridėkite jį prie taisyklės, kuri turi turėti pirmenybę prieš žemiau esančias taisykles (žr. [automatizacijų tvarka](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Veiksmai:** **Paleisti scenarijų**, **Įjungti scenarijų**, **Išjungti scenarijų** (grupėje **Scenarijai**)
+**Veiksmai:** **Paleisti scenarijų**, **Sustabdyti scenarijų**, **Įjungti scenarijų**, **Išjungti scenarijų** (grupėje **Scenarijai**)
 
 **Parinktys:**
 
-* pasirinkite [scenarijų](Scenes.md), kurį norite paleisti, įjungti arba išjungti.
+* pasirinkite [scenarijų](Scenes.md), kurį reikia paleisti, sustabdyti, įjungti arba išjungti.
+* **Sustabdyti scenarijų** baigia pasirinktą scenarijų tik tada, jei būtent jis dabar veikia. Jei veikia kitas scenarijus, jis paliekamas, o taisyklė praleidžiama, kol pasirinktas scenarijus neveikia. Scenarijus baigiasi taip, lyg būtumėte jį sustabdę patys: tolesnis scenarijus nepaleidžiamas.
+* Kol veikia [scenarijus](Scenes.md), laikinas tikslas ir profilis priklauso jam. Veiksmams, kurie pradeda arba sustabdo laikiną tikslą, keičia profilį arba profilio procentą, tada reikia sąlygos „neveikia joks scenarijus“, nebent toje pačioje taisyklėje prieš juos yra veiksmas **Sustabdyti scenarijų**.
+
+(Automations-order-of-actions)=
+### Veiksmų tvarka taisyklėje
+
+Taisyklės veiksmai vykdomi sąrašo tvarka. Kai taisyklė turi daugiau nei vieną veiksmą, kiekvienas veiksmas turi rankenėlę: palieskite ir palaikykite ją, kad nutemptumėte veiksmą aukštyn arba žemyn.
+
+Tvarka svarbi išankstinėms sąlygoms (**Išankstinės sąlygos**), kurias **AAPS** prideda prie taisyklės. Ankstesnis veiksmas gali užbaigti tai, kas turi būti užbaigta vėlesniam veiksmui:
+
+* *Sustabdyti laikiną tikslą*, tada *Pradėti laikiną tikslą*: taisyklė vykdoma ir tada, kai veikia laikinas tikslas, nes pirmasis veiksmas jį užbaigia.
+* *Sustabdyti scenarijų*, tada *Paleisti scenarijų* (arba laikino tikslo ar profilio veiksmas): taisyklė vykdoma ir tada, kai veikia pirmasis scenarijus. Taip viena taisyklė gali perjungti scenarijus.
+
+Po taisykle rodomos išankstinės sąlygos atnaujinamos po kiekvieno perkėlimo. Kiekviena išankstinė sąlyga dar kartą patikrinama prieš pat vykdant jos veiksmą. Jei ankstesniam veiksmui nepavyko atlikti to, ko reikėjo, taisyklė ten sustoja, o [automatizacijos žurnale](#Automations-automation-logs) nurodoma priežastis, pavyzdžiui, *Sustabdyta, sąlyga dabar neįvykdyta: Laikinas tikslas neegzistuoja*.
 
 Pridėjus veiksmą, numatytąsias reikšmes reikia pakeisti norimomis: spustelėkite jas ir pakoreguokite.
 
@@ -366,6 +380,8 @@ Ekrano kopijos su automatizacijos sąlygomis:
 
 Pastaba: eksportavimas bus įrašytas terapijos įrašuose (Careportal)
 
+Veiksmas laukia, kol eksportas pasieks visas jūsų pasirinktas vietas (vietinę saugyklą, debesies saugyklą arba abi). Jei viena vieta nepavyksta, veiksmas nepavyksta, o pranešime nurodoma, kuri, pavyzdžiui, „*Nustatymai eksportuoti į vietinę saugyklą, bet eksportuoti į debesies saugyklą NEPAVYKO!*“.
+
 ### Automatinis eksportavimas: Pod aktyvavimas (tik pompoms be vamzdelio)
 
 Ekrano kopijos su automatizacijos sąlygomis:
@@ -377,6 +393,7 @@ Ekrano kopijos su automatizacijos sąlygomis:
 Pastaba: eksportavimas bus įrašytas terapijos įrašuose (Careportal). Pastaba: automatizacija **visai** nesuveiks, jei anksčiau nesate bent kartą rankiniu būdu eksportavę nustatymų. Kaip tinkamai įjungti automatinį nustatymų eksportavimą, žr. [Nustatymai → Servisas](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Automatizacijos žurnalas
 
 **AAPS** ekrano **Automatizacija** apačioje, po taisyklėmis, rodo naujausių **automatizacijos** įvykių žurnalą. Juo patikrinkite, ar taisyklės suveikė tada, kai tikėjotės.

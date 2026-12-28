@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Pametni satovi i AAPS
 
 Razni pametni satovi mogu prikazivati neke podatke dostupne u **AAPS-u** ili izvoditi radnje na daljinu.
@@ -96,7 +97,9 @@ Ovo su osnovni zasloni ugrađeni u **AAPS**; postoji još [Watchfacea](#WearOS_c
 
 Više pojedinosti o Watchfaceima i svakodnevnom korištenju, uključujući kako izraditi (i podijeliti) vlastiti prilagođeni Watchface, naći ćete u odjeljku [Postavljanje AAPS-a na vaš Wear OS sat](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Vanjske prateće aplikacije
 

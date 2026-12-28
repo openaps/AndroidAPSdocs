@@ -189,7 +189,7 @@ Butoanele din partea de jos a ecranului pompei se schimbă în funcție de stare
 - **Opriți alertele:** Oprește semnalele sonore de alertă ale pompei (de exemplu expirarea pompei sau rezervorul aproape gol). Este afișat doar cât timp pompa are o alertă activă. Vedeți [Oprirea alertelor pompei](#omnipod-dash-silencing-pod-alerts).
 
 - **Reluați administrarea:** Reia administrarea insulinei pe o pompă suspendată. Este afișat doar când administrarea este suspendată. Vedeți [Reluarea administrării de insulină](#omnipod-dash-resuming-insulin-delivery).
-  - *Nu există un buton **Suspendați**. Pentru a opri administrarea insulinei pentru un timp, folosiți **Deconectați pompa** din [pictograma buclei](#AapsScreens-loop-status) de pe ecranul principal: consultați [Deconectarea pompei](#pumps-cannulas-disconnecting).*
+  - *Nu există un buton **Suspendați**. Pentru a opri administrarea insulinei pentru o vreme, folosiți **Deconectați pompa** din [modul de funcționare](#AapsScreens-loop-status) de pe ecranul principal (apăsați cercul glicemiei): vedeți [Deconectarea pompei](#pumps-cannulas-disconnecting).*
 
 - **Setați ora:** Actualizează pompa la fusul orar al telefonului dumneavoastră, trimițând din nou **profilul** bazal. Este afișat doar când fusul orar al pompei diferă de fusul orar al telefonului dumneavoastră.
 
@@ -533,7 +533,7 @@ Pentru probleme cunoscute cu conexiunile Bluetooth, întreruperile pompei, activ
 
 ### Administrarea insulinei suspendată
 
-  - Ecranul pompei DASH nu are un buton **Suspendați**. Pentru a opri administrarea insulinei pentru un timp, apăsați [pictograma buclei](#AapsScreens-loop-status) de pe ecranul principal și selectați **Deconectați pompa** cu durata de care aveți nevoie. **AAPS** setează pe pod o **TBR** de zero și păstrează corectă valoarea **IOB**. Consultați [Deconectarea pompei](#pumps-cannulas-disconnecting).
+  - Ecranul pompei DASH nu are un buton **Suspendați**. Pentru a opri administrarea insulinei pentru o vreme, apăsați cercul glicemiei de pe ecranul principal pentru a deschide [modul de funcționare](#AapsScreens-loop-status) și selectați **Deconectați pompa** cu durata de care aveți nevoie. **AAPS** setează pe pod o **TBR** de zero și păstrează corectă valoarea **IOB**. Consultați [Deconectarea pompei](#pumps-cannulas-disconnecting).
   - În timpul **Comutării de profil**, DASH trebuie să suspende administrarea înainte de a seta noul **profil** bazal. Dacă comunicarea nu reușește între cele două comenzi, atunci administrarea poate rămâne suspendată. Când se întâmplă acest lucru:
      - Nu va fi nicio administrare a insulinei, nici bazală, SMB, bolusare manuală șamd.
      - Este posibil să existe notificări că una dintre comenzi este neconfirmată: acest lucru depinde de când a avut loc eșecul.

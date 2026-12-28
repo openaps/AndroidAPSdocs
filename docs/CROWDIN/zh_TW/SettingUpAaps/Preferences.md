@@ -37,9 +37,13 @@
 - Android 12 不會顯示這項設定：**AAPS** 一律使用手機的語系。
 - 在[簡易模式](#preferences-simple-mode)中隱藏的設置。
 
-(preferences-simple-mode)= **簡易模式**
+(preferences-simple-mode)=
+
+**簡易模式**
 
 在首次安裝**AAPS**時，將預設啟用**簡易模式**。在**簡易模式**中，大量設定將被隱藏，偏好設定將被預定義的數值取代。一旦你熟悉**AAPS**的用戶介面和設定，應該關閉簡易模式。
+
+簡易模式會隱藏設定清單中的部分項目，而清單頂端會顯示橫幅：「*已啟用簡易模式，因此部分設定已隱藏*」。點選橫幅，即可前往**一般**中的開關。
 
 **胰島素濃度支援**
 
@@ -146,7 +150,7 @@
 - 選擇比實際年齡更高的數值並不是好主意，因為在胰島素對話方塊中輸入錯誤數值（例如漏掉小數點）可能導致胰島素過量。
 - 如果你想知道這些硬編碼的安全限制的實際數字，請滾動到你在[這個頁面](../DailyLifeWithAaps/KeyAapsFeatures.md)上使用的算法功能。
 
-(preferences-maximum-bolus)=
+(Preferences-maximum-bolus)=
 ### 最大注射量
 
 - 定義**AAPS**一次允許輸送的最大胰島素注射量（以胰島素單位計算）。
@@ -172,7 +176,7 @@
 
 在 **AAPS** 3.x 中，這些設定分組在「總覽」區段。在 **AAPS** 4 中，這些設定會直接從主畫面上對應的項目進行設定。
 
-(偏好設定-按鈕)=
+(Preferences-buttons)=
 ### 快速啟動按鈕
 
 設定主畫面上要顯示哪些操作按鈕：點選主畫面底部中央的小型**齒輪**（「設定快速啟動」），然後**新增**想要快速存取的操作（治療、CGM 操作、照護入口項目等）。
@@ -317,13 +321,26 @@
 
 該演算法使用BGI（血糖影響）來確定[碳水化合物的吸收](../DailyLifeWithAaps/CobCalculation.md)時間。
 
-在無法根據你血液反應動態計算碳水化合物吸收的時候，**AAPS** 會為你的碳水化合物插入一個預設衰減值。基本上，這是一個安全保護機制。此值僅在**CGM** 讀數出現間隙或當身體活動“消耗掉”所有本來會引起**AAPS**衰減COB的血糖上升時使用。
+在無法根據你血液反應動態計算碳水化合物吸收的時候，**AAPS** 會為你的碳水化合物插入一個預設衰減值。基本上，這是一個安全保護機制。當你有 COB 時，**AAPS** 每 5 分鐘會將從血糖中觀察到的碳水化合物影響與這個最小值比較，並採用兩者中較大的值。
 
 簡單來說：演算法「知道」在目前胰島素劑量等影響下，你的血糖應該如何變化。每當實際狀況比預期好時，就會有部分碳水化合物被吸收或消耗。大的變化＝許多碳水化合物等。
 
-min_5m_carbimpact 定義了每 5 分鐘的預設碳水化合物吸收影響。完整的參數說明請參閱 [OpenAPS 偏好設定與安全設定文件](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)。
+min_5m_carbimpact 是碳水化合物對血糖的最小影響量，單位為每 5 分鐘的 mg/dL（使用 mmol/L 時也是如此）。當你有活性碳水化合物時，**AAPS** 每 5 分鐘至少會從活性碳水化合物中扣除這個數值，即使血糖讀取值沒有顯示出來也是如此。
 
-AMA 的標準值為 3，SMB 的標準值為 8。
+若要換算成碳水化合物克數，請將此數值除以碳水化合物敏感度，再乘以 12。碳水化合物敏感度是 ISF 除以 IC 的結果：它表示 1 g 碳水化合物會讓血糖升高多少。結果就是每小時從活性碳水化合物中扣除的最小碳水化合物量。
+
+例如，若 ISF 為每單位 40 mg/dL，IC 為每單位 10 g，則 1 g 碳水化合物會讓血糖升高 4 mg/dL。因此，數值 8 表示活性碳水化合物每小時至少減少 8 ÷ 4 × 12 = 24 g。
+
+最小值的來源取決於[敏感度外掛](../DailyLifeWithAaps/SensitivityDetectionAndCob.md)：
+
+- **敏感度 Oref1** 使用固定設定值 **SMB 最小每 5 分鐘碳水影響**。預設值為 8，可設定範圍為 1 到 12。超過**吸收截止時間**後仍剩餘的碳水化合物會被移除。
+- **敏感度 AAPS** 和**敏感度 加權平均**不使用固定值。對於每一餐，**AAPS** 會將碳水化合物除以**最大吸收時間**，因此 COB 最遲會在該時間結束時降至零。
+
+**AMA 最小每 5 分鐘碳水影響**設定（預設值 3）屬於 OpenAPS AMA 演算法。這項 COB 計算不使用該設定。
+
+更換敏感度外掛或演算法時，你不需要手動變更任何設定。這些預設值是由演算法開發人員選定，作為安全保障。這些數值未經臨床測試。來源是 [OpenAPS 的偏好設定與安全設定文件](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact)。
+
+如需了解這對一餐的 COB 有何影響，請參閱 [COB 計算](#cob-calculation-oref1)。如果 COB 過早降至零，處理方式請參閱[設定檔調整指南](#profiletuning-cob-zero-early)。
 
 主畫面上的 COB 圖表會在 COB 曲線上方以橘色圓點標示正在使用 min_5m_carbimpact 的時段。
 
@@ -352,7 +369,7 @@ AMA 的標準值為 3，SMB 的標準值為 8。
 
 此處的選項會依您在 [組態設定 > 幫浦](#Config-Builder-pump) 中選擇的幫浦驅動程式而有所不同。請依照[幫浦相關說明](../Getting-Started/CompatiblePumps.md)，配對並設定您的幫浦。
 
-例如，使用 **虛擬幫浦**時，這個區段會稱為**虛擬幫浦設定**。您可以選擇虛擬幫浦要模擬的**幫浦類型**，以及是否要將其狀態上傳至 Nightscout：
+例如，使用 **虛擬幫浦**時，這個區段會稱為**虛擬幫浦設定**。你可以選擇虛擬幫浦要模擬的**幫浦類型**。幫浦狀態一律會上傳至 Nightscout，因此「將幫浦狀態上傳至 NS」開關已移除：
 
 ![設定 > 虛擬幫浦設定](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ WebSocket 會讓 Nightscout 連線保持開啟，因此資料和指令都能立�
 - 在主手機上，只有在**允許用戶端控制**已開啟，或 Nightscout 是血糖來源時，這些功能才會運作，因為只有在這種情況下，手機才會保持 WebSocket 連線開啟。
 - 如果您的手機上有 **CGM** 資料來源（例如 xDrip 或 BYODA），請使用那些應用程式的警示，而不要使用 Nightscout 警示。
 - NS 公告會將 Nightscout 的[公告](https://nightscout.github.io/nightscout/discover/#announcement)轉傳至 **AAPS** 通知。
+- Nightscout 的警示和公告會透過 WebSocket 連線傳送。在主手機上，只有啟用**允許用戶端控制**，或將 Nightscout 設為血糖來源時，這些功能才會運作；否則，兩個開關下方都會顯示說明。
 - 當在一定時間內未從 Nightscout 收到資料時，你可以更改過時資料和緊急過時資料警報的門檻值。
 
 ### 遠端控制

@@ -189,7 +189,7 @@ I pulsanti in fondo alla schermata del micro cambiano in base allo stato del pod
 - **Silenzia avvisi:** ferma i bip di avviso del pod (per esempio per la scadenza del pod o il serbatoio quasi vuoto). Compare solo quando il pod ha un avviso attivo. Vedi [Silenziare gli avvisi del pod](#omnipod-dash-silencing-pod-alerts).
 
 - **Riprendi erogazione:** riprende l'erogazione di insulina su un pod sospeso. Compare solo quando l'erogazione è sospesa. Vedi [Riprendere l'erogazione dell'insulina](#omnipod-dash-resuming-insulin-delivery).
-  - *Non c'è un pulsante **Sospendi**. Per fermare l'erogazione di insulina per un po', usa **Disconnetti micro** dall'[icona del loop](#AapsScreens-loop-status) nella schermata principale: vedi [Disconnettere il micro](#pumps-cannulas-disconnecting).*
+  - *Non c'è un pulsante **Sospendi**. Per fermare l'erogazione di insulina per un po', usa **Disconnetti micro** dalla [modalità di esecuzione](#AapsScreens-loop-status) nella schermata principale (tocca il cerchio della glicemia): vedi [Disconnettere il micro](#pumps-cannulas-disconnecting).*
 
 - **Imposta ora:** porta il pod al fuso orario del tuo telefono, inviando di nuovo il tuo **Profilo** basale. Compare solo quando il fuso orario del pod è diverso da quello del tuo telefono.
 
@@ -533,7 +533,7 @@ Per i problemi noti con le connessioni Bluetooth, le cadute di connessione di mi
 
 ### Erogazione sospesa
 
-  - La schermata del micro DASH non ha un pulsante **Sospendi**. Per fermare l'erogazione di insulina per un po', premi l'[icona del loop](#AapsScreens-loop-status) nella schermata principale e seleziona **Disconnetti micro** con la durata che ti serve. **AAPS** imposta una **TBR** a zero sul pod e mantiene corretta la tua **IOB**. Vedi [Disconnettere il micro](#pumps-cannulas-disconnecting).
+  - La schermata del micro DASH non ha un pulsante **Sospendi**. Per fermare l'erogazione di insulina per un po', tocca il cerchio della glicemia nella schermata principale per aprire la [modalità di esecuzione](#AapsScreens-loop-status) e seleziona **Disconnetti micro** con la durata che ti serve. **AAPS** imposta una **TBR** a zero sul pod e mantiene corretta la tua **IOB**. Vedi [Disconnettere il micro](#pumps-cannulas-disconnecting).
   - Durante i **Cambi profilo**, DASH deve sospendere l'erogazione prima di impostare il nuovo **Profilo** basale. Se la comunicazione si interrompe tra i due comandi, l'erogazione può restare sospesa. Quando succede:
      - Non viene erogata insulina: né basale, né SMB, né boli manuali, ecc.
      - Può comparire una notifica che dice che uno dei comandi non è confermato: dipende da quando è avvenuto il guasto.

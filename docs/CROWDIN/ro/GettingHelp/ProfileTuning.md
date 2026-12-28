@@ -1,4 +1,5 @@
-# Ajustarea profilului AAPS
+(tweaking-the-aaps-profile)=
+# Ghid de ajustare a profilului
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ De reținut și:
 Adică masa a fost digerată și nu mai sunt carbohidrați în corpul dumneavoastră.
 
 **AAPS** poate indica [COB=0 deși mai aveți carbohidrați la bord](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**COB ajunge la 0 prea devreme**
+
+Dacă COB ajunge la 0 în timp ce glicemia dumneavoastră încă crește din cauza mesei și vedeți puncte portocalii pe graficul COB, **AAPS** a scăzut carbohidrații folosind [absorbția minimă de carbohidrați](#cob-calculation-oref1), mai repede decât i-ați absorbit.
+
+- Verificați mai întâi I:C și ISF: vedeți [De ce algoritmul nu detectează corect COB?](#cob-calculation-why-not-detected).
+- Pentru o masă care se absoarbe lent, [carbohidrații extinși](../DailyLifeWithAaps/ExtendedCarbs.md) distribuie carbohidrații pe mai multe ore.
+- Puteți micșora valoarea **Impactul minim al carbohidraților pe 5 minute (SMB)** (vedeți [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Citiți mai întâi avertismentul de mai jos.
+- **Sensibilitate AAPS** și **Sensibilitate estimată prin mediere** calculează minimul în funcție de mărimea fiecărei mese. Dar numai **Sensibilitate Oref1** detectează mesele neanunțate (UAM): vedeți [Detectare sensibilitate](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- O valoare **prea mare** aduce COB la zero prea devreme. Bucla administrează atunci mai puțină insulină, iar glicemia dumneavoastră poate rămâne ridicată o vreme.
+- O valoare **prea mică** păstrează COB ore întregi după ce carbohidrații au fost absorbiți. Bucla administrează atunci insulină pentru carbohidrați care nu mai există, ceea ce poate provoca hipoglicemie. Aceasta este partea mai periculoasă.
+
+Schimbați valoarea în pași mici și urmăriți-vă COB și glicemia după mese timp de mai multe zile.
+```
 
 ## Definiții ale [profilului](../SettingUpAaps/YourAapsProfile.md)
 

@@ -71,6 +71,15 @@ Udgivelsesdato: XX-12-2026
 Hovedenheden henter ikke længere behandlinger, midlertidige mål, profilændringer eller ændringer af loop-tilstand, som er indtastet på Nightscout-webstedet eller i andre apps. For at lave ændringer fra en anden telefon skal du bruge en parret [AAPSClient](../RemoteFeatures/ClientMasterControl.md) og slå **Tillad styring fra klienter** til på hovedenheden.
 ```
 
+**Nyt**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Ændret**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ Hovedenheden henter ikke længere behandlinger, midlertidige mål, profilændrin
 - Mad @MilosKozak:
   - En madvare, der bliver tilføjet eller ændret i Nightscout, kommer til AAPS uden en Fuld synkronisering (#5675)
   - Den primære telefon uploader sine ændringer af mad til Nightscout. En parret AAPSClient med rollen Omsorgsperson ændrer mad via den primære telefon ([Mad deles via Nightscout](#v4changes-food-sync))
-- [Scener](../DailyLifeWithAaps/Scenes.md): profilprocenten for en kørende scene ændres i trin på 5 @MilosKozak
+- [Scener](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - En kørende scene ejer det midlertidige mål og profilen: de kan ikke ændres uden for scenen, undtagen et midlertidigt mål Hypo ([Det kan du ikke ændre, mens en scene kører](#scenes-locks))
+  - Den kørende scene kan ændres, mens den kører; dens profilprocent ændres i trin på 5 ([Ændring af den kørende scene](#scenes-change-running))
+  - Kortet **Igangværende** starter en scene med værdier, du indstiller for et stykke tid, uden at gemme den i din liste over scener ([Scenen Igangværende](#scenes-ongoing))
+  - En scene beholder sin egen målværdi. **Hent målværdi fra** kopierer målværdien fra et forvalg for midlertidige mål
+- [Automatisering](../DailyLifeWithAaps/Automations.md): ny handling **Stop scene** @olorinmaia
+- Hovedskærm @MilosKozak:
+  - Ny statusblok: loop-tilstanden er tegnet rundt om BS-cirklen, og chips viser, hvad loopet gør med insulin nu, og følsomheden med ord ([Statusblok](#aaps-screens-profile--target))
+  - Topbjælken skjules i alle layouts. En menuknap og en indstillingsknap bliver stående ved siden af profilpillen
+  - [Widgettene](../DailyLifeWithAaps/Widgets.md) **AAPS widget** og **AAPS glukosecirkel** ligner statusblokken på hovedskærmen
+- [Konfiguration](#configuration-v4): ét kort pr. kategori. Et tryk på et plugin åbner det, skifteknappen skifter det @MilosKozak
+- Indstillinger: et banner fortæller, når Simpel tilstand skjuler indstillinger ([Simpel tilstand](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS tjekker pumpens serienummer og firmware ved parringen @MilosKozak
+- Eksport af indstillinger med [Automatisering](../DailyLifeWithAaps/Automations.md): handlingen venter på upload til skyen og fejler, når et valgt sted fejler @MilosKozak
+- Profilhjælper: en alder over 18 år får profilen for 18 år (#5689) @MilosKozak
 
 **Bidragydere**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Fuld ændringslog: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Udgivelsesdato: 23-10-2023
 - oprydning i test @ryanhaining @MilosKozak
 - 110k+ nye linjer kode, 240k ændrede linjer, 6884 ændrede filer
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Vigtige kommentarer om brug af API v3 i forhold til v1 for Nightscout med AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Vigtige kommentarer om brug af API v3 i forhold til v1 for Nightscout med AAPS**
 
 v1 er den gamle protokol, der bruges til at udveksle data mellem NS-webstedet og NS-serveren. Den har mange begrænsninger
 - v1 sender kun 2 dages data
@@ -785,7 +810,9 @@ Udgivelsesdato: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Version 2.8.1.1**
 

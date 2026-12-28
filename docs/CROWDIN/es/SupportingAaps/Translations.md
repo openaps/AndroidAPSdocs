@@ -1,3 +1,5 @@
+(how-to-translate-strings-for-the-aaps-app-or-the-documentation)=
+
 # Cómo traducir textos de la app AAPS o de la documentación
 
 * Para los textos de la app, ve a <https://crowdin.com/project/androidaps> e inicia sesión con tu cuenta de GitHub
@@ -5,87 +7,88 @@
 
 * Envía una solicitud para unirte al equipo de la documentación. Para ello, haz clic en la bandera del idioma que quieres y después en el botón «Join» en la esquina superior derecha de la página siguiente. Indica el idioma, da algo de información sobre ti y tu experiencia con AAPS, y si quieres ser traductor o revisor (solo personas con experiencia en traducción y usuarios avanzados de AAPS).
 
-```{admonition} Tiempo para la aprobación :class: note
+```{note}
+**Tiempo para la aprobación**
 
-La aprobación es un paso manual. Como organización sin ánimo de lucro no damos plazos garantizados (SLA), pero en general la aprobación se hace en menos de 1 día. Si no es así, contacta con el equipo de la documentación por Facebook o Discord.
+La aprobación es un paso manual. Como organización sin ánimo de lucro no damos plazos garantizados (SLA), pero en general la aprobación se hace en < 1 día. Si no es así, contacta con el equipo de la documentación por Facebook o Discord.
+```
 
-    <br />* Cuando te aprobemos, haz clic en la bandera
-       ![Cuando te aprobemos, haz clic en la bandera](../images/translation_flags.png)
+* Cuando te aprobemos, haz clic en la bandera ![Cuando te aprobemos, haz clic en la bandera](../images/translation_flags.png)
+
+## Traducción de la app
+
+(translations-translate-strings-for-AAPS-app)=
+
+### Traducir textos de la app AAPS
+
+* Si no tienes preferencia por los textos que traduces, simplemente pulsa el botón «Translate All» para empezar. Te muestra los textos que necesitan traducción.
     
-    ## Traducción de la app
+    ![Haz clic en Translate All](../images/translations-click-translate-all.png)
+
+* Si quieres traducir un archivo concreto, búscalo con el cuadro de búsqueda o en la estructura de árbol y haz clic en el nombre del archivo para empezar a traducir los textos de ese archivo.
     
-    (translations-translate-strings-for-AAPS-app)=
-    ### Traducir textos de la app AAPS
+    ![Haz clic en strings.xml](../images/translations-click-strings.png)
+
+* Traduce las frases del lado izquierdo: añade un texto traducido nuevo o usa y edita una sugerencia
     
-    * Si no tienes preferencia por los textos que traduces, simplemente pulsa el botón «Translate All» para empezar. Te muestra los textos que necesitan traducción.
+    ![Traducción de la app](../images/translations-translate.png)
+
+### Revisar textos de la app AAPS
+
+* Los revisores empiezan pulsando «Proofread» en la pantalla de inicio del idioma.
     
-       ![Haz clic en Translate All](../images/translations-click-translate-all.png)
+    ![Modo de revisión](../images/translations-proofreading-mode.png)
     
-    * Si quieres traducir un archivo concreto, búscalo con el cuadro de búsqueda o en la estructura de árbol y haz clic en el nombre del archivo para empezar a traducir los textos de ese archivo.
+    y aprobar los textos traducidos
     
-       ![Haz clic en strings.xml](../images/translations-click-strings.png)
+    ![aprobar texto](../images/translations-proofreading.png)
+
+Cuando un revisor aprueba una traducción, esta se añade a la siguiente versión de AAPS.
+
+(translations-translation-of-the-documentation)=
+
+## Traducción de la documentación
+
+* Haz clic en el nombre de la página de la documentación que quieres traducir
+
+![Haz clic en la página de la documentación](../images/translation_WikiPage.png)
+
+* Traduce frase por frase
     
-    * Traduce las frases del lado izquierdo: añade un texto traducido nuevo o usa y edita una sugerencia
+    1. El texto amarillo es el texto en el que estás trabajando ahora.
     
-       ![Traducción de la app](../images/translations-translate.png)
+    2. El texto verde ya está traducido. No tienes que hacerlo otra vez.
     
+    3. El texto rojo es el texto que todavía hay que traducir.
     
-    ### Revisar textos de la app AAPS
+    4. Este es el texto original en el que estás trabajando ahora
     
-    * Los revisores empiezan pulsando «Proofread» en la pantalla de inicio del idioma.
+    5. Esta es la traducción que estás preparando. Puedes copiar el texto de arriba o elegir una de las sugerencias de abajo.
     
-       ![Modo de revisión de la app](../images/translations-proofreading-mode.png)
+    6. Estas son las sugerencias de traducción. En especial, puedes ver cuánto encaja según Crowdin, o si ya se tradujo antes y solo volvió porque el texto se movió, no porque cambió.
     
+    7. Pulsa el botón «save» para guardar una propuesta de traducción. Después pasará a un revisor para la comprobación final.
+
+![Traducción de la documentación](../images/translation_WikiTranslate.png)
+
+* Una página traducida no se publica en la documentación hasta que
     
-      y aprueban los textos traducidos
+    1. la traducción está revisada
     
-       ![aprobar texto](../images/translations-proofreading.png)
+    2. la sincronización entre Crowdin y GitHub terminó (una vez por hora) y creó un PR en GitHub.
     
-    Cuando un revisor aprueba una traducción, esta se añade a la siguiente versión de AAPS.
-    
-    (translations-translation-of-the-documentation)=
-    ## Traducción de la documentación
-    
-    * Haz clic en el nombre de la página de la documentación que quieres traducir
-    
-    ![Haz clic en la página de la documentación](../images/translation_WikiPage.png)
-    
-    
-    * Traduce frase por frase
-    
-        1. El texto amarillo es el texto en el que estás trabajando ahora.
-    
-        1. El texto verde ya está traducido. No tienes que hacerlo otra vez.
-    
-        1. El texto rojo es el texto que todavía hay que traducir.
-    
-        1. Este es el texto original en el que estás trabajando ahora
-    
-        1. Esta es la traducción que estás preparando. Puedes copiar el texto de arriba o elegir una de las sugerencias de abajo.
-    
-        1. Estas son las sugerencias de traducción. En especial, puedes ver cuánto encaja según Crowdin, o si ya se tradujo antes y solo volvió porque el texto se movió, no porque cambió.
-        1. Pulsa el botón «save» para guardar una propuesta de traducción. Después pasará a un revisor para la comprobación final.
-    
-    ![Traducción de la documentación](../images/translation_WikiTranslate.png)
-    
-    * Una página traducida no se publica en la documentación hasta que
-    
-        1. la traducción está revisada
-    
-        1. la sincronización entre Crowdin y GitHub terminó (una vez por hora) y creó un PR en GitHub.
-    
-        1. el PR en GitHub fue aprobado.
-    
-    En general esto tarda de 1 a 3 días, pero en vacaciones puede tardar un poco más.
-    
-    ### Traducir enlaces
-    
-    ```{admonition} Los enlaces ya no se traducen
-    :class: note
-    
-    Los enlaces ya no se traducen. Antes había aquí un apartado sobre esto, pero ya no existe: con la migración a Markdown y myst_parser creamos etiquetas de forma explícita en el texto en inglés y estas etiquetas pasan de forma interna a los otros idiomas.
-    
-    
+    3. el PR en GitHub fue aprobado.
+
+En general esto tarda de 1 a 3 días, pero en vacaciones puede tardar un poco más.
+
+### Traducir enlaces
+
+```{note}
+**Los enlaces ya no se traducen**
+
+Los enlaces ya no se traducen. Antes había aquí un apartado sobre esto, pero ya no existe: con la migración a Markdown y myst_parser creamos etiquetas de forma explícita en el texto en inglés y estas etiquetas pasan de forma interna a los otros idiomas.
+
+```
 
 Traduces el texto que representa el enlace. Ten cuidado de **no** borrar el enlace, que se representa con un par de etiquetas `<0></0>` (u otros números si hay más enlaces en un párrafo).
 

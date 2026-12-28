@@ -2,141 +2,149 @@
 
 **Denne software er en del af en gør-det-selv kunstig bugspytkirtel. Den er ikke et produkt, men kræver, at DU læser, lærer og forstår systemet, også hvordan du bruger det. Den klarer ikke al din diabetesbehandling for dig, men den lader dig forbedre din diabetes og din livskvalitet, hvis du er villig til at bruge den tid, det kræver. Forhast dig ikke, men giv dig selv tid til at lære. Du alene er ansvarlig for, hvad du gør med den.**
 
-```{admonition} Accu-Chek Insight udfases :class: note
+```{note}
+**Accu-Chek Insight udfases**
 
 Roche trækker sig ud af markedet for insulinpumper for at fokusere sine diabetesprodukter på Accu-Chek SmartGuide CGM. Roche har meddelt, at salget af både Accu-Chek Combo- og Accu-Chek Insight-pumperne stopper; den sidste pumpe, mikropumpen Accu-Chek Solo, udfases også (sidste leveringer i Tyskland i slutningen af 2025). Ændringen indføres region for region. Den begynder i Tyskland, og andre europæiske markeder ventes at følge efter. Support til Insight er allerede angivet som ophørt (se [Pumper, der ikke længere sælges](./Future-possible-Pump-Drivers.md)). Hvis du er afhængig af denne pumpe, så planlæg i god tid et skift til en understøttet pumpe.
+```
 
-    <br />```{note}
-    Før **AAPS** havde sin egen Insight-driver, blev Insight styret gennem den separate app [SightRemote](https://github.com/TebbeUbben/SightRemote). SightRemote er ikke længere nødvendig og bliver ikke længere vedligeholdt: hvis du stadig har den installeret fra dengang, så afinstaller den, og brug en aktuel version af **AAPS** i stedet.
-    
+```{note}
+Før **AAPS** havde sin egen Insight-driver, blev Insight styret gennem den separate app [SightRemote](https://github.com/TebbeUbben/SightRemote). SightRemote er ikke længere nødvendig og bliver ikke længere vedligeholdt: hvis du stadig har den installeret fra dengang, så afinstaller den, og brug en aktuel version af **AAPS** i stedet.
+```
 
-```{contents} Indholdsfortegnelse :depth: 1 :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
-    <br />## Pumpens funktioner med AAPS
+## Pumpens funktioner med AAPS
+
+* Kommunikerer med **AAPS** via telefonens indbyggede Bluetooth, uden en ekstra kommunikationsenhed.
+* Automatisk håndtering af sommertid og tidszoner.
+
+## Krav til hardware og software
+
+* En Roche Accu-Chek Insight-pumpe (alle firmwareversioner virker)
+
+Bemærk: AAPS skriver altid data i **den første basalrateprofil i pumpen**.
+
+* En Android-telefon med Android 12 eller nyere (se [Telefoner](../Getting-Started/Phones.md))
+* AAPS-appen installeret på din telefon
+
+## Opsætning
+
+* Insight-pumpen må kun være forbundet med én enhed ad gangen. Hvis du tidligere har brugt Insight-fjernbetjeningen (blodsukkermåleren), skal du fjerne måleren fra listen over parrede enheder i din pumpe: **Menu** > **Settings** > **Communication** > **Remove device**.
     
-    * Kommunikerer med **AAPS** via telefonens egen Bluetooth, uden en ekstra kommunikationsenhed.
-    * Automatisk håndtering af sommertid og tidszoner.
+    ![Screenshot of Remove Meter Insight](../images/Insight_RemoveMeter.png)
+
+* I [Konfiguration > Pumpe](#Config-Builder-pump) skal du vælge kortet **Accu-Chek Insight**. Der kan kun være én pumpe aktiv ad gangen.
     
-    ## Krav til hardware og software
+    ![Configuration > Pump with the Accu-Chek Insight plugin](../images/v4/Configuration/configuration_pump_list_1.png)
     
-    * En Roche Accu-Chek Insight-pumpe (alle firmwareversioner virker)
+    Når det er valgt, viser kortet **Accu-Chek Insight** to knapper, **Indstillinger** og **Åbn plugin**:
     
-    Bemærk: AAPS skriver altid data i **den første basalrateprofil i pumpen**.
+    ![The Accu-Chek Insight plugin selected in Configuration > Pump](../images/v4/Pumps/accu_chek_insight_enabled.png)
     
-    * En Android-telefon med Android 12 eller nyere (se [Telefoner](../Getting-Started/Phones.md))
-    * AAPS-appen installeret på din telefon
+    **Indstillinger** åbner indstillingerne for Accu-Chek Insight-driveren (se [Indstillinger i AAPS](#Accu-Chek-Insight-Pump-settings-in-aaps)).
     
-    ## Opsætning
+    **Åbn plugin** (eller **Administrer → Pumpe**) åbner pumpeskærmen for Accu-Chek Insight. Før en pumpe er parret, ser den sådan ud:
     
-    * Insight-pumpen må kun være forbundet med én enhed ad gangen. Hvis du tidligere har brugt Insight-fjernbetjeningen (blodsukkermåleren), skal du fjerne måleren fra listen over parrede enheder i din pumpe: **Menu** > **Settings** > **Communication** > **Remove device**.
+    ![Accu-Chek Insight pump screen before pairing](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
+
+(accu-chek-insight-pairing)=
+
+### Parring
+
+* Tryk på **Insight parring** på pumpeskærmen. Parringsguiden åbner og søger efter Bluetooth-enheder i nærheden (øverst på billedet nedenfor).
+* På Insight-pumpen skal du gå til **Menu** > **Settings** > **Communication** > **Add Device**. Pumpen viser følgende skærm (nederst på billedet nedenfor) med pumpens serienummer.
     
-       ![Screenshot of Remove Meter Insight](../images/Insight_RemoveMeter.png)
+    ![Screenshot of Insight Pairing 1](../images/Insight_Pairing1.png)
+
+* Gå tilbage til din telefon, og tryk på pumpens serienummer i listen over Bluetooth-enheder. Hvis Android beder dig bekræfte parringen, så tryk på **Par**.
     
-    * I [Konfiguration > Pumpe](#Config-Builder-pump) skal du vælge kortet **Accu-Chek Insight**. Der kan kun være én pumpe aktiv ad gangen.
+    ![Screenshot of Insight Pairing 2](../images/Insight_Pairing2.png)
+
+* Pumpen og telefonen viser begge en kode. Tjek, at koderne er ens på begge enheder. Bekræft på pumpen, og tryk på **Ja** på telefonen. (Tryk på **Nej**, hvis koderne ikke er ens.)
     
-       ![Configuration > Pump with the Accu-Chek Insight plugin](../images/v4/Configuration/configuration_pump_list_1.png)
+    ![Screenshot of Insight Pairing 3](../images/Insight_Pairing3.png)
+
+* Telefonen viser **Parring fuldført**. Tryk på **Afslut** for at gå tilbage til pumpeskærmen.
     
-       Når det er valgt, viser kortet **Accu-Chek Insight** to knapper, **Indstillinger** og **Åbn plugin**:
+    ![Screenshot of Insight Pairing 4](../images/Insight_Pairing4.png)
+
+* For at tjekke, at alt er i orden, så se på pumpeskærmen (**Administrer → Pumpe**). Når pumpen er parret, viser den information om pumpen, f.eks. **Serienummer**, **Produktionsdato**, **Softwareversion (release)** og **Bluetooth-adresse**.
     
-       ![The Accu-Chek Insight plugin selected in Configuration > Pump](../images/v4/Pumps/accu_chek_insight_enabled.png)
-    
-       **Indstillinger** åbner indstillingerne for Accu-Chek Insight-driveren (se [Indstillinger i AAPS](#Accu-Chek-Insight-Pump-settings-in-aaps)).
-    
-       **Åbn plugin** (eller **Administrer → Pumpe**) åbner pumpeskærmen for Accu-Chek Insight. Før en pumpe er parret, ser den sådan ud:
-    
-       ![Accu-Chek Insight pump screen before pairing](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
-    
-    (accu-chek-insight-pairing)=
-    ### Parring
-    
-    * Tryk på **Insight parring** på pumpeskærmen. Parringsguiden åbner og søger efter Bluetooth-enheder i nærheden (øverst på billedet nedenfor).
-    * På Insight-pumpen skal du gå til **Menu** > **Settings** > **Communication** > **Add Device**. Pumpen viser følgende skærm (nederst på billedet nedenfor) med pumpens serienummer.
-    
-       ![Screenshot of Insight Pairing 1](../images/Insight_Pairing1.png)
-    
-    * Gå tilbage til din telefon, og tryk på pumpens serienummer i listen over Bluetooth-enheder. Hvis Android beder dig bekræfte parringen, så tryk på **Par**.
-    
-       ![Screenshot of Insight Pairing 2](../images/Insight_Pairing2.png)
-    
-    * Pumpen og telefonen viser begge en kode. Tjek, at koderne er ens på begge enheder. Bekræft på pumpen, og tryk på **Ja** på telefonen. (Tryk på **Nej**, hvis koderne ikke er ens.)
-    
-       ![Screenshot of Insight Pairing 3](../images/Insight_Pairing3.png)
-    
-    * Telefonen viser **Parring fuldført**. Tryk på **Afslut** for at gå tilbage til pumpeskærmen.
-    
-       ![Screenshot of Insight Pairing 4](../images/Insight_Pairing4.png)
-    
-    * For at tjekke, at alt er i orden, så se på pumpeskærmen (**Administrer → Pumpe**). Når pumpen er parret, viser den information om pumpen, f.eks. **Serienummer**, **Produktionsdato**, **Softwareversion (release)** og **Bluetooth-adresse**.
-    
-       ![Screenshot of Insight Pairing Information](../images/Insight_PairingInformation.png)
-    
-       ```{admonition} Ældre skærmbillede
-       :class: note
-       Bortset fra toppen af det første billede er skærmbillederne af parringen ovenfor fra en tidligere version af **AAPS** og kan se anderledes ud i **AAPS** 4.
-       ```
-    
-    * For at fjerne parringen skal du trykke på **Ophæv parring** på pumpeskærmen og bekræfte **Nulstil parringsoplysninger?**. Knappen **Insight parring** vises så igen.
-    
-    Bemærk: Der er ingen fast forbindelse mellem pumpen og telefonen. **AAPS** forbinder kun, når det er nødvendigt (f.eks. for at sætte en midlertidig basalrate, give en bolus eller læse pumpens historik). Ellers ville batterierne i telefonen og pumpen blive brugt op alt for hurtigt.
-    
-    (Accu-Chek-Insight-Pump-settings-in-aaps)=
-    ## Indstillinger i AAPS
-    
-    Åbn indstillingerne med **Indstillinger** på kortet **Accu-Chek Insight** i **Konfiguration** > **Pumpe**, eller med tandhjulsikonet øverst til højre på pumpeskærmen.
-    
-    ![Accu-Chek Insight driver settings](../images/v4/Pumps/accu_chek_insight_settings.png)
-    
-    I Insight-indstillingerne i **AAPS** kan du aktivere følgende muligheder:
-    
-    * **Log skift af ampul**: registrerer automatisk et skift af insulinampul, når du skifter ampullen i pumpen.
-    
-    * **Log skift af slange**: tilføjer et notat i **AAPS**-databasen, når du kører programmet »tube filling« (fyld slange) på pumpen.
-    
-    * **Log skift af kanyle**: tilføjer et notat i **AAPS**-databasen, når du kører programmet »cannula filling« (fyld kanyle) på pumpen. **Bemærk: Et skift af infusionssæt nulstiller også Autosens.**
-    
-    * **Log skift af batteri**: registrerer et batteriskift, når du sætter et nyt batteri i pumpen.
-    
-    * **Log ændring af driftstilstand**: tilføjer et notat i **AAPS**-databasen, hver gang du starter, stopper eller sætter pumpen på pause.
-    
-    * **Log advarsler**: tilføjer et notat i **AAPS**-databasen, hver gang pumpen giver en advarsel (undtagen påmindelser, bolus og annullering af TBR, som ikke registreres).
-    
-    * **Aktiver MBR emulering**: Insight-pumpen kan kun sætte midlertidige basalrater (TBR) op til 250%. For at komme uden om denne grænse får TBR-emulering pumpen til at give en forlænget bolus for den ekstra insulin, hvis der bedes om en TBR på mere end 250%.
-    
-      **Bemærk: Brug kun én forlænget bolus ad gangen. Flere forlængede boluser på samme tid kan give fejl.**
-    
-    * **Deaktiver vibrationer ved manuel boluslevering**: stopper Insight-pumpen i at vibrere, når den giver en manuel bolus (eller forlænget bolus). Kun tilgængelig med Insight firmware 3.x.
-    
-    * **Deaktiver vibrationer ved automatisk boluslevering**: stopper Insight-pumpen i at vibrere, når den giver en automatisk bolus (SMB eller midlertidig basal med TBR-emulering). Kun tilgængelig med Insight firmware 3.x.
-    
-    * **Min. pause mellem forbindelsesforsøg [s]** og **Max. pause mellem forbindelsesforsøg [s]**: hvor længe **AAPS** venter, før den prøver igen efter et mislykket forsøg på at forbinde. Du kan vælge fra 0 til 20 sekunder. Hvis du har problemer med forbindelsen, så vælg en længere ventetid.
-        <br><br>Eksempel for min. pause mellem forbindelsesforsøg = 5 og maks. pause mellem forbindelsesforsøg = 20
-        <br><br>ingen forbindelse -> vent <b>5</b> sek.
-          <br>  prøv igen -> ingen forbindelse -> vent <b>6</b> sek.
-          <br>  prøv igen -> ingen forbindelse -> vent <b>7</b> sek.
-          <br>  prøv igen -> ingen forbindelse -> vent <b>8</b> sek.
-          <br>...
-          <br>prøv igen -> ingen forbindelse -> vent <b>20</b> sek.
-          <br>prøv igen -> ingen forbindelse -> vent <b>20</b> sek.
-          <br>...
-    
-    * **Afvent manglende forbindelse [s]**: hvor længe (i sekunder) **AAPS** venter, før den afbryder forbindelsen til pumpen, når en handling er færdig. Du kan vælge fra 0 til 15 sekunder. Standardværdien er 5 sekunder.
-    
-    For perioder, hvor pumpen var stoppet, registrerer **AAPS** en midlertidig basalrate på 0%.
-    
-    ### Pumpeskærmen
-    
-    Pumpeskærmen for Accu-Chek Insight (**Administrer → Pumpe**) viser pumpens aktuelle status, f.eks. **Status**, **Seneste forbindelse**, **Driftstilstand**, **Batteri**, **Reservoirniveau**, dagens samlede daglige doser (**TDD bolus**, **TDD basal**), basalrater og den seneste bolus. Når pumpen er parret, har den disse knapper:
-    
-    * **Opdater**: opdaterer pumpens status.
-    * **Aktiver notifikation af MBR afslutning (pumpeindstilling)** / **Deaktiver notifikation af MBR afslutning (pumpeindstilling)**: en almindelig Insight-pumpe giver en alarm, når en TBR slutter. Denne knap slår alarmen til eller fra, uden at du skal bruge konfigurationssoftware.
-    * **Ophæv parring**: fjerner parringen med pumpen (se [Parring](#accu-chek-insight-pairing)).
-    
-    ![Screenshot of Insight Status](../images/Insight_Status2.png)
-    
-    ```{admonition} Ældre skærmbillede
-    :class: note
-    Skærmbilledet ovenfor er fra en tidligere version af **AAPS**. I **AAPS** 4 ser pumpeskærmen anderledes ud og har også en knap **Ophæv parring**.
-    
+    ![Screenshot of Insight Pairing Information](../images/Insight_PairingInformation.png)
+
+```{note}
+   **Ældre skærmbillede**
+
+   Bortset fra toppen af det første billede er skærmbillederne af parringen ovenfor fra en tidligere version af **AAPS** og kan se anderledes ud i **AAPS** 4.
+   ```
+
+* For at fjerne parringen skal du trykke på **Ophæv parring** på pumpeskærmen og bekræfte **Nulstil parringsoplysninger?**. Knappen **Insight parring** vises så igen.
+
+Bemærk: Der er ingen fast forbindelse mellem pumpen og telefonen. **AAPS** forbinder kun, når det er nødvendigt (f.eks. for at sætte en midlertidig basalrate, give en bolus eller læse pumpens historik). Ellers ville batterierne i telefonen og pumpen blive brugt op alt for hurtigt.
+
+(Accu-Chek-Insight-Pump-settings-in-aaps)=
+## Indstillinger i AAPS
+
+Åbn indstillingerne med **Indstillinger** på kortet **Accu-Chek Insight** i **Konfiguration** > **Pumpe**, eller med tandhjulsikonet øverst til højre på pumpeskærmen.
+
+![Accu-Chek Insight driver settings](../images/v4/Pumps/accu_chek_insight_settings.png)
+
+I Insight-indstillingerne i **AAPS** kan du aktivere følgende muligheder:
+
+* **Log skift af ampul**: registrerer automatisk et skift af insulinampul, når du skifter ampullen i pumpen.
+
+* **Log skift af slange**: tilføjer et notat i **AAPS**-databasen, når du kører programmet »tube filling« (fyld slange) på pumpen.
+
+* **Log skift af kanyle**: tilføjer et notat i **AAPS**-databasen, når du kører programmet »cannula filling« (fyld kanyle) på pumpen. **Bemærk: Et skift af infusionssæt nulstiller også Autosens.**
+
+* **Log skift af batteri**: registrerer et batteriskift, når du sætter et nyt batteri i pumpen.
+
+* **Log ændring af driftstilstand**: tilføjer et notat i **AAPS**-databasen, hver gang du starter, stopper eller sætter pumpen på pause.
+
+* **Log advarsler**: tilføjer et notat i **AAPS**-databasen, hver gang pumpen giver en advarsel (undtagen påmindelser, bolus og annullering af TBR, som ikke registreres).
+
+* **Aktiver MBR emulering**: Insight-pumpen kan kun sætte midlertidige basalrater (TBR) op til 250%. For at komme uden om denne grænse får TBR-emulering pumpen til at give en forlænget bolus for den ekstra insulin, hvis der bedes om en TBR på mere end 250%.
+
+  **Bemærk: Brug kun én forlænget bolus ad gangen. Flere forlængede boluser på samme tid kan give fejl.**
+
+* **Deaktiver vibrationer ved manuel boluslevering**: stopper Insight-pumpen i at vibrere, når den giver en manuel bolus (eller forlænget bolus). Kun tilgængelig med Insight firmware 3.x.
+
+* **Deaktiver vibrationer ved automatisk boluslevering**: stopper Insight-pumpen i at vibrere, når den giver en automatisk bolus (SMB eller midlertidig basal med TBR-emulering). Kun tilgængelig med Insight firmware 3.x.
+
+* **Min. pause mellem forbindelsesforsøg [s]** og **Max. pause mellem forbindelsesforsøg [s]**: hvor længe **AAPS** venter, før den prøver igen efter et mislykket forsøg på at forbinde. Du kan vælge fra 0 til 20 sekunder. Hvis du har problemer med forbindelsen, så vælg en længere ventetid.
+    <br><br>Eksempel for min. pause mellem forbindelsesforsøg = 5 og maks. pause mellem forbindelsesforsøg = 20
+    <br><br>ingen forbindelse -> vent <b>5</b> sek.
+      <br>  prøv igen -> ingen forbindelse -> vent <b>6</b> sek.
+      <br>  prøv igen -> ingen forbindelse -> vent <b>7</b> sek.
+      <br>  prøv igen -> ingen forbindelse -> vent <b>8</b> sek.
+      <br>...
+      <br>prøv igen -> ingen forbindelse -> vent <b>20</b> sek.
+      <br>prøv igen -> ingen forbindelse -> vent <b>20</b> sek.
+      <br>...
+
+* **Afvent manglende forbindelse [s]**: hvor længe (i sekunder) **AAPS** venter, før den afbryder forbindelsen til pumpen, når en handling er færdig. Du kan vælge fra 0 til 15 sekunder. Standardværdien er 5 sekunder.
+
+For perioder, hvor pumpen var stoppet, registrerer **AAPS** en midlertidig basalrate på 0%.
+
+### Pumpeskærmen
+
+Pumpeskærmen for Accu-Chek Insight (**Administrer → Pumpe**) viser pumpens aktuelle status, f.eks. **Status**, **Seneste forbindelse**, **Driftstilstand**, **Batteri**, **Reservoirniveau**, dagens samlede daglige doser (**TDD bolus**, **TDD basal**), basalrater og den seneste bolus. Når pumpen er parret, har den disse knapper:
+
+* **Opdater**: opdaterer pumpens status.
+* **Aktiver notifikation af MBR afslutning (pumpeindstilling)** / **Deaktiver notifikation af MBR afslutning (pumpeindstilling)**: en almindelig Insight-pumpe giver en alarm, når en TBR slutter. Denne knap slår alarmen til eller fra, uden at du skal bruge konfigurationssoftware.
+* **Ophæv parring**: fjerner parringen med pumpen (se [Parring](#accu-chek-insight-pairing)).
+
+![Screenshot of Insight Status](../images/Insight_Status2.png)
+
+```{note}
+**Ældre skærmbillede**
+
+Skærmbilledet ovenfor er fra en tidligere version af **AAPS**. I **AAPS** 4 ser pumpeskærmen anderledes ud og har også en knap **Ophæv parring**.
+```
 
 ## Indstillinger i pumpen
 

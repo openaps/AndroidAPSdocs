@@ -156,7 +156,9 @@ Les images sont situées dans le dossier images pour la langue anglaise et propa
 
 Pour le moment, nous ne traduisons pas les images : les images doivent contenir le **moins de texte possible** pour rester accessibles aux lecteurs qui ne parlent pas anglais.
 
-(make-a-PR-image-size)= Utilisez une taille raisonnable pour les images qui doivent être lisibles sur PC, tablette et mobiles.
+(make-a-PR-image-size)=
+
+Utilisez une taille raisonnable pour les images qui doivent être lisibles sur PC, tablette et mobiles.
 
 - Les captures d'écran de pages web doivent être au maximum de **1050 pixels de largeur**.
 - Les diagrammes de processus doivent faire au maximum **1050 pixels de largeur**.
@@ -191,6 +193,8 @@ C'est donc une bonne pratique de commencer par le nom du fichier, puis le nom de
 
 Utilisez uniquement des lettres minuscules et séparez les mots par un trait d'union.
 
+Laissez une ligne vide après la référence nommée. Sans cette ligne vide, Crowdin peut réunir la référence et la ligne suivante, et le lien ne fonctionne pas dans les pages traduites. Si vous avez besoin de deux références au même endroit, mettez aussi une ligne vide entre elles.
+
 Ensuite, faites un lien vers cette référence dans le texte que vous écrivez, avec le type de lien suivant.
 
 - Liens internes vers des références nommées : `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Vous pouvez aussi ajouter des notes repliables pour les informations détaillée
 
 #### Notes
 
-    ```{admonition} Titre de la note
-    :class: note
+Écrivez une note comme ceci :
+
+    ```{note}
+    **Titre de la note**
+    
     Ceci est une note.
     ```
     
 
-```{admonition} Titre de la note :class: note Ceci est une note.
+Voici le résultat :
 
-    <br />#### Avertissements
-    
-    ````
-    ```{admonition} Warning
-    :class: warning
-    Ceci est un avertissement.
-    
+```{note}
+**Titre de la note**
 
-    ```{admonition} Titre de l'avertissement
-    :class: warning
+Ceci est une note.
+```
+
+#### Avertissements
+
+Écrivez un avertissement comme ceci :
+
+    ```{warning}
+    **Titre de l'avertissement**
+    
     Ceci est un avertissement.
     ```
     
-    #### Notes repliables
-    
-    
 
-    {admonition} lectures plus détaillées pour les lecteurs intéressés
+Voici le résultat :
+
+```{warning}
+**Titre de l'avertissement**
+
+Ceci est un avertissement.
+```
+
+Vous pouvez aussi utiliser `{tip}`, `{important}` et `{danger}`.
+
+Mettez le titre en gras sur la première ligne à l'intérieur de l'encadré, pas sur la ligne avec les accents graves (backticks). Sur certaines pages plus anciennes, Crowdin casse un encadré dont le titre est à côté des accents graves, et la page traduite perd alors sa mise en page.
+
+#### Notes repliables
+
+Écrivez une note repliable comme ceci :
+
+    ```{admonition} lectures plus détaillées pour les lecteurs intéressés
     :class: dropdown
     
     Cette note a été repliée,
     ce qui veut dire que vous pouvez ajouter ici un contenu plus long,
     sans qu'il prenne trop de place sur la page.
+    ```
     
 
-````
-
-```{admonition} lectures plus détaillées pour les lecteurs intéressés :class: dropdown Cette note a été repliée, ce qui veut dire que vous pouvez ajouter ici un contenu plus long, sans qu'il prenne trop de place sur la page.
-
-```
+N'utilisez pas de note repliable sur une page plus ancienne sans vérifier ensuite la page traduite.
 
 ## Tableaux
 

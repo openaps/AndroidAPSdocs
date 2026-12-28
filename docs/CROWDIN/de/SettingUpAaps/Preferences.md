@@ -37,9 +37,13 @@ In **AAPS** v4 findest Du die Einstellungen im Bildschirm **Einstellungen**. Es 
 - Unter Android 12 wird diese Einstellung nicht angezeigt: **AAPS** verwendet immer die Sprache des Smartphones.
 - Einstellung ist im [einfachen Modus](#preferences-simple-mode) versteckt.
 
-(preferences-simple-mode)= **Einfacher Modus**
+(preferences-simple-mode)=
+
+**Einfacher Modus**
 
 Wenn Du **AAPS** zum ersten Mal installierst, wird standardmäßig der **Einfache Modus** aktiviert. Im **einfachen Modus** werden viele Einstellungen versteckt und die Einstellungen durch vordefinierte Werte ersetzt. Sobald Du Dich mit der **AAPS**-Benutzeroberfläche und den Einstellungen vertraut gemacht hast, solltest Du den einfachen Modus deaktivieren.
+
+Solange der Einfache Modus in einer Liste von Einstellungen etwas ausblendet, steht oben in der Liste ein Hinweis: „*Einfacher Modus ist aktiviert, so dass einige Einstellungen ausgeblendet sind*“. Tippe auf den Hinweis, um zum Schalter unter **Allgemein** zu gelangen.
 
 **Unterstützung verschiedener Insulin Konzentration**
 
@@ -317,13 +321,26 @@ Einstellung ist im [einfachen Modus](#preferences-simple-mode) versteckt.
 
 Der Algorithmus verwendet die Auswirkungen auf den Blutzuckerspiegel (BGI - blood glucose impact), um zu bestimmen, wann [Kohlenhydrate absorbiert werden](../DailyLifeWithAaps/CobCalculation.md).
 
-So lange der Kohlenhydratabbau nicht dynamisch aus den Veränderungen des Glukosewertes ermittelt werden kann, setzt **AAPS** für den Abbau einen Standardwert an. Im Prinzip ist es eine Notlauffunktion. Dieser Wert wird nur dann verwendet, wenn keine **CGM**-Werte empfangen werden oder körperliche Aktivitäten den Blutzuckeranstieg "kompensieren", den **AAPS** normalerweise zur Berechnung des Kohlenhydratabbaus verwendet.
+So lange der Kohlenhydratabbau nicht dynamisch aus den Veränderungen des Glukosewertes ermittelt werden kann, setzt **AAPS** für den Abbau einen Standardwert an. Im Prinzip ist es eine Notlauffunktion. Solange Du COB hast, vergleicht **AAPS** alle 5 Minuten die Wirkung der Kohlenhydrate, die es an Deinem BZ erkennt, mit diesem Minimum und verwendet den größeren der beiden Werte.
 
 Einfach gesagt: Der Algorithmus „weiß“, wie sich Deine Glukosewerte unter Berücksichtigung der aktuellen Insulindosis etc. *entwickeln sollten*. Immer wenn es eine positive Abweichung vom erwarteten Verhalten gibt, werden einige Kohlenhydrate als resorbiert betrachtet. Große Abweichung = viele Kohlenhydrate etc.
 
-Das min_5m_carbimpact definiert die Standard-Kohlenhydrat-Resorptionswirkung pro 5 Minuten. Die vollständige Beschreibung des Parameters findest Du in der [OpenAPS-Dokumentation zu Einstellungen und Sicherheitseinstellungen](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact) (englisch).
+min_5m_carbimpact ist die minimale Wirkung von Kohlenhydraten auf Deinen BZ, in mg/dl pro 5 Minuten (auch wenn Du mmol/l verwendest). Solange Du COB hast, zieht **AAPS** alle 5 Minuten mindestens so viel vom COB ab, auch wenn Dein BZ das nicht zeigt.
 
-Der Standardwert für AMA ist 3, für SMB ist es 8.
+Um zu sehen, was der Wert in Gramm Kohlenhydraten bedeutet, teile ihn durch Deine Kohlenhydrat-Empfindlichkeit und multipliziere mit 12. Die Kohlenhydrat-Empfindlichkeit ist Dein ISF geteilt durch Dein IC: Sie sagt, um wie viel 1 g Kohlenhydrate Deinen BZ anhebt. Das Ergebnis ist die Mindestmenge an Kohlenhydraten, die pro Stunde aus dem COB verschwindet.
+
+Ein Beispiel: Mit einem ISF von 40 mg/dl pro Einheit und einem IC von 10 g pro Einheit hebt 1 g Kohlenhydrate den BZ um 4 mg/dl an. Ein Wert von 8 bedeutet dann, dass COB um mindestens 8 ÷ 4 × 12 = 24 g pro Stunde sinkt.
+
+Woher das Minimum kommt, hängt vom [Sensitivitäts-Modul](../DailyLifeWithAaps/SensitivityDetectionAndCob.md) ab:
+
+- **Sensitivität Oref1** verwendet die feste Einstellung **SMB: minimale KH-Wirkung pro 5 Minuten**. Der Standardwert ist 8, möglich sind Werte von 1 bis 12. Kohlenhydrate, die nach der unter **Absorptionscutoff** eingestellten Zeit noch übrig sind, werden entfernt.
+- **Sensitivität AAPS** und **Durchschnittliche Sensitivität** verwenden keinen festen Wert. Für jede Mahlzeit teilt **AAPS** die Kohlenhydrate durch die **Maximale Absorptionsdauer**, sodass das COB spätestens am Ende dieser Zeit null erreicht.
+
+Die Einstellung **AMA: minimale KH-Wirkung pro 5 Minuten** (Standard: 3) gehört zum Algorithmus OpenAPS AMA. Diese COB-Berechnung verwendet sie nicht.
+
+Du musst keine Einstellung von Hand ändern, wenn Du das Sensitivitäts-Modul oder den Algorithmus wechselst. Die Standardwerte wurden von den Entwicklern des Algorithmus als Sicherheitsnetz gewählt. Es sind keine klinisch getesteten Werte. Die Quelle ist die [OpenAPS-Dokumentation zu Einstellungen und Sicherheitseinstellungen](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Was das für das COB einer Mahlzeit bedeutet, steht unter [Berechnung der aktiven Kohlenhydrate (COB)](#cob-calculation-oref1). Was Du tun kannst, wenn das COB zu früh null erreicht, steht hier: [Anleitung zum Abstimmen des Profils](#profiletuning-cob-zero-early).
 
 Das COB-Diagramm auf dem Startbildschirm zeigt mit orangefarbenen Punkten oben an der COB-Kurve an, wann min_5m_carbimpact verwendet wird.
 
@@ -352,7 +369,7 @@ Bei Bedarf aktiviere BT Watchdog (z.B. bei Dana Pumpen). Er schaltet Bluetooth f
 
 Die Optionen hier unterscheiden sich je nach Pumpentreiber, den Du in der [Konfiguration > Pumpe](#Config-Builder-pump) ausgewählt hast. Kopple Deine Pumpe und richte sie entsprechend der [pumpenspezifischen Anleitung](../Getting-Started/CompatiblePumps.md) ein.
 
-Bei der **Virtuellen Pumpe** heißt der Abschnitt zum Beispiel **Einstellungen der virtuellen Pumpe**. Du wählst den **Pumpentyp**, den die virtuelle Pumpe nachahmt, und ob ihr Status zu Nightscout hochgeladen wird:
+Bei der **Virtuellen Pumpe** heißt der Abschnitt zum Beispiel **Einstellungen der virtuellen Pumpe**. Du wählst den **Pumpentyp**, den die virtuelle Pumpe nachbildet. Der Pumpenstatus wird immer zu Nightscout hochgeladen, daher gibt es den Schalter „Pumpenstatus zu NS hochladen“ nicht mehr:
 
 ![Settings > Virtual pump settings](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Ein Websocket hält die Verbindung zu Nightscout offen, sodass Daten und Befehle
 - Auf dem Haupt-Smartphone funktionieren sie nur, solange **Client-Steuerung erlauben** eingeschaltet ist oder Nightscout die BZ-Quelle ist, denn nur dann hält das Smartphone einen Websocket offen.
 - Wenn Du die **CGM**-Quelle auf Deinem Smartphone hast (z. B. xDrip oder BYODA), verwende deren Alarme statt der Nightscout-Alarme.
 - NS Ankündigungen zeigt [Ankündigungen](https://nightscout.github.io/nightscout/discover/#announcement) aus Nightscout als Benachrichtigungen in **AAPS** an.
+- Nightscout-Alarme und -Ankündigungen kommen über die Websocket-Verbindung an. Auf einem Haupt-Smartphone funktionieren sie nur, solange **Client-Steuerung erlauben** eingeschaltet ist oder Nightscout die BZ-Quelle ist; sonst sagt das ein Hinweis unter beiden Schaltern.
 - Du kannst die Schwellenwerte für veraltete Daten und stark veraltete Alarme ändern, wenn nach einer bestimmten Zeit keine Daten von Nightscout empfangen werden.
 
 ### Remote-Steuerung

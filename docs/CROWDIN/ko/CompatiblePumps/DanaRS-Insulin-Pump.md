@@ -6,9 +6,10 @@
 
 * DanaRS/i/i2 펌프에서 앱은 "BASAL A"를 사용합니다. 기존 데이터는 덮어쓰입니다.
 
-    {contents} 목차
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## AAPS에서 사용할 수 있는 펌프 기능
 

@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Rychlé spuštění (panel rychlých akcí v přehledu)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Panel nástrojů QuickLaunch
 
 **Rychlé spuštění** (QuickLaunch) je malý **panel rychlých akcí**, který je umístěn dole na přehledu **AAPS**, těsně nad spodní navigací. Je to řada tlačítek na jedno klepnutí, kterou si můžete přizpůsobit: sami rozhodnete, které akce tam budou a v jakém pořadí. Věci, které děláte nejčastěji, tak máte na hlavní obrazovce vždy na jedno klepnutí.
 

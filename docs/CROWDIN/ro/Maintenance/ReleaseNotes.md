@@ -71,6 +71,15 @@ Versiunea 4.0.2 are nevoie de **Nightscout 15.0.9** sau mai nou. Actualizați ma
 Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de profil sau schimbări ale modului de funcționare care au fost introduse pe site-ul Nightscout sau în alte aplicații. Pentru a face modificări de pe alt telefon, folosiți un [AAPSClient](../RemoteFeatures/ClientMasterControl.md) asociat și activați **Permiteți controlul clientului** pe telefonul principal.
 ```
 
+**Noutăți**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Schimbat**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ Telefonul principal nu mai preia tratamente, ținte temporare, schimbări de pro
 - Alimente @MilosKozak:
   - Un aliment adăugat sau modificat în Nightscout ajunge în AAPS fără Sincronizare completă (#5675)
   - Telefonul principal încarcă în Nightscout modificările sale de alimente. Un AAPSClient asociat, cu rolul Îngrijitor, modifică alimentele prin telefonul principal ([Alimentele sunt partajate prin Nightscout](#v4changes-food-sync))
-- [Scenarii](../DailyLifeWithAaps/Scenes.md): procentajul de profil al unui scenariu care rulează se modifică în pași de 5 @MilosKozak
+- [Scenarii](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Ținta temporară și profilul aparțin scenariului care rulează: ele nu pot fi schimbate în afara scenariului, cu excepția unei ținte temporare Hipo ([Ce nu puteți schimba cât timp rulează un scenariu](#scenes-locks))
+  - Scenariul care rulează poate fi schimbat cât timp rulează; procentajul lui de profil se schimbă în pași de 5 ([Schimbarea scenariului care rulează](#scenes-change-running))
+  - Cardul **În desfășurare** pornește un scenariu din valori pe care le setați pentru o vreme, fără să îl salveze în lista dumneavoastră de scenarii ([Scenariul În desfășurare](#scenes-ongoing))
+  - Un scenariu își păstrează propria valoare a țintei. **Încărcați ținta de la** copiază ținta unei presetări de țintă temporară
+- [Automatizare](../DailyLifeWithAaps/Automations.md): acțiune nouă **Opriți scenariul** @olorinmaia
+- Ecranul principal @MilosKozak:
+  - Bloc de stare nou: modul de funcționare este desenat în jurul cercului glicemiei, iar etichetele arată ce face bucla cu insulina acum și sensibilitatea în cuvinte ([Blocul de stare](#aaps-screens-profile--target))
+  - Bara de sus se ascunde în orice aspect al ecranului. Un buton de meniu și un buton de setări rămân lângă pastila de profil
+  - [Widgeturile](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** și **Cerc glicemie AAPS** arată ca blocul de stare al ecranului principal
+- [Configurație](#configuration-v4): un card pentru fiecare categorie. O apăsare pe un modul îl deschide, butonul de schimbare îl schimbă @MilosKozak
+- Setări: un banner anunță când Modul simplu ascunde setări ([Modul simplu](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS verifică numărul de serie și firmware-ul pompei la asociere @MilosKozak
+- Exportul setărilor prin [Automatizare](../DailyLifeWithAaps/Automations.md): acțiunea așteaptă încărcarea în cloud și eșuează când un loc ales eșuează @MilosKozak
+- Ajutor de profil: o vârstă peste 18 ani primește profilul pentru vârsta de 18 ani (#5689) @MilosKozak
 
 **Contribuitori**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Lista completă a modificărilor: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Data lansării: 23-10-2023
 - curățarea testelor @ryanhaining @MilosKozak
 - peste 110k linii de cod noi, 240k linii modificate, 6884 de fișiere modificate
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Observații importante despre utilizarea API v3 față de v1 pentru Nightscout cu AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Observații importante despre utilizarea API v3 față de v1 pentru Nightscout cu AAPS**
 
 v1 este protocolul vechi folosit pentru schimbul de date între site-ul NS și serverul NS. Are multe limitări
 - v1 trimite doar 2 zile de date
@@ -785,7 +810,9 @@ Data lansării: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Versiunea 2.8.1.1**
 

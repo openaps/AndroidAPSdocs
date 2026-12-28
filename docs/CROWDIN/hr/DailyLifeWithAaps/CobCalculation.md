@@ -22,6 +22,7 @@ Na primjer, ako je u korisnikovom **Profilu** **ISF** 100, a **I:C** 5, korisnik
 
 Ugljikohidrati se apsorbiraju i metodama opisanima niže, ovisno o tome koji je algoritam osjetljivosti odabran u korisnikovom **AAPS-u**.
 
+(cob-calculation-oref1)=
 ## Osjetljivost na ugljikohidrate – Oref1
 
 Neapsorbirani ugljikohidrati odbacuju se nakon zadanog vremena:
@@ -35,12 +36,17 @@ Neapsorbirani ugljikohidrati odbacuju se nakon zadanog vremena:
 Snimka zaslona iznad je iz starije verzije **AAPS-a** – u **AAPS-u** 4 grafovi izgledaju malo drukčije, ali graf **COB** prikazuje iste informacije.
 ```
 
+Uz Oref1 **AAPS** svakih 5 minuta oduzima od COB-a najmanje [min_5m_carbimpact](#Preferences-min_5m_carbimpact). COB obroka zato pada na nulu najkasnije nakon: ugljikohidrati × faktor osjetljivosti na ugljikohidrate ÷ min_5m_carbimpact × 5 minuta.
+
+Na primjer, uz 15 g ugljikohidrata, faktor osjetljivosti na ugljikohidrate od 6,4 mg/dL po gramu i min_5m_carbimpact od 8, COB pada na nulu najkasnije nakon 15 × 6,4 ÷ 8 × 5 = 60 minuta. Ako se obrok apsorbira sporije od toga, COB pokazuje 0 prije nego što se svi ugljikohidrati apsorbiraju.
 
 ## Osjetljivost na ugljikohidrate – WeightedAverage
 
 Apsorpcija se izračunava tako da COB bude 0 nakon zadanog vremena:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Uz dodatke Osjetljivost AAPS i Osjetljivost ponderirani prosjek minimalna apsorpcija ugljikohidrata nije fiksna vrijednost. **AAPS** dijeli ugljikohidrate svakog obroka s vrijednošću **Maks. vrijeme apsorpcije**. Na primjer, kada je **Maks. vrijeme apsorpcije** 6 sati, od 15 g ugljikohidrata oduzima se najmanje 2,5 g po satu.
 
 Ako se umjesto vrijednosti izračunate iz odstupanja **GUK-a** koristi minimalna apsorpcija ugljikohidrata (min_5m_carbimpact), na grafu **COB** pojavljuje se narančasta točka.
 
@@ -65,13 +71,15 @@ Na snimci zaslona iznad 66 % vremena apsorpcija ugljikohidrata izračunata je po
 - Pazite da ne predozirate inzulin i da ne gomilate doze inzulina!
 
 
+(cob-calculation-why-not-detected)=
 ### Zašto algoritam ne otkriva COB ispravno?
 
 Razlozi mogu biti:
 - Moguće je da je korisnik precijenio ugljikohidrate pri unosu.
 - Aktivnost / tjelovježba nakon prethodnog obroka.
 - I:C treba prilagoditi.
-- Vrijednost min_5m_carbimpact nije ispravna (preporučeno je 8 sa SMB-om, 3 s AMA-om).
+- Obrok se apsorbira sporije od minimalne apsorpcije ugljikohidrata (pogledajte [Osjetljivost na ugljikohidrate – Oref1](#cob-calculation-oref1)).
+- Vrijednost za [min_5m_carbimpact](#Preferences-min_5m_carbimpact) je pogrešna (zadano je 8, koristi se samo uz **Osjetljivost Oref1**).
 
 
 ## Ručna ispravka unesenih ugljikohidrata

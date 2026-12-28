@@ -46,7 +46,7 @@ Gebruik je de AAPS-horloge-app om een bolus te geven of instellingen te wijzigen
 
 Als je de pomp afkoppelt voor douchen, baden, zwemmen, sporten of andere activiteiten, dan moet je AAPS laten weten dat er geen insuline wordt afgegeven om je IOB correct te houden.
 
-Je kunt de pomp loskoppelen met het [loop-pictogram](#AapsScreens-loop-status) op het hoofdscherm van AAPS: druk erop en kies **Verbreek verbinding met de pomp** met de tijdsduur die je nodig hebt. Duurt de activiteit langer dan gepland, druk dan opnieuw op het pictogram en kies een nieuwe tijdsduur: je hoeft de pomp niet eerst weer te verbinden. Zie [De pomp loskoppelen voor douchen of activiteit](#pumps-cannulas-disconnecting) om te lezen hoe je een tekort aan insuline voorkomt als de pomp lang los is.
+Je kunt de pomp afkoppelen via de [loopmodus](#AapsScreens-loop-status) op het hoofdscherm van AAPS: tik op de BG-cirkel en selecteer **Verbreek verbinding met de pomp** met de duur die je nodig hebt. Als de activiteit langer duurt dan gepland, tik er dan opnieuw op en kies een nieuwe duur: je hoeft niet eerst opnieuw te verbinden. Zie [De pomp loskoppelen voor douchen of activiteit](#pumps-cannulas-disconnecting) om te lezen hoe je een tekort aan insuline voorkomt als de pomp lang los is.
 
 #### Aanbevelingen niet alleen gebaseerd op één enkele CGM-waarde
 
@@ -62,7 +62,9 @@ Er zijn verschillende blogs met goede tips die je helpen te begrijpen hoe loopen
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (gearchiveerde kopie)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Welke noodspullen kan ik het best bij me hebben?
 
@@ -304,9 +306,11 @@ Wordt de pomp niet op tijd bereikt, dan verandert er niets: controleer de verbin
 
 Dit reset alleen het hoofdwachtwoord. Een wachtwoord of pincode voor instellingen, de app of bolussen wordt niet gereset, maar je kunt in plaats daarvan altijd het hoofdwachtwoord gebruiken.
 
-    {admonition} Oude instellingenbestanden
-    :class: warning
-    Instellingenbestanden die met het oude hoofdwachtwoord zijn geëxporteerd, kun je alleen met dat oude wachtwoord importeren.
+```{warning}
+**Oude instellingenbestanden**
+
+Instellingenbestanden die met het oude hoofdwachtwoord zijn geëxporteerd, kun je alleen met dat oude wachtwoord importeren.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Het rode waarschuwingsteken op de snelkoppeling van de BG-bron is een veiligheid
 
 Een rood waarschuwingsteken op de snelkoppeling van de BG-bron in de onderste balk (de rode driehoek van oudere versies) betekent dat je dubbele BG-waarden hebt en dat AAPS de delta's niet precies kan berekenen. Een gesloten loop wordt overgezet naar de modus **Stop bij laag**: die verlaagt of stopt nog steeds je basaal om je tegen lage waarden te beschermen, maar geeft geen correctie-insuline. Je moet van elke dubbele waarde één BG verwijderen om de waarschuwing weg te krijgen. Tik op de snelkoppeling om je [BG-bronscherm](#aaps-screens-bg-source) te openen: de dubbele waarde is rood gemarkeerd. Druk lang op een regel die je wilt verwijderen, vink van elke dubbele regel er één aan en tik op het prullenbak-pictogram. Mogelijk moet je de AAPS database resetten als er te veel dubbele BG-waarden zijn. In dat geval raak je ook de statistieken, IOB, COB en het gekozen profiel kwijt.
 
-Als de waarschuwing weg is, gaat AAPS niet vanzelf terug naar **Closed loop**. Druk op het loop-pictogram op het hoofdscherm en kies weer **Closed loop**.
+Als de waarschuwing weg is, gaat AAPS niet vanzelf terug naar **Closed loop**. Tik op de BG-cirkel op het hoofdscherm en selecteer weer **Closed loop**.
 
 Mogelijke oorzaak van het probleem: xDrip en/of NS vullen deze BG-waarden na.
 

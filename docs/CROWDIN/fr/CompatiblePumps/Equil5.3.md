@@ -18,7 +18,15 @@ Ces instructions expliquent comment configurer la pompe à insuline Equil.
 ## Configuration matérielle et logicielle requise
 * **Matériel Equil compatible**
 
-  Actuellement, les Equil 5.3 et 5.4 sont prises en charge.
+  **AAPS** prend en charge les pompes de ce tableau. Il vérifie le numéro de série et la version du firmware quand vous appairez la pompe :
+
+  | Le numéro de série commence par | Firmware    |
+  | ------------------------------- | ----------- |
+  | A, D, 0, 1 ou 3                 | 5.3 ou plus |
+  | A                               | 2.x         |
+  | 6, 7, 8 ou 9                    | 1.0 ou plus |
+
+  Toute autre pompe est refusée à l'appairage avec le message « *AAPS ne prend pas en charge cette pompe ou sa version firmware* ». Si une telle pompe est déjà appairée, elle continue de fonctionner, mais **AAPS** affiche le même message quand vous commencez un changement de réservoir et ne démarre pas le remplissage.
 
 * **AAPS** compilé et installé en suivant les instructions [Compilation d'AAPS](../SettingUpAaps/BuildingAaps.md)
 

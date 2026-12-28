@@ -2,9 +2,10 @@
 
 Dit is een lijst van enkele insulinepompen op de markt, met de status van hun ondersteuning in andere loopsystemen en hun status in AAPS. Aan het einde staat informatie over wat een pomp nodig heeft om "loopbaar" te zijn.
 
-    {contents} Inhoudsopgave
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pompen die in AAPS worden geïntegreerd
 

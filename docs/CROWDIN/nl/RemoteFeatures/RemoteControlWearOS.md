@@ -1,4 +1,6 @@
-# AAPS bedienen via je Wear OS smartwatch
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Bediening op afstand vanaf een Wear OS-horloge
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -115,343 +117,372 @@ Het lopende totaal staat op de resultaatpagina, zodat je altijd de hoeveelheid z
 
 Als **AAPS** de dosis moest beperken, bijvoorbeeld omdat de berekende bolus boven je instelling voor de **max bolus** ligt, zegt een oranje waarschuwingsregel onder het totaal dat (bijvoorbeeld *"Bolusbeperking toegepast"*). Hetzelfde geldt voor een beperkte hoeveelheid koolhydraten.
 
-```{admonition} Dit is niet hetzelfde als Calculator percentage :class: note Met de instelling **Calculator percentage** voer je een *percentage* van de berekende bolus in **voordat** de resultaatpagina verschijnt. De knoppen **−** en **+** passen de *eindhoeveelheid* aan **op** de resultaatpagina. Je kunt beide gebruiken.
+```{note}
+**Dit is niet hetzelfde als Calculator percentage**
 
-    <br />(WearOsSmartwatch-wizard-meal-type)=
-    
-    ### Het type maaltijd kiezen
-    
-    De calculator op het horloge kan de koolhydraten van een langzame maaltijd verdelen in koolhydraten nu en eCarbs later, net als het [type koolhydraten](#AapsScreens-carbs-type) van de wizard op de telefoon. Zet **Rekenmachine Maaltijd Type** aan in **Instellingen** > **Interface** op het horloge. Deze instelling staat standaard uit, en dan wordt de pagina **Type maaltijd** overgeslagen.
-    
-    * Nadat je de koolhydraten hebt ingevoerd, toont een pagina **Type maaltijd** drie pictogrammen: **Brood**, **Cake** en **Pizza**. Tik op een pictogram: de naam en de koolhydraten die het geeft staan onder de pictogrammen, bijvoorbeeld *65 g* voor brood, of *52+22 g* voor pizza (52 g nu en 22 g eCarbs later). **Brood** is de standaard en houdt alle koolhydraten op nu.
-    * De pagina's Aanvraag en Bevestigen tonen de koolhydraten op dezelfde manier (*52+22 g*). De resultaatpagina toont ook wanneer de eCarbs beginnen en hoe lang ze duren.
-    * De bolus wordt alleen berekend voor de koolhydraten die je nu eet. De verdeling gebruikt dezelfde getallen als de wizard op de telefoon.
-    
-    (WearOsSmartwatch-wizard-carb-time)=
-    
-    ### Koolhydraattijd en de etensherinnering
-    
-    Als **Koolhydraten tijd calculator** aan staat in **Instellingen** > **Interface** op het horloge, volgt na de koolhydraten een pagina **Koolhydraattijd**: de minuten tot je gaat eten, net als de [koolhydraattijd](#aaps-screens-bolus-wizard) van de wizard op de telefoon. **Nu** is de standaard. **−** en **+** verplaatsen de tijd in stappen van 5 minuten, tot een uur voor of na nu. Een tijd in het verleden is voor koolhydraten die je al hebt gegeten.
-    
-    Bij een tijd in de toekomst verschijnt een bel **Alarm instellen** onder de waarde. Deze staat standaard aan; tik erop om hem uit te zetten. De pagina's Aanvraag en Resultaat tonen de koolhydraattijd, bijvoorbeeld *+30 min*, en de bel. De telefoon slaat de koolhydraten op dat tijdstip op, verschuift de eCarbs van het type maaltijd mee, en start zijn herinnering **Tijd om te eten**.
-    
-    | Resultaat | BG Grafiek | Actief | Tijd om te eten |
-    | --- | --- | --- | --- |
-    | ![Resultaatpagina met een koolhydraattijd](../images/wearos/calculator/calculator_result_carb_time.png) | ![De herinnering in de BG-grafiek](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![De lopende herinnering](../images/wearos/eat_reminder/eat_reminder_running.png) | ![De herinnering gaat af](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
-    
-    De herinnering staat ook op het horloge, dus hij gaat ook af als de telefoon buiten bereik is:
-    
-    * Het scherm **BG Grafiek**, de tegel **BG Grafiek** en de grafiek van de **Wijzerplaat complicaties** tekenen een oranje stippellijn waar de herinnering afgaat, met de resterende minuten ernaast.
-    * Zolang hij loopt, staat er een stille melding **Tijd om te eten** met **Stop** en **+5 min** tussen de meldingen. Als je hem wegveegt, komt hij terug, tot de herinnering voorbij is.
-    * Als het zover is, trilt het horloge, en daarna elke halve minuut, vijf minuten lang, tot je reageert. De melding biedt **Stil** en **+5 min**, en wegvegen maakt hem ook stil.
-    
-    **Stop**, **Stil** en **+5 min** doen hetzelfde op het horloge, op de telefoon en op een **AAPSClient**, en ze tonen allemaal dezelfde herinnering.
-    
-    (Watchfaces-complications)=
-    
-    ## Complicaties
-    
-    _Complicatie_ is een term uit de traditionele horlogemakerij. Het is een toevoeging aan de hoofdwijzerplaat, zoals een extra klein venster of kleine wijzerplaat (met datum, dag van de week, maanstand, enz.). Wear OS 2.0 gebruikt dit idee om eigen gegevensbronnen, zoals weer, meldingen, fitnesstellers en meer, toe te voegen aan elke watchface die complicaties ondersteunt.
-    
-    De AAPS Wear OS-app ondersteunt complicaties sinds build `2.6`. Elke watchface van een andere partij die complicaties ondersteunt, kan zo worden ingesteld dat hij AAPS-gegevens toont (BG met de trend, IOB, COB, enz.).
-    
-    Complicaties zijn ook een **snelkoppeling** naar functies van AAPS. Door te tikken op een complicatie kun je AAPS menu's en dialoogvensters openen (afhankelijk van type complicatie en configuratie).
-    
-    ![De Wijzerplaat complicaties, elke plaats gevuld met een AAPS-complicatie](../images/wearos/complications_on_watchface.png)
-    
-    ### Soorten complicaties
-    
-    De AAPS Wear OS-app levert alleen ruwe gegevens, in vaste formaten. Het is aan de watchface van een andere partij om te bepalen waar en hoe complicaties worden getoond, inclusief de lay-out, rand, kleur en het lettertype. Van de vele soorten complicaties in Wear OS gebruikt AAPS:
-    
-    * `SHORT TEXT` - Bevat twee regels tekst van elk 7 tekens, soms waarde en label genoemd. Meestal getoond in een cirkel of kleine pil – onder elkaar of naast elkaar. Deze complicatie heeft heel weinig ruimte. AAPS probeert onnodige tekens te verwijderen om deze complicatie in te passen: door het afronden van waarden, het verwijderen van voorafgaande en afsluitende nullen uit waarden, enz.
-    * `LONG TEXT` - Bevat twee regels tekst van elk ongeveer 20 tekens. Meestal getoond in een rechthoek of lange pil – onder elkaar. Het wordt gebruikt voor extra details en voor de status uitgeschreven in tekst.
-    * `RANGED VALUE` - Voor waarden uit een vast bereik, zoals een percentage. Deze bevat een pictogram en een label, en wordt meestal getoond als een ronde voortgangsmeter.
-    * `LARGE IMAGE` - Eigen achtergrondafbeelding die als achtergrond kan worden gebruikt (als de watchface dat ondersteunt).
-    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - Een klein pictogram. Op een `SMALL IMAGE`-plaats tekent AAPS het in zijn eigen kleur; op een `MONOCHROMATIC IMAGE`-plaats kleurt de watchface het.
-    
-    ### Complicaties instellen
-    
-    Om een complicatie aan de watchface toe te voegen, stel je die in door lang te drukken en op het tandwielpictogram eronder te tikken. Afhankelijk van hoe de watchface ze instelt: tik op de lege plaatsen, of open het instelmenu van de watchface voor complicaties. AAPS-complicaties zijn gegroepeerd onder het AAPS menu item.
-    
-    Bij het instellen van complicaties op de watchface toont en filtert Wear OS de lijst met complicaties die passen op de gekozen plaats op de watchface. Als je een bepaalde complicatie niet kunt vinden in de lijst, komt dat waarschijnlijk doordat die complicatie niet kan worden gebruikt voor de geselecteerde plaats.
-    
-    ### Complicaties van AAPS
-    
-    AAPS levert de complicaties hieronder. "Opent" is wat een tik doet als **Complicatie tik voor actie** op **Standaard** staat, zie [Instellingen voor complicaties](#WearOsSmartwatch-complication-settings).
-    
-    **Glucose**
-    
-    * **Bloed glucose** (`SHORT TEXT`, opent _Loop status_): de glucosewaarde met de trendpijl op de eerste regel, de leeftijd van de meting en de delta op de tweede.
-    * **Bloedglucose (groot)** (`SHORT TEXT`, opent _BG Grafiek_): alleen de glucosewaarde op de eerste regel, zodat de watchface die groot kan tekenen. De leeftijd en de trendpijl staan op de tweede regel.
-    * **BG Grafiek** (`SMALL IMAGE` / `LARGE IMAGE`, opent _BG Grafiek_): de BG-grafiek als afbeelding, voor watchfaces met een plaats voor een afbeelding. Dit is de grafiek op de **Wijzerplaat complicaties**.
-    * **Volledige status** (`LONG TEXT`, opent _Menu_): de meeste gegevens op één regel: de glucosewaarde met de trendpijl, de delta en de leeftijd van de meting, dan actieve koolhydraten, actieve insuline en de basaalstand.
-    * **Volledige status (omgedraaid)** (`LONG TEXT`, opent _Menu_): hetzelfde, met de twee regels omgewisseld, voor watchfaces die maar één van de twee regels van een `LONG TEXT`-plaats tonen.
-    
-    **Insuline en koolhydraten**
-    
-    * **IoB icoon** (`SHORT TEXT`, opent _Bolus_): actieve insuline met een spuitpictogram.
-    * **Gedetailleerde IoB** (`SHORT TEXT`, opent _Bolus_): totale actieve insuline op de eerste regel, het bolus- en basaaldeel op de tweede.
-    * **CoB icoon** (`SHORT TEXT`, opent _Wizard_): actieve koolhydraten met een koolhydratenpictogram.
-    * **Gedetailleerde CoB** (`SHORT TEXT`, opent _Wizard_): de actieve koolhydraten nu op de eerste regel, de koolhydraten die nog komen (eCarbs) op de tweede.
-    * **CoB & IoB** (`SHORT TEXT`, opent _Wizard_): actieve insuline op de eerste regel, actieve koolhydraten op de tweede.
-    
-    **Basaal en streefdoel**
-    
-    * **Basaal snelheid** (`SHORT TEXT`, opent _Menu_): de huidige basaalstand.
-    * **BR & IOB** (`SHORT TEXT`, opent _Menu_): actieve insuline op de eerste regel, de basaalstand op de tweede.
-    * **BR & Streefdoel** (`SHORT TEXT`, opent _Tijdelijk streefdoel_): het streefdoel op de eerste regel, met de resterende tijd als er een tijdelijk streefdoel loopt, en de basaalstand op de tweede.
-    * **Streefdoel** (`SHORT TEXT`, opent _Tijdelijk streefdoel_): het streefdoel op de eerste regel en, zolang er een tijdelijk streefdoel loopt, de resterende tijd op de tweede.
-    * **BR, CoB & IoB** (`SHORT TEXT`, opent _Menu_): de basaalstand op de eerste regel, actieve koolhydraten en actieve insuline op de tweede.
-    
-    **Loop en telefoon**
-    
-    * **Bedrijfsmodus** (`SMALL IMAGE` / `ICON`, opent _keuzelijst Bedrijfsmodus_): de huidige loop-modus als pictogram: gesloten loop, open loop, stop bij laag, onderbroken, verbinding verbroken of uitgeschakeld. Een tik opent een keuzelijst met de moduswijzigingen die nu mogen, bijvoorbeeld **Onderbreek loop**, **Verbreek verbinding met de pomp**, **Hervat loop** of **Pomp opnieuw verbinden**. Dezelfde keuzelijst staat in het hoofdmenu van **AAPS** onder **Bedrijfsmodus**.
-    * **Uploader/Telefoon Batterij** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opent _Status_): de batterij van de **AAPS**-telefoon, als meter met een batterijpictogram, als getal, of alleen als pictogram. Deze wordt samen met de andere **AAPS**-gegevens bijgewerkt, meestal elke 5 minuten bij een nieuwe meting.
-    
-    De keuzelijst **Bedrijfsmodus**, zoals die opent vanuit de complicatie, het hoofdmenu of de tegel Bedrijfsmodus:
-    
-    ![Keuzelijst Bedrijfsmodus met de modi waarnaar je kunt overschakelen](../images/wearos/running_mode_picker.png)
-    
-    (WearOsSmartwatch-complication-settings)=
-    
-    ### Instellingen voor complicaties
-    
-    Open in het hoofdmenu van **AAPS** op het horloge **Instellingen** > **Complicatie**:
-    
-    ![Instellingen > Complicatie op het horloge](../images/wearos/settings_complication.png)
-    
-    * **Complicatie tik voor actie** (standaard `Standaard`): wat een tik op een **AAPS**-complicatie opent, voor alle complicaties tegelijk:
-      * _Standaard_: wat de complicatie zelf opent, zie de lijst hierboven
-      * _Menu_: het hoofdmenu van **AAPS**
-      * _Calculator_: de boluscalculator
-      * _Behandeling_: het venster voor behandeling, insuline en koolhydraten
-      * _eCarbs_: het venster voor eCarbs
-      * _Status_: het menu Status
-      * _Bedrijfsmodus_: de keuzelijst voor de bedrijfsmodus. Hiervoor moet **Bediening via smartwatch** aan staan in de Wear-instellingen van de telefoon, anders opent in plaats daarvan het hoofdmenu.
-      * _Geen_: een tik doet niets
-    * **BG grafiek tijdbereik** (standaard `3 uur`): hoeveel uur de complicatie **BG Grafiek** toont, 1, 3 of 6. De tegel BG Grafiek heeft een eigen instelling.
-    * **Unicode in complicaties** (standaard `Aan`): de complicaties gebruiken Unicode-tekens zoals `Δ` voor de delta, `⁞` als scheidingsteken en `⎍` voor de basaalstand. Hoe ze eruitzien, hangt af van het lettertype van de watchface. Zet dit op `Uit` als een watchface ze als vakjes of lege plekken tekent.
-    
-    (WearOsSmartwatch-wear-os-tiles)=
-    
-    ## Wear OS-tegels
-    
-    Tegels zijn de pagina's die je bereikt door vanaf de watchface te vegen. **AAPS** heeft er zeven, elk met maximaal vier knoppen. Een tik op een knop opent het bijbehorende venster op het horloge, of vraagt je om te bevestigen, en daarna doet de telefoon het werk. Een tegel is een snelkoppeling, geen statusweergave: hij houdt de status van de telefoon-app niet bij.
-    
-    Zet **Bediening via smartwatch** aan in [Instellingen > Wear](#preferences-wear) voordat je de tegels gebruikt.
-    
-    ### Een tegel toevoegen
-    
-    Er zijn twee manieren, afhankelijk van je horloge en telefoon:
-    
-    1. Op het horloge: veeg vanaf de watchface voorbij de laatste tegel naar **Tegel toevoegen** en kies een **AAPS**-tegel. Op de meeste horloges opent lang drukken op een tegel ook het scherm om tegels toe te voegen en te verwijderen.
-    2. Op de telefoon, in de begeleidende app van je horloge (**Galaxy Wearable** voor Samsung, **Wear OS** voor andere merken): open **Tegels**, tik op **Toevoegen** en kies de **AAPS**-tegels die je wilt. Je kunt de volgorde van de tegels wijzigen door te slepen.
-    
-    ![De zeven AAPS-tegels in de begeleidende app](../images/wearos/tiles/tiles_list_companion_app.png)
-    
-    ### Instellingen van tegels
-    
-    De tegels **Acties**, **Tijdelijk Streefdoel**, **BG Grafiek** en **Scène** hebben instellingen op het horloge. Open het hoofdmenu van **AAPS**, dan **Instellingen** > **Tegels**, en kies de tegel. Lang drukken op de tegel opent ook de instellingen, behalve op Pixel-horloges. De andere drie tegels worden vanaf de telefoon gevuld en hebben geen instellingen op het horloge.
-    
-    | Hoofdmenu | Instellingen | Tegels |
-    | --- | --- | --- |
-    | ![Hoofdmenu van AAPS, Instellingen](../images/wearos/tiles/tile_settings_menu.png) | ![Instellingen, Tegels](../images/wearos/tiles/tile_settings_settings.png) | ![Tegels, kies de tegel](../images/wearos/tiles/tile_settings_tiles.png) |
-    
-    De instellingen van een tegel zijn een lijst van de vier plaatsen. Tik op een plaats om te kiezen wat die toont, of op **Geen** om hem leeg te laten.
-    
-    | Lang drukken op de tegel | Instellingen van de tegel Tijdelijk Streefdoel |
-    | --- | --- |
-    | ![Lang drukken op een tegel, tik op het potlood](../images/wearos/tiles/tile_settings_long_press.png) | ![Instellingen van de tegel Tijdelijk Streefdoel, één item per plaats](../images/wearos/tiles/tile_settings_temp_target.png) |
-    
-    Elke tegel heeft vier plaatsen. Een tegel met meer items toont de eerste vier.
-    
-    ### Tegel Acties
-    
-    ![Tegel Acties](../images/wearos/tiles/tile_actions.png)
-    
-    Snelkoppelingen naar de vensters van de **AAPS**-horloge-app. Kies er maximaal vier in de instellingen van de tegel:
-    
-    * **Calc**: de boluscalculator, met invoer van koolhydraten, een optioneel percentage [1] en een optioneel type maaltijd [2]
-    * **Behandel**: insuline en koolhydraten in één keer
-    * **Insuline**: een bolus, ingevoerd in eenheden
-    * **Koolhydraten**: koolhydraten, ook vertraagde koolhydraten. Een **negatieve** hoeveelheid wordt geaccepteerd, tot aan je huidige COB, om eerder ingevoerde koolhydraten te corrigeren. Verwijderde koolhydraten worden getoond in de BG-grafiek van het horloge.
-    * **eCarbs**: vertraagde koolhydraten
-    * **TijdStreefd**: een tijdelijk streefdoel met een eigen streefwaarde en duur
-    * **Profiel wissel**: een profiel wissel met percentage, tijdverschuiving en duur
-    
-    ![Instellingen van de tegel Acties: één item per plaats](../images/wearos/tiles/tile_settings_actions.png)
-    
-    De vensters die de knoppen openen. Veeg van rechts naar links om naar de volgende pagina van een venster te gaan, en tik op het vinkje op de laatste pagina om de aanvraag naar de telefoon te sturen:
-    
-    | Behandel | Insuline | Koolhydraten | eCarbs | TijdStreefd | Profiel wissel |
-    | --- | --- | --- | --- | --- | --- |
-    | ![Venster Behandeling, pagina insuline](../images/wearos/dialogs/dialog_treatment.png) | ![Venster Insuline](../images/wearos/dialogs/dialog_insulin.png) | ![Venster Koolhydraten](../images/wearos/dialogs/dialog_carbs.png) | ![Venster eCarbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Venster Tijdelijk streefdoel, pagina duur](../images/wearos/dialogs/dialog_temp_target.png) | ![Venster Profiel wissel](../images/wearos/dialogs/dialog_profile_switch.png) |
-    
-    [1] Zet in **Instellingen** > **Interface** op het horloge **Calculator percentage** aan om de invoer van het percentage in de boluscalculator te tonen. Het standaardpercentage komt uit ["Bolus percentage"](#Preferences-deliver-this-part-of-bolus-wizard-result) op de telefoon. De andere instellingen van de calculator zijn die van de telefoon onder **Instellingen** > **Instellingen bolus wizard**.
-    
-    [2] Zet in **Instellingen** > **Interface** op het horloge **Rekenmachine Maaltijd Type** aan om de pagina **Type maaltijd** te tonen. Daar kies je **Brood**, **Cake** of **Pizza** om de koolhydraten van een langzame maaltijd te verdelen in koolhydraten nu en eCarbs later. Zie [Het type maaltijd kiezen](#WearOsSmartwatch-wizard-meal-type).
-    
-    ### Tegel Tijdelijk Streefdoel
-    
-    ![Tegel Tijdelijk Streefdoel](../images/wearos/tiles/tile_temp_target.png)
-    
-    Tijdelijke streefdoelen uit de voorinstellingen van de telefoon. Stel de duur en het streefdoel van elke voorinstelling in op de telefoon onder **Instellingen** > [Standaard tijdelijke streefdoelen](#Preferences-default-temp-targets). Kies er maximaal vier in de instellingen van de tegel:
-    
-    * **Activiteit**: voor sport
-    * **Eten**: binnenkort eten, een lager streefdoel zodat er bij de maaltijd meer actieve insuline is
-    * **Hypo**: een hoger streefdoel tijdens het behandelen van een hypo
-    * **Handmatig**: een eigen streefwaarde en duur
-    * **Afbreken**: stopt het lopende tijdelijke streefdoel. Deze knop wordt alleen getoond als er een tijdelijk streefdoel loopt.
-    
-    ### Tegel Quick Wizard
-    
-    ![Tegel Quick Wizard](../images/wearos/tiles/tile_quick_wizard.png)
-    
-    De [QuickWizard](#quickwizards)-items van de telefoon waarbij **Weergeven op smartwatch** aan staat, binnen hun geldige uren. Een koolhydraten-item toont zijn koolhydraten in g, een insuline-item zijn vaste dosis in E. Een tik voert het item uit na een bevestiging op het horloge. Op het horloge is niets in te stellen: bewerk de items op de telefoon, en zet **Weergeven op smartwatch** aan onder **Apparaatkeuze** voor elk item dat je op de tegel wilt. Buiten de geldige uren van al je items toont de tegel **Geen configuratie beschikbaar**.
-    
-    ![Een QuickWizard-item met Weergeven op smartwatch aan, en de tegel waarop het verschijnt](../images/wearos/quickwizard_watch_phone.png)
-    
-    ### Tegel Scène
-    
-    ![Tegel Scène](../images/wearos/tiles/tile_scene.png)
-    
-    De [Scènes](#scenes-from-watch) van de telefoon. Elk van de vier plaatsen staat in de instellingen van de tegel op **Automatisch**, **Geen** of één scène. Een plaats op **Automatisch** neemt de volgende scène uit de lijst van de telefoon die nog niet door een andere plaats is gekozen. Een plaats met een scène die niet meer op de telefoon bestaat, toont **Niet beschikbaar**.
-    
-    ![Instellingen van de tegel Scène, vier plaatsen op Automatisch](../images/wearos/tiles/tile_settings_scene.png)
-    
-    ### Tegel Bedrijfsmodus
-    
-    ![Tegel Bedrijfsmodus](../images/wearos/tiles/tile_running_mode.png)
-    
-    De [bedrijfsmodi](#aaps-screens-running-mode) waarnaar je vanuit de huidige modus kunt overschakelen, met dezelfde pictogrammen als op de telefoon: gesloten loop, stop bij laag, open loop, loop deactiveren, loop onderbreken en verbinding met de pomp verbreken, of hervatten en opnieuw verbinden als een van die modi loopt. **Onderbreek loop** en **Verbreek verbinding met de pomp** vragen eerst om een duur. De telefoon bepaalt welke modi worden aangeboden; het horloge toont de eerste vier en laat **Loop deactiveren** weg als **Onderbreek loop** in de lijst staat.
-    
-    ### Tegel Gebruikersactie
-    
-    ![Tegel Gebruikersactie](../images/wearos/tiles/tile_user_action.png)
-    
-    Eén knop voor elke [automatisering](#automations-automation-triggers) op de telefoon met als trigger **Gebruikersactie**. Een tik vraagt je om te bevestigen, daarna voert de telefoon de acties van de automatisering uit. De knoppen hebben de naam van de automatiseringen, dus geef ze korte namen. Op het horloge is niets in te stellen.
-    
-    ### Tegel BG Grafiek
-    
-    ![Tegel BG Grafiek](../images/wearos/tiles/tile_bg_graph.png)
-    
-    De glucosewaarde met pijl, delta en leeftijd, daaronder IOB, COB, basaalstand en streefdoel, en de BG-grafiek met voorspellingen, bolussen, koolhydraten en SMB's. Twee instellingen op het horloge: **Tijdsinterval** (1, 3 of 6 uur) en **Tik actie**, die de volledige **BG Grafiek**, het **Hoofdmenu** of het scherm **Loop status** opent.
-    
-    ![Het scherm BG Grafiek](../images/wearos/bg_graph.png)
-    
-    ![Instellingen van de tegel BG Grafiek: Tijdsinterval en Tik actie](../images/wearos/tiles/tile_settings_bg_graph.png)
-    
-    ## Altijd aan
-    
-    Deze en de volgende paragraaf gelden voor de klassieke **AAPS**-watchfaces op Wear OS 5 en ouder. Op Wear OS 6 heeft de **Wijzerplaat complicaties** een eigen altijd-aan-weergave, zie [de watchface die AAPS installeert](#wearos-aaps-v4-watchface).
-    
-    Een lange batterijduur is een uitdaging voor Android Wear OS smartwatches. Sommige smartwatches halen tot 30 uur voordat ze weer moeten opladen. Voor de beste energiebesparing moet het scherm uit staan als je het niet gebruikt. De meeste horloges ondersteunen een scherm dat “altijd aan” staat.
-    
-    Sinds AAPS versie 3 kunnen we in de altijd-aan-modus “Versimpel interface” gebruiken. Deze interface toont alleen de bloedglucose, de richting en de tijd. Deze interface is zuinig: hij wordt minder vaak bijgewerkt, toont minder informatie en zet minder pixels aan, om energie te sparen op OLED-schermen.
-    
-    De vereenvoudigde interface is beschikbaar voor de watchfaces Digital Style en Custom. De vereenvoudigde interface is optioneel en stel je in via de instellingen van de watchface (druk lang op de watchface en tik op “bewerken” of het tandwielpictogram). Kies de instelling “Versimpel interface” en zet die op “Altijd Aan modus” of “Altijd Aan en Opladen”.
-    
-    ### Nachtmodus
-    
-    Tijdens het opladen zou het handig zijn als het scherm ’s nachts “altijd aan” kan blijven en je bloedglucose toont. Maar de standaard watchfaces zijn te fel en tonen te veel informatie, en de details zijn moeilijk te lezen met slaperige ogen. Daarom hebben we een optie toegevoegd waarmee de watchface de interface alleen tijdens het opladen versimpelt, als dat in de configuratie is ingesteld.
-    
-    De vereenvoudigde interface is beschikbaar voor de watchfaces Digital Style en Custom. De vereenvoudigde interface is optioneel en stel je in via de instellingen van de watchface (druk lang op de watchface en tik op “bewerken” of het tandwielpictogram). Kies de instelling “Versimpel interface” en zet die op “Tijdens Opladen” of “Altijd Aan en Opladen”.
-    
-    Met de Android-ontwikkelaarsopties blijft je horloge wakker tijdens het opladen. Zie de [officiële documentatie](https://developer.android.com/training/wearables/get-started/debugging) om de ontwikkelaarsopties beschikbaar te maken. Zet “Stay awake when charging” (wakker blijven tijdens opladen) op “aan” in de ontwikkelaarsopties.
-    
-    Let op: niet alle schermen kunnen goed tegen altijd aan. Het kan inbranden van het scherm veroorzaken, vooral bij oudere OLED-schermen. Horloges dimmen het scherm meestal om inbranden te voorkomen; kijk voor advies in je handleiding, bij de fabrikant of op internet.
-    
-    ![Watchface op het nachtkastje](../images/wearos/Watchface_nightstand.jpg)
-    
-    ![Vereenvoudigde interface](../images/wearos/Watchface_simplified_ui.png)
-    
-    (WearOsSmartwatch-phone-alarms)=
-    
-    ## Alarmen van de telefoon op het horloge
-    
-    ![Een alarm van de telefoon op het horloge](../images/wearos/alarm/phone_alarm_ringing.png)
-    
-    Het horloge toont de alarmen van de telefoon, zodat je ziet waarom de telefoon geluid maakt en je vanaf je pols kunt reageren. Het horloge trilt, en daarna elke halve minuut, vijf minuten lang, tot je reageert. Een melding toont de titel en de tekst van het alarm, met dezelfde antwoorden als de herinnering [tijd om te eten](#WearOsSmartwatch-wizard-carb-time):
-    
-    * **Stil**, of wegvegen: het alarm stopt, en het alarmscherm op de telefoon sluit.
-    * **Demp 5 min**: het alarm stopt en gaat na vijf minuten opnieuw af, op de telefoon en op het horloge.
-    
-    Twee soorten alarmen komen op het horloge:
-    
-    * Het alarmscherm van de telefoon (pompfouten, alarmen van automatiseringen, BG-alarmen): **Stil** en **Demp 5 min**.
-    * Dringende meldingen met geluid, zoals *Pomp niet beschikbaar* of een Nightscout-alarm: alleen **Stil**. De telefoon heeft daarvoor alleen **Negeren**, en ze komen vanzelf terug zolang de oorzaak blijft.
-    
-    De herinnering *tijd om te eten* wordt niet op deze manier verstuurd: die laat het horloge zelf afgaan.
-    
-    ## Snelkoppeling AAPS Sluimer Alarm
-    
-    Het horloge [toont het alarm](#WearOsSmartwatch-phone-alarms) zelf; de snelkoppeling is een tweede manier om het met één druk stil te maken. Je kunt een snelkoppeling maken om de waarschuwingen/alarmen van AAPS te laten sluimeren. Het geluid via je horloge dempen is handig en sneller, zonder dat je je telefoon hoeft te pakken. Let op: je moet de alarmmelding op je telefoon nog steeds bekijken en er iets mee doen, maar dat kan later. Als je horloge twee knoppen heeft, kun je een knop koppelen aan het programma `AAPS Sluimer Alarm`.
-    
-    Om de knop op de Samsung Watch 4 te koppelen, ga je naar `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
-    
-    Op een watchface met complicaties doet een complicatie **App shortcut** (app-snelkoppeling), ingesteld op **AAPS Sluimer Alarm**, hetzelfde met een tik. De [andere opstelling van de Wijzerplaat complicaties](#wearos-complications-watchface-setup) gebruikt de plaats rechtsboven hiervoor.
-    
-    ### xDrip laten sluimeren
-    
-    Als je xDrip gebruikt en xDrip op het horloge hebt geïnstalleerd, laat de snelkoppeling ‘AAPS Sluimer Alarm’ ook elk alarm van xDrip sluimeren. 
-    
-    
-    ## Tips voor prestaties en batterijduur
-    
-    Wear OS-horloges zijn apparaten met heel weinig energie. Het formaat van het horloge bepaalt de maximale grootte (en daarmee capaciteit) van de ingebouwde batterij. Zelfs met recente ontwikkelingen zowel op hardware als software gebied, zullen Wear OS horloges nog steeds dagelijks moeten worden opgeladen.
-    
-    Als de batterij korter dan een dag meegaat (van ’s ochtends tot ’s avonds), zijn hier enkele tips om het probleem op te lossen.
-    
-    De onderdelen die de meeste batterij gebruiken zijn:
-    
-    * Een actief scherm met achtergrondverlichting aan (bij LED) of op volle sterkte (bij OLED)
-    * Tekenen op het scherm
-    * Radiocommunicatie via Bluetooth
-    
-    Omdat we niet kunnen inleveren op communicatie (we hebben actuele gegevens nodig) en de nieuwste gegevens willen tonen, kunnen de meeste optimalisaties worden gedaan bij de _schermtijd_:
-    
-    * Standaard watchfaces zijn meestal beter geoptimaliseerd dan aangepaste watchfaces uit de store.
-    * Het is beter om watchfaces te gebruiken die minder gegevens tonen in de inactieve/gedimde modus.
-    * Let op als je andere complicaties combineert, zoals weerwidgets van andere partijen of andere die gegevens van externe bronnen gebruiken.
-    * Begin met eenvoudigere watchfaces. Voeg één complicatie per keer toe en observeer hoe ze van invloed zijn op de levensduur van de batterij.
-    * Gebruik een donker thema op de watchface. Op OLED-schermen betekenen minder verlichte pixels minder stroomverbruik en minder inbranden.
-    * Kijk wat beter werkt op je horloge: de standaard AAPS-watchfaces of andere watchfaces met AAPS-complicaties.
-    * Kijk een paar dagen, met verschillende activiteiten. De meeste horloges activeren het display wanneer je hem naar je gezicht beweegt, bij beweging en andere gebruik-gerelateerde zaken.
-    * Controleer je algemene systeeminstellingen die de prestaties beïnvloeden: meldingen, time-out van achtergrondverlichting/actief scherm, wanneer GPS aan gaat.
-    * Bekijk de [lijst met geteste telefoons en horloges](#Phones-list-of-tested-phones) en [vraag de community](../GettingHelp/WhereCanIGetHelp.md) naar ervaringen van andere gebruikers en hun batterijduur.
-    * **We kunnen niet garanderen dat de gegevens op de watchface of complicatie actueel zijn**. Uiteindelijk is het aan Wear OS om te beslissen wanneer een watchface of een complicatie wordt bijgewerkt. Ook als de AAPS-app om een update vraagt, kan het systeem besluiten om updates uit te stellen of te negeren om batterij te sparen. Wanneer je twijfelt en het batterijniveau van je horloge is laag - doe altijd een dubbel-check met de AAPS-app op je telefoon.
-    
-    (Watchfaces-troubleshooting-the-wear-app)=
-    
-    ## Probleemoplossing voor de Wear-app
-    
-    Als het horloge geen of oude gegevens toont, controleer dan eerst de verbinding tussen horloge en telefoon, zie [Probleemoplossing voor de communicatie tussen AAPS-horloge en AAPS-telefoon](#wear-os-watch-phone-communication). Zie voor een horloge met Wear OS 5 ook de [algemene tips voor probleemoplossing bij Wear OS 5](#wear-os-5-troubleshooting). Een complicatie die niet wordt bijgewerkt, heeft dezelfde oorzaken als een tegel of watchface die niet wordt bijgewerkt, dus controleer die eerst.
-    
-    ## Er zijn ook meer aangepaste AAPS-watchfaces
-    
-    [Hier](../ExchangeSiteCustomWatchfaces/index.md) kun je zip-bestanden downloaden met aangepaste watchfaces die andere gebruikers hebben gemaakt.
-    
-    ## Maak je eigen watchface
-    
-    Als je je eigen watchface wilt maken, volg dan de [handleiding hier](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
-    
-    Als je een aangepaste watchface hebt gemaakt, kun je je eigen aangepaste **AAPS**-watchface met anderen delen: het zip-bestand kan met een Pull Request op GitHub worden geüpload naar de map "ExchangeSiteCustomWatchfaces". Bij het samenvoegen van de pull request haalt het documentatieteam het bestand CustomWatchface.png uit het zip-bestand en zet de bestandsnaam van het zip-bestand ervoor.
-    
-    (WearOsSmartwatch-complications-watchface-download)=
-    
-    ## Maak je eigen versie van de Wijzerplaat complicaties
-    
-    De **Wijzerplaat complicaties** die **AAPS** op Wear OS 6 installeert (zie [de watchface die AAPS installeert](#wearos-aaps-v4-watchface)), is gemaakt met **Watch Face Studio** van Samsung. Het projectbestand kun je gratis downloaden, zodat je het naar je eigen smaak kunt aanpassen, of kunt gebruiken op een horloge met Wear OS 5 of ouder, waar **AAPS** het niet installeert:
-    
-    [Complications watchface (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
-    
-    De zip bevat vier bestanden:
-    
-    * `AAPS V4_0_2.wfs`: het project. Open het in [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), wijzig wat je wilt, en installeer het van daaruit op het horloge.
-    * `com.watchfacestudio.aapsv4.apk`: de watchface zoals hij is, klaar om te installeren met [adb](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk` met het horloge verbonden via ADB-foutopsporing.
-    * `README.txt`: de twee aanbevolen opstellingen voor complicaties, dezelfde als op de [Wear OS-pagina](#wearos-complications-watchface-setup).
-    * `AAPS V4.png`: een voorbeeld.
-    
-    ```{admonition} Dit is geen aangepaste watchface
-    :class: note
-    De zip is geen aangepaste watchface voor **Laad Watchface** in de plugin **Wear**, en de telefoon kan hem niet installeren. Hij moet worden uitgepakt en op het horloge worden geïnstalleerd met Watch Face Studio of adb, zoals hierboven.
+Met de instelling **Calculator percentage** voer je een *percentage* van de berekende bolus in **voordat** de resultaatpagina verschijnt. De knoppen **−** en **+** passen de *eindhoeveelheid* aan **op** de resultaatpagina. Je kunt beide gebruiken.
+```
+
+(WearOsSmartwatch-wizard-meal-type)=
+
+### Het type maaltijd kiezen
+
+De calculator op het horloge kan de koolhydraten van een langzame maaltijd verdelen in koolhydraten nu en eCarbs later, net als het [type koolhydraten](#AapsScreens-carbs-type) van de wizard op de telefoon. Zet **Rekenmachine Maaltijd Type** aan in **Instellingen** > **Interface** op het horloge. Deze instelling staat standaard uit, en dan wordt de pagina **Type maaltijd** overgeslagen.
+
+* Nadat je de koolhydraten hebt ingevoerd, toont een pagina **Type maaltijd** drie pictogrammen: **Brood**, **Cake** en **Pizza**. Tik op een pictogram: de naam en de koolhydraten die het geeft staan onder de pictogrammen, bijvoorbeeld *65 g* voor brood, of *52+22 g* voor pizza (52 g nu en 22 g eCarbs later). **Brood** is de standaard en houdt alle koolhydraten op nu.
+* De pagina's Aanvraag en Bevestigen tonen de koolhydraten op dezelfde manier (*52+22 g*). De resultaatpagina toont ook wanneer de eCarbs beginnen en hoe lang ze duren.
+* De bolus wordt alleen berekend voor de koolhydraten die je nu eet. De verdeling gebruikt dezelfde getallen als de wizard op de telefoon.
+
+(WearOsSmartwatch-wizard-carb-time)=
+
+### Koolhydraattijd en de etensherinnering
+
+Als **Koolhydraten tijd calculator** aan staat in **Instellingen** > **Interface** op het horloge, volgt na de koolhydraten een pagina **Koolhydraattijd**: de minuten tot je gaat eten, net als de [koolhydraattijd](#aaps-screens-bolus-wizard) van de wizard op de telefoon. **Nu** is de standaard. **−** en **+** verplaatsen de tijd in stappen van 5 minuten, tot een uur voor of na nu. Een tijd in het verleden is voor koolhydraten die je al hebt gegeten.
+
+Bij een tijd in de toekomst verschijnt een bel **Alarm instellen** onder de waarde. Deze staat standaard aan; tik erop om hem uit te zetten. De pagina's Aanvraag en Resultaat tonen de koolhydraattijd, bijvoorbeeld *+30 min*, en de bel. De telefoon slaat de koolhydraten op dat tijdstip op, verschuift de eCarbs van het type maaltijd mee, en start zijn herinnering **Tijd om te eten**.
+
+| Resultaat                                                                                               | BG Grafiek                                                                               | Actief                                                                            | Tijd om te eten                                                                   |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| ![Resultaatpagina met een koolhydraattijd](../images/wearos/calculator/calculator_result_carb_time.png) | ![De herinnering in de BG-grafiek](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![De lopende herinnering](../images/wearos/eat_reminder/eat_reminder_running.png) | ![De herinnering gaat af](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
+
+De herinnering staat ook op het horloge, dus hij gaat ook af als de telefoon buiten bereik is:
+
+* Het scherm **BG Grafiek**, de tegel **BG Grafiek** en de grafiek van de **Wijzerplaat complicaties** tekenen een oranje stippellijn waar de herinnering afgaat, met de resterende minuten ernaast.
+* Zolang hij loopt, staat er een stille melding **Tijd om te eten** met **Stop** en **+5 min** tussen de meldingen. Als je hem wegveegt, komt hij terug, tot de herinnering voorbij is.
+* Als het zover is, trilt het horloge, en daarna elke halve minuut, vijf minuten lang, tot je reageert. De melding biedt **Stil** en **+5 min**, en wegvegen maakt hem ook stil.
+
+**Stop**, **Stil** en **+5 min** doen hetzelfde op het horloge, op de telefoon en op een **AAPSClient**, en ze tonen allemaal dezelfde herinnering.
+
+(Watchfaces-complications)=
+
+## Complications
+
+*Complicatie* is een term uit de traditionele horlogemakerij. Het is een toevoeging aan de hoofdwijzerplaat, zoals een extra klein venster of kleine wijzerplaat (met datum, dag van de week, maanstand, enz.). Wear OS 2.0 gebruikt dit idee om eigen gegevensbronnen, zoals weer, meldingen, fitnesstellers en meer, toe te voegen aan elke watchface die complicaties ondersteunt.
+
+De AAPS Wear OS-app ondersteunt complicaties sinds build `2.6`. Elke watchface van een andere partij die complicaties ondersteunt, kan zo worden ingesteld dat hij AAPS-gegevens toont (BG met de trend, IOB, COB, enz.).
+
+Complicaties zijn ook een **snelkoppeling** naar functies van AAPS. Door te tikken op een complicatie kun je AAPS menu's en dialoogvensters openen (afhankelijk van type complicatie en configuratie).
+
+![De Wijzerplaat complicaties, elke plaats gevuld met een AAPS-complicatie](../images/wearos/complications_on_watchface.png)
+
+### Soorten complicaties
+
+De AAPS Wear OS-app levert alleen ruwe gegevens, in vaste formaten. Het is aan de watchface van een andere partij om te bepalen waar en hoe complicaties worden getoond, inclusief de lay-out, rand, kleur en het lettertype. Van de vele soorten complicaties in Wear OS gebruikt AAPS:
+
+* `SHORT TEXT` - Bevat twee regels tekst van elk 7 tekens, soms waarde en label genoemd. Meestal getoond in een cirkel of kleine pil – onder elkaar of naast elkaar. Deze complicatie heeft heel weinig ruimte. AAPS probeert onnodige tekens te verwijderen om deze complicatie in te passen: door het afronden van waarden, het verwijderen van voorafgaande en afsluitende nullen uit waarden, enz.
+* `LONG TEXT` - Bevat twee regels tekst van elk ongeveer 20 tekens. Meestal getoond in een rechthoek of lange pil – onder elkaar. Het wordt gebruikt voor extra details en voor de status uitgeschreven in tekst.
+* `RANGED VALUE` - Voor waarden uit een vast bereik, zoals een percentage. Deze bevat een pictogram en een label, en wordt meestal getoond als een ronde voortgangsmeter.
+* `LARGE IMAGE` - Eigen achtergrondafbeelding die als achtergrond kan worden gebruikt (als de watchface dat ondersteunt).
+* `SMALL IMAGE` / `MONOCHROMATIC IMAGE` - Een klein pictogram. Op een `SMALL IMAGE`-plaats tekent AAPS het in zijn eigen kleur; op een `MONOCHROMATIC IMAGE`-plaats kleurt de watchface het.
+
+### Complicaties instellen
+
+Om een complicatie aan de watchface toe te voegen, stel je die in door lang te drukken en op het tandwielpictogram eronder te tikken. Afhankelijk van hoe de watchface ze instelt: tik op de lege plaatsen, of open het instelmenu van de watchface voor complicaties. AAPS-complicaties zijn gegroepeerd onder het AAPS menu item.
+
+Bij het instellen van complicaties op de watchface toont en filtert Wear OS de lijst met complicaties die passen op de gekozen plaats op de watchface. Als je een bepaalde complicatie niet kunt vinden in de lijst, komt dat waarschijnlijk doordat die complicatie niet kan worden gebruikt voor de geselecteerde plaats.
+
+### Complicaties van AAPS
+
+AAPS levert de complicaties hieronder. "Opent" is wat een tik doet als **Complicatie tik voor actie** op **Standaard** staat, zie [Instellingen voor complicaties](#WearOsSmartwatch-complication-settings).
+
+**Glucose**
+
+* **Bloed glucose** (`SHORT TEXT`, opent *Loop status*): de glucosewaarde met de trendpijl op de eerste regel, de leeftijd van de meting en de delta op de tweede.
+* **Bloedglucose (groot)** (`SHORT TEXT`, opent *BG Grafiek*): alleen de glucosewaarde op de eerste regel, zodat de watchface die groot kan tekenen. De leeftijd en de trendpijl staan op de tweede regel.
+* **BG Grafiek** (`SMALL IMAGE` / `LARGE IMAGE`, opent *BG Grafiek*): de BG-grafiek als afbeelding, voor watchfaces met een plaats voor een afbeelding. Dit is de grafiek op de **Wijzerplaat complicaties**.
+* **Volledige status** (`LONG TEXT`, opent *Menu*): de meeste gegevens op één regel: de glucosewaarde met de trendpijl, de delta en de leeftijd van de meting, dan actieve koolhydraten, actieve insuline en de basaalstand.
+* **Volledige status (omgedraaid)** (`LONG TEXT`, opent *Menu*): hetzelfde, met de twee regels omgewisseld, voor watchfaces die maar één van de twee regels van een `LONG TEXT`-plaats tonen.
+
+**Insuline en koolhydraten**
+
+* **IoB icoon** (`SHORT TEXT`, opent *Bolus*): actieve insuline met een spuitpictogram.
+* **Gedetailleerde IoB** (`SHORT TEXT`, opent *Bolus*): totale actieve insuline op de eerste regel, het bolus- en basaaldeel op de tweede.
+* **CoB icoon** (`SHORT TEXT`, opent *Wizard*): actieve koolhydraten met een koolhydratenpictogram.
+* **Gedetailleerde CoB** (`SHORT TEXT`, opent *Wizard*): de actieve koolhydraten nu op de eerste regel, de koolhydraten die nog komen (eCarbs) op de tweede.
+* **CoB & IoB** (`SHORT TEXT`, opent *Wizard*): actieve insuline op de eerste regel, actieve koolhydraten op de tweede.
+
+**Basaal en streefdoel**
+
+* **Basaal snelheid** (`SHORT TEXT`, opent *Menu*): de huidige basaalstand.
+* **BR & IOB** (`SHORT TEXT`, opent *Menu*): actieve insuline op de eerste regel, de basaalstand op de tweede.
+* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR, CoB & IoB** (`SHORT TEXT`, opent *Menu*): de basaalstand op de eerste regel, actieve koolhydraten en actieve insuline op de tweede.
+
+**Loop en telefoon**
+
+* **Bedrijfsmodus** (`SMALL IMAGE` / `ICON`, opent *keuzelijst Bedrijfsmodus*): de huidige loop-modus als pictogram: gesloten loop, open loop, stop bij laag, onderbroken, verbinding verbroken of uitgeschakeld. Een tik opent een keuzelijst met de moduswijzigingen die nu mogen, bijvoorbeeld **Onderbreek loop**, **Verbreek verbinding met de pomp**, **Hervat loop** of **Pomp opnieuw verbinden**. Dezelfde keuzelijst staat in het hoofdmenu van **AAPS** onder **Bedrijfsmodus**.
+* **Uploader-/telefoonbatterij** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opent *Menu*): de batterij van de **AAPS**-telefoon, als meter met een batterijpictogram, als getal, of alleen als pictogram. Deze wordt samen met de andere **AAPS**-gegevens bijgewerkt, meestal elke 5 minuten bij een nieuwe meting.
+* **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opent *Menu*): de insuline die nog in de pomp zit, als meter met een reservoirpictogram of als getal. Een patchpomp meet zijn reservoir maar tot een grens. Een Pod toont "50+ E" met een volle meter totdat hij minder dan 50 E heeft. Bij andere pompen is de meter vol bij 200 E of meer.
+
+De keuzelijst **Bedrijfsmodus**, zoals die opent vanuit de complicatie, het hoofdmenu of de tegel Bedrijfsmodus:
+
+![Keuzelijst Bedrijfsmodus met de modi waarnaar je kunt overschakelen](../images/wearos/running_mode_picker.png)
+
+(WearOsSmartwatch-temp-target-picker)=
+
+### Temp Target picker
+
+{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+
+| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+
+* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
+* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
+* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
+* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+
+The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+
+(WearOsSmartwatch-complication-settings)=
+
+### Instellingen voor complicaties
+
+Open in het hoofdmenu van **AAPS** op het horloge **Instellingen** > **Complicatie**:
+
+![Instellingen > Complicatie op het horloge](../images/wearos/settings_complication.png)
+
+* **Complicatie tik voor actie** (standaard `Standaard`): wat een tik op een **AAPS**-complicatie opent, voor alle complicaties tegelijk: 
+  * *Standaard*: wat de complicatie zelf opent, zie de lijst hierboven
+  * *Menu*: het hoofdmenu van **AAPS**
+  * *Calculator*: de boluscalculator
+  * *Behandeling*: het venster voor behandeling, insuline en koolhydraten
+  * *eCarbs*: het venster voor eCarbs
+  * *Status*: het menu Status
+  * *Bedrijfsmodus*: de keuzelijst voor de bedrijfsmodus. Hiervoor moet **Bediening via smartwatch** aan staan in de Wear-instellingen van de telefoon, anders opent in plaats daarvan het hoofdmenu.
+  * *Geen*: een tik doet niets
+* **BG grafiek tijdbereik** (standaard `3 uur`): hoeveel uur de complicatie **BG Grafiek** toont, 1, 3 of 6. De tegel BG Grafiek heeft een eigen instelling.
+* **Unicode in complicaties** (standaard `Aan`): de complicaties gebruiken Unicode-tekens zoals `Δ` voor de delta, `⁞` als scheidingsteken en `⎍` voor de basaalstand. Hoe ze eruitzien, hangt af van het lettertype van de watchface. Zet dit op `Uit` als een watchface ze als vakjes of lege plekken tekent.
+
+(WearOsSmartwatch-wear-os-tiles)=
+
+## Wear OS-tegels
+
+Tegels zijn de pagina's die je bereikt door vanaf de watchface te vegen. **AAPS** heeft er zeven, elk met maximaal vier knoppen. Een tik op een knop opent het bijbehorende venster op het horloge, of vraagt je om te bevestigen, en daarna doet de telefoon het werk. Een tegel is een snelkoppeling, geen statusweergave: hij houdt de status van de telefoon-app niet bij.
+
+Zet **Bediening via smartwatch** aan in [Instellingen > Wear](#preferences-wear) voordat je de tegels gebruikt.
+
+### Een tegel toevoegen
+
+Er zijn twee manieren, afhankelijk van je horloge en telefoon:
+
+1. Op het horloge: veeg vanaf de watchface voorbij de laatste tegel naar **Tegel toevoegen** en kies een **AAPS**-tegel. Op de meeste horloges opent lang drukken op een tegel ook het scherm om tegels toe te voegen en te verwijderen.
+2. Op de telefoon, in de begeleidende app van je horloge (**Galaxy Wearable** voor Samsung, **Wear OS** voor andere merken): open **Tegels**, tik op **Toevoegen** en kies de **AAPS**-tegels die je wilt. Je kunt de volgorde van de tegels wijzigen door te slepen.
+
+![De zeven AAPS-tegels in de begeleidende app](../images/wearos/tiles/tiles_list_companion_app.png)
+
+### Instellingen van tegels
+
+De tegels **Acties**, **Tijdelijk Streefdoel**, **BG Grafiek** en **Scène** hebben instellingen op het horloge. Open het hoofdmenu van **AAPS**, dan **Instellingen** > **Tegels**, en kies de tegel. Lang drukken op de tegel opent ook de instellingen, behalve op Pixel-horloges. De andere drie tegels worden vanaf de telefoon gevuld en hebben geen instellingen op het horloge.
+
+| Hoofdmenu                                                                          | Instellingen                                                               | Tegels                                                                   |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![Hoofdmenu van AAPS, Instellingen](../images/wearos/tiles/tile_settings_menu.png) | ![Instellingen, Tegels](../images/wearos/tiles/tile_settings_settings.png) | ![Tegels, kies de tegel](../images/wearos/tiles/tile_settings_tiles.png) |
+
+De instellingen van een tegel zijn een lijst van de vier plaatsen. Tik op een plaats om te kiezen wat die toont, of op **Geen** om hem leeg te laten.
+
+| Lang drukken op de tegel                                                                              | Instellingen van de tegel Tijdelijk Streefdoel                                                                               |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| ![Lang drukken op een tegel, tik op het potlood](../images/wearos/tiles/tile_settings_long_press.png) | ![Instellingen van de tegel Tijdelijk Streefdoel, één item per plaats](../images/wearos/tiles/tile_settings_temp_target.png) |
+
+Elke tegel heeft vier plaatsen. Een tegel met meer items toont de eerste vier.
+
+### Tegel Acties
+
+![Tegel Acties](../images/wearos/tiles/tile_actions.png)
+
+Snelkoppelingen naar de vensters van de **AAPS**-horloge-app. Kies er maximaal vier in de instellingen van de tegel:
+
+* **Calc**: de boluscalculator, met invoer van koolhydraten, een optioneel percentage [1] en een optioneel type maaltijd [2]
+* **Behandel**: insuline en koolhydraten in één keer
+* **Insuline**: een bolus, ingevoerd in eenheden
+* **Koolhydraten**: koolhydraten, ook vertraagde koolhydraten. Een **negatieve** hoeveelheid wordt geaccepteerd, tot aan je huidige COB, om eerder ingevoerde koolhydraten te corrigeren. Verwijderde koolhydraten worden getoond in de BG-grafiek van het horloge.
+* **eCarbs**: vertraagde koolhydraten
+* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **Profiel wissel**: een profiel wissel met percentage, tijdverschuiving en duur
+
+![Instellingen van de tegel Acties: één item per plaats](../images/wearos/tiles/tile_settings_actions.png)
+
+De vensters die de knoppen openen. Veeg van rechts naar links om naar de volgende pagina van een venster te gaan, en tik op het vinkje op de laatste pagina om de aanvraag naar de telefoon te sturen:
+
+| Behandel                                                                               | Insuline                                                                | Koolhydraten                                                              | eCarbs                                                        | Custom temp target                                                                            | Profiel wissel                                                                |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| ![Venster Behandeling, pagina insuline](../images/wearos/dialogs/dialog_treatment.png) | ![Dialoogvenster Insuline](../images/wearos/dialogs/dialog_insulin.png) | ![Dialoogvenster Koolhydraten](../images/wearos/dialogs/dialog_carbs.png) | ![Venster eCarbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Venster Tijdelijk streefdoel, pagina duur](../images/wearos/dialogs/dialog_temp_target.png) | ![Venster Profiel wissel](../images/wearos/dialogs/dialog_profile_switch.png) |
+
+[1] Zet in **Instellingen** > **Interface** op het horloge **Calculator percentage** aan om de invoer van het percentage in de boluscalculator te tonen. Het standaardpercentage komt uit ["Bolus percentage"](#Preferences-deliver-this-part-of-bolus-wizard-result) op de telefoon. De andere instellingen van de calculator zijn die van de telefoon onder **Instellingen** > **Instellingen bolus wizard**.
+
+[2] Zet in **Instellingen** > **Interface** op het horloge **Rekenmachine Maaltijd Type** aan om de pagina **Type maaltijd** te tonen. Daar kies je **Brood**, **Cake** of **Pizza** om de koolhydraten van een langzame maaltijd te verdelen in koolhydraten nu en eCarbs later. Zie [Het type maaltijd kiezen](#WearOsSmartwatch-wizard-meal-type).
+
+### Tegel Tijdelijk Streefdoel
+
+![Tegel Tijdelijk Streefdoel](../images/wearos/tiles/tile_temp_target.png)
+
+Tijdelijke streefdoelen uit de voorinstellingen van de telefoon. Stel de duur en het streefdoel van elke voorinstelling in op de telefoon onder **Instellingen** > [Standaard tijdelijke streefdoelen](#Preferences-default-temp-targets). Kies er maximaal vier in de instellingen van de tegel:
+
+* **Activiteit**: voor sport
+* **Eten**: binnenkort eten, een lager streefdoel zodat er bij de maaltijd meer actieve insuline is
+* **Hypo**: een hoger streefdoel tijdens het behandelen van een hypo
+* **Handmatig**: een eigen streefwaarde en duur
+* **Cancel**: stops the running temporary target
+* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
+* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+
+### Tegel Quick Wizard
+
+![Tegel Quick Wizard](../images/wearos/tiles/tile_quick_wizard.png)
+
+De [QuickWizard](#quickwizards)-items van de telefoon waarbij **Weergeven op smartwatch** aan staat, binnen hun geldige uren. Een koolhydraten-item toont zijn koolhydraten in g, een insuline-item zijn vaste dosis in E. Een tik voert het item uit na een bevestiging op het horloge. Op het horloge is niets in te stellen: bewerk de items op de telefoon, en zet **Weergeven op smartwatch** aan onder **Apparaatkeuze** voor elk item dat je op de tegel wilt. Buiten de geldige uren van al je items toont de tegel **Geen configuratie beschikbaar**.
+
+![Een QuickWizard-item met Weergeven op smartwatch aan, en de tegel waarop het verschijnt](../images/wearos/quickwizard_watch_phone.png)
+
+### Tegel Scène
+
+![Tegel Scène](../images/wearos/tiles/tile_scene.png)
+
+De [Scènes](#scenes-from-watch) van de telefoon. Elk van de vier plaatsen staat in de instellingen van de tegel op **Automatisch**, **Geen** of één scène. Een plaats op **Automatisch** neemt de volgende scène uit de lijst van de telefoon die nog niet door een andere plaats is gekozen. Een plaats met een scène die niet meer op de telefoon bestaat, toont **Niet beschikbaar**.
+
+![Instellingen van de tegel Scène, vier plaatsen op Automatisch](../images/wearos/tiles/tile_settings_scene.png)
+
+### Tegel Bedrijfsmodus
+
+![Tegel Bedrijfsmodus](../images/wearos/tiles/tile_running_mode.png)
+
+De [bedrijfsmodi](#aaps-screens-running-mode) waarnaar je vanuit de huidige modus kunt overschakelen, met dezelfde pictogrammen als op de telefoon: gesloten loop, stop bij laag, open loop, loop deactiveren, loop onderbreken en verbinding met de pomp verbreken, of hervatten en opnieuw verbinden als een van die modi loopt. **Onderbreek loop** en **Verbreek verbinding met de pomp** vragen eerst om een duur. De telefoon bepaalt welke modi worden aangeboden; het horloge toont de eerste vier en laat **Loop deactiveren** weg als **Onderbreek loop** in de lijst staat.
+
+### Tegel Gebruikersactie
+
+![Tegel Gebruikersactie](../images/wearos/tiles/tile_user_action.png)
+
+Eén knop voor elke [automatisering](#automations-automation-triggers) op de telefoon met als trigger **Gebruikersactie**. Een tik vraagt je om te bevestigen, daarna voert de telefoon de acties van de automatisering uit. De knoppen hebben de naam van de automatiseringen, dus geef ze korte namen. Op het horloge is niets in te stellen.
+
+### Tegel BG Grafiek
+
+![Tegel BG Grafiek](../images/wearos/tiles/tile_bg_graph.png)
+
+De glucosewaarde met pijl, delta en leeftijd, daaronder IOB, COB, basaalstand en streefdoel, en de BG-grafiek met voorspellingen, bolussen, koolhydraten en SMB's. Twee instellingen op het horloge: **Tijdsinterval** (1, 3 of 6 uur) en **Tik actie**, die de volledige **BG Grafiek**, het **Hoofdmenu** of het scherm **Loop status** opent.
+
+![Het scherm BG Grafiek](../images/wearos/bg_graph.png)
+
+![Instellingen van de tegel BG Grafiek: Tijdsinterval en Tik actie](../images/wearos/tiles/tile_settings_bg_graph.png)
+
+## Altijd aan
+
+Deze en de volgende paragraaf gelden voor de klassieke **AAPS**-watchfaces op Wear OS 5 en ouder. Op Wear OS 6 heeft de **Wijzerplaat complicaties** een eigen altijd-aan-weergave, zie [de watchface die AAPS installeert](#wearos-aaps-v4-watchface).
+
+Een lange batterijduur is een uitdaging voor Android Wear OS smartwatches. Sommige smartwatches halen tot 30 uur voordat ze weer moeten opladen. Voor de beste energiebesparing moet het scherm uit staan als je het niet gebruikt. De meeste horloges ondersteunen een scherm dat “altijd aan” staat.
+
+Sinds AAPS versie 3 kunnen we in de altijd-aan-modus “Versimpel interface” gebruiken. Deze interface toont alleen de bloedglucose, de richting en de tijd. Deze interface is zuinig: hij wordt minder vaak bijgewerkt, toont minder informatie en zet minder pixels aan, om energie te sparen op OLED-schermen.
+
+De vereenvoudigde interface is beschikbaar voor de watchfaces Digital Style en Custom. De vereenvoudigde interface is optioneel en stel je in via de instellingen van de watchface (druk lang op de watchface en tik op “bewerken” of het tandwielpictogram). Kies de instelling “Versimpel interface” en zet die op “Altijd Aan modus” of “Altijd Aan en Opladen”.
+
+### Nachtmodus
+
+Tijdens het opladen zou het handig zijn als het scherm ’s nachts “altijd aan” kan blijven en je bloedglucose toont. Maar de standaard watchfaces zijn te fel en tonen te veel informatie, en de details zijn moeilijk te lezen met slaperige ogen. Daarom hebben we een optie toegevoegd waarmee de watchface de interface alleen tijdens het opladen versimpelt, als dat in de configuratie is ingesteld.
+
+De vereenvoudigde interface is beschikbaar voor de watchfaces Digital Style en Custom. De vereenvoudigde interface is optioneel en stel je in via de instellingen van de watchface (druk lang op de watchface en tik op “bewerken” of het tandwielpictogram). Kies de instelling “Versimpel interface” en zet die op “Tijdens Opladen” of “Altijd Aan en Opladen”.
+
+Met de Android-ontwikkelaarsopties blijft je horloge wakker tijdens het opladen. Zie de [officiële documentatie](https://developer.android.com/training/wearables/get-started/debugging) om de ontwikkelaarsopties beschikbaar te maken. Zet “Stay awake when charging” (wakker blijven tijdens opladen) op “aan” in de ontwikkelaarsopties.
+
+Let op: niet alle schermen kunnen goed tegen altijd aan. Het kan inbranden van het scherm veroorzaken, vooral bij oudere OLED-schermen. Horloges dimmen het scherm meestal om inbranden te voorkomen; kijk voor advies in je handleiding, bij de fabrikant of op internet.
+
+![Watchface op het nachtkastje](../images/wearos/Watchface_nightstand.jpg)
+
+![Vereenvoudigde interface](../images/wearos/Watchface_simplified_ui.png)
+
+(WearOsSmartwatch-phone-alarms)=
+
+## Alarmen van de telefoon op het horloge
+
+![Een alarm van de telefoon op het horloge](../images/wearos/alarm/phone_alarm_ringing.png)
+
+Het horloge toont de alarmen van de telefoon, zodat je ziet waarom de telefoon geluid maakt en je vanaf je pols kunt reageren. Het horloge trilt, en daarna elke halve minuut, vijf minuten lang, tot je reageert. Een melding toont de titel en de tekst van het alarm, met dezelfde antwoorden als de herinnering [tijd om te eten](#WearOsSmartwatch-wizard-carb-time):
+
+* **Stil**, of wegvegen: het alarm stopt, en het alarmscherm op de telefoon sluit.
+* **Demp 5 min**: het alarm stopt en gaat na vijf minuten opnieuw af, op de telefoon en op het horloge.
+
+Twee soorten alarmen komen op het horloge:
+
+* Het alarmscherm van de telefoon (pompfouten, alarmen van automatiseringen, BG-alarmen): **Stil** en **Demp 5 min**.
+* Dringende meldingen met geluid, zoals *Pomp niet beschikbaar* of een Nightscout-alarm: alleen **Stil**. De telefoon heeft daarvoor alleen **Negeren**, en ze komen vanzelf terug zolang de oorzaak blijft.
+
+De herinnering *tijd om te eten* wordt niet op deze manier verstuurd: die laat het horloge zelf afgaan.
+
+## Snelkoppeling AAPS Sluimer Alarm
+
+Het horloge [toont het alarm](#WearOsSmartwatch-phone-alarms) zelf; de snelkoppeling is een tweede manier om het met één druk stil te maken. Je kunt een snelkoppeling maken om de waarschuwingen/alarmen van AAPS te laten sluimeren. Het geluid via je horloge dempen is handig en sneller, zonder dat je je telefoon hoeft te pakken. Let op: je moet de alarmmelding op je telefoon nog steeds bekijken en er iets mee doen, maar dat kan later. Als je horloge twee knoppen heeft, kun je een knop koppelen aan het programma `AAPS Sluimer Alarm`.
+
+Om de knop op de Samsung Watch 4 te koppelen, ga je naar `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
+
+Op een watchface met complicaties doet een complicatie **App shortcut** (app-snelkoppeling), ingesteld op **AAPS Sluimer Alarm**, hetzelfde met een tik. De [andere opstelling van de Wijzerplaat complicaties](#wearos-complications-watchface-setup) gebruikt de plaats rechtsboven hiervoor.
+
+### xDrip laten sluimeren
+
+Als je xDrip gebruikt en xDrip op het horloge hebt geïnstalleerd, laat de snelkoppeling ‘AAPS Sluimer Alarm’ ook elk alarm van xDrip sluimeren.
+
+## Tips voor prestaties en batterijduur
+
+Wear OS-horloges zijn apparaten met heel weinig energie. Het formaat van het horloge bepaalt de maximale grootte (en daarmee capaciteit) van de ingebouwde batterij. Zelfs met recente ontwikkelingen zowel op hardware als software gebied, zullen Wear OS horloges nog steeds dagelijks moeten worden opgeladen.
+
+Als de batterij korter dan een dag meegaat (van ’s ochtends tot ’s avonds), zijn hier enkele tips om het probleem op te lossen.
+
+De onderdelen die de meeste batterij gebruiken zijn:
+
+* Een actief scherm met achtergrondverlichting aan (bij LED) of op volle sterkte (bij OLED)
+* Tekenen op het scherm
+* Radiocommunicatie via Bluetooth
+
+Omdat we niet kunnen inleveren op communicatie (we hebben actuele gegevens nodig) en de nieuwste gegevens willen tonen, kunnen de meeste optimalisaties worden gedaan bij de *schermtijd*:
+
+* Standaard watchfaces zijn meestal beter geoptimaliseerd dan aangepaste watchfaces uit de store.
+* Het is beter om watchfaces te gebruiken die minder gegevens tonen in de inactieve/gedimde modus.
+* Let op als je andere complicaties combineert, zoals weerwidgets van andere partijen of andere die gegevens van externe bronnen gebruiken.
+* Begin met eenvoudigere watchfaces. Voeg één complicatie per keer toe en observeer hoe ze van invloed zijn op de levensduur van de batterij.
+* Gebruik een donker thema op de watchface. Op OLED-schermen betekenen minder verlichte pixels minder stroomverbruik en minder inbranden.
+* Kijk wat beter werkt op je horloge: de standaard AAPS-watchfaces of andere watchfaces met AAPS-complicaties.
+* Kijk een paar dagen, met verschillende activiteiten. De meeste horloges activeren het display wanneer je hem naar je gezicht beweegt, bij beweging en andere gebruik-gerelateerde zaken.
+* Controleer je algemene systeeminstellingen die de prestaties beïnvloeden: meldingen, time-out van achtergrondverlichting/actief scherm, wanneer GPS aan gaat.
+* Bekijk de [lijst met geteste telefoons en horloges](#Phones-list-of-tested-phones) en [vraag de community](../GettingHelp/WhereCanIGetHelp.md) naar ervaringen van andere gebruikers en hun batterijduur.
+* **We kunnen niet garanderen dat de gegevens op de watchface of complicatie actueel zijn**. Uiteindelijk is het aan Wear OS om te beslissen wanneer een watchface of een complicatie wordt bijgewerkt. Ook als de AAPS-app om een update vraagt, kan het systeem besluiten om updates uit te stellen of te negeren om batterij te sparen. Wanneer je twijfelt en het batterijniveau van je horloge is laag - doe altijd een dubbel-check met de AAPS-app op je telefoon.
+
+(Watchfaces-troubleshooting-the-wear-app)=
+
+## Probleemoplossing voor de Wear-app
+
+Als het horloge geen of oude gegevens toont, controleer dan eerst de verbinding tussen horloge en telefoon, zie [Probleemoplossing voor de communicatie tussen AAPS-horloge en AAPS-telefoon](#wear-os-watch-phone-communication). Zie voor een horloge met Wear OS 5 ook de [algemene tips voor probleemoplossing bij Wear OS 5](#wear-os-5-troubleshooting). Een complicatie die niet wordt bijgewerkt, heeft dezelfde oorzaken als een tegel of watchface die niet wordt bijgewerkt, dus controleer die eerst.
+
+## Er zijn ook meer aangepaste AAPS-watchfaces
+
+[Hier](../ExchangeSiteCustomWatchfaces/index.md) kun je zip-bestanden downloaden met aangepaste watchfaces die andere gebruikers hebben gemaakt.
+
+## Maak je eigen watchface
+
+Als je je eigen watchface wilt maken, volg dan de [handleiding hier](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
+
+Als je een aangepaste watchface hebt gemaakt, kun je je eigen aangepaste **AAPS**-watchface met anderen delen: het zip-bestand kan met een Pull Request op GitHub worden geüpload naar de map "ExchangeSiteCustomWatchfaces". Bij het samenvoegen van de pull request haalt het documentatieteam het bestand CustomWatchface.png uit het zip-bestand en zet de bestandsnaam van het zip-bestand ervoor.
+
+(WearOsSmartwatch-complications-watchface-download)=
+
+## Maak je eigen versie van de Wijzerplaat complicaties
+
+De **Wijzerplaat complicaties** die **AAPS** op Wear OS 6 installeert (zie [de watchface die AAPS installeert](#wearos-aaps-v4-watchface)), is gemaakt met **Watch Face Studio** van Samsung. Het projectbestand kun je gratis downloaden, zodat je het naar je eigen smaak kunt aanpassen, of kunt gebruiken op een horloge met Wear OS 5 of ouder, waar **AAPS** het niet installeert:
+
+[Complications watchface (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
+
+De zip bevat vier bestanden:
+
+* `AAPS V4_0_2.wfs`: het project. Open het in [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), wijzig wat je wilt, en installeer het van daaruit op het horloge.
+* `com.watchfacestudio.aapsv4.apk`: de watchface zoals hij is, klaar om te installeren met [adb](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk` met het horloge verbonden via ADB-foutopsporing.
+* `README.txt`: de twee aanbevolen opstellingen voor complicaties, dezelfde als op de [Wear OS-pagina](#wearos-complications-watchface-setup).
+* `AAPS V4.png`: een voorbeeld.
+
+```{note}
+**Dit is geen aangepaste watchface**
+
+De zip is geen aangepaste watchface voor **Laad Watchface** in de plugin **Wear**, en de telefoon kan hem niet installeren. Hij moet worden uitgepakt en op het horloge worden geïnstalleerd met Watch Face Studio of adb, zoals hierboven.
+```

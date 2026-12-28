@@ -272,11 +272,25 @@ inga
 
 * inga. Så länge villkoren för en regel med den här åtgärden är uppfyllda kontrollerar **AAPS** inte reglerna under den i listan. Så snart villkoren inte längre är uppfyllda kontrolleras reglerna nedanför som vanligt. Lägg till den i en regel som ska gå före reglerna under den (se [ordningen för automatiseringarna](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Åtgärder:** **Kör scen**, **Aktivera scen**, **Inaktivera scen** (i gruppen **Scener**)
+**Åtgärder:** **Kör scen**, **Stoppa scen**, **Aktivera scen**, **Inaktivera scen** (i gruppen **Scener**)
 
 **Alternativ:**
 
-* välj den [scen](Scenes.md) som ska köras, aktiveras eller inaktiveras.
+* välj den [scen](Scenes.md) som ska köras, stoppas, aktiveras eller inaktiveras.
+* **Stoppa scen** avslutar den valda scenen bara om det är den scen som körs just nu. Om en annan scen körs lämnas den i fred, och regeln hoppas över så länge den valda scenen inte körs. Scenen avslutas som om du själv hade stoppat den: dess uppföljningsscen startas inte.
+* Medan en [scen](Scenes.md) körs äger den det tillfälliga målvärdet och profilen. De åtgärder som startar eller avbryter ett tillfälligt målvärde, byter profil eller ändrar procent av profil kräver då ”ingen scen körs”, om inte en åtgärd **Stoppa scen** kommer före dem i samma regel.
+
+(Automations-order-of-actions)=
+### Åtgärdernas ordning i en regel
+
+Åtgärderna i en regel körs i den ordning de står i listan. När en regel har mer än en åtgärd har varje åtgärd ett handtag: håll fingret på det och dra åtgärden uppåt eller nedåt.
+
+Ordningen har betydelse för de **Förutsättningar** som **AAPS** lägger till i en regel. En tidigare åtgärd kan avsluta det som en senare åtgärd behöver ha avslutat:
+
+* *Avbryt tillfälligt målvärde*, sedan *Starta tillfälligt målvärde*: regeln körs även medan ett tillfälligt målvärde pågår, eftersom den första åtgärden avslutar det.
+* *Stoppa scen*, sedan *Kör scen* (eller en åtgärd för tillfälligt målvärde eller profil): regeln körs även medan den första scenen körs. På så sätt kan en enda regel byta scen.
+
+Förutsättningarna som visas under regeln följer med vid varje flytt. Varje förutsättning kontrolleras igen precis innan dess åtgärd körs. Om en tidigare åtgärd inte klarade det som behövdes stannar regeln där, och [loggen för Automation](#Automations-automation-logs) talar om varför, till exempel *Stoppad, inte sant nu: Tillfälligt målvärde finns inte*.
 
 När ‘Åtgärden’ har lagts till måste du ändra standardvärdena till de värden du vill ha. Klicka på standardvärdena och justera dem.
 
@@ -366,6 +380,8 @@ Skärmbilder som visar utlösarna för Automation:
 
 Obs! Exporten loggas i Careportal
 
+Åtgärden väntar tills exporten har nått alla platser du har valt (lokalt, molnlagring eller båda). Om en plats misslyckas, misslyckas åtgärden och meddelandet talar om vilken, till exempel ”*Inställningarna exporterades lokalt, men exporten till molnlagring MISSLYCKADES!*”.
+
 ### Automatisk export: Podaktivering (endast pod-pumpar)
 
 Skärmbilder som visar utlösarna för Automation:
@@ -377,6 +393,7 @@ Skärmbilder som visar utlösarna för Automation:
 Obs! Exporten loggas i Careportal. Obs! Automation utlöses **inte alls** om du inte har gjort en manuell export av inställningarna tidigare. Se [Inställningar → Underhåll](#preferences-maintenance-settings) för hur du aktiverar automatisk export av inställningar på rätt sätt.
 
 
+(Automations-automation-logs)=
 ## Logg för Automation
 
 **AAPS** visar en logg över de senaste händelserna för **Automation** längst ned på skärmen **Automation**, under reglerna. Använd den för att kontrollera att dina regler utlöstes när du väntade dig det.

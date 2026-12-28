@@ -22,9 +22,11 @@ Vérifiez que `Automatic Calibration` (7) est désactivé. Si la case `Automatic
 
 Appuyez sur `Extra Options`(8)
 
-    {admonition} Avertissement de sécurité
-    :class: warning
-    Vous devez désactiver "Upload treatments" dans xDrip, sinon les traitements peuvent être doublés dans Nightscout et dans AAPSClient, ce qui y fausse les GA et l'IA.
+```{warning}
+**Avertissement de sécurité**
+
+Vous devez désactiver "Upload treatments" dans xDrip, sinon les traitements peuvent être doublés dans Nightscout et dans AAPSClient, ce qui y fausse les GA et l'IA. 
+```
 
 Désactivez `Upload treatments`(9) et assurez-vous de **NE PAS** utiliser `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Suivez les instructions :
 
 - Démarrez le capteur dans xDrip.
     
-        {admonition} Avertissement de sécurité
-        :class: warning
-        N'utilisez pas les données du capteur avant la fin de la période de préchauffage d'une heure : les valeurs peuvent être extrêmement élevées et entraîner de mauvaises décisions dans AAPS.
+    ```{warning}
+    **Avertissement de sécurité**
+    
+    N'utilisez pas les données du capteur avant la fin de la période de préchauffage d'une heure : les valeurs peuvent être extrêmement élevées et entraîner de mauvaises décisions dans AAPS.  
+    ```
     
     → Menu hamburger (1) → Start sensor (2) → Start sensor (3) → Indiquez l'heure exacte à laquelle vous l'avez démarré avec le lecteur ou l'application du fabricant. Si vous ne l'avez pas démarré aujourd'hui, répondez « Not Today » (4).
 

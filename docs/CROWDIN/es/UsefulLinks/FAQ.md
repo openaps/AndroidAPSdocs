@@ -46,7 +46,7 @@ Si usas la app de AAPS del reloj para dar bolos o cambiar ajustes, cada solicitu
 
 Si te quitas la bomba para ducharte, bañarte, nadar, hacer deporte u otras actividades, debes decirle a AAPS que no se está administrando insulina, para que la IOB sea correcta.
 
-Puedes desconectar la bomba con el [icono del lazo](#AapsScreens-loop-status) en la pantalla principal de AAPS: púlsalo y elige **Desconectar bomba** con la duración que necesites. Si la actividad dura más de lo previsto, pulsa el icono otra vez y elige una nueva duración: no hace falta volver a conectar antes. Consulta [Desconectar la bomba para ducharte o hacer actividad](#pumps-cannulas-disconnecting) para saber cómo evitar la falta de insulina durante desconexiones largas.
+La bomba se puede desconectar desde el [modo de funcionamiento](#AapsScreens-loop-status) de la pantalla principal de AAPS: toca el círculo de glucosa y selecciona **Desconectar bomba** con la duración que necesites. Si la actividad dura más de lo previsto, vuelve a tocarlo y elige una duración nueva: no hace falta volver a conectar antes. Consulta [Desconectar la bomba para ducharte o hacer actividad](#pumps-cannulas-disconnecting) para saber cómo evitar la falta de insulina durante desconexiones largas.
 
 #### Recomendaciones que no se basan en una sola lectura del MCG
 
@@ -62,7 +62,9 @@ Hay varios blogs con buenos consejos que te ayudan a entender los aspectos prác
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archived copy)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### ¿Qué material de emergencia se recomienda llevar?
 
@@ -304,9 +306,11 @@ Si no se alcanza la bomba a tiempo, no cambia nada: revisa la conexión con la b
 
 Esto solo restablece la contraseña maestra. Las contraseñas o PIN de ajustes, de la aplicación o de bolo no se restablecen, pero siempre puedes usar la contraseña maestra en su lugar.
 
-    {admonition} Archivos de ajustes antiguos
-    :class: warning
-    Los archivos de ajustes exportados con la contraseña maestra antigua solo se pueden importar con esa contraseña antigua.
+```{warning}
+**Archivos de ajustes antiguos**
+
+Los archivos de ajustes exportados con la contraseña maestra antigua solo se pueden importar con esa contraseña antigua.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ El indicador de aviso rojo en el acceso directo de la fuente de glucosa es una f
 
 Un indicador de aviso rojo en el acceso directo de la fuente de glucosa en la barra inferior (el triángulo rojo de versiones antiguas) significa que tienes valores de glucosa duplicados y AAPS no puede calcular los deltas con precisión. El lazo cerrado pasa al modo **Suspensión por glucosa baja (LGS)**: sigue reduciendo o suspendiendo tu basal para protegerte de las bajadas, pero no da insulina de corrección. Tienes que borrar un valor de glucosa de cada valor duplicado para quitar el aviso. Toca el acceso directo para abrir tu [pantalla de la fuente de glucosa](#aaps-screens-bg-source): el duplicado aparece marcado en rojo. Mantén pulsada una línea que quieras borrar, marca una de cada línea duplicada y toca el icono de la papelera. Puede que tengas que restablecer las bases de datos de AAPS si hay demasiados valores de glucosa duplicados. En este caso también perderás las estadísticas, la IOB, los COB y el perfil seleccionado.
 
-Cuando el aviso desaparece, AAPS no vuelve solo a **Lazo cerrado**. Pulsa el icono del lazo en la pantalla principal y elige de nuevo **Lazo cerrado**.
+Cuando el aviso desaparece, AAPS no vuelve solo a **Lazo cerrado**. Toca el círculo de glucosa en la pantalla principal y vuelve a seleccionar **Lazo cerrado**.
 
 Posible origen del problema: xDrip y/o NS rellenan valores de glucosa pasados (backfilling).
 

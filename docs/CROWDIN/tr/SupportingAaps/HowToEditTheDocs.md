@@ -156,7 +156,9 @@ Görseller İngilizce dilin images klasöründe bulunur ve Crowdin tarafından d
 
 Şu anda görselleri çevirmiyoruz: İngilizce bilmeyen okurların da anlayabilmesi için görsellerde **mümkün olan en az metin** bulunmalıdır.
 
-(make-a-PR-image-size)= Görseller için makul bir boyut kullanın. Görseller bilgisayarda, tablette ve telefonda okunabilir olmalıdır.
+(make-a-PR-image-size)=
+
+Görseller için makul bir boyut kullanın. Görseller bilgisayarda, tablette ve telefonda okunabilir olmalıdır.
 
 - Web sayfalarından alınan ekran görüntüleri en fazla **1050 piksel genişliğinde** olmalıdır.
 - Süreç akış diyagramları en fazla **1050 piksel genişliğinde** olmalıdır.
@@ -191,6 +193,8 @@ Bu nedenle referansa önce dosya adıyla, ardından seçtiğiniz referans adıyl
 
 Yalnızca küçük harf kullanın ve kelimeleri kısa çizgiyle ayırın.
 
+Adlandırılmış referanstan sonra boş bir satır bırakın. Boş satır olmazsa Crowdin referansı sonraki satırla birleştirebilir ve bağlantı çevrilmiş sayfalarda çalışmaz. Aynı yerde iki referansa ihtiyacınız varsa, onların arasına da boş bir satır koyun.
+
 Ardından yazdığınız metinde bu referansa aşağıdaki türde bir bağlantıyla bağlantı verin.
 
 - Adlandırılmış satır içi referanslara dahili bağlantılar: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
@@ -203,44 +207,60 @@ Ayrıca ayrıntılı bilgiler için katlanabilir notlar ekleyebilirsiniz; böyle
 
 #### Notlar
 
-    ```{admonition} Not başlığı
-    :class: note
+Bir notu şöyle yazın:
+
+    ```{note}
+    **Not başlığı**
+    
     Bu bir nottur.
     ```
     
 
-```{admonition} Not başlığı :class: note Bu bir nottur.
+Şöyle görünür:
 
-    <br />#### Uyarılar
-    
-    ````
-    ```{admonition} Uyarı
-    :class: warning
-    Bu bir uyarıdır.
-    
+```{note}
+**Not başlığı**
 
-    ```{admonition} Uyarı başlığı
-    :class: warning
+Bu bir nottur.
+```
+
+#### Uyarılar
+
+Bir uyarıyı şöyle yazın:
+
+    ```{warning}
+    **Uyarı başlığı**
+    
     Bu bir uyarıdır.
     ```
     
-    #### Katlanabilir notlar
-    
-    
 
-    {admonition} ilgilenen okurlar için daha ayrıntılı bilgiler
+Şöyle görünür:
+
+```{warning}
+**Uyarı başlığı**
+
+Bu bir uyarıdır.
+```
+
+`{tip}`, `{important}` ve `{danger}` da kullanabilirsiniz.
+
+Başlığı ters tırnak işaretlerinin bulunduğu satıra değil, kutunun içindeki ilk satıra kalın olarak yazın. Bazı eski sayfalarda Crowdin, başlığı ters tırnak işaretlerinin yanında olan bir kutuyu bozar ve çevrilmiş sayfanın düzeni kaybolur.
+
+#### Katlanabilir notlar
+
+Katlanabilir bir notu şöyle yazın:
+
+    ```{admonition} ilgilenen okurlar için daha ayrıntılı bilgiler
     :class: dropdown
     
     Bu not kutusu katlanmıştır,
     yani buraya daha uzun içerik ekleyebilirsiniz,
     ve bu içerik sayfada çok fazla yer kaplamaz.
+    ```
     
 
-````
-
-```{admonition} ilgilenen okurlar için daha ayrıntılı bilgiler :class: dropdown Bu not kutusu katlanmıştır, yani buraya daha uzun içerik ekleyebilirsiniz, ve bu içerik sayfada çok fazla yer kaplamaz.
-
-```
+Daha eski bir sayfada, sonrasında çevrilmiş sayfayı kontrol etmeden katlanabilir not kullanmayın.
 
 ## Tablolar
 

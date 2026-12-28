@@ -92,20 +92,25 @@ La pantalla tiene tres partes:
 
 Al elegir una tarjeta de preajuste, su **objetivo** y su **duración** se cargan en el editor.
 
-```{admonition} Preajustes incluidos y preajustes propios :class: note Los preajustes incluidos — **Comiendo Pronto**, **Actividad** e **Hipo** — siempre existen y **no se pueden borrar** (aunque sí puedes cambiar sus valores y guardarlos). Los preajustes que creas tú son **propios** y puedes editarlos o borrarlos libremente.
+```{note}
+**Preajustes incluidos y preajustes propios**
 
-    <br />### Activar un objetivo temporal
-    
-    Desliza hasta el preajuste que quieres (sus valores se cargan en el editor), si quieres ajusta el **objetivo**/la **duración** en el editor y luego toca **▶ Activar**. Una confirmación muestra el objetivo, la duración y el motivo exactos antes de que empiece nada:
-    
-    ![Confirmación de la activación](../images/v4/TempTarget/TempTarget8.png)
-    
-    Después de confirmar, el objetivo temporal empieza de inmediato (o a la hora de **Activación** elegida) y dura la **duración** indicada.
-    
-    ```{admonition} Editar los números es solo para una vez — no cambia el preajuste
-    :class: important
-    El **objetivo** y la **duración** del editor son los valores que **Activar** usará *ahora mismo*. Si los cambias, ese cambio es **temporal**: solo se aplica a esta activación y **no modifica el preajuste guardado**. Así puedes «ajustar y activar» un OT de una sola vez (por ejemplo, activar *Actividad* hoy con un objetivo un poco distinto) sin cambiar el preajuste para siempre.
-    
+Los preajustes incluidos — **Comiendo Pronto**, **Actividad** e **Hipo** — siempre existen y **no se pueden borrar** (aunque sí puedes cambiar sus valores y guardarlos). Los preajustes que creas tú son **propios** y puedes editarlos o borrarlos libremente.
+```
+
+### Activar un objetivo temporal
+
+Desliza hasta el preajuste que quieres (sus valores se cargan en el editor), si quieres ajusta el **objetivo**/la **duración** en el editor y luego toca **▶ Activar**. Una confirmación muestra el objetivo, la duración y el motivo exactos antes de que empiece nada:
+
+![Confirmación de la activación](../images/v4/TempTarget/TempTarget8.png)
+
+Después de confirmar, el objetivo temporal empieza de inmediato (o a la hora de **Activación** elegida) y dura la **duración** indicada.
+
+```{important}
+**Editar los números es solo para una vez — no cambia el preajuste**
+
+El **objetivo** y la **duración** del editor son los valores que **Activar** usará *ahora mismo*. Si los cambias, ese cambio es **temporal**: solo se aplica a esta activación y **no modifica el preajuste guardado**. Así puedes «ajustar y activar» un OT de una sola vez (por ejemplo, activar *Actividad* hoy con un objetivo un poco distinto) sin cambiar el preajuste para siempre.
+```
 
 ### Guardar cambios en un preajuste
 
@@ -135,10 +140,12 @@ También puedes poner un objetivo temporal sin abrir esta pantalla:
 
 - con los **interruptores de OT del diálogo Carbohidratos** — consulta [más abajo](#TempTargets-carbs-dialog),
 - con un **botón de preajuste en la [barra de Lanzamiento rápido](QuickLaunch.md)** — la categoría *Ajustes de objetivos temporales* en *Configurar Lanzamiento Rápido* ofrece un botón de un toque para cada uno de tus preajustes,
-- desde un **reloj Wear OS** (el elemento de menú / mosaico **Objetivo temporal**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - desde un **cliente** emparejado — consulta [Control máster ↔ cliente](../RemoteFeatures/ClientMasterControl.md),
 - como parte de una **[escena](Scenes.md)** (la acción *Objetivo temporal*), o
 - desde una regla de **Automatización** (*Iniciar objetivo temporal* / *Detener objetivo temporal*).
+
+Mientras una [escena](Scenes.md) está en marcha, el objetivo temporal es de la escena: un objetivo temporal nuevo se rechaza por todas estas vías, salvo un objetivo temporal **Hipo**. Cambia el objetivo en la escena: consulta [Lo que no puedes cambiar mientras una escena está en marcha](#scenes-locks).
 
 * * *
 
@@ -152,13 +159,17 @@ La forma más rápida es tocar el **chip del objetivo** en la pantalla principal
 
 Así se abre la pantalla **Objetivo temporal** descrita arriba — desliza hasta un preajuste y toca **▶ Activar**. A la misma pantalla también se llega con **Administrar** → **Objetivo temporal**.
 
-(TempTargets-carbs-dialog)= Al introducir carbohidratos no hace falta abrir la pantalla **Objetivo temporal**: el **diálogo Carbohidratos** (**Tratamientos** → **Carbohidratos**) tiene arriba los interruptores **Iniciar OT Hipo**, **Iniciar OT Comiendo Pronto** e **Iniciar OT Actividad**. Activa uno y el preajuste correspondiente se activa junto con la entrada de carbohidratos:
+(TempTargets-carbs-dialog)=
+
+Al introducir carbohidratos no hace falta abrir la pantalla **Objetivo temporal**: el **diálogo Carbohidratos** (**Tratamientos** → **Carbohidratos**) tiene arriba los interruptores **Iniciar OT Hipo**, **Iniciar OT Comiendo Pronto** e **Iniciar OT Actividad**. Activa uno y el preajuste correspondiente se activa junto con la entrada de carbohidratos:
 
 ![Interruptores de OT en el diálogo Carbohidratos](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} OT Hipo automático
-    :class: note
-    Si abres el **diálogo Carbohidratos** cuando tu glucosa está por debajo de 72 mg/dl (4 mmol/l), **AAPS** marca por ti el interruptor **Iniciar OT Hipo** (salvo que ya esté en marcha un objetivo temporal más alto con más tiempo restante).
+```{note}
+**OT Hipo automático**
+
+Si abres el **diálogo Carbohidratos** cuando tu glucosa está por debajo de 72 mg/dl (4 mmol/l), **AAPS** marca por ti el interruptor **Iniciar OT Hipo** (salvo que ya esté en marcha un objetivo temporal más alto con más tiempo restante).
+```
 
 (TempTargets-change-preset-defaults)=
 

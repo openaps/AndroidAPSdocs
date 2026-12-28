@@ -46,7 +46,7 @@ Bolus vermek veya ayarları değiştirmek için AAPS saat uygulamasını kullan�
 
 Duş almak, banyo yapmak, yüzmek, spor yapmak veya diğer etkinlikler için pompanızı çıkarırsanız, AAPS'e AİNS'i doğru tutmak için insülin verilmediğini bildirmelisiniz.
 
-Pompanın bağlantısı, AAPS ana ekranındaki [döngü simgesi](#AapsScreens-loop-status) ile kesilebilir: simgeye basın ve ihtiyacınız olan süreyle **Pompa bağlantısını kes**'i seçin. Etkinlik planlanandan uzun sürerse simgeye tekrar basın ve yeni bir süre seçin: önce yeniden bağlanmanız gerekmez. Uzun süreli bağlantı kesintilerinde insülin eksikliğini nasıl önleyeceğinizi öğrenmek için [Duş veya etkinlik için pompanın bağlantısını kesme](#pumps-cannulas-disconnecting) bölümüne bakın.
+Pompanın bağlantısı AAPS ana ekranındaki [çalışma modundan](#AapsScreens-loop-status) kesilebilir: KŞ dairesine dokunun ve ihtiyacınız olan süreyle **Pompa bağlantısını kes** seçeneğini seçin. Aktivite planlanandan uzun sürerse yeniden dokunun ve yeni bir süre seçin: önce yeniden bağlamanız gerekmez. Uzun süreli bağlantı kesintilerinde insülin eksikliğini nasıl önleyeceğinizi öğrenmek için [Duş veya etkinlik için pompanın bağlantısını kesme](#pumps-cannulas-disconnecting) bölümüne bakın.
 
 #### Öneriler tek bir CGM değerine dayanmaz
 
@@ -62,7 +62,9 @@ Döngünün pratik yönlerini anlamanıza yardımcı olacak iyi ipuçları içer
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arşiv kopyası)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Yanımda hangi acil durum ekipmanını bulundurmam önerilir?
 
@@ -304,9 +306,11 @@ Pompaya zamanında ulaşılamazsa hiçbir şey değişmez: pompa bağlantısın�
 
 Bu yalnızca ana parolayı sıfırlar. Ayar, uygulama veya bolus parolası ya da PIN'i sıfırlanmaz, ancak bunların yerine her zaman ana parolayı kullanabilirsiniz.
 
-    {admonition} Eski ayar dosyaları
-    :class: warning
-    Eski ana parolayla dışa aktarılan ayar dosyaları yalnızca o eski parolayla içe aktarılabilir.
+```{warning}
+**Eski ayar dosyaları**
+
+Eski ana parolayla dışa aktarılan ayar dosyaları yalnızca o eski parolayla içe aktarılabilir.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ KŞ kaynağı kısayolundaki kırmızı uyarı rozeti, AAPS'teki bir güvenlik �
 
 Alt çubuktaki KŞ kaynağı kısayolunda kırmızı bir uyarı rozeti (eski sürümlerdeki kırmızı üçgen), yinelenen KŞ değerleriniz olduğu ve AAPS'in deltaları doğru hesaplayamadığı anlamına gelir. Kapalı döngü **Düşük Glikoz Duraklatma (LGS)** moduna geçer: sizi düşük şekere karşı korumak için bazalınızı yine azaltır veya durdurur, ama düzeltme insülini vermez. Uyarıyı kaldırmak için yinelenen her değerden bir KŞ'yi silmeniz gerekir. [KŞ kaynağı ekranınızı](#aaps-screens-bg-source) açmak için kısayola dokunun: yinelenen değer kırmızıyla vurgulanır. Silmek istediğiniz bir satıra uzun basın, iki kez görünen her satırdan birini işaretleyin ve çöp kutusu simgesine dokunun. Çok fazla çift KŞ varsa AAPS veritabanını sıfırlamanız gerekebilir. Bu durumda istatistikleri, AİNS'i, AKRB'yi ve seçili profili de kaybedersiniz.
 
-Uyarı kalktıktan sonra AAPS kendiliğinden **Kapalı Döngü**'ye geri dönmez. Ana ekrandaki döngü simgesine basın ve yeniden **Kapalı Döngü**'yü seçin.
+Uyarı kalktıktan sonra AAPS kendiliğinden **Kapalı Döngü**'ye geri dönmez. Ana ekrandaki KŞ dairesine dokunun ve yeniden **Kapalı Döngü** seçin.
 
 Sorunun olası kaynağı: xDrip ve/veya NS'nin KŞ değerlerini geriye dönük doldurması (backfill).
 

@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Der Startbildschirm
 
@@ -19,27 +21,36 @@ Wenn Du **AAPS** öffnest, ist dies die erste Ansicht. Sie enthält die meisten 
 * Die **Suchleiste** findet Einstellungen, Dialoge und Dokumentation – fang einfach an zu tippen (siehe [Globale Suche](../DailyLifeWithAaps/GlobalSearch.md)).
 * Das Symbol **Einstellungen** (Zahnrad) rechts öffnet alle [Einstellungen](../SettingUpAaps/Preferences.md).
 
-Auf einem hochkant gehaltenen Smartphone ist die obere Leiste zu sehen, wenn **AAPS** startet. Danach blendet sie sich aus, damit mehr Platz für Deinen BZ und die Diagramme bleibt:
+Die obere Leiste ist zu sehen, wenn **AAPS** startet. Danach wird sie ausgeblendet, damit mehr Platz für Deinen BZ und die Diagramme bleibt:
 
 * **Nach unten ziehen** am oberen Bildschirmrand zeigt sie wieder an, **nach oben schieben** blendet sie aus. Sie bleibt sichtbar, solange eine Suche geöffnet ist.
-* Solange sie ausgeblendet ist, bleibt eine kleine **Menü**-Schaltfläche (☰) links in der Versionszeile über dem BZ-Kreis. Tippe darauf, um das Menü zu öffnen: Die obere Leiste kommt hinter dem Menü zurück, sodass Suche und Einstellungen da sind, wenn Du es schließt.
+* Solange sie ausgeblendet ist, bleibt links von der Profil-Pille ein kleiner **Menü**-Knopf (☰) und rechts von ihr ein kleiner **Einstellungen**-Knopf (Zahnrad). Tippe auf den Menü-Knopf, um das Menü zu öffnen: Die obere Leiste erscheint wieder hinter dem Menü. So ist die Suche da, wenn Du das Menü schließt.
 * Das Menü öffnet sich nur über die Menü-Schaltfläche. Wischen vom linken Bildschirmrand öffnet es nicht. So kannst Du das Diagramm in der Zeit zurückziehen, ohne das Menü versehentlich zu öffnen.
 
-Auf einem hochkant gehaltenen Smartphone bleiben Dein BZ, die Chips daneben, die [AAPSClient](../RemoteFeatures/AapsClient.md)-Statuskarte und die [Statusanzeige](#aaps-screens-status-lights) oben auf dem Bildschirm. Nur die Diagramme scrollen darunter.
+Auf einem hochkant gehaltenen Smartphone bleiben Dein BZ, die Werte daneben, die [AAPSClient](../RemoteFeatures/AapsClient.md)-Statuskarte und die [Statusanzeigen](#aaps-screens-status-lights) oben auf dem Bildschirm. Nur die Diagramme scrollen darunter.
 
-Im Querformat oder in einem kleinen Fenster (geteilter Bildschirm) blenden sich die Leisten nach einer Weile von selbst aus. Ziehe oben nach unten, um sie anzuzeigen, oder tippe auf die kleine Menü-Schaltfläche oben links in der BZ-Spalte.
+Im Querformat oder in einem kleinen Fenster (geteilter Bildschirm) wird auch die obere Leiste nach einer Weile von selbst ausgeblendet. Ziehe oben in einer Spalte nach unten, um sie wieder anzuzeigen.
 
 (aaps-screens-profile--target)=
 
 ### Abschnitt B - Statusbereich
 
+Der Statusbereich ist der obere Teil des Startbildschirms:
+
+* Die **Profil-Pille** ganz oben zeigt den [AAPS-Modus](#AapsScreens-loop-status) und Dein [aktuelles Profil](#aaps-screens-current-profile).
+* Der **BZ-Kreis** zeigt Deinen letzten BZ-Wert. Um seine linke Seite ist der AAPS-Modus gezeichnet.
+* Neben dem BZ stehen **IOB** und **COB** als große Zahlen.
+* Darunter zeigen kleinere Chips, was der Loop gerade mit dem [Insulin jetzt](#aaps-screens-iob-cob-basal-sens) macht, das [Ziel](#aaps-screens-target) und die [Empfindlichkeit](#aaps-screens-iob-cob-basal-sens).
+
+Auf einem schmalen Bildschirm oder mit großer Systemschrift rücken IOB, COB und die Chips unter den BZ-Kreis. Die Chips behalten immer ihren ganzen Text: Wenn sie nicht neben den BZ passen, rücken sie in die Zeile darunter.
+
 #### Aktueller Blutzucker
 
-Der letzte Glukosewert Deines CGM wird im großen Kreis links angezeigt, zusammen mit der Differenz zum vorherigen Wert (Delta) und dem Alter des Werts.
+Der letzte Glukosewert Deines CGM wird im großen Kreis links angezeigt, zusammen mit der Differenz zum vorherigen Wert (Delta) und dem Alter des Werts. Wenn der Messwert zu alt ist, ist der BZ-Wert durchgestrichen.
+
+Der Ring um den Wert zeigt den Trend: Er läuft in der Richtung, in die sich der BZ bewegt, zu einer Spitze aus. Ein schneller Anstieg oder Abfall (Doppel- oder Dreifachpfeil) wird mit zwei Linien gezeichnet.
 
 Wenn ein neuer Wert ankommt, wächst ein dünner grauer Ring im BZ-Ring von oben im Uhrzeigersinn, während **AAPS** rechnet. Wenn er vollständig ist, sind IOB, COB und die Vorhersagen mit diesem Wert auf dem aktuellen Stand.
-
-Die Chips neben dem BZ-Kreis haben keinen farbigen Hintergrund: Der Zustand wird durch das Symbol und den Text gezeigt. Ein Chip mit einer Endzeit (ein temporärer Betriebsmodus, ein Profilwechsel, ein temporäres Ziel, eine temporäre Basalrate) bekommt eine blasse Spur, und mit der Zeit wächst ein dunklerer Farbton darüber, wie bei einem Fortschrittsbalken. Nur ein Problem wird auf farbigem Hintergrund gezeigt: kein Profil, ein pausierter Loop oder eine getrennte Pumpe.
 
 Die Farbe des Glukosewertes zeigt wie sich der Wert zum definierten [Zielbereich](#Preferences-range-for-visualization) verhält.
 
@@ -49,24 +60,47 @@ Die Farbe des Glukosewertes zeigt wie sich der Wert zum definierten [Zielbereich
 
 ![BG circle in range, green](../images/main/Home_Delta.png) ![BG circle above range, yellow](../images/main/Home_Delta_high.png) ![BG circle below range, red](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Loop Status
 
 ![Loop Status](../images/main/main_loop_status.png)
 
-Neben dem BZ-Kreis zeigt ein Symbol den AAPS-Modus des Loops an (im Bild von oben nach unten):
+Der AAPS-Modus des Loops wird an zwei Stellen angezeigt:
 
-1. Grüner Kreis = [Closed Loop](#KeyAapsFeatures-ClosedLoop), Loop läuft
-2. Violetter Kreis mit gepunkteter Linie = [Low Glucose Suspend (LGS)](#KeyAapsFeatures-LGS) (dt. Abschalten vor Niedrig)
-3. Blauer Kreis mit gepunkteter Linie = [Open Loop](#KeyAapsFeatures-OpenLoop)
-4. Roter Kreis mit Kreuz = Loop deaktiviert (dauerhaft außer Betrieb)
-5. Rotes Pause-Symbol = Loop pausiert (vorübergehend angehalten, Basalinsulin wird aber abgegeben) - die verbleibende Zeit wird neben dem Symbol angezeigt
-6. Grauer Kreis mit Stecker = Pumpe getrennt (vorübergehend gar keine Insulinabgabe) - die verbleibende Zeit wird neben dem Symbol angezeigt
+* **Um den BZ-Kreis**: Ein Pfeil aus Strichen läuft an der linken Seite des Kreises nach oben, in der Farbe des Modus. Wenn der Loop nicht läuft (pausiert, Pumpe getrennt oder deaktiviert), ersetzt ein Pausenzeichen die Pfeilspitze. Während **AAPS** nach einem neuen Messwert rechnet, wandert ein Licht den Pfeil entlang.
+* **Am Anfang der Profil-Pille**: Im [Closed Loop](#KeyAapsFeatures-ClosedLoop) zeigt die Pille nur Dein Profil, weil der BZ-Kreis den Loop schon zeigt. In jedem anderen Modus siehst Du den Namen des Modus, seine Restzeit, falls er eine hat, und eine [Szenen](../DailyLifeWithAaps/Scenes.md)-Markierung, falls eine Szene ihn gestartet hat. Ein pausierter Loop oder eine getrennte Pumpe wird auf farbigem Hintergrund angezeigt.
 
-Wenn [SMB](#Open-APS-features-super-micro-bolus-smb) eingeschaltet ist, wird ein kleines blaues Dreieck an der Ecke des Betriebsmodus-Symbols gezeichnet.
+Die Farben der AAPS-Modi:
 
-Tippe auf das Symbol, um den Loop-Dialog zu öffnen. Was der Dialog anbietet, hängt vom aktuellen Zustand ab:
+1. Grün = [Closed Loop](#KeyAapsFeatures-ClosedLoop), Loop läuft
+2. Lila = [Unterbrechung bei niedrigem BZ (LGS)](#KeyAapsFeatures-LGS)
+3. Blau = [Open Loop](#KeyAapsFeatures-OpenLoop)
+4. Rot = Loop deaktiviert (dauerhaft außer Betrieb)
+5. Rot, mit Pausenzeichen = Loop pausiert (vorübergehend angehalten, aber Basalinsulin wird abgegeben) - die Restzeit steht in der Pille
+6. Grau, mit Pausenzeichen = Pumpe getrennt (vorübergehend gar keine Insulinabgabe) - die Restzeit steht in der Pille
+
+(aaps-screens-smb-triangle)=
+
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Es ist dasselbe Dreieck wie bei den SMBs im Diagramm:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+
+Tippe auf den **BZ-Kreis** oder auf den AAPS-Modus am Anfang der Pille, um den Loop-Dialog zu öffnen. Was der Dialog anbietet, hängt vom aktuellen Zustand ab:
 
 * Solange der Loop **läuft** (Closed Loop, Open Loop oder LGS), kannst Du den AAPS-Modus wechseln (Closed Loop, Unterbrechung bei niedrigem BZ, Open Loop oder Loop deaktivieren), den Loop für eine gewählte Dauer **pausieren** oder die Pumpe **trennen**.
 * Ist der Loop **deaktiviert**, kannst Du ihn wieder einschalten, indem Du einen AAPS-Modus wählst, oder die Pumpe trennen.
@@ -109,41 +143,47 @@ Loop deaktiviert:
 
 ![Main screen with the loop disabled](../images/main/main_screen_loop_disabled.png)
 
-Loop pausiert – die verbleibende Zeit wird neben dem Symbol angezeigt:
+Loop pausiert — die Restzeit steht in der Pille:
 
 ![Main screen with the loop suspended](../images/main/main_screen_loop_suspended.png)
 
-Pumpe getrennt – die verbleibende Zeit wird neben dem Symbol angezeigt. Die Knöpfe für Behandlungen bleiben in der Schnellstart-Leiste. So kannst Du weiterhin mit einem Pen gegebenes Insulin oder Kohlenhydrate eintragen:
+Pumpe getrennt — die Restzeit steht in der Pille. Die Knöpfe für Behandlungen bleiben in der Schnellstart-Leiste. So kannst Du weiterhin mit einem Pen gegebenes Insulin oder Kohlenhydrate eintragen:
 
 ![Main screen with the pump disconnected](../images/main/main_screen_pump_disconnected.png)
 
 Nach jeder Auswahl ist eine Bestätigung nötig.
 
-```{admonition} Alarm: Die Pumpe hat die temporäre Null-Basalrate nicht akzeptiert :class: warning Solange die Pumpe getrennt ist, behält **AAPS** eine temporäre Basalrate von null auf der Pumpe und setzt sie erneut, wenn sie fehlt. Klappt das nach 10 Minuten immer noch nicht, löst **AAPS** einen dringenden Alarm aus: *„Die Pumpe hat die temporäre Null-Basalrate nicht akzeptiert. Möglicherweise wird weiterhin Basalinsulin abgegeben. Überprüfe die Pumpe.“* Der Alarm wiederholt sich alle 15 Minuten, bis die temporäre Basalrate von null gesetzt ist oder die Trennung endet. Wenn Du ihn siehst, prüfe Deine Pumpe: Sie gibt möglicherweise Basalinsulin ab, obwohl **AAPS** sie als getrennt anzeigt.
+```{warning}
+**Alarm: Die Pumpe hat die temporäre Null-Basalrate nicht akzeptiert**
 
-    <br />Hinweis: Welche Modi angeboten werden, hängt von Deinem Fortschritt bei den [Zielen](../SettingUpAaps/CompletingTheObjectives.md) ab – Closed Loop und LGS werden erst verfügbar, wenn Du die entsprechenden Ziele abgeschlossen hast.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### BZ-Warnzeichen
-    
-    Erkennt **AAPS** ein Problem mit den empfangenen BZ-Werten, erscheint in der unteren Leiste des Startbildschirms eine Verknüpfung zu Deiner BZ-Quelle (nach ihr benannt, zum Beispiel **xDrip+ BG**) mit einem roten Warnzeichen. Tippe darauf, um den [Bildschirm der BZ-Quelle](#aaps-screens-bg-source) zu öffnen.
-    
-    ##### Doppelte BZ-Daten
-    
-    Das rote Warnzeichen bedeutet, dass Du sofort aktiv werden solltest: Du bekommst **doppelte BZ-Daten**, die den Loop daran hindern, seine Arbeit richtig zu machen. Aus doppelten Werten kann **AAPS** den BZ-Verlauf nicht zuverlässig berechnen und korrigiert deshalb nicht mehr.
-    
-    War Dein Loop geschlossen, schaltet **AAPS** ihn in den Modus [Unterbrechung bei niedrigem BZ (LGS)](#KeyAapsFeatures-LGS): Das Loop-Symbol wird lila.
-    
-      ![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
-    
-    Tippe auf das Loop-Symbol: Die Karte **Beschränkungen** oben nennt den Grund: „BgQualityCheck: LGS-Modus wegen doppelter Werte in der BZ-Quelle“.
-    
-      ![Running mode dialog: LGS due to doubled values](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Dein Loop läuft im Modus Unterbrechung bei niedrigem BZ
-    :class: note
-    Dein Loop läuft weiter, aber nur, um Dich vor Unterzuckerungen zu schützen: **AAPS** kann Deine Basalrate weiterhin senken oder aussetzen, gibt aber kein Korrekturinsulin, bis Du das Problem behoben hast!
-    
+Solange die Pumpe getrennt ist, behält **AAPS** eine temporäre Basalrate von null auf der Pumpe und setzt sie erneut, wenn sie fehlt. Klappt das nach 10 Minuten immer noch nicht, löst **AAPS** einen dringenden Alarm aus: *„Die Pumpe hat die temporäre Null-Basalrate nicht akzeptiert. Möglicherweise wird weiterhin Basalinsulin abgegeben. Überprüfe die Pumpe.“* Der Alarm wiederholt sich alle 15 Minuten, bis die temporäre Basalrate von null gesetzt ist oder die Trennung endet. Wenn Du ihn siehst, prüfe Deine Pumpe: Sie gibt möglicherweise Basalinsulin ab, obwohl **AAPS** sie als getrennt anzeigt.
+```
+
+Hinweis: Welche Modi angeboten werden, hängt von Deinem Fortschritt bei den [Zielen](../SettingUpAaps/CompletingTheObjectives.md) ab – Closed Loop und LGS werden erst verfügbar, wenn Du die entsprechenden Ziele abgeschlossen hast.
+
+(aaps-screens-bg-warning-sign)=
+
+#### BZ-Warnzeichen
+
+Erkennt **AAPS** ein Problem mit den empfangenen BZ-Werten, erscheint in der unteren Leiste des Startbildschirms eine Verknüpfung zu Deiner BZ-Quelle (nach ihr benannt, zum Beispiel **xDrip+ BG**) mit einem roten Warnzeichen. Tippe darauf, um den [Bildschirm der BZ-Quelle](#aaps-screens-bg-source) zu öffnen.
+
+##### Doppelte BZ-Daten
+
+Das rote Warnzeichen bedeutet, dass Du sofort aktiv werden solltest: Du bekommst **doppelte BZ-Daten**, die den Loop daran hindern, seine Arbeit richtig zu machen. Aus doppelten Werten kann **AAPS** den BZ-Verlauf nicht zuverlässig berechnen und korrigiert deshalb nicht mehr.
+
+War Dein Loop geschlossen, schaltet **AAPS** ihn in den Modus [Unterbrechung bei niedrigem BZ (LGS)](#KeyAapsFeatures-LGS): Der Pfeil um den BZ-Kreis wird lila und die Pille zeigt **LGS**.
+
+![Duplicate BG data: LGS loop icon and the BG source shortcut with a red warning badge](../images/bg_warn_red.png)
+
+Tippe auf den BZ-Kreis: Die Karte **Beschränkungen** ganz oben nennt Dir den Grund: „BgQualityCheck: LGS-Modus wegen doppelter Werte in der BZ-Quelle“.
+
+![Running mode dialog: LGS due to doubled values](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Dein Loop läuft im Modus Unterbrechung bei niedrigem BZ**
+
+Dein Loop läuft weiter, aber nur, um Dich vor Unterzuckerungen zu schützen: **AAPS** kann Deine Basalrate weiterhin senken oder aussetzen, gibt aber kein Korrekturinsulin, bis Du das Problem behoben hast!
+```
 
 Du musst herausfinden, warum Du doppelte Glukosewert-Daten erhältst:
 
@@ -161,9 +201,11 @@ Wenn es jedoch viele Duplikate gibt, könnte es einfacher sein,
 * setze deine Datenbank im Wartungsmenü zurück und
 * [importiere Deine Einstellungen](../Maintenance/ExportImportSettings.md) erneut
 
-    {admonition} Schalte selbst zurück auf Closed Loop
-    :class: important
-    **AAPS** kehrt nicht von selbst zum **Closed Loop** zurück, wenn die doppelten Werte weg sind. Tippe auf dem Startbildschirm auf das Loop-Symbol und wähle wieder **Closed Loop**.
+```{important}
+**Schalte selbst zurück auf Closed Loop**
+
+**AAPS** kehrt nicht von selbst zum **Closed Loop** zurück, wenn die doppelten Werte weg sind. Tippe auf dem Startbildschirm auf den BZ-Kreis und wähle wieder **Closed Loop**.
+```
 
 ##### Gleichbleibende BZ-Daten
 
@@ -173,30 +215,36 @@ Bei manchen BZ-Quellen (Libre 1, AiDEX, Glutec, Medtronic und Quellen, die ihren
 
 Kommen die Werte in unregelmäßigen Abständen oder fehlen einige, berechnet **AAPS** aus den vorhandenen Werten 5-Minuten-Werte neu. Das passiert zum Beispiel nach einem Sensorwechsel oder bei Libre-Sensoren, deren Zeitpunkt sich alle paar Stunden um ein bis zwei Minuten verschiebt. Der Loop arbeitet weiter, und Du musst nichts tun. **AAPS** 4 zeigt dafür kein gelbes Warnzeichen mehr an.
 
+(aaps-screens-current-profile)=
+
 #### Aktuelles Profil
 
-Das aktuelle Profil wird neben dem Stern-Symbol angezeigt.
+Das aktuelle Profil steht in der Pille ganz oben, neben dem Stern-Symbol.
 
-Tippe auf den Profilnamen, um den [Profil-Bildschirm](#aaps-screens-profile) zu öffnen. Dort kannst Du die Details des Profils ansehen und [zwischen verschiedenen Profilen wechseln](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Tippe auf den Profilnamen, um den [Profil-Bildschirm](#aaps-screens-profile) zu öffnen. Dort kannst Du die Details des Profils ansehen und [zwischen verschiedenen Profilen wechseln](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Solange eine [Szene](../DailyLifeWithAaps/Scenes.md) läuft, öffnet das Tippen stattdessen das Fenster **Szenen**. Dort änderst Du den Profil-Prozentsatz der Szene (siehe [Die laufende Szene ändern](#scenes-change-running)).
 
 Um **den Prozentsatz des Profils zu ändern** (und die Dauer), tippe auf den Profilnamen und dann unten rechts im Profil-Bildschirm auf den runden Knopf **▶** (Aktivieren). In **AAPS** 3.x öffnete sich dieser Bildschirm mit einem langen Druck auf den Profilnamen. In **AAPS** 4 bewirkt ein langer Druck nichts. Schritt für Schritt: [Den Prozentsatz des Profils ändern](#ProfileSwitch-change-percentage).
 
 ![Profile with an active profile switch](../images/main/main_profile_switch.png)
 
 1. Normale Anzeige mit einer Standardprofil-Aktivierung.
-2. Profilwechsel mit einem bestimmten Prozentsatz von 90 % und einer Restdauer von 9 Minuten — das Sternsymbol wird gelb, solange ein temporärer Profilwechsel läuft, und über dem Chip wächst mit der Zeit ein dunklerer Farbton.
+2. Profilwechsel mit einem festgelegten Prozentsatz von 90% und einer Restdauer von 9 Minuten — der Stern und der Profilname werden gelb, solange ein temporärer Profilwechsel läuft, und mit der Zeit wächst ein dunklerer Farbton über die Pille.
 3. Profilwechsel mit einer Zeitverschiebung von 1 Stunde und einer verbleibenden Dauer von 9 Minuten.
+
+(aaps-screens-target)=
 
 #### Ziel
 
 ![Temp target remaining duration](../images/main/main_temp_target.png)
 
-Der aktuelle BZ-Zielwert wird unter dem Profilnamen angezeigt.
+Der aktuelle BZ-Zielwert steht im Ziel-Chip, unter IOB und COB.
 
-Tippe kurz auf den Zielwert, um den Bildschirm **[Temporäres Ziel](../DailyLifeWithAaps/TempTargets.md)** zu öffnen.
+Tippe auf den Ziel-Chip, um den Bildschirm **[Temporäres Ziel](../DailyLifeWithAaps/TempTargets.md)** zu öffnen. Solange eine [Szene](../DailyLifeWithAaps/Scenes.md) läuft, öffnet das Tippen stattdessen das Fenster **Szenen**. Dort änderst Du das Ziel der Szene (siehe [Die laufende Szene ändern](#scenes-change-running)).
 
 1. Normale Anzeige: der in Deinem Profil festgelegte Zielbereich.
 2. Wenn ein temporäres Ziel gesetzt ist, zeigt der Chip das Symbol der verwendeten Voreinstellung in ihrer Farbe und in Klammern die Restzeit in Minuten.
+
+Die Chips haben keinen farbigen Hintergrund. Der Chip für das temporäre Ziel bekommt eine blasse Spur, solange ein temporäres Ziel läuft, und mit der Zeit wächst ein dunklerer Farbton darüber, wie bei einem Fortschrittsbalken.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -217,19 +265,21 @@ Erkennt **AAPS** eine Resistenz oder Empfindlichkeit, weicht das Ziel von dem im
 
 ![IOB, COB, Basal und Empfindlichkeit](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Spritze**: Insulin an Bord (IOB) - Menge an aktivem Insulin im Körper  
-    Das Insulin an Bord wäre null, wenn nur Deine normale Basalrate liefe und kein Insulin aus früheren Boli mehr wirken würde. 
+1. **Restinsulin (IOB)**: Insulin on Board (aktives Insulin) - Menge des aktiven Insulins in Deinem Körper, als große Zahl neben dem BZ angezeigt  
+    Der Wert für das aktive Insulin wäre null, wenn nur Deine Standard-Basalrate liefe und kein Insulin aus früheren Boli mehr übrig wäre. 
     * IOB kann negativ sein, wenn zuvor die Basalrate reduziert worden ist.
-    * Tippe auf die Anzeige, um die Aufteilung in Bolus- und Basalinsulin zu sehen (erster Dialog im Bild – hier mit negativem IOB nach einer Zeit mit reduzierter Basalrate)
-2. **Getreidekorn**: [Kohlenhydrate an Bord (COB)](../DailyLifeWithAaps/CobCalculation.md) - noch nicht resorbierte Kohlenhydrate, die Du vorher gegessen hast
-3. Der Chip **temporäre Basalrate** zeigt die Basalrate, die **AAPS** gerade abgibt: nur sein Symbol, wenn die Basalrate des Profils läuft, oder einen Prozentsatz Deiner Profil-Basalrate (zum Beispiel **140%**), solange eine temporäre Basalrate aktiv ist
-4. Die **Prozent-Zeile** zeigt die aktuelle Empfindlichkeit ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Wenn der Loop Deinen ISF ändert, zeigt die Zeile außerdem den ISF des Profils, einen Pfeil und den ISF, den der Loop gerade verwendet, zum Beispiel "80% 2.0 ↗ 2.5". Tippe darauf, um den Autosens-Wert und den wirksamen ISF zu sehen (zweiter Dialog im Bild). Arbeitet der Loop mit einem anderen Wert als dem letzten Autosens-Ergebnis (zum Beispiel, weil ein temporäres Ziel Deine Empfindlichkeit verändert), zeigt der Dialog diesen Wert zusätzlich als **Autosens im Algorithmus** an. Ist Autosens ausgeschaltet, behält der Loop den ISF Deines Profils bei, und es wird kein wirksamer ISF angezeigt.
+    * Tippe auf IOB, um die Aufteilung in Bolus- und Basalinsulin zu sehen (erster Dialog im Bild — hier mit negativem IOB nach einer Zeit mit reduzierter Basalrate)
+2. **COB**: [Carbs on Board (aktive Kohlenhydrate)](../DailyLifeWithAaps/CobCalculation.md) - Kohlenhydrate, die Du gegessen hast und die noch nicht aufgenommen sind, als große Zahl neben IOB angezeigt 
+    * Kohlenhydrate, die Du für einen späteren Zeitpunkt eingegeben hast, zählen noch nicht zum COB. Sie stehen an der Stelle der Bezeichnung COB, zum Beispiel **50 g später**.
+    * **langsame Kohlenhydrat-Aufnahme** unter dem COB-Wert bedeutet: Deine Kohlenhydrate wurden während mehr als einem Viertel der letzten Stunde langsamer aufgenommen, als **AAPS** erwartet. COB kann daher zu hoch sein. Es ist dieselbe Regel wie bei der [Warnung des Bolus-Rechners](#AapsScreens-wrong-cob-detection).
+3. Der Chip **Insulin jetzt** zeigt, was der Loop gerade mit dem Insulin macht: ein kleines Symbol, die temporäre Basalrate in Prozent Deiner Profil-Basalrate (**100%**, wenn die Profil-Basalrate läuft) und den SMB, den der letzte Loop-Durchlauf abgegeben hat, zum Beispiel **0% +0,4 IE**. Das Symbol ist eine kleine IOB-Fläche mit einem Pfeil daneben. Wenn der Loop Insulin hinzufügt (mehr Basal oder ein SMB), steigt die Fläche an und der Pfeil zeigt nach **oben**. Wenn der Loop Insulin wegnimmt (weniger Basal), fällt die Fläche ab und der Pfeil zeigt nach **unten**. Ohne Änderung ist die Fläche flach und blass, und ein Gleichheitszeichen ersetzt den Pfeil.
+4. Der Chip **Empfindlichkeit** zeigt das Ergebnis von [Autosens](#Open-APS-features-autosens) in Worten: **Resistent +5%**, wenn das Insulin schwächer wirkt, als Dein Profil erwartet (der Loop verwendet mehr), **Empfindlich −10%**, wenn es stärker wirkt (der Loop verwendet weniger), **Normal**, wenn es weniger als 5% von Deinem Profil abweicht, und **Aus**, wenn Autosens ausgeschaltet ist oder noch kein Ergebnis hat. Tippe darauf, um die Details zu sehen (zweiter Dialog im Bild): Der Dialog beginnt mit einem einfachen Satz, zum Beispiel *Das Insulin wirkt ca. 5% schwächer, als dein Profil es erwartet. Der Loop verwendet ca. 5% mehr.*, und zeigt dann den Autosens-Wert sowie den ISF des Profils und den wirksamen ISF. Mit [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) erinnert er Dich daran, dass sich der verwendete ISF auch mit Deinem BZ ändert. Arbeitet der Loop mit einem anderen Wert als dem letzten Autosens-Ergebnis (zum Beispiel, weil ein temporäres Ziel Deine Empfindlichkeit verändert), zeigt der Dialog diesen Wert zusätzlich als **Autosens im Algorithmus** an.
 
-Der IOB-Dialog, der sich beim Tippen auf die IOB-Anzeige öffnet:
+Der IOB-Dialog, der sich durch Tippen auf IOB öffnet:
 
 ![IOB dialog with bolus IOB and basal IOB](../images/main/main_chip_iob.png)
 
-Drücke auf den Chip der temporären Basalrate, um zu sehen, welche temporäre Basalrate läuft, wann sie gestartet wurde und wie lange sie schon läuft:
+Tippe auf den Chip Insulin jetzt, um die laufende temporäre Basalrate zu sehen, wann sie gestartet wurde und wie lange sie schon läuft:
 
 ![Temp basal dialog](../images/main/main_chip_temp_basal.png)
 
@@ -237,9 +287,9 @@ Drücke auf den Chip der temporären Basalrate, um zu sehen, welche temporäre B
 
 #### Kohlenhydrat-Vorschlag
 
-![Carbs required shown in the COB chip](../images/main/main_screen_carbs_required.png)
+![Benötigte Kohlenhydrate, über dem COB-Wert angezeigt](../images/main/main_screen_carbs_required.png)
 
-Wenn der Algorithmus erkennt, dass Du etwas essen solltest, damit Dein BZ nicht zu tief fällt, wird die Menge der empfohlenen Kohlenhydrate angezeigt.
+Wenn der Algorithmus erkennt, dass Du etwas essen solltest, damit Dein BZ nicht zu tief fällt, wird die Menge der empfohlenen Kohlenhydrate angezeigt. Die Menge, zum Beispiel **45 g erforderlich**, steht an der Stelle der Bezeichnung COB über dem COB-Wert. Wenn Du auch Kohlenhydrate für einen späteren Zeitpunkt eingegeben hast, werden die erforderlichen Kohlenhydrate angezeigt, denn sie sind das, was jetzt zu tun ist.
 
 Dies ist der Fall, wenn der Algorithmus davon ausgeht, dass ein Absenken der Basalrate auf Null nicht ausreicht und Du daher Kohlenhydrate zu Dir nehmen solltest.
 
@@ -292,14 +342,15 @@ Die Grafik zeigt Deinen Blutzucker (BZ), so wie er von Deinem Sensor (CGM) gemes
 
 Mit Wisch- und Zoom-Gesten auf dem Diagramm änderst Du den angezeigten Zeitraum.
 
-Die Markierungen **Niedrig** und **Hoch** Deines [Zielbereichs für die Grafikanzeige](#Preferences-range-for-visualization) sind zarte rote und gelbe Bänder. Das Raster wird als blasse Punkte gezeichnet.
+Die grüne Fläche zeigt Deinen [Zielbereich für die Grafikanzeige](#Preferences-range-for-visualization), zwischen der Niedrig- und der Hoch-Markierung. Das Raster wird als blasse Punkte gezeichnet. Ein BZ-Wert, der als Ring und nicht als gefüllter Punkt gezeichnet ist, ist ein Schätzwert, den **AAPS** eingefügt hat, um eine Lücke zwischen zwei Messwerten zu füllen. Seine Farbe zeigt trotzdem niedrig, im Zielbereich oder hoch an.
 
 Diese Informationen werden auch in diesem Graph angezeigt:
 
-* Basalrate: unten im Diagramm gezeichnet, unter dem Niedrig-Band (siehe [Basalraten](#aaps-screens-basals) unten)
+* Basal: unten im Diagramm gezeichnet, unter der Niedrig-Markierung (siehe [Basalraten](#aaps-screens-basals) unten)
 * Manuelle Boli: blaues Dreieck knapp über der BZ-Kurve, das auf den Wert zu diesem Zeitpunkt nach unten zeigt, mit der Insulinmenge
 * Kohlenhydrat-Einträge: oranges Dreieck knapp unter der BZ-Kurve, das nach oben auf den Wert zeigt, mit der Kohlenhydratmenge. Eine Mahlzeit, die zusammen mit ihrem Bolus eingegeben wurde, sieht wie eine Markierung aus, die durch den Wert geteilt wird.
 * Die Dreiecke gibt es in drei Größen (klein, mittel, groß), je nach Menge im Vergleich zur größten des Tages. Gibt es zu diesem Zeitpunkt keinen BZ-Wert (Sensorlücke), wird das Dreieck unten im Diagramm gezeichnet.
+* Die Menge eines Bolus steht über seinem Dreieck, die Menge der Kohlenhydrate unter ihrem Dreieck. Wenn Markierungen zu dicht beieinander liegen, kann eine Menge weggelassen werden: Halte das Diagramm gedrückt, um sie zu sehen.
 * [SMBs](#Open-APS-features-super-micro-bolus-smb): kleine, blassere blaue Dreiecke, die auf dem unteren Rand des Diagramms stehen und nach oben zeigen
 * BZ-Tests und Kalibrierungen: an ihrem eigenen gemessenen Wert gezeichnet, mit ihrem Wert und einer gepunkteten Linie zur Sensorkurve, damit Du sie vergleichen kannst
 * Ziel, wie im Profil festgelegt oder durch ein temporäres Ziel geändert: zartes graues Band
@@ -309,7 +360,8 @@ Ein schmaler Streifen über dem BZ-Diagramm zeigt:
 
 * Loop-Status: eine helle Farbe, wenn der [Betriebsmodus](#AapsScreens-loop-status) etwas anderes als Closed Loop ist: blau = Open Loop, lila = LGS, rot = Loop deaktiviert, gelb = Loop pausiert, grau = Pumpe getrennt, orange = Superbolus. Die Historie dieser Wechsel steht unter [AAPS-Modus](#AapsScreens-running-mode)
 * Ereignisse wie Ankündigungen, Bewegung oder Notizen als graue Symbole. Symbole, die sich überlappen würden, werden zu einem Symbol mit der Anzahl der Ereignisse. Tippe auf ein Symbol oder eine Farbe, um zu sehen, was es ist.
-* Punkte am unteren Rand des Streifens, wo **AAPS** die Kohlenhydrat-Aufnahme schätzen musste (COB-Failover, siehe [Berechnung der aktiven Kohlenhydrate (COB)](../DailyLifeWithAaps/CobCalculation.md))
+
+Die Punkte, die zeigen, wo **AAPS** die Kohlenhydrat-Aufnahme schätzen musste (COB-Failover, siehe [Berechnung der aktiven Kohlenhydrate (COB)](../DailyLifeWithAaps/CobCalculation.md)), liegen auf der COB-Linie des COB-Diagramms.
 
 Tippe im Diagramm auf einen **BZ-Test**, um seinen Wert und, falls Du eine geschrieben hast, seine Notiz zu sehen.
 
@@ -411,7 +463,7 @@ Ausgearbeitete Beispiele dieser Entscheidungslogik mit echten Screenshots findes
 
 #### Basal
 
-Die Basalrate wird unten im BZ-Diagramm in einem blasseren Blau gezeichnet, sodass sie unter dem Niedrig-Band bleibt: Die höchste sichtbare Basalrate reicht etwas über die Hälfte der Niedrig-Markierung.
+Die Basalrate wird unten im BZ-Diagramm in einem blasseren Blau gezeichnet, so dass sie unter der Niedrig-Markierung bleibt: Die höchste sichtbare Basalrate reicht etwas über die halbe Höhe der Niedrig-Markierung.
 
 Die **durchgezogene blaue** Kurve zeigt die Basalabgabe Deiner Pumpe an und spiegelt die tatsächliche Abgabe über die Zeit wider. Die Fläche darunter ist leicht gefüllt.
 
@@ -423,7 +475,9 @@ Die **dünne gelbe** Linie zeigt die Insulinaktivität.
 
 Sie basiert auf dem erwarteten Rückgang des BZ gemäß aktivem Insulin. Weitere Faktoren (wie z.B. Kohlenhydrate) werden NICHT berücksichtigt.
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Abschnitt E - Zusätzliche Diagramme
 
@@ -575,7 +629,7 @@ Die untere Navigationsleiste führt zu:
     
     ![Treatments sheet](../images/v4/Screens/treatments_sheet.png)
 
-* **Szenen** – nur sichtbar, wenn Du mindestens eine [Szene](../DailyLifeWithAaps/Scenes.md) oder eine **Automatisierung**sregel hast, die als **Benutzeraktion** markiert ist. Es öffnet sich ein Fenster, in dem Du sie starten kannst; Einträge, die gerade nicht starten können, sind ausgegraut und zeigen den Grund an. Der **Stift** oben im Fenster öffnet **Verwalten → Szenen**.
+* **Szenen** — öffnet ein Fenster mit der laufenden Szene oder der [fortlaufenden Szene](#scenes-ongoing) ganz oben, darunter Deine [Szenen](../DailyLifeWithAaps/Scenes.md) und die **Automatisierungs**-Regeln, die als **Benutzeraktion** markiert sind. Du startest sie von hier aus. Einträge, die gerade nicht gestartet werden können, sind ausgegraut, mit Angabe des Grundes. Der **Stift** oben im Fenster öffnet **Verwalten → Szenen**.
 
 * **Verwalten** – die zentrale Stelle für alles, was Du in **AAPS** verwaltest: Profil, Insulineinstellungen, Temporäres Ziel, QuickWizard, Szenen, Automatisierung, Lebensmittel, Wechsel der Setzstellen, Pumpe und Autorisierte Clients. Darunter stehen Aktionen für Geräte und Basal wie Sensor gesetzt und Temporäre Basalrate. Manche Einträge erscheinen nur, wenn sie zu Deiner Ausstattung passen – zum Beispiel hängen Nadelwechsel/Füllen und Batteriewechsel von Deiner Pumpe ab, und Temporäre Basalrate, Verzögerter Bolus und die Careportal-Einträge sind im [Einfachen Modus](#preferences-simple-mode) ausgeblendet:
     
@@ -593,11 +647,11 @@ Die untere Navigationsleiste führt zu:
 
 Tippe auf die Blase, um das Fenster **Benachrichtigung** zu öffnen. Bei jeder Meldung steht, wann sie ausgelöst wurde. Tippe unter einer Meldung auf **Schließen**, um sie zu entfernen. Manche Meldungen haben stattdessen einen anderen Knopf, der Dich zu der Einstellung bringt, um die Du Dich kümmern musst.
 
-![Notification panel with one message and its Dismiss button](../images/main/notification_panel.png)
+![Notification panel with one message and its Dismiss button](../images/main/main_notification_panel.png)
 
-![Notification panel](../images/main/main_notification_panel.png)
+(bolus-wizard)=
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(aaps-screens-bolus-wizard)=
 
 ## Bolus-Rechner
 

@@ -92,20 +92,25 @@ Ekraną sudaro trys dalys:
 
 Pasirinkus ruošinio kortelę, jos **tikslas** ir **trukmė** įkeliami į redaktorių.
 
-```{admonition} Įtaisytieji ir individualūs ruošiniai :class: note Įtaisytieji ruošiniai – **Netrukus valgysiu**, **Sportas** ir **Hipo** – visada yra ir jų **negalima ištrinti** (tačiau jų reikšmes galima pakeisti ir išsaugoti). Savo sukurtus **individualius** ruošinius galite laisvai redaguoti arba ištrinti.
+```{note}
+**Įtaisytieji ir individualūs ruošiniai**
 
-    <br />### Laikino tikslo aktyvavimas
-    
-    Perbraukite iki norimo ruošinio (jo reikšmės įkeliamos į redaktorių), jei reikia, redaktoriuje pakoreguokite **tikslą** / **trukmę**, tada bakstelėkite **▶ Aktyvuoti**. Prieš pradedant parodomas patvirtinimas su tiksliu tikslu, trukme ir priežastimi:
-    
-    ![Aktyvavimo patvirtinimas](../images/v4/TempTarget/TempTarget8.png)
-    
-    Patvirtinus laikinas tikslas prasideda iškart (arba lauke **Aktyvavimas** pasirinktu laiku) ir galioja nustatytą **trukmę**.
-    
-    ```{admonition} Skaičių pakeitimas galioja vieną kartą – ruošinio nekeičia
-    :class: important
-    Redaktoriuje pateiktas **tikslas** ir **trukmė** yra reikšmės, kurias **Aktyvuoti** naudos *dabar*. Juos pakeitus, pakeitimas yra **laikinas**: jis galioja tik šiam aktyvavimui ir **nepakeičia išsaugoto ruošinio**. Taip galite vienam kartui pakoreguoti ir aktyvuoti laikiną tikslą (pavyzdžiui, šiandien aktyvuoti *Sportas* su šiek tiek kitokiu tikslu), visam laikui nepakeisdami ruošinio.
-    
+Įtaisytieji ruošiniai – **Netrukus valgysiu**, **Sportas** ir **Hipo** – visada yra ir jų **negalima ištrinti** (tačiau jų reikšmes galima pakeisti ir išsaugoti). Savo sukurtus **individualius** ruošinius galite laisvai redaguoti arba ištrinti.
+```
+
+### Laikino tikslo aktyvavimas
+
+Perbraukite iki norimo ruošinio (jo reikšmės įkeliamos į redaktorių), jei reikia, redaktoriuje pakoreguokite **tikslą** / **trukmę**, tada bakstelėkite **▶ Aktyvuoti**. Prieš pradedant parodomas patvirtinimas su tiksliu tikslu, trukme ir priežastimi:
+
+![Aktyvavimo patvirtinimas](../images/v4/TempTarget/TempTarget8.png)
+
+Patvirtinus laikinas tikslas prasideda iškart (arba lauke **Aktyvavimas** pasirinktu laiku) ir galioja nustatytą **trukmę**.
+
+```{important}
+**Skaičių pakeitimas galioja vieną kartą – ruošinio nekeičia**
+
+Redaktoriuje pateiktas **tikslas** ir **trukmė** yra reikšmės, kurias **Aktyvuoti** naudos *dabar*. Juos pakeitus, pakeitimas yra **laikinas**: jis galioja tik šiam aktyvavimui ir **nepakeičia išsaugoto ruošinio**. Taip galite vienam kartui pakoreguoti ir aktyvuoti laikiną tikslą (pavyzdžiui, šiandien aktyvuoti *Sportas* su šiek tiek kitokiu tikslu), visam laikui nepakeisdami ruošinio.
+```
 
 ### Ruošinio pakeitimų išsaugojimas
 
@@ -135,10 +140,12 @@ Laikiną tikslą galima nustatyti ir neatidarius šio ekrano:
 
 - naudojant **LT jungiklius lange Angliavandeniai** – žr. [toliau](#TempTargets-carbs-dialog),
 - naudojant **ruošinio mygtuką [QuickLaunch įrankių juostoje](QuickLaunch.md)** – parinkties *Konfigūruoti QuickLaunch* kategorijoje *Laikino tikslo ruošiniai* kiekvienam jūsų ruošiniui yra mygtukas, kuriuo jį paleisite vienu bakstelėjimu,
-- naudojant **Wear OS laikrodį** (meniu elementą arba plytelę **Laikinas tikslas**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - iš susieto **kliento** – žr. [Pagrindinio įrenginio ↔ kliento valdymas](../RemoteFeatures/ClientMasterControl.md),
 - kaip **[scenarijaus](Scenes.md)** dalį (veiksmas *Laikinas tikslas*) arba
 - naudojant taisyklę skiltyje **Automatizacija** (veiksmai *Pradėti laikiną tikslą* / *Sustabdyti laikiną tikslą*).
+
+Kol veikia [scenarijus](Scenes.md), laikinas tikslas priklauso scenarijui: naujas laikinas tikslas atmetamas visais šiais būdais, išskyrus laikiną tikslą **Hipo**. Vietoj to pakeiskite tikslą scenarijuje – žr. [Ko negalima keisti, kol veikia scenarijus](#scenes-locks).
 
 * * *
 
@@ -152,13 +159,17 @@ Greičiausias būdas – bakstelėti **tikslo ženklelį** pagrindiniame ekrane 
 
 Taip atidaromas pirmiau aprašytas ekranas **Laikinas tikslas** – perbraukite iki norimo ruošinio ir bakstelėkite **▶ Aktyvuoti**. Tą patį ekraną taip pat galite atidaryti pasirinkę **Valdymas** → **Laikinas tikslas**.
 
-(TempTargets-carbs-dialog)= Įvesdami angliavandenius, ekrano **Laikinas tikslas** galite visai neatidaryti: lango **Angliavandeniai** (**Terapija** → **Angliavandeniai**) viršuje yra jungikliai **Pradėti Hipo LT**, **Pradėti Netrukus valgysiu LT** ir **Pradėti Sporto LT**. Įjunkite vieną iš jų – atitinkamas ruošinys bus aktyvuotas kartu su angliavandenių įrašu:
+(TempTargets-carbs-dialog)=
+
+Įvesdami angliavandenius, ekrano **Laikinas tikslas** galite visai neatidaryti: lango **Angliavandeniai** (**Terapija** → **Angliavandeniai**) viršuje yra jungikliai **Pradėti Hipo LT**, **Pradėti Netrukus valgysiu LT** ir **Pradėti Sporto LT**. Įjunkite vieną iš jų – atitinkamas ruošinys bus aktyvuotas kartu su angliavandenių įrašu:
 
 ![LT jungikliai lange Angliavandeniai](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automatinis Hipo LT
-    :class: note
-    Jei atidarote **langą Angliavandeniai**, kai jūsų gliukozė žemesnė nei 72 mg/dL (4 mmol/l), **AAPS** už jus iš anksto įjungia jungiklį **Pradėti Hipo LT** (nebent jau veikia aukštesnis laikinas tikslas, kurio likęs laikas ilgesnis).
+```{note}
+**Automatinis Hipo LT**
+
+Jei atidarote **langą Angliavandeniai**, kai jūsų gliukozė žemesnė nei 72 mg/dL (4 mmol/l), **AAPS** už jus iš anksto įjungia jungiklį **Pradėti Hipo LT** (nebent jau veikia aukštesnis laikinas tikslas, kurio likęs laikas ilgesnis).
+```
 
 (TempTargets-change-preset-defaults)=
 

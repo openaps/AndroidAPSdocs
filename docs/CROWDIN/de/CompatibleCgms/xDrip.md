@@ -22,9 +22,11 @@ Stelle sicher, dass `Automatische Kalibrierung` (7) deaktiviert ist. Ist das Kon
 
 Tippe auf `Zusätzliche Optionen` (8)
 
-    {admonition} Sicherheitswarnung
-    :class: warning
-    Du musst „Upload treatments“ (Behandlungen hochladen) in xDrip deaktivieren. Sonst können Behandlungen in Nightscout und in AAPSClient doppelt erscheinen, was dort zu falschen COB- und IOB-Werten führt.
+```{warning}
+**Sicherheitswarnung**
+
+Du musst „Upload treatments“ (Behandlungen hochladen) in xDrip deaktivieren. Sonst können Behandlungen in Nightscout und in AAPSClient doppelt erscheinen, was dort zu falschen COB- und IOB-Werten führt. 
+```
 
 Deaktiviere `Behandlungen hochladen` (9) und nutze **auf keinen Fall** die Funktion `Back-fill Daten` (11).
 
@@ -170,9 +172,11 @@ Folge den Anweisungen:
 
 - Starte den Sensor in xDrip.
     
-        {admonition} Sicherheitshinweis
-        :class: warning
-        Sensorwerte innerhalb der einstündigen Aufwärmphase sind nicht brauchbar: Die Werte können extrem zu hoch angezeigt werden und in AAPS zu falschen Entscheidungen führen.
+    ```{warning}
+    **Sicherheitshinweis**
+    
+    Sensorwerte innerhalb der einstündigen Aufwärmphase sind nicht brauchbar: Die Werte können extrem zu hoch angezeigt werden und in AAPS zu falschen Entscheidungen führen.  
+    ```
     
     → Hamburger Menü (1) → Sensor starten (2) → Sensor starten (3) → Vermerke den genauen Zeitpunkt an dem der Sensor durch die Hersteller-App oder das Lesegerät gestartet wurde. Wurde der Sensor nicht heute gestartet, wähle "NICHT HEUTE" aus (4).
 

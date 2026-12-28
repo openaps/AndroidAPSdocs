@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Smarture og AAPS
 
 Forskellige smarture kan bruges til at vise noget af informationen fra **AAPS** eller til at udføre handlinger på afstand.
@@ -96,7 +97,9 @@ Dette er de grundlæggende skærme, der er indbygget i **AAPS**. Der findes [fle
 
 Du kan finde flere oplysninger om urskiverne og den daglige brug, f.eks. hvordan du laver (og deler) din egen urskive, i afsnittet [Opsæt AAPS på dit Wear OS-ur](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Eksterne ledsagerapps
 

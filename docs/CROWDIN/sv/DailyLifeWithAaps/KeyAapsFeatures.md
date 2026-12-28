@@ -48,7 +48,9 @@ Sluten loop arbetar inom många säkerhetsgränser som kan ställas in individue
 
 Sluten loop är bara möjlig om du är på **[Mål 7](#objectives-objective7)** eller högre och använder en pump som stöds.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -180,7 +182,7 @@ Den här inställningen är tillgänglig när antingen ”Använd dynamisk käns
 
 ### Aktivera SMB
 
-Aktivera detta för att använda SMB. Om det är inaktiverat ges inga **SMB:er**.
+Aktivera detta för att använda SMB. Om det är inaktiverat ges inga **SMB:er**. Medan en [scen](Scenes.md) som ställer in SMB körs är det scenen som bestämmer, och en anmärkning under den här inställningen säger det; inställningen gäller igen när scenen avslutas.
 
 När den är aktiverad blir nya inställningar tillgängliga.
 
@@ -311,9 +313,11 @@ När du har valt den innehåller dess **Inställningar** inställningarna för O
 - **Utökning av SMB maxintervall**: med vilken faktor den vanliga storleksgränsen för SMB ([max antal minuter med basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minuter som standard) får överskridas. Standardvärdet 1 ändrar ingenting. Upp till 5 är möjligt. Höj det här experimentella värdet långsamt och försiktigt.
 - **IOB-tröskelprocent**: den procent av max IOB där SMB:er stängs av.
 
-    {admonition} Bara för vana användare
-    :class: danger
-    Med standardvärdena ändrar Auto ISF ingenting. Varje värde som du höjer gör **AAPS** mer aggressivt. Ändra ett värde i taget, i små steg, och följ resultatet under flera dagar. Var mycket försiktig med ett värde för **AutoISF max** över 2,5.
+```{danger}
+**Bara för vana användare**
+
+Med standardvärdena ändrar Auto ISF ingenting. Varje värde som du höjer gör **AAPS** mer aggressivt. Ändra ett värde i taget, i små steg, och följ resultatet under flera dagar. Var mycket försiktig med ett värde för **AutoISF max** över 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

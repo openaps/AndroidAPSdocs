@@ -46,7 +46,7 @@ Dacă folosiți aplicația AAPS de pe ceas pentru a face un bolus sau a schimba 
 
 Dacă vă scoateți pompa pentru duș, băi, înot, sporturi sau alte activități, trebuie să aduceți la cunoștință programului AAPS că nu s-a administrat insulină, pentru a menține IOB corect.
 
-Pompa poate fi deconectată folosind [pictograma buclei](#AapsScreens-loop-status) de pe ecranul principal AAPS: apăsați-o și selectați **Deconectați pompa** cu durata de care aveți nevoie. Dacă activitatea durează mai mult decât ați planificat, apăsați din nou pictograma și alegeți o durată nouă: nu trebuie să reconectați mai întâi pompa. Vedeți [Deconectarea pompei pentru duș sau activitate](#pumps-cannulas-disconnecting) pentru a evita lipsa de insulină în timpul deconectărilor lungi.
+Pompa poate fi deconectată din [modul de funcționare](#AapsScreens-loop-status) de pe ecranul principal AAPS: apăsați cercul glicemiei și selectați **Deconectați pompa** cu durata de care aveți nevoie. Dacă activitatea durează mai mult decât ați planificat, apăsați-l din nou și alegeți o durată nouă: nu trebuie să reconectați mai întâi. Vedeți [Deconectarea pompei pentru duș sau activitate](#pumps-cannulas-disconnecting) pentru a evita lipsa de insulină în timpul deconectărilor lungi.
 
 #### Recomandări care se bazează nu doar pe o singură citire CGM
 
@@ -62,7 +62,9 @@ Există mai multe bloguri cu sfaturi bune care vă ajută să înțelegeți aspe
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (copie arhivată)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Ce echipamente pentru situații de urgență se recomandă să aveți la dumneavoastră întotdeauna?
 
@@ -304,9 +306,11 @@ Dacă pompa nu este găsită la timp, nu se schimbă nimic: verificați conexiun
 
 Aceasta resetează doar parola principală. O parolă sau un PIN pentru setări, aplicație sau bolus nu este resetat, dar puteți oricând folosi parola principală în locul lor.
 
-    {admonition} Fișiere de setări vechi
-    :class: warning
-    Fișierele de setări exportate cu vechea parolă principală pot fi importate doar cu acea parolă veche.
+```{warning}
+**Fișiere de setări vechi**
+
+Fișierele de setări exportate cu vechea parolă principală pot fi importate doar cu acea parolă veche.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Insigna roșie de avertizare de pe comanda rapidă a sursei de glicemie este o f
 
 O insignă roșie de avertizare pe comanda rapidă a sursei de glicemie din bara de jos (triunghiul roșu din versiunile mai vechi) înseamnă că aveți valori de glicemie duplicate și AAPS nu poate calcula precis variațiile. O buclă închisă este trecută în modul **Suspendare la glicemie scăzută**: reduce sau suspendă în continuare bazala pentru a vă proteja de hipoglicemii, dar nu administrează insulină de corecție. Trebuie să ștergeți câte o valoare de glicemie din fiecare pereche duplicată pentru a elimina avertismentul. Apăsați comanda rapidă pentru a deschide [ecranul Sursă glicemie](#aaps-screens-bg-source): duplicatul este evidențiat cu roșu. Apăsați lung un rând pe care doriți să îl ștergeți, bifați câte unul din fiecare rând dublat și apăsați pictograma coș de gunoi. Poate fi necesar să resetați bazele de date AAPS dacă există prea multe valori de glicemie duplicate. În acest caz, veți pierde și statisticile, IOB, COB și profilul selectat.
 
-După ce avertismentul dispare, AAPS nu revine de la sine la **Buclă închisă**. Apăsați pictograma buclei de pe ecranul principal și selectați din nou **Buclă închisă**.
+După ce avertismentul dispare, AAPS nu revine de la sine la **Buclă închisă**. Apăsați cercul glicemiei de pe ecranul principal și selectați din nou **Buclă închisă**.
 
 Posibila origine a problemei: xDrip și/sau Nightscout completează retroactiv valorile de glicemie.
 

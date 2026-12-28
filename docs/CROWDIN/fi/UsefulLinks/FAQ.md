@@ -46,7 +46,7 @@ Jos annat bolukset tai muutat asetuksia AAPS:n kellosovelluksella, jokainen pyyn
 
 Jos irrotat pumpun suihkun, kylvyn, uinnin, liikunnan tai muun toiminnan ajaksi, sinun on kerrottava AAPS:lle, ettei insuliinia anneta, jotta IOB pysyy oikeana.
 
-Pumpun voi irrottaa AAPS:n päänäkymän [loop-kuvakkeella](#AapsScreens-loop-status): paina sitä ja valitse **Irrota pumppu** ja tarvitsemasi kesto. Jos toiminta kestää suunniteltua kauemmin, paina kuvaketta uudelleen ja valitse uusi kesto: pumppua ei tarvitse ensin yhdistää uudelleen. Katso kohdasta [Pumpun irrottaminen suihkun tai liikunnan ajaksi](#pumps-cannulas-disconnecting), miten vältät insuliinin puutteen pitkien irrotusten aikana.
+Pumpun voi irrottaa AAPS:n päänäkymän [käyttötilasta](#AapsScreens-loop-status): napauta verensokeriympyrää ja valitse **Irrota pumppu** ja tarvitsemasi kesto. Jos toiminta kestää suunniteltua kauemmin, napauta ympyrää uudelleen ja valitse uusi kesto: pumppua ei tarvitse ensin yhdistää uudelleen. Katso kohdasta [Pumpun irrottaminen suihkun tai liikunnan ajaksi](#pumps-cannulas-disconnecting), miten vältät insuliinin puutteen pitkien irrotusten aikana.
 
 #### Suositukset eivät perustu vain yhteen CGM-lukemaan
 
@@ -62,7 +62,9 @@ Useissa blogeissa on hyviä vinkkejä, jotka auttavat ymmärtämään loopin kä
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archived copy)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Mitä varavarusteita mukana kannattaa pitää?
 
@@ -304,9 +306,11 @@ Jos pumppua ei tavoiteta ajoissa, mikään ei muutu: tarkista pumpun yhteys ja y
 
 Tämä nollaa vain pääsalasanan. Asetusten, sovelluksen tai boluksen salasanaa tai PIN-koodia ei nollata, mutta voit aina käyttää niiden sijaan pääsalasanaa.
 
-    {admonition} Vanhat asetustiedostot
-    :class: warning
-    Vanhalla pääsalasanalla viedyt asetustiedostot voi tuoda vain sillä vanhalla salasanalla.
+```{warning}
+**Vanhat asetustiedostot**
+
+Vanhalla pääsalasanalla viedyt asetustiedostot voi tuoda vain sillä vanhalla salasanalla.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Verensokerilähteen pikakuvakkeen punainen varoitusmerkki on AAPS:n turvaominais
 
 Alapalkin verensokerilähteen pikakuvakkeessa oleva punainen varoitusmerkki (vanhempien versioiden punainen kolmio) tarkoittaa, että sinulla on kaksinkertaisia verensokeriarvoja eikä AAPS pysty laskemaan muutoksia (delta) tarkasti. Closed loop vaihtuu **Low Glucose Suspend** -tilaan: se edelleen pienentää tai keskeyttää basaaliasi suojatakseen sinua matalilta arvoilta, mutta ei anna korjausinsuliinia. Varoituksen poistamiseksi sinun on poistettava yksi verensokeriarvo jokaisesta kaksinkertaisesta arvosta. Avaa [verensokerilähteen näkymä](#aaps-screens-bg-source) napauttamalla pikakuvaketta: kaksoiskappale on korostettu punaisella. Paina pitkään yhtä poistettavaa riviä, valitse yksi rivi kustakin kaksinkertaisesta parista ja napauta roskakorikuvaketta. Sinun on ehkä nollattava AAPS:n tietokannat, jos kaksinkertaisia verensokeriarvoja on liikaa. Tässä tapauksessa menetät myös tilastot, IOB:n, COB:n ja valitun profiilin.
 
-Kun varoitus on poistunut, AAPS ei palaa itsestään **Closed Loop** -tilaan. Paina päänäkymän loop-kuvaketta ja valitse uudelleen **Closed Loop**.
+Kun varoitus on poistunut, AAPS ei palaa itsestään **Closed Loop** -tilaan. Napauta päänäkymän verensokeriympyrää ja valitse uudelleen **Closed Loop**.
 
 Ongelman mahdollinen syy: xDrip ja/tai NS täydentää verensokeriarvoja jälkikäteen (backfill).
 

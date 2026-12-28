@@ -1,4 +1,5 @@
-# Podešavanje profila u AAPS-u
+(tweaking-the-aaps-profile)=
+# Vodič za podešavanje profila
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Imajte na umu i:
 To znači da je obrok probavljen i da u tijelu više nema ugljikohidrata.
 
 **AAPS** može pokazivati [COB=0 iako još imate ugljikohidrata u tijelu](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**COB prerano pada na 0**
+
+Ako COB padne na 0 dok vaš GUK još raste od obroka, a na grafu COB vidite narančaste točke, **AAPS** je oduzeo ugljikohidrate prema [minimalnoj apsorpciji ugljikohidrata](#cob-calculation-oref1), brže nego što ste ih apsorbirali.
+
+- Najprije provjerite svoj IC i ISF: pogledajte [Zašto algoritam ne otkriva COB ispravno?](#cob-calculation-why-not-detected).
+- Za obrok koji se sporo apsorbira, [produženi ugljikohidrati](../DailyLifeWithAaps/ExtendedCarbs.md) raspoređuju ugljikohidrate na nekoliko sati.
+- Možete smanjiti **SMB min. utjecaj ugljikohidrata u 5 min** (pogledajte [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Najprije pročitajte upozorenje u nastavku.
+- **Osjetljivost AAPS** i **Osjetljivost ponderirani prosjek** izračunavaju minimum iz veličine svakog obroka. No samo **Osjetljivost Oref1** otkriva nenajavljene obroke (UAM): pogledajte [Detekcija osjetljivosti](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- **Previsoka** vrijednost prerano dovodi COB na nulu. Petlja tada daje manje inzulina, a vaš GUK može neko vrijeme ostati visok.
+- **Preniska** vrijednost zadržava COB satima nakon što su ugljikohidrati apsorbirani. Petlja tada daje inzulin za ugljikohidrate kojih više nema, što može uzrokovati hipoglikemiju. To je opasnija strana.
+
+Mijenjajte vrijednost u malim koracima i nekoliko dana pratite COB i GUK nakon obroka.
+```
 
 ## Definicije [Profila](../SettingUpAaps/YourAapsProfile.md)
 

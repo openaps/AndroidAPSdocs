@@ -6,9 +6,10 @@
 
 * DanaRS/i/i2-pumpussa sovellus käyttää ”BASAL A” -profiilia. Siinä olevat tiedot korvataan.
 
-    {contents} Sisällysluettelo
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpun ominaisuudet AAPS:n kanssa
 

@@ -48,7 +48,9 @@ Kapalı Döngü, ayrı ayrı ayarlanabilen çok sayıda güvenlik sınırı içi
 
 Kapalı Döngü yalnızca **[7. Görev](#objectives-objective7)** veya sonrasındaysanız ve desteklenen bir pompa kullanıyorsanız mümkündür.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Otoduyarlılık
 
@@ -180,7 +182,7 @@ Bu ayar, "Dinamik hassasiyet kullanın" veya "Otoduyarlılık kullanın" seçene
 
 ### SMB etkinleştir
 
-SMB işlevini kullanmak için bunu etkinleştirin. Devre dışıysa hiç **SMB** verilmez.
+SMB işlevini kullanmak için bunu etkinleştirin. Devre dışıysa hiç **SMB** verilmez. SMB'yi ayarlayan bir [senaryo](Scenes.md) çalışırken kararı senaryo verir ve bu ayarın altındaki bir not bunu bildirir; senaryo bittiğinde ayar yeniden geçerli olur.
 
 Etkinleştirildiğinde yeni ayarlar kullanılabilir hale gelir.
 
@@ -311,9 +313,11 @@ Seçtikten sonra **Ayarlar** bölümünde OpenAPS SMB ayarlarına ek olarak bir 
 - **SMB maks menzil genişletme**: olağan SMB boyut sınırının ([maksimum bazal dakika](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), varsayılan olarak 30 dakika) hangi katsayıyla aşılabileceği. Varsayılan 1 değeri hiçbir şeyi değiştirmez; en fazla 5 olabilir. Bu deneysel değeri yavaş yavaş ve dikkatle artırın.
 - **AİNS yüzde eşiği**: maks AİNS değerinin yüzdesi; bu yüzdenin üstünde SMB'ler devre dışı kalır.
 
-    {admonition} Yalnızca deneyimli kullanıcılar için
-    :class: danger
-    Varsayılan değerleriyle OtoİDF hiçbir şeyi değiştirmez. Yükselttiğiniz her değer **AAPS**'i daha agresif yapar. Bir seferde tek bir değeri, küçük adımlarla değiştirin ve sonucu birkaç gün izleyin. 2,5'in üzerindeki bir **OtoİDF maks** değeriyle son derece dikkatli olun.
+```{danger}
+**Yalnızca deneyimli kullanıcılar için**
+
+Varsayılan değerleriyle OtoİDF hiçbir şeyi değiştirmez. Yükselttiğiniz her değer **AAPS**'i daha agresif yapar. Bir seferde tek bir değeri, küçük adımlarla değiştirin ve sonucu birkaç gün izleyin. 2,5'in üzerindeki bir **OtoİDF maks** değeriyle son derece dikkatli olun.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

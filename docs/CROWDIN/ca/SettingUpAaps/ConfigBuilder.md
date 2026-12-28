@@ -14,12 +14,12 @@ A **AAPS** v4, toqueu el **menú** (☰) a la cantonada **de dalt a l'esquerra**
 
 ![El menú de dalt a l'esquerra amb l'entrada Configurador](../images/v4/Configuration/configuration_menu.png)
 
-Els plugins s'agrupen per **categoria**, per exemple _Suavitzat_, _Calibració_, _Detecció de sensibilitat_, _APS_, _Comunicació_ i _General_. Cada fila mostra el nom de la categoria i, a sota, els plugins **activats** com a xips petits (p. ex. _APS → OpenAPS SMB_). Quan hi ha més de tres plugins activats, un xip **+N** mostra quants n'hi ha més.
+Els plugins s'agrupen per **categoria**, per exemple _Suavitzat_, _Calibració_, _Detecció de sensibilitat_, _APS_, _Comunicació_ i _General_. Cada categoria és una targeta. El nom de la categoria és una etiqueta petita a la part de dalt de la targeta, i cada plugin **activat** té la seva pròpia línia amb lletra gran a sota (p. ex. _APS → OpenAPS SMB_). Quan hi ha més de tres plugins activats, una línia **+N** mostra quants més n'hi ha. Una categoria sense cap plugin activat mostra _Cap_.
 
-- Toqueu un **xip de plugin** per obrir directament aquest plugin: la seva pròpia pantalla, o la seva configuració si no té pantalla.
-- Toqueu la **resta de la fila** per obrir la categoria, on activeu o desactiveu els plugins.
+- Toqueu la **línia d'un plugin** per obrir aquest plugin directament: la seva pròpia pantalla, o la seva configuració si no té pantalla.
+- Toqueu el **botó d'intercanvi** de la targeta per obrir la categoria, on activeu o desactiveu plugins.
 
-La pantalla **Configurador** s'obre sense la contrasenya de configuració. Si la vostra configuració està [protegida](#Preferences-settings-protection), la contrasenya es demana quan obriu una categoria, perquè és allà on es canvien els plugins.
+La pantalla **Configurador** i els plugins s'obren sense la contrasenya de la configuració. Si la vostra configuració està [protegida](#Preferences-settings-protection), la contrasenya es demana quan toqueu el botó d'intercanvi, perquè és allà on es canvien els plugins.
 
 ![La pantalla Configurador, amb la llista de categories de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Els elements **sense** la icona es configuren **a cada dispositiu**. L'exemple m
 
 Cada pantalla de plugin s'obre d'una d'aquestes maneres (les pestanyes i la casella de l'ull d'**AAPS** v3 ja no hi són, vegeu [Què ha canviat a AAPS v4](#v4-changes)):
 
-- **Configurador** → toqueu el xip del plugin sota la seva categoria, o obriu la categoria i toqueu **Obrir plugin**,
+- **Configurador** → toqueu la línia del plugin a la targeta de la seva categoria, o obriu la categoria amb el botó d'intercanvi i toqueu **Obrir plugin**,
 - el full **Gestionar** de la navegació inferior, per a les pantalles que feu servir més (Perfil, Configuració d'insulina, Bomba, Automatització, Aliments...),
 - un botó d'[Accés ràpid](../DailyLifeWithAaps/QuickLaunch.md) que afegiu vosaltres mateixos,
 - la **barra de cerca** de la pantalla principal.
@@ -69,6 +69,7 @@ Aquest mòdul no es pot desactivar perquè és una part central d'**AAPS**.
 Vegeu [El vostre perfil d'AAPS](../SettingUpAaps/YourAapsProfile.md) per entendre els conceptes bàsics del que conté el vostre **Perfil**.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insulina
 
@@ -343,7 +344,7 @@ Seleccioneu el tipus de detecció de sensibilitat. Per a més detalls sobre els 
 Podeu veure la vostra sensibilitat a la pantalla principal en un [gràfic addicional](#AapsScreens-section-g-additional-graphs): seleccioneu SENS% i mireu la línia blanca. Tingueu en compte que heu d'estar a l'[Objectiu 8](#objectives-objective8) perquè la Detecció de sensibilitat/[Autosens](#Open-APS-features-autosens) pugui ajustar automàticament la quantitat d'insulina lliurada. Abans d'arribar a aquest objectiu, el percentatge d'Autosens / la línia del gràfic només es mostra a títol informatiu.
 
 ### Configuració absorció
-Si feu servir Oref1 amb **SMB**, heu de canviar **min_5m_carbimpact** a 8. El valor només es fa servir quan falten lectures del **CGM** o quan l'activitat física «consumeix» tota la pujada de glucèmia que, si no, faria que **AAPS** reduís el COB. Quan l'[absorció de carbohidrats](../DailyLifeWithAaps/CobCalculation.md) no es pot calcular de manera dinàmica a partir de la reacció de la vostra glucèmia, s'aplica una reducció per defecte als vostres carbohidrats. Bàsicament, és una mesura de seguretat.
+Amb **Sensibilitat Oref1**, l'impacte mínim dels carbohidrats és el valor fix de l'opció **Impacte mínim de carbohidrats en 5 min per a SMB** (per defecte, 8). Amb **Sensibilitat AAPS** i **Sensibilitat: mitjana ponderada**, **AAPS** el calcula a partir de cada àpat i del **Temps màxim d'absorció**. No cal que canvieu res a mà quan canvieu el plugin de sensibilitat o l'algoritme. Vegeu [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Quan l'[absorció de carbohidrats](../DailyLifeWithAaps/CobCalculation.md) no es pot calcular de manera dinàmica a partir de la reacció de la vostra glucèmia, s'aplica una reducció per defecte als vostres carbohidrats. Bàsicament, és una mesura de seguretat.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +362,7 @@ Seleccioneu l'algoritme APS que voleu per als ajustos de la teràpia. Podeu veur
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Algoritme experimental per a usuaris avançats. Només apareix a la llista quan s'han completat els objectius.
 
-Si canvieu de l'algoritme AMA a SMB, heu de canviar a mà _min_5m_carbimpact_ a **8** (valor per defecte per a SMB) a [Configuració → Configuració absorció](#Preferences-min_5m_carbimpact).
+Si canvieu de l'algoritme AMA a SMB, no cal que canvieu _min_5m_carbimpact_ a mà: l'opció per a SMB és una opció separada, amb el seu propi valor per defecte de **8**. La trobeu a [Configuració → Configuració absorció](#Preferences-min_5m_carbimpact).
 
 ## Llaç
 

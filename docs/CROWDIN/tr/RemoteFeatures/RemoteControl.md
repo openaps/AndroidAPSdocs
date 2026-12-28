@@ -220,7 +220,9 @@ Bu konuda daha fazlası [burada](https://nightscout.github.io/nightscout/discove
 
 **AAPS** bu değişiklikleri Nightscout'tan almaz. Bu tür değişiklikleri doğrudan **AAPS** uygulamasında veya eşleştirilmiş bir **AAPSClient**'ta yapın.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Akıllı saatler
 

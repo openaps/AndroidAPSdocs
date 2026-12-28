@@ -38,6 +38,7 @@ In **AAPS** v4 the preferences are found on the **Settings** screen. There are t
 - Setting hidden in [simple mode](#preferences-simple-mode).
 
 (preferences-simple-mode)=
+
 **Simple mode**
 
 The **simple mode** is activated by default when you first install **AAPS**. In **simple mode**, a significant amount of settings is hidden and preferences are replaced by predefined values. You should switch off Simple mode once you become familiar with **AAPS** user interface and settings.
@@ -545,7 +546,7 @@ After 4 weeks you will be notified the password is about to expire. During a gra
 manually exporting settings from the maintenance menu.
 
 After the grace period of 1 week has passed the stored password expires and any automated settings export will abort while notifying the user, asking
-to reenter the password. [(**Automated settings exports**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) will be logged
+to reenter the password. [(**Automated settings exports**)](#automating-preference-settings-export) will be logged
 to the **AAPS** 'Careportal' and 'User entry' lists under Treatments.
 
 After enabling this option, make sure to perform a manual settings export, where you will be requested for your password, so that **AAPS** can store it.

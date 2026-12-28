@@ -1,5 +1,7 @@
 (quicklaunch)=
-# Hurtigstart (QuickLaunch, verktøylinjen med hurtigstartsknapper i oversikten)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Hurtigstart-verktøylinjen
 
 **Hurtigstart** (QuickLaunch) er den lille **verktøylinjen med hurtigstartsknapper** som ligger nederst i **AAPS**-oversikten, rett over navigasjonslinjen nederst. Det er en rad med knapper som du selv setter sammen: du bestemmer hvilke handlinger som skal ligge der, og i hvilken rekkefølge, slik at det du gjør oftest alltid er ett trykk unna på hovedskjermen.
 

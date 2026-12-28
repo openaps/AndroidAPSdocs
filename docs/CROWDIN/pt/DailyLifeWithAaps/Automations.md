@@ -272,11 +272,25 @@ nenhuma
 
 * nenhuma. Enquanto as condições de uma regra com esta ação forem verdadeiras, o **AAPS** não verifica as regras que estão abaixo dela na lista. Logo que as suas condições voltem a ser falsas, as regras abaixo são verificadas como de costume. Adicione-a a uma regra que deve ter prioridade sobre as regras abaixo dela (veja [a ordem das Automatizações](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Ações:** **Executar cena**, **Ativar cena**, **Desativar cena** (no grupo **Cenas**)
+**Ações:** **Executar cena**, **Parar cena**, **Ativar cena**, **Desativar cena** (no grupo **Cenas**)
 
 **Opções:**
 
-* selecione a [cena](Scenes.md) a executar, ativar ou desativar.
+* selecione a [cena](Scenes.md) a executar, parar, ativar ou desativar.
+* **Parar cena** termina a cena selecionada só se for a cena que está em curso agora. Se estiver em curso outra cena, essa não é alterada, e a regra é ignorada enquanto a cena selecionada não estiver em curso. A cena termina como se o próprio utilizador a tivesse parado: a cena seguinte não é iniciada.
+* Enquanto uma [cena](Scenes.md) está em curso, é ela que controla o alvo temporário e o perfil. As ações que iniciam ou param um alvo temporário, trocam o perfil ou alteram a percentagem do perfil precisam então de «nenhuma cena em curso», a não ser que uma ação **Parar cena** venha antes delas na mesma regra.
+
+(Automations-order-of-actions)=
+### A ordem das ações numa regra
+
+As ações de uma regra são executadas pela ordem da lista. Quando uma regra tem mais do que uma ação, cada ação tem uma pega: toque nela sem soltar para arrastar a ação para cima ou para baixo.
+
+A ordem é importante para as **Precondições** que o **AAPS** adiciona a uma regra. Uma ação anterior pode terminar aquilo que uma ação posterior precisa que esteja terminado:
+
+* *Parar Alvo Temp*, depois *Iniciar Alvo Temp*: a regra também é executada enquanto um alvo temporário está ativo, porque a primeira ação o termina.
+* *Parar cena*, depois *Executar cena* (ou uma ação de alvo temporário ou de perfil): a regra também é executada enquanto a primeira cena está em curso. Isto permite que uma só regra mude de cena.
+
+As precondições mostradas por baixo da regra adaptam-se a cada mudança de posição. Cada precondição é verificada outra vez imediatamente antes de a sua ação ser executada. Se uma ação anterior não conseguiu o que era necessário, a regra para aí e o [Registo da Automatização](#Automations-automation-logs) diz porquê, por exemplo *Parado, não se verifica agora: Alvo temporário inexistente*.
 
 Depois de adicionar a «Ação», os valores predefinidos devem ser alterados para o número desejado, tocando neles e ajustando-os.
 
@@ -366,6 +380,8 @@ Capturas de ecrã com as condições da Automatização:
 
 Nota: a execução da exportação fica registada no Careportal
 
+A ação espera até a exportação ter chegado a todos os locais que escolheu (local, armazenamento na nuvem ou ambos). Se um dos locais falhar, a ação falha e a mensagem diz qual foi, por exemplo «*Definições exportadas localmente, mas a exportação para o armazenamento na nuvem FALHOU!*».
+
 ### Exportações sem intervenção: Ativação do Pod (só bombas patch)
 
 Capturas de ecrã com as condições da Automatização:
@@ -377,6 +393,7 @@ Capturas de ecrã com as condições da Automatização:
 Nota: a execução da exportação fica registada no Careportal. Nota: a Automatização **nunca** é acionada se ainda não tiver feito antes uma exportação manual das definições. Veja [Definições → Manutenção](#preferences-maintenance-settings) para ativar corretamente a exportação de definições sem intervenção.
 
 
+(Automations-automation-logs)=
 ## Registo da Automatização
 
 O **AAPS** mostra um registo dos eventos mais recentes da **Automatização** na parte de baixo do ecrã **Automatização**, por baixo das regras. Use-o para confirmar que as suas regras foram acionadas quando esperava.

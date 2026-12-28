@@ -6,9 +6,10 @@
 
 * 在 DanaRS/i/i2 泵中，App 使用 "BASAL A"。已有的数据会被覆盖。
 
-    {contents} 目录
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## AAPS支持的胰岛素泵功能
 

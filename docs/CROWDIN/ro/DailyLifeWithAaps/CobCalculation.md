@@ -22,6 +22,7 @@ De exemplu, dacă în **Profilul** utilizatorului **ISF** este 100 și **I:C** e
 
 Carbohidrații vor fi absorbiți și prin metodele descrise mai jos, în funcție de algoritmul de sensibilitate selectat în **AAPS**-ul utilizatorului.
 
+(cob-calculation-oref1)=
 ## Sensibilitate la carbohidrați - Oref1
 
 Carbohidrații neabsorbiți sunt ignorați după timpul specificat:
@@ -35,12 +36,17 @@ Carbohidrații neabsorbiți sunt ignorați după timpul specificat:
 Captura de ecran de mai sus provine dintr-o versiune mai veche de **AAPS** — în **AAPS** 4 graficele arată puțin diferit, dar graficul **COB** conține aceleași informații.
 ```
 
+Cu Oref1, **AAPS** scade din COB cel puțin [min_5m_carbimpact](#Preferences-min_5m_carbimpact) la fiecare 5 minute. Așadar, COB de la o masă ajunge la zero cel târziu după: carbohidrați × factorul de sensibilitate la carbohidrați ÷ min_5m_carbimpact × 5 minute.
+
+De exemplu, cu 15 g de carbohidrați, un factor de sensibilitate la carbohidrați de 6,4 mg/dL pe gram și un min_5m_carbimpact de 8, COB ajunge la zero cel târziu după 15 × 6,4 ÷ 8 × 5 = 60 de minute. Dacă masa se absoarbe mai lent decât atât, COB arată 0 înainte ca toți carbohidrații să fie absorbiți.
 
 ## Sensibilitate la carbohidrați - WeightedAverage
 
 Absorbția este calculată astfel încât COB = 0 după timpul specificat:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Cu Sensibilitate AAPS și Sensibilitate estimată prin mediere, absorbția minimă de carbohidrați nu este o valoare fixă. **AAPS** împarte carbohidrații fiecărei mese la **Timpul maxim de absorbție**. De exemplu, când **Timpul maxim de absorbție** este de 6 ore, din 15 g de carbohidrați se scad cel puțin 2,5 g pe oră.
 
 Dacă se folosește absorbția minimă de carbohidrați (min_5m_carbimpact) în loc de valoarea calculată din abaterile **glicemiei**, apare un punct portocaliu pe graficul **COB**.
 
@@ -65,13 +71,15 @@ Dacă se folosește absorbția minimă de carbohidrați (min_5m_carbimpact) în 
 - Aveți grijă să nu supradozați și să nu acumulați insulină (insulin stacking)!
 
 
+(cob-calculation-why-not-detected)=
 ### De ce algoritmul nu detectează corect COB?
 
 Acest lucru se poate datora faptului că:
 - Este posibil ca utilizatorul să fi supraestimat carbohidrații la introducere.
 - Activitate / exerciții fizice după masa anterioară.
 - Raportul carbohidrați insulină necesită ajustare.
-- Valoarea pentru min_5m_carbimpact este greșită (recomandată este de 8 cu SMB, 3 cu AMA).
+- Masa se absoarbe mai lent decât absorbția minimă de carbohidrați (vedeți [Sensibilitate la carbohidrați - Oref1](#cob-calculation-oref1)).
+- Valoarea pentru [min_5m_carbimpact](#Preferences-min_5m_carbimpact) este greșită (implicit este 8, folosită doar cu **Sensibilitate Oref1**).
 
 
 ## Corecție manuală a carbohidraților introduși

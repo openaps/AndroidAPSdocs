@@ -18,35 +18,42 @@ Al empezar con **AAPS**, tienes que crear un **Perfil**, entender cómo hacer un
 
 Necesitas al menos un **Perfil** guardado. Un **Porcentaje del perfil** siempre se aplica con un **Cambio de perfil**: activas otra vez un **Perfil**, esta vez con un porcentaje.
 
-```{admonition} ¿Vienes de AAPS 3? :class: note Una pulsación larga en el nombre del perfil ya no abre el diálogo de cambio de perfil. **Toca** el nombre del perfil y luego el botón redondo **▶** abajo a la derecha: abre los mismos ajustes (porcentaje, duración, objetivo temporal de Actividad).
+```{note}
+**¿Vienes de AAPS 3?**
 
-    <br />1. En la pantalla principal, **toca el nombre del perfil** (junto al icono de la estrella). Se abre la [pantalla de Perfil](#ProfileSwitch-manage-v4) en la tarjeta del **Perfil** en uso, marcada como **ACTIVO**.
+Una pulsación larga en el nombre del perfil ya no abre el diálogo de cambio de perfil. **Toca** el nombre del perfil y luego el botón redondo **▶** abajo a la derecha: abre los mismos ajustes (porcentaje, duración, objetivo temporal de Actividad).
+```
+
+1. En la pantalla principal, **toca el nombre del perfil** (junto al icono de la estrella). Se abre la [pantalla de Perfil](#ProfileSwitch-manage-v4) en la tarjeta del **Perfil** en uso, marcada como **ACTIVO**.
     
-       ![Toca el nombre del perfil en la pantalla principal para abrir la pantalla de Perfil](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Toca el nombre del perfil en la pantalla principal para abrir la pantalla de Perfil](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Para mantener el mismo **Perfil**, deja seleccionada la tarjeta **ACTIVO**. Para cambiar también de **Perfil**, desliza a otra tarjeta.
+
+3. Toca el botón redondo **▶** (**Activar**) abajo a la derecha. Se abre la pantalla **Activar**.
+4. Ajusta el **Porcentaje** con **−** / **+** (pasos de 5 %), o escríbelo (de 30 a 250 %). El campo siempre empieza en **100 %**: no muestra el porcentaje que está en uso ahora. Por ejemplo, escribe **80** para un 20 % menos de insulina, o **120** para un 20 % más.
+5. Ajusta la **Duración** en minutos:
     
-    2. Para mantener el mismo **Perfil**, deja seleccionada la tarjeta **ACTIVO**. Para cambiar también de **Perfil**, desliza a otra tarjeta.
-    3. Toca el botón redondo **▶** (**Activar**) abajo a la derecha. Se abre la pantalla **Activar**.
-    4. Ajusta el **Porcentaje** con **−** / **+** (pasos de 5 %), o escríbelo (de 30 a 250 %). El campo siempre empieza en **100 %**: no muestra el porcentaje que está en uso ahora. Por ejemplo, escribe **80** para un 20 % menos de insulina, o **120** para un 20 % más.
-    5. Ajusta la **Duración** en minutos:
-       * **0** mantiene el nuevo porcentaje hasta que hagas otro **Cambio de perfil**;
-       * cualquier otro valor termina el cambio después de ese tiempo, y **AAPS** vuelve al **Perfil** que estaba en uso antes.
+    - **0** mantiene el nuevo porcentaje hasta que hagas otro **Cambio de perfil**;
+    - cualquier otro valor termina el cambio después de ese tiempo, y **AAPS** vuelve al **Perfil** que estaba en uso antes.
     
-       ![La pantalla Activar con 80 % durante 60 minutos](../images/v4/Profiles/profile_activate_percentage.png)
+    ![La pantalla Activar con 80 % durante 60 minutos](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Toca **▶ Activar** en la parte de abajo de la pantalla. Revisa el resumen en el diálogo **Cambio de perfil** y toca **OK**.
     
-    6. Toca **▶ Activar** en la parte de abajo de la pantalla. Revisa el resumen en el diálogo **Cambio de perfil** y toca **OK**.
-    
-       ![El diálogo de confirmación: perfil, porcentaje y duración](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    De vuelta en la pantalla principal, el nombre del perfil muestra el porcentaje y el tiempo que queda, por ejemplo *Normal (80%) (59')*, y se pone amarillo mientras está en curso un cambio con duración. Una estrella marca el cambio en el gráfico de glucosa. Consulta [la pantalla principal](#aaps-screens-profile--target).
-    
-    ![La pantalla principal durante un cambio de perfil al 80 %](../images/v4/Profiles/profile_switch_running.png)
-    
-    Para **volver al 100 %** antes del final, repite los pasos y deja el **Porcentaje** en 100 y la **Duración** en 0.
-    
-    ```{admonition} Porcentajes con un toque
-    :class: tip
-    Si usas a menudo el mismo porcentaje (deporte, enfermedad), añade un [acceso directo de perfil](#profile-shortcuts) a la barra de Lanzamiento rápido, o crea una [escena](Scenes.md). Ambos aplican un perfil con un porcentaje y una duración ya fijados, con un solo toque.
-    
+    ![El diálogo de confirmación: perfil, porcentaje y duración](../images/v4/Profiles/profile_activate_confirm.png)
+
+De vuelta en la pantalla principal, el nombre del perfil muestra el porcentaje y el tiempo que queda, por ejemplo *Normal (80%) (59')*, y se pone amarillo mientras está en curso un cambio con duración. Una estrella marca el cambio en el gráfico de glucosa. Consulta [la pantalla principal](#aaps-screens-profile--target).
+
+![La pantalla principal durante un cambio de perfil al 80 %](../images/v4/Profiles/profile_switch_running.png)
+
+Para **volver al 100 %** antes del final, repite los pasos y deja el **Porcentaje** en 100 y la **Duración** en 0.
+
+```{tip}
+**Porcentajes con un toque**
+
+Si usas a menudo el mismo porcentaje (deporte, enfermedad), añade un [acceso directo de perfil](#profile-shortcuts) a la barra de Lanzamiento rápido, o crea una [escena](Scenes.md). Ambos aplican un perfil con un porcentaje y una duración ya fijados, con un solo toque.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -62,9 +69,11 @@ Cuando hay un cambio temporal en curso, la tarjeta **ACTIVO** muestra su porcent
 
 Los botones de abajo actúan sobre el perfil **seleccionado**: **➕ Añadir**, **✏️ Editar**, **⧉ Clonar** y **Borrar**, y el botón redondo **▶ Activar** a la derecha. Para saber cómo rellenar los cuatro horarios en el editor (IC / ISF / BAS / OBJ), consulta [Crear y editar perfiles](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Duplicar** usa el icono de dos cuadrados que se usa a menudo para *copiar*, pero no hay nada que pegar: crea la copia en un solo paso. Confirma *¿Duplicar el perfil "Normal"?* y se añade un nuevo perfil llamado *Normal copy* al final del carrusel. Queda seleccionado y listo para **✏️ Editar** (donde también puedes cambiarle el nombre). No es lo mismo que duplicar un **Cambio de perfil** pasado desde el Historial de tratamientos, que crea un nuevo perfil *con el porcentaje y el desplazamiento de hora aplicados*. Consulta [Guardar un cambio de perfil para usarlo más tarde](#ProfileSwitch-keep-for-later).
+**⧉ Duplicar** usa el icono de dos cuadrados que se usa a menudo para *copiar*, pero no hay nada que pegar: crea la copia en un solo paso. Confirma *¿Duplicar el perfil "Normal"?* y se añade un perfil nuevo llamado *Copia de Normal* (o *Copia 2 de Normal* si ese nombre ya está en uso) al final del carrusel, ya seleccionado y listo para **✏️ Editar** (donde también puedes cambiarle el nombre). No es lo mismo que duplicar un **Cambio de perfil** pasado desde el Historial de tratamientos, que crea un nuevo perfil *con el porcentaje y el desplazamiento de hora aplicados*. Consulta [Guardar un cambio de perfil para usarlo más tarde](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **¿Solo ves el botón ▶ Activar?** Tus ajustes están protegidos, por eso la pantalla se abre en modo de solo lectura. Toca el **✏️ lápiz** en la barra superior e introduce tu contraseña de ajustes. Consulta [La protección de ajustes ahora también bloquea las pantallas de gestión](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**¿Solo ves el botón ▶ Activar?** Tus ajustes están protegidos, por eso la pantalla se abre en modo de solo lectura. Toca el **✏️ lápiz** en la barra superior e introduce tu contraseña de ajustes. Consulta [La protección de ajustes ahora también bloquea las pantallas de gestión](#v4changes-read-only-management).
 
 ### Reordenar perfiles
 
@@ -96,16 +105,23 @@ Si las tasas basales con el porcentaje elegido no son compatibles con tu bomba, 
 
 Toca **▶ Activar** y luego **OK** en el diálogo de confirmación. El perfil en uso lleva entonces la marca **ACTIVO** en su tarjeta.
 
-```{admonition} Tu bomba puede redondear las tasas basales :class: note Cada bomba solo puede dar tasas basales en sus propios pasos (por ejemplo 0,05 U/h), por eso redondea las tasas de tu **Perfil**. Entonces **AAPS** usa la basal que la bomba da de verdad, así la IOB y la TDD siguen siendo correctas. Si la bomba da un poco más o menos insulina al día que tu **Perfil**, el aviso *«Perfil basal actualizado en la bomba»* te dice cuánto, por ejemplo *«da 10,00 U al día en lugar de 10,12 U»*.
+```{note}
+**Tu bomba puede redondear las tasas basales**
+
+Cada bomba solo puede dar tasas basales en sus propios pasos (por ejemplo 0,05 U/h), por eso redondea las tasas de tu **Perfil**. Entonces **AAPS** usa la basal que la bomba da de verdad, así la IOB y la TDD siguen siendo correctas. Si la bomba da un poco más o menos insulina al día que tu **Perfil**, el aviso *«Perfil basal actualizado en la bomba»* te dice cuánto, por ejemplo *«da 10,00 U al día en lugar de 10,12 U»*.
 
 Si la bomba informa de una basal muy distinta de tu **Perfil**, **AAPS** mantiene la basal del **Perfil** y te pide que revises las tasas basales en la bomba.
+```
 
-    <br />```{admonition} Con el porcentaje y el desplazamiento de hora, un solo perfil sirve para mucho
-    :class: note
-    En lugar de crear muchos perfiles parecidos, ten un perfil base y aplícalo con otro **porcentaje** u otro **desplazamiento de hora** en situaciones que se repiten (enfermedad, ejercicio, viajes). Esto es justo lo que automatizan las [escenas](Scenes.md).
-    
+```{note}
+**Con el porcentaje y el desplazamiento de hora, un solo perfil sirve para mucho**
+
+En lugar de crear muchos perfiles parecidos, ten un perfil base y aplícalo con otro **porcentaje** u otro **desplazamiento de hora** en situaciones que se repiten (enfermedad, ejercicio, viajes). Esto es justo lo que automatizan las [escenas](Scenes.md).
+```
 
 Un cambio de perfil no se limita a esta pantalla. El mismo cambio también se puede iniciar desde un **reloj Wear OS**, un **cliente** emparejado (consulta [Control máster ↔ cliente](../RemoteFeatures/ClientMasterControl.md)), una **[escena](Scenes.md)** o una regla de **Automatización**.
+
+Mientras una [escena](Scenes.md) está en marcha, el perfil es de la escena: un cambio de perfil se rechaza hasta que la escena finaliza. Para cambiar el porcentaje, cámbialo en la escena: consulta [Cambiar la escena en marcha](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 

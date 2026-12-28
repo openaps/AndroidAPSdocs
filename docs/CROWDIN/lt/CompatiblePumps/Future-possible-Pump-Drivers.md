@@ -2,9 +2,10 @@
 
 Tai sąrašas kai kurių rinkoje esančių pompų, jų palaikymo būsenos kitose ciklo sistemose ir jų būsenos AAPS. Pabaigoje rasite informaciją, ko reikia, kad pompą būtų galima naudoti cikle („Loop capable“).
 
-    {contents} Turinys
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pompos, kurių integracija į AAPS vykdoma
 

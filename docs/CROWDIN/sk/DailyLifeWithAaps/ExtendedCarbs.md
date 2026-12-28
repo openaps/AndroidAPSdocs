@@ -81,7 +81,7 @@ Zadajte množstvo **Inzulín** a **Trvanie**, potom ťuknite na potvrdzovacie tl
 
 Pri pumpe Insight predĺžený bolus *nie je k dispozícii*, ak sa používa [emulácia TBR](#Accu-Chek-Insight-Pump-settings-in-aaps).
 
-Kým predĺžený bolus beží, okruh pracuje v režime **Otvorený okruh** (ikona okruhu na hlavnej obrazovke sa zmení) a po skončení predĺženého bolusu sa uzavretý okruh automaticky znova zapne:
+Kým predĺžený bolus beží, okruh pracuje v režime **Otvorený okruh** (hlavná obrazovka zobrazuje v pilulke profilu **Otvorený okruh** a šípka okolo kruhu glykémie sa sfarbí na modro) a po skončení predĺženého bolusu sa uzavretý okruh automaticky znova zapne:
 
 ![Ikona otvoreného okruhu na hlavnej obrazovke počas predĺženého bolusu](../images/extended_bolus_main_screen.png)
 

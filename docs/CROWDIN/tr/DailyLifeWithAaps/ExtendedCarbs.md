@@ -81,7 +81,7 @@ Bu nedenle **AAPS**, Dana ve Insight pompası kullananlar için yayma bolus suna
 
 Insight pompasında [GBO emülasyonu](#Accu-Chek-Insight-Pump-settings-in-aaps) kullanılıyorsa yayma bolus *kullanılamaz*.
 
-Yayma bolus çalışırken döngü **Açık Döngü** modunda çalışır (ana ekrandaki döngü simgesi değişir). Yayma bolus bittiğinde kapalı döngü otomatik olarak yeniden açılır:
+Yayma bolus çalışırken döngü **Açık Döngü** modunda çalışır (ana ekranda profil çubuğunda **Açık Döngü** görünür ve KŞ dairesinin çevresindeki ok maviye döner); yayma bolus bittiğinde kapalı döngü otomatik olarak yeniden açılır:
 
 ![Yayma bolus çalışırken ana ekrandaki Açık Döngü simgesi](../images/extended_bolus_main_screen.png)
 

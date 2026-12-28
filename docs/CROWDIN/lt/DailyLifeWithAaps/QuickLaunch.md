@@ -1,5 +1,7 @@
 (quicklaunch)=
-# QuickLaunch (greitųjų veiksmų įrankių juosta pagrindiniame ekrane)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# QuickLaunch įrankių juosta
 
 **QuickLaunch** – tai nedidelė **greitųjų veiksmų įrankių juosta** **AAPS** pagrindinio ekrano apačioje, iškart virš apatinės navigacijos juostos. Tai mygtukų eilutė, kurią galite pritaikyti sau: patys nusprendžiate, kokie veiksmai joje bus ir kokia tvarka. Taip dažniausiai atliekami veiksmai pagrindiniame ekrane visada pasiekiami vienu bakstelėjimu.
 

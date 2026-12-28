@@ -71,6 +71,15 @@ UpdateAaps3204.md
 Το κύριο τηλέφωνο δεν παίρνει πια θεραπείες, προσωρινούς στόχους, αλλαγές προφίλ ή αλλαγές του τρόπου λειτουργίας που καταχωρίστηκαν στον ιστότοπο του Nightscout ή σε άλλες εφαρμογές. Για να κάνετε αλλαγές από άλλο τηλέφωνο, χρησιμοποιήστε ένα συζευγμένο [AAPSClient](../RemoteFeatures/ClientMasterControl.md) και ενεργοποιήστε το **Να επιτρέπεται ο έλεγχος από πελάτες** στο κύριο τηλέφωνο.
 ```
 
+**Νέα**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Τροποποίηση**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ UpdateAaps3204.md
 - Τρόφιμα @MilosKozak:
   - Ένα τρόφιμο που προστίθεται ή αλλάζει στο Nightscout έρχεται στο AAPS χωρίς Πλήρη συγχρονισμό (#5675)
   - Το κύριο τηλέφωνο ανεβάζει τις δικές του αλλαγές τροφίμων στο Nightscout. Ένα συζευγμένο AAPSClient με τον ρόλο Φροντιστής αλλάζει τα τρόφιμα μέσω του κύριου τηλεφώνου ([Τα τρόφιμα μοιράζονται μέσω του Nightscout](#v4changes-food-sync))
-- [Σενάρια](../DailyLifeWithAaps/Scenes.md): το ποσοστό προφίλ ενός σεναρίου που εκτελείται αλλάζει σε βήματα του 5 @MilosKozak
+- [Σενάρια](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Ένα σενάριο που εκτελείται ελέγχει τον προσωρινό στόχο και το προφίλ: δεν μπορούν να αλλάξουν έξω από το σενάριο, εκτός από έναν προσωρινό στόχο υπογλυκαιμίας ([Τι δεν μπορείτε να αλλάξετε όσο εκτελείται ένα σενάριο](#scenes-locks))
+  - Το σενάριο που εκτελείται μπορεί να αλλάξει όσο εκτελείται· το ποσοστό προφίλ του αλλάζει με βήματα των 5 ([Αλλαγή του σεναρίου που εκτελείται](#scenes-change-running))
+  - Η κάρτα **Σε εξέλιξη** ξεκινά ένα σενάριο από τιμές που ορίζετε για λίγο, χωρίς να το αποθηκεύει στη λίστα των σεναρίων σας ([Το σενάριο «Σε εξέλιξη»](#scenes-ongoing))
+  - Ένα σενάριο κρατά τη δική του τιμή στόχου. Το **Φόρτωση στόχου από** αντιγράφει τον στόχο μιας προεπιλογής προσωρινού στόχου
+- [Αυτοματισμός](../DailyLifeWithAaps/Automations.md): νέα ενέργεια **Διακοπή σεναρίου** @olorinmaia
+- Κύρια οθόνη @MilosKozak:
+  - Νέα περιοχή κατάστασης: ο τρόπος λειτουργίας σχεδιάζεται γύρω από τον κύκλο BG, και chip δείχνουν τι κάνει το κύκλωμα με την ινσουλίνη τώρα και την ευαισθησία με λέξεις ([Περιοχή κατάστασης](#aaps-screens-profile--target))
+  - Η πάνω γραμμή κρύβεται σε κάθε διάταξη. Ένα κουμπί μενού και ένα κουμπί ρυθμίσεων μένουν δίπλα στην κάψουλα προφίλ
+  - Τα [widgets](../DailyLifeWithAaps/Widgets.md) **AAPS widget** και **Κύκλος γλυκόζης AAPS** μοιάζουν με την περιοχή κατάστασης της κύριας οθόνης
+- [Διαμόρφωση](#configuration-v4): μία κάρτα ανά κατηγορία. Ένα πάτημα σε ένα πρόσθετο το ανοίγει, το κουμπί εναλλαγής το αλλάζει @MilosKozak
+- Ρυθμίσεις: ένα banner ενημερώνει όταν η Απλή λειτουργία κρύβει ρυθμίσεις ([Απλή λειτουργία](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): το AAPS ελέγχει τον σειριακό αριθμό και το firmware της αντλίας κατά τη σύζευξη @MilosKozak
+- Εξαγωγή ρυθμίσεων από τον [Αυτοματισμό](../DailyLifeWithAaps/Automations.md): η ενέργεια περιμένει το ανέβασμα στο cloud και αποτυγχάνει όταν αποτύχει μια επιλεγμένη θέση @MilosKozak
+- Βοηθός ρύθμισης προφίλ: μια ηλικία πάνω από 18 παίρνει το προφίλ της ηλικίας 18 (#5689) @MilosKozak
 
 **Συνεισφέροντες**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Πλήρης λίστα αλλαγών: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ UpdateAaps3204.md
 - καθαρισμός των tests @ryanhaining @MilosKozak
 - νέες 110k+ γραμμές κώδικα, 240k γραμμές άλλαξαν, 6884 αρχεία άλλαξαν
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Σημαντικά σχόλια για τη χρήση του API v3 αντί του v1 για το Nightscout με το AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Σημαντικά σχόλια για τη χρήση του API v3 αντί του v1 για το Nightscout με το AAPS**
 
 Το v1 είναι το παλιό πρωτόκολλο για την ανταλλαγή δεδομένων ανάμεσα στον ιστότοπο του NS και τον διακομιστή του NS. Έχει πολλούς περιορισμούς
 - το v1 στέλνει μόνο δεδομένα 2 ημερών
@@ -785,7 +810,9 @@ UpdateAaps3204.md
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Έκδοση 2.8.1.1**
 

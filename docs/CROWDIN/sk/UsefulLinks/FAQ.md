@@ -46,7 +46,7 @@ Ak cez aplikáciu AAPS v hodinkách podávate bolus alebo meníte nastavenia, ka
 
 Ak si pumpu odpojíte kvôli sprchovaniu, kúpaniu, plávaniu, športu alebo iným aktivitám, musíte AAPS oznámiť, že sa nepodáva žiadny inzulín, aby bol IOB správny.
 
-Pumpu môžete odpojiť pomocou [ikony okruhu](#AapsScreens-loop-status) na hlavnej obrazovke AAPS: stlačte ju a zvoľte **Odpojiť pumpu** s potrebným trvaním. Ak aktivita trvá dlhšie, než ste plánovali, stlačte ikonu znova a zvoľte nové trvanie: pumpu nemusíte najprv znova pripojiť. Ako predísť nedostatku inzulínu pri dlhom odpojení, nájdete v časti [Odpojenie pumpy pri sprchovaní alebo aktivite](#pumps-cannulas-disconnecting).
+Pumpu môžete odpojiť v [režime prevádzky](#AapsScreens-loop-status) na hlavnej obrazovke AAPS: ťuknite na kruh glykémie a vyberte **Odpojiť pumpu** s trvaním, ktoré potrebujete. Ak aktivita trvá dlhšie, než ste plánovali, ťuknite naň znova a zvoľte nové trvanie: pumpu nemusíte najprv znova pripájať. Ako predísť nedostatku inzulínu pri dlhom odpojení, nájdete v časti [Odpojenie pumpy pri sprchovaní alebo aktivite](#pumps-cannulas-disconnecting).
 
 #### Odporúčania nie sú založené iba na jednej hodnote z CGM
 
@@ -62,7 +62,9 @@ Existuje niekoľko blogov s dobrými tipmi, ktoré vám pomôžu pochopiť prakt
     * [Hormóny a autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archivovaná kópia)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Aké núdzové vybavenie sa odporúča nosiť so sebou?
 
@@ -304,9 +306,11 @@ Ak sa pumpu nepodarí včas zastihnúť, nič sa nezmení: skontrolujte pripojen
 
 Tým sa resetuje iba hlavné heslo. Heslo alebo PIN pre nastavenia, aplikáciu alebo bolus sa neresetuje, ale namiesto nich môžete vždy použiť hlavné heslo.
 
-    {admonition} Staré súbory s nastaveniami
-    :class: warning
-    Súbory s nastaveniami exportované so starým hlavným heslom sa dajú importovať iba s týmto starým heslom.
+```{warning}
+**Staré súbory s nastaveniami**
+
+Súbory s nastaveniami exportované so starým hlavným heslom sa dajú importovať iba s týmto starým heslom.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Najprv skúste tlačidlo **Resetovať RileyLink** na obrazovke pumpy (pozrite st
 
 Červený varovný odznak na skratke zdroja glykémie v dolnej lište (v starších verziách červený trojuholník) znamená, že máte duplicitné glykémie a AAPS nedokáže presne vypočítať rozdiely (delty). Uzavretý okruh sa prepne do režimu **Ochrana pred nízkou glykémiou**: stále znižuje alebo pozastavuje bazál, aby vás chránil pred hypoglykémiou, ale nepodáva žiadny korekčný inzulín. Aby varovanie zmizlo, musíte z každej duplicitnej hodnoty vymazať jednu glykémiu. Ťuknutím na skratku otvorte [obrazovku zdroja glykémie](#aaps-screens-bg-source): duplicitná hodnota je zvýraznená červenou. Dlho podržte jeden riadok, ktorý chcete vymazať, označte po jednom z každej dvojice zdvojených riadkov a ťuknite na ikonu koša. Ak je v databáze príliš veľa duplicitných glykémií, možno budete musieť resetovať databázy AAPS. V tomto prípade stratíte aj štatistiky, IOB, COB a zvolený profil.
 
-Keď varovanie zmizne, AAPS sa sám nevráti do režimu **Uzavretý okruh**. Stlačte ikonu okruhu na hlavnej obrazovke a znova zvoľte **Uzavretý okruh**.
+Keď varovanie zmizne, AAPS sa sám nevráti do režimu **Uzavretý okruh**. Ťuknite na kruh glykémie na hlavnej obrazovke a znova vyberte **Uzavretý okruh**.
 
 Možná príčina problému: xDrip a/alebo NS spätne dopĺňajú glykémie (backfilling).
 

@@ -48,7 +48,9 @@ Lukket loop jobber innenfor mange sikkerhetsgrenser, som kan stilles inn individ
 
 Lukket loop er bare mulig hvis du er på **[opplæringsmål 7](#objectives-objective7)** eller høyere, og bruker en pumpe som støttes.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -180,7 +182,7 @@ Denne innstillingen er tilgjengelig når enten «Bruk dynamisk sensitivitet» el
 
 ### Aktiver SMB
 
-Aktiver denne for å bruke SMB-funksjonen. Hvis den er deaktivert, gis ingen **SMB-er**.
+Aktiver denne for å bruke SMB-funksjonen. Hvis den er deaktivert, gis ingen **SMB-er**. Mens en [scene](Scenes.md) som angir SMB, kjører, er det scenen som bestemmer, og en merknad under denne innstillingen sier det. Innstillingen gjelder igjen når scenen avsluttes.
 
 Når den er aktivert, blir nye innstillinger tilgjengelige.
 
@@ -311,9 +313,11 @@ Når du har valgt den, inneholder **Innstillinger** for den OpenAPS SMB-innstill
 - **SMB maks rekkeviddeforlengelse**: med hvilken faktor den vanlige grensen for SMB-størrelse ([maks antall minutter med basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutter som standard) kan overskrides. Standardverdien 1 endrer ingenting; opptil 5 er mulig. Øk denne eksperimentelle verdien sakte og med forsiktighet.
 - **IOB-terskelprosent**: prosentandelen av maks IOB som SMB-er deaktiveres over.
 
-    {admonition} Bare for erfarne brukere
-    :class: danger
-    Med standardverdiene endrer AutoISF ingenting. Hver verdi du øker, gjør **AAPS** mer aggressiv. Endre én verdi om gangen, i små steg, og følg med på resultatet i flere dager. Vær ekstremt forsiktig med en **AutoISF maksimum** over 2,5.
+```{danger}
+**Bare for erfarne brukere**
+
+Med standardverdiene endrer AutoISF ingenting. Hver verdi du øker, gjør **AAPS** mer aggressiv. Endre én verdi om gangen, i små steg, og følg med på resultatet i flere dager. Vær ekstremt forsiktig med en **AutoISF maksimum** over 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

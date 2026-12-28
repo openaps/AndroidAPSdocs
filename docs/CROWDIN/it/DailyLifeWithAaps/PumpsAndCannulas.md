@@ -11,7 +11,7 @@ Il cambio fisico della cartuccia o del serbatoio non si può fare da **AAPS**: v
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Guida per cambiare sia il serbatoio del micro sia la cannula
 
-1. In **AAPS**, disconnetti il micro: premi l'[icona del loop](#AapsScreens-loop-status) nella schermata principale e seleziona **Disconnetti micro** per 1 ora. L'icona diventa una spina grigia: indica che il micro è disconnesso.
+1. In **AAPS**, disconnetti il micro: tocca il cerchio della glicemia nella schermata principale per aprire la [modalità di esecuzione](#AapsScreens-loop-status) e seleziona **Disconnetti micro** per 1 ora. La freccia intorno al cerchio della glicemia diventa grigia con un simbolo di pausa, e la pillola del profilo mostra che il micro è disconnesso.
 
 2. Cambia fisicamente il serbatoio di insulina: stacca fisicamente il micro dal corpo e cambia serbatoio/cartuccia e cannula seguendo le istruzioni del produttore.
 
@@ -51,7 +51,7 @@ Nei casi meno chiari di problemi di erogazione dell'insulina, _ad es._ perdite, 
 (pumps-cannulas-disconnecting)=
 ## Disconnettere il micro per la doccia o per l'attività fisica
 
-Se togli il micro per la doccia, il bagno, il nuoto, gli sport di contatto o altre attività, devi far sapere ad **AAPS** che non viene erogata insulina, così l'IOB resta corretto. Puoi disconnettere il micro con l'[icona del loop](#AapsScreens-loop-status) nella schermata principale: premila e seleziona **Disconnetti micro** con la durata che ti serve. Se l'attività dura più del previsto, apri di nuovo la stessa finestra e scegli una nuova durata sotto **Disconnetti micro**: la disconnessione viene prolungata e la nuova durata parte da adesso. Non devi prima riconnettere il micro.
+Se togli il micro per la doccia, il bagno, il nuoto, gli sport di contatto o altre attività, devi far sapere ad **AAPS** che non viene erogata insulina, così l'IOB resta corretto. Il micro può essere disconnesso dalla [modalità di esecuzione](#AapsScreens-loop-status) nella schermata principale: tocca il cerchio della glicemia e seleziona **Disconnetti micro** con la durata che ti serve. Se l'attività dura più del previsto, apri di nuovo la stessa finestra e scegli una nuova durata sotto **Disconnetti micro**: la disconnessione viene prolungata e la nuova durata parte da adesso. Non devi prima riconnettere il micro.
 
 Mentre il micro è disconnesso non ricevi insulina, quindi dovresti riconnetterlo ogni due ore per recuperare la basale mancante. Puoi farlo riconnettendo il micro e facendo un bolo con le quantità di basale mancanti (_ad es._ delle ultime due ore) prima di disconnetterlo di nuovo. Questo aiuta a evitare una grave mancanza di insulina, che potrebbe portare a chetoacidosi diabetica (DKA). Se è scomodo riconnettere il micro durante l'attività (il sito della cannula è coperto, _ad es._ da una muta), valuta di fare invece un'iniezione con la penna. Puoi registrare questa iniezione manuale in **AAPS** e non serve farlo nel momento dell'iniezione (annota solo l'ora): quando riconnetti il micro puoi comunicare l'insulina e indicare l'ora in cui è stata davvero erogata.
 

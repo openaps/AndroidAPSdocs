@@ -18,7 +18,15 @@ De här instruktionerna beskriver hur du ställer in insulinpumpen Equil.
 ## Krav på hårdvara och programvara
 * **Kompatibel Equil-hårdvara**
 
-  För närvarande stöds Equil 5.3 och 5.4.
+  **AAPS** stöder pumparna i den här tabellen. Serienumret och firmwareversionen kontrolleras när du parkopplar pumpen:
+
+  | Serienumret börjar med | Firmware        |
+  | ---------------------- | --------------- |
+  | A, D, 0, 1 eller 3     | 5.3 eller högre |
+  | A                      | 2.x             |
+  | 6, 7, 8 eller 9        | 1.0 eller högre |
+
+  Alla andra pumpar nekas vid parkopplingen med meddelandet ”*AAPS stödjer inte denna pump eller denna firmwareversion*”. Om en sådan pump redan är parkopplad fortsätter den att gå, men **AAPS** visar samma meddelande när du startar ett reservoarbyte och startar inte fyllningen.
 
 * **AAPS** byggd och installerad enligt instruktionerna i [Bygga APK](../SettingUpAaps/BuildingAaps.md)
 

@@ -71,6 +71,15 @@ La versión 4.0.2 necesita **Nightscout 15.0.9** o posterior. Actualiza primero 
 El teléfono principal ya no toma tratamientos, objetivos temporales, cambios de perfil ni cambios del modo de funcionamiento introducidos en la web de Nightscout o en otras apps. Para hacer cambios desde otro teléfono, usa un [AAPSClient](../RemoteFeatures/ClientMasterControl.md) emparejado y activa **Permitir control del cliente** en el teléfono principal.
 ```
 
+**Novedades**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Modificado**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ El teléfono principal ya no toma tratamientos, objetivos temporales, cambios de
 - Alimentos @MilosKozak:
   - Un alimento que se añade o se cambia en Nightscout llega a AAPS sin una Sincronización completa (#5675)
   - El teléfono principal sube a Nightscout sus cambios de alimentos. Un AAPSClient emparejado con el rol Cuidador cambia los alimentos a través del teléfono principal ([Los alimentos se comparten a través de Nightscout](#v4changes-food-sync))
-- [Escenas](../DailyLifeWithAaps/Scenes.md): el porcentaje de perfil de una escena en curso cambia en pasos de 5 @MilosKozak
+- [Escenas](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - El objetivo temporal y el perfil son de la escena en marcha: no se pueden cambiar fuera de la escena, salvo un objetivo temporal Hipo ([Lo que no puedes cambiar mientras una escena está en marcha](#scenes-locks))
+  - La escena en marcha se puede cambiar mientras funciona; su porcentaje de perfil cambia en pasos de 5 ([Cambiar la escena en marcha](#scenes-change-running))
+  - La tarjeta **En curso** inicia una escena con valores que pones durante un tiempo, sin guardarla en tu lista de escenas ([La escena En curso](#scenes-ongoing))
+  - Una escena conserva su propio valor de objetivo. **Cargar objetivo desde** copia el objetivo de un preajuste de objetivo temporal
+- [Automatización](../DailyLifeWithAaps/Automations.md): nueva acción **Detener escena** @olorinmaia
+- Pantalla principal @MilosKozak:
+  - Nuevo bloque de estado: el modo de funcionamiento se dibuja alrededor del círculo de glucosa, y unos chips muestran lo que hace el lazo con la insulina ahora y la sensibilidad con palabras ([Bloque de estado](#aaps-screens-profile--target))
+  - La barra superior se oculta en todas las disposiciones de pantalla. Un botón de menú y un botón de ajustes se quedan al lado de la píldora del perfil
+  - Los [widgets](../DailyLifeWithAaps/Widgets.md) **Widget de AAPS** y **Círculo de glucosa de AAPS** se parecen al bloque de estado de la pantalla principal
+- [Configuración](#configuration-v4): una tarjeta por categoría. Un toque en un complemento lo abre, y el botón de cambio lo cambia @MilosKozak
+- Ajustes: un banner avisa cuando el Modo sencillo oculta ajustes ([Modo sencillo](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS comprueba el número de serie y el firmware de la bomba al emparejarla @MilosKozak
+- Exportación de ajustes con [Automatización](../DailyLifeWithAaps/Automations.md): la acción espera a la subida a la nube y falla cuando falla uno de los sitios elegidos @MilosKozak
+- Ayudante de perfil: una edad de más de 18 años recibe el perfil de 18 años (#5689) @MilosKozak
 
 **Colaboradores**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Registro completo de cambios: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Fecha de lanzamiento: 23-10-2023
 - limpieza de pruebas @ryanhaining @MilosKozak
 - 110k+ nuevas líneas de código, 240k líneas modificadas, 6884 archivos modificados
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Comentarios importantes sobre el uso de la API v3 frente a la v1 de Nightscout con AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Comentarios importantes sobre el uso de la API v3 frente a la v1 de Nightscout con AAPS**
 
 v1 es el protocolo antiguo que se usa para intercambiar datos entre el sitio web de NS y el servidor de NS. Tiene muchas limitaciones
 - v1 envía solo 2 días de datos
@@ -785,7 +810,9 @@ Fecha de lanzamiento: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Versión 2.8.1.1**
 

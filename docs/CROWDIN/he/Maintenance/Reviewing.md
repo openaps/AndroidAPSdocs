@@ -175,7 +175,9 @@ HbA1c: אומדן ההמוגלובין המסוכרר המתקבל, על סמך 
 
 לשונית זו מציגה את כל ההערות והרשומות של פורטל הטיפולים שנרשמו ב-**AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### מצב הפעלה
 
 ![מצב הפעלה](../images/Maintenance/TreatmentsView6.png)

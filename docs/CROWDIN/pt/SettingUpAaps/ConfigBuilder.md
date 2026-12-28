@@ -14,12 +14,12 @@ No **AAPS** v4, toque no **menu** (☰) no canto **superior esquerdo** do ecrã 
 
 ![O menu superior esquerdo com a entrada Configuração](../images/v4/Configuration/configuration_menu.png)
 
-Os plugins estão agrupados por **categoria** — por exemplo _Suavização_, _Calibração_, _Deteção de sensibilidade_, _APS_, _Comunicação_ e _Geral_. Cada linha mostra o nome da categoria e, por baixo, os plugins **ativados** como pequenos chips (p. ex. _APS → OpenAPS SMB_). Quando há mais de três plugins ativados, um chip **+N** mostra quantos mais existem.
+Os plugins estão agrupados por **categoria** — por exemplo _Suavização_, _Calibração_, _Deteção de sensibilidade_, _APS_, _Comunicação_ e _Geral_. Cada categoria é um cartão. O nome da categoria é uma pequena etiqueta no topo do cartão, e cada plugin **ativado** tem a sua própria linha em texto grande por baixo dela (p. ex. _APS → OpenAPS SMB_). Quando há mais de três plugins ativados, uma linha **+N** mostra quantos mais existem. Uma categoria sem nenhum plugin ativado mostra _Nenhum_.
 
-- Toque no **chip de um plugin** para abrir diretamente esse plugin: o seu próprio ecrã, ou as suas definições se não tiver ecrã.
-- Toque no **resto da linha** para abrir a categoria, onde ativa ou desativa os plugins.
+- Toque na **linha de um plugin** para abrir diretamente esse plugin: o seu próprio ecrã, ou as suas definições se não tiver ecrã.
+- Toque no **botão de troca** do cartão para abrir a categoria, onde ativa ou desativa os plugins.
 
-O ecrã **Configuração** abre sem a senha das definições. Se as suas definições estiverem [protegidas](#Preferences-settings-protection), a senha é pedida quando abre uma categoria, porque é aí que se mudam os plugins.
+O ecrã **Configuração** e os plugins abrem sem a senha das definições. Se as suas definições estiverem [protegidas](#Preferences-settings-protection), a senha é pedida quando toca no botão de troca, porque é aí que se mudam os plugins.
 
 ![O ecrã Configuração, com a lista das categorias de plugins](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Os itens **sem** o ícone são configurados **em cada dispositivo**. O exemplo m
 
 O ecrã de cada plugin abre-se de uma destas formas (os separadores e a caixa de seleção do olho do **AAPS** v3 já não existem, veja [O que mudou no AAPS v4](#v4-changes)):
 
-- **Configuração** → toque no chip do plugin por baixo da sua categoria, ou abra a categoria e toque em **Abrir plugin**,
+- **Configuração** → toque na linha do plugin no cartão da sua categoria, ou abra a categoria com o botão de troca e toque em **Abrir plugin**,
 - o painel **Gerir** da navegação inferior, para os ecrãs que usa mais (Perfil, Definições de insulina, Bomba, Automatização, Alimentos...),
 - um botão [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md) que adiciona o próprio utilizador,
 - a **barra de pesquisa** no ecrã principal.
@@ -69,6 +69,7 @@ Este módulo não pode ser desativado, porque é uma parte central do **AAPS**.
 Veja [O seu perfil AAPS](../SettingUpAaps/YourAapsProfile.md) para perceber o básico do que vai dentro do seu **Perfil**.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insulina
 
@@ -343,7 +344,7 @@ Selecione o tipo de deteção de sensibilidade. Para mais detalhes sobre os dife
 Pode ver a sua sensibilidade no ecrã principal num [gráfico adicional](#AapsScreens-section-g-additional-graphs), escolhendo SENS% e observando a linha branca. Atenção: precisa de estar no [Objetivo 8](#objectives-objective8) para deixar a Deteção de sensibilidade/o [Autosens](#Open-APS-features-autosens) ajustar automaticamente a quantidade de insulina administrada. Antes de atingir esse objetivo, a percentagem do Autosens / a linha no seu gráfico é mostrada apenas como informação.
 
 ### Configurações de absorção
-Se usar o Oref1 com **SMB**, tem de alterar **min_5m_carbimpact** para 8. O valor só é usado durante falhas nas leituras do **CGM** ou quando a atividade física «gasta» toda a subida da glicose que, de outra forma, faria o **AAPS** diminuir os HCA. Nos momentos em que a [absorção dos hidratos de carbono](../DailyLifeWithAaps/CobCalculation.md) não pode ser calculada dinamicamente a partir das reações do seu sangue, é aplicada uma diminuição padrão aos seus hidratos de carbono. Basicamente, é uma medida de segurança.
+Com a **Sensibilidade Oref1**, o impacto mínimo dos hidratos de carbono é a definição fixa **SMB: impacto mín. dos hidratos em 5 min** (predefinição 8). Com a **Sensibilidade AAPS** e a **Média ponderada da Sensibilidade**, o **AAPS** calcula-o a partir de cada refeição e do **Tempo máximo de absorção**. Não precisa de alterar nada manualmente quando muda o plugin de sensibilidade ou o algoritmo. Veja [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Nos momentos em que a [absorção dos hidratos de carbono](../DailyLifeWithAaps/CobCalculation.md) não pode ser calculada dinamicamente a partir das reações do seu sangue, é aplicada uma diminuição padrão aos seus hidratos de carbono. Basicamente, é uma medida de segurança.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +362,7 @@ Selecione o algoritmo APS desejado para ajustes da terapia. Pode ver os detalhes
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Algoritmo experimental para utilizadores avançados. Só aparece na lista depois de concluídos os objetivos.
 
-Se mudar do algoritmo AMA para o SMB, o _min_5m_carbimpact_ tem de ser alterado manualmente para **8** (valor predefinido para o SMB) em [Definições → Definições de absorção](#Preferences-min_5m_carbimpact).
+Se mudar do algoritmo AMA para o SMB, não precisa de alterar o _min_5m_carbimpact_ manualmente: a definição do SMB é separada, com o seu próprio valor predefinido de **8**. Encontra-a em [Definições → Definições de absorção](#Preferences-min_5m_carbimpact).
 
 ## Loop
 

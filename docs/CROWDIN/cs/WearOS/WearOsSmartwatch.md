@@ -20,12 +20,12 @@ Týká se to jen **ciferníků** – **komplikace** AAPS, dlaždice a funkce vzd
 
 Tabulka níže shrnuje, jak změna od Googlu ovlivňuje ciferníky AAPS (se starým enginem) podle verze Wear OS:
 
-| Verze Wear OS           | Základní Android | Úroveň API | Dopad na ciferníky AAPS (starý engine)                                                                                                                                                             |
-| ----------------------- | ---------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16       | 36         | **Staré ciferníky už nejsou k dispozici** – AAPS místo nich nainstaluje [ciferník ve formátu Watch Face Format](#wearos-aaps-v4-watchface): váš vlastní ciferník, nebo ciferník komplikací AAPS V4 |
-| Wear OS 5               | Android 14       | 34         | **Závažný** – aktivní (interaktivní) režim často selhává, komplikace zamrzají, animace se zastaví                                                                                                  |
-| Wear OS 4               | Android 13       | 33         | **Střední** – omezování, vynechané aktualizace, částečná selhání                                                                                                                                   |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11       | 30         | **Nízký** – starý engine je stále podporován                                                                                                                                                       |
+| Verze Wear OS           | Základní Android | Úroveň API | Dopad na ciferníky AAPS (starý engine)                                                                                                                                                                         |
+| ----------------------- | ---------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16       | 36         | **Staré ciferníky už nejsou dostupné** – AAPS místo nich instaluje [ciferník ve formátu Watch Face Format](#wearos-aaps-v4-watchface): váš vlastní ciferník, ciferník komplikací AAPS V4 nebo ciferník Přehled |
+| Wear OS 5               | Android 14       | 34         | **Závažný** – aktivní (interaktivní) režim často selhává, komplikace zamrzají, animace se zastaví                                                                                                              |
+| Wear OS 4               | Android 13       | 33         | **Střední** – omezování, vynechané aktualizace, částečná selhání                                                                                                                                               |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11       | 30         | **Nízký** – starý engine je stále podporován                                                                                                                                                                   |
 
 Pokud vaše hodinky mají verzi, na které ciferníky AAPS nefungují spolehlivě, můžete data AAPS místo toho zobrazit pomocí **komplikací** na kompatibilním ciferníku, nebo použít [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) s komplikací, který dostává data z pluginu [Externí aplikace](#external-companion-apps) v **AAPS**. Na **Wear OS 6 a novějších** AAPS nainstaluje náhradní ciferník v novém formátu – viz níže.
 
@@ -33,12 +33,21 @@ Pokud vaše hodinky mají verzi, na které ciferníky AAPS nefungují spolehliv�
 
 ### Wear OS 6 a novější – ciferník, který AAPS nainstaluje
 
-Hodinky s **Wear OS 6 nebo novějším** nemohou klasické ciferníky AAPS používat jako ciferníky. Pro tyto hodinky přináší aplikace AAPS pro hodinky dva ciferníky v novém formátu Googlu **Watch Face Format**. Wear OS dovolí aplikaci nainstalovat jen **jeden** ciferník, proto si vyberete, který z obou bude na hodinkách:
+Hodinky s **Wear OS 6 nebo novějším** nemohou klasické ciferníky AAPS používat jako ciferníky. Pro tyto hodinky přináší aplikace AAPS pro hodinky tři ciferníky vytvořené v novém formátu **Watch Face Format** od Googlu. Wear OS dovoluje aplikaci nainstalovat jen **jeden** ciferník, takže si vyberete, který bude na hodinkách:
 
 - **Vlastní ciferník** (výchozí): zobrazuje vlastní ciferník, který jste z telefonu nahráli tlačítkem **Nahrát ciferník** (viz [Přepnutí na ciferník AAPS](#WearOS_changing-to-AAPS-watchface)). Hodinky vykreslí váš návrh jako obrázek, takže funguje každý existující vlastní ciferník. Pozice komplikací, které vlastní ciferník může definovat, v tomto obrázku **nejsou k dispozici**, protože Wear OS posílá data komplikací jen skutečnému ciferníku. Dlouhým stisknutím ciferníku se dostanete k jeho jedinému nastavení: zda trvale zapnutý displej ukazuje obyčejné hodiny, nebo váš vlastní ztlumený návrh.
 - **Ciferník komplikací** (ciferník **AAPS V4**): jeho **sedm pozic pro komplikace** je **předem nastaveno s daty AAPS**: hodnota glykémie, IOB, COB, [komplikace Graf glykémie](#Watchfaces-complications), bazální dávka / dočasný cíl a ikona **Režim smyčky** v pozici vlevo nahoře (klepnutím na ni změníte režim smyčky z hodinek). Klepnutím na čas nahoře otevřete aplikaci budíku v hodinkách. Co jednotlivé pozice zobrazují, můžete změnit v editoru ciferníku.
+- **Ciferník Přehled** {bdg-info}`AAPS 4.0.2+`: jednoduchý ciferník, který je dobře čitelný a vypadá jako přehled v telefonu. Ukazuje kruh glykémie, IOB, COB a jeden řádek s tím, co smyčka právě dělá s inzulínem. Viz [Ciferník Přehled](#wearos-overview-watchface).
 
-Výběr provedete v telefonu: otevřete plugin **Wear** a v části **Ciferník nainstalován na hodinkách** vyberte jeden z obou. Tato karta se zobrazuje jen tehdy, když jsou připojené hodinky s Wear OS 6 nebo novějším. **AAPS** vás požádá o potvrzení, protože hodinky ciferník okamžitě vymění. Přepnutím z **Ciferníku komplikací** na jiný ciferník se také komplikace, které jste změnili v editoru ciferníku, vrátí na výchozí hodnoty; potvrzení vás na to upozorní. Když je vybraný **Ciferník komplikací**, tlačítka pro vlastní ciferník jsou skrytá a místo nich se zobrazí náhled ciferníku. Pokud nahrajete vlastní ciferník, když je vybraný **Ciferník komplikací**, **AAPS** vám připomene, že ho na hodinkách uvidíte, až přepnete na **Vlastní ciferník**.
+Vybíráte v telefonu: otevřete plugin **Wear** a podívejte se pod **Ciferník nainstalován na hodinkách**. Tato karta se zobrazuje jen tehdy, když jsou připojené hodinky s Wear OS 6 nebo novějším.
+
+{bdg-info}`AAPS 4.0.2+` Každý ciferník má kartu s náhledovým obrázkem a krátkým popisem. Přejetím do strany zobrazíte ostatní karty. Karta ciferníku, který je na hodinkách, má rámeček a text **Na hodinkách**. Chcete-li ciferník změnit, klepněte na jiné kartě na **Použít na hodinkách**. (**AAPS** 4.0.1 a starší ukazují seznam s prvními dvěma ciferníky.)
+
+![Plugin Wear s kartami ciferníků, na hodinkách je ciferník Přehled](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** vás požádá o potvrzení, protože hodinky ciferník okamžitě vymění. Když přejdete z **Ciferníku komplikací** nebo z **Ciferníku Přehled** na jiný ciferník, komplikace, které jste změnili v editoru ciferníku, se vrátí na výchozí hodnoty. Potvrzení to uvádí. Tlačítka pro vlastní ciferník (**Nahrát ciferník** a ostatní) se zobrazují jen tehdy, když je vidět karta **Vlastní ciferník**. Pokud nahrajete vlastní ciferník, když je na hodinkách jiný ciferník, **AAPS** vám připomene, abyste vybrali **Vlastní ciferník**.
+
+Karta může místo tlačítka ukazovat **Chcete-li použít tento ciferník, aktualizujte AAPS na hodinkách**. Aplikace **AAPS** na hodinkách je pak starší než aplikace v telefonu. Nainstalujte na hodinky stejnou verzi **AAPS Wear**.
 
 - Vybraný ciferník se **nainstaluje a aktivuje automaticky** při prvním spuštění aplikace AAPS na takových hodinkách a **aktualizuje se automaticky** spolu s aplikací pro hodinky.
 - Pokud jste ciferník odstranili, objeví se dole v **hlavní nabídce** aplikace AAPS na hodinkách položka **Nainstalovat ciferník** – klepnutím na ni ho znovu nainstalujete.
@@ -75,6 +84,67 @@ Na hodinkách zapněte **Vždy zapnutý displej** (**Nastavení** > **Displej**)
 :class: note
 Pokud je v **Nastavení** > **Zabezpečení a ochrana soukromí** nastaven **Typ zámku**, hodinky při zamčení skryjí data komplikací a ciferník ukazuje prázdné pozice, dokud hodinky neodemknete. Aby data zůstala viditelná, vypněte ve stejné nabídce **Skrýt informace**.
 ```
+
+(wearos-overview-watchface)=
+
+### Ciferník Přehled
+
+{bdg-info}`AAPS 4.0.2+`
+
+**Ciferník Přehled** je jednoduchý ciferník, který je dobře čitelný. Vypadá jako přehled v telefonu, takže se nemusíte učit dvě různá zobrazení. Jak ho dostat na hodinky, najdete v části [ciferník, který AAPS instaluje](#wearos-aaps-v4-watchface).
+
+| Ciferník                                                     | Sacharidy na později                                                                             | Vždy zapnutý displej                                                                             |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| ![Ciferník Přehled](../images/wearos/overview_watchface.png) | ![Ciferník Přehled se sacharidy na později](../images/wearos/overview_watchface_carbs_later.png) | ![Ciferník Přehled na vždy zapnutém displeji](../images/wearos/overview_watchface_always_on.png) |
+
+Co ukazuje:
+
+- **Kruh glykémie** z přehledu: hodnota glykémie, delta, stáří hodnoty a trend. Šipka režimu smyčky a značka SMB jsou na prstenci, stejně jako v telefonu. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **IOB** a **COB** pod kruhem. Sacharidy, které jste zadali na pozdější čas, se zobrazují na místě názvu **COB**, například „32 g později“.
+- **Inzulín nyní**: jeden řádek s tím, co smyčka právě dělá s inzulínem. Ukazuje dočasný bazál v % a poslední SMB. Když smyčka neběží (je pozastavená, odpojená nebo zakázaná), ukazuje zbývající čas. U režimu bez konce ukazuje název režimu.
+- **Dva boční pruhy** na okraji obrazovky. Ve výchozím nastavení ukazuje levý pruh baterii telefonu s **AAPS** a pravý pruh inzulín zbývající v zásobníku. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+
+Klepnutí otevře související obrazovku aplikace pro hodinky:
+
+| Klepnutí na         | Otevře                |
+| ------------------- | --------------------- |
+| Kruh glykémie       | _Graf glykémie_       |
+| Šipka režimu smyčky | _Výběr režimu smyčky_ |
+| IOB                 | _Bolus_               |
+| COB                 | _Průvodce_            |
+| Řádek inzulín nyní  | _Stav smyčky_         |
+
+Toto jsou klepnutí, když je **Akce po klepnutí na komplikaci** ponechaná na **Výchozí**, viz [Nastavení komplikací](#WearOsSmartwatch-complication-settings). Když je **Ovládání přes Wear** v telefonu vypnuté, otevírají šipka režimu smyčky, IOB a COB hlavní nabídku.
+
+(wearos-overview-watchface-side-bars)=
+
+**Boční pruhy.** Dlouze stiskněte ciferník, klepněte na **Přizpůsobit** a vyberte zdroj dat pro **Vlevo od kruhu** a **Vpravo od kruhu**. Změnit lze jen oba boční pruhy. Ostatní části ciferníku jsou pevně dané.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+
+**Vždy zapnutý displej.** Vždy zapnutý displej ukazuje čas a stejný kruh glykémie, jen tlumeněji, s hodnotou v bílé barvě. Dva přepínače v editoru ciferníku zobrazují nebo skrývají ostatní části: **Vždy zapnutý displej: IOB a COB** a **Vždy zapnutý displej: inzulín nyní**. Oba jsou ve výchozím nastavení zapnuté. Boční pruhy se na vždy zapnutém displeji nezobrazují. Stáří hodnoty se počítá samo, i když hodinky spí.
+
+**Stará data.** Hodnota starší než 12 minut je přeškrtnutá. Když hodinky 12 minut nedostaly z telefonu žádná data, šipka režimu smyčky a značka SMB zmizí. Řádek inzulín nyní je pak prázdný a IOB a COB ukazují „--“.
 
 ### Wear OS 3
 

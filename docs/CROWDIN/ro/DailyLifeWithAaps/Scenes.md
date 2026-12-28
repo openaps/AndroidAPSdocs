@@ -16,7 +16,7 @@ Un **scenariu** este o presetare cu nume care aplică **un set de acțiuni deoda
 
 - **Schimbare de profil** — schimbați profilul și/sau îl modificați procentual (de ex. 70 %).
 - **Țintă temporară** — setați o țintă temporară (de ex. *Exercițiu fizic*, *Mănânc în curând* sau o valoare personalizată).
-- **SMB pornit/oprit** — activați sau dezactivați super-micro-bolusurile cât timp scenariul este activ.
+- **SMB pornit/oprit** — porniți sau opriți super-micro-bolusurile cât timp scenariul este activ. Scenariul nu schimbă setarea dumneavoastră **Activați SMB**: cât timp rulează, scenariul decide, iar setarea se aplică din nou când scenariul se încheie.
 - **Modul buclei** — schimbați modul de funcționare (de ex. într-un mod mai prudent).
 - **Notă în careportal** — înregistrați un eveniment (de ex. *Activitate fizică*, *Boală*) astfel încât să apară pe grafic și în Nightscout.
 
@@ -63,7 +63,7 @@ Parcurgeți pașii cu **Următor**/**Înapoi**: *Schimbare de profil*, *Țintă 
 
 Fiecare pas începe cu o scurtă explicație a ceea ce face acțiunea. Pașii arată astfel, aici cu șablonul *Activitate fizică*:
 
-**Țintă temporară** — alegeți una dintre presetările dumneavoastră de țintă temporară:
+**Țintă temporară** — introduceți valoarea țintei. Butoanele **Încărcați ținta de la** de sub ea copiază ținta uneia dintre presetările dumneavoastră de țintă temporară. Scenariul își păstrează propria valoare: dacă schimbați presetarea mai târziu, scenariul nu se schimbă.
 
 ![Pasul Țintă temporară](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Un scenariu fără continuare vă cere doar să confirmați:
 
 Încheierea unui scenariu **anulează** modificările făcute de el (de exemplu schimbarea de profil și ținta temporară pe care le-a pornit). Fereastra **Încheiați scenariul** afișează ce va fi anulat, de exemplu *Anulați ținta temporară*, *Reveniți la profilul de dinainte de schimbare*, *Reactivați SMB* sau *Anulați modificarea modului de funcționare*. Intrările Careportal create de scenariu rămân: în acest caz fereastra spune *Intrările din CarePortal nu vor fi readuse la starea anterioară*. Confirmarea întreabă *Încheiați scenariul "..." și anulați modificările?* și afișează ce va fi anulat, câte un rând pentru fiecare modificare: de exemplu *Anulați ținta temporară*, *Reveniți la profilul de dinainte de schimbare*, *Reactivați SMB* sau *Anulați modificarea modului de funcționare*. Notele din Careportal rămân: lista se încheie atunci cu *Intrările din CarePortal nu vor fi readuse la starea anterioară*. Primiți aceeași confirmare, fie că încheiați scenariul din bannerul de pe ecranul principal, fie din ecranul Scenarii.
 
-Cât timp un scenariu este activ, profilul și ținta de pe ecranul principal au o mică pictogramă de scenariu, dacă scenariul le-a setat. Foaia **Scenarii** din navigarea de jos rămâne disponibilă pentru a porni alt scenariu:
+Cât timp un scenariu este activ, foaia **Scenarii** din navigarea de jos rămâne disponibilă pentru a porni alt scenariu:
 
 ![Foaia Scenarii cât timp un scenariu este activ](../images/v4/Scenes/scenes_sheet_active.png)
 
 Când durata se termină de la sine, modificările sunt anulate imediat, iar bannerul se schimbă în **Scenariu încheiat**, cu un buton **Renunțați**. Renunțarea doar șterge bannerul de pe ecran — scenariul în sine s-a terminat deja, deci regulile de automatizare și un scenariu de continuare merg mai departe fără să aștepte.
+
+(scenes-change-running)=
+### Schimbarea scenariului care rulează
+
+Nu trebuie să încheiați un scenariu pentru a-l ajusta. Cât timp rulează un scenariu, un card din partea de sus a foii **Scenarii** arată ce face el acum: **procentajul profilului**, **ținta**, **SMB** și ora de **sfârșit**. Pentru a deschide foaia, apăsați **Scenarii** în navigarea de jos sau apăsați bannerul scenariului de pe ecranul principal.
+
+- Schimbați o valoare cu **−** și **+**. Procentajul profilului se schimbă în pași de 5. O valoare schimbată este afișată în culoarea de accent.
+- Apăsați **Aplicați**. La fel ca la pornirea unui scenariu, primiți o confirmare care listează schimbarea înainte de a se aplica ceva.
+- **Încheiați** încheie scenariul.
+
+O valoare pe care scenariul nu o setează arată ce se aplică acum. Dacă o schimbați, ea devine parte a scenariului și se încheie odată cu el. Un scenariu fără sfârșit afișează *Până când îl închideți*: sfârșitul lui nu poate fi mutat. Schimbarea sfârșitului nu trimite nimic nou către pompă; un scenariu de continuare se mută odată cu noul sfârșit.
+
+(scenes-ongoing)=
+### Scenariul În desfășurare
+
+Când nu rulează niciun scenariu, cardul din partea de sus a foii **Scenarii** se numește **În desfășurare** (*Schimbați procentajul de profil, ținta sau SMB pentru o vreme*). Apăsați-l pentru a-l deschide, setați valorile dorite și ora de sfârșit, apoi apăsați **Start**. Aceasta pornește un scenariu format numai din aceste valori:
+
+- Nu este salvat în lista dumneavoastră de scenarii.
+- Are întotdeauna un sfârșit. Cardul propune o oră de acum înainte; mutați sfârșitul după cum aveți nevoie.
+- După ce rulează, se comportă ca orice alt scenariu: îl puteți schimba sau încheia din același card.
+
+Datorită scenariului În desfășurare, butonul **Scenarii** din navigarea de jos este prezent chiar și când nu ați creat niciun scenariu.
+
+(scenes-locks)=
+### Ce nu puteți schimba cât timp rulează un scenariu
+
+Ținta temporară și profilul aparțin scenariului care rulează, astfel încât sfârșitul lui să poată anula ce a setat. Cât timp rulează un scenariu:
+
+- O **schimbare de profil** sau o **țintă temporară** separată este refuzată, cu mesajul *Scenariul "…" se execută. Schimbă-l în scenariu sau termină scenariul mai întâi.* Este la fel de pe telefon, din **AAPSClient**, prin comenzi SMS și de pe ceas. Schimbați în schimb valoarea în scenariu (vedeți mai sus) sau încheiați scenariul.
+- Pe ecranul principal, o apăsare pe profil sau pe țintă deschide foaia **Scenarii** în locul ecranului Profil sau Țintă temporară.
+- O țintă temporară **Hipo** este întotdeauna permisă, la fel și încheierea ei. Cât timp este activă o țintă temporară Hipo, ținta de pe ecranul principal deschide ecranul Țintă temporară, ca de obicei.
+- Un bolus cu o țintă temporară *Mănânc în curând* este administrat în continuare. Doar ținta temporară este omisă, iar confirmarea spune *Ținta temporară nu este setată: scenariul "…" se execută*.
+- [Autotune](../AdvancedOptions/Autotune.md) își păstrează profilul ajustat, dar așteaptă cu schimbarea de profil până când scenariul s-a încheiat.
+- **Modul de funcționare** și setarea **Activați SMB** nu sunt blocate. Sub **Activați SMB**, o notă vă spune când un scenariu decide SMB, de exemplu *Scenariul Sport dezactivează SMB. Această setare se aplică din nou când scenariul se încheie.* Când un scenariu oprește SMB, rezultatul buclei spune *SMB oprit de scenariul …*. Un scenariu poate și să pornească SMB, dar obiectivele dumneavoastră, pompa, modul de funcționare și IOB maxim pot în continuare să interzică SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Când durata se termină de la sine, modificările sunt anulate imediat, iar ban
 Un scenariu nu trebuie pornit neapărat manual — **Automatizarea** îl poate rula pentru dumneavoastră. Când adăugați o acțiune la o regulă de automatizare (**Gestionați → Automatizare**), selectorul de acțiuni are o categorie **Scenarii**:
 
 - **Rulați scenariul** — activează un scenariu când se declanșează condițiile regulii (de exemplu la o oră stabilită, când ajungeți undeva sau când glicemia depășește un prag).
+- **Opriți scenariul** — încheie un scenariu înainte ca durata lui să se termine, de exemplu când plecați dintr-un loc. Încheie scenariul selectat numai dacă acel scenariu este cel care rulează acum și nu pornește scenariul de continuare.
 - **Activați scenariul** / **Dezactivați scenariul** — fac un scenariu disponibil (sau indisponibil) fără a-l activa.
 
 ![Acțiunile „Scenarii” din selectorul de acțiuni Automatizare](../images/v4/Scenes/automation_scene_action.png)
 
 Automatizarea poate și să **reacționeze la** un scenariu: lista de condiții include o condiție **Scenariu**, astfel încât o regulă să ruleze doar cât timp este activ un anumit scenariu. Împreună cu **acțiunea de final** a unui scenariu (anulare, notificare sau continuare cu alt scenariu), aceasta permite scenariilor să pornească, să se succeadă și să se termine automat.
+
+Cât timp rulează un scenariu, acțiunile de Automatizare care pornesc sau opresc o țintă temporară, schimbă profilul sau schimbă procentajul profilului nu rulează, deoarece aceste valori aparțin scenariului. Pentru ca o singură regulă să treacă de la un scenariu la următorul sau să seteze o țintă temporară după un scenariu, puneți **Opriți scenariul** primul în lista de acțiuni a regulii — vedeți [ordinea acțiunilor](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ Automatizarea poate și să **reacționeze la** un scenariu: lista de condiții 
 
 **Scenariul activ în prezent este sincronizat** pe toate dispozitivele dumneavoastră asociate — îl activați pe un telefon, iar celelalte îl afișează și ele.
 
-Un **client** asociat (**AAPSClient**) poate de asemenea să activeze sau să încheie un scenariu: cererea este trimisă către **dispozitivul principal**, care creează confirmarea și aplică scenariul în starea proprie. Vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md) pentru detalii despre cum funcționează.
+Un **client** asociat (**AAPSClient**) poate și el să activeze, să schimbe sau să încheie un scenariu și să pornească scenariul În desfășurare: cererea este trimisă către **dispozitivul principal**, care creează confirmarea și o aplică pe propria stare. Aceasta necesită [rolul](#client-master-control-roles) *Îngrijitor* sau unul mai mare și aceeași versiune **AAPS** pe ambele telefoane. Vezi [Controlul dispozitiv principal ↔ client](../RemoteFeatures/ClientMasterControl.md) pentru detalii despre cum funcționează.
 
 (scenes-from-watch)=
 ### De pe un ceas Wear OS

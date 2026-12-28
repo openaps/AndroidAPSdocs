@@ -175,7 +175,9 @@ Mygtuku **Klonuoti**, rodomu **2** eilutėje, galite sukurti **Profilio keitimas
 
 Šiame skirtuke rodomos visos pastabos ir terapijos įrašai, užregistruoti **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Veikimo režimas
 
 ![Veikimo režimas](../images/Maintenance/TreatmentsView6.png)

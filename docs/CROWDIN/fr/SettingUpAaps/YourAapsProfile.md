@@ -290,7 +290,7 @@ L'[Assistant Profil](#aaps-screens-profile-helper) (menu ☰ → **Assistant Pro
 
 **L'assistant profil a pour but de vous aider à trouver le profil initial de votre enfant. Même s'il est basé sur des données de deux hôpitaux différents, parlez-en toujours avec votre équipe médicale avant d'utiliser un nouveau profil !**
 
-L'assistant de profil propose un ensemble de données d'enfants provenant de deux hôpitaux différents pour vous permettre de trouver un profil initial pour votre enfant jusqu'à 18 ans.
+L'assistant de profil propose un ensemble de données d'enfants provenant de deux hôpitaux différents pour vous permettre de trouver un profil initial pour votre enfant jusqu'à 18 ans. Si vous saisissez un âge supérieur à 18 ans, le profil de 18 ans est utilisé, et le poids n'est pas demandé : saisissez la DTQ.
 
 ![Assistant Profil Enfant 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

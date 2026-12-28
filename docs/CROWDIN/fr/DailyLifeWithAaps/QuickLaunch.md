@@ -1,5 +1,7 @@
 (quicklaunch)=
-# QuickLaunch (lancement rapide)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Barre QuickLaunch
 
 **QuickLaunch** est la petite **barre d'actions rapides** qui flotte en bas de l'écran principal d'**AAPS**, juste au-dessus de la barre de navigation du bas. C'est une rangée personnalisable de boutons en un seul appui : vous choisissez les actions qui y figurent et leur ordre, pour que ce que vous faites le plus souvent soit toujours à un appui sur l'écran principal.
 

@@ -71,6 +71,15 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 메인 휴대폰은 Nightscout 웹사이트나 다른 앱에서 입력한 처치, 임시 목표, 프로파일 변경, 실행 모드 변경을 더 이상 받지 않습니다. 다른 휴대폰에서 변경하려면 페어링된 [AAPSClient](../RemoteFeatures/ClientMasterControl.md)를 사용하고 메인 휴대폰에서 **클라이언트 제어 허용**을 켜십시오.
 ```
 
+**새 기능**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **변경됨**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 - 음식 @MilosKozak:
   - Nightscout에서 추가하거나 변경한 음식은 전체 동기화 없이 AAPS로 들어옵니다 (#5675)
   - 메인 휴대폰은 음식 변경 사항을 Nightscout에 업로드합니다. 보호자 역할로 페어링된 AAPSClient는 메인 휴대폰을 통해 음식을 변경합니다([음식은 Nightscout를 통해 공유됩니다](#v4changes-food-sync))
-- [장면](../DailyLifeWithAaps/Scenes.md): 실행 중인 장면의 프로파일 퍼센트가 5 단위로 변경됨 @MilosKozak
+- [장면](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - 실행 중인 장면이 임시 목표와 프로파일을 관리합니다: 저혈당 임시 목표를 제외하고는 장면 밖에서 변경할 수 없습니다([장면이 실행되는 동안 변경할 수 없는 것](#scenes-locks))
+  - 실행 중인 장면을 실행 중에 변경할 수 있습니다. 프로파일 퍼센트는 5 단위로 바뀝니다([실행 중인 장면 변경하기](#scenes-change-running))
+  - **진행 중** 카드는 잠시 사용할 값을 설정하여 장면을 시작합니다. 이 장면은 장면 목록에 저장되지 않습니다([진행 중 장면](#scenes-ongoing))
+  - 장면은 자체 목표 값을 유지합니다. **목표 불러오기**는 임시 목표 프리셋의 목표를 복사합니다
+- [자동화](../DailyLifeWithAaps/Automations.md): 새 동작 **장면 중지** @olorinmaia
+- 메인 화면 @MilosKozak:
+  - 새 상태 블록: 실행 모드가 혈당 원 둘레에 그려지고, 칩은 루프가 지금 인슐린으로 무엇을 하는지와 민감도를 말로 보여 줍니다([상태 블록](#aaps-screens-profile--target))
+  - 상단 바는 모든 레이아웃에서 숨겨집니다. 메뉴 버튼과 설정 버튼은 프로파일 막대 옆에 남아 있습니다
+  - [위젯](../DailyLifeWithAaps/Widgets.md) **AAPS 위젯**과 **AAPS 혈당 원**은 메인 화면의 상태 블록과 같은 모양입니다
+- [구성](#configuration-v4): 분류마다 카드 하나. 플러그인을 탭하면 플러그인이 열리고, 교체 버튼으로 플러그인을 바꿉니다 @MilosKozak
+- 설정: 간단 모드가 설정을 숨기면 배너가 알려 줍니다([간단 모드](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS가 페어링할 때 펌프의 일련번호와 펌웨어를 확인합니다 @MilosKozak
+- [자동화](../DailyLifeWithAaps/Automations.md)로 설정 내보내기: 동작이 클라우드 업로드를 기다리며, 선택한 위치 중 하나가 실패하면 동작도 실패합니다 @MilosKozak
+- 프로파일 도우미: 18세가 넘는 나이는 18세의 프로파일을 받습니다 (#5689) @MilosKozak
 
 **기여자**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 전체 변경 기록: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 - 테스트 정리 @ryanhaining @MilosKozak
 - 새 코드 110k+ 줄, 변경 240k 줄, 변경된 파일 6884개
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **AAPS에서 Nightscout용 v3 API와 v1 API 사용에 관한 중요 참고 사항**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**AAPS에서 Nightscout용 v3 API와 v1 API 사용에 관한 중요 참고 사항**
 
 v1은 NS 웹사이트와 NS 서버 사이에서 데이터를 주고받는 데 쓰는 오래된 프로토콜입니다. 제한이 많습니다
 - v1은 2일 분량의 데이터만 보냅니다
@@ -785,7 +810,9 @@ v3는 새 프로토콜입니다. 더 안전하고 효율적입니다
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **버전 2.8.1.1**
 

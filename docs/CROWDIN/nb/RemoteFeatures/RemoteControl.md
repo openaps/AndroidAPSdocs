@@ -220,7 +220,9 @@ Mer om dette [her](https://nightscout.github.io/nightscout/discover/#edit-mode-e
 
 **AAPS** tar ikke imot disse endringene fra Nightscout. Gjør slike endringer direkte i **AAPS**-appen, eller på en sammenkoblet **AAPSClient**.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Smartklokker
 

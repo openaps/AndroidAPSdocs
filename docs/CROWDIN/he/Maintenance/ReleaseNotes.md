@@ -71,6 +71,15 @@ UpdateAaps3204.md
 הטלפון הראשי כבר לא מקבל טיפולים, יעדים זמניים, שינויי פרופיל או שינויים במצב ההפעלה שהוזנו באתר Nightscout או באפליקציות אחרות. כדי לבצע שינויים מטלפון אחר, יש להשתמש ב-[AAPSClient](../RemoteFeatures/ClientMasterControl.md) מצומד ולהפעיל את **מתן אפשרות לשליטה ממכשיר לקוח** בטלפון הראשי.
 ```
 
+**חדש**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **שינויים**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ UpdateAaps3204.md
 - מזון @MilosKozak:
   - מזון שנוסף או השתנה ב-Nightscout מגיע ל-AAPS בלי סנכרון מלא (#5675)
   - הטלפון הראשי מעלה את שינויי המזון שלו ל-Nightscout. AAPSClient מצומד עם התפקיד 'טיפול' משנה מזון דרך הטלפון הראשי ([המזון משותף דרך Nightscout](#v4changes-food-sync))
-- [תרחישים](../DailyLifeWithAaps/Scenes.md): אחוז הפרופיל של תרחיש פועל משתנה בצעדים של 5 @MilosKozak
+- [תרחישים](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - תרחיש שפועל שולט ביעד הזמני ובפרופיל: לא ניתן לשנות אותם מחוץ לתרחיש, חוץ מיעד זמני להיפוגליקמיה ([מה לא ניתן לשנות כל עוד תרחיש פועל](#scenes-locks))
+  - ניתן לשנות את התרחיש שפועל בזמן שהוא פועל; אחוז הפרופיל שלו משתנה בצעדים של 5 ([שינוי התרחיש שפועל](#scenes-change-running))
+  - הכרטיס **מתמשך** מפעיל תרחיש מערכים שאתם מגדירים לזמן מוגבל, בלי לשמור אותו ברשימת התרחישים שלכם ([התרחיש המתמשך](#scenes-ongoing))
+  - תרחיש שומר ערך יעד משלו. **טעינת יעד מתוך** מעתיק את היעד של הגדרה מוכנה של יעד זמני
+- [אוטומציה](../DailyLifeWithAaps/Automations.md): פעולה חדשה **עצירת תרחיש** @olorinmaia
+- המסך הראשי @MilosKozak:
+  - אזור מצב חדש: מצב ההפעלה מצויר סביב מעגל הסוכר, ושבבים מציגים במילים מה הלולאה עושה עם האינסולין עכשיו ואת הרגישות ([אזור המצב](#aaps-screens-profile--target))
+  - הסרגל העליון מוסתר בכל פריסה. לחצן תפריט ולחצן הגדרות נשארים ליד תגית הפרופיל
+  - ה[ווידג'טים](../DailyLifeWithAaps/Widgets.md) **ווידג'ט AAPS** ו**מעגל סוכר AAPS** נראים כמו אזור המצב של המסך הראשי
+- [הגדרות תצורה](#configuration-v4): כרטיס אחד לכל קטגוריה. הקשה על תוסף פותחת אותו, לחצן ההחלפה מחליף אותו @MilosKozak
+- הגדרות: באנר מודיע כאשר המצב הפשוט מסתיר הגדרות ([מצב פשוט](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): AAPS בודק את המספר הסידורי ואת הקושחה של המשאבה בזמן הצימוד @MilosKozak
+- ייצוא הגדרות באמצעות [אוטומציה](../DailyLifeWithAaps/Automations.md): הפעולה ממתינה להעלאה לענן ונכשלת כאשר מקום שנבחר נכשל @MilosKozak
+- עוזר הפרופילים: גיל מעל 18 מקבל את הפרופיל של גיל 18 (#5689) @MilosKozak
 
 **תורמים**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 רשימת השינויים המלאה: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ UpdateAaps3204.md
 - ניקוי בדיקות @ryanhaining @MilosKozak
 - 110k+ שורות קוד חדשות, שינוי 240k שורות, 6884 קבצים שהשתנו
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **הערות חשובות על שימוש ב-API v3 לעומת v1 של Nightscout עם AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**הערות חשובות על שימוש ב-API v3 לעומת v1 של Nightscout עם AAPS**
 
 v1 הוא הפרוטוקול הישן לחילופי נתונים בין אתר NS לשרת NS. יש לו מגבלות רבות
 - v1 שולח נתונים של 2 ימים בלבד
@@ -785,7 +810,9 @@ v3 הוא פרוטוקול חדש. בטוח ויעיל יותר
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **גרסה 2.8.1.1**
 

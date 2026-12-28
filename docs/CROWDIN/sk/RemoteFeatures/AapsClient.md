@@ -115,7 +115,7 @@ Hlavná obrazovka klienta zrkadlí sledovaný okruh:
 ![Domovská obrazovka AAPSClient](../images/v4/AapsClient/aapsclient_home.png)
 
 - **Glykémia, grafy, IOB/COB a profil** pochádzajú z Nightscoutu, presne tak, ako ich nahralo hlavné zariadenie.
-- Zobrazený **stav okruhu** je stav **hlavného zariadenia** (klient nemá vlastný okruh). Kým klient nedostane z Nightscoutu režim prevádzky hlavného zariadenia, rámček režimu prevádzky ukazuje **otáznik** (neznámy).
+- Zobrazený **stav okruhu** je stav **hlavného zariadenia** (klient nemá vlastný okruh). Kým klient nedostane z Nightscoutu režim prevádzky hlavného zariadenia, pilulka profilu zobrazuje namiesto režimu prevádzky **otáznik** (neznámy).
 - **Karta stavu** ukazuje zásobník a batériu **sledovanej pumpy** a batériu nahrávacieho zariadenia, prevzaté zo stavu zariadenia v Nightscoute — klient nemá pumpu, preto v aplikácii nie je žiadny miestny stav pumpy ani správa pumpy.
 - Dolná lišta ponúka **Ošetrenia**, **Scény** a **Spravovať**, keď je klient spárovaný (pred spárovaním iba **Spravovať**) — nie sú tu karty pumpy ani cieľov.
 

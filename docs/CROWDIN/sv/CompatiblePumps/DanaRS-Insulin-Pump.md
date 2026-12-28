@@ -6,9 +6,10 @@
 
 * I pumparna DanaRS/i/i2 använder appen "BASAL A". Befintliga data skrivs över.
 
-    {contents} Innehåll
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Pumpens funktioner med AAPS
 

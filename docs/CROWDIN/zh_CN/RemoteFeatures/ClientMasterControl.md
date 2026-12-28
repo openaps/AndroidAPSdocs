@@ -1,4 +1,6 @@
-(client-master-control)= (master-client-control-signed-remote-control)=
+(client-master-control)=
+
+(master-client-control-signed-remote-control)=
 # 主机 ↔ 客户端控制
 
 从 **AAPS** 第 4 版起，运行 **AAPSClient** 的关注者手机不仅能通过 Nightscout *通告*治疗，还能做更多事情：与主手机**配对**后，它可以发送**已签名的命令**，由主手机（**主机**）检查、确认并执行，包括在主机的泵上输注**胰岛素大剂量**。

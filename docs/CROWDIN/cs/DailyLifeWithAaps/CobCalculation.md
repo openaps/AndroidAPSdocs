@@ -22,6 +22,7 @@ Pokud má například **profil** uživatele **ISF** 100 a **I:C** 5, bude faktor
 
 Sacharidy se budou vstřebávat také způsoby popsanými níže, podle toho, jaký algoritmus citlivosti si uživatel v **AAPS** vybral.
 
+(cob-calculation-oref1)=
 ## Citlivost sacharidů – Oref1
 
 Nevstřebané sacharidy se po zadané době odříznou:
@@ -35,12 +36,17 @@ Nevstřebané sacharidy se po zadané době odříznou:
 Snímek obrazovky výše je ze starší verze **AAPS** – v **AAPS** 4 vypadají grafy trochu jinak, ale graf **COB** obsahuje stejné informace.
 ```
 
+S Oref1 odečte **AAPS** z COB každých 5 minut alespoň [min_5m_carbimpact](#Preferences-min_5m_carbimpact). COB jídla tedy klesne na nulu nejpozději za: sacharidy × faktor citlivosti na sacharidy ÷ min_5m_carbimpact × 5 minut.
+
+Například při 15 g sacharidů, faktoru citlivosti na sacharidy 6,4 mg/dl na gram a min_5m_carbimpact 8 klesne COB na nulu nejpozději za 15 × 6,4 ÷ 8 × 5 = 60 minut. Pokud se jídlo vstřebává pomaleji, než vychází z tohoto výpočtu, ukáže COB hodnotu 0 dřív, než se všechny sacharidy vstřebají.
 
 ## Citlivost sacharidů – WeightedAverage
 
 Vstřebávání se počítá tak, aby po zadané době bylo COB = 0:
 
 ![AAPS, Vážený průměr](../images/cob_aaps2_orange_II.png)
+
+U pluginů Sensitivita AAPS a Sensitivita vážený průměr není minimální vstřebávání sacharidů pevná hodnota. **AAPS** vydělí sacharidy každého jídla hodnotou **Maximální doba absorpce**. Například když je **Maximální doba absorpce** 6 hodin, z 15 g sacharidů ubude každou hodinu alespoň 2,5 g.
 
 Pokud se místo hodnoty vypočtené z odchylek **glykémie** použije minimální vstřebávání sacharidů (min_5m_carbimpact), objeví se v grafu **COB** oranžová tečka.
 
@@ -65,13 +71,15 @@ Na snímku obrazovky výše se 66 % času počítalo vstřebávání sacharidů 
 - Dejte pozor, abyste se nepředávkovali a nevrstvili inzulín!
 
 
+(cob-calculation-why-not-detected)=
 ### Proč algoritmus nedetekuje COB správně?
 
 Může to být proto, že:
 - Uživatel možná při zadávání sacharidů jejich množství přecenil.
 - Aktivita / cvičení po předchozím jídle.
 - Inzulínosacharidový poměr (I:C) je potřeba upravit.
-- Hodnota pro min_5m_carbimpact je chybná (doporučeno je 8 s SMB, 3 s AMA).
+- Jídlo se vstřebává pomaleji, než je minimální vstřebávání sacharidů (viz [Citlivost sacharidů – Oref1](#cob-calculation-oref1)).
+- Hodnota [min_5m_carbimpact](#Preferences-min_5m_carbimpact) je špatná (výchozí hodnota je 8, používá se jen s pluginem **Sensitivita Oref1**).
 
 
 ## Ruční korekce zadaných sacharidů

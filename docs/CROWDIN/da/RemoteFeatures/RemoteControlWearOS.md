@@ -1,4 +1,6 @@
-# Betjening af AAPS med dit Wear OS-smartur
+(operation-of-aaps-via-your-wear-os-smartwatch)=
+
+# Fjernstyring fra et Wear OS-ur
 
 (Watchfaces-aaps-watchfaces)=
 
@@ -115,343 +117,372 @@ Den samlede mængde vises på resultatsiden, så du altid kan se den mængde, du
 
 Hvis **AAPS** har måttet begrænse dosis, for eksempel fordi den beregnede bolus er over din indstilling for **maks. bolus**, står der en ravgul advarselslinje under totalen (for eksempel *»Bolus-begrænsning anvendt«*). Det samme gælder for en begrænset mængde kulhydrater.
 
-```{admonition} Dette er ikke det samme som Beregnerprocent :class: note Indstillingen **Beregnerprocent** lader dig indtaste en *procentdel* af den beregnede bolus, **før** resultatsiden vises. Knapperne **−** og **+** justerer den *endelige mængde* **på** resultatsiden. Du kan bruge begge.
+```{note}
+**Dette er ikke det samme som Beregnerprocent**
 
-    <br />(WearOsSmartwatch-wizard-meal-type)=
-    
-    ### Valg af måltidstype
-    
-    Beregneren på uret kan dele kulhydraterne i et langsomt måltid op i kulhydrater nu og e-kulhydrater senere, ligesom [kulhydrattypen](#AapsScreens-carbs-type) i telefonens beregner. Slå **Måltidstype i beregner** til under urets **Indstillinger** > **Interface**. Indstillingen er slået fra som standard, og så springes siden **Måltidstype** over.
-    
-    * Når du har indtastet kulhydraterne, viser siden **Måltidstype** tre ikoner: **Brød**, **Kage** og **Pizza**. Tryk på et ikon: dets navn og de kulhydrater, det giver, vises under ikonerne, for eksempel *65 g* for brød eller *52+22 g* for pizza (52 g nu og 22 g e-kulhydrater senere). **Brød** er standard og beholder alle kulhydraterne nu.
-    * Siderne Anmod og Bekræft viser kulhydraterne på samme måde (*52+22 g*). Resultatsiden viser også, hvornår e-kulhydraterne starter, og hvor længe de varer.
-    * Bolussen beregnes kun for de kulhydrater, der spises nu. Opdelingen bruger de samme tal som telefonens beregner.
-    
-    (WearOsSmartwatch-wizard-carb-time)=
-    
-    ### Kulhydrattid og påmindelsen om at spise
-    
-    Når **Kulhydrattid i beregner** er slået til under urets **Indstillinger** > **Interface**, kommer siden **Kulhydrattid** efter kulhydraterne: minutterne, til du spiser, ligesom [kulhydrattiden](#aaps-screens-bolus-wizard) i telefonens beregner. **Nu** er standard. **−** og **+** flytter den i trin på 5 minutter, op til en time før eller efter nu. Et tidspunkt i fortiden er til kulhydrater, som du allerede har spist.
-    
-    Med et tidspunkt i fremtiden vises en klokke **Indstil alarm** under værdien. Den er slået til som standard; tryk på den for at slå den fra. Siderne Anmod og Resultat viser kulhydrattiden, for eksempel *+30 min*, og klokken. Telefonen registrerer kulhydraterne på det tidspunkt, flytter måltidstypens e-kulhydrater med og starter sin påmindelse **Tid til at spise**.
-    
-    | Resultat | BS-graf | Kører | Tid til at spise |
-    | --- | --- | --- | --- |
-    | ![Resultatside med en kulhydrattid](../images/wearos/calculator/calculator_result_carb_time.png) | ![Påmindelsen i BS-grafen](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![Påmindelsen kører](../images/wearos/eat_reminder/eat_reminder_running.png) | ![Påmindelsen ringer](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
-    
-    Påmindelsen findes også på uret, så den ringer, også når telefonen er uden for rækkevidde:
-    
-    * Skærmen **BS-graf**, feltet **BS-graf** og grafen på **Urskive med komplikationer** tegner en stiplet orange linje, hvor påmindelsen ringer, med de resterende minutter ved siden af.
-    * Mens den kører, ligger en lydløs notifikation **Tid til at spise** med **Stop** og **+5 min** i notifikationslisten. Den kommer tilbage, når du stryger den væk, indtil påmindelsen er slut.
-    * Når tiden er kommet, vibrerer uret, og igen hvert halve minut i fem minutter, indtil du svarer. Notifikationen tilbyder **Lydløs** og **+5 min**, og når du stryger den væk, bliver den også lydløs.
-    
-    **Stop**, **Lydløs** og **+5 min** gør det samme på uret, på telefonen og på en **AAPSClient**, og de viser alle den samme påmindelse.
-    
-    (Watchfaces-complications)=
-    
-    ## Komplikationer
-    
-    _Komplikation_ er et udtryk fra traditionel urmagerkunst, hvor det betyder en tilføjelse til hovedurskiven – som et ekstra lille vindue eller en lille urskive (med dato, ugedag, månefase osv.). Wear OS 2.0 bruger denne idé til at lade brugerdefinerede datakilder, som vejr, notifikationer, skridttællere og mere, blive tilføjet til alle urskiver, der understøtter komplikationer.
-    
-    AAPS' Wear OS-app understøtter komplikationer siden build `2.6`, og den gør det muligt at konfigurere enhver tredjeparts-urskive, der understøtter komplikationer, til at vise AAPS-data (BS med tendens, IOB, COB osv.).
-    
-    Komplikationer fungerer også som **genvej** til AAPS-funktioner. Når du trykker på dem, kan du åbne AAPS-menuer og -dialoger (afhængigt af komplikationstype og konfiguration).
-    
-    ![Urskive med komplikationer, hver plads udfyldt med en AAPS-komplikation](../images/wearos/complications_on_watchface.png)
-    
-    ### Typer af komplikationer
-    
-    AAPS' Wear OS-app leverer kun rå data i foruddefinerede formater. Det er tredjeparts-urskiven, der bestemmer, hvor og hvordan komplikationer vises, inklusive layout, kant, farve og skrifttype. Af de mange typer komplikationer i Wear OS bruger AAPS:
-    
-    * `SHORT TEXT` – Indeholder to linjer tekst på hver 7 tegn, nogle gange kaldet værdi og etiket. Vises normalt i en cirkel eller en lille aflang boks – den ene under den anden eller side om side. Det er en komplikation med meget lidt plads. AAPS prøver at fjerne unødvendige tegn, så teksten kan være der: ved at afrunde værdier, fjerne nuller foran og bagved i værdier osv.
-    * `LONG TEXT` – Indeholder to linjer tekst på hver ca. 20 tegn. Vises normalt i et rektangel eller en lang aflang boks – den ene under den anden. Den bruges til flere detaljer og status som tekst.
-    * `RANGED VALUE` – Bruges til værdier fra et foruddefineret område, som en procent. Den indeholder et ikon og en etiket og vises normalt som en rund fremskridtsskive.
-    * `LARGE IMAGE` – Brugerdefineret baggrundsbillede, der kan bruges som baggrund (når urskiven understøtter det).
-    * `SMALL IMAGE` / `MONOCHROMATIC IMAGE` – Et lille ikon. På en `SMALL IMAGE`-plads tegner AAPS det i sin egen farve; på en `MONOCHROMATIC IMAGE`-plads farver urskiven det.
-    
-    ### Opsætning af komplikationer
-    
-    For at tilføje en komplikation til urskiven skal du konfigurere den ved at trykke længe og trykke på tandhjulsikonet nedenunder. Afhængigt af hvordan den enkelte urskive konfigurerer dem: tryk enten på pladsholderne, eller åbn urskivens opsætningsmenu for komplikationer. AAPS-komplikationer er samlet under menupunktet AAPS.
-    
-    Når du konfigurerer komplikationer på urskiven, viser og filtrerer Wear OS listen over komplikationer, der passer til den valgte plads på urskiven. Hvis en bestemt komplikation ikke kan findes på listen, skyldes det sandsynligvis, at dens type ikke kan bruges på den valgte plads.
-    
-    ### Komplikationer fra AAPS
-    
-    AAPS leverer komplikationerne nedenfor. »Åbner« er det, et tryk gør, når **Komplikation: handling ved tryk** står på **Standard**, se [Indstillinger for komplikationer](#WearOsSmartwatch-complication-settings).
-    
-    **Glukose**
-    
-    * **Blodsukker** (`SHORT TEXT`, åbner _Loop-status_): glukoseværdien med tendenspilen på første linje, målingens alder og delta på anden linje.
-    * **Blodsukker (stor)** (`SHORT TEXT`, åbner _BS-graf_): glukoseværdien alene på første linje, så urskiven kan vise den stort. Alderen og tendenspilen står på anden linje.
-    * **BS-graf** (`SMALL IMAGE` / `LARGE IMAGE`, åbner _BS-graf_): BS-grafen som et billede, til urskiver med en billedplads. Det er grafen på **Urskive med komplikationer**.
-    * **Fuld status** (`LONG TEXT`, åbner _Menu_): de fleste data på én linje: glukoseværdien med tendenspilen, delta og målingens alder, derefter kulhydrater om bord, insulin om bord og basalraten.
-    * **Fuld status (vendt)** (`LONG TEXT`, åbner _Menu_): det samme, med de to linjer byttet om, til urskiver, der kun viser én af de to linjer på en `LONG TEXT`-plads.
-    
-    **Insulin og kulhydrater**
-    
-    * **IoB-ikon** (`SHORT TEXT`, åbner _Bolus_): insulin om bord med et sprøjteikon.
-    * **IoB detaljeret** (`SHORT TEXT`, åbner _Bolus_): samlet insulin om bord på første linje, bolus- og basaldelen på anden linje.
-    * **CoB-ikon** (`SHORT TEXT`, åbner _Beregner_): kulhydrater om bord med et kulhydratikon.
-    * **CoB detaljeret** (`SHORT TEXT`, åbner _Beregner_): kulhydraterne om bord nu på første linje, de kulhydrater, der stadig kommer (e-kulhydrater), på anden linje.
-    * **CoB & IoB** (`SHORT TEXT`, åbner _Beregner_): insulin om bord på første linje, kulhydrater om bord på anden linje.
-    
-    **Basal og målværdi**
-    
-    * **Basalrate** (`SHORT TEXT`, åbner _Menu_): den aktuelle basalrate.
-    * **BR & IoB** (`SHORT TEXT`, åbner _Menu_): insulin om bord på første linje, basalraten på anden linje.
-    * **BR & mål** (`SHORT TEXT`, åbner _Midlertidigt mål_): målværdien på første linje, med den resterende tid, når et midlertidigt mål kører, og basalraten på anden linje.
-    * **Målværdi** (`SHORT TEXT`, åbner _Midlertidigt mål_): målværdien på første linje og, mens et midlertidigt mål kører, dets resterende tid på anden linje.
-    * **BR, CoB & IoB** (`SHORT TEXT`, åbner _Menu_): basalraten på første linje, kulhydrater om bord og insulin om bord på anden linje.
-    
-    **Loop og telefon**
-    
-    * **Loop-tilstand** (`SMALL IMAGE` / `ICON`, åbner _vælgeren for loop-tilstand_): den aktuelle loop-tilstand som et ikon: lukket loop, åbent loop, stop ved lavt BS, suspenderet, forbindelse afbrudt eller deaktiveret. Et tryk åbner en vælger med de ændringer af tilstand, der er tilladt lige nu, for eksempel **Suspender loop**, **Afbryd pumpe**, **Genoptag loop** eller **Genforbind pumpe**. Den samme vælger findes i **AAPS**' hovedmenu under **Loop-tilstand**.
-    * **Uploader-/telefonbatteri** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, åbner _Status_): batteriet i **AAPS**-telefonen som en måler med et batteriikon, som et tal eller kun som ikonet. Den opdateres sammen med de andre **AAPS**-data, normalt hvert 5. minut med en ny måling.
-    
-    Vælgeren **Loop-tilstand**, som den åbnes fra komplikationen, hovedmenuen eller feltet Loop-tilstand:
-    
-    ![Vælgeren for loop-tilstand med de tilstande, du kan skifte til](../images/wearos/running_mode_picker.png)
-    
-    (WearOsSmartwatch-complication-settings)=
-    
-    ### Indstillinger for komplikationer
-    
-    I **AAPS**' hovedmenu på uret skal du åbne **Indstillinger** > **Komplikation**:
-    
-    ![Indstillinger > Komplikation på uret](../images/wearos/settings_complication.png)
-    
-    * **Komplikation: handling ved tryk** (standard `Standard`): hvad et tryk på en **AAPS**-komplikation åbner, for alle komplikationer på én gang:
-      * _Standard_: det, som komplikationen selv åbner, se listen ovenfor
-      * _Menu_: **AAPS**' hovedmenu
-      * _Beregner_: bolusberegneren
-      * _Behandling_: dialogen for behandling, insulin og kulhydrater
-      * _Forlængede kulhydrater_: dialogen for e-kulhydrater
-      * _Status_: menuen Status
-      * _Loop-tilstand_: vælgeren for loop-tilstand. Kræver, at **Styring fra ur** er slået til i telefonens Ur-indstillinger, ellers åbnes hovedmenuen i stedet.
-      * _Ingen_: et tryk gør ingenting
-    * **Tidsinterval for BS-graf** (standard `3 timer`): hvor mange timer komplikationen **BS-graf** viser, 1, 3 eller 6. Feltet BS-graf har sin egen indstilling.
-    * **Unicode i komplikationer** (standard `Til`): komplikationerne bruger Unicode-symboler som `Δ` for delta, `⁞` som skilletegn og `⎍` for basalraten. Hvordan de ser ud, afhænger af urskivens skrifttype. Slå dette `Fra`, når en urskive viser dem som firkanter eller tomme felter.
-    
-    (WearOsSmartwatch-wear-os-tiles)=
-    
-    ## Wear OS-felter
-    
-    Felter er de sider, du kommer til ved at stryge fra urskiven. **AAPS** har syv af dem, hver med op til fire knapper. Et tryk på en knap åbner den tilhørende dialog på uret eller beder dig bekræfte, og så udfører telefonen arbejdet. Et felt er en genvej, ikke en statusvisning: det kender ikke telefonappens tilstand.
-    
-    Før du bruger felterne, skal du slå **Styring fra ur** til i [Indstillinger > Ur](#preferences-wear).
-    
-    ### Tilføj et felt
-    
-    Der er to måder, afhængigt af dit ur og din telefon:
-    
-    1. På uret: stryg fra urskiven forbi det sidste felt til **Tilføj felt** (Add tile), og vælg et **AAPS**-felt. På de fleste ure åbner et langt tryk på et felt også visningen til at tilføje og fjerne felter.
-    2. På telefonen, i ledsagerappen til dit ur (**Galaxy Wearable** for Samsung, **Wear OS** for andre mærker): åbn **Felter** (Tiles), tryk på **Tilføj** (Add), og vælg de **AAPS**-felter, du vil have. Felternes rækkefølge kan ændres ved at trække dem.
-    
-    ![De syv AAPS-felter i ledsagerappen](../images/wearos/tiles/tiles_list_companion_app.png)
-    
-    ### Indstillinger for felter
-    
-    Felterne **Handlinger**, **Midlertidigt mål**, **BS-graf** og **Scene** har indstillinger på uret. Åbn **AAPS**' hovedmenu, derefter **Indstillinger** > **Felter**, og vælg feltet. Et langt tryk på feltet åbner også dets indstillinger, undtagen på Pixel-ure. De tre andre felter udfyldes fra telefonen og har intet at indstille på uret.
-    
-    | Hovedmenu | Indstillinger | Felter |
-    | --- | --- | --- |
-    | ![AAPS' hovedmenu, Indstillinger](../images/wearos/tiles/tile_settings_menu.png) | ![Indstillinger, Felter](../images/wearos/tiles/tile_settings_settings.png) | ![Felter, vælg feltet](../images/wearos/tiles/tile_settings_tiles.png) |
-    
-    Et felts indstillinger er en liste over dets fire pladser. Tryk på en plads for at vælge, hvad den viser, eller **Ingen** for at lade den være tom.
-    
-    | Langt tryk på feltet | Indstillinger for feltet Midlertidigt mål |
-    | --- | --- |
-    | ![Langt tryk på et felt, tryk på blyanten](../images/wearos/tiles/tile_settings_long_press.png) | ![Indstillinger for feltet Midlertidigt mål, én post pr. plads](../images/wearos/tiles/tile_settings_temp_target.png) |
-    
-    Hvert felt har fire pladser. Et felt med flere poster end det viser de første fire.
-    
-    ### Feltet Handlinger
-    
-    ![Feltet Handlinger](../images/wearos/tiles/tile_actions.png)
-    
-    Genveje til dialogerne i **AAPS**-ur-appen. Vælg op til fire af disse i feltets indstillinger:
-    
-    * **Beregn**: bolusberegneren med indtastning af kulhydrater, en valgfri procent [1] og en valgfri måltidstype [2]
-    * **Behandl**: insulin og kulhydrater på én gang
-    * **Insulin**: en bolus, indtastet i enheder
-    * **Kulhydrater**: kulhydrater, også forlængede kulhydrater. En **negativ** mængde accepteres, ned til dine aktuelle COB, for at rette kulhydrater, du har indtastet tidligere. Fjernede kulhydrater vises på urets BS-graf.
-    * **Forlængede kulhydrater**: forlængede kulhydrater
-    * **Midl. mål**: et midlertidigt mål med selvvalgt målværdi og varighed
-    * **Profilskift**: et profilskift med procent, tidsforskydning og varighed
-    
-    ![Indstillinger for feltet Handlinger: én post pr. plads](../images/wearos/tiles/tile_settings_actions.png)
-    
-    Dialogerne, som knapperne åbner. Stryg fra højre mod venstre for at komme til næste side i en dialog, og tryk på fluebenet på sidste side for at sende anmodningen til telefonen:
-    
-    | Behandl | Insulin | Kulhydrater | Forlængede kulhydrater | Midl. mål | Profilskift |
-    | --- | --- | --- | --- | --- | --- |
-    | ![Dialogen Behandling, siden insulin](../images/wearos/dialogs/dialog_treatment.png) | ![Dialogen Insulin](../images/wearos/dialogs/dialog_insulin.png) | ![Dialogen Kulhydrater](../images/wearos/dialogs/dialog_carbs.png) | ![Dialogen Forlængede kulhydrater](../images/wearos/dialogs/dialog_ecarbs.png) | ![Dialogen Midlertidigt mål, siden varighed](../images/wearos/dialogs/dialog_temp_target.png) | ![Dialogen Profilskift](../images/wearos/dialogs/dialog_profile_switch.png) |
-    
-    [1] Under urets **Indstillinger** > **Interface** skal du slå **Beregnerprocent** til for at vise indtastningen af procent i bolusberegneren. Standardprocenten kommer fra telefonens [»Bolusprocent«](#Preferences-deliver-this-part-of-bolus-wizard-result). De andre indstillinger for beregneren er telefonens under **Indstillinger** > **Indstillinger for bolusberegner**.
-    
-    [2] Under urets **Indstillinger** > **Interface** skal du slå **Måltidstype i beregner** til for at vise siden **Måltidstype**, hvor du vælger **Brød**, **Kage** eller **Pizza** for at dele kulhydraterne i et langsomt måltid op i kulhydrater nu og e-kulhydrater senere. Se [Valg af måltidstype](#WearOsSmartwatch-wizard-meal-type).
-    
-    ### Feltet Midlertidigt mål
-    
-    ![Feltet Midlertidigt mål](../images/wearos/tiles/tile_temp_target.png)
-    
-    Midlertidige mål fra telefonens forvalg. Indstil varighed og målværdi for hvert forvalg på telefonen under **Indstillinger** > [Standard midlertidige mål](#Preferences-default-temp-targets). Vælg op til fire af disse i feltets indstillinger:
-    
-    * **Aktivitet**: til sport
-    * **Spiser**: spiser snart, en lavere målværdi, så der er mere insulin om bord ved måltidet
-    * **Hypo**: en højere målværdi under behandling af en hypo
-    * **Manuel**: en selvvalgt målværdi og varighed
-    * **Annuller**: stopper det midlertidige mål, der kører. Knappen vises kun, mens et midlertidigt mål kører.
-    
-    ### Feltet Hurtigbolus
-    
-    ![Feltet Hurtigbolus](../images/wearos/tiles/tile_quick_wizard.png)
-    
-    Telefonens [Hurtigbolus](#quickwizards)-poster, der har **Vis på ur** slået til, inden for deres gyldige tidsrum. En post med kulhydrater viser sine kulhydrater i g, en post med insulin sin faste dosis i IE. Et tryk udfører posten efter en bekræftelse på uret. Der er intet at indstille på uret: rediger posterne på telefonen, og slå **Vis på ur** til under **Valg af enhed** for hver post, du vil have på feltet. Uden for det gyldige tidsrum for alle dine poster viser feltet **Ingen konfiguration tilgængelig**.
-    
-    ![En Hurtigbolus-post med Vis på ur slået til, og feltet, den vises på](../images/wearos/quickwizard_watch_phone.png)
-    
-    ### Feltet Scene
-    
-    ![Feltet Scene](../images/wearos/tiles/tile_scene.png)
-    
-    Telefonens [scener](#scenes-from-watch). Hver af de fire pladser sættes til **Automatisk**, **Ingen** eller én scene i feltets indstillinger. En plads med **Automatisk** tager den næste scene fra telefonens liste, som ingen anden plads har taget. En plads, der er sat til en scene, som ikke længere findes på telefonen, viser **Ikke tilgængelig**.
-    
-    ![Indstillinger for feltet Scene, fire pladser sat til Automatisk](../images/wearos/tiles/tile_settings_scene.png)
-    
-    ### Feltet Loop-tilstand
-    
-    ![Feltet Loop-tilstand](../images/wearos/tiles/tile_running_mode.png)
-    
-    De [loop-tilstande](#aaps-screens-running-mode), du kan skifte til fra den aktuelle, med de samme ikoner som på telefonen: lukket loop, stop ved lavt BS, åbent loop, deaktiver loop, suspender loop og afbryd pumpe, eller genoptag og genforbind, mens en af dem kører. **Suspender loop** og **Afbryd pumpe** spørger først om en varighed. Telefonen bestemmer, hvilke tilstande der tilbydes; uret viser de første fire og udelader **Deaktiver loop**, når **Suspender loop** er på listen.
-    
-    ### Feltet Brugerhandling
-    
-    ![Feltet Brugerhandling](../images/wearos/tiles/tile_user_action.png)
-    
-    Én knap for hver [automatisering](#automations-automation-triggers) på telefonen, hvis udløser er **Brugerhandling**. Et tryk beder dig bekræfte, og så udfører telefonen automatiseringens handlinger. Knapperne har automatiseringernes navne, så giv dem korte navne. Der er intet at indstille på uret.
-    
-    ### Feltet BS-graf
-    
-    ![Feltet BS-graf](../images/wearos/tiles/tile_bg_graph.png)
-    
-    Glukoseværdien med pil, delta og alder, under den IOB, COB, basalrate og målværdi, og BS-grafen med forudsigelser, boluser, kulhydrater og SMB'er. To indstillinger på uret: **Tidsinterval** (1, 3 eller 6 timer) og **Handling ved tryk**, som åbner den fulde **BS-graf**, **Hovedmenu** eller skærmen **Loop-status**.
-    
-    ![Skærmen BS-graf](../images/wearos/bg_graph.png)
-    
-    ![Indstillinger for feltet BS-graf: Tidsinterval og Handling ved tryk](../images/wearos/tiles/tile_settings_bg_graph.png)
-    
-    ## Altid tændt
-    
-    Dette afsnit og det næste gælder de klassiske **AAPS**-urskiver på Wear OS 5 og ældre. På Wear OS 6 har **Urskive med komplikationer** sin egen altid tændt-visning, se [urskiven, som AAPS installerer](#wearos-aaps-v4-watchface).
-    
-    Lang batteritid er en udfordring for Android Wear OS-smarture. Nogle smarture kan holde op til 30 timer, før de skal oplades. For at spare mest strøm bør skærmen være slukket, når den ikke er i brug. De fleste ure understøtter skærmen »Altid tændt«.
-    
-    Siden AAPS version 3 kan vi bruge en »Forenklet brugerflade« i altid tændt-tilstand. Denne brugerflade viser kun blodsukker, retning og klokkeslæt. Denne brugerflade er strømoptimeret med sjældnere opdateringer. Den viser mindre information og tænder færre pixels for at spare strøm på OLED-skærme.
-    
-    Den forenklede brugerflade findes til urskiverne Digital Style og Brugerdefineret. Den forenklede brugerflade er valgfri og konfigureres i urskivens indstillinger (tryk længe på urskiven, og tryk på »rediger« eller tandhjulsikonet). Vælg konfigurationen »Forenklet brugerflade«, og sæt den til »Altid tændt-tilstand« eller »Altid tændt og under opladning«.
-    
-    ### Nattilstand
-    
-    Under opladning ville det være nyttigt, hvis skærmen kunne være »altid tændt« og vise dit blodsukker om natten. Standardurskiverne er dog for lyse og viser for meget information, og detaljerne er svære at læse med søvnige øjne. Derfor har vi tilføjet en mulighed for, at urskiven kun viser den forenklede brugerflade under opladning, når det er valgt i konfigurationen.
-    
-    Den forenklede brugerflade findes til urskiverne Digital Style og Brugerdefineret. Den forenklede brugerflade er valgfri og konfigureres i urskivens indstillinger (tryk længe på urskiven, og tryk på »rediger« eller tandhjulsikonet). Vælg konfigurationen »Forenklet brugerflade«, og sæt den til »Under opladning« eller »Altid tændt og under opladning«.
-    
-    Med Androids udviklerindstillinger kan dit ur holde sig vågent under opladning. For at gøre udviklerindstillingerne tilgængelige, se den [officielle dokumentation](https://developer.android.com/training/wearables/get-started/debugging). Sæt »Hold skærmen vågen under opladning« (Stay awake when charging) til »til« i udviklerindstillingerne.
-    
-    Bemærk: ikke alle skærme kan klare altid tændt særlig godt. Det kan give indbrænding på skærmen, især på ældre OLED-skærme. Urene dæmper normalt skærmen for at undgå indbrænding; se din brugervejledning, spørg producenten, eller søg råd på internettet.
-    
-    ![Urskive til natbordet](../images/wearos/Watchface_nightstand.jpg)
-    
-    ![Forenklet brugerflade](../images/wearos/Watchface_simplified_ui.png)
-    
-    (WearOsSmartwatch-phone-alarms)=
-    
-    ## Telefonalarmer på uret
-    
-    ![En telefonalarm på uret](../images/wearos/alarm/phone_alarm_ringing.png)
-    
-    Uret viser telefonens alarmer, så du kan se, hvorfor telefonen giver lyd, og kan svare fra håndleddet. Uret vibrerer, og igen hvert halve minut i fem minutter, indtil du svarer. En notifikation viser alarmens titel og tekst med de samme svar som påmindelsen [Tid til at spise](#WearOsSmartwatch-wizard-carb-time):
-    
-    * **Slå lyd fra** eller et stryg: alarmen stopper, og alarmskærmen på telefonen lukkes.
-    * **Lydløs 5 min**: alarmen stopper og ringer igen efter fem minutter, på telefonen og på uret.
-    
-    To slags alarmer når frem til uret:
-    
-    * Telefonens alarmskærm (pumpefejl, alarmer fra automatisering, BS-alarmer): **Slå lyd fra** og **Lydløs 5 min**.
-    * Akutte notifikationer med lyd, som *Pumpe utilgængelig* eller en Nightscout-alarm: kun **Slå lyd fra**. Telefonen har kun **Afvis** for dem, og de kommer selv tilbage, så længe årsagen varer.
-    
-    Påmindelsen *Tid til at spise* sendes ikke på denne måde: uret ringer selv for den.
-    
-    ## Genvej til at udsætte alarm (snooze)
-    
-    Uret [viser selv alarmen](#WearOsSmartwatch-phone-alarms); genvejen er en ekstra måde at gøre den lydløs på, med ét tryk. Det er muligt at oprette en genvej til at udsætte (snooze) advarsler/alarmer fra AAPS. Det er praktisk og hurtigere at slå lyden fra via uret, uden at du skal finde din telefon frem. Bemærk: du skal stadig tjekke alarmbeskeden på din telefon og handle på den, men du kan tjekke det senere. Når dit ur har to knapper, kan du tildele en knap til programmet `AAPS Snooze Alert`.
-    
-    For at tildele knappen på Samsung Watch 4 skal du gå til `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
-    
-    På en urskive med komplikationer gør en komplikation **App shortcut** (app-genvej), der er sat til **AAPS Snooze Alarm**, det samme med et tryk. Den [alternative opsætning af urskiven med komplikationer](#wearos-complications-watchface-setup) bruger pladsen øverst til højre til den.
-    
-    ### Udsæt xDrip (snooze)
-    
-    Når du bruger xDrip og har xDrip installeret på uret, vil genvejen »AAPS Snooze Alarm« også udsætte alle xDrip-alarmer. 
-    
-    
-    ## Tips om ydelse og batteritid
-    
-    Wear OS-ure er enheder med meget begrænset strøm. Urkassens størrelse begrænser kapaciteten på det indbyggede batteri. Selv med de seneste fremskridt i både hardware og software skal Wear OS-ure stadig oplades hver dag.
-    
-    Hvis batteriet holder kortere end en dag (fra morgen til aften), er her nogle tips til fejlfinding.
-    
-    De vigtigste områder, der bruger meget batteri, er:
-    
-    * Aktiv skærm med baggrundslys tændt (for LED) eller i fuld styrke (for OLED)
-    * Visning på skærmen
-    * Radiokommunikation via Bluetooth
-    
-    Da vi ikke kan gå på kompromis med kommunikationen (vi har brug for opdaterede data) og vil have de nyeste data vist, kan de fleste optimeringer laves i området _skærmtid_:
-    
-    * Urets egne urskiver er normalt bedre optimeret end brugerdefinerede urskiver hentet fra butikken.
-    * Det er bedre at bruge urskiver, der begrænser mængden af viste data i inaktiv/dæmpet tilstand.
-    * Vær opmærksom, når du blander andre komplikationer, som tredjeparts vejr-widgets eller andre, der bruger data fra eksterne kilder.
-    * Start med enklere urskiver. Tilføj én komplikation ad gangen, og se, hvordan de påvirker batteritiden.
-    * Brug et mørkt tema på urskiven. På OLED-skærme betyder færre tændte pixels mindre strømforbrug og mindre indbrænding.
-    * Tjek, hvad der virker bedst på dit ur: AAPS' egne urskiver eller andre urskiver med AAPS-komplikationer.
-    * Observer over nogle dage med forskellige aktivitetsprofiler. De fleste ure tænder skærmen, når du kigger på uret, ved bevægelse og ved andre former for brug.
-    * Tjek dine generelle systemindstillinger, der påvirker ydelsen: notifikationer, timeout for baggrundslys/aktiv skærm, hvornår GPS er aktiveret.
-    * Se [listen over testede telefoner og ure](#Phones-list-of-tested-phones), og [spørg fællesskabet](../GettingHelp/WhereCanIGetHelp.md) om andre brugeres erfaringer og batteritid.
-    * **Vi kan ikke garantere, at data vist på urskive eller komplikation er opdaterede**. I sidste ende er det Wear OS, der bestemmer, hvornår en urskive eller en komplikation opdateres. Selv når AAPS-appen beder om en opdatering, kan systemet vælge at udsætte eller ignorere opdateringer for at spare batteri. Hvis du er i tvivl, og uret har lavt batteri: tjek altid i AAPS-appen på telefonen.
-    
-    (Watchfaces-troubleshooting-the-wear-app)=
-    
-    ## Fejlfinding af ur-appen
-    
-    Hvis uret ikke viser data eller viser gamle data, så tjek først forbindelsen mellem uret og telefonen, se [Fejlfinding af kommunikationen mellem AAPS-uret og AAPS-telefonen](#wear-os-watch-phone-communication). For et ur med Wear OS 5, se også de [generelle anbefalinger til fejlfinding for Wear OS 5](#wear-os-5-troubleshooting). En komplikation, der ikke opdateres, har de samme årsager som et felt eller en urskive, der ikke opdateres, så tjek dem først.
-    
-    ## Der findes også flere brugerdefinerede AAPS-urskiver
-    
-    [Her](../ExchangeSiteCustomWatchfaces/index.md) kan du hente Zip-filer med brugerdefinerede urskiver lavet af andre brugere.
-    
-    ## Lav din egen urskive
-    
-    Hvis du vil lave din egen urskive, så følg [vejledningen her](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
-    
-    Når du har lavet en brugerdefineret urskive, kan du dele din egen brugerdefinerede **AAPS**-urskive med andre: Zip-filen kan uploades til mappen "ExchangeSiteCustomWatchfaces" via en Pull Request på GitHub. Når pull requesten bliver merget, vil dokumentationsteamet tage filen CustomWatchface.png ud og sætte Zip-filens filnavn foran.
-    
-    (WearOsSmartwatch-complications-watchface-download)=
-    
-    ## Lav din egen version af urskiven med komplikationer
-    
-    **Urskive med komplikationer**, som **AAPS** installerer på Wear OS 6 (se [urskiven, som AAPS installerer](#wearos-aaps-v4-watchface)), er lavet med Samsungs **Watch Face Studio**. Dens projektfil kan hentes gratis, så du kan ændre den efter din smag eller bruge den på et ur med Wear OS 5 eller ældre, hvor **AAPS** ikke installerer den:
-    
-    [Urskive med komplikationer (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
-    
-    Zip-filen indeholder fire filer:
-    
-    * `AAPS V4_0_2.wfs`: projektet. Åbn det i [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), ændr det, du vil, og installer det på uret derfra.
-    * `com.watchfacestudio.aapsv4.apk`: urskiven, som den er, klar til at installere med [adb](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk`, mens uret er forbundet med ADB-fejlfinding.
-    * `README.txt`: de to anbefalede opsætninger af komplikationer, de samme som på [Wear OS-siden](#wearos-complications-watchface-setup).
-    * `AAPS V4.png`: en forhåndsvisning.
-    
-    ```{admonition} Dette er ikke en brugerdefineret urskive
-    :class: note
-    Zip-filen er ikke en brugerdefineret urskive til **Indlæs urskive** i pluginet **Ur**, og telefonen kan ikke installere den. Den skal pakkes ud og installeres på uret med Watch Face Studio eller adb, som beskrevet ovenfor.
+Indstillingen **Beregnerprocent** lader dig indtaste en *procentdel* af den beregnede bolus, **før** resultatsiden vises. Knapperne **−** og **+** justerer den *endelige mængde* **på** resultatsiden. Du kan bruge begge.
+```
+
+(WearOsSmartwatch-wizard-meal-type)=
+
+### Valg af måltidstype
+
+Beregneren på uret kan dele kulhydraterne i et langsomt måltid op i kulhydrater nu og e-kulhydrater senere, ligesom [kulhydrattypen](#AapsScreens-carbs-type) i telefonens beregner. Slå **Måltidstype i beregner** til under urets **Indstillinger** > **Interface**. Indstillingen er slået fra som standard, og så springes siden **Måltidstype** over.
+
+* Når du har indtastet kulhydraterne, viser siden **Måltidstype** tre ikoner: **Brød**, **Kage** og **Pizza**. Tryk på et ikon: dets navn og de kulhydrater, det giver, vises under ikonerne, for eksempel *65 g* for brød eller *52+22 g* for pizza (52 g nu og 22 g e-kulhydrater senere). **Brød** er standard og beholder alle kulhydraterne nu.
+* Siderne Anmod og Bekræft viser kulhydraterne på samme måde (*52+22 g*). Resultatsiden viser også, hvornår e-kulhydraterne starter, og hvor længe de varer.
+* Bolussen beregnes kun for de kulhydrater, der spises nu. Opdelingen bruger de samme tal som telefonens beregner.
+
+(WearOsSmartwatch-wizard-carb-time)=
+
+### Kulhydrattid og påmindelsen om at spise
+
+Når **Kulhydrattid i beregner** er slået til under urets **Indstillinger** > **Interface**, kommer siden **Kulhydrattid** efter kulhydraterne: minutterne, til du spiser, ligesom [kulhydrattiden](#aaps-screens-bolus-wizard) i telefonens beregner. **Nu** er standard. **−** og **+** flytter den i trin på 5 minutter, op til en time før eller efter nu. Et tidspunkt i fortiden er til kulhydrater, som du allerede har spist.
+
+Med et tidspunkt i fremtiden vises en klokke **Indstil alarm** under værdien. Den er slået til som standard; tryk på den for at slå den fra. Siderne Anmod og Resultat viser kulhydrattiden, for eksempel *+30 min*, og klokken. Telefonen registrerer kulhydraterne på det tidspunkt, flytter måltidstypens e-kulhydrater med og starter sin påmindelse **Tid til at spise**.
+
+| Resultat                                                                                         | BS-graf                                                                          | Kører                                                                        | Tid til at spise                                                              |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| ![Resultatside med en kulhydrattid](../images/wearos/calculator/calculator_result_carb_time.png) | ![Påmindelsen i BS-grafen](../images/wearos/eat_reminder/eat_reminder_graph.png) | ![Påmindelsen kører](../images/wearos/eat_reminder/eat_reminder_running.png) | ![Påmindelsen ringer](../images/wearos/eat_reminder/eat_reminder_ringing.png) |
+
+Påmindelsen findes også på uret, så den ringer, også når telefonen er uden for rækkevidde:
+
+* Skærmen **BS-graf**, feltet **BS-graf** og grafen på **Urskive med komplikationer** tegner en stiplet orange linje, hvor påmindelsen ringer, med de resterende minutter ved siden af.
+* Mens den kører, ligger en lydløs notifikation **Tid til at spise** med **Stop** og **+5 min** i notifikationslisten. Den kommer tilbage, når du stryger den væk, indtil påmindelsen er slut.
+* Når tiden er kommet, vibrerer uret, og igen hvert halve minut i fem minutter, indtil du svarer. Notifikationen tilbyder **Lydløs** og **+5 min**, og når du stryger den væk, bliver den også lydløs.
+
+**Stop**, **Lydløs** og **+5 min** gør det samme på uret, på telefonen og på en **AAPSClient**, og de viser alle den samme påmindelse.
+
+(Watchfaces-complications)=
+
+## Komplikationer
+
+*Komplikation* er et udtryk fra traditionel urmagerkunst, hvor det betyder en tilføjelse til hovedurskiven – som et ekstra lille vindue eller en lille urskive (med dato, ugedag, månefase osv.). Wear OS 2.0 bruger denne idé til at lade brugerdefinerede datakilder, som vejr, notifikationer, skridttællere og mere, blive tilføjet til alle urskiver, der understøtter komplikationer.
+
+AAPS' Wear OS-app understøtter komplikationer siden build `2.6`, og den gør det muligt at konfigurere enhver tredjeparts-urskive, der understøtter komplikationer, til at vise AAPS-data (BS med tendens, IOB, COB osv.).
+
+Komplikationer fungerer også som **genvej** til AAPS-funktioner. Når du trykker på dem, kan du åbne AAPS-menuer og -dialoger (afhængigt af komplikationstype og konfiguration).
+
+![Urskive med komplikationer, hver plads udfyldt med en AAPS-komplikation](../images/wearos/complications_on_watchface.png)
+
+### Typer af komplikationer
+
+AAPS' Wear OS-app leverer kun rå data i foruddefinerede formater. Det er tredjeparts-urskiven, der bestemmer, hvor og hvordan komplikationer vises, inklusive layout, kant, farve og skrifttype. Af de mange typer komplikationer i Wear OS bruger AAPS:
+
+* `SHORT TEXT` – Indeholder to linjer tekst på hver 7 tegn, nogle gange kaldet værdi og etiket. Vises normalt i en cirkel eller en lille aflang boks – den ene under den anden eller side om side. Det er en komplikation med meget lidt plads. AAPS prøver at fjerne unødvendige tegn, så teksten kan være der: ved at afrunde værdier, fjerne nuller foran og bagved i værdier osv.
+* `LONG TEXT` – Indeholder to linjer tekst på hver ca. 20 tegn. Vises normalt i et rektangel eller en lang aflang boks – den ene under den anden. Den bruges til flere detaljer og status som tekst.
+* `RANGED VALUE` – Bruges til værdier fra et foruddefineret område, som en procent. Den indeholder et ikon og en etiket og vises normalt som en rund fremskridtsskive.
+* `LARGE IMAGE` – Brugerdefineret baggrundsbillede, der kan bruges som baggrund (når urskiven understøtter det).
+* `SMALL IMAGE` / `MONOCHROMATIC IMAGE` – Et lille ikon. På en `SMALL IMAGE`-plads tegner AAPS det i sin egen farve; på en `MONOCHROMATIC IMAGE`-plads farver urskiven det.
+
+### Opsætning af komplikationer
+
+For at tilføje en komplikation til urskiven skal du konfigurere den ved at trykke længe og trykke på tandhjulsikonet nedenunder. Afhængigt af hvordan den enkelte urskive konfigurerer dem: tryk enten på pladsholderne, eller åbn urskivens opsætningsmenu for komplikationer. AAPS-komplikationer er samlet under menupunktet AAPS.
+
+Når du konfigurerer komplikationer på urskiven, viser og filtrerer Wear OS listen over komplikationer, der passer til den valgte plads på urskiven. Hvis en bestemt komplikation ikke kan findes på listen, skyldes det sandsynligvis, at dens type ikke kan bruges på den valgte plads.
+
+### Komplikationer fra AAPS
+
+AAPS leverer komplikationerne nedenfor. »Åbner« er det, et tryk gør, når **Komplikation: handling ved tryk** står på **Standard**, se [Indstillinger for komplikationer](#WearOsSmartwatch-complication-settings).
+
+**Glukose**
+
+* **Blodsukker** (`SHORT TEXT`, åbner *Loop-status*): glukoseværdien med tendenspilen på første linje, målingens alder og delta på anden linje.
+* **Blodsukker (stor)** (`SHORT TEXT`, åbner *BS-graf*): glukoseværdien alene på første linje, så urskiven kan vise den stort. Alderen og tendenspilen står på anden linje.
+* **BS-graf** (`SMALL IMAGE` / `LARGE IMAGE`, åbner *BS-graf*): BS-grafen som et billede, til urskiver med en billedplads. Det er grafen på **Urskive med komplikationer**.
+* **Fuld status** (`LONG TEXT`, åbner *Menu*): de fleste data på én linje: glukoseværdien med tendenspilen, delta og målingens alder, derefter kulhydrater om bord, insulin om bord og basalraten.
+* **Fuld status (vendt)** (`LONG TEXT`, åbner *Menu*): det samme, med de to linjer byttet om, til urskiver, der kun viser én af de to linjer på en `LONG TEXT`-plads.
+
+**Insulin og kulhydrater**
+
+* **IoB-ikon** (`SHORT TEXT`, åbner *Bolus*): insulin om bord med et sprøjteikon.
+* **IoB detaljeret** (`SHORT TEXT`, åbner *Bolus*): samlet insulin om bord på første linje, bolus- og basaldelen på anden linje.
+* **CoB-ikon** (`SHORT TEXT`, åbner *Beregner*): kulhydrater om bord med et kulhydratikon.
+* **CoB detaljeret** (`SHORT TEXT`, åbner *Beregner*): kulhydraterne om bord nu på første linje, de kulhydrater, der stadig kommer (e-kulhydrater), på anden linje.
+* **CoB & IoB** (`SHORT TEXT`, åbner *Beregner*): insulin om bord på første linje, kulhydrater om bord på anden linje.
+
+**Basal og målværdi**
+
+* **Basalrate** (`SHORT TEXT`, åbner *Menu*): den aktuelle basalrate.
+* **BR & IoB** (`SHORT TEXT`, åbner *Menu*): insulin om bord på første linje, basalraten på anden linje.
+* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR, CoB & IoB** (`SHORT TEXT`, åbner *Menu*): basalraten på første linje, kulhydrater om bord og insulin om bord på anden linje.
+
+**Loop og telefon**
+
+* **Loop-tilstand** (`SMALL IMAGE` / `ICON`, åbner *vælgeren for loop-tilstand*): den aktuelle loop-tilstand som et ikon: lukket loop, åbent loop, stop ved lavt BS, suspenderet, forbindelse afbrudt eller deaktiveret. Et tryk åbner en vælger med de ændringer af tilstand, der er tilladt lige nu, for eksempel **Suspender loop**, **Afbryd pumpe**, **Genoptag loop** eller **Genforbind pumpe**. Den samme vælger findes i **AAPS**' hovedmenu under **Loop-tilstand**.
+* **Uploader-/telefonbatteri** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, åbner *Menu*): batteriet på telefonen med **AAPS**, som en måler med et batteriikon, som et tal eller som ikonet alene. Den opdateres sammen med de andre **AAPS**-data, normalt hvert 5. minut med en ny måling.
+* **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, åbner *Menu*): den insulin, der er tilbage i pumpen, som en måler med et reservoirikon eller som et tal. En patchpumpe måler kun sit reservoir op til en grænse. En pod viser »50+ IE« med fuld måler, indtil den har mindre end 50 IE. For andre pumper er måleren fuld ved 200 IE eller mere.
+
+Vælgeren **Loop-tilstand**, som den åbnes fra komplikationen, hovedmenuen eller feltet Loop-tilstand:
+
+![Vælgeren for loop-tilstand med de tilstande, du kan skifte til](../images/wearos/running_mode_picker.png)
+
+(WearOsSmartwatch-temp-target-picker)=
+
+### Temp Target picker
+
+{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+
+| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+
+* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
+* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
+* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
+* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+
+The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+
+(WearOsSmartwatch-complication-settings)=
+
+### Indstillinger for komplikationer
+
+I **AAPS**' hovedmenu på uret skal du åbne **Indstillinger** > **Komplikation**:
+
+![Indstillinger > Komplikation på uret](../images/wearos/settings_complication.png)
+
+* **Komplikation: handling ved tryk** (standard `Standard`): hvad et tryk på en **AAPS**-komplikation åbner, for alle komplikationer på én gang: 
+  * *Standard*: det, som komplikationen selv åbner, se listen ovenfor
+  * *Menu*: **AAPS**' hovedmenu
+  * *Beregner*: bolusberegneren
+  * *Behandling*: dialogen for behandling, insulin og kulhydrater
+  * *Forlængede kulhydrater*: dialogen for e-kulhydrater
+  * *Status*: menuen Status
+  * *Loop-tilstand*: vælgeren for loop-tilstand. Kræver, at **Styring fra ur** er slået til i telefonens Ur-indstillinger, ellers åbnes hovedmenuen i stedet.
+  * *Ingen*: et tryk gør ingenting
+* **Tidsinterval for BS-graf** (standard `3 timer`): hvor mange timer komplikationen **BS-graf** viser, 1, 3 eller 6. Feltet BS-graf har sin egen indstilling.
+* **Unicode i komplikationer** (standard `Til`): komplikationerne bruger Unicode-symboler som `Δ` for delta, `⁞` som skilletegn og `⎍` for basalraten. Hvordan de ser ud, afhænger af urskivens skrifttype. Slå dette `Fra`, når en urskive viser dem som firkanter eller tomme felter.
+
+(WearOsSmartwatch-wear-os-tiles)=
+
+## Wear OS-felter
+
+Felter er de sider, du kommer til ved at stryge fra urskiven. **AAPS** har syv af dem, hver med op til fire knapper. Et tryk på en knap åbner den tilhørende dialog på uret eller beder dig bekræfte, og så udfører telefonen arbejdet. Et felt er en genvej, ikke en statusvisning: det kender ikke telefonappens tilstand.
+
+Før du bruger felterne, skal du slå **Styring fra ur** til i [Indstillinger > Ur](#preferences-wear).
+
+### Tilføj et felt
+
+Der er to måder, afhængigt af dit ur og din telefon:
+
+1. På uret: stryg fra urskiven forbi det sidste felt til **Tilføj felt** (Add tile), og vælg et **AAPS**-felt. På de fleste ure åbner et langt tryk på et felt også visningen til at tilføje og fjerne felter.
+2. På telefonen, i ledsagerappen til dit ur (**Galaxy Wearable** for Samsung, **Wear OS** for andre mærker): åbn **Felter** (Tiles), tryk på **Tilføj** (Add), og vælg de **AAPS**-felter, du vil have. Felternes rækkefølge kan ændres ved at trække dem.
+
+![De syv AAPS-felter i ledsagerappen](../images/wearos/tiles/tiles_list_companion_app.png)
+
+### Indstillinger for felter
+
+Felterne **Handlinger**, **Midlertidigt mål**, **BS-graf** og **Scene** har indstillinger på uret. Åbn **AAPS**' hovedmenu, derefter **Indstillinger** > **Felter**, og vælg feltet. Et langt tryk på feltet åbner også dets indstillinger, undtagen på Pixel-ure. De tre andre felter udfyldes fra telefonen og har intet at indstille på uret.
+
+| Hovedmenu                                                                        | Indstillinger                                                               | Felter                                                                 |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![AAPS' hovedmenu, Indstillinger](../images/wearos/tiles/tile_settings_menu.png) | ![Indstillinger, Felter](../images/wearos/tiles/tile_settings_settings.png) | ![Felter, vælg feltet](../images/wearos/tiles/tile_settings_tiles.png) |
+
+Et felts indstillinger er en liste over dets fire pladser. Tryk på en plads for at vælge, hvad den viser, eller **Ingen** for at lade den være tom.
+
+| Langt tryk på feltet                                                                            | Indstillinger for feltet Midlertidigt mål                                                                             |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| ![Langt tryk på et felt, tryk på blyanten](../images/wearos/tiles/tile_settings_long_press.png) | ![Indstillinger for feltet Midlertidigt mål, én post pr. plads](../images/wearos/tiles/tile_settings_temp_target.png) |
+
+Hvert felt har fire pladser. Et felt med flere poster end det viser de første fire.
+
+### Feltet Handlinger
+
+![Feltet Handlinger](../images/wearos/tiles/tile_actions.png)
+
+Genveje til dialogerne i **AAPS**-ur-appen. Vælg op til fire af disse i feltets indstillinger:
+
+* **Beregn**: bolusberegneren med indtastning af kulhydrater, en valgfri procent [1] og en valgfri måltidstype [2]
+* **Behandl**: insulin og kulhydrater på én gang
+* **Insulin**: en bolus, indtastet i enheder
+* **Kulhydrater**: kulhydrater, også forlængede kulhydrater. En **negativ** mængde accepteres, ned til dine aktuelle COB, for at rette kulhydrater, du har indtastet tidligere. Fjernede kulhydrater vises på urets BS-graf.
+* **Forlængede kulhydrater**: forlængede kulhydrater
+* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **Profilskift**: et profilskift med procent, tidsforskydning og varighed
+
+![Indstillinger for feltet Handlinger: én post pr. plads](../images/wearos/tiles/tile_settings_actions.png)
+
+Dialogerne, som knapperne åbner. Stryg fra højre mod venstre for at komme til næste side i en dialog, og tryk på fluebenet på sidste side for at sende anmodningen til telefonen:
+
+| Behandl                                                                              | Insulin                                                       | Kulhydrater                                                   | Forlængede kulhydrater                                                         | Custom temp target                                                                            | Profilskift                                                                 |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| ![Dialogen Behandling, siden insulin](../images/wearos/dialogs/dialog_treatment.png) | ![Insulindialog](../images/wearos/dialogs/dialog_insulin.png) | ![Kulhydratdialog](../images/wearos/dialogs/dialog_carbs.png) | ![Dialogen Forlængede kulhydrater](../images/wearos/dialogs/dialog_ecarbs.png) | ![Dialogen Midlertidigt mål, siden varighed](../images/wearos/dialogs/dialog_temp_target.png) | ![Dialogen Profilskift](../images/wearos/dialogs/dialog_profile_switch.png) |
+
+[1] Under urets **Indstillinger** > **Interface** skal du slå **Beregnerprocent** til for at vise indtastningen af procent i bolusberegneren. Standardprocenten kommer fra telefonens [»Bolusprocent«](#Preferences-deliver-this-part-of-bolus-wizard-result). De andre indstillinger for beregneren er telefonens under **Indstillinger** > **Indstillinger for bolusberegner**.
+
+[2] Under urets **Indstillinger** > **Interface** skal du slå **Måltidstype i beregner** til for at vise siden **Måltidstype**, hvor du vælger **Brød**, **Kage** eller **Pizza** for at dele kulhydraterne i et langsomt måltid op i kulhydrater nu og e-kulhydrater senere. Se [Valg af måltidstype](#WearOsSmartwatch-wizard-meal-type).
+
+### Feltet Midlertidigt mål
+
+![Feltet Midlertidigt mål](../images/wearos/tiles/tile_temp_target.png)
+
+Midlertidige mål fra telefonens forvalg. Indstil varighed og målværdi for hvert forvalg på telefonen under **Indstillinger** > [Standard midlertidige mål](#Preferences-default-temp-targets). Vælg op til fire af disse i feltets indstillinger:
+
+* **Aktivitet**: til sport
+* **Spiser**: spiser snart, en lavere målværdi, så der er mere insulin om bord ved måltidet
+* **Hypo**: en højere målværdi under behandling af en hypo
+* **Manuel**: en selvvalgt målværdi og varighed
+* **Cancel**: stops the running temporary target
+* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
+* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+
+### Feltet Hurtigbolus
+
+![Feltet Hurtigbolus](../images/wearos/tiles/tile_quick_wizard.png)
+
+Telefonens [Hurtigbolus](#quickwizards)-poster, der har **Vis på ur** slået til, inden for deres gyldige tidsrum. En post med kulhydrater viser sine kulhydrater i g, en post med insulin sin faste dosis i IE. Et tryk udfører posten efter en bekræftelse på uret. Der er intet at indstille på uret: rediger posterne på telefonen, og slå **Vis på ur** til under **Valg af enhed** for hver post, du vil have på feltet. Uden for det gyldige tidsrum for alle dine poster viser feltet **Ingen konfiguration tilgængelig**.
+
+![En Hurtigbolus-post med Vis på ur slået til, og feltet, den vises på](../images/wearos/quickwizard_watch_phone.png)
+
+### Feltet Scene
+
+![Feltet Scene](../images/wearos/tiles/tile_scene.png)
+
+Telefonens [scener](#scenes-from-watch). Hver af de fire pladser sættes til **Automatisk**, **Ingen** eller én scene i feltets indstillinger. En plads med **Automatisk** tager den næste scene fra telefonens liste, som ingen anden plads har taget. En plads, der er sat til en scene, som ikke længere findes på telefonen, viser **Ikke tilgængelig**.
+
+![Indstillinger for feltet Scene, fire pladser sat til Automatisk](../images/wearos/tiles/tile_settings_scene.png)
+
+### Feltet Loop-tilstand
+
+![Feltet Loop-tilstand](../images/wearos/tiles/tile_running_mode.png)
+
+De [loop-tilstande](#aaps-screens-running-mode), du kan skifte til fra den aktuelle, med de samme ikoner som på telefonen: lukket loop, stop ved lavt BS, åbent loop, deaktiver loop, suspender loop og afbryd pumpe, eller genoptag og genforbind, mens en af dem kører. **Suspender loop** og **Afbryd pumpe** spørger først om en varighed. Telefonen bestemmer, hvilke tilstande der tilbydes; uret viser de første fire og udelader **Deaktiver loop**, når **Suspender loop** er på listen.
+
+### Feltet Brugerhandling
+
+![Feltet Brugerhandling](../images/wearos/tiles/tile_user_action.png)
+
+Én knap for hver [automatisering](#automations-automation-triggers) på telefonen, hvis udløser er **Brugerhandling**. Et tryk beder dig bekræfte, og så udfører telefonen automatiseringens handlinger. Knapperne har automatiseringernes navne, så giv dem korte navne. Der er intet at indstille på uret.
+
+### Feltet BS-graf
+
+![Feltet BS-graf](../images/wearos/tiles/tile_bg_graph.png)
+
+Glukoseværdien med pil, delta og alder, under den IOB, COB, basalrate og målværdi, og BS-grafen med forudsigelser, boluser, kulhydrater og SMB'er. To indstillinger på uret: **Tidsinterval** (1, 3 eller 6 timer) og **Handling ved tryk**, som åbner den fulde **BS-graf**, **Hovedmenu** eller skærmen **Loop-status**.
+
+![Skærmen BS-graf](../images/wearos/bg_graph.png)
+
+![Indstillinger for feltet BS-graf: Tidsinterval og Handling ved tryk](../images/wearos/tiles/tile_settings_bg_graph.png)
+
+## Altid tændt
+
+Dette afsnit og det næste gælder de klassiske **AAPS**-urskiver på Wear OS 5 og ældre. På Wear OS 6 har **Urskive med komplikationer** sin egen altid tændt-visning, se [urskiven, som AAPS installerer](#wearos-aaps-v4-watchface).
+
+Lang batteritid er en udfordring for Android Wear OS-smarture. Nogle smarture kan holde op til 30 timer, før de skal oplades. For at spare mest strøm bør skærmen være slukket, når den ikke er i brug. De fleste ure understøtter skærmen »Altid tændt«.
+
+Siden AAPS version 3 kan vi bruge en »Forenklet brugerflade« i altid tændt-tilstand. Denne brugerflade viser kun blodsukker, retning og klokkeslæt. Denne brugerflade er strømoptimeret med sjældnere opdateringer. Den viser mindre information og tænder færre pixels for at spare strøm på OLED-skærme.
+
+Den forenklede brugerflade findes til urskiverne Digital Style og Brugerdefineret. Den forenklede brugerflade er valgfri og konfigureres i urskivens indstillinger (tryk længe på urskiven, og tryk på »rediger« eller tandhjulsikonet). Vælg konfigurationen »Forenklet brugerflade«, og sæt den til »Altid tændt-tilstand« eller »Altid tændt og under opladning«.
+
+### Nattilstand
+
+Under opladning ville det være nyttigt, hvis skærmen kunne være »altid tændt« og vise dit blodsukker om natten. Standardurskiverne er dog for lyse og viser for meget information, og detaljerne er svære at læse med søvnige øjne. Derfor har vi tilføjet en mulighed for, at urskiven kun viser den forenklede brugerflade under opladning, når det er valgt i konfigurationen.
+
+Den forenklede brugerflade findes til urskiverne Digital Style og Brugerdefineret. Den forenklede brugerflade er valgfri og konfigureres i urskivens indstillinger (tryk længe på urskiven, og tryk på »rediger« eller tandhjulsikonet). Vælg konfigurationen »Forenklet brugerflade«, og sæt den til »Under opladning« eller »Altid tændt og under opladning«.
+
+Med Androids udviklerindstillinger kan dit ur holde sig vågent under opladning. For at gøre udviklerindstillingerne tilgængelige, se den [officielle dokumentation](https://developer.android.com/training/wearables/get-started/debugging). Sæt »Hold skærmen vågen under opladning« (Stay awake when charging) til »til« i udviklerindstillingerne.
+
+Bemærk: ikke alle skærme kan klare altid tændt særlig godt. Det kan give indbrænding på skærmen, især på ældre OLED-skærme. Urene dæmper normalt skærmen for at undgå indbrænding; se din brugervejledning, spørg producenten, eller søg råd på internettet.
+
+![Urskive til natbordet](../images/wearos/Watchface_nightstand.jpg)
+
+![Forenklet brugerflade](../images/wearos/Watchface_simplified_ui.png)
+
+(WearOsSmartwatch-phone-alarms)=
+
+## Telefonalarmer på uret
+
+![En telefonalarm på uret](../images/wearos/alarm/phone_alarm_ringing.png)
+
+Uret viser telefonens alarmer, så du kan se, hvorfor telefonen giver lyd, og kan svare fra håndleddet. Uret vibrerer, og igen hvert halve minut i fem minutter, indtil du svarer. En notifikation viser alarmens titel og tekst med de samme svar som påmindelsen [Tid til at spise](#WearOsSmartwatch-wizard-carb-time):
+
+* **Slå lyd fra** eller et stryg: alarmen stopper, og alarmskærmen på telefonen lukkes.
+* **Lydløs 5 min**: alarmen stopper og ringer igen efter fem minutter, på telefonen og på uret.
+
+To slags alarmer når frem til uret:
+
+* Telefonens alarmskærm (pumpefejl, alarmer fra automatisering, BS-alarmer): **Slå lyd fra** og **Lydløs 5 min**.
+* Akutte notifikationer med lyd, som *Pumpe utilgængelig* eller en Nightscout-alarm: kun **Slå lyd fra**. Telefonen har kun **Afvis** for dem, og de kommer selv tilbage, så længe årsagen varer.
+
+Påmindelsen *Tid til at spise* sendes ikke på denne måde: uret ringer selv for den.
+
+## Genvej til at udsætte alarm (snooze)
+
+Uret [viser selv alarmen](#WearOsSmartwatch-phone-alarms); genvejen er en ekstra måde at gøre den lydløs på, med ét tryk. Det er muligt at oprette en genvej til at udsætte (snooze) advarsler/alarmer fra AAPS. Det er praktisk og hurtigere at slå lyden fra via uret, uden at du skal finde din telefon frem. Bemærk: du skal stadig tjekke alarmbeskeden på din telefon og handle på den, men du kan tjekke det senere. Når dit ur har to knapper, kan du tildele en knap til programmet `AAPS Snooze Alert`.
+
+For at tildele knappen på Samsung Watch 4 skal du gå til `Settings > Advanced Features > Customize Buttons > Double press > AAPS Snooze Alert`
+
+På en urskive med komplikationer gør en komplikation **App shortcut** (app-genvej), der er sat til **AAPS Snooze Alarm**, det samme med et tryk. Den [alternative opsætning af urskiven med komplikationer](#wearos-complications-watchface-setup) bruger pladsen øverst til højre til den.
+
+### Udsæt xDrip (snooze)
+
+Når du bruger xDrip og har xDrip installeret på uret, vil genvejen »AAPS Snooze Alarm« også udsætte alle xDrip-alarmer.
+
+## Tips om ydelse og batteritid
+
+Wear OS-ure er enheder med meget begrænset strøm. Urkassens størrelse begrænser kapaciteten på det indbyggede batteri. Selv med de seneste fremskridt i både hardware og software skal Wear OS-ure stadig oplades hver dag.
+
+Hvis batteriet holder kortere end en dag (fra morgen til aften), er her nogle tips til fejlfinding.
+
+De vigtigste områder, der bruger meget batteri, er:
+
+* Aktiv skærm med baggrundslys tændt (for LED) eller i fuld styrke (for OLED)
+* Visning på skærmen
+* Radiokommunikation via Bluetooth
+
+Da vi ikke kan gå på kompromis med kommunikationen (vi har brug for opdaterede data) og vil have de nyeste data vist, kan de fleste optimeringer laves i området *skærmtid*:
+
+* Urets egne urskiver er normalt bedre optimeret end brugerdefinerede urskiver hentet fra butikken.
+* Det er bedre at bruge urskiver, der begrænser mængden af viste data i inaktiv/dæmpet tilstand.
+* Vær opmærksom, når du blander andre komplikationer, som tredjeparts vejr-widgets eller andre, der bruger data fra eksterne kilder.
+* Start med enklere urskiver. Tilføj én komplikation ad gangen, og se, hvordan de påvirker batteritiden.
+* Brug et mørkt tema på urskiven. På OLED-skærme betyder færre tændte pixels mindre strømforbrug og mindre indbrænding.
+* Tjek, hvad der virker bedst på dit ur: AAPS' egne urskiver eller andre urskiver med AAPS-komplikationer.
+* Observer over nogle dage med forskellige aktivitetsprofiler. De fleste ure tænder skærmen, når du kigger på uret, ved bevægelse og ved andre former for brug.
+* Tjek dine generelle systemindstillinger, der påvirker ydelsen: notifikationer, timeout for baggrundslys/aktiv skærm, hvornår GPS er aktiveret.
+* Se [listen over testede telefoner og ure](#Phones-list-of-tested-phones), og [spørg fællesskabet](../GettingHelp/WhereCanIGetHelp.md) om andre brugeres erfaringer og batteritid.
+* **Vi kan ikke garantere, at data vist på urskive eller komplikation er opdaterede**. I sidste ende er det Wear OS, der bestemmer, hvornår en urskive eller en komplikation opdateres. Selv når AAPS-appen beder om en opdatering, kan systemet vælge at udsætte eller ignorere opdateringer for at spare batteri. Hvis du er i tvivl, og uret har lavt batteri: tjek altid i AAPS-appen på telefonen.
+
+(Watchfaces-troubleshooting-the-wear-app)=
+
+## Fejlfinding af ur-appen
+
+Hvis uret ikke viser data eller viser gamle data, så tjek først forbindelsen mellem uret og telefonen, se [Fejlfinding af kommunikationen mellem AAPS-uret og AAPS-telefonen](#wear-os-watch-phone-communication). For et ur med Wear OS 5, se også de [generelle anbefalinger til fejlfinding for Wear OS 5](#wear-os-5-troubleshooting). En komplikation, der ikke opdateres, har de samme årsager som et felt eller en urskive, der ikke opdateres, så tjek dem først.
+
+## Der findes også flere brugerdefinerede AAPS-urskiver
+
+[Her](../ExchangeSiteCustomWatchfaces/index.md) kan du hente Zip-filer med brugerdefinerede urskiver lavet af andre brugere.
+
+## Lav din egen urskive
+
+Hvis du vil lave din egen urskive, så følg [vejledningen her](../ExchangeSiteCustomWatchfaces/CustomWatchfaceReference.md).
+
+Når du har lavet en brugerdefineret urskive, kan du dele din egen brugerdefinerede **AAPS**-urskive med andre: Zip-filen kan uploades til mappen "ExchangeSiteCustomWatchfaces" via en Pull Request på GitHub. Når pull requesten bliver merget, vil dokumentationsteamet tage filen CustomWatchface.png ud og sætte Zip-filens filnavn foran.
+
+(WearOsSmartwatch-complications-watchface-download)=
+
+## Lav din egen version af urskiven med komplikationer
+
+**Urskive med komplikationer**, som **AAPS** installerer på Wear OS 6 (se [urskiven, som AAPS installerer](#wearos-aaps-v4-watchface)), er lavet med Samsungs **Watch Face Studio**. Dens projektfil kan hentes gratis, så du kan ændre den efter din smag eller bruge den på et ur med Wear OS 5 eller ældre, hvor **AAPS** ikke installerer den:
+
+[Urskive med komplikationer (AAPS V4), zip](https://github.com/openaps/AndroidAPSdocs/raw/refs/heads/master/docs/_static/wearos/Complications_watchface_AAPS_V4.zip)
+
+Zip-filen indeholder fire filer:
+
+* `AAPS V4_0_2.wfs`: projektet. Åbn det i [Watch Face Studio](https://developer.samsung.com/watch-face-studio/download.html), ændr det, du vil, og installer det på uret derfra.
+* `com.watchfacestudio.aapsv4.apk`: urskiven, som den er, klar til at installere med [adb](https://developer.android.com/tools/releases/platform-tools): `adb install com.watchfacestudio.aapsv4.apk`, mens uret er forbundet med ADB-fejlfinding.
+* `README.txt`: de to anbefalede opsætninger af komplikationer, de samme som på [Wear OS-siden](#wearos-complications-watchface-setup).
+* `AAPS V4.png`: en forhåndsvisning.
+
+```{note}
+**Dette er ikke en brugerdefineret urskive**
+
+Zip-filen er ikke en brugerdefineret urskive til **Indlæs urskive** i pluginet **Ur**, og telefonen kan ikke installere den. Den skal pakkes ud og installeres på uret med Watch Face Studio eller adb, som beskrevet ovenfor.
+```

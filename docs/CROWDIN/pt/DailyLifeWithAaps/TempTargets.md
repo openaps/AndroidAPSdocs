@@ -92,20 +92,25 @@ O ecrã tem três partes:
 
 Selecionar um cartão de predefinição carrega o seu **alvo** e a sua **duração** no editor.
 
-```{admonition} Predefinições incorporadas vs. personalizadas :class: note As predefinições incorporadas — **Comer Brevemente**, **Atividade** e **Hipo** — existem sempre e **não podem ser eliminadas** (mas pode alterar os seus valores e guardá-los). As predefinições que cria são **personalizadas** e podem ser editadas ou eliminadas livremente.
+```{note}
+**Predefinições incorporadas vs. personalizadas**
 
-    <br />### Ativar um alvo temporário
-    
-    Deslize até à predefinição que quer (os seus valores são carregados no editor), ajuste opcionalmente o **alvo**/a **duração** no editor e depois toque em **▶ Ativar**. Uma confirmação mostra o alvo, a duração e o motivo exatos antes de qualquer coisa começar:
-    
-    ![Confirmação da ativação](../images/v4/TempTarget/TempTarget8.png)
-    
-    Depois de confirmar, o alvo temporário começa de imediato (ou à hora de **Ativação** escolhida) e dura a **duração** definida.
-    
-    ```{admonition} Editar os números é só para uma vez — não altera a predefinição
-    :class: important
-    O **alvo** e a **duração** no editor são os valores que **Ativar** vai usar *agora*. Se os alterar, essa alteração é **temporária**: aplica-se só a esta ativação e **não modifica a predefinição guardada**. Assim pode «ajustar e ativar» um AT só para uma vez (por exemplo, ativar *Atividade* hoje com um alvo um pouco diferente) sem alterar a predefinição de forma permanente.
-    
+As predefinições incorporadas — **Comer Brevemente**, **Atividade** e **Hipo** — existem sempre e **não podem ser eliminadas** (mas pode alterar os seus valores e guardá-los). As predefinições que cria são **personalizadas** e podem ser editadas ou eliminadas livremente.
+```
+
+### Ativar um alvo temporário
+
+Deslize até à predefinição que quer (os seus valores são carregados no editor), ajuste opcionalmente o **alvo**/a **duração** no editor e depois toque em **▶ Ativar**. Uma confirmação mostra o alvo, a duração e o motivo exatos antes de qualquer coisa começar:
+
+![Confirmação da ativação](../images/v4/TempTarget/TempTarget8.png)
+
+Depois de confirmar, o alvo temporário começa de imediato (ou à hora de **Ativação** escolhida) e dura a **duração** definida.
+
+```{important}
+**Editar os números é só para uma vez — não altera a predefinição**
+
+O **alvo** e a **duração** no editor são os valores que **Ativar** vai usar *agora*. Se os alterar, essa alteração é **temporária**: aplica-se só a esta ativação e **não modifica a predefinição guardada**. Assim pode «ajustar e ativar» um AT só para uma vez (por exemplo, ativar *Atividade* hoje com um alvo um pouco diferente) sem alterar a predefinição de forma permanente.
+```
 
 ### Guardar alterações numa predefinição
 
@@ -135,10 +140,12 @@ Também pode definir um alvo temporário sem abrir este ecrã:
 
 - com os **interruptores de AT na janela Hidratos** — ver [abaixo](#TempTargets-carbs-dialog),
 - com um **botão de predefinição na [barra de ferramentas QuickLaunch](QuickLaunch.md)** — a categoria *Predefinições de alvo temporário* em *Configurar QuickLaunch* oferece um botão de um toque para cada uma das suas predefinições,
-- a partir de um **relógio Wear OS** (o item de menu / mosaico **Alvo temporário**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - a partir de um **cliente** emparelhado — ver [Controlo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md),
 - como parte de uma **[cena](Scenes.md)** (a ação *Alvo Temporário*), ou
 - a partir de uma regra de **Automatização** (*Iniciar Alvo Temp* / *Parar Alvo Temp*).
+
+Enquanto uma [cena](Scenes.md) está em curso, é a cena que controla o alvo temporário: um novo alvo temporário é recusado por todas estas formas, exceto um alvo temporário **Hipo**. Em vez disso, altere o alvo na cena — veja [O que não pode alterar enquanto uma cena está em curso](#scenes-locks).
 
 * * *
 
@@ -152,13 +159,17 @@ A forma mais rápida é tocar no **chip do alvo** no ecrã principal (mostra o s
 
 Isto abre o ecrã **Alvo temporário** descrito acima — deslize até uma predefinição e toque em **▶ Ativar**. O mesmo ecrã também pode ser aberto através de **Gerir** → **Alvo temporário**.
 
-(TempTargets-carbs-dialog)= Ao introduzir hidratos de carbono, não precisa de abrir o ecrã **Alvo temporário**: a **janela Hidratos** (**Tratamentos** → **Hidratos**) tem os interruptores **Iniciar AT de Hipo**, **Iniciar AT de Comer Brevemente** e **Iniciar AT de atividade** no topo. Ligue um deles e a predefinição correspondente é ativada juntamente com o registo dos hidratos:
+(TempTargets-carbs-dialog)=
+
+Ao introduzir hidratos de carbono, não precisa de abrir o ecrã **Alvo temporário**: a **janela Hidratos** (**Tratamentos** → **Hidratos**) tem os interruptores **Iniciar AT de Hipo**, **Iniciar AT de Comer Brevemente** e **Iniciar AT de atividade** no topo. Ligue um deles e a predefinição correspondente é ativada juntamente com o registo dos hidratos:
 
 ![Interruptores de AT na janela Hidratos](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} AT Hipo automático
-    :class: note
-    Se abrir a **janela Hidratos** quando a sua glicose está abaixo de 72 mg/dl (4 mmol/l), o **AAPS** pré-seleciona por si o interruptor **Iniciar AT de Hipo** (exceto se já estiver em curso um alvo temporário mais alto com uma duração restante mais longa).
+```{note}
+**AT Hipo automático**
+
+Se abrir a **janela Hidratos** quando a sua glicose está abaixo de 72 mg/dl (4 mmol/l), o **AAPS** pré-seleciona por si o interruptor **Iniciar AT de Hipo** (exceto se já estiver em curso um alvo temporário mais alto com uma duração restante mais longa).
+```
 
 (TempTargets-change-preset-defaults)=
 

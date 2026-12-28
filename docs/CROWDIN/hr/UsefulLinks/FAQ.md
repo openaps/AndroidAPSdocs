@@ -46,7 +46,7 @@ Ako aplikaciju AAPS na satu koristite za bolus ili promjenu postavki, svaki zaht
 
 Ako skinete pumpu zbog tuširanja, kupanja, plivanja, sporta ili drugih aktivnosti, morate reći AAPS-u da se inzulin ne isporučuje kako bi aktivni inzulin (IOB) bio točan.
 
-Pumpu možete odspojiti pomoću [ikone petlje](#AapsScreens-loop-status) na glavnom zaslonu AAPS-a: pritisnite je i odaberite **Odspoji pumpu** s trajanjem koje vam treba. Ako aktivnost traje dulje nego što ste planirali, ponovno pritisnite ikonu i odaberite novo trajanje: ne morate prije toga ponovno spojiti pumpu. Kako izbjeći nedostatak inzulina tijekom dugog odspajanja, pročitajte u [Odspajanje pumpe zbog tuširanja ili aktivnosti](#pumps-cannulas-disconnecting).
+Pumpu možete odspojiti u [načinu rada](#AapsScreens-loop-status) na glavnom zaslonu AAPS-a: dodirnite krug GUK-a i odaberite **Odspoji pumpu** s trajanjem koje trebate. Ako aktivnost traje dulje nego što je planirano, ponovno dodirnite krug i odaberite novo trajanje: ne morate najprije ponovno spojiti pumpu. Kako izbjeći nedostatak inzulina tijekom dugog odspajanja, pročitajte u [Odspajanje pumpe zbog tuširanja ili aktivnosti](#pumps-cannulas-disconnecting).
 
 #### Preporuke se ne temelje samo na jednom očitanju CGM-a
 
@@ -62,7 +62,9 @@ Postoji nekoliko blogova s dobrim savjetima koji vam pomažu razumjeti praktičn
     * [Hormoni i Autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arhivirana kopija)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Koju opremu za hitne slučajeve se preporučuje imati sa sobom?
 
@@ -304,9 +306,11 @@ Ako se pumpa ne dosegne na vrijeme, ništa se ne mijenja: provjerite vezu s pump
 
 Ovo resetira samo glavnu lozinku. Lozinka ili PIN za postavke, aplikaciju ili bolus ne resetira se, ali umjesto njih uvijek možete koristiti glavnu lozinku.
 
-    {admonition} Stare datoteke postavki
-    :class: warning
-    Datoteke postavki izvezene sa starom glavnom lozinkom mogu se uvesti samo s tom starom lozinkom.
+```{warning}
+**Stare datoteke postavki**
+
+Datoteke postavki izvezene sa starom glavnom lozinkom mogu se uvesti samo s tom starom lozinkom.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Crvena oznaka upozorenja na prečacu izvora GUK-a je sigurnosna značajka AAPS-a
 
 Crvena oznaka upozorenja na prečacu izvora GUK-a u donjoj traci (crveni trokut iz starijih verzija) znači da imate dvostruke vrijednosti GUK-a i AAPS ne može točno izračunati delte. Zatvorena petlja prelazi u način **Zaštita od niske razine glukoze**: i dalje smanjuje ili zaustavlja bazal da vas zaštiti od niskog GUK-a, ali ne daje korekcijski inzulin. Da biste uklonili upozorenje, morate izbrisati po jednu vrijednost GUK-a od svake dvostruke vrijednosti. Dodirnite prečac da otvorite [zaslon izvora GUK-a](#aaps-screens-bg-source): dvostruka vrijednost je označena crveno. Dugo pritisnite jedan redak koji želite izbrisati, označite po jedan od svakih dvostrukih redaka i dodirnite ikonu koša za smeće. Možda ćete morati resetirati baze podataka AAPS-a ako ima previše dvostrukih vrijednosti GUK-a. U tom slučaju izgubit ćete i statistiku, aktivni inzulin (IOB), aktivne ugljikohidrate (COB) i odabrani profil.
 
-Kada upozorenje nestane, AAPS se ne vraća sam u **Zatvorena petlja**. Pritisnite ikonu petlje na glavnom zaslonu i ponovno odaberite **Zatvorena petlja**.
+Kada upozorenje nestane, AAPS se ne vraća sam u **Zatvorena petlja**. Dodirnite krug GUK-a na glavnom zaslonu i ponovno odaberite **Zatvorena petlja**.
 
 Mogući uzrok problema: xDrip i/ili NS naknadno popunjavaju vrijednosti GUK-a (backfill).
 

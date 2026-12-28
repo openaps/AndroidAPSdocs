@@ -197,7 +197,7 @@ A **AAPS** v4 el canvi és visible. Un llaç tancat canvia al mode **Suspensió 
 :class: important
 Trobeu i elimineu les lectures duplicades; vegeu [Senyal d'avís de glucèmia](#aaps-screens-bg-warning-sign).
 
-Quan ja no hi siguin, **AAPS** continua en **Suspensió per glucèmia baixa (LGS)**. No torna sol a **Llaç tancat**: manteniu premuda la icona del llaç i torneu a seleccionar **Llaç tancat**.
+Quan ja no hi siguin, **AAPS** continua en **Suspensió per glucèmia baixa (LGS)**. No torna a **Llaç tancat** tot sol: toqueu el cercle de glucèmia a la pantalla principal i torneu a seleccionar **Llaç tancat**.
 ```
 
 ---

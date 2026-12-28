@@ -46,7 +46,7 @@ Pokud používáte aplikaci AAPS pro hodinky k podání bolusu nebo ke změně n
 
 Pokud si pumpu sundáte kvůli sprchování, koupání, plavání, sportu nebo jiným aktivitám, musíte AAPS dát vědět, že se nepodává žádný inzulín, aby byl výpočet IOB správný.
 
-Pumpu můžete odpojit pomocí [ikony smyčky](#AapsScreens-loop-status) na hlavní obrazovce AAPS: stiskněte ji a zvolte **Odpojit pumpu** s dobou, kterou potřebujete. Pokud aktivita trvá déle, než jste plánovali, stiskněte ikonu znovu a zvolte novou dobu: pumpu nemusíte nejdřív znovu připojit. Jak se vyhnout nedostatku inzulínu při dlouhém odpojení, najdete v části [Odpojení pumpy při sprchování nebo aktivitě](#pumps-cannulas-disconnecting).
+Pumpu můžete odpojit v [režimu smyčky](#AapsScreens-loop-status) na hlavní obrazovce AAPS: klepněte na kruh glykémie a vyberte **Odpojit pumpu** s dobou, kterou potřebujete. Pokud aktivita trvá déle, než jste plánovali, klepněte na něj znovu a zvolte novou dobu: nemusíte pumpu nejdříve znovu připojovat. Jak se vyhnout nedostatku inzulínu při dlouhém odpojení, najdete v části [Odpojení pumpy při sprchování nebo aktivitě](#pumps-cannulas-disconnecting).
 
 #### Doporučení nejsou založena pouze na jediné hodnotě ze senzoru CGM
 
@@ -62,7 +62,9 @@ Existuje několik blogů s dobrými tipy, které vám nabídnou další zásady 
     * [Hormony a autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (archivovaná kopie)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Jaké vybavení pro případ nouze se doporučuje brát s sebou?
 
@@ -304,9 +306,11 @@ Pokud se pumpa včas nepřipojí, nic se nezmění: zkontrolujte připojení pum
 
 Resetuje se tím jen hlavní heslo. Heslo nebo PIN pro nastavení, aplikaci nebo bolus se neresetuje, ale místo nich můžete vždy použít hlavní heslo.
 
-    {admonition} Staré soubory s nastavením
-    :class: warning
-    Soubory s nastavením exportované se starým hlavním heslem lze importovat jen s tímto starým heslem.
+```{warning}
+**Staré soubory s nastavením**
+
+Soubory s nastavením exportované se starým hlavním heslem lze importovat jen s tímto starým heslem.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Nejdřív zkuste tlačítko **Resetovat RileyLink** na obrazovce pumpy (viz str�
 
 Červený varovný odznak u zkratky zdroje glykémie ve spodní liště (ve starších verzích červený trojúhelník) znamená, že máte zdvojené glykémie a AAPS nemůže přesně spočítat rozdíly (delty). Uzavřená smyčka se přepne do režimu **Ochrana před nízkou glykémií**: stále snižuje nebo pozastavuje bazál, aby vás chránila před nízkou glykémií, ale nepodává žádný korekční inzulín. Abyste varování odstranili, musíte u každé zdvojené hodnoty jednu glykémii smazat. Klepnutím na zkratku otevřete [obrazovku zdroje glykémie](#aaps-screens-bg-source): duplicita je zvýrazněná červeně. Dlouze stiskněte jeden řádek, který chcete smazat, označte po jednom řádku z každé zdvojené dvojice a klepněte na ikonu koše. Pokud je zdvojených glykémií příliš mnoho, možná budete muset resetovat databáze AAPS. V tom případě také ztratíte statistiky, IOB, COB a vybraný profil.
 
-Když varování zmizí, AAPS se sám nevrátí do režimu **Uzavřená smyčka**. Stiskněte ikonu smyčky na hlavní obrazovce a znovu zvolte **Uzavřená smyčka**.
+Když varování zmizí, AAPS se sám nevrátí do režimu **Uzavřená smyčka**. Klepněte na kruh glykémie na hlavní obrazovce a znovu vyberte **Uzavřená smyčka**.
 
 Možná příčina problému: xDrip a/nebo NS doplňují chybějící glykémie (backfilling).
 

@@ -46,7 +46,7 @@ Hvis du bruker AAPS-klokkeappen til å gi bolus eller endre innstillinger, må h
 
 Hvis du tar av pumpen for å dusje, bade, svømme, trene eller gjøre andre aktiviteter, må du fortelle AAPS at det ikke gis insulin, slik at IOB blir riktig.
 
-Pumpen kan kobles fra med [loop-ikonet](#AapsScreens-loop-status) på hovedskjermen i AAPS: trykk på det og velg **Koble fra pumpen** med den varigheten du trenger. Hvis aktiviteten tar lengre tid enn planlagt, trykker du på ikonet igjen og velger en ny varighet: du trenger ikke koble til først. Se [Koble fra pumpen ved dusjing eller aktivitet](#pumps-cannulas-disconnecting) for hvordan du unngår insulinmangel ved lange frakoblinger.
+Pumpen kan kobles fra via [kjøremodus](#AapsScreens-loop-status) på hovedskjermen i AAPS: trykk på BS-sirkelen og velg **Koble fra pumpen** med den varigheten du trenger. Hvis aktiviteten tar lengre tid enn planlagt, trykker du på den igjen og velger en ny varighet: du trenger ikke koble til først. Se [Koble fra pumpen ved dusjing eller aktivitet](#pumps-cannulas-disconnecting) for hvordan du unngår insulinmangel ved lange frakoblinger.
 
 #### Anbefalinger baseres ikke bare på én enkelt CGM-måling
 
@@ -62,7 +62,9 @@ Det finnes flere blogger med gode tips som hjelper deg å forstå de praktiske s
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arkivert kopi)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Hvilket nødutstyr anbefales det å ha med seg?
 
@@ -304,9 +306,11 @@ Hvis pumpen ikke nås i tide, endres ingenting: sjekk pumpetilkoblingen og prøv
 
 Dette tilbakestiller bare hovedpassordet. Et passord eller en PIN-kode for innstillinger, appen eller bolus tilbakestilles ikke, men du kan alltid bruke hovedpassordet i stedet for dem.
 
-    {admonition} Gamle innstillingsfiler
-    :class: warning
-    Innstillingsfiler som ble eksportert med det gamle hovedpassordet, kan bare importeres med det gamle passordet.
+```{warning}
+**Gamle innstillingsfiler**
+
+Innstillingsfiler som ble eksportert med det gamle hovedpassordet, kan bare importeres med det gamle passordet.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Det røde varselmerket på BS-kilde-snarveien er en sikkerhetsfunksjon i AAPS. S
 
 Et rødt varselmerke på BS-kilde-snarveien i linjen nederst (den røde trekanten i eldre versjoner) betyr at du har doble BS-verdier, og at AAPS ikke kan beregne deltaene nøyaktig. En lukket loop settes i modusen **Stopp ved lavt BS**: den reduserer eller stopper fortsatt basalen for å beskytte deg mot lave verdier, men den gir ikke korreksjonsinsulin. Du må slette én BS-verdi av hvert dobbelt par for å fjerne varselet. Trykk på snarveien for å åpne [BS-kilde-skjermbildet](#aaps-screens-bg-source): duplikatet er uthevet i rødt. Trykk og hold på en linje du vil slette, kryss av én av hver av linjene som er doble, og trykk på søppelbøtte-ikonet. Du må kanskje tilbakestille AAPS-databasene hvis det er for mange doble BS-verdier. I så fall mister du også statistikk, IOB, COB og valgt profil.
 
-Når varselet er borte, går AAPS ikke tilbake til **Lukket loop** av seg selv. Trykk på loop-ikonet på hovedskjermen og velg **Lukket loop** igjen.
+Når varselet er borte, går AAPS ikke tilbake til **Lukket loop** av seg selv. Trykk på BS-sirkelen på hovedskjermen og velg **Lukket loop** igjen.
 
 Mulig årsak til problemet: xDrip og/eller NS fyller inn hull med gamle BS-verdier (backfill).
 

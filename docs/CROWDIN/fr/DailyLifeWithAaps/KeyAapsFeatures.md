@@ -48,7 +48,9 @@ La Boucle Fermée fonctionne dans de nombreuses limites de sécurité, que vous 
 
 La Boucle Fermée n'est possible que si vous êtes à l'**[Objectif 7](#objectives-objective7)** ou plus et que vous utilisez une pompe prise en charge.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -180,7 +182,7 @@ Ce paramètre est disponible quand « Activer la sensibilité dynamique » ou 
 
 ### Activer SMB
 
-Activez cette option pour utiliser la fonctionnalité SMB. Si elle est désactivée, aucun **SMB** ne sera donné.
+Activez cette option pour utiliser la fonctionnalité SMB. Si elle est désactivée, aucun **SMB** ne sera donné. Pendant qu'un [scénario](Scenes.md) qui règle les SMB est en cours, c'est le scénario qui décide et une note sous ce paramètre le dit ; le paramètre s'applique à nouveau quand le scénario se termine.
 
 Quand elle est activée, de nouveaux paramètres apparaissent.
 
@@ -311,9 +313,11 @@ Une fois sélectionné, ses **Paramètres** contiennent les paramètres d'OpenAP
 - **Extension de plage SMB maxi** : de quel facteur la limite habituelle de taille des SMB ([max. minutes de basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutes par défaut) peut être dépassée. La valeur par défaut 1 ne change rien ; on peut aller jusqu'à 5. Augmentez cette valeur expérimentale lentement et avec prudence.
 - **Seuil IA en pourcentage** : le pourcentage de maxIOB au-dessus duquel les SMB sont désactivés.
 
-    {admonition} Réservé aux utilisateurs expérimentés
-    :class: danger
-    Avec ses valeurs par défaut, Auto ISF ne change rien. Chaque valeur que vous augmentez rend **AAPS** plus agressif. Changez une seule valeur à la fois, par petits pas, et observez le résultat pendant plusieurs jours. Soyez extrêmement prudent avec un **AutoISF max** au-dessus de 2,5.
+```{danger}
+**Réservé aux utilisateurs expérimentés**
+
+Avec ses valeurs par défaut, Auto ISF ne change rien. Chaque valeur que vous augmentez rend **AAPS** plus agressif. Changez une seule valeur à la fois, par petits pas, et observez le résultat pendant plusieurs jours. Soyez extrêmement prudent avec un **AutoISF max** au-dessus de 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

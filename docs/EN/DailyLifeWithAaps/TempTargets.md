@@ -91,8 +91,9 @@ The screen has three parts:
 
 Selecting a preset card loads its **target** and **duration** into the editor.
 
-```{admonition} Built-in vs custom presets
-:class: note
+```{note}
+**Built-in vs custom presets**
+
 The built-in presets — **Eating Soon**, **Activity** and **Hypo** — always exist and **cannot be deleted** (you can change their values and save, though). Any presets you create yourself are **custom** and can be edited or deleted freely.
 ```
 
@@ -104,8 +105,9 @@ Swipe to the preset you want (its values load into the editor), optionally adjus
 
 After you confirm, the temporary target starts immediately (or at the chosen **Activation** time) and runs for the set **duration**.
 
-```{admonition} Editing the numbers is a one-off — it does not change the preset
-:class: important
+```{important}
+**Editing the numbers is a one-off — it does not change the preset**
+
 The **target** and **duration** in the editor are the values **Activate** will use *right now*. If you change them, that change is **temporary**: it applies only to this activation and **does not modify the saved preset**. This lets you "tweak and activate" a one-off TT (for example activate *Activity* at a slightly different target today) without permanently altering the preset.
 ```
 
@@ -137,7 +139,7 @@ A temporary target can also be set without opening this screen:
 
 - with the **TT toggles in the Carbs dialog** — see [below](#TempTargets-carbs-dialog),
 - with a **preset button on the [QuickLaunch toolbar](QuickLaunch.md)** — the *Temp Target Presets* category in *Configure QuickLaunch* offers a one-tap button for each of your presets,
-- from a **Wear OS watch** (the **Temp Target** menu item / tile),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - from a paired **client** — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md),
 - as part of a **[scene](Scenes.md)** (the *Temporary target* action), or
 - from an **Automation** rule (*Start temp target* / *Stop temp target*).
@@ -156,12 +158,14 @@ The quickest way is to tap the **target chip** on the main screen (it shows your
 This opens the **Temp Target** screen described above — swipe to a preset and tap **▶ Activate**. The same screen is also reachable via **Manage** → **Temp Target**.
 
 (TempTargets-carbs-dialog)=
+
 When entering carbs, you don't need to open the **Temp Target** screen at all: the **Carbs dialog** (**Treatments** → **Carbs**) has **Start Hypo TT**, **Start Eating soon TT** and **Start Activity TT** toggles at the top. Switch one on and the corresponding preset is activated together with the carb entry:
 
 ![TT toggles in the Carbs dialog](../images/v4/TempTarget/TempTarget5.png)
 
-```{admonition} Automatic Hypo TT
-:class: note
+```{note}
+**Automatic Hypo TT**
+
 If you open the **Carbs dialog** while your glucose is below 72 mg/dL (4 mmol/L), **AAPS** pre-selects the **Start Hypo TT** toggle for you (unless a higher temporary target with a longer remaining duration is already running).
 ```
 

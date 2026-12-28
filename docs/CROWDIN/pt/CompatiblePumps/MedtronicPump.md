@@ -13,9 +13,10 @@ As seguintes combinações de modelo e firmware são compatíveis:
 
 Pode ver como verificar o firmware das bombas na [documentação do OpenAPS](https://openaps.readthedocs.io/en/latest/docs/Gear%20Up/pump.html#how-to-check-pump-firmware-check-for-absence-of-pc-connect) ou na [LoopDocs](https://loopkit.github.io/loopdocs/build/step3/#medtronic-pump-firmware).
 
-    {contents} Índice
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Funções da bomba com o AAPS
 

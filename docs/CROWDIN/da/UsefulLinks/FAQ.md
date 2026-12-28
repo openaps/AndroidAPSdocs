@@ -46,7 +46,7 @@ Hvis du bruger AAPS-appen på uret til at give bolus eller ændre indstillinger,
 
 Hvis du tager pumpen af, når du går i bad, svømmer, dyrker sport eller andre aktiviteter, skal du fortælle AAPS, at der ikke gives insulin, så IOB forbliver korrekt.
 
-Pumpen kan afbrydes med [loop-ikonet](#AapsScreens-loop-status) på AAPS-hovedskærmen: tryk på det, og vælg **Afbryd pumpe** med den varighed, du har brug for. Hvis aktiviteten varer længere end planlagt, så tryk på ikonet igen, og vælg en ny varighed: du behøver ikke at genforbinde først. Se [Afbrydelse af pumpen ved bad eller aktivitet](#pumps-cannulas-disconnecting) for at se, hvordan du undgår mangel på insulin ved lange afbrydelser.
+Pumpen kan afbrydes fra [loop-tilstanden](#AapsScreens-loop-status) på AAPS-hovedskærmen: tryk på BS-cirklen, og vælg **Afbryd pumpe** med den varighed, du har brug for. Hvis aktiviteten varer længere end planlagt, så tryk på den igen, og vælg en ny varighed: du behøver ikke at genforbinde først. Se [Afbrydelse af pumpen ved bad eller aktivitet](#pumps-cannulas-disconnecting) for at se, hvordan du undgår mangel på insulin ved lange afbrydelser.
 
 #### Anbefalinger bygger ikke kun på én enkelt CGM-måling
 
@@ -62,7 +62,9 @@ Der findes flere blogs med gode tips, som hjælper dig med at forstå de praktis
     * [Hormoner og autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arkiveret kopi)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Hvilket nødudstyr anbefales det at have med?
 
@@ -304,9 +306,11 @@ Hvis pumpen ikke nås i tide, ændres intet: kontroller forbindelsen til pumpen,
 
 Dette nulstiller kun hovedadgangskoden. En adgangskode eller PIN til indstillinger, appen eller bolus nulstilles ikke, men du kan altid bruge hovedadgangskoden i stedet.
 
-    {admonition} Gamle indstillingsfiler
-    :class: warning
-    Indstillingsfiler, der er eksporteret med den gamle hovedadgangskode, kan kun importeres med den gamle adgangskode.
+```{warning}
+**Gamle indstillingsfiler**
+
+Indstillingsfiler, der er eksporteret med den gamle hovedadgangskode, kan kun importeres med den gamle adgangskode.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Det røde advarselsmærke på genvejen til BS-kilden er en sikkerhedsfunktion i 
 
 Et rødt advarselsmærke på genvejen til BS-kilden i den nederste bjælke (den røde trekant i ældre versioner) betyder, at du har dobbelte BS-værdier, og at AAPS ikke kan beregne delta præcist. Et lukket loop skiftes til tilstanden **Stop ved lavt BS**: det sænker eller stopper stadig din basal for at beskytte dig mod lavt blodsukker, men det giver ingen korrektionsinsulin. Du skal slette én BS-værdi af hver dobbelt værdi for at fjerne advarslen. Tryk på genvejen for at åbne din [BS-kilde-skærm](#aaps-screens-bg-source): den dobbelte værdi er markeret med rødt. Tryk længe på en linje, du vil slette, marker én af hver dobbelt linje, og tryk på ikonet skraldespand. Du skal måske nulstille AAPS-databaserne, hvis der er for mange dobbelte BS-værdier. I så fald mister du også statistik, IOB, COB og valgt profil.
 
-Når advarslen er væk, går AAPS ikke selv tilbage til **Lukket loop**. Tryk på loop-ikonet på hovedskærmen, og vælg **Lukket loop** igen.
+Når advarslen er væk, går AAPS ikke selv tilbage til **Lukket loop**. Tryk på BS-cirklen på hovedskærmen, og vælg **Lukket loop** igen.
 
 Mulig årsag til problemet: xDrip og/eller NS udfylder manglende BS-værdier bagudrettet (backfilling).
 

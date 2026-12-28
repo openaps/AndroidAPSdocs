@@ -6,9 +6,10 @@
 
 * En la bomba DanaRS/i/i2, la app usa el perfil "BASAL A". Los datos que haya ahí se sobrescriben.
 
-    {contents} Índice
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Funciones de la bomba con AAPS
 

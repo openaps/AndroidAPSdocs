@@ -16,7 +16,7 @@ Umjesto da svaki put kada se ponovi ista situacija ručno mijenjate više stvari
 
 - **Zamjena profila** — zamijenite profil i/ili ga promijenite postotkom (npr. 70 %).
 - **Privremeni cilj** — postavite privremeni cilj (npr. *Aktivnost*, *Prije obroka* ili vlastitu vrijednost).
-- **SMB uključen/isključen** — omogućite ili onemogućite super mikro boluse dok je scena aktivna.
+- **SMB uključen/isključen** — uključite ili isključite super mikro boluse dok je scena aktivna. Scena ne mijenja vašu postavku **Omogući SMB**: dok je aktivna, odlučuje scena, a postavka ponovno vrijedi kada scena završi.
 - **Način rada petlje** — promijenite način rada (npr. u oprezniji način).
 - **Careportal bilješka** — zabilježite događaj (npr. *Tjelovježba*, *Bolest*) kako bi se prikazao na grafu i u Nightscoutu.
 
@@ -63,7 +63,7 @@ Prođite kroz korake gumbima **Sljedeći**/**Natrag**: *Zamjena profila*, *Privr
 
 Svaki korak počinje kratkim objašnjenjem što radnja radi. Koraci izgledaju ovako, ovdje s predloškom *Tjelovježba*:
 
-**Privremeni cilj** — odaberite jedan od svojih predložaka privremenog cilja:
+**Privremeni cilj** — unesite ciljnu vrijednost. Gumbi **Učitaj cilj iz predloška** ispod njega kopiraju cilj jednog od vaših predložaka privremenog cilja. Scena zadržava vlastitu vrijednost: ako kasnije promijenite predložak, scena se ne mijenja.
 
 ![Korak Privremeni cilj](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Scena bez sljedeće scene samo traži potvrdu:
 
 Završetak scene **poništava** promjene koje je napravila (na primjer zamjenu profila i privremeni cilj koje je pokrenula). Dijaloški okvir **Završi scenu** navodi što će se poništiti, na primjer *Otkaži privremeni cilj*, *Poništi promjenu profila*, *Ponovno omogući SMB* ili *Otkaži promjenu načina rada*. Unosi Careportala koje je napravila scena ostaju: dijaloški okvir tada kaže *Unosi u CarePortal neće biti poništeni*. Potvrda pita *Završiti scenu „...“ i poništiti promjene?* i navodi što će se poništiti, jedan redak po promjeni: na primjer *Otkaži privremeni cilj*, *Poništi promjenu profila*, *Ponovno omogući SMB* ili *Otkaži promjenu načina rada*. Careportal bilješke ostaju: popis tada završava s *Unosi u CarePortal neće biti poništeni*. Istu potvrdu dobivate bez obzira na to završavate li scenu s trake na glavnom zaslonu ili sa zaslona Scene.
 
-Dok je scena aktivna, profil i cilj na glavnom zaslonu imaju malu ikonu scene ako ih je postavila scena. Ploča **Scene** u donjoj navigacijskoj traci ostaje dostupna za pokretanje druge scene:
+Dok je scena aktivna, ploča **Scene** u donjoj navigacijskoj traci ostaje dostupna za pokretanje druge scene:
 
 ![Ploča Scene dok je scena aktivna](../images/v4/Scenes/scenes_sheet_active.png)
 
 Kada trajanje istekne samo od sebe, promjene se odmah poništavaju, a traka se mijenja u **Scena završena** s gumbom **Odbaci**. Odbacivanje samo uklanja traku sa zaslona — sama scena je već završila, pa pravila automatizacije i povezana scena nastavljaju bez čekanja na to.
+
+(scenes-change-running)=
+### Promjena aktivne scene
+
+Ne morate završiti scenu da biste je prilagodili. Dok je scena aktivna, kartica na vrhu ploče **Scene** prikazuje što scena sada radi: **postotak profila**, **cilj**, **SMB** i vrijeme **završetka**. Da otvorite ploču, dodirnite **Scene** u donjoj navigacijskoj traci ili dodirnite traku scene na glavnom zaslonu.
+
+- Vrijednost mijenjate gumbima **−** i **+**. Postotak profila mijenja se u koracima od 5. Promijenjena vrijednost prikazuje se u boji isticanja.
+- Dodirnite **Primijeni**. Kao i kod pokretanja scene, dobivate potvrdu s popisom promjena prije nego što se išta primijeni.
+- **Završi** završava scenu.
+
+Vrijednost koju scena ne postavlja prikazuje ono što sada vrijedi. Ako je promijenite, postaje dio scene i završava s njom. Scena bez završetka prikazuje *Dok je ne završite*: njezin završetak ne može se pomaknuti. Promjena završetka ne šalje ništa novo pumpi; sljedeća scena pomiče se s novim završetkom.
+
+(scenes-ongoing)=
+### Scena Privremena
+
+Kada nijedna scena nije aktivna, kartica na vrhu ploče **Scene** zove se **Privremena** (*Na neko vrijeme promijenite postotak profila, cilj ili SMB*). Dodirnite je da je otvorite, postavite željene vrijednosti i vrijeme završetka, a zatim dodirnite **Započni**. Time se pokreće scena koja se sastoji samo od tih vrijednosti:
+
+- Ne sprema se na vaš popis scena.
+- Uvijek ima završetak. Kartica predlaže završetak za jedan sat; pomaknite ga prema potrebi.
+- Kada se pokrene, ponaša se kao svaka druga scena: možete je promijeniti ili završiti s iste kartice.
+
+Zbog scene Privremena gumb **Scene** u donjoj navigacijskoj traci prikazuje se i kada niste izradili nijednu scenu.
+
+(scenes-locks)=
+### Što ne možete mijenjati dok je scena aktivna
+
+Aktivna scena upravlja privremenim ciljem i profilom, kako bi njezin završetak mogao poništiti ono što je postavila. Dok je scena aktivna:
+
+- Sama **zamjena profila** ili sam **privremeni cilj** odbijaju se, uz poruku *Scena „…“ je aktivna. Promijenite to u sceni ili najprije završite scenu.* Isto vrijedi s telefona, iz **AAPSClienta**, putem SMS naredbi i sa sata. Umjesto toga promijenite vrijednost u sceni (pogledajte gore) ili završite scenu.
+- Na glavnom zaslonu dodir na profil ili na cilj otvara ploču **Scene** umjesto zaslona Profil ili Privremeni cilj.
+- Privremeni cilj **Hipo** uvijek je dopušten, kao i njegovo završavanje. Dok je privremeni cilj Hipo aktivan, cilj na glavnom zaslonu otvara zaslon Privremeni cilj kao i obično.
+- Bolus s privremenim ciljem *Prije obroka* i dalje se isporučuje. Izostavlja se samo privremeni cilj, a potvrda navodi *Privremeni cilj nije postavljen: scena „…“ je aktivna*.
+- [Autotune](../AdvancedOptions/Autotune.md) zadržava svoj podešeni profil, ali sa zamjenom profila čeka dok scena ne završi.
+- **Način rada** i postavka **Omogući SMB** nisu zaključani. Ispod **Omogući SMB** napomena vam govori kada scena odlučuje o SMB-u, na primjer *Scena Sport isključuje SMB. Ova postavka ponovno vrijedi kada scena završi.* Kada scena isključi SMB, rezultat petlje navodi *SMB je isključila scena …*. Scena može i uključiti SMB, ali vaši Ciljevi, vaša pumpa, način rada i maks. aktivni inzulin (IOB) i dalje mogu zabraniti SMB.
 
 ---
 
@@ -139,11 +173,14 @@ Kada trajanje istekne samo od sebe, promjene se odmah poništavaju, a traka se m
 Scenu ne morate pokretati ručno — **Automatizacija** to može učiniti umjesto vas. Kada pravilu automatizacije dodajete radnju (**Upravljanje → Automatizacija**), izbornik radnji ima kategoriju **Scene**:
 
 - **Pokreni scenu** — aktivira scenu kada se aktiviraju okidači pravila (na primjer u zadano vrijeme, kada negdje stignete ili kada glukoza prijeđe neku granicu).
+- **Zaustavi scenu** — završava scenu prije isteka njezina trajanja, na primjer kada napustite neko mjesto. Završava odabranu scenu samo ako je to scena koja je sada aktivna i ne pokreće sljedeću scenu.
 - **Omogući scenu** / **Onemogući scenu** — scena postaje dostupna (ili nedostupna), ali se ne aktivira.
 
 ![Radnje „Scene“ u izborniku radnji automatizacije](../images/v4/Scenes/automation_scene_action.png)
 
 Automatizacija može i **reagirati na** scenu: popis okidača sadrži okidač **Scena**, pa se pravilo može izvoditi samo dok je određena scena aktivna. Zajedno sa **završnom radnjom** scene (poništavanje, obavijest ili povezivanje s drugom scenom) scene se tako mogu automatski pokretati, nastavljati jedna na drugu i završavati.
+
+Dok je scena aktivna, radnje Automatizacije koje pokreću ili zaustavljaju privremeni cilj, mijenjaju profil ili mijenjaju postotak profila ne izvršavaju se, jer tim vrijednostima upravlja scena. Da bi jedno pravilo moglo prijeći s jedne scene na sljedeću ili postaviti privremeni cilj nakon scene, stavite **Zaustavi scenu** na prvo mjesto u popisu radnji pravila — pogledajte [redoslijed radnji](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ Automatizacija može i **reagirati na** scenu: popis okidača sadrži okidač **
 
 **Trenutno aktivna scena sinkronizira se** na svim vašim uparenim uređajima — aktivirajte je na jednom telefonu i prikazat će se i na ostalima.
 
-Upareni **klijent** (**AAPSClient**) također može aktivirati ili završiti scenu: zahtjev se šalje **glavnom uređaju**, koji izrađuje potvrdu i primjenjuje scenu na svoje stanje. Kako to radi, pogledajte na stranici [Upravljanje glavni uređaj ↔ klijent (potpisano daljinsko upravljanje)](../RemoteFeatures/ClientMasterControl.md).
+Upareni **klijent** (**AAPSClient**) također može aktivirati, promijeniti ili završiti scenu te pokrenuti scenu Privremena: zahtjev se šalje **glavnom uređaju**, koji sam sastavlja potvrdu i primjenjuje je na vlastito stanje. Za to je potrebna [uloga](#client-master-control-roles) *Njegovatelj* ili viša te ista verzija **AAPS-a** na oba telefona. Kako to radi, pogledajte na stranici [Upravljanje glavni uređaj ↔ klijent (potpisano daljinsko upravljanje)](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### S Wear OS sata

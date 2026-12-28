@@ -16,7 +16,7 @@ Tekrarlanan bir durum her ortaya çıktığında birkaç şeyi elle değiştirme
 
 - **Profil değişimi** — profili değiştirir ve/veya yüzde ile ölçeklendirir (ör. %70).
 - **Geçici hedef** — bir geçici hedef koyar (ör. *Aktivite*, *Yakında Yenecek* veya özel bir değer).
-- **SMB açık/kapalı** — senaryo etkin olduğu sürece süper mikro bolusları etkinleştirir veya devre dışı bırakır.
+- **SMB aç/kapat** — senaryo etkinken süper mikro bolusları açar veya kapatır. Senaryo **SMB etkinleştir** ayarınızı değiştirmez: senaryo çalışırken kararı senaryo verir, senaryo bittiğinde ayar yeniden geçerli olur.
 - **Döngü modu** — çalışma modunu değiştirir (ör. daha temkinli bir moda).
 - **Careportal notu** — bir olayı kaydeder (ör. *Egzersiz*, *Hastalık*), böylece olay grafikte ve Nightscout'ta görünür.
 
@@ -63,7 +63,7 @@ Adımları **İleri**/**Geri** ile geçin: *Profil değişimi*, *Geçici hedef*,
 
 Her adım, eylemin ne yaptığını anlatan kısa bir açıklama ile başlar. Adımlar şöyle görünür, burada *Egzersiz* şablonu ile:
 
-**Geçici hedef** — geçici hedef ön ayarlarınızdan birini seçin:
+**Geçici hedef** — hedef değerini girin. Altındaki **Hedefi şuradan yükle** düğmeleri, geçici hedef ön ayarlarınızdan birinin hedefini kopyalar. Senaryo kendi değerini korur: ön ayarı daha sonra değiştirirseniz senaryo değişmez.
 
 ![Geçici hedef adımı](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Devam senaryosu olmayan bir senaryo yalnızca onay ister:
 
 Bir senaryoyu sonlandırmak, senaryonun yaptığı değişiklikleri **geri alır** (örneğin başlattığı profil değişimini ve geçici hedefi). **Senaryoyu sonlandır** penceresi neyin geri alınacağını listeler, örneğin *Geçici hedefi iptal et*, *Profil değişikliğini geri al*, *SMB'yi yeniden etkinleştir* veya *Çalışma modu geçersiz kılmasını iptal et*. Senaryonun oluşturduğu Careportal kayıtları kalır: pencere bu durumda *CarePortal kayıtları geri alınmayacaktır* der. Onay penceresi *"..." senaryosu sonlandırılıp değişiklikler geri alınsın mı?* diye sorar ve geri alınacakları her değişiklik için bir satır olarak listeler: örneğin *Geçici hedefi iptal et*, *Profil değişikliğini geri al*, *SMB'yi yeniden etkinleştir* veya *Çalışma modu geçersiz kılmasını iptal et*. Careportal notları kalır: bu durumda liste *CarePortal kayıtları geri alınmayacaktır* ile biter. Senaryoyu ana ekrandaki şeritten de Senaryolar ekranından da sonlandırsanız aynı onay penceresini görürsünüz.
 
-Bir senaryo etkinken, ana ekrandaki profil ve hedef, onları senaryo ayarladıysa küçük bir senaryo simgesi taşır. Alt gezinme çubuğunun **Senaryolar** paneli, başka bir senaryo başlatmak için kullanılabilir kalır:
+Bir senaryo etkinken, alt gezinme çubuğundaki **Senaryolar** paneli başka bir senaryo başlatmak için kullanılabilir kalır:
 
 ![Bir senaryo etkinken Senaryolar paneli](../images/v4/Scenes/scenes_sheet_active.png)
 
 Süre kendiliğinden dolduğunda değişiklikler hemen geri alınır ve şerit, bir **Kapat** düğmesi ile **Senaryo sonlandı** olarak değişir. Kapatmak yalnızca şeridi ekrandan kaldırır — senaryonun kendisi zaten bitmiştir, bu yüzden otomasyon kuralları ve bağlı bir senaryo onu beklemeden devam eder.
+
+(scenes-change-running)=
+### Çalışan senaryoyu değiştirme
+
+Bir senaryoyu ayarlamak için onu sonlandırmanız gerekmez. Bir senaryo çalışırken, **Senaryolar** panelinin en üstündeki bir kart senaryonun şu anda ne yaptığını gösterir: **profil yüzdesi**, **hedef**, **SMB** ve **bitiş** saati. Paneli açmak için alt gezinme çubuğundaki **Senaryolar**'a veya ana ekrandaki senaryo şeridine dokunun.
+
+- Bir değeri **−** ve **+** ile değiştirin. Profil yüzdesi 5'lik adımlarla değişir. Değiştirilen bir değer vurgu renginde gösterilir.
+- **Uygula**'ya dokunun. Bir senaryoyu başlatırken olduğu gibi, herhangi bir şey uygulanmadan önce değişikliği listeleyen bir onay görürsünüz.
+- **Sonlandır** senaryoyu sonlandırır.
+
+Senaryonun ayarlamadığı bir değer, şu anda geçerli olanı gösterir. Onu değiştirirseniz senaryonun bir parçası olur ve senaryoyla birlikte sona erer. Bitişi olmayan bir senaryo *Siz bitirene kadar* gösterir: bitişi taşınamaz. Bitişi değiştirmek pompaya yeni bir şey göndermez; devam senaryosu yeni bitişle birlikte kayar.
+
+(scenes-ongoing)=
+### Sürüyor senaryosu
+
+Hiçbir senaryo çalışmıyorken, **Senaryolar** panelinin en üstündeki kartın adı **Sürüyor** olur (*Profil yüzdesini, hedefi veya SMB'yi bir süreliğine değiştirin*). Açmak için karta dokunun, istediğiniz değerleri ve bitiş saatini ayarlayın, sonra **Başlat**'a dokunun. Bu, yalnızca bu değerlerden oluşan bir senaryo başlatır:
+
+- Senaryo listenize kaydedilmez.
+- Her zaman bir bitişi vardır. Kart şu andan bir saat sonrasını önerir; gerektiği gibi değiştirin.
+- Çalışmaya başladığında diğer senaryolar gibi davranır: onu aynı karttan değiştirebilir veya sonlandırabilirsiniz.
+
+Sürüyor senaryosu sayesinde, hiç senaryo oluşturmamış olsanız bile alt gezinme çubuğunda **Senaryolar** düğmesi bulunur.
+
+(scenes-locks)=
+### Bir senaryo çalışırken değiştiremeyeceğiniz şeyler
+
+Çalışan bir senaryo geçici hedefin ve profilin sahibidir; böylece bittiğinde ayarladıklarını geri alabilir. Bir senaryo çalışırken:
+
+- Tek başına bir **profil değişimi** veya **geçici hedef** şu mesajla reddedilir: *"…" senaryosu çalışıyor. Değişikliği senaryoda yapın veya önce senaryoyu sonlandırın.* Bu; telefondan, **AAPSClient**'tan, SMS komutlarından ve saatten aynıdır. Bunun yerine değeri senaryoda değiştirin (yukarıya bakın) veya senaryoyu sonlandırın.
+- Ana ekranda profile veya hedefe dokunmak, Profil veya Geçici Hedef ekranı yerine **Senaryolar** panelini açar.
+- **Hipo** geçici hedefine her zaman izin verilir; onu sonlandırmaya da izin verilir. Bir Hipo geçici hedefi çalışırken, ana ekrandaki hedef her zamanki gibi Geçici Hedef ekranını açar.
+- *Yakında Yenecek* geçici hedefli bir bolus yine de verilir. Yalnızca geçici hedef atlanır ve onayda *Geçici hedef ayarlanmadı: "…" senaryosu çalışıyor* yazar.
+- [OtoAyar](../AdvancedOptions/Autotune.md) ayarlanmış profilini korur, ancak profil değişimi için senaryonun bitmesini bekler.
+- **Çalışma modu** ve **SMB etkinleştir** ayarı kilitlenmez. **SMB etkinleştir** altında, SMB'ye bir senaryo karar verdiğinde bir not bunu bildirir, örneğin *Sport senaryosu SMB'yi kapatır. Bu ayar, senaryo sona erdiğinde tekrar geçerli olur.* Bir senaryo SMB'yi kapattığında döngü sonucunda *SMB … senaryosu tarafından kapatıldı* yazar. Bir senaryo SMB'yi açabilir de, ancak görevleriniz, pompanız, çalışma modu ve maks AİNS SMB'yi yine de engelleyebilir.
 
 ---
 
@@ -139,11 +173,14 @@ Süre kendiliğinden dolduğunda değişiklikler hemen geri alınır ve şerit, 
 Bir senaryonun elle başlatılması gerekmez — **Otomasyon** onu sizin için çalıştırabilir. Bir otomasyon kuralına eylem eklediğinizde (**Yönet → Otomasyon**), eylem seçicide bir **Senaryolar** kategorisi vardır:
 
 - **Senaryoyu çalıştır** — kuralın tetikleyicileri çalıştığında bir senaryoyu etkinleştirir (örneğin belirli bir saatte, bir yere vardığınızda veya glikoz bir eşiği geçtiğinde).
+- **Senaryoyu durdur** — bir senaryoyu süresi dolmadan sonlandırır, örneğin bir yerden ayrıldığınızda. Seçilen senaryoyu yalnızca şu anda çalışan senaryo oysa sonlandırır ve devam senaryosunu başlatmaz.
 - **Senaryoyu etkinleştir** / **Senaryoyu devre dışı bırak** — bir senaryoyu etkinleştirmeden kullanılabilir (veya kullanılamaz) yapar.
 
 ![Otomasyon eylem seçicisindeki “Senaryolar” eylemleri](../images/v4/Scenes/automation_scene_action.png)
 
 Otomasyon bir senaryoya **tepki de verebilir**: tetikleyici listesinde bir **Senaryo** tetikleyicisi vardır, böylece bir kural yalnızca belirli bir senaryo etkinken çalışabilir. Bir senaryonun **bitiş eylemi** (geri alma, bildirim veya başka bir senaryoya bağlanma) ile birlikte bu, senaryoların otomatik olarak başlamasını, birbirini izlemesini ve bitmesini sağlar.
+
+Bir senaryo çalışırken, geçici hedef başlatan veya durduran, profili değiştiren veya profil yüzdesini değiştiren Otomasyon eylemleri çalışmaz, çünkü bu değerlerin sahibi senaryodur. Tek bir kuralın bir senaryodan diğerine geçmesini veya bir senaryodan sonra geçici hedef ayarlamasını sağlamak için, kuralın eylem listesinde **Senaryoyu durdur**'u ilk sıraya koyun — bkz. [eylemlerin sırası](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ Otomasyon bir senaryoya **tepki de verebilir**: tetikleyici listesinde bir **Sen
 
 **O anda etkin olan senaryo, eşleştirilmiş tüm cihazlarınız arasında eşitlenir** — bir telefonda etkinleştirin, diğerleri de onu gösterir.
 
-Eşleştirilmiş bir **istemci** (**AAPSClient**) de bir senaryoyu etkinleştirebilir veya sonlandırabilir: istek **ana birime** gönderilir; ana birim onayı oluşturur ve senaryoyu kendi durumu üzerinde uygular. Bunun nasıl çalıştığını öğrenmek için bkz. [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md).
+Eşleştirilmiş bir **istemci** (**AAPSClient**) de bir senaryoyu etkinleştirebilir, değiştirebilir veya sonlandırabilir ve Sürüyor senaryosunu başlatabilir: istek **ana birime** gönderilir; ana birim onayı hazırlar ve kendi durumu üzerinde uygular. Bunun için *Bakıcı* veya daha yüksek bir [rol](#client-master-control-roles) ve her iki telefonda aynı **AAPS** sürümü gerekir. Bunun nasıl çalıştığını öğrenmek için bkz. [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### Wear OS saatinden

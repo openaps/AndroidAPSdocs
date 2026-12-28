@@ -2,141 +2,149 @@
 
 **To oprogramowanie jest częścią rozwiązania DIY (zrób to sam) sztucznej trzustki i nie jest produktem, ale wymaga od CIEBIE przeczytania, nauczenia się i zrozumienia systemu, w tym tego, jak go używać. Nie zajmie się za Ciebie całym leczeniem cukrzycy, ale pozwoli Ci poprawić wyniki leczenia i jakość życia, jeśli zechcesz poświęcić na to potrzebny czas. Nie śpiesz się, daj sobie czas na naukę. Tylko Ty odpowiadasz za to, co z nim robisz.**
 
-```{admonition} Accu-Chek Insight jest wycofywana z rynku :class: note
+```{note}
+**Accu-Chek Insight jest wycofywana z rynku**
 
 Roche wycofuje się z rynku pomp insulinowych, aby skupić się w diabetologii na systemie CGM Accu-Chek SmartGuide. Firma ogłosiła koniec sprzedaży pomp Accu-Chek Combo i Accu-Chek Insight; wygaszana jest też jej ostatnia mikropompa Accu-Chek Solo (ostatnie dostawy w Niemczech pod koniec 2025 roku). Zmiana jest wprowadzana stopniowo w kolejnych regionach, najpierw w Niemczech, a potem prawdopodobnie na innych rynkach europejskich. Wsparcie dla Insight jest już oznaczone jako zakończone (patrz [Pompy, których już się nie sprzedaje](./Future-possible-Pump-Drivers.md)). Jeśli polegasz na tej pompie, zaplanuj z wyprzedzeniem przejście na obsługiwaną pompę.
+```
 
-    <br />```{note}
-    Zanim **AAPS** miał własny sterownik Insight, pompą Insight sterowano przez osobną aplikację [SightRemote](https://github.com/TebbeUbben/SightRemote). SightRemote nie jest już potrzebny ani rozwijany: jeśli nadal masz go zainstalowanego z tamtych czasów, odinstaluj go i używaj aktualnej wersji **AAPS**.
-    
+```{note}
+Zanim **AAPS** miał własny sterownik Insight, pompą Insight sterowano przez osobną aplikację [SightRemote](https://github.com/TebbeUbben/SightRemote). SightRemote nie jest już potrzebny ani rozwijany: jeśli nadal masz go zainstalowanego z tamtych czasów, odinstaluj go i używaj aktualnej wersji **AAPS**.
+```
 
-```{contents} Spis treści :depth: 1 :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
-    <br />## Możliwości pompy z AAPS
+## Funkcje pompy w AAPS
+
+* Komunikuje się z **AAPS** przez wbudowany Bluetooth telefonu, bez dodatkowego urządzenia komunikacyjnego.
+* Automatyczna obsługa czasu letniego i stref czasowych.
+
+## Wymagania sprzętowe i programowe
+
+* Pompa Roche Accu-Chek Insight (dowolny firmware, wszystkie działają)
+
+Uwaga: AAPS zawsze zapisuje dane w **pierwszym profilu dawki bazowej w pompie**.
+
+* Telefon z Androidem 12 lub nowszym (patrz [Telefony](../Getting-Started/Phones.md))
+* Aplikacja AAPS zainstalowana na telefonie
+
+## Konfiguracja
+
+* Pompa Insight powinna być połączona tylko z jednym urządzeniem naraz. Jeśli wcześniej używałeś pilota Insight (glukometru), musisz usunąć glukometr z listy sparowanych urządzeń pompy: **Menu** > **Settings** > **Communication** > **Remove device**.
     
-    * Komunikuje się z **AAPS** przez wbudowany Bluetooth telefonu, bez dodatkowego urządzenia komunikacyjnego.
-    * Automatyczna obsługa czasu letniego i strefy czasowej.
+    ![Screenshot of Remove Meter Insight](../images/Insight_RemoveMeter.png)
+
+* W [Konfiguracja > Pompa](#Config-Builder-pump) wybierz kartę **Accu-Chek Insight**. Tylko jedna pompa może być aktywna naraz.
     
-    ## Wymagania sprzętowe i programowe
+    ![Konfiguracja > Pompa z wtyczką Accu-Chek Insight](../images/v4/Configuration/configuration_pump_list_1.png)
     
-    * Pompa Roche Accu-Chek Insight (dowolny firmware, wszystkie działają)
+    Po wybraniu karta **Accu-Chek Insight** pokazuje dwa przyciski: **Ustawienia** i **Otwórz wtyczkę**:
     
-    Uwaga: AAPS zawsze zapisuje dane w **pierwszym profilu dawki bazowej w pompie**.
+    ![Wtyczka Accu-Chek Insight wybrana w Konfiguracja > Pompa](../images/v4/Pumps/accu_chek_insight_enabled.png)
     
-    * Telefon z Androidem 12 lub nowszym (patrz [Telefony](../Getting-Started/Phones.md))
-    * Aplikacja AAPS zainstalowana na telefonie
+    **Ustawienia** otwiera ustawienia sterownika Accu-Chek Insight (patrz [Ustawienia w AAPS](#Accu-Chek-Insight-Pump-settings-in-aaps)).
     
-    ## Konfiguracja
+    **Otwórz wtyczkę** (lub **Zarządzaj → Pompa**) otwiera ekran pompy Accu-Chek Insight. Zanim pompa zostanie sparowana, ekran wygląda tak:
     
-    * Pompa Insight powinna być połączona tylko z jednym urządzeniem naraz. Jeśli wcześniej używałeś pilota Insight (glukometru), musisz usunąć glukometr z listy sparowanych urządzeń pompy: **Menu** > **Settings** > **Communication** > **Remove device**.
+    ![Ekran pompy Accu-Chek Insight przed parowaniem](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
+
+(accu-chek-insight-pairing)=
+
+### Parowanie
+
+* Na ekranie pompy dotknij **Parowanie Insight**. Otworzy się kreator parowania i wyszuka urządzenia Bluetooth w pobliżu (górna część obrazka poniżej).
+* W pompie Insight przejdź do **Menu** > **Settings** > **Communication** > **Add Device**. Pompa pokaże poniższy ekran (dolna część obrazka poniżej) z numerem seryjnym pompy.
     
-       ![Screenshot of Remove Meter Insight](../images/Insight_RemoveMeter.png)
+    ![Screenshot of Insight Pairing 1](../images/Insight_Pairing1.png)
+
+* Wróć do telefonu i dotknij numeru seryjnego pompy na liście urządzeń Bluetooth. Jeśli Android poprosi o potwierdzenie parowania, dotknij **Sparuj**.
     
-    * W [Konfiguracja > Pompa](#Config-Builder-pump) wybierz kartę **Accu-Chek Insight**. Tylko jedna pompa może być aktywna naraz.
+    ![Screenshot of Insight Pairing 2](../images/Insight_Pairing2.png)
+
+* Pompa i telefon pokażą kod. Sprawdź, czy kody na obu urządzeniach są takie same. Potwierdź na pompie i dotknij **Tak** na telefonie. (Dotknij **Nie**, jeśli kody się nie zgadzają.)
     
-       ![Konfiguracja > Pompa z wtyczką Accu-Chek Insight](../images/v4/Configuration/configuration_pump_list_1.png)
+    ![Screenshot of Insight Pairing 3](../images/Insight_Pairing3.png)
+
+* Telefon pokaże **Parowanie zakończone**. Dotknij **Wyjście**, aby wrócić na ekran pompy.
     
-       Po wybraniu karta **Accu-Chek Insight** pokazuje dwa przyciski: **Ustawienia** i **Otwórz wtyczkę**:
+    ![Screenshot of Insight Pairing 4](../images/Insight_Pairing4.png)
+
+* Aby sprawdzić, czy wszystko jest w porządku, spójrz na ekran pompy (**Zarządzaj → Pompa**). Po sparowaniu ekran pokazuje informacje o pompie, np. **Numer seryjny**, **Data produkcji**, **Wersja oprogramowania** i **Adres Bluetooth**.
     
-       ![Wtyczka Accu-Chek Insight wybrana w Konfiguracja > Pompa](../images/v4/Pumps/accu_chek_insight_enabled.png)
-    
-       **Ustawienia** otwiera ustawienia sterownika Accu-Chek Insight (patrz [Ustawienia w AAPS](#Accu-Chek-Insight-Pump-settings-in-aaps)).
-    
-       **Otwórz wtyczkę** (lub **Zarządzaj → Pompa**) otwiera ekran pompy Accu-Chek Insight. Zanim pompa zostanie sparowana, ekran wygląda tak:
-    
-       ![Ekran pompy Accu-Chek Insight przed parowaniem](../images/v4/Pumps/accu_chek_insight_pump_screen.png)
-    
-    (accu-chek-insight-pairing)=
-    ### Parowanie
-    
-    * Na ekranie pompy dotknij **Parowanie Insight**. Otworzy się kreator parowania i wyszuka urządzenia Bluetooth w pobliżu (górna część obrazka poniżej).
-    * W pompie Insight przejdź do **Menu** > **Settings** > **Communication** > **Add Device**. Pompa pokaże poniższy ekran (dolna część obrazka poniżej) z numerem seryjnym pompy.
-    
-       ![Screenshot of Insight Pairing 1](../images/Insight_Pairing1.png)
-    
-    * Wróć do telefonu i dotknij numeru seryjnego pompy na liście urządzeń Bluetooth. Jeśli Android poprosi o potwierdzenie parowania, dotknij **Sparuj**.
-    
-       ![Screenshot of Insight Pairing 2](../images/Insight_Pairing2.png)
-    
-    * Pompa i telefon pokażą kod. Sprawdź, czy kody na obu urządzeniach są takie same. Potwierdź na pompie i dotknij **Tak** na telefonie. (Dotknij **Nie**, jeśli kody się nie zgadzają.)
-    
-       ![Screenshot of Insight Pairing 3](../images/Insight_Pairing3.png)
-    
-    * Telefon pokaże **Parowanie zakończone**. Dotknij **Wyjście**, aby wrócić na ekran pompy.
-    
-       ![Screenshot of Insight Pairing 4](../images/Insight_Pairing4.png)
-    
-    * Aby sprawdzić, czy wszystko jest w porządku, spójrz na ekran pompy (**Zarządzaj → Pompa**). Po sparowaniu ekran pokazuje informacje o pompie, np. **Numer seryjny**, **Data produkcji**, **Wersja oprogramowania** i **Adres Bluetooth**.
-    
-       ![Screenshot of Insight Pairing Information](../images/Insight_PairingInformation.png)
-    
-       ```{admonition} Starszy zrzut ekranu
-       :class: note
-       Poza górną częścią pierwszego obrazka powyższe zrzuty ekranu parowania pochodzą z wcześniejszej wersji **AAPS** i w **AAPS** 4 mogą wyglądać inaczej.
-       ```
-    
-    * Aby usunąć parowanie, dotknij **Usuń parowanie** na ekranie pompy i potwierdź **Zresetować sparowanie?**. Potem znowu pojawi się przycisk **Parowanie Insight**.
-    
-    Uwaga: pompa i telefon nie są połączone na stałe. **AAPS** łączy się tylko wtedy, gdy jest to potrzebne (np. aby ustawić bazę tymczasową, podać bolus lub odczytać historię pompy). W przeciwnym razie baterie telefonu i pompy rozładowywałyby się zbyt szybko.
-    
-    (Accu-Chek-Insight-Pump-settings-in-aaps)=
-    ## Ustawienia w AAPS
-    
-    Otwórz ustawienia przyciskiem **Ustawienia** na karcie **Accu-Chek Insight** w **Konfiguracja** > **Pompa** albo ikoną koła zębatego w prawym górnym rogu ekranu pompy.
-    
-    ![Ustawienia sterownika Accu-Chek Insight](../images/v4/Pumps/accu_chek_insight_settings.png)
-    
-    W ustawieniach Insight w **AAPS** możesz włączyć następujące opcje:
-    
-    * **Zapisz zmianę zbiornika**: automatycznie zapisuje wymianę wkładu z insuliną, gdy wymienisz wkład w pompie.
-    
-    * **Melduj zmianę drenu**: dodaje notatkę do bazy danych **AAPS**, gdy uruchomisz w pompie program „tube filling” (wypełnianie drenu).
-    
-    * **Melduj zmianę miejsca wkłucia**: dodaje notatkę do bazy danych **AAPS**, gdy uruchomisz w pompie program „cannula filling” (wypełnianie kaniuli). **Uwaga: zmiana miejsca wkłucia resetuje też Autosens.**
-    
-    * **Melduj zmiany baterii**: zapisuje wymianę baterii, gdy włożysz do pompy nową baterię.
-    
-    * **Melduj zmiany trybu pracy**: dodaje notatkę do bazy danych **AAPS** za każdym razem, gdy uruchomisz, zatrzymasz lub wstrzymasz pompę.
-    
-    * **Melduj ostrzeżenia**: dodaje notatkę do bazy danych **AAPS** za każdym razem, gdy pompa zgłosi ostrzeżenie (oprócz przypomnień oraz anulowania bolusa i TBR, które nie są zapisywane).
-    
-    * **Włącz emulację TBR**: pompa Insight może ustawić bazę tymczasową (TBR) tylko do 250%. Aby obejść ten limit, emulacja TBR każe pompie podać dodatkową insulinę jako bolus przedłużony, gdy potrzebna jest TBR powyżej 250%.
-    
-      **Uwaga: używaj tylko jednego bolusa przedłużonego naraz. Kilka bolusów przedłużonych w tym samym czasie może powodować błędy.**
-    
-    * **Wyłącz wibracje przy ręcznym podawaniu bolusa**: pompa Insight nie wibruje, gdy podaje ręczny bolus (lub bolus przedłużony). Dostępne tylko z firmware Insight 3.x.
-    
-    * **Wyłącz wibracje przy automatycznym podawaniu bolusa**: pompa Insight nie wibruje, gdy podaje automatyczny bolus (SMB lub bazę tymczasową z emulacją TBR). Dostępne tylko z firmware Insight 3.x.
-    
-    * **Min. czas odzyskiwania [s]** i **Max. czas odzyskiwania [s]**: jak długo **AAPS** czeka przed kolejną próbą po nieudanej próbie połączenia. Możesz wybrać od 0 do 20 sekund. Jeśli masz problemy z połączeniem, wybierz dłuższy czas oczekiwania.
-        <br><br>Przykład dla min. czas odzyskiwania = 5 i maks. czas odzyskiwania = 20
-        <br><br>brak połączenia -> czekaj <b>5</b> s.
-          <br>  ponowna próba -> brak połączenia -> czekaj <b>6</b> s.
-          <br>  ponowna próba -> brak połączenia -> czekaj <b>7</b> s.
-          <br>  ponowna próba -> brak połączenia -> czekaj <b>8</b> s.
-          <br>...
-          <br>ponowna próba -> brak połączenia -> czekaj <b>20</b> s.
-          <br>ponowna próba -> brak połączenia -> czekaj <b>20</b> s.
-          <br>...
-    
-    * **Opóźnienie rozłączenia [s]**: jak długo (w sekundach) **AAPS** czeka po zakończeniu operacji, zanim rozłączy się z pompą. Możesz wybrać od 0 do 15 sekund. Wartość domyślna to 5 sekund.
-    
-    Dla okresów, gdy pompa była zatrzymana, **AAPS** zapisuje bazę tymczasową 0%.
-    
-    ### Ekran pompy
-    
-    Ekran pompy Accu-Chek Insight (**Zarządzaj → Pompa**) pokazuje aktualny stan pompy, np. **Status**, **Ostatnie połączenie**, **Tryb działania**, **Bateria**, **Poziom zbiornika**, dzisiejsze dawki dobowe (**TDD Bolus**, **TDD Baza**), dawki bazowe i ostatni bolus. Po sparowaniu pompy ekran ma następujące przyciski:
-    
-    * **Odśwież**: odświeża stan pompy.
-    * **Włącz powiadomienia o końcu TBR (ustawienia pompy)** / **Wyłącz powiadomienia o końcu TBR (ustawienia pompy)**: standardowa pompa Insight włącza alarm, gdy kończy się TBR. Ten przycisk włącza lub wyłącza ten alarm bez potrzeby używania programu konfiguracyjnego.
-    * **Usuń parowanie**: usuwa parowanie z pompą (patrz [Parowanie](#accu-chek-insight-pairing)).
-    
-    ![Screenshot of Insight Status](../images/Insight_Status2.png)
-    
-    ```{admonition} Starszy zrzut ekranu
-    :class: note
-    Powyższy zrzut ekranu pochodzi z wcześniejszej wersji **AAPS**. W **AAPS** 4 ekran pompy wygląda inaczej i ma też przycisk **Usuń parowanie**.
-    
+    ![Screenshot of Insight Pairing Information](../images/Insight_PairingInformation.png)
+
+```{note}
+   **Starszy zrzut ekranu**
+
+   Poza górną częścią pierwszego obrazka powyższe zrzuty ekranu parowania pochodzą z wcześniejszej wersji **AAPS** i w **AAPS** 4 mogą wyglądać inaczej.
+   ```
+
+* Aby usunąć parowanie, dotknij **Usuń parowanie** na ekranie pompy i potwierdź **Zresetować sparowanie?**. Potem znowu pojawi się przycisk **Parowanie Insight**.
+
+Uwaga: pompa i telefon nie są połączone na stałe. **AAPS** łączy się tylko wtedy, gdy jest to potrzebne (np. aby ustawić bazę tymczasową, podać bolus lub odczytać historię pompy). W przeciwnym razie baterie telefonu i pompy rozładowywałyby się zbyt szybko.
+
+(Accu-Chek-Insight-Pump-settings-in-aaps)=
+## Ustawienia w AAPS
+
+Otwórz ustawienia przyciskiem **Ustawienia** na karcie **Accu-Chek Insight** w **Konfiguracja** > **Pompa** albo ikoną koła zębatego w prawym górnym rogu ekranu pompy.
+
+![Ustawienia sterownika Accu-Chek Insight](../images/v4/Pumps/accu_chek_insight_settings.png)
+
+W ustawieniach Insight w **AAPS** możesz włączyć następujące opcje:
+
+* **Zapisz zmianę zbiornika**: automatycznie zapisuje wymianę wkładu z insuliną, gdy wymienisz wkład w pompie.
+
+* **Melduj zmianę drenu**: dodaje notatkę do bazy danych **AAPS**, gdy uruchomisz w pompie program „tube filling” (wypełnianie drenu).
+
+* **Melduj zmianę miejsca wkłucia**: dodaje notatkę do bazy danych **AAPS**, gdy uruchomisz w pompie program „cannula filling” (wypełnianie kaniuli). **Uwaga: zmiana miejsca wkłucia resetuje też Autosens.**
+
+* **Melduj zmiany baterii**: zapisuje wymianę baterii, gdy włożysz do pompy nową baterię.
+
+* **Melduj zmiany trybu pracy**: dodaje notatkę do bazy danych **AAPS** za każdym razem, gdy uruchomisz, zatrzymasz lub wstrzymasz pompę.
+
+* **Melduj ostrzeżenia**: dodaje notatkę do bazy danych **AAPS** za każdym razem, gdy pompa zgłosi ostrzeżenie (oprócz przypomnień oraz anulowania bolusa i TBR, które nie są zapisywane).
+
+* **Włącz emulację TBR**: pompa Insight może ustawić bazę tymczasową (TBR) tylko do 250%. Aby obejść ten limit, emulacja TBR każe pompie podać dodatkową insulinę jako bolus przedłużony, gdy potrzebna jest TBR powyżej 250%.
+
+  **Uwaga: używaj tylko jednego bolusa przedłużonego naraz. Kilka bolusów przedłużonych w tym samym czasie może powodować błędy.**
+
+* **Wyłącz wibracje przy ręcznym podawaniu bolusa**: pompa Insight nie wibruje, gdy podaje ręczny bolus (lub bolus przedłużony). Dostępne tylko z firmware Insight 3.x.
+
+* **Wyłącz wibracje przy automatycznym podawaniu bolusa**: pompa Insight nie wibruje, gdy podaje automatyczny bolus (SMB lub bazę tymczasową z emulacją TBR). Dostępne tylko z firmware Insight 3.x.
+
+* **Min. czas odzyskiwania [s]** i **Max. czas odzyskiwania [s]**: jak długo **AAPS** czeka przed kolejną próbą po nieudanej próbie połączenia. Możesz wybrać od 0 do 20 sekund. Jeśli masz problemy z połączeniem, wybierz dłuższy czas oczekiwania.
+    <br><br>Przykład dla min. czas odzyskiwania = 5 i maks. czas odzyskiwania = 20
+    <br><br>brak połączenia -> czekaj <b>5</b> s.
+      <br>  ponowna próba -> brak połączenia -> czekaj <b>6</b> s.
+      <br>  ponowna próba -> brak połączenia -> czekaj <b>7</b> s.
+      <br>  ponowna próba -> brak połączenia -> czekaj <b>8</b> s.
+      <br>...
+      <br>ponowna próba -> brak połączenia -> czekaj <b>20</b> s.
+      <br>ponowna próba -> brak połączenia -> czekaj <b>20</b> s.
+      <br>...
+
+* **Opóźnienie rozłączenia [s]**: jak długo (w sekundach) **AAPS** czeka po zakończeniu operacji, zanim rozłączy się z pompą. Możesz wybrać od 0 do 15 sekund. Wartość domyślna to 5 sekund.
+
+Dla okresów, gdy pompa była zatrzymana, **AAPS** zapisuje bazę tymczasową 0%.
+
+### Ekran pompy
+
+Ekran pompy Accu-Chek Insight (**Zarządzaj → Pompa**) pokazuje aktualny stan pompy, np. **Status**, **Ostatnie połączenie**, **Tryb działania**, **Bateria**, **Poziom zbiornika**, dzisiejsze dawki dobowe (**TDD Bolus**, **TDD Baza**), dawki bazowe i ostatni bolus. Po sparowaniu pompy ekran ma następujące przyciski:
+
+* **Odśwież**: odświeża stan pompy.
+* **Włącz powiadomienia o końcu TBR (ustawienia pompy)** / **Wyłącz powiadomienia o końcu TBR (ustawienia pompy)**: standardowa pompa Insight włącza alarm, gdy kończy się TBR. Ten przycisk włącza lub wyłącza ten alarm bez potrzeby używania programu konfiguracyjnego.
+* **Usuń parowanie**: usuwa parowanie z pompą (patrz [Parowanie](#accu-chek-insight-pairing)).
+
+![Screenshot of Insight Status](../images/Insight_Status2.png)
+
+```{note}
+**Starszy zrzut ekranu**
+
+Powyższy zrzut ekranu pochodzi z wcześniejszej wersji **AAPS**. W **AAPS** 4 ekran pompy wygląda inaczej i ma też przycisk **Usuń parowanie**.
+```
 
 ## Ustawienia w pompie
 

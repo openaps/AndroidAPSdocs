@@ -1,4 +1,5 @@
-# Ajustar el perfil de AAPS
+(tweaking-the-aaps-profile)=
+# Guía de ajuste del perfil
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Ten en cuenta también:
 Significa que la comida está digerida y ya no quedan carbohidratos en tu cuerpo.
 
 **AAPS** puede mostrar [COB=0 aunque todavía tengas carbohidratos activos](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**Los COB llegan a 0 demasiado pronto**
+
+Si los COB llegan a 0 mientras tu glucosa todavía sube por la comida, y ves puntos naranjas en el gráfico de COB, **AAPS** ha restado los carbohidratos con la [absorción mínima de carbohidratos](#cob-calculation-oref1), más rápido de lo que tú los absorbías.
+
+- Comprueba primero tu I:C y tu ISF: consulta [¿Por qué el algoritmo no detecta correctamente los carbohidratos (COB)?](#cob-calculation-why-not-detected).
+- Para una comida que se absorbe despacio, los [carbohidratos extendidos](../DailyLifeWithAaps/ExtendedCarbs.md) reparten los carbohidratos en varias horas.
+- Puedes bajar el **Impacto mínimo de carbohidratos en 5m para SMB** (consulta [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Lee primero la advertencia de abajo.
+- **Sensibilidad AAPS** y **Sensibilidad promedio ponderada** calculan el mínimo a partir del tamaño de cada comida. Pero solo **Sensibilidad Oref1** detecta las comidas no anunciadas (UAM): consulta [Detección de sensibilidad](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Un valor **demasiado alto** lleva el COB a cero demasiado pronto. El lazo administra entonces menos insulina, y tu glucosa puede quedarse alta durante un tiempo.
+- Un valor **demasiado bajo** mantiene el COB durante horas después de que los carbohidratos se hayan absorbido. El lazo administra entonces insulina para carbohidratos que ya no están, lo que puede causar una hipoglucemia. Este es el lado más peligroso.
+
+Cambia el valor en pasos pequeños y observa tu COB y tu glucosa después de las comidas durante varios días.
+```
 
 ## Definiciones del [perfil](../SettingUpAaps/YourAapsProfile.md)
 

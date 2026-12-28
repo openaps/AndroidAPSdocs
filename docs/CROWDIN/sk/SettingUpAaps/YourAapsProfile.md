@@ -290,7 +290,7 @@ Ak meníte svoj **profil**, uistite sa, že upravujete správny **profil**: kart
 
 **Pomocník s profilom vám má pomôcť nájsť počiatočný profil pre vaše dieťa. Hoci vychádza zo súborov údajov dvoch rôznych nemocníc, pred použitím nového profilu sa vždy poraďte so svojím lekárskym tímom!**
 
-Pomocník s profilom ponúka súbory údajov pre deti z dvoch rôznych nemocníc, aby ste našli počiatočný profil pre vaše dieťa do 18 rokov.
+Pomocník s profilom ponúka súbory údajov pre deti z dvoch rôznych nemocníc, aby ste našli počiatočný profil pre vaše dieťa do 18 rokov. Ak zadáte vek nad 18 rokov, použije sa profil pre vek 18 rokov a hmotnosť sa nepýta: zadajte CDD.
 
 ![Pomocník s profilom pre deti 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

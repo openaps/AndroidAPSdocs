@@ -46,7 +46,7 @@ Om du använder AAPS-klockappen för att ge bolus eller ändra inställningar m�
 
 Om du tar av pumpen för att duscha, bada, simma, träna eller göra annat måste du tala om för AAPS att inget insulin levereras, så att IOB blir rätt.
 
-Pumpen kan kopplas från med [loopikonen](#AapsScreens-loop-status) på AAPS huvudskärm: tryck på den och välj **Koppla från pumpen** med den tid du behöver. Om aktiviteten tar längre tid än planerat, tryck på ikonen igen och välj en ny tid: du behöver inte återansluta först. Se [Koppla från pumpen för dusch eller aktivitet](#pumps-cannulas-disconnecting) för hur du undviker brist på insulin när pumpen är frånkopplad länge.
+Pumpen kan kopplas från via [körläget](#AapsScreens-loop-status) på huvudskärmen i AAPS: tryck på BG-cirkeln och välj **Koppla från pumpen** med den tid du behöver. Om aktiviteten tar längre tid än planerat trycker du på den igen och väljer en ny tid: du behöver inte återansluta först. Se [Koppla från pumpen för dusch eller aktivitet](#pumps-cannulas-disconnecting) för hur du undviker brist på insulin när pumpen är frånkopplad länge.
 
 #### Rekommendationerna bygger inte på ett enda CGM-värde
 
@@ -62,7 +62,9 @@ Det finns flera bloggar med bra tips som hjälper dig att förstå det praktiska
     * [Hormones and autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (arkiverad kopia)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Vilken nödutrustning rekommenderas att ha med sig?
 
@@ -304,9 +306,11 @@ Om pumpen inte nås i tid ändras ingenting: kontrollera anslutningen till pumpe
 
 Detta återställer bara huvudlösenordet. Ett lösenord eller en PIN-kod för inställningar, appen eller bolus återställs inte, men du kan alltid använda huvudlösenordet i stället.
 
-    {admonition} Gamla inställningsfiler
-    :class: warning
-    Inställningsfiler som exporterades med det gamla huvudlösenordet kan bara importeras med det gamla lösenordet.
+```{warning}
+**Gamla inställningsfiler**
+
+Inställningsfiler som exporterades med det gamla huvudlösenordet kan bara importeras med det gamla lösenordet.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ Den röda varningsbrickan på genvägen till BG-källan är en säkerhetsfunktio
 
 En röd varningsbricka på genvägen till BG-källan i det nedre fältet (den röda triangeln i äldre versioner) betyder att du har dubbla BG-värden och att AAPS inte kan beräkna deltavärdena exakt. En sluten loop växlas till läget **Paus vid lågt blodsocker**: den minskar eller pausar fortfarande din basal för att skydda dig mot låga värden, men den ger inget korrigeringsinsulin. Du måste radera ett BG-värde av varje dubblerat värde för att ta bort varningen. Tryck på genvägen för att öppna din [skärm för BG-källan](#aaps-screens-bg-source): dubbletten är markerad i rött. Tryck länge på en rad som du vill radera, markera en av varje dubblerad rad och tryck på papperskorgsikonen. Du kan behöva återställa AAPS-databaserna om det finns för många dubbla BG-värden. I så fall förlorar du också statistik, IOB, COB och vald profil.
 
-När varningen är borta går AAPS inte tillbaka till **Sluten loop** av sig själv. Tryck på loopikonen på huvudskärmen och välj **Sluten loop** igen.
+När varningen är borta går AAPS inte tillbaka till **Sluten loop** av sig själv. Tryck på BG-cirkeln på huvudskärmen och välj **Sluten loop** igen.
 
 Möjlig orsak till problemet: xDrip och/eller NS fyller i saknade BG-värden (backfill).
 

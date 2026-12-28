@@ -175,7 +175,9 @@ Puedes usar el botón **Duplicar** que aparece en la línea **2** para hacer una
 
 Esta pestaña muestra todas las notas y entradas del portal de cuidados registradas en **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Modo de funcionamiento
 
 ![Modo de funcionamiento](../images/Maintenance/TreatmentsView6.png)

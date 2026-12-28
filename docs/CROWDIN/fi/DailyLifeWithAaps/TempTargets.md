@@ -92,20 +92,25 @@ Näkymässä on kolme osaa:
 
 Kun valitset esiasetuksen kortin, sen **tavoite** ja **kesto** latautuvat editoriin.
 
-```{admonition} Sisäänrakennetut ja mukautetut esiasetukset :class: note Sisäänrakennetut esiasetukset – **Ateria pian**, **Aktiivisuus** ja **Hypo** – ovat aina olemassa, eikä niitä **voi poistaa** (voit kuitenkin muuttaa niiden arvoja ja tallentaa). Itse luomasi esiasetukset ovat **mukautettuja** (custom), ja niitä voi muokata tai poistaa vapaasti.
+```{note}
+**Sisäänrakennetut ja mukautetut esiasetukset**
 
-    <br />### Tilapäisen tavoitteen aktivointi
-    
-    Pyyhkäise haluamaasi esiasetukseen (sen arvot latautuvat editoriin), säädä halutessasi **tavoitetta**/**kestoa** editorissa ja napauta sitten **▶ Aktivoi**. Vahvistusikkunassa näkyy tarkka tavoite, kesto ja syy ennen kuin mitään käynnistyy:
-    
-    ![Aktivoinnin vahvistus](../images/v4/TempTarget/TempTarget8.png)
-    
-    Kun vahvistat, tilapäinen tavoite alkaa heti (tai valittuna **Aktivointi**-aikana) ja kestää asetetun **keston** ajan.
-    
-    ```{admonition} Lukujen muokkaus koskee vain tätä kertaa – se ei muuta esiasetusta
-    :class: important
-    Editorin **tavoite** ja **kesto** ovat arvot, joita **Aktivoi** käyttää *juuri nyt*. Jos muutat niitä, muutos on **tilapäinen**: se koskee vain tätä aktivointia eikä **muuta tallennettua esiasetusta**. Näin voit ”säätää ja aktivoida” kertaluonteisen TT:n (esimerkiksi aktivoida *Aktiivisuus*-esiasetuksen tänään hieman eri tavoitteella) muuttamatta esiasetusta pysyvästi.
-    
+Sisäänrakennetut esiasetukset – **Ateria pian**, **Aktiivisuus** ja **Hypo** – ovat aina olemassa, eikä niitä **voi poistaa** (voit kuitenkin muuttaa niiden arvoja ja tallentaa). Itse luomasi esiasetukset ovat **mukautettuja** (custom), ja niitä voi muokata tai poistaa vapaasti.
+```
+
+### Tilapäisen tavoitteen aktivointi
+
+Pyyhkäise haluamaasi esiasetukseen (sen arvot latautuvat editoriin), säädä halutessasi **tavoitetta**/**kestoa** editorissa ja napauta sitten **▶ Aktivoi**. Vahvistusikkunassa näkyy tarkka tavoite, kesto ja syy ennen kuin mitään käynnistyy:
+
+![Aktivoinnin vahvistus](../images/v4/TempTarget/TempTarget8.png)
+
+Kun vahvistat, tilapäinen tavoite alkaa heti (tai valittuna **Aktivointi**-aikana) ja kestää asetetun **keston** ajan.
+
+```{important}
+**Lukujen muokkaus koskee vain tätä kertaa – se ei muuta esiasetusta**
+
+Editorin **tavoite** ja **kesto** ovat arvot, joita **Aktivoi** käyttää *juuri nyt*. Jos muutat niitä, muutos on **tilapäinen**: se koskee vain tätä aktivointia eikä **muuta tallennettua esiasetusta**. Näin voit ”säätää ja aktivoida” kertaluonteisen TT:n (esimerkiksi aktivoida *Aktiivisuus*-esiasetuksen tänään hieman eri tavoitteella) muuttamatta esiasetusta pysyvästi.
+```
 
 ### Muutosten tallentaminen esiasetukseen
 
@@ -135,10 +140,12 @@ Tilapäisen tavoitteen voi asettaa myös avaamatta tätä näkymää:
 
 - **Hiilihydraatit-valintaikkunan TT-kytkimillä** – katso [alla](#TempTargets-carbs-dialog),
 - **esiasetuspainikkeella [pikatoimintopalkissa](QuickLaunch.md)** – *Määritä pikatoiminnot* -kohdan *Tilapäisten tavoitteiden esiasetukset* -luokka tarjoaa yhden napautuksen painikkeen jokaiselle esiasetuksellesi,
-- **Wear OS -kellosta** (**Tilapäinen tavoite** -valikkokohta / -ruutu),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - yhdistetystä **client-laitteesta** – katso [Master ↔ Client -ohjaus](../RemoteFeatures/ClientMasterControl.md),
 - osana **[tilannetta](Scenes.md)** (*Tilapäinen tavoite* -toiminto), tai
 - **Automaatio**-säännöllä (*Aloita tilapäinen tavoite* / *Lopeta tilapäinen tavoite*).
+
+Kun [tilanne](Scenes.md) on käynnissä, se hallitsee tilapäistä tavoitetta: uusi tilapäinen tavoite hylätään kaikilla näillä tavoilla, paitsi tilapäinen **Hypo**-tavoite. Muuta tavoitetta sen sijaan tilanteessa — katso [Mitä et voi muuttaa, kun tilanne on käynnissä](#scenes-locks).
 
 * * *
 
@@ -152,13 +159,17 @@ Nopein tapa on napauttaa päänäkymän **tavoitepainiketta** (se näyttää nyk
 
 Se avaa yllä kuvatun **Tilapäinen tavoite** -näkymän – pyyhkäise esiasetukseen ja napauta **▶ Aktivoi**. Samaan näkymään pääsee myös kohdasta **Hallinta** → **Tilapäinen tavoite**.
 
-(TempTargets-carbs-dialog)= Kun syötät hiilihydraatteja, sinun ei tarvitse avata **Tilapäinen tavoite** -näkymää lainkaan: **Hiilihydraatit-valintaikkunan** (**Hoidot** → **Hiilihydraatit**) yläosassa on kytkimet **Aloita Hypo-TT**, **Aloita Ateria pian -TT** ja **Aloita Aktiivisuus-TT**. Kun kytket yhden niistä päälle, vastaava esiasetus aktivoituu hiilihydraattimerkinnän yhteydessä:
+(TempTargets-carbs-dialog)=
+
+Kun syötät hiilihydraatteja, sinun ei tarvitse avata **Tilapäinen tavoite** -näkymää lainkaan: **Hiilihydraatit-valintaikkunan** (**Hoidot** → **Hiilihydraatit**) yläosassa on kytkimet **Aloita Hypo-TT**, **Aloita Ateria pian -TT** ja **Aloita Aktiivisuus-TT**. Kun kytket yhden niistä päälle, vastaava esiasetus aktivoituu hiilihydraattimerkinnän yhteydessä:
 
 ![TT-kytkimet Hiilihydraatit-valintaikkunassa](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} Automaattinen Hypo-TT
-    :class: note
-    Jos avaat **Hiilihydraatit-valintaikkunan**, kun glukoosiarvosi on alle 72 mg/dL (4 mmol/L), **AAPS** valitsee **Aloita Hypo-TT** -kytkimen valmiiksi puolestasi (paitsi jos käynnissä on jo korkeampi tilapäinen tavoite, jonka jäljellä oleva kesto on pidempi).
+```{note}
+**Automaattinen Hypo-TT**
+
+Jos avaat **Hiilihydraatit-valintaikkunan**, kun glukoosiarvosi on alle 72 mg/dL (4 mmol/L), **AAPS** valitsee **Aloita Hypo-TT** -kytkimen valmiiksi puolestasi (paitsi jos käynnissä on jo korkeampi tilapäinen tavoite, jonka jäljellä oleva kesto on pidempi).
+```
 
 (TempTargets-change-preset-defaults)=
 

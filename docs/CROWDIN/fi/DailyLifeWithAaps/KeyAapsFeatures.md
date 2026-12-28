@@ -48,7 +48,9 @@ Closed Loop toimii lukuisten turvarajojen puitteissa, ja ne voi asettaa yksilöl
 
 Closed Loop on mahdollinen vain, jos olet tehtävässä **[7](#objectives-objective7)** tai pidemmällä ja käytät tuettua pumppua.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -180,7 +182,7 @@ Tämä asetus on käytettävissä, kun joko ”Käytä dynaamista herkkyyttä”
 
 ### Ota SMB käyttöön
 
-Ota tämä käyttöön, jos haluat käyttää SMB-toimintoa. Jos asetus ei ole käytössä, **SMB**-boluksia ei anneta.
+Ota tämä käyttöön, jos haluat käyttää SMB-toimintoa. Jos asetus ei ole käytössä, **SMB**-boluksia ei anneta. Kun [tilanne](Scenes.md), joka määrittää SMB:n, on käynnissä, tilanne päättää, ja tämän asetuksen alla oleva huomautus kertoo siitä. Asetus on taas voimassa, kun tilanne päättyy.
 
 Kun asetus on käytössä, uusia asetuksia tulee näkyviin.
 
@@ -311,9 +313,11 @@ Kun olet valinnut sen, sen **Asetukset**-kohdassa ovat OpenAPS SMB:n asetukset s
 - **SMB:n enimmäisalueen laajennus**: millä kertoimella SMB:n tavallisen kokorajan ([max minutes of basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), oletuksena 30 minuuttia) saa ylittää. Oletusarvo 1 ei muuta mitään; enintään 5 on mahdollinen. Suurenna tätä kokeellista arvoa hitaasti ja varovasti.
 - **IOB-rajan prosenttiosuus**: max IOB:n prosenttiosuus, jonka ylittyessä SMB:t poistetaan käytöstä.
 
-    {admonition} Vain kokeneille käyttäjille
-    :class: danger
-    Oletusarvoillaan Auto ISF ei muuta mitään. Jokainen arvo, jota nostat, tekee **AAPS**:stä aggressiivisemman. Muuta yhtä arvoa kerrallaan, pienin askelin, ja seuraa tulosta useiden päivien ajan. Ole erittäin varovainen, jos **AutoISF max** on yli 2,5.
+```{danger}
+**Vain kokeneille käyttäjille**
+
+Oletusarvoillaan Auto ISF ei muuta mitään. Jokainen arvo, jota nostat, tekee **AAPS**:stä aggressiivisemman. Muuta yhtä arvoa kerrallaan, pienin askelin, ja seuraa tulosta useiden päivien ajan. Ole erittäin varovainen, jos **AutoISF max** on yli 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

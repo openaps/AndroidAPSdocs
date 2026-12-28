@@ -1,4 +1,5 @@
-# Justering av AAPS-profilen
+(tweaking-the-aaps-profile)=
+# Veiledning for justering av profilen
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Merk også:
 Det betyr at måltidet er fordøyd, og at det ikke er flere karbohydrater i kroppen din.
 
 **AAPS** kan vise [COB=0 mens du fortsatt har aktive karbohydrater](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**COB når 0 for tidlig**
+
+Hvis COB går til 0 mens BS fortsatt stiger på grunn av måltidet, og du ser oransje prikker på COB-grafen, har **AAPS** fjernet karbohydratene med det [minste karbohydratopptaket](#cob-calculation-oref1), raskere enn du absorberte dem.
+
+- Kontroller IK og ISF først: se [Hvorfor beregner ikke algoritmen COB riktig?](#cob-calculation-why-not-detected).
+- For et måltid som absorberes langsomt, fordeler [forlengede karbohydrater](../DailyLifeWithAaps/ExtendedCarbs.md) karbohydratene over flere timer.
+- Du kan senke **SMB min 5 min karboabsorpsjonsvirkning** (se [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Les advarselen nedenfor først.
+- **Sensitivitet AAPS** og **Sensitivitet vektet middelverdi** beregner minimumsverdien ut fra størrelsen på hvert måltid. Men bare **Sensitivitet Oref1** oppdager ikke-varslede måltider (UAM): se [Sensitivitetsdeteksjon](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- En verdi som er **for høy**, gjør at COB når null for tidlig. Loopen gir da mindre insulin, og BS kan holde seg høyt en stund.
+- En verdi som er **for lav**, gjør at COB blir stående i flere timer etter at karbohydratene er absorbert. Loopen gir da insulin for karbohydrater som ikke lenger er der, og det kan føre til hypoglykemi. Dette er det farligste av de to.
+
+Endre verdien i små trinn, og følg med på COB og BS etter måltider i flere dager.
+```
 
 ## Definisjoner i [Profilen](../SettingUpAaps/YourAapsProfile.md)
 

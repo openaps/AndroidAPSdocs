@@ -159,6 +159,7 @@ Images are located in the images folder for the english language and propagated 
 We are not translating images at the moment: images should contain the **minimum possible text** to allow accessibility to non-English readers.
 
 (make-a-PR-image-size)=
+
 Use a reasonable size for the images which must be readable on PC, tablet and mobiles.
 
 * Screenshots from web pages images should be up to **1050 pixels wide**.
@@ -194,6 +195,8 @@ Therefore it is a good practice to start with the filename and then the referenc
 
 Use only lowercase letters and hyphenate words.
 
+Leave a blank line after the named reference. Without it, Crowdin can join the reference with the next line, and the link does not work in the translated pages. If you need two references at one place, put a blank line between them too.
+
 Then link this reference in the text you are writing with the following kind of link.
 * Internal links to named inline references: `[alt text](name-of-my-md-file-this-is-my-fancy-named-reference)`
 
@@ -206,53 +209,57 @@ Please use these carefully as the documentation should be as easy to read as pos
 
 #### Notes
 
-````
-```{admonition} Note headline
-:class: note
-This is a note.
-```
-````
-```{admonition} Note headline
-:class: note
+Write a note like this:
+
+    ```{note}
+    **Note headline**
+
+    This is a note.
+    ```
+
+It looks like this:
+
+```{note}
+**Note headline**
+
 This is a note.
 ```
 
 #### Warnings
 
-````
-```{admonition} Warning
-:class: warning
+Write a warning like this:
+
+    ```{warning}
+    **Warning headline**
+
+    This is a warning.
+    ```
+
+It looks like this:
+
+```{warning}
+**Warning headline**
+
 This is a warning.
 ```
-````
-```{admonition} Warning headline
-:class: warning
-This is a warning.
-```
+
+You can also use `{tip}`, `{important}` and `{danger}`.
+
+Put the headline in bold on the first line inside the box, not on the line with the backticks. On some older pages, Crowdin breaks a box that has its headline next to the backticks, and the translated page then loses its layout.
 
 #### Collapsing Notes
 
-````
-```
-{admonition} further detailed readings for interested readers
-:class: dropdown
+Write a collapsing note like this:
 
-This admonition has been collapsed,
-meaning you can add longer form content here,
-without it taking up too much space on the page.
-```
-````
+    ```{admonition} further detailed readings for interested readers
+    :class: dropdown
 
+    This admonition has been collapsed,
+    meaning you can add longer form content here,
+    without it taking up too much space on the page.
+    ```
 
-
-```{admonition} further detailed readings for interested readers
-:class: dropdown
-This admonition has been collapsed,
-meaning you can add longer form content here,
-without it taking up too much space on the page.
-
-
-```
+Do not use a collapsing note on an older page without checking the translated page afterwards.
 
 ## Tables
 

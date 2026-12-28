@@ -92,20 +92,25 @@ La pantalla té tres parts:
 
 Quan seleccioneu una targeta de predefinit, el seu **objectiu** i la seva **durada** es carreguen a l'editor.
 
-```{admonition} Predefinits de sèrie i personalitzats :class: note Els predefinits de sèrie (**Menjar aviat**, **Activitat (esport)** i **Hipo**) sempre existeixen i **no es poden eliminar** (però en podeu canviar els valors i desar-los). Els predefinits que creeu vosaltres són **personalitzats** i els podeu editar o eliminar lliurement.
+```{note}
+**Predefinits de sèrie i personalitzats**
 
-    <br />### Activar un objectiu temporal
-    
-    Feu lliscar fins al predefinit que vulgueu (els seus valors es carreguen a l'editor), si voleu ajusteu l'**objectiu**/la **durada** a l'editor, i després toqueu **▶ Activar**. Una confirmació mostra l'objectiu, la durada i el motiu exactes abans que comenci res:
-    
-    ![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
-    
-    Quan confirmeu, l'objectiu temporal comença immediatament (o a l'hora d'**Activació** triada) i dura la **durada** establerta.
-    
-    ```{admonition} Canviar els números és només per a una vegada: no canvia el predefinit
-    :class: important
-    L'**objectiu** i la **durada** de l'editor són els valors que **Activar** farà servir *ara mateix*. Si els canvieu, el canvi és **temporal**: només s'aplica a aquesta activació i **no modifica el predefinit desat**. Així podeu «ajustar i activar» un OT puntual (per exemple, activar *Activitat (esport)* avui amb un objectiu una mica diferent) sense canviar el predefinit per sempre.
-    
+Els predefinits de sèrie (**Menjar aviat**, **Activitat (esport)** i **Hipo**) sempre existeixen i **no es poden eliminar** (però en podeu canviar els valors i desar-los). Els predefinits que creeu vosaltres són **personalitzats** i els podeu editar o eliminar lliurement.
+```
+
+### Activar un objectiu temporal
+
+Feu lliscar fins al predefinit que vulgueu (els seus valors es carreguen a l'editor), si voleu ajusteu l'**objectiu**/la **durada** a l'editor, i després toqueu **▶ Activar**. Una confirmació mostra l'objectiu, la durada i el motiu exactes abans que comenci res:
+
+![Activation confirmation](../images/v4/TempTarget/TempTarget8.png)
+
+Quan confirmeu, l'objectiu temporal comença immediatament (o a l'hora d'**Activació** triada) i dura la **durada** establerta.
+
+```{important}
+**Canviar els números és només per a una vegada: no canvia el predefinit**
+
+L'**objectiu** i la **durada** de l'editor són els valors que **Activar** farà servir *ara mateix*. Si els canvieu, el canvi és **temporal**: només s'aplica a aquesta activació i **no modifica el predefinit desat**. Així podeu «ajustar i activar» un OT puntual (per exemple, activar *Activitat (esport)* avui amb un objectiu una mica diferent) sense canviar el predefinit per sempre.
+```
 
 ### Desar canvis en un predefinit
 
@@ -135,10 +140,12 @@ També es pot establir un objectiu temporal sense obrir aquesta pantalla:
 
 - amb els **interruptors d'OT del diàleg Carbs** (vegeu [més avall](#TempTargets-carbs-dialog)),
 - amb un **botó de predefinit a la [barra d'accés ràpid](QuickLaunch.md)**: la categoria *Objectius temporals predefinits* de *Configurar l'accés ràpid* ofereix un botó d'un sol toc per a cada predefinit,
-- des d'un **rellotge Wear OS** (l'element de menú / mosaic **Objectiu temporal**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - des d'un **client** emparellat (vegeu [Control principal ↔ client (control remot signat)](../RemoteFeatures/ClientMasterControl.md)),
 - com a part d'una **[escena](Scenes.md)** (l'acció *Objectiu temporal*), o
 - des d'una regla d'**Automatització** (*Iniciar objectiu temporal* / *Aturar objectiu temporal*).
+
+Mentre hi ha una [escena](Scenes.md) en marxa, l'objectiu temporal és de l'escena: un objectiu temporal nou es rebutja per totes aquestes vies, excepte un objectiu temporal **Hipo**. En lloc d'això, canvieu l'objectiu a l'escena — vegeu [Què no podeu canviar mentre hi ha una escena en marxa](#scenes-locks).
 
 * * *
 
@@ -152,13 +159,17 @@ La manera més ràpida és tocar el **xip de l'objectiu** a la pantalla principa
 
 Això obre la pantalla **Objectiu temporal** descrita més amunt: feu lliscar fins a un predefinit i toqueu **▶ Activar**. També podeu arribar a la mateixa pantalla des de **Gestionar** → **Objectiu temporal**.
 
-(TempTargets-carbs-dialog)= Quan introduïu carbohidrats, no cal que obriu la pantalla **Objectiu temporal**: el **diàleg Carbs** (**Tractaments** → **Carbs**) té a dalt els interruptors **Iniciar OT: Hipo**, **Iniciar OT: Menjar aviat** i **Iniciar OT: Esport**. Activeu-ne un i el predefinit corresponent s'activa juntament amb l'entrada de carbohidrats:
+(TempTargets-carbs-dialog)=
+
+Quan introduïu carbohidrats, no cal que obriu la pantalla **Objectiu temporal**: el **diàleg Carbs** (**Tractaments** → **Carbs**) té a dalt els interruptors **Iniciar OT: Hipo**, **Iniciar OT: Menjar aviat** i **Iniciar OT: Esport**. Activeu-ne un i el predefinit corresponent s'activa juntament amb l'entrada de carbohidrats:
 
 ![Interruptors d'OT al diàleg Carbs](../images/v4/TempTarget/TempTarget5.png)
 
-    {admonition} OT Hipo automàtic
-    :class: note
-    Si obriu el **diàleg Carbs** quan la vostra glucèmia és inferior a 72 mg/dl (4 mmol/l), **AAPS** us preselecciona l'interruptor **Iniciar OT: Hipo** (tret que ja hi hagi en marxa un objectiu temporal més alt amb més temps restant).
+```{note}
+**OT Hipo automàtic**
+
+Si obriu el **diàleg Carbs** quan la vostra glucèmia és inferior a 72 mg/dl (4 mmol/l), **AAPS** us preselecciona l'interruptor **Iniciar OT: Hipo** (tret que ja hi hagi en marxa un objectiu temporal més alt amb més temps restant).
+```
 
 (TempTargets-change-preset-defaults)=
 

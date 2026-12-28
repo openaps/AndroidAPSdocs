@@ -220,7 +220,9 @@ APK **AAPSClient** теперь можно:
 
 **AAPS** не берет эти изменения из Nightscout. Вносите такие изменения прямо в приложении **AAPS** или на сопряженном **AAPSClient**.
 
-(RemoteControl_smartwatches)= (remotecontrol-smartwatches)=
+(RemoteControl_smartwatches)=
+
+(remotecontrol-smartwatches)=
 
 ## 4) Смарт-часы
 

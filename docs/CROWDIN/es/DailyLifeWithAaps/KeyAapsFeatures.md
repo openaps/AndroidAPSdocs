@@ -48,7 +48,9 @@ El Lazo cerrado funciona dentro de muchos límites de seguridad, que se pueden c
 
 El Lazo cerrado solo es posible si estás en el **[Objetivo 7](#objectives-objective7)** o superior y usas una bomba compatible.
 
-(autosens)= (Open-APS-features-autosens)=
+(autosens)=
+
+(Open-APS-features-autosens)=
 
 ## Autosens
 
@@ -180,7 +182,7 @@ Este ajuste está disponible cuando «Usar sensibilidad dinámica» o «Usar Aut
 
 ### Habilitar SMB
 
-Activa esta opción para usar la función SMB. Si está desactivada, no se administrarán **SMB**.
+Activa esta opción para usar la función SMB. Si está desactivada, no se administrarán **SMB**. Mientras está en marcha una [escena](Scenes.md) que define los SMB, la escena decide y una nota debajo de este ajuste lo indica; el ajuste vuelve a aplicarse cuando la escena finaliza.
 
 Al activarla, aparecen nuevos ajustes.
 
@@ -311,9 +313,11 @@ Después de elegirlo, sus **Ajustes** contienen los ajustes de OpenAPS SMB más 
 - **Extensión de rango máximo de SMB**: por qué factor se puede superar el límite normal del tamaño de SMB ([minutos máximos de basal](#Open-APS-features-max-minutes-of-basal-to-limit-smb-to), 30 minutos por defecto). El valor por defecto 1 no cambia nada; se puede llegar hasta 5. Sube este valor experimental poco a poco y con cuidado.
 - **Porcentaje de umbral de IOB**: el porcentaje de max IOB por encima del cual se desactivan los SMB.
 
-    {admonition} Solo para usuarios con experiencia
-    :class: danger
-    Con sus valores por defecto, Auto ISF no cambia nada. Cada valor que subes hace a **AAPS** más agresivo. Cambia un solo valor cada vez, en pasos pequeños, y observa el resultado durante varios días. Ten muchísimo cuidado con un **AutoISF máximo** por encima de 2,5.
+```{danger}
+**Solo para usuarios con experiencia**
+
+Con sus valores por defecto, Auto ISF no cambia nada. Cada valor que subes hace a **AAPS** más agresivo. Cambia un solo valor cada vez, en pasos pequeños, y observa el resultado durante varios días. Ten muchísimo cuidado con un **AutoISF máximo** por encima de 2,5.
+```
 
 (Open-APS-features-advanced-meal-assist-ama)=
 

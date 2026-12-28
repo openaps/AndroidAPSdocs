@@ -55,7 +55,9 @@ För en knapp i läget **Kalkylator** väljer du vilka värden beräkningen anv�
 
 ## Giltighet – när knappen visas
 
-(quickwizard_validity)= **Giltigt tidsintervall** (*Från / Till*) styr **när** en Snabbknapp visas och kan användas. En knapp som till exempel är inställd på **06:00–10:00** visas bara på morgonen. Då skräpar en Snabbknapp för *Frukost* inte ner skärmen (och du trycker inte på den av misstag) vid middagen. Utanför sitt tidsintervall döljs knappen i panelen **Behandlingar** och i [verktygsfältet Snabbstart](QuickLaunch.md). En knapp i verktygsfältet tas inte bort: den kommer tillbaka när tidsintervallet börjar igen.
+(quickwizard_validity)=
+
+**Giltigt tidsintervall** (*Från / Till*) styr **när** en Snabbknapp visas och kan användas. En knapp som till exempel är inställd på **06:00–10:00** visas bara på morgonen. Då skräpar en Snabbknapp för *Frukost* inte ner skärmen (och du trycker inte på den av misstag) vid middagen. Utanför sitt tidsintervall döljs knappen i panelen **Behandlingar** och i [verktygsfältet Snabbstart](QuickLaunch.md). En knapp i verktygsfältet tas inte bort: den kommer tillbaka när tidsintervallet börjar igen.
 
 Om det giltiga tidsintervallet är kortare än 4 timmar döljs knappen också i 30 minuter efter att du har använt den. Då registreras inte samma måltid två gånger av misstag.
 

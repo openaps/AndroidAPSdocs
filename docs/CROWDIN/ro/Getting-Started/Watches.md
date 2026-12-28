@@ -1,3 +1,4 @@
+(smartwatches-and-aaps)=
 # Ceasurile inteligente și AAPS
 
 Diverse ceasuri inteligente pot fi utilizate pentru a afișa unele dintre informațiile disponibile în **AAPS** sau pentru a efectua acțiuni la distanță.
@@ -96,7 +97,9 @@ Acestea sunt ecranele de bază integrate în **AAPS**; există [mai multe fețe 
 
 Mai multe detalii despre fețele de ceas și utilizarea zilnică, inclusiv despre cum să creați (și să partajați) propria față de ceas personalizată, găsiți în secțiunea [Operarea AAPS Wear pe un ceas inteligent](../WearOS/WearOsSmartwatch.md).
 
-(Watchfaces-tizen)= (watches-external-companion-apps)=
+(Watchfaces-tizen)=
+
+(watches-external-companion-apps)=
 
 ## Aplicații tip companion externe
 

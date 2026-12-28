@@ -53,7 +53,7 @@ Aufgaben, die zum Abschließen des **Ziel 2** notwendig sind, sind:
   - _Hinweis_: Tippe auf dem Startbildschirm auf Deinen Profilnamen, um den Bildschirm **Profil** zu öffnen, verwende dann den Knopf **Aktivieren** (▶) und lege Prozentsatz und Dauer fest. Weitere Informationen findest Du unter [Profilwechsel & Prozentuale Profilanpassung](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
   - _Hinweis_: **AAPS** akzeptiert keine Basalraten, die kleiner als 0,05 IU/h sind. Enthält Dein **Profil** Basalraten von 0,05 IE/h oder weniger, musst Du ein temporäres **Profil** mit höheren Basalraten erstellen, bevor Du diese Aufgabe abschließt. Nach Abschluss des Ziels, wechsele auf Dein reguläres **Profil** zurück.
 - Simuliere „duschen gehen“, indem Du in **AAPS** [die Pumpe für eine Dauer von 1h trennst](#AapsScreens-loop-status).
-  - _Hinweis_: Tippe auf dem Startbildschirm auf das Loop-Symbol, um den Loop-Dialog zu öffnen, und wähle dann unter **Pumpe trennen** eine Dauer.
+  - _Hinweis_: Tippe auf dem Startbildschirm auf den BZ-Kreis, um den Loop-Dialog zu öffnen, und wähle dann unter **Pumpe trennen** eine Dauer.
 - Beende das „Duschen“, indem Du Deine Pumpe wieder verbindest.
   - _Hinweis_: Tippe auf das Symbol „getrennt“, um den Loop-Dialog erneut zu öffnen, und wähle **Pumpe erneut verbinden**.
 - Setze ein selbstgewähltes [**temporäres Ziel**](../DailyLifeWithAaps/TempTargets.md) mit einer Dauer von 10 Min.
@@ -89,7 +89,7 @@ Der Sinn von **Ziel 4** ist zu erkennen, wie oft **AAPS** die Basalrate mit den 
 
 Das Ziel kann frühestens nach **7 Tagen** abgeschlossen werden. Das ist eine Pflichtwartezeit. Auch wenn alle Basalraten-Änderungen gemacht wurden, ist es vorher nicht möglich mit dem nächsten **Ziel** zu starten.
 
-- Wähle den Open Loop, indem Du auf dem Startbildschirm auf das [Loop-Symbol](#AapsScreens-loop-status) tippst und **Open Loop** als AAPS-Modus wählst.
+- Wähle Open Loop, indem Du auf dem Startbildschirm auf den BZ-Kreis tippst (siehe [Loop-Status](#AapsScreens-loop-status)) und **Open Loop** als AAPS-Modus wählst.
 - Bestätige in einem Zeitraum von 7 Tagen mindestens 20 der vorgeschlagenen temporären Basalratenanpassungen; gib diese (physisch) in der Pumpe ein und bestätige in AAPS, dass Du den Vorschlag akzeptierst hast. Vergewissere Dich, dass die Basalraten-Anpassungen sowohl in **AAPS** als auch in **Nightscout** angezeigt werden.
 - Wenn nötig, nutze [**temporäre Ziele**](../DailyLifeWithAaps/TempTargets.md). Verwende nach der Behandlung einer Unterzuckerung das vordefinierte „Hypo-TT“, damit das System beim anschließenden Wiederanstieg nicht überkorrigiert.
 - Wenn Du noch im [Einfachen Modus](#preferences-simple-mode) unterwegs bist, ist es jetzt wahrscheinlich ein guter Zeitpunkt, um ihn auszuschalten.
@@ -154,7 +154,7 @@ Das heißt, während Du Dich im **Ziel 6** befindest, wird **AAPS** bei fallende
 ![Example negative IOB](../images/objectives/Objective6_negIOB.png)
 
 - Nutze einen zusätzlichen Sicherheitspuffer, in dem Du Deinen Zielbereich etwas höher setzt, als Du es normalerweise tun würdest.
-- Aktiviere den Modus „Unterbrechung bei niedrigem BZ (LGS)“, indem Du auf dem Startbildschirm auf das Loop-Symbol tippst und **Unterbrechung bei niedrigem BZ (LGS)** als AAPS-Modus wählst.
+- Aktiviere den Modus „Unterbrechung bei niedrigem BZ (LGS)“, indem Du auf dem Startbildschirm auf den BZ-Kreis tippst und **Unterbrechung bei niedrigem BZ (LGS)** als AAPS-Modus wählst.
 - Aktive temporäre Basalraten erkennst Du an der hellblauen Textfarbe auf dem Startbildschirm und an der hellblauen Basallinie in der Grafik.
 - Wenn du eine Hypo mit Kohlenhydraten korrigierst, kann es vorkommen, dass danach Spitzen auftreten, die Du nicht durch das Erhöhen der Basalrate abfangen kannst.
 
@@ -165,7 +165,7 @@ Um **Ziel 7** abzuschließen, musst Du den Loop schließen (Closed Loop) und Dei
 
 Das Ziel kann frühestens nach **einem Tag** abgeschlossen werden. Das ist eine Pflichtwartezeit. Das nächste **Ziel** kann erst dann gestartet werden, wenn die Wartezeit abgelaufen ist.
 
-- Wähle den **Closed Loop**, indem Du auf dem Startbildschirm auf das [Loop-Symbol](#AapsScreens-loop-status) tippst und **Closed Loop** als AAPS-Modus wählst. Bleibe einen Tag im **Closed Loop**-Modus.
+- Wähle **Closed Loop**, indem Du auf dem Startbildschirm auf den BZ-Kreis tippst (siehe [Loop-Status](#AapsScreens-loop-status)) und **Closed Loop** als AAPS-Modus wählst. Bleibe einen Tag im **Closed Loop**-Modus.
 
 - Erhöhe Deinen Wert „Max. IOB für SMB“ (in OpenAPS „max-iob“ genannt) langsam über 0, bis Du die Einstellungen gefunden hast, die für Dich am besten funktionieren.
 

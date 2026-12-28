@@ -20,12 +20,12 @@ Dit geldt alleen voor de **watchfaces**. AAPS-**complicaties**, tegels en functi
 
 De tabel hieronder laat per Wear OS-versie zien wat de verandering van Google betekent voor de AAPS-watchfaces (oude engine):
 
-| Wear OS-versie          | Basis-Android | API-niveau | Gevolgen voor AAPS-watchfaces (oude engine)                                                                                                                                                                    |
-| ----------------------- | ------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16    | 36         | **Oude watchfaces niet meer beschikbaar** — AAPS installeert in plaats daarvan een [Watch Face Format-watchface](#wearos-aaps-v4-watchface): je aangepaste watchface, of de AAPS V4-watchface met complicaties |
-| Wear OS 5               | Android 14    | 34         | **Ernstig** — actieve (interactieve) modus faalt vaak, complicaties bevriezen, animaties stoppen                                                                                                               |
-| Wear OS 4               | Android 13    | 33         | **Matig** — vertraging (throttling), gemiste updates, gedeeltelijke fouten                                                                                                                                     |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11    | 30         | **Laag** — oude engine wordt nog ondersteund                                                                                                                                                                   |
+| Wear OS-versie          | Basis-Android | API-niveau | Gevolgen voor AAPS-watchfaces (oude engine)                                                                                                                                                                                                            |
+| ----------------------- | ------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Wear OS 6               | Android 16    | 36         | **Oude wijzerplaten niet meer beschikbaar** — AAPS installeert in plaats daarvan een [wijzerplaat in het Watch Face Format](#wearos-aaps-v4-watchface): je aangepaste wijzerplaat, de AAPS V4-wijzerplaat met complicaties of de Wijzerplaat Overzicht |
+| Wear OS 5               | Android 14    | 34         | **Ernstig** — actieve (interactieve) modus faalt vaak, complicaties bevriezen, animaties stoppen                                                                                                                                                       |
+| Wear OS 4               | Android 13    | 33         | **Matig** — vertraging (throttling), gemiste updates, gedeeltelijke fouten                                                                                                                                                                             |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11    | 30         | **Laag** — oude engine wordt nog ondersteund                                                                                                                                                                                                           |
 
 Als je horloge een versie heeft waarop AAPS-watchfaces niet betrouwbaar zijn, kun je AAPS-gegevens ook tonen via **complicaties** op een geschikte watchface. Of gebruik [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) met een complicatie, die gegevens krijgt van de plugin [Externe Companion Apps](#external-companion-apps) van **AAPS**. Op **Wear OS 6 en nieuwer** installeert AAPS een vervangende watchface in het nieuwe formaat — zie hieronder.
 
@@ -33,12 +33,21 @@ Als je horloge een versie heeft waarop AAPS-watchfaces niet betrouwbaar zijn, ku
 
 ### Wear OS 6 en nieuwer — de watchface die AAPS installeert
 
-Horloges met **Wear OS 6 of nieuwer** kunnen de klassieke AAPS-watchfaces niet als watchface gebruiken. Voor deze horloges brengt de AAPS-horloge-app twee watchfaces mee, gemaakt in het nieuwe **Watch Face Format** van Google. Wear OS laat een app maar **één** watchface installeren. Daarom kies je welke van de twee op het horloge staat:
+Horloges met **Wear OS 6 of nieuwer** kunnen de klassieke AAPS-watchfaces niet als watchface gebruiken. Voor deze horloges bevat de AAPS-horloge-app drie wijzerplaten die zijn gemaakt in het nieuwe **Watch Face Format** van Google. Wear OS laat een app maar **één** wijzerplaat installeren, dus je kiest welke op het horloge staat:
 
 - **Aangepaste wijzerplaat** (standaard): toont de aangepaste watchface die je vanaf de telefoon hebt geladen met **Laad Watchface** (zie [Een AAPS-watchface kiezen](#WearOS_changing-to-AAPS-watchface)). Het horloge tekent je ontwerp als een afbeelding. Daardoor werkt elke bestaande aangepaste watchface. De complicatievakken die een aangepaste watchface kan hebben, zijn in deze afbeelding **niet beschikbaar**, omdat Wear OS alleen complicatiegegevens levert aan een echte watchface. Druk lang op de watchface om bij de enige instelling te komen: of het always-on-scherm een gewone klok toont of je eigen ontwerp, gedimd.
 - **Wijzerplaat complicaties** (de **AAPS V4**-watchface): de **zeven complicatievakken** zijn **vooraf ingesteld met AAPS-gegevens**: BG-waarde, IOB, COB, de [complicatie BG Grafiek](#Watchfaces-complications), basaalstand / tijdelijk streefdoel, en het pictogram **Bedrijfsmodus** in het vak linksboven (tik erop om de loop-modus vanaf het horloge te veranderen). Tik op de tijd bovenaan om de wekker-app van het horloge te openen. In de watchface-editor kun je veranderen wat elk vak toont.
+- **Wijzerplaat Overzicht** {bdg-info}`AAPS 4.0.2+`: een eenvoudige wijzerplaat die makkelijk te lezen is en lijkt op het overzicht op de telefoon. Hij toont de BG-cirkel, IOB, COB en één regel voor wat de loop nu met insuline doet. Zie [Wijzerplaat Overzicht](#wearos-overview-watchface).
 
-Je kiest op de telefoon: open de plugin **Wear** en kies onder **Wijzerplaat is geïnstalleerd op horloge** een van de twee. Deze kaart wordt alleen getoond als er een horloge met Wear OS 6 of nieuwer verbonden is. **AAPS** vraagt je om te bevestigen, omdat het horloge zijn watchface meteen vervangt. Als je van de **Wijzerplaat complicaties** overstapt naar de andere watchface, worden de complicaties die je in de watchface-editor hebt veranderd ook teruggezet naar de standaard. De bevestiging meldt dat ook. Zolang **Wijzerplaat complicaties** gekozen is, zijn de knoppen voor de aangepaste watchface verborgen en zie je in plaats daarvan een voorbeeld van de watchface. Als je een aangepaste watchface laadt terwijl **Wijzerplaat complicaties** gekozen is, herinnert **AAPS** je eraan om **Aangepaste wijzerplaat** te kiezen om hem op het horloge te zien.
+Je kiest op de telefoon: open de plug-in **Wear** en kijk onder **Wijzerplaat is geïnstalleerd op horloge**. Deze kaart wordt alleen getoond als er een horloge met Wear OS 6 of nieuwer verbonden is.
+
+{bdg-info}`AAPS 4.0.2+` Elke wijzerplaat heeft een kaart met een voorbeeldafbeelding en een korte beschrijving. Veeg opzij om de andere kaarten te zien. De kaart van de wijzerplaat die op het horloge staat, heeft een kader en de tekst **Op het horloge**. Om de wijzerplaat te wijzigen, tik je op een andere kaart op **Gebruik op horloge**. (**AAPS** 4.0.1 en ouder tonen een lijst met de eerste twee wijzerplaten.)
+
+![Plug-in Wear met de wijzerplaatkaarten, de Wijzerplaat Overzicht staat op het horloge](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** vraagt je om te bevestigen, omdat het horloge zijn watchface meteen vervangt. Als je van de **Wijzerplaat met complicaties** of de **Wijzerplaat Overzicht** naar een andere wijzerplaat wisselt, gaan de complicaties die je in de wijzerplaateditor hebt gewijzigd terug naar de standaardinstellingen. De bevestiging zegt dat. De knoppen voor een aangepaste wijzerplaat (**Laad wijzerplaat** en de andere) worden alleen getoond zolang de kaart **Aangepaste wijzerplaat** in beeld is. Als je een aangepaste wijzerplaat laadt terwijl er een andere wijzerplaat op het horloge staat, herinnert **AAPS** je eraan om **Aangepaste wijzerplaat** te selecteren.
+
+Een kaart kan op de plaats van de knop **Werk AAPS op het horloge bij om deze wijzerplaat te gebruiken** tonen. Dan is de **AAPS**-app op het horloge ouder dan die op de telefoon. Installeer dezelfde versie van **AAPS Wear** op het horloge.
 
 - De gekozen watchface wordt **automatisch geïnstalleerd en geactiveerd** de eerste keer dat de AAPS-horloge-app op zo'n horloge draait. Hij wordt ook **automatisch bijgewerkt** samen met de horloge-app.
 - Als je de watchface hebt verwijderd, verschijnt onderaan het AAPS-**Hoofdmenu** op het horloge een item **Installeer de wijzerplaat**. Tik erop om hem opnieuw te installeren.
@@ -75,6 +84,67 @@ Zet **Always On Display** (scherm altijd aan) aan op het horloge (**Instellingen
 :class: note
 Als er onder **Instellingen** > **Beveiliging en privacy** een **Vergrendelingstype** is ingesteld, verbergt het horloge complicatiegegevens zolang het vergrendeld is. De watchface toont dan lege vakken tot je het horloge ontgrendelt. Zet in hetzelfde menu **Informatie verbergen** uit om de gegevens zichtbaar te houden.
 ```
+
+(wearos-overview-watchface)=
+
+### Wijzerplaat Overzicht
+
+{bdg-info}`AAPS 4.0.2+`
+
+De **Wijzerplaat Overzicht** is een eenvoudige wijzerplaat die makkelijk te lezen is. Hij lijkt op het overzicht op de telefoon, zodat je geen twee beelden hoeft te leren. Hoe je hem op het horloge zet, lees je in [de wijzerplaat die AAPS installeert](#wearos-aaps-v4-watchface).
+
+| Wijzerplaat                                                       | Koolhydraten voor later                                                                                   | Altijd-aan-weergave                                                                                   |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| ![Wijzerplaat Overzicht](../images/wearos/overview_watchface.png) | ![Wijzerplaat Overzicht met koolhydraten voor later](../images/wearos/overview_watchface_carbs_later.png) | ![Wijzerplaat Overzicht op de altijd-aan-weergave](../images/wearos/overview_watchface_always_on.png) |
+
+Wat hij toont:
+
+- **De BG-cirkel** van het overzicht: de glucosewaarde, de delta, de leeftijd van de meting en de trend. De pijl van de loopmodus en het SMB-teken staan op de ring, zoals op de telefoon. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **IOB** en **COB** onder de cirkel. Koolhydraten die je voor een later tijdstip hebt ingevoerd, staan op de plaats van de naam **COB**, bijvoorbeeld "32 g later".
+- **Insuline nu**: één regel voor wat de loop nu met insuline doet. Hij toont de tijdelijke basaalstand in % en de laatste SMB. Zolang de loop niet werkt (onderbroken, pomp ontkoppeld of gedeactiveerd), toont hij de resterende tijd. Bij een modus zonder einde toont hij de naam van de modus.
+- **Twee zijbalken** aan de rand van het scherm. Standaard toont de linkerbalk de batterij van de **AAPS**-telefoon en de rechterbalk de insuline die nog in het reservoir zit. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+
+Een tik opent het bijbehorende scherm van de horloge-app:
+
+| Tik op                   | Opent                  |
+| ------------------------ | ---------------------- |
+| De BG-cirkel             | _BG Grafiek_           |
+| De pijl van de loopmodus | _Keuzelijst Loopmodus_ |
+| IOB                      | _Bolus_                |
+| COB                      | _Wizard_               |
+| De regel insuline nu     | _Loopstatus_           |
+
+Dit zijn de tikken als **Tikactie voor complicatie** op **Standaard** staat, zie [Instellingen voor complicaties](#WearOsSmartwatch-complication-settings). Zolang **Bediening via smartwatch** op de telefoon uit staat, openen de pijl van de loopmodus, IOB en COB het hoofdmenu.
+
+(wearos-overview-watchface-side-bars)=
+
+**Zijbalken.** Druk lang op de wijzerplaat, tik op **Aanpassen** en kies een gegevensbron voor **Links van de cirkel** (Left of the circle) en **Rechts van de cirkel** (Right of the circle). Alleen de twee zijbalken kunnen worden gewijzigd. De andere delen van de wijzerplaat liggen vast.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+
+**Altijd-aan-weergave.** De altijd-aan-weergave toont de tijd en dezelfde BG-cirkel, gedimd, met de meting in het wit. Twee schakelaars in de wijzerplaateditor tonen of verbergen de andere delen: **Altijd aan: IOB en COB** (Always-on: IOB and COB) en **Altijd aan: insuline nu** (Always-on: insulin now). Beide staan standaard aan. De zijbalken worden niet getoond op de altijd-aan-weergave. De leeftijd van de meting telt vanzelf op, ook terwijl het horloge slaapt.
+
+**Oude gegevens.** Een meting die ouder is dan 12 minuten, is doorgestreept. Als het horloge 12 minuten geen gegevens van de telefoon heeft gekregen, verdwijnen de pijl van de loopmodus en het SMB-teken. De regel insuline nu is dan leeg, en IOB en COB tonen "--".
 
 ### Wear OS 3
 

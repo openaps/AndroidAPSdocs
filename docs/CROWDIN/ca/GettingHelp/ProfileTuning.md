@@ -1,4 +1,5 @@
-# Ajustar el perfil d'AAPS
+(tweaking-the-aaps-profile)=
+# Guia d'ajust del perfil
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Tingueu en compte també:
 Vol dir que l'àpat ja s'ha digerit i que ja no queden carbohidrats al vostre cos.
 
 **AAPS** pot indicar [COB=0 quan encara teniu carbohidrats a bord](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**El COB arriba a 0 massa aviat**
+
+Si el COB baixa a 0 mentre la vostra glucèmia encara puja per l'àpat, i veieu punts taronja al gràfic del COB, **AAPS** ha tret els carbohidrats amb l'[absorció mínima de carbohidrats](#cob-calculation-oref1), més de pressa del que els heu absorbit.
+
+- Comproveu primer la vostra ràtio I:C i el vostre ISF: vegeu [Per què l'algoritme no detecta bé el COB?](#cob-calculation-why-not-detected).
+- Per a un àpat que s'absorbeix a poc a poc, els [carbohidrats estesos](../DailyLifeWithAaps/ExtendedCarbs.md) reparteixen els carbohidrats durant unes quantes hores.
+- Podeu abaixar **Impacte mínim de carbohidrats en 5 min per a SMB** (vegeu [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Llegiu abans l'avís de més avall.
+- **Sensibilitat AAPS** i **Sensibilitat: mitjana ponderada** calculen el mínim a partir de la mida de cada àpat. Però només **Sensibilitat Oref1** detecta els àpats no anunciats (UAM): vegeu [Detecció de sensibilitat](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Un valor **massa alt** porta el COB a zero massa aviat. Llavors el llaç dona menys insulina, i la vostra glucèmia pot quedar alta durant un temps.
+- Un valor **massa baix** manté el COB durant hores després que els carbohidrats s'hagin absorbit. Llavors el llaç dona insulina per a carbohidrats que ja no hi són, cosa que pot causar una hipoglucèmia. Aquest és el costat més perillós.
+
+Canvieu el valor en passos petits, i observeu el vostre COB i la vostra glucèmia després dels àpats durant uns quants dies.
+```
 
 ## Definicions del [perfil](../SettingUpAaps/YourAapsProfile.md)
 

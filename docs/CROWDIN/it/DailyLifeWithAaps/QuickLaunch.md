@@ -1,5 +1,7 @@
 (quicklaunch)=
-# QuickLaunch (barra delle azioni rapide nella panoramica)
+
+(quicklaunch-overview-quick-action-toolbar)=
+# Barra QuickLaunch
 
 **QuickLaunch** è la piccola **barra delle azioni rapide** che appare in basso nella panoramica di **AAPS**, appena sopra la navigazione in basso. È una riga di pulsanti personalizzabile: scegli tu quali azioni mettere e in quale ordine, così le cose che fai più spesso sono sempre a un tocco di distanza nella schermata principale.
 

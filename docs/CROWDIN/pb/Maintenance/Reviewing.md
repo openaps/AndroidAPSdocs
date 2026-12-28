@@ -175,7 +175,9 @@ Você pode usar o botão **Clonar** mostrado na linha **2** para fazer uma cópi
 
 Esta aba mostra todas as anotações e registros do CarePortal salvos no **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Modo de operação
 
 ![Modo de operação](../images/Maintenance/TreatmentsView6.png)

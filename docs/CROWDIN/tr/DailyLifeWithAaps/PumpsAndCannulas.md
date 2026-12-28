@@ -11,7 +11,7 @@ Kartuş/rezervuarın fiziksel olarak değiştirilmesi **AAPS** üzerinden yapıl
 (pumps-cannulas-changing-reservoir-and-cannula)=
 ### Pompa rezervuarını ve kanülü birlikte değiştirme kılavuzu
 
-1. **AAPS**'te pompanın bağlantısını kesin: ana ekranda [döngü simgesine](#AapsScreens-loop-status) basın ve 1 saat için **Pompa bağlantısını kes**'i seçin. Simge gri bir fiş simgesine dönüşür. Bu, pompa bağlantısının kesildiğini gösterir.
+1. **AAPS**'te pompanın bağlantısını kesin: ana ekrandaki KŞ dairesine dokunarak [çalışma modunu](#AapsScreens-loop-status) açın ve 1 saat için **Pompa bağlantısını kes** seçeneğini seçin. KŞ dairesinin çevresindeki ok, duraklatma işaretiyle griye döner ve profil çubuğu pompanın bağlantısının kesildiğini gösterir.
 
 2. İnsülin rezervuarını fiziksel olarak değiştirin: pompanızın vücudunuzla bağlantısını fiziksel olarak ayırın ve rezervuarı/kartuşu ve kanülü üreticinin talimatlarına göre değiştirin.
 
@@ -51,7 +51,7 @@ Sızıntı, tıkanıklık veya tünelleşme gibi insülin iletim sorunlarının 
 (pumps-cannulas-disconnecting)=
 ## Duş veya aktivite için pompanın bağlantısını kesme
 
-Duş, banyo, yüzme, temaslı sporlar veya başka etkinlikler için pompanızı çıkarırsanız, AİNS değerinin doğru kalması için **AAPS**'e insülin verilmediğini bildirmeniz gerekir. Pompanın bağlantısı ana ekrandaki [döngü simgesi](#AapsScreens-loop-status) ile kesilebilir: simgeye basın ve ihtiyacınız olan süreyle **Pompa bağlantısını kes**'i seçin. Etkinlik planlanandan uzun sürerse, aynı iletişim kutusunu yeniden açın ve **Pompa bağlantısını kes** altında yeni bir süre seçin: bağlantı kesintisi uzatılır ve yeni süre şimdiden başlar. Önce tekrar bağlamanız gerekmez.
+Duş, banyo, yüzme, temaslı sporlar veya başka etkinlikler için pompanızı çıkarırsanız, AİNS değerinin doğru kalması için **AAPS**'e insülin verilmediğini bildirmeniz gerekir. Pompanın bağlantısı ana ekrandaki [çalışma modundan](#AapsScreens-loop-status) kesilebilir: KŞ dairesine dokunun ve ihtiyacınız olan süreyle **Pompa bağlantısını kes** seçeneğini seçin. Etkinlik planlanandan uzun sürerse, aynı iletişim kutusunu yeniden açın ve **Pompa bağlantısını kes** altında yeni bir süre seçin: bağlantı kesintisi uzatılır ve yeni süre şimdiden başlar. Önce tekrar bağlamanız gerekmez.
 
 Pompanın bağlantısı kesikken hiç insülin almadığınız için, eksik kalan bazalı tamamlamak üzere her iki saatte bir pompayı yeniden bağlamalısınız. Bunu, pompayı tekrar bağlayıp eksik bazal miktarlarını (_ör._ son iki saatin) bolus olarak verdikten sonra bağlantıyı yeniden keserek yapabilirsiniz. Bu, diyabetik ketoasidoza (DKA) yol açabilecek ciddi bir insülin eksikliğini önlemeye yardımcı olur. Etkinlik sırasında pompayı tekrar bağlamak zorsa (kanül bölgesi bir dalış giysisinin altında kalıyorsa _vb._), bunun yerine kalemle enjeksiyon yapmayı düşünün. Bu elle yapılan enjeksiyon **AAPS**'e kaydedilebilir ve enjeksiyon anında kaydedilmesi gerekmez (enjeksiyonun saatini not etmeniz yeterlidir). Çünkü pompayı tekrar bağladığınızda insülini bildirip insülinin gerçekte verildiği zamanı geriye tarihleyebilirsiniz.
 

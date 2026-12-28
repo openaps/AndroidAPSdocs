@@ -1,4 +1,5 @@
-# 调整 AAPS 配置文件
+(tweaking-the-aaps-profile)=
+# 配置文件调整指南
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@
 意味着餐食已消化完毕，体内不再有碳水化合物。
 
 **AAPS** 可能会显示 [COB=0，而您体内仍有碳水化合物](../DailyLifeWithAaps/CobCalculation.md)。
+
+(profiletuning-cob-zero-early)=
+
+**COB 过早降为 0**
+
+如果 COB 已降为 0，而您的血糖仍因这一餐继续上升，并且您在 COB 图表上看到橙色圆点，说明 **AAPS** 按[最小碳水吸收量](#cob-calculation-oref1)减去了碳水化合物，速度比您实际吸收的更快。
+
+- 请先检查您的 IC 和 ISF：请参阅[为什么算法不能正确检测COB？](#cob-calculation-why-not-detected)。
+- 对于吸收缓慢的一餐，[扩展碳水](../DailyLifeWithAaps/ExtendedCarbs.md)可将碳水化合物分布在几个小时内。
+- 您可以调低 **SMB 5 分钟最小碳水影响**（请参阅 [min_5m_carbimpact](#Preferences-min_5m_carbimpact)）。请先阅读下面的警告。
+- **灵敏度 AAPS** 和**灵敏度 WeightedAverage** 根据每一餐的碳水化合物量计算最小值。但只有**灵敏度 Oref1** 能检测未报备进餐（UAM）：请参阅[灵敏度检测](../DailyLifeWithAaps/SensitivityDetectionAndCob.md)。
+
+```{admonition} Be careful when you change this value
+:class: warning
+- 数值**过高**会使 COB 过早降为零。这时闭环会输注较少的胰岛素，您的血糖可能会在一段时间内持续偏高。
+- 数值**过低**会使 COB 在碳水化合物吸收完后仍保留数小时。这时闭环会为已经不存在的碳水化合物输注胰岛素，这可能导致低血糖。这是更危险的一种情况。
+
+请小幅度地逐步更改该值，并连续几天观察您餐后的 COB 和血糖。
+```
 
 ## [配置文件](../SettingUpAaps/YourAapsProfile.md)的定义
 

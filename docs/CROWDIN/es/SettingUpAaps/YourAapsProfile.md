@@ -290,7 +290,7 @@ El [Ayudante de perfil](#aaps-screens-profile-helper) (menú ☰ → **Ayudante 
 
 **El Ayudante de perfil sirve para ayudarte a encontrar el perfil inicial de tu hijo o hija. Aunque se basa en datos de dos hospitales distintos, ¡habla siempre con tu equipo médico antes de usar un perfil nuevo!**
 
-El Ayudante de perfil ofrece datos de dos hospitales infantiles distintos para encontrar el perfil inicial de tu hijo o hija, hasta los 18 años.
+El Ayudante de perfil ofrece datos de dos hospitales infantiles distintos para encontrar el perfil inicial de tu hijo o hija, hasta los 18 años. Si introduces una edad de más de 18 años, se usa el perfil de 18 años y no se pide el peso: introduce la TDD.
 
 ![Ayudante de perfil niños 1](../images/v4/Profiles/ProfileHelperKids1.png)
 

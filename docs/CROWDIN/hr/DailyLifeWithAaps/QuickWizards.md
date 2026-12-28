@@ -55,7 +55,9 @@ Za gumb u načinu **Kalkulator** birate koje ulazne podatke izračun koristi:
 
 ## Valjanost – kada se gumb prikazuje
 
-(quickwizard_validity)= **Vremenski raspon valjanosti** (*Od / Do*) određuje **kada** je brzi kalkulator prikazan i kada se može koristiti. Gumb postavljen, na primjer, na **06:00–10:00** prikazuje se samo ujutro – tako brzi kalkulator za *doručak* ne zatrpava vaš zaslon (i ne dodirnete ga greškom) za vrijeme večere. Izvan svog vremenskog prozora gumb je skriven na ploči **Tretmani** i na alatnoj traci [Brzo pokretanje](QuickLaunch.md). Gumb na alatnoj traci ne briše se: vraća se kada se vremenski prozor ponovno otvori.
+(quickwizard_validity)=
+
+**Vremenski raspon valjanosti** (*Od / Do*) određuje **kada** je brzi kalkulator prikazan i kada se može koristiti. Gumb postavljen, na primjer, na **06:00–10:00** prikazuje se samo ujutro – tako brzi kalkulator za *doručak* ne zatrpava vaš zaslon (i ne dodirnete ga greškom) za vrijeme večere. Izvan svog vremenskog prozora gumb je skriven na ploči **Tretmani** i na alatnoj traci [Brzo pokretanje](QuickLaunch.md). Gumb na alatnoj traci ne briše se: vraća se kada se vremenski prozor ponovno otvori.
 
 Kada je vremenski raspon valjanosti kraći od 4 sata, gumb je također skriven 30 minuta nakon što ga upotrijebite, kako se isti obrok ne bi greškom unio dvaput.
 

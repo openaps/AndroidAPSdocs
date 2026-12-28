@@ -14,12 +14,12 @@ V **AAPS** v4 klepněte na **nabídku** (☰) v **levém horním** rohu hlavní 
 
 ![Nabídka vlevo nahoře s položkou Konfigurace](../images/v4/Configuration/configuration_menu.png)
 
-Pluginy jsou seskupené podle **kategorií** – například _Vyhlazování_, _Kalibrace_, _Detekce citlivosti_, _APS_, _Komunikace_ a _Obecné_. Každý řádek ukazuje název kategorie a pod ním **povolené** pluginy jako malé štítky (např. _APS → OpenAPS SMB_). Když jsou povoleny víc než tři pluginy, štítek **+N** ukazuje, kolik jich je navíc.
+Pluginy jsou seskupené podle **kategorií** – například _Vyhlazování_, _Kalibrace_, _Detekce citlivosti_, _APS_, _Komunikace_ a _Obecné_. Každá kategorie je karta. Název kategorie je malý popisek v horní části karty a každý **povolený** plugin má pod ním vlastní řádek velkým písmem (např. _APS → OpenAPS SMB_). Když jsou povoleny více než tři pluginy, řádek **+N** ukazuje, kolik jich je ještě. Kategorie bez povoleného pluginu ukazuje _Žádný_.
 
-- Klepnutím na **štítek pluginu** otevřete přímo tento plugin: jeho vlastní obrazovku, nebo jeho nastavení, pokud obrazovku nemá.
-- Klepnutím na **zbytek řádku** otevřete kategorii, kde pluginy zapínáte nebo vypínáte.
+- Klepnutím na **řádek pluginu** otevřete přímo tento plugin: jeho vlastní obrazovku, nebo jeho nastavení, pokud obrazovku nemá.
+- Klepnutím na **tlačítko pro přepnutí** na kartě otevřete kategorii, kde pluginy zapínáte nebo vypínáte.
 
-Obrazovka **Konfigurace** se otevře bez vašeho hesla pro nastavení. Pokud jsou vaše nastavení [chráněná](#Preferences-settings-protection), heslo se vyžádá při otevření kategorie, protože právě tam se pluginy přepínají.
+Obrazovka **Konfigurace** a pluginy se otevírají bez vašeho hesla pro nastavení. Pokud jsou vaše nastavení [chráněná](#Preferences-settings-protection), heslo je vyžádáno, když klepnete na tlačítko pro přepnutí, protože právě tam se pluginy přepínají.
 
 ![Obrazovka Konfigurace se seznamem kategorií pluginů](../images/v4/Configuration/configuration_plugins.png)
 
@@ -37,7 +37,7 @@ Malá **ikona mobilu (telefonu)** vedle kategorie nebo nastavení znamená, že 
 
 Na **klientovi** (**AAPSClient**) se tyto položky **udržují v souladu s masterem**. Ikona se zobrazuje jen na klientovi, proto ji nevidíte na snímku obrazovky výše, který byl pořízen v hlavní aplikaci **AAPS**. Na klientovi se obvykle objevuje u kategorií _Vyhlazování_, _Kalibrace_, _Detekce citlivosti_ a _APS_. Jak přesně se master a klienti udržují v souladu – a která nastavení můžete měnit na které straně – popisuje stránka [Ovládání master ↔ klient](#client-master-config-prefs).
 
-Stejná ikona se zobrazuje také **uvnitř nastavení**, vedle jednotlivých předvoleb, které se synchronizují. V příkladu níže má ikonu _Doba absorpce_; nastavení bez ikony se nastavují zvlášť v každém zařízení:
+Stejná ikona se zobrazuje také **uvnitř nastavení**, vedle jednotlivých předvoleb, které se synchronizují. V příkladu níže má ikonu _Mezní čas absorpce_; nastavení bez ikony se nastavují zvlášť v každém zařízení:
 
 ![Nastavení pluginu – ikona mobilu označuje synchronizované předvolby](../images/v4/ClientMaster/preferences_synced_icon.png)
 
@@ -50,7 +50,7 @@ Položky **bez** ikony se nastavují **zvlášť v každém zařízení**. Nejd�
 
 Obrazovku každého pluginu otevřete jedním z těchto způsobů (karty a zaškrtávací políčko s okem z **AAPS** v3 už nejsou, viz [Co se změnilo v AAPS v4](#v4-changes)):
 
-- **Konfigurace** → klepněte na štítek pluginu pod jeho kategorií, nebo otevřete kategorii a klepněte na **Otevřít plugin**,
+- **Konfigurace** → klepněte na řádek pluginu na kartě jeho kategorie, nebo otevřete kategorii tlačítkem pro přepnutí a klepněte na **Otevřít plugin**,
 - panel **Spravovat** ve spodní navigaci, pro obrazovky, které používáte nejčastěji (Profil, Nastavení inzulínu, Pumpa, Automatizace, Potraviny...),
 - tlačítko [Rychlého spuštění](../DailyLifeWithAaps/QuickLaunch.md), které si sami přidáte,
 - **vyhledávací pole** na hlavní obrazovce.
@@ -69,6 +69,7 @@ Tento modul nelze vypnout, protože je základní součástí **AAPS**.
 Základní informace o tom, co obsahuje váš **profil**, najdete na stránce [Váš profil AAPS](../SettingUpAaps/YourAapsProfile.md).
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Inzulín
 
@@ -343,7 +344,7 @@ Vyberte typ detekce citlivosti. Podrobnosti o jednotlivých variantách si [pře
 Svou citlivost můžete sledovat na hlavní obrazovce v [doplňkovém grafu](#AapsScreens-section-g-additional-graphs): vyberte SENZ% a sledujte bílou křivku. Pozor: aby Detekce citlivosti/[Autosens](#Open-APS-features-autosens) mohla automaticky upravovat množství podaného inzulínu, musíte být v [Cíli 8](#objectives-objective8). Před dosažením tohoto cíle se procento Autosens / čára ve vašem grafu zobrazuje pouze pro informaci.
 
 ### Nastavení absorpce sacharidů
-Pokud používáte Oref1 se **SMB**, musíte změnit **min_5m_carbimpact** na 8. Hodnota se používá jen při výpadcích hodnot z **CGM** nebo když fyzická aktivita „spotřebuje“ celý vzestup glykémie, podle kterého by jinak **AAPS** odečítal COB. V době, kdy nelze [vstřebávání sacharidů](../DailyLifeWithAaps/CobCalculation.md) dynamicky určit podle reakce vaší glykémie, použije pro vaše sacharidy výchozí rychlost vstřebávání. V podstatě jde o bezpečnostní pojistku.
+U pluginu **Sensitivita Oref1** je minimální vliv sacharidů pevné nastavení **SMB min 5m dopad sacharidů** (výchozí hodnota 8). U pluginů **Sensitivita AAPS** a **Sensitivita vážený průměr** ho **AAPS** počítá z každého jídla a z hodnoty **Maximální doba absorpce**. Když změníte plugin citlivosti nebo algoritmus, nemusíte nic měnit ručně. Viz [min_5m_carbimpact](#Preferences-min_5m_carbimpact). V době, kdy nelze [vstřebávání sacharidů](../DailyLifeWithAaps/CobCalculation.md) dynamicky určit podle reakce vaší glykémie, použije pro vaše sacharidy výchozí rychlost vstřebávání. V podstatě jde o bezpečnostní pojistku.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +362,7 @@ Vyberte požadovaný algoritmus APS pro úpravy léčby. Aktuální podrobnosti 
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Experimentální algoritmus pro pokročilé uživatele. Zobrazí se v seznamu až po splnění cílů.
 
-Pokud přecházíte z algoritmu AMA na SMB, musíte _min_5m_carbimpact_ ručně změnit na **8** (výchozí hodnota pro SMB) v [Nastavení → Nastavení absorpce sacharidů](#Preferences-min_5m_carbimpact).
+Při přechodu z algoritmu AMA na SMB nemusíte _min_5m_carbimpact_ měnit ručně: nastavení pro SMB je samostatné a má vlastní výchozí hodnotu **8**. Najdete ho v [Nastavení → Nastavení absorpce sacharidů](#Preferences-min_5m_carbimpact).
 
 ## Smyčka
 

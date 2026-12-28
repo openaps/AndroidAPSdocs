@@ -16,7 +16,7 @@ Statt jedes Mal mehrere Dinge von Hand zu ändern, wenn eine wiederkehrende Situ
 
 - **Profilwechsel** – das Profil wechseln und/oder es prozentual anpassen (z. B. 70 %).
 - **Temporäres Ziel** – ein temporäres Ziel setzen (z. B. *Aktivität*, *Bald essen* oder einen eigenen Wert).
-- **SMB ein/aus** – Super-Mikroboli aktivieren oder deaktivieren, solange die Szene aktiv ist.
+- **SMB ein/aus** — Super-Mikro-Boli ein- oder ausschalten, solange die Szene aktiv ist. Die Szene ändert Deine Einstellung **SMB aktivieren** nicht: Solange sie läuft, entscheidet die Szene. Wenn die Szene endet, gilt wieder die Einstellung.
 - **AAPS-Modus** – den AAPS-Modus ändern (z. B. auf einen vorsichtigeren Modus).
 - **Careportal-Notiz** – ein Ereignis eintragen (z. B. *Bewegung*, *Krankheit*), damit es im Diagramm und in Nightscout erscheint.
 
@@ -63,7 +63,7 @@ Gehe die Schritte mit **Weiter**/**Zurück** durch: *Profilwechsel*, *Temporäre
 
 Jeder Schritt beginnt mit einer kurzen Erklärung, was die Aktion bewirkt. So sehen die Schritte aus, hier mit der Vorlage *Bewegung*:
 
-**Temporäres Ziel** – wähle eine Deiner Vorlagen für temporäre Ziele:
+**Temporäres Ziel** — gib den Zielwert ein. Die Knöpfe **Lade Ziel von** darunter kopieren das Ziel einer Deiner Vorlagen für temporäre Ziele. Die Szene behält ihren eigenen Wert: Wenn Du die Vorlage später änderst, ändert sich die Szene nicht.
 
 ![The Temporary target step](../images/v4/Scenes/scene_editor_step3.png)
 
@@ -126,11 +126,45 @@ Eine Szene ohne Folgeszene fragt nur nach Deiner Bestätigung:
 
 Beim Beenden einer Szene werden ihre Änderungen **rückgängig gemacht** (zum Beispiel der Profilwechsel und das temporäre Ziel, die sie gestartet hat). Der Dialog **Szene beenden** listet auf, was rückgängig gemacht wird, zum Beispiel *Temporäres Ziel beenden*, *Profiländerung rückgängig machen*, *SMB wieder aktivieren* oder *Überschreibung des AAPS-Modus aufheben*. Careportal-Einträge, die die Szene angelegt hat, bleiben bestehen: Der Dialog zeigt dann *Careportal-Einträge werden nicht rückgängig gemacht*. Die Bestätigung fragt *Szene "..." beenden und Änderungen rückgängig machen?* und listet auf, was rückgängig gemacht wird, eine Zeile pro Änderung: zum Beispiel *Temporäres Ziel beenden*, *Profiländerung rückgängig machen*, *SMB wieder aktivieren* oder *Überschreibung des AAPS-Modus aufheben*. Careportal-Notizen bleiben bestehen: Die Liste endet dann mit *Careportal-Einträge werden nicht rückgängig gemacht*. Du erhältst dieselbe Bestätigung, egal ob Du die Szene über den Hinweis auf dem Startbildschirm oder über den Bildschirm Szenen beendest.
 
-Solange eine Szene aktiv ist, tragen Profil und Zielwert auf dem Startbildschirm ein kleines Szenen-Symbol, wenn die Szene sie gesetzt hat. Das Fenster **Szenen** der unteren Navigationsleiste bleibt verfügbar, um eine andere Szene zu starten:
+Solange eine Szene aktiv ist, bleibt das Fenster **Szenen** der unteren Navigationsleiste verfügbar, um eine andere Szene zu starten:
 
 ![The Scenes sheet while a scene is active](../images/v4/Scenes/scenes_sheet_active.png)
 
 Läuft die Dauer von selbst ab, werden die Änderungen sofort rückgängig gemacht, und der Hinweis wechselt zu **Szene beendet** mit einem Knopf **Schließen**. Schließen entfernt nur den Hinweis vom Bildschirm – die Szene selbst ist schon vorbei, deshalb laufen Automatisierungsregeln und eine Folgeszene weiter, ohne darauf zu warten.
+
+(scenes-change-running)=
+### Die laufende Szene ändern
+
+Du musst eine Szene nicht beenden, um sie anzupassen. Solange eine Szene läuft, zeigt eine Karte oben im Fenster **Szenen**, was sie gerade macht: den **Profil-Prozentsatz**, das **Ziel**, **SMB** und die **End**zeit. Um das Fenster zu öffnen, tippe in der unteren Navigationsleiste auf **Szenen** oder tippe auf dem Startbildschirm auf den Szenen-Hinweis.
+
+- Ändere einen Wert mit **−** und **+**. Der Profil-Prozentsatz ändert sich in Schritten von 5. Ein geänderter Wert wird in der Akzentfarbe angezeigt.
+- Tippe auf **Anwenden**. Wie beim Starten einer Szene bekommst Du eine Bestätigung, die die Änderung auflistet, bevor etwas angewendet wird.
+- **Ende** beendet die Szene.
+
+Ein Wert, den die Szene nicht setzt, zeigt, was gerade gilt. Wenn Du ihn änderst, wird er Teil der Szene und endet mit ihr. Eine Szene ohne Ende zeigt *Bis du es beendet hast*: Ihr Ende kann nicht verschoben werden. Das Ändern des Endes sendet nichts Neues an die Pumpe. Eine Folgeszene verschiebt sich mit dem neuen Ende.
+
+(scenes-ongoing)=
+### Die fortlaufende Szene
+
+Wenn keine Szene läuft, heißt die Karte oben im Fenster **Szenen** **Fortlaufend** (*Ändere den Profil-Prozentsatz, das Ziel oder SMB für eine Weile*). Tippe darauf, um sie zu öffnen, stelle die gewünschten Werte und die Endzeit ein und tippe dann auf **Start**. Das startet eine Szene, die nur aus diesen Werten besteht:
+
+- Sie wird nicht in Deiner Liste der Szenen gespeichert.
+- Sie hat immer ein Ende. Die Karte schlägt eine Stunde ab jetzt vor. Verschiebe das Ende nach Bedarf.
+- Sobald sie läuft, verhält sie sich wie jede andere Szene: Du kannst sie über dieselbe Karte ändern oder beenden.
+
+Wegen der fortlaufenden Szene ist der Knopf **Szenen** der unteren Navigationsleiste auch dann da, wenn Du noch keine Szene erstellt hast.
+
+(scenes-locks)=
+### Was Du nicht ändern kannst, solange eine Szene läuft
+
+Eine laufende Szene besitzt das temporäre Ziel und das Profil, damit ihr Ende rückgängig machen kann, was sie gesetzt hat. Solange eine Szene läuft:
+
+- Ein einzelner **Profilwechsel** oder ein einzelnes **temporäres Ziel** wird abgelehnt, mit der Meldung *Szene „…“ wird ausgeführt. Nimm eine Änderung in der Szene vor oder beende die Szene zuerst.* Das gilt genauso für das Smartphone, **AAPSClient**, SMS-Befehle und die Smartwatch. Ändere stattdessen den Wert in der Szene (siehe oben) oder beende die Szene.
+- Auf dem Startbildschirm öffnet ein Tippen auf das Profil oder auf das Ziel das Fenster **Szenen** statt des Bildschirms Profil oder Temporäres Ziel.
+- Ein temporäres Ziel **Hypo** ist immer erlaubt, ebenso sein Beenden. Solange ein temporäres Ziel Hypo läuft, öffnet das Ziel auf dem Startbildschirm wie gewohnt den Bildschirm Temporäres Ziel.
+- Ein Bolus mit einem temporären Ziel *Bald essen* wird trotzdem abgegeben. Nur das temporäre Ziel wird weggelassen, und die Bestätigung meldet *Temp Ziel nicht gesetzt: Szene „…“ wird ausgeführt*.
+- [Autotune](../AdvancedOptions/Autotune.md) behält sein optimiertes Profil, wartet aber mit dem Profilwechsel, bis die Szene beendet ist.
+- Der **AAPS-Modus** und die Einstellung **SMB aktivieren** sind nicht gesperrt. Unter **SMB aktivieren** sagt Dir ein Hinweis, wenn eine Szene über SMB entscheidet, zum Beispiel *Szene Sport schaltet SMB aus. Diese Einstellung gilt erneut, wenn die Szene endet.* Wenn eine Szene SMB ausschaltet, meldet das Loop-Ergebnis *SMB deaktiviert durch Szene …*. Eine Szene kann SMB auch einschalten, aber Deine Ziele (Objectives), Deine Pumpe, der AAPS-Modus und das maximale IOB können SMB trotzdem verbieten.
 
 ---
 
@@ -139,11 +173,14 @@ Läuft die Dauer von selbst ab, werden die Änderungen sofort rückgängig gemac
 Eine Szene muss nicht von Hand gestartet werden – die **Automatisierung** kann das für Dich erledigen. Fügst Du einer Automatisierungsregel eine Aktion hinzu (**Verwalten → Automatisierung**), hat die Auswahl der Aktionen eine Kategorie **Szenen**:
 
 - **Szene ausführen** – aktiviert eine Szene, wenn die Bedingungen der Regel erfüllt sind (zum Beispiel zu einer bestimmten Uhrzeit, wenn Du irgendwo ankommst oder wenn die Glukose eine Schwelle überschreitet).
+- **Szene stoppen** — eine Szene beenden, bevor ihre Dauer abläuft, zum Beispiel wenn Du einen Ort verlässt. Die Aktion beendet die gewählte Szene nur, wenn genau diese Szene gerade läuft, und sie startet die Folgeszene nicht.
 - **Szene aktivieren** / **Szene deaktivieren** – macht eine Szene verfügbar (oder nicht verfügbar), ohne sie zu starten.
 
 ![The “Scenes” actions in the Automation action picker](../images/v4/Scenes/automation_scene_action.png)
 
 Die Automatisierung kann auch **auf eine Szene reagieren**: Die Liste der Bedingungen enthält eine Bedingung **Szene**, sodass eine Regel nur ausgeführt wird, solange eine bestimmte Szene aktiv ist. Zusammen mit der **Aktion am Ende** einer Szene (rückgängig machen, benachrichtigen oder in eine andere Szene übergehen) können Szenen so automatisch starten, aufeinander folgen und enden.
+
+Solange eine Szene läuft, werden die Automatisierungs-Aktionen nicht ausgeführt, die ein temporäres Ziel starten oder stoppen, das Profil wechseln oder den Profil-Prozentsatz ändern, weil diese Werte der Szene gehören. Damit eine Regel von einer Szene zur nächsten wechseln oder nach einer Szene ein temporäres Ziel setzen kann, setze **Szene stoppen** an die erste Stelle in der Liste der Aktionen der Regel — siehe [Die Reihenfolge der Aktionen](#Automations-order-of-actions).
 
 ---
 
@@ -151,7 +188,7 @@ Die Automatisierung kann auch **auf eine Szene reagieren**: Die Liste der Beding
 
 **Die aktive Szene wird auf allen gekoppelten Geräten abgeglichen** – aktivierst Du sie auf einem Smartphone, zeigen die anderen sie auch an.
 
-Ein gekoppelter **Client** (**AAPSClient**) kann eine Szene ebenfalls aktivieren oder beenden: Die Anfrage geht an den **Master**, der die Bestätigung formuliert und die Szene auf seinem eigenen Stand ausführt. Wie das funktioniert, steht unter [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md).
+Ein gekoppelter **Client** (**AAPSClient**) kann eine Szene ebenfalls aktivieren, ändern oder beenden und die fortlaufende Szene starten: Die Anfrage wird an den **Master** gesendet. Er formuliert die Bestätigung und wendet sie auf seinen eigenen Zustand an. Das erfordert die [Rolle](#client-master-control-roles) *Betreuer* oder höher und dieselbe **AAPS**-Version auf beiden Smartphones. Wie das funktioniert, steht unter [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md).
 
 (scenes-from-watch)=
 ### Von einer Wear OS-Smartwatch

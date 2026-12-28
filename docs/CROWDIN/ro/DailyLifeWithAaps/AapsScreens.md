@@ -5,7 +5,9 @@
 :depth: 2
 ```
 
-(the-homescreen)= (AapsScreens-the-homescreen)=
+(the-homescreen)=
+
+(AapsScreens-the-homescreen)=
 
 ## Ecranul principal
 
@@ -19,27 +21,36 @@ Acesta este primul ecran peste care veți da când deschideți **AAPS**, și con
 * **Bara de căutare** găsește setări, dialoguri și documentație: începeți pur și simplu să tastați (vedeți [Căutare globală](../DailyLifeWithAaps/GlobalSearch.md)).
 * Pictograma **Setări** (roată dințată) din dreapta deschide toate [setările](../SettingUpAaps/Preferences.md).
 
-Pe un telefon ținut vertical, bara de sus se afișează când pornește **AAPS**, apoi se ascunde pentru a lăsa mai mult loc pentru glicemie și grafice:
+Bara de sus apare când pornește **AAPS**, apoi se ascunde pentru a lăsa mai mult loc glicemiei și graficelor:
 
 * **Trageți în jos** din partea de sus a ecranului pentru a o afișa din nou, **împingeți în sus** pentru a o ascunde. Bara rămâne afișată cât timp este deschisă o căutare.
-* Cât timp este ascunsă, un mic buton de **meniu** (☰) rămâne în stânga rândului cu versiunea, deasupra cercului glicemiei. Apăsați-l pentru a deschide meniul: bara de sus revine în spatele meniului, astfel încât căutarea și setările sunt acolo când îl închideți.
+* Cât timp este ascunsă, un buton mic de **meniu** (☰) rămâne în stânga pastilei de profil, iar un buton mic de **setări** (roată dințată) în dreapta ei. Apăsați butonul de meniu pentru a deschide meniul: bara de sus revine în spatele meniului, astfel încât căutarea este acolo când îl închideți.
 * Meniul se deschide numai cu butonul de meniu. Glisarea de la marginea stângă a ecranului nu îl deschide, așa că puteți trage graficul înapoi în timp fără să deschideți meniul din greșeală.
 
-Pe un telefon ținut vertical, glicemia, etichetele de lângă ea, cardul de stare [AAPSClient](../RemoteFeatures/AapsClient.md) și [luminile de stare](#aaps-screens-status-lights) rămân în partea de sus a ecranului. Numai graficele se derulează sub ele.
+Pe un telefon ținut vertical, glicemia, valorile de lângă ea, cardul de stare [AAPSClient](../RemoteFeatures/AapsClient.md) și [luminile de stare](#aaps-screens-status-lights) rămân în partea de sus a ecranului. Numai graficele se derulează sub ele.
 
-În modul peisaj sau într-o fereastră mică (ecran împărțit), barele se ascund singure după un timp. Trageți în jos din partea de sus pentru a le afișa sau apăsați micul buton de meniu din stânga sus a coloanei glicemiei.
+În modul peisaj sau într-o fereastră mică (ecran împărțit), bara de sus se ascunde și ea singură după un timp. Trageți în jos în partea de sus a unei coloane pentru a o afișa din nou.
 
 (aaps-screens-profile--target)=
 
 ### Secțiunea B - Blocul de stare
 
+Blocul de stare este partea de sus a ecranului principal:
+
+* **Pastila de profil** din partea de sus arată [modul de funcționare](#AapsScreens-loop-status) și [profilul curent](#aaps-screens-current-profile).
+* **Cercul glicemiei** arată ultima glicemie, cu modul de funcționare desenat în jurul părții lui stângi.
+* Lângă glicemie, **IOB** și **COB** sunt afișate ca numere mari.
+* Sub ele, etichete mai mici arată ce face bucla cu [insulina acum](#aaps-screens-iob-cob-basal-sens), [ținta](#aaps-screens-target) și [sensibilitatea](#aaps-screens-iob-cob-basal-sens).
+
+Pe un ecran îngust sau cu un font de sistem mare, IOB, COB și etichetele se mută sub cercul glicemiei. Etichetele își păstrează întotdeauna textul întreg: când nu încap lângă glicemie, trec pe rândul de sub ea.
+
 #### Valoarea actuală a glicemiei
 
-Ultima citire a glicemiei de la CGM este afișată în cercul mare din stânga, împreună cu diferența față de citirea anterioară (delta) și vechimea citirii.
+Ultima citire a glicemiei de la CGM este afișată în cercul mare din stânga, împreună cu diferența față de citirea anterioară (delta) și vechimea citirii. Când citirea este prea veche, valoarea glicemiei este tăiată cu o linie.
+
+Inelul din jurul valorii arată tendința: se ridică într-un vârf în direcția în care se mișcă glicemia. O creștere sau o scădere rapidă (săgeată dublă sau triplă) este desenată cu două linii.
 
 Când sosește o citire nouă, un inel gri subțire din interiorul inelului glicemiei crește în sensul acelor de ceasornic, pornind de sus, cât timp **AAPS** calculează. Când inelul este complet, IOB, COB și predicțiile sunt actualizate cu această citire.
-
-Etichetele de lângă cercul glicemiei nu au fundal colorat: starea este arătată de pictogramă și de text. O etichetă cu o oră de sfârșit (un mod de funcționare temporar, o schimbare de profil, o țintă temporară, o bazală temporară) primește o bandă ștearsă, iar o nuanță mai închisă crește peste ea pe măsură ce trece timpul, ca o bară de progres. Numai o problemă este afișată pe fundal colorat: lipsa profilului, o buclă suspendată sau o pompă deconectată.
 
 Culoarea valorii glicemiei indică starea curentă în raport cu [intervalul](#Preferences-range-for-visualization) definit.
 
@@ -49,24 +60,47 @@ Culoarea valorii glicemiei indică starea curentă în raport cu [intervalul](#P
 
 ![Cercul glicemiei în interval, verde](../images/main/Home_Delta.png) ![Cercul glicemiei peste interval, galben](../images/main/Home_Delta_high.png) ![Cercul glicemiei sub interval, roșu](../images/main/Home_Delta_low.png)
 
-(loop-status)= (AapsScreens-loop-status)=
+(loop-status)=
+
+(AapsScreens-loop-status)=
 
 #### Stare buclă
 
 ![Stare buclă](../images/main/main_loop_status.png)
 
-Lângă cercul glicemiei, o pictogramă arată modul de funcționare al buclei (de sus în jos în imagine):
+Modul de funcționare al buclei este afișat în două locuri:
 
-1. Cerc verde = [buclă închisă](#KeyAapsFeatures-ClosedLoop), bucla funcționează
-2. Cerc violet cu linie punctată = [suspendare la glicemie scăzută (LGS)](#KeyAapsFeatures-LGS)
-3. Cerc albastru cu linie punctată = [buclă deschisă](#KeyAapsFeatures-OpenLoop)
-4. Cerc roșu cu cruce = buclă dezactivată (nu funcționează permanent)
-5. Pictogramă roșie de pauză = buclă suspendată (oprită temporar, dar se administrează insulină bazală) - timpul rămas este afișat lângă pictogramă
-6. Cerc gri cu ștecher = pompă deconectată (temporar nu se administrează deloc insulină) - timpul rămas este afișat lângă pictogramă
+* **În jurul cercului glicemiei**: o săgeată din liniuțe urcă pe partea stângă a cercului, în culoarea modului. Când bucla nu funcționează (suspendată, deconectată sau dezactivată), un semn de pauză înlocuiește vârful săgeții. Cât timp **AAPS** calculează după o citire nouă, o lumină se mișcă de-a lungul săgeții.
+* **La începutul pastilei de profil**: în [buclă închisă](#KeyAapsFeatures-ClosedLoop) pastila nu arată nimic altceva decât profilul dumneavoastră, deoarece cercul glicemiei arată deja bucla. În orice alt mod vedeți numele modului, timpul rămas, dacă are unul, și o insignă de [scenariu](../DailyLifeWithAaps/Scenes.md), dacă modul a fost pornit de un scenariu. O buclă suspendată sau o pompă deconectată este afișată pe un fundal colorat.
 
-Când [SMB](#Open-APS-features-super-micro-bolus-smb) este activ, un mic triunghi albastru este desenat în colțul pictogramei modului de funcționare.
+Culorile modurilor de funcționare:
 
-Apăsați pictograma pentru a deschide dialogul Buclă. Conținutul dialogului depinde de starea curentă:
+1. Verde = [buclă închisă](#KeyAapsFeatures-ClosedLoop), bucla funcționează
+2. Violet = [suspendare la glicemie scăzută (LGS)](#KeyAapsFeatures-LGS)
+3. Albastru = [buclă deschisă](#KeyAapsFeatures-OpenLoop)
+4. Roșu = buclă dezactivată (nu funcționează permanent)
+5. Roșu, cu un semn de pauză = buclă suspendată (întreruptă temporar, dar insulina bazală va fi administrată) - timpul rămas este afișat în pastilă
+6. Gri, cu un semn de pauză = pompă deconectată (temporar nu se administrează deloc insulină) - timpul rămas este afișat în pastilă
+
+(aaps-screens-smb-triangle)=
+
+{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Este același triunghi ca al SMB-urilor din grafic:
+
+* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
+* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
+* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+
+The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+
+* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
+* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
+* your glucose is low, or the prediction goes too low
+* your glucose rises very fast, by more than 20% of its value in 5 minutes
+* an objective is not reached yet, or the pump cannot give SMBs
+
+The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+
+Apăsați **cercul glicemiei** sau modul de funcționare de la începutul pastilei pentru a deschide dialogul Buclă. Conținutul dialogului depinde de starea curentă:
 
 * Cât timp bucla **funcționează** (închisă, deschisă sau LGS), puteți schimba modul de funcționare (Buclă închisă, Suspendare la glicemie scăzută, Buclă deschisă sau Dezactivați bucla), puteți **suspenda** bucla sau puteți **deconecta** pompa pentru o durată aleasă.
 * Cât timp bucla este **dezactivată**, o puteți activa din nou selectând un mod de funcționare sau puteți deconecta pompa.
@@ -109,41 +143,47 @@ Buclă dezactivată:
 
 ![Ecranul principal cu bucla dezactivată](../images/main/main_screen_loop_disabled.png)
 
-Buclă suspendată - timpul rămas este afișat lângă pictogramă:
+Buclă suspendată — timpul rămas este afișat în pastilă:
 
 ![Ecranul principal cu bucla suspendată](../images/main/main_screen_loop_suspended.png)
 
-Pompă deconectată - timpul rămas este afișat lângă pictogramă. Butoanele pentru tratamente rămân în bara QuickLaunch, astfel încât puteți înregistra în continuare insulina administrată cu stiloul sau carbohidrații:
+Pompă deconectată — timpul rămas este afișat în pastilă. Butoanele pentru tratamente rămân în bara QuickLaunch, astfel încât puteți înregistra în continuare insulina administrată cu stiloul sau carbohidrații:
 
 ![Ecranul principal cu pompa deconectată](../images/main/main_screen_pump_disconnected.png)
 
 După fiecare selecție este necesară o validare.
 
-```{admonition} Alarmă: pompa nu a acceptat bazala temporară zero :class: warning Cât timp pompa este deconectată, **AAPS** menține o bazală temporară zero pe pompă și o setează din nou dacă lipsește. Dacă aceasta tot nu reușește după 10 minute, **AAPS** declanșează o alarmă urgentă: *„Pompa nu a acceptat bazala temporară zero. Este posibil să administreze încă insulină bazală. Verificați pompa.”* Alarma se repetă la fiecare 15 minute până când bazala temporară zero este setată sau deconectarea se încheie. Dacă o vedeți, verificați pompa: este posibil să administreze insulină bazală, deși **AAPS** o arată ca fiind deconectată.
+```{warning}
+**Alarmă: pompa nu a acceptat bazala temporară zero**
 
-    <br />Notă: modurile oferite depind de progresul dumneavoastră în [Obiective](../SettingUpAaps/CompletingTheObjectives.md) - Buclă închisă și Suspendare la glicemie scăzută devin disponibile pe măsură ce le îndepliniți.
-    
-    (aaps-screens-bg-warning-sign)=
-    #### Semnul de avertizare pentru glicemie
-    
-    Dacă **AAPS** detectează o problemă cu citirile glicemiei primite, în bara de jos a ecranului principal apare o scurtătură către sursa glicemiei dumneavoastră (care poartă numele ei, de exemplu **Glicemie xDrip+**), cu o insignă roșie de avertizare. Apăsați-o pentru a deschide [ecranul sursei glicemiei](#aaps-screens-bg-source).
-    
-    ##### Date duplicate de glicemie
-    
-    Semnul roșu de avertizare vă anunță să acționați imediat: primiți **date duplicate de glicemie**, ceea ce împiedică bucla să lucreze corect. **AAPS** nu poate calcula în mod fiabil tendința glicemiei din citiri duplicate, așa că oprește corecțiile.
-    
-    Dacă bucla dumneavoastră era închisă, **AAPS** o comută în modul [Suspendare la glicemie scăzută (LGS)](#KeyAapsFeatures-LGS): pictograma buclei devine violet.
-    
-      ![Date duplicate de glicemie: pictograma buclei LGS și scurtătura sursei glicemiei cu o insignă roșie de avertizare](../images/bg_warn_red.png)
-    
-    Apăsați pictograma buclei: cardul **Constrângeri** din partea de sus vă spune motivul: „BgQualityCheck: Modul Suspendare la glicemie scăzută din cauza valorilor dublate în sursa de glicemie”.
-    
-      ![Dialogul modului de funcționare: LGS din cauza valorilor dublate](../images/main/bg_doubled_constraint.png)
-    
-    ```{admonition} Bucla dumneavoastră funcționează în modul Suspendare la glicemie scăzută
-    :class: note
-    Bucla dumneavoastră continuă să funcționeze, dar numai pentru a vă proteja împotriva hipoglicemiei: **AAPS** poate în continuare să reducă sau să suspende bazala și nu va administra nicio insulină de corecție până când nu rezolvați această problemă!
-    
+Cât timp pompa este deconectată, **AAPS** menține o bazală temporară zero pe pompă și o setează din nou dacă lipsește. Dacă aceasta tot nu reușește după 10 minute, **AAPS** declanșează o alarmă urgentă: *„Pompa nu a acceptat bazala temporară zero. Este posibil să administreze încă insulină bazală. Verificați pompa.”* Alarma se repetă la fiecare 15 minute până când bazala temporară zero este setată sau deconectarea se încheie. Dacă o vedeți, verificați pompa: este posibil să administreze insulină bazală, deși **AAPS** o arată ca fiind deconectată.
+```
+
+Notă: modurile oferite depind de progresul dumneavoastră în [Obiective](../SettingUpAaps/CompletingTheObjectives.md) - Buclă închisă și Suspendare la glicemie scăzută devin disponibile pe măsură ce le îndepliniți.
+
+(aaps-screens-bg-warning-sign)=
+
+#### Semnul de avertizare pentru glicemie
+
+Dacă **AAPS** detectează o problemă cu citirile glicemiei primite, în bara de jos a ecranului principal apare o scurtătură către sursa glicemiei dumneavoastră (care poartă numele ei, de exemplu **Glicemie xDrip+**), cu o insignă roșie de avertizare. Apăsați-o pentru a deschide [ecranul sursei glicemiei](#aaps-screens-bg-source).
+
+##### Date duplicate de glicemie
+
+Semnul roșu de avertizare vă anunță să acționați imediat: primiți **date duplicate de glicemie**, ceea ce împiedică bucla să lucreze corect. **AAPS** nu poate calcula în mod fiabil tendința glicemiei din citiri duplicate, așa că oprește corecțiile.
+
+Dacă bucla dumneavoastră era închisă, **AAPS** o trece în modul [Suspendare la glicemie scăzută (LGS)](#KeyAapsFeatures-LGS): săgeata din jurul cercului glicemiei devine violet, iar pastila afișează **LGS**.
+
+![Date de glicemie duplicate: pictograma buclei LGS și scurtătura sursei de glicemie cu o insignă roșie de avertizare](../images/bg_warn_red.png)
+
+Apăsați cercul glicemiei: cardul **Constrângeri** din partea de sus vă spune de ce: „BgQualityCheck: Modul Suspendare la glicemie scăzută din cauza valorilor dublate în sursa de glicemie”.
+
+![Dialogul modului de funcționare: LGS din cauza valorilor dublate](../images/main/bg_doubled_constraint.png)
+
+```{note}
+**Bucla dumneavoastră funcționează în modul Suspendare la glicemie scăzută**
+
+Bucla dumneavoastră continuă să funcționeze, dar numai pentru a vă proteja împotriva hipoglicemiei: **AAPS** poate în continuare să reducă sau să suspende bazala și nu va administra nicio insulină de corecție până când nu rezolvați această problemă!
+```
 
 Trebuie să aflați de ce primiți glicemii duplicat:
 
@@ -161,9 +201,11 @@ Cu toate acestea, atunci când există multe duplicate, ar putea fi mai ușor s�
 * resetați baza de date în meniul de întreținere și
 * [importați setările](../Maintenance/ExportImportSettings.md) din nou
 
-    {admonition} Reveniți chiar dumneavoastră la Buclă închisă
-    :class: important
-    **AAPS** nu revine singur la **Buclă închisă** după ce duplicatele au dispărut. Apăsați pictograma buclei pe ecranul principal și selectați din nou **Buclă închisă**.
+```{important}
+**Reveniți chiar dumneavoastră la Buclă închisă**
+
+**AAPS** nu revine singur la **Buclă închisă** după ce duplicatele au dispărut. Apăsați cercul glicemiei de pe ecranul principal și selectați din nou **Buclă închisă**.
+```
 
 ##### Date plate de glicemie
 
@@ -173,30 +215,36 @@ Pentru unele surse de glicemie (Libre 1, AiDEX, Glutec, Medtronic și surse care
 
 Când citirile sosesc la intervale neregulate sau unele lipsesc, **AAPS** recalculează valori la 5 minute din citirile pe care le are. Acest lucru se întâmplă, de exemplu, după schimbarea senzorului sau la senzorii Libre, a căror sincronizare întârzie cu un minut sau două la fiecare câteva ore. Bucla continuă să funcționeze și nu trebuie să faceți nimic. **AAPS** 4 nu mai afișează un semn galben de avertizare pentru aceasta.
 
+(aaps-screens-current-profile)=
+
 #### Profil curent
 
-Profilul curent este afișat lângă pictograma stea.
+Profilul curent este afișat în pastila din partea de sus, lângă pictograma stea.
 
-Apăsați numele profilului pentru a deschide [ecranul Profil](#aaps-screens-profile), unde puteți vedea detaliile profilului și [puteți comuta între diferite profiluri](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md).
+Apăsați numele profilului pentru a deschide [ecranul Profil](#aaps-screens-profile), unde puteți vedea detaliile profilului și [puteți comuta între diferite profiluri](../DailyLifeWithAaps/ProfileSwitch-ProfilePercentage.md). Cât timp rulează un [scenariu](../DailyLifeWithAaps/Scenes.md), apăsarea deschide în schimb foaia **Scenarii**, unde schimbați procentajul de profil al scenariului (vedeți [Schimbarea scenariului care rulează](#scenes-change-running)).
 
 Pentru a **schimba procentajul profilului** (și durata acestuia), apăsați numele profilului, apoi apăsați butonul rotund **▶** (Activați) din dreapta jos al ecranului Profil. În **AAPS** 3.x acest ecran se deschidea printr-o apăsare lungă pe numele profilului; în **AAPS** 4 o apăsare lungă nu face nimic. Pas cu pas: [Schimbarea procentajului profilului](#ProfileSwitch-change-percentage).
 
 ![Profil cu o schimbare de profil activă](../images/main/main_profile_switch.png)
 
 1. Afișaj normal cu activare standard a profilului.
-2. Schimbare de profil cu un procentaj specific de 90% și o durată rămasă de 9 minute — pictograma stea devine galbenă cât timp rulează o schimbare temporară de profil, iar o nuanță mai închisă crește peste etichetă pe măsură ce trece timpul.
+2. Schimbare de profil cu un procentaj specific de 90% și o durată rămasă de 9 minute — steaua și numele profilului devin galbene cât timp este activă o schimbare temporară de profil, iar o nuanță mai închisă crește peste pastilă pe măsură ce timpul trece.
 3. Schimbare de profil cu o decalare de timp de 1 oră și o durată rămasă de 9 minute.
+
+(aaps-screens-target)=
 
 #### Țintă
 
 ![Durata rămasă pentru ținta temporară](../images/main/main_temp_target.png)
 
-Glicemia țintă curentă este afișată sub numele profilului.
+Ținta curentă a glicemiei este afișată în eticheta țintei, sub IOB și COB.
 
-Apăsați scurt ținta pentru a deschide ecranul **[Țintă temporară](../DailyLifeWithAaps/TempTargets.md)**.
+Apăsați eticheta țintei pentru a deschide ecranul **[Țintă temporară](../DailyLifeWithAaps/TempTargets.md)**. Cât timp rulează un [scenariu](../DailyLifeWithAaps/Scenes.md), apăsarea deschide în schimb foaia **Scenarii**, unde schimbați ținta scenariului (vedeți [Schimbarea scenariului care rulează](#scenes-change-running)).
 
 1. Afișare normală: intervalul țintă definit în profilul dumneavoastră.
 2. Dacă este setată o țintă temporară, eticheta afișează pictograma presetării folosite, în culoarea ei, și timpul rămas în minute, între paranteze.
+
+Etichetele nu au fundal colorat. Eticheta țintei temporare primește o bandă ștearsă cât timp este activă o țintă temporară, iar o nuanță mai închisă crește peste ea pe măsură ce timpul trece, ca o bară de progres.
 
 (AapsScreens-visualization-of-dynamic-target-adjustment)=
 
@@ -217,19 +265,21 @@ Dacă **AAPS** detectează rezistență sau sensibilitate, ținta se va schimba 
 
 ![IOB, COB, bazală și sensibilitate](../images/main/main_iob_cob_basal_sensitivity.png)
 
-1. **Seringă**: insulină activă (IOB) - cantitatea de insulină activă din corpul dumneavoastră  
-    Cifra insulinei active ar fi zero dacă ar funcționa doar bazala standard și nu ar mai rămâne insulină din bolusuri anterioare. 
+1. **IOB**: insulina la bord - cantitatea de insulină activă din corpul dumneavoastră, afișată ca un număr mare lângă glicemie  
+    Valoarea insulinei la bord ar fi zero dacă ar funcționa doar bazala dumneavoastră standard și nu ar mai rămâne insulină din bolusurile anterioare. 
     * IOB poate fi negativ dacă s-au înregistrat recent perioade de bazală redusă.
-    * Apăsați eticheta pentru a vedea împărțirea între insulina de bolus și cea bazală (primul dialog din imagine - aici cu un IOB negativ după o perioadă de bazală redusă)
-2. **Spic**: [carbohidrați la bord (COB)](../DailyLifeWithAaps/CobCalculation.md) - carbohidrații mâncați anterior care nu au fost încă absorbiți
-3. Eticheta **bazalei temporare** afișează bazala pe care **AAPS** o administrează acum: doar pictograma ei când rulează bazala din profil sau un procent din bazala profilului dumneavoastră (de exemplu **140%**) cât timp este activă o rată bazală temporară
-4. **Rândul de procente** arată sensibilitatea curentă ([Autosens](#Open-APS-features-autosens) / [DynamicISF](../DailyLifeWithAaps/DynamicISF.md)). Când bucla modifică ISF-ul dumneavoastră, rândul arată și ISF-ul din profil, o săgeată și ISF-ul pe care îl folosește acum bucla, de exemplu „80% 2,0 ↗ 2,5”. Apăsați-l pentru a vedea valoarea Autosens și ISF-ul efectiv (al doilea dialog din imagine). Dacă bucla lucrează cu o valoare diferită de ultimul rezultat Autosens (de exemplu, pentru că o țintă temporară schimbă sensibilitatea dumneavoastră), dialogul arată și acea valoare ca **Autosens în algoritm**. Când Autosens este dezactivat, bucla păstrează ISF-ul din profilul dumneavoastră și nu este afișat niciun ISF efectiv.
+    * Apăsați IOB pentru a vedea împărțirea între insulina din bolus și cea bazală (primul dialog din imagine — aici cu un IOB negativ după o perioadă de bazală redusă)
+2. **COB**: [carbohidrați la bord](../DailyLifeWithAaps/CobCalculation.md) - carbohidrații pe care i-ați mâncat mai devreme și care nu au fost încă absorbiți, afișați ca un număr mare lângă IOB 
+    * Carbohidrații pe care i-ați introdus pentru o oră ulterioară nu sunt încă numărați în COB. Ei sunt afișați în locul numelui COB, de exemplu **50 g mai târziu**.
+    * **absorbție lentă** sub valoarea COB înseamnă că, timp de mai mult de un sfert din ultima oră, carbohidrații dumneavoastră au fost absorbiți mai lent decât se așteaptă **AAPS**, deci COB poate fi prea mare. Este aceeași regulă ca la [avertismentul calculatorului de bolus](#AapsScreens-wrong-cob-detection).
+3. Eticheta **insulina acum** arată ce face bucla cu insulina acum: o pictogramă mică, bazala temporară ca procent din bazala profilului dumneavoastră (**100%** când funcționează bazala din profil) și SMB-ul administrat la ultima rulare a buclei, de exemplu **0% +0,4 U**. Pictograma este o mică zonă IOB cu o săgeată lângă ea. Când bucla adaugă insulină (mai multă bazală sau un SMB), zona urcă și săgeata arată în **sus**. Când bucla scoate insulină (mai puțină bazală), zona coboară și săgeata arată în **jos**. Fără nicio schimbare, zona este plată și ștearsă, iar un semn egal înlocuiește săgeata.
+4. Eticheta de **sensibilitate** arată în cuvinte rezultatul [Autosens](#Open-APS-features-autosens): **Rezistent +5%** când insulina acționează mai slab decât se așteaptă profilul dumneavoastră (bucla folosește mai multă), **Sensibil –10%** când acționează mai puternic (bucla folosește mai puțină), **Normal** când este la mai puțin de 5% distanță de profilul dumneavoastră și **Oprit** când Autosens este oprit sau nu are încă un rezultat. Apăsați-o pentru detalii (al doilea dialog din imagine): dialogul începe cu o propoziție simplă, de exemplu *Insulina acționează cu 5% mai slab decât se așteaptă profilul dumneavoastră. Bucla folosește cu aproximativ 5% mai mult.*, apoi arată valoarea Autosens, ISF-ul din profil și ISF-ul efectiv. Cu [DynamicISF](../DailyLifeWithAaps/DynamicISF.md) vă amintește că ISF-ul folosit se schimbă și odată cu glicemia dumneavoastră. Dacă bucla lucrează cu o valoare diferită de ultimul rezultat Autosens (de exemplu, pentru că o țintă temporară schimbă sensibilitatea dumneavoastră), dialogul arată și acea valoare ca **Autosens în algoritm**.
 
-Dialogul IOB, deschis prin apăsarea etichetei IOB:
+Dialogul IOB, deschis prin apăsarea IOB:
 
 ![Dialogul IOB cu IOB de bolus și IOB bazal](../images/main/main_chip_iob.png)
 
-Apăsați eticheta bazalei temporare pentru a vedea rata bazală temporară care rulează, când a început și de cât timp rulează:
+Apăsați eticheta insulina acum pentru a vedea rata bazală temporară care funcționează, când a început și de cât timp funcționează:
 
 ![Dialogul Bazală temporară](../images/main/main_chip_temp_basal.png)
 
@@ -237,9 +287,9 @@ Apăsați eticheta bazalei temporare pentru a vedea rata bazală temporară care
 
 #### Carbohidrați necesari
 
-![Carbohidrați necesari afișați în eticheta COB](../images/main/main_screen_carbs_required.png)
+![Carbohidrați necesari afișați deasupra valorii COB](../images/main/main_screen_carbs_required.png)
 
-Sunt oferite sugestii pentru carbohidrați atunci când designul de referință detectează că este nevoie de carbohidrați.
+Sunt oferite sugestii pentru carbohidrați atunci când designul de referință detectează că este nevoie de carbohidrați. Cantitatea, de exemplu **Necesar: 45 g**, ia locul numelui COB deasupra valorii COB. Dacă ați introdus și carbohidrați pentru o oră ulterioară, sunt afișați carbohidrații necesari, deoarece ei sunt ceea ce trebuie făcut acum.
 
 Acesta este momentul în care algoritmul oref crede că nu te poate salva cu o bazală temporară zero și vei avea nevoie de carbohidrați pentru ca soluție.
 
@@ -292,14 +342,15 @@ Graficul indică glicemia dumneavoastră așa cum este citită de la senzorul du
 
 Folosiți gesturile de derulare și de ciupire pentru mărire (pinch-zoom) pe grafic pentru a schimba intervalul de timp vizibil.
 
-Marcajele **HIPO** și **HIPER** ale [intervalului pentru vizualizare](#Preferences-range-for-visualization) sunt benzi de un roșu și un galben pal. Grila este desenată cu puncte șterse.
+Zona verde arată [intervalul dumneavoastră pentru vizualizare](#Preferences-range-for-visualization), între marcajele HIPO și HIPER. Grila este desenată cu puncte șterse. O valoare a glicemiei desenată ca un inel, nu ca un punct plin, este o estimare pe care **AAPS** a adăugat-o pentru a umple un gol între două citiri; culoarea ei arată în continuare dacă este scăzută, în interval sau ridicată.
 
 Aceste informații sunt, de asemenea, prezentate în acest grafic:
 
-* Bazală: desenată în partea de jos a graficului, sub banda HIPO (vedeți [Bazale](#aaps-screens-basals) mai jos)
+* Bazală: desenată în partea de jos a graficului, sub marcajul HIPO (vedeți [Bazale](#aaps-screens-basals) mai jos)
 * Bolusuri manuale: triunghi albastru chiar deasupra curbei glicemiei, cu vârful în jos spre citirea din acel moment, cu cantitatea de insulină
 * Intrări de carbohidrați: triunghi portocaliu chiar sub curba glicemiei, cu vârful în sus spre citire, cu cantitatea de carbohidrați. O masă introdusă împreună cu bolusul ei arată ca un singur marcaj, tăiat de citire.
 * Triunghiurile au trei mărimi (mic, mediu, mare), în funcție de cantitate comparativ cu cea mai mare din ziua respectivă. Dacă nu există nicio citire a glicemiei la acel moment (pauză a senzorului), triunghiul este desenat în partea de jos a graficului.
+* Cantitatea unui bolus este scrisă deasupra triunghiului său, iar cantitatea de carbohidrați sub triunghiul lor. Când marcajele sunt prea apropiate, o cantitate poate fi omisă: apăsați lung graficul pentru a o vedea.
 * [SMB-uri](#Open-APS-features-super-micro-bolus-smb): triunghiuri mici, de un albastru mai pal, așezate pe marginea de jos a graficului, cu vârful în sus
 * Verificări ale glicemiei și calibrări: desenate la propria valoare măsurată, cu valoarea lor și o linie punctată până la curba senzorului, ca să le puteți compara
 * Ținta definită în profil sau modificată de o țintă temporară: bandă gri pal
@@ -309,7 +360,8 @@ O fâșie subțire deasupra graficului glicemiei arată:
 
 * Stare buclă: o culoare deschisă când [modul de funcționare](#AapsScreens-loop-status) este altul decât bucla închisă: albastru = buclă deschisă, violet = LGS, roșu = buclă dezactivată, galben = buclă suspendată, gri = pompă deconectată, portocaliu = superbolus. Istoricul acestor schimbări este listat în [Mod de funcționare](#AapsScreens-running-mode)
 * Evenimente precum anunțuri, activitate fizică sau note, ca pictograme gri. Pictogramele care s-ar suprapune devin o singură pictogramă cu numărul de evenimente. Apăsați o pictogramă sau o culoare pentru a vedea ce este.
-* Puncte de-a lungul părții de jos a fâșiei acolo unde **AAPS** a trebuit să estimeze absorbția carbohidraților (COB failover, vedeți [Calcul COB](../DailyLifeWithAaps/CobCalculation.md))
+
+Punctele care arată unde **AAPS** a trebuit să estimeze absorbția carbohidraților (soluția de rezervă COB, vedeți [Calcul COB](../DailyLifeWithAaps/CobCalculation.md)) se află pe linia COB a graficului COB.
 
 Apăsați o **verificare a glicemiei** din grafic pentru a vedea valoarea ei și nota ei, dacă ați scris una.
 
@@ -411,7 +463,7 @@ Pentru exemple detaliate ale acestei logici de decizie, cu capturi de ecran real
 
 #### Bazale
 
-Bazala este desenată în partea de jos a graficului glicemiei, într-un albastru mai pal, astfel încât să rămână sub banda HIPO: cea mai mare bazală vizibilă ajunge puțin peste jumătatea marcajului HIPO.
+Bazala este desenată în partea de jos a graficului glicemiei, într-un albastru mai pal, astfel încât să rămână sub marcajul HIPO: cea mai mare bazală vizibilă ajunge puțin peste jumătatea marcajului HIPO.
 
 Linia **albastră continuă** afișează administrarea bazală a pompei și reflectă administrarea efectivă de-a lungul timpului. Zona de sub ea este umplută ușor.
 
@@ -423,7 +475,9 @@ Linia **galbenă subțire** arată activitatea Insulinei.
 
 Se bazează pe scăderea așteptată a glicemiei produsă de insulina din organism, dacă nu ar exista alți factori (cum ar fi carbohidrații).
 
-(AapsScreens-section-g-additional-graphs)= (aaps-screens-additional-graphs)=
+(AapsScreens-section-g-additional-graphs)=
+
+(aaps-screens-additional-graphs)=
 
 ### Secțiunea E - Grafice suplimentare
 
@@ -575,7 +629,7 @@ Bara de navigare de jos oferă acces la:
     
     ![Foaia Tratamente](../images/v4/Screens/treatments_sheet.png)
 
-* **Scenarii** - afișat numai când aveți cel puțin un [scenariu](../DailyLifeWithAaps/Scenes.md) sau o regulă **Automatizare** marcată ca **Acțiunea utilizatorului**. Deschide o foaie din care le puteți porni; elementele care nu pot porni acum sunt estompate, cu motivul afișat. **Creionul** din partea de sus a foii deschide **Gestionați → Scenarii**.
+* **Scenarii** — deschide o foaie cu scenariul care rulează sau cu [scenariul În desfășurare](#scenes-ongoing) în partea de sus, apoi [scenariile](../DailyLifeWithAaps/Scenes.md) dumneavoastră și regulile de **Automatizare** marcate ca **Acțiunea utilizatorului**. Le porniți de aici; elementele care nu pot porni chiar acum sunt estompate, cu motivul afișat. **Creionul** din partea de sus a foii deschide **Gestionați → Scenarii**.
 
 * **Gestionați** - centrul pentru tot ce gestionați în **AAPS**: Profil, Setări insulină, Țintă temporară, Asistent Rapid, Scenarii, Automatizare, Mâncare, Rotație loc, Pompă și Clienți autorizați. Sub acestea se află acțiuni pentru dispozitive și bazală, precum Inserare senzor și Bazală temporară. Unele elemente apar numai când se aplică configurației dumneavoastră - de exemplu, Amorsare/Umplere și schimbarea bateriei depind de pompa dumneavoastră, iar Bazală temporară, Bolus extins și intrările Careportal sunt ascunse în [Modul simplu](#preferences-simple-mode):
     
@@ -593,11 +647,11 @@ Deasupra barei de jos, în dreapta, poate apărea un **balon de notificări**. A
 
 Apăsați balonul pentru a deschide panoul **Notificare**. Fiecare mesaj arată ora la care a fost generat. Apăsați **Renunțați** sub un mesaj pentru a-l elimina; unele mesaje au în loc un alt buton, care vă duce la setarea care necesită atenția dumneavoastră.
 
-![Panoul de notificări cu un mesaj și butonul lui Renunțați](../images/main/notification_panel.png)
+![Panoul de notificări cu un mesaj și butonul lui Renunțați](../images/main/main_notification_panel.png)
 
-![Panoul de notificări](../images/main/main_notification_panel.png)
+(bolus-wizard)=
 
-(bolus-wizard)= (aaps-screens-bolus-wizard)=
+(aaps-screens-bolus-wizard)=
 
 ## Asistent bolusare
 

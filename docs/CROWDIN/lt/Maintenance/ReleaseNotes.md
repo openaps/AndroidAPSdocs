@@ -71,6 +71,15 @@ Išleidimo data: XX-12-2026
 Pagrindinis telefonas nebepriima terapijos įrašų, laikinų tikslų, profilio pakeitimų ar veikimo režimo pakeitimų, įvestų Nightscout svetainėje ar kitose programėlėse. Norėdami atlikti pakeitimus iš kito telefono, naudokite susietą [AAPSClient](../RemoteFeatures/ClientMasterControl.md) ir pagrindiniame telefone įjunkite **Leisti valdyti iš kliento**.
 ```
 
+**Naujienos**
+
+- Wear OS 6 @olorinmaia @t1dude:
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
+  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+
 **Pakeista**
 
 - Nightscout @MilosKozak:
@@ -84,11 +93,25 @@ Pagrindinis telefonas nebepriima terapijos įrašų, laikinų tikslų, profilio 
 - Maistas @MilosKozak:
   - Maisto produktas, pridėtas arba pakeistas Nightscout, patenka į AAPS be pilnos sinchronizacijos (#5675)
   - Pagrindinis telefonas įkelia savo maisto pakeitimus į Nightscout. Susietas AAPSClient, kurio vaidmuo „Prižiūrintis asmuo“, keičia maistą per pagrindinį telefoną ([Maistas bendrinamas per Nightscout](#v4changes-food-sync))
-- [Scenarijai](../DailyLifeWithAaps/Scenes.md): veikiančio scenarijaus profilio procentas keičiamas žingsniais po 5 @MilosKozak
+- [Scenarijai](../DailyLifeWithAaps/Scenes.md) @MilosKozak:
+  - Veikiančiam scenarijui priklauso laikinas tikslas ir profilis: jų negalima keisti už scenarijaus ribų, išskyrus laikiną tikslą „Hipo“ ([Ko negalima keisti, kol veikia scenarijus](#scenes-locks))
+  - Veikiantį scenarijų galima keisti, kol jis veikia; jo profilio procentas keičiasi žingsniais po 5 ([Veikiančio scenarijaus keitimas](#scenes-change-running))
+  - Kortelė **Vienkartinis** paleidžia scenarijų iš reikšmių, kurias nustatote tam tikram laikui, ir neišsaugo jo jūsų scenarijų sąraše ([Vienkartinis scenarijus](#scenes-ongoing))
+  - Scenarijus išlaiko savo tikslo reikšmę. **Įkelti tikslą iš** nukopijuoja laikino tikslo ruošinio tikslą
+- [Automatizacija](../DailyLifeWithAaps/Automations.md): naujas veiksmas **Sustabdyti scenarijų** @olorinmaia
+- Pagrindinis ekranas @MilosKozak:
+  - Naujas būsenos blokas: veikimo režimas piešiamas aplink KG apskritimą, o ženkleliai rodo, ką ciklas dabar daro su insulinu, ir jautrumą žodžiais ([Būsenos blokas](#aaps-screens-profile--target))
+  - Viršutinė juosta pasislepia visuose išdėstymuose. Šalia profilio juostelės lieka meniu mygtukas ir nustatymų mygtukas
+  - [Valdikliai](../DailyLifeWithAaps/Widgets.md) **AAPS valdiklis** ir **AAPS gliukozės apskritimas** atrodo kaip pagrindinio ekrano būsenos blokas
+- [Konfigūracija](#configuration-v4): viena kortelė kiekvienai kategorijai. Bakstelėjus įskiepį, jis atidaromas, o keitimo mygtukas jį pakeičia @MilosKozak
+- Nustatymai: juosta praneša, kai paprastasis režimas slepia nustatymus ([Paprastasis režimas](#preferences-simple-mode)) @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md): susiejant AAPS tikrina pompos serijos numerį ir programinės įrangos versiją @MilosKozak
+- Nustatymų eksportavimas per [automatizaciją](../DailyLifeWithAaps/Automations.md): veiksmas laukia įkėlimo į debesį ir nepavyksta, kai nepavyksta pasirinkta vieta @MilosKozak
+- Profilio pagalbininkas: nurodžius vyresnį nei 18 metų amžių, naudojamas 18 metų profilis (#5689) @MilosKozak
 
 **Prisidėjo**
 
-@MilosKozak
+@MilosKozak @olorinmaia @t1dude
 
 Visas pakeitimų sąrašas: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 
@@ -720,7 +743,9 @@ Išleidimo data: 23-10-2023
 - testų sutvarkymas @ryanhaining @MilosKozak
 - daugiau kaip 110 tūkst. naujų kodo eilučių, pakeista 240 tūkst. eilučių, pakeisti 6884 failai
 
-(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)= **Svarbios pastabos apie v3 ir v1 API naudojimą Nightscout su AAPS**
+(Important-comments-on-using-v3-versus-v1-API-for-Nightscout-with-AAPS)=
+
+**Svarbios pastabos apie v3 ir v1 API naudojimą Nightscout su AAPS**
 
 v1 yra senasis protokolas, naudojamas duomenims tarp NS svetainės ir NS serverio keistis. Jis turi daug apribojimų
 - v1 siunčia tik 2 dienų duomenis
@@ -785,7 +810,9 @@ Išleidimo data: 23-01-2021
 
 ---
 
-(version-2811)= (important-hints-2-8-1-1)=
+(version-2811)=
+
+(important-hints-2-8-1-1)=
 
 **Versija 2.8.1.1**
 

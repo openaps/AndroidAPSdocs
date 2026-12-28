@@ -1,4 +1,5 @@
-# Ajustar o perfil do AAPS
+(tweaking-the-aaps-profile)=
+# Guia de ajuste do perfil
 
 ```{admonition} This is NOT a medical advice
 :class: warning
@@ -51,6 +52,25 @@ Note também:
 Quer dizer que a refeição foi digerida e já não há hidratos de carbono no seu corpo.
 
 O **AAPS** pode indicar [HCA=0 quando ainda tem hidratos de carbono ativos](../DailyLifeWithAaps/CobCalculation.md).
+
+(profiletuning-cob-zero-early)=
+
+**Os HCA chegam a 0 demasiado cedo**
+
+Se os HCA chegarem a 0 enquanto a sua glicose ainda sobe por causa da refeição, e vir pontos cor de laranja no gráfico de HCA, o **AAPS** retirou os hidratos de carbono com a [absorção mínima dos hidratos de carbono](#cob-calculation-oref1), mais depressa do que o seu corpo os absorveu.
+
+- Verifique primeiro o seu IHC e o seu FSI: veja [Porque é que o algoritmo não deteta corretamente os HCA?](#cob-calculation-why-not-detected).
+- Para uma refeição que é absorvida devagar, os [hidratos de carbono prolongados](../DailyLifeWithAaps/ExtendedCarbs.md) distribuem os hidratos de carbono por várias horas.
+- Pode baixar o valor de **SMB: impacto mín. dos hidratos em 5 min** (veja [min_5m_carbimpact](#Preferences-min_5m_carbimpact)). Leia primeiro o aviso abaixo.
+- A **Sensibilidade AAPS** e a **Média ponderada da Sensibilidade** calculam o mínimo a partir do tamanho de cada refeição. Mas só a **Sensibilidade Oref1** deteta refeições não anunciadas (RNA): veja [Deteção de sensibilidade](../DailyLifeWithAaps/SensitivityDetectionAndCob.md).
+
+```{admonition} Be careful when you change this value
+:class: warning
+- Um valor **demasiado alto** leva os HCA a zero demasiado cedo. O loop dá então menos insulina, e a sua glicose pode ficar alta durante algum tempo.
+- Um valor **demasiado baixo** mantém HCA durante horas depois de os hidratos de carbono terem sido absorvidos. O loop dá então insulina para hidratos de carbono que já não existem, o que pode causar hipoglicemia. Este é o lado mais perigoso.
+
+Altere o valor em passos pequenos e observe os seus HCA e a sua glicose depois das refeições durante vários dias.
+```
 
 ## Definições do [Perfil](../SettingUpAaps/YourAapsProfile.md)
 

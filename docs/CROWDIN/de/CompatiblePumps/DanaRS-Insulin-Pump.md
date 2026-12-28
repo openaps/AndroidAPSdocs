@@ -6,9 +6,10 @@
 
 * Bei der DanaRS/i/i2 verwendet die App das Basalprofil „BASAL A“. Vorhandene Daten darin werden überschrieben.
 
-    {contents} Inhaltsverzeichnis
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Funktionalitäten bei der Nutzung mit AAPS
 

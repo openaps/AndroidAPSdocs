@@ -272,11 +272,25 @@ nic
 
 * žádné. Dokud jsou podmínky pravidla s touto akcí splněné, **AAPS** nekontroluje pravidla pod ním v seznamu. Jakmile jeho podmínky přestanou platit, pravidla pod ním se kontrolují jako obvykle. Přidejte ji do pravidla, které musí mít přednost před pravidly pod ním (viz [pořadí automatizací](#Automations-the-order-of-the-automations-in-the-list-matters)).
 
-**Akce:** **Spustit scénu**, **Povolit scénu**, **Zakázat scénu** (ve skupině **Scény**)
+**Akce:** **Spustit scénu**, **Zastavit scénu**, **Povolit scénu**, **Zakázat scénu** (ve skupině **Scény**)
 
 **Možnosti:**
 
-* vyberte [scénu](Scenes.md), kterou chcete spustit, povolit nebo zakázat.
+* vyberte [scénu](Scenes.md), kterou chcete spustit, zastavit, povolit nebo zakázat.
+* **Zastavit scénu** ukončí vybranou scénu jen tehdy, když je to scéna, která právě běží. Pokud běží jiná scéna, zůstane beze změny, a dokud vybraná scéna neběží, pravidlo se přeskočí. Scéna skončí stejně, jako kdybyste ji zastavili sami: její navazující scéna se nespustí.
+* Když běží [scéna](Scenes.md), patří jí dočasný cíl a profil. Akce, které spouštějí nebo zastavují dočasný cíl, přepínají profil nebo mění procento profilu, pak potřebují podmínku „neběží žádná scéna“, pokud před nimi ve stejném pravidle není akce **Zastavit scénu**.
+
+(Automations-order-of-actions)=
+### Pořadí akcí v pravidle
+
+Akce pravidla se provádějí v pořadí, v jakém jsou v seznamu. Když má pravidlo více než jednu akci, má každá akce úchyt: podržte na něm prst a přetáhněte akci nahoru nebo dolů.
+
+Na pořadí záleží kvůli **nutným podmínkám**, které **AAPS** k pravidlu přidává. Dřívější akce může ukončit to, co pozdější akce potřebuje mít ukončené:
+
+* *Stop dočasného cíle*, potom *Start dočasného cíle*: pravidlo se provede, i když běží dočasný cíl, protože první akce ho ukončí.
+* *Zastavit scénu*, potom *Spustit scénu* (nebo akce s dočasným cílem či profilem): pravidlo se provede, i když běží první scéna. Díky tomu může jedno pravidlo přepínat scény.
+
+Nutné podmínky zobrazené pod pravidlem se po každém přesunutí upraví. Každá nutná podmínka se znovu zkontroluje těsně před provedením své akce. Pokud dřívější akce nezajistila to, co bylo potřeba, pravidlo se tam zastaví a [záznam automatizace](#Automations-automation-logs) uvede proč, například *Zastaveno, nyní není pravda: Dočasný cíl neexistuje*.
 
 Po přidání „Akce“ musíte výchozí hodnoty změnit na požadované číslo: klepněte na ně a upravte je.
 
@@ -366,6 +380,8 @@ Snímky obrazovky se spouštěči automatizace:
 
 Poznámka: Provedení exportu se zaznamená v Péči (Careportal)
 
+Akce čeká, dokud export nedorazí na všechna místa, která jste zvolili (lokální úložiště, cloudové úložiště nebo obojí). Pokud jedno místo selže, akce selže a zpráva uvede které, například „*Nastavení exportováno lokálně, ale export do cloudového úložiště SELHAL!*“.
+
 ### Automatické exporty: aktivace Podu (jen patch pumpy)
 
 Snímky obrazovky se spouštěči automatizace:
@@ -377,6 +393,7 @@ Snímky obrazovky se spouštěči automatizace:
 Poznámka: Provedení exportu se zaznamená v Péči (Careportal). Poznámka: Pokud jste předtím neprovedli ruční export nastavení, automatizace se **vůbec** nespustí. Pro správné zapnutí automatického exportu nastavení viz [Nastavení → Údržba](#preferences-maintenance-settings).
 
 
+(Automations-automation-logs)=
 ## Záznamy automatizace
 
 **AAPS** zobrazuje záznam posledních událostí **automatizace** dole na obrazovce **Automatizace**, pod pravidly. Pomocí něj ověříte, že se vaše pravidla spustila, kdy jste čekali.

@@ -2,9 +2,10 @@
 
 Esta é uma lista de algumas bombas do mercado, do status do suporte a elas em outros sistemas de loop e do status delas no AAPS. No final, há algumas informações sobre o que uma bomba precisa para ser "compatível com loop".
 
-    {contents} Índice
-    :depth: 1
-    :local: true
+```{contents}
+:depth: 1
+:local: true
+```
 
 ## Bombas em fase de integração no AAPS
 

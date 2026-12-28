@@ -18,7 +18,15 @@ Deze instructies gaan over het instellen van de Equil insulinepomp.
 ## Benodigde hardware en software
 * **Geschikte Equil-hardware**
 
-  Op dit moment worden Equil 5.3 en 5.4 ondersteund.
+  **AAPS** ondersteunt de pompen in deze tabel. Het controleert het serienummer en de firmwareversie als je de pomp koppelt:
+
+  | Serienummer begint met | Firmware     |
+  | ---------------------- | ------------ |
+  | A, D, 0, 1 of 3        | 5.3 of hoger |
+  | A                      | 2.x          |
+  | 6, 7, 8 of 9           | 1.0 of hoger |
+
+  Elke andere pomp wordt bij het koppelen geweigerd met de melding "*AAPS ondersteunt deze pomp of firmwareversie niet*". Als zo'n pomp al gekoppeld is, blijft hij werken. Maar **AAPS** toont dezelfde melding als je een reservoirwissel start, en begint niet met vullen.
 
 * **AAPS** gebouwd en geïnstalleerd volgens de instructies in [APK bouwen](../SettingUpAaps/BuildingAaps.md)
 

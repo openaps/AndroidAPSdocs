@@ -175,7 +175,9 @@ Podeu fer servir el botó **Duplicar** que es mostra a la línia **2** per fer u
 
 Aquesta pestanya mostra totes les notes i les entrades del portal de cures registrades a **AAPS**.
 
-(AapsScreens-running-mode)= (aaps-screens-running-mode)=
+(AapsScreens-running-mode)=
+
+(aaps-screens-running-mode)=
 ### Mode de funcionament
 
 ![Mode de funcionament](../images/Maintenance/TreatmentsView6.png)

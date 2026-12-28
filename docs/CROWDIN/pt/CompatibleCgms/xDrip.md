@@ -22,9 +22,11 @@ Confirme que `Automatic Calibration` (7) está desativado. Se a caixa `Automatic
 
 Toque em `Extra Options`(8)
 
-    {admonition} Aviso de segurança
-    :class: warning
-    Tem de desativar "Upload treatments" no xDrip. Caso contrário, os tratamentos podem ficar duplicados no Nightscout e no AAPSClient, o que dá aí valores errados de HCA e IA.
+```{warning}
+**Aviso de segurança**
+
+Tem de desativar "Upload treatments" no xDrip. Caso contrário, os tratamentos podem ficar duplicados no Nightscout e no AAPSClient, o que dá aí valores errados de HCA e IA. 
+```
 
 Desative `Upload treatments`(9) e confirme que **NÃO** vai usar `Back-fill data` (11).
 
@@ -170,9 +172,11 @@ Siga as instruções:
 
 - Inicie o sensor no xDrip.
     
-        {admonition} Aviso de segurança
-        :class: warning
-        Não use os dados do sensor antes de terminar o aquecimento de uma hora: os valores podem ser extremamente altos e levar o AAPS a tomar decisões erradas.
+    ```{warning}
+    **Aviso de segurança**
+    
+    Não use os dados do sensor antes de terminar o aquecimento de uma hora: os valores podem ser extremamente altos e levar o AAPS a tomar decisões erradas.  
+    ```
     
     → Menu (1) → Start sensor (2) → Start sensor (3) → Indique a hora exata em que iniciou o sensor com o leitor ou com a app do fabricante. Se não o iniciou hoje, responda "Not Today" (4).
 

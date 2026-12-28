@@ -14,12 +14,12 @@ W **AAPS** v4 dotknij **menu** (☰) w **lewym górnym** rogu ekranu głównego 
 
 ![Menu w lewym górnym rogu z pozycją Konfiguracja](../images/v4/Configuration/configuration_menu.png)
 
-Wtyczki są pogrupowane według **kategorii** – na przykład _Wygładzanie_, _Kalibracja_, _Detekcja wrażliwości (sensitivity)_, _APS_, _Komunikacja_ i _Ogólne_. Każdy wiersz pokazuje nazwę kategorii, a pod nią **włączone** wtyczki jako małe elementy (np. _APS → OpenAPS SMB_). Gdy włączone są więcej niż trzy wtyczki, element **+N** pokazuje, ile ich jest jeszcze.
+Wtyczki są pogrupowane według **kategorii** – na przykład _Wygładzanie_, _Kalibracja_, _Detekcja wrażliwości (sensitivity)_, _APS_, _Komunikacja_ i _Ogólne_. Każda kategoria to karta. Nazwa kategorii to mała etykieta na górze karty, a każda **włączona** wtyczka ma pod nią własny wiersz napisany dużym tekstem (np. _APS → OpenAPS SMB_). Gdy włączone są więcej niż trzy wtyczki, wiersz **+N** pokazuje, ile jest ich jeszcze. Kategoria bez włączonej wtyczki pokazuje _Brak_.
 
-- Dotknij **elementu wtyczki**, aby otworzyć tę wtyczkę bezpośrednio: jej własny ekran albo jej ustawienia, jeśli nie ma ekranu.
-- Dotknij **pozostałej części wiersza**, aby otworzyć kategorię, w której włączasz lub wyłączasz wtyczki.
+- Dotknij **wiersza wtyczki**, aby od razu otworzyć tę wtyczkę: jej własny ekran albo jej ustawienia, jeśli nie ma ekranu.
+- Dotknij **przycisku zamiany** na karcie, aby otworzyć kategorię, w której włączasz lub wyłączasz wtyczki.
 
-Ekran **Konfiguracja** otwiera się bez hasła do ustawień. Jeśli Twoje ustawienia są [chronione](#Preferences-settings-protection), hasło jest wymagane przy otwieraniu kategorii, bo to tam przełącza się wtyczki.
+Ekran **Konfiguracja** i wtyczki otwierają się bez hasła do ustawień. Jeśli twoje ustawienia są [chronione](#Preferences-settings-protection), hasło jest wymagane, gdy dotkniesz przycisku zamiany, bo to tam przełącza się wtyczki.
 
 ![Ekran Konfiguracja z listą kategorii wtyczek](../images/v4/Configuration/configuration_plugins.png)
 
@@ -50,7 +50,7 @@ Elementy **bez** ikony konfiguruje się **osobno na każdym urządzeniu**. Najwa
 
 Każdy ekran wtyczki możesz otworzyć na jeden z tych sposobów (karty i pole wyboru z okiem z **AAPS** v3 już nie istnieją, zobacz [Co zmieniło się w AAPS v4](#v4-changes)):
 
-- **Konfiguracja** → dotknij elementu wtyczki pod jej kategorią albo otwórz kategorię i dotknij **Otwórz wtyczkę**,
+- **Konfiguracja** → dotknij wiersza wtyczki na karcie jej kategorii albo otwórz kategorię przyciskiem zamiany i dotknij **Otwórz wtyczkę**,
 - panel **Zarządzaj** w dolnym pasku nawigacji, dla ekranów, których używasz najczęściej (Profil, Ustawienia insuliny, Pompa, Automatyzacja, Żywność...),
 - przycisk [QuickLaunch](../DailyLifeWithAaps/QuickLaunch.md), który dodajesz sam,
 - **pasek wyszukiwania** na ekranie głównym.
@@ -69,6 +69,7 @@ Tego modułu nie można wyłączyć, ponieważ jest podstawową częścią **AAP
 Zobacz [Twój profil AAPS](../SettingUpAaps/YourAapsProfile.md), aby zrozumieć podstawy tego, co zawiera Twój **Profil**.
 
 (insulin)=
+
 (Config-Builder-insulin)=
 ## Insulina
 
@@ -343,7 +344,7 @@ Wybierz rodzaj detekcji wrażliwości. Więcej szczegółów o różnych rozwią
 Swoją wrażliwość możesz zobaczyć na ekranie głównym na [dodatkowym wykresie](#AapsScreens-section-g-additional-graphs), wybierając SENS% i obserwując białą linię. Pamiętaj: musisz być w [Zadaniu 8](#objectives-objective8), aby detekcja wrażliwości/[Autosens](#Open-APS-features-autosens) mogła automatycznie dostosowywać ilość podawanej insuliny. Zanim dojdziesz do tego zadania, procent Autosens / linia na wykresie są wyświetlane tylko informacyjnie.
 
 ### Ustawienia wchłaniania
-Jeśli używasz Oref1 z **SMB**, musisz zmienić **min_5m_carbimpact** na 8. Ta wartość jest używana tylko w czasie przerw w odczytach **CGM** lub gdy aktywność fizyczna „zużywa” cały wzrost glikemii, który w innym przypadku pozwoliłby **AAPS** zmniejszać COB. Gdy [wchłaniania węglowodanów](../DailyLifeWithAaps/CobCalculation.md) nie da się dynamicznie obliczyć na podstawie reakcji Twojej glikemii, AAPS stosuje domyślne tempo zmniejszania Twoich węglowodanów. Zasadniczo jest to taki bezpiecznik.
+We wtyczce **Wrażliwość Oref1** minimalny wpływ węglowodanów to stałe ustawienie **SMB min wpływ węglowodanów (5 min)** (domyślnie 8). We wtyczkach **Wrażliwość AAPS** i **Wrażliwość ŚredniaWażona** oblicza go **AAPS** na podstawie każdego posiłku i ustawienia **Maks. czas wchłaniania**. Nie musisz niczego zmieniać ręcznie, gdy zmieniasz wtyczkę wrażliwości lub algorytm. Zobacz [min_5m_carbimpact](#Preferences-min_5m_carbimpact). Gdy [wchłaniania węglowodanów](../DailyLifeWithAaps/CobCalculation.md) nie da się dynamicznie obliczyć na podstawie reakcji Twojej glikemii, AAPS stosuje domyślne tempo zmniejszania Twoich węglowodanów. Zasadniczo jest to taki bezpiecznik.
 
 (Config-Builder-aps)=
 ## APS
@@ -361,7 +362,7 @@ Wybierz algorytm APS w celu dostosowania terapii. Aktywne szczegóły wybranego 
 - [Auto ISF](#Open-APS-features-auto-isf)
   - Eksperymentalny algorytm dla zaawansowanych użytkowników. Pojawia się na liście dopiero po ukończeniu zadań.
 
-Jeśli przechodzisz z algorytmu AMA na SMB, musisz ręcznie zmienić _min_5m_carbimpact_ na **8** (wartość domyślna dla SMB) w [Ustawienia → Ustawienia wchłaniania](#Preferences-min_5m_carbimpact).
+Przy przejściu z algorytmu AMA na SMB nie musisz ręcznie zmieniać _min_5m_carbimpact_: ustawienie SMB jest osobne i ma własną wartość domyślną **8**. Znajdziesz je w [Ustawienia → Ustawienia wchłaniania](#Preferences-min_5m_carbimpact).
 
 ## Pętla
 

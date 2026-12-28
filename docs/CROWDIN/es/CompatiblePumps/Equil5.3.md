@@ -18,7 +18,15 @@ Estas instrucciones sirven para configurar la bomba de insulina Equil.
 ## Requisitos de hardware y software
 * **Hardware Equil compatible**
 
-  Por ahora se admiten Equil 5.3 y 5.4.
+  **AAPS** es compatible con las bombas de esta tabla. Comprueba el número de serie y la versión de firmware cuando emparejas la bomba:
+
+  | El número de serie empieza por | Firmware       |
+  | ------------------------------ | -------------- |
+  | A, D, 0, 1 o 3                 | 5.3 o superior |
+  | A                              | 2.x            |
+  | 6, 7, 8 o 9                    | 1.0 o superior |
+
+  Cualquier otra bomba se rechaza al emparejarla, con el mensaje «*AAPS no admite esta bomba o su versión de firmware*». Si una bomba así ya está emparejada, sigue funcionando, pero **AAPS** muestra el mismo mensaje cuando empiezas un cambio de reservorio y no inicia el llenado.
 
 * **AAPS** compilado e instalado según las instrucciones de [Compilar AAPS](../SettingUpAaps/BuildingAaps.md)
 

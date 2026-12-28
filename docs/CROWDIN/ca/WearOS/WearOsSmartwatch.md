@@ -20,12 +20,12 @@ Això afecta específicament els **watchfaces**: les **complicacions**, els mosa
 
 La taula següent resumeix com afecta el canvi de Google als watchfaces d'AAPS (motor antic) segons la versió de Wear OS:
 
-| Versió de Wear OS       | Android base | Nivell d'API | Impacte en els watchfaces d'AAPS (antics)                                                                                                                                                                                   |
-| ----------------------- | ------------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wear OS 6               | Android 16   | 36           | **Els watchfaces antics ja no estan disponibles** — AAPS instal·la en el seu lloc un [watchface en Watch Face Format](#wearos-aaps-v4-watchface): el vostre watchface personalitzat o el watchface de complicacions AAPS V4 |
-| Wear OS 5               | Android 14   | 34           | **Greu** — el mode actiu (interactiu) sovint falla, les complicacions es congelen, les animacions s'aturen                                                                                                                  |
-| Wear OS 4               | Android 13   | 33           | **Moderat** — limitació de rendiment (throttling), actualitzacions perdudes, errors parcials                                                                                                                                |
-| Wear OS 3.0 / 3.2 / 3.5 | Android 11   | 30           | **Baix** — el motor antic encara és compatible                                                                                                                                                                              |
+| Versió de Wear OS       | Android base | Nivell d'API | Impacte en els watchfaces d'AAPS (antics)                                                                                                                                                                                                            |
+| ----------------------- | ------------ | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wear OS 6               | Android 16   | 36           | **Els watchfaces antics ja no estan disponibles** — en canvi, AAPS instal·la un [watchface en format Watch Face Format](#wearos-aaps-v4-watchface): el vostre watchface personalitzat, el watchface de complicacions AAPS V4 o el watchface de resum |
+| Wear OS 5               | Android 14   | 34           | **Greu** — el mode actiu (interactiu) sovint falla, les complicacions es congelen, les animacions s'aturen                                                                                                                                           |
+| Wear OS 4               | Android 13   | 33           | **Moderat** — limitació de rendiment (throttling), actualitzacions perdudes, errors parcials                                                                                                                                                         |
+| Wear OS 3.0 / 3.2 / 3.5 | Android 11   | 30           | **Baix** — el motor antic encara és compatible                                                                                                                                                                                                       |
 
 Si el vostre rellotge té una versió en què els watchfaces d'AAPS no són fiables, podeu mostrar les dades d'AAPS amb **complicacions** en un watchface compatible, o fer servir [GlucoDataHandler](https://play.google.com/store/apps/details?id=de.michelinside.glucodatahandler) amb una complicació, alimentada pel plugin [Apps complementàries externes](#external-companion-apps) d'**AAPS**. A **Wear OS 6 i posteriors**, AAPS instal·la un watchface de substitució fet amb el nou format; vegeu més avall.
 
@@ -33,12 +33,21 @@ Si el vostre rellotge té una versió en què els watchfaces d'AAPS no són fiab
 
 ### Wear OS 6 i posteriors — el watchface que instal·la AAPS
 
-Els rellotges amb **Wear OS 6 o posterior** no poden executar els watchfaces clàssics d'AAPS com a watchfaces. Per a aquests rellotges, l'aplicació AAPS del rellotge porta dos watchfaces fets amb el nou **Watch Face Format** de Google. Wear OS permet que una aplicació instal·li només **un** watchface. Per tant, heu de triar quin dels dos hi ha al rellotge:
+Els rellotges amb **Wear OS 6 o posterior** no poden executar els watchfaces clàssics d'AAPS com a watchfaces. Per a aquests rellotges, l'aplicació AAPS del rellotge porta tres watchfaces fets amb el nou format **Watch Face Format** de Google. Wear OS només deixa que una aplicació instal·li **un** watchface; per tant, trieu quin hi ha al rellotge:
 
 - **Watchface personalitzat** (per defecte): mostra el watchface personalitzat que heu carregat des del telèfon amb **Carregar watchface** (vegeu [Canviar a un watchface d'AAPS](#WearOS_changing-to-AAPS-watchface)). El rellotge dibuixa el vostre disseny com una imatge, per tant tots els watchfaces personalitzats existents funcionen. Els espais de complicacions que pot definir un watchface personalitzat **no estan disponibles** en aquesta imatge, perquè Wear OS només envia dades de complicacions a un watchface real. Feu una pulsació llarga sobre el watchface per arribar a la seva única opció: si la pantalla sempre activa mostra un rellotge simple o el vostre propi disseny, enfosquit.
 - **Watchface de complicacions** (el watchface **AAPS V4**): els seus **set espais de complicacions** venen **preconfigurats amb dades d'AAPS**: valor de glucèmia, IOB, COB, la [complicació Gràfic glucèmia](#Watchfaces-complications), taxa basal / objectiu temporal i la icona de **Mode de funcionament** a l'espai de dalt a l'esquerra (toqueu-la per canviar el mode del llaç des del rellotge). Toqueu l'hora a la part de dalt per obrir l'aplicació d'alarmes del rellotge. Podeu canviar què mostra cada espai a l'editor del watchface.
+- **Watchface de resum** {bdg-info}`AAPS 4.0.2+`: un watchface senzill, fàcil de llegir i que s'assembla al resum del telèfon. Mostra el cercle de glucèmia, l'IOB, el COB i una línia amb el que fa el llaç amb la insulina ara. Vegeu [Watchface de resum](#wearos-overview-watchface).
 
-Ho trieu al telèfon: obriu el plugin **Wear** i, a **Watchface instal·lat al rellotge**, seleccioneu un dels dos. Aquesta targeta només es mostra mentre hi ha connectat un rellotge amb Wear OS 6 o posterior. **AAPS** us demana confirmació, perquè el rellotge canvia el watchface immediatament. Si deixeu el **Watchface de complicacions**, també es restableixen als valors per defecte les complicacions que heu canviat a l'editor del watchface, i la confirmació ho indica. Mentre el **Watchface de complicacions** està seleccionat, els botons del watchface personalitzat s'amaguen i es mostra una vista prèvia del watchface. Si carregueu un watchface personalitzat mentre el **Watchface de complicacions** està seleccionat, **AAPS** us recorda que heu de canviar a **Watchface personalitzat** per veure'l al rellotge.
+Ho trieu al telèfon: obriu el plugin **Wear** i mireu sota **Watchface instal·lat al rellotge**. Aquesta targeta només es mostra mentre hi ha connectat un rellotge amb Wear OS 6 o posterior.
+
+{bdg-info}`AAPS 4.0.2+` Cada watchface té una targeta amb una imatge de vista prèvia i una descripció curta. Llisqueu cap als costats per veure les altres targetes. La targeta del watchface que hi ha al rellotge té un marc i el text **Al rellotge**. Per canviar de watchface, toqueu **Utilitzar al rellotge** en una altra targeta. (**AAPS** 4.0.1 i anteriors mostren una llista amb els dos primers watchfaces.)
+
+![Plugin Wear amb les targetes dels watchfaces; el watchface de resum és al rellotge](../images/wearos/wear_plugin_watchface_cards.png)
+
+**AAPS** us demana confirmació, perquè el rellotge canvia el watchface immediatament. Quan canvieu del **Watchface de complicacions** o del **Watchface de resum** a un altre watchface, les complicacions que heu canviat a l'editor del watchface tornen als valors per defecte. La confirmació ho indica. Els botons per a un watchface personalitzat (**Carregar watchface** i els altres) només es mostren mentre la targeta **Watchface personalitzat** és visible. Si carregueu un watchface personalitzat mentre hi ha un altre watchface al rellotge, **AAPS** us recorda que seleccioneu **Watchface personalitzat**.
+
+Una targeta pot mostrar **Actualitzeu AAPS al rellotge per utilitzar aquest watchface** al lloc del botó. Llavors l'aplicació **AAPS** del rellotge és més antiga que la del telèfon. Instal·leu la mateixa versió d'**AAPS Wear** al rellotge.
 
 - El watchface seleccionat s'**instal·la i s'activa automàticament** la primera vegada que l'aplicació AAPS s'executa en un rellotge d'aquest tipus, i s'**actualitza automàticament** juntament amb l'aplicació del rellotge.
 - Si heu eliminat el watchface, apareix l'entrada **Instal·lar watchface** a la part de baix del **menú principal** d'AAPS del rellotge: toqueu-la per tornar-lo a instal·lar.
@@ -75,6 +84,67 @@ Activeu **Always-on display** al rellotge (**Settings** > **Display**). Així el
 :class: note
 Si heu definit un **Lock type** a **Settings** > **Security and privacy**, el rellotge amaga les dades de les complicacions mentre està bloquejat, i el watchface mostra els espais buits fins que el desbloquegeu. Per mantenir les dades visibles, desactiveu **Hide information** al mateix menú.
 ```
+
+(wearos-overview-watchface)=
+
+### Watchface de resum
+
+{bdg-info}`AAPS 4.0.2+`
+
+El **Watchface de resum** és un watchface senzill i fàcil de llegir. S'assembla al resum del telèfon, i així no heu d'aprendre dues imatges diferents. Per posar-lo al rellotge, vegeu [el watchface que instal·la AAPS](#wearos-aaps-v4-watchface).
+
+| Watchface                                                      | Carbohidrats per a més tard                                                                                | Pantalla sempre activa                                                                               |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| ![Watchface de resum](../images/wearos/overview_watchface.png) | ![Watchface de resum amb carbohidrats per a més tard](../images/wearos/overview_watchface_carbs_later.png) | ![Watchface de resum a la pantalla sempre activa](../images/wearos/overview_watchface_always_on.png) |
+
+Què mostra:
+
+- **El cercle de glucèmia** del resum: el valor de glucèmia, la delta, l'antiguitat de la lectura i la tendència. La fletxa del mode de funcionament i la marca d'SMB són a l'anell, com al telèfon. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **IOB** i **COB** sota el cercle. Els carbohidrats que heu introduït per a més tard es mostren al lloc del nom **COB**, per exemple «32 g més tard».
+- **Insulina ara**: una línia amb el que fa el llaç amb la insulina ara. Mostra la basal temporal en % i l'últim SMB. Mentre el llaç no funciona (suspès, desconnectat o desactivat), mostra el temps que queda. Per a un mode sense final, mostra el nom del mode.
+- **Dues barres laterals** a la vora de la pantalla. Per defecte, la barra esquerra mostra la bateria del telèfon amb **AAPS** i la barra dreta mostra la insulina que queda al reservori. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+
+Un toc obre la pantalla corresponent de l'aplicació del rellotge:
+
+| Toc a                              | Obre                               |
+| ---------------------------------- | ---------------------------------- |
+| El cercle de glucèmia              | _Gràfic glucèmia_                  |
+| La fletxa del mode de funcionament | _Selector de mode de funcionament_ |
+| IOB                                | _Bolus_                            |
+| COB                                | _Calculadora_                      |
+| La línia insulina ara              | _Estat del llaç_                   |
+
+Aquests són els tocs quan l'**Acció toc complicació** es deixa a **Per defecte**, vegeu [Configuració de les complicacions](#WearOsSmartwatch-complication-settings). Mentre **Control des de Wear** està desactivat al telèfon, la fletxa del mode de funcionament, l'IOB i el COB obren el menú principal.
+
+(wearos-overview-watchface-side-bars)=
+
+**Barres laterals.** Feu una pulsació llarga sobre el watchface, toqueu **Personalitza** i trieu una font de dades per a **Esquerra del cercle** i **Dreta del cercle**. Només es poden canviar les dues barres laterals. Les altres parts del watchface són fixes.
+
+A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+
+- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
+- **Target** of **AAPS**: your target, or the temporary target and its time left.
+- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+
+**Target in a side bar.** Pick **Target** to see your target on the watchface.
+
+| No temporary target                                                                                         | A temporary target runs                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+
+- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
+- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
+- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+
+In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+
+**Pantalla sempre activa.** La pantalla sempre activa mostra l'hora i el mateix cercle de glucèmia, més atenuat, amb la lectura en blanc. Dos interruptors a l'editor del watchface mostren o amaguen les altres parts: **Sempre activa: IOB i COB** i **Sempre activa: insulina ara**. Tots dos estan activats per defecte. Les barres laterals no es mostren a la pantalla sempre activa. L'antiguitat de la lectura es va comptant sola, també mentre el rellotge dorm.
+
+**Dades antigues.** Una lectura de més de 12 minuts es mostra ratllada. Quan el rellotge no ha rebut dades del telèfon durant 12 minuts, la fletxa del mode de funcionament i la marca d'SMB desapareixen. Llavors la línia insulina ara queda buida, i l'IOB i el COB mostren «--».
 
 ### Wear OS 3
 

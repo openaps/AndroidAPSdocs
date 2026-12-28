@@ -22,6 +22,7 @@ Voorbeeld: als in het **Profiel** van de gebruiker de **ISF** 100 is en de **I:C
 
 Koolhydraten worden ook opgenomen volgens de methodes hieronder. Welke methode geldt, hangt af van het gevoeligheidsalgoritme dat in **AAPS** van de gebruiker is gekozen.
 
+(cob-calculation-oref1)=
 ## Koolhydraatgevoeligheid - Oref1
 
 Niet-opgenomen koolhydraten worden na de ingestelde tijd afgekapt:
@@ -35,12 +36,17 @@ Niet-opgenomen koolhydraten worden na de ingestelde tijd afgekapt:
 De schermafbeelding hierboven komt uit een oudere **AAPS**-versie. In **AAPS** 4 zien de grafieken er iets anders uit, maar de **COB**-grafiek geeft dezelfde informatie.
 ```
 
+Met Oref1 haalt **AAPS** elke 5 minuten minstens de [min_5m_carbimpact](#Preferences-min_5m_carbimpact) van COB af. De COB van een maaltijd komt dus op nul na uiterlijk: koolhydraten × koolhydraatgevoeligheidsfactor ÷ min_5m_carbimpact × 5 minuten.
+
+Bijvoorbeeld: met 15 g koolhydraten, een koolhydraatgevoeligheidsfactor van 6,4 mg/dl per gram en een min_5m_carbimpact van 8 komt COB uiterlijk na 15 × 6,4 ÷ 8 × 5 = 60 minuten op nul. Als de maaltijd langzamer wordt opgenomen dan dat, toont COB 0 voordat alle koolhydraten zijn opgenomen.
 
 ## Koolhydraatgevoeligheid - WeightedAverage
 
 De opname wordt zo berekend dat COB = 0 is na de ingestelde tijd:
 
 ![AAPS, WeightedAverage](../images/cob_aaps2_orange_II.png)
+
+Met ‘Gevoeligheid AAPS’ en ‘Gevoeligheid: gewogen gemiddelde’ is de minimale koolhydraatopname geen vaste waarde. **AAPS** deelt de koolhydraten van elke maaltijd door de **Maximale absorptietijd koolhydraten**. Bijvoorbeeld: van 15 g koolhydraten gaat bij een **Maximale absorptietijd koolhydraten** van 6 uur minstens 2,5 g per uur af.
 
 Als de minimale koolhydraatopname (min_5m_carbimpact) wordt gebruikt in plaats van de waarde die uit de **BG**-afwijkingen is berekend, verschijnt er een oranje stip in de **COB**-grafiek.
 
@@ -65,13 +71,15 @@ In de schermafbeelding hierboven werd 66% van de tijd de koolhydraatopname berek
 - Pas op dat je geen overdosis geeft en geen insuline stapelt!
 
 
+(cob-calculation-why-not-detected)=
 ### Waarom detecteert het algoritme COB niet goed?
 
 Mogelijke oorzaken:
 - Misschien heeft de gebruiker de koolhydraten bij het invoeren overschat.
 - Activiteit / sport na je vorige maaltijd.
 - De I:C moet worden aangepast.
-- Waarde voor min_5m_carbimpact is verkeerd (aanbevolen is 8 met SMB, 3 met AMA).
+- De maaltijd wordt langzamer opgenomen dan de minimale koolhydraatopname (zie [Koolhydraatgevoeligheid - Oref1](#cob-calculation-oref1)).
+- De waarde voor [min_5m_carbimpact](#Preferences-min_5m_carbimpact) is verkeerd (standaard is 8, alleen gebruikt met **Gevoeligheid Oref1**).
 
 
 ## Handmatige correctie van ingevoerde koolhydraten

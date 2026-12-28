@@ -8,9 +8,9 @@ Zu Beginn Deiner **AAPS**-Reise, musst Du ein **Profil** erstellen, verstehen, w
 
 - Bewegung/Sport - eine prozentuale Anpassung innerhalb eines **Profils** kann im Reiter **Automatisierung** eingerichtet werden, um so für sportliche Aktivität die Abgabe des Basalinsulins zu reduzieren.
 
-- Schichtarbeitende - Du kannst Dein Profil im Reiter **Profil** zeitlich verschieben. Im Feld 'Zeitverschiebung', kannst Du die Anzahl der Stunden angeben, die später/früher ins Bett gegangen oder aufgestanden wird.
+- Schichtarbeitende - Du kannst Dein **Profil** im Reiter **Profil** zeitlich verschieben. Im Feld 'Zeitverschiebung', kannst Du die Anzahl der Stunden angeben, die später/früher ins Bett gegangen oder aufgestanden wird.
 
-Warum einen **Prozentsatz des Profils** statt einer temporären Basalrate verwenden? Um wirksamer zu sein, wendet ein **Prozentsatz des Profils** eine anteilige Verringerung oder Erhöhung auf Basalrate, ISF und I:C an. Damit erreicht man, dass **AAPS** bei der Berechnung der benötigten Insulinmenge berechnet wird, ausgewogen und gut balanciert vorgeht. Eine Reduktion lediglich des Basalinsulin im **AAPS-Profil** führt dazu, dass der Algorithmus weiterhin die bestehenden Faktoren für Korrekturen und Mahlzeiten berücksichtigt.
+Warum einen **Prozentsatz des Profils** statt einer temporären Basalrate verwenden? Um wirksamer zu sein, wendet ein **Prozentsatz des Profils** eine anteilige Verringerung oder Erhöhung auf Basalrate, ISF und I:C an. Damit erreicht man, dass **AAPS** bei der Berechnung der benötigten Insulinmenge berechnet wird, ausgewogen und gut balanciert vorgeht. Eine Reduktion lediglich des Basalinsulin im **AAPS**-**Profil** führt dazu, dass der Algorithmus weiterhin die bestehenden Faktoren für Korrekturen und Mahlzeiten berücksichtigt.
 
 (ProfileSwitch-change-percentage)=
 
@@ -18,35 +18,42 @@ Warum einen **Prozentsatz des Profils** statt einer temporären Basalrate verwen
 
 Du brauchst mindestens ein gespeichertes **Profil**. Ein **Prozentsatz des Profils** wird immer über einen **Profilwechsel** angewendet: Du aktivierst ein **Profil** erneut, diesmal mit einem Prozentsatz.
 
-```{admonition} Du kommst von AAPS 3? :class: note Ein langes Drücken auf den Profilnamen öffnet den Dialog für den Profilwechsel nicht mehr. **Tippe** auf den Profilnamen und dann unten rechts auf den runden Knopf **▶**: Er öffnet dieselben Einstellungen (Prozentsatz, Dauer, temporäres Ziel Aktivität).
+```{note}
+**Du kommst von AAPS 3?**
 
-    <br />1. Tippe auf dem Startbildschirm **auf den Profilnamen** (neben dem Stern-Symbol). Der [Profil-Bildschirm](#ProfileSwitch-manage-v4) öffnet sich mit der Karte des laufenden **Profils**, die mit **AKTIV** markiert ist.
+Ein langes Drücken auf den Profilnamen öffnet den Dialog für den Profilwechsel nicht mehr. **Tippe** auf den Profilnamen und dann unten rechts auf den runden Knopf **▶**: Er öffnet dieselben Einstellungen (Prozentsatz, Dauer, temporäres Ziel Aktivität).
+```
+
+1. Tippe auf dem Startbildschirm **auf den Profilnamen** (neben dem Stern-Symbol). Der [Profil-Bildschirm](#ProfileSwitch-manage-v4) öffnet sich mit der Karte des laufenden **Profils**, die mit **AKTIV** markiert ist.
     
-       ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+    ![Tap the profile name on the main screen to open the Profile screen](../images/v4/Profiles/ProfileSwitch2.png)
+
+2. Um das gleiche **Profil** beizubehalten, lass die Karte **AKTIV** ausgewählt. Um gleichzeitig das **Profil** zu wechseln, wische zu einer anderen Karte.
+
+3. Tippe unten rechts auf den runden Knopf **▶** (**Aktivieren**). Der Bildschirm **Aktivieren** öffnet sich.
+4. Stelle den **Prozentsatz** mit **−** / **+** ein (in Schritten von 5 %) oder gib ihn ein (30 bis 250 %). Das Feld beginnt immer bei **100 %**: Es zeigt nicht den Prozentsatz, der gerade läuft. Gib zum Beispiel **80** für 20 % weniger Insulin ein oder **120** für 20 % mehr.
+5. Stelle die **Dauer** in Minuten ein:
     
-    2. Um das gleiche **Profil** beizubehalten, lass die Karte **AKTIV** ausgewählt. Um gleichzeitig das **Profil** zu wechseln, wische zu einer anderen Karte.
-    3. Tippe unten rechts auf den runden Knopf **▶** (**Aktivieren**). Der Bildschirm **Aktivieren** öffnet sich.
-    4. Stelle den **Prozentsatz** mit **−** / **+** ein (in Schritten von 5 %) oder gib ihn ein (30 bis 250 %). Das Feld beginnt immer bei **100 %**: Es zeigt nicht den Prozentsatz, der gerade läuft. Gib zum Beispiel **80** für 20 % weniger Insulin ein oder **120** für 20 % mehr.
-    5. Stelle die **Dauer** in Minuten ein:
-       * **0** behält den neuen Prozentsatz bei, bis Du einen weiteren **Profilwechsel** machst;
-       * jeder andere Wert beendet den Wechsel nach dieser Zeit, und **AAPS** kehrt zu dem **Profil** zurück, das vorher lief.
+    - **0** behält den neuen Prozentsatz bei, bis Du einen weiteren **Profilwechsel** machst;
+    - jeder andere Wert beendet den Wechsel nach dieser Zeit, und **AAPS** kehrt zu dem **Profil** zurück, das vorher lief.
     
-       ![The Activate screen set to 80 % for 60 minutes](../images/v4/Profiles/profile_activate_percentage.png)
+    ![The Activate screen set to 80 % for 60 minutes](../images/v4/Profiles/profile_activate_percentage.png)
+
+6. Tippe unten auf dem Bildschirm auf **▶ Aktivieren**. Prüfe die Zusammenfassung im Dialog **Profilwechsel** und tippe auf **OK**.
     
-    6. Tippe unten auf dem Bildschirm auf **▶ Aktivieren**. Prüfe die Zusammenfassung im Dialog **Profilwechsel** und tippe auf **OK**.
-    
-       ![The confirmation dialog — profile, percentage and duration](../images/v4/Profiles/profile_activate_confirm.png)
-    
-    Zurück auf dem Startbildschirm zeigt der Profilname den Prozentsatz und die verbleibende Zeit an, zum Beispiel *Normal (80%) (59')*, und wird gelb, solange ein Wechsel mit Dauer läuft. Ein Stern markiert den Wechsel im BZ-Diagramm. Siehe [Startbildschirm](#aaps-screens-profile--target).
-    
-    ![The main screen while an 80 % profile switch is running](../images/v4/Profiles/profile_switch_running.png)
-    
-    Um vor dem Ende **zu 100 % zurückzukehren**, wiederhole die Schritte und lass **Prozentsatz** auf 100 und **Dauer** auf 0.
-    
-    ```{admonition} Prozentsätze mit einem Tippen
-    :class: tip
-    Wenn Du oft denselben Prozentsatz verwendest (Sport, Krankheit), füge eine [Profil-Verknüpfung](#profile-shortcuts) zur Schnellstart-Leiste hinzu oder erstelle eine [Szene](Scenes.md). Beide wenden ein Profil mit voreingestelltem Prozentsatz und voreingestellter Dauer mit einem Tippen an.
-    
+    ![The confirmation dialog — profile, percentage and duration](../images/v4/Profiles/profile_activate_confirm.png)
+
+Zurück auf dem Startbildschirm zeigt der Profilname den Prozentsatz und die verbleibende Zeit an, zum Beispiel *Normal (80%) (59')*, und wird gelb, solange ein Wechsel mit Dauer läuft. Ein Stern markiert den Wechsel im BZ-Diagramm. Siehe [Startbildschirm](#aaps-screens-profile--target).
+
+![The main screen while an 80 % profile switch is running](../images/v4/Profiles/profile_switch_running.png)
+
+Um vor dem Ende **zu 100 % zurückzukehren**, wiederhole die Schritte und lass **Prozentsatz** auf 100 und **Dauer** auf 0.
+
+```{tip}
+**Prozentsätze mit einem Tippen**
+
+Wenn Du oft denselben Prozentsatz verwendest (Sport, Krankheit), füge eine [Profil-Verknüpfung](#profile-shortcuts) zur Schnellstart-Leiste hinzu oder erstelle eine [Szene](Scenes.md). Beide wenden ein Profil mit voreingestelltem Prozentsatz und voreingestellter Dauer mit einem Tippen an.
+```
 
 (ProfileSwitch-manage-v4)=
 
@@ -62,9 +69,11 @@ Läuft ein temporärer Wechsel, zeigt die Karte **AKTIV** seinen Prozentsatz und
 
 Die Knöpfe unten wirken auf das **ausgewählte** Profil: **➕ Hinzufügen**, **✏️ Bearbeiten**, **⧉ Klonen** und **Löschen** sowie rechts der runde Knopf **▶ Aktivieren**. Wie Du im Editor die vier Zeitpläne (IC / ISF / BAS / TARG) ausfüllst, erfährst Du unter [Profile erstellen und bearbeiten](#your-aaps-profile-create-and-edit-profiles).
 
-**⧉ Klonen** verwendet das Symbol mit zwei Quadraten, das oft für *Kopieren* steht, aber es gibt nichts einzufügen: Die Kopie entsteht in einem Schritt. Bestätige *Profil „Normal“ klonen?*, dann wird am Ende des Karussells ein neues Profil namens *Normal Kopie* hinzugefügt und ausgewählt, bereit für **✏️ Bearbeiten** (dort kannst Du es auch umbenennen). Das ist nicht dasselbe wie das Klonen eines früheren **Profilwechsels** aus der Behandlungshistorie: Dabei entsteht ein neues Profil *mit angewendetem Prozentsatz und angewendeter Zeitverschiebung*. Siehe [Speichere den Profilwechsel, falls Du ihn später nutzen willst](#ProfileSwitch-keep-for-later).
+**⧉ Klonen** verwendet das Symbol mit zwei Quadraten, das oft für *Kopieren* steht, aber es gibt nichts einzufügen: Die Kopie entsteht in einem Schritt. Bestätige *Profil „Normal“ klonen?*. Dann wird ein neues Profil mit dem Namen *Normal Kopie* (oder *Normal Kopie 2*, wenn dieser Name schon vergeben ist) am Ende des Karussells hinzugefügt und ausgewählt, bereit für **✏️ Bearbeiten** (dort kannst Du es auch umbenennen). Das ist nicht dasselbe wie das Klonen eines früheren **Profilwechsels** aus der Behandlungshistorie: Dabei entsteht ein neues Profil *mit angewendetem Prozentsatz und angewendeter Zeitverschiebung*. Siehe [Speichere den Profilwechsel, falls Du ihn später nutzen willst](#ProfileSwitch-keep-for-later).
 
-(ProfileSwitch-read-only-mode)= **Nur der Knopf ▶ Aktivieren?** Deine Einstellungen sind geschützt, deshalb öffnet sich der Bildschirm schreibgeschützt. Tippe oben in der Leiste auf den **✏️ Stift** und gib Dein Passwort für Einstellungen ein. Siehe [Schutz der Einstellungen sperrt jetzt auch die Verwaltungsbildschirme](#v4changes-read-only-management).
+(ProfileSwitch-read-only-mode)=
+
+**Nur der Knopf ▶ Aktivieren?** Deine Einstellungen sind geschützt, deshalb öffnet sich der Bildschirm schreibgeschützt. Tippe oben in der Leiste auf den **✏️ Stift** und gib Dein Passwort für Einstellungen ein. Siehe [Schutz der Einstellungen sperrt jetzt auch die Verwaltungsbildschirme](#v4changes-read-only-management).
 
 ### Reihenfolge der Profile ändern
 
@@ -96,16 +105,23 @@ Sind die Basalraten mit dem gewählten Prozentsatz nicht mit Deiner Pumpe kompat
 
 Tippe auf **▶ Aktivieren** und dann im Bestätigungsdialog auf **OK**. Das laufende Profil trägt dann auf seiner Karte die Markierung **AKTIV**.
 
-```{admonition} Deine Pumpe rundet möglicherweise die Basalraten :class: note Jede Pumpe kann Basalraten nur in ihren eigenen Schritten abgeben (zum Beispiel 0,05 IE/h), deshalb rundet sie die Raten Deines **Profils**. **AAPS** verwendet dann die Basalrate, die die Pumpe tatsächlich abgibt, damit IOB und TDD korrekt bleiben. Gibt die Pumpe pro Tag etwas mehr oder weniger Insulin ab als Dein **Profil**, zeigt Dir die Meldung *„Basalratenprofil in der Pumpe aktualisiert“*, um wie viel, zum Beispiel *„Dadurch gibt sie 10,00 IE statt 10,12 IE pro Tag ab“*.
+```{note}
+**Deine Pumpe rundet möglicherweise die Basalraten**
+
+Jede Pumpe kann Basalraten nur in ihren eigenen Schritten abgeben (zum Beispiel 0,05 IE/h), deshalb rundet sie die Raten Deines **Profils**. **AAPS** verwendet dann die Basalrate, die die Pumpe tatsächlich abgibt, damit IOB und TDD korrekt bleiben. Gibt die Pumpe pro Tag etwas mehr oder weniger Insulin ab als Dein **Profil**, zeigt Dir die Meldung *„Basalratenprofil in der Pumpe aktualisiert“*, um wie viel, zum Beispiel *„Dadurch gibt sie 10,00 IE statt 10,12 IE pro Tag ab“*.
 
 Meldet die Pumpe eine Basalrate, die weit von Deinem **Profil** abweicht, behält **AAPS** die Basalrate des **Profils** bei und bittet Dich, die Basalraten in der Pumpe zu prüfen.
+```
 
-    <br />```{admonition} Mit Prozentsatz und Zeitverschiebung kommst Du mit einem Profil weit
-    :class: note
-    Statt viele ähnliche Profile anzulegen, behalte ein Basisprofil und wende es bei wiederkehrenden Situationen (Krankheit, Sport, Reisen) mit einem anderen **Prozentsatz** oder einer **Zeitverschiebung** an. Genau das automatisieren [Szenen](Scenes.md).
-    
+```{note}
+**Mit Prozentsatz und Zeitverschiebung kommst Du mit einem Profil weit**
+
+Statt viele ähnliche Profile anzulegen, behalte ein Basisprofil und wende es bei wiederkehrenden Situationen (Krankheit, Sport, Reisen) mit einem anderen **Prozentsatz** oder einer **Zeitverschiebung** an. Genau das automatisieren [Szenen](Scenes.md).
+```
 
 Ein Profilwechsel ist nicht auf diesen Bildschirm beschränkt. Derselbe Wechsel kann auch von einer **Wear OS-Smartwatch**, einem gekoppelten **Client** (siehe [Master ↔ Client-Steuerung](../RemoteFeatures/ClientMasterControl.md)), einer **[Szene](Scenes.md)** oder einer **Automatisierungs**regel ausgelöst werden.
+
+Solange eine [Szene](Scenes.md) läuft, gehört das Profil der Szene: Ein Profilwechsel wird abgelehnt, bis die Szene endet. Um den Prozentsatz zu ändern, ändere ihn in der Szene — siehe [Die laufende Szene ändern](#scenes-change-running).
 
 (ProfileSwitch-profile-percentage)=
 
@@ -121,7 +137,7 @@ Zum Beispiel: ein **Profilwechsel** auf 130% (bedeutet, dass Du 30% insulinresis
 
 Hab' im Hinterkopf, das eine Abschwächung des **ISF** oder des **IC** heißt, dass mehr Insulin abgegeben wird, da die Verhältniswerte größer werden. Dies wird insbesondere dann, wenn Du noch neu in der **AAPS**-Welt bist, leicht übersehen bzw. verwechselt.
 
-Nach der Auswahl passt **AAPS** die Basalrate entsprechend an, und wird von da an sowohl im Closed Loop als auch im Open Loop mit der neu berechneten Basalrate des prozentual erhöhten **Profils** arbeiten.
+Nach der Auswahl passt **AAPS** die Basalrate entsprechend an, und **AAPS** wird von da an sowohl im Closed Loop als auch im Open Loop mit der neu berechneten Basalrate des prozentual erhöhten **Profils** arbeiten.
 
 Die Wirkung einer prozentualen **Profil**anpassung wird in der unten stehenden Tabelle zusammengefasst:
 
@@ -153,7 +169,7 @@ mg/dl/IE         | IE zum Senken um
 
 ## Zeitliche Verschiebung des prozentual angepassten zirkadianen Profils
 
-Die Funktion 'Zeitverschiebung' verschiebt das gesamte, der inneren Uhr angepasste (zirkadiane), **Profil** um die angegebene Stundenanzahl. Dies kann in folgenden Situationen oder für Personengruppen hilfreich sein:
+Die Funktion 'Zeitverschiebung' im **Profil** verschiebt das gesamte, der inneren Uhr angepasste (zirkadiane), **Profil** um die angegebene Stundenanzahl. Dies kann in folgenden Situationen oder für Personengruppen hilfreich sein:
 
 - **Nacht- oder Schichtarbeitende**: Bei Nachtschichten verschiebst Du das **Profil** um so viele Stunden, wie Du später oder früher schlafen gehst oder aufwachst; 
 - **Reisen über und durch Zeitzonen**; oder

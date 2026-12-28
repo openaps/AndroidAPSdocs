@@ -37,9 +37,13 @@ W **AAPS** v4 preferencje znajdziesz na ekranie **Ustawienia**. Dostać się do 
 - W Androidzie 12 to ustawienie nie jest widoczne: **AAPS** zawsze używa języka telefonu.
 - Ustawienie ukryte w [trybie uproszczonym](#preferences-simple-mode).
 
-(preferences-simple-mode)= **Tryb uproszczony**
+(preferences-simple-mode)=
+
+**Tryb uproszczony**
 
 **Tryb uproszczony** jest domyślnie włączony po pierwszej instalacji **AAPS**. W **trybie uproszczonym** wiele ustawień jest ukrytych, a ich wartości są zastąpione wartościami domyślnymi. Wyłącz tryb uproszczony, gdy dobrze poznasz interfejs i ustawienia **AAPS**.
+
+Gdy Tryb uproszczony ukrywa coś na liście ustawień, baner na górze listy mówi „*Tryb uproszczony jest włączony, więc niektóre ustawienia są ukryte*”. Dotknij banera, aby przejść do przełącznika w sekcji **Ogólne**.
 
 **Obsługa stężenia insuliny**
 
@@ -317,13 +321,26 @@ Ustawienie ukryte w [trybie uproszczonym](#preferences-simple-mode).
 
 Algorytm używa BGI (wpływu na glikemię), aby ustalić, kiedy [węglowodany są wchłaniane](../DailyLifeWithAaps/CobCalculation.md).
 
-Gdy wchłaniania węglowodanów nie da się obliczyć dynamicznie na podstawie reakcji twojego organizmu, **AAPS** stosuje domyślny spadek węglowodanów. Zasadniczo jest to taki bezpiecznik. Ta wartość jest używana tylko w czasie przerw w odczytach **CGM** lub gdy aktywność fizyczna „zużywa” cały wzrost glikemii, który w innym przypadku pozwoliłby **AAPS** zmniejszać COB.
+Gdy wchłaniania węglowodanów nie da się obliczyć dynamicznie na podstawie reakcji twojego organizmu, **AAPS** stosuje domyślny spadek węglowodanów. Zasadniczo jest to taki bezpiecznik. Gdy masz COB, **AAPS** co 5 minut porównuje wpływ węglowodanów widoczny w twojej BG z tym minimum i używa większej z tych dwóch wartości.
 
 Mówiąc prosto: algorytm „wie”, jak twoja glikemia *powinna* się zachowywać pod wpływem aktualnej dawki insuliny itp. Za każdym razem, gdy glikemia rośnie bardziej niż oczekiwano, część węglowodanów zostaje uznana za wchłoniętą. Duża zmiana = dużo węglowodanów itd.
 
-Wartość min_5m_carbimpact określa domyślny wpływ wchłaniania węglowodanów na 5 minut. Pełny opis parametru znajdziesz w [dokumentacji OpenAPS o preferencjach i ustawieniach bezpieczeństwa](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+min_5m_carbimpact to minimalny wpływ węglowodanów na twoją BG, w mg/dl na 5 minut (także wtedy, gdy używasz mmol/l). Gdy masz COB, **AAPS** odejmuje od COB co najmniej tyle co 5 minut, nawet gdy nie widać tego po twojej BG.
 
-Wartość standardowa dla AMA to 3, dla SMB to 8.
+Aby zobaczyć, co ta wartość oznacza w gramach węglowodanów, podziel ją przez swoją wrażliwość na węglowodany i pomnóż przez 12. Wrażliwość na węglowodany to twój ISF podzielony przez twój IC: mówi, o ile 1 g węglowodanów podnosi twoją BG. Wynik to minimalna ilość węglowodanów, która ubywa z COB na godzinę.
+
+Na przykład przy ISF 40 mg/dl na jednostkę i IC 10 g na jednostkę 1 g węglowodanów podnosi BG o 4 mg/dl. Wartość 8 oznacza wtedy, że COB spada o co najmniej 8 ÷ 4 × 12 = 24 g na godzinę.
+
+To, skąd pochodzi minimum, zależy od [wtyczki wrażliwości](../DailyLifeWithAaps/SensitivityDetectionAndCob.md):
+
+- **Wrażliwość Oref1** używa stałego ustawienia **SMB min wpływ węglowodanów (5 min)**. Wartość domyślna to 8, a dozwolone są wartości od 1 do 12. Węglowodany, które pozostaną po upływie czasu ustawionego w **Czas odcięcia wchłaniania**, są usuwane.
+- **Wrażliwość AAPS** i **Wrażliwość ŚredniaWażona** nie używają stałej wartości. Dla każdego posiłku **AAPS** dzieli węglowodany przez **Maks. czas wchłaniania**, więc COB spada do zera najpóźniej na końcu tego czasu.
+
+Ustawienie **AMA min wpływ węglowodanów 5m** (domyślnie 3) należy do algorytmu OpenAPS AMA. To obliczanie COB go nie używa.
+
+Nie musisz ręcznie zmieniać żadnego ustawienia, gdy zmieniasz wtyczkę wrażliwości lub algorytm. Wartości domyślne zostały wybrane przez twórców algorytmu jako zabezpieczenie. Nie są to wartości sprawdzone klinicznie. Źródłem jest [dokumentacja OpenAPS o preferencjach i ustawieniach bezpieczeństwa](https://openaps.readthedocs.io/en/latest/docs/While%20You%20Wait%20For%20Gear/preferences-and-safety-settings.html?highlight=carbimpact#min-5m-carbimpact).
+
+Co to oznacza dla COB posiłku, przeczytasz na stronie [Obliczanie COB](#cob-calculation-oref1). Co zrobić, gdy COB spada do zera zbyt wcześnie, przeczytasz na stronie [Poradnik dostrajania profilu](#profiletuning-cob-zero-early).
 
 Wykres COB na ekranie głównym pokazuje, kiedy używana jest wartość min_5m_carbimpact: na górze krzywej COB pojawiają się pomarańczowe kropki.
 
@@ -352,7 +369,7 @@ W razie potrzeby włącz Watchdog BT (np. dla pomp Dana). Wyłącza Bluetooth na
 
 Dostępne tu opcje zależą od sterownika pompy wybranego w [Konfiguracja > Pompa](#Config-Builder-pump). Sparuj i skonfiguruj pompę zgodnie z [instrukcjami dla twojej pompy](../Getting-Started/CompatiblePumps.md).
 
-Na przykład dla **Pompa wirtualna** sekcja nazywa się **Ustawienia pompy wirtualnej**. Wybierasz **Typ pompy**, który ma udawać wirtualna pompa, oraz to, czy jej stan jest wysyłany do Nightscout:
+Na przykład dla **Pompa wirtualna** sekcja nazywa się **Ustawienia pompy wirtualnej**. Wybierasz **Typ pompy**, który wirtualna pompa naśladuje. Stan pompy jest zawsze wysyłany do Nightscout, więc przełącznika „Upload pump status to NS” (Wysyłaj stan pompy do NS) już nie ma:
 
 ![Ustawienia > Ustawienia pompy wirtualnej](../images/preferences/settings_virtual_pump.png)
 
@@ -395,6 +412,7 @@ Websocket utrzymuje otwarte połączenie z Nightscout, więc dane i polecenia do
 - Na głównym telefonie działają one tylko wtedy, gdy włączone jest **Zezwalaj na sterowanie z urządzenia opiekuna** albo Nightscout jest źródłem BG, bo tylko wtedy telefon utrzymuje otwarty websocket.
 - Jeśli źródło **CGM** masz na telefonie (np. xDrip lub BYODA), używaj jego alarmów zamiast alarmów Nightscout.
 - Ogłoszenia NS powtarzają [ogłoszenia](https://nightscout.github.io/nightscout/discover/#announcement) Nightscout w powiadomieniach **AAPS**.
+- Alarmy i ogłoszenia Nightscout docierają przez połączenie websocket. Na głównym telefonie działają tylko wtedy, gdy włączone jest **Zezwalaj na sterowanie z urządzenia opiekuna** albo Nightscout jest źródłem BG; w przeciwnym razie informuje o tym notatka pod oboma przełącznikami.
 - Możesz zmienić próg alarmów o nieaktualnych danych (stale data i urgent stale data), gdy przez pewien czas nie przychodzą żadne dane z Nightscout.
 
 ### Zdalne sterowanie

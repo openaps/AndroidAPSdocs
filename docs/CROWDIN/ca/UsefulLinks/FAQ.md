@@ -46,7 +46,7 @@ Si feu servir l'aplicació d'AAPS per al rellotge per fer un bolus o canviar la 
 
 Si us traieu la bomba per dutxar-vos, banyar-vos, nedar, fer esport o altres activitats, heu de dir a AAPS que no es lliura insulina, perquè l'IOB sigui correcte.
 
-Podeu desconnectar la bomba amb la [icona del llaç](#AapsScreens-loop-status) a la pantalla principal d'AAPS: premeu-la i seleccioneu **Desconnectar bomba** amb la durada que necessiteu. Si l'activitat dura més del previst, torneu a prémer la icona i trieu una durada nova: no cal reconnectar primer. Vegeu [Desconnectar la bomba per dutxar-se o fer activitat](#pumps-cannulas-disconnecting) per saber com evitar la falta d'insulina durant desconnexions llargues.
+La bomba es pot desconnectar des del [mode de funcionament](#AapsScreens-loop-status) de la pantalla principal d'AAPS: toqueu el cercle de glucèmia i seleccioneu **Desconnectar bomba** amb la durada que necessiteu. Si l'activitat dura més del previst, torneu-lo a tocar i trieu una durada nova: no cal que reconnecteu primer. Vegeu [Desconnectar la bomba per dutxar-se o fer activitat](#pumps-cannulas-disconnecting) per saber com evitar la falta d'insulina durant desconnexions llargues.
 
 #### Recomanacions que no es basen en una sola lectura del CGM
 
@@ -62,7 +62,9 @@ Hi ha diversos blogs amb bons consells per ajudar-vos a entendre els aspectes pr
     * [Hormones i autosens](https://web.archive.org/web/20170902081839/http://seemycgm.com/2017/06/06/hormones-2/) See my CGM (còpia arxivada)
     
 
-(what-emergency-equipment-is-recommended-to-take-with-me)= (FAQ-emergency-equipment)=
+(what-emergency-equipment-is-recommended-to-take-with-me)=
+
+(FAQ-emergency-equipment)=
 
 ### Quin material d'emergència es recomana portar?
 
@@ -304,9 +306,11 @@ Si no s'arriba a la bomba a temps, no canvia res: comproveu la connexió de la b
 
 Això només restableix la clau mestra. Una contrasenya o un PIN de configuració, d'aplicació o de bolus no es restableix, però sempre podeu fer servir la clau mestra en lloc d'ells.
 
-    {admonition} Fitxers de configuració antics
-    :class: warning
-    Els fitxers de configuració exportats amb la clau mestra antiga només es poden importar amb aquella contrasenya antiga.
+```{warning}
+**Fitxers de configuració antics**
+
+Els fitxers de configuració exportats amb la clau mestra antiga només es poden importar amb aquella contrasenya antiga.
+```
 
 (FAQ-where-are-settings-files)=
 
@@ -407,7 +411,7 @@ La marca d'avís vermella a la drecera de l'origen de glucèmia és una funció 
 
 Una marca d'avís vermella a la drecera de l'origen de glucèmia a la barra inferior (el triangle vermell de les versions antigues) vol dir que teniu glucèmies duplicades i AAPS no pot calcular les deltes amb precisió. El llaç tancat passa al mode **Suspensió per glucèmia baixa (LGS)**: continua reduint o suspenent la basal per protegir-vos de les hipoglucèmies, però no dona insulina de correcció. Per fer desaparèixer l'avís, heu d'eliminar una glucèmia de cada valor duplicat. Toqueu la drecera per obrir la [pantalla de l'origen de glucèmia](#aaps-screens-bg-source): el duplicat apareix marcat en vermell. Manteniu premuda una línia que vulgueu eliminar, marqueu una de cada parella de línies duplicades i toqueu la icona de la paperera. Potser haureu de restablir les bases de dades d'AAPS si hi ha massa glucèmies duplicades. En aquest cas, també perdreu les estadístiques, l'IOB, el COB i el perfil seleccionat.
 
-Quan l'avís desapareix, AAPS no torna sol al **Llaç tancat**. Premeu la icona del llaç a la pantalla principal i torneu a seleccionar **Llaç tancat**.
+Quan l'avís desapareix, AAPS no torna sol al **Llaç tancat**. Toqueu el cercle de glucèmia a la pantalla principal i torneu a seleccionar **Llaç tancat**.
 
 Possible origen del problema: xDrip i/o NS que omplen glucèmies antigues (backfilling).
 

@@ -155,12 +155,12 @@
 
     Αν δεν έχετε ενεργοποιήσει ποτέ προφίλ, εμφανίζεται πρώτα ένα βήμα **Απαιτείται προφίλ**. Επιλέξτε το προφίλ που θα εφαρμοστεί κατά την ενεργοποίηση.
 
-    > ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 η **Ενεργοποίηση Pod** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
-    > ```
+    ![Activate_Pod_1](../images/omnipod/Activate_Pod_1.png) ![Activate_Pod_2](../images/omnipod/Activate_Pod_2.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 η **Ενεργοποίηση Pod** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
+    ```
 
 02. Εμφανίζεται η οθόνη **Γέμισμα Pod**. Γεμίστε ένα νέο Pod με αρκετή ινσουλίνη για 3 ημέρες και περιμένετε να ακούσετε δύο μπιπ. Σημαίνουν ότι έχει γεμίσει η ελάχιστη ποσότητα των 80 μονάδων. Αδειάστε τελείως τη σύριγγα γεμίσματος, ακόμα και αφού ακούσετε τα δύο μπιπ. Όταν υπολογίζετε τη συνολική ποσότητα ινσουλίνης που χρειάζεστε για 3 ημέρες, λάβετε υπόψη ότι η πλήρωση του Pod χρησιμοποιεί 12 έως 15 μονάδες. Μην αφαιρέσετε ακόμα το καπάκι της βελόνας του Pod.
 
@@ -206,12 +206,12 @@
 
 11. Εμφανίζεται η οθόνη **Pod Ενεργοποιημένο**. Ελέγξτε ότι ο καθετήρας έχει εισαχθεί σωστά και αλλάξτε το Pod αν πιστεύετε ότι δεν έχει εισαχθεί σωστά. Πατήστε **Τέλος**. Συγχαρητήρια! Τώρα έχετε ξεκινήσει μια νέα ενεργή περίοδο χρήσης Pod.
 
-    > ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png) 
-    > 
-    > ```{admonition} Older screenshot
-    >     :class: note
-    >     Τα στιγμιότυπα οθόνης στα βήματα 2 έως 11 είναι από παλαιότερη έκδοση του **AAPS** και μπορεί να φαίνονται διαφορετικά στο **AAPS** 4. Τα βήματα **Επιλογή ινσουλίνης** και **Σημείο τοποθέτησης** δεν φαίνονται στις εικόνες.
-    > ```
+    ![Activate_Pod_13](../images/omnipod/Activate_Pod_13.png)
+
+    ```{admonition} Older screenshot
+    :class: note
+    Τα στιγμιότυπα οθόνης στα βήματα 2 έως 11 είναι από παλαιότερη έκδοση του **AAPS** και μπορεί να φαίνονται διαφορετικά στο **AAPS** 4. Τα βήματα **Επιλογή ινσουλίνης** και **Σημείο τοποθέτησης** δεν φαίνονται στις εικόνες.
+    ```
 
 12. Επιστρέφετε στην οθόνη αντλίας Omnipod. Το κουμπί **Ενεργοποίηση Pod** αντικαθίσταται από το **Απενεργοποίηση Pod**, γιατί δεν μπορείτε να ενεργοποιήσετε άλλο Pod χωρίς να απενεργοποιήσετε πρώτα το ενεργό.
 
@@ -236,12 +236,12 @@
 
 1. Ανοίξτε την οθόνη αντλίας Omnipod (**Διαχείριση** > **Αντλία**) και πατήστε **Απενεργοποίηση Pod**.
 
-   > ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 η **Απενεργοποίηση Pod** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
-   > ```
+   ![Deactivate_Pod_1](../images/omnipod/Deactivate_Pod_1.png) ![Deactivate_Pod_2](../images/omnipod/Deactivate_Pod_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 η **Απενεργοποίηση Pod** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
+   ```
 
 2. Στην οθόνη **Απενεργοποίηση Pod**, βεβαιωθείτε πρώτα ότι το RileyLink είναι πολύ κοντά στο Pod, αλλά όχι πάνω ή ακριβώς δίπλα σε αυτό. Μετά πατήστε **Επόμενο**. Ένα παράθυρο ρωτά *Ένα απενεργοποιημένο Pod δεν μπορεί να χρησιμοποιηθεί ξανά. Απενεργοποίηση αυτού του Pod τώρα;* Πατήστε **ΟΚ** για να ξεκινήσει η απενεργοποίηση του Pod ή **Ακύρωση** για να το κρατήσετε. Η απενεργοποίηση σταματά κάθε χορήγηση ινσουλίνης και δεν μπορεί να αναιρεθεί.
 
@@ -261,21 +261,21 @@
 
 5. Πατήστε **Τέλος** για να επιστρέψετε στην οθόνη αντλίας Omnipod.
 
-   > ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα στιγμιότυπα οθόνης στα βήματα 2 έως 5 είναι από παλαιότερη έκδοση του **AAPS** και μπορεί να φαίνονται διαφορετικά στο **AAPS** 4.
-   > ```
+   ![Deactivate_Pod_8](../images/omnipod/Deactivate_Pod_8.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα στιγμιότυπα οθόνης στα βήματα 2 έως 5 είναι από παλαιότερη έκδοση του **AAPS** και μπορεί να φαίνονται διαφορετικά στο **AAPS** 4.
+   ```
 
 6. Στην οθόνη αντλίας Omnipod, ελέγξτε ότι η **Κατάσταση RileyLink** δείχνει **Συνδέθηκε** και η **Κατάσταση Pod** δείχνει **Χωρίς Ενεργό Pod**.
 
-   > ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το **Τέλος** σας επιστρέφει απευθείας στην οθόνη αντλίας Omnipod. Δεν υπάρχει μενού Διαχείριση Pod ούτε καρτέλα **Omnipod (POD)**.
-   > ```
+   ![Deactivate_Pod_9](../images/omnipod/Deactivate_Pod_9.png)  ![Deactivate_Pod_10](../images/omnipod/Deactivate_Pod_10.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το **Τέλος** σας επιστρέφει απευθείας στην οθόνη αντλίας Omnipod. Δεν υπάρχει μενού Διαχείριση Pod ούτε καρτέλα **Omnipod (POD)**.
+   ```
 
 ### Αναστολή και συνέχιση της χορήγησης ινσουλίνης
 
@@ -291,16 +291,16 @@
 
 2. Όταν το Pod σταματήσει κάθε χορήγηση ινσουλίνης, η **Κατάσταση Pod** δείχνει **Σε αναστολή** και το κουμπί **Αναστολή** αντικαθίσταται από το **Συνέχιση Έγχυσης**.
 
-   > ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
-   > 
-   > ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
-   > 
-   > ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 αυτά τα βήματα γίνονται στην οθόνη αντλίας Omnipod αντί για την καρτέλα **Omnipod (POD)**, και το αποτέλεσμα φαίνεται στην **Κατάσταση Pod**.
-   > ```
+   ![Suspend_Insulin_Delivery_1](../images/omnipod/Suspend_Insulin_Delivery_1.png) ![Suspend_Insulin_Delivery_2](../images/omnipod/Suspend_Insulin_Delivery_2.png)
+
+   ![Suspend_Insulin_Delivery_3](../images/omnipod/Suspend_Insulin_Delivery_3.png)
+
+   ![Suspend_Insulin_Delivery_4](../images/omnipod/Suspend_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 αυτά τα βήματα γίνονται στην οθόνη αντλίας Omnipod αντί για την καρτέλα **Omnipod (POD)**, και το αποτέλεσμα φαίνεται στην **Κατάσταση Pod**.
+   ```
 
 Αν η εντολή αποτύχει, ένα παράθυρο **Προειδοποίηση** δείχνει «Απέτυχε η αναστολή της χορήγησης» με την αιτία. Ελέγξτε τη σύνδεση του RileyLink και δοκιμάστε ξανά.
 
@@ -312,16 +312,16 @@
 
 2. Όταν η εντολή πετύχει, η **Κατάσταση Pod** δείχνει ξανά **Σε λειτουργία** και το κουμπί **Συνέχιση Έγχυσης** εξαφανίζεται (το κουμπί **Αναστολή** εμφανίζεται ξανά, αν το έχετε ενεργοποιήσει).
 
-   > ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
-   > 
-   > ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
-   > 
-   > ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 αυτά τα βήματα γίνονται στην οθόνη αντλίας Omnipod αντί για την καρτέλα **Omnipod (POD)**, και το αποτέλεσμα φαίνεται στην **Κατάσταση Pod**.
-   > ```
+   ![Resume_Insulin_Delivery_1](../images/omnipod/Resume_Insulin_Delivery_1.png) ![Resume_Insulin_Delivery_2](../images/omnipod/Resume_Insulin_Delivery_2.png)
+
+   ![Resume_Insulin_Delivery_3](../images/omnipod/Resume_Insulin_Delivery_3.png)
+
+   ![Resume_Insulin_Delivery_4](../images/omnipod/Resume_Insulin_Delivery_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 αυτά τα βήματα γίνονται στην οθόνη αντλίας Omnipod αντί για την καρτέλα **Omnipod (POD)**, και το αποτέλεσμα φαίνεται στην **Κατάσταση Pod**.
+   ```
 
 Αν η εντολή αποτύχει, ένα παράθυρο **Προειδοποίηση** δείχνει «Απέτυχε η συνέχιση έγχυσης» με την αιτία. Ελέγξτε τη σύνδεση του RileyLink και δοκιμάστε ξανά.
 
@@ -335,30 +335,30 @@
 
 1. Όταν έρθει ο χρόνος προειδοποίησης, το Pod βγάζει μπιπ για να σας πει ότι θα λήξει σύντομα και πρέπει να αλλαχτεί. Στην οθόνη αντλίας Omnipod, το πεδίο **Το Pod Λήγει** δείχνει την ακριβή ώρα λήξης του Pod (72 ώρες μετά την ενεργοποίηση). Γίνεται **κίτρινο** 4 ώρες πριν. Το **Οριστικό τέλος Pod** δείχνει πότε το Pod σταματά να χορηγεί ινσουλίνη. Οι **Ειδοποιήσεις Ενεργού Pod** δείχνουν **Το Pod θα λήξει σύντομα** και εμφανίζεται το κουμπί **Σίγαση Ειδοποιήσεων**. Το **AAPS** δείχνει επίσης μια ειδοποίηση για την επερχόμενη λήξη του Pod.
 
-   > ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το κουμπί **ACK ALERTS** λέγεται **Σίγαση Ειδοποιήσεων** και βρίσκεται στην οθόνη αντλίας Omnipod.
-   > ```
+   ![Acknowledge_Alerts_1](../images/omnipod/Acknowledge_Alerts_1.png) ![Acknowledge_Alerts_2](../images/omnipod/Acknowledge_Alerts_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το κουμπί **ACK ALERTS** λέγεται **Σίγαση Ειδοποιήσεων** και βρίσκεται στην οθόνη αντλίας Omnipod.
+   ```
 
 2. Πατήστε **Σίγαση Ειδοποιήσεων**. Το RileyLink στέλνει στο Pod την εντολή να σταματήσει τα μπιπ προειδοποίησης λήξης.
 
-   > ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Η παραπάνω εικόνα είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το κουμπί λέγεται **Σίγαση Ειδοποιήσεων**.
-   > ```
+   ![Acknowledge_Alerts_3](../images/omnipod/Acknowledge_Alerts_3.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Η παραπάνω εικόνα είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το κουμπί λέγεται **Σίγαση Ειδοποιήσεων**.
+   ```
 
 3. Όταν γίνει σίγαση των ειδοποιήσεων, το Pod βγάζει δύο μπιπ. Οι **Ειδοποιήσεις Ενεργού Pod** δεν δείχνουν πια την προειδοποίηση, το κουμπί **Σίγαση Ειδοποιήσεων** εξαφανίζεται και το Pod σταματά τα μπιπ προειδοποίησης λήξης.
 
-   > ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Η παραπάνω εικόνα είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το αποτέλεσμα φαίνεται στην οθόνη αντλίας Omnipod: η προειδοποίηση εξαφανίζεται από τις **Ειδοποιήσεις Ενεργού Pod**.
-   > ```
+   ![Acknowledge_Alerts_4](../images/omnipod/Acknowledge_Alerts_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Η παραπάνω εικόνα είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το αποτέλεσμα φαίνεται στην οθόνη αντλίας Omnipod: η προειδοποίηση εξαφανίζεται από τις **Ειδοποιήσεις Ενεργού Pod**.
+   ```
 
 Αν η εντολή αποτύχει (για παράδειγμα το RileyLink είναι εκτός εμβέλειας του Pod), ένα παράθυρο **Προειδοποίηση** δείχνει «Απέτυχε η σίγαση ειδοποιήσεων» με την αιτία. Μετακινήστε το RileyLink πιο κοντά στο Pod και δοκιμάστε ξανά.
 
@@ -381,23 +381,23 @@
 
 1. Ανοίξτε την οθόνη αντλίας Omnipod (**Διαχείριση** > **Αντλία**) και πατήστε **Ιστορικό Pod**.
 
-   > ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το **Ιστορικό Pod** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
-   > ```
+   ![Pod_History_1](../images/omnipod/Pod_History_1.png) ![Pod_History_2](../images/omnipod/Pod_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 το **Ιστορικό Pod** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
+   ```
 
 2. Η οθόνη **Ιστορικό Pod** δείχνει όλες τις ενέργειες του Pod και τα αποτελέσματά τους, τις νεότερες πρώτες, ομαδοποιημένες ανά ημέρα. Από προεπιλογή είναι επιλεγμένο το **Όλα**. Πατήστε ένα από τα κουμπιά φίλτρου στο πάνω μέρος για να δείτε μόνο μία κατηγορία. Χρησιμοποιήστε το βέλος επιστροφής πάνω αριστερά για να επιστρέψετε στην οθόνη αντλίας Omnipod.
 
    > ![Η οθόνη «Ιστορικό Pod» με τα κουμπιά φίλτρου](../images/omnipod/Pod_History_3.png)
 
-   > ![Pod_History_4](../images/omnipod/Pod_History_4.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Το δεύτερο στιγμιότυπο οθόνης είναι από παλαιότερη έκδοση του **AAPS** και μπορεί να φαίνεται διαφορετικά στο **AAPS** 4.
-   > ```
+   ![Pod_History_4](../images/omnipod/Pod_History_4.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Το δεύτερο στιγμιότυπο οθόνης είναι από παλαιότερη έκδοση του **AAPS** και μπορεί να φαίνεται διαφορετικά στο **AAPS** 4.
+   ```
 
 ### Προβολή ρυθμίσεων και ιστορικού RileyLink
 
@@ -438,12 +438,12 @@
 
 1. Ανοίξτε την οθόνη αντλίας Omnipod (**Διαχείριση** > **Αντλία**) και πατήστε **Στατιστικά RileyLink**. Η καρτέλα **Ρυθμίσεις** δείχνει το συζευγμένο **RileyLink** και το ενεργό Pod (**Συσκευή**).
 
-   > ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 τα **Στατιστικά RileyLink** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_Settings_1](../images/omnipod/RileyLink_Statistics_Settings_1.png) ![RileyLink_Statistics_Settings_2](../images/omnipod/RileyLink_Statistics_Settings_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 τα **Στατιστικά RileyLink** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_Settings_3](../images/omnipod/RileyLink_Statistics_Settings_3.png)
 
@@ -473,12 +473,12 @@
 
 1. Ανοίξτε την οθόνη αντλίας Omnipod (**Διαχείριση** > **Αντλία**), πατήστε **Στατιστικά RileyLink** και μετά την καρτέλα **Ιστορικό**.
 
-   > ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png) 
-   > 
-   > ```{admonition} Older screenshot
-   >    :class: note
-   >    Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 τα **Στατιστικά RileyLink** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
-   > ```
+   ![RileyLink_Statistics_History_1](../images/omnipod/RileyLink_Statistics_History_1.png) ![RileyLink_Statistics_History_2](../images/omnipod/RileyLink_Statistics_History_2.png)
+
+   ```{admonition} Older screenshot
+   :class: note
+   Τα παραπάνω στιγμιότυπα οθόνης είναι από παλαιότερη έκδοση του **AAPS**. Στο **AAPS** 4 τα **Στατιστικά RileyLink** είναι κουμπί στην οθόνη αντλίας Omnipod και όχι στο μενού **POD MGMT**.
+   ```
 
    > ![RileyLink_Statistics_History_3](../images/omnipod/RileyLink_Statistics_History_3.png)
 
