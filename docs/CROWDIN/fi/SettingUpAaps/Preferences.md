@@ -522,7 +522,7 @@ Voit auttaa **AAPS**:n kehittämisessä lähettämällä kaatumisraportteja kehi
 
 **Asetusten automaattinen vienti**<br/> Kun otat tämän toiminnon käyttöön, sallit **AAPS**:n viedä asetukset ilman käyttäjän toimia. Tätä varten pääsalasana tallennetaan turvallisesti puhelimeesi (vain sinne) seuraavan manuaalisen viennin yhteydessä. Tallennettua salasanaa käytetään enintään 4 viikon ajan. 4 viikon kuluttua saat ilmoituksen, että salasana on vanhenemassa. Sen jälkeen salasanan voi 1 viikon lisäajan kuluessa päivittää viemällä asetukset käsin ylläpitovalikosta.
 
-Kun 1 viikon lisäaika on kulunut, tallennettu salasana vanhenee, ja kaikki automaattiset asetusten viennit keskeytyvät. Käyttäjä saa ilmoituksen, jossa häntä pyydetään syöttämään salasana uudelleen. [(**Automated settings exports**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) kirjataan **AAPS**:n 'Careportal'- ja 'Käyttäjän merkintä' -luetteloihin Hoidot-kohdassa.
+Kun 1 viikon lisäaika on kulunut, tallennettu salasana vanhenee, ja kaikki automaattiset asetusten viennit keskeytyvät. Käyttäjä saa ilmoituksen, jossa häntä pyydetään syöttämään salasana uudelleen. [(**Automated settings exports**)](#automating-preference-settings-export) kirjataan **AAPS**:n 'Careportal'- ja 'Käyttäjän merkintä' -luetteloihin Hoidot-kohdassa.
 
 Kun olet ottanut tämän valinnan käyttöön, tee asetusten vienti käsin. Silloin sinulta kysytään salasanaa, jotta **AAPS** voi tallentaa sen.
 
