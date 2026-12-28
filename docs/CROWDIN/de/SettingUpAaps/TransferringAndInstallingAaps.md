@@ -1,4 +1,6 @@
-# AAPS auf Dein Smartphone übertragen und installieren
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# AAPS übertragen und installieren
 
 Im vorherigen Abschnitt [**AAPS** erstellen](../SettingUpAaps/BuildingAaps.md), hast Du die **AAPS**-App (eine .apk-Datei) auf einem Computer erstellt (gebaut).
 
