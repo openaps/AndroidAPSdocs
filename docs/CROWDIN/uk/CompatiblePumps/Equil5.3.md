@@ -53,7 +53,9 @@
 * **Сигнал низького заряду акумулятора**: попереджає, коли батарея помпи майже розряджена.
 * **Сигнал низького рівня резервуара**: попереджає вас, коли в резервуарі мало інсуліну.
 * **Звук сигналу**: як помпа сповіщає вас: **Без звуку**, **Лише вібрація**, **Лише звук** або **Вібрація і звук**.
-* **Швидкість болюсу**: як швидко вводиться болюс: **1,5 Од/хв (стандартна)**, **3 Од/хв**, **6 Од/хв** або **12 Од/хв**. Швидший болюс може частіше викликати сигнали оклюзії.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Варіанти швидкості болюсу в налаштуваннях Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@
 * **Призупинити** / **Відновити введення**: зупинити або знову запустити введення інсуліну.
 * **Замінити резервуар**: проводить вас через від'єднання помпи, встановлення нового резервуара (і, якщо потрібно, нової батареї), заповнення і повторне прикріплення. Перший крок запитує: *Ви також встановите новий інфузійний набір (основу і канюлю)?*
   * **Так, новий інфузійний набір**: ви вибираєте місце, канюля заповнюється, і **AAPS** записує заміну інсуліну та заміну канюлі.
-  * **Ні, лише резервуар або акумулятор**: канюля не заповнюється, і **AAPS** записує лише заміну інсуліну.
+  * **Ні, лише резервуар або акумулятор**: канюля не заповнюється, і **AAPS** записує лише заміну інсуліну. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   Після заміни резервуара рівень батареї показується як **-**, доки **AAPS** знову не прочитає його з помпи.
 
