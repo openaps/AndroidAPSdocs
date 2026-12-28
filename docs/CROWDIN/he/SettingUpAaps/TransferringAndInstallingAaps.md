@@ -1,4 +1,6 @@
-# העברה והתקנה של AAPS בטלפון החכם
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# העברה והתקנה של AAPS
 
 בסעיף הקודם, [בניית **AAPS**](../SettingUpAaps/BuildingAaps.md), בניתם במחשב את אפליקציית **AAPS** (שהיא קובץ .apk).
 
