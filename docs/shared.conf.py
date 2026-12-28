@@ -486,19 +486,21 @@ def _apply_dash_entries(app, env):
         app.builder.write_doctree(docname, doctree.deepcopy())
 
 # Version badges as inline roles: {added}`4.0` and {changed}`4.0.2`.
-# Same look and same (Sphinx-translated) label as the versionadded / versionchanged
-# directives, but written inline, so the translation tool sees no code fence.
-def _version_badge_role(directive, css_class):
+# Write the role alone on its own line (under a heading, or as its own paragraph), never
+# inside a sentence: the translation tool then gets it as a separate string with nothing
+# to translate. The label has no words, so it is the same in every language:
+#   {added}`4.0`     ->  "AAPS 4.0+"      (green pill: exists since this version)
+#   {changed}`4.0.2` ->  "AAPS 4.0.2 ↻"   (amber pill: changed in this version)
+def _version_badge_role(css_class, pattern):
     def role(name, rawtext, text, lineno, inliner, options=None, content=None):
         from docutils import nodes
-        from sphinx.domains.changeset import versionlabels
-        label = str(versionlabels[directive]) % text.strip()
+        label = pattern % text.strip()
         return [nodes.inline(rawtext, label, classes=['versionmodified', css_class])], []
     return role
 
 def setup(app):
-    app.add_role('added', _version_badge_role('versionadded', 'added'))
-    app.add_role('changed', _version_badge_role('versionchanged', 'changed'))
+    app.add_role('added', _version_badge_role('added', 'AAPS %s+'))
+    app.add_role('changed', _version_badge_role('changed', 'AAPS %s \u21bb'))
     app.connect('doctree-read', _caption_from_heading)
     app.connect('doctree-read', _remember_dash_entries)
     app.connect('env-merge-info', _merge_dash_entries)
