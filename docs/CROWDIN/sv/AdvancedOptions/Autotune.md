@@ -1,4 +1,6 @@
-# Så använder du Autotune-pluginet
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Autotune-pluginet är en implementering av OpenAPS autotune-algoritm i AAPS. Det analyserar din senaste AAPS-historik och föreslår ändringar av dina basaldoser, ISF och KH-kvot.
 
