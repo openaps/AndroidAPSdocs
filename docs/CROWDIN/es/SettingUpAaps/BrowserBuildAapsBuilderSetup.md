@@ -135,7 +135,10 @@ Necesitarás las tres si alguna vez compilas AAPS de otra forma, por ejemplo con
 `````
 (aaps-builder-setup-step3)=
 ## Paso 3 – Da la clave a tu repositorio
-<span id="aapsb-s3wait">Primero termina el paso 2.</span>
+
+<div id="aapsb-s3wait">
+  Primero termina el paso 2.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Abre: <code class="aapsb-repoUrl"></code> ¿Ves «Page not found» (404)? Primero comprueba que has iniciado sesión en github.com en este navegador: GitHub muestra 404 para los repositorios privados cuando no has iniciado sesión. Si no, tu nombre de usuario o el nombre del repositorio del paso 1 no coinciden con tu repositorio: compruébalos en github.com y escríbelos en el paso 1. 2. Toca «Copy name» y pégalo en el campo pequeño «Name»: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Toca «Copy secret» y pega el código largo en el cuadro grande «Secret»: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> El secreto es un código muy largo (miles de caracteres), NO la palabra KEYSTORE_SET. Copia y pega primero el nombre y después el código largo. 4. Toca «Add secret». Hecho: nunca más tendrás que hacer esto.

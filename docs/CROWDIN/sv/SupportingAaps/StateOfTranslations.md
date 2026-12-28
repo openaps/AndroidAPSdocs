@@ -1,4 +1,6 @@
-# Översättningsstatus för appen och dokumentationen
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# Översättningsstatus
 
 Statusen uppdateras en gång i timmen och visar bara läget i Crowdin.
 

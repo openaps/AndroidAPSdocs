@@ -1,4 +1,6 @@
-# 應用程式與說明文件的翻譯進度
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# 翻譯狀態
 
 狀態每小時更新一次，僅反應 Crowdin 上的狀態。
 

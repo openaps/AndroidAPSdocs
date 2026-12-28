@@ -1,4 +1,6 @@
-# Byggevejledning til kommandolinjen
+(build-instructions-for-the-command-line)=
+
+# Bygning via kommandolinjen
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

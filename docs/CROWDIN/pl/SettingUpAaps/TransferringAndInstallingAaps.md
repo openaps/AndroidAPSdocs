@@ -1,4 +1,6 @@
-# Przenoszenie i instalacja AAPS na smartfonie
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Przenoszenie i instalacja AAPS
 
 W poprzedniej sekcji, [Budowanie **AAPS**](../SettingUpAaps/BuildingAaps.md), aplikacja **AAPS** (plik .apk) została zbudowana na komputerze.
 

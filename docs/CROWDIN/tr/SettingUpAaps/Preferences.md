@@ -522,7 +522,7 @@ Geliştiricilere çökme raporları göndererek **AAPS**'in daha da geliştirilm
 
 **Gözetimsiz Ayarlar Dışa Aktarımı**<br/> Bu özelliği etkinleştirerek **AAPS**'in ayarları sizin müdahaleniz olmadan dışa aktarmasına izin verirsiniz. Bunun için ana parola, bir sonraki elle dışa aktarmada güvenli bir şekilde (yalnızca) telefonunuzda saklanır. Saklanan parola en fazla 4 hafta boyunca kullanılır. 4 hafta sonra parolanın süresinin dolmak üzere olduğu size bildirilir. 1 haftalık ek süre boyunca parola, bakım menüsünden ayarları manuel olarak dışa aktararak yenilenebilir.
 
-1 haftalık ek süre dolduktan sonra saklanan parolanın süresi biter. Otomatik ayar dışa aktarımları iptal edilir ve kullanıcıya bildirim gönderilerek parolayı yeniden girmesi istenir. [(**Otomatik ayar dışa aktarımları**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), Tedaviler altındaki **AAPS** 'Careportal' ve 'Kullanıcı girişi' listelerine kaydedilir.
+1 haftalık ek süre dolduktan sonra saklanan parolanın süresi biter. Otomatik ayar dışa aktarımları iptal edilir ve kullanıcıya bildirim gönderilerek parolayı yeniden girmesi istenir. [(**Otomatik ayar dışa aktarımları**)](#automating-preference-settings-export), Tedaviler altındaki **AAPS** 'Careportal' ve 'Kullanıcı girişi' listelerine kaydedilir.
 
 Bu seçeneği etkinleştirdikten sonra mutlaka manuel bir ayar dışa aktarımı yapın. Bu sırada parolanız istenir ve **AAPS** onu saklayabilir.
 

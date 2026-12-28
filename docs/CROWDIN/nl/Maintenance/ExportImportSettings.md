@@ -107,9 +107,9 @@ Om instellingen te exporteren of te importeren, open je het **menu** (☰) en ki
 (ExportImportSettings-Automating-Settings-Export)=
 ### Instellingen automatisch exporteren
 
-Om de instellingen automatisch te exporteren [(**zie Automatisering**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) open je [**Instellingen** > **Onderhoud**](#preferences-maintenance-settings), klap je **Automatisch instellingen exporteren** open en zet je **Schakel automatische instellingen export in** aan.
+Om de instellingen automatisch te exporteren [(**zie Automatisering**)](#automating-preference-settings-export) open je [**Instellingen** > **Onderhoud**](#preferences-maintenance-settings), klap je **Automatisch instellingen exporteren** open en zet je **Schakel automatische instellingen export in** aan.
 
-Je kunt nu een [Automatisering](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) instellen die de instellingen exporteert, regelmatig (_bijv._ elke week) of na een podwissel.
+Je kunt nu een [Automatisering](#automating-preference-settings-export) instellen die de instellingen exporteert, regelmatig (_bijv._ elke week) of na een podwissel.
 
 _**Let op:** bij het importeren van instellingen moet je altijd het AAPS hoofdwachtwoord invoeren!_
 
@@ -189,6 +189,20 @@ Als het bestand een pomp kiest die deze versie van **AAPS** niet heeft, schakelt
 14. Alleen voor gebruikers van pompen zonder slang (Omnipod en Medtrum): heb je **Vervang ook de pompinstellingen** aangevinkt en is de back-up van je **Instellingen** niet gemaakt tijdens de pod die je nu gebruikt? Dan moet je een nieuwe pod starten om insuline toe te dienen.
 
 **Probleemoplossing:** lukt het niet om een actief profiel in te stellen vanuit het hoofdscherm van **AAPS**? Open dan het **menu** (☰) linksboven > **Configuratie** > **Pomp** > kies **Virtuele Pomp** > kies daarna weer je eigen pomptype
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Een instellingenbestand uit AAPS 3.x importeren
+
+Je kunt een instellingenbestand dat is geëxporteerd uit **AAPS** 3.3 of 3.4 met dezelfde stappen importeren. Het bestand moet een versleutelde export zijn (beveiligd met je hoofdwachtwoord).
+
+- In de bestandenlijst waarschuwt **AAPS** dat het bestand uit een andere hoofdversie komt. Dit is normaal: controleer je instellingen na het importeren.
+- Instellingen die in **AAPS** v4 een nieuwe naam hebben gekregen, worden omgezet als je op **OK** tikt. Daarvóór wordt er niets gewijzigd.
+- Het aantal instellingen dat bij **Geïmporteerde instellingen toepassen?** wordt getoond, kan lager zijn dan het aantal instellingen dat echt wordt gewijzigd.
+- Je profielen, de plug-ins die in **Configuratie** zijn gekozen, je leerdoelen en de loopmodus worden geïmporteerd. Als je de plug-in **Dynamische ISF** gebruikte, kiest **AAPS** **SMB** en zet het **Dynamische ISF** aan.
+- Je insuline wordt niet geïmporteerd. Controleer na het importeren de insuline die is gemarkeerd als **ACTIEF** in **Beheren → Insuline-instellingen**, zie [De insuline die in gebruik is, kun je niet bewerken](#v4changes-active-insulin).
+- Een bestand uit **AAPS** 3.3 bevat nog de oude inloggegevens van Tidepool. Die worden verwijderd en je moet opnieuw [inloggen bij Tidepool](../SettingUpAaps/Tidepool.md).
+- Instellingen die bij deze telefoon horen, zoals hoe ver de synchronisatie met Nightscout, xDrip+ of Tidepool is, worden nooit geïmporteerd. Instellingen die deze versie van **AAPS** niet kent, worden overgeslagen.
 
 ### Tip voor Dana RS gebruikers
 

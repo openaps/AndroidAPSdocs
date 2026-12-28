@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # AAPS:n kokoonpanon muuttaminen
 
 Kun olet käynyt läpi **[ohjatun käyttöönoton](../SettingUpAaps/SetupWizard.md)**, sinun ei tarvitse ajaa koko ohjattua toimintoa uudelleen, jos haluat muuttaa vain osaa **AAPS**:n kokoonpanosta.

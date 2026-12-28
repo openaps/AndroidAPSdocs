@@ -1,4 +1,6 @@
-# 앱과 문서의 번역 상태
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# 번역 상태
 
 상태는 1시간에 한 번 업데이트되며, Crowdin의 상태만 보여 줍니다.
 

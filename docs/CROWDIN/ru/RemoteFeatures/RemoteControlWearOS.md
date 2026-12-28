@@ -206,7 +206,7 @@ AAPS предоставляет дополнения, перечисленные
 * **Базальная скорость** (`SHORT TEXT`, открывает *Меню*): текущая базальная скорость.
 * **BR & IoB** (`SHORT TEXT`, открывает *Меню*): активный инсулин в первой строке, базальная скорость во второй.
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` В виде шкалы оно также показывает, сколько времени осталось у временной цели. Шкала полная в начале и пустая в конце. Без временной цели она пустая. См. [Боковые полосы](#wearos-overview-watchface-side-bars) циферблата «Главный экран».
 * **База, актУг & актИнс** (`SHORT TEXT`, открывает *Меню*): базальная скорость в первой строке, активные углеводы и активный инсулин во второй.
 
 **Цикл и телефон**
@@ -225,7 +225,7 @@ AAPS предоставляет дополнения, перечисленные
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| Работает временная цель                                                                                                       | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 

@@ -107,9 +107,9 @@ Per exportar o importar la configuració, obriu el **menú** (☰) i seleccioneu
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatitzar l'exportació de la configuració
 
-Per automatitzar les exportacions de la configuració [(**vegeu Automatització**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), obriu [**Configuració** > **Manteniment**](#preferences-maintenance-settings), desplegueu **Exportació automàtica de la configuració** i activeu **Activar l'exportació automàtica de la configuració**.
+Per automatitzar les exportacions de la configuració [(**vegeu Automatització**)](#automating-preference-settings-export), obriu [**Configuració** > **Manteniment**](#preferences-maintenance-settings), desplegueu **Exportació automàtica de la configuració** i activeu **Activar l'exportació automàtica de la configuració**.
 
-Ara podeu configurar l'[Automatització](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) perquè exporti la configuració, de manera regular (_per exemple_, cada setmana) o després d'un canvi de pod.
+Ara podeu configurar l'[Automatització](#automating-preference-settings-export) perquè exporti la configuració, de manera regular (_per exemple_, cada setmana) o després d'un canvi de pod.
 
 _**Nota:** En importar la configuració, l'usuari sempre ha d'introduir la clau mestra d'AAPS!_
 
@@ -189,6 +189,20 @@ Si el fitxer seleccionava una bomba que aquesta versió d'**AAPS** no té, **AAP
 14. Només per a usuaris de bombes sense tub (Omnipod i Medtrum): si heu marcat **Substituir també la configuració de la bomba** i la còpia de seguretat de la **Configuració** no és del mateix pod que feu servir ara, haureu d'iniciar un pod nou per començar el lliurament d'insulina.
 
 **Resolució de problemes:** si no podeu activar un perfil des de la pantalla principal d'**AAPS**, obriu el **menú** (☰) a dalt a l'esquerra > **Configurador** > **Bomba** > canvieu a **Bomba virtual** > després torneu a canviar al vostre tipus de bomba
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Importar un fitxer de configuració d'AAPS 3.x
+
+Podeu importar un fitxer de configuració exportat des d'**AAPS** 3.3 o 3.4 amb els mateixos passos. El fitxer ha de ser una exportació xifrada (protegida amb la vostra clau mestra).
+
+- A la llista de fitxers, **AAPS** avisa que el fitxer ve d'una versió principal diferent. És normal: comproveu la configuració després de la importació.
+- Les opcions de configuració que han canviat de nom a **AAPS** v4 es converteixen quan toqueu **OK**. Abans d'això no es canvia res.
+- El nombre d'opcions de configuració que es mostra a **Aplicar la configuració importada?** pot ser inferior al nombre d'opcions que es canvien realment.
+- S'importen els vostres perfils, els plugins seleccionats al **Configurador**, els vostres objectius i el mode del llaç. Si fèieu servir el plugin **ISF dinàmic**, **AAPS** selecciona **SMB** i activa **ISF dinàmic**.
+- La vostra insulina no s'importa. Després de la importació, comproveu la insulina marcada com a **ACTIU** a **Gestionar → Configuració d'insulina**, vegeu [La insulina en ús no es pot editar](#v4changes-active-insulin).
+- Un fitxer d'**AAPS** 3.3 encara conté l'antic inici de sessió de Tidepool. S'elimina, i heu de tornar a [iniciar la sessió a Tidepool](../SettingUpAaps/Tidepool.md).
+- La configuració pròpia d'aquest telèfon, com ara fins on ha arribat la sincronització amb Nightscout, xDrip+ o Tidepool, no s'importa mai. Les opcions de configuració que aquesta versió d'**AAPS** no coneix s'ometen.
 
 ### Nota per als usuaris de Dana RS
 

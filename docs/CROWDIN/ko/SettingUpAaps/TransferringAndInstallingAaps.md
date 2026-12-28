@@ -1,4 +1,6 @@
-# AAPS를 스마트폰으로 옮기고 설치하기
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# AAPS 옮기고 설치하기
 
 이전 섹션 [**AAPS** 빌드](../SettingUpAaps/BuildingAaps.md)에서 컴퓨터로 **AAPS** 앱(.apk 파일)을 빌드했습니다.
 

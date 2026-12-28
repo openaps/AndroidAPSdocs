@@ -1,4 +1,6 @@
-# Cómo usar el complemento Autotune
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 El complemento Autotune es una implementación del algoritmo autotune de OpenAPS dentro de AAPS. Analiza tu historial reciente de AAPS para proponer ajustes de tus dosis basales, ISF y ratio de carbohidratos.
 

@@ -206,7 +206,7 @@ AAPS leverer komplikationerne nedenfor. »Åbner« er det, et tryk gør, når **
 * **Basalrate** (`SHORT TEXT`, åbner *Menu*): den aktuelle basalrate.
 * **BR & IoB** (`SHORT TEXT`, åbner *Menu*): insulin om bord på første linje, basalraten på anden linje.
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Som måler viser den også, hvor meget tid der er tilbage af det midlertidige mål. Måleren er fuld ved starten og tom ved slutningen. Uden et midlertidigt mål er den tom. Se [Sidebjælker](#wearos-overview-watchface-side-bars) for Urskive med oversigt.
 * **BR, CoB & IoB** (`SHORT TEXT`, åbner *Menu*): basalraten på første linje, kulhydrater om bord og insulin om bord på anden linje.
 
 **Loop og telefon**
@@ -225,7 +225,7 @@ Vælgeren **Loop-tilstand**, som den åbnes fra komplikationen, hovedmenuen elle
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| Et midlertidigt mål kører                                                                                                     | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 

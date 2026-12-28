@@ -1,4 +1,6 @@
-# AAPS perkėlimas ir įdiegimas telefone
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# AAPS perkėlimas ir įdiegimas
 
 Ankstesniame skyriuje [**AAPS** kūrimas](../SettingUpAaps/BuildingAaps.md) kompiuteryje sukūrėte **AAPS** programėlę (tai yra .apk failas).
 

@@ -206,7 +206,7 @@ AAPS oferă complicațiile de mai jos. „Deschide” este ce face o apăsare c�
 * **Rată bazală** (`SHORT TEXT`, deschide *Meniu*): rata bazală curentă.
 * **BR & IoB** (`SHORT TEXT`, deschide *Meniu*): insulina activă pe primul rând, rata bazală pe al doilea.
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Ca indicator, arată și cât timp a mai rămas din ținta temporară. Indicatorul este plin la început și gol la sfârșit. Fără o țintă temporară, este gol. Vedeți [Bare laterale](#wearos-overview-watchface-side-bars) la Cadranul cu prezentare generală.
 * **BR, CoB & IoB** (`SHORT TEXT`, deschide *Meniu*): rata bazală pe primul rând, carbohidrații activi și insulina activă pe al doilea.
 
 **Buclă și telefon**
@@ -225,7 +225,7 @@ Selectorul **Mod de funcționare**, așa cum se deschide din complicație, din m
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| Rulează o țintă temporară                                                                                                     | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 

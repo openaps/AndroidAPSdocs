@@ -206,7 +206,7 @@ AAPS levert de complicaties hieronder. "Opent" is wat een tik doet als **Complic
 * **Basaal snelheid** (`SHORT TEXT`, opent *Menu*): de huidige basaalstand.
 * **BR & IOB** (`SHORT TEXT`, opent *Menu*): actieve insuline op de eerste regel, de basaalstand op de tweede.
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Als meter toont deze complicatie ook hoeveel tijd van het tijdelijke streefdoel er nog over is. De meter is vol aan het begin en leeg aan het einde. Zonder tijdelijk streefdoel is hij leeg. Zie [Zijbalken](#wearos-overview-watchface-side-bars) van de Wijzerplaat Overzicht.
 * **BR, CoB & IoB** (`SHORT TEXT`, opent *Menu*): de basaalstand op de eerste regel, actieve koolhydraten en actieve insuline op de tweede.
 
 **Loop en telefoon**
@@ -225,7 +225,7 @@ De keuzelijst **Bedrijfsmodus**, zoals die opent vanuit de complicatie, het hoof
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| Er loopt een tijdelijk streefdoel                                                                                             | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 

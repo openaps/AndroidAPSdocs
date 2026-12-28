@@ -84,21 +84,21 @@ CGM의 최신 혈당 측정값은 왼쪽의 큰 원 안에 표시되며, 이전 
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). 그래프의 SMB와 같은 삼각형입니다:
+{bdg-info}`AAPS 4.0.2+` 폐쇄 루프에서는 혈당 원 둘레 화살표의 아래쪽 끝에 있는 작은 삼각형이 [SMB](#Open-APS-features-super-micro-bolus-smb)의 상태를 보여 줍니다. 그래프의 SMB와 같은 삼각형입니다:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **채워진** 삼각형: SMB가 켜져 있고 마지막 루프 실행에서 SMB를 허용했습니다. 인슐린이 필요하지 않아서 루프가 SMB를 주입하지 않은 경우에도 삼각형은 채워져 있습니다.
+* **윤곽선만 있는** 삼각형: 설정에서 SMB가 켜져 있지만 마지막 루프 실행에서 SMB를 허용하지 않았습니다
+* 삼각형 **없음**: SMB가 꺼져 있거나, 알고리즘에 SMB가 없습니다(AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+삼각형은 마지막 루프 실행에서 결정한 내용을 보여 주므로 루프가 실행될 때마다 바뀔 수 있습니다. 루프 실행에서 SMB를 허용하지 않는 이유의 예는 다음과 같습니다:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* [높은 임시 목표에서 SMB 활성화](#Open-APS-features-enable-smb-with-high-temp-targets)가 꺼져 있는데 임시 목표가 높은 경우
+* **SMB 활성화** 설정 중 지금 해당하는 것이 하나도 없는 경우, 예를 들어 [항상 SMB 활성화](#Open-APS-features-enable-smb-always)가 꺼져 있는데 활성 탄수화물이 없는 경우
+* 혈당이 낮거나, 예측값이 너무 낮게 내려가는 경우
+* 혈당이 매우 빠르게 올라가는 경우(5분 동안 혈당 값의 20%를 넘게 상승)
+* 아직 도달하지 못한 목표(Objectives)가 있거나, 펌프가 SMB를 주입할 수 없는 경우
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+지난 10분 동안 루프가 실행되지 않은 경우에도 삼각형은 윤곽선만 표시됩니다. 페어링된 **AAPSClient**와 [개요 워치 페이스](#wearos-overview-watchface)는 메인 휴대폰과 같은 삼각형을 표시합니다.
 
 루프 대화 상자를 열려면 **혈당 원**이나 막대 시작 부분의 실행 모드를 탭하십시오. 대화 상자의 내용은 현재 상태에 따라 다릅니다.
 

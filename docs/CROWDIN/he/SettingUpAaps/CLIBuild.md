@@ -1,4 +1,6 @@
-# הוראות בנייה משורת הפקודה
+(build-instructions-for-the-command-line)=
+
+# בנייה משורת הפקודה
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

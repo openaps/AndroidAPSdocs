@@ -1,4 +1,6 @@
-# Přenos a instalace AAPS na váš telefon
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Přenos a instalace AAPS
 
 V předchozí části, [Sestavení **AAPS**](../SettingUpAaps/BuildingAaps.md), jste na počítači sestavili aplikaci **AAPS** (je to soubor .apk).
 

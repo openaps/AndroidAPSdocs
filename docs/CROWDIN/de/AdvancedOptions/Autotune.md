@@ -1,4 +1,6 @@
-# Wie man das Autotune-Modul benutzt
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Das Autotune-Modul ist die Umsetzung des OpenAPS Autotune-Algorithmus in AAPS. Es analysiert Deine letzte AAPS-Historie und schlägt Anpassungen Deiner Basalraten, Deines ISF und Deines KH-Faktors vor.
 

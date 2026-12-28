@@ -84,21 +84,21 @@ Les couleurs des modes de fonctionnement :
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). C'est le même triangle que celui des SMB dans le graphique :
+{bdg-info}`AAPS 4.0.2+` En boucle fermée, un petit triangle en bas de la flèche autour du cercle de glycémie montre l'état des [SMB](#Open-APS-features-super-micro-bolus-smb). C'est le même triangle que celui des SMB dans le graphique :
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* triangle **plein** : les SMB sont activés, et la dernière exécution de la boucle les a autorisés. Le triangle est aussi plein quand la boucle n'a pas donné de SMB parce qu'aucune insuline n'était nécessaire.
+* triangle **vide (contour seul)** : les SMB sont activés dans vos paramètres, mais la dernière exécution de la boucle ne les a pas autorisés
+* **pas de** triangle : les SMB sont désactivés, ou l'algorithme n'a pas de SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Le triangle montre ce que la dernière exécution de la boucle a décidé, il peut donc changer à chaque exécution. Voici des exemples de raisons pour lesquelles une exécution de la boucle n'autorise pas les SMB :
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* une cible temporaire haute, alors que [Activer les SMB avec Cibles Temp hautes](#Open-APS-features-enable-smb-with-high-temp-targets) est désactivé
+* aucun des paramètres **Activer SMB** ne s'applique maintenant, par exemple il n'y a pas de glucides actifs alors que [Activer en permanence les SMB](#Open-APS-features-enable-smb-always) est désactivé
+* votre glycémie est basse, ou la prédiction descend trop bas
+* votre glycémie monte très vite, de plus de 20% de sa valeur en 5 minutes
+* un objectif n'est pas encore atteint, ou la pompe ne peut pas injecter de SMB
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Le triangle est aussi un simple contour quand la boucle ne s'est pas exécutée au cours des 10 dernières minutes. Un **AAPSClient** associé et le [Cadran Aperçu](#wearos-overview-watchface) affichent le même triangle que le téléphone principal.
 
 Appuyez sur le **cercle de glycémie**, ou sur le mode de fonctionnement au début de la pilule, pour ouvrir la boîte de dialogue Boucle. Le contenu de la boîte de dialogue dépend de l'état actuel :
 

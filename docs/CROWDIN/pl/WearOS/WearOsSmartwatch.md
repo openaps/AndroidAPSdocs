@@ -99,10 +99,10 @@ Jeśli w **Ustawienia** > **Bezpieczeństwo i prywatność** jest ustawiony **Ty
 
 Co pokazuje:
 
-- **Koło BG** z ekranu głównego: wartość glukozy, delta, wiek odczytu i trend. Strzałka trybu pracy i znacznik SMB są na pierścieniu, tak jak na telefonie. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **Koło BG** z ekranu głównego: wartość glukozy, delta, wiek odczytu i trend. Strzałka trybu pracy i znacznik SMB są na pierścieniu, tak jak na telefonie. Znacznik SMB to mały trójkąt. Jest wypełniony, gdy ostatni przebieg pętli pozwolił na SMB. Jest samym konturem, gdy przebieg pętli nie pozwolił na SMB, na przykład przy wysokim celu tymczasowym. Gdy SMB jest wyłączone, nie ma trójkąta. Przyczyny opisuje [trójkąt SMB](#aaps-screens-smb-triangle) w opisie ekranu głównego na telefonie.
 - **IOB** i **COB** pod kołem. Węglowodany wpisane na późniejszy czas są pokazane w miejscu nazwy **COB**, na przykład „32 g później”.
 - **Insulina teraz**: jeden wiersz o tym, co pętla robi teraz z insuliną. Pokazuje bazę tymczasową w % i ostatni SMB. Gdy pętla nie działa (wstrzymana, odłączona lub wyłączona), pokazuje pozostały czas. Dla trybu bez końca pokazuje nazwę trybu.
-- **Dwa paski boczne** przy krawędzi ekranu. Domyślnie lewy pasek pokazuje baterię telefonu z **AAPS**, a prawy pasek insulinę pozostałą w zbiorniku. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **Dwa paski boczne** przy krawędzi ekranu. Domyślnie lewy pasek pokazuje baterię telefonu z **AAPS**, a prawy pasek insulinę pozostałą w zbiorniku. Możesz zmienić to, co pokazuje każdy pasek, na przykład na swój cel, zobacz [Paski boczne](#wearos-overview-watchface-side-bars).
 
 Dotknięcie otwiera odpowiedni ekran aplikacji na zegarku:
 
@@ -120,27 +120,27 @@ Tak działają dotknięcia, gdy **Akcja po kliknięciu komplikacji** ma wartoś�
 
 **Paski boczne.** Przytrzymaj tarczę, dotknij **Dostosuj** i wybierz źródło danych dla **Po lewej stronie koła** i **Po prawej stronie koła**. Zmienić można tylko dwa paski boczne. Pozostałe części tarczy są stałe.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Pasek boczny ma ikonę nad paskiem i wartość pod nim. Do paska bocznego pasują te źródła danych:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Bateria uploadera/telefonu** i **Zbiornik** z **AAPS**. Są ustawione domyślnie.
+- **Cel** z **AAPS**: twój cel albo cel tymczasowy i jego pozostały czas.
+- Źródła danych zegarka i innych aplikacji, na przykład bateria zegarka, kroki lub tętno.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+Pasek jest wypełniany, gdy źródło danych wysyła wartość z zakresem lub wartością docelową, na przykład kroki do twojego dziennego celu. Źródło danych, które wysyła tylko tekst, pokazuje swoją ikonę i wartość, bez paska. Dotknięcie paska bocznego otwiera ekran jego źródła danych. Źródła danych z **AAPS** opisuje sekcja [Komplikacje](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Cel w pasku bocznym.** Wybierz **Cel**, aby widzieć swój cel na tarczy.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Brak celu tymczasowego                                                                                | Działa cel tymczasowy                                                                                                  |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| ![Tarcza z przeglądem z celem w prawym pasku bocznym](../images/wearos/overview_watchface_target.png) | ![Tarcza z przeglądem z celem tymczasowym w prawym pasku bocznym](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Brak celu tymczasowego:** ikona celu jest nad paskiem, a twój cel pod nim. Pasek jest pusty.
+- **Działa cel tymczasowy:** pozostały czas jest nad paskiem, w miejscu ikony. Cel tymczasowy jest pod paskiem. Pasek pokazuje, ile czasu pozostało: jest pełny na początku i pusty na końcu.
+- **Cel tymczasowy bez końca**, na przykład ze [sceny](#scenes) bez czasu trwania: pasek jest pełny i nie ma czasu.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+Na drugim obrazku trójkąt SMB jest samym konturem. Cel tymczasowy jest wysoki, a **Włącz SMB z wysokim tymczasowym poziomem docelowym** jest wyłączone, więc pętla nie podaje SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Gdy **Sterowanie z zegarka** jest wyłączone w telefonie, otwiera menu główne.
 
 **Ekran zawsze włączony.** Ekran zawsze włączony pokazuje godzinę i to samo koło BG, przyciemnione, z odczytem w kolorze białym. Dwa przełączniki w edytorze tarczy pokazują lub ukrywają pozostałe części: **Zawsze włączony: IOB i COB** oraz **Zawsze włączony: insulina teraz**. Oba są domyślnie włączone. Paski boczne nie są pokazywane na ekranie zawsze włączonym. Wiek odczytu rośnie sam, także gdy zegarek śpi.
 

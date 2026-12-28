@@ -107,9 +107,9 @@ Norėdami eksportuoti ar importuoti nustatymus, atidarykite **meniu** (☰) ir p
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatinis nustatymų eksportavimas
 
-Norėdami nustatymus eksportuoti automatiškai [(**žr. Automatizacija**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), atidarykite [**Nustatymai** > **Servisas**](#preferences-maintenance-settings), išskleiskite **Automatinis nustatymų eksportavimas** ir įjunkite **Įjungti automatinį nustatymų eksportavimą**.
+Norėdami nustatymus eksportuoti automatiškai [(**žr. Automatizacija**)](#automating-preference-settings-export), atidarykite [**Nustatymai** > **Servisas**](#preferences-maintenance-settings), išskleiskite **Automatinis nustatymų eksportavimas** ir įjunkite **Įjungti automatinį nustatymų eksportavimą**.
 
-Dabar galite nustatyti [automatizaciją](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), kuri eksportuotų nustatymus reguliariai (_pvz._, kas savaitę) arba po Pod keitimo.
+Dabar galite nustatyti [automatizaciją](#automating-preference-settings-export), kuri eksportuotų nustatymus reguliariai (_pvz._, kas savaitę) arba po Pod keitimo.
 
 _**Pastaba:** importuojant nustatymus, visada reikia įvesti AAPS pagrindinį slaptažodį!_
 
@@ -189,6 +189,20 @@ Jei faile pasirinkta pompa, kurios ši **AAPS** versija neturi, **AAPS** perjung
 14. Tik pompų be vamzdelio (Omnipod ir Medtrum) naudotojams: jei pažymėjote **Taip pat pakeisti pompos nustatymus**, o jūsų **nustatymų** atsarginė kopija buvo padaryta ne su tuo Pod, kurį dabar naudojate, insulino tiekimui pradėti turėsite pradėti naują Pod.
 
 **Trikčių šalinimas:** jei **AAPS** pagrindiniame ekrane nepavyksta nustatyti aktyvaus profilio, atidarykite **meniu** (☰) viršuje kairėje > **Konfigūracija** > **Pompa** > perjunkite į **Virtuali pompa** > tada vėl perjunkite į savo pompos tipą
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Nustatymų failo iš AAPS 3.x importavimas
+
+Nustatymų failą, eksportuotą iš **AAPS** 3.3 arba 3.4, galite importuoti atlikdami tuos pačius veiksmus. Failas turi būti užšifruotas eksportas (apsaugotas jūsų pagrindiniu slaptažodžiu).
+
+- Failų sąraše **AAPS** įspėja, kad failas yra iš kitos pagrindinės versijos. Taip ir turi būti: po importo patikrinkite savo nustatymus.
+- Nustatymai, kurie **AAPS** v4 buvo pervadinti, konvertuojami, kai bakstelite **OK**. Iki tol niekas nepakeičiama.
+- Lange **Taikyti importuotus nustatymus?** rodomas nustatymų skaičius gali būti mažesnis už iš tikrųjų pakeičiamų nustatymų skaičių.
+- Importuojami jūsų profiliai, skiltyje **Konfigūracija** pasirinkti įskiepiai, jūsų mokymo etapai ir ciklo režimas. Jei naudojote įskiepį **Dinaminis JIF**, **AAPS** pasirenka **SMB** ir įjungia **Dinaminis JIF**.
+- Jūsų insulinas neimportuojamas. Po importo patikrinkite insuliną, pažymėtą **AKTYVUS**, skiltyje **Valdymas → Insulino nustatymai**, žr. [Naudojamo insulino redaguoti negalima](#v4changes-active-insulin).
+- Faile iš **AAPS** 3.3 vis dar yra seni Tidepool prisijungimo duomenys. Jie pašalinami, todėl turite iš naujo [prisijungti prie Tidepool](../SettingUpAaps/Tidepool.md).
+- Šiam telefonui priklausantys nustatymai, pavyzdžiui, iki kur atliktas sinchronizavimas su Nightscout, xDrip+ arba Tidepool, niekada neimportuojami. Nustatymai, kurių ši **AAPS** versija nežino, praleidžiami.
 
 ### Pastaba Dana RS vartotojams
 

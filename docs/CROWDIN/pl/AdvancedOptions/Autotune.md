@@ -1,4 +1,6 @@
-# Jak używać wtyczki Autotune
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Wtyczka Autotune to implementacja algorytmu OpenAPS autotune w AAPS. Wtyczka analizuje twoją ostatnią historię AAPS i proponuje zmiany dawek bazowych, ISF i współczynnika węglowodanów (IC).
 

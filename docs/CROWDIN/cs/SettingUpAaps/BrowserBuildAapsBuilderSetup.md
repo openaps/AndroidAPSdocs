@@ -135,7 +135,10 @@ Všechny tři budete potřebovat, pokud budete někdy sestavovat AAPS jiným zp�
 `````
 (aaps-builder-setup-step3)=
 ## Krok 3 – Předejte klíč svému repozitáři
-<span id="aapsb-s3wait">Nejprve dokončete krok 2.</span>
+
+<div id="aapsb-s3wait">
+  Nejprve dokončete krok 2.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Otevřít stránku secretů</a> Otevře: <code class="aapsb-repoUrl"></code> GitHub ukazuje „Page not found“ (404)? Nejprve zkontrolujte, že jste v tomto prohlížeči přihlášeni na github.com: GitHub ukazuje 404 u soukromých repozitářů, když nejste přihlášeni. Jinak vaše uživatelské jméno nebo název repozitáře v kroku 1 neodpovídá vašemu repozitáři: zkontrolujte je na github.com a zadejte je v kroku 1. 2. Klepněte na „Kopírovat název“ a vložte ho do malého pole „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Kopírovat název</button> 3. Klepněte na „Kopírovat secret“ a vložte dlouhý kód do velkého pole „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Kopírovat secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secret je velmi dlouhý kód (tisíce znaků), NE slovo KEYSTORE_SET. Nejprve zkopírujte a vložte název, potom dlouhý kód. 4. Klepněte na „Add secret“. Hotovo, tento krok už nikdy nemusíte opakovat.

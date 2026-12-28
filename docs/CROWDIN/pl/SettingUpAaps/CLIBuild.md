@@ -1,4 +1,6 @@
-# Instrukcja budowania z wiersza poleceń
+(build-instructions-for-the-command-line)=
+
+# Budowanie z wiersza poleceń
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

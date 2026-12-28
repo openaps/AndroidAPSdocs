@@ -1,5 +1,7 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
+(bluetooth-related-issues)=
+
 # בעיות הקשורות ל־Bluetooth
 
 חלק מהמשתמשים נתקלו בכשלים בהפעלת Omnipod DASH, בבעיות חיבור של Medtrum Nano ובשגיאות פוד אחרות הקשורות ל־Bluetooth. ניתן לייחס רבות מבעיות אלה לאחת הבעיות הבאות.

@@ -107,9 +107,9 @@ Per esportare o importare le impostazioni, apri il **menu** (☰) e seleziona **
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatizzare l'esportazione delle impostazioni
 
-Per automatizzare le esportazioni delle impostazioni [(**vedi Automazione**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) apri [**Impostazioni** > **Manutenzione**](#preferences-maintenance-settings), espandi **Esportazione automatica delle impostazioni** e attiva **Abilita l'esportazione automatica delle impostazioni**.
+Per automatizzare le esportazioni delle impostazioni [(**vedi Automazione**)](#automating-preference-settings-export) apri [**Impostazioni** > **Manutenzione**](#preferences-maintenance-settings), espandi **Esportazione automatica delle impostazioni** e attiva **Abilita l'esportazione automatica delle impostazioni**.
 
-Ora puoi configurare un'[Automazione](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) per esportare le impostazioni, a intervalli regolari (_per es._ ogni settimana) oppure dopo un cambio pod.
+Ora puoi configurare un'[Automazione](#automating-preference-settings-export) per esportare le impostazioni, a intervalli regolari (_per es._ ogni settimana) oppure dopo un cambio pod.
 
 _**Nota:** quando importi le impostazioni, devi sempre inserire la password master di AAPS!_
 
@@ -189,6 +189,20 @@ Se il file aveva selezionato un micro che questa versione di **AAPS** non ha, **
 14. Solo per chi usa micro tubeless (Omnipod e Medtrum): se hai messo la spunta a **Sostituisci anche le impostazioni del micro** e le tue **Preferenze** non sono state salvate dallo stesso pod che stai usando ora, dovrai avviare un nuovo pod per iniziare l'erogazione di insulina.
 
 **Risoluzione problemi:** se non riesci a impostare un profilo attivo dalla schermata principale di **AAPS**, apri il **menu** (☰) in alto a sinistra > **Configurazione** > **Micro** > passa al **Micro virtuale** > poi torna al tuo tipo di micro
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Importare un file delle impostazioni da AAPS 3.x
+
+Puoi importare un file delle impostazioni esportato da **AAPS** 3.3 o 3.4 con gli stessi passaggi. Il file deve essere un'esportazione cifrata (protetta con la tua password master).
+
+- Nell'elenco dei file, **AAPS** avvisa che il file proviene da una versione principale diversa. È normale: controlla le tue impostazioni dopo l'importazione.
+- Le impostazioni che sono state rinominate in **AAPS** v4 vengono convertite quando tocchi **OK**. Prima di quel momento non viene modificato nulla.
+- Il numero di impostazioni mostrato in **Applicare le impostazioni importate?** può essere inferiore al numero di impostazioni che vengono davvero modificate.
+- Vengono importati i tuoi profili, i plugin selezionati in **Configurazione**, i tuoi obiettivi e la modalità del loop. Se usavi il plugin **ISF Dinamico**, **AAPS** seleziona **SMB** e attiva **ISF Dinamico**.
+- La tua insulina non viene importata. Dopo l'importazione, controlla l'insulina contrassegnata come **ATTIVO** in **Gestisci → Impostazioni insulina**, vedi [L'insulina in uso non si può modificare](#v4changes-active-insulin).
+- Un file di **AAPS** 3.3 contiene ancora il vecchio accesso a Tidepool. Viene rimosso e devi di nuovo [accedere a Tidepool](../SettingUpAaps/Tidepool.md).
+- Le impostazioni che appartengono a questo telefono, per esempio fin dove è arrivata la sincronizzazione con Nightscout, xDrip+ o Tidepool, non vengono mai importate. Le impostazioni che questa versione di **AAPS** non conosce vengono ignorate.
 
 ### Nota per gli utenti di Dana RS
 

@@ -107,9 +107,9 @@ Ayarları dışa veya içe aktarmak için **menüyü** (☰) açın ve **Bakım*
 (ExportImportSettings-Automating-Settings-Export)=
 ### Ayarları dışa aktarmayı otomatikleştirme
 
-Ayarları otomatik olarak dışa aktarmak için [(**bkz. Otomasyon**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) [**Ayarlar** > **Bakım**](#preferences-maintenance-settings) bölümünü açın, **Gözetimsiz Ayarlar Dışa Aktarımı** bölümünü genişletin ve **Otomatik ayar dışa aktarımını etkinleştir** seçeneğini açın.
+Ayarları otomatik olarak dışa aktarmak için [(**bkz. Otomasyon**)](#automating-preference-settings-export) [**Ayarlar** > **Bakım**](#preferences-maintenance-settings) bölümünü açın, **Gözetimsiz Ayarlar Dışa Aktarımı** bölümünü genişletin ve **Otomatik ayar dışa aktarımını etkinleştir** seçeneğini açın.
 
-Artık [Otomasyon](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) ile ayarları düzenli olarak (_örneğin_ her hafta) veya bir Pod değişiminden sonra dışa aktarabilirsiniz.
+Artık [Otomasyon](#automating-preference-settings-export) ile ayarları düzenli olarak (_örneğin_ her hafta) veya bir Pod değişiminden sonra dışa aktarabilirsiniz.
 
 _**Not:** Ayarları içe aktarırken kullanıcının her zaman AAPS ana parolasını girmesi gerekir!_
 
@@ -189,6 +189,20 @@ Dosyada **AAPS**'in bu sürümünde olmayan bir pompa seçiliyse **AAPS** **Sana
 14. Yalnızca hortumsuz pompa (Omnipod ve Medtrum) kullanıcıları için: **Pompa ayarlarını da değiştir** kutusunu işaretlediyseniz ve **Tercihleriniz** şu anda kullandığınız Pod sırasında yedeklenmemişse, insülin iletimine başlamak için yeni bir Pod başlatmanız gerekir.
 
 **Sorun giderme:** **AAPS** ana ekranından etkin bir profil ayarlayamıyorsanız sol üstteki **menüyü** (☰) açın > **Konfigürasyon** > **Pompa** > **Sanal pompa**'ya geçin > ardından kendi pompa türünüze geri dönün
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### AAPS 3.x'ten ayar dosyası içe aktarma
+
+**AAPS** 3.3 veya 3.4'ten dışa aktarılmış bir ayar dosyasını aynı adımlarla içe aktarabilirsiniz. Dosya, şifrelenmiş (ana parolanızla korunan) bir dışa aktarma dosyası olmalıdır.
+
+- Dosya listesinde **AAPS**, dosyanın farklı bir ana sürümden geldiği konusunda uyarır. Bu beklenen bir durumdur: içe aktarmadan sonra ayarlarınızı kontrol edin.
+- **AAPS** v4'te adı değişen ayarlar, **Tamam**'a dokunduğunuzda dönüştürülür. Bundan önce hiçbir şey değiştirilmez.
+- **İçe aktarılan ayarlar uygulansın mı?** penceresinde gösterilen ayar sayısı, gerçekte değişen ayar sayısından daha düşük olabilir.
+- Profilleriniz, **Konfigürasyon** içinde seçili eklentiler, görevleriniz ve döngünün çalışma modu içe aktarılır. **Dinamik İDF** eklentisini kullandıysanız **AAPS**, **SMB** eklentisini seçer ve **Dinamik İDF** ayarını açar.
+- İnsülininiz içe aktarılmaz. İçe aktarmadan sonra **Yönet → İnsülin ayarları** içinde **AKTİF** olarak işaretlenen insülini kontrol edin, bkz. [Kullanımdaki insülin düzenlenemez](#v4changes-active-insulin).
+- **AAPS** 3.3'ten gelen bir dosya hâlâ eski Tidepool oturum açma bilgilerini içerir. Bu bilgiler kaldırılır ve yeniden [Tidepool'da oturum açmanız](../SettingUpAaps/Tidepool.md) gerekir.
+- Nightscout, xDrip+ veya Tidepool ile senkronizasyonun nereye kadar ilerlediği gibi bu telefona ait ayarlar asla içe aktarılmaz. **AAPS**'in bu sürümünün tanımadığı ayarlar atlanır.
 
 ### Dana RS kullanıcıları için not
 

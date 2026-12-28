@@ -1,4 +1,6 @@
-# Sådan bruger du Autotune-pluginet
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Autotune-pluginet er en implementering af OpenAPS' autotune-algoritme i AAPS. Det analyserer din seneste AAPS-historik og foreslår justeringer af dine basalrater, ISF og kulhydratforhold (IC).
 

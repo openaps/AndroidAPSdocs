@@ -1,4 +1,6 @@
-# Transferir i instal·lar AAPS al vostre telèfon
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Transferir i instal·lar AAPS
 
 A la secció anterior, [Compilar **AAPS**](../SettingUpAaps/BuildingAaps.md), heu compilat l'aplicació **AAPS** (que és un fitxer .apk) en un ordinador.
 

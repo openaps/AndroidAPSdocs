@@ -1,4 +1,6 @@
-# Autotune 플러그인 사용 방법
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Autotune 플러그인은 OpenAPS autotune 알고리즘을 AAPS 안에 구현한 것입니다. 최근 AAPS 이력을 분석해서 기저 주입량, ISF, 탄수화물 비율(IC)의 조정을 제안합니다.
 

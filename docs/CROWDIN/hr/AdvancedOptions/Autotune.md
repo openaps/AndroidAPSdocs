@@ -1,4 +1,6 @@
-# Kako koristiti dodatak Autotune
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Dodatak Autotune je implementacija algoritma OpenAPS autotune unutar AAPS-a. Analizira vašu nedavnu povijest u AAPS-u i predlaže prilagodbe vaših bazalnih stopa, ISF-a i omjera ugljikohidrata.
 

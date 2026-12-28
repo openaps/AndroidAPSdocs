@@ -107,9 +107,9 @@ Pentru a exporta sau importa setările, deschideți **meniul** (☰) și selecta
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatizarea exportării setărilor
 
-Pentru a automatiza exporturile setărilor [(**vedeți Automatizare**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), deschideți [**Setări** > **Mentenanță**](#preferences-maintenance-settings), extindeți **Exportare nesupravegheată a setărilor** și activați **Activați exportarea automată a setărilor**.
+Pentru a automatiza exporturile setărilor [(**vedeți Automatizare**)](#automating-preference-settings-export), deschideți [**Setări** > **Mentenanță**](#preferences-maintenance-settings), extindeți **Exportare nesupravegheată a setărilor** și activați **Activați exportarea automată a setărilor**.
 
-Acum puteți configura o [automatizare](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) pentru exportarea setărilor, fie regulat (_de ex._ în fiecare săptămână), fie după o schimbare de pompă (pod).
+Acum puteți configura o [automatizare](#automating-preference-settings-export) pentru exportarea setărilor, fie regulat (_de ex._ în fiecare săptămână), fie după o schimbare de pompă (pod).
 
 _**Notă:** la importul setărilor, utilizatorul trebuie să introducă întotdeauna parola principală AAPS!_
 
@@ -189,6 +189,20 @@ Dacă fișierul a selectat o pompă pe care această versiune de **AAPS** nu o a
 14. Doar pentru utilizatorii de pompe fără tub (Omnipod și Medtrum) - dacă ați bifat **Înlocuiți și setările pompei** și **Preferințele** dumneavoastră nu au fost salvate de la aceeași pompă (pod) pe care o folosiți acum, va trebui să porniți o pompă nouă pentru a începe administrarea insulinei.
 
 **Depanare:** dacă nu puteți seta un profil activ din ecranul principal **AAPS**, deschideți **meniul** (☰) din stânga sus > **Configurație** > **Pompă** > comutați la **Pompă virtuală** > apoi reveniți la tipul dumneavoastră de pompă
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Importarea unui fișier de setări din AAPS 3.x
+
+Puteți importa un fișier de setări exportat din **AAPS** 3.3 sau 3.4 urmând aceiași pași. Fișierul trebuie să fie un export criptat (protejat cu parola principală).
+
+- În lista de fișiere, **AAPS** avertizează că fișierul provine dintr-o versiune majoră diferită. Este normal: verificați setările după importare.
+- Setările care au fost redenumite în **AAPS** v4 sunt convertite când apăsați **OK**. Nimic nu este modificat înainte de aceasta.
+- Numărul de setări afișat în **Aplicați setările importate?** poate fi mai mic decât numărul de setări care sunt modificate de fapt.
+- Profilurile dumneavoastră, modulele selectate în **Configurație**, obiectivele și modul buclei sunt importate. Dacă foloseați modulul **ISF dinamic**, **AAPS** selectează **SMB** și activează **ISF dinamic**.
+- Insulina dumneavoastră nu este importată. După importare, verificați insulina marcată **ACTIV** în **Gestionați → Setări insulină**, vezi [Insulina în uz nu poate fi editată](#v4changes-active-insulin).
+- Un fișier din **AAPS** 3.3 conține încă vechile date de conectare la Tidepool. Acestea sunt eliminate și trebuie să [vă conectați la Tidepool](../SettingUpAaps/Tidepool.md) din nou.
+- Setările care țin de acest telefon, de exemplu până unde a ajuns sincronizarea cu Nightscout, xDrip+ sau Tidepool, nu sunt importate niciodată. Setările pe care această versiune de **AAPS** nu le cunoaște sunt ignorate.
 
 ### Notă pentru utilizatorii Dana RS
 

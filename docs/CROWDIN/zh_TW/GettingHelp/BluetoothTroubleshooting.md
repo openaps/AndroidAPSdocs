@@ -1,6 +1,8 @@
 (bluetoothtroubleshooting-bluetooth-related-issues)=
 
-# 藍牙相關問題
+(bluetooth-related-issues)=
+
+# 藍牙疑難排解
 
 有些使用者遇到與藍牙相關的 Omnipod DASH 註冊失敗、Medtrum Nano 連線問題，以及其他 Pod 錯誤。其中許多問題可追溯到以下其中一項原因。
 

@@ -206,7 +206,7 @@ AAPS 提供以下小工具。“打开”表示在 **小工具点击操作** 保
 * **基础率**（`SHORT TEXT`，打开 *菜单*）：当前基础率。
 * **BR & IoB**（`SHORT TEXT`，打开 *菜单*）：第一行是活性胰岛素，第二行是基础率。
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` 显示为仪表时，它还会显示临时目标还剩多少时间。仪表在开始时为满格，结束时为空。没有临时目标时，仪表为空。请参阅主界面表盘的[侧边条](#wearos-overview-watchface-side-bars)。
 * **BR, CoB & IoB**（`SHORT TEXT`，打开 *菜单*）：第一行是基础率，第二行是活性碳水化合物和活性胰岛素。
 
 **闭环和手机**
@@ -225,7 +225,7 @@ AAPS 提供以下小工具。“打开”表示在 **小工具点击操作** 保
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| 临时目标正在运行                                                                                                                      | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 

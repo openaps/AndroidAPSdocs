@@ -84,21 +84,21 @@ Farby režimov prevádzky:
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). Je to rovnaký trojuholník ako pri SMB v grafe:
+{bdg-info}`AAPS 4.0.2+` V uzavretom okruhu zobrazuje malý trojuholník na dolnom konci šípky okolo kruhu glykémie stav [SMB](#Open-APS-features-super-micro-bolus-smb). Je to rovnaký trojuholník ako pri SMB v grafe:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **vyplnený** trojuholník: SMB je zapnuté a posledný beh okruhu ho dovolil. Trojuholník je vyplnený aj vtedy, keď okruh nepodal žiadne SMB, pretože nebol potrebný žiadny inzulín.
+* **obrysový** trojuholník: SMB je vo vašich nastaveniach zapnuté, ale posledný beh okruhu ho nedovolil
+* **žiadny** trojuholník: SMB je vypnuté alebo algoritmus SMB nemá (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Trojuholník zobrazuje, ako rozhodol posledný beh okruhu, takže sa môže zmeniť pri každom behu. Toto sú príklady, prečo beh okruhu SMB nedovolí:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* vysoký dočasný cieľ, kým je [Povoliť SMB s vysokými dočasnými cieľmi](#Open-APS-features-enable-smb-with-high-temp-targets) vypnuté
+* práve neplatí žiadne z nastavení **Povoliť SMB**, napríklad nie sú žiadne aktívne sacharidy a [Vždy povoliť SMB](#Open-APS-features-enable-smb-always) je vypnuté
+* vaša glykémia je nízka alebo predikcia klesá príliš nízko
+* vaša glykémia stúpa veľmi rýchlo, o viac než 20% svojej hodnoty za 5 minút
+* niektorý cieľ (Objective) ešte nie je splnený alebo pumpa nedokáže podávať SMB
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Trojuholník je obrysový aj vtedy, keď okruh v posledných 10 minútach nebežal. Spárovaný **AAPSClient** a [ciferník Prehľad](#wearos-overview-watchface) zobrazujú rovnaký trojuholník ako hlavný telefón.
 
 Ťuknutím na **kruh glykémie** alebo na režim prevádzky na začiatku pilulky otvoríte dialóg okruhu. Obsah dialógu závisí od aktuálneho stavu:
 

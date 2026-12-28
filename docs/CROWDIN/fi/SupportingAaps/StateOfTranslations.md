@@ -1,4 +1,6 @@
-# Sovelluksen ja dokumentaation käännösten tila
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# Käännösten tila
 
 Tila päivittyy kerran tunnissa, ja se näyttää vain Crowdinin tilanteen.
 

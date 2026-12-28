@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # Alterar a configuração do AAPS
 
 Depois de concluir o **[Assistente de Configuração](../SettingUpAaps/SetupWizard.md)**, não precisa de executar todo o assistente outra vez se quiser alterar apenas partes da configuração do **AAPS**.

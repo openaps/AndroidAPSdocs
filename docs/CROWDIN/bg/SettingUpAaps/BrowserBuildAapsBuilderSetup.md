@@ -135,7 +135,10 @@ Your repository:<code class="aapsb-repoUrl"></code>
 `````
 (aaps-builder-setup-step3)=
 ## Стъпка 3 – Дайте ключа на вашето хранилище
-<span id="aapsb-s3wait">Първо завършете стъпка 2.</span>
+
+<div id="aapsb-s3wait">
+  Първо завършете стъпка 2.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Отваря: <code class="aapsb-repoUrl"></code> Получавате „Page not found“ (404)? Първо проверете дали сте влезли в github.com в този браузър: GitHub показва 404 за частни хранилища, когато не сте влезли. В противен случай потребителското име или името на хранилището в стъпка 1 не съвпада с вашето хранилище: проверете ги в github.com и ги въведете в стъпка 1. 2. Докоснете „Copy name“, след това поставете името в малкото поле „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Докоснете „Copy secret“, след това поставете дългия код в голямото поле „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Секретът е много дълъг код (хиляди знаци), а НЕ думата KEYSTORE_SET. Първо копирайте и поставете името, след това дългия код. 4. Докоснете „Add secret“. Готово – никога повече не е нужно да правите това.

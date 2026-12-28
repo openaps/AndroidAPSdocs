@@ -135,7 +135,10 @@ Je hebt ze alle drie nodig als je AAPS ooit op een andere manier bouwt, bijv. me
 `````
 (aaps-builder-setup-step3)=
 ## Stap 3 – Geef de sleutel aan je repository
-<span id="aapsb-s3wait">Rond eerst stap 2 af.</span>
+
+<div id="aapsb-s3wait">
+  Rond eerst stap 2 af.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">De pagina met secrets openen</a> Opent: <code class="aapsb-repoUrl"></code> Krijg je "Page not found" (404)? Controleer eerst of je in deze browser bent ingelogd op github.com: GitHub toont 404 voor privé-repositories als je niet bent ingelogd. Anders past je gebruikersnaam of de naam van je repository in stap 1 niet bij je repository: controleer ze op github.com en typ ze in stap 1. 2. Tik op "Naam kopiëren" en plak het in het kleine veld "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Naam kopiëren</button> 3. Tik op "Secret kopiëren" en plak de lange code in het grote vak "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Secret kopiëren</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Het secret is een heel lange code (duizenden tekens), NIET het woord KEYSTORE_SET. Kopieer en plak eerst de naam, daarna de lange code. 4. Tik op "Add secret". Klaar, dit hoef je nooit meer te doen.

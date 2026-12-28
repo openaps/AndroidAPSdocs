@@ -99,10 +99,10 @@
 
 מה מוצג:
 
-- **מעגל הסוכר** של המסך הראשי: ערך הסוכר, הדלתא, הגיל של הקריאה והמגמה. חץ מצב ההפעלה וסימן ה-SMB נמצאים על הטבעת, כמו בטלפון. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **מעגל הסוכר** של המסך הראשי: ערך הסוכר, הדלתא, הגיל של הקריאה והמגמה. חץ מצב ההפעלה וסימן ה-SMB נמצאים על הטבעת, כמו בטלפון. סימן ה-SMB הוא משולש קטן. הוא מלא כאשר ההרצה האחרונה של הלולאה אפשרה SMB. הוא מוצג עם קו מתאר בלבד כאשר ההרצה של הלולאה לא אפשרה SMB, למשל עם יעד זמני גבוה. אין משולש כאשר SMB כבוי. לסיבות, ראו [משולש ה-SMB](#aaps-screens-smb-triangle) של המסך הראשי בטלפון.
 - **IOB** ו-**COB** מתחת למעגל. פחמימות שהזנתם למועד מאוחר יותר מוצגות במקום השם **COB**, למשל "32 g מאוחר יותר".
 - **אינסולין עכשיו**: שורה אחת עבור מה שהלולאה עושה עם האינסולין עכשיו. היא מציגה את הבזאלי הזמני ב-% ואת ה-SMB האחרון. כל עוד הלולאה לא פועלת (מושהית, מנותקת או מושבתת), היא מציגה את הזמן שנותר. עבור מצב בלי סיום היא מציגה את שם המצב.
-- **שני פסים צדדיים** בקצה המסך. כברירת מחדל, הפס השמאלי מציג את הסוללה של הטלפון עם **AAPS** והפס הימני מציג את האינסולין שנותר במכל. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **שני פסים צדדיים** בקצה המסך. כברירת מחדל, הפס השמאלי מציג את הסוללה של הטלפון עם **AAPS** והפס הימני מציג את האינסולין שנותר במכל. ניתן לשנות מה כל פס מציג, למשל להציג את היעד שלכם, ראו [פסים צדדיים](#wearos-overview-watchface-side-bars).
 
 הקשה פותחת את המסך המתאים באפליקציית השעון:
 
@@ -120,27 +120,27 @@
 
 **פסים צדדיים.** יש ללחוץ לחיצה ארוכה על פני השעון, להקיש על **Customize** ולבחור מקור נתונים עבור **משמאל למעגל** ועבור **מימין למעגל**. ניתן לשנות רק את שני הפסים הצדדיים. שאר החלקים של פני השעון קבועים.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+בפס צדדי יש סמל מעל הפס וערך מתחתיו. מקורות הנתונים האלה מתאימים לפס צדדי:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **סוללת המעלה/הטלפון** ו**מכל** של **AAPS**. אלה ברירות המחדל.
+- **יעד** של **AAPS**: היעד שלכם, או היעד הזמני והזמן שנותר לו.
+- מקורות נתונים של השעון ושל אפליקציות אחרות, למשל סוללת השעון, צעדים או דופק.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+הפס מתמלא כאשר מקור הנתונים שולח ערך עם טווח או עם יעד, למשל הצעדים לקראת היעד היומי שלכם. מקור נתונים ששולח רק טקסט מציג את הסמל ואת הערך שלו, בלי פס. הקשה על פס צדדי פותחת את המסך של מקור הנתונים שלו. למקורות הנתונים של **AAPS**, ראו [רכיבי ה-complications](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**יעד בפס צדדי.** יש לבחור **יעד** כדי לראות את היעד שלכם על פני השעון.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| אין יעד זמני                                                                                      | יעד זמני פעיל                                                                                              |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| ![פני שעון של המסך הראשי עם היעד בפס הצדדי הימני](../images/wearos/overview_watchface_target.png) | ![פני שעון של המסך הראשי עם יעד זמני בפס הצדדי הימני](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **אין יעד זמני:** סמל היעד נמצא מעל הפס והיעד שלכם נמצא מתחתיו. הפס ריק.
+- **יעד זמני פעיל:** הזמן שנותר נמצא מעל הפס, במקום הסמל. היעד הזמני נמצא מתחת לפס. הפס מציג כמה מהזמן נותר: הוא מלא בהתחלה וריק בסוף.
+- **יעד זמני בלי סיום**, למשל מ[תרחיש](#scenes) בלי משך זמן: הפס מלא ולא מוצג זמן.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+בתמונה השנייה משולש ה-SMB מוצג עם קו מתאר בלבד. היעד הזמני גבוה ו**הפעלת SMB עם יעד זמני גבוה** כבויה, ולכן הלולאה לא נותנת SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). כל עוד **שליטה באמצעות Wear** כבויה בטלפון, היא פותחת את התפריט הראשי.
 
 **תצוגה פעילה תמיד.** התצוגה הפעילה תמיד מציגה את השעה ואת אותו מעגל סוכר, מעומעם יותר, עם הקריאה בלבן. שני מתגים בעורך פני השעון מציגים או מסתירים את שאר החלקים: **תצוגה פעילה תמיד: IOB ו-COB** ו-**תצוגה פעילה תמיד: אינסולין עכשיו**. שניהם מופעלים כברירת מחדל. הפסים הצדדיים לא מוצגים בתצוגה הפעילה תמיד. הגיל של הקריאה ממשיך להיספר מעצמו, גם כשהשעון במצב שינה.
 

@@ -84,21 +84,21 @@ Kolory trybów pracy:
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). To ten sam trójkąt, co SMB na wykresie:
+{bdg-info}`AAPS 4.0.2+` W zamkniętej pętli mały trójkąt na dolnym końcu strzałki wokół koła BG pokazuje stan [SMB](#Open-APS-features-super-micro-bolus-smb). To ten sam trójkąt, co SMB na wykresie:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **wypełniony** trójkąt: SMB jest włączone, a ostatni przebieg pętli na nie pozwolił. Trójkąt jest wypełniony także wtedy, gdy pętla nie podała SMB, bo insulina nie była potrzebna.
+* **pusty** trójkąt (sam kontur): SMB jest włączone w twoich ustawieniach, ale ostatni przebieg pętli na nie nie pozwolił
+* **brak** trójkąta: SMB jest wyłączone albo algorytm nie ma SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+Trójkąt pokazuje, co zdecydował ostatni przebieg pętli, więc może się zmieniać przy każdym przebiegu. Oto przykłady, dlaczego przebieg pętli nie pozwala na SMB:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* wysoki cel tymczasowy, gdy [Włącz SMB z wysokim tymczasowym poziomem docelowym](#Open-APS-features-enable-smb-with-high-temp-targets) jest wyłączone
+* żadne z ustawień **Włącz SMB** nie ma teraz zastosowania, na przykład nie ma aktywnych węglowodanów, a [Zawsze włącz SMB](#Open-APS-features-enable-smb-always) jest wyłączone
+* twoja glikemia jest niska albo prognoza spada zbyt nisko
+* twoja glikemia rośnie bardzo szybko, o więcej niż 20% swojej wartości w ciągu 5 minut
+* zadanie nie jest jeszcze ukończone albo pompa nie może podawać SMB
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+Trójkąt jest samym konturem także wtedy, gdy pętla nie uruchomiła się w ciągu ostatnich 10 minut. Sparowany **AAPSClient** i [tarcza z przeglądem](#wearos-overview-watchface) pokazują ten sam trójkąt co główny telefon.
 
 Dotknij **koła BG** albo trybu pracy na początku pastylki, aby otworzyć okno pętli. Zawartość okna zależy od aktualnego stanu:
 

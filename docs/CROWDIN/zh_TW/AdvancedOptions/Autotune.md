@@ -1,4 +1,6 @@
-# 如何使用 Autotune 外掛
+(how-to-use-autotune-plugin)=
+
+# 自動調整
 
 Autotune 外掛是在 AAPS 中實作的 OpenAPS 自動調整算法。它會分析您近期的 AAPS 紀錄，並建議調整基礎率、ISF 和碳水化合物比率。
 

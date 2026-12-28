@@ -107,9 +107,9 @@
 (ExportImportSettings-Automating-Settings-Export)=
 ### 自动化设置导出
 
-要自动导出设置[（**请参阅自动化**）](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export)，请打开[**设置** > **维护**](#preferences-maintenance-settings)，展开 **无人值守设置导出**，然后打开 **启用自动设置导出**。
+要自动导出设置[（**请参阅自动化**）](#automating-preference-settings-export)，请打开[**设置** > **维护**](#preferences-maintenance-settings)，展开 **无人值守设置导出**，然后打开 **启用自动设置导出**。
 
-此后可通过[自动化](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export)功能配置定期（_如_每周）或pod更换后的设置导出。
+此后可通过[自动化](#automating-preference-settings-export)功能配置定期（_如_每周）或pod更换后的设置导出。
 
 _**注意：**导入设置时，用户总是需要输入 AAPS 主密码！_
 
@@ -189,6 +189,20 @@ _如果您使用相同密钥库构建的APK更新**AAPS**，则无需遵循此�
 14. 仅限无管路泵（Omnipod 和 Medtrum）用户：如果您勾选了 **同时替换泵设置**，而您的**首选项**不是在您当前使用的同一个 Pod 期间备份的，您将需要启动一个新的 Pod 才能开始输注胰岛素。
 
 **故障排除：**如果您无法在 **AAPS** 主界面上设置一个有效的配置文件，请打开左上角的 **菜单**（☰）> **配置** > **胰岛素泵** > 切换到 **虚拟泵** > 然后再切换回您的泵类型
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### 从 AAPS 3.x 导入设置文件
+
+您可以按照相同的步骤导入从 **AAPS** 3.3 或 3.4 导出的设置文件。该文件必须是加密的导出文件（受您的主密码保护）。
+
+- 在文件列表中，**AAPS** 会警告该文件来自不同的主版本。这是正常的：请在导入后检查您的设置。
+- 在 **AAPS** v4 中改名的设置会在您点击 **确定** 时转换。在此之前不会更改任何内容。
+- **应用导入的设置吗？** 对话框中显示的设置数量可能少于实际更改的设置数量。
+- 您的配置文件、在 **配置** 中选择的插件、您的目标（Objectives）和闭环的运行模式都会被导入。如果您使用过 **动态ISF(胰岛素敏感系数)** 插件，**AAPS** 会选择 **SMB** 并开启 **动态ISF(胰岛素敏感系数)**。
+- 您的胰岛素不会被导入。导入后，请在 **管理 → 胰岛素设置** 中检查标记为 **激活** 的胰岛素，请参阅[正在使用的胰岛素无法编辑](#v4changes-active-insulin)。
+- 来自 **AAPS** 3.3 的文件仍包含旧的 Tidepool 登录信息。该信息会被删除，您需要重新[登录 Tidepool](../SettingUpAaps/Tidepool.md)。
+- 只属于这部手机的设置永远不会被导入，例如与 Nightscout、xDrip+ 或 Tidepool 的同步进度。这个版本的 **AAPS** 无法识别的设置会被跳过。
 
 ### Dana RS用户注意事项
 

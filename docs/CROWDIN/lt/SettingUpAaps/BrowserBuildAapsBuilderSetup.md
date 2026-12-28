@@ -135,7 +135,10 @@ Visų trijų jums prireiks, jei kada nors kursite AAPS kitu būdu, pvz., su Andr
 `````
 (aaps-builder-setup-step3)=
 ## 3 žingsnis – Perduokite raktą savo saugyklai
-<span id="aapsb-s3wait">Pirmiausia užbaikite 2 žingsnį.</span>
+
+<div id="aapsb-s3wait">
+  Pirmiausia užbaikite 2 žingsnį.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Atidaro: <code class="aapsb-repoUrl"></code> Rodoma „Page not found“ (404)? Pirmiausia patikrinkite, ar šioje naršyklėje esate prisijungę prie github.com: kai nesate prisijungę, GitHub privačioms saugykloms rodo 404. Kitu atveju jūsų naudotojo vardas arba saugyklos pavadinimas 1 žingsnyje nesutampa su jūsų saugykla: patikrinkite juos github.com ir įveskite 1 žingsnyje. 2. Spauskite „Copy name“, tada įklijuokite jį į mažą lauką „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Spauskite „Copy secret“, tada įklijuokite ilgą kodą į didelį lauką „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Slaptoji reikšmė (secret) yra labai ilgas kodas (tūkstančiai simbolių), O NE žodis KEYSTORE_SET. Pirmiausia nukopijuokite ir įklijuokite pavadinimą, tada ilgą kodą. 4. Spauskite „Add secret“. Baigta, to daryti daugiau niekada nereikės.

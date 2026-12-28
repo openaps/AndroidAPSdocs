@@ -1,4 +1,6 @@
-# Como usar o plugin Autoajuste
+(how-to-use-autotune-plugin)=
+
+# Autoajuste
 
 O plugin Autoajuste é uma implementação no AAPS do algoritmo autotune do OpenAPS. Analisa o seu histórico recente do AAPS para sugerir ajustes às suas taxas basais, ao FSI e ao rácio de hidratos de carbono (IHC).
 

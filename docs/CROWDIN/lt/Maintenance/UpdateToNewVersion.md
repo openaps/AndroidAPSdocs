@@ -11,7 +11,7 @@
 - Nauja versija išleidimo metu taip pat paskelbiama Facebook.
 - Kai nauja versija išleista, prieš atnaujindami atidžiai perskaitykite [versijų pastabas](ReleaseNotes.md) ir neaiškius klausimus išsiaiškinkite su bendruomene Facebook arba Discord.
 - Atnaujinate iš **AAPS** 3.x? Pirmiausia perskaitykite [Kas pasikeitė AAPS v4](V4Changes.md): ten išvardytos perkeltos, pervadintos arba pašalintos funkcijos.
-- Nepamirškite [eksportuoti savo nustatymų](ExportImportSettings.md). Po atnaujinimo juos vėl importuodami pasirinksite, ar pakeisti ir pompos nustatymus.
+- Nepamirškite [eksportuoti savo nustatymų](ExportImportSettings.md). Jei po atnaujinimo turėsite juos vėl importuoti (pavyzdžiui, iš naujo įdiegę programėlę su nauja raktų saugykla), pasirinksite, ar pakeisti ir pompos nustatymus.
 
 ## AAPS atnaujinimas naršyklėje
 
@@ -37,7 +37,7 @@ Naudokite [tas pačias instrukcijas](../SettingUpAaps/CLIBuild.md) kaip ir anks�
 Įdiegę naują apk:
 
 - **AAPS** versiją telefone galite patikrinti atidarę **meniu** (☰) viršuje kairėje ir pasirinkę **Apie** (kaip parodyta paveikslėlyje žemiau). galite pamatyti dabartinę **AAPS** versiją;
-- įsitikinkite, kad importavote savo nustatymus; ir
+- jei pirmiausia turėjote pašalinti **AAPS**, įsitikinkite, kad importavote savo nustatymus; ir
 - patikrinkite **AAPS** nustatymus skiltyje **Nustatymai** ir įsitikinkite, kad jie vis dar teisingi.
 
 ![Langas „Apie“ su įdiegta AAPS versija](../images/update/about_dialog_version.png)

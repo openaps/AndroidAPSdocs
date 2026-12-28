@@ -84,21 +84,21 @@
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). 這個三角形和圖表中的微量注射三角形相同：
+{bdg-info}`AAPS 4.0.2+` 在閉環模式中，血糖圓圈周圍箭頭下端的小三角形會顯示[微量注射](#Open-APS-features-super-micro-bolus-smb)（SMB）的狀態。這個三角形和圖表中的微量注射三角形相同：
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* **實心**三角形：微量注射已啟用，而且上次循環執行時允許微量注射。如果循環因為不需要胰島素而沒有給予微量注射，三角形也會是實心。
+* **空心**三角形：你的設定已啟用微量注射，但上次循環執行時不允許微量注射
+* **沒有**三角形：微量注射已停用，或演算法沒有微量注射功能（AMA）
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+三角形顯示上次循環執行時的決定，因此每次執行後都可能改變。以下是循環執行時不允許微量注射的原因範例：
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* 臨時目標較高，而[在高臨時目標時啟用微量注射](#Open-APS-features-enable-smb-with-high-temp-targets)已關閉
+* 目前沒有任何一項**啟用微量注射**設定適用，例如沒有活性碳水化合物，而[一律啟用微量注射](#Open-APS-features-enable-smb-always)已關閉
+* 你的血糖偏低，或預測值過低
+* 你的血糖上升非常快，在 5 分鐘內的升幅超過其數值的 20%
+* 尚未達成某個目標（Objectives），或幫浦無法給予微量注射
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+如果循環在最近 10 分鐘內沒有執行，三角形也會是空心。已配對的 **AAPSClient** 和[總覽錶盤](#wearos-overview-watchface)會顯示與主手機相同的三角形。
 
 點選**血糖圓圈**或膠囊開頭的運作模式，即可開啟循環對話方塊。對話方塊的內容會依目前狀態而有所不同：
 

@@ -1,4 +1,6 @@
-# Bouwinstructies voor de opdrachtregel
+(build-instructions-for-the-command-line)=
+
+# Bouwen via de opdrachtregel
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

@@ -1,4 +1,6 @@
-# Komut satırı ile oluşturma talimatları
+(build-instructions-for-the-command-line)=
+
+# Komut satırı ile oluşturma
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

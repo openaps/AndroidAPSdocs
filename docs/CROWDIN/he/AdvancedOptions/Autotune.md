@@ -1,4 +1,6 @@
-# שימוש בתוסף Autotune
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 תוסף Autotune הוא מימוש של אלגוריתם autotune של OpenAPS בתוך AAPS. התוסף מנתח את ההיסטוריה האחרונה ב-AAPS ומציע התאמות לקצבים הבזאליים, ל-ISF וליחס הפחמימות (IC).
 

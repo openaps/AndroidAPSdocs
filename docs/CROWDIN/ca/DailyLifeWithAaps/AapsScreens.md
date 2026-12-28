@@ -84,21 +84,21 @@ Els colors dels modes de funcionament:
 
 (aaps-screens-smb-triangle)=
 
-{bdg-info}`AAPS 4.0.2+` In closed loop, a small triangle at the lower end of the arrow around the BG circle shows the state of [SMB](#Open-APS-features-super-micro-bolus-smb). És el mateix triangle que el dels SMB al gràfic:
+{bdg-info}`AAPS 4.0.2+` En llaç tancat, un petit triangle a l'extrem inferior de la fletxa que envolta el cercle de glucèmia mostra l'estat dels [SMB](#Open-APS-features-super-micro-bolus-smb). És el mateix triangle que el dels SMB al gràfic:
 
-* **filled** triangle: SMB is on, and the last loop run allowed it. The triangle is also filled when the loop gave no SMB because no insulin was needed.
-* **outlined** triangle: SMB is on in your settings, but the last loop run did not allow it
-* **no** triangle: SMB is off, or the algorithm has no SMB (AMA)
+* triangle **ple**: SMB està activat i l'última execució del llaç el va permetre. El triangle també és ple quan el llaç no va donar cap SMB perquè no calia insulina.
+* triangle **només amb el contorn**: SMB està activat a la vostra configuració, però l'última execució del llaç no el va permetre
+* **cap** triangle: SMB està desactivat, o l'algoritme no té SMB (AMA)
 
-The triangle shows what the last loop run decided, so it can change with each run. These are examples of why a loop run does not allow SMB:
+El triangle mostra què va decidir l'última execució del llaç, i per això pot canviar a cada execució. Aquests són exemples de per què una execució del llaç no permet SMB:
 
-* a high temporary target, while [Enable SMB with high temp target](#Open-APS-features-enable-smb-with-high-temp-targets) is off
-* none of the **Enable SMB** settings applies now, for example there are no carbs on board while [Enable SMB always](#Open-APS-features-enable-smb-always) is off
-* your glucose is low, or the prediction goes too low
-* your glucose rises very fast, by more than 20% of its value in 5 minutes
-* an objective is not reached yet, or the pump cannot give SMBs
+* un objectiu temporal alt, mentre [Activar SMB amb objectiu temporal alt](#Open-APS-features-enable-smb-with-high-temp-targets) està desactivat
+* cap dels paràmetres **Activar SMB** no s'aplica ara, per exemple no hi ha carbohidrats a bord mentre [Activar SMB sempre](#Open-APS-features-enable-smb-always) està desactivat
+* la vostra glucèmia és baixa, o la predicció baixa massa
+* la vostra glucèmia puja molt de pressa, més d'un 20% del seu valor en 5 minuts
+* encara no heu assolit un dels Objectius d'AAPS, o la bomba no pot donar SMB
 
-The triangle is also an outline when the loop did not run in the last 10 minutes. A paired **AAPSClient** and the [Overview watchface](#wearos-overview-watchface) show the same triangle as the main phone.
+El triangle també és només un contorn quan el llaç no s'ha executat en els últims 10 minuts. Un **AAPSClient** emparellat i el [Watchface de resum](#wearos-overview-watchface) mostren el mateix triangle que el telèfon principal.
 
 Toqueu el **cercle de glucèmia**, o el mode de funcionament al començament de la píndola, per obrir el diàleg del llaç. El contingut del diàleg depèn de l'estat actual:
 

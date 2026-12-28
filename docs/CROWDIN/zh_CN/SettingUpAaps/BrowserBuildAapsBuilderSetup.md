@@ -135,7 +135,10 @@
 `````
 (aaps-builder-setup-step3)=
 ## 第 3 步 – 把密钥交给您的仓库
-<span id="aapsb-s3wait">请先完成第 2 步。</span>
+
+<div id="aapsb-s3wait">
+  请先完成第 2 步。
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">打开 secret 页面</a> 打开：<code class="aapsb-repoUrl"></code> 出现“Page not found”（404）？请先检查您是否已在此浏览器中登录 github.com：未登录时，GitHub 对私有仓库显示 404。否则，第 1 步中的用户名或仓库名称与您的仓库不一致：请在 github.com 上核对，并在第 1 步中输入正确的名称。 2. 点击“复制名称”，然后把它粘贴到小的“Name”字段中：`KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">复制名称</button> 3. 点击“复制 secret”，然后把这段长代码粘贴到大的“Secret”框中：<code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">复制 secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> secret 是一段很长的代码（几千个字符），而不是 KEYSTORE_SET 这个词。请先复制并粘贴名称，再复制并粘贴长代码。 4. 点击“Add secret”。完成，您以后不需要再做这一步。

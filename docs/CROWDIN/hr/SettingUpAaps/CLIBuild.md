@@ -1,4 +1,6 @@
-# Upute za izradu iz naredbenog retka
+(build-instructions-for-the-command-line)=
+
+# Izrada iz naredbenog retka
 
 ```{admonition} For users familiar with the command-line and git
 :class: note

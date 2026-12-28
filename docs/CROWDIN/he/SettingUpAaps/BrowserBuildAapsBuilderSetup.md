@@ -135,7 +135,10 @@ Your repository: <code class="aapsb-repoUrl"></code>
 `````
 (aaps-builder-setup-step3)=
 ## שלב 3 – מתן המפתח למאגר שלכם
-<span id="aapsb-s3wait">קודם יש להשלים את שלב 2.</span>
+
+<div id="aapsb-s3wait">
+  קודם יש להשלים את שלב 2.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> נפתח: <code class="aapsb-repoUrl"></code> מופיע "Page not found" (404)? קודם יש לוודא שאתם מחוברים ל-github.com בדפדפן הזה: GitHub מציג 404 עבור מאגרים פרטיים כשלא מחוברים. אחרת, שם המשתמש או שם המאגר בשלב 1 לא תואמים למאגר שלכם: יש לבדוק אותם ב-github.com ולהקליד אותם בשלב 1. 2. הקישו על "Copy name", ואז הדביקו אותו בשדה הקטן "Name": `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. הקישו על "Copy secret", ואז הדביקו את הקוד הארוך בתיבה הגדולה "Secret": <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> ה-secret הוא קוד ארוך מאוד (אלפי תווים), ולא המילה KEYSTORE_SET. יש להעתיק ולהדביק קודם את השם, ואחר כך את הקוד הארוך. 4. הקישו על "Add secret". זהו, לא תצטרכו לעשות זאת שוב.

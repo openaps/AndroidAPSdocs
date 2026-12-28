@@ -1,4 +1,6 @@
-# Transferul și instalarea AAPS pe telefonul dumneavoastră inteligent
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Transferul și instalarea AAPS
 
 În secțiunea anterioară, [Construirea **AAPS**](../SettingUpAaps/BuildingAaps.md), ați construit aplicația AAPS</strong> **(care este un fișier apk) pe un computer.</p>
 

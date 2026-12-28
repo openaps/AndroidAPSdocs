@@ -1,4 +1,6 @@
-# Wijzigingen maken in de configuratie van AAPS
+(making-changes-to-your-aaps-configuration)=
+
+# Je AAPS-configuratie wijzigen
 
 Als je de **[Installatiewizard](../SettingUpAaps/SetupWizard.md)** hebt afgerond, hoef je niet de hele Wizard opnieuw te doorlopen als je alleen een deel van de configuratie van **AAPS** wilt wijzigen.
 

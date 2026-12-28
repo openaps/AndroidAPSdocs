@@ -135,7 +135,10 @@
 `````
 (aaps-builder-setup-step3)=
 ## 步驟 3 – 將金鑰提供給你的儲存庫
-<span id="aapsb-s3wait">請先完成步驟 2。</span>
+
+<div id="aapsb-s3wait">
+  請先完成步驟 2。
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">開啟 Secrets 頁面</a> 開啟：<code class="aapsb-repoUrl"></code> 出現「找不到頁面」（404）？請先確認你已在此瀏覽器登入 github.com：未登入時，GitHub 對私人儲存庫會顯示 404。否則就是你在步驟 1 輸入的使用者名稱或儲存庫名稱與實際的儲存庫不相符：請到 github.com 檢查，並在步驟 1 重新輸入正確資訊。 2. 點選「複製名稱」，然後將它貼到較小的「Name」欄位中：`KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">複製名稱</button> 3. 點選「複製機密」，然後把長長的代碼貼到較大的「Secret」欄位中：<code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">複製機密</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> 這個機密是一段非常長的代碼（數千個字元），不是單字 KEYSTORE_SET。先複製並貼上名稱，再貼上那段長代碼。 4. 點選「Add secret」。完成。這一步之後就不需要再做了。
@@ -247,7 +250,7 @@ APK 不會出現在你的儲存庫「Code」頁籤裡，只會在建置頁面上
 - <span data-aapsb-msg="errEmpty">請填寫密碼和別名。</span>
 - <span data-aapsb-msg="errPass">金鑰儲存庫密碼錯誤。</span>
 - <span data-aapsb-msg="errKeyPass">金鑰密碼錯誤。</span>
-- <span data-aapsb-msg="errAlias">在金鑰儲存庫中找不到此別名。</span>可用：{aliases}</span>
+- <span data-aapsb-msg="errAlias">在金鑰儲存庫中找不到此別名。可用：{aliases}</span>
 - <span data-aapsb-msg="errFormat">這看起來不像是金鑰庫檔案。</span>
 - <span data-aapsb-msg="okHave">金鑰庫正常！請繼續進行步驟 3。</span>
 - <span data-aapsb-msg="okHaveUnchecked">已讀取金鑰儲存庫。在建置時會檢查該密碼。請繼續進行步驟 3。</span>

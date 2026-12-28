@@ -99,10 +99,10 @@ Saatte **Always-on display** (Her zaman açık ekran) özelliğini açın (**Set
 
 Ne gösterir:
 
-- Genel bakışın **KŞ dairesi**: glikoz değeri, delta, ölçümün yaşı ve eğilim. Çalışma modu oku ve SMB işareti, telefondaki gibi halkanın üzerindedir. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- Genel bakışın **KŞ dairesi**: glikoz değeri, delta, ölçümün yaşı ve eğilim. Çalışma modu oku ve SMB işareti, telefondaki gibi halkanın üzerindedir. SMB işareti küçük bir üçgendir. Son döngü çalışması SMB'ye izin verdiyse içi doludur. Döngü çalışması SMB'ye izin vermediyse, örneğin yüksek bir geçici hedefte, içi boştur (yalnızca dış çizgisi görünür). SMB kapalıyken üçgen yoktur. Nedenleri için telefondaki ana ekranın [SMB üçgeni](#aaps-screens-smb-triangle) bölümüne bakın.
 - Dairenin altında **AİNS** ve **AKRB**. Daha sonraki bir saat için girdiğiniz karbonhidratlar **AKRB** adının yerinde gösterilir, örneğin "sonra 32 g".
 - **Şimdi insülin**: döngünün şu anda insülin ile ne yaptığını gösteren bir satır. Geçici bazalı % olarak ve son SMB'yi gösterir. Döngü çalışmıyorken (askıya alınmış, bağlantısı kesilmiş veya devre dışı) kalan süreyi gösterir. Bitişi olmayan bir modda modun adını gösterir.
-- Ekranın kenarında **iki yan çubuk**. Varsayılan olarak sol çubuk **AAPS** telefonunun pilini, sağ çubuk ise rezervuarda kalan insülini gösterir. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- Ekranın kenarında **iki yan çubuk**. Varsayılan olarak sol çubuk **AAPS** telefonunun pilini, sağ çubuk ise rezervuarda kalan insülini gösterir. Her çubuğun ne göstereceğini değiştirebilirsiniz, örneğin hedefinizi gösterebilir, bkz. [Yan çubuklar](#wearos-overview-watchface-side-bars).
 
 Bir dokunuş, saat uygulamasının ilgili ekranını açar:
 
@@ -120,27 +120,27 @@ Bunlar, **Komplikasyon Dokunma Eylemi** **Varsayılan** olarak bırakıldığın
 
 **Yan çubuklar.** Saat arayüzüne uzun basın, **Customize** (Özelleştir) öğesine dokunun ve **Dairenin solu** ile **Dairenin sağı** için bir veri kaynağı seçin. Yalnızca iki yan çubuk değiştirilebilir. Saat arayüzünün diğer bölümleri sabittir.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Bir yan çubukta, çubuğun üstünde bir simge ve altında bir değer bulunur. Şu veri kaynakları bir yan çubuğa uygundur:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **AAPS**'in **Yükleyici/Telefon Pili** ve **Rezervuar** kaynakları. Varsayılanlar bunlardır.
+- **AAPS**'in **Hedef** kaynağı: hedefiniz veya geçici hedef ve kalan süresi.
+- Saatin ve diğer uygulamaların veri kaynakları, örneğin saat pili, adımlar veya kalp atış hızı.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+Veri kaynağı bir aralığı veya hedefi olan bir değer gönderdiğinde çubuk dolar, örneğin günlük hedefinize doğru attığınız adımlar. Yalnızca metin gönderen bir veri kaynağı, simgesini ve değerini çubuk olmadan gösterir. Bir yan çubuğa dokunmak, veri kaynağının ekranını açar. **AAPS**'in veri kaynakları için bkz. [Komplikasyonlar](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Yan çubukta hedef.** Hedefinizi saat arayüzünde görmek için **Hedef** seçeneğini seçin.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Geçici hedef yok                                                                                                        | Geçici hedef çalışıyor                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| ![Sağ yan çubukta hedefi gösteren "Saat arayüzüne genel bakış" arayüzü](../images/wearos/overview_watchface_target.png) | ![Sağ yan çubukta geçici hedefi gösteren "Saat arayüzüne genel bakış" arayüzü](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Geçici hedef yok:** hedef simgesi çubuğun üstünde, hedefiniz ise altındadır. Çubuk boştur.
+- **Geçici hedef çalışıyor:** kalan süre çubuğun üstünde, simgenin yerindedir. Geçici hedef çubuğun altındadır. Çubuk, sürenin ne kadarının kaldığını gösterir: başlangıçta dolu, sonunda boştur.
+- **Bitişi olmayan bir geçici hedef**, örneğin süresi olmayan bir [senaryodan](#scenes): çubuk doludur ve süre gösterilmez.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+İkinci resimde SMB üçgeninin içi boştur. Geçici hedef yüksektir ve **Yüksek geçici hedefte SMB'yi etkinleştir** kapalıdır, bu nedenle döngü SMB vermez.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Telefonda **Wear kontrolü** kapalıyken ana menüyü açar.
 
 **Her zaman açık ekran.** Her zaman açık ekran, saati ve aynı KŞ dairesini daha soluk olarak, ölçüm beyaz olacak şekilde gösterir. Saat arayüzü düzenleyicisindeki iki anahtar diğer bölümleri gösterir veya gizler: **Her zaman açık: AİNS ve AKRB** ve **Her zaman açık: şimdi insülin**. İkisi de varsayılan olarak açıktır. Yan çubuklar her zaman açık ekranda gösterilmez. Ölçümün yaşı, saat uykudayken de kendiliğinden artar.
 

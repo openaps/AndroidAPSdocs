@@ -11,7 +11,7 @@
 - Noua versiune va fi anunțată și pe Facebook în momentul lansării.
 - După lansare, citiți cu atenție [Note de lansare](ReleaseNotes.md) și clarificați eventualele nelămuriri cu comunitatea pe Facebook sau Discord, înainte de a face actualizarea.
 - Actualizați de la **AAPS** 3.x? Citiți mai întâi [Ce s-a schimbat în AAPS v4](V4Changes.md): acolo sunt listate funcțiile care au fost mutate, redenumite sau eliminate.
-- Nu uitați să [exportați setările](ExportImportSettings.md). Când le importați din nou după actualizare, alegeți dacă se înlocuiesc și setările pompei.
+- Nu uitați să [exportați setările](ExportImportSettings.md). Dacă trebuie să le importați din nou după actualizare (de exemplu, după o reinstalare cu un keystore nou), alegeți dacă se înlocuiesc și setările pompei.
 
 ## Actualizarea AAPS cu construirea în browser
 
@@ -37,7 +37,7 @@ Acești pași sunt aceiași pentru orice metodă de construire. Verificați în 
 După ce ați instalat noul APK:
 
 - puteți verifica versiunea **AAPS** pe telefon deschizând **meniul** (☰) din stânga sus și apoi **Despre** (ca în captura de ecran de mai jos). Versiunea actuală a **AAPS** poate fi văzută;
-- asigurați-vă că ați importat setările; și
+- dacă a trebuit să dezinstalați mai întâi **AAPS**, asigurați-vă că ați importat setările; și
 - verificați setările **AAPS** din **Setări** și asigurați-vă că sunt în continuare corecte.
 
 ![Dialogul Despre cu versiunea AAPS instalată](../images/update/about_dialog_version.png)
