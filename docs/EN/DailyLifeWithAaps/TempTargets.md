@@ -139,7 +139,7 @@ A temporary target can also be set without opening this screen:
 
 - with the **TT toggles in the Carbs dialog** — see [below](#TempTargets-carbs-dialog),
 - with a **preset button on the [QuickLaunch toolbar](QuickLaunch.md)** — the *Temp Target Presets* category in *Configure QuickLaunch* offers a one-tap button for each of your presets,
-- from a **Wear OS watch** (the **Temp Target** menu item / tile),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - from a paired **client** — see [Master ↔ Client control](../RemoteFeatures/ClientMasterControl.md),
 - as part of a **[scene](Scenes.md)** (the *Temporary target* action), or
 - from an **Automation** rule (*Start temp target* / *Stop temp target*).
