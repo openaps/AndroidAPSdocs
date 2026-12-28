@@ -1,4 +1,6 @@
-# Instrucțiuni de construire din linia de comandă
+(build-instructions-for-the-command-line)=
+
+# Construirea din linia de comandă
 
 ```{admonition} For users familiar with the command-line and git
 :class: note
