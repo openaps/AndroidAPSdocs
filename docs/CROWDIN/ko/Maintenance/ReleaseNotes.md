@@ -74,10 +74,11 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
 **새 기능**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [개요 워치 페이스](#wearos-overview-watchface): 휴대폰의 개요 화면과 비슷한 간단한 워치 페이스
-  - 워치 페이스는 휴대폰의 **워치** 화면에 미리보기가 있는 카드로 표시됩니다([AAPS가 설치하는 워치 페이스](#wearos-aaps-v4-watchface))
-  - 새 컴플리케이션 **레저버**([컴플리케이션](#Watchfaces-complications))
+  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
+  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
   - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
+- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
 
 **변경됨**
 
