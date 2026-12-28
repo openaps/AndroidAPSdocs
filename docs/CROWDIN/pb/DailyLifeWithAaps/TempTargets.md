@@ -140,7 +140,7 @@ Um alvo temporário também pode ser definido sem abrir esta tela:
 
 - com as **chaves de TT no diálogo Carboidratos** — veja [abaixo](#TempTargets-carbs-dialog),
 - com um **botão de predefinição na [barra de acesso rápido](QuickLaunch.md)** — a categoria *Predefinições de alvo temporário* em *Configurar acesso rápido* oferece um botão de um toque para cada uma das suas predefinições,
-- a partir de um **relógio Wear OS** (o item de menu / bloco **Alvo temporário**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - a partir de um **cliente** pareado — veja [Controle dispositivo principal ↔ cliente](../RemoteFeatures/ClientMasterControl.md),
 - como parte de um **[cenário](Scenes.md)** (a ação *Alvo Temporário*), ou
 - a partir de uma regra de **Automação** (*Iniciar alvo temporário* / *Parar alvo temporário*).
