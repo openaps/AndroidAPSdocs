@@ -1,4 +1,6 @@
-# Ako používať plugin Autotune
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 Plugin Autotune je implementácia algoritmu autotune z OpenAPS v AAPS. Analyzuje vašu nedávnu históriu v AAPS a navrhuje úpravy bazálnych dávok, ISF a sacharidového pomeru.
 
