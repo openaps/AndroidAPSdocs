@@ -135,7 +135,10 @@
 `````
 (aaps-builder-setup-step3)=
 ## Крок 3 – Передайте ключ своєму репозиторію
-<span id="aapsb-s3wait">Спочатку завершіть крок 2.</span>
+
+<div id="aapsb-s3wait">
+  Спочатку завершіть крок 2.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Відкрити сторінку секретів</a> Відкриє: <code class="aapsb-repoUrl"></code> Бачите "Page not found" (404, сторінку не знайдено)? Спочатку перевірте, що ви увійшли на github.com у цьому браузері: для приватних репозиторіїв GitHub показує 404, якщо ви не увійшли. Інакше ім'я користувача або назва репозиторію з кроку 1 не збігаються з вашим репозиторієм: перевірте їх на github.com і введіть у кроці 1. 2. Натисніть «Копіювати назву», потім вставте її в маленьке поле «Name»: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Копіювати назву</button> 3. Натисніть «Копіювати секрет», потім вставте довгий код у велике поле «Secret»: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Копіювати секрет</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Секрет – це дуже довгий код (тисячі символів), а НЕ слово KEYSTORE_SET. Спочатку скопіюйте і вставте назву, потім довгий код. 4. Натисніть «Add secret» (додати секрет). Готово, більше вам ніколи не треба цього робити.
