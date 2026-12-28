@@ -205,8 +205,8 @@ AAPS 提供以下小工具。“打开”表示在 **小工具点击操作** 保
 
 * **基础率**（`SHORT TEXT`，打开 *菜单*）：当前基础率。
 * **BR & IoB**（`SHORT TEXT`，打开 *菜单*）：第一行是活性胰岛素，第二行是基础率。
-* **基础率 & 目标**（`SHORT TEXT`，打开 *临时目标*）：第一行是目标，临时目标运行时还显示剩余时间，第二行是基础率。
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **BR, CoB & IoB**（`SHORT TEXT`，打开 *菜单*）：第一行是基础率，第二行是活性碳水化合物和活性胰岛素。
 
 **闭环和手机**
@@ -218,6 +218,27 @@ AAPS 提供以下小工具。“打开”表示在 **小工具点击操作** 保
 从小工具、主菜单或运行模式卡片打开的 **运行模式** 选择器：
 
 ![运行模式选择器，列出可以切换到的模式](../images/wearos/running_mode_picker.png)
+
+(WearOsSmartwatch-temp-target-picker)=
+
+### Temp Target picker
+
+{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+
+| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+
+* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
+* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
+* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
+* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+
+The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -283,14 +304,14 @@ AAPS 提供以下小工具。“打开”表示在 **小工具点击操作** 保
 * **胰岛素**：以单位输入的大剂量
 * **碳水**：碳水化合物，也可以是扩展碳水。可以输入 **负数**，最低到您当前的 COB，用于更正之前输入的碳水化合物。减去的碳水化合物会显示在手表的血糖图表上。
 * **扩展碳水**：扩展碳水化合物
-* **临时目标**：自定义目标值和持续时间的临时目标
+* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
 * **配置文件切换**：带百分比、时间偏移和持续时间的配置文件切换
 
 ![手动操作卡片设置：每个位置一项](../images/wearos/tiles/tile_settings_actions.png)
 
 这些按钮打开的对话框。从右向左滑动可进入对话框的下一页，在最后一页点击对勾即可将请求发送到手机：
 
-| 治疗                                                            | 胰岛素                                                    | 碳水化合物                                                  | 扩展碳水                                                   | 临时目标                                                               | 配置文件切换                                                           |
+| 治疗                                                            | 胰岛素                                                    | 碳水化合物                                                  | 扩展碳水                                                   | Custom temp target                                                 | 配置文件切换                                                           |
 | ------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
 | ![治疗对话框，胰岛素页面](../images/wearos/dialogs/dialog_treatment.png) | ![胰岛素对话框](../images/wearos/dialogs/dialog_insulin.png) | ![碳水化合物对话框](../images/wearos/dialogs/dialog_carbs.png) | ![扩展碳水对话框](../images/wearos/dialogs/dialog_ecarbs.png) | ![临时目标对话框，持续时间页面](../images/wearos/dialogs/dialog_temp_target.png) | ![配置文件切换对话框](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -308,7 +329,9 @@ AAPS 提供以下小工具。“打开”表示在 **小工具点击操作** 保
 * **马上吃饭**：即将进餐，使用较低的目标，使进餐时有更多活性胰岛素
 * **低血糖**：低血糖处理期间使用较高的目标
 * **手动**：自定义目标值和持续时间
-* **取消**：停止正在运行的临时目标。只有在临时目标运行时才显示此按钮。
+* **Cancel**: stops the running temporary target
+* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
+* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
 
 ### 快速向导卡片
 
