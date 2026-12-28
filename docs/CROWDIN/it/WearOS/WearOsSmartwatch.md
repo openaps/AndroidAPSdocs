@@ -99,10 +99,10 @@ Il **Panoramica watchface** è un quadrante semplice, facile da leggere. Assomig
 
 Cosa mostra:
 
-- **Il cerchio della glicemia** della panoramica: il valore della glicemia, il delta, l'età della lettura e la tendenza. La freccia della modalità di esecuzione e il segno SMB sono sull'anello, come sul telefono. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **Il cerchio della glicemia** della panoramica: il valore della glicemia, il delta, l'età della lettura e la tendenza. La freccia della modalità di esecuzione e il segno SMB sono sull'anello, come sul telefono. Il segno SMB è un piccolo triangolo. È pieno quando l'ultima esecuzione del loop ha permesso gli SMB. È solo un contorno quando l'esecuzione del loop non ha permesso gli SMB, per esempio con un target temporaneo alto. Non c'è nessun triangolo quando gli SMB sono disattivati. Per i motivi, vedi [il triangolo SMB](#aaps-screens-smb-triangle) della schermata principale sul telefono.
 - **IOB** e **COB** sotto il cerchio. I carboidrati che hai inserito per un momento successivo compaiono al posto del nome **COB**, per esempio "32 g più tardi".
 - **Insulina ora**: una riga per ciò che il loop fa con l'insulina ora. Mostra la basale temporanea in % e l'ultimo SMB. Mentre il loop non è in funzione (sospeso, disconnesso o disabilitato), mostra il tempo che resta. Per una modalità senza una fine mostra il nome della modalità.
-- **Due barre laterali** sul bordo dello schermo. Per impostazione predefinita la barra sinistra mostra la batteria del telefono con **AAPS** e la barra destra mostra l'insulina rimasta nel serbatoio. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **Due barre laterali** sul bordo dello schermo. Per impostazione predefinita la barra sinistra mostra la batteria del telefono con **AAPS** e la barra destra mostra l'insulina rimasta nel serbatoio. Puoi cambiare che cosa mostra ogni barra, per esempio per vedere il tuo target, vedi [Barre laterali](#wearos-overview-watchface-side-bars).
 
 Un tocco apre la schermata corrispondente dell'app dell'orologio:
 
@@ -120,27 +120,27 @@ Questi sono i tocchi con **Azione al tocco della complicazione** lasciata su **D
 
 **Barre laterali.** Tieni premuto il quadrante, tocca **Personalizza** e scegli una sorgente di dati per **A sinistra del cerchio** e **A destra del cerchio**. Solo le due barre laterali possono essere cambiate. Le altre parti del quadrante sono fisse.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Una barra laterale ha un'icona sopra la barra e un valore sotto. Queste sorgenti di dati sono adatte a una barra laterale:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Batteria uploader/telefono** e **Serbatoio** di **AAPS**. Sono quelle predefinite.
+- **Target** di **AAPS**: il tuo target, oppure il target temporaneo e il suo tempo rimasto.
+- Sorgenti di dati dell'orologio e di altre app, per esempio la batteria dell'orologio, i passi o la frequenza cardiaca.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+La barra si riempie quando la sorgente di dati invia un valore con un intervallo o un traguardo, per esempio i passi verso il tuo traguardo giornaliero. Una sorgente di dati che invia solo un testo mostra la sua icona e il suo valore, senza una barra. Un tocco su una barra laterale apre la schermata della sua sorgente di dati. Per le sorgenti di dati di **AAPS**, vedi [Complicazioni](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Il target in una barra laterale.** Scegli **Target** per vedere il tuo target sul quadrante.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Nessun target temporaneo                                                                                          | È attivo un target temporaneo                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| ![Quadrante Panoramica con il target nella barra laterale destra](../images/wearos/overview_watchface_target.png) | ![Quadrante Panoramica con un target temporaneo nella barra laterale destra](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Nessun target temporaneo:** l'icona del target è sopra la barra e il tuo target è sotto. La barra è vuota.
+- **È attivo un target temporaneo:** il tempo rimasto è sopra la barra, al posto dell'icona. Il target temporaneo è sotto la barra. La barra mostra quanto tempo resta: è piena all'inizio e vuota alla fine.
+- **Un target temporaneo senza una fine**, per esempio da una [scena](#scenes) senza durata: la barra è piena e non c'è nessun tempo.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+Nella seconda immagine il triangolo SMB è solo un contorno. Il target temporaneo è alto e **Abilita SMB con target temporanei "alti"** è disattivato, quindi il loop non eroga SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Mentre **Controllo dello smartwatch** è disattivato sul telefono, apre il menu principale.
 
 **Display always-on.** Il display always-on mostra l'ora e lo stesso cerchio della glicemia, attenuato, con la lettura in bianco. Due interruttori nell'editor del quadrante mostrano o nascondono le altre parti: **Always-on: IOB e COB** e **Always-on: insulina ora**. Entrambi sono attivi per impostazione predefinita. Le barre laterali non sono mostrate sul display always-on. L'età della lettura aumenta da sola, anche mentre l'orologio è a riposo.
 
