@@ -1,4 +1,6 @@
-# Перенос и установка AAPS на смартфон
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Перенос и установка AAPS
 
 В предыдущем разделе, [Сборка **AAPS**](../SettingUpAaps/BuildingAaps.md), вы собрали приложение **AAPS** (это файл .apk) на компьютере.
 
