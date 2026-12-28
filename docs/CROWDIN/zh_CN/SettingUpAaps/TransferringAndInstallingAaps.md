@@ -1,4 +1,6 @@
-# 在智能手机上传输和安装AAPS
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# 传输和安装 AAPS
 
 在上一部分[构建 **AAPS**](../SettingUpAaps/BuildingAaps.md) 中，您已经在电脑上构建了 **AAPS** 应用（一个 .apk 文件）。
 
