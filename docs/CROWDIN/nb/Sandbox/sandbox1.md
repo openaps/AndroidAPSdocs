@@ -55,39 +55,72 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 Etikett midt i [ingenting](#sandbox1-in-the-middle-of-nowhere) Dette er derimot etiketten til [](#sandbox1-this-is-another-test), og den skal vise navnet sitt
 
 Lenker med anker:
-- [how long will it take?](#preparing-how-long-will-it-take)
-- [NSClient settings in Preferences](#Preferences-nsclient).
-- [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4
-- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
-- [Screenshot main graph](#aaps-screens-main-graph) to header level 3
-- [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
-- [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
-- [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+- [hvor lang tid tar det?](#preparing-how-long-will-it-take)
+- [NSClient-innstillingene under Innstillinger](#Preferences-nsclient).
+- [prediksjonslinjer i AAPS-OVERSIKTEN](#aaps-screens-prediction-lines) til overskrift på nivå 4
+- [Skjermbilder](../DailyLifeWithAaps/AapsScreens.md)
+- [Skjermbilde av hovedgrafen](#aaps-screens-main-graph) til overskrift på nivå 3
+- [OpenAPS-funksjoner](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
+- [maks IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
+- [SMB-delen i denne dokumentasjonen](#Open-APS-features-super-micro-bolus-smb)
 
 (sandbox1-version-badges)=
-## Version badge test
+## Test av versjonsmerker
 ```{versionadded} 4.0
 ```
 
-A badge with no text, directly under a heading.
+Et merke uten tekst, rett under en overskrift.
 
-### Badge with text
+### Merke med tekst
 
 ```{versionchanged} 4.0.2
-This sentence says what changed and must be translated.
+Denne setningen sier hva som er endret, og må oversettes.
 ```
 
-Text after the badge.
+Tekst etter merket.
 
-### Badges in a list
+### Merker i en liste
 
-- First item, no badge.
-- Second item, with a badge.
+- Første punkt, uten merke.
+- Andre punkt, med merke.
 ```{versionadded} 3.4
   ```
 
-- Third item, with a badge and text.
+- Tredje punkt, med merke og tekst.
 
   ```{versionchanged} 4.0.1
-  This sentence is inside a list item.
+  Denne setningen står inne i et listepunkt.
   ```
+
+(sandbox1-version-badges-2)=
+## Test av versjonsmerker 2
+
+### Variant A: kolon-gjerde
+
+:::{versionadded} 4.0
+:::
+
+Tekst etter det tomme merket med kolon-gjerde.
+
+:::{versionchanged} 4.0.2
+Variant A: denne setningen sier hva som er endret.
+:::
+
+- Variant A: første punkt, uten merke.
+- Variant A: andre punkt, med merke.
+
+  :::{versionadded} 3.4
+:::
+- Variant A: tredje punkt, uten merke.
+
+### Variant B: innebygd rolle
+
+{added}`4.0`
+
+Tekst etter merket med innebygd rolle.
+
+{changed}`4.0.2` Variant B: denne setningen sier hva som er endret.
+
+- Variant B: første punkt, uten merke.
+- Variant B: andre punkt, med merke. {added}`3.4`
+- Variant B: tredje punkt, uten merke.
