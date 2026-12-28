@@ -11,7 +11,7 @@
 - Uudesta versiosta ilmoitetaan myös Facebookissa julkaisun yhteydessä.
 - Lue julkaisun jälkeen [julkaisutiedot](ReleaseNotes.md) huolellisesti ja selvitä mahdolliset kysymykset yhteisön kanssa Facebookissa tai Discordissa ennen kuin aloitat päivityksen.
 - Päivitätkö **AAPS** 3.x:stä? Lue ensin [Mitä AAPS v4:ssä muuttui](V4Changes.md): siinä luetellaan ominaisuudet, jotka on siirretty, nimetty uudelleen tai poistettu.
-- Muista [viedä asetuksesi](ExportImportSettings.md). Kun tuot ne päivityksen jälkeen takaisin, valitset, korvataanko myös pumpun asetukset.
+- Muista [viedä asetuksesi](ExportImportSettings.md). Jos sinun on tuotava ne takaisin päivityksen jälkeen (esimerkiksi kun olet asentanut sovelluksen uudelleen uudella keystorella), valitset, korvataanko myös pumpun asetukset.
 
 ## AAPS:n päivittäminen selainrakennuksella
 
@@ -37,7 +37,7 @@ Nämä vaiheet ovat samat kaikilla rakennustavoilla. Tarkista [julkaisutiedoista
 Kun olet asentanut uuden APK:n:
 
 - voit tarkistaa puhelimesi **AAPS**-version avaamalla vasemmasta yläkulmasta **valikon** (☰) ja sitten **Tietoja** (kuten alla olevassa kuvakaappauksessa). näet nykyisen **AAPS**-version;
-- varmista, että olet tuonut asetuksesi; ja
+- jos sinun piti ensin poistaa **AAPS**:n asennus, varmista, että olet tuonut asetuksesi; ja
 - tarkista **AAPS**-asetuksesi kohdassa **Asetukset** ja varmista, että ne ovat edelleen oikein.
 
 ![Tietoja-ikkuna, jossa näkyy asennettu AAPS-versio](../images/update/about_dialog_version.png)
