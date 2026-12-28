@@ -1,3 +1,5 @@
+(build-instructions-for-the-command-line)=
+
 # Über die Kommandozeile erstellen
 
 ```{admonition} For users familiar with the command-line and git
