@@ -99,10 +99,10 @@ Hvis en **Låsetype** er satt under **Innstillinger** > **Sikkerhet og personver
 
 Hva den viser:
 
-- **BS-sirkelen** fra oversikten: glukoseverdien, delta, hvor gammel målingen er, og trenden. Kjøremoduspilen og SMB-merket er på ringen, som på telefonen. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **BS-sirkelen** fra oversikten: glukoseverdien, delta, hvor gammel målingen er, og trenden. Kjøremoduspilen og SMB-merket er på ringen, som på telefonen. SMB-merket er en liten trekant. Den er fylt når den siste loop-kjøringen tillot SMB. Den er bare et omriss når loop-kjøringen ikke tillot SMB, for eksempel med et høyt midlertidig mål. Det er ingen trekant når SMB er av. For årsakene, se [SMB-trekanten](#aaps-screens-smb-triangle) på hovedskjermen på telefonen.
 - **IOB** og **COB** under sirkelen. Karbohydrater du har registrert for et senere tidspunkt, vises på plassen til navnet **COB**, for eksempel «32 g senere».
 - **Insulin nå**: én linje for hva loopen gjør med insulin nå. Den viser den midlertidige basalen i % og den siste SMB-en. Mens loopen ikke kjører (pauset, frakoblet eller deaktivert), viser den tiden som er igjen. For en modus uten slutt viser den navnet på modusen.
-- **To sidestolper** ved kanten av skjermen. Som standard viser den venstre stolpen batteriet på **AAPS**-telefonen, og den høyre stolpen viser insulinet som er igjen i reservoaret. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **To sidestolper** ved kanten av skjermen. Som standard viser den venstre stolpen batteriet på **AAPS**-telefonen, og den høyre stolpen viser insulinet som er igjen i reservoaret. Du kan endre hva hver stolpe viser, for eksempel til målet ditt, se [Sidestolper](#wearos-overview-watchface-side-bars).
 
 Et trykk åpner den tilhørende skjermen i klokkeappen:
 
@@ -120,27 +120,27 @@ Dette er det trykkene gjør når **Handling ved trykk på komplikasjon** står p
 
 **Sidestolper.** Trykk og hold på urskiven, trykk på **Tilpass** og velg en datakilde for **Til venstre for sirkelen** og **Til høyre for sirkelen**. Bare de to sidestolpene kan endres. De andre delene av urskiven er faste.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+En sidestolpe har et ikon over stolpen og en verdi under den. Disse datakildene passer i en sidestolpe:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Opplaster/telefonbatteri** og **Reservoar** fra **AAPS**. Dette er standardvalgene.
+- **Mål/TT** fra **AAPS**: målet ditt, eller det midlertidige målet og tiden som er igjen.
+- Datakilder fra klokken og fra andre apper, for eksempel klokkebatteriet, skritt eller puls.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+Stolpen fylles når datakilden sender en verdi med et område eller et mål, for eksempel skrittene mot dagsmålet ditt. En datakilde som bare sender tekst, viser ikonet og verdien sin, uten stolpe. Et trykk på en sidestolpe åpner skjermen til datakilden. For datakildene fra **AAPS**, se [Komplikasjoner](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Mål i en sidestolpe.** Velg **Mål/TT** for å se målet ditt på urskiven.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Ingen midlertidig mål                                                                                  | Et midlertidig mål er aktivt                                                                                             |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Oversikts-urskive med målet i den høyre sidestolpen](../images/wearos/overview_watchface_target.png) | ![Oversikts-urskive med et midlertidig mål i den høyre sidestolpen](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Ingen midlertidig mål:** målikonet er over stolpen, og målet ditt er under den. Stolpen er tom.
+- **Et midlertidig mål er aktivt:** tiden som er igjen, står over stolpen, i stedet for ikonet. Det midlertidige målet står under stolpen. Stolpen viser hvor mye av tiden som er igjen: den er full ved start og tom ved slutt.
+- **Et midlertidig mål uten slutt**, for eksempel fra en [scene](#scenes) uten varighet: stolpen er full, og det vises ingen tid.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+I det andre bildet er SMB-trekanten bare et omriss. Det midlertidige målet er høyt og **Aktiver SMB ved høyt midlertidig mål** er av, så loopen gir ingen SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+Et trykk på denne sidestolpen åpner _Midlertidig mål_. Når **Styr fra klokke** er av på telefonen, åpner den hovedmenyen.
 
 **Alltid på-skjerm.** Alltid på-skjermen viser klokkeslettet og den samme BS-sirkelen, svakere, med målingen i hvitt. To brytere i redigeringsverktøyet for urskiver viser eller skjuler de andre delene: **Alltid på: IOB og COB** og **Alltid på: insulin nå**. Begge er på som standard. Sidestolpene vises ikke på alltid på-skjermen. Alderen på målingen teller oppover av seg selv, også mens klokken er i hvilemodus.
 
