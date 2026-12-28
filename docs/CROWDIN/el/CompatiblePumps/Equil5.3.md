@@ -53,7 +53,9 @@
 * **Συναγερμός χαμηλής μπαταρίας**: σας προειδοποιεί όταν η μπαταρία της αντλίας είναι χαμηλή.
 * **Συναγερμός χαμηλής δεξαμενής**: σας προειδοποιεί όταν η ινσουλίνη στη δεξαμενή είναι λίγη.
 * **Ήχος ειδοποίησης**: πώς σας ειδοποιεί η αντλία: **Σίγαση**, **Μόνο δόνηση**, **Μόνο ήχος** ή **Δόνηση και ήχος**.
-* **Ταχύτητα Bolus**: πόσο γρήγορα χορηγείται ένα bolus: **1,5 U/min (κανονική)**, **3 U/min**, **6 U/min** ή **12 U/min**. Ένα πιο γρήγορο bolus μπορεί να δώσει περισσότερους συναγερμούς απόφραξης.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Οι επιλογές Ταχύτητα Bolus στις ρυθμίσεις της Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@
 * **Αναστολή** / **Συνέχιση χορήγησης**: σταματά ή ξεκινά ξανά τη χορήγηση ινσουλίνης.
 * **Αλλαγή δεξαμενής**: σας καθοδηγεί να αφαιρέσετε την αντλία, να βάλετε νέα δεξαμενή (και, αν χρειάζεται, νέα μπαταρία), να κάνετε πλήρωση και να την τοποθετήσετε ξανά. Το πρώτο βήμα ρωτά *Θα βάλετε και νέο σετ έγχυσης (βάση και καθετήρα);*
   * **Ναι, νέο σετ έγχυσης**: επιλέγετε το σημείο, γίνεται πλήρωση του καθετήρα και το **AAPS** καταγράφει αλλαγή ινσουλίνης και αλλαγή καθετήρα.
-  * **Όχι, μόνο δεξαμενή ή μπαταρία**: δεν γίνεται πλήρωση του καθετήρα και το **AAPS** καταγράφει μόνο αλλαγή ινσουλίνης.
+  * **Όχι, μόνο δεξαμενή ή μπαταρία**: δεν γίνεται πλήρωση του καθετήρα και το **AAPS** καταγράφει μόνο αλλαγή ινσουλίνης. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   Μετά από αλλαγή δεξαμενής, το επίπεδο μπαταρίας δείχνει **-** μέχρι το **AAPS** να το διαβάσει ξανά από την αντλία.
 
