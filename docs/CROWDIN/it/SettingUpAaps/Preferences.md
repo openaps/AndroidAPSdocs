@@ -522,7 +522,7 @@ Puoi aiutare a sviluppare ulteriormente **AAPS** inviando ai programmatori i rap
 
 **Esportazione Impostazioni Non presidiata**<br/> Se attivi questa funzione, permetti ad **AAPS** di eseguire l'esportazione delle impostazioni senza il tuo intervento. Per questo la password master viene salvata in modo sicuro sul tuo telefono (solo lì) alla prossima esportazione manuale. La password salvata viene usata per un massimo di 4 settimane. Dopo 4 settimane ricevi una notifica che la password sta per scadere. Durante un periodo di tolleranza di 1 settimana, puoi rinnovare la password esportando le impostazioni a mano dal menu Manutenzione.
 
-Finito il periodo di tolleranza di 1 settimana, la password salvata scade e ogni esportazione automatica delle impostazioni si interrompe, avvisandoti e chiedendoti di inserire di nuovo la password. Le [(**esportazioni automatiche delle impostazioni**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) vengono registrate nelle liste 'Careportal' e 'Voce utente' di **AAPS**, sotto Trattamenti.
+Finito il periodo di tolleranza di 1 settimana, la password salvata scade e ogni esportazione automatica delle impostazioni si interrompe, avvisandoti e chiedendoti di inserire di nuovo la password. Le [(**esportazioni automatiche delle impostazioni**)](#automating-preference-settings-export) vengono registrate nelle liste 'Careportal' e 'Voce utente' di **AAPS**, sotto Trattamenti.
 
 Dopo aver attivato questa opzione, esegui un'esportazione manuale delle impostazioni: ti verrà chiesta la password, così **AAPS** potrà salvarla.
 
