@@ -69,24 +69,24 @@ Linkuri cu ancoră:
 ```{versionadded} 4.0
 ```
 
-A badge with no text, directly under a heading.
+O insignă fără text, direct sub un titlu.
 
-### Badge with text
+### Insignă cu textul
 
-```{versionchanged} 4.0.2
-This sentence says what changed and must be translated.
+````{versionchanged} 4.0.2
+Această propoziție spune ce s-a schimbat și trebuie tradusă.
 ```
 
-Text after the badge.
+Text după insignă.
 
-### Badges in a list
+### Insigne într-o listă
 
-- First item, no badge.
-- Second item, with a badge.
+- Primul element, fără insignă.
+- Al doilea element, cu o insignă.
 ```{versionadded} 3.4
   ```
 
-- Third item, with a badge and text.
+- Al treilea element, cu o insignă și un text.
 
   ```{versionchanged} 4.0.1
   This sentence is inside a list item.
