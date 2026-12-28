@@ -205,8 +205,8 @@ AAPS poskytuje tyto komplikace. „Otevře“ znamená, co udělá klepnutí, kd
 
 * **Bazál** (`SHORT TEXT`, otevře *Menu*): aktuální bazální dávka.
 * **Bazál & IOB** (`SHORT TEXT`, otevře *Menu*): na prvním řádku aktivní inzulín, na druhém bazální dávka.
-* **Bazál a cíl** (`SHORT TEXT`, otevře *Dočasný cíl*): na prvním řádku cíl, a když běží dočasný cíl, i zbývající čas; na druhém řádku bazální dávka.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
 * **Bazál, COB & IOB** (`SHORT TEXT`, otevře *Menu*): na prvním řádku bazální dávka, na druhém aktivní sacharidy a aktivní inzulín.
 
 **Smyčka a telefon**
@@ -218,6 +218,27 @@ AAPS poskytuje tyto komplikace. „Otevře“ znamená, co udělá klepnutí, kd
 Výběr **Režim smyčky**, jak se otevře z komplikace, z hlavní nabídky nebo z dlaždice Režim smyčky:
 
 ![Výběr režimu smyčky s režimy, na které můžete přepnout](../images/wearos/running_mode_picker.png)
+
+(WearOsSmartwatch-temp-target-picker)=
+
+### Temp Target picker
+
+{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+
+| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+
+* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
+* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
+* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
+* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+
+The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -283,14 +304,14 @@ Zkratky k dialogům aplikace **AAPS** v hodinkách. V nastavení dlaždice vyber
 * **Inzulín**: bolus zadaný v jednotkách
 * **Sacharidy**: sacharidy, i rozložené sacharidy. Přijme se i **záporné** množství, nejvýše do vašeho aktuálního COB, abyste mohli opravit dříve zadané sacharidy. Odebrání sacharidů se zobrazí v grafu glykémie na hodinkách.
 * **eSacharidy**: rozložené sacharidy
-* **Dočasný cíl**: dočasný cíl s vlastním cílem a trváním
+* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
 * **Přepnutí profilu**: přepnutí profilu s procentem, posunem času a trváním
 
 ![Nastavení dlaždice Akce: jedna položka na pozici](../images/wearos/tiles/tile_settings_actions.png)
 
 Dialogy, které tlačítka otevírají. Na další stránku dialogu přejdete potažením zprava doleva; na poslední stránce klepnutím na značku zaškrtnutí pošlete požadavek do telefonu:
 
-| Ošetř                                                                               | Inzulín                                                        | Sacharidy                                                      | eSacharidy                                                       | Dočasný cíl                                                                               | Přepnutí profilu                                                               |
+| Ošetř                                                                               | Inzulín                                                        | Sacharidy                                                      | eSacharidy                                                       | Custom temp target                                                                        | Přepnutí profilu                                                               |
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | ![Dialog ošetření, stránka inzulínu](../images/wearos/dialogs/dialog_treatment.png) | ![Dialog Inzulín](../images/wearos/dialogs/dialog_insulin.png) | ![Dialog Sacharidy](../images/wearos/dialogs/dialog_carbs.png) | ![Dialog eSacharidů](../images/wearos/dialogs/dialog_ecarbs.png) | ![Dialog dočasného cíle, stránka trvání](../images/wearos/dialogs/dialog_temp_target.png) | ![Dialog přepnutí profilu](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -308,7 +329,9 @@ Dočasné cíle z předvoleb v telefonu. Trvání a cíl každé předvolby nast
 * **Jídlo**: brzy jídlo, nižší cíl, aby při jídle bylo víc aktivního inzulínu
 * **Hypo**: vyšší cíl při léčbě hypoglykémie
 * **Ručně**: vlastní cíl a trvání
-* **Zrušit**: ukončí běžící dočasný cíl. Tlačítko se zobrazí jen tehdy, když běží dočasný cíl.
+* **Cancel**: stops the running temporary target
+* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
+* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
 
 ### Dlaždice Rychlý bolus
 
