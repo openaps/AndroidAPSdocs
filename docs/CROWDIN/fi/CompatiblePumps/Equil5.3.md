@@ -53,7 +53,9 @@ Avaa Equil-asetukset **Equil**-kortin **Asetukset**-painikkeella tai pumppunäky
 * **Paristo vähissä -hälytys**: varoittaa, kun pumpun akun varaus on vähissä.
 * **Säiliö vähissä -hälytys**: varoittaa, kun säiliössä on vähän insuliinia.
 * **Hälytysääni**: miten pumppu hälyttää: **Äänetön**, **Vain värinä**, **Vain ääni** tai **Värinä ja ääni**.
-* **Bolusnopeus**: kuinka nopeasti bolus annetaan: **1,5 U/min (vakio)**, **3 U/min**, **6 U/min** tai **12 U/min**. Nopeampi bolus voi aiheuttaa enemmän tukoshälytyksiä.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Bolusnopeus-vaihtoehdot Equil-asetuksissa](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Kun pumppu on yhdistetty pariksi, pumppunäkymässä näkyvät nämä painikkeet
 * **Keskeytä** / **Jatka annostelua**: keskeyttää tai käynnistää uudelleen insuliinin annostelun.
 * **Vaihda säiliö**: opastaa sinut irrottamaan pumpun, asentamaan uuden säiliön (ja tarvittaessa uuden akun), täyttämään ja kiinnittämään sen uudelleen. Ensimmäisessä vaiheessa kysytään *Asetatko myös uuden infuusiosetin (pohjalevy ja kanyyli)?*
   * **Kyllä, uusi infuusiosetti**: valitset pistokohdan, kanyyli täytetään ja **AAPS** kirjaa insuliinin vaihdon ja kanyylin vaihdon.
-  * **Ei, vain säiliö tai paristo**: kanyylia ei täytetä, ja **AAPS** kirjaa vain insuliinin vaihdon.
+  * **Ei, vain säiliö tai paristo**: kanyylia ei täytetä, ja **AAPS** kirjaa vain insuliinin vaihdon. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   Säiliön vaihdon jälkeen akun varaustasona näkyy **-**, kunnes **AAPS** lukee sen uudelleen pumpusta.
 
