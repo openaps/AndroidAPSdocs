@@ -1,4 +1,6 @@
-# Efectuarea de modificări în configurația AAPS
+(making-changes-to-your-aaps-configuration)=
+
+# Modificarea configurației AAPS
 
 După ce ați parcurs **[Asistentul de configurare](../SettingUpAaps/SetupWizard.md)**, nu este nevoie să îl rulați din nou în întregime dacă doriți să modificați doar o parte din configurația **AAPS**.
 
