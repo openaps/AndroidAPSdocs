@@ -206,7 +206,7 @@ AAPS poskytuje tieto komplikácie. „Otvorí“ znamená, čo urobí ťuknutie,
 * **Bazálna dávka** (`SHORT TEXT`, otvorí *Ponuka*): aktuálna bazálna dávka.
 * **Bazál & IOB** (`SHORT TEXT`, otvorí *Ponuka*): v prvom riadku aktívny inzulín, v druhom bazálna dávka.
 * **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` As a gauge it also shows how much time of the temporary target is left. The gauge is full at the start and empty at the end. Without a temporary target it is empty. See [Side bars](#wearos-overview-watchface-side-bars) of the Overview watchface.
+* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Ako ukazovateľ zobrazuje aj to, koľko času dočasného cieľa zostáva. Ukazovateľ je na začiatku plný a na konci prázdny. Bez dočasného cieľa je prázdny. Pozrite [Bočné pruhy](#wearos-overview-watchface-side-bars) ciferníka Prehľad.
 * **Bazál, COB & IOB** (`SHORT TEXT`, otvorí *Ponuka*): v prvom riadku bazálna dávka, v druhom aktívne sacharidy a aktívny inzulín.
 
 **Okruh a telefón**
@@ -225,7 +225,7 @@ Výber **Režim prevádzky**, otvorený z komplikácie, z hlavnej ponuky alebo z
 
 {bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
-| A temporary target runs                                                                                                       | Presets you made on the phone                                                                                                  |
+| Beží dočasný cieľ                                                                                                             | Presets you made on the phone                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
 
