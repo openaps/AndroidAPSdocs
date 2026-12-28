@@ -140,7 +140,7 @@ Privremeni cilj može se postaviti i bez otvaranja ovog zaslona:
 
 - **prekidačima TT-a u dijalogu UH** – pogledajte [niže](#TempTargets-carbs-dialog),
 - **gumbom predloška na alatnoj traci [Brzo pokretanje](QuickLaunch.md)** – kategorija *Predlošci privremenih ciljeva* u *Postavi brzo pokretanje* nudi gumb za jedan dodir za svaki vaš predložak,
-- sa **sata s Wear OS-om** (stavka izbornika / pločica **Privremeni cilj**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - s uparenog **klijenta** – pogledajte [Upravljanje glavni uređaj ↔ klijent (potpisano daljinsko upravljanje)](../RemoteFeatures/ClientMasterControl.md),
 - kao dio **[scene](Scenes.md)** (radnja *Privremeni cilj*) ili
 - pravilom **automatizacije** (*Pokreni privremeni cilj* / *Zaustavi privremeni cilj*).
