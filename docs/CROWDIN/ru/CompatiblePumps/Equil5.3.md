@@ -53,7 +53,9 @@
 * **Оповещение о низком заряде батареи**: предупреждает, когда заряд батареи помпы низкий.
 * **Сигнал: мало инсулина в резервуаре**: предупреждает, когда инсулина в резервуаре мало.
 * **Сигнал Оповещения**: как помпа вас оповещает: **Отключить звук**, **Только вибрация**, **Только звук** или **Вибрация и звук**.
-* **Скорость ввода болюса**: как быстро вводится болюс: **1,5 ед/мин (стандартно)**, **3 ед/мин**, **6 ед/мин** или **12 ед/мин**. При более быстром болюсе может быть больше сигналов об окклюзии.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Варианты скорости болюса в настройках Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@
 * **Останов** / **Возобновить ввод**: остановить или снова запустить подачу инсулина.
 * **Замена резервуара**: проводит вас через снятие помпы, установку нового резервуара (и, если нужно, новой батареи), заполнение и повторное прикрепление. Первый шаг спрашивает: *Вы также установите новый инфузионный набор (базовую пластину и катетер)?*
   * **Да, новый инфузионный набор**: вы выбираете место установки, катетер заполняется, а **AAPS** записывает замену инсулина и замену катетера.
-  * **Нет, только резервуар или батарея**: катетер не заполняется, а **AAPS** записывает только замену инсулина.
+  * **Нет, только резервуар или батарея**: катетер не заполняется, а **AAPS** записывает только замену инсулина. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   После замены резервуара уровень батареи показывается как **-**, пока **AAPS** снова не считает его из помпы.
 
