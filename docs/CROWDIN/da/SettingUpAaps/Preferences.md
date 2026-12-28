@@ -522,7 +522,7 @@ Du kan hjælpe med at udvikle **AAPS** ved at sende nedbrudsrapporter til udvikl
 
 **Automatisk eksport af indstillinger**<br/> Når du aktiverer denne funktion, tillader du **AAPS** at eksportere indstillinger, uden at du skal gøre noget. Til det gemmes hovedadgangskoden sikkert på din telefon (og kun der) ved den næste manuelle eksport. Den gemte adgangskode bruges i op til 4 uger. Efter 4 uger får du besked om, at adgangskoden snart udløber. I en frist på 1 uge kan adgangskoden derefter fornyes ved at eksportere indstillingerne manuelt fra menuen Vedligeholdelse.
 
-Når fristen på 1 uge er gået, udløber den gemte adgangskode, og alle automatiske eksporter af indstillinger bliver afbrudt, mens brugeren får besked og bliver bedt om at indtaste adgangskoden igen. [(**Automatiske eksporter af indstillinger**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) bliver registreret i listerne 'Careportal' og 'Brugerindtastning' under Behandlinger i **AAPS**.
+Når fristen på 1 uge er gået, udløber den gemte adgangskode, og alle automatiske eksporter af indstillinger bliver afbrudt, mens brugeren får besked og bliver bedt om at indtaste adgangskoden igen. [(**Automatiske eksporter af indstillinger**)](#automating-preference-settings-export) bliver registreret i listerne 'Careportal' og 'Brugerindtastning' under Behandlinger i **AAPS**.
 
 Når du har aktiveret denne mulighed, skal du lave en manuel eksport af indstillingerne, hvor du bliver bedt om din adgangskode, så **AAPS** kan gemme den.
 
