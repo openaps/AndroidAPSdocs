@@ -11,7 +11,7 @@ Aufgrund der gesetzlichen Regelungen für Medizinprodukte ist **AAPS** nicht als
 - Wenn eine neue Version verfügbar ist, wird darüber auch auf Facebook informiert.
 - Nach der Veröffentlichung lies bitte die [Versionshinweise](ReleaseNotes.md) (Release Notes) genau durch, und kläre mögliche Fragen in der Community auf Facebook oder Discord, bevor Du mit dem Update weiter machst.
 - Aktualisieren von **AAPS** 3.x? Lies zuerst [Änderungen mit AAPS Version 4](V4Changes.md): Dort steht, welche Funktionen verschoben, umbenannt oder entfernt wurden.
-- Vergiss nicht, [Deine Einstellungen zu exportieren](ExportImportSettings.md). Wenn Du sie nach dem Update wieder importierst, entscheidest Du, ob auch die Pumpeneinstellungen ersetzt werden.
+- Vergiss nicht, [Deine Einstellungen zu exportieren](ExportImportSettings.md). Wenn Du sie nach dem Update wieder importieren musst (zum Beispiel nach einer Neuinstallation mit einem neuen Keystore), entscheidest Du, ob auch die Pumpeneinstellungen ersetzt werden.
 
 ## AAPS mit Browser-Build aktualisieren
 
@@ -37,7 +37,7 @@ Diese Schritte sind bei jeder Methode zum Erstellen gleich. Schaue in den [Relea
 Nach der Installation der neuen APK:
 
 - Du kannst die **AAPS**-Version auf Deinem Smartphone prüfen, indem Du oben links das **Menü** (☰) öffnest und dann **Über** wählst (siehe Screenshot unten). Dort steht die aktuelle **AAPS**-Version;
-- stelle sicher, dass Du Deine Einstellungen importiert hast; und
+- falls Du **AAPS** zuerst deinstallieren musstest, stelle sicher, dass Du Deine Einstellungen importiert hast; und
 - kontrolliere Deine **AAPS**-Einstellungen unter **Einstellungen** und stelle sicher, dass sie noch stimmen.
 
 !["Über“-Dialog mit der installierten AAPS-Version](../images/update/about_dialog_version.png)
