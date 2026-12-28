@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
 
 **Режим „винаги включен“.** В режим „винаги включен“ се показват часът и същото кръгче с КЗ, по-затъмнено, със стойността в бяло. Два превключвателя в редактора на циферблата показват или скриват останалите части: **Винаги включен: IOB и COB** и **Винаги включен: инсулин сега**. И двата са включени по подразбиране. Страничните ленти не се показват в режим „винаги включен“. Възрастта на измерването се увеличава сама, също и докато часовникът спи.
 
