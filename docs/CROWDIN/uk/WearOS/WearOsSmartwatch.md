@@ -99,10 +99,10 @@
 
 Що показує:
 
-- **Коло ГК** з огляду: значення глюкози, дельта, вік вимірювання і тренд. Стрілка робочого режиму і позначка SMB розташовані на кільці, як на телефоні. The SMB mark is a small triangle. It is filled when the last loop run allowed SMB. It is only an outline when the loop run did not allow SMB, for example with a high temporary target. There is no triangle when SMB is off. For the reasons, see [the SMB triangle](#aaps-screens-smb-triangle) of the main screen on the phone.
+- **Коло ГК** з огляду: значення глюкози, дельта, вік вимірювання і тренд. Стрілка робочого режиму і позначка SMB розташовані на кільці, як на телефоні. Позначка SMB — це маленький трикутник. Він заповнений, коли останній запуск петлі дозволив SMB. Він лише контурний, коли запуск петлі не дозволив SMB, наприклад за високої тимчасової цілі. Коли SMB вимкнено, трикутника немає. Про причини див. [трикутник SMB](#aaps-screens-smb-triangle) в описі головного екрана на телефоні.
 - **IOB** і **COB** під колом. Вуглеводи, які ви ввели на пізніший час, показано на місці назви **COB**, наприклад «32 г пізніше».
 - **Інсулін зараз**: один рядок про те, що петля робить з інсуліном зараз. Він показує тимчасовий базал у % і останній SMB. Поки петля не працює (призупинена, помпу від’єднано або петлю вимкнено), він показує залишок часу. Для режиму без часу завершення він показує назву режиму.
-- **Дві бічні смуги** біля країв екрана. За замовчуванням ліва смуга показує батарею телефона з **AAPS**, а права — інсулін, що залишився в резервуарі. You can change what each bar shows, for example to your target, see [Side bars](#wearos-overview-watchface-side-bars).
+- **Дві бічні смуги** біля країв екрана. За замовчуванням ліва смуга показує батарею телефона з **AAPS**, а права — інсулін, що залишився в резервуарі. Ви можете змінити те, що показує кожна смуга, наприклад на вашу ціль, див. [Бічні смуги](#wearos-overview-watchface-side-bars).
 
 Дотик відкриває відповідний екран застосунку на годиннику:
 
@@ -120,27 +120,27 @@
 
 **Бічні смуги.** Натисніть і утримуйте циферблат, торкніться **Customize** (Налаштувати) і виберіть джерело даних для **Left of the circle** (Ліворуч від кола) і **Right of the circle** (Праворуч від кола). Змінити можна лише дві бічні смуги. Інші частини циферблата незмінні.
 
-A side bar has an icon above the bar and a value below it. These data sources fit a side bar:
+Бічна смуга має іконку над смугою і значення під нею. Для бічної смуги підходять ці джерела даних:
 
-- **Uploader/Phone Battery** and **Reservoir** of **AAPS**. These are the defaults.
-- **Target** of **AAPS**: your target, or the temporary target and its time left.
-- Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
+- **Батарея Uploader/телефона** і **Резервуар** з **AAPS**. Їх вибрано за замовчуванням.
+- **Ціль** з **AAPS**: ваша ціль або тимчасова ціль і залишок її часу.
+- Джерела даних годинника та інших застосунків, наприклад батарея годинника, кроки або пульс.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+Смуга заповнюється, коли джерело даних надсилає значення з діапазоном або цільовим значенням, наприклад кроки до вашої денної цілі. Джерело даних, яке надсилає лише текст, показує свою іконку і значення, без смуги. Дотик до бічної смуги відкриває екран її джерела даних. Про джерела даних **AAPS** див. [Віджети](#Watchfaces-complications).
 
-**Target in a side bar.** Pick **Target** to see your target on the watchface.
+**Ціль у бічній смузі.** Виберіть **Ціль**, щоб бачити вашу ціль на циферблаті.
 
-| No temporary target                                                                                         | A temporary target runs                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ![Overview watchface with the target in the right side bar](../images/wearos/overview_watchface_target.png) | ![Overview watchface with a temporary target in the right side bar](../images/wearos/overview_watchface_temp_target.png) |
+| Немає тимчасової цілі                                                                               | Діє тимчасова ціль                                                                                                  |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| ![Циферблат «Огляд» із ціллю у правій бічній смузі](../images/wearos/overview_watchface_target.png) | ![Циферблат «Огляд» із тимчасовою ціллю у правій бічній смузі](../images/wearos/overview_watchface_temp_target.png) |
 
-- **No temporary target:** the target icon is above the bar and your target is below it. The bar is empty.
-- **A temporary target runs:** the time left is above the bar, in the place of the icon. The temporary target is below the bar. The bar shows how much of the time is left: it is full at the start and empty at the end.
-- **A temporary target without an end**, for example from a [scene](#scenes) without a duration: the bar is full and there is no time.
+- **Немає тимчасової цілі:** іконка цілі розташована над смугою, а ваша ціль — під нею. Смуга порожня.
+- **Діє тимчасова ціль:** залишок часу показано над смугою, на місці іконки. Тимчасову ціль показано під смугою. Смуга показує, скільки часу залишилося: вона повна на початку і порожня в кінці.
+- **Тимчасова ціль без часу завершення**, наприклад зі [сцени](#scenes) без тривалості: смуга повна, а час не показано.
 
-In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
+На другому зображенні трикутник SMB лише контурний. Тимчасова ціль висока, а **Увімкнути SMB з високою тимчасовою ціллю** вимкнено, тому петля не дає SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). While **Wear control** is off on the phone, it opens the main menu.
+A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Поки **Керування з годинника** вимкнено на телефоні, він відкриває головне меню.
 
 **Режим «завжди на екрані».** У цьому режимі показано час і те саме коло ГК, але тьмяніше, зі значенням білого кольору. Два перемикачі в редакторі циферблата показують або приховують інші частини: **Always-on: IOB and COB** (Завжди на екрані: IOB і COB) та **Always-on: insulin now** (Завжди на екрані: інсулін зараз). За замовчуванням обидва ввімкнено. У режимі «завжди на екрані» бічні смуги не показано. Вік вимірювання збільшується сам, навіть коли годинник спить.
 
