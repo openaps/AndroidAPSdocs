@@ -66,61 +66,21 @@ Link con ancora:
 
 (sandbox1-version-badges)=
 ## Version badge test
-```{versionadded} 4.0
-```
 
-A badge with no text, directly under a heading.
+{added}`4.0`
 
-### Badge with text
+Text after a badge that is alone under a heading.
 
-```{versionchanged} 4.0.2
-This sentence says what changed and must be translated.
-```
+### Changed badge
 
-Text after the badge.
+{changed}`4.0.2`
+
+This sentence says what changed. It is a string of its own.
 
 ### Badges in a list
 
 - First item, no badge.
-- Second item, with a badge.
-```{versionadded} 3.4
-  ```
+- Second item, with a badge on its own line.
 
-- Third item, with a badge and text.
-
-  ```{versionchanged} 4.0.1
-  This sentence is inside a list item.
-  ```
-
-(sandbox1-version-badges-2)=
-## Version badge test 2
-
-### Variant A: colon fence
-
-:::{versionadded} 4.0
-:::
-
-Text after the empty colon fence badge.
-
-:::{versionchanged} 4.0.2
-Variant A: this sentence says what changed.
-:::
-
-- Variant A: first item, no badge.
-- Variant A: second item, with a badge.
-
-  :::{versionadded} 3.4
-:::
-- Variant A: third item, no badge.
-
-### Variant B: inline role
-
-{added}`4.0`
-
-Text after the inline role badge.
-
-{changed}`4.0.2` Variant B: this sentence says what changed.
-
-- Variant B: first item, no badge.
-- Variant B: second item, with a badge. {added}`3.4`
-- Variant B: third item, no badge.
+  {added}`3.4`
+- Third item, no badge.
