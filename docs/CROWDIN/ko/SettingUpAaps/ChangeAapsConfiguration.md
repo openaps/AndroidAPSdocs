@@ -1,3 +1,5 @@
+(making-changes-to-your-aaps-configuration)=
+
 # AAPS 구성 변경하기
 
 **[설정 마법사](../SettingUpAaps/SetupWizard.md)**를 마친 후, **AAPS** 구성의 일부만 바꾸려면 마법사 전체를 다시 실행할 필요가 없습니다.
