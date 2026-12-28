@@ -1,4 +1,6 @@
-# Starea traducerii pentru aplicație și documentație
+(state-of-translation-for-the-app-and-the-documentation)=
+
+# Starea traducerilor
 
 Starea este actualizată o dată pe oră și reflectă doar starea din Crowdin.
 
