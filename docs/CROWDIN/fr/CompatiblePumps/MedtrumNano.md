@@ -135,6 +135,10 @@ Ce paramètre change la quantité maximale d'insuline qui peut être délivrée 
 
 Réglez-le sur une valeur adaptée à vos besoins en insuline.
 
+Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+
+If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+
 #### Scanner en cas d'erreur de connexion
 
 ***Par défaut  Désactivé.***
@@ -220,7 +224,7 @@ Quand le patch est détecté et rempli, le bouton **Suivant** apparaît. Appuyez
 
 #### Sélectionner l'insuline
 
-Cette étape apparaît seulement si vous avez configuré plus d'une insuline dans **AAPS**. Choisissez l'insuline avec laquelle vous remplissez le patch. **AAPS** applique un changement de profil avec cette insuline après l'activation.
+Cette étape apparaît seulement si vous avez configuré plus d'une insuline dans **AAPS**. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
 
 #### Amorcer le patch
 
@@ -262,6 +266,8 @@ Appuyez sur **Suivant** pour activer le patch.
 ```
 
 Il affiche combien d'unités restent dans le patch. Appuyez sur **OK** pour revenir à l'écran de la pompe.
+
+If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
 
 ```{tip}
 Après une nouvelle activation, [exportez vos paramètres](../Maintenance/ExportImportSettings.md). Cela vous permet de récupérer cette session de patch plus tard, par exemple sur un nouveau téléphone.
