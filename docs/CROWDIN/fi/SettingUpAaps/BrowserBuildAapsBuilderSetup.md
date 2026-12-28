@@ -135,7 +135,10 @@ Tarvitset kaikki kolme, jos joskus rakennat AAPS:n muulla tavalla, esim. Android
 `````
 (aaps-builder-setup-step3)=
 ## Vaihe 3 – Anna avain repositoriollesi
-<span id="aapsb-s3wait">Tee ensin vaihe 2 loppuun.</span>
+
+<div id="aapsb-s3wait">
+  Tee ensin vaihe 2 loppuun.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a> Avaa: <code class="aapsb-repoUrl"></code> Näkyykö ”Page not found” (404)? Tarkista ensin, että olet kirjautunut github.com-sivustolle tällä selaimella: GitHub näyttää yksityisille repositorioille 404, kun et ole kirjautunut. Muuten vaiheen 1 käyttäjänimesi tai repositorion nimi ei vastaa repositoriotasi: tarkista ne github.com-sivustolla ja kirjoita ne vaiheeseen 1. 2. Napauta ”Copy name” ja liitä nimi pieneen ”Name”-kenttään: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button> 3. Napauta ”Copy secret” ja liitä pitkä koodi isoon ”Secret”-ruutuun: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secret on hyvin pitkä koodi (tuhansia merkkejä), EI sana KEYSTORE_SET. Kopioi ja liitä ensin nimi, sitten pitkä koodi. 4. Napauta ”Add secret”. Valmis, tätä ei tarvitse koskaan tehdä uudelleen.
