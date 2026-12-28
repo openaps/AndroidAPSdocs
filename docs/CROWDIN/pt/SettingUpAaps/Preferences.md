@@ -522,7 +522,7 @@ Pode ajudar a desenvolver o **AAPS** enviando relatórios de falhas aos programa
 
 **Exportação de definições sem intervenção**<br/> Ao ativar esta função, permite que o **AAPS** exporte as definições sem intervenção do utilizador. Para isso, a senha mestre é guardada em segurança no seu telefone (só nele) na próxima exportação manual. A senha guardada é usada durante até 4 semanas. Após 4 semanas, recebe uma notificação de que a senha está quase a expirar. Durante um período de tolerância de 1 semana, pode então renovar a senha exportando manualmente as definições a partir do menu de manutenção.
 
-Depois de passar o período de tolerância de 1 semana, a senha guardada expira e qualquer exportação automática das definições é cancelada com uma notificação ao utilizador, que pede para introduzir novamente a senha. [(**Exportações automáticas das definições**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export) ficam registadas nas listas 'Careportal' e 'Entrada de Utilizador' do **AAPS**, em Tratamentos.
+Depois de passar o período de tolerância de 1 semana, a senha guardada expira e qualquer exportação automática das definições é cancelada com uma notificação ao utilizador, que pede para introduzir novamente a senha. [(**Exportações automáticas das definições**)](#automating-preference-settings-export) ficam registadas nas listas 'Careportal' e 'Entrada de Utilizador' do **AAPS**, em Tratamentos.
 
 Depois de ativar esta opção, faça uma exportação manual das definições, na qual lhe será pedida a senha, para que o **AAPS** a possa guardar.
 
