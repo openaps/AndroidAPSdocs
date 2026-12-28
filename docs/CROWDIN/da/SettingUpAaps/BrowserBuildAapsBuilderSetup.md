@@ -135,7 +135,10 @@ Du får brug for alle tre, hvis du en dag bygger AAPS på en anden måde, f.eks.
 `````
 (aaps-builder-setup-step3)=
 ## Trin 3 – Giv nøglen til dit repository
-<span id="aapsb-s3wait">Gør trin 2 færdigt først.</span>
+
+<div id="aapsb-s3wait">
+  Gør trin 2 færdigt først.
+</div>
 
 <div id="aapsb-s3ready" hidden>
   1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Åbn siden med secrets</a> Åbner: <code class="aapsb-repoUrl"></code> Får du »Page not found« (404)? Kontroller først, at du er logget ind på github.com i denne browser: GitHub viser 404 for private repositories, når du ikke er logget ind. Ellers passer dit brugernavn eller navnet på dit repository i trin 1 ikke til dit repository: kontroller dem på github.com, og skriv dem i trin 1. 2. Tryk på »Kopier navn«, og indsæt det i det lille felt »Name«: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Kopier navn</button> 3. Tryk på »Kopier secret«, og indsæt den lange kode i det store felt »Secret«: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Kopier secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secret'en er en meget lang kode (tusindvis af tegn), IKKE ordet KEYSTORE_SET. Kopier og indsæt navnet først, derefter den lange kode. 4. Tryk på »Add secret«. Færdig. Det skal du aldrig gøre igen.
