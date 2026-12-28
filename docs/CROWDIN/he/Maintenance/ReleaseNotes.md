@@ -105,13 +105,21 @@ UpdateAaps3204.md
   - ה[ווידג'טים](../DailyLifeWithAaps/Widgets.md) **ווידג'ט AAPS** ו**מעגל סוכר AAPS** נראים כמו אזור המצב של המסך הראשי
 - [הגדרות תצורה](#configuration-v4): כרטיס אחד לכל קטגוריה. הקשה על תוסף פותחת אותו, לחצן ההחלפה מחליף אותו @MilosKozak
 - הגדרות: באנר מודיע כאשר המצב הפשוט מסתיר הגדרות ([מצב פשוט](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS בודק את המספר הסידורי ואת הקושחה של המשאבה בזמן הצימוד @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS checks the serial number and firmware of the pump at pairing
+  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
+  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
+  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
+  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
+  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
 - ייצוא הגדרות באמצעות [אוטומציה](../DailyLifeWithAaps/Automations.md): הפעולה ממתינה להעלאה לענן ונכשלת כאשר מקום שנבחר נכשל @MilosKozak
 - עוזר הפרופילים: גיל מעל 18 מקבל את הפרופיל של גיל 18 (#5689) @MilosKozak
 
 **תורמים**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 רשימת השינויים המלאה: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

@@ -53,7 +53,9 @@ Nastavení Equil otevřete tlačítkem **Nastavení** na kartě **Equil** nebo i
 * **Upozornění na nízký stav baterie**: upozorní vás, když je baterie pumpy slabá.
 * **Alarm nízkého stavu zásobníku**: upozorní vás, když v zásobníku dochází inzulín.
 * **Typ výstrahy**: jak vás pumpa upozorňuje: **Ztlumit**, **Pouze vibrovat**, **Pouze zvuky** nebo **Vibrace a zvuky**.
-* **Rychlost bolusu**: jak rychle se bolus podá: **1,5 U/min (standardní)**, **3 U/min**, **6 U/min** nebo **12 U/min**. Rychlejší bolus může způsobit více alarmů okluze.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Volby rychlosti bolusu v nastavení Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Po spárování pumpy ukazuje obrazovka pumpy tato tlačítka:
 * **Pozastavit** / **Obnovit podávání inzulínu**: zastaví nebo znovu spustí výdej inzulínu.
 * **Vyměnit zásobník**: provede vás odpojením pumpy, vložením nového zásobníku (a v případě potřeby nové baterie), plněním a opětovným připojením. První krok se zeptá: *Budete také aplikovat nový infuzní set (základnu a kanylu)?*
   * **Ano, nový infuzní set**: zvolíte místo, kanyla se naplní a **AAPS** zaznamená výměnu inzulínu a výměnu kanyly.
-  * **Ne, pouze zásobník nebo baterie**: kanyla se nenaplní a **AAPS** zaznamená jen výměnu inzulínu.
+  * **Ne, pouze zásobník nebo baterie**: kanyla se nenaplní a **AAPS** zaznamená jen výměnu inzulínu. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   Po výměně zásobníku ukazuje úroveň baterie **-**, dokud ji **AAPS** znovu nenačte z pumpy.
 

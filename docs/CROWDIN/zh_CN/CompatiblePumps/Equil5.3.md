@@ -53,7 +53,9 @@
 * **低电量报警**：泵电池电量低时提醒您。
 * **储药器药量低警报**：储药器中的胰岛素量低时提醒您。
 * **警报铃声**：泵提醒您的方式：**静音**、**仅振动**、**仅声音** 或 **振动和铃声**。
-* **大剂量输注速度**：大剂量输注的快慢：**1.5 U/分 (标准)**、**3 U/分**、**6 U/分** 或 **12 U/分**。更快的大剂量可能触发更多堵塞警报。
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Equil 设置中的大剂量输注速度选项](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@
 * **暂停** / **恢复输注**：停止或重新开始胰岛素输注。
 * **更换储药器**：引导您取下泵，装上新的储药器（如有需要，也装上新电池），充盈，然后重新安装。第一步会询问 *您是否也要更换新的输注装置（底板和套管）？*
   * **是，更换新的输注装置**：您选择部位，输注导管会被充盈，**AAPS** 会记录一次胰岛素更换和一次输注导管更换。
-  * **否，仅更换储药器或电池**：输注导管不会被充盈，**AAPS** 只记录一次胰岛素更换。
+  * **否，仅更换储药器或电池**：输注导管不会被充盈，**AAPS** 只记录一次胰岛素更换。 From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   更换储药器后，电池电量显示为 **-**，直到 **AAPS** 再次从泵读取电量。
 

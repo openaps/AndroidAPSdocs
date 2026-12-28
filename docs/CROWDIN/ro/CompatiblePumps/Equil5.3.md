@@ -53,7 +53,9 @@ Deschideți setările Equil cu **Setări** de pe cardul **Equil** sau cu pictogr
 * **Alarmă baterie descărcată**: vă avertizează când bateria pompei este descărcată.
 * **Alarmă nivel scăzut de insulină**: vă avertizează când insulina din rezervor este puțină.
 * **Sunet alertă**: modul în care pompa vă alertează: **Amuțiți**, **Doar vibrare**, **Doar sunet** sau **Vibrare și sunet**.
-* **Viteză bolus**: cât de repede este administrat un bolus: **1,5 U/min (standard)**, **3 U/min**, **6 U/min** sau **12 U/min**. Un bolus mai rapid poate provoca mai multe alarme de ocluzie.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Opțiunile pentru viteza bolusului în setările Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ După ce pompa este asociată, ecranul pompei afișează aceste butoane:
 * **Suspendați** / **Reluați administrarea**: oprește sau repornește administrarea de insulină.
 * **Schimbare rezervor**: vă ghidează prin detașarea pompei, montarea unui rezervor nou (și, dacă este nevoie, a unei baterii noi), amorsare și atașarea ei din nou. Primul pas întreabă *Veți pune și un nou set de infuzie (placă de bază și canulă)?*
   * **Da, set nou de infuzie**: alegeți locul, canula este amorsată, iar **AAPS** înregistrează o schimbare de insulină și o schimbare de canulă.
-  * **Nu, doar rezervor sau baterie**: canula nu este amorsată, iar **AAPS** înregistrează doar o schimbare de insulină.
+  * **Nu, doar rezervor sau baterie**: canula nu este amorsată, iar **AAPS** înregistrează doar o schimbare de insulină. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   După o schimbare de rezervor, nivelul bateriei afișează **-** până când **AAPS** îl citește din nou din pompă.
 

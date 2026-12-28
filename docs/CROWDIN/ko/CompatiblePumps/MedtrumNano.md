@@ -135,6 +135,10 @@
 
 자신의 인슐린 필요량에 맞는 적절한 값으로 설정하십시오.
 
+Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+
+If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+
 #### 연결 오류 시 검색
 
 ***기본값: 끔.***
@@ -220,7 +224,7 @@ Medtrum 펌프를 사용할 때 이 설정을 바꿀 수 있지만, 안전을 �
 
 #### 인슐린 선택
 
-이 단계는 **AAPS**에 인슐린이 둘 이상 설정되어 있을 때에만 나옵니다. 패치에 채우는 인슐린을 선택하십시오. **AAPS**는 활성화 후 이 인슐린으로 프로파일 전환을 적용합니다.
+이 단계는 **AAPS**에 인슐린이 둘 이상 설정되어 있을 때에만 나옵니다. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
 
 #### 패치 프라임
 
@@ -262,6 +266,8 @@ Medtrum 펌프를 사용할 때 이 설정을 바꿀 수 있지만, 안전을 �
 ```
 
 패치에 남은 인슐린 양(U)이 표시됩니다. **확인**을 눌러 펌프 화면으로 돌아가십시오.
+
+If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
 
 ```{tip}
 새 패치를 활성화한 후에는 [설정을 내보내십시오](../Maintenance/ExportImportSettings.md). 그러면 나중에 이 패치 세션을 복구할 수 있습니다. 예를 들어 새 휴대폰에서 필요합니다.

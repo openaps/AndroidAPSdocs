@@ -135,6 +135,10 @@ Ova postavka mijenja najveću količinu inzulina koja se može isporučiti u jed
 
 Postavite razumnu vrijednost prema svojim potrebama za inzulinom.
 
+Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+
+If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+
 #### Skeniraj pri pogrešci veze
 
 ***Zadano: isključeno.***
@@ -220,7 +224,7 @@ Kada je patch prepoznat i napunjen, pojavljuje se gumb **Sljedeći**. Dodirnite 
 
 #### Odaberi inzulin
 
-Ovaj se korak pojavljuje samo ako u **AAPS-u** imate postavljeno više od jednog inzulina. Odaberite inzulin kojim punite pumpu. **AAPS** nakon aktivacije primjenjuje zamjenu profila s ovim inzulinom.
+Ovaj se korak pojavljuje samo ako u **AAPS-u** imate postavljeno više od jednog inzulina. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
 
 #### Punjenje igle
 
@@ -262,6 +266,8 @@ Osim koraka **Pronađi pumpu**, gornje snimke zaslona aktivacije su iz starije v
 ```
 
 Prikazuje koliko je jedinica ostalo u pumpi. Dodirnite **U redu** za povratak na zaslon pumpe.
+
+If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
 
 ```{tip}
 Nakon nove aktivacije [izvezite svoje postavke](../Maintenance/ExportImportSettings.md). Tako kasnije možete vratiti ovu sesiju pumpe, na primjer na novom telefonu.

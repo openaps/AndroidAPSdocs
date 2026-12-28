@@ -105,13 +105,21 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
   - [小工具](../DailyLifeWithAaps/Widgets.md) **AAPS 小工具**和**AAPS 血糖圓圈**的外觀與主畫面的狀態區塊相同
 - [組態設定](#configuration-v4)：每個類別各有一張卡片。點選外掛會開啟外掛；切換按鈕則會變更外掛 @MilosKozak
 - 設定：當簡易模式隱藏設定時，會顯示橫幅通知（[簡易模式](#preferences-simple-mode)） @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md)：AAPS 會在配對時檢查幫浦的序號和韌體 @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS checks the serial number and firmware of the pump at pairing
+  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
+  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
+  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
+  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
+  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
 - 透過[自動化](../DailyLifeWithAaps/Automations.md)匯出設定：此動作會等候雲端上傳；若所選位置上傳失敗，動作也會失敗 @MilosKozak
 - 設定檔輔助工具：年齡超過 18 歲時，會使用 18 歲的設定檔（#5689） @MilosKozak
 
 **貢獻者**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 完整變更記錄：<https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

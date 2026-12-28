@@ -105,13 +105,21 @@ Le téléphone principal ne prend plus les traitements, les cibles temporaires, 
   - Les [widgets](../DailyLifeWithAaps/Widgets.md) **Widget AAPS** et **Cercle de glycémie AAPS** ressemblent au bloc d'état de l'écran principal
 - [Configuration](#configuration-v4) : une carte par catégorie. Un appui sur un plugin l'ouvre, le bouton d'échange le change @MilosKozak
 - Paramètres : une bannière indique quand le mode simple masque des paramètres ([Mode simple](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md) : AAPS vérifie le numéro de série et le firmware de la pompe à l'appairage @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS checks the serial number and firmware of the pump at pairing
+  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
+  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
+  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
+  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
+  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
 - Export des paramètres par [Automatisation](../DailyLifeWithAaps/Automations.md) : l'action attend l'envoi vers le cloud et échoue quand un emplacement choisi échoue @MilosKozak
 - Assistant Profil : un âge supérieur à 18 ans reçoit le profil de 18 ans (#5689) @MilosKozak
 
 **Contributeurs**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Liste complète des changements : <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

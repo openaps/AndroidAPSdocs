@@ -105,13 +105,21 @@ WearOS 5, API level 34 (Android 14) имеет [ограничения](#Buildin
   - [Виджеты](../DailyLifeWithAaps/Widgets.md) **Виджет AAPS** и **Круг глюкозы AAPS** выглядят как блок состояния главного экрана
 - [Конфигурация](#configuration-v4): одна карточка на каждую категорию. Нажатие на модуль открывает его, кнопка замены меняет его @MilosKozak
 - Настройки: баннер сообщает, когда Простой режим скрывает настройки ([Простой режим](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS проверяет серийный номер и прошивку помпы при сопряжении @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS checks the serial number and firmware of the pump at pairing
+  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
+  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
+  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
+  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
+  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
 - Экспорт настроек через [Автоматизацию](../DailyLifeWithAaps/Automations.md): действие ждет загрузки в облако и завершается с ошибкой, когда выбранное место дает сбой @MilosKozak
 - Помощник профиля: для возраста старше 18 лет используется профиль для 18 лет (#5689) @MilosKozak
 
 **Участники**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Полный список изменений: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

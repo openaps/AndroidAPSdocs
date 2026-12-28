@@ -135,6 +135,10 @@ Această setare schimbă cantitatea maximă de insulină care poate fi administr
 
 Stabiliți aceasta la o valoare rezonabilă pentru necesarul dumneavoastră de insulină.
 
+Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+
+If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+
 #### Scanare la eroare de conexiune
 
 ***Implicit: oprit.***
@@ -220,7 +224,7 @@ Când plasturele este detectat și umplut, apare butonul **Următor**. Atingeți
 
 #### Selectați insulina
 
-Acest pas apare doar dacă aveți configurată mai mult de o insulină în **AAPS**. Selectați insulina cu care umpleți plasturele. **AAPS** aplică o schimbare de profil cu această insulină după activare.
+Acest pas apare doar dacă aveți configurată mai mult de o insulină în **AAPS**. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
 
 #### Amorsați plasturele
 
@@ -262,6 +266,8 @@ Cu excepția pasului **Găsiți pompa**, capturile de ecran ale activării de ma
 ```
 
 Arată câte unități au rămas în plasture. Atingeți **OK** pentru a reveni la ecranul pompei.
+
+If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
 
 ```{tip}
 După o activare nouă, [exportați setările](../Maintenance/ExportImportSettings.md). Astfel puteți recupera această sesiune de plasture mai târziu, de exemplu pe un telefon nou.

@@ -53,7 +53,9 @@
 * **電池電量不足警示**：幫浦電池電量不足時發出警示。
 * **藥量不足警報**：儲藥槽中的胰島素量不足時會發出警告。
 * **警示音效**：設定幫浦發出警示的方式：**靜音**、**僅震動**、**僅音效**或 **震動和音效**。
-* **注射速度**：設定注射速度：**1.5 U/min（標準）**、**3 U/min**、**6 U/min**或 **12 U/min**。較快的注射速率可能會觸發更多阻塞警報。
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Equil 設定中的注射速度選項](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@
 * **暫停**／**恢復輸注**：停止或重新開始輸注胰島素。
 * **更換藥量**：引導您取下幫浦、裝入新的藥量（以及視需要更換電池）、預充，然後重新安裝幫浦。第一個步驟會詢問：*您也要換上新的輸注組（底板和套管）嗎？*
   * **是，使用新的輸注組**：您可以選擇部位並預充套管，而**AAPS**會記錄胰島素更換和套管更換。
-  * **否，只更換藥量或電池**：不會預充套管，而**AAPS**只會記錄胰島素更換。
+  * **否，只更換藥量或電池**：不會預充套管，而**AAPS**只會記錄胰島素更換。 From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   更換藥量後，電池電量會顯示為**-**，直到**AAPS**再次從幫浦讀取電量為止。
 

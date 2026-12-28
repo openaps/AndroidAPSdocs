@@ -105,13 +105,21 @@ WearOS 5, API ниво 34 (Android 14) има [ограничения](#Building
   - [Уиджетите](../DailyLifeWithAaps/Widgets.md) **AAPS уиджет** и **AAPS кръг за КЗ** изглеждат като блока за статус на главния екран
 - [Конфигурация](#configuration-v4): по една карта за всяка категория. Докосване на плъгин го отваря, бутонът за смяна го сменя @MilosKozak
 - Настройки: лента съобщава, когато Опростеният режим скрива настройки ([Опростен режим](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS проверява серийния номер и фърмуера на помпата при свързването @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS checks the serial number and firmware of the pump at pairing
+  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
+  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
+  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
+  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
+  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
 - Експорт на настройките чрез [Автоматизация](../DailyLifeWithAaps/Automations.md): действието изчаква качването в облака и се проваля, когато избрано място се провали @MilosKozak
 - Профил съветник: при възраст над 18 години се използва профилът за 18 години (#5689) @MilosKozak
 
 **Сътрудници**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 Пълен списък с промените: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

@@ -105,13 +105,21 @@ WearOS 5, API 레벨 34(Android 14)에는 [제한 사항](#BuildingAapsWearOs-We
   - [위젯](../DailyLifeWithAaps/Widgets.md) **AAPS 위젯**과 **AAPS 혈당 원**은 메인 화면의 상태 블록과 같은 모양입니다
 - [구성](#configuration-v4): 분류마다 카드 하나. 플러그인을 탭하면 플러그인이 열리고, 교체 버튼으로 플러그인을 바꿉니다 @MilosKozak
 - 설정: 간단 모드가 설정을 숨기면 배너가 알려 줍니다([간단 모드](#preferences-simple-mode)) @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md): AAPS가 페어링할 때 펌프의 일련번호와 펌웨어를 확인합니다 @MilosKozak
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
+  - AAPS checks the serial number and firmware of the pump at pairing
+  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
+  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
+  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
+  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
+  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
+  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
 - [자동화](../DailyLifeWithAaps/Automations.md)로 설정 내보내기: 동작이 클라우드 업로드를 기다리며, 선택한 위치 중 하나가 실패하면 동작도 실패합니다 @MilosKozak
 - 프로파일 도우미: 18세가 넘는 나이는 18세의 프로파일을 받습니다 (#5689) @MilosKozak
 
 **기여자**
 
-@MilosKozak @olorinmaia @t1dude
+@MilosKozak @olorinmaia @Philoul @t1dude
 
 전체 변경 기록: <https://github.com/nightscout/AndroidAPS/compare/4.0.1...4.0.2>
 

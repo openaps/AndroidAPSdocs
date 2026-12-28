@@ -53,7 +53,9 @@
 * **התראת סוללה חלשה**: מזהירה כשסוללת המשאבה חלשה.
 * **התראת כמות אינסולין נמוכה**: מזהירה כשכמות האינסולין במכל נמוכה.
 * **אופן ההתראה**: איך המשאבה מתריעה: **השתק**, **רטט בלבד**, **צליל בלבד** או **צליל ורטט**.
-* **מהירות הזרקת הבולוס**: באיזו מהירות ניתן בולוס: **1.5 יח'/דקה (רגיל)**, **3 יח'/דקה**, **6 יח'/דקה** או **12 יח'/דקה**. בולוס מהיר יותר עלול לגרום ליותר התראות חסימה.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![האפשרויות של מהירות הזרקת הבולוס בהגדרות Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@
 * **השהיה** / **חידוש מתן אינסולין**: עצירה או חידוש של מתן האינסולין.
 * **החלפת מכל**: מדריך אתכם בניתוק המשאבה, בהרכבת מכל חדש (ואם צריך, סוללה חדשה), בתיחול ובחיבור מחדש. השלב הראשון שואל *האם תרכיבו גם סט אינפוזיה חדש (בסיס ופרפרית)?*
   * **כן סט אינפוזיה חדש**: בוחרים את האתר, הצינורית מתוחלת, ו-**AAPS** רושם החלפת אינסולין והחלפת צינורית.
-  * **לא, רק מכל או סוללה**: הצינורית לא מתוחלת, ו-**AAPS** רושם רק החלפת אינסולין.
+  * **לא, רק מכל או סוללה**: הצינורית לא מתוחלת, ו-**AAPS** רושם רק החלפת אינסולין. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   אחרי החלפת מכל, רמת הסוללה מוצגת כ-**-** עד ש-**AAPS** קורא אותה שוב מהמשאבה.
 
