@@ -54,7 +54,9 @@ Open the Equil settings with **Settings** on the **Equil** card, or with the gea
 ![Equil driver settings](../images/v4/Pumps/equil_settings.png)
 
 * **Alert tone**: how the pump alerts you: **Mute**, **Vibrate only**, **Tone only** or **Vibrate and tone**.
-* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)**, **3 U/min**, **6 U/min** or **12 U/min**. A faster bolus may give more occlusion alarms.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![The Bolus speed choices in the Equil settings](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -121,7 +123,7 @@ Once the pump is paired, the pump screen shows these buttons:
 * **Suspend** / **Resume delivery**: stop or restart insulin delivery.
 * **Change reservoir**: guides you through detaching the pump, fitting a new reservoir (and, if needed, a new battery), priming and attaching it again. The first step asks *Will you also put on a new infusion set (base plate and cannula)?*
   * **Yes, new infusion set**: you choose the site, the cannula is primed, and **AAPS** records an insulin change and a cannula change.
-  * **No, only reservoir or battery**: the cannula is not primed and **AAPS** records only an insulin change.
+  * **No, only reservoir or battery**: the cannula is not primed and **AAPS** records only an insulin change. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   After a reservoir change the battery level shows **-** until **AAPS** reads it again from the pump.
 
