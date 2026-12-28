@@ -1,4 +1,6 @@
-# Provádění změn v konfiguraci AAPS
+(making-changes-to-your-aaps-configuration)=
+
+# Změna konfigurace AAPS
 
 Po dokončení **[Průvodce nastavením](../SettingUpAaps/SetupWizard.md)** nemusíte spouštět celého průvodce znovu, pokud chcete změnit jen část konfigurace **AAPS**.
 
