@@ -1,4 +1,6 @@
-# Com utilitzar el plugin Autotune
+(how-to-use-autotune-plugin)=
+
+# Autotune
 
 El plugin Autotune és una implementació dins d'AAPS de l'algoritme Autotune d'OpenAPS. Analitza el vostre historial recent d'AAPS per suggerir ajustos de les vostres taxes basals, l'ISF i la ràtio de carbohidrats.
 
