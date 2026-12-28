@@ -107,9 +107,9 @@ Chcete-li exportovat nebo importovat nastavení, otevřete **nabídku** (☰) a 
 (ExportImportSettings-Automating-Settings-Export)=
 ### Automatizace exportu nastavení
 
-Chcete-li exporty nastavení automatizovat [(**viz Automatizace**)](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), otevřete [**Nastavení** > **Údržba**](#preferences-maintenance-settings), rozbalte **Bezobslužný export nastavení** a zapněte **Povolit automatický export nastavení**.
+Chcete-li exporty nastavení automatizovat [(**viz Automatizace**)](#automating-preference-settings-export), otevřete [**Nastavení** > **Údržba**](#preferences-maintenance-settings), rozbalte **Bezobslužný export nastavení** a zapněte **Povolit automatický export nastavení**.
 
-Nyní můžete nastavit [automatizaci](../DailyLifeWithAaps/Automations.md#automating-preference-settings-export), která bude exportovat nastavení buď pravidelně (_např._ každý týden), nebo po výměně podu.
+Nyní můžete nastavit [automatizaci](#automating-preference-settings-export), která bude exportovat nastavení buď pravidelně (_např._ každý týden), nebo po výměně podu.
 
 _**Poznámka:** Při importu nastavení musí uživatel vždy zadat hlavní heslo AAPS!_
 
@@ -189,6 +189,20 @@ Pokud soubor obsahuje pumpu, kterou tato verze **AAPS** nemá, **AAPS** přepne 
 14. Pouze pro uživatele pump bez hadičky (Omnipod a Medtrum) – pokud jste zaškrtli **Nahradit také nastavení pumpy** a vaše **Předvolby** nebyly zálohovány ze stejného podu, který právě používáte, budete muset pro zahájení podávání inzulínu spustit nový pod.
 
 **Řešení problémů:** pokud se vám nedaří nastavit aktivní profil, na hlavní obrazovce **AAPS** otevřete **nabídku** (☰) vlevo nahoře > **Konfigurace** > **Pumpa** > přepněte na **Virtuální pumpu** > a potom přepněte zpět na svůj typ pumpy
+
+(ExportImportSettings-import-from-aaps-3)=
+
+### Import souboru s nastavením z AAPS 3.x
+
+Stejným postupem můžete importovat i soubor s nastavením exportovaný z **AAPS** 3.3 nebo 3.4. Soubor musí být šifrovaný export (chráněný vaším hlavním heslem).
+
+- V seznamu souborů vás **AAPS** upozorní, že soubor pochází z jiné hlavní verze. To je v pořádku: po importu zkontrolujte svá nastavení.
+- Nastavení, která byla v **AAPS** v4 přejmenována, se převedou, když klepnete na **OK**. Do té doby se nic nezmění.
+- Počet nastavení zobrazený v okně **Použít importovaná nastavení?** může být nižší než počet nastavení, která se skutečně změní.
+- Importují se vaše profily, pluginy vybrané v části **Konfigurace**, vaše cíle a režim smyčky. Pokud jste používali plugin **Dynamická ISF**, **AAPS** vybere **SMB** a zapne volbu **Dynamická ISF**.
+- Váš inzulín se neimportuje. Po importu zkontrolujte inzulín označený **AKTIVNÍ** v nabídce **Spravovat → Nastavení inzulínu**, viz [Používaný inzulín nelze upravit](#v4changes-active-insulin).
+- Soubor z **AAPS** 3.3 ještě obsahuje staré přihlašovací údaje k Tidepoolu. Ty se odstraní a musíte se znovu [přihlásit k Tidepoolu](../SettingUpAaps/Tidepool.md).
+- Nastavení, která patří k tomuto telefonu, například kam až došla synchronizace s Nightscoutem, xDrip+ nebo Tidepoolem, se nikdy neimportují. Nastavení, která tato verze **AAPS** nezná, se přeskočí.
 
 ### Poznámka pro uživatele Dana RS
 
