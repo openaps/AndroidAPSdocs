@@ -53,7 +53,9 @@ Ouvrez les paramètres Equil avec **Paramètres** sur la carte **Equil**, ou ave
 * **Alarme batterie faible** : vous avertit quand la pile de la pompe est faible.
 * **Alerte réservoir bas** : vous avertit quand il reste peu d'insuline dans le réservoir.
 * **Son d'alerte** : comment la pompe vous alerte : **Muet**, **Vibreur uniquement**, **Son uniquement** ou **Son et vibreur**.
-* **Vitesse du bolus** : la vitesse à laquelle un bolus est délivré : **1,5 U/min (standard)**, **3 U/min**, **6 U/min** ou **12 U/min**. Un bolus plus rapide peut donner plus d'alarmes d'occlusion.
+* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+
+  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
 
 ![Les choix de Vitesse du bolus dans les paramètres Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -114,7 +116,7 @@ Une fois la pompe appairée, l'écran de la pompe affiche ces boutons :
 * **Suspendre** / **Reprendre l'injection** : arrête ou redémarre l'injection d'insuline.
 * **Changer le réservoir** : vous guide pour détacher la pompe, mettre un nouveau réservoir (et, si besoin, une nouvelle pile), amorcer et la rattacher. La première étape demande *Allez-vous également mettre un nouveau set de perfusion (plaque de base et canule) ?*
   * **Oui, un nouvel ensemble de perfusion** : vous choisissez le site, la canule est amorcée, et **AAPS** enregistre un changement d'insuline et un changement de canule.
-  * **Non, uniquement le réservoir ou la batterie** : la canule n'est pas amorcée et **AAPS** enregistre seulement un changement d'insuline.
+  * **Non, uniquement le réservoir ou la batterie** : la canule n'est pas amorcée et **AAPS** enregistre seulement un changement d'insuline. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
 
   Après un changement de réservoir, le niveau de pile affiche **-** jusqu'à ce qu'**AAPS** le relise dans la pompe.
 
