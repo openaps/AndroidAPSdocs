@@ -1,4 +1,6 @@
-# Prijenos i instalacija AAPS-a na vaš pametni telefon
+(transferring-and-installing-aaps-on-your-smartphone)=
+
+# Prijenos i instalacija AAPS-a
 
 U prethodnom odjeljku, [Izrada **AAPS-a**](../SettingUpAaps/BuildingAaps.md), izradili ste aplikaciju **AAPS** (to je .apk datoteka) na računalu.
 
