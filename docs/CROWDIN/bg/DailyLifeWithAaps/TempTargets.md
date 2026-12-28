@@ -140,7 +140,7 @@ AAPS ще се стреми да достигне 160 mg/dl или 8,9 mmol/l з
 
 - с **превключвателите за TT в диалога „Въглехидрати“** — вижте [по-долу](#TempTargets-carbs-dialog),
 - с **бутон за предварителна настройка в [лентата QuickLaunch](QuickLaunch.md)** — категорията *Предварително зададени временни цели* в *Конфигуриране на QuickLaunch* дава бутон с едно докосване за всяка от вашите предварителни настройки,
-- от **часовник с Wear OS** (елементът от менюто / плочката **Временна цел**),
+- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
 - от свързан **клиент** — вижте [Контрол главен ↔ клиент](../RemoteFeatures/ClientMasterControl.md),
 - като част от **[сценарий](Scenes.md)** (действието *Временна цел*), или
 - от правило в **Автоматизация** (*Стартирай временна цел* / *Спри временна цел*).
