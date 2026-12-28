@@ -135,6 +135,10 @@ Tämä asetus muuttaa insuliinin enimmäismäärää, joka voidaan annostella yh
 
 Aseta tähän järkevä arvo insuliinintarpeesi mukaan.
 
+Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+
+If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+
 #### Etsi pumppua yhteysvirheen jälkeen
 
 ***Oletus: pois päältä.***
@@ -220,7 +224,7 @@ Kun patch on tunnistettu ja täytetty, **Seuraava**-painike tulee näkyviin. Nap
 
 #### Insuliinin valinta
 
-Tämä vaihe näkyy vain, jos olet määrittänyt **AAPS**:ään useamman kuin yhden insuliinin. Valitse insuliini, jolla täytät patchin. **AAPS** tekee aktivoinnin jälkeen profiilin vaihdon tällä insuliinilla.
+Tämä vaihe näkyy vain, jos olet määrittänyt **AAPS**:ään useamman kuin yhden insuliinin. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
 
 #### Patchin esitäyttö
 
@@ -262,6 +266,8 @@ Lukuun ottamatta **Etsi pumppu** -vaihetta yllä olevat aktivoinnin kuvakaappauk
 ```
 
 Siinä näkyy, montako yksikköä patchissa on jäljellä. Palaa pumppunäkymään napauttamalla **OK**.
+
+If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
 
 ```{tip}
 Uuden aktivoinnin jälkeen [vie asetuksesi](../Maintenance/ExportImportSettings.md). Näin voit palauttaa tämän patchin käyttöjakson myöhemmin, esimerkiksi uudessa puhelimessa.
