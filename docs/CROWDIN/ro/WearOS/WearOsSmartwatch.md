@@ -140,7 +140,7 @@ The bar is filled when the data source sends a value with a range or a goal, for
 
 In the second picture the SMB triangle is only an outline. The temporary target is high and **Enable SMB with high temp target** is off, so the loop gives no SMB.
 
-A tap on this side bar opens _Temp Target_. While **Wear control** is off on the phone, it opens the main menu.
+O atingere pe această bară laterală deschide _Ținta temporară_. While **Wear control** is off on the phone, it opens the main menu.
 
 **Afișaj mereu activ.** Afișajul mereu activ arată ora și același cerc al glicemiei, mai estompat, cu citirea în alb. Două comutatoare din editorul de cadran arată sau ascund celelalte părți: **Always-on: IOB and COB** (mereu activ: IOB și COB) și **Always-on: insulin now** (mereu activ: insulina acum). Ambele sunt activate în mod implicit. Barele laterale nu sunt afișate pe afișajul mereu activ. Vechimea citirii crește de la sine, și cât timp ceasul este în repaus.
 
