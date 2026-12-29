@@ -69,18 +69,18 @@ Lenker med anker:
 
 {added}`4.0`
 
-Text after a badge that is alone under a heading.
+Tekst etter et merke som står alene under en overskrift.
 
-### Changed badge
+### Endret-merke
 
 {changed}`4.0.2`
 
-This sentence says what changed. It is a string of its own.
+Denne setningen sier hva som er endret. Den er en egen streng.
 
 ### Merker i en liste
 
 - Første punkt, uten merke.
-- Second item, with a badge on its own line.
+- Andre punkt, med merke på egen linje.
 
   {added}`3.4`
-- Third item, no badge.
+- Tredje punkt, uten merke.
