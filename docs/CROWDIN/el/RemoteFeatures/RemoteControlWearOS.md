@@ -205,8 +205,8 @@
 
 * **Βασικός Ρυθμός** (`SHORT TEXT`, ανοίγει *Μενού*): ο τρέχων βασικός ρυθμός.
 * **BR & IoB** (`SHORT TEXT`, ανοίγει *Μενού*): ενεργή ινσουλίνη στην πρώτη γραμμή, ο βασικός ρυθμός στη δεύτερη.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Ως μετρητής δείχνει επίσης πόσος χρόνος του προσωρινού στόχου απομένει. Ο μετρητής είναι γεμάτος στην αρχή και άδειος στο τέλος. Χωρίς προσωρινό στόχο είναι άδειος. Δείτε [Πλευρικές μπάρες](#wearos-overview-watchface-side-bars) του Watchface Επισκόπησης.
+* **BR & Στόχος** (`SHORT TEXT`, ανοίγει *Επιλογή προσωρινού στόχου*): ο στόχος στην πρώτη γραμμή, μαζί με τον χρόνο που απομένει όταν εκτελείται ένας προσωρινός στόχος, και ο βασικός ρυθμός στη δεύτερη.
+* **Στόχος** (`RANGED VALUE` / `SHORT TEXT`, ανοίγει *Επιλογή προσωρινού στόχου*): ο στόχος στην πρώτη γραμμή και, όσο εκτελείται ένας προσωρινός στόχος, ο χρόνος που του απομένει στη δεύτερη. {bdg-info}`AAPS 4.0.2+` Ως μετρητής δείχνει επίσης πόσος χρόνος του προσωρινού στόχου απομένει. Ο μετρητής είναι γεμάτος στην αρχή και άδειος στο τέλος. Χωρίς προσωρινό στόχο είναι άδειος. Δείτε [Πλευρικές μπάρες](#wearos-overview-watchface-side-bars) του Watchface Επισκόπησης.
 * **BR, CoB & IoB** (`SHORT TEXT`, ανοίγει *Μενού*): ο βασικός ρυθμός στην πρώτη γραμμή, ενεργοί υδατάνθρακες και ενεργή ινσουλίνη στη δεύτερη.
 
 **Κύκλωμα και τηλέφωνο**
@@ -221,24 +221,24 @@
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Επιλογή προσωρινού στόχου
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` Η **Επιλογή προσωρινού στόχου** είναι μια λίστα με τους προσωρινούς στόχους που μπορείτε να ξεκινήσετε. Ανοίγει με ένα πάτημα στην επιπλοκή **BR & Στόχος** ή στην επιπλοκή **Στόχος**. Ανοίγει επίσης με το **Προσωρινός στόχος** στο κύριο μενού, το **Προσωρινός Στόχος** στο πλακίδιο Ενέργειες και το **Προκαθορισμένα** στο πλακίδιο Προσωρινός στόχος. Πριν από την έκδοση 4.0.2, αυτά άνοιγαν τον διάλογο για προσαρμοσμένο προσωρινό στόχο.
 
-| Τρέχει προσωρινός στόχος                                                                                                      | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Τρέχει προσωρινός στόχος                                                                                                                         | Προεπιλογές που δημιουργήσατε στο τηλέφωνο                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Επιλογή προσωρινού στόχου με τον προσωρινό στόχο που εκτελείται, το Ακύρωση και την πρώτη προεπιλογή](../images/wearos/temp_target_picker.png) | ![Επιλογή προσωρινού στόχου με δύο προεπιλογές του χρήστη και το Προσαρμοσμένος Προσωρινός Στόχος](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Το πάνω μέρος** δείχνει τον στόχο που ισχύει τώρα, με τη μονάδα του. Για έναν προσωρινό στόχο που έχει λήξη, δείχνει και τον χρόνο που απομένει. Ένα εικονίδιο σεναρίου δίπλα στον χρόνο σημαίνει ότι τον στόχο τον όρισε το ενεργό [σενάριο](#scenes-from-watch).
+* Το **Ακύρωση** σταματά τον προσωρινό στόχο που εκτελείται. Εμφανίζεται μόνο όσο εκτελείται ένας προσωρινός στόχος.
+* **Οι προεπιλογές του τηλεφώνου**, με την ίδια σειρά όπως στο τηλέφωνο. Πρώτα είναι τα **Γεύμα Σύντομα**, **Άσκηση** και **Υπογλυκαιμία**, και μετά οι προεπιλογές που δημιουργήσατε εσείς, με ένα μωβ μολύβι. Κάθε προεπιλογή δείχνει τον στόχο και τη διάρκειά της. Για να προσθέσετε ή να αλλάξετε μια προεπιλογή, δείτε [Ορισμός και διαχείριση προσωρινών στόχων](#TempTargets-manage-v4).
+* Το **Προσαρμοσμένος Προσωρινός Στόχος** ανοίγει τον διάλογο όπου ορίζετε εσείς τη διάρκεια και τον στόχο.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Ένα πάτημα σε μια γραμμή στέλνει το αίτημα στο τηλέφωνο. Επιβεβαιώστε το στο ρολόι, όπως και κάθε άλλη ενέργεια.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Όσο εκτελείται ένα [σενάριο](../DailyLifeWithAaps/Scenes.md), το τηλέφωνο απορρίπτει κάθε νέο προσωρινό στόχο, εκτός από τον **Υπογλυκαιμία**, και το ρολόι δείχνει το μήνυμα του τηλεφώνου. Δείτε [Τι δεν μπορείτε να αλλάξετε όσο εκτελείται ένα σενάριο](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Το ρολόι παίρνει τη λίστα των προεπιλογών από το τηλέφωνο. Ένα τηλέφωνο με **AAPS** παλαιότερο από το 4.0.2 δεν στέλνει λίστα. Τότε η επιλογή δείχνει τις τρεις σταθερές προεπιλογές **Φαγητό**, **Άσκηση** και **Υπογλυκαιμία**, χωρίς στόχο και διάρκεια, και καμία από τις προεπιλογές που δημιουργήσατε εσείς.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ The watch gets the list of presets from the phone. A phone with an **AAPS** olde
 * **Ινσουλίνη**: ένα bolus, σε μονάδες
 * **Υδατάνθρακες**: υδατάνθρακες, και εκτεταμένοι υδατάνθρακες. Γίνεται δεκτή και **αρνητική** ποσότητα, έως τους τρέχοντες COB σας, για να διορθώσετε υδατάνθρακες που εισαγάγατε νωρίτερα. Οι αφαιρέσεις υδατανθράκων εμφανίζονται στο γράφημα BG του ρολογιού.
 * **eCarbs**: εκτεταμένοι υδατάνθρακες
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **Προσωρινός Στόχος**: η [Επιλογή προσωρινού στόχου](#WearOsSmartwatch-temp-target-picker), με τις προεπιλογές του τηλεφώνου και έναν προσαρμοσμένο προσωρινό στόχο. Πριν από το **AAPS** 4.0.2 άνοιγε τον διάλογο για προσαρμοσμένο στόχο και διάρκεια.
 * **Αλλαγή Προφίλ**: αλλαγή προφίλ με ποσοστό, χρονική μετατόπιση και διάρκεια
 
 ![Ρυθμίσεις πλακιδίου Ενέργειες: μία καταχώριση ανά θέση](../images/wearos/tiles/tile_settings_actions.png)
 
 Οι διάλογοι που ανοίγουν τα κουμπιά. Σύρετε από δεξιά προς τα αριστερά για να πάτε στην επόμενη σελίδα ενός διαλόγου, και πατήστε το σημάδι επιλογής στην τελευταία σελίδα για να στείλετε το αίτημα στο τηλέφωνο:
 
-| Αντιμετώπιση-Θεραπεία                                                                   | Ινσουλίνη                                                           | Υδατάνθρακες                                                        | eCarbs                                                         | Custom temp target                                                                               | Αλλαγή Προφίλ                                                                  |
+| Αντιμετώπιση-Θεραπεία                                                                   | Ινσουλίνη                                                           | Υδατάνθρακες                                                        | eCarbs                                                         | Προσαρμοσμένος Προσωρινός Στόχος                                                                 | Αλλαγή Προφίλ                                                                  |
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
 | ![Διάλογος θεραπείας, σελίδα ινσουλίνης](../images/wearos/dialogs/dialog_treatment.png) | ![Διάλογος ινσουλίνης](../images/wearos/dialogs/dialog_insulin.png) | ![Διάλογος υδατανθράκων](../images/wearos/dialogs/dialog_carbs.png) | ![Διάλογος eCarbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Διάλογος προσωρινού στόχου, σελίδα διάρκειας](../images/wearos/dialogs/dialog_temp_target.png) | ![Διάλογος αλλαγής προφίλ](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ The watch gets the list of presets from the phone. A phone with an **AAPS** olde
 * **Φαγητό**: φαγητό σύντομα, χαμηλότερος στόχος ώστε να υπάρχει περισσότερη ενεργή ινσουλίνη στο γεύμα
 * **Υπογλυκαιμία**: υψηλότερος στόχος κατά την αντιμετώπιση υπογλυκαιμίας
 * **Χειροκίνητα**: δικός σας στόχος και διάρκεια
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Ακύρωση**: σταματά τον προσωρινό στόχο που εκτελείται
+* **Προκαθορισμένα** {bdg-info}`AAPS 4.0.2+`: ανοίγει την [Επιλογή προσωρινού στόχου](#WearOsSmartwatch-temp-target-picker) με όλες τις προεπιλογές του τηλεφώνου.
+* **Οι προεπιλογές που δημιουργήσατε στο τηλέφωνο** {bdg-info}`AAPS 4.0.2+`: η καθεμία μπορεί να έχει μια θέση στο πλακίδιο. Η θέση δείχνει το όνομα της προεπιλογής και ένα μωβ μολύβι. Αν διαγράψετε μια προεπιλογή στο τηλέφωνο, η θέση της στο πλακίδιο μένει κενή και οι ρυθμίσεις του πλακιδίου δείχνουν **Μη διαθέσιμο** για αυτή τη θέση.
 
 ### Πλακίδιο Γρήγορος Οδηγός
 
