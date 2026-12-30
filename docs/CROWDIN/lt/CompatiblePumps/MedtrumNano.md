@@ -135,9 +135,9 @@ Nustatykite reikšmę, tinkamą jūsų insulino poreikiui.
 
 Nustatykite reikšmę, tinkamą jūsų insulino poreikiui.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Abu limitai nurodomi insulino vienetais (V), taip pat ir naudojant koncentruotą insuliną, pvz., U200. **AAPS** juos perskaičiuoja pompai. Didžiausia reikšmė, kurią galite nustatyti, priklauso nuo pompos ir nuo koncentracijos: su U100 insulinu Nano 200U pompa priima iki 40 V per valandą ir 180 V per parą.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Jei naudojate U200 insuliną ir šias reikšmes nustatėte **AAPS** 4.0.1 arba senesnėje versijoje: pompa sustodavo tik pasiekusi dvigubai didesnę reikšmę, nei buvote nustatę. Dabar ji sustoja pasiekusi tą reikšmę, kurią matote. Patikrinkite, ar abi reikšmės vis dar atitinka jūsų poreikius.
 
 #### Skenuoti, jei kyla ryšio klaida
 
@@ -224,7 +224,7 @@ Kai rezervuaras aptinkamas ir užpildomas, atsiranda mygtukas **Toliau**. Paspau
 
 #### Insulino pasirinkimas
 
-Šis žingsnis rodomas tik tada, jei **AAPS** nustatėte daugiau nei vieną insuliną. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Šis žingsnis rodomas tik tada, jei **AAPS** nustatėte daugiau nei vieną insuliną. Pasirinkite insuliną, kuriuo pildote rezervuarą, tada spauskite **Toliau**. Jei pasirinkote kitą insuliną nei dabar naudojamas, **AAPS** perjungia į jį dabar, prieš pildymą (prime). Jei **AAPS** negali perjungti insulino, vedlys lieka šiame žingsnyje, o pranešimas paaiškina priežastį.
 
 #### Pompos pildymas (prime)
 
@@ -267,7 +267,7 @@ Išskyrus **Rasti pompą**, aukščiau pateiktos aktyvavimo ekrano kopijos yra i
 
 Jame rodoma, kiek vienetų insulino liko rezervuare. Spauskite **OK**, kad grįžtumėte į pompos ekraną.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Jei aktyvavimo metu pompa pati sustabdė insulino tiekimą, šiame ekrane tai parašyta raudonai kartu su priežastimi, pavyzdžiui, *sustabdyta dėl paros limito*. Pompa yra aktyvi. Raskite priežastį, pavyzdžiui, per mažą didžiausio insulino kiekio nustatymą, tada pompos ekrane spauskite **Atstatyti aliarmus**, žr. [Atstatyti aliarmus](#nano-reset-alarms).
 
 ```{tip}
 Aktyvavę naują pompą, [eksportuokite nustatymus](../Maintenance/ExportImportSettings.md). Tada vėliau galėsite atkurti šios pompos sesiją, pavyzdžiui, naujame telefone.
