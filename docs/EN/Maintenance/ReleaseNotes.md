@@ -60,7 +60,7 @@ Versions with a heading are the latest release for each Android version (see the
 
 ## Version 4.0.2
 
-Release date: XX-12-2026
+Release date: 29-12-2026
 
 4.0.2 changes how the main phone uses Nightscout. Please read [The main phone only uploads to Nightscout](#v4changes-nightscout-upload-only) before you update.
 
