@@ -74,11 +74,11 @@ Release date: 29-12-2026
 **Νέα**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Watchface Επισκόπησης](#wearos-overview-watchface): ένα απλό watchface που μοιάζει με την επισκόπηση στο τηλέφωνο
+  - Τα watchface είναι κάρτες με προεπισκόπηση στην οθόνη **Wear** του τηλεφώνου ([το watchface που εγκαθιστά το AAPS](#wearos-aaps-v4-watchface))
+  - Νέα επιπλοκή **Δεξαμενή** ([Επιπλοκές](#Watchfaces-complications))
+  - Η επιπλοκή **Στόχος** μπορεί να είναι [πλευρική μπάρα](#wearos-overview-watchface-side-bars) του Watchface Επισκόπησης, με τον χρόνο που απομένει σε έναν προσωρινό στόχο
+- Wear OS: μια [Επιλογή προσωρινού στόχου](#WearOsSmartwatch-temp-target-picker) με όλες τις προεπιλογές του τηλεφώνου, και με αυτές που δημιουργήσατε εσείς. Το πλακίδιο Προσωρινός στόχος μπορεί να δείχνει τις δικές σας προεπιλογές @olorinmaia
 
 **Τροποποίηση**
 
@@ -106,14 +106,14 @@ Release date: 29-12-2026
 - [Διαμόρφωση](#configuration-v4): μία κάρτα ανά κατηγορία. Ένα πάτημα σε ένα πρόσθετο το ανοίγει, το κουμπί εναλλαγής το αλλάζει @MilosKozak
 - Ρυθμίσεις: ένα banner ενημερώνει όταν η Απλή λειτουργία κρύβει ρυθμίσεις ([Απλή λειτουργία](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - Το AAPS ελέγχει τον σειριακό αριθμό και το firmware της αντλίας κατά τη σύζευξη
+  - Προσφέρονται μόνο οι ταχύτητες bolus 1,5 U/min και 3 U/min: σε μεγαλύτερη ταχύτητα η αντλία χορηγεί μόνο ένα μέρος του bolus. Αν είχε επιλεγεί μεγαλύτερη ταχύτητα πριν, ορίζεται σε 3 U/min (#5869)
+  - Η αλλαγή δεξαμενής ή μπαταρίας με το παλιό σετ έγχυσης έχει ένα βήμα εξαέρωσης πριν η αντλία μπει ξανά στη βάση της (#5854)
+  - Οι αυτοματισμοί για χαμηλή στάθμη δεξαμενής δεν εκτελούνται πια στην εκκίνηση της εφαρμογής, όσο η στάθμη δεν είναι ακόμα γνωστή (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Η ωριαία και η ημερήσια μέγιστη ινσουλίνη είναι σε μονάδες ινσουλίνης, και με συμπυκνωμένη ινσουλίνη. Με U200, πριν από αυτή την έκδοση, το patch σταματούσε στη διπλάσια τιμή
+  - Ο οδηγός αλλαγής patch αλλάζει στην επιλεγμένη ινσουλίνη στο βήμα ινσουλίνης, πριν από την πλήρωση
+  - Ένα patch που σταματά μόνο του τη χορήγηση ινσουλίνης κατά την ενεργοποίηση ενεργοποιείται, και η τελευταία οθόνη λέει γιατί σταμάτησε
 - Εξαγωγή ρυθμίσεων από τον [Αυτοματισμό](../DailyLifeWithAaps/Automations.md): η ενέργεια περιμένει το ανέβασμα στο cloud και αποτυγχάνει όταν αποτύχει μια επιλεγμένη θέση @MilosKozak
 - Βοηθός ρύθμισης προφίλ: μια ηλικία πάνω από 18 παίρνει το προφίλ της ηλικίας 18 (#5689) @MilosKozak
 
