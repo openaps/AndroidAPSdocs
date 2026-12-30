@@ -140,7 +140,7 @@ Traka se ispunjava kada izvor podataka šalje vrijednost s rasponom ili ciljnom 
 
 Na drugoj slici trokut SMB-a samo je obris. Privremeni cilj je visok, a **Omogući SMB s visokim privremenim ciljem** je isključeno, pa petlja ne daje SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Dok je **Upravljanje sa sata** isključeno na telefonu, otvara glavni izbornik.
+Dodir na ovu bočnu traku otvara [izbornik Privremeni cilj](#WearOsSmartwatch-temp-target-picker). Dok je **Upravljanje sa sata** isključeno na telefonu, otvara glavni izbornik.
 
 **Stalno uključen zaslon.** Stalno uključen zaslon prikazuje vrijeme i isti krug GUK-a, prigušen, s očitanjem u bijeloj boji. Dva prekidača u uređivaču Watchfacea prikazuju ili skrivaju ostale dijelove: **Stalno uključen zaslon: IOB i COB** i **Stalno uključen zaslon: inzulin sada**. Oba su zadano uključena. Bočne trake ne prikazuju se na stalno uključenom zaslonu. Starost očitanja povećava se sama, i dok sat spava.
 
