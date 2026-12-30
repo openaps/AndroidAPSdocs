@@ -205,8 +205,8 @@ AAPS levert de complicaties hieronder. "Opent" is wat een tik doet als **Complic
 
 * **Basaal snelheid** (`SHORT TEXT`, opent *Menu*): de huidige basaalstand.
 * **BR & IOB** (`SHORT TEXT`, opent *Menu*): actieve insuline op de eerste regel, de basaalstand op de tweede.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Als meter toont deze complicatie ook hoeveel tijd van het tijdelijke streefdoel er nog over is. De meter is vol aan het begin en leeg aan het einde. Zonder tijdelijk streefdoel is hij leeg. Zie [Zijbalken](#wearos-overview-watchface-side-bars) van de Wijzerplaat Overzicht.
+* **BR & Streefdoel** (`SHORT TEXT`, opent *Keuzelijst Tijdelijk streefdoel*): het streefdoel op de eerste regel, met de resterende tijd als er een tijdelijk streefdoel loopt, en de basaalstand op de tweede.
+* **Streefdoel** (`RANGED VALUE` / `SHORT TEXT`, opent *Keuzelijst Tijdelijk streefdoel*): het streefdoel op de eerste regel en, zolang er een tijdelijk streefdoel loopt, de resterende tijd ervan op de tweede. {bdg-info}`AAPS 4.0.2+` Als meter toont deze complicatie ook hoeveel tijd van het tijdelijke streefdoel er nog over is. De meter is vol aan het begin en leeg aan het einde. Zonder tijdelijk streefdoel is hij leeg. Zie [Zijbalken](#wearos-overview-watchface-side-bars) van de Wijzerplaat Overzicht.
 * **BR, CoB & IoB** (`SHORT TEXT`, opent *Menu*): de basaalstand op de eerste regel, actieve koolhydraten en actieve insuline op de tweede.
 
 **Loop en telefoon**
@@ -221,24 +221,24 @@ De keuzelijst **Bedrijfsmodus**, zoals die opent vanuit de complicatie, het hoof
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Keuzelijst Tijdelijk streefdoel
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` De keuzelijst **Tijdelijk streefdoel** is een lijst van de tijdelijke streefdoelen die je kunt starten. Een tik op de complicatie **BR & Streefdoel** of **Streefdoel** opent hem. Dat doen ook **Tijdelijk streefdoel** in het hoofdmenu, **TijdStreefd** op de tegel Acties en **Voorinstellingen** op de tegel Tijdelijk Streefdoel. Vóór 4.0.2 openden deze het venster voor een eigen tijdelijk streefdoel.
 
-| Er loopt een tijdelijk streefdoel                                                                                             | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Er loopt een tijdelijk streefdoel                                                                                                                       | Voorinstellingen die je op de telefoon hebt gemaakt                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Keuzelijst Tijdelijk streefdoel met het lopende tijdelijke streefdoel, Afbreken en de eerste voorinstelling](../images/wearos/temp_target_picker.png) | ![Keuzelijst Tijdelijk streefdoel met twee voorinstellingen van de gebruiker en Aangepast Tijdelijk streefdoel](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Bovenaan** staat het streefdoel dat nu wordt gebruikt, met de eenheid. Bij een tijdelijk streefdoel met een einde staat er ook de resterende tijd. Een scènepictogram naast de tijd betekent dat de actieve [scène](#scenes-from-watch) het streefdoel heeft ingesteld.
+* **Afbreken** stopt het lopende tijdelijke streefdoel. Dit wordt alleen getoond zolang er een tijdelijk streefdoel loopt.
+* **De voorinstellingen van de telefoon**, in dezelfde volgorde als op de telefoon. **Eet binnenkort**, **Activiteit** en **Hypo** komen eerst, daarna de voorinstellingen die je zelf hebt gemaakt, met een paars potlood. Elke voorinstelling toont het streefdoel en de duur. Wil je een voorinstelling toevoegen of wijzigen, zie dan [Tijdelijke streefdoelen instellen en beheren](#TempTargets-manage-v4).
+* **Aangepast Tijdelijk streefdoel** opent het venster waarin je zelf de duur en het streefdoel instelt.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Een tik op een rij stuurt de aanvraag naar de telefoon. Bevestig die op het horloge, zoals bij elke andere actie.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Zolang een [scène](../DailyLifeWithAaps/Scenes.md) loopt, weigert de telefoon een nieuw tijdelijk streefdoel, behalve **Hypo**, en het horloge toont de melding van de telefoon. Zie [Wat je niet kunt wijzigen zolang een scène loopt](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Het horloge krijgt de lijst met voorinstellingen van de telefoon. Een telefoon met een **AAPS** ouder dan 4.0.2 stuurt geen lijst. De keuzelijst toont dan de drie vaste voorinstellingen **Eten**, **Activiteit** en **Hypo**, zonder streefdoel en duur, en geen van de voorinstellingen die je zelf hebt gemaakt.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Snelkoppelingen naar de vensters van de **AAPS**-horloge-app. Kies er maximaal v
 * **Insuline**: een bolus, ingevoerd in eenheden
 * **Koolhydraten**: koolhydraten, ook vertraagde koolhydraten. Een **negatieve** hoeveelheid wordt geaccepteerd, tot aan je huidige COB, om eerder ingevoerde koolhydraten te corrigeren. Verwijderde koolhydraten worden getoond in de BG-grafiek van het horloge.
 * **eCarbs**: vertraagde koolhydraten
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **TijdStreefd**: de [Keuzelijst Tijdelijk streefdoel](#WearOsSmartwatch-temp-target-picker), met de voorinstellingen van de telefoon en een eigen tijdelijk streefdoel. Vóór **AAPS** 4.0.2 opende dit het venster voor een eigen streefdoel en duur.
 * **Profiel wissel**: een profiel wissel met percentage, tijdverschuiving en duur
 
 ![Instellingen van de tegel Acties: één item per plaats](../images/wearos/tiles/tile_settings_actions.png)
 
 De vensters die de knoppen openen. Veeg van rechts naar links om naar de volgende pagina van een venster te gaan, en tik op het vinkje op de laatste pagina om de aanvraag naar de telefoon te sturen:
 
-| Behandel                                                                               | Insuline                                                                | Koolhydraten                                                              | eCarbs                                                        | Custom temp target                                                                            | Profiel wissel                                                                |
+| Behandel                                                                               | Insuline                                                                | Koolhydraten                                                              | eCarbs                                                        | Aangepast Tijdelijk streefdoel                                                                | Profiel wissel                                                                |
 | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | ![Venster Behandeling, pagina insuline](../images/wearos/dialogs/dialog_treatment.png) | ![Dialoogvenster Insuline](../images/wearos/dialogs/dialog_insulin.png) | ![Dialoogvenster Koolhydraten](../images/wearos/dialogs/dialog_carbs.png) | ![Venster eCarbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Venster Tijdelijk streefdoel, pagina duur](../images/wearos/dialogs/dialog_temp_target.png) | ![Venster Profiel wissel](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Tijdelijke streefdoelen uit de voorinstellingen van de telefoon. Stel de duur en
 * **Eten**: binnenkort eten, een lager streefdoel zodat er bij de maaltijd meer actieve insuline is
 * **Hypo**: een hoger streefdoel tijdens het behandelen van een hypo
 * **Handmatig**: een eigen streefwaarde en duur
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Afbreken**: stopt het lopende tijdelijke streefdoel
+* **Voorinstellingen** {bdg-info}`AAPS 4.0.2+`: opent de [Keuzelijst Tijdelijk streefdoel](#WearOsSmartwatch-temp-target-picker) met alle voorinstellingen van de telefoon.
+* **De voorinstellingen die je op de telefoon hebt gemaakt** {bdg-info}`AAPS 4.0.2+`: elk ervan kan een plaats op de tegel krijgen. Die plaats toont de naam van de voorinstelling en een paars potlood. Als je een voorinstelling op de telefoon verwijdert, blijft de plaats ervan op de tegel leeg, en tonen de instellingen van de tegel **Niet beschikbaar** voor die plaats.
 
 ### Tegel Quick Wizard
 
