@@ -60,7 +60,7 @@ Versijos su antrašte yra naujausi kiekvienos Android versijos leidimai (žr. le
 
 ## Versija 4.0.2
 
-Išleidimo data: XX-12-2026
+Release date: 29-12-2026
 
 4.0.2 keičia tai, kaip pagrindinis telefonas naudoja Nightscout. Prieš atnaujindami perskaitykite [Pagrindinis telefonas į Nightscout tik įkelia](#v4changes-nightscout-upload-only).
 
