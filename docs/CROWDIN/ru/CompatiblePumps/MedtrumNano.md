@@ -135,9 +135,9 @@
 
 Установите это значение на разумную величину вашей потребности.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Оба максимума указаны в единицах инсулина (ед), в том числе когда вы используете концентрированный инсулин, например U200. **AAPS** пересчитывает их для патча. Наибольшее значение, которое можно задать, зависит от патча и от концентрации: с инсулином U100 патч Nano 200U принимает до 40 ед в час и 180 ед в сутки.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Если вы используете инсулин U200 и задали эти значения в **AAPS** 4.0.1 или более ранней версии: патч останавливался только при вдвое большем значении, чем вы задали. Теперь он останавливается при том значении, которое вы видите. Проверьте, что оба значения по-прежнему соответствуют вашим потребностям.
 
 #### Сканировать при ошибке соединения
 
@@ -224,7 +224,7 @@ If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the
 
 #### Выбор инсулина
 
-Этот шаг появляется, только если в **AAPS** настроено больше одного инсулина. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Этот шаг появляется, только если в **AAPS** настроено больше одного инсулина. Выберите инсулин, которым вы заполняете патч, затем нажмите **Далее**. Если вы выбрали не тот инсулин, который используется сейчас, **AAPS** переключается на него на этом шаге, до заправки. Если **AAPS** не может выполнить переключение, мастер остается на этом шаге, а сообщение объясняет почему.
 
 #### Заправка патча
 
@@ -267,7 +267,7 @@ If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the
 
 На нем видно, сколько единиц осталось в патче. Нажмите **OK**, чтобы вернуться на экран помпы.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Если патч сам остановил подачу инсулина во время активации, этот экран сообщает об этом красным цветом и указывает причину, например *суточный максимальный приостановлен*. Патч активен. Найдите причину, например слишком низкое значение в настройке максимума инсулина, затем нажмите **Сбросить оповещения** на экране помпы, см. [Сбросить оповещения](#nano-reset-alarms).
 
 ```{tip}
 После новой активации [экспортируйте свои настройки](../Maintenance/ExportImportSettings.md). Так вы сможете позже восстановить эту сессию патча, например на новом телефоне.
