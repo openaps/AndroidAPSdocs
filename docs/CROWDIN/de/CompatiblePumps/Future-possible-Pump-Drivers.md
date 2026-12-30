@@ -9,7 +9,7 @@ Dies ist eine Liste einiger Pumpen auf dem Markt, mit dem Stand ihrer Unterstüt
 
 ## Pumpen in der AAPS-Integrationsphase
 
-**Demnächst:** Treiber für diese Pumpen sind in Entwicklung und laufen bereits in Test-Builds.
+**Demnächst:** Treiber für diese Pumpen sind in Entwicklung und laufen bereits in Test-Installationen.
 
 Omnipod 5 ([Homepage](https://www.omnipod.com/))
 
@@ -118,4 +118,4 @@ Tandem: t:Mobi ([Homepage](https://www.tandemdiabetes.com/))
 
 ### Unterstützung weiterer Pumpen
 
-Falls du noch andere Pumpen hast und du über deren Status Bescheid wissen willst, kontaktiere uns auf discord.
+Falls Du noch andere Pumpen hast und über deren Status Bescheid wissen willst, kontaktiere uns auf Discord.
