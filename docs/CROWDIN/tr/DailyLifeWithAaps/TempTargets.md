@@ -140,7 +140,7 @@ Geçici hedef bu ekranı açmadan da ayarlanabilir:
 
 - **Karbonhidrat iletişim kutusundaki GH anahtarları** ile — [aşağıya](#TempTargets-carbs-dialog) bakın,
 - **[Hızlı Başlatma araç çubuğundaki](QuickLaunch.md) bir ön ayar düğmesi** ile — *Hızlı Başlatma'yı yapılandırın* içindeki *Geçici Hedef Ön Ayarları* kategorisi, ön ayarlarınızın her biri için tek dokunuşla çalışan bir düğme sunar,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- bir **Wear OS saatinden**: [Geçici Hedef seçici](#WearOsSmartwatch-temp-target-picker) tüm ön ayarlarınızı listeler, [Geçici Hedef panelinde](#WearOsSmartwatch-wear-os-tiles) ise en çok kullandıklarınız için düğmeler vardır,
 - eşleştirilmiş bir **istemciden** — bkz. [Ana birim ↔ İstemci kontrolü](../RemoteFeatures/ClientMasterControl.md),
 - bir **[senaryonun](Scenes.md)** parçası olarak (*Geçici hedef* eylemi) veya
 - bir **Otomasyon** kuralından (*Geçici hedefi başlat* / *Geçici hedefi durdur*).
