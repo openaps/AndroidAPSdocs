@@ -140,7 +140,7 @@ Veri kaynağı bir aralığı veya hedefi olan bir değer gönderdiğinde çubuk
 
 İkinci resimde SMB üçgeninin içi boştur. Geçici hedef yüksektir ve **Yüksek geçici hedefte SMB'yi etkinleştir** kapalıdır, bu nedenle döngü SMB vermez.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Telefonda **Wear kontrolü** kapalıyken ana menüyü açar.
+Bu yan çubuğa dokunmak [Geçici Hedef seçici](#WearOsSmartwatch-temp-target-picker) ekranını açar. Telefonda **Wear kontrolü** kapalıyken ana menüyü açar.
 
 **Her zaman açık ekran.** Her zaman açık ekran, saati ve aynı KŞ dairesini daha soluk olarak, ölçüm beyaz olacak şekilde gösterir. Saat arayüzü düzenleyicisindeki iki anahtar diğer bölümleri gösterir veya gizler: **Her zaman açık: AİNS ve AKRB** ve **Her zaman açık: şimdi insülin**. İkisi de varsayılan olarak açıktır. Yan çubuklar her zaman açık ekranda gösterilmez. Ölçümün yaşı, saat uykudayken de kendiliğinden artar.
 
