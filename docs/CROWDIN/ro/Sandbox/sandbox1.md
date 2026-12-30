@@ -69,18 +69,18 @@ Linkuri cu ancoră:
 
 {added}`4.0`
 
-Text after a badge that is alone under a heading.
+Text după o insignă care este singur sub un titlu.
 
-### Changed badge
+### Insignă schimbată
 
 {changed}`4.0.2`
 
-This sentence says what changed. It is a string of its own.
+Această propoziție spune ce s-a schimbat. Este un șir propriu.
 
 ### Insigne într-o listă
 
 - Primul element, fără insignă.
-- Second item, with a badge on its own line.
+- Al doilea element, cu o insignă pe propria sa linie.
 
   {added}`3.4`
-- Third item, no badge.
+- Al treilea element, fără insignă.
