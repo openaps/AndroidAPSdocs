@@ -140,7 +140,7 @@ También puedes poner un objetivo temporal sin abrir esta pantalla:
 
 - con los **interruptores de OT del diálogo Carbohidratos** — consulta [más abajo](#TempTargets-carbs-dialog),
 - con un **botón de preajuste en la [barra de Lanzamiento rápido](QuickLaunch.md)** — la categoría *Ajustes de objetivos temporales* en *Configurar Lanzamiento Rápido* ofrece un botón de un toque para cada uno de tus preajustes,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- desde un **reloj Wear OS**: el [selector de objetivo temporal](#WearOsSmartwatch-temp-target-picker) muestra una lista con todos tus preajustes, y el [mosaico Objetivo temporal](#WearOsSmartwatch-wear-os-tiles) tiene botones para los que más usas,
 - desde un **cliente** emparejado — consulta [Control máster ↔ cliente](../RemoteFeatures/ClientMasterControl.md),
 - como parte de una **[escena](Scenes.md)** (la acción *Objetivo temporal*), o
 - desde una regla de **Automatización** (*Iniciar objetivo temporal* / *Detener objetivo temporal*).
