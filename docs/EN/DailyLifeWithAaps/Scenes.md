@@ -159,7 +159,7 @@ Because of the Ongoing scene, the **Scenes** button of the bottom navigation is 
 
 A running scene owns the temporary target and the profile, so that its end can undo what it set. While a scene runs:
 
-- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene.
+- A **profile switch** or a **temporary target** on its own is refused, with the message *Scene "…" is running. Change it in the scene or end the scene first.* This is the same from the phone, **AAPSClient**, SMS commands and the watch. Change the value in the scene instead (see above), or end the scene. {bdg-info}`AAPS 4.0.3+` The watch no longer sends such a request and gets no such message: it opens its [Scene picker](#WearOsSmartwatch-scene-picker), where you change the scene.
 - On the main screen, a tap on the profile or on the target opens the **Scenes** sheet instead of the Profile or Temporary Target screen.
 - A **Hypo** temporary target is always allowed, and so is ending it. While a Hypo temp target runs, the target on the main screen opens the Temporary Target screen as usual.
 - A bolus with an *Eating soon* temp target is still given. Only the temp target is left out, and the confirmation says *Temp target not set: scene "…" is running*.
@@ -213,6 +213,15 @@ If the running scene chains into another one, the tile also shows a **Skip** but
 - **Skip** — the active scene ends and the follow-up scene starts now. The confirmation names both scenes.
 
 The watch's [Loop Status screen](#WearOsSmartwatch-loop-status) also shows the active scene, the time it has left and its follow-up.
+
+{bdg-info}`AAPS 4.0.3+` The watch can do more with scenes than the tile shows:
+
+- The **Scene picker** lists all your scenes, with **End** and **Skip** for the active scene. Open it with **Scenes** in the watch's **AAPS** main menu, or with a tap on the time of the Overview watchface.
+- **Change** changes the running scene from the watch: its profile percentage, its target, SMB and its end, as on the scene card of the phone (see [Changing the running scene](#scenes-change-running)).
+- **Ongoing** starts [the Ongoing scene](#scenes-ongoing) from the watch.
+- A slot of the tile can also be set to **Ongoing** or to **Scenes**, which opens the Scene picker.
+
+See [Scene picker](#WearOsSmartwatch-scene-picker) on the Wear OS page for the details.
 
 ---
 

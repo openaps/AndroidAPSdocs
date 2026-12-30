@@ -54,6 +54,31 @@ WearOS 5, API level 34 (Android 14) has [limitations](#BuildingAapsWearOs-WearOS
 
 Versions with a heading are the latest release for each Android version (see the table above). The other releases follow in between, with their notes or a link to them on GitHub.
 
+(version403)=
+
+## Version 4.0.3
+
+Release date: not defined yet
+
+**AAPS** 4.0.3 is in development and not released yet. This list follows the development version and can still change.
+
+**New**
+
+- Wear OS @olorinmaia:
+  - [Scene picker](#WearOsSmartwatch-scene-picker): end or skip the active scene and start any scene of the phone. **Scenes** in the main menu and a tap on the time of the Overview watchface open it
+  - The running scene can be changed from the watch, and the Ongoing scene can be started ([Changing the running scene and starting the Ongoing scene](#WearOsSmartwatch-scene-change))
+  - The [Scene tile](#WearOsSmartwatch-scene-tile) has a **Change** button for the running scene, and a place can be **Ongoing** or the Scene picker
+
+**Changed**
+
+- Wear OS @olorinmaia:
+  - The main menu has the lists **Treatments** and **Manage**, as on the phone ([Accessing main menu of AAPS](#WearOsSmartwatch-main-menu))
+  - A temporary target or a profile switch from the watch while a scene runs opens the Scene picker. A **Hypo** temporary target still works
+  - The [Loop Status screen](#WearOsSmartwatch-loop-status) shows an **SMB** row when the running scene changes SMB
+  - Overview watchface: the tap area of the two side bars is wider
+
+---
+
 (latestrelease)=
 
 (version402)=
@@ -99,6 +124,7 @@ The main phone no longer takes treatments, temp targets, profile changes or runn
   - The **Ongoing** card starts a scene from values you set for a while, without saving it in your list of scenes ([The Ongoing scene](#scenes-ongoing))
   - A scene keeps its own target value. **Load target from** copies the target of a temp target preset
 - [Automation](../DailyLifeWithAaps/Automations.md): new action **Stop scene** @olorinmaia
+- Wear OS: the watch waits for the answer of the phone after a request and after the confirmation, and shows an error when no answer comes ([Confirming an action on the watch](#WearOsSmartwatch-confirm)) @olorinmaia
 - Main screen @MilosKozak:
   - New status block: the running mode is drawn around the BG circle, and chips show what the loop does with insulin now and the sensitivity in words ([Status block](#aaps-screens-profile--target))
   - The top bar hides in every layout. A menu button and a settings button stay beside the profile pill

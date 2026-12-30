@@ -113,8 +113,9 @@ A tap opens the related screen of the watch app:
 | IOB | _Bolus_ |
 | COB | _Wizard_ |
 | The insulin now line | _Loop Status_ |
+| The time {bdg-info}`AAPS 4.0.3+` | [_Scene picker_](#WearOsSmartwatch-scene-picker) |
 
-These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). While **Wear control** is off on the phone, the running mode arrow, IOB and COB open the main menu.
+These are the taps with **Complication Tap Action** left at **Default**, see [Complication related settings](#WearOsSmartwatch-complication-settings). The tap on the time is fixed and does not follow that setting. While **Wear control** is off on the phone, the running mode arrow, IOB, COB and the time open the main menu.
 
 (wearos-overview-watchface-side-bars)=
 
@@ -126,7 +127,7 @@ A side bar has an icon above the bar and a value below it. These data sources fi
 - **Target** of **AAPS**: your target, or the temporary target and its time left.
 - Data sources of the watch and of other apps, for example the watch battery, steps or heart rate.
 
-The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
+The bar is filled when the data source sends a value with a range or a goal, for example the steps toward your daily goal. A data source that sends only a text shows its icon and its value, without a bar. A tap on a side bar opens the screen of its data source. {bdg-info}`AAPS 4.0.3+` The tap area of a side bar is wider and goes to the edge of the screen. For the data sources of **AAPS**, see [Complications](#Watchfaces-complications).
 
 **Target in a side bar.** Pick **Target** to see your target on the watchface.
 
