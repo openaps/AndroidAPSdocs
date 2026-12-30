@@ -60,7 +60,7 @@ Versjonene med overskrift er den nyeste utgivelsen for hver Android-versjon (se 
 
 ## Versjon 4.0.2
 
-Utgivelsesdato: XX-12-2026
+Release date: 29-12-2026
 
 4.0.2 endrer hvordan hovedtelefonen bruker Nightscout. Les [Hovedtelefonen laster bare opp til Nightscout](#v4changes-nightscout-upload-only) før du oppdaterer.
 
