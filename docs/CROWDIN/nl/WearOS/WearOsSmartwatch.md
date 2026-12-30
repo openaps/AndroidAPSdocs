@@ -140,7 +140,7 @@ De balk is gevuld als de gegevensbron een waarde met een bereik of een doel stuu
 
 Op de tweede afbeelding heeft het SMB-driehoekje alleen een omtrek. Het tijdelijke streefdoel is hoog en **Sta SMB toe bij een hoog tijdelijk streefdoel** staat uit, dus de loop geeft geen SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Zolang **Bediening via smartwatch** op de telefoon uit staat, opent de tik het hoofdmenu.
+Een tik op deze zijbalk opent de [Keuzelijst Tijdelijk streefdoel](#WearOsSmartwatch-temp-target-picker). Zolang **Bediening via smartwatch** op de telefoon uit staat, opent de tik het hoofdmenu.
 
 **Altijd-aan-weergave.** De altijd-aan-weergave toont de tijd en dezelfde BG-cirkel, gedimd, met de meting in het wit. Twee schakelaars in de wijzerplaateditor tonen of verbergen de andere delen: **Altijd aan: IOB en COB** (Always-on: IOB and COB) en **Altijd aan: insuline nu** (Always-on: insulin now). Beide staan standaard aan. De zijbalken worden niet getoond op de altijd-aan-weergave. De leeftijd van de meting telt vanzelf op, ook terwijl het horloge slaapt.
 
