@@ -135,9 +135,9 @@
 
 根據你的胰島素需求，設置一個合適的值。
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+兩個上限都以胰島素單位 (U) 計算，使用 U200 等濃縮胰島素時也一樣。 **AAPS** 會為貼片換算這些數值。可設定的最高值取決於貼片和濃度：使用 U100 胰島素時，Nano 200U 貼片最多接受每小時 40 U 和每日 180 U。
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+如果您使用 U200 胰島素，而且是在 **AAPS** 4.0.1 或更舊版本中設定這些數值：當時貼片要到您所設數值的兩倍才會停止。現在它會在您看到的數值停止。請確認這兩個數值是否仍符合您的需求。
 
 #### 重新掃描以便修正連線錯誤
 
@@ -224,7 +224,7 @@ If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the
 
 #### 選取胰島素
 
-只有在 **AAPS** 中設定了多種胰島素時，才會顯示此步驟。 Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+只有在 **AAPS** 中設定了多種胰島素時，才會顯示此步驟。選取要注入貼片的胰島素，然後點選 **下一步**。如果您選取的胰島素與使用中的不同，**AAPS** 會在此時、預充之前切換到該胰島素。如果 **AAPS** 無法切換，嚮導會停留在此步驟，並顯示訊息說明原因。
 
 #### 填充修補版
 
@@ -267,7 +267,7 @@ If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the
 
 畫面會顯示貼片中剩餘的胰島素量。點選 **確定**，返回幫浦畫面。
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+如果貼片在啟動過程中自行停止胰島素輸注，此畫面會以紅色文字說明並列出原因，例如 *每日上限已暫停*。貼片已啟動。請找出原因，例如胰島素上限設定過低，然後在幫浦畫面上點選 **重設警報**，請參閱[重置警報](#nano-reset-alarms)。
 
 ```{tip}
 每次啟動新貼片後，請[匯出您的設定](../Maintenance/ExportImportSettings.md)。這樣日後就能還原這次貼片的使用狀態，例如在新手機上還原。
