@@ -74,11 +74,11 @@ Il telefono principale non prende più i trattamenti, i target temporanei, i cam
 **Novità**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Panoramica watchface](#wearos-overview-watchface): un quadrante semplice che assomiglia alla panoramica sul telefono
+  - I quadranti sono schede con un'anteprima nella schermata **Smartwatch** del telefono ([il quadrante che AAPS installa](#wearos-aaps-v4-watchface))
+  - Nuova complicazione **Serbatoio** ([Complicazioni](#Watchfaces-complications))
+  - La complicazione **Target** può essere una [barra laterale](#wearos-overview-watchface-side-bars) del quadrante Panoramica, con il tempo che resta di un target temporaneo
+- Wear OS: un [selettore del Target Temporaneo](#WearOsSmartwatch-temp-target-picker) con tutti i preset del telefono, anche quelli che hai creato tu. Il tile Target Temporaneo può mostrare i tuoi preset personali @olorinmaia
 
 **Modificato**
 
@@ -106,14 +106,14 @@ Il telefono principale non prende più i trattamenti, i target temporanei, i cam
 - [Configurazione](#configuration-v4): una scheda per categoria. Un tocco su un plugin lo apre, il pulsante di scambio lo cambia @MilosKozak
 - Impostazioni: un banner dice quando la modalità semplice nasconde delle impostazioni ([Modalità semplice](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS controlla il numero seriale e il firmware del micro all'accoppiamento
+  - Vengono offerte solo le velocità del bolo 1,5 U/min e 3 U/min: a una velocità più alta il micro eroga solo una parte del bolo. Una velocità più alta scelta in precedenza viene impostata su 3 U/min (#5869)
+  - Un cambio del serbatoio o della batteria con il vecchio set di infusione ha un passo per spurgare l'aria prima di rimettere il micro sulla base (#5854)
+  - Le automazioni sul livello basso del serbatoio non partono più all'avvio dell'app, mentre il livello non è ancora noto (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - L'insulina massima oraria e l'insulina massima giornaliera sono in unità di insulina, anche con un'insulina concentrata. Prima, con U200, il patch si fermava al doppio del valore
+  - La procedura guidata di cambio patch passa all'insulina scelta nel passo dell'insulina, prima del riempimento
+  - Un patch che ferma da solo l'erogazione di insulina durante l'attivazione viene attivato, e l'ultima schermata dice perché si è fermato
 - Esportazione delle impostazioni tramite [Automazione](../DailyLifeWithAaps/Automations.md): l'azione aspetta il caricamento sul cloud e fallisce quando un posto scelto fallisce @MilosKozak
 - Assistente profilo: un'età superiore a 18 anni riceve il profilo dei 18 anni (#5689) @MilosKozak
 
