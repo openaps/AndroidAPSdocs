@@ -60,7 +60,7 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
 
 ## 版本 4.0.2
 
-发布日期：2026年12月XX日
+Release date: 29-12-2026
 
 4.0.2 改变了主手机使用 Nightscout 的方式。更新之前，请阅读[主手机只向 Nightscout 上传数据](#v4changes-nightscout-upload-only)。
 
