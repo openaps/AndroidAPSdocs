@@ -138,13 +138,7 @@ You will need all three if you ever build AAPS another way, e.g. with Android St
 
 ## Step 3 – Give the key to your repository
 
-<div id="aapsb-s3wait">
-
-Finish step 2 first.
-
-</div>
-
-<div id="aapsb-s3ready" hidden>
+<span id="aapsb-s3wait">Finish step 2 first.</span>
 
 1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
 
@@ -156,8 +150,6 @@ Finish step 2 first.
 
    The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Copy and paste the name first, then the long code.
 4. Tap "Add secret". Done, you never need to do this again.
-
-</div>
 
 (aaps-builder-setup-step4)=
 
@@ -425,6 +417,11 @@ Everything on this page runs in your browser. Your key and passwords are never s
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
+  // in a <div> that stands directly after a heading.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -432,7 +429,7 @@ Everything on this page runs in your browser. Your key and passwords are never s
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------
