@@ -140,7 +140,7 @@ Une cible temporaire peut aussi être définie sans ouvrir cet écran :
 
 - avec les **interrupteurs de CT de la boîte de dialogue Glucides** — voir [plus bas](#TempTargets-carbs-dialog),
 - avec un **bouton de préréglage dans la [barre QuickLaunch](QuickLaunch.md)** — la catégorie *Modèles Cibles Temp* de *Configurer le lancement rapide* propose un bouton à un seul appui pour chacun de vos préréglages,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- depuis une **montre Wear OS** : le [sélecteur de Cible Temp](#WearOsSmartwatch-temp-target-picker) affiche la liste de tous vos préréglages, et la [tuile Cible Temp](#WearOsSmartwatch-wear-os-tiles) a des boutons pour ceux que vous utilisez le plus,
 - depuis un **client** associé — voir [Contrôle maître ↔ client](../RemoteFeatures/ClientMasterControl.md),
 - dans un **[scénario](Scenes.md)** (l'action *Cible Temp*), ou
 - depuis une règle d'**Automatisation** (*Démarrer la cible temp* / *Arrêter la cible temp*).

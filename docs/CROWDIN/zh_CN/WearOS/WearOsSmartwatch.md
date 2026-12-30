@@ -140,7 +140,7 @@
 
 在第二张图片中，SMB 三角形是空心的，只有轮廓。临时目标较高，而**启用具有高临时目标的 SMB** 已关闭，因此闭环不输注 SMB。
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). 手机上的**穿戴控制**关闭时，点击会打开主菜单。
+点击此侧边条会打开[临时目标选择器](#WearOsSmartwatch-temp-target-picker)。手机上的**穿戴控制**关闭时，点击会打开主菜单。
 
 **息屏显示。**息屏显示时会显示时间和相同的血糖圆圈，但亮度较暗，读数为白色。表盘编辑器中的两个开关可显示或隐藏其他部分：**Always-on: IOB and COB**（息屏显示：IOB 和 COB）和 **Always-on: insulin now**（息屏显示：当前胰岛素）。两者默认都已开启。息屏显示时不显示侧边条。读数距今的时间会自动增加，手表休眠时也是如此。
 

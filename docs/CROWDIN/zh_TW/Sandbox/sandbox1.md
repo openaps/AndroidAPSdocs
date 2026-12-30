@@ -55,32 +55,32 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 位於[偏遠地區](#sandbox1-in-the-middle-of-nowhere)的標籤 這是指向[](#sandbox1-this-is-another-test)的標籤，應顯示其名稱
 
 含有錨點的連結：
-- [how long will it take?](#preparing-how-long-will-it-take)
-- [NSClient settings in Preferences](#Preferences-nsclient).
-- [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4
-- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
-- [Screenshot main graph](#aaps-screens-main-graph) to header level 3
-- [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
-- [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
-- [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+- [這會花多久時間？](#preparing-how-long-will-it-take)
+- [偏好設定中的 NSClient 設定](#Preferences-nsclient)。
+- [AAPS 首頁總覽中的預測線](#aaps-screens-prediction-lines)，標題層級 4
+- [螢幕截圖](../DailyLifeWithAaps/AapsScreens.md)
+- [主要圖表截圖](#aaps-screens-main-graph)，標題層級 3
+- [OpenAPS 功能](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
+- [最大 IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
+- [本文件中的 SMB 章節](#Open-APS-features-super-micro-bolus-smb)
 
 (sandbox1-version-badges)=
-## Version badge test
+## 版本徽章測試
 
 {added}`4.0`
 
-Text after a badge that is alone under a heading.
+標題下方單獨顯示的徽章後方文字。
 
-### Changed badge
+### 變更徽章
 
 {changed}`4.0.2`
 
-This sentence says what changed. It is a string of its own.
+這個句子說明了有哪些變更。這是獨立的一個字串。
 
-### Badges in a list
+### 清單中的徽章
 
-- First item, no badge.
-- Second item, with a badge on its own line.
+- 第一個項目，沒有徽章。
+- 第二個項目，徽章另起一行。
 
   {added}`3.4`
-- Third item, no badge.
+- 第三個項目，沒有徽章。

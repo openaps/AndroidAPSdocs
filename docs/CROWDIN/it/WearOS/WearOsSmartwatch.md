@@ -140,7 +140,7 @@ La barra si riempie quando la sorgente di dati invia un valore con un intervallo
 
 Nella seconda immagine il triangolo SMB è solo un contorno. Il target temporaneo è alto e **Abilita SMB con target temporanei "alti"** è disattivato, quindi il loop non eroga SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Mentre **Controllo dello smartwatch** è disattivato sul telefono, apre il menu principale.
+Un tocco su questa barra laterale apre il [selettore del Target Temporaneo](#WearOsSmartwatch-temp-target-picker). Mentre **Controllo dello smartwatch** è disattivato sul telefono, apre il menu principale.
 
 **Display always-on.** Il display always-on mostra l'ora e lo stesso cerchio della glicemia, attenuato, con la lettura in bianco. Due interruttori nell'editor del quadrante mostrano o nascondono le altre parti: **Always-on: IOB e COB** e **Always-on: insulina ora**. Entrambi sono attivi per impostazione predefinita. Le barre laterali non sono mostrate sul display always-on. L'età della lettura aumenta da sola, anche mentre l'orologio è a riposo.
 

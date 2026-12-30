@@ -140,7 +140,7 @@ Fältet är fyllt när datakällan skickar ett värde med ett intervall eller et
 
 På den andra bilden har SMB-triangeln bara kontur. Det tillfälliga målvärdet är högt och **Aktivera SMB vid högt tillfälligt målvärde** är av, så loopen ger ingen SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Medan **Kontrollera från Wear-klocka** är av på telefonen öppnar det huvudmenyn.
+Ett tryck på det här sidofältet öppnar [Väljaren Tillfälligt målvärde](#WearOsSmartwatch-temp-target-picker). Medan **Kontrollera från Wear-klocka** är av på telefonen öppnar det huvudmenyn.
 
 **Alltid på-skärm.** Alltid på-skärmen visar tiden och samma BG-cirkel, nedtonad, med värdet i vitt. Två reglage i redigeraren för urtavlor visar eller döljer de andra delarna: **Alltid på: IOB och COB** och **Alltid på: insulin nu**. Båda är på som standard. Sidofälten visas inte på Alltid på-skärmen. Värdets ålder räknar upp av sig själv, även medan klockan sover.
 

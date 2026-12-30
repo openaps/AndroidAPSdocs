@@ -135,9 +135,9 @@ Den här inställningen ändrar den största mängd insulin som kan ges under en
 
 Ställ in ett rimligt värde utifrån ditt insulinbehov.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Båda maxvärdena anges i insulinenheter (U), även när du använder ett koncentrerat insulin som U200. **AAPS** räknar om dem för podden. Det högsta värdet som du kan ställa in beror på podden och på koncentrationen: med U100-insulin tar en Nano 200U-pod emot upp till 40 U per timme och 180 U per dag.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Om du använder U200-insulin och har ställt in dessa värden i **AAPS** 4.0.1 eller äldre: podden stoppade först vid dubbla värdet mot det du hade ställt in. Nu stoppar den vid värdet som du ser. Kontrollera att båda värdena fortfarande passar dina behov.
 
 #### Skanna vid anslutningsfel
 
@@ -224,7 +224,7 @@ När podden har upptäckts och fyllts visas knappen **Nästa**. Tryck på den.
 
 #### Välj insulin
 
-Det här steget visas bara om du har ställt in mer än ett insulin i **AAPS**. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Det här steget visas bara om du har ställt in mer än ett insulin i **AAPS**. Välj det insulin som du fyller podden med och tryck sedan på **Nästa**. Om du valde ett annat insulin än det som används byter **AAPS** till det nu, före förfyllningen. Om **AAPS** inte kan göra bytet stannar guiden på det här steget, och ett meddelande talar om varför.
 
 #### Förfyll podden
 
@@ -267,7 +267,7 @@ Förutom **Hitta pumpen** kommer skärmbilderna för aktiveringen ovan från en 
 
 Den visar hur många enheter som finns kvar i podden. Tryck på **OK** för att återgå till pumpskärmen.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Om podden själv stoppade insulintillförseln under aktiveringen står det i rött på den här skärmen, med orsaken, till exempel *pausad pga max dagsdos*. Podden är aktiv. Hitta orsaken, till exempel en inställning för maximalt insulin som är för låg, och tryck sedan på **Återställ larm** på pumpskärmen, se [Återställ larm](#nano-reset-alarms).
 
 ```{tip}
 Efter en ny aktivering, [exportera dina inställningar](../Maintenance/ExportImportSettings.md). Då kan du återställa den här pod-sessionen senare, till exempel i en ny telefon.

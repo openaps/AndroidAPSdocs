@@ -135,9 +135,9 @@ Este ajuste cambia la cantidad máxima de insulina que se puede administrar en u
 
 Pon un valor razonable para tus necesidades de insulina.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Los dos máximos están en unidades de insulina (U), también cuando usas una insulina concentrada como U200. **AAPS** los convierte para el parche. El valor más alto que puedes poner depende del parche y de la concentración: con insulina U100, un parche Nano 200U acepta hasta 40 U por hora y 180 U por día.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Si usas insulina U200 y pusiste estos valores en **AAPS** 4.0.1 o anterior: el parche se paraba al doble del valor que habías puesto. Ahora se para en el valor que ves. Comprueba que los dos valores siguen siendo adecuados para tus necesidades.
 
 #### Escanear por error de conexión
 
@@ -224,7 +224,7 @@ Cuando el parche se detecta y está lleno, aparece el botón **Siguiente**. Tóc
 
 #### Seleccionar insulina
 
-Este paso solo aparece si tienes más de una insulina configurada en **AAPS**. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Este paso solo aparece si tienes más de una insulina configurada en **AAPS**. Selecciona la insulina con la que llenas el parche y luego toca **Siguiente**. Si has elegido una insulina distinta de la que está en uso, **AAPS** cambia a ella ahora, antes del purgado. Si **AAPS** no puede hacer el cambio, el asistente se queda en este paso y un mensaje te dice por qué.
 
 #### Purgar el parche
 
@@ -267,7 +267,7 @@ Excepto **Buscar bomba**, las capturas de pantalla de la activación de arriba s
 
 Muestra cuántas unidades quedan en el parche. Toca **OK** para volver a la pantalla de la bomba.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Si el parche ha parado por sí solo la administración de insulina durante la activación, esta pantalla lo dice en rojo, con el motivo, por ejemplo *suspensión por máximo por día*. El parche está activo. Busca la causa, por ejemplo un ajuste de insulina máxima demasiado bajo, y luego toca **Restablecer alarmas** en la pantalla de la bomba, ver [Restablecer alarmas](#nano-reset-alarms).
 
 ```{tip}
 Después de una nueva activación, [exporta tus ajustes](../Maintenance/ExportImportSettings.md). Así puedes recuperar esta sesión del parche más tarde, por ejemplo en un teléfono nuevo.

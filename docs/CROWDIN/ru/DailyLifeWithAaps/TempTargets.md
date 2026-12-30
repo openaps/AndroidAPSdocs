@@ -140,7 +140,7 @@ AAPS будет стремиться к 160 мг/дл или 8,9 ммоль/л �
 
 - **переключателями ВЦ в диалоге «Углеводы»** – см. [ниже](#TempTargets-carbs-dialog),
 - **кнопкой предустановки на [панели быстрого запуска](QuickLaunch.md)** – категория *Предустановки временных целей* в *Настроить быстрый запуск* дает кнопку для каждой вашей предустановки, которая срабатывает одним нажатием,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- с **часов Wear OS**: [выбор временной цели](#WearOsSmartwatch-temp-target-picker) содержит все ваши предустановки, а на [карточке «Временная цель»](#WearOsSmartwatch-wear-os-tiles) есть кнопки для тех, которые вы используете чаще всего,
 - с сопряженного **клиента** – см. [Управление «основной телефон ↔ клиент» (подписанное удаленное управление)](../RemoteFeatures/ClientMasterControl.md),
 - как часть **[сценария](Scenes.md)** (действие *Временная цель*), или
 - правилом **Автоматизации** (*Начать врем цель* / *Остановить врем цель*).

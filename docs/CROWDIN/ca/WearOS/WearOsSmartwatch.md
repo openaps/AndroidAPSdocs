@@ -140,7 +140,7 @@ La barra s'omple quan la font de dades envia un valor amb un interval o una meta
 
 A la segona imatge, el triangle d'SMB és només un contorn. L'objectiu temporal és alt i **Activar SMB amb objectiu temporal alt** està desactivat, i per això el llaç no dona cap SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Mentre **Control des de Wear** està desactivat al telèfon, obre el menú principal.
+Un toc en aquesta barra lateral obre el [selector d'objectiu temporal](#WearOsSmartwatch-temp-target-picker). Mentre **Control des de Wear** està desactivat al telèfon, obre el menú principal.
 
 **Pantalla sempre activa.** La pantalla sempre activa mostra l'hora i el mateix cercle de glucèmia, més atenuat, amb la lectura en blanc. Dos interruptors a l'editor del watchface mostren o amaguen les altres parts: **Sempre activa: IOB i COB** i **Sempre activa: insulina ara**. Tots dos estan activats per defecte. Les barres laterals no es mostren a la pantalla sempre activa. L'antiguitat de la lectura es va comptant sola, també mentre el rellotge dorm.
 

@@ -135,9 +135,9 @@ Denne indstilling ændrer den største mængde insulin, der kan gives på én da
 
 Sæt den til en fornuftig værdi i forhold til dit insulinbehov.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Begge maksimumværdier er i insulinenheder (IE), også når du bruger en koncentreret insulin som U200. **AAPS** omregner dem til patchen. Den højeste værdi, du kan indstille, afhænger af patchen og af koncentrationen: med U100-insulin accepterer en Nano 200U-patch op til 40 IE pr. time og 180 IE pr. dag.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Hvis du bruger U200-insulin, og du har indstillet disse værdier i **AAPS** 4.0.1 eller ældre: patchen stoppede først ved det dobbelte af den værdi, du havde indstillet. Nu stopper den ved den værdi, du ser. Tjek, at begge værdier stadig passer til dit behov.
 
 #### Scan ved forbindelsesfejl
 
@@ -224,7 +224,7 @@ Når patchen er fundet og fyldt, vises knappen **Næste**. Tryk på den.
 
 #### Vælg insulin
 
-Dette trin vises kun, hvis du har sat mere end én insulin op i **AAPS**. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Dette trin vises kun, hvis du har sat mere end én insulin op i **AAPS**. Vælg den insulin, du fylder patchen med, og tryk så på **Næste**. Hvis du har valgt en anden insulin end den, der er i brug, skifter **AAPS** til den nu, før klargøringen. Hvis **AAPS** ikke kan skifte, bliver guiden på dette trin, og en besked fortæller dig hvorfor.
 
 #### Klargør patchen
 
@@ -267,7 +267,7 @@ Bortset fra **Find pumpe** er skærmbillederne af aktiveringen ovenfor fra en æ
 
 Den viser, hvor mange enheder der er tilbage i patchen. Tryk på **OK** for at gå tilbage til pumpeskærmen.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Hvis patchen selv stoppede insulintilførslen under aktiveringen, står det med rødt på denne skærm, med årsagen, f.eks. *dagsmaksimum suspenderet*. Patchen er aktiv. Find årsagen, f.eks. en indstilling for maks. insulin, der er for lav, og tryk så på **Nulstil alarmer** på pumpeskærmen, se [Nulstil alarmer](#nano-reset-alarms).
 
 ```{tip}
 Efter en ny aktivering skal du [eksportere dine indstillinger](../Maintenance/ExportImportSettings.md). Så kan du senere gendanne denne patch-session, f.eks. på en ny telefon.

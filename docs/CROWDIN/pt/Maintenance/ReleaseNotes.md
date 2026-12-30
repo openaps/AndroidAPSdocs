@@ -60,7 +60,7 @@ As versões com título são a última versão para cada versão do Android (vej
 
 ## Versão 4.0.2
 
-Data de lançamento: XX-12-2026
+Release date: 29-12-2026
 
 A 4.0.2 muda a forma como o telefone principal usa o Nightscout. Leia [O telefone principal só envia dados para o Nightscout](#v4changes-nightscout-upload-only) antes de atualizar.
 
@@ -74,11 +74,11 @@ O telefone principal já não aceita tratamentos, alvos temporários, alteraçõ
 **Novidades**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Watchface de visão geral](#wearos-overview-watchface): uma watchface simples, parecida com o ecrã principal do telefone
+  - As watchfaces são cartões com uma pré-visualização no ecrã **Android Wear** do telefone ([a watchface que o AAPS instala](#wearos-aaps-v4-watchface))
+  - Nova complicação **Reservatório** ([Complicações](#Watchfaces-complications))
+  - A complicação **Alvo** pode ser uma [barra lateral](#wearos-overview-watchface-side-bars) da Watchface de visão geral, com o tempo restante de um alvo temporário
+- Wear OS: um [seletor de alvo temporário](#WearOsSmartwatch-temp-target-picker) com todas as predefinições do telefone, também as que criou. O mosaico Alvo temporário pode mostrar as suas próprias predefinições @olorinmaia
 
 **Alterado**
 
@@ -106,14 +106,14 @@ O telefone principal já não aceita tratamentos, alvos temporários, alteraçõ
 - [Configuração](#configuration-v4): um cartão por categoria. Um toque num plugin abre-o, o botão de troca muda-o @MilosKozak
 - Definições: uma faixa avisa quando o Modo simples oculta definições ([Modo simples](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - O AAPS verifica o número de série e o firmware da bomba no emparelhamento
+  - Só são oferecidas as velocidades do bólus 1,5 U/min e 3 U/min: a uma velocidade mais rápida, a bomba administra apenas uma parte do bólus. Uma velocidade mais rápida escolhida antes passa para 3 U/min (#5869)
+  - Uma mudança de reservatório ou de bateria com o conjunto de infusão antigo tem um passo para purgar o ar antes de a bomba voltar à placa base (#5854)
+  - As automatizações sobre o nível baixo do reservatório já não são executadas no arranque da app, enquanto o nível ainda não é conhecido (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - A insulina máxima por hora e a insulina máxima diária estão em unidades de insulina, também com uma insulina concentrada. Antes, com U200, o patch parava no dobro do valor
+  - O assistente de mudança de patch muda para a insulina escolhida no passo da insulina, antes da purga
+  - Um patch que para sozinho a administração de insulina durante a ativação fica ativado, e o último ecrã diz porque parou
 - Exportação de definições pela [Automatização](../DailyLifeWithAaps/Automations.md): a ação espera pelo envio para a nuvem e falha quando um dos locais escolhidos falha @MilosKozak
 - Assistente de Perfil: uma idade acima de 18 recebe o perfil da idade 18 (#5689) @MilosKozak
 

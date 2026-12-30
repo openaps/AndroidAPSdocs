@@ -205,8 +205,8 @@ AAPS aşağıdaki komplikasyonları sağlar. "Açar", **Komplikasyon Dokunma Eyl
 
 * **Bazal oranı** (`SHORT TEXT`, *Menü*'yü açar): geçerli bazal oranı.
 * **Bazal & AİNS** (`SHORT TEXT`, *Menü*'yü açar): ilk satırda aktif insülin, ikinci satırda bazal oranı.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Gösterge olarak, geçici hedefin ne kadar süresinin kaldığını da gösterir. Gösterge başlangıçta dolu, sonunda boştur. Geçici hedef yokken boştur. "Saat arayüzüne genel bakış" arayüzünün [Yan çubuklar](#wearos-overview-watchface-side-bars) bölümüne bakın.
+* **Bazal & Hedef** (`SHORT TEXT`, *Geçici Hedef seçici* ekranını açar): ilk satırda hedef ve bir geçici hedef çalışıyorsa kalan süre, ikinci satırda bazal oranı.
+* **Hedef** (`RANGED VALUE` / `SHORT TEXT`, *Geçici Hedef seçici* ekranını açar): ilk satırda hedef ve bir geçici hedef çalışırken ikinci satırda onun kalan süresi. {bdg-info}`AAPS 4.0.2+` Gösterge olarak, geçici hedefin ne kadar süresinin kaldığını da gösterir. Gösterge başlangıçta dolu, sonunda boştur. Geçici hedef yokken boştur. "Saat arayüzüne genel bakış" arayüzünün [Yan çubuklar](#wearos-overview-watchface-side-bars) bölümüne bakın.
 * **Bazal, AKRB & AİNS** (`SHORT TEXT`, *Menü*'yü açar): ilk satırda bazal oranı, ikinci satırda aktif karbonhidrat ve aktif insülin.
 
 **Döngü ve telefon**
@@ -221,24 +221,24 @@ Komplikasyondan, ana menüden veya Çalışma modu panelinden açılan **Çalı�
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Geçici Hedef seçici
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` **Geçici Hedef** seçici, başlatabileceğiniz geçici hedeflerin listesidir. **Bazal & Hedef** veya **Hedef** komplikasyonuna dokunmak onu açar. Ana menüdeki **Geçici Hedef**, Eylemler panelindeki **GH** ve Geçici Hedef panelindeki **Ön Ayarlar** da onu açar. 4.0.2 sürümünden önce bunlar özel geçici hedef diyaloğunu açıyordu.
 
-| Geçici hedef çalışıyor                                                                                                        | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Geçici hedef çalışıyor                                                                                                          | Telefonda oluşturduğunuz ön ayarlar                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Çalışan geçici hedefi, İptal düğmesini ve ilk ön ayarı gösteren Geçici Hedef seçici](../images/wearos/temp_target_picker.png) | ![Kullanıcının iki ön ayarını ve Özel geçici hedef satırını gösteren Geçici Hedef seçici](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Üst kısım**, şu anda kullanılan hedefi birimiyle birlikte gösterir. Bitişi olan bir geçici hedefte kalan süreyi de gösterir. Sürenin yanındaki senaryo simgesi, hedefi etkin [senaryonun](#scenes-from-watch) ayarladığı anlamına gelir.
+* **İptal**, çalışan geçici hedefi durdurur. Yalnızca bir geçici hedef çalışırken gösterilir.
+* **Telefondaki ön ayarlar**, telefondakiyle aynı sırada. Önce **Yakında Yenecek**, **Aktivite** ve **Hipo** gelir, ardından mor bir kalem simgesiyle kendi oluşturduğunuz ön ayarlar gelir. Her ön ayar kendi hedefini ve süresini gösterir. Ön ayar eklemek veya değiştirmek için bkz. [Geçici hedefleri ayarlama ve yönetme](#TempTargets-manage-v4).
+* **Özel geçici hedef**, süreyi ve hedefi kendinizin ayarladığı diyaloğu açar.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Bir satıra dokunmak isteği telefona gönderir. Diğer tüm eylemlerde olduğu gibi, isteği saatte onaylayın.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Bir [senaryo](../DailyLifeWithAaps/Scenes.md) çalışırken telefon, **Hipo** dışında yeni bir geçici hedefi reddeder ve saat, telefonun mesajını gösterir. Bkz. [Bir senaryo çalışırken değiştiremeyeceğiniz şeyler](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Saat, ön ayar listesini telefondan alır. **AAPS** sürümü 4.0.2'den eski olan bir telefon liste göndermez. Bu durumda seçici, hedef ve süre olmadan yalnızca üç sabit ön ayarı (**Yemek**, **Aktivite** ve **Hipo**) gösterir; oluşturduğunuz ön ayarların hiçbirini göstermez.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Her panelin dört yeri vardır. Bundan fazla girişi olan bir panel ilk dördün
 * **İnsülin**: birim olarak girilen bir bolus
 * **Karbonhidrat**: karbonhidrat, yayma karbonhidrat da. Daha önce girdiğiniz karbonhidratları düzeltmek için, mevcut AKRB'nize kadar **negatif** bir miktar kabul edilir. Karbonhidrat çıkarmaları saatin KŞ grafiğinde gösterilir.
 * **yKarb**: yayma karbonhidrat
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **GH**: telefondaki ön ayarları ve özel geçici hedefi içeren [Geçici Hedef seçici](#WearOsSmartwatch-temp-target-picker). **AAPS** 4.0.2'den önce, özel hedef ve süre diyaloğunu açıyordu.
 * **Profil değişimi**: yüzde, zaman kaydırma ve süre ile profil değişimi
 
 ![Eylemler paneli ayarları: her yer için bir giriş](../images/wearos/tiles/tile_settings_actions.png)
 
 Düğmelerin açtığı diyaloglar. Bir diyaloğun sonraki sayfasına geçmek için sağdan sola kaydırın ve isteği telefona göndermek için son sayfadaki onay işaretine dokunun:
 
-| Tedavi                                                                             | İnsülin                                                                 | Karbonhidrat                                                               | yKarb                                                         | Custom temp target                                                                      | Profil değişimi                                                                 |
+| Tedavi                                                                             | İnsülin                                                                 | Karbonhidrat                                                               | yKarb                                                         | Özel geçici hedef                                                                       | Profil değişimi                                                                 |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | ![Tedavi diyaloğu, insülin sayfası](../images/wearos/dialogs/dialog_treatment.png) | ![İnsülin iletişim kutusu](../images/wearos/dialogs/dialog_insulin.png) | ![Karbonhidrat iletişim kutusu](../images/wearos/dialogs/dialog_carbs.png) | ![yKarb diyaloğu](../images/wearos/dialogs/dialog_ecarbs.png) | ![Geçici Hedef diyaloğu, süre sayfası](../images/wearos/dialogs/dialog_temp_target.png) | ![Profil değişimi diyaloğu](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Telefondaki ön ayarlardan geçici hedefler. Her ön ayarın süresini ve hedefi
 * **Yemek**: yakında yemek; öğünde daha fazla aktif insülin olması için daha düşük bir hedef
 * **Hipo**: hipo tedavisi sırasında daha yüksek bir hedef
 * **Manuel**: özel hedef ve süre
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **İptal**: çalışan geçici hedefi durdurur
+* **Ön Ayarlar** {bdg-info}`AAPS 4.0.2+`: telefondaki tüm ön ayarları içeren [Geçici Hedef seçici](#WearOsSmartwatch-temp-target-picker) ekranını açar.
+* **Telefonda oluşturduğunuz ön ayarlar** {bdg-info}`AAPS 4.0.2+`: her birinin panelde bir yeri olabilir. Bu yer, ön ayarın adını ve mor bir kalem simgesini gösterir. Telefonda sildiğiniz bir ön ayarın paneldeki yeri boş kalır ve panel ayarları o yer için **Mevcut değil** gösterir.
 
 ### Hızlı Asistan paneli
 

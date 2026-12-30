@@ -140,7 +140,7 @@ A barra é preenchida quando a fonte de dados envia um valor com uma faixa ou um
 
 Na segunda imagem, o triângulo do SMB é só um contorno. O alvo temporário é alto e **Ativar SMB com alvo temporário alto** está desligado, então o loop não dá nenhum SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Enquanto o **Controle do Wear** está desativado no telefone, ele abre o menu principal.
+Um toque nesta barra lateral abre o [seletor de alvo temporário](#WearOsSmartwatch-temp-target-picker). Enquanto o **Controle do Wear** está desativado no telefone, ele abre o menu principal.
 
 **Tela sempre ativa.** A tela sempre ativa mostra a hora e o mesmo círculo de glicose, mais escuro, com a leitura em branco. Duas chaves no editor do mostrador mostram ou ocultam as outras partes: **Sempre ativa: IOB e COB** e **Sempre ativa: insulina agora**. As duas ficam ativadas por padrão. As barras laterais não aparecem na tela sempre ativa. A idade da leitura avança sozinha, mesmo enquanto o relógio está em repouso.
 

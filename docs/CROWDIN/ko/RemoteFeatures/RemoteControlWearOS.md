@@ -205,8 +205,8 @@ AAPS는 아래 컴플리케이션을 제공합니다. "열기"는 **컴플리케
 
 * **기저 주입량** (`SHORT TEXT`, *메뉴* 열기): 현재 기저 주입량.
 * **BR & IoB** (`SHORT TEXT`, *메뉴* 열기): 첫 줄에는 활성 인슐린, 둘째 줄에는 기저 주입량.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` 게이지로 표시하면 임시 목표의 시간이 얼마나 남았는지도 보여 줍니다. 게이지는 시작할 때 가득 차 있고 끝날 때 비어 있습니다. 임시 목표가 없으면 비어 있습니다. 개요 워치 페이스의 [옆 막대](#wearos-overview-watchface-side-bars)를 참조하십시오.
+* **BR & 목표** (`SHORT TEXT`, *임시 목표 선택 화면* 열기): 첫 줄에는 목표와, 임시 목표가 실행 중이면 남은 시간, 둘째 줄에는 기저 주입량.
+* **목표** (`RANGED VALUE` / `SHORT TEXT`, *임시 목표 선택 화면* 열기): 첫 줄에는 목표, 임시 목표가 실행되는 동안 둘째 줄에는 그 남은 시간. {bdg-info}`AAPS 4.0.2+` 게이지로 표시하면 임시 목표의 시간이 얼마나 남았는지도 보여 줍니다. 게이지는 시작할 때 가득 차 있고 끝날 때 비어 있습니다. 임시 목표가 없으면 비어 있습니다. 개요 워치 페이스의 [옆 막대](#wearos-overview-watchface-side-bars)를 참조하십시오.
 * **BR, CoB & IoB** (`SHORT TEXT`, *메뉴* 열기): 첫 줄에는 기저 주입량, 둘째 줄에는 활성 탄수화물과 활성 인슐린.
 
 **루프와 휴대폰**
@@ -221,24 +221,24 @@ AAPS는 아래 컴플리케이션을 제공합니다. "열기"는 **컴플리케
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### 임시 목표 선택 화면
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` **임시 목표** 선택 화면은 시작할 수 있는 임시 목표의 목록입니다. **BR & 목표** 또는 **목표** 컴플리케이션을 탭하면 열립니다. 메인 메뉴의 **임시 목표**, 동작 타일의 **임시 목표**, 임시 목표 타일의 **프리셋**을 탭해도 열립니다. 4.0.2 이전에는 이것들을 탭하면 사용자 지정 임시 목표 대화 상자가 열렸습니다.
 
-| 임시 목표 실행 중                                                                                                                    | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| 임시 목표 실행 중                                                                            | 휴대폰에서 만든 프리셋                                                                                       |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| ![실행 중인 임시 목표, 취소, 첫 번째 프리셋이 있는 임시 목표 선택 화면](../images/wearos/temp_target_picker.png) | ![사용자의 프리셋 두 개와 사용자 지정 임시 목표가 있는 임시 목표 선택 화면](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **맨 위**에는 지금 사용 중인 목표가 단위와 함께 표시됩니다. 종료 시각이 있는 임시 목표이면 남은 시간도 표시됩니다. 시간 옆에 장면 아이콘이 있으면 활성 [장면](#scenes-from-watch)이 그 목표를 설정했다는 뜻입니다.
+* **취소**는 실행 중인 임시 목표를 중지합니다. 임시 목표가 실행되는 동안에만 표시됩니다.
+* **휴대폰의 프리셋**이 휴대폰과 같은 순서로 표시됩니다. **식사 직전**, **활동**, **저혈당**이 먼저 나오고, 그다음 직접 만든 프리셋이 보라색 연필과 함께 나옵니다. 각 프리셋에는 목표와 기간이 표시됩니다. 프리셋을 추가하거나 변경하려면 [임시 목표 설정 및 관리](#TempTargets-manage-v4)를 참조하십시오.
+* **사용자 지정 임시 목표**는 기간과 목표를 직접 설정하는 대화 상자를 엽니다.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+줄을 탭하면 요청이 휴대폰으로 전송됩니다. 다른 모든 동작과 마찬가지로 워치에서 확인하십시오.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+[장면](../DailyLifeWithAaps/Scenes.md)이 실행되는 동안에는 **저혈당**을 제외하고 휴대폰이 새 임시 목표를 거부하며, 워치에 휴대폰의 메시지가 표시됩니다. [장면이 실행되는 동안 변경할 수 없는 것](#scenes-locks)을 참조하십시오.
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+워치는 휴대폰에서 프리셋 목록을 받습니다. 4.0.2보다 오래된 **AAPS**가 설치된 휴대폰은 목록을 보내지 않습니다. 그러면 선택 화면에는 고정된 프리셋 세 개 **식사**, **활동**, **저혈당**만 목표와 기간 없이 표시되고, 직접 만든 프리셋은 하나도 표시되지 않습니다.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ The watch gets the list of presets from the phone. A phone with an **AAPS** olde
 * **인슐린**: 단위(U)로 입력하는 볼러스
 * **탄수화물**: 탄수화물, 확장 탄수화물도 가능. 현재 COB까지 **음수** 양도 받을 수 있어서, 앞서 입력한 탄수화물을 고칠 수 있습니다. 탄수화물 제거는 워치의 혈당 그래프에 표시됩니다.
 * **eCarbs**: 확장 탄수화물
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **임시 목표**: [임시 목표 선택 화면](#WearOsSmartwatch-temp-target-picker). 휴대폰의 프리셋과 사용자 지정 임시 목표가 있습니다. **AAPS** 4.0.2 이전에는 목표와 기간을 직접 정하는 대화 상자가 열렸습니다.
 * **프로파일 전환**: 퍼센트, 시간 이동, 기간이 있는 프로파일 전환
 
 ![동작 타일 설정: 자리마다 항목 하나](../images/wearos/tiles/tile_settings_actions.png)
 
 버튼이 여는 대화 상자. 대화 상자의 다음 페이지로 가려면 오른쪽에서 왼쪽으로 밀고, 마지막 페이지에서 체크 표시를 탭하여 요청을 휴대폰으로 보내십시오:
 
-| 처치                                                                  | 인슐린                                                       | 탄수화물                                                     | eCarbs                                                      | Custom temp target                                                      | 프로파일 전환                                                              |
+| 처치                                                                  | 인슐린                                                       | 탄수화물                                                     | eCarbs                                                      | 사용자 지정 임시 목표                                                            | 프로파일 전환                                                              |
 | ------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | ![처치 대화 상자, 인슐린 페이지](../images/wearos/dialogs/dialog_treatment.png) | ![인슐린 대화 상자](../images/wearos/dialogs/dialog_insulin.png) | ![탄수화물 대화 상자](../images/wearos/dialogs/dialog_carbs.png) | ![eCarbs 대화 상자](../images/wearos/dialogs/dialog_ecarbs.png) | ![임시 목표 대화 상자, 기간 페이지](../images/wearos/dialogs/dialog_temp_target.png) | ![프로파일 전환 대화 상자](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ The watch gets the list of presets from the phone. A phone with an **AAPS** olde
 * **식사**: 곧 식사할 때. 목표를 낮추어 식사 때 활성 인슐린이 더 많게 합니다
 * **저혈당**: 저혈당 처치 동안 목표를 높입니다
 * **수동**: 목표와 기간을 직접 정합니다
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **취소**: 실행 중인 임시 목표를 중지합니다
+* **프리셋** {bdg-info}`AAPS 4.0.2+`: 휴대폰의 모든 프리셋이 있는 [임시 목표 선택 화면](#WearOsSmartwatch-temp-target-picker)을 엽니다.
+* **휴대폰에서 만든 프리셋** {bdg-info}`AAPS 4.0.2+`: 각 프리셋을 타일의 한 자리에 넣을 수 있습니다. 그 자리에는 프리셋의 이름과 보라색 연필이 표시됩니다. 휴대폰에서 프리셋을 삭제하면 타일에서 그 자리는 비어 있게 되고, 타일 설정에는 그 자리에 **사용할 수 없음**이 표시됩니다.
 
 ### 빠른 마법사 타일
 

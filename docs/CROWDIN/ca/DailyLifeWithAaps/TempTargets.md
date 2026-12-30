@@ -140,7 +140,7 @@ També es pot establir un objectiu temporal sense obrir aquesta pantalla:
 
 - amb els **interruptors d'OT del diàleg Carbs** (vegeu [més avall](#TempTargets-carbs-dialog)),
 - amb un **botó de predefinit a la [barra d'accés ràpid](QuickLaunch.md)**: la categoria *Objectius temporals predefinits* de *Configurar l'accés ràpid* ofereix un botó d'un sol toc per a cada predefinit,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- des d'un **rellotge Wear OS**: el [selector d'objectiu temporal](#WearOsSmartwatch-temp-target-picker) mostra una llista amb tots els vostres predefinits, i el [mosaic Objectiu temporal](#WearOsSmartwatch-wear-os-tiles) té botons per als que feu servir més,
 - des d'un **client** emparellat (vegeu [Control principal ↔ client (control remot signat)](../RemoteFeatures/ClientMasterControl.md)),
 - com a part d'una **[escena](Scenes.md)** (l'acció *Objectiu temporal*), o
 - des d'una regla d'**Automatització** (*Iniciar objectiu temporal* / *Aturar objectiu temporal*).

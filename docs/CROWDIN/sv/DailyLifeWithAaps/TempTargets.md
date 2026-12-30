@@ -140,7 +140,7 @@ Du kan också ställa in ett tillfälligt målvärde utan att öppna denna skär
 
 - med **TT-reglagen i dialogrutan Kolhydrater** – se [nedan](#TempTargets-carbs-dialog),
 - med en **knapp för en förinställning i [verktygsfältet Snabbstart](QuickLaunch.md)** – kategorin *Förvalda tillfälliga målvärden* i *Konfigurera Snabbstart* ger dig en knapp för varje förinställning, som fungerar med ett tryck,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- från en **Wear OS-klocka**: [Väljaren Tillfälligt målvärde](#WearOsSmartwatch-temp-target-picker) visar alla dina förinställningar, och [brickan Tillfälligt målvärde](#WearOsSmartwatch-wear-os-tiles) har knappar för dem som du använder mest,
 - från en parkopplad **klient** – se [Styrning huvudenhet ↔ klient](../RemoteFeatures/ClientMasterControl.md),
 - som en del av en **[scen](Scenes.md)** (åtgärden *Tillfälligt målvärde*), eller
 - från en regel i **Automation** (*Starta tillfälligt målvärde* / *Avbryt tillfälligt målvärde*).

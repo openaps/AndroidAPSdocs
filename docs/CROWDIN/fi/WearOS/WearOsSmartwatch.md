@@ -140,7 +140,7 @@ Palkki täyttyy, kun tietolähde lähettää arvon, jolla on vaihteluväli tai t
 
 Toisessa kuvassa SMB-kolmio on pelkkä ääriviiva. Tilapäinen tavoite on korkea ja **Ota SMB käyttöön korkealla tilapäisellä tavoitteella** on pois, joten loop ei anna SMB:tä.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Kun **Wear-ohjaus** on pois puhelimessa, se avaa päävalikon.
+Tämän sivupalkin napautus avaa [Tilapäinen tavoite -valitsimen](#WearOsSmartwatch-temp-target-picker). Kun **Wear-ohjaus** on pois puhelimessa, se avaa päävalikon.
 
 **Aina päällä -näyttö.** Aina päällä -näytössä näkyvät kellonaika ja sama verensokeriympyrä himmeämpänä, lukema valkoisena. Kellotaulun muokkaimen kaksi kytkintä näyttävät tai piilottavat muut osat: **Aina päällä: IOB ja COB** ja **Aina päällä: insuliini nyt**. Molemmat ovat oletuksena päällä. Sivupalkkeja ei näytetä aina päällä -näytössä. Lukeman ikä kasvaa itsestään, myös kellon ollessa lepotilassa.
 

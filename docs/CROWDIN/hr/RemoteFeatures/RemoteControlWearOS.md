@@ -205,8 +205,8 @@ AAPS nudi sljedeće komplikacije. „Otvara“ znači što dodir radi kada je **
 
 * **Bazalna stopa** (`SHORT TEXT`, otvara *Izbornik*): trenutna bazalna stopa.
 * **BR & IOB** (`SHORT TEXT`, otvara *Izbornik*): aktivni inzulin u prvom retku, bazalna stopa u drugom.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Kao mjerač prikazuje i koliko je vremena privremenog cilja preostalo. Mjerač je na početku pun, a na kraju prazan. Bez privremenog cilja je prazan. Pogledajte [Bočne trake](#wearos-overview-watchface-side-bars) Watchfacea Pregled.
+* **BR & cilj** (`SHORT TEXT`, otvara *izbornik Privremeni cilj*): cilj u prvom retku, s preostalim vremenom kada je aktivan privremeni cilj, a bazalna stopa u drugom.
+* **Cilj** (`RANGED VALUE` / `SHORT TEXT`, otvara *izbornik Privremeni cilj*): cilj u prvom retku, a dok je aktivan privremeni cilj, njegovo preostalo vrijeme u drugom. {bdg-info}`AAPS 4.0.2+` Kao mjerač prikazuje i koliko je vremena privremenog cilja preostalo. Mjerač je na početku pun, a na kraju prazan. Bez privremenog cilja je prazan. Pogledajte [Bočne trake](#wearos-overview-watchface-side-bars) Watchfacea Pregled.
 * **BR, COB & IOB** (`SHORT TEXT`, otvara *Izbornik*): bazalna stopa u prvom retku, aktivni ugljikohidrati i aktivni inzulin u drugom.
 
 **Petlja i telefon**
@@ -221,24 +221,24 @@ Izbornik **Način rada**, otvoren iz komplikacije, glavnog izbornika ili pločic
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Izbornik Privremeni cilj
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` Izbornik **Privremeni cilj** popis je privremenih ciljeva koje možete pokrenuti. Otvara ga dodir na komplikaciju **BR & cilj** ili **Cilj**. Otvaraju ga i **Privremeni cilj** u glavnom izborniku, **TT** na pločici Radnje i **Predlošci** na pločici Privremeni cilj. Prije verzije 4.0.2 otvarali su dijalog za prilagođeni privremeni cilj.
 
-| Aktivan je privremeni cilj                                                                                                    | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Aktivan je privremeni cilj                                                                                                           | Predlošci koje ste izradili na telefonu                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Izbornik Privremeni cilj s aktivnim privremenim ciljem, gumbom Otkaži i prvim predloškom](../images/wearos/temp_target_picker.png) | ![Izbornik Privremeni cilj s dva korisnikova predloška i stavkom Prilagođeni privremeni cilj](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Na vrhu** je cilj koji se sada koristi, s mjernom jedinicom. Za privremeni cilj sa završetkom prikazuje se i preostalo vrijeme. Ikona scene pokraj vremena znači da je cilj postavila aktivna [scena](#scenes-from-watch).
+* **Otkaži** zaustavlja aktivni privremeni cilj. Prikazuje se samo dok je aktivan privremeni cilj.
+* **Predlošci s telefona**, istim redoslijedom kao na telefonu. Prvi su **Prije obroka**, **Aktivnost** i **Hipo**, a zatim predlošci koje ste sami izradili, s ljubičastom olovkom. Svaki predložak prikazuje svoj cilj i trajanje. Kako dodati ili promijeniti predložak, pogledajte u [Postavljanje i upravljanje privremenim ciljevima](#TempTargets-manage-v4).
+* **Prilagođeni privremeni cilj** otvara dijalog u kojem sami postavljate trajanje i cilj.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Dodir na redak šalje zahtjev telefonu. Potvrdite ga na satu, kao i svaku drugu radnju.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Dok je [scena](../DailyLifeWithAaps/Scenes.md) aktivna, telefon odbija novi privremeni cilj, osim cilja **Hipo**, a sat prikazuje poruku telefona. Pogledajte [Što ne možete mijenjati dok je scena aktivna](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Sat dobiva popis predložaka s telefona. Telefon s **AAPS-om** starijim od 4.0.2 ne šalje popis. Izbornik tada prikazuje tri stalna predloška **Prije obroka**, **Aktivnost** i **Hipo**, bez cilja i trajanja, i nijedan od predložaka koje ste izradili.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Prečaci do dijaloga aplikacije **AAPS** za sat. U postavkama pločice odaberite
 * **Inzulin**: bolus, unesen u jedinicama
 * **UH**: ugljikohidrati, također produženi ugljikohidrati. Prihvaća se i **negativna** količina, sve do vaših trenutnih aktivnih ugljikohidrata (COB), kako biste ispravili ugljikohidrate koje ste ranije unijeli. Uklonjeni ugljikohidrati prikazuju se na GUK grafu sata.
 * **eUH**: produženi ugljikohidrati
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **TT**: [izbornik Privremeni cilj](#WearOsSmartwatch-temp-target-picker), s predlošcima s telefona i prilagođenim privremenim ciljem. Prije **AAPS-a** 4.0.2 otvarao je dijalog za prilagođeni cilj i trajanje.
 * **Zamjena profila**: zamjena profila s postotkom, vremenskim pomakom i trajanjem
 
 ![Postavke pločice Radnje: jedna stavka po mjestu](../images/wearos/tiles/tile_settings_actions.png)
 
 Dijalozi koje gumbi otvaraju. Povucite zdesna nalijevo da biste došli do sljedeće stranice dijaloga, a na zadnjoj stranici dodirnite kvačicu da biste zahtjev poslali na telefon:
 
-| Tretman                                                                              | Inzulin                                                         | Ugljikohidrati                                                       | eUH                                                        | Custom temp target                                                                             | Zamjena profila                                                                |
+| Tretman                                                                              | Inzulin                                                         | Ugljikohidrati                                                       | eUH                                                        | Prilagođeni privremeni cilj                                                                    | Zamjena profila                                                                |
 | ------------------------------------------------------------------------------------ | --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | ![Dijalog Tretman, stranica inzulina](../images/wearos/dialogs/dialog_treatment.png) | ![Dijalog Inzulin](../images/wearos/dialogs/dialog_insulin.png) | ![Dijalog Ugljikohidrati](../images/wearos/dialogs/dialog_carbs.png) | ![Dijalog eUH](../images/wearos/dialogs/dialog_ecarbs.png) | ![Dijalog Privremeni cilj, stranica trajanja](../images/wearos/dialogs/dialog_temp_target.png) | ![Dijalog Zamjena profila](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Privremeni ciljevi iz predložaka na telefonu. Trajanje i cilj svakog predloška
 * **Prije obroka**: niži cilj neposredno prije jela, kako bi u vrijeme obroka bilo više aktivnog inzulina
 * **Hipo**: viši cilj tijekom liječenja hipoglikemije
 * **Ručno**: prilagođeni cilj i trajanje
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Otkaži**: zaustavlja aktivni privremeni cilj
+* **Predlošci** {bdg-info}`AAPS 4.0.2+`: otvara [izbornik Privremeni cilj](#WearOsSmartwatch-temp-target-picker) sa svim predlošcima s telefona.
+* **Predlošci koje ste izradili na telefonu** {bdg-info}`AAPS 4.0.2+`: svaki može imati mjesto na pločici. To mjesto prikazuje naziv predloška i ljubičastu olovku. Kada na telefonu izbrišete predložak, njegovo mjesto na pločici ostaje prazno, a postavke pločice za to mjesto prikazuju **Nedostupno**.
 
 ### Pločica Brzi kalkulator
 

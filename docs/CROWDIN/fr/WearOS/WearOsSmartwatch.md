@@ -140,7 +140,7 @@ La barre est remplie quand la source de données envoie une valeur avec une plag
 
 Dans la deuxième image, le triangle SMB n'est qu'un contour. La cible temporaire est haute et **Activer les SMB avec Cibles Temp hautes** est désactivé, donc la boucle ne donne pas de SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Tant que **Contrôle Montre** est désactivé sur le téléphone, il ouvre le menu principal.
+Un appui sur cette barre latérale ouvre le [sélecteur de Cible Temp](#WearOsSmartwatch-temp-target-picker). Tant que **Contrôle Montre** est désactivé sur le téléphone, il ouvre le menu principal.
 
 **Affichage permanent.** L'affichage permanent montre l'heure et le même cercle de glycémie, moins lumineux, avec la mesure en blanc. Deux interrupteurs dans l'éditeur de cadran affichent ou masquent les autres parties : **Affichage permanent : IA et GA** et **Affichage permanent : insuline maintenant**. Les deux sont activés par défaut. Les barres latérales ne sont pas affichées sur l'affichage permanent. L'âge de la mesure augmente tout seul, même quand la montre est en veille.
 

@@ -135,9 +135,9 @@ Diese Einstellung begrenzt die maximal an einem Tag abzugebende Insulinmenge. Wi
 
 Setze den Wert auf eine für Deine speziellen Insulin-Anforderungen vernünftigen Wert.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Beide Maximalwerte sind in Insulineinheiten (IE) angegeben, auch wenn Du ein konzentriertes Insulin wie U200 verwendest. **AAPS** rechnet sie für den Patch um. Der höchste Wert, den Du einstellen kannst, hängt vom Patch und von der Konzentration ab: Mit U100-Insulin nimmt ein Patch Nano 200U bis zu 40 IE pro Stunde und 180 IE pro Tag an.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Wenn Du U200-Insulin verwendest und diese Werte in **AAPS** 4.0.1 oder älter eingestellt hast: Der Patch stoppte erst beim doppelten Wert von dem, was Du eingestellt hattest. Jetzt stoppt er bei dem Wert, den Du siehst. Prüfe, ob beide Werte noch zu Deinem Bedarf passen.
 
 #### Scan bei Verbindungsfehler
 
@@ -224,7 +224,7 @@ Ist der Patch erkannt und gefüllt, erscheint die Schaltfläche **Weiter**. Tipp
 
 #### Insulin auswählen
 
-Dieser Schritt erscheint nur, wenn Du in **AAPS** mehr als ein Insulin eingerichtet hast. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Dieser Schritt erscheint nur, wenn Du in **AAPS** mehr als ein Insulin eingerichtet hast. Wähle das Insulin aus, mit dem Du den Patch füllst, und tippe dann auf **Weiter**. Wenn Du ein anderes Insulin gewählt hast als das, das gerade verwendet wird, wechselt **AAPS** jetzt dazu, vor dem Entlüften. Wenn **AAPS** nicht wechseln kann, bleibt der Assistent bei diesem Schritt, und eine Meldung sagt Dir, warum.
 
 #### Patch entlüften
 
@@ -267,7 +267,7 @@ Abgesehen von **Pumpe suchen** stammen die Screenshots zur Aktivierung oben aus 
 
 Er zeigt, wie viele Einheiten noch im Patch sind. Tippe auf **OK**, um zum Pumpenbildschirm zurückzukehren.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Wenn der Patch die Insulinabgabe während der Aktivierung von selbst gestoppt hat, steht das auf diesem Bildschirm in Rot, mit dem Grund, zum Beispiel *tägliches Max ausgesetzt*. Der Patch ist aktiv. Finde die Ursache, zum Beispiel eine zu niedrige Einstellung für das maximale Insulin, und tippe dann auf dem Pumpenbildschirm auf **Alarme zurücksetzen**, siehe [Alarme zurücksetzen](#nano-reset-alarms).
 
 ```{tip}
 [Exportiere Deine Einstellungen](../Maintenance/ExportImportSettings.md) nach jeder neuen Aktivierung. So kannst Du diese Patch-Sitzung später wiederherstellen, zum Beispiel auf einem neuen Smartphone.

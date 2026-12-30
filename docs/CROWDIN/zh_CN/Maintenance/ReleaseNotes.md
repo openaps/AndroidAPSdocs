@@ -60,7 +60,7 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
 
 ## 版本 4.0.2
 
-发布日期：2026年12月XX日
+Release date: 29-12-2026
 
 4.0.2 改变了主手机使用 Nightscout 的方式。更新之前，请阅读[主手机只向 Nightscout 上传数据](#v4changes-nightscout-upload-only)。
 
@@ -73,12 +73,12 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
 
 **新功能**
 
-- Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+- Wear OS 6 @olorinmaia @t1dude：
+  - [主界面表盘](#wearos-overview-watchface)：一个简单的表盘，外观与手机上的主界面类似
+  - 表盘在手机的**手表**界面上显示为带预览图的卡片（[AAPS 安装的表盘](#wearos-aaps-v4-watchface)）
+  - 新增小工具**储药器**（[小工具](#Watchfaces-complications)）
+  - **目标**小工具可以用作主界面表盘的[侧边条](#wearos-overview-watchface-side-bars)，并显示临时目标的剩余时间
+- Wear OS：新增[临时目标选择器](#WearOsSmartwatch-temp-target-picker)，包含手机上的所有预设，也包括您自己创建的预设。临时目标卡片可以显示您自己的预设 @olorinmaia
 
 **已更改**
 
@@ -105,15 +105,15 @@ WearOS 5（API级别34，基于Android 14）存在[限制](#BuildingAapsWearOs-W
   - [小部件](../DailyLifeWithAaps/Widgets.md) **AAPS 小部件**和 **AAPS 血糖圆环**的外观与主界面的状态区类似
 - [配置](#configuration-v4)：每个类别一张卡片。点击插件可打开它，切换按钮可更换它 @MilosKozak
 - 设置：简单模式隐藏设置时，会有横幅提示（[简单模式](#preferences-simple-mode)） @MilosKozak
-- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
-- [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+- [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak：
+  - AAPS 在配对时检查泵的序列号和固件
+  - 只提供 1.5 U/分和 3 U/分两种大剂量输注速度：速度更快时，泵只会输注大剂量的一部分。以前选择的更快速度会被设置为 3 U/分 (#5869)
+  - 保留旧输注装置更换储药器或电池时，在把泵装回底板之前，新增了排除空气的步骤 (#5854)
+  - 应用启动时，在储药器药量尚未知晓期间，储药器药量低的自动化不再运行 (#5768)
+- [移宇](../CompatiblePumps/MedtrumNano.md) @Philoul：
+  - 每小时和每日最大胰岛素量以胰岛素单位计，使用浓缩胰岛素时也是如此。在此版本之前，使用 U200 时，贴片要到设定值的两倍才会停止
+  - 更换贴片向导在胰岛素步骤中、充盈之前切换到所选的胰岛素
+  - 如果贴片在激活过程中自己停止了胰岛素输注，它仍会被激活，最后一个界面会说明停止的原因
 - 通过[自动化](../DailyLifeWithAaps/Automations.md)导出设置：该动作会等待云端上传完成，如果所选的某个位置失败，该动作也会失败 @MilosKozak
 - 配置文件助手：年龄大于 18 岁时，使用 18 岁的配置文件（#5689） @MilosKozak
 

@@ -205,8 +205,8 @@ AAPS tarjoaa alla luetellut komplikaatiot. ”Avaa” kertoo, mitä napautus tek
 
 * **Basaalitaso** (`SHORT TEXT`, avaa *Valikko*): nykyinen basaalitaso.
 * **BR & IoB** (`SHORT TEXT`, avaa *Valikko*): aktiivinen insuliini ensimmäisellä rivillä, basaalitaso toisella.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Mittarina se näyttää myös, kuinka paljon tilapäisen tavoitteen aikaa on jäljellä. Mittari on alussa täynnä ja lopussa tyhjä. Ilman tilapäistä tavoitetta se on tyhjä. Katso Yleisnäkymäkellotaulun kohta [Sivupalkit](#wearos-overview-watchface-side-bars).
+* **Basaalitaso & tavoite** (`SHORT TEXT`, avaa *Tilapäinen tavoite -valitsin*): tavoite ensimmäisellä rivillä ja sen kanssa jäljellä oleva aika, kun tilapäinen tavoite on käynnissä, sekä basaalitaso toisella rivillä.
+* **Tavoite** (`RANGED VALUE` / `SHORT TEXT`, avaa *Tilapäinen tavoite -valitsin*): tavoite ensimmäisellä rivillä ja, kun tilapäinen tavoite on käynnissä, sen jäljellä oleva aika toisella. {bdg-info}`AAPS 4.0.2+` Mittarina se näyttää myös, kuinka paljon tilapäisen tavoitteen aikaa on jäljellä. Mittari on alussa täynnä ja lopussa tyhjä. Ilman tilapäistä tavoitetta se on tyhjä. Katso Yleisnäkymäkellotaulun kohta [Sivupalkit](#wearos-overview-watchface-side-bars).
 * **BR, CoB & IoB** (`SHORT TEXT`, avaa *Valikko*): basaalitaso ensimmäisellä rivillä, aktiiviset hiilihydraatit ja aktiivinen insuliini toisella.
 
 **Loop ja puhelin**
@@ -221,24 +221,24 @@ AAPS tarjoaa alla luetellut komplikaatiot. ”Avaa” kertoo, mitä napautus tek
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Tilapäinen tavoite -valitsin
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` **Tilapäinen tavoite** -valitsin on luettelo tilapäisistä tavoitteista, jotka voit käynnistää. Se avautuu, kun napautat komplikaatiota **Basaalitaso & tavoite** tai **Tavoite**. Sen avaavat myös päävalikon **Tilapäinen tavoite**, Toiminnot-ruudun **TT** ja Tilapäinen tavoite -ruudun **Esiasetukset**. Ennen versiota 4.0.2 nämä avasivat mukautetun tilapäisen tavoitteen ikkunan.
 
-| Tilapäinen tavoite on käynnissä                                                                                               | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Tilapäinen tavoite on käynnissä                                                                                                                              | Puhelimessa luomasi esiasetukset                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Tilapäinen tavoite -valitsin, jossa näkyvät käynnissä oleva tilapäinen tavoite, Peruuta ja ensimmäinen esiasetus](../images/wearos/temp_target_picker.png) | ![Tilapäinen tavoite -valitsin, jossa näkyvät kaksi käyttäjän esiasetusta ja Mukautettu tilapäinen tavoite](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Ylimpänä** näkyy nyt käytössä oleva tavoite yksikköineen. Jos tilapäisellä tavoitteella on päättymisaika, myös jäljellä oleva aika näkyy. Tilannekuvake ajan vieressä tarkoittaa, että aktiivinen [tilanne](#scenes-from-watch) on asettanut tavoitteen.
+* **Peruuta** pysäyttää käynnissä olevan tilapäisen tavoitteen. Se näkyy vain, kun tilapäinen tavoite on käynnissä.
+* **Puhelimen esiasetukset** samassa järjestyksessä kuin puhelimessa. Ensin tulevat **Ateria pian**, **Aktiivisuus** ja **Hypo**, sitten itse luomasi esiasetukset, joissa on violetti kynä. Jokaisessa esiasetuksessa näkyy sen tavoite ja kesto. Jos haluat lisätä esiasetuksen tai muuttaa sitä, katso [Tilapäisten tavoitteiden asettaminen ja hallinta](#TempTargets-manage-v4).
+* **Mukautettu tilapäinen tavoite** avaa ikkunan, jossa asetat keston ja tavoitteen itse.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Rivin napautus lähettää pyynnön puhelimeen. Vahvista se kellossa, kuten kaikki muutkin toiminnot.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Kun [tilanne](../DailyLifeWithAaps/Scenes.md) on käynnissä, puhelin hylkää uuden tilapäisen tavoitteen, paitsi **Hypo**-tavoitteen, ja kello näyttää puhelimen viestin. Katso [Mitä et voi muuttaa, kun tilanne on käynnissä](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Kello saa esiasetusten luettelon puhelimesta. Puhelin, jonka **AAPS** on vanhempi kuin 4.0.2, ei lähetä luetteloa. Valitsin näyttää silloin kolme kiinteää esiasetusta **Ateria pian**, **Aktiivisuus** ja **Hypo** ilman tavoitetta ja kestoa, eikä yhtään itse luomaasi esiasetusta.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Pikakuvakkeet **AAPS**-kellosovelluksen ikkunoihin. Valitse ruudun asetuksissa e
 * **Insuliini**: bolus yksiköinä
 * **Hiilihydraatit**: hiilihydraatit, myös jatketut hiilihydraatit. **Negatiivinen** määrä hyväksytään nykyiseen COB-arvoon asti, jotta voit korjata aiemmin syöttämiäsi hiilihydraatteja. Hiilihydraattien poistot näkyvät kellon VS-kuvaajassa.
 * **eCarbs**: jatketut hiilihydraatit
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **TT**: [Tilapäinen tavoite -valitsin](#WearOsSmartwatch-temp-target-picker), jossa ovat puhelimen esiasetukset ja mukautettu tilapäinen tavoite. Ennen **AAPS**-versiota 4.0.2 se avasi ikkunan oman tavoitteen ja keston asettamiseen.
 * **Profiilin vaihto**: profiilin vaihto prosenttiosuudella, ajansiirrolla ja kestolla
 
 ![Toiminnot-ruudun asetukset: yksi kohta paikkaa kohden](../images/wearos/tiles/tile_settings_actions.png)
 
 Painikkeiden avaamat ikkunat. Pyyhkäise oikealta vasemmalle päästäksesi ikkunan seuraavalle sivulle, ja napauta viimeisellä sivulla valintamerkkiä lähettääksesi pyynnön puhelimeen:
 
-| Hoito                                                                         | Insuliini                                                               | Hiilihydraatit                                                             | eCarbs                                                       | Custom temp target                                                                        | Profiilin vaihto                                                                |
+| Hoito                                                                         | Insuliini                                                               | Hiilihydraatit                                                             | eCarbs                                                       | Mukautettu tilapäinen tavoite                                                             | Profiilin vaihto                                                                |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | ![Hoito-ikkuna, insuliinisivu](../images/wearos/dialogs/dialog_treatment.png) | ![Insuliini-valintaikkuna](../images/wearos/dialogs/dialog_insulin.png) | ![Hiilihydraatit-valintaikkuna](../images/wearos/dialogs/dialog_carbs.png) | ![eCarbs-ikkuna](../images/wearos/dialogs/dialog_ecarbs.png) | ![Tilapäinen tavoite -ikkuna, kestosivu](../images/wearos/dialogs/dialog_temp_target.png) | ![Profiilin vaihto -ikkuna](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Tilapäiset tavoitteet puhelimen esiasetuksista. Aseta kunkin esiasetuksen kesto
 * **Ateria pian**: pian syömässä; matalampi tavoite, jotta aterian aikaan aktiivista insuliinia on enemmän
 * **Hypo**: korkeampi tavoite hypoglykemian hoidon aikana
 * **Manuaalinen**: oma tavoite ja kesto
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Peruuta**: pysäyttää käynnissä olevan tilapäisen tavoitteen
+* **Esiasetukset** {bdg-info}`AAPS 4.0.2+`: avaa [Tilapäinen tavoite -valitsimen](#WearOsSmartwatch-temp-target-picker), jossa ovat kaikki puhelimen esiasetukset.
+* **Puhelimessa luomasi esiasetukset** {bdg-info}`AAPS 4.0.2+`: jokaisella voi olla oma paikka ruudussa. Paikassa näkyvät esiasetuksen nimi ja violetti kynä. Jos poistat esiasetuksen puhelimesta, sen paikka ruudussa jää tyhjäksi, ja ruudun asetuksissa kyseisen paikan kohdalla lukee **Ei saatavilla**.
 
 ### Pikalaskuri-ruutu
 

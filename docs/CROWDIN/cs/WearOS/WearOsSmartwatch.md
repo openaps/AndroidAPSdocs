@@ -140,7 +140,7 @@ Pruh se vyplní, když zdroj dat posílá hodnotu s rozsahem nebo s cílovou hod
 
 Na druhém obrázku je trojúhelník SMB jen obrysový. Dočasný cíl je vysoký a **Povolit SMB při vysokém dočasném cíli** je vypnuté, takže smyčka nepodává žádné SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Když je **Ovládání přes Wear** v telefonu vypnuté, otevře hlavní nabídku.
+Klepnutí na tento boční pruh otevře [výběr dočasného cíle](#WearOsSmartwatch-temp-target-picker). Když je **Ovládání přes Wear** v telefonu vypnuté, otevře hlavní nabídku.
 
 **Vždy zapnutý displej.** Vždy zapnutý displej ukazuje čas a stejný kruh glykémie, jen tlumeněji, s hodnotou v bílé barvě. Dva přepínače v editoru ciferníku zobrazují nebo skrývají ostatní části: **Vždy zapnutý displej: IOB a COB** a **Vždy zapnutý displej: inzulín nyní**. Oba jsou ve výchozím nastavení zapnuté. Boční pruhy se na vždy zapnutém displeji nezobrazují. Stáří hodnoty se počítá samo, i když hodinky spí.
 

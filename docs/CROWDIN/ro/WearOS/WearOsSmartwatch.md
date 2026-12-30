@@ -140,7 +140,7 @@ Bara este umplută când sursa de date trimite o valoare cu un interval sau un o
 
 În a doua imagine triunghiul SMB este doar un contur. Ținta temporară este ridicată, iar **Activați SMB cu ținte temporare ridicate** este dezactivat, așa că bucla nu administrează niciun SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Cât timp **Control Wear** este dezactivat pe telefon, deschide meniul principal.
+O apăsare pe această bară laterală deschide [selectorul Țintă temporară](#WearOsSmartwatch-temp-target-picker). Cât timp **Control Wear** este dezactivat pe telefon, deschide meniul principal.
 
 **Afișaj mereu activ.** Afișajul mereu activ arată ora și același cerc al glicemiei, mai estompat, cu citirea în alb. Două comutatoare din editorul de cadran arată sau ascund celelalte părți: **Always-on: IOB and COB** (mereu activ: IOB și COB) și **Always-on: insulin now** (mereu activ: insulina acum). Ambele sunt activate în mod implicit. Barele laterale nu sunt afișate pe afișajul mereu activ. Vechimea citirii crește de la sine, și cât timp ceasul este în repaus.
 

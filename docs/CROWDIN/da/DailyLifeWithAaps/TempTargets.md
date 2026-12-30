@@ -140,7 +140,7 @@ Et midlertidigt mål kan også sættes uden at åbne denne skærm:
 
 - med **TT-kontakterne i dialogen Kulhydrater** – se [nedenfor](#TempTargets-carbs-dialog),
 - med en **forvalgsknap på [Hurtigstart-værktøjslinjen](QuickLaunch.md)** – kategorien *Forvalg for midlertidige mål* i *Konfigurer Hurtigstart* giver en knap med ét tryk for hvert af dine forvalg,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- fra et **Wear OS-ur**: [Vælgeren Midlertidigt mål](#WearOsSmartwatch-temp-target-picker) viser alle dine forvalg, og [feltet Midlertidigt mål](#WearOsSmartwatch-wear-os-tiles) har knapper til dem, du bruger mest,
 - fra en parret **klient** – se [Styring mellem hovedenhed ↔ klient](../RemoteFeatures/ClientMasterControl.md),
 - som en del af en **[scene](Scenes.md)** (handlingen *Midlertidigt mål*), eller
 - fra en **Automatisering**-regel (*Start midlertidigt mål* / *Stop midlertidigt mål*).

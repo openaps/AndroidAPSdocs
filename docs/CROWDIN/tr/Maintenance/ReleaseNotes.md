@@ -60,7 +60,7 @@ Başlıklı sürümler, her Android sürümü için en son yayınlanan sürümle
 
 ## Sürüm 4.0.2
 
-Yayınlanma tarihi: XX-12-2026
+Release date: 29-12-2026
 
 4.0.2, ana telefonun Nightscout'u kullanma şeklini değiştirir. Güncellemeden önce lütfen [Ana telefon Nightscout'a yalnızca veri yükler](#v4changes-nightscout-upload-only) bölümünü okuyun.
 
@@ -74,11 +74,11 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
 **Yeni**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Saat arayüzüne genel bakış](#wearos-overview-watchface): telefondaki genel bakışa benzeyen basit bir saat arayüzü
+  - Saat arayüzleri, telefonun **Wear** ekranında önizlemeli kartlar olarak gösterilir ([AAPS'in yüklediği saat arayüzü](#wearos-aaps-v4-watchface))
+  - Yeni komplikasyon: **Rezervuar** ([Komplikasyonlar](#Watchfaces-complications))
+  - **Hedef** komplikasyonu, geçici hedefin kalan süresiyle birlikte "Saat arayüzüne genel bakış" arayüzünde bir [yan çubuk](#wearos-overview-watchface-side-bars) olabilir
+- Wear OS: kendi oluşturduklarınız dahil, telefondaki tüm ön ayarları içeren bir [Geçici Hedef seçici](#WearOsSmartwatch-temp-target-picker). Geçici Hedef paneli kendi ön ayarlarınızı gösterebilir @olorinmaia
 
 **Değiştir**
 
@@ -106,14 +106,14 @@ Ana telefon, Nightscout web sitesinde veya diğer uygulamalarda girilen tedavile
 - [Konfigürasyon](#configuration-v4): her kategori için bir kart. Bir eklentiye dokunmak onu açar, değiştirme düğmesi onu değiştirir @MilosKozak
 - Ayarlar: Basit mod ayarları gizlediğinde bir şerit bunu bildirir ([Basit mod](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS, eşleştirme sırasında pompanın seri numarasını ve aygıt yazılımını kontrol eder
+  - Yalnızca 1,5 Ü/dk ve 3 Ü/dk bolus hızları sunulur: daha yüksek bir hızda pompa bolusun yalnızca bir kısmını verir. Daha önce seçilmiş olan daha yüksek bir hız 3 Ü/dk olarak ayarlanır (#5869)
+  - Eski infüzyon setiyle yapılan rezervuar veya pil değişiminde, pompa tabanına geri takılmadan önce havayı temizleme adımı vardır (#5854)
+  - Düşük rezervuar seviyesine bağlı otomasyonlar, seviye henüz bilinmiyorken uygulama başlangıcında artık çalışmaz (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Saatlik ve günlük maksimum insülin, konsantre insülinde de insülin ünitesi cinsindendir. Bu sürümden önce, U200 ile Patch ayarlanan değerin iki katında duruyordu
+  - Patch değiştirme sihirbazı, seçilen insüline insülin adımında, hazırlamadan (prime) önce geçer
+  - Etkinleştirme sırasında insülin iletimini kendiliğinden durduran bir Patch etkinleştirilmiş olur ve son ekran neden durduğunu söyler
 - [Otomasyon](../DailyLifeWithAaps/Automations.md) ile ayarları dışa aktarma: eylem bulut yüklemesini bekler ve seçilen bir yer başarısız olduğunda başarısız olur @MilosKozak
 - Profil yardımcısı: 18'in üzerindeki bir yaş, 18 yaşın profilini alır (#5689) @MilosKozak
 

@@ -140,7 +140,7 @@ Bjælken er udfyldt, når datakilden sender en værdi med et interval eller et m
 
 På det andet billede er SMB-trekanten kun et omrids. Det midlertidige mål er højt, og **Aktiver SMB ved højt midlertidigt mål** er slået fra, så loopet giver ingen SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Mens **Styring fra ur** er slået fra på telefonen, åbner det hovedmenuen.
+Et tryk på denne sidebjælke åbner [Vælgeren Midlertidigt mål](#WearOsSmartwatch-temp-target-picker). Mens **Styring fra ur** er slået fra på telefonen, åbner det hovedmenuen.
 
 **Altid tændt-skærm.** Altid tændt-skærmen viser klokkeslættet og den samme BS-cirkel, mere dæmpet, med målingen i hvid. To kontakter i urets editor til urskiver viser eller skjuler de andre dele: **Altid tændt: IOB og COB** og **Altid tændt: insulin nu**. Begge er slået til som standard. Sidebjælkerne vises ikke på altid tændt-skærmen. Målingens alder tæller op af sig selv, også mens uret sover.
 

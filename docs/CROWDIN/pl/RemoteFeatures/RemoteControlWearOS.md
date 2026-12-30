@@ -205,8 +205,8 @@ AAPS dostarcza komplikacje opisane poniżej. „Otwiera” oznacza, co robi dotk
 
 * **Dawka bazowa** (`SHORT TEXT`, otwiera *Menu*): aktualna dawka bazowa.
 * **BR i IoB** (`SHORT TEXT`, otwiera *Menu*): aktywna insulina w pierwszej linii, dawka bazowa w drugiej.
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` Jako wskaźnik pokazuje też, ile czasu celu tymczasowego pozostało. Wskaźnik jest pełny na początku i pusty na końcu. Bez celu tymczasowego jest pusty. Zobacz [Paski boczne](#wearos-overview-watchface-side-bars) tarczy z przeglądem.
+* **BR i Cel** (`SHORT TEXT`, otwiera *okno wyboru celu tymczasowego*): cel w pierwszej linii, z pozostałym czasem, gdy działa cel tymczasowy, a dawka bazowa w drugiej.
+* **Cel** (`RANGED VALUE` / `SHORT TEXT`, otwiera *okno wyboru celu tymczasowego*): cel w pierwszej linii, a gdy działa cel tymczasowy, jego pozostały czas w drugiej. {bdg-info}`AAPS 4.0.2+` Jako wskaźnik pokazuje też, ile czasu celu tymczasowego pozostało. Wskaźnik jest pełny na początku i pusty na końcu. Bez celu tymczasowego jest pusty. Zobacz [Paski boczne](#wearos-overview-watchface-side-bars) tarczy z przeglądem.
 * **Baza, CoB i IoB** (`SHORT TEXT`, otwiera *Menu*): dawka bazowa w pierwszej linii, aktywne węglowodany i aktywna insulina w drugiej.
 
 **Pętla i telefon**
@@ -221,24 +221,24 @@ Okno wyboru **Tryb pracy**, otwarte z komplikacji, z menu głównego lub z kafel
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### Okno wyboru celu tymczasowego
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` Okno wyboru **celu tymczasowego** to lista celów tymczasowych, które możesz uruchomić. Otwiera je dotknięcie komplikacji **BR i Cel** lub **Cel**. Otwierają je też **Cel Tymczasowy** w menu głównym, **CelTymcz.** na kafelku Akcje i **Presety** na kafelku Cel tymczasowy. Przed wersją 4.0.2 otwierały one okno własnego celu tymczasowego.
 
-| Działa cel tymczasowy                                                                                                         | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| Działa cel tymczasowy                                                                                                                              | Presety utworzone przez Ciebie w telefonie                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Okno wyboru celu tymczasowego z działającym celem tymczasowym, przyciskiem Anuluj i pierwszym presetem](../images/wearos/temp_target_picker.png) | ![Okno wyboru celu tymczasowego z dwoma presetami użytkownika i pozycją Własny cel tymczasowy](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **Góra okna** pokazuje cel używany w tej chwili, razem z jednostką. Dla celu tymczasowego z czasem zakończenia pokazuje też pozostały czas. Ikona sceny obok czasu oznacza, że cel ustawiła aktywna [scena](#scenes-from-watch).
+* **Anuluj** zatrzymuje działający cel tymczasowy. Ta pozycja jest widoczna tylko wtedy, gdy działa cel tymczasowy.
+* **Presety z telefonu**, w tej samej kolejności co w telefonie. Najpierw są **Wkrótce posiłek**, **Aktywność** i **Hipo**, a potem presety utworzone przez Ciebie, z fioletowym ołówkiem. Każdy preset pokazuje swój cel i czas trwania. Jak dodać lub zmienić preset, zobacz [Ustawianie celów tymczasowych i zarządzanie nimi](#TempTargets-manage-v4).
+* **Własny cel tymczasowy** otwiera okno, w którym samodzielnie ustawiasz czas trwania i cel.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+Dotknięcie wiersza wysyła żądanie do telefonu. Potwierdź je na zegarku, tak jak każdą inną akcję.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+Gdy działa [scena](../DailyLifeWithAaps/Scenes.md), telefon odrzuca nowy cel tymczasowy, z wyjątkiem **Hipo**, a zegarek pokazuje komunikat z telefonu. Zobacz [Czego nie możesz zmienić, gdy działa scena](#scenes-locks).
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+Zegarek dostaje listę presetów z telefonu. Telefon z **AAPS** starszym niż 4.0.2 nie wysyła listy. Okno wyboru pokazuje wtedy trzy stałe presety **Posiłek**, **Ćwiczenia** i **Hipo**, bez celu i czasu trwania, i żadnego z presetów utworzonych przez Ciebie.
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ Skróty do okien aplikacji **AAPS** na zegarku. Wybierz do czterech z nich w ust
 * **Insulina**: bolus, wpisywany w jednostkach
 * **Węglowodany**: węglowodany, także przedłużone węglowodany. Przyjmowana jest też ilość **ujemna**, aż do Twojego aktualnego COB, aby poprawić wcześniej wpisane węglowodany. Usunięcie węglowodanów jest widoczne na wykresie BG na zegarku.
 * **eCarbs**: przedłużone węglowodany
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **CelTymcz.**: [okno wyboru celu tymczasowego](#WearOsSmartwatch-temp-target-picker), z presetami z telefonu i własnym celem tymczasowym. Przed **AAPS** 4.0.2 ten przycisk otwierał okno własnego celu i czasu trwania.
 * **Zmiana profilu**: zmiana profilu z procentem, przesunięciem czasu i czasem trwania
 
 ![Ustawienia kafelka Akcje: jedna pozycja na miejsce](../images/wearos/tiles/tile_settings_actions.png)
 
 Okna, które otwierają przyciski. Przesuń palcem od prawej do lewej, aby przejść do następnej strony okna, i dotknij znacznika na ostatniej stronie, aby wysłać żądanie do telefonu:
 
-| Lecz                                                                             | Insulina                                                      | Węglowodany                                                     | eCarbs                                                     | Custom temp target                                                                               | Zmiana profilu                                                             |
+| Lecz                                                                             | Insulina                                                      | Węglowodany                                                     | eCarbs                                                     | Własny cel tymczasowy                                                                            | Zmiana profilu                                                             |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
 | ![Okno leczenia, strona insuliny](../images/wearos/dialogs/dialog_treatment.png) | ![Okno insuliny](../images/wearos/dialogs/dialog_insulin.png) | ![Okno węglowodanów](../images/wearos/dialogs/dialog_carbs.png) | ![Okno eCarbs](../images/wearos/dialogs/dialog_ecarbs.png) | ![Okno celu tymczasowego, strona czasu trwania](../images/wearos/dialogs/dialog_temp_target.png) | ![Okno zmiany profilu](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ Cele tymczasowe z ustawień domyślnych w telefonie. Czas trwania i cel każdego
 * **Posiłek**: wkrótce posiłek, niższy cel, aby przy posiłku było więcej aktywnej insuliny
 * **Hipo**: wyższy cel podczas leczenia hipoglikemii
 * **Ręczne**: własny cel i czas trwania
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **Anuluj**: zatrzymuje działający cel tymczasowy
+* **Presety** {bdg-info}`AAPS 4.0.2+`: otwiera [okno wyboru celu tymczasowego](#WearOsSmartwatch-temp-target-picker) ze wszystkimi presetami z telefonu.
+* **Presety utworzone przez Ciebie w telefonie** {bdg-info}`AAPS 4.0.2+`: każdy z nich może mieć miejsce na kafelku. To miejsce pokazuje nazwę presetu i fioletowy ołówek. Gdy usuniesz preset w telefonie, jego miejsce na kafelku zostaje puste, a ustawienia kafelka pokazują dla tego miejsca **Niedostępna**.
 
 ### Kafelek Szybki kalkulator
 

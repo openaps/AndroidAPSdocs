@@ -55,32 +55,32 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 Eticheta în mijlocul lui [nicăieri](#sandbox1-in-the-middle-of-nowhere) În schimb aceasta este eticheta de la [](#sandbox1-this-is-another-test) și ar trebui să afișeze numele său
 
 Linkuri cu ancoră:
-- [how long will it take?](#preparing-how-long-will-it-take)
-- [NSClient settings in Preferences](#Preferences-nsclient).
-- [prediction lines in AAPS OVERVIEW](#aaps-screens-prediction-lines) to header level 4
-- [Screenshots](../DailyLifeWithAaps/AapsScreens.md)
-- [Screenshot main graph](#aaps-screens-main-graph) to header level 3
+- [cât va dura?](#preparing-how-long-will-it-take)
+- [Setările NSClient din Preferințe](#Preferences-nsclient).
+- [liniile de predicție din ecranul Vederea de ansamblu AAPS](#aaps-screens-prediction-lines) până la nivelul de titlu 4
+- [Capturi de ecran](../DailyLifeWithAaps/AapsScreens.md)
+- [Captură de ecran a graficului principal](#aaps-screens-main-graph) până la nivelul de titlu 3
 - [OpenAPS-features](#Open-APS-features-max-u-h-a-temp-basal-can-be-set-to)
-- [max IOB](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
-- [SMB section in this documentation](#Open-APS-features-super-micro-bolus-smb)
+- [IOB maxim](#Open-APS-features-maximum-total-iob-openaps-cant-go-over)
+- [secțiunea SMB din această documentație](#Open-APS-features-super-micro-bolus-smb)
 
 (sandbox1-version-badges)=
 ## Version badge test
 
 {added}`4.0`
 
-Text after a badge that is alone under a heading.
+Text după o insignă care este singur sub un titlu.
 
-### Changed badge
+### Insignă schimbată
 
 {changed}`4.0.2`
 
-This sentence says what changed. It is a string of its own.
+Această propoziție spune ce s-a schimbat. Este un șir propriu.
 
 ### Insigne într-o listă
 
 - Primul element, fără insignă.
-- Second item, with a badge on its own line.
+- Al doilea element, cu o insignă pe propria sa linie.
 
   {added}`3.4`
-- Third item, no badge.
+- Al treilea element, fără insignă.

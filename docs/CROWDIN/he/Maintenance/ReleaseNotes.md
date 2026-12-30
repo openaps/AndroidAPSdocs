@@ -60,7 +60,7 @@ UpdateAaps3204.md
 
 ## גרסה 4.0.2
 
-תאריך פרסום: XX-12-2026
+Release date: 29-12-2026
 
 4.0.2 משנה את האופן שבו הטלפון הראשי משתמש ב-Nightscout. יש לקרוא את [הטלפון הראשי רק מעלה נתונים ל-Nightscout](#v4changes-nightscout-upload-only) לפני העדכון.
 
@@ -74,11 +74,11 @@ UpdateAaps3204.md
 **חדש**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [פני שעון של המסך הראשי](#wearos-overview-watchface): פני שעון פשוטים שנראים כמו המסך הראשי בטלפון
+  - פני השעון הם כרטיסים עם תצוגה מקדימה במסך **Wear** בטלפון ([פני השעון ש-AAPS מתקין](#wearos-aaps-v4-watchface))
+  - רכיב חדש **מכל** ([רכיבי complications](#Watchfaces-complications))
+  - הרכיב **יעד** יכול להיות [פס צדדי](#wearos-overview-watchface-side-bars) בפני השעון של המסך הראשי, עם הזמן שנותר ליעד זמני
+- Wear OS: [בורר יעד זמני](#WearOsSmartwatch-temp-target-picker) עם כל ההגדרות המוכנות של הטלפון, גם אלה שיצרתם בעצמכם. אריח יעד זמני יכול להציג את ההגדרות המוכנות שלכם @olorinmaia
 
 **שינויים**
 
@@ -106,14 +106,14 @@ UpdateAaps3204.md
 - [הגדרות תצורה](#configuration-v4): כרטיס אחד לכל קטגוריה. הקשה על תוסף פותחת אותו, לחצן ההחלפה מחליף אותו @MilosKozak
 - הגדרות: באנר מודיע כאשר המצב הפשוט מסתיר הגדרות ([מצב פשוט](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS בודק את המספר הסידורי ואת הקושחה של המשאבה בזמן הצימוד
+  - מוצעות רק מהירויות הבולוס 1.5 יח'/דקה ו-3 יח'/דקה: במהירות גבוהה יותר המשאבה נותנת רק חלק מהבולוס. מהירות גבוהה יותר שנבחרה בעבר משתנה ל-3 יח'/דקה (#5869)
+  - בהחלפת מכל או סוללה עם סט האינפוזיה הישן יש שלב לניקוז האוויר לפני שהמשאבה חוזרת לבסיס ההדבקה (#5854)
+  - אוטומציות לפי כמות נמוכה במכל כבר לא פועלות בהפעלת האפליקציה, כל עוד הכמות עדיין לא ידועה (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - האינסולין המקסימלי לשעה וליום הוא ביחידות אינסולין, גם עם אינסולין מרוכז. לפני גרסה זו, עם U200 הפאץ' נעצר בערך כפול מזה שהוגדר
+  - אשף החלפת הפאץ' עובר לאינסולין שנבחר בשלב האינסולין, לפני התיחול
+  - פאץ' שעוצר בעצמו את מתן האינסולין במהלך ההפעלה נחשב למופעל, והמסך האחרון מציין למה הוא נעצר
 - ייצוא הגדרות באמצעות [אוטומציה](../DailyLifeWithAaps/Automations.md): הפעולה ממתינה להעלאה לענן ונכשלת כאשר מקום שנבחר נכשל @MilosKozak
 - עוזר הפרופילים: גיל מעל 18 מקבל את הפרופיל של גיל 18 (#5689) @MilosKozak
 

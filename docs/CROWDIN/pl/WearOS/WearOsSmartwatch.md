@@ -140,7 +140,7 @@ Pasek jest wypełniany, gdy źródło danych wysyła wartość z zakresem lub wa
 
 Na drugim obrazku trójkąt SMB jest samym konturem. Cel tymczasowy jest wysoki, a **Włącz SMB z wysokim tymczasowym poziomem docelowym** jest wyłączone, więc pętla nie podaje SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Gdy **Sterowanie z zegarka** jest wyłączone w telefonie, otwiera menu główne.
+Dotknięcie tego paska bocznego otwiera [okno wyboru celu tymczasowego](#WearOsSmartwatch-temp-target-picker). Gdy **Sterowanie z zegarka** jest wyłączone w telefonie, otwiera menu główne.
 
 **Ekran zawsze włączony.** Ekran zawsze włączony pokazuje godzinę i to samo koło BG, przyciemnione, z odczytem w kolorze białym. Dwa przełączniki w edytorze tarczy pokazują lub ukrywają pozostałe części: **Zawsze włączony: IOB i COB** oraz **Zawsze włączony: insulina teraz**. Oba są domyślnie włączone. Paski boczne nie są pokazywane na ekranie zawsze włączonym. Wiek odczytu rośnie sam, także gdy zegarek śpi.
 

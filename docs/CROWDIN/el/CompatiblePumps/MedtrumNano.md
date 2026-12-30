@@ -135,9 +135,9 @@
 
 Ορίστε μια λογική τιμή για τις ανάγκες σας σε ινσουλίνη.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Και τα δύο μέγιστα είναι σε μονάδες ινσουλίνης (U), και όταν χρησιμοποιείτε συμπυκνωμένη ινσουλίνη όπως η U200. Το **AAPS** τα μετατρέπει για το patch. Η υψηλότερη τιμή που μπορείτε να ορίσετε εξαρτάται από το patch και από τη συγκέντρωση: με ινσουλίνη U100, ένα patch Nano 200U δέχεται έως 40 U ανά ώρα και 180 U ανά ημέρα.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Αν χρησιμοποιείτε ινσουλίνη U200 και ορίσατε αυτές τις τιμές στο **AAPS** 4.0.1 ή παλαιότερο: το patch σταματούσε στη διπλάσια τιμή από αυτή που είχατε ορίσει. Τώρα σταματά στην τιμή που βλέπετε. Ελέγξτε ότι και οι δύο τιμές ταιριάζουν ακόμα στις ανάγκες σας.
 
 #### Σάρωση σε περίπτωση σφάλματος σύνδεσης
 
@@ -224,7 +224,7 @@ If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the
 
 #### Επιλογή ινσουλίνης
 
-Αυτό το βήμα εμφανίζεται μόνο αν έχετε ρυθμίσει περισσότερες από μία ινσουλίνες στο **AAPS**. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Αυτό το βήμα εμφανίζεται μόνο αν έχετε ρυθμίσει περισσότερες από μία ινσουλίνες στο **AAPS**. Επιλέξτε την ινσουλίνη με την οποία γεμίζετε το patch και μετά πατήστε **Επόμενο**. Αν επιλέξατε άλλη ινσουλίνη από αυτή που χρησιμοποιείται, το **AAPS** αλλάζει σε αυτήν τώρα, πριν από την πλήρωση. Αν το **AAPS** δεν μπορεί να κάνει την αλλαγή, ο οδηγός μένει σε αυτό το βήμα και ένα μήνυμα σας λέει γιατί.
 
 #### Πλήρωση του patch
 
@@ -267,7 +267,7 @@ If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the
 
 Δείχνει πόσες μονάδες έχουν μείνει στο patch. Πατήστε **OK** για να γυρίσετε στην οθόνη της αντλίας.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Αν το patch σταμάτησε μόνο του τη χορήγηση ινσουλίνης κατά την ενεργοποίηση, αυτή η οθόνη το λέει με κόκκινο χρώμα, μαζί με την αιτία, για παράδειγμα *αναστολή λόγω μέγιστης ημερήσιας δόσης*. Το patch είναι ενεργό. Βρείτε την αιτία, για παράδειγμα μια πολύ χαμηλή ρύθμιση μέγιστης ινσουλίνης, και μετά πατήστε **Επαναφορά συναγερμών** στην οθόνη της αντλίας, δείτε [Επαναφορά συναγερμών](#nano-reset-alarms).
 
 ```{tip}
 Μετά από μια νέα ενεργοποίηση, [κάντε εξαγωγή των ρυθμίσεών σας](../Maintenance/ExportImportSettings.md). Έτσι μπορείτε αργότερα να ανακτήσετε αυτή τη συνεδρία του patch, για παράδειγμα σε ένα νέο τηλέφωνο.

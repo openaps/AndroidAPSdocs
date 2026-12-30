@@ -135,9 +135,9 @@
 
 자신의 인슐린 필요량에 맞는 적절한 값으로 설정하십시오.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+두 최대값은 모두 인슐린 단위(U)이며, U200 같은 농축 인슐린을 사용할 때에도 같습니다. **AAPS**가 이 값을 패치에 맞게 변환합니다. 설정할 수 있는 가장 높은 값은 패치와 농도에 따라 다릅니다: U100 인슐린을 사용하면 Nano 200U 패치는 시간당 최대 40 U, 하루 최대 180 U까지 받습니다.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+U200 인슐린을 사용하고 이 값을 **AAPS** 4.0.1 이하에서 설정했다면: 패치는 설정한 값의 두 배에서 중지되었습니다. 이제는 화면에 보이는 값에서 중지됩니다. 두 값이 여전히 자신의 필요에 맞는지 확인하십시오.
 
 #### 연결 오류 시 검색
 
@@ -224,7 +224,7 @@ Medtrum 펌프를 사용할 때 이 설정을 바꿀 수 있지만, 안전을 �
 
 #### 인슐린 선택
 
-이 단계는 **AAPS**에 인슐린이 둘 이상 설정되어 있을 때에만 나옵니다. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+이 단계는 **AAPS**에 인슐린이 둘 이상 설정되어 있을 때에만 나옵니다. 패치에 채우는 인슐린을 선택한 다음 **다음**을 누르십시오. 사용 중인 인슐린과 다른 인슐린을 선택했다면, **AAPS**는 프라임 전인 지금 그 인슐린으로 전환합니다. **AAPS**가 전환할 수 없으면 마법사는 이 단계에 머물고, 메시지로 이유를 알려 줍니다.
 
 #### 패치 프라임
 
@@ -267,7 +267,7 @@ Medtrum 펌프를 사용할 때 이 설정을 바꿀 수 있지만, 안전을 �
 
 패치에 남은 인슐린 양(U)이 표시됩니다. **확인**을 눌러 펌프 화면으로 돌아가십시오.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+활성화 중에 패치가 스스로 인슐린 주입을 중지했다면, 이 화면에 그 사실이 이유와 함께 빨간색으로 표시됩니다. 예: *일일 최대치 중지됨*. 패치는 활성화되어 있습니다. 원인을 찾은 다음(예: 너무 낮은 최대 인슐린 설정), 펌프 화면에서 **알람 재설정**을 누르십시오. [알람 재설정](#nano-reset-alarms)을 참조하십시오.
 
 ```{tip}
 새 패치를 활성화한 후에는 [설정을 내보내십시오](../Maintenance/ExportImportSettings.md). 그러면 나중에 이 패치 세션을 복구할 수 있습니다. 예를 들어 새 휴대폰에서 필요합니다.

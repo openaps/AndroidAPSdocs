@@ -53,9 +53,9 @@ Obriu la configuració d'Equil amb **Configuració** a la targeta **Equil**, o a
 * **Alarma de bateria baixa**: us avisa quan la pila de la bomba és baixa.
 * **Alarma de reservori baix**: us avisa quan queda poca insulina al reservori.
 * **So d'alerta**: com us avisa la bomba: **Silenci**, **Només vibració**, **Només so** o **Vibració i so**.
-* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+* **Velocitat del bolus**: amb quina rapidesa s'administra un bolus: **1,5 U/min (estàndard)** o **3 U/min**. Un bolus més ràpid pot provocar més alarmes d'oclusió.
 
-  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
+  Des d'**AAPS** 4.0.2, les velocitats 6 U/min i 12 U/min ja no s'ofereixen. Les proves amb una bomba real van mostrar que la bomba només lliura una part del bolus a aquestes velocitats. Si n'havíeu triat una, **AAPS** posa ell mateix la velocitat a **3 U/min**.
 
 ![Les opcions de Velocitat del bolus a la configuració d'Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -116,7 +116,7 @@ Un cop emparellada la bomba, la pantalla de la bomba mostra aquests botons:
 * **Suspendre** / **Reprendre lliurament**: atura o torna a iniciar el lliurament d'insulina.
 * **Canviar reservori**: us guia per treure la bomba, posar un reservori nou (i, si cal, una pila nova), encebar-la i tornar-la a col·locar. El primer pas pregunta *També col·locareu un set d'infusió nou (placa base i cànula)?*
   * **Sí, set d'infusió nou**: trieu el punt d'infusió, s'enceba la cànula i **AAPS** registra un canvi d'insulina i un canvi de cànula.
-  * **No, només reservori o bateria**: la cànula no s'enceba i **AAPS** registra només un canvi d'insulina. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
+  * **No, només reservori o bateria**: la cànula no s'enceba i **AAPS** registra només un canvi d'insulina. Des d'**AAPS** 4.0.2, l'assistent té un pas **Purgar l'aire** abans que torneu a col·locar la bomba a la placa base: l'agulla de la bomba és buida després del canvi. La bomba **no** ha d'estar a la seva placa base. Premeu **Purgar l'aire** fins que hi hagi una gota d'insulina a la punta de l'agulla i després premeu **Següent**. Si ja hi ha una gota després de l'ompliment, premeu directament **Següent**.
 
   Després d'un canvi de reservori, el nivell de la pila mostra **-** fins que **AAPS** el torna a llegir de la bomba.
 

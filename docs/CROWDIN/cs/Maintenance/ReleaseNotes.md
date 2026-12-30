@@ -60,7 +60,7 @@ Verze s nadpisem jsou poslední vydání pro každou verzi Androidu (viz tabulka
 
 ## Verze 4.0.2
 
-Datum vydání: XX. 12. 2026
+Release date: 29-12-2026
 
 4.0.2 mění způsob, jakým hlavní telefon používá Nightscout. Před aktualizací si prosím přečtěte [Hlavní telefon do Nightscoutu jen nahrává](#v4changes-nightscout-upload-only).
 
@@ -74,11 +74,11 @@ Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu an
 **Novinky**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Ciferník Přehled](#wearos-overview-watchface): jednoduchý ciferník, který vypadá jako přehled v telefonu
+  - Ciferníky jsou karty s náhledem na obrazovce **Wear** v telefonu ([ciferník, který AAPS instaluje](#wearos-aaps-v4-watchface))
+  - Nová komplikace **Zásobník** ([Komplikace](#Watchfaces-complications))
+  - Komplikace **Cíl** může být [bočním pruhem](#wearos-overview-watchface-side-bars) ciferníku Přehled, se zbývajícím časem dočasného cíle
+- Wear OS: [výběr dočasného cíle](#WearOsSmartwatch-temp-target-picker) se všemi předvolbami z telefonu, i s těmi, které jste vytvořili sami. Dlaždice Dočasný cíl může ukazovat vaše vlastní předvolby @olorinmaia
 
 **Změněno**
 
@@ -106,14 +106,14 @@ Hlavní telefon už nepřebírá ošetření, dočasné cíle, změny profilu an
 - [Konfigurace](#configuration-v4): jedna karta pro každou kategorii. Klepnutí na plugin ho otevře, tlačítko pro přepnutí ho změní @MilosKozak
 - Nastavení: banner upozorní, když Zjednodušený režim skrývá nastavení ([Zjednodušený režim](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS při párování kontroluje sériové číslo a firmware pumpy
+  - Nabízejí se jen rychlosti bolusu 1,5 U/min a 3 U/min: při vyšší rychlosti podá pumpa jen část bolusu. Dříve zvolená vyšší rychlost se nastaví na 3 U/min (#5869)
+  - Výměna zásobníku nebo baterie se starým infuzním setem má krok pro odstranění vzduchu, než se pumpa vrátí na základnu (#5854)
+  - Automatizace na nízký stav zásobníku se už nespouštějí při startu aplikace, dokud stav zásobníku není známý (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Hodinové a denní maximum inzulínu je v jednotkách inzulínu, i u koncentrovaného inzulínu. S U200 se patch dříve zastavil až při dvojnásobku nastavené hodnoty
+  - Průvodce výměnou patche přepne na zvolený inzulín v kroku výběru inzulínu, ještě před plněním
+  - Patch, který během aktivace sám zastaví podávání inzulínu, se aktivuje a poslední obrazovka ukáže, proč podávání zastavil
 - Export nastavení pomocí [automatizace](../DailyLifeWithAaps/Automations.md): akce čeká na nahrání do cloudu a selže, když selže některé zvolené místo @MilosKozak
 - Pomocník s profilem: věk nad 18 let dostane profil pro věk 18 let (#5689) @MilosKozak
 

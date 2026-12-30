@@ -60,7 +60,7 @@ Versionen mit eigener Überschrift sind jeweils die letzte Version für eine And
 
 ## Version 4.0.2
 
-Erscheinungsdatum: XX.12.2026
+Release date: 29-12-2026
 
 4.0.2 ändert, wie das Haupt-Smartphone Nightscout nutzt. Bitte lies [Das Haupt-Smartphone lädt nur noch zu Nightscout hoch](#v4changes-nightscout-upload-only), bevor Du aktualisierst.
 
@@ -74,11 +74,11 @@ Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profilän
 **Neu**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Zifferblatt Übersicht](#wearos-overview-watchface): ein einfaches Watchface, das wie die Übersicht auf dem Smartphone aussieht
+  - Die Watchfaces sind Karten mit einer Vorschau auf dem Bildschirm **Wear** des Smartphones ([das Watchface, das AAPS installiert](#wearos-aaps-v4-watchface))
+  - Neue Komplikation **Reservoir** ([Komplikationen](#Watchfaces-complications))
+  - Die Komplikation **Ziel** kann ein [Seitenbalken](#wearos-overview-watchface-side-bars) des Zifferblatts Übersicht sein, mit der Restzeit eines temporären Ziels
+- Wear OS: eine [Auswahl Temporäres Ziel](#WearOsSmartwatch-temp-target-picker) mit allen Vorlagen des Smartphones, auch mit denen, die Du selbst angelegt hast. Die Kachel Temporäres Ziel kann Deine eigenen Vorlagen zeigen @olorinmaia
 
 **Geändert**
 
@@ -106,14 +106,14 @@ Das Haupt-Smartphone übernimmt keine Behandlungen, temporären Ziele, Profilän
 - [Konfiguration](#configuration-v4): eine Karte pro Kategorie. Ein Tippen auf ein Modul öffnet es, der Wechsel-Knopf ändert es @MilosKozak
 - Einstellungen: Ein Hinweis zeigt an, wenn der Einfache Modus Einstellungen ausblendet ([Einfacher Modus](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS prüft beim Koppeln die Seriennummer und die Firmware der Pumpe
+  - Nur die Bolus-Geschwindigkeiten 1,5 IE/min und 3 IE/min werden angeboten: Bei einer höheren Geschwindigkeit gibt die Pumpe nur einen Teil des Bolus ab. Eine höhere Geschwindigkeit, die vorher gewählt war, wird auf 3 IE/min gesetzt (#5869)
+  - Ein Reservoir- oder Batteriewechsel mit dem alten Infusionsset hat einen Schritt zum Entfernen der Luft, bevor die Pumpe wieder auf die Basisplatte kommt (#5854)
+  - Automatisierungen zu einem niedrigen Reservoirstand werden beim Start der App nicht mehr ausgeführt, solange der Stand noch nicht bekannt ist (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Das stündliche und das tägliche Maximum an Insulin sind in Insulineinheiten angegeben, auch bei einem konzentrierten Insulin. Mit U200 stoppte der Patch vorher erst beim doppelten Wert
+  - Der Assistent für den Patch-Wechsel wechselt beim Insulin-Schritt zum gewählten Insulin, vor dem Entlüften
+  - Ein Patch, der die Insulinabgabe während der Aktivierung von selbst stoppt, wird aktiviert, und der letzte Bildschirm zeigt, warum er gestoppt hat
 - Export der Einstellungen per [Automatisierung](../DailyLifeWithAaps/Automations.md): Die Aktion wartet auf den Cloud-Upload und schlägt fehl, wenn ein gewählter Ort fehlschlägt @MilosKozak
 - Profil-Helfer: Ein Alter über 18 bekommt das Profil für das Alter 18 (#5689) @MilosKozak
 
