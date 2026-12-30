@@ -135,9 +135,9 @@ Toto nastavenie mení maximálne množstvo inzulínu, ktoré sa môže podať za
 
 Nastavte rozumnú hodnotu podľa vašej potreby inzulínu.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Obe maximá sú v jednotkách inzulínu (U), aj keď používate koncentrovaný inzulín, napríklad U200. **AAPS** ich pre Patch prepočíta. Najvyššia hodnota, ktorú môžete nastaviť, závisí od Patchu a od koncentrácie: s inzulínom U100 prijme Patch Nano 200U najviac 40 U za hodinu a 180 U za deň.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Ak používate inzulín U200 a tieto hodnoty ste nastavili v **AAPS** 4.0.1 alebo staršom: Patch sa zastavil až pri dvojnásobku hodnoty, ktorú ste nastavili. Teraz sa zastaví pri hodnote, ktorú vidíte. Skontrolujte, či obe hodnoty stále zodpovedajú vašim potrebám.
 
 #### Vykonať skenovanie pri chybách pripojenia
 
@@ -224,7 +224,7 @@ Keď je Patch rozpoznaný a naplnený, zobrazí sa tlačidlo **Ďalej**. Ťuknit
 
 #### Výber inzulínu
 
-Tento krok sa zobrazí iba vtedy, ak máte v **AAPS** nastavený viac ako jeden inzulín. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Tento krok sa zobrazí iba vtedy, ak máte v **AAPS** nastavený viac ako jeden inzulín. Vyberte inzulín, ktorým plníte Patch, a potom ťuknite na **Ďalej**. Ak ste vybrali iný inzulín, než je ten používaný, **AAPS** naň prepne teraz, ešte pred plnením. Ak **AAPS** nemôže prepnutie vykonať, sprievodca zostane na tomto kroku a správa vám povie prečo.
 
 #### Plnenie Patchu (prime)
 
@@ -267,7 +267,7 @@ Okrem kroku **Vyhľadať pumpu** sú snímky obrazovky aktivácie vyššie zo st
 
 Ukazuje, koľko jednotiek zostáva v Patchi. Ťuknutím na **OK** sa vrátite na obrazovku pumpy.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Ak Patch počas aktivácie sám zastavil podávanie inzulínu, táto obrazovka to oznámi červenou farbou aj s dôvodom, napríklad *pozastavenie z dôvodu denného max.* Patch je aktívny. Nájdite príčinu, napríklad príliš nízke nastavenie maxima inzulínu, a potom ťuknite na **Resetovať alarmy** na obrazovke pumpy, pozrite [Resetovať alarmy](#nano-reset-alarms).
 
 ```{tip}
 Po novej aktivácii [exportujte svoje nastavenia](../Maintenance/ExportImportSettings.md). Vďaka tomu môžete túto reláciu Patchu neskôr obnoviť, napríklad v novom telefóne.
