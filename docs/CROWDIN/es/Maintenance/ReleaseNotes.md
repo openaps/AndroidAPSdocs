@@ -60,7 +60,7 @@ Las versiones con título son la última versión publicada para cada versión d
 
 ## Versión 4.0.2
 
-Fecha de lanzamiento: XX-12-2026
+Release date: 29-12-2026
 
 4.0.2 cambia la forma en que el teléfono principal usa Nightscout. Lee [El teléfono principal solo sube datos a Nightscout](#v4changes-nightscout-upload-only) antes de actualizar.
 
