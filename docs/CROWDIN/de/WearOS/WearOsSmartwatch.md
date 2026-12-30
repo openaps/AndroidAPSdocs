@@ -140,7 +140,7 @@ Der Balken ist gefüllt, wenn die Datenquelle einen Wert mit einem Bereich oder 
 
 Im zweiten Bild ist das SMB-Dreieck nur umrandet. Das temporäre Ziel ist hoch und **SMB bei hohen temporärem Zielen aktivieren** ist ausgeschaltet, deshalb gibt der Loop keinen SMB ab.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Solange **Steuerung über Wear OS** auf dem Smartphone ausgeschaltet ist, öffnet es das Hauptmenü.
+Ein Tippen auf diesen Seitenbalken öffnet die [Auswahl Temporäres Ziel](#WearOsSmartwatch-temp-target-picker). Solange **Steuerung über Wear OS** auf dem Smartphone ausgeschaltet ist, öffnet es das Hauptmenü.
 
 **Always-on-Display.** Das Always-on-Display zeigt die Uhrzeit und denselben BZ-Kreis, gedimmt, mit dem Messwert in Weiß. Zwei Schalter im Watchface-Editor blenden die anderen Teile ein oder aus: **Always-on: IOB und COB** (Always-on: IOB and COB) und **Always-on: Insulin jetzt** (Always-on: insulin now). Beide sind standardmäßig eingeschaltet. Die Seitenbalken werden auf dem Always-on-Display nicht angezeigt. Das Alter des Messwerts zählt von selbst hoch, auch während die Smartwatch schläft.
 
