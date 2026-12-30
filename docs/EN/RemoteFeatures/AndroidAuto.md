@@ -12,13 +12,34 @@ That means that:
 * Android must allow **AAPS** to show notifications and
 * As **AAPS** is an unofficial App, allow the use of "unknown sources" with Android Auto.
 
-![AAPS CGM data on Android Auto](../images/android_auto_01.png)
+![AAPS and AAPSClient messages on Android Auto](../images/android_auto_01.png)
+
+(androidauto-what-the-car-shows)=
+
+## What the car shows
+
+The message of **AAPS** has two lines:
+
+* **First line**: the glucose value with the trend arrow and the delta, then the basal rate. While a temporary basal runs, it shows the temporary basal.
+* **Second line**: IOB, COB, your target and the name of the active profile.
+
+Android Auto adds the age of the message itself, for example **Now**. Where it puts the age depends on the version of Android Auto.
+
+While a temporary target runs, the second line shows the temporary target with the time left in brackets. A temporary target without an end shows no time.
+
+![Android Auto with a temporary target: 6.6 (3h 18') on the second line](../images/android_auto_temp_target.png)
+
+The large icon tells which app sent the message. **AAPSClient** on the same phone sends its own message with its own icon, as in the pictures.
+
+**Pop-ups.** Android Auto shows a pop-up for each new message. **AAPS** waits until the loop is quiet for 10 seconds before it sends a message, so you usually get one pop-up for each new reading. It sends no message while the glucose, the basal rate, IOB, COB and the profile are the same as in the last message.
+
+**Play aloud**, **Reply** and the bell are buttons that Android Auto adds to each message. **AAPS** does nothing with a reply.
 
 (androidauto-check-that-aaps-can-show-notifications)=
 
 ## Check that AAPS can show notifications
 
-**AAPS** always shows a status notification with your current glucose, IOB and COB. This is the notification that Android Auto displays in the car. There is nothing to switch on in **AAPS**, but Android must allow **AAPS** to show notifications.
+**AAPS** always shows a status notification with your current glucose, delta, basal rate, IOB, COB and the name of the profile. This is the notification that Android Auto displays in the car, where it also has your target. There is nothing to switch on in **AAPS**, but Android must allow **AAPS** to show notifications.
 
 On your phone, open **Settings** > **Apps** > **AAPS** > **Notifications** and make sure **All AAPS notifications** is on.
 
@@ -30,7 +51,9 @@ Scroll down and make sure **Ongoing status** is on: this is the channel of the s
 
 Please check now that you see the **AAPS** status notification on the phone before you walk to your car!
 
-![AAPS notification on the phone](../images/android_auto_04.png)
+![AAPS status notification on the phone](../images/android_auto_04.png)
+
+How the notification looks depends on the phone and on the Android version. The picture is from Android 17. A Samsung phone shows the name of the profile on the first row, after the basal rate.
 
 (androidauto-allow-the-use-of-unknown-sources-with-android-auto)=
 
@@ -79,11 +102,12 @@ Tap the **number icon** on the lower right side in Android Auto in your car.
 
 ![number icon - Android Auto in car](../images/android_auto_11.png)
 
-Your CGM data will be shown as follows:
+Your CGM data will be shown as follows. For what each line means, see [What the car shows](#androidauto-what-the-car-shows).
 
-![AAPS CGM data on Android Auto](../images/android_auto_01.png)
+![AAPS and AAPSClient messages on Android Auto](../images/android_auto_01.png)
 
 (android-auto-troubleshooting)=
 
 ## Troubleshooting:
 * If you don't see the notification, check if you [allowed AAPS to show notifications](#androidauto-check-that-aaps-can-show-notifications) in Android and if [Android Auto has access rights to notifications](#androidauto-allow-the-use-of-unknown-sources-with-android-auto).
+* A new reading gives no pop-up when the values did not change since the last message. This is normal, see [What the car shows](#androidauto-what-the-car-shows).
