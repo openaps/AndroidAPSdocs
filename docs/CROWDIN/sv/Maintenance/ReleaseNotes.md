@@ -74,11 +74,11 @@ Huvudtelefonen tar inte längre emot behandlingar, tillfälliga målvärden, pro
 **Nytt**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Urtavla med översikt](#wearos-overview-watchface): en enkel urtavla som ser ut som huvudskärmen på telefonen
+  - Urtavlorna är kort med en förhandsvisning på skärmen **Klocka (Wear)** på telefonen ([urtavlan som AAPS installerar](#wearos-aaps-v4-watchface))
+  - Ny komplikation **Reservoar** ([Komplikationer](#Watchfaces-complications))
+  - Komplikationen **Mål** kan vara ett [sidofält](#wearos-overview-watchface-side-bars) på Urtavla med översikt, med återstående tid för ett tillfälligt målvärde
+- Wear OS: [Väljaren Tillfälligt målvärde](#WearOsSmartwatch-temp-target-picker) med alla telefonens förinställningar, även de som du har skapat själv. Brickan Tillfälligt målvärde kan visa dina egna förinställningar @olorinmaia
 
 **Ändrad**
 
@@ -106,14 +106,14 @@ Huvudtelefonen tar inte längre emot behandlingar, tillfälliga målvärden, pro
 - [Konfiguration](#configuration-v4): ett kort per kategori. Ett tryck på ett plugin öppnar det, bytesknappen byter det @MilosKozak
 - Inställningar: en banderoll talar om när Enkelt läge döljer inställningar ([Enkelt läge](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS kontrollerar pumpens serienummer och firmware vid parkopplingen
+  - Bara bolushastigheterna 1,5 U/min och 3 U/min erbjuds: vid en högre hastighet ger pumpen bara en del av bolusen. En högre hastighet som var vald tidigare ändras till 3 U/min (#5869)
+  - Ett reservoar- eller batteribyte med det gamla infusionssetet har ett steg för att rensa luften innan pumpen sätts tillbaka på bottenplattan (#5854)
+  - Automationer för låg reservoarnivå körs inte längre när appen startar, medan nivån ännu inte är känd (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Maximalt insulin per timme och per dag anges i insulinenheter, även med ett koncentrerat insulin. Med U200 stoppade podden tidigare först vid dubbla värdet
+  - Guiden för podbyte byter till det valda insulinet i insulinsteget, före förfyllningen
+  - En pod som själv stoppar insulintillförseln under aktiveringen blir aktiverad, och den sista skärmen visar varför den stoppade
 - Export av inställningar via [Automation](../DailyLifeWithAaps/Automations.md): åtgärden väntar på uppladdningen till molnet och misslyckas när en vald plats misslyckas @MilosKozak
 - Profilguide: en ålder över 18 får profilen för 18 år (#5689) @MilosKozak
 
