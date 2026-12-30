@@ -135,9 +135,9 @@
 
 请根据您的胰岛素需求设置合理数值。
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+两个最大值都以胰岛素单位 (U) 计，使用 U200 等浓缩胰岛素时也是如此。 **AAPS** 会为贴片换算这些数值。您可以设置的最高值取决于贴片和浓度：使用 U100 胰岛素时，Nano 200U 贴片最多接受每小时 40 U 和每天 180 U。
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+如果您使用 U200 胰岛素，并且是在 **AAPS** 4.0.1 或更早版本中设置的这些数值：当时贴片要到您所设数值的两倍才会停止。现在它会在您看到的数值处停止。请检查这两个数值是否仍然符合您的需要。
 
 #### 连接错误时扫描
 
@@ -224,7 +224,7 @@ If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the
 
 #### 选择胰岛素
 
-只有当您在 **AAPS** 中设置了不止一种胰岛素时，才会出现此步骤。 Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+只有当您在 **AAPS** 中设置了不止一种胰岛素时，才会出现此步骤。选择您填充到贴片中的胰岛素，然后点击 **下一步**。如果您选择的胰岛素与正在使用的不同，**AAPS** 会在此时、充盈之前切换到该胰岛素。如果 **AAPS** 无法切换，向导会停留在此步骤，并显示消息说明原因。
 
 #### 充盈贴片
 
@@ -267,7 +267,7 @@ If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the
 
 它显示贴片中还剩多少单位。点击 **确定** 返回泵界面。
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+如果贴片在激活过程中自己停止了胰岛素输注，此界面会用红色文字说明并给出原因，例如 *每日最高暂停时间*。贴片已激活。请找出原因，例如最大胰岛素量设置过低，然后在泵界面上点击 **重置警报**，请参阅 [重置警报](#nano-reset-alarms)。
 
 ```{tip}
 新的激活完成后，请[导出您的设置](../Maintenance/ExportImportSettings.md)。这样您以后可以恢复这次贴片会话，例如在新手机上。
