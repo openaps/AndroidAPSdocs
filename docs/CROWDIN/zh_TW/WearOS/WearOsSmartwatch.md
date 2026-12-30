@@ -140,7 +140,7 @@ Google 於 2025 年 6 月[宣布變更](https://android-developers.googleblog.co
 
 在第二張圖片中，SMB 三角形是空心，只有輪廓。臨時目標較高，而**在高臨時目標時啟用微量注射**已關閉，因此循環不會給予微量注射（SMB）。
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). 手機上的 **Wear 控制**關閉時，點按會開啟主選單。
+點按此側邊欄會開啟[臨時目標選擇器](#WearOsSmartwatch-temp-target-picker)。手機上的 **Wear 控制**關閉時，點按會開啟主選單。
 
 **永遠顯示畫面。**永遠顯示畫面會顯示時間和相同的血糖圓圈，但亮度較低，讀取值則以白色顯示。手錶錶面編輯器中的兩個開關可用來顯示或隱藏其他部分：**永遠顯示：IOB 和 COB** 以及 **永遠顯示：目前胰島素**。這兩個開關預設都已開啟。永遠顯示畫面不會顯示側邊欄。讀取值的時間會自行累加，手錶進入休眠時也一樣。
 
