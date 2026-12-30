@@ -60,7 +60,7 @@ WearOS 5, API 等級 34 (Android 14) 有[限制](#BuildingAapsWearOs-WearOS5)。
 
 ## 4.0.2 版
 
-發布日期：XX-12-2026
+Release date: 29-12-2026
 
 4.0.2 版變更了主要手機使用 Nightscout 的方式。更新前，請先閱讀[主要手機只會上傳至 Nightscout](#v4changes-nightscout-upload-only)。
 
