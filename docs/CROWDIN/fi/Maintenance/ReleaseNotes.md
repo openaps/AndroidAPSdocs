@@ -74,11 +74,11 @@ Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimu
 **Uutta**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Yleisnäkymäkellotaulu](#wearos-overview-watchface): yksinkertainen kellotaulu, joka näyttää samalta kuin puhelimen yleisnäkymä
+  - Kellotaulut ovat puhelimen **Wear**-näkymässä kortteina, joissa on esikatselu ([AAPS:n asentama kellotaulu](#wearos-aaps-v4-watchface))
+  - Uusi komplikaatio **Säiliö** ([Komplikaatiot](#Watchfaces-complications))
+  - **Tavoite**-komplikaatio voi olla Yleisnäkymäkellotaulun [sivupalkki](#wearos-overview-watchface-side-bars), jossa näkyy tilapäisen tavoitteen jäljellä oleva aika
+- Wear OS: [Tilapäinen tavoite -valitsin](#WearOsSmartwatch-temp-target-picker), jossa ovat kaikki puhelimen esiasetukset, myös itse luomasi. Tilapäinen tavoite -ruutu voi näyttää omat esiasetuksesi @olorinmaia
 
 **Muutettu**
 
@@ -106,14 +106,14 @@ Pääpuhelin ei enää ota vastaan hoitoja, tilapäisiä tavoitteita, profiilimu
 - [Kokoonpano](#configuration-v4): yksi kortti luokkaa kohden. Lisäosan napauttaminen avaa sen, vaihtopainike vaihtaa sen @MilosKozak
 - Asetukset: ilmoituspalkki kertoo, kun yksinkertainen tila piilottaa asetuksia ([Yksinkertainen tila](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS tarkistaa pumpun sarjanumeron ja laiteohjelmiston pariksi yhdistämisen yhteydessä
+  - Tarjolla ovat vain bolusnopeudet 1,5 U/min ja 3 U/min: suuremmalla nopeudella pumppu antaa vain osan boluksesta. Aiemmin valittu suurempi nopeus muutetaan arvoon 3 U/min (#5869)
+  - Kun säiliö tai paristo vaihdetaan ja vanha infuusiosetti jää käyttöön, toiminnossa on vaihe ilman poistamiseen ennen kuin pumppu laitetaan takaisin pohjalevylle (#5854)
+  - Säiliön matalaan tasoon perustuvat automaatiot eivät enää käynnisty sovelluksen käynnistyessä, kun tasoa ei vielä tiedetä (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Tunnin ja päivän enimmäisinsuliini ovat insuliiniyksikköinä, myös väkevöityä insuliinia käytettäessä. U200-insuliinilla patch pysähtyi aiemmin vasta kaksinkertaisen arvon kohdalla
+  - Patchin vaihdon ohjattu toiminto vaihtaa valittuun insuliiniin insuliinivaiheessa, ennen esitäyttöä
+  - Patch, joka pysäyttää insuliinin annostelun itse aktivoinnin aikana, aktivoidaan, ja viimeinen näyttö kertoo, miksi se pysähtyi
 - Asetusten vienti [automaatiolla](../DailyLifeWithAaps/Automations.md): toiminto odottaa pilveen lähettämistä ja epäonnistuu, jos jokin valittu paikka epäonnistuu @MilosKozak
 - Profiiliapuri: yli 18 vuoden iälle käytetään 18-vuotiaan profiilia (#5689) @MilosKozak
 
