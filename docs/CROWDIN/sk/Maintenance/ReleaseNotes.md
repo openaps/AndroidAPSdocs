@@ -74,11 +74,11 @@ Hlavný telefón už nepreberá ošetrenia, dočasné ciele, zmeny profilu ani z
 **Novinky**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Ciferník Prehľad](#wearos-overview-watchface): jednoduchý ciferník, ktorý vyzerá ako prehľad v telefóne
+  - Ciferníky sú karty s náhľadom na obrazovke **Wear** v telefóne ([ciferník, ktorý AAPS nainštaluje](#wearos-aaps-v4-watchface))
+  - Nová komplikácia **Zásobník** ([Komplikácie](#Watchfaces-complications))
+  - Komplikácia **Cieľ** môže byť [bočným pruhom](#wearos-overview-watchface-side-bars) ciferníka Prehľad, so zostávajúcim časom dočasného cieľa
+- Wear OS: [výber dočasného cieľa](#WearOsSmartwatch-temp-target-picker) so všetkými predvoľbami z telefónu, aj s tými, ktoré ste vytvorili sami. Dlaždica Dočasný cieľ môže zobrazovať vaše vlastné predvoľby @olorinmaia
 
 **Zmenené**
 
@@ -106,14 +106,14 @@ Hlavný telefón už nepreberá ošetrenia, dočasné ciele, zmeny profilu ani z
 - [Konfigurácia](#configuration-v4): jedna karta pre každú kategóriu. Ťuknutie na plugin ho otvorí, tlačidlo na prepnutie ho zmení @MilosKozak
 - Nastavenia: banner upozorní, keď Jednoduchý mód skrýva nastavenia ([Jednoduchý mód](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS pri párovaní kontroluje sériové číslo a firmvér pumpy
+  - Ponúkajú sa iba rýchlosti bolusu 1,5 U/min a 3 U/min: pri vyššej rýchlosti podá pumpa iba časť bolusu. Vyššia rýchlosť zvolená v minulosti sa nastaví na 3 U/min (#5869)
+  - Výmena zásobníka alebo batérie so starým infúznym setom má krok na odstránenie vzduchu, skôr než sa pumpa vráti na základňu (#5854)
+  - Automatizácie na nízky stav zásobníka sa už nespúšťajú pri štarte aplikácie, kým stav zásobníka ešte nie je známy (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Hodinové a denné maximum inzulínu je v jednotkách inzulínu, aj pri koncentrovanom inzulíne. S U200 sa Patch predtým zastavil až pri dvojnásobku nastavenej hodnoty
+  - Sprievodca výmenou Patchu prepne na zvolený inzulín v kroku výberu inzulínu, ešte pred plnením
+  - Patch, ktorý počas aktivácie sám zastaví podávanie inzulínu, sa aktivuje a posledná obrazovka ukáže, prečo podávanie zastavil
 - Export nastavení pomocou [automatizácie](../DailyLifeWithAaps/Automations.md): akcia čaká na nahranie do cloudu a zlyhá, keď zlyhá niektoré zvolené miesto @MilosKozak
 - Pomocník s profilom: vek nad 18 rokov dostane profil pre vek 18 rokov (#5689) @MilosKozak
 
