@@ -205,8 +205,8 @@ AAPS 提供以下錶盤資訊。「開啟項目」是指將 **錶盤資訊點擊
 
 * **基礎率**（`SHORT TEXT`，開啟 *選單*）：目前的基礎率。
 * **基礎率與活性胰島素**（`SHORT TEXT`，開啟 *選單*）：第一行顯示活性胰島素，第二行顯示基礎率。
-* **BR & Target** (`SHORT TEXT`, opens *Temp Target picker*): the target on the first line, with the time left when a temporary target runs, and the basal rate on the second.
-* **Target** (`RANGED VALUE` / `SHORT TEXT`, opens *Temp Target picker*): the target on the first line and, while a temporary target runs, its time left on the second. {bdg-info}`AAPS 4.0.2+` 以儀表顯示時，也會顯示臨時目標還剩多少時間。儀表在開始時為滿格，結束時為空。沒有臨時目標時，儀表為空。請參閱總覽錶盤的[側邊欄](#wearos-overview-watchface-side-bars)。
+* **基礎率與目標**（`SHORT TEXT`，開啟 *臨時目標選擇器*）：第一行顯示目標，有臨時目標執行時也顯示剩餘時間；第二行顯示基礎率。
+* **目標**（`RANGED VALUE` / `SHORT TEXT`，開啟 *臨時目標選擇器*）：第一行顯示目標；臨時目標執行期間，第二行顯示其剩餘時間。 {bdg-info}`AAPS 4.0.2+` 以儀表顯示時，也會顯示臨時目標還剩多少時間。儀表在開始時為滿格，結束時為空。沒有臨時目標時，儀表為空。請參閱總覽錶盤的[側邊欄](#wearos-overview-watchface-side-bars)。
 * **基礎率、活性碳水化合物與活性胰島素**（`SHORT TEXT`，開啟 *選單*）：第一行顯示基礎率，第二行顯示活性碳水化合物和活性胰島素。
 
 **循環和手機**
@@ -221,24 +221,24 @@ AAPS 提供以下錶盤資訊。「開啟項目」是指將 **錶盤資訊點擊
 
 (WearOsSmartwatch-temp-target-picker)=
 
-### Temp Target picker
+### 臨時目標選擇器
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` **臨時目標**選擇器是一份清單，列出您可以啟動的臨時目標。點按**基礎率與目標**或**目標**複雜功能即可開啟。點按主選單中的**臨時目標**、動作資訊方塊上的**臨時目標**，以及臨時目標資訊方塊上的**預設**，也可以開啟。在 4.0.2 之前，這些項目開啟的是自訂臨時目標的對話框。
 
-| 臨時目標執行中                                                                                                                       | Presets you made on the phone                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| ![Temp Target picker with the running temporary target, Cancel and the first preset](../images/wearos/temp_target_picker.png) | ![Temp Target picker with two presets of the user and Custom temp target](../images/wearos/temp_target_picker_own_presets.png) |
+| 臨時目標執行中                                                                  | 您在手機上建立的預設值                                                                        |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| ![臨時目標選擇器，顯示執行中的臨時目標、取消和第一個預設值](../images/wearos/temp_target_picker.png) | ![臨時目標選擇器，顯示使用者的兩個預設值和自訂臨時目標](../images/wearos/temp_target_picker_own_presets.png) |
 
-* **The top** shows the target in use now, with its unit. For a temporary target with an end it also shows the time left. A scene icon beside the time means that the active [scene](#scenes-from-watch) set the target.
-* **Cancel** stops the running temporary target. It is shown only while a temporary target runs.
-* **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
-* **Custom temp target** opens the dialog where you set the duration and the target yourself.
+* **頂端**顯示目前使用的目標及其單位。如果臨時目標有結束時間，也會顯示剩餘時間。時間旁的場景圖示表示此目標是由執行中的[場景](#scenes-from-watch)設定的。
+* **取消**會停止執行中的臨時目標。只有在臨時目標執行期間才會顯示。
+* **手機上的預設值**，順序與手機上相同。**即將用餐**、**活動**和**低血糖**排在最前面，接著是您自行建立的預設值，帶有紫色鉛筆圖示。每個預設值都會顯示其目標和持續時間。若要新增或變更預設值，請參閱[設定及管理臨時目標](#TempTargets-manage-v4)。
+* **自訂臨時目標**會開啟對話框，讓您自行設定持續時間和目標。
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+點按某一列會將要求傳送至手機。請在手錶上確認，與其他所有動作一樣。
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+[場景](../DailyLifeWithAaps/Scenes.md)執行期間，手機會拒絕新的臨時目標，但**低血糖**除外，手錶會顯示手機的訊息。請參閱[場景執行期間無法變更的項目](#scenes-locks)。
 
-The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
+手錶會從手機取得預設值清單。如果手機上的 **AAPS** 版本早於 4.0.2，就不會傳送清單。此時選擇器只會顯示三個固定的預設值**即將用餐**、**活動**和**低血糖**，不顯示目標和持續時間，也不顯示您建立的任何預設值。
 
 (WearOsSmartwatch-complication-settings)=
 
@@ -304,14 +304,14 @@ The watch gets the list of presets from the phone. A phone with an **AAPS** olde
 * **胰島素**：輸入注射劑量，單位為 U
 * **碳水化合物**：輸入碳水化合物，也可輸入延伸碳水化合物。您可以輸入**負數**，最多可扣除目前的 COB，用來修正先前輸入的碳水化合物。手錶的血糖圖表會顯示扣除的碳水化合物。
 * **eCarbs**：延伸碳水化合物
-* **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
+* **臨時目標**：[臨時目標選擇器](#WearOsSmartwatch-temp-target-picker)，包含手機上的預設值和自訂臨時目標。在 **AAPS** 4.0.2 之前，它開啟的是自訂目標和持續時間的對話框。
 * **切換設定檔**：切換設定檔，可設定百分比、時間偏移和持續時間
 
 ![動作資訊方塊設定：每個位置一個項目](../images/wearos/tiles/tile_settings_actions.png)
 
 點選按鈕後開啟的對話框。在對話框中由右向左滑動可前往下一頁，並在最後一頁點選勾選符號，將要求傳送至手機：
 
-| 治療                                                            | 胰島素                                                     | 碳水化合物                                                   | eCarbs                                                    | Custom temp target                                                 | 設定檔切換                                                           |
+| 治療                                                            | 胰島素                                                     | 碳水化合物                                                   | eCarbs                                                    | 自訂臨時目標                                                             | 設定檔切換                                                           |
 | ------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- |
 | ![治療對話框，胰島素頁面](../images/wearos/dialogs/dialog_treatment.png) | ![胰島素對話方塊](../images/wearos/dialogs/dialog_insulin.png) | ![碳水化合物對話方塊](../images/wearos/dialogs/dialog_carbs.png) | ![eCarbs 對話框](../images/wearos/dialogs/dialog_ecarbs.png) | ![臨時目標對話框，持續時間頁面](../images/wearos/dialogs/dialog_temp_target.png) | ![切換設定檔對話框](../images/wearos/dialogs/dialog_profile_switch.png) |
 
@@ -329,9 +329,9 @@ The watch gets the list of presets from the phone. A phone with an **AAPS** olde
 * **進食**：即將用餐時使用；設定較低的目標，讓用餐時體內有較多胰島素
 * **低血糖**：處理低血糖時使用較高的目標
 * **手動**：自訂目標和持續時間
-* **Cancel**: stops the running temporary target
-* **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
-* **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
+* **取消**：停止執行中的臨時目標
+* **預設** {bdg-info}`AAPS 4.0.2+`：開啟[臨時目標選擇器](#WearOsSmartwatch-temp-target-picker)，其中有手機上的所有預設值。
+* **您在手機上建立的預設值** {bdg-info}`AAPS 4.0.2+`：每個預設值都可以在資訊方塊上佔一個位置。該位置會顯示預設值的名稱和紫色鉛筆圖示。如果您在手機上刪除某個預設值，它在資訊方塊上的位置會變成空白，而資訊方塊設定中該位置會顯示**無法使用**。
 
 ### 快速嚮導資訊方塊
 
