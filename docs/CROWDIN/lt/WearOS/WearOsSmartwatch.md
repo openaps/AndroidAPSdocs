@@ -140,7 +140,7 @@ Juosta užpildoma, kai duomenų šaltinis siunčia reikšmę su intervalu arba s
 
 Antrame paveikslėlyje SMB trikampis yra tuščiaviduris. Laikinas tikslas aukštas, o **Naudoti SMB esant aukštesniam laikinam gliukozės tikslui** išjungta, todėl ciklas nesuleidžia SMB.
 
-A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker). Kol telefone išjungta **Valdymas per Wear**, atidaromas pagrindinis meniu.
+Bakstelėjus šią šoninę juostą, atidaromas [Pasirinkimų sąrašas Laikinas tikslas](#WearOsSmartwatch-temp-target-picker). Kol telefone išjungta **Valdymas per Wear**, atidaromas pagrindinis meniu.
 
 **Visada įjungtas ekranas.** Visada įjungtame ekrane rodomas laikas ir tas pats KG apskritimas, tik blankesnis, o rodmuo – baltas. Du jungikliai ciferblato redaktoriuje rodo arba slepia kitas dalis: **Visada įjungtas ekranas: AIO ir AAO** ir **Visada įjungtas ekranas: insulinas dabar**. Pagal numatytuosius nustatymus abu įjungti. Šoninės juostos visada įjungtame ekrane nerodomos. Rodmens amžius skaičiuojamas pats, taip pat ir tada, kai laikrodis miega.
 
