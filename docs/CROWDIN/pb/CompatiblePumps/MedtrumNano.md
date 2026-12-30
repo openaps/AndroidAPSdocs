@@ -135,9 +135,9 @@ Esta configuração muda a quantidade máxima de insulina que pode ser aplicada 
 
 Defina um valor razoável para a sua necessidade de insulina.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Os dois máximos estão em unidades de insulina (U), também quando você usa uma insulina concentrada como a U200. O **AAPS** converte esses valores para o patch. O valor mais alto que você pode definir depende do patch e da concentração: com insulina U100, um patch Nano 200U aceita até 40 U por hora e 180 U por dia.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Se você usa insulina U200 e definiu estes valores no **AAPS** 4.0.1 ou mais antigo: o patch parava no dobro do valor que você tinha definido. Agora ele para no valor que você vê. Confira se os dois valores ainda atendem às suas necessidades.
 
 #### Buscar em caso de erro de conexão
 
@@ -224,7 +224,7 @@ Quando o patch for detectado e preenchido, o botão **Próximo** aparece. Toque 
 
 #### Selecionar insulina
 
-Este passo só aparece se você tiver mais de uma insulina configurada no **AAPS**. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Este passo só aparece se você tiver mais de uma insulina configurada no **AAPS**. Selecione a insulina com a qual você está preenchendo o patch e toque em **Seguinte**. Se você escolheu uma insulina diferente da que está em uso, o **AAPS** muda para ela agora, antes da purga. Se o **AAPS** não conseguir fazer a mudança, o assistente fica neste passo e uma mensagem diz o motivo.
 
 #### Purgar o patch
 
@@ -267,7 +267,7 @@ Exceto por **Encontrar bomba**, as capturas de tela da ativação acima são de 
 
 Ela mostra quantas unidades restam no patch. Toque em **OK** para voltar à tela da bomba.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Se o patch parou sozinho a administração de insulina durante a ativação, esta tela informa isso em vermelho, com o motivo, por exemplo *Suspensão por limite máximo diário*. O patch está ativo. Procure a causa, por exemplo uma configuração de insulina máxima baixa demais, e toque em **Redefinir alarmes** na tela da bomba, veja [Redefinir alarmes](#nano-reset-alarms).
 
 ```{tip}
 Depois de uma nova ativação, [exporte as suas configurações](../Maintenance/ExportImportSettings.md). Isso permite recuperar esta sessão do patch depois, por exemplo, em um telefone novo.
