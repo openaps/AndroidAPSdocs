@@ -140,7 +140,7 @@ Je kunt een tijdelijk streefdoel ook instellen zonder dit scherm te openen:
 
 - met de **TT-schakelaars in het venster Koolhydraten** — zie [hieronder](#TempTargets-carbs-dialog),
 - met een **knop voor een voorinstelling in de [QuickLaunch-werkbalk](QuickLaunch.md)** — de categorie *Voorinstellingen tijdelijke streefwaarden* in *Configureer QuickLaunch* biedt voor elke voorinstelling een knop die met één tik werkt,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- vanaf een **Wear OS-horloge**: de [Keuzelijst Tijdelijk streefdoel](#WearOsSmartwatch-temp-target-picker) toont al je voorinstellingen, en de [tegel Tijdelijk Streefdoel](#WearOsSmartwatch-wear-os-tiles) heeft knoppen voor de voorinstellingen die je het meest gebruikt,
 - vanaf een gekoppelde **client** — zie [Master ↔ Client besturing](../RemoteFeatures/ClientMasterControl.md),
 - als onderdeel van een **[scène](Scenes.md)** (de actie *Tijdelijk streefdoel*), of
 - vanuit een regel in **Automatisering** (*Start tijdelijk doel* / *Stop tijdelijk doel*).
