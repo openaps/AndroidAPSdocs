@@ -74,11 +74,11 @@ Release date: 29-12-2026
 **Ново**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Циферблат с общ преглед](#wearos-overview-watchface): прост циферблат, който изглежда като главния екран на телефона
+  - Циферблатите са карти с картинка за преглед на екрана **Wear** на телефона ([циферблатът, който AAPS инсталира](#wearos-aaps-v4-watchface))
+  - Ново усложнение **Резервоар** ([Усложнения](#Watchfaces-complications))
+  - Усложнението **Цел** може да бъде [странична лента](#wearos-overview-watchface-side-bars) на циферблата с общ преглед, с оставащото време на временната цел
+- Wear OS: [избор на временна цел](#WearOsSmartwatch-temp-target-picker) с всички шаблони от телефона, също и тези, които сте създали сами. Тайлът „Временна цел“ може да показва ваши собствени шаблони @olorinmaia
 
 **Променено**
 
@@ -106,14 +106,14 @@ Release date: 29-12-2026
 - [Конфигурация](#configuration-v4): по една карта за всяка категория. Докосване на плъгин го отваря, бутонът за смяна го сменя @MilosKozak
 - Настройки: лента съобщава, когато Опростеният режим скрива настройки ([Опростен режим](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS проверява серийния номер и фърмуера на помпата при свързването
+  - Предлагат се само скоростите на болус 1,5 Ед/мин и 3 Ед/мин: при по-висока скорост помпата подава само част от болуса. По-висока скорост, избрана преди, се променя на 3 Ед/мин (#5869)
+  - Смяната на резервоар или батерия със стария инфузионен сет има стъпка за изкарване на въздуха, преди помпата да се върне на основата (#5854)
+  - Автоматизациите за ниско ниво на резервоара вече не се изпълняват при стартиране на приложението, докато нивото още не е известно (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Максималният инсулин за час и за ден е в единици инсулин, също и при концентриран инсулин. С U200 пачът преди спираше чак при два пъти по-голяма стойност от зададената
+  - Съветникът за смяна на пача превключва на избрания инсулин на стъпката за инсулин, преди пълненето (prime)
+  - Пач, който сам спре подаването на инсулин по време на активирането, се активира и последният екран показва защо е спрял
 - Експорт на настройките чрез [Автоматизация](../DailyLifeWithAaps/Automations.md): действието изчаква качването в облака и се проваля, когато избрано място се провали @MilosKozak
 - Профил съветник: при възраст над 18 години се използва профилът за 18 години (#5689) @MilosKozak
 
