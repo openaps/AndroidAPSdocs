@@ -74,11 +74,11 @@ El teléfono principal ya no toma tratamientos, objetivos temporales, cambios de
 **Novedades**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Esfera de reloj de resumen](#wearos-overview-watchface): una esfera sencilla que se parece a la pantalla principal del teléfono
+  - Las esferas son tarjetas con una vista previa en la pantalla **Reloj** del teléfono ([la esfera que instala AAPS](#wearos-aaps-v4-watchface))
+  - Nueva complicación **Reservorio** ([Complicaciones](#Watchfaces-complications))
+  - La complicación **Objetivo** puede ser una [barra lateral](#wearos-overview-watchface-side-bars) de la Esfera de reloj de resumen, con el tiempo que queda de un objetivo temporal
+- Wear OS: un [selector de objetivo temporal](#WearOsSmartwatch-temp-target-picker) con todos los preajustes del teléfono, también los que has creado tú. El mosaico Objetivo temporal puede mostrar tus propios preajustes @olorinmaia
 
 **Modificado**
 
@@ -106,14 +106,14 @@ El teléfono principal ya no toma tratamientos, objetivos temporales, cambios de
 - [Configuración](#configuration-v4): una tarjeta por categoría. Un toque en un complemento lo abre, y el botón de cambio lo cambia @MilosKozak
 - Ajustes: un banner avisa cuando el Modo sencillo oculta ajustes ([Modo sencillo](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS comprueba el número de serie y el firmware de la bomba al emparejarla
+  - Solo se ofrecen las velocidades del bolo 1,5 U/min y 3 U/min: a una velocidad más rápida, la bomba da solo una parte del bolo. Una velocidad más rápida elegida antes se cambia a 3 U/min (#5869)
+  - Un cambio de reservorio o de batería con el equipo de infusión antiguo tiene un paso para purgar el aire antes de volver a colocar la bomba en la placa base (#5854)
+  - Las automatizaciones por nivel bajo del reservorio ya no se ejecutan al iniciar la app, mientras aún no se conoce el nivel (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - La insulina máxima por hora y la insulina máxima diaria están en unidades de insulina, también con una insulina concentrada. Antes, con U200, el parche se paraba al doble del valor
+  - El asistente de cambio de parche cambia a la insulina elegida en el paso de la insulina, antes del purgado
+  - Un parche que para por sí solo la administración de insulina durante la activación queda activado, y la última pantalla dice por qué se ha parado
 - Exportación de ajustes con [Automatización](../DailyLifeWithAaps/Automations.md): la acción espera a la subida a la nube y falla cuando falla uno de los sitios elegidos @MilosKozak
 - Ayudante de perfil: una edad de más de 18 años recibe el perfil de 18 años (#5689) @MilosKozak
 
