@@ -53,9 +53,9 @@ Abra as definições da Equil com **Definições** no cartão **Equil**, ou com 
 * **Alarme de bateria fraca**: avisa quando a bateria da bomba está fraca.
 * **Alarme de reservatório baixo**: avisa quando há pouca insulina no reservatório.
 * **Som de alerta**: como a bomba o avisa: **Silêncio**, **Só vibração**, **Só som** ou **Vibração e som**.
-* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+* **Velocidade do bólus**: a rapidez com que um bólus é administrado: **1,5 U/min (padrão)** ou **3 U/min**. Um bólus mais rápido pode causar mais alarmes de oclusão.
 
-  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
+  A partir do **AAPS** 4.0.2, as velocidades 6 U/min e 12 U/min já não são oferecidas. Testes numa bomba real mostraram que, a estas velocidades, a bomba administra apenas uma parte do bólus. Se tinha escolhido uma delas, o **AAPS** muda sozinho a velocidade para **3 U/min**.
 
 ![As opções de Velocidade do bólus nas definições da Equil](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -116,7 +116,7 @@ Depois de a bomba estar emparelhada, o ecrã da bomba mostra estes botões:
 * **Suspender** / **Retomar administração**: para ou reinicia a administração de insulina.
 * **Mudar reservatório**: guia-o para retirar a bomba, colocar um novo reservatório (e, se for preciso, uma nova bateria), purgar e voltar a colocá-la. O primeiro passo pergunta *Vai também colocar um novo conjunto de infusão (placa base e cânula)?*
   * **Sim, novo conjunto de infusão**: escolhe o local, a cânula é purgada e o **AAPS** regista uma mudança de insulina e uma mudança de cânula.
-  * **Não, só o reservatório ou a bateria**: a cânula não é purgada e o **AAPS** regista apenas uma mudança de insulina. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
+  * **Não, só o reservatório ou a bateria**: a cânula não é purgada e o **AAPS** regista apenas uma mudança de insulina. A partir do **AAPS** 4.0.2, o assistente tem um passo **Purgar ar** antes de voltar a colocar a bomba na placa base: a agulha da bomba está vazia depois da mudança. A bomba **não** pode estar na placa base. Prima **Purgar ar** até aparecer uma gota de insulina na ponta da agulha e depois prima **Seguinte**. Se já houver uma gota depois do enchimento, prima diretamente **Seguinte**.
 
   Depois de uma mudança de reservatório, o nível da bateria mostra **-** até o **AAPS** o ler de novo da bomba.
 
