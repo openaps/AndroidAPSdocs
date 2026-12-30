@@ -140,7 +140,7 @@ Cel tymczasowy możesz też ustawić bez otwierania tego ekranu:
 
 - **przełącznikami TT w oknie Węglowodany** — zobacz [poniżej](#TempTargets-carbs-dialog),
 - **przyciskiem presetu na [pasku QuickLaunch](QuickLaunch.md)** — kategoria *Ustawienia wstępne celów tymczasowych* w *Konfiguracja szybkich akcji* daje przycisk do szybkiego użycia dla każdego z Twoich presetów,
-- from a **Wear OS watch**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) lists all your presets, and the [Temp Target tile](#WearOsSmartwatch-wear-os-tiles) has buttons for the ones you use most,
+- z **zegarka Wear OS**: [okno wyboru celu tymczasowego](#WearOsSmartwatch-temp-target-picker) pokazuje wszystkie Twoje presety, a [kafelek Cel tymczasowy](#WearOsSmartwatch-wear-os-tiles) ma przyciski dla tych, których używasz najczęściej,
 - ze sparowanego **urządzenia opiekuna** — zobacz [Sterowanie Master ↔ Client](../RemoteFeatures/ClientMasterControl.md),
 - jako część **[sceny](Scenes.md)** (akcja *Cel tymczasowy*) lub
 - z reguły **Automatyzacji** (*Rozpocznij cel tymczasowy* / *Zatrzymaj cel tymczasowy*).
