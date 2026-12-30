@@ -74,11 +74,11 @@ Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian
 **Nowości**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Tarcza z przeglądem](#wearos-overview-watchface): prosta tarcza, która wygląda jak ekran główny na telefonie
+  - Tarcze są kartami z podglądem na ekranie **Wear** w telefonie ([tarcza instalowana przez AAPS](#wearos-aaps-v4-watchface))
+  - Nowa komplikacja **Zbiornik** ([Komplikacje](#Watchfaces-complications))
+  - Komplikacja **Cel** może być [paskiem bocznym](#wearos-overview-watchface-side-bars) Tarczy z przeglądem, z pozostałym czasem celu tymczasowego
+- Wear OS: [okno wyboru celu tymczasowego](#WearOsSmartwatch-temp-target-picker) ze wszystkimi presetami z telefonu, także tymi utworzonymi przez Ciebie. Kafelek Cel tymczasowy może pokazywać Twoje własne presety @olorinmaia
 
 **Zmieniono**
 
@@ -106,14 +106,14 @@ Główny telefon nie przyjmuje już wpisów leczenia, celów tymczasowych, zmian
 - [Konfiguracja](#configuration-v4): jedna karta na kategorię. Dotknięcie wtyczki ją otwiera, przycisk zamiany ją zmienia @MilosKozak
 - Ustawienia: baner informuje, kiedy Tryb uproszczony ukrywa ustawienia ([Tryb uproszczony](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS sprawdza numer seryjny i firmware pompy podczas parowania
+  - Dostępne są tylko szybkości podawania bolusa 1,5 U/min i 3 U/min: przy większej szybkości pompa podaje tylko część bolusa. Większa szybkość wybrana wcześniej jest ustawiana na 3 U/min (#5869)
+  - Zmiana zbiornika lub baterii ze starym zestawem infuzyjnym ma krok usuwania powietrza, zanim pompa wróci na podstawkę (#5854)
+  - Automatyzacje dla niskiego poziomu zbiornika nie uruchamiają się już przy starcie aplikacji, gdy poziom nie jest jeszcze znany (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Godzinowe i dzienne maksimum insuliny są w jednostkach insuliny, także przy insulinie o większym stężeniu. Z U200 patch zatrzymywał się wcześniej dopiero przy dwukrotności ustawionej wartości
+  - Kreator zmiany patcha przełącza na wybraną insulinę w kroku wyboru insuliny, przed napełnianiem
+  - Patch, który podczas aktywacji sam zatrzyma podawanie insuliny, zostaje aktywowany, a ostatni ekran informuje, dlaczego je zatrzymał
 - Eksport ustawień przez [Automatyzację](../DailyLifeWithAaps/Automations.md): akcja czeka na wysłanie do chmury i kończy się błędem, gdy wybrane miejsce zawiedzie @MilosKozak
 - Pomocnik profilu: wiek powyżej 18 lat dostaje profil dla wieku 18 lat (#5689) @MilosKozak
 
