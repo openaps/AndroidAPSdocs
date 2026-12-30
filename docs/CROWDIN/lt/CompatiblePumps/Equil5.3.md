@@ -53,9 +53,9 @@ Equil nustatymus atidarykite mygtuku **Parametrai** **Equil** kortelėje arba kr
 * **Senkančios baterijos aliarmas**: įspėja, kai pompos baterija senka.
 * **Mažo insulino likučio aliarmas**: įspėja, kai rezervuare lieka mažai insulino.
 * **Perspėjimo tonas**: kaip pompa jus perspėja: **Nutildyti**, **Tik vibravimas**, **Tik garsas** arba **Vibracija ir garsas**.
-* **Bolus speed**: how fast a bolus is given: **1.5 U/min (standard)** or **3 U/min**. A faster bolus may give more occlusion alarms.
+* **Boluso greitis**: kaip greitai suleidžiamas bolusas: **1,5 V/min (standartinis)** arba **3 V/min**. Greitesnis bolusas gali sukelti daugiau užsikimšimo aliarmų.
 
-  From **AAPS** 4.0.2, the speeds 6 U/min and 12 U/min are no longer offered. Tests on a real pump showed that the pump gives only a part of the bolus at these speeds. If you had chosen one of them, **AAPS** sets the speed to **3 U/min** by itself.
+  Nuo **AAPS** 4.0.2 versijos 6 V/min ir 12 V/min greičiai nebesiūlomi. Bandymai su tikra pompa parodė, kad tokiu greičiu pompa suleidžia tik dalį boluso. Jei buvote pasirinkę vieną iš jų, **AAPS** pati nustato **3 V/min** greitį.
 
 ![Boluso greičio pasirinkimai Equil nustatymuose](../images/v4/Pumps/equil_bolus_speed.png)
 
@@ -116,7 +116,7 @@ Kai pompa susieta, pompos ekrane rodomi šie mygtukai:
 * **Sustabdyti** / **Atnaujinti suleidimą**: sustabdo arba vėl paleidžia insulino tiekimą.
 * **Rezervuaro keitimas**: padeda atjungti pompą, įdėti naują rezervuarą (ir, jei reikia, naują bateriją), užpildyti ir vėl ją pritvirtinti. Pirmame žingsnyje klausiama *Ar taip pat naudosite naują infuzijos rinkinį (pagrindą ir kaniulę)?*
   * **Taip, naują infuzijos rinkinį**: pasirenkate vietą, kaniulė užpildoma, o **AAPS** įrašo insulino keitimą ir kaniulės keitimą.
-  * **Ne, tik rezervuarą arba bateriją**: kaniulė neužpildoma, o **AAPS** įrašo tik insulino keitimą. From **AAPS** 4.0.2, the wizard has a **Purge air** step before you put the pump back on the base plate: the needle of the pump is empty after the change. The pump must **not** be on its base plate. Press **Purge air** until there is a drop of insulin on the needle tip, then press **Next**. If there is already a drop after the fill, press **Next** directly.
+  * **Ne, tik rezervuarą arba bateriją**: kaniulė neužpildoma, o **AAPS** įrašo tik insulino keitimą. Nuo **AAPS** 4.0.2 versijos vedlyje yra žingsnis **Išleisti orą**, prieš dedant pompą atgal ant pagrindo: po keitimo pompos adata yra tuščia. Pompa **neturi** būti ant savo pagrindo. Spauskite **Išleisti orą**, kol ant adatos galiuko atsiras insulino lašas, tada spauskite **Toliau**. Jei po pildymo lašas jau yra, iš karto spauskite **Toliau**.
 
   Po rezervuaro keitimo baterijos lygis rodomas kaip **-**, kol **AAPS** vėl jį nuskaito iš pompos.
 
