@@ -60,7 +60,7 @@ Versionen mit eigener Überschrift sind jeweils die letzte Version für eine And
 
 ## Version 4.0.2
 
-Erscheinungsdatum: XX.12.2026
+Release date: 29-12-2026
 
 4.0.2 ändert, wie das Haupt-Smartphone Nightscout nutzt. Bitte lies [Das Haupt-Smartphone lädt nur noch zu Nightscout hoch](#v4changes-nightscout-upload-only), bevor Du aktualisierst.
 
