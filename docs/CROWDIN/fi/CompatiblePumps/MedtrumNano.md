@@ -135,9 +135,9 @@ Tämä asetus muuttaa insuliinin enimmäismäärää, joka voidaan annostella yh
 
 Aseta tähän järkevä arvo insuliinintarpeesi mukaan.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Molemmat enimmäisarvot ovat insuliiniyksikköinä (U), myös silloin, kun käytät väkevöityä insuliinia, kuten U200. **AAPS** muuntaa ne patchia varten. Suurin arvo, jonka voit asettaa, riippuu patchista ja pitoisuudesta: U100-insuliinilla Nano 200U -patch hyväksyy enintään 40 U tunnissa ja 180 U päivässä.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Jos käytät U200-insuliinia ja asetit nämä arvot **AAPS**-versiossa 4.0.1 tai vanhemmassa: patch pysähtyi vasta, kun määrä oli kaksinkertainen asettamaasi arvoon verrattuna. Nyt se pysähtyy näkemäsi arvon kohdalla. Tarkista, että molemmat arvot sopivat edelleen tarpeisiisi.
 
 #### Etsi pumppua yhteysvirheen jälkeen
 
@@ -224,7 +224,7 @@ Kun patch on tunnistettu ja täytetty, **Seuraava**-painike tulee näkyviin. Nap
 
 #### Insuliinin valinta
 
-Tämä vaihe näkyy vain, jos olet määrittänyt **AAPS**:ään useamman kuin yhden insuliinin. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Tämä vaihe näkyy vain, jos olet määrittänyt **AAPS**:ään useamman kuin yhden insuliinin. Valitse insuliini, jolla täytät patchin, ja napauta sitten **Seuraava**. Jos valitsit muun kuin käytössä olevan insuliinin, **AAPS** vaihtaa siihen nyt, ennen esitäyttöä. Jos **AAPS** ei voi tehdä vaihtoa, ohjattu toiminto pysyy tässä vaiheessa ja viesti kertoo syyn.
 
 #### Patchin esitäyttö
 
@@ -267,7 +267,7 @@ Lukuun ottamatta **Etsi pumppu** -vaihetta yllä olevat aktivoinnin kuvakaappauk
 
 Siinä näkyy, montako yksikköä patchissa on jäljellä. Palaa pumppunäkymään napauttamalla **OK**.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Jos patch pysäytti insuliinin annostelun itse aktivoinnin aikana, tämä näyttö kertoo sen punaisella ja näyttää syyn, esimerkiksi *keskeytetty: päivän enimmäismäärä ylittyi*. Patch on aktiivinen. Etsi syy, esimerkiksi liian matala insuliinin enimmäismäärän asetus, ja napauta sitten pumppunäkymässä **Nollaa hälytykset**, katso [Nollaa hälytykset](#nano-reset-alarms).
 
 ```{tip}
 Uuden aktivoinnin jälkeen [vie asetuksesi](../Maintenance/ExportImportSettings.md). Näin voit palauttaa tämän patchin käyttöjakson myöhemmin, esimerkiksi uudessa puhelimessa.
