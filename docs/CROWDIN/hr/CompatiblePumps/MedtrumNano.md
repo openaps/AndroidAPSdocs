@@ -135,9 +135,9 @@ Ova postavka mijenja najveću količinu inzulina koja se može isporučiti u jed
 
 Postavite razumnu vrijednost prema svojim potrebama za inzulinom.
 
-Both maximums are in units of insulin (U), also when you use a concentrated insulin such as U200. **AAPS** converts them for the patch. The highest value you can set depends on the patch and on the concentration: with U100 insulin, a Nano 200U patch takes up to 40 U per hour and 180 U per day.
+Oba su maksimuma u jedinicama inzulina (J), i kada koristite koncentrirani inzulin kao što je U200. **AAPS** ih preračunava za pumpu. Najveća vrijednost koju možete postaviti ovisi o pumpi i o koncentraciji: s inzulinom U100 pumpa Nano 200U prihvaća do 40 J na sat i 180 J na dan.
 
-If you use U200 insulin and you set these values in **AAPS** 4.0.1 or older: the patch stopped at twice the value you had set. It now stops at the value you see. Check that both values still fit your needs.
+Ako koristite inzulin U200 i ove ste vrijednosti postavili u **AAPS-u** 4.0.1 ili starijem: pumpa se zaustavljala tek na dvostruko većoj vrijednosti od one koju ste postavili. Sada se zaustavlja na vrijednosti koju vidite. Provjerite odgovaraju li obje vrijednosti i dalje vašim potrebama.
 
 #### Skeniraj pri pogrešci veze
 
@@ -224,7 +224,7 @@ Kada je patch prepoznat i napunjen, pojavljuje se gumb **Sljedeći**. Dodirnite 
 
 #### Odaberi inzulin
 
-Ovaj se korak pojavljuje samo ako u **AAPS-u** imate postavljeno više od jednog inzulina. Select the insulin you are filling the patch with, then tap **Next**. If you chose another insulin than the one in use, **AAPS** switches to it now, before the prime. If **AAPS** cannot make the switch, the wizard stays on this step and a message tells you why.
+Ovaj se korak pojavljuje samo ako u **AAPS-u** imate postavljeno više od jednog inzulina. Odaberite inzulin kojim punite pumpu, a zatim dodirnite **Sljedeći**. Ako ste odabrali drugi inzulin, a ne onaj koji se koristi, **AAPS** sada prebacuje na njega, prije punjenja igle. Ako **AAPS** ne može izvršiti prebacivanje, čarobnjak ostaje na ovom koraku, a poruka objašnjava zašto.
 
 #### Punjenje igle
 
@@ -267,7 +267,7 @@ Osim koraka **Pronađi pumpu**, gornje snimke zaslona aktivacije su iz starije v
 
 Prikazuje koliko je jedinica ostalo u pumpi. Dodirnite **U redu** za povratak na zaslon pumpe.
 
-If the patch stopped insulin delivery by itself during the activation, this screen says so in red, with the reason, for example *daily max suspended*. The patch is active. Find the cause, for example a maximum insulin setting that is too low, then tap **Reset alarms** on the pump screen, see [Reset alarms](#nano-reset-alarms).
+Ako je pumpa tijekom aktivacije sama zaustavila isporuku inzulina, ovaj zaslon to prikazuje crvenom bojom, s razlogom, na primjer *suspendirano zbog dnevnog maksimuma*. Pumpa je aktivna. Pronađite uzrok, na primjer prenisku postavku maksimalnog inzulina, a zatim dodirnite **Resetiraj alarme** na zaslonu pumpe, pogledajte [Resetiraj alarme](#nano-reset-alarms).
 
 ```{tip}
 Nakon nove aktivacije [izvezite svoje postavke](../Maintenance/ExportImportSettings.md). Tako kasnije možete vratiti ovu sesiju pumpe, na primjer na novom telefonu.
