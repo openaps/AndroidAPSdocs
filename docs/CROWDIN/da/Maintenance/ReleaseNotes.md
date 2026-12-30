@@ -74,11 +74,11 @@ Hovedenheden henter ikke længere behandlinger, midlertidige mål, profilændrin
 **Nyt**
 
 - Wear OS 6 @olorinmaia @t1dude:
-  - [Overview watchface](#wearos-overview-watchface): a simple watchface that looks like the overview on the phone
-  - The watchfaces are cards with a preview on the **Wear** screen of the phone ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
-  - New complication **Reservoir** ([Complications](#Watchfaces-complications))
-  - The **Target** complication can be a [side bar](#wearos-overview-watchface-side-bars) of the Overview watchface, with the time left of a temporary target
-- Wear OS: a [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone, also the ones you made yourself. The Temp Target tile can show your own presets @olorinmaia
+  - [Urskive med oversigt](#wearos-overview-watchface): en enkel urskive, der ligner oversigten på telefonen
+  - Urskiverne er kort med et eksempel på skærmen **Ur** på telefonen ([den urskive, AAPS installerer](#wearos-aaps-v4-watchface))
+  - Ny komplikation **Reservoir** ([Komplikationer](#Watchfaces-complications))
+  - Komplikationen **Målværdi** kan være en [sidebjælke](#wearos-overview-watchface-side-bars) på Urskive med oversigt, med den resterende tid af et midlertidigt mål
+- Wear OS: [Vælgeren Midlertidigt mål](#WearOsSmartwatch-temp-target-picker) med alle telefonens forvalg, også dem, du selv har lavet. Feltet Midlertidigt mål kan vise dine egne forvalg @olorinmaia
 
 **Ændret**
 
@@ -106,14 +106,14 @@ Hovedenheden henter ikke længere behandlinger, midlertidige mål, profilændrin
 - [Konfiguration](#configuration-v4): ét kort pr. kategori. Et tryk på et plugin åbner det, skifteknappen skifter det @MilosKozak
 - Indstillinger: et banner fortæller, når Simpel tilstand skjuler indstillinger ([Simpel tilstand](#preferences-simple-mode)) @MilosKozak
 - [Equil](../CompatiblePumps/Equil5.3.md) @MilosKozak:
-  - AAPS checks the serial number and firmware of the pump at pairing
-  - Only the bolus speeds 1.5 U/min and 3 U/min are offered: at a faster speed the pump gives only a part of the bolus. A faster speed that was chosen before is set to 3 U/min (#5869)
-  - A reservoir or battery change with the old infusion set has a step to purge the air before the pump goes back on the base plate (#5854)
-  - Automations on a low reservoir level no longer run at app start, while the level is not known yet (#5768)
+  - AAPS tjekker pumpens serienummer og firmware ved parringen
+  - Kun bolushastighederne 1,5 E/min og 3 E/min tilbydes: ved en højere hastighed giver pumpen kun en del af bolussen. En højere hastighed, der var valgt før, bliver sat til 3 E/min (#5869)
+  - Et reservoir- eller batteriskift med det gamle infusionssæt har et trin, der tømmer for luft, før pumpen sættes tilbage på bundpladen (#5854)
+  - Automatiseringer ved lavt reservoirniveau kører ikke længere ved appens start, mens niveauet endnu ikke er kendt (#5768)
 - [Medtrum](../CompatiblePumps/MedtrumNano.md) @Philoul:
-  - The hourly and daily maximum insulin are in units of insulin, also with a concentrated insulin. With U200 the patch stopped at twice the value before
-  - The patch change wizard switches to the chosen insulin at the insulin step, before the prime
-  - A patch that stops insulin delivery by itself during the activation is activated, and the last screen says why it stopped
+  - Maks. insulin pr. time og pr. dag er i insulinenheder, også med en koncentreret insulin. Med U200 stoppede patchen før først ved det dobbelte af værdien
+  - Guiden til patchskift skifter til den valgte insulin i insulintrinnet, før klargøringen
+  - En patch, der selv stopper insulintilførslen under aktiveringen, bliver aktiveret, og den sidste skærm fortæller, hvorfor den stoppede
 - Eksport af indstillinger med [Automatisering](../DailyLifeWithAaps/Automations.md): handlingen venter på upload til skyen og fejler, når et valgt sted fejler @MilosKozak
 - Profilhjælper: en alder over 18 år får profilen for 18 år (#5689) @MilosKozak
 
