@@ -135,21 +135,21 @@
 `````
 (aaps-builder-setup-step3)=
 ## 步驟 3 – 將金鑰提供給你的儲存庫
-<span id="aapsb-s3wait">Finish step 2 first.</span>
+<span id="aapsb-s3wait">請先完成步驟 2。</span>
 
-1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">開啟密鑰頁面</a>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+   開啟：<code class="aapsb-repoUrl"></code>
 
-   Getting "Page not found" (404)? 請先確認你已在此瀏覽器登入 github.com：未登入時，GitHub 對私人儲存庫會顯示 404。否則就是你在步驟 1 輸入的使用者名稱或儲存庫名稱與實際的儲存庫不相符：請到 github.com 檢查，並在步驟 1 重新輸入正確資訊。
-2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+   顯示「找不到頁面」（404）？請先確認你已在此瀏覽器登入 github.com：未登入時，GitHub 對私人儲存庫會顯示 404。否則就是你在步驟 1 輸入的使用者名稱或儲存庫名稱與實際的儲存庫不相符：請到 github.com 檢查，並在步驟 1 重新輸入正確資訊。
+2. 點選「Copy name」，然後貼到小型「Name」欄位：`KEYSTORE_SET`
 
-<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
-3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">複製名稱</button>
+3. 點選「Copy secret」，然後將長碼貼到大型「Secret」欄位： <code id="aapsb-secretPreview"></code>
 
-<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
+<button class="aapsb-btn" type="button" data-aapsb-copy="secret">複製密鑰</button>
 <span class="aapsb-msg" id="aapsb-copyMsg"></span>
-The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. 先複製並貼上名稱，再貼上那段長代碼。 4. 點選「Add secret」。完成。這一步之後就不需要再做了。
+密鑰是一串非常長的程式碼（數千個字元），不是 KEYSTORE_SET 這個字詞。先複製並貼上名稱，再貼上那段長代碼。 4. 點選「Add secret」。完成。這一步之後就不需要再做了。
 (aaps-builder-setup-step4)=
 ## 步驟 4 – 建置應用程式
 
