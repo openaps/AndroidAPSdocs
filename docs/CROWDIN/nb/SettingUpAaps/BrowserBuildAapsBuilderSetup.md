@@ -135,14 +135,21 @@ Du trenger alle tre hvis du noen gang bygger AAPS på en annen måte, f.eks. med
 `````
 (aaps-builder-setup-step3)=
 ## Steg 3 – Gi nøkkelen til repositoryet ditt
+<span id="aapsb-s3wait">Finish step 2 first.</span>
 
-<div id="aapsb-s3wait">
-  Fullfør steg 2 først.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Åpne siden for hemmeligheter</a> Åpner: <code class="aapsb-repoUrl"></code> Får du «Page not found» (404)? Kontroller først at du er logget inn på github.com i denne nettleseren: GitHub viser 404 for private repositoryer når du ikke er logget inn. Ellers stemmer ikke brukernavnet eller navnet på repositoryet i steg 1 med repositoryet ditt: kontroller dem på github.com og skriv dem inn i steg 1. 2. Trykk på «Kopier navn», og lim det inn i det lille feltet «Name»: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Kopier navn</button> 3. Trykk på «Kopier hemmelighet», og lim den lange koden inn i den store boksen «Secret»: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Kopier hemmelighet</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Hemmeligheten er en svært lang kode (tusenvis av tegn), IKKE ordet KEYSTORE_SET. Kopier og lim inn navnet først, deretter den lange koden. 4. Trykk på «Add secret». Ferdig, du trenger aldri å gjøre dette igjen.
-</div>
+   Opens: <code class="aapsb-repoUrl"></code>
+
+   Getting "Page not found" (404)? Kontroller først at du er logget inn på github.com i denne nettleseren: GitHub viser 404 for private repositoryer når du ikke er logget inn. Ellers stemmer ikke brukernavnet eller navnet på repositoryet i steg 1 med repositoryet ditt: kontroller dem på github.com og skriv dem inn i steg 1.
+2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+
+<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+
+<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
+<span class="aapsb-msg" id="aapsb-copyMsg"></span>
+The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Kopier og lim inn navnet først, deretter den lange koden. 4. Trykk på «Add secret». Ferdig, du trenger aldri å gjøre dette igjen.
 (aaps-builder-setup-step4)=
 ## Steg 4 – Bygg appen
 
@@ -401,6 +408,11 @@ Alt på denne siden kjører i nettleseren din. Nøkkelen og passordene dine send
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
+  // in a <div> that stands directly after a heading.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +420,7 @@ Alt på denne siden kjører i nettleseren din. Nøkkelen og passordene dine send
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------
