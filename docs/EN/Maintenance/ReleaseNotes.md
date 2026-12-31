@@ -68,6 +68,7 @@ Release date: not defined yet
   - [Scene picker](#WearOsSmartwatch-scene-picker): end or skip the active scene and start any scene of the phone. **Scenes** in the main menu and a tap on the time of the Overview watchface open it
   - The running scene can be changed from the watch, and the Ongoing scene can be started ([Changing the running scene and starting the Ongoing scene](#WearOsSmartwatch-scene-change))
   - The [Scene tile](#WearOsSmartwatch-scene-tile) has a **Change** button for the running scene, and a place can be **Ongoing** or the Scene picker
+  - The **Treatments** list of the watch starts with the QuickWizard entries that are valid now ([Accessing main menu of AAPS](#WearOsSmartwatch-main-menu))
 
 **Changed**
 
@@ -76,6 +77,8 @@ Release date: not defined yet
   - A temporary target or a profile switch from the watch while a scene runs opens the Scene picker. A **Hypo** temporary target still works
   - The [Loop Status screen](#WearOsSmartwatch-loop-status) shows an **SMB** row when the running scene changes SMB
   - Overview watchface: the tap area of the two side bars is wider
+  - The Overview watchface is the default watchface on a Wear OS 6 watch ([the watchface AAPS installs](#wearos-aaps-v4-watchface))
+  - The [Loop Status screen](#WearOsSmartwatch-loop-status) shows the same temporary basal and SMB as the insulin now line of the Overview watchface
 
 ---
 

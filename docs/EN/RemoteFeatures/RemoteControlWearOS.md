@@ -66,6 +66,10 @@ To open the main menu of **AAPS**, use one of these:
 | --- | --- |
 | ![The Treatments list: Calculator, eCarbs and Treatment](../images/wearos/menu_treatments.png) | ![The Manage list: Temp Target, Profile switch and Running mode](../images/wearos/menu_manage.png) |
 
+The **Treatments** list starts with your [QuickWizard](#quickwizards) entries that have **Show on Watch** turned on and are within their valid hours. They are the entries of the [Quick Wizard tile](#WearOsSmartwatch-wear-os-tiles), but the list shows all of them and not only four. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A thin line separates them from **Calculator**, **eCarbs** and **Treatment**. A tap on an entry asks you to confirm on the watch. After the confirmation the watch goes back to the watch face, where you see the result. Outside the valid hours of all your entries, the list has only its three fixed rows.
+
+![The Treatments list with QuickWizard entries at the top](../images/wearos/menu_treatments_quickwizard.png)
+
 **AAPS** 4.0.2 and older have no **Scenes** entry, and show the entries of **Treatments** and **Manage** as rows of the main menu.
 
 {bdg-info}`AAPS 4.0.3+` A picker that you open from the menu (**Scenes**, **Temp Target** or **Running mode**) stays open after your choice, and its top shows the new state. A picker that a complication or a tile opened closes after your choice.
@@ -102,7 +106,7 @@ The **Loop Status** screen gives a summary of what the loop is doing, without ta
 The screen is a list of cards. Scroll down to see them all:
 
 * **Running mode** — the current mode (closed loop, open loop, LGS, suspended, disconnected…) and, for a temporary mode, how long it still runs.
-* **Loop result** — when the loop last ran, and the temporary basal or SMB it requested.
+* **Loop result** — when the loop last ran, and the temporary basal or SMB it requested. {bdg-info}`AAPS 4.0.3+` It shows the same temporary basal and SMB as the insulin now line of the [Overview watchface](#wearos-overview-watchface).
 * **Scene** — only while a [scene](#scenes-from-watch) is active: its name, the time left (or **Until ended** for a scene without end time) and the **Follow-up** scene that starts when it ends. {bdg-info}`AAPS 4.0.3+` A row **SMB** with **On** or **Off** shows when the scene changes SMB.
 * **Targets** — your target, and the temporary target if one is running.
 * **Profile** — the name of the active profile, with its **Percentage** and **Timeshift** when they are not the default values. A temporary profile switch is highlighted and shows how long it still runs and the profile it **Returns to** when it ends.
@@ -426,7 +430,7 @@ Temporary targets from the phone's presets. Set the duration and the target of e
 
 ![Quick Wizard tile](../images/wearos/tiles/tile_quick_wizard.png)
 
-The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A tap runs the entry after a confirmation on the watch. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**.
+The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A tap runs the entry after a confirmation on the watch. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**. {bdg-info}`AAPS 4.0.3+` The same entries are at the top of the **Treatments** list of the [main menu](#WearOsSmartwatch-main-menu).
 
 ![A QuickWizard entry with Show on Watch turned on, and the tile it appears on](../images/wearos/quickwizard_watch_phone.png)
 
