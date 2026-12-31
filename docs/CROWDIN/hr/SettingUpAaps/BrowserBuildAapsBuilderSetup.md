@@ -135,14 +135,21 @@ Sve tri trebat će vam ako ikada budete izrađivali AAPS na drugi način, npr. s
 `````
 (aaps-builder-setup-step3)=
 ## Korak 3 – Dajte ključ svom repozitoriju
+<span id="aapsb-s3wait">Finish step 2 first.</span>
 
-<div id="aapsb-s3wait">
-  Najprije završite korak 2.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Otvori stranicu s tajnama</a> Otvara: <code class="aapsb-repoUrl"></code> Dobivate „Page not found“ (404)? Najprije provjerite jeste li u ovom pregledniku prijavljeni na github.com: GitHub prikazuje 404 za privatne repozitorije kada niste prijavljeni. Inače se vaše korisničko ime ili naziv repozitorija iz koraka 1 ne podudaraju s vašim repozitorijem: provjerite ih na github.com i upišite ih u koraku 1. 2. Dodirnite „Kopiraj naziv“, a zatim ga zalijepite u malo polje „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Kopiraj naziv</button> 3. Dodirnite „Kopiraj tajnu“, a zatim zalijepite dugi kod u veliko polje „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Kopiraj tajnu</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Tajna je vrlo dugi kod (tisuće znakova), a NE riječ KEYSTORE_SET. Najprije kopirajte i zalijepite naziv, a zatim dugi kod. 4. Dodirnite „Add secret“. Gotovo, ovo više nikada ne morate raditi.
-</div>
+   Opens: <code class="aapsb-repoUrl"></code>
+
+   Getting "Page not found" (404)? Najprije provjerite jeste li u ovom pregledniku prijavljeni na github.com: GitHub prikazuje 404 za privatne repozitorije kada niste prijavljeni. Inače se vaše korisničko ime ili naziv repozitorija iz koraka 1 ne podudaraju s vašim repozitorijem: provjerite ih na github.com i upišite ih u koraku 1.
+2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+
+<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+
+<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
+<span class="aapsb-msg" id="aapsb-copyMsg"></span>
+The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Najprije kopirajte i zalijepite naziv, a zatim dugi kod. 4. Dodirnite „Add secret“. Gotovo, ovo više nikada ne morate raditi.
 (aaps-builder-setup-step4)=
 ## Korak 4 – Izradite aplikaciju
 
@@ -401,6 +408,11 @@ Sve na ovoj stranici radi u vašem pregledniku. Vaš ključ i lozinke nikada se 
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
+  // in a <div> that stands directly after a heading.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +420,7 @@ Sve na ovoj stranici radi u vašem pregledniku. Vaš ključ i lozinke nikada se 
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------
