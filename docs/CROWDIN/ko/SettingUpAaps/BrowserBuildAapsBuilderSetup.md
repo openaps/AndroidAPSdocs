@@ -135,14 +135,21 @@ AAPS를 처음 빌드합니까? 새 키는 여기 브라우저 안에서 만들�
 `````
 (aaps-builder-setup-step3)=
 ## 3단계 – 저장소에 키 넘겨주기
+<span id="aapsb-s3wait">Finish step 2 first.</span>
 
-<div id="aapsb-s3wait">
-  먼저 2단계를 마치십시오.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page (secret 페이지 열기)</a> 열리는 주소: <code class="aapsb-repoUrl"></code> "Page not found"(404)가 표시됩니까? 먼저 이 브라우저에서 github.com에 로그인되어 있는지 확인하십시오: 로그인하지 않으면 GitHub는 비공개 저장소에 대해 404를 표시합니다. 그렇지 않다면 1단계의 사용자 이름 또는 저장소 이름이 실제 저장소와 맞지 않습니다: github.com에서 확인하고 1단계에 입력하십시오. 2. "Copy name"(이름 복사)을 누른 다음, 작은 "Name"(이름) 필드에 붙여 넣으십시오: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name (이름 복사)</button> 3. "Copy secret"(secret 복사)을 누른 다음, 긴 코드를 큰 "Secret" 상자에 붙여 넣으십시오: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret (secret 복사)</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> secret은 매우 긴 코드(수천 자)이며, KEYSTORE_SET이라는 단어가 아닙니다. 먼저 이름을 복사하여 붙여 넣고, 그다음 긴 코드를 복사하여 붙여 넣으십시오. 4. "Add secret"(secret 추가)을 누르십시오. 완료되었습니다. 이 작업은 다시 할 필요가 없습니다.
-</div>
+   Opens: <code class="aapsb-repoUrl"></code>
+
+   Getting "Page not found" (404)? 먼저 이 브라우저에서 github.com에 로그인되어 있는지 확인하십시오: 로그인하지 않으면 GitHub는 비공개 저장소에 대해 404를 표시합니다. 그렇지 않다면 1단계의 사용자 이름 또는 저장소 이름이 실제 저장소와 맞지 않습니다: github.com에서 확인하고 1단계에 입력하십시오.
+2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+
+<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+
+<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
+<span class="aapsb-msg" id="aapsb-copyMsg"></span>
+The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. 먼저 이름을 복사하여 붙여 넣고, 그다음 긴 코드를 복사하여 붙여 넣으십시오. 4. "Add secret"(secret 추가)을 누르십시오. 완료되었습니다. 이 작업은 다시 할 필요가 없습니다.
 (aaps-builder-setup-step4)=
 ## 4단계 – 앱 빌드
 
@@ -401,6 +408,11 @@ APK를 Google Drive에도 저장하고 싶습니까(기간 제한 없이 보관)
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
+  // in a <div> that stands directly after a heading.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +420,7 @@ APK를 Google Drive에도 저장하고 싶습니까(기간 제한 없이 보관)
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------
