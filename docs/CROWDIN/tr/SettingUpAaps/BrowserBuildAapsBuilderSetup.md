@@ -135,14 +135,21 @@ AAPS'i bir gün başka bir yolla, örneğin Android Studio ile oluşturursanız 
 `````
 (aaps-builder-setup-step3)=
 ## Adım 3 – Anahtarı deponuza verin
+<span id="aapsb-s3wait">Finish step 2 first.</span>
 
-<div id="aapsb-s3wait">
-  Önce 2. adımı bitirin.
-</div>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
 
-<div id="aapsb-s3ready" hidden>
-  1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page (Secrets sayfasını aç)</a> Açılacak adres: <code class="aapsb-repoUrl"></code> "Page not found" (Sayfa bulunamadı, 404) hatası mı alıyorsunuz? Önce bu tarayıcıda github.com'da oturum açtığınızı kontrol edin: oturum açmadığınızda GitHub, özel depolar için 404 gösterir. Aksi halde 1. adımdaki kullanıcı adınız veya depo adınız deponuzla eşleşmiyordur: bunları github.com'da kontrol edin ve 1. adıma yazın. 2. "Copy name" (Adı kopyala) düğmesine dokunun, sonra adı küçük "Name" (Ad) alanına yapıştırın: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name (Adı kopyala)</button> 3. "Copy secret" (Secret'ı kopyala) düğmesine dokunun, sonra uzun kodu büyük "Secret" kutusuna yapıştırın: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret (Secret'ı kopyala)</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span> Secret çok uzun bir koddur (binlerce karakter), KEYSTORE_SET kelimesi DEĞİLDİR. Önce adı, sonra uzun kodu kopyalayıp yapıştırın. 4. "Add secret" (Secret ekle) düğmesine dokunun. Bitti, bunu bir daha yapmanız gerekmez.
-</div>
+   Opens: <code class="aapsb-repoUrl"></code>
+
+   Getting "Page not found" (404)? Önce bu tarayıcıda github.com'da oturum açtığınızı kontrol edin: oturum açmadığınızda GitHub, özel depolar için 404 gösterir. Aksi halde 1. adımdaki kullanıcı adınız veya depo adınız deponuzla eşleşmiyordur: bunları github.com'da kontrol edin ve 1. adıma yazın.
+2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+
+<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
+3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+
+<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
+<span class="aapsb-msg" id="aapsb-copyMsg"></span>
+The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Önce adı, sonra uzun kodu kopyalayıp yapıştırın. 4. "Add secret" (Secret ekle) düğmesine dokunun. Bitti, bunu bir daha yapmanız gerekmez.
 (aaps-builder-setup-step4)=
 ## Adım 4 – Uygulamayı oluşturun
 
@@ -401,6 +408,11 @@ Bu sayfadaki her şey tarayıcınızda çalışır. Anahtarınız ve parolaları
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
+  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
+  // in a <div> that stands directly after a heading.
+  const step3List = $('openSecrets').closest('ol');
+  if (step3List) step3List.hidden = true;
+
   let secretValue = null;
   function setSecret(ksBytes, storePass, alias, keyPass) {
     const raw = [bytesToB64(ksBytes), storePass, alias, keyPass].join('|');
@@ -408,7 +420,7 @@ Bu sayfadaki her şey tarayıcınızda çalışır. Anahtarınız ve parolaları
     $('secretPreview').textContent = secretValue.slice(0, 16) + '…';
     done(2);
     $('s3wait').hidden = true;
-    $('s3ready').hidden = false;
+    if (step3List) step3List.hidden = false;
   }
 
   // ---------- step 2a: existing keystore ----------
