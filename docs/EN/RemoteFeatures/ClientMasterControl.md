@@ -92,7 +92,7 @@ Tap the **+** button (bottom right) to add a client. In the **New client** dialo
 |---|---|---|
 | **QR code: Nightscout and pairing** | the Nightscout address, its own Nightscout token and the pairing, in one scan | the new phone has a camera: the quickest way, nothing to type |
 | **QR code: Nightscout only** | the Nightscout address and its own Nightscout token, no pairing | the phone should only **show** data and never send commands |
-| **PIN** | the pairing only; it keeps the Nightscout settings it has | the phone has no camera (or the master cannot make tokens); it must be connected to Nightscout already |
+| **PIN** | the pairing only; it keeps the Nightscout settings it has | the phone has no camera (or the master cannot make tokens); it must be connected to Nightscout already, with a token that may write. A token that may only read is not enough |
 
 The two QR code ways need an **admin token** in the master's **NSClientV3** settings, because the master makes the client's token in Nightscout. Without one, the QR code options are shown but cannot be chosen, and the dialog says why; the **PIN** always works.
 
@@ -370,9 +370,22 @@ Unpair it first (**Manage → Pair with master → Unpair**), then scan again. A
 
 Nothing was changed. Start the pairing again. If it keeps failing, restart **AAPSClient** and try once more.
 
+**The client says "Nightscout does not accept the token of this phone, or it may only read"**
+
+A PIN pairs the phone, but it cannot give it a Nightscout token. The token of this phone was deleted in Nightscout, or it may only read. Nothing was paired. On the master, add the phone again with a **QR code**, then tap **Scan QR code** on the client: the code brings a new token. Or enter a token that may write in the **NSClientV3** settings of the client and tap **Try again**.
+
 **The client says it is not paired**
 
 Pair again from **Manage → Pair with master**. Check that the client is **Active** in the master's **Authorized clients** list.
+
+**The client shows "Master AAPS no longer recognises this device"**
+
+The master does not know this client any more. There are two usual reasons:
+
+- The client was removed on the master.
+- The master moved to another phone. The list of clients is not part of the settings export, so the new phone knows no client.
+
+On the master, open **Manage → Authorized clients**, check that **Allow client control** is on and add the client again. On the client, open **Manage → Pair with master**, tap **Unpair**, then pair again (see [On the client](#client_master_client_setup)).
 
 **Nothing happens after pairing**
 
@@ -410,11 +423,11 @@ The client still writes with a token that has more rights than it needs. The mas
 
 **The NSClient log on the client shows "✕ SETTINGS … refused" and its settings no longer follow the master**
 
-Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). A paired client takes the new key by itself the next time it connects to Nightscout. A phone that only reads Nightscout needs the master's QR code again (**Read Nightscout only → show the code**).
+Somebody else wrote the master's settings document, or the master has a new key (for example after its data was cleared). A paired client takes the new key by itself the next time it connects to Nightscout. A phone that only reads Nightscout needs the master's QR code again (**Read Nightscout only → show the code**). If the master moved to another phone, the client cannot take the new key. It shows "*Master AAPS no longer recognises this device*": pair it again.
 
-**A client can no longer read Nightscout**
+**A client can no longer read Nightscout, or shows "Nightscout does not accept the token of this phone, or it may only read"**
 
-Its token was deleted, for example because the client was removed on the master. Add it again.
+Its token was deleted, for example because the client was removed on the master. A paired client shows the same message when its token may only read: then nothing it sends reaches the master. On the master, add the phone again with a **QR code**. On the client, open **Manage → Pair with master**, tap **Unpair** if it is still paired, and scan the code. You can also enter a working token in the **NSClientV3** settings of the client. The message goes away when Nightscout accepts the token again.
 
 ---
 

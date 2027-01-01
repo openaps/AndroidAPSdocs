@@ -31,12 +31,28 @@ The top line shows the name of the connected watch, or **(No Watch Connected)**.
 * Resend all data.
   Might be helpful if watch was not connected for some time, and you want to push the information to the watch.
 * Open settings on your watch directly from your phone.
-* Choose which watchface **AAPS** installs on the watch (**Watchface installed on watch**: your custom watchface, or the complications watchface). This card is only shown while a **Wear OS 6** or newer watch is connected. See [the watchface AAPS installs](#wearos-aaps-v4-watchface).
+* Choose which watchface **AAPS** installs on the watch (**Watchface installed on watch**: the Overview watchface, the complications watchface or your custom watchface). This card is only shown while a **Wear OS 6** or newer watch is connected. See [the watchface AAPS installs](#wearos-aaps-v4-watchface).
 * Manage the **Custom Watchface** (the card is shown while a watch is connected): **Load Watchface** sends a custom watchface to the watch, **Infos Watchface** lists the details of the loaded watchface and the fields it contains, **More watchfaces** opens the [exchange site](../ExchangeSiteCustomWatchfaces/index.md) in your browser, and **Export template** saves a template you can edit. A preview of the loaded watchface is shown below the buttons. See [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface).
 
 Ensure notifications from AAPS are not blocked on the watch. Confirmation of an action (e.g. bolus, tempt target) comes via a notification which you will need to swipe and tick.
 
+(WearOsSmartwatch-waiting-for-phone)=
+
+### When the phone answers slowly
+
+{changed}`4.0.2`
+
+The phone does the work for every action of the watch, so the watch waits for its answer. This is the same after you send a request and after you tap the check mark to confirm.
+
+* Usually the answer comes in about a second.
+* With a slow connection the watch shows **Waiting for phone…** (on the watch app of an **AAPSClient**: **Contacting master…**).
+* After 20 seconds without an answer to a request, the watch shows *"The phone did not answer. Nothing was done. Check the connection to the phone."* Send the request again when the phone is in reach.
+* *"No connection to the phone. Nothing was done."* means that the request did not leave the watch.
+* *"Not sent to the phone. Check the phone before you try again."* and *"State unknown — check phone"* come after the check mark. The watch does not know if the phone did the action. Look at the phone before you repeat a bolus or carbs.
+
 ## Accessing main menu of AAPS
+
+{changed}`4.0.3`
 
 ![AAPS main menu on the watch](../images/wearos/main_menu.png)
 
@@ -46,6 +62,77 @@ To open the main menu of **AAPS**, use one of these:
 * tap an **AAPS** complication that opens the menu, see [Complication related settings](#WearOsSmartwatch-complication-settings)
 * tap the **BG Graph** tile with its **Tap action** set to **Main Menu**, see [Tile settings](#WearOsSmartwatch-wear-os-tiles)
 * on a classic **AAPS** watchface, double-tap the glucose value
+
+The main menu has these rows:
+
+* **Treatments**: a list with your QuickWizard entries, **Calculator**, **eCarbs** and **Treatment**. See [Treatments list](#WearOsSmartwatch-treatments-list).
+* **Scenes**: the [scene picker](#WearOsSmartwatch-scene-picker).
+* **Manage**: a list with **Temp Target**, **Profile switch** and **Running mode**. **Prime/Fill** is in this list too when **Prime in Menu** is turned on in the watch settings.
+* **Loop status**: the [Loop Status screen](#WearOsSmartwatch-loop-status).
+* **BG graph**: the full BG graph.
+* **Status**: the **Pump**, **Loop** and **TDD** pages.
+* **Settings**: the settings of the watch app.
+
+The first three rows are the same groups as the bottom bar of the phone's main screen. Before **AAPS** 4.0.3 the rows of the **Treatments** and **Manage** lists were in the main menu itself.
+
+While **Wear control** is off on the phone, the main menu has only **Settings** and **Re-Sync**.
+
+(WearOsSmartwatch-treatments-list)=
+
+### Treatments list
+
+{added}`4.0.3`
+
+**Treatments** in the main menu opens a list with everything that gives insulin or carbs:
+
+* **Your QuickWizard entries** come first: the [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. Each row shows the name of the entry and its carbs in g or its insulin in U. A tap does the same as the button on the [Quick Wizard tile](#WearOsSmartwatch-wear-os-tiles).
+* **Calculator**: [the bolus calculator](#WearOsSmartwatch-bolus-calculator).
+* **eCarbs**: extended carbs.
+* **Treatment**: insulin and carbs in one go.
+
+(WearOsSmartwatch-scene-picker)=
+
+### Scene picker
+
+{added}`4.0.3`
+
+**Scenes** in the main menu opens the scene picker. It does on the watch what the **Scenes** sheet does on the phone, see [Scenes](#scenes-from-watch). A **Scenes** button on the Scene tile and a tap on the time of the [Overview watchface](#wearos-overview-watchface) open it too.
+
+The top shows the running scene and the time it has left, or **Until ended** for a scene without end time. The rows are:
+
+* **Change**: only while a scene runs. It opens a dialog with the values of the running scene, see below.
+* **End**: ends the running scene. The follow-up scene does not start.
+* **Skip**: only when the running scene has a follow-up scene. The running scene ends and the follow-up scene, named under the button, starts now.
+* **Ongoing**: only while no scene runs. It opens the same dialog to start [the Ongoing scene](#scenes-ongoing).
+* **Your scenes**, in the same order as on the phone. A tap starts the scene. If another scene runs, the phone ends it first and says so in the confirmation.
+
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+
+**Changing the running scene.** **Change** and **Ongoing** open a dialog with one page for each value. Swipe from right to left to go on:
+
+1. **Percentage**: the profile percentage, with **−** and **+**.
+2. **Target**: the temporary target. **None** means that the scene sets no target.
+3. **SMB**: tap **ON** or **OFF** to change it.
+4. The end time, with the time left under it. A scene without end time does not have this page.
+5. **Request**: the values you changed. Tap the check mark to send them to the phone. With **No change** there is nothing to send.
+
+The steps of **−** and **+** are the same as on the scene card of the phone, see [Changing the running scene](#scenes-change-running).
+
+**Change** and **Ongoing** need **AAPS** 4.0.3 or newer on the phone.
+
+(WearOsSmartwatch-profile-picker)=
+
+### Profile picker
+
+{added}`4.0.3`
+
+**Manage** > **Profile switch** in the main menu and **Profile switch** on the Actions tile open the profile picker. It lists the profiles of the phone, so you can switch to another profile from the watch.
+
+* The first row is the profile in use now, with the text **Active**.
+* If the profile runs with a percentage, a time shift or for a limited time, the top shows these values, the time left and the profile it returns to.
+* Tap a profile to open the profile switch dialog for it. Another profile starts with 100 %, no time shift and no end. Change these values if you need, then send the request and confirm it on the watch.
+
+With only one profile on the phone, the profile switch dialog opens directly. While a [scene](#scenes-locks) runs, **Profile switch** opens the [scene picker](#WearOsSmartwatch-scene-picker).
 
 (WearOsSmartwatch-loop-status)=
 
@@ -60,8 +147,8 @@ The **Loop Status** screen gives a summary of what the loop is doing, without ta
 The screen is a list of cards. Scroll down to see them all:
 
 * **Running mode** — the current mode (closed loop, open loop, LGS, suspended, disconnected…) and, for a temporary mode, how long it still runs.
-* **Loop result** — when the loop last ran, and the temporary basal or SMB it requested.
-* **Scene** — only while a [scene](#scenes-from-watch) is active: its name, the time left (or **Until ended** for a scene without end time) and the **Follow-up** scene that starts when it ends.
+* **Loop result** — when the loop last ran, the temporary basal that runs now and the last SMB that was given. These are the same values as the insulin now line of the [Overview watchface](#wearos-overview-watchface). In open loop or while the loop is paused, it shows your profile basal when no temporary basal runs.
+* **Scene** — only while a [scene](#scenes-from-watch) is active: its name, the time left (or **Until ended** for a scene without end time) and the **Follow-up** scene that starts when it ends. A row **SMB** with **ON** or **OFF** is shown when the scene changes SMB.
 * **Targets** — your target, and the temporary target if one is running.
 * **Profile** — the name of the active profile, with its **Percentage** and **Timeshift** when they are not the default values. A temporary profile switch is highlighted and shows how long it still runs and the profile it **Returns to** when it ends.
 * **Sensitivity** — the same lines as the sensitivity chip on the phone's main screen: the autosens value and the profile, variable and effective ISF.
@@ -74,7 +161,7 @@ A small scene icon next to a running mode, a temporary target or a profile switc
 
 ## The bolus calculator on the watch
 
-Open **Calculator** from the **AAPS** main menu, from the [Actions tile](#WearOsSmartwatch-wear-os-tiles) or from a complication set to open the wizard. It walks through a few pages, swipe from right to left to go on:
+Open **Calculator** from the **Treatments** list of the **AAPS** main menu, from the [Actions tile](#WearOsSmartwatch-wear-os-tiles) or from a complication set to open the wizard. It walks through a few pages, swipe from right to left to go on:
 
 | Carbs | Request | Result | Calculation | Confirm |
 | --- | --- | --- | --- | --- |
@@ -211,11 +298,11 @@ AAPS provides the complications below. "Opens" is what a tap does with **Complic
 
 **Loop and phone**
 
-* **Running mode** (`SMALL IMAGE` / `ICON`, opens _Running mode picker_): the current loop mode as an icon: closed loop, open loop, low glucose suspend, suspended, disconnected or disabled. A tap opens a picker with the mode changes allowed right now, for example **Suspend loop**, **Disconnect pump**, **Resume loop** or **Reconnect pump**. The same picker is in the **AAPS** main menu under **Running mode**.
+* **Running mode** (`SMALL IMAGE` / `ICON`, opens _Running mode picker_): the current loop mode as an icon: closed loop, open loop, low glucose suspend, suspended, disconnected or disabled. A tap opens a picker with the mode changes allowed right now, for example **Suspend loop**, **Disconnect pump**, **Resume loop** or **Reconnect pump**. The same picker is in the **AAPS** main menu under **Manage** > **Running mode**.
 * **Uploader/Phone Battery** (`RANGED VALUE` / `SHORT TEXT` / `ICON`, opens _Menu_): the battery of the **AAPS** phone, as a gauge with a battery icon, as a number, or as the icon alone. It updates together with the other **AAPS** data, usually every 5 minutes with a new reading.
 * **Reservoir** {bdg-info}`AAPS 4.0.2+` (`RANGED VALUE` / `SHORT TEXT`, opens _Menu_): the insulin left in the pump, as a gauge with a reservoir icon or as a number. A patch pump measures its reservoir only up to a limit. A pod shows "50+ U" with a full gauge until it has less than 50 U. For other pumps the gauge is full at 200 U or more.
 
-The **Running mode** picker, as opened from the complication, the main menu or the Running mode tile:
+The **Running mode** picker, as opened from the complication, the **Manage** list or the Running mode tile:
 
 ![Running mode picker with the modes you can switch to](../images/wearos/running_mode_picker.png)
 
@@ -223,7 +310,7 @@ The **Running mode** picker, as opened from the complication, the main menu or t
 
 ### Temp Target picker
 
-{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
+{bdg-info}`AAPS 4.0.2+` The **Temp Target** picker is a list of the temporary targets you can start. A tap on the **BR & Target** or the **Target** complication opens it. So do **Manage** > **Temp Target** in the main menu, **TempT** on the Actions tile and **Presets** on the Temp Target tile. Before 4.0.2 these opened the dialog for a custom temporary target.
 
 | A temporary target runs | Presets you made on the phone |
 | --- | --- |
@@ -234,9 +321,9 @@ The **Running mode** picker, as opened from the complication, the main menu or t
 * **The presets of the phone**, in the same order as on the phone. **Eating Soon**, **Activity** and **Hypo** come first, then the presets you made yourself, with a purple pencil. Each preset shows its target and its duration. To add or change a preset, see [Setting and managing temporary targets](#TempTargets-manage-v4).
 * **Custom temp target** opens the dialog where you set the duration and the target yourself.
 
-A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action.
+A tap on a row sends the request to the phone. Confirm it on the watch, as for every other action. A picker that you opened from the main menu stays open and shows the new state at the top. A picker that you opened from a tile or a complication closes.
 
-While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the phone refuses a new temporary target, except **Hypo**, and the watch shows the message of the phone. See [What you cannot change while a scene runs](#scenes-locks).
+While a [scene](../DailyLifeWithAaps/Scenes.md) runs, the scene owns the temporary target. Only **Hypo** still starts. Every other row opens the [scene picker](#WearOsSmartwatch-scene-picker), where you change the target of the scene with **Change**. **Profile switch** does the same while a scene runs. Before **AAPS** 4.0.3 the phone refused the request and the watch showed its message. See [What you cannot change while a scene runs](#scenes-locks).
 
 The watch gets the list of presets from the phone. A phone with an **AAPS** older than 4.0.2 sends no list. The picker then shows the three fixed presets **Eating**, **Activity** and **Hypo**, without target and duration, and none of the presets you made.
 
@@ -305,7 +392,7 @@ Shortcuts to the dialogs of the **AAPS** watch app. Pick up to four of these in 
 * **Carbs**: carbs, also extended carbs. A **negative** amount is accepted, down to your current COB, to correct carbs you entered earlier. Carb removals are shown on the watch's BG graph.
 * **eCarbs**: extended carbs
 * **TempT**: the [Temp Target picker](#WearOsSmartwatch-temp-target-picker), with the presets of the phone and a custom temporary target. Before **AAPS** 4.0.2 it opened the dialog for a custom target and duration.
-* **Profile switch**: a profile switch with percentage, time shift and duration
+* **Profile switch**: the [profile picker](#WearOsSmartwatch-profile-picker), then a profile switch with percentage, time shift and duration
 
 ![Actions tile settings: one entry per place](../images/wearos/tiles/tile_settings_actions.png)
 
@@ -329,7 +416,7 @@ Temporary targets from the phone's presets. Set the duration and the target of e
 * **Eating**: eating soon, a lower target so there is more insulin on board at the meal
 * **Hypo**: a higher target during a hypo treatment
 * **Manual**: a custom target and duration
-* **Cancel**: stops the running temporary target
+* **Cancel**: stops the running temporary target. Without a temporary target the button is gray and does nothing.
 * **Presets** {bdg-info}`AAPS 4.0.2+`: opens the [Temp Target picker](#WearOsSmartwatch-temp-target-picker) with all presets of the phone.
 * **The presets you made on the phone** {bdg-info}`AAPS 4.0.2+`: each one can have a place on the tile. It shows the name of the preset and a purple pencil. A preset that you delete on the phone leaves its place on the tile empty, and the tile settings show **Unavailable** for that place.
 
@@ -337,7 +424,7 @@ Temporary targets from the phone's presets. Set the duration and the target of e
 
 ![Quick Wizard tile](../images/wearos/tiles/tile_quick_wizard.png)
 
-The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A tap runs the entry after a confirmation on the watch. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**.
+The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch** turned on, within their valid hours. A carbs entry shows its carbs in g, an insulin entry its fixed dose in U. A tap runs the entry after a confirmation on the watch. There is nothing to set on the watch: edit the entries on the phone, and turn on **Show on Watch** under **Device Selection** for each entry you want on the tile. Outside the valid hours of all your entries, the tile shows **No config available**. Valid hours can go over midnight, for example from 20:00 to 02:00.
 
 ![A QuickWizard entry with Show on Watch turned on, and the tile it appears on](../images/wearos/quickwizard_watch_phone.png)
 
@@ -345,7 +432,7 @@ The [QuickWizard](#quickwizards) entries of the phone that have **Show on Watch*
 
 ![Scene tile](../images/wearos/tiles/tile_scene.png)
 
-The [Scenes](#scenes-from-watch) of the phone. Each of the four places is set to **Automatic**, **None** or one scene in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. A place set to a scene that no longer exists on the phone shows **Unavailable**.
+The [Scenes](#scenes-from-watch) of the phone. Each of the four places is set to **Automatic**, **Ongoing**, **Scenes**, one scene or **None** in the tile settings. An **Automatic** place takes the next scene from the phone's list that no other place has claimed. **Ongoing** opens the dialog that starts the Ongoing scene, and **Scenes** opens the [scene picker](#WearOsSmartwatch-scene-picker) with all your scenes. A place set to a scene that no longer exists on the phone shows **Unavailable**. While a scene runs, the tile shows **End**, **Skip** when there is a follow-up scene, and **Change**.
 
 ![Scene tile settings, four places set to Automatic](../images/wearos/tiles/tile_settings_scene.png)
 

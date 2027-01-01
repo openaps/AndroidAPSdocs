@@ -193,11 +193,13 @@ A paired **client** (**AAPSClient**) can also activate, change or end a scene, a
 (scenes-from-watch)=
 ### From a Wear OS watch
 
-Scenes are available on a **Wear OS watch** as a **Scene tile**. Swipe to the **Scene** tile in the watch's tile carousel (add it from the carousel's tile list first if it isn't there yet) and tap the scene you want to start:
+From **AAPS** 4.0.3 the watch can do what the **Scenes** sheet of the phone does: start a scene, change or end the running scene, and start the Ongoing scene. Open **Scenes** in the watch's main menu, see [Scene picker](#WearOsSmartwatch-scene-picker). The **Scene tile** gives faster access to up to four scenes.
+
+Swipe to the **Scene** tile in the watch's tile carousel (add it from the carousel's tile list first if it isn't there yet) and tap the scene you want to start:
 
 ![The Scene tile on a Wear OS watch](../images/v4/Scenes/scene_watch_tile.png)
 
-The tile has four slots. By default each slot fills itself **automatically** with the next of your enabled scenes, in the order they have on the phone. To choose yourself, **long-press the tile** and open its settings: for each of the four slots you can keep **Automatic**, pin a **specific scene**, or select **None** to leave the slot empty. A slot pinned to a scene that has since been deleted or disabled shows **Unavailable** — pick another scene for it.
+The tile has four slots. By default each slot fills itself **automatically** with the next of your enabled scenes, in the order they have on the phone. To choose yourself, **long-press the tile** and open its settings: for each of the four slots you can keep **Automatic**, pin a **specific scene**, select **Ongoing** (starts the Ongoing scene) or **Scenes** (opens the scene picker), or select **None** to leave the slot empty. A slot pinned to a scene that has since been deleted or disabled shows **Unavailable** — pick another scene for it.
 
 The watch then shows a confirmation — tap **✓** to activate, or swipe back to cancel:
 
@@ -207,10 +209,11 @@ Just like on a client, the **master authors the confirmation and runs the scene*
 
 While a scene is running — or its **Scene ended** banner is still showing on the phone — the tile shows an **End** button with the name of the scene under it. Tap it to end the active scene, or to clear the leftover banner, from your wrist.
 
-If the running scene chains into another one, the tile also shows a **Skip** button with the name of the follow-up scene under it. These are the same two choices as on the phone:
+If the running scene chains into another one, the tile also shows a **Skip** button with the name of the follow-up scene under it. These are the same choices as on the phone:
 
 - **End** — the active scene ends. The confirmation tells you that the follow-up will not start.
 - **Skip** — the active scene ends and the follow-up scene starts now. The confirmation names both scenes.
+- **Change** — only while the scene still runs: opens the dialog where you change its profile percentage, target, SMB and end time. See [Scene picker](#WearOsSmartwatch-scene-picker).
 
 The watch's [Loop Status screen](#WearOsSmartwatch-loop-status) also shows the active scene, the time it has left and its follow-up.
 
