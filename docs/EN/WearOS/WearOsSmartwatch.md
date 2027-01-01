@@ -22,7 +22,7 @@ The table below summarises how Google's change affects the AAPS (legacy-engine) 
 
 | Wear OS version | Base Android | API level | Impact on AAPS (legacy) watchfaces |
 | --- | --- | --- | --- |
-| Wear OS 6 | Android 16 | 36 | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: your custom watchface, the AAPS V4 complications watchface or the Overview watchface |
+| Wear OS 6 | Android 16 | 36 | **Legacy watchfaces no longer available** — AAPS installs a [Watch Face Format watchface](#wearos-aaps-v4-watchface) instead: the Overview watchface, the Complications watchface or your custom watchface |
 | Wear OS 5 | Android 14 | 34 | **Severe** — active (interactive) mode often fails, complications freeze, animations stop |
 | Wear OS 4 | Android 13 | 33 | **Moderate** — throttling, missed updates, partial failures |
 | Wear OS 3.0 / 3.2 / 3.5 | Android 11 | 30 | **Low** — legacy engine still supported |
@@ -35,15 +35,15 @@ If your watch runs a version where AAPS watchfaces are unreliable, you can inste
 
 Watches running **Wear OS 6 or newer** cannot run the classic AAPS watchfaces as watchfaces. For these watches the AAPS watch app brings three watchfaces built in Google's new **Watch Face Format**. Wear OS lets an app install only **one** watchface, so you choose which one is on the watch:
 
+- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. {bdg-info}`AAPS 4.0.3+` It is the default. See [Overview watchface](#wearos-overview-watchface).
+- **Complications watchface**: its **seven complication slots** come **preconfigured with AAPS data**: BG value, IOB, COB, the [BG Graph complication](#Watchfaces-complications), basal rate / temp target, and the **Running Mode** icon in the top-left slot (tap it to change the loop mode from the watch). Tap the time at the top to open the watch's alarm app. You can change what each slot shows in the watch face editor. See [Complications watchface — recommended setup](#wearos-complications-watchface-setup).
 - **Custom watchface** (the default in **AAPS** 4.0.2 and older): shows the custom watchface you loaded from the phone with **Load Watchface** (see [Changing to an AAPS Watchface](#WearOS_changing-to-AAPS-watchface)). The watch draws your design as a picture, so every existing custom watchface works. The complication slots a custom watchface may define are **not available** in this picture, because Wear OS only delivers complication data to a real watchface. Long-press the face to reach its one setting: whether the always-on display shows a plain clock or your own design, dimmed.
-- **Complications watchface** (the **AAPS V4** watchface): its **seven complication slots** come **preconfigured with AAPS data**: BG value, IOB, COB, the [BG Graph complication](#Watchfaces-complications), basal rate / temp target, and the **Running Mode** icon in the top-left slot (tap it to change the loop mode from the watch). Tap the time at the top to open the watch's alarm app. You can change what each slot shows in the watch face editor.
-- **Overview watchface** {bdg-info}`AAPS 4.0.2+`: a simple watchface that is easy to read and looks like the overview on the phone. It shows the BG circle, IOB, COB and one line for what the loop does with insulin now. See [Overview watchface](#wearos-overview-watchface).
 
 You choose on the phone: open the **Wear** plugin and look under **Watchface installed on watch**. This card is only shown while a Wear OS 6 or newer watch is connected.
 
-{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the first two watchfaces.)
+{bdg-info}`AAPS 4.0.2+` Each watchface has a card with a preview picture and a short description. Swipe sideways to see the other cards. The card of the watchface that is on the watch has a frame and the text **On the watch**. To change the watchface, tap **Use on watch** on another card. (**AAPS** 4.0.1 and older show a list with the **Custom watchface** and the **Complications watchface**.)
 
-![Wear plugin with the watchface cards, the Overview watchface is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
+![Wear plugin with the watchface cards, the Overview watchface is the first card and is on the watch](../images/wearos/wear_plugin_watchface_cards.png)
 
 {bdg-info}`AAPS 4.0.3+` The **Overview watchface** is the default. If you never selected a watchface, the update puts it on the watch in the place of the **Custom watchface**. Tap **Use on watch** on the **Custom watchface** card to get that one back.
 
@@ -55,37 +55,6 @@ A card can show **Update AAPS on the watch to use this watchface** in the place 
 - If you removed the watchface, an **Install watchface** entry appears at the bottom of the watch's AAPS **main menu** — tap it to reinstall.
 
 While a watch running Wear OS 5 or older is connected, the **Watchface installed on watch** card is not shown at all (the mechanism it relies on requires Wear OS 6); the classic watchfaces run there as before.
-
-(wearos-complications-watchface-setup)=
-
-### Complications watchface — recommended setup
-
-The **Complications watchface** has seven complication slots. Long-press the watchface, tap **Customize**, and pick a data source for each slot. The slots are numbered as in the watch face editor: **1** left, **2** centre, **3** right, **4** the graph, **5** bottom, **6** top-left and **7** top-right.
-
-| Default setup | Alternative setup |
-| --- | --- |
-| ![Complications watchface, default setup](../images/wearos/complications_watchface_default.png) | ![Complications watchface, alternative setup](../images/wearos/complications_watchface_alternative.png) |
-
-| Slot | Position | Default | Alternative |
-| --- | --- | --- | --- |
-| 1 | Left | IoB Icon | CoB & IoB |
-| 2 | Centre | Blood Glucose | Blood Glucose |
-| 3 | Right | CoB Icon | BR & Target |
-| 4 | Graph | BG Graph | BG Graph |
-| 5 | Bottom | BR & Target | Uploader/Phone Battery |
-| 6 | Top-left | Running mode | Running mode |
-| 7 | Top-right | Uploader/Phone Battery, or an app shortcut to **AAPS Snooze Alert** | App shortcut to **AAPS Snooze Alert** |
-
-The **AAPS Snooze Alert** shortcut is picked from the watch's own **App shortcut** complications. Tapping it snoozes the alarm that is sounding on the phone.
-
-```{tip}
-Turn on **Always-on display** on the watch (**Settings** > **Display**). The watchface then keeps showing your glucose when the wrist is down, instead of a blank or a plain clock.
-```
-
-```{admonition} No complication data while the watch is locked
-:class: note
-If a **Lock type** is set under **Settings** > **Security and privacy**, the watch hides complication data while it is locked, and the watchface shows empty slots until you unlock it. To keep the data visible, turn off **Hide information** in the same menu.
-```
 
 (wearos-overview-watchface)=
 
@@ -148,6 +117,37 @@ A tap on this side bar opens the [Temp Target picker](#WearOsSmartwatch-temp-tar
 **Always-on display.** The always-on display shows the time and the same BG circle, dimmer, with the reading in white. Two switches in the watch face editor show or hide the other parts: **Always-on: IOB and COB** and **Always-on: insulin now**. Both are on by default. The side bars are not shown on the always-on display. The age of the reading counts up by itself, also while the watch sleeps.
 
 **Old data.** A reading that is older than 12 minutes has a line through it. When the watch got no data from the phone for 12 minutes, the running mode arrow and the SMB mark go. The insulin now line is then empty, and IOB and COB show "--".
+
+(wearos-complications-watchface-setup)=
+
+### Complications watchface — recommended setup
+
+The **Complications watchface** has seven complication slots. Long-press the watchface, tap **Customize**, and pick a data source for each slot. The slots are numbered as in the watch face editor: **1** left, **2** centre, **3** right, **4** the graph, **5** bottom, **6** top-left and **7** top-right.
+
+| Default setup | Alternative setup |
+| --- | --- |
+| ![Complications watchface, default setup](../images/wearos/complications_watchface_default.png) | ![Complications watchface, alternative setup](../images/wearos/complications_watchface_alternative.png) |
+
+| Slot | Position | Default | Alternative |
+| --- | --- | --- | --- |
+| 1 | Left | IoB Icon | CoB & IoB |
+| 2 | Centre | Blood Glucose | Blood Glucose |
+| 3 | Right | CoB Icon | BR & Target |
+| 4 | Graph | BG Graph | BG Graph |
+| 5 | Bottom | BR & Target | Uploader/Phone Battery |
+| 6 | Top-left | Running mode | Running mode |
+| 7 | Top-right | Uploader/Phone Battery, or an app shortcut to **AAPS Snooze Alert** | App shortcut to **AAPS Snooze Alert** |
+
+The **AAPS Snooze Alert** shortcut is picked from the watch's own **App shortcut** complications. Tapping it snoozes the alarm that is sounding on the phone.
+
+```{tip}
+Turn on **Always-on display** on the watch (**Settings** > **Display**). The watchface then keeps showing your glucose when the wrist is down, instead of a blank or a plain clock.
+```
+
+```{admonition} No complication data while the watch is locked
+:class: note
+If a **Lock type** is set under **Settings** > **Security and privacy**, the watch hides complication data while it is locked, and the watchface shows empty slots until you unlock it. To keep the data visible, turn off **Hide information** in the same menu.
+```
 
 ### Wear OS 3
 
