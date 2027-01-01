@@ -60,7 +60,7 @@ UpdateAaps3204.md
 
 ## גרסה 4.0.2
 
-Release date: 29-12-2026
+תאריך פרסום: 29-12-2026
 
 4.0.2 משנה את האופן שבו הטלפון הראשי משתמש ב-Nightscout. יש לקרוא את [הטלפון הראשי רק מעלה נתונים ל-Nightscout](#v4changes-nightscout-upload-only) לפני העדכון.
 
