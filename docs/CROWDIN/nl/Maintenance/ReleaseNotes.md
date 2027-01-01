@@ -60,7 +60,7 @@ Versies met een kop zijn de laatste release voor elke Android-versie (zie de tab
 
 ## Versie 4.0.2
 
-Release date: 29-12-2026
+Release datum: 29-12-2026
 
 4.0.2 verandert hoe de mastertelefoon Nightscout gebruikt. Lees [De mastertelefoon uploadt alleen naar Nightscout](#v4changes-nightscout-upload-only) voordat je bijwerkt.
 
