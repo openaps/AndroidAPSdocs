@@ -77,9 +77,9 @@
 
 應用程式必須使用你自己的金鑰簽章。請一律使用相同的金鑰，否則更新時必須先解除安裝 AAPS（並且會遺失其設定）。請在兩個分頁籤中擇一。
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} 我已經有 keystore
+:::{tab-item} 我已經有 keystore
 例如來自 Android Studio（.jks）。
 
 <label class="aapsb-label" for="aapsb-ksFile">金鑰庫檔案</label>
@@ -102,9 +102,9 @@
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">檢查並繼續</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} 建立新的金鑰
+:::{tab-item} 建立新的金鑰
 第一次建置 AAPS 嗎？會在你的瀏覽器中建立新的金鑰。不會將任何內容傳送到任何地方。
 
 <label class="aapsb-label" for="aapsb-newPass">選擇一組密碼（至少 8 個字元，不含重音字母）</label>
@@ -130,39 +130,45 @@
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">下載備份（aaps-keystore.jks）</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## 步驟 3 – 將金鑰提供給你的儲存庫
+
 <span id="aapsb-s3wait">請先完成步驟 2。</span>
 
 1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">開啟密鑰頁面</a>
 
    開啟：<code class="aapsb-repoUrl"></code>
 
-   顯示「找不到頁面」（404）？請先確認你已在此瀏覽器登入 github.com：未登入時，GitHub 對私人儲存庫會顯示 404。否則就是你在步驟 1 輸入的使用者名稱或儲存庫名稱與實際的儲存庫不相符：請到 github.com 檢查，並在步驟 1 重新輸入正確資訊。
-2. 點選「Copy name」，然後貼到小型「Name」欄位：`KEYSTORE_SET`
+   出現「找不到頁面」（404）嗎？請先確認你已在此瀏覽器登入 github.com：未登入時，GitHub 對私人儲存庫會顯示 404。否則就是你在步驟 1 輸入的使用者名稱或儲存庫名稱與實際的儲存庫不相符：請到 github.com 檢查，並在步驟 1 重新輸入正確資訊。
+2. 點選「複製名稱」，然後貼到小型「Name」欄位：`KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">複製名稱</button>
+3. 點選「複製密鑰」，然後將長碼貼到大型「Secret」欄位：<code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">複製密鑰</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
 
-<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">複製名稱</button>
-3. 點選「Copy secret」，然後將長碼貼到大型「Secret」欄位： <code id="aapsb-secretPreview"></code>
+   密鑰是一串非常長的程式碼（數千個字元），不是 KEYSTORE_SET 這個字詞。先複製並貼上名稱，再貼上那段長代碼。
+4. 點選「Add secret」。完成。這一步之後就不需要再做了。
 
-<button class="aapsb-btn" type="button" data-aapsb-copy="secret">複製密鑰</button>
-<span class="aapsb-msg" id="aapsb-copyMsg"></span>
-密鑰是一串非常長的程式碼（數千個字元），不是 KEYSTORE_SET 這個字詞。先複製並貼上名稱，再貼上那段長代碼。 4. 點選「Add secret」。完成。這一步之後就不需要再做了。
 (aaps-builder-setup-step4)=
+
 ## 步驟 4 – 建置應用程式
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">開啟建置頁面</a>
 
    開啟：<code class="aapsb-repoUrl"></code>
 
-   出現「找不到頁面」（404）？請先確認你已在此瀏覽器登入 github.com：未登入時，GitHub 對私人儲存庫會顯示 404。否則就是你在步驟 1 輸入的使用者名稱或儲存庫名稱與實際的儲存庫不相符：請到 github.com 檢查，並在步驟 1 重新輸入正確資訊。 是否改由 GitHub App 開啟？點選「RUN WORKFLOW」，確認版本與變體，然後再點選一次「RUN WORKFLOW」。如果 App 仍顯示「Nothing to see here」，請下拉清單以查看你的建置。
+   出現「找不到頁面」（404）嗎？請先確認你已在此瀏覽器登入 github.com：未登入時，GitHub 對私人儲存庫會顯示 404。否則就是你在步驟 1 輸入的使用者名稱或儲存庫名稱與實際的儲存庫不相符：請到 github.com 檢查，並在步驟 1 重新輸入正確資訊。
+
+   是否改由 GitHub App 開啟？點選「RUN WORKFLOW」，確認版本與變體，然後再點選一次「RUN WORKFLOW」。如果 App 仍顯示「Nothing to see here」，請下拉清單以查看你的建置。
 2. 如果系統詢問，請點選綠色按鈕以啟用工作流程。
-工作流程清單中會顯示兩個項目：請使用「Build AAPS」。請忽略「AAPS Builder」：它包含建置步驟，沒有「Run workflow」按鈕。
+
+   工作流程清單中會顯示兩個項目：請使用「Build AAPS」。請忽略「AAPS Builder」：它包含建置步驟，沒有「Run workflow」按鈕。
 3. 點選「Run workflow」，再點選綠色的「Run workflow」按鈕。 「latest」會建置最新的 AAPS 版本。***提示：*** *輸入其他版本的[標籤](https://github.com/nightscout/AndroidAPS/tags)名稱，即可建置該版本，而不必輸入「latest」*
 4. 請等待約 15–30 分鐘。綠色勾勾代表已完成。
-想在建置完成時收到電子郵件通知嗎？ GitHub 只會在建置失敗時寄送郵件給你。若也想在成功時收到通知：前往 github.com，開啟你的個人頭像 → Settings → Notifications → System → Actions，並取消勾選「Only notify for failed workflows」。
+
+   想在建置完成時收到電子郵件通知嗎？ GitHub 只會在建置失敗時寄送郵件給你。若也想在成功時收到通知：前往 github.com，開啟你的個人頭像 → Settings → Notifications → System → Actions，並取消勾選「Only notify for failed workflows」。
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -408,8 +414,7 @@ APK 不會出現在你的儲存庫「Code」頁籤裡，只會在建置頁面上
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
-  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
-  // in a <div> that stands directly after a heading.
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
   const step3List = $('openSecrets').closest('ol');
   if (step3List) step3List.hidden = true;
 
