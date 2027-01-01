@@ -77,9 +77,9 @@ Kroky sestavení se aktualizují za vás: při každém sestavení váš repozit
 
 Aplikace musí být podepsaná vaším vlastním klíčem. Vždy používejte stejný klíč, jinak budete muset pro aktualizaci AAPS odinstalovat (a přijít o jeho nastavení). Zvolte jednu ze dvou karet.
 
-`````{tab-set}
+```{tab-set}
 
-````{tab-item} Už mám úložiště klíčů
+:::{tab-item} Už mám úložiště klíčů
 Například z Android Studia (.jks).
 
 <label class="aapsb-label" for="aapsb-ksFile">Soubor úložiště klíčů</label>
@@ -102,9 +102,9 @@ Například z Android Studia (.jks).
 </div>
 
 <button class="aapsb-btn" type="button" id="aapsb-haveGo">Zkontrolovat a pokračovat</button> <span class="aapsb-msg" id="aapsb-haveMsg"></span>
-````
+:::  
 
-````{tab-item} Vytvořit nový klíč
+:::{tab-item} Vytvořit nový klíč
 Sestavujete AAPS poprvé? Nový klíč se vytvoří zde ve vašem prohlížeči. Nic se nikam neposílá.
 
 <label class="aapsb-label" for="aapsb-newPass">Zvolte heslo (alespoň 8 znaků, bez písmen s diakritikou)</label>
@@ -130,39 +130,45 @@ Všechny tři budete potřebovat, pokud budete někdy sestavovat AAPS jiným zp�
 <button class="aapsb-btn" type="button" id="aapsb-downloadKs">Stáhnout zálohu (aaps-keystore.jks)</button>
 
 </div>
-````
+:::  
 
-`````
+```
+
 (aaps-builder-setup-step3)=
+
 ## Krok 3 – Předejte klíč svému repozitáři
-<span id="aapsb-s3wait">Finish step 2 first.</span>
 
-1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Open the secrets page</a>
+<span id="aapsb-s3wait">Nejprve dokončete krok 2.</span>
 
-   Opens: <code class="aapsb-repoUrl"></code>
+1. <a class="aapsb-btn aapsb-secondary" id="aapsb-openSecrets" target="_blank" rel="noopener">Otevřít stránku secretů</a>
 
-   Getting "Page not found" (404)? Nejprve zkontrolujte, že jste v tomto prohlížeči přihlášeni na github.com: GitHub ukazuje 404 u soukromých repozitářů, když nejste přihlášeni. Jinak vaše uživatelské jméno nebo název repozitáře v kroku 1 neodpovídá vašemu repozitáři: zkontrolujte je na github.com a zadejte je v kroku 1.
-2. Tap "Copy name", then paste it into the small "Name" field: `KEYSTORE_SET`
+   Otevře: <code class="aapsb-repoUrl"></code>
 
-<button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Copy name</button>
-3. Tap "Copy secret", then paste the long code into the big "Secret" box: <code id="aapsb-secretPreview"></code>
+   GitHub ukazuje „Page not found“ (404)? Nejprve zkontrolujte, že jste v tomto prohlížeči přihlášeni na github.com: GitHub ukazuje 404 u soukromých repozitářů, když nejste přihlášeni. Jinak vaše uživatelské jméno nebo název repozitáře v kroku 1 neodpovídá vašemu repozitáři: zkontrolujte je na github.com a zadejte je v kroku 1.
+2. Klepněte na „Kopírovat název“ a vložte ho do malého pole „Name“: `KEYSTORE_SET` <button class="aapsb-btn aapsb-secondary" type="button" data-aapsb-copy="name">Kopírovat název</button>
+3. Klepněte na „Kopírovat secret“ a vložte dlouhý kód do velkého pole „Secret“: <code id="aapsb-secretPreview"></code> <button class="aapsb-btn" type="button" data-aapsb-copy="secret">Kopírovat secret</button> <span class="aapsb-msg" id="aapsb-copyMsg"></span>
 
-<button class="aapsb-btn" type="button" data-aapsb-copy="secret">Copy secret</button>
-<span class="aapsb-msg" id="aapsb-copyMsg"></span>
-The secret is a very long code (thousands of characters), NOT the word KEYSTORE_SET. Nejprve zkopírujte a vložte název, potom dlouhý kód. 4. Klepněte na „Add secret“. Hotovo, tento krok už nikdy nemusíte opakovat.
+   Secret je velmi dlouhý kód (tisíce znaků), NE slovo KEYSTORE_SET. Nejprve zkopírujte a vložte název, potom dlouhý kód.
+4. Klepněte na „Add secret“. Hotovo, tento krok už nikdy nemusíte opakovat.
+
 (aaps-builder-setup-step4)=
+
 ## Krok 4 – Sestavte aplikaci
 
 1. <a class="aapsb-btn" id="aapsb-openActions" target="_blank" rel="noopener">Otevřít stránku sestavení</a>
 
    Otevře: <code class="aapsb-repoUrl"></code>
 
-   GitHub ukazuje „Page not found“ (404)? Nejprve zkontrolujte, že jste v tomto prohlížeči přihlášeni na github.com: GitHub ukazuje 404 u soukromých repozitářů, když nejste přihlášeni. Jinak vaše uživatelské jméno nebo název repozitáře v kroku 1 neodpovídá vašemu repozitáři: zkontrolujte je na github.com a zadejte je v kroku 1. Místo toho se otevřela aplikace GitHub? Klepněte na „RUN WORKFLOW“, zkontrolujte verzi a variantu a znovu klepněte na „RUN WORKFLOW“. Pokud aplikace stále ukazuje „Nothing to see here“, stáhněte seznam dolů a uvidíte své sestavení.
+   GitHub ukazuje „Page not found“ (404)? Nejprve zkontrolujte, že jste v tomto prohlížeči přihlášeni na github.com: GitHub ukazuje 404 u soukromých repozitářů, když nejste přihlášeni. Jinak vaše uživatelské jméno nebo název repozitáře v kroku 1 neodpovídá vašemu repozitáři: zkontrolujte je na github.com a zadejte je v kroku 1.
+
+   Místo toho se otevřela aplikace GitHub? Klepněte na „RUN WORKFLOW“, zkontrolujte verzi a variantu a znovu klepněte na „RUN WORKFLOW“. Pokud aplikace stále ukazuje „Nothing to see here“, stáhněte seznam dolů a uvidíte své sestavení.
 2. Pokud se objeví výzva, klepněte na zelené tlačítko pro povolení workflow.
-Seznam workflow obsahuje dvě položky: použijte „Build AAPS“. „AAPS Builder“ ignorujte: obsahuje kroky sestavení a nemá tlačítko „Run workflow“.
+
+   Seznam workflow obsahuje dvě položky: použijte „Build AAPS“. „AAPS Builder“ ignorujte: obsahuje kroky sestavení a nemá tlačítko „Run workflow“.
 3. Klepněte na „Run workflow“ a potom na zelené tlačítko „Run workflow“. „latest“ sestaví nejnovější verzi AAPS. ***tip:*** *jinou verzi sestavíte tak, že místo „latest“ zadáte název jejího [tagu](https://github.com/nightscout/AndroidAPS/tags)*
 4. Počkejte asi 15–30 minut. Zelená fajfka znamená, že je sestavení hotové.
-Chcete e-mail, když je sestavení hotové? GitHub vám pošle e-mail jen tehdy, když sestavení selže. Pokud chcete e-mail dostat i po úspěšném sestavení: na github.com otevřete svůj profilový obrázek → Settings → Notifications → System → Actions a zrušte zaškrtnutí „Only notify for failed workflows“.
+
+   Chcete e-mail, když je sestavení hotové? GitHub vám pošle e-mail jen tehdy, když sestavení selže. Pokud chcete e-mail dostat i po úspěšném sestavení: na github.com otevřete svůj profilový obrázek → Settings → Notifications → System → Actions a zrušte zaškrtnutí „Only notify for failed workflows“.
 
 ```{admonition} No "Build AAPS" / "Run workflow" button?
 :class: warning
@@ -408,8 +414,7 @@ Vše na této stránce běží ve vašem prohlížeči. Váš klíč a hesla se 
   }
   function msg(id, text, cls) { const el = $(id); el.className = 'aapsb-msg ' + cls; el.textContent = text; }
 
-  // Step 3 stays hidden until the key is ready. It is a plain list, not a <div>: Crowdin breaks a list
-  // in a <div> that stands directly after a heading.
+  // Step 3 stays hidden until the key is ready. It is a plain list in the text above.
   const step3List = $('openSecrets').closest('ol');
   if (step3List) step3List.hidden = true;
 
